@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 8** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 10** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -193,6 +193,25 @@ instance against the definition. Every new formula found goes in there.
 * **Fails:** monotonicity of tree sets under moving a used cell outward (smallest n=10, j=4:
   `###..##..#` vs `###..#.#.#`); "every vertex can be L_0" in the sum game (9 vertices).
 * Coordinator re-ran the helper's `ext 10 1` and `closure 10 5`: same numbers. Not independently recoded.
+
+### Centre-at-0 for any number of stems (helper, 5 Dec; report in `src/attack2/explore/centre0/REPORT.md`)
+
+* **Theorem S (argument written in the report; awaiting two referees).** An *oriented Skolem sequence of
+  order J* = pairs (a_i,b_i), b_i-a_i=i, i=1..J, partitioning 1..2J, each marked L or U, with targets
+  v_i = b_i (L) or b_i+i (U) equal to J+1..2J as a set. Given one, for every M>=1: centre 0; stem i has hub
+  a_i (L) or b_i (U), first leaf the other end, further leaves v_i+Jt (t=1..M-1), mid JM+v_i. This is a growth
+  placement of S(J,2,M). Counts (`oskolem J`): J=4:1, 5:1, 8:0, 9:3, 12:40, 13:96; found for 16, 17.
+  Layered placements need J = 0,1 mod 4 (sum argument in the report).
+* **Hooked families (argument written; awaiting referees):** J=3 (from K4), J=6, J=7, every M>=1. J=8: M>=2 by a
+  two-low-level formula, M=1 by search.
+* With the unit-2 reduction: growth placements of S(K,2,M), all M, for K in {4,5,6,7,8,10,13,14,17,18}; K=9 too.
+* Coordinator's own check (`coord_check.py`, written without reading the helper's code): Skolem J=4,5,9 and
+  hooked J=3,6,7 pass for M=1..300. Re-ran the helper's `oskolem`: counts 1,1,0,3,40 for J=4,5,8,9,12.
+* Open: an infinite family of oriented Skolem sequences (standard Skolem constructions admit no orientation,
+  n=8..49); the hooked shape as a general condition (hooked Skolem sequences?); J=10, 11 untested.
+* Viewer: rules `sk`, `h6`, `h7` added to web/rules.html.
+* Launched 20:20 on 5 Dec (counted as 2 runs): Referee D (Opus), Referee E (Sonnet) on Theorem S and the hooked
+  families; helper "all J" on infinite families + J=10,11 + literature for Skolem-type graceful constructions.
 
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
