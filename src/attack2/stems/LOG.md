@@ -333,6 +333,22 @@ instance against the definition. Every new formula found goes in there.
 * "Next" item 5: mark as examined; the route is not a shortcut. Keep "leaf can be last" as a possible induction
   hypothesis for later.
 
+### Unequal hubs and (J,B,M) (helper, 5 Dec; report in `src/attack2/explore/unequal/REPORT.md`)
+
+* **Block insertion (Lemma U1; argument written, not refereed):** at a "seam" of a centre-0 placement, a row of new
+  leaves (one or more per chosen hub) can be inserted and the result is again a growth placement. With the §20
+  bases this gives **Theorem A (argument written, not refereed):** banana trees B(M_1..M_J) with unequal hubs have a
+  centre-0 growth placement when J is odd and at most one hub size occurs an odd number of times (so every
+  two-size vector for odd J), or J = 0 mod 4 / J = 6 with every size occurring an even number of times.
+  Not covered: J = 2 mod 4, J>=10; most patterns with three or more sizes.
+* **Observation:** every hub-size vector has a centre-0 growth placement for J=3 (sizes<=12), 4 (<=7), 5 (<=6),
+  6 (<=5), 7 (<=4). J=2: 71 of 136 pairs with sizes<=16 have none (smallest (1,1)).
+* (J,B,M), hubs carrying hubs: two impossibility arguments (no layered top; no "cells 1..2K" bottom); Lemma U1 plus
+  computer-found bases gives every M>=1 for ten pairs (J,B) up to (4,3),(3,4). No general formula.
+* Dead ends kept in the report: mids dropped early (parity obstruction), pumping single hubs, two-offset bases.
+* Coordinator re-ran the helper's `theorem_a.py`: 878 exhaustive + 1840 random cases pass. Not recoded.
+* TO DO next unit: two referees for Lemmas U0-U3 + Theorem A (+ Props A0, N2, B1, B2); own-code check.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
