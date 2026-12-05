@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:7, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:8, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -85,7 +85,7 @@ const UNITS=[
    {model:"Sonnet", status:"done", task:"Referee B: four and five stems, the reduction", result:"No gap found on the same three claims, independently. Its own search confirmed the reduction as an exact match of solution counts on 34 small cases."},
    {model:"Opus", status:"done", task:"Referee C: three stems and the failed opening", result:"No gap found in the three-stem rule, the one-stretch rule, the parity lemma or the argument that the natural opening only works at hub size 3 (its own search agrees up to hub size 40). A second referee is still needed."},
    {model:"Opus", status:"done", task:"Literature check: stems families and the build game", result:"Longest-first builds for these trees were not found in print; two published labellings were re-implemented and are not longest-first. The trees themselves are known graceful (banana trees, symmetrical trees). The game count G(n) is not in OEIS; its number of reachable positions matches OEIS A036256."},
-   {model:"Opus", status:"running", task:"An induction on the game board", result:""}
+   {model:"Opus", status:"done", task:"An induction on the game board", result:"One repeated step (open a gap, hang a leaf, exchange two labels) builds every tree on up to 13 vertices from a single edge. Before half-time the game simplifies to a 'sum game' that also builds every tree on up to 13 vertices; proving that for all trees is a new, smaller target. Moving a used cell outward does not preserve what can be built (fails at n=10)."}
   ]}
 ];
 /* DATA-END */

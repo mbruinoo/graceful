@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 7** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4).
+  **Runs used this week: 8** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -178,6 +178,21 @@ instance against the definition. Every new formula found goes in there.
   "from this notebook; not found in the sources listed in the report".
 * Game: G(n) not in OEIS (13 windows searched). Total reachable positions = OEIS A036256(n-2)
   = sum_{i<=n-2} C(i, floor(i/2)): Observation, n <= 28 (coordinator recomputed n=3..8 and n=28).
+
+### Game-board induction (helper, 5 Dec; report in `src/attack2/explore/board/REPORT.md`)
+
+* **Observation, all trees on n <= 13:** starting from one edge, the step "clean gap insertion (Lemma 8), then
+  exchange two labels" reaches every tree, keeping only placements made by earlier steps. Gap insertion alone
+  misses S(2,2,2) at n=7; gap + swap-with-the-new-leaf first misses S(4,3,3) at n=11. Share of all growth
+  placements reached falls (65% at n=13), and the exchanged pairs show no pattern yet.
+* **Sum game (argument + Observation):** before half-time the build game is: left vertices L_a, right vertices
+  R_b, start L_0-R_0, move t joins L_a to R_b with a+b=t, one of them new. Builds every tree on <= 13 vertices.
+  Much weaker than Conjecture B; a proof for all trees is a concrete target. Literature (k-graceful, alpha-type)
+  not yet checked.
+* **Observation, n <= 13:** every tree on j+2 vertices is the first-j-moves tree of some play, for every j.
+* **Fails:** monotonicity of tree sets under moving a used cell outward (smallest n=10, j=4:
+  `###..##..#` vs `###..#.#.#`); "every vertex can be L_0" in the sum game (9 vertices).
+* Coordinator re-ran the helper's `ext 10 1` and `closure 10 5`: same numbers. Not independently recoded.
 
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the

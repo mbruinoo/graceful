@@ -43,3 +43,4 @@ results/counterexample-hunt/counts/*.tmp
 src/attack2/
 src/attack2/explore/**/sol*.txt
 src/attack2/explore/**/out/
+src/attack2/explore/board/dump*.txt
