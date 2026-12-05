@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:11, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:12, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -91,7 +91,14 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee C: three stems and the failed opening", result:"No gap found in the three-stem rule, the one-stretch rule, the parity lemma or the argument that the natural opening only works at hub size 3 (its own search agrees up to hub size 40). A second referee is still needed."},
    {model:"Opus", status:"done", task:"Literature check: stems families and the build game", result:"Longest-first builds for these trees were not found in print; two published labellings were re-implemented and are not longest-first. The trees themselves are known graceful (banana trees, symmetrical trees). The game count G(n) is not in OEIS; its number of reachable positions matches OEIS A036256."},
    {model:"Opus", status:"done", task:"An induction on the game board", result:"One repeated step (open a gap, hang a leaf, exchange two labels) builds every tree on up to 13 vertices from a single edge. Before half-time the game simplifies to a 'sum game' that also builds every tree on up to 13 vertices; proving that for all trees is a new, smaller target. Moving a used cell outward does not preserve what can be built (fails at n=10)."}
-  ]}
+  ]},
+ {id:4, when:"5 Dec 20:51", title:"After the every-J rule: referees, spiders with legs of 3, longer stems",
+  summary:"The tiling theorem and the hooked rules for 3, 6, 7 stems are Proved (README section 20). A rule for every number of stems is written and with two referees. This unit sends helpers to the two nearest open pieces and collects an owed second referee.",
+  self:["Checked the every-J tables with own code: 4 to 200 stems","Wrote README section 20","Added the every-J rule to the rule viewer"],
+  agents:[
+   {model:"Opus", status:"running", task:"Spiders with legs of length 3, centre at 0: a formula for the remaining stem counts", result:""},
+   {model:"Opus", status:"running", task:"The same rule for stems of length 3 and longer", result:""},
+   {model:"Opus", status:"running", task:"Referee H: second read of four arguments that had one referee", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

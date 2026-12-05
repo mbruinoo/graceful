@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 11** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 12** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -249,20 +249,25 @@ instance against the definition. Every new formula found goes in there.
   labelled trees from Skolem and related sequences". Stanton-Zarnke labelling re-implemented: not a growth placement.
 * Viewer: rule `all` (J = 4..14 slider). Launched referees F (Opus) and G (Sonnet) at 21:15 (counted as 1 run).
 
+### Unit 4 (scheduled, 5 Dec 20:51 UTC)
+
+* Count 11 -> 12. Referees F (Opus) and G (Sonnet) on the every-J rule are still running; not restarted.
+* Launched three Opus helpers: (1) `explore/m1hook/`: formula for the legs-of-3 spider with centre at 0, J = 2,3 mod 4;
+  (2) `explore/stems3/`: hub-set rule for stems of length 3 (then 4, any A); (3) Referee H: second read of
+  Proposition 20.2, Rule U, Rule E, natural-opening argument.
+* Nothing returned yet at the time of writing; results get their own entries.
+
 ## Next
-0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
-   placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches
-   (`../explore/longstems/stemsearch K 2 M e0`), and find the rule in J. Then A=3,4 (zipper shape).
-1. General K: hubs side by side dealing the middle cells works for K=3 (centre at 0, mids on top, hubs 2,3,4) and for
-   K=4, 5 (hub at 0, centre at 1, hubs 3,4,5 / 3,4,5,8). Try the K=3 shape (centre 0, mids on top, hubs on 2..K+1) for
-   K = 4..8 by search, and the K=4/5 shape for K = 6..8; find the rule for all K. This is the main line.
-1a. Per-tree version of the game's state space: the reachable used-sets are few (ballot numbers). Can "which trees
-   can be completed from this used set" be organised on that lattice? Look for an induction on it.
-1b. README section 20 "Stems ending in hubs": write up Theorems K4, K5, the Reduction and the S(2,3,2) lemma with the
-   referees' fixes; mark Proved. Add K3 / Rule E once a second referee has reported (launch one).
-1c. DONE (see above; remaining: get the Sethuraman-Jesintha papers and test their labellings). Was: Literature check for S(K,2,M) (edge search / "banana trees" / "firecrackers" / regular bamboo and olive trees).
-2. Referees for Theorems K3, K4, K5 and Rule E (two each, independent, not told the expected verdict).
-3. General K: is there one opening that works for all K >= 4, with a rule depending on parities of K and M?
-   Use the parity remark to predict which openings can work before searching.
-4. Check whether the builds found obey rule 33 (`../folds/verify_rule.py`); if not, which step type breaks it.
-5. Only after 1-3: A = 3 and beyond.
+0. When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
+   with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
+   "every K >= 3, M >= 2" (K >= 4 without centre at 0 via Lemma 20.4). Update web/rules.html status, INTUITION row, map.
+1. When Referee H reports: mark Proposition 20.2 / Rule U / Rule E accordingly; write Rule U and Rule E into §20.
+2. Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
+   send to two referees. Then update README §13 (explicit deals for equal-leg spiders with legs of length 3).
+3. Longer stems (helper stems3): same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
+4. Literature: Morgan's MSc thesis (Memorial 2001) and the Sethuraman-Jesintha papers (author is trying to get PDFs).
+5. Sum game (board report): prove every tree has a sum-game labelling; literature check on k-graceful / alpha-type.
+6. Write the full reduction (iff, any stem length) and the S(2,3,2) lemma into the README (two referees done).
+7. Check whether the §20 builds obey rule 33 (`../folds/verify_rule.py`).
+8. Next family after stems-with-hubs: unequal hubs (M_i differ), then two levels of branching (spherically symmetric
+   trees), using the same "tile low cells, deal residue classes" picture.
