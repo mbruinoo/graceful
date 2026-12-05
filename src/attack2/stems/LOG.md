@@ -143,6 +143,12 @@ hand-back messages; the next unit must save each verbatim under `../explore/<nam
 `../referee_stems_<X>/REPORT.md`, check key claims with its own code, and record verdicts here. Theorem K3 still needs
 a second referee.
 
+**Referee B (Sonnet), returned 5 Dec:** NO GAP FOUND on (1) Theorems K4 and K5, (2) the reduction for general A,
+(3) the S(2,3,2) case analysis. Own checker to M=300; own search confirms the reduction as an equality of solution
+counts on 34 small cases. Asks for: the walk's inequalities written out in the reduction; the word "Proved" removed
+from the helper reports until both referees are in. Report: `../referee_stems_B/REPORT.md`. Save later hand-backs with
+`python3 ../save_handback.py "<first line>" <path>`.
+
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
    placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches
