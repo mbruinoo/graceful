@@ -38,6 +38,8 @@ li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:baseline}
 li>span:last-child{min-width:0}
 @media (max-width:520px){ li{grid-template-columns:1fr;gap:2px} }
 .see{font-size:13.5px}
+.origin{font-size:11.5px;white-space:nowrap;padding:0 6px;border-radius:3px;background:var(--line);color:var(--muted)}
+.origin.ours{background:transparent;box-shadow:inset 0 -2px 0 var(--trunk);color:var(--trunk);border-radius:0}
 </style>
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:8px">
@@ -59,8 +61,9 @@ li>span:last-child{min-width:0}
     <span><span class="chip conj">Conjecture</span> believed, unproved</span>
     <span><span class="chip obs">Observation</span> true as far as checked</span>
     <span><span class="chip fails">Fails</span> counterexample known</span>
-    <span><span class="chip open">In progress</span> no result yet</span>
+    <span><span class="chip open">In progress</span> not yet refereed</span>
   </div>
+  <p class="muted" style="font-size:13.5px">The status word says how settled a result is. The second tag says where it came from: <span class="origin ours">from this notebook</span> means it was reached here and has not turned up in the literature searched so far; <span class="origin known">known in print</span> means someone else has it.</p>
 
   <div class="tree" id="tree"></div>
 </div>
@@ -81,16 +84,16 @@ const B=[
   see:[["Two brackets at once","https://claude.ai/artifact/1rYUBCd42qeLws2ZVDttmy"],["Pick an edit","https://claude.ai/artifact/5BT9afkdFTz6XyCgVLvkT9"]]},
  {t:"Staircases", from:"The tidiest placements: each bracket steps one dot inward from the one above.",
   items:[
-   ["classical","Staircases draw exactly the caterpillars (Rosa 1967)."],
+   ["classical","Staircases draw exactly the caterpillars (Rosa 1967).","k"],
    ["proved","Right slides reach every staircase from the star, passing only through staircases."],
    ["proved","A longest-first build in which every bracket jumps one dot must be a staircase."],
    ["proved","Staircases cannot cover all trees: they carry 1 bit per dot, and trees need at least 1.56."]]},
  {t:"Building longest bracket first", from:"Put the brackets down from longest to shortest, each one touching exactly one new dot.",
   items:[
-   ["conj","Every tree can be built this way. This is Horton's edge search conjecture (2003), reached here independently. Checked here for all trees on n ≤ 26; Horton reports n ≤ 29."],
+   ["conj","Every tree can be built this way. This is Horton's edge search conjecture (2003), reached here independently. Checked here for all trees on n ≤ 26; Horton reports n ≤ 29.","k"],
    ["proved","Adding a leaf at either end of the longest bracket keeps a build possible."],
    ["proved","The balance rule: the build can be played as a game on a row of cells with no bracket lengths mentioned."],
-   ["classical","Gluing two builds at an end vertex (Huang, Kotzig and Rosa 1982)."],
+   ["classical","Gluing two builds at an end vertex (Huang, Kotzig and Rosa 1982).","k"],
    ["proved","Composition rules T, P, N, B and D for combining builds."]]},
  {t:"Runs, holes and one spare label", from:"Watch the unused dots during a build: how many separate stretches do they form?",
   items:[
@@ -109,12 +112,13 @@ const B=[
   items:[
    ["obs","Every tree of diameter 4 on n ≤ 44 has a build of one fixed form (an all-up comb)."],
    ["proved","Explicit combs for several infinite families of diameter-4 trees."],
-   ["open","Stems of length 2 and more ending in hubs: searches under way, nothing proved."]],
+   ["open","Four and five stems of length 2, any hub size: explicit builds found (hubs side by side dealing the middle labels round-robin), checked by two programs for hub sizes 1 to 500; argument written, with referees next."],
+   ["open","Any number of stems, and longer stems: the same deal shows up for six stems; the general rule is the current target."]],
   see:[["Who is doing what","https://claude.ai/artifact/4emo6PZrLS31257vrsNiVK"]]}
 ];
 const names={proved:"Proved",classical:"Classical",conj:"Conjecture",obs:"Observation",fails:"Fails",open:"In progress"};
 document.getElementById("tree").innerHTML=B.map(b=>`<section class="branch"><h2>${b.t}</h2><p class="from">${b.from}</p><ul>${
-  b.items.map(([s,x])=>`<li><span><span class="chip ${s}">${names[s]}</span></span><span>${x}</span></li>`).join("")}</ul>${
+  b.items.map(([s,x,o])=>`<li><span><span class="chip ${s}">${names[s]}</span></span><span>${x} <span class="origin ${o?"known":"ours"}">${o?"known in print":"from this notebook"}</span></span></li>`).join("")}</ul>${
   b.see?`<p class="see">See it: ${b.see.map(([n,u])=>`<a href="${u}">${n}</a>`).join(" · ")}</p>`:""}</section>`).join("");
 // the picture: n = 8, staircase p_1..p_7 = 3,2,2,2,1,1,1 (bracket k covers dots p_k and p_k + k)
 (function(){
