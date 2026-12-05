@@ -15,7 +15,7 @@ What is already known in the repo:
 * 2026-12-05 18:30 UTC: 3% of the weekly limit used, 4% of the Fable allowance (Fable is capped at half the weekly
   limit). Resets Thursday 2:00 AM (author's local time). Target: 70-80% of the weekly limit by reset, not more.
 * RUN CAP (author's instruction, 5 Dec: "cap the runs so it can't overshoot 75%"): **20 runs** per week.
-  **Runs used this week: 1** (unit 1). At 20 the unit disables the scheduled task and does nothing else.
+  **Runs used this week: 3** (unit 1; unit 2 = four Opus helpers launched by hand on 5 Dec, counted as two runs). At 20 the unit disables the scheduled task and does nothing else.
   Why 20: the cost of a unit is not measured yet. Everything done on 5 Dec up to the reading (about two units'
   worth) cost 3%, so a unit with three Opus helpers is assumed to cost at most 3.5%: 3% + 20 x 3.5% = 73%.
   This is an estimate, not a measurement; a second reading replaces it.
