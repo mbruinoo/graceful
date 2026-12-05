@@ -11,6 +11,13 @@ What is already known in the repo:
   (see `../comb/REPORT.txt`, section "Many small equal hubs"). Conjecture F33 is a separate question there.
 * `A >= 2`: no construction. Twenty trees of this kind (66-99 vertices) are undecided for F33 (README section 19).
 
+## Budget (the author's readings; the session cannot see the meter)
+* 2026-12-05 18:30 UTC: 3% of the weekly limit used, 4% of the Fable allowance (Fable is capped at half the weekly
+  limit). Resets Thursday 2:00 AM (author's local time). Target: 70-80% of the weekly limit by reset, not more.
+* Plan until the next reading: one unit every 3 hours in the main session, plus up to three Opus subagents per unit.
+* Rule: when the author gives a new reading, record it here and change the interval so the projection lands in the
+  target band. If a reading shows 75% or more overall, or 45% or more of Fable, disable the scheduled task until reset.
+
 ## 2026-12-05, unit 1: A = 2, a forced opening and what is left
 
 Tree `S(K,2,M)`: centre, K mids, K hubs, KM leaves; `m = K(M+2)`.
