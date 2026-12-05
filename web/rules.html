@@ -61,7 +61,7 @@ const R=(a,b,s=1)=>{const o=[];for(let x=a;x<=b;x+=s)o.push(x);return o};
 // a tree is {centre:label, stems:[{path:[labels from the centre outward, last = hub], leaves:[labels]}]}
 /* RULES-BEGIN (scheduled units add rules here: id, title, status, blurb, params, build) */
 const RULES=[
- {id:"all", title:"Every number of stems (centre at 0)", status:"argument written; coordinator's own check for 4 to 200 stems; awaiting referees",
+ {id:"all", title:"Every number of stems (centre at 0)", status:"Proved (README §20, Theorems 20.6 to 20.8); two referees found no gap",
   blurb:"The newest rule, and the general one. Choose J hubs among the cells 1..2J. Each hub gets a slot in J+1..2J (slot minus hub takes each value 1..J once) and a first leaf among the other low cells (those lengths are 1..J once too). Then each hub deals every J-th label upward from its slot, and the mids go on top. For J = 4, 5, 8, 9, 12, 13, .. the top is flat; for J = 7, 10, 11, 14, 15, .. one mid drops a label (the hook), one hub takes two low leaves and one takes none. Slide J to watch the same pattern stretch.",
   params:[{k:"J",name:"Stems",min:4,max:14,def:8},{k:"M",name:"Leaves per hub",min:2,max:4,def:2}],
   build:({J,M})=>{const e={},f={},L=(h,x)=>(f[h]=f[h]||[]).push(x);let hk=false;

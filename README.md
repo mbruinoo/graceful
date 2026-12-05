@@ -1491,14 +1491,225 @@ examined, in its general form for stems of any length, by referees A and B
 Proposition 20.2 was reconstructed and checked by referee D only (with an
 exhaustive search of small cases agreeing); it needs a second referee.
 
-*Open.* (i) An infinite family of oriented Skolem sequences: orders 16 and 17
-have them (search), order 8 has none, and the textbook Skolem constructions
-admit no marking (checked for orders 8..49, `stdskolem.py`). (ii) A general
-condition behind the hooked families, and `J = 10, 11`. (iii) `J = 8`: a
-search gives `M = 1`, and a two-level formula passes a machine check for
-`M = 2..100` (`families.py`), **Observation**; no written argument yet.
-(iv) Longer stems: closed forms with the centre at 0 for stems of length 3
-and 4 are **Observation** (`src/attack2/explore/longstems/REPORT.md`).
-
 *See it.* Each rule can be stepped through bracket by bracket in
 `web/rules.html`.
+
+### Every number of stems
+
+**Result.** `S(J,2,M)` has a growth placement with the centre at 0 for every
+`J ≥ 3` and every `M ≥ 2`, and also for `M = 1` when `J ≡ 0, 1 (mod 4)` or
+`J ∈ {3, 6, 7}`. The tiling of Theorem 20.1 is loosened: each hub gets a
+*slot* (where its dealing starts) and a *first leaf*, and the two no longer
+have to be the same distance away.
+
+**Theorem 20.6 (layered hub-set rule; Proved).** Let `H ⊂ [1, 2J]` be a set
+of `J` cells with
+* a *slot pairing*: a bijection `e: H → [J+1, 2J]` whose differences
+  `d(h) = e(h) − h` take each value `1..J` once, and
+* a *leaf pairing*: a bijection `f: H → [1, 2J] ∖ H` whose lengths
+  `|f(h) − h|` take each value `1..J` once.
+
+Then for every `M ≥ 1` this is a growth placement of `S(J,2,M)` with the
+centre at 0: stem `h` has mid `JM + e(h)`, hub `h`, and leaves `f(h)` and
+`e(h) + Jt` for `t = 1..M−1`.
+
+*Proof.* *Labels.* `[1, 2J] = H ⊔ f(H)`. For fixed `t` the cells `e + Jt`,
+`e ∈ [J+1, 2J]`, are `[J(t+1)+1, J(t+2)]`; over `t = 1..M−1` they tile
+`[2J+1, JM+J]`. The mids `JM + e` tile `[JM+J+1, m]`.
+*Lengths.* First leaves: `1..J`. The other leaves have lengths `d + Jt`,
+`t = 1..M−1`; since `d` runs over `1..J` once, these tile `[J+1, JM]`.
+Mid–hub: `JM + d`, i.e. `[JM+1, JM+J]`. Centre–mid: `JM + e`, i.e.
+`[JM+J+1, m]`.
+*Growth* (Theorem 7, rooted at the vertex labelled 0): `JM + e > JM + d`
+because `e − d = h ≥ 1`; `JM + d > d + J(M−1)`; and `JM + d > J ≥` every
+first-leaf length. ∎
+
+Theorem 20.1 is the case `f(h) = h ± d(h)` (mark `L`: `f = h + d = e`; mark
+`U`: `f = h − d`). The hypotheses force `Σ H = J²` and then, as in
+Proposition 20.2, `J ≡ 0, 1 (mod 4)`; this is a condition for the rule to
+have a solution, not for the tree to have a placement.
+
+**Theorem 20.7 (hooked hub-set rule; Proved).** Let `J ≥ 3` and `M ≥ 2`. Let
+`H ⊂ [1, 2J]` be a set of `J` cells containing `J` and `J+1`, with a slot
+pairing as in Theorem 20.6 such that `e(J) = J+1` (so `d = 1`) and
+`e(J+1) = 2J` (so `d = J−1`), and an assignment of the cells of
+`[1, 2J] ∖ H` as first leaves, none to hub `J`, two to hub `J+1` and one to
+every other hub, whose lengths take each value `1..J` once. Then this is a
+growth placement of `S(J,2,M)` with the centre at 0:
+
+* hub `J`: mid `JM+J+2`; leaves `J+1+Jt`, `t = 1..M`;
+* hub `J+1`: mid `JM+J`; its two first leaves and `2J+Jt`, `t = 1..M−2`;
+* every other hub `h`: mid `JM+e(h)+1`; its first leaf and `e(h)+Jt`,
+  `t = 1..M−1`.
+
+*Proof.* The other hubs have `e ∈ [J+2, 2J−1]` and `d ∈ [2, J] ∖ {J−1}`.
+*Labels.* The class of `J+1` gives `2J+1, .., JM+J+1`; the class of `2J`
+gives `3J, .., JM` (empty at `M = 2`); every other class gives rows
+`t = 1..M−1`. So the dealt leaves are `[2J+1, JM+J+1]` minus `JM+J`, and
+`JM+J` is the mid of hub `J+1`. The mids `JM+e+1` (`e ∈ [J+2, 2J−1]`) are
+exactly `[JM+J+3, m]`; with the mid `JM+J+2` this fills `[2J+1, m]`.
+*Lengths.* Hub `J`: `1 + Jt`, `t = 1..M`, i.e. `J+1, .., JM+1`. Hub `J+1`:
+`J−1+Jt`, `t = 1..M−2`, which is its class up to `JM−J−1`, missing `JM−1`.
+Other hubs: `d + Jt`, `t = 1..M−1`. So the dealt leaves give `[J+1, JM+1]`
+minus `JM−1`, and the first leaves give `1..J`. Mid–hub: `JM−1` (hub `J+1`,
+filling the hole), `JM+2` (hub `J`), and `JM+d+1`, i.e. `[JM+3, JM+J+1]`
+minus `JM+J`. Centre–mid: `JM+J`, `JM+J+2` and `[JM+J+3, m]`. The union is
+`1..m`. (`J ≥ 3` makes the hubs with `d = 1` and `d = J−1` different.)
+*Growth.* Hub `J`: `JM+J+2 > JM+2 > JM+1`. Hub `J+1`:
+`JM+J > JM−1 > max(J, JM−J−1)`; `JM−1 > J` is where `M ≥ 2` is used. Other
+hubs: `e − d = h ≥ 1`, and `JM+d+1 > max(J, d+J(M−1))`. ∎
+
+Counting hub `J+1` twice and hub `J` not at all, the hypotheses force
+`J ≡ 2, 3 (mod 4)` (again a condition on the rule only). The rule has no
+solution at `J = 3` or `6` (exhaustive search by two referees), which is why
+Theorem 20.3 keeps its own formulas there.
+
+**Theorem 20.8 (the pairings exist; Proved).** The hypotheses of Theorem 20.6
+have a solution for every `J ≡ 0, 1 (mod 4)`, `J ≥ 4`, and those of
+Theorem 20.7 for every `J ≡ 3 (mod 4)`, `J ≥ 7`, and every `J ≡ 2 (mod 4)`,
+`J ≥ 10`.
+
+*Proof.* Four explicit families. In each, (i) the hubs listed are exactly
+`H`, (ii) the slots are a bijection onto `[J+1, 2J]` with differences `1..J`
+once, (iii) the first leaves are exactly `[1, 2J] ∖ H`, (iv) the first-leaf
+lengths are `1..J` once. Within a block the hub goes up by one as the leaf
+goes down by one, so lengths step by 2. (The tables and checks below are
+referee F's, `src/attack2/referee_stems_F/REPORT.md`; referee G wrote the
+same verification independently.)
+
+Convention: a block indexed by j = 1..n with n < 1 is empty, and its hub, leaf and length lists are then empty, whatever the endpoints of the written range "a, .., b" say.
+
+**Family 1:** J = 4s+1, k = 2s, s ≥ 1, so J = 2k+1, H = [k+1, 3k+1] and the slot set is [2k+2, 4k+2].
+(ii) Slots.
+- For i = 1..k+1, hub 2k+i goes to slot 2k+2i, so d = i. These hubs are [2k+1, 3k+1]; the slots are the even numbers in [2k+2, 4k+2].
+- For i = k+2..2k+1, hub i−1 goes to slot 2i−1, so d = i. These hubs are [k+1, 2k]; the slots are the odd numbers in [2k+3, 4k+1].
+- So the hubs are exactly H, the slots are exactly [2k+2, 4k+2], and d takes each value 1..2k+1 once.
+Leaf blocks:
+
+| block | hubs | leaves | lengths |
+|---|---|---|---|
+| A | [k+1, k+s] | [k+1−s, k] = [s+1, 2s] | 2j−1: odd 1..k−1 |
+| B | k+s+1 | 4k+2−s = 3k+2+s (since k = 2s) | 3k+1−2s = 2k+1 = J |
+| C | [k+s+2, 2k+1] | [1, s] | k+2j: even k+2..2k |
+| D | 2k+2 | 3k+2 | k |
+| E | [2k+3, 2k+2+s] | [4k+3−s, 4k+2] = [3k+3+s, 4k+2] | 2k+1−2j: odd k+1..2k−1 |
+| F | [2k+s+3, 3k+1] | [3k+3, 3k+1+s] | k−2j: even 2..k−2 |
+
+(i) The hubs of A..F are consecutive intervals with union [k+1, 3k+1] = H. Their counts are s+1+s+1+s+(s−1) = J.
+(iii) The leaves are [1,s] ∪ [s+1,2s] = [1,k] together with 3k+2, [3k+3, 3k+1+s], 3k+2+s and [3k+3+s, 4k+2], which make [3k+2, 4k+2]. This is exactly [1, 4k+2] ∖ H.
+(iv) The odd numbers 1..2k−1 come from A and E; the even numbers 2..2k come from F, D and C; and 2k+1 comes from B. Each value 1..J appears once.
+Smallest case, s = 1 (J = 5): F is empty. Its hub range [8,7], leaf range [9,8] and length range "0..2" are all empty, and nothing else is affected. The explicit data are 3→2, 4→9, 5→1, 6→8, 7→10, with lengths 1, 5, 4, 2, 3.
+
+**Family 2:** J = 4s, k = 2s, s ≥ 1, so J = 2k, H = [k, 3k]∖{2k} and the slot set is [2k+1, 4k].
+(ii) Slots.
+- h ∈ [k, 2k−1] goes to 4k−h ∈ [2k+1, 3k], with d = 4k−2h: the even numbers 2k, .., 2.
+- h ∈ [2k+1, 3k] goes to 6k+1−h ∈ [3k+1, 4k], with d = 6k+1−2h: the odd numbers 2k−1, .., 1.
+- So e is a bijection from H onto [2k+1, 4k] and d takes each value 1..2k once.
+Leaf blocks:
+
+| block | hubs | leaves | lengths |
+|---|---|---|---|
+| A | [k, k+s−1] | [s, 2s−1] | odd 1..k−1 |
+| B | k+s | 3k+s | 2k |
+| C | [k+s+1, 2k−1] | [1, s−1] | even k+2..2k−2 |
+| D | [2k+1, 2k+s] | [4k+1−s, 4k] = [3k+s+1, 4k] | odd k+1..2k−1 |
+| E | [2k+s+1, 3k−1] | [3k+1, 3k+s−1] | even 2..k−2 |
+| F | 3k | 2k | k |
+
+(i) The hub union is [k, 2k−1] ∪ [2k+1, 3k] = H.
+(iii) The leaves are [1, k−1], the single cell 2k, and [3k+1, 4k]. This is exactly [1, 4k] ∖ H.
+(iv) The odd numbers come from A and D; the even numbers 2..2k come from E, F, C and B.
+Smallest case, s = 1 (J = 4): C and E are empty. Their ranges [4,3] and [6,5] are empty, and the length ranges "4..2" and "0..2" are empty. The explicit data are H = {2,3,5,6}, with slots 2→6, 3→5, 5→8, 6→7, leaves 2→1, 3→7, 5→8, 6→4, and leaf lengths 1, 4, 3, 2.
+
+**Family 3 (hooked):** J = 4s+3, k = 2s+1, s ≥ 1, so J = 2k+1, H = [k+1, 3k+1] and the slot set is [2k+2, 4k+2].
+Hooks: J = 2k+1 and J+1 = 2k+2 are both in H. e(2k+1) = 4k+3−(2k+1) = 2k+2 = J+1, and e(2k+2) = 6k+4−(2k+2) = 4k+2 = 2J.
+(ii) Slots.
+- h ∈ [k+1, 2k+1] goes to 4k+3−h ∈ [2k+2, 3k+2], with d = 4k+3−2h: the odd numbers 2k+1, .., 1.
+- h ∈ [2k+2, 3k+1] goes to 6k+4−h ∈ [3k+3, 4k+2], with d = 6k+4−2h: the even numbers 2k, .., 2.
+- So e is a bijection onto [2k+2, 4k+2] and d takes each value 1..J once.
+Leaf blocks:
+
+| block | hubs | leaves | lengths |
+|---|---|---|---|
+| A | [k+1, k+s+1] | [k−s−1, k−1] = [s, 2s] | 2j: even 2..k+1 |
+| B | k+s+2 | 3k+s+3 | 2k+1 = J |
+| C | [k+s+3, 2k] | [1, s−1] | k+2+2j: odd k+4..2k−1 |
+| (none) | J = 2k+1 | no first leaf | — |
+| D | 2k+2 = J+1 | k = 2s+1 and 4k+2 | k+2 and 2k |
+| E | [2k+3, 2k+s+1] | [4k+3−s, 4k+1] = [3k+s+4, 4k+1] (since k−2s−1 = 0) | even k+3..2k−2 |
+| F | 2k+s+2 | 3k+s+2 | k |
+| G | [2k+s+3, 3k+1] | [3k+2, 3k+s+1] | k−2j: odd 1..k−2 |
+
+(i) The hubs are consecutive and fill [k+1, 3k+1] = H. Hub J has no first leaf, hub J+1 has two, and every other hub has one.
+(iii) The left leaves are [1, s−1] ∪ [s, 2s] ∪ {2s+1} = [1, k]. The right leaves are G, F, B, E and 4k+2, which together make [3k+2, 4k+2]. The union is exactly [1, 4k+2] ∖ H.
+(iv) The odd numbers 1..2k+1 come from G, F, D, C and B. The even numbers 2..2k come from A, E and D.
+Smallest case, s = 1 (J = 7): C and E are empty. Their hub ranges are [7,6] and [9,8]. The leaf range of C is [1,0], and the leaf range of E is [14,13]. Their written length ranges, "7..5" and "4..6", are empty by the j-range. The explicit data are 4→2, 5→1, 6→13, 8→{3,14}, 9→12, 10→11, with hub 7 bare, leaf lengths 2, 4, 7, 5, 6, 3, 1, and leaves {1,2,3,11,12,13,14}.
+
+**Family 4 (hooked):** J = 4r+2, k = 2r+1, r ≥ 2, so J = 2k, H = {k−1} ∪ [k+1, 2k−2] ∪ [2k, 3k] and the slot set is [2k+1, 4k].
+- |H| = 1 + (k−2) + (k+1) = 2k.
+- The cells k and 2k−1 are not hubs.
+- The hooks: J = 2k goes to 2k+1 = J+1, and J+1 = 2k+1 goes to 6k+1−(2k+1) = 4k = 2J.
+(ii) Slots, with r−1 ≥ 1 so that no slot row is empty:
+
+| hubs | slots | d |
+|---|---|---|
+| k−1 | 2k+2 | k+3 (even) |
+| [k+1, k+r−1] | [3k+3−r, 3k+1] | even, from 2k down to 2k+4−2r = k+5 |
+| [k+r, 2k−2] | [2k+3, 3k+1−r] = [2k+3, 2k+r+2] | odd, from 2k+1−2r = k+2 down to 5 (r of them) |
+| 2k | 2k+1 | 1 |
+| [2k+1, 2k+r−1] | [4k+2−r, 4k] | odd, from 2k−1 down to k+4 |
+| 2k+r | 2k+r+3 = 3k+2−r | 3 |
+| [2k+r+1, 3k] | [3k+2, 4k+1−r] | even, from k+1 down to 2 (r+1 of them) |
+
+- The hubs are exactly H.
+- In order, the slots are 2k+1, 2k+2, [2k+3, 2k+r+2], 2k+r+3, [3k+3−r, 3k+1], [3k+2, 4k+1−r] and [4k+2−r, 4k]. They tile [2k+1, 4k], using 3k+2−r = 2k+r+3.
+- The even d are [2, k+1], k+3 and [k+5, 2k]: all even numbers up to 2k.
+- The odd d are 1, 3, [5, k+2] and [k+4, 2k−1]: all odd numbers up to 2k−1.
+Leaf blocks:
+
+| hubs | leaves | lengths |
+|---|---|---|
+| k−1 | k−2 | 1 |
+| [k+1, k+r−1] | [k−1−r, k−3] = [r, k−3] | even 4..k−1 |
+| k+r | 3k+r | 2k |
+| [k+r+1, 2k−2] | [1, r−1] | odd k+2..2k−3 |
+| 2k+1 = J+1 | 2k−1 and 4k−1 | 2 and 2k−2 |
+| [2k+2, 2k+r] | [4k−r, 4k−2] = [3k+r+1, 4k−2] | even k+1..2k−4 |
+| [2k+r+1, 3k−2] | [3k+1, 3k+r−1] | odd 3..k−2 |
+| 3k−1 | k | 2k−1 |
+| 3k | 4k | k |
+
+Hub 2k = J has no first leaf.
+(i) The hubs listed are exactly H∖{2k}, each listed once. Hub J+1 has two first leaves and every other hub one.
+(iii) The leaves are [1, k−2] ∪ {k} ∪ {2k−1} ∪ [3k+1, 4k]. This is exactly [1, 4k] ∖ H.
+(iv) The even lengths are 2, [4, k−1], [k+1, 2k−4], 2k−2 and 2k: all even numbers up to 2k. The odd lengths are 1, [3, k−2], k, [k+2, 2k−3] and 2k−1: all odd numbers up to 2k−1. Count: 4(r−1) + 6 = J.
+Smallest case, r = 2 (J = 10, k = 5): every j-block has exactly one element.
+- Slots: 4→12, 6→16, 7→14, 8→13, 10→11, 11→20, 12→15, 13→19, 14→18, 15→17, with d = 8, 10, 7, 5, 1, 9, 3, 6, 4, 2.
+- Leaves: 4→3, 6→2, 7→17, 8→1, 11→{9,19}, 12→18, 13→16, 14→5, 15→20, with lengths 1, 4, 10, 7, 2, 8, 6, 3, 9, 5.
+- The family does not extend to r = 1 (J = 6): there the leaf block "k+2..2k−3" degenerates. J = 6 rightly stays with Theorem 20.3.
+∎
+
+**Corollary 20.9 (Proved).** (a) `S(J,2,M)` has a growth placement with the
+centre at 0 for every `J ≥ 3`, `M ≥ 2`, and for `M = 1` when
+`J ≡ 0, 1 (mod 4)` or `J ∈ {3, 6, 7}` (Theorems 20.6–20.8 and 20.3).
+(b) By Lemma 20.4, `S(K,2,M)` also has a growth placement with a hub at 0
+for every `K ≥ 4`, `M ≥ 2`. (c) For `M = 1`, the spider with `K` legs of
+length 3 has a growth placement for every `K ≥ 3` except possibly
+`K ≡ 3 (mod 4)`, `K ≥ 11`: directly for `K ≡ 0, 1 (mod 4)` and
+`K = 3, 6, 7`, and by Lemma 20.4 for `K ≡ 1, 2 (mod 4)` and `K = 4, 7, 8`.
+For `K ≡ 0, 1 (mod 4)` this is an explicit deal with the centre at 0 in the
+sense of §13.
+
+*Refereeing.* Theorems 20.6–20.8 were examined by two independent referees
+(`src/attack2/referee_stems_F/REPORT.md`, `referee_stems_G/REPORT.md`), each
+with its own code typed from the tables; neither found a gap. Machine
+support: pairing conditions for every `J = 4..3000`, `J ≠ 6` (referee F);
+full trees against the definition for `J ≤ 602` (referee G) and for
+`J = 4..200`, `M ≤ 40` (`src/attack2/explore/allJ/coord_allj.py`).
+
+*Open.* Centre at 0, `M = 1`, `J ≡ 2, 3 (mod 4)`, `J ≥ 10`: a search finds a
+placement for each such `J ≤ 35` (**Observation**; `src/attack2/explore/allJ/m1sat.py`);
+no formula yet. Longer stems. *Literature.* Not found in the sources
+searched (`src/attack2/explore/allJ/REPORT.md` §4); Morgan's MSc thesis
+"Gracefully labelled trees from Skolem and related sequences" (Memorial
+University, 2001) could not be opened and is the closest candidate.

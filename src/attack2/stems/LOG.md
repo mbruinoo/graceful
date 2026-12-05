@@ -265,6 +265,15 @@ instance against the definition. Every new formula found goes in there.
 * Fixes: "necessary for the rule" (not for the tree); say where the d-bijection and M>=2 are used; Theorem 7 label shift.
 * One of two; Referee F still running.
 
+### Referee F (Opus), 5 Dec; README §20 extended
+
+* Referee F (`src/attack2/referee_stems_F/REPORT.md`): **no gap found** in Theorems A, B, the four families (general
+  s / r arguments written out, smallest cases included), and the coverage. Own code: pairings J=4..3000.
+* With referee G that makes two. README §20 now has Theorem 20.6 (A), 20.7 (B), 20.8 (families, referee F's tables),
+  Corollary 20.9: **Proved**: centre-0 growth placement of S(J,2,M) for every J>=3, M>=2 (and M=1 for J = 0,1 mod 4,
+  J in {3,6,7}); hub-at-0 placement for every K>=4, M>=2; legs-of-3 spiders for all K except K = 3 mod 4, K>=11.
+* "Next" item 0 is done.
+
 ## Next
 0. When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
