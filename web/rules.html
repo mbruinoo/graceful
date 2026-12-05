@@ -90,7 +90,7 @@ const RULES=[
       h===J?{path:[J*M+J+2,h],leaves:T(J+1,1,M)}:
       h===J+1?{path:[J*M+J,h],leaves:[...f[h],...T(2*J,1,M-2)]}:
       {path:[J*M+e[h]+1,h],leaves:[...f[h],...T(e[h],1,M-1)]})}}},
- {id:"sp3", title:"Spiders with legs of length 3: the last stem counts", status:"argument written; coordinator's own check for 7 to 3000 legs; awaiting referees",
+ {id:"sp3", title:"Spiders with legs of length 3: the last stem counts", status:"Proved (README §20, Lemma 20.10 and Theorem 20.11); two referees found no gap",
   blurb:"Hub size 1 is the spider with J legs of three edges. For J = 0 or 1 more than a multiple of 4 the every-J rule already deals it. This rule covers the rest (J = 7, 10, 11, 14, 15, ..): the mids take the top labels except one (the hook), and the hubs and leaves tile the low cells with one bracket of each length 1..J.",
   params:[{k:"N",name:"Legs (7, 10, 11, 14, 15, 18, 19, 22)",min:1,max:8,def:3}],
   build:({N})=>{const J=[0,7,10,11,14,15,18,19,22][N],e={},f={};

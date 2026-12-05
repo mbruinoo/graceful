@@ -308,12 +308,22 @@ instance against the definition. Every new formula found goes in there.
 * Legs-of-3 rules (M=1 hooked Lemma, J=4s+3 family, J=4r+2 family both parities): **no gap found**; general-parameter
   arguments written out (use for the README); own code passes J up to ~6000. One of two; Referee I still running.
 
+### Referee I (Opus), 5 Dec; README §20 extended again
+
+* Referee I (`src/attack2/referee_stems_I/REPORT.md`): **no gap found** in the Lemma, both families (general
+  arguments written out), bounds, and the combined claim. Extra: the M=1 hooked rule has solutions at J=6 (25 hub
+  sets) and none at J=3.
+* With referee J that makes two. README now has Lemma 20.10, Theorem 20.11, Corollary 20.12 as **Proved**:
+  S(J,2,M) has a centre-0 growth placement for EVERY J>=3 and EVERY M>=1; hub-at-0 for every K>=4, M>=1.
+  §13 gets a dated note. Remaining for stems of length 2: nothing. Literature comparison with O'Keefe / Shalaby
+  hooked Skolem sequences still to do.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
    "every K >= 3, M >= 2" (K >= 4 without centre at 0 via Lemma 20.4). Update web/rules.html status, INTUITION row, map.
 1. DONE. Was: When Referee H reports: mark Proposition 20.2 / Rule U / Rule E accordingly; write Rule U and Rule E into §20.
-2. Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
+2. DONE (README 20.10-20.12 Proved). Was: Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
    send to two referees. Then update README §13 (explicit deals for equal-leg spiders with legs of length 3).
 3. Longer stems (helper stems3): same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
 4. Literature: Morgan's MSc thesis (Memorial 2001) and the Sethuraman-Jesintha papers (author is trying to get PDFs).
