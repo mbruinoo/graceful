@@ -213,6 +213,15 @@ instance against the definition. Every new formula found goes in there.
 * Launched 20:20 on 5 Dec (counted as 2 runs): Referee D (Opus), Referee E (Sonnet) on Theorem S and the hooked
   families; helper "all J" on infinite families + J=10,11 + literature for Skolem-type graceful constructions.
 
+### Referee E (Sonnet), 5 Dec; report in `src/attack2/referee_stems_E/REPORT.md`
+
+* Theorem S: **no gap found** (line by line; own enumerator gives counts 1,1,3,40,96 for J=4,5,9,12,13 and 0 for
+  J=2,3,6,7,8,10,11; construction applied to all those sequences, M=1..12 and 40, no failures).
+* Hooked J=3, 6, 7, all M>=1: **no gap found**; the referee wrote out the full label and length tables
+  (use those in the README; the helper's J=6 "same structure" and J=7 label sentence are not enough).
+* J=8, M=1 solution: valid. J=8, M>=2: NOT refereed (formula not in the report text). Layered necessity: not refereed.
+* Fixes for the README: state the empty-range convention; the t=0 leaf case in (L); vertex count; check the Skolem 1957 citation.
+
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
    placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches
