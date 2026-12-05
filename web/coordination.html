@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:12, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:13, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -98,7 +98,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"running", task:"Spiders with legs of length 3, centre at 0: a formula for the remaining stem counts", result:""},
    {model:"Opus", status:"running", task:"The same rule for stems of length 3 and longer", result:""},
-   {model:"Opus", status:"done", task:"Referee H: second read of four arguments that had one referee", result:"No gap found in any of the four. They now have two referees each and are marked Proved in the README: why 6 and 7 stems need the hook, the two three-stem rules, and why the obvious opening only works at hub size 3."}]}
+   {model:"Opus", status:"done", task:"Referee H: second read of four arguments that had one referee", result:"No gap found in any of the four. They now have two referees each and are marked Proved in the README: why 6 and 7 stems need the hook, the two three-stem rules, and why the obvious opening only works at hub size 3."}]},
+ {id:5, when:"5 Dec 21:51", title:"Beyond equal hubs: the sum game, unequal hubs, and the undecided trees",
+  summary:"Every number of stems (3 and up) with hub size 2 and up is now Proved, with two referees. This unit opens three new fronts while two helpers from the last unit keep working.",
+  self:["Wrote the every-J theorems into README section 20","Applied the referees' wording fixes","Marked four more results Proved after their second referee"],
+  agents:[
+   {model:"Opus", status:"running", task:"The sum game: does it build every tree? Prove it or find the smallest tree it misses", result:""},
+   {model:"Opus", status:"running", task:"Hubs of unequal size, then hubs that carry hubs", result:""},
+   {model:"Opus", status:"running", task:"Do today's builds keep the unused labels tidy (rule 33)? Try to settle the undecided large trees", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 12** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 13** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -281,11 +281,21 @@ instance against the definition. Every new formula found goes in there.
   Proved (wording fixes applied) and adds a subsection citing `explore/k3/REPORT.md` for Rule U, Rule E and the
   natural opening as Proved. "Next" item 1 is done.
 
+### Unit 5 (scheduled, 5 Dec 21:51 UTC)
+
+* Count 12 -> 13. Still running from unit 4: `explore/m1hook/` (legs-of-3 spiders, J = 2,3 mod 4) and
+  `explore/stems3/` (longer stems). Not restarted.
+* Launched three Opus helpers: (1) `explore/sumgame/`: prove every tree has a sum-game labelling, or find the
+  smallest without; literature on consecutive-edge-sum labellings. (2) `explore/unequal/`: unequal hubs
+  B(M_1..M_J), then hubs carrying hubs (J,B,M). (3) `explore/rule33/`: do the §20 builds obey rule 33; try to settle
+  the undecided F33 trees with §20-guided builds, or find why not.
+* Nothing returned yet at the time of writing.
+
 ## Next
-0. When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
+0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
    "every K >= 3, M >= 2" (K >= 4 without centre at 0 via Lemma 20.4). Update web/rules.html status, INTUITION row, map.
-1. When Referee H reports: mark Proposition 20.2 / Rule U / Rule E accordingly; write Rule U and Rule E into §20.
+1. DONE. Was: When Referee H reports: mark Proposition 20.2 / Rule U / Rule E accordingly; write Rule U and Rule E into §20.
 2. Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
    send to two referees. Then update README §13 (explicit deals for equal-leg spiders with legs of length 3).
 3. Longer stems (helper stems3): same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
