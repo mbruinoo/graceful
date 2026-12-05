@@ -318,6 +318,21 @@ instance against the definition. Every new formula found goes in there.
   §13 gets a dated note. Remaining for stems of length 2: nothing. Literature comparison with O'Keefe / Shalaby
   hooked Skolem sequences still to do.
 
+### Sum game (helper, 5 Dec; report in `src/attack2/explore/sumgame/REPORT.md`)
+
+* **Finding:** "every tree has a sum-game labelling", without the growth order, is exactly three conjectures that are
+  open in print: every tree is odd harmonious (Liang-Bai 2009), bigraceful (Ringel-Llado-Serra 1996), k-graceful for
+  large k (Yao et al.). Equivalences argued in the report (not refereed); status of the conjectures taken from
+  Gallian's survey, originals not opened. So the sum game sits between those and Horton's conjecture: no cheap proof.
+* **Observation:** every tree on n <= 23 has a sum-game labelling; "every leaf can be added last" for n <= 19.
+* Argument written (not refereed): heap form (labels increase past the grandparent); the game never gets stuck;
+  caterpillars; padding with leaves at the root edge always works.
+* **Fails:** a pendant path of 2 as the last two vertices (S(2,2,2), n=7); three leaves in prescribed order (n=6);
+  every edge as the sum-0 edge (middle edge of P6); greedy rules (best one first misses at n=15).
+* Coordinator re-ran the helper's `sumfast 15` (7741 trees, none without) and `brute.py 8`: same. Not recoded.
+* "Next" item 5: mark as examined; the route is not a shortcut. Keep "leaf can be last" as a possible induction
+  hypothesis for later.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
