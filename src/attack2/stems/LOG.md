@@ -164,6 +164,21 @@ Theorem K3, Rule E, natural-opening failure; they need a second referee.
 ({id, title, status, blurb, params, build -> {centre, stems:[{path, leaves}]}}) and republish; the page verifies each
 instance against the definition. Every new formula found goes in there.
 
+### Literature check (helper, 5 Dec; report in `src/attack2/explore/literature/REPORT.md`)
+
+* The trees S(K,A,M) are **Classical** as graceful trees: "banana trees" (A=2; Sethuraman & Jesintha 2009),
+  generalized banana trees (A>=3; Jesintha & Sethuraman 2011, Hrnciar & Monoszova 2007), symmetrical trees
+  (Bermond & Sotteau 1976; Stanton & Zarnke 1973 with root at 0), Rosa's class F. Centre-at-0 graceful
+  labellings are also in print (Rofa 2023). They are NOT lobsters for K>=3 (fix the wording wherever we said so).
+* **Growth placements (Horton's edge-search property) for these trees: not found in print.** Horton 2003 and
+  Brankovic-Reynolds 2022 prove it only for caterpillars. The helper re-implemented two published labellings
+  (Rofa's root-0 labelling, Cavalier's) and neither is a growth placement outside caterpillar cases.
+  Unopened: Sethuraman-Jesintha papers, Hrnciar-Monoszova preprint, MathSciNet. So K3/K4/K5/Rule E, the
+  reduction (as an iff, growth version), the centre-at-0 closed forms and the obstructions are
+  "from this notebook; not found in the sources listed in the report".
+* Game: G(n) not in OEIS (13 windows searched). Total reachable positions = OEIS A036256(n-2)
+  = sum_{i<=n-2} C(i, floor(i/2)): Observation, n <= 28 (coordinator recomputed n=3..8 and n=28).
+
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
    placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches
@@ -175,7 +190,7 @@ instance against the definition. Every new formula found goes in there.
    can be completed from this used set" be organised on that lattice? Look for an induction on it.
 1b. README section 20 "Stems ending in hubs": write up Theorems K4, K5, the Reduction and the S(2,3,2) lemma with the
    referees' fixes; mark Proved. Add K3 / Rule E once a second referee has reported (launch one).
-1c. Literature check for S(K,2,M) (edge search / "banana trees" / "firecrackers" / regular bamboo and olive trees).
+1c. DONE (see above; remaining: get the Sethuraman-Jesintha papers and test their labellings). Was: Literature check for S(K,2,M) (edge search / "banana trees" / "firecrackers" / regular bamboo and olive trees).
 2. Referees for Theorems K3, K4, K5 and Rule E (two each, independent, not told the expected verdict).
 3. General K: is there one opening that works for all K >= 4, with a rule depending on parities of K and M?
    Use the parity remark to predict which openings can work before searching.
