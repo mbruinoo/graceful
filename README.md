@@ -1489,8 +1489,7 @@ order-4 sequence.)
 *Refereeing.* Theorem 20.1, Theorem 20.3 and the counts were examined by two independent referees
 (`src/attack2/referee_stems_D/REPORT.md`, `referee_stems_E/REPORT.md`), each
 with its own checker and enumerator; neither found a gap. Lemma 20.4 was
-examined, in its general form for stems of any length, by referees A and B
-(`src/attack2/stems/LOG.md`). The coordinator's own check
+examined, in its general form for stems of any length (Lemma 22.4), by referees A and B. The coordinator's own check
 (`src/attack2/explore/centre0/coord_check.py`) confirms the `J = 3, 4, 5, 6,
 7, 9` formulas for `M = 1..300`.
 
@@ -2175,3 +2174,62 @@ hub sets, affine templates in `J`).
 symmetrical trees, graceful by Bermond and Sotteau (**Classical**); growth
 placements of them were not found in print in the searches of §20, and no
 separate search was made for this section.
+
+### One more stem, for stems of any length
+
+**Result.** The step "centre at 0 with `J` stems ⇒ hub at 0 with `J+1`
+stems" (Lemma 20.4) holds for every stem length, and it is the only way the
+natural opening can succeed. So for these trees the whole question is: does
+`S(J,A,M)` have a growth placement with the centre at 0?
+
+**Lemma 22.4 (one more stem; Proved).** Let `A ≥ 1`. If `S(J,A,M)` has a
+growth placement with the centre at 0, then `S(J+1,A,M)` has a growth
+placement with a hub at 0.
+
+*Proof.* Let `N = J(A+M)`, `m = N + A + M`. Put the new hub at `x_0 = 0` and
+its `M` leaves at `m−M+1..m`. Walk down the new stem: `x_{2j−1} = m−M−j+1`,
+`x_{2j} = j`, for steps `1..A`; step `i` has length `m−M−i+1`, so the walk
+uses the lengths `N+1..m−M` in decreasing order and the leaves use
+`m−M+1..m`. The walk ends at the centre `x_A`. The unused labels are the
+interval `[⌊A/2⌋+1, m−M−⌈A/2⌉]` of `N` cells, and `x_A` is the cell just
+below it (`A` even, `x_A = A/2`) or just above it (`A` odd,
+`x_A = m−M−(A−1)/2`). Copy the old placement there: old label `y` goes to
+`x_A + y` (`A` even) or `x_A − y` (`A` odd). Old lengths `1..N` are kept, so
+all lengths `1..m` occur once. From the hub at 0 the lengths decrease along
+the walk, every edge at the centre is `≤ N`, and beyond the centre the old
+order holds. Apply Theorem 7. ∎
+
+**Proposition 22.5 (the opening is forced; Proved).** Let `A ≥ 2`, `K ≥ 2`.
+`S(K,A,M)` has a growth placement with a hub at 0 and all of that hub's
+leaves at `m−M+1..m` if and only if `S(K−1,A,M)` has a growth placement with
+the centre at 0.
+
+*Proof.* "If" is Lemma 22.4. "Only if": lengths are placed longest first
+(Theorem 7). Once the hub's leaves hold `m−M+1..m`, the only placed vertex
+with an unplaced neighbour is the end of the walk. The used labels are
+`{0..lo} ∪ {hi..m}` with the walk's end at `lo` or `hi`, so of the two
+candidates `x ± L` for the next length `L` the outward one is used or off the
+line; the first step is `m−M`, the second is 1 because `2m−2M−1 > m`. So the
+walk is the one in Lemma 22.4, and what remains is the interval of `N` cells
+with lengths `1..N` and the centre next to one end, which after shifting (and
+reflecting when `A` is odd) is a growth placement of `S(K−1,A,M)` with the
+centre at 0. ∎ (Written out for general `A` by referee A,
+`src/attack2/referee_stems_A/REPORT.md`.)
+
+**Lemma 22.6 (Proved).** `S(2,3,2)` has no growth placement with the centre
+at 0; hence the opening of Proposition 22.5 fails for `S(3,3,2)`. The proof
+is a case analysis by length, 10 down to 2, short enough to follow by hand
+(`src/attack2/explore/longstems/REPORT.md`, "S(2,3,2)"); two exhaustive
+programs agree.
+
+**Corollary 22.7 (Proved, given the stored cores).** `S(K,A,M)` has a growth
+placement (hub at 0) for
+* `A = 3`, `K = 5..38`, every `M ≥ 2`; and `M = 1` for `K = 5..12, 17, 18`;
+* `A = 4`, `K = 4..23, 25, 27`, every `M ≥ 1`.
+
+*Refereeing.* Lemma 22.4, Proposition 22.5 and Lemma 22.6: referees A and B
+(`src/attack2/referee_stems_A/REPORT.md`, `referee_stems_B/REPORT.md`), no
+gap found; brute-force counts of the two sides of Proposition 22.5 agree on
+every case run. Coordinator's check of Corollary 22.7
+(`src/attack2/explore/stems3/coord_lift.py`): every stored core lifted and
+tested against the tree definition for 40 values of `M`, 2,720 placements.

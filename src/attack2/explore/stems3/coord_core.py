@@ -36,15 +36,16 @@ def ok(C,M):
             if l>=pl: return False
             stack.append((w,v,l,dep+1))
     return seen==m+1
-tot=0
-for f in sys.argv[1:]:
-    last={}
-    for line in open(f):
-        C=json.loads(line); last[C["J"]]=C
-    bad=[]
-    for J,C in sorted(last.items()):
-        for M in range(C["q"],C["q"]+60):
-            tot+=1
-            if not ok(C,M): bad.append((J,M))
-    print(f,"J:",sorted(last),"bad:",bad[:5])
-print("placements checked",tot)
+if __name__=="__main__":
+    tot=0
+    for f in sys.argv[1:]:
+        last={}
+        for line in open(f):
+            C=json.loads(line); last[C["J"]]=C
+        bad=[]
+        for J,C in sorted(last.items()):
+            for M in range(C["q"],C["q"]+60):
+                tot+=1
+                if not ok(C,M): bad.append((J,M))
+        print(f,"J:",sorted(last),"bad:",bad[:5])
+    print("placements checked",tot)

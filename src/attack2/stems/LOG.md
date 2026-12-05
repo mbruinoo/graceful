@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 15** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 16** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -413,6 +413,17 @@ instance against the definition. Every new formula found goes in there.
 * Two referees (M, N): README §22: Lemma 22.1 and Prop. 22.3 **Proved**; Cor. 22.2 Proved given the stored cores.
   The lift to K = J+1 stems (general form of Lemma 20.4) is not yet in the README (Next item 6), so not stated there.
 
+## 2026-12-05 23:51 UTC, unit 7: the reduction goes into the README; helpers for explicit cores
+
+* Count 15 -> 16 of 90.
+* Earlier in the hour (hand-backs): stems3 report, referees N and M, README §22 written (see entries above).
+* README §22 extended: Lemma 22.4 (one more stem, any stem length), Prop. 22.5 (the opening is forced: iff),
+  Lemma 22.6 (S(2,3,2), centre at 0: none), Cor. 22.7 (S(K,3,M) K=5..38 M>=2, M=1 for K=5..12,17,18; S(K,4,M)
+  K=4..23,25,27 all M). All had referees A and B (unit 3); status **Proved** now that the write-up is in the README.
+  Coordinator's own lift + tree check: `explore/stems3/coord_lift.py`, 2,720 placements, no failure.
+* Launched (Opus): helper a4family (explicit all-J cores, A=4, `explore/a4family/`); helper a3family (explicit all-J
+  cores, A=3, `explore/a3family/`). Still running from unit 5: helper rule33 (`explore/rule33/`).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -420,10 +431,10 @@ instance against the definition. Every new formula found goes in there.
 1. DONE. Was: When Referee H reports: mark Proposition 20.2 / Rule U / Rule E accordingly; write Rule U and Rule E into §20.
 2. DONE (README 20.10-20.12 Proved). Was: Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
    send to two referees. Then update README §13 (explicit deals for equal-leg spiders with legs of length 3).
-3. Longer stems: Core Lemma + certificates in (referees M, N running); wanted: explicit all-J core families for A=3, A=4. Was: same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
+3. Longer stems: Core Lemma + certificates in (referees M, N running); Core Lemma Proved (README §22). Wanted: explicit all-J core families for A=3, A=4 (helpers a3family, a4family running); then a rule in A. Was: same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
 4. Literature: Morgan's MSc thesis (Memorial 2001) and the Sethuraman-Jesintha papers (author is trying to get PDFs).
 5. Sum game (board report): prove every tree has a sum-game labelling; literature check on k-graceful / alpha-type.
-6. Write the full reduction (iff, any stem length) and the S(2,3,2) lemma into the README (two referees done).
+6. DONE (README Lemma 22.4, Prop. 22.5, Lemma 22.6).
 7. Check whether the §20 builds obey rule 33 (`../folds/verify_rule.py`).
 8. Next family after stems-with-hubs: unequal hubs (M_i differ), then two levels of branching (spherically symmetric
    trees), using the same "tile low cells, deal residue classes" picture.

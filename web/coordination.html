@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:15, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:16, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -116,7 +116,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Referee K: row insertion and unequal hubs", result:"No gap found in the row-insertion lemmas or the unequal-hubs theorem; with Referee L that makes two, now Proved as README section 21. It also caught one side claim that was wrong as worded and gave a counterexample; that is recorded as Fails."},
    {model:"Sonnet", status:"done", task:"Referee L: row insertion and unequal hubs", result:"No gap found in the row-insertion lemmas or the unequal-hubs theorem; its own implementation built and checked 712 cases and matched the stated range exactly. A few wording corrections."},
-   {model:"Opus", status:"done", task:"Prior work: Skolem sequences and graceful trees, spiders with equal legs", result:"None of today's theorems was found in print as a longest-first build. Morgan's thesis (the closest source) was opened and re-implemented: same first move, different trees. The published centre-at-0 spider labelling was re-implemented and is not longest-first. Our sequences differ from Skolem's and O'Keefe's. Still unopened: the Sethuraman-Jesintha papers."}]}
+   {model:"Opus", status:"done", task:"Prior work: Skolem sequences and graceful trees, spiders with equal legs", result:"None of today's theorems was found in print as a longest-first build. Morgan's thesis (the closest source) was opened and re-implemented: same first move, different trees. The published centre-at-0 spider labelling was re-implemented and is not longest-first. Our sequences differ from Skolem's and O'Keefe's. Still unopened: the Sethuraman-Jesintha papers."}]},
+ {id:7, when:"5 Dec 23:51", title:"Longer stems: the core lemma is Proved; looking for a formula",
+  summary:"For stems of any length, a small finished pattern at the two ends of the line gives the build for every hub size. That lemma has two referees and is in README section 22, with computer-found patterns for stems of length 3 (4 to 37 stems) and length 4 (3 to 22, 24, 26 stems). This unit wrote the one-more-stem step for any stem length into the README and sent two helpers to find a formula that works for every number of stems.",
+  self:["Wrote README section 22 (core lemma, one more stem for any length, the forced opening)","Rebuilt and checked every stored pattern with own code: 3,600 builds, and 2,720 with one more stem"],
+  agents:[
+   {model:"Opus", status:"running", task:"A formula for every number of stems: stems of length 4", result:""},
+   {model:"Opus", status:"running", task:"A formula for every number of stems: stems of length 3", result:""},
+   {model:"Opus", status:"running", task:"Do the new builds obey rule 33? (started in unit 5)", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
