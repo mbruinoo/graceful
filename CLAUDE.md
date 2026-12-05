@@ -16,6 +16,11 @@ These come from the author's opening brief; treat them as standing.
 * **Take the wheel.** Explore without asking permission for each step.
   Compute is not the constraint; clarity is. Report what was found, including
   dead ends.
+* **Lead with what was found.** Open every page, report and summary with the
+  result and why it matters. State the status once, with the exact status
+  word, where the claim is made; do not open with disclaimers or repeat
+  them. Aim at theorems, and say so when something looks new and has
+  survived a literature search. (Author, 5 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
