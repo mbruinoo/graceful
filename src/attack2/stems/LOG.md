@@ -88,13 +88,40 @@ Lead for general K: at K=6 the search shows step-5 round-robin builds with the m
 
 Helpers still running at the time of writing: the build game, three stems, longer stems.
 
+## 2026-12-05, unit 2 (continued): three stems, and the build game over all trees
+
+Helper reports saved verbatim: `../explore/k45/REPORT.md`, `../explore/k3/REPORT.md`, `../explore/game/REPORT.md`.
+
+**Theorem K3 (argument written, awaiting referees).** Every `S(3,2,M)`, `M >= 2`, has a growth placement (`m = 3M+6`):
+centre 0; (mid m, hub 2, leaves {6, 8, .., 2M+2} and m-4); (mid m-1, hub 3, leaves 1, {2M+4, .., 3M+1} and m-2);
+(mid m-3, hub 4, leaves {5, 7, .., 2M+3}). Hubs side by side on 2, 3, 4; hubs 4 and 2 deal the cells alternately.
+(M = 1 has 8 growth placements by search.) Coordinator's own checker: passes M = 2..500, never more than 3 runs.
+
+**Rule E (argument written, awaiting referees).** For even M, a one-run build: the natural opening with one leaf of
+the hub at 0 moved to the middle cell `x = M/2 + 2`. Coordinator's checker: passes even M = 2..500, one run throughout.
+
+**Why the natural opening fails for three stems (argument written):** it forces a divisibility `(k+2) | (2M+3)` and a
+leaf count that together allow only M = 3. Details in the k3 report, section 5.
+
+**The build game over all trees (helper "game"; coordinator recounted G(n) and dead ends for n <= 16, same numbers):**
+* G(n), the number of growth placements over all trees, exactly to n = 28 (305,997,973,759,312,461,024).
+* Observation (n <= 28; argument for the first half of the game): a used set is reachable iff for every t it has at
+  least t cells within distance t of an end. Reachable positions per layer are Catalan / ballot numbers; only about
+  2^n positions in all (21,091,711 at n = 28).
+* Dead ends exist, first at n = 10 (`##.##.##.#`), and are exactly the positions whose unused cells are whole residue
+  classes mod k (argument written).
+* Observation (n <= 28): no traps. Every reachable position with a legal move can be completed.
+* Random play gives trees like random recursive trees (hubs at the two ends of the row), not like uniform trees.
+
 ## Next
-1. General K: the round-robin deal (hubs side by side, every (K-1)-th cell) works for K=4 and K=5. Find the rule for
-   which hub takes which residue and which holes need patching, for K=6,7,8, then for all K. This is the main line.
+1. General K: hubs side by side dealing the middle cells works for K=3 (centre at 0, mids on top, hubs 2,3,4) and for
+   K=4, 5 (hub at 0, centre at 1, hubs 3,4,5 / 3,4,5,8). Try the K=3 shape (centre 0, mids on top, hubs on 2..K+1) for
+   K = 4..8 by search, and the K=4/5 shape for K = 6..8; find the rule for all K. This is the main line.
+1a. Per-tree version of the game's state space: the reachable used-sets are few (ballot numbers). Can "which trees
+   can be completed from this used set" be organised on that lattice? Look for an induction on it.
 1b. Write `../explore/k45/REPORT.md` from the helper's argument and send Theorems K4, K5 to two referees.
 1c. Literature check for S(K,2,M) (edge search / "banana trees" / "firecrackers" / regular bamboo and olive trees).
-2. K=3: find which openings work. Run a full growth search on S(3,2,M), M=1..6, list the solutions by where the
-   centre, mids and hubs sit, and pick the most regular.
+2. Referees for Theorems K3, K4, K5 and Rule E (two each, independent, not told the expected verdict).
 3. General K: is there one opening that works for all K >= 4, with a rule depending on parities of K and M?
    Use the parity remark to predict which openings can work before searching.
 4. Check whether the builds found obey rule 33 (`../folds/verify_rule.py`); if not, which step type breaks it.

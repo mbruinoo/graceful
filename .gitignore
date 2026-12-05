@@ -41,3 +41,5 @@ src/hunt_*.log
 results/counterexample-hunt/counts/*.tmp
 # second panel: reports and sources are tracked (added with git add -f); logs, data and binaries are not
 src/attack2/
+src/attack2/explore/**/sol*.txt
+src/attack2/explore/**/out/
