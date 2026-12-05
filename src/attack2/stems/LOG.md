@@ -364,6 +364,18 @@ instance against the definition. Every new formula found goes in there.
 * Fixes: seam is (5,2) for J=3 and (10,4) for J=6 (offset J in all cases); "exactly one n_j odd" for odd J; the
   two-sizes claim needs min size >= 2 when J = 3 mod 4, J>=7. One of two; Referee K still running.
 
+### Literature check 2 (helper, 5 Dec; report in `src/attack2/explore/literature2/REPORT.md`)
+
+* **No §20 result found in print as a growth placement.** Morgan's thesis and Morgan-Rees were OPENED and
+  re-implemented: same basic move (Skolem pairs = shortest edges) but they build lobsters with (near-)perfect
+  matchings, never S(J,2,M) for J>=3. Bahls-Lake-Wertheim's centre-0 spider labelling re-implemented: not growth.
+  Our pairings differ from Skolem 1957 / O'Keefe 1961 (except orders 4, 5 of Thm 20.1 = Skolem's, reversed).
+* Observation (J=4..18): classical sequences fit Thm 20.6 / Lemma 20.10 with a searched hub choice; no rule.
+* Side notes: Morgan's perfect-matching trees satisfy Horton's condition (not noted by Morgan); Skolem triples give a
+  growth placement of S(n,1,2), n = 0,1 mod 4: compare with our A=1 theorem before claiming anything there.
+* Still unopened: Sethuraman-Jesintha papers (author may get PDFs), Hajnal-Nagy 2010, Nowakowski-Whitehead 2001.
+* README §20 literature paragraph rewritten accordingly. "Next" item 4: Morgan done.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

@@ -1715,10 +1715,26 @@ full trees against the definition for `J ≤ 602` (referee G) and for
 `J = 4..200`, `M ≤ 40` (`src/attack2/explore/allJ/coord_allj.py`).
 
 *Open.* Longer stems. (The case centre at 0, `M = 1`, `J ≡ 2, 3 (mod 4)`,
-`J ≥ 10`, open when this was written, is closed by Theorem 20.11 below.) *Literature.* Not found in the sources
-searched (`src/attack2/explore/allJ/REPORT.md` §4); Morgan's MSc thesis
-"Gracefully labelled trees from Skolem and related sequences" (Memorial
-University, 2001) could not be opened and is the closest candidate.
+`J ≥ 10`, open when this was written, is closed by Theorem 20.11 below.) *Literature* (second check, 5 Dec 2026,
+`src/attack2/explore/literature2/REPORT.md`). No result of this section was
+found in print as a growth placement. The closest source, opened and
+re-implemented, is D. Morgan's MSc thesis "Gracefully labelled trees from
+Skolem and related sequences" (Memorial University, 2001) with Morgan and
+Rees, J. Combin. Math. Combin. Comput. 44 (2003) 47–63: it also makes the
+Skolem pairs the shortest edges, but builds lobsters with a (near-)perfect
+matching, which are never `S(J,2,M)` for `J ≥ 3`. Centre-at-0 graceful
+labellings of the equal-leg spiders are **Classical** (Poljak and Šura 1982;
+Bahls, Lake and Wertheim 2010); the Bahls–Lake–Wertheim labelling was
+re-implemented and is not a growth placement. The order-4 and order-5
+sequences of Theorem 20.1 are Skolem's own (reversed); the pairings of
+Theorems 20.8 and 20.11 differ from Skolem's 1957 and O'Keefe's 1961
+sequences. *Observation* (`J = 4..18`, `J ≠ 6`): the classical sequences can
+also be used in Theorem 20.6 and Lemma 20.10 with a suitable choice of hub
+ends and slots. Not opened: the Sethuraman–Jesintha banana-tree papers,
+Hajnal–Nagy 2010, Nowakowski–Whitehead 2001, Shalaby's handbook chapter.
+A related classical fact: Skolem's triples give a growth placement of "root,
+`n` children, two leaves each" for `n ≡ 0, 1 (mod 4)` (checked `n ≤ 41`,
+`skolem_triples.py`); compare with the diameter-4 results of §19.
 
 ### Hub size 1: spiders with legs of length 3, every number of legs
 
