@@ -14,9 +14,15 @@ What is already known in the repo:
 ## Budget (the author's readings; the session cannot see the meter)
 * 2026-12-05 18:30 UTC: 3% of the weekly limit used, 4% of the Fable allowance (Fable is capped at half the weekly
   limit). Resets Thursday 2:00 AM (author's local time). Target: 70-80% of the weekly limit by reset, not more.
-* Plan until the next reading: one unit every 3 hours in the main session, plus up to three Opus subagents per unit.
-* Rule: when the author gives a new reading, record it here and change the interval so the projection lands in the
-  target band. If a reading shows 75% or more overall, or 45% or more of Fable, disable the scheduled task until reset.
+* RUN CAP (author's instruction, 5 Dec: "cap the runs so it can't overshoot 75%"): **20 runs** per week.
+  **Runs used this week: 1** (unit 1). At 20 the unit disables the scheduled task and does nothing else.
+  Why 20: the cost of a unit is not measured yet. Everything done on 5 Dec up to the reading (about two units'
+  worth) cost 3%, so a unit with three Opus helpers is assumed to cost at most 3.5%: 3% + 20 x 3.5% = 73%.
+  This is an estimate, not a measurement; a second reading replaces it.
+* Pace: every 5 hours, so the 20 runs spread over the days to the reset.
+* When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
+  projection stays under 75%. If a reading shows 75% or more overall, or 45% or more of Fable, disable the task.
+* The author's page for this work: web/coordination.html (published; update its data block every unit).
 
 ## 2026-12-05, unit 1: A = 2, a forced opening and what is left
 

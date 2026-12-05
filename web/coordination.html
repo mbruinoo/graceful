@@ -1,0 +1,107 @@
+<title>Stems Work Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* layout: budget strip, then one hub diagram (coordinator in the middle, one spoke per delegated agent) for the chosen unit, then the unit list */
+:root{
+  --bg:#f5f7f9; --panel:#ffffff; --fg:#17212b; --muted:#5d6b78; --line:#d5dce3;
+  --coord:#1f5f8b; --opus:#8a5a12; --self:#3d7a56; --warn:#a33b2a; --track:#e3e8ed;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12181e; --panel:#1a222a; --fg:#e6ecf1; --muted:#98a6b3; --line:#2e3944;
+  --coord:#6fb3e0; --opus:#e0b064; --self:#7fc79c; --warn:#ef8f7c; --track:#26303a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12181e; --panel:#1a222a; --fg:#e6ecf1; --muted:#98a6b3; --line:#2e3944;
+  --coord:#6fb3e0; --opus:#e0b064; --self:#7fc79c; --warn:#ef8f7c; --track:#26303a; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--display);font-size:26px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:17px;font-weight:600;margin:0}
+p{margin:0;max-width:65ch}
+.muted{color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:20px 36px}
+.stat{min-width:150px;flex:1}
+.stat .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--track);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coord)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--fg)}
+.units{display:flex;flex-direction:column;gap:8px}
+.unit{display:flex;gap:12px;align-items:baseline;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;width:100%}
+.unit[aria-pressed="true"]{border-color:var(--coord);box-shadow:inset 3px 0 0 var(--coord)}
+.unit:focus-visible{outline:2px solid var(--coord);outline-offset:2px}
+.unit .when{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;font-size:13px}
+.unit .what{min-width:0;flex:1}
+.unit .n{font-size:13px;color:var(--muted);white-space:nowrap}
+dl{margin:0;display:flex;flex-direction:column;gap:12px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;margin-right:6px}
+.tag.opus{color:var(--opus)} .tag.self{color:var(--self)} .tag.coord{color:var(--coord)}
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Stems ending in hubs: who is doing what</h1>
+    <p class="muted">One coordinator session wakes on a schedule, does a unit of work, and hands support jobs to helper agents. Pick a unit to see what it delegated. The page is republished after each unit.</p>
+  </header>
+  <section class="strip" id="strip"></section>
+  <section class="panel">
+    <h2 id="utitle"></h2>
+    <p class="muted" id="usum" style="margin-top:4px"></p>
+    <div id="hub" style="margin-top:8px"></div>
+    <dl id="detail" style="margin-top:12px"></dl>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>Units so far</h2>
+    <div class="units" id="units"></div>
+  </section>
+</div>
+<script>
+/* DATA-BEGIN (the scheduled unit edits only this block) */
+const BUDGET={cap:20, used:1, interval:"every 5 hours", reading:"3% of weekly limit, 4% of Fable (5 Dec, 18:30 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const UNITS=[
+ {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
+  summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
+  self:["Wrote two complete searches (stem2.py, stem2b.py)","Derived the parity remark by hand","Started the notebook"],
+  agents:[]}
+];
+/* DATA-END */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("strip").innerHTML=
+ `<div class="stat"><div class="k">Runs this week</div><div class="v">${BUDGET.used} of ${BUDGET.cap}</div><div class="bar"><i style="width:${100*BUDGET.used/BUDGET.cap}%"></i></div></div>
+  <div class="stat"><div class="k">Pace</div><div class="v">${esc(BUDGET.interval)}</div><div class="muted" style="font-size:13px">${esc(BUDGET.target)}; resets ${esc(BUDGET.resets)}</div></div>
+  <div class="stat"><div class="k">Last meter reading</div><div style="margin-top:4px">${esc(BUDGET.reading)}</div></div>`;
+function wrap(t,n){const w=t.split(" "),out=[];let l="";for(const x of w){if((l+" "+x).trim().length>n){out.push(l);l=x}else l=(l+" "+x).trim()}if(l)out.push(l);return out.slice(0,3)}
+function hub(u){
+  const W=720,H=360,cx=W/2,cy=H/2,N=u.agents.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coordinator in the middle with ${N} delegated agents">`;
+  const nodes=u.agents.map((a,i)=>{const ang=-Math.PI/2+2*Math.PI*i/Math.max(N,1)+(N==2?Math.PI/2:0);return{a,x:cx+250*Math.cos(ang),y:cy+120*Math.sin(ang)}});
+  for(const n of nodes) s+=`<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="var(--line)" stroke-width="2"/>`;
+  for(const n of nodes){
+    const lines=wrap(n.a.task,24);
+    s+=`<rect x="${n.x-95}" y="${n.y-34}" width="190" height="68" rx="8" fill="var(--panel)" stroke="var(--opus)" stroke-width="1.5"/>`;
+    s+=`<text x="${n.x}" y="${n.y-16}" text-anchor="middle" font-size="11" style="fill:var(--opus)" font-weight="600">${esc(n.a.model.toUpperCase())} · ${esc(n.a.status)}</text>`;
+    lines.forEach((l,i)=>s+=`<text x="${n.x}" y="${n.y+2+i*14}" text-anchor="middle" font-size="12">${esc(l)}</text>`);
+  }
+  s+=`<circle cx="${cx}" cy="${cy}" r="54" fill="var(--panel)" stroke="var(--coord)" stroke-width="2.5"/>`;
+  s+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--coord)">Coordinator</text>`;
+  s+=`<text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" style="fill:var(--muted)">unit ${u.id}</text>`;
+  if(!N) s+=`<text x="${cx}" y="${cy+100}" text-anchor="middle" font-size="13" style="fill:var(--muted)">Nothing delegated in this unit: the coordinator worked alone.</text>`;
+  return s+"</svg>";
+}
+function show(id){
+  const u=UNITS.find(x=>x.id==id);
+  $("utitle").textContent=`Unit ${u.id}: ${u.title}`; $("usum").textContent=u.summary; $("hub").innerHTML=hub(u);
+  let d=`<div><dt><span class="tag coord">Coordinator</span>did itself</dt><dd>${u.self.map(esc).join(" · ")}</dd></div>`;
+  for(const a of u.agents) d+=`<div><dt><span class="tag opus">${esc(a.model)}</span>${esc(a.task)}</dt><dd>${esc(a.result||"Still running.")}</dd></div>`;
+  $("detail").innerHTML=d;
+  document.querySelectorAll(".unit").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id==id));
+}
+$("units").innerHTML=[...UNITS].reverse().map(u=>`<button class="unit" id="unit-${u.id}" data-id="${u.id}" aria-pressed="false"><span class="when">${esc(u.when)}</span><span class="what">${esc(u.title)}</span><span class="n">${u.agents.length} delegated</span></button>`).join("");
+$("units").addEventListener("click",e=>{const b=e.target.closest(".unit");if(b)show(b.dataset.id)});
+show(UNITS[UNITS.length-1].id);
+</script>
