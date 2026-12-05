@@ -384,6 +384,18 @@ instance against the definition. Every new formula found goes in there.
 * With referee L that makes two for U0-U3 + Theorem A: README §21 (Lemmas 21.1-21.4, Theorem 21.5) **Proved**.
   B1 has one referee; B2 recorded as Fails; N2 not written into the README.
 
+### Helper stems3 (Opus), 5 Dec: longer stems via a finite core
+
+* Report: `src/attack2/explore/stems3/REPORT.md`. **Core Lemma** (argument written, not yet refereed): path vertices
+  zigzag top/bottom, a finite core at each end, each hub deals one residue class mod J; core data for (J,A,q) give a
+  centre-0 growth placement of S(J,A,M) for every M >= q. A=2, q=1 is the hub-set rule.
+* Certificates (CP-SAT): A=3, q=2: J=4..37. A=4, q=1: J=3..22, 24, 26 (the report says "3..24"; J=23 is "not found"
+  in certs_A4.log and absent from the file). A=3, q=1: J=8, 9, 16, 17; Prop. 2 (argument written): needs J = 0,1 mod 8.
+* Coordinator check (`explore/stems3/coord_core.py`, own builder + tree-definition checker): all stored certificates,
+  M = q..q+59, 3600 placements, no failure.
+* No all-J family yet. Dead ends kept in the report (exact layering, A -> A+2 lift, reuse of A=2 hub sets, templates).
+* Sent to referees M (Opus) and N (Sonnet).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -391,7 +403,7 @@ instance against the definition. Every new formula found goes in there.
 1. DONE. Was: When Referee H reports: mark Proposition 20.2 / Rule U / Rule E accordingly; write Rule U and Rule E into §20.
 2. DONE (README 20.10-20.12 Proved). Was: Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
    send to two referees. Then update README §13 (explicit deals for equal-leg spiders with legs of length 3).
-3. Longer stems (helper stems3): same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
+3. Longer stems: Core Lemma + certificates in (referees M, N running); wanted: explicit all-J core families for A=3, A=4. Was: same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
 4. Literature: Morgan's MSc thesis (Memorial 2001) and the Sethuraman-Jesintha papers (author is trying to get PDFs).
 5. Sum game (board report): prove every tree has a sum-game labelling; literature check on k-graceful / alpha-type.
 6. Write the full reduction (iff, any stem length) and the S(2,3,2) lemma into the README (two referees done).
