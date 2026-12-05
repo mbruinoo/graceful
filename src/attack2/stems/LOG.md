@@ -113,7 +113,28 @@ leaf count that together allow only M = 3. Details in the k3 report, section 5.
 * Observation (n <= 28): no traps. Every reachable position with a legal move can be completed.
 * Random play gives trees like random recursive trees (hubs at the two ends of the row), not like uniform trees.
 
+## 2026-12-05, unit 2 (end): longer stems, and a reduction that ties the day's results together
+
+Helper report saved verbatim: `../explore/longstems/REPORT.md`.
+
+**Reduction (argument written, awaiting referees).** The opening "a hub at 0, its leaves on top, then walk down its
+stem" works for `S(K,A,M)` if and only if `S(K-1,A,M)` has a growth placement with its centre at label 0. (The walk is
+forced; what is left is one interval of cells with the centre just outside it, which is the smaller tree.)
+
+So the whole family comes down to one question: **does `S(J,A,M)` have a growth placement with the centre at 0?**
+* Theorem K3 (Rule U) is exactly such a placement for J=3, A=2; Theorems K4 and K5 are the opening applied to
+  centre-at-0 placements of J=3 and J=4.
+* A=3, A=4: the opening works for every K=2..6, M=1..6 except `S(3,3,2)` (none; hand case analysis written) and two
+  undecided cells `S(6,3,6)`, `S(6,4,6)`.
+* Closed forms with the centre at 0, checked by the helper to M=100: `S(2,4,M)` all M; `S(2,3,M)`, `S(3,3,M)`,
+  `S(3,4,M)` for M >= 3. Coordinator's own checker: `S(2,4,M)` M=1..300 and `S(3,3,M)` M=3..300 pass.
+  Shape: walks first, then two hubs two cells apart "zip" alternate cells, and one hub fills a solid block.
+* Two stems with the centre at 0 fail for A=2 (all M except 3) and for A >= 5 below a threshold in M (Observation, M <= 12).
+
 ## Next
+0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
+   placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches
+   (`../explore/longstems/stemsearch K 2 M e0`), and find the rule in J. Then A=3,4 (zipper shape).
 1. General K: hubs side by side dealing the middle cells works for K=3 (centre at 0, mids on top, hubs 2,3,4) and for
    K=4, 5 (hub at 0, centre at 1, hubs 3,4,5 / 3,4,5,8). Try the K=3 shape (centre 0, mids on top, hubs on 2..K+1) for
    K = 4..8 by search, and the K=4/5 shape for K = 6..8; find the rule for all K. This is the main line.
