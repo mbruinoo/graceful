@@ -1393,19 +1393,21 @@ re-enumerated these counts with their own code. The sequences of orders 4 and
 5 are `1:(7,8)L 2:(3,5)L 3:(1,4)U 4:(2,6)L` and
 `1:(9,10)L 2:(5,7)U 3:(1,4)U 4:(2,6)L 5:(3,8)L`.
 
-**Proposition 20.2 (argument written; one referee found no gap).** Call a graceful labelling of `S(J,2,M)`
+**Proposition 20.2 (Proved).** Call a graceful labelling of `S(J,2,M)`
 *layered* if the centre is at 0, the mids are the top `J` labels and the leaf
 lengths are exactly `1..JM`. Layered labellings exist only for
 `J ≡ 0, 1 (mod 4)`. (The growth condition is not used.)
 
 *Proof.* Each centre–mid length equals the mid's label, so those lengths are
-`JM+J+1..m` and the mid–hub lengths are `JM+1..JM+J`. Hubs and leaves fill
+`JM+J+1..m`; the leaf lengths are `1..JM`, so the mid–hub lengths are
+`JM+1..JM+J`. Hubs and leaves fill
 `1..JM+J`, so every mid is above its hub; summing `mid − hub` gives
 `Σ mids − Σ hubs = Σ_{k≤J}(JM+k)`, and with `Σ mids = Σ_{k≤J}(JM+J+k)` this is
 `Σ hubs = J²`. Then `Σ_leaves (leaf − hub) = Σ_{x≤JM+J} x − J² − M·J²`, while
-the leaf lengths sum to `JM(JM+1)/2 = Σ(leaf − hub) + 2D`, where `D` is the
-total length of the leaves lying below their hub. Solving, `D = J(J−1)/4`,
-which must be an integer. ∎
+the leaf lengths sum to `JM(JM+1)/2 = Σ(leaf − hub) + 2D`, where `D` is
+`Σ (hub − leaf)` over the leaves labelled below their hub. So
+`2D = JM(JM+1)/2 − (JM+J)(JM+J+1)/2 + J²(M+1) = (J² − J)/2`, i.e.
+`D = J(J−1)/4`, which must be an integer. ∎
 
 So for `J ≡ 2, 3 (mod 4)` the top has to be bent. The *hooked* families put
 the mids at `m, m−1, .., m−J+2` and `m−J`, with a leaf at `m−J+1`.
@@ -1488,8 +1490,9 @@ examined, in its general form for stems of any length, by referees A and B
 (`src/attack2/explore/centre0/coord_check.py`) confirms the `J = 3, 4, 5, 6,
 7, 9` formulas for `M = 1..300`.
 
-Proposition 20.2 was reconstructed and checked by referee D only (with an
-exhaustive search of small cases agreeing); it needs a second referee.
+Proposition 20.2 was examined by referees D and H
+(`src/attack2/referee_stems_H/REPORT.md`); neither found a gap, and an
+exhaustive search of small cases agrees.
 
 *See it.* Each rule can be stepped through bracket by bracket in
 `web/rules.html`.
@@ -1713,3 +1716,24 @@ no formula yet. Longer stems. *Literature.* Not found in the sources
 searched (`src/attack2/explore/allJ/REPORT.md` §4); Morgan's MSc thesis
 "Gracefully labelled trees from Skolem and related sequences" (Memorial
 University, 2001) could not be opened and is the closest candidate.
+
+### Three stems: two more builds, and why the obvious opening fails
+
+Written out in `src/attack2/explore/k3/REPORT.md`; examined by referees C and
+H (`src/attack2/referee_stems_C/REPORT.md`, `referee_stems_H/REPORT.md`),
+neither of whom found a gap. Read that report with referee H's wording fixes.
+
+* **Rule U (Proved).** A second growth placement of `S(3,2,M)` with the centre
+  at 0 for every `M ≥ 2`, different from the `J = 3` family of Theorem 20.3
+  (same hub cells 2, 3, 4 and mid labels `m, m−1, m−3`, but two hubs take
+  alternate labels and the third a solid block). It fails at `M = 1`, where
+  label 5 would be used twice. It adds no new tree; it is a different build.
+* **Rule E (Proved).** For even `M ≥ 2`, a growth placement of `S(3,2,M)` in
+  which the unused labels form one run at every step: each bracket takes the
+  highest or the lowest free cell. *Observation* (`M = 2, 4, 6, 8`): up to
+  mirror it is the only such placement; odd `M` needs three runs
+  (*Observation*, the report's bound).
+* **The natural opening (Proved).** For three stems, the opening "hub at 0,
+  its leaves on the top labels, then walk down its stem" (the mid and the
+  centre are then forced) can be completed to a growth placement only at
+  `M = 3`, up to mirror. Searches agree for `M ≤ 40`.

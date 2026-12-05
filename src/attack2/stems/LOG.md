@@ -274,6 +274,13 @@ instance against the definition. Every new formula found goes in there.
   J in {3,6,7}); hub-at-0 placement for every K>=4, M>=2; legs-of-3 spiders for all K except K = 3 mod 4, K>=11.
 * "Next" item 0 is done.
 
+### Referee H (Opus), 5 Dec; report in `src/attack2/referee_stems_H/REPORT.md`
+
+* **No gap found** in Proposition 20.2, Rule U, Rule E, and the natural-opening argument (own code; M up to 400 for
+  the rules, own enumerator M <= 12, direct search M <= 40). Each now has two referees: README marks Proposition 20.2
+  Proved (wording fixes applied) and adds a subsection citing `explore/k3/REPORT.md` for Rule U, Rule E and the
+  natural opening as Proved. "Next" item 1 is done.
+
 ## Next
 0. When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

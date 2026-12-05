@@ -108,7 +108,7 @@ const RULES=[
   params:[{k:"M",name:"Leaves per hub",min:1,max:4,def:2}],
   build:({M})=>{const m=7*M+14,D=(c,lo,hi)=>R(lo,hi).map(t=>7*t+c);return{centre:0,stems:[
     {path:[m,10],leaves:D(6,1,M)},{path:[m-1,11],leaves:[12,...D(3,2,M)]},{path:[m-2,7],leaves:D(8,1,M)},{path:[m-3,5],leaves:[3,...D(7,1,M-1)]},{path:[m-4,2],leaves:D(2,1,M)},{path:[m-5,6],leaves:[1,...D(4,2,M)]},{path:[m-7,8],leaves:[4,...D(5,2,M)]}]}}},
- {id:"u3", title:"Three stems, centre at 0", status:"argument written; one referee found no gap",
+ {id:"u3", title:"Three stems, centre at 0", status:"Proved (README §20); two referees found no gap",
   blurb:"The centre takes label 0 and the three mids the top labels. The hubs sit side by side on 2, 3 and 4. Hubs 4 and 2 deal the labels above them alternately; hub 3 takes label 1 and the block under the mids.",
   params:[{k:"M",name:"Leaves per hub",min:2,max:8,def:4}],
   build:({M})=>{const m=3*M+6;return{centre:0,stems:[
@@ -123,7 +123,7 @@ const RULES=[
   params:[{k:"M",name:"Leaves per hub",min:1,max:6,def:3}],
   build:({M})=>{const m=5*M+10;return{centre:1,stems:[
     {path:[4*M+10,0],leaves:R(4*M+11,m)},{path:[4*M+9,8],leaves:R(9,4*M+5,4)},{path:[4*M+8,4],leaves:R(6,4*M+2,4)},{path:[4*M+7,5],leaves:[2,...R(12,4*M+4,4)]},{path:[4*M+6,3],leaves:R(7,4*M+3,4)}]}}},
- {id:"e3", title:"Three stems, one unbroken stretch (even hubs)", status:"argument written; one referee found no gap",
+ {id:"e3", title:"Three stems, one unbroken stretch (even hubs)", status:"Proved (README §20); two referees found no gap",
   blurb:"For an even number of leaves per hub, the unused labels stay in one stretch the whole way. It is the natural opening with one leaf of the hub at 0 moved to the middle label M/2 + 2, which is why it needs M even.",
   params:[{k:"M",name:"Leaves per hub (even)",min:2,max:8,def:4,step:2}],
   build:({M})=>{const m=3*M+6,x=M/2+2;return{centre:1,stems:[
