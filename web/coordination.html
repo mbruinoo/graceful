@@ -71,9 +71,9 @@ const UNITS=[
   summary:"Launched at the author's request. Counted as two runs against the cap. Results are not in yet and will be vetted before anything reaches the README.",
   self:["Chose the four questions and wrote the briefs","Will check each report before recording it"],
   agents:[
-   {model:"Opus", status:"running", task:"The build game across all trees at once: counts, dead ends, random play", result:""},
+   {model:"Opus", status:"done", task:"The build game across all trees at once: counts, dead ends, random play", result:"Counted all builds exactly up to 28 dots. The positions a build can pass through are few and follow a Catalan-number pattern. Dead ends exist from 10 dots on, but no position that still has a move is ever doomed (checked to 28). The coordinator recounted up to 16 dots and got the same numbers."},
    {model:"Opus", status:"done", task:"Closed formulas for 4 and 5 stems of length 2", result:"Found one explicit build for every hub size with four stems and one with five: the hubs sit side by side and deal the middle cells round-robin. Argument written; the coordinator re-checked both formulas with separate code for hub sizes 1 to 500. Awaiting two referees."},
-   {model:"Opus", status:"running", task:"Three stems: which openings work, and why the natural one fails", result:""},
+   {model:"Opus", status:"done", task:"Three stems: which openings work, and why the natural one fails", result:"Found an explicit build for three stems with any hub size from 2 up (centre at 0, hubs side by side on 2, 3, 4), a one-stretch build for even hub sizes, and an argument for why the natural opening only works at hub size 3. The coordinator re-checked both builds for hub sizes up to 500. Awaiting two referees."},
    {model:"Opus", status:"running", task:"Longer stems (length 3 and 4): first searches", result:""}
   ]}
 ];
