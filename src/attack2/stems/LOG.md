@@ -303,6 +303,11 @@ instance against the definition. Every new formula found goes in there.
   novelty claim.
 * Launched referees I (Opus) and J (Sonnet), 23:10 (counted as 1 run).
 
+### Referee J (Sonnet), 5 Dec; report in `src/attack2/referee_stems_J/REPORT.md`
+
+* Legs-of-3 rules (M=1 hooked Lemma, J=4s+3 family, J=4r+2 family both parities): **no gap found**; general-parameter
+  arguments written out (use for the README); own code passes J up to ~6000. One of two; Referee I still running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
