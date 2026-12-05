@@ -1,0 +1,156 @@
+<title>Rule Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: pick a rule, set its size, then watch it build: brackets on rails (home notation), the tape of used labels, and the tree, all coloured by stem */
+:root{
+  --bg:#f5f7f9; --panel:#ffffff; --fg:#17212b; --muted:#5d6b78; --line:#d5dce3; --rail:#e6ebf0; --accent:#1f5f8b; --ok:#2f6f4a; --bad:#a33b2a;
+  --g0:#1f5f8b; --g1:#b3541e; --g2:#2f7d5b; --g3:#7a4fa3; --g4:#a8324f; --g5:#6b6f1c; --centre:#17212b;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12181e; --panel:#1a222a; --fg:#e6ecf1; --muted:#98a6b3; --line:#2e3944; --rail:#232d37; --accent:#6fb3e0; --ok:#7fc79c; --bad:#ef8f7c;
+  --g0:#6fb3e0; --g1:#f0a36b; --g2:#7fd1a8; --g3:#c5a3ea; --g4:#f08aa3; --g5:#cfd36a; --centre:#e6ecf1; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12181e; --panel:#1a222a; --fg:#e6ecf1; --muted:#98a6b3; --line:#2e3944; --rail:#232d37; --accent:#6fb3e0; --ok:#7fc79c; --bad:#ef8f7c;
+  --g0:#6fb3e0; --g1:#f0a36b; --g2:#7fd1a8; --g3:#c5a3ea; --g4:#f08aa3; --g5:#cfd36a; --centre:#e6ecf1; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-block:26px 52px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-size:26px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:17px;font-weight:600;margin:0}
+p{margin:0;max-width:68ch}.muted{color:var(--muted)}
+.rules{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:500 14px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.row label{font-size:13px;color:var(--muted)} input[type=range]{accent-color:var(--accent);flex:1 1 160px;min-width:0}
+.scroll{overflow-x:auto} svg{display:block;width:100%;height:auto}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px} @media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap;color:var(--muted)}
+.say{min-height:3em} .ok{color:var(--ok);font-weight:600} .bad{color:var(--bad);font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg text{font-family:var(--mono);fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <h1>Watch a rule build its tree</h1>
+    <p class="muted">Each rule below is a formula found in this project for a whole family of trees. Pick one, choose a size, and step through: brackets go down longest first, each one touching exactly one new label. The page checks every instance it draws against the definition.</p>
+  </header>
+  <div class="rules" id="rules"></div>
+  <section class="panel">
+    <div class="row"><h2 id="title"></h2><span class="chip" id="status"></span></div>
+    <p id="blurb"></p>
+    <div class="row" id="params"></div>
+    <div class="row"><button id="play">Play</button><button id="back" aria-label="Step back">◀</button><button id="fwd" aria-label="Step forward">▶</button>
+      <input type="range" id="t" min="0" max="1" value="0" aria-label="Step"><span class="num muted" id="tcount"></span></div>
+    <div class="say" id="say"></div>
+    <div class="legend" id="legend"></div>
+    <div class="two">
+      <div class="scroll"><svg id="rails" role="img" aria-label="Brackets on rails above the labels"></svg></div>
+      <div><svg id="tree" role="img" aria-label="The tree being built"></svg></div>
+    </div>
+    <p class="muted" id="check" style="font-size:13.5px"></p>
+  </section>
+</div>
+<script>
+// ---------- helpers for writing rules ----------
+const R=(a,b,s=1)=>{const o=[];for(let x=a;x<=b;x+=s)o.push(x);return o};
+// a tree is {centre:label, stems:[{path:[labels from the centre outward, last = hub], leaves:[labels]}]}
+/* RULES-BEGIN (scheduled units add rules here: id, title, status, blurb, params, build) */
+const RULES=[
+ {id:"u3", title:"Three stems, centre at 0", status:"argument written; one referee found no gap",
+  blurb:"The centre takes label 0 and the three mids the top labels. The hubs sit side by side on 2, 3 and 4. Hubs 4 and 2 deal the labels above them alternately; hub 3 takes label 1 and the block under the mids.",
+  params:[{k:"M",name:"Leaves per hub",min:2,max:8,def:4}],
+  build:({M})=>{const m=3*M+6;return{centre:0,stems:[
+    {path:[m,2],leaves:[...R(6,2*M+2,2),m-4]},{path:[m-1,3],leaves:[1,...R(2*M+4,3*M+1),m-2]},{path:[m-3,4],leaves:R(5,2*M+3,2)}]}}},
+ {id:"k4", title:"Four stems: three hubs deal in threes", status:"two referees found no gap",
+  blurb:"One hub sits at 0 with its leaves on the top labels, then its mid, then the centre at 1. The other three hubs sit on 3, 4 and 5 and deal the middle labels round-robin, every third label each. One short bracket (2 to 4) and one mid fill the holes.",
+  params:[{k:"M",name:"Leaves per hub",min:1,max:7,def:3}],
+  build:({M})=>{const m=4*M+8;return{centre:1,stems:[
+    {path:[3*M+8,0],leaves:R(3*M+9,m)},{path:[3*M+7,3],leaves:R(8,3*M+5,3)},{path:[3*M+6,5],leaves:R(6,3*M+3,3)},{path:[3*M+4,4],leaves:[2,...R(7,3*M+1,3)]}]}}},
+ {id:"k5", title:"Five stems: four hubs deal in fours", status:"two referees found no gap",
+  blurb:"The same opening, then four hubs on 3, 4, 5 and 8 deal every fourth label each. The mids form a solid block just under the first hub's leaves.",
+  params:[{k:"M",name:"Leaves per hub",min:1,max:6,def:3}],
+  build:({M})=>{const m=5*M+10;return{centre:1,stems:[
+    {path:[4*M+10,0],leaves:R(4*M+11,m)},{path:[4*M+9,8],leaves:R(9,4*M+5,4)},{path:[4*M+8,4],leaves:R(6,4*M+2,4)},{path:[4*M+7,5],leaves:[2,...R(12,4*M+4,4)]},{path:[4*M+6,3],leaves:R(7,4*M+3,4)}]}}},
+ {id:"e3", title:"Three stems, one unbroken stretch (even hubs)", status:"argument written; one referee found no gap",
+  blurb:"For an even number of leaves per hub, the unused labels stay in one stretch the whole way. It is the natural opening with one leaf of the hub at 0 moved to the middle label M/2 + 2, which is why it needs M even.",
+  params:[{k:"M",name:"Leaves per hub (even)",min:2,max:8,def:4,step:2}],
+  build:({M})=>{const m=3*M+6,x=M/2+2;return{centre:1,stems:[
+    {path:[m-M+1,0],leaves:[...R(m-M+2,m),x]},{path:[m-M,M+4],leaves:R(3,M+3).filter(c=>c!==x)},{path:[m-M-1,2],leaves:R(M+5,m-M-2)}]}}},
+ {id:"z33", title:"Longer stems: the zipper", status:"observation, checked to 300 leaves per hub",
+  blurb:"Three stems of length 3 with the centre at 0. The walks down the stems go first. Then two hubs two labels apart take alternate labels like a zipper, and the third hub fills a solid block.",
+  params:[{k:"M",name:"Leaves per hub",min:3,max:7,def:4}],
+  build:({M})=>{const N=3*M+9;return{centre:0,stems:[
+    {path:[N,4,N-5],leaves:[5,6,...R(2*M+3,3*M)]},{path:[N-1,7,N-6],leaves:[...R(9,2*M+1,2),3*M+1,3*M+2,3*M+6]},{path:[N-2,1,N-4],leaves:[2,3,...R(8,2*M+2,2)]}]}}}
+];
+/* RULES-END */
+
+// ---------- engine ----------
+const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const COL=g=>g<0?"var(--centre)":`var(--g${g%6})`;
+function expand(T){ // -> vertices {l,g,role,parent}, edges {a,b,len,g,child}
+  const V=[{l:T.centre,g:-1,role:"the centre",parent:null}],E=[];
+  T.stems.forEach((s,g)=>{let prev=T.centre;s.path.forEach((x,i)=>{const hub=i===s.path.length-1;V.push({l:x,g,role:hub?"a hub":"a stem vertex",parent:prev});E.push({a:prev,b:x,g});prev=x});
+    s.leaves.forEach(x=>{V.push({l:x,g,role:"a leaf",parent:prev});E.push({a:prev,b:x,g})})});
+  E.forEach(e=>e.len=Math.abs(e.a-e.b));E.sort((p,q)=>q.len-p.len);return{V,E,m:E.length};
+}
+function verify({V,E,m}){ // the definition, nothing else
+  const labs=V.map(v=>v.l).sort((a,b)=>a-b);if(labs.some((x,i)=>x!==i)||labs.length!==m+1)return"labels are not 0.."+m+" once each";
+  if(E.some((e,i)=>e.len!==m-i))return"bracket lengths are not "+m+"..1 once each";
+  const seen=new Set([E[0].a,E[0].b]);if(E[0].len!==m)return"no bracket from 0 to "+m;
+  for(let i=1;i<m;i++){const e=E[i],sa=seen.has(e.a),sb=seen.has(e.b);if(sa===sb)return"bracket "+e.len+" does not touch exactly one new label";seen.add(e.a);seen.add(e.b)}
+  return"";
+}
+let rule=RULES[0],P={},G=null,t=0,timer=null;
+function drawRails(){
+  const svg=$("rails"),{E,m,V}=G;svg.textContent="";const dx=Math.max(14,Math.min(26,640/(m+1))),rh=Math.max(5,Math.min(9,300/m)),px=22,top=8,base=top+m*rh+12,W=px*2+m*dx,H=base+52;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.minWidth=Math.min(W,520)+"px";
+  const X=l=>px+l*dx,Y=len=>top+(m-len)*rh,used=new Set();
+  E.forEach((e,i)=>{if(i<t){used.add(e.a);used.add(e.b)}});
+  for(let i=0;i<m;i++){const e=E[i],lo=Math.min(e.a,e.b),hi=Math.max(e.a,e.b),on=i<t,now=i===t-1;
+    el("line",{x1:X(0),x2:X(m),y1:Y(e.len),y2:Y(e.len),stroke:"var(--rail)","stroke-width":1},svg);
+    if(on)el("path",{d:`M${X(lo)},${base-7} V${Y(e.len)} H${X(hi)} V${base-7}`,fill:"none",stroke:COL(e.g),"stroke-width":now?3:1.6,"stroke-opacity":now?1:.75,"stroke-linejoin":"round"},svg)}
+  const byL={};V.forEach(v=>byL[v.l]=v);
+  for(let l=0;l<=m;l++){const v=byL[l],u=used.has(l);
+    el("circle",{cx:X(l),cy:base,r:Math.min(6,dx/2.6),fill:u?COL(v.g):"var(--panel)",stroke:u?COL(v.g):"var(--line)","stroke-width":1.4},svg);
+    if(m<=34||l%2===0||l===m){const tx=el("text",{x:X(l),y:base+17,"text-anchor":"middle","font-size":Math.min(11,dx*.62)},svg);tx.textContent=l}
+    el("rect",{x:X(l)-dx/2+1,y:base+25,width:dx-2,height:9,rx:1.5,fill:u?COL(v.g):"var(--rail)","fill-opacity":u?.85:1},svg)}
+  const cap=el("text",{x:px-dx/2+1,y:base+45,"font-size":10},svg);cap.textContent="tape: labels used so far";
+}
+function drawTree(){
+  const svg=$("tree"),{V,E}=G;svg.textContent="";const kids={},by={};V.forEach(v=>{by[v.l]=v;if(v.parent!==null)(kids[v.parent]=kids[v.parent]||[]).push(v.l)});
+  const pos={};let lx=0,maxD=0;(function place(l,d){maxD=Math.max(maxD,d);const ch=kids[l]||[];if(!ch.length){pos[l]=[lx++,d];return}ch.forEach(c=>place(c,d+1));pos[l]=[ch.reduce((s,c)=>s+pos[c][0],0)/ch.length,d]})(V[0].l,0);
+  const W=420,H=Math.max(200,70*maxD+50),mx=16,sx=(W-2*mx)/Math.max(1,lx-1),sy=(H-44)/Math.max(1,maxD),Pt=l=>[mx+pos[l][0]*sx,22+pos[l][1]*sy];
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const used=new Set();E.forEach((e,i)=>{if(i<t){used.add(e.a);used.add(e.b)}});
+  E.forEach((e,i)=>{const a=Pt(e.a),b=Pt(e.b),on=i<t;el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:on?COL(e.g):"var(--line)","stroke-width":i===t-1?3:1.5,"stroke-dasharray":on?"":"3 3"},svg)});
+  const r=Math.max(5,Math.min(10,sx*.45)),fs=Math.max(6.5,Math.min(10,r*1.05));
+  V.forEach(v=>{const p=Pt(v.l),u=used.has(v.l);el("circle",{cx:p[0],cy:p[1],r,fill:u?COL(v.g):"var(--panel)",stroke:u?COL(v.g):"var(--line)","stroke-width":1.3},svg);
+    if(u){const tx=el("text",{x:p[0],y:p[1],"text-anchor":"middle","dominant-baseline":"central","font-size":fs},svg);tx.textContent=v.l;tx.style.fill="var(--panel)"}});
+}
+function go(x){const{E,m,V}=G;t=Math.max(0,Math.min(m,x));$("t").value=t;$("tcount").textContent=`${t} / ${m}`;
+  const by={};V.forEach(v=>by[v.l]=v);let s;
+  if(t===0)s=`<b>${m+1} labels, ${m} brackets.</b> Nothing placed yet. Press play, or step.`;
+  else{const e=E[t-1];if(t===1)s=`Bracket <b class="num">${e.len}</b>, the longest, joins <span class="num">${Math.min(e.a,e.b)}</span> and <span class="num">${Math.max(e.a,e.b)}</span>: ${by[e.a].role} and ${by[e.b].role}.`;
+    else{const seen=new Set();E.slice(0,t-1).forEach(q=>{seen.add(q.a);seen.add(q.b)});const old=seen.has(e.a)?e.a:e.b,nw=old===e.a?e.b:e.a;
+      s=`Bracket <b class="num">${e.len}</b> stands on <span class="num">${old}</span> (${by[old].role}) and brings in <span class="num">${nw}</span>, ${by[nw].role}.`+(t===m?' <span class="ok">Every label is used.</span>':"")}}
+  $("say").innerHTML=s;drawRails();drawTree()}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="Play"}
+function rebuild(){stop();const T=rule.build(P);G=expand(T);const err=verify(G);$("t").max=G.m;
+  $("legend").innerHTML=`<span><span class="sw" style="background:var(--centre)"></span>centre</span>`+T.stems.map((s,g)=>`<span><span class="sw" style="background:${COL(g)}"></span>stem ${g+1}: hub at <span class="num">${s.path[s.path.length-1]}</span></span>`).join("");
+  $("check").innerHTML=err?`<span class="bad">This instance fails the definition:</span> ${err}.`:`<span class="ok">Checked.</span> This instance has labels 0 to ${G.m} once each, one bracket of each length, and every bracket after the first touches exactly one new label.`;
+  go(0)}
+function pick(r){rule=r;P={};document.querySelectorAll("#rules button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===r.id));
+  $("title").textContent=r.title;$("status").textContent=r.status;$("blurb").textContent=r.blurb;
+  $("params").innerHTML=r.params.map(p=>`<label for="p-${p.k}">${p.name}</label><input type="range" id="p-${p.k}" min="${p.min}" max="${p.max}" step="${p.step||1}" value="${p.def}"><span class="num" id="v-${p.k}">${p.def}</span>`).join("");
+  r.params.forEach(p=>{P[p.k]=p.def;$("p-"+p.k).oninput=e=>{P[p.k]=+e.target.value;$("v-"+p.k).textContent=P[p.k];rebuild()}});rebuild()}
+$("rules").innerHTML=RULES.map(r=>`<button id="r-${r.id}" data-id="${r.id}" aria-pressed="false">${r.title}</button>`).join("");
+$("rules").onclick=e=>{const b=e.target.closest("button");if(b)pick(RULES.find(r=>r.id===b.dataset.id))};
+$("back").onclick=()=>{stop();go(t-1)};$("fwd").onclick=()=>{stop();go(t+1)};$("t").oninput=e=>{stop();go(+e.target.value)};
+$("play").onclick=()=>{if(timer)return stop();if(t>=G.m)go(0);$("play").textContent="Pause";timer=setInterval(()=>{if(t>=G.m)return stop();go(t+1)},450)};
+pick(RULES[0]);go(Math.min(G.m,9));
+</script>

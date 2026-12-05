@@ -1,0 +1,24 @@
+M=6 total(labelled stems)=8820  up-to-aut=1470  natural(j=M, labelled)=0  minMaxRuns=1  oneRun(labelled)=12
+   opening 0@0,1@m : 2436 (/6=406)
+   opening 1@0,0@m : 2436 (/6=406)
+   opening 1@0,2@m : 276 (/6=46)
+   opening 2@0,1@m(own mid) : 276 (/6=46)
+   opening 2@0,3@m(own leaf) : 1698 (/6=283)
+   opening 3@0,2@m : 1698 (/6=283)
+time 0s
+M=7 total(labelled stems)=24660  up-to-aut=4110  natural(j=M, labelled)=0  minMaxRuns=3  oneRun(labelled)=0
+   opening 0@0,1@m : 9198 (/6=1533)
+   opening 1@0,0@m : 9198 (/6=1533)
+   opening 1@0,2@m : 972 (/6=162)
+   opening 2@0,1@m(own mid) : 972 (/6=162)
+   opening 2@0,3@m(own leaf) : 2160 (/6=360)
+   opening 3@0,2@m : 2160 (/6=360)
+time 4s
+M=8 total(labelled stems)=88896  up-to-aut=14816  natural(j=M, labelled)=0  minMaxRuns=1  oneRun(labelled)=12
+   opening 0@0,1@m : 31992 (/6=5332)
+   opening 1@0,0@m : 31992 (/6=5332)
+   opening 1@0,2@m : 1968 (/6=328)
+   opening 2@0,1@m(own mid) : 1968 (/6=328)
+   opening 2@0,3@m(own leaf) : 10488 (/6=1748)
+   opening 3@0,2@m : 10488 (/6=1748)
+time 12s

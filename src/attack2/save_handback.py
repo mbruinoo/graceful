@@ -5,7 +5,7 @@ key,out=sys.argv[1],sys.argv[2]; got=None
 def walk(o):
     global got
     if isinstance(o,str):
-        if key in o and 'agent-message' in o: got=o
+        if key in o and '[Subagent hand-back]' in o and 'save_handback' not in o and (got is None or len(o)>len(got)): got=o
     elif isinstance(o,dict):
         for v in o.values(): walk(v)
     elif isinstance(o,list):

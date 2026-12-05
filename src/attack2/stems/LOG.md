@@ -149,6 +149,21 @@ counts on 34 small cases. Asks for: the walk's inequalities written out in the r
 from the helper reports until both referees are in. Report: `../referee_stems_B/REPORT.md`. Save later hand-backs with
 `python3 ../save_handback.py "<first line>" <path>`.
 
+**Referee A (Opus), returned 5 Dec:** NO GAP FOUND on Theorems K4, K5, the reduction (all A >= 2; walk positions and
+free interval written out for general A; brute-force counts of "opening on S(K,A,M)" and "centre at 0 on S(K-1,A,M)"
+equal in every case run), and the S(2,3,2) case analysis. Same wording requests as referee B. `../referee_stems_A/REPORT.md`.
+**Referee C (Opus), returned 5 Dec:** NO GAP FOUND on Theorem K3 (Rule U), Rule E (one run), the parity lemma, and the
+natural-opening argument (own exhaustive search: completions only at M=3 for M <= 40). `../referee_stems_C/REPORT.md`.
+
+**Status after unit 3 referees.** Two independent referees, no gap: Theorem K4, Theorem K5, the Reduction, and
+"S(2,3,2) has no growth placement with the centre at 0". These become **Proved** once the write-up is in the README
+(or a file it cites) with the referees' requested wording fixes (walk inequalities, WLOG remark). One referee so far:
+Theorem K3, Rule E, natural-opening failure; they need a second referee.
+
+**Rule viewer.** `web/rules.html` (published) animates any rule: add an entry to its RULES block
+({id, title, status, blurb, params, build -> {centre, stems:[{path, leaves}]}}) and republish; the page verifies each
+instance against the definition. Every new formula found goes in there.
+
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
    placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches
@@ -158,7 +173,8 @@ from the helper reports until both referees are in. Report: `../referee_stems_B/
    K = 4..8 by search, and the K=4/5 shape for K = 6..8; find the rule for all K. This is the main line.
 1a. Per-tree version of the game's state space: the reachable used-sets are few (ballot numbers). Can "which trees
    can be completed from this used set" be organised on that lattice? Look for an induction on it.
-1b. Write `../explore/k45/REPORT.md` from the helper's argument and send Theorems K4, K5 to two referees.
+1b. README section 20 "Stems ending in hubs": write up Theorems K4, K5, the Reduction and the S(2,3,2) lemma with the
+   referees' fixes; mark Proved. Add K3 / Rule E once a second referee has reported (launch one).
 1c. Literature check for S(K,2,M) (edge search / "banana trees" / "firecrackers" / regular bamboo and olive trees).
 2. Referees for Theorems K3, K4, K5 and Rule E (two each, independent, not told the expected verdict).
 3. General K: is there one opening that works for all K >= 4, with a rule depending on parities of K and M?
