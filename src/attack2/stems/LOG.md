@@ -396,6 +396,14 @@ instance against the definition. Every new formula found goes in there.
 * No all-J family yet. Dead ends kept in the report (exact layering, A -> A+2 lift, reuse of A=2 hub sets, templates).
 * Sent to referees M (Opus) and N (Sonnet).
 
+### Referee N (Sonnet), 5 Dec: Core Lemma
+
+* `src/attack2/referee_stems_N/REPORT.md`: **no gap found** in the Core Lemma (labels, lengths, decrease; (O) sufficient and
+  not redundant; k=1 and A=1 cases automatic) or in Prop. 2's sums. Wording: Prop. 2 is about this core form, not about
+  S(J,3,1) itself; "leaves with u_f < u_h"; sigma need not be an integer. Confirms the A=4 range is J=3..22, 24, 26
+  (so via Lemma 20.4: K = 4..23, 25, 27). Own code: 2460 certificate trees, 300 negative controls, small exhaustive enumeration.
+* Waiting for referee M before anything is marked Proved.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
