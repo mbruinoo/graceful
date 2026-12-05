@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:14, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:15, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -107,7 +107,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"The sum game: does it build every tree? Prove it or find the smallest tree it misses", result:"It builds every tree on up to 23 vertices. But the statement turns out to contain three conjectures that are open in print (odd harmonious, bigraceful, k-graceful trees), so it is not the shortcut it looked like. Kept: the game never gets stuck, and every leaf can be added last (checked to 19 vertices)."},
    {model:"Opus", status:"done", task:"Hubs of unequal size, then hubs that carry hubs", result:"A new tool: a row of new leaves can be inserted at a seam of an existing build. With today's builds as the base, this gives unequal hubs whenever the sizes pair up symmetrically (all two-size cases for an odd number of stems). Hubs carrying hubs: works for ten small shapes, every hub size; no general formula yet. Arguments written, referees next."},
-   {model:"Opus", status:"running", task:"Do today's builds keep the unused labels tidy (rule 33)? Try to settle the undecided large trees", result:""}]}
+   {model:"Opus", status:"running", task:"Do today's builds keep the unused labels tidy (rule 33)? Try to settle the undecided large trees", result:""}]},
+ {id:6, when:"5 Dec 22:51", title:"Referees for unequal hubs, and a second literature search",
+  summary:"Stems of length two are finished and Proved: every number of stems, every hub size. This unit sends the unequal-hubs argument to two referees and looks for prior work now that the link to Skolem sequences is known.",
+  self:["Wrote the legs-of-3 theorems into README section 20 after their second referee","Recorded the sum-game and unequal-hubs reports"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee K: row insertion and unequal hubs", result:""},
+   {model:"Sonnet", status:"running", task:"Referee L: row insertion and unequal hubs", result:""},
+   {model:"Opus", status:"running", task:"Prior work: Skolem sequences and graceful trees, spiders with equal legs", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

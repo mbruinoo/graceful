@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 14** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 15** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -348,6 +348,14 @@ instance against the definition. Every new formula found goes in there.
 * Dead ends kept in the report: mids dropped early (parity obstruction), pumping single hubs, two-offset bases.
 * Coordinator re-ran the helper's `theorem_a.py`: 878 exhaustive + 1840 random cases pass. Not recoded.
 * TO DO next unit: two referees for Lemmas U0-U3 + Theorem A (+ Props A0, N2, B1, B2); own-code check.
+
+### Unit 6 (scheduled, 5 Dec 22:51 UTC)
+
+* Count 14 -> 15. Still running from earlier units: `explore/stems3/` (longer stems), `explore/rule33/` (F33 trees).
+* Launched: Referee K (Opus) and Referee L (Sonnet) on the row-insertion lemmas and Theorem A (unequal hubs);
+  literature helper (Opus, `explore/literature2/`) on the Skolem connection: Morgan's thesis and Morgan-Rees,
+  spiders with equal legs, O'Keefe/Shalaby hooked Skolem sequences vs ours, edge search since 2003.
+* Nothing returned yet at the time of writing.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
