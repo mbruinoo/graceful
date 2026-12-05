@@ -1936,3 +1936,131 @@ neither of whom found a gap. Read that report with referee H's wording fixes.
   its leaves on the top labels, then walk down its stem" (the mid and the
   centre are then forced) can be completed to a growth placement only at
   `M = 3`, up to mirror. Searches agree for `M ≤ 40`.
+
+## 21. Inserting a row: hubs of unequal size
+
+**Result.** A finished build can be widened: at a *seam*, a block of new
+labels can be inserted with one new leaf on each of a chosen set of hubs, and
+the result is again a growth placement. Applied to the builds of §20 this
+gives banana trees with hubs of different sizes whenever the sizes are
+arranged symmetrically.
+
+`B(M_1..M_J)` is the tree: centre, `J` mids, hub `i` joined to mid `i` and
+carrying `M_i` leaves (a banana tree; graceful by Sethuraman and Jesintha
+2009, **Classical**). All placements here have the centre at 0.
+
+**Definition.** A *seam* of a placement is a pair `(p, τ)` such that every
+hub is `≤ p`, and an edge has its upper end `> p` exactly when its length is
+`> τ`. Its *offset* is `c = p − τ`.
+
+**Lemma 21.1 (Proved).** At a seam, `c = J − q`, where `q` is the number of
+mids `≤ p`. (Growth is not used.)
+
+*Proof.* The edges with both ends `≤ p` are those with upper end `≤ p`, i.e.
+the `τ` edges of length `≤ τ`. In the forest induced on `[0, p]`: every leaf
+`≤ p` lies with its hub; a mid `≤ p` joins the centre to its hub; a hub whose
+mid is `> p` heads its own component. So there are `1 + (J − q)` components,
+and `τ = (p + 1) − (1 + J − q)`. ∎
+
+**Lemma 21.2 (row insertion; Proved).** Let `(p, τ)` be a seam with offset
+`c`. Let `b_1..b_k` be hubs (repeats allowed) whose mids are `> p`, and let
+`σ, π` be bijections of `[1, k]` with `π(i) − σ(i) = b_i − c`. Shift every
+label `> p` up by `k` and add a leaf of `b_i` at label `p + π(i)`. The result
+is a growth placement; `(p, τ)` and `(p + k, τ + k)` are seams of it; and
+every other seam survives (shifted by `k` if it lay above `p`).
+
+*Proof.* *Lengths.* Every edge meets the centre (at 0) or a hub, all `≤ p`,
+so an edge with upper end `> p` has lower end `≤ p` and gains exactly `k`;
+edges with upper end `≤ p` are unchanged. So old lengths `≤ τ` stay and old
+lengths `> τ` move to `(τ + k, m + k]`. New leaf `i` has length
+`p + π(i) − b_i = τ + σ(i)`; these fill `(τ, τ + k]`. The new labels
+`p + π(i)` fill `(p, p + k]`.
+*Growth.* The map `ℓ ↦ ℓ` (`ℓ ≤ τ`), `ℓ ↦ ℓ + k` (`ℓ > τ`) is strictly
+increasing, so decreasing paths stay decreasing. A new leaf has length
+`≤ τ + k`, and its hub's mid–hub edge crossed `p`, so it is now `> τ + k`.
+(This is where "mid `> p`" is needed.) Apply Theorem 7.
+*Seams.* Write `ℓ'` for new lengths. (a) `(p, τ)`: old edges with upper end
+`≤ p` are unchanged, `ℓ ≤ τ`; old edges with upper end `> p` have
+`ℓ' > τ + k`; new leaves have upper end `> p` and `ℓ' > τ`.
+(b) `(p + k, τ + k)`: old edges with upper `≤ p` keep `ℓ ≤ τ`; old edges with
+upper `> p` now have upper `> p + k` and `ℓ' > τ + k`; new leaves have upper
+`≤ p + k` and `ℓ' ≤ τ + k`. (c) An old seam `(p', τ')` with `p' < p` has
+`τ' ≤ τ`: edges with upper `≤ p'` are unchanged; edges with upper `> p'` had
+`ℓ > τ'` and only grow; new leaves have upper `> p'` and `ℓ' > τ ≥ τ'`.
+(d) An old seam with `p' > p` has `τ' ≥ τ`; take `(p' + k, τ' + k)`: an old
+edge with upper end `u ≤ p` has `ℓ ≤ τ ≤ τ' + k`; with `p < u ≤ p'` it has
+new upper `≤ p' + k` and `ℓ' = ℓ + k ≤ τ' + k`; with `u > p'` it has new
+upper `> p' + k` and `ℓ' > τ' + k`; new leaves have upper `≤ p' + k` and
+`ℓ' ≤ τ' + k`. ∎
+
+**Lemma 21.3 (the §20 builds have a seam of offset `J`; Proved).** The
+placements of Theorems 20.6 and 20.7 have the seam `(2J, J)`: `[1, 2J]` is
+exactly the hubs and the `J` first leaves, whose lengths are `1..J` (also in
+the hooked case, two on hub `J+1` and none on hub `J`), and all dealt leaves
+and mids are `> 2J`. Theorem 20.3's `J = 3` family has the seam `(5, 2)` and
+its `J = 6` family the seam `(10, 4)`, both of offset `J`, for every
+`M ≥ 1`. (Its `J = 7` family has only the trivial seam.)
+
+**Lemma 21.4 (explicit rows; Proved).** For hubs at shifts `t = b − c`:
+*full interval* `t ∈ [−r, r]` (`k = 2r+1`): `σ = t+1, π = 2t+1` for
+`t ≥ 0`; `σ = t+2r+2, π = 2t+2r+2` for `t < 0`. *Punctured interval*
+`[−r, r] ∖ {0}` (`k = 2r`): `σ = t, π = 2t` for `t > 0`;
+`σ = t+2r+1, π = 2t+2r+1` for `t < 0`. In each case `σ` and `π` are
+bijections of `[1, k]` (`π` takes the odd numbers on one half and the even
+numbers on the other) and `π − σ = t`.
+
+**Theorem 21.5 (unequal hubs; Proved).** Let `J ≥ 3`, let the distinct hub
+sizes be `v_1 > … > v_r` with multiplicities `n_1..n_r`. Then
+`B(M_1..M_J)` has a growth placement with the centre at 0 if
+(a) `J` is odd and exactly one `n_j` is odd, with `v_r ≥ 2` when
+`J ≡ 3 (mod 4)` and `J ≥ 7`; or
+(b) `J ≡ 0 (mod 4)` or `J = 6`, and every `n_j` is even.
+
+*Proof.* Hub shifts `h − J` of the §20 bases (Theorem 20.8): Families 1 and 3
+have `H = [k+1, 3k+1]`, `J = 2k+1`, shifts `[−k, k]` (full); Family 2 has
+`H = [k, 3k] ∖ {2k}`, `J = 2k`, shifts `[−k, k] ∖ {0}` (punctured); `J = 3`:
+`[−1, 1]`; `J = 6`: `[−3, 3] ∖ {0}`. (Family 4, `J ≡ 2 mod 4`, `J ≥ 10`, is
+not an interval, which is why it is not covered.) Put
+`N_j = n_1 + … + n_j` and let `U_j` be the punctured interval of radius
+`N_j/2` if `N_j` is even, the full interval of radius `(N_j − 1)/2` if odd.
+A full interval contains 0 and a punctured one does not, so
+`U_1 ⊂ … ⊂ U_r` exactly when no even `N_j` follows an odd one, which is
+condition (a) or (b); and `U_r` is the base's whole shift set. Start from
+the §20 placement of `S(J,2,v_r)`. For each `j < r` insert `v_j − v_{j+1}`
+rows on the hubs with shift in `U_j`, at the base's offset-`J` seam (Lemmas
+21.2–21.4; after each insertion `(p, τ)` is still a seam of offset `J` and
+every mid is still `> p`). A hub with shift in `U_j ∖ U_{j−1}` ends with
+`v_r + Σ_{i ≥ j}(v_i − v_{i+1}) = v_j` leaves, and there are `n_j` such
+hubs. ∎
+
+In particular, for odd `J` every pattern with at most two distinct sizes is
+covered (with smallest size `≥ 2` when `J ≡ 3 mod 4`, `J ≥ 7`).
+
+*Refereeing.* Lemmas 21.1–21.4 and Theorem 21.5: referees K and L
+(`src/attack2/referee_stems_K/REPORT.md`, `referee_stems_L/REPORT.md`), own
+implementations, no gap found. Machine support: all eligible size vectors in
+ranges up to `J = 17` and 5,000 random ones up to `J = 201` (K); 37,799
+insertions on all placements of 17 small bananas (K); 712 vectors (L).
+Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
+
+*Around the theorem.*
+* *Observation:* every size vector has a centre-0 growth placement for
+  `J = 3` (sizes `≤ 12`), `J = 4` (`≤ 7`), `J = 5` (`≤ 6`), `J = 6` (`≤ 5`),
+  `J = 7` (`≤ 4`) (`sweep.py`). For `J = 2`, 71 of the 136 pairs with sizes
+  `≤ 16` have none; smallest `(1,1)`.
+* *Not covered by the theorem:* `J ≡ 2 (mod 4)`, `J ≥ 10`; patterns whose
+  multiplicities do not nest (e.g. three distinct sizes at `J = 3`, where a
+  search finds placements but there is no rule).
+* *Hubs that carry hubs* (centre, `J` mids, `B` hubs per mid, `M` leaves per
+  hub): Lemma 21.2 applies unchanged, and with computer-found bases gives
+  every `M ≥ 1` for the ten pairs `(J,B)` = (2,2), (2,3), (3,2), (2,4),
+  (4,2), (3,3), (5,2), (2,5), (4,3), (3,4) (certificates in
+  `src/attack2/explore/unequal/jbm_bases.jsonl`; **Observation** plus the
+  lemma; no general formula). A fully layered top is impossible for
+  `B ≥ 2` (argument in the report; one referee, K, found no gap).
+* *Fails:* the report's claim that "cells `1..2K` hold the hubs and one leaf
+  each with lengths `1..K`" is impossible for `B ≥ 2`. Counterexample
+  (referee K): `(J,B,M) = (2,2,2)`, mids 13 (hubs 1, 2) and 14 (hubs 4, 7),
+  leaves `1:{3,9}`, `2:{5,11}`, `4:{8,10}`, `7:{6,12}`. The claim holds only
+  with the extra hypothesis `Σ hubs = K²`.
+* *Literature:* not checked for unequal-hub growth placements.

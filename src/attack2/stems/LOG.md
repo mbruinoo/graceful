@@ -376,6 +376,14 @@ instance against the definition. Every new formula found goes in there.
 * Still unopened: Sethuraman-Jesintha papers (author may get PDFs), Hajnal-Nagy 2010, Nowakowski-Whitehead 2001.
 * README §20 literature paragraph rewritten accordingly. "Next" item 4: Morgan done.
 
+### Referee K (Opus), 5 Dec; README §21 written
+
+* Referee K (`src/attack2/referee_stems_K/REPORT.md`): **no gap found** in U0-U3, Theorem A, A0, B1; N2 needs its
+  hypotheses stated; **B2 wrong as worded** (counterexample (2,2,2); holds only with sum of hubs = K^2). Wrote out
+  the full seam cases of U1. Own code: 37,799 insertions; Theorem A to J=201 random.
+* With referee L that makes two for U0-U3 + Theorem A: README §21 (Lemmas 21.1-21.4, Theorem 21.5) **Proved**.
+  B1 has one referee; B2 recorded as Fails; N2 not written into the README.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
