@@ -404,6 +404,15 @@ instance against the definition. Every new formula found goes in there.
   (so via Lemma 20.4: K = 4..23, 25, 27). Own code: 2460 certificate trees, 300 negative controls, small exhaustive enumeration.
 * Waiting for referee M before anything is marked Proved.
 
+### Referee M (Opus), 5 Dec; README §22 written
+
+* `src/attack2/referee_stems_M/REPORT.md`: **no gap found** in the Core Lemma (all A >= 1, q >= 0, R = 0 included).
+  Prop. 2 sums correct but it covers only all-leaves-on-top cores; **mixed cores exist for J = 4..11** (15 found,
+  `certs_A3q1_mixed.jsonl`), so S(J,3,1) centre-0 for J = 4..11. Coordinator re-checked these with coord_core.py
+  (480 placements) and the S(4,3,1) example by hand-script.
+* Two referees (M, N): README §22: Lemma 22.1 and Prop. 22.3 **Proved**; Cor. 22.2 Proved given the stored cores.
+  The lift to K = J+1 stems (general form of Lemma 20.4) is not yet in the README (Next item 6), so not stated there.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

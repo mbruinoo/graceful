@@ -2064,3 +2064,114 @@ Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
   leaves `1:{3,9}`, `2:{5,11}`, `4:{8,10}`, `7:{6,12}`. The claim holds only
   with the extra hypothesis `Σ hubs = K²`.
 * *Literature:* not checked for unequal-hub growth placements.
+
+## 22. Longer stems: a finite core at the two ends
+
+**Result.** For stems of any length `A`, a finite pattern at the two ends of
+the label line (a *core*) gives a growth placement of `S(J,A,M)` with the
+centre at 0 for every hub size `M ≥ q` at once. Cores have been found by
+computer for `A = 3` (`J = 4..37`) and `A = 4` (`J = 3..22, 24, 26`). There is
+no formula in `J` yet.
+
+`S(J,A,M)`: centre `w_0`, `J` stems `w_0 w_1 … w_A`, each hub `w_A` carrying
+`M` leaves; `m = J(A+M)`.
+
+**Coordinates.** `w_k` is *on top* if `k` is odd, *at the bottom* if `k` is
+even; a leaf may be on either side. A top vertex with label `x` has coordinate
+`u = m − x`; a bottom vertex has coordinate equal to its label; the centre is
+bottom coordinate 0. An edge between the two sides has length `m − (u + b)`;
+call `u + b` its *co-length*. An edge within one side has length equal to the
+difference of coordinates.
+
+**Core data** for `(J, A, q)`: for each stem, path coordinates `c_1..c_A`
+(`c_0 = 0`), `q` core leaves on the hub, each marked *same side* as the hub or
+*opposite*, and an offset `δ`. Let `s` be the total number of same-side
+leaves, `T` the number of top coordinates, `B = J(A+q) − T` the number at the
+bottom, `K = J(A+q) − s`. Hypotheses:
+
+* (T) the top coordinates are exactly `[0, T−1]`; (B) the bottom coordinates
+  are exactly `[1, B]`;
+* (S) the same-side leaf lengths `|c_A − c_f|` are exactly `[1, s]`;
+* (K) the co-lengths `c_{k−1} + c_k` (`1 ≤ k ≤ A`) and `c_A + c_f` (opposite
+  leaves) are exactly `[0, K−1]`;
+* (P) the offsets `δ` are exactly `[s+1, s+J]`, and the values `c_A + δ` are
+  exactly the next `J` coordinates on the hub's side: `[T, T+J−1]` if the hub
+  is on top, `[B+1, B+J]` if at the bottom;
+* (O) `c_k > c_{k−2}` for `3 ≤ k ≤ A`, and `c_f > c_{A−1}` for every opposite
+  leaf.
+
+**Lemma 22.1 (core lemma; Proved).** If core data exist for `(J, A, q)`, then
+for every `M ≥ q`: put `R = M − q`, give hub `i` the further leaves at
+coordinates `c_A + δ_i + Jt` (`t = 0..R−1`) on its own side, and turn
+coordinates into labels. The result is a growth placement of `S(J,A,M)` with
+the centre at 0.
+
+*Proof.* *Edges.* Sides alternate along a stem starting from the bottom
+centre, so every path edge joins the two sides; so does every opposite leaf.
+Same-side core leaves and the dealt leaves lie within one side. That is
+`JA + (Jq − s) + s + RJ = m` edges.
+*Labels.* Top coordinates `[0, T−1]` are labels `[m−T+1, m]`; bottom
+coordinates are labels `[1, B]`. By (P) the dealt coordinates fill the next
+`R` rows of `J` cells on the hub's side; as `m − T − RJ = B`, in either case
+they are the labels `[B+1, m−T]`.
+*Lengths.* (S) gives `[1, s]`. Dealt leaves have lengths `δ + Jt`, which by
+(P) are `[s+1, s+RJ]`. Co-lengths `[0, K−1]` give lengths `[m−K+1, m]`, and
+`m − K = s + RJ`.
+*Decrease.* On a stem, edge `k+1` is shorter than edge `k` exactly when
+`c_{k+1} > c_{k−1}`; for `k = 1` this is `c_2 > 0`, true for a bottom
+coordinate, and otherwise it is (O). The hub's parent edge has co-length
+`≤ K−1`, so length `≥ s + RJ + 1`, more than every same-side or dealt leaf.
+An opposite leaf is shorter than the parent edge exactly when
+`c_f > c_{A−1}` (automatic for `A = 1`), which is (O). Apply Theorem 7. ∎
+
+Theorem 20.6 (the hub-set rule) is the case `A = 2`, `q = 1`, `T = J`.
+
+*Worked core, `A = 3`, `J = 4`, `q = 2`.* Stems `(u_1, b_2, u_h; top leaf,
+bottom leaf; δ)`: `(1,5,8; 11,7; 5)`, `(4,1,9; 10,3; 6)`, `(3,4,5; 7,6; 7)`,
+`(0,2,6; 2,8; 8)`. At `M = 2` (`m = 20`) the stems are `0–19–5–12` with
+leaves 9, 7; `0–16–1–11` with 10, 3; `0–17–4–15` with 13, 6; `0–20–2–14`
+with 18, 8.
+
+**Corollary 22.2 (Proved, given computer-found cores).** `S(J,A,M)` has a
+growth placement with the centre at 0 for
+* `A = 3`, `J = 4..37`, every `M ≥ 2`; and `M = 1` for `J = 4..11, 16, 17`;
+* `A = 4`, `J = 3..22, 24, 26`, every `M ≥ 1`.
+
+Each case is Lemma 22.1 applied to a stored core
+(`src/attack2/explore/stems3/certs_A3.jsonl`, `certs_A4.jsonl`,
+`certs_A3q1.jsonl`; `src/attack2/referee_stems_M/certs_A3q1_mixed.jsonl`).
+The hypotheses are finite and were checked by three separately written
+programs, and the resulting placements against the tree definition for
+`M = q..100` (referee M). For other `J` the search timed out (`A = 3`:
+`J = 38, 39`; `A = 4`: `J = 23, 25, 27..30`); nothing is known to fail.
+Example with `M = 1`: `S(4,3,1)`, stems `0–16–5–10–8`, `0–12–2–6–7`,
+`0–13–4–11–14`, `0–15–1–9–3`.
+
+**Proposition 22.3 (Proved).** A core for `A = 3`, `q = 1` *in which every
+core leaf is on top* exists only if `J ≡ 0, 1 (mod 8)`.
+
+*Proof.* Stems `(u_1, b_2, u_h; u_f)`, `b_2` a permutation of `[1, J]`,
+`T = 3J`, `s = J`. (P): `Σu_h = Σ[3J,4J−1] − Σ[J+1,2J] = 2J² − J`. (K):
+`2Σu_1 + 2Σb_2 + Σu_h = Σ[0,3J−1]`, so `Σu_1 = 3J(J−1)/4`. (T):
+`Σu_f = (7J² + J)/4`, so `Σ(u_f − u_h) = (5J − J²)/4`. With
+`Σ|u_f − u_h| = J(J+1)/2` by (S), the sum of `u_h − u_f` over leaves with
+`u_f < u_h` is `3J(J−1)/8`, an integer. ∎
+
+This restricts one core form only: cores with leaves on both sides exist for
+`J = 4..11` (referee M), which is where `M = 1` in Corollary 22.2 comes from.
+
+*Refereeing.* Lemma 22.1 and Proposition 22.3: referees M and N
+(`src/attack2/referee_stems_M/REPORT.md`, `referee_stems_N/REPORT.md`), own
+implementations, no gap found; exhaustive comparison of "hypotheses hold"
+against the tree definition on 34 small `(J, A, q)` (M) and 5,338 + 300
+negative controls. Found by a helper
+(`src/attack2/explore/stems3/REPORT.md`, which also records the dead ends:
+exact layering of the zigzag, a lift from `A` to `A+2`, reuse of the `A = 2`
+hub sets, affine templates in `J`).
+
+*Open.* Explicit cores for every `J` (`A = 3`, `A = 4`); a rule in `A`
+(cores found for `A = 5, 6` only at `J ≤ 5`); `S(3,3,M)` small cases and
+`S(2,3,2)`, which has no centre-0 placement. *Literature:* the trees are
+symmetrical trees, graceful by Bermond and Sotteau (**Classical**); growth
+placements of them were not found in print in the searches of §20, and no
+separate search was made for this section.
