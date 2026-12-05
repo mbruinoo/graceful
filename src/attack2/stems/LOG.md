@@ -357,6 +357,13 @@ instance against the definition. Every new formula found goes in there.
   spiders with equal legs, O'Keefe/Shalaby hooked Skolem sequences vs ours, edge search since 2003.
 * Nothing returned yet at the time of writing.
 
+### Referee L (Sonnet), 5 Dec; report in `src/attack2/referee_stems_L/REPORT.md`
+
+* Lemmas U0-U3 and Theorem A (unequal hubs): **no gap found**; wrote out U0 and the full "Seams" part of U1; own
+  implementation built and verified 712 size vectors (J=3..13) and agreed exactly with the eligibility rule.
+* Fixes: seam is (5,2) for J=3 and (10,4) for J=6 (offset J in all cases); "exactly one n_j odd" for odd J; the
+  two-sizes claim needs min size >= 2 when J = 3 mod 4, J>=7. One of two; Referee K still running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
