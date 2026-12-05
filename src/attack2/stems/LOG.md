@@ -222,6 +222,17 @@ instance against the definition. Every new formula found goes in there.
 * J=8, M=1 solution: valid. J=8, M>=2: NOT refereed (formula not in the report text). Layered necessity: not refereed.
 * Fixes for the README: state the empty-range convention; the t=0 leaf case in (L); vertex count; check the Skolem 1957 citation.
 
+### Referee D (Opus), 5 Dec; README §20 written
+
+* Referee D (`src/attack2/referee_stems_D/REPORT.md`): **no gap found** in Theorem S, the hooked J=3,6,7 families,
+  the counts, and the layered mod-4 necessity (D rebuilt the full argument; exhaustive small-case search agrees).
+* With referee E this makes two: README §20 now states Theorem 20.1 (S), 20.3 (hooked 3,6,7), Lemma 20.4 (one
+  more stem; the A=2 "if" half of the reduction) and Corollary 20.5 (K = 3..10, 12, 13, 14, all M) as **Proved**.
+  Proposition 20.2 (layered necessity): one referee; needs a second.
+* Still to write into the README: the full reduction (iff, any stem length), S(2,3,2) lemma, Rule U / Rule E /
+  natural-opening (second referee still owed), J=8 formula (no written argument).
+* NOTE for later units: `src/attack2/` is gitignored; new reports and sources there need `git add -f`.
+
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
    placement itself gives K = J). Start with A=2: Rule U is J=3; read J=4 off Theorem K5 and J=5,6,7 off searches

@@ -1338,3 +1338,167 @@ of a tree be the least number of non-plain steps over all its builds.
   earlier with `src/fold_stats.py` on a randomised solver's builds, was an
   artefact of that solver.
 
+## 20. Stems ending in hubs: one tiling builds every hub size
+
+**Result.** For the trees "a centre with `J` stems, each stem a vertex
+followed by a hub carrying `M` leaves", a growth placement with the centre at
+label 0 can be read off a tiling of the cells `1..2J` by one bracket of each
+length `1..J`: the tiling fixes the hubs and their first leaves, and every hub
+then deals every `J`-th label upward. One tiling serves every `M ≥ 1`. This
+gives growth placements for `J = 3, 4, 5, 6, 7, 9, 12, 13` stems and, by
+adding one stem, for `J + 1` stems as well, for every hub size.
+
+Write `S(J,2,M)` for the tree: centre `c`, *mids* `x_1..x_J` joined to `c`,
+*hubs* `h_i` joined to `x_i`, and `M` leaves on each hub. It has
+`m = J(M+2)` edges. As graceful trees these are **Classical** (banana trees
+with equal stars: Sethuraman and Jesintha 2009; symmetrical trees: Bermond
+and Sotteau 1976), and graceful labellings with the centre at 0 are in print
+(Rofa 2023). What is below is the growth (Horton edge-search) property, which
+a literature check (`src/attack2/explore/literature/REPORT.md`, 5 Dec 2026)
+did not find for these trees; the Sethuraman–Jesintha papers could not be
+opened, so that check has a stated gap. Ranges `t = lo..hi` with `hi < lo`
+are empty throughout, so `M = 1` needs no separate case.
+
+**Definition.** An *oriented Skolem sequence of order `J`* is a set of pairs
+`(a_i, b_i)`, `i = 1..J`, with `b_i − a_i = i`, that partition `{1..2J}`
+(a Skolem sequence: Th. Skolem, Math. Scand. 5 (1957) 57–68), together with
+a mark `L` or `U` on each pair, such that the *targets* `v_i = b_i` (mark
+`L`) or `v_i = b_i + i` (mark `U`) are exactly the numbers `J+1..2J`.
+
+**Theorem 20.1 (Proved).** Given an oriented Skolem sequence of order `J`,
+for every `M ≥ 1` the following is a growth placement of `S(J,2,M)`: the
+centre at 0; stem `i` has its hub at `h_i = a_i` (`L`) or `b_i` (`U`), one
+leaf at the other end of its pair, further leaves at `v_i + Jt` for
+`t = 1..M−1`, and its mid at `JM + v_i`.
+
+*Proof.* There are `1 + J + J + JM = m + 1` vertices.
+*Labels.* The cells `1..2J` are exactly the pair ends, i.e. the hubs and
+their first leaves. Since `{v_i} = {J+1..2J}`, for each `t` the cells
+`v_i + Jt` are exactly `J(t+1)+1..J(t+2)`; over `t = 1..M−1` they tile
+`2J+1..JM+J`, and the mids `JM + v_i` are `JM+J+1..m`. (For a `U` pair,
+`v_i` is only an offset; the cell `v_i` itself belongs to another pair.)
+*Lengths.* In both orientations `v_i − h_i = i`. So hub `i` has leaf lengths
+`i` (the first leaf, `b_i − a_i`) and `i + Jt` for `t = 1..M−1`; over all `i`
+these are `1..JM` once each. The mid–hub lengths `JM + v_i − h_i = JM + i`
+are `JM+1..JM+J`, and the centre–mid lengths `JM + v_i` are `JM+J+1..m`.
+*Growth.* By Theorem 7 it is enough that lengths strictly decrease away from
+the centre: `JM + v_i > JM + i` because `v_i > J ≥ i`, and every leaf length
+of hub `i` is at most `i + J(M−1) < JM + i`. ∎
+
+*Which orders have one (exhaustive enumeration, `src/attack2/explore/centre0/oskolem.cpp`).*
+Counting sequences with a valid marking: 1, 1, 0, 3, 40, 96 for
+`J = 4, 5, 8, 9, 12, 13`, and none for `J = 2, 3, 6, 7, 10, 11` (no Skolem
+sequence exists unless `J ≡ 0, 1 (mod 4)`; Skolem 1957). Two referees
+re-enumerated these counts with their own code. The sequences of orders 4 and
+5 are `1:(7,8)L 2:(3,5)L 3:(1,4)U 4:(2,6)L` and
+`1:(9,10)L 2:(5,7)U 3:(1,4)U 4:(2,6)L 5:(3,8)L`.
+
+**Proposition 20.2 (argument written; one referee found no gap).** Call a graceful labelling of `S(J,2,M)`
+*layered* if the centre is at 0, the mids are the top `J` labels and the leaf
+lengths are exactly `1..JM`. Layered labellings exist only for
+`J ≡ 0, 1 (mod 4)`. (The growth condition is not used.)
+
+*Proof.* Each centre–mid length equals the mid's label, so those lengths are
+`JM+J+1..m` and the mid–hub lengths are `JM+1..JM+J`. Hubs and leaves fill
+`1..JM+J`, so every mid is above its hub; summing `mid − hub` gives
+`Σ mids − Σ hubs = Σ_{k≤J}(JM+k)`, and with `Σ mids = Σ_{k≤J}(JM+J+k)` this is
+`Σ hubs = J²`. Then `Σ_leaves (leaf − hub) = Σ_{x≤JM+J} x − J² − M·J²`, while
+the leaf lengths sum to `JM(JM+1)/2 = Σ(leaf − hub) + 2D`, where `D` is the
+total length of the leaves lying below their hub. Solving, `D = J(J−1)/4`,
+which must be an integer. ∎
+
+So for `J ≡ 2, 3 (mod 4)` the top has to be bent. The *hooked* families put
+the mids at `m, m−1, .., m−J+2` and `m−J`, with a leaf at `m−J+1`.
+
+**Theorem 20.3 (Proved).** For every `M ≥ 1` the following are growth
+placements with the centre at 0. Stems are written (mid, hub; leaves), and
+`c+J[lo..hi]` means `{c + Jt : lo ≤ t ≤ hi}`.
+
+* `J = 3`, `m = 3M+6`: `(m, 2; 7+3[0..M−1])`, `(m−1, 4; 5+3[0..M−1])`,
+  `(m−3, 3; 1, 6+3[0..M−2])`.
+* `J = 6`, `m = 6M+12`: A `(m, 5; 1, 9+6[1..M−1])`, B `(m−1, 7; 7+6[1..M])`,
+  C `(m−2, 8; 4+6[1..M])`, D `(m−3, 4; 5+6[1..M])`,
+  E `(m−4, 9; 6, 8+6[1..M−1])`, F `(m−6, 3; 2, 6+6[1..M−1])`.
+* `J = 7`, `m = 7M+14`: `(m, 10; 6+7[1..M])`, `(m−1, 11; 12, 3+7[2..M])`,
+  `(m−2, 7; 8+7[1..M])`, `(m−3, 5; 3, 7+7[1..M−1])`, `(m−4, 2; 2+7[1..M])`,
+  `(m−5, 6; 1, 4+7[2..M])`, `(m−7, 8; 4, 5+7[2..M])`.
+
+*Proof.* In each case list the labels and the lengths by residue mod `J` and
+see that every class is a full arithmetic progression; then compare lengths
+along each stem.
+
+`J = 3`. Labels: 1, 2, 3, 4 directly; class 2: `5..3M+2` (hub 4), `3M+5`;
+class 0: `6..3M` (hub 3), `3M+3`, `3M+6`; class 1: `7..3M+4` (hub 2).
+Lengths: class 0: `3..3M−3` (hub 3), `3M`, `3M+3`, `3M+6`; class 1:
+`1..3M−2` (hub 4), `3M+1`, `3M+4`; class 2: `2` (hub 3's leaf 1), `5..3M+2`
+(hub 2), `3M+5`. Along the stems: `3M+2 < 3M+4 < 3M+6`;
+`3M−2 < 3M+1 < 3M+5`; `max(2, 3M−3) < 3M < 3M+3`.
+
+`J = 6`. Labels: `1..9` are leaves 1, 2, 6 and hubs 3, 4, 5, 7, 8, 9; from 10
+up, class 4: `10..6M+4` (C), `6M+10`; class 5: `11..6M+5` (D), `6M+11`;
+class 0: `12..6M` (F), `6M+6`, `6M+12`; class 1: `13..6M+7` (B); class 2:
+`14..6M+2` (E), `6M+8`; class 3: `15..6M+3` (A), `6M+9`. Lengths: class 0:
+`6..6M` (B), `6M+6`, `6M+12`; class 1: `1` (F), `7..6M+1` (D), `6M+7`;
+class 2: `2..6M−4` (C), `6M+2`, `6M+8`; class 3: `3` (E), `9..6M−3` (F),
+`6M+3`, `6M+9`; class 4: `4, 10..6M−2` (A), `6M+4`, `6M+10`; class 5:
+`5..6M−7` (E), `6M−1`, `6M+5`, `6M+11`. Along the stems (largest leaf <
+mid–hub < centre–mid): A `max(4, 6M−2) < 6M+7 < 6M+12`; B `6M < 6M+4 < 6M+11`;
+C `6M−4 < 6M+2 < 6M+10`; D `6M+1 < 6M+5 < 6M+9`;
+E `max(3, 6M−7) < 6M−1 < 6M+8`; F `max(1, 6M−3) < 6M+3 < 6M+6`.
+
+`J = 7`. Labels: `1..12` are hubs 2, 5, 6, 7, 8, 10, 11 and leaves 1, 3, 4,
+9, 12; from 13 up, class 6: `13..7M+6` (hub 10), `7M+13`; class 0: `14..7M`
+(hub 5), `7M+7`, `7M+14`; class 1: `15..7M+8` (hub 7); class 2: `16..7M+2`
+(hub 2), `7M+9`; class 3: `17..7M+3` (hub 11), `7M+10`; class 4: `18..7M+4`
+(hub 6), `7M+11`; class 5: `19..7M+5` (hub 8), `7M+12`. Lengths: class 0:
+`7..7M` (hub 2), `7M+7`, `7M+14`; class 1: `1` (hub 11), `8..7M+1` (hub 7),
+`7M+8`; class 2: `2, 9..7M−5` (hub 5), `7M+2`, `7M+9`; class 3: `3..7M−4`
+(hub 10), `7M+3`, `7M+10`; class 4: `4, 11..7M−3` (hub 8), `7M+4`, `7M+11`;
+class 5: `5, 12..7M−2` (hub 6), `7M+5`, `7M+12`; class 6: `6..7M−8`
+(hub 11), `7M−1`, `7M+6`, `7M+13`. Along the stems, in the order listed:
+`7M−4 < 7M+4 < 7M+14`; `max(1, 7M−8) < 7M+2 < 7M+13`;
+`7M+1 < 7M+5 < 7M+12`; `max(2, 7M−5) < 7M+6 < 7M+11`; `7M < 7M+8 < 7M+10`;
+`max(5, 7M−2) < 7M+3 < 7M+9`; `max(4, 7M−3) < 7M−1 < 7M+7`. ∎
+
+**Lemma 20.4 (one more stem; Proved).** If `S(J,2,M)` has a growth placement
+with the centre at 0, then `S(J+1,2,M)` has a growth placement (with a hub
+at 0).
+
+*Proof.* Let `m' = J(M+2)` and `m = m' + M + 2`. Shift every label up by 1,
+so the old tree sits on `1..m'+1` with the centre at 1. Add a hub at 0 with
+leaves `m'+3..m` and a mid at `m'+2` joined to the hub and to the centre.
+The labels are `0..m` once. The new lengths are `m'+3..m` (leaves),
+`m'+2` (hub–mid) and `m'+1` (mid–centre); the old ones are `1..m'`. Rooted at
+the hub at 0, lengths decrease along hub → mid → centre
+(`m'+2 > m'+1 > ` every old length) and then as before. ∎
+
+**Corollary 20.5 (Proved).** `S(K,2,M)` has a growth placement for every
+`M ≥ 1` when `K ∈ {3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14}`: for
+`K = 3..7, 9, 12, 13` by Theorems 20.1 and 20.3 with the centre at 0, and
+for `K = 8, 10, 14` by Lemma 20.4 from `J = 7, 9, 13`. (`K = 4` and `5` with
+the centre at 1 are the first rules found, "three hubs deal in threes" and
+"four hubs deal in fours"; they are Lemma 20.4 applied to `J = 3` and to the
+order-4 sequence.)
+
+*Refereeing.* Theorem 20.1, Theorem 20.3 and the counts were examined by two independent referees
+(`src/attack2/referee_stems_D/REPORT.md`, `referee_stems_E/REPORT.md`), each
+with its own checker and enumerator; neither found a gap. Lemma 20.4 was
+examined, in its general form for stems of any length, by referees A and B
+(`src/attack2/stems/LOG.md`). The coordinator's own check
+(`src/attack2/explore/centre0/coord_check.py`) confirms the `J = 3, 4, 5, 6,
+7, 9` formulas for `M = 1..300`.
+
+Proposition 20.2 was reconstructed and checked by referee D only (with an
+exhaustive search of small cases agreeing); it needs a second referee.
+
+*Open.* (i) An infinite family of oriented Skolem sequences: orders 16 and 17
+have them (search), order 8 has none, and the textbook Skolem constructions
+admit no marking (checked for orders 8..49, `stdskolem.py`). (ii) A general
+condition behind the hooked families, and `J = 10, 11`. (iii) `J = 8`: a
+search gives `M = 1`, and a two-level formula passes a machine check for
+`M = 2..100` (`families.py`), **Observation**; no written argument yet.
+(iv) Longer stems: closed forms with the centre at 0 for stems of length 3
+and 4 are **Observation** (`src/attack2/explore/longstems/REPORT.md`).
+
+*See it.* Each rule can be stepped through bracket by bracket in
+`web/rules.html`.

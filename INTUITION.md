@@ -48,6 +48,7 @@ Plus a method: keep it visual, and keep to arguments a person can follow.
 | "Shown logically to humans… visually" | The interactive bench in `web/`; proofs written to be watched | Claude, to the author's brief |
 | Sliding from trivial shapes | Theorem 9: growth plus "all brackets jump one point" forces a staircase (grid proof) | Claude |
 | — (not in the original idea) | Growth placements and the growth conjecture (Conjecture B); anchors; the gluing lemma; the interval variant; the root form (Theorem 7); clean cuts and gap splits (Lemma 8, §10); the three-run conjecture B3 (§11); the offset rule for skips (§14); fattening and the spider rules (§15, found by a multi-agent run and refereed) | Claude |
+| "Starfish and other trivial configurations are the starting point" | Stems ending in hubs (§20): tile the cells `1..2J` with one bracket of each length, then each hub deals every `J`-th label; one tiling builds every hub size (Theorems 20.1, 20.3, Lemma 20.4) | question and direction (hand-followable builds for these trees): author; rules found by helper agents coordinated by Claude; refereed by four independent referee agents; write-up: Claude |
 
 ## A note on the name "starfish"
 
