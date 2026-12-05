@@ -1,0 +1,128 @@
+<title>Bracket Work Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* layout: the picture at the top as the root, a trunk line down the page, and one branch per line of work hanging off it */
+:root{
+  --bg:#f5f7f9; --panel:#ffffff; --fg:#17212b; --muted:#5d6b78; --line:#d5dce3; --trunk:#1f5f8b;
+  --proved:#2f6f4a; --classical:#5a5f9c; --conj:#8a5a12; --obs:#1f6a80; --fails:#a33b2a; --open:#6b5a7a;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12181e; --panel:#1a222a; --fg:#e6ecf1; --muted:#98a6b3; --line:#2e3944; --trunk:#6fb3e0;
+  --proved:#7fc79c; --classical:#a9aee6; --conj:#e0b064; --obs:#73c2d6; --fails:#ef8f7c; --open:#c0a9d1; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12181e; --panel:#1a222a; --fg:#e6ecf1; --muted:#98a6b3; --line:#2e3944; --trunk:#6fb3e0;
+  --proved:#7fc79c; --classical:#a9aee6; --conj:#e0b064; --obs:#73c2d6; --fails:#ef8f7c; --open:#c0a9d1; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:27px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:18px;font-weight:600;margin:0;text-wrap:balance}
+p{margin:0;max-width:66ch}
+.muted{color:var(--muted)}
+a{color:var(--trunk)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--trunk);outline-offset:2px}
+.root{background:var(--panel);border:2px solid var(--trunk);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--body);fill:var(--muted);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.proved{color:var(--proved)} .classical{color:var(--classical)} .conj{color:var(--conj)} .obs{color:var(--obs)} .fails{color:var(--fails)} .open{color:var(--open)}
+.tree{position:relative;display:flex;flex-direction:column;gap:18px;padding-left:26px}
+.tree::before{content:"";position:absolute;left:8px;top:-22px;bottom:14px;width:2px;background:var(--trunk)}
+.branch{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.branch::before{content:"";position:absolute;left:-18px;top:24px;width:18px;height:2px;background:var(--trunk)}
+.branch .from{font-size:13px;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:baseline}
+li>span:last-child{min-width:0}
+@media (max-width:520px){ li{grid-template-columns:1fr;gap:2px} }
+.see{font-size:13.5px}
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>What has been built on the bracket picture</h1>
+    <p class="muted">The Graceful Tree Conjecture is open, and nothing here proves it. This is a map of the work in the notebook, each line traced back to the one picture it grew from, with its exact status.</p>
+  </header>
+
+  <section class="root">
+    <h2>The picture</h2>
+    <p>Dots 1 to n on a line. One bracket for each length from n−1 down to 1, each sliding on its own rail. Any way of placing them numbers a graph gracefully; the question is which placements are trees, and whether every tree shape appears.</p>
+    <svg id="pic" viewBox="0 0 640 210" role="img" aria-label="Eight dots on a line with seven brackets of lengths 7 down to 1, forming a caterpillar"></svg>
+    <p class="muted" style="font-size:13.5px">Eight dots, seven brackets, in a staircase: each bracket shares a foot with the one above it. This one draws a caterpillar. The pairing of placements with graceful numberings is classical (Sheppard 1976).</p>
+    <p class="see">Play with it: <a href="https://claude.ai/artifact/4nFfq3j1vKaK4atHKXyMgu">the bench</a></p>
+  </section>
+
+  <div class="legend" aria-label="Status words">
+    <span><span class="chip proved">Proved</span> full argument written</span>
+    <span><span class="chip classical">Classical</span> someone else's theorem</span>
+    <span><span class="chip conj">Conjecture</span> believed, unproved</span>
+    <span><span class="chip obs">Observation</span> true as far as checked</span>
+    <span><span class="chip fails">Fails</span> counterexample known</span>
+    <span><span class="chip open">In progress</span> no result yet</span>
+  </div>
+
+  <div class="tree" id="tree"></div>
+</div>
+<script>
+const B=[
+ {t:"Sliding one bracket", from:"Move a bracket one step along its rail and ask whether you still have a tree.",
+  items:[
+   ["proved","The two-colour test: lift a bracket and the tree falls into two pieces; the move is legal exactly when the new feet land in different pieces."],
+   ["proved","Every route of right slides from the star to a given placement has the same length."],
+   ["conj","Right-slide conjecture (A): every tree shape can be reached from the star by legal right slides."],
+   ["obs","Every tree placement has at least one legal slide (n ≤ 14)."],
+   ["obs","Single slides split the tree placements into islands: 5, 11, 55, 171, 1013, 4987, 34181 of them for n = 7 to 13."]],
+  see:[["When can a bracket move?","https://claude.ai/artifact/LCop1s61XFJeMnDGFXL9aE"]]},
+ {t:"Moving two brackets at once, and tree edits", from:"The islands above, and the question of which changes to the tree a slide can make.",
+  items:[
+   ["obs","Allowing two brackets to move together joins all the islands into one (n ≤ 13)."],
+   ["obs","Most single edits to a tree are one slide in some numbering of it: 1210 of 1354 shape-level edits at n = 10."]],
+  see:[["Two brackets at once","https://claude.ai/artifact/1rYUBCd42qeLws2ZVDttmy"],["Pick an edit","https://claude.ai/artifact/5BT9afkdFTz6XyCgVLvkT9"]]},
+ {t:"Staircases", from:"The tidiest placements: each bracket steps one dot inward from the one above.",
+  items:[
+   ["classical","Staircases draw exactly the caterpillars (Rosa 1967)."],
+   ["proved","Right slides reach every staircase from the star, passing only through staircases."],
+   ["proved","A longest-first build in which every bracket jumps one dot must be a staircase."],
+   ["proved","Staircases cannot cover all trees: they carry 1 bit per dot, and trees need at least 1.56."]]},
+ {t:"Building longest bracket first", from:"Put the brackets down from longest to shortest, each one touching exactly one new dot.",
+  items:[
+   ["conj","Every tree can be built this way. This is Horton's edge search conjecture (2003), reached here independently. Checked here for all trees on n ≤ 26; Horton reports n ≤ 29."],
+   ["proved","Adding a leaf at either end of the longest bracket keeps a build possible."],
+   ["proved","The balance rule: the build can be played as a game on a row of cells with no bracket lengths mentioned."],
+   ["classical","Gluing two builds at an end vertex (Huang, Kotzig and Rosa 1982)."],
+   ["proved","Composition rules T, P, N, B and D for combining builds."]]},
+ {t:"Runs, holes and one spare label", from:"Watch the unused dots during a build: how many separate stretches do they form?",
+  items:[
+   ["conj","Three-run conjecture (B3): the unused dots never need more than three stretches. Checked for all trees on n ≤ 26."],
+   ["fails","Two stretches are not enough: 2 trees of 19,320 fail at n = 16."],
+   ["obs","With one spare label every tree on n ≤ 23 can be built; proved for several families."]]},
+ {t:"Spiders and dealing", from:"For spiders, put the centre at one end and deal the remaining labels to the legs.",
+  items:[
+   ["conj","Conjecture S: every spider has such a deal. Checked for every spider on up to 37 vertices."]]},
+ {t:"Folds: how irregular is a build?", from:"Count the steps of a build that are not plain staircase steps.",
+  items:[
+   ["proved","A tree needs no irregular steps exactly when it is a caterpillar."],
+   ["proved","Most trees need at least about c·n / ln n irregular steps, so a bounded number of exceptions is never enough."],
+   ["conj","F33: four kinds of step suffice for every tree. Checked for all trees on n ≤ 22 and three hard trees on 53 to 57 vertices; twenty large symmetric trees are undecided."]]},
+ {t:"Hubs, combs and stems", from:"The symmetric trees that broke every earlier rule: a centre whose branches end in hubs of leaves.",
+  items:[
+   ["obs","Every tree of diameter 4 on n ≤ 44 has a build of one fixed form (an all-up comb)."],
+   ["proved","Explicit combs for several infinite families of diameter-4 trees."],
+   ["open","Stems of length 2 and more ending in hubs: searches under way, nothing proved."]],
+  see:[["Who is doing what","https://claude.ai/artifact/4emo6PZrLS31257vrsNiVK"]]}
+];
+const names={proved:"Proved",classical:"Classical",conj:"Conjecture",obs:"Observation",fails:"Fails",open:"In progress"};
+document.getElementById("tree").innerHTML=B.map(b=>`<section class="branch"><h2>${b.t}</h2><p class="from">${b.from}</p><ul>${
+  b.items.map(([s,x])=>`<li><span><span class="chip ${s}">${names[s]}</span></span><span>${x}</span></li>`).join("")}</ul>${
+  b.see?`<p class="see">See it: ${b.see.map(([n,u])=>`<a href="${u}">${n}</a>`).join(" · ")}</p>`:""}</section>`).join("");
+// the picture: n = 8, staircase p_1..p_7 = 3,2,2,2,1,1,1 (bracket k covers dots p_k and p_k + k)
+(function(){
+  const p=[3,2,2,2,1,1,1],n=8,x=i=>50+(i-1)*77,base=190;let s="";
+  for(let k=7;k>=1;k--){const a=p[k-1],b=a+k,y=base-18-k*21;
+    s+=`<path d="M${x(a)} ${base-8} V${y} H${x(b)} V${base-8}" fill="none" stroke="var(--trunk)" stroke-width="2" stroke-opacity="${0.45+0.07*k}"/>`;
+    s+=`<text x="${(x(a)+x(b))/2}" y="${y-4}" text-anchor="middle">${k}</text>`}
+  for(let i=1;i<=n;i++){s+=`<circle cx="${x(i)}" cy="${base}" r="6" fill="var(--fg)"/><text x="${x(i)}" y="${base+18}" text-anchor="middle">${i}</text>`}
+  document.getElementById("pic").setAttribute("viewBox","0 0 640 214");document.getElementById("pic").innerHTML=s;
+})();
+</script>
