@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:20, used:3, interval:"every 5 hours", reading:"3% of weekly limit, 4% of Fable (5 Dec, 18:30 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:7, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -75,6 +75,17 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Closed formulas for 4 and 5 stems of length 2", result:"Found one explicit build for every hub size with four stems and one with five: the hubs sit side by side and deal the middle cells round-robin. Argument written; the coordinator re-checked both formulas with separate code for hub sizes 1 to 500. Awaiting two referees."},
    {model:"Opus", status:"done", task:"Three stems: which openings work, and why the natural one fails", result:"Found an explicit build for three stems with any hub size from 2 up (centre at 0, hubs side by side on 2, 3, 4), a one-stretch build for even hub sizes, and an argument for why the natural opening only works at hub size 3. The coordinator re-checked both builds for hub sizes up to 500. Awaiting two referees."},
    {model:"Opus", status:"done", task:"Longer stems (length 3 and 4): first searches", result:"Found a reduction: the natural opening works for K stems exactly when the tree with K-1 stems can be built with its centre at label 0. Tables for stems of length 3 and 4 (one failing case, two undecided) and four closed forms checked to hub size 100; the coordinator re-checked two of them to 300. Awaiting referees."}
+  ]},
+ {id:3, when:"5 Dec 19:50", title:"The one remaining question, referees, and a literature check",
+  summary:"Six helpers launched: one on the main target, three referees on today's arguments, one searching the literature, one looking for an induction on the game board. Results pending.",
+  self:["Set the main target: build the tree with its centre at label 0","Wrote the briefs; referees are not told the expected verdict","Recalibrated the run cap from the second meter reading"],
+  agents:[
+   {model:"Opus", status:"running", task:"Centre-at-0 builds for any number of stems", result:""},
+   {model:"Opus", status:"running", task:"Referee A: four and five stems, the reduction", result:""},
+   {model:"Sonnet", status:"running", task:"Referee B: four and five stems, the reduction", result:""},
+   {model:"Opus", status:"running", task:"Referee C: three stems and the failed opening", result:""},
+   {model:"Opus", status:"running", task:"Literature check: stems families and the build game", result:""},
+   {model:"Opus", status:"running", task:"An induction on the game board", result:""}
   ]}
 ];
 /* DATA-END */

@@ -14,12 +14,15 @@ What is already known in the repo:
 ## Budget (the author's readings; the session cannot see the meter)
 * 2026-12-05 18:30 UTC: 3% of the weekly limit used, 4% of the Fable allowance (Fable is capped at half the weekly
   limit). Resets Thursday 2:00 AM (author's local time). Target: 70-80% of the weekly limit by reset, not more.
-* RUN CAP (author's instruction, 5 Dec: "cap the runs so it can't overshoot 75%"): **20 runs** per week.
-  **Runs used this week: 3** (unit 1; unit 2 = four Opus helpers launched by hand on 5 Dec, counted as two runs). At 20 the unit disables the scheduled task and does nothing else.
-  Why 20: the cost of a unit is not measured yet. Everything done on 5 Dec up to the reading (about two units'
-  worth) cost 3%, so a unit with three Opus helpers is assumed to cost at most 3.5%: 3% + 20 x 3.5% = 73%.
-  This is an estimate, not a measurement; a second reading replaces it.
-* Pace: every 5 hours, so the 20 runs spread over the days to the reset.
+* 2026-12-05 19:50 UTC: 4% of the weekly limit, 5% of the Fable allowance. Between the two readings (80 minutes:
+  unit 2 with four Opus helpers, three pages, many replies; counted as about 3 runs) the meter moved 1 point.
+  Measured cost: about 0.3-0.5% of the weekly limit per run; taken as at most 0.7% to allow for rounding.
+  (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
+  it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
+* RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
+  **Runs used this week: 7** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4).
+  At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
+* Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
   projection stays under 75%. If a reading shows 75% or more overall, or 45% or more of Fable, disable the task.
 * The author's page for this work: web/coordination.html (published; update its data block every unit).
@@ -130,6 +133,15 @@ So the whole family comes down to one question: **does `S(J,A,M)` have a growth 
   `S(3,4,M)` for M >= 3. Coordinator's own checker: `S(2,4,M)` M=1..300 and `S(3,3,M)` M=3..300 pass.
   Shape: walks first, then two hubs two cells apart "zip" alternate cells, and one hub fills a solid block.
 * Two stems with the centre at 0 fail for A=2 (all M except 3) and for A >= 5 below a threshold in M (Observation, M <= 12).
+
+## 2026-12-05, unit 3 (launched 19:50 UTC): six helpers
+
+Launched: centre-at-0 builds for any number of stems (Opus); referees A (Opus) and B (Sonnet) on Theorems K4, K5, the
+reduction and the S(2,3,2) case analysis; referee C (Opus) on Theorem K3, Rule E, the parity lemma and the natural-
+opening failure; literature check with web search (Opus); induction on the game board (Opus). Their reports arrive as
+hand-back messages; the next unit must save each verbatim under `../explore/<name>/REPORT.md` or
+`../referee_stems_<X>/REPORT.md`, check key claims with its own code, and record verdicts here. Theorem K3 still needs
+a second referee.
 
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the
