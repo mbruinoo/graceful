@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 13** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 14** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -290,6 +290,18 @@ instance against the definition. Every new formula found goes in there.
   B(M_1..M_J), then hubs carrying hubs (J,B,M). (3) `explore/rule33/`: do the §20 builds obey rule 33; try to settle
   the undecided F33 trees with §20-guided builds, or find why not.
 * Nothing returned yet at the time of writing.
+
+### Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook, 5 Dec; report in `src/attack2/explore/m1hook/REPORT.md`)
+
+* **Result (argument written; awaiting two referees):** explicit centre-0 growth placements of S(J,2,1) for every
+  J = 3 mod 4, J>=7 and every J = 2 mod 4, J>=10 (two sub-cases mod 8), via an "M=1 hooked rule" (mids = hooked top
+  {3J..2J+2} and 2J; slot and leaf pairings on L = [1,2J-1] + {2J+1}). With Theorem 20.6 at M=1 and Theorem 20.3
+  this would give every J>=3, i.e. every spider with equal legs of length 3 has a centre-0 deal.
+* Coordinator's own implementation typed from the tables (`coord_m1.py`): passes the definition for every J = 2,3
+  mod 4 from 7 to 3000 (1497 values). Viewer rule `sp3` added.
+* Literature note from the helper: the leaf pairing is a hooked Skolem sequence (O'Keefe 1961); compare before any
+  novelty claim.
+* Launched referees I (Opus) and J (Sonnet), 23:10 (counted as 1 run).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

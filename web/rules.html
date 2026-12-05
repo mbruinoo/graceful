@@ -90,6 +90,22 @@ const RULES=[
       h===J?{path:[J*M+J+2,h],leaves:T(J+1,1,M)}:
       h===J+1?{path:[J*M+J,h],leaves:[...f[h],...T(2*J,1,M-2)]}:
       {path:[J*M+e[h]+1,h],leaves:[...f[h],...T(e[h],1,M-1)]})}}},
+ {id:"sp3", title:"Spiders with legs of length 3: the last stem counts", status:"argument written; coordinator's own check for 7 to 3000 legs; awaiting referees",
+  blurb:"Hub size 1 is the spider with J legs of three edges. For J = 0 or 1 more than a multiple of 4 the every-J rule already deals it. This rule covers the rest (J = 7, 10, 11, 14, 15, ..): the mids take the top labels except one (the hook), and the hubs and leaves tile the low cells with one bracket of each length 1..J.",
+  params:[{k:"N",name:"Legs (7, 10, 11, 14, 15, 18, 19, 22)",min:1,max:8,def:3}],
+  build:({N})=>{const J=[0,7,10,11,14,15,18,19,22][N],e={},f={};
+    if(J%4===3){const s=(J-3)/4,k=2*s+1;e[k]=2*k+1;e[k+1]=2*k+3;
+      for(let h=k+3;h<=k+s+3;h++)e[h]=4*k+8-h;for(let h=k+s+4;h<=2*k+2;h++)e[h]=4*k+6-h;for(let h=2*k+3;h<=2*k+s+1;h++)e[h]=6*k+5-h;
+      e[2*k+s+2]=3*k+4-s;e[2*k+s+3]=3*k+3-s;for(let h=2*k+s+4;h<=3*k+1;h++)e[h]=6*k+7-h;
+      f[k]=k+2;f[k+1]=1;for(let j=1;j<s;j++)f[k+2+j]=k-j;f[k+s+2]=3*k+s+2;for(let j=1;j<=s;j++)f[k+s+2+j]=k-s+1-j;
+      f[2*k+2]=4*k+3;for(let j=1;j<=s;j++)f[2*k+2+j]=4*k+2-j;for(let j=1;j<=s;j++)f[2*k+2+s+j]=4*k+1-s-j}
+    else{const r=(J-2)/4,k=2*r+1;e[1]=2*k;e[k]=3*k+1;for(let h=k+3;h<=2*k+1;h++)e[h]=4*k+3-h;for(let h=2*k+2;h<=3*k;h++)e[h]=6*k+2-h;
+      f[1]=k+1;f[k]=k+2;for(let i=0;i<r;i++)f[3*k-i]=3*k+1+i;
+      if(r%2===0){const q=r/2;for(let j=1;j<r;j++)f[k+2+j]=k-j;f[k+r+2]=3*k+r+2;for(let j=1;j<=r;j++)f[k+r+2+j]=k-r+1-j;
+        for(let m=0;m<q;m++){f[2*k+2+2*m]=4*k-2-2*m;f[2*k+3+2*m]=4*k+1-2*m}}
+      else{const t=(r-1)/2;for(let j=1;j<=3*t;j++)f[k+2+j]=k-j;f[k+3*t+3]=3*k+3*t+3;for(let j=1;j<=t;j++)f[k+3*t+3+j]=t+2-j;
+        f[2*k+1]=3*k+2*t+2;for(let j=1;j<t;j++)f[2*k+1+j]=4*k-j;f[2*k+t+1]=t+2;for(let j=1;j<=t;j++)f[2*k+t+1+j]=4*k-t-j;f[2*k+2*t+2]=4*k+1}}
+    return{centre:0,stems:Object.keys(e).map(Number).sort((a,b)=>a-b).map(h=>({path:[J+e[h],h],leaves:[f[h]]}))}}},
  {id:"sk", title:"Any number of stems: tile, then deal (centre at 0)", status:"Proved (README §20); two referees found no gap",
   blurb:"The newest rule. Tile the cells 1..2J with one bracket of each length 1..J: that is every hub with its first leaf. Each hub then deals upward every J-th label, and the mids take the top J labels. One tiling gives the build for every hub size. Tilings of the right kind exist for 4, 5, 9, 12, 13, 16 and 17 stems; 8 has none.",
   params:[{k:"W",name:"Tiling (1: four stems, 2: five, 3: nine)",min:1,max:3,def:1},{k:"M",name:"Leaves per hub",min:1,max:5,def:3}],

@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:13, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:14, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -96,7 +96,9 @@ const UNITS=[
   summary:"The tiling theorem and the hooked rules for 3, 6, 7 stems are Proved (README section 20). A rule for every number of stems is written and with two referees. This unit sends helpers to the two nearest open pieces and collects an owed second referee.",
   self:["Checked the every-J tables with own code: 4 to 200 stems","Wrote README section 20","Added the every-J rule to the rule viewer"],
   agents:[
-   {model:"Opus", status:"running", task:"Spiders with legs of length 3, centre at 0: a formula for the remaining stem counts", result:""},
+   {model:"Opus", status:"done", task:"Spiders with legs of length 3, centre at 0: a formula for the remaining stem counts", result:"Found: explicit rules for every remaining number of legs (7, 10, 11, 14, 15, ..). With the earlier rules, every spider with equal legs of length 3 would have a deal with the centre at 0. Coordinator re-typed the tables: passes for 7 to 3000 legs. Now with two referees."},
+   {model:"Opus", status:"running", task:"Referee I: the legs-of-3 rules", result:""},
+   {model:"Sonnet", status:"running", task:"Referee J: the legs-of-3 rules", result:""},
    {model:"Opus", status:"running", task:"The same rule for stems of length 3 and longer", result:""},
    {model:"Opus", status:"done", task:"Referee H: second read of four arguments that had one referee", result:"No gap found in any of the four. They now have two referees each and are marked Proved in the README: why 6 and 7 stems need the hook, the two three-stem rules, and why the obvious opening only works at hub size 3."}]},
  {id:5, when:"5 Dec 21:51", title:"Beyond equal hubs: the sum game, unequal hubs, and the undecided trees",
