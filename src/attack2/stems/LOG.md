@@ -58,9 +58,41 @@ mod 2: `sum of lengths = sum y_j + (M+1) sum h_j + sum leaf cells (mod 2)`, and 
 Dead end recorded: with hub0 at 0 and all its leaves on top, K=3 has no build for M <= 8 except M=3. K=3 needs a
 different opening (this matches README section 11: three arms of length 2 need three runs when M is odd).
 
+## 2026-12-05, unit 2: closed forms for four and five stems of length 2
+
+**Theorem K4 (argument written, awaiting referees).** For every `M >= 1` the tree `S(4,2,M)` (`m = 4M+8`) has the
+growth placement: hub0 = 0, its leaves `3M+9..4M+8`, its mid `3M+8`, centre 1, and the other stems (mid, hub, leaves)
+
+    (3M+7, 3, {8, 11, .., 3M+5})    (3M+6, 5, {6, 9, .., 3M+3})    (3M+4, 4, {2} and {7, 10, .., 3M+1}).
+
+**Theorem K5 (argument written, awaiting referees).** For every `M >= 1` the tree `S(5,2,M)` (`m = 5M+10`) has the
+growth placement: hub0 = 0, its leaves `4M+11..5M+10`, its mid `4M+10`, centre 1, and
+
+    (4M+9, 8, {9, 13, .., 4M+5})  (4M+8, 4, {6, 10, .., 4M+2})  (4M+7, 5, {2} and {12, 16, .., 4M+4})  (4M+6, 3, {7, 11, .., 4M+3}).
+
+Picture: the hubs sit side by side near the bottom and deal the middle cells round-robin (every third cell for four
+stems, every fourth for five); one short bracket and one mid fill the holes the deal leaves.
+
+Argument (helper's, using README Theorem 7: rooted at label 0, lengths strictly decrease away from the root):
+labels are a permutation by residues mod 3 (resp. 4); lengths are 1..m once by the same residues; the decrease is a
+list of inequalities. Full text is in the helper's hand-back (session transcript, 5 Dec); to be copied into
+`../explore/k45/REPORT.md` and given to two referees.
+
+Checks: helper's checker `../explore/k45/check.py`, M = 1..200; the coordinator's own separate checker (definition
+only, no shared code), M = 1..500, both formulas pass. Each formula's labelling appears in the exhaustive lists for
+small M. Not found in this repo; not yet checked against the literature.
+
+Also found: a second K=4 family for even M (the stem2b pattern) and a second K=5 family with the mids reassigned.
+Lead for general K: at K=6 the search shows step-5 round-robin builds with the mids as a solid block, e.g. M=4:
+(31,6,{3,16,21,26}) (30,8,{9,14,19,24}) (29,5,{10,12,17,22}) (28,7,{11,15,20,25}) (27,4,{2,13,18,23}).
+
+Helpers still running at the time of writing: the build game, three stems, longer stems.
+
 ## Next
-1. K=4, even M: write the pattern above as a closed form in M, check it by program for M up to 60, then write the
-   argument. Same for K=4 odd M and K=5 from `stem2.py` output (print more solutions, look for the regular one).
+1. General K: the round-robin deal (hubs side by side, every (K-1)-th cell) works for K=4 and K=5. Find the rule for
+   which hub takes which residue and which holes need patching, for K=6,7,8, then for all K. This is the main line.
+1b. Write `../explore/k45/REPORT.md` from the helper's argument and send Theorems K4, K5 to two referees.
+1c. Literature check for S(K,2,M) (edge search / "banana trees" / "firecrackers" / regular bamboo and olive trees).
 2. K=3: find which openings work. Run a full growth search on S(3,2,M), M=1..6, list the solutions by where the
    centre, mids and hubs sit, and pick the most regular.
 3. General K: is there one opening that works for all K >= 4, with a rule depending on parities of K and M?
