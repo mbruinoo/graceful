@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 10** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 11** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -232,6 +232,22 @@ instance against the definition. Every new formula found goes in there.
 * Still to write into the README: the full reduction (iff, any stem length), S(2,3,2) lemma, Rule U / Rule E /
   natural-opening (second referee still owed), J=8 formula (no written argument).
 * NOTE for later units: `src/attack2/` is gitignored; new reports and sources there need `git add -f`.
+
+### Every J (helper "all J", 5 Dec; report in `src/attack2/explore/allJ/REPORT.md`)
+
+* **Result (argument written; awaiting two referees): S(J,2,M) has a centre-0 growth placement for every J>=3 and
+  every M>=2; also for M=1 when J = 0,1 mod 4 (and J=3,6,7).** Via the "hub-set rule": Theorem A (layered,
+  J = 0,1 mod 4): hubs H in 1..2J, slot pairing e:H->[J+1,2J] with e-h = 1..J once, leaf pairing f:H->complement
+  with |f-h| = 1..J once; Theorem B (hooked, J = 2,3 mod 4, M>=2). Explicit pairings for all four classes mod 4
+  (block tables in the report). Theorem S (README 20.1) is the special case f = h +- (e-h).
+* With Lemma 20.4: S(K,2,M) has a growth placement for every K>=4, M>=2.
+* M=1 is the spider with J legs of length 3: explicit centre-0 deals for all J = 0,1 mod 4 (new for README §13);
+  J = 2,3 mod 4, J>=10: Observation (search, J<=35), no formula.
+* Coordinator's own implementation typed from the report's tables (`coord_allj.py`, without reading `allj.py`):
+  passes the definition for J=4..200 (J!=6), M=1..40 and 97 (M>=2 for hooked). Helper's own: J<=2000 pairings.
+* Literature (helper): not found; closest unopened source is Morgan's MSc thesis (Memorial, 2001), "Gracefully
+  labelled trees from Skolem and related sequences". Stanton-Zarnke labelling re-implemented: not a growth placement.
+* Viewer: rule `all` (J = 4..14 slider). Launched referees F (Opus) and G (Sonnet) at 21:15 (counted as 1 run).
 
 ## Next
 0. MAIN TARGET: centre-at-0 growth placements of S(J,A,M) for all J >= 3 (then the reduction gives K = J+1, and the

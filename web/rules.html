@@ -61,6 +61,35 @@ const R=(a,b,s=1)=>{const o=[];for(let x=a;x<=b;x+=s)o.push(x);return o};
 // a tree is {centre:label, stems:[{path:[labels from the centre outward, last = hub], leaves:[labels]}]}
 /* RULES-BEGIN (scheduled units add rules here: id, title, status, blurb, params, build) */
 const RULES=[
+ {id:"all", title:"Every number of stems (centre at 0)", status:"argument written; coordinator's own check for 4 to 200 stems; awaiting referees",
+  blurb:"The newest rule, and the general one. Choose J hubs among the cells 1..2J. Each hub gets a slot in J+1..2J (slot minus hub takes each value 1..J once) and a first leaf among the other low cells (those lengths are 1..J once too). Then each hub deals every J-th label upward from its slot, and the mids go on top. For J = 4, 5, 8, 9, 12, 13, .. the top is flat; for J = 7, 10, 11, 14, 15, .. one mid drops a label (the hook), one hub takes two low leaves and one takes none. Slide J to watch the same pattern stretch.",
+  params:[{k:"J",name:"Stems",min:4,max:14,def:8},{k:"M",name:"Leaves per hub",min:2,max:4,def:2}],
+  build:({J,M})=>{const e={},f={},L=(h,x)=>(f[h]=f[h]||[]).push(x);let hk=false;
+    if(J===6){const m=6*M+12,D=(c,lo,hi)=>R(lo,hi).map(t=>6*t+c);return{centre:0,stems:[
+      {path:[m,5],leaves:[1,...D(9,1,M-1)]},{path:[m-1,7],leaves:D(7,1,M)},{path:[m-2,8],leaves:D(4,1,M)},{path:[m-3,4],leaves:D(5,1,M)},{path:[m-4,9],leaves:[6,...D(8,1,M-1)]},{path:[m-6,3],leaves:[2,...D(6,1,M-1)]}]}}
+    if(J%4===1){const s=(J-1)/4,k=2*s;
+      for(let i=1;i<=k+1;i++)e[J-1+i]=J-1+2*i;for(let i=k+2;i<=J;i++)e[i-1]=2*i-1;
+      for(let j=1;j<=s;j++)L(k+j,k+1-j);L(k+s+1,4*k+2-s);for(let j=1;j<=s;j++)L(k+s+1+j,s+1-j);L(2*k+2,3*k+2);
+      for(let j=1;j<=s;j++)L(2*k+2+j,4*k+3-j);for(let j=1;j<s;j++)L(2*k+2+s+j,3*k+2+s-j)}
+    else if(J%4===0){const s=J/4,k=2*s;
+      for(let h=k;h<2*k;h++)e[h]=4*k-h;for(let h=2*k+1;h<=3*k;h++)e[h]=6*k+1-h;
+      for(let j=1;j<=s;j++)L(k-1+j,k-j);L(k+s,3*k+s);for(let j=1;j<s;j++)L(k+s+j,s-j);
+      for(let j=1;j<=s;j++)L(2*k+j,4*k+1-j);for(let j=1;j<s;j++)L(2*k+s+j,3*k+s-j);L(3*k,2*k)}
+    else if(J%4===3){hk=true;const s=(J-3)/4,k=2*s+1;
+      for(let h=k+1;h<=2*k+1;h++)e[h]=4*k+3-h;for(let h=2*k+2;h<=3*k+1;h++)e[h]=6*k+4-h;
+      for(let j=1;j<=s+1;j++)L(k+j,k-j);L(k+s+2,3*k+s+3);for(let j=1;j<s;j++)L(k+s+2+j,s-j);L(2*k+2,k);L(2*k+2,4*k+2);
+      for(let j=1;j<s;j++)L(2*k+2+j,4*k+2-j);L(2*k+2+s,3*k+s+2);for(let j=1;j<=s;j++)L(2*k+2+s+j,3*k+s+2-j)}
+    else{hk=true;const r=(J-2)/4,k=2*r+1;e[k-1]=2*k+2;
+      for(let h=k+1;h<k+r;h++)e[h]=4*k+2-h;for(let h=k+r;h<2*k-1;h++)e[h]=4*k+1-h;e[2*k]=2*k+1;
+      for(let h=2*k+1;h<2*k+r;h++)e[h]=6*k+1-h;e[2*k+r]=2*k+r+3;for(let h=2*k+r+1;h<=3*k;h++)e[h]=6*k+2-h;
+      L(k-1,k-2);for(let j=1;j<r;j++)L(k+j,k-2-j);L(k+r,3*k+r);for(let j=1;j<r;j++)L(k+r+j,r-j);L(2*k+1,2*k-1);L(2*k+1,4*k-1);
+      for(let j=1;j<r;j++)L(2*k+1+j,4*k-1-j);for(let j=1;j<r;j++)L(2*k+r+j,3*k+r-j);L(3*k-1,k);L(3*k,4*k)}
+    const T=(a,lo,hi)=>R(lo,hi).map(t=>a+J*t);
+    return{centre:0,stems:Object.keys(e).map(Number).sort((a,b)=>a-b).map(h=>
+      !hk?{path:[J*M+e[h],h],leaves:[...f[h],...T(e[h],1,M-1)]}:
+      h===J?{path:[J*M+J+2,h],leaves:T(J+1,1,M)}:
+      h===J+1?{path:[J*M+J,h],leaves:[...f[h],...T(2*J,1,M-2)]}:
+      {path:[J*M+e[h]+1,h],leaves:[...f[h],...T(e[h],1,M-1)]})}}},
  {id:"sk", title:"Any number of stems: tile, then deal (centre at 0)", status:"Proved (README §20); two referees found no gap",
   blurb:"The newest rule. Tile the cells 1..2J with one bracket of each length 1..J: that is every hub with its first leaf. Each hub then deals upward every J-th label, and the mids take the top J labels. One tiling gives the build for every hub size. Tilings of the right kind exist for 4, 5, 9, 12, 13, 16 and 17 stems; 8 has none.",
   params:[{k:"W",name:"Tiling (1: four stems, 2: five, 3: nine)",min:1,max:3,def:1},{k:"M",name:"Leaves per hub",min:1,max:5,def:3}],
