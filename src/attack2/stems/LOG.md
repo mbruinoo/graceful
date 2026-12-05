@@ -257,6 +257,14 @@ instance against the definition. Every new formula found goes in there.
   Proposition 20.2, Rule U, Rule E, natural-opening argument.
 * Nothing returned yet at the time of writing; results get their own entries.
 
+### Referee G (Sonnet), 5 Dec; report in `src/attack2/referee_stems_G/REPORT.md`
+
+* Theorems A and B and all four pairing families: **no gap found**. Wrote the general-parameter arguments with full
+  hub/leaf/length ranges per block and the empty-block cases (use these in the README). Own code: families to J=602,
+  M=1..10 and 37; Theorems A/B tested on ALL pairings for J<=9 (layered, 1,076,416 trees) and J=7,10 (hooked sample).
+* Fixes: "necessary for the rule" (not for the tree); say where the d-bijection and M>=2 are used; Theorem 7 label shift.
+* One of two; Referee F still running.
+
 ## Next
 0. When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
