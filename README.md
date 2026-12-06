@@ -1244,6 +1244,23 @@ opened and are marked in `src/attack2/literature/REPORT.txt`).
 
 * **Conjecture B is Horton's edge search conjecture (2003)**, verified by
   Horton for `n ≤ 29`. Classical; see section 3.
+* *Opened 6 Dec (PDFs supplied by the author), confirming credits given
+  elsewhere in this file:* Nowakowski and Whitehead, *Ordered graceful
+  labellings of the 2-star* (Discrete Math. 233 (2001)): "ordered" means
+  every vertex is a local maximum or minimum (Cahit's "solid graceful";
+  the same notion as oriented graceful and Van Bussel's locally bipartite),
+  not an order on the edges; the paper counts such labellings of spiders
+  with legs of length 2 and the centre at the lowest label, using Skolem
+  sequences. Guyer, MSc thesis, Duquesne 2016: describes Horton's search
+  (root at 0, edge labels in decreasing order) and Fang's refinement, and
+  states no conjecture or theorem about it. Cahit and Cahit, Inform.
+  Process. Lett. 3 (1975): caterpillars ("string trees") by an explicit
+  algorithm; the scan is too poor to check Horton's remark on it line by
+  line. Billey, Jockusch and Stanley 1993, Theorem 2.1 and the note after
+  it: 321-avoiding permutations correspond to skew shapes (credit in
+  Lemma 21.11 stands). Linek 2001: `{1, …, 2n+3} ∖ {p}` splits into
+  differences `1, 3, …, 2n+1` exactly when `p` is odd and `(n, p) ≠ (1, 3)`
+  (credit in Theorem 22.25 stands).
 * The arithmetic rule for the middle vertex of a double hub (section 16) is
   Van Bussel's 2004 criterion. Classical for the non-anchor half.
 * The `2n − 2` bound of section 16 is weaker than a known labelling.

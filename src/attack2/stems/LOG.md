@@ -1327,6 +1327,16 @@ connectedness "remained a conjecture"; value-1 edge always
 exchangeable. README Observation D now credited to Kotzig via
 Van Bussel. Original still unopened (wanted, not blocking).
 
+### Five more papers from the author (6 Dec, not committed)
+
+Nowakowski-Whitehead 2001, Linek 2001, Billey-Jockusch-Stanley 1993,
+Guyer 2016, Cahit-Cahit 1975: all read in the relevant parts; each
+confirms a credit already given, none states a result of ours. Summary
+in README section 19. Lead for sections 12-13: Nowakowski-Whitehead /
+Cahit 1994 study zigzag labellings of 2-stars with the centre lowest,
+via Skolem sequences - compare with the zigzag deals for legs of
+length 2 before claiming anything there.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
