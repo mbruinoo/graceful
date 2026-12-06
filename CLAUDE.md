@@ -21,6 +21,11 @@ These come from the author's opening brief; treat them as standing.
   word, where the claim is made; do not open with disclaimers or repeat
   them. Aim at theorems, and say so when something looks new and has
   survived a literature search. (Author, 5 Dec 2026.)
+* **Problem first, credit second.** This is a working notebook, not a final
+  paper. Be reasonably exhaustive about attribution, record it in one line
+  where the claim is made, and move on; do not spend units polishing
+  who-did-what. Conjectures A and B are jumping-off points: spend the effort
+  on work that could help solve the problem. (Author, 6 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.

@@ -1403,6 +1403,18 @@ trees in [51], nothing about transformations between graceful trees, and the sur
 caterpillars and lobsters. So it neither confirms nor contradicts Van Bussel's account of T_m. Observation D
 wording stays as is until the Congressus Numerantium 44 scan arrives.
 
+## lit-2star returned; author's steer (6 Dec)
+
+Helper compared README 12/13/20 with Nowakowski-Whitehead 2001: for legs of length 2, zigzag deal = ordered
+graceful labelling with centre lowest; Lemma 11 = NW Lemma 1; zigzag deal for k = 0,1 mod 3 = NW Theorem 6.
+Not in NW: k = 2 mod 3 centre-0 deal, recursive rule, longer legs, section 20. One credit note added in README
+section 12; report in lit/REPORT_2star.md, scripts in lit/2star/. (Helper's count 1168 vs NW's printed 1044 at
+m = 9 is unexplained; not pursued.)
+
+AUTHOR'S STEER: stop spending effort on who-did-what; attribution in one line and move on. Conjectures A and B
+are jumping-off points; put the units into work that could help solve the problem. Added to CLAUDE.md.
+No further literature units unless a claim is about to be called new.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

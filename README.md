@@ -780,6 +780,14 @@ outer edge lengths are exactly the numbers in `O`. Each outer label is its
 inner neighbour minus an outer edge length, so `ΣO = ΣI − ΣO`, i.e.
 `3·ΣO = ΣI + ΣO = k(2k+1)`. If `k ≡ 2 (mod 3)` then `k(2k+1) ≡ 1 (mod 3)`. ∎
 
+*Credit (Classical for legs of length 2).* For spiders with all legs of
+length 2 a zigzag deal is the same thing as an *ordered graceful labelling*
+with the centre lowest (Nowakowski and Whitehead, Discrete Math. 233 (2001)):
+Lemma 11 is their Lemma 1, and the existence of a zigzag deal for
+`k ≡ 0, 1 (mod 3)` is their Theorem 6. Not in their paper: the centre-0 deal
+for `k ≡ 2 (mod 3)`, the recursive rule of §15, legs longer than 2, and §20.
+Comparison and enumeration in `src/attack2/lit/REPORT_2star.md`.
+
 So the zigzag form is not universal, and its failures are arithmetic, in the
 same way as the parity effect noted in section 11. Those spiders still have
 growth placements with at most two skips; they need a leg that does not
@@ -1281,7 +1289,7 @@ opened and are marked in `src/attack2/literature/REPORT.txt`).
   three middle vertices of the path on 7 vertices can carry 0 in a graceful
   labeling but are not anchors.
 * Not found in print by this search: slides and the slide graph, Conjecture
-  A, Theorems 9 and 13, the composition theorems, Conjecture B3, Lemmas 10–12,
+  A, Theorems 9 and 13, the composition theorems, Conjecture B3, Lemmas 10 and 12 (Lemma 11 is Nowakowski–Whitehead 2001, see §12),
   the second arithmetic anchor rule, the one-spare observation, deals. "Not
   found" is not a claim of novelty.
 * The published verification record for the Graceful Tree Conjecture is 35
