@@ -891,6 +891,21 @@ Report: src/attack2/explore/deal23/REPORT.md. All arguments written, NOT referee
 Coordinator (coord_check.py there; own checker via Theorem 7: labels, lengths, sizes, lengths decreasing from 0):
 190 Theorem F builds (J <= 158) and 195 Theorem G builds, all pass. Next: two referees for F, G, M, Z, Props 1-5.
 
+### Helper unequal4b (Opus), returned 6 Dec: Conjecture U.9 reduced to three gadget families; holds for odd J <= 33
+Report: src/attack2/explore/unequal4b/REPORT.md. Arguments written, NOT refereed.
+* Theorem B: for J = 2k+1 >= 5, every size vector (sizes >= 2) with exactly one odd multiplicity is reached by the
+  Theorem 22.8 core, except (alpha), (beta), PROVIDED the gadgets T(a,b), W(a,b,c), L(b,c) (2 Q(O) is a jump
+  multiset) exist for entries <= k. Proof is short: pairs by interleaved shuffles, odd leftovers in 2- and 3-blocks,
+  one reversal window, fixed points.
+* Corollary B': all 935 gadgets with entries <= 16 found by search (gadgets_16.jsonl.gz), so the statement holds for
+  odd 5 <= J <= 33 (computer-assisted). Conjecture G: gadgets exist for all parameters; halving lemma reduces
+  all-even gadgets. No uniform formula (dead ends listed).
+* Several odd multiplicities: Observation, reached iff some arrangement has zero moment, with 5 + 4 + 3 listed
+  exceptions at J = 5, 7, 9; Theorem C sufficient rule, small coverage.
+* Other cores: q = 1 cores reach most of (alpha), (beta) for J = 5..13 (Observation).
+Coordinator (coord_check.py there): all 935 certificates are permutations with exactly the jumps 2 Q(O), and the
+list is complete for entries <= 16. Next: referees for Theorem B.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
