@@ -1501,6 +1501,16 @@ two-parameter family (not found); (5) Observation: window exists for all m <= 8 
 Exhaustive spider search: n = 44 run hit one UNRESOLVED (6,5,3^4,2^10) at the 50M node cap (many legs; DFS
 order is poor there); n = 45..48 still running; (44,2,1) reported NONE by the n = 48 run as expected.
 
+## bp4pic returned (6 Dec): a picture for the block tables
+
+Report explore/bp4pic/REPORT.md, walk in walk_oddK18.txt, drawing fam_oddK18_K21.svg. The line 0..4K+2 splits
+into four quarters; each half of each quarter is mirrored across the quarter's centre (8 nested-arc blocks);
+18 constant repair arcs near multiples of K/2 fix the frame's holes. One table (fam_oddK18.json) for every odd
+K >= 13 (J = 7 mod 8, J >= 55). All earlier tables (bp4, bp5 A-D) have the same 8 mirrors, only repairs differ.
+Coordinator re-ran cert.py (symbolic True on all five sets; brute force i <= 200). Not refereed; no new coverage
+(22.27 covers these J); value is the human-readable certificate. Open: derive the repairs by hand (solver lower
+bound 14 repairs).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
