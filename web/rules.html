@@ -160,6 +160,27 @@ const RULES=[
     const core=[];for(let j=0;j<J;j++){let ts;if(J%4===1)ts=[j<=k?2*j:2*j-J];else ts=j<k?[2*j+1]:j===k?[]:j===k+1?[0,2]:[2*(j-k)];
       core.push([[J-1-j,2*j+1,2*J-1-j,J+1+2*j],[...ts.map(t=>[1,2*J+1+2*t]),...(ev[k+1+j]||[]).map(x=>[1,2*x])],3*J-j])}
     return coreBuild(core,J,4,2,M)}},
+ {id:"even4", title:"Stems of length 4: even numbers of stems", status:"Proved (README §22, Theorem 22.13); two referees found no gap. Covers 13 of every 24 even stem counts",
+  blurb:"For an even number of stems the four stem vertices again sit in four tidy layers, and most first leaves follow two simple rules. What is left is a pairing puzzle on half-size numbers: give each remaining hub a leaf so that every length is used once. The puzzle has a formula in three families of stem counts; the four sizes offered here show all three (16 and 24 stems, then 28, then 34).",
+  params:[{k:"N",name:"Stems (16, 24, 28, 34)",min:1,max:4,def:1},{k:"M",name:"Leaves per hub",min:2,max:3,def:2}],
+  build:({N,M})=>{const J=[16,24,28,34][N-1],k=J/2,lv={},L=(h,x)=>(lv[h]=lv[h]||[]).push(x),B=(hs,c)=>hs.forEach(h=>L(2*h-1,2*(c-h)-1)),
+      E=(a,b)=>R(a,b).filter(h=>h%2===0),O=(a,b)=>R(a,b).filter(h=>h%2===1);
+    for(let h=J+1;h<=2*J-3;h+=2)L(h,2*h+2);for(let h=2*J+5;h<=3*J-1;h+=2)L(h,2*h-2*J);
+    if(k%2===0){L(2*J,2*J+3);L(2*J,2*J+6);L(2*J-3,2*J-2)}else{L(2*J,2*J-2);L(2*J,2*J+3);L(2*J+7,2*J+6)}L(2*J+2,3*J+3);L(2*J+2,4*J);
+    if(k%4===0){B(R(k+1,3*k/2),2*k);B(R(3*k/2+1,2*k-2),2*k-1);B([5*k/2-1],3*k-2);B(R(5*k/2+1,3*k-1),6*k+3);B([3*k],6*k+1);B([2*k+1],5*k+4);
+      B(E(2*k+4,5*k/2),6*k+4);B(O(2*k+1,5*k/2-3),6*k)}
+    else if(k%2===0){const h0=k%12===6?(k+3)/3:(k+7)/3,x=(h0-3)/4;
+      B(R(k+1,3*k/2),2*k);B(R(3*k/2+1,2*k-2),2*k-1);B([5*k/2-1],3*k-2);B(R(5*k/2,3*k).filter(h=>h!==3*k-1&&h!==3*k+1-h0),6*k+1);
+      B([3*k-1],6*k+2*h0-3);B([3*k+1-h0],7*k+4-2*h0);B([2*k+1],5*k+h0+1);
+      B([...O(2*k+1,5*k/2-2*x),...R(5*k/2-2*x+1,5*k/2-2)],6*k);B(E(2*k+4,5*k/2-2*x-1),6*k+4)}
+    else{const a=(k-9)/4,q=(9*k+3)/4,one=k%16===1,Lo=one?2*k+6:2*k+5,L2=one?2*k+1:2*k+3;
+      B(R(k+1,2*k-1).filter(h=>h!==(3*k+5)/2),2*k);B([2*k+1],(5*k-3)/2);B([(3*k+5)/2],5*k+5);B(R(3*k+1-a,3*k),6*k+3);
+      B([(5*k+5)/2],(11*k+7)/2);B([q],(11*k+3)/2);B([q-4],(11*k-3)/2);
+      B(R(Lo,3*k-a).filter(h=>h!==(5*k+5)/2&&!(h<=q&&(q-h)%4===0)),6*k+5);B(R(L2,q-8).filter(h=>(q-h)%4===0),6*k-3);
+      if(one)B([2*k+3],6*k+3);else B([2*k+1],6*k-1)}
+    const core=[];for(let c=0;c<J;c++){const r=c===0?J-1:c===1?0:J-c,w=c===k-2?k:c===k-1?k-1:c===k?k+1:J-1-c,h=2*J+w-c;
+      core.push([[c,J+r-c,J+c,h],(lv[h]||[]).map(x=>[1,x]),2*J+1+c])}
+    return coreBuild(core,J,4,2,M)}},
  {id:"core3", title:"Stems of length 3: a core at each end", status:"Proved (README §22, Lemma 22.1 and Corollary 22.2); two referees found no gap. The cores are computer-found; no formula in the number of stems yet",
   blurb:"Longer stems zigzag: the first stem vertex goes to the top of the line, the second to the bottom, the hub to the top again. A small finished pattern at the two ends (the core, found by computer) fixes where every stem vertex and each hub's first leaf goes. After that each hub simply deals every J-th cell into the middle, so the same core works for every hub size.",
   params:[{k:"J",name:"Stems",min:4,max:8,def:4},{k:"M",name:"Leaves per hub",min:1,max:4,def:2}],

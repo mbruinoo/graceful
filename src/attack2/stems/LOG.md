@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 20** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 21** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -629,6 +629,13 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * README Theorem 22.13 written (Proved; referees S, T): skeleton lemma + three pairing families. README tables checked
   against pk.py for all 645 class k <= 1200. Next: viewer rule for even J; pairing for the remaining classes
   (k = 10 mod 12, 5 mod 8, 3 mod 4; first open J = 86).
+
+### Unit 12 (run 21), 6 Dec 04:51 UTC
+
+* Self: Theorem 22.13 in README (see above); Jesintha-Sethuraman 2011 recorded; viewer rule `even4` added to
+  web/rules.html (J = 16, 24, 28, 34; M = 2, 3; all 8 instances pass the page's own check).
+* Helpers launched (Opus): `pk2` (pairing tables for k = 3 mod 4, 5 mod 8, 10 mod 12; dir explore/pk2);
+  `spiderdebt` (prove floor(k/3) for spiders with legs of 2; dir explore/spiderdebt). Not yet returned.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
