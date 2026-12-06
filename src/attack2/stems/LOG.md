@@ -952,6 +952,16 @@ Both referees agree, so written into README §21 as "Deals that use a hub more t
   bottom puzzle BP_J on a residue class, by imposing structure in the SAT model; dir explore/bp3).
 * Self: bookkeeping only.
 
+### Referee FF (Sonnet), returned 6 Dec: gadget reduction and a3bool lemma
+
+No gap in Lemma A, Theorem B, Corollary B' (unequal4b) or in the a3bool
+top-layer lemma, parity, sum identities. Repairs: halving needs
+(b,c) != (1,1) with {2,2,2}... as base case; say "if O' is empty" (already
+in the README proof); Sigma b = J^2 + Delta in general. Report:
+`src/attack2/referee_gadget_FF/REPORT.md`. With EE this makes two referees:
+README now has Theorem 22.21 (odd J, one odd multiplicity, unconditional
+for 5 <= J <= 33) and Lemma 22.22 (A = 3 top layer, puzzle BP_J).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

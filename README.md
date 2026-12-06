@@ -2265,9 +2265,10 @@ permutations of `[1, D]` and no integer analogue of M. Hall's theorem for
 **Result.** For stems of any length `A`, a finite pattern at the two ends of
 the label line (a *core*) gives a growth placement of `S(J,A,M)` with the
 centre at 0 for every hub size `M ≥ q` at once. Cores have been found by
-computer for `A = 3` (`J = 4..37`) and `A = 4` (`J = 3..22, 24, 26`). For
+computer for `A = 3` (`J = 4..38` and `40`) and `A = 4` (`J = 3..22, 24, 26`). For
 `A = 4` there is now a formula for every `J` (Theorem 22.16, below); for
-`A = 3` there is none yet.
+`A = 3` there is none yet, but the question is reduced to one puzzle on
+the bottom line (Lemma 22.22).
 
 `S(J,A,M)`: centre `w_0`, `J` stems `w_0 w_1 … w_A`, each hub `w_A` carrying
 `M` leaves; `m = J(A+M)`.
@@ -2937,13 +2938,133 @@ checker. Found by a helper (`src/attack2/explore/unequal4/REPORT.md`, where
 the row-insertion form, Lemma U.1, is also written out for every stem
 length).
 
+**Theorem 22.21 (odd `J`, one odd multiplicity; Proved, with 935
+computer-found certificates).** Let `J = 2k+1 ≥ 5`, all `M_i ≥ 2`, exactly
+one size `c` of odd multiplicity, and `p_1 ≥ … ≥ p_k`, `p_{k+1} = 2` as in
+Theorem 22.19. Let `O` be the multiset in which `b ∈ [1, k]` occurs
+`p_b − p_{b+1}` times, and `z = c − 2`. For a multiset `O` of positive
+integers write `Q(O)` for the union of the sets `P_b`, `b ∈ O`, and call
+`O` a *gadget* if `2·Q(O)` is a jump multiset.
+(i) If `z = 0` and either `|O| = 1` (case (α)) or `O = {1, …, 1}` with an
+odd number of 1s (case (β)), the vector is not reached by the deal lemma
+from the Theorem 22.8 core, in any arrangement on the hubs.
+(ii) Otherwise, if `{a, b}` (`a < b`), `{a, b, c}` (`a < b < c`) and
+`{b, c, c}` (`(b, c) ≠ (1, 1)`) are gadgets for all entries `≤ k`, then
+`S(J,4,(M_i))` has a growth placement with the centre at 0.
+(iii) All 935 such multisets with entries `≤ 16` are gadgets. Hence (ii)
+holds unconditionally for every odd `J` with `5 ≤ J ≤ 33`.
+
+*Proof.* (ii) With `c` on the middle hub and `p_a` on the half-shifts
+`±a`, the half-shifts to deal are `Q(O)` and `z` zeros (`±a` occurs
+`Σ_{b ≥ a}(p_b − p_{b+1}) = p_a − 2` times). By Lemma 22.17 it is enough
+that twice this multiset is a jump multiset; build it as a union. Two
+equal entries `b, b` of `O`: `2P_b ∪ 2P_b` is the interleaving, on odd and
+on even positions, of two copies of the shuffle of Lemma 21.4. Remove
+such pairs until the rest `O′` has distinct entries. If `|O′| ≥ 2`, split
+`O′` into blocks of two and at most one block of three: gadgets. If
+`O′ = {b}` and `z ≥ 1`: `2(P_b ∪ {0})` is the jump multiset of the
+reversal of `[1, 2b+1]`, using one zero. If `O′ = {b}` and `z = 0`: take
+back one removed pair `c, c` with `(b, c) ≠ (1, 1)` and use the gadget
+`{b, c, c}`; no such pair exists only if there were no pairs (`|O| = 1`)
+or `b = 1` and all pairs are `1, 1`, the excluded cases. If `O′` is empty
+nothing more is needed. Remaining zeros are fixed points. All entries are
+`≤ k`.
+(i) (β): the two hubs of size `v` must sit at `±a` (the shifts sum to 0),
+and by Lemma 22.18(a) the half-shifts `±a`, `v − 2` of each, would split
+into two jump multisets of size `v − 2`; a jump multiset with values `±a`
+only has as many `a` as `−a`, so even size, but `v − 2` is odd. (α): the
+`2b` hubs of size 3 have distinct half-shifts, to be split into two jump
+multisets of size `b`; such a multiset lies in `[−(b−1), b−1]`, which has
+only `2b − 1` values.
+(iii) `src/attack2/explore/unequal4b/gadgets_16.jsonl.gz`: for each
+multiset a permutation whose jumps are exactly `2·Q(O)` (120 + 560 + 255
+of the three kinds). ∎
+
+So for odd `J ≤ 33` the Theorem 22.8 core reaches every vector with one
+odd multiplicity and sizes `≥ 2` except (α) and (β). **Conjecture
+(gadgets):** the three kinds of gadget exist for all entries; then (ii)
+holds for every odd `J`. Evidence: entries `≤ 16`. If every entry of `O`
+is even and `O/2` is a gadget, so is `O` (halving: `P_{2c}` is the jump
+multiset of the reversal of `[1, 2c]` together with `2P_c`); no uniform
+formula was found. *Refereeing:* referees EE and FF
+(`src/attack2/referee_gadget_EE/REPORT.md`,
+`referee_gadget_FF/REPORT.md`), own implementations: no gap; all 935
+certificates valid and the list complete; 7,863 (EE) and about 9,000 (FF)
+placements built from the README formulas and checked against the tree
+definition, every gadget used in place; exact decision for `J = 5..11` in
+small ranges agrees with (i). Coordinator: all 935 certificates. Found by
+a helper (`src/attack2/explore/unequal4b/REPORT.md`; its Theorem C is
+wrong as written, smallest counterexample `J = 5`, sizes `3, 3, 2, 2, 2`,
+corrected in EE's report and not used here).
+
 As graceful trees these are Classical (Jesintha–Sethuraman 2011, §21);
 what is proved here is the growth placement with the centre at 0. The
 growth statements have not been checked against the literature beyond the
 sources of §21.
 
 *Open.* A hub of size 1; `J = 10, 12` (no skeleton core); patterns with
-more than one odd multiplicity; the cases (α), (β).
+more than one odd multiplicity; the cases (α), (β) (other cores reach
+most of them in small cases: Observation in the helper's report); the
+gadget conjecture.
+
+### Stems of length 3: the top is a length-2 rule, the rest is one puzzle
+
+**Result.** A core for stems of length 3 whose first path vertices take the
+top cells `[0, J−1]` is the same thing as a hub-set picture for stems of
+length 2 (§20) plus a solution of one tiling puzzle on the bottom line. With
+the explicit pairings of Theorem 20.8 on top, a core for `J ≡ 2, 3 (mod 4)`
+exists exactly when the puzzle `BP_J` below has a solution. `BP_J` has been
+solved by computer for some `J` and has no formula yet.
+
+**Lemma 22.22 (top layer; Proved).** Core data for `(J, 3, 2)` with `s = J`
+and `{c_1} = [0, J−1]` correspond one to one to the following. Write
+`h′ = c_3 − (J−1)`.
+*Top:* a set `H′ ⊂ [1, 2J]` of `J` hubs; a bijection `e: H′ → [J+1, 2J]`
+with `{e(h′) − h′} = [1, J]`; numbers `t(h′) ∈ {0, 1, 2}` with sum `J`; and
+the cells of `[1, 2J] ∖ H′` given as leaves, `t(h′)` to hub `h′`, with
+lengths `[1, J]`.
+*Bottom puzzle:* a bijection `c_1: H′ → [0, J−1]`, a value `b(h′)` (this is
+`c_2`) and a set `L(h′)` of `2 − t(h′)` bottom leaves for each hub, such
+that the `b` and the leaves are exactly `[1, 2J]`, every leaf of `L(h′)` is
+larger than `b(h′)`, and the sums `c_1 + b`, `b + h′ + J − 1`,
+`h′ + J − 1 + ℓ` (`ℓ ∈ L(h′)`) are exactly `[J, 4J−1]`.
+The offsets are `δ = J + e(h′) − h′`.
+
+*Proof.* Here `T = 3J`, `B = 2J`, `K = 4J`. With `{c_1} = [0, J−1]`, (T)
+says the hubs and top leaves fill `[J, 3J−1]`, that is `[1, 2J]` after the
+shift by `J − 1`. (S) is the statement about the top leaf lengths. (P):
+`δ ∈ [J+1, 2J]` and `c_3 + δ = e + 2J − 1`, so `{c_3 + δ} = [3J, 4J−1]`
+exactly when `{e} = [J+1, 2J]`. (B) and the leaf part of (O) are the first
+two conditions of the puzzle; `c_3 > c_1` holds since `c_3 ≥ J`. (K): the
+co-lengths `0 + c_1` are `[0, J−1]`, so the others must be `[J, 4J−1]`. ∎
+
+Theorem 20.6 is the top with all `t = 1`, Theorem 20.7 the top with
+`t(J) = 0`, `t(J+1) = 2`. *Parity (Proved):* with
+`Δ = Σ_{t=2} h′ − Σ_{t=0} h′`, every top has `Δ ≡ J(J−1)/2 (mod 2)` (sum
+the leaf lengths modulo 2, using `ΣH′ = J²`); so `J ≡ 2, 3 (mod 4)` needs
+a hub with `t ≠ 1`. The puzzle forces `Σb = J² + Δ`. If all `t = 1`, every
+bottom pair is consecutive (`ℓ = b + 1`), and that puzzle has no solution
+at `J = 8, 9` (**Fails**, solver).
+
+**The puzzle `BP_J`.** Take `J ≡ 3 (mod 4)`, `J ≥ 7`, or `J ≡ 2 (mod 4)`,
+`J ≥ 10`, and the top of Theorem 20.7 with the pairing of Theorem 20.8
+(Family 3 or 4). With `w = J − 1 − c_1`, find a bijection
+`w: H′ → [0, J−1]`, values `b(h′)`, two leaves above `b(J)`, none on hub
+`J+1`, one above `b` on every other hub, the `b` and leaves filling
+`[1, 2J]`, with `{b − w} ∪ {b + h′} ∪ {ℓ + h′} = [1, 3J]`. By the lemma and
+Lemma 22.1, a solution gives `S(J,3,M)` for every `M ≥ 2`. **Observation:**
+solutions were found at `J = 10, 14, 15, 18, 19, 22, 23, 26` and at
+`J = 38, 40` (the cores of Corollary 22.2 for those two `J` were made this
+way). In them `b ≈ 2w + 1` and the gaps `ℓ − b` are mostly 1 to 3 with
+some longer; gaps all 1, or all in `{1, 2}`, have no solution at `J = 10`
+(**Fails**).
+
+*Refereeing:* referees EE and FF (`src/attack2/referee_gadget_EE/REPORT.md`,
+`referee_gadget_FF/REPORT.md`): no gap in the lemma, the parity statement
+and `Σb = J² + Δ`. Found by a helper
+(`src/attack2/explore/a3bool/REPORT.md` §3–4, which also lists the
+restrictions that fail). *Open:* a formula for `BP_J`; a top for
+`J ≡ 0, 1 (mod 4)`.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 
