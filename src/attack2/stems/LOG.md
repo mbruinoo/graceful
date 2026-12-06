@@ -772,6 +772,17 @@ line names the new pairing R; Table A hole/refill wording spelled out (first hol
 b -> 2b-1; the coordinator count 264 = 87 values k < 260 in the classes plus k = 21, times M = 2, 3, 5; small-even-J
 cores now cite the audit's independent re-check (M = 2, 3, 4).
 
+### Helper a6 (Opus), returned 6 Dec: the length-4 skeleton does not carry over to length 6 (negative)
+Report: src/attack2/explore/a6/REPORT.md. The layered skeleton (tops in blocks u1 = c, u3 = J+c, u5 = 2J+c; six full
+co-length layers) reduces Lemma 22.1 to a partition + pairing puzzle, and CP-SAT proves that puzzle infeasible for
+J = 3..8 (q = 2, any number of opposite leaves for J = 5..8), q = 1 for J = 3..12, q = 3 for J = 3..6; same model at
+A = 8: infeasible J = 3..7. Timeouts (undecided): q = 2 at J = 9, 13. Status: Observation by computer for the listed J
+only; the helper's counting arguments (one-sided q = 1 impossible for J >= 6; upward-budget slack ~J^2/2 at A = 4,
+~J^2/4 at A = 6, ~0 at A = 8, none for A >= 10) are written, not refereed. No cores found, no certificates.
+Coordinator: reran lay6.py (q = 2, J = 3..7 INFEASIBLE), layA.py at A = 4 (J = 6..8 solved, so the encoding finds
+the known skeleton) and at A = 8 (J = 3..6 INFEASIBLE). This is a rerun of the helper's model, not an independent
+encoding. Consequence: a rule in A needs a different layout (staggered co-lengths or low opposite leaves).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
