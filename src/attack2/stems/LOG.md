@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 23** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 24** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -728,6 +728,12 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   "S(J,4,M), M >= 2, centre 0, for every J >= 3".
 * Stored cores (self): `explore/a4even/certs_k10.jsonl`, k = 46, 58, 70, 82, 94, 106 (J = 92..212), each passing
   coord_core.ok at M = 2, 3, 4, 7. Solver for k = 118, 130 still running at the end of the unit (timeout 50 min).
+
+### Unit 15 (run 24), 6 Dec 07:51 UTC
+
+* Helpers launched: Referee Y (Opus) and Referee Z (Sonnet) on pk4 tables; helper a3two (Opus) on A = 3 with q = 2 /
+  two-sided cores (dir explore/a3two).
+* store_k10 solver from unit 14: finished/stopped; certs_k10.jsonl holds what passed (see file).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:23, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:24, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -174,7 +174,14 @@ const UNITS=[
   agents:[
    {model:"Sonnet", status:"done", task:"Referee X: second independent check of the dog-ears growth bound", result:"No gap found in any of the eight steps; tested on every build for 3 to 9 legs. With both referees agreeing it is now Theorem 23.1 in the README, status Proved: spiders with legs of 2 need ever larger dog-ears, at least a sixteenth of the number of legs from 226 legs on."},
    {model:"Opus", status:"done", task:"The last missing family at stem length 4, attacked with the hole-and-refill chain", result:"A formula was found for the last family, with a different design (three hubs cross sides instead of one). The coordinator rebuilt 282 trees from it with its own checker; no failure. Argument written, not yet refereed. If two referees find no gap, stems of length 4 are settled for every number of stems from 3 up."},
-   {model:"Opus", status:"done", task:"A formula for stems of length 3 (so far only computer-found builds for 4 to 37 stems)", result:"No formula found. The problem is now pinned to one clean puzzle (a Skolem sequence with a prescribed set of left ends); two long blocks of it are known to be compatible with a solution and several natural ones are ruled out. The second route, cores with leaves on both sides, was not tried in the time available."}]}
+   {model:"Opus", status:"done", task:"A formula for stems of length 3 (so far only computer-found builds for 4 to 37 stems)", result:"No formula found. The problem is now pinned to one clean puzzle (a Skolem sequence with a prescribed set of left ends); two long blocks of it are known to be compatible with a solution and several natural ones are ruled out. The second route, cores with leaves on both sides, was not tried in the time available."}]},
+ {id:15, when:"6 Dec 07:51", title:"Two referees on the formula that would finish stems of length 4; stems of length 3 by another route",
+  summary:"Last hour a helper found a formula for the one family of stem counts still open at stem length 4. Two independent referees now check it; if neither finds a gap, stems of length 4 are settled for every number of stems. A third helper tries stems of length 3 by a route not yet tried: first leaves on both sides of the hub.",
+  self:["Prepared the README text for the new formula and checked its printed tables against the code"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee Y: check the formula for the last family at stem length 4", result:""},
+   {model:"Sonnet", status:"running", task:"Referee Z: independent second check of the same formula", result:""},
+   {model:"Opus", status:"running", task:"Stems of length 3: a skeleton with first leaves on both sides", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
