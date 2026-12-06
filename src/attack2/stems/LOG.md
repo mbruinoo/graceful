@@ -834,6 +834,13 @@ Report: src/attack2/referee_count_A/REPORT.md (own code; 120 stored cores revali
   established (upper bounds only).
 One referee only; none of these is called Proved. README m1a4 paragraph updated with the corrections.
 
+### Referee AA (Opus), returned 6 Dec: unequal4 U.1-U.8
+Report: src/attack2/referee_unequal4_AA/REPORT.md (own code, not the helper's). No gap found in U.1, U.2, U.3, U.4,
+U.4a, U.5, U.6, U.7a, U.8. Theorem U.7: statement lacks "all sizes >= 2" (proof starts from a q = 2 core); repaired
+statement given; for J <= 80 it rests on the stored cores like Theorem 22.16. Machine: 310 U.5, 1,606 + 688 U.6,
+551 U.7, 414 non-block deals (A = 3 and 4), 706 U.1 insertions, all pass; helper's coverage counts reproduced.
+Awaiting Referee BB.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
