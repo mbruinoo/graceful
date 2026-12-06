@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:24, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:25, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -181,7 +181,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Referee Y: check the formula for the last family at stem length 4", result:"No gap found in either table. The helper had asserted the final tiling step rather than shown it; the referee wrote it out in full. 210 trees built from the definition, no failure. Waiting for Referee Z before the status changes."},
    {model:"Sonnet", status:"done", task:"Referee Z: independent second check of the same formula", result:"No gap found in either table; 300 trees built from the definition. With both referees agreeing the formula is Theorem 22.15, and stems of length 4 are settled: every number of stems from 3 up, every hub size from 2 up (Theorem 22.16, Proved; the small even counts rest on stored computer-found builds)."},
-   {model:"Opus", status:"done", task:"Stems of length 3: a skeleton with first leaves on both sides", result:"Nothing solved. No tidy skeleton holds for a whole family of stem counts; several natural ones are ruled out, and the general solver stops finding builds beyond about 10 stems. One small counting fact came out (at least half the first leaves must sit on the hub side), written but not refereed. Stems of length 3 remain the hard odd case."}]}
+   {model:"Opus", status:"done", task:"Stems of length 3: a skeleton with first leaves on both sides", result:"Nothing solved. No tidy skeleton holds for a whole family of stem counts; several natural ones are ruled out, and the general solver stops finding builds beyond about 10 stems. One small counting fact came out (at least half the first leaves must sit on the hub side), written but not refereed. Stems of length 3 remain the hard odd case."}]},
+ {id:16, when:"6 Dec 08:51", title:"After length 4: stems of length 6, hub size 1, and an audit of the write-up",
+  summary:"Stems of length 4 are settled, and length 3 resisted two attempts, so this hour goes sideways: one helper tries stems of length 6, where the tidy layering that worked at length 4 is allowed again; one tries hub size 1 at length 4 (spiders with legs of length 5), the case the new theorems leave out. A third rebuilds every length-4 theorem from the README's printed words alone, to catch slips in the write-up that the referees of the helpers' reports could not see.",
+  self:["Added the one-more-stem consequence to Theorem 22.16"],
+  agents:[
+   {model:"Opus", status:"running", task:"Stems of length 6: a layered skeleton by formula", result:""},
+   {model:"Opus", status:"running", task:"Hub size 1 at stem length 4 (spiders with legs of length 5): a formula", result:""},
+   {model:"Sonnet", status:"running", task:"Audit: rebuild the length-4 theorems from the README text alone", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

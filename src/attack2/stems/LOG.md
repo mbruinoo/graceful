@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 24** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 25** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -754,6 +754,13 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * A = 3 status: two routes tried this morning (a3rule one-sided; a3two two-sided), neither gave a formula.
   Stored cores J = 4..37 and J = 32k (k <= 7) stand. Consider instead: A = 5, 6 (even A = 6 may layer like A = 4),
   or M = 1, before returning to A = 3.
+
+### Unit 16 (run 25), 6 Dec 08:51 UTC
+
+* Helpers launched: a6 (Opus; layered skeleton for A = 6, dir explore/a6); m1a4 (Opus; q = 1 cores by formula for
+  A = 4, i.e. spiders with legs of 5, dir explore/m1a4); audit_22 (Sonnet; rebuild Theorems 22.8, 22.13-22.16 from
+  the README text alone, dir src/attack2/audit_22).
+* Self: README Theorem 22.16 gets the Lemma 22.4 consequence (hub at 0, every K >= 4).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

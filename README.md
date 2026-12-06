@@ -2612,6 +2612,9 @@ placement with the centre at 0.
 when `k ≡ 6 mod 8`, `k ≥ 58` when `k ≡ 2 mod 8`; the two smaller cases
 `k = 42, 50` are `≡ 6, 2 (mod 12)`: Theorem 22.13). ∎
 
+By Lemma 22.4, `S(K,4,M)` then also has a growth placement with a hub at
+0, for every `K ≥ 4` and `M ≥ 2`.
+
 As graceful trees these are Classical (Bermond–Sotteau; Jesintha–Sethuraman
 2011, §21); what is proved here is the growth placement with the centre at
 0, which was not found in the sources opened.
