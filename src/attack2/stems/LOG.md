@@ -489,6 +489,19 @@ instance against the definition. Every new formula found goes in there.
 * Launched (Opus): helper anyA (`explore/anyA/`: generalise the layered core of Thm 22.8 to every stem length);
   helper a4even (`explore/a4even/`: A = 4, even J). Still running from unit 7: helper a3family.
 
+### Helper anyA (Opus), returned 6 Dec: no general-A family; an identity that says why
+
+* `src/attack2/explore/anyA/REPORT.md`. **Downward-length identity** (argument written, not refereed): in a core with
+  every core leaf on the hub's side, the total length of leaves below their hub is A*J*(J-1)/8, for every q. So odd A
+  needs J = 0,1 mod 8 and A = 2 mod 4 needs J = 0,1 mod 4 (contains Prop. 22.3 and the mod-4 condition of Thm 20.6).
+  **Hole bound** (argument written, not refereed): such cores need ((12-A)J-8)(J-1) >= 0, so A <= 11.
+  Full co-length layers: impossible for odd A (sum of hubs); the Thm 22.8 path pattern works only at A = 4.
+* New individual cores (CP-SAT): A=6 q=2 J=5, 9; A=8 q=2 J=5, 7; A=3 q=2 with 22.8-style first layers J=5, 8, 9.
+* Coordinator: identity re-checked on own Thm 22.8 implementation (odd J < 400); all cores in `found_cores.py`
+  rebuilt with `coord_core.ok` for 30 values of M (result in commit message / below); helper's `verify_all.py` re-run.
+* Next: referee the identity and hole bound (they are the map of what a general-A rule must look like: for A >= 12
+  about one opposite leaf per stem).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
