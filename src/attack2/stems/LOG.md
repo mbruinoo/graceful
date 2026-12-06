@@ -612,6 +612,24 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   written out; own tree check class k 4..120 at M = 2,3,5 plus samples to k = 1017). Presentation notes: Family III
   block K leaf is 4k-2 for k = 9 mod 16; Family II block D starts at 5k/2. `referee_stems_T/REPORT.md`. Waiting for S.
 
+* Referee S (Opus), returned 6 Dec: no gap found in any layer; supplied the (B)/(S)/two-leaves bookkeeping the a4even
+  report only asserted; Family I also works at k = 4; Family III prose has wrong sentences (table correct); P(6) has no
+  solution, P(9) has one but the Family III formula fails there. 1358 trees with own code. `referee_stems_S/REPORT.md`.
+  Two referees, no gap -> write as Proved.
+
+### Literature: Jesintha-Sethuraman 2011 opened (PDF from the author, 6 Dec)
+
+* Math. Comput. Sci. 5 (2011) 51-62 (not the 2009 AADM paper, but it contains banana trees as Cor. 2.5 and
+  generalized banana trees as Cor. 2.7). Gracefulness of S(J,A,(M_i)) for all J, A, hub sizes is Classical.
+  Labelling: root 0, path vertices 0,n,1,n-1,... level by level, then pendant-edge transfers; a root neighbour gets 1,
+  so not a growth placement (r >= 3). README §20/§21/§22 literature lines updated. PDF not committed.
+* The other two pasted texts (MathWorld page; a Spanish slide transcript) contain no labelling; Hrnciar-Monoszova is
+  still known only through Superdock's restatement.
+
+* README Theorem 22.13 written (Proved; referees S, T): skeleton lemma + three pairing families. README tables checked
+  against pk.py for all 645 class k <= 1200. Next: viewer rule for even J; pairing for the remaining classes
+  (k = 10 mod 12, 5 mod 8, 3 mod 4; first open J = 86).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -620,7 +638,7 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 2. DONE (README 20.10-20.12 Proved). Was: Legs-of-3 spiders, J = 2,3 mod 4 (helper m1hook): if a formula comes back, check it with own code, add to viewer,
    send to two referees. Then update README §13 (explicit deals for equal-leg spiders with legs of length 3).
 3. Longer stems: Core Lemma + certificates in (referees M, N running); Core Lemma Proved (README §22). Wanted: explicit all-J core families for A=3, A=4 (helpers a3family, a4family running); then a rule in A. Was: same pipeline. Target statement: S(J,A,M) for all J, A, M beyond small bounds.
-4. Literature: Morgan's MSc thesis (Memorial 2001) and the Sethuraman-Jesintha papers (author is trying to get PDFs).
+4. Literature: Morgan's MSc thesis (Memorial 2001). Jesintha-Sethuraman 2011 DONE (6 Dec); 2009 paper superseded by it for our purposes.
 5. Sum game (board report): prove every tree has a sum-game labelling; literature check on k-graceful / alpha-type.
 6. DONE (README Lemma 22.4, Prop. 22.5, Lemma 22.6).
 7. DONE (helper rule33): mostly they do not; 7 of 20 undecided F33 trees settled. Open: a rule-33 formula for S(K,2,M) (centre 2, hub 0 opening); 13 trees undecided.

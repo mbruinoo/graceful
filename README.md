@@ -1370,8 +1370,9 @@ with equal stars: Sethuraman and Jesintha 2009; symmetrical trees: Bermond
 and Sotteau 1976), and graceful labellings with the centre at 0 are in print
 (Rofa 2023). What is below is the growth (Horton edge-search) property, which
 a literature check (`src/attack2/explore/literature/REPORT.md`, 5 Dec 2026)
-did not find for these trees; the Sethuraman–Jesintha papers could not be
-opened, so that check has a stated gap. Ranges `t = lo..hi` with `hi < lo`
+did not find for these trees; the Jesintha–Sethuraman 2011 paper, opened
+6 Dec, labels them with a method that does not give a growth placement
+(§21, literature bullets); their 2009 paper has not been opened. Ranges `t = lo..hi` with `hi < lo`
 are empty throughout, so `M = 1` needs no separate case.
 
 **Definition.** An *oriented Skolem sequence of order `J`* is a set of pairs
@@ -1740,7 +1741,7 @@ sequences of Theorem 20.1 are Skolem's own (reversed); the pairings of
 Theorems 20.8 and 20.11 differ from Skolem's 1957 and O'Keefe's 1961
 sequences. *Observation* (`J = 4..18`, `J ≠ 6`): the classical sequences can
 also be used in Theorem 20.6 and Lemma 20.10 with a suitable choice of hub
-ends and slots. Not opened: the Sethuraman–Jesintha banana-tree papers,
+ends and slots. Not opened: Sethuraman–Jesintha 2009,
 Hajnal–Nagy 2010, Nowakowski–Whitehead 2001, Shalaby's handbook chapter.
 A related classical fact: Skolem's triples give a growth placement of "root,
 `n` children, two leaves each" for `n ≡ 0, 1 (mod 4)` (checked `n ≤ 41`,
@@ -2083,9 +2084,25 @@ Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
   the boundary of an α-labelling (Maheo–Thuillier 1982, Slater 1982,
   Koh–Rogers–Tan 1981, Huang–Kotzig–Rosa 1982). A seam crossed only by the
   long edges, new leaves placed by `σ, π`, and preservation of growth were
-  not found in the sources opened. Not opened: the Sethuraman–Jesintha
-  papers, Bhat-Nayak–Deshmukh 1996, Chen–Lü–Yeh 1997, the originals of the
+  not found in the sources opened. Not opened: Sethuraman–Jesintha 2009,
+  Bhat-Nayak–Deshmukh 1996, Chen–Lü–Yeh 1997, the originals of the
   1982 papers.
+* *Opened 6 Dec (PDF supplied by the author):* J. Jeba Jesintha and
+  G. Sethuraman, "All arbitrarily fixed generalized banana trees are
+  graceful", Math. Comput. Sci. 5 (2011) 51–62. Its Corollary 2.7 (take
+  `d = 0`) says: a root, `r` paths of equal length, and a star of *any* size
+  at the end of each path, is graceful. So **gracefulness of `S(J,A,M)` for
+  every `J`, `A` and every choice of hub sizes is Classical**; Corollary 2.5
+  is the banana case and cites the 2009 paper. The method is the
+  Hrnčiar–Haviar transfer of pendant edges. For odd `r` the root gets 0 and
+  the path vertices are labelled `0, n, 1, n−1, 2, …` level by level
+  (formula (2.1)), and transfers never change a label. So for `r ≥ 3` the
+  root has a neighbour labelled 1 whose next path vertex is far away (for
+  `r = 3` bananas: root edges `n, 1, n−1`, then `n−2, n−3, n−4`): lengths do
+  not decrease away from 0, and the labelling is **not a growth placement**
+  (read off the formulas; not implemented). Even `r` is reduced to odd `r`
+  by gluing a caterpillar. What §20–§22 add to this paper is therefore the
+  growth property with the centre at 0, not gracefulness.
 
 ## 22. Longer stems: a finite core at the two ends
 
@@ -2194,7 +2211,8 @@ hub sets, affine templates in `J`).
 *Open.* Explicit cores for every `J` (`A = 3`, `A = 4`); a rule in `A`
 (cores found for `A = 5, 6` only at `J ≤ 5`); `S(3,3,M)` small cases and
 `S(2,3,2)`, which has no centre-0 placement. *Literature:* the trees are
-symmetrical trees, graceful by Bermond and Sotteau (**Classical**); growth
+symmetrical trees, graceful by Bermond and Sotteau (**Classical**), and
+with unequal hubs by Jesintha and Sethuraman 2011 (§21); growth
 placements of them for `A ≥ 3` were not found in the sources opened
 (`src/attack2/explore/literature3/REPORT.md`, 6 Dec). The *labelling* of
 Lemma 22.4 is the Huang–Kotzig–Rosa amalgamation of two α-type labellings
@@ -2338,21 +2356,138 @@ odd `J ≤ 801`. Coordinator's own implementation
 helper (`src/attack2/explore/a4family/REPORT.md`, which also records why a
 one-leaf-per-hub family was not found, and the dead ends).
 
-*Even `J` (Proved, given computer-found cores).* For even `J` a helper found
-a layered `q = 2` skeleton (all path coordinates, offsets and `J+2` of the
-`2J` leaves explicit) that leaves one halved pairing problem of the §20
-kind, solved so far only by computer for each `J`
-(`src/attack2/explore/a4even/REPORT.md`; the reduction is written, not
-refereed). The resulting cores for even `J = 8, 14, 16, …, 80` are stored in
-`src/attack2/explore/a4even/certs_A4even.jsonl` and pass the coordinator's
-check of the tree definition; by Lemma 22.1 each gives `S(J,4,M)` with the
-centre at 0 for every `M ≥ 2`. With Theorem 22.8 and Corollary 22.2:
-`S(J,4,M)` has such a placement for every `J` with `3 ≤ J ≤ 81`, and every
-odd `J`, for all `M ≥ 2`. (The helper reports cores up to `J = 152`; only
-those to 80 are stored.)
+### Stems of length 4: most even numbers of stems
 
-*Open.* An explicit pairing for even `J` (so: even `J ≥ 82`); `M = 1`
-beyond `J ≤ 26`; a formula for stems of length 3.
+For even `J` the build is again a core for Lemma 22.1, in two steps: a
+skeleton that fixes everything except half of the leaves, and a pairing
+puzzle for that half, of the same kind as the hub puzzle of §20 (one hub
+carries two leaves). The puzzle has a formula in three families of `J`.
+
+**Theorem 22.13 (Proved).** Let `J = 2k`. `S(J,4,M)` has a growth placement
+with the centre at 0 for every `M ≥ 2` whenever
+
+* `k ≡ 0 (mod 4)`, `k ≥ 8` (`J ≡ 0 mod 8`, `J ≥ 16`), or
+* `k ≡ 2, 6 (mod 12)`, `k ≥ 14` (`J ≡ 4, 12 mod 24`, `J ≥ 28`), or
+* `k ≡ 1, 9 (mod 16)`, `k ≥ 17` (`J ≡ 2, 18 mod 32`, `J ≥ 34`).
+
+That is 13 of every 24 values of `k`. By Lemma 22.4 the same holds for
+`S(J+1,4,M)` without the centre at 0.
+
+*The skeleton (`J = 2k ≥ 8`, stems `c = 0..J−1`, `q = 2`, both core leaves
+at the bottom).* `u_1 = c`, `u_3 = J + c`, `δ = 2J + 1 + c`,
+`b_2 = J + r(c) − c`, `b_4 = 2J + w(c) − c`, where
+`r = (J−1, 0, J−2, J−3, …, 1)` and `w(c) = J−1−c` except
+`w(k−2), w(k−1), w(k) = k, k−1, k+1`. So `b_2` takes the values
+`{2J−1, J−1}` and the even numbers in `[2, 2J−4]`, and the hubs `b_4` are
+the odd numbers in `[J+1, 3J−1]` with `2J−1, 2J+3` replaced by `2J, 2J+2`.
+Leaves fixed by the skeleton:
+
+* *cross:* each odd hub `h` in `[J+1, 2J−3]` gets leaf `2h+2` (length
+  `h+2`: odd `J+3..2J−1`); each odd hub `h` in `[2J+5, 3J−1]` gets leaf
+  `2h−2J` (length odd `5..J−1`);
+* *special, `k` even:* hub `2J` gets `2J+3, 2J+6`; hub `2J+2` gets
+  `3J+3, 4J`; hub `2J−3` gets `2J−2`;
+* *special, `k` odd:* hub `2J` gets `2J−2, 2J+3`; hub `2J+2` gets
+  `3J+3, 4J`; hub `2J+7` gets `2J+6`.
+
+What is left joins odd hubs to odd leaves. Halving by `2t−1 ↦ t` it is the
+**pairing puzzle `P(k)`**: give one leaf to each hub in `[k+1, 2k−2] ∪
+[2k+3, 3k]` (`k` even) or `[k+1, 2k−1] ∪ {2k+3} ∪ [2k+5, 3k]` (`k` odd), and
+two leaves to hub `2k+1`, using each leaf of `[1, k−1] ∪ {3k+1} ∪ [3k+3, 4k]`
+once, so that the lengths `|hub − leaf|` are `[1, 2k]` without `{3, 2k−1}`
+(`k` even) or without `{1, 2k−1}` (`k` odd), each once.
+
+**Lemma (skeleton; Proved).** For every `k ≥ 4`, the skeleton together with
+any solution of `P(k)` is core data for `(J, 4, 2)`.
+
+*Proof.* `T = 2J`, `B = 4J`, `s = 2J`, `K = 4J`. (T) `u_1` fills `[0, J−1]`,
+`u_3` fills `[J, 2J−1]`. (K) the co-lengths are `c`, `J + r(c)`,
+`2J + r(c)`, `3J + w(c)`; `r` and `w` are permutations, so these are
+`[0, 4J−1]`. (P) `δ` fills `[2J+1, 3J]` and `b_4 + δ = 4J + 1 + w(c)` fills
+`[4J+1, 5J]`. (O) `u_3 − u_1 = J`; `b_4 − b_2 = J + w − r ≥ 1`; there are no
+opposite leaves. (B) The cross leaves on lower hubs are the numbers
+`≡ 0 (mod 4)` in `[2J+4, 4J−4]`, those on upper hubs the numbers
+`≡ 2 (mod 4)` in `[2J+10, 4J−2]`; the even leaves left over, `2J−2`, `2J+6`,
+`4J`, and the odd leaves `2J+3`, `3J+3`, are the special ones; the leaves of
+`P(k)` doubled are the remaining odd cells `[1, J−3] ∪ {3J+1} ∪ [3J+5,
+4J−1]`. With `b_2` and `b_4` this is `[1, 4J]`. (S) Cross lengths are the
+odd numbers `5..J−1` and `J+3..2J−1`; special lengths are `1, 3, J+1` and
+`2J−2`, and `6` (`k` even) or `2` (`k` odd); the lengths of `P(k)` doubled
+are the remaining even numbers. Together `[1, 2J]`. Each hub has two leaves:
+a hub of `P(k)` has its cross leaf and its `P(k)` leaf; the hub dropped from
+`P(k)`'s list (`2J−3`, `k` even; `2J+7`, `k` odd, which needs `J ≥ 8`) has
+its cross and its special leaf; `2J` and `2J+2` have two special leaves;
+`2J+1` has two `P(k)` leaves. ∎
+
+*The pairings.* "`X → c`" means every hub `h` in `X` gets leaf `c − h`.
+
+Family I (`k ≡ 0 mod 4`, `k ≥ 8`):
+`[k+1, 3k/2] → 2k`; `[3k/2+1, 2k−2] → 2k−1`; `5k/2−1 → 3k−2`;
+`[5k/2+1, 3k−1] → 6k+3`; `3k → 6k+1`; `2k+1 → 5k+4`;
+even `h` in `[2k+4, 5k/2] → 6k+4`; odd `h` in `[2k+1, 5k/2−3] → 6k`.
+
+Family II (`k ≡ 2, 6 mod 12`, `k ≥ 14`; `h₀ = (k+3)/3` if `k ≡ 6`,
+`(k+7)/3` if `k ≡ 2`; `x = (h₀−3)/4`):
+`[k+1, 3k/2] → 2k`; `[3k/2+1, 2k−2] → 2k−1`; `5k/2−1 → 3k−2`;
+`[5k/2, 3k]` without `3k−1` and `3k+1−h₀` `→ 6k+1`; `3k−1 → 6k+2h₀−3`;
+`3k+1−h₀ → 7k+4−2h₀`; `2k+1 → 5k+h₀+1`;
+odd `h` in `[2k+1, 5k/2−2x]` and every `h` in `[5k/2−2x+1, 5k/2−2]`
+`→ 6k`; even `h` in `[2k+4, 5k/2−2x−1] → 6k+4`.
+
+Family III (`k ≡ 1, 9 mod 16`, `k ≥ 17`; `a = (k−9)/4`, `q = (9k+3)/4`;
+`(L, L′) = (2k+6, 2k+1)` if `k ≡ 1`, `(2k+5, 2k+3)` if `k ≡ 9`):
+`[k+1, 2k−1]` without `(3k+5)/2` `→ 2k`; `2k+1 → (5k−3)/2`;
+`(3k+5)/2 → 5k+5`; `[3k+1−a, 3k] → 6k+3`; `(5k+5)/2 → (11k+7)/2`;
+`q → (11k+3)/2`; `q−4 → (11k−3)/2`;
+every `h` in `[L, 3k−a]` except `(5k+5)/2` and the `h ≤ q` with
+`h ≡ q (mod 4)` `→ 6k+5`; `h ≡ q (mod 4)` in `[L′, q−8] → 6k−3`;
+and `2k+3 → 6k+3` (`k ≡ 1`) or `2k+1 → 6k−1` (`k ≡ 9`).
+
+*Proof that each family solves `P(k)`.* Each block is a reflection, so its
+hubs, leaves and lengths are intervals or residue classes in intervals, and
+the proof is the comparison of end points. For Family I: hubs
+`[k+1, 2k−2]` are the first two blocks; `2k+1` is used twice (the sixth and
+the last block); in `[2k+3, 5k/2]` the odd hubs up to `5k/2−3` are in the
+last block, `5k/2−1` is the third, the even hubs the seventh;
+`[5k/2+1, 3k]` are the fourth and fifth. Leaves: the second, third and first
+blocks give `[1, k/2−2]`, `k/2−1`, `[k/2, k−1]`; then `3k+1`, `3k+3`,
+`[3k+4, 7k/2+2]`, and `[7k/2+3, 4k]` split by parity between the last two
+blocks. Lengths: odd `1`, `5..k+1`, `k+3..2k−3` (all but `3`, `2k−1`); even
+`2..k`, `k+2`, `[k+4, 2k−2]` (`≡ 0 mod 4` from the even hubs, `≡ 2` from the
+odd), `2k`. Families II and III are checked the same way, with `k` written
+as `12x'+2`, `12x'+6`, `16n+1`, `16n+9`, in the two referee reports
+(`src/attack2/referee_stems_T/REPORT.md`, `referee_stems_S/REPORT.md`); the
+tables are in `src/attack2/explore/pk/pk.py`. In Family III the leaf that
+the big block omits at hub `q−4t` is taken by the hub `q−8−4t` of the next
+block, and the last such leaf, `4k−2`, by `2k+1` when `k ≡ 9`. ∎
+
+*Example, `k = 8` (`J = 16`).* `P(8)`, as (hub, leaf): `(9,7)`, `(10,6)`,
+`(11,5)`, `(12,4)`, `(13,2)`, `(14,1)`, `(17,27)`, `(17,31)`, `(19,3)`,
+`(20,32)`, `(21,30)`, `(22,29)`, `(23,28)`, `(24,25)`.
+
+*Refereeing.* Referees S and T, own implementations written from the text,
+no gap found in the skeleton or in any family; trees built from the
+definition for every `k` in the three families up to `k = 600` (S) and
+`k = 120` (T), samples to `k = 2010`; the tables for `k ≤ 6000`.
+Coordinator's check: every such `k ≤ 300` at `M = 2, 3, 6`, 474 trees;
+the tables as printed here against `pk.py` for every such `k ≤ 1200`. The
+skeleton was found by one helper (`src/attack2/explore/a4even/REPORT.md`),
+the pairings by another (`src/attack2/explore/pk/REPORT.md`; its prose for
+Family III has two wrong sentences, corrected in referee S's report; the
+tables are right). Referee S notes that Family I also solves `k = 4`
+(one referee only).
+
+*Other even `J` (Proved, given computer-found cores).* Cores from the same
+skeleton with a computer-found pairing, for even `J = 8, 14, 16, …, 80`,
+are stored in `src/attack2/explore/a4even/certs_A4even.jsonl` and pass the
+coordinator's check of the tree definition. With Theorems 22.8 and 22.13 and
+Corollary 22.2: `S(J,4,M)`, `M ≥ 2`, has a growth placement with the centre
+at 0 for every `J` with `3 ≤ J ≤ 81`, every odd `J`, and every even `J` in
+the three families.
+
+*Open.* A pairing formula for `k ≡ 10 (mod 12)`, `k ≡ 5 (mod 8)`,
+`k ≡ 3 (mod 4)` (`P(k)` has no solution for `k = 3, 5, 6`; the first open
+`J` is 86); `M = 1` beyond `J ≤ 26`; a formula for stems of length 3.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 
