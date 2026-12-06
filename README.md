@@ -2341,3 +2341,99 @@ one-leaf-per-hub family was not found, and the dead ends).
 *Open.* Even `J ≥ 28` (any `M`); `M = 1` beyond `J ≤ 26`; a formula for
 stems of length 3.
 
+### What a core must look like: a counting identity
+
+**Result.** In a core whose first leaves all sit on the hub's side, the total
+length of the leaves lying below their hub is fixed: `A·J·(J−1)/8`. This
+explains the congruence conditions met so far, shows that such cores stop at
+stem length 11, and shows that full layers are impossible for odd stem
+length.
+
+Throughout, core data for `(J, A, q)` as in Lemma 22.1, `J ≥ 2`. Call a core
+*one-sided* if every core leaf is on the hub's side (`s = qJ`). `Dn` is the
+sum of `hub − leaf` over the core leaves whose coordinate is below their
+hub's.
+
+**Proposition 22.9 (downward-length identity; Proved).** In a one-sided core,
+`Dn = A·J·(J−1)/8`, for every `q`.
+
+*Proof.* Write `Σh` for the sum of the hubs, `L` for the sum of the leaf
+coordinates, `Σ[x,y]` for the sum of the integers in `[x,y]`. By (S) the
+leaf lengths are `[1, qJ]`, so with `U` the total length of leaves above
+their hub, `U + Dn = Σ[1,qJ]` and `U − Dn = L − qΣh`; hence
+`2Dn = Σ[1,qJ] − L + qΣh`.
+*Even `A = 2a`* (hub at the bottom, `T = aJ`, `B = (a+q)J`, `K = AJ`):
+(P) gives `Σh = J(B − s) = aJ²`. In (K) every path coordinate except the hub
+occurs in two co-lengths and the hub in one, so
+`2(P_top + P_bot) − Σh = Σ[0, AJ−1]`, where `P_top, P_bot` are the sums of
+the path coordinates on each side. By (T), `P_top = Σ[0, aJ−1]`, so
+`P_bot = a(a+1)J²/2`. By (B), `L = Σ[1,(a+q)J] − P_bot`. Substituting, the
+terms in `q` cancel and `2Dn = aJ(J−1)/2`.
+*Odd `A = 2a+1`* (hub on top, `T = (a+1+q)J`, `B = aJ`): (P) gives
+`Σh = J(T − s − 1) = J((a+1)J − 1)`; by (B), `P_bot = Σ[1, aJ]`; by (K),
+`P_top + P_bot = (Σ[0,AJ−1] + Σh)/2`; by (T), `L = Σ[0,T−1] − P_top`.
+Substituting, the terms in `q` cancel and `2Dn = AJ(J−1)/4`. ∎
+((O) is not used.)
+
+**Corollary 22.10 (Proved).** A one-sided core needs `8 | A·J·(J−1)`: for odd
+`A`, `J ≡ 0, 1 (mod 8)`; for `A ≡ 2 (mod 4)`, `J ≡ 0, 1 (mod 4)`; no
+condition for `A ≡ 0 (mod 4)`. (Proposition 22.3 is `A = 3`; the condition
+`J ≡ 0, 1 (mod 4)` of Theorem 20.6 is `A = 2`.) So for `A = 3` and
+`J ≢ 0, 1 (mod 8)` a core must put some leaves on the opposite side, as the
+cores of Corollary 22.2 do.
+
+**Proposition 22.11 (hole bound; Proved).** A one-sided core with `q ≥ 1`
+needs `((12 − A)J − 8)(J − 1) ≥ 0`. So there is none for `A ≥ 12`, and
+`A = 9, 10, 11` need `J ≥ 3, 4, 8`.
+
+*Proof.* By (P) each hub is (a cell of the next row) minus (an offset), so it
+lies in a window of `2J−1` cells: `[(a−1)J+1, (a+1)J−1]` for `A = 2a`,
+`[aJ, (a+2)J−2]` for `A = 2a+1`. Let `W` be its top cell and `w` its bottom
+cell. By (O) the path coordinates on the hub's side increase along each stem
+up to that stem's hub (`c_2 > 0` holds anyway), so all of them are `≤ W`.
+The hub's-side cells `≤ W` number `(a+1)J − 1` in either parity and lie
+inside the side because `q ≥ 1`; the path coordinates among them number `aJ`
+(even) or `(a+1)J` (odd, counting from cell 0), which leaves exactly `J−1`
+cells, the *holes*. Each hole is a core leaf. Then
+`Dn ≥ Σ_holes (hub − hole) ≥ (J−1)·w − Σholes` (a hole above its hub
+contributes a negative term, which only lowers the middle sum). `Σholes` is
+the sum of the cells minus the sum of the path coordinates on that side,
+both known from the proof of 22.9: `(a+1)J(J−1)/2` for even `A` and
+`((2a+5)J − 4)(J−1)/4` for odd `A`. With `Dn = AJ(J−1)/8`, the difference
+`Dn − ((J−1)w − Σholes)` equals `((12−A)J − 8)(J−1)/8` in both parities. ∎
+
+**Proposition 22.12 (no full layers for odd `A`; Proved).** Say a core is
+*layered* if for each `k` the co-lengths of the `k`-th path edges (counted
+from the centre) are exactly `[(k−1)J, kJ−1]`. For odd `A` there is no
+layered core, for any `q` and any choice of leaf sides.
+
+*Proof.* `c_A = Σ_k (−1)^{A−k}(c_{k−1} + c_k)`. Summed over the stems of a
+layered core with `A = 2a+1` this is `aJ² + J(J−1)/2`. But (P) gives
+`Σc_A = J((a+1)J − 1)` (the hub is on top and `T − s` is the number of path
+tops, whatever the leaf sides). These differ by `J(J−1)/2`. ∎
+(For even `A` the two sums agree; Theorem 22.8 is a layered core.)
+
+*Refereeing.* Propositions 22.9, 22.11, 22.12 and Corollary 22.10: referees
+Q and R (`src/attack2/referee_stems_Q/REPORT.md`, `referee_stems_R/REPORT.md`),
+each with its own derivation, no gap found. Machine support: the identity
+holds on the 28 stored one-sided cores and on the family of Theorem 22.8
+(odd `J < 400`, coordinator); CP-SAT finds no one-sided core where the
+congruences or the bound forbid one (`A = 11, 12, 13`, `J = 2, 3`, and the
+small cases listed in Q's report). Found by a helper
+(`src/attack2/explore/anyA/REPORT.md`).
+
+*One referee so far (Q), not yet Proved.*
+* With `n` opposite leaves (sum of their coordinates `X`, of their hubs `H`):
+  `4Dn = AJ(J−1)/2 + AJn − n(n−1)/2 + X − 3H` for even `A`, and
+  `4Dn = AJ(J−1)/2 + n((A+2)J − 4) − n(n−1)/2 + X − 3H` for odd `A`.
+  It holds on all 75 stored cores.
+* The path pattern of Theorem 22.8, continued to other `A`, admits a core
+  only at `A = 4` (parity count for `A ≡ 2 mod 4`; the hole bound, which
+  survives opposite leaves in this pattern, for `A ≡ 0 mod 4`, `A ≥ 8`).
+* For even `A ≥ 12` a core needs roughly `(A/2 − 6)J/(A/2 + 1)` opposite
+  leaves (stated for `s ≥ J−1`).
+
+*New single cores* (computer-found, `src/attack2/explore/anyA/found_cores.py`,
+re-checked by the coordinator for 30 hub sizes each): `A = 6`, `q = 2`,
+`J = 5, 9`; `A = 8`, `q = 2`, `J = 5, 7`. By Lemma 22.1 each gives
+`S(J,A,M)` with the centre at 0 for every `M ≥ 2` at that `J`.

@@ -517,6 +517,16 @@ instance against the definition. Every new formula found goes in there.
   congruences, the hole bound (needs q >= 1, J >= 2; slack is /8), and "no full layers for odd A" (layers indexed
   from the centre). Did not referee the opposite-leaf correction formulas. Waiting for referee Q.
 
+### Referee Q (Opus), 6 Dec; README Props 22.9-22.12 written
+
+* `src/attack2/referee_stems_Q/REPORT.md`: **no gap found** in the identity (odd A derived in full), congruences,
+  hole bound (needs J >= 2, q >= 1; J = 1 cores exist for all A), no full layers for odd A. Derived the opposite-leaf
+  correction formulas (so not just fitted); fixed the justification of (c) (distinct co-lengths); supplied the missing
+  argument that the 22.8 path pattern works only at A = 4 (opposite leaves included).
+* With referee R: README Prop. 22.9, Cor. 22.10, Prop. 22.11, Prop. 22.12 **Proved**. The correction formulas, (c)
+  and "only A = 4" have one referee (Q) and are listed in the README as not yet Proved.
+* Referee R was stopped by the coordinator after its report (it kept re-sending while a background enumeration ran).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
