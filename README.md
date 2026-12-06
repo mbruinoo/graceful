@@ -2478,3 +2478,63 @@ small cases listed in Q's report). Found by a helper
 re-checked by the coordinator for 30 hub sizes each): `A = 6`, `q = 2`,
 `J = 5, 9`; `A = 8`, `q = 2`, `J = 5, 7`. By Lemma 22.1 each gives
 `S(J,A,M)` with the centre at 0 for every `M ≥ 2` at that `J`.
+
+## 23. Dog-ears: how far a new bracket has to reach
+
+**Result.** The author's "dog-ear" bookkeeping (6 Dec, relayed from the tutor
+session) carries the same information as the holes of §11, but it suggests a
+new quantity, the *debt* of a build, and that quantity is small: every tree
+on `n ≤ 18` vertices can be built with debt at most 2, and the spider with
+`k` legs of length 2 seems to need exactly `⌊k/3⌋`.
+
+**The idea.** At any step of a growth placement, *condense*: delete the
+unused labels and renumber the used ones. A bracket's condensed length is its
+true length minus the unused labels under it, i.e. the length it "should"
+have in a graceful picture of the tree so far, plus its **debt**: the number
+of unused labels *not* under it. Debts only fall, one each time a missed
+label is filled, and are all 0 at the end. The author's picture: a bracket in
+debt hangs below the line like a folded page corner until its missed labels
+are filled. When a bracket is placed, its debt equals the number of used
+labels strictly between its feet (this is the count `j + b` of Lemma 10).
+The *debt of a build* is the largest debt of any bracket at the moment it is
+placed.
+
+* *Observation (all growth placements, `n ≤ 10`; helper's check):* the debts
+  of all brackets at a given time determine the hole tape, and conversely.
+  So dog-ears are §11 in another picture, not new information.
+* *Debt 0 throughout* is exactly a staircase, so exactly the caterpillars
+  (Theorem 9; **Observation** for the "at every time" form, `n ≤ 13`). One
+  run throughout is not enough: the spider with three legs of length 2 has
+  the one-run build `(6,0),(1,6),(1,5),(5,2),(1,3),(3,4)`, in which bracket
+  `1–3` has debt 1 (the tutor session's correction).
+* *Observation (all trees, `n ≤ 18`):* every tree has a growth placement of
+  debt `≤ 2`. Debt `≤ 1` suffices for all but 1, 1, 1, 8, 22, 97, 368, 1,487
+  trees at `n = 10..17`; smallest exception `S(3,3,3)` at `n = 10`.
+* *Fails:* "debt `≤ 2` for every tree". Smallest counterexample: the spider
+  with 9 legs of length 2 (`n = 19`), which needs 3; it is the only such tree
+  at `n = 19`.
+* *Observation:* the spider with `k` legs of length 2 needs debt exactly
+  `⌊k/3⌋` for `k = 3..12` and `k = 14` (helper, `mindebt.cpp`); the
+  coordinator's separate search (`coord_debt.py`) agrees for `k = 3..7`.
+  **Conjecture:** this holds for every `k`.
+* *Not one of the earlier measures:* least debt differs from the least number
+  of skips and from runs − 1 on about half the trees at `n = 13`, and from
+  the tidiness of §19 on 15 of 1,301.
+* *Fails:* "debt intervals nest" (smallest `n = 7`); "needing debt 2 is
+  inherited when a leaf is added" (`S(3,3,3)` plus a leaf, `n = 11`).
+* *The two-dimensional picture.* Hanging only the newest foot one row (the
+  literal proposal) keeps every step graceful only for staircases. Letting a
+  whole branch hang by its bracket's debt always works (`n ≤ 10`), but only
+  because it restates the tape. What it shows is a motion rule: at each step
+  every bracket gets one longer, either by stretching over the new label or
+  by its hanging branch rising one row.
+* *Induction.* Inserting one label while keeping the order of the brackets
+  works exactly when no older bracket owes that label (this is Lemma 8); no
+  dog-ear rule was found that does more than §10 already does.
+* *Literature:* a web search for condensed/hereditary graceful labellings and
+  for graceful labellings in the plane or the Gaussian integers found nothing
+  related; MathSciNet was not consulted.
+
+Source: `src/attack2/explore/dogears/REPORT.md` (helper; nothing here has
+been to referees, hence no **Proved**). Counts come from
+`src/attack2/explore/dogears/debts.cpp` and `mindebt.cpp`.

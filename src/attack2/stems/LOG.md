@@ -585,6 +585,18 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * Not launched this unit (kept for later): closed form for the A=3 Skolem completion; second referee for the
   opposite-leaf formulas and "only A = 4"; referee for the a4even skeleton (wait for the P(k) table).
 
+### Helper dogears (Opus), returned 6 Dec
+
+* `src/attack2/explore/dogears/REPORT.md`. Debt = §11/§14 hole bookkeeping per bracket (same information; birth debt =
+  Lemma 10's j+b). New quantity: max debt of a build. Observation: every tree n <= 18 has debt <= 2; debt <= 2 Fails at
+  n = 19 (spider with 9 legs of 2 needs 3); spider with k legs of 2 needs floor(k/3) (k = 3..12, 14). Not equal to
+  skips / runs / tidiness. Nesting Fails; heredity Fails. 2-D: literal hanging rule works only for staircases;
+  branch-hanging works but is a restatement. No induction beyond Lemma 8 / §10. Literature: nothing related found.
+* Coordinator: own search `explore/dogears/coord_debt.py` confirms the spider values for k = 3..7.
+* README §23 written (Observations / Conjecture / Fails; nothing Proved). INTUITION.md not touched: the author's
+  words are second-hand; ask before adding a row.
+* Next for this line: prove floor(k/3) for spiders with legs of 2 (a small pictured theorem); draw its best builds.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
