@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 30** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 31** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -975,6 +975,14 @@ Conjecture G: T(a,b) never splits into two interval-support halves.
 Coordinator: brute_check 7 (0 mismatches), sizes 10, 14, 16 all YES,
 theoremA.py 16 verified. README s21 literature and evidence updated.
 Next: two referees for Lemma S + Theorem A, then write as README lemmas.
+
+### Unit 22 (run 31), 6 Dec 14:51 UTC
+
+Launched referees GG (Opus) and HH (Sonnet) on jumps/REPORT.md: Lemma S,
+Theorem A, Lemma R, no interval-support split of Q(a,b); neutral briefs,
+own code required. Helper bp3 (BP_J formula, from unit 21) still running:
+state recorded, nothing new started for it. Coordinator: own
+implementation of Lemma S on 20,000 random (b, c): jumps as claimed.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

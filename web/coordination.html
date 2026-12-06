@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:30, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:31, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -221,7 +221,13 @@ const UNITS=[
   agents:[
    {model:"Sonnet", status:"done", task:"Referee FF: second check of the 33-stems argument and the length-3 reduction", result:"No gap in either. With the first referee that makes two, so both are now in the README: unequal hubs on stems of length 4 for every odd number of stems from 5 to 33 (Theorem 22.21, two small exceptional patterns), and for stems of length 3 the top half is the length-2 rule and only one bottom puzzle is left (Lemma 22.22)."},
    {model:"Opus", status:"done", task:"Which sets of jumps can one shuffle realise: literature, and a proof of the conjecture", result:"The question is known in the literature as the diagonal X-ray of a permutation, and in general it is NP-complete; nothing was found about our special case (jump sizes with no gaps). New picture, not yet refereed: draw a staircase-like shape between two lattice paths; its column heights and row widths are always the jumps of one shuffle. That proves the conjecture when the jumps on one side are only 1 and 2. The conjecture itself is now checked for every case with up to 24 jumps (was 12). The picture alone is not enough: smallest case it misses has 15 jumps."},
-   {model:"Opus", status:"running", task:"Stems of length 3: a formula for the bottom puzzle", result:""}]}
+   {model:"Opus", status:"running", task:"Stems of length 3: a formula for the bottom puzzle", result:""}]},
+ {id:22, when:"6 Dec 14:51", title:"Two referees for the lattice-path picture",
+  summary:"Last hour a helper found a picture for the shuffle question: a shape between two lattice paths, whose column heights and row widths are always the jumps of one shuffle, and from it an argument for our conjecture when the jumps on one side are only 1 and 2. Two referees now check both, each with their own code and without being told what to expect. The helper on the length-3 bottom puzzle is still working.",
+  self:["Wrote my own program for the lattice-path picture: on 20,000 random shapes the jumps came out as claimed"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee GG: check the lattice-path lemma and the 1-and-2 case", result:""},
+   {model:"Sonnet", status:"running", task:"Referee HH: the same check, independently", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
