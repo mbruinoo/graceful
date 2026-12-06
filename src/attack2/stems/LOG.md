@@ -511,6 +511,12 @@ instance against the definition. Every new formula found goes in there.
 * Launched: referees Q (Opus) and R (Sonnet) on the anyA identity, hole bound and layer impossibility.
 * Still running: helpers a3family (unit 7) and a4even (unit 9).
 
+### Referee R (Sonnet), 6 Dec: identity and hole bound
+
+* `src/attack2/referee_stems_R/REPORT.md`: **no gap found** in Dn = A*J*(J-1)/8 (both parities derived), the
+  congruences, the hole bound (needs q >= 1, J >= 2; slack is /8), and "no full layers for odd A" (layers indexed
+  from the centre). Did not referee the opposite-leaf correction formulas. Waiting for referee Q.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
