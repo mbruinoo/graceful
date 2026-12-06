@@ -1423,6 +1423,18 @@ legs zigzag on the top numbers first; find a statement closed under induction) -
 spiderMix (composition rules beyond Theorem 13; two leg lengths) -> explore/spiderMix/. bp5 and bp4pic from
 unit 28 still running. Hand-backs to be saved with save_handback.py into each directory as REPORT.md.
 
+## spiderMix returned (6 Dec, unit 29)
+
+Report: explore/spiderMix/REPORT.md. (1) Theorem A, split fattening: Theorem 13 with the window [-m,m] split into
+symmetric self-similar blocks, each block carrying a different spider of the same size; smallest case
+S + T0 + 2m*T1. Helper's proof + my own check from the statement (coordinator_check.py: 6000 glued deals,
+m = 3..6, n = 2..6, 0 failures). (2) Prime obstruction: every window gluing gives 2M+1 = (2m+1)(2n+1), so
+window rules can never give a full two-length family; smallest leaf-free spider out of reach (2,2,2).
+(3) Conjecture TB (top blocks): every multiset of >= 2m+2 legs of length >= 2 is a deal using only labels and
+numbers m+1..m+N; checked m <= 6, N <= 26..32; implies Conjecture S for spiders with >= 2L+3 legs
+(L = shortest leg). This is the same object as spiderOffset's offset deals. Referees RR (opus), SS (sonnet)
+launched on Theorem A, B1-B3, prime obstruction, TB implication. Not in README yet.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

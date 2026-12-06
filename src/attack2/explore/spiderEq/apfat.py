@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""AP fat deals (CP-SAT).
+
+Group g has k_g = 2t+1 legs.  At level j its numbers are the progression
+N_j + d_j*[-t, t] and its labels P_j + e_j*[-t, t] (steps d, e in STEPS).
+Centres: P_1 = N_1 (d_1 = e_1), P_j = P_{j-1} +- N_j.
+Allowed step triples (e_{j-1}, d_j, e_j) for k >= 3: c = a + b, c = |a - b|, or a = b = c
+(then the leg-by-leg maps exist; see apdeal.py).  Number progressions of consecutive levels
+of a group must be ordered: max(level j) < min(level j-1).
+All number progressions tile [1, KL]; all label progressions tile [1, KL].
+
+Usage: apfat.py L k1 k2 ... [--time T] [--steps 1,2]
+"""
+import sys
+from ortools.sat.python import cp_model
+
+
+def allowed(a, b, c):
+    return c == a + b or c == abs(a - b) or (a == b == c)
+
+
+def apsolve(L, widths, steps=(1, 2), tl=30.0, workers=4, extra=None, show=False):
+    G = len(widths)
+    K = sum(widths)
+    m = K * L
+    md = cp_model.CpModel()
+    cover_n = [[] for _ in range(m + 1)]
+    cover_p = [[] for _ in range(m + 1)]
+    Nc, Pc, Dn, Ep = {}, {}, {}, {}
+    lo, hi = {}, {}
+    for g, k in enumerate(widths):
+        t = (k - 1) // 2
+        for j in range(1, L + 1):
+            for kind, cover in (("n", cover_n), ("p", cover_p)):
+                opts = []
+                cen = []
+                stp = []
+                mn = []
+                mx = []
+                for d in (steps if k > 1 else (1,)):
+                    for s in range(1, m - d * (k - 1) + 1):
+                        b = md.NewBoolVar("")
+                        opts.append(b)
+                        cen.append((s + d * t, b))
+                        stp.append((d, b))
+                        mn.append((s, b))
+                        mx.append((s + d * (k - 1), b))
+                        for i in range(k):
+                            cover[s + d * i].append(b)
+                md.AddExactlyOne(opts)
+                c = sum(v * b for v, b in cen)
+                st = {}
+                for d in (steps if k > 1 else (1,)):
+                    sb = md.NewBoolVar("")
+                    md.Add(sb == sum(b for dd, b in stp if dd == d))
+                    st[d] = sb
+                if kind == "n":
+                    Nc[g, j] = c; Dn[g, j] = st
+                    lo[g, j] = sum(v * b for v, b in mn); hi[g, j] = sum(v * b for v, b in mx)
+                else:
+                    Pc[g, j] = c; Ep[g, j] = st
+    for x in range(1, m + 1):
+        md.AddExactlyOne(cover_n[x])
+        md.AddExactlyOne(cover_p[x])
+    ups = {}
+    for g, k in enumerate(widths):
+        S = steps if k > 1 else (1,)
+        for j in range(1, L + 1):
+            if j == 1:
+                md.Add(Pc[g, 1] == Nc[g, 1])
+                for d in S:
+                    md.Add(Dn[g, 1][d] == Ep[g, 1][d])
+                continue
+            md.Add(hi[g, j] < lo[g, j - 1])
+            b = md.NewBoolVar("")
+            ups[g, j] = b
+            md.Add(Pc[g, j] == Pc[g, j - 1] + Nc[g, j]).OnlyEnforceIf(b)
+            md.Add(Pc[g, j] == Pc[g, j - 1] - Nc[g, j]).OnlyEnforceIf(b.Not())
+            if k > 1:
+                for a in S:
+                    for bb in S:
+                        for c in S:
+                            if not allowed(a, bb, c):
+                                md.AddBoolOr([Ep[g, j - 1][a].Not(), Dn[g, j][bb].Not(), Ep[g, j][c].Not()])
+    for g in range(G - 1):
+        if widths[g] == widths[g + 1]:
+            md.Add(Nc[g, 1] < Nc[g + 1, 1])
+    if extra:
+        extra(md, Nc, Pc, Dn, Ep, ups)
+    sv = cp_model.CpSolver()
+    sv.parameters.max_time_in_seconds = tl
+    sv.parameters.num_workers = workers
+    r = sv.Solve(md)
+    if r in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        sol = []
+        for g, k in enumerate(widths):
+            S = steps if k > 1 else (1,)
+            leg = []
+            for j in range(1, L + 1):
+                d = [x for x in S if sv.Value(Dn[g, j][x])][0]
+                e = [x for x in S if sv.Value(Ep[g, j][x])][0]
+                leg.append((sv.Value(Nc[g, j]), d, sv.Value(Pc[g, j]), e))
+            sol.append(leg)
+        return "SAT", sol
+    return ("UNSAT" if r == cp_model.INFEASIBLE else "UNKNOWN"), None
+
+
+def fmt(widths, sol):
+    out = []
+    for k, leg in zip(widths, sol):
+        out.append("  k=%-3d N " % k + " ".join("%d/%d" % (a, d) for a, d, _, _ in leg)
+                   + "   P " + " ".join("%d/%d" % (p, e) for _, _, p, e in leg))
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    argv = sys.argv[1:]
+    tl = 30.0
+    steps = (1, 2)
+    if "--time" in argv:
+        i = argv.index("--time"); tl = float(argv[i + 1]); del argv[i:i + 2]
+    if "--steps" in argv:
+        i = argv.index("--steps"); steps = tuple(int(x) for x in argv[i + 1].split(",")); del argv[i:i + 2]
+    L = int(argv[0]); widths = [int(a) for a in argv[1:]]
+    st, sol = apsolve(L, widths, steps, tl)
+    print("L", L, "widths", widths, "K", sum(widths), st, flush=True)
+    if sol:
+        print(fmt(widths, sol), flush=True)
