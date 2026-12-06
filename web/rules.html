@@ -59,6 +59,11 @@ svg text{font-family:var(--mono);fill:var(--muted)}
 // ---------- helpers for writing rules ----------
 const R=(a,b,s=1)=>{const o=[];for(let x=a;x<=b;x+=s)o.push(x);return o};
 // a tree is {centre:label, stems:[{path:[labels from the centre outward, last = hub], leaves:[labels]}]}
+const CORES3={"4":[[[0,5,6],[[1,8]],5],[[4,2,10],[[1,9]],4],[[3,4,5],[[1,2]],7],[[1,1,7],[[0,3]],6]],"5":[[[2,5,10],[[1,6]],6],[[0,3,5],[[1,3]],9],[[9,1,11],[[1,8]],7],[[4,2,12],[[1,13]],5],[[1,4,7],[[0,6]],8]],"6":[[[2,5,9],[[1,7]],10],[[5,4,12],[[1,16]],8],[[3,3,15],[[1,14]],6],[[8,2,13],[[1,10]],9],[[4,7,6],[[1,1]],11],[[0,1,11],[[0,6]],7]],"7":[[[7,3,14],[[1,18]],8],[[1,7,8],[[1,3]],12],[[0,4,15],[[1,17]],10],[[5,8,12],[[1,11]],9],[[6,6,10],[[1,4]],13],[[9,2,19],[[1,16]],7],[[2,1,13],[[0,5]],11]],"8":[[[0,5,12],[[1,9]],15],[[10,3,18],[[1,23]],13],[[6,2,21],[[1,17]],9],[[4,8,8],[[1,2]],16],[[3,6,13],[[1,5]],12],[[1,1,19],[[1,20]],10],[[11,4,14],[[1,16]],14],[[7,7,15],[[1,22]],11]]};
+const CORES4={"3":[[[0,5,3,8],[[1,7]],4],[[1,3,4,6],[[1,9]],5],[[2,1,5,4],[[1,2]],6]],"4":[[[0,4,4,6],[[1,3]],7],[[1,2,7,8],[[1,12]],6],[[2,9,3,11],[[1,10]],5],[[5,1,6,7],[[1,5]],8]],"5":[[[0,5,5,8],[[1,3]],8],[[1,11,4,14],[[1,15]],6],[[2,2,9,7],[[1,4]],10],[[3,6,8,9],[[1,13]],9],[[6,1,7,12],[[1,10]],7]],"6":[[[0,6,11,7],[[1,1]],12],[[1,2,6,17],[[1,18]],7],[[2,10,3,13],[[1,8]],10],[[4,11,9,12],[[1,15]],9],[[5,4,10,9],[[1,5]],11],[[7,3,8,14],[[1,16]],8]],"7":[[[0,4,7,13],[[1,6]],10],[[1,11,5,12],[[1,7]],13],[[2,3,11,14],[[1,10]],12],[[3,19,4,20],[[1,18]],8],[[6,1,12,15],[[1,21]],9],[[8,2,13,8],[[1,5]],14],[[9,9,10,16],[[1,17]],11]]};
+function coreBuild(core,J,A,q,M){const m=J*(A+M),ht=A%2===1;return{centre:0,stems:core.map(([p,lv,d])=>{
+  const path=p.map((c,i)=>i%2===0?m-c:c),h=p[A-1],leaves=lv.map(([s,c])=>(s?ht:!ht)?m-c:c);
+  for(let t=0;t<M-q;t++){const c=h+d+J*t;leaves.push(ht?m-c:c)}return{path,leaves}})}}
 /* RULES-BEGIN (scheduled units add rules here: id, title, status, blurb, params, build) */
 const RULES=[
  {id:"all", title:"Every number of stems (centre at 0)", status:"Proved (README §20, Theorems 20.6 to 20.8); two referees found no gap",
@@ -144,6 +149,14 @@ const RULES=[
   params:[{k:"M",name:"Leaves per hub (even)",min:2,max:8,def:4,step:2}],
   build:({M})=>{const m=3*M+6,x=M/2+2;return{centre:1,stems:[
     {path:[m-M+1,0],leaves:[...R(m-M+2,m),x]},{path:[m-M,M+4],leaves:R(3,M+3).filter(c=>c!==x)},{path:[m-M-1,2],leaves:R(M+5,m-M-2)}]}}},
+ {id:"core3", title:"Stems of length 3: a core at each end", status:"Proved (README §22, Lemma 22.1 and Corollary 22.2); two referees found no gap. The cores are computer-found; no formula in the number of stems yet",
+  blurb:"Longer stems zigzag: the first stem vertex goes to the top of the line, the second to the bottom, the hub to the top again. A small finished pattern at the two ends (the core, found by computer) fixes where every stem vertex and each hub's first leaf goes. After that each hub simply deals every J-th cell into the middle, so the same core works for every hub size.",
+  params:[{k:"J",name:"Stems",min:4,max:8,def:4},{k:"M",name:"Leaves per hub",min:1,max:4,def:2}],
+  build:({J,M})=>coreBuild(CORES3[J],J,3,1,M)},
+ {id:"core4", title:"Stems of length 4: a core at each end", status:"Proved (README §22, Lemma 22.1 and Corollary 22.2); two referees found no gap. The cores are computer-found; no formula in the number of stems yet",
+  blurb:"The same idea with one more stem vertex: top, bottom, top, and the hub at the bottom. Each hub has one first leaf in the core and then deals every J-th cell upward into the middle.",
+  params:[{k:"J",name:"Stems",min:3,max:7,def:4},{k:"M",name:"Leaves per hub",min:1,max:4,def:2}],
+  build:({J,M})=>coreBuild(CORES4[J],J,4,1,M)},
  {id:"z33", title:"Longer stems: the zipper", status:"observation, checked to 300 leaves per hub",
   blurb:"Three stems of length 3 with the centre at 0. The walks down the stems go first. Then two hubs two labels apart take alternate labels like a zipper, and the third hub fills a solid block.",
   params:[{k:"M",name:"Leaves per hub",min:3,max:7,def:4}],

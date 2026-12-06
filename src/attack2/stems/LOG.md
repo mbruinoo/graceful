@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 16** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 17** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -436,6 +436,15 @@ instance against the definition. Every new formula found goes in there.
   trees: the builds that work put the centre at 2 with a hub at 0.
 * Arguments written, not refereed: Lemma 20.4 preserves rule 33; Rule U obeys rule 33 for all M. Low priority.
 * Dead ends: guided SAT NONE for several hub sets (listed in report); no "Rule E for more stems" formula yet.
+
+## 2026-12-06 00:51 UTC, unit 8: cores in the rule viewer; literature for §21-§22
+
+* Count 16 -> 17 of 90.
+* Rule viewer (`web/rules.html`): two new rules, `core3` (A=3, J=4..8, M=1..4, mixed q=1 cores from referee M) and
+  `core4` (A=4, J=3..7, M=1..4), built by one generic `coreBuild` from embedded cores. Page's own verifier: 20 + 20
+  parameter settings, bad = 0; all older rules still bad = 0. Republished.
+* Still running: helpers a3family, a4family (explicit all-J cores). No report yet.
+* Launched (Opus): literature3: prior work for §21 (unequal hubs, row insertion) and §22 (core lemma, one more stem).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

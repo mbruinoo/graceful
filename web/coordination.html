@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:16, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:17, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -123,7 +123,12 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"running", task:"A formula for every number of stems: stems of length 4", result:""},
    {model:"Opus", status:"running", task:"A formula for every number of stems: stems of length 3", result:""},
-   {model:"Opus", status:"done", task:"Do the new builds obey rule 33? (started in unit 5)", result:"Seven of the twenty big trees that were undecided for rule 33 now have a rule-33 build (certificates stored; the coordinator re-ran the independent checker on all seven). Thirteen remain undecided. The explicit builds from section 20 mostly do not follow rule 33: only the three-stem ones do. The rule-33 builds that work start differently, with the centre at 2 and a hub at 0. No formula for those yet."}]}
+   {model:"Opus", status:"done", task:"Do the new builds obey rule 33? (started in unit 5)", result:"Seven of the twenty big trees that were undecided for rule 33 now have a rule-33 build (certificates stored; the coordinator re-ran the independent checker on all seven). Thirteen remain undecided. The explicit builds from section 20 mostly do not follow rule 33: only the three-stem ones do. The rule-33 builds that work start differently, with the centre at 2 and a hub at 0. No formula for those yet."}]},
+ {id:8, when:"6 Dec 00:51", title:"Longer stems in the rule viewer; prior-work search for the two newest sections",
+  summary:"The builds for stems of length 3 and 4 can now be stepped through in the rule viewer, bracket by bracket. The two helpers looking for a formula in the number of stems are still working. A third helper searches the literature for the unequal-hubs theorem and the core lemma.",
+  self:["Added two rules to the viewer (stems of length 3 and 4, built from the stored cores); the page's own checker passes all 40 settings","Recorded the rule-33 report: seven of twenty undecided trees settled"],
+  agents:[
+   {model:"Opus", status:"running", task:"Prior work: unequal hubs, row insertion, the core lemma", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
