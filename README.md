@@ -2692,7 +2692,8 @@ session) carries the same information as the holes of §11, but it suggests a
 new quantity, the *debt* of a build, and that quantity is small: every tree
 on `n ≤ 18` vertices can be built with debt at most 2, and the spider with
 `k` legs of length 2 needs exactly `⌊k/3⌋` for `k = 3..17`, but only 5 at
-`k = 18`.
+`k = 18`. No fixed debt works for all trees: on these spiders the debt
+needed is at least `k/16` (Theorem 23.1, Proved).
 
 **The idea.** At any step of a growth placement, *condense*: delete the
 unused labels and renumber the used ones. A bracket's condensed length is its
@@ -2732,17 +2733,9 @@ placed.
   from the definitions by the coordinator); debt 4 is impossible by two
   solvers. For `k = 19, 20` the least debt is at least 6 (search for a
   debt-6 build not finished).
-* *Lower bound (argument written; one referee so far, W: steps hold, final
-  inequality sharpened to the form given here):* a growth placement of this
-  spider with debt at most `D` has `k ≤ 4D + 5 + √(4(D+1)(2k−1) + 4)`; so
-  `D ≥ k/16` for every `k ≥ 226`, the least
-  debt grows at least like `0.067·k`, and no fixed debt bound holds on this
-  family. The argument (same report, eight steps): few unused labels lie
-  outside a new bracket; hence the centre's long brackets all point one way,
-  their mids' long tips point back, and the intervals between a tip and its
-  mid can overlap only `D + 1` deep. **Conjecture:** the least debt is
-  between `c·k` and `k/3` for a constant `c > 0`. No build by formula was
-  found.
+* *Lower bound:* Theorem 23.1 below (**Proved**). **Conjecture:** the least
+  debt of the spider with `k` legs of length 2 is between `c·k` and `k/3`
+  for a constant `c > 0`. No build by formula was found.
 * *Legs of length 3 (Observation):* least debt `0, 2, 1, 2, 2, 2` for
   `k = 2..7` legs.
 * *Not one of the earlier measures:* least debt differs from the least number
@@ -2766,3 +2759,70 @@ placed.
 Source: `src/attack2/explore/dogears/REPORT.md` (helper; nothing here has
 been to referees, hence no **Proved**). Counts come from
 `src/attack2/explore/dogears/debts.cpp` and `mindebt.cpp`.
+
+### No fixed dog-ear size is enough: spiders with legs of length 2
+
+**Theorem 23.1 (Proved).** Let `T` be the spider with `k` legs of length 2
+(`m = 2k`). Every growth placement of `T` with debt at most `D` satisfies
+
+`k ≤ 4D + 5 + √(4(D+1)(2k−1) + 4)`.
+
+Hence the least debt is at least `k/16` for every `k ≥ 226`, at least
+`((2−√3)/4 − o(1))·k ≈ 0.067·k`, and unbounded on this family.
+
+*Proof.* *Step `L`* is the placement of the bracket of length `L`; after it,
+`L−1` labels are unused. The *parent* of a bracket is its foot that was
+already used, the *child* the new one. For a used label `z` let `left(z)`,
+`right(z)` be the numbers of unused labels below and above `z`; they never
+increase.
+
+1. *Few unused labels outside.* A bracket of length `L` has `L−1` cells
+   strictly inside, at most `D` of them used, so at least `L−1−D` unused.
+   After step `L` there are `L−1` unused labels, so at most `D` lie outside.
+2. Hence if the child is above the parent `p`, then `left(p) ≤ D` and
+   `right(child) ≤ D` from step `L` on; and mirror-wise.
+3. *The centre's long brackets point one way.* If the centre `c` is parent
+   upward at step `L₁` and downward at step `L₂`, then after step
+   `L* = min(L₁, L₂)` both `left(c), right(c) ≤ D`; they add up to `L*−1`,
+   so `L* ≤ 2D+1`. Reflect so that every bracket with parent `c` and length
+   `≥ 2D+2` goes up.
+4. The centre becomes used once (in the first bracket or as a child), so it
+   is the parent of at least `k−1` brackets. Let `A` be the set of their
+   lengths that are `≥ 2D+2`: `|A| ≥ k−2D−2`. For `L ∈ A` the mid
+   `x_L = c+L` is new at step `L`, so `right(x_L) ≤ D` from then on, and its
+   tip is placed later, at a step `ℓ_L < L`, with `x_L` as parent.
+5. *Long tips go back.* If that tip went up, then also `left(x_L) ≤ D`, so
+   `ℓ_L ≤ 2D+1`. Let `A′ = {L ∈ A : ℓ_L ≥ 2D+2}` and `n = |A′|`; the `ℓ_L`
+   are distinct, so `n ≥ k−4D−3`. For `L ∈ A′` the tip is at `c + r_L`,
+   `r_L = L − ℓ_L > 0`, and the `r_L` are distinct.
+6. *(P).* Let `s_L = min(r_L, ℓ_L)`. If `L′ ∈ A` and `L − s_L < L′ < L`,
+   then `r_L < L′ < L`, so the mid `c+L′` lies strictly inside the tip
+   bracket `{c+r_L, c+L}`, and `L′ > ℓ_L`, so it is already used when that
+   bracket is placed. Hence `A` has at most `D` elements in `(L−s_L, L)`.
+7. *Overlap.* If an integer `τ` lies in the intervals `(L_i − s_i, L_i)` of
+   `L_1 < … < L_j` in `A′`, then `L_1, …, L_{j−1}` lie in the interval of
+   `L_j`; by (P), `j − 1 ≤ D`.
+8. *Counting.* The intervals lie in `(0, 2k)`, which has `2k−1` integers,
+   and the interval of `L` has `s_L − 1` of them, so
+   `Σ (s_L − 1) ≤ (D+1)(2k−1)`. At most `2x` of the `s_L` are `≤ x` (then
+   `r_L ≤ x` or `ℓ_L ≤ x`, and both are injective), so the `i`-th smallest
+   is at least `⌈i/2⌉` and `Σ s_L ≥ n²/4`. So `n²/4 − n ≤ (D+1)(2k−1)`.
+   Put `n₀ = k−4D−3 ≤ n`. If `n₀ < 2` the claim is trivial. Otherwise
+   `x²/4 − x` increases for `x ≥ 2`, so
+   `(n₀−2)² ≤ 4(D+1)(2k−1) + 4`, which is the claim.
+
+For `D ≤ (k−1)/16` the inequality fails when `k² − 230k + 357 > 0`, i.e.
+`k ≥ 229`, and by direct evaluation at `k = 226, 227, 228`. ∎
+
+*In the picture:* a build with small dog-ears keeps almost all unused labels
+under the newest bracket. So the centre must throw its long brackets to one
+side, the mids must throw their tips back toward the centre, and each tip
+bracket then straddles the mids placed between; `D` bounds how many.
+
+*Refereeing.* Referees W and X (`src/attack2/referee_debt_W/REPORT.md`,
+`referee_debt_X/REPORT.md`): no gap in steps 1–8; W replaced the helper's
+weaker last line by the one above; each tested every step on every growth
+placement of the spider for `k = 3..11` (W) and `k = 3..9` (X) with own
+code. The coordinator checked the threshold 226 numerically for
+`k < 20000`. Found by a helper (`src/attack2/explore/spiderdebt/REPORT.md`).
+The gap to the observed `⌊k/3⌋` (`k ≤ 17`) is a factor of about 5.

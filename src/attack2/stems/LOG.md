@@ -704,6 +704,11 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * Self: `explore/a4even/store_k10.py` solves P(k) by CP-SAT for k = 10 mod 12 and stores cores that pass
   coord_core.ok at M = 2, 3, 4, 7 in `certs_k10.jsonl`.
 
+* Referee X (Sonnet), returned 6 Dec: spider-debt bound, no gap in steps 1-8 with the sharpened final inequality;
+  threshold 226 sharp for this inequality; own enumerator k = 3..9, no failure. `referee_debt_X/REPORT.md`.
+* README Theorem 23.1 written (Proved; referees W, X). Map updated (dog-ears items under "Runs, holes and one spare
+  label"). INTUITION.md still untouched for dog-ears (author's words second-hand).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
