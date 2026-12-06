@@ -457,6 +457,12 @@ instance against the definition. Every new formula found goes in there.
   checker: odd J = 5..601, M in {2,3,4,7,11}, 1495 placements, no failure.
 * Sent to referees O (Opus) and P (Sonnet).
 
+### Referee P (Sonnet), 6 Dec: A=4 odd-J family
+
+* `src/attack2/referee_stems_P/REPORT.md`: **no gap found**; general-s argument for table R written per block; key
+  identity b4 = 2h. Own code: hypotheses odd J <= 4001, 2,391 trees (J <= 801), 1,451 corrupted cores rejected.
+  Wording fixes listed. Waiting for referee O.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
