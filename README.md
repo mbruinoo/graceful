@@ -877,7 +877,9 @@ VV supplied two missing steps, and it is recorded as a method, not a lemma.
 **What replaces Conjecture S.** *Conjecture S′:* every spider with at least
 four legs has a valid deal. *Observation:* with one long leg `L` and three
 short legs `(2,1,1)`, `(2,2,1)`, `(2,2,2)`, `(3,1,1)`, `(3,2,1)`, `(3,2,2)`,
-`(3,3,1)`, `(3,3,2)`, `(3,3,3)`, `(4,1,1)` or `(4,2,1)`, a deal exists for
+`(3,3,1)`, `(3,3,2)`, `(3,3,3)`, `(4,1,1)`, `(4,2,1)`, `(4,2,2)`, `(4,3,1)`,
+`(4,3,2)`, `(4,4,1)`, `(4,4,2)`, `(5,2,2)`, `(5,3,2)`, `(6,2,2)`, or four
+short legs `(2,2,2,2)`, `(3,2,2,2)`, `(3,3,2,2)`, a deal exists for
 every `6 ≤ L ≤ 400` (`coordinator_check.cpp`); and every spider on
 `n ≤ 44` vertices has one. Conjecture TB (§15) is unaffected in form: it concerns many legs.
 Report: `src/attack2/explore/spiderOffset/REPORT.md`. The original text is
