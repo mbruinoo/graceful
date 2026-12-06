@@ -26,6 +26,9 @@ These come from the author's opening brief; treat them as standing.
   where the claim is made, and move on; do not spend units polishing
   who-did-what. Conjectures A and B are jumping-off points: spend the effort
   on work that could help solve the problem. (Author, 6 Dec 2026.)
+* **Link, don't mention.** When a reply refers to a drawing, page, file or
+  report, give the link or path there, not "I sent it earlier". (Author,
+  6 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
