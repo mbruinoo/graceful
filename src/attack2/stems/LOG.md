@@ -1302,6 +1302,20 @@ both binary or equal. No existence theorem or conjecture for Toeplitz
 X-rays (jump multisets) with repeated values on an interval. The
 interval-support results and conjectures of section 21 are not in it.
 
+Helper lit-families returned (`lit/REPORT_families.md`): gracefulness
+of all three families is Classical. Equal hubs = symmetrical trees
+(Stanton-Zarnke 1973, Poljak-Sura 1982, Rofa 2021; the Bermond-Sotteau
+1976 scan contains nothing on trees - attribution warning). Unequal
+hubs = generalized banana trees (Hrnciar-Monoszova 2007; Jesintha-
+Sethuraman 2011 - already recorded in README section 21 from the PDF
+the author supplied earlier). Equal-leg spiders: Bahls-Lake-Wertheim
+2010. COORDINATOR ERROR, corrected: after the context break I told the
+author that nothing covered unequal hubs and that Jesintha-Sethuraman
+was "different trees"; the README already said otherwise. README head
+note of section 22 rewritten. What is ours in sections 20-22 is ONLY
+the centre-0 growth placement (edge-search property) for these
+families, proved rather than computed.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

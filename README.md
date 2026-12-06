@@ -2401,24 +2401,25 @@ computer for `A = 3` (`J = 4..40` and 15 further values up to 71) and `A = 4` (`
 `A = 3` there is a formula for `J ≡ 7 (mod 16)`, `J ≥ 55` (Theorem 22.26);
 for other `J` the question is reduced to one puzzle on the bottom line
 (Lemma 22.22).
-*Credit for the whole section.* `S(J,A,M)` has the same number of branches
-at every vertex of a given distance from the centre, so it is a
-*symmetrical tree* and its gracefulness is **Classical** (Bermond and
-Sotteau 1976). What this section proves is the stronger growth placement
-with the centre at 0. With hubs of different sizes (section 22, unequal
-hubs) the tree is no longer symmetrical; whether it lies in the
-"c-symmetrical equidescendent" class of Poljak and Sûra (Ars Combin. 14
-(1982) 57–66, proved graceful) was checked against the definitions as
-given in Edwards and Howard, *A survey of graceful trees* (Atlantic
-Electron. J. Math. 1 (2006)), not the original paper: *equidescendent*
-asks that any two non-leaf siblings have the same number of descendants.
-Wherever the root is put, the stems hanging from the centre (all of them,
-or all but the one containing the root) are non-leaf siblings, so their
-hubs must have equal size. Hence a tree with stems of length at least 2
-and two different hub sizes among the stems away from the root is not in
-that class; only "all hubs equal but one" can be. The unequal-hub
-theorems of this section are therefore not contained in Poljak–Sûra,
-on this reading (the original is still unopened).
+*Credit for the whole section.* As graceful trees, everything in this
+section is **Classical**; what the section proves is the stronger growth
+placement with the centre at 0. Equal hubs: `S(J,A,M)` has the same
+number of branches at every vertex of a given distance from the centre,
+so it is a *symmetrical tree*, graceful with the root at 0 (Stanton and
+Zarnke 1973, as cited by Superdock, arXiv:1403.1564, Thm 2.22; Poljak and
+Sûra 1982; explicit formula in Rofa, arXiv:2109.09511, Thm 1). Gallian's
+survey attributes this to Bermond and Sotteau 1976, but the scan of that
+paper opened by the sixth literature search
+(`src/attack2/lit/REPORT_families.md`) contains no statement about trees.
+Unequal hubs: `S(J,A,(M_i))` is a *generalized banana tree* (stars joined
+to an apex by paths of one fixed length), graceful by Hrnčiar and
+Monoszová 2007 (seen via Superdock) and Jesintha and Sethuraman 2011
+(section 21). Equal-leg spiders `S(J,A,1)`: Bahls, Lake and Wertheim 2010,
+who note it follows from Poljak–Sûra. The "c-symmetrical equidescendent"
+class of Poljak and Sûra itself (definitions from Edwards and Howard's
+2006 survey, original unopened) does not contain trees with two different
+hub sizes away from the root, so for unequal hubs the credit is the
+banana papers, not Poljak–Sûra.
 
 `S(J,A,M)`: centre `w_0`, `J` stems `w_0 w_1 … w_A`, each hub `w_A` carrying
 `M` leaves; `m = J(A+M)`.
@@ -3377,8 +3378,8 @@ the trees from the definitions for `J` up to 4103. Coordinator:
 found by a solver; its correctness for all `i` is the symbolic check, so
 this is a proof whose last step is a finite mechanical verification.
 *Credit.* `S(J,3,M)` with equal hubs is a symmetrical tree, so that it is
-graceful is **Classical** (Bermond and Sotteau 1976; see also Poljak and
-Sûra, Ars Combin. 14 (1982)); what is proved here is the growth placement
+graceful is **Classical** (symmetrical trees; see the credit note at the
+head of this section); what is proved here is the growth placement
 with the centre at 0 (Horton's edge-search property, section 3).
 *Open:* the other residues of `J`; the frame alone is solvable with
 dominoes at `J = 31, 35, 39, 43, 47` (**Observation**, solver).
