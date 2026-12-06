@@ -2242,13 +2242,8 @@ Evidence: no failure among all such multisets with `D ≤ 12` (referee DD),
 all 671,091 zero-free ones with at most 24 elements, hence any number of
 zeros added (`src/attack2/explore/jumps/jm.cpp`; coordinator re-ran sizes
 10, 14, 16), and 3,000 random ones with `D` up to about 45 (helper).
-Written, not refereed (`src/attack2/explore/jumps/REPORT.md`): a proof
-when one side of the support is within `{1, 2}`, by a picture: the column
-heights of a skew shape between two lattice paths, with minus its row
-widths, always form a jump multiset. That picture alone **Fails** in
-general, smallest case 15 elements,
-`{5,5,5,4,3,2,1,−6,−5,−4,−3,−2,−2,−2,−1}` (a jump multiset, but not from
-a skew shape). The interval
+It is Proved when one side of the support is within `{1, 2}`
+(Theorem 21.12 below). The interval
 matters: `{±1, ±5, ±5}` is not a jump multiset. If true, then from a base
 with shifts `[−k, k]` or `[−k, k] ∖ {0}` every vector with all sizes
 above the base size is reached exactly when the sum condition can be met.
@@ -2275,6 +2270,81 @@ both, citing Brunetti, Del Lungo, Gritzmann, de Vries, TCS 406 (2008)
 (1952) 584–587). The open conjecture there is for multisets without
 repeated values. Nothing was found on interval supports; novelty of the
 conjecture above and of Lemma 21.6 is not established.
+
+**Lemma 21.11 (skew shapes; Proved).** Let `0 ≤ b_1 ≤ … ≤ b_α` and
+`0 ≤ c_1 ≤ … ≤ c_α ≤ β` with `b_i ≤ c_i`. Draw column `i` as the cells
+of heights `b_i ≤ y < c_i`, and let `w_y` be the number of columns
+through row `y` (`0 ≤ y < β`). Then the column heights `c_i − b_i`
+together with the numbers `−w_y` form a jump multiset of size `α + β`.
+
+*Proof.* The lower edge of the shape is a lattice path from `(0, 0)` to
+`(α, β)` whose `i`-th east step is at height `b_i`; number its steps
+`1..α+β`. The `i`-th east step has number `s_i = i + b_i`, and the north
+step out of height `y` has number `x_y = y + 1 + #{i : b_i ≤ y}`. For the
+upper edge, with east steps at heights `c_i`, the numbers are
+`t_i = i + c_i` and `ℓ_y = y + 1 + #{i : c_i ≤ y}`. Each family of numbers
+is exactly `[1, α+β]`, so `ρ(s_i) = t_i`, `ρ(x_y) = ℓ_y` is a permutation.
+Its jumps are `c_i − b_i` and, since `c_i ≤ y` implies `b_i ≤ y`,
+`#{c_i ≤ y} − #{b_i ≤ y} = −w_y`. ∎
+
+A rectangle gives `{u^v, (−v)^u}`; a Ferrers diagram gives a partition
+against its conjugate. On the bench: every east step slides up from the
+lower path to the upper path, every north step slides back.
+
+**Theorem 21.12 (one side within `{1, 2}`; Proved).** Let `X` have sum 0,
+every negative element equal to `−1` or `−2`, and positive elements whose
+set of values is `[1, M]`. Then `X` is a jump multiset. The same holds
+with the signs exchanged. So the interval-support Conjecture holds
+whenever the support on one side is within `{1, 2}`.
+
+*Proof.* Zeros are fixed points; drop them. Let `P` be the positive part
+(`α` elements, sum `σ`), `n_1`, `n_2` the numbers of `−1`s and `−2`s, so
+`σ = n_1 + 2n_2`, and `r = σ mod 2`.
+*Graph.* On vertices `0..K`, `K = ⌊(M+1)/2⌋`, draw for each `h ∈ P` an
+edge labelled `h`: `{k, k+1}` if `h = 2k+1`, a loop at `k` if `h = 2k`.
+Every label is the sum of its ends, and the path `0–1–…–K` is present.
+*Parity.* Every non-loop edge has one even and one odd end, so the number
+of odd-degree vertices among the even vertices, and among the odd ones, is
+`≡ σ (mod 2)`. Let `F` be the odd-degree set, with `0` and `1` toggled if
+`r = 1`; `F` has an even number of vertices of each parity. Pair them
+consecutively within each parity. For a pair `u < v` and each
+`k = u+1, u+3, …, v−1` replace one loop at `k` (it exists: `2 ≤ 2k < M`)
+by the edge `{k−1, k+1}`, label still `2k`. Different pairs use different
+`k` (disjoint intervals within a parity, opposite parities of `k` between
+them). Afterwards the odd-degree set is `{0, 1}` if `r = 1`, empty if
+`r = 0`, and the graph is still connected.
+*Trail.* Take an Euler trail `0 = v_0, v_1, …, v_α = r`. Its labels
+`h_i = v_{i−1} + v_i` are `P` in some order. Put `o_i = v_i`
+(`1 ≤ i < α`); then `Σo_i = (σ − r)/2 ≥ n_2` (as `n_1 ≡ r`). Choose
+`0 ≤ o′_i ≤ o_i` with sum `n_2`.
+*Shape.* `b_1 = 0`, `c_i = b_i + h_i`, `b_{i+1} = c_i − o′_i`. Both
+sequences are nondecreasing (`h_i ≥ o_i`, `h_{i+1} ≥ o_i`), consecutive
+columns share `o′_i` rows, and columns `i`, `i+2` share none
+(`h_{i+1} ≥ o_i + o_{i+1}`). So every row has width 1 or 2, exactly `n_2`
+have width 2, there are `σ − n_2 = n_1 + n_2` rows, and Lemma 21.11 gives
+`X`. For the mirror statement take the inverse permutation. ∎
+
+The hypothesis on `P` is needed: of the zero-free multisets with sum 0,
+negatives in `{−1, −2}` and `D ≤ 12`, exactly 47 are not jump multisets;
+all 47 pass the majorisation test and each misses a value of `[1, M]`.
+Lemma 21.11 alone does not prove the Conjecture: **Fails** at 15 elements,
+`{5,5,5,4,3,2,1,−6,−5,−4,−3,−2,−2,−2,−1}` is a jump multiset but comes
+from no skew shape. For the gadget Conjecture of §22: `P_a ∪ P_b`
+(`a < b`) never splits into two interval-support halves (Proved, same
+referees), so the interval-support Conjecture would not settle it by the
+parity split.
+*Refereeing:* referees GG and HH (`src/attack2/referee_jumps_GG/REPORT.md`,
+`referee_jumps_HH/REPORT.md`), own implementations: no gap in either
+proof; the construction of Theorem 21.12 run on all 3,334 zero-free
+multisets with at most 24 elements and 20,000 (GG) and 6,000 (HH) random
+large ones, every output checked; the count 47 reproduced by both.
+Coordinator: Lemma 21.11 on 20,000 random shapes. Found by a helper
+(`src/attack2/explore/jumps/REPORT.md`, Lemma S and Theorem A there; its
+sentence that skew shapes are exactly the order-preserving realisations
+holds for derangements only, referee GG, smallest counterexample `321`).
+Novelty is not established: 321-avoiding permutations and skew shapes are
+a known pairing (Billey–Jockusch–Stanley 1993, not opened), and the
+jump-multiset reading may be known.
 
 ## 22. Longer stems: a finite core at the two ends
 

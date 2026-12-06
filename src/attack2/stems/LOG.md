@@ -994,6 +994,15 @@ Theorem A outputs on all 3,334 zero-free multisets with |X| <= 24, 6,000
 random large, 26,089 Lemma S shapes. Report:
 `src/attack2/referee_jumps_HH/REPORT.md`. Awaiting referee GG.
 
+### Referee GG (Opus), returned 6 Dec: jumps; results now in README s21
+
+No gap in Lemma S, Theorem A, Lemma R, Q(a,b) lemma; sharpness 47
+reproduced. Repairs: unimodal-cycle criterion needs "sum 0" and a proof
+(GG supplies one; not put in README); "skew shapes = order-preserving
+realisations" holds for derangements only (321). With HH: two referees.
+README: Lemma 21.11 (skew shapes), Theorem 21.12 (one side within {1,2}).
+Report: `src/attack2/referee_jumps_GG/REPORT.md`.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

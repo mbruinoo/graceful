@@ -226,7 +226,7 @@ const UNITS=[
   summary:"Last hour a helper found a picture for the shuffle question: a shape between two lattice paths, whose column heights and row widths are always the jumps of one shuffle, and from it an argument for our conjecture when the jumps on one side are only 1 and 2. Two referees now check both, each with their own code and without being told what to expect. The helper on the length-3 bottom puzzle is still working.",
   self:["Wrote my own program for the lattice-path picture: on 20,000 random shapes the jumps came out as claimed"],
   agents:[
-   {model:"Opus", status:"running", task:"Referee GG: check the lattice-path lemma and the 1-and-2 case", result:""},
+   {model:"Opus", status:"done", task:"Referee GG: check the lattice-path lemma and the 1-and-2 case", result:"No gap in either proof. Two side remarks of the helper needed repair and are not used. With two referees agreeing, both are now in the README as proved: Lemma 21.11 (the lattice-path picture) and Theorem 21.12 (the conjecture holds when one side has only jumps 1 and 2)."},
    {model:"Sonnet", status:"done", task:"Referee HH: the same check, independently", result:"No gap found in the lattice-path lemma or in the 1-and-2 case; only wording points. Own code built and checked about 26,000 shuffles. One more referee to go before this enters the README as proved."}]}
 ];
 /* DATA-END */
