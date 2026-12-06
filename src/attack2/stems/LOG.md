@@ -538,6 +538,17 @@ instance against the definition. Every new formula found goes in there.
   README §22 updated (S(J,4,M), M >= 2: every J in 3..81 and every odd J).
 * Next: an explicit block table for P(k) (k even / k odd), Theorem 20.8 style; then referee skeleton + table.
 
+### Helper a3family (Opus), returned 6 Dec: A=3, J = 0 mod 16: explicit except one Skolem sequence
+
+* `src/attack2/explore/a3family/REPORT.md`. Reduction "Problem Q": a one-sided A=3 q=1 core = Skolem sequence +
+  hubs + leaves (and the q=2 core by adding bottom leaf J+d). For J = 8k: hubs explicit; k even: leaves mostly
+  explicit; remaining piece = Skolem sequence with prescribed left-end set, by CP-SAT only. Version B certificates
+  J = 32, 64, ..., 224 (k = 4..28 step 4); version A J = 48, 64, 80, 96, 112, 144 (only Skolem data stored).
+  Argument written, not refereed. Dead ends listed (interval hub sets, recursion J -> J+8, affine templates, ...).
+* Coordinator: `certs_Py.jsonl` cores rebuilt with `coord_core.ok`: q=2 (M = 2, 3, 6) and q=1 (M = 1, 2, 5) pass for
+  all seven J. Version A not re-checked by the coordinator. README §22 subsection added (Observation + Conjecture).
+* Next: closed form for the Skolem completion; J = 8 mod 16, J = 1 mod 8; two-sided cores for other J.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

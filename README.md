@@ -2354,6 +2354,34 @@ those to 80 are stored.)
 *Open.* An explicit pairing for even `J` (so: even `J ≥ 82`); `M = 1`
 beyond `J ≤ 26`; a formula for stems of length 3.
 
+### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
+
+**Observation** (`J = 32, 64, 96, 128, 160, 192, 224`). `S(J,3,M)` has a
+growth placement with the centre at 0 for every `M ≥ 1`: a one-sided `q = 1`
+core (allowed by Corollary 22.10 since `J ≡ 0 mod 8`) and with it a `q = 2`
+core. The cores are stored in
+`src/attack2/explore/a3family/certs_Py.jsonl` and pass the coordinator's
+check of the tree definition for both core sizes; by Lemma 22.1 the
+statement for these seven `J` is Proved given the stored cores.
+
+*How they are made* (helper report `src/attack2/explore/a3family/REPORT.md`;
+argument written, not refereed). A one-sided `A = 3`, `q = 1` core is the
+same thing as: a Skolem sequence `(p_d, p_d + d)`, `d = 1..J`, on
+`[0, 2J−1]`; hubs `h_d` with `{h_d + d} = [2J, 3J−1]` and `p_d < h_d`; and
+top leaves `f_d` with `{|h_d − f_d|} = [1, J]`, such that the `p`, `h`, `f`
+together are `[0, 3J−1]`. The stem is `(p_d, d, h_d)`, `δ_d = J + d`; adding
+the bottom leaf `J + d` to each hub gives the `q = 2` core. For `J = 8k` the
+hubs are explicit (three blocks), and for even `k` so are most leaves; what
+is left is a Skolem sequence with a prescribed set of left ends, found by
+computer each time. That a completion exists for every `k` is a
+**Conjecture** (evidence: found at every `k = 4, 8, …, 28` tried; a second
+variant at `k = 6, 8, 10, 12, 14, 18`, helper's check only).
+
+*Open.* A closed form for that Skolem sequence; `J ≡ 8 (mod 16)` and
+`J ≡ 1 (mod 8)`; all other `J`, where a core must use both sides
+(Corollary 22.10) and only the computer-found cores of Corollary 22.2
+(`J ≤ 37`) are known.
+
 ### What a core must look like: a counting identity
 
 **Result.** In a core whose first leaves all sit on the hub's side, the total
