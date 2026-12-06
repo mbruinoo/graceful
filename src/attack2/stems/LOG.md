@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 26** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 27** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -814,6 +814,13 @@ Report: src/attack2/explore/unequal4/REPORT.md. Claims (arguments written, NOT r
 Coordinator (coord_check.py in that directory, own checker from the tree definition: labels, lengths, shape with
 sizes, growth order): 300 random U.6 window builds (odd J <= 151), 257 full-rule builds, 150 U.7 builds (even J <= 200),
 all pass. Next: two referees (U.1-U.7), then README §22 subsection.
+
+### Unit 18 (run 27), 6 Dec 10:51 UTC
+
+* Still running from unit 17: a3bool (waiting on its own solver runs), referee_count_A.
+* Launched: referees AA (Opus) and BB (Sonnet) on unequal4 U.1-U.8 (dirs src/attack2/referee_unequal4_AA, _BB), own
+  code, not told the expected verdict. No third helper: two from unit 17 are still out.
+* Self: bookkeeping only.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

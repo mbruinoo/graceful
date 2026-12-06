@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:26, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:27, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -195,7 +195,13 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Unequal hub sizes at stem length 4: insert rows on a subset of hubs", result:"It works, and more freely than at length 2: extra leaves can be dealt to any hubs, as long as the hubs' positions match the jumps of one shuffle. That gives explicit rules for many patterns of unequal hub sizes (odd stem counts: one size appearing an odd number of times; even: sizes in nested even groups). 707 builds pass my own checker. Not refereed yet, so not in the README."},
    {model:"Opus", status:"running", task:"Stems of length 3, third attempt: Boolean solver model, skeleton plus leftover puzzle", result:""},
-   {model:"Opus", status:"running", task:"Referee: the counting arguments behind last hour's dead ends", result:""}]}
+   {model:"Opus", status:"running", task:"Referee: the counting arguments behind last hour's dead ends", result:""}]},
+ {id:18, when:"6 Dec 10:51", title:"Two referees for the unequal-hubs rules",
+  summary:"Last hour's helper found rules for hubs of different sizes on stems of length 4. Two referees now check every step with their own code, without being told what to expect. Two helpers from the previous hour are still out, so nothing else was started.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee AA: the unequal-hubs lemmas and theorems, line by line, own code", result:""},
+   {model:"Sonnet", status:"running", task:"Referee BB: independent second check of the same", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
