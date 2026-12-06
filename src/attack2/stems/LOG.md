@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 19** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 20** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -573,6 +573,17 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * Plan: one helper in the next unit: (i) is debt already §14's offset / in print; (ii) statistics of debts over all
   growth placements, n <= 12 (max debt, how long debts stay open, nesting); (iii) does any dog-ear rule give an
   induction the run picture does not. Report "nothing new" plainly if so.
+
+## 2026-12-06 03:51 UTC, unit 11: dog-ears; the pairing table for even J
+
+* Count 19 -> 20 of 90.
+* Since unit 10 (see entries above): referees R, Q -> README Props 22.9-22.12 Proved; a4even report (cores stored to
+  J = 80); a3family report (J = 0 mod 16, cores stored); dog-ears idea relayed from the tutor session.
+* Launched (Opus): helper dogears (`explore/dogears/`: the author's dog-ears idea: dictionary with §11/§14, data on
+  debts for all growth placements of small trees, a precise 2-D rule, induction candidates, literature);
+  helper pk (`explore/pk/`: explicit block table for the pairing problem P(k) behind A=4, even J).
+* Not launched this unit (kept for later): closed form for the A=3 Skolem completion; second referee for the
+  opposite-leaf formulas and "only A = 4"; referee for the a4even skeleton (wait for the P(k) table).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

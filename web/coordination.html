@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:19, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:20, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -145,7 +145,13 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee Q: the counting identity and the ceiling at stem length 11", result:"No gap found; with Referee R that makes two, so the identity, its consequences, the ceiling at stem length 11 and the no-layers result for odd stem lengths are Proved (README section 22). It also derived the version with leaves on both sides and supplied a missing argument; those have one referee so far."},
    {model:"Sonnet", status:"done", task:"Referee R: the counting identity and the ceiling at stem length 11", result:"No gap found in the identity, its consequences, or the ceiling; derived both cases itself and checked all stored cores. Waiting for the second referee."},
    {model:"Opus", status:"done", task:"Stems of length 4: even numbers of stems (started in unit 9)", result:"No full formula yet, but most of one: an explicit skeleton for every even number of stems from 8 up, which leaves a single pairing puzzle of the kind already solved for stems of length 2. The computer solves that puzzle for each case; the coordinator stored and re-checked the builds for 8 and 14 to 80 stems. So stems of length 4 are now covered for every number of stems from 3 to 81 and every odd number (hub size 2 and up). Next: a formula for the pairing puzzle."},
-   {model:"Opus", status:"done", task:"A formula for stems of length 3 (started in unit 7)", result:"Most of a rule for stem counts that are multiples of 16: the stems and hubs are explicit, most first leaves are explicit, and one piece (a Skolem sequence with prescribed left ends) is still found by computer each time. Builds for 32, 64, 96, 128, 160, 192 and 224 stems, every hub size, are stored and were re-checked by the coordinator. No rule yet for other stem counts. Argument written, not refereed."}]}
+   {model:"Opus", status:"done", task:"A formula for stems of length 3 (started in unit 7)", result:"Most of a rule for stem counts that are multiples of 16: the stems and hubs are explicit, most first leaves are explicit, and one piece (a Skolem sequence with prescribed left ends) is still found by computer each time. Builds for 32, 64, 96, 128, 160, 192 and 224 stems, every hub size, are stored and were re-checked by the coordinator. No rule yet for other stem counts. Argument written, not refereed."}]},
+ {id:11, when:"6 Dec 03:51", title:"The author's dog-ears idea; a formula for even stem counts at length 4",
+  summary:"Two things this hour. The author's new idea from the tutor session (condense a half-built tree, and let brackets that come out too long hang below the line as bookmarks until the labels they missed are filled) goes to a helper: is it already in the notebook under another name, how do these bookmarks behave on all small trees, and can they drive an induction. A second helper looks for the formula that would finish stems of length 4 for every even number of stems.",
+  self:["Counting identity for cores written into the README after its second referee (Proved)","Stored and re-checked the new cores: length 4 for 8 and 14 to 80 stems; length 3 for 32 to 224 stems in steps of 32","Recorded the dog-ears idea in the log as relayed"],
+  agents:[
+   {model:"Opus", status:"running", task:"Dog-ears: bookmarks in the condensed picture (the author's idea)", result:""},
+   {model:"Opus", status:"running", task:"A formula for the pairing puzzle behind even stem counts, stems of length 4", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
