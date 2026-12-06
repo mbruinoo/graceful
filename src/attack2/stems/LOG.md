@@ -709,6 +709,13 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * README Theorem 23.1 written (Proved; referees W, X). Map updated (dog-ears items under "Runs, holes and one spare
   label"). INTUITION.md still untouched for dog-ears (author's words second-hand).
 
+### Helper a3rule (Opus), returned 6 Dec: no A = 3 formula
+
+* `src/attack2/explore/a3rule/REPORT.md`. Only route (1) tried (a3family version A, J = 8k, k even). Open piece stated
+  exactly: Skolem sequence of order 8k with left-end set P(k) (formula in the report). Compatible blocks at
+  k = 8, 10, 12: alpha = (14k-2-i, 14k-1+i), B1 = (8k-2-i, 10k+i). Several natural blocks infeasible. Remainder
+  fragmented (16-17 runs), not stable in k. Route (2) (q = 2 / two-sided skeleton, any J) NOT attempted: next try.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
