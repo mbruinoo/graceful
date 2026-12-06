@@ -1221,6 +1221,12 @@ theorem, and bp3 Lemmas A, B (second referee owed). Literature helpers
 lit-growth and lit-families still running. MathSciNet batches 1-3
 from the author logged above.
 
+Referee QQ (sonnet) returned (`referee_bp4_QQ/REPORT.md`): no gap in
+bp3 Lemmas A, B, bp4 Lemma F, index reduction, Lemma C, Theorem
+(J = 7 mod 16, J >= 55); own code i = 0..300; prove.py's walk judged a
+valid all-i argument, its silent assumptions checked. Not refereed by
+QQ: the Lemma 22.1 / Theorem 20.8 step. Waiting for PP.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
