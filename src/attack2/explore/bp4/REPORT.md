@@ -185,7 +185,12 @@ INF means infeasible by CP-SAT for that restricted model only.
 
 ## 7. Open
 
-* **J ≡ 11, 15 and 3 (mod 16), i.e. K ≡ 2, 3, 0 (mod 4).** The same stretch search (`stretch.py K0 4 3 30 1200` with K0 = 14, 15, 16) was run; see the status line at the end of this report.
+* **J ≡ 11, 15 and 3 (mod 16), i.e. K ≡ 2, 3, 0 (mod 4).** The same stretch search (`stretch.py K0 4 3 30 1200` with K0 = 14, 15, 16) did not settle these classes:
+  * K0 = 14 (J ≡ 11 mod 16): 124,624 candidate families, solver result UNKNOWN after 1200 s (`stretch14.out`).
+  * K0 = 15 (J ≡ 15 mod 16): 177,584 candidate families; the run was stopped by the session time limit before the solver finished (`stretch15.out`).
+  * K0 = 16 (J ≡ 3 mod 16): not reached.
+
+  The frame is feasible at J = 35, 39 and 43 (§5), so the next step is longer runs, a larger D (for example 8), or a different K0.
 * **J ≡ 2 (mod 4).** This has a different T and needs its own frame. It is not done.
 * **A human-readable reason why 32 blocks work.** Not found. Lemma C is a certificate, not a picture.
 
