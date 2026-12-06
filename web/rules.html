@@ -149,6 +149,17 @@ const RULES=[
   params:[{k:"M",name:"Leaves per hub (even)",min:2,max:8,def:4,step:2}],
   build:({M})=>{const m=3*M+6,x=M/2+2;return{centre:1,stems:[
     {path:[m-M+1,0],leaves:[...R(m-M+2,m),x]},{path:[m-M,M+4],leaves:R(3,M+3).filter(c=>c!==x)},{path:[m-M-1,2],leaves:R(M+5,m-M-2)}]}}},
+ {id:"odd4", title:"Stems of length 4: every odd number of stems", status:"Proved (README §22, Theorem 22.8); two referees found no gap",
+  blurb:"A rule with a formula, not a computer-found core. The four stem vertices go top, bottom, top, bottom in four tidy layers; the hubs land on the even cells J+1..3J-1. Each hub gets two first leaves, one on an odd cell (a simple rule) and one on an even cell (a pairing from the length-2 theorem, doubled). After that every hub deals every J-th cell upward.",
+  params:[{k:"N",name:"Stems (5, 7, 9, 11, 13, 15)",min:1,max:6,def:1},{k:"M",name:"Leaves per hub",min:2,max:4,def:2}],
+  build:({N,M})=>{const J=3+2*N,k=(J-1)/2,ev={},P=(h,x)=>(ev[h]=ev[h]||[]).push(x);
+    if(J%4===1){const s=(J-1)/4,K=2*s;for(let j=1;j<=s;j++)P(K+j,K+1-j);P(K+s+1,4*K+2-s);for(let j=1;j<=s;j++)P(K+s+1+j,s+1-j);P(2*K+2,3*K+2);
+      for(let j=1;j<=s;j++)P(2*K+2+j,4*K+3-j);for(let j=1;j<s;j++)P(2*K+2+s+j,3*K+2+s-j)}
+    else{const s=(k-1)/2;for(let h=k+1;h<=k+s+1;h++)P(h,2*k+1-h);P(k+s+2,3*k+s+3);for(let h=k+s+3;h<=2*k;h++)P(h,2*k+2-h);P(2*k+1,1);P(2*k+1,3*k+2);
+      for(let h=2*k+3;h<=2*k+s+2;h++)P(h,6*k+5-h);for(let h=2*k+s+3;h<=3*k+1;h++)P(h,6*k+4-h)}
+    const core=[];for(let j=0;j<J;j++){let ts;if(J%4===1)ts=[j<=k?2*j:2*j-J];else ts=j<k?[2*j+1]:j===k?[]:j===k+1?[0,2]:[2*(j-k)];
+      core.push([[J-1-j,2*j+1,2*J-1-j,J+1+2*j],[...ts.map(t=>[1,2*J+1+2*t]),...(ev[k+1+j]||[]).map(x=>[1,2*x])],3*J-j])}
+    return coreBuild(core,J,4,2,M)}},
  {id:"core3", title:"Stems of length 3: a core at each end", status:"Proved (README §22, Lemma 22.1 and Corollary 22.2); two referees found no gap. The cores are computer-found; no formula in the number of stems yet",
   blurb:"Longer stems zigzag: the first stem vertex goes to the top of the line, the second to the bottom, the hub to the top again. A small finished pattern at the two ends (the core, found by computer) fixes where every stem vertex and each hub's first leaf goes. After that each hub simply deals every J-th cell into the middle, so the same core works for every hub size.",
   params:[{k:"J",name:"Stems",min:4,max:8,def:4},{k:"M",name:"Leaves per hub",min:1,max:4,def:2}],

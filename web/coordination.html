@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:17, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:18, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -130,7 +130,14 @@ const UNITS=[
   summary:"The builds for stems of length 3 and 4 can now be stepped through in the rule viewer, bracket by bracket. The two helpers looking for a formula in the number of stems are still working. A third helper searches the literature for the unequal-hubs theorem and the core lemma.",
   self:["Added two rules to the viewer (stems of length 3 and 4, built from the stored cores); the page's own checker passes all 40 settings","Recorded the rule-33 report: seven of twenty undecided trees settled"],
   agents:[
-   {model:"Opus", status:"done", task:"Prior work: unequal hubs, row insertion, the core lemma", result:"The unequal-hubs theorem and the core lemma were not found in the sources opened. The published centre-at-0 labelling of banana trees was rebuilt and is not longest-first. Two honest credits: shifting labels above a threshold is a standard move in the literature (our version, with new leaves at a seam, was not found), and the labelling in the one-more-stem lemma is a 1982 construction of Huang, Kotzig and Rosa (that it stays longest-first was not found). The Sethuraman-Jesintha papers are still unopened."}]}
+   {model:"Opus", status:"done", task:"Prior work: unequal hubs, row insertion, the core lemma", result:"The unequal-hubs theorem and the core lemma were not found in the sources opened. The published centre-at-0 labelling of banana trees was rebuilt and is not longest-first. Two honest credits: shifting labels above a threshold is a standard move in the literature (our version, with new leaves at a seam, was not found), and the labelling in the one-more-stem lemma is a 1982 construction of Huang, Kotzig and Rosa (that it stays longest-first was not found). The Sethuraman-Jesintha papers are still unopened."}]},
+ {id:9, when:"6 Dec 01:51", title:"Stems of length 4: odd numbers of stems Proved; now every stem length",
+  summary:"Stems of length 4 have an explicit rule for every odd number of stems (README Theorem 22.8, two referees, no gap). It can be stepped through in the rule viewer. This unit asks whether the same layered pattern works for every stem length, and for even numbers of stems.",
+  self:["Wrote Theorem 22.8 into the README with the full argument","Added the rule to the viewer from the README formulas; the page's checker passes all 18 settings","Added the literature notes for sections 21 and 22"],
+  agents:[
+   {model:"Opus", status:"running", task:"The same layered rule for every stem length", result:""},
+   {model:"Opus", status:"running", task:"Stems of length 4: even numbers of stems", result:""},
+   {model:"Opus", status:"running", task:"A formula for stems of length 3 (started in unit 7)", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
