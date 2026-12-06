@@ -2187,7 +2187,8 @@ programs, and the resulting placements against the tree definition for
 by Theorem 22.16); nothing is known to fail. Later cores for `A = 3`,
 `J = 38` and `J = 40` (`src/attack2/explore/a3bool/certs_hook.jsonl`,
 `certs_u0.jsonl`; SAT solver; helper's two checkers `M = 2..8`, coordinator
-`M = 2..100`; not yet re-checked by a referee) extend the list; `J = 39`
+`M = 2..100`; referee EE, own program, `M = 2..60`,
+`src/attack2/referee_gadget_EE/REPORT.md`) extend the list; `J = 39`
 is still undecided.
 Example with `M = 1`: `S(4,3,1)`, stems `0–16–5–10–8`, `0–12–2–6–7`,
 `0–13–4–11–14`, `0–15–1–9–3`.

@@ -914,6 +914,25 @@ list is complete for entries <= 16. Next: referees for Theorem B.
   hook skeleton, sum identities, re-check of the stored cores incl. J = 38, 40; dir src/attack2/referee_gadget_EE).
 * Self: bookkeeping only. unequal4b / a3bool still need a second referee after EE.
 
+### Referee EE (Opus), returned 6 Dec: unequal4b and a3bool
+Report: src/attack2/referee_gadget_EE/REPORT.md (own code; certificates read as data only).
+* unequal4b: Lemma A, Theorem B, halving lemma, Corollary B' (odd 5 <= J <= 33): no gap; all 935 certificates valid
+  and complete (T 120, W 560, L 255); 7,863 Theorem B trees built and checked; exact decision J = 5, 7, 9, 11:
+  not reached = (alpha) + (beta). Short proofs that (alpha), (beta) are never reached, for every J.
+  Theorem C FAILS as written (condition 3 lets the excluded vectors through; smallest counterexample J = 5,
+  (3,3,2,2,2)); corrected statement given (it is what goal2.py implements).
+* a3bool: §3.1-§3.3 no gap ("core exists iff BP_J" read as: core with {u_1} = [0, J-1] and this top). §3.4 bullet 2
+  needs Prop 22.3 for the mod 8 step; bullet 3 has no written argument (Observation only).
+* Stored A = 3 cores (27, incl. J = 38, 40): hypotheses hold; S(J,3,M), M = 2..60: 1,593 trees, 0 failures.
+Still needed: a second referee for Theorem B / Corollary B' and for the a3bool top-layer lemma.
+
+### Referee CC (Opus), returned 6 Dec: deal23
+Report: src/attack2/referee_deal23_CC/REPORT.md (own code). No gap found in the shift table, Props 1-5, the
+jump-multiset lemmas (criterion, comb/sandwich, rotation, Lemma Z), Theorems F, G, M, A3. Wording repairs: finding 2
+"(3,3,2..2) when J = 2 mod 4" needs J >= 10; Theorem G must state J = 3 mod 4 in the statement; Theorem M must
+state M_t >= b0 and which b0; Theorem A3 proof should mention the v_r - 2 full rows. 2,449 placements, 0 failures;
+Table 1 reproduced in all 13 rows; exhaustive F (341) and G (721) counts reproduced. Awaiting Referee DD.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
