@@ -2333,6 +2333,21 @@ from no skew shape. For the gadget Conjecture of §22: `P_a ∪ P_b`
 (`a < b`) never splits into two interval-support halves (Proved, same
 referees), so the interval-support Conjecture would not settle it by the
 parity split.
+**Conjecture (gaps of at most 2).** If `ΣX = 0`, the positive values of
+`X` are exactly `[1, M]`, and the negative sizes `v_1 < v_2 < …` have
+`v_1 ≤ 2` and `v_{k+1} − v_k ≤ 2`, then `X` is a jump multiset. This
+contains the interval-support Conjecture and Theorem 21.12.
+*Observation:* true for all 255,378 zero-free cases with at most 18
+elements (helper; coordinator re-ran sizes 8, 12, 14). A gap of 3
+**Fails**: `{2,2,2,2,1,−3,−3,−3}` is not a jump multiset. Written, not
+refereed (`src/attack2/explore/jumps2/REPORT.md`): skew shapes are the
+same as families of intervals on a line with none strictly inside
+another (cells covered = column heights, interval lengths = row widths);
+and interval support with `p_1 ≥ 2` and
+`(p_1 − 1) + 2(p_2 − 1) ≥ 3 + Σ_{j ≥ 3} j·q_j` (`p_i`, `q_j` the numbers
+of `i` and `−j`) gives a jump multiset, as a union of two cases of
+Theorem 21.12.
+
 *Refereeing:* referees GG and HH (`src/attack2/referee_jumps_GG/REPORT.md`,
 `referee_jumps_HH/REPORT.md`), own implementations: no gap in either
 proof; the construction of Theorem 21.12 run on all 3,334 zero-free

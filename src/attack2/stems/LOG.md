@@ -1011,6 +1011,19 @@ induction, one more literature pass) and gadget2 (uniform construction
 for the gadgets {a,b}, {a,b,c}, {b,c,c} with the new tools). Helper bp3
 (from unit 21) still running: files written at 15:51, state recorded.
 
+### Helper jumps2 (Opus), returned 6 Dec
+
+No proof of m = 3 or the full conjecture. Found: Conjecture H (positives
+an interval, negative sizes with gaps <= 2): Observation, all 255,378
+zero-free cases <= 18 elements; gap 3 Fails ({2,2,2,2,1,-3,-3,-3}).
+Lemma I (skew shapes = non-nesting interval families), glue lemma,
+Proposition L3 (width <= 3 as a level walk), Corollary U (small new class
+by union of two Theorem 21.12 cases): written, not refereed. m = 3 by
+skew shapes: Observation <= 20 elements. Dead ends in report s5.
+Coordinator: H at sizes 8, 12, 14 all YES; the gap-3 example NO; corU.py
+14 50 verified. README s21: conjecture paragraph added. Next: the m = 3
+level walk (L3) is the concrete open step.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
