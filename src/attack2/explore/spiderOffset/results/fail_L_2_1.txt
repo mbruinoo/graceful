@@ -1,0 +1,21 @@
+44 none
+59 none
+89 none
+125 none
+149 none
+185 none
+194 none
+215 none
+224 none
+275 none
+284 none
+314 none
+320 none
+350 none
+359 none
+374 none
+395 none
+419 none
+440 none
+455 none
+done

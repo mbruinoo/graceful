@@ -277,8 +277,8 @@ const UNITS=[
    {model:"Opus", status:"running", task:"Equal legs: one rule for every number of legs and every leg length", result:""},
    {model:"Opus", status:"running", task:"Unequal legs: let the longest legs eat the two ends first, and find the statement that survives induction", result:""},
    {model:"Opus", status:"done", task:"Two leg lengths: glue two known deals into one", result:"A stronger gluing rule: the copies no longer have to be the same starfish, as long as they have the same number of edges. Also a proof that gluing alone can never reach every starfish (the smallest one out of reach has three legs of length 2), and a sharper target: any big enough bundle of legs can sit on top of any finished deal. That holds in every case checked and would settle all starfish with many legs. Coordinator re-checked the new rule on 6,000 cases; two referees are reading the proof."},
-   {model:"Opus", status:"running", task:"Referee RR: the new gluing rule", result:""},
-   {model:"Sonnet", status:"running", task:"Referee SS: the same, independently", result:""}]}
+   {model:"Opus", status:"done", task:"Referee RR: the new gluing rule", result:"No gap in the rule. Two statements were worded too broadly and have been narrowed: the many-legs consequence needs all legs of length 2 or more, and the limit on gluing rules out a prime count only."},
+   {model:"Sonnet", status:"done", task:"Referee SS: the same, independently", result:"No gap; own code, 11,410 glued deals, and a deliberately broken version fails as it should."}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

@@ -49,6 +49,13 @@ def solve(K, W, secs, dmin=-6, dmax=8, workers=4):
     for p in "oe":
         for v in V[p]: md.AddExactlyOne(cv.get((p, v), []))
         for d in Dd[p]: md.AddExactlyOne(cd.get((p, d), []))
+    hf = os.environ.get("HINTFAM")
+    if hf:
+        from lift import expand
+        F = json.load(open(hf)); sol = set(expand(F["blocks"], (K - F["K0"]) // F["D"]))
+        for a, b in x.items(): md.AddHint(b, 1 if a in sol else 0)
+        for (h, dl), b in y.items():
+            md.AddHint(b, 1 if any(half(u) == h and u + v == sig(h, dl) and p == PART[h // 2] and not near(u) for u, p, v in sol) else 0)
     md.Minimize(sum(cost))
     sv = cp_model.CpSolver(); sv.parameters.max_time_in_seconds = secs; sv.parameters.num_workers = workers
     st = sv.Solve(md)

@@ -119,10 +119,21 @@ if __name__ == "__main__":
     steps = (1, 2)
     if "--time" in argv:
         i = argv.index("--time"); tl = float(argv[i + 1]); del argv[i:i + 2]
+    force = None
+    if "--force" in argv:
+        i = argv.index("--force"); force = argv[i + 1]; del argv[i:i + 2]
     if "--steps" in argv:
         i = argv.index("--steps"); steps = tuple(int(x) for x in argv[i + 1].split(",")); del argv[i:i + 2]
     L = int(argv[0]); widths = [int(a) for a in argv[1:]]
-    st, sol = apsolve(L, widths, steps, tl)
+    ex = None
+    if force == "n2":   # numbers step 2 from level 2 on, labels step 1
+        def ex(md, Nc, Pc, Dn, Ep, ups):
+            for g, k in enumerate(widths):
+                if k == 1: continue
+                for j in range(1, L + 1):
+                    md.Add(Ep[g, j][1] == 1)
+                    md.Add(Dn[g, j][2 if j > 1 else 1] == 1)
+    st, sol = apsolve(L, widths, steps, tl, extra=ex)
     print("L", L, "widths", widths, "K", sum(widths), st, flush=True)
     if sol:
         print(fmt(widths, sol), flush=True)

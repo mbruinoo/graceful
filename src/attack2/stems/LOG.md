@@ -1435,6 +1435,13 @@ numbers m+1..m+N; checked m <= 6, N <= 26..32; implies Conjecture S for spiders 
 (L = shortest leg). This is the same object as spiderOffset's offset deals. Referees RR (opus), SS (sonnet)
 launched on Theorem A, B1-B3, prime obstruction, TB implication. Not in README yet.
 
+## Referees RR, SS on split fattening (6 Dec): no gap; README Theorem 13A
+
+Both rebuilt the construction with their own code (RR 5,400 random + 2,030 exhaustive; SS 11,014 + 396; negative
+control fails as it should). Corrections accepted: TB implication only for leaf-free spiders; prime obstruction
+excludes prime 2M+1 only (top-block form of 13A reaches 3*prime, e.g. {2^14}); m >= 1. README section 15 now has
+Theorem 13A (Proved), the obstruction (Proved), Conjecture TB with its checked ranges.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

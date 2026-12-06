@@ -1,0 +1,7 @@
+T=(2 1 1) L<=245 no deal:
+T=(2 2 1) L<=245 no deal:
+T=(2 2 2) L<=245 no deal:
+T=(3 3) L<=245 no deal:
+T=(4 2) L<=245 no deal:
+T=(3 2 1) L<=245 no deal:
+T=(5 1) L<=245 no deal:

@@ -1004,6 +1004,70 @@ right half; the copies thread the windows, shuffled by `δ` at each step.
   growth placement. The result is anchored at `v`, so the step can be
   repeated and mixed with Lemma 6.
 
+**Theorem 13A (split fattening; Proved).** In Theorem 13 the `2m + 1`
+copies need not be copies of one tree. Let `S` be a spider with a valid deal
+on `m` edges, `k = 2m + 1`, `W = [−m, m]`. Suppose `W = I_1 ⊔ … ⊔ I_r` where
+each block is *symmetric* (`I_t = −I_t`) and *self-similar*: some permutation
+`ψ_t` of `I_t` has jumps `ψ_t(x) − x` running over `I_t`, each once. Let
+`T_1, …, T_r` be spiders with valid deals, all on the same number `n` of
+edges. Then the spider with the legs of `S` and `|I_t|` copies of every leg
+of `T_t` has a valid deal.
+
+*Construction.* `S` keeps its deal on `0..m`. For each block `t` and each
+`i ∈ I_t`, a leg of `T_t` with labels `ℓ_1, ℓ_2, …` is copied to the labels
+`kℓ_j + ψ_t^{j−1}(i)`.
+
+*Proof.* *Labels:* the copies of a vertex of `T_t` with label `ℓ` carry
+`kℓ + I_t`; every `T_t` has exactly one vertex with label `ℓ`, so over all
+blocks the copies of `ℓ` fill the window `kℓ + W`, and the windows tile
+`[m + 1, m + kn]`. *Numbers:* an edge of `T_t` with number `c` and direction
+`s`, whose parent copy has offset `E`, is copied to a step
+`ksc + (ψ_t(E) − E)`; since `|ψ_t(E) − E| ≤ 2m < k ≤ kc` the direction is
+kept and the number is `kc + s(ψ_t(E) − E)`. As `E` runs over `I_t` these are
+`kc + s·I_t = kc + I_t` (symmetry). A first edge goes from 0 to `kc + i`,
+which is up because `kc + i ≥ k − m > 0`, again giving `kc + I_t`. Each
+`T_t` uses the number `c` once, so over all blocks the copies of the `c`-edge
+carry `kc + W`; with `S` on `1..m` every number is used once. *Decreasing:*
+consecutive numbers on a copy are `kc + u`, `kc′ + u′` with `c ≥ c′ + 1`,
+`u, u′ ∈ W`, so they differ by at least `k − 2m = 1`. ∎
+
+Theorem 13 is the case of one block with `ψ = δ`. *Blocks:* `{0}`;
+`d·[−h, h]` (with `d·δ_h`); `{±a, ±b, ±(a+b)}` (the 6-cycle
+`a → a+b → b → −a → −(a+b) → −b → a`); any disjoint union of blocks. No block
+has size 2 or 4. The punctured window `[−m, m] ∖ {0}` is a block for every
+`3 ≤ m ≤ 30` (a certificate for each `m`; **Conjecture:** for every
+`m ≥ 3`), so for those `m`: *if `S` has a deal on `m` edges and `T_0`, `T_1`
+have deals on the same number of edges, then `S + T_0 + 2m·T_1` has a
+deal.* With Skolem triples (Classical) the copies split in steps of 6, e.g.
+`{2^{6+6α}, 3^{4(25−α)}}` has a deal for `α = 0, 1, 6, 7, …, 24, 25`
+(using the length-2 rule below for `{2^6}`).
+*Refereeing:* helper's proof; coordinator's own build from the statement
+(6,000 glued deals); referees RR and SS found no gap, each with its own code
+(`src/attack2/explore/spiderMix/REPORT.md`, `referee_splitfat_RR`,
+`referee_splitfat_SS`).
+
+**Gluing alone cannot reach every spider (Proved; same referees).** A gluing
+of the kind in Theorems 13 and 13A produces `M = m + (2m+1)n` edges, so
+`2M + 1 = (2m+1)(2n+1)`; for a spider with no leg of length 1 and `m ≥ 1`
+both factors are at least 5. So a spider with all legs of length at least 2
+and `2M + 1` prime is never the result of such a gluing; the smallest is
+`(2,2,2)` (`2M + 1 = 13`). (Scope, from referee RR: the *top-block* form of
+13A, below, allows a factor 3; a prime `2M + 1` is still excluded.)
+
+**Conjecture TB (top blocks).** A *top block at offset `m`* is a deal of some
+legs that uses exactly the labels and numbers `m+1 … m+N`; it sits on top of
+any deal on `m` edges. Conjecture: for `m ≥ 1`, every multiset of at least
+`2m + 2` legs, each of length at least 2, is a top block at offset `m`.
+*Observation:* true for `m = 1, 2` with `N ≤ 26`, `m = 3, 4` with `N ≤ 28`,
+`m = 5` with `N ≤ 30`, `m = 6` with `N ≤ 32` (`spiderMix/tb.cpp`); with
+exactly `2m + 1` legs it can fail (smallest: `(10,2,2)` at `m = 1`).
+*Proved implication:* Conjecture TB implies that every spider with all legs
+of length at least 2 and at least `2L + 3` legs (`L` the shortest leg) has a
+valid deal: deal the shortest leg alone as a zigzag path, then put the rest
+on top. (No case of this implication with `L ≥ 3` lies inside the checked
+range.) No construction of top blocks is known, not even for legs of
+length 2.
+
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the
 ranges shown; the referees judged the arguments free of errors but with gaps

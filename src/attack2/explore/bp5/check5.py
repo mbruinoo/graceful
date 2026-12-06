@@ -13,11 +13,12 @@
 import sys
 import json
 FAM = None   # set from argv: (K0, D, blocks)
+FAMKIND = None; JCUR = [None]
 
 
 def blocks_at_K(K):
     K0, D, B = FAM
-    assert K >= K0 and (K - K0) % D == 0
+    assert K >= K0 and (K - K0) % D == 0 and FAMKIND == ("J3" if 4 * K + 3 == JCUR[0] else "J2")
     i = (K - K0) // D
     return [(p, s + i * a, v + i * b, n + i * c) for p, s, v, n, a, b, c in B]
 
@@ -39,6 +40,28 @@ def family3_top(J):
     return H, e, lv
 
 
+def family4_top(J):
+    """Theorem 20.8 Family 4 (J = 4r+2, k = 2r+1), transcribed from the README tables."""
+    k = J // 2; r = (k - 1) // 2
+    assert J == 4 * r + 2 and r >= 1
+    H = [k - 1] + list(range(k + 1, 2 * k - 1)) + list(range(2 * k, 3 * k + 1))
+    e = {k - 1: 2 * k + 2, 2 * k: 2 * k + 1, 2 * k + r: 3 * k + 2 - r}
+    for h in range(k + 1, k + r): e[h] = 4 * k + 2 - h
+    for h in range(k + r, 2 * k - 1): e[h] = 4 * k + 1 - h
+    for h in range(2 * k + 1, 2 * k + r): e[h] = 6 * k + 1 - h
+    for h in range(2 * k + r + 1, 3 * k + 1): e[h] = 6 * k + 2 - h
+    lv = {h: [] for h in H}
+    lv[k - 1].append(k - 2)
+    for h in range(k + 1, k + r): lv[h].append(2 * k - 2 - h)
+    lv[k + r].append(3 * k + r)
+    for h in range(k + r + 1, 2 * k - 1): lv[h].append(2 * k - 1 - h)
+    lv[2 * k + 1] += [2 * k - 1, 4 * k - 1]
+    for h in range(2 * k + 2, 2 * k + r + 1): lv[h].append(6 * k - h)
+    for h in range(2 * k + r + 1, 3 * k - 1): lv[h].append(6 * k - 1 - h)
+    lv[3 * k - 1].append(k); lv[3 * k].append(4 * k)
+    return H, e, lv
+
+
 def check_top(J, H, e, lv):
     assert len(H) == J and set(H) <= set(range(1, 2 * J + 1)) and J in H and J + 1 in H
     assert sorted(e.values()) == list(range(J + 1, 2 * J + 1))
@@ -52,9 +75,14 @@ def check_top(J, H, e, lv):
 
 def bottom(J):
     """BP_J bottom parts: dict shift t -> list of cells (min first)."""
-    k = (J - 1) // 2; K = (k - 1) // 2
-    assert J == 4 * K + 3
-    parts = {0: [3, 4, 5], 1: [3 * k + 4], -6: [6, 8], k - 5: [7, k + 7], -(k - 4): [k + 6, 3 * k + 5]}
+    if J % 4 == 3:          # bp4 Lemma F frame
+        k = (J - 1) // 2; K = (k - 1) // 2
+        assert J == 4 * K + 3
+        parts = {0: [3, 4, 5], 1: [3 * k + 4], -6: [6, 8], k - 5: [7, k + 7], -(k - 4): [k + 6, 3 * k + 5]}
+    else:                   # bp5 frame E, J = 2k, k odd
+        k = J // 2; K = (k - 1) // 2
+        assert J == 4 * K + 2
+        parts = {0: [3, 4, 5], 1: [4 * k - 5], -6: [6, 8], k - 3: [7, k + 5], -(k - 2): [k + 4, 4 * k - 4]}
     for p, s, v, n in blocks_at_K(K):
         assert n >= 1
         for j in range(n):
@@ -67,7 +95,15 @@ def bottom(J):
 
 
 def lemmaB_w(J, b):
-    """bp3 Lemma B, J = 2k+1: b -> (s, w)."""
+    """bp3 Lemma B: b -> (s, w)."""
+    if J % 2 == 0:          # J = 2k
+        k = J // 2
+        if b == 1: return 1, 0
+        if b == 3: return 2, 1
+        if b == 6: return 3, 3
+        if b % 4 == 3: m = (b - 3) // 4; assert 1 <= m <= k - 1; return 2 * m + 3, 2 * m
+        if b % 4 == 1: m = (b - 1) // 4; assert 2 <= m <= k - 1; return 2 * m, 2 * m + 1
+        raise AssertionError(b)
     k = (J - 1) // 2
     if b == 1: return 1, 0
     if b == 3: return 2, 1
@@ -78,9 +114,9 @@ def lemmaB_w(J, b):
 
 
 def build(J):
-    H, e, lv = family3_top(J); check_top(J, H, e, lv)
+    H, e, lv = (family3_top(J) if J % 4 == 3 else family4_top(J)); check_top(J, H, e, lv)
     parts = bottom(J)
-    T = list(range(-((J - 1) // 2), (J - 1) // 2 + 1))
+    T = sorted(h - J for h in H)
     assert sorted(parts) == T                                   # each shift exactly once
     cells = sorted(x for P in parts.values() for x in P)
     assert cells == list(range(1, 2 * J + 1))
@@ -156,9 +192,10 @@ def tree_check(J, core, M):
 
 
 if __name__ == "__main__":
-    F = json.load(open(sys.argv[1])); FAM = (F["K0"], F["D"], [tuple(b) for b in F["blocks"]])
+    F = json.load(open(sys.argv[1])); FAM = (F["K0"], F["D"], [tuple(b) for b in F["blocks"]]); FAMKIND = F.get("kind", "J3")
     Js = [int(x) for x in sys.argv[2].split(",")]; Mmax = int(sys.argv[3])
     for J in Js:
+        JCUR[0] = J
         core = build(J); Tn, B, s = check_hyp(J, core)
         ok = all(tree_check(J, core, M) for M in range(2, Mmax + 1))
-        print(f"J={J} K={(J-3)//4} BP_J ok, hyp ok (T={Tn},B={B},s={s}), trees M=2..{Mmax}: {ok}", flush=True)
+        print(f"J={J} K={J//4} BP_J ok, hyp ok (T={Tn},B={B},s={s}), trees M=2..{Mmax}: {ok}", flush=True)
