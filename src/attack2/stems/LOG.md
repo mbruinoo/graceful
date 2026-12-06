@@ -762,6 +762,16 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   the README text alone, dir src/attack2/audit_22).
 * Self: README Theorem 22.16 gets the Lemma 22.4 consequence (hub at 0, every K >= 4).
 
+### Audit of README §22 (Sonnet), returned 6 Dec: constructions work as printed; wording fixed
+Report: src/attack2/audit_22/REPORT.md (scripts alongside). The auditor rebuilt Theorems 22.8, 22.13-22.16 from the
+README text alone: no mathematical error, no formula it had to look up elsewhere. Wording findings, all applied to
+README §22: stale "no formula yet" / "timed out" / "Open" lines now point to Theorem 22.16; "J <= 81" -> "J <= 80";
+Open paragraph says M = 1 for J = 23, 25 and J >= 27; "without the centre at 0" -> "with a hub at 0"; odd-J result
+line names the new pairing R; Table A hole/refill wording spelled out (first hole -11, later holes -12, S = 0 case);
+"Why the chain works" marked as Table A with the Table B difference; lower-half leaf (7k-3)/2 listed; "doubled" ->
+b -> 2b-1; the coordinator count 264 = 87 values k < 260 in the classes plus k = 21, times M = 2, 3, 5; small-even-J
+cores now cite the audit's independent re-check (M = 2, 3, 4).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

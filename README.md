@@ -2109,8 +2109,9 @@ Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
 **Result.** For stems of any length `A`, a finite pattern at the two ends of
 the label line (a *core*) gives a growth placement of `S(J,A,M)` with the
 centre at 0 for every hub size `M ≥ q` at once. Cores have been found by
-computer for `A = 3` (`J = 4..37`) and `A = 4` (`J = 3..22, 24, 26`). There is
-no formula in `J` yet.
+computer for `A = 3` (`J = 4..37`) and `A = 4` (`J = 3..22, 24, 26`). For
+`A = 4` there is now a formula for every `J` (Theorem 22.16, below); for
+`A = 3` there is none yet.
 
 `S(J,A,M)`: centre `w_0`, `J` stems `w_0 w_1 … w_A`, each hub `w_A` carrying
 `M` leaves; `m = J(A+M)`.
@@ -2182,7 +2183,8 @@ Each case is Lemma 22.1 applied to a stored core
 The hypotheses are finite and were checked by three separately written
 programs, and the resulting placements against the tree definition for
 `M = q..100` (referee M). For other `J` the search timed out (`A = 3`:
-`J = 38, 39`; `A = 4`: `J = 23, 25, 27..30`); nothing is known to fail.
+`J = 38, 39`; `A = 4`: `J = 23, 25, 27..30`, all settled since for `M ≥ 2`
+by Theorem 22.16); nothing is known to fail.
 Example with `M = 1`: `S(4,3,1)`, stems `0–16–5–10–8`, `0–12–2–6–7`,
 `0–13–4–11–14`, `0–15–1–9–3`.
 
@@ -2208,7 +2210,8 @@ negative controls. Found by a helper
 exact layering of the zigzag, a lift from `A` to `A+2`, reuse of the `A = 2`
 hub sets, affine templates in `J`).
 
-*Open.* Explicit cores for every `J` (`A = 3`, `A = 4`); a rule in `A`
+*Open.* Explicit cores for every `J` for `A = 3` (`A = 4` is done for
+`M ≥ 2`: Theorem 22.16); a rule in `A`
 (cores found for `A = 5, 6` only at `J ≤ 5`); `S(3,3,M)` small cases and
 `S(2,3,2)`, which has no centre-0 placement. *Literature:* the trees are
 symmetrical trees, graceful by Bermond and Sotteau (**Classical**), and
@@ -2270,7 +2273,8 @@ programs agree.
 **Corollary 22.7 (Proved, given the stored cores).** `S(K,A,M)` has a growth
 placement (hub at 0) for
 * `A = 3`, `K = 5..38`, every `M ≥ 2`; and `M = 1` for `K = 5..12, 17, 18`;
-* `A = 4`, `K = 4..23, 25, 27`, every `M ≥ 1`.
+* `A = 4`, `K = 4..23, 25, 27`, every `M ≥ 1` (and every `K ≥ 4`, `M ≥ 2`,
+  by Theorem 22.16).
 
 *Refereeing.* Lemma 22.4, Proposition 22.5 and Lemma 22.6: referees A and B
 (`src/attack2/referee_stems_A/REPORT.md`, `referee_stems_B/REPORT.md`), no
@@ -2283,7 +2287,8 @@ tested against the tree definition for 40 values of `M`, 2,720 placements.
 
 **Result.** For stems of length 4 there is an explicit core for every odd
 `J ≥ 5`, with two first leaves per hub. Its even-position leaves are a
-pairing from §20 doubled.
+pairing doubled: the one from §20 when `J ≡ 1 (mod 4)`, a new one (`R`,
+below) when `J ≡ 3 (mod 4)`.
 
 **Theorem 22.8 (Proved).** `S(J,4,M)` has a growth placement with the centre
 at 0 for every odd `J ≥ 5` and every `M ≥ 2`. (With the stored cores of
@@ -2361,7 +2366,8 @@ one-leaf-per-hub family was not found, and the dead ends).
 For even `J` the build is again a core for Lemma 22.1, in two steps: a
 skeleton that fixes everything except half of the leaves, and a pairing
 puzzle for that half, of the same kind as the hub puzzle of §20 (one hub
-carries two leaves). The puzzle has a formula in three families of `J`.
+carries two leaves). Theorems 22.13–22.15 give the puzzle a formula for
+every large `k`; Theorem 22.16 collects the result.
 
 **Theorem 22.13 (Proved).** Let `J = 2k`. `S(J,4,M)` has a growth placement
 with the centre at 0 for every `M ≥ 2` whenever
@@ -2371,7 +2377,7 @@ with the centre at 0 for every `M ≥ 2` whenever
 * `k ≡ 1, 9 (mod 16)`, `k ≥ 17` (`J ≡ 2, 18 mod 32`, `J ≥ 34`).
 
 That is 13 of every 24 values of `k`. By Lemma 22.4 the same holds for
-`S(J+1,4,M)` without the centre at 0.
+`S(J+1,4,M)` with a hub at 0 in place of the centre.
 
 *The skeleton (`J = 2k ≥ 8`, stems `c = 0..J−1`, `q = 2`, both core leaves
 at the bottom).* `u_1 = c`, `u_3 = J + c`, `δ = 2J + 1 + c`,
@@ -2397,7 +2403,7 @@ two leaves to hub `2k+1`, using each leaf of `[1, k−1] ∪ {3k+1} ∪ [3k+3, 4
 once, so that the lengths `|hub − leaf|` are `[1, 2k]` without `{3, 2k−1}`
 (`k` even) or without `{1, 2k−1}` (`k` odd), each once.
 
-**Lemma (skeleton; Proved).** For every `k ≥ 4`, the skeleton together with
+**Lemma (skeleton; Proved).** For every `k ≥ 4` (that is, `J ≥ 8`), the skeleton together with
 any solution of `P(k)` is core data for `(J, 4, 2)`.
 
 *Proof.* `T = 2J`, `B = 4J`, `s = 2J`, `K = 4J`. (T) `u_1` fills `[0, J−1]`,
@@ -2409,7 +2415,7 @@ opposite leaves. (B) The cross leaves on lower hubs are the numbers
 `≡ 0 (mod 4)` in `[2J+4, 4J−4]`, those on upper hubs the numbers
 `≡ 2 (mod 4)` in `[2J+10, 4J−2]`; the even leaves left over, `2J−2`, `2J+6`,
 `4J`, and the odd leaves `2J+3`, `3J+3`, are the special ones; the leaves of
-`P(k)` doubled are the remaining odd cells `[1, J−3] ∪ {3J+1} ∪ [3J+5,
+`P(k)` under `b ↦ 2b−1` are the remaining odd cells `[1, J−3] ∪ {3J+1} ∪ [3J+5,
 4J−1]`. With `b_2` and `b_4` this is `[1, 4J]`. (S) Cross lengths are the
 odd numbers `5..J−1` and `J+3..2J−1`; special lengths are `1, 3, J+1` and
 `2J−2`, and `6` (`k` even) or `2` (`k` odd); the lengths of `P(k)` doubled
@@ -2490,7 +2496,7 @@ values of `k`; the class left is `k ≡ 10 (mod 12)`.
 serves all odd `k`. *Lower half:* `[k+1, (3k+3)/2] → 2k`;
 `[(3k+7)/2, 2k−1] → 2k+1`; `2k+1 → 2k+2` (leaf 1, length `2k`);
 `(3k+5)/2 → 5k+1` (leaf `(7k−3)/2`, length `2k−4`). These use the leaves
-`[1, k−1]`, the even lengths `2..k+3`, the odd lengths `k+6..2k−3`, and
+`[1, k−1]` and `(7k−3)/2`, the even lengths `2..k+3`, the odd lengths `k+6..2k−3`, and
 `2k`, `2k−4`. *Upper half, mirrored:* write an upper hub as `3k+1−i` and an
 upper leaf as `3k+1+j`; the length is `i+j`, and "`X: d`" means every `i`
 in `X` gets `j = i+d`. What is left is: hubs `i ∈ [1, k−4] ∪ {k−2, k}`
@@ -2499,9 +2505,11 @@ in `X` gets `j = i+d`. What is left is: hubs `i ∈ [1, k−4] ∪ {k−2, k}`
 and the even numbers `k+5..2k−2` without `2k−4`.
 
 Table A (`k = 4t+3`): `[1, 2t−4]: 1`; `[2t−3, 2t+1]: 3`; `2t+9: −11`;
-`4t−5: −(4t−5)`; a chain `[2t+2, top]: 4` with holes at `2t+9+8s`,
-`0 ≤ s < S`, and the refills `2t+17+8s: −12`, `0 ≤ s < S`, the last refill
-being `last = 2t+9+8S`; and a top block:
+`4t−5: −(4t−5)` (that is, `j = 0`); a chain `[2t+2, top]: 4` with holes at
+`2t+9+8s`, `0 ≤ s < S`, and the refills `2t+17+8s: −12`, `0 ≤ s < S`, the
+last refill being `last = 2t+9+8S` (so the first hole `2t+9` takes `−11`,
+every later hole is the refill of the one before it and takes `−12`, and
+when `S = 0` there is no hole and `last = 2t+9`); and a top block:
 
 | `t mod 4` | `top` | `last` | top block |
 |---|---|---|---|
@@ -2513,14 +2521,16 @@ being `last = 2t+9+8S`; and a top block:
 `S ≥ 0` is `k ≥ 27, 35, 39, 47` for `t ≡ 2, 0, 1, 3`.
 
 Table B (`k ≡ 5, 13 mod 16`, `m = (k−1)/2`): `[1, m−5]: 1`;
-`[m−4, m+1]: 3`; `k−8: −(k−8)`; a chain `[m+2, top]: 4` with holes at
+`[m−4, m+1]: 3`; `k−8: −(k−8)` (`j = 0`); a chain `[m+2, top]: 4` with holes at
 `m+9+8s`, `0 ≤ s ≤ S`, each hole itself taking `−12`, the last being
 `last = m+9+8S`; and a top block: for `k ≡ 13`, `top = k−9`,
 `last = k−6`, `{k−7, k−5}: 4`; `k−4: 0`; `k−2: −8`; `k: −2`; for `k ≡ 5`,
 `top = k−11`, `last = k−10`, `{k−9, k−7, k−5}: 4`; `{k−6, k−4}: 0`;
 `k−2: −12`; `k: −2`.
 
-*Why the chain works.* A chain hub `i` has leaf `i+4` and sum `2i+4`. A
+*Why the chain works (written for Table A; in Table B every hole
+`m+9+8s`, `0 ≤ s ≤ S`, takes `−12`, so the first hole takes leaf `m−3` and
+the rest is the same).* A chain hub `i` has leaf `i+4` and sum `2i+4`. A
 hole at `i` skips leaf `i+4` and sum `2i+4`; the refill at `i+8` takes leaf
 `i−4` and sum `2i+4`. So the sum is put back at once, and the leaves
 telescope: all of `[2t+5, top+4]` (Table A) are used except `last−4`, which
@@ -2537,7 +2547,8 @@ reports U and V. ∎
 *Refereeing (22.14).* Referees U and V, own implementations written from the
 helper's report, no gap found in any of the six cases; the tables for every
 `k ≤ 10000` (U) and `k ≤ 12000` (V) in the classes, 397 and 500 trees built
-from the definition. Coordinator: 264 trees (`k < 260`), and the tables as
+from the definition. Coordinator: 264 trees (the 87 values `k < 260` in the classes and
+`k = 21`, each with `M = 2, 3, 5`), and the tables as
 printed here against `pk2.py` for every such `k < 3000`. Found by a helper
 (`src/attack2/explore/pk2/REPORT.md`; its count "23 of every 24" is wrong,
 22 is right; its wording of the chain step is corrected in both referee
@@ -2598,10 +2609,11 @@ values of `v` suffice is not the proof, the referees' lists are).
 *Small even `J` (Proved, given computer-found cores).* Cores from the same
 skeleton with a computer-found pairing, for even `J = 8, 14, 16, …, 80`,
 are stored in `src/attack2/explore/a4even/certs_A4even.jsonl` and pass the
-coordinator's check of the tree definition. (Further stored cores, not
+coordinator's check of the tree definition and an independent re-check
+(`src/attack2/audit_22`, `M = 2, 3, 4`). (Further stored cores, not
 needed any more: `certs_k10.jsonl`, `J = 92, …, 212` and `260`.)
 
-**Theorem 22.16 (stems of length 4; Proved, the cases `J ≤ 81` given stored
+**Theorem 22.16 (stems of length 4; Proved, the cases `J ≤ 80` given stored
 cores).** For every `J ≥ 3` and every `M ≥ 2`, `S(J,4,M)` has a growth
 placement with the centre at 0.
 
@@ -2619,7 +2631,7 @@ As graceful trees these are Classical (Bermond–Sotteau; Jesintha–Sethuraman
 2011, §21); what is proved here is the growth placement with the centre at
 0, which was not found in the sources opened.
 
-*Open.* `M = 1` beyond `J ≤ 26` (legs of length 5: no formula); a formula
+*Open.* `M = 1` for `J = 23, 25` and every `J ≥ 27` (legs of length 5: no formula); a formula
 for stems of length 3; stems of length 5 and more.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
