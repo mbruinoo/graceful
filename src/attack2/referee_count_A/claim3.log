@@ -1,0 +1,37 @@
+J=3 q=2 s=0 bound (J-1)/2=1.0 allowed=False: INFEASIBLE 
+J=3 q=2 s=1 bound (J-1)/2=1.0 allowed=True: INFEASIBLE 
+J=3 q=2 s=2 bound (J-1)/2=1.0 allowed=True: INFEASIBLE 
+J=3 q=2 s=3 bound (J-1)/2=1.0 allowed=True: OPTIMAL core ok=True s=3 sum(u1)=5
+J=4 q=2 s=0 bound (J-1)/2=1.5 allowed=False: INFEASIBLE 
+J=4 q=2 s=1 bound (J-1)/2=1.5 allowed=False: INFEASIBLE 
+J=4 q=2 s=2 bound (J-1)/2=1.5 allowed=True: OPTIMAL core ok=True s=2 sum(u1)=6
+J=4 q=2 s=3 bound (J-1)/2=1.5 allowed=True: OPTIMAL core ok=True s=3 sum(u1)=8
+J=5 q=2 s=0 bound (J-1)/2=2.0 allowed=False: INFEASIBLE 
+J=5 q=2 s=1 bound (J-1)/2=2.0 allowed=False: INFEASIBLE 
+J=5 q=2 s=2 bound (J-1)/2=2.0 allowed=True: INFEASIBLE 
+J=5 q=2 s=3 bound (J-1)/2=2.0 allowed=True: OPTIMAL core ok=True s=3 sum(u1)=12
+J=5 q=2 s=4 bound (J-1)/2=2.0 allowed=True: OPTIMAL core ok=True s=4 sum(u1)=12
+J=6 q=2 s=0 bound (J-1)/2=2.5 allowed=False: INFEASIBLE 
+J=6 q=2 s=1 bound (J-1)/2=2.5 allowed=False: INFEASIBLE 
+J=6 q=2 s=2 bound (J-1)/2=2.5 allowed=False: INFEASIBLE 
+J=6 q=2 s=3 bound (J-1)/2=2.5 allowed=True: UNKNOWN 
+J=6 q=2 s=4 bound (J-1)/2=2.5 allowed=True: OPTIMAL core ok=True s=4 sum(u1)=16
+J=7 q=2 s=0 bound (J-1)/2=3.0 allowed=False: INFEASIBLE 
+J=7 q=2 s=1 bound (J-1)/2=3.0 allowed=False: INFEASIBLE 
+J=7 q=2 s=2 bound (J-1)/2=3.0 allowed=False: INFEASIBLE 
+J=7 q=2 s=3 bound (J-1)/2=3.0 allowed=True: UNKNOWN 
+J=7 q=2 s=4 bound (J-1)/2=3.0 allowed=True: UNKNOWN 
+J=7 q=2 s=5 bound (J-1)/2=3.0 allowed=True: OPTIMAL core ok=True s=5 sum(u1)=24
+J=8 q=2 s=0 bound (J-1)/2=3.5 allowed=False: INFEASIBLE 
+J=8 q=2 s=1 bound (J-1)/2=3.5 allowed=False: INFEASIBLE 
+J=8 q=2 s=2 bound (J-1)/2=3.5 allowed=False: INFEASIBLE 
+J=8 q=2 s=3 bound (J-1)/2=3.5 allowed=False: UNKNOWN 
+J=8 q=2 s=4 bound (J-1)/2=3.5 allowed=True: UNKNOWN 
+J=8 q=2 s=5 bound (J-1)/2=3.5 allowed=True: OPTIMAL core ok=True s=5 sum(u1)=30
+J=9 q=2 s=0 bound (J-1)/2=4.0 allowed=False: INFEASIBLE 
+J=9 q=2 s=1 bound (J-1)/2=4.0 allowed=False: INFEASIBLE 
+J=9 q=2 s=2 bound (J-1)/2=4.0 allowed=False: INFEASIBLE 
+J=9 q=2 s=3 bound (J-1)/2=4.0 allowed=False: INFEASIBLE 
+J=9 q=2 s=4 bound (J-1)/2=4.0 allowed=True: UNKNOWN 
+J=9 q=2 s=5 bound (J-1)/2=4.0 allowed=True: UNKNOWN 
+J=9 q=2 s=6 bound (J-1)/2=4.0 allowed=True: OPTIMAL core ok=True s=6 sum(u1)=42

@@ -1,0 +1,9 @@
+p=2: valid designs (products, t=2): 2; growth placements on 3 vertices with every odd label a leaf: 2; equal sets: True
+p=3: valid designs (products, t=2): 8; growth placements on 5 vertices with every odd label a leaf: 8; equal sets: True
+p=4: valid designs (products, t=2): 40; growth placements on 7 vertices with every odd label a leaf: 40; equal sets: True
+p=5: valid designs (products, t=2): 304; growth placements on 9 vertices with every odd label a leaf: 304; equal sets: True
+p=6: valid designs (products, t=2): 2624; growth placements on 11 vertices with every odd label a leaf: 2624; equal sets: True
+p=7: valid designs (products, t=2): 32960; growth placements on 13 vertices with every odd label a leaf: 32960; equal sets: True
+Rule N: clean cuts jumped by every bracket: 127, of which f not a staircase: 0
+staircases: cuts 769, not clean 0
+Lemma N1: truncations with g <= j (h on <= 9 vertices): 4091 stars centred at 0, 0 others

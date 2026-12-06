@@ -1,0 +1,15 @@
+Referee (proof-reading lens) for line "lfamily".  Files here: indep.py (independent anchor DFS and
+reduced-problem solver written from README definitions), sweep.py.
+Read PROOFS.txt sections 1-9 line by line; re-derived Lemma R, (B1), (STAR), (T1), (PAR), (I), (B4),
+F1-F3, F(a), F(b), N2 (alpha/beta and the 3/e combination), N1 (all sub-cases), Main Theorem,
+Theorem L, Theorem U block partitions.  No gap found.
+Wording issue: Theorem L's "smallest instance L(1;4,5), n=14" is wrong as stated -- l=0 is allowed by the
+hypotheses and L(0;2,3) (n=9) is an instance; indep.py confirms v (a leaf) is not an anchor there.
+L(1;4,5) is the smallest instance with l>=1 (deg v >= 2).
+Independent runs:  python3 indep.py L l p q  ->  L(1;4,5) F, L(0;2,3) F, L(0;2,5) F, L(1;2,3) T,
+  L(0;4,5) F, L(1;4,7) F, L(2;4,5) T, L(1;6,7) F, L(2;6,7) F, L(3;6,7) T  (all match Cor. 1).
+  python3 indep.py R 3 5 1 -> (P,Q) in {(1,3),(5,1),(7,1)}  (both exceptions occur).
+  python3 sweep.py -> all R(p,q,d), N<=16, p<q, 2d<p: 77 feasible hub pairs, 0 violations of Main
+  Theorem, none with p even q odd.
+Status: 'proved' still lacks the two independent referees CLAUDE.md requires; claim 7 uses the word
+'conjecture' for what is a list of open gaps (not a believed statement).

@@ -1,0 +1,12 @@
+J 2 A 1 q 1 noO #cores(up to stem order, one delta) 0 identity ok on all Dn target 1/4 0.0s
+J 3 A 1 q 1 noO #cores(up to stem order, one delta) 0 identity ok on all Dn target 3/4 0.0s
+J 4 A 1 q 1 noO #cores(up to stem order, one delta) 0 identity ok on all Dn target 3/2 0.0s
+J 5 A 1 q 1 noO #cores(up to stem order, one delta) 0 identity ok on all Dn target 5/2 0.0s
+J 2 A 2 q 1 noO #cores(up to stem order, one delta) 0 identity ok on all Dn target 1/2 0.0s
+J 3 A 2 q 1 noO #cores(up to stem order, one delta) 0 identity ok on all Dn target 3/2 0.0s
+J 4 A 2 q 1 noO #cores(up to stem order, one delta) 12 identity ok on all Dn target 3 0.0s
+J 5 A 2 q 1 noO #cores(up to stem order, one delta) 44 identity ok on all Dn target 5 0.2s
+J 2 A 3 q 1 O #cores(up to stem order, one delta) 0 identity ok on all Dn target 3/4 0.0s
+J 3 A 3 q 1 O #cores(up to stem order, one delta) 0 identity ok on all Dn target 9/4 0.0s
+J 4 A 3 q 1 O #cores(up to stem order, one delta) 0 identity ok on all Dn target 9/2 0.3s
+J 5 A 3 q 1 O #cores(up to stem order, one delta) 0 identity ok on all Dn target 15/2 38.6s

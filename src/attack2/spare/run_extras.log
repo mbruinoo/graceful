@@ -1,0 +1,18 @@
+# python3 extras.py E1 n   (n = 6..15)   and   python3 extras.py E2 n   (n = 4..10)
+E1 n=6: non-anchor pairs 1; anchor after one leaf somewhere: 1; of these with the leaf at the root itself: 1; NO single leaf works: 0 []
+E1 n=7: non-anchor pairs 4; anchor after one leaf somewhere: 4; of these with the leaf at the root itself: 4; NO single leaf works: 0 []
+E1 n=8: non-anchor pairs 6; anchor after one leaf somewhere: 6; of these with the leaf at the root itself: 5; NO single leaf works: 0 []
+E1 n=9: non-anchor pairs 11; anchor after one leaf somewhere: 11; of these with the leaf at the root itself: 10; NO single leaf works: 0 []
+E1 n=10: non-anchor pairs 19; anchor after one leaf somewhere: 19; of these with the leaf at the root itself: 16; NO single leaf works: 0 []
+E1 n=11: non-anchor pairs 21; anchor after one leaf somewhere: 21; of these with the leaf at the root itself: 21; NO single leaf works: 0 []
+E1 n=12: non-anchor pairs 37; anchor after one leaf somewhere: 37; of these with the leaf at the root itself: 37; NO single leaf works: 0 []
+E1 n=13: non-anchor pairs 54; anchor after one leaf somewhere: 54; of these with the leaf at the root itself: 50; NO single leaf works: 0 []
+E1 n=14: non-anchor pairs 84; anchor after one leaf somewhere: 84; of these with the leaf at the root itself: 82; NO single leaf works: 0 []
+E1 n=15: non-anchor pairs 117; anchor after one leaf somewhere: 117; of these with the leaf at the root itself: 116; NO single leaf works: 0 []
+E2 n=4: (tree, leaf) pairs 5; leaf can be hung by the length-1 bracket: 5; cannot: 0
+E2 n=5: (tree, leaf) pairs 9; leaf can be hung by the length-1 bracket: 9; cannot: 0
+E2 n=6: (tree, leaf) pairs 21; leaf can be hung by the length-1 bracket: 20; cannot: 1 [('#t3/5', '1 0 1 2 0 3 0 5 3 4')]
+E2 n=7: (tree, leaf) pairs 43; leaf can be hung by the length-1 bracket: 41; cannot: 2
+E2 n=8: (tree, leaf) pairs 101; leaf can be hung by the length-1 bracket: 98; cannot: 3
+E2 n=9: (tree, leaf) pairs 226; leaf can be hung by the length-1 bracket: 222; cannot: 4
+E2 n=10: (tree, leaf) pairs 556; leaf can be hung by the length-1 bracket: 545; cannot: 11

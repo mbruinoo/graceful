@@ -1,0 +1,151 @@
+== (d) n top leaves at [2J, 2J+n-1], co-lengths [4J, 4J+n-1], layers 0,1 exact
+3 0 O OPTIMAL tree U 3 pred 3 Dn 3 pred 3 opp hubs []
+3 0 noO OPTIMAL tree U 3 pred 3 Dn 3 pred 3 opp hubs []
+3 1 O OPTIMAL tree U 0 pred 0 Dn 3 pred 3 opp hubs [6]
+3 1 noO OPTIMAL tree U 0 pred 0 Dn 3 pred 3 opp hubs [6]
+3 2 O INFEASIBLE
+3 2 noO INFEASIBLE
+3 3 O INFEASIBLE
+3 3 noO INFEASIBLE
+4 0 O OPTIMAL tree U 4 pred 4 Dn 6 pred 6 opp hubs []
+4 0 noO OPTIMAL tree U 4 pred 4 Dn 6 pred 6 opp hubs []
+4 1 O INFEASIBLE
+4 1 noO INFEASIBLE
+4 2 O INFEASIBLE
+4 2 noO INFEASIBLE
+4 3 O INFEASIBLE
+4 3 noO INFEASIBLE
+5 0 O OPTIMAL tree U 5 pred 5 Dn 10 pred 10 opp hubs []
+5 0 noO OPTIMAL tree U 5 pred 5 Dn 10 pred 10 opp hubs []
+5 1 O INFEASIBLE
+5 1 noO INFEASIBLE
+5 2 O INFEASIBLE
+5 2 noO INFEASIBLE
+5 3 O INFEASIBLE
+5 3 noO INFEASIBLE
+6 0 O INFEASIBLE
+6 0 noO INFEASIBLE
+6 1 O INFEASIBLE
+6 1 noO INFEASIBLE
+6 2 O INFEASIBLE
+6 2 noO INFEASIBLE
+6 3 O INFEASIBLE
+6 3 noO INFEASIBLE
+7 0 O OPTIMAL tree U 7 pred 7 Dn 21 pred 21 opp hubs []
+7 0 noO OPTIMAL tree U 7 pred 7 Dn 21 pred 21 opp hubs []
+7 1 O INFEASIBLE
+7 1 noO UNKNOWN
+7 2 O INFEASIBLE
+7 2 noO INFEASIBLE
+7 3 O INFEASIBLE
+7 3 noO INFEASIBLE
+8 0 O UNKNOWN
+8 0 noO UNKNOWN
+8 1 O UNKNOWN
+8 1 noO UNKNOWN
+8 2 O INFEASIBLE
+8 2 noO INFEASIBLE
+8 3 O INFEASIBLE
+8 3 noO INFEASIBLE
+9 0 O UNKNOWN
+9 0 noO UNKNOWN
+9 1 O UNKNOWN
+9 1 noO UNKNOWN
+9 2 O INFEASIBLE
+9 2 noO INFEASIBLE
+9 3 O INFEASIBLE
+9 3 noO INFEASIBLE
+== (e) hook: top set [0,2J-2] + {2J-1+s}, layers 0,1 exact; report U vs J+3s/2 and J+5s/2
+3 1 O INFEASIBLE
+3 1 noO INFEASIBLE
+3 2 O INFEASIBLE
+3 2 noO INFEASIBLE
+3 3 O INFEASIBLE
+3 3 noO INFEASIBLE
+3 4 O INFEASIBLE
+3 4 noO INFEASIBLE
+4 1 O INFEASIBLE
+4 1 noO INFEASIBLE
+4 2 O INFEASIBLE
+4 2 noO OPTIMAL - U 9 J+3s/2 7.0 J+5s/2 9.0
+4 3 O INFEASIBLE
+4 3 noO INFEASIBLE
+4 4 O INFEASIBLE
+4 4 noO INFEASIBLE
+5 1 O INFEASIBLE
+5 1 noO INFEASIBLE
+5 2 O OPTIMAL tree U 10 J+3s/2 8.0 J+5s/2 10.0
+5 2 noO OPTIMAL tree U 10 J+3s/2 8.0 J+5s/2 10.0
+5 3 O INFEASIBLE
+5 3 noO INFEASIBLE
+5 4 O OPTIMAL tree U 15 J+3s/2 11.0 J+5s/2 15.0
+5 4 noO OPTIMAL - U 15 J+3s/2 11.0 J+5s/2 15.0
+6 1 O INFEASIBLE
+6 1 noO INFEASIBLE
+6 2 O OPTIMAL tree U 11 J+3s/2 9.0 J+5s/2 11.0
+6 2 noO OPTIMAL tree U 11 J+3s/2 9.0 J+5s/2 11.0
+6 3 O INFEASIBLE
+6 3 noO INFEASIBLE
+6 4 O OPTIMAL tree U 16 J+3s/2 12.0 J+5s/2 16.0
+6 4 noO OPTIMAL - U 16 J+3s/2 12.0 J+5s/2 16.0
+7 1 O INFEASIBLE
+7 1 noO INFEASIBLE
+7 2 O OPTIMAL tree U 12 J+3s/2 10.0 J+5s/2 12.0
+7 2 noO OPTIMAL tree U 12 J+3s/2 10.0 J+5s/2 12.0
+7 3 O UNKNOWN
+7 3 noO UNKNOWN
+7 4 O OPTIMAL tree U 17 J+3s/2 13.0 J+5s/2 17.0
+7 4 noO OPTIMAL - U 17 J+3s/2 13.0 J+5s/2 17.0
+8 1 O UNKNOWN
+8 1 noO UNKNOWN
+8 2 O OPTIMAL tree U 13 J+3s/2 11.0 J+5s/2 13.0
+8 2 noO OPTIMAL tree U 13 J+3s/2 11.0 J+5s/2 13.0
+8 3 O UNKNOWN
+8 3 noO UNKNOWN
+8 4 O OPTIMAL tree U 18 J+3s/2 14.0 J+5s/2 18.0
+8 4 noO OPTIMAL - U 18 J+3s/2 14.0 J+5s/2 18.0
+9 1 O UNKNOWN
+9 1 noO UNKNOWN
+9 2 O OPTIMAL tree U 14 J+3s/2 12.0 J+5s/2 14.0
+9 2 noO OPTIMAL tree U 14 J+3s/2 12.0 J+5s/2 14.0
+9 3 O UNKNOWN
+9 3 noO UNKNOWN
+9 4 O OPTIMAL tree U 19 J+3s/2 15.0 J+5s/2 19.0
+9 4 noO OPTIMAL tree U 19 J+3s/2 15.0 J+5s/2 19.0
+== (e') same, all four layers exact
+3 2 INFEASIBLE
+3 4 INFEASIBLE
+4 2 INFEASIBLE
+4 4 INFEASIBLE
+5 2 INFEASIBLE
+5 4 INFEASIBLE
+6 2 INFEASIBLE
+6 4 INFEASIBLE
+7 2 INFEASIBLE
+7 4 INFEASIBLE
+8 2 INFEASIBLE
+8 4 INFEASIBLE
+9 2 INFEASIBLE
+9 4 INFEASIBLE
+== (f) b2 = all odd numbers below 2J (one-sided, (O), no (P))
+3 OPTIMAL [(0, 5, 3, 8, 7), (1, 3, 4, 6, 9), (2, 1, 5, 4, 2)]
+4 OPTIMAL [(0, 7, 6, 8, 12), (1, 5, 4, 11, 10), (2, 1, 3, 9, 6), (5, 3, 7, 4, 2)]
+5 OPTIMAL [(0, 5, 2, 14, 15), (1, 1, 5, 4, 2), (3, 7, 7, 11, 6), (4, 9, 6, 13, 10), (8, 3, 9, 8, 12)]
+6 OPTIMAL [(0, 11, 4, 16, 17), (1, 3, 3, 14, 8), (2, 1, 6, 4, 2), (5, 7, 7, 15, 12), (8, 5, 11, 10, 6), (9, 9, 10, 13, 18)]
+7 OPTIMAL [(0, 11, 2, 20, 15), (1, 1, 6, 21, 18), (3, 3, 7, 8, 2), (4, 5, 11, 6, 4), (5, 9, 9, 17, 16), (8, 13, 10, 14, 10), (12, 7, 13, 12, 19)]
+8 OPTIMAL [(0, 13, 6, 23, 20), (1, 9, 11, 17, 24), (2, 15, 10, 21, 22), (3, 11, 15, 12, 4), (4, 1, 5, 19, 14), (7, 5, 13, 10, 6), (8, 3, 12, 18, 16), (9, 7, 14, 8, 2)]
+9 OPTIMAL [(0, 9, 17, 14, 8), (1, 11, 8, 24, 22), (2, 3, 5, 19, 10), (3, 7, 11, 12, 4), (4, 17, 10, 23, 16), (6, 5, 9, 26, 27), (7, 13, 12, 18, 21), (13, 15, 14, 20, 25), (15, 1, 16, 6, 2)]
+10 OPTIMAL [(0, 7, 17, 10, 6), (1, 19, 13, 20, 22), (2, 15, 14, 21, 26), (3, 13, 9, 25, 28), (4, 5, 7, 30, 29), (5, 9, 16, 23, 16), (6, 17, 11, 27, 18), (8, 11, 19, 12, 4), (10, 1, 12, 24, 14), (15, 3, 18, 8, 2)]
+11 OPTIMAL [(0, 15, 11, 29, 30), (1, 7, 21, 10, 2), (2, 21, 4, 26, 33), (3, 1, 19, 8, 4), (5, 9, 15, 23, 14), (6, 11, 10, 32, 27), (7, 3, 8, 31, 20), (9, 13, 20, 16, 6), (12, 17, 17, 24, 22), (13, 5, 14, 18, 12), (16, 19, 18, 25, 28)]
+12 OPTIMAL [(0, 17, 13, 33, 28), (1, 23, 15, 30, 32), (2, 3, 16, 20, 8), (3, 15, 17, 27, 16), (4, 9, 5, 35, 26), (6, 19, 18, 29, 36), (7, 13, 21, 14, 4), (8, 21, 20, 22, 18), (9, 7, 19, 12, 6), (10, 11, 12, 31, 34), (11, 1, 14, 25, 24), (22, 5, 23, 10, 2)]
+== (f) same without (O)
+3 OPTIMAL [(0, 5, 3, 8, 7), (1, 3, 4, 6, 9), (2, 1, 5, 4, 2)]
+4 OPTIMAL [(0, 7, 5, 4, 2), (1, 3, 7, 8, 12), (2, 1, 4, 9, 6), (6, 5, 3, 11, 10)]
+5 OPTIMAL [(0, 1, 4, 13, 10), (2, 5, 7, 12, 8), (3, 3, 1, 15, 14), (8, 7, 6, 4, 2), (9, 9, 5, 6, 11)]
+6 OPTIMAL [(0, 11, 4, 15, 18), (1, 7, 10, 6, 2), (2, 5, 8, 12, 14), (3, 1, 11, 10, 4), (5, 9, 9, 13, 8), (6, 3, 7, 16, 17)]
+7 OPTIMAL [(0, 13, 7, 16, 12), (1, 5, 12, 6, 4), (2, 7, 9, 15, 10), (3, 9, 13, 8, 2), (4, 11, 8, 19, 18), (5, 3, 11, 14, 21), (10, 1, 6, 20, 17)]
+8 OPTIMAL [(0, 15, 9, 22, 24), (1, 11, 12, 17, 10), (2, 7, 11, 16, 21), (3, 13, 13, 12, 4), (4, 9, 8, 14, 8), (5, 3, 7, 23, 20), (6, 1, 10, 18, 19), (14, 5, 15, 6, 2)]
+9 OPTIMAL [(0, 13, 3, 25, 26), (1, 3, 16, 14, 19), (2, 1, 13, 22, 20), (5, 15, 11, 23, 16), (6, 11, 14, 10, 6), (7, 5, 17, 12, 4), (8, 7, 4, 27, 18), (9, 9, 12, 21, 24), (10, 17, 15, 8, 2)]
+10 OPTIMAL [(0, 5, 6, 29, 20), (1, 7, 8, 30, 24), (2, 19, 12, 25, 22), (3, 11, 11, 28, 23), (4, 13, 15, 12, 8), (7, 17, 13, 21, 14), (10, 3, 9, 27, 26), (16, 9, 17, 6, 16), (18, 15, 14, 18, 10), (19, 1, 5, 4, 2)]
+11 OPTIMAL [(0, 19, 11, 32, 29), (1, 13, 7, 28, 27), (2, 7, 17, 22, 33), (3, 9, 9, 31, 26), (4, 3, 20, 12, 2), (5, 21, 16, 25, 16), (6, 5, 12, 30, 23), (8, 17, 14, 24, 20), (10, 11, 18, 18, 10), (13, 15, 19, 14, 8), (15, 1, 21, 6, 4)]
+12 OPTIMAL [(0, 15, 3, 36, 31), (1, 1, 2, 8, 2), (4, 3, 10, 4, 12), (5, 17, 21, 14, 10), (6, 23, 18, 18, 6), (8, 19, 13, 34, 32), (9, 21, 16, 27, 30), (11, 5, 7, 35, 28), (17, 7, 14, 26, 16), (19, 9, 22, 24, 25), (20, 13, 12, 33, 22), (23, 11, 15, 29, 20)]

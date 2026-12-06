@@ -1,0 +1,19 @@
+# number of trees on n vertices with NO growth placement obeying the rule (exhaustive; "." = not run; all searches decided)
+rule                                9  10  11  12  13  14  15  16  17  18  19  20  21
+ 1 single                           0   0   0   0   0   0   0   0   0   0   .   .   .
+ 3 single+across                    0   0   0   0   0   0   0   0   0   0   0   0   0
+ 5 single+noback                    0   0   0   0   0   0   0   0   1   1   .   .   .
+ 9 single+fifo                      0   1   0   0   0   0   .   .   .   .   .   .   .
+17 single+lifo                      0   0   0   0   0   0   0   0   0   2   .   .   .
+33 single+ends                      0   0   0   0   0   0   0   0   0   0   0   0   0
+ 7 single+across+noback             0   1   0   0   0   2   .   .   .   .   .   .   .
+19 single+across+lifo               .   0   0   0   0   0   0   0   0   2   .   .   .
+21 single+noback+lifo               0   0   0   1   2   3   5   6   .   .   .   .   .
+35 single+across+ends               .   0   0   0   0   0   0   0   0   1   .   .   .
+37 single+noback+ends               .   0   0   0   0   0   0   0   1   1   .   .   .
+49 single+lifo+ends                 .   0   0   0   0   0   0   0   0   2   .   .   .
+15 single+across+noback+fifo        0   2   2   1   7  23   .   .   .   .   .   .   .
+23 single+across+noback+lifo        0   1   0   4   4   9   .   .   .   .   .   .   .
+39 single+across+noback+ends        0   1   0   0   0   2   .   .   .   .   .   .   .
+51 single+across+lifo+ends          .   0   0   0   0   0   0   0   0   2   .   .   .
+55 single+across+noback+lifo+ends   0   1   0   4   4  10  17  27   .   .   .   .   .

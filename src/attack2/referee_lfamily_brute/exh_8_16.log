@@ -1,0 +1,6 @@
+n=8 trees=23 vertices=184 nonanchor_vertices=6 by_degree={1: 4, 2: 2} trees_without_maxdeg_anchor=0 CAP=0 BADWITNESS=0
+n=10 trees=106 vertices=1060 nonanchor_vertices=19 by_degree={1: 13, 2: 6} trees_without_maxdeg_anchor=0 CAP=0 BADWITNESS=0
+n=12 trees=551 vertices=6612 nonanchor_vertices=37 by_degree={1: 21, 2: 16} trees_without_maxdeg_anchor=0 CAP=0 BADWITNESS=0
+n=14 trees=3159 vertices=44226 nonanchor_vertices=84 by_degree={1: 54, 2: 29, 3: 1} trees_without_maxdeg_anchor=0 CAP=0 BADWITNESS=0
+n=15 trees=7741 vertices=116115 nonanchor_vertices=117 by_degree={1: 86, 2: 31} trees_without_maxdeg_anchor=0 CAP=0 BADWITNESS=0
+n=16 trees=19320 vertices=309120 nonanchor_vertices=154 by_degree={1: 114, 2: 40} trees_without_maxdeg_anchor=0 CAP=0 BADWITNESS=0

@@ -1,0 +1,5 @@
+d=2: growth placements of S(2^2): 4; with design A: 2, M: 0, L: 0
+     A ('0-4 0-3 2-4 1-2', [2, 2, 0, 0])
+d=3: growth placements of S(2^3): 6; with design A: 0, M: 0, L: 0
+d=4: growth placements of S(2^4): 14; with design A: 0, M: 0, L: 0
+d=5: growth placements of S(2^5): 32; with design A: 0, M: 0, L: 0

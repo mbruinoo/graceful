@@ -1,0 +1,12 @@
+data/relab/random_40_x300_rule3.txt rule=3: ok=300 bad=0 without labels=0
+data/relab/random_40_x300_rule33.txt rule=33: ok=300 bad=0 without labels=0
+data/relab/random_70_x300_rule3.txt rule=3: ok=300 bad=0 without labels=0
+data/relab/random_70_x300_rule33.txt rule=33: ok=300 bad=0 without labels=0
+data/relab/random_100_x300_rule3.txt rule=3: ok=300 bad=0 without labels=0
+data/relab/random_100_x300_rule33.txt rule=33: ok=300 bad=0 without labels=0
+data/relab/sym_small_rule3.txt rule=3: ok=418 bad=0 without labels=0
+data/relab/sym_small_rule33.txt rule=33: ok=418 bad=0 without labels=0
+data/sym_large_rule33.txt rule=33: ok=165 bad=0 without labels=19
+data/hubs_rule33.txt rule=33: ok=167 bad=0 without labels=1
+data/tree22_rule33.txt rule=33: ok=1 bad=0 without labels=0
+data/tree22_rule3.txt rule=3: ok=1 bad=0 without labels=0

@@ -1,0 +1,19 @@
+n= 2  derived placements            1  (1 rounds)  trees reached       1 of 1  ALL   [placements enumerated and re-tested: 1]
+n= 3  derived placements            2  (1 rounds)  trees reached       1 of 1  ALL   [placements enumerated and re-tested: 2]
+n= 4  derived placements            4  (1 rounds)  trees reached       2 of 2  ALL   [placements enumerated and re-tested: 4]
+n= 5  derived placements           12  (2 rounds)  trees reached       3 of 3  ALL   [placements enumerated and re-tested: 12]
+n= 6  derived placements           32  (2 rounds)  trees reached       6 of 6  ALL   [placements enumerated and re-tested: 32]
+n= 7  derived placements          116  (2 rounds)  trees reached      11 of 11  ALL   [placements enumerated and re-tested: 116]
+n= 8  derived placements          412  (2 rounds)  trees reached      23 of 23  ALL   [placements enumerated and re-tested: 412]
+n= 9  derived placements         1732  (2 rounds)  trees reached      47 of 47  ALL   [placements enumerated and re-tested: 1732]
+n=10  derived placements         7756  (2 rounds)  trees reached     106 of 106  ALL   [placements enumerated and re-tested: 7756]
+n=11  derived placements        39036  (2 rounds)  trees reached     235 of 235  ALL   [placements enumerated and re-tested: 39036]
+n=12  derived placements       206156  (2 rounds)  trees reached     551 of 551  ALL   [placements enumerated and re-tested: 206156]
+n=13  derived placements      1209312  (3 rounds)  trees reached    1301 of 1301  ALL   [placements enumerated and re-tested: 1209312]
+n=14  derived placements      7446732  (2 rounds)  trees reached    3159 of 3159  ALL   [placements enumerated and re-tested: 7446732]
+n=15  derived placements     49611288  (3 rounds)  trees reached    7741 of 7741  ALL   [placements enumerated and re-tested: 49611288]
+n=16  derived placements    346672732  (3 rounds)  trees reached   19320 of 19320  ALL   [placements enumerated and re-tested: 99159346]
+
+real	2m6.076s
+user	2m4.310s
+sys	0m0.319s

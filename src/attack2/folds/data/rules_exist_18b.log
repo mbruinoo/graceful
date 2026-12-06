@@ -1,0 +1,10 @@
+RULE=17 n=17:  [ub=0 exact=1] 48629
+RULE=17 n=18:  [ub=0 exact=1] 123865  [ub=NONE exact=1] 2   failing trees: 7864 20239
+RULE=33 n=17:  [ub=0 exact=1] 48629
+RULE=33 n=18:  [ub=0 exact=1] 123867
+RULE=3 n=17:  [ub=0 exact=1] 48629
+RULE=3 n=18:  [ub=0 exact=1] 123867
+RULE=5 n=17:  [ub=0 exact=1] 48628  [ub=NONE exact=1] 1   failing trees: 1218
+RULE=5 n=18:  [ub=0 exact=1] 123866  [ub=NONE exact=1] 1   failing trees: 5171
+RULE=1 n=17:  [ub=0 exact=1] 48629
+RULE=1 n=18:  [ub=0 exact=1] 123867

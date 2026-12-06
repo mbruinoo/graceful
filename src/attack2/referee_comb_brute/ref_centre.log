@@ -1,0 +1,9 @@
+hub sizes [2, 1] n = 6 : growth placements with centre at label 1: 0
+hub sizes [4, 1] n = 8 : growth placements with centre at label 1: 0
+hub sizes [3, 2] n = 8 : growth placements with centre at label 1: 0
+hub sizes [3, 3, 3] n = 13 : growth placements with centre at label 1: 1
+hub sizes [1, 1] n = 5 : growth placements with centre at label 1: 1
+hub sizes [2, 2] n = 7 : growth placements with centre at label 1: 2
+hub sizes [1, 1, 1] n = 7 : growth placements with centre at label 1: 2
+hub sizes [8, 1, 1] n = 14 : growth placements with centre at label 1: 0
+hub sizes [12, 1, 1] n = 18 : growth placements with centre at label 1: 0

@@ -1,0 +1,23 @@
+LITE n=14 j=10 vtx=12 trees(all)=551 tredone 19
+=551 of 551
+LITE n=14 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 14 0
+LITE n=15 j=10 vtx=12 trees(all)=551 trees(live)=551 of 551
+LITE n=15 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 15 0
+LITE n=16 j=10 vtx=12 trees(all)=551 trees(live)=551 of 551
+LITE n=16 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 16 0
+LITE n=17 j=10 vtx=12 trees(all)=551 trees(live)=551 of 551
+LITE n=17 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 17 0
+LITE n=18 j=10 vtx=12 trees(all)=551 trees(live)=551 of 551
+LITE n=18 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 18 0
+LITE n=19 j=10 vtx=12 trees(all)=551 trees(live)=551 of 551
+LITE n=19 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 19 0
+LITE n=20 j=10 vtx=12 trees(all)=551 trees(live)=551 of 551
+LITE n=20 j=11 vtx=13 trees(all)=1301 trees(live)=1301 of 1301
+exit 20 0
+exit 21 0

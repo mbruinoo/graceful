@@ -1,0 +1,7 @@
+  R k=1 done, running total 27 ok=True (#valid rounds 1)
+  R k=2 done, running total 57 ok=True (#valid rounds 2)
+  R k=3 done, running total 2217 ok=True (#valid rounds 5)
+  R k=4 done, running total 24321 ok=True (#valid rounds 16)
+  R k=5 done, running total 126222 ok=True (#valid rounds 63)
+  R k=6 done, running total 240325 ok=True (#valid rounds 294)
+Corollary R1 n<=200: 6289 patterns ok=True

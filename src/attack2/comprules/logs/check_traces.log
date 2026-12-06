@@ -1,0 +1,25 @@
+ok   Rule B example t=3: 0-6 1-6 2-6 0-3 3-5 3-4
+ok   #2: 0-4 1-4 0-2 2-3
+ok   #3: 0-5 0-4 1-4 0-2 2-3
+ok   #4: 0-5 1-5 1-4 3-5 2-3
+ok   #5: 0-6 0-5 1-5 1-4 3-5 2-3
+ok   #5 draws S(2,2,2): ((())(())(()))
+ok   #2: 0-8 1-8 0-6 3-8 0-4 5-8 0-2 6-7
+ok   #3: 0-8 0-7 2-8 0-5 4-8 0-3 6-8 1-2
+ok   #4: 0-9 0-8 1-8 3-9 1-6 5-9 1-4 7-9 2-3
+ok   #5: 0-8 1-8 0-6 3-8 0-4 4-7 0-2 4-5
+ok   #7: 0-6 1-6 0-4 0-3 0-2 4-5
+ok   #8: 0-6 0-5 2-6 3-6 4-6 1-2
+     (#9 uses shift 1)
+ok   #9: 0-8 1-8 0-6 3-8 0-4 4-7 5-7 2-3
+     (#10 uses shift 0)
+ok   #10: 0-9 0-8 1-8 3-9 1-6 0-4 4-7 5-7 2-3
+ok   #10 draws S(3,3,3): (((()))((()))((())))
+remark 4 placement is growth: True  draws S(2,2,2): True
+family 0-4 0-3 0-2 1-2 [4, 4, 4, 3] t=2 growth, caterpillar: False  S(2,2,2,1,1): False
+family 0-4 0-3 0-2 1-2 [4, 4, 4, 3] t=3 growth, caterpillar: False  S(2,2,2,1,1): False
+family 0-4 0-3 0-2 1-2 [4, 4, 4, 3] t=4 growth, caterpillar: False  S(2,2,2,1,1): False
+family 0-4 0-3 0-2 0-1 [4, 1, 0, 2] t=2 growth, caterpillar: False  S(2,2,2,1,1): True
+family 0-4 0-3 0-2 0-1 [4, 1, 0, 2] t=3 growth, caterpillar: False  S(2,2,2,1,1): False
+family 0-4 0-3 0-2 0-1 [4, 1, 0, 2] t=4 growth, caterpillar: False  S(2,2,2,1,1): False
+ALL STEPS AS PRINTED

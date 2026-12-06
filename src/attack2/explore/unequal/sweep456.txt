@@ -1,0 +1,3 @@
+J=4 MMAX=7 tested=210 none=[] unknown=[]
+J=5 MMAX=6 tested=252 none=[] unknown=[]
+J=6 MMAX=5 tested=210 none=[] unknown=[]

@@ -1,0 +1,6 @@
+# S 10 9 8 w=0: infeasible (CP-SAT)
+# S 10 9 8 w=1: infeasible (CP-SAT)
+# S 10 9 8 w=2: infeasible (CP-SAT)
+# S 10 9 8 w=3: infeasible (CP-SAT)
+# S 6 6 6 6 2 2 w=0: infeasible (CP-SAT)
+# S 9 6 6 6 w=0: infeasible (CP-SAT)

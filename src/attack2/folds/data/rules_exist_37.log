@@ -1,0 +1,4 @@
+RULE=37 n=15:  [ub=0 exact=1] 7741
+RULE=37 n=16:  [ub=0 exact=1] 19320
+RULE=37 n=17:  [ub=0 exact=1] 48628  [ub=NONE exact=1] 1   failing trees: 1218
+RULE=37 n=18:  [ub=0 exact=1] 123866  [ub=NONE exact=1] 1   failing trees: 5171

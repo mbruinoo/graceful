@@ -1,0 +1,31 @@
+  B: 0 44 12 33
+  B: 0 46 11 34
+b=63 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=283378
+  B: 0 52 14 39
+  B: 0 54 13 40
+b=75 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=489267
+  B: 0 60 16 45
+  B: 0 62 15 46
+b=87 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=786172
+  B: 0 68 18 51
+  B: 0 70 17 52
+b=99 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=1197334
+  B: 0 76 20 57
+  B: 0 78 19 58
+b=111 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=1746802
+b=55 j=3 pieces(counted with multiplicity over thresholds)=0 nodes=187026
+b=55 j=7 pieces(counted with multiplicity over thresholds)=2 nodes=1415192
+b=55 j=11 pieces(counted with multiplicity over thresholds)=8 nodes=5919867
+b=55 j=15 pieces(counted with multiplicity over thresholds)=14 nodes=18673419
+b=59 j=3 pieces(counted with multiplicity over thresholds)=0 nodes=231119
+b=59 j=7 pieces(counted with multiplicity over thresholds)=0 nodes=1833112
+b=59 j=11 pieces(counted with multiplicity over thresholds)=0 nodes=7798021
+b=59 j=15 pieces(counted with multiplicity over thresholds)=14 nodes=24983299
+b=67 j=3 pieces(counted with multiplicity over thresholds)=0 nodes=343403
+b=67 j=7 pieces(counted with multiplicity over thresholds)=0 nodes=2939111
+b=67 j=11 pieces(counted with multiplicity over thresholds)=2 nodes=13046013
+b=67 j=15 pieces(counted with multiplicity over thresholds)=4 nodes=42905951
+b=71 j=3 pieces(counted with multiplicity over thresholds)=0 nodes=410622
+b=71 j=7 pieces(counted with multiplicity over thresholds)=2 nodes=3670961
+b=71 j=11 pieces(counted with multiplicity over thresholds)=8 nodes=16633825
+b=71 j=15 pieces(counted with multiplicity over thresholds)=16 nodes=55367658

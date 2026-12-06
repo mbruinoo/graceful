@@ -1,0 +1,15 @@
+p<=1 done: cases 20, feasible hub pairs 12, violations 0
+p<=2 done: cases 39, feasible hub pairs 29, violations 0
+p<=3 done: cases 75, feasible hub pairs 79, violations 0
+p<=4 done: cases 109, feasible hub pairs 136, violations 0
+p<=5 done: cases 157, feasible hub pairs 254, violations 0
+p<=6 done: cases 202, feasible hub pairs 367, violations 0
+p<=7 done: cases 258, feasible hub pairs 533, violations 0
+p<=8 done: cases 310, feasible hub pairs 671, violations 0
+p<=9 done: cases 370, feasible hub pairs 834, violations 0
+p<=10 done: cases 425, feasible hub pairs 947, violations 0
+p<=11 done: cases 485, feasible hub pairs 1074, violations 0
+p<=12 done: cases 539, feasible hub pairs 1160, violations 0
+p<=13 done: cases 595, feasible hub pairs 1252, violations 0
+p<=14 done: cases 644, feasible hub pairs 1308, violations 0
+p<=14, q<=21: 644 triples (p,q,d) with 2d<p; 1308 feasible (gP,gQ); 168 even/odd triples (none feasible); violations 0

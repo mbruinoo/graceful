@@ -1,0 +1,3 @@
+n=6: (placement,time) pairs 160; true labels recovered from condensed tree + debts in 160
+n=8: (placement,time) pairs 2884; true labels recovered from condensed tree + debts in 2884
+n=10: (placement,time) pairs 70992; true labels recovered from condensed tree + debts in 70992

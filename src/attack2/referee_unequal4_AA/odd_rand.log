@@ -1,0 +1,13 @@
+U6 no partition found 276
+('U5', 'ok') 104
+('U6', 'c=2', 'ok') 81
+('U6', 'c>2', 'ok') 243
+
+real	0m2.148s
+user	0m2.074s
+sys	0m0.048s
+no valid partition found 136
+('U6 DP', 'c=2', '|O|<10', 'ok') 15
+('U6 DP', 'c=2', '|O|>=10', 'ok') 27
+('U6 DP', 'c>2', '|O|<10', 'ok') 257
+('U6 DP', 'c>2', '|O|>=10', 'ok') 65

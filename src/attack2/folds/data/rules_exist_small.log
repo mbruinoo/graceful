@@ -1,0 +1,60 @@
+RULE=1 n=9:  [ub=0 exact=1] 47
+RULE=1 n=10:  [ub=0 exact=1] 106
+RULE=1 n=11:  [ub=0 exact=1] 235
+RULE=1 n=12:  [ub=0 exact=1] 551
+RULE=1 n=13:  [ub=0 exact=1] 1301
+RULE=1 n=14:  [ub=0 exact=1] 3159
+RULE=3 n=9:  [ub=0 exact=1] 47
+RULE=3 n=10:  [ub=0 exact=1] 106
+RULE=3 n=11:  [ub=0 exact=1] 235
+RULE=3 n=12:  [ub=0 exact=1] 551
+RULE=3 n=13:  [ub=0 exact=1] 1301
+RULE=3 n=14:  [ub=0 exact=1] 3159
+RULE=5 n=9:  [ub=0 exact=1] 47
+RULE=5 n=10:  [ub=0 exact=1] 106
+RULE=5 n=11:  [ub=0 exact=1] 235
+RULE=5 n=12:  [ub=0 exact=1] 551
+RULE=5 n=13:  [ub=0 exact=1] 1301
+RULE=5 n=14:  [ub=0 exact=1] 3159
+RULE=7 n=9:  [ub=0 exact=1] 47
+RULE=7 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1
+RULE=7 n=11:  [ub=0 exact=1] 235
+RULE=7 n=12:  [ub=0 exact=1] 551
+RULE=7 n=13:  [ub=0 exact=1] 1301
+RULE=7 n=14:  [ub=0 exact=1] 3157  [ub=NONE exact=1] 2
+RULE=9 n=9:  [ub=0 exact=1] 47
+RULE=9 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1
+RULE=9 n=11:  [ub=0 exact=1] 235
+RULE=9 n=12:  [ub=0 exact=1] 551
+RULE=9 n=13:  [ub=0 exact=1] 1301
+RULE=9 n=14:  [ub=0 exact=1] 3159
+RULE=17 n=9:  [ub=0 exact=1] 47
+RULE=17 n=10:  [ub=0 exact=1] 106
+RULE=17 n=11:  [ub=0 exact=1] 235
+RULE=17 n=12:  [ub=0 exact=1] 551
+RULE=17 n=13:  [ub=0 exact=1] 1301
+RULE=17 n=14:  [ub=0 exact=1] 3159
+RULE=33 n=9:  [ub=0 exact=1] 47
+RULE=33 n=10:  [ub=0 exact=1] 106
+RULE=33 n=11:  [ub=0 exact=1] 235
+RULE=33 n=12:  [ub=0 exact=1] 551
+RULE=33 n=13:  [ub=0 exact=1] 1301
+RULE=33 n=14:  [ub=0 exact=1] 3159
+RULE=15 n=9:  [ub=0 exact=1] 47
+RULE=15 n=10:  [ub=0 exact=1] 104  [ub=NONE exact=1] 2
+RULE=15 n=11:  [ub=0 exact=1] 233  [ub=NONE exact=1] 2
+RULE=15 n=12:  [ub=0 exact=1] 550  [ub=NONE exact=1] 1
+RULE=15 n=13:  [ub=0 exact=1] 1294  [ub=NONE exact=1] 7
+RULE=15 n=14:  [ub=0 exact=1] 3136  [ub=NONE exact=1] 23
+RULE=23 n=9:  [ub=0 exact=1] 47
+RULE=23 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1
+RULE=23 n=11:  [ub=0 exact=1] 235
+RULE=23 n=12:  [ub=0 exact=1] 547  [ub=NONE exact=1] 4
+RULE=23 n=13:  [ub=0 exact=1] 1297  [ub=NONE exact=1] 4
+RULE=23 n=14:  [ub=0 exact=1] 3150  [ub=NONE exact=1] 9
+RULE=39 n=9:  [ub=0 exact=1] 47
+RULE=39 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1
+RULE=39 n=11:  [ub=0 exact=1] 235
+RULE=39 n=12:  [ub=0 exact=1] 551
+RULE=39 n=13:  [ub=0 exact=1] 1301
+RULE=39 n=14:  [ub=0 exact=1] 3157  [ub=NONE exact=1] 2

@@ -1,0 +1,148 @@
+all trees on 4 <= n <= 18: 205001 trees
+distribution of tidy by n (cost A | cost B):
+  n= 4 trees=     2  A: 0:2   B: 0:2
+  n= 5 trees=     3  A: 0:3   B: 0:3
+  n= 6 trees=     6  A: 0:6   B: 0:6
+  n= 7 trees=    11  A: 0:10 1:1   B: 0:10 1:1
+  n= 8 trees=    23  A: 0:20 1:3   B: 0:20 1:3
+  n= 9 trees=    47  A: 0:36 1:11   B: 0:36 1:11
+  n=10 trees=   106  A: 0:72 1:33 2:1   B: 0:72 1:33 2:1
+  n=11 trees=   235  A: 0:136 1:98 2:1   B: 0:136 1:98 2:1
+  n=12 trees=   551  A: 0:272 1:274 2:5   B: 0:272 1:277 2:2
+  n=13 trees=  1301  A: 0:528 1:760 2:13   B: 0:528 1:767 2:6
+  n=14 trees=  3159  A: 0:1056 1:2034 2:66 3:3   B: 0:1056 1:2073 2:30
+  n=15 trees=  7741  A: 0:2080 1:5433 2:227 3:1   B: 0:2080 1:5602 2:59
+  n=16 trees= 19320  A: 0:4160 1:14214 2:934 3:10 4:2   B: 0:4160 1:14939 2:221
+  n=17 trees= 48629  A: 0:8256 1:37054 2:3295 3:23 4:1   B: 0:8256 1:39745 2:628
+  n=18 trees=123867  A: 0:16512 1:94459 2:12735 3:159 4:2   B: 0:16512 1:105063 2:2292
+tidy = 0 exactly for the caterpillars: holds for all 205001 trees
+
+=== cA against each invariant: equality, bounds, rank correlation; then the table (rows = invariant value) ===
+leaves_minus_2: tidy==inv for 355/205001; tidy<=inv for 204981; tidy>=inv for 375; Spearman rho=-0.189 (non-caterpillars only: -0.153); invariant values with more than one tidy value: 12/16
+      leaves_minus_2= 0: tidy 0: 15
+      leaves_minus_2= 1: tidy 0: 64  tidy 1: 67  tidy 2: 16
+      leaves_minus_2= 2: tidy 0: 308  tidy 1: 727  tidy 2: 247  tidy 3: 4
+      leaves_minus_2= 3: tidy 0: 924  tidy 1: 4015  tidy 2: 1200  tidy 3: 25
+      leaves_minus_2= 4: tidy 0: 2240  tidy 1: 13301  tidy 2: 2995  tidy 3: 22  tidy 4: 1
+      leaves_minus_2= 5: tidy 0: 4032  tidy 1: 27529  tidy 2: 4229  tidy 3: 31  tidy 4: 1
+      leaves_minus_2= 6: tidy 0: 5790  tidy 1: 37263  tidy 2: 4081  tidy 3: 46
+      leaves_minus_2= 7: tidy 0: 6470  tidy 1: 34507  tidy 2: 2688  tidy 3: 31  tidy 4: 1
+      leaves_minus_2= 8: tidy 0: 5776  tidy 1: 22484  tidy 2: 1267  tidy 3: 22  tidy 4: 1
+      leaves_minus_2= 9: tidy 0: 4032  tidy 1: 10358  tidy 2: 434  tidy 3: 9  tidy 4: 1
+      leaves_minus_2=10: tidy 0: 2212  tidy 1: 3342  tidy 2: 100  tidy 3: 5
+      leaves_minus_2=11: tidy 0: 924  tidy 1: 702  tidy 2: 16  tidy 3: 1
+      leaves_minus_2=12: tidy 0: 288  tidy 1: 79  tidy 2: 4
+      leaves_minus_2=13: tidy 0: 64
+      leaves_minus_2=14: tidy 0: 9
+      leaves_minus_2=15: tidy 0: 1
+branch_vertices: tidy==inv for 1631/205001; tidy<=inv for 204881; tidy>=inv for 1751; Spearman rho=0.081 (non-caterpillars only: 0.028); invariant values with more than one tidy value: 8/9
+      branch_vertices= 0: tidy 0: 15
+      branch_vertices= 1: tidy 0: 372  tidy 1: 654  tidy 2: 96
+      branch_vertices= 2: tidy 0: 3164  tidy 1: 9622  tidy 2: 911  tidy 3: 23
+      branch_vertices= 3: tidy 0: 9822  tidy 1: 39032  tidy 2: 3985  tidy 3: 47  tidy 4: 1
+      branch_vertices= 4: tidy 0: 12246  tidy 1: 59670  tidy 2: 6553  tidy 3: 64  tidy 4: 4
+      branch_vertices= 5: tidy 0: 6244  tidy 1: 36406  tidy 2: 4312  tidy 3: 38
+      branch_vertices= 6: tidy 0: 1212  tidy 1: 8417  tidy 2: 1259  tidy 3: 20
+      branch_vertices= 7: tidy 0: 73  tidy 1: 567  tidy 2: 157  tidy 3: 4
+      branch_vertices= 8: tidy 0: 1  tidy 1: 6  tidy 2: 4
+derived_leaves_minus_2: tidy==inv for 124130/205001; tidy<=inv for 200616; tidy>=inv for 128515; Spearman rho=0.638 (non-caterpillars only: 0.168); invariant values with more than one tidy value: 6/7
+      derived_leaves_minus_2= 0: tidy 0: 33149
+      derived_leaves_minus_2= 1: tidy 1: 81444  tidy 2: 4227  tidy 3: 52  tidy 4: 5
+      derived_leaves_minus_2= 2: tidy 1: 54713  tidy 2: 9502  tidy 3: 101
+      derived_leaves_minus_2= 3: tidy 1: 15908  tidy 2: 3077  tidy 3: 35
+      derived_leaves_minus_2= 4: tidy 1: 2162  tidy 2: 434  tidy 3: 7
+      derived_leaves_minus_2= 5: tidy 1: 144  tidy 2: 33  tidy 3: 1
+      derived_leaves_minus_2= 6: tidy 1: 3  tidy 2: 4
+off_spine: tidy==inv for 101452/205001; tidy<=inv for 202341; tidy>=inv for 104112; Spearman rho=0.628 (non-caterpillars only: 0.173); invariant values with more than one tidy value: 6/8
+      off_spine= 0: tidy 0: 33149
+      off_spine= 1: tidy 1: 61062  tidy 2: 2560  tidy 3: 26
+      off_spine= 2: tidy 1: 55622  tidy 2: 7184  tidy 3: 69  tidy 4: 5
+      off_spine= 3: tidy 1: 28531  tidy 2: 5094  tidy 3: 57
+      off_spine= 4: tidy 1: 8002  tidy 2: 2020  tidy 3: 31
+      off_spine= 5: tidy 1: 1110  tidy 2: 357  tidy 3: 11
+      off_spine= 6: tidy 1: 47  tidy 2: 60  tidy 3: 2
+      off_spine= 7: tidy 2: 2
+max_branches: tidy==inv for 163/205001; tidy<=inv for 204996; tidy>=inv for 168; Spearman rho=0.650 (non-caterpillars only: 0.008); invariant values with more than one tidy value: 5/9
+      max_branches= 0: tidy 0: 15
+      max_branches= 1: tidy 0: 64
+      max_branches= 2: tidy 0: 33070
+      max_branches= 3: tidy 1: 123070  tidy 2: 13567  tidy 3: 148  tidy 4: 5
+      max_branches= 4: tidy 1: 27367  tidy 2: 3330  tidy 3: 45
+      max_branches= 5: tidy 1: 3584  tidy 2: 254  tidy 3: 3
+      max_branches= 6: tidy 1: 328  tidy 2: 102
+      max_branches= 7: tidy 1: 25  tidy 2: 20
+      max_branches= 8: tidy 2: 4
+derived_branch_vertices: tidy==inv for 144946/205001; tidy<=inv for 198845; tidy>=inv for 151102; Spearman rho=0.669 (non-caterpillars only: 0.199); invariant values with more than one tidy value: 4/5
+      derived_branch_vertices= 0: tidy 0: 33149
+      derived_branch_vertices= 1: tidy 1: 101932  tidy 2: 5968  tidy 3: 69  tidy 4: 5
+      derived_branch_vertices= 2: tidy 1: 47430  tidy 2: 9852  tidy 3: 114
+      derived_branch_vertices= 3: tidy 1: 4929  tidy 2: 1420  tidy 3: 13
+      derived_branch_vertices= 4: tidy 1: 83  tidy 2: 37
+lobster: tidy==inv for 111613/205001; tidy<=inv for 144762; tidy>=inv for 171852; Spearman rho=-0.251 (non-caterpillars only: -0.080); invariant values with more than one tidy value: 2/2
+      lobster= 0: tidy 1: 42761  tidy 2: 6835  tidy 3: 95  tidy 4: 5
+      lobster= 1: tidy 0: 33149  tidy 1: 111613  tidy 2: 10442  tidy 3: 101
+
+=== cB against each invariant: equality, bounds, rank correlation; then the table (rows = invariant value) ===
+leaves_minus_2: tidy==inv for 212/205001; tidy<=inv for 204987; tidy>=inv for 226; Spearman rho=-0.156 (non-caterpillars only: -0.098); invariant values with more than one tidy value: 12/16
+      leaves_minus_2= 0: tidy 0: 15
+      leaves_minus_2= 1: tidy 0: 64  tidy 1: 69  tidy 2: 14
+      leaves_minus_2= 2: tidy 0: 308  tidy 1: 850  tidy 2: 128
+      leaves_minus_2= 3: tidy 0: 924  tidy 1: 4810  tidy 2: 430
+      leaves_minus_2= 4: tidy 0: 2240  tidy 1: 15600  tidy 2: 719
+      leaves_minus_2= 5: tidy 0: 4032  tidy 1: 31059  tidy 2: 731
+      leaves_minus_2= 6: tidy 0: 5790  tidy 1: 40810  tidy 2: 580
+      leaves_minus_2= 7: tidy 0: 6470  tidy 1: 36865  tidy 2: 362
+      leaves_minus_2= 8: tidy 0: 5776  tidy 1: 23594  tidy 2: 180
+      leaves_minus_2= 9: tidy 0: 4032  tidy 1: 10733  tidy 2: 69
+      leaves_minus_2=10: tidy 0: 2212  tidy 1: 3426  tidy 2: 21
+      leaves_minus_2=11: tidy 0: 924  tidy 1: 715  tidy 2: 4
+      leaves_minus_2=12: tidy 0: 288  tidy 1: 81  tidy 2: 2
+      leaves_minus_2=13: tidy 0: 64
+      leaves_minus_2=14: tidy 0: 9
+      leaves_minus_2=15: tidy 0: 1
+branch_vertices: tidy==inv for 1047/205001; tidy<=inv for 204948; tidy>=inv for 1100; Spearman rho=0.068 (non-caterpillars only: -0.033); invariant values with more than one tidy value: 8/9
+      branch_vertices= 0: tidy 0: 15
+      branch_vertices= 1: tidy 0: 372  tidy 1: 697  tidy 2: 53
+      branch_vertices= 2: tidy 0: 3164  tidy 1: 10221  tidy 2: 335
+      branch_vertices= 3: tidy 0: 9822  tidy 1: 42070  tidy 2: 995
+      branch_vertices= 4: tidy 0: 12246  tidy 1: 65173  tidy 2: 1118
+      branch_vertices= 5: tidy 0: 6244  tidy 1: 40200  tidy 2: 556
+      branch_vertices= 6: tidy 0: 1212  tidy 1: 9547  tidy 2: 149
+      branch_vertices= 7: tidy 0: 73  tidy 1: 694  tidy 2: 34
+      branch_vertices= 8: tidy 0: 1  tidy 1: 10
+derived_leaves_minus_2: tidy==inv for 119834/205001; tidy<=inv for 204264; tidy>=inv for 120571; Spearman rho=0.666 (non-caterpillars only: 0.080); invariant values with more than one tidy value: 6/7
+      derived_leaves_minus_2= 0: tidy 0: 33149
+      derived_leaves_minus_2= 1: tidy 1: 84991  tidy 2: 737
+      derived_leaves_minus_2= 2: tidy 1: 62622  tidy 2: 1694
+      derived_leaves_minus_2= 3: tidy 1: 18366  tidy 2: 654
+      derived_leaves_minus_2= 4: tidy 1: 2475  tidy 2: 128
+      derived_leaves_minus_2= 5: tidy 1: 155  tidy 2: 23
+      derived_leaves_minus_2= 6: tidy 1: 3  tidy 2: 4
+off_spine: tidy==inv for 97730/205001; tidy<=inv for 204680; tidy>=inv for 98051; Spearman rho=0.655 (non-caterpillars only: 0.097); invariant values with more than one tidy value: 6/8
+      off_spine= 0: tidy 0: 33149
+      off_spine= 1: tidy 1: 63327  tidy 2: 321
+      off_spine= 2: tidy 1: 61626  tidy 2: 1254
+      off_spine= 3: tidy 1: 32735  tidy 2: 947
+      off_spine= 4: tidy 1: 9532  tidy 2: 521
+      off_spine= 5: tidy 1: 1329  tidy 2: 149
+      off_spine= 6: tidy 1: 63  tidy 2: 46
+      off_spine= 7: tidy 2: 2
+max_branches: tidy==inv for 15/205001; tidy<=inv for 205001; tidy>=inv for 15; Spearman rho=0.736 (non-caterpillars only: 0.002); invariant values with more than one tidy value: 5/9
+      max_branches= 0: tidy 0: 15
+      max_branches= 1: tidy 0: 64
+      max_branches= 2: tidy 0: 33070
+      max_branches= 3: tidy 1: 134223  tidy 2: 2567
+      max_branches= 4: tidy 1: 30184  tidy 2: 558
+      max_branches= 5: tidy 1: 3770  tidy 2: 71
+      max_branches= 6: tidy 1: 406  tidy 2: 24
+      max_branches= 7: tidy 1: 29  tidy 2: 16
+      max_branches= 8: tidy 2: 4
+derived_branch_vertices: tidy==inv for 142033/205001; tidy<=inv for 204014; tidy>=inv for 143020; Spearman rho=0.693 (non-caterpillars only: 0.096); invariant values with more than one tidy value: 4/5
+      derived_branch_vertices= 0: tidy 0: 33149
+      derived_branch_vertices= 1: tidy 1: 106987  tidy 2: 987
+      derived_branch_vertices= 2: tidy 1: 55499  tidy 2: 1897
+      derived_branch_vertices= 3: tidy 1: 6023  tidy 2: 339
+      derived_branch_vertices= 4: tidy 1: 103  tidy 2: 17
+lobster: tidy==inv for 120490/205001; tidy<=inv for 153639; tidy>=inv for 171852; Spearman rho=-0.255 (non-caterpillars only: -0.060); invariant values with more than one tidy value: 2/2
+      lobster= 0: tidy 1: 48122  tidy 2: 1574
+      lobster= 1: tidy 0: 33149  tidy 1: 120490  tidy 2: 1666

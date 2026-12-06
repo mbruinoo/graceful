@@ -1,0 +1,11 @@
+mode 5 N=3 placements 2/2 trees 1/1
+mode 5 N=4 placements 4/4 trees 2/2
+mode 5 N=5 placements 12/12 trees 3/3
+mode 5 N=6 placements 32/32 trees 6/6
+mode 5 N=7 placements 116/116 trees 11/11
+mode 5 N=8 placements 400/412 trees 23/23
+mode 5 N=9 placements 1654/1764 trees 47/47
+mode 5 N=10 placements 7008/7888 trees 106/106
+mode 5 N=11 placements 32972/40220 trees 235/235
+mode 5 N=12 placements 159236/214600 trees 551/551
+mode 5 N=13 placements 831442/1275368 trees 1301/1301

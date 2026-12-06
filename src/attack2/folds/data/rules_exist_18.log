@@ -1,0 +1,8 @@
+RULE=19 n=17:  [ub=0 exact=1] 48629
+RULE=19 n=18:  [ub=0 exact=1] 123865  [ub=NONE exact=1] 2   failing trees: 7864 20239
+RULE=51 n=17:  [ub=0 exact=1] 48629
+RULE=51 n=18:  [ub=0 exact=1] 123865  [ub=NONE exact=1] 2   failing trees: 7864 20239
+RULE=35 n=17:  [ub=0 exact=1] 48629
+RULE=35 n=18:  [ub=0 exact=1] 123866  [ub=NONE exact=1] 1   failing trees: 20239
+RULE=49 n=17:  [ub=0 exact=1] 48629
+RULE=49 n=18:  [ub=0 exact=1] 123865  [ub=NONE exact=1] 2   failing trees: 7864 20239

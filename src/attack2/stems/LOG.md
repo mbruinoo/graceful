@@ -1187,6 +1187,20 @@ MR3752589 Ghosh 2018). spider AND graceful AND legs: 12 (Panpa et al.
 2014). Reviews to read first: MR0683976, MR2532572, MR2864053.
 No title names stems with hubs of different sizes.
 
+### MathSciNet, batch 3 (author's searches, 6 Dec): jump multisets
+
+"X-rays of permutations": 3 (MR3191873 Brualdi-Fritscher 2014, 1
+citation; MR2301096 Bebeacua-Mansour-Postnikov-Severini 2005, 7
+citations). Review of MR2392605 Nordh "Perfect Skolem sets" read in
+full: confirms parity+density conditions are NOT sufficient for
+multisets, the conjecture is for sets only, extremal multi Skolem =
+the X-ray problem; only 2 citing papers on MathSciNet. Linek/Langford
+query: 5 (MR1808086 Linek 2001; Linek-Mor 2004; Linek-Jiang 1998;
+Mor-Linek 2014). "321-avoiding" + skew shape + displacement: 0.
+Nothing here states an existence theorem for multisets with interval
+support. Still to see: the citing lists cp:2392605, cp:2301096,
+cp:3191873 and the reviews of MR3191873, MR1808086.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

@@ -1,0 +1,26 @@
+  piece a=1 A: 0 5 1 4  B: 0 2
+b=3 j=1 pieces(counted with multiplicity over thresholds)=1 nodes=75
+  piece a=4 A: 0 11 1 10 2 9 4 8  B: 0 6 3 5
+b=7 j=3 pieces(counted with multiplicity over thresholds)=1 nodes=968
+  piece a=8 A: 0 19 1 18 2 17 4 16 6 15 8 12  B: 0 14 3 11 5 10 7 9
+b=11 j=7 pieces(counted with multiplicity over thresholds)=1 nodes=10680
+  piece a=8 A: 0 19 1 18 2 17 3 16 5 15 6 13 7 11 8 10  B: 0 12 4 9
+b=15 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=5261
+  piece a=12 A: 0 27 1 26 2 25 4 24 6 23 7 21 9 19 10 17 11 15 12 14  B: 0 22 3 18 5 16 8 13
+b=19 j=7 pieces(counted with multiplicity over thresholds)=2 nodes=46264
+  piece a=18 A: 0 39 1 38 2 37 3 36 4 35 6 34 7 33 9 32 11 31 13 29 16 26 18 22  B: 0 30 5 27 8 25 10 24 12 23 14 21 15 20 17 19
+b=23 j=15 pieces(counted with multiplicity over thresholds)=6 nodes=671428
+  piece a=14 A: 0 31 1 30 2 29 3 28 4 27 5 26 7 25 8 24 9 22 10 21 11 19 12 18 13 17 14 16  B: 0 20 6 15
+b=27 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=24141
+  piece a=18 A: 0 39 1 38 2 37 3 36 4 35 5 34 6 33 8 32 9 31 10 30 12 28 13 27 15 25 16 23 17 21 18 20  B: 0 26 7 24 11 22 14 19
+b=31 j=7 pieces(counted with multiplicity over thresholds)=2 nodes=205669
+  piece a=20 A: 0 43 1 42 2 41 3 40 4 39 5 38 6 37 7 36 9 35 10 34 11 33 12 31 14 30 15 29 17 27 18 25 19 23 20 22  B: 0 28 8 26 13 24 16 21
+b=35 j=7 pieces(counted with multiplicity over thresholds)=6 nodes=302849
+  piece a=20 A: 0 43 1 42 2 41 3 40 4 39 5 38 6 37 7 36 9 35 10 34 11 33 12 31 13 30 14 29 15 27 16 26 17 25 18 24 19 23 20 22  B: 0 28 8 21
+b=39 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=67548
+  piece a=28 A: 0 59 1 58 2 57 3 56 4 55 5 54 6 53 7 52 8 51 10 50 11 49 12 48 13 47 16 46 17 45 21 43 22 39 23 36 25 35 26 33 27 31 28 30  B: 0 42 9 41 14 40 15 38 18 37 19 34 20 32 24 29
+b=43 j=15 pieces(counted with multiplicity over thresholds)=3 nodes=7019346
+  piece a=30 A: 0 63 1 62 2 61 3 60 4 59 5 58 6 57 8 56 9 55 10 54 12 53 13 52 15 51 16 49 18 48 20 46 21 44 22 42 24 40 25 39 27 37 28 35 29 33 30 32  B: 0 50 7 45 11 43 14 41 17 38 19 36 23 34 26 31
+b=47 j=15 pieces(counted with multiplicity over thresholds)=9 nodes=9932671
+  piece a=26 A: 0 55 1 54 2 53 3 52 4 51 5 50 6 49 7 48 8 47 9 46 11 45 12 44 13 43 14 42 15 40 16 39 17 38 18 37 19 35 20 34 21 33 22 32 23 31 24 30 25 29 26 28  B: 0 36 10 27
+b=51 j=3 pieces(counted with multiplicity over thresholds)=2 nodes=148920

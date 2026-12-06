@@ -1,0 +1,15 @@
+#S(1,1,1)@d1 n=4 slack=0 FOUND nodes=3
+#S(2,2,2)@d2 n=7 slack=0 FOUND nodes=9
+#S(3,3,3)@d3 n=10 slack=0 NONE nodes=14
+#S(4,4,4)@d4 n=13 slack=0 FOUND nodes=21
+#S(5,5,5)@d5 n=16 slack=0 FOUND nodes=27
+#S(6,6,6)@d6 n=19 slack=0 NONE nodes=51
+#S(7,7,7)@d7 n=22 slack=0 NONE nodes=68
+#S(8,8,8)@d8 n=25 slack=0 NONE nodes=95
+#S(9,9,9)@d9 n=28 slack=0 NONE nodes=125
+#S(10,10,10)@d10 n=31 slack=0 NONE nodes=169
+#S(11,11,11)@d11 n=34 slack=0 FOUND nodes=81
+#S(12,12,12)@d12 n=37 slack=0 NONE nodes=282
+#S(13,13,13)@d13 n=40 slack=0 NONE nodes=339
+#S(14,14,14)@d14 n=43 slack=0 FOUND nodes=362
+TOTAL 14 FOUND 6 NONE 8 CAP 0

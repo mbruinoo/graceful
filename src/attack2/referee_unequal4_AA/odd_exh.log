@@ -1,0 +1,20 @@
+('U5', 11, 'ok') 28
+('U5', 13, 'ok') 36
+('U5', 5, 'ok') 120
+('U5', 7, 'ok') 70
+('U5', 9, 'ok') 56
+('U6 partition', 11, 'ok') 74
+('U6 partition', 13, 'ok') 92
+('U6 partition', 5, 'ok') 760
+('U6 partition', 7, 'ok') 404
+('U6 partition', 9, 'ok') 276
+('U6 vector', 11, 'claimed') 45
+('U6 vector', 11, 'not claimed') 18
+('U6 vector', 13, 'claimed') 57
+('U6 vector', 13, 'not claimed') 27
+('U6 vector', 5, 'claimed') 262
+('U6 vector', 5, 'not claimed') 26
+('U6 vector', 7, 'claimed') 151
+('U6 vector', 7, 'not claimed') 24
+('U6 vector', 9, 'claimed') 111
+('U6 vector', 9, 'not claimed') 29

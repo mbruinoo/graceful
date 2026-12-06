@@ -1,0 +1,3 @@
+9 [(False, 'SAT', 0.6), (True, 'SAT', 0.6)]
+11 [(False, 'SAT', 7.0), (True, 'SAT', 2.3)]
+13 [(False, 'SAT', 11.0), (True, 'SAT', 2.0)]

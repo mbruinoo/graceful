@@ -1,0 +1,15 @@
+n=3 slack=1 part=0/1 rootedtrees(total enumerated)=2 handled=2 FOUND=2 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=4 slack=1 part=0/1 rootedtrees(total enumerated)=4 handled=4 FOUND=4 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=5 slack=1 part=0/1 rootedtrees(total enumerated)=9 handled=9 FOUND=9 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=6 slack=1 part=0/1 rootedtrees(total enumerated)=20 handled=20 FOUND=20 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=7 slack=1 part=0/1 rootedtrees(total enumerated)=48 handled=48 FOUND=48 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=8 slack=1 part=0/1 rootedtrees(total enumerated)=115 handled=115 FOUND=115 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=9 slack=1 part=0/1 rootedtrees(total enumerated)=286 handled=286 FOUND=286 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=10 slack=1 part=0/1 rootedtrees(total enumerated)=719 handled=719 FOUND=719 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=11 slack=1 part=0/1 rootedtrees(total enumerated)=1842 handled=1842 FOUND=1842 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=12 slack=1 part=0/1 rootedtrees(total enumerated)=4766 handled=4766 FOUND=4766 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=13 slack=1 part=0/1 rootedtrees(total enumerated)=12486 handled=12486 FOUND=12486 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=14 slack=1 part=0/1 rootedtrees(total enumerated)=32973 handled=32973 FOUND=32973 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=15 slack=1 part=0/1 rootedtrees(total enumerated)=87811 handled=87811 FOUND=87811 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=16 slack=1 part=0/1 rootedtrees(total enumerated)=235381 handled=235381 FOUND=235381 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=0
+n=17 slack=1 part=0/1 rootedtrees(total enumerated)=634847 handled=634847 FOUND=634847 NONE=0 (vertex pairs 0) CAP=0 firstpass-capped=13

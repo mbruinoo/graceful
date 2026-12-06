@@ -1,0 +1,7 @@
+Theorem S: 119476 labelings built and verified (all staircases O with R<=9, both versions, q<=6, h<=6)
+Theorem W: 10707 rooted depth-2 trees (<=6 hubs, <=30 leaves) satisfying (C), 100007 labelings (all admissible s) built and verified; 7218 trees fail (C) and are not covered
+Theorem P: 5103 labelings built and verified (b <= 80, q <= 80); 136 arm pairs 2 <= b <= c <= 80 are not produced; all of them have b = c = 3 (mod 4), b >= 19: True; every such pair is unproduced: True
+b=3 j=1 pieces=1;b=4 j=1 pieces=0;b=7 j=1 pieces=0;b=8 j=1 pieces=0;b=11 j=1 pieces=0;b=12 j=1 pieces=0;b=3 j=2 pieces=1;b=4 j=2 pieces=2;b=7 j=2 pieces=0;b=8 j=2 pieces=2;b=11 j=2 pieces=0;b=12 j=2 pieces=2;b=3 j=3 pieces=2;b=4 j=3 pieces=4;b=7 j=3 pieces=1;b=8 j=3 pieces=2;b=11 j=3 pieces=0;b=12 j=3 pieces=2;
+b=15 j=3 pieces=2 [([0, 19, 1, 18, 2, 17, 3, 16, 5, 15, 6, 13, 7, 11, 8, 10], [0, 12, 4, 9]), ([0, 19, 1, 18, 2, 17, 4, 16, 6, 15, 7, 13, 8, 12, 9, 11], [0, 14, 3, 10])]
+b=19 j=3 pieces=0 []
+b=11 j=7 pieces=1 [([0, 19, 1, 18, 2, 17, 4, 16, 6, 15, 8, 12], [0, 14, 3, 11, 5, 10, 7, 9])]

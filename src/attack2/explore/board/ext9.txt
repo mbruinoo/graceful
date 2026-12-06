@@ -1,0 +1,15 @@
+N=9 trees=47 placements=1764 (T,v) orbits=286
+ S1 end       fails on 9 orbits
+     (((()()()))((())))  v-rooted ((((()()())))(()))  #P=6
+     (((()()()))((())))  v-rooted (((()()()))((())))  #P=6
+     (((()()))((()())))  v-rooted (((()()))((()())))  #P=8
+     (((())(()))((())))  v-rooted ((((((())))(()))))  #P=16
+     (((())(()))((())))  v-rooted (((((())))(()))())  #P=16
+     (((()))((()))(()))  v-rooted (((((()))((())))))  #P=32
+ S2 gap       fails on 2 orbits
+     (((()))((()))(()))  v-rooted (((((()))((())))))  #P=32
+     ((()()()())(())())  v-rooted (((()()()())(())))  #P=24
+ S3 gap+swap  fails on 0 orbits
+ S4 gap+flip  fails on 0 orbits
+ S5 gap+transp fails on 0 orbits
+ none of S1..S5: 0

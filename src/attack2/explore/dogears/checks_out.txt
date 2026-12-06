@@ -1,0 +1,18 @@
+n=6: placements=32; max debt < max runs - 1 in 0
+  across moves checked: 126; debt at birth == (Lemma 12 offset) - (holes passed over) in 126
+n=7: placements=116; max debt < max runs - 1 in 0
+  across moves checked: 558; debt at birth == (Lemma 12 offset) - (holes passed over) in 558
+  crossing debt intervals: build [(0, 6), (1, 6), (0, 4), (3, 6), (3, 5), (1, 2)], brackets #2,#3 close at 4,5
+n=8: placements=412; max debt < max runs - 1 in 36
+  across moves checked: 2322; debt at birth == (Lemma 12 offset) - (holes passed over) in 2322
+  crossing debt intervals: build [(0, 7), (1, 7), (2, 7), (1, 5), (4, 7), (4, 6), (2, 3)], brackets #3,#4 close at 5,6
+n=9: placements=1764; max debt < max runs - 1 in 240
+  across moves checked: 11300; debt at birth == (Lemma 12 offset) - (holes passed over) in 11300
+  crossing debt intervals: build [(0, 8), (1, 8), (2, 8), (3, 8), (2, 6), (5, 8), (5, 7), (3, 4)], brackets #4,#5 close at 6,7
+n=10: placements=7888; max debt < max runs - 1 in 980
+  across moves checked: 56032; debt at birth == (Lemma 12 offset) - (holes passed over) in 56032
+  crossing debt intervals: build [(0, 9), (1, 9), (2, 9), (3, 9), (4, 9), (3, 7), (6, 9), (6, 8), (4, 5)], brackets #5,#6 close at 7,8
+n=11: placements=40220; max debt < max runs - 1 in 4288
+  across moves checked: 312580; debt at birth == (Lemma 12 offset) - (holes passed over) in 312580
+  crossing debt intervals: build [(0, 10), (1, 10), (2, 10), (3, 10), (4, 10), (0, 5), (4, 8), (7, 10), (7, 9), (5, 6)], brackets #6,#7 close at 8,9
+  non-laminar missed sets: build [(0, 10), (1, 10), (2, 10), (0, 7), (4, 10), (0, 5), (4, 8), (0, 3), (4, 6), (8, 9)] at time 6: [3, 9] vs [6, 9]

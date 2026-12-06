@@ -1,0 +1,11 @@
+n=14 rooted trees 32973 | root degree 2: 11185  3: 5607  >=4: 3695 | no leaf child: degree 2: 6419  3: 1372  >=4: 210
+n=15 rooted trees 87811 | root degree 2: 29862  3: 15047  >=4: 9929 | no leaf child: degree 2: 17376  3: 3862  >=4: 627
+n=16 rooted trees 235381 | root degree 2: 80070  3: 40708  >=4: 26792 | no leaf child: degree 2: 47097  3: 10846  >=4: 1816
+n=17 rooted trees 634847 | root degree 2: 216176  3: 110499  >=4: 72791 | no leaf child: degree 2: 128365  3: 30429  >=4: 5291
+n=18 rooted trees 1721159 | root degree 2: 586218  3: 301541  >=4: 198553 | no leaf child: degree 2: 350837  3: 85365  >=4: 15263
+n=19 rooted trees 4688676 | root degree 2: 1597578  3: 825784  >=4: 544155 | no leaf child: degree 2: 962731  3: 239566  >=4: 44061
+n=20 rooted trees 12826228 | root degree 2: 4370721  3: 2270211  >=4: 1496620 | no leaf child: degree 2: 2649562  3: 672633  >=4: 126681
+n=21 rooted trees 35221832 | root degree 2: 12003882  3: 6260800  >=4: 4130922 | no leaf child: degree 2: 7315206  3: 1890079  >=4: 364091
+n=22 rooted trees 97055181 | root degree 2: 33077327  3: 17319689  >=4: 11436333 | no leaf child: degree 2: 20251099  3: 5315807  >=4: 1044611
+n=23 rooted trees 268282855 | root degree 2: 91433267  3: 48042494  >=4: 31751913 | no leaf child: degree 2: 56211435  3: 14965167  >=4: 2995891
+n=24 rooted trees 743724984 | root degree 2: 253454781  3: 133606943  >=4: 88380405 | no leaf child: degree 2: 156399600  3: 42173676  >=4: 8585998

@@ -1,0 +1,21 @@
+piece b=19 j=5 NONE(exhaustive) nodes=17609
+piece b=19 j=6 NONE(exhaustive) nodes=26754
+piece b=19 j=7 FOUND: 0 27 1 26 2 25 4 24 6 23 7 21 9 19 10 
+piece b=19 j=8 FOUND: 0 28 1 27 2 26 4 25 6 24 7 22 9 20 10 
+piece b=19 j=9 FOUND: 0 28 1 27 2 25 3 23 4 21 6 19 7 18 9 1
+piece b=19 j=10 FOUND: 0 30 1 29 2 28 4 27 6 26 7 24 9 22 10
+piece b=19 j=11 FOUND: 0 30 1 29 2 27 3 25 4 23 6 21 7 20 9 
+piece b=23 j=5 NONE(exhaustive) nodes=28805
+piece b=23 j=6 NONE(exhaustive) nodes=44644
+piece b=23 j=7 NONE(exhaustive) nodes=65721
+piece b=23 j=8 NONE(exhaustive) nodes=95833
+piece b=23 j=9 NONE(exhaustive) nodes=131482
+piece b=23 j=10 NONE(exhaustive) nodes=181243
+piece b=23 j=11 NONE(exhaustive) nodes=235399
+piece b=27 j=5 FOUND: 0 32 1 31 2 30 3 29 4 27 5 26 6 24 7 2
+piece b=27 j=6 FOUND: 0 33 1 32 2 31 3 30 4 28 5 27 6 25 7 2
+piece b=27 j=7 FOUND: 0 35 1 34 2 33 3 32 4 31 5 30 7 29 8 2
+piece b=27 j=8 FOUND: 0 36 1 35 2 34 3 33 4 32 5 31 7 30 8 2
+piece b=27 j=9 FOUND: 0 37 1 36 2 35 3 34 4 33 5 32 7 31 8 3
+piece b=27 j=10 FOUND: 0 38 1 37 2 36 3 35 4 34 5 33 7 32 8 
+piece b=27 j=11 FOUND: 0 38 1 37 2 36 3 35 4 33 5 32 6 30 7 

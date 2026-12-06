@@ -1,0 +1,7 @@
+J=5 sizes<=8: vectors 196, reached 192, not reached 4, disagreements with (alpha)/(beta): []  [0s]
+J=7 sizes<=5: vectors 80, reached 76, not reached 4, disagreements with (alpha)/(beta): []  [0s]
+J=9 sizes<=4: vectors 45, reached 41, not reached 4, disagreements with (alpha)/(beta): []  [1s]
+J=11 sizes<=3: vectors 12, reached 7, not reached 5, disagreements with (alpha)/(beta): []  [33s]
+J=5 sizes<=10: vectors 405, reached 400, not reached 5, disagreements with (alpha)/(beta): []  [0s]
+J=7 sizes<=6: vectors 175, reached 171, not reached 4, disagreements with (alpha)/(beta): []  [0s]
+J=9 sizes<=5: vectors 140, reached 135, not reached 5, disagreements with (alpha)/(beta): []  [3s]

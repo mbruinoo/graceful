@@ -1,0 +1,4 @@
+n22_deg2_noleaf.txt rows 80 distinct rooted 80 degrees {2} claimNOT 80 myNOT 80 disagree 0 CAP 0
+n22_deg2_leaf.txt rows 9 distinct rooted 9 degrees {2} claimNOT 9 myNOT 9 disagree 0 CAP 0
+r23.txt rows 89 distinct rooted 89 degrees {3} claimNOT 2 myNOT 2 disagree 0 CAP 0
+r24.txt rows 2 distinct rooted 2 degrees {4} claimNOT 1 myNOT 1 disagree 0 CAP 0

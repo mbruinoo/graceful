@@ -1,0 +1,6 @@
+Theorem A3 J=4 sizes 2..8: eligible 28
+Theorem A3 J=5 sizes 2..7: eligible 126
+Theorem A3 J=6 sizes 2..6: eligible 35
+Theorem A3 J=7 sizes 2..6: eligible 70
+Theorem A3 exhaustive total 259 failures [] 0
+Theorem A3 random sizes<=60: 45 failures []

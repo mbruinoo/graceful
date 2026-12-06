@@ -1,0 +1,1 @@
+J 3 A 4 q 1 O #cores(up to stem order, one delta) 1 identity ok on all Dn target 3 0.9s

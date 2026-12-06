@@ -1,0 +1,13 @@
+Referee (brute / counterexample lens) for line "spare". Own code: ref.cpp (search), common.py (definition check),
+gen.py (families), thms.py (Theorems G,S,W,P re-implemented from the claim text), extras.py, chklog.py, chkpiece.py.
+No counterexample found to any claim. Reproduced independently:
+ - non-anchor pair counts n=6..16 (all roots): 1,4,6,11,19,21,37,54,84,117,154; one-spare for all trees n<=17 (all rooted classes).
+ - claimant logs L, DH, H3, Pall(n<=70), LLL30 re-verified with common.py (0 bad); P33 (1,482) and the 12,091 depth-2
+   trees violating (C) re-found by ref.cpp; (C)-trees by the W construction; paths n<=200 by pieces + P33.
+ - slack 0: L(3;8,9), L(l;2l+2,2l+3) l<=6 NONE; DH prime m<=31 64/64 NONE; H(1,1,k) m=13,17,29,37,41 NONE; S(L,L,L) leaf pattern L<=14.
+ - G: 17,702,776 glued labelings; S: 6,668,480; W: 300,021; P: 30,753 (b,c<=200); corollary formulas.
+ - S(2,2,1): 12 growth placements, 6/6/0; E2 n=4..8: 0,0,1,2,3; S1+ n=6..13 with w=r counts 1,4,5,10,16,21,37,50.
+New (not in the claimant's report): crossing one-spare pieces with innermost tip exist for EVERY b = 3 (mod 4), 3 <= b <= 79,
+with least j = 1,3,7,3,7,15,3,7,7,3,15,15,3,7,15,3,11,7,3,11 (piece_scan.log, each verified by chkpiece.py). With Theorem G
+this covers all path roots with both arms = 3 (mod 4) and min arm <= 79 (j <= min arm in every case). Status: Observation
+(b <= 79), found by exhaustive crossing-pruned search; no uniform formula. Also pieces (3,1) and (3,2) exist.

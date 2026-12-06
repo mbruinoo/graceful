@@ -1,0 +1,17 @@
+== section 1: does 'partition + pairing' (as written) imply a core when there are top leaves?
+A=6 q=2 nt=1 J=3: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=2 nt=1 J=4: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=2 nt=1 J=5: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=2 nt=1 J=6: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=3 nt=1 J=3: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=3 nt=1 J=4: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=3 nt=1 J=5: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=6 q=3 nt=1 J=6: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=4 q=2 nt=1 J=3: status OPTIMAL; partition+pairing solutions seen 1; without a top-leaf placement: 0; example None
+A=4 q=2 nt=1 J=4: status OPTIMAL; partition+pairing solutions seen 4; without a top-leaf placement: 0; example None
+A=4 q=2 nt=1 J=5: status OPTIMAL; partition+pairing solutions seen 4; without a top-leaf placement: 0; example None
+A=4 q=2 nt=1 J=6: status INFEASIBLE; partition+pairing solutions seen 0; without a top-leaf placement: 0; example None
+A=4 q=3 nt=1 J=3: status OPTIMAL; partition+pairing solutions seen 2; without a top-leaf placement: 0; example None
+A=4 q=3 nt=1 J=4: status OPTIMAL; partition+pairing solutions seen 12; without a top-leaf placement: 0; example None
+A=4 q=3 nt=1 J=5: status FEASIBLE; partition+pairing solutions seen 300; without a top-leaf placement: 0; example None
+A=4 q=3 nt=1 J=6: status FEASIBLE; partition+pairing solutions seen 300; without a top-leaf placement: 0; example None

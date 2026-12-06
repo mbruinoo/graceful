@@ -1,0 +1,7 @@
+('U7', 14, 'stored', 'ok') 36
+('U7', 16, 'stored', 'ok') 45
+('U7', 8, 'stored', 'ok') 70
+
+real	0m0.050s
+user	0m0.042s
+sys	0m0.008s

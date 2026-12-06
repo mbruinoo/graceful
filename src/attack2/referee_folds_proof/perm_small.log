@@ -1,0 +1,15 @@
+PERM RULE=7 n=10:     106 ub=0 exact=1 
+PERM RULE=7 n=11:     235 ub=0 exact=1 
+PERM RULE=7 n=12:     551 ub=0 exact=1 
+PERM RULE=7 n=13:    1301 ub=0 exact=1 
+PERM RULE=7 n=14:    3158 ub=0 exact=1       1 ub=NONE exact=1 
+PERM RULE=5 n=10:     106 ub=0 exact=1 
+PERM RULE=5 n=11:     235 ub=0 exact=1 
+PERM RULE=5 n=12:     551 ub=0 exact=1 
+PERM RULE=5 n=13:    1301 ub=0 exact=1 
+PERM RULE=5 n=14:    3159 ub=0 exact=1 
+PERM RULE=5 n=15:    7741 ub=0 exact=1 
+PERM RULE=5 n=16:   19320 ub=0 exact=1 
+PERM RULE=5 n=17:   48629 ub=0 exact=1 
+PERM RULE=5 n=18:  123867 ub=0 exact=1 
+1 0 1 2 0 7 2 3 3 4 4 5 4 6 7 8 8 9 8 12 9 10 9 11 12 13

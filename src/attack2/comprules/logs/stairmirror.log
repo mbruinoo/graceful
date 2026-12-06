@@ -1,0 +1,18 @@
+m=1: staircases with the mirror condition: 1; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 1
+m=2: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 2
+m=3: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 3
+m=4: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 4
+m=5: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 5
+m=6: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 6
+m=7: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 7
+m=8: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 8
+m=9: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 9
+m=10: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 10
+m=11: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 11
+m=12: staircases with the mirror condition: 2; all of the form (LR)^a L^b or (LR)^a R^b: True; number of such words: 12
+5 LRLR 0-5 1-5 1-4 2-4 2-3 path
+5 LRLL 0-5 1-5 1-4 2-4 3-4 not a path, degrees [1, 1, 1, 2, 2, 3]
+6 LRLRR 0-6 1-6 1-5 2-5 2-4 2-3 not a path, degrees [1, 1, 1, 2, 2, 2, 3]
+6 LRLRL 0-6 1-6 1-5 2-5 2-4 3-4 path
+9 LRLRLRLR 0-9 1-9 1-8 2-8 2-7 3-7 3-6 4-6 4-5 path
+9 LRLRLRLL 0-9 1-9 1-8 2-8 2-7 3-7 3-6 4-6 5-6 not a path, degrees [1, 1, 1, 2, 2, 2, 2, 2, 2, 3]

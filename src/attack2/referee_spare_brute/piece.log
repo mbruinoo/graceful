@@ -1,0 +1,23 @@
+piece b=3 j=3 FOUND: 0 7 1 6 4 2 3
+piece b=7 j=3 FOUND: 0 11 1 10 2 9 4 8 6 3 5
+piece b=15 j=3 FOUND: 0 19 1 18 2 17 3 16 5 15 6 13 7 11 8 10 12 4 9
+piece b=11 j=7 FOUND: 0 19 1 18 2 17 4 16 6 15 8 12 14 3 11 5 10 7 9
+piece b=2 j=1 FOUND: 0 4 1 2
+piece b=5 j=1 FOUND: 0 7 1 6 2 4 3
+piece b=6 j=1 FOUND: 0 8 1 7 2 5 3 4
+piece b=4 j=2 FOUND: 0 6 1 4 2 7 3
+piece b=4 j=1 NONE(exhaustive) nodes=51
+piece b=7 j=1 NONE(exhaustive) nodes=118
+piece b=8 j=1 NONE(exhaustive) nodes=153
+piece b=11 j=1 NONE(exhaustive) nodes=258
+piece b=12 j=1 NONE(exhaustive) nodes=311
+piece b=11 j=2 NONE(exhaustive) nodes=922
+piece b=11 j=3 NONE(exhaustive) nodes=1855
+piece b=11 j=4 NONE(exhaustive) nodes=3127
+piece b=11 j=5 NONE(exhaustive) nodes=4614
+piece b=11 j=6 NONE(exhaustive) nodes=6829
+piece b=19 j=1 NONE(exhaustive) nodes=706
+piece b=19 j=2 NONE(exhaustive) nodes=2876
+piece b=19 j=3 NONE(exhaustive) nodes=6388
+piece b=19 j=4 NONE(exhaustive) nodes=11165
+piece b=23 j=3 NONE(exhaustive) nodes=10081

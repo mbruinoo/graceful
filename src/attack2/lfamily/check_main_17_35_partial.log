@@ -1,0 +1,17 @@
+p<=1 done: cases 34, feasible hub pairs 19, violations 0
+p<=2 done: cases 67, feasible hub pairs 48, violations 0
+p<=3 done: cases 131, feasible hub pairs 139, violations 0
+p<=4 done: cases 193, feasible hub pairs 247, violations 0
+p<=5 done: cases 283, feasible hub pairs 468, violations 0
+p<=6 done: cases 370, feasible hub pairs 704, violations 0
+p<=7 done: cases 482, feasible hub pairs 1072, violations 0
+p<=8 done: cases 590, feasible hub pairs 1429, violations 0
+p<=9 done: cases 720, feasible hub pairs 1897, violations 0
+p<=10 done: cases 845, feasible hub pairs 2310, violations 0
+p<=11 done: cases 989, feasible hub pairs 2798, violations 0
+p<=12 done: cases 1127, feasible hub pairs 3204, violations 0
+p<=13 done: cases 1281, feasible hub pairs 3645, violations 0
+p<=14 done: cases 1428, feasible hub pairs 4015, violations 0
+p<=15 done: cases 1588, feasible hub pairs 4422, violations 0
+p<=16 done: cases 1740, feasible hub pairs 4763, violations 0
+p<=17 done: cases 1902, feasible hub pairs 5134, violations 0

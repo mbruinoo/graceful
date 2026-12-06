@@ -1,0 +1,3 @@
+n=30 multisets 846 cumulative (= trees of diameter 4 on n vertices) 4536
+n=44 multisets 10086 cumulative (= trees of diameter 4 on n vertices) 63218
+n=45 multisets 11913 cumulative (= trees of diameter 4 on n vertices) 75131

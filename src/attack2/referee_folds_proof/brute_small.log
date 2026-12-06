@@ -1,0 +1,6 @@
+n=10 rule=9: growth placements of T (incl. both orientations) = 12, obeying rule = 0
+n=10 rule=33: growth placements of T (incl. both orientations) = 14, obeying rule = 12
+n=10 rule=1: growth placements of T (incl. both orientations) = 14, obeying rule = 12
+n=10 rule=7: growth placements of T (incl. both orientations) = 16, obeying rule = 6
+n=10 rule=3: growth placements of T (incl. both orientations) = 24, obeying rule = 16
+n=10 rule=5: growth placements of T (incl. both orientations) = 18, obeying rule = 11

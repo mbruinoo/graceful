@@ -1,0 +1,6 @@
+# S 3 3 3 3 3 3 3 3 w=0: infeasible (CP-SAT)
+# S 3 3 3 3 3 3 3 3 w=1: infeasible (CP-SAT)
+# S 5 5 5 5 5 w=0: infeasible (CP-SAT)
+# S 5 5 5 5 5 w=1: infeasible (CP-SAT)
+# S 5 5 5 5 5 w=2: infeasible (CP-SAT)
+# S 5 5 5 5 5 w=3: infeasible (CP-SAT)

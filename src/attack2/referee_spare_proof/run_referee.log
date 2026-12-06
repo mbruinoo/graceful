@@ -1,0 +1,31 @@
+counts: DH prime m<=151, 1<=p<=q: 1160 (claimed 1,160); H3 list: 26 (claimed 26) [13, 17, 29, 37]; rooted paths 3..200: 10098 (claimed 10,098); P33 pairs: 1482 (claimed 1,482); S(L,L,L) roots: 495 (claimed 495)
+Theorem P: pieces built from the prose for every b <= 80 (except b = 3 mod 4, b >= 19) pass definition+crossing+innermost with the stated unused label/length; 5103 glued paths pass; uncovered pairs 2<=b<=c<=80: 136, exactly b=c=3 (mod 4), b>=19
+  new piece b=19 j=7: passes definition, crossing, innermost; unused label [20], unused length [1]
+  new piece b=23 j=15: passes definition, crossing, innermost; unused label [28], unused length [1]
+  new piece b=27 j=3: passes definition, crossing, innermost; unused label [23], unused length [1]
+  new piece b=31 j=7: passes definition, crossing, innermost; unused label [29], unused length [1]
+  new piece b=35 j=7: passes definition, crossing, innermost; unused label [32], unused length [1]
+  new piece b=39 j=3: passes definition, crossing, innermost; unused label [32], unused length [1]
+  new piece b=43 j=15: passes definition, crossing, innermost; unused label [44], unused length [1]
+  new piece b=47 j=15: passes definition, crossing, innermost; unused label [47], unused length [1]
+  new piece b=51 j=3: passes definition, crossing, innermost; unused label [41], unused length [1]
+Theorem W: 10707 sorted size vectors (<= 6 hubs, <= 30 leaves) with (C); 300021 labelings (every s, three block orders) pass; (C) <=> d<=K-1 confirmed on all vectors; 6178 labelings for unsorted vectors also pass (ordering is not needed by the proof)
+explicit H(1,1,k), k = 1..199: pass (unused label k, unused length 1)
+height<=2 rooted trees, 3<=n<=30: 23023; satisfying (C): 10932   (claimed 23,023 and 10,932)
+run_L.log: trees in file 8, FOUND lines passing the definition at slack 1: 9, distinct trees covered 8, bad/non-FOUND 0
+run_DH.log: trees in file 1160, FOUND lines passing the definition at slack 1: 1160, distinct trees covered 1160, bad/non-FOUND 0
+run_H3.log: trees in file 26, FOUND lines passing the definition at slack 1: 26, distinct trees covered 26, bad/non-FOUND 0
+run_Pall.log: trees in file 1258, FOUND lines passing the definition at slack 1: 1258, distinct trees covered 1258, bad/non-FOUND 0
+run_LLL30.log: trees in file 495, FOUND lines passing the definition at slack 1: 495, distinct trees covered 495, bad/non-FOUND 0
+Theorem G: 758624 glued labelings (ALL rooted trees with <= 6 vertices, ALL crossing relaxed labelings with slack 0,1,2, both innermost vertices, q <= 3, 4 kinds of T'') pass the definition; unused lengths = old + q as stated; unused labels follow the rule 'below g(y) unchanged, above g(y) + q'
+  REPORT's side remark 'unused labels: low ones unchanged, high ones + q' (relative to threshold a) is violated in 108408 of these; first example (edges, g, a, y, q): ([(0, 1)], {0: 0, 1: 2}, 0, 1, 1)
+Theorem S: 312640 labelings (ALL crossing growth placements of ALL rooted trees with <= 7 vertices, not only staircases; both versions; q <= 3, h <= 3) pass; unused label/length as stated
+Corollaries S1 (DH(p,q), 0<=p,q<=30): 961 pass.  S2 (L(l;h1,h2), l<=15, h1,h2<=30): 15376 pass (includes L(3;8,9): unused label 20, length 9)
+S(2,2,1): 12 growth placements among 720 bijections; length-1 bracket on edges: {(1, 2): 6, (3, 4): 6}
+n=2: (tree, leaf) pairs 2, leaf never hung by the length-1 bracket: 0
+n=3: (tree, leaf) pairs 2, leaf never hung by the length-1 bracket: 0; bridge equivalence failures: 0
+n=4: (tree, leaf) pairs 5, leaf never hung by the length-1 bracket: 0; bridge equivalence failures: 0
+n=5: (tree, leaf) pairs 9, leaf never hung by the length-1 bracket: 0; bridge equivalence failures: 0
+n=6: (tree, leaf) pairs 21, leaf never hung by the length-1 bracket: 1; bridge equivalence failures: 0
+n=7: (tree, leaf) pairs 43, leaf never hung by the length-1 bracket: 2; bridge equivalence failures: 0
+n=8: (tree, leaf) pairs 101, leaf never hung by the length-1 bracket: 3

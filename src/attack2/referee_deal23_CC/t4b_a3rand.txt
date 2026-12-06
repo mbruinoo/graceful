@@ -1,0 +1,1 @@
+Theorem A3 structured random, sizes 2..60: 400 failures []

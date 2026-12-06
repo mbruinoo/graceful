@@ -1,0 +1,35 @@
+n=6 placements=32
+  A : graceful (C2: distinct) at 140/160 (placement,time) pairs; at every time in 16/32 placements
+  C : graceful (C2: distinct) at 160/160 (placement,time) pairs; at every time in 32/32 placements
+  C2: graceful (C2: distinct) at 160/160 (placement,time) pairs; at every time in 32/32 placements
+  P : graceful (C2: distinct) at 160/160 (placement,time) pairs; at every time in 32/32 placements
+  S : graceful (C2: distinct) at 160/160 (placement,time) pairs; at every time in 32/32 placements
+  P: every vertex only rises over time: True; deepest hanging row reached: -1
+n=7 placements=116
+  A : graceful (C2: distinct) at 536/696 (placement,time) pairs; at every time in 32/116 placements
+  C : graceful (C2: distinct) at 680/696 (placement,time) pairs; at every time in 100/116 placements
+  C2: graceful (C2: distinct) at 692/696 (placement,time) pairs; at every time in 112/116 placements
+  P : graceful (C2: distinct) at 696/696 (placement,time) pairs; at every time in 116/116 placements
+  S : graceful (C2: distinct) at 696/696 (placement,time) pairs; at every time in 116/116 placements
+  P: every vertex only rises over time: True; deepest hanging row reached: -2
+n=8 placements=412
+  A : graceful (C2: distinct) at 2024/2884 (placement,time) pairs; at every time in 64/412 placements
+  C : graceful (C2: distinct) at 2768/2884 (placement,time) pairs; at every time in 312/412 placements
+  C2: graceful (C2: distinct) at 2864/2884 (placement,time) pairs; at every time in 396/412 placements
+  P : graceful (C2: distinct) at 2884/2884 (placement,time) pairs; at every time in 412/412 placements
+  S : graceful (C2: distinct) at 2884/2884 (placement,time) pairs; at every time in 412/412 placements
+  P: every vertex only rises over time: True; deepest hanging row reached: -3
+n=9 placements=1764
+  A : graceful (C2: distinct) at 8776/14112 (placement,time) pairs; at every time in 128/1764 placements
+  C : graceful (C2: distinct) at 13028/14112 (placement,time) pairs; at every time in 1056/1764 placements
+  C2: graceful (C2: distinct) at 13804/14112 (placement,time) pairs; at every time in 1536/1764 placements
+  P : graceful (C2: distinct) at 14112/14112 (placement,time) pairs; at every time in 1764/1764 placements
+  S : graceful (C2: distinct) at 14112/14112 (placement,time) pairs; at every time in 1764/1764 placements
+  P: every vertex only rises over time: True; deepest hanging row reached: -4
+n=10 placements=7888
+  A : graceful (C2: distinct) at 39760/70992 (placement,time) pairs; at every time in 256/7888 placements
+  C : graceful (C2: distinct) at 62672/70992 (placement,time) pairs; at every time in 3548/7888 placements
+  C2: graceful (C2: distinct) at 68192/70992 (placement,time) pairs; at every time in 5976/7888 placements
+  P : graceful (C2: distinct) at 70992/70992 (placement,time) pairs; at every time in 7888/7888 placements
+  S : graceful (C2: distinct) at 70992/70992 (placement,time) pairs; at every time in 7888/7888 placements
+  P: every vertex only rises over time: True; deepest hanging row reached: -6

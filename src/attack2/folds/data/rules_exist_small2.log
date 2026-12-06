@@ -1,0 +1,42 @@
+RULE=7 n=7:  [ub=0 exact=1] 11
+RULE=7 n=8:  [ub=0 exact=1] 23
+RULE=7 n=9:  [ub=0 exact=1] 47
+RULE=7 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1   failing trees: 14
+RULE=7 n=11:  [ub=0 exact=1] 235
+RULE=7 n=12:  [ub=0 exact=1] 551
+RULE=9 n=7:  [ub=0 exact=1] 11
+RULE=9 n=8:  [ub=0 exact=1] 23
+RULE=9 n=9:  [ub=0 exact=1] 47
+RULE=9 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1   failing trees: 66
+RULE=9 n=11:  [ub=0 exact=1] 235
+RULE=9 n=12:  [ub=0 exact=1] 551
+RULE=15 n=7:  [ub=0 exact=1] 11
+RULE=15 n=8:  [ub=0 exact=1] 23
+RULE=15 n=9:  [ub=0 exact=1] 47
+RULE=15 n=10:  [ub=0 exact=1] 104  [ub=NONE exact=1] 2   failing trees: 14 66
+RULE=15 n=11:  [ub=0 exact=1] 233  [ub=NONE exact=1] 2   failing trees: 120 212
+RULE=15 n=12:  [ub=0 exact=1] 550  [ub=NONE exact=1] 1   failing trees: 273
+RULE=23 n=7:  [ub=0 exact=1] 11
+RULE=23 n=8:  [ub=0 exact=1] 23
+RULE=23 n=9:  [ub=0 exact=1] 47
+RULE=23 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1   failing trees: 14
+RULE=23 n=11:  [ub=0 exact=1] 235
+RULE=23 n=12:  [ub=0 exact=1] 547  [ub=NONE exact=1] 4   failing trees: 20 56 88 89
+RULE=39 n=7:  [ub=0 exact=1] 11
+RULE=39 n=8:  [ub=0 exact=1] 23
+RULE=39 n=9:  [ub=0 exact=1] 47
+RULE=39 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1   failing trees: 14
+RULE=39 n=11:  [ub=0 exact=1] 235
+RULE=39 n=12:  [ub=0 exact=1] 551
+RULE=21 n=7:  [ub=0 exact=1] 11
+RULE=21 n=8:  [ub=0 exact=1] 23
+RULE=21 n=9:  [ub=0 exact=1] 47
+RULE=21 n=10:  [ub=0 exact=1] 106
+RULE=21 n=11:  [ub=0 exact=1] 235
+RULE=21 n=12:  [ub=0 exact=1] 550  [ub=NONE exact=1] 1   failing trees: 88
+RULE=55 n=7:  [ub=0 exact=1] 11
+RULE=55 n=8:  [ub=0 exact=1] 23
+RULE=55 n=9:  [ub=0 exact=1] 47
+RULE=55 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1   failing trees: 14
+RULE=55 n=11:  [ub=0 exact=1] 235
+RULE=55 n=12:  [ub=0 exact=1] 547  [ub=NONE exact=1] 4   failing trees: 20 56 88 89

@@ -1,0 +1,52 @@
+== validate own u-block model (with the top-leaf condition) against the hypothesis/tree checker
+A=4 q=2 nt=0 J=3: OPTIMAL core ok=True U=18 Dn=3 
+A=4 q=2 nt=0 J=4: OPTIMAL core ok=True U=30 Dn=6 
+A=4 q=2 nt=0 J=5: OPTIMAL core ok=True U=45 Dn=10 
+A=4 q=2 nt=0 J=6: OPTIMAL core ok=True U=63 Dn=15 
+A=4 q=2 nt=0 J=7: OPTIMAL core ok=True U=84 Dn=21 
+A=4 q=2 nt=0 J=8: OPTIMAL core ok=True U=108 Dn=28 
+A=4 q=2 nt=1 J=3: OPTIMAL core ok=True U=3 Dn=3 
+A=4 q=2 nt=1 J=4: OPTIMAL core ok=True U=4 Dn=6 
+A=4 q=2 nt=1 J=5: OPTIMAL core ok=True U=5 Dn=10 
+A=4 q=2 nt=1 J=6: INFEASIBLE
+A=4 q=2 nt=1 J=7: OPTIMAL core ok=True U=7 Dn=21 
+A=4 q=2 nt=1 J=8: INFEASIBLE
+A=6 q=2 nt=0 J=3: INFEASIBLE
+A=6 q=2 nt=0 J=4: INFEASIBLE
+A=6 q=2 nt=0 J=5: INFEASIBLE
+A=6 q=2 nt=0 J=6: INFEASIBLE
+A=6 q=2 nt=0 J=7: UNKNOWN
+A=6 q=2 nt=0 J=8: INFEASIBLE
+A=6 q=2 nt=1 J=3: INFEASIBLE
+A=6 q=2 nt=1 J=4: INFEASIBLE
+A=6 q=2 nt=1 J=5: INFEASIBLE
+A=6 q=2 nt=1 J=6: INFEASIBLE
+A=6 q=2 nt=1 J=7: INFEASIBLE
+A=6 q=2 nt=1 J=8: INFEASIBLE
+A=6 q=3 nt=0 J=3: INFEASIBLE
+A=6 q=3 nt=0 J=4: INFEASIBLE
+A=6 q=3 nt=0 J=5: UNKNOWN
+A=6 q=3 nt=0 J=6: INFEASIBLE
+A=6 q=3 nt=0 J=7: UNKNOWN
+A=6 q=3 nt=0 J=8: UNKNOWN
+A=6 q=3 nt=1 J=3: INFEASIBLE
+A=6 q=3 nt=1 J=4: INFEASIBLE
+A=6 q=3 nt=1 J=5: INFEASIBLE
+A=6 q=3 nt=1 J=6: INFEASIBLE
+A=6 q=3 nt=1 J=7: UNKNOWN
+A=6 q=3 nt=1 J=8: INFEASIBLE
+A=4 q=3 nt=1 J=3: OPTIMAL core ok=True U=18 Dn=3 
+A=4 q=3 nt=1 J=4: OPTIMAL core ok=True U=30 Dn=6 
+A=4 q=3 nt=1 J=5: OPTIMAL core ok=True U=45 Dn=10 
+A=4 q=3 nt=1 J=6: OPTIMAL core ok=True U=63 Dn=15 
+A=4 q=3 nt=1 J=7: OPTIMAL core ok=True U=84 Dn=21 
+A=4 q=3 nt=1 J=8: OPTIMAL core ok=True U=108 Dn=28 
+== section 3 first bullet: one-sided q=1, A=6 (generic model, (P) on)
+J 2 INFEASIBLE bound A(J-1) <= 4q(qJ+1): True Cor22.10 J=0,1 mod 4: False 
+J 3 INFEASIBLE bound A(J-1) <= 4q(qJ+1): True Cor22.10 J=0,1 mod 4: False 
+J 4 OPTIMAL bound A(J-1) <= 4q(qJ+1): True Cor22.10 J=0,1 mod 4: True ('core ok', True)
+J 5 UNKNOWN bound A(J-1) <= 4q(qJ+1): True Cor22.10 J=0,1 mod 4: True 
+J 6 UNKNOWN bound A(J-1) <= 4q(qJ+1): False Cor22.10 J=0,1 mod 4: False 
+J 7 UNKNOWN bound A(J-1) <= 4q(qJ+1): False Cor22.10 J=0,1 mod 4: False 
+J 8 UNKNOWN bound A(J-1) <= 4q(qJ+1): False Cor22.10 J=0,1 mod 4: True 
+J 9 UNKNOWN bound A(J-1) <= 4q(qJ+1): False Cor22.10 J=0,1 mod 4: True 

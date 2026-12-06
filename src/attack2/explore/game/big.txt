@@ -1,0 +1,4 @@
+n=27 G=24938665298030577440 reachable_states=10691111 live_states=10691008 deadend_states=103 deadend_prefixes=815460285650 P(random_play_dead_end)=6.35578e-05
+  time 18 s
+n=28 G=305997973759312461024 reachable_states=21091711 live_states=21091627 deadend_states=84 deadend_prefixes=5949838317088 P(random_play_dead_end)=3.46726e-05
+  time 38 s

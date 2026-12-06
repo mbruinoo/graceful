@@ -1,0 +1,72 @@
+== opening: one-sided A=4 q=1 with (P): Up == J
+3 0 OPTIMAL True U 3 Dn 3 U==J True Dn==J(J-1)/2 True
+3 1 OPTIMAL True U 3 Dn 3 U==J True Dn==J(J-1)/2 True
+3 2 OPTIMAL True U 3 Dn 3 U==J True Dn==J(J-1)/2 True
+4 0 OPTIMAL True U 4 Dn 6 U==J True Dn==J(J-1)/2 True
+4 1 OPTIMAL True U 4 Dn 6 U==J True Dn==J(J-1)/2 True
+4 2 OPTIMAL True U 4 Dn 6 U==J True Dn==J(J-1)/2 True
+5 0 OPTIMAL True U 5 Dn 10 U==J True Dn==J(J-1)/2 True
+5 1 OPTIMAL True U 5 Dn 10 U==J True Dn==J(J-1)/2 True
+5 2 OPTIMAL True U 5 Dn 10 U==J True Dn==J(J-1)/2 True
+6 0 OPTIMAL True U 6 Dn 15 U==J True Dn==J(J-1)/2 True
+6 1 OPTIMAL True U 6 Dn 15 U==J True Dn==J(J-1)/2 True
+6 2 OPTIMAL True U 6 Dn 15 U==J True Dn==J(J-1)/2 True
+7 0 OPTIMAL True U 7 Dn 21 U==J True Dn==J(J-1)/2 True
+7 1 OPTIMAL True U 7 Dn 21 U==J True Dn==J(J-1)/2 True
+7 2 OPTIMAL True U 7 Dn 21 U==J True Dn==J(J-1)/2 True
+8 0 OPTIMAL True U 8 Dn 28 U==J True Dn==J(J-1)/2 True
+8 1 OPTIMAL True U 8 Dn 28 U==J True Dn==J(J-1)/2 True
+8 2 OPTIMAL True U 8 Dn 28 U==J True Dn==J(J-1)/2 True
+9 0 OPTIMAL True U 9 Dn 36 U==J True Dn==J(J-1)/2 True
+9 1 OPTIMAL True U 9 Dn 36 U==J True Dn==J(J-1)/2 True
+9 2 OPTIMAL True U 9 Dn 36 U==J True Dn==J(J-1)/2 True
+10 0 OPTIMAL True U 10 Dn 45 U==J True Dn==J(J-1)/2 True
+10 1 OPTIMAL True U 10 Dn 45 U==J True Dn==J(J-1)/2 True
+10 2 OPTIMAL True U 10 Dn 45 U==J True Dn==J(J-1)/2 True
+== (a) no (P), random cores
+3 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 3 Sh 18
+3 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 3 Sh 18
+3 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 3 Sh 18
+4 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 10 Sh 24
+4 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 10 Sh 24
+4 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 10 Sh 24
+5 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 5 Sh 50
+5 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 8 Sh 46
+5 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 5 Sh 50
+6 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 15 Sh 60
+6 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 15 Sh 60
+6 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 15 Sh 60
+7 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 13 Sh 90
+7 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 13 Sh 90
+7 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 13 Sh 90
+8 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 26 Sh 104
+8 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 23 Sh 108
+8 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 11 Sh 124
+9 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 21 Sh 146
+9 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 18 Sh 150
+9 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 24 Sh 142
+10 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 22 Sh 184
+10 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 37 Sh 164
+10 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 25 Sh 180
+11 0 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 32 Sh 214
+11 1 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 8 Sh 246
+11 2 True 2Sb2+Sh==4J^2 True 4Dn==3Sh-4J^2-2J True U 47 Sh 194
+== (b) first two layers exact, no (P)
+3 OPTIMAL True Sb2 9 J^2 9 Sh 18 U 3
+4 OPTIMAL True Sb2 16 J^2 16 Sh 32 U 4
+5 OPTIMAL True Sb2 25 J^2 25 Sh 50 U 5
+6 INFEASIBLE
+7 OPTIMAL True Sb2 49 J^2 49 Sh 98 U 7
+8 INFEASIBLE
+9 UNKNOWN
+10 UNKNOWN
+11 UNKNOWN
+== (c) all leaves below their hub, no (P)
+3 INFEASIBLE
+4 INFEASIBLE
+5 INFEASIBLE
+6 OPTIMAL True Sh 80 2J^2+4J/3 80.0
+7 UNKNOWN
+8 UNKNOWN
+9 OPTIMAL True Sh 174 2J^2+4J/3 174.0
+10 UNKNOWN

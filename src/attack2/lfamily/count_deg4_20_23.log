@@ -1,0 +1,4 @@
+SUMMARY2 n=20 part=0/1 dmin=4 dmax=99 noleaf=0 capmax=1 trees=823065 orbitsTested=1496620 anchors=0 NOT=0 CAP=1496620 nodes=11972960 | NOT k
+SUMMARY2 n=21 part=0/1 dmin=4 dmax=99 noleaf=0 capmax=1 trees=2144505 orbitsTested=4130922 anchors=0 NOT=0 CAP=4130922 nodes=33047376 | NOT 
+SUMMARY2 n=22 part=0/1 dmin=4 dmax=99 noleaf=0 capmax=1 trees=5623756 orbitsTested=11436333 anchors=0 NOT=0 CAP=11436333 nodes=91490664 | NO
+SUMMARY2 n=23 part=0/1 dmin=4 dmax=99 noleaf=0 capmax=1 trees=14828074 orbitsTested=31751913 anchors=0 NOT=0 CAP=31751913 nodes=254015304 | 

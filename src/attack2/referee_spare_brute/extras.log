@@ -1,0 +1,18 @@
+E2 n=4 (tree,leaf) pairs=5 can=5 cannot=0
+E2 n=5 (tree,leaf) pairs=9 can=9 cannot=0
+  fail (orbit 1) L: 1 2 3 4 3 4
+E2 n=6 (tree,leaf) pairs=21 can=20 cannot=1
+  fail (orbit 1) L: 1 2 3 4 5 3 4
+  fail (orbit 1) L: 1 2 3 4 4 3 4
+E2 n=7 (tree,leaf) pairs=43 can=41 cannot=2
+E2 n=8 (tree,leaf) pairs=101 can=98 cannot=3
+E2 n=9 (tree,leaf) pairs=226 can=222 cannot=4
+E2 n=10 (tree,leaf) pairs=556 can=545 cannot=11
+E1 n=6 nonanchor pairs=1 some-leaf-works=1 leaf-at-root-works=1 none-works=0
+E1 n=7 nonanchor pairs=4 some-leaf-works=4 leaf-at-root-works=4 none-works=0
+E1 n=8 nonanchor pairs=6 some-leaf-works=6 leaf-at-root-works=5 none-works=0
+E1 n=9 nonanchor pairs=11 some-leaf-works=11 leaf-at-root-works=10 none-works=0
+E1 n=10 nonanchor pairs=19 some-leaf-works=19 leaf-at-root-works=16 none-works=0
+E1 n=11 nonanchor pairs=21 some-leaf-works=21 leaf-at-root-works=21 none-works=0
+E1 n=12 nonanchor pairs=37 some-leaf-works=37 leaf-at-root-works=37 none-works=0
+E1 n=13 nonanchor pairs=54 some-leaf-works=54 leaf-at-root-works=50 none-works=0

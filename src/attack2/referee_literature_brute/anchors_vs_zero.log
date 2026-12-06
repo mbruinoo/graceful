@@ -1,0 +1,15 @@
+P7 vertex -> (0-centred graceful, anchor): {0: (1, 1), 1: (1, 1), 2: (1, 0), 3: (1, 0), 4: (1, 0), 5: (1, 1), 6: (1, 1)}
+H(1,1,2) m=7: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,3) m=8: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,4) m=9: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,5) m=10: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,6) m=11: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,7) m=12: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,8) m=13: centre (0-centred graceful, anchor) = (1, 0)
+H(1,1,9) m=14: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,10) m=15: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,11) m=16: centre (0-centred graceful, anchor) = (1, 1)
+H(1,1,12) m=17: centre (0-centred graceful, anchor) = (1, 0)
+H(1,1,13) m=18: centre (0-centred graceful, anchor) = (1, 1)
+DH(p,q) 1<=p<=q, m<=200: 9801 trees, 4867 non-anchors by H2, H2 vs VB disagreements 0
+brute force DH, m<=22: 100 trees, cases where anchor/0-centred/H2 not all equal: []

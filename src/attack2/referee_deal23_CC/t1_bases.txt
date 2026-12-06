@@ -1,0 +1,3 @@
+bases built and checked: 344 failures: 0
+seam (offset==J, all eligible) counts: {(True, True): 1258, (False, False): 344}
+notes: [] 0

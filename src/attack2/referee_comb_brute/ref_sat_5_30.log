@@ -1,0 +1,76 @@
+above G bound: k=3 S=(1, 1, 0) w=1 bound=0
+above G bound: k=2 S=(2, 1) w=2 bound=0
+above G bound: k=3 S=(2, 1, 1) w=1 bound=0
+above G bound: k=2 S=(3, 2) w=3 bound=0
+above G bound: k=3 S=(3, 1, 1) w=1 bound=0
+above G bound: k=3 S=(3, 3, 0) w=1 bound=0
+above G bound: k=2 S=(5, 1) w=2 bound=0
+above G bound: k=2 S=(4, 3) w=3 bound=0
+above G bound: k=2 S=(5, 2) w=3 bound=0
+above G bound: k=3 S=(5, 1, 0) w=1 bound=0
+above G bound: k=3 S=(4, 2, 1) w=1 bound=0
+above G bound: k=3 S=(5, 1, 1) w=1 bound=0
+above G bound: k=3 S=(4, 3, 1) w=1 bound=0
+above G bound: k=2 S=(5, 4) w=4 bound=0
+above G bound: k=3 S=(6, 1, 1) w=1 bound=0
+above G bound: k=2 S=(6, 3) w=2 bound=0
+above G bound: k=2 S=(7, 2) w=3 bound=0
+above G bound: k=3 S=(5, 5, 0) w=1 bound=0
+above G bound: k=3 S=(5, 4, 1) w=1 bound=0
+above G bound: k=3 S=(7, 1, 0) w=1 bound=0
+above G bound: k=3 S=(5, 3, 3) w=1 bound=0
+above G bound: k=2 S=(8, 1) w=2 bound=0
+above G bound: k=2 S=(6, 5) w=4 bound=0
+above G bound: k=2 S=(7, 3) w=3 bound=0
+above G bound: k=3 S=(5, 5, 2) w=2 bound=0
+above G bound: k=3 S=(5, 4, 3) w=1 bound=0
+above G bound: k=3 S=(6, 4, 1) w=1 bound=0
+above G bound: k=2 S=(7, 4) w=4 bound=1
+above G bound: k=3 S=(7, 3, 0) w=1 bound=0
+above G bound: k=3 S=(7, 2, 1) w=1 bound=0
+above G bound: k=3 S=(8, 1, 1) w=1 bound=0
+above G bound: k=2 S=(8, 4) w=2 bound=0
+above G bound: k=2 S=(9, 2) w=3 bound=0
+above G bound: k=2 S=(7, 6) w=5 bound=0
+above G bound: k=3 S=(7, 5, 1) w=1 bound=0
+above G bound: k=2 S=(8, 5) w=3 bound=0
+above G bound: k=2 S=(9, 3) w=3 bound=0
+above G bound: k=3 S=(9, 1, 1) w=1 bound=0
+TIMEOUT (2, 2, 2, 2, 2, 2, 2) T1 
+TIMEOUT (4, 4, 4, 1, 1) T0 
+TIMEOUT (4, 1, 1, 1, 1, 1, 1, 1) T0 
+above G bound: k=3 S=(6, 6, 3) w=2 bound=0
+above G bound: k=3 S=(7, 7, 0) w=1 bound=0
+above G bound: k=3 S=(7, 6, 1) w=1 bound=0
+above G bound: k=2 S=(9, 4) w=4 bound=0
+above G bound: k=3 S=(9, 3, 0) w=1 bound=0
+above G bound: k=3 S=(9, 2, 1) w=1 bound=0
+above G bound: k=3 S=(8, 4, 1) w=1 bound=0
+above G bound: k=3 S=(7, 5, 3) w=1 bound=0
+above G bound: k=2 S=(8, 7) w=5 bound=0
+above G bound: k=2 S=(9, 5) w=3 bound=0
+above G bound: k=2 S=(11, 1) w=2 bound=0
+above G bound: k=3 S=(7, 5, 4) w=1 bound=0
+above G bound: k=3 S=(8, 5, 2) w=1 bound=0
+TIMEOUT (4, 4, 4, 4, 1) T0 
+above G bound: k=2 S=(9, 6) w=5 bound=0
+above G bound: k=3 S=(9, 5, 0) w=1 bound=0
+above G bound: k=3 S=(9, 4, 1) w=1 bound=0
+above G bound: k=2 S=(11, 2) w=3 bound=0
+above G bound: k=3 S=(11, 1, 0) w=1 bound=0
+TIMEOUT (4, 4, 1, 1, 1, 1, 1, 1) T0 
+TIMEOUT (7, 4, 1, 1, 1) T0 
+above G bound: k=3 S=(7, 7, 3) w=1 bound=0
+above G bound: k=3 S=(7, 6, 4) w=1 bound=0
+above G bound: k=3 S=(7, 5, 5) w=1 bound=0
+above G bound: k=3 S=(8, 7, 1) w=1 bound=0
+above G bound: k=2 S=(10, 5) w=2 bound=0
+above G bound: k=2 S=(11, 3) w=2 bound=0
+above G bound: k=3 S=(11, 1, 1) w=1 bound=0
+above G bound: k=3 S=(10, 3, 1) w=1 bound=0
+above G bound: k=2 S=(9, 8) w=6 bound=0
+above G bound: k=3 S=(9, 5, 2) w=1 bound=0
+above G bound: k=2 S=(10, 6) w=3 bound=1
+above G bound: k=2 S=(11, 4) w=4 bound=0
+above G bound: k=3 S=(11, 3, 0) w=1 bound=0
+multisets 4536 dist [(0, 4429), (1, 67), (2, 19), (3, 12), (4, 5), (5, 3), (6, 1)] mismatch 0 timeouts 6 exceptions by k [(2, 28), (3, 41)]

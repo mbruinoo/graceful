@@ -1,0 +1,6 @@
+P7, vertex i (0 = end):  0-rotatable / anchor
+  v = 0 True True
+  v = 1 True True
+  v = 2 True False
+  v = 3 True False
+H(1,1,8) (centre with three neighbours carrying 1,1,8 leaves), centre: 0-centred graceful = True, anchor = False

@@ -1,0 +1,9 @@
+n=30: 300 Pruefer trees x 5 random roots, seed 30, slack 1: FOUND=1500   verified 1500 labelings, 0 bad, 0 lines without a labeling
+   slack 0 (same pairs, cap 500000, portfolio): FOUND=1500 
+n=40: 300 Pruefer trees x 5 random roots, seed 40, slack 1: FOUND=1500   verified 1500 labelings, 0 bad, 0 lines without a labeling
+   slack 0 (same pairs, cap 500000, portfolio): FOUND=1500 
+n=60: 300 Pruefer trees x 5 random roots, seed 60, slack 1: FOUND=1500   verified 1500 labelings, 0 bad, 0 lines without a labeling
+   slack 0 (same pairs, cap 500000, portfolio): FOUND=1500 
+n=80: 300 Pruefer trees x 5 random roots, seed 80, slack 1: portfolio (cap 500000) FOUND=1499 CAP=1; the remaining pair R80_21@69 FOUND with ./spare 1 200000 10 (random order, seed 10); all 1500 verified
+# python3 fam.py RAND n 300 5 n > r.txt; ./portfolio.sh r.txt 1 500000 r.log; python3 verify.py r.txt r.log 1
+# (random roots of random trees are almost always anchors already, so this is weak evidence; kept for completeness)

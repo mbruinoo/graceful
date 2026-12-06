@@ -1,0 +1,7 @@
+U1 seam without eligible vertex 100
+('U1', 'ok', 'seams kept') 706
+('U2 claimed seams', 'present') 100
+
+real	0m1.016s
+user	0m0.996s
+sys	0m0.000s

@@ -1,0 +1,9 @@
+S=2,1^14 mirror comb with w=0: False
+S=2,1^14 mirror comb with w=1: False
+S=2,1^14 mirror comb with w=2: False
+sanity 2^4 w0 True  2^6 w1 True  2^6 w0 False  2^7 w2 True
+n=5: multisets with NO mirror comb with w<=max(S): 0 of 1 []
+n=6: multisets with NO mirror comb with w<=max(S): 0 of 1 []
+n=7: multisets with NO mirror comb with w<=max(S): 1 of 3 [(1, 1)]
+n=8: multisets with NO mirror comb with w<=max(S): 1 of 3 [(1, 1, 0)]
+n=9: multisets with NO mirror comb with w<=max(S): 1 of 6 [(1, 1, 1)]

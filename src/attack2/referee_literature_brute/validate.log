@@ -1,0 +1,2 @@
+validate gs.c vs permutation brute force, all trees 2<=n<=8, every vertex: 325 cases, mismatches 0
+0-centred-not-anchor cases: 5  anchor-not-0: 0

@@ -1,0 +1,19 @@
+G n=7 placements=116 trees=11
+G maxdebt_per_placement 0:32 1:72 2:12
+G birthdebt_per_bracket 0:540 1:144 2:12
+G open_duration_of_indebted_brackets 1:96 2:44 3:16
+G max_simultaneous 0:32 1:44 2:32 3:8
+G interval_pairs disjoint=28 nested=64 crossing=4
+G placements_interval_laminar=112 placements_missedset_laminar=116
+G all_debts_zero_times(1<=t<=m-2)=300 of_which_prefix_not_staircase=0
+T (((()))((()))) count=2 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,1-5,2-5,2-4,3-4
+T ((()()())(())) count=8 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,3-6,3-5,4-5
+T ((()())(()())) count=6 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,2-5,3-5,4-5
+T ((()())(())()) count=20 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,2-5,2-4,3-4
+T ((()()))|((())) count=12 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,2-5,3-5,3-4
+T ((())(())(())) count=6 minMaxDebt=1 minTotal=1 minMaxSim=1 minIndebt=1 minRuns=1 minSkips=0 minTidyA=1 mdAtMinRuns=1 mdAtMinSkips=1 mdAtMinTidy=1 ex=0-6,1-6,0-4,3-6,3-5,1-2
+T ((())(())()()) count=14 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,1-5,1-4,1-3,2-3
+T ((())())|((())) count=24 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,1-5,2-5,3-5,3-4
+T (()()()()()()) count=2 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,3-6,4-6,5-6
+T (()()()())|(()) count=8 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,3-6,4-6,4-5
+T (()()())|(()()) count=14 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-6,1-6,2-6,3-6,3-5,3-4

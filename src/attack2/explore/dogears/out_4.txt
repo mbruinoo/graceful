@@ -1,0 +1,10 @@
+G n=4 placements=4 trees=2
+G maxdebt_per_placement 0:4
+G birthdebt_per_bracket 0:12
+G open_duration_of_indebted_brackets
+G max_simultaneous 0:4
+G interval_pairs disjoint=0 nested=0 crossing=0
+G placements_interval_laminar=4 placements_missedset_laminar=4
+G all_debts_zero_times(1<=t<=m-2)=4 of_which_prefix_not_staircase=0
+T (()()()) count=2 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-3,1-3,2-3
+T (())|(()) count=2 minMaxDebt=0 minTotal=0 minMaxSim=0 minIndebt=0 minRuns=1 minSkips=0 minTidyA=0 mdAtMinRuns=0 mdAtMinSkips=0 mdAtMinTidy=0 ex=0-3,1-3,1-2

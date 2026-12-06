@@ -1,0 +1,418 @@
+7 spider 3 legs of length 2
+10 spider 3 legs of length 3
+13 spider 3 legs of length 4
+16 spider 3 legs of length 5
+19 spider 3 legs of length 6
+22 spider 3 legs of length 7
+25 spider 3 legs of length 8
+28 spider 3 legs of length 9
+9 spider 4 legs of length 2
+13 spider 4 legs of length 3
+17 spider 4 legs of length 4
+21 spider 4 legs of length 5
+25 spider 4 legs of length 6
+29 spider 4 legs of length 7
+11 spider 5 legs of length 2
+16 spider 5 legs of length 3
+21 spider 5 legs of length 4
+26 spider 5 legs of length 5
+13 spider 6 legs of length 2
+19 spider 6 legs of length 3
+25 spider 6 legs of length 4
+15 spider 7 legs of length 2
+22 spider 7 legs of length 3
+29 spider 7 legs of length 4
+17 spider 8 legs of length 2
+25 spider 8 legs of length 3
+19 spider 9 legs of length 2
+28 spider 9 legs of length 3
+21 spider 10 legs of length 2
+23 spider 11 legs of length 2
+25 spider 12 legs of length 2
+10 3 stems of length 1 ending in a hub of 2 leaves
+13 3 stems of length 1 ending in a hub of 3 leaves
+16 3 stems of length 1 ending in a hub of 4 leaves
+19 3 stems of length 1 ending in a hub of 5 leaves
+22 3 stems of length 1 ending in a hub of 6 leaves
+25 3 stems of length 1 ending in a hub of 7 leaves
+28 3 stems of length 1 ending in a hub of 8 leaves
+13 3 stems of length 2 ending in a hub of 2 leaves
+16 3 stems of length 2 ending in a hub of 3 leaves
+19 3 stems of length 2 ending in a hub of 4 leaves
+22 3 stems of length 2 ending in a hub of 5 leaves
+25 3 stems of length 2 ending in a hub of 6 leaves
+28 3 stems of length 2 ending in a hub of 7 leaves
+16 3 stems of length 3 ending in a hub of 2 leaves
+19 3 stems of length 3 ending in a hub of 3 leaves
+22 3 stems of length 3 ending in a hub of 4 leaves
+25 3 stems of length 3 ending in a hub of 5 leaves
+28 3 stems of length 3 ending in a hub of 6 leaves
+19 3 stems of length 4 ending in a hub of 2 leaves
+22 3 stems of length 4 ending in a hub of 3 leaves
+25 3 stems of length 4 ending in a hub of 4 leaves
+28 3 stems of length 4 ending in a hub of 5 leaves
+13 4 stems of length 1 ending in a hub of 2 leaves
+17 4 stems of length 1 ending in a hub of 3 leaves
+21 4 stems of length 1 ending in a hub of 4 leaves
+25 4 stems of length 1 ending in a hub of 5 leaves
+29 4 stems of length 1 ending in a hub of 6 leaves
+17 4 stems of length 2 ending in a hub of 2 leaves
+21 4 stems of length 2 ending in a hub of 3 leaves
+25 4 stems of length 2 ending in a hub of 4 leaves
+29 4 stems of length 2 ending in a hub of 5 leaves
+21 4 stems of length 3 ending in a hub of 2 leaves
+25 4 stems of length 3 ending in a hub of 3 leaves
+29 4 stems of length 3 ending in a hub of 4 leaves
+25 4 stems of length 4 ending in a hub of 2 leaves
+29 4 stems of length 4 ending in a hub of 3 leaves
+16 5 stems of length 1 ending in a hub of 2 leaves
+21 5 stems of length 1 ending in a hub of 3 leaves
+26 5 stems of length 1 ending in a hub of 4 leaves
+21 5 stems of length 2 ending in a hub of 2 leaves
+26 5 stems of length 2 ending in a hub of 3 leaves
+26 5 stems of length 3 ending in a hub of 2 leaves
+19 6 stems of length 1 ending in a hub of 2 leaves
+25 6 stems of length 1 ending in a hub of 3 leaves
+25 6 stems of length 2 ending in a hub of 2 leaves
+22 7 stems of length 1 ending in a hub of 2 leaves
+29 7 stems of length 1 ending in a hub of 3 leaves
+29 7 stems of length 2 ending in a hub of 2 leaves
+25 8 stems of length 1 ending in a hub of 2 leaves
+13 3 copies of rooted tree ((())()) round a centre
+16 3 copies of rooted tree (((())())) round a centre
+16 3 copies of rooted tree (((()))()) round a centre
+16 3 copies of rooted tree ((()())()) round a centre
+16 3 copies of rooted tree ((())(())) round a centre
+16 3 copies of rooted tree ((())()()) round a centre
+19 3 copies of rooted tree ((((())()))) round a centre
+19 3 copies of rooted tree ((((()))())) round a centre
+19 3 copies of rooted tree ((((())))()) round a centre
+19 3 copies of rooted tree (((()())())) round a centre
+19 3 copies of rooted tree (((()()))()) round a centre
+19 3 copies of rooted tree (((())(()))) round a centre
+19 3 copies of rooted tree (((())()())) round a centre
+19 3 copies of rooted tree (((())())()) round a centre
+19 3 copies of rooted tree (((()))(())) round a centre
+19 3 copies of rooted tree (((()))()()) round a centre
+19 3 copies of rooted tree ((()()())()) round a centre
+19 3 copies of rooted tree ((()())(())) round a centre
+19 3 copies of rooted tree ((()())()()) round a centre
+19 3 copies of rooted tree ((())(())()) round a centre
+19 3 copies of rooted tree ((())()()()) round a centre
+22 3 copies of rooted tree (((((()()))))) round a centre
+22 3 copies of rooted tree (((((())())))) round a centre
+22 3 copies of rooted tree (((((()))()))) round a centre
+22 3 copies of rooted tree (((((())))())) round a centre
+22 3 copies of rooted tree (((((()))))()) round a centre
+22 3 copies of rooted tree ((((()())()))) round a centre
+22 3 copies of rooted tree ((((()()))())) round a centre
+22 3 copies of rooted tree ((((()())))()) round a centre
+22 3 copies of rooted tree ((((())(())))) round a centre
+22 3 copies of rooted tree ((((())()()))) round a centre
+22 3 copies of rooted tree ((((())())())) round a centre
+22 3 copies of rooted tree ((((())()))()) round a centre
+22 3 copies of rooted tree ((((()))(()))) round a centre
+22 3 copies of rooted tree ((((()))()())) round a centre
+22 3 copies of rooted tree ((((()))())()) round a centre
+22 3 copies of rooted tree ((((())))(())) round a centre
+22 3 copies of rooted tree ((((())))()()) round a centre
+22 3 copies of rooted tree (((()()())())) round a centre
+22 3 copies of rooted tree (((()()()))()) round a centre
+22 3 copies of rooted tree (((()())(()))) round a centre
+22 3 copies of rooted tree (((()())()())) round a centre
+22 3 copies of rooted tree (((()())())()) round a centre
+22 3 copies of rooted tree (((()()))(())) round a centre
+22 3 copies of rooted tree (((()()))()()) round a centre
+22 3 copies of rooted tree (((())(())())) round a centre
+22 3 copies of rooted tree (((())(()))()) round a centre
+22 3 copies of rooted tree (((())()()())) round a centre
+22 3 copies of rooted tree (((())()())()) round a centre
+22 3 copies of rooted tree (((())())(())) round a centre
+22 3 copies of rooted tree (((())())()()) round a centre
+22 3 copies of rooted tree (((()))((()))) round a centre
+22 3 copies of rooted tree (((()))(()())) round a centre
+22 3 copies of rooted tree (((()))(())()) round a centre
+22 3 copies of rooted tree (((()))()()()) round a centre
+22 3 copies of rooted tree ((()()()())()) round a centre
+22 3 copies of rooted tree ((()()())(())) round a centre
+22 3 copies of rooted tree ((()()())()()) round a centre
+22 3 copies of rooted tree ((()())(()())) round a centre
+22 3 copies of rooted tree ((()())(())()) round a centre
+22 3 copies of rooted tree ((()())()()()) round a centre
+22 3 copies of rooted tree ((())(())(())) round a centre
+22 3 copies of rooted tree ((())(())()()) round a centre
+22 3 copies of rooted tree ((())()()()()) round a centre
+17 4 copies of rooted tree ((())()) round a centre
+21 4 copies of rooted tree (((())())) round a centre
+21 4 copies of rooted tree (((()))()) round a centre
+21 4 copies of rooted tree ((()())()) round a centre
+21 4 copies of rooted tree ((())(())) round a centre
+21 4 copies of rooted tree ((())()()) round a centre
+25 4 copies of rooted tree ((((())()))) round a centre
+25 4 copies of rooted tree ((((()))())) round a centre
+25 4 copies of rooted tree ((((())))()) round a centre
+25 4 copies of rooted tree (((()())())) round a centre
+25 4 copies of rooted tree (((()()))()) round a centre
+25 4 copies of rooted tree (((())(()))) round a centre
+25 4 copies of rooted tree (((())()())) round a centre
+25 4 copies of rooted tree (((())())()) round a centre
+25 4 copies of rooted tree (((()))(())) round a centre
+25 4 copies of rooted tree (((()))()()) round a centre
+25 4 copies of rooted tree ((()()())()) round a centre
+25 4 copies of rooted tree ((()())(())) round a centre
+25 4 copies of rooted tree ((()())()()) round a centre
+25 4 copies of rooted tree ((())(())()) round a centre
+25 4 copies of rooted tree ((())()()()) round a centre
+29 4 copies of rooted tree (((((()()))))) round a centre
+29 4 copies of rooted tree (((((())())))) round a centre
+29 4 copies of rooted tree (((((()))()))) round a centre
+29 4 copies of rooted tree (((((())))())) round a centre
+29 4 copies of rooted tree (((((()))))()) round a centre
+29 4 copies of rooted tree ((((()())()))) round a centre
+29 4 copies of rooted tree ((((()()))())) round a centre
+29 4 copies of rooted tree ((((()())))()) round a centre
+29 4 copies of rooted tree ((((())(())))) round a centre
+29 4 copies of rooted tree ((((())()()))) round a centre
+29 4 copies of rooted tree ((((())())())) round a centre
+29 4 copies of rooted tree ((((())()))()) round a centre
+29 4 copies of rooted tree ((((()))(()))) round a centre
+29 4 copies of rooted tree ((((()))()())) round a centre
+29 4 copies of rooted tree ((((()))())()) round a centre
+29 4 copies of rooted tree ((((())))(())) round a centre
+29 4 copies of rooted tree ((((())))()()) round a centre
+29 4 copies of rooted tree (((()()())())) round a centre
+29 4 copies of rooted tree (((()()()))()) round a centre
+29 4 copies of rooted tree (((()())(()))) round a centre
+29 4 copies of rooted tree (((()())()())) round a centre
+29 4 copies of rooted tree (((()())())()) round a centre
+29 4 copies of rooted tree (((()()))(())) round a centre
+29 4 copies of rooted tree (((()()))()()) round a centre
+29 4 copies of rooted tree (((())(())())) round a centre
+29 4 copies of rooted tree (((())(()))()) round a centre
+29 4 copies of rooted tree (((())()()())) round a centre
+29 4 copies of rooted tree (((())()())()) round a centre
+29 4 copies of rooted tree (((())())(())) round a centre
+29 4 copies of rooted tree (((())())()()) round a centre
+29 4 copies of rooted tree (((()))((()))) round a centre
+29 4 copies of rooted tree (((()))(()())) round a centre
+29 4 copies of rooted tree (((()))(())()) round a centre
+29 4 copies of rooted tree (((()))()()()) round a centre
+29 4 copies of rooted tree ((()()()())()) round a centre
+29 4 copies of rooted tree ((()()())(())) round a centre
+29 4 copies of rooted tree ((()()())()()) round a centre
+29 4 copies of rooted tree ((()())(()())) round a centre
+29 4 copies of rooted tree ((()())(())()) round a centre
+29 4 copies of rooted tree ((()())()()()) round a centre
+29 4 copies of rooted tree ((())(())(())) round a centre
+29 4 copies of rooted tree ((())(())()()) round a centre
+29 4 copies of rooted tree ((())()()()()) round a centre
+21 5 copies of rooted tree ((())()) round a centre
+26 5 copies of rooted tree (((())())) round a centre
+26 5 copies of rooted tree (((()))()) round a centre
+26 5 copies of rooted tree ((()())()) round a centre
+26 5 copies of rooted tree ((())(())) round a centre
+26 5 copies of rooted tree ((())()()) round a centre
+25 6 copies of rooted tree ((())()) round a centre
+10 two copies of ((((())))) joined at the roots
+10 two copies of (((()()))) joined at the roots
+10 two copies of (((())())) joined at the roots
+10 two copies of (((()))()) joined at the roots
+10 two copies of ((()()())) joined at the roots
+10 two copies of ((()())()) joined at the roots
+10 two copies of ((())(())) joined at the roots
+10 two copies of ((())()()) joined at the roots
+10 two copies of (()()()()) joined at the roots
+12 two copies of (((((()))))) joined at the roots
+12 two copies of ((((()())))) joined at the roots
+12 two copies of ((((())()))) joined at the roots
+12 two copies of ((((()))())) joined at the roots
+12 two copies of ((((())))()) joined at the roots
+12 two copies of (((()()()))) joined at the roots
+12 two copies of (((()())())) joined at the roots
+12 two copies of (((()()))()) joined at the roots
+12 two copies of (((())(()))) joined at the roots
+12 two copies of (((())()())) joined at the roots
+12 two copies of (((())())()) joined at the roots
+12 two copies of (((()))(())) joined at the roots
+12 two copies of (((()))()()) joined at the roots
+12 two copies of ((()()()())) joined at the roots
+12 two copies of ((()()())()) joined at the roots
+12 two copies of ((()())(())) joined at the roots
+12 two copies of ((()())()()) joined at the roots
+12 two copies of ((())(())()) joined at the roots
+12 two copies of ((())()()()) joined at the roots
+12 two copies of (()()()()()) joined at the roots
+14 two copies of ((((((())))))) joined at the roots
+14 two copies of (((((()()))))) joined at the roots
+14 two copies of (((((())())))) joined at the roots
+14 two copies of (((((()))()))) joined at the roots
+14 two copies of (((((())))())) joined at the roots
+14 two copies of (((((()))))()) joined at the roots
+14 two copies of ((((()()())))) joined at the roots
+14 two copies of ((((()())()))) joined at the roots
+14 two copies of ((((()()))())) joined at the roots
+14 two copies of ((((()())))()) joined at the roots
+14 two copies of ((((())(())))) joined at the roots
+14 two copies of ((((())()()))) joined at the roots
+14 two copies of ((((())())())) joined at the roots
+14 two copies of ((((())()))()) joined at the roots
+14 two copies of ((((()))(()))) joined at the roots
+14 two copies of ((((()))()())) joined at the roots
+14 two copies of ((((()))())()) joined at the roots
+14 two copies of ((((())))(())) joined at the roots
+14 two copies of ((((())))()()) joined at the roots
+14 two copies of (((()()()()))) joined at the roots
+14 two copies of (((()()())())) joined at the roots
+14 two copies of (((()()()))()) joined at the roots
+14 two copies of (((()())(()))) joined at the roots
+14 two copies of (((()())()())) joined at the roots
+14 two copies of (((()())())()) joined at the roots
+14 two copies of (((()()))(())) joined at the roots
+14 two copies of (((()()))()()) joined at the roots
+14 two copies of (((())(())())) joined at the roots
+14 two copies of (((())(()))()) joined at the roots
+14 two copies of (((())()()())) joined at the roots
+14 two copies of (((())()())()) joined at the roots
+14 two copies of (((())())(())) joined at the roots
+14 two copies of (((())())()()) joined at the roots
+14 two copies of (((()))((()))) joined at the roots
+14 two copies of (((()))(()())) joined at the roots
+14 two copies of (((()))(())()) joined at the roots
+14 two copies of (((()))()()()) joined at the roots
+14 two copies of ((()()()()())) joined at the roots
+14 two copies of ((()()()())()) joined at the roots
+14 two copies of ((()()())(())) joined at the roots
+14 two copies of ((()()())()()) joined at the roots
+14 two copies of ((()())(()())) joined at the roots
+14 two copies of ((()())(())()) joined at the roots
+14 two copies of ((()())()()()) joined at the roots
+14 two copies of ((())(())(())) joined at the roots
+14 two copies of ((())(())()()) joined at the roots
+14 two copies of ((())()()()()) joined at the roots
+14 two copies of (()()()()()()) joined at the roots
+16 two copies of (((((((()))))))) joined at the roots
+16 two copies of ((((((()())))))) joined at the roots
+16 two copies of ((((((())()))))) joined at the roots
+16 two copies of ((((((()))())))) joined at the roots
+16 two copies of ((((((())))()))) joined at the roots
+16 two copies of ((((((()))))())) joined at the roots
+16 two copies of ((((((())))))()) joined at the roots
+16 two copies of (((((()()()))))) joined at the roots
+16 two copies of (((((()())())))) joined at the roots
+16 two copies of (((((()()))()))) joined at the roots
+16 two copies of (((((()())))())) joined at the roots
+16 two copies of (((((()()))))()) joined at the roots
+16 two copies of (((((())(()))))) joined at the roots
+16 two copies of (((((())()())))) joined at the roots
+16 two copies of (((((())())()))) joined at the roots
+16 two copies of (((((())()))())) joined at the roots
+16 two copies of (((((())())))()) joined at the roots
+16 two copies of (((((()))(())))) joined at the roots
+16 two copies of (((((()))()()))) joined at the roots
+16 two copies of (((((()))())())) joined at the roots
+16 two copies of (((((()))()))()) joined at the roots
+16 two copies of (((((())))(()))) joined at the roots
+16 two copies of (((((())))()())) joined at the roots
+16 two copies of (((((())))())()) joined at the roots
+16 two copies of (((((()))))(())) joined at the roots
+16 two copies of (((((()))))()()) joined at the roots
+16 two copies of ((((()()()())))) joined at the roots
+16 two copies of ((((()()())()))) joined at the roots
+16 two copies of ((((()()()))())) joined at the roots
+16 two copies of ((((()()())))()) joined at the roots
+16 two copies of ((((()())(())))) joined at the roots
+16 two copies of ((((()())()()))) joined at the roots
+16 two copies of ((((()())())())) joined at the roots
+16 two copies of ((((()())()))()) joined at the roots
+16 two copies of ((((()()))(()))) joined at the roots
+16 two copies of ((((()()))()())) joined at the roots
+16 two copies of ((((()()))())()) joined at the roots
+16 two copies of ((((()())))(())) joined at the roots
+16 two copies of ((((()())))()()) joined at the roots
+16 two copies of ((((())(())()))) joined at the roots
+16 two copies of ((((())(()))())) joined at the roots
+16 two copies of ((((())(())))()) joined at the roots
+16 two copies of ((((())()()()))) joined at the roots
+16 two copies of ((((())()())())) joined at the roots
+16 two copies of ((((())()()))()) joined at the roots
+16 two copies of ((((())())(()))) joined at the roots
+16 two copies of ((((())())()())) joined at the roots
+16 two copies of ((((())())())()) joined at the roots
+16 two copies of ((((())()))(())) joined at the roots
+16 two copies of ((((())()))()()) joined at the roots
+16 two copies of ((((()))((())))) joined at the roots
+16 two copies of ((((()))(()()))) joined at the roots
+16 two copies of ((((()))(())())) joined at the roots
+16 two copies of ((((()))(()))()) joined at the roots
+16 two copies of ((((()))()()())) joined at the roots
+16 two copies of ((((()))()())()) joined at the roots
+16 two copies of ((((()))())(())) joined at the roots
+16 two copies of ((((()))())()()) joined at the roots
+16 two copies of ((((())))((()))) joined at the roots
+16 two copies of ((((())))(()())) joined at the roots
+16 two copies of ((((())))(())()) joined at the roots
+16 two copies of ((((())))()()()) joined at the roots
+16 two copies of (((()()()()()))) joined at the roots
+16 two copies of (((()()()())())) joined at the roots
+16 two copies of (((()()()()))()) joined at the roots
+16 two copies of (((()()())(()))) joined at the roots
+16 two copies of (((()()())()())) joined at the roots
+16 two copies of (((()()())())()) joined at the roots
+16 two copies of (((()()()))(())) joined at the roots
+16 two copies of (((()()()))()()) joined at the roots
+16 two copies of (((()())(()()))) joined at the roots
+16 two copies of (((()())(())())) joined at the roots
+16 two copies of (((()())(()))()) joined at the roots
+16 two copies of (((()())()()())) joined at the roots
+16 two copies of (((()())()())()) joined at the roots
+16 two copies of (((()())())(())) joined at the roots
+16 two copies of (((()())())()()) joined at the roots
+16 two copies of (((()()))((()))) joined at the roots
+16 two copies of (((()()))(()())) joined at the roots
+16 two copies of (((()()))(())()) joined at the roots
+16 two copies of (((()()))()()()) joined at the roots
+16 two copies of (((())(())(()))) joined at the roots
+16 two copies of (((())(())()())) joined at the roots
+16 two copies of (((())(())())()) joined at the roots
+16 two copies of (((())(()))(())) joined at the roots
+16 two copies of (((())(()))()()) joined at the roots
+16 two copies of (((())()()()())) joined at the roots
+16 two copies of (((())()()())()) joined at the roots
+16 two copies of (((())()())(())) joined at the roots
+16 two copies of (((())()())()()) joined at the roots
+16 two copies of (((())())((()))) joined at the roots
+16 two copies of (((())())(()())) joined at the roots
+16 two copies of (((())())(())()) joined at the roots
+16 two copies of (((())())()()()) joined at the roots
+16 two copies of (((()))((()))()) joined at the roots
+16 two copies of (((()))(()()())) joined at the roots
+16 two copies of (((()))(()())()) joined at the roots
+16 two copies of (((()))(())(())) joined at the roots
+16 two copies of (((()))(())()()) joined at the roots
+16 two copies of (((()))()()()()) joined at the roots
+16 two copies of ((()()()()()())) joined at the roots
+16 two copies of ((()()()()())()) joined at the roots
+16 two copies of ((()()()())(())) joined at the roots
+16 two copies of ((()()()())()()) joined at the roots
+16 two copies of ((()()())(()())) joined at the roots
+16 two copies of ((()()())(())()) joined at the roots
+16 two copies of ((()()())()()()) joined at the roots
+16 two copies of ((()())(()())()) joined at the roots
+16 two copies of ((()())(())(())) joined at the roots
+16 two copies of ((()())(())()()) joined at the roots
+16 two copies of ((()())()()()()) joined at the roots
+16 two copies of ((())(())(())()) joined at the roots
+16 two copies of ((())(())()()()) joined at the roots
+16 two copies of ((())()()()()()) joined at the roots
+16 two copies of (()()()()()()()) joined at the roots
+15 spherically symmetric (2, 2, 2)
+27 spherically symmetric (2, 3, 3)
+28 spherically symmetric (3, 2, 3)
+19 spherically symmetric (2, 2, 3)
+16 README 11: first R=2 failure at n=16 (a)
+18 README 11: R=2 failure at n=18
+22 README 11: 22-vertex tree needing three skips
+24 README 7: 24-vertex tree with a non-anchor of degree 4
+11 README 18: H(5)
+16 README 18: H(10)
+26 README 18: H(20)

@@ -1,0 +1,19 @@
+U.4 split vs direct: disagreements 0 cases {False: 189, True: 465}
+J 5 distinct-hub rows: 3 equal to the windows W_a: True
+J 7 distinct-hub rows: 4 equal to the windows W_a: True
+J 9 distinct-hub rows: 5 equal to the windows W_a: True
+J 11 distinct-hub rows: 6 equal to the windows W_a: True
+J 13 distinct-hub rows: 7 equal to the windows W_a: True
+J 8 rows found 4 equal to {0} and Q_2..Q_k: True
+J 14 rows found 7 equal to {0} and Q_2..Q_k: True
+J 16 rows found 8 equal to {0} and Q_2..Q_k: True
+D 1 majorisation passes but not DM: 0 []
+D 2 majorisation passes but not DM: 0 []
+D 3 majorisation passes but not DM: 0 []
+D 4 majorisation passes but not DM: 0 []
+D 5 majorisation passes but not DM: 0 []
+D 6 majorisation passes but not DM: 1 [(-2, -2, -2, 2, 2, 2)]
+D 7 majorisation passes but not DM: 6 [(-6, -1, -1, -1, 3, 3, 3), (-3, -3, -3, 1, 1, 1, 6), (-3, -3, -3, 2, 2, 2, 3)]
+U.8 J 5 tests 55 deals found (should be 0): 0
+U.8 J 7 tests 147 deals found (should be 0): 0
+U.8 J 9 tests 399 deals found (should be 0): 0

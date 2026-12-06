@@ -1,0 +1,8 @@
+c=0 | mid 7 hub 1 leaves 5 | mid 8 hub 3 leaves 2 | mid 9 hub 6 leaves 4
+c=0 | mid 7 hub 2 leaves 6 | mid 8 hub 5 leaves 4 | mid 9 hub 3 leaves 1
+c=0 | mid 4 hub 7 leaves 5 | mid 8 hub 1 leaves 6 | mid 9 hub 3 leaves 2
+c=0 | mid 6 hub 3 leaves 1 | mid 8 hub 4 leaves 5 | mid 9 hub 2 leaves 7
+c=9 | mid 0 hub 7 leaves 2 | mid 1 hub 5 leaves 4 | mid 3 hub 6 leaves 8
+c=9 | mid 0 hub 6 leaves 7 | mid 1 hub 8 leaves 3 | mid 5 hub 2 leaves 4
+c=9 | mid 0 hub 6 leaves 8 | mid 1 hub 4 leaves 5 | mid 2 hub 7 leaves 3
+c=9 | mid 0 hub 3 leaves 5 | mid 1 hub 6 leaves 7 | mid 2 hub 8 leaves 4

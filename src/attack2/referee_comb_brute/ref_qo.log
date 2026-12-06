@@ -1,0 +1,4 @@
+explicit Skolem formulas (n>=8) fail at orders: []  hooked (n>=6) fail at: []  tested orders < 400
+Theorem Q: k=1..40 (own Skolem sequences by CP-SAT) ok=True
+Theorem Q with explicit formulas, k=1..599 ok=True
+Theorem O: k=1..60 (own (hooked) Skolem/Rosa sequences by CP-SAT) ok=True

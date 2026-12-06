@@ -1,0 +1,2 @@
+formulas: 9801 trees DH(p,q), 1<=p<=q, m<=200: 4867 with v not an anchor by H2; H2 rule vs Van Bussel rule disagreements: 0
+brute force: 100 trees, m<=22: anchor == 0-centred graceful == rule in all but 0 cases

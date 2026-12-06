@@ -1,0 +1,14 @@
+RULE=51 n=10:  [ub=0 exact=1] 106
+RULE=51 n=11:  [ub=0 exact=1] 235
+RULE=51 n=12:  [ub=0 exact=1] 551
+RULE=51 n=13:  [ub=0 exact=1] 1301
+RULE=51 n=14:  [ub=0 exact=1] 3159
+RULE=51 n=15:  [ub=0 exact=1] 7741
+RULE=51 n=16:  [ub=0 exact=1] 19320
+RULE=55 n=10:  [ub=0 exact=1] 105  [ub=NONE exact=1] 1   failing trees: 14
+RULE=55 n=11:  [ub=0 exact=1] 235
+RULE=55 n=12:  [ub=0 exact=1] 547  [ub=NONE exact=1] 4   failing trees: 20 56 88 89
+RULE=55 n=13:  [ub=0 exact=1] 1297  [ub=NONE exact=1] 4   failing trees: 19 28 147 798
+RULE=55 n=14:  [ub=0 exact=1] 3149  [ub=NONE exact=1] 10   failing trees: 90 103 142 144 412 516 549 589 1164 1165
+RULE=55 n=15:  [ub=0 exact=1] 7724  [ub=NONE exact=1] 17   failing trees: 23 37 104 213 242 247 260 280 577 1780 1792 1812 2200 3790 5688 5732 5742
+RULE=55 n=16:  [ub=0 exact=1] 19293  [ub=NONE exact=1] 27   failing trees: 67 162 204 214 215 278 773 1192 1275 1322 2239 2243 2246 2645 2648 2653 3815 5439 5978 5990 6101 6459 7463 11295 11296 15490 19030

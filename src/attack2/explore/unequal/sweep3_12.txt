@@ -1,0 +1,1 @@
+J=3 MMAX=12 tested=364 none=[] unknown=[]

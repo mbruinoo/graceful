@@ -1,0 +1,10 @@
+piece(19,1) NONE nodes=1388
+piece(19,2) NONE nodes=3391
+piece(19,3) NONE nodes=6065
+piece(19,4) NONE nodes=9677
+piece(19,5) NONE nodes=14511
+piece(19,6) NONE nodes=21055
+piece(23,3) NONE nodes=9929
+piece(15,1) NONE nodes=796
+piece(15,2) NONE nodes=1923
+piece(19,7) FOUND nodes=16875 : 0 27 1 26 2 25 4 24 6 23 8 21 10 20 11 18 12 16 13 15 22 3 19 5 17 9 14

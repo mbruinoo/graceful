@@ -1,0 +1,8 @@
+n=3: tree placements 2, growth placements 2, G!=H on 0
+n=4: tree placements 4, growth placements 4, G!=H on 0
+n=5: tree placements 12, growth placements 12, G!=H on 0
+n=6: tree placements 40, growth placements 32, G!=H on 0
+n=7: tree placements 164, growth placements 116, G!=H on 0
+n=8: tree placements 752, growth placements 412, G!=H on 0
+n=9: tree placements 4020, growth placements 1764, G!=H on 0
+n=10: tree placements 23576, growth placements 7888, G!=H on 0

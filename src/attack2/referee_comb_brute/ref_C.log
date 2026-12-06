@@ -1,0 +1,8 @@
+  C k=1 done total 16 ok=True
+  C k=2 done total 116 ok=True
+  C k=3 done total 1424 ok=True
+  C k=4 done total 36627 ok=True
+  C k=5 done total 215201 ok=True
+Lemma C: 235201 combs ok=True
+Corollary C1 n<=90: 41118 combs ok=True
+Corollary C3 k<=6: 316 instances ok=True

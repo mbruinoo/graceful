@@ -1,0 +1,1 @@
+SUMMARY n=23 part=20/32 mindeg=4 capmax=2000000000 trees=463377 orbitsTested=1010049 anchors=1010049 NOT=0 CAP=0 treesNoMaxDegAnchor=0 treesMaxDegUndecided=0 nodes=4810834981 | NOT kinds by degree: | resolved at escalation level: 1009427 345 171 90 16 0 0 0 | witnesses verified: 1010049 | NOT vertices by degree:

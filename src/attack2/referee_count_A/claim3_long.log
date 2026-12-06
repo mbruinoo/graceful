@@ -1,0 +1,3 @@
+J=6 q=2 s=3 bound (J-1)/2=2.5 allowed=True: UNKNOWN 
+J=8 q=2 s=4 bound (J-1)/2=3.5 allowed=True: UNKNOWN 
+J=7 q=2 s=4: run stopped by the 30-min background limit before CP-SAT finished (undecided)

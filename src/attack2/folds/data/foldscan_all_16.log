@@ -1,0 +1,27 @@
+builds 19320 steps 270480 non-staircase 16120  cost distribution {0: 4160, 1: 14214, 2: 934, 3: 10, 4: 2}
+by fold type:
+  S (staircase)    254360  mean time 0.46  early/mid/late 0.37/0.35/0.28  mean H before 0.27  fresh vertex is a leaf 0.51  parent deg>=3 0.67  parent has >=3 non-leaf nbrs 0.17  mean parent dist from centre 1.45
+  all non-stair     16120  mean time 0.56  early/mid/late 0.14/0.54/0.32  mean H before 0.07  fresh vertex is a leaf 0.30  parent deg>=3 0.71  parent has >=3 non-leaf nbrs 0.54  mean parent dist from centre 1.10
+  K1                 5180  mean time 0.42  early/mid/late 0.36/0.50/0.13  mean H before 0.04  fresh vertex is a leaf 0.27  parent deg>=3 0.96  parent has >=3 non-leaf nbrs 0.76  mean parent dist from centre 0.71
+  B                  4385  mean time 0.74  early/mid/late 0.00/0.20/0.80  mean H before 0.07  fresh vertex is a leaf 0.28  parent deg>=3 0.48  parent has >=3 non-leaf nbrs 0.45  mean parent dist from centre 1.31
+  K1*                2512  mean time 0.64  early/mid/late 0.00/0.70/0.30  mean H before 0.03  fresh vertex is a leaf 0.35  parent deg>=3 0.48  parent has >=3 non-leaf nbrs 0.30  mean parent dist from centre 1.45
+  K2                 2364  mean time 0.50  early/mid/late 0.16/0.84/0.00  mean H before 0.02  fresh vertex is a leaf 0.30  parent deg>=3 0.88  parent has >=3 non-leaf nbrs 0.64  mean parent dist from centre 0.93
+  K3                  747  mean time 0.45  early/mid/late 0.06/0.94/0.00  mean H before 0.01  fresh vertex is a leaf 0.29  parent deg>=3 0.83  parent has >=3 non-leaf nbrs 0.50  mean parent dist from centre 1.26
+  K2*                 612  mean time 0.54  early/mid/late 0.00/1.00/0.00  mean H before 0.01  fresh vertex is a leaf 0.41  parent deg>=3 0.43  parent has >=3 non-leaf nbrs 0.22  mean parent dist from centre 1.54
+  F                   182  mean time 0.76  early/mid/late 0.00/0.11/0.89  mean H before 1.02  fresh vertex is a leaf 0.99  parent deg>=3 0.67  parent has >=3 non-leaf nbrs 0.01  mean parent dist from centre 1.97
+  Fb                   70  mean time 0.53  early/mid/late 0.10/0.80/0.10  mean H before 2.17  fresh vertex is a leaf 0.34  parent deg>=3 0.67  parent has >=3 non-leaf nbrs 0.34  mean parent dist from centre 1.76
+  Fs                   54  mean time 0.64  early/mid/late 0.00/0.72/0.28  mean H before 2.09  fresh vertex is a leaf 0.30  parent deg>=3 0.67  parent has >=3 non-leaf nbrs 0.56  mean parent dist from centre 1.57
+  Fk                    7  mean time 0.51  early/mid/late 0.00/1.00/0.00  mean H before 3.00  fresh vertex is a leaf 0.29  parent deg>=3 0.29  parent has >=3 non-leaf nbrs 0.14  mean parent dist from centre 1.86
+  K3*                   6  mean time 0.42  early/mid/late 0.00/1.00/0.00  mean H before 0.17  fresh vertex is a leaf 0.17  parent deg>=3 0.33  parent has >=3 non-leaf nbrs 0.33  mean parent dist from centre 1.67
+  K4                    1  mean time 0.36  early/mid/late 0.00/1.00/0.00  mean H before 0.00  fresh vertex is a leaf 0.00  parent deg>=3 1.00  parent has >=3 non-leaf nbrs 1.00  mean parent dist from centre 1.00
+staircase steps by number of hole cells H (= how deep under the tip of the opposite block the partner sits): {0: 198084, 1: 45089, 2: 9869, 3: 1296, 4: 20, 5: 2}
+share of non-staircase steps among steps with a given feature:
+  fresh vertex is a leaf         0.036  (134422 steps)
+  fresh vertex is not a leaf     0.082  (136058 steps)
+  parent has >=3 non-leaf nbrs   0.164  (53216 steps)
+  parent has <=2 non-leaf nbrs   0.034  (217264 steps)
+  parent deg 2                   0.053  (88660 steps)
+  parent deg >=3                 0.063  (181820 steps)
+  first third                    0.024  (96600 steps)
+  middle third                   0.090  (96600 steps)
+  last third                     0.066  (77280 steps)

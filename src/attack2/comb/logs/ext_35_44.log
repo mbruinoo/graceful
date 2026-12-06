@@ -1,0 +1,11 @@
+n=35 pass1 certificates 2159  given up in pass 1: 7  settled by CP-SAT: 7  total 2166  18:05:52
+n=36 pass1 certificates 2558  given up in pass 1: 14  settled by CP-SAT: 14  total 2572  18:06:09
+n=37 pass1 certificates 3075  given up in pass 1: 18  settled by CP-SAT: 18  total 3093  18:06:29
+n=38 pass1 certificates 3632  given up in pass 1: 27  settled by CP-SAT: 27  total 3659  18:07:03
+n=39 pass1 certificates 4322  given up in pass 1: 55  settled by CP-SAT: 55  total 4377  18:08:07
+n=40 pass1 certificates 5086  given up in pass 1: 83  settled by CP-SAT: 83  total 5169  18:09:48
+n=41 pass1 certificates 6024  given up in pass 1: 128  settled by CP-SAT: 128  total 6152  18:12:15
+n=42 pass1 certificates 7016  given up in pass 1: 228  settled by CP-SAT: 228  total 7244  18:17:00
+n=43 pass1 certificates 8280  given up in pass 1: 310  settled by CP-SAT: 310  total 8590  18:23:03
+n=44 pass1 certificates 9594  given up in pass 1: 492  settled by CP-SAT: 492  total 10086  18:33:42
+(stopped by hand after n=44; n=45 was not completed and its partial output was discarded)

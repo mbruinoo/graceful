@@ -1,0 +1,5 @@
+n=5: (placement, cut, parent) tried=360; growth placements produced=78; of which the new label is owed by no older bracket and jumped by no younger one: 78
+n=6: (placement, cut, parent) tried=1344; growth placements produced=238; of which the new label is owed by no older bracket and jumped by no younger one: 238
+n=7: (placement, cut, parent) tried=6496; growth placements produced=814; of which the new label is owed by no older bracket and jumped by no younger one: 814
+n=8: (placement, cut, parent) tried=29664; growth placements produced=2966; of which the new label is owed by no older bracket and jumped by no younger one: 2966
+n=9: (placement, cut, parent) tried=158760; growth placements produced=12002; of which the new label is owed by no older bracket and jumped by no younger one: 12002

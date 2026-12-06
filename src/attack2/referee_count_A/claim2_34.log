@@ -1,0 +1,50 @@
+== section 3 parity identity, random test (general form: 2a = (J+1)/2 + 2e1 - 2e2 + 6e3 - 2J + Lodd)
+random instances tested: 817
+J 5 reversal e = [0]
+J 7 reversal e = [0]
+J 9 reversal e = [0]
+== section 3 upward budget on actual A=4, q=2, one-sided u-block cores (a=2)
+J=8 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 87 >= J^2+3J/2=76.0: True  U=108 == 2J^2+J-aJ(J-1)/4=108.0: True
+J=14 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 250 >= J^2+3J/2=217.0: True  U=315 == 2J^2+J-aJ(J-1)/4=315.0: True
+J=16 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 323 >= J^2+3J/2=280.0: True  U=408 == 2J^2+J-aJ(J-1)/4=408.0: True
+J=18 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 402 >= J^2+3J/2=351.0: True  U=513 == 2J^2+J-aJ(J-1)/4=513.0: True
+J=20 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 495 >= J^2+3J/2=430.0: True  U=630 == 2J^2+J-aJ(J-1)/4=630.0: True
+J=22 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 590 >= J^2+3J/2=517.0: True  U=759 == 2J^2+J-aJ(J-1)/4=759.0: True
+J=24 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 703 >= J^2+3J/2=612.0: True  U=900 == 2J^2+J-aJ(J-1)/4=900.0: True
+J=26 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 814 >= J^2+3J/2=715.0: True  U=1053 == 2J^2+J-aJ(J-1)/4=1053.0: True
+J=28 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 947 >= J^2+3J/2=826.0: True  U=1218 == 2J^2+J-aJ(J-1)/4=1218.0: True
+J=30 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 1074 >= J^2+3J/2=945.0: True  U=1395 == 2J^2+J-aJ(J-1)/4=1395.0: True
+J=32 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 1227 >= J^2+3J/2=1072.0: True  U=1584 == 2J^2+J-aJ(J-1)/4=1584.0: True
+J=34 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 1370 >= J^2+3J/2=1207.0: True  U=1785 == 2J^2+J-aJ(J-1)/4=1785.0: True
+J=36 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 1543 >= J^2+3J/2=1350.0: True  U=1998 == 2J^2+J-aJ(J-1)/4=1998.0: True
+J=38 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 1702 >= J^2+3J/2=1501.0: True  U=2223 == 2J^2+J-aJ(J-1)/4=2223.0: True
+J=40 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 1895 >= J^2+3J/2=1660.0: True  U=2460 == 2J^2+J-aJ(J-1)/4=2460.0: True
+J=42 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 2070 >= J^2+3J/2=1827.0: True  U=2709 == 2J^2+J-aJ(J-1)/4=2709.0: True
+J=44 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 2283 >= J^2+3J/2=2002.0: True  U=2970 == 2J^2+J-aJ(J-1)/4=2970.0: True
+J=46 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 2474 >= J^2+3J/2=2185.0: True  U=3243 == 2J^2+J-aJ(J-1)/4=3243.0: True
+J=48 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 2707 >= J^2+3J/2=2376.0: True  U=3528 == 2J^2+J-aJ(J-1)/4=3528.0: True
+J=50 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 2914 >= J^2+3J/2=2575.0: True  U=3825 == 2J^2+J-aJ(J-1)/4=3825.0: True
+J=52 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 3167 >= J^2+3J/2=2782.0: True  U=4134 == 2J^2+J-aJ(J-1)/4=4134.0: True
+J=54 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 3390 >= J^2+3J/2=2997.0: True  U=4455 == 2J^2+J-aJ(J-1)/4=4455.0: True
+J=56 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 3663 >= J^2+3J/2=3220.0: True  U=4788 == 2J^2+J-aJ(J-1)/4=4788.0: True
+J=58 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 3902 >= J^2+3J/2=3451.0: True  U=5133 == 2J^2+J-aJ(J-1)/4=5133.0: True
+J=60 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 4195 >= J^2+3J/2=3690.0: True  U=5490 == 2J^2+J-aJ(J-1)/4=5490.0: True
+J=62 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 4450 >= J^2+3J/2=3937.0: True  U=5859 == 2J^2+J-aJ(J-1)/4=5859.0: True
+J=64 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 4763 >= J^2+3J/2=4192.0: True  U=6240 == 2J^2+J-aJ(J-1)/4=6240.0: True
+J=66 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 5034 >= J^2+3J/2=4455.0: True  U=6633 == 2J^2+J-aJ(J-1)/4=6633.0: True
+J=68 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 5367 >= J^2+3J/2=4726.0: True  U=7038 == 2J^2+J-aJ(J-1)/4=7038.0: True
+J=70 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 5654 >= J^2+3J/2=5005.0: True  U=7455 == 2J^2+J-aJ(J-1)/4=7455.0: True
+J=72 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 6007 >= J^2+3J/2=5292.0: True  U=7884 == 2J^2+J-aJ(J-1)/4=7884.0: True
+J=74 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 6310 >= J^2+3J/2=5587.0: True  U=8325 == 2J^2+J-aJ(J-1)/4=8325.0: True
+J=76 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 6683 >= J^2+3J/2=5890.0: True  U=8778 == 2J^2+J-aJ(J-1)/4=8778.0: True
+J=78 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 7002 >= J^2+3J/2=6201.0: True  U=9243 == 2J^2+J-aJ(J-1)/4=9243.0: True
+J=80 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 7395 >= J^2+3J/2=6520.0: True  U=9720 == 2J^2+J-aJ(J-1)/4=9720.0: True
+J=3 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 18 >= J^2+3J/2=13.5: True  U=18 == 2J^2+J-aJ(J-1)/4=18.0: True
+J=4 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 29 >= J^2+3J/2=22.0: True  U=30 == 2J^2+J-aJ(J-1)/4=30.0: True
+J=5 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 45 >= J^2+3J/2=32.5: True  U=45 == 2J^2+J-aJ(J-1)/4=45.0: True
+J=6 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 55 >= J^2+3J/2=45.0: True  U=63 == 2J^2+J-aJ(J-1)/4=63.0: True
+J=7 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 71 >= J^2+3J/2=59.5: True  U=84 == 2J^2+J-aJ(J-1)/4=84.0: True
+J=8 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 94 >= J^2+3J/2=76.0: True  U=108 == 2J^2+J-aJ(J-1)/4=108.0: True
+J=9 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 115 >= J^2+3J/2=94.5: True  U=135 == 2J^2+J-aJ(J-1)/4=135.0: True
+J=10 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 150 >= J^2+3J/2=115.0: True  U=165 == 2J^2+J-aJ(J-1)/4=165.0: True
+J=11 u-block=True hubs<= (a+1)J-1: True  leaves in [(a+1)J,(a+2)J] all upward: True  their up-length 167 >= J^2+3J/2=137.5: True  U=198 == 2J^2+J-aJ(J-1)/4=198.0: True

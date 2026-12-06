@@ -1,0 +1,13 @@
+rooted trees with 1..7 vertices: 85 [1, 1, 2, 4, 9, 20, 48]
+anchored (root is an anchor): 81  non-anchors: ['((())(()()))', '((())(((()))))', '(((()))((())))', '(((())(()())))']
+F1: unordered pairs: 3240  merged vertex not an anchor: 21
+   n=6  ((())) + ((()()))
+   n=7  ((())) + ((((()))))
+   n=7  (((()))) + (((())))
+F2: unordered pairs: 3321  some end not an anchor: 48  neither end an anchor: 8
+   one end fails: n=6  (()) -- ((()()))
+   one end fails: n=6  (()()) -- ((()))
+   one end fails: n=7  (()) -- ((((()))))
+   both ends fail: n=7  ((())) -- (((())))
+   both ends fail: n=9  ((())) -- (((()()())))
+   both ends fail: n=12  (((()()))) -- (((((()())))))

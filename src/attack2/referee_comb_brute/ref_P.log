@@ -1,0 +1,2 @@
+Theorem P: all ordered (bs,c) with n<=30 at a1=k-1,k: 1871 combs, ok=True
+Theorem P two sizes a^d b^e (a>b) n<=120: 41572 combs ok=True

@@ -1,0 +1,17 @@
+49 4 stems len 0 hub 11
+53 4 stems len 0 hub 12
+57 4 stems len 0 hub 13
+51 5 stems len 0 hub 9
+56 5 stems len 1 hub 9
+55 6 stems len 0 hub 8
+57 7 stems len 0 hub 7
+57 8 stems len 0 hub 6
+51 sph (5, 9)
+55 sph (6, 8)
+57 sph (7, 7)
+57 sph (8, 6)
+57 sph (2, 3, 8)
+59 sph (2, 4, 6)
+58 sph (3, 2, 8)
+49 sph (3, 5, 2)
+55 sph (6, 2, 3)

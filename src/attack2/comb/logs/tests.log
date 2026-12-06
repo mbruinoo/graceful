@@ -1,0 +1,16 @@
+Theorem P: every member (pairs b_1..b_J, optional middle c) with n <= 60 at a1 = k-1 and a1 = k: 29752 size patterns, 29948 combs (all orders of the pairs for n <= 24), all pass
+Theorem P, at most two distinct non-root sizes: every admissible (a,d,b,e) with n <= 200 at a1 = k-1 and k: 80571 size patterns, all pass
+Theorem P: 5000 random members with n <= 200, all pass
+Theorem Q: D(a1; 2^k) checked for every k = 1..65 with a1 = w, 2, 3 and the largest a1 with n <= 200: 243 trees, all pass
+Theorem O: D(a1; 1^k) checked for every k = 1..98 with a1 = w, 1, 2 and the largest a1 with n <= 200: 358 trees, all pass
+Corollary R1: every (b,j,d,e), d and e odd, with n <= 200 at a1 = w and w+1: 6289 size patterns, all pass
+Theorem R with identity rounds (family P+): every member with n <= 30 and at most 3 rounds: 2070 combs, all pass
+Theorem R: 30000 random members (k <= 14, up to 6 rounds, random permutations) with n <= 200, all pass
+Corollary C1 (sizes s, t, s+3z; labels 2,3,4): every (s,t,z) with n <= 200 at a1 = w, w+1, w+7, two move orders: 318500 combs, all pass
+Theorem C: 20000 random caravans (k <= 12, moves Z, R(a,b), B(a) in random order) with n <= 200, all pass
+Corollary C3: 20000 random size assignments (k <= 12) with n <= 200, all pass
+Lemma C: 20000 random caravans with arbitrary permutation moves, n <= 200, all pass
+(a) 4457 generated pairs (S,w) compared with the exact least w: 0 contradictions
+(b) 60 of 60 sampled pairs confirmed by CP-SAT with exactly w fillers
+K3: every D(a1;p,q), a1>=p>=q>=1, n<=200: 210738 trees, all verified growth placements rooted at the largest hub
+EQ: every D(a1;a^d), d>=1, a>=1, a1>=d-1, n<=200: 69303 parameter triples, all verified

@@ -1,0 +1,10 @@
+n=10 rule=9 permissive: NONE (exhaustive)
+n=10 rule=33 permissive: FOUND labels 10 1 8 3 2 6 5 4 7 9
+n=10 rule=7 permissive: FOUND labels 10 1 4 6 7 2 9 5 8 3
+n=17 rule=5 permissive: FOUND labels 3 11 4 10 5 9 6 7 8 12 2 13 1 17 16 15 14
+n=18 rule=17 permissive: NONE (exhaustive)
+n=18 rule=17 permissive: NONE (exhaustive)
+n=18 rule=33 permissive: FOUND labels 18 1 17 2 15 3 11 13 8 7 4 14 5 12 6 16 9 10
+n=18 rule=33 permissive: FOUND labels 16 8 15 9 5 3 6 4 7 2 17 1 18 14 13 12 11 10
+n=18 rule=35 permissive: NONE (exhaustive)
+n=14 rule=7 permissive: NONE (exhaustive)

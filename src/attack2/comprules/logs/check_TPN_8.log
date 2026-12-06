@@ -1,0 +1,5 @@
+Rule T: applications with hyp 1 and 2: 1150684  not growth: 0
+Rule T: hyp 1 without hyp 2: 159096  of which growth: 0
+Rule P: applications: 146756  not growth: 0  tree statement wrong: 0
+Rule N: applications: 252187  not growth: 0  tree statement wrong: 0
+Rule N: u >= 0 not admissible: 10506  of which growth: 0  (clean cuts with u < 0: 659 )

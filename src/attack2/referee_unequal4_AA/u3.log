@@ -1,0 +1,8 @@
+('U3', 'A=3', 'nonuniform d', 'ok') 165
+('U3', 'A=3', 'uniform d', 'ok') 63
+('U3', 'A=4', 'nonuniform d', 'ok') 153
+('U3', 'A=4', 'uniform d', 'ok') 33
+
+real	0m0.748s
+user	0m0.729s
+sys	0m0.012s

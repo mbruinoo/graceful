@@ -1,0 +1,7 @@
+Rule B: applications (valid design, t=2..5, p<=7): 143752  not growth: 0  tree statement wrong: 0
+Rule B, t=2, p<=6: assignments with condition 1: 5914  without condition 2: 2936  of which growth: 0
+Rule D: applications: 2184  failures: 0
+F3: pairs of placements p,q<=5: 361  graceful trees: 361  growth: 28  growth with T' not a star centred at v': 0
+F3: first failure (f | g | labelling): ('0-1', '0-2 1-2', '0-5 1-5 0-3 2-4 2-3')
+F3: pairs with T' a star centred at 0: 76  of which "growth <=> mirror condition of Rule D with w=p": 76
+Proposition 1: C on 63 staircases, P 2604 applications, T 13908 applications; results that are not staircases: 0
