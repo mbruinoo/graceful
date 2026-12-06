@@ -446,6 +446,17 @@ instance against the definition. Every new formula found goes in there.
 * Still running: helpers a3family, a4family (explicit all-J cores). No report yet.
 * Launched (Opus): literature3: prior work for §21 (unequal hubs, row insertion) and §22 (core lemma, one more stem).
 
+### Helper a4family (Opus), returned 6 Dec: explicit core, A=4, every odd J >= 5 (q=2)
+
+* Report `src/attack2/explore/a4family/REPORT.md`. Explicit q=2 core (both leaves on the hub's side, four co-length
+  layers; leaves split into an odd pairing and an even pairing = 2 x Family 1 of Thm 20.8, or 2 x a new
+  "reverse-hooked" table R for J = 3 mod 4). Would give S(J,4,M) centre-0 for every odd J >= 5, M >= 2.
+  Argument written, not refereed. No q=1 family (impossibility notes and partial structure kept in the report).
+  Even J open.
+* Coordinator: own implementation written from the report text (`explore/a4family/coord_a4.py`) + own tree
+  checker: odd J = 5..601, M in {2,3,4,7,11}, 1495 placements, no failure.
+* Sent to referees O (Opus) and P (Sonnet).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
