@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 25** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 26** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -791,6 +791,14 @@ length 5) has a centre-0 growth placement for 3 <= J <= 47. No formula for an in
 all-leaves-below needs 3 | J; Theorem 22.8's skeleton cannot give M = 1. Residual puzzle for u1 = i, u3 = 2J-1-i
 stated, unsolved. Coordinator: own checker from the tree definition (labels 0..5J once, lengths 1..5J once,
 strictly decreasing along each leg) passes all 25 stored J. README: paragraph added after Theorem 22.16.
+
+### Unit 17 (run 26), 6 Dec 09:51 UTC
+
+* Helpers launched: unequal4 (Opus; seam insertion / rows on a subset of hubs for the A = 4 placements, i.e. unequal
+  hub sizes at stem length 4, dir explore/unequal4); a3bool (Opus; third attempt at A = 3 with a Boolean
+  cell-assignment model, skeleton + residual puzzle, dir explore/a3bool); referee_count_A (Opus; referee of the
+  counting arguments in m1a4 §2, a6 §1 and §3, and the a3two same-side-leaf bound, dir src/attack2/referee_count_A).
+* Self: bookkeeping only (unit 16 hand-backs were processed just before this unit fired).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

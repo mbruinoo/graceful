@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:25, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:26, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -188,7 +188,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Stems of length 6: a layered skeleton by formula", result:"Dead end, recorded. The tidy layout that solved stems of length 4 cannot work for length 6: the solver proves it impossible for 3 to 8 stems (9 and 13 undecided). A counting argument shows why: longer stems leave less room for the leaves to reach upward. Longer stems need a different layout."},
    {model:"Opus", status:"done", task:"Hub size 1 at stem length 4 (spiders with legs of length 5): a formula", result:"No formula. But explicit placements now exist for every number of legs up to 47 (was 22, 24, 26), each checked twice from the tree definition. Counting arguments show why the tidy layouts fail here; a different shape is needed."},
-   {model:"Sonnet", status:"done", task:"Audit: rebuild the length-4 theorems from the README text alone", result:"Every construction works exactly as printed; no mathematical error. It found stale and loose wording (old \"no formula yet\" lines, one wrong bound, a count that did not say what was counted); all fixed in the README."}]}
+   {model:"Sonnet", status:"done", task:"Audit: rebuild the length-4 theorems from the README text alone", result:"Every construction works exactly as printed; no mathematical error. It found stale and loose wording (old \"no formula yet\" lines, one wrong bound, a count that did not say what was counted); all fixed in the README."}]},
+ {id:17, when:"6 Dec 09:51", title:"Unequal hubs at stem length 4, a third run at length 3, and a referee for the counting arguments",
+  summary:"Three independent pieces. One helper tries to give the length-4 trees hubs of different sizes, the way section 21 did for length 2. One makes a third attempt at stems of length 3 with a different solver model, aiming for a fixed skeleton plus a small leftover puzzle. One referees the counting arguments from last hour that explain why the tidy layouts fail.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Opus", status:"running", task:"Unequal hub sizes at stem length 4: insert rows on a subset of hubs", result:""},
+   {model:"Opus", status:"running", task:"Stems of length 3, third attempt: Boolean solver model, skeleton plus leftover puzzle", result:""},
+   {model:"Opus", status:"running", task:"Referee: the counting arguments behind last hour's dead ends", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
