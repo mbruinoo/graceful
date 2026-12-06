@@ -1096,6 +1096,22 @@ J = 2, 5 mod 6; cite Lemma 22.22. R_J also has no solution at J = 7.
 README updated. Report: `src/attack2/referee_bp3_LL/REPORT.md`. A second
 referee for Lemmas A, B is still owed before they are written as Proved.
 
+### Helper confF (Opus), returned 6 Dec (launched unit 24)
+
+Conjecture F not settled in full. Written, not refereed: Folding Lemma
+(a marked permutation of [1,n] folds to a centrally symmetric one of
+[1,2n]), Block Lemma; Theorem 1: F(p,q) for every odd p >= 2q-1 (families
+A, B); Theorem 2: even p >= 6q-2 and even 2q <= p <= (8q-8)/3 (families
+C, D, E). Open: p < 2q-1 off the known lines (all of q > p+1), even p in
+((8q-8)/3, 6q-2). Computer catalogue of 67 block families covers more of
+the grid (p, q <= 150: 5,009 written, 11,892 catalogue, 5,749 open).
+Literature: by Nordh Thm 15, F is a case of his open Conjectures 8, 10
+(perfect extremal Skolem sets). Dead ends in the report. Coordinator: own
+folding code, families A and B from the tables, odd p < 200, q <= 60:
+4,330 builds, jumps exactly F(p,q), every odd p >= 2q-1 covered.
+Large enumeration outputs (d7_*.txt, types_K*.txt, > 300 KB) not
+committed. Next: two referees for Folding/Block Lemma and Theorems 1, 2.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

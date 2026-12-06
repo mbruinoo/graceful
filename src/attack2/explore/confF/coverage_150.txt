@@ -1,0 +1,152 @@
+rows q = 150..1, columns p = 0..150; A..E = families A..E; o = earlier proved cases;
+c = catalogue family; . = not covered
+150 o...........................c..c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccc.ccccc.c.ccccccccccccccccccccccccc.ccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.c.ccc.c.ccoo
+149 o............................ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccccc.c.ccc.ccccccccccccccccccccccccc.ccc.ccccc.c.ccc.c...ccc.c.ccc...ccc.c..cc...cccooc
+148 o..............................c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccccccccccccccccccccccccccccccccccccccc.ccccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.ccc.c.ccc.oocc
+147 o..........................cc..c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccc.c.ccccccccccccccccccccccccccccccc.c.ccccc.ccc.ccccccc.c.ccc...ccc.c.ccc.c.ccc.coocc.
+146 o..................c.......c.ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccccccc.c.ccccccccccccccccccccccccc.c.ccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccc.c.ccc.c.oocccc
+145 o..................c.........c.c.c.c.c.c...c.c.c.c.c.c.c.c.ccccc..cccccccccccccccccccccccccccccc.ccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c..cc...ccc.c.coo...cc
+144 o..................c.......ccc.c.c.c.c.c...c.c.c.c.c.c.c.ccccc.c.c.ccccccccccccccccccccccccccccc.ccc.ccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.
+143 o..................c.........ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccccc.c.ccccccccccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c..cc...ccc.c.cccooccccccc
+142 o..........................c.c.c...c.c.c.c.c.c.c.c.c.c.c.c.cccccc.cccccccccccccccccccccccccccccc.c.ccccc.ccc.ccccccc.c.ccc.c.ccc.c.ccc.c.ccc.ooccc.c.cc
+141 o..........................ccc.c.c.c.c.c.c.c.c.c.c...c.c.ccccc.ccc.c.ccccccccccc.ccccccccccccc.c.ccc.c.ccccc.ccc.c.c.ccc.c..cc.c.ccc.c.ccc.coocc.c..cc.
+140 o............................c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccc.c.ccccccccccccccccccccccccccccccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.c.ccc.c.oocccccccccc
+139 o.........................c..c.c.c...c...c.c.c.c.c.c.c.ccc.cccccc.cccccccccccccccccccccccccc.ccc.ccccc.c.ccc.c.c.ccc.c..cc...ccc.c.ccc...coo.c..cc...cc
+138 o..........................ccc.c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.c.c.ccccccccccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.
+137 o............................c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccc.ccccc.ccccccccccccccccccccccc.c.ccccc.ccc.ccccccc.c.ccc...ccc.c.ccc...cccooc.ccc.ccccccc
+136 o........................ccc.c.c.c...c.c.c.c.c.c.c.c.c.ccc.c.cccc.cccccccccccccccccccccccc.c.ccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.cc
+135 o........................c.ccc.c.c.c.c.c.c.c.c.c.c.c.c.ccccc.c.ccc.ccccccccccccccccccccccccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.c.ccc.coocc...ccc.c..cc.
+134 o..........................c.c.c.c.c.c.c.c.c.c.c.c.c.ccccc.ccc.c.ccccccccccc.ccccccccccccccc.ccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccc
+133 o........................ccc.c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.cccccc.cccccccccccccccccccccc.ccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc...ccc.c..oo...ccc.c..cc...cc
+132 o..........................c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.c.ccccccccccccccccccccccc.c.ccccc.ccc.ccccccc.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.ccc.
+131 o................c.......c.c.c.c.c.c.c.c.c.c.c.c.c.c.ccccc.c.c.ccccccccccccccccccccccccc.ccc.c.ccccc.ccc.c.c.ccc.c.ccc...ccc.c..ccooccccccc.ccc.ccccccc
+130 o................c.......ccc.c.c.c.c...c.c.c.c...c.ccc.ccccccccccccccccccccccccccccccccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.ccc.c.cc
+129 o................c.........c.c.c...c.c.c.c.c.c.c.c.ccc.ccccc.c.ccccccccccccccccccccccccc.ccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.c.ccc.coocc.c..cc...ccc.c..ccc
+128 o................c......c..c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.ccc.ccccccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccccccccc
+127 o........................ccc.c.c.c.c.c.c.c.c.c.c.c.ccc.c.ccccccccccccccccccccccccccc.c.ccccc.ccc.ccccccc.c.ccc...ccc.c..cc...coo.c..cc...ccc.c..ccc.ccc
+126 o........................c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.c.ccccc.ccccccccccccccccccccc.ccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.cccccccccc
+125 o......................ccc.c.c.c.c.c.c.c.c.c.c.c.c.ccccccc.c.c.ccccccccccccccccccccccc.c.ccc.c.ccccc.c.ccc...ccc.c..cc...cccooc.ccc.ccccccc.ccc.ccccccc
+124 o......................c.ccc.c.c.c...c.c.c.c.c.c.ccccc.ccccccccccccccccccccccccccc.c.ccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.ccc.c.cccccccc
+123 o........................c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccccc.ccccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.ccc.coocc...ccc.c..cc...cccccc.ccc
+122 o......................ccc.c.c.c.c.c.c.c.c.c.c.c.c.ccccc.c.ccccccccccccccccccccccc.ccccc.ccc.ccccccc.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccc
+121 o........................c.c.c.c.c.c.c.c.c.c.c.c.ccccccccccccccccccccccccccccccc.ccc.c.ccccc.ccc.c.c.ccc.c..cc...ccc.c..oo...ccc.c..cc...cccccc.ccc.ccc
+120 o......................c.c.c.c.c.c.c.c.c.c.c.c.ccc.ccc.c.ccccccccccc.ccccccccccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.cccccccccccccccc
+119 o......................ccc.c.c.c.c.c.c.c.c.c.c.ccc.ccccccc.ccccccccccccccccccccc.ccccc.c.ccc.c.c.ccc.c..cc...ccc.c..ccooccccccc.ccc.ccccccc.ccc.ccccccc
+118 o........................c.c.c.c.c.c.c.c.c.c.c.ccccc..cccccccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.ccc.cccccccccccccccc
+117 o.....................c..c.c.c...c.c.c.c.c.c.c.ccc.c.c.ccccccccccccccccccccccc.ccccc.ccc.ccccccc.c.ccc...ccc.c.ccc.coocc.c..cc...ccc.c..ccc.ccccccc.ccc
+116 o......................ccc.c.c.c.c.c.c.c.c.c.c.ccc.ccccc.ccccccccccccccccccccccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccccccccc
+115 o..............c.......c.c.c.c.c.c.c.c.c.c.c.c.cccccc.cccccccccccccccccccccc.c.c.ccc.c.ccccc.c.ccc.c.ccc.c..cc...coo.c..cc...ccc.c..ccc.ccccccc.ccc.ccc
+114 o..............c.....ccc.c.c.c.c.c.c.c.c.c.c.ccccc.ccc.c.ccccccccccccccccccc.ccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.cccccccccccccccccccccc
+113 o..............c.....c.c.c.c.c.c.c.c.c.c.c.c.c.ccc.c.ccccccccccc.ccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c..cc...cccooc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccc
+112 o......................c.c.c.c.c.c.c.c.c.c.c.c.cccccc.cccccccccccccccccccc.ccccc.ccc.ccccccc.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.cccccccccccccccccccccccc.c
+111 o....................ccc.c.c.c.c.c.c.c.c.c.c.ccccc.c.c.ccccccccccccccccccccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccc.coocc...ccc.c..cc..ccccccc.ccc.ccccccc.ccc
+110 o......................c.c.c.c.c.c.c.c.c.c.ccc.ccc.ccccccccccccccccccccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccccccccccccc.c
+109 o....................c.c.c.c.c...c.c.c.c.c.ccc.c.cccc.cccccccccccccccccc.ccccc.c.ccc.c.c.ccc.c..cc...ccc.c..oo...ccc.c..cc...cccccc.ccc.ccccccc.ccccccc
+108 o....................ccc.c...c.c.c.c.c...c.ccccc.c.ccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.cccccccccccccccccccccc.ccccc
+107 o......................c.c.c.c.c.c.c.c.c.c.ccc.ccc.c.ccccccccccccccccccccccc.ccc.ccccccc.c.ccc...ccc.c..ccooccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccc
+106 o...................cc.c.c.c.c.c.c.c.c.c.c.ccc.ccccccccccccccccccccccccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.cccccccccccccccccccccc.ccccccccc
+105 o....................ccc.c.c.c.c.c.c.c.c.c.ccccccc.c.ccccccccccccccccc.c.ccc.c.ccccc.c.ccc...ccc.c.ccc.coocc.c..cc...cccccc.ccc.ccccccc.ccc.ccccccc.ccc
+104 o....................c.c.c.c.c.c.c.c.c.c.ccccc.c.c.ccccccccccccccccccccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccccccccccccccc.ccccc
+103 o..................ccc.c.c.....c.c.c.c.c.c.ccccccccccccccccccccccccc.ccc.ccccc.c.c.ccc.c.ccc.c..cc...coo.c..cc...ccc.c..ccc.ccccccc.ccc.ccccccccccccccc
+102 o..................c.c.c.c.c...c.c.c.c.c.c.ccccc.c.ccccccccccccccccccccc.ccc.ccccccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.cccccccccccccccccccccccc.ccccccccc
+101 o....................c.c.c.c.c.c.c.c.c.c.ccccc.ccc.ccccccccccccccccc.c.ccccc.ccc.c.c.ccc.c..cc...cccooc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccc.ccccccccccc
+100 o............c.....ccc.c.c.c.c.c.c.c.c.ccc.c.ccccccccccccccccccccc.c.ccc.c.ccccc.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.cccccccccccccccccccccccccccccccccccccc
+ 99 o............c.......c.c.c.c.c.c.c.c.c.ccc.c.ccccccccccc.ccccccccccccc.c.ccc.c.c.ccc.c..cc.c.ccc.coocc...ccc.c..ccc.ccccccc.ccc.ccccccc.ccccccccccc.ccc
+ 98 o............c.....c.c.c.c.c.c.c.c.c.c.ccccccc.c.ccccccccccccccccccc.ccccc.c.c.ccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccccccccc.ccccccccccc.ccc.c
+ 97 o..................ccc.c.c.c.c.c.c...c.ccc.ccccccccccccccccccccc.ccc.ccc.ccccccc.c.ccc...ccc.c..oo...ccc.c..cc..ccccccc.ccc.ccccccccccccccccccccccccccc
+ 96 o..................c.c.c.c...c.c.c.c.c.ccc.ccccccccccccccccccccc.c.ccccc.ccc.c.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.c.cccccccccccccccccc.ccccccccccc.ccc.ccccc
+ 95 o.................cc.c.c.c.c.c.c.c.c.c.ccccc.c.ccccccccccccccccc.ccc.c.ccccc.c.ccc...ccc.c..ccooccccccc.ccc.ccccccc.ccc.ccccccc.ccccccccccc.ccc.ccccccc
+ 94 o..................c.c.c.c.c.c.c.c.c.ccccccccccccccccccccccccccccc.c.ccc.c.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.cccccccccccccccccc.ccccccccccccccccccccccccc
+ 93 o..................c.c.c.c.c.c.c.c.c.c.ccc.c.ccccccccccccccccccc.ccccc.c.c.ccc.c.ccc.c.ccc.coocc.c..cc...cccccc.ccc.ccccccc.ccccccccccc.ccc.ccccccc.ccc
+ 92 o................ccc.c.c.c.c.c.c.c.c.c.ccccccccccccc.ccccccccccc.ccc.ccccccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccccccccccccccc.ccc.ccccccc.ccc.c
+ 91 o................c.c...c.c.c.c.c.c.c.ccc..cccccccccccccccccc.c.ccccc.ccc.c.c.ccc.c..cc...coo.c..cc...cccccc.ccc.ccccccc.ccccccccccccccccccccccccccccccc
+ 90 o..................c.c.c.c.c.c.c.c.ccc.c.c.ccccccccccccccccc.ccc.c.ccccc.c.ccc.c.ccc.c.ccooc.ccc.c.ccc.cccccccccccccccccccccccccc.ccc.ccccccc.ccc.ccccc
+ 89 o................ccc.c.c.c.c.c.c.c.ccc.ccccc.ccccccccccccccccc.c.ccc.c...ccc.c..cc...cccooc.ccc.ccccccc.ccc.ccccccc.ccccccccccc.ccc.ccccccc.ccc.ccccccc
+ 88 o..................c.c.c.c.c.c.c.c.cccccc.cccccccccccccccc.c.ccccc.c.c.ccc.c.ccc.c.ccc.ooccc.c.ccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccc
+ 87 o................c.c.c.c.c.c.c.c.c.ccc.ccc.ccccccccccccccccc.ccc.ccccccc.c..cc.c.ccc.coocc...ccc.c..ccc.ccccccc.ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc
+ 86 o................ccc.c.c.c.c.c.c.c.ccc.c.ccccccccccccccccc.ccccc.ccc.c.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.c
+ 85 o................c.c.c.c.c.c.c.c.c.cccccc.cccccccccccccc.ccc.c.ccccc.c.ccc...ccc.c..oo...ccc.c..ccc.ccccccc.ccccccccccccccccccccccccccccccccccccccccccc
+ 84 o..........c....cc.c.c.c.c.c.c.c.ccccc.c.ccccccccccccccccc.c.ccc.c.c.ccc.c.ccc.c.ccooc.ccc.c.cccccccccccccccccccccccc.ccc.ccccccc.ccc.ccccccc.ccccccccc
+ 83 o..........c.....c.c.c.c.c.c.c.c.c.ccc.ccccccccccccccccc.ccccc.c.c.ccc...ccc.c..ccooccccccc.ccc.ccccccc.ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccc
+ 82 o................c.c.c.c.c.c.c.c.c.c.ccccccccccccccccccc.ccc.ccccccc.c.ccc.c.ccc.ooccc.c.ccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ 81 o..............ccc.c.c...c.c.c.c.ccc.c.ccccccccccccccc.ccccc.ccc.c.c.ccc.c.ccc.coocc.c..cc...cccccc.ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc
+ 80 o..............c.c.c.c.c.c.c.c.ccc.ccc.ccccccccccccccccc.c.ccccc.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccc.ccc.ccccccc.ccc.ccccccc.ccccccccccccccc.c
+ 79 o................c.c.c.c.c.c.c.ccc.ccccccccccccccccc.c.c.ccc.c.c.ccc.c..cc...coo.c..cc...cccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ 78 o..............ccc.c.c.c.c.c.c.ccccccc.ccccc.ccccccc.ccccc.c.c.ccc.c.ccc.c.ccooc.ccc.c.cccccccccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccccccccc
+ 77 o................c.c.c.c.c.c.c.ccc.c.c.ccccccccccccc.ccc.ccccccc.c..cc...cccooc.ccc.ccccccc.ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc
+ 76 o..............c.c.c.c.c.c.c.c.ccccccccccccccccccc.ccccc.ccc.c.c.ccc.c.ccc.ooccc.c.ccc.cccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccco
+ 75 o..............c.c.c...c.c...c.ccccc.ccccccccccccccc.c.ccccc.c.ccc.c.ccc.coocc...ccc.c..ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAE
+ 74 o..............c.c.c.c.c.c.c.ccccc.ccccccccccccccc.c.ccc.c.c.ccc.c.ccc.c.oocccccccccccccccccccccccccc.ccccccc.ccc.ccccccc.ccc.ccccccccccccccccccccoAEAE
+ 73 o.............cc.c.c.c.c.c.c.c.c.ccccccccccccccc.ccccc.c.c.ccc...ccc.c..oo...ccc.c..ccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccoAEAEAE
+ 72 o..............c.c.c.c.c.c.c.c.c.ccccccccccccccc.ccc.ccccccc.c.ccc.c.ccooc.ccc.c.cccccccccccccccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAE
+ 71 o..............c.c.c.c.c.c.c.ccccc.ccccc.ccccccccccc.ccc.c.c.ccc.c..ccooccccccc.ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAE
+ 70 o............ccc.c.c.c.c.c.ccc.ccccccccccccccccc.c.ccccc.c.ccc.c.ccc.ooccc.c.cccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAE
+ 69 o........c...c.c.c.c.c.c.c.ccc.ccccccccccccccc.c.ccc.c.c.ccc.c.ccc.coocc.c..cc.cccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAE
+ 68 o........c.....c.c.c.c.c.c.ccccc.ccccccccccccccccc.c.c.ccc.c.ccc.c.oocccccccccccccccccccccccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAE
+ 67 o............ccc.c.c.c.c.c.ccccccccccccccccc.ccc.ccccccc.c..cc...coo.c..cc.c.cccccc.ccc.ccccccccccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAE
+ 66 o............c.c.c.c.c.c.c.ccc.c.ccccccccccccccc.ccc.c.c.ccc.c.ccooc.ccc.c.cccccccccccccccccc.ccc.ccccccc.ccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAE
+ 65 o............c.c.c.c.c.c.c.ccccccccccccccccc.c.ccccc.c.ccc...cccooc.ccccccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAE
+ 64 o............c.c.c.c.c...ccc..cccccccccccc.c.ccc.c.c.ccc.c.ccc.ooccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAE
+ 63 o............c.c.c.c.c.c.c.c.c.ccccccccccccccc.c.c.ccc...ccc.coocc.c.cccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAE
+ 62 o...........cc.c.c.c.c.c.c.ccccccccccccccccc.ccccccc.c.ccc.c.oocccccccccccccccccccccc.ccc.ccccccc.ccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAE
+ 61 o............c.....c.c.c.cccc.cccccccccc.ccc.ccc.c.c.ccc.c..oo.c.ccc.c..ccc.ccccccccccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAE
+ 60 o............c.c...c.c.ccc.ccccccccccccc.c.ccccc.c.ccc.c.ccooc.ccc.c.cccccccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAE
+ 59 o..........ccc.c.c.c.c.ccc.c.ccccccccccc.ccc.c.c.ccc.c..ccooccccccc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAE
+ 58 o..........c.c.c.c.c.c.ccccccccccccccccccc.c.c.ccc.c.ccc.ooccc.c.cccccccccccc.ccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAE
+ 57 o............c.c.c.c.c.ccc.c.ccc.ccccccc.ccccccc.c.ccc.coocc.c..ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAc
+ 56 o..........c.c.c.c.c.c.ccc.ccccccccccccc.ccc.c.c.ccc.c.oocccccccccccccccccccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA.A.
+ 55 o..........c.c...c.c.c.c.ccccccccccc.c.ccccc.c..cc.c.coo.c..cc..ccccccc.ccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA.AcAc
+ 54 o..........c.c.c.c.c.ccc.c.ccccccccc.ccc.c.c.ccc.c.ccooc.ccc.c.cccccccccc.ccccccc.ccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcA.
+ 53 o......c...c.c.c.c.c.c.ccc.ccccccccccc.c.c.ccc.c.cccooc.ccc.ccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcA.AcAcAcAc
+ 52 o..........c.c.c.c.c.c.ccccccccccc.c.ccccccc.c.ccc.ooccc.c.cccccccccc.ccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcA.AcA.AcAc
+ 51 o.........cc.c.c.c.c.ccccccccccccccc.ccc.c.c.ccc.coocc...cccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcAcAcA.AcA.
+ 50 o..........c.c.c.c.ccc.c.ccc.ccccc.ccccc.c.ccc.c.oocccccccccccccccccccccc.ccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA.AcAcA.AcAcAcAcAcA.
+ 49 o..........c.c.c.c.ccccccccccccc.ccc.c.c.ccc.c..oo...cccccc.ccc.ccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA.AcA.AcAcAcA.AcAcAcAc
+ 48 o........ccc.c.c.c.ccccccccccccccc.c.c.ccc.c.ccooc.ccc.cccccccccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcA.AcA.AcAcAcA.AcAc
+ 47 o........c.c.c.c.c.ccc.ccccccccc.ccccccc.c..ccooccccccc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA.A.AcA.AcAcAcA.AcA.AcAcAcA.
+ 46 o........c.c...c.c.c.ccccccccccc.ccc.c.c.ccc.ooccc.c.cccccccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAEA.AcAcAcA.AcA.AcAcAcA.AcA.AcAc
+ 45 o........c.c.c.c.c.c.ccccccccc.ccccc.c..cc.coocc.c..ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcA.AcAcAcA.AcA.AcAcAcA.AcA.
+ 44 o........c.c.c.c.ccccccccccccccc.c.c.ccc.c.oocccccccccccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcA.AcAcAcAcAcA.AcAcAcA.AcA.AcAcAcAc
+ 43 o........c.c.c.c.c.ccccccccc.c.c.c.ccc...coo.c..ccc.ccccccccccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcA.AcA.AcAcAcAcAcA.AcAcAcA.AcA.AcAc
+ 42 o........c.c.c...c.ccccccccc.ccccccc.c.ccooc.cccccccccccc.ccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcAcAcA.AcA.AcAcAcAcAcA.AcAcAcA.AcA.
+ 41 o........c.c.c.c.ccc.ccccccc.ccc.c...cccooc.ccc.ccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAEA.AcAcA.AcAcAcAcAcA.AcA.AcAcAcAcAcAcAcAcAcAc
+ 40 o.......c....c.ccccccccccc.ccccc.c.ccc.ooccc.c.cccccc.ccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEAEA.AcA.AcAcAcA.AcAcAcAcAcA.AcA.AcAcAcAcAcA.AcAc
+ 39 o........c.c.c.ccc.ccccccccc.c.c.ccc.coocc...cccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcA.AcA.AcAcAcA.AcAcAcAcAcA.AcA.AcAcAcAcAcA.
+ 38 o....c...c.c.c.ccccccccccc.c.c.ccc.c.oocccccccccccccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEA.A.AcA.AcAcAcA.AcA.AcAcAcAcAcAcAcAcAcAcAcAcAcAcAcAc
+ 37 o......c.c.c.c.c..cccccc.ccccccc.c..oo...cccccc.ccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAEA.AcAcAcA.AcA.AcAcAcA.AcA.AcAcAcA.AcAcAcAcAcA.AcA.A.Bc
+ 36 o......c.c.c.c.c.ccc.ccc.ccc.c.c.ccooc.cccccccccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAcAcAcAcA.AcAcAcA.AcA.AcAcAcA.AcA.AcAcAcA.AcAcA.AcA.BcBcB.
+ 35 o......c.c.c.c.ccccccccccccc.c..ccooccccccc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAEAcA.AcAcAcAcAcA.AcAcAcA.AcAcAcAcAcAcAcAcAcAcAcA.AcBcBcB.BcB.
+ 34 o......c.c.c.ccccccccccc.c.c.ccc.ooccc.cccccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEAEAcAcA.AcA.AcAcAcAcAcA.AcAcAcA.AcA.AcAcAcA.AcA.AcBcBcB.BcBcBcBc
+ 33 o......c...c.c.ccccccc.c.c.ccc.coocc.c..ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEAcAcAcAcAcAcA.AcA.AcAcAcAcAcA.AcAcAcA.AcA.A.AcA.BcBcB.BcB.BcBcBcBc
+ 32 o......c.c.c.c.ccccccccccccc.c.oocccccccccccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEAEA.AcAcA.AcAcAcAcAcA.AcAcAcAcAcAcAcAcAcAcAcA.AcBcBcBcBcB.BcBcBcB.BcB.
+ 31 o......c.c...ccccccc.ccc.c...coo.c..ccc.ccccccccccccccccccccoAEAEAEAEAEAEAEAEAEAEA.AcA.AcAcAcA.AcAcAcAcAcA.AcA.AcAcAcAcAcA.A.BcBcB.BcB.BcBcB.B.BcB.BcBc
+ 30 o......c.c.ccc.ccccccccc.c.ccooc.cccccccccccccccc.ccccccccoAEAEAEAEAEAEAEAEAEAcAcAcAcA.AcA.AcAcAcA.AcAcAcAcAcA.AcA.A.AcA.BcBcB.BcB.BcBcBcB.BcBcB.BcBcBc
+ 29 o.....cc.c.ccc.c.ccc.c...cccooc.ccc.ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAEA.A.AcA.AcAcAcA.AcA.AcAcAcAcAcAcAcAcAcA.AcBcBcB.BcBcBcBcBcB.BcB.BcBcBcBcBcB.
+ 28 o......c.c.c.ccccc.c.c.ccc.oocccccccccccccccccccccccccoAEAEAEAEAEAEAEAEAEA.AcAcAcA.AcA.AcAcAcA.AcA.AcAcAcA.AcAcA.BcBcB.BcB.BcBcB.BcBcB.B.BcBcB.BcBcBcBc
+ 27 o........c.c.ccccccccccc.coocc..ccccccccccc.ccccccc.oAEAEAEAEAEAEAEAEAcAcAcAcA.AcAcAcA.AcA.AcAcAcA.AcA.AcAcA.BcBcBcBcB.BcBcBcB.BcB.B.BcBcBcBcB.BcBcBcBc
+ 26 o....c.c.c.ccccccccc.c.c.oocccccccccccccc.ccccccccoAEAEAEAEAEAEAEAEAcA.AcAcAcAcAcA.AcAcAcAcAcAcAcAcAcA.AcBcBcB.BcB.BcBcBcB.BcB.BcBcBcB.BcBcBcBcBcB.BcB.
+ 25 o....c...c.ccccc.ccc.c..oo...cccccccccccccccccccoAEAEAEAEAEAEAEAEAcAcA.AcA.AcAcAcAcAcA.AcAcAcA.AcA.A.BcBcB.BcB.BcBcB.B.BcBcB.BcBcB.BcBcBcBcBcBcBcBcBDBD
+ 24 o....c.c.ccccccc.c.c.ccooc.cccccccccc.ccccccc.oAEAEAEAEAEAEAEAcAcAcAcAcAcA.AcA.AcAcAcAcAcA.A.AcAcBcBcB.BcBcBcBcBcB.BcB.BcBcBcBcBcB.BcBcBcBcBcBDBDBDBDBD
+ 23 o....c.c.c.ccccc.c.cccooccccccccccc.ccccccc.oAEAEAEAEAEAEAEA.AcAcA.AcAcAcAcAcAcAcAcAcAcAcAcAcBcBcB.BcB.BcBcBcBcBcB.BcBcBcB.BcB.BcBcBcB.BDBDBDBDBDBDBDBD
+ 22 o....c.c.ccccccccccc.oocccccccccccccccccccoAEAEAEAEAEAEAEA.AcA.AcAcAcA.AcAcAcAcAcA.AcA.A.BcBcBcBcB.BcBcBcB.BcBcB.BcBcB.BcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBD
+ 21 o....c.c.ccccccc.c.cooccccccccc.ccccccc.oAEAEAEAEAEAEAcAcAcAcA.AcA.AcAcAcA.AcAcA.AcA.BcBcB.BcB.BcBcBcB.BcB.BcBcBcBcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBDBDBDBD
+ 20 o....c.ccccccccc.c.oocccccccc.ccccccc.oAEAEAEAEAEAEA.A.AcA.AcAcAcAcAcAcAcAcAcA.AcBcBcB.BcB.BcBcBcB.BcBcBcBcBcB.BcB.BcBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBD
+ 19 o......c.ccc.c.c.coo.c.cccccccccccccoAEAEAEAEAEAEA.AcAcAcA.AcA.AcAcAcA.AcA.AcBcBcB.BcBcBcBcB.B.BcBcB.BcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBCBCBC
+ 18 o....c.c.ccc.c.ccooc.cccc.ccccccccoAEAEAEAEAEAcAcAcAcA.AcAcAcA.AcA.A.AcA.BcBcB.BcB.BcBcBcBcBcB.BcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBC
+ 17 o....c.cccccccccooccccc.ccccccc.oAEAEAEAEAEAcA.AcAcAcAcAcAcAcAcAcA.AcBcBcBcBcB.BcBcBcB.BcB.BcBcBcB.BDBDBDBDBDBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBC
+ 16 o..c.c.ccc.c.c.oocccc.ccccccccoAEAEAEAEAEAcAcA.AcA.AcAcAcAcAcA.A.BcBcB.BcB.BcBcBcB.BcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+ 15 o..c.c.c.ccc.cooccc.ccccccc.oAEAEAEAEAcAcAcAcAcAcA.AcA.A.AcA.BcBcB.BcB.BcBcBcBcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+ 14 o..c.ccccc.c.oocccccccccccoAEAEAEAEA.AcAcA.AcAcAcAcAcA.AcBcBcB.BcBcBcBcBcB.BcB.BcBDBDBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+ 13 o....ccc.c.coo..ccccccccoAEAEAEAEA.AcA.AcAcAcA.AcAcA.BcBcB.BcB.BcBcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+ 12 o..c.ccccccoocccccccc.oAEAEAEAcAcAcAcA.AcA.AcAcA.BcBcBcBcB.BcBcBcBcBcBDBDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+ 11 o..c.ccc.cooccccccc.oAEAEAEA.A.AcA.AcAcAcA.AcBcBcB.BcB.BcBcBcB.BDBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+ 10 o..c.ccc.oocccccccoAEAEAEA.AcAcAcA.AcA.A.BcBcB.BcBcBcBcBcBDBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  9 o....c.cooccccc.oAEAEAcAcAcAcA.A.AcAcBcBcB.BcBcBcBcBDBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  8 o..c.c.oocccc.oAEAEAcA.AcAcAcAcAcBcBcB.BcB.BcBDBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  7 o..c.cooccccoAEAEAcAcA.AcA.A.BcBcBcBcBcBDBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  6 o..c.oocc.oAEA.AcAcA.AcA.BcBcBcBcBDBDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  5 o...ooc.oAEA.AcAcA.AcBcBcB.BDBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  4 o..oo.oAEA.AcA.AcBcBcBDBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  3 o.oooAoA.AcA.BcBDBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  2 oooAoA.AcBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
+  1 oACACBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBCBC
