@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 36** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 37** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1372,6 +1372,21 @@ differences; nothing about repeated jumps. Definitions of the three
 types not in the review, so "no overlap with Theorem 21.12 / 22.25"
 is the coordinator's reading of the review, not of the paper.
 
+### Unit 28 (6 Dec, 20:51 UTC): after Theorem 22.26 and the literature day
+
+State: README Theorem 22.26 Proved (unit 27, referees PP, QQ). Credits
+corrected through the day from seven literature rounds with the author
+(MathSciNet batches 1-5, ten PDFs): growth property = Horton 2003 /
+Van Bussel 2000; equal and unequal stem trees graceful = Classical
+(symmetrical / generalized banana trees); Observation D = Kotzig 1984
+(scan requested by the author from NYPL; abstract vs Van Bussel conflict
+unresolved); jump-multiset results not found in print.
+Launched (opus): bp5 (other residues of J for stems of length 3; frame
+for J = 2 mod 4), bp4pic (a human picture / fewer blocks for the
+32-block table), lit-2star (compare sections 12, 13, 20 with
+Nowakowski-Whitehead 2001 on zigzag labellings of 2-stars). No own
+computation this unit beyond bookkeeping.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1391,3 +1406,4 @@ is the coordinator's reading of the review, not of the paper.
 11. After units 19-20: (i) second referee for unequal4b Theorem B / Corollary B' (odd J <= 33) and the a3bool top-layer lemma, then README; (ii) prove the interval-support conjecture for jump multisets (would turn reach into the sum condition) or find it in the literature; (iii) a formula for the gadgets T, W, L (Conjecture G); (iv) BP_J formula for A = 3; (v) new J = 3 bases for three distinct sizes.
 12. After units 21-23: README has 21.11, 21.12, 22.21, 22.22. Open: (i) interval-support conjecture in full (helper jumps2); (ii) gadget conjecture (helper gadget2); (iii) BP_J formula (helper bp3); (iv) Theorem A3 write-up; (v) items 10, 11(v).
 13. After unit 24: README has 22.23 (gadgets {a,a+1}; Conjecture F). Open: Conjecture F (helper confF), opposite-parity pairs and triples; BP_J shift rule (helper bp4); A = 3 for J = 0, 1 mod 4 above 40 needs a top (Lemma 22.22 parity: even Delta); Proposition L3 restated then m = 3 level walk.
+14. After unit 28: (i) bp5, bp4pic, lit-2star results -> own check, referees, README; (ii) read Kotzig 1984 scan when it arrives and restate Observation D; (iii) gap-free jump conjecture, next case negatives {1,2,3} (level walk L3); (iv) picture-first explanation of Theorem 22.26 and the unequal-hub theorems for the author to speak to; (v) optional PDFs: Zhang-Cao 2026, Jordon-Mitchell 2022, Stanton-Zarnke 1973, Poljak-Sura 1982.
