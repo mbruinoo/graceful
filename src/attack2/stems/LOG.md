@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 38** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 39** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1448,6 +1448,18 @@ Report explore/bp5/REPORT.md. Four linear families with period 2 in K (J mod 8) 
 for J = 2 mod 4. Coordinator re-ran prove.py and cert5.py on A-D (all pass), check5.py at J = 38, 46, 54, 502,
 lemmaF.py to K = 120. Referees TT (opus), UU (sonnet) launched. Still open: J = 0, 1 mod 4 (even Delta, needs a
 different top), J = 10, 15 solver only.
+
+## Unit 30 (6 Dec 21:52 UTC, scheduled)
+
+State: running from earlier units: spiderEq, spiderOffset, bp4pic, referees TT and UU (bp5). Done since unit 29:
+spiderMix -> README Theorem 13A (Proved, referees RR, SS), gluing obstruction, Conjecture TB; bp5 report.
+This unit: one new opus helper, topblock2 (explicit top block at offset m for k legs of length 2, every
+k >= 2m+1; the smallest case of Conjecture TB and the missing non-window ingredient) -> explore/topblock2/.
+Own note: for legs of length 2 a top block is a pairing (u, v) of [m+1, m+2k] with the differences equal to the
+outer labels; if every leg goes down (v < u) then Sum O = Sum I - Sum O, so 3 | k(2m+2k+1): Lemma 11 with an
+offset, matching the helper's zigzag-only observation.
+Spider search beyond 37 vertices (FREE=1 spiderzig): n = 38 did not finish within its 25-minute limit, so the
+bound stays n <= 37; not pursued (a faster search would be needed).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

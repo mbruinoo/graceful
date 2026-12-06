@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:38, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:39, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -280,7 +280,12 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee RR: the new gluing rule", result:"No gap in the rule. Two statements were worded too broadly and have been narrowed: the many-legs consequence needs all legs of length 2 or more, and the limit on gluing rules out a prime count only."},
    {model:"Opus", status:"running", task:"Referee TT: the stems-of-length-3 extension", result:""},
    {model:"Sonnet", status:"running", task:"Referee UU: the same, built end to end", result:""},
-   {model:"Sonnet", status:"done", task:"Referee SS: the same, independently", result:"No gap; own code, 11,410 glued deals, and a deliberately broken version fails as it should."}]}
+   {model:"Sonnet", status:"done", task:"Referee SS: the same, independently", result:"No gap; own code, 11,410 glued deals, and a deliberately broken version fails as it should."}]},
+ {id:30, when:"6 Dec 21:52", title:"The missing piece: stacking a bundle of legs on top",
+  summary:"Since the last unit: the new gluing rule is proved and in the README (Theorem 13A), with a proof that gluing alone cannot reach every starfish. What would: showing that a big enough bundle of legs can always be dealt on top of a finished deal. One helper now attacks the smallest case, legs of length 2. The stems-of-length-3 extension (half of all stem counts) is with two referees. Equal legs, longest-legs-first and the picture for the block table are still running.",
+  self:["Wrote Theorem 13A and the top-block conjecture into the README after two referees","Checked the stems-of-length-3 extension with both certificates and sample trees","Search past 37 vertices: 38 did not finish in 25 minutes, bound unchanged"],
+  agents:[
+   {model:"Opus", status:"running", task:"An explicit way to stack any number of legs of length 2 on top of a finished deal", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
