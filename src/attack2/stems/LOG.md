@@ -608,6 +608,10 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * Status: argument written, not refereed. Not covered: k = 10 mod 12, k = 5 mod 8, k = 3 mod 4.
 * Referees S (Opus) and T (Sonnet) launched on skeleton + tables.
 
+* Referee T (Sonnet), returned 6 Dec: no gap found in any layer (reduction and all three families, endpoint arithmetic
+  written out; own tree check class k 4..120 at M = 2,3,5 plus samples to k = 1017). Presentation notes: Family III
+  block K leaf is 4k-2 for k = 9 mod 16; Family II block D starts at 5k/2. `referee_stems_T/REPORT.md`. Waiting for S.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
