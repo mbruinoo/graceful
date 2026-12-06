@@ -1227,6 +1227,38 @@ bp3 Lemmas A, B, bp4 Lemma F, index reduction, Lemma C, Theorem
 valid all-i argument, its silent assumptions checked. Not refereed by
 QQ: the Lemma 22.1 / Theorem 20.8 step. Waiting for PP.
 
+### MathSciNet, batch 4 (author, 6 Dec): citing lists and eleven reviews
+
+Jump multisets. cp:2392605 (Nordh 2008) = Brualdi-Fritscher 2014 and
+Nordh 2010 (hardness). cp:2301096 (Bebeacua et al.) = 7: Amdeberhan-
+Andrews-Ballantine 2023 (hook lengths), Rubey 2021 (ASM X-rays), Dahl
+2015 (L-rays, a different projection), Brualdi-Fritscher, Blackburn et
+al. 2010 (honeycomb arrays), Cavenagh-Wanless 2010 (transversals),
+Nordh. None is about existence for repeated jumps on an interval.
+Brualdi-Fritscher review: "construction methods, computer-generated
+data, and a number of unsolved problems" - the one paper that must be
+read in full (publisher PDF not fetchable from here; asked the author).
+Linek 2001 review: odd differences 1,3,..,2m-1 on {1..2m+1} minus a
+point (distinct values).
+
+Trees. Poljak-Sura 1982 (review): "c-symmetrical equidescendent"
+rooted trees are graceful, generalising caterpillars and symmetrical
+trees; method = re-forming a graceful tree by changing edges.
+Definitions not in the review. CONSEQUENCE: equal-hub S(J,A,M) is a
+symmetrical tree (same number of children at each level from the
+centre), so its gracefulness is Classical (Bermond-Sotteau 1976);
+whether UNEQUAL hubs fall in the c-symmetrical equidescendent class is
+open until the paper is read. Paper requested from the author
+(Ars Combin. 14 (1982) 57-66). Growth-placement property unaffected.
+Yao et al. 2009: strongly graceful, perfect matching, diameter <= 5.
+Jesintha-Sethuraman 2011: caterpillars of equal fixed diameter merged
+at an end vertex - different trees. Bell et al. 2017: oriented
+graceful (each vertex a local max or min), spiders with 3-4 legs,
+2-spiders, lobsters to 100 vertices: not a building-order property.
+Mavronicolas-Michael 2009: substitution for trees of EQUAL size, so
+not stems with hubs of different sizes. Arumugam-Bagga: algorithms
+survey, nothing on order of edges.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
