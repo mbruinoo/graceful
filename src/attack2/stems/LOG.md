@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 22** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 23** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -695,6 +695,14 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   chain); a different lower half with a compensating swap.
 * Cheap step for next unit (self): the a4even helper solved P(k) by computer to J = 152; store cores for
   J = 92, 116, 140 (k = 46, 58, 70) and beyond so the open range starts later.
+
+### Unit 14 (run 23), 6 Dec 06:51 UTC
+
+* Helpers launched: Referee X (Sonnet) on the spider-debt bound with the sharpened final inequality; helper pk4 (Opus)
+  on k = 10 mod 12 with the hole/refill chain (dir explore/pk4); helper a3rule (Opus) on a formula for A = 3
+  (dir explore/a3rule).
+* Self: `explore/a4even/store_k10.py` solves P(k) by CP-SAT for k = 10 mod 12 and stores cores that pass
+  coord_core.ok at M = 2, 3, 4, 7 in `certs_k10.jsonl`.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

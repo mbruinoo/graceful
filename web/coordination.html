@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:22, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:23, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -167,7 +167,14 @@ const UNITS=[
   agents:[
    {model:"Sonnet", status:"done", task:"Referee V: second independent check of the odd-k pairing formula", result:"No gap found in any of the six cases; 500 trees built from the definition. With both referees agreeing, the formula is now Theorem 22.14 in the README, status Proved. Stems of length 4 are now covered for every number of stems except possibly 92, 116, 140, and so on in steps of 24."},
    {model:"Opus", status:"done", task:"Referee W: check the argument that dog-ear size must grow with the number of legs", result:"The eight steps hold. The last line of algebra was stated too weakly for the numbers quoted with it; the referee gave the sharper line that the steps actually prove. Conclusion unchanged: the size needed is at least one sixteenth of the number of legs from 226 legs on. Tested on every build for 3 to 11 legs. One referee so far; a second is needed before the status changes."},
-   {model:"Opus", status:"done", task:"Pairing formula for the last missing family of even stem counts (k leaving 10 on division by 12)", result:"Not solved. One useful negative result: the design that works for the neighbouring families cannot be bent to fit this one with up to three extra exceptions, and the reason is visible (every fix in that design lands on a divisibility-by-3 condition). Three concrete next ideas are recorded."}]}
+   {model:"Opus", status:"done", task:"Pairing formula for the last missing family of even stem counts (k leaving 10 on division by 12)", result:"Not solved. One useful negative result: the design that works for the neighbouring families cannot be bent to fit this one with up to three extra exceptions, and the reason is visible (every fix in that design lands on a divisibility-by-3 condition). Three concrete next ideas are recorded."}]},
+ {id:14, when:"6 Dec 06:51", title:"Stems of length 3: looking for a formula; the last gap at length 4; second check of the dog-ears bound",
+  summary:"Stems of length 4 are settled except for one family of stem counts, so one helper tries that family again with the device that solved the odd cases, and another starts on a formula for stems of length 3, which so far has only computer-found builds. A second referee checks the dog-ears growth bound. Meanwhile the coordinator stores computer-found builds for the first open stem counts at length 4.",
+  self:["Stored and checked computer-found builds for the first stem counts in the open family (92, 116, 140, ...)"],
+  agents:[
+   {model:"Sonnet", status:"running", task:"Referee X: second independent check of the dog-ears growth bound", result:""},
+   {model:"Opus", status:"running", task:"The last missing family at stem length 4, attacked with the hole-and-refill chain", result:""},
+   {model:"Opus", status:"running", task:"A formula for stems of length 3 (so far only computer-found builds for 4 to 37 stems)", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
