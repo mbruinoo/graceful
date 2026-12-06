@@ -2477,17 +2477,87 @@ Family III has two wrong sentences, corrected in referee S's report; the
 tables are right). Referee S notes that Family I also solves `k = 4`
 (one referee only).
 
+**Theorem 22.14 (Proved).** Let `J = 2k` with `k` odd. `S(J,4,M)` has a
+growth placement with the centre at 0 for every `M ≥ 2` whenever
+
+* `k ≡ 3 (mod 4)` and `k = 27` or `k ≥ 35`, or
+* `k ≡ 13 (mod 16)`, `k ≥ 29`, or `k ≡ 5 (mod 16)`, `k ≥ 37`.
+
+With Theorem 22.13 this covers every odd `k ≥ 33`, and 22 of every 24
+values of `k`; the class left is `k ≡ 10 (mod 12)`.
+
+*Proof.* By the skeleton Lemma it is enough to solve `P(k)`. One design
+serves all odd `k`. *Lower half:* `[k+1, (3k+3)/2] → 2k`;
+`[(3k+7)/2, 2k−1] → 2k+1`; `2k+1 → 2k+2` (leaf 1, length `2k`);
+`(3k+5)/2 → 5k+1` (leaf `(7k−3)/2`, length `2k−4`). These use the leaves
+`[1, k−1]`, the even lengths `2..k+3`, the odd lengths `k+6..2k−3`, and
+`2k`, `2k−4`. *Upper half, mirrored:* write an upper hub as `3k+1−i` and an
+upper leaf as `3k+1+j`; the length is `i+j`, and "`X: d`" means every `i`
+in `X` gets `j = i+d`. What is left is: hubs `i ∈ [1, k−4] ∪ {k−2, k}`
+(`i = k` is the second use of hub `2k+1`), leaves
+`j ∈ {0} ∪ [2, k−1]` without `(k−5)/2`, and sums the odd numbers `3..k+4`
+and the even numbers `k+5..2k−2` without `2k−4`.
+
+Table A (`k = 4t+3`): `[1, 2t−4]: 1`; `[2t−3, 2t+1]: 3`; `2t+9: −11`;
+`4t−5: −(4t−5)`; a chain `[2t+2, top]: 4` with holes at `2t+9+8s`,
+`0 ≤ s < S`, and the refills `2t+17+8s: −12`, `0 ≤ s < S`, the last refill
+being `last = 2t+9+8S`; and a top block:
+
+| `t mod 4` | `top` | `last` | top block |
+|---|---|---|---|
+| 2 | `4t−6` | `4t−3` | `{4t−4, 4t−2}: 4`; `4t−1: 0`; `4t+1: −8`; `4t+3: −2` |
+| 0 | `4t−8` | `4t−7` | `{4t−6, 4t−4, 4t−2}: 4`; `{4t−3, 4t−1}: 0`; `4t+1: −12`; `4t+3: −2` |
+| 1 | `4t−11` | `4t−9` | `4t−10: 12`; `[4t−8, 4t−6] ∪ {4t−4, 4t−2}: 2`; `4t−3: −10`; `{4t−1, 4t+1, 4t+3}: −2` |
+| 3 | `4t−15` | `4t−13` | `4t−14: 16`; `[4t−12, 4t−8] ∪ {4t−6, 4t−4, 4t−2}: 2`; `4t−7: −10`; `{4t−3, 4t−1, 4t+1, 4t+3}: −2` |
+
+`S ≥ 0` is `k ≥ 27, 35, 39, 47` for `t ≡ 2, 0, 1, 3`.
+
+Table B (`k ≡ 5, 13 mod 16`, `m = (k−1)/2`): `[1, m−5]: 1`;
+`[m−4, m+1]: 3`; `k−8: −(k−8)`; a chain `[m+2, top]: 4` with holes at
+`m+9+8s`, `0 ≤ s ≤ S`, each hole itself taking `−12`, the last being
+`last = m+9+8S`; and a top block: for `k ≡ 13`, `top = k−9`,
+`last = k−6`, `{k−7, k−5}: 4`; `k−4: 0`; `k−2: −8`; `k: −2`; for `k ≡ 5`,
+`top = k−11`, `last = k−10`, `{k−9, k−7, k−5}: 4`; `{k−6, k−4}: 0`;
+`k−2: −12`; `k: −2`.
+
+*Why the chain works.* A chain hub `i` has leaf `i+4` and sum `2i+4`. A
+hole at `i` skips leaf `i+4` and sum `2i+4`; the refill at `i+8` takes leaf
+`i−4` and sum `2i+4`. So the sum is put back at once, and the leaves
+telescope: all of `[2t+5, top+4]` (Table A) are used except `last−4`, which
+goes to the top block. The first two blocks and the two single hubs give the
+odd sums; the chain gives the even sums up to `2·top+4`; the top block is a
+finite check in each of the six cases (it uses the hubs above `top` other
+than `last` and the single hub `4t−5` resp. `k−8`, the leaves
+`[top+5, k−1] ∪ {last−4}`, and the even sums from `2·top+6` to `2k−2`
+without `2k−4`). The single hubs do not meet the chain: `4t−5 > top`,
+`4t−5 ≠ last`, and `2t+9 ≠ 4t−5` because `t ≠ 7` (`k = 31` is excluded).
+The cases `S = 0, 1` need no change. Full end-point arithmetic: referee
+reports U and V. ∎
+
+*Refereeing (22.14).* Referees U and V, own implementations written from the
+helper's report, no gap found in any of the six cases; the tables for every
+`k ≤ 10000` (U) and `k ≤ 12000` (V) in the classes, 397 and 500 trees built
+from the definition. Coordinator: 264 trees (`k < 260`), and the tables as
+printed here against `pk2.py` for every such `k < 3000`. Found by a helper
+(`src/attack2/explore/pk2/REPORT.md`; its count "23 of every 24" is wrong,
+22 is right; its wording of the chain step is corrected in both referee
+reports, `src/attack2/referee_stems_U/REPORT.md`, `referee_stems_V/REPORT.md`).
+Referee V notes that `k = 21` also follows the Table B formulas with an
+empty chain (one referee only; `J = 42` is among the stored cores anyway).
+
 *Other even `J` (Proved, given computer-found cores).* Cores from the same
 skeleton with a computer-found pairing, for even `J = 8, 14, 16, …, 80`,
 are stored in `src/attack2/explore/a4even/certs_A4even.jsonl` and pass the
-coordinator's check of the tree definition. With Theorems 22.8 and 22.13 and
-Corollary 22.2: `S(J,4,M)`, `M ≥ 2`, has a growth placement with the centre
-at 0 for every `J` with `3 ≤ J ≤ 81`, every odd `J`, and every even `J` in
-the three families.
+coordinator's check of the tree definition.
 
-*Open.* A pairing formula for `k ≡ 10 (mod 12)`, `k ≡ 5 (mod 8)`,
-`k ≡ 3 (mod 4)` (`P(k)` has no solution for `k = 3, 5, 6`; the first open
-`J` is 86); `M = 1` beyond `J ≤ 26`; a formula for stems of length 3.
+**Summary for stems of length 4.** By Theorems 22.8, 22.13, 22.14,
+Corollary 22.2 and the stored cores, `S(J,4,M)`, `M ≥ 2`, has a growth
+placement with the centre at 0 for every `J ≥ 3` except possibly
+`J = 2k` with `k ≡ 10 (mod 12)`, `k ≥ 46` (`J = 92, 116, 140, …`).
+
+*Open.* A pairing formula for `k ≡ 10 (mod 12)` (dead ends in
+`src/attack2/explore/pk2/REPORT.md`); `M = 1` beyond `J ≤ 26`; a formula
+for stems of length 3.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 

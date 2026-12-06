@@ -679,6 +679,12 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   exactly k-1 brackets; mid is parent of its tip). Own enumerator: all builds k = 3..11, every step, no failure.
   `referee_debt_W/REPORT.md`. README §23 line updated. Needs a second referee -> then a small theorem in §23.
 
+* Referee V (Sonnet), returned 6 Dec: no gap in Table A (four subclasses) or Table B (two); k = 21 also follows
+  Table B with empty chain; wording repairs as U. 4490 class k <= 12000; 500 trees. `referee_stems_V/REPORT.md`.
+* README Theorem 22.14 written (Proved; referees U, V). README tables checked against pk2.py for all 1115 class
+  k < 3000. Summary: S(J,4,M), M >= 2, centre 0, for every J >= 3 except possibly J = 2k, k = 10 mod 12, k >= 46.
+  Map, INTUITION row, viewer status line updated.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
