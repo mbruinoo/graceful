@@ -685,6 +685,17 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   k < 3000. Summary: S(J,4,M), M >= 2, centre 0, for every J >= 3 except possibly J = 2k, k = 10 mod 12, k >= 46.
   Map, INTUITION row, viewer status line updated.
 
+### Helper pk3 (Opus), returned 6 Dec: k = 10 mod 12 NOT solved
+
+* `src/attack2/explore/pk3/REPORT.md`. Negative results: with the Family I/II lower half, the Family II template plus
+  one extra removed hub forces m = 6x+3 (exactly Family II, k = 6 mod 12); with 2 or 3 extra removed pairs no
+  affine-in-m exchange exists for m = 5 mod 6 (exact elimination, checked m = 11..53 / 11..47). Single-k optima need
+  5 exceptions and do not line up. Moving the A/B split breaks the sum identity. Joint affine CP-SAT: unknown at 300 s.
+* Ideas for next attempt: E = 4 removals; a second parameter with a leaf:sum slope other than 1:2 (the pk2 hole/refill
+  chain); a different lower half with a compensating swap.
+* Cheap step for next unit (self): the a4even helper solved P(k) by computer to J = 152; store cores for
+  J = 92, 116, 140 (k = 46, 58, 70) and beyond so the open range starts later.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

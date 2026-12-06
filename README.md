@@ -2556,7 +2556,8 @@ placement with the centre at 0 for every `J ≥ 3` except possibly
 `J = 2k` with `k ≡ 10 (mod 12)`, `k ≥ 46` (`J = 92, 116, 140, …`).
 
 *Open.* A pairing formula for `k ≡ 10 (mod 12)` (dead ends in
-`src/attack2/explore/pk2/REPORT.md`); `M = 1` beyond `J ≤ 26`; a formula
+`src/attack2/explore/pk2/REPORT.md` and `explore/pk3/REPORT.md`: the Family II
+design with up to three more exceptions has no solution affine in `k`); `M = 1` beyond `J ≤ 26`; a formula
 for stems of length 3.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
