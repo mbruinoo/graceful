@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 34** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 35** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1111,6 +1111,12 @@ folding code, families A and B from the tables, odd p < 200, q <= 60:
 4,330 builds, jumps exactly F(p,q), every odd p >= 2q-1 covered.
 Large enumeration outputs (d7_*.txt, types_K*.txt, > 300 KB) not
 committed. Next: two referees for Folding/Block Lemma and Theorems 1, 2.
+
+### Unit 26 (run 35), 6 Dec 18:51 UTC
+
+Launched referees MM (Opus) and NN (Sonnet) on confF (Folding Lemma,
+Block Lemma, Theorems 1, 2 with families A-E, two dead-end arguments).
+Helper bp4 (unit 25, shift rule for R_J) still running: state recorded.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

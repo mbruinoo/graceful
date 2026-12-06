@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:34, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:35, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -246,7 +246,13 @@ const UNITS=[
   self:["Bookkeeping only this hour"],
   agents:[
    {model:"Opus", status:"done", task:"Referee LL: re-check the 28 stored pictures for stems of length 3 and the reduction lemmas", result:"All 28 pass, each rebuilt as a tree for 2 to 60 leaves per hub and checked from the definition; over a thousand deliberately broken copies were all rejected. No gap in the reduction lemmas; two wording repairs. The lemmas need one more referee before they count as proved."},
-   {model:"Opus", status:"running", task:"A rule for the slides in the bottom puzzle", result:""}]}
+   {model:"Opus", status:"running", task:"A rule for the slides in the bottom puzzle", result:""}]},
+ {id:26, when:"6 Dec 18:51", title:"Two referees for the folding picture",
+  summary:"The folding picture from last hour (a shuffle of half the line, each cell read by its diagonal or anti-diagonal, folded into a mirror-symmetric shuffle) gave the missing family of shuffles in a large range. Two referees now check the lemma and the five block tables, each with their own code. The helper looking for a rule for the slides in the length-3 bottom puzzle is still at work.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee MM: the folding lemma and the five block tables", result:""},
+   {model:"Sonnet", status:"running", task:"Referee NN: the same check, independently", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
