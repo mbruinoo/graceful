@@ -1087,6 +1087,15 @@ definition, Lemmas A, B, DCC pairing) and Opus helper bp4 (an explicit
 shift rule for R_J, free to change the pairing). Helper confF (unit 24)
 still running: state recorded.
 
+### Referee LL (Opus), returned 6 Dec: bp3
+
+All 28 cores pass (hypotheses literally; trees M = 2..60; hooked top;
+1,114 negative controls rejected). No gap in Lemma A, Lemma B (J <= 400),
+item 3, DCC pairing -> BP_J. Repairs: state the end pair (2J-3, 2J) for
+J = 2, 5 mod 6; cite Lemma 22.22. R_J also has no solution at J = 7.
+README updated. Report: `src/attack2/referee_bp3_LL/REPORT.md`. A second
+referee for Lemmas A, B is still owed before they are written as Proved.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
