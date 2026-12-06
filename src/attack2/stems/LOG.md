@@ -1044,6 +1044,17 @@ and Opus helper confF (uniform construction for Conjecture F; opposite-
 parity pairs if time). Helper bp3 (unit 21) still waiting on its own
 background computation: state recorded.
 
+### Referee JJ (Opus), returned 6 Dec: gadget2 and jumps2
+
+No gap in Theorem 1, halving corollary, Lemma 3, Lemma 4, all s3 cases
+(no missing small-parameter exceptions), {1,b} odd b, Lemma I (forward),
+glue lemma. Repairs: Picture remark (every row length 1 <= r <= a works,
+not only r = 1); Lemma I converse needs "no empty row"; Proposition L3
+needs "sum X = 0"; Corollary U proof fails at M = 1 (statement true there
+by mirror of Theorem 21.12; add M >= 2 or that sentence). Own code:
+a <= 120, 113,828 interval families, 54,010 L3 data. Report:
+`src/attack2/referee_gadget2_JJ/REPORT.md`. Awaiting referee KK.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
