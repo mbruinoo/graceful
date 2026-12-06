@@ -716,6 +716,19 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   k = 8, 10, 12: alpha = (14k-2-i, 14k-1+i), B1 = (8k-2-i, 10k+i). Several natural blocks infeasible. Remainder
   fragmented (16-17 runs), not stable in k. Route (2) (q = 2 / two-sided skeleton, any J) NOT attempted: next try.
 
+### Helper pk4 (Opus), returned 6 Dec: table for k = 2 mod 4 (covers k = 10 mod 12, k >= 46)
+
+* `src/attack2/explore/pk4/REPORT.md`, tables `pk4.py`. "Three crossings": every lower hub k+a -> leaf k-a except
+  a = k/2+3; hub 2k+1 down twice (leaves 1, k/2-3); lower hub 3k/2+3 up. Upper half: forced top block, remainder
+  R(u), u = (k+2)/4, solved by one table per parity of u with windows at multiples of v = u/2 (20 and 24 rows).
+  Classes: k = 6 mod 8, k >= 38; k = 2 mod 8, k >= 58. Helper: pairings class k <= 12000 (2989 values), 578 trees.
+* Coordinator: pk4.pairs -> construct.core -> coord_core.ok for every class k < 420 (94 values), M = 2, 3, 5:
+  282 trees, no failure; every k = 10 mod 12, 46 <= k < 5000, is in the class.
+* Status: argument written, not refereed. NEXT UNIT: two referees (Opus + Sonnet). If no gap: Theorem 22.15 and
+  "S(J,4,M), M >= 2, centre 0, for every J >= 3".
+* Stored cores (self): `explore/a4even/certs_k10.jsonl`, k = 46, 58, 70, 82, 94, 106 (J = 92..212), each passing
+  coord_core.ok at M = 2, 3, 4, 7. Solver for k = 118, 130 still running at the end of the unit (timeout 50 min).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

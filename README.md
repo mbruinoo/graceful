@@ -2554,6 +2554,11 @@ coordinator's check of the tree definition.
 Corollary 22.2 and the stored cores, `S(J,4,M)`, `M ≥ 2`, has a growth
 placement with the centre at 0 for every `J ≥ 3` except possibly
 `J = 2k` with `k ≡ 10 (mod 12)`, `k ≥ 46` (`J = 92, 116, 140, …`).
+For `k = 46, 58, 70, 82, 94, 106` (`J = 92, …, 212`) computer-found cores are
+stored in `src/attack2/explore/a4even/certs_k10.jsonl` (Proved given the
+stored cores), so the first `J` without a build is 236. A pairing table for
+this last class has been found (`src/attack2/explore/pk4/REPORT.md`; argument
+written, not refereed; coordinator's check: every such `k < 420`, 282 trees).
 
 *Open.* A pairing formula for `k ≡ 10 (mod 12)` (dead ends in
 `src/attack2/explore/pk2/REPORT.md` and `explore/pk3/REPORT.md`: the Family II
