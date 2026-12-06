@@ -1118,6 +1118,16 @@ Launched referees MM (Opus) and NN (Sonnet) on confF (Folding Lemma,
 Block Lemma, Theorems 1, 2 with families A-E, two dead-end arguments).
 Helper bp4 (unit 25, shift rule for R_J) still running: state recorded.
 
+### Referee NN (Sonnet), returned 6 Dec: confF
+
+No gap in Folding Lemma, Block Lemma, Theorem 1 (A, B), Theorem 2
+(C, D, E); own code p, q <= 200, 8,059 builds, sympy identities. GAP in
+the dead-end claim "inserting a block at one cut cannot raise q": only a
+necessary condition is shown, cut.py tests a stronger one, and the claim
+is false in the folded model (F(2,2) -> F(2,3)) and at p = 0; not used
+anywhere. "Identity is the only all-A design": fine for p = 0, wording
+repair. Report: `src/attack2/referee_confF_NN/REPORT.md`. Awaiting MM.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
