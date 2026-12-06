@@ -107,14 +107,20 @@ const B=[
   items:[
    ["proved","A tree needs no irregular steps exactly when it is a caterpillar."],
    ["proved","Most trees need at least about c·n / ln n irregular steps, so a bounded number of exceptions is never enough."],
-   ["conj","F33: four kinds of step suffice for every tree. Checked for all trees on n ≤ 22 and three hard trees on 53 to 57 vertices; twenty large symmetric trees are undecided."]]},
+   ["conj","F33: four kinds of step suffice for every tree. Checked for all trees on n ≤ 22 and ten hard trees on 53 to 99 vertices; thirteen large symmetric trees are undecided."]]},
  {t:"Hubs, combs and stems", from:"The symmetric trees that broke every earlier rule: a centre whose branches end in hubs of leaves.",
   items:[
    ["obs","Every tree of diameter 4 on n ≤ 44 has a build of one fixed form (an all-up comb)."],
    ["proved","Explicit combs for several infinite families of diameter-4 trees."],
-   ["open","Four and five stems of length 2, any hub size: explicit builds found (hubs side by side dealing the middle labels round-robin), checked by two programs for hub sizes 1 to 500; argument written, with referees next."],
-   ["open","Any number of stems, and longer stems: the same deal shows up for six stems; the general rule is the current target."]],
-  see:[["Who is doing what","https://claude.ai/artifact/4emo6PZrLS31257vrsNiVK"]]}
+   ["proved","Stems of length 2 ending in hubs: an explicit build with the centre at 0 for every number of stems from 3 up and every hub size (the hub-set rule). The link to Skolem sequences was known for other trees; these builds were not found in print."],
+   ["proved","Spiders with every leg of length 3: an explicit deal for every number of legs from 3 up."],
+   ["proved","Hubs of unequal size: a finished build can be widened by inserting a row of labels at a seam; this covers the size patterns of README Theorem 21.5 (for an odd number of stems: exactly one size used an odd number of times)."],
+   ["proved","Longer stems: a small finished pattern at the two ends of the line (a core) gives the build for every hub size at once."],
+   ["proved","Stems of length 4: an explicit rule for every odd number of stems, hub size 2 and up."],
+   ["proved","One more stem: a build with the centre at 0 gives a build with one extra stem and a hub at 0, for any stem length. The labelling is Huang, Kotzig and Rosa's (1982); that it stays longest-first was not found in print."],
+   ["obs","Stems of length 3: cores found by computer for 4 to 37 stems; no formula yet."],
+   ["open","A counting identity explains why the tidy layered rule works only for stems of length 4, and why rules that keep every first leaf beside its hub stop at stem length 11. Argument written, with referees."]],
+  see:[["Watch a rule build its tree","https://claude.ai/artifact/SdiFQ2RzoFUg354EnFuviz"],["Who is doing what","https://claude.ai/artifact/4emo6PZrLS31257vrsNiVK"]]}
 ];
 const names={proved:"Proved",classical:"Classical",conj:"Conjecture",obs:"Observation",fails:"Fails",open:"In progress"};
 document.getElementById("tree").innerHTML=B.map(b=>`<section class="branch"><h2>${b.t}</h2><p class="from">${b.from}</p><ul>${

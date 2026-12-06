@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 18** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 19** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -501,6 +501,15 @@ instance against the definition. Every new formula found goes in there.
   rebuilt with `coord_core.ok` for 30 values of M (result in commit message / below); helper's `verify_all.py` re-run.
 * Next: referee the identity and hole bound (they are the map of what a general-A rule must look like: for A >= 12
   about one opposite leaf per stem).
+
+## 2026-12-06 02:51 UTC, unit 10: map page brought up to date; referees for the identity
+
+* Count 18 -> 19 of 90.
+* `web/map.html`: the "Hubs, combs and stems" branch now lists the §20-§22 results with their status words and
+  origin tags (HKR credited for the one-more-stem labelling); F33 line updated (13 undecided). Page loads, 33 items.
+  Republished.
+* Launched: referees Q (Opus) and R (Sonnet) on the anyA identity, hole bound and layer impossibility.
+* Still running: helpers a3family (unit 7) and a4even (unit 9).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

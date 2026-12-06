@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:18, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:19, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -137,6 +137,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"The same layered rule for every stem length", result:"No general rule found, but a reason why the obvious one cannot exist: a counting identity shows the tidy layered pattern works only for stems of length 4, and that rules keeping every first leaf on the hub side stop at stem length 11. It also explains why length 3 has been irregular. New computer-found cores for stems of length 6 (5 and 9 stems) and 8 (5 and 7 stems), re-checked by the coordinator. Arguments written, not yet refereed."},
    {model:"Opus", status:"running", task:"Stems of length 4: even numbers of stems", result:""},
+   {model:"Opus", status:"running", task:"A formula for stems of length 3 (started in unit 7)", result:""}]},
+ {id:10, when:"6 Dec 02:51", title:"Referees for the counting identity; the map page is up to date",
+  summary:"The counting identity that explains which stem lengths can have a tidy rule goes to two referees. The map of results now shows everything from sections 20 to 22 with status words and credits.",
+  self:["Brought the map page up to date with the stems-and-hubs results","Re-checked the new cores for stems of length 6 and 8 with own code"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee Q: the counting identity and the ceiling at stem length 11", result:""},
+   {model:"Sonnet", status:"running", task:"Referee R: the counting identity and the ceiling at stem length 11", result:""},
+   {model:"Opus", status:"running", task:"Stems of length 4: even numbers of stems (started in unit 9)", result:""},
    {model:"Opus", status:"running", task:"A formula for stems of length 3 (started in unit 7)", result:""}]}
 ];
 /* DATA-END */
