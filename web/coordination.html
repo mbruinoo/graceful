@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:31, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:32, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -227,7 +227,13 @@ const UNITS=[
   self:["Wrote my own program for the lattice-path picture: on 20,000 random shapes the jumps came out as claimed"],
   agents:[
    {model:"Opus", status:"done", task:"Referee GG: check the lattice-path lemma and the 1-and-2 case", result:"No gap in either proof. Two side remarks of the helper needed repair and are not used. With two referees agreeing, both are now in the README as proved: Lemma 21.11 (the lattice-path picture) and Theorem 21.12 (the conjecture holds when one side has only jumps 1 and 2)."},
-   {model:"Sonnet", status:"done", task:"Referee HH: the same check, independently", result:"No gap found in the lattice-path lemma or in the 1-and-2 case; only wording points. Own code built and checked about 26,000 shuffles. One more referee to go before this enters the README as proved."}]}
+   {model:"Sonnet", status:"done", task:"Referee HH: the same check, independently", result:"No gap found in the lattice-path lemma or in the 1-and-2 case; only wording points. Own code built and checked about 26,000 shuffles. One more referee to go before this enters the README as proved."}]},
+ {id:23, when:"6 Dec 15:51", title:"Pushing the shuffle question further",
+  summary:"The lattice-path picture and its first consequence are now proved and in the README. Two helpers push on: one tries to prove the shuffle conjecture in full (so far it is proved only when one side has jumps 1 and 2), the other looks for a uniform recipe for the small building blocks that would extend the unequal-hubs result on stems of length 4 from 33 stems to every odd number. The helper on the length-3 bottom puzzle is still at work.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Opus", status:"running", task:"Prove the shuffle conjecture for wider cases, ideally in full", result:""},
+   {model:"Opus", status:"running", task:"A uniform recipe for the building blocks behind the 33-stems result", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

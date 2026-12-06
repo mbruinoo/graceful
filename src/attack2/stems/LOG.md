@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 31** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 32** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1003,6 +1003,14 @@ realisations" holds for derangements only (321). With HH: two referees.
 README: Lemma 21.11 (skew shapes), Theorem 21.12 (one side within {1,2}).
 Report: `src/attack2/referee_jumps_GG/REPORT.md`.
 
+### Unit 23 (run 32), 6 Dec 15:51 UTC
+
+Launched two Opus helpers: jumps2 (interval-support conjecture beyond
+min(M,m) <= 2: wider skew shapes, nested constructions, stronger
+induction, one more literature pass) and gadget2 (uniform construction
+for the gadgets {a,b}, {a,b,c}, {b,c,c} with the new tools). Helper bp3
+(from unit 21) still running: files written at 15:51, state recorded.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1020,3 +1028,4 @@ Report: `src/attack2/referee_jumps_GG/REPORT.md`.
 9. Dog-ears (author's idea relayed by the tutor session, 6 Dec): see the entry above; one helper next unit.
 10. Unequal hubs at stem length 4 (README 22.17-22.20, 6 Dec): open pieces are a hub of size 1, J = 10, 12, more than one odd multiplicity, cases (alpha), (beta) (needs a formula for the cycle splits of P_a + P_b), and the same deal for A = 2 and A = 3 cores (Lemma 22.17 holds for every A).
 11. After units 19-20: (i) second referee for unequal4b Theorem B / Corollary B' (odd J <= 33) and the a3bool top-layer lemma, then README; (ii) prove the interval-support conjecture for jump multisets (would turn reach into the sum condition) or find it in the literature; (iii) a formula for the gadgets T, W, L (Conjecture G); (iv) BP_J formula for A = 3; (v) new J = 3 bases for three distinct sizes.
+12. After units 21-23: README has 21.11, 21.12, 22.21, 22.22. Open: (i) interval-support conjecture in full (helper jumps2); (ii) gadget conjecture (helper gadget2); (iii) BP_J formula (helper bp3); (iv) Theorem A3 write-up; (v) items 10, 11(v).
