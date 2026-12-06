@@ -1364,6 +1364,14 @@ sequences. Stanton-Zarnke = MR0366712 (review exists, not read).
 Langford sequences", J. Combin. Des. 34 (2026) MR5079467 - must be
 checked against Theorem 21.12 / interval-support results.
 
+Zhang-Cao 2026 (MR5079467), review read: signed / disjoint / absolutely
+symmetric Langford sequences with differences [d, d+t-1], three
+"generalized" types, existence for t >= 4d-4 or 8d-4 by d mod 3. The
+only parameters are d and t, i.e. one consecutive block of DISTINCT
+differences; nothing about repeated jumps. Definitions of the three
+types not in the review, so "no overlap with Theorem 21.12 / 22.25"
+is the coordinator's reading of the review, not of the paper.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
