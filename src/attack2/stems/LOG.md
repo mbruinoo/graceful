@@ -549,6 +549,31 @@ instance against the definition. Every new formula found goes in there.
   all seven J. Version A not re-checked by the coordinator. README §22 subsection added (Observation + Conjecture).
 * Next: closed form for the Skolem completion; J = 8 mod 16, J = 1 mod 8; two-sided cores for other J.
 
+### Relayed from the tutor session, 6 Dec 03:22 UTC: the author's "dog-ears" idea (not yet worked on)
+
+Source: message from the tutor session (session_01MUVKBCRXm9C5oaaa1w2Kn9), which says the author asked for it to be
+handed over "in the state that it's in" and that "already known or not worth doing" is a fine outcome. The author's
+words below are as quoted by the tutor (second-hand; do not copy into INTUITION.md until the author confirms them).
+
+* Condense a partial growth placement: delete unused labels, renumber used ones. Condensed length of a bracket =
+  true length - (unused labels under it) = graceful length at that step + **debt**, debt = number of unused labels
+  NOT under the bracket. Debt drops by one each time a missed label is filled; all debts are 0 at the end.
+* Proposal: keep the condensed picture graceful at every step by letting a bracket with debt "hang" one row below the
+  line (a second axis, "i") and rise when its missed labels are filled: "a fully graceful tree when condensed, and a
+  'dogeared'/'bookmarked'/'annotated' view when building up to a larger, more graceful representation".
+* Hope: rules on dog-ears (when they open, size, when they close, nesting) give an inductive step; "it would become a
+  factoring problem ... But that's just an inkling."
+* Worked case (tutor): spider with four arms of 2, n = 9, build (8,0),(1,8),(1,7),(1,6),(6,2),(1,4),(7,5),(4,3);
+  at step 6 condensed lengths 6,5,4,3,2,2; bracket 1-4 has debt 1.
+* Tutor's notes: same information as holes (Lemma 10 in other clothes); rule only defined for the newest bracket;
+  "debt" may be the skip offset of README §14; checked on one tree; no literature search. Also: "one run throughout"
+  does not imply caterpillar (3-armed spider n = 7 has a one-run build); caterpillar = one run AND every bracket spans it.
+* Author's stated preferences (via tutor): short conversational replies; pictures before symbols; nothing on a page
+  until he touches it.
+* Plan: one helper in the next unit: (i) is debt already §14's offset / in print; (ii) statistics of debts over all
+  growth placements, n <= 12 (max debt, how long debts stay open, nesting); (iii) does any dog-ear rule give an
+  induction the run picture does not. Report "nothing new" plainly if so.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -563,3 +588,4 @@ instance against the definition. Every new formula found goes in there.
 7. DONE (helper rule33): mostly they do not; 7 of 20 undecided F33 trees settled. Open: a rule-33 formula for S(K,2,M) (centre 2, hub 0 opening); 13 trees undecided.
 8. Next family after stems-with-hubs: unequal hubs (M_i differ), then two levels of branching (spherically symmetric
    trees), using the same "tile low cells, deal residue classes" picture.
+9. Dog-ears (author's idea relayed by the tutor session, 6 Dec): see the entry above; one helper next unit.
