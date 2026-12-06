@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 29** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 30** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -943,6 +943,14 @@ Both referees agree, so written into README §21 as "Deals that use a hub more t
 21.7, Theorems 21.8 (J = 2 mod 4), 21.9 (smallest size 1, J = 3 mod 4), 21.10 (large middle hub), the Observation
 (reach = sum condition in the table's ranges), the interval-support Conjecture. Not written as theorems: Theorem A3
 (stems of length 3, J = 4..7, given stored cores) and Table 3.
+
+### Unit 21 (run 30), 6 Dec 13:51 UTC
+
+* Launched: referee FF (Sonnet; second referee for unequal4b Theorem B / Corollary B' and a3bool §3.1-3.3; dir
+  src/attack2/referee_gadget_FF); jumps (Opus; literature on displacement multisets incl. juggling sequences, prove
+  the interval-support conjecture, decide Conjecture G; dir explore/jumps); bp3 (Opus; a formula for the A = 3
+  bottom puzzle BP_J on a residue class, by imposing structure in the SAT model; dir explore/bp3).
+* Self: bookkeeping only.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

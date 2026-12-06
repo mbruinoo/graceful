@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:29, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:30, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -214,7 +214,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Referee CC: the new dealing rules at stem length 2", result:"No gap found in any statement. Three wording repairs (conditions that were in a heading or left implicit). 2,449 builds pass, and the reach table was reproduced in every row."},
    {model:"Sonnet", status:"done", task:"Referee DD: independent second check of the same", result:"No wrong statement and no failing build; the reach table reproduced in every row. Three small repairs to side remarks. With both referees agreeing, the length-2 rules are now in the README as Theorems 21.8 to 21.10 (Proved)."},
-   {model:"Opus", status:"done", task:"Referee EE: the 33-stems argument and its 935 shuffles; the length-3 reduction and the builds at 38 and 40 stems", result:"No gap in the 33-stems argument; all 935 shuffles valid; 7,863 builds pass. No gap in the length-3 reduction; the builds at 38 and 40 stems pass for hub sizes 2 to 60. One side rule was wrong as written (counterexample at 5 stems) and is corrected; two side remarks lacked an argument. A second referee is still needed before any of this is called Proved."}]}
+   {model:"Opus", status:"done", task:"Referee EE: the 33-stems argument and its 935 shuffles; the length-3 reduction and the builds at 38 and 40 stems", result:"No gap in the 33-stems argument; all 935 shuffles valid; 7,863 builds pass. No gap in the length-3 reduction; the builds at 38 and 40 stems pass for hub sizes 2 to 60. One side rule was wrong as written (counterexample at 5 stems) and is corrected; two side remarks lacked an argument. A second referee is still needed before any of this is called Proved."}]},
+ {id:21, when:"6 Dec 13:51", title:"The shuffle question, the length-3 bottom puzzle, and a second referee",
+  summary:"Two open questions now carry most of the weight. First: which sets of jumps can one shuffle realise? A helper searches the literature (it is close to the mathematics of juggling patterns) and tries to prove our conjecture. Second: the bottom puzzle that is all that is left of stems of length 3; a helper looks for a formula. A second referee checks the 33-stems argument and the length-3 reduction.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Sonnet", status:"running", task:"Referee FF: second check of the 33-stems argument and the length-3 reduction", result:""},
+   {model:"Opus", status:"running", task:"Which sets of jumps can one shuffle realise: literature, and a proof of the conjecture", result:""},
+   {model:"Opus", status:"running", task:"Stems of length 3: a formula for the bottom puzzle", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
