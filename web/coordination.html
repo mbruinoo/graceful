@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:28, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:29, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -207,7 +207,14 @@ const UNITS=[
   self:["Bookkeeping only this hour"],
   agents:[
    {model:"Opus", status:"done", task:"The dealing rule on stems of length 2 and 3: what it adds to the older unequal-hubs theorem", result:"A lot. At stem length 2 the free dealing reaches almost every pattern of hub sizes tried, and one simple balance condition explains nearly everything it misses. New rules claimed: the first one for stem counts 10, 14, 18, ...; hubs with a single leaf; one big middle hub that absorbs any balanced deal. 385 builds pass my checker. Not refereed yet."},
-   {model:"Opus", status:"done", task:"Stems of length 4, odd stem counts: close the remaining unequal-size patterns", result:"Closed for 5 to 33 stems, with computer help: every pattern with exactly one size appearing an odd number of times works, apart from two small families already known to be out of reach. The argument needs 935 small shuffles found by search; I checked all 935 myself. For every odd stem count it now rests on one conjecture (those shuffles always exist). Not refereed yet."}]}
+   {model:"Opus", status:"done", task:"Stems of length 4, odd stem counts: close the remaining unequal-size patterns", result:"Closed for 5 to 33 stems, with computer help: every pattern with exactly one size appearing an odd number of times works, apart from two small families already known to be out of reach. The argument needs 935 small shuffles found by search; I checked all 935 myself. For every odd stem count it now rests on one conjecture (those shuffles always exist). Not refereed yet."}]},
+ {id:20, when:"6 Dec 12:51", title:"Referees for last hour's three results",
+  summary:"Last hour brought new unequal-hubs rules at stem length 2, a computer-assisted closing of the length-4 patterns up to 33 stems, and a reduction for stems of length 3. None is refereed. Three referees now check them with their own code, without being told what to expect.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee CC: the new dealing rules at stem length 2", result:""},
+   {model:"Sonnet", status:"running", task:"Referee DD: independent second check of the same", result:""},
+   {model:"Opus", status:"running", task:"Referee EE: the 33-stems argument and its 935 shuffles; the length-3 reduction and the builds at 38 and 40 stems", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

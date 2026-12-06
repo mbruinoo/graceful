@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 28** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 29** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -905,6 +905,14 @@ Report: src/attack2/explore/unequal4b/REPORT.md. Arguments written, NOT refereed
 * Other cores: q = 1 cores reach most of (alpha), (beta) for J = 5..13 (Observation).
 Coordinator (coord_check.py there): all 935 certificates are permutations with exactly the jumps 2 Q(O), and the
 list is complete for entries <= 16. Next: referees for Theorem B.
+
+### Unit 20 (run 29), 6 Dec 12:51 UTC
+
+* Launched three referees, own code, not told the expected verdict: CC (Opus) and DD (Sonnet) on deal23 (Props 1-5,
+  jump-multiset lemmas, Theorems F, G, M, A3; dirs src/attack2/referee_deal23_CC, _DD); EE (Opus) on unequal4b
+  (Lemma A, Theorem B, halving lemma, Corollary B', Theorem C, the 935 certificates) and on a3bool (top-layer lemma,
+  hook skeleton, sum identities, re-check of the stored cores incl. J = 38, 40; dir src/attack2/referee_gadget_EE).
+* Self: bookkeeping only. unequal4b / a3bool still need a second referee after EE.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
