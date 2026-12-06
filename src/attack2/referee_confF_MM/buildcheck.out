@@ -1,0 +1,37 @@
+  D: also works outside stated range at (p,q)=(2,1)
+  D: also works outside stated range at (p,q)=(8,2)
+  D: also works outside stated range at (p,q)=(10,2)
+  D: also works outside stated range at (p,q)=(14,3)
+  D: also works outside stated range at (p,q)=(18,3)
+  D: also works outside stated range at (p,q)=(20,4)
+  D: also works outside stated range at (p,q)=(26,4)
+  D: also works outside stated range at (p,q)=(26,5)
+  D: also works outside stated range at (p,q)=(34,5)
+  D: also works outside stated range at (p,q)=(32,6)
+  D: also works outside stated range at (p,q)=(42,6)
+  D: also works outside stated range at (p,q)=(38,7)
+  D: also works outside stated range at (p,q)=(50,7)
+  D: also works outside stated range at (p,q)=(44,8)
+  D: also works outside stated range at (p,q)=(58,8)
+  D: also works outside stated range at (p,q)=(50,9)
+  D: also works outside stated range at (p,q)=(66,9)
+  D: also works outside stated range at (p,q)=(56,10)
+  D: also works outside stated range at (p,q)=(74,10)
+  D: also works outside stated range at (p,q)=(62,11)
+  D: also works outside stated range at (p,q)=(82,11)
+  D: also works outside stated range at (p,q)=(68,12)
+  D: also works outside stated range at (p,q)=(90,12)
+  E: also works outside stated range at (p,q)=(6,3)
+  E: also works outside stated range at (p,q)=(14,6)
+  E: also works outside stated range at (p,q)=(22,9)
+  E: also works outside stated range at (p,q)=(30,12)
+instances in stated range (p,q <= 200): {'A': 2600, 'B': 2550, 'C': 1300, 'D': 384, 'E': 1225}
+instances with lengths>=0 outside stated range: {'D': 58, 'E': 25}
+failures: 0 []
+Theorem 1 points: 5050 not covered: 0 []
+Theorem 2 points: 2908 not covered: 0 []
+family points outside the theorem statements: 1 [(2, 1)]
+ q=1: A/B odd p covered <=40: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] | C/D/E even p covered <=40: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+ q=2: A/B odd p covered <=40: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] | C/D/E even p covered <=40: [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+ q=3: A/B odd p covered <=40: [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] | C/D/E even p covered <=40: [16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+ q=4: A/B odd p covered <=40: [7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39] | C/D/E even p covered <=40: [8, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]

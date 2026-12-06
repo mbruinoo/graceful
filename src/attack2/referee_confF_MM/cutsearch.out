@@ -1,0 +1,21 @@
+p=0 q=1 D=2: realisations 1, (rho,cut) pairs with no even arc crossing 3, successful insertions 2; first: rho=(2, 1) cut after 1 L=2 beta=(1, 0)
+p=0 q=2 D=4: realisations 1, (rho,cut) pairs with no even arc crossing 5, successful insertions 2; first: rho=(4, 3, 2, 1) cut after 2 L=2 beta=(1, 0)
+p=0 q=3 D=6: realisations 1, (rho,cut) pairs with no even arc crossing 7, successful insertions 2; first: rho=(6, 5, 4, 3, 2, 1) cut after 3 L=2 beta=(1, 0)
+p=0 q=4 D=8: realisations 1, (rho,cut) pairs with no even arc crossing 9, successful insertions 2; first: rho=(8, 7, 6, 5, 4, 3, 2, 1) cut after 4 L=2 beta=(1, 0)
+p=0 q=5 D=10: realisations 1, (rho,cut) pairs with no even arc crossing 11, successful insertions 2; first: rho=(10, 9, 8, 7, 6, 5, 4, 3, 2, 1) cut after 5 L=2 beta=(1, 0)
+p=0 q=6 D=12: realisations 1, (rho,cut) pairs with no even arc crossing 13, successful insertions 2; first: rho=(12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1) cut after 6 L=2 beta=(1, 0)
+p=0 q=7 D=14: realisations 1, (rho,cut) pairs with no even arc crossing 15, successful insertions 2; first: rho=(14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1) cut after 7 L=2 beta=(1, 0)
+p=1 q=1 D=4: realisations 2, (rho,cut) pairs with no even arc crossing 4, successful insertions 0
+p=1 q=2 D=6: realisations 6, (rho,cut) pairs with no even arc crossing 20, successful insertions 0
+p=1 q=3 D=8: realisations 42, (rho,cut) pairs with no even arc crossing 236, successful insertions 0
+p=1 q=4 D=10: realisations 214, (rho,cut) pairs with no even arc crossing 1576, successful insertions 0
+p=1 q=5 D=12: realisations 1346, (rho,cut) pairs with no even arc crossing 12588, successful insertions 0
+p=1 q=6 D=14: realisations 9294, (rho,cut) pairs with no even arc crossing 105116, successful insertions 0
+p=2 q=1 D=6: realisations 8, (rho,cut) pairs with no even arc crossing 16, successful insertions 0
+p=2 q=2 D=8: realisations 44, (rho,cut) pairs with no even arc crossing 138, successful insertions 0
+p=2 q=3 D=10: realisations 396, (rho,cut) pairs with no even arc crossing 1532, successful insertions 0
+p=2 q=4 D=12: realisations 4412, (rho,cut) pairs with no even arc crossing 22176, successful insertions 0
+p=2 q=5 D=14: realisations 55436, (rho,cut) pairs with no even arc crossing 357648, successful insertions 0
+p=3 q=1 D=8: realisations 16, (rho,cut) pairs with no even arc crossing 32, successful insertions 0
+p=3 q=2 D=10: realisations 344, (rho,cut) pairs with no even arc crossing 792, successful insertions 0
+p=3 q=3 D=12: realisations 4568, (rho,cut) pairs with no even arc crossing 12940, successful insertions 0

@@ -1,0 +1,68 @@
+Family A: p = 2*s + 1, n = q + 2*s + 1
+  (i) sources partition [1,n]: True
+  (ii) targets partition [1,n]: True, equal lengths: True  target order: ['A1', 'A2', 'A0', 'A3']
+  (iii) Block-Lemma values match table (abs, with sign) and parity: True
+      A0: signed values from 2*s + 2 to 4*s + 2; table range is the values
+      A1: signed values from 1 - 2*q to 2*q - 2*s - 3; table range is minus the values
+      A2: signed values from -2*s to -2; table range is minus the values
+      A3: signed values from 1 to -2*q + 2*s + 1; table range is the values
+  (iii) odds tile [1,2q-1]: True; evens tile [2,2p]: True
+  block lengths: [s + 1, 2*q - s - 1, s, -q + s + 1]
+  stated range == (all lengths >= 0) for q<=300?  mismatches: 0; first: []
+  stated range == (all lengths >= 1) for q<=300?  mismatches: 600; first: [(0, 1, False, True), (1, 1, False, True), (1, 2, False, True), (3, 2, False, True), (2, 3, False, True), (5, 3, False, True)]
+Family B: p = 2*s + 1, n = q + 2*s + 1
+  (i) sources partition [1,n]: True
+  (ii) targets partition [1,n]: True, equal lengths: True  target order: ['B1', 'B2', 'B3', 'B4', 'B0', 'B5']
+  (iii) Block-Lemma values match table (abs, with sign) and parity: True
+      B0: signed values from 2*s + 2 to 4*q + 2*s - 2; table range is the values
+      B1: signed values from 4*q + 2*s to 4*s + 2; table range is the values
+      B2: signed values from 1 - 2*q to 1 - 2*q; table range is minus the values
+      B3: signed values from 4 - 4*q to -2; table range is minus the values
+      B4: signed values from 4*q - 2 to 2*s; table range is the values
+      B5: signed values from 1 to 2*q - 3; table range is the values
+  (iii) odds tile [1,2q-1]: True; evens tile [2,2p]: True
+  block lengths: [2*q - 1, -2*q + s + 2, 1, 2*q - 2, -2*q + s + 2, q - 1]
+  stated range == (all lengths >= 0) for q<=300?  mismatches: 0; first: []
+  stated range == (all lengths >= 1) for q<=300?  mismatches: 347; first: [(0, 1, False, True), (1, 1, False, True), (2, 1, False, True), (3, 1, False, True), (4, 1, False, True), (5, 1, False, True)]
+Family C: p = 2*s, n = q + 2*s
+  (i) sources partition [1,n]: True
+  (ii) targets partition [1,n]: True, equal lengths: True  target order: ['C1', 'C2', 'C3', 'C4', 'C0', 'C5']
+  (iii) Block-Lemma values match table (abs, with sign) and parity: True
+      C0: signed values from -4*q + 2*s + 4 to 2*s; table range is the values
+      C1: signed values from 2*s + 2 to 4*s; table range is the values
+      C2: signed values from 1 - 2*q to 1 - 2*q; table range is minus the values
+      C3: signed values from 4 - 4*q to -2; table range is minus the values
+      C4: signed values from 4*q - 2 to -4*q + 2*s + 2; table range is the values
+      C5: signed values from 1 to 2*q - 3; table range is the values
+  (iii) odds tile [1,2q-1]: True; evens tile [2,2p]: True
+  block lengths: [2*q - 1, s, 1, 2*q - 2, -4*q + s + 3, q - 1]
+  stated range == (all lengths >= 0) for q<=300?  mismatches: 0; first: []
+  stated range == (all lengths >= 1) for q<=300?  mismatches: 346; first: [(1, 1, False, True), (2, 1, False, True), (3, 1, False, True), (4, 1, False, True), (5, 1, False, True), (6, 1, False, True)]
+Family D: p = 2*s, n = q + 2*s
+  (i) sources partition [1,n]: True
+  (ii) targets partition [1,n]: True, equal lengths: True  target order: ['D1', 'D4', 'D0', 'D2', 'D3', 'D5']
+  (iii) Block-Lemma values match table (abs, with sign) and parity: True
+      D0: signed values from 2*s + 2 to 4*s; table range is the values
+      D1: signed values from 4 - 4*q to 4*q - 2*s - 4; table range is minus the values
+      D2: signed values from -6*q + 2*s + 5 to 2*q - 1; table range is the values
+      D3: signed values from 2 to -4*q + 2*s + 2; table range is the values
+      D4: signed values from -2*s to 2 - 4*q; table range is minus the values
+      D5: signed values from 1 to -6*q + 2*s + 3; table range is the values
+  (iii) odds tile [1,2q-1]: True; evens tile [2,2p]: True
+  block lengths: [s, 4*q - s - 3, 4*q - s - 2, -2*q + s + 1, -2*q + s + 2, -3*q + s + 2]
+  stated range == (all lengths >= 0) for q<=300?  mismatches: 599; first: [(1, 1, True, False), (4, 2, True, False), (5, 2, True, False), (7, 3, True, False), (9, 3, True, False), (10, 4, True, False)]
+  stated range == (all lengths >= 1) for q<=300?  mismatches: 0; first: []
+Family E: p = 2*s, n = q + 2*s
+  (i) sources partition [1,n]: True
+  (ii) targets partition [1,n]: True, equal lengths: True  target order: ['E2', 'E4', 'E3', 'E0', 'E1', 'E5']
+  (iii) Block-Lemma values match table (abs, with sign) and parity: True
+      E0: signed values from -8*q + 10*s + 8 to 4*s; table range is the values
+      E1: signed values from 4*q - 2*s - 2 to 2*s; table range is the values
+      E2: signed values from -4*q + 2*s + 4 to -2; table range is minus the values
+      E3: signed values from 2*s + 2 to -8*q + 10*s + 6; table range is the values
+      E4: signed values from 1 - 2*q to 6*q - 6*s - 5; table range is minus the values
+      E5: signed values from 1 to -6*q + 6*s + 3; table range is the values
+  (iii) odds tile [1,2q-1]: True; evens tile [2,2p]: True
+  block lengths: [4*q - 3*s - 3, -2*q + 2*s + 2, 2*q - s - 2, -4*q + 4*s + 3, 4*q - 3*s - 2, -3*q + 3*s + 2]
+  stated range == (all lengths >= 0) for q<=300?  mismatches: 100; first: [(3, 3, True, False), (7, 6, True, False), (11, 9, True, False), (15, 12, True, False), (19, 15, True, False), (23, 18, True, False)]
+  stated range == (all lengths >= 1) for q<=300?  mismatches: 0; first: []

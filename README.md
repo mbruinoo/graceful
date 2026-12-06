@@ -3154,6 +3154,63 @@ Coordinator: (a) for `a ≤ 79`. Found by a helper (report above; its side
 remark that only a one-cell row can be moved is wrong, any row length
 `≤ a` works, both referees).
 
+**Lemma 22.24 (folding; Proved).** Let `τ` be a permutation of `[1, n]`
+with each `x` marked D or A. Put `ρ(x) = τ(x)` if `x` is D,
+`ρ(x) = 2n + 1 − τ(x)` if `x` is A, and `ρ(2n+1−x) = 2n + 1 − ρ(x)`. Then
+`ρ` is a permutation of `[1, 2n]` with jumps `±v(x)`, where
+`v(x) = τ(x) − x` on D cells and `v(x) = 2n + 1 − τ(x) − x` on A cells;
+every centrally symmetric permutation arises this way. If `τ` maps an
+interval onto an interval of the same length, reversed and marked D, or
+translated and marked A, the values `v` on it form an arithmetic
+progression with step 2.
+
+*Proof.* For `y ≤ n` with `τ(x) = y`, the points `x` and `2n+1−x` take
+the values `y` and `2n+1−y`, one each; the jump at `2n+1−x` is minus the
+jump at `x`. Conversely `τ(x) = min(ρ(x), 2n+1−ρ(x))` with `x` marked D
+iff `ρ(x) ≤ n`. On a reversed D block `[u, u+ℓ−1] → [w, w+ℓ−1]`,
+`v = (w − u) + (ℓ − 1) − 2t`; on a translated A block,
+`v = 2n + 1 − (u + w) − 2t` (`t = 0..ℓ−1`). ∎
+
+On the bench: draw `τ` as dots in a square; a D dot is read along its
+diagonal, an A dot along its anti-diagonal.
+
+**Theorem 22.25 (`F(p, q)` in three ranges; Proved).** `F(p, q)` is a jump
+multiset (a) for every odd `p ≥ 2q − 1`; (b) for every even `p ≥ 6q − 2`;
+(c) for every even `p` with `2q ≤ p ≤ (8q − 8)/3`.
+
+*Proof.* Five lists of four to six blocks as in Lemma 22.24, whose
+progressions are, in absolute value, exactly the odd numbers `1..2q−1`
+and the even numbers `2..2p`: families A (odd `p`, `2q−1 ≤ p ≤ 4q−1`),
+B (odd `p ≥ 4q−3`), C (even `p ≥ 8q−6`), D (even `6q−2 ≤ p ≤ 8q−8`),
+E (range (c)). The tables, with sources, targets and values of every
+block, are in `src/attack2/explore/confF/REPORT.md`; in each the sources
+and the targets partition `[1, n]`, lengths are nonnegative exactly in
+the stated range, and all values in a block have one sign. ∎
+
+Example, `F(7, 3)` by family A: `ρ = 15 14 13 12 2 1 5 4 3 11 10 18 17 16
+20 19 9 8 7 6`. With Proposition 22.23(c), `F(p, q)` is now proved for
+`p = 0`, `q ∈ {p, p+1}`, `q = 1`, `p ∈ {2q−2, 2q}` and the three ranges.
+**Open:** every `q ≥ p + 2` with `p ≥ 1`, odd `p` with `q + 1 ≤ p ≤ 2q−3`
+(and the even `p` between `q` and `2q` off the lines above), and even `p`
+with `(8q−8)/3 < p < 6q−2`. The same-parity gadgets `{a, b}` need
+`F(⌊a/2⌋, ⌈b/2⌉)`, which lies in the open range `q ≥ p + 2` as soon as
+`b ≥ a + 4`, so Theorem 22.25 does not yet give new gadgets. On the grid
+`p, q ≤ 150`: 5,009 of 22,650 points by these written arguments, 11,892
+more by a computer-checked catalogue of 67 block families
+(*Observation*, helper's check), 5,749 open. *Literature* (helper's
+reading): by Nordh's Theorem 15 (Discrete Math. 308 (2008) 1653–1664),
+Conjecture F is a special case of his open Conjectures 8 and 10 on
+perfect extremal Skolem sets; novelty of the families is not established.
+*Refereeing:* referees MM and NN (`src/attack2/referee_confF_MM/REPORT.md`,
+`referee_confF_NN/REPORT.md`), own implementations from the tables: no
+gap; symbolic check of every table; all 8,059 instances with `p, q ≤ 200`
+built and compared with `F(p, q)`. Coordinator: families A, B for odd
+`p < 200`, `q ≤ 60`. One referee (MM): families D and E remain valid with
+empty blocks on `6q−4 ≤ p ≤ 8q−6` and `2q ≤ p ≤ (8q−6)/3`, 83 further
+instances built. A claim in the helper's report that inserting a block
+cannot raise `q` is not shown there and **Fails** in the folded picture
+(`F(2,2) → F(2,3)`, referee NN); it is not used.
+
 As graceful trees these are Classical (Jesintha–Sethuraman 2011, §21);
 what is proved here is the growth placement with the centre at 0. The
 growth statements have not been checked against the literature beyond the

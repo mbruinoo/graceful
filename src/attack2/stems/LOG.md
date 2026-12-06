@@ -1128,6 +1128,18 @@ is false in the folded model (F(2,2) -> F(2,3)) and at p = 0; not used
 anywhere. "Identity is the only all-A design": fine for p = 0, wording
 repair. Report: `src/attack2/referee_confF_NN/REPORT.md`. Awaiting MM.
 
+### Referee MM (Opus), returned 6 Dec: confF; now in README
+
+No gap in Folding Lemma, Block Lemma, Theorems 1, 2. D and E valid on
+wider ranges with empty blocks (6q-4 <= p <= 8q-6; 2q <= p <= (8q-6)/3).
+Dead-end "cut" claim: gap, false at p = 0; MM supplies an argument for
+p >= 1 in the unfolded model (one referee's argument, not used). All-A
+claim: add the step forcing p = 0. With NN: two referees. README Lemma
+22.24 (folding), Theorem 22.25 (F(p,q) in three ranges). Note: gadgets
+{a,b}, b >= a+4, need F with q >= p+2, still open. NN's remark: in the
+folded model an inserted A block can raise q (F(2,2) -> F(2,3)) - a lead
+for the open region. Report: `src/attack2/referee_confF_MM/REPORT.md`.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

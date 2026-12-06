@@ -1,0 +1,16 @@
+Folding Lemma: 50362 marked tau (n<=6), failures 0
+converse n=1: 2 centrally symmetric perms of [1,2], image size 2, not in image 0
+converse n=2: 8 centrally symmetric perms of [1,4], image size 8, not in image 0
+converse n=3: 48 centrally symmetric perms of [1,6], image size 48, not in image 0
+converse n=4: 384 centrally symmetric perms of [1,8], image size 384, not in image 0
+converse n=5: 3840 centrally symmetric perms of [1,10], image size 3840, not in image 0
+Block Lemma: 540 (n,u,w,l) checked, failures 0
+all-A designs n=1: {(0, 1, True): 1}
+all-A designs n=2: {(0, 2, True): 1}
+all-A designs n=3: {(0, 3, True): 1}
+all-A designs n=4: {(0, 4, True): 1}
+all-A designs n=5: {(0, 5, True): 1}
+all-A designs n=6: {(0, 6, True): 1}
+all-A designs n=7: {(0, 7, True): 1}
+all-A designs n=8: {(0, 8, True): 1}
+all-A designs n=9: {(0, 9, True): 1}
