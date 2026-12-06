@@ -814,8 +814,8 @@ the spider with legs of length `44, 2, 1` (48 vertices) has **no** valid
 deal (**Fails**; exhaustive, three independent programs:
 `FREE=1 ./spiderzig 0 44 2 1`, `src/attack2/explore/spiderOffset/offset.cpp`
 and `check_LT21.py`, and the coordinator's `coordinator_check.cpp`, 13,492
-search nodes). Every spider on `n ≤ 41` vertices has a valid deal (exhaustive,
-`coordinator_all.cpp`); `42 ≤ n ≤ 47` is being searched, so this is the
+search nodes). Every spider on `n ≤ 43` vertices has a valid deal (exhaustive,
+`coordinator_all.cpp`); `44 ≤ n ≤ 47` is being searched, so this is the
 smallest counterexample *known*, not yet the smallest. The tree itself is a caterpillar and has a
 growth placement anchored elsewhere, so Conjecture B and gracefulness are
 not affected; what fails is the centre as anchor. Further failures
@@ -823,11 +823,57 @@ not affected; what fails is the centre as anchor. Further failures
 185, 194, …` (20 values, all `≡ 5` or `14 (mod 15)`), and `(L, 2, 2)` for
 `L = 99, 159, 324` — so there are failures with no leg of length 1. Every
 failure found has one very long leg and two short ones.
-**Proved** in the same report (not yet refereed, so recorded as *argument
-written*): explicit deals for `(L, 2, 1)` for every `L ≥ 3` with
-`L ≢ 5, 14 (mod 15)`, from a *Spiral Lemma*: when the long leg zigzags
-inward over the labels left to it, every label it skips removes exactly one
-length, the distance to the label facing it across the spiral.
+**Spiral Lemma (Proved).** Let `X ⊂ {0..m}` contain 0, sorted
+`x_0 = 0 < x_1 < … < x_N`, and let a leg *spiral* over `X`:
+`x_0, x_N, x_1, x_{N−1}, …`. Let `Lo` be the lower `⌈(N+1)/2⌉` elements of
+`X` and `Hi` the rest. Call the labels not in `X` *holes*. A hole `h` below
+`max Lo` with `j` elements of `Lo` below it *faces* the `j`-th largest
+element of `Hi`; a hole above `min Hi` with `j` elements of `Hi` above it
+faces `x_j` (so a hole above everything faces 0); a hole between `max Lo`
+and `min Hi` faces `max Lo`. Then the step lengths of the spiral are
+exactly `{1..m}` minus the *shadows* `|f(h) − h|`, each shadow once.
+*Proof.* Write the spiral as `a_0, b_1, a_1, b_2, …` with the `a_i`
+increasing through `Lo` and the `b_j` decreasing through `Hi`. Its lengths
+`b_1 − a_0 > b_1 − a_1 > b_2 − a_1 > …` decrease. Between `b_j − a_{j−1}`
+and `b_j − a_j` the values skipped are `b_j − h` for the holes between
+`a_{j−1}` and `a_j`; between `b_j − a_j` and `b_{j+1} − a_j` they are
+`h − a_j` for the holes between `b_{j+1}` and `b_j`; above the first length
+they are `h − 0` for holes above `b_1`; below the last length
+`min Hi − max Lo` they are `h − max Lo` for the holes in between. ∎
+*Picture:* the long leg spirals inward, and every label it skips casts a
+bracket across the spiral to the label facing it; those brackets are
+exactly the lengths left for the other legs.
+
+**Theorem 13.1 (one long leg with legs 2 and 1; Proved).** The spider with
+legs `(L, 2, 1)` has a valid deal for every `L ≥ 3` with
+`L ≢ 5, 14 (mod 15)`. The long leg spirals over the labels the short legs
+leave (`m = L + 3`):
+
+| `L` | `m` | leaf label | 2-leg labels |
+|---|---|---|---|
+| `≡ 1 (mod 3)`, `≥ 4` | `3q+1` | `m−1` | `0 → m → 2q` |
+| `≡ 0 (mod 3)`, `≥ 3` | `3q` | `m` | `0 → m−1 → 2q−1` |
+| `≡ 1 (mod 5)`, `≥ 6` | `5p+4` | `p+1` | `0 → m → 2p+2` |
+| `≡ 3 (mod 5)`, `≥ 3` | `5p+6` | `3p+3` | `0 → m → 4p+4` |
+| `≡ 2 (mod 5)`, `≥ 7` | `5p+5` | `m` | `0 → 3p+2 → 4p+3` |
+
+*Proof.* In each row the three holes' shadows are the three short-leg
+lengths (first row: holes `m`, `m−1` face 0, hole `2q` faces `q−1` with
+shadow `q+1`, and the short legs have lengths `m`, `q+1` and `m−1`); the
+other rows are the same computation, written out in
+`src/attack2/referee_spiral_VV/REPORT.md`. The Spiral Lemma then gives all
+lengths once. Residues: rows 1–2 leave `L ≡ 2 (mod 3)`, of which rows 3–5
+take all but `5, 14 (mod 15)`. ∎ Similar families for `(L, 2, 2)`:
+`L ≡ 2 (mod 3)`, `L ≡ 2, 3 (mod 5)` (same reports).
+*Refereeing:* referees VV and WW found no gap in the lemma, the families
+(each checked for every `L ≤ 3000`) or the non-existence claims (VV by two
+methods; WW exhaustively for `L ≤ 200` and `L ≤ 170`), each with its own
+code. *Not explained:* why `L = 44` fails. Twenty placements of the short
+legs let the long leg complete 43 of its 44 steps; no parity or sum
+invariant was found, so the non-existence is "the computer checked it".
+A *pumping* method that produces such families (insert one label in each
+of a balanced set of gaps and re-spiral) is in the helper's report; referee
+VV supplied two missing steps, and it is recorded as a method, not a lemma.
 **What replaces Conjecture S.** *Conjecture S′:* every spider with at least
 four legs has a valid deal (no failure in the scans so far; evidence to be
 extended). Conjecture TB (§15) is unaffected in form: it concerns many legs.

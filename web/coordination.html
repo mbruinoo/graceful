@@ -290,8 +290,8 @@ const UNITS=[
   summary:"The starfish conjecture as stated is false: legs of 44, 2 and 1 edges cannot be built longest-first from the centre. This unit measures the damage. A new, much faster exhaustive search has found no failure up to 43 vertices and is running up to 48, to settle whether this is the smallest. A second scan tests starfish with four legs, where no failure is known. Two referees are checking the counterexample and the lemma that explains its pattern.",
   self:["Confirmed the counterexample with an independent program","Wrote a fast exhaustive search for all starfish; no failure up to 43 vertices, 44 to 48 running","Started a scan of four-legged starfish with one long leg (up to 400 edges)","README, map and log now say Fails, original text kept"],
   agents:[
-   {model:"Opus", status:"running", task:"Referee VV: the counterexample, the spiral lemma and the explicit builds for one long leg", result:""},
-   {model:"Sonnet", status:"running", task:"Referee WW: the same, by independent exhaustive search", result:""}]}
+   {model:"Opus", status:"done", task:"Referee VV: the counterexample, the spiral lemma and the explicit builds for one long leg", result:"No gap. Counterexamples confirmed by two different methods; the lemma holds in a cleaner form than stated; complete proofs written for all eight families. No human reason found for why 44 fails."},
+   {model:"Sonnet", status:"done", task:"Referee WW: the same, by independent exhaustive search", result:"No gap. Exhaustive search reproduces the failure lists exactly; families checked for every length up to 3,000."}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

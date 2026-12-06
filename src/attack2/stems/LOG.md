@@ -1511,6 +1511,16 @@ Coordinator re-ran cert.py (symbolic True on all five sets; brute force i <= 200
 (22.27 covers these J); value is the human-readable certificate. Open: derive the repairs by hand (solver lower
 bound 14 repairs).
 
+## Referees VV, WW on spiderOffset (6 Dec): no gap; README Spiral Lemma and Theorem 13.1 (Proved)
+
+VV: counterexamples by two methods, scan to L = 490 reproduces the lists; Spiral Lemma exhaustive m <= 18, holds
+without the no-core hypothesis (core holes face max Lo) - README states that form; complete proofs of all eight
+families; Pumping Lemma needs a definition of the next gap set and the Lo/Hi split step (supplied) - recorded as
+a method. WW: exhaustive (L,2,1) L <= 200, (L,2,2) L <= 170, same failure lists; lemma exhaustive m <= 13;
+families to L = 3000. Four-leg scan so far: (L,2,1,1), (L,2,2,1), (L,2,2,2) have deals for all 6 <= L <= 400.
+Exhaustive all-spider search: n <= 43 clean; (6,5,3^4,2^10) at n = 44 resolved by spiderzig (deal exists);
+n = 44..48 runs continuing.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
