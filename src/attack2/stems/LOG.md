@@ -739,6 +739,12 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   interval-length conditions (u even needs v >= 4, table also solves k = 30; u odd needs v >= 7, tight); "forced"
   wording should be "chosen". Own code: class k <= 12000 (2989), 210 trees. `referee_stems_Y/REPORT.md`. Waiting for Z.
 
+* Referee Z (Sonnet), returned 6 Dec: pk4 tables, no gap found; symbolic certificate of the tilings (u even v >= 4,
+  u odd v >= 7 sharp); top block shown forced; 4989 class k <= 20000; 300 trees. `referee_stems_Z/REPORT.md`.
+* README Theorem 22.15 (Proved; referees Y, Z) and Theorem 22.16: S(J,4,M), M >= 2, centre 0, EVERY J >= 3
+  (J <= 81 given stored cores). Coverage of all J checked by program to 100000. Map, INTUITION row, viewer status
+  updated. Line 3 of "Next" for A = 4 is DONE; remaining: A = 3 formula, A >= 5, M = 1.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

@@ -160,7 +160,7 @@ const RULES=[
     const core=[];for(let j=0;j<J;j++){let ts;if(J%4===1)ts=[j<=k?2*j:2*j-J];else ts=j<k?[2*j+1]:j===k?[]:j===k+1?[0,2]:[2*(j-k)];
       core.push([[J-1-j,2*j+1,2*J-1-j,J+1+2*j],[...ts.map(t=>[1,2*J+1+2*t]),...(ev[k+1+j]||[]).map(x=>[1,2*x])],3*J-j])}
     return coreBuild(core,J,4,2,M)}},
- {id:"even4", title:"Stems of length 4: even numbers of stems", status:"Proved (README §22, Theorem 22.13); two referees found no gap. Together with Theorem 22.14 (also Proved; not drawn here, its smallest case has 54 stems) the formulas cover 11 of every 12 even stem counts",
+ {id:"even4", title:"Stems of length 4: even numbers of stems", status:"Proved (README §22, Theorem 22.13); two referees found no gap. With Theorems 22.14 and 22.15 (also Proved; not drawn here, their smallest cases have 54 and 76 stems) every number of stems is covered (Theorem 22.16)",
   blurb:"For an even number of stems the four stem vertices again sit in four tidy layers, and most first leaves follow two simple rules. What is left is a pairing puzzle on half-size numbers: give each remaining hub a leaf so that every length is used once. The puzzle has a formula in three families of stem counts; the four sizes offered here show all three (16 and 24 stems, then 28, then 34).",
   params:[{k:"N",name:"Stems (16, 24, 28, 34)",min:1,max:4,def:1},{k:"M",name:"Leaves per hub",min:2,max:3,def:2}],
   build:({N,M})=>{const J=[16,24,28,34][N-1],k=J/2,lv={},L=(h,x)=>(lv[h]=lv[h]||[]).push(x),B=(hs,c)=>hs.forEach(h=>L(2*h-1,2*(c-h)-1)),

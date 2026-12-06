@@ -2545,25 +2545,79 @@ reports, `src/attack2/referee_stems_U/REPORT.md`, `referee_stems_V/REPORT.md`).
 Referee V notes that `k = 21` also follows the Table B formulas with an
 empty chain (one referee only; `J = 42` is among the stored cores anyway).
 
-*Other even `J` (Proved, given computer-found cores).* Cores from the same
+**Theorem 22.15 (Proved).** Let `J = 2k` with `k ≡ 6 (mod 8)`, `k ≥ 38`, or
+`k ≡ 2 (mod 8)`, `k ≥ 58`. Then `S(J,4,M)` has a growth placement with the
+centre at 0 for every `M ≥ 2`. In particular this holds for every
+`k ≡ 10 (mod 12)`, `k ≥ 46`, the class left open by Theorems 22.13, 22.14.
+
+*Proof.* Again by the skeleton Lemma it is enough to solve `P(k)`. Put
+`u = (k+2)/4`, `N = 3u`. *Lower half ("three crossings"):* each lower hub
+`k+a`, `1 ≤ a ≤ k−2`, `a ≠ k/2+3`, takes its mirror leaf `k−a` (lengths: the
+even numbers `2..2k−4` without `k+6`); hub `2k+1` takes the leaves `1`
+(length `2k`) and `k/2−3` (length `3k/2+4`); the lower hub `3k/2+3` goes up
+to leaf `7k/2+1` (length `2k−2`). *Upper half, mirrored* (hub `3k+1−i`, leaf
+`3k+1+j`, length `i+j`; "`X: d`" means `j = i+d`): `[N+1, k−2]: 1` gives the
+odd lengths `2N+3..2k−3`. What is left is the puzzle `R(u)`: hubs
+`i ∈ [1, N]`, leaves `j ∈ {0} ∪ [2, N+1]` without `k/2`, sums `1`, the odd
+numbers `5..2N−1`, and the one even number `k+6`.
+
+`u = 2v` (`k = 8v−2`, `v ≥ 5`): `1: −1`; `[2, v]: 1`; `[v+1, 2v−2]: 3`;
+`2v−1: 2v+1`; `2v: 3`; `2v+1: 1−2v`; `[2v+2, 3v−3]: 3`; `3v−2: 2v+3`;
+`3v−1: 3−2v`; `3v: 1`; `3v+1: 2v+1`; `3v+2: 1−2v`; `[3v+3, 4v−1]: −1`;
+`4v: 1`; `4v+1: 1−2v`; `4v+2: 2v−1`; `[4v+3, 5v+1]: −1`; `[5v+2, 6v−1]: 1`;
+`6v: 4−4v`.
+
+`u = 2v+1` (`k = 8v+2`, `v ≥ 7`): `1: −1`; `[2, v]: 1`; `[v+1, v+2]: 2v−3`;
+`[v+3, 2v−1]: −1`; `2v: 2v−1`; `2v+1: 1−2v`; `2v+2: 2v+3`;
+`[2v+3, 3v−1]: −3`; `[3v, 3v+2]: 1`; `3v+3: 2v+3`; `[3v+4, 4v−4]: 1`;
+`4v−3: 3`; `4v−2: 1−2v`; `[4v−1, 4v+1]: 3`; `4v+2: 4`; `[4v+3, 5v−3]: 5`;
+`5v−2: −2v−1`; `5v−1: 1−2v`; `[5v, 5v+2]: 3`; `5v+3: 1−2v`;
+`[5v+4, 6v+1]: 3`; `6v+2: 5−2v`; `6v+3: −2v−5`.
+
+Each row is an interval of hubs with a constant `d`, so its leaves `i+d` and
+sums `2i+d` are an interval and an arithmetic progression of step 2; the
+rows' hubs are `[1, N]` in order, and listing the leaves and sums row by row
+gives exactly the sets required (the list is in the helper's report and is
+verified symbolically in the two referee reports). ∎
+
+*In the picture:* the lower hubs reflect straight across `k`, and three hubs
+cross between the lower and upper side; what is left above is one long
+staircase of steps `±1, ±3` broken at six places.
+
+*Refereeing (22.15).* Referees Y and Z (`src/attack2/referee_stems_Y/REPORT.md`,
+`referee_stems_Z/REPORT.md`), own implementations from the helper's report:
+no gap found; both wrote out the row-by-row lists of leaves and sums for the
+two tables as intervals in `v` and checked that consecutive pieces abut and
+no piece has negative length (`v ≥ 4` resp. `v ≥ 7`; so the first table also
+solves `k = 30`). Tables for every such `k ≤ 12000` (Y), `≤ 20000` (Z); 210
+and 300 trees built from the definition. Coordinator: 282 trees (`k < 420`),
+and the tables as printed here against `pk4.py` for every such `k < 4000`.
+Found by a helper (`src/attack2/explore/pk4/REPORT.md`; its sentence that two
+values of `v` suffice is not the proof, the referees' lists are).
+
+*Small even `J` (Proved, given computer-found cores).* Cores from the same
 skeleton with a computer-found pairing, for even `J = 8, 14, 16, …, 80`,
 are stored in `src/attack2/explore/a4even/certs_A4even.jsonl` and pass the
-coordinator's check of the tree definition.
+coordinator's check of the tree definition. (Further stored cores, not
+needed any more: `certs_k10.jsonl`, `J = 92, …, 212` and `260`.)
 
-**Summary for stems of length 4.** By Theorems 22.8, 22.13, 22.14,
-Corollary 22.2 and the stored cores, `S(J,4,M)`, `M ≥ 2`, has a growth
-placement with the centre at 0 for every `J ≥ 3` except possibly
-`J = 2k` with `k ≡ 10 (mod 12)`, `k ≥ 46` (`J = 92, 116, 140, …`).
-For `k = 46, 58, 70, 82, 94, 106` (`J = 92, …, 212`) and `k = 130` computer-found cores are
-stored in `src/attack2/explore/a4even/certs_k10.jsonl` (Proved given the
-stored cores), so the first `J` without a build is 236. A pairing table for
-this last class has been found (`src/attack2/explore/pk4/REPORT.md`; argument
-written, not refereed; coordinator's check: every such `k < 420`, 282 trees).
+**Theorem 22.16 (stems of length 4; Proved, the cases `J ≤ 81` given stored
+cores).** For every `J ≥ 3` and every `M ≥ 2`, `S(J,4,M)` has a growth
+placement with the centre at 0.
 
-*Open.* A pairing formula for `k ≡ 10 (mod 12)` (dead ends in
-`src/attack2/explore/pk2/REPORT.md` and `explore/pk3/REPORT.md`: the Family II
-design with up to three more exceptions has no solution affine in `k`); `M = 1` beyond `J ≤ 26`; a formula
-for stems of length 3.
+*Proof.* Odd `J`: Theorem 22.8 (`J ≥ 5`) and Corollary 22.2 (`J = 3`). Even
+`J ≤ 80`: Corollary 22.2 and the stored cores. Even `J = 2k ≥ 82`, so
+`k ≥ 41`: if `k` is odd, Theorem 22.13 (`k ≡ 1, 9 mod 16`) or 22.14; if
+`k ≡ 0 (mod 4)`, Theorem 22.13; if `k ≡ 2 (mod 4)`, Theorem 22.15 (`k ≥ 46`
+when `k ≡ 6 mod 8`, `k ≥ 58` when `k ≡ 2 mod 8`; the two smaller cases
+`k = 42, 50` are `≡ 6, 2 (mod 12)`: Theorem 22.13). ∎
+
+As graceful trees these are Classical (Bermond–Sotteau; Jesintha–Sethuraman
+2011, §21); what is proved here is the growth placement with the centre at
+0, which was not found in the sources opened.
+
+*Open.* `M = 1` beyond `J ≤ 26` (legs of length 5: no formula); a formula
+for stems of length 3; stems of length 5 and more.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 
