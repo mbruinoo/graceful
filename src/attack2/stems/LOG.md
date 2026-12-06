@@ -1024,6 +1024,18 @@ Coordinator: H at sizes 8, 12, 14 all YES; the gap-3 example NO; corU.py
 14 50 verified. README s21: conjecture paragraph added. Next: the m = 3
 level walk (L3) is the concrete open step.
 
+### Helper gadget2 (Opus), returned 6 Dec
+
+Theorem 1: {a, a+1} is a gadget for every a (two Ferrers staircases with
+one cell moved; argument written, not refereed). Lemma 3: same-parity
+pairs split into two F(p,q) = 2P_p + R_2q; Conjecture F (F(p,q) is a jump
+multiset): written proofs for q in {p, p+1}, p in {2q-2, 2q-1, 2q}, q = 1,
+p = 0; Observation for all p, q <= 30 via symmetric designs. Not reached:
+opposite-parity pairs with b >= a+3, triples W, L. Gadget Conjecture stays
+a Conjecture. Dead ends in report s5. Coordinator: own code for Theorem 1,
+a <= 79, jumps exactly 2Q(a,a+1); x -> 3x mod N permutations; gadget2.py 40
+0 failures. Next: two referees for Theorem 1, Lemma 3, Lemma 4, s3 cases.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

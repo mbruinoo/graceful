@@ -233,7 +233,7 @@ const UNITS=[
   self:["Bookkeeping only this hour"],
   agents:[
    {model:"Opus", status:"done", task:"Prove the shuffle conjecture for wider cases, ideally in full", result:"Not proved beyond the 1-and-2 case. What came back: a wider conjecture that fits every case tried (upward jumps with no gaps, downward jump sizes with gaps of at most 2; about 255,000 cases checked) and breaks as soon as a gap of 3 is allowed; a simpler way to see the lattice-path shapes, as intervals on a line with none strictly inside another; and the next case (downward jumps 1, 2, 3) reduced to finding one walk, with no formula for it yet. Dead ends are recorded."},
-   {model:"Opus", status:"running", task:"A uniform recipe for the building blocks behind the 33-stems result", result:""}]}
+   {model:"Opus", status:"done", task:"A uniform recipe for the building blocks behind the 33-stems result", result:"A first uniform recipe, not yet refereed: for two neighbouring sizes (a and a+1) the block is two staircases with one cell moved from the big one to the small one. My own program confirms it for a up to 79. Pairs of the same parity come down to one further family, which is settled by formula in several cases and by computer for sizes up to 30. Pairs of opposite parity three or more apart, and the triples, are not reached, so the result for more than 33 stems stays conditional."}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
