@@ -1,0 +1,6 @@
+famA_J3_Kodd.json J3 K0=9 blocks=25 symbolic: True exact i=0..600 bad=[]
+famB_J3_Keven.json J3 K0=10 blocks=25 symbolic: True exact i=0..600 bad=[]
+famC_J2_Kodd.json J2 K0=9 blocks=19 symbolic: True exact i=0..600 bad=[]
+famD_J2_Keven.json J2 K0=10 blocks=19 symbolic: True exact i=0..600 bad=[]
+fam_Kodd.json J3 K0=13 blocks=32 symbolic: True exact i=0..600 bad=[]
+fam_Keven.json J3 K0=14 blocks=44 symbolic: True exact i=0..600 bad=[]

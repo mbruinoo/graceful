@@ -2502,7 +2502,8 @@ the label line (a *core*) gives a growth placement of `S(J,A,M)` with the
 centre at 0 for every hub size `M ≥ q` at once. Cores have been found by
 computer for `A = 3` (`J = 4..40` and 15 further values up to 71) and `A = 4` (`J = 3..22, 24, 26`). For
 `A = 4` there is now a formula for every `J` (Theorem 22.16, below); for
-`A = 3` there is a formula for `J ≡ 7 (mod 16)`, `J ≥ 55` (Theorem 22.26);
+`A = 3` there is a formula for every `J ≡ 2, 3 (mod 4)` from `J = 14`
+and `19` on (Theorems 22.26, 22.27);
 for other `J` the question is reduced to one puzzle on the bottom line
 (Lemma 22.22).
 *Credit for the whole section.* As graceful trees, everything in this
@@ -3487,6 +3488,55 @@ head of this section); what is proved here is the growth placement
 with the centre at 0 (Horton's edge-search property, section 3).
 *Open:* the other residues of `J`; the frame alone is solvable with
 dominoes at `J = 31, 35, 39, 43, 47` (**Observation**, solver).
+
+**Theorem 22.27 (stems of length 3, half of all `J`; Proved).** For every
+`J ≡ 3 (mod 4)` with `J ≥ 19`, every `J ≡ 2 (mod 4)` with `J ≥ 14`, and every
+`M ≥ 2`, `S(J,3,M)` has a growth placement with the centre at 0.
+
+*What is new against 22.26.* (i) The 32-block table of 22.26 still works
+with every slope halved, so the step in `K` is 2, not 4. (ii) For even
+`J = 2k` (`k = 2K+1 ≥ 7`) there is a second frame, *frame E*: `Q = 4k−5`
+(shift 1), `P = {3,4,5}`, long pairs `(6,8)` shift `−6`, `(7,k+5)` shift
+`k−3`, `(k+4,4k−4)` shift `−(k−2)`, every other pair a domino; the top is
+Theorem 20.8 Family 4, whose shift set is `T∖{0,1}` with
+`T = {−(k+1)} ∪ [−(k−1),−2] ∪ [0,k]` (Lemma A of 22.26 read with
+`T = H − J`). The cells left for dominoes and the images left for them are
+unions of runs of even length, so the target dominoes are forced, exactly
+as in 22.26 (*Lemma F2*). (iii) Four tables of reversal blocks, linear in
+`i`, solve the forced domino problem: A (`J = 39 + 8i`, 25 blocks), B
+(`J = 43 + 8i`, 25 blocks), C (`J = 38 + 8i`, frame E, 19 blocks), D
+(`J = 42 + 8i`, frame E, 19 blocks); eleven single solutions cover
+`J = 14, 18, …, 34` and `19, 23, …, 35` (*Lemma C5*; tables in
+`src/attack2/explore/bp5/`, printed by `tables.py`). The rest of the chain
+(Lemma B, Lemma 22.22, Lemma 22.1) is as in 22.26; Lemma B does not need
+`k` odd.
+
+*Proof of Lemma C5.* For each table, every index set is walked piece by
+piece: each piece starts one past the end of the previous one as an
+identity of linear functions of `i` (taken separately for `i` even and
+odd, which makes all parities constant), every piece has length at least 1
+for all `i ≥ 0`, and the holes keep a fixed order. Such a chain is a
+partition for every `i` (`referee_bp5_TT/tt_cert.py`; bp5's own
+`prove.py` does the same walk). ∎
+
+*Refereeing.* Referees TT and UU found no gap, each with its own code and
+no code from bp3–bp5: TT derived frame E and the index sets by hand,
+certified the four tables symbolically, and built 796 trees
+(`J` up to 4043, `M = 2..5`); UU built the labelled tree for every `J` in
+range from 14 to 1100 and samples to `J = 12007`. Negative controls are
+rejected. One repair: bp5's second certificate (`cert5.py`, "check
+`i ≤ I0 + 2`") stops too early for its own argument; UU's corrected bound
+is `i ≤ 17` and all `i ≤ 150` were checked. Coordinator: both certificates
+re-run, trees at `J = 38, 46, 54, 502`.
+
+*Credit.* Search design (halved period, searching next to a known table,
+frame E) and tables: helper bp5; the tables come from a constraint solver,
+the certificate is by hand-checkable identities. As for 22.26 the trees are
+Classical as graceful trees; what is proved is the centre-0 growth
+placement. *Open:* `J ≡ 0, 1 (mod 4)` (needs a different top);
+`J = 10, 15` have solver solutions only; `J = 3, 6, 7, 11` are not covered
+(`7, 11` have no solution of this shape, Fails, bp3); no picture yet for
+why the blocks fit.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 

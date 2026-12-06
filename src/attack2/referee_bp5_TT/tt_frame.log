@@ -1,0 +1,4 @@
+J2 K = 3..1500 bad = []
+J3 K = 4..1500 bad = []
+J2 K = 2 passes
+J3 K = 3 fails: AssertionError()

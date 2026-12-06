@@ -1461,6 +1461,14 @@ offset, matching the helper's zigzag-only observation.
 Spider search beyond 37 vertices (FREE=1 spiderzig): n = 38 did not finish within its 25-minute limit, so the
 bound stays n <= 37; not pursued (a faster search would be needed).
 
+## Referees TT, UU on bp5 (6 Dec): no gap; README Theorem 22.27 (Proved)
+
+S(J,3,M), M >= 2, centre-0 growth placement for every J = 3 mod 4 >= 19 and J = 2 mod 4 >= 14. TT: hand
+derivation of frame E and index sets, own symbolic certificate, 796 trees, 1144 + 1742 negative controls. UU:
+every J 14..1100 built end to end, samples to 12007; found cert5.py's finite bound too small (I0+2), repaired to
+i <= 17, checked to 150. Wording notes applied in README (T = H - J for even J; uncovered small J listed).
+Open for A = 3: J = 0, 1 mod 4; J = 10, 15; a picture.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
