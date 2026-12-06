@@ -2073,7 +2073,19 @@ Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
   (referee K): `(J,B,M) = (2,2,2)`, mids 13 (hubs 1, 2) and 14 (hubs 4, 7),
   leaves `1:{3,9}`, `2:{5,11}`, `4:{8,10}`, `7:{6,12}`. The claim holds only
   with the extra hypothesis `Σ hubs = K²`.
-* *Literature:* not checked for unequal-hub growth placements.
+* *Literature (search of 6 Dec, `src/attack2/explore/literature3/REPORT.md`):*
+  that all banana trees are graceful is **Classical** (Hrnčiar and Monoszová
+  2007; Sethuraman and Jesintha 2009), and a labelling with the apex at 0 is
+  in print for odd apex degree (Hrnčiar–Monoszová, as restated by Superdock,
+  arXiv:1402.6570 and arXiv:1403.1564). Rebuilt from Superdock's sketch, that
+  labelling is not a growth placement: a mid labelled 1 hangs from the apex.
+  Shifting the labels above a threshold to make room is a standard move at
+  the boundary of an α-labelling (Maheo–Thuillier 1982, Slater 1982,
+  Koh–Rogers–Tan 1981, Huang–Kotzig–Rosa 1982). A seam crossed only by the
+  long edges, new leaves placed by `σ, π`, and preservation of growth were
+  not found in the sources opened. Not opened: the Sethuraman–Jesintha
+  papers, Bhat-Nayak–Deshmukh 1996, Chen–Lü–Yeh 1997, the originals of the
+  1982 papers.
 
 ## 22. Longer stems: a finite core at the two ends
 
@@ -2183,8 +2195,12 @@ hub sets, affine templates in `J`).
 (cores found for `A = 5, 6` only at `J ≤ 5`); `S(3,3,M)` small cases and
 `S(2,3,2)`, which has no centre-0 placement. *Literature:* the trees are
 symmetrical trees, graceful by Bermond and Sotteau (**Classical**); growth
-placements of them were not found in print in the searches of §20, and no
-separate search was made for this section.
+placements of them for `A ≥ 3` were not found in the sources opened
+(`src/attack2/explore/literature3/REPORT.md`, 6 Dec). The *labelling* of
+Lemma 22.4 is the Huang–Kotzig–Rosa amalgamation of two α-type labellings
+(1982; as restated in Superdock's thesis, arXiv:1403.1564, Theorems
+2.33–2.34), identical on every case compared for even `A`; that it preserves
+growth, and the converse Proposition 22.5, were not found.
 
 ### One more stem, for stems of any length
 

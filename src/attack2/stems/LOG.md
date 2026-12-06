@@ -470,6 +470,15 @@ instance against the definition. Every new formula found goes in there.
   **Proved**: S(J,4,M) centre-0 for every odd J >= 5, M >= 2; hub-at-0 for every even K >= 4 via Lemma 22.4.
 * Open for A=4: even J >= 28; M = 1 beyond the stored cores.
 
+### Helper literature3 (Opus), returned 6 Dec
+
+* `src/attack2/explore/literature3/REPORT.md`. Theorem 21.5, Lemma 22.1: not found in the sources opened. Banana
+  trees graceful with apex 0 (odd degree) is in print (Hrnciar-Monoszova via Superdock); rebuilt, not decreasing from 0.
+  Lemma 21.2: threshold shift is classical at an alpha-boundary (Maheo-Thuillier, Slater, Koh-Rogers-Tan, HKR); the
+  seam version with new leaves not found. Lemma 22.4's labelling = Huang-Kotzig-Rosa amalgamation; growth claim and
+  Prop. 22.5 not found. Horton 2003 is a Tasmania honours thesis (not Bergen). README §21/§22 literature notes updated.
+* Still unopened: Sethuraman-Jesintha papers, Bhat-Nayak-Deshmukh, Chen-Lu-Yeh, HKR original.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
