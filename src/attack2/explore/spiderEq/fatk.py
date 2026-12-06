@@ -139,7 +139,7 @@ def solve(L, widths, p, tl=60, workers=4, extra=None):
     sv.parameters.num_workers = workers
     r = sv.Solve(md)
     if r not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        return sv.StatusName(r), None, None
+        return sv.StatusName(r), None, None, None
     groups = []
     for g in range(G):
         lev = []
@@ -150,7 +150,21 @@ def solve(L, widths, p, tl=60, workers=4, extra=None):
             lev.append((Fr(sv.Value(n["c2"]), 2), d, Fr(sv.Value(pp["c2"]), 2), e))
         groups.append((ks[g], lev))
     legs = expand(groups)
-    return "SAT", groups, legs
+    # shape: order of items on each line, types, partners
+    shape = {"L": L, "ks": ks, "lines": {}}
+    for line in "NP":
+        keys = [x for x in V if x[0] == line]
+        rows = []
+        for key in keys:
+            v = V[key]
+            t = 0 if v["k"] == 1 or sv.Value(v["ty"][0]) else (1 if sv.Value(v["ty"][1]) else 2)
+            partner = None
+            if t == 1:
+                partner = [list(b[1:]) for pr, b, _ in v["parts"] if sv.Value(pr)][0]
+            rows.append((sv.Value(v["s"]), t, key[1], key[2], partner))
+        rows.sort(key=lambda r: (r[0], r[1]))
+        shape["lines"][line] = [(t, g, j, partner) for _, t, g, j, partner in rows if t != 2]
+    return "SAT", groups, legs, shape
 
 
 if __name__ == "__main__":
@@ -161,10 +175,14 @@ if __name__ == "__main__":
     if "--time" in argv:
         i = argv.index("--time"); tl = float(argv[i + 1]); del argv[i:i + 2]
     L = int(argv[0]); widths = [int(a) for a in argv[1:]]
-    st, groups, legs = solve(L, widths, p, tl)
+    st, groups, legs, shape = solve(L, widths, p, tl)
     print("L", L, "widths", widths, "thin", p, "K", sum(widths) + p, st, flush=True)
     if groups:
         for k, lev in groups:
             print("  k=%-3d N " % k + " ".join("%s/%d" % (a, d) for a, d, _, _ in lev)
                   + "   P " + " ".join("%s/%d" % (pp, e) for _, _, pp, e in lev))
         print("  expanded:", check(legs) or "valid deal")
+        import json
+        if "--save" in sys.argv:
+            pass
+        print("SHAPE", json.dumps(shape))
