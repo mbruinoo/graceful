@@ -127,12 +127,19 @@ opened here). Found by the fifth literature search
 
 **Observation D.** If a bracket may jump to any position on its rail in one
 move, all tree placements form one connected component (checked `n ≤ 14`).
-*Possible prior statement (not opened):* by Van Bussel's thesis §1.2.3,
-Kotzig (*Recent results and open problems in graceful graphs*, Congr.
-Numer. 44 (1984)) considered the graph of gracefully labelled trees joined
-by moving one edge with its value kept, and left its connectedness as a
-conjecture. If that reading is right, Observation D is evidence for
-Kotzig's conjecture and the credit is his.
+*This is Kotzig's conjecture* (A. Kotzig, *Recent results and open
+problems in graceful graphs*, Congr. Numer. 44 (1984) 197–219), as reported
+by Van Bussel (MSc thesis, Toronto 2000, §1.2.3, passage read): Kotzig's
+graph `T_m` has the gracefully labelled trees with `m` edges as vertices,
+two being joined when one comes from the other "by changing the endpoints
+of one of [its] edges" — a bracket jumping along its rail — and "whether
+`T_m` is connected … remained a conjecture"; Kotzig showed that the edge of
+value 1 can always be exchanged. So Observation D is evidence for Kotzig's
+conjecture, not a new statement. Kotzig's paper itself has not been opened
+here; the OEIS entry A033472 cites its pp. 200, 204 for the number of
+gracefully labelled trees. The slide graph (one step at a time,
+Conjecture A, Observation C) is a subgraph of `T_m` and was not found in
+print.
 
 ## 4. Evidence
 

@@ -1316,6 +1316,17 @@ note of section 22 rewritten. What is ours in sections 20-22 is ONLY
 the centre-0 growth placement (edge-search property) for these
 families, proved rather than computed.
 
+### Kotzig 1984 (6 Dec): credit settled second-hand
+
+Author supplied Gallian's survey (2001 ed.), Burgess-Danziger-Traetta
+arXiv:2010.07231 and OEIS A033472; none mentions the T_m connectivity
+question (they cite Kotzig 1984 for rC_s, a bound on 2-regular graphs,
+and counts). Coordinator read Van Bussel's thesis section 1.2.3
+directly: T_m = gracefully labelled trees, adjacent by moving one edge;
+connectedness "remained a conjecture"; value-1 edge always
+exchangeable. README Observation D now credited to Kotzig via
+Van Bussel. Original still unopened (wanted, not blocking).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
