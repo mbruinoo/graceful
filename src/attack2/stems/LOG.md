@@ -933,6 +933,17 @@ jump-multiset lemmas (criterion, comb/sandwich, rotation, Lemma Z), Theorems F, 
 state M_t >= b0 and which b0; Theorem A3 proof should mention the v_r - 2 full rows. 2,449 placements, 0 failures;
 Table 1 reproduced in all 13 rows; exhaustive F (341) and G (721) counts reproduced. Awaiting Referee DD.
 
+### Referee DD (Sonnet), returned 6 Dec: deal23; results now in README §21
+Report: src/attack2/referee_deal23_DD/REPORT_full.md (own code, own C++ jump-multiset enumerator to D = 12). No wrong
+statement, no failing construction. Repairs: (2,2,2,1..1) exception only for J >= 6; the sentence "q = 2 cores:
+reach = sum condition except one vector at J = 6" is false at J = 7 (three more vectors; core has no shifts +-1);
+Theorem A3 at J = 7 must exhibit the full shift set as a jump multiset (it is: rho = (1,5,7,6,2,4,3)). Reach table
+reproduced in all 13 rows. Conjecture IS: no counterexample to D = 12.
+Both referees agree, so written into README §21 as "Deals that use a hub more than once": Lemma 21.6, Proposition
+21.7, Theorems 21.8 (J = 2 mod 4), 21.9 (smallest size 1, J = 3 mod 4), 21.10 (large middle hub), the Observation
+(reach = sum condition in the table's ranges), the interval-support Conjecture. Not written as theorems: Theorem A3
+(stems of length 3, J = 4..7, given stored cores) and Table 3.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -949,3 +960,4 @@ Table 1 reproduced in all 13 rows; exhaustive F (341) and G (721) counts reprodu
    trees), using the same "tile low cells, deal residue classes" picture.
 9. Dog-ears (author's idea relayed by the tutor session, 6 Dec): see the entry above; one helper next unit.
 10. Unequal hubs at stem length 4 (README 22.17-22.20, 6 Dec): open pieces are a hub of size 1, J = 10, 12, more than one odd multiplicity, cases (alpha), (beta) (needs a formula for the cycle splits of P_a + P_b), and the same deal for A = 2 and A = 3 cores (Lemma 22.17 holds for every A).
+11. After units 19-20: (i) second referee for unequal4b Theorem B / Corollary B' (odd J <= 33) and the a3bool top-layer lemma, then README; (ii) prove the interval-support conjecture for jump multisets (would turn reach into the sum condition) or find it in the literature; (iii) a formula for the gadgets T, W, L (Conjecture G); (iv) BP_J formula for A = 3; (v) new J = 3 bases for three distinct sizes.

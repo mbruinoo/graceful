@@ -2059,7 +2059,7 @@ Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
   `J = 3` (sizes `≤ 12`), `J = 4` (`≤ 7`), `J = 5` (`≤ 6`), `J = 6` (`≤ 5`),
   `J = 7` (`≤ 4`) (`sweep.py`). For `J = 2`, 71 of the 136 pairs with sizes
   `≤ 16` have none; smallest `(1,1)`.
-* *Not covered by the theorem:* `J ≡ 2 (mod 4)`, `J ≥ 10`; patterns whose
+* *Not covered by the theorem (but see Theorems 21.8–21.10 below):* `J ≡ 2 (mod 4)`, `J ≥ 10`; patterns whose
   multiplicities do not nest (e.g. three distinct sizes at `J = 3`, where a
   search finds placements but there is no rule).
 * *Hubs that carry hubs* (centre, `J` mids, `B` hubs per mid, `M` leaves per
@@ -2103,6 +2103,162 @@ Found by a helper (`src/attack2/explore/unequal/REPORT.md`).
   (read off the formulas; not implemented). Even `r` is reduced to odd `r`
   by gluing a caterpillar. What §20–§22 add to this paper is therefore the
   growth property with the centre at 0, not gracefulness.
+
+### Deals that use a hub more than once
+
+**Result.** Lemma 21.2 allows a hub to appear several times in one
+insertion. Used that way it reaches far more size patterns than the nested
+windows of Theorem 21.5: it gives the first rule for `J ≡ 2 (mod 4)`, hubs
+of size 1 for `J ≡ 3 (mod 4)`, and a rule in which one large middle hub
+absorbs any balanced pattern. One linear condition explains almost
+everything it misses.
+
+A multiset `X` of `D` integers is a *jump multiset* if
+`X = {ρ(x) − x : x ∈ [1, D]}` for a permutation `ρ` of `[1, D]`. At a seam
+of offset `c` where every hub is eligible, Lemma 21.2 with `k = D` says:
+hub `i` can receive `d_i` new leaves, all `i` at once, whenever the shifts
+`b_i − c`, each taken `d_i` times, form a jump multiset (take
+`σ(x) = x`, `π = ρ`). Jump multisets are closed under union (consecutive
+blocks). In the §20 builds every hub is eligible at the seam of Lemma 21.3
+(all mids lie above it), and "mid `> p`" cannot be dropped: a leaf added
+to a hub whose mid is `≤ p` is longer than the mid–hub edge, against
+Theorem 7.
+
+*Shifts of the bases* (hub minus `J`; `J = 2k` or `2k+1`). Families 1 and
+3 and `J = 3`: `[−k, k]`. Family 2 and `J = 6`: `[−k, k] ∖ {0}`. Family 4
+(`J = 2k ≡ 2 mod 4`, `J ≥ 10`, base size 2):
+`F = [−(k+1), k] ∖ {−k, −1}`. Theorem 20.11 with `J ≡ 3 (mod 4)`, `J ≥ 7`
+(base size 1): the placement has the seam `(2J−1, J−1)` of offset `J`
+with every hub eligible (cell `2J+1` is a leaf of length `J` on hub
+`J+1`; the other `J−1` leaves have lengths `[1, J−1]` and lie below the
+seam; all mids are `≥ 2J`), and shifts
+`S′ = [−(k+1), k] ∖ {−(k−1)}`. *Observation:* the Theorem 20.11
+placements with `J ≡ 2 (mod 4)` have no seam except the trivial one
+(`J ≤ 402`).
+
+**Lemma 21.6 (jump multisets; Proved).**
+(a) *Sandwich.* If `Y` is a jump multiset of size `v − 1`, then
+`Y ∪ {v, −v}` is one.
+(b) `{a, …, a, −a, …, −a}` (`e` of each) is a jump multiset if and only if
+`a` divides `e`.
+(c) *Atoms.* Let `A` be a multiset of nonzero integers with sum 0 and no
+proper nonempty sub-multiset of sum 0. Then `A` together with
+`(max A − min A) − |A|` zeros is a jump multiset.
+
+*Proof.* (a) On `[1, v+1]` send `1 ↦ v+1`, `v+1 ↦ 1`, and realise `Y` on
+`[2, v]`. (b) Every point moves by `±a`, so inside its residue class mod
+`a`, which is a path with steps `a`, it moves to a neighbour; such a
+permutation of a path is a product of disjoint swaps of neighbours, so
+every class has an even number of points. The classes of `[1, 2e]` have
+`⌊2e/a⌋` or `⌈2e/a⌉` points, all even exactly when `a | e`. Conversely
+swap `x ↔ x + a` in blocks of `2a`. (c) Order `A` as `a_1, a_2, …`: take
+a positive element when the running sum is `≤ 0` and a negative one
+otherwise. One of the needed sign is always left, because the remaining
+elements sum to minus the running sum, and the running sum does not
+return to 0 early (that would be a proper zero-sum part). The partial sums
+stay in `[min A + 1, max A]` and are distinct (a repeat would give a
+zero-sum segment). So the points `x + s_j` form one cycle
+`x + s_{j−1} ↦ x + s_j` inside an interval of `max A − min A` points; fix
+the other points. ∎
+
+So `{2, 2, 2, −2, −2, −2}` is not a jump multiset, although it passes the
+obvious tests (sum 0, and the `j` largest values sum to at most
+`j(D − j)`).
+
+**Proposition 21.7 (sum condition; Proved).** If a size vector is reached
+from a base of size `b_0` by insertions at seams of offset `J`, the hubs
+`h_i` being fixed, then `Σ (h_i − J)(M_i − b_0) = 0`. Hence, whatever `J`:
+`(x+c, x, …, x, x−c)` is never reached from a base whose shifts sum to 0;
+`(x, …, x, y)` with `y ≠ x` is never reached when 0 is not a shift
+(Family 2, `J = 6`); and for `J = 3` (shifts `−1, 0, 1`) the vectors
+reached are exactly those with two equal sizes, so three distinct sizes
+at `J = 3` are out of reach of deals from this base.
+
+*Proof.* In each insertion `Σ (π(i) − σ(i)) = 0`. For `J = 3` the
+condition says the hubs at `±1` get equally many new leaves, and swaps
+`{1, −1}` with zeros realise every such deal. ∎
+
+**Theorem 21.8 (unequal hubs, `J ≡ 2 mod 4`; Proved).** Let `J = 2k ≥ 10`
+with `k` odd, all sizes `≥ 2`, distinct sizes `v_1 > … > v_r` with
+multiplicities `n_j` and partial sums `N_j = n_1 + … + n_j`. Then
+`B(M_1..M_J)` has a growth placement with the centre at 0 if
+(a) `N_1, …, N_{r−1} ∈ {1, 3, 5, …, k}`; or
+(b) `N_1, …, N_{r−1} ∈ {1, 4, 6, …, k−1}`; or
+(c) `N_1 = 2`, `v_1 − v_2` is even, and `N_2, …, N_{r−1} ∈ {3, 5, …, k}`.
+
+*Proof.* Start from the Theorem 20.7 placement of `S(J,2,v_r)` (Family 4),
+seam `(2J, J)`, shifts `F`. Rows: `R_N = {0, ±2, ±4, …, ±(N−1)}` for odd
+`N ≤ k`, the jumps of the reversal of `[1, N]`; they are even and at most
+`k−1` in absolute value, so they lie in `F` (`k` is odd).
+`Y_4 = {−3, 0, 1, 2}`, the jumps of `1 ↦ 2, 2 ↦ 4, 3 ↦ 3, 4 ↦ 1`, and
+`Y_{N+2} = Y_N ∪ {±(N+1)}` by the sandwich, for even `N`; for
+`N ≤ k−1` these lie in `F` (`k ≥ 5`, and the largest value is
+`N − 1 ≤ k − 2`). And `{2, 2, −2, −2}`, the jumps of
+`1 ↦ 3, 2 ↦ 4, 3 ↦ 1, 4 ↦ 2`. The chains are nested:
+`R_1 ⊂ R_3 ⊂ … ⊂ R_k`; `{0} ⊂ Y_4 ⊂ Y_6 ⊂ … ⊂ Y_{k−1}`;
+`{±2} ⊂ R_3`. Let `U_j` be the chain member with `N_j` hubs, `U_r` all
+hubs. For `j < r` deal `v_j − v_{j+1}` copies of the row `U_j` (in case
+(c), for `j = 1`, `(v_1 − v_2)/2` copies of `{2, 2, −2, −2}`). A hub in
+`U_j ∖ U_{j−1}` ends with `v_j` leaves. ∎
+
+Example: `J = 10`, sizes `6, 4, 4, 3, 3, 2, 2, 2, 2, 2` (`N = 1, 3, 5`).
+
+**Theorem 21.9 (a smallest size of 1, `J ≡ 3 mod 4`; Proved).** Let
+`J = 2k+1 ≡ 3 (mod 4)`, `J ≥ 7`, with smallest size `v_r = 1`. If no even
+`N_j` follows an odd one (`j < r`) and `N_{r−1} ≤ J − 4`, then
+`B(M_1..M_J)` has a growth placement with the centre at 0.
+
+*Proof.* Theorem 20.11 base, seam `(2J−1, J−1)`, shifts `S′`. The windows
+of Theorem 21.5 (punctured of radius `N_j/2`, full of radius
+`(N_j − 1)/2`) have radius `≤ k − 2`, so they lie in `S′`, and they nest
+as in Theorem 21.5. Deal `v_j − v_{j+1}` copies of each (Lemma 21.4). ∎
+
+**Theorem 21.10 (a large middle hub; Proved).** Take a base with shifts
+`[−k, k]` and base size `b_0` (`b_0 = 1` for `J ≡ 1 mod 4` and `J = 3`;
+`b_0 = 2` for `J ≡ 3 mod 4`, `J ≥ 7`). Put sizes `M_t ≥ b_0` on the hubs
+of shift `t ≠ 0` so that `Σ t (M_t − b_0) = 0`. Split the multiset `E` in
+which `t` occurs `M_t − b_0` times into atoms `A_1, …, A_s` as in Lemma
+21.6(c), and let `z = Σ (max A_i − min A_i − |A_i|)`. Then for every
+`M_0 ≥ b_0 + z` the tree with these sizes and `M_0` on the middle hub has
+a growth placement with the centre at 0. Always `z ≤ (k−1)|E|`.
+
+*Proof.* Each `A_i` with its zeros is a jump multiset (Lemma 21.6(c));
+further zeros are fixed points; insert the union by Lemma 21.2. Each atom
+has at least 2 elements and spread at most `2k`. ∎
+
+*How far deals reach.* *Observation:* for every size vector in the ranges
+`J = 3` (sizes `≤ 8`), `4` (`≤ 7`), `5` (`≤ 6`), `6, 7` (`≤ 5`), `8, 9`
+(`≤ 4`), `10` (`≤ 6`), `11` (`≤ 4`), `12, 13` (`≤ 3`), `14` (`≤ 4`), `15`
+(`≤ 3`), a vector is reached by a deal from the §20 bases exactly when
+some placement of the sizes on the hubs, all at least the base size,
+satisfies the sum condition, except `(2, 2, 2, 1, …, 1)` at `J = 6, 8, 12` (three distinct nonzero
+jumps on `[1, 3]` cannot sum to 0) and `(3, 3, 2, …, 2)` at `J = 10, 14`
+(`D = 2` forces the jumps `±1`, and `−1 ∉ F`). At `J = 10`, sizes
+`2..6`: Theorem 21.5 reaches none of the 1001 vectors, deals reach 996.
+At `J = 10, 14` no vector containing a 1 is reached (no base of size 1
+with a seam). **Conjecture (interval support):** a multiset with sum 0
+whose support together with 0 is an interval is a jump multiset.
+Evidence: no failure among all such multisets with `D ≤ 12` (referee DD)
+and 3,000 random ones with `D` up to about 45 (helper). The interval
+matters: `{±1, ±5, ±5}` is not a jump multiset. If true, then from a base
+with shifts `[−k, k]` or `[−k, k] ∖ {0}` every vector with all sizes
+above the base size is reached exactly when the sum condition can be met.
+
+*Refereeing.* Referees CC and DD
+(`src/attack2/referee_deal23_CC/REPORT.md`,
+`referee_deal23_DD/REPORT_full.md`), own implementations: no gap found in
+Lemma 21.6, Proposition 21.7, Theorems 21.8–21.10 or the shift sets; the
+hypotheses as printed here include their wording repairs. Machine
+support, every placement checked from the tree definition: Theorem 21.8
+exhaustively on 341 (CC) and 698 (DD) vectors, `J` up to 38, and 193 +
+1,500 random, `J` up to 402; Theorem 21.9 on 721 (CC) and 3,432 (DD)
+vectors and 200 + 1,500 random, `J` up to 403; Theorem 21.10 on 150 + 513
+random builds; the reach table recomputed by both in every row.
+Coordinator: 385 builds. Found by a helper
+(`src/attack2/explore/deal23/REPORT.md`). *Literature:* two searches by
+the helper found no characterisation of the jump multisets of
+permutations of `[1, D]` and no integer analogue of M. Hall's theorem for
+`Z_n` (Proc. AMS 3 (1952) 584–587); novelty is not established.
 
 ## 22. Longer stems: a finite core at the two ends
 

@@ -1,0 +1,18 @@
+D 1 1
+D 2 2
+D 3 5
+D 4 16
+D 5 59
+D 6 246
+D 7 1105
+D 8 5270
+D 9 26231
+D 10 135036
+D 11 713898
+D 12 3857113
+criterion tested 156 bad 0
+comb tested 226505 bad 0
+rotation bad 0
+Lemma Z atoms tested 528 bad 0
+IS tested 693 bad 0
+control {±1,±5,±5} D=6 jump? False
