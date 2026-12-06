@@ -814,8 +814,8 @@ the spider with legs of length `44, 2, 1` (48 vertices) has **no** valid
 deal (**Fails**; exhaustive, three independent programs:
 `FREE=1 ./spiderzig 0 44 2 1`, `src/attack2/explore/spiderOffset/offset.cpp`
 and `check_LT21.py`, and the coordinator's `coordinator_check.cpp`, 13,492
-search nodes). Every spider on `n ≤ 43` vertices has a valid deal (exhaustive,
-`coordinator_all.cpp`); `44 ≤ n ≤ 47` is being searched, so this is the
+search nodes). Every spider on `n ≤ 44` vertices has a valid deal (exhaustive,
+`coordinator_all.cpp`, one case at `n = 44` settled by `spiderzig`); `45 ≤ n ≤ 47` is being searched, so this is the
 smallest counterexample *known*, not yet the smallest. The tree itself is a caterpillar and has a
 growth placement anchored elsewhere, so Conjecture B and gracefulness are
 not affected; what fails is the centre as anchor. Further failures
@@ -875,8 +875,11 @@ A *pumping* method that produces such families (insert one label in each
 of a balanced set of gaps and re-spiral) is in the helper's report; referee
 VV supplied two missing steps, and it is recorded as a method, not a lemma.
 **What replaces Conjecture S.** *Conjecture S′:* every spider with at least
-four legs has a valid deal (no failure in the scans so far; evidence to be
-extended). Conjecture TB (§15) is unaffected in form: it concerns many legs.
+four legs has a valid deal. *Observation:* with one long leg `L` and three
+short legs `(2,1,1)`, `(2,2,1)`, `(2,2,2)`, `(3,1,1)`, `(3,2,1)`, `(3,2,2)`,
+`(3,3,1)`, `(3,3,2)`, `(3,3,3)`, `(4,1,1)` or `(4,2,1)`, a deal exists for
+every `6 ≤ L ≤ 400` (`coordinator_check.cpp`); and every spider on
+`n ≤ 44` vertices has one. Conjecture TB (§15) is unaffected in form: it concerns many legs.
 Report: `src/attack2/explore/spiderOffset/REPORT.md`. The original text is
 kept below.
 

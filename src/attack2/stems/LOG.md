@@ -1521,6 +1521,13 @@ families to L = 3000. Four-leg scan so far: (L,2,1,1), (L,2,2,1), (L,2,2,2) have
 Exhaustive all-spider search: n <= 43 clean; (6,5,3^4,2^10) at n = 44 resolved by spiderzig (deal exists);
 n = 44..48 runs continuing.
 
+## Search results (6 Dec, late)
+
+All spiders n <= 44: every one has a deal (coordinator_all.cpp; the single node-cap case (6,5,3^4,2^10) has a
+deal by spiderzig). n = 45..47 still running; n = 48 run: (44,2,1) NONE, (25,3,3,2^8) unresolved at the cap so
+far. Four-leg scan, 6 <= L <= 400: no failure for short legs (2,1,1), (2,2,1), (2,2,2), (3,1,1), (3,2,1),
+(3,2,2), (3,3,1), (3,3,2), (3,3,3), (4,1,1), (4,2,1); remaining patterns running. README 13 updated.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
