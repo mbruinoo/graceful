@@ -1,0 +1,2 @@
+exhaustive: F 341 G 721 checked 1062 failures 0
+random: F 196 G 200 M 88 ; total checked 1546 failures 0

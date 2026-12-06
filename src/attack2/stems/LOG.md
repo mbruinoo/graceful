@@ -872,6 +872,25 @@ cores (M = 2, 3, 7) and J = 38, 40 for M = 2..100. README Corollary 22.2 paragra
 Next for A = 3: a formula for BP_J on one residue class (b ~ 2w + 1 pattern), or a double-hooked A = 2 family for
 J = 0, 1 mod 4.
 
+### Helper deal23 (Opus), returned 6 Dec: general deals on stems of length 2 and 3 (awaiting referees)
+Report: src/attack2/explore/deal23/REPORT.md. All arguments written, NOT refereed.
+* A = 2: Lemma 21.2 with repeated hubs already is the deal; every hub eligible at the offset-J seam of the §20 bases.
+  Shift sets: Families 1, 3: [-k, k]; Family 2: punctured; Family 4 (J = 2 mod 4): F = [-(k+1), k] minus {-k, -1};
+  Theorem 20.11 base (M = 1) has a seam for J = 3 mod 4 (shifts S'), none for J = 2 mod 4 (Observation J <= 402).
+* Sum condition (Prop. 3): deals need sum of shift x increment = 0. Observation: in the ranges of its Table 1
+  (J = 3..15) a vector is deal-reachable iff the sum condition holds, except two vectors proved unreachable.
+  E.g. J = 10, sizes 2..6: Theorem 21.5 reaches 0 vectors, the deal 996 of 1001.
+* New rules claimed: Theorem F (J = 2 mod 4, J >= 10, sizes >= 2: three chain conditions on partial sums; first
+  unequal-hub rule for this class); Theorem G (J = 3 mod 4, smallest size 1); Theorem M (a big middle hub absorbs
+  any sum-zero deal; minimal-atom Lemma Z); Theorem A3 (A = 3, J = 4..7, given stored cores).
+* Jump multisets: {a^e, (-a)^e} iff a | e; comb/sandwich lemma; Lemma Z; Conjecture IS (sum 0 and support with 0 an
+  interval => jump multiset; no failure D <= 9 exhaustive, 3000 random). No integer analogue of Hall 1952 found in
+  two searches; novelty not established.
+* Dead ends: J = 3 with three distinct sizes is NOT reachable by deals from the Theorem 20.3 base (Proved claim,
+  Prop. 5); needs new bases, no rule from 174 stored bases. Proof of Conjecture IS by peeling fails.
+Coordinator (coord_check.py there; own checker via Theorem 7: labels, lengths, sizes, lengths decreasing from 0):
+190 Theorem F builds (J <= 158) and 195 Theorem G builds, all pass. Next: two referees for F, G, M, Z, Props 1-5.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

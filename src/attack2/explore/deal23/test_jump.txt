@@ -1,0 +1,7 @@
+1 multisets 1 jump 1 mismatch 0
+2 multisets 2 jump 2 mismatch 0
+3 multisets 5 jump 5 mismatch 0
+4 multisets 18 jump 16 mismatch 0
+5 multisets 73 jump 59 mismatch 0
+6 multisets 338 jump 246 mismatch 0
+7 multisets 1656 jump 1105 mismatch 0
