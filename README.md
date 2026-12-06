@@ -809,7 +809,32 @@ as its length; each number moves that leg's tip up or down by that amount
 visited twice. A *zigzag deal* is one in which every leg alternates up, down,
 up, … (section 12).
 
-**Conjecture S (centre-anchored spiders).** Every spider has a valid deal;
+**Conjecture S fails (added 6 Dec 2026).** The statement below is false:
+the spider with legs of length `44, 2, 1` (48 vertices) has **no** valid
+deal (**Fails**; exhaustive, three independent programs:
+`FREE=1 ./spiderzig 0 44 2 1`, `src/attack2/explore/spiderOffset/offset.cpp`
+and `check_LT21.py`, and the coordinator's `coordinator_check.cpp`, 13,492
+search nodes). Every spider on `n ≤ 41` vertices has a valid deal (exhaustive,
+`coordinator_all.cpp`); `42 ≤ n ≤ 47` is being searched, so this is the
+smallest counterexample *known*, not yet the smallest. The tree itself is a caterpillar and has a
+growth placement anchored elsewhere, so Conjecture B and gracefulness are
+not affected; what fails is the centre as anchor. Further failures
+(**Observation**, `L ≤ 490`): `(L, 2, 1)` for `L = 44, 59, 89, 125, 149,
+185, 194, …` (20 values, all `≡ 5` or `14 (mod 15)`), and `(L, 2, 2)` for
+`L = 99, 159, 324` — so there are failures with no leg of length 1. Every
+failure found has one very long leg and two short ones.
+**Proved** in the same report (not yet refereed, so recorded as *argument
+written*): explicit deals for `(L, 2, 1)` for every `L ≥ 3` with
+`L ≢ 5, 14 (mod 15)`, from a *Spiral Lemma*: when the long leg zigzags
+inward over the labels left to it, every label it skips removes exactly one
+length, the distance to the label facing it across the spiral.
+**What replaces Conjecture S.** *Conjecture S′:* every spider with at least
+four legs has a valid deal (no failure in the scans so far; evidence to be
+extended). Conjecture TB (§15) is unaffected in form: it concerns many legs.
+Report: `src/attack2/explore/spiderOffset/REPORT.md`. The original text is
+kept below.
+
+**Conjecture S (centre-anchored spiders; Fails, see above).** Every spider has a valid deal;
 that is, a graceful labeling with the centre labelled 0 and edge lengths
 decreasing outward along every leg.
 

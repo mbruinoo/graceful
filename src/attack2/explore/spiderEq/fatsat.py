@@ -59,15 +59,13 @@ def fatsolve(L, widths, tl=30.0, workers=4, extra=None, res=0):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = sys.argv[1:]
     tl = 30.0
     res = 0
-    if "--res" in sys.argv:
-        res = int(sys.argv[sys.argv.index("--res") + 1])
-        args.remove(sys.argv[sys.argv.index("--res") + 1])
-    if "--time" in sys.argv:
-        tl = float(sys.argv[sys.argv.index("--time") + 1])
-        args.remove(sys.argv[sys.argv.index("--time") + 1])
+    if "--res" in args:
+        i = args.index("--res"); res = int(args[i + 1]); del args[i:i + 2]
+    if "--time" in args:
+        i = args.index("--time"); tl = float(args[i + 1]); del args[i:i + 2]
     L = int(args[0])
     widths = [int(a) for a in args[1:]]
     st, sol = fatsolve(L, widths, tl, res=res)

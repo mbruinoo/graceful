@@ -1469,6 +1469,19 @@ every J 14..1100 built end to end, samples to 12007; found cert5.py's finite bou
 i <= 17, checked to 150. Wording notes applied in README (T = H - J for even J; uncovered small J listed).
 Open for A = 3: J = 0, 1 mod 4; J = 10, 15; a picture.
 
+## spiderOffset returned (6 Dec): CONJECTURE S FAILS
+
+S(44,2,1) (legs 44, 2, 1; 48 vertices) has no valid deal. Confirmed by my own DFS from the definition
+(explore/spiderOffset/coordinator_check.cpp: L = 43 exists, 44 none in 13,492 nodes, 45 exists; also (99,2,2)
+none). More failures: (L,2,1) for 20 values of L <= 490, all = 5 or 14 mod 15; (L,2,2) for L = 99, 159, 324.
+Helper also: Spiral Lemma, explicit deals for (L,2,1) with L != 5, 14 mod 15, Pumping Lemma (argument written,
+not refereed); offset deals and peeling are dead ends (data in report). Bug: src/spiderzig.cpp had used[256];
+fixed to used[4096] (n <= 37 results unaffected). The helper's pkill killed my n = 38 run of spiderzig; my new
+exhaustive search coordinator_all.cpp is much faster: no failure for n <= 41 so far, 42..47 running.
+README 13 now says Conjecture S Fails; replacement Conjecture S' (at least four legs). Conjecture TB unaffected.
+Consequence for the plan: the target is no longer "every spider"; it is spiders with many legs (TB) and an
+exact description of which three-leg spiders fail.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

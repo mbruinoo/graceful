@@ -6,7 +6,7 @@
 // For every spider on n vertices: does such a split exist?   Usage: spiderzig n [show]   or   spiderzig 0 L1 L2 ...
 #include <bits/stdc++.h>
 using namespace std;
-int k,m; int L[64], cnt_[64], cur[64]; bool used[256]; vector<int> w[64], lab[64]; long long nodes, LIMIT; bool FREE=false; int LEVEL=0;   // LEVEL=1: deal level by level (every unfinished leg gets its j-th number before any gets its (j+1)-th); LEVEL=2: only the first level first   // FREE: any signs (centre at label 0, lengths still decreasing outward)
+int k,m; int L[64], cnt_[64], cur[64]; bool used[4096]; vector<int> w[64], lab[64]; long long nodes, LIMIT; bool FREE=false; int LEVEL=0;   // LEVEL=1: deal level by level (every unfinished leg gets its j-th number before any gets its (j+1)-th); LEVEL=2: only the first level first   // FREE: any signs (centre at label 0, lengths still decreasing outward)
 int rec(int t){           // t = next edge length to hand out (from m down to 1)
   if(t==0) return 1; if(++nodes>LIMIT) return -1;
   int minc=1<<30; if(LEVEL) for(int i=0;i<k;i++) if(cnt_[i]<L[i]) minc=min(minc,cnt_[i]);
