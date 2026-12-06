@@ -1,0 +1,2 @@
+20 J=8 vectors, sizes 1..4, min 1, satisfying U.7 partial-sum hypothesis
+{'SAT': 20}

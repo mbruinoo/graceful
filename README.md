@@ -2647,6 +2647,143 @@ corrected to `Up = J + 5s/2`, same conclusion; the second sentence of (f)
 *Open.* `M = 1` for `J ≥ 48` (legs of length 5: no formula); a formula
 for stems of length 3; stems of length 5 and more.
 
+### Stems of length 4: hubs of unequal size
+
+**Result.** The leaves beyond a core need not be dealt in full rows of `J`.
+Any number of extra leaves can go to any hub, as long as the hubs' shifts,
+each counted once per extra leaf, are the jumps `ρ(x) − x` of a single
+permutation `ρ`. With the explicit cores above this gives growth placements
+with the centre at 0 for many symmetric patterns of unequal hub sizes on
+stems of length 4.
+
+`S(J,A,(M_i))`: centre, `J` stems of `A` vertices, hub `i` carrying `M_i`
+leaves. Take core data for `(J,A,q)` as in Lemma 22.1, and put `β = B` if
+the hubs are at the bottom (`A` even), `β = T − 1` if on top. The *shift* of
+hub `i` is `t_i = c_A(i) − (β − s)`. A multiset `X` of `D` integers is a
+*jump multiset* if `X = {ρ(x) − x : x ∈ [1, D]}` for a permutation `ρ` of
+`[1, D]`. The union of two jump multisets is one (put the permutations on
+consecutive blocks). Hypothesis (P) says that the shifts of all hubs, once
+each, are a jump multiset.
+
+**Lemma 22.17 (deal; Proved).** Take core data for `(J,A,q)` and
+`d_1, …, d_J ≥ 0` with `D = Σ d_i`. If the shifts `t_i`, each taken `d_i`
+times, form a jump multiset, then `S(J,A,(q + d_i))` has a growth placement
+with the centre at 0.
+
+*Proof.* Write the jump multiset as `π(x) − σ(x)` with `σ, π` bijections
+from the `D` new leaves onto `[1, D]`, a leaf `x` of hub `i` having
+`π(x) − σ(x) = t_i`. Use the core as in Lemma 22.1 with `D` in place of
+`RJ`, and put leaf `x` at coordinate `β + π(x)` on its hub's side. Labels:
+the new leaves fill the `D` cells between the two end blocks. Lengths: leaf
+`x` has length `β + π(x) − c_A(i) = s + σ(x)`, so the new leaves take
+`[s+1, s+D]`; (S) gives `[1, s]`; the co-lengths `[0, K−1]` give the top
+`K` lengths. Growth: (O) along the stems, and a hub's edge towards the
+centre joins the two sides, so it is longer than `s + D` and hence longer
+than every leaf on the hub's side; then Theorem 7. ∎
+
+Lemma 22.1 is the case `d_i = R` for all `i`. Hypothesis (P) is not used.
+
+*Shifts of the two explicit cores for `A = 4`* (`β − s = 2J`).
+Theorem 22.8 (`J = 2k+1`): hubs `J+1+2j`, shifts `2h`, `h ∈ [−k, k]`; call
+`h` the half-shift, `h = 0` the middle hub. Even skeleton (`J = 2k`):
+shifts `w(c) − c`, which are the odd numbers in `[−(J−1), J−1]` with `−1`
+and `3` replaced by `0` and `2`; call this set `S_J`.
+
+**Lemma 22.18 (rows; Proved).**
+(a) *Parity split.* A multiset `{2h}` of `D` even numbers is a jump
+multiset if and only if `{h}` splits into two jump multisets of sizes
+`⌈D/2⌉` and `⌊D/2⌋`.
+(b) These are jump multisets: `Z = {0}`; `R_n = {n−1, n−3, …, −(n−1)}`
+(reversal of `[1, n]`), with `R_{a+1} ∪ R_a = [−a, a]`; `P_a = [−a, a] ∖
+{0}` (Lemma 21.4); and, for `a ≥ 2`, `Q_a = S_J ∩ [−(2a−1), 2a−1]`.
+
+*Proof.* (a) A permutation with even jumps maps odd positions to odd and
+even to even; restrict to each class and halve. Conversely interleave the
+two permutations. (b) The reversal `x ↦ n+1−x` has jumps `n+1−2x`. For
+`Q_a`: the reversal of `[1, 2a]` has the odd jumps in `[−(2a−1), 2a−1]`;
+change it on four points to `a−1 ↦ a+1`, `a ↦ a`, `a+1 ↦ a+2`,
+`a+2 ↦ a−1`, which replaces the jumps `3, 1, −1` by `2, 0, 1`. ∎
+
+**Theorem 22.19 (unequal hubs, odd `J`; Proved).** Let `J = 2k+1 ≥ 5`, all
+`M_i ≥ 2`, and let exactly one size `c` occur an odd number of times. Remove
+one copy of `c`; the rest form `k` pairs of equal sizes
+`p_1 ≥ … ≥ p_k`; put `p_{k+1} = 2` and `O = {a : p_a − p_{a+1} odd}`. If
+`O` splits into disjoint parts `O_w, O_1, O_2` with `|O_w| ≤ c − 2` and
+`2·|ΣO_1 − ΣO_2| ≤ c − 1`, then `S(J,4,(M_i))` has a growth placement with
+the centre at 0. In particular this holds when `|O| ≤ c − 2`, and so
+whenever the size that occurs an odd number of times is the largest.
+
+*Proof.* Put `c` on the middle hub and the pair `p_a` on the half-shifts
+`±a`. The hubs need `e_0 = c − 2` and `f_a = p_a − 2` extra leaves. By
+Lemmas 22.17 and 22.18(a) it is enough to give two jump multisets
+`Y_1, Y_2` of half-shifts with `|Y_1| − |Y_2| ∈ {0, 1}` whose union has
+`e_0` zeros and `f_a` copies of each of `±a`. Let `Δ_a = p_a − p_{a+1}`.
+Put `⌊Δ_a/2⌋` copies of `P_a` into each of `Y_1` and `Y_2`; for `a ∈ O_1`
+one more `P_a` into `Y_1`, for `a ∈ O_2` one more into `Y_2`; for
+`a ∈ O_w` put `R_{a+1}` into one and `R_a` into the other; finally
+`e_0 − |O_w|` copies of `Z`, each into either. Then `±b` occurs
+`Σ_{a ≥ b} Δ_a = f_b` times and `0` occurs `e_0` times. The `P` pieces make
+`|Y_1| − |Y_2| = 2(ΣO_1 − ΣO_2)`, and each of the `e_0` windows and zeros
+moves the difference by `+1` or `−1` as we choose. So the difference can be
+brought to `0` (`e_0` even) or `±1` (`e_0` odd) exactly when
+`e_0 ≥ 2|ΣO_1 − ΣO_2|` resp. `≥ 2|ΣO_1 − ΣO_2| − 1`, which is the
+hypothesis; swap `Y_1, Y_2` if needed. For the last sentence: if `c` is the
+largest of `r` distinct sizes, the `p_a` drop at most `r` times down to 2
+(`r − 1` times if the smallest size is 2), and `c − 2` is at least that. ∎
+
+Example: `J = 7`, sizes `2; 5,5; 4,4; 3,3`: `O = {1,2,3}`,
+`Y_1 = P_1 ∪ P_2`, `Y_2 = P_3`.
+
+**Theorem 22.20 (unequal hubs, even `J`; Proved, the cases `J ≤ 80` given
+stored cores).** Let `J = 8` or `J ≥ 14` even, all `M_i ≥ 2`, with distinct
+sizes `v_1 > … > v_r` of multiplicities `n_1, …, n_r`. If every partial sum
+`N_j = n_1 + … + n_j` is 1 or an even number `≥ 4`, then `S(J,4,(M_i))`
+has a growth placement with the centre at 0.
+
+*Proof.* `{0} ⊂ Q_2 ⊂ Q_3 ⊂ … ⊂ Q_k = S_J`, with `|Q_a| = 2a`. Let `U_j`
+be the hub of shift 0 if `N_j = 1` and the hubs with shift in `Q_{N_j/2}`
+otherwise. Deal `v_j − v_{j+1}` rows on `U_j` (`v_{r+1} = 2`), each row a
+jump multiset by Lemma 22.18(b); Lemma 22.17. A hub in
+`U_j ∖ U_{j−1}` ends with `v_j` leaves, and there are `n_j` of them. ∎
+
+*How far the two cores reach.* Rows with one leaf per hub are exactly the
+centred odd windows `[−a, a]` of half-shifts (odd `J`) and exactly `{0}`
+and the `Q_a` (even `J`): a jump multiset on `[1, n]` lies in
+`[−(n−1), n−1]`, and counting the available shifts leaves nothing else
+(referees: all subsets for `J ≤ 15` odd, `J ≤ 20` even). With the
+Theorem 22.8 core the deal lemma cannot give (α) sizes in `{2, 3}` with an
+even positive number of 3s, nor (β) sizes `v, v, 2, …, 2` with `v ≥ 3` odd
+(a jump multiset with values `±a` only has even size). *Observation:* for
+`J = 5, 7, 9, 11` and sizes up to `8, 5, 4, 3`, the vectors with exactly
+one odd multiplicity that the deal lemma with this core cannot reach are
+exactly (α) and (β) (4, 4, 4, 5 of 196, 80, 45, 12); Theorem 22.19 reaches
+178, 65, 34, 7 of them. *Observation:* every size vector has a centre-0
+growth placement for `J = 3` (sizes `≤ 10`), `J = 4` (`≤ 7`), `J = 5`
+(`≤ 5`), `J = 6` (`≤ 4`), `J = 7` (`≤ 3`), by search
+(`src/attack2/explore/unequal4/truth.jsonl`); the theorems cover part.
+
+*Refereeing.* Referees AA and BB
+(`src/attack2/referee_unequal4_AA/REPORT.md`,
+`referee_unequal4_BB/REPORT.md`), own implementations: no gap found in
+Lemmas 22.17, 22.18 and Theorem 22.19; both found that Theorem 22.20 as
+first stated lacked "all `M_i ≥ 2`", added here. Machine support, every
+placement checked from the tree definition: Theorem 22.19 on all eligible
+vectors for `J = 5..13` in small size ranges (626 vectors) and random ones
+to `J = 301` (AA 688, BB 298); Theorem 22.20 on 551 (AA) and 2,292 (BB)
+vectors, `J` up to 400; Lemma 22.17 with random non-row deals on stored
+`A = 3` and `A = 4` cores (AA 414, BB 126). Coordinator: 707 builds, own
+checker. Found by a helper (`src/attack2/explore/unequal4/REPORT.md`, where
+the row-insertion form, Lemma U.1, is also written out for every stem
+length).
+
+As graceful trees these are Classical (Jesintha–Sethuraman 2011, §21);
+what is proved here is the growth placement with the centre at 0. The
+growth statements have not been checked against the literature beyond the
+sources of §21.
+
+*Open.* A hub of size 1; `J = 10, 12` (no skeleton core); patterns with
+more than one odd multiplicity; the cases (α), (β).
+
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 
 **Observation** (`J = 32, 64, 96, 128, 160, 192, 224`). `S(J,3,M)` has a

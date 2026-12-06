@@ -841,6 +841,15 @@ statement given; for J <= 80 it rests on the stored cores like Theorem 22.16. Ma
 551 U.7, 414 non-block deals (A = 3 and 4), 706 U.1 insertions, all pass; helper's coverage counts reproduced.
 Awaiting Referee BB.
 
+### Referee BB (Sonnet), returned 6 Dec: unequal4 U.1-U.8; results now in README
+Report: src/attack2/referee_unequal4_BB/REPORT.md (own code). No gap in nine statements; U.7 needs "all sizes >= 2"
+(same finding as AA); slip in U.6 wording ("parity forces equality" should be ">="). About 4,100 placements, 0
+failures; exact subset tests for U.4a (43,681 subsets) and U.7a (1,398,009). Both referees agree, so written into
+README §22 as Lemma 22.17 (deal), Lemma 22.18 (rows), Theorem 22.19 (odd J), Theorem 22.20 (even J = 8 or >= 14,
+sizes >= 2; J <= 80 given stored cores), with the limits (U.8, Observations) and the Open list. INTUITION row
+extended. Not in README as theorems: U.1/U.2 (row insertion for every stem length; cited in the report),
+consecutive-shift cores J = 4..7 (not refereed), Conjecture U.9.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -856,3 +865,4 @@ Awaiting Referee BB.
 8. Next family after stems-with-hubs: unequal hubs (M_i differ), then two levels of branching (spherically symmetric
    trees), using the same "tile low cells, deal residue classes" picture.
 9. Dog-ears (author's idea relayed by the tutor session, 6 Dec): see the entry above; one helper next unit.
+10. Unequal hubs at stem length 4 (README 22.17-22.20, 6 Dec): open pieces are a hub of size 1, J = 10, 12, more than one odd multiplicity, cases (alpha), (beta) (needs a formula for the cycle splits of P_a + P_b), and the same deal for A = 2 and A = 3 cores (Lemma 22.17 holds for every A).
