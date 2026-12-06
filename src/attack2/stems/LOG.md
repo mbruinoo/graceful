@@ -745,6 +745,16 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   (J <= 81 given stored cores). Coverage of all J checked by program to 100000. Map, INTUITION row, viewer status
   updated. Line 3 of "Next" for A = 4 is DONE; remaining: A = 3 formula, A >= 5, M = 1.
 
+### Helper a3two (Opus), returned 6 Dec: A = 3 two-sided route, nothing solved
+
+* `src/attack2/explore/a3two/REPORT.md`. Bound (argument written, not refereed): an A = 3, q = 2 core has at least
+  (J-1)/2 same-side leaves. Feasible leaf-side mixes tabulated J = 5..9. Layering edges 1 and 2 feasible at J = 8, 9.
+  Dead ends: hubs an interval (impossible by hand); two hub classes (infeasible J = 8..20); edge-3 co-lengths as two
+  intervals. Generic CP-SAT model does not get past J ~ 10: next attempt needs a Boolean cell-assignment model.
+* A = 3 status: two routes tried this morning (a3rule one-sided; a3two two-sided), neither gave a formula.
+  Stored cores J = 4..37 and J = 32k (k <= 7) stand. Consider instead: A = 5, 6 (even A = 6 may layer like A = 4),
+  or M = 1, before returning to A = 3.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
