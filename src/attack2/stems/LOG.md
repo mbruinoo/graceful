@@ -597,6 +597,17 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   words are second-hand; ask before adding a row.
 * Next for this line: prove floor(k/3) for spiders with legs of 2 (a small pictured theorem); draw its best builds.
 
+### Helper pk (Opus), returned 6 Dec
+
+* `src/attack2/explore/pk/REPORT.md`, tables in `pk.py` (`table(k)`, `pairs(k)`). Explicit block tables solving the
+  pairing problem P(k) of the a4even skeleton for k = 0 mod 4 (k >= 8), k = 2,6 mod 12 (k >= 14), k = 1,9 mod 16
+  (k >= 17); in J = 2k: J = 0 mod 8 (J >= 16), J = 4,12 mod 24 (J >= 28), J = 2,18 mod 32 (J >= 34).
+  Helper's checks: pairings exact for class k <= 5000; full trees class k <= 400 and 1000..1040, M = 2..10.
+* Coordinator: `pk.pairs` -> `construct.core` -> own `coord_core.ok` for every class k in 4..300 (158 values) at
+  M = 2, 3, 6: 474 placements, no failure.
+* Status: argument written, not refereed. Not covered: k = 10 mod 12, k = 5 mod 8, k = 3 mod 4.
+* Referees S (Opus) and T (Sonnet) launched on skeleton + tables.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
