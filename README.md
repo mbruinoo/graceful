@@ -2244,3 +2244,84 @@ gap found; brute-force counts of the two sides of Proposition 22.5 agree on
 every case run. Coordinator's check of Corollary 22.7
 (`src/attack2/explore/stems3/coord_lift.py`): every stored core lifted and
 tested against the tree definition for 40 values of `M`, 2,720 placements.
+
+### Stems of length 4: every odd number of stems
+
+**Result.** For stems of length 4 there is an explicit core for every odd
+`J ≥ 5`, with two first leaves per hub. Its even-position leaves are a
+pairing from §20 doubled.
+
+**Theorem 22.8 (Proved).** `S(J,4,M)` has a growth placement with the centre
+at 0 for every odd `J ≥ 5` and every `M ≥ 2`. (With the stored cores of
+Corollary 22.2: every odd `J ≥ 3`, `M ≥ 2`.) By Lemma 22.4, `S(K,4,M)` has a
+growth placement with a hub at 0 for every even `K ≥ 4` and `M ≥ 2`.
+
+*The core* (`A = 4`, `q = 2`, both core leaves at the bottom with the hub;
+`J = 2k+1`). Stem `j = 0..J−1`:
+
+    u_1 = J−1−j,   b_2 = 2j+1,   u_3 = 2J−1−j,   b_4 = J+1+2j,   δ = 3J−j.
+
+Note `b_4 = 2h` with `h = k+1+j ∈ [k+1, 3k+1]`. Leaves are of two kinds.
+*Odd leaves* sit at `2J+1+2t`:
+* `J ≡ 1 (mod 4)`: stem `j ≤ k` has `t = 2j`; stem `j > k` has `t = 2j−J`.
+* `J ≡ 3 (mod 4)`: stem `j < k` has `t = 2j+1`; stem `k` has none; stem
+  `k+1` has `t = 0` and `t = 2`; stem `j ≥ k+2` has `t = 2(j−k)`.
+
+*Even leaves* sit at `2x`, where `x` is the leaf paired with `h = b_4/2`:
+* `J ≡ 1 (mod 4)`: `x` is the first leaf of hub `h` in Family 1 of
+  Theorem 20.8.
+* `J ≡ 3 (mod 4)`, `k = 2s+1`: the pairing `R` below (hub `2k+1` has two
+  leaves, hub `2k+2` none; an empty range means no hubs).
+
+| block | hubs `h` | leaf `R(h)` | leaves | lengths |
+|---|---|---|---|---|
+| A | `k+1 .. k+s+1` | `2k+1−h` | `[s+1, k]` | odd `1..k` |
+| B | `k+s+2` | `3k+s+3` | `4k+2−s` | `2k+1` |
+| C | `k+s+3 .. 2k` | `2k+2−h` | `[2, s]` | even `k+3..2k−2` |
+| D | `2k+1` | `1` and `3k+2` | | `2k` and `k+1` |
+| E | `2k+3 .. 2k+s+2` | `6k+5−h` | `[4k+3−s, 4k+2]` | odd `k+2..2k−1` |
+| G | `2k+s+3 .. 3k+1` | `6k+4−h` | `[3k+3, 4k+1−s]` | even `2..k−1` |
+
+*Proof.* We check the hypotheses of Lemma 22.1 with `T = 2J`, `B = 4J`,
+`s = 2J` same-side leaves, `K = 4J`.
+(T) `u_1` fills `[0, J−1]`, `u_3` fills `[J, 2J−1]`.
+(K) The co-lengths are `u_1 = J−1−j`, `u_1+b_2 = J+j`, `b_2+u_3 = 2J+j`,
+`u_3+b_4 = 3J+j`: four full layers, `[0, 4J−1]`.
+(P) `δ` fills `[2J+1, 3J]`; `b_4+δ = 4J+1+j` fills `[4J+1, 5J]`.
+(O) `u_3 − u_1 = J`, `b_4 − b_2 = J`; there are no opposite leaves.
+*Pairings.* Family 1 and `R` both have hubs in `[k+1, 3k+1]`, leaves exactly
+`[1, k] ∪ [3k+2, 4k+2]`, and lengths `1..J` once each: for Family 1 this is
+Theorem 20.8; for `R`, the hub ranges in the table are consecutive, the leaf
+column unions to `{1} ∪ [2,s] ∪ [s+1,k]` and
+`{3k+2} ∪ [3k+3, 4k+1−s] ∪ {4k+2−s} ∪ [4k+3−s, 4k+2]`, and the lengths are
+odd `1..k`, `k+2..2k−1`, `2k+1` and even `2..k−1`, `k+1`, `k+3..2k−2`, `2k`
+(`k` is odd).
+*Odd leaves.* In each case the values of `t` are `0..J−1` once, so the odd
+leaves are the odd numbers in `[2J+1, 4J−1]`. The length of a leaf is
+`|J − 2j + 2t|`: for `J ≡ 1`, `J+2j` (`j ≤ k`: `J..2J−1`) and `2j−J`
+(`j > k`: `1..J−2`); for `J ≡ 3`, `J+2+2j` (`j < k`: `J+2..2J−1`), 1 and 3
+(stem `k+1`, hub `2J+2`, leaves `2J+1` and `2J+5`), and `2j−2k+1`
+(`j ≥ k+2`: `5..J`). Either way the odd numbers `1..2J−1` once.
+(B) `b_2`: odd numbers in `[1, 2J−1]`; odd leaves: odd numbers in
+`[2J+1, 4J−1]`; `b_4`: even numbers in `[J+1, 3J−1]`; even leaves: even
+numbers in `[2, J−1] ∪ [3J+1, 4J]`. Together `[1, 4J]`.
+(S) Odd lengths as above; an even leaf `2x` on hub `2h` has length
+`2|h − x|`, so the even lengths are `2·(1..J)`. Together `[1, 2J]`.
+Each hub has two core leaves: one of each kind, except for `J ≡ 3` stem `k`
+(two even, `h = 2k+1`) and stem `k+1` (two odd, `h = 2k+2`). ∎
+
+*Example, `J = 5`, `M = 2` (`m = 30`).* Stems, centre outward, then leaves:
+`0–26–1–21–6: 4, 11`; `0–27–3–22–8: 18, 15`; `0–28–5–23–10: 2, 19`;
+`0–29–7–24–12: 16, 13`; `0–30–9–25–14: 20, 17`.
+
+*Refereeing.* Referees O and P (`src/attack2/referee_stems_O/REPORT.md`,
+`referee_stems_P/REPORT.md`), own implementations from the written
+description, no gap found; hypotheses for every odd `J ≤ 4001`, trees for
+odd `J ≤ 801`. Coordinator's own implementation
+(`src/attack2/explore/a4family/coord_a4.py`): odd `J = 5..601`. Found by a
+helper (`src/attack2/explore/a4family/REPORT.md`, which also records why a
+one-leaf-per-hub family was not found, and the dead ends).
+
+*Open.* Even `J ≥ 28` (any `M`); `M = 1` beyond `J ≤ 26`; a formula for
+stems of length 3.
+

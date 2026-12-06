@@ -463,6 +463,13 @@ instance against the definition. Every new formula found goes in there.
   identity b4 = 2h. Own code: hypotheses odd J <= 4001, 2,391 trees (J <= 801), 1,451 corrupted cores rejected.
   Wording fixes listed. Waiting for referee O.
 
+### Referee O (Opus), 6 Dec; README Theorem 22.8 written
+
+* `src/attack2/referee_stems_O/REPORT.md`: **no gap found** (all hypotheses, both sub-cases, general J; table R per
+  block; J = 7 degenerate case fine; J = 3 not covered by the formulas). With referee P: README Theorem 22.8
+  **Proved**: S(J,4,M) centre-0 for every odd J >= 5, M >= 2; hub-at-0 for every even K >= 4 via Lemma 22.4.
+* Open for A=4: even J >= 28; M = 1 beyond the stored cores.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
