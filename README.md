@@ -135,7 +135,15 @@ two being joined when one comes from the other "by changing the endpoints
 of one of [its] edges" — a bracket jumping along its rail — and "whether
 `T_m` is connected … remained a conjecture"; Kotzig showed that the edge of
 value 1 can always be exchanged. So Observation D is evidence for Kotzig's
-conjecture, not a new statement. Kotzig's paper itself has not been opened
+conjecture, not a new statement. *Caution:* Kotzig's own abstract for the
+talk (Fifteenth Southeastern Conference, March 1984, programme booklet,
+supplied by the author) says that for trees a "transformation will be
+described creating any graceful tree on n vertices from one such tree",
+which reads as a claim of connectedness for whatever transformations he
+used. Either his transformations are more than single edge moves, or the
+paper proves less than the abstract announces (Van Bussel's reading); the
+paper is needed to decide, and until then Observation D must not be
+presented as open on our authority. Kotzig's paper itself has not been opened
 here; the OEIS entry A033472 cites its pp. 200, 204 for the number of
 gracefully labelled trees. The slide graph (one step at a time,
 Conjecture A, Observation C) is a subgraph of `T_m` and was not found in

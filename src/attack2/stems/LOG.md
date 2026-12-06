@@ -1337,6 +1337,17 @@ Cahit 1994 study zigzag labellings of 2-stars with the centre lowest,
 via Skolem sequences - compare with the zigzag deals for legs of
 length 2 before claiming anything there.
 
+### Kotzig's 1984 abstract (programme booklet from the author, 6 Dec)
+
+Abstract of the talk "Recent results and open problems in graceful
+graphs": "New results on graceful labellings and their transformations
+will be presented for ... 1. Trees ... For 1, transformation will be
+described creating any graceful tree on n vertices from one such tree."
+This conflicts with Van Bussel's "whether T_m is connected remained a
+conjecture" unless Kotzig's transformations are richer than single edge
+moves. README caution added under Observation D. The paper itself
+(Congr. Numer. 44, 197-219) is now needed, not optional.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
