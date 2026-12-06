@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:27, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:28, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -201,7 +201,13 @@ const UNITS=[
   self:["Bookkeeping only this hour"],
   agents:[
    {model:"Opus", status:"done", task:"Referee AA: the unequal-hubs lemmas and theorems, line by line, own code", result:"No gap in nine of the ten statements. The tenth was missing one condition in its wording (every hub needs at least 2 leaves); with that added it holds. Several thousand builds pass the referee's own checker."},
-   {model:"Sonnet", status:"done", task:"Referee BB: independent second check of the same", result:"Same verdict as the first referee, reached independently: no gap, and the same missing condition in the tenth statement. About 4,100 builds pass. With both referees agreeing, the rules are now in the README as Lemma 22.17 and Theorems 22.19 and 22.20 (Proved)."}]}
+   {model:"Sonnet", status:"done", task:"Referee BB: independent second check of the same", result:"Same verdict as the first referee, reached independently: no gap, and the same missing condition in the tenth statement. About 4,100 builds pass. With both referees agreeing, the rules are now in the README as Lemma 22.17 and Theorems 22.19 and 22.20 (Proved)."}]},
+ {id:19, when:"6 Dec 11:51", title:"Pushing the new dealing rule: other stem lengths, and the patterns it still misses",
+  summary:"The unequal-hubs result rests on one idea: extra leaves can go to any hubs whose positions are the jumps of one shuffle. One helper carries that idea back to stems of length 2 and 3, where the older rule left gaps. Another tries to close the gaps left at length 4. The length-3 helper from two hours ago is still working.",
+  self:["Bookkeeping only this hour"],
+  agents:[
+   {model:"Opus", status:"running", task:"The dealing rule on stems of length 2 and 3: what it adds to the older unequal-hubs theorem", result:""},
+   {model:"Opus", status:"running", task:"Stems of length 4, odd stem counts: close the remaining unequal-size patterns", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
