@@ -673,6 +673,12 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   (Opus) on k = 10 mod 12 (dir explore/pk3).
 * Self: README text for the odd-k tables prepared (inserted only if V finds no gap).
 
+* Referee W (Opus), returned 6 Dec: spider-debt lower bound, steps 1-7 hold, step 8 counting holds; the report's final
+  inequality k <= 4D+3+sqrt(8k(D+2)) is valid but gives D >= k/16 only for k >= 306; the sharper
+  k <= 4D+5+sqrt(4(D+1)(2k-1)+4) (proved by the same steps) gives k >= 226. Missing lines supplied (centre is parent of
+  exactly k-1 brackets; mid is parent of its tip). Own enumerator: all builds k = 3..11, every step, no failure.
+  `referee_debt_W/REPORT.md`. README §23 line updated. Needs a second referee -> then a small theorem in §23.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

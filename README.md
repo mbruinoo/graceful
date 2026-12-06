@@ -2661,8 +2661,10 @@ placed.
   from the definitions by the coordinator); debt 4 is impossible by two
   solvers. For `k = 19, 20` the least debt is at least 6 (search for a
   debt-6 build not finished).
-* *Lower bound (argument written, not refereed):* a growth placement of this
-  spider with debt at most `D` has `k ≤ 4D + 3 + √(8k(D+2))`; so the least
+* *Lower bound (argument written; one referee so far, W: steps hold, final
+  inequality sharpened to the form given here):* a growth placement of this
+  spider with debt at most `D` has `k ≤ 4D + 5 + √(4(D+1)(2k−1) + 4)`; so
+  `D ≥ k/16` for every `k ≥ 226`, the least
   debt grows at least like `0.067·k`, and no fixed debt bound holds on this
   family. The argument (same report, eight steps): few unused labels lie
   outside a new bracket; hence the centre's long brackets all point one way,
