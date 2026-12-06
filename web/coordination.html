@@ -160,7 +160,7 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Pairing formula for the even stem counts not yet covered (stems of length 4)", result:"A formula for two more families: every stem count J = 2k with k odd and k at least 33 now has one (plus k = 21, 27, 29). With the earlier families that is 11 of every 12 even stem counts. The coordinator rebuilt 264 trees from it with its own checker; no failure. Argument written, not yet refereed. Still without a formula: k leaving 10 on division by 12, and nine small odd k."},
    {model:"Opus", status:"running", task:"Referee U: check the new pairing formula for gaps", result:""},
-   {model:"Opus", status:"running", task:"Prove that a spider with k legs of 2 needs a dog-ear of size k/3 rounded down, and give the build by formula", result:""}]}
+   {model:"Opus", status:"done", task:"Prove that a spider with k legs of 2 needs a dog-ear of size k/3 rounded down, and give the build by formula", result:"The guess is wrong. It holds for 3 to 17 legs, but the spider with 18 legs can be built with dog-ears of size 5, not 6; the coordinator re-checked that build. What survives: an argument (written, not yet refereed) that the size needed grows at least in proportion to the number of legs, so no fixed size is ever enough for this family. No build by formula was found."}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

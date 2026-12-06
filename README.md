@@ -2620,7 +2620,8 @@ re-checked by the coordinator for 30 hub sizes each): `A = 6`, `q = 2`,
 session) carries the same information as the holes of §11, but it suggests a
 new quantity, the *debt* of a build, and that quantity is small: every tree
 on `n ≤ 18` vertices can be built with debt at most 2, and the spider with
-`k` legs of length 2 seems to need exactly `⌊k/3⌋`.
+`k` legs of length 2 needs exactly `⌊k/3⌋` for `k = 3..17`, but only 5 at
+`k = 18`.
 
 **The idea.** At any step of a growth placement, *condense*: delete the
 unused labels and renumber the used ones. A bracket's condensed length is its
@@ -2651,7 +2652,26 @@ placed.
 * *Observation:* the spider with `k` legs of length 2 needs debt exactly
   `⌊k/3⌋` for `k = 3..12` and `k = 14` (helper, `mindebt.cpp`); the
   coordinator's separate search (`coord_debt.py`) agrees for `k = 3..7`.
-  **Conjecture:** this holds for every `k`.
+  A second helper's solver (`src/attack2/explore/spiderdebt/sd.cpp`)
+  extends this to `k = 3..17`.
+* *Fails:* "the spider with `k` legs of length 2 needs debt `⌊k/3⌋` for
+  every `k`" (this was the Conjecture here until 6 Dec). Smallest
+  counterexample `k = 18` (`n = 37`): a growth placement with debt 5, centre
+  at 35 (`src/attack2/explore/spiderdebt/REPORT.md` prints it; re-checked
+  from the definitions by the coordinator); debt 4 is impossible by two
+  solvers. For `k = 19, 20` the least debt is at least 6 (search for a
+  debt-6 build not finished).
+* *Lower bound (argument written, not refereed):* a growth placement of this
+  spider with debt at most `D` has `k ≤ 4D + 3 + √(8k(D+2))`; so the least
+  debt grows at least like `0.067·k`, and no fixed debt bound holds on this
+  family. The argument (same report, eight steps): few unused labels lie
+  outside a new bracket; hence the centre's long brackets all point one way,
+  their mids' long tips point back, and the intervals between a tip and its
+  mid can overlap only `D + 1` deep. **Conjecture:** the least debt is
+  between `c·k` and `k/3` for a constant `c > 0`. No build by formula was
+  found.
+* *Legs of length 3 (Observation):* least debt `0, 2, 1, 2, 2, 2` for
+  `k = 2..7` legs.
 * *Not one of the earlier measures:* least debt differs from the least number
   of skips and from runs − 1 on about half the trees at `n = 13`, and from
   the tidiness of §19 on 15 of 1,301.

@@ -651,6 +651,17 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   (stored cores cover J <= 80, i.e. k <= 40, except P(3), P(5), P(6) unsolvable: J = 6, 10, 12 are in Cor. 22.2).
   So after refereeing the open J would be exactly J = 2k, k = 10 mod 12, k >= 46 (J = 92, 116, ...).
 
+### Helper spiderdebt (Opus), returned 6 Dec
+
+* `src/attack2/explore/spiderdebt/REPORT.md`. floor(k/3) for spiders with legs of 2 Fails at k = 18 (debt 5 build,
+  centre 35; debt 4 impossible by two solvers). Holds k = 3..17. k = 19, 20: >= 6, upper search unfinished.
+  Lower bound k <= 4D+3+sqrt(8k(D+2)) (argument written, not refereed; steps checked by program on all builds
+  k = 3,4,5 and optimal builds k = 13..18). No formula for an upper bound; dead ends listed. Legs of 3: 0,2,1,2,2,2.
+* Coordinator: k = 18 build re-checked from the definitions with own code (graceful, growth, spider shape, max debt 5).
+* README §23 corrected: Conjecture -> Fails (k = 18); lower bound recorded as written, not refereed.
+* Next for this line: referee the linear lower bound (it would be a small theorem: no fixed debt bound on spiders
+  with legs of 2); exact values k = 19..21.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

@@ -1,0 +1,2 @@
+k=19 D=5 impossible (nodes 354991753)
+time 422 s
