@@ -1387,6 +1387,13 @@ for J = 2 mod 4), bp4pic (a human picture / fewer blocks for the
 Nowakowski-Whitehead 2001 on zigzag labellings of 2-stars). No own
 computation this unit beyond bookkeeping.
 
+Zhang-Cao 2026, PDF from the author, read (Def. 2.1, the three types,
+Problems 5.1-5.5): every k in +-[d, d+t-1] occurs as a difference
+exactly once; the types differ only in whether the two positions have
+the same sign. No repeated values anywhere; open problems concern
+tightness of t >= 4d-4 / 8d-4, disjoint and absolutely symmetric
+sequences. Confirms: no overlap with Theorems 21.12, 22.25.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
