@@ -139,7 +139,7 @@ Odd part (anti, 19 blocks):
 
 The file is `fam_K1mod4.json`. In cells, an even-part image is y = 2v+1 (shift 2(v−u)) and an odd-part image is y = 2v (shift 2(v−u)−1).
 
-As a picture, each block is a set of nested brackets: n consecutive dominoes reflected onto n consecutive targets. The family grows by lengthening 10 of the blocks by 2 per step and sliding the rest.
+As a picture, each block is a set of nested brackets: n consecutive dominoes reflected onto n consecutive targets. The family grows by lengthening 8 of the blocks (corrected after referee PP) by 2 per step and sliding the rest.
 
 **Lemma C (mechanical certificate).** For every i ≥ 0, the blocks solve the index problem at K = 13 + 4i.
 
@@ -151,7 +151,7 @@ Identity of linear functions makes each step valid for all i at once. So a succe
 
 Lemma C needs a referee to re-run or re-check `prove.py`; nothing else in it is computer-dependent. Below K = 13 some block lengths become ≤ 0, so the family starts at J = 55.
 
-**Theorem (argument written, not refereed).** For J ≡ 7 (mod 16), J ≥ 55, the frame (Lemma F) plus the family of Lemma C is a BP_J solution with B = B0. Hence there is an A = 3 core with hooked top, and (via Lemma 22.1 and Theorem 20.8) S(J,3,M) has a centre-0 growth placement for all M ≥ 2.
+**Theorem (two referees, PP and QQ, no gap; README Theorem 22.26).** For J ≡ 7 (mod 16), J ≥ 55, the frame (Lemma F) plus the family of Lemma C is a BP_J solution with B = B0. Hence there is an A = 3 core with hooked top, and (via Lemma 22.1 and Theorem 20.8) S(J,3,M) has a centre-0 growth placement for all M ≥ 2.
 
 ## 5. Facts found on the way
 

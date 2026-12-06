@@ -113,12 +113,26 @@ Statistics and Algorithms*, honours thesis, University of Tasmania, 2003,
 graceful-like labelling: a survey*, 2022). Horton reports it verified for all
 trees on `n ≤ 29` vertices. It was reached here independently and is not this
 repository's conjecture (section 19).
+Earlier still, F. Van Bussel (*Towards the Graceful Tree Conjecture*, MSc
+thesis, Toronto, 2000) defined *path-decreasing* edge labellings (labels
+decrease along every path out of a distinguished vertex), which is the
+form of Theorem 7, and computed with the zigzag subclass (4 trees on
+`n ≤ 17` have none) without conjecturing it for all trees. By Horton's
+account Cahit's 1975 caterpillar labelling already has the property (not
+opened here). Found by the fifth literature search
+(`src/attack2/lit/REPORT_growth.md`).
 
 **Observation C.** For `n ≥ 3`, every tree placement admits at least one legal slide
 (checked `n ≤ 14`).
 
 **Observation D.** If a bracket may jump to any position on its rail in one
 move, all tree placements form one connected component (checked `n ≤ 14`).
+*Possible prior statement (not opened):* by Van Bussel's thesis §1.2.3,
+Kotzig (*Recent results and open problems in graceful graphs*, Congr.
+Numer. 44 (1984)) considered the graph of gracefully labelled trees joined
+by moving one edge with its value kept, and left its connectedness as a
+conjecture. If that reading is right, Observation D is evidence for
+Kotzig's conjecture and the credit is his.
 
 ## 4. Evidence
 
@@ -2384,8 +2398,17 @@ the label line (a *core*) gives a growth placement of `S(J,A,M)` with the
 centre at 0 for every hub size `M ≥ q` at once. Cores have been found by
 computer for `A = 3` (`J = 4..40` and 15 further values up to 71) and `A = 4` (`J = 3..22, 24, 26`). For
 `A = 4` there is now a formula for every `J` (Theorem 22.16, below); for
-`A = 3` there is none yet, but the question is reduced to one puzzle on
-the bottom line (Lemma 22.22).
+`A = 3` there is a formula for `J ≡ 7 (mod 16)`, `J ≥ 55` (Theorem 22.26);
+for other `J` the question is reduced to one puzzle on the bottom line
+(Lemma 22.22).
+*Credit for the whole section.* `S(J,A,M)` has the same number of branches
+at every vertex of a given distance from the centre, so it is a
+*symmetrical tree* and its gracefulness is **Classical** (Bermond and
+Sotteau 1976). What this section proves is the stronger growth placement
+with the centre at 0. With hubs of different sizes (section 22, unequal
+hubs) the tree is no longer symmetrical; whether it lies in the
+"c-symmetrical equidescendent" class of Poljak and Sûra (Ars Combin. 14
+(1982) 57–66, proved graceful) is not yet checked (paper not opened).
 
 `S(J,A,M)`: centre `w_0`, `J` stems `w_0 w_1 … w_A`, each hub `w_A` carrying
 `M` leaves; `m = J(A+M)`.
@@ -3303,8 +3326,52 @@ the `J − 2` pairs distinct shifts so that the shifted pairs tile
 `J = 7, 10, 11` (solver; LL's exhaustive search); no formula for the
 shifts. Found by a helper
 (`src/attack2/explore/a3bool/REPORT.md` §3–4, which also lists the
-restrictions that fail). *Open:* a formula for `BP_J`; a top for
-`J ≡ 0, 1 (mod 4)`.
+restrictions that fail). *Open:* a formula for `BP_J` outside
+`J ≡ 7 (mod 16)` (Theorem 22.26); a top for `J ≡ 0, 1 (mod 4)`.
+
+**Theorem 22.26 (stems of length 3, `J ≡ 7 (mod 16)`; Proved).** For every
+`J ≡ 7 (mod 16)` with `J ≥ 55` and every `M ≥ 2`, `S(J,3,M)` has a growth
+placement with the centre at 0.
+
+*Picture.* Write `J = 2k + 1 = 55 + 16i`. On the bottom line `[1, 2J]`
+keep the cells `3, 4, 5` fixed, move the single cell `3k + 4` one step
+right, and place three long brackets (the *frame*): `(6, 8)` shifted by
+`−6`, `(7, k+7)` shifted by `k − 5`, `(k+6, 3k+5)` shifted by `−(k − 4)`.
+Every other cell lies in a *domino* `(2u+1, 2u+2)`. The dominoes are
+grouped into 32 blocks of consecutive dominoes; each block is reflected
+onto a block of consecutive targets (nested brackets), and every end point
+of every block is a linear function of `i` (table in
+`src/attack2/explore/bp4/REPORT.md` §4, file `fam_K1mod4.json`; 8 of the
+blocks grow by two dominoes per step, the others slide).
+
+*Proof.* The complete argument is in `src/attack2/explore/bp3/REPORT.md`
+(Lemmas A, B) and `src/attack2/explore/bp4/REPORT.md` (Lemmas F, C), in
+four steps. (1) bp3 Lemma A: `BP_J` follows from (I) the shifted cells
+tile `{0} ∪ [2, 2J]` with each shift of `[−k, k] ∖ {0, 1}` used by exactly
+one pair, and (II) the set of pair minima admits the `s + w` matching.
+(2) bp3 Lemma B: (II) holds for the minima
+`B0 = {1, 3, 6} ∪ {7, 9, …, 2J−1}`, by an explicit zigzag. (3) bp4
+Lemma F: with the frame above, (I) reduces to an index problem on the
+dominoes, split by the parity of the shift. (4) bp4 Lemma C: the 32 blocks
+solve the index problem for every `i ≥ 0`; since every end point is linear
+in `i` and the order of the end points does not change for `i ≥ 0`, the
+partition identities are identities of linear functions (`prove.py`;
+referee PP's `certify_pp.py` by a different method). Then Lemma 22.22
+gives the core and Lemma 22.1 the tree for every `M ≥ 2`. ∎
+
+*Refereeing:* PP and QQ (`src/attack2/referee_bp4_PP/REPORT.md`,
+`referee_bp4_QQ/REPORT.md`), each with own code, found no gap in bp3
+Lemmas A, B (also LL), bp4 Lemmas F, C and the chain to the tree; PP built
+the trees from the definitions for `J` up to 4103. Coordinator:
+`explore/bp4/coordinator_check.py`, `J = 55..6439`. The step (4) table was
+found by a solver; its correctness for all `i` is the symbolic check, so
+this is a proof whose last step is a finite mechanical verification.
+*Credit.* `S(J,3,M)` with equal hubs is a symmetrical tree, so that it is
+graceful is **Classical** (Bermond and Sotteau 1976; see also Poljak and
+Sûra, Ars Combin. 14 (1982)); what is proved here is the growth placement
+with the centre at 0 (Horton's edge-search property, section 3).
+*Open:* the other residues of `J`; the frame alone is solvable with
+dominoes at `J = 31, 35, 39, 43, 47` (**Observation**, solver).
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 

@@ -1,0 +1,6 @@
+U: sign-stable=True, I=10, identity at i=0 and i=I and i<40: True
+Vo: sign-stable=True, I=11, identity at i=0 and i=I and i<40: True
+Ve: sign-stable=True, I=6, identity at i=0 and i=I and i<40: True
+Do: sign-stable=True, I=7, identity at i=0 and i=I and i<40: True
+De: sign-stable=True, I=6, identity at i=0 and i=I and i<40: True
+Lemma C certified for all i >= 0: True

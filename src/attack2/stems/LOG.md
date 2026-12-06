@@ -1259,6 +1259,31 @@ Mavronicolas-Michael 2009: substitution for trees of EQUAL size, so
 not stems with hubs of different sizes. Arumugam-Bagga: algorithms
 survey, nothing on order of edges.
 
+Referee PP (opus) returned (`referee_bp4_PP/REPORT.md`): no gap in bp3
+Lemmas A, B, bp4 Lemmas F, C, and the chain through Lemma 22.22 and
+Lemma 22.1; trees built from definitions for J up to 4103; one prose
+slip (8 growing blocks, not 10) fixed. Two referees + coordinator check
+=> README **Theorem 22.26 (Proved)**: S(J,3,M), J = 7 mod 16, J >= 55,
+M >= 2, centre-0 growth placement. bp3 Lemmas A, B now have two
+referees (LL, PP; QQ a third).
+
+Helper lit-growth returned (`lit/REPORT_growth.md`): the growth
+property is Horton 2003 (already credited). New credits added to the
+README: Van Bussel 2000 MSc thesis ("path-decreasing"; 4 trees on
+n <= 17 have no zigzag growth labelling); Cahit 1975 for caterpillars
+(by Horton's account, unopened); Kotzig 1984 possible prior conjecture
+for Observation D (unopened). Equal-hub S(J,A,M) = symmetrical trees,
+gracefulness Classical (Bermond-Sotteau 1976): credit note added at the
+head of section 22. CORRECTION of my own wording to the author today:
+in S(J,A,M), J is the NUMBER of stems and A their length; I had said
+"stem length J" in chat and on the coordination page (page fixed).
+What is ours, stated plainly: proofs that named infinite families have
+growth placements with the centre at 0 (Horton and Fang only computed);
+the jump-multiset results of section 21-22.
+To read: Poljak-Sura 1982 (unequal hubs inside their class?),
+Brualdi-Fritscher 2014, Kotzig 1984, Nowakowski-Whitehead 2001,
+Guyer 2016.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
