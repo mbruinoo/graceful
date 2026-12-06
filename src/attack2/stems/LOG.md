@@ -637,6 +637,20 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * Helpers launched (Opus): `pk2` (pairing tables for k = 3 mod 4, 5 mod 8, 10 mod 12; dir explore/pk2);
   `spiderdebt` (prove floor(k/3) for spiders with legs of 2; dir explore/spiderdebt). Not yet returned.
 
+### Helper pk2 (Opus), returned 6 Dec
+
+* `src/attack2/explore/pk2/REPORT.md`, tables `pk2.py`. P(k) tables for k = 3 mod 4 (k = 27, k >= 35; four subclasses
+  mod 16) and k = 5, 13 mod 16 (k = 21 by computer only, 29, k >= 37). One common lower half ("one swap": hub
+  (3k+5)/2 up, one copy of 2k+1 down to leaf 1), upper side a d = 4 chain with holes every 8 refilled by d = -12.
+  Helper's checks: pairings class k <= 10000; 629 trees. With Families I-III: every odd k >= 33; 22 of 24 residues
+  mod 24 (the helper's "23 of 24" is a miscount: k = 10 mod 12 is 2 of 24).
+* Coordinator: pk2.pairs -> construct.core -> coord_core.ok, every class k < 260 (88 values), M = 2, 3, 5: 264 trees,
+  no failure.
+* Status: argument written, not refereed. Referee U (Opus) launched; second referee next unit.
+* Not covered: k = 10 mod 12 (dead ends recorded in the report); odd k = 5, 7, 9, 11, 13, 15, 19, 23, 31
+  (stored cores cover J <= 80, i.e. k <= 40, except P(3), P(5), P(6) unsolvable: J = 6, 10, 12 are in Cor. 22.2).
+  So after refereeing the open J would be exactly J = 2k, k = 10 mod 12, k >= 46 (J = 92, 116, ...).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
