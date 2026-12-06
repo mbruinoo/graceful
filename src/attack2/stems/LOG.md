@@ -1491,6 +1491,16 @@ with one long leg (L <= 400, 22 short-leg patterns, scratch scan4.sh) running, t
 Launched: referees VV (opus) and WW (sonnet) on the non-existence claims, the Spiral Lemma, Theorems A and B of
 spiderOffset, and the Pumping Lemma.
 
+## topblock2 returned (6 Dec, unit 31)
+
+Report explore/topblock2/REPORT.md; verify.py re-run by coordinator (822 blocks valid). Top blocks of k legs of
+length 2 at offset m: (1) necessary k >= 2m+1 (short sum argument); (2) five explicit families k = 2m+1, 2m+2,
+3m+2 (m odd), 4m+1, 4m+2; (3) hole insertion at a split, ladder cap, ladder wrapper => all k >= 2m+1 follows
+from the window 2m+3 <= k <= 6m+4; (4) negative: no recursion can reach 2m+3 <= k <= 4m+2, needs a direct
+two-parameter family (not found); (5) Observation: window exists for all m <= 8 (solver). Not refereed.
+Exhaustive spider search: n = 44 run hit one UNRESOLVED (6,5,3^4,2^10) at the 50M node cap (many legs; DFS
+order is poor there); n = 45..48 still running; (44,2,1) reported NONE by the n = 48 run as expected.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
