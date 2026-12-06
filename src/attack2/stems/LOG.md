@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 32** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 33** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1035,6 +1035,14 @@ opposite-parity pairs with b >= a+3, triples W, L. Gadget Conjecture stays
 a Conjecture. Dead ends in report s5. Coordinator: own code for Theorem 1,
 a <= 79, jumps exactly 2Q(a,a+1); x -> 3x mod N permutations; gadget2.py 40
 0 failures. Next: two referees for Theorem 1, Lemma 3, Lemma 4, s3 cases.
+
+### Unit 24 (run 33), 6 Dec 16:51 UTC
+
+Launched referees JJ (Opus) and KK (Sonnet) on gadget2 (Theorem 1,
+Lemma 3, Lemma 4, s3 cases) and jumps2 (Lemma I, glue, L3, Corollary U);
+and Opus helper confF (uniform construction for Conjecture F; opposite-
+parity pairs if time). Helper bp3 (unit 21) still waiting on its own
+background computation: state recorded.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
