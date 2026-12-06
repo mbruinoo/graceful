@@ -1174,6 +1174,19 @@ complexity - a survey" (2011); MR2537369 Mavronicolas-Michael
 "A substitution theorem for graceful trees" (2009); MR3363189
 Haviar-Ivaska book (2015).
 
+### MathSciNet, batch 2 (author's searches, 6 Dec): stem families
+
+"symmetrical trees" AND graceful: 2 (MR0683976 Poljak-Sura 1982 "An
+algorithm for graceful labelling of a class of symmetrical trees";
+MR2532572 Yao-Cheng-Yao-Zhao 2009 "A note on strongly graceful trees").
+"banana tree" AND graceful: 29 (page 1; relevant: MR2864053
+Jesintha-Sethuraman 2011). (firecracker|olive|bamboo|lobster) AND
+graceful: 60 (page 1; relevant: MR4007238 Luiz-Campos-Richter 2019,
+MR3752589 Ghosh 2018). spider AND graceful AND legs: 12 (Panpa et al.
+2025 at most five legs; Bahls-Lake-Wertheim 2010; Jampachon et al.
+2014). Reviews to read first: MR0683976, MR2532572, MR2864053.
+No title names stems with hubs of different sizes.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
