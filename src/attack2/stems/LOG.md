@@ -1394,6 +1394,15 @@ the same sign. No repeated values anywhere; open problems concern
 tightness of t >= 4d-4 / 8d-4, disjoint and absolutely symmetric
 sequences. Confirms: no overlap with Theorems 21.12, 22.25.
 
+## Gallian 1989 survey read (PDF from the author, 6 Dec)
+
+J. Graph Theory 13 (1989) 491-504, scanned, all 14 pages read. Kotzig 1984 is its reference [51] and is cited
+once, in Section 6 (disconnected graphs): "In 1984 Kotzig [51] once again investigated the gracefulness of rC_s
+as well as graphs that are the disjoint union of odd cycles ... concludes with an elaborate table". Nothing about
+trees in [51], nothing about transformations between graceful trees, and the survey has no tree section beyond
+caterpillars and lobsters. So it neither confirms nor contradicts Van Bussel's account of T_m. Observation D
+wording stays as is until the Congressus Numerantium 44 scan arrives.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
