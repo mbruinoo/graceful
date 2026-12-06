@@ -20,7 +20,7 @@ What is already known in the repo:
   (The author's screen also shows a separate weekly promotional credit, partly used. Whether these sessions draw on
   it is not known here; if they do, the plan meter understates the work done. Ask the author if it matters.)
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 21** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 22** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -666,6 +666,12 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
   for these formulas; S = 0 and S = 1 cases checked; wording repairs listed (coverage is 22 of 24; step 2 hubs should
   read [2t+2, top] + {last}; Z's hub avoiding the chain needs t != 7). Own code: 3741 class k <= 10000, 397 trees.
   `referee_stems_U/REPORT.md`. NEXT UNIT: second referee (Sonnet) on pk2; then README Theorem 22.14.
+
+### Unit 13 (run 22), 6 Dec 05:51 UTC
+
+* Helpers launched: Referee V (Sonnet) on pk2 tables; Referee W (Opus) on the spider-debt lower bound; helper pk3
+  (Opus) on k = 10 mod 12 (dir explore/pk3).
+* Self: README text for the odd-k tables prepared (inserted only if V finds no gap).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:21, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:22, interval:"every hour", reading:"4% of weekly limit, 5% of Fable (5 Dec, 19:50 UTC)", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -160,7 +160,14 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Pairing formula for the even stem counts not yet covered (stems of length 4)", result:"A formula for two more families: every stem count J = 2k with k odd and k at least 33 now has one (plus k = 21, 27, 29). With the earlier families that is 11 of every 12 even stem counts. The coordinator rebuilt 264 trees from it with its own checker; no failure. Argument written, not yet refereed. Still without a formula: k leaving 10 on division by 12, and nine small odd k."},
    {model:"Opus", status:"done", task:"Referee U: check the new pairing formula for gaps", result:"No gap found in either new family; a few sentences of the report assert what they should show, and the referee supplied those steps. A second independent referee runs next hour; until then the status stays argument written."},
-   {model:"Opus", status:"done", task:"Prove that a spider with k legs of 2 needs a dog-ear of size k/3 rounded down, and give the build by formula", result:"The guess is wrong. It holds for 3 to 17 legs, but the spider with 18 legs can be built with dog-ears of size 5, not 6; the coordinator re-checked that build. What survives: an argument (written, not yet refereed) that the size needed grows at least in proportion to the number of legs, so no fixed size is ever enough for this family. No build by formula was found."}]}
+   {model:"Opus", status:"done", task:"Prove that a spider with k legs of 2 needs a dog-ear of size k/3 rounded down, and give the build by formula", result:"The guess is wrong. It holds for 3 to 17 legs, but the spider with 18 legs can be built with dog-ears of size 5, not 6; the coordinator re-checked that build. What survives: an argument (written, not yet refereed) that the size needed grows at least in proportion to the number of legs, so no fixed size is ever enough for this family. No build by formula was found."}]},
+ {id:13, when:"6 Dec 05:51", title:"Second check of the wider even-count formula; the last missing stem counts; the dog-ears bound",
+  summary:"Three helpers this hour. A second independent referee checks the formula that takes stems of length 4 to 11 of every 12 even stem counts. A helper looks for the formula for the one family still missing. A referee checks the argument that spiders with legs of 2 need ever larger dog-ears.",
+  self:["Wrote the new formula into the README draft in the notebook's own notation and checked the printed tables against the code"],
+  agents:[
+   {model:"Sonnet", status:"running", task:"Referee V: second independent check of the odd-k pairing formula", result:""},
+   {model:"Opus", status:"running", task:"Referee W: check the argument that dog-ear size must grow with the number of legs", result:""},
+   {model:"Opus", status:"running", task:"Pairing formula for the last missing family of even stem counts (k leaving 10 on division by 12)", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
