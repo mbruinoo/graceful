@@ -13,10 +13,11 @@ import sys
 from ortools.sat.python import cp_model
 
 
-def fatsolve(L, widths, tl=30.0, workers=4, extra=None):
+def fatsolve(L, widths, tl=30.0, workers=4, extra=None, res=0):
+    """res: a reserved block [1, res] of numbers and labels (filled by any valid deal with res edges)."""
     G = len(widths)
     K = sum(widths)
-    m = K * L
+    m = K * L + res
     md = cp_model.CpModel()
     N = [[None] * (L + 1) for _ in range(G)]
     P = [[None] * (L + 1) for _ in range(G)]
@@ -37,6 +38,9 @@ def fatsolve(L, widths, tl=30.0, workers=4, extra=None):
                 ups[g][j] = b
                 md.Add(P[g][j] == P[g][j - 1] + N[g][j]).OnlyEnforceIf(b)
                 md.Add(P[g][j] == P[g][j - 1] - N[g][j]).OnlyEnforceIf(b.Not())
+    if res:
+        nint.append(md.NewFixedSizeIntervalVar(1, res, ""))
+        pint.append(md.NewFixedSizeIntervalVar(1, res, ""))
     md.AddNoOverlap(nint)
     md.AddNoOverlap(pint)
     # symmetry: equal widths ordered by first centre
@@ -57,13 +61,17 @@ def fatsolve(L, widths, tl=30.0, workers=4, extra=None):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     tl = 30.0
+    res = 0
+    if "--res" in sys.argv:
+        res = int(sys.argv[sys.argv.index("--res") + 1])
+        args.remove(sys.argv[sys.argv.index("--res") + 1])
     if "--time" in sys.argv:
         tl = float(sys.argv[sys.argv.index("--time") + 1])
         args.remove(sys.argv[sys.argv.index("--time") + 1])
     L = int(args[0])
     widths = [int(a) for a in args[1:]]
-    st, sol = fatsolve(L, widths, tl)
-    print("L", L, "widths", widths, st)
+    st, sol = fatsolve(L, widths, tl, res=res)
+    print("L", L, "widths", widths, "res", res, st, flush=True)
     if sol:
         for k, leg in zip(widths, sol):
             print("  k=%d  N" % k, [a for a, _ in leg], " P", [b for _, b in leg])
