@@ -1055,6 +1055,16 @@ by mirror of Theorem 21.12; add M >= 2 or that sentence). Own code:
 a <= 120, 113,828 interval families, 54,010 L3 data. Report:
 `src/attack2/referee_gadget2_JJ/REPORT.md`. Awaiting referee KK.
 
+### Referee KK (Sonnet), returned 6 Dec: gadget2 and jumps2; now in README
+
+No gap in gadget2 (Theorem 1, halving, Lemma 3, Lemma 4, all s3 cases);
+same repairs as JJ plus: say which modulus goes with which t; L3 needs
+the constraint for i = 0..alpha and the sum condition. Corollary U proof
+at M = 1 as JJ. Two referees: README Proposition 22.23 (gadgets {a,a+1},
+F-split, proved F cases), Conjecture F; s21 paragraph (interval families,
+Corollary U with M >= 2) marked Proved. L3 not put in README (needs
+restating). Report: `src/attack2/referee_gadget2_KK/REPORT.md`.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

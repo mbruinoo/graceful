@@ -2339,11 +2339,13 @@ parity split.
 contains the interval-support Conjecture and Theorem 21.12.
 *Observation:* true for all 255,378 zero-free cases with at most 18
 elements (helper; coordinator re-ran sizes 8, 12, 14). A gap of 3
-**Fails**: `{2,2,2,2,1,−3,−3,−3}` is not a jump multiset. Written, not
-refereed (`src/attack2/explore/jumps2/REPORT.md`): skew shapes are the
-same as families of intervals on a line with none strictly inside
-another (cells covered = column heights, interval lengths = row widths);
-and interval support with `p_1 ≥ 2` and
+**Fails**: `{2,2,2,2,1,−3,−3,−3}` is not a jump multiset. **Proved**
+(`src/attack2/explore/jumps2/REPORT.md` Lemma I and Corollary U, with the
+repairs of referees JJ and KK, `src/attack2/referee_gadget2_JJ/REPORT.md`,
+`referee_gadget2_KK/REPORT.md`): skew shapes without empty rows are the
+same as families of nonempty intervals on a line with none strictly
+inside another (cells covered = column heights, interval lengths = row
+widths); and interval support with `M ≥ 2`, `p_1 ≥ 2` and
 `(p_1 − 1) + 2(p_2 − 1) ≥ 3 + Σ_{j ≥ 3} j·q_j` (`p_i`, `q_j` the numbers
 of `i` and `−j`) gives a jump multiset, as a union of two cases of
 Theorem 21.12.
@@ -3098,6 +3100,53 @@ a helper (`src/attack2/explore/unequal4b/REPORT.md`; its Theorem C is
 wrong as written, smallest counterexample `J = 5`, sizes `3, 3, 2, 2, 2`,
 corrected in EE's report and not used here).
 
+**Proposition 22.23 (gadgets by formula; Proved).**
+(a) `{a, a+1}` is a gadget for every `a ≥ 1`, and so is
+`{2^j a, 2^j (a+1)}`.
+(b) Let `F(p, q) = {±2, ±4, …, ±2p} ∪ {±1, ±3, …, ±(2q−1)}`. If
+`a ≡ b (mod 2)`, then `P_a ∪ P_b` is the union of `F(⌊b/2⌋, ⌈a/2⌉)` and
+`F(⌊a/2⌋, ⌈b/2⌉)`, two multisets of equal size; so `{a, b}` is a gadget
+whenever both are jump multisets.
+(c) `F(p, q)` is a jump multiset if `p = 0`, or `q ∈ {p, p+1}`, or
+`p ∈ {2q−2, 2q−1, 2q}`, or `q = 1`. Hence `{1, b}` is a gadget for every
+odd `b`.
+
+*Proof.* (a) A Ferrers diagram is a skew shape, so by Lemma 21.11 a
+partition `λ` gives the jump multiset `λ′ ∪ (−λ)` (column heights, minus
+row lengths). Take the staircases `(a+1, a, …, 1)` and `(a, …, 1)`, which
+give `P_{a+1}` and `P_a`, and move the one-cell row from the first to
+the second: `λ = (a+1, a, …, 2)` with `λ′ = (a, a, a−1, …, 1)`, and
+`μ = (a, …, 1, 1)` with `μ′ = (a+1, a−1, …, 1)`. Both have `2a + 1`
+elements, the positives together are `{1, 1, …, a, a, a+1}` and so are
+the negatives' sizes: together `P_a ∪ P_{a+1}`. Put one half on odd
+positions and one on even (Lemma 22.18(a)). The second statement is
+the halving remark above.
+(b) `P_n = R_{2⌈n/2⌉} ∪ 2P_{⌊n/2⌋}` (odd and even values); pair the odd
+part of each with the even part of the other.
+(c) `p = 0`: the reversal of `[1, 2q]`. `q = p`, `p+1`: `F = P_{2p}`,
+`P_{2p+1}` (Lemma 21.4). `p = 2q`: `x ↦ 3x mod (6q+1)` on `[1, 6q]`;
+`p = 2q−1`: `x ↦ 3x mod (6q−1)` on `[1, 6q−2]` (the jumps are `2x` on the
+first third, `2x − N` on the middle third, `2x − 2N` on the last). `q = 1`
+(two explicit block patterns, by the parity of `p`) and `p = 2q−2` (two
+reversals with a point paired to the centre of the second): formulas in
+`src/attack2/explore/gadget2/REPORT.md` §3. For odd `b = 2m+1`,
+`P_1 ∪ P_b = F(m, 1) ∪ F(0, m+1)`. ∎
+
+On the bench (a) is a picture: two staircases, one cell moved.
+**Conjecture F:** `F(p, q)` is a jump multiset for all `p ≥ 0`, `q ≥ 1`;
+then every same-parity pair is a gadget. *Observation:* true for all
+`p, q ≤ 30` (961 computer-found designs, helper's check). Not reached by
+any formula: pairs of opposite parity with `b ≥ a + 3`, and the triples;
+the gadget Conjecture stands. Of the 1,770 pairs with `a < b ≤ 60`, 164
+are covered by (a)–(c). *Refereeing:* referees JJ and KK
+(`src/attack2/referee_gadget2_JJ/REPORT.md`,
+`referee_gadget2_KK/REPORT.md`), own implementations: no gap; every
+formula built for parameters up to 120 (JJ) and 150 (KK) from its
+smallest case, no missing small exceptions; the count 164 reproduced.
+Coordinator: (a) for `a ≤ 79`. Found by a helper (report above; its side
+remark that only a one-cell row can be moved is wrong, any row length
+`≤ a` works, both referees).
+
 As graceful trees these are Classical (Jesintha–Sethuraman 2011, §21);
 what is proved here is the growth placement with the centre at 0. The
 growth statements have not been checked against the literature beyond the
@@ -3106,7 +3155,7 @@ sources of §21.
 *Open.* A hub of size 1; `J = 10, 12` (no skeleton core); patterns with
 more than one odd multiplicity; the cases (α), (β) (other cores reach
 most of them in small cases: Observation in the helper's report); the
-gadget conjecture.
+gadget conjecture (first cases by formula: Proposition 22.23).
 
 ### Stems of length 3: the top is a length-2 rule, the rest is one puzzle
 
