@@ -662,6 +662,11 @@ words below are as quoted by the tutor (second-hand; do not copy into INTUITION.
 * Next for this line: referee the linear lower bound (it would be a small theorem: no fixed debt bound on spiders
   with legs of 2); exact values k = 19..21.
 
+* Referee U (Opus), returned 6 Dec: no gap found in Table A (four subclasses) or Table B (two); bounds right and tight
+  for these formulas; S = 0 and S = 1 cases checked; wording repairs listed (coverage is 22 of 24; step 2 hubs should
+  read [2t+2, top] + {last}; Z's hub avoiding the chain needs t != 7). Own code: 3741 class k <= 10000, 397 trees.
+  `referee_stems_U/REPORT.md`. NEXT UNIT: second referee (Sonnet) on pk2; then README Theorem 22.14.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
