@@ -527,6 +527,17 @@ instance against the definition. Every new formula found goes in there.
   and "only A = 4" have one referee (Q) and are listed in the README as not yet Proved.
 * Referee R was stopped by the coordinator after its report (it kept re-sending while a background enumeration ran).
 
+### Helper a4even (Opus), returned 6 Dec: A=4, even J: skeleton + one pairing problem P(k)
+
+* `src/attack2/explore/a4even/REPORT.md`. Explicit layered q=2 skeleton for even J = 2k >= 8 (paths, offsets, hub set,
+  J+2 leaves) reducing Lemma 22.1 to a halved pairing problem P(k) (hubs, leaves, lengths given in the report); P(k)
+  solved by CP-SAT for each k, no formula; no solution for k = 3, 5, 6. Helper: cores for even J in [8,152] except
+  10, 12, trees checked M = 2..20. Reduction: argument written, not refereed. Many dead ends recorded.
+* Coordinator: regenerated cores for even J = 8, 14..80, stored them in `explore/a4even/certs_A4even.jsonl`, and
+  checked each with `coord_core.ok` at M = 2, 3, 5, 9: all pass. Also the report's J = 8 example, M = 2..11.
+  README §22 updated (S(J,4,M), M >= 2: every J in 3..81 and every odd J).
+* Next: an explicit block table for P(k) (k even / k odd), Theorem 20.8 style; then referee skeleton + table.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

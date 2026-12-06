@@ -2338,8 +2338,21 @@ odd `J ≤ 801`. Coordinator's own implementation
 helper (`src/attack2/explore/a4family/REPORT.md`, which also records why a
 one-leaf-per-hub family was not found, and the dead ends).
 
-*Open.* Even `J ≥ 28` (any `M`); `M = 1` beyond `J ≤ 26`; a formula for
-stems of length 3.
+*Even `J` (Proved, given computer-found cores).* For even `J` a helper found
+a layered `q = 2` skeleton (all path coordinates, offsets and `J+2` of the
+`2J` leaves explicit) that leaves one halved pairing problem of the §20
+kind, solved so far only by computer for each `J`
+(`src/attack2/explore/a4even/REPORT.md`; the reduction is written, not
+refereed). The resulting cores for even `J = 8, 14, 16, …, 80` are stored in
+`src/attack2/explore/a4even/certs_A4even.jsonl` and pass the coordinator's
+check of the tree definition; by Lemma 22.1 each gives `S(J,4,M)` with the
+centre at 0 for every `M ≥ 2`. With Theorem 22.8 and Corollary 22.2:
+`S(J,4,M)` has such a placement for every `J` with `3 ≤ J ≤ 81`, and every
+odd `J`, for all `M ≥ 2`. (The helper reports cores up to `J = 152`; only
+those to 80 are stored.)
+
+*Open.* An explicit pairing for even `J` (so: even `J ≥ 82`); `M = 1`
+beyond `J ≤ 26`; a formula for stems of length 3.
 
 ### What a core must look like: a counting identity
 
