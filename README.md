@@ -2268,8 +2268,22 @@ Nordh); recognising a jump multiset is NP-complete in general (stated in
 both, citing Brunetti, Del Lungo, Gritzmann, de Vries, TCS 406 (2008)
 63–71, not opened); for `Z_n` M. Hall's theorem settles it (Proc. AMS 3
 (1952) 584–587). The open conjecture there is for multisets without
-repeated values. Nothing was found on interval supports; novelty of the
-conjecture above and of Lemma 21.6 is not established.
+repeated values. A fourth search (helper, 6 Dec, `src/attack2/lit/REPORT_jumps.md`, which
+lists what was opened and what was only seen cited): **Classical**
+special cases with every value once: `{−k, …, k}` (extremal Langford
+sets; Bermond–Brouwer–Germa, Simpson, as cited by Nordh) and `±[1, a]`
+(Nordh, Theorem 28); `±[d, d+t−1]` is a jump multiset on `[1, 2t]`
+exactly when `t ≥ 2d − 1` ("signed Langford sequences": Brown–Jordon,
+Australas. J. Combin. 79 (2021) 234–249; Jordon–Mitchell, Discrete Math.
+345 (2022) 112719, abstract only). For Lemma 21.11: that a 321-avoiding
+permutation is coded by two lattice paths is Classical
+(Billey–Jockusch–Stanley 1993; Claesson–Kitaev, arXiv:0711.2684), and
+Reifegerste (arXiv:math/0212247, Theorem 3.1) reads its positive jumps
+as lengths of intervals none inside another; the statement about the
+whole jump multiset (columns and rows together) was not found. Nothing
+was found on multisets with repeated values and interval support, so
+Theorem 21.12 and the two conjectures above have no known source;
+several papers could not be opened, and novelty is not established.
 
 **Lemma 21.11 (skew shapes; Proved).** Let `0 ≤ b_1 ≤ … ≤ b_α` and
 `0 ≤ c_1 ≤ … ≤ c_α ≤ β` with `b_i ≤ c_i`. Draw column `i` as the cells
@@ -3190,7 +3204,11 @@ the stated range, and all values in a block have one sign. ∎
 Example, `F(7, 3)` by family A: `ρ = 15 14 13 12 2 1 5 4 3 11 10 18 17 16
 20 19 9 8 7 6`. With Proposition 22.23(c), `F(p, q)` is now proved for
 `p = 0`, `q ∈ {p, p+1}`, `q = 1`, `p ∈ {2q−2, 2q}` and the three ranges.
-**Open:** every `q ≥ p + 2` with `p ≥ 1`, odd `p` with `q + 1 ≤ p ≤ 2q−3`
+**Classical:** `F(2, q)` for every `q ≥ 2`: `{1, 3, …, 2q−1} ∪ {2, 4}`
+is a perfect Skolem set (Linek, Eur. J. Combin. 22 (2001), as cited by
+Nordh; Linek's paper not opened; coordinator's search confirms
+`q ≤ 12`), and a pairing is a permutation with jumps `±` its
+differences. **Open:** every `q ≥ p + 2` with `p = 1` or `p ≥ 3`, odd `p` with `q + 1 ≤ p ≤ 2q−3`
 (and the even `p` between `q` and `2q` off the lines above), and even `p`
 with `(8q−8)/3 < p < 6q−2`. The same-parity gadgets `{a, b}` need
 `F(⌊a/2⌋, ⌈b/2⌉)`, which lies in the open range `q ≥ p + 2` as soon as

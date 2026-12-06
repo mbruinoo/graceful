@@ -1143,6 +1143,23 @@ claim: add the step forcing p = 0. With NN: two referees. README Lemma
 folded model an inserted A block can raise q (F(2,2) -> F(2,3)) - a lead
 for the open region. Report: `src/attack2/referee_confF_MM/REPORT.md`.
 
+### Author back, 6 Dec about 19:20 UTC; literature helpers (three, Opus)
+
+Author's reading: 27% weekly after 35 runs (Budget section). Author asked
+what is new and for the literature check to be done here; he has
+MathSciNet access and will run queries himself (the session cannot log
+in; his Mac's folders are not offered to cloud sessions). Author's steer
+(6 Dec): do the work here, aim at a notable result and help him speak to
+it; do not frame next steps as "ask someone else".
+Helper lit-jumps returned: Lemma 21.11 - two-path coding of 321-avoiding
+permutations Classical (BJS; Claesson-Kitaev), Reifegerste has positive
+jumps as non-nesting intervals; full multiset statement not found.
+Interval support: only distinct-value cases known ({-k..k}, +-[1,a],
+signed Langford +-[d,d+t-1] by Brown-Jordon / Jordon-Mitchell). F(2,q)
+Classical (Linek via Nordh) - README "Open" corrected. Nordh's
+conjecture still open in 2026. Report: `src/attack2/lit/REPORT_jumps.md`.
+Helpers lit-growth and lit-families still running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
