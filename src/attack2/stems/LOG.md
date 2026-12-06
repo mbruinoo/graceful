@@ -859,6 +859,19 @@ consecutive-shift cores J = 4..7 (not refereed), Conjecture U.9.
   (alpha), (beta) and size-1 hubs from other cores; dir explore/unequal4b).
 * Self: bookkeeping only.
 
+### Helper a3bool (Opus), returned 6 Dec: no A = 3 formula; top half reduced to the A = 2 rule; cores at J = 38, 40
+Report: src/attack2/explore/a3bool/REPORT.md. (1) Top-layer lemma (written, not refereed): an A = 3, q = 2, s = J
+core with {u_1} = [0, J-1] is the same as a generalised A = 2 hub-set top (0, 1 or 2 first leaves per hub) plus a
+bottom puzzle. (2) Hook skeleton: for J = 3 mod 4 (J >= 7) and J = 2 mod 4 (J >= 10) put Theorem 20.8 Family 3 / 4
+on top; a core exists iff the bottom puzzle BP_J (stated exactly in the report §4) has a solution. BP_J solved by
+SAT (kissat, ~10x faster than CP-SAT here) at J = 10, 14, 15, 18, 19, 22, 23, 26, 27, 30, 35, 38; INF at 7;
+timeouts 31, 34, 39, 42. (3) J = 0, 1 mod 4: same split with several hooks; cores at J = 8..36 (15 values) and 40;
+timeouts 28, 37, 41. (4) Dead ends on BP_J: gaps <= 2 infeasible; a formula needs gaps >= 3 and long pairs.
+New: cores at J = 38 and J = 40 (README listed 38 as a timeout). Coordinator: coord_core.ok passes all 27 stored
+cores (M = 2, 3, 7) and J = 38, 40 for M = 2..100. README Corollary 22.2 paragraph extended (not referee-checked).
+Next for A = 3: a formula for BP_J on one residue class (b ~ 2w + 1 pattern), or a double-hooked A = 2 family for
+J = 0, 1 mod 4.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
