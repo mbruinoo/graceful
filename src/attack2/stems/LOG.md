@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 35** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 36** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1200,6 +1200,26 @@ Mor-Linek 2014). "321-avoiding" + skew shape + displacement: 0.
 Nothing here states an existence theorem for multisets with interval
 support. Still to see: the citing lists cp:2392605, cp:2301096,
 cp:3191873 and the reviews of MR3191873, MR1808086.
+
+### Unit 27 (6 Dec, 19:52 UTC): bp4 returned; first infinite A = 3 family, sent to referees
+
+Helper bp4 (opus) returned `explore/bp4/REPORT.md`: for every
+J = 7 (mod 16), J >= 55, an explicit BP_J solution = frame of three
+long pairs (6,8), (7,k+7), (k+6,3k+5), Q = 3k+4, plus 32 reversal
+blocks of dominoes with end points linear in i (J = 55+16i). Status:
+argument written, not refereed. Dead ends kept in the report (DCC
+shifts irregular; domino-only pictures killed by a flow count; other
+residue classes open; J = 30 has a two-long-pair frame, not
+generalised).
+Coordinator's own check (`explore/bp4/coordinator_check.py`, written
+from the report text only): for i = 0..399 (J = 55..6439) the cells
+partition [1,2J], the images are {0} u [2,2J], the pair shifts are
+[-k,k] minus {0,1} once each, and the minima are B0. Re-ran
+`prove.py fam_K1mod4.json`: [True]*5.
+Launched referees PP (opus) and QQ (sonnet) on bp4 Lemmas F, C, the
+theorem, and bp3 Lemmas A, B (second referee owed). Literature helpers
+lit-growth and lit-families still running. MathSciNet batches 1-3
+from the author logged above.
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
