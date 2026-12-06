@@ -783,6 +783,15 @@ Coordinator: reran lay6.py (q = 2, J = 3..7 INFEASIBLE), layA.py at A = 4 (J = 6
 the known skeleton) and at A = 8 (J = 3..6 INFEASIBLE). This is a rerun of the helper's model, not an independent
 encoding. Consequence: a rule in A needs a different layout (staggered co-lengths or low opposite leaves).
 
+### Helper m1a4 (Opus), returned 6 Dec: no formula for M = 1; range extended to J <= 47
+Report: src/attack2/explore/m1a4/REPORT.md. At M = 1 condition (P) is not needed; without it CP-SAT finds one-sided
+q = 1 cores for J = 23..47 (7-43 s each; J = 48 timed out). Stored: certs_m1.jsonl. So S(J,4,1) (spider, J legs of
+length 5) has a centre-0 growth placement for 3 <= J <= 47. No formula for an infinite class. Counting identities
+(a)-(f) (written, not refereed) rule out the layered skeletons: four exact layers force upward leaf length J;
+all-leaves-below needs 3 | J; Theorem 22.8's skeleton cannot give M = 1. Residual puzzle for u1 = i, u3 = 2J-1-i
+stated, unsolved. Coordinator: own checker from the tree definition (labels 0..5J once, lengths 1..5J once,
+strictly decreasing along each leg) passes all 25 stored J. README: paragraph added after Theorem 22.16.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

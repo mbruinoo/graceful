@@ -2631,7 +2631,18 @@ As graceful trees these are Classical (Bermond–Sotteau; Jesintha–Sethuraman
 2011, §21); what is proved here is the growth placement with the centre at
 0, which was not found in the sources opened.
 
-*Open.* `M = 1` for `J = 23, 25` and every `J ≥ 27` (legs of length 5: no formula); a formula
+*Hub size 1 (spiders with `J` legs of length 5).* At `M = 1` the hubs carry
+no dealt leaves, so condition (P) of Lemma 22.1 is not needed, and without
+it the search is quick: explicit placements with the centre at 0 for
+`J = 23..47` are stored in `src/attack2/explore/m1a4/certs_m1.jsonl` (leg
+`0, 5J−u_1, b_2, 5J−u_3, b_4, f`). **Observation, by explicit placements:**
+`S(J,4,1)` has a growth placement with the centre at 0 for every
+`3 ≤ J ≤ 47` (helper's checker and the coordinator's own, both from the
+tree definition; `J = 48` timed out). No formula: the layered skeletons are
+ruled out by counting (`src/attack2/explore/m1a4/REPORT.md`, arguments
+written, not refereed).
+
+*Open.* `M = 1` for `J ≥ 48` (legs of length 5: no formula); a formula
 for stems of length 3; stems of length 5 and more.
 
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
