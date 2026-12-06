@@ -131,3 +131,7 @@ FILES (src/attack2/explore/topblock2/, no binaries or logs)
 - show.py, smooth.py, fixO.py, trirun.py: exploration.
 
 Not done: the two-parameter construction for 2m+3 ≤ k ≤ 6m+4, and legs of length 3 or mixed lengths 2 and 3. No literature search was done; per the brief, no novelty is claimed. README, CLAUDE.md, INTUITION.md and LOG.md were not touched.
+
+
+---
+Addendum (final hand-back, 6 Dec): the window 2m+1 <= k <= 6m+4 exists for all m <= 9 (CP-SAT, each solution re-checked; m = 9 took 594 s); spot solves (m,k) = (10,21), (10,40), (10,60), (20,41). B3 rotation parameter r = (m-1)/2. Otherwise as above.
