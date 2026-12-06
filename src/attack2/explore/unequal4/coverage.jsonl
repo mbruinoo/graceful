@@ -1,0 +1,319 @@
+{"J": 3, "sizes": [7, 7, 7], "cert_q1": true}
+{"J": 3, "sizes": [7, 7, 6], "cert_q1": true}
+{"J": 3, "sizes": [7, 7, 5], "cert_q1": true}
+{"J": 3, "sizes": [7, 7, 4], "cert_q1": true}
+{"J": 3, "sizes": [7, 7, 3], "cert_q1": true}
+{"J": 3, "sizes": [7, 7, 2], "cert_q1": true}
+{"J": 3, "sizes": [7, 7, 1], "cert_q1": true}
+{"J": 3, "sizes": [7, 6, 6], "cert_q1": true}
+{"J": 3, "sizes": [7, 6, 5], "cert_q1": false}
+{"J": 3, "sizes": [7, 6, 4], "cert_q1": false}
+{"J": 3, "sizes": [7, 6, 3], "cert_q1": false}
+{"J": 3, "sizes": [7, 6, 2], "cert_q1": false}
+{"J": 3, "sizes": [7, 6, 1], "cert_q1": false}
+{"J": 3, "sizes": [7, 5, 5], "cert_q1": true}
+{"J": 3, "sizes": [7, 5, 4], "cert_q1": false}
+{"J": 3, "sizes": [7, 5, 3], "cert_q1": false}
+{"J": 3, "sizes": [7, 5, 2], "cert_q1": false}
+{"J": 3, "sizes": [7, 5, 1], "cert_q1": false}
+{"J": 3, "sizes": [7, 4, 4], "cert_q1": true}
+{"J": 3, "sizes": [7, 4, 3], "cert_q1": false}
+{"J": 3, "sizes": [7, 4, 2], "cert_q1": false}
+{"J": 3, "sizes": [7, 4, 1], "cert_q1": false}
+{"J": 3, "sizes": [7, 3, 3], "cert_q1": true}
+{"J": 3, "sizes": [7, 3, 2], "cert_q1": false}
+{"J": 3, "sizes": [7, 3, 1], "cert_q1": false}
+{"J": 3, "sizes": [7, 2, 2], "cert_q1": true}
+{"J": 3, "sizes": [7, 2, 1], "cert_q1": false}
+{"J": 3, "sizes": [7, 1, 1], "cert_q1": true}
+{"J": 3, "sizes": [6, 6, 6], "cert_q1": true}
+{"J": 3, "sizes": [6, 6, 5], "cert_q1": true}
+{"J": 3, "sizes": [6, 6, 4], "cert_q1": true}
+{"J": 3, "sizes": [6, 6, 3], "cert_q1": true}
+{"J": 3, "sizes": [6, 6, 2], "cert_q1": true}
+{"J": 3, "sizes": [6, 6, 1], "cert_q1": false}
+{"J": 3, "sizes": [6, 5, 5], "cert_q1": true}
+{"J": 3, "sizes": [6, 5, 4], "cert_q1": false}
+{"J": 3, "sizes": [6, 5, 3], "cert_q1": false}
+{"J": 3, "sizes": [6, 5, 2], "cert_q1": false}
+{"J": 3, "sizes": [6, 5, 1], "cert_q1": false}
+{"J": 3, "sizes": [6, 4, 4], "cert_q1": true}
+{"J": 3, "sizes": [6, 4, 3], "cert_q1": false}
+{"J": 3, "sizes": [6, 4, 2], "cert_q1": false}
+{"J": 3, "sizes": [6, 4, 1], "cert_q1": false}
+{"J": 3, "sizes": [6, 3, 3], "cert_q1": true}
+{"J": 3, "sizes": [6, 3, 2], "cert_q1": false}
+{"J": 3, "sizes": [6, 3, 1], "cert_q1": false}
+{"J": 3, "sizes": [6, 2, 2], "cert_q1": true}
+{"J": 3, "sizes": [6, 2, 1], "cert_q1": false}
+{"J": 3, "sizes": [6, 1, 1], "cert_q1": true}
+{"J": 3, "sizes": [5, 5, 5], "cert_q1": true}
+{"J": 3, "sizes": [5, 5, 4], "cert_q1": true}
+{"J": 3, "sizes": [5, 5, 3], "cert_q1": true}
+{"J": 3, "sizes": [5, 5, 2], "cert_q1": true}
+{"J": 3, "sizes": [5, 5, 1], "cert_q1": true}
+{"J": 3, "sizes": [5, 4, 4], "cert_q1": true}
+{"J": 3, "sizes": [5, 4, 3], "cert_q1": false}
+{"J": 3, "sizes": [5, 4, 2], "cert_q1": false}
+{"J": 3, "sizes": [5, 4, 1], "cert_q1": false}
+{"J": 3, "sizes": [5, 3, 3], "cert_q1": true}
+{"J": 3, "sizes": [5, 3, 2], "cert_q1": false}
+{"J": 3, "sizes": [5, 3, 1], "cert_q1": false}
+{"J": 3, "sizes": [5, 2, 2], "cert_q1": true}
+{"J": 3, "sizes": [5, 2, 1], "cert_q1": false}
+{"J": 3, "sizes": [5, 1, 1], "cert_q1": true}
+{"J": 3, "sizes": [4, 4, 4], "cert_q1": true}
+{"J": 3, "sizes": [4, 4, 3], "cert_q1": true}
+{"J": 3, "sizes": [4, 4, 2], "cert_q1": true}
+{"J": 3, "sizes": [4, 4, 1], "cert_q1": false}
+{"J": 3, "sizes": [4, 3, 3], "cert_q1": true}
+{"J": 3, "sizes": [4, 3, 2], "cert_q1": false}
+{"J": 3, "sizes": [4, 3, 1], "cert_q1": false}
+{"J": 3, "sizes": [4, 2, 2], "cert_q1": true}
+{"J": 3, "sizes": [4, 2, 1], "cert_q1": false}
+{"J": 3, "sizes": [4, 1, 1], "cert_q1": true}
+{"J": 3, "sizes": [3, 3, 3], "cert_q1": true}
+{"J": 3, "sizes": [3, 3, 2], "cert_q1": true}
+{"J": 3, "sizes": [3, 3, 1], "cert_q1": true}
+{"J": 3, "sizes": [3, 2, 2], "cert_q1": true}
+{"J": 3, "sizes": [3, 2, 1], "cert_q1": false}
+{"J": 3, "sizes": [3, 1, 1], "cert_q1": true}
+{"J": 3, "sizes": [2, 2, 2], "cert_q1": true}
+{"J": 3, "sizes": [2, 2, 1], "cert_q1": false}
+{"J": 3, "sizes": [2, 1, 1], "cert_q1": true}
+{"J": 3, "sizes": [1, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 5, 5], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 5, 4], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 5, 3], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 5, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 5, 1], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 4, 4], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 4, 3], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 4, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 4, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 3, 3], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 3, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 5, 3, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 2, 2], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 2, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 5, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 4, 4, 4], "cert_q1": true}
+{"J": 4, "sizes": [5, 4, 4, 3], "cert_q1": false}
+{"J": 4, "sizes": [5, 4, 4, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 4, 4, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 4, 3, 3], "cert_q1": false}
+{"J": 4, "sizes": [5, 4, 3, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 4, 3, 1], "cert_q1": true}
+{"J": 4, "sizes": [5, 4, 2, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 4, 2, 1], "cert_q1": true}
+{"J": 4, "sizes": [5, 4, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 3, 3, 3], "cert_q1": true}
+{"J": 4, "sizes": [5, 3, 3, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 3, 3, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 3, 2, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 3, 2, 1], "cert_q1": true}
+{"J": 4, "sizes": [5, 3, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 2, 2, 2], "cert_q1": true}
+{"J": 4, "sizes": [5, 2, 2, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 2, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [5, 1, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 4, 4], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 4, 3], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 4, 2], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 4, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 3, 3], "cert_q1": false}
+{"J": 4, "sizes": [4, 4, 3, 2], "cert_q1": false}
+{"J": 4, "sizes": [4, 4, 3, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 2, 2], "cert_q1": false}
+{"J": 4, "sizes": [4, 4, 2, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 4, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [4, 3, 3, 3], "cert_q1": true}
+{"J": 4, "sizes": [4, 3, 3, 2], "cert_q1": false}
+{"J": 4, "sizes": [4, 3, 3, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 3, 2, 2], "cert_q1": false}
+{"J": 4, "sizes": [4, 3, 2, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 3, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 2, 2, 2], "cert_q1": true}
+{"J": 4, "sizes": [4, 2, 2, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 2, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [4, 1, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [3, 3, 3, 3], "cert_q1": true}
+{"J": 4, "sizes": [3, 3, 3, 2], "cert_q1": true}
+{"J": 4, "sizes": [3, 3, 3, 1], "cert_q1": true}
+{"J": 4, "sizes": [3, 3, 2, 2], "cert_q1": false}
+{"J": 4, "sizes": [3, 3, 2, 1], "cert_q1": false}
+{"J": 4, "sizes": [3, 3, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [3, 2, 2, 2], "cert_q1": true}
+{"J": 4, "sizes": [3, 2, 2, 1], "cert_q1": false}
+{"J": 4, "sizes": [3, 2, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [3, 1, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [2, 2, 2, 2], "cert_q1": true}
+{"J": 4, "sizes": [2, 2, 2, 1], "cert_q1": false}
+{"J": 4, "sizes": [2, 2, 1, 1], "cert_q1": false}
+{"J": 4, "sizes": [2, 1, 1, 1], "cert_q1": true}
+{"J": 4, "sizes": [1, 1, 1, 1], "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 4, 4, 4], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 4, 4, 3], "thm_q2": true, "cert_q1": false}
+{"J": 5, "sizes": [4, 4, 4, 4, 2], "thm_q2": true, "cert_q1": false}
+{"J": 5, "sizes": [4, 4, 4, 4, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 4, 4, 3, 3], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 4, 3, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 4, 3, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 4, 4, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 4, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 4, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 3, 3, 3], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 3, 3, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 3, 3, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 3, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 3, 2, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 4, 3, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 4, 2, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 4, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 3, 3, 3, 3], "thm_q2": true, "cert_q1": false}
+{"J": 5, "sizes": [4, 3, 3, 3, 2], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 3, 3, 3, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 3, 3, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [4, 3, 3, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 3, 3, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 3, 2, 2, 2], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 3, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 3, 2, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 3, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 2, 2, 2, 2], "thm_q2": true, "cert_q1": false}
+{"J": 5, "sizes": [4, 2, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 2, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [4, 2, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [4, 1, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [3, 3, 3, 3, 3], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 3, 3, 2], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [3, 3, 3, 3, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [3, 3, 3, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 3, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 3, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 2, 2, 2], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 3, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 2, 2, 2, 2], "thm_q2": true, "cert_q1": false}
+{"J": 5, "sizes": [3, 2, 2, 2, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [3, 2, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 2, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 5, "sizes": [3, 1, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [2, 2, 2, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 5, "sizes": [2, 2, 2, 2, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [2, 2, 2, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [2, 2, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [2, 1, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 5, "sizes": [1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 3, 3, 3], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 3, 3, 2], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 3, 3, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 3, 2, 2], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 3, 2, 1], "cert_q1": false}
+{"J": 6, "sizes": [3, 3, 3, 3, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 2, 2, 2], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 2, 2, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 2, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 3, 1, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 2, 2, 2, 2], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 2, 2, 2, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 2, 2, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 3, 2, 1, 1, 1], "cert_q1": false}
+{"J": 6, "sizes": [3, 3, 1, 1, 1, 1], "cert_q1": false}
+{"J": 6, "sizes": [3, 2, 2, 2, 2, 2], "cert_q1": true}
+{"J": 6, "sizes": [3, 2, 2, 2, 2, 1], "cert_q1": false}
+{"J": 6, "sizes": [3, 2, 2, 2, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [3, 2, 2, 1, 1, 1], "cert_q1": false}
+{"J": 6, "sizes": [3, 2, 1, 1, 1, 1], "cert_q1": false}
+{"J": 6, "sizes": [3, 1, 1, 1, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [2, 2, 2, 2, 2, 2], "cert_q1": true}
+{"J": 6, "sizes": [2, 2, 2, 2, 2, 1], "cert_q1": false}
+{"J": 6, "sizes": [2, 2, 2, 2, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [2, 2, 2, 1, 1, 1], "cert_q1": false}
+{"J": 6, "sizes": [2, 2, 1, 1, 1, 1], "cert_q1": false}
+{"J": 6, "sizes": [2, 1, 1, 1, 1, 1], "cert_q1": true}
+{"J": 6, "sizes": [1, 1, 1, 1, 1, 1], "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 3, 3, 3], "thm_q2": true, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 3, 3, 2], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 3, 3, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 3, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 3, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 3, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 2, 2, 2], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 3, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 2, 2, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 2, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 2, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 2, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 3, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 2, 2, 2, 2, 2], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 2, 2, 2, 2, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 2, 2, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 2, 2, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 2, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 3, 1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 2, 2, 2, 2, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 7, "sizes": [3, 2, 2, 2, 2, 2, 1], "thm_q2": false, "cert_q1": false}
+{"J": 7, "sizes": [3, 2, 2, 2, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 2, 2, 2, 1, 1, 1], "thm_q2": false, "cert_q1": false}
+{"J": 7, "sizes": [3, 2, 2, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 2, 1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [3, 1, 1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [2, 2, 2, 2, 2, 2, 2], "thm_q2": true, "cert_q1": true}
+{"J": 7, "sizes": [2, 2, 2, 2, 2, 2, 1], "thm_q2": false, "cert_q1": false}
+{"J": 7, "sizes": [2, 2, 2, 2, 2, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [2, 2, 2, 2, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [2, 2, 2, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [2, 2, 1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [2, 1, 1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 7, "sizes": [1, 1, 1, 1, 1, 1, 1], "thm_q2": false, "cert_q1": true}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 3, 3, 3], "cert_q1": true, "ev_q2": true}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 3, 3, 2], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 3, 3, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 3, 2, 2], "cert_q1": true, "ev_q2": true}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 3, 2, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 3, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 2, 2, 2], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 2, 2, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 2, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 3, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 2, 2, 2, 2], "cert_q1": true, "ev_q2": true}
+{"J": 8, "sizes": [3, 3, 3, 3, 2, 2, 2, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 2, 2, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 2, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 3, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 2, 2, 2, 2, 2], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 2, 2, 2, 2, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 2, 2, 2, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 2, 2, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 2, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 3, 1, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 2, 2, 2, 2, 2, 2], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 2, 2, 2, 2, 2, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 2, 2, 2, 2, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 2, 2, 2, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 2, 2, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 2, 1, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 3, 1, 1, 1, 1, 1, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [3, 2, 2, 2, 2, 2, 2, 2], "cert_q1": true, "ev_q2": true}
+{"J": 8, "sizes": [3, 2, 2, 2, 2, 2, 2, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [3, 2, 2, 2, 2, 2, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 2, 2, 2, 2, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 2, 2, 2, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 2, 2, 1, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [3, 2, 1, 1, 1, 1, 1, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [3, 1, 1, 1, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [2, 2, 2, 2, 2, 2, 2, 2], "cert_q1": true, "ev_q2": true}
+{"J": 8, "sizes": [2, 2, 2, 2, 2, 2, 2, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [2, 2, 2, 2, 2, 2, 1, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [2, 2, 2, 2, 2, 1, 1, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [2, 2, 2, 2, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [2, 2, 2, 1, 1, 1, 1, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [2, 2, 1, 1, 1, 1, 1, 1], "cert_q1": false, "ev_q2": false}
+{"J": 8, "sizes": [2, 1, 1, 1, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}
+{"J": 8, "sizes": [1, 1, 1, 1, 1, 1, 1, 1], "cert_q1": true, "ev_q2": false}

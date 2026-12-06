@@ -800,6 +800,21 @@ strictly decreasing along each leg) passes all 25 stored J. README: paragraph ad
   counting arguments in m1a4 §2, a6 §1 and §3, and the a3two same-side-leaf bound, dir src/attack2/referee_count_A).
 * Self: bookkeeping only (unit 16 hand-backs were processed just before this unit fired).
 
+### Helper unequal4 (Opus), returned 6 Dec: unequal hubs at stem length 4, a Deal Lemma and three theorems (awaiting referees)
+Report: src/attack2/explore/unequal4/REPORT.md. Claims (arguments written, NOT refereed):
+* Lemma U.1 (row insertion at a seam, any stem length; generalises 21.2), U.2 (seams of Lemma 22.1 placements; every
+  hub eligible for A >= 3), U.3 (Deal Lemma: extra leaves d_i on hub i work iff-direction "if": the hub shifts taken
+  d_i times are the displacement multiset of one permutation of [1, D]).
+* Odd J (Theorem 22.8 core, shifts 2[-k, k]): U.4 parity split; U.4a one-leaf rows = centred windows of odd size;
+  Theorem U.5 (largest size has odd multiplicity, all others even, sizes >= 2); Theorem U.6 (exactly one odd
+  multiplicity plus a balancing condition; includes U.5); Prop U.8 (what this core cannot do).
+* Even J = 8 or >= 14 (skeleton core): Theorem U.7 (every partial sum of multiplicities is 1 or an even number >= 4).
+* Observation: every size vector has a centre-0 growth placement for J = 3 (sizes <= 10), 4 (<= 7), 5 (<= 5), 6 (<= 4),
+  7 (<= 3) by CP-SAT; the theorems cover only part. Consecutive-shift cores found for J = 4..7 only (no formula).
+Coordinator (coord_check.py in that directory, own checker from the tree definition: labels, lengths, shape with
+sizes, growth order): 300 random U.6 window builds (odd J <= 151), 257 full-rule builds, 150 U.7 builds (even J <= 200),
+all pass. Next: two referees (U.1-U.7), then README §22 subsection.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

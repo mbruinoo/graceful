@@ -1,0 +1,9 @@
+J=9 sizes 2..4: 55 vectors, 47 covered by the Deal Lemma with the 22.8 core
+  not covered (4, 3, 3, 3, 3, 3, 3, 3, 2)  
+  not covered (4, 3, 3, 3, 3, 3, 2, 2, 2)  
+  not covered (4, 3, 3, 3, 2, 2, 2, 2, 2)  
+  not covered (4, 3, 2, 2, 2, 2, 2, 2, 2)  
+  not covered (3, 3, 3, 3, 3, 3, 3, 3, 2)  symmetric-arrangeable
+  not covered (3, 3, 3, 3, 3, 3, 2, 2, 2)  symmetric-arrangeable
+  not covered (3, 3, 3, 3, 2, 2, 2, 2, 2)  symmetric-arrangeable
+  not covered (3, 3, 2, 2, 2, 2, 2, 2, 2)  symmetric-arrangeable

@@ -193,7 +193,7 @@ const UNITS=[
   summary:"Three independent pieces. One helper tries to give the length-4 trees hubs of different sizes, the way section 21 did for length 2. One makes a third attempt at stems of length 3 with a different solver model, aiming for a fixed skeleton plus a small leftover puzzle. One referees the counting arguments from last hour that explain why the tidy layouts fail.",
   self:["Bookkeeping only this hour"],
   agents:[
-   {model:"Opus", status:"running", task:"Unequal hub sizes at stem length 4: insert rows on a subset of hubs", result:""},
+   {model:"Opus", status:"done", task:"Unequal hub sizes at stem length 4: insert rows on a subset of hubs", result:"It works, and more freely than at length 2: extra leaves can be dealt to any hubs, as long as the hubs' positions match the jumps of one shuffle. That gives explicit rules for many patterns of unequal hub sizes (odd stem counts: one size appearing an odd number of times; even: sizes in nested even groups). 707 builds pass my own checker. Not refereed yet, so not in the README."},
    {model:"Opus", status:"running", task:"Stems of length 3, third attempt: Boolean solver model, skeleton plus leftover puzzle", result:""},
    {model:"Opus", status:"running", task:"Referee: the counting arguments behind last hour's dead ends", result:""}]}
 ];

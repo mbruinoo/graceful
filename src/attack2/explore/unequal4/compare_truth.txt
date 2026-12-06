@@ -1,0 +1,10 @@
+J=3 {'vectors': 220, 'truth_yes': 220, 'theorem(U.5-U.7)': 95, '+consec cores (21.5 argument)': 95, 'deal_exact': 95}
+J=4 {'vectors': 210, 'truth_yes': 210, 'theorem(U.5-U.7)': 28, '+consec cores (21.5 argument)': 49, 'deal_exact': 149}
+J=5 {'vectors': 126, 'truth_yes': 126, 'theorem(U.5-U.7)': 33, '+consec cores (21.5 argument)': 40, 'deal_exact': 99}
+J=6 {'vectors': 84, 'truth_yes': 84, 'theorem(U.5-U.7)': 20, '+consec cores (21.5 argument)': 24, 'deal_exact': 73}
+J=7 {'vectors': 36, 'truth_yes': 36, 'theorem(U.5-U.7)': 5, '+consec cores (21.5 argument)': 8, 'deal_exact': 33}
+J=3: placement exists but no known core's Deal covers it, e.g. [[2, 2, 1], [3, 2, 1], [4, 2, 1], [4, 3, 1], [4, 3, 2], [4, 4, 1], [5, 2, 1], [5, 3, 1]] (125)
+J=4: placement exists but no known core's Deal covers it, e.g. [[2, 2, 2, 1], [3, 2, 2, 1], [4, 3, 3, 2], [5, 2, 1, 1], [5, 2, 2, 1], [5, 3, 3, 1], [5, 4, 1, 1], [5, 4, 4, 1]] (61)
+J=5: placement exists but no known core's Deal covers it, e.g. [[2, 1, 1, 1, 1], [2, 2, 1, 1, 1], [2, 2, 2, 1, 1], [2, 2, 2, 2, 1], [3, 1, 1, 1, 1], [3, 2, 2, 2, 1], [3, 3, 3, 3, 1], [4, 1, 1, 1, 1]] (27)
+J=6: placement exists but no known core's Deal covers it, e.g. [[2, 2, 1, 1, 1, 1], [2, 2, 2, 1, 1, 1], [2, 2, 2, 2, 2, 1], [3, 2, 1, 1, 1, 1], [3, 2, 2, 1, 1, 1], [3, 2, 2, 2, 2, 1], [3, 3, 1, 1, 1, 1], [3, 3, 2, 1, 1, 1]] (11)
+J=7: placement exists but no known core's Deal covers it, e.g. [[2, 2, 2, 2, 2, 2, 1], [3, 2, 2, 2, 1, 1, 1], [3, 2, 2, 2, 2, 2, 1]] (3)
