@@ -1348,6 +1348,22 @@ conjecture" unless Kotzig's transformations are richer than single edge
 moves. README caution added under Observation D. The paper itself
 (Congr. Numer. 44, 197-219) is now needed, not optional.
 
+### MathSciNet, batch 5 (author, 6 Dec)
+
+Kotzig 1984 = MR0777542, summary only: "(I) Constructions and
+transformations are described which yield graceful numberings of trees
+in a very effective way" - silent on connectedness. Its 4 citing
+papers are all on unions of cycles; no follow-up on tree
+transformations indexed. Brankovic-Reynolds 2022: 0 citations.
+Van Bussel 2002 (12 citing) and Anick 2016 (3 citing): reviews read,
+lists not seen. Cahit 1994 (MR1301398): 5 citing + 2 in reviews;
+relevant ones are Nowakowski-Whitehead and Bell et al., both read.
+Sheppard 1976 review: counts balanced graceful graphs by labelling
+sequences. Stanton-Zarnke = MR0366712 (review exists, not read).
+"signed Langford": 3 results incl. NEW Zhang-Cao, "Generalized signed
+Langford sequences", J. Combin. Des. 34 (2026) MR5079467 - must be
+checked against Theorem 21.12 / interval-support results.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
