@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:40, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:41, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -291,7 +291,14 @@ const UNITS=[
   self:["Confirmed the counterexample with an independent program","Wrote a fast exhaustive search for all starfish; no failure up to 43 vertices, 44 to 48 running","Started a scan of four-legged starfish with one long leg (up to 400 edges)","README, map and log now say Fails, original text kept"],
   agents:[
    {model:"Opus", status:"done", task:"Referee VV: the counterexample, the spiral lemma and the explicit builds for one long leg", result:"No gap. Counterexamples confirmed by two different methods; the lemma holds in a cleaner form than stated; complete proofs written for all eight families. No human reason found for why 44 fails."},
-   {model:"Sonnet", status:"done", task:"Referee WW: the same, by independent exhaustive search", result:"No gap. Exhaustive search reproduces the failure lists exactly; families checked for every length up to 3,000."}]}
+   {model:"Sonnet", status:"done", task:"Referee WW: the same, by independent exhaustive search", result:"No gap. Exhaustive search reproduces the failure lists exactly; families checked for every length up to 3,000."}]},
+ {id:32, when:"6 Dec 23:45", title:"Two targets: the stacking rule, and why 44 fails",
+  summary:"Since the last unit: the spiral lemma and the one-long-leg theorem are proved and in the README; the counterexample is confirmed by two referees; every starfish up to 45 vertices has a build, and no four-legged failure exists in a scan of 22 patterns up to 400 edges. This unit goes after the two things that matter most now: a direct rule for stacking legs of length 2 on top of a finished deal (the last piece of a real theorem about starfish with many legs), and a human reason why 44 fails.",
+  self:["Agreed the order of attack with the author","README: Spiral Lemma and Theorem 13.1 after two referees","Exhaustive search to 45 vertices and the four-leg scan recorded"],
+  agents:[
+   {model:"Opus", status:"running", task:"Stacking rule, from the two-parameter side: one formula across the open band", result:""},
+   {model:"Opus", status:"running", task:"Stacking rule, from the other side: fix the deal underneath and get every bundle size by a repeating step", result:""},
+   {model:"Opus", status:"running", task:"Why 44 fails: classify every build with one long leg and find exactly which lengths fail", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
