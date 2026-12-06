@@ -1,0 +1,3 @@
+exhaustive: 14582 multisets (and mirrors) with |X| <= 24: all 29164 constructions verified
+random: 20000 multisets (M <= 30, up to 530 positives) verified
+Lemma S: 20000 random column data verified

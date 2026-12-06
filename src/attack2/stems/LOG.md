@@ -962,6 +962,20 @@ in the README proof); Sigma b = J^2 + Delta in general. Report:
 README now has Theorem 22.21 (odd J, one odd multiplicity, unconditional
 for 5 <= J <= 33) and Lemma 22.22 (A = 3 top layer, puzzle BP_J).
 
+### Helper jumps (Opus), returned 6 Dec
+
+Literature: jump multisets = diagonal (Toeplitz) X-rays / displacement
+patterns of permutations (Bebeacua-Mansour-Postnikov-Severini 2005; Nordh
+2008, 2017; Li-Liu-Yao 2026). NP-complete in general; majorisation is the
+known necessary condition; nothing found on interval supports. New, not
+refereed: Lemma S (skew shape -> jump multiset), Theorem A (interval
+support with one side <= 2). Interval-support Conjecture now checked for
+all zero-free multisets of size <= 24. Lemma S alone Fails at 15 elements.
+Conjecture G: T(a,b) never splits into two interval-support halves.
+Coordinator: brute_check 7 (0 mismatches), sizes 10, 14, 16 all YES,
+theoremA.py 16 verified. README s21 literature and evidence updated.
+Next: two referees for Lemma S + Theorem A, then write as README lemmas.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

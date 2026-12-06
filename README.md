@@ -2238,8 +2238,17 @@ jumps on `[1, 3]` cannot sum to 0) and `(3, 3, 2, …, 2)` at `J = 10, 14`
 At `J = 10, 14` no vector containing a 1 is reached (no base of size 1
 with a seam). **Conjecture (interval support):** a multiset with sum 0
 whose support together with 0 is an interval is a jump multiset.
-Evidence: no failure among all such multisets with `D ≤ 12` (referee DD)
-and 3,000 random ones with `D` up to about 45 (helper). The interval
+Evidence: no failure among all such multisets with `D ≤ 12` (referee DD),
+all 671,091 zero-free ones with at most 24 elements, hence any number of
+zeros added (`src/attack2/explore/jumps/jm.cpp`; coordinator re-ran sizes
+10, 14, 16), and 3,000 random ones with `D` up to about 45 (helper).
+Written, not refereed (`src/attack2/explore/jumps/REPORT.md`): a proof
+when one side of the support is within `{1, 2}`, by a picture: the column
+heights of a skew shape between two lattice paths, with minus its row
+widths, always form a jump multiset. That picture alone **Fails** in
+general, smallest case 15 elements,
+`{5,5,5,4,3,2,1,−6,−5,−4,−3,−2,−2,−2,−1}` (a jump multiset, but not from
+a skew shape). The interval
 matters: `{±1, ±5, ±5}` is not a jump multiset. If true, then from a base
 with shifts `[−k, k]` or `[−k, k] ∖ {0}` every vector with all sizes
 above the base size is reached exactly when the sum condition can be met.
@@ -2255,10 +2264,17 @@ exhaustively on 341 (CC) and 698 (DD) vectors, `J` up to 38, and 193 +
 vectors and 200 + 1,500 random, `J` up to 403; Theorem 21.10 on 150 + 513
 random builds; the reach table recomputed by both in every row.
 Coordinator: 385 builds. Found by a helper
-(`src/attack2/explore/deal23/REPORT.md`). *Literature:* two searches by
-the helper found no characterisation of the jump multisets of
-permutations of `[1, D]` and no integer analogue of M. Hall's theorem for
-`Z_n` (Proc. AMS 3 (1952) 584–587); novelty is not established.
+(`src/attack2/explore/deal23/REPORT.md`). *Literature* (a third search, helper's reading, 6 Dec): jump multisets
+are known as the *diagonal X-rays* or *displacement patterns* of
+permutations (Bebeacua, Mansour, Postnikov, Severini, ENDM 20 (2005)
+193–203; Nordh, Discrete Math. 308 (2008) 1653–1664). **Classical:** the
+majorisation condition is necessary and not sufficient (`{2,2,2,−2,−2,−2}`,
+Nordh); recognising a jump multiset is NP-complete in general (stated in
+both, citing Brunetti, Del Lungo, Gritzmann, de Vries, TCS 406 (2008)
+63–71, not opened); for `Z_n` M. Hall's theorem settles it (Proc. AMS 3
+(1952) 584–587). The open conjecture there is for multisets without
+repeated values. Nothing was found on interval supports; novelty of the
+conjecture above and of Lemma 21.6 is not established.
 
 ## 22. Longer stems: a finite core at the two ends
 
