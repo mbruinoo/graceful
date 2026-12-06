@@ -1065,6 +1065,21 @@ F-split, proved F cases), Conjecture F; s21 paragraph (interval families,
 Corollary U with M >= 2) marked Proved. L3 not put in README (needs
 restating). Report: `src/attack2/referee_gadget2_KK/REPORT.md`.
 
+### Helper bp3 (Opus), returned 6 Dec (launched unit 21, about 3.2 h)
+
+No formula for BP_J. Found: displacement form (Lemma A), explicit zigzag
+matching for the w part (Lemma B, B0 = {1,3,6} + odd >= 7), DCC pairing of
+bottom cells by a period-6 formula; residual puzzle R_J = rainbow
+translation tiling of J-2 fixed pairs. R_J solved (CP-SAT) for every
+hooked J = 14..63 and 67, 71: 28 cores in bp3/certs_dcc.jsonl; INF at
+J = 10, 11; timeouts 66, 70, 74, 75. Shifts look irregular. Dead ends:
+riffle/halving/quarter skeletons (parity-flow obstruction sketched).
+Coordinator: own checker from the tree definition, all 28 cores,
+M = 2..40 and 100: pass. README Corollary 22.2 paragraph and Lemma 22.22
+block updated (new J: 39, 42, 43, 46, 47, 50, 51, 54, 55, 58, 59, 62, 63,
+67, 71; no referee re-check yet). Next: referee re-check of the cores and
+of Lemmas A, B; a shift rule for R_J.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

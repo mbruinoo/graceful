@@ -2368,7 +2368,7 @@ jump-multiset reading may be known.
 **Result.** For stems of any length `A`, a finite pattern at the two ends of
 the label line (a *core*) gives a growth placement of `S(J,A,M)` with the
 centre at 0 for every hub size `M ≥ q` at once. Cores have been found by
-computer for `A = 3` (`J = 4..38` and `40`) and `A = 4` (`J = 3..22, 24, 26`). For
+computer for `A = 3` (`J = 4..40` and 15 further values up to 71) and `A = 4` (`J = 3..22, 24, 26`). For
 `A = 4` there is now a formula for every `J` (Theorem 22.16, below); for
 `A = 3` there is none yet, but the question is reduced to one puzzle on
 the bottom line (Lemma 22.22).
@@ -2448,8 +2448,14 @@ by Theorem 22.16); nothing is known to fail. Later cores for `A = 3`,
 `J = 38` and `J = 40` (`src/attack2/explore/a3bool/certs_hook.jsonl`,
 `certs_u0.jsonl`; SAT solver; helper's two checkers `M = 2..8`, coordinator
 `M = 2..100`; referee EE, own program, `M = 2..60`,
-`src/attack2/referee_gadget_EE/REPORT.md`) extend the list; `J = 39`
-is still undecided.
+`src/attack2/referee_gadget_EE/REPORT.md`) extend the list. Further cores, all with the hooked top of Lemma 22.22
+and a fixed pairing of the bottom cells, for `J = 39, 42, 43, 46, 47, 50,
+51, 54, 55, 58, 59, 62, 63, 67, 71`
+(`src/attack2/explore/bp3/certs_dcc.jsonl`; helper's three checkers
+`M = 2..14`; coordinator, own program from the tree definition,
+`M = 2..40` and `100`; no referee re-check yet). So for `A = 3` cores are
+known for `J = 4..40`, every `J ≡ 2, 3 (mod 4)` up to 63, and `J = 67, 71`;
+`J = 41` and the other `J ≡ 0, 1 (mod 4)` above 40 are undecided.
 Example with `M = 1`: `S(4,3,1)`, stems `0–16–5–10–8`, `0–12–2–6–7`,
 `0–13–4–11–14`, `0–15–1–9–3`.
 
@@ -3211,7 +3217,14 @@ some longer; gaps all 1, or all in `{1, 2}`, have no solution at `J = 10`
 
 *Refereeing:* referees EE and FF (`src/attack2/referee_gadget_EE/REPORT.md`,
 `referee_gadget_FF/REPORT.md`): no gap in the lemma, the parity statement
-and `Σb = J² + Δ`. Found by a helper
+and `Σb = J² + Δ`. *Further reduction (written, not refereed;*
+`src/attack2/explore/bp3/REPORT.md`*):* with the values `b − w` pinned to
+`[1, J−1] ∪ {J+1}`, the choice of `w` has an explicit formula, the bottom
+cells are paired by a fixed period-6 pattern, and what is left is to give
+the `J − 2` pairs distinct shifts so that the shifted pairs tile
+`{0, 2} ∪ [6, 2J−1]`. *Observation:* that last step is solvable for every
+`J ≡ 2, 3 (mod 4)` from 14 to 63 and `J = 67, 71`; it **Fails** at
+`J = 10, 11` (solver); no formula for the shifts. Found by a helper
 (`src/attack2/explore/a3bool/REPORT.md` §3–4, which also lists the
 restrictions that fail). *Open:* a formula for `BP_J`; a top for
 `J ≡ 0, 1 (mod 4)`.
