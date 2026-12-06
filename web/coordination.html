@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:39, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:40, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -285,7 +285,13 @@ const UNITS=[
   summary:"Since the last unit: the new gluing rule is proved and in the README (Theorem 13A), with a proof that gluing alone cannot reach every starfish. What would: showing that a big enough bundle of legs can always be dealt on top of a finished deal. One helper now attacks the smallest case, legs of length 2. The stems-of-length-3 extension (half of all stem counts) is with two referees. Equal legs, longest-legs-first and the picture for the block table are still running.",
   self:["Wrote Theorem 13A and the top-block conjecture into the README after two referees","Checked the stems-of-length-3 extension with both certificates and sample trees","Search past 37 vertices: 38 did not finish in 25 minutes, bound unchanged"],
   agents:[
-   {model:"Opus", status:"running", task:"An explicit way to stack any number of legs of length 2 on top of a finished deal", result:""}]}
+   {model:"Opus", status:"running", task:"An explicit way to stack any number of legs of length 2 on top of a finished deal", result:""}]},
+ {id:31, when:"6 Dec 22:51", title:"After the counterexample: how far does the failure reach?",
+  summary:"The starfish conjecture as stated is false: legs of 44, 2 and 1 edges cannot be built longest-first from the centre. This unit measures the damage. A new, much faster exhaustive search has found no failure up to 43 vertices and is running up to 48, to settle whether this is the smallest. A second scan tests starfish with four legs, where no failure is known. Two referees are checking the counterexample and the lemma that explains its pattern.",
+  self:["Confirmed the counterexample with an independent program","Wrote a fast exhaustive search for all starfish; no failure up to 43 vertices, 44 to 48 running","Started a scan of four-legged starfish with one long leg (up to 400 edges)","README, map and log now say Fails, original text kept"],
+  agents:[
+   {model:"Opus", status:"running", task:"Referee VV: the counterexample, the spiral lemma and the explicit builds for one long leg", result:""},
+   {model:"Sonnet", status:"running", task:"Referee WW: the same, by independent exhaustive search", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

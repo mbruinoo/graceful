@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 39** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 40** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1482,6 +1482,15 @@ README 13 now says Conjecture S Fails; replacement Conjecture S' (at least four 
 Consequence for the plan: the target is no longer "every spider"; it is spiders with many legs (TB) and an
 exact description of which three-leg spiders fail.
 
+## Unit 31 (6 Dec 22:51 UTC, scheduled)
+
+After Conjecture S failed (entry above). Running from earlier units: spiderEq, topblock2, bp4pic.
+Own work: exhaustive search of all spiders (coordinator_all.cpp): no failure for n <= 43; m = 43..47
+(n = 44..48) running as background jobs (results to be recorded next unit). Scan of four-leg and three-leg spiders
+with one long leg (L <= 400, 22 short-leg patterns, scratch scan4.sh) running, to test Conjecture S' (>= 4 legs).
+Launched: referees VV (opus) and WW (sonnet) on the non-existence claims, the Spiral Lemma, Theorems A and B of
+spiderOffset, and the Pumping Lemma.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1503,3 +1512,4 @@ exact description of which three-leg spiders fail.
 13. After unit 24: README has 22.23 (gadgets {a,a+1}; Conjecture F). Open: Conjecture F (helper confF), opposite-parity pairs and triples; BP_J shift rule (helper bp4); A = 3 for J = 0, 1 mod 4 above 40 needs a top (Lemma 22.22 parity: even Delta); Proposition L3 restated then m = 3 level walk.
 14. After unit 28: (i) bp5, bp4pic, lit-2star results -> own check, referees, README; (ii) read Kotzig 1984 scan when it arrives and restate Observation D; (iii) gap-free jump conjecture, next case negatives {1,2,3} (level walk L3); (iv) picture-first explanation of Theorem 22.26 and the unequal-hub theorems for the author to speak to; (v) optional PDFs: Zhang-Cao 2026, Jordon-Mitchell 2022, Stanton-Zarnke 1973, Poljak-Sura 1982.
 15. After unit 29 (author's steer: problem first): (i) spiderEq, spiderOffset, spiderMix -> own check, two referees for any theorem, README 13; (ii) then B's induction (README 7) rerun with the jump/row-insertion moves of 21-22; (iii) then Conjecture A for lobsters by right slides; (iv) bp5, bp4pic when they return.
+16. After unit 31: Conjecture S is false. (i) results of the n = 44..48 exhaustive search and the four-leg scan -> README 13 (smallest counterexample; evidence for S'); (ii) referees VV, WW -> Spiral Lemma and (L,2,1) theorem into README; (iii) topblock2, spiderEq, bp4pic when they return; (iv) characterise exactly which three-leg spiders fail (mod-15 pattern); (v) then items 15(ii), (iii).
