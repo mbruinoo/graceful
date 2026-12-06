@@ -1160,6 +1160,20 @@ Classical (Linek via Nordh) - README "Open" corrected. Nordh's
 conjecture still open in 2026. Report: `src/attack2/lit/REPORT_jumps.md`.
 Helpers lit-growth and lit-families still running.
 
+### MathSciNet, batch 1 (author's searches, 6 Dec): growth placements
+
+Queries (Anywhere): graceful+tree+("longest edge"|"decreasing order"|
+"edge by edge"): 0 results. graceful+tree+(greedy|ordered|"inductive
+construction"): 48 (page 1 seen: nothing on length-ordered building).
+"graceful tree conjecture"+(computer|verification|algorithm): 12.
+"strongly graceful"|"alpha-valuation"|"α-labeling": 14. No title matches
+our statement. To read (reviews requested from the author): MR3751840
+Bell-Cummins-Horton-Pulleyblank "Oriented graceful labelings of trees"
+(2017); MR3082442 Arumugam-Bagga "Graceful labeling algorithms and
+complexity - a survey" (2011); MR2537369 Mavronicolas-Michael
+"A substitution theorem for graceful trees" (2009); MR3363189
+Haviar-Ivaska book (2015).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
