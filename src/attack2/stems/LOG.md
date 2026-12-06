@@ -984,6 +984,16 @@ own code required. Helper bp3 (BP_J formula, from unit 21) still running:
 state recorded, nothing new started for it. Coordinator: own
 implementation of Lemma S on 20,000 random (b, c): jumps as claimed.
 
+### Referee HH (Sonnet), returned 6 Dec: jumps
+
+No gap found in Lemma S, Ferrers, rotations, unimodal-cycle criterion,
+Theorem A, Lemma R, the Q(a,b) no-split lemma. Wording points only
+(statement of Theorem A to be written out; mirror via inverse; "h_1 = o_1"
+needs alpha >= 2; sharpness count 47 is for zero-free). Own code: 20,004
+Theorem A outputs on all 3,334 zero-free multisets with |X| <= 24, 6,000
+random large, 26,089 Lemma S shapes. Report:
+`src/attack2/referee_jumps_HH/REPORT.md`. Awaiting referee GG.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
