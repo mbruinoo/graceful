@@ -1442,6 +1442,13 @@ control fails as it should). Corrections accepted: TB implication only for leaf-
 excludes prime 2M+1 only (top-block form of 13A reaches 3*prime, e.g. {2^14}); m >= 1. README section 15 now has
 Theorem 13A (Proved), the obstruction (Proved), Conjecture TB with its checked ranges.
 
+## bp5 returned (6 Dec): A = 3 for every J = 2, 3 mod 4 (J >= 14, 19), not yet refereed
+
+Report explore/bp5/REPORT.md. Four linear families with period 2 in K (J mod 8) + 11 single solutions; new frame E
+for J = 2 mod 4. Coordinator re-ran prove.py and cert5.py on A-D (all pass), check5.py at J = 38, 46, 54, 502,
+lemmaF.py to K = 120. Referees TT (opus), UU (sonnet) launched. Still open: J = 0, 1 mod 4 (even Delta, needs a
+different top), J = 10, 15 solver only.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
