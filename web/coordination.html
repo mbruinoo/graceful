@@ -109,7 +109,7 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"The sum game: does it build every tree? Prove it or find the smallest tree it misses", result:"It builds every tree on up to 23 vertices. But the statement turns out to contain three conjectures that are open in print (odd harmonious, bigraceful, k-graceful trees), so it is not the shortcut it looked like. Kept: the game never gets stuck, and every leaf can be added last (checked to 19 vertices)."},
    {model:"Opus", status:"done", task:"Hubs of unequal size, then hubs that carry hubs", result:"A new tool: a row of new leaves can be inserted at a seam of an existing build. With today's builds as the base, this gives unequal hubs whenever the sizes pair up symmetrically (all two-size cases for an odd number of stems). Hubs carrying hubs: works for ten small shapes, every hub size; no general formula yet. Arguments written, referees next."},
-   {model:"Opus", status:"running", task:"Do today's builds keep the unused labels tidy (rule 33)? Try to settle the undecided large trees", result:""}]},
+   {model:"Opus", status:"done", task:"Do today's builds keep the unused labels tidy (rule 33)? Try to settle the undecided large trees", result:"Seven of the twenty big trees that were undecided for rule 33 now have a rule-33 build (certificates stored; the coordinator re-ran the independent checker on all seven). Thirteen remain undecided. The explicit builds from section 20 mostly do not follow rule 33: only the three-stem ones do. The rule-33 builds that work start differently, with the centre at 2 and a hub at 0. No formula for those yet."}]},
  {id:6, when:"5 Dec 22:51", title:"Referees for unequal hubs, and a second literature search",
   summary:"Stems of length two are finished and Proved: every number of stems, every hub size. This unit sends the unequal-hubs argument to two referees and looks for prior work now that the link to Skolem sequences is known.",
   self:["Wrote the legs-of-3 theorems into README section 20 after their second referee","Recorded the sum-game and unequal-hubs reports"],
@@ -123,7 +123,7 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"running", task:"A formula for every number of stems: stems of length 4", result:""},
    {model:"Opus", status:"running", task:"A formula for every number of stems: stems of length 3", result:""},
-   {model:"Opus", status:"running", task:"Do the new builds obey rule 33? (started in unit 5)", result:""}]}
+   {model:"Opus", status:"done", task:"Do the new builds obey rule 33? (started in unit 5)", result:"Seven of the twenty big trees that were undecided for rule 33 now have a rule-33 build (certificates stored; the coordinator re-ran the independent checker on all seven). Thirteen remain undecided. The explicit builds from section 20 mostly do not follow rule 33: only the three-stem ones do. The rule-33 builds that work start differently, with the centre at 2 and a hub at 0. No formula for those yet."}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

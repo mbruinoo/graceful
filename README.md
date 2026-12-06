@@ -1335,6 +1335,17 @@ of a tree be the least number of non-plain steps over all its builds.
   found one, and each was re-checked by the folds line's own rule checker.
   The same search did not finish on the 66-vertex tree (5 stems of length 2
   ending in hubs of 11) in two hours.
+  *Update, 6 Dec:* seven of the twenty now have such a build and are no
+  longer undecided: `S(5,2,11)`, `S(5,2,12)`, `S(6,2,14)`, `S(7,2,11)`,
+  `S(7,2,12)`, `S(8,2,10)` and 8 stems of length 1 with hubs of 11
+  (certificates in `src/attack2/f33sat/found/stems_*.txt`, each re-checked
+  by the folds rule checker on a separately built tree; search:
+  `src/attack2/explore/rule33/`). Thirteen remain undecided. The explicit
+  builds of §20 mostly do *not* obey this rule: only the three-stem builds
+  (Theorem 20.3 `J = 3`, Rule U, Rule E; **Observation**, `M ≤ 200`) and
+  their one-more-stem versions do; every other §20 family breaks at its
+  first mid–hub bracket (`J ≤ 40`, `M ≤ 30`). So F33 and the hub-set rule
+  are different ways of building the same trees.
 * *Fails:* tighter vocabularies, smallest counterexamples at `n = 10`
   (`S(3,3,3)`), 14 and 18; details and the tie-break convention in the
   report.

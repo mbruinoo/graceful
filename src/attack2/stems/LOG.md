@@ -424,6 +424,19 @@ instance against the definition. Every new formula found goes in there.
 * Launched (Opus): helper a4family (explicit all-J cores, A=4, `explore/a4family/`); helper a3family (explicit all-J
   cores, A=3, `explore/a3family/`). Still running from unit 5: helper rule33 (`explore/rule33/`).
 
+### Helper rule33 (Opus), returned 6 Dec
+
+* Report `src/attack2/explore/rule33/REPORT.md`. Seven of the 20 F33-undecided trees now have rule-33 builds
+  (S(5,2,11), S(5,2,12), S(6,2,14), S(7,2,11), S(7,2,12), S(8,2,10), stems 8x1/11); certificates in
+  `f33sat/found/stems_*.txt`. Coordinator ran `recheck.py` (folds checker, separately built tree): all seven pass.
+  13 remain undecided. README §19 bullet updated.
+* §20 builds vs rule 33: only J=3 builds (Thm 20.3 J=3, Rule U, Rule E; M <= 200) and their Lemma 20.4 lifts obey it;
+  all other families break at the first mid-hub bracket (J <= 40, M <= 30). Within the "§20 class" (centre 0, mids in
+  top 2K, hubs in 1..2K) rule-33 builds stop at small M for K >= 4 (Observation; table in report). Not a Fails for the
+  trees: the builds that work put the centre at 2 with a hub at 0.
+* Arguments written, not refereed: Lemma 20.4 preserves rule 33; Rule U obeys rule 33 for all M. Low priority.
+* Dead ends: guided SAT NONE for several hub sets (listed in report); no "Rule E for more stems" formula yet.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -435,6 +448,6 @@ instance against the definition. Every new formula found goes in there.
 4. Literature: Morgan's MSc thesis (Memorial 2001) and the Sethuraman-Jesintha papers (author is trying to get PDFs).
 5. Sum game (board report): prove every tree has a sum-game labelling; literature check on k-graceful / alpha-type.
 6. DONE (README Lemma 22.4, Prop. 22.5, Lemma 22.6).
-7. Check whether the §20 builds obey rule 33 (`../folds/verify_rule.py`).
+7. DONE (helper rule33): mostly they do not; 7 of 20 undecided F33 trees settled. Open: a rule-33 formula for S(K,2,M) (centre 2, hub 0 opening); 13 trees undecided.
 8. Next family after stems-with-hubs: unequal hubs (M_i differ), then two levels of branching (spherically symmetric
    trees), using the same "tile low cells, deal residue classes" picture.
