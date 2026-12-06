@@ -1284,6 +1284,24 @@ To read: Poljak-Sura 1982 (unequal hubs inside their class?),
 Brualdi-Fritscher 2014, Kotzig 1984, Nowakowski-Whitehead 2001,
 Guyer 2016.
 
+### Two papers from the author (6 Dec, uploaded, not committed)
+
+Edwards-Howard survey (2006), read pp. on Poljak-Sura: equidescendent =
+any two non-leaf siblings have equally many descendants; c-symmetrical
+= caterpillar with two isomorphic copies of a rooted tree glued at each
+spine vertex. Coordinator's reading: unequal-hub stem trees with two
+different hub sizes away from the root are NOT equidescendent, so
+Theorems 22.19-22.21 are not inside Poljak-Sura (at most "all hubs
+equal but one" is). README credit note updated; original still
+unopened.
+Brualdi-Fritscher 2014, full text read (headings, all theorems,
+problems 3, 5, 6, 14, 18, 38, conjectures 2, 11): about counting
+binary Hankel X-rays (tournament score vectors), palindromic and
+binary X-rays, and permutations whose Hankel and Toeplitz X-rays are
+both binary or equal. No existence theorem or conjecture for Toeplitz
+X-rays (jump multisets) with repeated values on an interval. The
+interval-support results and conjectures of section 21 are not in it.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

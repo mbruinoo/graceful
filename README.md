@@ -2408,7 +2408,17 @@ Sotteau 1976). What this section proves is the stronger growth placement
 with the centre at 0. With hubs of different sizes (section 22, unequal
 hubs) the tree is no longer symmetrical; whether it lies in the
 "c-symmetrical equidescendent" class of Poljak and Sûra (Ars Combin. 14
-(1982) 57–66, proved graceful) is not yet checked (paper not opened).
+(1982) 57–66, proved graceful) was checked against the definitions as
+given in Edwards and Howard, *A survey of graceful trees* (Atlantic
+Electron. J. Math. 1 (2006)), not the original paper: *equidescendent*
+asks that any two non-leaf siblings have the same number of descendants.
+Wherever the root is put, the stems hanging from the centre (all of them,
+or all but the one containing the root) are non-leaf siblings, so their
+hubs must have equal size. Hence a tree with stems of length at least 2
+and two different hub sizes among the stems away from the root is not in
+that class; only "all hubs equal but one" can be. The unequal-hub
+theorems of this section are therefore not contained in Poljak–Sûra,
+on this reading (the original is still unopened).
 
 `S(J,A,M)`: centre `w_0`, `J` stems `w_0 w_1 … w_A`, each hub `w_A` carrying
 `M` leaves; `m = J(A+M)`.
