@@ -195,7 +195,7 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Unequal hub sizes at stem length 4: insert rows on a subset of hubs", result:"It works, and more freely than at length 2: extra leaves can be dealt to any hubs, as long as the hubs' positions match the jumps of one shuffle. That gives explicit rules for many patterns of unequal hub sizes (odd stem counts: one size appearing an odd number of times; even: sizes in nested even groups). 707 builds pass my own checker. Not refereed yet, so not in the README."},
    {model:"Opus", status:"running", task:"Stems of length 3, third attempt: Boolean solver model, skeleton plus leftover puzzle", result:""},
-   {model:"Opus", status:"running", task:"Referee: the counting arguments behind last hour's dead ends", result:""}]},
+   {model:"Opus", status:"done", task:"Referee: the counting arguments behind last hour's dead ends", result:"Mostly sound. Two errors caught: one formula was wrong (the conclusion drawn from it still holds), and one general claim is false, with a counterexample at 5 stems. Two statements needed their assumptions written in. Corrections recorded."}]},
  {id:18, when:"6 Dec 10:51", title:"Two referees for the unequal-hubs rules",
   summary:"Last hour's helper found rules for hubs of different sizes on stems of length 4. Two referees now check every step with their own code, without being told what to expect. Two helpers from the previous hour are still out, so nothing else was started.",
   self:["Bookkeeping only this hour"],

@@ -2639,8 +2639,10 @@ it the search is quick: explicit placements with the centre at 0 for
 `S(J,4,1)` has a growth placement with the centre at 0 for every
 `3 ≤ J ≤ 47` (helper's checker and the coordinator's own, both from the
 tree definition; `J = 48` timed out). No formula: the layered skeletons are
-ruled out by counting (`src/attack2/explore/m1a4/REPORT.md`, arguments
-written, not refereed).
+ruled out by counting (`src/attack2/explore/m1a4/REPORT.md`; one referee,
+`src/attack2/referee_count_A/REPORT.md`: identities (a)–(d) no gap; (e)
+corrected to `Up = J + 5s/2`, same conclusion; the second sentence of (f)
+**Fails**, smallest counterexample `J = 5`).
 
 *Open.* `M = 1` for `J ≥ 48` (legs of length 5: no formula); a formula
 for stems of length 3; stems of length 5 and more.

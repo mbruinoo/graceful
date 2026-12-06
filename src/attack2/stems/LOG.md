@@ -822,6 +822,18 @@ all pass. Next: two referees (U.1-U.7), then README §22 subsection.
   code, not told the expected verdict. No third helper: two from unit 17 are still out.
 * Self: bookkeeping only.
 
+### Referee count_A (Opus), returned 6 Dec: counting arguments of m1a4, a6, a3two
+Report: src/attack2/referee_count_A/REPORT.md (own code; 120 stored cores revalidated).
+* m1a4 §2: Up = J and (a)-(d): no gap. (e): formula wrong, correct is Up = J + 5s/2 (counterexample to the printed
+  one: J = 5, s = 2, U = 10); conclusion (s even) unchanged. (f) first sentence no gap (odd J >= 5); second sentence
+  ("b2 = all odd numbers below 2J fails at cell 4") FAILS: placements exist for J = 3..15, smallest J = 5 (given in
+  the report). "Never needs an opposite leaf" should read "no counting obstruction".
+* a6 §1: no gap after adding the top-leaf placement u_f = (3+t)J + c. §3 bullets 1-3: no gap. Bullet 4 (upward
+  budget) and "impossible for A >= 10": only for the u-block skeleton with q = 2 and no top leaves.
+* a3two bound s >= (J-1)/2: no gap; holds for every q; attained at J = 4. The listed minima at J = 6, 7, 8 are not
+  established (upper bounds only).
+One referee only; none of these is called Proved. README m1a4 paragraph updated with the corrections.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
