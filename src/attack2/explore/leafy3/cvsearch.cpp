@@ -11,12 +11,13 @@ using namespace std;
 int n, K; long MAXST = 20000000;
 vector<int> adjT[64]; int degT[64]; string dcode[64][64];
 string rcode(int v, int p) { vector<string> c; for (int w : adjT[v]) if (w != p) c.push_back(rcode(w, v)); sort(c.begin(), c.end()); string s = "("; for (auto &x : c) s += x; return s + ")"; }
-struct St { int m; vector<int> lo; vector<int> mp; int cnt, g; };
+struct St { int m; vector<int> lo; vector<int> mp; int cnt, g; int let = 0; };
+bool SINGLE = false;
 unordered_set<string> seen; long nstates;
 vector<string> moves;
 string key(const St &s) {
     string k; k.reserve(2 * s.m + 8);
-    k += char(s.cnt); k += char(s.g + 1);
+    k += char(s.cnt); k += char(s.g + 1); k += char(s.let);
     for (int d = 1; d <= s.m; d++) k += char(s.lo[d]);
     for (int x = 0; x <= s.m; x++) { int v = s.mp[x]; k += char(degT[v] == 1 ? 100 + adjT[v][0] : v); }
     return k;
@@ -57,8 +58,9 @@ bool dfs(const St &s) {
         int g = s.g, r = usable(s, g);
         for (int side = 0; side < 2; side++) {
             int t = side ? g + r - 1 : g - r; if (t < 0 || t > s.m) continue;
+            if (SINGLE && s.let && s.let != side + 1) continue;
             for (int w : cands(s, s.mp[t])) {
-                St y = ins(s, g, t, r, w); y.g = side ? g + 1 : g;
+                St y = ins(s, g, t, r, w); y.g = side ? g + 1 : g; y.let = side + 1;
                 moves.push_back(side ? "b" : "a");
                 if (dfs(y)) return true; moves.pop_back();
             }
@@ -68,7 +70,7 @@ bool dfs(const St &s) {
     if (s.cnt < K) {
         for (int g = 1; g <= s.m; g++) {
             if (g == s.g) continue; if (usable(s, g) < 0) continue;
-            St y = s; y.cnt = s.cnt + 1; y.g = g;
+            St y = s; y.cnt = s.cnt + 1; y.g = g; y.let = 0;
             // record seed/placement at run start
             string rec = "|run" + to_string(y.cnt) + " placement=";
             for (int d = 1; d <= s.m; d++) rec += to_string(s.lo[d]) + "-" + to_string(s.lo[d] + d) + " ";
@@ -91,7 +93,7 @@ bool dfs(const St &s) {
     return false;
 }
 int main(int argc, char **argv) {
-    K = atoi(argv[1]); if (argc > 2) MAXST = atol(argv[2]);
+    K = atoi(argv[1]); if (argc > 2) MAXST = atol(argv[2]); SINGLE = getenv("SINGLE") != nullptr;
     string line;
     while (getline(cin, line)) {
         if (line.empty() || line[0] == '#') continue;

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 88** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 89** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2304,3 +2304,9 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * `defect/defect.out` (all placements, n ≤ 8): a blocked vertex always takes a leaf with exactly one length missing (trivial: top end). One label swap repairs 2, 10, 56, 328, 2022 of 2, 12, 64, 400, 2460 blocked pairs at n = 4..8; two swaps repair all but 2 at n = 7 (not run at 8). The first repairing swap involves the new leaf / w / two other vertices in near-equal shares (627 / 599 / 796 at n = 8). Dead end as a rule: the repair is cheap but not describable.
 * Next: (93) process the leafy3 helper → referees; (91) seed sizes at 15 (treecore running); (94) the 337 trees at 16 that are neither buildable nor classical: are they reached with one jump (route cost says yes to 14)?
 * Author asked whether symmetries hide a rule in the defect repairs. `defect/defect2.py` collects ALL one-swap repairs per blocked pair and tests eight symmetry-invariant kinds. At n = 8 (2022 repairable pairs; repairs per pair: min 1, median 2, max 13): a repair involving the new leaf exists for 1132, involving w for 1152, swapping adjacent numbers 1152, swapping tree neighbours 838, leaf forced at an end gap 646, exactly (new leaf, w) 310. No kind covers more than 57%, and the shares fall with n (80%, 64–71%, 57–60%, 56–57% at n = 5..8 for the best kinds). Still a dead end for these eight kinds; other descriptions were not tried.
+
+### (114) Scheduled unit 22:51 UTC: seeds and jumps; state of running work (7 Dec; run 89 of 90)
+* Running from earlier units (not restarted): leafy3 helper (Conjecture L by skeleton; working files up to `cv20.out`, `hard18.txt`); `seeds/treecore` on the 113 hard trees at n = 15: 37 done after about 40 min, smallest core 5 for 28 and 6 for 9, none larger so far.
+* `seeds/seedjump.py` (expected: every seed is one jump from a buildable placement, since every tree to 14 costs at most one jump): true for the 5-path seed (3 of its 3 single jumps land on a buildable placement, one keeping the tree) and for the four 6-vertex seeds (3, 1, 1, 3 such jumps); FALSE for the 7-vertex two-forks seed: none of its 5 single jumps reaches a buildable placement. So the 14-vertex tree that needs it gets its cost-1 route through a different placement, where the jump is not at the seed. Seeds and jumps are two different residues, not one.
+* No new subagents this unit (one helper already out; run 89 of the cap of 90, which the author made a reporting line on 7 Dec).
+* Next: (93) leafy3 helper → referees; (91) finish treecore at 15; (95) with the cap reached at the next unit, ask the author whether to continue hourly units or pause until the Thursday reset.

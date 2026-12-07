@@ -23,3 +23,11 @@ tree needing three runs: centre with 1 leaf and four arms of 3 leaves (S1;3,3,3,
 == Pass 2 (coarse): star skeletons, n = 8 .. 22, least runs (K = 3) ==
 Expected: the number of runs grows with the arms when beta = 1: S1;3^k needs about k-1 runs, so no
 bound on runs even for star skeletons. With beta >= 2 or a small arm, one run nearly always.
+Read pass 2: star skeletons n <= 22: 1862 one run, 112 two runs, 4 three runs (S1;3,3,3,3,
+S1;5,3,3,3, S1;5,5,3,3, S1;3,3,3,3,3), all verified. Not monotone: S1;4,4,4,4 needs only two.
+k = 3 arms: two runs exactly when beta = 1 and all arms >= 4 (n <= 22) -- but S2;7,7,7 (n = 25)
+already fails one run, so "beta >= 2 => one run" is an artefact of n <= 22.
+
+== Pass 3: three arms, larger parameters (cvsearch K = 2), beta 1..4, arms up to 10 ==
+Expected: one run iff some arm is small relative to beta (roughly min arm <= 2 beta + 1, from the
+construction b^z a^x b^y a^s worked out by hand); two runs for everything else; nothing needs three.

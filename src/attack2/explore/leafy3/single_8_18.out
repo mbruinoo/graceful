@@ -1,0 +1,125 @@
+S1;1,1,1 runs=3 states=4640 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=b|run2 placement=1-2 3-5 1-4 1-5 1-6 0-6 gap=1 r=6 word=|run3 placement=1-2 3-5 1-4 1-5 1-6 0-6 gap=4 r=2 word=a
+S1;2,1,1 runs=2 states=6555 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 1-6 0-6 0-7 gap=4 r=3 word=a
+S2;1,1,1 runs=1 states=1725 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=a
+S1;3,1,1 runs=2 states=5393 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 0-8 gap=5 r=3 word=a
+S1;2,2,1 runs=2 states=8950 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 1-6 0-6 0-7 gap=4 r=3 word=aa
+S2;2,1,1 runs=1 states=4459 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=aa
+S3;1,1,1 runs=1 states=3574 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=a
+S1;1,1,1,1 runs=4 states=39366 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=b|run2 placement=1-2 3-5 1-4 1-5 1-6 0-6 gap=6 r=5 word=a|run3 placement=1-2 3-5 1-4 1-5 1-6 1-7 0-7 gap=4 r=2 word=a|run4 placement=1-2 2-4 3-6 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=b
+S1;4,1,1 runs=2 states=11554 TTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 gap=5 r=3 word=b|run2 placement=2-3 2-4 5-8 2-6 2-7 2-8 1-8 0-8 0-9 gap=5 r=4 word=a
+S1;3,2,1 runs=2 states=9728 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 0-8 gap=5 r=3 word=aa
+S1;2,2,2 runs=2 states=7200 TTBBTT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 0-7 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 1-6 0-6 0-7 0-8 gap=4 r=3 word=aa
+S2;3,1,1 runs=1 states=5550 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=aaa
+S2;2,2,1 runs=1 states=7820 TBBBBTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 gap=4 r=3 word=aa
+S3;2,1,1 runs=1 states=7960 TTBBBBBT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=a
+S4;1,1,1 runs=1 states=6592 TBBBBBBT|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=a
+S1;2,1,1,1 runs=4 states=105855 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 2-7 1-7 0-7 gap=7 r=5 word=a|run3 placement=2-3 4-6 2-5 2-6 2-7 2-8 1-8 0-8 gap=5 r=2 word=a|run4 placement=2-3 3-5 4-7 2-6 2-7 2-8 2-9 1-9 0-9 gap=6 r=3 word=b
+S2;1,1,1,1 runs=4 states=142368 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=b|run2 placement=1-2 3-5 1-4 1-5 1-6 1-7 0-7 gap=6 r=5 word=a|run3 placement=1-2 3-5 1-4 1-5 1-6 1-7 1-8 0-8 gap=4 r=2 word=a|run4 placement=1-2 2-4 3-6 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=b
+S1;5,1,1 runs=2 states=8768 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbbbb|run2 placement=1-2 7-9 6-9 5-9 4-9 3-9 1-8 1-9 1-10 0-10 gap=6 r=4 word=a
+S1;4,2,1 runs=2 states=17969 TTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 gap=5 r=3 word=b|run2 placement=2-3 2-4 5-8 2-6 2-7 2-8 1-8 0-8 0-9 gap=5 r=4 word=aa
+S1;3,3,1 runs=2 states=7469 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 0-8 gap=5 r=3 word=aaa
+S1;3,2,2 runs=2 states=8523 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 1-9 0-9 gap=6 r=3 word=aa
+S2;4,1,1 runs=1 states=6921 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=aaaa
+S2;3,2,1 runs=1 states=11606 TBBBBTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 gap=4 r=3 word=aaa
+S2;2,2,2 runs=2 states=18562 TTBBBTT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 0-8 gap=5 r=2 word=b|run2 placement=3-4 5-7 3-6 3-7 2-7 1-7 0-7 0-8 0-9 gap=5 r=3 word=aa
+S3;3,1,1 runs=1 states=11337 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aaa
+S3;2,2,1 runs=1 states=9425 TTBBBBBT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=aa
+S4;2,1,1 runs=1 states=15169 TTBBBBBBT|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 0-9 0-10 gap=6 r=4 word=a
+S5;1,1,1 runs=1 states=11329 TBBBBBBBT|run1 placement=7-8 7-9 6-9 5-9 4-9 3-9 2-9 1-9 0-9 0-10 gap=6 r=4 word=a
+S1;3,1,1,1 runs=3 states=55230 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=a|run3 placement=1-2 6-8 2-5 4-8 3-8 1-7 1-8 1-9 1-10 0-10 gap=6 r=4 word=b
+S1;2,2,1,1 runs=4 states=208539 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 2-7 1-7 0-7 gap=7 r=5 word=a|run3 placement=2-3 4-6 2-5 2-6 2-7 2-8 1-8 0-8 gap=5 r=2 word=a|run4 placement=2-3 3-5 4-7 2-6 2-7 2-8 2-9 1-9 0-9 gap=6 r=3 word=bb
+S2;2,1,1,1 runs=4 states=332579 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=b|run2 placement=1-2 3-5 1-4 1-5 1-6 1-7 0-7 gap=7 r=6 word=a|run3 placement=1-2 3-5 1-4 1-5 1-6 1-7 1-8 0-8 gap=4 r=2 word=aa|run4 placement=1-2 2-4 2-5 3-7 1-6 1-7 1-8 1-9 1-10 0-10 gap=6 r=4 word=b
+S3;1,1,1,1 runs=4 states=386795 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=4 r=3 word=b|run2 placement=1-2 1-3 4-7 1-5 1-6 1-7 1-8 0-8 gap=8 r=7 word=a|run3 placement=1-2 1-3 4-7 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=a|run4 placement=1-2 1-3 2-5 4-8 1-6 1-7 1-8 1-9 1-10 0-10 gap=6 r=4 word=b
+S1;1,1,1,1,1 runs=-1 states=1024202 
+S1;6,1,1 runs=2 states=18927 TTTTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 2-8 2-9 1-9 0-9 0-10 gap=6 r=4 word=b|run2 placement=2-3 2-4 2-5 6-10 2-7 2-8 2-9 2-10 1-10 0-10 0-11 gap=6 r=5 word=a
+S1;5,2,1 runs=2 states=15055 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbbbb|run2 placement=1-2 7-9 6-9 5-9 4-9 3-9 1-8 1-9 1-10 0-10 gap=6 r=4 word=aa
+S1;4,3,1 runs=2 states=11881 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 0-8 gap=5 r=3 word=aaaa
+S1;4,2,2 runs=2 states=17495 TTTTBBTT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 0-9 gap=5 r=3 word=b|run2 placement=2-3 2-4 5-8 2-6 2-7 2-8 1-8 0-8 0-9 0-10 gap=5 r=4 word=aa
+S1;3,3,2 runs=2 states=8881 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 1-9 0-9 gap=6 r=3 word=aaa
+S2;5,1,1 runs=1 states=8318 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=aaaaa
+S2;4,2,1 runs=1 states=14291 TBBBBTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 gap=4 r=3 word=aaaa
+S2;3,3,1 runs=1 states=12027 TBBBBTTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 0-9 gap=4 r=3 word=aaa
+S2;3,2,2 runs=2 states=22858 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 2-10 1-10 0-10 gap=6 r=3 word=aa
+S3;4,1,1 runs=1 states=13834 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aaaa
+S3;3,2,1 runs=1 states=20350 TTBBBBBT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=aaa
+S3;2,2,2 runs=1 states=5752 TTBBBBBTT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 0-10 gap=5 r=4 word=aa
+S4;3,1,1 runs=1 states=17936 TTTBBBBBBT|run1 placement=6-7 6-8 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=a
+S4;2,2,1 runs=1 states=17783 TTBBBBBBT|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 0-9 0-10 gap=6 r=4 word=aa
+S5;2,1,1 runs=1 states=26075 TTBBBBBBBT|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=a
+S6;1,1,1 runs=1 states=18352 TBBBBBBBBT|run1 placement=8-9 8-10 7-10 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=a
+S1;4,1,1,1 runs=4 states=182895 TTTBBBB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 0-8 gap=6 r=2 word=b|run2 placement=4-5 6-8 4-7 4-8 4-9 3-9 2-9 1-9 0-9 gap=9 r=5 word=a|run3 placement=4-5 6-8 4-7 4-8 4-9 4-10 3-10 2-10 1-10 0-10 gap=7 r=2 word=a|run4 placement=4-5 5-7 6-9 4-8 4-9 4-10 4-11 3-11 2-11 1-11 0-11 gap=8 r=3 word=b
+S1;3,2,1,1 runs=3 states=133973 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=a|run3 placement=1-2 6-8 2-5 4-8 3-8 1-7 1-8 1-9 1-10 0-10 gap=6 r=4 word=bb
+S1;2,2,2,1 runs=4 states=287497 TTBBBT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=b|run2 placement=3-4 5-7 3-6 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aa|run3 placement=3-4 7-9 2-5 2-6 3-8 3-9 2-9 1-9 0-9 0-10 gap=10 r=10 word=a|run4 placement=3-4 7-9 2-5 2-6 3-8 3-9 2-9 1-9 0-9 0-10 0-11 gap=5 r=3 word=b
+S2;3,1,1,1 runs=3 states=183269 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=a|run3 placement=1-2 6-8 2-5 4-8 3-8 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=b
+S2;2,2,1,1 runs=4 states=561552 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 2-7 2-8 1-8 0-8 gap=8 r=6 word=a|run3 placement=2-3 4-6 2-5 2-6 2-7 2-8 2-9 1-9 0-9 gap=5 r=2 word=aa|run4 placement=2-3 3-5 3-6 4-8 2-7 2-8 2-9 2-10 2-11 1-11 0-11 gap=7 r=4 word=b
+S3;2,1,1,1 runs=3 states=618384 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aa|run2 placement=7-8 7-9 2-5 2-6 4-9 3-9 2-9 1-9 0-9 0-10 gap=6 r=4 word=b|run3 placement=8-9 8-10 2-5 6-10 2-7 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=a
+S4;1,1,1,1 runs=4 states=913652 TTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=4 r=3 word=b|run2 placement=1-2 1-3 4-7 1-5 1-6 1-7 1-8 1-9 0-9 gap=8 r=7 word=a|run3 placement=1-2 1-3 4-7 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=a|run4 placement=1-2 1-3 2-5 4-8 1-6 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=b
+S1;2,1,1,1,1 runs=6 states=1781852 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=4 r=3 word=bb|run2 placement=1-2 1-3 5-8 4-8 1-6 1-7 1-8 1-9 0-9 gap=1 r=9 word=|run3 placement=1-2 1-3 5-8 4-8 1-6 1-7 1-8 1-9 0-9 gap=6 r=3 word=a|run4 placement=1-2 1-3 3-6 5-9 4-9 1-7 1-8 1-9 1-10 0-10 gap=1 r=10 word=|run5 placement=1-2 1-3 3-6 5-9 4-9 1-7 1-8 1-9 1-10 0-10 gap=6 r=3 word=b|run6 placement=1-2 1-3 6-9 3-7 5-10 4-10 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=a
+S2;1,1,1,1,1 runs=6 states=2873572 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=b|run2 placement=1-2 3-5 1-4 1-5 1-6 0-6 gap=6 r=5 word=aa|run3 placement=1-2 3-5 1-4 1-5 1-6 1-7 1-8 0-8 gap=4 r=2 word=a|run4 placement=1-2 2-4 3-6 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=b|run5 placement=1-2 2-4 5-8 3-7 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=4 word=a|run6 placement=1-2 2-4 6-9 1-5 3-8 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=5 word=b
+S1;7,1,1 runs=2 states=13389 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbbbbbb|run2 placement=1-2 9-11 8-11 7-11 6-11 5-11 4-11 3-11 1-10 1-11 1-12 0-12 gap=7 r=5 word=a
+S1;6,2,1 runs=2 states=28386 TTTTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 2-8 2-9 1-9 0-9 0-10 gap=6 r=4 word=b|run2 placement=2-3 2-4 2-5 6-10 2-7 2-8 2-9 2-10 1-10 0-10 0-11 gap=6 r=5 word=aa
+S1;5,3,1 runs=2 states=14437 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 0-8 gap=5 r=3 word=aaaaa
+S1;5,2,2 runs=2 states=12812 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=bbbbb|run2 placement=2-3 8-10 7-10 6-10 5-10 4-10 2-9 2-10 2-11 1-11 0-11 gap=7 r=4 word=aa
+S1;4,4,1 runs=2 states=23059 TTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 gap=5 r=3 word=b|run2 placement=2-3 2-4 5-8 2-6 2-7 2-8 1-8 0-8 0-9 gap=5 r=4 word=aaaa
+S1;4,3,2 runs=2 states=14086 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 1-9 0-9 gap=6 r=3 word=aaaa
+S1;3,3,3 runs=2 states=6285 TTTBBB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 0-7 gap=5 r=2 word=bbb|run2 placement=3-4 7-9 6-9 5-9 3-8 3-9 3-10 2-10 1-10 0-10 gap=7 r=3 word=aaa
+S2;6,1,1 runs=1 states=10019 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=aaaaaa
+S2;5,2,1 runs=1 states=16996 TBBBBTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 gap=4 r=3 word=aaaaa
+S2;4,3,1 runs=1 states=17353 TBBBBTTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 0-9 gap=4 r=3 word=aaaa
+S2;4,2,2 runs=2 states=43979 TTTTBBBTT|run1 placement=3-4 3-5 3-6 3-7 3-8 2-8 1-8 0-8 0-9 0-10 gap=6 r=3 word=b|run2 placement=3-4 3-5 6-9 3-7 3-8 3-9 2-9 1-9 0-9 0-10 0-11 gap=6 r=4 word=aa
+S2;3,3,2 runs=2 states=24238 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 2-10 1-10 0-10 gap=6 r=3 word=aaa
+S3;5,1,1 runs=1 states=16318 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aaaaa
+S3;4,2,1 runs=1 states=24685 TTBBBBBT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=aaaa
+S3;3,3,1 runs=1 states=23592 TBBBBBTTT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 0-9 0-10 gap=5 r=3 word=aaa
+S3;3,2,2 runs=1 states=15488 TTBBBBBTT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 0-10 gap=5 r=4 word=aaa
+S4;4,1,1 runs=1 states=25147 TBBBBBBT|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=aaaa
+S4;3,2,1 runs=1 states=30157 TTTBBBBBBT|run1 placement=6-7 6-8 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=aa
+S4;2,2,2 runs=1 states=10379 TTBBBBBBTT|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 0-9 0-10 0-11 gap=6 r=4 word=aa
+S5;3,1,1 runs=1 states=30433 TTTBBBBBBBT|run1 placement=7-8 7-9 7-10 7-11 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=5 word=a
+S5;2,2,1 runs=1 states=30080 TTBBBBBBBT|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=aa
+S6;2,1,1 runs=1 states=43033 TTBBBBBBBBT|run1 placement=8-9 8-10 8-11 7-11 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=5 word=a
+S7;1,1,1 runs=1 states=28395 TBBBBBBBBBT|run1 placement=9-10 9-11 8-11 7-11 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=5 word=a
+S1;5,1,1,1 runs=3 states=88802 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=bbbbb|run2 placement=1-2 7-9 6-9 5-9 4-9 3-9 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=a|run3 placement=1-2 8-10 7-10 2-6 5-10 4-10 3-10 1-9 1-10 1-11 1-12 0-12 gap=7 r=5 word=b
+S1;4,2,1,1 runs=3 states=238808 TTBBBT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=b|run2 placement=3-4 5-7 3-6 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aaaa|run3 placement=3-4 9-11 2-5 2-6 2-7 2-8 3-10 3-11 2-11 1-11 0-11 0-12 gap=6 r=4 word=b
+S1;3,3,1,1 runs=3 states=95174 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=aaa|run3 placement=1-2 8-10 2-5 2-6 2-7 4-10 3-10 1-9 1-10 1-11 1-12 0-12 gap=7 r=5 word=b
+S1;3,2,2,1 runs=3 states=218109 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 2-10 1-10 0-10 gap=6 r=3 word=a|run3 placement=2-3 7-9 3-6 5-9 4-9 2-8 2-9 2-10 2-11 1-11 0-11 gap=7 r=4 word=bb
+S1;2,2,2,2 runs=4 states=206271 TTBBBT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=b|run2 placement=3-4 5-7 3-6 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aa|run3 placement=3-4 7-9 2-5 2-6 3-8 3-9 2-9 1-9 0-9 0-10 gap=10 r=10 word=a|run4 placement=3-4 7-9 2-5 2-6 3-8 3-9 2-9 1-9 0-9 0-10 0-11 gap=5 r=3 word=bb
+S2;4,1,1,1 runs=4 states=460332 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=4 r=3 word=bbbb|run2 placement=1-2 1-3 7-10 6-10 5-10 4-10 1-8 1-9 1-10 1-11 0-11 gap=7 r=4 word=a|run3 placement=1-2 1-3 8-11 3-7 6-11 5-11 4-11 1-9 1-10 1-11 1-12 0-12 gap=1 r=12 word=|run4 placement=1-2 1-3 8-11 3-7 6-11 5-11 4-11 1-9 1-10 1-11 1-12 0-12 gap=7 r=4 word=b
+S2;3,2,1,1 runs=3 states=395862 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=aa|run3 placement=1-2 7-9 2-5 2-6 4-9 3-9 1-8 1-9 1-10 1-11 1-12 0-12 gap=7 r=5 word=b
+S2;2,2,2,1 runs=4 states=657048 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=b|run2 placement=2-3 4-6 2-5 2-6 2-7 2-8 1-8 0-8 gap=8 r=6 word=a|run3 placement=2-3 4-6 2-5 2-6 2-7 2-8 2-9 1-9 0-9 gap=5 r=2 word=aa|run4 placement=2-3 3-5 3-6 4-8 2-7 2-8 2-9 2-10 2-11 1-11 0-11 gap=7 r=4 word=bb
+S3;3,1,1,1 runs=3 states=470007 TTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=4 r=3 word=bbb|run2 placement=1-2 1-3 6-9 5-9 4-9 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=a|run3 placement=1-2 1-3 7-10 2-6 5-10 4-10 1-8 1-9 1-10 1-11 1-12 0-12 gap=7 r=5 word=b
+S3;2,2,1,1 runs=3 states=1076394 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aa|run2 placement=7-8 7-9 2-5 2-6 4-9 3-9 2-9 1-9 0-9 0-10 gap=6 r=4 word=b|run3 placement=8-9 8-10 2-5 6-10 2-7 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=aa
+S4;2,1,1,1 runs=3 states=1391416 TBBBBBBT|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=6 r=3 word=aa|run2 placement=8-9 8-10 3-6 3-7 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=7 r=4 word=b|run3 placement=9-10 9-11 3-6 7-11 3-8 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=5 word=a
+S5;1,1,1,1 runs=4 states=1901628 TTTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=4 word=b|run2 placement=1-2 1-3 1-4 5-9 1-6 1-7 1-8 1-9 1-10 0-10 gap=10 r=9 word=a|run3 placement=1-2 1-3 1-4 5-9 1-6 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=a|run4 placement=1-2 1-3 1-4 2-6 5-10 1-7 1-8 1-9 1-10 1-11 1-12 0-12 gap=7 r=5 word=b
+S1;3,1,1,1,1 runs=6 states=2093409 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=4 r=3 word=b|run2 placement=1-2 1-3 4-7 1-5 1-6 1-7 1-8 0-8 gap=1 r=8 word=|run3 placement=1-2 1-3 4-7 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=aaa|run4 placement=1-2 1-3 2-5 2-6 2-7 4-10 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=b|run5 placement=1-2 1-3 2-5 6-10 2-7 2-8 4-11 1-9 1-10 1-11 1-12 0-12 gap=1 r=12 word=|run6 placement=1-2 1-3 2-5 6-10 2-7 2-8 4-11 1-9 1-10 1-11 1-12 0-12 gap=7 r=4 word=a
+S1;2,2,1,1,1 runs=5 states=2337501 TTBBBT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=b|run2 placement=3-4 5-7 3-6 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aa|run3 placement=3-4 7-9 2-5 2-6 3-8 3-9 2-9 1-9 0-9 0-10 gap=2 r=8 word=b|run4 placement=4-5 8-10 3-6 3-7 4-9 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=3 word=b|run5 placement=4-5 9-11 6-9 3-7 3-8 4-10 4-11 3-11 2-11 1-11 0-11 0-12 gap=6 r=4 word=a
+S2;2,1,1,1,1 runs=5 states=3946256 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=4 r=3 word=bb|run2 placement=1-2 1-3 5-8 4-8 1-6 1-7 1-8 1-9 0-9 gap=9 r=8 word=a|run3 placement=1-2 1-3 5-8 4-8 1-6 1-7 1-8 1-9 1-10 0-10 gap=6 r=3 word=a|run4 placement=1-2 1-3 3-6 5-9 4-9 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=4 word=b|run5 placement=1-2 1-3 3-6 7-11 5-10 4-10 1-8 1-9 1-10 1-11 1-12 0-12 gap=7 r=5 word=a
+S3;1,1,1,1,1 runs=6 states=9127751 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=b|run2 placement=1-2 3-5 1-4 1-5 1-6 1-7 0-7 gap=6 r=5 word=aa|run3 placement=1-2 3-5 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=4 r=2 word=a|run4 placement=1-2 2-4 3-6 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=b|run5 placement=1-2 2-4 5-8 3-7 1-6 1-7 1-8 1-9 1-10 1-11 0-11 gap=5 r=4 word=a|run6 placement=1-2 2-4 6-9 1-5 3-8 1-7 1-8 1-9 1-10 1-11 1-12 0-12 gap=6 r=5 word=b
+S1;1,1,1,1,1,1 runs=-1 states=5440212 
+S1;8,1,1 runs=2 states=29108 TTTTTTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 2-8 2-9 2-10 2-11 1-11 0-11 0-12 gap=7 r=5 word=b|run2 placement=2-3 2-4 2-5 2-6 7-12 2-8 2-9 2-10 2-11 2-12 1-12 0-12 0-13 gap=7 r=6 word=a
+S1;7,2,1 runs=2 states=22056 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbbbbbb|run2 placement=1-2 9-11 8-11 7-11 6-11 5-11 4-11 3-11 1-10 1-11 1-12 0-12 gap=7 r=5 word=aa
+S1;6,3,1 runs=2 states=17507 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbb|run2 placement=1-2 5-7 4-7 3-7 1-6 1-7 1-8 0-8 gap=5 r=3 word=aaaaaa
+S1;6,2,2 runs=2 states=26732 TTTTTTBBTT|run1 placement=2-3 2-4 2-5 2-6 2-7 2-8 2-9 1-9 0-9 0-10 0-11 gap=6 r=4 word=b|run2 placement=2-3 2-4 2-5 6-10 2-7 2-8 2-9 2-10 1-10 0-10 0-11 0-12 gap=6 r=5 word=aa
+S1;5,4,1 runs=2 states=22025 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=3 r=2 word=bbbbb|run2 placement=1-2 7-9 6-9 5-9 4-9 3-9 1-8 1-9 1-10 0-10 gap=6 r=4 word=aaaa
+S1;5,3,2 runs=2 states=16897 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 1-9 0-9 gap=6 r=3 word=aaaaa
+S1;4,4,2 runs=2 states=26683 TTTTBBTT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 0-9 gap=5 r=3 word=b|run2 placement=2-3 2-4 5-8 2-6 2-7 2-8 1-8 0-8 0-9 0-10 gap=5 r=4 word=aaaa
+S1;4,3,3 runs=2 states=12435 TTTBBB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 0-7 gap=5 r=2 word=bbb|run2 placement=3-4 7-9 6-9 5-9 3-8 3-9 3-10 2-10 1-10 0-10 gap=7 r=3 word=aaaa
+S2;7,1,1 runs=1 states=11752 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=4 r=3 word=aaaaaaa
+S2;6,2,1 runs=1 states=20245 TBBBBTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 gap=4 r=3 word=aaaaaa
+S2;5,3,1 runs=1 states=20542 TBBBBTTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 0-9 gap=4 r=3 word=aaaaa
+S2;5,2,2 runs=2 states=33127 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=bbbbb|run2 placement=2-3 8-10 7-10 6-10 5-10 4-10 2-9 2-10 2-11 2-12 1-12 0-12 gap=7 r=4 word=aa
+S2;4,4,1 runs=1 states=18128 TBBBBTTTT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 0-8 0-9 0-10 gap=4 r=3 word=aaaa
+S2;4,3,2 runs=2 states=39721 TTTTBB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 gap=4 r=2 word=bbb|run2 placement=2-3 6-8 5-8 4-8 2-7 2-8 2-9 2-10 1-10 0-10 gap=6 r=3 word=aaaa
+S2;3,3,3 runs=2 states=15822 TTTTBBB|run1 placement=3-4 3-5 3-6 3-7 3-8 2-8 1-8 0-8 gap=5 r=2 word=bbb|run2 placement=3-4 7-9 6-9 5-9 3-8 3-9 3-10 3-11 2-11 1-11 0-11 gap=7 r=3 word=aaa
+S3;6,1,1 runs=1 states=19335 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=5 r=3 word=aaaaaa
+S3;5,2,1 runs=1 states=28868 TTBBBBBT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=aaaaa
+S3;4,3,1 runs=1 states=34328 TBBBBBTTT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 0-9 0-10 gap=5 r=3 word=aaaa
+S3;4,2,2 runs=1 states=18533 TTBBBBBTT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 0-10 gap=5 r=4 word=aaaa
+S3;3,3,2 runs=1 states=27135 TTBBBBBTTT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 0-10 0-11 gap=5 r=4 word=aaa
+S4;5,1,1 runs=1 states=29336 TBBBBBBT|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=5 r=4 word=aaaaa
+S4;4,2,1 runs=1 states=45902 TTBBBBBBT|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 0-9 0-10 gap=6 r=4 word=aaaa
+S4;3,3,1 runs=1 states=23857 TTTBBBBBBT|run1 placement=6-7 6-8 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=5 word=aaa
+S4;3,2,2 runs=1 states=22116 TTTBBBBBBTT|run1 placement=6-7 6-8 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 0-12 gap=6 r=5 word=aa
+S5;4,1,1 runs=1 states=35353 TTTTBBBBBBBT|run1 placement=7-8 7-9 7-10 7-11 7-12 6-12 5-12 4-12 3-12 2-12 1-12 0-12 0-13 gap=7 r=6 word=a
+S5;3,2,1 runs=1 states=51776 TTTBBBBBBBT|run1 placement=7-8 7-9 7-10 7-11 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=5 word=aa
+S5;2,2,2 runs=1 states=16877 TTBBBBBBBTT|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 0-12 gap=6 r=5 word=aa
