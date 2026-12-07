@@ -1723,6 +1723,66 @@ brackets by three different amounts; group slides and group flips of any
 size still leave 164 sealed; half are three single jumps through other
 trees (`moves/JUMP.md` §8, `three_b.out`, `clean.out`, `via.out`).
 
+**Where a leaf can go in** (Proved; `src/attack2/explore/leafy/REPORT.md`
+with the corrections of referees `referee_leafy_BK`, `referee_leafy_BL`,
+which are the statements below). Labels `0..m`; *gap* `g` (`0 ≤ g ≤ m+1`)
+is the slot before old label `g`. Inserting a point at gap `g` lengthens
+exactly the brackets crossing the gap by one.
+*Lemma IC (insertion catalogue).* A new leaf can be inserted at gap `g`,
+giving a graceful placement, iff the brackets crossing the gap are exactly
+the lengths `r..m` for some `r` (`r = m+1` when none cross). Then the new
+bracket has length `r` and the leaf hangs on old label `g−r` or `g+r−1`,
+whichever exist; at least one does. *Proof.* With `C` the crossing set the
+new lengths are (non-crossing) ∪ `(C+1)` ∪ `{r}`. If `c ∈ C` and
+`c+1 ∉ C` with `c < m`, length `c+1` appears twice; so `C` is an upper
+interval and the missing length is its least element. For `r ≥ 2` bracket
+`r−1` lies wholly on one side of the gap, which leaves room for length `r`
+on that side. ∎ Example: edges 1–2, 1–3, 0–3 admit gap 0 (`r=4`, on 3),
+gap 1 (`r=3`, on 3), gap 2 (`r=1`, on 1 or 2), gap 3 (`r=2`, on 1), gap 4
+(`r=4`, on 0).
+(i) Gaps 0 and `m+1` are always usable (Classical folklore: new end label
+joined to the other end). (ii) `r = 1` is usable iff the placement is an
+α-labelling (Rosa 1967), at the gap after the critical label.
+(iii) Every gap is usable iff the brackets are nested, each inside the next
+longer; there are `2^(m−1)` such placements, they are exactly those built
+from one bracket by end insertions, their trees are exactly the
+caterpillars, and every leaf in them is removable (caterpillars graceful:
+Classical, Rosa 1967).
+*Lemma ST (stability).* Insert a leaf with bracket length `s`. A removable
+leaf `v` with bracket length `r`, other than the vertex receiving the new
+leaf, stays removable iff (the new bracket passes over `v`) ⇔ (`r < s`).
+*Twin lemma.* For `m ≥ 2`, if `ℓ` is a removable leaf of `u` with length
+`r`, a second leaf of `u` goes in at the gap next to `ℓ` on `u`'s side,
+with length `r`; both are removable and every removable leaf stays
+removable. *Receivers.* In every placement the vertices at 0 and `m` and
+every vertex with a removable leaf neighbour can take a new leaf; no other
+class of vertex always can (smallest exceptions at 4, 5, 6, 6 vertices,
+listed in the report).
+*Theorem G (graft).* Let `P` be a buildable placement (reachable from one
+bracket by insertions) of a tree `K` with `m ≥ 2`, `z` its 0-vertex, `W`
+the vertices with a removable leaf. Then `K` plus any number of extra
+leaves at vertices of `W` plus any caterpillar grafted at `z` (as first
+spine vertex) has a buildable placement: twins first (interior gaps, `z`
+stays at 0), then the caterpillar by end insertions alternating ends.
+*Observation* (all trees, `n ≤ 17`, `leafy/scan*.out`, `grow.cpp`): trees
+with no buildable placement number 0 for `n ≤ 11`, then 4, 11, 37, 113,
+351, 998 at `n = 12…17`; each has at least three non-leaf vertices with no
+leaf neighbour (smallest: spider 4,2,2,2,2 shows three is sharp at 13).
+**Conjecture L.** Every tree in which each non-leaf vertex has a leaf
+neighbour has a buildable placement (no failure among 82, 140, 269, 486,
+939, 1765 such trees at `n = 12…17`). **Fails:** twin insertions alone
+reach only caterpillars (`n ≤ 15`, `ft.out`), so they cannot prove L;
+"at most 6 vertices in the core" as a carried class (one tree at `n = 14`
+needs a 7-vertex seed, `route/coresize14.out`).
+**Leaf-removability** (*Conjecture*; stated with the gap construction on
+MathWorld, "Graceful Tree Conjecture", crediting E. Pegg, and reported
+there checked for all rooted trees of order ≤ 22 by E. Weisstein, 2026,
+unpublished computation; `lit5/REPORT.md`): every vertex of every tree can
+receive a leaf in some placement. Here: *Observation*, all trees
+`n ≤ 14` (`unitstep/`); by (i) it can only fail at a vertex that carries
+neither 0 nor `m`, which for `n ≤ 15` are the ends of Van Bussel's
+exceptional trees (`zero/REPORT.md`).
+
 **Branchy blocks** (Proved; `src/attack2/explore/branchy/REPORT.md`,
 referees `referee_branchy_BH`, `referee_branchy_BI`). A *branchy block* at
 offset `m` is a set of rooted arms hung at the 0-vertex with labels and
