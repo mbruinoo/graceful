@@ -1,0 +1,4 @@
+n=6: unit steps (tree on 5 vertices, leaf extension) 9; jumps needed: {0: 9}
+n=7: unit steps (tree on 6 vertices, leaf extension) 20; jumps needed: {0: 20}
+n=8: unit steps (tree on 7 vertices, leaf extension) 48; jumps needed: {0: 48}
+n=9: unit steps (tree on 8 vertices, leaf extension) 115; jumps needed: {0: 115}
