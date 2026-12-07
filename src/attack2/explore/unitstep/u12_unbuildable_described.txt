@@ -1,0 +1,12 @@
+n=12 diam=7 leaves=4 degs=[3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1] caterpillar=False bicentre; sides (size, depth) [(3, 2)] | [(4, 2), (3, 2)]
+   edges 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 0-11
+n=12 diam=8 leaves=4 degs=[3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1] caterpillar=False centre 8 (deg 2), branches (size, depth) [(6, 3), (5, 3)]
+   edges 4-5 5-7 3-6 3-7 2-7 2-8 1-8 1-9 0-9 0-10 0-11
+n=12 diam=8 leaves=3 degs=[3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1] caterpillar=False centre 9 (deg 2), branches (size, depth) [(7, 3), (4, 3)]
+   edges 5-6 2-4 7-10 3-7 6-11 2-8 1-8 1-9 0-9 0-10 0-11
+n=12 diam=7 leaves=4 degs=[3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1] caterpillar=False bicentre; sides (size, depth) [(5, 2)] | [(5, 2)]
+   edges 3-4 6-8 7-10 2-6 3-8 5-11 1-8 1-9 0-9 0-10 0-11
+[vertex 1: legs [4, 3] links [(2, 0)]]  [vertex 0: legs [1, 1] links [(2, 1)]]
+[vertex 7: legs [2, 2] links [(5, 0)]]  [vertex 0: legs [1, 1] links [(5, 7)]]
+[vertex 0: legs [5, 3, 3] links []]
+[vertex 8: legs [2, 2] links [(3, 0)]]  [vertex 0: legs [2, 2] links [(3, 8)]]

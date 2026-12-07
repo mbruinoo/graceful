@@ -1,0 +1,7 @@
+n=14 placements 73547332 shapes 3159 pairs 12486 zero_jump 12486 failing 0 nofreeS 0
+jumps_hist
+placements_with_removable_leaf 35819154
+shapes_with_no_buildable_placement 37
+buildable_placements 221404
+buildB_pairs_into_unbuildable_S 106 jumps_hist -1:37 1:36 2:23 3:10
+time 357.1
