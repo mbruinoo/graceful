@@ -1,0 +1,8 @@
+== sizes 5,5 G=2
+INFEASIBLE None
+== sizes 4,4,2 G=2
+INFEASIBLE None
+== sizes 5,4,1 G=2
+INFEASIBLE None
+== sizes 3,3,3,1 G=2
+INFEASIBLE None

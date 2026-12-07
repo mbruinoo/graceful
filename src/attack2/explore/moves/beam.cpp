@@ -42,11 +42,12 @@ void expand(const St &s) {
     }
 }
 int main(int argc, char **argv) {
-    B = atoi(argv[1]); MAXV = atoi(argv[2]); LEAFONLY = argc > 3;
+    B = atoi(argv[1]); MAXV = atoi(argv[2]); LEAFONLY = argc > 3 && argv[3][0] == 'x';
     static const long long TOT[27] = {0,0,1,1,2,3,6,11,23,47,106,235,551,1301,3159,7741,19320,48629,123867,317955,823065,2144505,5623756,14828074,39299897};
     St s; s.n = 1; s.a[1] = 0; s.b[1] = 1; push(s);
     for (int n = 1; n + 1 <= MAXV; n++) {
         printf("%2d vertices: trees reached %9zu of %lld%s\n", n + 1, lev[n].size(), TOT[n + 1], (long long)lev[n].size() == TOT[n + 1] ? "" : "   <-- not all"); fflush(stdout);
+        if (argc > 4 && atoi(argv[4]) == n + 1) { FILE *f = fopen(argv[5], "w"); for (auto &kv : lev[n]) { St t = dec(kv.second[0], n); for (int d = 1; d <= n; d++) fprintf(f, "%d %d ", t.a[d], t.b[d]); fprintf(f, "\n"); } fclose(f); }
         for (auto &kv : lev[n]) for (K k : kv.second) expand(dec(k, n));
         if (n >= 2) { unordered_map<U, vector<K>>().swap(lev[n - 1]); }
     }
