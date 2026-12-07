@@ -1313,7 +1313,8 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   zigzag `0, m, 1, m−1, …`, the short legs as the top block. *Observation:*
   the labelling was rebuilt and checked from the definition for all
   `m ≤ 200`, `2m+2 ≤ k ≤ 3m+2` (20,300 trees,
-  `src/attack2/explore/newshape/endtoend.py`). Whether these spiders were
+  `src/attack2/explore/newshape/endtoend.py`) and for all `m ≤ 200`, even
+  `4m+2 ≤ k ≤ 6m+4` and `k = 6m+3` (20,700 trees, `endtoend2.py`). Whether these spiders were
   already known to be graceful has not been searched.
 * *Split bound* (Proved; referees `src/attack2/referee_topblock3_JJ`,
   `src/attack2/referee_split_PP`: no gap found; every block with `m ≤ 3`,

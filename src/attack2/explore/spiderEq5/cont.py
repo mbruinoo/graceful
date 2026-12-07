@@ -55,7 +55,7 @@ def solve(L, ws, S=1, steps=(1, 2, 3), tl=60, workers=2, forbid=(), extra=None, 
                             md.AddBoolOr([pr["ch"][a].Not(), n["ch"][b].Not(), p["ch"][c].Not()])
     for g in range(G - 1):
         if ws[g] == ws[g + 1]:
-            md.Add(V["N", g, 1]["lo"] < V["N", g + 1, 1]["lo"])
+            md.Add(V["N", g, 1]["lo"] <= V["N", g + 1, 1]["lo"])
     if extra:
         extra(md, V)
     sv = cp_model.CpSolver()

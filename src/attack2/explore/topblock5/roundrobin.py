@@ -20,18 +20,22 @@ for e in (1, -1, 3):
         ep, Tp, s = tb5.source(m, e, T)
         if Tp >= L[ep]: continue
         todo.append((e, T))
+REV = os.environ.get('RR_REV') == '1'      # second process: reverse order, own output file, other seeds
+if REV: todo.reverse()
+SUF = '_rr2' if REV else '_rr'
 print("missing:", todo, flush=True)
 for rnd in range(R):
     for e, T in list(todo):
+        if status(e, T): todo.remove((e, T)); continue      # done by another process meanwhile
         k = tb5.kof(m, e, T)
-        r, dt = solve(m, k, splits=[T], time=TL, workers=W, seed=1000 + rnd)
+        r, dt = solve(m, k, splits=[T], time=TL, workers=W, seed=(2000 if REV else 1000) + rnd)
         st = 'found' if isinstance(r, list) else ('UNSAT' if r is None else 'timeout')
         if st == 'found': assert len(r) == k and tb5.check(m, r) and tb5.replay(m, r) and tb5.is_split(r, T)
         if st != 'timeout':
-            OUT = os.path.join(tb5.HERE, f"p2_{m}_{e}_rr.json")
+            OUT = os.path.join(tb5.HERE, f"p2_{m}_{e}{SUF}.json")
             try: D = json.load(open(OUT))
             except Exception: D = {}
-            D[str(T)] = dict(status=st, k=k, sec=round(dt, 1), limit=TL, workers=W, seed=1000 + rnd, legs=r if st == 'found' else None)
+            D[str(T)] = dict(status=st, k=k, sec=round(dt, 1), limit=TL, workers=W, seed=(2000 if REV else 1000) + rnd, legs=r if st == 'found' else None)
             json.dump(D, open(OUT, 'w')); todo.remove((e, T))
         print(f"round {rnd} {m}:{e}:{T} k {k} {st} {dt:.1f}", flush=True)
     print(f"after round {rnd} missing:", todo, flush=True)

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 46** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 47** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1626,6 +1626,12 @@ Open: derive the mirrors' end constants.
 
 * Referee PP (sonnet) on the split bound: no gap; wording fix ("at least one summand ≤ T", not "exactly one"); own enumeration m ≤ 3, k ≤ 9, 0 violations; bound tight at (1,4),(1,6),(1,8),(2,6),(2,8),(3,8); k = 2m+1 blocks have no split in range. README split bound now Proved (JJ, PP).
 
+### Unit 38, 7 Dec 04:51 UTC
+
+* State of long work: topblock5 (offset 3; round-robin solver on the missing base cases, 17 missing after round 0) and spiderEq5 (legs of length 5, 6) still running.
+* Own work: end-to-end graceful check for the window families: `python3 src/attack2/explore/newshape/endtoend2.py 200`: one leg of length m + k legs of length 2 with k = 4m+2+2u (0 ≤ u ≤ m+1) and k = 6m+3, all m ≤ 200: 20,700 trees, labelling checked from the definition, 0 failures. README corollary observation line updated.
+* Launched (opus): windowodd — explicit family for odd k in [4m+3, 6m+1] (routes: E-like frame with an outlier, R3 deformed, m mod 3 templates, odd-from-even surgery, merge lemma at offset m). Result pending.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1654,3 +1660,4 @@ Open: derive the mirrors' end constants.
 20. After unit 36: (i) MM -> README Theorem W (Proved modulo listed computations; apply LL's six minor points to PROOF.md); (ii) last two n = 48 cases -> README: (44,2,1) is the smallest counterexample; (iii) window, topblock5, spiderEq5 returns; (iv) if the window closes: Theorem 'top block for every m and k ≥ 2m+1' and the consequence for Conjecture TB restricted to legs of length 2; then legs of length 3 and mixed.
 21. After unit 37: (i) window, topblock5, spiderEq5 returns; (ii) referee PP on the split bound; (iii) if the author says so, one literature unit: is 'one leg of length m plus k legs of length 2' already known graceful (spiders with many legs of two lengths), Theorem W, stacking vs Skolem/Langford; (iv) same end-to-end check for the upper half 3m+3..4m+2.
 22. After the window return: (i) QQ, RR -> README §15 (even k and 6m+3 in the window); (ii) odd k in [4m+3, 6m+1]: new helper (E-like frame with one outlier, R3 deformed, per-residue m mod 3 templates); (iii) corollary then extends to every even k ≥ 4m+2 by insertion? check what insertion gives with only even window cases.
+23. After unit 38: (i) windowodd, topblock5, spiderEq5 returns; (ii) if odd k closes: theorem 'top block for every m and every k ≥ 2m+1' (reduction to the window is already Proved) and corollary for every k ≥ 2m+1; (iii) literature unit on the graceful family only on the author's word.

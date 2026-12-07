@@ -9,6 +9,12 @@ import sys, json
 L = int(sys.argv[1]); G = int(sys.argv[2])
 MAXS = int(sys.argv[3]) if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else 10 ** 9
 NOSAME = "--nosame" in sys.argv
+import random
+SEED = None
+for x in sys.argv:
+    if x.startswith("--seed="):
+        SEED = int(x[7:])
+RNG = random.Random(SEED)
 M = L * G
 # occupancy in halves: 2 = full
 occN = [0] * M
@@ -81,7 +87,10 @@ def rec(top):
         if top >= 1 and occN[top - 1] == 0:
             opts.append((top - 1, 2))
     fresh_done = False
-    for g in range(G):
+    order = list(range(G))
+    if SEED is not None:
+        RNG.shuffle(order); RNG.shuffle(opts)
+    for g in order:
         if len(lev[g]) == L:
             continue
         if len(lev[g]) == 0:
@@ -96,7 +105,10 @@ def rec(top):
             if lev[g] and hi > lev[g][-1][0]:
                 continue
             # an N domino shared by two levels of the same group is impossible (decrease)
-            for plo, e in place_P(g, nlo, d):
+            pl = list(place_P(g, nlo, d))
+            if SEED is not None:
+                RNG.shuffle(pl)
+            for plo, e in pl:
                 if not canP(plo, e):
                     continue
                 # remaining-levels feasibility: need nlo >= (L - len - 1) roughly
