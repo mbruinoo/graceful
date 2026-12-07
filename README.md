@@ -1863,8 +1863,8 @@ at gap 6 (right, then left four times), run 2 at gap 9 with `r = 4`
 `2β+1` leaves (Theorem D with one arm appended, or the construction T3 of
 the report); *Observation* (`β ≤ 4`, arms `≤ 10`, 880 trees, `k3.out`):
 exactly then.
-*Corollary 3S.* Replace `u_3` by an arbitrary caterpillar hanging from the
-centre (first spine vertex adjacent to `c`): still buildable, by the two
+*Corollary 3S.* Graft any caterpillar at `u_3` (which keeps its
+`s_3 ≥ 1` leaves and is the first spine vertex): still buildable, by the two
 rules above (which leave `u_3` on top), a flip, and Theorem G.
 Not searched for in the literature.
 *Observation* (star skeletons, `n ≤ 22`, 1978 trees, `star_8_22.out`):
