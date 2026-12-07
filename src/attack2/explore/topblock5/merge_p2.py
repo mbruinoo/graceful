@@ -1,4 +1,5 @@
-"""Merge p2_<m>_<e>.json files (phase2.py) and extra status lines into bases5.json / results5.json.
+"""Merge p2_<m>_<e>*.json (phase2.py, roundrobin.py), direct_<m>.json and lowretry_<m>.json into bases5.json / results5.json
+(run once for m = 5; the intermediate json files were deleted after the merge).
 usage: python3 merge_p2.py m"""
 import sys, os, json, glob
 import tb5
