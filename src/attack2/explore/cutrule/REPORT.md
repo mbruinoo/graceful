@@ -200,3 +200,9 @@ Build with `g++ -O2 -o X X.cpp`. `./cleancut2 11 3` takes about 5 minutes.
 3. Theorem C at t=0 rests on Theorem P, not Theorem 15.1 (which needs offset ≥ 1).
 4. Status of Theorems P and C: awaiting second referee, not Proved.
 5. Scope of the Fails example: it is about the one-gap move from that labelling, not about whether the tree plus k legs at u is graceful.
+
+## After second referee (AZ, 7 Dec): no gap found by either referee
+
+6. Fails table (§3): add rows p = 0 and p = 5 = m+1 (nothing crosses, non-crossing {1,2,3,4}, d = 3; both fail).
+
+**Status: validity criterion, residue lemma, Theorem P with its converse for k = 1, 2, Theorem C with its necessity bound, and the Fails example are Proved and entered in README §15. Coverage and k0 tables stay Observations; Conjecture R stays a conjecture.**

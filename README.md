@@ -1488,6 +1488,42 @@ found no gap, each with its own code. Literature not searched; not claimed
 new. *Observation:* for lengths 2 and 3 and `m ≤ 5`, the coin bound is the
 only obstruction found to a mixed block.
 
+**The one-gap move: legs of length 2 at any vertex, keeping the labelling.**
+Let `g` be a graceful labelling of a tree `T` with `m` edges, `u` a vertex,
+`k ≥ 1`, `w = 2k`. *The move:* pick a cut `p`, shift every label `≥ p` up
+by `w` (a gap of `w` empty cells opens at `p … p+w−1`; brackets that
+*cross* `p`, one end below and one at or above, grow by `w`), then hang `k`
+legs `u – a – b` using exactly the gap cells, so that the result is a
+graceful labelling of `T` plus `k` legs of length 2 at `u`. Write `d` for
+the distance from `u` to the gap: `d = p − g(u)` if `g(u) < p`, else
+`g(u) − p + 1`.
+**Theorem P (parity cut; Proved).** Suppose every odd length crosses `p`
+and the even lengths that cross are exactly those `≥ 2e` (with
+`2e ∈ {m+1, m+2}` if none crosses). If `d ∈ {2e−1, 2e}` the move works for
+every `k ≥ 1`: pair the gap cells in nested pairs (first with last, second
+with second-last, …) and join to `u` the cell of each pair at even
+distance. Conversely, if the move works with `k = 1` or `k = 2` at `p`,
+then `p` is such a cut and `d ∈ {2e−1, 2e}`.
+**Theorem C (clean cut; Proved).** Suppose the lengths that cross `p` are
+exactly those `> t`. If `d = t+1`, the move works for every `k ≥ 2t+1`
+(the gap, seen from `u`, is a top block at offset `t`: Theorem 15.1; for
+`t = 0`, Theorem P). At such a cut no `u` works with `k ≤ 2t`.
+**Fails:** no `k` works for every labelling and vertex. Smallest example:
+`m = 4`, brackets `0–1, 0–3, 0–4, 2–4`, `u` the vertex labelled 2: the
+one-gap move from this labelling fails at every cut for every `k`. (Other
+labellings of the same tree are not excluded.)
+*Observation* (`src/attack2/explore/cutrule/`, all trees on `n ≤ 12`
+vertices, every vertex): some graceful labelling has a parity cut at the
+right distance, except for 6 rooted trees, which have a clean cut with
+`t = 1`. *Observation* (`fewhairs/gap.cpp`, all trees on 5 to 12 vertices,
+every vertex): the move works from some labelling for each `k = 3, 4, 5, 6`.
+*Refereeing:* helper's proofs in `src/attack2/explore/cutrule/REPORT.md`
+(corrections appended; one sentence of its §4 reduction was false and is
+replaced there); own check `newshape/own_parity.py` (7,164 cases);
+referees AV (`referee_cutrule_AV`, brute force over all labellings,
+`m ≤ 8`, `k ≤ 6`) and AZ (`referee_cutrule_AZ`, `m ≤ 7`, `k ≤ 5`) found no
+gap. Literature not searched; not claimed new.
+
 **Theorem LB (legs of length 4 and 5; Proved).** For `L = 4` and `L = 5`
 and every offset `m ≥ 0` there is a top block of `k = 2m+2` legs and of
 `k = 2m+3` legs of length `L`. So, as in Corollary 15.5: any graceful tree
