@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 54** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 55** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1794,6 +1794,19 @@ Open: derive the mirrors' end constants.
 * README: Theorem 15.2 inserted before "The coin bound". L6, L8 and fattening marked as awaiting a second referee. Corrections appended to top3b/REPORT.md. Map entry, picture page line.
 * Still running: longleg.
 
+## Unit 46 (7 Dec 12:51 UTC, scheduled)
+* Budget 54 -> 55.
+* Own computation (`explore/newshape/own_even3.out`, program `own_tb.cpp`, plain DFS, 20 s per case): legs of length 3, even k.
+  Block found for m=1, k=4..20; m=2, k=6..26; m=3, k=8..24. Larger k in the window timed out (undecided); no case came back
+  UNSAT. Agrees with top3b's CP-SAT store; adds nothing beyond it except independence. Observation only.
+* Referee AN (sonnet) on L6, L8 and fattening for top blocks: no gap in any of the three (report
+  `explore/referee_top3b_AN/REPORT.md`; symbolic check of the run lists for every m >= 0, 1,401 fattened blocks). With AL this
+  is two referees: README Theorem 15.2 block now lists k = 2m+6, 2m+8 and fattening for top blocks as Proved. AN did not check
+  "splits carry over" (unused) and did not re-prove Corollary 20.12 (already Proved in README 20).
+* Helper top3c (opus) launched: even k in [2m+10, 16m+6] for length 3, by stacking on other bottoms, an even analogue of
+  family O with new tail legs, or structured solver data at m = 3..5. Running.
+* Helper longleg (opus, from unit 45): still running (sweeps at m = 5).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1832,3 +1845,4 @@ Open: derive the mirrors' end constants.
 30. After unit 43: (i) top3b, mix23, AF returns -> own check; referees for anything theorem-like; band count -> Proved only if AF finds no gap; (ii) is the coin bound the exact criterion away from long-leg tight cases? state as a conjecture once the exceptions are understood ((10,2,2): why?); revisit Conjecture TB in that light; (iii) literature unit on the author's word.
 31. After unit 44: (i) AI -> if no gap, README §15 entry for Rot3 (mixed stacks below 2m+1 for every m >= 3), the lift, the four sequences at c(m) (hypothesis m >= 1), map and picture page line; (ii) top3b, shortleg returns -> own check, referees; (iii) literature unit on the author's word.
 32. After unit 45: (i) AJ -> if no gap, README entries for Theorem F and S2 (with AK's added justifications); (ii) top3b, longleg returns -> own check, referees; (iii) a corrected TB: bound the longest leg in terms of the number of legs (data in own_longleg.out); (iv) literature unit on the author's word.
+33. After unit 46: (i) top3c, longleg returns -> own check, referees; (ii) corrected TB (bound the longest leg by the number of legs); (iii) c(m) for every m; (iv) literature unit on the author's word.

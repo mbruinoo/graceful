@@ -1583,11 +1583,14 @@ corrections at its end; referees `referee_top3b_AL`, `referee_top3b_AM`,
   in `top3b/REPORT.md`.
 * **Not every `(m, k)` with `k ≥ 2m+1`:** at `m = 0`, `k = 2` there is no
   block (**Fails**, exhaustive).
-* *Awaiting a second referee:* lines `k = 2m+6`, `2m+8` (L6, L8; formulas in
-  `top3b/REPORT.md`, interval tables written by referee AL; checked from the
-  definition for `m ≤ 1500`), and fattening for top blocks (a block at offset
-  `μ` with `G` legs gives one at offset `wμ+h` with `wG` legs, `w = 2h+1`;
-  with Corollary 20.12 this gives `k = (2m+1)G`, `G ≥ 3`; one referee, no gap).
+* **`k = 2m+6`, `2m+8`** (lines L6, L8, every `m ≥ 0`; Proved): formulas in
+  `top3b/REPORT.md`, the interval tables are in `referee_top3b_AL/REPORT.md`
+  (every run has size `m + c`, `c ≥ 0`, so runs are at worst empty at `m = 0`);
+  second referee `referee_top3b_AN`, 7 Dec 2026.
+* **Fattening for top blocks (Proved; referees AL, AN):** a top block of `G ≥ 1`
+  legs at offset `μ ≥ 0` gives, for every `h ≥ 0` and `w = 2h+1`, a top block
+  of `wG` legs at offset `wμ+h` (Theorem 13's map applied leg by leg). With
+  the offset-0 deals of Corollary 20.12 this gives `k = (2m+1)G`, `G ≥ 3`.
 * **Open:** even `k` with `2m+10 ≤ k ≤ 16m+6` (apart from those lines).
   *Observation* (CP-SAT, `top3b/solved.json`): blocks for every `k` in the
   window at `m = 1, 2`, and even `k ≤ 34` at `m = 3`. Dead ends

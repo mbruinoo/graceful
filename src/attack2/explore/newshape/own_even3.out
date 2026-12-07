@@ -1,0 +1,55 @@
+# own_tb (plain DFS, 20 s per case), legs all of length 3, even k from 2m+2 to 16m+8. SAT = block found; TIMEOUT = undecided.
+m=1 k=4 SAT (
+m=1 k=6 SAT (
+m=1 k=8 SAT (
+m=1 k=10 SAT (
+m=1 k=12 SAT (
+m=1 k=14 SAT (
+m=1 k=16 SAT (
+m=1 k=18 SAT (
+m=1 k=20 SAT (
+m=1 k=22 TIMEOUT
+m=1 k=24 TIMEOUT
+m=2 k=6 SAT (
+m=2 k=8 SAT (
+m=2 k=10 SAT (
+m=2 k=12 SAT (
+m=2 k=14 SAT (
+m=2 k=16 SAT (
+m=2 k=18 SAT (
+m=2 k=20 SAT (
+m=2 k=22 SAT (
+m=2 k=24 SAT (
+m=2 k=26 SAT (
+m=2 k=28 TIMEOUT
+m=2 k=30 TIMEOUT
+m=2 k=32 TIMEOUT
+m=2 k=34 TIMEOUT
+m=2 k=36 TIMEOUT
+m=2 k=38 TIMEOUT
+m=2 k=40 TIMEOUT
+m=3 k=8 SAT (
+m=3 k=10 SAT (
+m=3 k=12 SAT (
+m=3 k=14 SAT (
+m=3 k=16 SAT (
+m=3 k=18 SAT (
+m=3 k=20 SAT (
+m=3 k=22 SAT (
+m=3 k=24 SAT (
+m=3 k=26 TIMEOUT
+m=3 k=28 TIMEOUT
+m=3 k=30 TIMEOUT
+m=3 k=32 TIMEOUT
+m=3 k=34 TIMEOUT
+m=3 k=36 TIMEOUT
+m=3 k=38 TIMEOUT
+m=3 k=40 TIMEOUT
+m=3 k=42 TIMEOUT
+m=3 k=44 TIMEOUT
+m=3 k=46 TIMEOUT
+m=3 k=48 TIMEOUT
+m=3 k=50 TIMEOUT
+m=3 k=52 TIMEOUT
+m=3 k=54 TIMEOUT
+m=3 k=56 TIMEOUT

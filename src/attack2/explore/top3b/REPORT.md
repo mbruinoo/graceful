@@ -196,3 +196,8 @@ Referees AL (opus) and AM (sonnet) found no gap in family O, the even stacking, 
 * L6, L8: bookkeep.py is not a proof (endpoints fitted numerically). The interval tables are written out in referee_top3b_AL/REPORT.md; one reader so far (AM did not have them), so L6 and L8 await a second referee. Same for fattening (AL only).
 * Items 3 and 6: k = 2m+2 needs m ≥ 1 (F2); at m = 0, k = 2 there is no block. The reduction holds for each fixed m ≥ 1; at m = 0 every k ≥ 1 except 2 is covered.
 * Layering on (x1, x2): wording as in AL's report ("up-legs have c above S; down-legs have c and c' below S; counting then forces c' above S for every up-leg").
+
+### Corrections after the second referee on L6, L8, fattening (AN, 7 Dec)
+
+* L6, L8: no gap. The argument is AL's interval tables, not `bookkeep.py`. Used silently and true: `x1 > x2` in every leg; every run has size `m + c` with `c ≥ 0` (empty at worst, never reversed).
+* Fattening for top blocks: no gap; hypotheses are `μ ≥ 0`, `h ≥ 0`, `G ≥ 1`. The line `k = (2m+1)G`, `G ≥ 3`, rests on Corollary 20.12. "Splits carry over as wT0+h" was not checked by AN and is not used.
