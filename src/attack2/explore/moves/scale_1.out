@@ -1,0 +1,20 @@
+pieces<=1 n=5: spiders 1, NO 0, LIMIT 0:
+pieces<=1 n=6: spiders 2, NO 0, LIMIT 0:
+pieces<=1 n=7: spiders 3, NO 0, LIMIT 0:
+pieces<=1 n=8: spiders 4, NO 0, LIMIT 0:
+pieces<=1 n=9: spiders 5, NO 0, LIMIT 0:
+pieces<=1 n=10: spiders 7, NO 0, LIMIT 0:
+pieces<=1 n=11: spiders 8, NO 0, LIMIT 0:
+pieces<=1 n=12: spiders 10, NO 1, LIMIT 0:S(3,3,5) NO;
+pieces<=1 n=13: spiders 12, NO 3, LIMIT 0:S(2,2,8) NO;S(3,3,6) NO;S(3,4,5) NO;
+pieces<=1 n=14: spiders 14, NO 1, LIMIT 0:S(3,4,6) NO;
+pieces<=1 n=15: spiders 16, NO 3, LIMIT 0:S(2,2,10) NO;S(3,3,8) NO;S(4,4,6) NO;
+pieces<=1 n=16: spiders 19, NO 5, LIMIT 0:S(3,5,7) NO;S(4,4,7) NO;S(3,3,9) NO;S(2,5,8) NO;S(4,5,6) NO;
+pieces<=1 n=17: spiders 21, NO 4, LIMIT 0:S(3,3,10) NO;S(4,5,7) NO;S(3,5,8) NO;S(3,4,9) NO;
+pieces<=1 n=18: spiders 24, NO 9, LIMIT 0:S(2,2,13) NO;S(2,5,10) NO;S(3,4,10) NO;S(3,3,11) NO;S(3,6,8) NO;S(3,5,9) NO;S(3,7,7) NO;S(5,5,7) NO;S(4,4,9) NO;
+pieces<=1 n=19: spiders 27, NO 12, LIMIT 0:S(2,2,14) NO;S(2,5,11) NO;S(3,3,12) NO;S(2,8,8) NO;S(3,4,11) NO;S(3,6,9) NO;S(3,5,10) NO;S(4,4,10) NO;S(3,7,8) NO;S(4,6,8) NO;S(5,5,8) NO;S(5,6,7) NO;
+pieces<=1 n=20: spiders 30, NO 10, LIMIT 0:S(3,3,13) NO;S(3,5,11) NO;S(3,4,12) NO;S(3,6,10) NO;S(4,4,11) NO;S(3,8,8) NO;S(4,5,10) NO;S(4,6,9) NO;S(5,6,8) NO;S(4,7,8) NO;
+pieces<=1 n=21: spiders 33, NO 16, LIMIT 0:S(2,2,16) NO;S(2,5,13) NO;S(2,8,10) NO;S(3,4,13) NO;S(3,3,14) NO;S(3,7,10) NO;S(3,5,12) NO;S(3,6,11) NO;S(4,4,12) NO;S(3,8,9) NO;S(4,6,10) NO;S(4,5,11) NO;S(4,7,9) NO;S(4,8,8) NO;S(5,5,10) NO;S(6,6,8) NO;
+pieces<=1 n=22: spiders 37, NO 19, LIMIT 0:S(2,2,17) NO;S(2,5,14) NO;S(3,3,15) NO;S(3,4,14) NO;S(2,8,11) NO;S(3,5,13) NO;S(3,7,11) NO;S(3,6,12) NO;S(3,8,10) NO;S(3,9,9) NO;S(4,4,13) NO;S(4,5,12) NO;S(4,6,11) NO;S(4,7,10) NO;S(4,8,9) NO;S(5,5,11) NO;S(5,7,9) NO;S(6,6,9) NO;S(6,7,8) NO;
+pieces<=1 n=23: spiders 40, NO 18, LIMIT 0:S(3,3,16) NO;S(3,4,15) NO;S(2,10,10) NO;S(3,5,14) NO;S(3,6,13) NO;S(3,8,11) NO;S(3,9,10) NO;S(4,4,14) NO;S(4,5,13) NO;S(4,6,12) NO;S(4,9,9) NO;S(4,7,11) NO;S(5,5,12) NO;S(4,8,10) NO;S(5,6,11) NO;S(6,7,9) NO;S(5,8,9) NO;S(5,7,10) NO;
+pieces<=1 n=24: spiders 44, NO 25, LIMIT 0:S(2,2,19) NO;S(2,5,16) NO;S(2,8,13) NO;S(3,3,17) NO;S(2,10,11) NO;S(3,5,15) NO;S(3,7,13) NO;S(3,6,14) NO;S(3,4,16) NO;S(3,9,11) NO;S(3,8,12) NO;S(3,10,10) NO;S(4,5,14) NO;S(4,4,15) NO;S(4,6,13) NO;S(4,8,11) NO;S(4,7,12) NO;S(4,9,10) NO;S(5,6,12) NO;S(5,7,11) NO;S(5,5,13) NO;S(5,9,9) NO;S(5,8,10) NO;

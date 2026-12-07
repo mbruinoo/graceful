@@ -20,3 +20,6 @@ n=26 S(6,7,12) with pieces up to 3: 773
 n=27 S(3,4,19) with pieces up to 3: 2036
 n=27 S(4,4,18) with pieces up to 3: 959
 n=27 S(5,5,16) with pieces up to 3: 898
+n=27 S(5,10,11) with pieces up to 3: 1002
+n=27 S(6,6,14) with pieces up to 3: 482
+n=27 S(6,10,10) with pieces up to 3: 301
