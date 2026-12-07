@@ -1,0 +1,53 @@
+// Past 16 vertices: additions only (leaf by one cell, leg of length 2 by two cells), keeping at most B labellings
+// per unlabelled tree (first found).  If every tree is reached this way, every tree is reachable (a sufficient test;
+// a miss with small B is not a proof of unreachability).   usage: beam B MAXV [leafonly]
+#include <bits/stdc++.h>
+using namespace std;
+typedef unsigned long long U; typedef unsigned __int128 K;
+struct St { int n; signed char a[26], b[26]; };
+static inline U mix(U x) { x ^= x >> 33; x *= 0xff51afd7ed558ccdULL; x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL; x ^= x >> 33; return x; }
+K enc(const St &s) { K x = 0, y = 0; for (int d = 1; d <= s.n; d++) { x = x * 32 + s.a[d]; y = y * 32 + (s.n - s.b[d]); } return min(x, y); }
+St dec(K x, int n) { St s; s.n = n; for (int d = n; d >= 1; d--) { s.a[d] = (int)(x % 32); s.b[d] = s.a[d] + d; x /= 32; } return s; }
+int adjn[26], adj[26][26];
+U rh(int v, int p) { U c[26]; int k = 0; for (int i = 0; i < adjn[v]; i++) if (adj[v][i] != p) c[k++] = rh(adj[v][i], v); sort(c, c + k); U h = 0x9e3779b97f4a7c15ULL + k; for (int i = 0; i < k; i++) h = mix(h * 31 + c[i]); return mix(h); }
+U canon(const St &s) {
+    int N = s.n + 1; for (int i = 0; i < N; i++) adjn[i] = 0;
+    for (int d = 1; d <= s.n; d++) { adj[s.a[d]][adjn[s.a[d]]++] = s.b[d]; adj[s.b[d]][adjn[s.b[d]]++] = s.a[d]; }
+    int deg[26], lv[26], nl = 0, left = N; for (int i = 0; i < N; i++) { deg[i] = adjn[i]; if (deg[i] <= 1) lv[nl++] = i; }
+    while (left > 2) { int nx[26], m = 0; left -= nl; for (int i = 0; i < nl; i++) for (int j = 0; j < adjn[lv[i]]; j++) { int w = adj[lv[i]][j]; if (--deg[w] == 1) nx[m++] = w; } nl = m; memcpy(lv, nx, sizeof(int) * m); }
+    if (nl == 1) return rh(lv[0], -1);
+    U x = rh(lv[0], lv[1]), y = rh(lv[1], lv[0]); if (x > y) swap(x, y); return mix(x * 1000003 + y);
+}
+int B, MAXV; bool LEAFONLY;
+vector<unordered_map<U, vector<K>>> lev(27);
+void push(const St &t) { auto &v = lev[t.n][canon(t)]; if ((int)v.size() >= B) return; K k = enc(t); for (K x : v) if (x == k) return; v.push_back(k); }
+void expand(const St &s) {
+    int n = s.n;
+    if (n + 2 <= MAXV) for (int p = 0; p <= n + 1; p++) {
+        St t; t.n = n + 1; U D = 0; bool ok = true;
+        for (int d = 1; d <= n; d++) { int a = s.a[d] + (s.a[d] >= p), b = s.b[d] + (s.b[d] >= p); int L = b - a; if (D >> L & 1) { ok = false; break; } D |= 1ULL << L; t.a[L] = a; t.b[L] = b; }
+        if (!ok) continue;
+        int r = 0; for (int L = 1; L <= n + 1; L++) if (!(D >> L & 1)) r = L;
+        for (int x : {p - r, p + r}) if (x >= 0 && x <= n + 1) { t.a[r] = min(x, p); t.b[r] = max(x, p); push(t); }
+    }
+    if (!LEAFONLY && n + 3 <= MAXV) { int M = n + 2;
+        for (int p = 0; p <= M; p++) for (int q = p + 1; q <= M; q++) {
+            St t; t.n = M; U D = 0; bool ok = true; int g = q - p;
+            for (int d = 1; d <= n; d++) { int a = s.a[d]; if (a >= p) a++; if (a >= q) a++; int b = s.b[d]; if (b >= p) b++; if (b >= q) b++; int L = b - a; if (L == g || (D >> L & 1)) { ok = false; break; } D |= 1ULL << L; t.a[L] = a; t.b[L] = b; }
+            if (!ok) continue;
+            int r = 0; for (int L = 1; L <= M; L++) if (!(D >> L & 1) && L != g) r = L;
+            t.a[g] = p; t.b[g] = q;
+            for (int near : {p, q}) for (int x : {near - r, near + r}) if (x >= 0 && x <= M && x != p && x != q) { t.a[r] = min(x, near); t.b[r] = max(x, near); push(t); }
+        }
+    }
+}
+int main(int argc, char **argv) {
+    B = atoi(argv[1]); MAXV = atoi(argv[2]); LEAFONLY = argc > 3;
+    static const long long TOT[27] = {0,0,1,1,2,3,6,11,23,47,106,235,551,1301,3159,7741,19320,48629,123867,317955,823065,2144505,5623756,14828074,39299897};
+    St s; s.n = 1; s.a[1] = 0; s.b[1] = 1; push(s);
+    for (int n = 1; n + 1 <= MAXV; n++) {
+        printf("%2d vertices: trees reached %9zu of %lld%s\n", n + 1, lev[n].size(), TOT[n + 1], (long long)lev[n].size() == TOT[n + 1] ? "" : "   <-- not all"); fflush(stdout);
+        for (auto &kv : lev[n]) for (K k : kv.second) expand(dec(k, n));
+        if (n >= 2) { unordered_map<U, vector<K>>().swap(lev[n - 1]); }
+    }
+}
