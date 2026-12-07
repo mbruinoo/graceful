@@ -1,0 +1,48 @@
+n=12
+   lobster                                                        trees    532 unbuildable    2  e.g. [(0, 6), (1, 0), (1, 2), (2, 3), (3, 4), (3, 5), (6, 7), (7, 8), (7, 10), (8, 9), (10, 11)]
+   lobster, no pendant P2                                         trees     82 unbuildable    0
+   no pendant P2                                                  trees     82 unbuildable    0
+   lobster, every core-leaf >=2 leaves                            trees     82 unbuildable    0
+   diam<=6                                                        trees    328 unbuildable    0
+   diam<=6, no pendant P2                                         trees     65 unbuildable    0
+   no deg-2 vertex adjacent to a leaf, and every internal has leaf trees     23 unbuildable    0
+n=13
+   lobster                                                        trees   1224 unbuildable    3  e.g. [(0, 8), (1, 0), (1, 2), (2, 3), (3, 4), (3, 6), (4, 5), (6, 7), (8, 9), (9, 10), (10, 11), (11, 12)]
+   lobster, no pendant P2                                         trees    166 unbuildable    0
+   no pendant P2                                                  trees    167 unbuildable    0
+   lobster, every core-leaf >=2 leaves                            trees    166 unbuildable    0
+   diam<=6                                                        trees    625 unbuildable    1  e.g. [(0, 10), (1, 0), (1, 2), (1, 4), (1, 6), (1, 8), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (11, 12)]
+   diam<=6, no pendant P2                                         trees    116 unbuildable    0
+   no deg-2 vertex adjacent to a leaf, and every internal has leaf trees     35 unbuildable    0
+n=14
+   lobster                                                        trees   2872 unbuildable    9  e.g. [(0, 7), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (4, 6), (7, 8), (7, 12), (8, 9), (9, 10), (9, 11), (12, 13)]
+   lobster, no pendant P2                                         trees    356 unbuildable    0
+   no pendant P2                                                  trees    360 unbuildable    0
+   lobster, every core-leaf >=2 leaves                            trees    356 unbuildable    0
+   no deg-2 vertex adjacent to a leaf, and every internal has leaf trees     63 unbuildable    0
+   diam<=6                                                        trees   1172 unbuildable    1  e.g. [(0, 5), (1, 0), (1, 2), (2, 3), (2, 4), (5, 6), (5, 8), (5, 10), (5, 12), (6, 7), (8, 9), (10, 11), (12, 13)]
+   diam<=6, no pendant P2                                         trees    207 unbuildable    0
+n=15
+   lobster                                                        trees   6739 unbuildable   25  e.g. [(0, 8), (0, 13), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (5, 7), (8, 9), (9, 10), (10, 11), (11, 12), (13, 14)]
+   lobster, no pendant P2                                         trees    749 unbuildable    0
+   no pendant P2                                                  trees    766 unbuildable    2  e.g. [(0, 7), (0, 11), (1, 0), (1, 2), (2, 3), (3, 4), (3, 5), (3, 6), (7, 8), (8, 9), (8, 10), (11, 12), (12, 13), (12, 14)]
+   lobster, every core-leaf >=2 leaves                            trees    749 unbuildable    0
+   no deg-2 vertex adjacent to a leaf, and every internal has leaf trees    102 unbuildable    0
+   diam<=6                                                        trees   2162 unbuildable    3  e.g. [(0, 6), (1, 0), (1, 2), (2, 3), (2, 4), (2, 5), (6, 7), (6, 9), (6, 11), (6, 13), (7, 8), (9, 10), (11, 12), (13, 14)]
+   diam<=6, no pendant P2                                         trees    358 unbuildable    0
+n=16
+   lobster                                                        trees  15955 unbuildable   88  e.g. [(0, 8), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (8, 9), (8, 14), (9, 10), (10, 11), (11, 12), (12, 13), (14, 15)]
+   lobster, no pendant P2                                         trees   1627 unbuildable    2  e.g. [(0, 7), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (4, 6), (7, 8), (7, 12), (8, 9), (9, 10), (9, 11), (12, 13), (12, 14), (12, 15)]
+   no pendant P2                                                  trees   1692 unbuildable    9  e.g. [(0, 7), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (4, 6), (7, 8), (7, 12), (8, 9), (9, 10), (9, 11), (12, 13), (13, 14), (13, 15)]
+   lobster, every core-leaf >=2 leaves                            trees   1627 unbuildable    2  e.g. [(0, 7), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (4, 6), (7, 8), (7, 12), (8, 9), (9, 10), (9, 11), (12, 13), (12, 14), (12, 15)]
+   no deg-2 vertex adjacent to a leaf, and every internal has leaf trees    182 unbuildable    0
+   diam<=6                                                        trees   3939 unbuildable    1  e.g. [(0, 7), (1, 0), (1, 2), (2, 3), (2, 4), (2, 5), (2, 6), (7, 8), (7, 10), (7, 12), (7, 14), (8, 9), (10, 11), (12, 13), (14, 15)]
+   diam<=6, no pendant P2                                         trees    620 unbuildable    0
+n=17
+   lobster                                                        trees  37776 unbuildable  216  e.g. [(0, 9), (1, 0), (1, 2), (2, 3), (3, 4), (3, 8), (4, 5), (5, 6), (6, 7), (9, 10), (10, 11), (11, 12), (12, 13), (12, 15), (13, 14), (15, 16)]
+   lobster, no pendant P2                                         trees   3503 unbuildable    0
+   no pendant P2                                                  trees   3726 unbuildable   20  e.g. [(0, 8), (1, 0), (1, 2), (2, 3), (3, 4), (4, 5), (4, 6), (4, 7), (8, 9), (8, 13), (9, 10), (10, 11), (10, 12), (13, 14), (14, 15), (14, 16)]
+   lobster, every core-leaf >=2 leaves                            trees   3503 unbuildable    0
+   no deg-2 vertex adjacent to a leaf, and every internal has leaf trees    310 unbuildable    0
+   diam<=6                                                        trees   7076 unbuildable    6  e.g. [(0, 8), (1, 0), (1, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (8, 9), (8, 11), (8, 13), (8, 15), (9, 10), (11, 12), (13, 14), (15, 16)]
+   diam<=6, no pendant P2                                         trees   1049 unbuildable    0

@@ -1,0 +1,13 @@
+n=2 buildable trees 1: vertex orbits 1, orbits at an end label in some buildable placement 1, trees with every orbit 1
+n=3 buildable trees 1: vertex orbits 2, orbits at an end label in some buildable placement 2, trees with every orbit 1
+n=4 buildable trees 2: vertex orbits 4, orbits at an end label in some buildable placement 4, trees with every orbit 2
+n=5 buildable trees 3: vertex orbits 9, orbits at an end label in some buildable placement 8, trees with every orbit 2
+n=6 buildable trees 6: vertex orbits 20, orbits at an end label in some buildable placement 18, trees with every orbit 4
+n=7 buildable trees 11: vertex orbits 48, orbits at an end label in some buildable placement 42, trees with every orbit 5
+n=8 buildable trees 23: vertex orbits 115, orbits at an end label in some buildable placement 101, trees with every orbit 12
+n=9 buildable trees 47: vertex orbits 286, orbits at an end label in some buildable placement 244, trees with every orbit 21
+n=10 buildable trees 106: vertex orbits 719, orbits at an end label in some buildable placement 600, trees with every orbit 46
+n=11 buildable trees 235: vertex orbits 1842, orbits at an end label in some buildable placement 1493, trees with every orbit 93
+n=12 buildable trees 547: vertex orbits 4733, orbits at an end label in some buildable placement 3781, trees with every orbit 206
+n=13 buildable trees 1290: vertex orbits 12375, orbits at an end label in some buildable placement 9667, trees with every orbit 465
+n=14 buildable trees 3122: vertex orbits 32566, orbits at an end label in some buildable placement 24928, trees with every orbit 1109

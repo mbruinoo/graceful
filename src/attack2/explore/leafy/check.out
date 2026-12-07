@@ -1,0 +1,8 @@
+n=3: nested chains 2 (2^(m-1) = 1*2 = 2), caterpillar shapes from chains 1 of 1 caterpillars; ST cases 16, GP cases 30; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=4: nested chains 4 (2^(m-1) = 2*2 = 4), caterpillar shapes from chains 2 of 2 caterpillars; ST cases 56, GP cases 104; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=5: nested chains 8 (2^(m-1) = 4*2 = 8), caterpillar shapes from chains 3 of 3 caterpillars; ST cases 176, GP cases 370; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=6: nested chains 16 (2^(m-1) = 8*2 = 16), caterpillar shapes from chains 6 of 6 caterpillars; ST cases 624, GP cases 1448; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=7: nested chains 32 (2^(m-1) = 16*2 = 32), caterpillar shapes from chains 10 of 10 caterpillars; ST cases 2374, GP cases 6098; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=8: nested chains 64 (2^(m-1) = 32*2 = 64), caterpillar shapes from chains 20 of 20 caterpillars; ST cases 9974, GP cases 28330; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=9: nested chains 128 (2^(m-1) = 64*2 = 128), caterpillar shapes from chains 36 of 36 caterpillars; ST cases 46396, GP cases 144744; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}
+n=10: nested chains 256 (2^(m-1) = 128*2 = 256), caterpillar shapes from chains 72 of 72 caterpillars; ST cases 238708, GP cases 809378; failures {'IC': 0, 'END': 0, 'CH': 0, 'AL': 0, 'ST': 0, 'GP': 0, 'RC': 0}

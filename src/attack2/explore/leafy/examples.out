@@ -1,0 +1,11 @@
+placement [(1, 2), (1, 3), (0, 3)] removable leaves {2: (1, 1), 0: (3, 3)}
+  gap 0 (between old labels -1 and 0), length 4, new leaf on old label 3 -> [(2, 3), (2, 4), (1, 4), (0, 4)]
+  gap 1 (between old labels 0 and 1), length 3, new leaf on old label 3 -> [(2, 3), (2, 4), (1, 4), (0, 4)]
+  gap 2 (between old labels 1 and 2), length 1, new leaf on old label 1 -> [(1, 2), (1, 3), (1, 4), (0, 4)]
+  gap 2 (between old labels 1 and 2), length 1, new leaf on old label 2 -> [(2, 3), (1, 3), (1, 4), (0, 4)]
+  gap 3 (between old labels 2 and 3), length 2, new leaf on old label 1 -> [(1, 2), (1, 3), (1, 4), (0, 4)]
+  gap 4 (between old labels 3 and 4), length 4, new leaf on old label 0 -> [(1, 2), (1, 3), (0, 3), (0, 4)]
+RL (removable leaf): smallest n=4, placement [(0, 1), (0, 2), (0, 3)], vertex 2 cannot receive; removable leaves [1, 2, 3]
+NL (other leaf): smallest n=5, placement [(0, 1), (2, 4), (0, 3), (0, 4)], vertex 3 cannot receive; removable leaves [2]
+NB (neighbour of 0 or m): smallest n=6, placement [(3, 4), (0, 2), (1, 4), (0, 4), (0, 5)], vertex 4 cannot receive; removable leaves [2, 5]
+I (other internal): smallest n=6, placement [(1, 2), (3, 5), (1, 4), (0, 4), (0, 5)], vertex 1 cannot receive; removable leaves [3]

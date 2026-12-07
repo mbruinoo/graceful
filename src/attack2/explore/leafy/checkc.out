@@ -1,0 +1,11 @@
+n=3 placements 2 nested chains 2 (2^(m-1)=2) ST cases 16 GP cases 30 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=4 placements 4 nested chains 4 (2^(m-1)=4) ST cases 56 GP cases 104 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=5 placements 12 nested chains 8 (2^(m-1)=8) ST cases 176 GP cases 370 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=6 placements 40 nested chains 16 (2^(m-1)=16) ST cases 624 GP cases 1448 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=7 placements 164 nested chains 32 (2^(m-1)=32) ST cases 2374 GP cases 6098 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=8 placements 752 nested chains 64 (2^(m-1)=64) ST cases 9974 GP cases 28330 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=9 placements 4020 nested chains 128 (2^(m-1)=128) ST cases 46396 GP cases 144744 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=10 placements 23576 nested chains 256 (2^(m-1)=256) ST cases 238708 GP cases 809378 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=11 placements 155632 nested chains 512 (2^(m-1)=512) ST cases 1345234 GP cases 4931244 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=12 placements 1112032 nested chains 1024 (2^(m-1)=1024) ST cases 8284800 GP cases 32548598 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0
+n=13 placements 8733628 nested chains 2048 (2^(m-1)=2048) ST cases 55277470 GP cases 231797238 failures: AL=0 CH=0 END=0 GP=0 IC=0 RC=0 ST=0

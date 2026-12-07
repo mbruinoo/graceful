@@ -1,0 +1,13 @@
+n=2 buildable 1: W on a path 1, W+{0,m} on a path 1
+n=3 buildable 2: W on a path 2, W+{0,m} on a path 2
+n=4 buildable 4: W on a path 4, W+{0,m} on a path 4
+n=5 buildable 10: W on a path 10, W+{0,m} on a path 10
+n=6 buildable 26: W on a path 26, W+{0,m} on a path 26
+n=7 buildable 76: W on a path 76, W+{0,m} on a path 76
+n=8 buildable 224: W on a path 224, W+{0,m} on a path 222  first exception: 2-3 4-6 2-5 1-5 0-5 0-6 0-7
+n=9 buildable 694: W on a path 692, W+{0,m} on a path 686  first exception: 4-5 1-3 2-5 2-6 2-7 2-8 1-8 0-8
+n=10 buildable 2148: W on a path 2138, W+{0,m} on a path 2110  first exception: 2-3 2-4 5-8 2-6 2-7 1-7 0-7 0-8 0-9
+n=11 buildable 6826: W on a path 6778, W+{0,m} on a path 6670  first exception: 2-3 2-4 6-9 3-7 5-10 2-8 1-8 0-8 0-9 0-10
+n=12 buildable 21580: W on a path 21374, W+{0,m} on a path 20976  first exception: 2-3 4-6 7-10 5-9 4-9 2-8 2-9 1-9 0-9 0-10 0-11
+n=13 buildable 69270: W on a path 68448, W+{0,m} on a path 67126  first exception: 3-4 5-7 5-8 6-10 4-9 4-10 5-12 3-11 2-11 1-11 1-12 0-12
+n=14 buildable 221404: W on a path 218376, W+{0,m} on a path 213796  first exception: 12-13 5-7 1-4 2-6 2-7 2-8 2-9 2-10 3-12 2-12 0-11 1-13 0-13

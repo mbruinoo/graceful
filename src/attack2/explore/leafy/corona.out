@@ -1,0 +1,7 @@
+n0=2: placements 1, corona-completable 1; trees 1, with some completable placement 1, with all placements completable 1
+n0=3: placements 2, corona-completable 2; trees 1, with some completable placement 1, with all placements completable 1
+n0=4: placements 4, corona-completable 4; trees 2, with some completable placement 2, with all placements completable 2
+n0=5: placements 12, corona-completable 12; trees 3, with some completable placement 3, with all placements completable 3
+n0=6: placements 40, corona-completable 38; trees 6, with some completable placement 6, with all placements completable 5
+n0=7: placements 164, corona-completable 98; trees 11, with some completable placement 11, with all placements completable 2
+n0=8: placements 752, corona-completable 432; trees 23, with some completable placement 23, with all placements completable 4

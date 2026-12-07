@@ -1,0 +1,14 @@
+n=2 buildable 1 FT 1 shapes 1 shapes-with-FT 1 | twin lemma checks 0 failures 0
+n=3 buildable 2 FT 2 shapes 1 shapes-with-FT 1 | twin lemma checks 4 failures 0
+n=4 buildable 4 FT 4 shapes 2 shapes-with-FT 2 | twin lemma checks 10 failures 0
+n=5 buildable 10 FT 8 shapes 3 shapes-with-FT 3 | twin lemma checks 26 failures 0
+n=6 buildable 26 FT 18 shapes 6 shapes-with-FT 6 | twin lemma checks 72 failures 0
+n=7 buildable 76 FT 36 shapes 11 shapes-with-FT 10 | twin lemma checks 210 failures 0
+n=8 buildable 224 FT 78 shapes 23 shapes-with-FT 20 | twin lemma checks 634 failures 0
+n=9 buildable 694 FT 162 shapes 47 shapes-with-FT 36 | twin lemma checks 1962 failures 0
+n=10 buildable 2148 FT 340 shapes 106 shapes-with-FT 72 | twin lemma checks 6154 failures 0
+n=11 buildable 6826 FT 698 shapes 235 shapes-with-FT 136 | twin lemma checks 19526 failures 0
+n=12 buildable 21580 FT 1454 shapes 547 shapes-with-FT 272 | twin lemma checks 62288 failures 0
+n=13 buildable 69270 FT 2980 shapes 1290 shapes-with-FT 528 | twin lemma checks 199736 failures 0
+n=14 buildable 221404 FT 6126 shapes 3122 shapes-with-FT 1056 | twin lemma checks 641962 failures 0
+n=15 buildable 714664 FT 12498 shapes 7628 shapes-with-FT 2080 | twin lemma checks 2069476 failures 0
