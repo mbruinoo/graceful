@@ -2209,3 +2209,6 @@ Next: (64) read the four sessions; (65) jump rule: characterise shape-preserving
 * Referees launched: BF (opus), BG (sonnet) on JUMP.md; BH (opus), BI (sonnet) on the branchy report. BE returned on the window bound (correct after an edge-case fix; leaf lemma and Theorem R no gap); second referee for it not yet launched. Runs 73.
 Next: (69) contraction of the length-1 bracket: exact rule, and does the core stay unique with it; (70) jump rule with the tree shape held fixed; (71) "bounded slides between shortenings": measure the maximum over all placements n <= 10.
 * (97, cont.) `jumpdepth.py`: every stuck placement with n <= 9 needs at most 2 jumps before a leaf is removable (1: 2, 4, 26, 158, 1026; 2: 0, 0, 4, 8, 84). Conjecture J (bounded jumps) recorded in JUMP.md §6.
+
+### (98) Referees BF and BG: diamond lemma, core theorem, jump rule -> Proved, README §15 (7 Dec)
+Both found no gap, each with own code on every placement n <= 9. Fixes applied: lemma holds for m >= 2; u stays a leaf because it is not adjacent to v; the single bracket counts as stuck; the jump rule is stated as sufficient only. Conjecture J recorded in README.

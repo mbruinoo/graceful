@@ -31,7 +31,9 @@ Every result so far is one cell of the same small grid. A cell is named by four 
 | `± * 1,2` up and down | closes 37 of 58 spider holes (21..30); dumbbell with a scaffold | Observation | moves/updown.out | search |
 | `− 0 bundle` | bundles are rigid, only one leaf comes off | Fails | moves/shrink.py | search |
 | `= * bracket` slide | islands of the slide graph | Observation | README §8 | brackets |
-| `=` merged with `±` | running | — | moves/treeud_jump.out | search |
+| `=` then `− * 1` | jump rule: defect-1 leaf, offending bracket re-placed on a red-blue pair | Proved (sufficient) | README §15, moves/JUMP.md | brackets |
+| `− * 1` repeated | unique core, order does not matter | Proved | Diamond lemma | brackets |
+| `+ * 1,2` with `=` | builds the dumbbell and every spider hole tested to 28 vertices | Observation | moves/treeud_jump.out | search |
 | `× 0 1` scaling | multiply labels by k, fill with leaves at 0 (from fresh-eyes 1) | not yet used | blind/REPORT_v1.md | pairs |
 
 **Empty cells (nothing tried yet):** `+ u 3`, `+ u mix`; `− u` anything; `− 0 L` for one whole leg with a

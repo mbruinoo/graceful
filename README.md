@@ -1657,6 +1657,43 @@ vertices): the share of placements from which neither a leaf nor a pendant
 path of two edges can be removed is 0, 0, 10, 15, 19, 24, 29 % at
 `n = 4 … 10`.
 
+**Diamond lemma and cores (Proved).** If `u ≠ v` are two removable leaves of
+a graceful placement with `m ≥ 2` brackets, then `u` is still a removable
+leaf after `v` is removed, and the two orders of removal give the same
+placement. Hence **every graceful placement has a unique core**: remove
+removable leaves in any order, stopping at a single bracket; the placement
+reached does not depend on the order. The *stuck* placements (no removable
+leaf; the single bracket counts as stuck) are exactly the cores, and a
+placement can be built from one bracket by adding leaves if and only if its
+core is the single bracket.
+*Picture.* Closing the cell of `v` shortens exactly the brackets longer than
+`v`'s own and keeps the left-to-right order, so every bracket stays on the
+same side of `u`, and the "longer brackets over, shorter ones clear" test
+for `u` survives. Every placement is a core plus a word of leaf insertions.
+**Jump rule (Proved; a sufficient condition).** For a leaf `v` with bracket
+length `r`, its *defect* is the number of other brackets on the wrong side
+(longer than `r` but not over `v`, or shorter but over `v`). Let `v` have
+defect 1 and let the offending bracket have length `d`. Cut it; the tree
+falls into two parts. If two labels at distance `d`, one in each part,
+neither equal to `v`, straddle `v` when `d > r` and do not straddle `v` when
+`d < r`, then moving the bracket onto them gives a graceful placement in
+which `v` is removable.
+*Refereeing:* `src/attack2/explore/moves/JUMP.md`; referees BF
+(`explore/referee_jump_BF`, 11,824 ordered pairs, 2,390 rule jumps) and BG
+(`explore/referee_jump_BG`), each with its own code on every tree placement
+with at most 9 vertices, found no gap. The diamond property and
+order-independence were first seen experimentally by a context-free session
+(`src/attack2/explore/blind/REPORT_v5.md`). Elementary; literature not
+searched; not claimed new.
+*Observation* (every tree placement, `n = 5 … 9` vertices; `moves/core.out`,
+`jumprule.out`, `jumpdepth.out`): stuck placements number 2, 4, 30, 166,
+1110; a leaf of defect 1 exists in 2, 4, 30, 156, 1022 of them; the rule
+frees 2, 2, 20, 106, 802; some single jump frees 2, 4, 26, 158, 1026; two
+jumps free every one. **Conjecture J.** A bounded number of bracket jumps
+always produces a removable leaf (evidence: two suffice for `n ≤ 9`). Jumps
+usually change the tree, so this concerns the network of all placements,
+not a fixed tree.
+
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
 `src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees

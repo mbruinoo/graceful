@@ -5,9 +5,9 @@ add or remove a single leaf (open or close one cell), or move one bracket along 
 Lemma LR (README §15): a leaf v with bracket length r is *removable* iff the brackets passing strictly over v are
 exactly the brackets longer than r.
 
-## 1. Diamond lemma (argument below; awaiting referees)
+## 1. Diamond lemma (Proved; referees BF, BG)
 
-**If u and v are two removable leaves of the same placement (m ≥ 3), then after removing v, u is still a removable leaf;
+**If u and v are two removable leaves of the same placement (m ≥ 2), then after removing v, u is still a removable leaf;
 and removing u then v gives the same placement as removing v then u.**
 
 *Argument.* Let r_u, r_v be their bracket lengths. Closing the cell v keeps the left-to-right order of all other
@@ -25,7 +25,7 @@ brackets over v, which by Lemma LR are those longer than r_v.
 r_u = r_v cannot occur: different leaves have different brackets. Both orders give the placement induced on the
 surviving points, relabelled in order.) ∎
 
-## 2. Core theorem (consequence; awaiting referees)
+## 2. Core theorem (Proved; referees BF, BG)
 
 **Every graceful placement has a unique core: remove removable leaves in any order until none is left, stopping at a single bracket; the
 placement reached does not depend on the order.** (Each step lowers the size, and by the diamond lemma any two first steps
@@ -47,7 +47,7 @@ not over v, or shorter than r but over v. Removable = defect 0.
 156/166, 1022/1110 cases (n = 5..9), and 2 in the rest. So a stuck placement is almost always ONE bracket away from
 having a removable leaf.
 
-## 4. Jump rule (a sufficient condition; awaiting referees)
+## 4. Jump rule (Proved, a sufficient condition; referees BF, BG)
 
 **Let v be a leaf of defect 1, with bracket length r, and let its one offending bracket have length d and sit at
 [a, a+d]. Cut that bracket: the tree falls into two parts. If there are labels a', a'+d, one in each part, neither
