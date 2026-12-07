@@ -1612,6 +1612,12 @@ Open: derive the mirrors' end constants.
 * README §15: Corollary added (one leg of length m plus k legs of length 2 is graceful for 2m+1 ≤ k ≤ 4m+2; every k at m = 1, 2). Not searched for in the literature; a search was offered to the author, not yet approved.
 * Launched (sonnet): referee PP on the split bound T ≥ m + k/2 (second check; JJ was the first). Result pending.
 
+### Between units, 7 Dec (7)
+
+* Helper window returned (`src/attack2/explore/window/REPORT.md`): the window is half closed. Family E(m,u): explicit block for every even k = 4m+2+2u, 0 ≤ u ≤ m+1 (two mirror combs + a CP(m,u) core); family R3: k = 6m+3. Open: odd k = 4m+3, 4m+5, …, 6m+1 (m values per m); solver blocks exist at m = 3, 6, 7 for k = 4m+3, period-3 comb structure. Dead ends recorded in the report.
+* Own check (`explore/newshape/own_window.py 150`, independent checker): 11,775 blocks, 0 failures.
+* Launched referees QQ (opus), RR (sonnet) on families E and R3. Status until they report: awaiting referees.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1639,3 +1645,4 @@ Open: derive the mirrors' end constants.
 19. After unit 35: (i) why44/PROOF.md -> two referees -> README Theorem W; (ii) topblock5, cpsum, spiderEq5 returns; (iii) n = 48 result -> state smallest counterexample; (iv) split bound T ≥ m + k/2 needs a second referee (cheap); (v) window 4m+3..6m+4 direct construction; (vi) hand argument at L = 44.
 20. After unit 36: (i) MM -> README Theorem W (Proved modulo listed computations; apply LL's six minor points to PROOF.md); (ii) last two n = 48 cases -> README: (44,2,1) is the smallest counterexample; (iii) window, topblock5, spiderEq5 returns; (iv) if the window closes: Theorem 'top block for every m and k ≥ 2m+1' and the consequence for Conjecture TB restricted to legs of length 2; then legs of length 3 and mixed.
 21. After unit 37: (i) window, topblock5, spiderEq5 returns; (ii) referee PP on the split bound; (iii) if the author says so, one literature unit: is 'one leg of length m plus k legs of length 2' already known graceful (spiders with many legs of two lengths), Theorem W, stacking vs Skolem/Langford; (iv) same end-to-end check for the upper half 3m+3..4m+2.
+22. After the window return: (i) QQ, RR -> README §15 (even k and 6m+3 in the window); (ii) odd k in [4m+3, 6m+1]: new helper (E-like frame with one outlier, R3 deformed, per-residue m mod 3 templates); (iii) corollary then extends to every even k ≥ 4m+2 by insertion? check what insertion gives with only even window cases.

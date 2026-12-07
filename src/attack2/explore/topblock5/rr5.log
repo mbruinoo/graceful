@@ -10,3 +10,5 @@ round 0 5:1:65 k 63 found 47.0
 round 0 5:1:68 k 66 timeout 180.2
 round 0 5:1:71 k 69 timeout 181.8
 round 0 5:1:74 k 72 found 43.5
+round 0 5:1:77 k 75 timeout 180.2
+round 0 5:1:80 k 78 timeout 180.1

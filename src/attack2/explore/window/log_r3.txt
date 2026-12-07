@@ -1,0 +1,1 @@
+R3 (k = 6m+3): checked m = 1..300, failures: []

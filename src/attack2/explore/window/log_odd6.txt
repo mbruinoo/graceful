@@ -1,0 +1,19 @@
+m 6 k 27 pieces 10.0 
+  beta (P->X differences):
+    e 29..29 (len 1) -> x 7..7 step 0  diffs 22..22
+    e 34..34 (len 1) -> x 10..10 step 0  diffs 24..24
+    e 37..38 (len 2) -> x 12..11 step -1  diffs 25..27
+    e 39..40 (len 2) -> x 9..8 step -1  diffs 30..32
+    e 41..42 (len 2) -> x 20..19 step -1  diffs 21..23
+    e 43..44 (len 2) -> x 17..16 step -1  diffs 26..28
+    e 45..46 (len 2) -> x 14..13 step -1  diffs 31..33
+    e 50..50 (len 1) -> x 15..15 step 0  diffs 35..35
+  alpha (P<-X sums):
+    e 29..29 (len 1) -> x 20..20 step 0  sums 49..49
+    e 34..34 (len 1) -> x 13..13 step 0  sums 47..47
+    e 37..39 (len 3) -> x 15..17 step 1  sums 52..56
+    e 40..40 (len 1) -> x 19..19 step 0  sums 59..59
+    e 41..42 (len 2) -> x 7..9 step 2  sums 48..51
+    e 43..45 (len 3) -> x 10..12 step 1  sums 53..57
+    e 46..46 (len 1) -> x 14..14 step 0  sums 60..60
+    e 50..50 (len 1) -> x 8..8 step 0  sums 58..58
