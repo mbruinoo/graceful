@@ -1,0 +1,70 @@
+n=4 buildable 4, every vertex receivable in 2
+   E(0 or m)                        8 /         8
+   T(has removable leaf)            2 /         2
+   RL(removable leaf)               4 /         6
+   NL(other leaf)                   0 /         0
+   NB(nbr of 0/m)                   0 /         0
+   I(other internal)                0 /         0
+n=5 buildable 10, every vertex receivable in 2
+   E(0 or m)                       20 /        20
+   T(has removable leaf)            6 /         6
+   RL(removable leaf)              10 /        18
+   NL(other leaf)                   2 /         4
+   NB(nbr of 0/m)                   2 /         2
+   I(other internal)                0 /         0
+n=6 buildable 26, every vertex receivable in 4
+   E(0 or m)                       52 /        52
+   T(has removable leaf)           20 /        20
+   RL(removable leaf)              24 /        52
+   NL(other leaf)                   8 /        18
+   NB(nbr of 0/m)                   8 /        10
+   I(other internal)                2 /         4
+n=7 buildable 76, every vertex receivable in 4
+   E(0 or m)                      152 /       152
+   T(has removable leaf)           64 /        64
+   RL(removable leaf)              64 /       158
+   NL(other leaf)                  32 /        92
+   NB(nbr of 0/m)                  28 /        40
+   I(other internal)               14 /        26
+n=8 buildable 224, every vertex receivable in 4
+   E(0 or m)                      448 /       448
+   T(has removable leaf)          212 /       212
+   RL(removable leaf)             160 /       482
+   NL(other leaf)                 114 /       372
+   NB(nbr of 0/m)                  90 /       150
+   I(other internal)               62 /       128
+n=9 buildable 694, every vertex receivable in 6
+   E(0 or m)                     1388 /      1388
+   T(has removable leaf)          682 /       682
+   RL(removable leaf)             430 /      1514
+   NL(other leaf)                 402 /      1544
+   NB(nbr of 0/m)                 320 /       544
+   I(other internal)              268 /       574
+n=10 buildable 2148, every vertex receivable in 8
+   E(0 or m)                     4296 /      4296
+   T(has removable leaf)         2250 /      2250
+   RL(removable leaf)            1124 /      4766
+   NL(other leaf)                1366 /      5922
+   NB(nbr of 0/m)                1018 /      1890
+   I(other internal)             1012 /      2356
+n=11 buildable 6826, every vertex receivable in 10
+   E(0 or m)                    13652 /     13652
+   T(has removable leaf)         7300 /      7300
+   RL(removable leaf)            3062 /     15230
+   NL(other leaf)                4628 /     22940
+   NB(nbr of 0/m)                3516 /      6614
+   I(other internal)             3838 /      9350
+n=12 buildable 21580, every vertex receivable in 14
+   E(0 or m)                    43160 /     43160
+   T(has removable leaf)        24054 /     24054
+   RL(removable leaf)            8142 /     48636
+   NL(other leaf)               15426 /     85130
+   NB(nbr of 0/m)               11162 /     22450
+   I(other internal)            13732 /     35530
+n=13 buildable 69270, every vertex receivable in 16
+   E(0 or m)                   138540 /    138540
+   T(has removable leaf)        78246 /     78246
+   RL(removable leaf)           22544 /    156576
+   NL(other leaf)               51142 /    317122
+   NB(nbr of 0/m)               37908 /     76918
+   I(other internal)            49268 /    133108

@@ -1249,8 +1249,10 @@ deal.* With Skolem triples (Classical) the copies split in steps of 6, e.g.
 (using the length-2 rule below for `{2^6}`).
 *Refereeing:* helper's proof; coordinator's own build from the statement
 (6,000 glued deals); referees RR and SS found no gap, each with its own code
-(`src/attack2/explore/spiderMix/REPORT.md`, `referee_splitfat_RR`,
-`referee_splitfat_SS`).
+(`src/attack2/explore/spiderMix/REPORT.md`, `referee_splitfat_RR`, `referee_splitfat_SS`). Close to Bell–Cummins
+2019, Thm 3.1, which allows different graphs in one collection but needs
+equal edge counts and matching bipartition data; the split into symmetric
+self-similar blocks was not found (`src/attack2/explore/lit4/REPORT.md`).
 
 **Gluing alone cannot reach every spider (Proved; same referees).** A gluing
 of the kind in Theorems 13 and 13A produces `M = m + (2m+1)n` edges, so
@@ -1411,7 +1413,10 @@ legs of length 2 (Theorem 15.1), or of an odd number `k ≥ 2m+1` of legs of
 length 3 (Theorem 15.2), sits on top of it by the definition of a top block.
 Every ingredient has two referees. *Observation:* one instance rebuilt and
 checked from the definition (legs 5, 5 and 21 legs of length 2, 53
-vertices). **Literature status (7 Dec 2026): not found.** Checked against
+vertices). **Literature status (7 Dec 2026):** as graceful trees, the least case
+(`k = 8K+1`, resp. `10K+1`) is Classical for exactly 2m+1 equal arms and
+no leaves (Bell–Cummins 2019, Thm 3.1); the valid deals and the larger
+`k` were not found. Checked against
 Gallian's survey (28th edition, 2025, §2.1), Bahls–Lake–Wertheim 2010 (leg
 lengths must differ by at most one, or all but one leg), Shan–Zhong 2026 (at
 most three legs longer than 2), Panpa et al. (at most five legs);
@@ -1639,7 +1644,10 @@ with corrections appended; referees BC (`explore/referee_bp_BC`, 273 + 2,184
 blocks rebuilt, rows checked symbolically; supplied the hypothesis
 `min S ≥ h+1`) and BD (`explore/referee_bp_BD`, 264 blocks) found no gap,
 each with its own code. The gap-exactly-`b` case is the fattening map of
-Theorem 13. Literature not searched; not claimed new. The same report's
+Theorem 13. Widening with spacing exactly `b` is Bell–Cummins 2019,
+Lemma 2.3, and the `b = 2m+1`, `a = 0` cases of BP3 and BP4 are their
+Thm 3.1; spacing above `b`, the leaf filler and the iff in BP3 were not
+found (`src/attack2/explore/lit4/REPORT.md`). The same report's
 window bound, Theorem R, Theorems FR and FR6 are **not** refereed yet.
 
 **Lemma LR (when a leaf comes off; Proved).** In a graceful placement with

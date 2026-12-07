@@ -10,3 +10,8 @@ n=10: placements 23576; by total jumps: 0:2148 1:8142 2:9398 3:3534 4:352 5:2; t
 n=11: placements 155632; by total jumps: 0:6826 1:35348 2:63290 3:42436 4:7528 5:202 6:2; trees 235; least total jumps per tree: 0:235
 n=12: placements 1112032; by total jumps: 0:21580 1:146102 2:377346 3:415268 4:142700 5:8966 6:70; trees 551; least total jumps per tree: 0:547 1:4
 n=13: placements 8733628; by total jumps: 0:69270 1:588932 2:2074264 3:3467572 4:2185808 5:340050 6:7692 7:38 8:2; trees 1301; least total jumps per tree: 0:1290 1:11
+n=14: placements 73547332; by total jumps: 0:221404 1:2295426 2:10512896 3:25000136 4:26278636 5:8697646 6:537760 7:3428; trees 3159; least total jumps per tree: 0:3122 1:37
+
+real	19m18.108s
+user	15m44.239s
+sys	0m15.176s

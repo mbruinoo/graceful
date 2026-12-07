@@ -1,0 +1,14 @@
+n=2 shapes 1 by least cost: 0:1
+n=3 shapes 1 by least cost: 0:1
+n=4 shapes 2 by least cost: 0:2
+n=5 shapes 3 by least cost: 0:3
+n=6 shapes 6 by least cost: 0:6
+n=7 shapes 11 by least cost: 0:10 2:1
+n=8 shapes 23 by least cost: 0:21 1:1 2:1
+n=9 shapes 47 by least cost: 0:42 1:3 2:2
+n=10 shapes 106 by least cost: 0:91 1:9 2:5 5:1
+n=11 shapes 235 by least cost: 0:190 1:28 2:9 3:3 4:1 5:3 6:1
+n=12 shapes 547 by least cost: 0:422 1:83 2:21 3:6 4:3 5:7 6:4 7:1
+n=13 shapes 1290 by least cost: 0:930 1:237 2:60 3:20 4:11 5:12 6:13 7:6 8:1
+n=14 shapes 3122 by least cost: 0:2074 1:652 2:204 3:64 4:41 5:29 6:34 7:13 8:9 9:2
+n=15 shapes 7628 by least cost: 0:4634 1:1751 2:618 3:211 4:130 5:95 6:81 7:50 8:45 9:11 10:2

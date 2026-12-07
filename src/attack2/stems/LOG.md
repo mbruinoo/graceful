@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 83** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 84** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2261,3 +2261,8 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * README citation edits applied: Bell–Cummins 2019 at Theorem 13 (Novelty), Corollary 15.5, Lemma G, Theorem F; Lemma LR literature line; "Proved" capitalised at Theorem 13. Still to apply from the helper's list: Theorem 13A, 15.4, BP, lines for M/A1/P/C/LB/PW.
 * Launched: referee BJ (opus) on the carry-0 proofs (`explore/zero/REPORT.md` §2). Still running: leafy-family helper. `route 14` still computing (6.5 GB).
 * Next: (79) seeds at n = 14 (after the route run frees memory): do new seeds appear? (80) second referee for carry-0 after BJ; (81) apply the remaining citation edits; (82) leafy helper's theorem → referees.
+
+### (109) n = 14 route row; usage reading (7 Dec, about 21:00 UTC)
+* Usage reading from the author's screenshot: 64% of the weekly limit used; Fable at 47% of its allowance (allowance = up to 50% of the weekly limit); resets Thursday 2:00 AM; "on track". Author: "keep going!".
+* `route.out` n = 14 (19 min, 6.5 GB): 73,547,332 placements; by total jumps 0: 221,404; 1: 2,295,426; 2: 10,512,896; 3: 25,000,136; 4: 26,278,636; 5: 8,697,646; 6: 537,760; 7: 3,428. Per tree: 3122 need 0, 37 need 1. Worst placement 7 (it was 8 at n = 13, for two placements). Observation: every tree on n ≤ 14 vertices is built with at most ONE jump in total.
+* Remaining citation edits applied (15.4, BP, 13A). `coresize 14` running.
