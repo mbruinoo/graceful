@@ -1462,6 +1462,32 @@ this); Barrientos–Minion, pendant copies of `P_3` for the weaker
 ρ-labellings; Dumitru–Nacu 2026, many leaves around fixed legs. Not claimed
 new.
 
+**Theorem M (mixed bundles of legs of length 2 and 3; Proved).** For every
+offset `m ≥ 0` and every split `a + b = 2m+1` with `a, b ≥ 0`, there is an
+explicit top block at offset `m` made of `a` legs of length 2 and `b` legs
+of length 3. **Theorem A1 (Proved).** For every `m ≥ 0` and every even
+`b ≥ 2m`, one leg of length 2 together with `b` legs of length 3 is a top
+block at offset `m`. So, as in Corollary 15.5: a graceful tree with `m`
+edges stays graceful after hanging, at the vertex labelled 0, any mix of
+`2m+1` legs of lengths 2 and 3, or one leg of length 2 with any even number
+`b ≥ 2m` of legs of length 3. (A1 covers the even counts that legs of length
+3 alone leave open, at the cost of one leg of length 2; it says nothing
+about legs of length 3 alone.)
+*Picture.* Theorem M: the second label of each leg sits in the window
+`2m+1 + [−m, m]`; the 3-legs take a comb of displacements and the 2-legs
+the rest, and a `CP(m, s)` solution (above) is exactly a permutation with
+the leftover displacements. A1: take the family-O block of Theorem 15.2
+and cut the top vertex off one leg (the *top cut*: a leg `(H, x, y)` with
+`H − x = y` and `H` the top label becomes the 2-leg `(y, x)`).
+Further explicit mixes with more than `2m+1` legs (Theorem B and the ladder
+line, by extending 2-legs at the bottom) are in the report.
+*Refereeing:* helper's proofs in `src/attack2/explore/mixed23/REPORT.md`
+(with corrections appended); own build `newshape/own_mixed.py`; referees AU
+(`referee_mixed23_AU`, `m ≤ 150`) and AX (`referee_mixed23_AX`, `m ≤ 40`)
+found no gap, each with its own code. Literature not searched; not claimed
+new. *Observation:* for lengths 2 and 3 and `m ≤ 5`, the coin bound is the
+only obstruction found to a mixed block.
+
 **Theorem LB (legs of length 4 and 5; Proved).** For `L = 4` and `L = 5`
 and every offset `m ≥ 0` there is a top block of `k = 2m+2` legs and of
 `k = 2m+3` legs of length `L`. So, as in Corollary 15.5: any graceful tree

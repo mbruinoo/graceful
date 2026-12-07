@@ -216,3 +216,10 @@ So `(a, b, c)` blocks follow from `(a, b)` blocks and never change the parity of
 5. §6, m=6, k=12: the two blocks from unstored CP-SAT runs are withdrawn until stored.
 6. Status is "awaiting second referee", not Proved.
 7. Theorem A1 goes around the even case for attaching legs; it says nothing about even k for legs of length 3 alone.
+
+## After second referee (AX, 7 Dec): no gap found by either referee
+
+8. Ladder line: state the range `1 ≤ j ≤ m+1`.
+9. Theorem B: `(a0, b0) = (a+j, b−j)` are the counts before extending; the `j` extensions turn `j` 2-legs into 3-legs, giving the final `(a, b)`.
+
+**Status: Lemma D, Theorem M, Theorem A1, Lemma T, the bottom extension, Theorem B and the ladder line are Proved; M and A1 are entered in README §15.**
