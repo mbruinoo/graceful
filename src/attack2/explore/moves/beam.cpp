@@ -22,7 +22,7 @@ U canonAdj(int N) {
     if (nl == 1) return rh(lv[0], -1);
     U x = rh(lv[0], lv[1]), y = rh(lv[1], lv[0]); if (x > y) swap(x, y); return mix(x * 1000003 + y);
 }
-int B, MAXV; bool LEAFONLY; bool RESTRICT = false; unordered_set<U> allowed;
+int B, MAXV; bool LEAFONLY; bool RESTRICT = false; bool LEG3 = false; unordered_set<U> allowed;
 vector<unordered_map<U, vector<K>>> lev(27);
 void push(const St &t) { U c = canon(t); if (RESTRICT && !allowed.count(c)) return; auto &v = lev[t.n][c]; if ((int)v.size() >= B) return; K k = enc(t); if (B >= 1000000) { static unordered_set<U> big; U h = mix((U)k) ^ mix((U)(k >> 64) + t.n * 0x9e37ULL); if (!big.insert(h).second) return; v.push_back(k); return; } for (K x : v) if (x == k) return; v.push_back(k); }
 void expand(const St &s) {
@@ -44,10 +44,24 @@ void expand(const St &s) {
             for (int near : {p, q}) for (int x : {near - r, near + r}) if (x >= 0 && x <= M && x != p && x != q) { t.a[r] = min(x, near); t.b[r] = max(x, near); push(t); }
         }
     }
+    if (LEG3 && n + 4 <= MAXV) { int M = n + 3;
+        for (int p = 0; p <= M; p++) for (int q = p + 1; q <= M; q++) for (int r3 = q + 1; r3 <= M; r3++) {
+            St t; t.n = M; U D = 0; bool ok = true;
+            for (int d = 1; d <= n; d++) { int a = s.a[d]; if (a >= p) a++; if (a >= q) a++; if (a >= r3) a++; int b = s.b[d]; if (b >= p) b++; if (b >= q) b++; if (b >= r3) b++; int L = b - a; if (D >> L & 1) { ok = false; break; } D |= 1ULL << L; t.a[L] = a; t.b[L] = b; }
+            if (!ok) continue;
+            int c[3] = {p, q, r3}; int perm[6][3] = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+            for (auto &pm : perm) { int c1 = c[pm[0]], c2 = c[pm[1]], c3 = c[pm[2]]; int l2 = abs(c1 - c2), l3 = abs(c2 - c3);
+                if (l2 == l3 || (D >> l2 & 1) || (D >> l3 & 1)) continue;
+                int r = 0; for (int L = 1; L <= M; L++) if (!(D >> L & 1) && L != l2 && L != l3) r = L;
+                for (int x : {c1 - r, c1 + r}) if (x >= 0 && x <= M && x != p && x != q && x != r3) {
+                    St u = t; u.a[l2] = min(c1, c2); u.b[l2] = max(c1, c2); u.a[l3] = min(c2, c3); u.b[l3] = max(c2, c3); u.a[r] = min(x, c1); u.b[r] = max(x, c1); push(u); } }
+        }
+    }
 }
 int main(int argc, char **argv) {
     B = atoi(argv[1]); MAXV = atoi(argv[2]); LEAFONLY = argc > 3 && argv[3][0] == 'x';
     static const long long TOT[27] = {0,0,1,1,2,3,6,11,23,47,106,235,551,1301,3159,7741,19320,48629,123867,317955,823065,2144505,5623756,14828074,39299897};
+    LEG3 = getenv("LEG3") != 0;
     if (getenv("TARGET")) {   // restrict to the prunings of one target tree (remove leaves repeatedly): exact when B is huge
         RESTRICT = true; istringstream is(getenv("TARGET")); vector<pair<int,int>> E; int a, b, N = 0; while (is >> a >> b) { E.push_back({a, b}); N = max(N, max(a, b) + 1); }
         set<unsigned> seen; vector<unsigned> q = {(1u << N) - 1}; seen.insert(q[0]);

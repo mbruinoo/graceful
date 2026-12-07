@@ -1,0 +1,19 @@
+target: 19 vertices, 299 subtrees, 54 shapes allowed
+ 2 vertices: shapes reached 1, labellings 1
+ 3 vertices: shapes reached 1, labellings 1
+ 4 vertices: shapes reached 2, labellings 2
+ 5 vertices: shapes reached 2, labellings 5
+ 6 vertices: shapes reached 3, labellings 11
+ 7 vertices: shapes reached 4, labellings 24
+ 8 vertices: shapes reached 4, labellings 40
+ 9 vertices: shapes reached 4, labellings 35
+10 vertices: shapes reached 4, labellings 29
+11 vertices: shapes reached 4, labellings 24
+12 vertices: shapes reached 4, labellings 27
+13 vertices: shapes reached 4, labellings 26
+14 vertices: shapes reached 4, labellings 22
+15 vertices: shapes reached 5, labellings 25
+16 vertices: shapes reached 3, labellings 29
+17 vertices: shapes reached 3, labellings 21
+18 vertices: shapes reached 1, labellings 5
+19 vertices: shapes reached 0, labellings 0
