@@ -13,12 +13,13 @@
 #include <vector>
 using namespace std;
 static int m, Llen;
-static vector<int> lens;     // long-leg lengths, decreasing
+static int SA, SB, SE;       // the three short-leg lengths
+static inline int nextLen(int d) { do d--; while (d == SA || d == SB || d == SE); return d; }
 static vector<char> used;
 static long long deals, nonalt;
 static int path[100000];
 static int maxTurnD;
-static void dfs(int i, int pos) {
+static void dfs(int i, int pos, int d) {
     if (i == Llen) {
         deals++;
         bool alt = true; int turnD = 0;
@@ -29,12 +30,11 @@ static void dfs(int i, int pos) {
         if (!alt) { nonalt++; if (turnD > maxTurnD) maxTurnD = turnD; }
         return;
     }
-    int d = lens[i];
     for (int s = -1; s <= 1; s += 2) {
         int y = pos + s * d;
         if (y < 0 || y > m || used[y]) continue;
         used[y] = 1; path[i + 1] = y;
-        dfs(i + 1, y);
+        dfs(i + 1, y, nextLen(d));
         used[y] = 0;
     }
 }
@@ -50,12 +50,10 @@ int main(int argc, char** argv) {
                 if (e >= b) continue;
                 for (int a = 1; a <= m; a++) {
                     if (a == b || a == c || a == e || b == e) continue;
-                    lens.clear();
-                    for (int x = m; x >= 1; x--) if (x != a && x != b && x != e) lens.push_back(x);
-                    // quick necessary check: the first length must fit from 0
+                    SA = a; SB = b; SE = e;
                     used[0] = used[a] = used[b] = used[c] = 1;
                     path[0] = 0;
-                    dfs(0, 0);
+                    dfs(0, 0, nextLen(m + 1));
                     used[0] = used[a] = used[b] = used[c] = 0;
                 }
             }
