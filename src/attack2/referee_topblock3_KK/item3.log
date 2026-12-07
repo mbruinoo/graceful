@@ -1,0 +1,40 @@
+failures: [] negative controls run: 11456
+('BQ', 'lower') count 3233
+('BQ', 'upper') count 3233
+('bous', 'lower') count 499
+('bous', 'upper') count 500
+('ident_h', 'lower') count 500
+('ident_h', 'upper') count 500
+('ident_h1', 'lower') count 500
+('rot', 'upper') count 500
+('s1', 'lower') count 500
+('s1', 'upper') count 500
+('s2', 'lower') count 496
+('s2', 'upper') count 496
+('bous', 'lower') s=m-1 m-ranges [(2, 500)] e.g. m=2 k=6
+('bous', 'upper') s=m-1 m-ranges [(1, 500)] e.g. m=1 k=6
+('ident_h', 'lower') s=m+0 m-ranges [(1, 500)] e.g. m=1 k=4
+('ident_h', 'upper') s=m+0 m-ranges [(1, 500)] e.g. m=1 k=5
+('ident_h1', 'lower') s=m+1 m-ranges [(1, 500)] e.g. m=1 k=5
+('rot', 'upper') s=m-1 m-ranges [(1, 1)] e.g. m=1 k=6
+('rot', 'upper') s=0 m-ranges [(2, 500)] e.g. m=2 k=10
+('s1', 'lower') s=m+0 m-ranges [(1, 1)] e.g. m=1 k=4
+('s1', 'lower') s=m-1 m-ranges [(2, 2)] e.g. m=2 k=6
+('s1', 'lower') s=1 m-ranges [(3, 500)] e.g. m=3 k=8
+('s1', 'upper') s=m+0 m-ranges [(1, 1)] e.g. m=1 k=5
+('s1', 'upper') s=m-1 m-ranges [(2, 2)] e.g. m=2 k=9
+('s1', 'upper') s=1 m-ranges [(3, 500)] e.g. m=3 k=13
+('s2', 'lower') s=2 m-ranges [(4, 4), (6, 500)] e.g. m=4 k=11
+('s2', 'upper') s=2 m-ranges [(4, 4), (6, 500)] e.g. m=4 k=16
+BQ blocks total 6466 distinct (m,k) 6466
+m=40 BQ s: [13, 14, 31, 32, 37, 38, 39, 40]
+band fully covered by all explicit lines incl BQ, m<=500: [1, 2, 3, 4, 7]
+band fully covered excluding BQ: [1, 2, 3, 4]
+m 5 uncovered (all incl BQ): [13, 14, 19, 20]
+m 6 uncovered (all incl BQ): [16, 17, 22, 23]
+m 8 uncovered (all incl BQ): [20, 21, 22, 23, 28, 29, 30, 31]
+m 9 uncovered (all incl BQ): [22, 23, 24, 25, 26, 31, 32, 33, 34, 35]
+m 10 uncovered (all incl BQ): [26, 27, 36, 37]
+m 12 uncovered (all incl BQ): (12, [28, 29, 30], '...')
+m 20 uncovered (all incl BQ): (32, [44, 45, 46], '...')
+m 40 uncovered (all incl BQ): (60, [84, 85, 86], '...')

@@ -47,5 +47,47 @@
 "sec": 1.1,
 "limit": 600.0,
 "workers": 3
+},
+"3:-1:19": {
+"status": "timeout",
+"k": 17,
+"sec": 600.1,
+"limit": 600.0,
+"workers": 3
+},
+"3:-1:22": {
+"status": "found",
+"k": 20,
+"sec": 5.9,
+"limit": 600.0,
+"workers": 3
+},
+"3:3:9": {
+"status": "UNSAT",
+"k": 9,
+"sec": 0.0,
+"limit": 600.0,
+"workers": 3
+},
+"3:3:12": {
+"status": "found",
+"k": 12,
+"sec": 0.1,
+"limit": 600.0,
+"workers": 3
+},
+"3:1:20": {
+"status": "found",
+"k": 19,
+"sec": 0.7,
+"limit": 600.0,
+"workers": 3
+},
+"3:1:23": {
+"status": "found",
+"k": 22,
+"sec": 0.8,
+"limit": 600.0,
+"workers": 3
 }
 }

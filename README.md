@@ -1225,7 +1225,7 @@ range.)
   `m+1 … 3m+1`, every leg a zigzag.
 * *All-zigzag blocks* need `3 | k(2m + 2k + 1)`.
 * *Five explicit families:* `k = 2m+1` (rotation), `2m+2` (ladder), `3m+2`
-  for `m` odd, `4m+1`, `4m+2`.
+  for `m` odd (all `m` by the frame below), `4m+1`, `4m+2`.
 * *Hole insertion.* If a block has a split at `T` (every leg equation
   `a + b = c` has exactly as many summands above `T` as results above `T`),
   any block at offset `T` can be inserted there. With the ladder (split at
@@ -1238,6 +1238,30 @@ range.)
   exhaustive): the smallest block containing one has `k = 6m+5`.
 * *Observation:* every window case exists for `m ≤ 8` (solver, each block
   re-checked from the definition).
+
+**The band `2m+2 ≤ k ≤ 4m+2`: one sum-permutation problem** (Proved;
+`src/attack2/explore/topblock3/REPORT.md`, referees
+`src/attack2/referee_topblock3_JJ`, `_KK`: no gap found). For `0 ≤ s ≤ m+1`
+let `n = 2m+1−s`, `c = n+1`. `CP(m,s)`: find a permutation `σ` of `1..n`
+whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
+`{c−s+1, c−s+3, …, c+s−1}`.
+* *Duality.* One solution of `CP(m,s)` gives a top block at offset `m` with
+  `2m+1+s` legs (if `s ≥ 1`) and one with `4m+2−s` legs (if `s ≤ m`), by an
+  explicit frame of three families of legs; over all `s` these fill the band.
+* *Explicit solutions for every `m`:* `s = 0` (rotation), `s = 1` (five
+  translation pieces), `s = 2` (seven pieces, `m = 4` or `m ≥ 6`),
+  `s = m−1` (one cycle up the even cells and down the odd ones),
+  `s = m, m+1` (identity). Resulting explicit lines: `k = 2m+2`, `3m+1`,
+  `3m+2`, `3m+3`, `4m+1`, `4m+2` for all `m`; `3m` for `m ≥ 2`; `2m+3` for
+  `m ≠ 5`; `4m` for `m ≥ 2`, `m ≠ 5`. (So `3m+2` no longer needs `m` odd.)
+* *Observation:* `CP(m,s)` has a solution for every `s` and every `m ≤ 60`
+  (solver; independently `m ≤ 40`), so the whole band exists for `m ≤ 60`.
+  *Open:* an explicit `σ` for `3 ≤ s ≤ m−2`.
+* *Split bound* (argument checked by referee JJ only; brute force agrees for
+  `m ≤ 3`): a block with `k` legs and a split at `T` has `T ≥ m + k/2`, so
+  hole insertion always yields at least `6m+3` legs; the ladder is the
+  equality case and gives `6m+5`. The window `4m+3 ≤ k ≤ 6m+2` therefore
+  needs a direct construction too.
 
 **Offset 1: every `k ≥ 3`** (Proved; `src/attack2/explore/topblock4/REPORT.md`
 with the closure argument and the explicit family `H_5` written out in

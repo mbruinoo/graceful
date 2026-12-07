@@ -1579,6 +1579,10 @@ Open: derive the mirrors' end constants.
 * Referee FF (sonnet) on why44 computations: all reproduce (L ≤ 1266 exact match, 55 failures; twelve rows to L = 5000; (727,3,1) smallest of its shape; non-alternating deals end at L = 32, enumerated to 1081). README §13 "Which L fail" added as Observation; EE (proof) still out.
 * topblock3 returned (duality frame: CP(m,s) gives blocks with 2m+1+s and 4m+2−s legs; explicit s = 0,1,2,m−1,m,m+1; Observation whole band m ≤ 60). Own check m ≤ 8, 88 blocks. Referees JJ (opus), KK (sonnet) out.
 
+### Between units, 7 Dec (4)
+
+* Referees JJ (opus), KK (sonnet) on topblock3: no gap. README §15: band 2m+2..4m+2 = CP(m,s) (duality, Proved), explicit lines, Observation m ≤ 60, split bound T ≥ m + k/2 (JJ only). Open: explicit CP for 3 ≤ s ≤ m−2; window 4m+3..6m+4.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
