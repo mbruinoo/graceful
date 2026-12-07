@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 78** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 79** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2238,3 +2238,7 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * `explore/shadow/shadow.py`: hosts = standard zigzag placements of all caterpillars on ≤ 14 vertices; shadow = prune removable leaves. Shadows contain only caterpillars (72/106, 136/235, 272/551 at k = 10, 11, 12): pruning a caterpillar gives a caterpillar. Expected some non-caterpillars; wrong, and obviously so in hindsight: a subtree-closed family cannot have a shadow outside itself.
 * `shadow2.py`: hosts = caterpillar (≤ 5 edges, standard or mirrored) + Theorem F bundle of two-edge legs with least leaves, ≤ 18 vertices. 77 hosts give only 112 placements in their shadows; 13, 18, 12 shapes at k = 10, 11, 12; none of the trees outside the known families. The formula placements are almost all cores: hardly any leaf is removable.
 * Reading: a useful host must be (a) richer than the target and (b) loose (many removable leaves). Formula placements are tight. Next (77): measure looseness (removable leaves per placement) across all placements vs formula ones; find which placements of the 5 uncovered 10-vertex trees' one- and two-leaf extensions are loose (uses the unit-step helper's enumeration).
+
+### (105) Literature check 4; stored tree in a starfish, pruned (7 Dec)
+* `explore/lit4/REPORT.md`: Bell–Cummins 2019 ("Graceful pairings", AJC 75) Theorem 3.1 contains block gluing at offset k for exactly 2k+1 equal bipartite pieces, with our pairing δ. Lemma G and all "2m+1 equal arms, no leaves" cases are Classical. Leaf swing = one-leaf Hrnčiar–Haviar transfer. Not found: leaf-filler thresholds, BP with wider spacing, Lemma LR / diamond / cores, jump network. README §15 paragraph added. Still to do: cite Bell–Cummins at Theorem 13, 13A and Corollary 15.5 in their own places; read Koh–Tan–Rogers 1979 and Bell 2019 (Aequationes).
+* `explore/shadow/shadow3.py`: bases = every tree placement with ≤ 6 edges (750 hosts with a Theorem F bundle, ≤ 18 vertices). Shadows hold 1730 placements; shapes reached 45/106, 48/235, 51/551, 65/1301 at k = 10..13; outside the known families: 0, 0, 0, 1. Pruning into the base happened for 3 shapes only. Reason: the inner bracket of a two-edge leg is longer than every base bracket but passes over no base vertex, so by Lemma LR no base leaf other than under special positions is removable while a leg remains.

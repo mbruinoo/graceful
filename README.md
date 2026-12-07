@@ -1683,8 +1683,8 @@ which `v` is removable.
 (`explore/referee_jump_BG`), each with its own code on every tree placement
 with at most 9 vertices, found no gap. The diamond property and
 order-independence were first seen experimentally by a context-free session
-(`src/attack2/explore/blind/REPORT_v5.md`). Elementary; literature not
-searched; not claimed new.
+(`src/attack2/explore/blind/REPORT_v5.md`). Elementary; not found in the
+literature check below.
 *Observation* (every tree placement, `n = 5 … 9` vertices; `moves/core.out`,
 `jumprule.out`, `jumpdepth.out`): stuck placements number 2, 4, 30, 166,
 1110; a leaf of defect 1 exists in 2, 4, 30, 156, 1022 of them; the rule
@@ -1732,7 +1732,28 @@ for `k ≥ 2m+1`, `k` forks and `a` leaves form a block iff
 *Theorem B1.* One broom needs exactly `3m` leaves. *Theorem C1.* One chair
 needs `2m` (`m` even) or `2m−1` (`m` odd).
 **Fails:** the charge identity is not sufficient (one chair, `m = 2`,
-`a = 3`). Literature not searched; not claimed new.
+`a = 3`). Literature: see the check below.
+
+**Literature for this section** (check of 7 Dec 2026,
+`src/attack2/explore/lit4/REPORT.md`; searches listed there).
+*Classical, to be cited wherever a block is glued at the 0-vertex:*
+J. R. Bell and D. F. Cummins, "Graceful pairings", Australas. J. Combin.
+75 (2019) 343–356, Theorem 3.1: `2k+1` equal-size gracefully labelled
+bipartite graphs glued at their 0-vertices onto any graceful graph with
+`k` edges; the proof builds exactly a block at offset `k`, with the same
+pairing as Theorem 13. So Lemma G is Classical as a technique (also
+Superdock 2013 at offset 0), and every case of Theorem F, BP3, BP4,
+Theorem S and the forks with exactly `2m+1` equal arms and no leaves is a
+special case of their theorem. *Not found in print:* the exact thresholds
+with leaf filler (Theorem F, BP3), Theorem BP with spacing above `b`,
+Theorem S for other `k`, the charge identity and Q1, B1, C1, F2; Lemma LR,
+the diamond lemma and unique cores; the jump network and Conjecture J.
+*Classical:* the leaf swing is the one-leaf case of the Hrnčiar–Haviar
+transfer (2001; Superdock, Lemma 2.44); ours is only the remark that a
+leaf bracket has no other jump. *Close:* Skolem sequences as graceful
+trees (Morgan 2000; Morgan–Rees 2003), pairs as edges, not triples as
+forks. The Langford existence statement used for Theorem L is confirmed:
+Simpson, Discrete Math. 44 (1983) 97–104; Skolem 1957; O'Keefe 1961.
 
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
