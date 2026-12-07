@@ -1768,6 +1768,9 @@ Open: derive the mirrors' end constants.
 * Own check (explore/newshape/own_tb.cpp, written independently): (2,2,2,30) at m=1 UNSAT (2,187 nodes); (2,2,2,29), (2,2,2,31) SAT; (2^5,26) at m=2 UNSAT, (2^5,25) SAT; (2,2,10), (2,8,8) UNSAT, (2,7,8) SAT at m=1. The spiders (30,2,2,2,1) and (26,2^6) have valid deals (offset 0), so only the stacking route is lost.
 * README §15: "Conjecture TB fails" paragraph added after the conjecture (conjecture text kept). Map: fails entry.
 
+### Between units, 7 Dec (32): AK on shortleg
+* AK (sonnet): no gap in Theorem F (three unstated justifications to add: tip depth >= H+3 after g_1 = 0; g_1 <= m; definition of "hole"; ladder order) or in S2 (Lemma NL, X, two hand cases; the other seven rows of Lemma B rest on corner.py, re-derived by AK's own program with the same numbers; "Suppose lambda >= 9" should be restated as lambda <= longest run + 1). Own search ex.cpp: (2^{2m}, b) blocks exactly for b <= 8, 8, 10 at m = 1, 2, 3 (b <= 30); m=1,k=3 with a 2: blocks only for N <= 17 (N <= 28); (2,2,2,b), b <= 45: no block exactly at b = 30, 38, 39, 42, 43. Waiting for AJ.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

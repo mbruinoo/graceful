@@ -1,0 +1,35 @@
+alpha 3015
+beta 3289
+ladder 3296
+other=0
+  (E,O)=(1,2) alpha rank(q)-H=+0 lambda-H=+1 : 10
+  (E,O)=(1,2) alpha rank(q)-H=+0 lambda-H=+2 : 4
+  (E,O)=(1,2) alpha rank(q)-H=+0 lambda-H=+3 : 6
+  (E,O)=(1,2) alpha rank(q)-H=+0 lambda-H=+4 : 3
+  (E,O)=(1,2) beta rank(q)-H=+1 lambda-H=+0 : 5
+  (E,O)=(1,2) beta rank(q)-H=+1 lambda-H=+1 : 1
+  (E,O)=(1,2) beta rank(q)-H=+1 lambda-H=+2 : 2
+  (E,O)=(2,1) alpha rank(q)-H=+0 lambda-H=+2 : 16
+  (E,O)=(2,1) alpha rank(q)-H=+0 lambda-H=+3 : 6
+  (E,O)=(2,1) alpha rank(q)-H=+0 lambda-H=+4 : 10
+  (E,O)=(2,1) alpha rank(q)-H=+0 lambda-H=+5 : 5
+  (E,O)=(2,1) alpha rank(q)-H=+2 lambda-H=+0 : 5
+  (E,O)=(2,1) alpha rank(q)-H=+2 lambda-H=+1 : 2
+  (E,O)=(2,1) alpha rank(q)-H=+2 lambda-H=+2 : 3
+  (E,O)=(2,1) alpha rank(q)-H=+2 lambda-H=+3 : 1
+  (E,O)=(2,1) beta rank(q)-H=+1 lambda-H=+1 : 1
+  (E,O)=(2,1) beta rank(q)-H=+2 lambda-H=+0 : 4
+  (E,O)=(2,1) beta rank(q)-H=+2 lambda-H=+1 : 1
+  (E,O)=(2,1) beta rank(q)-H=+2 lambda-H=+2 : 2
+  (E,O)=(3,0) ladder rank(q)-H=+1 lambda-H=+2 : 6
+  (E,O)=(3,0) ladder rank(q)-H=+1 lambda-H=+3 : 2
+  (E,O)=(3,0) ladder rank(q)-H=+1 lambda-H=+4 : 4
+  (E,O)=(3,0) ladder rank(q)-H=+1 lambda-H=+5 : 2
+  (E,O)=(3,0) ladder rank(q)-H=+2 lambda-H=+1 : 5
+  (E,O)=(3,0) ladder rank(q)-H=+2 lambda-H=+2 : 2
+  (E,O)=(3,0) ladder rank(q)-H=+2 lambda-H=+3 : 3
+  (E,O)=(3,0) ladder rank(q)-H=+2 lambda-H=+4 : 2
+  (E,O)=(3,0) ladder rank(q)-H=+3 lambda-H=+0 : 5
+  (E,O)=(3,0) ladder rank(q)-H=+3 lambda-H=+1 : 2
+  (E,O)=(3,0) ladder rank(q)-H=+3 lambda-H=+2 : 3
+  (E,O)=(3,0) ladder rank(q)-H=+3 lambda-H=+3 : 1
