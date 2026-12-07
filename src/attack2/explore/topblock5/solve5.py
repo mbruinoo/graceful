@@ -3,7 +3,7 @@ Returns legs, None (proved infeasible) or "unknown" (time limit).  Same model as
 import sys, time as _t
 from ortools.sat.python import cp_model
 
-def solve(m, k, splits=(), time=60, workers=2, seed=0, hint=None):
+def solve(m, k, splits=(), time=60, workers=2, seed=0, hint=None, cuts=False):
     lo, hi = m + 1, m + 2 * k
     M = cp_model.CpModel(); e = {}
     for u in range(lo, hi + 1):
@@ -22,6 +22,11 @@ def solve(m, k, splits=(), time=60, workers=2, seed=0, hint=None):
         if not asin + asout: return None, 0.0
         M.AddExactlyOne(asin + asout)
         M.Add(sum(byx.get(z, [])) == sum(asout))
+    if cuts:   # redundant linear cuts: sum of outer labels = sum of second numbers; high-outer count per split
+        M.Add(sum((abs(u - v) - v) * var for (u, v), var in e.items()) == 0)
+        for T in splits:
+            hiO = m + 2*k - T
+            if hiO % 3 == 0: M.Add(sum(var for (u, v), var in e.items() if v > T) == hiO // 3)
     if hint:
         hs = set(map(tuple, hint))
         for key, var in e.items(): M.AddHint(var, key in hs)
@@ -34,6 +39,7 @@ def solve(m, k, splits=(), time=60, workers=2, seed=0, hint=None):
 
 if __name__ == "__main__":
     m, k, tl = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3])
-    sp = [int(a) for a in sys.argv[4:]]
-    r, dt = solve(m, k, splits=sp, time=tl)
+    sp = [int(a) for a in sys.argv[4:] if a != 'cuts']
+    import os
+    r, dt = solve(m, k, splits=sp, time=tl, cuts='cuts' in sys.argv[4:], workers=int(os.environ.get('W', 2)))
     print(m, k, sp, "found" if isinstance(r, list) else r, round(dt, 1))
