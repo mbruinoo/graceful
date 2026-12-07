@@ -2177,3 +2177,6 @@ Fresh eyes 5 (author's favourite skin): letters (p, s) = open cell p, attach on 
 
 ### (91) Referees BC and BD: band product, BP3, BP4 (sufficiency), leaf-removal rule -> Proved, README §15 (7 Dec)
 BC supplied the missing hypothesis min S >= h+1 for Theorem BP and corrected one reason in step 2; BD asked for the tau calculation to be written out. BP4 exactness stays an Observation (depends on the unrefereed window bound). Lemma LR (leaf removal) in README with both referees and the independent rediscovery by fresh eyes 1. Still unrefereed from unify: window bound, Theorem R, FR, FR6.
+
+### (92) Bracket jumps merged with additions (7 Dec)
+`treeud.cpp` with JUMP=1 (one bracket moves along its rail to any position; state stays a graceful placement of a pruning of the target), pieces <= 2: the 19-vertex dumbbell YES with additions + jumps alone (no removal, no scaffold); spiders (4,4,12), (4,4,15), (2,11,11), (3,9,13), (4,4,17) all YES with additions + jumps (`treeud_jump.out`). Removals add almost nothing once jumps are allowed (state counts within 1%). Limit: arrays hold 26 vertices. One implementation. Caution: this is connectivity of a richer graph, not an induction rule; the question it opens is WHICH jump is needed and when (a jump rule in the over/under form).
