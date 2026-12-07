@@ -1968,6 +1968,12 @@ Open: derive the mirrors' end constants.
 * Helpers launched: rehang (opus; which bracket is re-hung, menu of step types, n = 14, leaf orders) and AS (sonnet; second
   referee for the Tops Lemma). Running.
 
+### Between units, 7 Dec (47): AS on the Tops Lemma
+* Referee AS (sonnet): no gap in AQ's statement and proof, the 'q >= k suffices' step, or the sum obstruction; own program:
+  692 cases with the range conditions, all valid; the deal is sometimes valid one step below the range (range is sufficient,
+  not necessary). Since AQ wrote the precise statement and proof, AS counts as its first independent referee; a second (AT,
+  sonnet, asked to derive it without the Spiral Lemma) is running before the README says Proved.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
