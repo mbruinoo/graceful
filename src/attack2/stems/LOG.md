@@ -1650,6 +1650,10 @@ Open: derive the mirrors' end constants.
 * Launched referees UU (opus), VV (sonnet) on the length-5 theorem. Awaiting referees.
 * Referee TT (sonnet) on windowodd families G, T1 and the W3 frame lemma: no gap; five wording corrections; rebuilt 19,701 + 150 blocks, identical to the code. SS (opus) still out.
 
+### Between units, 7 Dec (12)
+
+* Referee VV (sonnet) on the length-5 theorem: no gap; symbolic check of moves, decreases, both tilings (every (family, level) and patch entry once), deals rebuilt from the report's tables for K ≤ 3000, identical to rule5.py. UU (opus) still out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

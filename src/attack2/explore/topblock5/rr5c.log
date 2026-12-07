@@ -11,3 +11,5 @@ after round 1 missing: [(1, 80), (3, 87)]
 round 2 5:1:80 k 78 timeout 241.3
 round 2 5:3:87 k 86 found 102.8
 after round 2 missing: [(1, 80)]
+round 3 5:1:80 k 78 found 144.8
+after round 3 missing: []
