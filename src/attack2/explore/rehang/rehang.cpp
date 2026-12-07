@@ -320,7 +320,7 @@ void forward(int N, int maxc, bool keepParents, bool quiet = false) {
     auto& cur = LV[n];
     u64 est = max<u64>(cur.code.size() * 12, 1024);
     u64 cap = 1; while (cap < est * 2) cap <<= 1;
-    if (m >= 15) cap = 1ULL << 30;
+    if (getenv("CAPLOG")) cap = 1ULL << atoi(getenv("CAPLOG"));
     Table T(cap, keepParents);
     double t0 = omp_get_wtime();
 #pragma omp parallel for schedule(dynamic, 64)
@@ -586,6 +586,30 @@ void modeOrders(int N) {
   }
 }
 
+// ---------------- dead placements ----------------
+// receptors(P): old vertices that receive the new leaf in some E=0 step.  Dead: receptors only at labels 1 and n.
+void modeDead(int N) {
+  for (int n = 4; n <= N; n++) {
+    SEED = n; forward(n, 0, true, true);  // enumerates all placements at n into LV[n]
+    auto& L = LV[n];
+    // E0-reachable set at n (from K2)
+    SEED = 0; vector<Level> keep = LV; forward(n, 0, true, true); vector<u64> r0 = LV[n].code; sort(r0.begin(), r0.end()); LV = keep;
+    long dead = 0, deadR = 0, tot = L.code.size(), totR = 0; map<int, long> nrec, nrecR;
+    for (size_t i = 0; i < L.code.size(); i++) {
+      u64 P = L.code[i]; set<int> rec;
+      gen(P, n, 0, 0, [&](u64 Q, const Meta& mt) { int y = mt.y1; int old = y > mt.x ? y - 1 : y; rec.insert(old); });
+      bool d = true; for (int v : rec) if (v != 1 && v != n) d = false;
+      bool inR = binary_search(r0.begin(), r0.end(), P);
+      dead += d; nrec[rec.size()]++;
+      if (inR) { totR++; deadR += d; nrecR[rec.size()]++; }
+    }
+    printf("n=%d: placements %ld, dead (E0 leaf only at labels 1, n) %ld (%.1f%%); E0-reachable %ld, of them dead %ld\n", n, tot, dead, 100.0 * dead / tot, totR, deadR);
+    printf("   #receptor vertices, all placements:"); for (auto [k, v] : nrec) printf(" %d:%ld", k, v);
+    printf("\n   #receptor vertices, E0-reachable:"); for (auto [k, v] : nrecR) printf(" %d:%ld", k, v); printf("\n");
+    fflush(stdout);
+  }
+}
+
 int main(int argc, char** argv) {
   string mode = argv[1];
   int N = atoi(argv[2]);
@@ -605,6 +629,7 @@ int main(int argc, char** argv) {
     return 0;
   }
   if (mode == "cost") { if (argc > 3) { useMenu = true; string s = argv[3]; stringstream ss(s); string t; while (getline(ss, t, ',')) MENU.insert(t); } modeCost(N); return 0; }
+  if (mode == "dead") { modeDead(N); return 0; }
   if (mode == "orders") { modeOrders(N); return 0; }
   fprintf(stderr, "unknown mode\n");
 }

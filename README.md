@@ -1419,12 +1419,13 @@ legs, which covers `K = 1`); Huamaní–Tajudeen (Bull. ICA, in press 2026:
 legs 5 and 3 in ratio about 3 : 4, outside our `k ≥ 10K+1`);
 Kanetkar–Sane 2007 (3 to 6 legs in arithmetic progression, as quoted by
 others); Dumitru–Nacu, arXiv:2607.12597 (fixed legs plus sufficiently many
-legs of length 1, hub label 1). Read only as quoted: Huamaní–Atoche 2024
-(`3ℓ` legs, `ℓ` of length `2m+1` and `2ℓ` of length `m+1`, `m > 1`, ratio
-1 : 2; its `3ℓ+2` and `3ℓ−1` theorems not seen, publisher refuses the
-fetch), Jampachon et al. (not found online). So for `K ≥ 4` with legs of
+legs of length 1, hub label 1). Huamaní–Atoche 2024 (read from the PDF, supplied by the author of
+this notebook: `ℓ` legs of length `2m+1` with `2ℓ` or `2ℓ−1` legs of length
+`m+1`, and one leg `2m+1`, `ℓ` legs `2m+2`, `2ℓ+1` legs `m+1`, all for
+`ℓ, m > 1`; about two short legs per long one, outside our `k ≥ 8K+1`).
+Not found online: Jampachon et al. So for `K ≥ 4` with legs of
 length 2, and `K ≥ 2` with legs of length 3, these are candidate new
-graceful trees: nothing read covers them, two sources are unread. Related
+graceful trees: nothing read covers them, one source is unread. Related
 idea in print: Dumitru–Nacu's "self-matched legs" packing theorem (legs
 with disjoint label sets attached at the hub, unused labels as leaves) is
 the nearest thing found to a top block; theirs fills with leaves, ours
