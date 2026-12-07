@@ -1462,6 +1462,41 @@ minimal (solver; partly re-checked exhaustively by WW) and grow by about
 `5.4` per unit of `m` for `m ≤ 11` (LP bound), so this recursion needs a
 base reaching about `17m`; a formula for the base blocks is not known.
 
+**Top blocks of `k` legs of length 3: the start** (Proved;
+`src/attack2/explore/top3/REPORT.md`, referees
+`src/attack2/referee_top3_YY2`, `_ZZ2`: no gap found; the equality step is
+written out in YY2). A leg is `(x1, x2, x3)` outward, lengths `L1 = x1`,
+`L2 = |x1−x2|`, `L3 = |x2−x3|`, `L1 > L2 > L3`.
+* *Lower bound (Lemma N3).* A top block of `k` legs of length 3 at offset
+  `m` needs `k ≥ 2m+1`, the same bound as for length 2. First labels and
+  first lengths are the same set, so `Σ (x2 + x3 − L2 − L3) = 0` over the
+  legs; in each of the four up/down types that bracket is at least
+  `3·min − max` of the leg (with slack at least 1 unless the leg is a
+  zigzag down-up); minima are distinct and maxima are distinct, so
+  `0 ≥ 3·(k smallest labels) − (k largest) = 2km + k − k²`.
+* *At `k = 2m+1` the shape is forced:* every leg is a zigzag (up, down, up),
+  second vertices are the bottom band `[m+1, 3m+1]`, third vertices the
+  middle band, first vertices the top band, third lengths the bottom band
+  and second lengths the middle band; the blocks are exactly the ordered
+  pairs of solutions of `CP(m,0)` (*Observation:* counts 4, 36, 784 for
+  `m = 1, 2, 3`, exhaustive).
+* *Family F2:* an explicit block with `k = 2m+2` for every `m ≥ 1`
+  (legs `(a, b, c)`): `(6m+8−i, m+i, 3m+3+2i)` for `i = 1..m`;
+  `(7m+7−j, 2m+2+j, 3m+4+2j)` for `j = 1..m−1`; and three legs
+  `(5m+7, 2m+1, 5m+6)`, `(3m+4, 2m+2, 3m+3)`, `(5m+5, 3m+2, 5m+4)`.
+* *Hole insertion works for legs of any length* (shift everything above a
+  split `T` by the size of the inserted block). For length 3 a split has
+  `2k ≤ 3(T − m)`. Since the top of a block is always a split and a block
+  with `2m+1` legs exists at every offset, a block exists for every `m` and
+  every `k ≥ 2m+1` if and only if one exists for every `m` and
+  `2m+1 ≤ k ≤ 16m+7`.
+* *Observation:* for `m ≤ 6` and `k ≤ 3m+12` a block exists exactly when
+  `k ≥ 2m+1` (exhaustive search and solver). Blocks with a split below the
+  top exist (`m = 1`: `k = 6`, `T = 5`), which would shorten the window.
+* *Open:* an explicit family for `k = 2m+3` and beyond; a frame that turns a
+  range of `k` into one sum-permutation problem, as for length 2; a family
+  of blocks with a low split for every `m`.
+
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the
 ranges shown; the referees judged the arguments free of errors but with gaps

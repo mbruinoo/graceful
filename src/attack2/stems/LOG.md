@@ -1708,6 +1708,10 @@ Open: derive the mirrors' end constants.
 
 * Referee ZZ2 (sonnet) on top3: no gap in N3, F2, hole insertion and the split bound. Enumeration m ≤ 3 confirms the bound, the counts 4, 36, 784 and the forced form at k = 2m+1 (m = 4 only by the converse); per-leg inequality on 515,278 legs and general triples; F2 for m ≤ 1000; 24,882 insertions. Corrections: split-bound wording (a value is a summand at most twice as a label and once as a length); "perfect ladders" in the report means zigzag ones (non-zigzag ones exist at m = 1, h = 2 and m = 2, h = 3). YY2 (opus) still out.
 
+### Between units, 7 Dec (22)
+
+* Referee YY2 (opus) on top3: no gap in the bound, F2, hole insertion, split bound; the equality step ("other three types cannot be tight") was asserted and is now written out (slacks ≥ 3, 2, 1). Notes: the plain-stacking reduction is unconditional (window [2m+1, 16m+7]); a non-zigzag perfect ladder exists at m = 1, k = 6, T = 5. With ZZ2: Proved. README §15 block "Top blocks of k legs of length 3: the start" added.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
