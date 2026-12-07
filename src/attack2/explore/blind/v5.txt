@@ -1,0 +1,7 @@
+WORD [(1, -1), (1, -1), (4, -1), (0, 1), (5, -1), (2, -1), (7, -1), (0, 1), (10, -1), (4, 1), (1, 1), (5, -1)] True
+BLOB eNp1Uk1vwjAMvfMrslu8honuSAm39oT2BxCaUuKiStSNkiDCfv2S8KFuglxsOe89+znR2LFveyJ+huWMxVPLLV+IEnYVyc9c6UbLPOuJna+IdLy9LJkRTvpHCcMejWd1Dv1IS2bRnyyxr5Hwgeo75hiNWY+XYl4Ci/K54HpyXtEeuRE9+XxhVosc1i/kmjitKrhaSwOiLXibEsgjK9GmJvWu2kiHnrdzNa03MJ3piMQ3sEqhgeetrNzqLKAT3So6YDRARXQQBfTd1Gb3X9fCmyyfawZpCvdut4s/pHA1HV6a/lDGIGnOh57isgKIQYWcAFS1bCoqZJnhN3pnxx+ktIUaZhrTXAd1TG9+R9z+QHyFbCT3S0CnBuRxZbffEWQGKqgu16yFaZ8w5TNFOhLkZfYL+BOuHw==
+416
+1 legal words 4 distinct results 2
+2 legal words 20 distinct results 4
+3 legal words 132 distinct results 10
+4 legal words 992 distinct results 26

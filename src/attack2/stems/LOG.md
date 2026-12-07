@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 68** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 69** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2170,3 +2170,7 @@ Next: (60) referees for BP/BP3 and the window bound; (61) add branch flip to tre
 ### (89) Four blind setups launched (author: "do all 4"), 7 Dec
 3 = stuck vs free (two unlabelled groups of 45 at 8 points, `explore/blind/make_v3.py`, `v3_compact.txt`; session_01MUVKBG5Ji7uMdFvG59rvnd). 4 = staircase-board skin with black-box checker (session_01MUVKBGKVz7cBv3dXsEWnj8; checker bug fixed: entry = m-i raised IndexError, now False; session 2 told). Explain-back of `explore/blind/onepage.md` (session_01MUVKBEECgoxrSTLqrH5JwY). Blind referees BC (opus) and BD (sonnet) on Theorem BP / BP3 / BP4 and the leaf-removal rule. Runs: +3 sessions +1 referee pair = 68.
 Loose thread started: `treeud.cpp` now has JUMP=1 (same-size move: one bracket jumps along its rail), running on the dumbbell and 12 stubborn spiders -> `treeud_jump.out`.
+
+### (90) Build history as a word; the toolkit as a grid (7 Dec)
+Fresh eyes 5 (author's favourite skin): letters (p, s) = open cell p, attach on side s; black boxes legal(word), same(w1, w2); `explore/blind/make_v5.py`, `v5.txt`; session_01MUVKBF8WR5AdHRUi7vaj9M. Own count: legal words 4, 20, 132, 992 at lengths 1..4 building 2, 4, 10, 26 distinct placements (26 of 40 matches fresh eyes 1). Run 69.
+`explore/GRID.md`: every result as a cell (direction, where, piece, under it); empty cells listed. Referee BD: no gap on BP, BP3, leaf rule (wording fixes pending); BC still out.
