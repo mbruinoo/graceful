@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 56** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 57** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1858,6 +1858,19 @@ Open: derive the mirrors' end constants.
 * Helper gridpieces (opus) launched: grid constructor, smallest debt for the failing long-leg batches, which later legs settle
   it, and a target family: one leg of any length plus a few legs of length 2.
 
+## Unit 48 (7 Dec 14:51 UTC, scheduled)
+* Budget 56 -> 57.
+* Own computation on the author's debt idea (`explore/newshape/own_debt.py`, `.out`): in the first deal `own_tb` finds for the
+  spider (b,2,2,2,1), b = 30, 38, 39, 42, 54, 60, 70 (batches that do NOT stack on one edge), the long leg starts
+  N-4, 1, N-5, 2, ... (it takes label 1 itself; the leg of length 1 is label N), and its debt is exactly three labels and three
+  lengths: it produces as lengths the three tip labels y_i of the short legs, and it lacks the three lengths N-i-y_i that the
+  short legs (N-i, y_i), i = 1..3, make. E.g. b = 30: short legs (36,7), (35,16), (34,31); long leg lacks lengths 29, 19, 3.
+  Observation (7 values of b, one deal each). Reading: each leg of length 2 hung from the top settles one pair
+  (hole label y, missing length d) with y + d = its first label. So 'one long leg + k legs of length 2 + one edge' asks for a
+  spiral with k holes whose hole labels and missing lengths pair up to sums N-1, ..., N-k. This is the debt picture in its
+  simplest case and it is the same mechanism as Theorem W's spiral with shadows.
+* No new helpers: gridpieces (author's steer) and ladder3 are running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1899,3 +1912,4 @@ Open: derive the mirrors' end constants.
 33. After unit 46: (i) top3c, longleg returns -> own check, referees; (ii) corrected TB (bound the longest leg by the number of legs); (iii) c(m) for every m; (iv) literature unit on the author's word.
 34. After unit 47: (i) ladder3 return -> own check, referees; (ii) corrected TB: conjecture a sufficient condition (longest leg below a bound growing like 4^(k/2m)?) from the exact tables; test on mixed short legs; (iii) picture page for the Long-Leg Theorem (spiral, holes, doubling) the author can speak to; (iv) c(m) for every m; (v) literature unit on the author's word.
 35. Author's steer 7 Dec (top priority): constructing on the grid with debt (helper gridpieces); then a picture page of the grid; items in 34 after that.
+36. After unit 48: (i) gridpieces return -> own check; target statement: a spiral with k holes whose (hole, missing length) pairs sum to N-1..N-k exists for every b >= b0(k) -> spider (b, 2^k, 1) graceful; then drop the extra edge; (ii) ladder3 return; (iii) grid picture page.
