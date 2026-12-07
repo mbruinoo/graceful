@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 90** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 91** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2320,3 +2320,9 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * Referees BP (opus) and BQ (sonnet) on leafy3: no gap in the ladder lemma, Theorem 3A (S2R′, S2R, D + appended arm, T3) or Corollary 3S; no uncovered three-arm parameter set (β ≤ 8, arms ≤ 14). Fixes: b-half by mirror image; "when it exists"; the seed is nested hence end-built; coverage argument stated; T3: g = s3 − t3, s1 ≥ t3 + 1 (u3 the smallest arm), intervals abut at β = 2; 3S needs the two-run rules (u3 on top), the flip, and the D(1,1) exception is unnecessary; the "picture" sentence about parity is heuristic. BP wrote the T3 proof out in full. README §15 "Three arms" written: Proved.
 * `seeds/treecore` at n = 15, 110 of 113 hard trees done: smallest core 5 for 86, 6 for 22, 8 for TWO trees (seeds `2-3 2-4 1-4 3-7 0-5 0-6 0-7` and `3-4 4-6 2-5 2-6 0-5 1-7 0-7`). Largest seed needed: 6 at n = 12, 13; 7 at 14; 8 at 15 (interim, 3 trees still running).
 * `seeds/hard15.out` final: all 113 hard trees at n = 15: smallest core 5 for 87, 6 for 24, 8 for 2. README updated.
+
+### (116) Scheduled unit 23:51 UTC: is the seed size visible in the tree? (7 Dec; run 91, one over the cap of 90; the author made the cap a reporting line on 7 Dec, so the task was not disabled)
+* `seeds/seedfeat.py` on `hard13.out`, `hard15.out` (expected: seed size tracks a visible feature such as the number of bare vertices or the tail length; wrong): at n = 15 the trees with smallest seed 5 and those with 6 overlap on every feature tried (diameter 6..12 vs 6..11, leaves 3..7 vs 4..6, bare inner vertices 3..9 vs 3..8, longest tail 1..10 vs 2..6, branch vertices 1..4 vs 2..3). The two trees needing an 8-vertex seed are the thinnest (diameter 10, 3 and 4 leaves).
+* What the seeds ARE (Observation, hard trees at n = 13, 15 and the 14-vertex case): every 5-vertex seed is a stuck placement of the path P5, every 6-vertex seed of the path P6; the 7-vertex seed is two forks; the two 8-vertex seeds are the path P8 (`3-4 4-6 2-5 2-6 0-5 1-7 0-7`) and the spider with legs 1, 1, 5 (`2-3 2-4 1-4 3-7 0-5 0-6 0-7`). So most seeds are stuck labellings of a bare path: the kernel that leaf insertions cannot produce is usually a zigzag of a path that is not one of the 2^(m−1) nested ones.
+* No subagents this unit. Nothing running.
+* Next: (98) stuck placements of paths: which labellings of P_k are stuck, how many, and is "tree grows from a stuck path" a describable class (a path seed plus insertions = which trees)? (97) number of runs vs number of arms for star skeletons; (99) literature search for Theorem D / 3A / ladder.
