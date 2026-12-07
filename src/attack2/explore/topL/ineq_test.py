@@ -51,7 +51,6 @@ def D(leg):
 def main():
     LMAX, M = int(sys.argv[1]), int(sys.argv[2])
     for l in range(2, LMAX + 1):
-        pass_ = None
         a = coeffs(l)
         bad_band = bad_mm = 0
         tight = {}
