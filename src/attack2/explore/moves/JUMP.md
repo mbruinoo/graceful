@@ -21,19 +21,20 @@ brackets over v, which by Lemma LR are those longer than r_v.
 * Case r_u < r_v. u's bracket does not pass over v and keeps length r_u. v's own bracket (longer than r_u, hence
   over u) is deleted. Every other bracket longer than r_u stays longer than r_u (it shrinks by at most one, and only
   if it was longer than r_v > r_u; it cannot land on r_u, again by distinctness). Shorter brackets do not change.
-(u stays a leaf: for m ≥ 3 two leaves are not adjacent, so removing v does not touch u's bracket's other end's
-being there. The two orders delete the same two points and close the same two cells.) ∎
+(u stays a leaf: for m ≥ 2 two leaves are not adjacent, so u's neighbour is not v and u keeps degree 1. Ties
+r_u = r_v cannot occur: different leaves have different brackets. Both orders give the placement induced on the
+surviving points, relabelled in order.) ∎
 
 ## 2. Core theorem (consequence; awaiting referees)
 
-**Every graceful placement has a unique core: remove removable leaves in any order until none is left; the placement
-reached does not depend on the order.** (Each step lowers the size, and by the diamond lemma any two first steps
+**Every graceful placement has a unique core: remove removable leaves in any order until none is left, stopping at a single bracket; the
+placement reached does not depend on the order.** (Each step lowers the size, and by the diamond lemma any two first steps
 can be completed to the same placement; so by induction on the size all maximal removal sequences end at the same
 placement.) A placement is buildable from a single bracket by adding leaves iff its core is the single bracket.
 The *stuck* placements (no removable leaf) are exactly the cores.
 
 *Observation* (`core.py`, every tree placement, n = 5..9 vertices): no order-dependence and no diamond failure in
-17, 40, 164, 752, 4020 placements. Core sizes at n = 9: trivial core 694; cores on 5, 6, 7, 8, 9 vertices:
+12, 40, 164, 752, 4020 placements. Core sizes at n = 9: trivial core 694; cores on 5, 6, 7, 8, 9 vertices:
 404, 346, 562, 904, 1110. A context-free session found the diamond property and the order-independence
 experimentally (`explore/blind/REPORT_v5.md`); the argument above is ours.
 
@@ -46,12 +47,11 @@ not over v, or shorter than r but over v. Removable = defect 0.
 156/166, 1022/1110 cases (n = 5..9), and 2 in the rest. So a stuck placement is almost always ONE bracket away from
 having a removable leaf.
 
-## 4. Jump rule (sound by construction; awaiting referees)
+## 4. Jump rule (a sufficient condition; awaiting referees)
 
 **Let v be a leaf of defect 1, with bracket length r, and let its one offending bracket have length d and sit at
 [a, a+d]. Cut that bracket: the tree falls into two parts. If there are labels a', a'+d, one in each part, neither
-equal to v, with a' < v < a'+d when d > r (the bracket must go over v) or not (a' < v < a'+d) when d < r (it must
-clear v), then moving the bracket to [a', a'+d] gives a graceful placement in which v is a removable leaf.**
+equal to v, which straddle v when d > r (the bracket must go over v) and do NOT straddle v when d < r (it must clear v), then moving the bracket to [a', a'+d] gives a graceful placement in which v is a removable leaf.**
 (The move keeps all lengths, keeps a tree because the two parts are rejoined, keeps v a leaf, and changes the side
 of no other bracket relative to v.)
 
