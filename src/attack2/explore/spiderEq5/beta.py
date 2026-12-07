@@ -14,7 +14,7 @@ from ortools.sat.python import cp_model
 from disc import slots_of, expand, check
 
 
-def solve(L, cont, ws, p, cmin=-2, cmax=2, tl=300, workers=2, extra=None):
+def solve(L, cont, ws, p, cmin=-2, cmax=2, tl=300, workers=2, extra=None, relax=False):
     G = len(cont)
     md = cp_model.CpModel()
     c = [md.NewIntVar(cmin, cmax, "c%d" % g) for g in range(G)]
@@ -104,7 +104,7 @@ def solve(L, cont, ws, p, cmin=-2, cmax=2, tl=300, workers=2, extra=None):
             else:
                 t = g - G
                 up = md.NewBoolVar("")
-                for X in (al, be):
+                for X in ((al,) if relax else (al, be)):
                     md.Add(X["P", g, j] == X["P", g, j - 1] + X["N", g, j]).OnlyEnforceIf(up)
                     md.Add(X["P", g, j] == X["P", g, j - 1] - X["N", g, j]).OnlyEnforceIf(up.Not())
                 md.Add(thin["N", t, j]["z"] < thin["N", t, j - 1]["z"])
