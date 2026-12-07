@@ -1974,6 +1974,20 @@ Open: derive the mirrors' end constants.
   not necessary). Since AQ wrote the precise statement and proof, AS counts as its first independent referee; a second (AT,
   sonnet, asked to derive it without the Spiral Lemma) is running before the README says Proved.
 
+### Between units, 7 Dec (48): Tops Lemma Proved; survey read; a correction of my own
+* Referee AT (sonnet), derivation without the Spiral Lemma: no gap in the Tops Lemma; 541 instances, 0 invalid. With AS:
+  README marks the Tops Lemma Proved.
+* Gallian's survey, 28th edition (30 Oct 2025), section 2.1 read from the PDF text: spider results listed are equal legs
+  (Sekar), olive trees, Bahls-Lake-Wertheim, Jampachon-Nakprasit-Poomsa-ard ('some classes'), Panpa-Poomsa-ard (four legs
+  longer than one), Panpa-Imnang-Wasuanankul (five legs), Huamani-Bravo-Poma ('certain families'), Kanetkar-Sane (six or fewer
+  legs in arithmetic progression). No statement of the form 'a graceful spider plus k equal legs is graceful' found there.
+  Jampachon et al. and Huamani et al. not read (web search: Huamani's families are spiders with 3l, 3l+2, 3l-1 legs built
+  from path labellings; details unknown).
+* CORRECTION (mine): in unit 49 I wrote that the Bahls-Lake-Wertheim labelling is a valid deal. It is not: checked by program
+  (`explore/newshape/own_blw.py`, 4,476 of 4,500 parameter choices fail), every second leg starts 0, small, large, ...
+  README sentence fixed. Consequence: BLW gives gracefulness of near-equal-leg spiders but not a base for stacking; the
+  notebook's own deals (sections 13, 20) are what stacking needs.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

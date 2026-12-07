@@ -1372,8 +1372,10 @@ lengths, so further blocks can be stacked on it) and the mechanism below.
   formula: each label `c` it skips (a *hole*) removes one length (its
   *shadow*, `2c − (L+k) +` the number of holes above `c`, Spiral Lemma §13),
   and a short leg from the top to `c` supplies one length.
-* **Tops Lemma (one referee, AQ, who restated and proved it; awaiting a
-  second).** With holes `2q + g`, `g ∈ G`, `L + k = 3q + ρ`, and tops
+* **Tops Lemma (Proved; statement and proof in
+  `referee_gridpieces_AQ/REPORT.md` §B, referees `referee_tops_AS`,
+  `referee_tops_AT`, 7 Dec 2026: no gap; the range conditions are sufficient,
+  not necessary).** With holes `2q + g`, `g ∈ G`, `L + k = 3q + ρ`, and tops
   `m − t(g)`, the deal is valid iff the *core puzzle*
   `{g + t(g)} = {2ρ + k − 2g − r(g)}` holds (`r(g)` = holes above), given two
   range conditions implied by `q ≥ k`. The puzzle does not involve `L`.
@@ -1676,11 +1678,13 @@ corrections at its end; referees `referee_top3b_AL`, `referee_top3b_AM`,
 but possibly one of length `m` or `m+1`, is graceful. So the example "one
 leg of any length plus an odd number of legs of length 3" was already known
 graceful, as was the same with legs of length 2. Their labelling for an odd
-number of near-equal legs has centre 0 and lengths decreasing along every
-leg (their equations (1), (2)), i.e. it is a valid deal; the extra leg is
-then attached by a complement-and-shift step, which is not a deal. Not found
-in the papers read so far: an odd number of legs of length 3 on top of a
-base with two or more other legs.
+number of near-equal legs has centre 0 but is not a valid deal: every second
+leg starts with a short edge (in their Figure 1 a leg runs 0, 1, 20, 6, 15;
+checked by program, `src/attack2/explore/newshape/own_blw.py`). Not found in
+the papers read so far (Gallian's survey, 28th edition 2025, §2.1; this
+paper; Shan–Zhong 2026): an odd number of legs of length 3 on top of a base
+with two or more other legs. Not read: Jampachon–Nakprasit–Poomsa-ard and
+Huamaní et al. (2024–25), which treat further spider families.
 
 * **Family O** (`k = 2m+1+2t`, `m ≥ 0`, `t ≥ 1`; legs `(x1, x2, x3)` outward):
 
