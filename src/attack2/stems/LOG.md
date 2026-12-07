@@ -1988,6 +1988,15 @@ Open: derive the mirrors' end constants.
   README sentence fixed. Consequence: BLW gives gracefulness of near-equal-leg spiders but not a base for stacking; the
   notebook's own deals (sections 13, 20) are what stacking needs.
 
+### Between units, 7 Dec (49): Corollary 15.4, first candidate for new graceful trees
+* README Corollary 15.4 (Proved from 13.2/13.3 + 15.1/15.2): (4^K, 2^k) for k >= 8K+1; (5^K, 2^k) for k >= 10K+1; (5^K, 3^k)
+  for odd k >= 10K+1. Own check of one instance from the definition: legs 5,5 + 21 legs of length 2 (53 vertices). The
+  matching length-3 instance timed out in my plain search (300 s); not checked as an instance.
+* Literature status: not found in Gallian 2025 section 2.1, BLW 2010, Shan-Zhong 2026, five-leg results. Unread: Jampachon et al.,
+  Huamani et al., Saengsura-Poomsa-ard 2025, Kanetkar-Sane. NOT claimed new until those are read.
+* Author (7 Dec): packaging for the maths community is costly on the author's side; do it only once a result is worth it;
+  a stopping point is to be identified later, not yet; the public branch is the record meanwhile.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -2035,3 +2044,4 @@ Open: derive the mirrors' end constants.
 39. After (45): (i) onestep return -> report to the author with pictures; (ii) read Bahls-Lake-Wertheim 2010 (open access) and Gallian 2025 spider section; (iii) referees for ladder3's fattened-ladder statement if the even gap is pursued; (iv) item 37.
 40. After onestep: (i) own independent check of the E <= 1 chain at n <= 11 and the n = 12 failure of E <= 0; (ii) push E <= 1 to n = 14, 15 (cost?); (iii) look at WHICH bracket is re-hung in the E = 1 steps: is there a rule (always the shortest? always adjacent to the gap?) -- that is the limitation-pattern to mine, in the author's sense; (iv) page with the pictures.
 41. After unit 49: (i) rehang, AS returns; (ii) resolve the 6-placement discrepancy at n = 13; (iii) Gallian 2025 spider section for anything on 'adding many equal legs to a graceful spider'; (iv) choose a target family outside BLW / Shan-Zhong / five-leg results and aim the debt mechanism at it: e.g. two long legs plus k legs of length 3, or several long legs plus 2s.
+42. Next: (i) read the four unread spider papers (Jampachon et al.; Huamani et al. Contemp. Math. 2024; Saengsura-Poomsa-ard EJPAM 2025; Kanetkar-Sane) against Corollary 15.4; (ii) widen 15.4: any base family with a Proved deal (sections 13, 20, 22: stems with hubs are NOT spiders -- stacking legs at a hub?) ; (iii) rehang return; (iv) a one-page statement of the strongest candidate-new result with its proof chain, for the author to judge whether it is worth packaging.

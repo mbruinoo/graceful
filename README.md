@@ -1395,6 +1395,28 @@ lengths, so further blocks can be stacked on it) and the mechanism below.
   For `k = 2` the spiders `(99,2,2)`, `(159,2,2)`, `(324,2,2)` have no valid
   deal (they are graceful, having three legs).
 
+**Corollary 15.4 (two leg lengths, any number of legs; Proved).** For every
+`K ≥ 1` the following spiders have a valid deal, hence are graceful:
+
+* `K` legs of length 4 and `k` legs of length 2, for every `k ≥ 8K + 1`;
+* `K` legs of length 5 and `k` legs of length 2, for every `k ≥ 10K + 1`;
+* `K` legs of length 5 and `k` legs of length 3, for every odd `k ≥ 10K + 1`.
+
+Proof: the base (`K` equal legs) has a valid deal by Theorem 13.2 (length 4)
+or 13.3 (length 5), on `m = 4K` or `5K` edges; a top block of `k ≥ 2m+1`
+legs of length 2 (Theorem 15.1), or of an odd number `k ≥ 2m+1` of legs of
+length 3 (Theorem 15.2), sits on top of it by the definition of a top block.
+Every ingredient has two referees. *Observation:* one instance rebuilt and
+checked from the definition (legs 5, 5 and 21 legs of length 2, 53
+vertices). **Literature status (7 Dec 2026): not found.** Checked against
+Gallian's survey (28th edition, 2025, §2.1), Bahls–Lake–Wertheim 2010 (leg
+lengths must differ by at most one, or all but one leg), Shan–Zhong 2026 (at
+most three legs longer than 2), Panpa et al. (at most five legs); not read:
+Jampachon–Nakprasit–Poomsa-ard, Huamaní et al. 2024–25, Saengsura–Poomsa-ard
+2025, Kanetkar–Sane. So for `K ≥ 4` these may be new graceful trees; that is
+not established until those papers are read. (With base legs of length 3 the
+lengths 2, 3 or 3, 3 differ by at most one and the result is Classical.)
+
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
 `src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees

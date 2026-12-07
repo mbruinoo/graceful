@@ -1,0 +1,67 @@
+chain E <= 0
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 10, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 26, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 76, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 224, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 694, trees 47 / 47   (0.0s)   trees by min #E1 steps: 0:47
+  m=10 placements reached 2148, trees 106 / 106   (0.0s)   trees by min #E1 steps: 0:106
+  m=11 placements reached 6826, trees 235 / 235   (0.0s)   trees by min #E1 steps: 0:235
+  m=12 placements reached 21580, trees 547 / 551   (0.0s)   trees by min #E1 steps: 0:547
+     missed: 2 branch: [deg3 legs 4,3][deg3 legs 1,1] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 10-12
+     missed: S(5,3,3)   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 11-12
+     missed: 2 branch: [deg3 legs 2,2][deg3 legs 2,2] d=3   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 8-9 8-10 9-11 10-12
+     missed: 2 branch: [deg3 legs 2,2][deg3 legs 1,1] d=5   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 8-9 9-10 10-11 10-12
+  m=13 placements reached 69270, trees 1290 / 1301   (0.1s)   trees by min #E1 steps: 0:1290
+     missed: S(4,2,2,2,2)   edges 1-2 1-3 1-4 1-5 1-6 2-7 3-8 4-9 5-10 6-11 7-12 12-13
+     missed: S(5,3,3,1)   edges 1-2 1-3 1-4 1-5 2-6 3-7 4-8 6-9 7-10 8-11 9-12 12-13
+     missed: 2 branch: [deg3 legs 4,3][deg3 legs 2,2] d=1   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 6-10 7-11 8-12 11-13
+     missed: 2 branch: [deg3 legs 5,4][deg3 legs 1,1] d=1   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 7-9 8-10 9-11 10-12 11-13
+     missed: 3 branch: [deg3 legs 4][deg3 legs 1,1][deg3 legs 1,1] d=2/2/4   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 6-11 7-12 12-13
+     missed: 2 branch: [deg3 legs 4,4][deg3 legs 1,1] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 10-12 11-13
+     missed: 2 branch: [deg3 legs 5,3][deg3 legs 1,1] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 10-12 12-13
+     missed: S(5,4,3)   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 9-12 11-13
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 1,1] d=4   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 11-12 11-13
+     missed: S(6,3,3)   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 11-12 12-13
+     missed: S(8,2,2)   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 8-9 9-10 10-11 11-12 12-13
+  m=14 placements reached 221404, trees 3122 / 3159   (0.2s)   trees by min #E1 steps: 0:3122
+     missed: 2 branch: [deg5 legs 2,2,2,2][deg3 legs 1,1] d=3   edges 1-2 1-3 1-4 1-5 1-6 2-7 3-8 4-9 5-10 6-11 7-12 12-13 12-14
+     missed: 2 branch: [deg5 legs 1,1,1,1][deg3 legs 4,3] d=2   edges 1-2 1-3 1-4 1-5 1-6 2-7 7-8 7-9 8-10 9-11 10-12 11-13 12-14
+     missed: 2 branch: [deg5 legs 1,1,1,1][deg3 legs 2,2] d=5   edges 1-2 1-3 1-4 1-5 1-6 2-7 7-8 8-9 9-10 10-11 10-12 11-13 12-14
+     missed: 2 branch: [deg4 legs 2,2,2][deg3 legs 4,2] d=1   edges 1-2 1-3 1-4 1-5 2-6 2-7 3-8 4-9 5-10 6-11 7-12 11-13 13-14
+     missed: 3 branch: [deg4 legs 1,1,1][deg3 legs 2][deg3 legs 1,1] d=1/6/5   edges 1-2 1-3 1-4 1-5 2-6 2-7 6-8 7-9 8-10 10-11 11-12 12-13 12-14
+     missed: 2 branch: [deg4 legs 2,2,2][deg3 legs 3,2] d=2   edges 1-2 1-3 1-4 1-5 2-6 3-7 4-8 5-9 6-10 6-11 10-12 11-13 12-14
+     missed: 2 branch: [deg4 legs 5,3,1][deg3 legs 1,1] d=2   edges 1-2 1-3 1-4 1-5 2-6 3-7 4-8 6-9 6-10 7-11 8-12 11-13 13-14
+     missed: S(5,4,3,1)   edges 1-2 1-3 1-4 1-5 2-6 3-7 4-8 6-9 7-10 8-11 9-12 10-13 12-14
+     missed: 2 branch: [deg4 legs 3,3,1][deg3 legs 1,1] d=4   edges 1-2 1-3 1-4 1-5 2-6 3-7 4-8 6-9 7-10 8-11 9-12 12-13 12-14
+     missed: S(6,3,3,1)   edges 1-2 1-3 1-4 1-5 2-6 3-7 4-8 6-9 7-10 8-11 9-12 12-13 13-14
+     missed: 3 branch: [deg4 legs 1,1,1][deg3 legs 4][deg3 legs 1,1] d=2/4/2   edges 1-2 1-3 1-4 1-5 2-6 6-7 6-8 7-9 8-10 9-11 9-12 10-13 13-14
+     missed: 2 branch: [deg4 legs 1,1,1][deg3 legs 5,3] d=2   edges 1-2 1-3 1-4 1-5 2-6 6-7 6-8 7-9 8-10 9-11 10-12 11-13 13-14
+     missed: 3 branch: [deg4 legs 1,1,1][deg3 legs 3][deg3 legs 1,1] d=3/5/2   edges 1-2 1-3 1-4 1-5 2-6 6-7 7-8 7-9 8-10 9-11 10-12 10-13 11-14
+     missed: 2 branch: [deg4 legs 1,1,1][deg3 legs 3,3] d=4   edges 1-2 1-3 1-4 1-5 2-6 6-7 7-8 8-9 8-10 9-11 10-12 11-13 12-14
+     missed: 3 branch: [deg3 legs 7][deg3 legs 1,1][deg3 legs 1,1] d=1/1/2   edges 1-2 1-3 1-4 2-5 2-6 3-7 3-8 4-9 9-10 10-11 11-12 12-13 13-14
+     missed: 3 branch: [deg3 legs 4][deg3 legs 2,2][deg3 legs 1,1] d=1/2/3   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 6-10 7-11 7-12 8-13 13-14
+     missed: 3 branch: [deg3 legs 3][deg3 legs 2,2][deg3 legs 1,1] d=1/3/4   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 6-10 7-11 8-12 11-13 11-14
+     missed: 2 branch: [deg3 legs 4,4][deg3 legs 2,2] d=1   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 6-10 7-11 8-12 11-13 12-14
+     missed: 2 branch: [deg3 legs 5,3][deg3 legs 2,2] d=1   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 6-10 7-11 8-12 11-13 13-14
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 5,1] d=1   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 7-10 8-11 9-12 12-13 13-14
+     missed: 3 branch: [deg3 legs 2][deg3 legs 1,1][deg3 legs 3,3] d=1/2/3   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 7-9 7-10 9-11 10-12 11-13 12-14
+     missed: 2 branch: [deg3 legs 5,5][deg3 legs 1,1] d=1   edges 1-2 1-3 1-4 2-5 2-6 3-7 4-8 7-9 8-10 9-11 10-12 11-13 12-14
+     missed: 3 branch: [deg3 legs 1][deg3 legs 1,1][deg3 legs 4,3] d=1/2/3   edges 1-2 1-3 1-4 2-5 2-6 3-7 7-8 7-9 8-10 9-11 10-12 11-13 12-14
+     missed: 3 branch: [deg3 legs 1][deg3 legs 1,1][deg3 legs 2,2] d=1/5/6   edges 1-2 1-3 1-4 2-5 2-6 3-7 7-8 8-9 9-10 10-11 10-12 11-13 12-14
+     missed: 3 branch: [deg3 legs 5][deg3 legs 1,1][deg3 legs 1,1] d=2/2/4   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 6-11 7-12 12-13 13-14
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 3,2] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 8-12 9-13 12-14
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 4,1] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 8-12 12-13 13-14
+     missed: 2 branch: [deg3 legs 5,4][deg3 legs 1,1] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 10-12 11-13 12-14
+     missed: 3 branch: [deg3 legs 3][deg3 legs 1,1][deg3 legs 1,1] d=2/4/6   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 10-12 12-13 12-14
+     missed: 2 branch: [deg3 legs 6,3][deg3 legs 1,1] d=2   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 7-11 10-12 12-13 13-14
+     missed: 3 branch: [deg3 legs 2][deg3 legs 1,1][deg3 legs 1,1] d=2/5/7   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 5-9 6-10 10-11 11-12 12-13 12-14
+     missed: 2 branch: [deg3 legs 5,3][deg3 legs 1,1] d=3   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 8-12 9-13 13-14
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 3,1] d=3   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 8-12 11-13 13-14
+     missed: 2 branch: [deg3 legs 4,3][deg3 legs 1,1] d=4   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 9-12 11-13 11-14
+     missed: S(6,4,3)   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 9-12 11-13 13-14
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 2,1] d=4   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 11-12 11-13 12-14
+     missed: 2 branch: [deg3 legs 3,3][deg3 legs 1,1] d=5   edges 1-2 1-3 1-4 2-5 3-6 4-7 5-8 6-9 7-10 8-11 11-12 12-13 12-14
+  m=15 placements reached 714664, trees 7628 / 7741   (2.1s)   trees by min #E1 steps: 0:7628
+  m=16 placements reached 2299018, trees 18969 / 19320   (3.3s)   trees by min #E1 steps: 0:18969
