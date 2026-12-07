@@ -1,0 +1,5 @@
+beta 1..7, arms 1..14 (unordered triples), parameter sets: 3920
+successful executions: S2R' 9604, S2R 9604, T3 7532, D 784
+sets with one-run claim (smallest arm <= 2beta+1): 3339
+uncovered by two-run rules: []
+failures: 0

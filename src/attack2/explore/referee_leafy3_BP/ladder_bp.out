@@ -1,0 +1,13 @@
+n=2: 1 tree placements, 80 rungs, 114 receiver insertions checked, 46 receivers off the ends (not checked), 0 failures
+n=3: 2 tree placements, 200 rungs, 284 receiver insertions checked, 116 receivers off the ends (not checked), 0 failures
+n=4: 4 tree placements, 520 rungs, 732 receiver insertions checked, 308 receivers off the ends (not checked), 0 failures
+n=5: 12 tree placements, 1640 rungs, 2292 receiver insertions checked, 988 receivers off the ends (not checked), 0 failures
+n=6: 40 tree placements, 5880 rungs, 8126 receiver insertions checked, 3634 receivers off the ends (not checked), 0 failures
+n=7: 164 tree placements, 24040 rungs, 33154 receiver insertions checked, 14926 receivers off the ends (not checked), 0 failures
+n=8: 752 tree placements, 110920 rungs, 152658 receiver insertions checked, 69182 receivers off the ends (not checked), 0 failures
+n=9: 4020 tree placements, 575040 rungs, 790254 receiver insertions checked, 359826 receivers off the ends (not checked), 0 failures
+n=10: 23576 tree placements, 3290560 rungs, 4518506 receiver insertions checked, 2062614 receivers off the ends (not checked), 0 failures
+
+real	0m52.936s
+user	0m52.351s
+sys	0m0.016s

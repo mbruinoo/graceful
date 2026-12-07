@@ -1,0 +1,8 @@
+Ex1 seed matches : True
+Ex1 final matches: True  runs 2  right tree True
+Ex1 ops (gap neighbours, fed): ['u2', 'u1', 'u1', 'u1', 'u1', 'u2', 'u2', 'u2']
+ds for beta=1, s3=3: [0]
+Ex2 params {'d': 0, 't3': 1, 'g': 2, 'j': 2, 'c': 4, 'r': 3, 'z': 1, 'word': 'baabbaaa'}
+Ex2 seed matches : True
+Ex2 final matches: True  right tree True
+Ex2 fed sequence: ['c', 'u1', 'u1', 'u3', 'u3', ('leaf', 'c', 1), ('leaf', 'c', 1), ('leaf', 'c', 1)]

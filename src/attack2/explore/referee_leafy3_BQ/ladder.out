@@ -1,0 +1,10 @@
+n=2: 1 graceful placements
+n=3: 2 graceful placements
+n=4: 4 graceful placements
+n=5: 12 graceful placements
+n=6: 40 graceful placements
+n=7: 164 graceful placements
+n=8: 752 graceful placements
+n=9: 4020 graceful placements
+{'placements': 4995, 'usable_gaps': 28017, 'a_checks': 359160, 'b_checks': 359160, 'fails': 0, 'ends': 9990}
+RESULT: NO COUNTEREXAMPLE

@@ -1,0 +1,6 @@
+Corollary 3S literal: 17280 spiders (beta 1..4, short arms 1..6, long leg 1..4 skeleton vertices with 1..3 leaves), all built, all reorderable to caterpillar + runs; runs used: {1: 3360, 2: 13920}
+S2R alone also covers every all-odd case, including both short arms = 1
+
+real	0m8.015s
+user	0m7.843s
+sys	0m0.008s

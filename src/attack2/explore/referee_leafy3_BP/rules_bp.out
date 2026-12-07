@@ -1,0 +1,8 @@
+arms 1..9, beta 1..6: S2R' (s1 even) 1944, S2R (s2 odd) 2430, T3 (every valid d, s1 >= t3+1) 3294, ThmD+append 243: all valid, all right trees
+T3 instances needing s1 >= t3+1 > 1 (automatic when s3 is the smallest arm): 54
+d-intervals: for beta = 1..2000 they cover [2, 2beta+1], and also s3 = 1 exactly when beta is even
+consecutive intervals that only abut (beta, d): [(2, 0)] ... total 1
+
+real	0m39.254s
+user	0m38.494s
+sys	0m0.026s

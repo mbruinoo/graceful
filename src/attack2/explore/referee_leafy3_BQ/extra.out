@@ -1,0 +1,4 @@
+S2R' with odd s1: fails in 324 of 324 (parity needed)
+T3 min() differs from s3-t3 in 0 of 3719 admissible (beta,d,s3)
+  beta=2: consecutive d-intervals abut but do not overlap
+d-intervals cover [2,2beta+1] (and 1 for even beta), beta<=59

@@ -1,0 +1,6 @@
+Theorem 3A literal rules, beta 1..8, arms 1..14: 4480 parameter sets, 13682 builds (every allowed role choice and every valid d), all correct; by rule: {('ThmD+append', 1): 420, ('T3', 1): 3479, ("S2R'", 2): 511, ('S2R', 2): 70}
+uncovered parameter sets: none
+
+real	0m8.209s
+user	0m8.097s
+sys	0m0.000s
