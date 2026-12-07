@@ -1,0 +1,11 @@
+m=0: a*=0  coin price=0  window price=0  2m-2=-2  
+m=1: a*=1  coin price=1  window price=1  2m-2=0  
+m=2: a*=2  coin price=2  window price=2  2m-2=2  construction ok
+m=3: a*=4  coin price=4  window price=4  2m-2=4  construction ok
+m=4: a*=6  coin price=5  window price=5  2m-2=6  construction ok
+m=5: a*=8  coin price=7  window price=7  2m-2=8  construction ok
+m=6: a*=10  coin price=8  window price=8  2m-2=10  construction ok
+m=7: a*=12  coin price=10  window price=10  2m-2=12  construction ok
+m=8: a*=14  coin price=11  window price=11  2m-2=14  construction ok
+m=9: a*=16  coin price=13  window price=13  2m-2=16  construction ok
+m=10: a*=18  coin price=14  window price=14  2m-2=18  construction ok

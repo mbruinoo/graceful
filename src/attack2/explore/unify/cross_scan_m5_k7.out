@@ -1,0 +1,6 @@
+5 0 0 1 a*= 10 CP-SAT at a*: SAT  at a*-1: UNSAT OK
+5 0 0 2 a*= 9 CP-SAT at a*: SAT  at a*-1: UNSAT OK
+5 0 0 3 a*= 8 CP-SAT at a*: SAT  at a*-1: UNSAT OK
+5 0 0 4 a*= 7 CP-SAT at a*: SAT  at a*-1: UNSAT OK
+5 0 0 5 a*= 6 CP-SAT at a*: SAT  at a*-1: UNSAT OK
+5 0 0 6 a*= 5 CP-SAT at a*: SAT  at a*-1: UNKNOWN DISAGREE
