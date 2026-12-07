@@ -1,0 +1,24 @@
+lowest? 1 5 None
+lowest? 1 8 found
+lowest? -1 4 None
+lowest? -1 7 None
+lowest? -1 10 found
+lowest? 3 3 found
+base 1 11 k 11 found
+base 1 14 k 14 found
+base 1 17 k 17 found
+base 1 20 k 20 found
+base 1 23 k 23 found
+base 3 6 k 7 found
+base 3 9 k 10 found
+base 3 12 k 13 found
+base 3 15 k 16 found
+base 3 18 k 19 found
+base 3 21 k 22 found
+base 3 24 k 25 found
+base 3 27 k 28 found
+class starts L: {1: 8, -1: 10, 3: 3}
+direct 3 found
+direct 5 found
+direct 6 found
+done m = 1 L = {1: 8, -1: 10, 3: 3}

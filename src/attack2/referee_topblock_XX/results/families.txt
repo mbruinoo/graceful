@@ -1,0 +1,42 @@
+B1 checked m=1..60 
+B2 checked m=1..60 
+B3 checked m=1..60 (odd m only)
+B4 checked m=1..60 
+B5 checked m=1..60 
+B3 also valid with r=(m-1)/2 for odd m<=59
+B1 m=1 splits: [7]
+B1 m=2 splits: [12]
+B1 m=3 splits: [17]
+B1 m=4 splits: [22]
+B1 m=5 splits: [27]
+B1 m=7 splits: [37]
+B1 m=10 splits: [52]
+B2 m=1 splits: [3, 9]
+B2 m=2 splits: [5, 14]
+B2 m=3 splits: [7, 19]
+B2 m=4 splits: [9, 24]
+B2 m=5 splits: [11, 29]
+B2 m=7 splits: [15, 39]
+B2 m=10 splits: [21, 54]
+B3 m=1 splits: [11]
+B3 m=3 splits: [25]
+B3 m=5 splits: [39]
+B3 m=7 splits: [53]
+B4 m=1 splits: [11]
+B4 m=2 splits: [20]
+B4 m=3 splits: [29]
+B4 m=4 splits: [38]
+B4 m=5 splits: [47]
+B4 m=7 splits: [65]
+B4 m=10 splits: [92]
+B5 m=1 splits: [4, 13]
+B5 m=2 splits: [7, 22]
+B5 m=3 splits: [10, 31]
+B5 m=4 splits: [13, 40]
+B5 m=5 splits: [16, 49]
+B5 m=7 splits: [22, 67]
+B5 m=10 splits: [31, 94]
+ladder split 2m+1, B5 split 3m+1, top split: all m<=60
+NEG: B3 recipe fails for every even m<=60 and every rotation r
+NEG: mutants rejected: 1971
+bad 0

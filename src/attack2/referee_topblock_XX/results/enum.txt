@@ -1,0 +1,42 @@
+# enum.cpp ./enum m k (exhaustive); runs killed past the listed k
+m=1 k=9 blocks=1808 zigzagOnly=588 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=1 k=10 blocks=8941 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=1 k=11 blocks=56132 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=28 holeBottom=0  3|k(2m+2k+1)=0
+m=1 k=12 blocks=435124 zigzagOnly=80068 Zviol=0 NshapeViol=0 holeAbove=42 holeBottom=0  3|k(2m+2k+1)=1
+m=2 k=1 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=2 k=2 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=2 k=3 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=2 k=4 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=2 k=7 blocks=20 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=2 k=8 blocks=200 zigzagOnly=88 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=2 k=9 blocks=1051 zigzagOnly=452 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=2 k=10 blocks=3130 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=2 k=11 blocks=30859 zigzagOnly=8672 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=1 k=13 blocks=2945789 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=368 holeBottom=0  3|k(2m+2k+1)=0
+m=2 k=12 blocks=205908 zigzagOnly=48940 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=2 k=13 blocks=1105632 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=3 k=1 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=2 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=3 k=3 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=4 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=5 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=3 k=6 blocks=0 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=8 blocks=42 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=3 k=9 blocks=368 zigzagOnly=256 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=10 blocks=1902 zigzagOnly=1096 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=11 blocks=8342 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=3 k=12 blocks=79216 zigzagOnly=30216 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=3 k=13 blocks=567045 zigzagOnly=168904 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=4 k=9 blocks=244 zigzagOnly=244 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=4 k=10 blocks=412 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=4 k=11 blocks=2932 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+m=4 k=12 blocks=36192 zigzagOnly=18968 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=1
+m=4 k=13 blocks=177425 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=0  3|k(2m+2k+1)=0
+  (m=3 k=7: blocks=28 zigzagOnly=28, run separately)
+# hole examples (first 3 per (m,k)) printed by enum
+  hole example m=1 k=11 h=3 j=7 : (23,3) (22,19) (21,2) (18,20) (17,7) (16,8) (15,9) (14,10) (13,4) (12,5) (11,6)
+  hole example m=1 k=11 h=3 j=7 : (23,3) (22,19) (21,2) (18,20) (17,7) (16,8) (15,10) (14,5) (13,9) (12,6) (11,4)
+  hole example m=1 k=11 h=3 j=7 : (23,3) (22,19) (21,2) (18,20) (17,7) (16,9) (15,6) (14,10) (13,8) (12,4) (11,5)
+  hole example m=1 k=12 h=3 j=8 : (25,3) (24,21) (23,2) (20,22) (19,4) (18,8) (17,9) (16,10) (11,15) (14,5) (13,6) (12,7)
+  hole example m=1 k=12 h=3 j=8 : (25,3) (24,21) (23,2) (20,22) (19,4) (18,8) (17,10) (16,7) (11,15) (14,9) (13,5) (12,6)
+  hole example m=1 k=12 h=3 j=8 : (25,3) (24,21) (23,2) (20,22) (19,4) (18,9) (17,7) (16,10) (11,15) (14,6) (13,8) (12,5)
