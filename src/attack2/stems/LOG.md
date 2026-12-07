@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 49** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 50** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1682,6 +1682,13 @@ Open: derive the mirrors' end constants.
 * Launched (opus): windowlast — explicit families for the two remaining lines k = 6m+1 and k = 6m−1 (m odd). Launched (opus): top3 — start the theory of top blocks of k legs of length 3 (lower bound, existence table, first explicit family, frame).
 * Own work: map page brought up to date (window, offsets 3 and 5, the graceful family, legs of length 5).
 
+### Unit 41, 7 Dec 07:51 UTC
+
+* Helper top3 returned at about 07:20 (`src/attack2/explore/top3/REPORT.md`; saving was delayed about half an hour by a tool outage). Claims, unrefereed: Lemma N3 — a top block of k legs of length 3 at offset m needs k ≥ 2m+1 (sum argument: Σ(x2+x3−L2−L3) = 0 and each leg contributes ≥ 3·min − max); at k = 2m+1 all legs zigzag, three forced bands, blocks = ordered pairs of CP(m,0) solutions (counts 4, 36, 784, 59536 for m = 1..4). Existence table m ≤ 6, k ≤ 3m+12: exactly k ≥ 2m+1. Family F2: explicit k = 2m+2 for every m (two doubling pieces + three tight legs). Hole insertion for any leg length; split bound 2k ≤ 3(T−m); perfect ladders (Observation, m ≤ 3). No CP-type frame for a range of k. Dead ends in the report.
+* Own check (`explore/newshape/own_top3.py 500`): F2 valid and gives a graceful spider on a zigzag long leg for every m ≤ 500; own brute force: no block for k ≤ 2m, blocks at 2m+1 and 2m+2, m = 1, 2, 3.
+* Launched referees YY2 (opus), ZZ2 (sonnet) on N3, F2, hole insertion and the split bound. Awaiting referees.
+* Helper windowlast (last two window lines) still running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1714,3 +1721,4 @@ Open: derive the mirrors' end constants.
 24. After windowodd: (i) SS, TT -> README §15; (ii) the two remaining lines k = 6m+1 and k = 6m−1 (m odd): new helper with the 33 solver blocks in windowodd/open_blocks.json; (iii) topblock5, spiderEq5.
 25. After topblock5: (i) WW, XX2 -> README §15 (offsets 3 and 5 complete); UU -> README §13 (legs of length 5); (ii) window lines k = 6m+1 and k = 6m−1 (m odd): helper with windowodd/open_blocks.json and the offset-3/5 recursion; can the recursion be made uniform in m (base blocks by formula)? (iii) even offsets 4, 6 by the same recursion (classes 0, 2, −2).
 26. After unit 40: (i) windowlast, top3 returns -> own check, two referees; (ii) even offsets 4, 6 by the merge recursion (classes 0, 2, −2) if the lines stay open; (iii) literature unit on the graceful family only on the author's word.
+27. After unit 41: (i) YY2, ZZ2 -> README §15 (length-3 blocks: bound, forced shape, F2, insertion); (ii) windowlast return; (iii) length 3: a frame for a range of k (the two sum-matchings out of the bottom band are coupled only by L3 < L2; try bottom band = second labels with k up to 3m+1, where zigzag blocks were observed to exist), and a perfect-ladder family; (iv) Lemma N for legs of any length L (is the bound always 2m+1?).

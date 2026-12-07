@@ -1,0 +1,38 @@
+6 12 UNKNOWN
+Traceback (most recent call last):
+  File "/home/user/graceful/src/attack2/explore/top3/sat3.py", line 79, in <module>
+    for l in legs: print(*l, " lens", l[0], abs(l[0]-l[1]), abs(l[1]-l[2]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+5 26 SAT
+5 27 SAT
+Traceback (most recent call last):
+  File "/home/user/graceful/src/attack2/explore/top3/sat3.py", line 79, in <module>
+    for l in legs: print(*l, " lens", l[0], abs(l[0]-l[1]), abs(l[1]-l[2]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+6 26 SAT
+Traceback (most recent call last):
+  File "/home/user/graceful/src/attack2/explore/top3/sat3.py", line 79, in <module>
+    for l in legs: print(*l, " lens", l[0], abs(l[0]-l[1]), abs(l[1]-l[2]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+6 27 SAT
+Traceback (most recent call last):
+  File "/home/user/graceful/src/attack2/explore/top3/sat3.py", line 79, in <module>
+    for l in legs: print(*l, " lens", l[0], abs(l[0]-l[1]), abs(l[1]-l[2]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+6 28 SAT
+Traceback (most recent call last):
+  File "/home/user/graceful/src/attack2/explore/top3/sat3.py", line 79, in <module>
+    for l in legs: print(*l, " lens", l[0], abs(l[0]-l[1]), abs(l[1]-l[2]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+6 29 SAT
+Traceback (most recent call last):
+  File "/home/user/graceful/src/attack2/explore/top3/sat3.py", line 79, in <module>
+    for l in legs: print(*l, " lens", l[0], abs(l[0]-l[1]), abs(l[1]-l[2]))
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+6 30 SAT
