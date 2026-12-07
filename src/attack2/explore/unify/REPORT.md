@@ -282,3 +282,8 @@ README's fattening (the Theorem 13 map) is the gap-exactly-b case. The new ingre
 * BP4: sufficiency is refereed. "Least possible for b = 1, 3" depends on the window bound (§1.2), which is not
   refereed; until then it is an Observation (brute force b = 1, m ≤ 6; b = 3, m ≤ 3).
 * Status: BP, BP3, BP4 (sufficiency) Proved and in README §15. Everything else here still awaits referees.
+* Referee BE (7 Dec, `explore/referee_window_BE`): window bound correct once (i) k′ ≥ 1 is assumed (with no leg of
+  length ≥ 2 the side condition a ≥ J fails: m = 1, one leaf), (ii) P is summed over ℓ ≥ 2 only, (iii) H = (N−k−E)/2
+  is defined, (iv) step 2 is written out (concavity of the coin profiles min(4j, 2ℓ−1); BE supplied it). Leaf lemma
+  and Theorem R: no gap; the proof should say that ρ is a minimum over finitely many patterns and that skeletons
+  exist. One referee so far.
