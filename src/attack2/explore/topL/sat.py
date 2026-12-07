@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CP-SAT model for a top block with given leg lengths at offset m, and an independent checker.
 
-Usage: sat.py m l1 l2 ... [--t SECONDS] [--w WORKERS]
+Usage: sat.py m l1 l2 ... [--t SECONDS] [--w WORKERS] [--ladder]  (--ladder: impose the equality structure of Theorem W)
        sat.py m --eq L k ...
 Prints SAT + block (checked from the definition), UNSAT (proved infeasible by CP-SAT), or UNKNOWN.
 """
@@ -35,7 +35,7 @@ def check_block(m, legs):
     return None
 
 
-def solve(m, lens, tlimit=300.0, workers=8, hint=None):
+def solve(m, lens, tlimit=300.0, workers=8, ladder=False):
     N = sum(lens)
     lo, hi = m + 1, m + N
     md = cp_model.CpModel()
@@ -54,6 +54,24 @@ def solve(m, lens, tlimit=300.0, workers=8, hint=None):
     allL = [d for Ls in Lv for d in Ls]
     md.AddAllDifferent(allx)
     md.AddAllDifferent(allL[:])
+    if ladder:
+        # equality case of Theorem W: zigzag legs; interior valleys = the H smallest labels, then the tips of
+        # even legs, then the tips of odd legs, then everything else (peaks and first labels)
+        H = sum((l + 1) // 2 - 1 for l in lens)
+        E = sum(1 for l in lens if l % 2 == 0)
+        O = len(lens) - E
+        for i, l in enumerate(lens):
+            for j in range(1, l - 1):
+                if j % 2 == 1:
+                    md.Add(X[i][j] <= m + H)
+                else:
+                    md.Add(X[i][j] > m + H + E + O)
+            if l >= 2:
+                md.Add(X[i][0] > m + H + E + O)
+            if l % 2 == 0:
+                md.Add(X[i][-1] > m + H); md.Add(X[i][-1] <= m + H + E)
+            else:
+                md.Add(X[i][-1] > m + H + E); md.Add(X[i][-1] <= m + H + E + O)
     # symmetry: equal-length legs ordered by first label
     for i in range(len(lens) - 1):
         if lens[i] == lens[i + 1]:
@@ -80,12 +98,14 @@ def main():
         i = args.index("--t"); t = float(args[i + 1]); del args[i:i + 2]
     if "--w" in args:
         i = args.index("--w"); w = int(args[i + 1]); del args[i:i + 2]
-    m = int(args[0])
-    if args[1] == "--eq":
-        lens = [int(args[2])] * int(args[3])
+    args0 = [a for a in args if a != "--ladder"]
+    m = int(args0[0])
+    if args0[1] == "--eq":
+        lens = [int(args0[2])] * int(args0[3])
     else:
-        lens = sorted((int(a) for a in args[1:]), reverse=True)
-    st, legs = solve(m, lens, t, w)
+        lens = sorted((int(a) for a in args0[1:]), reverse=True)
+    lad = "--ladder" in args
+    st, legs = solve(m, lens, t, w, lad)
     print(st, " ".join("(" + ",".join(map(str, l)) + ")" for l in legs) if legs else "")
 
 

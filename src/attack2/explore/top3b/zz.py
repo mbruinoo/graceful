@@ -85,12 +85,13 @@ if __name__ == "__main__":
     ap.add_argument("m", type=int); ap.add_argument("k", type=int)
     ap.add_argument("--time", type=float, default=60); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--minruns", action="store_true"); ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--xbottom", action="store_true")
+    ap.add_argument("--xbottom", action="store_true"); ap.add_argument("--l3bottom", action="store_true")
     A = ap.parse_args()
-    ex = None
-    if A.xbottom:
-        def ex(M, b, c, a, p, q, T):
+    def ex(M, b, c, a, p, q, T):
+        if A.xbottom:
             for i in range(A.k): M.Add(b[i] == A.m + 1 + i)
+        if A.l3bottom:
+            for i in range(A.k): M.Add(p[i] <= A.m + A.k)
     st, legs, w = run(A.m, A.k, A.time, A.seed, A.minruns, A.workers, ex)
     print(A.m, A.k, st)
     if legs:
