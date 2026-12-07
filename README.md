@@ -3614,6 +3614,28 @@ placement. *Open:* `J ≡ 0, 1 (mod 4)` (needs a different top);
 (`7, 11` have no solution of this shape, Fails, bp3); no picture yet for
 why the blocks fit.
 
+*Picture for the block tables (22.26, 22.27).* Cut the index line
+`0..4K+2` into four quarters. In each quarter, reflect the left half onto
+the right half and the right half onto the left, across (nearly) the
+quarter's centre: eight fans of nested arcs, which grow with `K`. Every
+table found so far has exactly these eight growing blocks (ten tables,
+both frames); only their end constants and the constant *repair arcs*
+differ. Two counts explain "eight": on the side of sources and targets
+there are 4 quarters × 2 halves, and the targets of each parity fill two
+whole quarters (pattern e, o, o, e for odd `J`; e, o, e, o for frame E); on
+the side of displacements there are 2 parities × 4 classes (sign ×
+parity), each the bulk of one mirror, which needs the two forward mirrors
+of a part to have mirror sums of opposite parity, and likewise the two
+backward ones. The smallest table, `fam_oddK18.json` (every odd
+`K ≥ 13`), has 18 repair arcs, and **once its eight mirrors are fixed the
+18 repairs are forced**: referee ZZ derives them by hand in seven steps and
+finds the completion unique (`K = 13..151`). Its certificate is a walk a
+person can follow (`src/attack2/explore/bp4pic/walk_oddK18.txt`; drawing
+`fam_oddK18_K21.svg`). Status: the table is certified (helper, coordinator
+re-run, referee ZZ, own code, trees built to `J = 4007`); it adds no new
+`J`. *Open:* derive the mirrors' end constants, which are still solver
+choices.
+
 ### Stems of length 3: most of a rule for `J ≡ 0 (mod 16)`
 
 **Observation** (`J = 32, 64, 96, 128, 160, 192, 224`). `S(J,3,M)` has a

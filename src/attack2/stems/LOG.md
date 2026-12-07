@@ -1545,6 +1545,15 @@ Running: spiderEq, topblock3, topblock4, why44 (unit 32). This unit: the referee
 XX (opus) and YY (sonnet) on topblock2 (Lemma N, families B1-B5, C1-C4, hole obstruction D); ZZ (opus) on the
 bp4pic mirror picture and walk certificate. Exhaustive search state: m=45:  m=46:  m=47: NONE: 44 2 1;UNRESOLVED: 25 3 3 2 2 2 2 2 2 2 2;UNRESOLVED: 21 2 2 2 2 2 2 2 2 2 2 2 2 2; 
 
+## Referee ZZ on bp4pic (7 Dec 00:10 UTC): no gap; picture paragraph in README after 22.27
+
+Walk certificate read line by line (all abutments identities in K; tightest piece C has length 1 at K = 13);
+exact check i <= 500; trees to J = 4007; 240 perturbations rejected. All ten known tables have exactly 8 growing
+blocks = half-quarter mirrors. New: after the 8 mirrors are fixed, the 18 repairs of fam_oddK18 are the unique
+completion and can be derived by hand in seven forced steps. Corrections to the helper's prose about where the
+repairs sit (short ones near 0, 3K/2, 2K, 5K/2; long ones include four between quarter boundaries).
+Open: derive the mirrors' end constants.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
