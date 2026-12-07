@@ -124,5 +124,12 @@
 "sec": 1.2,
 "limit": 600.0,
 "workers": 3
+},
+"3:1:41": {
+"status": "found",
+"k": 40,
+"sec": 9.9,
+"limit": 600.0,
+"workers": 3
 }
 }
