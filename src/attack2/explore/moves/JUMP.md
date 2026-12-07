@@ -69,3 +69,12 @@ turn an inner vertex into a new removable leaf, which the rule does not describe
 * Does not give: a jump that keeps the SAME tree. For induction on a fixed tree T one needs: some placement of T
   whose core is small. Next: the same analysis with the tree shape held fixed (which re-placements of the offending
   bracket give back T), and with two-edge legs as a second removable piece (is there still a unique core?).
+
+## 6. How many jumps (Observation, `jumpdepth.py`, every stuck placement, n = 5..9)
+
+Jumps needed before some leaf is removable: 1 for 2, 4, 26, 158, 1026 placements; 2 for 0, 0, 4, 8, 84; never 3.
+**Conjecture J (bounded jumps).** There is a constant c such that every graceful placement can be made to have a
+removable leaf by at most c bracket jumps. Evidence: c = 2 suffices for n ≤ 9 (leaf removal only); a context-free
+session took a random 30-vertex placement down to a single edge with never more than 4 jumps between removals
+(`explore/blind/REPORT_v2.md`, its own moves, which include one contraction). Note what this would and would not
+give: jumps change the tree, so Conjecture J is about the network of all placements, not about a fixed tree.

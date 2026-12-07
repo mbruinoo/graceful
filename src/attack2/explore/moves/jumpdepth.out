@@ -1,0 +1,5 @@
+n=5: stuck 2; jumps needed -> count {1: 2}
+n=6: stuck 4; jumps needed -> count {1: 4}
+n=7: stuck 30; jumps needed -> count {1: 26, 2: 4}
+n=8: stuck 166; jumps needed -> count {1: 158, 2: 8}
+n=9: stuck 1110; jumps needed -> count {1: 1026, 2: 84}

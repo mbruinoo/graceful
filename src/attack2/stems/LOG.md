@@ -2208,3 +2208,4 @@ Next: (64) read the four sessions; (65) jump rule: characterise shape-preserving
 * Background: additions + jumps build spiders (3,4,19), (4,4,18), (3,5,19), (4,4,19) (27-28 vertices); run continues.
 * Referees launched: BF (opus), BG (sonnet) on JUMP.md; BH (opus), BI (sonnet) on the branchy report. BE returned on the window bound (correct after an edge-case fix; leaf lemma and Theorem R no gap); second referee for it not yet launched. Runs 73.
 Next: (69) contraction of the length-1 bracket: exact rule, and does the core stay unique with it; (70) jump rule with the tree shape held fixed; (71) "bounded slides between shortenings": measure the maximum over all placements n <= 10.
+* (97, cont.) `jumpdepth.py`: every stuck placement with n <= 9 needs at most 2 jumps before a leaf is removable (1: 2, 4, 26, 158, 1026; 2: 0, 0, 4, 8, 84). Conjecture J (bounded jumps) recorded in JUMP.md §6.
