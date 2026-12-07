@@ -393,7 +393,14 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Legs of any length: is the least bundle size always 2m+1, and what is forced there?", result:"Yes when all legs have the same parity (so for every equal length), by a coin-counting bound; no for mixed lengths: at m=3 six legs of lengths 3,3,2,2,2,2 stack, one fewer than 2m+1. Report: src/attack2/explore/topL/REPORT.md. Proved after two referees; in README section 15 as the coin bound."},
    {model:"Opus", status:"done", task:"Referee: the coin-counting bound and the mixed-length counterexample", result:"No gap in the bound, its consequences or the counterexample; own program, 2.3 million stacks. One step in a side count (band stacks) was not justified; supplied a fix, so that count stays an Observation."},
    {model:"Sonnet", status:"done", task:"Second referee: the same, with an independent program", result:"No gap; wording corrections only. Own program, about 530,000 stacks."},
-   {model:"Opus", status:"done", task:"A picture page for the stacking theorem: drawn example, a bench to play with, the why, and a say-it-aloud box", result:"Page is up: https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck . Read in full by the coordinator; two sentences tightened (stacking is ruled out below 2m+1, not gracefulness)."}]}
+   {model:"Opus", status:"done", task:"A picture page for the stacking theorem: drawn example, a bench to play with, the why, and a say-it-aloud box", result:"Page is up: https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck . Read in full by the coordinator; two sentences tightened (stacking is ruled out below 2m+1, not gracefulness)."}]},
+ {id:43, when:"7 Dec 09:55", title:"Is the coin bound the whole story?",
+  summary:"The coin bound for stacks of legs of any lengths is Proved (README section 15): one leg length needs at least 2m+1 legs, mixed lengths can do with fewer. This unit asks how sharp it is. In every small case checked by exhaustive search, a mix of leg lengths stacks exactly when the coin bound allows it.",
+  self:["Exhaustive check of 142 mixes of leg lengths at m = 2, 3, 4: the 82 the bound forbids have no stack, all 60 it allows have one (src/attack2/explore/newshape/own_coin.py)"],
+  agents:[
+   {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (resumed after a container restart)", result:""},
+   {model:"Opus", status:"running", task:"An explicit endless family of stacks of 2s and 3s with fewer than 2m+1 legs", result:""},
+   {model:"Opus", status:"running", task:"Referee: the count of band stacks at exactly 2m+1 legs, with the first referee's repair", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
