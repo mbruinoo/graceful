@@ -1763,6 +1763,11 @@ Open: derive the mirrors' end constants.
 * README §15: block "Mixed legs below 2m+1: an explicit family" (Rot3, corollary, lift, c(m) on four sequences; Observation m <= 40; the exceptions Observation from unit 44). Corrections appended to mix23/REPORT.md. Map: one proved, one obs entry. Picture page line.
 * Still running: top3b, shortleg.
 
+### Between units, 7 Dec (31): shortleg returned — Conjecture TB Fails
+* shortleg (opus): explore/shortleg/REPORT.md. (1) Conjecture TB Fails: m=1, legs (2,2,2,30) have no top block; smallest by (m, N). (2) Theorem S2 (m=1, k=3, a leg of length 2 forces N <= 17; one step a finite check by corner.py) and Theorem F ((2^{2m}, b), b even, no block for b >= 4m+4, m >= 2; b >= 10 at m=1) — awaiting referees AJ (opus), AK (sonnet). (3) Observations: exact criterion at m=1,k=3 for N <= 40; 7-rule; run rule; long-leg failures at k >= 2m+2. Dead ends in its §5.
+* Own check (explore/newshape/own_tb.cpp, written independently): (2,2,2,30) at m=1 UNSAT (2,187 nodes); (2,2,2,29), (2,2,2,31) SAT; (2^5,26) at m=2 UNSAT, (2^5,25) SAT; (2,2,10), (2,8,8) UNSAT, (2,7,8) SAT at m=1. The spiders (30,2,2,2,1) and (26,2^6) have valid deals (offset 0), so only the stacking route is lost.
+* README §15: "Conjecture TB fails" paragraph added after the conjecture (conjecture text kept). Map: fails entry.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

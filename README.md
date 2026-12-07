@@ -970,7 +970,7 @@ short legs `(2,1,1)`, `(2,2,1)`, `(2,2,2)`, `(3,1,1)`, `(3,2,1)`, `(3,2,2)`,
 `(4,3,2)`, `(4,4,1)`, `(4,4,2)`, `(5,2,2)`, `(5,3,2)`, `(6,2,2)`, or four
 short legs `(2,2,2,2)`, `(3,2,2,2)`, `(3,3,2,2)`, a deal exists for
 every `6 ≤ L ≤ 400` (`coordinator_check.cpp`); and every spider on
-`n ≤ 48` vertices other than `(44,2,1)` has one. Conjecture TB (§15) is unaffected in form: it concerns many legs.
+`n ≤ 48` vertices other than `(44,2,1)` has one. Conjecture TB (§15) was unaffected by this; it fails for another reason (§15, 7 Dec).
 Report: `src/attack2/explore/spiderOffset/REPORT.md`. The original text is
 kept below.
 
@@ -1269,6 +1269,22 @@ of length at least 2 and at least `2L + 3` legs (`L` the shortest leg) has a
 valid deal: deal the shortest leg alone as a zigzag path, then put the rest
 on top. (No case of this implication with `L ≥ 3` lies inside the checked
 range.)
+
+**Conjecture TB fails (added 7 Dec 2026).** At `m = 1` the legs `(2,2,2,30)`
+(`2m+2 = 4` legs, `N = 36`) have **no** top block (**Fails**; exhaustive,
+three programs: `src/attack2/explore/topL/tbl.cpp`, CP-SAT
+`src/attack2/explore/topL/sat.py`, and the coordinator's
+`src/attack2/explore/newshape/own_tb.cpp`, 2,187 nodes). *Observation*
+(`src/attack2/explore/shortleg/REPORT.md` §0, §4): it is the only failure at
+`m = 1` among multisets of at least 4 legs with `N ≤ 36`; at `m = 2`,
+`(2^5, 26)` fails; `(2,2,2,b)` fails for every `54 ≤ b ≤ 100`, `(2^5, b)` at
+`m = 2` for every `26 ≤ b ≤ 60`, and more legs do not cure it (`m = 1`,
+`(2^4, b)` fails at `b = 129, 144, 145`). The obstruction is one very long leg
+among short ones. *Conjecture:* for every `m` and `k`, `(2^{k−1}, b)` has no
+top block for all large `b`; a corrected TB must bound the longest leg. The
+implication above stays true but its hypothesis is false. This is about
+stacking only: the spiders `(30,2,2,2,1)` and `(26,2,2,2,2,2,2)` do have valid
+deals (`own_tb 0 1 2 2 2 30`, `own_tb 0 2 2 2 2 2 2 26`).
 
 **Theorem 15.1 (legs of length 2 stack at every offset; Proved).** For
 every `m ≥ 1` and every `k ≥ 2m+1` there is a top block of `k` legs of

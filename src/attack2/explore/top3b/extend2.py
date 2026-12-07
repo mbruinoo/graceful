@@ -17,7 +17,7 @@ def fit2(s0, s_s, s_m, m0, S0, dm, ds):
     fam = dict(pieces=[], gadgets=[])
     for p0, ps, pm in zip(s0["pieces"], s_s["pieces"], s_m["pieces"]):
         fam["pieces"].append(dict(l=f(p0["l"], ps["l"], pm["l"]), B=f(p0["B"], ps["B"], pm["B"]),
-                                  E=f(p0["E"], ps["E"], pm["E"]), F=f(p0["F"], ps["F"], pm["F"]), sp=p0["sp"], sq=p0["sq"], sb=p0.get("sb", 1)))
+                                  E=f(p0["E"], ps["E"], pm["E"]), F=f(p0["F"], ps["F"], pm["F"]), sp=p0["sp"], sq=p0["sq"], sb=p0.get("sb", 1), u2=p0.get("u2", 1), u3=p0.get("u3", 1)))
     for g0, gs, gm in zip(s0["gadgets"], s_s["gadgets"], s_m["gadgets"]):
         fam["gadgets"].append(tuple(f(a, b, c) for a, b, c in zip(g0, gs, gm)))
     return fam
@@ -25,7 +25,7 @@ def fit2(s0, s_s, s_m, m0, S0, dm, ds):
 
 def inst2(fam, m, s):
     ev = lambda t: t[0] * m + t[1] * s + t[2]
-    return dict(pieces=[dict(l=ev(p["l"]), B=ev(p["B"]), E=ev(p["E"]), F=ev(p["F"]), sp=p["sp"], sq=p["sq"], sb=p.get("sb", 1)) for p in fam["pieces"]],
+    return dict(pieces=[dict(l=ev(p["l"]), B=ev(p["B"]), E=ev(p["E"]), F=ev(p["F"]), sp=p["sp"], sq=p["sq"], sb=p.get("sb", 1), u2=p.get("u2", 1), u3=p.get("u3", 1)) for p in fam["pieces"]],
                 gadgets=[tuple(ev(t) for t in g) for g in fam["gadgets"]])
 
 
@@ -43,7 +43,7 @@ def fmt2(t):
 def describe2(fam):
     out = []
     for p in fam["pieces"]:
-        out.append(f"  piece i=1..{fmt2(p['l'])}: b={fmt2(p['B'])}{p.get('sb',1):+d}i, L3={fmt2(p['E'])}{p['sp']:+d}i, L2={fmt2(p['F'])}{p['sq']:+d}i")
+        out.append(f"  piece i=1..{fmt2(p['l'])}: b={fmt2(p['B'])}{p.get('sb',1):+d}i, L3={fmt2(p['E'])}{p['sp']:+d}i, L2={fmt2(p['F'])}{p['sq']:+d}i, x1=b{'+' if p.get('u2',1) else '-'}L2, x3=b{'+' if p.get('u3',1) else '-'}L3")
     for g in fam["gadgets"]:
         out.append("  leg (" + ", ".join(fmt2(t) for t in g) + ")")
     return "\n".join(out)
@@ -61,7 +61,7 @@ def grid(fam, mmax=40):
 
 if __name__ == "__main__":
     NP, G, m0, s0, dm, ds = map(int, sys.argv[1:7])
-    lens = [eval(t, {"m": m0, "s": s0}) for t in sys.argv[7].split(",")]
+    lens = None if sys.argv[7] == "free" else [eval(t, {"m": m0, "s": s0}) for t in sys.argv[7].split(",")]
     tl = float(sys.argv[8]) if len(sys.argv) > 8 else 150
     seed = int(sys.argv[9]) if len(sys.argv) > 9 else 0
     k = lambda m, s: 2 * m + 1 + s

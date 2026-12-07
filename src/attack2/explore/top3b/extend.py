@@ -10,7 +10,9 @@ from ortools.sat.python import cp_model
 from check import is_block
 
 AL = range(-3, 9)
-SLOPES = [-3, -2, -1, 1, 2]
+import os
+DIRS = os.environ.get("DIRS", "0") == "1"
+SLOPES = [int(v) for v in os.environ.get("SLOPES", "-2,1").split(",")]
 
 
 def model(m, k, NP, G, hint=None, dm=0, lens=None, LA=(0, 1, 2)):
@@ -38,8 +40,11 @@ def model(m, k, NP, G, hint=None, dm=0, lens=None, LA=(0, 1, 2)):
         sp = M.NewIntVarFromDomain(cp_model.Domain.FromValues(SLOPES), "")
         sq = M.NewIntVarFromDomain(cp_model.Domain.FromValues(SLOPES), "")
         M.Add(sp != -sb); M.Add(sq != -sb)
+        u2 = M.NewBoolVar(""); u3 = M.NewBoolVar("")   # up moves for x1->x2 is "a below b"? : a = b + q if u2 else b - q
+        if not DIRS: M.Add(u2 == 1); M.Add(u3 == 1)
         if hint:
             M.Add(sb == h.get("sb", 1)); M.Add(sp == h["sp"]); M.Add(sq == h["sq"])
+            M.Add(u2 == h.get("u2", 1)); M.Add(u3 == h.get("u3", 1))
         slots = []
         for i in range(1, k + 1):
             act = M.NewBoolVar("")
@@ -48,14 +53,15 @@ def model(m, k, NP, G, hint=None, dm=0, lens=None, LA=(0, 1, 2)):
             M.Add(v["b"] == B + i * sb).OnlyEnforceIf(act)
             M.Add(v["p"] == E + i * sp).OnlyEnforceIf(act)
             M.Add(v["q"] == F + i * sq).OnlyEnforceIf(act)
-            M.Add(v["c"] == v["b"] + v["p"]).OnlyEnforceIf(act); M.Add(v["a"] == v["b"] + v["q"]).OnlyEnforceIf(act)
-            M.Add(v["p"] < v["q"]).OnlyEnforceIf(act)
+            M.Add(v["c"] == v["b"] + v["p"]).OnlyEnforceIf([act, u3]); M.Add(v["c"] == v["b"] - v["p"]).OnlyEnforceIf([act, u3.Not()])
+            M.Add(v["a"] == v["b"] + v["q"]).OnlyEnforceIf([act, u2]); M.Add(v["a"] == v["b"] - v["q"]).OnlyEnforceIf([act, u2.Not()])
+            M.Add(v["p"] < v["q"]).OnlyEnforceIf(act); M.Add(v["q"] < v["a"]).OnlyEnforceIf(act)
             for n in "bcapq":
                 M.Add(v[n] >= lo).OnlyEnforceIf(act); M.Add(v[n] <= hi).OnlyEnforceIf(act)
             tag = big + 10 * (j * k + i)
             for t, n in enumerate("bcapq"):
                 M.Add(v[n] == tag + t).OnlyEnforceIf(act.Not()); L[n].append(v[n])
-        pieces.append((l, B, E, F, sb, sp, sq))
+        pieces.append((l, B, E, F, sb, sp, sq, u2, u3))
     gads = []
     for g in range(G):
         h = hint["gadgets"][g] if hint else None
@@ -69,7 +75,7 @@ def model(m, k, NP, G, hint=None, dm=0, lens=None, LA=(0, 1, 2)):
     M.Add(sum(pc[0] for pc in pieces) + G == k)
     M.AddAllDifferent(L["b"] + L["c"] + L["a"])
     M.AddAllDifferent(L["a"] + L["p"] + L["q"])
-    if not hint:
+    if not hint and not lens:
         for j in range(NP - 1): M.Add(pieces[j][1] < pieces[j + 1][1])
     return M, pieces, gads
 
@@ -81,7 +87,7 @@ def solve(m, k, NP, G, tl, seed, hint=None, dm=0, lens=None):
     r = S.Solve(M)
     if r not in (cp_model.OPTIMAL, cp_model.FEASIBLE): return S.StatusName(r), None
     sol = dict(pieces=[dict(l=S.Value(l), B=S.Value(B), E=S.Value(E), F=S.Value(F), sb=S.Value(sb),
-                            sp=S.Value(u), sq=S.Value(w)) for (l, B, E, F, sb, u, w) in pieces],
+                            sp=S.Value(u), sq=S.Value(w), u2=S.Value(d2), u3=S.Value(d3)) for (l, B, E, F, sb, u, w, d2, d3) in pieces],
                gadgets=[tuple(S.Value(t) for t in g) for g in gads])
     return "SAT", sol
 
@@ -91,7 +97,7 @@ def legs_from(sol):
     for pc in sol["pieces"]:
         for i in range(1, pc["l"] + 1):
             b = pc["B"] + pc.get("sb", 1) * i; p = pc["E"] + pc["sp"] * i; q = pc["F"] + pc["sq"] * i
-            out.append((b + q, b, b + p))
+            out.append((b + q if pc.get("u2", 1) else b - q, b, b + p if pc.get("u3", 1) else b - p))
     return out + [tuple(g) for g in sol["gadgets"]]
 
 
@@ -102,7 +108,7 @@ def fit(s1, m1, s2, m2):
     fam = dict(pieces=[], gadgets=[])
     for p1, p2 in zip(s1["pieces"], s2["pieces"]):
         fam["pieces"].append(dict(l=f(p1["l"], p2["l"]), B=f(p1["B"], p2["B"]), E=f(p1["E"], p2["E"]),
-                                  F=f(p1["F"], p2["F"]), sp=p1["sp"], sq=p1["sq"], sb=p1.get("sb", 1)))
+                                  F=f(p1["F"], p2["F"]), sp=p1["sp"], sq=p1["sq"], sb=p1.get("sb", 1), u2=p1.get("u2", 1), u3=p1.get("u3", 1)))
     for g1, g2 in zip(s1["gadgets"], s2["gadgets"]):
         fam["gadgets"].append(tuple(f(a, b) for a, b in zip(g1, g2)))
     return fam
@@ -110,7 +116,7 @@ def fit(s1, m1, s2, m2):
 
 def inst(fam, m):
     ev = lambda t: t[0] * m + t[1]
-    return dict(pieces=[dict(l=ev(p["l"]), B=ev(p["B"]), E=ev(p["E"]), F=ev(p["F"]), sp=p["sp"], sq=p["sq"], sb=p.get("sb", 1)) for p in fam["pieces"]],
+    return dict(pieces=[dict(l=ev(p["l"]), B=ev(p["B"]), E=ev(p["E"]), F=ev(p["F"]), sp=p["sp"], sq=p["sq"], sb=p.get("sb", 1), u2=p.get("u2", 1), u3=p.get("u3", 1)) for p in fam["pieces"]],
                 gadgets=[tuple(ev(t) for t in g) for g in fam["gadgets"]])
 
 
@@ -124,7 +130,7 @@ def fmt(t):
 def describe(fam):
     out = []
     for p in fam["pieces"]:
-        out.append(f"  piece i=1..{fmt(p['l'])}: b={fmt(p['B'])}{p.get('sb',1):+d}i, L3={fmt(p['E'])}{p['sp']:+d}i, L2={fmt(p['F'])}{p['sq']:+d}i")
+        out.append(f"  piece i=1..{fmt(p['l'])}: b={fmt(p['B'])}{p.get('sb',1):+d}i, L3={fmt(p['E'])}{p['sp']:+d}i, L2={fmt(p['F'])}{p['sq']:+d}i, x1=b{'+' if p.get('u2',1) else '-'}L2, x3=b{'+' if p.get('u3',1) else '-'}L3")
     for g in fam["gadgets"]:
         out.append("  leg (" + ", ".join(fmt(t) for t in g) + ")")
     return "\n".join(out)
