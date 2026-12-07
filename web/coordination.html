@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:53, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:54, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -411,8 +411,15 @@ const UNITS=[
    {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:""},
    {model:"Sonnet", status:"done", task:"Second referee: the 2s-and-3s family and the growing step", result:"No gap; the same small repair at m = 0 as the first referee. Rebuilt 6,493 stacks itself. The family is now Proved (README section 15)."},
    {model:"Opus", status:"done", task:"Find and prove the second obstacle (a short leg beside long ones), and test it against exhaustive tables", result:"Found a counterexample to the notebook's stacking conjecture: at m = 1 the legs 2, 2, 2, 30 do not stack (confirmed by the coordinator's own search). Also two written theorems on when a short leg blocks stacking, now with referees. Report: src/attack2/explore/shortleg/REPORT.md"},
+   {model:"Opus", status:"running", task:"Referee: the two short-leg theorems and the counterexample (carried into unit 45)", result:""},
+   {model:"Sonnet", status:"done", task:"Second referee: the same, with an independent search", result:"No gap in either short-leg theorem; write-up needs three missing reasons spelled out. Its own search reproduces the counterexample 2, 2, 2, 30. Report: src/attack2/explore/referee_shortleg_AK/REPORT.md"}]},
+ {id:45, when:"7 Dec 11:55", title:"One long leg among short ones does not stack",
+  summary:"The notebook's stacking conjecture (2m+2 or more legs always stack) is false: at m = 1 the legs 2, 2, 2, 30 do not stack. This unit maps how far that goes. With 2m+1 legs of length 2 and one long leg, stacking fails for every long leg from 54, 26, 24, 22 edges on at m = 1, 2, 3, 4. It concerns stacking only; the starfish themselves still have builds.",
+  self:["Table of which long legs fail beside short ones, for m = 1 to 4 and up to 2m+2 short legs (src/attack2/explore/newshape/own_longleg.out)"],
+  agents:[
+   {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:""},
    {model:"Opus", status:"running", task:"Referee: the two short-leg theorems and the counterexample", result:""},
-   {model:"Sonnet", status:"done", task:"Second referee: the same, with an independent search", result:"No gap in either short-leg theorem; write-up needs three missing reasons spelled out. Its own search reproduces the counterexample 2, 2, 2, 30. Report: src/attack2/explore/referee_shortleg_AK/REPORT.md"}]}
+   {model:"Opus", status:"running", task:"A proof that one long enough leg among legs of length 2 never stacks, with an explicit threshold", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

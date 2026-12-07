@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 53** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 54** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1771,6 +1771,12 @@ Open: derive the mirrors' end constants.
 ### Between units, 7 Dec (32): AK on shortleg
 * AK (sonnet): no gap in Theorem F (three unstated justifications to add: tip depth >= H+3 after g_1 = 0; g_1 <= m; definition of "hole"; ladder order) or in S2 (Lemma NL, X, two hand cases; the other seven rows of Lemma B rest on corner.py, re-derived by AK's own program with the same numbers; "Suppose lambda >= 9" should be restated as lambda <= longest run + 1). Own search ex.cpp: (2^{2m}, b) blocks exactly for b <= 8, 8, 10 at m = 1, 2, 3 (b <= 30); m=1,k=3 with a 2: blocks only for N <= 17 (N <= 28); (2,2,2,b), b <= 45: no block exactly at b = 30, 38, 39, 42, 43. Waiting for AJ.
 
+### Unit 45, 7 Dec 11:55 UTC
+* Budget 54 of 90.
+* State: top3b still running (solver batches); AJ (first referee on shortleg) still running; AK returned (no gap in Theorem F or S2).
+* Own computation (explore/newshape/own_longleg.sh, .out; own_tb.cpp, 60 s cap, no timeouts): legs (2^j, b) at offset m, the b with no top block. j = 2m: b >= 10, 10, 12 for m = 1, 2, 3. j = 2m+1 (the TB case): m=1: 30, 38, 39, 42, 43, 48-51, then every b >= 54 (to 110); m=2: every b >= 26 (to 70); m=3: every b >= 24 (to 60); m=4: every b >= 22 (to 36). j = 2m+2: m=3: every b >= 44 (to 64) (m=2: >= 66, m=1: sporadic from 129, helper's runs). So TB fails at every offset tried (N = 36, 36, 38, 40 for m = 1..4), odd b included, and the threshold in b falls as m grows.
+* Launched (opus): longleg — a proof that (2^j, b) has no block for all b >= B(m,j), explicit B, by extending Theorem F's hole argument beyond the exact ladder.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1808,3 +1814,4 @@ Open: derive the mirrors' end constants.
 29. After unit 42: (i) top3b, topL returns -> own check, two referees; (ii) stackpage: done, https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck ; (iii) literature unit on the author's word.
 30. After unit 43: (i) top3b, mix23, AF returns -> own check; referees for anything theorem-like; band count -> Proved only if AF finds no gap; (ii) is the coin bound the exact criterion away from long-leg tight cases? state as a conjecture once the exceptions are understood ((10,2,2): why?); revisit Conjecture TB in that light; (iii) literature unit on the author's word.
 31. After unit 44: (i) AI -> if no gap, README §15 entry for Rot3 (mixed stacks below 2m+1 for every m >= 3), the lift, the four sequences at c(m) (hypothesis m >= 1), map and picture page line; (ii) top3b, shortleg returns -> own check, referees; (iii) literature unit on the author's word.
+32. After unit 45: (i) AJ -> if no gap, README entries for Theorem F and S2 (with AK's added justifications); (ii) top3b, longleg returns -> own check, referees; (iii) a corrected TB: bound the longest leg in terms of the number of legs (data in own_longleg.out); (iv) literature unit on the author's word.
