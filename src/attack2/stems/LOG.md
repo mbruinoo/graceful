@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 48** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 49** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1676,6 +1676,12 @@ Open: derive the mirrors' end constants.
 
 * Referee WW (opus) on topblock5: no gap; re-derived L1, L2 and the families H_2, H_5, H_8 for general offset; stored ranges match; every k ≤ 3000 rebuilt with own families and merge. Corrections: "stored range cannot be avoided" holds only for single merges in this recursion (reworded in README as an observation about this recursion); "L_e minimal" is Observation. With XX2: offsets 3 and 5 Proved. README §15 block added; corollary now every k ≥ 2m+1 at m = 1, 2, 3, 5.
 
+### Unit 40, 7 Dec 06:51 UTC
+
+* Since unit 39 (entries 10-17 above): odd window sizes Proved (SS, TT); legs of length 5 Proved (Theorem 13.3; UU, VV); offsets 3 and 5 Proved (WW, XX2). No helper was running at the start of this unit.
+* Launched (opus): windowlast — explicit families for the two remaining lines k = 6m+1 and k = 6m−1 (m odd). Launched (opus): top3 — start the theory of top blocks of k legs of length 3 (lower bound, existence table, first explicit family, frame).
+* Own work: map page brought up to date (window, offsets 3 and 5, the graceful family, legs of length 5).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1707,3 +1713,4 @@ Open: derive the mirrors' end constants.
 23. After unit 38: (i) windowodd, topblock5, spiderEq5 returns; (ii) if odd k closes: theorem 'top block for every m and every k ≥ 2m+1' (reduction to the window is already Proved) and corollary for every k ≥ 2m+1; (iii) literature unit on the graceful family only on the author's word.
 24. After windowodd: (i) SS, TT -> README §15; (ii) the two remaining lines k = 6m+1 and k = 6m−1 (m odd): new helper with the 33 solver blocks in windowodd/open_blocks.json; (iii) topblock5, spiderEq5.
 25. After topblock5: (i) WW, XX2 -> README §15 (offsets 3 and 5 complete); UU -> README §13 (legs of length 5); (ii) window lines k = 6m+1 and k = 6m−1 (m odd): helper with windowodd/open_blocks.json and the offset-3/5 recursion; can the recursion be made uniform in m (base blocks by formula)? (iii) even offsets 4, 6 by the same recursion (classes 0, 2, −2).
+26. After unit 40: (i) windowlast, top3 returns -> own check, two referees; (ii) even offsets 4, 6 by the merge recursion (classes 0, 2, −2) if the lines stay open; (iii) literature unit on the graceful family only on the author's word.
