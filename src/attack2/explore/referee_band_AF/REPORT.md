@@ -61,3 +61,10 @@ Files are in /home/user/graceful/src/attack2/explore/referee_band_AF/:
 - pathcheck.py
 
 I deleted the binary, there is no __pycache__, and I committed nothing.
+
+
+## Corrections after the second reading (coordinator, 7 Dec 2026; from referee_band_AG)
+
+AG found no gap in (a) or (b). To be read with the text above:
+* Induction on d, base case: d_j ≥ 1, so the value k−m lies at a position with d_j = 1.
+* Uniqueness: the invariant after t steps is: d_j = L−j+1 for j ≤ t; the used band numbers {a_0..a_t} are {0..p} ∪ {r..L}; a_t ∈ {p, r}; r−p−1 = L−t. At t = 0, a_0 = 0 has spare degree and the edge of length L is {0, L}, so a_1 = L (the sentence "a_0 already has its one edge" applies for t ≥ 1). "a_t is extreme on its side" means a_t ∈ {p, r}.

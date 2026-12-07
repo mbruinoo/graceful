@@ -1742,6 +1742,9 @@ Open: derive the mirrors' end constants.
 * AF (opus): combined argument complete; writes the band-order step and path uniqueness in full (uniqueness comes from 0 being at the end of the path, not from decreasing lengths). Own enumerator: band counts match (#CP)^(L-1) for m=1 L<=14, m=2 L<=7, m=3 L<=5, m=4 L<=3, m=5,6 L=2. New block totals m=1, L=8..14: 617, 1915, 6032, 19122, 61400, 198144, 644810.
 * The repaired step was written by AD and read by AF only, so one more independent reader (AG, sonnet) is on that step before the count is called Proved.
 
+### Between units, 7 Dec (27): band-block count Proved
+* AG (sonnet): no gap in the band-order step and the uniqueness of the path; three wording corrections (appended to referee_band_AF/REPORT.md). README §15 bullet rewritten: count (#CP(m,0))^(L-1) Proved (AF, AG); totals for L >= 4 Observation.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

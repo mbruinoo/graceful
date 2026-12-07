@@ -1541,12 +1541,20 @@ Consequences (Proved, same referees):
 * **Equality** holds exactly for ladder blocks: every leg is a zigzag
   `x_1 > x_2 < x_3 > …`, the valleys are the lowest labels, then the tips of
   even legs, then the tips of odd legs. Every block with `k = 2m+1` legs of
-  the same parity is one. *Observation* (exhaustive, both the helper and
-  referee AD): for `k = 2m+1` legs of length `L` the blocks in which each
-  position fills one band of width `k` number `(#CP(m,0))^{L−1}`; for
-  `L ≥ 4` there are more blocks than these (`m = 1`: 10, 24, 69, 203 for
-  `L = 4 … 7` against 8, 16, 32, 64). The argument for the band count has
-  one step supplied by referee AD and not yet seen by a second referee.
+  the same parity is one.
+* **Band blocks at `k = 2m+1`** (Proved; argument in
+  `src/attack2/explore/referee_band_AF/REPORT.md` with the corrections at its
+  end; referees `referee_band_AF`, `referee_band_AG`, 7 Dec 2026). For
+  `k = 2m+1` legs of length `L`, call a block a *band block* if each position
+  along the legs fills one band of `k` consecutive labels. The bands are then
+  forced to be `L, 1, L−1, 2, …` (the band numbers `0, a_1, …, a_L` form a
+  graceful path with 0 at an end, and that is unique), the lengths at each
+  position fill a band too, and each step between positions is a free choice
+  of a solution of `CP(m,0)`. So there are exactly `(#CP(m,0))^{L−1}` band
+  blocks. For `L = 2, 3` every block is a band block; for `L ≥ 4` there are
+  more (*Observation*, exhaustive: `m = 1`, `L = 4 … 14`: 10, 24, 69, 203,
+  617, 1915, 6032, 19122, 61400, 198144, 644810 blocks against `2^{L−1}`;
+  `referee_band_AF/bandenum.cpp`). No formula for the total is known.
 * *Observation* (`topL/tbl.cpp`, exhaustive): for `L = 4 … 8`, `m ≤ 3`, a
   block of `k` legs of length `L` exists for every `2m+1 ≤ k ≤ 2m+6`.
 
