@@ -1,0 +1,7 @@
+3:1:8 k 7 UNSAT 0.0
+3:1:11 k 10 UNSAT 0.0
+3:1:14 k 13 UNSAT 2.5
+3:1:17 k 16 found 0.9
+3:-1:10 k 8 UNSAT 0.0
+3:-1:13 k 11 UNSAT 0.0
+3:-1:16 k 14 UNSAT 1.1

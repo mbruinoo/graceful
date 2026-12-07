@@ -1,0 +1,51 @@
+{
+"3:1:8": {
+"status": "UNSAT",
+"k": 7,
+"sec": 0.0,
+"limit": 600.0,
+"workers": 3
+},
+"3:1:11": {
+"status": "UNSAT",
+"k": 10,
+"sec": 0.0,
+"limit": 600.0,
+"workers": 3
+},
+"3:1:14": {
+"status": "UNSAT",
+"k": 13,
+"sec": 2.5,
+"limit": 600.0,
+"workers": 3
+},
+"3:1:17": {
+"status": "found",
+"k": 16,
+"sec": 0.9,
+"limit": 600.0,
+"workers": 3
+},
+"3:-1:10": {
+"status": "UNSAT",
+"k": 8,
+"sec": 0.0,
+"limit": 600.0,
+"workers": 3
+},
+"3:-1:13": {
+"status": "UNSAT",
+"k": 11,
+"sec": 0.0,
+"limit": 600.0,
+"workers": 3
+},
+"3:-1:16": {
+"status": "UNSAT",
+"k": 14,
+"sec": 1.1,
+"limit": 600.0,
+"workers": 3
+}
+}
