@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 58** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 59** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2059,3 +2059,10 @@ Open: derive the mirrors' end constants.
 
 (54) Between units, 7 Dec (author's idea: shuffle labellings to move the 0; my variant: hang legs from a vertex with ANY label inside one gap). own_any.py, every tree on m <= 6 edges, every vertex u (77 pairs at m = 6), every graceful labelling, k = 1..4 legs of length 2 at u, one gap of 2k cells: Observation: some (labelling, gap) works for EVERY (tree, vertex), every k = 1..4, m <= 6 -- including the one vertex at m = 5 and the one at m = 6 that cannot carry 0 or m. Working label of u: any; with k >= 3 the end labels work for all but one pair.
 46. Next: C++ version to m = 10-11, k = 1..6; then the rule. Candidate theorem shape: 'T graceful, u any vertex, k >= 1: T + k legs of length 2 at u is graceful' is of course implied by GTC; the content would be a CONSTRUCTION from a labelling of T by one gap. Find for which (g, u, k) a gap exists and whether a canonical choice of g exists (e.g. g with u at an end label, k >= 3).
+
+## Unit 50 (7 Dec 2026, 16:51 UTC)
+Topic set by the author during the day: discover more graceful shapes; manoeuvres when there are too few legs to stack; hang additions from any vertex.
+Own work: gap.cpp (fast one-gap experiment). Every tree on 5..12 vertices, EVERY vertex u (6612 (tree,vertex) pairs at 12 vertices), every graceful labelling until solved, k = 1..6 legs of length 2 at u, one gap of 2k cells. Observation (n <= 12 vertices): k = 3, 4, 5, 6 work for every (tree, vertex). k = 1 and k = 2 fail for the same pairs: none up to 8 vertices, 2 at 9, 2 at 10, 2 at 11, 4 at 12; the failures are the two far leaves of one family (a hub with leaves, joined to a vertex carrying two paths of length 2) plus one relative at 12. own_where.py (m = 6, k = 3, 0 at u): no simple predictor of the gap position found (not 'lowest', not 'most brackets crossing'); the rule is helper work.
+Helpers running (launched between units, count as this unit's three): rehang (Opus), hairs45 = top blocks of equal legs of length 4, 5 (Opus), mixed23 = mixed blocks of lengths 2 and 3 (Opus). None returned yet.
+Also this stretch (entries (50)-(54) above): Corollary 15.4 literature check completed except Jampachon et al.; Corollary 15.5 (hairs on any graceful tree) written; fewhairs experiments.
+47. Next: (i) process hairs45, mixed23, rehang when they return; (ii) helper: the RULE for the one-gap move with k >= 3 (which labelling, which p, explicit legs), starting from caterpillars/paths where labellings are explicit; (iii) one referee to read Corollary 15.5's base-independence sentence; (iv) the same one-gap experiment for legs of length 3 and for single leaves + one leg; (v) one-page statement for the author (15.4 + 15.5).
