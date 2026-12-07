@@ -1848,6 +1848,16 @@ Open: derive the mirrors' end constants.
 * Helper ladder3 (opus) launched: explicit perfect-ladder family for length-3 legs (would bring the even threshold from
   16m+8 to about 9m+15). Running.
 
+### Between units, 7 Dec (40): author's steer — build on the grid, carry debt
+* Author (7 Dec): use the two-coordinate grid picture to construct stacks, not only to rule them out; when a batch cannot be
+  stacked, store what is missing in an extra coordinate and settle it with vertices added later ("collapse" by a
+  factoring/distance rule). Goal restated: progress on the conjecture itself, a new always-graceful form or something more general.
+* Coordinator's formalisation (mine, not the author's words): a piece = set of legs with label set L and length set D; debt =
+  (L minus D, D minus L); a top block is a piece with zero debt on an interval; pieces whose debts cancel form a deal.
+  Fattening (quotient, remainder) is the existing 'collapse' rule.
+* Helper gridpieces (opus) launched: grid constructor, smallest debt for the failing long-leg batches, which later legs settle
+  it, and a target family: one leg of any length plus a few legs of length 2.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1888,3 +1898,4 @@ Open: derive the mirrors' end constants.
 32. After unit 45: (i) AJ -> if no gap, README entries for Theorem F and S2 (with AK's added justifications); (ii) top3b, longleg returns -> own check, referees; (iii) a corrected TB: bound the longest leg in terms of the number of legs (data in own_longleg.out); (iv) literature unit on the author's word.
 33. After unit 46: (i) top3c, longleg returns -> own check, referees; (ii) corrected TB (bound the longest leg by the number of legs); (iii) c(m) for every m; (iv) literature unit on the author's word.
 34. After unit 47: (i) ladder3 return -> own check, referees; (ii) corrected TB: conjecture a sufficient condition (longest leg below a bound growing like 4^(k/2m)?) from the exact tables; test on mixed short legs; (iii) picture page for the Long-Leg Theorem (spiral, holes, doubling) the author can speak to; (iv) c(m) for every m; (v) literature unit on the author's word.
+35. Author's steer 7 Dec (top priority): constructing on the grid with debt (helper gridpieces); then a picture page of the grid; items in 34 after that.
