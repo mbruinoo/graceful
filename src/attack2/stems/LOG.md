@@ -1658,6 +1658,12 @@ Open: derive the mirrors' end constants.
 
 * Referee SS (opus) on windowodd: no gap (frame lemma, G, T1); G works with any CP solution (29,379 blocks, m ≤ 9); G rebuilt to m = 300 (44,551). With TT: Proved. README §15: odd sizes block; "what is left of the window": k = 6m+1 (m ≥ 3) and k = 6m−1 (odd m ≥ 3). Corollary range updated.
 
+### Between units, 7 Dec (14)
+
+* Helper topblock5 returned (`src/attack2/explore/topblock5/REPORT.md`): the merge recursion closes at offsets 3 and 5. Claim: a top block of k legs of length 2 exists at offset 3 for every k ≥ 7 and at offset 5 for every k ≥ 11 (finite base: 44 blocks at m = 3, 75 at m = 5, in `bases5.json`; classes e ∈ {1, −1, 3}; source lemma + strong induction). Side observations: class starts L_e are exact minima (CP-SAT UNSAT, LP relaxation infeasible) and grow about 5.4m; no hidden structure in the base blocks. Lessons on solver workers recorded.
+* Own check (`explore/newshape/own_off35.py 1500`, own checker): every k from 2m+1 to 1500 at m = 3, 5 valid, and each gives a graceful spider with a zigzag long leg.
+* Launched referees WW (opus), XX2 (sonnet). Awaiting referees. If confirmed, offsets 3 and 5 close the two open window lines (6m+1; 6m−1 for odd m) at m = 3, 5 only; the lines stay open for m = 4 and m ≥ 6.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1688,3 +1694,4 @@ Open: derive the mirrors' end constants.
 22. After the window return: (i) QQ, RR -> README §15 (even k and 6m+3 in the window); (ii) odd k in [4m+3, 6m+1]: new helper (E-like frame with one outlier, R3 deformed, per-residue m mod 3 templates); (iii) corollary then extends to every even k ≥ 4m+2 by insertion? check what insertion gives with only even window cases.
 23. After unit 38: (i) windowodd, topblock5, spiderEq5 returns; (ii) if odd k closes: theorem 'top block for every m and every k ≥ 2m+1' (reduction to the window is already Proved) and corollary for every k ≥ 2m+1; (iii) literature unit on the graceful family only on the author's word.
 24. After windowodd: (i) SS, TT -> README §15; (ii) the two remaining lines k = 6m+1 and k = 6m−1 (m odd): new helper with the 33 solver blocks in windowodd/open_blocks.json; (iii) topblock5, spiderEq5.
+25. After topblock5: (i) WW, XX2 -> README §15 (offsets 3 and 5 complete); UU -> README §13 (legs of length 5); (ii) window lines k = 6m+1 and k = 6m−1 (m odd): helper with windowodd/open_blocks.json and the offset-3/5 recursion; can the recursion be made uniform in m (base blocks by formula)? (iii) even offsets 4, 6 by the same recursion (classes 0, 2, −2).
