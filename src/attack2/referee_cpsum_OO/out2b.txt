@@ -1,0 +1,2 @@
+outside claimed n-range: admissible L that fail: 0 []
+max n with admissible L equals 6Q-2+4e for all q? True []

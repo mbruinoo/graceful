@@ -1,0 +1,5 @@
+R7 admissible instances in claimed range (q<200): 343349 failures: 0 []
+claimed-range (q,n) with no admissible L: [] 0
+L working but with a negative piece length: 0 []
+outside claimed range, (q,n) with admissible or working L: 2042 [((4, 10), ([3], [3])), ((5, 14), ([5], [5])), ((6, 15), ([4], [4])), ((6, 16), ([5], [5])), ((7, 19), ([6], [6]))]
+admissible L = [max(0,ceil((n-3Q)/2),n-4Q+1-2e), min(n-3Q,floor((n-2Q)/2),n+1-2e-3Q)] mismatches: 0 []

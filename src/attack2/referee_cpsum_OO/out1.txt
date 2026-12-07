@@ -1,0 +1,1 @@
+H<= 500 instances 126250 rule counts {'I': 1000, 'R': 42582, 'S': 82668} failures 0 [] uncovered 0 [] time 27

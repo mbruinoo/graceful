@@ -1,0 +1,13 @@
+[0] (n,q) target == CP target for all h<=400, 0<=s<=h+1: failures 0
+   h=1 s0:R s1:I s2:I
+   h=2 s0:R s1:R s2:I s3:I
+   h=3 s0:R s1:R s2:S s3:I s4:I
+   h=4 s0:R s1:R s2:R s3:S s4:I s5:I
+   h=5 s0:R s1:R s2:R s3:R s4:S s5:I s6:I
+   h=6 s0:R s1:R s2:R s3:S s4:S s5:S s6:I s7:I
+   h=7 s0:R s1:R s2:R s3:R s4:S s5:S s6:S s7:I s8:I
+   h=8 s0:R s1:R s2:R s3:R s4:R s5:S s6:S s7:S s8:I s9:I
+[2] solve(h,s) for all h<=400, 0<=s<=h+1: 81000 instances {'I': 800, 'R': 27398, 'S': 52802}, failures 0
+[3] R7 every admissible L, CP cases n<=120: 9482 instances, failures 0; L-set formula mismatches 0; default-range mismatches 0; ext-L problems 0
+[4] patch lemmas P'(J1) (F(u), G) and P(J2) (T(t)) for q<=240: 29517 patches, failures 0
+[5] slide every (u,t,m>=0), n<=120: 12255 instances, failures 0; q with a missed n>=p+r: 0
