@@ -31,7 +31,8 @@ print('document types found among candidates:',sum(1 for t in T if t in cidx),'o
 # classes + outcomes
 flip_max=0; flip_arg=None; alive=[]  # (idx, D2, residue)
 nclasses=0
-for i,(P,Q) in enumerate(C):
+for i in sorted(deals):   # candidates with no deal at all for m<=MMAX have no flip and are never alive
+    P,Q=C[i]
     den=1
     for x in P+Q: den=lcm(den,x.denominator)
     D2=lcm(den,2)
@@ -51,7 +52,7 @@ for i,(P,Q) in enumerate(C):
             # require at least 3 stable samples
             nstable=sum(1 for m in ms if m>last)
             if nstable<3: print('WARN few stable samples',i,D2,r)
-print('integral classes (candidate,residue):',nclasses)
+print('integral classes examined (only candidates with some deal):',nclasses)
 print('largest last-flip m over all candidate classes (<= %d):'%MMAX,flip_max,flip_arg)
 if Bexp: print('document bound B =',Bexp,' observed last flip <= B:',flip_max<=Bexp)
 print('alive classes (final outcome = deal):',len(alive),' distinct candidates:',len({a[0] for a in alive}))
