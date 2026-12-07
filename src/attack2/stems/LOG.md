@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 42** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 43** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1567,6 +1567,12 @@ Open: derive the mirrors' end constants.
 * why44 returned: Theorem W (exact failing set of (L,2,1), period 45045), tent-map picture, alternation theorem (hand for L ≥ 517). New counterexamples (727,3,1), (L,2,2) at 549, 744, 879, 1074, 1269. Own check: rule reproduces my 20 failures L ≤ 490; (727,3,1) NONE (404,541,331 nodes), (726,3,1) EXISTS, (549,2,2) NONE. Referees EE (opus, proof), FF (sonnet, computations) out.
 * To do after: promote len2 caps (needs referee pass) to make offset 2 Proved; README §13 update for Theorem W and (L,3,1) once EE/FF report.
 
+### Unit 34, 7 Dec 00:51 UTC
+
+* Booked the returns since unit 33 (see the two "between units" entries): top blocks for length 2 Proved (XX, YY); offset 1 every k ≥ 3 Proved (AA, BB); Theorem 13.2 (K legs of length 4, every K) Proved (CC, DD) and written into README §13; why44 report (Theorem W, tent-map picture, (727,3,1)) with referees EE, FF still out; topblock3 helper still running; topblock4 helper stopped after it looped resending its report.
+* Exhaustive spiders: n = 46 clean (89,111 spiders, none, unresolved 0). README §13 now says n ≤ 46. n = 47, 48 still running.
+* Launched: helper topblock5 (opus): base blocks and closure for offset 3 (then 5). Referees GG (opus), HH (sonnet) on the length-2 caps of src/rules/len2, to promote them and with them "offset 2, every k ≥ 5".
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1590,3 +1596,4 @@ Open: derive the mirrors' end constants.
 15. After unit 29 (author's steer: problem first): (i) spiderEq, spiderOffset, spiderMix -> own check, two referees for any theorem, README 13; (ii) then B's induction (README 7) rerun with the jump/row-insertion moves of 21-22; (iii) then Conjecture A for lobsters by right slides; (iv) bp5, bp4pic when they return.
 16. After unit 31: Conjecture S is false. (i) results of the n = 44..48 exhaustive search and the four-leg scan -> README 13 (smallest counterexample; evidence for S'); (ii) referees VV, WW -> Spiral Lemma and (L,2,1) theorem into README; (iii) topblock2, spiderEq, bp4pic when they return; (iv) characterise exactly which three-leg spiders fail (mod-15 pattern); (v) then items 15(ii), (iii).
 17. After unit 32: (i) topblock3, topblock4, why44, spiderEq when they return; (ii) referees for topblock2 (families, reduction, hole obstruction) and bp4pic (mirror picture); (iii) n = 46..48 exhaustive results -> smallest counterexample; (iv) then top blocks for length 3 and mixed lengths.
+18. After unit 34: (i) EE/FF on Theorem W -> README §13 (exact failing set; (L,3,1) observation must change: 727 fails); (ii) GG/HH on len2 caps -> offset 2 Proved; (iii) topblock5 (offset 3), topblock3; (iv) n = 47, 48 results; (v) tell the Visual proof session that Conjecture S fails; (vi) legs of length 5 equal-leg rule needs three groups; (vii) hand argument for alternation at small L (why 44 by hand).

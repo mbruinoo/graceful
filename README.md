@@ -814,8 +814,8 @@ the spider with legs of length `44, 2, 1` (48 vertices) has **no** valid
 deal (**Fails**; exhaustive, three independent programs:
 `FREE=1 ./spiderzig 0 44 2 1`, `src/attack2/explore/spiderOffset/offset.cpp`
 and `check_LT21.py`, and the coordinator's `coordinator_check.cpp`, 13,492
-search nodes). Every spider on `n ≤ 44` vertices has a valid deal (exhaustive,
-`coordinator_all.cpp`, one case at `n = 44` settled by `spiderzig`); `45 ≤ n ≤ 47` is being searched, so this is the
+search nodes). Every spider on `n ≤ 46` vertices has a valid deal (exhaustive,
+`coordinator_all.cpp`, one case at `n = 44` settled by `spiderzig`); `n = 47, 48` is being searched (at `n = 48` no failure besides `(44,2,1)` so far; two node-cap cases settled by CP-SAT), so this is the
 smallest counterexample *known*, not yet the smallest. The tree itself is a caterpillar and has a
 growth placement anchored elsewhere, so Conjecture B and gracefulness are
 not affected; what fails is the centre as anchor. Further failures
@@ -927,7 +927,7 @@ short legs `(2,1,1)`, `(2,2,1)`, `(2,2,2)`, `(3,1,1)`, `(3,2,1)`, `(3,2,2)`,
 `(4,3,2)`, `(4,4,1)`, `(4,4,2)`, `(5,2,2)`, `(5,3,2)`, `(6,2,2)`, or four
 short legs `(2,2,2,2)`, `(3,2,2,2)`, `(3,3,2,2)`, a deal exists for
 every `6 ≤ L ≤ 400` (`coordinator_check.cpp`); and every spider on
-`n ≤ 44` vertices has one. Conjecture TB (§15) is unaffected in form: it concerns many legs.
+`n ≤ 46` vertices has one. Conjecture TB (§15) is unaffected in form: it concerns many legs.
 Report: `src/attack2/explore/spiderOffset/REPORT.md`. The original text is
 kept below.
 
