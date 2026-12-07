@@ -206,3 +206,13 @@ So `(a, b, c)` blocks follow from `(a, b)` blocks and never change the parity of
 - `__pycache__` and the `own_tb` binary are deleted. I also removed `__pycache__` directories my imports created in `../cpsum`, `../top3b` and `../topblock3`.
 - Nothing was committed or pushed.
 - `git status` shows deletions in `src/attack2/explore/rehang/`. I did not touch that directory.
+
+## Corrections after first referee (AU, 7 Dec): no gap found; wording fixes
+
+1. "About half the splits of each odd k in [2m+3, 4m+3] are explicit" should read "between about a quarter and a half" (Theorem B covers m+2 of the 2m+2+2j splits).
+2. "ladder (README B2)": the formula is in `src/attack2/explore/topblock2/REPORT.md` §B2; the README only names the family. Legs: (3μ+2+2i, μ+i) for i=1..μ+1, (3μ+3+2i, 2μ+2+i) for i=1..μ, and (2μ+2, 3μ+3).
+3. Bottom extension needs the hypothesis μ ≥ 1 (true wherever it is used).
+4. "Theorem M and A1 blocks have no split" is an Observation (referee scan: m ≤ 7, t ≤ 7), not part of the proved moves.
+5. §6, m=6, k=12: the two blocks from unstored CP-SAT runs are withdrawn until stored.
+6. Status is "awaiting second referee", not Proved.
+7. Theorem A1 goes around the even case for attaching legs; it says nothing about even k for legs of length 3 alone.

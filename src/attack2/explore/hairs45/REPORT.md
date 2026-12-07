@@ -219,3 +219,11 @@ Fattening the offset-0 deals with `h = m` gives `k = (2m+1)K` for every `m ≥ 0
 - **Theorem PW.** `pwfam.py` (the families), `pwproof.py` (symbolic proof; `--table`).
 - **Theorem LB.** `lines.py`.
 - **Search tools and dead ends.** `cpfam.py`, `cpieces.py`, `cpieces2.py`, `frame.py`, `kstep.py`, `kpiece.py`, `ansatz.py`, `gadget.py`, `gadget2.py`, `gadgetL.py`, `kstep4.out`, `kpiece_m5k12.out`, `cpfam_res*.out`.
+
+## Corrections after first referee (AW, 7 Dec): no gap found; wording fixes
+
+1. Status is "awaiting second referee", not Proved.
+2. For m = 1, 2 the k = 2m+2, 2m+3 blocks are stored search certificates (scan_L4.out, scan_L5.out), not formulas; at m = 0 the gadget alone is the block.
+3. Small cases left by the chain proof are m = 3, 4, 5, 6 only. The referee's generating-function proof (`referee_hairs45_AW/pw_ref.py`) needs no small cases: valid for every m ≥ 3.
+4. "Conjecture P" means the unnamed conjecture after Theorem 13A in the README ("a block for every 3 ≤ m ≤ 30 … Conjecture: for every m ≥ 3").
+5. Literature for PW (a permutation with prescribed distinct displacements; compare Skolem/Langford sequences, orthomorphisms) not yet searched: no novelty claim.
