@@ -1,0 +1,16 @@
+5:1:14 k 12 UNSAT 0.0
+5:1:17 k 15 UNSAT 0.1
+5:1:20 k 18 UNSAT 2.7
+5:1:23 k 21 timeout 600.2
+5:1:26 k 24 timeout 600.2
+5:1:29 k 27 found 4.8
+5:-1:16 k 13 UNSAT 0.0
+5:-1:19 k 16 UNSAT 0.1
+5:-1:22 k 19 UNSAT 0.1
+5:-1:25 k 22 UNSAT 119.7
+5:-1:28 k 25 timeout 600.0
+5:-1:31 k 28 timeout 600.0
+5:-1:34 k 31 found 29.0
+5:3:12 k 11 UNSAT 0.0
+5:3:15 k 14 UNSAT 0.0
+5:3:18 k 17 UNSAT 4.3

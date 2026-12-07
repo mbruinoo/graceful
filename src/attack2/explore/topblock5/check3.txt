@@ -1,0 +1,8 @@
+m = 3 stored class blocks: {1: [17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50], -1: [22, 25, 28, 31, 34, 37], 3: [12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63]}
+direct: [7, 8, 9, 10, 11, 13, 14, 17]
+L: {1: 17, -1: 22, 3: 12}
+class e=1: recursion takes over from T' >= 51 (source >= L_1 = 17); stored needed 17..50 in class: missing []
+class e=-1: recursion takes over from T' >= 38 (source >= L_3 = 12); stored needed 22..37 in class: missing []
+class e=3: recursion takes over from T' >= 64 (source >= L_-1 = 22); stored needed 12..63 in class: missing []
+m=3: k=7..2000: all valid (definition + replay), class blocks have split and excess
+index reachability k=7..100000: missing [] (0)
