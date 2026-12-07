@@ -2137,3 +2137,4 @@ ACTUAL (sample_b.out, 100 random long-armed trees per group, leaf + 2-leg; media
  Launched: literature search on today's results (explore/literature2), unification of arm lengths (explore/unify). Referee BA on leaf filler still out.
 (80) Leaf filler: referee BA (opus) no gap -> Theorem F Proved, in README §15 with explicit permutations (BA's closed forms, own check j <= 199).
 (81) Lean pilot (author: "yes start the lean pilot"). Lean 4.35.0 installed through Nix (the usual installer and the release downloads are blocked here; no Mathlib). lean/LeafFill.lean: Theorem F construction, odd case, checked: label_range, label_inj, label_surj, length_range, length_inj, length_surj, decreasing; axioms propext and Quot.sound only. Next for Lean: even case; a definition of graceful labelling and the stacking step; Theorem 15.1.
+ Even case also checked: lean/LeafFillEven.lean (same seven statements, same axioms).
