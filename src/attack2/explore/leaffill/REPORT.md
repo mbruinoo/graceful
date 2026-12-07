@@ -51,7 +51,7 @@ offset `m` for every `b ≥ 2m+1`.
 
 **Step 2 (`b = 2j+1 ≤ 2m−1`, `a = m − j`).** Take a permutation `p` of `{0, …, 2j}` whose sums `i + p(i)` are
 exactly `[j, 3j]` (for `j = 0` the identity; for `j ≥ 1` this is `CP(j, 0)`, README §15 "the whole band",
-Proved, shifted from `1..n` to `0..n−1`; for instance `p(i) = (j + i·(j+1)) mod (2j+1)`… any solution will do).
+Proved, shifted from `1..n` to `0..n−1`; any solution will do).
 Legs: `(f_i, s_i) = (2m+2 + i + p(i), m+1+i)` for `i = 0 … 2j`.
 
 * Second labels: `S = [m+1, m+2j+1]`.
