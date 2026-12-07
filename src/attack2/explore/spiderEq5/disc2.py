@@ -88,7 +88,8 @@ def solve(L, cont, a, pmax, cmin=-1, cmax=2, tl=300, workers=2, wfix=None, pfix=
             md.Add(cen["P", g, j] == cen["P", g, j - 1] - cen["N", g, j]).OnlyEnforceIf(en + [up.Not()])
     for t in range(pmax - 1):
         md.Add(cells["N", G + t, 1][0] < cells["N", G + t + 1, 1][0]).OnlyEnforceIf(use[t + 1])
-    md.Minimize(sum(use))
+    if pfix is None:
+        md.Minimize(sum(use))
     if extra:
         extra(md, c, use)
     sv = cp_model.CpSolver()
@@ -112,7 +113,8 @@ if __name__ == "__main__":
     a = int(sys.argv[3]); pmax = int(sys.argv[4])
     cmin, cmax = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (-1, 2)
     tl = float(sys.argv[7]) if len(sys.argv) > 7 else 300
-    st, groups = solve(L, cont, a, pmax, cmin, cmax, tl)
+    pf = int(sys.argv[8]) if len(sys.argv) > 8 else None
+    st, groups = solve(L, cont, a, pmax, cmin, cmax, tl, pfix=pf)
     print(st)
     if groups:
         print("widths", [g[0] for g in groups], "K", sum(g[0] for g in groups))
