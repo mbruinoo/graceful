@@ -1637,6 +1637,12 @@ Open: derive the mirrors' end constants.
 * State of long work: windowodd, topblock5, spiderEq5 all still running; nothing new launched this unit.
 * Own work: stacking on any base. `python3 src/attack2/explore/newshape/anybase.py 12`: every spider with m ≤ 12 edges that has a deal (267; none for the two-leg spiders (4,2), (3,3), (7,5), (6,6)) under every explicit block at offset m (band lower half, family E, R3): 6,288 trees, all graceful from the definition. README corollary now states the general form (any base with a deal + k legs of length 2).
 
+### Between units, 7 Dec (10)
+
+* Helper windowodd returned (`src/attack2/explore/windowodd/REPORT.md`): new frame W3 (family E's mirror frame plus a 3-cycle gadget). Family G(m,v), m ≥ 3, 0 ≤ v ≤ m−3: k = 4m+3+2v, i.e. every odd k from 4m+3 to 6m−3 (core = CP(m−1, v+3)). Family T1(m), m even: k = 6m−1. Open after this: k = 6m+1 (m ≥ 3) and k = 6m−1 (m odd ≥ 3); solver blocks for both, 3 ≤ m ≤ 24 (Observation). Twelve dead ends in the report.
+* Own check (`explore/newshape/own_odd.py 200`, own checker): 19,701 G blocks and 100 T1 blocks valid; each also gives a graceful spider with a zigzag long leg, checked from the definition.
+* Launched referees SS (opus), TT (sonnet). Status: awaiting referees.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1666,3 +1672,4 @@ Open: derive the mirrors' end constants.
 21. After unit 37: (i) window, topblock5, spiderEq5 returns; (ii) referee PP on the split bound; (iii) if the author says so, one literature unit: is 'one leg of length m plus k legs of length 2' already known graceful (spiders with many legs of two lengths), Theorem W, stacking vs Skolem/Langford; (iv) same end-to-end check for the upper half 3m+3..4m+2.
 22. After the window return: (i) QQ, RR -> README §15 (even k and 6m+3 in the window); (ii) odd k in [4m+3, 6m+1]: new helper (E-like frame with one outlier, R3 deformed, per-residue m mod 3 templates); (iii) corollary then extends to every even k ≥ 4m+2 by insertion? check what insertion gives with only even window cases.
 23. After unit 38: (i) windowodd, topblock5, spiderEq5 returns; (ii) if odd k closes: theorem 'top block for every m and every k ≥ 2m+1' (reduction to the window is already Proved) and corollary for every k ≥ 2m+1; (iii) literature unit on the graceful family only on the author's word.
+24. After windowodd: (i) SS, TT -> README §15; (ii) the two remaining lines k = 6m+1 and k = 6m−1 (m odd): new helper with the 33 solver blocks in windowodd/open_blocks.json; (iii) topblock5, spiderEq5.

@@ -5,3 +5,6 @@ round 0 5:3:75 k 74 timeout 243.2
 round 0 5:3:87 k 86 timeout 247.3
 after round 0 missing: [(1, 80), (3, 63), (3, 75), (3, 87)]
 round 1 5:1:80 k 78 timeout 240.5
+round 1 5:3:75 k 74 found 115.6
+round 1 5:3:87 k 86 timeout 240.2
+after round 1 missing: [(1, 80), (3, 87)]

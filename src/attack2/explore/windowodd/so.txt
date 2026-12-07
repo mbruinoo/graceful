@@ -25,3 +25,9 @@
 19 113 found True ok
 19 115 found True ok
 20 121 found True ok
+21 125 found True ok
+21 127 found True ok
+22 133 found True ok
+23 137 found True ok
+23 139 found True ok
+24 145 found True ok

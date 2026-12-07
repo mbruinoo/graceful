@@ -18,3 +18,4 @@ round 1 5:3:75 k 74 timeout 300.1
 round 1 5:3:63 k 62 found 157.5
 round 1 5:1:80 k 78 timeout 302.9
 after round 1 missing: [(3, 87), (3, 75), (1, 80)]
+round 2 5:3:87 k 86 timeout 300.2
