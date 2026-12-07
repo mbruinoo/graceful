@@ -185,3 +185,14 @@ totals over even k: E 161, S 24, unknown 1345
 - Scratch and logs: `guess.py`, `run6.py`, `run8.py`, `run8b.py`, `t15.py`, `t15b.py`, `mr1.txt`, `cf63.txt`, `r6_18.txt`, `batch.log`, `evenbatch.log`.
 
 Nothing is committed and no binaries were built. My scripts set `sys.dont_write_bytecode`; the only `__pycache__` under `explore/` is `longleg/__pycache__`, which is not mine. Note: after the restart some of my files show as tracked in git. I deleted four scratch files (`o.txt`, `l3b.txt`, `even.log`, `evensearch.sh`), which now show as deleted in `git status`.
+
+
+## Corrections after refereeing (coordinator, 7 Dec 2026)
+
+Referees AL (opus) and AM (sonnet) found no gap in family O, the even stacking, or L4.
+* Family O, order: L2 − L3 for T1 is 2m+2t+1 (not 2m+1). Runs are empty when m = 0 (P1) or m+t−1 = 0 (P2).
+* Even k: k = 16m+8 is F1(m) under F1(7m+3); k ≥ 16m+10 is F1(m) under O(7m+3, t).
+* L8, order: piece A has L2 − L3 = 3i+4 (not m+5+3i).
+* L6, L8: bookkeep.py is not a proof (endpoints fitted numerically). The interval tables are written out in referee_top3b_AL/REPORT.md; one reader so far (AM did not have them), so L6 and L8 await a second referee. Same for fattening (AL only).
+* Items 3 and 6: k = 2m+2 needs m ≥ 1 (F2); at m = 0, k = 2 there is no block. The reduction holds for each fixed m ≥ 1; at m = 0 every k ≥ 1 except 2 is covered.
+* Layering on (x1, x2): wording as in AL's report ("up-legs have c above S; down-legs have c and c' below S; counting then forces c' above S for every up-leg").

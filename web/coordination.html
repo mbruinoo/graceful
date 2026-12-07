@@ -418,7 +418,7 @@ const UNITS=[
   self:["Table of which long legs fail beside short ones, for m = 1 to 4 and up to 2m+2 short legs (src/attack2/explore/newshape/own_longleg.out)"],
   agents:[
    {model:"Opus", status:"done", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:"An explicit rule for every odd number of legs from 2m+1 up, at every offset, plus every even number from 16m+8 up and four even lines. Even numbers in between stay open. Report: src/attack2/explore/top3b/REPORT.md. With two referees now."},
-   {model:"Opus", status:"running", task:"Referee: the length-3 rule for odd numbers of legs", result:""},
+   {model:"Opus", status:"done", task:"Referee: the length-3 rule for odd numbers of legs", result:"No gap; wrote out the missing tables for two even lines and found the one size with no stack (m = 0, two legs). The odd rule is now Proved (README Theorem 15.2)."},
    {model:"Sonnet", status:"done", task:"Second referee: the same, with an independent program", result:"No gap in the odd rule (one wrong number in the write-up, harmless) or in the even numbers from 16m+8; rebuilt 22,650 stacks. Two of the even lines have no written argument yet. Report: src/attack2/explore/referee_top3b_AM/REPORT.md"},
    {model:"Opus", status:"done", task:"Referee: the two short-leg theorems and the counterexample", result:"No gap in either theorem; wrote the long-leg proof out in full. Counterexample confirmed and shown smallest: at m = 1 it is the only failure among 35,476 mixes of four or more legs up to 40 edges. Both theorems are now Proved (README section 15)."},
    {model:"Opus", status:"running", task:"A proof that one long enough leg among legs of length 2 never stacks, with an explicit threshold", result:""}]}

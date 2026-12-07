@@ -42,9 +42,13 @@ def L8(m):
                 (7*m+21, 4*m+13, 5*m+15), (4*m+14, m+1, 4*m+10), (7*m+24, 2*m+5, m+2)]
 
 def F1(m):
-    # README section 15, stacking closed form with t = m, L = 3, k = 2m+1
+    # README section 15, stacking closed form with t = m, L = 3, k = 2m+1; the closed form
+    # gives the LENGTHS m+2k+s (up), m+k+u(s) (down), m+u(s) (up)
     k = 2*m+1; u = lambda s: 2*s if s <= m else 2*s - k
-    return [(m+2*k+s, m+k+u(s), m+u(s)) for s in range(1, k+1)]
+    out = []
+    for s in range(1, k+1):
+        x1 = m+2*k+s; x2 = x1-(m+k+u(s)); x3 = x2+(m+u(s)); out.append((x1, x2, x3))
+    return out
 
 def odd_block(M, k):   # odd k >= 2M+1 at offset M
     return F1(M) if k == 2*M+1 else O(M, (k-2*M-1)//2)

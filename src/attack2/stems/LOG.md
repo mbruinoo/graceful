@@ -1789,6 +1789,11 @@ Open: derive the mirrors' end constants.
 ### Between units, 7 Dec (35): AM on top3b
 * AM (sonnet): no gap in family O (write-up error: L2−L3 for T1 is 2m+2t+1, not 2m+1), in the even k >= 16m+8 stacking (k = 16m+8 is F1(m) under F1(7m+3), not O), or in L4. L6, L8 have no written bookkeeping: checked for m <= 500 only. Spider consequence: k = 2m+2 needs m >= 1 (F2). Own program: O for m, t <= 150 (22,650), lines m <= 500, stacked m <= 20. Waiting for AL.
 
+### Between units, 7 Dec (36): Theorem 15.2 (length-3 legs, every odd k) Proved
+* AL (opus): no gap in O, even stacking, L4, fattening, reduction; wrote the L6, L8 tables; found (m,k) = (0,2) has no block; bookkeep.py is not a proof. Own ref.py: O m,t <= 150 and whole odd window m <= 60; lines m <= 1500; stacked m <= 30; fattening 506 blocks.
+* README: Theorem 15.2 inserted before "The coin bound". L6, L8 and fattening marked as awaiting a second referee. Corrections appended to top3b/REPORT.md. Map entry, picture page line.
+* Still running: longleg.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

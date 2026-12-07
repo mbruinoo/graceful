@@ -1549,6 +1549,53 @@ written out in YY2). A leg is `(x1, x2, x3)` outward, lengths `L1 = x1`,
   range of `k` into one sum-permutation problem, as for length 2; a family
   of blocks with a low split for every `m`.
 
+**Theorem 15.2 (legs of length 3 stack for every odd `k ≥ 2m+1`; Proved).**
+For every `m ≥ 0` and every odd `k ≥ 2m+1` there is an explicit top block of
+`k` legs of length 3 at offset `m`; for `k ≤ 2m` there is none (Lemma N3).
+Also for every even `k ≥ 16m+8`, and for `k = 2m+2` (`m ≥ 1`, family F2) and
+`k = 2m+4`. Hence: **if a spider on `m` edges has a valid deal, adding any
+odd number `k ≥ 2m+1` of legs of length 3 gives a spider with a valid deal,
+hence a graceful spider** (for example one leg of length `m ≥ 1` plus `k` legs
+of length 3). Argument: `src/attack2/explore/top3b/REPORT.md` with the
+corrections at its end; referees `referee_top3b_AL`, `referee_top3b_AM`,
+7 Dec 2026; not searched in the literature.
+
+* **Family O** (`k = 2m+1+2t`, `m ≥ 0`, `t ≥ 1`; legs `(x1, x2, x3)` outward):
+
+      P1, i = 1..m:      (6m+3+5t−i, m+t+i,     4m+2+3t−i)
+      P2, i = 1..m+t−1:  (7m+2+6t−i, 2m+2+2t+i, 5m+1+4t−i)
+      Q,  j = 1..t:      (5m+4t+1+j, 2m+2t+2−j, m+j)
+      T1:                (7m+6t+2,   2m+2t+2,   5m+4t+1)
+      T2:                (7m+6t+3,   2m+t+1,    5m+5t+2)
+
+  P1 and P2 are zigzags sliding one step at a time; Q goes down twice into
+  the bottom `t` labels. The labels tile `[m+1, 7m+6t+3]` run by run; the
+  second and third lengths are runs in steps of 2 that chain into the two
+  parity classes of `[m+1, 5m+4t+1]`, with T2's second length `5m+5t+2`
+  filling the one gap among the first labels; `L2 − L3` is `2m+2t+1` (P1, P2,
+  T1), `2m−3+4j` (Q), `2m+t+1` (T2). With F1 (`k = 2m+1`) this is every odd
+  `k`. Coordinator's check from this table: `m, t ≤ 120`, 14,520 blocks, also
+  graceful on the base leg (`src/attack2/explore/newshape/own_famO.py`);
+  referees: `m, t ≤ 150`.
+* **Even `k ≥ 16m+8`:** F1 at offset `m` (top label `7m+3`) with F1 or O at
+  offset `7m+3` on top.
+* **`k = 2m+4`** (line L4, every `m ≥ 0`): formulas and interval bookkeeping
+  in `top3b/REPORT.md`.
+* **Not every `(m, k)` with `k ≥ 2m+1`:** at `m = 0`, `k = 2` there is no
+  block (**Fails**, exhaustive).
+* *Awaiting a second referee:* lines `k = 2m+6`, `2m+8` (L6, L8; formulas in
+  `top3b/REPORT.md`, interval tables written by referee AL; checked from the
+  definition for `m ≤ 1500`), and fattening for top blocks (a block at offset
+  `μ` with `G` legs gives one at offset `wμ+h` with `wG` legs, `w = 2h+1`;
+  with Corollary 20.12 this gives `k = (2m+1)G`, `G ≥ 3`; one referee, no gap).
+* **Open:** even `k` with `2m+10 ≤ k ≤ 16m+6` (apart from those lines).
+  *Observation* (CP-SAT, `top3b/solved.json`): blocks for every `k` in the
+  window at `m = 1, 2`, and even `k ≤ 34` at `m = 3`. Dead ends
+  (`top3b/REPORT.md`): layering on the first two labels is impossible (written
+  argument), layering on the last two is infeasible in the range tried, a
+  CP-type core frame is infeasible at small sizes, and no two-parameter even
+  family was found.
+
 **The coin bound: top blocks of legs of any lengths** (Proved;
 `src/attack2/explore/topL/REPORT.md` §1 with the corrections at its end;
 referees `referee_topL_AD`, `referee_topL_AE`, 7 Dec 2026; not searched in the
