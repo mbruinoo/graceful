@@ -2116,3 +2116,5 @@ ACTUAL (sample_b.out, 100 random long-armed trees per group, leaf + 2-leg; media
 
 (69) Referees. hairs45: AW (opus) and AY (sonnet) both no gap -> Theorem PW (punctured window, every m >= 3; settles the conjecture after Theorem 13A) and Theorem LB (2m+2 and 2m+3 legs of length 4 and 5) are Proved and in the README. mixed23: AU (opus) no gap, seven wording corrections appended; second referee AX (sonnet) running. cutrule: AV running.
  P6 partial (sample_leg3.out): 25 vertices, 3 leaves, with the three-edge leg: 0 of 100 missed, median margin 825 (was 5 with two moves).
+(70) Dense scan of the zone where two-move misses begin (author's steer: coarse point cloud, then denser where interesting). Run: sample.py n L 300 seed 7, n = 21..25, L = 3 and 4, leaf + 2-leg (sample_dense.out).
+ EXPECTED before reading: D1 share of zero margins rises steadily with n, no jump: L=3 about 0.5%, 1%, 2%, 3%, 5% at 21..25; L=4 about 0.5%, 0.5%, 1%, 2%, 4%. D2 the zero trees share a shape: both ends of the spine carry a fork (two legs within 2 of the end), like the dumbbell. D3 median margin falls by under 10% per vertex.

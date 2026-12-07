@@ -29,6 +29,12 @@ These come from the author's opening brief; treat them as standing.
 * **Link, don't mention.** When a reply refers to a drawing, page, file or
   report, give the link or path there, not "I sent it earlier". (Author,
   6 Dec 2026.)
+* **Scan coarse, then dense.** Treat exploration like a 3D scan: a quick
+  coarse point cloud over the whole space first, then denser and denser
+  sampling where something interesting shows. Write the expected result
+  before reading the actual one. Exact, exhaustive measurement is still
+  worthwhile; it comes after the coarse pass says where to look. (Author,
+  7 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
