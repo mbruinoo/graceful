@@ -257,15 +257,25 @@ if __name__ == "__main__":
     print("period checked: m in [%d, %d), mismatches with Theorem W formula: %d" % (start, start + PER, len(bad)), bad[:10])
     if len(sys.argv) > 1 and sys.argv[1] == "--concrete":
         M0, M1 = int(sys.argv[2]), int(sys.argv[3])
-        allc = [(P, Q) for P, Q in cands]
+        allc = []
+        for P, Q in cands:
+            den = 1
+            for x in P + Q:
+                den = lcm(den, x.denominator)
+            allc.append((den, tuple(int(p * den) for p in P), tuple(int(q * den) for q in Q)))
         mism = []
         for mm in range(M0, M1 + 1):
             found = False
-            for P, Q in allc:
-                v = [p * mm + q for p, q in zip(P, Q)]
-                if any(x.denominator != 1 for x in v):
+            seen = set()
+            for den, Pn, Qn in allc:
+                num = [p * mm + q for p, q in zip(Pn, Qn)]
+                if any(x % den for x in num):
                     continue
-                if concrete_shadow_deal(mm, *(int(x) for x in v)):
+                v = tuple(x // den for x in num)
+                if v in seen or min(v) < 1 or max(v) > mm:
+                    continue
+                seen.add(v)
+                if concrete_shadow_deal(mm, *v):
                     found = True; break
             if found == predicted_fail_m(mm) and mm - 3 >= 33:
                 mism.append(mm)
