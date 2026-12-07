@@ -1699,6 +1699,11 @@ Open: derive the mirrors' end constants.
 
 * Referee AC (sonnet) on windowlast: Part A (Q, P) no gap, rebuilt from the tables for m ≤ 1000, identical to the code, every named set checked m ≤ 400. Part B: coverage map by program, every (m, k) with 3 ≤ m ≤ 80, 2m+1 ≤ k ≤ 6m+4 built from repo code and valid (13,260 cases, none missing). AB (opus; assembly) still out.
 
+### Between units, 7 Dec (20)
+
+* Referee AB (opus) on windowlast: Part A (Q, P) no gap; Part B (assembly) no gap: re-derived the ladder split, hole insertion and the strong induction on k; coverage table with no uncovered (m, k) (only (2, 11) is a stored block); rebuilt every m ≤ 60 in the window (7,560 blocks) and through the reduction every m ≤ 8, k ≤ 400 (3,128 blocks). With AC: Q and P Proved.
+* **Theorem 15.1 (Proved)** written into README §15: for every m ≥ 1 and k ≥ 2m+1 a top block of k legs of length 2 exists at offset m (none below 2m+1). Consequence: a spider with a deal on m edges plus any k ≥ 2m+1 legs of length 2 has a deal, so is graceful. Obsolete "open" lines in §15 updated; INTUITION table row added; map updated. Not searched for in the literature (search offered to the author, not yet approved).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1732,3 +1737,4 @@ Open: derive the mirrors' end constants.
 25. After topblock5: (i) WW, XX2 -> README §15 (offsets 3 and 5 complete); UU -> README §13 (legs of length 5); (ii) window lines k = 6m+1 and k = 6m−1 (m odd): helper with windowodd/open_blocks.json and the offset-3/5 recursion; can the recursion be made uniform in m (base blocks by formula)? (iii) even offsets 4, 6 by the same recursion (classes 0, 2, −2).
 26. After unit 40: (i) windowlast, top3 returns -> own check, two referees; (ii) even offsets 4, 6 by the merge recursion (classes 0, 2, −2) if the lines stay open; (iii) literature unit on the graceful family only on the author's word.
 27. After unit 41: (i) YY2, ZZ2 -> README §15 (length-3 blocks: bound, forced shape, F2, insertion); (ii) windowlast return; (iii) length 3: a frame for a range of k (the two sum-matchings out of the bottom band are coupled only by L3 < L2; try bottom band = second labels with k up to 3m+1, where zigzag blocks were observed to exist), and a perfect-ladder family; (iv) Lemma N for legs of any length L (is the bound always 2m+1?).
+28. After Theorem 15.1: (i) YY2, ZZ2 on length-3 blocks; (ii) the same theorem for legs of length 3 (bound 2m+1 again; need a frame for a range of k and a split family), then mixed lengths = Conjecture TB; (iii) a picture page for Theorem 15.1 the author can speak to (bench-style: bottom m labels, the block on top, the ladder with its hole); (iv) literature unit on the author's word.

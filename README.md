@@ -1270,6 +1270,30 @@ valid deal: deal the shortest leg alone as a zigzag path, then put the rest
 on top. (No case of this implication with `L ≥ 3` lies inside the checked
 range.)
 
+**Theorem 15.1 (legs of length 2 stack at every offset; Proved).** For
+every `m ≥ 1` and every `k ≥ 2m+1` there is a top block of `k` legs of
+length 2 at offset `m`; for `k ≤ 2m` there is none (Lemma N). Hence: **if a
+spider on `m` edges has a valid deal, then adding any `k ≥ 2m+1` legs of
+length 2 gives a spider with a valid deal, in particular a graceful one.**
+For example the spider with one leg of length `m` and `k` legs of length 2
+is graceful for every `k ≥ 2m+1`. Proof: the pieces below. For
+`2m+1 ≤ k ≤ 6m+4` the block is explicit — rotation (`2m+1`), the band
+(`2m+2 … 4m+2`), family E (even `k` to `6m+4`), R3 (`6m+3`), Q (`6m+1`),
+and for `m ≥ 3` family G (odd `4m+3 … 6m−3`) and P (`6m−1`); the one
+remaining case `(m, k) = (2, 11)` is a stored block of the offset-2 theorem.
+For `k ≥ 6m+5` insert a block with `k − 2m − 2` legs at offset `2m+1` into
+the ladder (strong induction on `k`; the inserted block has fewer legs and
+at least `2(2m+1)+1`). Every ingredient has two referees with no gap found
+(named at each item); the assembly, the coverage table and the induction
+were re-derived by referee `src/attack2/referee_windowlast_AB` and the
+coverage rebuilt by program by `_AC` (every `3 ≤ m ≤ 80`, `2m+1 ≤ k ≤ 6m+4`:
+13,260 blocks; AB: every `m ≤ 60` in the window, and through the reduction
+every `m ≤ 8`, `k ≤ 400`). *Observation:* the resulting spiders were rebuilt
+and checked as graceful labellings from the definition on over 49,000 trees
+(`src/attack2/explore/newshape/`). Whether this family of graceful spiders,
+or the stacking problem itself (it is Skolem/Langford-like), is in the
+literature has not been searched.
+
 **Top blocks of `k` legs of length 2** (Proved; arguments in
 `src/attack2/explore/topblock2/REPORT.md`, referees
 `src/attack2/referee_topblock_XX`, `_YY`: no gap found).
@@ -1351,17 +1375,24 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `a→b→c→a` (*frame W3*, `k = 2t+3`); in G the gadget is
   `(1, m+1, 2m+2v+5)` above the bottom set and the middle is any solution
   of `CP(m−1, v+3)`.
-* **What is left of the window.** `k = 6m+1` for `m ≥ 3`, and `k = 6m−1`
-  for odd `m ≥ 3`. *Observation:* blocks exist for both for every
-  `3 ≤ m ≤ 24` (solver, each re-checked from the definition,
-  `windowodd/open_blocks.json`); no formula. Offsets 1 and 2 are complete
-  (below). If these two lines close, a top block of `k` legs of length 2
-  exists at every offset `m` for every `k ≥ 2m+1`, by the reduction above.
+* **The last two lines (Proved;**
+  `src/attack2/explore/windowlast/REPORT.md`, referees
+  `src/attack2/referee_windowlast_AB`, `_AC`: no gap found**).** *Family Q*:
+  `k = 6m+1` for every `m ≥ 1`. *Family P*: `k = 6m−1` for every `m ≥ 3`.
+  Both are R3's three-way rotation with single difference legs added (3 in
+  Q, 6 in P): the outer labels are two intervals, `X` at the bottom
+  (`[m+1, 5m]` in Q) and `Y` higher up (`[7m+3, 9m+3]` in Q); `X` splits as
+  `b1 = [m+1, 3m+1]` and the rest `b2`; legs go `b1 → Y`, `b2 → b1`,
+  `Y → b2`, each as two translation pieces whose sums interleave into one
+  interval of inner labels. Tables and the interval bookkeeping are in the
+  report. This closes the window: with the items above, every
+  `2m+1 ≤ k ≤ 6m+4` has an explicit block for every `m ≥ 3` and for
+  `m = 1`; at `m = 2` all but `k = 11`, which is a stored block.
+  A parity filter found on the way: in every block
+  `Σ inner = 2·Σ outer − 2·Σ(d of the difference legs)`.
 * **Corollary (a family of graceful spiders; Proved).** The spider with one
   leg of length `m` and `k` legs of length 2 is graceful for every `m ≥ 1`
-  and every `2m+1 ≤ k ≤ 6m+4` except possibly `k = 6m+1` and, for odd `m`,
-  `k = 6m−1`,
-  and for every `k ≥ 2m+1` at `m = 1, 2, 3, 5` (offsets 1, 2, 3, 5 below): centre 0, the long leg as the
+  and every `k ≥ 2m+1` (Theorem 15.1): centre 0, the long leg as the
   zigzag `0, m, 1, m−1, …`, the short legs as the top block. *Observation:*
   the labelling was rebuilt and checked from the definition for all
   `m ≤ 200`, `2m+2 ≤ k ≤ 3m+2` (20,300 trees,
@@ -1407,7 +1438,7 @@ found). A top block of `k` legs of length 2 at offset 1 exists for every
 
 **Offset 2: every `k ≥ 5`** (Proved; same reports; both referees rebuilt
 every `k ≤ 3000` and closed the induction; it uses the length-2 caps below,
-Proved 7 Dec). Offsets `m ≥ 3` are open; the base blocks needed start near
+Proved 7 Dec). Offsets `m ≥ 3` were open at this point and are now settled by Theorem 15.1 (explicit window plus insertion); the base blocks needed start near
 `6m` (Observation, `m ≤ 4`).
 
 **Offsets 3 and 5: every `k ≥ 2m+1`** (Proved;
@@ -1425,8 +1456,8 @@ class starts `(L_1, L_{−1}, L_3) = (17, 22, 12)` at `m = 3` and
 `(29, 34, 24)` at `m = 5`, class blocks up to `T = 63` resp. `99`, and
 direct blocks for `k = 7–11, 13, 14, 17` resp. `k = 11–22, 24, 25, 28`
 (44 and 75 blocks, found by solver). Rebuilt for every `k ≤ 3000` by both
-referees. So the two open window lines above are closed at `m = 3, 5`; they
-remain open for `m = 4` and `m ≥ 6`. *Observation:* the class starts are
+referees. (Since superseded by Theorem 15.1, which covers every offset with explicit
+blocks; this recursion is kept as a second, independent route at `m = 3, 5`.) *Observation:* the class starts are
 minimal (solver; partly re-checked exhaustively by WW) and grow by about
 `5.4` per unit of `m` for `m ≤ 11` (LP bound), so this recursion needs a
 base reaching about `17m`; a formula for the base blocks is not known.
