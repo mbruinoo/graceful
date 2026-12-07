@@ -390,9 +390,9 @@ const UNITS=[
   self:["Wrote the three briefs; no computation of my own this unit"],
   agents:[
    {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes", result:""},
-   {model:"Opus", status:"done", task:"Legs of any length: is the least bundle size always 2m+1, and what is forced there?", result:"Yes when all legs have the same parity (so for every equal length), by a coin-counting bound; no for mixed lengths: at m=3 six legs of lengths 3,3,2,2,2,2 stack, one fewer than 2m+1. Report: src/attack2/explore/topL/REPORT.md. With two referees now."},
-   {model:"Opus", status:"running", task:"Referee: the coin-counting bound and the mixed-length counterexample", result:""},
-   {model:"Sonnet", status:"running", task:"Second referee: the same, with an independent program", result:""},
+   {model:"Opus", status:"done", task:"Legs of any length: is the least bundle size always 2m+1, and what is forced there?", result:"Yes when all legs have the same parity (so for every equal length), by a coin-counting bound; no for mixed lengths: at m=3 six legs of lengths 3,3,2,2,2,2 stack, one fewer than 2m+1. Report: src/attack2/explore/topL/REPORT.md. Proved after two referees; in README section 15 as the coin bound."},
+   {model:"Opus", status:"done", task:"Referee: the coin-counting bound and the mixed-length counterexample", result:"No gap in the bound, its consequences or the counterexample; own program, 2.3 million stacks. One step in a side count (band stacks) was not justified; supplied a fix, so that count stays an Observation."},
+   {model:"Sonnet", status:"done", task:"Second referee: the same, with an independent program", result:"No gap; wording corrections only. Own program, about 530,000 stacks."},
    {model:"Opus", status:"done", task:"A picture page for the stacking theorem: drawn example, a bench to play with, the why, and a say-it-aloud box", result:"Page is up: https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck . Read in full by the coordinator; two sentences tightened (stacking is ruled out below 2m+1, not gracefulness)."}]}
 ];
 /* DATA-END */

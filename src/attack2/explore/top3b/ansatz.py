@@ -77,7 +77,8 @@ if __name__ == "__main__":
     m, k, NP, G = map(int, sys.argv[1:5])
     tl = float(sys.argv[5]) if len(sys.argv) > 5 else 60
     seed = int(sys.argv[6]) if len(sys.argv) > 6 else 0
-    st, desc, legs = run(m, k, NP, G, tl, seed)
+    minlen = int(sys.argv[7]) if len(sys.argv) > 7 else 1
+    st, desc, legs = run(m, k, NP, G, tl, seed, minlen=minlen)
     print(m, k, NP, G, st)
     if desc:
         for d in desc: print("piece l=%d B=%d p=E%s*i E=%d  q=F%s*i F=%d" % (d[0], d[1], d[3], d[2], d[5], d[4]))

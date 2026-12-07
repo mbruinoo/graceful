@@ -116,6 +116,7 @@ int main(int argc, char **argv) {
             if (rem == 0) {
                 lens = part; k = lens.size();
                 if (k > KMAX) return;
+                if (getenv("BANDONLY") && !(lens.front()==lens.back() && k==2*m+1 && N==NMAX)) return;
                 samelen = (lens.front() == lens.back());
                 leg.assign(k, vector<int>()); for (int i = 0; i < k; i++) leg[i].assign(lens[i], 0);
                 usedL.assign(m + N + 2, 0); usedD.assign(m + N + 2, 0);

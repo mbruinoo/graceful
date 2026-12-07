@@ -153,3 +153,15 @@ Blocks are counted as unordered sets of legs.
 - Run scripts `lowk.sh`, `lowk2.sh`, `after.sh`, `after2.sh`; logs `lowk.out`, `lowk2.out`, `after.out`, `after2.out`, `m6.out`, `eqtable_*.out`.
 
 The `tbl` binary is deleted and there is no `__pycache__`. I did not commit anything. However, `git status` shows this folder as already tracked: someone committed it while I was working, binary included. So the binary removal and my edits to `after.sh` and `ineq_test.py` now show as uncommitted changes. Novelty of Theorem W has not been checked against the literature (no web searches were allowed).
+
+
+## Corrections after refereeing (coordinator, 7 Dec 2026)
+
+Referees AD (opus) and AE (sonnet) found no gap in Theorem W, its corollaries, the equality structure or the m = 3 counterexample. Corrections:
+* The name "Theorem W" is already used earlier in the README; the README calls this "the coin bound".
+* Summary item 3: the least k found is 2m at m = 3..6, 2m−1 at m = 7, 8, 9, and 2m−2 at m = 10 (as in the §2 table).
+* Same-parity corollary: the hypothesis needed is "same parity and some leg ≥ 2".
+* k ≥ m+1: the hypothesis is "some leg ≥ 2"; the case E = 0 follows from the same-parity corollary.
+* Equality: that even legs end going down follows per leg from 4·#valleys + tip coins = 2ℓ−1; legs of length 1 have x1 as an odd tip.
+* Band-block count: "zigzag convergence forces the band order" is not a proof (AD). AD's replacement argument is in referee_topL_AD/REPORT.md §(3); it has had one reader, so the count stands as Observation in the README.
+* AE did not rerun the tables of §2–§4; AD reproduced the §3 counts for the cases listed in its report.

@@ -1497,6 +1497,59 @@ written out in YY2). A leg is `(x1, x2, x3)` outward, lengths `L1 = x1`,
   range of `k` into one sum-permutation problem, as for length 2; a family
   of blocks with a low split for every `m`.
 
+**The coin bound: top blocks of legs of any lengths** (Proved;
+`src/attack2/explore/topL/REPORT.md` §1 with the corrections at its end;
+referees `referee_topL_AD`, `referee_topL_AE`, 7 Dec 2026; not searched in the
+literature). Take a top block at offset `m`: `k` legs of lengths `ℓ_i ≥ 1`,
+`N = Σℓ_i` edges, labels and lengths both exactly `m+1 … m+N`. Let `E`, `O`
+be the numbers of legs of even and of odd length. Then
+
+    2m(N − k) ≤ (k − 1)(N − k) + E·O.
+
+*Proof in the picture.* Every bracket that does not touch the centre puts two
+coins on its lower end; every leg puts one coin on its tip. (i) *Coins
+balance.* For a bracket `x_{j−1} x_j` not at the centre, length
+`= x_{j−1} + x_j − 2·(lower end)`. Summing "label − length" over those
+brackets, and using that first labels equal first lengths and that the label
+set equals the length set, gives `Σ coins(v)·v = Σ v` over the block's labels.
+(ii) *A leg cannot put many coins low.* A label holds at most 4 coins (4 at a
+valley, 3 at a tip reached downward, 2 at `x_1` if the leg climbs next), and a
+leg of length `ℓ` holds `2ℓ−1` in all, so its `j` lowest labels hold at most
+`min(4j, 2ℓ−1)`. (iii) *The ladder.* Hence the `t` lowest labels of the block
+hold at most what the *ladder* holds: 4 coins on each of the lowest
+`H = (N−k−E)/2` ranks, 3 on the next `E`, 1 on the next `O`, none above.
+Coins low means `Σ coins·rank` small, so (i) with `v = m + rank` gives
+`m(N−k) ≤ N(N+1)/2 − Σ_ladder coins·rank`, and the right side is
+`((k−1)(N−k) + EO)/2`. The decreasing-lengths condition is never used. ∎
+
+Consequences (Proved, same referees):
+
+* **Same parity: `k ≥ 2m+1`.** If all legs have lengths of the same parity
+  and some leg has length `≥ 2`, then `EO = 0`, `N > k`, so `k ≥ 2m+1`. This
+  holds for `k` legs of any one length `L ≥ 2` (Lemmas N and N3 are `L = 2, 3`)
+  and is sharp for every `L` (the stacking block above has `k = 2m+1`; helper's
+  check `m, L ≤ 40`, `topL/verify.py`).
+* **Mixed parity: `k ≥ 2m+1` Fails.** Smallest (least `m`, then least `N`,
+  legs `≥ 2`): `m = 3`, legs `(16,5,10) (14,4,11) (17,8) (15,7) (13,9) (12,6)`,
+  `k = 6`; labels and lengths are both `4 … 17`. With all legs `≥ 2` the coin
+  bound gives `k ≥ (2+√2)(2m+1)/4 ≈ 0.854(2m+1)` (Proved). *Observation:* the
+  integer form of the bound is met by a block of legs of lengths 2 and 3 for
+  every `3 ≤ m ≤ 10` (`k = 6, 8, 10, 12, 13, 15, 17, 18`; `topL/sat.py`).
+  *Conjecture:* it is met for every `m`.
+* **Legs of length 1 allowed:** if some leg has length `≥ 2` then `k ≥ m+1`,
+  sharp (the leg `(2m+2, m+1)` and `m` single brackets).
+* **Equality** holds exactly for ladder blocks: every leg is a zigzag
+  `x_1 > x_2 < x_3 > …`, the valleys are the lowest labels, then the tips of
+  even legs, then the tips of odd legs. Every block with `k = 2m+1` legs of
+  the same parity is one. *Observation* (exhaustive, both the helper and
+  referee AD): for `k = 2m+1` legs of length `L` the blocks in which each
+  position fills one band of width `k` number `(#CP(m,0))^{L−1}`; for
+  `L ≥ 4` there are more blocks than these (`m = 1`: 10, 24, 69, 203 for
+  `L = 4 … 7` against 8, 16, 32, 64). The argument for the band count has
+  one step supplied by referee AD and not yet seen by a second referee.
+* *Observation* (`topL/tbl.cpp`, exhaustive): for `L = 4 … 8`, `m ≤ 3`, a
+  block of `k` legs of length `L` exists for every `2m+1 ≤ k ≤ 2m+6`.
+
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the
 ranges shown; the referees judged the arguments free of errors but with gaps

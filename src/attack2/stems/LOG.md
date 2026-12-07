@@ -1727,6 +1727,11 @@ Open: derive the mirrors' end constants.
 * Claim (awaiting referees AD opus, AE sonnet): the coin bound 2m(N-k) <= (k-1)(N-k) + E*O for any top block (E, O = legs of even, odd length); so same-parity legs of length >= 2 need k >= 2m+1 (every equal length L; sharp), while mixed parity can go lower: m=3, legs (16,5,10) (14,4,11) (17,8) (15,7) (13,9) (12,6), k = 6 < 7. Named "Theorem W" in the report; README already has a Theorem W, so it will be entered as "the coin bound".
 * Own check: the m=3 and m=10 blocks and the L=4 example verified from the definition; both mixed blocks meet the bound with equality (48=48, 540=540).
 
+### Between units, 7 Dec (25): the coin bound is Proved
+* Referees AD (opus; own brute.cpp, ~2.3M blocks, m ≤ 5) and AE (sonnet; own ref.cpp, ~530k blocks, m ≤ 3): no gap in the coin bound, corollaries, equality structure, counterexample. AD: one unjustified step in the band-block count, with a fix; that count entered as Observation.
+* README §15: "The coin bound" block added before "Explicit rules for two more spider families". Corrections appended to explore/topL/REPORT.md. Map: one proved entry, one fails entry. Picture page scope bullet updated.
+* Still running: top3b.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
