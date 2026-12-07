@@ -1141,8 +1141,36 @@ exactly `2m + 1` legs it can fail (smallest: `(10,2,2)` at `m = 1`).
 of length at least 2 and at least `2L + 3` legs (`L` the shortest leg) has a
 valid deal: deal the shortest leg alone as a zigzag path, then put the rest
 on top. (No case of this implication with `L ≥ 3` lies inside the checked
-range.) No construction of top blocks is known, not even for legs of
-length 2.
+range.)
+
+**Top blocks of `k` legs of length 2** (Proved; arguments in
+`src/attack2/explore/topblock2/REPORT.md`, referees
+`src/attack2/referee_topblock_XX`, `_YY`: no gap found).
+* *Lower bound (Lemma N).* A top block of `k` legs of length 2 at offset `m`
+  needs `k ≥ 2m + 1`. (Write each leg as a pair `a < b`; the differences are
+  the outer labels, so their sum is at most `k²` and at least the sum of the
+  `k` smallest labels.) At `k = 2m + 1` the shape is forced: outer labels
+  `m+1 … 3m+1`, every leg a zigzag.
+* *All-zigzag blocks* need `3 | k(2m + 2k + 1)`.
+* *Five explicit families:* `k = 2m+1` (rotation), `2m+2` (ladder), `3m+2`
+  for `m` odd, `4m+1`, `4m+2`.
+* *Hole insertion.* If a block has a split at `T` (every leg equation
+  `a + b = c` has exactly as many summands above `T` as results above `T`),
+  any block at offset `T` can be inserted there. With the ladder (split at
+  `2m+1`) this gives *reduction to a window*: a top block exists for every
+  `m ≥ 1` and every `k ≥ 2m+1` if and only if one exists for every `m` and
+  `2m+3 ≤ k ≤ 6m+4`.
+* *Hole obstruction.* No block with `k ≤ 4m+2` contains a top block at a
+  higher offset on a sub-interval of its labels, so insertion can never
+  produce the band `2m+3 ≤ k ≤ 4m+2`. *Observation* (referees, `m ≤ 5`
+  exhaustive): the smallest block containing one has `k = 6m+5`.
+* *Observation:* every window case exists for `m ≤ 8` (solver, each block
+  re-checked from the definition).
+
+A recursion in `k` at fixed offset (merge at a split, `T → 3T + s + e`),
+claiming every `k ≥ 3` at `m = 1` and every `k ≥ 5` at `m = 2`, is written in
+`src/attack2/explore/topblock4/REPORT.md` and is with referees; `m ≥ 3` is
+open.
 
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the

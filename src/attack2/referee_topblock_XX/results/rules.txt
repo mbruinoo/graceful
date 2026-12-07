@@ -1,0 +1,24 @@
+compositions verified: {'C1': 2198, 'C2': 2410} distinct (m,k): 664
+ladder wrappers ok: 25
+NEG: non-split insertions rejected 714/714
+ladder and B5 are anchor/triomino blocks for m<=40
+cyclic pi m=1 P=2 tilings found (cap 200): 1
+cyclic pi m=1 P=3 tilings found (cap 200): 0
+cyclic pi m=1 P=4 tilings found (cap 200): 1
+cyclic pi m=1 P=5 tilings found (cap 200): 4
+cyclic pi m=1 P=6 tilings found (cap 200): 35
+cyclic pi m=1 P=7 tilings found (cap 200): 79
+cyclic pi m=2 P=3 tilings found (cap 200): 1
+cyclic pi m=2 P=4 tilings found (cap 200): 3
+cyclic pi m=2 P=5 tilings found (cap 200): 3
+cyclic pi m=2 P=6 tilings found (cap 200): 13
+cyclic pi m=2 P=7 tilings found (cap 200): 49
+cyclic pi m=2 P=8 tilings found (cap 200): 171
+cyclic pi m=3 P=4 tilings found (cap 200): 1
+cyclic pi m=3 P=5 tilings found (cap 200): 0
+cyclic pi m=3 P=6 tilings found (cap 200): 4
+cyclic pi m=3 P=7 tilings found (cap 200): 11
+cyclic pi m=3 P=8 tilings found (cap 200): 56
+cyclic pi m=3 P=9 tilings found (cap 200): 200
+anchor blocks verified: 779
+additivity concatenations verified: 90

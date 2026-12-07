@@ -40,3 +40,5 @@ m=4 k=13 blocks=177425 zigzagOnly=0 Zviol=0 NshapeViol=0 holeAbove=0 holeBottom=
   hole example m=1 k=12 h=3 j=8 : (25,3) (24,21) (23,2) (20,22) (19,4) (18,8) (17,9) (16,10) (11,15) (14,5) (13,6) (12,7)
   hole example m=1 k=12 h=3 j=8 : (25,3) (24,21) (23,2) (20,22) (19,4) (18,8) (17,10) (16,7) (11,15) (14,9) (13,5) (12,6)
   hole example m=1 k=12 h=3 j=8 : (25,3) (24,21) (23,2) (20,22) (19,4) (18,9) (17,7) (16,10) (11,15) (14,6) (13,8) (12,5)
+# earlier runs (terminal): m=1 k=1..8 blocks = 0,0,2,2,4,22,75,260; zigzagOnly at k=3:2, k=6:12, else 0; no holes, no violations.
+# m=2 k=5: 6 (all zigzag), k=6: 18 (10 zigzag). Cross-checked with brute.py: (1,3..6)=2,2,4,22; (2,5)=6; (2,6)=18; (3,7)=28.

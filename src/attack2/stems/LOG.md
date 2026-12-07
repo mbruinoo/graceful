@@ -1554,6 +1554,12 @@ completion and can be derived by hand in seven forced steps. Corrections to the 
 repairs sit (short ones near 0, 3K/2, 2K, 5K/2; long ones include four between quarter boundaries).
 Open: derive the mirrors' end constants.
 
+### Between units, 7 Dec: top blocks refereed; topblock4 back
+
+* Referees XX (opus) and YY (sonnet) on `explore/topblock2`: no gap found. README §15 now records Lemma N, the zigzag condition, five families, hole insertion, reduction to the window, hole obstruction as Proved. Wording fixes taken: "shape is forced" (not the block); obstruction covers contiguous sub-blocks only. Observation from both: smallest block containing a hole has k = 6m+5 (m ≤ 5).
+* `explore/topblock4` returned: merge lemma, families H_2, H_5, H_8, recursion T → 3T+s+e; claims every k ≥ 3 at m = 1 and every k ≥ 5 at m = 2. Own check: families T ≤ 60, m = 1 k ≤ 300 pass. Referees AA (opus), BB (sonnet) started.
+* 48-vertex spiders: the two node-cap cases (25,3,3,2^8), (21,2^13) have deals (CP-SAT, re-checked from the definition). (44,2,1) remains the only 48-vertex spider found without a deal; n = 46, 47, 48 runs still going.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
