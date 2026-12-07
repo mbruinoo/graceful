@@ -575,7 +575,7 @@ int main(int argc, char** argv) {
     if (argc > 4) { useMenu = true; string s = argv[4]; stringstream ss(s); string t; while (getline(ss, t, ',')) MENU.insert(t); }
     printf("chain E <= %d%s%s\n", c, useMenu ? " menu " : "", useMenu ? argv[4] : "");
     bool listMissed = getenv("MISSED") != nullptr;
-    if (listMissed) buildShapes(min(N, 14));
+    if (listMissed) buildShapes(min(N, 17));
     forward(N, c, false);
     return 0;
   }

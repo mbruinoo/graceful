@@ -1411,10 +1411,24 @@ checked from the definition (legs 5, 5 and 21 legs of length 2, 53
 vertices). **Literature status (7 Dec 2026): not found.** Checked against
 Gallian's survey (28th edition, 2025, §2.1), Bahls–Lake–Wertheim 2010 (leg
 lengths must differ by at most one, or all but one leg), Shan–Zhong 2026 (at
-most three legs longer than 2), Panpa et al. (at most five legs); not read:
-Jampachon–Nakprasit–Poomsa-ard, Huamaní et al. 2024–25, Saengsura–Poomsa-ard
-2025, Kanetkar–Sane. So for `K ≥ 4` these may be new graceful trees; that is
-not established until those papers are read. (With base legs of length 3 the
+most three legs longer than 2), Panpa et al. (at most five legs);
+Saengsura–Poomsa-ard 2025 (read from the PDF: leg lengths at least doubling
+or exceeding the running sum, and Theorem 7, one arbitrary leg plus equal
+legs, which covers `K = 1`); Huamaní–Tajudeen (Bull. ICA, in press 2026:
+`3ℓ` legs of length `4m+1` with `4ℓ−1` of length `2m+1`; at `m = 1` that is
+legs 5 and 3 in ratio about 3 : 4, outside our `k ≥ 10K+1`);
+Kanetkar–Sane 2007 (3 to 6 legs in arithmetic progression, as quoted by
+others); Dumitru–Nacu, arXiv:2607.12597 (fixed legs plus sufficiently many
+legs of length 1, hub label 1). Read only as quoted: Huamaní–Atoche 2024
+(`3ℓ` legs, `ℓ` of length `2m+1` and `2ℓ` of length `m+1`, `m > 1`, ratio
+1 : 2; its `3ℓ+2` and `3ℓ−1` theorems not seen, publisher refuses the
+fetch), Jampachon et al. (not found online). So for `K ≥ 4` with legs of
+length 2, and `K ≥ 2` with legs of length 3, these are candidate new
+graceful trees: nothing read covers them, two sources are unread. Related
+idea in print: Dumitru–Nacu's "self-matched legs" packing theorem (legs
+with disjoint label sets attached at the hub, unused labels as leaves) is
+the nearest thing found to a top block; theirs fills with leaves, ours
+stacks whole blocks. (With base legs of length 3 the
 lengths 2, 3 or 3, 3 differ by at most one and the result is Classical.)
 
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
