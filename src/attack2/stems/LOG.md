@@ -1807,6 +1807,15 @@ Open: derive the mirrors' end constants.
   family O with new tail legs, or structured solver data at m = 3..5. Running.
 * Helper longleg (opus, from unit 45): still running (sweeps at m = 5).
 
+### Between units, 7 Dec (37): longleg returned
+* Report `explore/longleg/REPORT.md`. Claim: Long-Leg Theorem (one leg of length b beside any legs of total length S at offset
+  m >= 1 forces b < B(m,S), explicit, about 3*2^(S/m)*(S+m)); window lemma + exhaustive search giving exact failure sets for 17
+  families (e.g. m=1, (2,2,2,b): no block for 30, 38-39, 42-43, 48-51 and every b >= 54; (3,3,3,b) first fails at 119).
+  Status: argument written, awaiting referees.
+* Own check (`own_tb`): m=1, (3,3,3,b): block at 118, 120, 123, none at 119, 121; (2,2,3,b): block at 67, 69, none at 68.
+  Agrees with the table. `bound.py` reproduces the B table.
+* Referees AO (opus) and AP (sonnet) launched, not told the expected verdict.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

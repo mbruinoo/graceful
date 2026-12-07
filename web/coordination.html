@@ -428,7 +428,9 @@ const UNITS=[
   agents:[
    {model:"Sonnet", status:"done", task:"Second referee: the lines 2m+6 and 2m+8 and the fattening step", result:"No gap in any of the three; checked the tables for every m by symbol and rebuilt 1,401 fattened stacks. Report: src/attack2/explore/referee_top3b_AN/REPORT.md"},
    {model:"Opus", status:"running", task:"Legs of length 3: an explicit rule for the even numbers between 2m+10 and 16m+6", result:""},
-   {model:"Opus", status:"running", task:"(from unit 45) A proof that one long enough leg among legs of length 2 never stacks", result:""}]}
+   {model:"Opus", status:"done", task:"(from unit 45) A proof that one long enough leg among legs of length 2 never stacks", result:"A written argument for any short legs, not only length 2: one leg beside short legs of total length S cannot stack once it passes an explicit bound, roughly 3·2^(S/m)·(S+m). Plus exact lists of which long legs fail for 17 families. Report: src/attack2/explore/longleg/REPORT.md. With two referees now."},
+   {model:"Opus", status:"running", task:"Referee: the long-leg argument and its search", result:""},
+   {model:"Sonnet", status:"running", task:"Second referee: the same, with an independent program", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
