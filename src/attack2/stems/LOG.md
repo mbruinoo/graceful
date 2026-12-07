@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 57** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 58** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1950,6 +1950,24 @@ Open: derive the mirrors' end constants.
   one re-hung bracket. Evidence: all trees on n <= 13. Not searched in the literature.
 * Subdividing an edge: one re-hang from the best labelling (n <= 10).
 
+## Unit 49 (7 Dec 15:51 UTC, scheduled)
+* Budget 57 -> 58.
+* Own check of onestep (`explore/newshape/own_chain.py`, `.out`, written from the definitions, Python): leaf-by-leaf builds
+  by clean cell insertion (no re-hang) reach every tree on n <= 11, 547 of 551 at n = 12, 1290 of 1301 at n = 13: the tree
+  counts agree with the helper's. Placements reached at n = 13: 69,270 here against the helper's 69,276 (difference of 6 not
+  explained; the definitions may differ in a corner; to resolve). The one-re-hang version was run only to n = 9, where it
+  says nothing new (clean insertion already reaches everything there). First version of my program had a bug (did not
+  require the stretched brackets to keep distinct lengths); fixed before any number was recorded.
+* Literature, read from the PDF: Bahls, Lake, Wertheim, Involve 3 (2010). Theorem 1: spider with all legs of length m or m+1
+  is graceful (they note it follows from Poljak-Sura 1982). Theorem 2: even number of legs, all but possibly one in {m, m+1},
+  graceful. For an odd number of legs their labelling has centre 0, alternates highest/lowest unused labels leg by leg, and
+  by their equations (1),(2) the edge labels drop by l per step along a leg: it is a valid deal in our sense. Consequences:
+  'one leg of any length + odd k legs of length 2 or 3' was known graceful in 2010 (Theorem 2), so the worked examples of
+  Theorems 15.1-15.3 are Classical as graceful trees. README says so now. Not covered by BLW or Shan-Zhong: length-3 legs on
+  a base with two or more other legs; length-2 legs on a base with more than three long legs.
+* Helpers launched: rehang (opus; which bracket is re-hung, menu of step types, n = 14, leaf orders) and AS (sonnet; second
+  referee for the Tops Lemma). Running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1996,3 +2014,4 @@ Open: derive the mirrors' end constants.
 38. Literature follow-up (cheap, do next unit): read arXiv:2605.02303 (three-edge legs + pendant leaves) against Theorem 15.2; Gallian survey 2025 spider section; then choose targets NOT covered: bases with several long legs, legs of length 3, two long legs + 2s beyond Shan-Zhong Thm 5.
 39. After (45): (i) onestep return -> report to the author with pictures; (ii) read Bahls-Lake-Wertheim 2010 (open access) and Gallian 2025 spider section; (iii) referees for ladder3's fattened-ladder statement if the even gap is pursued; (iv) item 37.
 40. After onestep: (i) own independent check of the E <= 1 chain at n <= 11 and the n = 12 failure of E <= 0; (ii) push E <= 1 to n = 14, 15 (cost?); (iii) look at WHICH bracket is re-hung in the E = 1 steps: is there a rule (always the shortest? always adjacent to the gap?) -- that is the limitation-pattern to mine, in the author's sense; (iv) page with the pictures.
+41. After unit 49: (i) rehang, AS returns; (ii) resolve the 6-placement discrepancy at n = 13; (iii) Gallian 2025 spider section for anything on 'adding many equal legs to a graceful spider'; (iv) choose a target family outside BLW / Shan-Zhong / five-leg results and aim the debt mechanism at it: e.g. two long legs plus k legs of length 3, or several long legs plus 2s.

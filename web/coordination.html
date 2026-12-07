@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:57, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:58, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -444,7 +444,13 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee: the rule for three short legs, the general lemma, the rule for an odd number of short legs", result:"No gap; supplied the missing steps, restated and proved the general lemma, and found the same exact range for the odd rule as the other referee. The odd rule is now Proved (README Theorem 15.3). Report: src/attack2/explore/referee_gridpieces_AQ/REPORT.md"},
    {model:"Sonnet", status:"done", task:"Second referee: the same, proofs rewritten from the definition", result:"No gap in the three-short-legs rule; rewrote its proof in full. The odd rule was stated ambiguously; once fixed, the referee proved it for every odd number of short legs and every long leg of at least (k-1)/2 edges in its class, with stacking covering the shorter ones. Report: src/attack2/explore/referee_gridpieces_AR/REPORT.md"},
    {model:"Opus", status:"done", task:"(from unit 47) Legs of length 3: an explicit rule for the ladder-with-a-hole piece", result:"No rule for every m. Kept: a solver-found ladder can be multiplied by any odd number, which lowers the even threshold at about half of all offsets (unrefereed). Many candidate shapes recorded as dead ends. Report: src/attack2/explore/ladder3/REPORT.md"},
-   {model:"Opus", status:"done", task:"Author's question: what is it like to build a tree one node at a time in bracket notation? Cheapest repairs, which trees resist", result:"A leaf can be added without moving anything only at an end of the rail. Opening one new cell anywhere and re-hanging at most one bracket per step builds every tree on up to 13 vertices, one leaf at a time; with no re-hanging allowed it first fails at 12 vertices. Pictures of the common repairs in the report: src/attack2/explore/onestep/REPORT.md"}]}
+   {model:"Opus", status:"done", task:"Author's question: what is it like to build a tree one node at a time in bracket notation? Cheapest repairs, which trees resist", result:"A leaf can be added without moving anything only at an end of the rail. Opening one new cell anywhere and re-hanging at most one bracket per step builds every tree on up to 13 vertices, one leaf at a time; with no re-hanging allowed it first fails at 12 vertices. Pictures of the common repairs in the report: src/attack2/explore/onestep/REPORT.md"}]},
+ {id:49, when:"7 Dec 15:51", title:"Leaf-by-leaf building re-checked; what the 2010 paper already covers",
+  summary:"My own program confirms the helper's counts for building trees one leaf at a time by opening a cell and re-hanging nothing: every tree up to 11 vertices, 547 of 551 at 12, 1290 of 1301 at 13. I also read the 2010 paper by Bahls, Lake and Wertheim: starfish with one leg of any length plus an odd number of equal legs were already known graceful, so the worked examples of our stacking theorems are not new trees. What they do not cover: adding legs of length 3 on top of a base that already has two or more other legs.",
+  self:["Independent count of leaf-by-leaf builds without re-hanging, n up to 13 (src/attack2/explore/newshape/own_chain.out); tree counts agree with the helper, a difference of 6 in the number of pictures reached at n = 13 is still to be explained","Read Bahls, Lake, Wertheim (2010) from the PDF; README attribution updated"],
+  agents:[
+   {model:"Opus", status:"running", task:"When a bracket must be re-hung, which one and how? Find the small menu of step types, push to 14 vertices", result:""},
+   {model:"Sonnet", status:"running", task:"Second referee: the lemma that reduces 'long leg plus k short legs' to a small puzzle", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

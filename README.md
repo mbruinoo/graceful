@@ -1564,7 +1564,8 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   (checked 7 Dec 2026): with a single long leg as base this is contained in
   Shan–Zhong, arXiv:2605.14295, Theorem 4 (one leg of any length, all others
   of length at most 2; Classical); their Theorem 5 allows up to three long
-  legs. Bases with more long legs, and the legs of length 3 of Theorem 15.2,
+  legs. For odd `k` the single-long-leg case is already in
+  Bahls–Lake–Wertheim 2010, Theorem 2. Bases with more than three long legs
   are not covered by the papers found so far. *Observation:*
   checked from the definition on every spider with `m ≤ 12` edges that has a
   deal (267 bases; the four without one are the two-leg spiders `(4,2)`,
@@ -1670,7 +1671,16 @@ odd number `k ≥ 2m+1` of legs of length 3 gives a spider with a valid deal,
 hence a graceful spider** (for example one leg of length `m ≥ 1` plus `k` legs
 of length 3). Argument: `src/attack2/explore/top3b/REPORT.md` with the
 corrections at its end; referees `referee_top3b_AL`, `referee_top3b_AM`,
-7 Dec 2026; not searched in the literature.
+7 Dec 2026. Literature (read 7 Dec 2026): Bahls, Lake and Wertheim (Involve
+3, 2010), Theorem 2 (Classical): a spider with an even number of legs, all
+but possibly one of length `m` or `m+1`, is graceful. So the example "one
+leg of any length plus an odd number of legs of length 3" was already known
+graceful, as was the same with legs of length 2. Their labelling for an odd
+number of near-equal legs has centre 0 and lengths decreasing along every
+leg (their equations (1), (2)), i.e. it is a valid deal; the extra leg is
+then attached by a complement-and-shift step, which is not a deal. Not found
+in the papers read so far: an odd number of legs of length 3 on top of a
+base with two or more other legs.
 
 * **Family O** (`k = 2m+1+2t`, `m ≥ 0`, `t ≥ 1`; legs `(x1, x2, x3)` outward):
 
