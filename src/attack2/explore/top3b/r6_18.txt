@@ -1,0 +1,21 @@
+6 18 FEASIBLE
+labels : XXXXXXXXXXXXXXXYYYYYYYYYXXXZYYYYYYYYYZZZZZZZZZZZZZZZZZ
+lengths: 333333333333333333222222222Z222222222ZZZZZZZZZZZZZZZZZ
+b=   7 c=  22 a=  34  L3=  15 L2=  27
+b=   8 c=  24 a=  50  L3=  16 L2=  42
+b=   9 c=  28 a=  49  L3=  19 L2=  40
+b=  10 c=  27 a=  53  L3=  17 L2=  43
+b=  11 c=  25 a=  46  L3=  14 L2=  35
+b=  12 c=  36 a=  48  L3=  24 L2=  36
+b=  13 c=  26 a=  52  L3=  13 L2=  39
+b=  14 c=  23 a=  44  L3=   9 L2=  30
+b=  15 c=  35 a=  47  L3=  20 L2=  32
+b=  16 c=  38 a=  45  L3=  22 L2=  29
+b=  17 c=  40 a=  58  L3=  23 L2=  41
+b=  18 c=  29 a=  55  L3=  11 L2=  37
+b=  19 c=  37 a=  57  L3=  18 L2=  38
+b=  20 c=  30 a=  51  L3=  10 L2=  31
+b=  21 c=  42 a=  54  L3=  21 L2=  33
+b=  31 c=  43 a=  56  L3=  12 L2=  25
+b=  32 c=  39 a=  60  L3=   7 L2=  28
+b=  33 c=  41 a=  59  L3=   8 L2=  26
