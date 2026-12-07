@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 71** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 73** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2200,3 +2200,11 @@ Next: (64) read the four sessions; (65) jump rule: characterise shape-preserving
 
 ### (96) Branchy helper returned (arms that are not paths), 7 Dec
 `explore/branchy/REPORT.md` (saved from hand-back; everything awaiting referees). Claims: forks (root with two leaf children) follow the same exact threshold as two-edge legs, k + 2a >= 2m+1 / 2m+2, proved outside one residue gap with no leaves (Theorem S residue-class construction for stars with c children; Theorem L = Langford/Skolem triples x+y=z read as forks, Classical existence quoted from memory); charge identity (Theorem Q) necessary for every shape but not sufficient (Fails: one chair, m=2, a=3); one broom needs exactly 3m leaves; one chair 2m or 2m-1; chairs need the fewest arms. Own check of five worked examples from the definition: all pass. Next: (68) two referees for Lemma G, Theorem S, Q1, F2, B1, C1.
+
+### (97) Jump rule work (author: "focus on the jump rule"), 7 Dec
+* `explore/moves/JUMP.md`: Diamond lemma (two removable leaves stay removable after one is removed; own argument from Lemma LR), Core theorem (every placement has a unique core under leaf removal; stuck placements = cores), defect of a leaf, Jump rule (defect-1 leaf + re-place its one offending bracket on a red-blue pair on the right side). All awaiting referees.
+* Observation (`core.py`, `jumprule.py`, every placement, 5..9 vertices): no order-dependent core, no diamond failure; stuck placements have least defect 1 in 2/2, 4/4, 30/30, 156/166, 1022/1110; the rule frees 64-72% of stuck placements from n = 7, any single jump frees 87-95%.
+* Fresh eyes 5 (`blind/REPORT_v5.md`) found the diamond property and word-swap rules experimentally; fresh eyes 2 (`blind/REPORT_v2.md`) took the 30-point object down to one edge with 28 shortenings and 37 slides (never more than 4 slides between shortenings) and used a new shortening: contracting the length-1 bracket.
+* Background: additions + jumps build spiders (3,4,19), (4,4,18), (3,5,19), (4,4,19) (27-28 vertices); run continues.
+* Referees launched: BF (opus), BG (sonnet) on JUMP.md; BH (opus), BI (sonnet) on the branchy report. BE returned on the window bound (correct after an edge-case fix; leaf lemma and Theorem R no gap); second referee for it not yet launched. Runs 73.
+Next: (69) contraction of the length-1 bracket: exact rule, and does the core stay unique with it; (70) jump rule with the tree shape held fixed; (71) "bounded slides between shortenings": measure the maximum over all placements n <= 10.
