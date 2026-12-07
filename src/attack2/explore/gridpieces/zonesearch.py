@@ -30,10 +30,23 @@ def shadows(M, C):
         out.append(abs(f-h))
     return out
 def matchable(m,C,sh):
-    k=len(C); target=sorted(sh)
-    for perm in itertools.permutations(range(k)):
-        if sorted(m-perm[i]-C[i] for i in range(k))==target: return perm
-    return None
+    # need bijections hole i -> top t_i and hole i -> shadow value with m - t_i - C[i] = that shadow
+    k=len(C); S=set(sh)
+    opts=[[t for t in range(k) if (m-t-C[i]) in S] for i in range(k)]
+    if any(not o for o in opts): return None
+    # assignment must also use each shadow once: shadow value determines t given i, and t's distinct
+    # and values m-t-C[i] distinct (shadows distinct) -> DFS
+    best=[None]
+    def dfs(i,usedt,usedv,acc):
+        if i==k: best[0]=tuple(acc); return True
+        for t in opts[i]:
+            v=m-t-C[i]
+            if t in usedt or v in usedv: continue
+            usedt.add(t); usedv.add(v); acc.append(t)
+            if dfs(i+1,usedt,usedv,acc): return True
+            usedt.discard(t); usedv.discard(v); acc.pop()
+        return False
+    return best[0] if dfs(0,set(),set(),[]) else None
 def search(k,d,zones,W,s,P=400):
     m=d*P+s; M=m-k; hits=[]
     cands=sorted({int(z*m)+o for z in zones for o in range(-W,W+1)})

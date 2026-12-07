@@ -1871,6 +1871,22 @@ Open: derive the mirrors' end constants.
   simplest case and it is the same mechanism as Theorem W's spiral with shadows.
 * No new helpers: gridpieces (author's steer) and ladder3 are running.
 
+### Between units, 7 Dec (41): gridpieces returned — one long leg plus legs of length 2
+* Report `explore/gridpieces/REPORT.md`. Claims (all unrefereed):
+  (i) explicit deal of (L,2,2,2) for every L: m = L+6, short legs from m-2, m-1, m ending just below 2m/3 (table by m mod 3),
+  long leg zigzags over the rest; (ii) Tops Lemma: with k legs of length 2 hung from the top k labels, the long leg's debt is
+  (holes, shadows), shadow(c) = 2c - M + r(c), and the deal closes iff a finite L-free 'core puzzle' has a solution;
+  (iii) explicit rule for odd k in the class L+k = 1 mod 3; (iv) mechanism: scaled by m, the hole paying for hole y is at
+  F(y), F the tent map, so holes sit on periodic orbits (2/3; 2/5, 4/5; ...), which is where the moduli 3, 5, 7, 9 of Theorem W
+  come from; the bottom corner is a repelling fixed point, which is the Long-Leg obstruction in this language (interpretation);
+  (v) Observation: (L, 2^k) has a valid deal for every L and 3 <= k <= 8 (families checked to L = 3000-4000 plus search).
+  Conjecture: every k >= 3. The general debt pair is 'the problem renamed'; the spiral/shadow form is what bought something.
+* Own check (`explore/newshape/own_k3.py`, written from the table only): the (L,2,2,2) rule gives a valid deal for every
+  1 <= L <= 20000.
+* Literature position (README 3): spiders with at most 5 legs are already known graceful, so k = 3, 4 give no new graceful
+  trees, only explicit deals; k >= 5 (six or more legs) is where a new family could be. Not searched.
+* Referees AQ (opus), AR (sonnet) launched on (i)-(iii).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

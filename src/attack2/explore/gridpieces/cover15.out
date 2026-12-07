@@ -1,0 +1,55 @@
+k=5 m=15p+0: none found
+k=5 m=15p+1: n3=3 n5=1 holes(c=a*p+b)=[('6', '-4'), ('10', '-4'), ('10', '-3'), ('10', '-1'), ('12', '0')] tops t=[1, 2, 4, 3, 0] valid for all L>=21 in class
+k=5 m=15p+2: n3=3 n5=1 holes(c=a*p+b)=[('6', '-3'), ('10', '-3'), ('10', '-2'), ('10', '-1'), ('12', '1')] tops t=[0, 3, 4, 2, 1] valid for all L>=22 in class
+k=5 m=15p+3: n3=3 n5=1 holes(c=a*p+b)=[('6', '-2'), ('10', '-2'), ('10', '-1'), ('10', '0'), ('12', '1')] tops t=[1, 4, 2, 0, 3] valid for all L>=8 in class
+k=5 m=15p+4: n3=3 n5=1 holes(c=a*p+b)=[('6', '-1'), ('10', '-2'), ('10', '0'), ('10', '1'), ('12', '2')] tops t=[0, 2, 1, 3, 4] valid for all L>=9 in class
+k=5 m=15p+5: n3=1 n5=2 holes(c=a*p+b)=[('6', '-2'), ('6', '-1'), ('10', '0'), ('12', '1'), ('12', '3')] tops t=[4, 0, 3, 2, 1] valid for all L>=10 in class
+k=5 m=15p+6: n3=3 n5=1 holes(c=a*p+b)=[('6', '-2'), ('10', '0'), ('10', '1'), ('10', '2'), ('12', '3')] tops t=[3, 4, 2, 0, 1] valid for all L>=11 in class
+k=5 m=15p+7: n3=3 n5=1 holes(c=a*p+b)=[('6', '-1'), ('10', '0'), ('10', '1'), ('10', '3'), ('12', '5')] tops t=[0, 2, 4, 3, 1] valid for all L>=12 in class
+k=5 m=15p+8: n3=3 n5=1 holes(c=a*p+b)=[('6', '0'), ('10', '1'), ('10', '2'), ('10', '4'), ('12', '5')] tops t=[1, 4, 0, 2, 3] valid for all L>=13 in class
+k=5 m=15p+9: n3=3 n5=1 holes(c=a*p+b)=[('6', '1'), ('10', '2'), ('10', '3'), ('10', '4'), ('12', '6')] tops t=[0, 2, 3, 1, 4] valid for all L>=14 in class
+k=5 m=15p+10: n3=1 n5=2 holes(c=a*p+b)=[('6', '1'), ('6', '2'), ('10', '4'), ('12', '5'), ('12', '7')] tops t=[0, 2, 1, 4, 3] valid for all L>=15 in class
+k=5 m=15p+11: n3=3 n5=1 holes(c=a*p+b)=[('6', '0'), ('10', '3'), ('10', '4'), ('10', '5'), ('12', '8')] tops t=[1, 3, 4, 2, 0] valid for all L>=16 in class
+k=5 m=15p+12: n3=3 n5=1 holes(c=a*p+b)=[('6', '1'), ('10', '4'), ('10', '5'), ('10', '7'), ('12', '7')] tops t=[4, 0, 2, 1, 3] valid for all L>=17 in class
+k=5 m=15p+13: n3=3 n5=1 holes(c=a*p+b)=[('6', '2'), ('10', '4'), ('10', '5'), ('10', '8'), ('12', '9')] tops t=[1, 0, 4, 2, 3] valid for all L>=18 in class
+k=5 m=15p+14: n3=3 n5=1 holes(c=a*p+b)=[('6', '3'), ('10', '5'), ('10', '6'), ('10', '8'), ('12', '10')] tops t=[0, 1, 3, 2, 4] valid for all L>=19 in class
+k=6 m=15p+0: n3=0 n5=3 holes(c=a*p+b)=[('6', '-4'), ('6', '-3'), ('6', '-2'), ('12', '-4'), ('12', '-3'), ('12', '-1')] tops t=[0, 3, 1, 4, 5, 2] valid for all L>=18 in class
+k=6 m=15p+1: n3=2 n5=2 holes(c=a*p+b)=[('6', '-4'), ('6', '-3'), ('10', '-4'), ('10', '-3'), ('12', '-2'), ('12', '0')] tops t=[0, 2, 5, 3, 4, 1] valid for all L>=19 in class
+k=6 m=15p+2: n3=2 n5=2 holes(c=a*p+b)=[('6', '-4'), ('6', '-2'), ('10', '-3'), ('10', '-2'), ('12', '-1'), ('12', '0')] tops t=[3, 0, 4, 2, 5, 1] valid for all L>=20 in class
+k=6 m=15p+3: n3=2 n5=2 holes(c=a*p+b)=[('6', '-3'), ('6', '-2'), ('10', '-2'), ('10', '-1'), ('12', '-1'), ('12', '1')] tops t=[4, 0, 3, 1, 5, 2] valid for all L>=21 in class
+k=6 m=15p+4: n3=2 n5=2 holes(c=a*p+b)=[('6', '-3'), ('6', '-1'), ('10', '-2'), ('10', '-1'), ('12', '1'), ('12', '2')] tops t=[1, 0, 5, 3, 2, 4] valid for all L>=22 in class
+k=6 m=15p+5: n3=2 n5=2 holes(c=a*p+b)=[('6', '-2'), ('6', '-1'), ('10', '-1'), ('10', '1'), ('12', '0'), ('12', '3')] tops t=[0, 4, 1, 2, 5, 3] valid for all L>=23 in class
+k=6 m=15p+6: n3=2 n5=2 holes(c=a*p+b)=[('6', '-2'), ('6', '0'), ('10', '0'), ('10', '2'), ('12', '1'), ('12', '3')] tops t=[2, 3, 0, 1, 4, 5] valid for all L>=9 in class
+k=6 m=15p+7: n3=2 n5=2 holes(c=a*p+b)=[('6', '-1'), ('6', '0'), ('10', '0'), ('10', '3'), ('12', '2'), ('12', '4')] tops t=[1, 3, 0, 2, 5, 4] valid for all L>=10 in class
+k=6 m=15p+8: n3=2 n5=2 holes(c=a*p+b)=[('6', '-1'), ('6', '1'), ('10', '1'), ('10', '2'), ('12', '4'), ('12', '5')] tops t=[1, 0, 4, 2, 3, 5] valid for all L>=11 in class
+k=6 m=15p+9: n3=2 n5=2 holes(c=a*p+b)=[('6', '0'), ('6', '1'), ('10', '2'), ('10', '3'), ('12', '4'), ('12', '6')] tops t=[0, 2, 3, 1, 5, 4] valid for all L>=12 in class
+k=6 m=15p+10: n3=2 n5=2 holes(c=a*p+b)=[('6', '0'), ('6', '2'), ('10', '2'), ('10', '4'), ('12', '5'), ('12', '7')] tops t=[0, 1, 2, 3, 4, 5] valid for all L>=13 in class
+k=6 m=15p+11: n3=0 n5=3 holes(c=a*p+b)=[('6', '0'), ('6', '1'), ('6', '2'), ('12', '4'), ('12', '6'), ('12', '8')] tops t=[0, 5, 1, 4, 3, 2] valid for all L>=14 in class
+k=6 m=15p+12: n3=2 n5=2 holes(c=a*p+b)=[('6', '0'), ('6', '1'), ('10', '4'), ('10', '6'), ('12', '6'), ('12', '7')] tops t=[5, 3, 0, 1, 4, 2] valid for all L>=15 in class
+k=6 m=15p+13: n3=0 n5=3 holes(c=a*p+b)=[('6', '1'), ('6', '2'), ('6', '3'), ('12', '6'), ('12', '8'), ('12', '9')] tops t=[1, 4, 0, 5, 2, 3] valid for all L>=16 in class
+k=6 m=15p+14: n3=0 n5=3 holes(c=a*p+b)=[('6', '1'), ('6', '2'), ('6', '3'), ('12', '7'), ('12', '8'), ('12', '10')] tops t=[1, 4, 2, 5, 3, 0] valid for all L>=17 in class
+k=7 m=15p+0: none found
+k=7 m=15p+1: none found
+k=7 m=15p+2: n3=1 n5=3 holes(c=a*p+b)=[('6', '-4'), ('6', '-3'), ('6', '-2'), ('10', '-3'), ('12', '-3'), ('12', '-1'), ('12', '0')] tops t=[1, 4, 0, 3, 6, 5, 2] valid for all L>=18 in class
+k=7 m=15p+3: none found
+k=7 m=15p+4: none found
+k=7 m=15p+5: none found
+k=7 m=15p+6: none found
+k=7 m=15p+7: none found
+k=7 m=15p+8: none found
+k=7 m=15p+9: none found
+k=7 m=15p+10: none found
+k=7 m=15p+11: n3=1 n5=3 holes(c=a*p+b)=[('6', '0'), ('6', '1'), ('6', '2'), ('10', '3'), ('12', '5'), ('12', '6'), ('12', '7')] tops t=[1, 2, 0, 3, 5, 6, 4] valid for all L>=12 in class
+k=7 m=15p+12: none found
+k=7 m=15p+13: none found
+k=7 m=15p+14: n3=1 n5=3 holes(c=a*p+b)=[('6', '1'), ('6', '2'), ('6', '3'), ('10', '6'), ('12', '7'), ('12', '8'), ('12', '9')] tops t=[2, 3, 1, 0, 5, 6, 4] valid for all L>=15 in class
+k=8 m=15p+0: none found
+k=8 m=15p+1: none found
+k=8 m=15p+2: none found
+k=8 m=15p+3: none found
+k=8 m=15p+4: none found
+k=8 m=15p+5: none found
+k=8 m=15p+6: none found
+k=8 m=15p+7: none found
+k=8 m=15p+8: none found
+Terminated
