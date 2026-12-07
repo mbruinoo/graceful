@@ -1823,6 +1823,15 @@ Open: derive the mirrors' end constants.
   rows beyond N = 128). Minor corrections: state b >= 2; S >= m automatic; drop a vacuous case in Lemma 4.
   Report `explore/referee_longleg_AP/REPORT.md`. Waiting for AO before README.
 
+### Between units, 7 Dec (39): top3c returned (even k, length 3): no family
+* Report `explore/top3c/REPORT.md`. No explicit family for any part of the window for every m.
+* Kept: (i) stacking interval blocks can never reach below 16m+8 (one line from Lemma N3); (ii) hole insertion can never
+  reach below (20m+10)/3, so the band [2m+10, ~6.7m] needs a direct even construction; both unrefereed.
+  (iii) Observation, m <= 12: a perfect ladder with h = m+2 (m odd) / m+3 (m even) exists (CP-SAT, `ladders.json`), which
+  lowers the even threshold from 16m+8 to 2m+7h+1 at those m (re-ran `table.py 90 12`: agrees).
+  (iv) Dead ends: family H, band layout, frame A=[1,h], joint affine ansatz.
+* Next for this line: a perfect-ladder family at h = m+2 by fixing the layout by hand (one q-run, p in about three runs).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
