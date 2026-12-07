@@ -2149,3 +2149,11 @@ ACTUAL (sample_b.out, 100 random long-armed trees per group, leaf + 2-leg; media
 ### (85) Up-and-down: additions plus removals on the spider holes (author's steer, 7 Dec)
 `explore/moves/spiderud.cpp` (BFS, moves = add or remove a pendant leaf or 2-leg at the 0-vertex side per the build rule, universe = sub-spiders of the target enlarged by EXTRA per leg), `updown.sh`, `updown.out`.
 Observation (three-legged spiders, 21..30 vertices, pieces <= 2): of 58 spiders not reached by additions alone, 34 are reached with removals allowed inside the target, 3 more with overshoot 2, none more with overshoot 4; 21 still not reached (e.g. (4,4,12), (4,4,15), (2,11,11)). S(5,5,11) is reached. One implementation only; not in README.
+
+### (86) Removal rule and up-and-down on general trees (7 Dec)
+`explore/moves/REMOVAL.md`, `removable.py/.out`, `treeud.cpp`, `treeud_dumbbell.out`.
+Leaf rule (argument written, not refereed; 0 mismatches on every tree placement n <= 10): a leaf with bracket length r can be removed iff the brackets passing over it are exactly those longer than r.
+Observation n <= 10: share of placements with no removable leaf or 2-leg: 0,0,10,15,19,24,29 % at n=4..10.
+Dumbbell T1 (19 vertices): removals inside the tree NO; with a temporary 2-leg at the spine midpoint YES. treeud agrees with spiderud on 13 holes.
+Pieces <= 3 on spiders: additions alone already build every three-legged spider 21..36 (scale_3.out), so no up-and-down needed there yet.
+Next: (57) which scaffold positions rescue a hole (the middle vertex worked, the ends did not); (58) 2-leg removal rule in the same over/under form; (59) referees for the leaf rule.

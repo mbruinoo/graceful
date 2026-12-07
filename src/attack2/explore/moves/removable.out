@@ -1,0 +1,7 @@
+n=4: tree placements 4; removable leaf 4 (100.0%); removable 2-leg 2 (50.0%); neither 0 (0.0%); leaf-rule mismatches 0
+n=5: tree placements 12; removable leaf 10 (83.3%); removable 2-leg 10 (83.3%); neither 0 (0.0%); leaf-rule mismatches 0
+n=6: tree placements 40; removable leaf 36 (90.0%); removable 2-leg 22 (55.0%); neither 4 (10.0%); leaf-rule mismatches 0
+n=7: tree placements 164; removable leaf 134 (81.7%); removable 2-leg 66 (40.2%); neither 24 (14.6%); leaf-rule mismatches 0
+n=8: tree placements 752; removable leaf 586 (77.9%); removable 2-leg 222 (29.5%); neither 142 (18.9%); leaf-rule mismatches 0
+n=9: tree placements 4020; removable leaf 2910 (72.4%); removable 2-leg 912 (22.7%); neither 972 (24.2%); leaf-rule mismatches 0
+n=10: tree placements 23576; removable leaf 16018 (67.9%); removable 2-leg 4116 (17.5%); neither 6876 (29.2%); leaf-rule mismatches 0
