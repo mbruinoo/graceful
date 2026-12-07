@@ -1718,6 +1718,10 @@ Open: derive the mirrors' end constants.
 * Launched (opus): top3b — explicit families of length-3 blocks for 2m+3 ≤ k ≤ 16m+7 (zigzag frame from CP; layering on a length-2 block; split blocks). topL — the lower bound for legs of any length L and mixed lengths, the equality case, sharpness, evidence tables for L = 4, 5. stackpage — a picture page for Theorem 15.1 (web/stacking.html: drawn example, interactive bench with verified blocks, Lemma N as a picture, how the builds are made, what it does and does not show, a say-it-aloud box); to be read and published by the coordinator when it returns.
 * Own work this unit: the three briefs; no computation.
 
+### Between units, 7 Dec (23): picture page published
+* stackpage returned web/stacking.html. Read in full (text and drawing code). Changes by the coordinator: the lead now says legs "can be stacked on top exactly when k ≥ 2m+1" (the earlier wording read as if the bigger spider had no deal at all below the bound); the no-deal bullet now lists (4,2), (3,3), (7,5), (6,6) and says (44,2,1) is the smallest with three or more legs; source links made absolute.
+* Published: https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck ; linked from the map and the coordination page. Embedded: 108 blocks (m ≤ 6, 2m+1 ≤ k ≤ 6m+4), each re-checked in the browser.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1752,4 +1756,4 @@ Open: derive the mirrors' end constants.
 26. After unit 40: (i) windowlast, top3 returns -> own check, two referees; (ii) even offsets 4, 6 by the merge recursion (classes 0, 2, −2) if the lines stay open; (iii) literature unit on the graceful family only on the author's word.
 27. After unit 41: (i) YY2, ZZ2 -> README §15 (length-3 blocks: bound, forced shape, F2, insertion); (ii) windowlast return; (iii) length 3: a frame for a range of k (the two sum-matchings out of the bottom band are coupled only by L3 < L2; try bottom band = second labels with k up to 3m+1, where zigzag blocks were observed to exist), and a perfect-ladder family; (iv) Lemma N for legs of any length L (is the bound always 2m+1?).
 28. After Theorem 15.1: (i) YY2, ZZ2 on length-3 blocks; (ii) the same theorem for legs of length 3 (bound 2m+1 again; need a frame for a range of k and a split family), then mixed lengths = Conjecture TB; (iii) a picture page for Theorem 15.1 the author can speak to (bench-style: bottom m labels, the block on top, the ladder with its hole); (iv) literature unit on the author's word.
-29. After unit 42: (i) top3b, topL returns -> own check, two referees; (ii) stackpage -> read the page in full, check its numbers against the README, publish, link from the map; (iii) literature unit on the author's word.
+29. After unit 42: (i) top3b, topL returns -> own check, two referees; (ii) stackpage: done, https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck ; (iii) literature unit on the author's word.

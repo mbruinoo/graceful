@@ -1,0 +1,12 @@
+3 9 OPTIMAL
+labels : XXXXXXXXYYYYXYYYZZZYYZZZZZZ
+lengths: 3333333322222223ZZZ22ZZZZZZ
+b=   4 c=  23 a=  27  L3=  19 L2=  23
+b=   5 c=  12 a=  21  L3=   7 L2=  16
+b=   6 c=  17 a=  30  L3=  11 L2=  24
+b=   7 c=  13 a=  20  L3=   6 L2=  13
+b=   8 c=  18 a=  22  L3=  10 L2=  14
+b=   9 c=  14 a=  26  L3=   5 L2=  17
+b=  10 c=  19 a=  25  L3=   9 L2=  15
+b=  11 c=  15 a=  29  L3=   4 L2=  18
+b=  16 c=  24 a=  28  L3=   8 L2=  12
