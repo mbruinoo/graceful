@@ -1,0 +1,5 @@
+n=5: placements 12; order-dependent cores 0; diamond failures 0; core size (vertices) -> count {2: 10, 5: 2}; least defect over leaves -> count {0: 10, 1: 2}
+n=6: placements 40; order-dependent cores 0; diamond failures 0; core size (vertices) -> count {2: 26, 5: 10, 6: 4}; least defect over leaves -> count {0: 36, 1: 4}
+n=7: placements 164; order-dependent cores 0; diamond failures 0; core size (vertices) -> count {2: 76, 5: 36, 6: 22, 7: 30}; least defect over leaves -> count {0: 134, 1: 30}
+n=8: placements 752; order-dependent cores 0; diamond failures 0; core size (vertices) -> count {2: 224, 5: 122, 6: 92, 7: 148, 8: 166}; least defect over leaves -> count {0: 586, 1: 156, 2: 10}
+n=9: placements 4020; order-dependent cores 0; diamond failures 0; core size (vertices) -> count {2: 694, 5: 404, 6: 346, 7: 562, 8: 904, 9: 1110}; least defect over leaves -> count {0: 2910, 1: 1022, 2: 88}

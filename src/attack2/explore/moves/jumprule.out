@@ -1,0 +1,5 @@
+n=5: stuck 2; with a defect-1 leaf 2; freed by the rule 2 (100.0%); freed by any one jump 2 (100.0%)
+n=6: stuck 4; with a defect-1 leaf 4; freed by the rule 2 (50.0%); freed by any one jump 4 (100.0%)
+n=7: stuck 30; with a defect-1 leaf 30; freed by the rule 20 (66.7%); freed by any one jump 26 (86.7%)
+n=8: stuck 166; with a defect-1 leaf 156; freed by the rule 106 (63.9%); freed by any one jump 158 (95.2%)
+n=9: stuck 1110; with a defect-1 leaf 1022; freed by the rule 802 (72.3%); freed by any one jump 1026 (92.4%)
