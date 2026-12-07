@@ -1,0 +1,34 @@
+try N0 6 -> None
+try N0 9 -> None
+try N0 12 -> None
+try N0 15 -> found
+C 2 18 found
+C 2 21 found
+C 2 24 found
+C 2 27 found
+C 2 30 found
+C 2 33 found
+C 2 36 found
+C 2 39 found
+C 2 42 found
+C 2 45 found
+direct 2 5 found
+direct 2 6 found
+direct 2 7 found
+direct 2 8 found
+direct 2 9 found
+direct 2 10 found
+direct 2 11 found
+direct 2 12 found
+direct 2 13 found
+direct 2 16 found
+direct 2 19 found
+direct 2 22 found
+direct 2 25 found
+direct 2 28 found
+direct 2 31 found
+direct 2 34 found
+direct 2 37 found
+direct 2 40 found
+direct 2 43 found
+done m = 2 N0 = 15 base n: [15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45] direct k: [5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43]

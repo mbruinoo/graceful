@@ -1,0 +1,7 @@
+# (L,2,2): exhaustive alldeals 3<=L<=600, plus single exhaustive runs (# L m deals nodes) below
+99 159 324 549 
+# 549 553 0 29294360
+# 744 748 0 72319261
+# 879 883 0 118854196
+# 1074 1078 0 216066720
+# 1269 1273 0 355525894

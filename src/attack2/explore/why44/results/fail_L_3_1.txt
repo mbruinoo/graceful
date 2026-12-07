@@ -1,0 +1,4 @@
+# (L,3,1): exhaustive alldeals 3<=L<=400: no failure. Single exhaustive runs (alldeals; 727 also referee dealsearch):
+# 727 731 0 404541331
+# 772 776 0 509313826
+legs 727 3 1  m=731  deals(stop-at-first)=0  nodes=404541331

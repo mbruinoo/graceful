@@ -111,8 +111,8 @@ if __name__ == '__main__':
             nonsp.append(L); continue
         groups[t].append(L)
     print("non-spiral deals:", len(nonsp), sorted(set(nonsp))[:20])
-    for t, Ls in sorted(groups.items(), key=lambda kv: (str(kv[0][0]) if kv[0][0] == 'SINGULAR' else
-                                                        max(x.denominator for x in kv[0][0] + kv[0][1]), str(kv[0]))):
+    for t, Ls in sorted(groups.items(), key=lambda kv: (0, str(kv[0])) if kv[0][0] == 'SINGULAR' else
+                                                        (max(x.denominator for x in kv[0][0] + kv[0][1]), str(kv[0]))):
         if t[0] == 'SINGULAR':
             print("SINGULAR", t[1], len(Ls), Ls[:5]); continue
         P, Q = t
