@@ -1773,7 +1773,9 @@ neighbour has a buildable placement (no failure among 82, 140, 269, 486,
 939, 1765 such trees at `n = 12…17`). **Fails:** twin insertions alone
 reach only caterpillars (`n ≤ 15`, `ft.out`), so they cannot prove L;
 "at most 6 vertices in the core" as a carried class (one tree at `n = 14`
-needs a 7-vertex seed, `route/coresize14.out`).
+needs a 7-vertex seed, `route/coresize14.out`: the tree is two forks and a
+bare path of 7 edges at one vertex, the seed is the two forks with that
+vertex at 0, `4-5 2-4 3-6 0-4 1-6 0-6`).
 **Leaf-removability** (*Conjecture*; stated with the gap construction on
 MathWorld, "Graceful Tree Conjecture", crediting E. Pegg, and reported
 there checked for all rooted trees of order ≤ 22 by E. Weisstein, 2026,
