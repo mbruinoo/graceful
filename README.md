@@ -1291,6 +1291,15 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `src/attack2/explore/cpsum/pictures.svg`. Found from solver output with the
   fewest pieces; not searched for in the literature (the problem is
   Skolem-like).
+* **Corollary (a family of graceful spiders; Proved).** The spider with one
+  leg of length `m` and `k` legs of length 2 is graceful for every `m ≥ 1`
+  and every `2m+1 ≤ k ≤ 4m+2`, and for every `k ≥ 3` at `m = 1` and every
+  `k ≥ 5` at `m = 2` (offsets 1 and 2 below): centre 0, the long leg as the
+  zigzag `0, m, 1, m−1, …`, the short legs as the top block. *Observation:*
+  the labelling was rebuilt and checked from the definition for all
+  `m ≤ 200`, `2m+2 ≤ k ≤ 3m+2` (20,300 trees,
+  `src/attack2/explore/newshape/endtoend.py`). Whether these spiders were
+  already known to be graceful has not been searched.
 * *Split bound* (argument checked by referee JJ only; brute force agrees for
   `m ≤ 3`): a block with `k` legs and a split at `T` has `T ≥ m + k/2`, so
   hole insertion always yields at least `6m+3` legs; the ladder is the

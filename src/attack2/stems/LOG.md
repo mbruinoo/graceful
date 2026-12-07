@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 45** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 46** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1605,6 +1605,13 @@ Open: derive the mirrors' end constants.
 
 * Referee MM (sonnet) on why44/PROOF.md: no gap; own exhaustive enumeration L ≤ 362, window lemma tested at 189,460 prefixes, brute-force spiral classification m ≤ 478, candidates and alive classes reproduced. With LL: Theorem W recorded in README §13 as Proved (computer-assisted), with the hand/computer split stated. Referee notes appended to PROOF.md.
 
+### Unit 37, 7 Dec 03:51 UTC
+
+* State of long work: helpers window (4m+3..6m+4), topblock5 (offset 3), spiderEq5 (legs of length 5, 6) all still running; nothing new started for those questions.
+* Own work: end-to-end check of the stacking consequence, from the definition of a graceful labelling. Tree = one leg of length m plus k legs of length 2; labels: centre 0, long leg zigzag 0,m,1,m-1,..., short legs from the explicit top block (cpsum.solve + topblock3/frame.frame), k = 2m+1+t, 1 ≤ t ≤ m+1. `python3 src/attack2/explore/newshape/endtoend.py 200`: vertex labels 0..N once and edge labels 1..N once for all m ≤ 200, 2m+2 ≤ k ≤ 3m+2: 20,300 trees, 0 failures. (The upper half 3m+3..4m+2 uses the second frame; rebuilt earlier by referee OO for m ≤ 150, not re-run here.)
+* README §15: Corollary added (one leg of length m plus k legs of length 2 is graceful for 2m+1 ≤ k ≤ 4m+2; every k at m = 1, 2). Not searched for in the literature; a search was offered to the author, not yet approved.
+* Launched (sonnet): referee PP on the split bound T ≥ m + k/2 (second check; JJ was the first). Result pending.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1631,3 +1638,4 @@ Open: derive the mirrors' end constants.
 18. After unit 34: (i) EE/FF on Theorem W -> README §13 (exact failing set; (L,3,1) observation must change: 727 fails); (ii) GG/HH on len2 caps -> offset 2 Proved; (iii) topblock5 (offset 3), topblock3; (iv) n = 47, 48 results; (v) tell the Visual proof session that Conjecture S fails; (vi) legs of length 5 equal-leg rule needs three groups; (vii) hand argument for alternation at small L (why 44 by hand).
 19. After unit 35: (i) why44/PROOF.md -> two referees -> README Theorem W; (ii) topblock5, cpsum, spiderEq5 returns; (iii) n = 48 result -> state smallest counterexample; (iv) split bound T ≥ m + k/2 needs a second referee (cheap); (v) window 4m+3..6m+4 direct construction; (vi) hand argument at L = 44.
 20. After unit 36: (i) MM -> README Theorem W (Proved modulo listed computations; apply LL's six minor points to PROOF.md); (ii) last two n = 48 cases -> README: (44,2,1) is the smallest counterexample; (iii) window, topblock5, spiderEq5 returns; (iv) if the window closes: Theorem 'top block for every m and k ≥ 2m+1' and the consequence for Conjecture TB restricted to legs of length 2; then legs of length 3 and mixed.
+21. After unit 37: (i) window, topblock5, spiderEq5 returns; (ii) referee PP on the split bound; (iii) if the author says so, one literature unit: is 'one leg of length m plus k legs of length 2' already known graceful (spiders with many legs of two lengths), Theorem W, stacking vs Skolem/Langford; (iv) same end-to-end check for the upper half 3m+3..4m+2.
