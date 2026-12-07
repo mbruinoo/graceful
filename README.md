@@ -1776,6 +1776,59 @@ reach only caterpillars (`n ≤ 15`, `ft.out`), so they cannot prove L;
 needs a 7-vertex seed, `route/coresize14.out`: the tree is two forks and a
 bare path of 7 edges at one vertex, the seed is the two forks with that
 vertex at 0, `4-5 2-4 3-6 0-4 1-6 0-6`).
+**The conveyor** (Proved; `src/attack2/explore/leafy2/REPORT.md` with the
+wording of referees `referee_leafy2_BN`, `referee_leafy2_BO`, as below).
+*Lemma C.* Let gap `g`, `1 ≤ g ≤ m`, be usable with length `r`. After
+hanging the new leaf on the left receiver `g−r`, the gap just left of the
+new point is usable with length `r` again; after the right receiver
+`g+r−1`, the gap just right of it. The fed vertex is a receiver again; for
+`r ≥ 2` the other receiver, when it exists, is the vertex at old label
+`g+r−2` (left feed) or `g−r+1` (right feed); for `r = 1` it is the new
+point. An end insertion keeps every usable interior gap usable with the
+same `r`, existing receivers stay the same vertices, and a missing
+receiver on that side becomes the new end point. *Proof.* The brackets
+that crossed the gap straddle the new point, so they cross both gaps
+beside it with lengths `r+1..m+1`; the new bracket crosses the gap on its
+own side with length `r`; nothing else crosses. Receivers: relabel. ∎
+Picture: two queues, one on each side of the gap; feeding one side pushes
+the new point into the other queue and that queue's next vertex becomes
+the receiver, so the two receivers walk towards each other.
+*Lemma E.* A build using end insertions and one conveyor gap can be
+reordered with all end insertions first (the two kinds commute and give
+the same placement), so it is a caterpillar followed by one conveyor run.
+*Theorem D (diameter 4).* Centre `c` with `β ≥ 0` leaves and `k` arms,
+arm `i` a neighbour of `c` with `s_i ≥ 1` leaves, taken in some order.
+Let `M` be the largest of the sums `s_2 + s_4 + … + s_{2j−2}` (over the
+odd-placed arms `s_{2j−1}`; 0 for `j = 1`) and `s_1 + s_3 + … + s_{2j−1}`
+(over the even-placed arms `s_{2j}`); `M = 0` for `k = 0`. If
+`β + k ≥ 2M + 1` the tree has a buildable placement with `c` at 0: build
+the star with `c` at 0 and `K = β + k` leaves by top insertions, take gap
+`r = M+1` (receivers 0 and `2r−1`), and feed right `s_1` times, left
+`s_2` times, right `s_3` times, …. The left pointer walks over star
+leaves `1..r−1`, the right over `2r−1` down to `r`; the partial sums say
+each arm is fed at an original star leaf and `c` never is. One more arm
+of any size can then be added by end insertions (Theorem G). Example
+`β = 2`, arms 2, 1, 1: `r = 3`, feeds right, right, left, right, result
+`0-1 0-2 5-8 2-6 4-9 3-9 0-7 0-8 0-9`. Corollaries: the star with a leaf
+added at every vertex, and the spider with an odd number of legs of
+length 2, are buildable with the centre at 0. The condition is sharp for
+this construction, not for buildability (first tree outside it: `β = 1`,
+arms 2, 2, 1, `n = 10`). Gracefulness of diameter-4 trees is Classical
+(Hrnčiar–Haviar 2001; Theorem D adds buildability and was not searched
+for).
+*Reduction.* Let Z* say: in a leafy tree every non-leaf vertex, and every
+leaf with a sibling leaf, carries 0 in some buildable placement. Z* for
+all leafy trees up to a given size follows from Z* at *hard* vertices
+(exactly one leaf neighbour, at least two non-leaf neighbours) of those
+trees; the other cases peel one or two vertices and re-insert them at the
+ends, with base case the single edge.
+*Observation* (all leafy trees, `n ≤ 17`, `leafy2/conveyor*.out`): a
+caterpillar followed by one conveyor run builds every leafy tree for
+`n ≤ 15` and 937 of 939, 1759 of 1765 at `n = 16, 17`; two runs build all
+of them. Z* holds for `n ≤ 16` (`anchor0.out`). **Fails:** one conveyor
+for all leafy trees (two trees at `n = 16`); guaranteed receivers alone
+(the star with a leaf at every vertex, `n = 8`). Open step for Conjecture
+L: a bounded number of conveyor runs for every leafy tree.
 **Leaf-removability** (*Conjecture*; stated with the gap construction on
 MathWorld, "Graceful Tree Conjecture", crediting E. Pegg, and reported
 there checked for all rooted trees of order ≤ 22 by E. Weisstein, 2026,

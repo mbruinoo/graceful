@@ -1,0 +1,17 @@
+example M = 2 ok True 
+example edges [(0, 1), (0, 2), (0, 7), (0, 8), (0, 9), (2, 6), (3, 9), (4, 9), (5, 8)] match report: True
+corona K_{1,k}, k=0..40: problems []
+spider k legs of length 2: hypothesis holds exactly for odd k: True  construction ok for all odd k<=40: True
+extra arm checks 2560 failures []
+n=8: Theorem D 1, with appended arm 1, all 1
+n=9: Theorem D 2, with appended arm 2, all 2
+n=10: Theorem D 4, with appended arm 5, all 5
+n=11: Theorem D 7, with appended arm 8, all 9
+n=12: Theorem D 13, with appended arm 15, all 16
+n=13: Theorem D 19, with appended arm 22, all 25
+n=14: Theorem D 26, with appended arm 34, all 40
+n=15: Theorem D 36, with appended arm 49, all 58
+n=16: Theorem D 51, with appended arm 70, all 85
+n=17: Theorem D 68, with appended arm 95, all 119
+n=18: Theorem D 87, with appended arm 129, all 166
+first uncovered: {'D': (10, 1, (2, 2, 1)), 'DX': (11, 1, (2, 2, 2))}

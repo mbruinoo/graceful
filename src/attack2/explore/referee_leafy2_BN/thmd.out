@@ -1,0 +1,20 @@
+2 {'params': 1, 'orders': 1, 'hyp': 1, 'hyp_ok': 1, 'hyp_fail': 0, 'nohyp': 0, 'nohyp_any_r_ok': 0, 'insertions': 0}
+3 {'params': 3, 'orders': 3, 'hyp': 3, 'hyp_ok': 3, 'hyp_fail': 0, 'nohyp': 0, 'nohyp_any_r_ok': 0, 'insertions': 1}
+4 {'params': 6, 'orders': 6, 'hyp': 6, 'hyp_ok': 6, 'hyp_fail': 0, 'nohyp': 0, 'nohyp_any_r_ok': 0, 'insertions': 4}
+5 {'params': 11, 'orders': 11, 'hyp': 10, 'hyp_ok': 10, 'hyp_fail': 0, 'nohyp': 1, 'nohyp_any_r_ok': 0, 'insertions': 10}
+6 {'params': 18, 'orders': 19, 'hyp': 16, 'hyp_ok': 16, 'hyp_fail': 0, 'nohyp': 3, 'nohyp_any_r_ok': 0, 'insertions': 22}
+7 {'params': 29, 'orders': 32, 'hyp': 25, 'hyp_ok': 25, 'hyp_fail': 0, 'nohyp': 7, 'nohyp_any_r_ok': 0, 'insertions': 45}
+8 {'params': 44, 'orders': 53, 'hyp': 37, 'hyp_ok': 37, 'hyp_fail': 0, 'nohyp': 16, 'nohyp_any_r_ok': 0, 'insertions': 82}
+9 {'params': 66, 'orders': 87, 'hyp': 53, 'hyp_ok': 53, 'hyp_fail': 0, 'nohyp': 34, 'nohyp_any_r_ok': 0, 'insertions': 139}
+10 {'params': 96, 'orders': 142, 'hyp': 76, 'hyp_ok': 76, 'hyp_fail': 0, 'nohyp': 66, 'nohyp_any_r_ok': 0, 'insertions': 232}
+11 {'params': 138, 'orders': 231, 'hyp': 109, 'hyp_ok': 109, 'hyp_fail': 0, 'nohyp': 122, 'nohyp_any_r_ok': 0, 'insertions': 383}
+12 {'params': 194, 'orders': 375, 'hyp': 153, 'hyp_ok': 153, 'hyp_fail': 0, 'nohyp': 222, 'nohyp_any_r_ok': 0, 'insertions': 606}
+13 {'params': 271, 'orders': 608, 'hyp': 212, 'hyp_ok': 212, 'hyp_fail': 0, 'nohyp': 396, 'nohyp_any_r_ok': 0, 'insertions': 932}
+14 {'params': 372, 'orders': 985, 'hyp': 296, 'hyp_ok': 296, 'hyp_fail': 0, 'nohyp': 689, 'nohyp_any_r_ok': 0, 'insertions': 1436}
+15 {'params': 507, 'orders': 1595, 'hyp': 416, 'hyp_ok': 416, 'hyp_fail': 0, 'nohyp': 1179, 'nohyp_any_r_ok': 0, 'insertions': 2218}
+16 {'params': 683, 'orders': 2582, 'hyp': 577, 'hyp_ok': 577, 'hyp_fail': 0, 'nohyp': 2005, 'nohyp_any_r_ok': 0, 'insertions': 3344}
+17 {'params': 914, 'orders': 4179, 'hyp': 794, 'hyp_ok': 794, 'hyp_fail': 0, 'nohyp': 3385, 'nohyp_any_r_ok': 0, 'insertions': 4960}
+18 {'params': 1211, 'orders': 6763, 'hyp': 1103, 'hyp_ok': 1103, 'hyp_fail': 0, 'nohyp': 5660, 'nohyp_any_r_ok': 0, 'insertions': 7408}
+19 {'params': 1596, 'orders': 10944, 'hyp': 1545, 'hyp_ok': 1545, 'hyp_fail': 0, 'nohyp': 9399, 'nohyp_any_r_ok': 0, 'insertions': 11137}
+20 {'params': 2086, 'orders': 17709, 'hyp': 2141, 'hyp_ok': 2141, 'hyp_fail': 0, 'nohyp': 15568, 'nohyp_any_r_ok': 0, 'insertions': 16448}
+failures/sharpness exceptions: [] 0
