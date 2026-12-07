@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 55** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 56** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1832,6 +1832,22 @@ Open: derive the mirrors' end constants.
   (iv) Dead ends: family H, band layout, frame A=[1,h], joint affine ansatz.
 * Next for this line: a perfect-ladder family at h = m+2 by fixing the layout by hand (one q-run, p in about three runs).
 
+## Unit 47 (7 Dec 13:51 UTC, scheduled)
+* Budget 55 -> 56.
+* Referee AO (opus) on longleg returned: no gap for S >= m (statement needs that hypothesis; false as written for S < m),
+  argument for e*, side conditions argued, bound size corrected to about 1.5*2^(S/m)*(S+2m); window lemma no gap; own window
+  game and own search reproduce every table row except m=5 (2^11) below b = 22. Report `explore/referee_longleg_AO/REPORT.md`.
+  With AP: two referees, no gap. README §15 now has the **Long-Leg Theorem (Proved)** with the window lemma and the exact
+  lists; corrections appended to `explore/longleg/REPORT.md`; INTUITION stacking row, map entry updated.
+  Conjecture TB now Fails at every m >= 1 and every k >= 2m+2 by argument.
+* Own computation (`explore/newshape/own_window47.out`; the helper's `window.cpp`, three new rows, one program only, so
+  Observation-grade until rerun by a second program): window closes at d_max = 159 for m=2 (2^7), 94 for m=3 (2^9), 55 for m=4
+  (2^10), i.e. no block for b >= 307, 174, 95 respectively (exact thresholds below these not searched).
+  Growth of the exact thresholds per extra leg of length 2: m=1: 10, 54, 246; m=2: 10, 26, 66; m=3: 12, 24, 44: ratios near
+  4^(1/m), the rate the doubling lemma gives. So the theorem has the right growth rate; the constant is 10-20 times too big.
+* Helper ladder3 (opus) launched: explicit perfect-ladder family for length-3 legs (would bring the even threshold from
+  16m+8 to about 9m+15). Running.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1871,3 +1887,4 @@ Open: derive the mirrors' end constants.
 31. After unit 44: (i) AI -> if no gap, README §15 entry for Rot3 (mixed stacks below 2m+1 for every m >= 3), the lift, the four sequences at c(m) (hypothesis m >= 1), map and picture page line; (ii) top3b, shortleg returns -> own check, referees; (iii) literature unit on the author's word.
 32. After unit 45: (i) AJ -> if no gap, README entries for Theorem F and S2 (with AK's added justifications); (ii) top3b, longleg returns -> own check, referees; (iii) a corrected TB: bound the longest leg in terms of the number of legs (data in own_longleg.out); (iv) literature unit on the author's word.
 33. After unit 46: (i) top3c, longleg returns -> own check, referees; (ii) corrected TB (bound the longest leg by the number of legs); (iii) c(m) for every m; (iv) literature unit on the author's word.
+34. After unit 47: (i) ladder3 return -> own check, referees; (ii) corrected TB: conjecture a sufficient condition (longest leg below a bound growing like 4^(k/2m)?) from the exact tables; test on mixed short legs; (iii) picture page for the Long-Leg Theorem (spiral, holes, doubling) the author can speak to; (iv) c(m) for every m; (v) literature unit on the author's word.

@@ -187,3 +187,14 @@ Binaries and `__pycache__` are deleted. Someone else committed this folder while
 
 - The hole-chain picture comes from Theorem F in shortleg/REPORT.md, and the README's coin bound was the starting point. The Doubling Lemma, the Long-Leg Theorem and the window lemma are new here.
 - **README §15:** replace the "Conjecture" in "Conjecture TB fails" with the Long-Leg Theorem once it is refereed. Add the exact table, with (3,3,3,119) as a counterexample whose legs all have length ≥ 3.
+
+
+### Corrections after refereeing (AO, AP, 7 Dec)
+
+* Hypothesis: `S ≥ m` (and `m ≥ 1`). For `S < m` the formula is meaningless and the statement false (m = 2, legs (1,1), b = 1 is a block); there Lemma 1(b) already gives `b ≤ 1`.
+* The maximiser `e*` follows by argument (both referees give it): `t(e)` is constant for `0 ≤ e ≤ S mod m`, where the factor `S+m+1+e` grows; each later drop of `t` by one at least halves the bound.
+* Side conditions for every `N ≥` threshold (not only at `N*`): `k_0 ≥ 1` needs `N ≥ 2s+3`, `T ≤ b` needs `N ≥ 4m+3−S`, both implied; `b ≥ 2` from `T ≥ 3` (AO).
+* Lemma 4: the case "(c_k, r_k)" never occurs (T is odd); "depths not used by A" means not used by A's non-first edges.
+* Size of the bound: about `1.5·2^{S/m}(S+2m)`, not `3·2^{S/m}(S+m)` (AO).
+* `window.cpp` header comment "N ≥ 2(dmax+m)" is stale; the program prints the correct `N ≥ 2·dmax+m+1`.
+* Table: all rows reproduced by AO except m=5, (2^11) for b ≤ 21 and its window value.

@@ -1280,11 +1280,58 @@ three programs: `src/attack2/explore/topL/tbl.cpp`, CP-SAT
 `(2^5, 26)` fails; `(2,2,2,b)` fails for every `54 ≤ b ≤ 100`, `(2^5, b)` at
 `m = 2` for every `26 ≤ b ≤ 60`, and more legs do not cure it (`m = 1`,
 `(2^4, b)` fails at `b = 129, 144, 145`). The obstruction is one very long leg
-among short ones. *Conjecture:* for every `m` and `k`, `(2^{k−1}, b)` has no
-top block for all large `b`; a corrected TB must bound the longest leg. The
+among short ones; that this happens for every `m` and every set of short
+legs is the Long-Leg Theorem below, so a corrected TB must bound the longest
+leg. The
 implication above stays true but its hypothesis is false. This is about
 stacking only: the spiders `(30,2,2,2,1)` and `(26,2,2,2,2,2,2)` do have valid
 deals (`own_tb 0 1 2 2 2 30`, `own_tb 0 2 2 2 2 2 2 26`).
+
+**Long-Leg Theorem (one long leg among short ones never stacks; Proved).**
+Fix `m ≥ 1`. If a top block at offset `m` consists of one leg of length `b`
+and further legs (any number, any lengths `≥ 1`) of total length `S ≥ m`,
+then `b < B(m,S)`, where `e* = min(S mod m, max(0, S−2m))`,
+`t = ⌊(S−m−e*)/m⌋ + 1`, `X* = 2^{t−1}(S+m+1+e*) − S`,
+`N* = 3X* + ⌈(7(S−m)+4)/2⌉` and `B(m,S) = max(N*, 2S−m+2) − S`
+(about `1.5·2^{S/m}(S+2m)`). Hence **Conjecture TB fails for every `m ≥ 1`
+and every number of legs `k ≥ 2m+2`**: `(2^{k−1}, b)` has no top block for
+every `b ≥ B(m, 2k−2)` (`B = 764, 614, 465, 579` for `k = 2m+2`,
+`m = 1 … 4`). Argument: `src/attack2/explore/longleg/REPORT.md` §2 with the
+corrections at its end; referees `referee_longleg_AO`, `referee_longleg_AP`,
+7 Dec 2026: no gap found; not searched in the literature.
+
+* *The picture.* Give an edge the *depth* `N+1 −` its length; a block uses
+  each depth once and depths increase outward along a leg. The long leg must
+  zigzag between the top and the bottom of the rail, closing in like a
+  spiral, for about two thirds of its length. Every label it skips belongs
+  to a short leg (a *hole*) and makes it skip exactly one depth, at about
+  twice the hole's distance from the end. A short-leg edge can only fill a
+  depth near its own ends, and the `m+1` first labels forced at the very top
+  fill none, so the skipped depths out to distance `X` need `m` more holes
+  than there are within `X`: at least `m` fresh holes in every stretch
+  `(X, 2X+S]` (*doubling lemma*, sharp). There are only `S` holes.
+* Only the long leg's decreasing lengths are used; the short legs' order
+  condition, parities and number are not.
+* **Window lemma (Proved; same referees).** Deal the depths in order from
+  the top without fixing `N` (open a leg at the next top column, or extend a
+  tip to the opposite side). If no play gets past depth `d_max`, there is no
+  top block for any `N ≥ 2·d_max + m + 1`. With an exhaustive search below
+  that this gives exact answers (computer-assisted; `longleg/window.cpp`,
+  re-implemented by both referees): the long legs `b` with **no** block are
+  exactly
+  `m = 1`, `(2,2,b)`: `b ≥ 10`;
+  `m = 1`, `(2,2,2,b)`: 30, 38–39, 42–43, 48–51 and every `b ≥ 54`;
+  `m = 1`, `(2^4,b)`: 129, 144–145, …, 236–243 and every `b ≥ 246`;
+  `m = 2`, `(2^4,b)`, `(2^5,b)`, `(2^6,b)`: `b ≥ 10`, `26`, `66`;
+  `m = 3`, `(2^6,b)`, `(2^7,b)`, `(2^8,b)`: `b ≥ 12`, `24`, `44`;
+  `m = 4`, `(2^8,b)`, `(2^9,b)`: `b ≥ 12`, `22`; `m = 5`, `(2^10,b)`:
+  `b ≥ 14` (full lists and four families with legs of length 3 and 4 in the
+  report; `m = 5`, `(2^11,b)`, `b ≥ 24`, was rechecked by one referee only
+  for `b ≥ 22`). Legs of length 2 are not needed: at `m = 1`, `(3,3,3,b)`
+  first fails at `b = 119`.
+* *Observation:* the true thresholds are far below `B` but grow at the rate
+  the doubling lemma predicts, a factor of about `4^{1/m}` per extra leg of
+  length 2 (`m = 1`: 10, 54, 246; `m = 2`: 10, 26, 66; `m = 3`: 12, 24, 44).
 
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
