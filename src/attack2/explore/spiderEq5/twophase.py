@@ -39,13 +39,15 @@ def walks(cont, L, M):
     return W
 
 
-def phase1(cont, ws, L, p, cmax, tl, cuts, workers=2, force=None):
+def phase1(cont, ws, L, p, cmax, tl, cuts, workers=2, force=None, csum=None):
     G = len(cont)
     M = L * sum(ws)
     W = walks(cont, L, M)
     md = cp_model.CpModel()
     c = [md.NewIntVar(0, cmax, "") for g in range(G)]
     md.AddMinEquality(md.NewConstant(0), c)
+    if csum is not None:
+        md.Add(sum(c) == csum)
     mw = [md.NewIntVar(0, p, "") for w in W]
     md.Add(sum(mw) == p)
     if force:

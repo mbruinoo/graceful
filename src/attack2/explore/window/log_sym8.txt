@@ -1,0 +1,19 @@
+8 17 u 0 pieces 6.0  valid True
+  p 18..19 (len 2) -> x 13..12 step -1   diffs 5..7
+  p 20..21 (len 2) -> x 18..20 step 2   diffs 2..1
+  p 22..22 (len 1) -> x 19..19 step 0   diffs 3..3
+  p 23..25 (len 3) -> x 11..9 step -1   diffs 12..16
+  p 26..27 (len 2) -> x 22..21 step -1   diffs 4..6
+  p 28..31 (len 4) -> x 17..14 step -1   diffs 11..17
+  p 32..33 (len 2) -> x 23..25 step 2   diffs 9..8
+  p 34..34 (len 1) -> x 24..24 step 0   diffs 10..10
+8 18 u 1 pieces 7.0  valid True
+  p 13..13 (len 1) -> x 11..11 step 0   diffs 2..2
+  p 19..21 (len 3) -> x 15..13 step -1   diffs 4..8
+  p 23..24 (len 2) -> x 12..10 step -2   diffs 11..14
+  p 25..25 (len 1) -> x 9..9 step 0   diffs 16..16
+  p 26..30 (len 5) -> x 25..21 step -1   diffs 1..9
+  p 31..32 (len 2) -> x 19..17 step -2   diffs 12..15
+  p 34..35 (len 2) -> x 16..18 step 2   diffs 18..17
+  p 36..36 (len 1) -> x 26..26 step 0   diffs 10..10
+  p 42..42 (len 1) -> x 20..20 step 0   diffs 22..22
