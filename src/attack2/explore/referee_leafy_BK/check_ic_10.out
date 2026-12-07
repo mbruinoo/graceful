@@ -1,0 +1,35 @@
+('caterpillar classes', 10) 72
+('caterpillar classes', 2) 1
+('caterpillar classes', 3) 1
+('caterpillar classes', 4) 2
+('caterpillar classes', 5) 3
+('caterpillar classes', 6) 6
+('caterpillar classes', 7) 10
+('caterpillar classes', 8) 20
+('caterpillar classes', 9) 36
+('chains', 10) 256
+('chains', 2) 1
+('chains', 3) 2
+('chains', 4) 4
+('chains', 5) 8
+('chains', 6) 16
+('chains', 7) 32
+('chains', 8) 64
+('chains', 9) 128
+('placements', 10) 23576
+('placements', 2) 1
+('placements', 3) 2
+('placements', 4) 4
+('placements', 5) 12
+('placements', 6) 40
+('placements', 7) 164
+('placements', 8) 752
+('placements', 9) 4020
+END receiver set grew 8470
+GP cases 1391398
+ST cases 315182
+twin cases 35918
+FAILURES: {'ST-receiver': 6862, 'twin-others(v=u)': 2}
+first ST-receiver ((None, (0, 1)), (1, 0, 1), 0, True, False)
+first twin-others(v=u) ((None, (0, 1)), 0, 1)
+first END-grew-example ((None, (0, 1), (0, 2)), 3, 2, {0}, {0, 3})

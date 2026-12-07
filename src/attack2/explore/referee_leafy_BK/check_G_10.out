@@ -1,0 +1,48 @@
+n=2 placements 1 buildable(closure) 1 buildable(greedy) 1 agree
+n=3 placements 2 buildable(closure) 2 buildable(greedy) 2 agree
+n=4 placements 4 buildable(closure) 4 buildable(greedy) 4 agree
+n=5 placements 12 buildable(closure) 10 buildable(greedy) 10 agree
+n=6 placements 40 buildable(closure) 26 buildable(greedy) 26 agree
+n=7 placements 164 buildable(closure) 76 buildable(greedy) 76 agree
+n=8 placements 752 buildable(closure) 224 buildable(greedy) 224 agree
+n=9 placements 4020 buildable(closure) 694 buildable(greedy) 694 agree
+n=2 buildable placements 1
+n=3 buildable placements 2
+n=4 buildable placements 4
+n=5 buildable placements 10
+n=6 buildable placements 26
+n=7 buildable placements 76
+n=8 buildable placements 224
+n=9 buildable placements 694
+n=10 buildable placements 2148
+n=2 buildable tree classes 1
+n=3 buildable tree classes 1
+n=4 buildable tree classes 2
+n=5 buildable tree classes 3
+n=6 buildable tree classes 6
+n=7 buildable tree classes 11
+n=8 buildable tree classes 23
+n=9 buildable tree classes 47
+n=10 buildable tree classes 106
+n=3 receivers: E(0 or m) 4/4; T(nbr of removable leaf) 0/0; RL(removable leaf) 2/2; NL(other leaf) 0/0; NB(nbr of 0 or m) 0/0; I(other internal) 0/0
+n=4 receivers: E(0 or m) 8/8; T(nbr of removable leaf) 2/2; RL(removable leaf) 4/6; NL(other leaf) 0/0; NB(nbr of 0 or m) 0/0; I(other internal) 0/0
+n=5 receivers: E(0 or m) 20/20; T(nbr of removable leaf) 6/6; RL(removable leaf) 10/18; NL(other leaf) 2/4; NB(nbr of 0 or m) 2/2; I(other internal) 0/0
+n=6 receivers: E(0 or m) 52/52; T(nbr of removable leaf) 20/20; RL(removable leaf) 24/52; NL(other leaf) 8/18; NB(nbr of 0 or m) 8/10; I(other internal) 2/4
+n=7 receivers: E(0 or m) 152/152; T(nbr of removable leaf) 64/64; RL(removable leaf) 64/158; NL(other leaf) 32/92; NB(nbr of 0 or m) 28/40; I(other internal) 14/26
+n=8 receivers: E(0 or m) 448/448; T(nbr of removable leaf) 212/212; RL(removable leaf) 160/482; NL(other leaf) 114/372; NB(nbr of 0 or m) 90/150; I(other internal) 62/128
+n=9 receivers: E(0 or m) 1388/1388; T(nbr of removable leaf) 682/682; RL(removable leaf) 430/1514; NL(other leaf) 402/1544; NB(nbr of 0 or m) 320/544; I(other internal) 268/574
+n=10 receivers: E(0 or m) 4296/4296; T(nbr of removable leaf) 2250/2250; RL(removable leaf) 1124/4766; NL(other leaf) 1366/5922; NB(nbr of 0 or m) 1018/1890; I(other internal) 1012/2356
+smallest non-receiver of class RL(removable leaf) (4, [(0, 1), (0, 2), (0, 3)], 2)
+smallest non-receiver of class NL(other leaf) (5, [(0, 1), (2, 4), (0, 3), (0, 4)], 3)
+smallest non-receiver of class NB(nbr of 0 or m) (6, [(1, 2), (3, 5), (1, 4), (1, 5), (0, 5)], 1)
+smallest non-receiver of class I(other internal) (6, [(1, 2), (3, 5), (1, 4), (0, 4), (0, 5)], 1)
+n=3 buildable placements with W(P) off every path: 0
+n=4 buildable placements with W(P) off every path: 0
+n=5 buildable placements with W(P) off every path: 0
+n=6 buildable placements with W(P) off every path: 0
+n=7 buildable placements with W(P) off every path: 0
+n=8 buildable placements with W(P) off every path: 0
+n=9 buildable placements with W(P) off every path: 2 e.g. [(3, 4), (5, 7), (3, 6), (2, 6), (1, 6), (1, 7), (1, 8), (0, 8)]
+n=10 buildable placements with W(P) off every path: 10 e.g. [(3, 4), (5, 7), (3, 6), (2, 6), (1, 6), (1, 7), (1, 8), (0, 8), (0, 9)]
+Theorem G: {'cases': 10081, 'procedure ok': 9797, 'procedure: twin unavailable (seed n=2)': 284}
+Theorem G failures: 0 []

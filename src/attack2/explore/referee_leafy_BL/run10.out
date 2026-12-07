@@ -1,0 +1,56 @@
+placements per m (n=m+1): {2: 1, 3: 2, 4: 4, 5: 12, 6: 40, 7: 164, 8: 752, 9: 4020, 10: 23576}
+LR pairs 132526 fails 0
+n=2: chains=1 (2^(m-1)=1), chain trees=1, caterpillar shapes=1, equal=True
+n=3: chains=2 (2^(m-1)=2), chain trees=1, caterpillar shapes=1, equal=True
+n=4: chains=4 (2^(m-1)=4), chain trees=2, caterpillar shapes=2, equal=True
+n=5: chains=8 (2^(m-1)=8), chain trees=3, caterpillar shapes=3, equal=True
+n=6: chains=16 (2^(m-1)=16), chain trees=6, caterpillar shapes=6, equal=True
+n=7: chains=32 (2^(m-1)=32), chain trees=10, caterpillar shapes=10, equal=True
+n=8: chains=64 (2^(m-1)=64), chain trees=20, caterpillar shapes=20, equal=True
+n=9: chains=128 (2^(m-1)=128), chain trees=36, caterpillar shapes=36, equal=True
+n=10: chains=256 (2^(m-1)=256), chain trees=72, caterpillar shapes=72, equal=True
+IC checked on 28571 placements; usable gaps with no receiver: 0 fails: {}
+ST cases (v != receiver): 298328; GP cases (g' != g): 990510; fails ST=0 GP=0 GP-newr=0 split=0 END=0
+ST as literally stated when v is the receiver: statement predicts 'stays removable' but v is no longer a leaf in 6862 cases
+twin cases 35918 fails {} m=1 exceptions: [((0,), 0, 1), ((0,), 1, 0)]
+receivers (all placements) 28571 fails 0
+buildable placements per n: {2: 1, 3: 2, 4: 4, 5: 10, 6: 26, 7: 76, 8: 224, 9: 694, 10: 2148}
+buildable trees per n: {2: 1, 3: 1, 4: 2, 5: 3, 6: 6, 7: 11, 8: 23, 9: 47, 10: 106}  all trees w/ placement: {2: 1, 3: 1, 4: 2, 5: 3, 6: 6, 7: 11, 8: 23, 9: 47, 10: 106}
+buildable cross-check (insertion vs removal recursion) fails: 0
+smallest non-receiving vertex by class among buildable placements n<=10:
+   RL (4, [(0, 1), (0, 2), (0, 3)], 2)
+   NL (5, [(0, 1), (2, 4), (0, 3), (0, 4)], 3)
+   NB (6, [(1, 2), (3, 5), (1, 4), (1, 5), (0, 5)], 1)
+   I (6, [(1, 2), (3, 5), (1, 4), (0, 4), (0, 5)], 1)
+  table RL graceful True buildable True v receives False removable leaves [1, 2, 3] leaves [1, 2, 3]
+  table NL graceful True buildable True v receives False removable leaves [2] leaves [1, 2, 3]
+  table NB graceful True buildable True v receives False removable leaves [2, 5] leaves [1, 2, 3, 5]
+  table I graceful True buildable True v receives False removable leaves [3] leaves [2, 3]
+  n=2: buildable placements with W(P) not on a path: 0
+  n=3: buildable placements with W(P) not on a path: 0
+  n=4: buildable placements with W(P) not on a path: 0
+  n=5: buildable placements with W(P) not on a path: 0
+  n=6: buildable placements with W(P) not on a path: 0
+  n=7: buildable placements with W(P) not on a path: 0
+  n=8: buildable placements with W(P) not on a path: 0
+  n=9: buildable placements with W(P) not on a path: 2
+  n=10: buildable placements with W(P) not on a path: 10
+first: (9, [(4, 5), (1, 3), (2, 5), (2, 6), (2, 7), (1, 7), (0, 7), (0, 8)])
+Theorem G constructive tests: 17126 failures: 0 of which resulting tree not a caterpillar: 1900
+--- IC worked example
+  gap 0 r 4 hang on 3
+  gap 1 r 3 hang on 3
+  gap 2 r 1 hang on 1
+  gap 2 r 1 hang on 2
+  gap 3 r 2 hang on 1
+  gap 4 r 4 hang on 0
+--- graft example
+  graceful True buildable True
+  removable leaves [3, 6, 8] W = [0, 1, 2]
+   ('insert gap 6 on 2 (twin at 2)', True, False, True)
+   ('insert gap 3 on 1 (twin at 1)', True, False, None)
+   ('top insertion', True, False, None)
+   ('bottom insertion', True, False, None)
+   ('top insertion', True, False, None)
+  gap 6 / gap 3 forced: crossing set at gap 6 in seed -> 4  (receiver 2?  True )
+ALL FAIL COUNTS: {}
