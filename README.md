@@ -874,6 +874,52 @@ invariant was found, so the non-existence is "the computer checked it".
 A *pumping* method that produces such families (insert one label in each
 of a balanced set of gaps and re-spiral) is in the helper's report; referee
 VV supplied two missing steps, and it is recorded as a method, not a lemma.
+**Theorem 13.2 (`K` legs of length 4; Proved).** For every `K ≥ 1` the
+spider with `K` legs of length 4 has a valid deal. Each leg is given by its
+numbers, largest first, and the labels it visits.
+
+*Even `K = 2a + 4`, `m = 8a + 16`.*
+
+| leg | numbers | labels |
+|---|---|---|
+| `A_u`, `u = 1..a` | `4a+9+u, 4a+7−u, 3a+5−u, 2u+1` | `4a+9+u, 2u+2, 3a+7+u, 3a+6−u` |
+| `B_v`, `v = 1..a+1` | `7a+14+v, 7a+13−v, 6a+11−v, 2v` | `7a+14+v, 2v+1, 6a+12+v, 6a+12−v` |
+| `T1` | `4a+9, 4a+7, 3a+5, 2a+3` | `4a+9, 2, 3a+7, 5a+10` |
+| `T2` | `7a+14, 7a+13, 6a+11, 3a+6` | `7a+14, 1, 6a+12, 3a+6` |
+| `T3` | `m, m/2, m/4, 1` | `m, m/2, m/4, m/4+1` |
+
+*Odd `K = 2a + 5`, `m = 8a + 20`.*
+
+| leg | numbers | labels |
+|---|---|---|
+| `A_u`, `u = 1..a` | `7a+19+u, 7a+16−u, 6a+13−u, 2u+1` | `7a+19+u, 2u+3, 6a+16+u, 6a+15−u` |
+| `B_v`, `v = 1..a+1` | `4a+11+v, 4a+9−v, 3a+7−v, 2v` | `4a+11+v, 2v+2, 3a+9+v, 3a+9−v` |
+| `T1` | `7a+17, 7a+16, 6a+14, 6a+13` | `7a+17, 1, 6a+15, 2` |
+| `T2` | `7a+18, 3a+7, 2a+5, 2a+3` | `7a+18, 4a+11, 2a+6, 3` |
+| `T3` | `7a+19, 4a+10, 2a+4, 1` | `7a+19, 3a+9, 5a+13, 5a+14` |
+| `T4` | `8a+20, 6a+15, 4a+11, 4a+9` | `8a+20, 2a+5, 6a+16, 2a+7` |
+
+*Small cases (labels):* `K = 1`: `4,1,3,2`. `K = 2`: `7,1,6,2` and `8,5,3,4`.
+`K = 3`: `10,1,9,3`; `11,6,2,4`; `12,5,8,7`.
+
+*Proof.* The `A` and `B` legs go up, down, up, down; each label is the
+previous one plus or minus the next number, one line of algebra per move.
+Level by level the numbers, and separately the labels, fall into intervals
+(with `A` on odd and `B` on even cells where the two families interleave)
+that tile `1..m`; numbers decrease along each leg because `u ≤ a`,
+`v ≤ a+1`. The complete move-by-move and interval-by-interval bookkeeping
+for both cases, including `a = 0`, is written out in
+`src/attack2/referee_spiderEq_CC/REPORT.md` §1 (referees `_CC`, `_DD`: no
+gap found; formulas rebuilt independently for every `K ≤ 6005`). ∎
+
+These trees are Classical as graceful trees (Bahls–Lake–Wertheim); the
+statement here is the deal with the centre at 0, not searched for in the
+literature. Found in `src/attack2/explore/spiderEq/` from solver shapes;
+legs of length 5: no rule (two interleaved families with at most five patch
+legs do not exist at width 100). *Also Proved there (referee CC, sharpened):*
+a deal in which every leg zigzags and all odd-level labels lie above all
+even-level labels exists only for `K = 1` (odd or even leg length).
+
 **What replaces Conjecture S.** *Conjecture S′:* every spider with at least
 four legs has a valid deal. *Observation:* with one long leg `L` and three
 short legs `(2,1,1)`, `(2,2,1)`, `(2,2,2)`, `(3,1,1)`, `(3,2,1)`, `(3,2,2)`,
