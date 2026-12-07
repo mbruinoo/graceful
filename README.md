@@ -916,7 +916,7 @@ These trees are Classical as graceful trees (Bahls–Lake–Wertheim); the
 statement here is the deal with the centre at 0, not searched for in the
 literature. Found in `src/attack2/explore/spiderEq/` from solver shapes;
 legs of length 5: no rule (two interleaved families with at most five patch
-legs do not exist at width 100). *Also Proved there (referee CC, sharpened):*
+legs do not exist at width 100). *Also argued there (helper for odd length; referee CC's sharper count for even length; exhaustive for small cases; one referee only):*
 a deal in which every leg zigzags and all odd-level labels lie above all
 even-level labels exists only for `K = 1` (odd or even leg length).
 
