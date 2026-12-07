@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 44** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 45** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1595,6 +1595,12 @@ Open: derive the mirrors' end constants.
 * cpsum returned: explicit CP(h,s) for every (h,s) (identity, R7, slide). Own check via own frame: every k in the band, m ≤ 120, 14,640 blocks. Referees NN (opus), OO (sonnet): no gap; NN supplied the missing patch tables. README §15: whole band 2m+2..4m+2 explicit for every m, Proved. Remaining for length-2 top blocks at general m: the window 4m+3..6m+4 (then every k follows by the reduction).
 * why44/PROOF.md written (hand threshold L ≥ 476; two source steps replaced; two certificates). Referees LL (opus), MM (sonnet) out.
 
+### Unit 36, 7 Dec 02:51 UTC
+
+* Booked since unit 35: whole band 2m+2..4m+2 explicit for every m, Proved (cpsum; NN, OO). why44/PROOF.md refereed by LL (opus): no gap, six minor points; MM (sonnet) still out.
+* Exhaustive n = 48 run finished: 124,730 spiders, NONE = 1 ((44,2,1)), node-cap UNRESOLVED = 5. Three of the five have deals (CP-SAT, re-checked from the definition): (25,3,3,2^8), (21,2^13), (8,5,3^4,2^11). The last two, (6,5,5,3,3,3,2^11) and (6,4,4,3,3,3,2^12), also have deals (CP-SAT, verified). So (44,2,1) is the smallest counterexample to Conjecture S and the only one on 48 vertices; README §13 says so; solver and verifier saved as spiderOffset/coordinator_sat.py, coordinator_vfy.py.
+* Launched (opus): window (direct construction for 4m+3 ≤ k ≤ 6m+4). Still running: topblock5 (offset 3), spiderEq5 (legs of length 5, 6), referee MM.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1620,3 +1626,4 @@ Open: derive the mirrors' end constants.
 17. After unit 32: (i) topblock3, topblock4, why44, spiderEq when they return; (ii) referees for topblock2 (families, reduction, hole obstruction) and bp4pic (mirror picture); (iii) n = 46..48 exhaustive results -> smallest counterexample; (iv) then top blocks for length 3 and mixed lengths.
 18. After unit 34: (i) EE/FF on Theorem W -> README §13 (exact failing set; (L,3,1) observation must change: 727 fails); (ii) GG/HH on len2 caps -> offset 2 Proved; (iii) topblock5 (offset 3), topblock3; (iv) n = 47, 48 results; (v) tell the Visual proof session that Conjecture S fails; (vi) legs of length 5 equal-leg rule needs three groups; (vii) hand argument for alternation at small L (why 44 by hand).
 19. After unit 35: (i) why44/PROOF.md -> two referees -> README Theorem W; (ii) topblock5, cpsum, spiderEq5 returns; (iii) n = 48 result -> state smallest counterexample; (iv) split bound T ≥ m + k/2 needs a second referee (cheap); (v) window 4m+3..6m+4 direct construction; (vi) hand argument at L = 44.
+20. After unit 36: (i) MM -> README Theorem W (Proved modulo listed computations; apply LL's six minor points to PROOF.md); (ii) last two n = 48 cases -> README: (44,2,1) is the smallest counterexample; (iii) window, topblock5, spiderEq5 returns; (iv) if the window closes: Theorem 'top block for every m and k ≥ 2m+1' and the consequence for Conjecture TB restricted to legs of length 2; then legs of length 3 and mixed.
