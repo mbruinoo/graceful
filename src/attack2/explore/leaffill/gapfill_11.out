@@ -1,0 +1,5 @@
+m=7 (8 vertices): rooted trees 115; fail counts  a=0,b=1:0  a=1,b=1:0  a=2,b=1:0  a=0,b=2:0  a=1,b=2:0  a=2,b=2:0
+m=8 (9 vertices): rooted trees 286; fail counts  a=0,b=1:1  a=1,b=1:0  a=2,b=1:0  a=0,b=2:1  a=1,b=2:0  a=2,b=2:0
+m=9 (10 vertices): rooted trees 719; fail counts  a=0,b=1:1  a=1,b=1:0  a=2,b=1:0  a=0,b=2:1  a=1,b=2:0  a=2,b=2:0
+m=10 (11 vertices): rooted trees 1842; fail counts  a=0,b=1:1  a=1,b=1:1  a=2,b=1:0  a=0,b=2:1  a=1,b=2:0  a=2,b=2:0
+m=11 (12 vertices): rooted trees 4766; fail counts  a=0,b=1:3  a=1,b=1:1  a=2,b=1:0  a=0,b=2:3  a=1,b=2:0  a=2,b=2:0
