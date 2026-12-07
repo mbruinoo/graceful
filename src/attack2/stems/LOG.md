@@ -1738,6 +1738,10 @@ Open: derive the mirrors' end constants.
 * Own computation (explore/newshape/own_coin.py, exhaustive via topL/tbl.cpp, 20 s cap, no timeouts): every multiset of k legs (each >= 2) at offset m, coin bound against existence. (m,k,N<=) = (3,6,20), (3,7,19), (4,8,22), (2,5,16): 142 multisets; the 82 excluded by the bound have no block (as proved); all 60 allowed ones have a block (6 at k <= 2m; 17 tight, 43 with slack). So in this range the coin bound is exactly the criterion. Known exceptions elsewhere are tight cases with one long leg: (10,2,2) at m=1, (10..12,2^4) at m=2 (topL §4).
 * Launched (opus): mix23 — an explicit infinite family of blocks of 2s and 3s below 2m+1 (aim: the integer coin bound, or k = 2m for every m >= 3). AF — referee of the band-block count (#CP)^(L-1) with AD's repair, told to hunt for gaps (in particular the uniqueness of the band order).
 
+### Between units, 7 Dec (26): AF on the band count
+* AF (opus): combined argument complete; writes the band-order step and path uniqueness in full (uniqueness comes from 0 being at the end of the path, not from decreasing lengths). Own enumerator: band counts match (#CP)^(L-1) for m=1 L<=14, m=2 L<=7, m=3 L<=5, m=4 L<=3, m=5,6 L=2. New block totals m=1, L=8..14: 617, 1915, 6032, 19122, 61400, 198144, 644810.
+* The repaired step was written by AD and read by AF only, so one more independent reader (AG, sonnet) is on that step before the count is called Proved.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
