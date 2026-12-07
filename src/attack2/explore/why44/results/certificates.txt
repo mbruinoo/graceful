@@ -1,0 +1,112 @@
+# PROOF.md C2a: python3 -B referee_why44_EE/cert.py --concrete 36 400  (rerun 7 Dec 2026)
+distinct (P,Q) candidates: 170923  |det| values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 21, 27]
+largest crossing point B over all candidate classes: m > 288.0
+  attained by ((Fraction(1, 5), Fraction(3, 5), Fraction(1, 2)), (Fraction(-3, 5), Fraction(-9, 5), Fraction(9, 1)), 8, 10, False)
+alive candidate classes: 44  distinct (P,Q): 22
+lcm of alive class moduli (in m): 90090
+  P=['1', '1', '2/3'] Q=['0', '-1', '-1']  m = 0 (mod 6)  valid beyond m > 3.0
+  P=['1', '1', '2/3'] Q=['-1', '0', '-2/3']  m = 1 (mod 6)  valid beyond m > 2.5
+  P=['1', '1', '2/3'] Q=['0', '-1', '-1']  m = 3 (mod 6)  valid beyond m > 3.0
+  P=['1', '1', '2/3'] Q=['-1', '0', '-2/3']  m = 4 (mod 6)  valid beyond m > 2.5
+  P=['1', '3/5', '4/5'] Q=['0', '-1', '-1']  m = 0 (mod 10)  valid beyond m > 3.3333333333333335
+  P=['3/5', '1', '4/5'] Q=['-3/5', '0', '-4/5']  m = 1 (mod 10)  valid beyond m > 3.5
+  P=['1/5', '1', '2/5'] Q=['1/5', '0', '2/5']  m = 4 (mod 10)  valid beyond m > 14.0
+  P=['1', '3/5', '4/5'] Q=['0', '-1', '-1']  m = 5 (mod 10)  valid beyond m > 5.0
+  P=['3/5', '1', '4/5'] Q=['-3/5', '0', '-4/5']  m = 6 (mod 10)  valid beyond m > 3.5
+  P=['1/5', '1', '2/5'] Q=['1/5', '0', '2/5']  m = 9 (mod 10)  valid beyond m > 9.0
+  P=['1', '3/7', '2/7'] Q=['0', '2/7', '-1/7']  m = 4 (mod 14)  valid beyond m > 18.0
+  P=['3/7', '5/7', '6/7'] Q=['-5/7', '-6/7', '-3/7']  m = 4 (mod 14)  valid beyond m > 18.0
+  P=['1', '3/7', '2/7'] Q=['0', '2/7', '-1/7']  m = 11 (mod 14)  valid beyond m > 11.0
+  P=['3/7', '5/7', '6/7'] Q=['-5/7', '-6/7', '-3/7']  m = 11 (mod 14)  valid beyond m > 11.0
+  P=['1/3', '1/3', '4/9'] Q=['1', '0', '1']  m = 0 (mod 18)  valid beyond m > 18.0
+  P=['5/9', '1/3', '2/9'] Q=['13/9', '2/3', '-2/9']  m = 1 (mod 18)  valid beyond m > 10.0
+  P=['5/9', '7/9', '8/9'] Q=['-7/9', '-8/9', '-4/9']  m = 5 (mod 18)  valid beyond m > 5.0
+  P=['1', '1/3', '4/9'] Q=['0', '0', '1/3']  m = 6 (mod 18)  valid beyond m > 24.0
+  P=['1/3', '1/3', '4/9'] Q=['0', '1', '4/3']  m = 6 (mod 18)  valid beyond m > 24.0
+  P=['1/3', '1/3', '4/9'] Q=['1', '0', '1']  m = 9 (mod 18)  valid beyond m > 9.0
+  P=['5/9', '1/3', '2/9'] Q=['13/9', '2/3', '-2/9']  m = 10 (mod 18)  valid beyond m > 10.0
+  P=['5/9', '7/9', '8/9'] Q=['-7/9', '-8/9', '-4/9']  m = 14 (mod 18)  valid beyond m > 3.2
+  P=['1', '1/3', '4/9'] Q=['0', '0', '1/3']  m = 15 (mod 18)  valid beyond m > 15.0
+  P=['1/3', '1/3', '4/9'] Q=['0', '1', '4/3']  m = 15 (mod 18)  valid beyond m > 15.0
+  P=['5/11', '3/11', '4/11'] Q=['1', '0', '1']  m = 0 (mod 22)  valid beyond m > 22.0
+  P=['9/11', '7/11', '10/11'] Q=['-10/11', '-9/11', '-5/11']  m = 6 (mod 22)  valid beyond m > 3.25
+  P=['3/11', '7/11', '2/11'] Q=['4/11', '13/11', '-1/11']  m = 6 (mod 22)  valid beyond m > 6.0
+  P=['3/11', '5/11', '4/11'] Q=['-2/11', '15/11', '12/11']  m = 8 (mod 22)  valid beyond m > 30.0
+  P=['5/11', '3/11', '4/11'] Q=['1', '0', '1']  m = 11 (mod 22)  valid beyond m > 11.0
+  P=['9/11', '7/11', '10/11'] Q=['-10/11', '-9/11', '-5/11']  m = 17 (mod 22)  valid beyond m > 3.25
+  P=['3/11', '7/11', '2/11'] Q=['4/11', '13/11', '-1/11']  m = 17 (mod 22)  valid beyond m > 6.0
+  P=['3/11', '5/11', '4/11'] Q=['-2/11', '15/11', '12/11']  m = 19 (mod 22)  valid beyond m > 19.0
+  P=['3/13', '7/13', '8/13'] Q=['5/13', '3/13', '9/13']  m = 7 (mod 26)  valid beyond m > 7.0
+  P=['9/13', '5/13', '2/13'] Q=['9/13', '5/13', '2/13']  m = 12 (mod 26)  valid beyond m > 12.0
+  P=['3/13', '7/13', '8/13'] Q=['5/13', '3/13', '9/13']  m = 20 (mod 26)  valid beyond m > 8.857142857142858
+  P=['9/13', '5/13', '2/13'] Q=['9/13', '5/13', '2/13']  m = 25 (mod 26)  valid beyond m > 7.666666666666667
+  P=['1/3', '3/5', '4/5'] Q=['0', '0', '0']  m = 0 (mod 30)  valid beyond m > 15.0
+  P=['7/15', '1/3', '4/15'] Q=['17/15', '2/3', '-1/15']  m = 4 (mod 30)  valid beyond m > 34.0
+  P=['1/5', '3/5', '8/15'] Q=['1/5', '3/5', '1/5']  m = 9 (mod 30)  valid beyond m > 9.0
+  P=['1/3', '3/5', '4/5'] Q=['0', '0', '0']  m = 15 (mod 30)  valid beyond m > 15.0
+  P=['7/15', '1/3', '4/15'] Q=['17/15', '2/3', '-1/15']  m = 19 (mod 30)  valid beyond m > 19.0
+  P=['1/5', '3/5', '8/15'] Q=['1/5', '3/5', '1/5']  m = 24 (mod 30)  valid beyond m > 7.333333333333333
+  P=['1/3', '3/7', '2/7'] Q=['2/3', '1', '0']  m = 7 (mod 42)  valid beyond m > 7.0
+  P=['1/3', '3/7', '2/7'] Q=['2/3', '1', '0']  m = 28 (mod 42)  valid beyond m > 14.0
+period checked: m in [289, 90379), mismatches with Theorem W formula: 0 []
+concrete m in [36,400]: mismatches (L>=33): []
+
+real	4m9.502s
+user	2m8.138s
+sys	0m0.260s
+
+# PROOF.md C2b/C3b: python3 -B cert2.py --concrete 4 500  (7 Dec 2026)
+systems: 324  |det| values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 21, 27]
+distinct candidates (P,Q) in the tight box: 19790
+largest crossing point over all candidate classes: B = 88  at ((Fraction(1, 2), Fraction(1, 3), Fraction(1, 4)), (Fraction(-1, 1), Fraction(-1, 3), Fraction(2, 1)), 4, 12, False)
+alive classes: 44  alive (P,Q): 22  lcm of their moduli: 90090
+  (a,b,c) = (1, 1, 2/3) m + (0, -1, -1),  m = 0 mod 6,  constant beyond m > 9
+  (a,b,c) = (1, 1, 2/3) m + (-1, 0, -2/3),  m = 1 mod 6,  constant beyond m > 7
+  (a,b,c) = (1, 1, 2/3) m + (0, -1, -1),  m = 3 mod 6,  constant beyond m > 9
+  (a,b,c) = (1, 1, 2/3) m + (-1, 0, -2/3),  m = 4 mod 6,  constant beyond m > 7
+  (a,b,c) = (1, 3/5, 4/5) m + (0, -1, -1),  m = 0 mod 10,  constant beyond m > 15
+  (a,b,c) = (3/5, 1, 4/5) m + (-3/5, 0, -4/5),  m = 1 mod 10,  constant beyond m > 11
+  (a,b,c) = (1/5, 1, 2/5) m + (1/5, 0, 2/5),  m = 4 mod 10,  constant beyond m > 14
+  (a,b,c) = (1, 3/5, 4/5) m + (0, -1, -1),  m = 5 mod 10,  constant beyond m > 15
+  (a,b,c) = (3/5, 1, 4/5) m + (-3/5, 0, -4/5),  m = 6 mod 10,  constant beyond m > 11
+  (a,b,c) = (1/5, 1, 2/5) m + (1/5, 0, 2/5),  m = 9 mod 10,  constant beyond m > 14
+  (a,b,c) = (1, 3/7, 2/7) m + (0, 2/7, -1/7),  m = 4 mod 14,  constant beyond m > 11
+  (a,b,c) = (3/7, 5/7, 6/7) m + (-5/7, -6/7, -3/7),  m = 4 mod 14,  constant beyond m > 25
+  (a,b,c) = (1, 3/7, 2/7) m + (0, 2/7, -1/7),  m = 11 mod 14,  constant beyond m > 11
+  (a,b,c) = (3/7, 5/7, 6/7) m + (-5/7, -6/7, -3/7),  m = 11 mod 14,  constant beyond m > 25
+  (a,b,c) = (1/3, 1/3, 4/9) m + (1, 0, 1),  m = 0 mod 18,  constant beyond m > 18
+  (a,b,c) = (5/9, 1/3, 2/9) m + (13/9, 2/3, -2/9),  m = 1 mod 18,  constant beyond m > 28
+  (a,b,c) = (5/9, 7/9, 8/9) m + (-7/9, -8/9, -4/9),  m = 5 mod 18,  constant beyond m > 23
+  (a,b,c) = (1, 1/3, 4/9) m + (0, 0, 1/3),  m = 6 mod 18,  constant beyond m > 15
+  (a,b,c) = (1/3, 1/3, 4/9) m + (0, 1, 4/3),  m = 6 mod 18,  constant beyond m > 24
+  (a,b,c) = (1/3, 1/3, 4/9) m + (1, 0, 1),  m = 9 mod 18,  constant beyond m > 18
+  (a,b,c) = (5/9, 1/3, 2/9) m + (13/9, 2/3, -2/9),  m = 10 mod 18,  constant beyond m > 28
+  (a,b,c) = (5/9, 7/9, 8/9) m + (-7/9, -8/9, -4/9),  m = 14 mod 18,  constant beyond m > 23
+  (a,b,c) = (1, 1/3, 4/9) m + (0, 0, 1/3),  m = 15 mod 18,  constant beyond m > 15
+  (a,b,c) = (1/3, 1/3, 4/9) m + (0, 1, 4/3),  m = 15 mod 18,  constant beyond m > 24
+  (a,b,c) = (5/11, 3/11, 4/11) m + (1, 0, 1),  m = 0 mod 22,  constant beyond m > 22
+  (a,b,c) = (3/11, 7/11, 2/11) m + (4/11, 13/11, -1/11),  m = 6 mod 22,  constant beyond m > 28
+  (a,b,c) = (9/11, 7/11, 10/11) m + (-10/11, -9/11, -5/11),  m = 6 mod 22,  constant beyond m > 29/3
+  (a,b,c) = (3/11, 5/11, 4/11) m + (-2/11, 15/11, 12/11),  m = 8 mod 22,  constant beyond m > 30
+  (a,b,c) = (5/11, 3/11, 4/11) m + (1, 0, 1),  m = 11 mod 22,  constant beyond m > 22
+  (a,b,c) = (3/11, 7/11, 2/11) m + (4/11, 13/11, -1/11),  m = 17 mod 22,  constant beyond m > 28
+  (a,b,c) = (9/11, 7/11, 10/11) m + (-10/11, -9/11, -5/11),  m = 17 mod 22,  constant beyond m > 29/3
+  (a,b,c) = (3/11, 5/11, 4/11) m + (-2/11, 15/11, 12/11),  m = 19 mod 22,  constant beyond m > 30
+  (a,b,c) = (3/13, 7/13, 8/13) m + (5/13, 3/13, 9/13),  m = 7 mod 26,  constant beyond m > 20
+  (a,b,c) = (9/13, 5/13, 2/13) m + (9/13, 5/13, 2/13),  m = 12 mod 26,  constant beyond m > 25
+  (a,b,c) = (3/13, 7/13, 8/13) m + (5/13, 3/13, 9/13),  m = 20 mod 26,  constant beyond m > 20
+  (a,b,c) = (9/13, 5/13, 2/13) m + (9/13, 5/13, 2/13),  m = 25 mod 26,  constant beyond m > 25
+  (a,b,c) = (1/3, 3/5, 4/5) m + (0, 0, 0),  m = 0 mod 30,  constant beyond m > 30
+  (a,b,c) = (7/15, 1/3, 4/15) m + (17/15, 2/3, -1/15),  m = 4 mod 30,  constant beyond m > 34
+  (a,b,c) = (1/5, 3/5, 8/15) m + (1/5, 3/5, 1/5),  m = 9 mod 30,  constant beyond m > 24
+  (a,b,c) = (1/3, 3/5, 4/5) m + (0, 0, 0),  m = 15 mod 30,  constant beyond m > 30
+  (a,b,c) = (7/15, 1/3, 4/15) m + (17/15, 2/3, -1/15),  m = 19 mod 30,  constant beyond m > 34
+  (a,b,c) = (1/5, 3/5, 8/15) m + (1/5, 3/5, 1/5),  m = 24 mod 30,  constant beyond m > 24
+  (a,b,c) = (1/3, 3/7, 2/7) m + (2/3, 1, 0),  m = 7 mod 42,  constant beyond m > 14
+  (a,b,c) = (1/3, 3/7, 2/7) m + (2/3, 1, 0),  m = 28 mod 42,  constant beyond m > 14
+full period m in [89, 90179): mismatches with Theorem W: 0 []
+concrete m in [4,500]: m where 'some candidate is a spiral deal' disagrees with the formula: []
+
+real	1m54.688s
+user	0m54.776s
+sys	0m0.019s
