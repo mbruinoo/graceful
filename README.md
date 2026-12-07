@@ -1238,8 +1238,11 @@ Theorem 13 is the case of one block with `ψ = δ`. *Blocks:* `{0}`;
 `d·[−h, h]` (with `d·δ_h`); `{±a, ±b, ±(a+b)}` (the 6-cycle
 `a → a+b → b → −a → −(a+b) → −b → a`); any disjoint union of blocks. No block
 has size 2 or 4. The punctured window `[−m, m] ∖ {0}` is a block for every
-`3 ≤ m ≤ 30` (a certificate for each `m`; **Conjecture:** for every
-`m ≥ 3`), so for those `m`: *if `S` has a deal on `m` edges and `T_0`, `T_1`
+`m ≥ 3` (**Proved**, Theorem PW: explicit translation pieces in each class
+of `m` mod 4, `src/attack2/explore/hairs45/REPORT.md`; referees AW and AY
+found no gap, AW with a second proof by generating functions that needs no
+small cases; literature for this statement not searched, not claimed new),
+so for every `m ≥ 3`: *if `S` has a deal on `m` edges and `T_0`, `T_1`
 have deals on the same number of edges, then `S + T_0 + 2m·T_1` has a
 deal.* With Skolem triples (Classical) the copies split in steps of 6, e.g.
 `{2^{6+6α}, 3^{4(25−α)}}` has a deal for `α = 0, 1, 6, 7, …, 24, 25`
@@ -1458,6 +1461,24 @@ spider `2^k` has no α-labelling for `k = 3, 4, 5`, own brute force
 this); Barrientos–Minion, pendant copies of `P_3` for the weaker
 ρ-labellings; Dumitru–Nacu 2026, many leaves around fixed legs. Not claimed
 new.
+
+**Theorem LB (legs of length 4 and 5; Proved).** For `L = 4` and `L = 5`
+and every offset `m ≥ 0` there is a top block of `k = 2m+2` legs and of
+`k = 2m+3` legs of length `L`. So, as in Corollary 15.5: any graceful tree
+with `m` edges, plus `2m+2` or `2m+3` legs of length 4 (or of length 5) at
+the vertex labelled 0, is graceful.
+*Picture.* Cut the labels `m+1 … m+Lk` into `L` bands of `k`. `2m` legs
+zigzag between the bands in fixed columns `(r, σ(r))`, with lengths dropping
+by exactly `k` per step; `σ` is the punctured-window permutation of Theorem
+PW. The remaining `k − 2m` legs (two or three) are a small explicit gadget
+that fills the leftover columns. For `m ≥ 3` the blocks are explicit; for
+`m ≤ 2` they are stored certificates (`scan_L4.out`, `scan_L5.out`).
+*Refereeing:* helper's proof in `src/attack2/explore/hairs45/REPORT.md`;
+referees AW (`referee_hairs45_AW`, blocks rebuilt for `3 ≤ m ≤ 400`, gadgets
+checked symbolically in `m`) and AY (`referee_hairs45_AY`, `3 ≤ m ≤ 300`)
+found no gap, each with its own code. Literature not searched; not claimed
+new. *Observation:* for `L = 4` (`m ≤ 5`) and `L = 5` (`m ≤ 4`) search found
+a block for every `k` tried from `2m+1` to about `2m+12`.
 
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in

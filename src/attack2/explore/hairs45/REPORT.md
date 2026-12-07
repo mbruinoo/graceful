@@ -227,3 +227,5 @@ Fattening the offset-0 deals with `h = m` gives `k = (2m+1)K` for every `m ≥ 0
 3. Small cases left by the chain proof are m = 3, 4, 5, 6 only. The referee's generating-function proof (`referee_hairs45_AW/pw_ref.py`) needs no small cases: valid for every m ≥ 3.
 4. "Conjecture P" means the unnamed conjecture after Theorem 13A in the README ("a block for every 3 ≤ m ≤ 30 … Conjecture: for every m ≥ 3").
 5. Literature for PW (a permutation with prescribed distinct displacements; compare Skolem/Langford sequences, orthomorphisms) not yet searched: no novelty claim.
+
+**Status after second referee (AY, 7 Dec): no gap found by either referee. Theorems PW and LB are Proved; entered in README §13 and §15.**
