@@ -13,6 +13,7 @@ e = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 tl = float(sys.argv[4]) if len(sys.argv) > 4 else 60
 k = 2 * m + 1 + s; n = 2 * m + 1 - s + e
 lo, hi = m + 1, m + 3 * k
+CPS = '--cp' in sys.argv
 
 
 def extra(M, x, L2, L3, s2, s3):
@@ -24,6 +25,13 @@ def extra(M, x, L2, L3, s2, s3):
         M.Add(x[i][1] >= x0 + 1).OnlyEnforceIf(core[i]); M.Add(x[i][1] <= x0 + n).OnlyEnforceIf(core[i])
         M.Add(L3[i] >= y0 + 1).OnlyEnforceIf(core[i]); M.Add(L3[i] <= y0 + n).OnlyEnforceIf(core[i])
         M.Add(L2[i] >= z0 + 1).OnlyEnforceIf(core[i]); M.Add(L2[i] <= z0 + n).OnlyEnforceIf(core[i])
+        if CPS:
+            # core c - x0 - y0 - (n+1) and a - x0 - z0 - (n+1) lie in [-m, m] minus the central comb
+            okv = [t for t in range(-m, m + 1) if not (abs(t) <= s - 1 and (t - s + 1) % 2 == 0)]
+            u = M.NewIntVar(-3 * hi, 3 * hi, ""); w = M.NewIntVar(-3 * hi, 3 * hi, "")
+            M.Add(u == x[i][2] - x0 - y0 - (n + 1)); M.Add(w == x[i][0] - x0 - z0 - (n + 1))
+            uu = M.NewIntVarFromDomain(cp_model.Domain.FromValues(okv), ""); ww = M.NewIntVarFromDomain(cp_model.Domain.FromValues(okv), "")
+            M.Add(u == uu).OnlyEnforceIf(core[i]); M.Add(w == ww).OnlyEnforceIf(core[i])
     extra.v = (x0, y0, z0, core)
 
 

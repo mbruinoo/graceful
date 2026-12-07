@@ -66,7 +66,9 @@ def changes(M, T, names, V):
 def run(m, k, tl=60, seed=0, minruns=False, workers=8, extra=None):
     M, b, c, a, p, q, T = model(m, k, extra)
     V = range(m + 1, m + 3 * k + 1)
-    if minruns:
+    if minruns == 2:
+        M.Minimize(sum(changes(M, T, "X", V)) + sum(changes(M, T, "Z", V)))
+    elif minruns:
         M.Minimize(sum(changes(M, T, "XYZ", V)) + sum(changes(M, T, "Z23", V)))
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = tl
     S.parameters.num_workers = workers; S.parameters.random_seed = seed
@@ -84,7 +86,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("m", type=int); ap.add_argument("k", type=int)
     ap.add_argument("--time", type=float, default=60); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--minruns", action="store_true"); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--minruns", type=int, default=0); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--xbottom", action="store_true"); ap.add_argument("--l3bottom", action="store_true")
     A = ap.parse_args()
     def ex(M, b, c, a, p, q, T):
