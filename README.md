@@ -1785,8 +1785,11 @@ exceptional trees (`zero/REPORT.md`). Sampled by local search with every
 witness verified (`urem/`, `verify.py`; "undecided" = time limit, not a
 failure): random Prüfer trees with a random leaf, 2000 of 2000 at 20
 vertices, 928 of 928 at 25, 149 of 150 at 30 (1 undecided); the
-exceptional family (failing `D′` end plus one leaf) 533 of 535 up to 28
-vertices (2 undecided).
+exceptional family (failing `D′` end plus one leaf) 534 of 535 up to 28
+vertices (1 undecided at 400 s). In that family (exact search, up to 14
+vertices) the new bracket never has length 1, `m−1` or `m`, and no single
+length works throughout: length 2 fails for 4 of 35 members, length 3 for
+one (`D′(6,3,0)`).
 
 **Which vertices can carry 0** (`src/attack2/explore/zero/REPORT.md` §2
 with the wording of referees `referee_zero_BJ`, `referee_zero_BM`, who

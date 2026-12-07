@@ -16,8 +16,3 @@ n=10: placements 23576; by core size: 2:2148 5:1314 6:1256 7:1964 8:3688 9:5648 
 n=11: placements 155632; by core size: 2:6826 5:4294 6:4478 7:6676 8:13584 9:22416 10:38566 11:58792; trees 235; smallest core per tree: 2:235
 n=12: placements 1112032; by core size: 2:21580 5:13886 6:15688 7:22336 8:47742 9:81586 10:153148 11:287456 12:468610; trees 551; smallest core per tree: 2:547 5:3 6:1; seed sets of the non-buildable trees: {1,2,}x3 {3,4,5,6,}x1
 n=13: placements 8733628; by core size: 2:69270 5:45234 6:54598 7:74644 8:164512 9:286940 10:559306 11:1121662 12:2236470 13:4120992; trees 1301; smallest core per tree: 2:1290 5:8 6:3; seed sets of the non-buildable trees: {1,2,}x8 {3,6,}x3
-n=14: placements 73547332; by core size: 2:221404 5:146408 6:187534 7:247232 8:557746 9:986702 10:1963096 11:4057166 12:8624810 13:18827056 14:37728178; trees 3159; smallest core per tree: 2:3122 5:29 6:7 7:1; seed sets of the non-buildable trees: {}x1 {1,2,}x29 {3,6,}x6 {3,4,5,6,}x1
-
-real	16m32.356s
-user	14m30.590s
-sys	0m8.997s

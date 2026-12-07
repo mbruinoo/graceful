@@ -22,7 +22,7 @@ int main(int argc, char **argv) {
         for (size_t h = 0; h < q.size(); h++) { int u = q[h]; if (u != w) ord[cnt++] = u; for (int t : adj[u]) if (!seen[t]) { seen[t] = true; par[t] = u; q.push_back(t); } }
         nodes = 0; tout = false; bool ok = false;
         // try v's edge length R from long to short and both sides; X = label of v, Y = label of w
-        for (int r = m; r >= 1 && !ok && !tout; r--) for (int x = 0; x <= m && !ok && !tout; x++) for (int s = -1; s <= 1 && !ok && !tout; s += 2) { int y = x + s * r; if (y < 0 || y > m) continue;
+        int RHI = getenv("RHI") ? atoi(getenv("RHI")) : m, RLO = getenv("RLO") ? atoi(getenv("RLO")) : 1; for (int r = min(m, RHI); r >= RLO && !ok && !tout; r--) for (int x = 0; x <= m && !ok && !tout; x++) for (int s = -1; s <= 1 && !ok && !tout; s += 2) { int y = x + s * r; if (y < 0 || y > m) continue;
             // quick necessary count: exactly m - r other edges must pass over x, so x needs room: labels on both sides
             X = x; R = r; lab[v] = x; lab[w] = y; usedL = (1ULL << x) | (1ULL << y); usedD = 1ULL << r; if (rec(0)) ok = true; }
         printf("%d %d %s %llu", v, n, ok ? "yes" : tout ? "timeout" : "no", nodes); if (ok) { printf(" labels"); for (int i = 0; i < n; i++) printf(" %d", lab[i]); } printf("\n"); fflush(stdout); }
