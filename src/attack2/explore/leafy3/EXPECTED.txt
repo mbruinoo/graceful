@@ -16,3 +16,10 @@ most two runs to n = 20; first three-run tree, if any, beyond 20. Two-run trees 
 star and spider skeletons with a hard vertex carrying >= 3 big arms (few skip-leaves); features
 alone (type, hard count, skeleton diameter) will not separate one from two runs cleanly: the
 decisive quantity will be a leaf-deficit like Theorem D's beta + k >= 2M + 1.
+Read pass 1 at n = 18 (before 19, 20 were read): 826 caterpillars, 2607 one run, 12 two runs, and ONE
+tree needing three runs: centre with 1 leaf and four arms of 3 leaves (S1;3,3,3,3). My expectation
+"<= 2 runs to n = 20" was wrong already at 18.
+
+== Pass 2 (coarse): star skeletons, n = 8 .. 22, least runs (K = 3) ==
+Expected: the number of runs grows with the arms when beta = 1: S1;3^k needs about k-1 runs, so no
+bound on runs even for star skeletons. With beta >= 2 or a small arm, one run nearly always.

@@ -1,0 +1,1052 @@
+(((()())())(())())(((())()())(())(())()) runs=1 states=56569 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbababaa
+(((()())())(())())(((())()())(())()()()) runs=1 states=60924 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbbbaaaba
+(((()())())(())())(((())()())()()()()()) runs=1 states=24643 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbbbbaaab
+(((()())())(())())(((())())((())())()()) runs=1 states=29233 TBBTT|run1 placement=2-3 2-4 1-4 0-4 0-5 0-6 gap=4 r=2 word=aabaaaabbabba
+(((()())())(())())(((())())(()()()())()) runs=1 states=17888 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbaabaaaa
+(((()())())(())())(((())())(()()())()()) runs=1 states=30886 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbbaabaaa
+(((()())())(())())(((())())(()())(())()) runs=1 states=81001 TTBBTTBB|run1 placement=4-5 4-6 4-7 3-7 2-7 2-8 2-9 1-9 0-9 gap=7 r=3 word=aabaabaaba
+(((()())())(())())(((())())(()())()()()) runs=1 states=46484 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbbbaabaa
+(((()())())(())())(((())())(())(())()()) runs=1 states=111621 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=4 r=3 word=baabbbaababb
+(((()())())(())())(((())())(())()()()()) runs=1 states=64378 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbbbbaaba
+(((()())())(())())(((())())()()()()()()) runs=1 states=20563 BTTBB|run1 placement=3-4 2-4 2-5 2-6 1-6 0-6 gap=3 r=2 word=bbabbbbbbbaab
+(((()())())()()()()()()()())(((())())()) runs=0 states=7940 TTBBTTTTTTTTTBBTTB
+(((()())())()()()()()()())(((()())())()) runs=0 states=7392 TTBBTTTTTTTTBBTTBB
+(((()())())()()()()()()())(((())()())()) runs=0 states=8956 TTBBTTTTTTTTBBTTTB
+(((()())())()()()()()()())(((())())()()) runs=0 states=9848 TTBBTTTTTTTTBBBTTB
+(((()())())()()()()()())(((()())())()()) runs=0 states=9112 TTBBTTTTTTTBBBTTBB
+(((()())())()()()()()())(((())(())())()) runs=1 states=20499 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbaaaaaaabbaa
+(((()())())()()()()()())(((())()()())()) runs=0 states=9668 TTBBTTTTTTTBBTTTTB
+(((()())())()()()()()())(((())()())()()) runs=0 states=11096 TTBBTTTTTTTBBBTTTB
+(((()())())()()()()()())(((())())(())()) runs=1 states=20427 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=2 r=2 word=bbabbbbbbbaabb
+(((()())())()()()()()())(((())())()()()) runs=0 states=11232 TTBBTTTTTTTBBBBTTB
+(((()())())()()()()())(((()())())()()()) runs=0 states=10208 TTBBTTTTTTBBBBTTBB
+(((()())())()()()()())(((())(())()())()) runs=1 states=30877 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaaaaabbaa
+(((()())())()()()()())(((())(())())()()) runs=1 states=24985 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaaaaabbaa
+(((()())())()()()()())(((())()()()())()) runs=0 states=9976 TTBBTTTTTTBBTTTTTB
+(((()())())()()()()())(((())()()())()()) runs=0 states=11848 TTBBTTTTTTBBBTTTTB
+(((()())())()()()()())(((())()())(())()) runs=1 states=24729 BTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 0-6 gap=2 r=2 word=bbabbbbbbaabb
+(((()())())()()()()())(((())()())()()()) runs=0 states=12404 TTBBTTTTTTBBBBTTTB
+(((()())())()()()()())(((())())(()())()) runs=1 states=19646 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbbaaabbabb
+(((()())())()()()()())(((())())(())()()) runs=1 states=31630 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=2 r=2 word=bbbabbbbbbaabb
+(((()())())()()()()())(((())())()()()()) runs=0 states=12008 TTBBTTTTTTBBBBBTTB
+(((()())())()()()())(((()())())()()()()) runs=0 states=10620 TTBBTTTTTBBBBBTTBB
+(((()())())()()()())(((())(())(())())()) runs=1 states=29777 TBBBBTTBBBB|run1 placement=8-9 8-10 7-10 6-10 5-10 4-10 4-11 4-12 3-12 2-12 1-12 0-12 gap=5 r=6 word=babbaba
+(((()())())()()()())(((())(())()()())()) runs=1 states=41547 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbaaaaabbaa
+(((()())())()()()())(((())(())()())()()) runs=1 states=37149 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaaaabbaa
+(((()())())()()()())(((())(())())(())()) runs=1 states=30071 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbaaabbbaba
+(((()())())()()()())(((())(())())()()()) runs=1 states=27249 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaaaabbaa
+(((()())())()()()())(((())()()()()())()) runs=0 states=9804 TTBBTTTTTBBTTTTTTB
+(((()())())()()()())(((())()()()())()()) runs=0 states=11974 TTBBTTTTTBBBTTTTTB
+(((()())())()()()())(((())()()())(())()) runs=1 states=27561 BTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 0-7 gap=2 r=2 word=bbabbbbbaabb
+(((()())())()()()())(((())()()())()()()) runs=0 states=12894 TTBBTTTTTBBBBTTTTB
+(((()())())()()()())(((())()())(()())()) runs=1 states=22504 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbaaabbbabb
+(((()())())()()()())(((())()())(())()()) runs=1 states=37048 BTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 0-6 gap=2 r=2 word=bbbabbbbbaabb
+(((()())())()()()())(((())()())()()()()) runs=0 states=12844 TTBBTTTTTBBBBBTTTB
+(((()())())()()()())(((())())((())())()) runs=1 states=16383 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbaaabbabba
+(((()())())()()()())(((())())(()()())()) runs=1 states=17202 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbaaabbabbb
+(((()())())()()()())(((())())(()())()()) runs=1 states=29474 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbaaaabbabb
+(((()())())()()()())(((())())(())(())()) runs=1 states=40055 TTBBBBTTBB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 2-10 2-11 1-11 0-11 gap=9 r=3 word=aabaabab
+(((()())())()()()())(((())())(())()()()) runs=1 states=41929 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=2 r=2 word=bbbbabbbbbaabb
+(((()())())()()()())(((())())()()()()()) runs=0 states=11753 TBBTTTTTTBBBBBTTBB
+(((()())())()()())(((())(())(())()())()) runs=1 states=50398 TBBBTBBBBBT|run1 placement=8-9 8-10 7-10 6-10 5-10 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=6 r=5 word=babbaba
+(((()())())()()())(((())(())(())())()()) runs=1 states=31622 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=1 r=4 word=bbbaabbbbababba
+(((()())())()()())(((())(())()()()())()) runs=1 states=50689 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbaaaabbaa
+(((()())())()()())(((())(())()()())()()) runs=1 states=48829 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbaaaabbaa
+(((()())())()()())(((())(())()())(())()) runs=1 states=41211 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=aabaaabbbbaba
+(((()())())()()())(((())(())()())()()()) runs=1 states=39473 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbaaaabbaa
+(((()())())()()())(((())(())())(()())()) runs=1 states=24121 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=aabaaabbbabba
+(((()())())()()())(((())(())())(())()()) runs=1 states=42238 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=aabaaaabbbaba
+(((()())())()()())(((())(())())()()()()) runs=1 states=27325 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbaaaabbaa
+(((()())())()()())(((())()()()()()())()) runs=0 states=9100 TTBBTTTTBBTTTTTTTB
+(((()())())()()())(((())()()()()())()()) runs=0 states=11380 TTBBTTTTBBBTTTTTTB
+(((()())())()()())(((())()()()())(())()) runs=1 states=28428 BTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=2 word=bbabbbbaabb
+(((()())())()()())(((())()()()())()()()) runs=0 states=12554 TTBBTTTTBBBBTTTTTB
+(((()())())()()())(((())()()())(()())()) runs=1 states=23173 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=aabaaabbbbabb
+(((()())())()()())(((())()()())(())()()) runs=1 states=39676 BTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 0-7 gap=2 r=2 word=bbbabbbbaabb
+(((()())())()()())(((())()()())()()()()) runs=0 states=14832 TBBBBTTTTTBBBBTTBB
+(((()())())()()())(((())()())((())())()) runs=1 states=22684 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbaaabbabbba
+(((()())())()()())(((())()())(()()())()) runs=1 states=18140 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=aabaaabbbabbb
+(((()())())()()())(((())()())(()())()()) runs=1 states=31684 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=aabaaaabbbabb
+(((()())())()()())(((())()())(())(())()) runs=1 states=44665 TTTBBBBTTB|run1 placement=5-6 5-7 5-8 5-9 4-9 3-9 2-9 1-9 1-10 1-11 0-11 gap=9 r=4 word=abaaabab
+(((()())())()()())(((())()())(())()()()) runs=1 states=46867 BTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 0-6 gap=2 r=2 word=bbbbabbbbaabb
+(((()())())()()())(((())()())()()()()()) runs=0 states=13225 TBBBTTTTTTBBBBTTBB
+(((()())())()()())(((())())((())())()()) runs=1 states=23560 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbaaaabbabba
+(((()())())()()())(((())())(()()()())()) runs=1 states=14724 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbaaabbabbbb
+(((()())())()()())(((())())(()()())()()) runs=1 states=25384 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbaaaabbabbb
+(((()())())()()())(((())())(()())(())()) runs=1 states=55306 TTBBBTTBB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 2-9 2-10 1-10 0-10 gap=8 r=3 word=aabaabaab
+(((()())())()()())(((())())(()())()()()) runs=1 states=36574 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aabaaaaabbaabba
+(((()())())()()())(((())())(())(())()()) runs=1 states=61210 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=2 r=4 word=bbbaabbabbaab
+(((()())())()()())(((())())(())()()()()) runs=1 states=49561 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=2 r=2 word=bbbbbabbbbaabb
+(((()())())()()())(((())())()()()()()()) runs=0 states=11067 TBBTTTTTTTBBBBTTBB
+(((()())())()())(((())(())(())(())())()) runs=1 states=31526 TBBBTTBBBBBT|run1 placement=8-9 8-10 7-10 6-10 5-10 5-11 5-12 4-12 3-12 2-12 1-12 0-12 0-13 gap=6 r=5 word=abbaba
+(((()())())()())(((())(())(())()()())()) runs=1 states=75010 TBBBTTBBBBBB|run1 placement=9-10 9-11 8-11 7-11 6-11 6-12 6-13 5-13 4-13 3-13 2-13 1-13 0-13 gap=7 r=5 word=abbaba
+(((()())())()())(((())(())(())()())()()) runs=1 states=57179 TBBBTTTBBBBB|run1 placement=8-9 8-10 7-10 6-10 5-10 5-11 5-12 5-13 4-13 3-13 2-13 1-13 0-13 gap=6 r=5 word=abbaba
+(((()())())()())(((())(())(())())(())()) runs=1 states=131333 TTBTBBB|run1 placement=4-5 4-6 4-7 3-7 3-8 2-8 1-8 0-8 gap=4 r=4 word=baaaababaab
+(((()())())()())(((())(())(())())()()()) runs=1 states=34863 TBBBTTTTBBBB|run1 placement=7-8 7-9 6-9 5-9 4-9 4-10 4-11 4-12 4-13 3-13 2-13 1-13 0-13 gap=5 r=5 word=abbaba
+(((()())())()())(((())(())()()()()())()) runs=1 states=55932 BBBBBBT|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=6 r=2 word=babbaaabbaa
+(((()())())()())(((())(())()()()())()()) runs=1 states=56611 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbbaaabbaa
+(((()())())()())(((())(())()()())(())()) runs=1 states=51811 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbbbbaba
+(((()())())()())(((())(())()()())()()()) runs=1 states=48975 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbbaaabbaa
+(((()())())()())(((())(())()())(()())()) runs=1 states=38971 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbabbbbabbabbaa
+(((()())())()())(((())(())()())(())()()) runs=1 states=58202 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaabbbbaba
+(((()())())()())(((())(())()())()()()()) runs=1 states=37269 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbbaaabbaa
+(((()())())()())(((())(())())((())())()) runs=1 states=26285 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaabaaabbaa
+(((()())())()())(((())(())())(()()())()) runs=1 states=22811 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbabbbabbabbaaa
+(((()())())()())(((())(())())(()())()()) runs=1 states=40283 TTBBTTBB|run1 placement=4-5 4-6 4-7 3-7 2-7 2-8 2-9 1-9 0-9 gap=7 r=3 word=aabaaabaab
+(((()())())()())(((())(())())(())(())()) runs=1 states=38334 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabbababaa
+(((()())())()())(((())(())())(())()()()) runs=1 states=52117 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaaabbbaba
+(((()())())()())(((())(())())()()()()()) runs=1 states=25073 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbbaaabbaa
+(((()())())()())(((())()()()()()()())()) runs=0 states=7836 TTBBTTTBBTTTTTTTTB
+(((()())())()())(((())()()()()()())()()) runs=0 states=10008 TTBBTTTBBBTTTTTTTB
+(((()())())()())(((())()()()()())(())()) runs=1 states=26872 BTTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=2 word=bbabbbaabb
+(((()())())()())(((())()()()()())()()()) runs=0 states=14569 TBBBBBBTTTTBBBTTBB
+(((()())())()())(((())()()()())(()())()) runs=1 states=23712 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbbbbabb
+(((()())())()())(((())()()()())(())()()) runs=1 states=38684 BTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=2 word=bbbabbbaabb
+(((()())())()())(((())()()()())()()()()) runs=0 states=14447 TBBBBBTTTTTBBBTTBB
+(((()())())()())(((())()()())((())())()) runs=1 states=22292 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbabbbba
+(((()())())()())(((())()()())(()()())()) runs=1 states=19060 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbbbabbb
+(((()())())()())(((())()()())(()())()()) runs=1 states=33438 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaabbbbabb
+(((()())())()())(((())()()())(())(())()) runs=1 states=36834 TBTTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbbabbabbaa
+(((()())())()())(((())()()())(())()()()) runs=1 states=47339 BTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 0-7 gap=2 r=2 word=bbbbabbbaabb
+(((()())())()())(((())()()())()()()()()) runs=0 states=13412 TBBBBTTTTTTBBBTTBB
+(((()())())()())(((())()())((())()())()) runs=1 states=17007 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbbabbba
+(((()())())()())(((())()())((())())()()) runs=1 states=31632 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaabbabbba
+(((()())())()())(((())()())(()()()())()) runs=1 states=15076 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbbabbbb
+(((()())())()())(((())()())(()()())()()) runs=1 states=26366 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaabbbabbb
+(((()())())()())(((())()())(()())(())()) runs=1 states=48828 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=1 r=4 word=bbbaabbabaabaa
+(((()())())()())(((())()())(()())()()()) runs=1 states=39732 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaaabbbabb
+(((()())())()())(((())()())(())(())()()) runs=1 states=61409 TBTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbbbabbabbaa
+(((()())())()())(((())()())(())()()()()) runs=1 states=52012 BTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 0-6 gap=2 r=2 word=bbbbbabbbaabb
+(((()())())()())(((())()())()()()()()()) runs=0 states=11743 TBBBTTTTTTTBBBTTBB
+(((()())())()())(((())())((())())(())()) runs=1 states=34077 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=1 r=4 word=bbbaabbabaabaab
+(((()())())()())(((())())((())())()()()) runs=1 states=28133 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaaabbabba
+(((()())())()())(((())())(()()()()())()) runs=1 states=11774 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaabbabbbbb
+(((()())())()())(((())())(()()()())()()) runs=1 states=20502 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaabbabbbb
+(((()())())()())(((())())(()()())(())()) runs=1 states=45244 TTTBBTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=4 word=abaabaaaba
+(((()())())()())(((())())(()()())()()()) runs=1 states=30746 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaaabbabbb
+(((()())())()())(((())())(()())(()())()) runs=1 states=29173 TTTBBTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=4 word=abaabaabaa
+(((()())())()())(((())())(()())(())()()) runs=1 states=81522 TTBB|run1 placement=2-3 2-4 2-5 1-5 0-5 gap=2 r=4 word=bbbaabbabaabaa
+(((()())())()())(((())())(()())()()()()) runs=1 states=43078 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbaaaaaabbabb
+(((()())())()())(((())())(())(())(())()) runs=1 states=44099 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=2 r=4 word=bbbaabbababaa
+(((()())())()())(((())())(())(())()()()) runs=1 states=87141 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbbbabbabbaa
+(((()())())()())(((())())(())()()()()()) runs=1 states=52684 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=2 r=2 word=bbbbbbabbbaabb
+(((()())())()())(((())())()()()()()()()) runs=0 states=9743 TBBTTTTTTTTBBBTTBB
+(((()())())())(((())(())(())(())()())()) runs=1 states=53570 TBTBBB|run1 placement=4-5 4-6 3-6 3-7 2-7 1-7 0-7 gap=3 r=5 word=bbbababbabab
+(((()())())())(((())(())(())(())())()()) runs=1 states=25259 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaababaabaabb
+(((()())())())(((())(())(())()()()())()) runs=1 states=89441 TBBTBBBBBBBT|run1 placement=9-10 9-11 8-11 7-11 7-12 6-12 5-12 4-12 3-12 2-12 1-12 0-12 0-13 gap=8 r=4 word=abbaba
+(((()())())())(((())(())(())()()())()()) runs=1 states=57301 TBTTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 0-7 gap=4 r=4 word=aababaabaabb
+(((()())())())(((())(())(())()())(())()) runs=1 states=196087 TTBTBBB|run1 placement=4-5 4-6 4-7 3-7 3-8 2-8 1-8 0-8 gap=4 r=4 word=baaaaababab
+(((()())())())(((())(())(())()())()()()) runs=1 states=40768 TBTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 gap=4 r=4 word=aababaabaaabb
+(((()())())())(((())(())(())())(()())()) runs=1 states=90530 TTBTBBB|run1 placement=4-5 4-6 4-7 3-7 3-8 2-8 1-8 0-8 gap=4 r=4 word=baaaabaabab
+(((()())())())(((())(())(())())(())()()) runs=1 states=166717 TTBTBBBB|run1 placement=5-6 5-7 5-8 4-8 4-9 3-9 2-9 1-9 0-9 gap=5 r=4 word=baaaababab
+(((()())())())(((())(())(())())()()()()) runs=1 states=29516 TBBTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 3-9 2-9 1-9 0-9 0-10 gap=5 r=4 word=abbabaaaa
+(((()())())())(((())(())()()()()()())()) runs=1 states=54526 BBBBBBBT|run1 placement=7-8 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=7 r=2 word=babbaabbaa
+(((()())())())(((())(())()()()()())()()) runs=1 states=57584 BBBBBBT|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=6 r=2 word=babbbaabbaa
+(((()())())())(((())(())()()()())(())()) runs=1 states=51733 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbbbbbaba
+(((()())())())(((())(())()()()())()()()) runs=1 states=52472 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbbbaabbaa
+(((()())())())(((())(())()()())(()())()) runs=1 states=129789 TBBTTBBBTTTB|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 3-10 2-10 1-10 1-11 1-12 1-13 0-13 gap=5 r=4 word=aabaab
+(((()())())())(((())(())()()())(())()()) runs=1 states=62774 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbbbbaba
+(((()())())())(((())(())()()())()()()()) runs=1 states=42625 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbbbaabbaa
+(((()())())())(((())(())()())((())())()) runs=1 states=32347 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaabaabbaa
+(((()())())())(((())(())()())(()()())()) runs=1 states=80991 TBBTTBBBTTB|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 3-10 2-10 1-10 1-11 1-12 0-12 gap=5 r=4 word=aabaaab
+(((()())())())(((())(())()())(()())()()) runs=1 states=44865 TTBTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=baabbbaabb
+(((()())())())(((())(())()())(())(())()) runs=1 states=47714 TTBTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=baabbbabba
+(((()())())())(((())(())()())(())()()()) runs=1 states=61949 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaabbbbaba
+(((()())())())(((())(())()())()()()()()) runs=1 states=31471 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbbbaabbaa
+(((()())())())(((())(())())((())()())()) runs=1 states=23622 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaabaabbaa
+(((()())())())(((())(())())((())())()()) runs=1 states=35036 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaabaabbaa
+(((()())())())(((())(())())(()()()())()) runs=2 states=102280 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaabbba|run2 placement=1-2 5-7 6-9 5-9 4-9 2-8 2-9 2-10 3-12 1-11 1-12 0-12 0-13 gap=5 r=5 word=abbbba
+(((()())())())(((())(())())(()()())()()) runs=1 states=45460 TTTBTBB|run1 placement=3-4 3-5 3-6 3-7 2-7 2-8 1-8 0-8 gap=3 r=5 word=bbbaababaaa
+(((()())())())(((())(())())(()())(())()) runs=1 states=47730 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=1 r=4 word=bbbaabbaababaa
+(((()())())())(((())(())())(()())()()()) runs=1 states=40528 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=baabbbbaabb
+(((()())())())(((())(())())(())(())()()) runs=1 states=60910 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=baabbbbabba
+(((()())())())(((())(())())(())()()()()) runs=1 states=52004 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaaabbbaba
+(((()())())())(((())(())())()()()()()()) runs=1 states=20883 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbbbaabbaa
+(((()())())())(((())()()()()()()()())()) runs=0 states=6008 TTBBTTBBTTTTTTTTTB
+(((()())())())(((())()()()()()()())()()) runs=0 states=11078 TBBBBBBBBTTTBBTTBB
+(((()())())())(((())()()()()()())(())()) runs=1 states=22624 BTTTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=2 r=2 word=bbabbaabb
+(((()())())())(((())()()()()()())()()()) runs=0 states=12220 TBBBBBBBTTTTBBTTBB
+(((()())())())(((())()()()()())(()())()) runs=1 states=20000 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbbbbbabb
+(((()())())())(((())()()()()())(())()()) runs=1 states=33399 BTTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=2 word=bbbabbaabb
+(((()())())())(((())()()()()())()()()()) runs=0 states=12485 TBBBBBBTTTTTBBTTBB
+(((()())())())(((())()()()())((())())()) runs=1 states=19439 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbabbbbba
+(((()())())())(((())()()()())(()()())()) runs=1 states=16549 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbbbbabbb
+(((()())())())(((())()()()())(()())()()) runs=1 states=29159 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbbbbabb
+(((()())())())(((())()()()())(())(())()) runs=1 states=34080 TBTTTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=3 word=bbbabbabaa
+(((()())())())(((())()()()())(())()()()) runs=1 states=42191 BTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=2 word=bbbbabbaabb
+(((()())())())(((())()()()())()()()()()) runs=0 states=12008 TBBBBBTTTTTTBBTTBB
+(((()())())())(((())()()())((())()())()) runs=1 states=19219 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbbabbbba
+(((()())())())(((())()()())((())())()()) runs=1 states=28194 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbabbbba
+(((()())())())(((())()()())(()()()())()) runs=1 states=13414 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbbbabbbb
+(((()())())())(((())()()())(()()())()()) runs=1 states=23648 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbbbabbb
+(((()())())())(((())()()())(()())(())()) runs=1 states=47105 TTBTTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 0-8 gap=4 r=3 word=baabbbabbaa
+(((()())())())(((())()()())(()())()()()) runs=1 states=35858 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaabbbbabb
+(((()())())())(((())()()())(())(())()()) runs=1 states=58075 TBTTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbbbabbabaa
+(((()())())())(((())()()())(())()()()()) runs=1 states=48004 BTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 0-7 gap=2 r=2 word=bbbbbabbaabb
+(((()())())())(((())()()())()()()()()()) runs=0 states=10948 TBBBBTTTTTTTBBTTBB
+(((()())())())(((())()())((())()())()()) runs=1 states=21895 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbbabbba
+(((()())())())(((())()())((())())(())()) runs=1 states=44602 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=1 r=4 word=bbbaabbaaababaa
+(((()())())())(((())()())((())())()()()) runs=1 states=34578 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaabbabbba
+(((()())())())(((())()())(()()()()())()) runs=1 states=10654 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbbabbbbb
+(((()())())())(((())()())(()()()())()()) runs=1 states=18787 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbbabbbb
+(((()())())())(((())()())(()()())(())()) runs=1 states=37624 TTBTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 gap=4 r=3 word=baabbbabbaaa
+(((()())())())(((())()())(()()())()()()) runs=1 states=28470 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaabbbabbb
+(((()())())())(((())()())(()())(()())()) runs=1 states=24258 TTBTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 gap=4 r=3 word=baabbbaabbaa
+(((()())())())(((())()())(()())(())()()) runs=1 states=78923 TBBTT|run1 placement=2-3 2-4 1-4 0-4 0-5 0-6 gap=1 r=4 word=bbbabbabaabaa
+(((()())())())(((())()())(()())()()()()) runs=1 states=39975 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaaabbbabb
+(((()())())())(((())()())(())(())(())()) runs=1 states=40665 TBBTTB|run1 placement=3-4 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbababaa
+(((()())())())(((())()())(())(())()()()) runs=1 states=83899 TBTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbbbbabbabaa
+(((()())())())(((())()())(())()()()()()) runs=1 states=50406 BTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 0-6 gap=2 r=2 word=bbbbbbabbaabb
+(((()())())())(((())()())()()()()()()()) runs=0 states=9488 TBBBTTTTTTTTBBTTBB
+(((()())())())(((())())((())())(()())()) runs=1 states=26102 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=1 r=4 word=bbbaabbaabaabaa
+(((()())())())(((())())((())())(())()()) runs=1 states=55147 TBBBBBT|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=4 r=4 word=abbabaabaab
+(((()())())())(((())())((())())()()()()) runs=1 states=28684 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaaabbabba
+(((()())())())(((())())(()()()()()())()) runs=1 states=8315 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaabbabbbbbb
+(((()())())())(((())())(()()()()())()()) runs=1 states=14648 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaabbabbbbb
+(((()())())())(((())())(()()()())(())()) runs=1 states=29706 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=baabbbabbaaaa
+(((()())())())(((())())(()()()())()()()) runs=1 states=22184 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaabbabbbb
+(((()())())())(((())())(()()())(()())()) runs=1 states=29726 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=baabbbaabbaaa
+(((()())())())(((())())(()()())(())()()) runs=1 states=63702 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=baabbbbabbaaa
+(((()())())())(((())())(()()())()()()()) runs=1 states=31150 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaaabbabbb
+(((()())())())(((())())(()())(()())()()) runs=1 states=40937 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=baabbbbaabbaa
+(((()())())())(((())())(()())(())(())()) runs=1 states=70842 TBBTB|run1 placement=3-4 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbababbaa
+(((()())())())(((())())(()())(())()()()) runs=1 states=115748 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=baabbbbbabbaa
+(((()())())())(((())())(()())()()()()()) runs=1 states=41014 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=3 r=2 word=abaaaaaaabbabb
+(((()())())())(((())())(())(())(())()()) runs=1 states=98485 TTBBTTBB|run1 placement=4-5 4-6 4-7 3-7 2-7 2-8 2-9 1-9 0-9 gap=7 r=3 word=aaaabaabab
+(((()())())())(((())())(())(())()()()()) runs=1 states=107182 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbbbbabbabaa
+(((()())())())(((())())(())()()()()()()) runs=1 states=49609 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=2 r=2 word=bbbbbbbabbaabb
+(((()())())())(((())())()()()()()()()()) runs=0 states=7835 TBBTTTTTTTTTBBTTBB
+(((())(())(())(())(())(())())((())())()) runs=1 states=22060 TTTBBTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=4 word=aaaabababa
+(((())(())(())(())(())()()())((())())()) runs=1 states=94350 TTBBTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=3 word=aaaaaababab
+(((())(())(())(())(())()())((())()())()) runs=1 states=53533 TTBBTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 0-9 gap=6 r=3 word=aaaaababab
+(((())(())(())(())(())()())((())())()()) runs=1 states=53369 TTBBBTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=3 word=aaaaababab
+(((())(())(())(())(())())((())(())())()) runs=1 states=23656 TTTTBTTT|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 0-7 0-8 0-9 gap=6 r=5 word=aababababa
+(((())(())(())(())(())())((())()()())()) runs=1 states=23499 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=4 r=4 word=aaabaabababbbba
+(((())(())(())(())(())())((())()())()()) runs=1 states=26741 TTBBBTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 0-10 gap=7 r=3 word=aaaababab
+(((())(())(())(())(())())((())())(())()) runs=1 states=99393 TTBB|run1 placement=2-3 2-4 2-5 1-5 0-5 gap=1 r=5 word=bbbbabbabababa
+(((())(())(())(())(())())((())())()()()) runs=1 states=24658 TTBBBBTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 0-10 gap=8 r=3 word=aaaababab
+(((())(())(())(())(())())())(((())())()) runs=1 states=30400 TBTBBBBBB|run1 placement=7-8 7-9 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 gap=6 r=5 word=ababababa
+(((())(())(())(())()()()()())((())())()) runs=1 states=146421 TTBBTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=3 word=aaaaaaababa
+(((())(())(())(())()()()())((())()())()) runs=1 states=102473 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaaaabaababbba
+(((())(())(())(())()()()())((())())()()) runs=1 states=113241 TTBBBTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=3 word=aaaaaababa
+(((())(())(())(())()()())((())(())())()) runs=1 states=74949 TTTTBTTTB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 1-8 1-9 1-10 0-10 gap=7 r=5 word=aaabababa
+(((())(())(())(())()()())((())()()())()) runs=1 states=73269 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaababbbba
+(((())(())(())(())()()())((())()())()()) runs=1 states=82370 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaaababaaabbba
+(((())(())(())(())()()())((())())(())()) runs=1 states=292317 TTBBBBBBBT|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=7 r=4 word=abbababa
+(((())(())(())(())()()())((())())()()()) runs=1 states=77093 TTBBBBTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 0-10 gap=8 r=3 word=aaaaababa
+(((())(())(())(())()()())())(((())())()) runs=1 states=103004 TBTBBBBBB|run1 placement=7-8 7-9 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 gap=6 r=5 word=babababab
+(((())(())(())(())()())((())(())()())()) runs=1 states=62107 TTTTBTTTT|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 0-7 0-8 0-9 0-10 gap=6 r=5 word=aabababab
+(((())(())(())(())()())((())(())())()()) runs=1 states=51600 TTTTBBTTT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 0-9 0-10 gap=7 r=5 word=aabababab
+(((())(())(())(())()())((())()()()())()) runs=1 states=45628 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaabaababbbbba
+(((())(())(())(())()())((())()()())()()) runs=1 states=52899 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaaaababaab
+(((())(())(())(())()())((())()())(())()) runs=1 states=66167 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaababaaabbbab
+(((())(())(())(())()())((())()())()()()) runs=1 states=51665 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaababaaaabbba
+(((())(())(())(())()())((())())(()())()) runs=1 states=148519 TTBB|run1 placement=2-3 2-4 2-5 1-5 0-5 gap=1 r=5 word=bbbbabbabbabab
+(((())(())(())(())()())((())())(())()()) runs=1 states=233331 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=2 r=4 word=bbbabbabbbaba
+(((())(())(())(())()())((())())()()()()) runs=1 states=46131 TTBBBBBTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 0-11 gap=9 r=3 word=aaaababa
+(((())(())(())(())()())()())(((())())()) runs=1 states=54216 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaaababaabaab
+(((())(())(())(())()())())(((())()())()) runs=1 states=62970 TBTBBBB|run1 placement=5-6 5-7 4-7 4-8 3-8 2-8 1-8 0-8 gap=4 r=5 word=bbabababbab
+(((())(())(())(())()())())(((())())()()) runs=1 states=66986 TBTBBBBBB|run1 placement=7-8 7-9 6-9 6-10 5-10 4-10 3-10 2-10 1-10 0-10 gap=6 r=5 word=abbababab
+(((())(())(())(())())((())(())(())())()) runs=1 states=24936 TTTTBTTTT|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 0-7 0-8 0-9 0-10 gap=6 r=5 word=ababababa
+(((())(())(())(())())((())(())()()())()) runs=1 states=38931 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaabaaaababab
+(((())(())(())(())())((())(())()())()()) runs=1 states=37017 TTTBBTTTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=4 word=aabababa
+(((())(())(())(())())((())(())())(())()) runs=1 states=34200 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaababaaabbbaba
+(((())(())(())(())())((())(())())()()()) runs=1 states=27682 TTTBBBTTTB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=4 word=aabababa
+(((())(())(())(())())((())()()()()())()) runs=1 states=23589 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaabaababbbbbba
+(((())(())(())(())())((())()()()())()()) runs=1 states=28295 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaaaababaab
+(((())(())(())(())())((())()()())(())()) runs=1 states=37141 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaababaaabbbbab
+(((())(())(())(())())((())()()())()()()) runs=1 states=29064 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaababaaaabbbba
+(((())(())(())(())())((())()())(()())()) runs=1 states=28856 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaababaaabbbabb
+(((())(())(())(())())((())()())(())()()) runs=1 states=49501 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaababaaaabbbab
+(((())(())(())(())())((())()())()()()()) runs=1 states=26710 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaababaaaaabbba
+(((())(())(())(())())((())())((())())()) runs=1 states=52145 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=5 r=5 word=aaaabaabababab
+(((())(())(())(())())((())())(()()())()) runs=1 states=80214 TBB|run1 placement=2-3 2-4 1-4 0-4 gap=1 r=4 word=bbbaaababbabbba
+(((())(())(())(())())((())())(()())()()) runs=1 states=114552 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=5 r=5 word=aaaabaabababaa
+(((())(())(())(())())((())())(())(())()) runs=1 states=118112 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=1 r=5 word=bbbbabbabababa
+(((())(())(())(())())((())())(())()()()) runs=1 states=157385 TTBBBT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 gap=3 r=4 word=bbababbabbba
+(((())(())(())(())())((())())()()()()()) runs=1 states=23475 TTBBBBBBTTB|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 0-12 gap=10 r=3 word=aaababa
+(((())(())(())(())())(())())(((())())()) runs=2 states=290965 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaab|run2 placement=1-2 4-6 2-5 2-6 2-7 3-9 1-8 1-9 0-9 0-10 gap=4 r=3 word=bbbbababa
+(((())(())(())(())())()()())(((())())()) runs=1 states=28776 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaababaabaaab
+(((())(())(())(())())()())(((())()())()) runs=1 states=36201 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=1 r=5 word=bbbbabababbabb
+(((())(())(())(())())()())(((())())()()) runs=1 states=37953 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=1 r=5 word=bbbbabbabababb
+(((())(())(())(())())())(((())(())())()) runs=1 states=32772 TTBBTTBBBBB|run1 placement=7-8 7-9 7-10 6-10 5-10 5-11 5-12 4-12 3-12 2-12 1-12 0-12 gap=6 r=5 word=abababa
+(((())(())(())(())())())(((())()()())()) runs=1 states=26921 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaabababbbba
+(((())(())(())(())())())(((())()())()()) runs=1 states=34366 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=2 r=3 word=bbabbabaaabbba
+(((())(())(())(())())())(((())())(())()) runs=1 states=51300 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=1 r=5 word=bbbbabbabababa
+(((())(())(())(())())())(((())())()()()) runs=1 states=36095 TBBBTTBBBBBT|run1 placement=8-9 8-10 7-10 6-10 5-10 5-11 5-12 4-12 3-12 2-12 1-12 0-12 0-13 gap=6 r=5 word=bababa
+(((())(())(())()()()()()()())((())())()) runs=1 states=107909 TBBTTB|run1 placement=3-4 3-5 2-5 1-5 1-6 1-7 0-7 gap=5 r=2 word=aaaaaaaaabab
+(((())(())(())()()()()()())((())()())()) runs=1 states=91690 TTTTTTTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 gap=3 r=3 word=baababbba
+(((())(())(())()()()()()())((())())()()) runs=1 states=100841 TBBBTTB|run1 placement=4-5 4-6 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=2 word=aaaaaaaabab
+(((())(())(())()()()()())((())(())())()) runs=1 states=87131 TTTTTBTTT|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 0-8 0-9 0-10 gap=7 r=6 word=aaabababa
+(((())(())(())()()()()())((())()()())()) runs=1 states=82635 TTTTTTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 gap=3 r=3 word=baababbbba
+(((())(())(())()()()()())((())()())()()) runs=1 states=94252 TBBBTTTB|run1 placement=4-5 4-6 3-6 2-6 1-6 1-7 1-8 1-9 0-9 gap=6 r=2 word=aaaaaaabab
+(((())(())(())()()()()())((())())(())()) runs=1 states=111721 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbababbbbbbbaba
+(((())(())(())()()()()())((())())()()()) runs=1 states=87086 TBBBBTTB|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=2 word=aaaaaaabab
+(((())(())(())()()()()())())(((())())()) runs=1 states=134269 TBBTTBBBBBBBB|run1 placement=10-11 10-12 9-12 8-12 8-13 8-14 7-14 6-14 5-14 4-14 3-14 2-14 1-14 0-14 gap=9 r=4 word=ababa
+(((())(())(())()()()())((())(())()())()) runs=1 states=97552 TTTTBTTTTB|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=5 word=aaababab
+(((())(())(())()()()())((())(())())()()) runs=1 states=81128 TTTTBBTTTB|run1 placement=3-4 3-5 3-6 3-7 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=5 word=aaababab
+(((())(())(())()()()())((())()()()())()) runs=1 states=68518 TTTTTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 gap=3 r=3 word=baababbbbba
+(((())(())(())()()()())((())()()())()()) runs=1 states=76817 TTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 gap=4 r=4 word=aaabaaababbbba
+(((())(())(())()()()())((())()())(())()) runs=1 states=95423 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaaababbba
+(((())(())(())()()()())((())()())()()()) runs=1 states=78124 TBBBBTTTB|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 1-8 1-9 1-10 0-10 gap=7 r=2 word=aaaaaabab
+(((())(())(())()()()())((())())(()())()) runs=1 states=76278 TTTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=3 r=2 word=babbbaabaa
+(((())(())(())()()()())((())())(())()()) runs=1 states=121063 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=1 r=3 word=bbabbbbbbbababa
+(((())(())(())()()()())((())())()()()()) runs=1 states=68542 TBBBBBTTB|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 1-9 1-10 0-10 gap=8 r=2 word=aaaaaabab
+(((())(())(())()()()())()())(((())())()) runs=1 states=84257 TBTTTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 0-7 0-8 gap=4 r=4 word=aababaabaab
+(((())(())(())()()()())())(((())()())()) runs=1 states=72656 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaaabaababbba
+(((())(())(())()()()())())(((())())()()) runs=1 states=105302 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbabbbbbbbababa
+(((())(())(())()()())((())(())(())())()) runs=1 states=52614 BTTB|run1 placement=2-3 1-3 1-4 1-5 0-5 gap=5 r=4 word=aaaabaaaababab
+(((())(())(())()()())((())(())()()())()) runs=1 states=83967 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaaaaababab
+(((())(())(())()()())((())(())()())()()) runs=1 states=82492 TTTTBBTTTT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 0-9 0-10 0-11 gap=7 r=5 word=aabababa
+(((())(())(())()()())((())(())())(())()) runs=1 states=76802 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbababbbbbaba
+(((())(())(())()()())((())(())())()()()) runs=1 states=61862 TTTTBBBTTT|run1 placement=3-4 3-5 3-6 3-7 3-8 2-8 1-8 0-8 0-9 0-10 0-11 gap=8 r=5 word=aabababa
+(((())(())(())()()())((())()()()()())()) runs=1 states=51679 TTTTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=baababbbbbba
+(((())(())(())()()())((())()()()())()()) runs=1 states=60075 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=4 r=4 word=aaabaaababbbbba
+(((())(())(())()()())((())()()())(())()) runs=1 states=77541 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaaabaaababbbba
+(((())(())(())()()())((())()()())()()()) runs=1 states=62889 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaaaababaaa
+(((())(())(())()()())((())()())(()())()) runs=1 states=63014 TTTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 0-6 gap=3 r=3 word=ababaaabbbabb
+(((())(())(())()()())((())()())(())()()) runs=1 states=103168 BBTT|run1 placement=2-3 1-3 0-3 0-4 0-5 gap=1 r=3 word=bbabbbbbbababa
+(((())(())(())()()())((())()())()()()()) runs=1 states=58231 TBBBBBTTTB|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=2 word=aaaaabab
+(((())(())(())()()())((())())((())())()) runs=1 states=40858 TTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=3 r=2 word=babbbaabaab
+(((())(())(())()()())((())())(()()())()) runs=1 states=48843 TTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=3 r=2 word=babbbaabaaa
+(((())(())(())()()())((())())(()())()()) runs=1 states=81882 TTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=3 r=2 word=babbbbaabaa
+(((())(())(())()()())((())())(())(())()) runs=1 states=88275 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabababbbba
+(((())(())(())()()())((())())(())()()()) runs=1 states=121244 TTTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=3 r=2 word=babbbbbaaba
+(((())(())(())()()())((())())()()()()()) runs=1 states=49926 TBBBBBBTTB|run1 placement=7-8 7-9 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 0-11 gap=9 r=2 word=aaaaabab
+(((())(())(())()()())(())())(((())())()) runs=1 states=158152 TTBTBB|run1 placement=3-4 3-5 3-6 2-6 2-7 1-7 0-7 gap=3 r=4 word=bbabababbbba
+(((())(())(())()()())()()())(((())())()) runs=1 states=65618 TBTTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 0-7 gap=4 r=4 word=aababaabaaab
+(((())(())(())()()())()())(((())()())()) runs=1 states=63561 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaabaabbba
+(((())(())(())()()())()())(((())())()()) runs=1 states=93482 TBBTBBBBBBT|run1 placement=8-9 8-10 7-10 6-10 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=4 word=bababaa
+(((())(())(())()()())())(((())(())())()) runs=1 states=75915 TTBTBBBBBBT|run1 placement=7-8 7-9 7-10 6-10 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=4 word=bababab
+(((())(())(())()()())())(((())()()())()) runs=1 states=59389 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaababbbba
+(((())(())(())()()())())(((())()())()()) runs=1 states=80004 BBBBBB|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 gap=5 r=3 word=abbabaaabbba
+(((())(())(())()()())())(((())())(())()) runs=1 states=126597 TBBTBBBBBBT|run1 placement=8-9 8-10 7-10 6-10 6-11 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=7 r=4 word=bababab
+(((())(())(())()()())())(((())())()()()) runs=1 states=86233 TBBBTTBBBBBB|run1 placement=9-10 9-11 8-11 7-11 6-11 6-12 6-13 5-13 4-13 3-13 2-13 1-13 0-13 gap=7 r=5 word=bababa
+(((())(())(())()())((())(())(())()())()) runs=1 states=63461 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=5 r=5 word=aaaabaaabababa
+(((())(())(())()())((())(())(())())()()) runs=1 states=44767 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaabaaababaab
+(((())(())(())()())((())(())()()()())()) runs=1 states=68159 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=4 r=4 word=aaabaaaaababab
+(((())(())(())()())((())(())()()())()()) runs=1 states=67286 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaaaabaabab
+(((())(())(())()())((())(())()())(())()) runs=1 states=73737 TBTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbababbbbaba
+(((())(())(())()())((())(())()())()()()) runs=1 states=62164 TTTBBBTTTTB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 0-12 gap=8 r=4 word=aababab
+(((())(())(())()())((())(())())(()())()) runs=1 states=43941 TTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 gap=3 r=3 word=ababaaabbbabba
+(((())(())(())()())((())(())())(())()()) runs=1 states=72849 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbbababa
+(((())(())(())()())((())(())())()()()()) runs=1 states=43827 TTTBBBBTTTB|run1 placement=5-6 5-7 5-8 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 0-12 gap=9 r=4 word=aababab
+(((())(())(())()())((())()()()()()())()) runs=1 states=34837 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=aabaababbbbbbba
+(((())(())(())()())((())()()()()())()()) runs=1 states=42893 TBTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 gap=4 r=4 word=aaabaaaababaa
+(((())(())(())()())((())()()()())(())()) runs=1 states=55463 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaabaaababbbbba
+(((())(())(())()())((())()()()())()()()) runs=1 states=44927 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaaaababaaa
+(((())(())(())()())((())()()())(()())()) runs=1 states=46155 TTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 gap=3 r=3 word=ababaaabbbbabb
+(((())(())(())()())((())()()())(())()()) runs=1 states=76322 BBTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 gap=1 r=3 word=bbabbbbbababa
+(((())(())(())()())((())()()())()()()()) runs=1 states=42871 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaaababaaaa
+(((())(())(())()())((())()())((())())()) runs=1 states=42862 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=babbbaabaaab
+(((())(())(())()())((())()())(()()())()) runs=1 states=36305 TTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 gap=3 r=3 word=ababaaabbbabbb
+(((())(())(())()())((())()())(()())()()) runs=1 states=62522 TTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 gap=3 r=3 word=ababaaaabbbabb
+(((())(())(())()())((())()())(())(())()) runs=1 states=63624 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaabaaaababbbab
+(((())(())(())()())((())()())(())()()()) runs=1 states=90679 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aaabaaaaababbba
+(((())(())(())()())((())()())()()()()()) runs=1 states=38890 TBBBBBBTTTB|run1 placement=7-8 7-9 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 0-12 gap=9 r=2 word=aaaabab
+(((())(())(())()())((())())((())())()()) runs=1 states=39447 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=babbbbaabaab
+(((())(())(())()())((())())(()()()())()) runs=1 states=28460 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=babbbaabaaaa
+(((())(())(())()())((())())(()()())()()) runs=1 states=48414 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=babbbbaabaaa
+(((())(())(())()())((())())(()())(())()) runs=1 states=222236 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=1 r=5 word=bbbbabbabbabab
+(((())(())(())()())((())())(()())()()()) runs=1 states=72010 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=babbbbbaabaa
+(((())(())(())()())((())())(())(())()()) runs=1 states=105405 TBBTB|run1 placement=3-4 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbababbbbaba
+(((())(())(())()())((())())(())()()()()) runs=1 states=100094 TTTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 1-7 0-7 gap=3 r=2 word=babbbbbbaaba
+(((())(())(())()())((())())()()()()()()) runs=1 states=32560 TBBBBBBBTTB|run1 placement=8-9 8-10 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 0-12 gap=10 r=2 word=aaaabab
+(((())(())(())()())(()())())(((())())()) runs=1 states=180098 TBBTTBBBTB|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 3-10 2-10 1-10 1-11 0-11 gap=5 r=4 word=aaaabaab
+(((())(())(())()())(())()())(((())())()) runs=1 states=142009 TBBTBB|run1 placement=4-5 4-6 3-6 2-6 2-7 1-7 0-7 gap=3 r=4 word=bbababbbbaba
+(((())(())(())()())(())())(((())()())()) runs=1 states=58477 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaabaabaabbbab
+(((())(())(())()())(())())(((())())()()) runs=1 states=264232 TBBTTTBBBTB|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 4-11 3-11 2-11 1-11 1-12 0-12 gap=5 r=4 word=aaaabab
+(((())(())(())()())()()()())(((())())()) runs=1 states=58584 TBBTTTTTBBBBB|run1 placement=7-8 7-9 6-9 5-9 5-10 5-11 5-12 5-13 5-14 4-14 3-14 2-14 1-14 0-14 gap=6 r=4 word=ababa
+(((())(())(())()())()()())(((())()())()) runs=1 states=60991 TBBTBBBBBT|run1 placement=7-8 7-9 6-9 5-9 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=4 word=ababbaaa
+(((())(())(())()())()()())(((())())()()) runs=1 states=64303 TBBTBBBBBT|run1 placement=7-8 7-9 6-9 5-9 5-10 4-10 3-10 2-10 1-10 0-10 0-11 gap=6 r=4 word=bababaaa
+(((())(())(())()())()())(((())(())())()) runs=1 states=58849 TTBTTBBBBBT|run1 placement=6-7 6-8 6-9 5-9 5-10 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=6 r=4 word=bababab
+(((())(())(())()())()())(((())()()())()) runs=1 states=47560 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaabaabaabbbba
+(((())(())(())()())()())(((())()())()()) runs=1 states=66627 TBBTTTBBBBBT|run1 placement=7-8 7-9 6-9 5-9 5-10 5-11 5-12 4-12 3-12 2-12 1-12 0-12 0-13 gap=6 r=4 word=bababb
+(((())(())(())()())()())(((())())(())()) runs=1 states=64452 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaabaabaabaab
+(((())(())(())()())()())(((())())()()()) runs=1 states=60824 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=1 r=4 word=bbbaabbbbbababa
+(((())(())(())()())())(((())(())()())()) runs=1 states=57813 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaababaaaabab
+(((())(())(())()())())(((())(())())()()) runs=1 states=53710 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbbababa
+(((())(())(())()())())(((())()()()())()) runs=1 states=42312 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaabaababbbbba
+(((())(())(())()())())(((())()()())()()) runs=1 states=50024 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaabaabaaaaba
+(((())(())(())()())())(((())()())(())()) runs=1 states=62445 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=5 r=4 word=aaaabaabaaabab
+(((())(())(())()())())(((())()())()()()) runs=1 states=55756 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=2 r=3 word=bbabbabaaaabbba
+(((())(())(())()())())(((())())(()())()) runs=1 states=49719 TTTBBTTTTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 1-10 1-11 1-12 0-12 gap=7 r=4 word=baabaab
+(((())(())(())()())())(((())())(())()()) runs=1 states=115435 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=1 r=5 word=bbbbabbbababab
+(((())(())(())()())())(((())())()()()()) runs=1 states=55434 TBBBTBBBBBT|run1 placement=8-9 8-10 7-10 6-10 5-10 5-11 4-11 3-11 2-11 1-11 0-11 0-12 gap=6 r=5 word=bbababa
+(((())(())(())())((())(())(())())(())()) runs=2 states=244736 BB|run1 placement=2-3 1-3 0-3 gap=2 r=2 word=babbbb|run2 placement=8-9 6-8 5-8 4-8 3-8 1-7 2-9 1-9 0-9 gap=5 r=4 word=aaabababab
+(((())(())(())())((())(())(())())()()()) runs=1 states=29329 TTTBBBTTTTB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 0-12 gap=8 r=4 word=abababa
+(((())(())(())())((())(())()()()()())()) runs=1 states=45928 BTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 gap=4 r=4 word=aaabaaaababab
+(((())(())(())())((())(())()()()())()()) runs=1 states=47631 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=4 r=4 word=aaabaaaabaabab
+(((())(())(())())((())(())()()())(())()) runs=1 states=58018 TBTTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbababbbaba
+(((())(())(())())((())(())()()())()()()) runs=1 states=48909 TTTBBBTTTTT|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 0-7 0-8 0-9 0-10 0-11 0-12 gap=7 r=4 word=abababa
+(((())(())(())())((())(())()())(()())()) runs=1 states=37867 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaabbbbabba
+(((())(())(())())((())(())()())(())()()) runs=1 states=61303 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbbababa
+(((())(())(())())((())(())()())()()()()) runs=1 states=37632 TTTBBBBTTTT|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 0-8 0-9 0-10 0-11 0-12 gap=8 r=4 word=abababa
+(((())(())(())())((())(())())((())())()) runs=2 states=160331 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=3 r=2 word=baaa|run2 placement=7-8 2-4 2-5 2-6 3-8 2-8 1-8 1-9 1-10 0-10 gap=5 r=3 word=bbbbababa
+(((())(())(())())((())(())())(()()())()) runs=1 states=105771 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=3 r=3 word=aabbaaaababab
+(((())(())(())())((())(())())(()())()()) runs=1 states=39221 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaabbbabba
+(((())(())(())())((())(())())(())(())()) runs=1 states=41441 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaabbbabab
+(((())(())(())())((())(())())(())()()()) runs=1 states=59330 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaaabbbaba
+(((())(())(())())((())(())())()()()()()) runs=1 states=25710 TTTBBBBBTTT|run1 placement=5-6 5-7 5-8 5-9 4-9 3-9 2-9 1-9 0-9 0-10 0-11 0-12 gap=9 r=4 word=abababa
+(((())(())(())())((())()()()()()()())()) runs=1 states=20158 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aabaababbbbbbbba
+(((())(())(())())((())()()()()()())()()) runs=1 states=26518 TBBBTTTTTTTB|run1 placement=4-5 4-6 3-6 2-6 1-6 1-7 1-8 1-9 1-10 1-11 1-12 1-13 0-13 gap=6 r=2 word=aaabab
+(((())(())(())())((())()()()()())(())()) runs=1 states=35442 TBTTTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 0-7 0-8 gap=1 r=3 word=bbababbbaba
+(((())(())(())())((())()()()()())()()()) runs=1 states=28406 TBBBBTTTTTTB|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 1-8 1-9 1-10 1-11 1-12 1-13 0-13 gap=7 r=2 word=aaabab
+(((())(())(())())((())()()()())(()())()) runs=1 states=29586 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaabbbbbabb
+(((())(())(())())((())()()()())(())()()) runs=1 states=47498 BBTTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 0-7 gap=1 r=3 word=bbabbbbababa
+(((())(())(())())((())()()()())()()()()) runs=1 states=27942 TBBBBBTTTTTB|run1 placement=6-7 6-8 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 1-13 0-13 gap=8 r=2 word=aaabab
+(((())(())(())())((())()()())((())())()) runs=1 states=27652 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbaabaaaab
+(((())(())(())())((())()()())(()()())()) runs=1 states=23729 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaabbbbabbb
+(((())(())(())())((())()()())(()())()()) runs=1 states=41440 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaabbbbabb
+(((())(())(())())((())()()())(())(())()) runs=1 states=51295 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=ababbbbabaaaaba
+(((())(())(())())((())()()())(())()()()) runs=1 states=62854 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaaabbbbab
+(((())(())(())())((())()()())()()()()()) runs=1 states=25893 TBBBBBBTTTTB|run1 placement=7-8 7-9 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 1-13 0-13 gap=9 r=2 word=aaabab
+(((())(())(())())((())()())((())()())()) runs=1 states=18529 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaabbbabbba
+(((())(())(())())((())()())((())())()()) runs=1 states=39045 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbbaabaaab
+(((())(())(())())((())()())(()()()())()) runs=1 states=18795 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaabbbabbbb
+(((())(())(())())((())()())(()()())()()) runs=1 states=32661 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaabbbabbb
+(((())(())(())())((())()())(()())(())()) runs=1 states=67043 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=ababbbbabaaabaa
+(((())(())(())())((())()())(()())()()()) runs=1 states=49235 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaaabbbabb
+(((())(())(())())((())()())(())(())()()) runs=1 states=85444 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=ababbbbbabaaaba
+(((())(())(())())((())()())(())()()()()) runs=1 states=69163 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aababaaaaaabbbab
+(((())(())(())())((())()())()()()()()()) runs=1 states=22611 TBBBBBBBTTTB|run1 placement=8-9 8-10 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 1-13 0-13 gap=10 r=2 word=aaabab
+(((())(())(())())((())())((())())(())()) runs=1 states=133266 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=2 r=3 word=bbaaaabbabbaba
+(((())(())(())())((())())((())())()()()) runs=1 states=31054 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbbbaabaab
+(((())(())(())())((())())(()()()()())()) runs=1 states=14884 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbaabaaaaa
+(((())(())(())())((())())(()()()())()()) runs=1 states=25619 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbbaabaaaa
+(((())(())(())())((())())(()()())(())()) runs=1 states=148685 TTBBTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=3 word=aabbababaaa
+(((())(())(())())((())())(()()())()()()) runs=1 states=38331 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbbbaabaaa
+(((())(())(())())((())())(()())(()())()) runs=1 states=100675 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=2 r=3 word=bbaaaabbabbabb
+(((())(())(())())((())())(()())(())()()) runs=1 states=342629 TTBBBTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=3 word=aabbababaa
+(((())(())(())())((())())(()())()()()()) runs=1 states=53563 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbbbbaabaa
+(((())(())(())())((())())(())(())(())()) runs=1 states=49221 TTTBTB|run1 placement=2-3 2-4 2-5 2-6 1-6 1-7 0-7 gap=2 r=5 word=bbbbabababab
+(((())(())(())())((())())(())(())()()()) runs=1 states=93493 BBBTB|run1 placement=4-5 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbbababa
+(((())(())(())())((())())(())()()()()()) runs=1 states=70264 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbbbbbaaba
+(((())(())(())())((())())()()()()()()()) runs=1 states=18881 TBBBBBBBBTTB|run1 placement=9-10 9-11 8-11 7-11 6-11 5-11 4-11 3-11 2-11 1-11 1-12 1-13 0-13 gap=11 r=2 word=aaabab
+(((())(())(())())((())())())(((())())()) runs=1 states=42475 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbbaabaabba
+(((())(())(())())(()()())())(((())())()) runs=2 states=167213 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=abaaababa|run2 placement=1-2 4-6 5-8 3-7 4-9 2-8 2-9 2-10 3-12 1-11 1-12 0-12 gap=7 r=3 word=bbbabba
+(((())(())(())())(()())()())(((())())()) runs=2 states=269441 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=3 r=3 word=abbaaabab|run2 placement=13-14 12-14 6-9 3-7 5-10 2-8 2-9 2-10 4-13 3-13 0-11 2-14 1-14 0-14 0-15 gap=6 r=4 word=abab
+(((())(())(())())(()())())(((())()())()) runs=1 states=28766 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaabaabbbabb
+(((())(())(())())(()())())(((())())()()) runs=2 states=306975 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbaabbbb|run2 placement=12-13 8-10 7-10 6-10 5-10 3-9 3-10 4-12 3-12 2-12 0-11 1-13 0-13 gap=7 r=4 word=abbaba
+(((())(())(())())(())(())())(((())())()) runs=1 states=49677 TTTBBTT|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 0-7 0-8 gap=6 r=4 word=abaaaababab
+(((())(())(())())(())()()())(((())())()) runs=1 states=257904 TTBBBTTBBT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 2-9 2-10 1-10 0-10 0-11 gap=8 r=3 word=aabbabab
+(((())(())(())())(())()())(((())()())()) runs=1 states=167327 TTTBT|run1 placement=1-2 1-3 1-4 1-5 0-5 0-6 gap=4 r=3 word=abbbabbabaaab
+(((())(())(())())(())()())(((())())()()) runs=1 states=232345 TTBBTTTBBT|run1 placement=4-5 4-6 4-7 3-7 2-7 2-8 2-9 2-10 1-10 0-10 0-11 gap=7 r=3 word=aabbabab
+(((())(())(())())(())())(((())(())())()) runs=1 states=36328 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaabaabbbaba
+(((())(())(())())(())())(((())()()())()) runs=1 states=38107 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaabaabbbbab
+(((())(())(())())(())())(((())()())()()) runs=1 states=77177 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=ababbbabaaabbba
+(((())(())(())())(())())(((())())(())()) runs=1 states=91255 TBTTBBT|run1 placement=3-4 3-5 2-5 2-6 2-7 1-7 0-7 0-8 gap=3 r=3 word=bbababbbaba
+(((())(())(())())(())())(((())())()()()) runs=1 states=49147 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbbababa
+(((())(())(())())()()()()())(((())())()) runs=1 states=32609 TBBTTTTTTBBBB|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 4-11 4-12 4-13 4-14 3-14 2-14 1-14 0-14 gap=5 r=4 word=ababa
+(((())(())(())())()()()())(((())()())()) runs=1 states=35361 TBBTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 3-9 2-9 1-9 0-9 0-10 gap=5 r=4 word=ababbaaaa
+(((())(())(())())()()()())(((())())()()) runs=1 states=36930 TBBTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 3-9 2-9 1-9 0-9 0-10 gap=5 r=4 word=bababaaaa
+(((())(())(())())()()())(((())(())())()) runs=1 states=36328 TTBTTTBBBBT|run1 placement=5-6 5-7 5-8 4-8 4-9 4-10 4-11 3-11 2-11 1-11 0-11 0-12 gap=5 r=4 word=bababab
+(((())(())(())())()()())(((())()()())()) runs=1 states=37767 TBBTTTTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 4-11 4-12 3-12 2-12 1-12 0-12 0-13 gap=5 r=4 word=ababbb
+(((())(())(())())()()())(((())()())()()) runs=1 states=41015 TBBTTTTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 4-11 4-12 3-12 2-12 1-12 0-12 0-13 gap=5 r=4 word=bababb
+(((())(())(())())()()())(((())())(())()) runs=1 states=57320 TBBTTTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 4-11 3-11 2-11 1-11 0-11 0-12 gap=5 r=4 word=bababab
+(((())(())(())())()()())(((())())()()()) runs=1 states=36640 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=1 r=4 word=bbbaabbbbabbaba
+(((())(())(())())()())(((())(())()())()) runs=1 states=46216 TTBTTBBBBT|run1 placement=5-6 5-7 5-8 4-8 4-9 4-10 3-10 2-10 1-10 0-10 0-11 gap=5 r=4 word=babababb
+(((())(())(())())()())(((())(())())()()) runs=1 states=39936 TTBBTBBBB|run1 placement=6-7 6-8 6-9 5-9 4-9 4-10 3-10 2-10 1-10 0-10 gap=5 r=5 word=babababaa
+(((())(())(())())()())(((())()()()())()) runs=1 states=29442 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaabaabbbbba
+(((())(())(())())()())(((())()()())()()) runs=1 states=40932 TBBTTTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 4-11 3-11 2-11 1-11 0-11 0-12 gap=5 r=4 word=bababbb
+(((())(())(())())()())(((())()())(())()) runs=1 states=57453 TBBBTBBBB|run1 placement=7-8 7-9 6-9 5-9 4-9 4-10 3-10 2-10 1-10 0-10 gap=5 r=5 word=ababbabaa
+(((())(())(())())()())(((())()())()()()) runs=1 states=38255 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=1 r=4 word=bbbaabbbbababa
+(((())(())(())())()())(((())())(()())()) runs=1 states=34113 TTTBBBTTTTB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 0-12 gap=8 r=4 word=baabaab
+(((())(())(())())()())(((())())(())()()) runs=1 states=78390 TBBBTBBBB|run1 placement=7-8 7-9 6-9 5-9 4-9 4-10 3-10 2-10 1-10 0-10 gap=5 r=5 word=babababaa
+(((())(())(())())()())(((())())()()()()) runs=1 states=34824 TTBB|run1 placement=2-3 2-4 2-5 1-5 0-5 gap=2 r=4 word=bbbaabbbbababa
+(((())(())(())())())(((())(())(())())()) runs=1 states=32160 TTTBTBBBB|run1 placement=5-6 5-7 5-8 5-9 4-9 4-10 3-10 2-10 1-10 0-10 gap=5 r=5 word=babababab
+(((())(())(())())())(((())(())()()())()) runs=1 states=49502 TBBTTBBBBT|run1 placement=6-7 6-8 5-8 4-8 4-9 4-10 3-10 2-10 1-10 0-10 0-11 gap=5 r=4 word=ababbbba
+(((())(())(())())())(((())(())()())()()) runs=1 states=42712 TBTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbbababa
+(((())(())(())())())(((())(())())(())()) runs=1 states=45710 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabaaabbbaba
+(((())(())(())())())(((())(())())()()()) runs=1 states=36199 TTBBTBBBBT|run1 placement=6-7 6-8 6-9 5-9 4-9 4-10 3-10 2-10 1-10 0-10 0-11 gap=5 r=5 word=bbababab
+(((())(())(())())())(((())()()()()())()) runs=1 states=25250 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaababbbbbba
+(((())(())(())())())(((())()()()())()()) runs=1 states=33144 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabaaabbbbba
+(((())(())(())())())(((())()()())(())()) runs=1 states=43673 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabababbbba
+(((())(())(())())())(((())()()())()()()) runs=1 states=34156 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabaaaabbbba
+(((())(())(())())())(((())()())(()())()) runs=1 states=38320 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabaaabbbabb
+(((())(())(())())())(((())()())(())()()) runs=1 states=66900 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabaaaabbbab
+(((())(())(())())())(((())()())()()()()) runs=1 states=32196 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabaaaaabbba
+(((())(())(())())())(((())())((())())()) runs=1 states=43186 TTTTB|run1 placement=1-2 1-3 1-4 1-5 1-6 0-6 gap=3 r=2 word=babbaaabbabba
+(((())(())(())())())(((())())(()()())()) runs=1 states=24892 TTTBBTTTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=4 word=baabaaab
+(((())(())(())())())(((())())(()())()()) runs=1 states=57036 TBBBTTBBBB|run1 placement=7-8 7-9 6-9 5-9 4-9 4-10 4-11 3-11 2-11 1-11 0-11 gap=5 r=5 word=babababb
+(((())(())(())())())(((())())(())(())()) runs=1 states=77786 TBBBTBBBB|run1 placement=7-8 7-9 6-9 5-9 4-9 4-10 3-10 2-10 1-10 0-10 gap=5 r=5 word=babababab
+(((())(())(())())())(((())())(())()()()) runs=1 states=80791 TBBTB|run1 placement=3-4 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbbababa
+(((())(())(())())())(((())())()()()()()) runs=1 states=31864 TBBBBTTBBBB|run1 placement=8-9 8-10 7-10 6-10 5-10 4-10 4-11 4-12 3-12 2-12 1-12 0-12 gap=5 r=6 word=bbababa
+(((())(())()()()()()()()()())((())())()) runs=1 states=37500 BT|run1 placement=1-2 0-2 0-3 gap=1 r=2 word=babbbbbbbbbbbaba
+(((())(())()()()()()()()())((())()())()) runs=1 states=42199 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaaaaaaaaaabab
+(((())(())()()()()()()()())((())())()()) runs=1 states=42286 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaaaabaaabba
+(((())(())()()()()()()())((())(())())()) runs=1 states=44687 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaaaaabaaabab
+(((())(())()()()()()()())((())()()())()) runs=1 states=44397 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaaaaaaaaabab
+(((())(())()()()()()()())((())()())()()) runs=1 states=47446 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaaaaaaaaabaab
+(((())(())()()()()()()())((())())(())()) runs=1 states=56876 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaaabaaabbab
+(((())(())()()()()()()())((())())()()()) runs=1 states=43635 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaaabaaaabba
+(((())(())()()()()()()())())(((())())()) runs=1 states=66540 BBBBBBBBT|run1 placement=8-9 7-9 6-9 5-9 4-9 3-9 2-9 1-9 0-9 0-10 gap=8 r=2 word=babbaabba
+(((())(())()()()()()())((())(())()())()) runs=1 states=59760 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaaaabaaaabab
+(((())(())()()()()()())((())(())())()()) runs=1 states=49405 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaaaabaaabaab
+(((())(())()()()()()())((())()()()())()) runs=1 states=43833 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=3 r=3 word=aabaaaaaaaabab
+(((())(())()()()()()())((())()()())()()) runs=1 states=49189 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaaaaaaaabaab
+(((())(())()()()()()())((())()())(())()) runs=1 states=61962 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaabaaabbbab
+(((())(())()()()()()())((())()())()()()) runs=1 states=48061 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaabaaaabbba
+(((())(())()()()()()())((())())(()())()) runs=1 states=46477 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaabaaabbabb
+(((())(())()()()()()())((())())(())()()) runs=1 states=78701 BBTB|run1 placement=3-4 2-4 1-4 1-5 0-5 gap=2 r=3 word=bbabbbbbbbbaba
+(((())(())()()()()()())((())())()()()()) runs=1 states=41778 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaaabaaaaabba
+(((())(())()()()()()())()())(((())())()) runs=1 states=72280 BBBBBBBT|run1 placement=7-8 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=7 r=2 word=babbbaabba
+(((())(())()()()()()())())(((())()())()) runs=1 states=47034 BTTTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 gap=3 r=3 word=baababbba
+(((())(())()()()()()())())(((())())()()) runs=1 states=69658 BBBBBBBT|run1 placement=7-8 6-8 5-8 4-8 3-8 2-8 1-8 0-8 0-9 gap=7 r=2 word=babbaaabba
+(((())(())()()()()())((())(())()()())()) runs=1 states=70193 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaaabaaaaabab
+(((())(())()()()()())((())(())()())()()) runs=1 states=64616 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaaabaaaabaab
+(((())(())()()()()())((())(())())(())()) runs=1 states=66314 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbbbbaba
+(((())(())()()()()())((())(())())()()()) runs=1 states=61762 TTBBBTTTTTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 1-11 1-12 1-13 1-14 0-14 gap=7 r=3 word=ababa
+(((())(())()()()()())((())()()()()())()) runs=1 states=40672 BTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 gap=3 r=3 word=aabaaaaaaabab
+(((())(())()()()()())((())()()()())()()) runs=1 states=47355 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=3 r=3 word=aabaaaaaaabaab
+(((())(())()()()()())((())()()())(())()) runs=1 states=62081 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaabbbbab
+(((())(())()()()()())((())()()())()()()) runs=1 states=48449 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaaabbbba
+(((())(())()()()()())((())()())(()())()) runs=1 states=48038 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaabbbabb
+(((())(())()()()()())((())()())(())()()) runs=1 states=82683 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbbbbaba
+(((())(())()()()()())((())()())()()()()) runs=1 states=44464 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaaaabbba
+(((())(())()()()()())((())())((())())()) runs=1 states=32649 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaabbabba
+(((())(())()()()()())((())())(()()())()) runs=1 states=36656 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaabbabbb
+(((())(())()()()()())((())())(()())()()) runs=1 states=62442 BBTB|run1 placement=3-4 2-4 1-4 1-5 0-5 gap=2 r=3 word=bbabbbbbbbabba
+(((())(())()()()()())((())())(())(())()) runs=1 states=72378 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbababbbbbba
+(((())(())()()()()())((())())(())()()()) runs=1 states=93978 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaaaabbab
+(((())(())()()()()())((())())()()()()()) runs=1 states=37803 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaaabaaaaaabba
+(((())(())()()()()())(())())(((())())()) runs=1 states=63294 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaabbbbbbbaba
+(((())(())()()()()())()()())(((())())()) runs=1 states=68555 BBBBBBT|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=6 r=2 word=babbbbaabba
+(((())(())()()()()())()())(((())()())()) runs=1 states=50818 BTTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 gap=3 r=3 word=baabaabbba
+(((())(())()()()()())()())(((())())()()) runs=1 states=73430 BBBBBBT|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=6 r=2 word=babbbaaabba
+(((())(())()()()()())())(((())(())())()) runs=1 states=65222 TTBTBBBBBBB|run1 placement=8-9 8-10 8-11 7-11 7-12 6-12 5-12 4-12 3-12 2-12 1-12 0-12 gap=8 r=4 word=bababab
+(((())(())()()()()())())(((())()()())()) runs=1 states=47462 BTTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 gap=3 r=3 word=baababbbba
+(((())(())()()()()())())(((())()())()()) runs=1 states=57946 TTBBTTTTTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 1-10 1-11 1-12 1-13 0-13 gap=6 r=3 word=abaaab
+(((())(())()()()()())())(((())())(())()) runs=1 states=61953 BTTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=2 word=babbbabaab
+(((())(())()()()()())())(((())())()()()) runs=1 states=65584 BBBBBBT|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=6 r=2 word=babbaaaabba
+(((())(())()()()())((())(())()()()())()) runs=1 states=73612 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaaaaaabab
+(((())(())()()()())((())(())()()())()()) runs=1 states=73177 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaaaaabaab
+(((())(())()()()())((())(())()())(())()) runs=1 states=77692 BBTTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 0-7 gap=4 r=4 word=aababaaaabab
+(((())(())()()()())((())(())()())()()()) runs=1 states=60442 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=4 r=4 word=aaabaaaabaaaba
+(((())(())()()()())((())(())())(()())()) runs=1 states=110165 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=3 r=3 word=bbabbbaaabaab
+(((())(())()()()())((())(())())(())()()) runs=1 states=80284 BBTTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=3 word=bbabbbabab
+(((())(())()()()())((())(())())()()()()) runs=1 states=53490 TTBBBBTTTTTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 1-13 1-14 0-14 gap=8 r=3 word=ababa
+(((())(())()()()())((())()()()()()())()) runs=1 states=35368 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=aabaaaaaabab
+(((())(())()()()())((())()()()()())()()) runs=1 states=42366 BTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 gap=3 r=3 word=aabaaaaaabaab
+(((())(())()()()())((())()()()())(())()) runs=1 states=57569 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaabbbbbab
+(((())(())()()()())((())()()()())()()()) runs=1 states=44453 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaaaaabaaab
+(((())(())()()()())((())()()())(()())()) runs=1 states=45750 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaabbbbabb
+(((())(())()()()())((())()()())(())()()) runs=1 states=79322 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbbbbaba
+(((())(())()()()())((())()()())()()()()) runs=1 states=43039 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaaaabbbba
+(((())(())()()()())((())()())((())())()) runs=1 states=42366 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaabbabbba
+(((())(())()()()())((())()())(()()())()) runs=1 states=35818 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaabbbabbb
+(((())(())()()()())((())()())(()())()()) runs=1 states=61757 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbbbabba
+(((())(())()()()())((())()())(())(())()) runs=1 states=67305 TTTT|run1 placement=0-1 0-2 0-3 0-4 0-5 gap=3 r=3 word=aabaaaababbbab
+(((())(())()()()())((())()())(())()()()) runs=1 states=94244 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaaaabbbab
+(((())(())()()()())((())()())()()()()()) runs=1 states=38435 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaaaaabbba
+(((())(())()()()())((())())((())())()()) runs=1 states=41152 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=1 r=3 word=bbabbbbbbabbaba
+(((())(())()()()())((())())(()()()())()) runs=1 states=27710 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaabbabbbb
+(((())(())()()()())((())())(()()())()()) runs=1 states=47880 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaaabbabbb
+(((())(())()()()())((())())(()())(())()) runs=1 states=85672 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=4 r=4 word=aaabaaaabbabbab
+(((())(())()()()())((())())(()())()()()) runs=1 states=71778 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaaaabbabb
+(((())(())()()()())((())())(())(())()()) runs=1 states=108453 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbabbbbbbaba
+(((())(())()()()())((())())(())()()()()) runs=1 states=98637 BBBTB|run1 placement=4-5 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbbbbaba
+(((())(())()()()())((())())()()()()()()) runs=1 states=31991 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaaabaaaaaaabba
+(((())(())()()()())(()())())(((())())()) runs=1 states=62061 TTBBTT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 0-7 gap=5 r=3 word=abaaaaaabaab
+(((())(())()()()())(())()())(((())())()) runs=1 states=80800 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaaabbbbbbaba
+(((())(())()()()())(())())(((())()())()) runs=1 states=60828 BTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 gap=3 r=3 word=baabaabbbab
+(((())(())()()()())(())())(((())())()()) runs=1 states=66694 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbaaabbbbbbaba
+(((())(())()()()())()()()())(((())())()) runs=1 states=58421 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbbbbaabba
+(((())(())()()()())()()())(((())()())()) runs=1 states=56997 TTBBBBTTTTTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 1-13 1-14 0-14 gap=8 r=3 word=baaab
+(((())(())()()()())()()())(((())())()()) runs=1 states=66608 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbbbaaabba
+(((())(())()()()())()())(((())(())())()) runs=1 states=55925 TBTTTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=3 word=bbabbbabab
+(((())(())()()()())()())(((())()()())()) runs=1 states=49463 BTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 gap=3 r=3 word=baabaabbbba
+(((())(())()()()())()())(((())()())()()) runs=1 states=59884 TTBBBTTTTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 1-11 1-12 1-13 0-13 gap=7 r=3 word=abaaab
+(((())(())()()()())()())(((())())(())()) runs=1 states=67732 TBTTTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 0-7 0-8 gap=4 r=4 word=abaabaabaab
+(((())(())()()()())()())(((())())()()()) runs=1 states=66265 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbbaaaabba
+(((())(())()()()())())(((())(())()())()) runs=1 states=63256 TBTTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 0-7 gap=4 r=4 word=aababaaaabab
+(((())(())()()()())())(((())(())())()()) runs=1 states=60054 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbbbabab
+(((())(())()()()())())(((())()()()())()) runs=1 states=43991 BTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 gap=3 r=3 word=baababbbbba
+(((())(())()()()())())(((())()()())()()) runs=1 states=49670 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=4 r=4 word=aaabaaababbbba
+(((())(())()()()())())(((())()())(())()) runs=1 states=62025 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaaabaaababbba
+(((())(())()()()())())(((())()())()()()) runs=1 states=60371 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbaaaabbba
+(((())(())()()()())())(((())())(()())()) runs=1 states=52500 TTTBBTTTTTT|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 0-7 0-8 0-9 0-10 0-11 0-12 gap=6 r=4 word=baabaab
+(((())(())()()()())())(((())())(())()()) runs=1 states=80114 BTTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=2 word=babbbbabaab
+(((())(())()()()())())(((())())()()()()) runs=1 states=56327 BBBBBT|run1 placement=5-6 4-6 3-6 2-6 1-6 0-6 0-7 gap=5 r=2 word=babbaaaaabba
+(((())(())()()())((())(())()()())(())()) runs=1 states=81537 BBTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 gap=4 r=4 word=aababaaaaabab
+(((())(())()()())((())(())()()())()()()) runs=1 states=64055 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaaaabaaaba
+(((())(())()()())((())(())()())(()())()) runs=1 states=53443 BBTT|run1 placement=2-3 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaabaaaabab
+(((())(())()()())((())(())()())(())()()) runs=1 states=93349 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaaabaaabab
+(((())(())()()())((())(())()())()()()()) runs=1 states=54530 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaaababaaaa
+(((())(())()()())((())(())())((())())()) runs=1 states=125748 TBTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbaabbaababa
+(((())(())()()())((())(())())(()()())()) runs=1 states=107639 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=3 r=3 word=aabbaaaaababa
+(((())(())()()())((())(())())(()())()()) runs=1 states=56148 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbabbbabbab
+(((())(())()()())((())(())())(())(())()) runs=1 states=75346 TTBTTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=ababbbaba
+(((())(())()()())((())(())())(())()()()) runs=1 states=88943 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbbbaba
+(((())(())()()())((())(())())()()()()()) runs=1 states=42525 TTBBBBBTTTTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 1-13 1-14 0-14 gap=9 r=3 word=ababa
+(((())(())()()())((())()()()()()()())()) runs=1 states=28589 BTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 gap=3 r=3 word=aabaaaaabab
+(((())(())()()())((())()()()()()())()()) runs=1 states=35006 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=aabaaaaabaab
+(((())(())()()())((())()()()()())(())()) runs=1 states=49210 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbbbbbab
+(((())(())()()())((())()()()()())()()()) runs=1 states=37748 BTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 gap=4 r=4 word=aaabaaaaabaaab
+(((())(())()()())((())()()()())(()())()) runs=1 states=40156 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbbbbabb
+(((())(())()()())((())()()()())(())()()) runs=1 states=69568 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbabbbbbaba
+(((())(())()()())((())()()()())()()()()) runs=1 states=38063 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaabbbbba
+(((())(())()()())((())()()())((())())()) runs=1 states=37124 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbabbbba
+(((())(())()()())((())()()())(()()())()) runs=1 states=32195 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbbbabbb
+(((())(())()()())((())()()())(()())()()) runs=1 states=55697 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbbbabba
+(((())(())()()())((())()()())(())(())()) runs=1 states=60371 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=aabaaaababbbbab
+(((())(())()()())((())()()())(())()()()) runs=1 states=85955 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaabbbbab
+(((())(())()()())((())()()())()()()()()) runs=1 states=35273 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaaabbbba
+(((())(())()()())((())()())((())()())()) runs=1 states=26166 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbbabbba
+(((())(())()()())((())()())((())())()()) runs=1 states=51921 BBTT|run1 placement=2-3 1-3 0-3 0-4 0-5 gap=1 r=3 word=bbabbbbbabbaba
+(((())(())()()())((())()())(()()()())()) runs=1 states=25449 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbbabbbb
+(((())(())()()())((())()())(()()())()()) runs=1 states=44507 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaabbbabbb
+(((())(())()()())((())()())(()())(())()) runs=1 states=79396 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=aabaaaababbbabb
+(((())(())()()())((())()())(()())()()()) runs=1 states=67328 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaabbbabb
+(((())(())()()())((())()())(())(())()()) runs=1 states=99053 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbbabbbbbaba
+(((())(())()()())((())()())(())()()()()) runs=1 states=92764 BBBTTB|run1 placement=4-5 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbbbbaba
+(((())(())()()())((())()())()()()()()()) runs=1 states=30751 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaaaabbba
+(((())(())()()())((())())((())())(())()) runs=1 states=97893 TTBBBBT|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 0-7 0-8 gap=7 r=3 word=aabaabaabab
+(((())(())()()())((())())((())())()()()) runs=1 states=44394 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaabbabba
+(((())(())()()())((())())(()()()()())()) runs=1 states=19895 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaabbabbbbb
+(((())(())()()())((())())(()()()())()()) runs=1 states=34619 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaabbabbbb
+(((())(())()()())((())())(()()())(())()) runs=1 states=169501 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=2 r=4 word=bbaabaaaaabab
+(((())(())()()())((())())(()()())()()()) runs=1 states=52095 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaabbabbb
+(((())(())()()())((())())(()())(()())()) runs=1 states=114038 TTBB|run1 placement=2-3 2-4 2-5 1-5 0-5 gap=2 r=4 word=bbaabaaaaabaab
+(((())(())()()())((())())(()())(())()()) runs=1 states=131365 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbabbbbbabba
+(((())(())()()())((())())(()())()()()()) runs=1 states=71481 BBBTB|run1 placement=4-5 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbbbabba
+(((())(())()()())((())())(())(())(())()) runs=1 states=70746 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbbabababbb
+(((())(())()()())((())())(())(())()()()) runs=1 states=138492 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbbabbbbbaba
+(((())(())()()())((())())(())()()()()()) runs=1 states=95417 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaaaabbab
+(((())(())()()())((())())()()()()()()()) runs=1 states=25508 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaaabaaaaaaaabba
+(((())(())()()())((())())())(((())())()) runs=1 states=46571 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbaabaabba
+(((())(())()()())(()()())())(((())())()) runs=1 states=115020 TBTBBBTTT|run1 placement=4-5 4-6 3-6 3-7 2-7 1-7 0-7 0-8 0-9 0-10 gap=4 r=3 word=baaaaabab
+(((())(())()()())(()())()())(((())())()) runs=1 states=63349 TTBTTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=baabbbaab
+(((())(())()()())(()())())(((())()())()) runs=1 states=42137 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=baabaabbbabb
+(((())(())()()())(()())())(((())())()()) runs=1 states=56484 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbabbbbbabbabaa
+(((())(())()()())(())(())())(((())())()) runs=1 states=67001 TTBTTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=5 r=3 word=baabbbaba
+(((())(())()()())(())()()())(((())())()) runs=1 states=85382 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaaaabbbbbaba
+(((())(())()()())(())()())(((())()())()) runs=1 states=77166 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=abaaaabbbbbaba
+(((())(())()()())(())()())(((())())()()) runs=1 states=80401 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbaaaabbbbbaba
+(((())(())()()())(())())(((())(())())()) runs=1 states=55959 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=baabaabbbaba
+(((())(())()()())(())())(((())()()())()) runs=1 states=56098 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=baabaabbbbab
+(((())(())()()())(())())(((())()())()()) runs=1 states=63851 BB|run1 placement=2-3 1-3 0-3 gap=2 r=2 word=babbbaaabbbbbaba
+(((())(())()()())(())())(((())())(())()) runs=1 states=73687 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=aabaaabbbbbaba
+(((())(())()()())(())())(((())())()()()) runs=1 states=56447 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aabaaabbbbbaba
+(((())(())()()())()()()()())(((())())()) runs=1 states=45877 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbbbbaabba
+(((())(())()()())()()()())(((())()())()) runs=1 states=46954 TTBBBBBTTTTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 1-13 1-14 0-14 gap=9 r=3 word=baaab
+(((())(())()()())()()()())(((())())()()) runs=1 states=54081 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbbbaaabba
+(((())(())()()())()()())(((())(())())()) runs=1 states=54774 TBBTBBBT|run1 placement=5-6 5-7 4-7 3-7 3-8 2-8 1-8 0-8 0-9 gap=4 r=4 word=bbababbbba
+(((())(())()()())()()())(((())()()())()) runs=1 states=44038 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaabaaabbbba
+(((())(())()()())()()())(((())()())()()) runs=1 states=52765 TTBBBBTTTTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 1-12 1-13 0-13 gap=8 r=3 word=abaaab
+(((())(())()()())()()())(((())())(())()) runs=1 states=57214 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbabbbaabab
+(((())(())()()())()()())(((())())()()()) runs=1 states=57193 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbbaaaabba
+(((())(())()()())()())(((())(())()())()) runs=1 states=62409 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaaaabab
+(((())(())()()())()())(((())(())())()()) runs=1 states=51718 TBTTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbabbbabbab
+(((())(())()()())()())(((())()()()())()) runs=1 states=43569 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=baabaabbbbba
+(((())(())()()())()())(((())()()())()()) runs=1 states=49092 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaabaabbbba
+(((())(())()()())()())(((())()())(())()) runs=1 states=61529 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaabaaabaabbba
+(((())(())()()())()())(((())()())()()()) runs=1 states=58473 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbaaaabbba
+(((())(())()()())()())(((())())(()())()) runs=1 states=51461 TTTBBBTTTTT|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 0-7 0-8 0-9 0-10 0-11 0-12 gap=7 r=4 word=baabaab
+(((())(())()()())()())(((())())(())()()) runs=1 states=82139 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaaabaabaab
+(((())(())()()())()())(((())())()()()()) runs=1 states=54041 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbbaaaaabba
+(((())(())()()())())(((())(())()()())()) runs=1 states=67653 TBTTT|run1 placement=1-2 1-3 0-3 0-4 0-5 0-6 gap=4 r=4 word=aababaaaaabab
+(((())(())()()())())(((())(())()())()()) runs=1 states=62081 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaabaaaabab
+(((())(())()()())())(((())(())())(())()) runs=1 states=56560 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbbbaba
+(((())(())()()())())(((())(())())()()()) runs=1 states=57414 TTBBTBBBBB|run1 placement=7-8 7-9 7-10 6-10 5-10 5-11 4-11 3-11 2-11 1-11 0-11 gap=6 r=5 word=bbababab
+(((())(())()()())())(((())()()()()())()) runs=1 states=37361 BTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 gap=3 r=3 word=baababbbbbba
+(((())(())()()())())(((())()()()())()()) runs=1 states=43650 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=4 r=4 word=aaabaaababbbbba
+(((())(())()()())())(((())()()())(())()) runs=1 states=56689 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaabaaababbbba
+(((())(())()()())())(((())()()())()()()) runs=1 states=46485 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=4 r=4 word=aaabaaabaaaaba
+(((())(())()()())())(((())()())(()())()) runs=1 states=47403 TTBBTTTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=3 word=abaaabaa
+(((())(())()()())())(((())()())(())()()) runs=1 states=76088 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaaabaaaababbba
+(((())(())()()())())(((())()())()()()()) runs=1 states=49635 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbaaaaabbba
+(((())(())()()())())(((())())((())())()) runs=1 states=31380 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbaaabbabba
+(((())(())()()())())(((())())(()()())()) runs=1 states=37341 TTTBBTTTTT|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 0-7 0-8 0-9 0-10 0-11 gap=6 r=4 word=baabaaab
+(((())(())()()())())(((())())(()())()()) runs=1 states=61844 TTTBTTTTTB|run1 placement=2-3 2-4 2-5 2-6 1-6 1-7 1-8 1-9 1-10 1-11 0-11 gap=6 r=4 word=abaabaab
+(((())(())()()())())(((())())(())(())()) runs=1 states=63309 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbabbaaaaabab
+(((())(())()()())())(((())())(())()()()) runs=1 states=86614 BTTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 1-7 0-7 gap=2 r=2 word=babbbbbabaab
+(((())(())()()())())(((())())()()()()()) runs=1 states=44661 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=4 r=2 word=babbaaaaaabba
+(((())(())()())((())(())()())((())())()) runs=2 states=239054 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=3 r=2 word=abbbb|run2 placement=8-9 6-8 5-8 4-8 3-8 1-7 2-9 1-9 0-9 gap=5 r=4 word=abaaaababa
+(((())(())()())((())(())()())(()()())()) runs=1 states=33184 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=4 r=4 word=aaabaaabaaaabab
+(((())(())()())((())(())()())(()())()()) runs=1 states=58233 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaaabaab
+(((())(())()())((())(())()())(())(())()) runs=1 states=61213 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aabaaaababbbbaba
+(((())(())()())((())(())()())(())()()()) runs=1 states=88908 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=4 r=4 word=aaababaaaabaaab
+(((())(())()())((())(())()())()()()()()) runs=1 states=39624 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaababaaaaa
+(((())(())()())((())(())())((())()())()) runs=1 states=92112 TBBBTB|run1 placement=4-5 4-6 3-6 2-6 1-6 1-7 0-7 gap=4 r=3 word=aabbaaaababa
+(((())(())()())((())(())())((())())()()) runs=1 states=43286 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbabbaba
+(((())(())()())((())(())())(()()()())()) runs=1 states=67818 TBBBTT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 0-7 gap=3 r=3 word=aabbaaaababa
+(((())(())()())((())(())())(()()())()()) runs=2 states=272681 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbabbb|run2 placement=13-14 12-14 9-12 8-12 7-12 4-10 6-13 5-13 4-13 1-11 3-14 2-14 1-14 1-15 1-16 1-17 0-17 gap=9 r=4 word=ab
+(((())(())()())((())(())())(()())(())()) runs=1 states=81290 TTBTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=ababbbabaa
+(((())(())()())((())(())())(()())()()()) runs=1 states=130010 TTTBTTT|run1 placement=1-2 1-3 1-4 1-5 0-5 0-6 0-7 0-8 gap=5 r=4 word=abababbbbaa
+(((())(())()())((())(())())(())(())()()) runs=1 states=101921 TTBTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=ababbbbaba
+(((())(())()())((())(())())(())()()()()) runs=1 states=79931 BBBBBB|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 gap=4 r=4 word=abbbaaaababa
+(((())(())()())((())(())())()()()()()()) runs=1 states=30822 TTBBBBBBTTTTB|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 1-13 1-14 0-14 gap=10 r=3 word=ababa
+(((())(())()())((())()()()()()()()())()) runs=1 states=21137 BTTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 gap=3 r=3 word=aabaaaabab
+(((())(())()())((())()()()()()()())()()) runs=1 states=26305 BTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 gap=3 r=3 word=aabaaaabaab
+(((())(())()())((())()()()()()())(())()) runs=1 states=38484 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbbbbbbab
+(((())(())()())((())()()()()()())()()()) runs=1 states=29019 BTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 gap=4 r=4 word=aaabaaaabaaab
+(((())(())()())((())()()()()())(()())()) runs=1 states=32168 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbbbbbabb
+(((())(())()())((())()()()()())(())()()) runs=1 states=55177 BBTTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=3 word=bbabbbbaba
+(((())(())()())((())()()()()())()()()()) runs=1 states=30486 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaabbbbbba
+(((())(())()())((())()()()())((())())()) runs=1 states=30327 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbabbbbba
+(((())(())()())((())()()()())(()()())()) runs=1 states=26477 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbbbbabbb
+(((())(())()())((())()()()())(()())()()) runs=1 states=45486 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbabbbbabba
+(((())(())()())((())()()()())(())(())()) runs=1 states=49811 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aabaaaababbbbbab
+(((())(())()())((())()()()())(())()()()) runs=1 states=71040 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaabbbbbab
+(((())(())()())((())()()()())()()()()()) runs=1 states=29175 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaabbbbba
+(((())(())()())((())()()())((())()())()) runs=1 states=29459 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbbabbbba
+(((())(())()())((())()()())((())())()()) runs=1 states=42759 BBTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 gap=1 r=3 word=bbabbbbabbaba
+(((())(())()())((())()()())(()()()())()) runs=1 states=21393 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbbbabbbb
+(((())(())()())((())()()())(()()())()()) runs=1 states=37660 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaabbbbabbb
+(((())(())()())((())()()())(()())(())()) runs=1 states=67284 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aabaaaababbbbabb
+(((())(())()())((())()()())(()())()()()) runs=1 states=57212 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaabbbbabb
+(((())(())()())((())()()())(())(())()()) runs=1 states=82854 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbbabbbbaba
+(((())(())()())((())()()())(())()()()()) runs=1 states=78310 BBBTTTB|run1 placement=4-5 3-5 2-5 1-5 1-6 1-7 1-8 0-8 gap=2 r=4 word=bbbabbbbaba
+(((())(())()())((())()()())()()()()()()) runs=1 states=26372 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaaabbbba
+(((())(())()())((())()())((())()())()()) runs=1 states=31177 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaabbbabbba
+(((())(())()())((())()())((())())(())()) runs=1 states=154943 TTBBTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 0-7 gap=3 r=4 word=bbaabaaaabab
+(((())(())()())((())()())((())())()()()) runs=1 states=54140 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaabbabbba
+(((())(())()())((())()())(()()()()())()) runs=1 states=17033 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbbabbbbb
+(((())(())()())((())()())(()()()())()()) runs=1 states=29925 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaabbbabbbb
+(((())(())()())((())()())(()()())(())()) runs=1 states=53559 TT|run1 placement=0-1 0-2 0-3 gap=3 r=3 word=aabaaaababbbabbb
+(((())(())()())((())()())(()()())()()()) runs=1 states=45344 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaabbbabbb
+(((())(())()())((())()())(()())(()())()) runs=1 states=72776 TBB|run1 placement=2-3 2-4 1-4 0-4 gap=2 r=3 word=bbabbabbbaaabaa
+(((())(())()())((())()())(()())(())()()) runs=1 states=113461 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbbabbbbabba
+(((())(())()())((())()())(()())()()()()) runs=1 states=62047 BBBTTB|run1 placement=4-5 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbbbabba
+(((())(())()())((())()())(())(())(())()) runs=1 states=60811 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=2 r=4 word=bbbbabababb
+(((())(())()())((())()())(())(())()()()) runs=1 states=117456 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=1 r=4 word=bbbabbbbabbbaba
+(((())(())()())((())()())(())()()()()()) runs=1 states=84061 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaaabbbab
+(((())(())()())((())()())()()()()()()()) runs=1 states=22814 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaaaabbba
+(((())(())()())((())()())())(((())())()) runs=1 states=35003 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaabaabba
+(((())(())()())((())())((())())(()())()) runs=1 states=89150 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbaabaabaab
+(((())(())()())((())())((())())(())()()) runs=1 states=154647 TTTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 2-8 1-8 0-8 0-9 gap=5 r=3 word=baabbbbaba
+(((())(())()())((())())((())())()()()()) runs=1 states=42158 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaabbabba
+(((())(())()())((())())(()()()()()())()) runs=1 states=13393 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaabbabbbbbb
+(((())(())()())((())())(()()()()())()()) runs=1 states=23475 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaabbabbbbb
+(((())(())()())((())())(()()()())(())()) runs=1 states=113982 TTBBTT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 0-7 gap=2 r=4 word=bbaabaaaabab
+(((())(())()())((())())(()()()())()()()) runs=1 states=35454 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaabbabbbb
+(((())(())()())((())())(()()())(()())()) runs=1 states=112283 TTBB|run1 placement=2-3 2-4 2-5 1-5 0-5 gap=2 r=4 word=bbaabaaaabaaab
+(((())(())()())((())())(()()())(())()()) runs=1 states=203823 TTTTTBBB|run1 placement=3-4 3-5 3-6 3-7 3-8 3-9 2-9 1-9 0-9 gap=6 r=3 word=baabbbbaba
+(((())(())()())((())())(()()())()()()()) runs=1 states=48426 BBBTB|run1 placement=4-5 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbbabbba
+(((())(())()())((())())(()())(()())()()) runs=1 states=165308 TTBBB|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 gap=3 r=4 word=bbaabaaaabaab
+(((())(())()())((())())(()())(())(())()) runs=1 states=110659 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=1 r=5 word=bbbbaabababaab
+(((())(())()())((())())(()())(())()()()) runs=1 states=159194 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=1 r=4 word=bbbabbbbabbabba
+(((())(())()())((())())(()())()()()()()) runs=1 states=65292 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaaabbabb
+(((())(())()())((())())(())(())(())()()) runs=1 states=122595 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbbbabababb
+(((())(())()())((())())(())(())()()()()) runs=1 states=150631 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbbbabbbbaba
+(((())(())()())((())())(())()()()()()()) runs=1 states=83134 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaaaabbab
+(((())(())()())((())())()()()()()()()()) runs=1 states=18753 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aaabaaaaaaaaabba
+(((())(())()())((())())()())(((())())()) runs=1 states=53166 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbaabaabba
+(((())(())()())((())())())(((())()())()) runs=1 states=38009 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaabaabbba
+(((())(())()())((())())())(((())())()()) runs=1 states=39650 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaabaaabba
+(((())(())()())(()()()())())(((())())()) runs=1 states=72533 TBTBBBTTTT|run1 placement=4-5 4-6 3-6 3-7 2-7 1-7 0-7 0-8 0-9 0-10 0-11 gap=4 r=3 word=baaaabab
+(((())(())()())(()()())()())(((())())()) runs=1 states=46860 TTTBBTT|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 0-7 0-8 gap=6 r=4 word=abaaaabaaab
+(((())(())()())(()()())())(((())()())()) runs=1 states=27458 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaabaabbbabbb
+(((())(())()())(()()())())(((())())()()) runs=1 states=35446 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbabbbbabbabaaa
+(((())(())()())(()())(())())(((())())()) runs=1 states=72256 TTBBB|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 gap=3 r=4 word=baabbaaaababa
+(((())(())()())(()())()()())(((())())()) runs=1 states=61886 TTBTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 0-9 gap=5 r=3 word=baabbbbaab
+(((())(())()())(()())()())(((())()())()) runs=1 states=49136 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbaabaaab
+(((())(())()())(()())()())(((())())()()) runs=1 states=62708 TTBBTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=3 word=aabaaaabaab
+(((())(())()())(()())())(((())(())())()) runs=1 states=36058 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaabaabbbabba
+(((())(())()())(()())())(((())()()())()) runs=1 states=36153 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaabaabbbbabb
+(((())(())()())(()())())(((())()())()()) runs=1 states=46698 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=1 r=3 word=bbabbbbabbabaa
+(((())(())()())(()())())(((())())(())()) runs=1 states=97820 TTT|run1 placement=0-1 0-2 0-3 0-4 gap=3 r=3 word=ababbbaaabbaaba
+(((())(())()())(()())())(((())())()()()) runs=1 states=36228 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aabaaabbbbabba
+(((())(())()())(())(())()())(((())())()) runs=1 states=88986 TBBBBB|run1 placement=5-6 5-7 4-7 3-7 2-7 1-7 0-7 gap=4 r=4 word=abbabaaaabab
+(((())(())()())(())(())())(((())()())()) runs=1 states=53094 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbbbabaaaabab
+(((())(())()())(())(())())(((())())()()) runs=1 states=57044 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbaabbababa
+(((())(())()())(())()()()())(((())())()) runs=1 states=78345 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaaaaabbbbaba
+(((())(())()())(())()()())(((())()())()) runs=1 states=76059 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=abaaaaabbbbaba
+(((())(())()())(())()()())(((())())()()) runs=1 states=78710 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbaaaaabbbbaba
+(((())(())()())(())()())(((())(())())()) runs=1 states=67045 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbaaaabbbbaba
+(((())(())()())(())()())(((())()()())()) runs=1 states=65307 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=5 r=2 word=abaaaabbbbaba
+(((())(())()())(())()())(((())()())()()) runs=1 states=71734 BB|run1 placement=2-3 1-3 0-3 gap=2 r=2 word=babbbaaaabbbbaba
+(((())(())()())(())()())(((())())(())()) runs=1 states=83140 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=aabaaaabbbbaba
+(((())(())()())(())()())(((())())()()()) runs=1 states=63783 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aabaaaabbbbaba
+(((())(())()())(())())(((())(())()())()) runs=1 states=62398 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaabaabbbbaba
+(((())(())()())(())())(((())(())())()()) runs=1 states=53657 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaabbbbaba
+(((())(())()())(())())(((())()()()())()) runs=1 states=46018 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaabaabbbbbab
+(((())(())()())(())())(((())()()())()()) runs=1 states=54029 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=3 r=2 word=babbbaaabbbbaba
+(((())(())()())(())())(((())()())(())()) runs=1 states=64845 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaaabaabbbab
+(((())(())()())(())())(((())()())()()()) runs=1 states=51061 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=5 r=3 word=aabaaabbbbaba
+(((())(())()())(())())(((())())(()())()) runs=1 states=51139 TBTTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbabbabaa
+(((())(())()())(())())(((())())(())()()) runs=1 states=83867 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=aaabaaabbbbaba
+(((())(())()())(())())(((())())()()()()) runs=1 states=45828 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbbbaaabbbbaba
+(((())(())()())()()()()()())(((())())()) runs=1 states=32967 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbbbbaabba
+(((())(())()())()()()()())(((())()())()) runs=1 states=34995 TTBBBBBBTTTTB|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 1-13 1-14 0-14 gap=10 r=3 word=baaab
+(((())(())()())()()()()())(((())())()()) runs=1 states=39645 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbbbaaabba
+(((())(())()())()()()())(((())(())())()) runs=1 states=79383 TTBTTTTBBBB|run1 placement=5-6 5-7 5-8 4-8 4-9 4-10 4-11 4-12 3-12 2-12 1-12 0-12 gap=5 r=4 word=bababab
+(((())(())()())()()()())(((())()()())()) runs=1 states=36594 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaababaaaabaaaa
+(((())(())()())()()()())(((())()())()()) runs=1 states=40612 TTBBBBBTTTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 1-13 0-13 gap=9 r=3 word=abaaab
+(((())(())()())()()()())(((())())(())()) runs=1 states=65656 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbbaaabbab
+(((())(())()())()()()())(((())())()()()) runs=1 states=43525 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbbaaaabba
+(((())(())()())()()())(((())(())()())()) runs=1 states=51171 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaabaaaabab
+(((())(())()())()()())(((())(())())()()) runs=1 states=50865 TTBBTTBBB|run1 placement=5-6 5-7 5-8 4-8 3-8 3-9 3-10 2-10 1-10 0-10 gap=4 r=5 word=bbabababb
+(((())(())()())()()())(((())()()()())()) runs=1 states=38147 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaababaaaaabaaa
+(((())(())()())()()())(((())()()())()()) runs=1 states=42559 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaaabaaa
+(((())(())()())()()())(((())()())(())()) runs=1 states=53146 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaabaaab
+(((())(())()())()()())(((())()())()()()) runs=1 states=47461 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbaaaabbba
+(((())(())()())()()())(((())())(()())()) runs=1 states=38390 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbaabaab
+(((())(())()())()()())(((())())(())()()) runs=1 states=65460 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbabbbbaabab
+(((())(())()())()()())(((())())()()()()) runs=1 states=43471 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbbaaaaabba
+(((())(())()())()())(((())(())()())()()) runs=1 states=56681 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaaabaab
+(((())(())()())()())(((())(())())(())()) runs=1 states=53951 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaabbbaba
+(((())(())()())()())(((())(())())()()()) runs=1 states=47221 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabbbbabab
+(((())(())()())()())(((())()()()()())()) runs=1 states=34361 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaabaabbbbbba
+(((())(())()())()())(((())()()()())()()) runs=1 states=42083 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaaaabaa
+(((())(())()())()())(((())()()())(())()) runs=1 states=52247 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaaabaabbbba
+(((())(())()())()())(((())()()())()()()) runs=1 states=42638 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaabaaaabaa
+(((())(())()())()())(((())()())(()())()) runs=1 states=43223 TTBBBTTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=3 word=abaaabaa
+(((())(())()())()())(((())()())(())()()) runs=1 states=70166 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaaaabaabbba
+(((())(())()())()())(((())()())()()()()) runs=1 states=44629 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaaaabbba
+(((())(())()())()())(((())())((())())()) runs=1 states=28542 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaabbabba
+(((())(())()())()())(((())())(()()())()) runs=1 states=33886 TTTBBBTTTT|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 0-7 0-8 0-9 0-10 0-11 gap=7 r=4 word=baabaaab
+(((())(())()())()())(((())())(()())()()) runs=1 states=56578 TTTBBTTTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=4 word=abaabaab
+(((())(())()())()())(((())())(())(())()) runs=1 states=115755 TTTBTTTTBBT|run1 placement=3-4 3-5 3-6 3-7 2-7 2-8 2-9 2-10 2-11 1-11 0-11 0-12 gap=7 r=4 word=abababb
+(((())(())()())()())(((())())(())()()()) runs=1 states=113726 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaaaabbab
+(((())(())()())()())(((())())()()()()()) runs=1 states=39977 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbbaaaaaabba
+(((())(())()())())(((())(())())(()())()) runs=1 states=36654 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbbabba
+(((())(())()())())(((())(())())(())()()) runs=1 states=66694 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaaabbbaba
+(((())(())()())())(((())(())())()()()()) runs=1 states=79716 TBTTTTBBBT|run1 placement=4-5 4-6 3-6 3-7 3-8 3-9 3-10 2-10 1-10 0-10 0-11 gap=4 r=3 word=bababbba
+(((())(())()())())(((())()()()()()())()) runs=1 states=28653 BTT|run1 placement=1-2 0-2 0-3 0-4 gap=3 r=3 word=aabaababbbbbbba
+(((())(())()())())(((())()()()()())()()) runs=1 states=36418 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaabaaaaaaba
+(((())(())()())())(((())()()()())(())()) runs=1 states=46135 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaaababbbbba
+(((())(())()())())(((())()()()())()()()) runs=1 states=38072 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabaaabaaaaaba
+(((())(())()())())(((())()()())(()())()) runs=1 states=39334 TTBBTTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 1-10 0-10 gap=6 r=3 word=abaaaabaa
+(((())(())()())())(((())()()())(())()()) runs=1 states=64354 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaaaababbbba
+(((())(())()())())(((())()()())()()()()) runs=1 states=37324 TTTBBTTTTB|run1 placement=3-4 3-5 3-6 3-7 2-7 1-7 1-8 1-9 1-10 1-11 0-11 gap=7 r=4 word=aabaaaab
+(((())(())()())())(((())()())((())())()) runs=1 states=35845 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaabbabbba
+(((())(())()())())(((())()())(()()())()) runs=1 states=31024 TTBBTTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 1-10 0-10 gap=6 r=3 word=abaaabaaa
+(((())(())()())())(((())()())(()())()()) runs=1 states=54030 TTTTBBTTTT|run1 placement=2-3 2-4 2-5 2-6 2-7 1-7 0-7 0-8 0-9 0-10 0-11 gap=7 r=5 word=baaabaab
+(((())(())()())())(((())()())(())(())()) runs=1 states=54993 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=2 r=3 word=bbabbbbabaaaba
+(((())(())()())())(((())()())(())()()()) runs=1 states=75891 BTB|run1 placement=2-3 1-3 1-4 0-4 gap=4 r=3 word=aaabaaaaababbba
+(((())(())()())())(((())()())()()()()()) runs=1 states=36961 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaaaaabbba
+(((())(())()())())(((())())((())())()()) runs=1 states=34995 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaaabbabba
+(((())(())()())())(((())())(()()()())()) runs=1 states=31115 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaabbabbbb
+(((())(())()())())(((())())(()()())()()) runs=1 states=41419 TTTBTTTTB|run1 placement=2-3 2-4 2-5 2-6 1-6 1-7 1-8 1-9 1-10 0-10 gap=6 r=4 word=abaabaaab
+(((())(())()())())(((())())(()())(())()) runs=1 states=68742 BBBBT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 gap=3 r=3 word=abbabbaaaabab
+(((())(())()())())(((())())(()())()()()) runs=1 states=81575 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaaaabbabb
+(((())(())()())())(((())())(())(())()()) runs=1 states=88168 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=2 r=3 word=bbabbabbaaaabab
+(((())(())()())())(((())())(())()()()()) runs=1 states=80456 BTTTB|run1 placement=2-3 1-3 1-4 1-5 1-6 0-6 gap=2 r=2 word=babbbbbbabaab
+(((())(())()())())(((())())()()()()()()) runs=1 states=32441 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=3 r=2 word=babbaaaaaaabba
+(((())(())())((())(())())((())(())())()) runs=2 states=142412 TBBBTTTB|run1 placement=4-5 4-6 3-6 2-6 1-6 1-7 1-8 1-9 0-9 gap=6 r=2 word=b|run2 placement=4-5 6-8 4-7 3-7 2-7 1-7 1-8 1-9 1-10 0-10 gap=6 r=3 word=aaabaabab
+(((())(())())((())(())())((())()()())()) runs=1 states=61945 TBBBTTB|run1 placement=4-5 4-6 3-6 2-6 1-6 1-7 1-8 0-8 gap=4 r=3 word=aabbaaababa
+(((())(())())((())(())())((())()())()()) runs=1 states=59907 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=5 r=3 word=aabaaabaaabab
+(((())(())())((())(())())((())())(())()) runs=1 states=154221 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=4 r=4 word=aaabbbaabbababa
+(((())(())())((())(())())((())())()()()) runs=2 states=244622 BBBBTTB|run1 placement=5-6 4-6 3-6 2-6 1-6 1-7 1-8 0-8 gap=5 r=2 word=baaa|run2 placement=9-10 4-6 4-7 4-8 5-10 4-10 3-10 2-10 1-10 1-11 1-12 0-12 gap=7 r=3 word=bbbabab
+(((())(())())((())(())())(()()()()())()) runs=1 states=38303 TBBBTTT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 0-7 0-8 gap=3 r=3 word=aabbaaababa
+(((())(())())((())(())())(()()()())()()) runs=2 states=138278 BBBTTTT|run1 placement=3-4 2-4 1-4 0-4 0-5 0-6 0-7 0-8 gap=3 r=2 word=baaa|run2 placement=7-8 2-4 2-5 2-6 3-8 2-8 1-8 0-8 0-9 0-10 0-11 0-12 gap=5 r=3 word=bbbabab
+(((())(())())((())(())())(()()())(())()) runs=1 states=45676 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=ababbbabaaa
+(((())(())())((())(())())(()()())()()()) runs=2 states=213506 BBBBTTT|run1 placement=4-5 3-5 2-5 1-5 0-5 0-6 0-7 0-8 gap=4 r=2 word=baaa|run2 placement=8-9 3-5 3-6 3-7 4-9 3-9 2-9 1-9 0-9 0-10 0-11 0-12 gap=6 r=3 word=bbbabab
+(((())(())())((())(())())(()())(()())()) runs=1 states=46922 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbabbbaaabaab
+(((())(())())((())(())())(()())(())()()) runs=1 states=94414 TTTBTB|run1 placement=2-3 2-4 2-5 2-6 1-6 1-7 0-7 gap=2 r=5 word=bbbbaababaab
+(((())(())())((())(())())(()())()()()()) runs=1 states=147843 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=5 r=4 word=aaabbaaabbabab
+(((())(())())((())(())())(())(())(())()) runs=1 states=80216 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbababbbbaaababa
+(((())(())())((())(())())(())(())()()()) runs=1 states=100555 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=ababbbbbaba
+(((())(())())((())(())())(())()()()()()) runs=1 states=60220 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaabbbaba
+(((())(())())((())(())())()()()()()()()) runs=1 states=19234 TTBBBBBBBTTTB|run1 placement=8-9 8-10 8-11 7-11 6-11 5-11 4-11 3-11 2-11 1-11 1-12 1-13 1-14 0-14 gap=11 r=3 word=ababa
+(((())(())())((())(())())())(((())())()) runs=2 states=216161 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaabaabba|run2 placement=16-17 7-9 8-11 7-11 5-10 5-11 6-13 4-12 4-13 4-14 5-16 4-16 3-16 1-15 2-17 1-17 0-17 0-18 gap=10 r=3 word=b
+(((())(())())((())()()()()()()()()())()) runs=1 states=13868 BTTTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 gap=3 r=3 word=aabaaabab
+(((())(())())((())()()()()()()()())()()) runs=1 states=17419 BTTTTTTT|run1 placement=1-2 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 gap=3 r=3 word=aabaaabaab
+(((())(())())((())()()()()()()())(())()) runs=1 states=27008 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbbbbbab
+(((())(())())((())()()()()()()())()()()) runs=1 states=21011 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaabbbbbbbba
+(((())(())())((())()()()()()())(()())()) runs=1 states=23217 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbbbbabb
+(((())(())())((())()()()()()())(())()()) runs=1 states=38715 BBTTTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=2 r=3 word=bbabbbaba
+(((())(())())((())()()()()()())()()()()) runs=1 states=21762 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbbbbba
+(((())(())())((())()()()()())((())())()) runs=1 states=22881 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbabbbbbba
+(((())(())())((())()()()()())(()()())()) runs=1 states=19630 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbbbabbb
+(((())(())())((())()()()()())(()())()()) runs=1 states=32962 BBTTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=3 word=bbabbbabba
+(((())(())())((())()()()()())(())(())()) runs=1 states=42213 TTBTTTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 1-9 1-10 0-10 gap=2 r=4 word=bbbababab
+(((())(())())((())()()()()())(())()()()) runs=1 states=52480 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbbbbab
+(((())(())())((())()()()()())()()()()()) runs=1 states=21385 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaabbbbbba
+(((())(())())((())()()()())((())()())()) runs=1 states=22828 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbabbbbba
+(((())(())())((())()()()())((())())()()) runs=1 states=32265 BBTTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 0-7 gap=1 r=3 word=bbabbbabbaba
+(((())(())())((())()()()())(()()()())()) runs=1 states=16305 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbbabbbb
+(((())(())())((())()()()())(()()())()()) runs=1 states=28723 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaabbbbbabbb
+(((())(())())((())()()()())(()())(())()) runs=1 states=63079 TTBTTTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 0-8 0-9 gap=4 r=3 word=ababbbabaa
+(((())(())())((())()()()())(()())()()()) runs=1 states=43609 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbbbabb
+(((())(())())((())()()()())(())(())()()) runs=1 states=62635 BBTTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 1-9 0-9 gap=2 r=3 word=bbbabbbaba
+(((())(())())((())()()()())(())()()()()) runs=1 states=61391 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaabbbbbab
+(((())(())())((())()()()())()()()()()()) runs=1 states=19986 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaabbbbba
+(((())(())())((())()()())((())()()())()) runs=1 states=17741 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbabbbba
+(((())(())())((())()()())((())()())()()) runs=1 states=33544 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaabbbabbbba
+(((())(())())((())()()())((())())(())()) runs=1 states=60026 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=ababbbabaaaab
+(((())(())())((())()()())((())())()()()) runs=1 states=42324 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbabbbba
+(((())(())())((())()()())(()()()()())()) runs=1 states=13272 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbbabbbbb
+(((())(())())((())()()())(()()()())()()) runs=1 states=23410 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaabbbbabbbb
+(((())(())())((())()()())(()()())(())()) runs=1 states=51052 TTBTTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 0-8 gap=4 r=3 word=ababbbabaaa
+(((())(())())((())()()())(()()())()()()) runs=1 states=35543 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbbabbb
+(((())(())())((())()()())(()())(()())()) runs=1 states=53822 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbbbaaabaabaa
+(((())(())())((())()()())(()())(())()()) runs=1 states=87830 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbbabbbabba
+(((())(())())((())()()())(()())()()()()) runs=1 states=50047 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaabbbbabb
+(((())(())())((())()()())(())(())(())()) runs=1 states=49646 TTBBBBB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 gap=5 r=4 word=abababaaaab
+(((())(())())((())()()())(())(())()()()) runs=1 states=91625 BBTTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 1-8 0-8 gap=2 r=3 word=bbbbabbbaba
+(((())(())())((())()()())(())()()()()()) runs=1 states=66145 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaabbbbab
+(((())(())())((())()()())()()()()()()()) runs=1 states=17924 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaaabbbba
+(((())(())())((())()()())())(((())())()) runs=1 states=26554 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaaabaabba
+(((())(())())((())()())((())()())(())()) runs=1 states=42188 TTBTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 gap=4 r=3 word=ababbbabaaab
+(((())(())())((())()())((())()())()()()) runs=1 states=31002 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbabbba
+(((())(())())((())()())((())())(()())()) runs=1 states=96215 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabaaabaab
+(((())(())())((())()())((())())(())()()) runs=1 states=105473 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=ababbbbabaaab
+(((())(())())((())()())((())())()()()()) runs=1 states=47821 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=1 r=4 word=bbbabbbaaababa
+(((())(())())((())()())(()()()()()())()) runs=1 states=10598 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbbabbbbbb
+(((())(())())((())()())(()()()()())()()) runs=1 states=18709 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaabbbabbbbb
+(((())(())())((())()())(()()()())(())()) runs=1 states=40971 TTBTTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 0-7 gap=4 r=3 word=ababbbabaaaa
+(((())(())())((())()())(()()()())()()()) runs=1 states=28394 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbbabbbb
+(((())(())())((())()())(()()())(()())()) runs=1 states=72572 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbabbbaaabaaa
+(((())(())())((())()())(()()())(())()()) runs=1 states=84765 TTTBTB|run1 placement=2-3 2-4 2-5 2-6 1-6 1-7 0-7 gap=2 r=5 word=bbbbaababaaa
+(((())(())())((())()())(()()())()()()()) runs=1 states=40017 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaabbbabbb
+(((())(())())((())()())(()())(()())()()) runs=1 states=56903 TTTBTTB|run1 placement=2-3 2-4 2-5 2-6 1-6 1-7 1-8 0-8 gap=2 r=5 word=bbbbabaabaa
+(((())(())())((())()())(()())(())(())()) runs=1 states=87068 TBBTTB|run1 placement=3-4 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbababbabba
+(((())(())())((())()())(()())(())()()()) runs=1 states=127564 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbbbabbbabba
+(((())(())())((())()())(()())()()()()()) runs=1 states=52770 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaabbbabb
+(((())(())())((())()())(())(())(())()()) runs=1 states=88471 BBBTTB|run1 placement=4-5 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbbababa
+(((())(())())((())()())(())(())()()()()) runs=1 states=119018 BBTTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 1-7 0-7 gap=2 r=3 word=bbbbbabbbaba
+(((())(())())((())()())(())()()()()()()) runs=1 states=67398 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaaabbbab
+(((())(())())((())()())()()()()()()()()) runs=1 states=15367 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaaaabbba
+(((())(())())((())()())()())(((())())()) runs=1 states=39278 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaabaabba
+(((())(())())((())()())())(((())()())()) runs=1 states=23259 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbabbba
+(((())(())())((())()())())(((())())()()) runs=1 states=28671 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaabaaabba
+(((())(())())((())())((())())((())())()) runs=1 states=50735 TBBTTB|run1 placement=3-4 3-5 2-5 1-5 1-6 1-7 0-7 gap=3 r=3 word=bbaabbaababa
+(((())(())())((())())((())())(()()())()) runs=1 states=55691 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabaabaaab
+(((())(())())((())())((())())(()())()()) runs=1 states=156612 TTTTTBBT|run1 placement=2-3 2-4 2-5 2-6 2-7 2-8 1-8 0-8 0-9 gap=5 r=3 word=bbaabbbaba
+(((())(())())((())())((())())(())(())()) runs=1 states=150826 TTBBB|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 gap=3 r=4 word=bbaabaaababab
+(((())(())())((())())((())())(())()()()) runs=1 states=87792 BBBBBBT|run1 placement=6-7 5-7 4-7 3-7 2-7 1-7 0-7 0-8 gap=4 r=4 word=abbbaababab
+(((())(())())((())())((())())()()()()()) runs=1 states=35644 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaabbabba
+(((())(())())((())())(()()()()()()())()) runs=1 states=8312 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaabbabbbbbbb
+(((())(())())((())())(()()()()()())()()) runs=1 states=14689 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaabbabbbbbb
+(((())(())())((())())(()()()()())(())()) runs=1 states=32777 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=ababbbabaaaaa
+(((())(())())((())())(()()()()())()()()) runs=1 states=22279 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaabbabbbbb
+(((())(())())((())())(()()()())(()())()) runs=1 states=70015 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabaabaaaa
+(((())(())())((())())(()()()())(())()()) runs=1 states=70872 TTBTT|run1 placement=1-2 1-3 1-4 0-4 0-5 0-6 gap=4 r=3 word=ababbbbabaaaa
+(((())(())())((())())(()()()())()()()()) runs=1 states=31429 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaabbabbbb
+(((())(())())((())())(()()())(()()())()) runs=1 states=47008 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabaaabaaa
+(((())(())())((())())(()()())(()())()()) runs=1 states=73243 TTTBBT|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 0-7 gap=2 r=5 word=bbbabaabaaab
+(((())(())())((())())(()()())(())(())()) runs=1 states=69891 TBBTB|run1 placement=3-4 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbababbabbba
+(((())(())())((())())(()()())(())()()()) runs=1 states=123112 TTTBB|run1 placement=2-3 2-4 2-5 2-6 1-6 0-6 gap=2 r=5 word=bbbbaababaaab
+(((())(())())((())())(()()())()()()()()) runs=1 states=41436 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaabbabbb
+(((())(())())((())())(()())(()())(())()) runs=1 states=77272 TTTB|run1 placement=1-2 1-3 1-4 1-5 0-5 gap=1 r=5 word=bbbbaababaabaa
+(((())(())())((())())(()())(()())()()()) runs=1 states=63651 BBBT|run1 placement=3-4 2-4 1-4 0-4 0-5 gap=1 r=4 word=bbbabbbaabbaba
+(((())(())())((())())(()())(())(())()()) runs=1 states=161766 BBBTB|run1 placement=4-5 3-5 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbabbbababba
+(((())(())())((())())(()())(())()()()()) runs=1 states=163173 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbbbabbbabba
+(((())(())())((())())(()())()()()()()()) runs=1 states=52866 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaaabbabb
+(((())(())())((())())(())(())(())(())()) runs=1 states=56600 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbbbabababa
+(((())(())())((())())(())(())(())()()()) runs=1 states=171514 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbbbbababab
+(((())(())())((())())(())(())()()()()()) runs=1 states=142258 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbbbbbabbbaba
+(((())(())())((())())(())()()()()()()()) runs=1 states=64967 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaaaabbab
+(((())(())())((())())(())())(((())())()) runs=1 states=51896 TTBBB|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 gap=3 r=4 word=baabbaaababab
+(((())(())())((())())()()()()()()()()()) runs=1 states=12672 TB|run1 placement=1-2 1-3 0-3 gap=3 r=2 word=aabaaaaaaaaaabba
+(((())(())())((())())()()())(((())())()) runs=1 states=49572 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbaabaabba
+(((())(())())((())())()())(((())()())()) runs=1 states=41300 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaabaabbba
+(((())(())())((())())()())(((())())()()) runs=1 states=42663 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaabaaabba
+(((())(())())((())())())(((())(())())()) runs=1 states=32059 TTBBTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 0-9 gap=6 r=3 word=abaabbbaba
+(((())(())())((())())())(((())()()())()) runs=1 states=29088 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaabaabbbba
+(((())(())())((())())())(((())()())()()) runs=1 states=31407 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaabaaabbba
+(((())(())())((())())())(((())())(())()) runs=1 states=44154 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaabaaabbab
+(((())(())())((())())())(((())())()()()) runs=1 states=30426 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaabaaaabba
+(((())(())())(()()()()())())(((())())()) runs=1 states=43420 TBTBBBTTTTT|run1 placement=4-5 4-6 3-6 3-7 2-7 1-7 0-7 0-8 0-9 0-10 0-11 0-12 gap=4 r=3 word=baaabab
+(((())(())())(()()()())()())(((())())()) runs=1 states=81064 TBTBBBBTTTT|run1 placement=5-6 5-7 4-7 4-8 3-8 2-8 1-8 0-8 0-9 0-10 0-11 0-12 gap=5 r=3 word=baaabab
+(((())(())())(()()()())())(((())()())()) runs=1 states=16560 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbabbbb
+(((())(())())(()()()())())(((())())()()) runs=1 states=21004 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbabbbabbabaaaa
+(((())(())())(()()())(())())(((())())()) runs=1 states=44153 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=baabbbabaaa
+(((())(())())(()()())()()())(((())())()) runs=1 states=128837 TBTBBBBBTTT|run1 placement=6-7 6-8 5-8 5-9 4-9 3-9 2-9 1-9 0-9 0-10 0-11 0-12 gap=6 r=3 word=baaabab
+(((())(())())(()()())()())(((())()())()) runs=1 states=32418 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabbbaaaba
+(((())(())())(()()())()())(((())())()()) runs=1 states=60941 TTTBTBB|run1 placement=3-4 3-5 3-6 3-7 2-7 2-8 1-8 0-8 gap=3 r=5 word=bbbabaabaaa
+(((())(())())(()()())())(((())(())())()) runs=2 states=133973 BBTTT|run1 placement=2-3 1-3 0-3 0-4 0-5 0-6 gap=2 r=2 word=bab|run2 placement=5-6 3-5 1-4 2-6 1-6 0-6 0-7 0-8 0-9 gap=3 r=3 word=baabbbabab
+(((())(())())(()()())())(((())()()())()) runs=1 states=21531 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbbabbb
+(((())(())())(()()())())(((())()())()()) runs=1 states=27416 TBTT|run1 placement=1-2 1-3 0-3 0-4 0-5 gap=1 r=3 word=bbabbbabbabaaa
+(((())(())())(()()())())(((())())(())()) runs=1 states=81676 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=3 r=3 word=aabbaaabaabab
+(((())(())())(()()())())(((())())()()()) runs=1 states=81123 TBTTBBBTTT|run1 placement=4-5 4-6 3-6 3-7 3-8 2-8 1-8 0-8 0-9 0-10 0-11 gap=4 r=3 word=baaabaab
+(((())(())())(()())(()())())(((())())()) runs=1 states=27698 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=baabbbaabaa
+(((())(())())(()())(())()())(((())())()) runs=1 states=92756 TBBTTB|run1 placement=3-4 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbabaaba
+(((())(())())(()())(())())(((())()())()) runs=1 states=53470 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbbbabaaabaab
+(((())(())())(()())(())())(((())())()()) runs=1 states=57150 TTBTB|run1 placement=2-3 2-4 2-5 1-5 1-6 0-6 gap=2 r=4 word=bbbaabbabaaba
+(((())(())())(()())()()()())(((())())()) runs=1 states=52438 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=baabbbbbaab
+(((())(())())(()())()()())(((())()())()) runs=1 states=65346 TBBTBBB|run1 placement=5-6 5-7 4-7 3-7 3-8 2-8 1-8 0-8 gap=4 r=4 word=ababbaaaabb
+(((())(())())(()())()()())(((())())()()) runs=1 states=67994 TBBTBBB|run1 placement=5-6 5-7 4-7 3-7 3-8 2-8 1-8 0-8 gap=4 r=4 word=bababaaaabb
+(((())(())())(()())()())(((())(())())()) runs=1 states=41020 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=1 r=4 word=bbbaabbbaababa
+(((())(())())(()())()())(((())()()())()) runs=1 states=38198 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbaabaaaab
+(((())(())())(()())()())(((())()())()()) runs=1 states=48413 TTBBTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 0-9 gap=6 r=3 word=aabaaabaab
+(((())(())())(()())()())(((())())(())()) runs=1 states=69056 TTBBTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=3 word=aabaaabaaba
+(((())(())())(()())()())(((())())()()()) runs=1 states=37713 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aabaaaabbbabba
+(((())(())())(()())())(((())(())())()()) runs=1 states=34590 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbabbabaa
+(((())(())())(()())())(((())()()()())()) runs=1 states=26990 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbbbabb
+(((())(())())(()())())(((())()()())()()) runs=1 states=31733 BB|run1 placement=2-3 1-3 0-3 gap=1 r=3 word=bbabbbaaabbbabba
+(((())(())())(()())())(((())()())(())()) runs=1 states=107751 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=1 r=3 word=bbaabbabaaabaab
+(((())(())())(()())())(((())()())()()()) runs=1 states=29888 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=5 r=3 word=aabaaabbbabba
+(((())(())())(()())())(((())())(()())()) runs=1 states=80949 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbaabbaabaaabaab
+(((())(())())(()())())(((())())(())()()) runs=1 states=61262 TTBBTT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 0-7 gap=5 r=3 word=aababbaaabab
+(((())(())())(()())())(((())())()()()()) runs=1 states=32144 TTBBBBBTT|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 0-8 0-9 0-10 gap=8 r=3 word=abaaabaab
+(((())(())())(())(())(())())(((())())()) runs=1 states=45418 TBBTTB|run1 placement=3-4 3-5 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbababab
+(((())(())())(())(())()()())(((())())()) runs=1 states=100481 TTBTTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 1-8 0-8 gap=5 r=3 word=baabbbbbaba
+(((())(())())(())(())()())(((())()())()) runs=1 states=68097 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbbbbabaaabab
+(((())(())())(())(())()())(((())())()()) runs=1 states=84607 TTBBBTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 0-9 gap=7 r=3 word=aaabaaabab
+(((())(())())(())(())())(((())(())())()) runs=1 states=65630 TBTBBT|run1 placement=3-4 3-5 2-5 2-6 1-6 0-6 0-7 gap=6 r=4 word=aaabaabababa
+(((())(())())(())(())())(((())()()())()) runs=1 states=41734 TBB|run1 placement=2-3 2-4 1-4 0-4 gap=2 r=3 word=bbabbbbabaaabab
+(((())(())())(())(())())(((())()())()()) runs=1 states=59319 TTBBTTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 1-9 0-9 gap=6 r=3 word=aababbbaba
+(((())(())())(())(())())(((())())(())()) runs=1 states=65104 TTBTTB|run1 placement=2-3 2-4 2-5 1-5 1-6 1-7 0-7 gap=2 r=4 word=bbbabbababab
+(((())(())())(())(())())(((())())()()()) runs=1 states=40832 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aabaaaabbbabab
+(((())(())())(())()()()()())(((())())()) runs=1 states=62705 TBT|run1 placement=1-2 1-3 0-3 0-4 gap=3 r=2 word=abaaaaaaabbbaba
+(((())(())())(())()()()())(((())()())()) runs=1 states=63792 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=abaaaaaabbbaba
+(((())(())())(())()()()())(((())())()()) runs=1 states=65963 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbaaaaaabbbaba
+(((())(())())(())()()())(((())(())())()) runs=1 states=60206 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbaaaaabbbaba
+(((())(())())(())()()())(((())()()())()) runs=1 states=58720 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=5 r=2 word=abaaaaabbbaba
+(((())(())())(())()()())(((())()())()()) runs=1 states=64293 BB|run1 placement=2-3 1-3 0-3 gap=2 r=2 word=babbbaaaaabbbaba
+(((())(())())(())()()())(((())())(())()) runs=1 states=74641 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=aabaaaaabbbaba
+(((())(())())(())()()())(((())())()()()) runs=1 states=57308 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aabaaaaabbbaba
+(((())(())())(())()())(((())(())())()()) runs=1 states=54956 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbaaaabbbaba
+(((())(())())(())()())(((())()()()())()) runs=1 states=48236 TBBBBT|run1 placement=4-5 4-6 3-6 2-6 1-6 0-6 0-7 gap=6 r=2 word=abaaaabbbaba
+(((())(())())(())()())(((())()()())()()) runs=1 states=55282 BBB|run1 placement=3-4 2-4 1-4 0-4 gap=3 r=2 word=babbbaaaabbbaba
+(((())(())())(())()())(((())()())(())()) runs=1 states=67389 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbbbabbaaabab
+(((())(())())(())()())(((())()())()()()) runs=1 states=52341 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=5 r=3 word=aabaaaabbbaba
+(((())(())())(())()())(((())())(()())()) runs=1 states=69514 TTBBTTB|run1 placement=3-4 3-5 3-6 2-6 1-6 1-7 1-8 0-8 gap=6 r=3 word=aabaaababaa
+(((())(())())(())()())(((())())(())()()) runs=1 states=85856 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=aaabaaaabbbaba
+(((())(())())(())()())(((())())()()()()) runs=1 states=46821 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbbbaaaabbbaba
+(((())(())())(())())(((())(())())(())()) runs=1 states=156592 TBTB|run1 placement=2-3 2-4 1-4 1-5 0-5 gap=2 r=3 word=bbaabbabaaabab
+(((())(())())(())())(((())(())())()()()) runs=1 states=40108 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaabbbaba
+(((())(())())(())())(((())()()()()())()) runs=1 states=32823 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbbbbab
+(((())(())())(())())(((())()()()())()()) runs=1 states=39942 BBBB|run1 placement=4-5 3-5 2-5 1-5 0-5 gap=4 r=2 word=babbbaaabbbaba
+(((())(())())(())())(((())()()())(())()) runs=1 states=50247 TBB|run1 placement=2-3 2-4 1-4 0-4 gap=2 r=3 word=bbabbbabbaaabab
+(((())(())())(())())(((())()()())()()()) runs=1 states=39319 TTBBBT|run1 placement=3-4 3-5 3-6 2-6 1-6 0-6 0-7 gap=6 r=3 word=aabaaabbbaba
+(((())(())())(())())(((())()())(()())()) runs=1 states=38975 TB|run1 placement=1-2 1-3 0-3 gap=1 r=3 word=bbabbbabbaaabaab
+(((())(())())(())())(((())()())(())()()) runs=1 states=67336 TBBBT|run1 placement=3-4 3-5 2-5 1-5 0-5 0-6 gap=5 r=2 word=aaabaaabbbaba
+(((())(())())(())())(((())()())()()()()) runs=1 states=37131 BB|run1 placement=2-3 1-3 0-3 gap=2 r=2 word=babbbbbaaabbbaba
+(((())(())())(())())(((())())((())())()) runs=1 states=27217 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbaabaaabbbaba
+(((())(())())(())())(((())())(()()())()) runs=1 states=30859 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbabbabaaa
+(((())(())())(())())(((())())(()())()()) runs=1 states=50912 TTB|run1 placement=1-2 1-3 1-4 0-4 gap=4 r=3 word=aabaaabaabbbaba
+(((())(())())(())())(((())())(())(())()) runs=1 states=66267 TTBT|run1 placement=1-2 1-3 1-4 0-4 0-5 gap=4 r=3 word=aababaaabbbaba
+(((())(())())(())())(((())())(())()()()) runs=1 states=76048 TBBT|run1 placement=2-3 2-4 1-4 0-4 0-5 gap=4 r=2 word=aaaabaaabbbaba
+(((())(())())(())())(((())())()()()()()) runs=1 states=31617 B|run1 placement=1-2 0-2 gap=1 r=2 word=babbbbbbaaabbbaba
+(((())(())())()()()()()()())(((())())()) runs=1 states=21771 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbbbbaabba
+(((())(())())()()()()()())(((())()())()) runs=1 states=23319 TTBBBBBBBTTTB|run1 placement=8-9 8-10 8-11 7-11 6-11 5-11 4-11 3-11 2-11 1-11 1-12 1-13 1-14 0-14 gap=11 r=3 word=baaab
+(((())(())())()()()()()())(((())())()()) runs=1 states=26221 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbbbaaabba
+(((())(())())()()()()())(((())(())())()) runs=1 states=31192 TTBBBTBBB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 3-10 2-10 1-10 0-10 gap=4 r=6 word=bbbababab
+(((())(())())()()()()())(((())()()())()) runs=1 states=26186 TTBBBBBBTTTB|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 1-13 0-13 gap=10 r=3 word=baaaab
+(((())(())())()()()()())(((())()())()()) runs=1 states=27613 TTBBBBBBTTTB|run1 placement=7-8 7-9 7-10 6-10 5-10 4-10 3-10 2-10 1-10 1-11 1-12 1-13 0-13 gap=10 r=3 word=abaaab
+(((())(())())()()()()())(((())())(())()) runs=1 states=44005 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbbaaabbab
+(((())(())())()()()()())(((())())()()()) runs=1 states=29295 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbbaaaabba
+(((())(())())()()()())(((())(())())()()) runs=1 states=110155 TTTBBTBBB|run1 placement=5-6 5-7 5-8 5-9 4-9 3-9 3-10 2-10 1-10 0-10 gap=4 r=6 word=bbbababaa
+(((())(())())()()()())(((())()()()())()) runs=1 states=27824 TTBBBBBTTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 0-12 gap=9 r=3 word=baaaaab
+(((())(())())()()()())(((())()()())()()) runs=1 states=30768 TTBBBBBTTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 0-12 gap=9 r=3 word=abaaaab
+(((())(())())()()()())(((())()())(())()) runs=1 states=38200 TTBBBBBTTTB|run1 placement=6-7 6-8 6-9 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 0-12 gap=9 r=3 word=abaaaba
+(((())(())())()()()())(((())()())()()()) runs=1 states=32949 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbaaaabbba
+(((())(())())()()()())(((())())(()())()) runs=1 states=29440 TTTBBBBBTTT|run1 placement=5-6 5-7 5-8 5-9 4-9 3-9 2-9 1-9 0-9 0-10 0-11 0-12 gap=9 r=4 word=baabaab
+(((())(())())()()()())(((())())(())()()) runs=1 states=58948 TTBBBB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 0-7 gap=7 r=3 word=aababbaaabab
+(((())(())())()()()())(((())())()()()()) runs=1 states=30107 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbbaaaaabba
+(((())(())())()()())(((())(())())()()()) runs=1 states=39630 TTBBTTTBBB|run1 placement=5-6 5-7 5-8 4-8 3-8 3-9 3-10 3-11 2-11 1-11 0-11 gap=4 r=5 word=bbababab
+(((())(())())()()())(((())()()()()())()) runs=1 states=27941 TTBBBBTTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=3 word=baaaaaab
+(((())(())())()()())(((())()()()())()()) runs=1 states=32059 TTBBBBTTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=3 word=abaaaaab
+(((())(())())()()())(((())()()())(())()) runs=1 states=41297 TTBBBBTTTB|run1 placement=5-6 5-7 5-8 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=3 word=abaaaaba
+(((())(())())()()())(((())()()())()()()) runs=1 states=32871 TTTBBBBTTTB|run1 placement=5-6 5-7 5-8 5-9 4-9 3-9 2-9 1-9 1-10 1-11 1-12 0-12 gap=9 r=4 word=abaaaab
+(((())(())())()()())(((())()())(()())()) runs=1 states=30168 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbaabaaab
+(((())(())())()()())(((())()())(())()()) runs=1 states=68609 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaaabbbab
+(((())(())())()()())(((())()())()()()()) runs=1 states=32837 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaaaabbba
+(((())(())())()()())(((())())((())())()) runs=1 states=21338 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaabbabba
+(((())(())())()()())(((())())(()()())()) runs=1 states=25142 TTTBBBBTTT|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 0-8 0-9 0-10 0-11 gap=8 r=4 word=baabaaab
+(((())(())())()()())(((())())(()())()()) runs=1 states=39469 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbaabaab
+(((())(())())()()())(((())())(())(())()) runs=1 states=44159 TTBBT|run1 placement=2-3 2-4 2-5 1-5 0-5 0-6 gap=5 r=3 word=aabaaaabbabab
+(((())(())())()()())(((())())(())()()()) runs=1 states=59135 BBTTB|run1 placement=3-4 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbbaabab
+(((())(())())()()())(((())())()()()()()) runs=1 states=29341 BBT|run1 placement=2-3 1-3 0-3 0-4 gap=2 r=2 word=babbbbaaaaaabba
+(((())(())())()())(((())()()()()()())()) runs=1 states=23539 BT|run1 placement=1-2 0-2 0-3 gap=3 r=3 word=aabaabaabbbbbbba
+(((())(())())()())(((())()()()()())()()) runs=1 states=30556 TTBBBTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 0-10 gap=7 r=3 word=abaaaaaab
+(((())(())())()())(((())()()()())(())()) runs=1 states=40643 TTBBBTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 0-10 gap=7 r=3 word=abaaaaaba
+(((())(())())()())(((())()()()())()()()) runs=1 states=32261 TTTBBBTTTB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=4 word=abaaaaab
+(((())(())())()())(((())()()())(()())()) runs=1 states=32460 TTBBBTTTB|run1 placement=4-5 4-6 4-7 3-7 2-7 1-7 1-8 1-9 1-10 0-10 gap=7 r=3 word=abaaaabaa
+(((())(())())()())(((())()()())(())()()) runs=1 states=55873 TBTTB|run1 placement=2-3 2-4 1-4 1-5 1-6 0-6 gap=2 r=3 word=bbabbbbabbbab
+(((())(())())()())(((())()()())()()()()) runs=1 states=30747 TTTBBBTTTB|run1 placement=4-5 4-6 4-7 4-8 3-8 2-8 1-8 1-9 1-10 1-11 0-11 gap=8 r=4 word=aabaaaab
