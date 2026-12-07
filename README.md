@@ -1349,9 +1349,15 @@ and the long leg zigzags high, low, high, … over the remaining labels. For
 (`ρ = 2`). Arguments: `src/attack2/explore/referee_gridpieces_AR/REPORT.md`
 (directly from the definition) and `referee_gridpieces_AQ/REPORT.md` (through
 the Spiral Lemma); source `src/attack2/explore/gridpieces/REPORT.md`;
-7 Dec 2026. Spiders with at most 5 legs are Classical (§3), so `(L,2,2,2)`
-adds an explicit deal, not a new graceful tree; whether the odd-`k` family is
-in the literature has not been searched.
+7 Dec 2026. **Not new as a gracefulness result (literature check, 7 Dec
+2026):** S. Shan and Y. Zhong, *Graceful Labeling of Two Families of
+Spiders*, arXiv:2605.14295 (May 2026), Theorem 4: every spider with one leg
+of arbitrary length and all other legs of length at most two has a graceful
+labelling with the centre labelled 0 (Classical from here on; every `L` and
+`k`, by one formula in the parity of `L`). Their labelling is not a valid
+deal: along the long leg the edge labels are not decreasing (read from the
+arXiv HTML, not yet from the PDF). What is ours is the deal (decreasing
+lengths, so further blocks can be stacked on it) and the mechanism below.
 
 * *Why it works (the proof in the picture).* The short legs start at the top
   `k` labels and end on `k` consecutive labels just above `2q`, two thirds of
@@ -1554,7 +1560,12 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   already known to be graceful has not been searched.
   The same holds with any base in place of the long leg: if a spider on `m`
   edges has a valid deal, adding `k` legs of length 2 for any `k` above gives
-  a graceful spider (the block sits on top by definition). *Observation:*
+  a graceful spider (the block sits on top by definition). Literature
+  (checked 7 Dec 2026): with a single long leg as base this is contained in
+  Shan–Zhong, arXiv:2605.14295, Theorem 4 (one leg of any length, all others
+  of length at most 2; Classical); their Theorem 5 allows up to three long
+  legs. Bases with more long legs, and the legs of length 3 of Theorem 15.2,
+  are not covered by the papers found so far. *Observation:*
   checked from the definition on every spider with `m ≤ 12` edges that has a
   deal (267 bases; the four without one are the two-leg spiders `(4,2)`,
   `(3,3)`, `(7,5)`, `(6,6)`) under every explicit block: 6,288 trees

@@ -1907,6 +1907,20 @@ Open: derive the mirrors' end constants.
   every L. Tops Lemma: one referee, awaiting a second. k = 4..8 all L: Observation. INTUITION row, map updated.
 * Literature: spiders with <= 5 legs Classical; the odd-k family (k >= 5) not searched. A literature unit needs the author's word.
 
+### Between units, 7 Dec (44): literature check on (L, 2^k) — already known (May 2026)
+* Author asked whether the search can be done from here: yes (web search works; paywalled PDFs are what needs the author).
+* Found: Shan and Zhong, 'Graceful Labeling of Two Families of Spiders', arXiv:2605.14295 (v1 14 May 2026). Theorem 4: one
+  leg of arbitrary length and all others of length at most two -> graceful with centre 0 (explicit, by parity of the long leg
+  and position mod 4). Theorem 5: all but three legs of length at most 2 (printed '22' in the HTML, apparently a typo; and its
+  proof for unequal long legs looked incomplete to the reader agent; not checked against the PDF). Theorem 3: fast-growing leg
+  lengths. Cites Bahls-Lake-Wertheim 2010 (legs differing by at most one), Panpa-Poomsa-ard 2016, Panpa-Imnang-Wasuanankul
+  2025 (five legs), Saengsura-Poomsa-ard 2025, HKR 1982. A second 2026 preprint (arXiv:2605.02303) treats three-edge legs plus
+  pendant leaves at the centre: NOT yet read; it may touch Theorem 15.2.
+* Consequence: Theorem 15.3 and the one-long-leg corollary of Theorem 15.1 are not new graceful trees. Still ours: valid deals
+  (decreasing lengths), stacking on any base with a deal, length-3 stacks (to be checked against 2605.02303), Long-Leg Theorem,
+  the tent-map mechanism. README and map say so.
+* Their edge labels along the long leg are not decreasing (m-4 follows m-2s-3), so their labelling is not a deal.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1950,3 +1964,4 @@ Open: derive the mirrors' end constants.
 35. Author's steer 7 Dec (top priority): constructing on the grid with debt (helper gridpieces); then a picture page of the grid; items in 34 after that.
 36. After unit 48: (i) gridpieces return -> own check; target statement: a spiral with k holes whose (hole, missing length) pairs sum to N-1..N-k exists for every b >= b0(k) -> spider (b, 2^k, 1) graceful; then drop the extra edge; (ii) ladder3 return; (iii) grid picture page.
 37. After Theorem 15.3: (i) second referee for the Tops Lemma; (ii) the other two residue classes for odd k and all classes for even k: a uniform rule mixing holes near 2/3 with 2/5, 4/5 (core certificates exist for k <= 18); goal: (L, 2^k) for every L and k >= 3; (iii) same mechanism with short legs of length 3, and with two long legs; (iv) picture page for Theorem 15.3 and the tent map; (v) literature unit on the author's word (now worth asking: is (L, 2^k) known graceful?).
+38. Literature follow-up (cheap, do next unit): read arXiv:2605.02303 (three-edge legs + pendant leaves) against Theorem 15.2; Gallian survey 2025 spider section; then choose targets NOT covered: bases with several long legs, legs of length 3, two long legs + 2s beyond Shan-Zhong Thm 5.
