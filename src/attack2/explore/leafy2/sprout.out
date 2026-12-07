@@ -1,0 +1,15 @@
+n=2: (placement, removable leaf) pairs 2, twin then sprout possible 2
+n=3: (placement, removable leaf) pairs 4, twin then sprout possible 4
+n=4: (placement, removable leaf) pairs 10, twin then sprout possible 10
+n=5: (placement, removable leaf) pairs 26, twin then sprout possible 24
+   first failure: placement [(2, 3), (2, 4), (1, 4), (0, 4)] leaf 1 -> after twin [(3, 4), (3, 5), (2, 5), (1, 5), (0, 5)]
+n=6: (placement, removable leaf) pairs 72, twin then sprout possible 66
+   first failure: placement [(3, 4), (3, 5), (2, 5), (1, 5), (0, 5)] leaf 2 -> after twin [(4, 5), (4, 6), (3, 6), (2, 6), (1, 6), (0, 6)]
+n=7: (placement, removable leaf) pairs 210, twin then sprout possible 180
+   first failure: placement [(0, 1), (4, 6), (0, 3), (2, 6), (0, 5), (0, 6)] leaf 3 -> after twin [(0, 1), (5, 7), (0, 3), (0, 4), (2, 7), (0, 6), (0, 7)]
+n=8: (placement, removable leaf) pairs 634, twin then sprout possible 502
+   first failure: placement [(4, 5), (4, 6), (0, 3), (2, 6), (2, 7), (1, 7), (0, 7)] leaf 3 -> after twin [(5, 6), (5, 7), (0, 3), (0, 4), (2, 7), (2, 8), (1, 8), (0, 8)]
+n=9: (placement, removable leaf) pairs 1962, twin then sprout possible 1410
+   first failure: placement [(6, 7), (4, 6), (0, 3), (2, 6), (0, 5), (1, 7), (0, 7), (0, 8)] leaf 3 -> after twin [(7, 8), (5, 7), (0, 3), (0, 4), (2, 7), (0, 6), (1, 8), (0, 8), (0, 9)]
+n=10: (placement, removable leaf) pairs 6154, twin then sprout possible 3984
+   first failure: placement [(7, 8), (0, 2), (1, 4), (5, 9), (1, 6), (3, 9), (1, 8), (1, 9), (0, 9)] leaf 5 -> after twin [(8, 9), (0, 2), (1, 4), (6, 10), (5, 10), (1, 7), (3, 10), (1, 9), (1, 10), (0, 10)]

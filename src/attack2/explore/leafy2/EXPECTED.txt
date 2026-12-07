@@ -34,3 +34,42 @@ neighbour in some buildable placement, and every vertex (including lone leaves) 
 == Pass 3b: which vertices of a leafy tree carry label 0 in a buildable placement? ==
 Expected: not all; some non-leaf vertices fail (as for general trees: 1493 of 1842 vertex types at
 n = 11 in leafy/ends.out), perhaps 10-20% of orbits.
+Read pass 3b: every non-leaf vertex AND every leaf with a sibling leaf of a leafy tree (n <= 15) carries
+label 0 in some buildable placement; only lone leaves fail (18 orbits at n = 15), e.g. the leaf of w in
+((())(())()) -- by the leaf peel this is w at 0 in the non-leafy D(1,1)-type tree. Better than expected.
+
+== Pass 4: "twin then sprout", `sprout.py`, all buildable placements, n <= 10 ==
+p has a removable leaf l; insert the twin s; can s or l then receive a leaf (giving p a pendant 2-path)?
+Expected: usually but not always (guess >= 70% of (placement, l) cases, some failures by n = 6).
+Read pass 4: twin-then-sprout fails often (24/26 at n = 5, 3984/6154 at n = 10). Wrong guess; not a mechanism.
+Look at n = 8 (look8.py): the three buildable placements with the centre at 0 all start from the star
+at 0 and keep the centre at 0 throughout ("anchored" builds).
+
+== Pass 5: Z'' -- trees in which every non-leaf vertex except possibly z has a leaf neighbour; z non-leaf,
+or a leaf whose neighbour has another leaf. Does z carry 0 in a buildable placement? `zero2.cpp`, n <= 15 ==
+Expected: fails somewhere when z has no leaf and degree >= 3 (z then looks like the centre of Van Bussel's
+D(a,b), which cannot carry 0 for some a,b); holds when z has a leaf.
+Read pass 5: Z'' fails exactly where z has no leaf and degree 2 (or rarely >= 3): e.g. z the centre of
+D(2,1) (n = 5). So the hard case of Z (z with one leaf l and >= 2 non-leaf neighbours) cannot be reduced
+to "z at 0 in T - l". As expected.
+Literature (one web search): a result attributed to Barrientos says coronas of graceful trees are
+graceful; not verified, and it says nothing about buildability.
+
+== Pass 6: coronas of stars K_{1,k} (diameter 4), buildable placements with the centre at 0, k = 3,4,5 ==
+Expected: a few per k; hope for one regular family (e.g. arms at the top labels, arm leaves in a staircase).
+Read pass 6: only 3, 1, 1 anchored placements for k = 3, 4, 5. For k = 4, 5 a zigzag: arms at {1,2} and
+{2k-2..2k}... (k=5: arms 1,2,8,9,10; arm leaves 3..7 matched 10-3, 9-4, 8-5, 2-6, 1-7; c's leaf at 11).
+
+== Pass 7: fully anchored builds (no gap-0 insertion ever, so the first vertex stays at 0), `anchor0.cpp` ==
+Question: for leafy T and non-leaf z, is there a fully anchored build with z at 0?
+Expected: yes for all n <= 15 (follows the n = 8 pattern), maybe failing for a few z.
+Read pass 7: anchored (no gap-0 insertion) gives exactly the same failure counts as unrestricted to
+n = 15, and every non-leaf / sprout vertex of every leafy tree on n <= 16 sits at 0 in an anchored build.
+starcorona.cpp: corona of K_{1,k} has exactly ONE anchored placement with centre at 0 for k = 4..7, and
+its build is: star with k+1 leaves, then k insertions all of length 4 at one moving gap. This is the
+"conveyor" (see REPORT.md): a usable gap of length r stays usable (same r) after an insertion there.
+
+== Pass 8: conveyor class, `conveyor.cpp`: end insertions anywhere + insertions at ONE persisting gap ==
+Expected: the conveyor lemma checks with 0 failures (n <= 11). Class CE reaches more than caterpillars
+(all coronas of stars) but misses some leafy trees by n = 10 (two arms with many leaves each and few
+centre leaves); coverage of leafy trees maybe 60-80% at n = 12.
