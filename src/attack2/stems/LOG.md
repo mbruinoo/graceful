@@ -1664,6 +1664,10 @@ Open: derive the mirrors' end constants.
 * Own check (`explore/newshape/own_off35.py 1500`, own checker): every k from 2m+1 to 1500 at m = 3, 5 valid, and each gives a graceful spider with a zigzag long leg.
 * Launched referees WW (opus), XX2 (sonnet). Awaiting referees. If confirmed, offsets 3 and 5 close the two open window lines (6m+1; 6m−1 for odd m) at m = 3, 5 only; the lines stay open for m = 4 and m ≥ 6.
 
+### Between units, 7 Dec (15)
+
+* Referee XX2 (sonnet) on topblock5: no gap; closure arithmetic to T = 300,000 by own program, all 119 stored blocks valid with split and top, every k ≤ 3000 rebuilt, 4,000 random merges with own merge. Rests on the cited family proofs H_2, H_5, H_8 for every T (tested T ≤ 120). WW (opus) still out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
