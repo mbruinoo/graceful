@@ -1,0 +1,7 @@
+1 3 3 3: dmax=262  => no block for N>=526 ; nodes 290709
+1 2 2 2 2: dmax=252  => no block for N>=506 ; nodes 372600
+2 2 2 2 2 2 2: dmax=75  => no block for N>=153 ; nodes 1942599
+3 2 2 2 2 2 2 2: dmax=34  => no block for N>=72 ; nodes 670273
+3 2 2 2 2 2 2 2 2: dmax=56  => no block for N>=116 ; nodes 52196819
+4 2 2 2 2 2 2 2 2 2: dmax=35  => no block for N>=75 ; nodes 25392819
+5 2 2 2 2 2 2 2 2 2 2: dmax=28  => no block for N>=62 ; nodes 16203828

@@ -1816,6 +1816,13 @@ Open: derive the mirrors' end constants.
   Agrees with the table. `bound.py` reproduces the B table.
 * Referees AO (opus) and AP (sonnet) launched, not told the expected verdict.
 
+### Between units, 7 Dec (38): AP on longleg
+* Referee AP (sonnet): no gap in Lemmas 1-5, the Long-Leg Theorem or Lemma W. Supplies the argument for the maximiser e*
+  (the report had only a code check). Own programs: lemmas literal on all blocks of 18 families, 0 violations; own window game
+  reproduces d_max on 9 rows; table rows confirmed where reachable (not re-run: m=5 rows, m=4 2^9, m=3 2^8, the length-3/4
+  rows beyond N = 128). Minor corrections: state b >= 2; S >= m automatic; drop a vacuous case in Lemma 4.
+  Report `explore/referee_longleg_AP/REPORT.md`. Waiting for AO before README.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
