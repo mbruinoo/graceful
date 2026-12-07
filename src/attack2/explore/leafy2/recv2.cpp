@@ -99,15 +99,16 @@ int main(int argc, char **argv) {
                 KT[o] = k;
             }
         }
-        long cnt[3] = {0}, failR[3] = {0}, failRT = 0, failRTorZ = 0;
+        long cnt[3] = {0}, failR[3] = {0}, failRT = 0, failRTorZ = 0, failZ[3] = {0};
         for (auto &kv : F) for (auto &ov : kv.second) {
             int k = kind[kv.first][ov.first], fl = ov.second; cnt[k]++;
             if (!(fl & 1)) { failR[k]++; if (k < 2 && failR[k] <= 3) printf("   R fails (kind %d): tree %s vertex %s  e.g. placement %s\n", k, kv.first.c_str(), ov.first.c_str(), example[kv.first].c_str()); }
             if (k == 0 && !(fl & 2)) { failRT++; if (failRT <= 3) printf("   RT fails: tree %s vertex %s  e.g. %s\n", kv.first.c_str(), ov.first.c_str(), example[kv.first].c_str()); }
             if (k == 0 && !(fl & 6)) failRTorZ++;
+            if (!(fl & 4)) { failZ[k]++; if (getenv("SHOWZ") && failZ[k] <= 2) printf("   Z fails (kind %d): tree %s vertex %s\n", k, kv.first.c_str(), ov.first.c_str()); }
         }
-        printf("n=%d leafy trees %zu | non-leaf orbits %ld: R fails %ld, RT fails %ld, RT-or-end fails %ld | sprout leaves %ld: R fails %ld | lone leaves %ld: R fails %ld\n",
-               n, F.size(), cnt[0], failR[0], failRT, failRTorZ, cnt[1], failR[1], cnt[2], failR[2]);
+        printf("n=%d leafy trees %zu | non-leaf orbits %ld: R fails %ld, RT fails %ld, RT-or-end fails %ld | sprout leaves %ld: R fails %ld | lone leaves %ld: R fails %ld | not at 0/m: %ld %ld %ld\n",
+               n, F.size(), cnt[0], failR[0], failRT, failRTorZ, cnt[1], failR[1], cnt[2], failR[2], failZ[0], failZ[1], failZ[2]);
         fflush(stdout);
         if (n == NMAX) break;
         unordered_set<u64> nxt; nxt.reserve(cur.size() * 4);

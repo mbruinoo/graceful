@@ -28,3 +28,9 @@ Expected: R holds for every non-leaf u up to 15 (u can be given a removable leaf
 are cheap); for the "sprout" case (u a leaf with a sibling leaf) I expect R to hold too, but I expect
 the stronger "u non-leaf has a removable leaf neighbour in some buildable placement" (RT) to fail
 somewhere by n = 12, because removability is fragile (Lemma ST).
+Read pass 3: wrong on RT. Every non-leaf vertex of every leafy tree (n <= 15) has a removable leaf
+neighbour in some buildable placement, and every vertex (including lone leaves) can receive.
+
+== Pass 3b: which vertices of a leafy tree carry label 0 in a buildable placement? ==
+Expected: not all; some non-leaf vertices fail (as for general trees: 1493 of 1842 vertex types at
+n = 11 in leafy/ends.out), perhaps 10-20% of orbits.

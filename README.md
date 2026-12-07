@@ -1781,9 +1781,26 @@ MathWorld, "Graceful Tree Conjecture", crediting E. Pegg, and reported
 there checked for all rooted trees of order ≤ 22 by E. Weisstein, 2026,
 unpublished computation; `lit5/REPORT.md`): every vertex of every tree can
 receive a leaf in some placement. Here: *Observation*, all trees
-`n ≤ 14` (`unitstep/`); by (i) it can only fail at a vertex that carries
-neither 0 nor `m`, which for `n ≤ 15` are the ends of Van Bussel's
-exceptional trees (`zero/REPORT.md`). Sampled by local search with every
+`n ≤ 14` (`unitstep/`).
+*Literature for the insertion results* (check of 7 Dec 2026,
+`src/attack2/explore/lit6/REPORT.md`, searches listed there). Classical:
+the gap-insertion move without a criterion (MathWorld, Pegg 2026; in
+matrix form Dagal–Hugo, arXiv:2105.01514); grafting a caterpillar at the
+0-vertex, for gracefulness only (Huang–Kotzig–Rosa 1982, Thm 2.34, read
+via Superdock 2013); the corona `T ⊙ nK₁` of a graceful tree `T` is
+graceful by multiplying labels by `n+1` (Barrientos, Australas. J.
+Combin. 33 (2005) 99–107, Thm 1), which is the "doubling" tried in
+`leafy/REPORT.md` §7. Not found: the crossing-set criterion of Lemma IC,
+the twin step, "nested ⇔ `2^(m−1)` caterpillar placements" as a statement
+(the content is in Rosa's caterpillar labelling; Knuth, "Amazing grace",
+2021), gracefulness of trees in which every non-leaf vertex has a leaf
+neighbour (coronas of arbitrary trees appear to be open), and the count
+of buildable placements 1, 2, 4, 10, 26, 76, 224, 694, 2148, 6826, 21580,
+69270, 221404 (`n = 2…14`; not in the OEIS). Several sources were not
+opened (listed in the report), so no novelty is claimed.
+**Leaf-removability, evidence here.** By (i) it can only fail at a vertex
+that carries neither 0 nor `m`, which for `n ≤ 15` are the ends of Van
+Bussel's exceptional trees (`zero/REPORT.md`). Sampled by local search with every
 witness verified (`urem/`, `verify.py`; "undecided" = time limit, not a
 failure): random Prüfer trees with a random leaf, 2000 of 2000 at 20
 vertices, 928 of 928 at 25, 149 of 150 at 30 (1 undecided); the
