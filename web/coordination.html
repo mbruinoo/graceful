@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:74, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:83, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -507,7 +507,17 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Referee BH: branchy blocks", result:"No gap; wording fixes"},
    {model:"Sonnet", status:"done", task:"Referee BI: branchy blocks", result:"No gap; wording fixes"},
-   {model:"Opus", status:"running", task:"Fresh session: overlap grid of known families", result:""}]}
+   {model:"Opus", status:"done", task:"Fresh session: overlap grid of known families", result:"Covered region is an L in (diameter, leaf-strippings); lobsters are the frontier"}]},
+ {id:57, when:"7 Dec 20:51", title:"Routes, seeds and the unit step",
+  summary:"Adding a leaf at any chosen vertex never needs a jump, for every tree up to 14 vertices. What fails from 12 vertices on is building all the way from a single edge; one jump somewhere on the route repairs every tree up to 13 vertices. Equivalently, every tree up to 13 vertices grows by leaf insertions from one of a few seeds: the single edge, one labelling of the 5-path, or a 6-vertex seed. Coverage metric: our proved stacking theorems cover 0.1 to 0.2 percent of all trees beyond the classical families (12 to 16 vertices). Literature check found Bell and Cummins 2019, which already contains block gluing for exactly 2m+1 equal arms; the removal rule and unique cores were not found in print.",
+  self:["Route cost and seeds: src/attack2/explore/route/route.out, coresize.out, route2.out","Coverage metric: src/attack2/explore/coverage/cover2.out","Shadows of formula hosts (negative): src/attack2/explore/shadow/","Leaf moves and swings: src/attack2/explore/moves/JUMP.md sections 7 to 10","Standalone note: notes/removal_note.md"],
+  agents:[
+   {model:"Opus", status:"done", task:"Unit step at 10 to 14 vertices", result:"Never needs a jump; 4, 11, 37 trees not buildable from one edge at 12, 13, 14"},
+   {model:"Opus", status:"done", task:"Literature check on the proved results", result:"Bell-Cummins 2019 found; removal rule, cores, leaf-filler thresholds not found"},
+   {model:"Opus", status:"done", task:"Which vertices can carry 0", result:"Exactly Van Bussel's exceptional family up to 15 vertices; divisor rule proved, awaiting referees"},
+   {model:"Opus", status:"done", task:"Standalone note on removal and cores", result:"Note written, no gap found"},
+   {model:"Opus", status:"running", task:"Leafy-family step theorem", result:""},
+   {model:"Opus", status:"running", task:"Referee BJ: carry-0 proofs", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

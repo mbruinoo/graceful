@@ -1148,7 +1148,7 @@ statement and tried to break it. The statements below are the ones that
 survived; the first is re-proved here and was re-checked by the main author's
 own program, including for trees that are not spiders.
 
-**Theorem 13 (fattening; proved).** Let `S` and `T` be trees with growth
+**Theorem 13 (fattening; Proved).** Let `S` and `T` be trees with growth
 placements anchored at roots `r_S` and `r_T`, with `m` and `n` edges. Then the
 tree obtained by gluing `S` and `2m + 1` copies of `T` at their roots has a
 growth placement anchored at the glued root.
@@ -1453,7 +1453,10 @@ left end of the rail and every new bracket is longer than all of them.
 gracefully labelled trees on 2 to 6 edges (19 of them not spiders centred
 at the vertex labelled 0), each with `2m+1` and `2m+2` legs of length 2 and
 `2m+1` legs of length 3 (`src/attack2/explore/newshape/own_hairs.py`).
-**Literature status (7 Dec 2026): not found**, two searches. Nearest in
+**Literature status (7 Dec 2026):** the case `k = 2m+1` is Classical for
+exactly 2m+1 equal arms and no leaves (Bell–Cummins 2019, Thm 3.1); the
+other `k` were not found after the searches listed in
+`src/attack2/explore/lit4/REPORT.md` and `literature2/REPORT.md`. Nearest in
 print: attaching leaves at the vertex labelled 0 (Classical); Huang–Kotzig–
 Rosa 1982, gluing a tree with an α-labelling at the vertex labelled 0 (the
 spider `2^k` has no α-labelling for `k = 3, 4, 5`, own brute force
@@ -1516,8 +1519,9 @@ used are leaves. Example, `m = 3`: legs `0–9–4`, `0–11–5`, `0–10–6`,
 (top `b` labels) − (bottom `b`), and they must sum to the seconds.
 *Refereeing:* own proof in `src/attack2/explore/leaffill/REPORT.md`;
 referees BA (`referee_leaffill_BA`, brute force `m ≤ 6`, 44,508 blocks
-`m ≤ 120`) and BB (`referee_leaffill_BB`) found no gap. Literature search
-in progress; not claimed new.
+`m ≤ 120`) and BB (`referee_leaffill_BB`) found no gap. Literature (`src/attack2/explore/lit4/REPORT.md`): the case `b = 2m+1`,
+`a = 0` is Classical (Bell–Cummins 2019, Thm 3.1) and `m = 0` is
+Shan–Zhong 2026; the exact threshold was not found.
 *Observation* (`leaffill/gapfill.cpp`, every labelling of every tree on
 8 to 12 vertices, every vertex): with the one-gap move below, one leg of
 length 2 and two leaves, or two legs and one leaf, can be added at every
@@ -1651,7 +1655,10 @@ bracket. *Refereeing:* `src/attack2/explore/moves/REMOVAL.md`; referees BC
 and BD, each testing all 21,116 (placement, leaf) pairs on trees with at
 most 9 vertices, no mismatch. A context-free session
 (`src/attack2/explore/blind/REPORT_v1.md`) arrived at the same rule
-independently. Elementary; literature not searched; not claimed new.
+independently. Elementary; only the end cases are folklore (Edwards–Howard 2006;
+Jampachon et al. 2014, Lemma 2.2); the general rule was not found after
+the searches listed in `src/attack2/explore/lit4/REPORT.md`. Standalone
+write-up: `notes/removal_note.md`.
 *Observation* (`moves/removable.out`, every tree placement, `n ≤ 10`
 vertices): the share of placements from which neither a leaf nor a pendant
 path of two edges can be removed is 0, 0, 10, 15, 19, 24, 29 % at
@@ -1713,7 +1720,8 @@ referees `referee_branchy_BH`, `referee_branchy_BI`). A *branchy block* at
 offset `m` is a set of rooted arms hung at the 0-vertex with labels and
 lengths exactly `m+1 … m+N`.
 *Lemma G.* A branchy block glues onto any graceful tree with `m` edges at
-its 0-vertex, and the result again has 0 there.
+its 0-vertex, and the result again has 0 there (Classical as a technique:
+Bell–Cummins 2019, proof of Thm 3.1; Superdock 2013, Lemma 5.4).
 *Theorem Q (charge identity).* Give each non-root vertex the charge
 (smaller neighbours − larger neighbours − 1); in a block the charges
 weighted by label sum to zero. *Q1:* `k` forks (root with two leaf
@@ -2219,9 +2227,12 @@ lengthening every leg by one or two, adding one leg of length 2, adding two
 legs of length 2. Each fails for some small deal; the smallest failures are
 listed in `src/rules/induct/PROOF.txt`.
 
-**Novelty.** Theorem 13 is a product construction in the spirit of
-Stanton–Zarnke and Koh–Rogers–Tan (section 5); what is checked here is that
-it preserves the growth property and the anchor. Whether the spider families
+**Novelty.** Read only as a statement about gracefulness, Theorem 13 is
+the identical-copies case of J. R. Bell and D. F. Cummins, "Graceful
+pairings", Australas. J. Combin. 75 (2019) 343–356, Theorem 3.1, with the
+same pairing (their Lemma 2.2 is `δ`). What is ours is that the labelling
+built is a growth placement anchored at the root
+(`src/attack2/explore/lit4/REPORT.md`). Whether the spider families
 above are new as graceful trees has not been checked against the literature:
 equal-leg spiders are known to be graceful (Bahls–Lake–Wertheim), spiders
 with legs of two very different lengths in general are not.

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 82** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 83** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2254,3 +2254,10 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * `coverage/cover2.py` (author's metric): trees outside the seven classical families and covered by a proved stacking theorem here (F, BP3, BP4, S on a small base graceful with 0 at v): 0 for n ≤ 11, then 1, 2, 4, 13, 22 at n = 12..16 = 0.18, 0.15, 0.13, 0.17, 0.11% of all trees; none via the Bell–Cummins case only.
 * `explore/zero/REPORT.md` (helper): vertices that cannot carry 0, all trees n ≤ 15, are exactly Van Bussel's D′ family (counts match his Tables 1, 2). Leaf-peel lemma, divisor rule (tent map) for D(a,b), reduction of his Conjecture 6 to non-leaves: Proved by the helper, awaiting referees.
 * Helpers running: leafy-family step theorem (`explore/leafy/`), standalone note on removal/cores.
+
+### (108) Scheduled unit 20:51 UTC: seeds, standalone note, citations (7 Dec)
+* `route/coresize.cpp` with seed identities (n ≤ 13). Seeds: the two stuck placements on 5 vertices are mirror images of one labelling of the 5-path (`1-2 2-4 0-3 0-4`); four stuck placements on 6 vertices. Trees with no buildable placement: at 12, 3 grow from the 5-vertex seed and 1 from 6-vertex seeds; at 13, 8 from the 5-vertex seed and 3 from 6-vertex seeds (3 and 6). Observation: every tree on n ≤ 13 vertices has a placement built by leaf insertions from the single edge, the 5-path seed or a 6-vertex seed.
+* Helper (opus) returned the standalone note: `notes/removal_note.md` (removal rule, diamond lemma, unique cores, jump rule, worked 9-vertex example, evidence, literature). It found no gap and expanded three compressed steps. Its two additions (same-survivors remark; pointer to Newman's lemma) are the helper's own and unrefereed.
+* README citation edits applied: Bell–Cummins 2019 at Theorem 13 (Novelty), Corollary 15.5, Lemma G, Theorem F; Lemma LR literature line; "Proved" capitalised at Theorem 13. Still to apply from the helper's list: Theorem 13A, 15.4, BP, lines for M/A1/P/C/LB/PW.
+* Launched: referee BJ (opus) on the carry-0 proofs (`explore/zero/REPORT.md` §2). Still running: leafy-family helper. `route 14` still computing (6.5 GB).
+* Next: (79) seeds at n = 14 (after the route run frees memory): do new seeds appear? (80) second referee for carry-0 after BJ; (81) apply the remaining citation edits; (82) leafy helper's theorem → referees.
