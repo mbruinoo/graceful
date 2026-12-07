@@ -1,0 +1,4 @@
+n=5: one-swap-repairable blocked pairs 10; repairs per pair: min 1, median 4, max 7; pairs having a repair of kind: L:8 W:8 LW:2 N:6 A:8 E:6 LN:0 LL:8
+n=6: one-swap-repairable blocked pairs 56; repairs per pair: min 1, median 3, max 10; pairs having a repair of kind: L:36 W:40 LW:14 N:28 A:34 E:30 LN:4 LL:26
+n=7: one-swap-repairable blocked pairs 328; repairs per pair: min 1, median 2, max 10; pairs having a repair of kind: L:188 W:194 LW:38 N:136 A:196 E:102 LN:24 LL:130
+n=8: one-swap-repairable blocked pairs 2022; repairs per pair: min 1, median 2, max 13; pairs having a repair of kind: L:1132 W:1152 LW:310 N:838 A:1152 E:646 LN:126 LL:730

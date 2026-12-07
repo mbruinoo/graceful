@@ -1,0 +1,18 @@
+Expectations, each written before the corresponding run was read (7 Dec 2026).
+
+== Pass 0: targeted search tool `cvsearch.cpp` ==
+Tool: for a given tree T, depth-first search over (caterpillar seed by end insertions, then at most K
+conveyor runs), each new vertex mapped into T, with the pruning "in the last run, every label outside
+the window [g-r, g+r-1] must already have its full degree".
+Expected: reproduces leafy2 counts at n = 16 (937 of 939 with one run, 939 with two) and n = 17
+(1759 / 1765). If not, the tool is wrong.
+Read pass 0: reproduces leafy2 exactly: one run 937 / 939 (n=16), 1759 / 1765 (n=17); two runs all.
+Every witness replayed independently by verify.py (lib.py, each step checked against Lemma IC). The
+targeted search is ~100x faster than forward generation (n=17 in 13 s), so larger n is open.
+
+== Pass 1 (coarse): least number of runs for all leafy trees, n = 18 .. 20 ==
+Expected: two-run trees keep growing (~20, ~60, ~150 at 18, 19, 20); all leafy trees still need at
+most two runs to n = 20; first three-run tree, if any, beyond 20. Two-run trees are dominated by
+star and spider skeletons with a hard vertex carrying >= 3 big arms (few skip-leaves); features
+alone (type, hard count, skeleton diameter) will not separate one from two runs cleanly: the
+decisive quantity will be a leaf-deficit like Theorem D's beta + k >= 2M + 1.

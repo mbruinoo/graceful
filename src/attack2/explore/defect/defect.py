@@ -20,35 +20,36 @@ def force(E, g, w):
 def swap(F, i, j):
     t = lambda x: j if x == i else i if x == j else x
     return [(min(t(a), t(b)), max(t(a), t(b))) for a, b in F]
-N = int(sys.argv[1])
-for n in range(4, N + 1):
-    m = n - 1; M = m + 1; cases = 0; dmin = Counter(); smin = Counter(); kind = Counter()
-    for E in placements(n):
-        for w in range(n):
-            usable = False
-            for g in range(0, m + 2):
-                if missing(force(E, g, w), M) == 0: usable = True; break
-            if usable: continue
-            cases += 1; Fs = [force(E, g, w) for g in range(0, m + 2)]
-            dmin[min(missing(F, M) for F in Fs)] += 1
-            best = 3; how = None
-            for g, F in enumerate(Fs):
-                for i, j in itertools.combinations(range(M + 1), 2):
-                    G = swap(F, i, j)
-                    if missing(G, M) == 0:
-                        best = 1; ww = w + (w >= g)
-                        how = 'new leaf swapped' if g in (i, j) else 'w swapped' if ww in (i, j) else 'two other vertices'
-                        break
-                if best == 1: break
-            if best > 1 and n <= 7:
-                for F in Fs:
+if __name__ == '__main__':
+    N = int(sys.argv[1])
+    for n in range(4, N + 1):
+        m = n - 1; M = m + 1; cases = 0; dmin = Counter(); smin = Counter(); kind = Counter()
+        for E in placements(n):
+            for w in range(n):
+                usable = False
+                for g in range(0, m + 2):
+                    if missing(force(E, g, w), M) == 0: usable = True; break
+                if usable: continue
+                cases += 1; Fs = [force(E, g, w) for g in range(0, m + 2)]
+                dmin[min(missing(F, M) for F in Fs)] += 1
+                best = 3; how = None
+                for g, F in enumerate(Fs):
                     for i, j in itertools.combinations(range(M + 1), 2):
                         G = swap(F, i, j)
-                        for k, l in itertools.combinations(range(M + 1), 2):
-                            if missing(swap(G, k, l), M) == 0: best = 2; break
+                        if missing(G, M) == 0:
+                            best = 1; ww = w + (w >= g)
+                            how = 'new leaf swapped' if g in (i, j) else 'w swapped' if ww in (i, j) else 'two other vertices'
+                            break
+                    if best == 1: break
+                if best > 1 and n <= 7:
+                    for F in Fs:
+                        for i, j in itertools.combinations(range(M + 1), 2):
+                            G = swap(F, i, j)
+                            for k, l in itertools.combinations(range(M + 1), 2):
+                                if missing(swap(G, k, l), M) == 0: best = 2; break
+                            if best == 2: break
                         if best == 2: break
-                    if best == 2: break
-            smin[best] += 1
-            if how: kind[how] += 1
-    print(f"n={n}: blocked (placement, vertex) pairs {cases}; least missing lengths {dict(sorted(dmin.items()))}; "
-          f"least swaps to repair (3 = more than {'2' if n <= 7 else '1'}) {dict(sorted(smin.items()))}; first repairing swap found {dict(kind)}"); sys.stdout.flush()
+                smin[best] += 1
+                if how: kind[how] += 1
+        print(f"n={n}: blocked (placement, vertex) pairs {cases}; least missing lengths {dict(sorted(dmin.items()))}; "
+              f"least swaps to repair (3 = more than {'2' if n <= 7 else '1'}) {dict(sorted(smin.items()))}; first repairing swap found {dict(kind)}"); sys.stdout.flush()
