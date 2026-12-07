@@ -1573,6 +1573,12 @@ Open: derive the mirrors' end constants.
 * Exhaustive spiders: n = 46 clean (89,111 spiders, none, unresolved 0). README §13 now says n ≤ 46. n = 47, 48 still running.
 * Launched: helper topblock5 (opus): base blocks and closure for offset 3 (then 5). Referees GG (opus), HH (sonnet) on the length-2 caps of src/rules/len2, to promote them and with them "offset 2, every k ≥ 5".
 
+### Between units, 7 Dec (3)
+
+* Referees GG (opus), HH (sonnet) on src/rules/len2: no gap; GG wrote the hand bookkeeping for all six caps and an n-free symbolic check. README: "all legs of length 2, every k" promoted to Proved; with it "offset 2, every k ≥ 5" Proved. Exposition fixes for REPORT.txt noted in GG/HH reports (side conditions, thresholds can be lowered, "a-b" notation).
+* Referee FF (sonnet) on why44 computations: all reproduce (L ≤ 1266 exact match, 55 failures; twelve rows to L = 5000; (727,3,1) smallest of its shape; non-alternating deals end at L = 32, enumerated to 1081). README §13 "Which L fail" added as Observation; EE (proof) still out.
+* topblock3 returned (duality frame: CP(m,s) gives blocks with 2m+1+s and 4m+2−s legs; explicit s = 0,1,2,m−1,m,m+1; Observation whole band m ≤ 60). Own check m ≤ 8, 88 blocks. Referees JJ (opus), KK (sonnet) out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

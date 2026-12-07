@@ -1259,11 +1259,10 @@ found). A top block of `k` legs of length 2 at offset 1 exists for every
 * *No constant cap at `e = 1`:* a cap that only shifts at the split and pairs
   new labels among themselves adds `1 − 2e` legs, so none exists for `e = 1`.
 
-*Offset 2: every `k ≥ 5`* is verified with a written argument (both referees
-rebuilt every `k ≤ 3000`; the induction is closed), but rests on the
-length-2 caps of `src/rules/len2`, which are not yet Proved here. Offsets
-`m ≥ 3` are open; the base blocks needed start near `6m` (Observation,
-`m ≤ 4`).
+**Offset 2: every `k ≥ 5`** (Proved; same reports; both referees rebuilt
+every `k ≤ 3000` and closed the induction; it uses the length-2 caps below,
+Proved 7 Dec). Offsets `m ≥ 3` are open; the base blocks needed start near
+`6m` (Observation, `m ≤ 4`).
 
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the
@@ -1271,7 +1270,11 @@ ranges shown; the referees judged the arguments free of errors but with gaps
 of exposition, so they are recorded here as *verified with a written
 argument*, not as Proved in the sense of `CLAUDE.md`).
 
-* *All legs of length 2.* A recursive rule with no search gives a valid deal
+* *All legs of length 2* (**Proved**, 7 Dec: argument in
+  `src/rules/len2/REPORT.txt`, with the cap-by-cap hand bookkeeping for general
+  `n` and an `n`-free symbolic check in `src/attack2/referee_len2_GG/REPORT.md`;
+  referees `_GG`, `_HH`: no gap; the finite part is eight stored small tables,
+  each machine-checked). A recursive rule with no search gives a valid deal
   for every number of legs `k`: a zigzag deal when `k ≡ 0, 1 (mod 3)`, and a
   deal with exactly one leg moving up twice when `k ≡ 2 (mod 3)`, where
   Lemma 11 shows a zigzag deal is impossible. Confirmed for every `k ≤ 6000`
