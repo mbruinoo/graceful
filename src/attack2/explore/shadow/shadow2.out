@@ -1,0 +1,8 @@
+bases with 1 edges done: hosts so far 3, placements in shadows 3
+bases with 2 edges done: hosts so far 3, placements in shadows 3
+bases with 3 edges done: hosts so far 17, placements in shadows 17
+bases with 4 edges done: hosts so far 37, placements in shadows 41
+bases with 5 edges done: hosts so far 77, placements in shadows 112
+k=10: trees 106; in a shadow 13 (12.3%); of the 5 trees in no known family, in a shadow: 0
+k=11: trees 235; in a shadow 18 (7.7%); of the 37 trees in no known family, in a shadow: 0
+k=12: trees 551; in a shadow 12 (2.2%); of the 165 trees in no known family, in a shadow: 0

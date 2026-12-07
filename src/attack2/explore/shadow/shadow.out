@@ -1,0 +1,26 @@
+hosts on 9 vertices: 35 caterpillars, 86 placements in their shadows
+    k=8: trees 23; in a shadow (hosts <= 9) 20 (87.0%); of the 0 trees in no known family, in a shadow: 0
+hosts on 10 vertices: 71 caterpillars, 238 placements in their shadows
+    k=8: trees 23; in a shadow (hosts <= 10) 20 (87.0%); of the 0 trees in no known family, in a shadow: 0
+    k=9: trees 47; in a shadow (hosts <= 10) 36 (76.6%); of the 0 trees in no known family, in a shadow: 0
+hosts on 11 vertices: 135 caterpillars, 524 placements in their shadows
+    k=8: trees 23; in a shadow (hosts <= 11) 20 (87.0%); of the 0 trees in no known family, in a shadow: 0
+    k=9: trees 47; in a shadow (hosts <= 11) 36 (76.6%); of the 0 trees in no known family, in a shadow: 0
+    k=10: trees 106; in a shadow (hosts <= 11) 72 (67.9%); of the 5 trees in no known family, in a shadow: 0
+hosts on 12 vertices: 271 caterpillars, 1114 placements in their shadows
+    k=8: trees 23; in a shadow (hosts <= 12) 20 (87.0%); of the 0 trees in no known family, in a shadow: 0
+    k=9: trees 47; in a shadow (hosts <= 12) 36 (76.6%); of the 0 trees in no known family, in a shadow: 0
+    k=10: trees 106; in a shadow (hosts <= 12) 72 (67.9%); of the 5 trees in no known family, in a shadow: 0
+    k=11: trees 235; in a shadow (hosts <= 12) 136 (57.9%); of the 37 trees in no known family, in a shadow: 0
+hosts on 13 vertices: 527 caterpillars, 2259 placements in their shadows
+    k=8: trees 23; in a shadow (hosts <= 13) 20 (87.0%); of the 0 trees in no known family, in a shadow: 0
+    k=9: trees 47; in a shadow (hosts <= 13) 36 (76.6%); of the 0 trees in no known family, in a shadow: 0
+    k=10: trees 106; in a shadow (hosts <= 13) 72 (67.9%); of the 5 trees in no known family, in a shadow: 0
+    k=11: trees 235; in a shadow (hosts <= 13) 136 (57.9%); of the 37 trees in no known family, in a shadow: 0
+    k=12: trees 551; in a shadow (hosts <= 13) 272 (49.4%); of the 165 trees in no known family, in a shadow: 0
+hosts on 14 vertices: 1055 caterpillars, 4584 placements in their shadows
+    k=8: trees 23; in a shadow (hosts <= 14) 20 (87.0%); of the 0 trees in no known family, in a shadow: 0
+    k=9: trees 47; in a shadow (hosts <= 14) 36 (76.6%); of the 0 trees in no known family, in a shadow: 0
+    k=10: trees 106; in a shadow (hosts <= 14) 72 (67.9%); of the 5 trees in no known family, in a shadow: 0
+    k=11: trees 235; in a shadow (hosts <= 14) 136 (57.9%); of the 37 trees in no known family, in a shadow: 0
+    k=12: trees 551; in a shadow (hosts <= 14) 272 (49.4%); of the 165 trees in no known family, in a shadow: 0

@@ -1,0 +1,5 @@
+n=11 placements 155632 (0.0s)
+shapes S 235, shapes T reached by removal 106 (0.6s)
+pairs 719, 0-jump 719, failing 0, S with no removable-leaf placement 0 (0.6s)
+BFS done (0.7s)
+total 0.7s

@@ -1,0 +1,10 @@
+Written 7 Dec 2026 before any run of unitstep.cpp at n >= 10.
+
+Expected:
+* n = 10: every unit step (T on 9, S = T + leaf) needs 0 jumps; every tree S on 10 vertices has a placement with a removable leaf.
+* n = 11: 0 to a handful of pairs need jumps; no tree S without a removable-leaf placement.
+* n = 12: some pairs need jumps, including every pair whose S is one of 1-3 trees with NO placement having a removable leaf
+  (the repo says insertion alone first fails at 12 vertices). Guess for those S: long-diameter, few-branch trees
+  (spider-like or caterpillar-like), not stars.
+* Jumps needed for failing pairs: almost all 1, a few 2, none unreachable (the all-shape jump graph should be connected).
+* n = 13: feasible only if pruned enumeration keeps tree placements below ~10^8; guess it is feasible (~minutes).

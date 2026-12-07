@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 77** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 78** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2232,3 +2232,9 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 
 ### (103) The unit step (author's knight analogy) (7 Dec)
 * `moves/unitstep.py`: for every tree T on n−1 vertices and every one-leaf extension S (9, 20, 48, 115 pairs at n = 6..9), some placement of S has a removable leaf whose removal is a placement of T: the unit step needs 0 jumps for n ≤ 9. Observation. Helper launched for n = 10..13 (`explore/unitstep/`), where leaf-only building is recorded to fail.
+
+### (104) Shadows of formula hosts: negative (7 Dec)
+* Author, 7 Dec: "keep reporting on the budget and stay at this pace but it's ok if we go over." The cap of 90 is now a reporting line, not a stop; pace unchanged.
+* `explore/shadow/shadow.py`: hosts = standard zigzag placements of all caterpillars on ≤ 14 vertices; shadow = prune removable leaves. Shadows contain only caterpillars (72/106, 136/235, 272/551 at k = 10, 11, 12): pruning a caterpillar gives a caterpillar. Expected some non-caterpillars; wrong, and obviously so in hindsight: a subtree-closed family cannot have a shadow outside itself.
+* `shadow2.py`: hosts = caterpillar (≤ 5 edges, standard or mirrored) + Theorem F bundle of two-edge legs with least leaves, ≤ 18 vertices. 77 hosts give only 112 placements in their shadows; 13, 18, 12 shapes at k = 10, 11, 12; none of the trees outside the known families. The formula placements are almost all cores: hardly any leaf is removable.
+* Reading: a useful host must be (a) richer than the target and (b) loose (many removable leaves). Formula placements are tight. Next (77): measure looseness (removable leaves per placement) across all placements vs formula ones; find which placements of the 5 uncovered 10-vertex trees' one- and two-leaf extensions are loose (uses the unit-step helper's enumeration).
