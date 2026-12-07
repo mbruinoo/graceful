@@ -288,7 +288,7 @@ struct Table {
 
 struct Level { vector<u64> code; vector<u64> shape; vector<uint8_t> cost; vector<u64> pcode; vector<Meta> pmeta; };
 
-set<string> MENU; bool useMenu = false;
+set<string> MENU; bool useMenu = false; int SEED = 0;
 bool allowed(const Meta& mt) {
   if (mt.cost == 0) return true;
   if (!useMenu) return true;
@@ -300,7 +300,22 @@ vector<Level> LV;
 void forward(int N, int maxc, bool keepParents, bool quiet = false) {
   LV.assign(N + 1, Level());
   LV[2].code = {1}; LV[2].shape = {shapeOfCode(1, 2)}; LV[2].cost = {0}; LV[2].pcode = {0}; LV[2].pmeta = {Meta{}};
-  for (int m = 3; m <= N; m++) {
+  int start = 3;
+  if (SEED > 2) {  // all tree placements on SEED labels
+    int s = SEED; vector<int> par(s + 1); iota(par.begin(), par.end(), 0);
+    function<int(int)> fd = [&](int v) { while (par[v] != v) v = par[v]; return v; };
+    vector<u64> out;
+    function<void(int, u64)> rec = [&](int k, u64 code) {
+      if (k == 0) { out.push_back(code); return; }
+      for (int p = 1; p + k <= s; p++) { int a = fd(p), b = fd(p + k); if (a == b) continue; par[a] = b; rec(k - 1, code | ((u64)p << (4 * (k - 1)))); par[a] = a; }
+    };
+    rec(s - 1, 0);
+    auto& L = LV[s]; L.code = out; L.cost.assign(out.size(), 0); L.pcode.assign(out.size(), 0); L.pmeta.assign(out.size(), Meta{}); L.shape.resize(out.size());
+    for (size_t i = 0; i < out.size(); i++) L.shape[i] = shapeOfCode(out[i], s);
+    printf("  seed: all %zu tree placements on %d labels\n", out.size(), s);
+    start = s + 1;
+  }
+  for (int m = start; m <= N; m++) {
     int n = m - 1;
     auto& cur = LV[n];
     u64 est = max<u64>(cur.code.size() * 12, 1024);
@@ -395,6 +410,15 @@ void modeCost(int N) {
             attr[mt.x == 1 || mt.x == mm ? "cell at an end" : "cell inside"]++;
             if (mt.deg == 1) attr[mt.faithful ? "faithful (x is the new leaf)" : "unfaithful"]++;
             if (mt.coll) attr["collision"]++;
+            if (mt.deg == 1) {
+              bool over = mt.ea < mt.x && mt.x < mt.eb;
+              attr[over ? "e passes over x (stretched)" : "e not over x"]++;
+              bool et = mt.ea == mt.y1 || mt.eb == mt.y1, gt = mt.ga == mt.y1 || mt.gb == mt.y1;
+              attr[string("e ") + (et ? "touches" : "misses") + " leaf's foot y, g " + (gt ? "touches" : "misses") + " y"]++;
+              int dir = mt.ga - mt.ea; int towardx = (mt.x > mt.ea) == (dir > 0);
+              if (stepType(mt) == "RS") attr[towardx ? "slide toward x" : "slide away from x"]++;
+              attr["lenE vs d: " + string(mt.lenE > mt.d ? "longer" : (mt.lenE == mt.d ? "equal" : "shorter"))]++;
+            }
           }
           j = findCode(mm - 1, P); mm--;
         }
@@ -573,6 +597,7 @@ int main(int argc, char** argv) {
   if (mode == "chain") {
     int c = atoi(argv[3]);
     if (argc > 4) { useMenu = true; string s = argv[4]; stringstream ss(s); string t; while (getline(ss, t, ',')) MENU.insert(t); }
+    if (getenv("SEED")) SEED = atoi(getenv("SEED"));
     printf("chain E <= %d%s%s\n", c, useMenu ? " menu " : "", useMenu ? argv[4] : "");
     bool listMissed = getenv("MISSED") != nullptr;
     if (listMissed) buildShapes(min(N, 17));
