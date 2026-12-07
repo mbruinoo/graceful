@@ -1781,7 +1781,12 @@ unpublished computation; `lit5/REPORT.md`): every vertex of every tree can
 receive a leaf in some placement. Here: *Observation*, all trees
 `n ≤ 14` (`unitstep/`); by (i) it can only fail at a vertex that carries
 neither 0 nor `m`, which for `n ≤ 15` are the ends of Van Bussel's
-exceptional trees (`zero/REPORT.md`).
+exceptional trees (`zero/REPORT.md`). Sampled by local search with every
+witness verified (`urem/`, `verify.py`; "undecided" = time limit, not a
+failure): random Prüfer trees with a random leaf, 2000 of 2000 at 20
+vertices, 928 of 928 at 25, 149 of 150 at 30 (1 undecided); the
+exceptional family (failing `D′` end plus one leaf) 533 of 535 up to 28
+vertices (2 undecided).
 
 **Which vertices can carry 0** (`src/attack2/explore/zero/REPORT.md` §2
 with the wording of referees `referee_zero_BJ`, `referee_zero_BM`, who
