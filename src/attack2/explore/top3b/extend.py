@@ -64,7 +64,7 @@ def model(m, k, NP, G, hint=None, dm=0, lens=None, LA=(0, 1, 2)):
         pieces.append((l, B, E, F, sb, sp, sq, u2, u3))
     gads = []
     for g in range(G):
-        h = hint["gadgets"][g] if hint else None
+        h = hint["gadgets"][g] if hint and g < len(hint["gadgets"]) else None
         x1 = var("", lo, hi, h[0] if h else None); x2 = var("", lo, hi, h[1] if h else None); x3 = var("", lo, hi, h[2] if h else None)
         for t in (x1, x2, x3): M.Add(t >= lo); M.Add(t <= hi)
         q = M.NewIntVar(lo, hi, ""); p = M.NewIntVar(lo, hi, "")

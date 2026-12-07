@@ -408,7 +408,7 @@ const UNITS=[
   summary:"The coin bound is not the whole story. With exactly 2m+1 legs, a short leg next to long ones can fail to stack even when the coin bound allows it: at m = 1 with three legs, every mix containing a leg of length 2 fails once there are 18 or more edges. With one more leg no such failure shows up. A helper is looking for the rule behind this.",
   self:["Exhaustive lists of the mixes the coin bound allows but that have no stack: 68 of 274 at m = 1 with three legs, 3 of 113 at m = 2 with five legs, none in the other cases tried (src/attack2/explore/newshape/own_exceptions.out)"],
   agents:[
-   {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:""},
+   {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs; returned in unit 45)", result:""},
    {model:"Sonnet", status:"done", task:"Second referee: the 2s-and-3s family and the growing step", result:"No gap; the same small repair at m = 0 as the first referee. Rebuilt 6,493 stacks itself. The family is now Proved (README section 15)."},
    {model:"Opus", status:"done", task:"Find and prove the second obstacle (a short leg beside long ones), and test it against exhaustive tables", result:"Found a counterexample to the notebook's stacking conjecture: at m = 1 the legs 2, 2, 2, 30 do not stack (confirmed by the coordinator's own search). Also two written theorems on when a short leg blocks stacking, now with referees. Report: src/attack2/explore/shortleg/REPORT.md"},
    {model:"Opus", status:"done", task:"Referee: the two short-leg theorems and the counterexample (carried into unit 45)", result:"No gap in either theorem; wrote the long-leg proof out in full. Counterexample confirmed and shown smallest: at m = 1 it is the only failure among 35,476 mixes of four or more legs up to 40 edges. Both theorems are now Proved (README section 15)."},
@@ -417,7 +417,9 @@ const UNITS=[
   summary:"The notebook's stacking conjecture (2m+2 or more legs always stack) is false: at m = 1 the legs 2, 2, 2, 30 do not stack. This unit maps how far that goes. With 2m+1 legs of length 2 and one long leg, stacking fails for every long leg from 54, 26, 24, 22 edges on at m = 1, 2, 3, 4. It concerns stacking only; the starfish themselves still have builds.",
   self:["Table of which long legs fail beside short ones, for m = 1 to 4 and up to 2m+2 short legs (src/attack2/explore/newshape/own_longleg.out)"],
   agents:[
-   {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:""},
+   {model:"Opus", status:"done", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:"An explicit rule for every odd number of legs from 2m+1 up, at every offset, plus every even number from 16m+8 up and four even lines. Even numbers in between stay open. Report: src/attack2/explore/top3b/REPORT.md. With two referees now."},
+   {model:"Opus", status:"running", task:"Referee: the length-3 rule for odd numbers of legs", result:""},
+   {model:"Sonnet", status:"running", task:"Second referee: the same, with an independent program", result:""},
    {model:"Opus", status:"done", task:"Referee: the two short-leg theorems and the counterexample", result:"No gap in either theorem; wrote the long-leg proof out in full. Counterexample confirmed and shown smallest: at m = 1 it is the only failure among 35,476 mixes of four or more legs up to 40 edges. Both theorems are now Proved (README section 15)."},
    {model:"Opus", status:"running", task:"A proof that one long enough leg among legs of length 2 never stacks, with an explicit threshold", result:""}]}
 ];
