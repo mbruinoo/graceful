@@ -73,3 +73,21 @@ its build is: star with k+1 leaves, then k insertions all of length 4 at one mov
 Expected: the conveyor lemma checks with 0 failures (n <= 11). Class CE reaches more than caterpillars
 (all coronas of stars) but misses some leafy trees by n = 10 (two arms with many leaves each and few
 centre leaves); coverage of leafy trees maybe 60-80% at n = 12.
+Read pass 8 (n <= 13): far better than expected. Ends + ONE conveyor reach EVERY leafy tree for n <= 13
+(140/140) and 1241 of 1290 trees at 13. Lemma 0 failures.
+== Pass 8b: same to n = 17 ==
+Expected: some leafy tree is missed by n = 17 (one conveyor seems too rigid); guess first miss at 15 or 16.
+Read pass 8b: first misses at n = 16 (937/939), n = 17 (1759/1765). Missed at 16: centre with one leaf and
+arms with 3,3,3,1 leaves (diameter 4, the imbalance I predicted), and a two-centre tree.
+== Pass 8c: one conveyor + ends + adjacent-sibling (twin) insertions anywhere, n <= 17 ==
+Expected: twins fix the diameter-4 misses (pile extra leaves on arms by twins): all 1765 at 17.
+Read pass 8c: twins add NOTHING to the one-conveyor class (identical state sets to n = 17). Not expected.
+== Pass 8d: at most two conveyors (ends anywhere), n <= 17 ==
+Expected: all 1765 leafy trees at 17 (the diameter-4 misses need a second gap for the third heavy arm).
+Read pass 8d: two conveyors reach every leafy tree for n <= 17 (1765/1765) and 47140 of 47631 buildable trees.
+== Pass 9: one conveyor, but NO end insertion after the conveyor starts (seed = caterpillar by ends) ==
+Expected: loses a lot (ends feed the outer vertices); maybe 70% of leafy trees at 13.
+Read pass 9: wrong again -- dropping the ends after the start changes NOTHING in shapes (n <= 16).
+Class CC = (caterpillar built by end insertions) then one conveyor run.
+== Pass 9b: seed restricted to a star at 0 (top insertions only), then one conveyor run ==
+Expected: loses trees (seeds with a long spine matter); maybe 60% of leafy trees at 13.

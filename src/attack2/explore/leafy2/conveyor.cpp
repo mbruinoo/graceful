@@ -61,19 +61,13 @@ u64 ins(u64 x, int m, int g, int t, int r) {
     for (int d = 1; d <= m; d++) { int L = d >= r ? d + 1 : d; int lo = dig(x, d); int a = lo >= g ? lo + 1 : lo; y = setd(y, L, a); }
     int tn = t >= g ? t + 1 : t; y = setd(y, r, min(tn, g)); return y;
 }
-bool leafy(u64 x, int m) {
-    int deg[20] = {0}, n = m + 1; bool hl[20] = {0};
-    for (int d = 1; d <= m; d++) { deg[dig(x, d)]++; deg[dig(x, d) + d]++; }
-    for (int d = 1; d <= m; d++) { int a = dig(x, d), b = a + d; if (deg[a] == 1) hl[b] = 1; if (deg[b] == 1) hl[a] = 1; }
-    for (int v = 0; v < n; v++) if (deg[v] > 1 && !hl[v]) return false; return true;
-}
 // state: placement x (bits 0..63) and phase/gap packed separately
 struct S { u64 x; int g; bool operator==(const S &o) const { return x == o.x && g == o.g; } };
 struct H { size_t operator()(const S &s) const { return s.x * 1000003ULL ^ (u64)s.g; } };
 // g >= 0: active conveyor gap; g = -1: not started; g = -2: finished (no conveyor any more)
 int main(int argc, char **argv) {
-    int NMAX = atoi(argv[1]); bool twins = argc > 2 && string(argv[2]) == "twins"; bool multi = argc > 2 && string(argv[2]) == "multi";
-    vector<S> cur = {{0, -1}}; long lemmafail = 0, lemmachecks = 0;
+    int NMAX = atoi(argv[1]); bool twins = argc > 2 && string(argv[2]) == "twins"; bool multi = argc > 2 && string(argv[2]) == "multi"; int KC = argc > 2 && argv[2][0] == 'k' ? atoi(argv[2] + 1) : 1;
+    vector<S> cur = {{0, KC > 1 ? 0 : -1}}; long lemmafail = 0, lemmachecks = 0, twinadds = 0;
     for (int n = 2; n <= NMAX; n++) {
         int m = n - 1;
         set<string> shapes, ls; set<string> all, alll;
@@ -82,7 +76,7 @@ int main(int argc, char **argv) {
           while (getline(in, line)) { istringstream ss(line); string c; long cnt; ss >> c >> cnt; string tok; u64 x = 0;
               while (ss >> tok) { int a, b; sscanf(tok.c_str(), "%d-%d", &a, &b); x = setd(x, b - a, a); }
               all.insert(c); if (leafy(x, m)) alll.insert(c); } }
-        printf("n=%d states %zu shapes %zu/%zu leafy %zu/%zu  (conveyor lemma checks %ld fails %ld)\n", n, cur.size(), shapes.size(), all.size(), ls.size(), alll.size(), lemmachecks, lemmafail);
+        printf("n=%d states %zu shapes %zu/%zu leafy %zu/%zu  (conveyor lemma checks %ld fails %ld, twin moves %ld)\n", n, cur.size(), shapes.size(), all.size(), ls.size(), alll.size(), lemmachecks, lemmafail, twinadds);
         int shown = 0; for (auto &c : alll) if (!ls.count(c) && shown++ < 2) printf("   missing leafy %s\n", c.c_str());
         fflush(stdout);
         if (n == NMAX) break;
@@ -91,8 +85,24 @@ int main(int argc, char **argv) {
             u64 x = s.x;
             auto add = [&](u64 y, int g) { nxt.insert({y, g}); };
             // end insertions: gap 0 (onto old m) and gap m+1 (onto 0)
-            { int ng = s.g >= 0 ? s.g + 1 : s.g; u64 y = ins(x, m, 0, m, m + 1); if (ng >= 0 && usable(y, m + 1, ng) < 0) { printf("end kills gap?!\n"); } add(y, ng); }
-            { u64 y = ins(x, m, m + 1, 0, m + 1); if (s.g >= 0 && usable(y, m + 1, s.g) < 0) printf("end kills gap?!\n"); add(y, s.g); }
+            if (KC > 1) {
+                int cnt = s.g / 64, gc = s.g % 64, gap = gc - 1;
+                { u64 y = ins(x, m, 0, m, m + 1); add(y, cnt * 64 + (gap >= 0 ? gap + 2 : 0)); }
+                { u64 y = ins(x, m, m + 1, 0, m + 1); add(y, s.g); }
+                for (int g = 0; g <= m + 1; g++) {
+                    int r = usable(x, m, g); if (r < 0) continue;
+                    bool cont = gap == g, start = cnt < KC;
+                    if (!cont && !start) continue;
+                    for (int side = 0; side < 2; side++) {
+                        int t = side ? g + r - 1 : g - r; if (t < 0 || t > m) continue;
+                        u64 y = ins(x, m, g, t, r); int ng = side ? g + 1 : g;
+                        add(y, (cont ? cnt : cnt + 1) * 64 + ng + 1);
+                    }
+                }
+                continue;
+            }
+            if (!(getenv("NOENDS") && s.g >= 0) && !(getenv("STARSEED"))) { int ng = s.g >= 0 ? s.g + 1 : s.g; u64 y = ins(x, m, 0, m, m + 1); if (ng >= 0 && usable(y, m + 1, ng) < 0) { printf("end kills gap?!\n"); } add(y, ng); }
+            if (!(getenv("NOENDS") && s.g >= 0)) { u64 y = ins(x, m, m + 1, 0, m + 1); if (s.g >= 0 && usable(y, m + 1, s.g) < 0) printf("end kills gap?!\n"); add(y, s.g); }
             // conveyor insertions
             for (int g = 0; g <= m + 1; g++) {
                 int r = usable(x, m, g); if (r < 0) continue;
@@ -109,7 +119,7 @@ int main(int argc, char **argv) {
                         bool sib = false; for (int d = 1; d <= m + 1; d++) { int a = dig(y, d), b = a + d; int w = a == tn ? b : (b == tn ? a : -1); if (w >= 0 && w != g && (w == g - 1 || w == g + 1) && deg[w] == 1) sib = true; }
                         if (!sib) continue;
                         int og = s.g; if (og >= 0) { int sh = og > g ? og + 1 : og; if (og == g) sh = -2; og = (sh >= 0 && usable(y, m + 1, sh) >= 0) ? sh : -2; }
-                        add(y, og);
+                        add(y, og); twinadds++;
                     }
                 }
             }
