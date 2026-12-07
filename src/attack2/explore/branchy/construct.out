@@ -1,0 +1,2 @@
+Theorem S blocks checked from the definition: 40344 (m <= 40, c <= 8, least a and two more)
+example m=3, c=3, k=5: 20:4,9,14 | 22:5,10,15 | 24:6,11,16 | 21:7,12,17 | 23:8,13,18  leaves [19]

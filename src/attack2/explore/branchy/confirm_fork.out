@@ -1,0 +1,79 @@
+m=0 k=1 a_min=0  a_min-1: nothing to check
+m=0 k=2 a_min=0  a_min-1: nothing to check
+m=0 k=3 a_min=0  a_min-1: nothing to check
+m=0 k=4 a_min=0  a_min-1: nothing to check
+m=0 k=5 a_min=0  a_min-1: nothing to check
+m=0 k=6 a_min=0  a_min-1: nothing to check
+m=0 k=7 a_min=0  a_min-1: nothing to check
+m=0 k=8 a_min=0  a_min-1: nothing to check
+m=0 k=9 a_min=0  a_min-1: nothing to check
+m=0 k=10 a_min=0  a_min-1: nothing to check
+m=0 k=11 a_min=0  a_min-1: nothing to check
+m=0 k=12 a_min=0  a_min-1: nothing to check
+m=0 k=13 a_min=0  a_min-1: nothing to check
+m=1 k=1 a_min=1  a_min-1: BRUTE-NONE
+m=1 k=2 a_min=1  a_min-1: BRUTE-NONE
+m=1 k=3 a_min=0  a_min-1: nothing to check
+m=1 k=4 a_min=0  a_min-1: nothing to check
+m=1 k=5 a_min=0  a_min-1: nothing to check
+m=1 k=6 a_min=0  a_min-1: nothing to check
+m=1 k=7 a_min=0  a_min-1: nothing to check
+m=1 k=8 a_min=0  a_min-1: nothing to check
+m=1 k=9 a_min=0  a_min-1: nothing to check
+m=1 k=10 a_min=0  a_min-1: nothing to check
+m=1 k=11 a_min=0  a_min-1: nothing to check
+m=1 k=12 a_min=0  a_min-1: nothing to check
+m=1 k=13 a_min=0  a_min-1: nothing to check
+m=2 k=1 a_min=2  a_min-1: BRUTE-NONE
+m=2 k=2 a_min=2  a_min-1: BRUTE-NONE
+m=2 k=3 a_min=1  a_min-1: BRUTE-NONE
+m=2 k=4 a_min=1  a_min-1: BRUTE-NONE
+m=2 k=5 a_min=0  a_min-1: nothing to check
+m=2 k=6 a_min=0  a_min-1: nothing to check
+m=2 k=7 a_min=0  a_min-1: nothing to check
+m=2 k=8 a_min=0  a_min-1: nothing to check
+m=2 k=9 a_min=0  a_min-1: nothing to check
+m=2 k=10 a_min=0  a_min-1: nothing to check
+m=2 k=11 a_min=0  a_min-1: nothing to check
+m=2 k=12 a_min=0  a_min-1: nothing to check
+m=2 k=13 a_min=0  a_min-1: nothing to check
+m=3 k=1 a_min=3  a_min-1: BRUTE-NONE
+m=3 k=2 a_min=3  a_min-1: BRUTE-NONE
+m=3 k=3 a_min=2  a_min-1: BRUTE-NONE
+m=3 k=4 a_min=2  a_min-1: BRUTE-NONE
+m=3 k=5 a_min=1  a_min-1: BRUTE-NONE
+m=3 k=6 a_min=1  a_min-1: BRUTE-NONE
+m=3 k=7 a_min=0  a_min-1: nothing to check
+m=3 k=8 a_min=0  a_min-1: nothing to check
+m=3 k=9 a_min=0  a_min-1: nothing to check
+m=3 k=10 a_min=0  a_min-1: nothing to check
+m=3 k=11 a_min=0  a_min-1: nothing to check
+m=3 k=12 a_min=0  a_min-1: nothing to check
+m=3 k=13 a_min=0  a_min-1: nothing to check
+m=4 k=1 a_min=4  a_min-1: BRUTE-NONE
+m=4 k=2 a_min=4  a_min-1: BRUTE-NONE
+m=4 k=3 a_min=3  a_min-1: BRUTE-NONE
+m=4 k=4 a_min=3  a_min-1: BRUTE-NONE
+m=4 k=5 a_min=2  a_min-1: BRUTE-NONE
+m=4 k=6 a_min=2  a_min-1: BRUTE-NONE
+m=4 k=7 a_min=1  a_min-1: SAT-UNSAT
+m=4 k=8 a_min=1  a_min-1: SAT-UNSAT
+m=4 k=9 a_min=0  a_min-1: nothing to check
+m=4 k=10 a_min=0  a_min-1: nothing to check
+m=4 k=11 a_min=0  a_min-1: nothing to check
+m=4 k=12 a_min=0  a_min-1: nothing to check
+m=4 k=13 a_min=0  a_min-1: nothing to check
+m=5 k=1 a_min=5  a_min-1: BRUTE-NONE
+m=5 k=2 a_min=5  a_min-1: BRUTE-NONE
+m=5 k=3 a_min=4  a_min-1: BRUTE-NONE
+m=5 k=4 a_min=4  a_min-1: BRUTE-NONE
+m=5 k=5 a_min=3  a_min-1: BRUTE-NONE
+m=5 k=6 a_min=3  a_min-1: BRUTE-NONE
+m=5 k=7 a_min=2  a_min-1: SAT-UNSAT
+m=5 k=8 a_min=2  a_min-1: SAT-UNSAT
+m=5 k=9 a_min=1  a_min-1: SAT-UNSAT
+m=5 k=10 a_min=1  a_min-1: SAT-UNSAT
+m=5 k=11 a_min=0  a_min-1: nothing to check
+m=5 k=12 a_min=0  a_min-1: nothing to check
+m=5 k=13 a_min=0  a_min-1: nothing to check
+tally: {'nothing': 48, 'BRUTE-NONE': 24, 'SAT-UNSAT': 6}

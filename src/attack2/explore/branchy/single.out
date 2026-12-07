@@ -1,0 +1,4 @@
+fork: a_min for m = 0..9: 0 1 2 3 4 5 6 7 8 9   ('!' = differs from the stated formula)
+star3: a_min for m = 0..9: 0 1 2 3 4 5 6 7 8 9   ('!' = differs from the stated formula)
+broom: a_min for m = 0..9: 0 3 6 9 12 15 18 21 24 27   ('!' = differs from the stated formula)
+chair: a_min for m = 0..9: 0 1 4 5 8 9 12 13 16 17   ('!' = differs from the stated formula)
