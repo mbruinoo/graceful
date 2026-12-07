@@ -1462,6 +1462,32 @@ this); Barrientos–Minion, pendant copies of `P_3` for the weaker
 ρ-labellings; Dumitru–Nacu 2026, many leaves around fixed legs. Not claimed
 new.
 
+**Theorem F (leaves as filler; Proved).** Let `m ≥ 1`, `a ≥ 0`, `b ≥ 1`.
+There is a top block at offset `m` made of `a` leaves and `b` legs of
+length 2 if and only if `2a + b ≥ 2m+1` (`b` odd) or `2a + b ≥ 2m+2` (`b`
+even). So a graceful tree with `m` edges stays graceful after hanging `a`
+leaves and `b` legs of length 2 at the vertex labelled 0 whenever the
+inequality holds: one leaf is worth two legs, and a single leg of length 2
+can be added at the cost of `m` leaves.
+*Picture.* A leaf at label `x` has length `x`, so leaves only fill cells.
+The legs `0 – f – s` need their differences `f − s` to be exactly their
+second labels. Take seconds `s_i = m+1+i` (`i = 0 … b−1`) and firsts
+`f_i = 2m+2 + i + p(i)` with `p(i) = (j+i) mod (2j+1)` for `b = 2j+1`, and
+`p(i) = 2j−2i` (`i ≤ j`), `4j+3−2i` (`i > j`) for `b = 2j+2`; the
+differences `m+1+p(i)` are the seconds again, and the `m − j` cells not
+used are leaves. Example, `m = 3`: legs `0–9–4`, `0–10–5`, `0–11–6`, leaves
+`7, 8`. *Only if:* the differences of `b` disjoint pairs sum to at most
+(top `b` labels) − (bottom `b`), and they must sum to the seconds.
+*Refereeing:* own proof in `src/attack2/explore/leaffill/REPORT.md`;
+referees BA (`referee_leaffill_BA`, brute force `m ≤ 6`, 44,508 blocks
+`m ≤ 120`) and BB (`referee_leaffill_BB`) found no gap. Literature search
+in progress; not claimed new.
+*Observation* (`leaffill/gapfill.cpp`, every labelling of every tree on
+8 to 12 vertices, every vertex): with the one-gap move below, one leg of
+length 2 and two leaves, or two legs and one leaf, can be added at every
+vertex from some labelling; one leg alone fails for 0, 1, 1, 1, 3 rooted
+trees at 8 … 12 vertices.
+
 **Theorem M (mixed bundles of legs of length 2 and 3; Proved).** For every
 offset `m ≥ 0` and every split `a + b = 2m+1` with `a, b ≥ 0`, there is an
 explicit top block at offset `m` made of `a` legs of length 2 and `b` legs

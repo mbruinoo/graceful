@@ -93,3 +93,12 @@ Steps 0 to 3 cover every `(a, b)` allowed by the inequality: for `b ≤ 2m`, the
 * Literature not searched. Nearest known to us: Dumitru–Nacu 2026 (spiders: fixed legs plus many unit legs).
   Not claimed new.
 * Legs of length 3 with leaf filler; filler by other small pieces.
+
+## After two referees (BA, BB, 7 Dec): no gap found by either
+
+1. Explicit permutations, so no search is needed. Step 2 (`n = 2j+1`): `p(i) = (j+i) mod (2j+1)`. Step 3 (`n = 2j+2`): `p(i) = 2j − 2i` for `i ≤ j`, `p(i) = 4j+3 − 2i` for `i > j`. Own check `j ≤ 199`.
+2. The block condition is (*) together with `|f − s| < f`.
+3. The Corollary needs `m ≥ 1`, `b ≥ 1`, as the theorem does.
+4. Referee checks: BA brute force `m ≤ 6` (425 cases) and, without using (*), `m ≤ 5`; 44,508 blocks built for `m ≤ 120`. BB brute force `m ≤ 4`; 1,260 blocks for `m ≤ 20`.
+
+**Status: Theorem F is Proved; entered in README §15.**

@@ -2135,3 +2135,4 @@ ACTUAL (sample_b.out, 100 random long-armed trees per group, leaf + 2-leg; media
 55. Next: gapfill in C++ to 12 vertices (the k = 1, 2 failures there were 2, 2, 4 pairs at 10, 11, 12); a cut rule with filler.
 (79) Unit 52 (budget 61). gapfill.cpp, every labelling of every tree on 8..12 vertices, every vertex (gapfill_11.out). Rooted trees for which the one-gap move never works: (a leaves, b legs) = (0,1): 0,1,1,1,3 at 8..12 vertices; (0,2): 0,1,1,1,3; (1,1): 0,0,0,1,1; (2,1), (1,2), (2,2): none. Observation n <= 12: two filler leaves with one leg, or one filler leaf with two legs, can be added at every vertex of every tree.
  Launched: literature search on today's results (explore/literature2), unification of arm lengths (explore/unify). Referee BA on leaf filler still out.
+(80) Leaf filler: referee BA (opus) no gap -> Theorem F Proved, in README §15 with explicit permutations (BA's closed forms, own check j <= 199).
