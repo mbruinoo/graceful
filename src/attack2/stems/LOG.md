@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 62** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 63** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2157,3 +2157,6 @@ Observation n <= 10: share of placements with no removable leaf or 2-leg: 0,0,10
 Dumbbell T1 (19 vertices): removals inside the tree NO; with a temporary 2-leg at the spine midpoint YES. treeud agrees with spiderud on 13 holes.
 Pieces <= 3 on spiders: additions alone already build every three-legged spider 21..36 (scale_3.out), so no up-and-down needed there yet.
 Next: (57) which scaffold positions rescue a hole (the middle vertex worked, the ends did not); (58) 2-leg removal rule in the same over/under form; (59) referees for the leaf rule.
+
+### (87) Blind-context session (author's idea, 7 Dec)
+A separate cloud session with no repository and no terminology ("Blind rules exercise", session_01MUVKBFfNnbHXwrvqjBi8Sa, opus). Brief (`explore/blind/brief.txt`) says openly that the name and background are withheld on purpose; data = every tree placement at 4, 5, 6 vertices plus samples at 8 and 9, as shuffled lists of pairs (`makedata.py`, `data.txt`). Asked for: validity rules, a picture, moves up/down/sideways (esp. down and up by more than one), reach from size 4 to size 6, own questions. Counts as one run. Read its report with list_events when it finishes.
