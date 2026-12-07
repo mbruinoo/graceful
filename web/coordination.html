@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:71, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:74, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -500,7 +500,11 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"running", task:"Construction kit: our moves and bundle theorems as tools, with target trees to build", result:""},
    {model:"Opus", status:"running", task:"Fresh eyes 5: build history as a word, with a grammar to find", result:""},
-   {model:"Opus", status:"running", task:"Referee: the sharper counting bound and the scale-free theorem from the arms report", result:""}]}
+   {model:"Opus", status:"running", task:"Referee: the sharper counting bound and the scale-free theorem from the arms report", result:""}]},
+ {n:56, date:"7 Dec", title:"Jumps, cores and branchy blocks", found:"Proved (two referees each): leaf-removal rule, diamond lemma, unique cores, jump rule, band product, branchy blocks (stars with leaf filler, forks, broom, chair). Observation: jumps that keep the same tree connect almost nothing (2870 pieces at 9 vertices); three brackets moving together unseal all but 4 placements. Family-overlap grid: trees in no known family first appear at 10 vertices (5 trees), 43.6% at 13.", agents:[
+   {model:"Opus", status:"done", task:"Referee BH: branchy blocks", result:"No gap; wording fixes"},
+   {model:"Sonnet", status:"done", task:"Referee BI: branchy blocks", result:"No gap; wording fixes"},
+   {model:"Opus", status:"running", task:"Fresh session: overlap grid of known families", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
