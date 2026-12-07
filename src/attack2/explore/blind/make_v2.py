@@ -13,7 +13,7 @@ def rand_valid():
 obj = rand_valid()
 checker = '''def valid(v):
     v=list(v);m=len(v);n=m+1
-    if m<1 or any((not isinstance(x,int)) or x<0 or x>m-i for i,x in enumerate(v)): return False
+    if m<1 or any((not isinstance(x,int)) or x<0 or x>=m-i for i,x in enumerate(v)): return False
     p=list(range(n))
     def f(x):
         while p[x]!=x: p[x]=p[p[x]];x=p[x]

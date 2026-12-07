@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:62, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:68, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -476,13 +476,24 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee: leaves as filler", result:"No gap; supplied closed formulas so the construction needs no search. Report: src/attack2/referee_leaffill_BA/REPORT.md"},
    {model:"Sonnet", status:"done", task:"Second referee: leaves as filler", result:"No gap. Now Proved and in the README. Report: src/attack2/referee_leaffill_BB/REPORT.md"},
    {model:"Opus", status:"done", task:"Literature search on all of the day's results, with a list of papers that could not be opened", result:"Framework and single-vertex cases known; general-tree thresholds, parity and clean cuts, punctured window not found. Highest-priority unread paper: Jin et al. 1993. Report: src/attack2/explore/literature2/REPORT.md"},
-   {model:"Opus", status:"running", task:"One statement for arms of every length: general counting bound, small-case table, most general construction", result:""}]},
+   {model:"Opus", status:"done", task:"One statement for arms of every length: general counting bound, small-case table, most general construction", result:"One construction (band product) for every leg length and mix; leaves plus an odd number of three-edge legs: exact threshold; 24 new leg lengths at 2m+2. Awaiting referees. Report: src/attack2/explore/unify/REPORT.md"}]},
  {id:53, when:"7 Dec 18:51", title:"Lean checks a whole theorem; three helpers on the open directions",
   summary:"The Lean proof assistant now accepts a complete statement about trees, not just the arithmetic: for every graceful tree with m edges and every j below m, hanging 2j+1 two-edge legs and m-j leaves at the vertex labelled 0 gives a graceful tree. The general stacking step is checked once and can be reused for every bundle theorem. Separately, allowing three-vertex pieces closes every spider hole tested so far (21 to 25 vertices).",
   self:["lean/Stack.lean: definitions and the stacking step","lean/LeafFillTree.lean: the leaf-filler theorem, odd case, end to end","Three-piece run on the spider holes (src/attack2/explore/moves/holes3.out), still going past 25 vertices"],
   agents:[
    {model:"Opus", status:"running", task:"Which vertices of which trees can carry the label 0, and what covers the rest", result:""},
-   {model:"Opus", status:"running", task:"Arms that are not paths: forks, brooms and stars as stackable pieces", result:""}]}
+   {model:"Opus", status:"running", task:"Arms that are not paths: forks, brooms and stars as stackable pieces", result:""}]},
+ {id:54, when:"7 Dec 19:40", title:"Stepping up and down; fresh-eyes sessions",
+  summary:"Allowing pieces to be removed as well as added builds 37 of the 58 three-legged spiders that additions alone could not (21 to 30 vertices), and builds the 19-vertex dumbbell once a temporary leg is hung at the middle of its spine. A leaf can come off exactly when every longer bracket passes over it and no shorter one does. A context-free session, given only examples, re-derived that rule independently and combined bracket moves with adding pieces, which we had kept apart.",
+  self:["Up-and-down searches: src/attack2/explore/moves/spiderud.cpp, treeud.cpp, updown.out, treeud_dumbbell.out","Leaf-removal rule with argument and counts: src/attack2/explore/moves/REMOVAL.md","First fresh-eyes report: src/attack2/explore/blind/REPORT_v1.md","One-page statement for the explain-back test: src/attack2/explore/blind/onepage.md"],
+  agents:[
+   {model:"Opus", status:"done", task:"Fresh eyes 1: valid objects as lists of pairs, no terminology", result:"Recognised the source; independently found the leaf-removal rule; used bracket flips together with leaf insertion."},
+   {model:"Opus", status:"running", task:"Fresh eyes 2: one 30-point object and a black-box checker", result:""},
+   {model:"Opus", status:"running", task:"Fresh eyes 3: what separates placements that cannot step down from those that can", result:""},
+   {model:"Opus", status:"running", task:"Fresh eyes 4: the same objects as marks on a staircase board", result:""},
+   {model:"Opus", status:"running", task:"Explain-back: cold read of the one-page statement", result:""},
+   {model:"Opus", status:"running", task:"Referee: band product and leaf-removal rule", result:""},
+   {model:"Sonnet", status:"running", task:"Second referee: band product and leaf-removal rule", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

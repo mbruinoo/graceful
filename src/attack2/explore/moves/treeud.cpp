@@ -73,6 +73,15 @@ void removals(const St &s, int pmax) {
         }
     }
 }
+// same-size move: one bracket jumps along its rail to any other position (tree kept, shape still allowed)
+void jumps(const St &s) {
+    int n = s.n, N = n + 1;
+    for (int d = 1; d <= n; d++) for (int a = 0; a + d <= n; a++) if (a != s.a[d]) {
+        St t = s; t.a[d] = a; t.b[d] = a + d; int p[26]; for (int i = 0; i < N; i++) p[i] = i; bool ok = true;
+        for (int e = 1; e <= n && ok; e++) { int x = t.a[e], y = t.b[e]; while (p[x] != x) x = p[x]; while (p[y] != y) y = p[y]; if (x == y) ok = false; else p[x] = y; }
+        if (ok) push(t);
+    }
+}
 vector<pair<int,int>> readE(const char *s, int &N) { istringstream is(s); vector<pair<int,int>> E; int a, b; N = 0; while (is >> a >> b) { E.push_back({a, b}); N = max(N, max(a, b) + 1); } return E; }
 U shapeOf(vector<pair<int,int>> &E, int N) { for (int v = 0; v < N; v++) adjn[v] = 0; for (auto &e : E) { adj[e.first][adjn[e.first]++] = e.second; adj[e.second][adjn[e.second]++] = e.first; } return canonAdj(N); }
 int main(int argc, char **argv) {
@@ -90,9 +99,9 @@ int main(int argc, char **argv) {
     unordered_set<pair<K,int>, KH> seen; deque<St> q; St s; s.n = 1; s.a[1] = 0; s.b[1] = 1; q.push_back(s); seen.insert({enc(s), 1});
     long long cnt = 0; bool found = false, lim = false; St hit;
     while (!q.empty() && !found) { St c = q.front(); q.pop_front(); if (++cnt > LIMIT) { lim = true; break; }
-        outv.clear(); expand(c); if (rem) removals(c, pmax);
+        outv.clear(); expand(c); if (rem) removals(c, pmax); if (getenv("JUMP")) jumps(c);
         vector<St> nbv = outv;
         for (auto &t : nbv) { if (!seen.insert({enc(t), t.n}).second) continue; if (t.n == TN - 1 && canon(t) == tshape) { found = true; hit = t; break; } q.push_back(t); } }
-    printf("%d vertices, pieces<=%d, removals %s: %s  (states %lld)", TN, pmax, rem ? "on" : "off", found ? "YES" : (lim ? "LIMIT" : "NO"), cnt);
+    printf("%d vertices, pieces<=%d, removals %s, jumps %s: %s  (states %lld)", TN, pmax, rem ? "on" : "off", getenv("JUMP") ? "on" : "off", found ? "YES" : (lim ? "LIMIT" : "NO"), cnt);
     if (found) { printf("  labelling:"); for (int d = 1; d <= hit.n; d++) printf(" %d-%d", hit.a[d], hit.b[d]); } printf("\n");
 }
