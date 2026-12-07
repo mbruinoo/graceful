@@ -1936,6 +1936,20 @@ Open: derive the mirrors' end constants.
   the pattern in the limitation. Helper onestep (opus) launched: pure extension (ends of the rail = 0-rotatability/anchors),
   minimal repair distance, greedy one-leaf-at-a-time builds, edge subdivision, n <= 12.
 
+### Between units, 7 Dec (46): onestep returned (author's question: building one leaf at a time)
+* Report `explore/onestep/REPORT.md` (helper's programs, with its own independent Python re-check for n <= 8-10; no
+  coordinator check yet, no referees: everything below is Observation with the stated bounds unless marked).
+* Free extension (no bracket moves) only at an end of the rail. Vertices that can never be at an end, n <= 12: exactly the
+  double-hub middles failing the known H2 rule (Van Bussel 2004) and ends of paths hung from them.
+* Distance E = insert one cell anywhere, brackets over it stretch, count old brackets re-hung. From the best labelling every
+  one-leaf extension costs E = 0 (n <= 11); from a fixed labelling up to n-5.
+* Leaf-by-leaf builds from K2: E <= 0 per step reaches every tree on n <= 11, Fails at n = 12 (4 trees, incl. spider (5,3,3));
+  E <= 1 per step reaches every tree on n <= 13. Rail-move distance R: R <= 0 gives the caterpillars; R <= 1 Fails at n = 9
+  (spider (2,2,2,2)); R <= 2 Fails at n = 13 (one tree).
+* Conjecture (bounded repair): every tree can be built from K2 one leaf at a time, each step a gap insertion plus at most
+  one re-hung bracket. Evidence: all trees on n <= 13. Not searched in the literature.
+* Subdividing an edge: one re-hang from the best labelling (n <= 10).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1981,3 +1995,4 @@ Open: derive the mirrors' end constants.
 37. After Theorem 15.3: (i) second referee for the Tops Lemma; (ii) the other two residue classes for odd k and all classes for even k: a uniform rule mixing holes near 2/3 with 2/5, 4/5 (core certificates exist for k <= 18); goal: (L, 2^k) for every L and k >= 3; (iii) same mechanism with short legs of length 3, and with two long legs; (iv) picture page for Theorem 15.3 and the tent map; (v) literature unit on the author's word (now worth asking: is (L, 2^k) known graceful?).
 38. Literature follow-up (cheap, do next unit): read arXiv:2605.02303 (three-edge legs + pendant leaves) against Theorem 15.2; Gallian survey 2025 spider section; then choose targets NOT covered: bases with several long legs, legs of length 3, two long legs + 2s beyond Shan-Zhong Thm 5.
 39. After (45): (i) onestep return -> report to the author with pictures; (ii) read Bahls-Lake-Wertheim 2010 (open access) and Gallian 2025 spider section; (iii) referees for ladder3's fattened-ladder statement if the even gap is pursued; (iv) item 37.
+40. After onestep: (i) own independent check of the E <= 1 chain at n <= 11 and the n = 12 failure of E <= 0; (ii) push E <= 1 to n = 14, 15 (cost?); (iii) look at WHICH bracket is re-hung in the E = 1 steps: is there a rule (always the shortest? always adjacent to the gap?) -- that is the limitation-pattern to mine, in the author's sense; (iv) page with the pictures.

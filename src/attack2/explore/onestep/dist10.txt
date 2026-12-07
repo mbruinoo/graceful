@@ -1,0 +1,74 @@
+n=10 -> 11, leaf vertex, distance R
+  over all (placement, leaf vertex) pairs:  0:63040 1:59568 2:91322 3:21114 4:692 5:24
+  per placement, worst leaf vertex:  0:18 1:486 2:10656 3:11772 4:622 5:22
+  per placement, cheapest non-end vertex:  0:9196 1:13476 2:896 3:8
+  per (tree, target), best placement of the tree:  0:715 1:4
+   worst-for-every-labelling example: tree edges 1-10 1-9 1-8 1-7 1-6 1-5 2-5 2-4 2-3 , leaf vertex 5 (labels in this labelling)
+   worst-for-every-labelling example: tree edges 1-10 1-9 1-8 1-7 1-6 2-6 2-5 4-6 3-4 , leaf vertex 3 (labels in this labelling)
+   worst-for-every-labelling example: tree edges 1-10 1-9 1-8 1-7 3-8 4-8 3-6 2-4 4-5 , leaf vertex 6 (labels in this labelling)
+   worst-for-every-labelling example: tree edges 1-10 1-9 1-8 2-8 2-7 4-8 3-6 3-5 4-5 , leaf vertex 6 (labels in this labelling)
+n=10 -> 11, leaf vertex, distance E
+  over all (placement, leaf vertex) pairs:  0:141430 1:78804 2:14996 3:506 4:22 5:2
+  per placement, worst leaf vertex:  0:932 1:12584 2:9560 3:478 4:20 5:2
+  per placement, cheapest non-end vertex:  0:23442 1:134
+  per (tree, target), best placement of the tree:  0:719
+Repair patterns (one optimal Q per pair):
+ R=1:
+      13687  cell-right flip 
+      10889  cell-left flip 
+       8201  cell-right slide 
+       7726  cell-right jump 
+       7696  cell-left slide 
+       6446  cell-left jump 
+       2032  cell-right slide(len1) 
+       1299  cell-left slide(len1) 
+ R=2:
+       8359  cell-right jump slide 
+       5602  cell-right jump jump 
+       4750  cell-right slide slide 
+       4434  cell-right jump jump(len1) 
+       3414  cell-left jump slide 
+       3032  cell-right [mirror pair] jump slide 
+       2710  cell-right flip jump 
+       2708  cell-right flip slide 
+ E=1 (78804):
+      16571  cell at end (0 brackets stretched)
+      14768  cell inside (7 brackets stretched)
+      13947  cell inside (6 brackets stretched)
+       9409  cell inside (5 brackets stretched)
+       6498  cell inside (8 brackets stretched)
+       5734  cell inside (4 brackets stretched)
+
+A placement with worst-leaf R=5:
+  9  |__________________________| 
+  8  |_______________________|  . 
+  7  |____________________|  .  . 
+  6  |_________________|  .  .  . 
+  5  .  .  |______________|  .  . 
+  4  |___________|  .  .  .  .  . 
+  3  .  .  |________|  .  .  .  . 
+  2  .  .  .  |_____|  .  .  .  . 
+  1  |__|  .  .  .  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 
+  item 1: R=0 E=0
+  item 2: R=0 E=0
+  item 3: R=1 E=0
+  item 4: R=1 E=1
+  item 5: R=0 E=0
+  item 6: R=5 E=0
+  item 7: R=0 E=0
+  item 8: R=2 E=1
+  item 9: R=0 E=0
+  item 10: R=0 E=0
+best Q for item 6 (s=0):
+ 10  |_____________________________| 
+  9  |__________________________|  . 
+  8  |_______________________|  .  . 
+  7  |____________________|  .  .  . 
+  6  |_________________|  .  .  .  . 
+  5  |______________|  .  .  .  .  . 
+  4  .  |___________|  .  .  .  .  . 
+  3  .  |________|  .  .  .  .  .  . 
+  2  .  .  |_____|  .  .  .  .  .  . 
+  1  .  .  .  |__|  .  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 11 

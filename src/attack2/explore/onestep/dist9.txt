@@ -1,0 +1,39 @@
+n=9 -> 10, leaf vertex, distance R
+  over all (placement, leaf vertex) pairs:  0:10724 1:9380 2:13886 3:2114 4:76
+  per placement, worst leaf vertex:  0:2 1:150 2:2384 3:1416 4:68
+  per placement, cheapest non-end vertex:  0:1692 1:2160 2:168
+  per (tree, target), best placement of the tree:  0:283 1:3
+   worst-for-every-labelling example: tree edges 1-9 1-8 1-7 1-6 1-5 2-5 3-5 3-4 , leaf vertex 2 (labels in this labelling)
+   worst-for-every-labelling example: tree edges 1-9 1-8 1-7 1-6 2-6 2-5 4-6 2-3 , leaf vertex 4 (labels in this labelling)
+   worst-for-every-labelling example: tree edges 1-9 1-8 1-7 2-7 2-6 3-6 5-7 4-5 , leaf vertex 3 (labels in this labelling)
+n=9 -> 10, leaf vertex, distance E
+  over all (placement, leaf vertex) pairs:  0:23678 1:10822 2:1606 3:72 4:2
+  per placement, worst leaf vertex:  0:264 1:2542 2:1142 3:70 4:2
+  per placement, cheapest non-end vertex:  0:3992 1:28
+  per (tree, target), best placement of the tree:  0:286
+Repair patterns (one optimal Q per pair):
+ R=1:
+       1568  cell-right flip 
+       1468  cell-right slide 
+       1447  cell-left slide 
+       1290  cell-right jump 
+       1241  cell-left flip 
+       1117  cell-left jump 
+        564  cell-right slide(len1) 
+        376  cell-left slide(len1) 
+ R=2:
+       1246  cell-right jump slide 
+        900  cell-right slide slide 
+        755  cell-right jump jump 
+        698  cell-right jump jump(len1) 
+        485  cell-right flip slide 
+        460  cell-right jump(len1) slide 
+        449  cell-right [mirror pair] jump slide 
+        414  cell-left jump slide 
+ E=1 (10822):
+       2236  cell inside (6 brackets stretched)
+       2090  cell at end (0 brackets stretched)
+       1854  cell inside (5 brackets stretched)
+       1313  cell inside (4 brackets stretched)
+       1242  cell inside (7 brackets stretched)
+        941  cell inside (3 brackets stretched)

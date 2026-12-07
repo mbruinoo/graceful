@@ -1,0 +1,52 @@
+chain: distance E <= 0
+  m=3 reachable placements 2 / 2, trees 1 / 1
+  m=4 reachable placements 4 / 4, trees 2 / 2
+  m=5 reachable placements 10 / 12, trees 3 / 3
+  m=6 reachable placements 26 / 40, trees 6 / 6
+  m=7 reachable placements 76 / 164, trees 11 / 11
+  m=8 reachable placements 224 / 752, trees 23 / 23
+  m=9 reachable placements 694 / 4020, trees 47 / 47
+  m=10 reachable placements 2148 / 23576, trees 106 / 106
+  m=11 reachable placements 6826 / 155632, trees 235 / 235
+  m=12 reachable placements 21580 / 1112032, trees 547 / 551
+     missed: 1-12 1-11 1-10 2-10 2-9 2-8 3-8 3-7 6-9 4-6 4-5 
+     missed: 1-12 1-11 1-10 2-10 2-9 3-9 3-8 4-8 4-7 6-8 5-6 
+     missed: 1-12 1-11 1-10 2-10 2-9 3-9 7-12 4-8 8-11 3-5 6-7 
+     missed: 1-12 1-11 1-10 2-10 2-9 6-12 4-9 3-7 8-11 7-9 4-5 
+  m=13 reachable placements 69276 / 8733628, trees 1290 / 1301
+     missed: 1-13 1-12 1-11 1-10 1-9 4-11 6-12 8-13 5-9 7-10 2-4 2-3 
+     missed: 1-13 1-12 1-11 1-10 2-10 2-9 3-9 7-12 4-8 8-11 3-5 6-7 
+     missed: 1-13 1-12 1-11 2-11 2-10 2-9 3-9 3-8 4-8 7-10 5-7 5-6 
+     missed: 1-13 1-12 1-11 2-11 2-10 2-9 3-9 3-8 4-8 7-10 5-7 6-7 
+     missed: 1-13 1-12 1-11 2-11 2-10 2-9 3-9 3-8 6-10 4-7 5-7 5-6 
+     missed: 1-13 1-12 1-11 2-11 2-10 3-10 3-9 4-9 3-7 5-8 4-6 7-8 
+     missed: 1-13 1-12 1-11 2-11 2-10 3-10 3-9 4-9 7-11 5-8 6-8 6-7 
+     missed: 1-13 1-12 1-11 2-11 2-10 3-10 5-11 7-12 9-13 5-8 6-8 3-4 
+     missed: 1-13 1-12 1-11 2-11 2-10 3-10 6-12 3-8 9-13 4-7 7-9 5-6 
+     missed: 1-13 1-12 1-11 2-11 2-10 3-10 6-12 4-9 9-13 5-8 3-5 6-7 
+     missed: 1-13 1-12 1-11 2-11 2-10 3-10 6-12 8-13 5-9 4-7 5-7 3-4 
+chain: distance E <= 1
+  m=3 reachable placements 2 / 2, trees 1 / 1
+  m=4 reachable placements 4 / 4, trees 2 / 2
+  m=5 reachable placements 12 / 12, trees 3 / 3
+  m=6 reachable placements 40 / 40, trees 6 / 6
+  m=7 reachable placements 164 / 164, trees 11 / 11
+  m=8 reachable placements 748 / 752, trees 23 / 23
+  m=9 reachable placements 3928 / 4020, trees 47 / 47
+  m=10 reachable placements 22672 / 23576, trees 106 / 106
+  m=11 reachable placements 144260 / 155632, trees 235 / 235
+  m=12 reachable placements 969590 / 1112032, trees 551 / 551
+  m=13 reachable placements 6942062 / 8733628, trees 1301 / 1301
+chain: distance R <= 2
+  m=3 reachable placements 2 / 2, trees 1 / 1
+  m=4 reachable placements 4 / 4, trees 2 / 2
+  m=5 reachable placements 12 / 12, trees 3 / 3
+  m=6 reachable placements 40 / 40, trees 6 / 6
+  m=7 reachable placements 164 / 164, trees 11 / 11
+  m=8 reachable placements 726 / 752, trees 23 / 23
+  m=9 reachable placements 3558 / 4020, trees 47 / 47
+  m=10 reachable placements 18808 / 23576, trees 106 / 106
+  m=11 reachable placements 106110 / 155632, trees 235 / 235
+  m=12 reachable placements 606038 / 1112032, trees 551 / 551
+  m=13 reachable placements 3606788 / 8733628, trees 1300 / 1301
+     missed: 1-13 1-12 1-11 2-11 2-10 2-9 5-11 3-8 4-8 8-11 5-7 5-6 

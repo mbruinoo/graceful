@@ -1,0 +1,100 @@
+m=3 shapes=1 vertices=3 orbits=2  never-at-an-end: vertices=0 orbits=0
+m=4 shapes=2 vertices=8 orbits=4  never-at-an-end: vertices=0 orbits=0
+m=5 shapes=3 vertices=15 orbits=9  never-at-an-end: vertices=0 orbits=0
+m=6 shapes=6 vertices=36 orbits=20  never-at-an-end: vertices=1 orbits=1
+  shape 2 edges(in a labelling) 1-6 1-5 1-4 2-4 2-3   bad vertices (labels in that labelling): 4 
+  5  |______________| 
+  4  |___________|  . 
+  3  |________|  .  . 
+  2  .  |_____|  .  . 
+  1  .  |__|  .  .  . 
+    1  2  3  4  5  6  
+m=7 shapes=11 vertices=77 orbits=48  never-at-an-end: vertices=1 orbits=1
+  shape 7 edges(in a labelling) 1-7 1-6 1-5 2-5 3-5 3-4   bad vertices (labels in that labelling): 2 
+  6  |_________________| 
+  5  |______________|  . 
+  4  |___________|  .  . 
+  3  .  |________|  .  . 
+  2  .  .  |_____|  .  . 
+  1  .  .  |__|  .  .  . 
+    1  2  3  4  5  6  7  
+m=8 shapes=23 vertices=184 orbits=115  never-at-an-end: vertices=4 orbits=3
+  shape 15 edges(in a labelling) 1-8 1-7 1-6 2-6 2-5 4-6 3-4   bad vertices (labels in that labelling): 3 5 
+  7  |____________________| 
+  6  |_________________|  . 
+  5  |______________|  .  . 
+  4  .  |___________|  .  . 
+  3  .  |________|  .  .  . 
+  2  .  .  .  |_____|  .  . 
+  1  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  
+  shape 5 edges(in a labelling) 1-8 1-7 1-6 1-5 2-5 2-4 2-3   bad vertices (labels in that labelling): 5 
+  7  |____________________| 
+  6  |_________________|  . 
+  5  |______________|  .  . 
+  4  |___________|  .  .  . 
+  3  .  |________|  .  .  . 
+  2  .  |_____|  .  .  .  . 
+  1  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  
+  shape 2 edges(in a labelling) 1-8 1-7 1-6 1-5 1-4 2-4 2-3   bad vertices (labels in that labelling): 4 
+  7  |____________________| 
+  6  |_________________|  . 
+  5  |______________|  .  . 
+  4  |___________|  .  .  . 
+  3  |________|  .  .  .  . 
+  2  .  |_____|  .  .  .  . 
+  1  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  
+m=9 shapes=47 vertices=423 orbits=286  never-at-an-end: vertices=3 orbits=3
+  shape 15 edges(in a labelling) 1-9 1-8 1-7 1-6 2-6 2-5 4-6 2-3   bad vertices (labels in that labelling): 4 
+  8  |_______________________| 
+  7  |____________________|  . 
+  6  |_________________|  .  . 
+  5  |______________|  .  .  . 
+  4  .  |___________|  .  .  . 
+  3  .  |________|  .  .  .  . 
+  2  .  .  .  |_____|  .  .  . 
+  1  .  |__|  .  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+  shape 7 edges(in a labelling) 1-9 1-8 1-7 1-6 1-5 2-5 3-5 3-4   bad vertices (labels in that labelling): 2 
+  8  |_______________________| 
+  7  |____________________|  . 
+  6  |_________________|  .  . 
+  5  |______________|  .  .  . 
+  4  |___________|  .  .  .  . 
+  3  .  |________|  .  .  .  . 
+  2  .  .  |_____|  .  .  .  . 
+  1  .  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+  shape 35 edges(in a labelling) 1-9 1-8 1-7 2-7 2-6 3-6 5-7 4-5   bad vertices (labels in that labelling): 3 
+  8  |_______________________| 
+  7  |____________________|  . 
+  6  |_________________|  .  . 
+  5  .  |______________|  .  . 
+  4  .  |___________|  .  .  . 
+  3  .  .  |________|  .  .  . 
+  2  .  .  .  .  |_____|  .  . 
+  1  .  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+m=10 shapes=106 vertices=1060 orbits=719  never-at-an-end: vertices=5 orbits=4
+  shape 93 edges(in a labelling) 1-10 1-9 1-8 2-8 2-7 4-8 3-6 3-5 4-5   bad vertices (labels in that labelling): 6 
+  shape 5 edges(in a labelling) 1-10 1-9 1-8 1-7 1-6 1-5 2-5 2-4 2-3   bad vertices (labels in that labelling): 5 
+  shape 65 edges(in a labelling) 1-10 1-9 1-8 1-7 3-8 4-8 3-6 2-4 4-5   bad vertices (labels in that labelling): 6 
+  shape 16 edges(in a labelling) 1-10 1-9 1-8 1-7 1-6 2-6 2-5 4-6 3-4   bad vertices (labels in that labelling): 3 5 
+m=11 shapes=235 vertices=2585 orbits=1842  never-at-an-end: vertices=5 orbits=5
+  shape 40 edges(in a labelling) 1-11 1-10 1-9 1-8 1-7 2-7 2-6 3-6 5-7 4-5   bad vertices (labels in that labelling): 3 
+  shape 15 edges(in a labelling) 1-11 1-10 1-9 1-8 1-7 1-6 2-6 2-5 4-6 2-3   bad vertices (labels in that labelling): 4 
+  shape 2 edges(in a labelling) 1-11 1-10 1-9 1-8 1-7 1-6 1-5 1-4 2-4 2-3   bad vertices (labels in that labelling): 4 
+  shape 223 edges(in a labelling) 1-11 1-10 1-9 2-9 2-8 4-9 3-7 3-6 5-7 4-5   bad vertices (labels in that labelling): 6 
+  shape 82 edges(in a labelling) 1-11 1-10 1-9 1-8 2-8 2-7 2-6 5-8 3-5 3-4   bad vertices (labels in that labelling): 4 
+m=12 shapes=551 vertices=6612 orbits=4766  never-at-an-end: vertices=9 orbits=9
+  shape 70 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 1-7 3-8 4-8 3-6 2-4 4-5   bad vertices (labels in that labelling): 6 
+  shape 11 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 1-7 1-6 2-6 2-5 2-4 2-3   bad vertices (labels in that labelling): 6 
+  shape 5 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 1-7 1-6 1-5 2-5 2-4 2-3   bad vertices (labels in that labelling): 5 
+  shape 2 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 1-7 1-6 1-5 1-4 2-4 2-3   bad vertices (labels in that labelling): 4 
+  shape 116 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 2-8 2-7 4-8 3-6 3-5 4-5   bad vertices (labels in that labelling): 6 
+  shape 30 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 1-7 2-7 2-6 2-5 2-4 2-3   bad vertices (labels in that labelling): 7 
+  shape 527 edges(in a labelling) 1-12 1-11 1-10 2-10 2-9 3-9 5-10 3-7 5-8 4-6 6-7   bad vertices (labels in that labelling): 4 
+  shape 220 edges(in a labelling) 1-12 1-11 1-10 1-9 2-9 2-8 2-7 5-9 3-6 4-6 4-5   bad vertices (labels in that labelling): 3 
+  shape 7 edges(in a labelling) 1-12 1-11 1-10 1-9 1-8 1-7 1-6 1-5 2-5 3-5 3-4   bad vertices (labels in that labelling): 2 
