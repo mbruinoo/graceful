@@ -1,0 +1,5 @@
+n=4: blocked (placement, vertex) pairs 2; least missing lengths {1: 2}; least swaps to repair (3 = more than 2) {1: 2}; first repairing swap found {'w swapped': 1, 'new leaf swapped': 1}
+n=5: blocked (placement, vertex) pairs 12; least missing lengths {1: 12}; least swaps to repair (3 = more than 2) {1: 10, 2: 2}; first repairing swap found {'w swapped': 3, 'new leaf swapped': 4, 'two other vertices': 3}
+n=6: blocked (placement, vertex) pairs 64; least missing lengths {1: 64}; least swaps to repair (3 = more than 2) {1: 56, 2: 8}; first repairing swap found {'w swapped': 19, 'new leaf swapped': 20, 'two other vertices': 17}
+n=7: blocked (placement, vertex) pairs 400; least missing lengths {1: 400}; least swaps to repair (3 = more than 2) {1: 328, 2: 70, 3: 2}; first repairing swap found {'w swapped': 110, 'new leaf swapped': 105, 'two other vertices': 113}
+n=8: blocked (placement, vertex) pairs 2460; least missing lengths {1: 2460}; least swaps to repair (3 = more than 1) {1: 2022, 3: 438}; first repairing swap found {'w swapped': 599, 'new leaf swapped': 627, 'two other vertices': 796}

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 87** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 88** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2296,3 +2296,8 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * Next: (90) referees BN, BO → README; (91) seed sizes for the hard trees at 15, 16 via treecore; (92) the open step: a caterpillar seed and a bounded number of conveyor runs for every leafy tree.
 * Referees BN (opus) and BO (sonnet) on the conveyor report: no gap. Wording fixes applied in the README text: Lemma C receivers at r = 1 and missing receivers after end insertions; M = 0 for k = 0; first tree outside Theorem D alone is at n = 10; base case K2 named in the reduction. README §15 "The conveyor": Lemma C, Lemma E, Theorem D, Reduction: Proved. BN also: the hypothesis of Theorem D is sharp for the construction (15,568 failing orders tried with every r); spiders with 2, 4, 6 legs of length 2 have no buildable placement with the centre at 0 (Observation, n ≤ 13).
 * `seeds/treecore` check at n = 14: 29 / 7 / 1 trees with smallest core 5 / 6 / 7, as `coresize14.out` (7.6 min). Running on the 113 hard trees at n = 15 in parallel.
+
+### (113) Three steps approved by the author: Conjecture L by skeleton, hard-tree cross-check, defect scan (7 Dec, about 23:00 UTC; run 88)
+* Launched (opus): Conjecture L by skeleton (finish the star skeleton; what decides the number of conveyor runs; spider and caterpillar skeletons), `explore/leafy3/`.
+* `overlap/hardcross.py` (expected, or hoped: the trees with no buildable placement lie in classical families; wrong): hard trees in some classical family / in none: 1/3, 6/5, 5/32, 9/104, 14/337 at n = 12..16. So "buildable or classical" leaves 3, 5, 32, 104, 337 trees uncovered; 2, 1, 8, 22, 85 of those are lobsters. The classical hits are symmetrical trees and spiders with ≤ 4 legs.
+* `defect/defect.py` running (EXPECTED.txt written first): force a leaf onto a blocked vertex, count missing lengths, repair by label swaps.

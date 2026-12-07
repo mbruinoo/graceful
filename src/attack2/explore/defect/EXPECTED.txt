@@ -1,0 +1,5 @@
+Written before running defect.py (7 Dec).
+Question: when a vertex w is blocked in a placement (no usable gap hangs a leaf on w), force the leaf in at some gap
+anyway (the labelling now misses some lengths), then repair by swapping the labels of two vertices.
+Expected: the least defect of a forced insertion is usually 1 missing length; one swap repairs most cases but not all,
+and the repairing swap has no single description (scattered), as with the same-tree jumps.
