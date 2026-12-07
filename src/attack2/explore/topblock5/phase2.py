@@ -6,14 +6,22 @@ merge_p2.py moves the found blocks into bases5.json and the statuses into result
 import sys, os, json
 from solve5 import solve
 import tb5
+import glob
 m, e, Le, Lp, TL, W = map(float, sys.argv[1:7]); m, e, Le, Lp, W = int(m), int(e), int(Le), int(Lp), int(W)
+desc = len(sys.argv) > 7 and sys.argv[7] == 'desc'          # optional: walk downwards (second process)
 p = tb5.partner(e); thr = 3*Lp + p - 2
-OUT = os.path.join(tb5.HERE, f"p2_{m}_{e}.json")
+OUT = os.path.join(tb5.HERE, f"p2_{m}_{e}{'_desc' if desc else ''}.json")
 try: D = json.load(open(OUT))
 except Exception: D = {}
-for T in range(Le, thr + 1):
+def done_elsewhere(T):
+    for f in glob.glob(os.path.join(tb5.HERE, f"p2_{m}_{e}*.json")):
+        try: d = json.load(open(f)).get(str(T))
+        except Exception: continue
+        if d and d['status'] in ('found', 'UNSAT'): return True
+    return False
+for T in (range(thr, Le - 1, -1) if desc else range(Le, thr + 1)):
     if T % 3 != (-e) % 3 or str(T) in tb5.BASES.get(f"{m}:{e}", {}): continue
-    if str(T) in D and D[str(T)]['status'] in ('found', 'UNSAT'): continue
+    if done_elsewhere(T): continue
     ep, Tp, s = tb5.source(m, e, T)
     if Tp >= Lp: print(m, e, T, "derivable from", ep, Tp, flush=True); continue
     k = tb5.kof(m, e, T)
