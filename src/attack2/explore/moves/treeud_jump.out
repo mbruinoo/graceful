@@ -12,3 +12,5 @@ S(3 9 13) add+remove+jumps: 26 vertices, pieces<=2, removals on, jumps on: YES  
 S(4 4 17) add+jumps: 26 vertices, pieces<=2, removals off, jumps on: YES  (states 362809)  
 S(4 4 17) add+remove+jumps: 26 vertices, pieces<=2, removals on, jumps on: YES  (states 364797)  l
 # stopped here: treeud arrays hold at most 26 vertices; larger spiders not run
+S(3 4 19) add+jumps: 27 vertices, pieces<=2, removals off, jumps on: YES  (states 418963)  label
+S(4 4 18) add+jumps: 

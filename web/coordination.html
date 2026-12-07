@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:68, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:71, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -489,11 +489,18 @@ const UNITS=[
   agents:[
    {model:"Opus", status:"done", task:"Fresh eyes 1: valid objects as lists of pairs, no terminology", result:"Recognised the source; independently found the leaf-removal rule; used bracket flips together with leaf insertion."},
    {model:"Opus", status:"running", task:"Fresh eyes 2: one 30-point object and a black-box checker", result:""},
-   {model:"Opus", status:"running", task:"Fresh eyes 3: what separates placements that cannot step down from those that can", result:""},
+   {model:"Opus", status:"done", task:"Fresh eyes 3: what separates placements that cannot step down from those that can", result:"Found the dividing line (no leaf can be snipped off) and that one bracket change frees 43 of 45 stuck objects. Notes: src/attack2/explore/blind/REPORT_v3.md"},
    {model:"Opus", status:"running", task:"Fresh eyes 4: the same objects as marks on a staircase board", result:""},
-   {model:"Opus", status:"running", task:"Explain-back: cold read of the one-page statement", result:""},
-   {model:"Opus", status:"running", task:"Referee: band product and leaf-removal rule", result:""},
-   {model:"Sonnet", status:"running", task:"Second referee: band product and leaf-removal rule", result:""}]}
+   {model:"Opus", status:"done", task:"Explain-back: cold read of the one-page statement", result:"Restated it correctly; asked which thresholds are exact; could not follow the away-from-0 claim. Page revised. Notes: src/attack2/explore/blind/REPORT_explainback.md"},
+   {model:"Opus", status:"done", task:"Referee: band product and leaf-removal rule", result:"No gap; supplied one missing hypothesis. Report: src/attack2/explore/referee_bp_BC/REPORT.md"},
+   {model:"Sonnet", status:"done", task:"Second referee: band product and leaf-removal rule", result:"No gap. Band product, the three-edge-leg threshold and the leaf-removal rule are now Proved and in the README. Report: src/attack2/explore/referee_bp_BD/REPORT.md"}]},
+ {id:55, when:"7 Dec 19:51", title:"Bracket jumps: the missing kind of move",
+  summary:"Letting a single bracket move along the line, together with adding small pieces, builds the 19-vertex dumbbell and every stubborn spider tested so far. Among placements from which nothing can be removed, one bracket jump frees 83 to 100 percent (6 to 9 vertices); a jump that keeps the same tree frees a third to a half. Separately, the leaf-filler theorem alone covers about 0.3 percent of all 17-vertex trees, about 0.1 percent outside two classical families: the proved rules are still far from the reach of the search.",
+  self:["Merged search: src/attack2/explore/moves/treeud.cpp, treeud_jump.out (16 larger spiders still running)","Jumps that free stuck placements: src/attack2/explore/moves/jumpfree.out","Coverage of all trees by Theorem F: src/attack2/explore/coverage/cover.out","Toolkit as a grid: src/attack2/explore/GRID.md","One-page statement revised: src/attack2/explore/blind/onepage.md"],
+  agents:[
+   {model:"Opus", status:"running", task:"Construction kit: our moves and bundle theorems as tools, with target trees to build", result:""},
+   {model:"Opus", status:"running", task:"Fresh eyes 5: build history as a word, with a grammar to find", result:""},
+   {model:"Opus", status:"running", task:"Referee: the sharper counting bound and the scale-free theorem from the arms report", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);

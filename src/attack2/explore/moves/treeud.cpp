@@ -4,12 +4,12 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef unsigned long long U; typedef unsigned __int128 K;
-struct St { int n; signed char a[26], b[26]; };
+struct St { int n; signed char a[34], b[34]; };
 static inline U mix(U x) { x ^= x >> 33; x *= 0xff51afd7ed558ccdULL; x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL; x ^= x >> 33; return x; }
-K enc(const St &s) { K x = 0, y = 0; for (int d = 1; d <= s.n; d++) { x = x * 32 + s.a[d]; y = y * 32 + (s.n - s.b[d]); } return min(x, y); }
+K enc(const St &s) { K x = 0, y = 0; for (int d = 1; d <= s.n; d++) { x = x * (s.n - d + 1) + s.a[d]; y = y * (s.n - d + 1) + (s.n - s.b[d]); } return min(x, y); }   // mixed radix: fits 128 bits up to 33 edges
 St dec(K x, int n) { St s; s.n = n; for (int d = n; d >= 1; d--) { s.a[d] = (int)(x % 32); s.b[d] = s.a[d] + d; x /= 32; } return s; }
-int adjn[26], adj[26][26];
-U rh(int v, int p) { U c[26]; int k = 0; for (int i = 0; i < adjn[v]; i++) if (adj[v][i] != p) c[k++] = rh(adj[v][i], v); sort(c, c + k); U h = 0x9e3779b97f4a7c15ULL + k; for (int i = 0; i < k; i++) h = mix(h * 31 + c[i]); return mix(h); }
+int adjn[34], adj[34][34];
+U rh(int v, int p) { U c[34]; int k = 0; for (int i = 0; i < adjn[v]; i++) if (adj[v][i] != p) c[k++] = rh(adj[v][i], v); sort(c, c + k); U h = 0x9e3779b97f4a7c15ULL + k; for (int i = 0; i < k; i++) h = mix(h * 31 + c[i]); return mix(h); }
 U canonAdj(int N);
 U canon(const St &s) {
     int N = s.n + 1; for (int i = 0; i < N; i++) adjn[i] = 0;
@@ -17,8 +17,8 @@ U canon(const St &s) {
     return canonAdj(N);
 }
 U canonAdj(int N) {
-    int deg[26], lv[26], nl = 0, left = N; for (int i = 0; i < N; i++) { deg[i] = adjn[i]; if (deg[i] <= 1) lv[nl++] = i; }
-    while (left > 2) { int nx[26], m = 0; left -= nl; for (int i = 0; i < nl; i++) for (int j = 0; j < adjn[lv[i]]; j++) { int w = adj[lv[i]][j]; if (--deg[w] == 1) nx[m++] = w; } nl = m; memcpy(lv, nx, sizeof(int) * m); }
+    int deg[34], lv[34], nl = 0, left = N; for (int i = 0; i < N; i++) { deg[i] = adjn[i]; if (deg[i] <= 1) lv[nl++] = i; }
+    while (left > 2) { int nx[34], m = 0; left -= nl; for (int i = 0; i < nl; i++) for (int j = 0; j < adjn[lv[i]]; j++) { int w = adj[lv[i]][j]; if (--deg[w] == 1) nx[m++] = w; } nl = m; memcpy(lv, nx, sizeof(int) * m); }
     if (nl == 1) return rh(lv[0], -1);
     U x = rh(lv[0], lv[1]), y = rh(lv[1], lv[0]); if (x > y) swap(x, y); return mix(x * 1000003 + y);
 }
@@ -59,14 +59,14 @@ void expand(const St &s) {
 }
 
 void removals(const St &s, int pmax) {
-    int n = s.n, N = n + 1, deg[26] = {0}, nb[26][26];
+    int n = s.n, N = n + 1, deg[34] = {0}, nb[34][34];
     for (int d = 1; d <= n; d++) { nb[s.a[d]][deg[s.a[d]]++] = s.b[d]; nb[s.b[d]][deg[s.b[d]]++] = s.a[d]; }
     for (int v = 0; v < N; v++) if (deg[v] == 1) {
         int del[4], k = 0, prev = v, cur = nb[v][0]; del[k++] = v;
         for (int len = 1; len <= pmax; len++) {
             if (len > 1) { if (deg[cur] != 2) break; del[k++] = cur; int nx = nb[cur][0] == prev ? nb[cur][1] : nb[cur][0]; prev = cur; cur = nx; }
             if (n - len < 1) break;
-            int mp[26], lab = 0; for (int x = 0; x < N; x++) { bool g = false; for (int i = 0; i < k; i++) if (del[i] == x) g = true; mp[x] = g ? -1 : lab++; }
+            int mp[34], lab = 0; for (int x = 0; x < N; x++) { bool g = false; for (int i = 0; i < k; i++) if (del[i] == x) g = true; mp[x] = g ? -1 : lab++; }
             St t; t.n = n - len; U D = 0; bool ok = true;
             for (int d = 1; d <= n && ok; d++) { int a = mp[s.a[d]], b = mp[s.b[d]]; if (a < 0 || b < 0) continue; int L = b - a; if (D >> L & 1) ok = false; D |= 1ULL << L; t.a[L] = a; t.b[L] = b; }
             if (ok) push(t);
@@ -77,7 +77,7 @@ void removals(const St &s, int pmax) {
 void jumps(const St &s) {
     int n = s.n, N = n + 1;
     for (int d = 1; d <= n; d++) for (int a = 0; a + d <= n; a++) if (a != s.a[d]) {
-        St t = s; t.a[d] = a; t.b[d] = a + d; int p[26]; for (int i = 0; i < N; i++) p[i] = i; bool ok = true;
+        St t = s; t.a[d] = a; t.b[d] = a + d; int p[34]; for (int i = 0; i < N; i++) p[i] = i; bool ok = true;
         for (int e = 1; e <= n && ok; e++) { int x = t.a[e], y = t.b[e]; while (p[x] != x) x = p[x]; while (p[y] != y) y = p[y]; if (x == y) ok = false; else p[x] = y; }
         if (ok) push(t);
     }
@@ -90,8 +90,8 @@ int main(int argc, char **argv) {
     int TN, N; auto TE = readE(getenv("TARGET"), TN); U tshape = shapeOf(TE, TN);
     auto E = readE(getenv("UNIVERSE") ? getenv("UNIVERSE") : getenv("TARGET"), N); MAXV = N;
     { set<unsigned> seen; vector<unsigned> q = {(1u << N) - 1}; seen.insert(q[0]);
-      for (size_t i = 0; i < q.size(); i++) { unsigned M = q[i]; int id[26], n = 0; for (int v = 0; v < N; v++) if (M >> v & 1) id[v] = n++;
-        for (int v = 0; v < n; v++) adjn[v] = 0; int dg[26] = {0};
+      for (size_t i = 0; i < q.size(); i++) { unsigned M = q[i]; int id[34], n = 0; for (int v = 0; v < N; v++) if (M >> v & 1) id[v] = n++;
+        for (int v = 0; v < n; v++) adjn[v] = 0; int dg[34] = {0};
         for (auto &e : E) if ((M >> e.first & 1) && (M >> e.second & 1)) { int x = id[e.first], y = id[e.second]; adj[x][adjn[x]++] = y; adj[y][adjn[y]++] = x; dg[e.first]++; dg[e.second]++; }
         if (n >= 2) allowed.insert(canonAdj(n));
         if (n > 2) for (int v = 0; v < N; v++) if ((M >> v & 1) && dg[v] == 1) { unsigned M2 = M & ~(1u << v); if (seen.insert(M2).second) q.push_back(M2); } } }

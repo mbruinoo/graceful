@@ -1,0 +1,5 @@
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+n=6: placements 40; stuck 4 (10.0%); freed by one jump 4 (100.0% of stuck); freed by one jump keeping the tree shape 4 (100.0%)
+n=7: placements 164; stuck 24 (14.6%); freed by one jump 20 (83.3% of stuck); freed by one jump keeping the tree shape 4 (16.7%)
+n=8: placements 752; stuck 142 (18.9%); freed by one jump 136 (95.8% of stuck); freed by one jump keeping the tree shape 70 (49.3%)
+n=9: placements 4020; stuck 972 (24.2%); freed by one jump 902 (92.8% of stuck); freed by one jump keeping the tree shape 288 (29.6%)

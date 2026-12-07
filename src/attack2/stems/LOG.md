@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 70** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 71** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2190,3 +2190,10 @@ Next: (63) fix onepage.md per explain-back (sharpness wording, claim 6 example, 
 
 ### (94) Coverage: what share of all trees do the theorems reach? (author's question, 7 Dec)
 `explore/coverage/cover.py`, `cover.out`. Observation, every tree with 6..17 vertices: share covered by Theorem F on a graceful core (some vertex v with a leaves and b >= 1 two-edge legs, rest graceful with v at 0): 16.7, 18.2, 13.0, 10.6, 5.7, 5.1, 2.7, 2.2, 1.1, 0.9, 0.4, 0.3 %. Covered AND outside two classical classes (caterpillars; diameter <= 5): 0 up to 12 vertices, then 1, 2, 9, 14, 43 trees at 13..17 (about 0.1%). Classical for comparison: caterpillars 17% at 17, diameter <= 5 3.1%. Baseline caveat: every tree to 35 vertices is known graceful by computer (Fang 2010, from memory), so "share known graceful" is 100% there; the meaningful measure is share covered by a stated rule. Only two classical classes compared; others (lobster subclasses, symmetrical trees, gluing constructions) not subtracted.
+
+### (95) Scheduled unit, 7 Dec 19:51 UTC (run 71): jumps that free stuck placements; one-page statement revised
+* `explore/moves/jumpfree.py/.out` (Observation, every tree placement, 6..9 vertices). Stuck = no removable leaf or 2-leg: 4, 24, 142, 972. Freed by ONE bracket jump (tree shape may change): 4, 20, 136, 902 (100, 83, 96, 93 %). Freed by one jump that keeps the tree shape (a pure relabelling): 4, 4, 70, 288 (100, 17, 49, 30 %). So "jump then step down" nearly always exists, but mostly by passing through a different tree of the same size; relabelling the same tree with one jump works for a third to a half.
+* `treeud.cpp`: state key changed to mixed radix (fits up to 33 edges); dumbbell verdicts unchanged (YES with jumps, 3463 states; NO with removals only, 342). `jumprun.sh` running in background on 16 spiders of 27..30 vertices, appending to `treeud_jump.out`.
+* `explore/blind/onepage.md` revised per the cold read: says a block is a spider pushed up by m; marks which claims are exact; "away from 0" moved off the page; adds BP3 and the leaf-removal rule.
+* Subagent launched: referee BE (opus) on the window bound, leaf lemma and Theorem R of `explore/unify/REPORT.md`. Still out: fresh eyes 2, 4, 5; construction kit; zero and branchy helpers.
+Next: (64) read the four sessions; (65) jump rule: characterise shape-preserving jumps that create a removable leaf; (66) coverage with BP3 and Theorem M added; (67) second referee for the window bound if BE finds no gap.
