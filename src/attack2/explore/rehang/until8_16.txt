@@ -1,0 +1,15 @@
+chain E <= 1
+  m=3 placements reached 2, trees 1 / 1   (0.1s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.1s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 12, trees 3 / 3   (0.1s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 40, trees 6 / 6   (0.1s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 164, trees 11 / 11   (0.1s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 748, trees 23 / 23   (0.1s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 2890, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=10 placements reached 10292, trees 106 / 106   (0.1s)   trees by min #E1 steps: 0:106
+  m=11 placements reached 35576, trees 235 / 235   (0.1s)   trees by min #E1 steps: 0:235
+  m=12 placements reached 120254, trees 551 / 551   (0.2s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 404912, trees 1301 / 1301   (0.7s)   trees by min #E1 steps: 0:1290 1:11
+  m=14 placements reached 1349024, trees 3159 / 3159   (2.9s)   trees by min #E1 steps: 0:3122 1:37
+  m=15 placements reached 4496592, trees 7741 / 7741   (7.8s)   trees by min #E1 steps: 0:7628 1:113
+  m=16 placements reached 14881684, trees 19320 / 19320   (31.6s)   trees by min #E1 steps: 0:18969 1:348 2:3

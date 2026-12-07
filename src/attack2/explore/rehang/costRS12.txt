@@ -1,0 +1,98 @@
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 10, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 36, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 130, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 466, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 1766, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=10 placements reached 6736, trees 106 / 106   (0.6s)   trees by min #E1 steps: 0:106
+  m=11 placements reached 26144, trees 235 / 235   (2.8s)   trees by min #E1 steps: 0:235
+  m=12 placements reached 100020, trees 551 / 551   (18.1s)   trees by min #E1 steps: 0:547 1:4
+
+===== m=12: trees needing at least one E=1 step =====
+
+2 branch: [deg3 legs 4,3][deg3 legs 1,1] d=2   min #E1 steps 1, 60 min-cost placements
+  types on their chains: RS:60
+  attributes: [at level 10]:1 [at level 6]:9 [at level 7]:34 [at level 8]:1 [at level 9]:15 [cell at an end]:33 [cell inside]:27 [e misses leaf's foot y, g misses y]:17 [e misses leaf's foot y, g touches y]:39 [e not over x]:33 [e passes over x (stretched)]:27 [e touches leaf's foot y, g misses y]:4 [faithful (x is the new leaf)]:46 [lenE vs d: longer]:27 [lenE vs d: shorter]:33 [re-hung is inner bracket]:56 [re-hung is leaf bracket]:4 [slide away from x]:44 [slide toward x]:16 [unfaithful]:14
+  -- step 8 -> 9: RS: cell 9, leaf bracket 1-9 (len 8); old bracket 2-4 (len 2 after stretch) re-hung as 3-5 (len 2) [new leaf is not x]; freed d=8
+  before:
+  7  |____________________| 
+  6  |_________________|  . 
+  5  .  |______________|  . 
+  4  .  |___________|  .  . 
+  3  .  .  .  .  |________| 
+  2  .  |_____|  .  .  .  . 
+  1  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  
+  after:
+  8  |_______________________| 
+  7  |____________________|  . 
+  6  |_________________|  .  . 
+  5  .  |______________|  .  . 
+  4  .  |___________|  .  .  . 
+  3  .  .  .  .  |________|  . 
+  2  .  .  |_____|  .  .  .  .    <==
+  1  .  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+
+S(5,3,3)   min #E1 steps 1, 20 min-cost placements
+  types on their chains: RS:20
+  attributes: [at level 10]:1 [at level 6]:4 [at level 7]:8 [at level 8]:2 [at level 9]:5 [cell at an end]:8 [cell inside]:12 [e misses leaf's foot y, g misses y]:7 [e misses leaf's foot y, g touches y]:10 [e not over x]:9 [e passes over x (stretched)]:11 [e touches leaf's foot y, g misses y]:3 [faithful (x is the new leaf)]:15 [lenE vs d: longer]:11 [lenE vs d: shorter]:9 [re-hung is inner bracket]:18 [re-hung is leaf bracket]:2 [slide away from x]:15 [slide toward x]:5 [unfaithful]:5
+  -- step 5 -> 6: RS: cell 6, leaf bracket 1-6 (len 5); old bracket 4-5 (len 1 after stretch) re-hung as 3-4 (len 1) [new leaf is not x]; freed d=5
+  before:
+  4  |___________| 
+  3  .  |________| 
+  2  |_____|  .  . 
+  1  .  .  .  |__| 
+    1  2  3  4  5  
+  after:
+  5  |______________| 
+  4  |___________|  . 
+  3  .  |________|  . 
+  2  |_____|  .  .  . 
+  1  .  .  |__|  .  .    <==
+    1  2  3  4  5  6  
+
+2 branch: [deg3 legs 2,2][deg3 legs 2,2] d=3   min #E1 steps 1, 4 min-cost placements
+  types on their chains: RS:4
+  attributes: [at level 10]:2 [at level 8]:2 [cell at an end]:1 [cell inside]:3 [e misses leaf's foot y, g misses y]:2 [e not over x]:2 [e passes over x (stretched)]:2 [e touches leaf's foot y, g misses y]:2 [faithful (x is the new leaf)]:4 [lenE vs d: longer]:2 [lenE vs d: shorter]:2 [re-hung is inner bracket]:4 [slide away from x]:3 [slide toward x]:1
+  -- step 9 -> 10: RS: cell 8, leaf bracket 3-8 (len 5); old bracket 3-7 (len 4 after stretch) re-hung as 2-6 (len 4); freed d=5
+  before:
+  8  |_______________________| 
+  7  |____________________|  . 
+  6  .  |_________________|  . 
+  5  .  .  |______________|  . 
+  4  .  .  |___________|  .  . 
+  3  .  .  .  |________|  .  . 
+  2  .  .  .  |_____|  .  .  . 
+  1  .  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+  after:
+  9  |__________________________| 
+  8  |_______________________|  . 
+  7  .  |____________________|  . 
+  6  .  .  |_________________|  . 
+  5  .  .  |______________|  .  . 
+  4  .  |___________|  .  .  .  .    <==
+  3  .  .  .  |________|  .  .  . 
+  2  .  .  .  |_____|  .  .  .  . 
+  1  .  .  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 
+
+2 branch: [deg3 legs 2,2][deg3 legs 1,1] d=5   min #E1 steps 1, 6 min-cost placements
+  types on their chains: RS:6
+  attributes: [at level 6]:2 [at level 8]:3 [at level 9]:1 [cell at an end]:2 [cell inside]:4 [e misses leaf's foot y, g misses y]:2 [e misses leaf's foot y, g touches y]:1 [e not over x]:3 [e passes over x (stretched)]:3 [e touches leaf's foot y, g misses y]:3 [faithful (x is the new leaf)]:5 [lenE vs d: longer]:3 [lenE vs d: shorter]:3 [re-hung is inner bracket]:5 [re-hung is leaf bracket]:1 [slide away from x]:5 [slide toward x]:1 [unfaithful]:1
+  -- step 5 -> 6: RS: cell 1, leaf bracket 1-6 (len 5); old bracket 3-5 (len 2 after stretch) re-hung as 4-6 (len 2); freed d=5
+  before:
+  4  |___________| 
+  3  |________|  . 
+  2  .  |_____|  . 
+  1  .  |__|  .  . 
+    1  2  3  4  5  
+  after:
+  5  |______________| 
+  4  .  |___________| 
+  3  .  |________|  . 
+  2  .  .  .  |_____|    <==
+  1  .  .  |__|  .  . 
+    1  2  3  4  5  6  

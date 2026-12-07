@@ -1,0 +1,77 @@
+== RS
+chain E <= 1 menu RS
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 10, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 36, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 130, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 466, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 1766, trees 47 / 47   (0.0s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 100020, trees 551 / 551   (7.3s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 379908, trees 1301 / 1301   (51.8s)   trees by min #E1 steps: 0:1290 1:11
+== SUB
+chain E <= 1 menu SUB
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 12, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 38, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 134, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 452, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 1652, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 74972, trees 551 / 551   (8.3s)   trees by min #E1 steps: 0:547 1:3 2:1
+  m=13 placements reached 274014, trees 1301 / 1301   (49.5s)   trees by min #E1 steps: 0:1290 1:9 2:2
+== RF
+chain E <= 1 menu RF
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 12, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 36, trees 6 / 6   (0.1s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 126, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 458, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 1822, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 127080, trees 551 / 551   (14.5s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 544180, trees 1301 / 1301   (63.2s)   trees by min #E1 steps: 0:1290 1:11
+== JX
+chain E <= 1 menu JX
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 12, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 38, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 134, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 500, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 1970, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 131480, trees 551 / 551   (11.8s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 524956, trees 1301 / 1301   (53.2s)   trees by min #E1 steps: 0:1290 1:11
+== RJ
+chain E <= 1 menu RJ
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 10, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 28, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 114, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 436, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 1794, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 147356, trees 551 / 551   (9.6s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 639738, trees 1301 / 1301   (75.1s)   trees by min #E1 steps: 0:1290 1:11
+== TJ
+chain E <= 1 menu TJ
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 10, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 26, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 102, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 446, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 2150, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 283482, trees 551 / 551   (19.4s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 1453220, trees 1301 / 1301   (119.6s)   trees by min #E1 steps: 0:1290 1:11
+== PIV
+chain E <= 1 menu PIV
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 12, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 38, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 142, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 572, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 2484, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=12 placements reached 218610, trees 551 / 551   (21.4s)   trees by min #E1 steps: 0:547 1:4
+  m=13 placements reached 952854, trees 1301 / 1301   (147.5s)   trees by min #E1 steps: 0:1290 1:11
