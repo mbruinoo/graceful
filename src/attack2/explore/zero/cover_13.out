@@ -1,0 +1,33 @@
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 1 7 1 8 1 9 1 10 2 11 0 12 | labellings 2661120  P 161280  C 564480 (least t 1)  Z 0  A2 161280
+   A2 example labels: 1 10 12 2 3 4 5 6 7 8 9 0 11  cut p=10
+   P example labels: 1 10 12 2 3 4 5 6 7 8 9 0 11  cut p=10
+   C example labels: 5 0 4 3 6 7 8 9 10 11 12 2 1  cut p=3
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 1 7 1 8 1 9 2 10 2 11 0 12 | labellings 2116800  P 100800  C 201600 (least t 1)  Z 0  A2 40320
+   A2 example labels: 2 10 12 3 4 5 6 7 8 9 0 1 11  cut p=10
+   P example labels: 2 10 12 3 4 5 6 7 8 9 0 1 11  cut p=10
+   C example labels: 4 12 9 0 1 2 3 5 8 11 6 7 10  cut p=9
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 1 7 1 8 2 9 2 10 2 11 0 12 | labellings 527040  P 17280  C 69120 (least t 2)  Z 0  A2 17280
+   A2 example labels: 3 10 12 4 5 6 7 8 9 0 1 2 11  cut p=10
+   P example labels: 3 10 12 4 5 6 7 8 9 0 1 2 11  cut p=10
+   C example labels: 0 9 12 2 3 5 6 8 11 1 4 7 10  cut p=8
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 1 7 2 8 2 9 2 10 2 11 0 12 | labellings 506880  P 17280  C 63360 (least t 1)  Z 0  A2 11520
+   A2 example labels: 4 10 12 5 6 7 8 9 0 1 2 3 11  cut p=10
+   P example labels: 2 12 9 0 1 4 7 10 3 5 6 8 11  cut p=9
+   C example labels: 1 12 9 0 2 5 8 11 3 4 6 7 10  cut p=9
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 1 7 1 8 1 9 2 10 0 11 11 12 | labellings 584640  P 0  C 151200 (least t 1)  Z 0  A2 0
+   C example labels: 5 0 1 6 7 8 9 10 11 12 4 3 2  cut p=4
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 1 7 2 8 2 9 0 10 10 11 11 12 | labellings 92640  P 1920  C 23040 (least t 1)  Z 0  A2 0
+   P example labels: 0 9 8 2 3 4 5 6 7 10 12 1 11  cut p=8
+   C example labels: 0 11 12 3 4 5 6 7 2 9 1 10 8  cut p=10
+12 13 0 1 0 2 1 3 1 4 1 5 1 6 2 7 0 8 8 9 9 10 10 11 11 12 | labellings 43968  P 960  C 8064 (least t 1)  Z 0  A2 240
+   A2 example labels: 1 10 12 2 3 4 5 0 11 7 8 6 9  cut p=8
+   P example labels: 0 10 11 1 2 3 7 5 12 8 9 4 6  cut p=9
+   C example labels: 0 9 8 2 3 4 7 5 12 1 11 10 6  cut p=8
+12 13 0 1 0 2 1 3 1 4 1 5 2 6 2 7 0 8 8 9 9 10 10 11 11 12 | labellings 29184  P 1128  C 5520 (least t 1)  Z 0  A2 120
+   A2 example labels: 2 10 12 3 4 5 0 1 11 7 8 6 9  cut p=8
+   P example labels: 0 2 11 7 8 10 1 4 12 3 6 5 9  cut p=6
+   C example labels: 0 9 12 2 3 5 1 4 10 8 11 6 7  cut p=9
+12 13 0 1 0 2 1 3 1 4 2 5 0 6 6 7 7 8 8 9 9 10 10 11 11 12 | labellings 13952  P 552  C 2740 (least t 1)  Z 0  A2 40
+   A2 example labels: 1 10 12 2 3 0 11 5 7 6 9 4 8  cut p=7
+   P example labels: 0 2 12 7 8 4 11 1 10 3 6 5 9  cut p=6
+   C example labels: 0 8 11 5 9 1 12 3 10 4 6 2 7  cut p=6

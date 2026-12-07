@@ -1,0 +1,5 @@
+n=5: trees 3; placements 12; trees whose G_T is connected 0; components 10; sealed components 0 (in 0 trees, 0 placements); trees with no free placement at all 0; same-tree jumps to become free -> count {1: 2}
+n=6: trees 6; placements 40; trees whose G_T is connected 0; components 24; sealed components 0 (in 0 trees, 0 placements); trees with no free placement at all 0; same-tree jumps to become free -> count {1: 4}
+n=7: trees 11; placements 164; trees whose G_T is connected 0; components 120; sealed components 24 (in 6 trees, 26 placements); trees with no free placement at all 0; same-tree jumps to become free -> count {1: 4}
+n=8: trees 23; placements 752; trees whose G_T is connected 0; components 491; sealed components 78 (in 15 trees, 94 placements); trees with no free placement at all 0; same-tree jumps to become free -> count {1: 70, 2: 2}
+n=9: trees 47; placements 4020; trees whose G_T is connected 0; components 2870; sealed components 662 (in 39 trees, 770 placements); trees with no free placement at all 0; same-tree jumps to become free -> count {1: 280, 2: 50, 3: 6, 4: 4}

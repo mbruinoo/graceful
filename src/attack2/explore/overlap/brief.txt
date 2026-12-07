@@ -1,0 +1,16 @@
+Below is a table. Each row is one tree (a connected graph with no cycle). All trees with 10, 11 and 12 points are listed, each exactly once.
+
+Row format:  <number of points>  <8 flags>  <parent list>
+- Parent list: points are numbered 0,1,2,... in breadth-first order from a central point 0. The i-th entry is the parent of point i (for i = 1, 2, ...).
+- Flags: eight columns A..H. A letter means the tree belongs to that family; a dot means it does not. Each family is a class of trees for which mathematicians have PROVED that a certain numbering of the points exists. For all other trees the same statement is believed but unproved. I am deliberately not telling you the statement or the families' names: I would like a look with fresh eyes at the PATTERN of membership. You are welcome to guess, and to say so if you recognise it.
+
+What I would like from you (work with code; the table is small):
+1. Describe each family A..H in your own words, from the rows alone.
+2. Describe how the families overlap: which sit inside which, which are nearly disjoint, where several meet.
+3. The rows flagged "........" are in no family. What do these trees have in common? What is the smallest/simplest kind of tree that escapes all eight families? Draw two or three of them (ASCII is fine).
+4. If you could add ONE new family with a short description, which would cover the most uncovered rows? Give two or three candidates with their counts.
+5. Anything else in the pattern that strikes you as a lead: a natural ordering of the trees in which the covered ones form a recognisable region, a "frontier", a measure that predicts coverage.
+
+Report in plain language, short numbered points, findings first. Please do not send any of this to outside services. At the end say roughly how much the session cost if you can tell.
+
+TABLE

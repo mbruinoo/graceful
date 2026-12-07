@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 73** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 74** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2212,3 +2212,9 @@ Next: (69) contraction of the length-1 bracket: exact rule, and does the core st
 
 ### (98) Referees BF and BG: diamond lemma, core theorem, jump rule -> Proved, README §15 (7 Dec)
 Both found no gap, each with own code on every placement n <= 9. Fixes applied: lemma holds for m >= 2; u stays a leaf because it is not adjacent to v; the single bracket counts as stuck; the jump rule is stated as sufficient only. Conjecture J recorded in README.
+
+### (99) Same-tree jumps; branchy blocks through two referees (7 Dec)
+* `moves/sametree.py`, `sametree_k.py`: placements of one tree joined by moving 1, 2, 3, 4 brackets. n=9: 2870 pieces for one bracket; sealed stuck placements 770 / 168 / 4 / 0. n=8: 94 / 14 / 0 / 0. n=7: 26 / 4 / 0 / 0. Every tree on n ≤ 9 has a free placement. Expected before running: single same-tree jumps would connect most placements. Actual: they connect almost nothing. Observation in README §15.
+* Referees BH (opus) and BI (sonnet) on `explore/branchy/REPORT.md`: no gap; wording fixes appended to the report. Lemma G, Theorem Q, Q1, S, L, F2, B1, C1 entered in README §15 as Proved.
+* Next (72): what are the three-bracket same-tree moves? (candidate: flip of a branch = one long slide; rotation of three brackets round a vertex). (73) author's idea: a grid of where the known graceful families intersect, given to a fresh session.
+* (73) done as a first pass: `explore/overlap/overlap.py` flags every tree on 7..13 vertices by eight families (caterpillar, diameter ≤ 5, symmetrical, spider ≤ 4 legs, olive, firecracker, banana, Theorem F). In no family: 0 for n ≤ 9, then 5, 37, 165, 567 at n = 10..13 (4.7, 15.7, 29.9, 43.6%). Attributions from memory. Sent to a fresh session as plain source with neutral names (`table.py`, `brief.txt`).

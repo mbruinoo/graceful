@@ -17,4 +17,7 @@ S(4 4 18) add+jumps: 27 vertices, pieces<=2, removals off, jumps on: YES  (state
 S(3 5 19) add+jumps: 28 vertices, pieces<=2, removals off, jumps on: YES  (states 1186271)  labe
 S(4 4 19) add+jumps: 28 vertices, pieces<=2, removals off, jumps on: YES  (states 788151)  label
 S(4 8 15) add+jumps: 28 vertices, pieces<=2, removals off, jumps on: YES  (states 2488749)  labe
-S(5 7 15) add+jumps: 
+S(5 7 15) add+jumps: 28 vertices, pieces<=2, removals off, jumps on: YES  (states 2571183)  labe
+S(6 6 15) add+jumps: 28 vertices, pieces<=2, removals off, jumps on: YES  (states 2136021)  labe
+S(4 4 20) add+jumps: 29 vertices, pieces<=2, removals off, jumps on: YES  (states 1141105)  labe
+S(4 12 12) add+jumps: 

@@ -1,0 +1,39 @@
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((((()())(()))))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((()()()())(()))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((()()())(()()))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()()())(()()))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()()()()())(())))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()()())(()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()())(()()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()())(()()()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()())(()()()()))
+n=12 rooted trees=4766 reached=4757 cannot_carry_0=9
+  unreached rooted tree (root = vertex that cannot carry 0): (((((((((()())(())))))))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((((((()()()())(())))))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((((((()()())(()())))))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((((()()()()())(()())))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()()()()())(()))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()()()()()())(())))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()()()()())(()())))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()()()())(()()())))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()()())(()()()())))
+n=13 rooted trees=12486 reached=12477 cannot_carry_0=9
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((((((()())(()))))))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((((()()()())(()))))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((((()()())(()()))))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((()()()()())(()()))))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((((()()()()()()())(())))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()()()()()())(()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()()()()())(()()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()()()())(()()()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()()())(()()()()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()()()()())(()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()()()())(()()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()()())(()()()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()())(()()()()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()())(()()()()()))
+n=14 rooted trees=32973 reached=32959 cannot_carry_0=14
+
+real	3m36.360s
+user	2m6.814s
+sys	0m0.054s

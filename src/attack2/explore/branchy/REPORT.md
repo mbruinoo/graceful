@@ -320,3 +320,14 @@ python3 branchy.py                                     # charge patterns per sha
 ```
 
 Library: `branchy.py` (shapes, definition checker, CP-SAT model, bounds Q and Q+).
+
+## Referee corrections (BH, BI; 7 Dec 2026)
+
+Both referees found no gap in Lemma G, the Reduction, Theorem Q, Q1, Theorem S, the Theorem L translation, Corollary F2, B1 and C1, and re-ran the computable claims with their own code (`../referee_branchy_BH`, `../referee_branchy_BI`). Wording to read into the text above:
+
+1. **Q1.** The step `g(P+1) − g(P) ≥ 2(a+1)` is for `P ≤ k−1`. The parity case is not separate: for even `k`, `k+2a` is even, so `≥ 2m+1` forces `≥ 2m+2`. The condition is the single inequality `k + 2a ≥ 2m+1`.
+2. **Summary item 1 and F2.** "stack on any graceful tree iff" should read "form a block iff": the only-if direction rules out blocks, not every graceful labelling of the glued tree. The gap is two residues of `k` mod 4 (which two depends on the parity of `m`), not one. `k = 2m+1` is covered by Theorem S. Status of F2: Proved outside the gap, using Simpson 1983 (Classical; recalled from memory, citation not yet checked); inside the gap, Conjecture F2′.
+3. **Theorem L credit.** Skolem 1957 covers perfect sequences with `d = 1` only; hooked Skolem sequences are O'Keefe 1961.
+4. **B1.** Read "inner vertex" for "middle vertex". Step 2: `ρ = x − s3` is impossible because `x ≤ s3`. Case `x = s2`: the pairing `s2 − s1 = s2` would give `s1 = 0`.
+5. **C1.** (a) `|ρ−x| = x` gives `ρ = 2x = 4y` and `|ρ−z| = z` gives `ρ = 2z`, so `z = x`; only `ρ = x+z` is left. (b) `|ρ−x| = z` with `|ρ−z| = 2x` has no positive solution. (c) `|ρ−x| = y` with `|ρ−z| = x` forces `y = z`, `x = 0` or a negative label. At `m = 0` the bound `3m+4` of case (a) is not attained; the minimum comes from case (c).
+6. **§4 literature remark.** "Fork blocks exist at `m = 0` because diameter-4 trees are graceful" does not follow (0 need not sit at the hub). The search finds them directly for `m = 0`, `k ≤ 5`.

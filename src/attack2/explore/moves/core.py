@@ -29,19 +29,22 @@ def core(E, order):
         if not R: break
         E = remove(E, order(R))
     return E
-random.seed(1)
-for n in range(5, int(sys.argv[1]) + 1):
-    m = n - 1; tot = 0; diff = 0; coresz = Counter(); mind = Counter(); dia = 0
-    for pos in itertools.product(*[range(n - d) for d in range(1, m + 1)]):
-        E = [(pos[d - 1], pos[d - 1] + d) for d in range(1, m + 1)]
-        if not tree(E, n): continue
-        tot += 1; c1 = core(E, min); c2 = core(E, max); c3 = core(E, random.choice)
-        diff += not (c1 == c2 == c3); coresz[len(c1) + 1] += 1
-        L = leaves(E, n); D = [defect(E, v) for v in L]; mind[min(D)] += 1
-        R = [v for v, d in zip(L, D) if d == 0]          # diamond: removable leaves stay removable
-        for u in R:
-            for v in R:
-                if u != v and len(E) > 2:
-                    F = remove(E, v); u2 = u - (u > v)
-                    if u2 not in leaves(F, n - 1) or defect(F, u2) != 0: dia += 1
-    print(f"n={n}: placements {tot}; order-dependent cores {diff}; diamond failures {dia}; core size (vertices) -> count {dict(sorted(coresz.items()))}; least defect over leaves -> count {dict(sorted(mind.items()))}", flush=True)
+def main():
+    random.seed(1)
+    for n in range(5, int(sys.argv[1]) + 1):
+        m = n - 1; tot = 0; diff = 0; coresz = Counter(); mind = Counter(); dia = 0
+        for pos in itertools.product(*[range(n - d) for d in range(1, m + 1)]):
+            E = [(pos[d - 1], pos[d - 1] + d) for d in range(1, m + 1)]
+            if not tree(E, n): continue
+            tot += 1; c1 = core(E, min); c2 = core(E, max); c3 = core(E, random.choice)
+            diff += not (c1 == c2 == c3); coresz[len(c1) + 1] += 1
+            L = leaves(E, n); D = [defect(E, v) for v in L]; mind[min(D)] += 1
+            R = [v for v, d in zip(L, D) if d == 0]          # diamond: removable leaves stay removable
+            for u in R:
+                for v in R:
+                    if u != v and len(E) > 2:
+                        F = remove(E, v); u2 = u - (u > v)
+                        if u2 not in leaves(F, n - 1) or defect(F, u2) != 0: dia += 1
+        print(f"n={n}: placements {tot}; order-dependent cores {diff}; diamond failures {dia}; core size (vertices) -> count {dict(sorted(coresz.items()))}; least defect over leaves -> count {dict(sorted(mind.items()))}", flush=True)
+
+if __name__ == "__main__": main()

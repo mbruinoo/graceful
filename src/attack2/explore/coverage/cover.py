@@ -34,9 +34,10 @@ def covered(T):
     return False
 def caterpillar(T):
     S = T.subgraph([x for x in T if T.degree(x) > 1]); return S.number_of_nodes() == 0 or max(dict(S.degree()).values()) <= 2
-for n in range(6, int(sys.argv[1]) + 1):
-    tot = cov = new = cat = d5 = 0
-    for T in nx.nonisomorphic_trees(n):
-        tot += 1; c = covered(T); k = caterpillar(T); d = nx.diameter(T) <= 5
-        cov += c; cat += k; d5 += d; new += c and not k and not d
-    print(f"n={n}: trees {tot}; caterpillars {cat} ({100*cat/tot:.1f}%); diameter<=5 {d5} ({100*d5/tot:.1f}%); F-covered {cov} ({100*cov/tot:.2f}%); F-covered and in neither classical class {new} ({100*new/tot:.3f}%)", flush=True)
+if __name__ == "__main__":
+  for n in range(6, int(sys.argv[1]) + 1):
+      tot = cov = new = cat = d5 = 0
+      for T in nx.nonisomorphic_trees(n):
+          tot += 1; c = covered(T); k = caterpillar(T); d = nx.diameter(T) <= 5
+          cov += c; cat += k; d5 += d; new += c and not k and not d
+      print(f"n={n}: trees {tot}; caterpillars {cat} ({100*cat/tot:.1f}%); diameter<=5 {d5} ({100*d5/tot:.1f}%); F-covered {cov} ({100*cov/tot:.2f}%); F-covered and in neither classical class {new} ({100*new/tot:.3f}%)", flush=True)

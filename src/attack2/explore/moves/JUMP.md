@@ -78,3 +78,16 @@ removable leaf by at most c bracket jumps. Evidence: c = 2 suffices for n ≤ 9 
 session took a random 30-vertex placement down to a single edge with never more than 4 jumps between removals
 (`explore/blind/REPORT_v2.md`, its own moves, which include one contraction). Note what this would and would not
 give: jumps change the tree, so Conjecture J is about the network of all placements, not about a fixed tree.
+
+## 7. Jumps that keep the same tree (Observation, n ≤ 9)
+
+Join two placements of one tree when they differ in the position of one bracket (`sametree.py`), or of up to `h` brackets (`sametree_k.py`).
+
+| n | trees | placements | stuck | pieces, h=1 | sealed stuck placements h=1 | h=2 | h=3 | h=4 |
+|---|---|---|---|---|---|---|---|---|
+| 6 | 6 | 40 | 4 | 24 | 0 | 0 | 0 | 0 |
+| 7 | 11 | 164 | 30 | 120 | 26 | 4 | 0 | 0 |
+| 8 | 23 | 752 | 166 | 491 | 94 | 14 | 0 | 0 |
+| 9 | 47 | 4020 | 1110 | 2870 | 770 | 168 | 4 | 0 |
+
+*Sealed* = no placement reachable inside the same tree has a removable leaf. No tree has a connected single-jump graph. Every tree has at least one free placement. Reading: a single bracket can rarely move without changing the tree; three brackets moving together is the natural unit inside one tree.

@@ -1,0 +1,27 @@
+n=2 rooted trees=1 reached=1 cannot_carry_0=0
+n=3 rooted trees=2 reached=2 cannot_carry_0=0
+n=4 rooted trees=4 reached=4 cannot_carry_0=0
+n=5 rooted trees=9 reached=9 cannot_carry_0=0
+  unreached rooted tree (root = vertex that cannot carry 0): ((()())(()))
+n=6 rooted trees=20 reached=19 cannot_carry_0=1
+  unreached rooted tree (root = vertex that cannot carry 0): (((()())(())))
+n=7 rooted trees=48 reached=47 cannot_carry_0=1
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()())(()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()())(()))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()())(()()))
+n=8 rooted trees=115 reached=112 cannot_carry_0=3
+  unreached rooted tree (root = vertex that cannot carry 0): (((((()())(())))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()())(())))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()())(()())))
+n=9 rooted trees=286 reached=283 cannot_carry_0=3
+  unreached rooted tree (root = vertex that cannot carry 0): ((((((()())(()))))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()()())(()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((((()()())(()()))))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()())(()()))
+n=10 rooted trees=719 reached=715 cannot_carry_0=4
+  unreached rooted tree (root = vertex that cannot carry 0): (((((((()())(())))))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((((()()()())(())))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((((()()())(()())))))
+  unreached rooted tree (root = vertex that cannot carry 0): (((()()()()())(()())))
+  unreached rooted tree (root = vertex that cannot carry 0): ((()()()()()()())(()))
+n=11 rooted trees=1842 reached=1837 cannot_carry_0=5

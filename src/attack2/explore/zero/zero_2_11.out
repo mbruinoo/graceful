@@ -1,0 +1,27 @@
+n=2 trees=1 orbits=1 cannot_carry_0=0 trees_0rotatable=1 trees_with_failure=0  (search nodes 2, 0.0s)
+n=3 trees=1 orbits=2 cannot_carry_0=0 trees_0rotatable=1 trees_with_failure=0  (search nodes 6, 0.0s)
+n=4 trees=2 orbits=4 cannot_carry_0=0 trees_0rotatable=2 trees_with_failure=0  (search nodes 19, 0.0s)
+n=5 trees=3 orbits=9 cannot_carry_0=0 trees_0rotatable=3 trees_with_failure=0  (search nodes 55, 0.0s)
+FAIL n=6 v=0 deg=2 edges: 0-1 1-2 1-3 0-4 4-5   rooted=((()())(())) nodes=27
+n=6 trees=6 orbits=20 cannot_carry_0=1 trees_0rotatable=5 trees_with_failure=1  (search nodes 244, 0.0s)
+FAIL n=7 v=6 deg=1 edges: 0-1 1-2 1-3 0-4 4-5 0-6   rooted=(((()())(()))) nodes=28
+n=7 trees=11 orbits=48 cannot_carry_0=1 trees_0rotatable=10 trees_with_failure=1  (search nodes 739, 0.0s)
+FAIL n=8 v=0 deg=2 edges: 0-1 1-2 1-3 1-4 1-5 0-6 6-7   rooted=((()()()())(())) nodes=345
+FAIL n=8 v=0 deg=2 edges: 0-1 1-2 1-3 1-4 0-5 5-6 5-7   rooted=((()()())(()())) nodes=203
+FAIL n=8 v=5 deg=1 edges: 0-1 1-2 1-3 0-4 4-5 0-6 6-7   rooted=((((()())(())))) nodes=29
+n=8 trees=23 orbits=115 cannot_carry_0=3 trees_0rotatable=20 trees_with_failure=3  (search nodes 5308, 0.0s)
+FAIL n=9 v=3 deg=1 edges: 0-1 1-2 2-3 0-4 4-5 4-6 0-7 7-8   rooted=(((((()())(()))))) nodes=30
+FAIL n=9 v=8 deg=1 edges: 0-1 1-2 1-3 1-4 1-5 0-6 6-7 0-8   rooted=(((()()()())(()))) nodes=346
+FAIL n=9 v=8 deg=1 edges: 0-1 1-2 1-3 1-4 0-5 5-6 5-7 0-8   rooted=(((()()())(()()))) nodes=204
+n=9 trees=47 orbits=286 cannot_carry_0=3 trees_0rotatable=44 trees_with_failure=3  (search nodes 16244, 0.0s)
+FAIL n=10 v=9 deg=1 edges: 0-1 1-2 2-3 2-4 1-5 5-6 0-7 7-8 8-9   rooted=((((((()())(())))))) nodes=31
+FAIL n=10 v=0 deg=2 edges: 0-1 1-2 1-3 1-4 1-5 1-6 0-7 7-8 7-9   rooted=((()()()()())(()())) nodes=4953
+FAIL n=10 v=7 deg=1 edges: 0-1 1-2 1-3 1-4 1-5 0-6 6-7 0-8 8-9   rooted=((((()()()())(())))) nodes=347
+FAIL n=10 v=9 deg=1 edges: 0-1 1-2 1-3 1-4 0-5 5-6 5-7 0-8 8-9   rooted=((((()()())(()())))) nodes=205
+n=10 trees=106 orbits=719 cannot_carry_0=4 trees_0rotatable=102 trees_with_failure=4  (search nodes 187985, 0.1s)
+FAIL n=11 v=4 deg=1 edges: 0-1 1-2 2-3 3-4 0-5 5-6 6-7 6-8 5-9 9-10   rooted=(((((((()())(()))))))) nodes=32
+FAIL n=11 v=3 deg=1 edges: 0-1 1-2 2-3 0-4 4-5 4-6 4-7 4-8 0-9 9-10   rooted=(((((()()()())(()))))) nodes=348
+FAIL n=11 v=3 deg=1 edges: 0-1 1-2 2-3 0-4 4-5 4-6 4-7 0-8 8-9 8-10   rooted=(((((()()())(()()))))) nodes=206
+FAIL n=11 v=0 deg=2 edges: 0-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 0-9 9-10   rooted=((()()()()()()())(())) nodes=100557
+FAIL n=11 v=10 deg=1 edges: 0-1 1-2 1-3 1-4 1-5 1-6 0-7 7-8 7-9 0-10   rooted=(((()()()()())(()()))) nodes=4954
+n=11 trees=235 orbits=1842 cannot_carry_0=5 trees_0rotatable=230 trees_with_failure=5  (search nodes 776156, 0.1s)

@@ -1,0 +1,4 @@
+n=6: trees 6; placements 40; stuck 4;  move<=1: components 24, sealed placements 0;  move<=2: components 16, sealed placements 0;  move<=3: components 7, sealed placements 0;  move<=4: components 6, sealed placements 0;
+n=7: trees 11; placements 164; stuck 30;  move<=1: components 120, sealed placements 26;  move<=2: components 33, sealed placements 4;  move<=3: components 16, sealed placements 0;  move<=4: components 12, sealed placements 0;
+n=8: trees 23; placements 752; stuck 166;  move<=1: components 491, sealed placements 94;  move<=2: components 160, sealed placements 14;  move<=3: components 36, sealed placements 0;  move<=4: components 28, sealed placements 0;
+n=9: trees 47; placements 4020; stuck 1110;  move<=1: components 2870, sealed placements 770;  move<=2: components 762, sealed placements 168;  move<=3: components 103, sealed placements 4;  move<=4: components 54, sealed placements 0;

@@ -1694,6 +1694,43 @@ always produces a removable leaf (evidence: two suffice for `n ≤ 9`). Jumps
 usually change the tree, so this concerns the network of all placements,
 not a fixed tree.
 
+**Same-tree jumps** (*Observation*, every tree placement, `n ≤ 9`;
+`moves/sametree.out`, `sametree_k.out`). Join two placements of the same
+tree when they differ in one bracket. No tree on 5…9 vertices has a
+connected graph: 4020 placements at `n = 9` fall into 2870 pieces, and 770
+of the 1110 stuck placements sit in pieces with no removable leaf at all.
+Moving up to two brackets at once leaves 168 sealed, three leaves 4, four
+leaves none (`n = 7, 8`: 26, 4, 0 and 94, 14, 0, 0). Every tree on
+`n ≤ 9` vertices has at least one placement with a removable leaf. So a
+jump argument has to pass through other trees; inside one tree the moves
+that matter shift about three brackets together.
+
+**Branchy blocks** (Proved; `src/attack2/explore/branchy/REPORT.md`,
+referees `referee_branchy_BH`, `referee_branchy_BI`). A *branchy block* at
+offset `m` is a set of rooted arms hung at the 0-vertex with labels and
+lengths exactly `m+1 … m+N`.
+*Lemma G.* A branchy block glues onto any graceful tree with `m` edges at
+its 0-vertex, and the result again has 0 there.
+*Theorem Q (charge identity).* Give each non-root vertex the charge
+(smaller neighbours − larger neighbours − 1); in a block the charges
+weighted by label sum to zero. *Q1:* `k` forks (root with two leaf
+children) and `a` leaves form a block only if `k + 2a ≥ 2m+1`.
+*Theorem S.* For `c ≥ 1` and `k = 2j+1 ≤ 2m+1` or `k = 2j+2 ≤ 2m`, `k`
+stars with `c` leaf children each plus `m − j` leaves form a block.
+Example (`m=3, c=3, k=5`): stars `20;4,9,14`, `22;5,10,15`, `24;6,11,16`,
+`21;7,12,17`, `23;8,13,18` and the leaf 19. With Q1 this is exact for
+forks when `k ≤ 2m+1`.
+*Theorem L.* A splitting of `[m+1, m+3k]` into triples `{x, y, x+y}` is a
+leafless block of `k` forks (existence of the triples is Classical:
+Langford sequences, Simpson 1983, quoted from memory). *Corollary F2:*
+for `k ≥ 2m+1`, `k` forks and `a` leaves form a block iff
+`k + 2a ≥ 2m+1`, except possibly `a = 0` in two residues of `k` mod 4
+(**Conjecture F2′**: there too; blocks found in all 48 cases searched).
+*Theorem B1.* One broom needs exactly `3m` leaves. *Theorem C1.* One chair
+needs `2m` (`m` even) or `2m−1` (`m` odd).
+**Fails:** the charge identity is not sufficient (one chair, `m = 2`,
+`a = 3`). Literature not searched; not claimed new.
+
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
 `src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees
