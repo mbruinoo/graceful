@@ -91,3 +91,16 @@ Read pass 9: wrong again -- dropping the ends after the start changes NOTHING in
 Class CC = (caterpillar built by end insertions) then one conveyor run.
 == Pass 9b: seed restricted to a star at 0 (top insertions only), then one conveyor run ==
 Expected: loses trees (seeds with a long spine matter); maybe 60% of leafy trees at 13.
+Read pass 9b: a star seed alone is weaker (811/939 leafy at 16): the caterpillar seed matters.
+
+== Pass 10: explicit conveyor ("leapfrog") construction for diameter-4 trees, `dia4conv.py` ==
+Claim to test: centre c with b leaves, arms with s_1..s_k leaves (order chosen, arms alternately on the
+right and left list); star seed with K = b + k leaves, gap r; works when r - 1 >= every index used.
+Expected: every step passes Lemma IC and the final tree is right, for all parameter sets tried (n <= 60).
+Read pass 10: 1113 applicable random parameter sets (n <= 60), every step valid, shapes right; the k = 7
+corona of a star comes out as exactly the unique anchored placement found in pass 6.
+== Pass 11: how many leafy diameter-4 trees does the leapfrog theorem cover (best arm order)? ==
+Expected: most when b is large, few when b = 1 and arms are big; maybe half of them at n = 16.
+Read pass 11: Theorem D alone covers 36/58 (n = 15) and 87/166 (n = 18) of leafy diameter-4 trees with >= 3 arms;
+with one arm appended by end insertions (Theorem G at z = c) 49/58 and 129/166. First uncovered: b = 1,
+arms 2,2,2 (n = 11), which the caterpillar-seeded conveyor does reach. Fewer than I hoped for b = 1.

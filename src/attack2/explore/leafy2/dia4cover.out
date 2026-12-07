@@ -1,0 +1,12 @@
+n=7: leafy diameter-4 trees 0, covered by Thm D 0, with one arm appended by end insertions 0; first uncovered None
+n=8: leafy diameter-4 trees 1, covered by Thm D 1, with one arm appended by end insertions 1; first uncovered None
+n=9: leafy diameter-4 trees 2, covered by Thm D 2, with one arm appended by end insertions 2; first uncovered None
+n=10: leafy diameter-4 trees 5, covered by Thm D 4, with one arm appended by end insertions 5; first uncovered None
+n=11: leafy diameter-4 trees 9, covered by Thm D 7, with one arm appended by end insertions 8; first uncovered (1, (2, 2, 2))
+n=12: leafy diameter-4 trees 16, covered by Thm D 13, with one arm appended by end insertions 15; first uncovered (1, (3, 2, 2))
+n=13: leafy diameter-4 trees 25, covered by Thm D 19, with one arm appended by end insertions 22; first uncovered (1, (4, 2, 2))
+n=14: leafy diameter-4 trees 40, covered by Thm D 26, with one arm appended by end insertions 34; first uncovered (1, (5, 2, 2))
+n=15: leafy diameter-4 trees 58, covered by Thm D 36, with one arm appended by end insertions 49; first uncovered (1, (6, 2, 2))
+n=16: leafy diameter-4 trees 85, covered by Thm D 51, with one arm appended by end insertions 70; first uncovered (1, (7, 2, 2))
+n=17: leafy diameter-4 trees 119, covered by Thm D 68, with one arm appended by end insertions 95; first uncovered (1, (8, 2, 2))
+n=18: leafy diameter-4 trees 166, covered by Thm D 87, with one arm appended by end insertions 129; first uncovered (1, (9, 2, 2))

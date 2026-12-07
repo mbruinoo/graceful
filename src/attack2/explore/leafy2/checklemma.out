@@ -1,0 +1,8 @@
+n=2: tree placements 1, insertions checked 4, failures 0
+n=3: tree placements 2, insertions checked 10, failures 0
+n=4: tree placements 4, insertions checked 26, failures 0
+n=5: tree placements 12, insertions checked 82, failures 0
+n=6: tree placements 40, insertions checked 294, failures 0
+n=7: tree placements 164, insertions checked 1202, failures 0
+n=8: tree placements 752, insertions checked 5546, failures 0
+n=9: tree placements 4020, insertions checked 28752, failures 0

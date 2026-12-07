@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 86** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 87** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2288,3 +2288,9 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * Next: (88) process the two helpers; referees if the Conjecture L helper proves anything; (85 done) the 7-seed tree is two forks plus a 7-edge tail; (87) exact check of leaf-removability on the exceptional family past order 22; (89) seed sizes at 15 need a different method (14! bytes is too much): cores by forward growth from candidate seeds.
 * The last undecided exceptional-family case (D′(2,1,19) plus a leaf, 26 vertices) resolved at 500 s with each of three seeds: the family is 535/535 verified up to 28 vertices (`urem/last_*.out`). README updated.
 * Literature helper returned (`explore/lit6/REPORT.md`): corona-by-doubling is Barrientos 2005 Thm 1 (Classical); caterpillar graft at 0 is Huang–Kotzig–Rosa 1982 for gracefulness; the gap move is in print (MathWorld; Dagal–Hugo arXiv:2105.01514) without a criterion. Not found: Lemma IC criterion, twin step, nested ⇔ 2^(m−1) statement, leafy-tree gracefulness (coronas of arbitrary trees appear open), the buildable count sequence (not in OEIS). README credit paragraph added.
+
+### (112) Conjecture L helper: the conveyor; referees launched (7 Dec, about 22:30 UTC; counted as run 87)
+* Helper (opus) report `explore/leafy2/REPORT.md`. Conjecture L not proved. Mechanism: after an insertion at a usable gap, the half-gap on the receiving side is usable again with the same length r, and the two receivers walk towards each other (Lemma C, "conveyor"). Caterpillar seed + one conveyor run reaches every leafy tree for n ≤ 15 and misses 2 of 939 at 16; two runs reach all leafy trees for n ≤ 17 (Observation). Theorem D (diameter 4: centre with b leaves and k arms carrying s_i ≥ 1 leaves, buildable with the centre at 0 when b + k ≥ 2M+1, M a largest partial sum of alternate arms). Reduction of "label 0" statement Z* to hard vertices (one leaf, ≥ 2 non-leaf neighbours). All four: Proved by the helper, awaiting referees. Dead ends kept there (twin-then-sprout fails from n = 5; guaranteed receivers alone fail at K_{1,3} ⊙ K1).
+* Launched referees BN (opus) and BO (sonnet) on Lemma C, Lemma E, Theorem D, Reduction.
+* Own: `explore/seeds/treecore.cpp` (per-tree: all graceful labellings, smallest core and one seed), run on the hard trees at 12 and 14 as a check, then 15 (in progress). `leafy/leafy_examples.png` drawn for the author.
+* Next: (90) referees BN, BO → README; (91) seed sizes for the hard trees at 15, 16 via treecore; (92) the open step: a caterpillar seed and a bounded number of conveyor runs for every leafy tree.

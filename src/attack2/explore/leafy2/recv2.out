@@ -2,31 +2,14 @@ n=2 leafy trees 1 | non-leaf orbits 0: R fails 0, RT fails 0, RT-or-end fails 0 
 n=3 leafy trees 1 | non-leaf orbits 1: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 1: R fails 0 | lone leaves 0: R fails 0 | not at 0/m: 0 0 0
 n=4 leafy trees 2 | non-leaf orbits 2: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 1: R fails 0 | lone leaves 1: R fails 0 | not at 0/m: 0 0 0
 n=5 leafy trees 2 | non-leaf orbits 3: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 2: R fails 0 | lone leaves 1: R fails 0 | not at 0/m: 0 0 0
-   Z fails (kind 2): tree ((())(())()) vertex (((())(())))
 n=6 leafy trees 4 | non-leaf orbits 6: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 3: R fails 0 | lone leaves 3: R fails 0 | not at 0/m: 0 0 1
-   Z fails (kind 2): tree ((()())(())()) vertex (((()())(())))
 n=7 leafy trees 5 | non-leaf orbits 10: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 6: R fails 0 | lone leaves 4: R fails 0 | not at 0/m: 0 0 1
-   Z fails (kind 2): tree ((()()())(())()) vertex (((()()())(())))
-   Z fails (kind 2): tree ((()())(()())()) vertex (((()())(()())))
 n=8 leafy trees 10 | non-leaf orbits 20: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 10: R fails 0 | lone leaves 10: R fails 0 | not at 0/m: 0 0 2
-   Z fails (kind 2): tree ((()()()())(())()) vertex (((()()()())(())))
-   Z fails (kind 2): tree ((()()())(()())()) vertex (((()()())(()())))
 n=9 leafy trees 14 | non-leaf orbits 36: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 20: R fails 0 | lone leaves 16: R fails 0 | not at 0/m: 0 0 3
-   Z fails (kind 2): tree ((()()()()())(())()) vertex (((()()()()())(())))
-   Z fails (kind 2): tree ((()()()())(()())()) vertex (((()()()())(()())))
 n=10 leafy trees 27 | non-leaf orbits 72: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 36: R fails 0 | lone leaves 36: R fails 0 | not at 0/m: 0 0 5
-   Z fails (kind 2): tree ((()()()()()())(())()) vertex (((()()()()()())(())))
-   Z fails (kind 2): tree ((()()()()())(()())()) vertex (((()()()()())(()())))
 n=11 leafy trees 43 | non-leaf orbits 137: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 72: R fails 0 | lone leaves 65: R fails 0 | not at 0/m: 0 0 7
-   Z fails (kind 2): tree (((()())())((()())())()) vertex ((((()())())((()())())))
-   Z fails (kind 2): tree ((()()()()()()())(())()) vertex (((()()()()()()())(())))
 n=12 leafy trees 82 | non-leaf orbits 275: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 137: R fails 0 | lone leaves 138: R fails 0 | not at 0/m: 0 0 10
-   Z fails (kind 2): tree ((()()()()()()()())(())()) vertex (((()()()()()()()())(())))
-   Z fails (kind 2): tree ((()()()()()()())(()())()) vertex (((()()()()()()())(()())))
 n=13 leafy trees 140 | non-leaf orbits 541: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 275: R fails 0 | lone leaves 266: R fails 0 | not at 0/m: 0 0 10
-   Z fails (kind 2): tree (((()())()())((()())()())()) vertex ((((()())()())((()())()())))
-   Z fails (kind 2): tree ((()()()()()()()()())(())()) vertex (((()()()()()()()()())(())))
 n=14 leafy trees 269 | non-leaf orbits 1098: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 541: R fails 0 | lone leaves 557: R fails 0 | not at 0/m: 0 0 18
-   Z fails (kind 2): tree ((((()())())())(((())())())()) vertex (((((((()())())())())())(())))
-   Z fails (kind 2): tree ((()()()()()()()()()())(())()) vertex (((()()()()()()()()()())(())))
 n=15 leafy trees 486 | non-leaf orbits 2208: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 1098: R fails 0 | lone leaves 1110: R fails 0 | not at 0/m: 0 0 18
+n=16 leafy trees 939 | non-leaf orbits 4521: R fails 0, RT fails 0, RT-or-end fails 0 | sprout leaves 2208: R fails 0 | lone leaves 2313: R fails 0 | not at 0/m: 0 0 31
