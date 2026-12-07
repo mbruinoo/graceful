@@ -1,0 +1,30 @@
+Expectations, each written before the corresponding run was read (7 Dec 2026).
+
+== Pass 1 (coarse): restricted forward generation, `orders.cpp`, n <= 14 ==
+Modes: F0 = all insertions (reproduces leafy/grow); F1 = every intermediate tree leafy;
+F2 = only end insertions and adjacent-sibling (twin) insertions; F3 = every insertion hangs on a
+guaranteed receiver (label 0, label m, or a vertex with a removable leaf neighbour).
+Expected:
+* F0 reproduces 694 / 21,580 ... and the shape counts of leafy/grow.out.
+* F1 reaches every leafy tree (the leafy class is closed under "remove a leaf from a vertex with
+  two leaves", so a hereditary build looks natural). Confidence moderate.
+* F2 reaches more than caterpillars (Theorem G family) but misses leafy trees from about n = 9
+  (e.g. three pendant 2-paths at a centre with its own leaf).
+* F3 is between F2 and F0; misses some leafy trees by n = 12.
+Read pass 1 (n <= 14): F0 reproduces leafy/grow. F1 reaches every leafy tree (269/269 at 14) -- as
+expected. F2 shapes are exactly the caterpillars (1056 at 14 = 2^10 + 2^5): from one edge, ends plus
+adjacent-sibling insertions never leave caterpillars (stronger than I expected). F3 and F4 miss leafy
+trees from n = 8: centre with one leaf and three pendant 2-paths, ((())(())(())()).
+
+== Pass 2: F1 to n = 17 ==
+Expected: F1 reaches all 82, 140, 269, 486, 939, 1765 leafy trees (n = 12..17).
+Read pass 2: F1 reaches every leafy tree for n <= 17 (1765/1765 at 17), as expected.
+
+== Pass 3: receivers inside leafy trees, `recv2.cpp`, buildable placements, n <= 15 coarse ==
+Question R: in a leafy tree T, for every vertex u such that T + (leaf at u) is leafy (u non-leaf, or u a
+leaf whose neighbour has another leaf), is there a buildable placement of T in which u can receive?
+(R for all T implies Conjecture L by induction.)
+Expected: R holds for every non-leaf u up to 15 (u can be given a removable leaf: likely, since twins
+are cheap); for the "sprout" case (u a leaf with a sibling leaf) I expect R to hold too, but I expect
+the stronger "u non-leaf has a removable leaf neighbour in some buildable placement" (RT) to fail
+somewhere by n = 12, because removability is fragile (Lemma ST).
