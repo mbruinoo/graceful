@@ -40,3 +40,21 @@ round 1 5:1:53 k 51 timeout 180.3
 round 1 5:1:56 k 54 found 121.7
 round 1 5:1:59 k 57 timeout 180.2
 round 1 5:1:68 k 66 found 69.3
+round 1 5:1:71 k 69 timeout 180.1
+round 1 5:1:77 k 75 timeout 182.7
+round 1 5:1:80 k 78 timeout 180.2
+round 1 5:1:83 k 81 timeout 180.2
+round 1 5:1:86 k 84 timeout 180.5
+round 1 5:-1:58 k 55 timeout 180.1
+round 1 5:3:54 k 53 found 61.3
+round 1 5:3:57 k 56 found 59.0
+round 1 5:3:63 k 62 timeout 181.4
+round 1 5:3:69 k 68 timeout 180.3
+round 1 5:3:72 k 71 timeout 180.2
+round 1 5:3:75 k 74 timeout 180.3
+round 1 5:3:87 k 86 timeout 184.2
+after round 1 missing: [(1, 53), (1, 59), (1, 71), (1, 77), (1, 80), (1, 83), (1, 86), (-1, 58), (3, 63), (3, 69), (3, 72), (3, 75), (3, 87)]
+round 2 5:1:53 k 51 found 57.4
+round 2 5:1:59 k 57 found 44.2
+round 2 5:1:71 k 69 found 108.9
+round 2 5:1:77 k 75 found 13.2

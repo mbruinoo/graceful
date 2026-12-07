@@ -1,0 +1,8 @@
+m 4 k 19 t 8 R 30 gadget(rel outer,d,inner) [(1, 16, 29), (2, 1, 15), (16, 2, 30)] pieces 5
+  P [(9, 9), (11, 12), (14, 14), (17, 17), (19, 20), (22, 22)]
+  D [(3, 8), (10, 10), (13, 13)]
+   P 9..9 -> X 5..5 step None len 1  diffs 4..4
+   P 11..12 -> X 8..6 step (1, -2) len 2  diffs 3..6
+   P 14..14 -> X 7..7 step None len 1  diffs 7..7
+   P 17..19 -> X 12..11 step (2, -1) len 2  diffs 5..8
+   P 20..22 -> X 10..9 step (2, -1) len 2  diffs 10..13

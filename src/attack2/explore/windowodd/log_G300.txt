@@ -1,0 +1,2 @@
+G(m,v): checked 44551 blocks, 3 <= m <= 300, 0 <= v <= m-3; failures: [] (0)
+window/core.check, m<=200: failures []

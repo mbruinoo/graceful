@@ -1,0 +1,15 @@
+m 6 k 37 t 18 z 13 u 5 X [(7, 12), (14, 25)]
+  P [(12, 15), (18, 18), (24, 31), (37, 37), (40, 43)]
+  D [(1, 11), (16, 17), (19, 23)]
+   P 12..13 -> X 10..12 step (1, 2) len 2  diffs 2..1
+   P 14..15 -> X 9..11 step (1, 2) len 2  diffs 5..4
+   P 18..18 -> X 15..15 step None len 1  diffs 3..3
+   P 24..25 -> X 17..19 step (1, 2) len 2  diffs 7..6
+   P 26..27 -> X 18..16 step (1, -2) len 2  diffs 8..11
+   P 28..28 -> X 7..7 step None len 1  diffs 21..21
+   P 29..29 -> X 20..20 step None len 1  diffs 9..9
+   P 30..30 -> X 8..8 step None len 1  diffs 22..22
+   P 31..31 -> X 21..21 step None len 1  diffs 10..10
+   P 37..37 -> X 14..14 step None len 1  diffs 23..23
+   P 40..41 -> X 24..22 step (1, -2) len 2  diffs 16..19
+   P 42..43 -> X 25..23 step (1, -2) len 2  diffs 17..20

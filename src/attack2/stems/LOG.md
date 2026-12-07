@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 47** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 48** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1631,6 +1631,11 @@ Open: derive the mirrors' end constants.
 * State of long work: topblock5 (offset 3; round-robin solver on the missing base cases, 17 missing after round 0) and spiderEq5 (legs of length 5, 6) still running.
 * Own work: end-to-end graceful check for the window families: `python3 src/attack2/explore/newshape/endtoend2.py 200`: one leg of length m + k legs of length 2 with k = 4m+2+2u (0 ≤ u ≤ m+1) and k = 6m+3, all m ≤ 200: 20,700 trees, labelling checked from the definition, 0 failures. README corollary observation line updated.
 * Launched (opus): windowodd — explicit family for odd k in [4m+3, 6m+1] (routes: E-like frame with an outlier, R3 deformed, m mod 3 templates, odd-from-even surgery, merge lemma at offset m). Result pending.
+
+### Unit 39, 7 Dec 05:51 UTC
+
+* State of long work: windowodd, topblock5, spiderEq5 all still running; nothing new launched this unit.
+* Own work: stacking on any base. `python3 src/attack2/explore/newshape/anybase.py 12`: every spider with m ≤ 12 edges that has a deal (267; none for the two-leg spiders (4,2), (3,3), (7,5), (6,6)) under every explicit block at offset m (band lower half, family E, R3): 6,288 trees, all graceful from the definition. README corollary now states the general form (any base with a deal + k legs of length 2).
 
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20

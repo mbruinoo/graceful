@@ -1316,6 +1316,13 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `src/attack2/explore/newshape/endtoend.py`) and for all `m ≤ 200`, even
   `4m+2 ≤ k ≤ 6m+4` and `k = 6m+3` (20,700 trees, `endtoend2.py`). Whether these spiders were
   already known to be graceful has not been searched.
+  The same holds with any base in place of the long leg: if a spider on `m`
+  edges has a valid deal, adding `k` legs of length 2 for any `k` above gives
+  a graceful spider (the block sits on top by definition). *Observation:*
+  checked from the definition on every spider with `m ≤ 12` edges that has a
+  deal (267 bases; the four without one are the two-leg spiders `(4,2)`,
+  `(3,3)`, `(7,5)`, `(6,6)`) under every explicit block: 6,288 trees
+  (`src/attack2/explore/newshape/anybase.py`).
 * *Split bound* (Proved; referees `src/attack2/referee_topblock3_JJ`,
   `src/attack2/referee_split_PP`: no gap found; every block with `m ≤ 3`,
   `k ≤ 9` enumerated). A block with `k` legs and a split at `T` has

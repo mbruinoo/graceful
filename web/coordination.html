@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:47, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:48, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -355,6 +355,13 @@ const UNITS=[
   self:["Rebuilt the full labelling for the even window sizes and 6m+3, every m up to 200: 20,700 trees, no failures"],
   agents:[
    {model:"Opus", status:"running", task:"The odd sizes 4m+3 to 6m+1: find an explicit rule", result:""},
+   {model:"Opus", status:"running", task:"Any number of legs of length 5 (and 6): find the formula (from unit 35)", result:""},
+   {model:"Opus", status:"running", task:"Offset 3: starting blocks and closure (from unit 34)", result:""}]},
+ {id:39, when:"7 Dec 05:51", title:"Stacking works on any base, checked",
+  summary:"The graceful family is wider than one long leg: take any starfish that has a build, add k legs of length 2 for any k the stacking rules cover, and the result is graceful. Checked from the definition on every base with up to 12 edges: 6,288 trees. The three helpers are still out; nothing new was started.",
+  self:["Found a build for every starfish with up to 12 edges that has one (267), stacked every explicit block on each, and checked the labelling from the definition: 6,288 trees, no failures","Wrote the general form of the corollary into README section 15"],
+  agents:[
+   {model:"Opus", status:"running", task:"The odd sizes 4m+3 to 6m+1: find an explicit rule (from unit 38)", result:""},
    {model:"Opus", status:"running", task:"Any number of legs of length 5 (and 6): find the formula (from unit 35)", result:""},
    {model:"Opus", status:"running", task:"Offset 3: starting blocks and closure (from unit 34)", result:""}]}
 ];
