@@ -1,0 +1,4 @@
+m=10 (n=11): labellings 155632, with a clean cut 152922, clean cuts 502388; rooted (tree,vertex) classes 1842
+  proved routes (parity cut: every k >= 1; clean cut: k >= 2t+1): classes by least k0 such that every k >= k0 is proved: k0=1:1841 k0=3:1
+  least proved threshold t (k >= 2t+1 legs by the clean-cut + top-block route): t=0:1528 t=1:285 t=2:27 t=3:2  (99 = no clean cut at the right distance)
+  classes NOT reached by the clean-cut route (any d), per k: k=1:160 k=2:160 k=3:0 k=4:0
