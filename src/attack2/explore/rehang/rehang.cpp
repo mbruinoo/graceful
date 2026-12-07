@@ -288,7 +288,7 @@ struct Table {
 
 struct Level { vector<u64> code; vector<u64> shape; vector<uint8_t> cost; vector<u64> pcode; vector<Meta> pmeta; };
 
-set<string> MENU; bool useMenu = false; int SEED = 0;
+set<string> MENU; bool useMenu = false; int SEED = 0; int E1UNTIL = getenv("E1UNTIL") ? atoi(getenv("E1UNTIL")) : 0;
 bool allowed(const Meta& mt) {
   if (mt.cost == 0) return true;
   if (!useMenu) return true;
@@ -326,7 +326,7 @@ void forward(int N, int maxc, bool keepParents, bool quiet = false) {
 #pragma omp parallel for schedule(dynamic, 64)
     for (size_t i = 0; i < cur.code.size(); i++) {
       u64 P = cur.code[i]; uint8_t c = cur.cost[i];
-      gen(P, n, maxc, cur.shape[i], [&](u64 Q, const Meta& mt) {
+      gen(P, n, (E1UNTIL && m > E1UNTIL) ? 0 : maxc, cur.shape[i], [&](u64 Q, const Meta& mt) {
         if (!allowed(mt)) return;
         T.put(Q, c + mt.cost, P, mt);
       });
@@ -515,6 +515,8 @@ void modeOrders(int N) {
   // adversary game: adversary names the next leaf (any up-shape), we must answer with an E<=cmax step.
   for (int rr = -1; rr < NR; rr++)
   for (int cmax = 1; cmax >= 0; cmax--) {
+    if (getenv("GAMERULE") && atoi(getenv("GAMERULE")) != rr) continue;
+    if (getenv("GAMEONLY") && cmax == 0) continue;
     vector<vector<char>> win(N + 1);
     win[N].assign(LV[N].code.size(), 1);
     for (int n = N - 1; n >= 2; n--) {
@@ -543,6 +545,7 @@ void modeOrders(int N) {
       fclose(f);
     }
   }
+  if (getenv("GAMEONLY")) return;
   for (int cmax = 1; cmax >= 0; cmax--) {
     vector<vector<array<double, NR + 1>>> ok(N + 1);
     for (int n = 2; n <= N; n++) ok[n].assign(SHP[n].size(), {});
@@ -563,6 +566,34 @@ void modeOrders(int N) {
       }
     };
     dfs(2, 0, {0}, ALL - 1);
+    if (getenv("FAILTREE") && cmax == 1) {
+      // print the shape orders of the named tree (index at level N, by description substring) that fail
+      string want = getenv("FAILTREE"); int target = -1;
+      for (size_t s = 0; s < SHP[N].size(); s++) if (describe(SHP[N][s].edges, N) == want) target = s;
+      // ancestors
+      vector<vector<char>> anc(N + 1); for (int n = 2; n <= N; n++) anc[n].assign(SHP[n].size(), 0);
+      if (target >= 0) anc[N][target] = 1;
+      for (int n = N - 1; n >= 2; n--) for (size_t s = 0; s < SHP[n].size(); s++) for (auto [s2, mk] : up[n][s]) if (anc[n + 1][s2]) anc[n][s] = 1;
+      vector<int> path;
+      function<void(int, int, const vector<int>&)> walk = [&](int n, int s, const vector<int>& R) {
+        path.push_back(s);
+        if (R.empty()) {
+          printf("  FAILS (no chain from level %d on):", n);
+          for (size_t a = 0; a < path.size(); a++) printf(" %s%s", describe(SHP[a + 2][path[a]].edges, a + 2).c_str(), a + 1 < path.size() ? " ->" : "");
+          printf("\n"); path.pop_back(); return;
+        }
+        if (n == N) { path.pop_back(); return; }
+        for (auto [s2, mk] : up[n][s]) if (anc[n + 1][s2]) {
+          vector<int> R2; int sv = ++stampv;
+          for (int i : R) { auto& A = adj[n][i]; auto it = lower_bound(A.begin(), A.end(), array<int,3>{s2, -1, -1});
+            for (; it != A.end() && (*it)[0] == s2; ++it) if ((*it)[2] <= cmax && stamp[(*it)[1]] != sv) { stamp[(*it)[1]] = sv; R2.push_back((*it)[1]); } }
+          walk(n + 1, s2, R2);
+        }
+        path.pop_back();
+      };
+      printf("failing orders of %s (target found: %d)\n", want.c_str(), target >= 0);
+      walk(2, 0, {0});
+    }
     printf("\n===== shape orders, E <= %d per step =====\n", cmax);
     for (int n = 4; n <= N; n++) {
       long allOk = 0, someOk = 0, none = 0; double sumFrac = 0;

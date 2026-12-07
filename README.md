@@ -1432,6 +1432,33 @@ the nearest thing found to a top block; theirs fills with leaves, ours
 stacks whole blocks. (With base legs of length 3 the
 lengths 2, 3 or 3, 3 differ by at most one and the result is Classical.)
 
+**Corollary 15.5 (hairs on any graceful tree; Proved).** Let `T` be any
+tree with `m ≥ 1` edges and a graceful labelling, and let `v` be the vertex
+labelled 0. Attach at `v` either `k` new legs of length 2, any `k ≥ 2m+1`,
+or an odd number `k ≥ 2m+1` of new legs of length 3 (also `k = 2m+2`, `2m+4`,
+`2m+6`, `2m+8` and every even `k ≥ 16m+8`). The new tree is graceful, again
+with `v` labelled 0. Proof: a top block at offset `m` uses exactly the labels
+and lengths `m+1 … m+N` and hangs from 0; the definition never looks at what
+occupies `0 … m`, so it sits on any graceful labelling with 0 at `v`, not
+only on a deal of a spider; Theorems 15.1 and 15.2 supply the blocks. ∎
+Since the result again has 0 at `v`, the step repeats: **towers** of blocks
+(lengths 2 and 3 in any order, each block large enough for the tree under
+it) are graceful. Replacing the labelling by `m − f` shows the same at the
+vertex labelled `m`. In the picture: the old tree keeps its brackets at the
+left end of the rail and every new bracket is longer than all of them.
+*Observation:* 180 trees rebuilt and checked from the definition: 60 random
+gracefully labelled trees on 2 to 6 edges (19 of them not spiders centred
+at the vertex labelled 0), each with `2m+1` and `2m+2` legs of length 2 and
+`2m+1` legs of length 3 (`src/attack2/explore/newshape/own_hairs.py`).
+**Literature status (7 Dec 2026): not found**, two searches. Nearest in
+print: attaching leaves at the vertex labelled 0 (Classical); Huang–Kotzig–
+Rosa 1982, gluing a tree with an α-labelling at the vertex labelled 0 (the
+spider `2^k` has no α-labelling for `k = 3, 4, 5`, own brute force
+`own_alpha2k.py`, so that lemma does not give
+this); Barrientos–Minion, pendant copies of `P_3` for the weaker
+ρ-labellings; Dumitru–Nacu 2026, many leaves around fixed legs. Not claimed
+new.
+
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
 `src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees

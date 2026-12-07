@@ -60,3 +60,27 @@ for c in (0, 1):
         reach[m] = new
         out.append(f"m={m}: {len(new)} placements, {len(set(SH[m][j] for j in new))}/{len(set(SH[m]))} trees")
     print(f"E<={c}: " + " | ".join(out)); sys.stdout.flush()
+
+# E0 + rail slide (RS) menu, defined directly: Q = P' - e + g + f with f the only bracket at the new cell x
+# and g = e moved one step along its own rail.
+def rs_or_e0(P, Q):
+    n = len(P) + 1
+    qe = set(edges(Q))
+    for x in range(1, n + 2):
+        sh = lambda a: a + 1 if a >= x else a
+        pe = {(sh(a), sh(b)) for a, b in edges(P)}
+        D, A = pe - qe, qe - pe
+        atx = [e for e in qe if x in e]
+        if len(atx) != 1: continue
+        if not D and A == set(atx): return True
+        if len(D) == 1 and len(A) == 2 and atx[0] in A:
+            (a, b), = D
+            g, = A - {atx[0]}
+            if g in ((a + 1, b + 1), (a - 1, b - 1)): return True
+    return False
+reach = {2: [0]}; out = []
+for m in range(3, N + 1):
+    new = [j for j, Q in enumerate(PL[m]) if any(SH[m - 1][i] in DN[m][j] and rs_or_e0(PL[m - 1][i], Q) for i in reach[m - 1])]
+    reach[m] = new
+    out.append(f"m={m}: {len(new)} placements, {len(set(SH[m][j] for j in new))} trees")
+print("E0+RS: " + " | ".join(out))
