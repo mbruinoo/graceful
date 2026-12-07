@@ -1829,6 +1829,14 @@ of them. Z* holds for `n ≤ 16` (`anchor0.out`). **Fails:** one conveyor
 for all leafy trees (two trees at `n = 16`); guaranteed receivers alone
 (the star with a leaf at every vertex, `n = 8`). Open step for Conjecture
 L: a bounded number of conveyor runs for every leafy tree.
+**Two checks that came back negative** (kept). *Fails:* "every tree with
+no buildable placement lies in a classical family": such trees in no
+family of the grid of §15 number 3, 5, 32, 104, 337 at `n = 12…16`
+(`overlap/hardcross.out`; smallest `1-0 1-2 0-6 2-3 3-4 3-5 6-7 7-8 7-10
+8-9 10-11`). *Observation* (all placements, `n ≤ 8`, `defect/defect.out`):
+forcing a leaf onto a blocked vertex and repairing by one swap of two
+labels works for about 82% of blocked pairs (2022 of 2460 at `n = 8`),
+with no pattern in which labels are swapped.
 **Leaf-removability** (*Conjecture*; stated with the gap construction on
 MathWorld, "Graceful Tree Conjecture", crediting E. Pegg, and reported
 there checked for all rooted trees of order ≤ 22 by E. Weisstein, 2026,

@@ -3,3 +3,6 @@ Question: when a vertex w is blocked in a placement (no usable gap hangs a leaf 
 anyway (the labelling now misses some lengths), then repair by swapping the labels of two vertices.
 Expected: the least defect of a forced insertion is usually 1 missing length; one swap repairs most cases but not all,
 and the repairing swap has no single description (scattered), as with the same-tree jumps.
+Outcome: as expected. Defect 1 is always available (trivially: hang the leaf at the top end; only the length m+1 is
+missing). One swap repairs 10/12, 56/64, 328/400, 2022/2460 blocked pairs at n = 5..8 (about 82%); two swaps all but 2
+at n = 7; the repairing swap involves the new leaf, w, or two other vertices in roughly equal shares. No rule.
