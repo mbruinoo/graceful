@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 52** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 53** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1752,6 +1752,12 @@ Open: derive the mirrors' end constants.
 ### Between units, 7 Dec (29): AH on mix23
 * AH (opus): no gap in M1 (Rot3) or M2 (lift); M3 needs the hypothesis m >= 1 (the equivalence k = c(m) <=> D < 8X-16 fails only at (m,k) = (0,1)); orbits unaffected. Own program: 6,493 Rot3 blocks (m <= 300), four orbits to m ~ 8e5. Waiting for AI before the README entry.
 
+### Unit 44, 7 Dec 10:55 UTC
+* Budget 53 of 90.
+* State: top3b still running (long solver batches); AI (second referee on mix23) still running; AH returned (no gap in Rot3, lift; m >= 1 needed in the c(m) rule).
+* Own computation (explore/newshape/own_exceptions.py, .out; exhaustive via topL/tbl.cpp): the coin bound is not the only obstruction. Allowed by the bound but no block: m=1, k=3, N <= 24: 68 of 274 multisets — every multiset with a leg of length 2 once N >= 18, plus (2,2,10..14), (2,4,9), (2,3,13), (2,5,11), ..., (3,3,b) for b >= 15, (3,5,14). m=2, k=5, N <= 20: 3 of 113: (2,2,2,2,10..12). None at m=1,k=4 (241, N <= 22), m=3,k=7 (45, N <= 21), and unit 43's cases. All failures have k = 2m+1, a short leg beside long ones, slack 0, 2 or 4. So unit 43's "exact criterion" Observation holds only away from that corner.
+* Launched (opus): shortleg — find and prove the second necessary condition behind these failures; extend the tables; what it means for Conjecture TB at k = 2m+2.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1788,3 +1794,4 @@ Open: derive the mirrors' end constants.
 28. After Theorem 15.1: (i) YY2, ZZ2 on length-3 blocks; (ii) the same theorem for legs of length 3 (bound 2m+1 again; need a frame for a range of k and a split family), then mixed lengths = Conjecture TB; (iii) a picture page for Theorem 15.1 the author can speak to (bench-style: bottom m labels, the block on top, the ladder with its hole); (iv) literature unit on the author's word.
 29. After unit 42: (i) top3b, topL returns -> own check, two referees; (ii) stackpage: done, https://claude.ai/artifact/8VMqDAD8G21qnPAtqVKDck ; (iii) literature unit on the author's word.
 30. After unit 43: (i) top3b, mix23, AF returns -> own check; referees for anything theorem-like; band count -> Proved only if AF finds no gap; (ii) is the coin bound the exact criterion away from long-leg tight cases? state as a conjecture once the exceptions are understood ((10,2,2): why?); revisit Conjecture TB in that light; (iii) literature unit on the author's word.
+31. After unit 44: (i) AI -> if no gap, README §15 entry for Rot3 (mixed stacks below 2m+1 for every m >= 3), the lift, the four sequences at c(m) (hypothesis m >= 1), map and picture page line; (ii) top3b, shortleg returns -> own check, referees; (iii) literature unit on the author's word.
