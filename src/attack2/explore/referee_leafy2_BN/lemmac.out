@@ -1,0 +1,17 @@
+n=2 vertices: placements 1, feeds 2, failures 0
+n=3 vertices: placements 2, feeds 6, failures 2
+n=4 vertices: placements 4, feeds 18, failures 2
+n=5 vertices: placements 12, feeds 58, failures 8
+n=6 vertices: placements 40, feeds 214, failures 22
+n=7 vertices: placements 164, feeds 874, failures 78
+n=8 vertices: placements 752, feeds 4042, failures 296
+n=9 vertices: placements 4020, feeds 20712, failures 1366
+n=10 vertices: placements 23576, feeds 117376, failures 6696
+n=11 vertices: placements 155632, feeds 726458, failures 37398
+TOTAL placements 184203 feeds 869760 end-insertions 1203494 swap-checks 1739520 failures 45868
+r=1 feeds 15190, of which the 'other' new receiver is the new point: 15190
+interior usable gaps with neither receiver existing: 0
+  FAIL   (end: missing left receiver becomes the new bottom point) : 22934
+  FAIL   (end: missing right receiver becomes the new top point) : 22934
+  FAIL end: left existence : 22934
+  FAIL end: right existence (receiver appears/disappears) : 22934
