@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 61** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 62** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2139,3 +2139,8 @@ ACTUAL (sample_b.out, 100 random long-armed trees per group, leaf + 2-leg; media
 (81) Lean pilot (author: "yes start the lean pilot"). Lean 4.35.0 installed through Nix (the usual installer and the release downloads are blocked here; no Mathlib). lean/LeafFill.lean: Theorem F construction, odd case, checked: label_range, label_inj, label_surj, length_range, length_inj, length_surj, decreasing; axioms propext and Quot.sound only. Next for Lean: even case; a definition of graceful labelling and the stacking step; Theorem 15.1.
  Even case also checked: lean/LeafFillEven.lean (same seven statements, same axioms).
 (82) Literature search 2 (helper, web): report saved in explore/literature2/REPORT.md. Framework known (Superdock 2014 "consistent range-relaxed graceful"); m = 0 cases known (Bahls-Lake-Wertheim 2010; Shan-Zhong 2026); HKR 1982 = clean cut t = 0; punctured window = additive permutation fixing 0 (not found); general-T thresholds and parity/clean cuts not found. Jampachon et al. 2014 found and read (no overlap). Highest-priority unread: Jin et al. 1993 (joint sum). README attribution paragraph added before Theorem F. Note: Theorem F's "iff" assumes b >= 1 (stated).
+(83) Unit 53 (budget 62), 7 Dec 18:51. Lean: lean/Stack.lean (definitions Graceful, Block; theorem stack; lemma perm_range_of_surj) and lean/LeafFillTree.lean (leaf_filler_odd: Theorem F odd case end to end, for every graceful T and j < m). Axioms standard only. Not in Lean: "connected with N edges = tree"; even case end to end; only-if.
+ Spider holes with pieces up to 3 (holes3.out, still running): the first 11 holes (21..25 vertices) all close, 163 to 1013 labellings each.
+ sample_leg3.out complete: 25 vertices, three moves, 100 each for 3, 4, 5 leaves: 0 missed; medians 825, 1164.5, 1853. P6 held.
+ Helpers launched (opus): explore/zero (which vertices can carry 0, and what covers the rest), explore/branchy (arms that are not paths). Still running from unit 52: explore/unify.
+56. Next: results of unify, zero, branchy -> referees; Lean even case end to end and Theorem 15.1; one-page statement for the author; classical gluing constructions crossed with stacking; Jin et al. 1993 when the author supplies it.

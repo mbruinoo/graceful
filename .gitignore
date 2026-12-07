@@ -46,3 +46,4 @@ src/attack2/explore/**/out/
 src/attack2/explore/board/dump*.txt
 src/attack2/explore/dogears/*.txt
 src/attack2/explore/dogears/*.err
+lean/build/

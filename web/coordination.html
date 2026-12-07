@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:60, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:62, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -468,7 +468,21 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee: bundles of four-edge and five-edge legs, and the punctured-window conjecture", result:"No gap; wrote a second, independent proof of the punctured-window statement. Report: src/attack2/referee_hairs45_AW/REPORT.md"},
    {model:"Sonnet", status:"done", task:"Second referee: mixed bundles", result:"No gap. Now Proved and in the README. Report: src/attack2/referee_mixed23_AX/REPORT.md"},
    {model:"Sonnet", status:"done", task:"Second referee: four-edge and five-edge legs, punctured window", result:"No gap. Now Proved and in the README; the punctured-window conjecture is settled for every m from 3 up. Report: src/attack2/referee_hairs45_AY/REPORT.md"},
-   {model:"Sonnet", status:"done", task:"Second referee: the cut rules", result:"No gap. Now Proved and in the README. Report: src/attack2/referee_cutrule_AZ/REPORT.md"}]}
+   {model:"Sonnet", status:"done", task:"Second referee: the cut rules", result:"No gap. Now Proved and in the README. Report: src/attack2/referee_cutrule_AZ/REPORT.md"}]},
+ {id:52, when:"7 Dec 18:20", title:"Leaves as filler; literature check; a machine-checked proof",
+  summary:"New theorem, through two referees: at the vertex labelled 0, a leaves and b two-edge legs stack exactly when 2a + b is at least 2m+1 (one more when b is even). One leaf is worth two legs. The same filler idea, tested with the gap move at other vertices, removes every failure up to 12 vertices. A literature search found the general framework and the single-vertex cases in print (Superdock 2014; Bahls, Lake and Wertheim 2010; Shan and Zhong 2026) but not the statements for a general tree with their thresholds; one 1993 paper that may overlap could not be opened. The leaf-filler construction was then checked in the Lean proof assistant.",
+  self:["Theorem F found, proved and written up (src/attack2/explore/leaffill/REPORT.md); brute force and builds","Gap move with leaf filler, every tree to 12 vertices (leaffill/gapfill.cpp)","Spider map to 36 vertices with a second, independent program: the two-piece build misses 30% of three-legged spiders at 36","Bundle-then-remove tested: bundles are too rigid to trim (recorded as a failure)","Lean 4 installed; lean/LeafFill.lean and lean/LeafFillEven.lean accepted"],
+  agents:[
+   {model:"Opus", status:"done", task:"Referee: leaves as filler", result:"No gap; supplied closed formulas so the construction needs no search. Report: src/attack2/referee_leaffill_BA/REPORT.md"},
+   {model:"Sonnet", status:"done", task:"Second referee: leaves as filler", result:"No gap. Now Proved and in the README. Report: src/attack2/referee_leaffill_BB/REPORT.md"},
+   {model:"Opus", status:"done", task:"Literature search on all of the day's results, with a list of papers that could not be opened", result:"Framework and single-vertex cases known; general-tree thresholds, parity and clean cuts, punctured window not found. Highest-priority unread paper: Jin et al. 1993. Report: src/attack2/explore/literature2/REPORT.md"},
+   {model:"Opus", status:"running", task:"One statement for arms of every length: general counting bound, small-case table, most general construction", result:""}]},
+ {id:53, when:"7 Dec 18:51", title:"Lean checks a whole theorem; three helpers on the open directions",
+  summary:"The Lean proof assistant now accepts a complete statement about trees, not just the arithmetic: for every graceful tree with m edges and every j below m, hanging 2j+1 two-edge legs and m-j leaves at the vertex labelled 0 gives a graceful tree. The general stacking step is checked once and can be reused for every bundle theorem. Separately, allowing three-vertex pieces closes every spider hole tested so far (21 to 25 vertices).",
+  self:["lean/Stack.lean: definitions and the stacking step","lean/LeafFillTree.lean: the leaf-filler theorem, odd case, end to end","Three-piece run on the spider holes (src/attack2/explore/moves/holes3.out), still going past 25 vertices"],
+  agents:[
+   {model:"Opus", status:"running", task:"Which vertices of which trees can carry the label 0, and what covers the rest", result:""},
+   {model:"Opus", status:"running", task:"Arms that are not paths: forks, brooms and stars as stackable pieces", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
