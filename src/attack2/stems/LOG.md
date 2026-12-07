@@ -1643,6 +1643,13 @@ Open: derive the mirrors' end constants.
 * Own check (`explore/newshape/own_odd.py 200`, own checker): 19,701 G blocks and 100 T1 blocks valid; each also gives a graceful spider with a zigzag long leg, checked from the definition.
 * Launched referees SS (opus), TT (sonnet). Status: awaiting referees.
 
+### Between units, 7 Dec (11)
+
+* Helper spiderEq5 returned (`src/attack2/explore/spiderEq5/REPORT.md`): K legs of length 5 have a deal for every K ≥ 1 — three families K = 3a+3, 3a+4, 3a+5, each three fat groups A, B, C plus three single legs; complete written argument (moves, number tiling, label tiling, decrease). Method: infinite-width limit (6 three-group shapes), then exact search for the single legs. Length 6: no rule; K = 2 impossible ((6,6) has no deal; also (3,3), (7,7)..(10,10)); no 2- or 3-group limit shape. Earlier fatk.py symmetry-breaking flaw noted (conclusion stands for large widths).
+* Own check (`explore/newshape/own_len5.py 3000`): every K ≤ 3000 graceful with decreasing legs, from the definition.
+* Launched referees UU (opus), VV (sonnet) on the length-5 theorem. Awaiting referees.
+* Referee TT (sonnet) on windowodd families G, T1 and the W3 frame lemma: no gap; five wording corrections; rebuilt 19,701 + 150 blocks, identical to the code. SS (opus) still out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
