@@ -1695,6 +1695,10 @@ Open: derive the mirrors' end constants.
 * Own check (`explore/newshape/own_last.py 1000`): both families typed from the written tables, valid for every m ≤ 1000, and graceful on a zigzag long leg.
 * If the referees agree, the window is complete, and with the Proved reduction: a top block of k legs of length 2 at every offset m ≥ 1 for every k ≥ 2m+1. Launched referees AB (opus; Q, P and the whole assembly: reduction re-derived, coverage table, rebuild) and AC (sonnet; Q, P symbolic, coverage map by program). Awaiting referees.
 
+### Between units, 7 Dec (19)
+
+* Referee AC (sonnet) on windowlast: Part A (Q, P) no gap, rebuilt from the tables for m ≤ 1000, identical to the code, every named set checked m ≤ 400. Part B: coverage map by program, every (m, k) with 3 ≤ m ≤ 80, 2m+1 ≤ k ≤ 6m+4 built from repo code and valid (13,260 cases, none missing). AB (opus; assembly) still out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
