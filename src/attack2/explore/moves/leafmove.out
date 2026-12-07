@@ -1,0 +1,57 @@
+n=6: shapes 6; exchange pairs 10, unjoined 1; leaf-move pairs 9, joined by a jump 8, joined by a jump of that leaf's bracket 8; short leaf-move pairs 6, joined 5, by leaf bracket 5
+      unjoined pairs that are leaf moves: 1; that are short leaf moves: 1
+      per placement, over ordered leaf-move pairs: share of placements of T with a jump to T': mean 0.59, least 0.00, pairs where every placement can 6/18; with a leaf-bracket jump: mean 0.38
+      UNJOINED (leaf move):
+         degrees [3, 2, 2, 1, 1, 1] diameter 4 edges [(0, 1), (0, 4), (0, 5), (1, 3), (2, 5)]  [8 placements]
+         degrees [3, 2, 2, 1, 1, 1] diameter 4 edges [(0, 3), (0, 4), (0, 5), (1, 2), (1, 3)]  [6 placements]
+n=7: shapes 11; exchange pairs 30, unjoined 3; leaf-move pairs 25, joined by a jump 22, joined by a jump of that leaf's bracket 21; short leaf-move pairs 14, joined 12, by leaf bracket 12
+      unjoined pairs that are leaf moves: 3; that are short leaf moves: 2
+      per placement, over ordered leaf-move pairs: share of placements of T with a jump to T': mean 0.54, least 0.00, pairs where every placement can 7/50; with a leaf-bracket jump: mean 0.31
+      UNJOINED (leaf move):
+         degrees [4, 2, 2, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 3), (0, 5), (0, 6), (2, 4), (2, 6)]  [8 placements]
+         degrees [4, 2, 2, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 4), (0, 5), (0, 6), (1, 3), (2, 5)]  [16 placements]
+      UNJOINED (leaf move):
+         degrees [3, 2, 2, 2, 1, 1, 1] diameter 4 edges [(0, 1), (0, 5), (0, 6), (1, 4), (2, 6), (3, 5)]  [10 placements]
+         degrees [4, 2, 2, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 4), (0, 5), (0, 6), (1, 3), (2, 5)]  [16 placements]
+      UNJOINED (leaf move):
+         degrees [4, 3, 1, 1, 1, 1, 1] diameter 3 edges [(0, 1), (0, 4), (0, 5), (0, 6), (2, 5), (3, 5)]  [14 placements]
+         degrees [5, 2, 1, 1, 1, 1, 1] diameter 3 edges [(0, 1), (0, 2), (0, 4), (0, 5), (0, 6), (3, 6)]  [8 placements]
+n=8: shapes 23; exchange pairs 115, unjoined 4; leaf-move pairs 85, joined by a jump 82, joined by a jump of that leaf's bracket 82; short leaf-move pairs 37, joined 36, by leaf bracket 36
+      unjoined pairs that are leaf moves: 3; that are short leaf moves: 1
+      per placement, over ordered leaf-move pairs: share of placements of T with a jump to T': mean 0.41, least 0.00, pairs where every placement can 9/170; with a leaf-bracket jump: mean 0.23
+      UNJOINED (leaf move):
+         degrees [5, 2, 2, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 2), (0, 5), (0, 6), (0, 7), (1, 4), (3, 7)]  [22 placements]
+         degrees [5, 2, 2, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 3), (0, 5), (0, 6), (0, 7), (2, 4), (2, 6)]  [8 placements]
+      UNJOINED:
+         degrees [4, 3, 2, 1, 1, 1, 1, 1] diameter 4 edges [(0, 4), (0, 5), (0, 6), (0, 7), (1, 2), (1, 3), (1, 4)]  [8 placements]
+         degrees [4, 4, 1, 1, 1, 1, 1, 1] diameter 3 edges [(0, 1), (0, 5), (0, 6), (0, 7), (2, 6), (3, 6), (4, 6)]  [6 placements]
+      UNJOINED (leaf move):
+         degrees [3, 3, 2, 2, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 6), (0, 7), (1, 5), (2, 7), (3, 6), (4, 6)]  [16 placements]
+         degrees [4, 3, 2, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 6), (0, 7), (1, 3), (1, 4), (1, 5), (2, 7)]  [24 placements]
+      UNJOINED (leaf move):
+         degrees [3, 3, 2, 2, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 6), (0, 7), (1, 5), (2, 7), (3, 6), (4, 6)]  [16 placements]
+         degrees [4, 3, 2, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 5), (0, 6), (0, 7), (1, 3), (1, 4), (2, 6)]  [40 placements]
+n=9: shapes 47; exchange pairs 378, unjoined 7; leaf-move pairs 246, joined by a jump 243, joined by a jump of that leaf's bracket 241; short leaf-move pairs 92, joined 91, by leaf bracket 90
+      unjoined pairs that are leaf moves: 3; that are short leaf moves: 1
+      per placement, over ordered leaf-move pairs: share of placements of T with a jump to T': mean 0.34, least 0.00, pairs where every placement can 6/492; with a leaf-bracket jump: mean 0.18
+      UNJOINED (leaf move):
+         degrees [6, 2, 2, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 2), (0, 5), (0, 6), (0, 7), (0, 8), (1, 4), (3, 7)]  [34 placements]
+         degrees [6, 2, 2, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 3), (0, 5), (0, 6), (0, 7), (0, 8), (2, 4), (2, 6)]  [10 placements]
+      UNJOINED:
+         degrees [5, 3, 2, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 3), (0, 5), (0, 7), (0, 8), (2, 4), (2, 6), (2, 8)]  [12 placements]
+         degrees [5, 4, 1, 1, 1, 1, 1, 1, 1] diameter 3 edges [(0, 1), (0, 2), (0, 6), (0, 7), (0, 8), (3, 8), (4, 8), (5, 8)]  [22 placements]
+      UNJOINED (leaf move):
+         degrees [5, 3, 2, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 2), (0, 6), (0, 7), (0, 8), (1, 4), (1, 5), (3, 8)]  [78 placements]
+         degrees [5, 3, 2, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 7), (0, 8), (1, 3), (1, 4), (1, 5), (1, 6), (2, 8)]  [32 placements]
+      UNJOINED:
+         degrees [4, 3, 3, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 7), (0, 8), (1, 3), (1, 6), (2, 8), (4, 8), (5, 8)]  [62 placements]
+         degrees [3, 3, 3, 2, 1, 1, 1, 1, 1] diameter 5 edges [(0, 5), (0, 7), (0, 8), (1, 2), (1, 3), (1, 4), (2, 6), (2, 8)]  [102 placements]
+      UNJOINED:
+         degrees [4, 3, 2, 2, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 7), (0, 8), (1, 3), (1, 5), (1, 6), (2, 8), (4, 7)]  [30 placements]
+         degrees [3, 3, 2, 2, 2, 1, 1, 1, 1] diameter 5 edges [(0, 1), (0, 7), (0, 8), (1, 6), (2, 4), (2, 5), (2, 8), (3, 7)]  [42 placements]
+      UNJOINED:
+         degrees [4, 3, 2, 2, 1, 1, 1, 1, 1] diameter 5 edges [(0, 1), (0, 6), (0, 7), (0, 8), (2, 4), (2, 5), (2, 6), (3, 8)]  [94 placements]
+         degrees [4, 4, 2, 1, 1, 1, 1, 1, 1] diameter 4 edges [(0, 1), (0, 6), (0, 7), (0, 8), (1, 3), (1, 4), (1, 5), (2, 7)]  [58 placements]
+      UNJOINED (leaf move):
+         degrees [7, 2, 1, 1, 1, 1, 1, 1, 1] diameter 3 edges [(0, 1), (0, 2), (0, 3), (0, 5), (0, 6), (0, 7), (0, 8), (4, 8)]  [10 placements]
+         degrees [6, 3, 1, 1, 1, 1, 1, 1, 1] diameter 3 edges [(0, 1), (0, 2), (0, 5), (0, 6), (0, 7), (0, 8), (3, 7), (4, 7)]  [26 placements]

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 75** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 76** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2225,3 +2225,7 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 
 ### (101) Jumps as edge exchanges; the shape graph (7 Dec)
 * `moves/quotient.py`: exchange-neighbour pairs of shapes realised by a jump: 2/2, 9/10, 27/30, 111/115, 371/378 (n=5..9); shape graph connected, diameter n−3. JUMP.md §9. Placements = common bases of graphic matroid and length-partition matroid. Next (75): which 7 pairs at n=9 are not realised and why; lifting for leaf moves only (share of leaf-move neighbours realised, and from EVERY placement or only some).
+
+### (102) Leaf moves, leaf swing, unjoined pairs (7 Dec)
+* `moves/leafmove.py`, `swing.py`, `unjoined.py`. Swing lemma: a leaf bracket's only jump is the turn-over about the leaf (new parent 2l−u), always a tree. Leaf-move pairs of shapes joined by a jump: 8/9, 22/25, 82/85, 243/246 (n=6..9), nearly all by a swing; but mean share of placements that work 0.59 → 0.34. Unjoined families: spiders 2,2,1.. ↔ 3,1.. (none, n ≤ 11); double stars (n−2,2) ↔ (n−3,3) joined iff n even (n ≤ 11). JUMP.md §10.
+* Next (76): prove or break the spider midpoint statement; classify double-star placements (few, rigid) to explain the parity; which placements admit the swing to a given neighbour (a rule choosing the placement).

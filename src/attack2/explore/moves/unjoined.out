@@ -1,0 +1,6 @@
+n=6: spider 2,2,1.. (8 placements) <-> spider 3,1.. (6): 0 jumps; double star (4,2) [6] <-> (3,3) [6]: 2 jumps
+n=7: spider 2,2,1.. (16 placements) <-> spider 3,1.. (8): 0 jumps; double star (5,2) [8] <-> (4,3) [14]: 0 jumps
+n=8: spider 2,2,1.. (22 placements) <-> spider 3,1.. (8): 0 jumps; double star (6,2) [8] <-> (5,3) [22]: 2 jumps; double star (5,3) [22] <-> (4,4) [6]: 6 jumps
+n=9: spider 2,2,1.. (34 placements) <-> spider 3,1.. (10): 0 jumps; double star (7,2) [10] <-> (6,3) [26]: 0 jumps; double star (6,3) [26] <-> (5,4) [22]: 14 jumps
+n=10: spider 2,2,1.. (40 placements) <-> spider 3,1.. (12): 0 jumps; double star (8,2) [10] <-> (7,3) [36]: 2 jumps; double star (7,3) [36] <-> (6,4) [20]: 12 jumps; double star (6,4) [20] <-> (5,5) [22]: 8 jumps
+n=11: spider 2,2,1.. (58 placements) <-> spider 3,1.. (12): 0 jumps; double star (9,2) [12] <-> (8,3) [42]: 0 jumps; double star (8,3) [42] <-> (7,4) [32]: 22 jumps; double star (7,4) [32] <-> (6,5) [48]: 0 jumps

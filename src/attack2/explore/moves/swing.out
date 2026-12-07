@@ -1,0 +1,5 @@
+n=5: placements 12; swings 16 (not a tree: 0); pieces under swings 4; placements with no swing 0; shapes reached from the star by swings 3/3; shape graph under swings connected True
+n=6: placements 40; swings 52 (not a tree: 0); pieces under swings 14; placements with no swing 4; shapes reached from the star by swings 3/6; shape graph under swings connected True
+n=7: placements 164; swings 272 (not a tree: 0); pieces under swings 48; placements with no swing 8; shapes reached from the star by swings 5/11; shape graph under swings connected True
+n=8: placements 752; swings 1304 (not a tree: 0); pieces under swings 208; placements with no swing 30; shapes reached from the star by swings 5/23; shape graph under swings connected True
+n=9: placements 4020; swings 7984 (not a tree: 0); pieces under swings 926; placements with no swing 114; shapes reached from the star by swings 8/47; shape graph under swings connected True

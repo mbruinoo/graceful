@@ -118,3 +118,28 @@ Reading: "same tree" is the wrong fence. The jump network is natural on all plac
 * **Shape map.** `π`: placement → tree shape. The conjecture says `π` is onto. A jump either stays in a fibre of `π` (same tree) or crosses to the fibre of an exchange neighbour.
 * **Observation (`quotient.py`, all shapes, n ≤ 9).** Of the pairs of distinct shapes that are exchange neighbours, the share realised by a jump between two graceful placements is 2/2, 9/10, 27/30, 111/115, 371/378 at n = 5…9 (98% at 9). The graph of shapes under realised jumps is connected, with diameter 2, 3, 4, 5, 6 = n − 3.
 * **What a theorem would look like (not proved).** *Lifting:* for a named kind of exchange (for example, moving one leaf to a neighbouring vertex), if `T` has a placement then some placement of `T` jumps to a placement of `T′`. Since every tree is reached from the star by leaf moves, lifting for leaf moves would give the conjecture. Hrnčiar and Haviar's "transfers" of leaves (2001, recalled from memory) are lifts of this kind for particular label patterns.
+
+## 10. Leaf moves, the leaf swing, and the unjoined pairs
+
+**Swing lemma (elementary; one-line argument below, not yet refereed).** Let `l` be a leaf hanging from `u`. The only jumps of that bracket are: keep it, or turn it over about the leaf so that `l` hangs from `w = 2l − u`. If `0 ≤ w ≤ m` the result is always a tree placement.
+*Why.* Removing the bracket isolates `l`; the bracket put back has the same length `d = |l − u|` and must touch `l`, so its other end is `l − d` or `l + d`, that is `u` or `2l − u`. Re-hanging a leaf on any other vertex gives a tree. ∎
+*Picture.* A door hinged at the leaf. In label terms: a leaf can hop from `u` to `w` exactly when it sits halfway between them.
+
+**Observation (`leafmove.py`, `swing.py`, all trees, n ≤ 9).**
+
+| n | leaf-move pairs of shapes | joined by a jump | joined by a swing | mean share of placements of T that can jump to T′ | pairs where every placement can |
+|---|---|---|---|---|---|
+| 6 | 9 | 8 | 8 | 0.59 | 6/18 |
+| 7 | 25 | 22 | 21 | 0.54 | 7/50 |
+| 8 | 85 | 82 | 82 | 0.41 | 9/170 |
+| 9 | 246 | 243 | 241 | 0.34 | 6/492 |
+
+* A leaf move between shapes almost always lifts, and almost always as a swing. It lifts from some placement, not from every placement, and the share of placements that work falls with n. A lifting theorem has to choose the placement.
+* Swings alone: 7984 at n = 9, none ever leaves the trees (as the lemma says). The shapes are connected under swings as a whole, but following swings from the star reaches only 3/6, 5/11, 5/23, 8/47 shapes at n = 6…9; 114 placements at n = 9 have no swing at all.
+
+**The unjoined pairs.** At n = 9 seven exchange-neighbour pairs have no jump; three are leaf moves. Two families recur (`unjoined.py`, n = 6…11):
+
+1. *Spider with legs 2,2,1,…,1 ↔ spider with legs 3,1,…,1.* No jump at any n = 6…11 (8, 16, 22, 34, 40, 58 placements against 6, 8, 8, 10, 12, 12). By the swing lemma, for hub degree ≥ 4 this says: in no graceful placement of the 2,2,1,… spider does the end of one 2-leg sit halfway between its own neighbour and the end of the other 2-leg. **Observation**, n ≤ 11; no argument yet.
+2. *Double stars with centre degrees (n−2, 2) ↔ (n−3, 3).* 2, 0, 2, 0, 2, 0 jumps at n = 6…11: joined exactly when n is even. Also (4,3)↔(5,2) at 7 and (7,4)↔(6,5) at 11 have none, while (6,3)↔(5,4) at 9 has 14. **Observation**; the odd-degree parity count does not explain it.
+
+The other four unjoined pairs at n = 9 are not leaf moves (a whole branch would have to move).
