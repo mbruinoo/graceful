@@ -1,3 +1,10 @@
 n=21 S(4,4,12) with pieces up to 3: 428
 n=22 S(5,5,11) with pieces up to 3: 420
 n=23 S(4,5,13) with pieces up to 3: 1013
+n=23 S(5,5,12) with pieces up to 3: 457
+n=23 S(5,7,10) with pieces up to 3: 897
+n=24 S(4,4,15) with pieces up to 3: 672
+n=24 S(5,5,13) with pieces up to 3: 575
+n=24 S(5,7,11) with pieces up to 3: 909
+n=24 S(6,6,11) with pieces up to 3: 431
+n=25 S(2,11,11) with pieces up to 3: 163
