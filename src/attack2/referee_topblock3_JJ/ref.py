@@ -2,6 +2,7 @@
 
   python3 -B ref.py fam 300     explicit CP families: CP check + both frames checked from the definition
   python3 -B ref.py solve 25    own CP-SAT solver for CP(m,s), every s, both frames, m <= N
+  python3 -B ref.py lines 300   which explicit k-lines hold for which m
   python3 -B ref.py splits 6    split bound T >= m + k/2 on all blocks (small m,k) found by CP-SAT enumeration
 """
 import sys
@@ -319,6 +320,27 @@ def splits(Mmax):
     print("split-bound violations:", viol)
 
 
+
+
+def lines(N):
+    """Which k-lines does the explicit (non-BQ) set give, for every m <= N?"""
+    miss = {}
+    for m in range(1, N + 1):
+        ks = set()
+        c = [(0, rot(m)), (1, s1(m)), (m, ident(m + 1)), (m + 1, ident(m)), (m - 1, boust(m))]
+        if m not in (1, 2, 3, 5):
+            c.append((2, s2(m)))
+        for s, sig in c:
+            assert is_cp(m, s, sig)
+            ks |= check_both(m, s, sig, [], "")
+        for name, k, need in [("2m+2", 2*m+2, True), ("2m+3", 2*m+3, m != 5), ("3m", 3*m, m >= 2),
+                              ("3m+1", 3*m+1, True), ("3m+2", 3*m+2, True), ("3m+3", 3*m+3, True),
+                              ("4m", 4*m, m >= 2 and m != 5), ("4m+1", 4*m+1, True), ("4m+2", 4*m+2, True)]:
+            if (k in ks) != need:
+                miss.setdefault(name, []).append((m, k in ks))
+    print("deviations from predicted line domains:", miss or "none")
+
+
 if __name__ == "__main__":
     cmd, N = sys.argv[1], int(sys.argv[2])
-    {"fam": fam, "solve": solve, "splits": splits}[cmd](N)
+    {"fam": fam, "solve": solve, "splits": splits, "lines": lines}[cmd](N)
