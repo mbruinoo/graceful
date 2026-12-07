@@ -105,9 +105,9 @@ def frame_data(m, legs):
     assert first == list(range(R+1, R+k+1)), "first labels not top"
     tips3 = sorted(l[2] for l in rl if len(l) == 3)
     assert tips3 == list(range(k+1, R+1)), "tips3"
+    assert all(len(l) in (2, 3) for l in rl)
     sig = {}; tip = {}
     for l in rl:
-        assert all(len(l) in (2, 3) for l in rl)
         sig[l[1]] = l[0]
         if len(l) == 3: tip[l[1]] = l[2]
     assert set(sig) == set(range(1, k+1)), "sources not [1,k]"

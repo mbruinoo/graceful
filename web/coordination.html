@@ -401,7 +401,7 @@ const UNITS=[
    {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (resumed after a container restart)", result:""},
    {model:"Opus", status:"done", task:"An explicit endless family of stacks of 2s and 3s with fewer than 2m+1 legs", result:"Found one: n legs of length 2 and n of length 3 stack exactly when 7n is at least 6m+3 (n up to m), so fewer than 2m+1 legs suffice for every m from 3 on. Also a way to grow a stack into a bigger one that stays exactly on the coin bound. Report: src/attack2/explore/mix23/REPORT.md. With two referees now."},
    {model:"Opus", status:"done", task:"Referee: the 2s-and-3s family and the growing step", result:"No gap in the family or the growing step; one small gap in the on-the-bound rule at m = 0, repaired by assuming m is at least 1. Rebuilt 6,493 stacks itself. Report: src/attack2/explore/referee_mix23_AH/REPORT.md"},
-   {model:"Sonnet", status:"running", task:"Second referee: the same, with an independent program", result:""},
+   {model:"Sonnet", status:"done", task:"Second referee: the same, with an independent program", result:"No gap; see unit 44."},
    {model:"Opus", status:"done", task:"Referee: the count of band stacks at exactly 2m+1 legs, with the first referee's repair", result:"Complete, no gap; wrote the repaired step out in full and matched the formula by its own enumeration. Report: src/attack2/explore/referee_band_AF/REPORT.md"},
    {model:"Sonnet", status:"done", task:"Second reader for the repaired step of the band count", result:"No gap; three wording corrections. The band count is now Proved (README section 15)."}]},
  {id:44, when:"7 Dec 10:55", title:"A second obstacle: one short leg beside long ones",
@@ -409,7 +409,7 @@ const UNITS=[
   self:["Exhaustive lists of the mixes the coin bound allows but that have no stack: 68 of 274 at m = 1 with three legs, 3 of 113 at m = 2 with five legs, none in the other cases tried (src/attack2/explore/newshape/own_exceptions.out)"],
   agents:[
    {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes (long solver runs)", result:""},
-   {model:"Sonnet", status:"running", task:"Second referee: the 2s-and-3s family and the growing step", result:""},
+   {model:"Sonnet", status:"done", task:"Second referee: the 2s-and-3s family and the growing step", result:"No gap; the same small repair at m = 0 as the first referee. Rebuilt 6,493 stacks itself. The family is now Proved (README section 15)."},
    {model:"Opus", status:"running", task:"Find and prove the second obstacle (a short leg beside long ones), and test it against exhaustive tables", result:""}]}
 ];
 /* DATA-END */

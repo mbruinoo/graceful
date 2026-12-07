@@ -210,3 +210,12 @@ Put `X = 4k − 4m − 2`, `Y = 2m+1`, `v₀ = E − m` and `D = X² − 2Y²`.
 - `m17lad.out`: one ladder block at `m = 17`.
 
 Nothing was committed. The folder has no `__pycache__` and no binaries.
+
+
+## Corrections after refereeing (coordinator, 7 Dec 2026)
+
+Referees AH (opus) and AI (sonnet) found no gap in M1 or M2, and the same small gap in M3, repaired the same way.
+* M1: the hypotheses force m ≥ 3; state it so. In §2 step 3 the first lengths are the integers m+3n+1 … m+5n (label = m + rank); only differences are the same in ranks and labels. "holds since n ≤ 2m" should read "since ⌊n/2⌋ ≤ m".
+* M2 step 2: the new valleys lie in [k'−m'+1, k'+R'] and k'+R' ≤ k'+p because p = 2R'−1 ≥ R'; the inner sources among them were tips of length-2 legs, keep their first label and second length, and gain a third edge. The shift R−R' applies to tips, not to valleys.
+* M3: the rule needs m ≥ 1 (then X ≥ 4; the equivalence "k = c(m) iff D < 8X−16" fails only at (m,k) = (0,1)). Orbit A starts its induction at (3,3,3), checked directly (D = 2 < 64); the m = 0 leg (2,1) lifts to (1,2,1). The stated sequences are unaffected.
+* §0 item 3: the counts 77 (m ≤ 300) and 154 (m ≤ 20000) are lifted offsets plus Rot3 offsets; they do not include the 38 stored blocks for 3 ≤ m ≤ 40 themselves (with them AI counts 107 for m ≤ 300).

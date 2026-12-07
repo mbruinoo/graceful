@@ -1758,6 +1758,11 @@ Open: derive the mirrors' end constants.
 * Own computation (explore/newshape/own_exceptions.py, .out; exhaustive via topL/tbl.cpp): the coin bound is not the only obstruction. Allowed by the bound but no block: m=1, k=3, N <= 24: 68 of 274 multisets — every multiset with a leg of length 2 once N >= 18, plus (2,2,10..14), (2,4,9), (2,3,13), (2,5,11), ..., (3,3,b) for b >= 15, (3,5,14). m=2, k=5, N <= 20: 3 of 113: (2,2,2,2,10..12). None at m=1,k=4 (241, N <= 22), m=3,k=7 (45, N <= 21), and unit 43's cases. All failures have k = 2m+1, a short leg beside long ones, slack 0, 2 or 4. So unit 43's "exact criterion" Observation holds only away from that corner.
 * Launched (opus): shortleg — find and prove the second necessary condition behind these failures; extend the tables; what it means for Conjecture TB at k = 2m+2.
 
+### Between units, 7 Dec (30): mix23 Proved
+* AI (sonnet): no gap in M1, M2; M3 algebra correct, same m >= 1 repair as AH. Own builder: 6,493 Rot3 blocks (m <= 300), four orbits to m ~ 1.5e6, 89 stored frame blocks lifted twice.
+* README §15: block "Mixed legs below 2m+1: an explicit family" (Rot3, corollary, lift, c(m) on four sequences; Observation m <= 40; the exceptions Observation from unit 44). Corrections appended to mix23/REPORT.md. Map: one proved, one obs entry. Picture page line.
+* Still running: top3b, shortleg.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

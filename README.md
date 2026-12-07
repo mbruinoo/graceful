@@ -1558,6 +1558,53 @@ Consequences (Proved, same referees):
 * *Observation* (`topL/tbl.cpp`, exhaustive): for `L = 4 … 8`, `m ≤ 3`, a
   block of `k` legs of length `L` exists for every `2m+1 ≤ k ≤ 2m+6`.
 
+**Mixed legs below `2m+1`: an explicit family** (Proved;
+`src/attack2/explore/mix23/REPORT.md` with the corrections at its end;
+referees `referee_mix23_AH`, `referee_mix23_AI`, 7 Dec 2026; not searched in
+the literature).
+
+* **Family Rot3.** For `m ≥ 3` and `⌈(6m+3)/7⌉ ≤ n ≤ m` there is an explicit
+  top block at offset `m` with `n` legs of length 2 and `n` legs of length 3.
+  With `E = O = n` the coin bound reads exactly `7n ≥ 6m+3`, so for `n ≤ m`
+  such a block exists **if and only if** `7n ≥ 6m+3`. In ranks (label − `m`),
+  with `p = 4n−2m−1`, `q = 2n−p`, `μ = 4n−3m−1`, `d_r(x) = 2x mod r` taken in
+  `[1,r]`, and `π` a permutation of `[1,n]` with distinct sums in the window
+  of `CP(h,0)` (`n = 2h+1`) or `CP(h,1)` (`n = 2h`): the low ranks `[1,2n]`
+  are the second labels; rank `x ≤ p` gets first label `5n−p+d_p(x)`, rank
+  `p+y` gets `3n+d_q(y)`; the ranks `v_i = i+π(i)+μ−n−1` are the valleys of
+  the length-3 legs, with tips `2n+i`. The two doubling rotations give two
+  intervals of lengths, the valley-to-tip steps the interval between them.
+  Coordinator's check from these formulas: all 474 admissible `(m,n)`,
+  `m ≤ 80`, also graceful on the base leg `0, m, 1, …`
+  (`src/attack2/explore/newshape/own_rot3.py`); both referees: 6,493 blocks,
+  `m ≤ 300`.
+* **Corollary.** For every `m ≥ 3` some mixed block has at most `2m` legs
+  (`k = 2⌈(6m+3)/7⌉`, about `6/7` of `2m+1`, against the bound `0.854`). So
+  any spider with a deal on `m ≥ 3` edges, plus `n` legs of length 2 and `n`
+  of length 3 with `⌈(6m+3)/7⌉ ≤ n ≤ m`, has a deal and is graceful.
+* **The lift.** A block of legs of lengths 2 and 3 is *in frame Φ* if its first
+  labels are the top `k` ranks, the tips of its length-3 legs the next `O`
+  ranks, and every valley has rank `≤ k−m`. From a frame-Φ block at
+  `(m', E', O')`, `R' = E'+2O'`, an explicit construction (one doubling
+  rotation, two interleaved combs) gives a frame-Φ block at
+  `(2R'+m'−1, E'+2R'−1, O'+R'+m')`; it keeps `E − m`.
+* **Exactly on the coin bound.** Write `c(m) = ⌈(2+√2)(2m+1)/4⌉`, the least
+  `k` the coin bound allows for legs `≥ 2`. If a frame-Φ block at offset
+  `m ≥ 1` has `k = c(m)` legs and `E − m ≤ 2`, so does its lift. From four
+  small blocks this gives blocks with exactly `c(m)` legs for
+  `m = 3, 20, 119, 696, …`; `8, 49, 288, …`; `13, 78, 457, …`;
+  `18, 107, 626, …`; at these offsets `c(m)` is the exact minimum.
+  *Observation:* a frame-Φ block with `c(m)` legs exists for every
+  `3 ≤ m ≤ 40` (CP-SAT, `mix23/framescan_opt.out`). *Conjecture:* for every
+  `m ≥ 3`.
+* **The coin bound is not the only obstruction** (*Observation*, exhaustive,
+  `src/attack2/explore/newshape/own_exceptions.py`): at `k = 2m+1` a short leg
+  beside long ones can fail although the bound allows it. `m = 1`, `k = 3`,
+  `N ≤ 24`: 68 of the 274 allowed multisets have no block, among them every
+  multiset containing a leg of length 2 once `N ≥ 18`. `m = 2`, `k = 5`,
+  `N ≤ 20`: 3 of 113 (`(2,2,2,2,b)`, `b = 10, 11, 12`). None among the allowed
+  multisets at `(m,k,N ≤) = (1,4,22), (3,6,20), (3,7,21), (4,8,22)`.
+
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the
 ranges shown; the referees judged the arguments free of errors but with gaps
