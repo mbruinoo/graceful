@@ -31,3 +31,35 @@ already fails one run, so "beta >= 2 => one run" is an artefact of n <= 22.
 == Pass 3: three arms, larger parameters (cvsearch K = 2), beta 1..4, arms up to 10 ==
 Expected: one run iff some arm is small relative to beta (roughly min arm <= 2 beta + 1, from the
 construction b^z a^x b^y a^s worked out by hand); two runs for everything else; nothing needs three.
+Read pass 3: exactly "one run iff min arm <= 2 beta + 1", two runs otherwise, for beta <= 4, arms <= 10
+(880 trees). My bound guess (2 beta + 1) came from the hand construction b^z a^x b^y a^s (T3) and
+was right; I did not expect the rule to be this sharp.
+
+Side passes (expectations written before each):
+* twinnable.cpp on coronas of stars: expected the corona K_{1,k} (.) K1 to have a placement where every
+  non-leaf vertex has a removable leaf (which with the twin lemma would prove all star skeletons).
+  Read: none for k = 3..7 (only 8, 8, 4, 4, 4 buildable placements); with c at an end and only the arms
+  required: none for any beta = 1 star-skeleton tree on n <= 15. twinarms.py: in every buildable
+  placement of every star-skeleton leafy tree on n <= 12 at most TWO arms have a removable leaf.
+  Dead end for twins.
+* SINGLE=1 cvsearch (one fed vertex per run): expected about k - 1 runs. Read: far worse for small arms
+  (S1;1,1,1,1,1 not within 6 runs). Dead end.
+* topup.py: expected the T3 arm u3 to be a receiver afterwards always. Read: exactly when the free
+  arm s2 is even (472 / 944). This parity led to the ladder lemma and to S2R / S2R'.
+* ladder.py: expected the ladder (rungs g+i usable with r+i, one receiver fixed) to hold always
+  (it follows from the proof of Lemma C). Read: 12,700 rungs, 0 failures.
+
+== Pass 4: four arms, beta 1..2, arms <= 6 (cvsearch K = 3) ==
+Expected: two runs common for beta = 1 (most trees with three arms >= 3), three runs only for a few
+beta = 1 trees with four arms >= 3; beta = 2 nearly all one run. No tree needs four.
+Read pass 4 (k4.out, 252 trees): beta = 1: 61 one run, 59 two, 6 three (3333, 5333, 5533, 5553, 5555,
+6666 -- all-odd or all-equal-and-large); beta = 2: 96 one run, 30 two. No four. As expected in
+outline; the parity pattern of the three-run set was not expected.
+
+== Pass 5: n = 19, 20 (all leafy trees, K = 3), read after pass 1's n = 18 ==
+Expected (written with pass 1): ~60 / ~150 two-run trees, no three-run tree.
+Read: n = 19: 1309 / 5300 / 43 two / 0 three; n = 20: 2135 / 10856 / 145 two / 1 three (S1;5,3,3,3).
+Features (tabulate.py): skeleton type, hard count, skeleton diameter, branch count do not separate
+one run from two. Best simple separator (tabulate2.py): the least own-leaf count over skeleton
+branch vertices: >= 3 -> always one run (4,226 trees with a branch vertex), = 2 -> 5 two-run trees,
+= 1 -> 205 of 12,475 need two or three.

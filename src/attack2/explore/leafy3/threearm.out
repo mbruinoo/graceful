@@ -1,0 +1,2 @@
+three-arm builds, beta <= 8, arms <= 16: 6528 trees, 0 wrong; {('ThmD+append', 1): 544, ('T3', 1): 4948, ("S2R'", 2): 910, ('S2R', 2): 126}
+S2R and S2R' on their own: 32768 parameter sets, all built the right tree

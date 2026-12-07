@@ -1,0 +1,90 @@
+Example 1 (Theorem 3A, two runs, S2R'): centre with 1 leaf, arms with 4, 4, 4 leaves (n = 16).
+  seed (caterpillar u3 - c, all of c's neighbours in a row): 4-5 4-6 4-7 4-8 3-8 2-8 1-8 0-8
+  8  +-----------------------+
+  7     +--------------------+
+  6        +-----------------+
+  5           +--------------+
+  4              +-----------+
+  3              +--------+
+  2              +-----+
+  1              +--+
+    0  1  2  3  4  5  6  7  8  
+  run at gap 6 (between labels 5 and 6), length r = 2, word baaaa
+    b: gap 6, receivers 4 (c) and 7 (u2); feed 7 (u2)
+    a: gap 7, receivers 5 (u1) and 8 (u2); feed 5 (u1)
+    a: gap 7, receivers 5 (u1) and 8 (leaf of c); feed 5 (u1)
+    a: gap 7, receivers 5 (u1) and 8 (leaf of u1); feed 5 (u1)
+    a: gap 7, receivers 5 (u1) and 8 (leaf of u1); feed 5 (u1)
+ 13  +--------------------------------------+
+ 12     +-----------------------------------+
+ 11        +--------------------------------+
+ 10           +-----------------------------+
+  9              +--------------------------+
+  8              +-----------------------+
+  7              +--------------------+
+  6                    +-----------------+
+  5                 +--------------+
+  4                 +-----------+
+  3                 +--------+
+  2                 +-----+
+  1              +--+
+    0  1  2  3  4  5  6  7  8  9  10 11 12 13 
+  4=c, 5=u1, 12=u2, 13=u3
+  run at gap 9 (between labels 8 and 9), length r = 4, word bbb
+    b: gap 9, receivers 5 (u1) and 12 (u2); feed 12 (u2)
+    b: gap 10, receivers 6 (leaf of u2) and 13 (u2); feed 13 (u2)
+    b: gap 11, receivers 7 (leaf of u1) and 14 (u2); feed 14 (u2)
+ 16  +-----------------------------------------------+
+ 15     +--------------------------------------------+
+ 14        +-----------------------------------------+
+ 13           +--------------------------------------+
+ 12              +-----------------------------------+
+ 11              +--------------------------------+
+ 10              +-----------------------------+
+  9                    +--------------------------+
+  8                 +-----------------------+
+  7                 +--------------------+
+  6                             +-----------------+
+  5                                +--------------+
+  4                                   +-----------+
+  3                 +--------+
+  2                 +-----+
+  1              +--+
+    0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15 16 
+  4=c, 5=u1, 15=u2, 16=u3
+  final: 4-5 5-7 5-8 11-15 10-15 9-15 5-12 5-13 6-15 4-14 4-15 4-16 3-16 2-16 1-16 0-16
+
+Example 2 (T3, one run): centre with 1 leaf, arms with 3, 3, 3 leaves (n = 13).
+  parameters d=0 t3=1 t1=1 g=2 i=0 z=1 j=2 c=4 r=3
+  seed: 2-3 2-4 1-4 0-4 0-5
+  5  +--------------+
+  4  +-----------+
+  3     +--------+
+  2        +-----+
+  1        +--+
+    0  1  2  3  4  5  
+  run at gap 2 (between labels 1 and 2), length r = 3, word baabbaaa
+    b: gap 2, receivers -1 (-) and 4 (c); feed 4 (c)
+    a: gap 3, receivers 0 (u1) and 5 (c); feed 0 (u1)
+    a: gap 3, receivers 0 (u1) and 5 (leaf of u3); feed 0 (u1)
+    b: gap 3, receivers 0 (u1) and 5 (u3); feed 5 (u3)
+    b: gap 4, receivers 1 (leaf of c) and 6 (u3); feed 6 (u3)
+    a: gap 5, receivers 2 (new child of c) and 7 (u3); feed 2 (new child of c)
+    a: gap 5, receivers 2 (new child of c) and 7 (leaf of u1); feed 2 (new child of c)
+    a: gap 5, receivers 2 (new child of c) and 7 (leaf of u1); feed 2 (new child of c)
+ 13  +--------------------------------------+
+ 12  +-----------------------------------+
+ 11     +--------------------------------+
+ 10        +-----------------------------+
+  9  +--------------------------+
+  8  +-----------------------+
+  7           +--------------------+
+  6              +-----------------+
+  5        +--------------+
+  4        +-----------+
+  3        +--------+
+  2                                +-----+
+  1                                +--+
+    0  1  2  3  4  5  6  7  8  9  10 11 12 13 
+  final: 10-11 10-12 2-5 2-6 2-7 4-10 3-10 0-8 0-9 2-12 1-12 0-12 0-13
+  (the first b gives c a new child; it enters the left queue and is reached after r = 3 pops: it is u2)

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 89** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 90** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2310,3 +2310,10 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * `seeds/seedjump.py` (expected: every seed is one jump from a buildable placement, since every tree to 14 costs at most one jump): true for the 5-path seed (3 of its 3 single jumps land on a buildable placement, one keeping the tree) and for the four 6-vertex seeds (3, 1, 1, 3 such jumps); FALSE for the 7-vertex two-forks seed: none of its 5 single jumps reaches a buildable placement. So the 14-vertex tree that needs it gets its cost-1 route through a different placement, where the jump is not at the seed. Seeds and jumps are two different residues, not one.
 * No new subagents this unit (one helper already out; run 89 of the cap of 90, which the author made a reporting line on 7 Dec).
 * Next: (93) leafy3 helper → referees; (91) finish treecore at 15; (95) with the cap reached at the next unit, ask the author whether to continue hourly units or pause until the Thursday reset.
+
+### (115) leafy3 helper returned; referees launched (7 Dec, about 23:40 UTC; run 90 = the cap, a reporting line)
+* Helper (opus) report `explore/leafy3/REPORT.md`. Ladder lemma (after feeding one receiver x times, a ladder of x+1 usable gaps with lengths r..r+x, partner moving two labels per rung); Theorem 3A (every leafy tree with a three-arm star skeleton, centre with ≥ 1 leaf, is buildable with at most two runs; explicit rules S2R, S2R′, T3); Corollary 3S (spider skeleton with two legs of length 1 and one arbitrary leg). All: Proved by the helper, awaiting referees.
+* **Fails:** "two conveyor runs for every leafy tree" at n = 18 (centre with 1 leaf, four arms of 3 leaves; needs three). Runs needed, all leafy trees: n = 18: 826 / 2607 / 12 / 1 for 0 / 1 / 2 / 3; n = 19: 1309 / 5300 / 43 / 0; n = 20: 2135 / 10856 / 145 / 1. Conjecture L itself still has no failure, now to n = 20. Expected by the helper and by me: two runs to 20; wrong. The count goes 1 (n ≤ 15), 2 (16, 17), 3 (18): the same slow creep as seeds and jumps.
+* No visible feature separates one run from two (skeleton type, hard vertices, diameter, branch vertices). Best fit: if every skeleton vertex of skeleton degree ≥ 3 has at least 3 own leaves, one run suffices (4226 trees, n ≤ 20).
+* README updated (the "two runs" observation corrected). Launched referees BP (opus) and BQ (sonnet) on the ladder lemma, Theorem 3A, Corollary 3S.
+* Next: (96) referees BP, BQ → README; (91) treecore at 15; (97) ask: is the number of runs bounded by a function of the largest skeleton degree? star skeletons k = 4: 3 runs; k = 5, 6?

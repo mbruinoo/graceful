@@ -1,0 +1,10 @@
+n=3: star-skeleton leafy trees 0; max twinnable arms -> #trees {}
+n=4: star-skeleton leafy trees 0; max twinnable arms -> #trees {}
+n=5: star-skeleton leafy trees 0; max twinnable arms -> #trees {}
+n=6: star-skeleton leafy trees 0; max twinnable arms -> #trees {}
+n=7: star-skeleton leafy trees 0; max twinnable arms -> #trees {}
+n=8: star-skeleton leafy trees 1; max twinnable arms -> #trees {2: 1}
+n=9: star-skeleton leafy trees 2; max twinnable arms -> #trees {2: 2}
+n=10: star-skeleton leafy trees 5; max twinnable arms -> #trees {2: 5}
+n=11: star-skeleton leafy trees 9; max twinnable arms -> #trees {2: 9}
+n=12: star-skeleton leafy trees 16; max twinnable arms -> #trees {2: 16}

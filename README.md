@@ -1825,7 +1825,12 @@ ends, with base case the single edge.
 *Observation* (all leafy trees, `n ≤ 17`, `leafy2/conveyor*.out`): a
 caterpillar followed by one conveyor run builds every leafy tree for
 `n ≤ 15` and 937 of 939, 1759 of 1765 at `n = 16, 17`; two runs build all
-of them. Z* holds for `n ≤ 16` (`anchor0.out`). **Fails:** one conveyor
+of them for `n ≤ 17`. **Fails** at `n = 18`: the centre with one leaf and
+four arms of three leaves needs three runs (`leafy3/cv18.out`); for
+`n = 18, 19, 20` the leafy trees needing 0 / 1 / 2 / 3 runs number
+826 / 2607 / 12 / 1, 1309 / 5300 / 43 / 0, 2135 / 10856 / 145 / 1, and
+none needs more. So the number of runs is not bounded by two, and
+Conjecture L is an *Observation* for `n ≤ 20`. Z* holds for `n ≤ 16` (`anchor0.out`). **Fails:** one conveyor
 for all leafy trees (two trees at `n = 16`); guaranteed receivers alone
 (the star with a leaf at every vertex, `n = 8`). Open step for Conjecture
 L: a bounded number of conveyor runs for every leafy tree.
