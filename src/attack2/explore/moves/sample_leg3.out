@@ -1,3 +1,4 @@
 n=25 leaves=3 leg3: sampled 100 (+0 timed out); zero margin: 0; margins min 163 median 825.0 max 1473
 n=25 leaves=4 leg3: sampled 100 (+0 timed out); zero margin: 0; margins min 300 median 1164.5 max 4144
 n=25 leaves=5 leg3: sampled 100 (+0 timed out); zero margin: 0; margins min 326 median 1853.0 max 9269
+n=25 leaves=6 leg3: sampled 98 (+2 timed out); zero margin: 0; margins min 750 median 3723.5 max 15896

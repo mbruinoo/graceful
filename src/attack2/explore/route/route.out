@@ -1,0 +1,12 @@
+n=2: placements 1; by total jumps: 0:1; trees 1; least total jumps per tree: 0:1
+n=3: placements 2; by total jumps: 0:2; trees 1; least total jumps per tree: 0:1
+n=4: placements 4; by total jumps: 0:4; trees 2; least total jumps per tree: 0:2
+n=5: placements 12; by total jumps: 0:10 1:2; trees 3; least total jumps per tree: 0:3
+n=6: placements 40; by total jumps: 0:26 1:14; trees 6; least total jumps per tree: 0:6
+n=7: placements 164; by total jumps: 0:76 1:74 2:10 3:4; trees 11; least total jumps per tree: 0:11
+n=8: placements 752; by total jumps: 0:224 1:370 2:142 3:16; trees 23; least total jumps per tree: 0:23
+n=9: placements 4020; by total jumps: 0:694 1:1812 2:1246 3:258 4:10; trees 47; least total jumps per tree: 0:47
+n=10: placements 23576; by total jumps: 0:2148 1:8142 2:9398 3:3534 4:352 5:2; trees 106; least total jumps per tree: 0:106
+n=11: placements 155632; by total jumps: 0:6826 1:35348 2:63290 3:42436 4:7528 5:202 6:2; trees 235; least total jumps per tree: 0:235
+n=12: placements 1112032; by total jumps: 0:21580 1:146102 2:377346 3:415268 4:142700 5:8966 6:70; trees 551; least total jumps per tree: 0:547 1:4
+n=13: placements 8733628; by total jumps: 0:69270 1:588932 2:2074264 3:3467572 4:2185808 5:340050 6:7692 7:38 8:2; trees 1301; least total jumps per tree: 0:1290 1:11

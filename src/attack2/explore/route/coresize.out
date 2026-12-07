@@ -1,0 +1,12 @@
+n=2: placements 1; by core size: 2:1; trees 1; smallest core per tree: 2:1
+n=3: placements 2; by core size: 2:2; trees 1; smallest core per tree: 2:1
+n=4: placements 4; by core size: 2:4; trees 2; smallest core per tree: 2:2
+n=5: placements 12; by core size: 2:10 5:2; trees 3; smallest core per tree: 2:3
+n=6: placements 40; by core size: 2:26 5:10 6:4; trees 6; smallest core per tree: 2:6
+n=7: placements 164; by core size: 2:76 5:36 6:22 7:30; trees 11; smallest core per tree: 2:11
+n=8: placements 752; by core size: 2:224 5:122 6:92 7:148 8:166; trees 23; smallest core per tree: 2:23
+n=9: placements 4020; by core size: 2:694 5:404 6:346 7:562 8:904 9:1110; trees 47; smallest core per tree: 2:47
+n=10: placements 23576; by core size: 2:2148 5:1314 6:1256 7:1964 8:3688 9:5648 10:7558; trees 106; smallest core per tree: 2:106
+n=11: placements 155632; by core size: 2:6826 5:4294 6:4478 7:6676 8:13584 9:22416 10:38566 11:58792; trees 235; smallest core per tree: 2:235
+n=12: placements 1112032; by core size: 2:21580 5:13886 6:15688 7:22336 8:47742 9:81586 10:153148 11:287456 12:468610; trees 551; smallest core per tree: 2:547 5:3 6:1
+n=13: placements 8733628; by core size: 2:69270 5:45234 6:54598 7:74644 8:164512 9:286940 10:559306 11:1121662 12:2236470 13:4120992; trees 1301; smallest core per tree: 2:1290 5:8 6:3

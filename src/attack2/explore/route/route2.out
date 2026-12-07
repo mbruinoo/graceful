@@ -1,0 +1,168 @@
+n=2: placements 1; by total jumps: 0:1; trees 1; least total jumps per tree: 0:1
+n=3: placements 2; by total jumps: 0:2; trees 1; least total jumps per tree: 0:1
+n=4: placements 4; by total jumps: 0:4; trees 2; least total jumps per tree: 0:2
+n=5: placements 12; by total jumps: 0:10 1:2; trees 3; least total jumps per tree: 0:3
+n=6: placements 40; by total jumps: 0:26 1:14; trees 6; least total jumps per tree: 0:6
+n=7: placements 164; by total jumps: 0:76 1:74 2:10 3:4; trees 11; least total jumps per tree: 0:11
+n=8: placements 752; by total jumps: 0:224 1:370 2:142 3:16; trees 23; least total jumps per tree: 0:23
+n=9: placements 4020; by total jumps: 0:694 1:1812 2:1246 3:258 4:10; trees 47; least total jumps per tree: 0:47
+n=10: placements 23576; by total jumps: 0:2148 1:8142 2:9398 3:3534 4:352 5:2; trees 106; least total jumps per tree: 0:106
+n=11: placements 155632; by total jumps: 0:6826 1:35348 2:63290 3:42436 4:7528 5:202 6:2; trees 235; least total jumps per tree: 0:235
+n=12: placements 1112032; by total jumps: 0:21580 1:146102 2:377346 3:415268 4:142700 5:8966 6:70; trees 551; least total jumps per tree: 0:547 1:4
+   tree needing a jump:
+      n=12 cost 1: 5-6 2-4 4-7 6-10 3-8 2-8 2-9 1-9 1-10 0-10 0-11 
+        remove leaf 7
+      n=11 cost 1: 5-6 2-4 6-9 3-7 2-7 2-8 1-8 1-9 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 5-6 2-4 6-9 3-7 2-7 2-8 1-8 1-9 0-9 
+        remove leaf 0
+      n=9 cost 1: 4-5 1-3 5-8 2-6 1-6 1-7 0-7 0-8 
+        JUMP (undone): bracket of length 3 sits at 5-8 here, came from 2-5; inner bracket; shape changed
+      n=9 cost 0: 4-5 1-3 2-5 2-6 1-6 1-7 0-7 0-8 
+   tree needing a jump:
+      n=12 cost 1: 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 10
+      n=11 cost 1: 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 
+        remove leaf 0
+      n=9 cost 1: 2-3 2-4 4-7 1-5 1-6 0-6 0-7 0-8 
+        remove leaf 8
+      n=8 cost 1: 2-3 2-4 4-7 1-5 1-6 0-6 0-7 
+        JUMP (undone): bracket of length 2 sits at 2-4 here, came from 1-3; inner bracket; shape changed
+      n=8 cost 0: 2-3 1-3 4-7 1-5 1-6 0-6 0-7 
+   tree needing a jump:
+      n=12 cost 1: 4-5 5-7 3-6 3-7 2-7 2-8 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 10
+      n=11 cost 1: 4-5 5-7 3-6 3-7 2-7 2-8 1-8 1-9 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 4-5 5-7 3-6 3-7 2-7 2-8 1-8 1-9 0-9 
+        remove leaf 0
+      n=9 cost 1: 3-4 4-6 2-5 2-6 1-6 1-7 0-7 0-8 
+        remove leaf 8
+      n=8 cost 1: 3-4 4-6 2-5 2-6 1-6 1-7 0-7 
+        remove leaf 0
+      n=7 cost 1: 2-3 3-5 1-4 1-5 0-5 0-6 
+        remove leaf 6
+      n=6 cost 1: 2-3 3-5 1-4 1-5 0-5 
+        remove leaf 0
+      n=5 cost 1: 1-2 2-4 0-3 0-4 
+        JUMP (undone): bracket of length 1 sits at 1-2 here, came from 0-1; leaf swing; shape changed
+      n=5 cost 0: 0-1 2-4 0-3 0-4 
+   tree needing a jump:
+      n=12 cost 1: 1-2 4-6 5-8 3-7 6-11 2-8 3-10 1-9 0-9 0-10 0-11 
+        JUMP (undone): bracket of length 5 sits at 6-11 here, came from 4-9; inner bracket; shape changed
+      n=12 cost 0: 1-2 4-6 5-8 3-7 4-9 2-8 3-10 1-9 0-9 0-10 0-11 
+n=13: placements 8733628; by total jumps: 0:69270 1:588932 2:2074264 3:3467572 4:2185808 5:340050 6:7692 7:38 8:2; trees 1301; least total jumps per tree: 0:1290 1:11
+   tree needing a jump:
+      n=13 cost 1: 2-3 5-7 4-7 8-12 6-11 4-10 2-9 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 8
+      n=12 cost 1: 2-3 5-7 4-7 6-10 4-9 2-8 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 11
+      n=11 cost 1: 2-3 5-7 4-7 6-10 4-9 2-8 1-8 1-9 0-9 0-10 
+        JUMP (undone): bracket of length 2 sits at 5-7 here, came from 3-5; leaf swing; shape changed
+      n=11 cost 0: 2-3 3-5 4-7 6-10 4-9 2-8 1-8 1-9 0-9 0-10 
+   tree needing a jump:
+      n=13 cost 1: 6-7 3-5 4-7 2-6 3-8 2-8 2-9 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 5
+      n=12 cost 1: 5-6 4-6 2-5 3-7 2-7 2-8 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 4
+      n=11 cost 1: 4-5 2-4 3-6 2-6 2-7 1-7 1-8 0-8 0-9 0-10 
+        remove leaf 9
+      n=10 cost 1: 4-5 2-4 3-6 2-6 2-7 1-7 1-8 0-8 0-9 
+        remove leaf 9
+      n=9 cost 1: 4-5 2-4 3-6 2-6 2-7 1-7 1-8 0-8 
+        remove leaf 0
+      n=8 cost 1: 3-4 1-3 2-5 1-5 1-6 0-6 0-7 
+        remove leaf 7
+      n=7 cost 1: 3-4 1-3 2-5 1-5 1-6 0-6 
+        remove leaf 0
+      n=6 cost 1: 2-3 0-2 1-4 0-4 0-5 
+        remove leaf 5
+      n=5 cost 1: 2-3 0-2 1-4 0-4 
+        JUMP (undone): bracket of length 1 sits at 2-3 here, came from 3-4; leaf swing; shape changed
+      n=5 cost 0: 3-4 0-2 1-4 0-4 
+   tree needing a jump:
+      n=13 cost 1: 4-5 4-6 3-6 5-9 2-7 2-8 1-8 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 11
+      n=12 cost 1: 4-5 4-6 3-6 5-9 2-7 2-8 1-8 1-9 1-10 0-10 0-11 
+        remove leaf 11
+      n=11 cost 1: 4-5 4-6 3-6 5-9 2-7 2-8 1-8 1-9 1-10 0-10 
+        remove leaf 0
+      n=10 cost 1: 3-4 3-5 2-5 4-8 1-6 1-7 0-7 0-8 0-9 
+        remove leaf 9
+      n=9 cost 1: 3-4 3-5 2-5 4-8 1-6 1-7 0-7 0-8 
+        JUMP (undone): bracket of length 4 sits at 4-8 here, came from 1-5; inner bracket; shape changed
+      n=9 cost 0: 3-4 3-5 2-5 1-5 1-6 1-7 0-7 0-8 
+   tree needing a jump:
+      n=13 cost 1: 1-2 2-4 5-8 7-11 0-5 6-12 3-10 1-9 0-9 0-10 0-11 0-12 
+        JUMP (undone): bracket of length 3 sits at 5-8 here, came from 8-11; leaf swing; shape changed
+      n=13 cost 0: 1-2 2-4 8-11 7-11 0-5 6-12 3-10 1-9 0-9 0-10 0-11 0-12 
+   tree needing a jump:
+      n=13 cost 1: 5-6 4-6 6-9 3-7 2-7 2-8 1-8 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 3
+      n=12 cost 1: 4-5 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 10
+      n=11 cost 1: 4-5 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 4-5 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 
+        remove leaf 0
+      n=9 cost 1: 3-4 2-4 4-7 1-5 1-6 0-6 0-7 0-8 
+        remove leaf 8
+      n=8 cost 1: 3-4 2-4 4-7 1-5 1-6 0-6 0-7 
+        JUMP (undone): bracket of length 3 sits at 4-7 here, came from 1-4; inner bracket; shape changed
+      n=8 cost 0: 3-4 2-4 1-4 1-5 1-6 0-6 0-7 
+   tree needing a jump:
+      n=13 cost 1: 2-3 4-6 3-6 4-8 7-12 5-11 2-9 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 8
+      n=12 cost 1: 2-3 4-6 3-6 7-11 5-10 2-8 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 7
+      n=11 cost 1: 2-3 4-6 3-6 5-9 2-7 1-7 1-8 0-8 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 2-3 4-6 3-6 5-9 2-7 1-7 1-8 0-8 0-9 
+        JUMP (undone): bracket of length 2 sits at 4-6 here, came from 2-4; leaf swing; shape changed
+      n=10 cost 0: 2-3 2-4 3-6 5-9 2-7 1-7 1-8 0-8 0-9 
+   tree needing a jump:
+      n=13 cost 1: 1-2 4-6 5-8 3-7 6-11 2-8 3-10 1-9 0-9 0-10 0-11 0-12 
+        remove leaf 12
+      n=12 cost 1: 1-2 4-6 5-8 3-7 6-11 2-8 3-10 1-9 0-9 0-10 0-11 
+        JUMP (undone): bracket of length 5 sits at 6-11 here, came from 4-9; inner bracket; shape changed
+      n=12 cost 0: 1-2 4-6 5-8 3-7 4-9 2-8 3-10 1-9 0-9 0-10 0-11 
+   tree needing a jump:
+      n=13 cost 1: 1-2 4-6 4-7 5-9 3-8 6-12 2-9 3-11 1-10 0-10 0-11 0-12 
+        remove leaf 7
+      n=12 cost 1: 1-2 4-6 5-8 3-7 6-11 2-8 3-10 1-9 0-9 0-10 0-11 
+        JUMP (undone): bracket of length 5 sits at 6-11 here, came from 4-9; inner bracket; shape changed
+      n=12 cost 0: 1-2 4-6 5-8 3-7 4-9 2-8 3-10 1-9 0-9 0-10 0-11 
+   tree needing a jump:
+      n=13 cost 1: 5-6 5-7 4-7 6-10 3-8 2-8 2-9 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 3
+      n=12 cost 1: 4-5 4-6 3-6 5-9 2-7 2-8 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 10
+      n=11 cost 1: 4-5 4-6 3-6 5-9 2-7 2-8 1-8 1-9 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 4-5 4-6 3-6 5-9 2-7 2-8 1-8 1-9 0-9 
+        remove leaf 0
+      n=9 cost 1: 3-4 3-5 2-5 4-8 1-6 1-7 0-7 0-8 
+        JUMP (undone): bracket of length 4 sits at 4-8 here, came from 1-5; inner bracket; shape changed
+      n=9 cost 0: 3-4 3-5 2-5 1-5 1-6 1-7 0-7 0-8 
+   tree needing a jump:
+      n=13 cost 1: 1-2 4-6 5-8 3-7 5-10 2-8 4-11 1-9 3-12 0-10 0-11 0-12 
+        remove leaf 6
+      n=12 cost 1: 1-2 5-7 3-6 5-9 2-7 4-10 1-8 3-11 0-9 0-10 0-11 
+        JUMP (undone): bracket of length 2 sits at 5-7 here, came from 0-2; inner bracket; shape changed
+      n=12 cost 0: 1-2 0-2 3-6 5-9 2-7 4-10 1-8 3-11 0-9 0-10 0-11 
+   tree needing a jump:
+      n=13 cost 1: 4-5 4-6 6-9 3-7 2-7 2-8 1-8 1-9 1-10 0-10 0-11 0-12 
+        remove leaf 3
+      n=12 cost 1: 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 0-11 
+        remove leaf 10
+      n=11 cost 1: 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 0-10 
+        remove leaf 10
+      n=10 cost 1: 3-4 3-5 5-8 2-6 2-7 1-7 1-8 1-9 0-9 
+        remove leaf 0
+      n=9 cost 1: 2-3 2-4 4-7 1-5 1-6 0-6 0-7 0-8 
+        remove leaf 8
+      n=8 cost 1: 2-3 2-4 4-7 1-5 1-6 0-6 0-7 
+        JUMP (undone): bracket of length 2 sits at 2-4 here, came from 1-3; inner bracket; shape changed
+      n=8 cost 0: 2-3 1-3 4-7 1-5 1-6 0-6 0-7 

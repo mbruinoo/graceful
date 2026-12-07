@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 79** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 82** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2246,3 +2246,11 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 ### (106) Unit step to n = 14 (helper report, 7 Dec)
 * `explore/unitstep/REPORT.md`: Observation, all trees n ≤ 14: every one-leaf extension (T, S) is realised with 0 jumps (12,486 pairs at n = 14); every tree has a placement with a removable leaf. What fails at 12 is building from a single edge: trees with no buildable placement 4, 11, 37 at n = 12, 13, 14 (first: spider 5,3,3 and three two-branch trees). From buildable starts, one insertion plus 1–3 jumps reaches most; at 14 two trees have no buildable one-leaf deletion. The obstruction is in the path, not in a step.
 * Next (78): allow jumps at earlier sizes: least k such that insertions with ≤ k jumps per size reach every tree to n = 14. And: a strengthened statement to carry ("every tree has a placement with a removable leaf" is itself a conjecture-sized Observation; state it).
+
+### (107) Route cost, core sizes, coverage metric, carry-0 helper (7 Dec)
+* `explore/route/route.cpp` (least total jumps on any route from a single edge), Observation, all placements n ≤ 13: worst placement 1,1,3,3,4,5,6,6,8 at n = 5..13; per tree 0 for n ≤ 11, 1 for 4 trees at 12 and 11 trees at 13. n = 14 row pending.
+* `route2.cpp` traces (15 trees at 12–13): the single jump is an inner bracket in 10, a leaf swing in 5, always changes the shape, and can sit as early as n = 5 on the route (then insertions only).
+* `coresize.cpp`: core sizes that occur are 2, 5, 6, …, n (never 3 or 4). Smallest core per tree: 2 for all trees n ≤ 11; at 12: 547 × 2, 3 × 5, 1 × 6; at 13: 1290 × 2, 8 × 5, 3 × 6. **Candidate class that carries forward: placements whose core has at most 6 vertices** (seeds: the single edge, the 2 stuck placements on 5 vertices, the 4 on 6). Next (79): n = 14 for this; is the seed set finite?
+* `coverage/cover2.py` (author's metric): trees outside the seven classical families and covered by a proved stacking theorem here (F, BP3, BP4, S on a small base graceful with 0 at v): 0 for n ≤ 11, then 1, 2, 4, 13, 22 at n = 12..16 = 0.18, 0.15, 0.13, 0.17, 0.11% of all trees; none via the Bell–Cummins case only.
+* `explore/zero/REPORT.md` (helper): vertices that cannot carry 0, all trees n ≤ 15, are exactly Van Bussel's D′ family (counts match his Tables 1, 2). Leaf-peel lemma, divisor rule (tent map) for D(a,b), reduction of his Conjecture 6 to non-leaves: Proved by the helper, awaiting referees.
+* Helpers running: leafy-family step theorem (`explore/leafy/`), standalone note on removal/cores.

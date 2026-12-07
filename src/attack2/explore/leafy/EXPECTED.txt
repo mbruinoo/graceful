@@ -1,0 +1,10 @@
+Written 7 Dec 2026 before any scan in this directory.
+
+Coarse scan (data: unitstep/u<n>_shapes.txt, n = 9..14), expected:
+* Insertion catalogue: a gap g is usable iff the set of brackets crossing it is an upper interval {r..m};
+  then r is forced and the leaf hangs on the old label g-r (left) or g+r-1 (right). Always usable: the two
+  end gaps (new top on 0, new bottom on old top). Expect end insertions alone to build exactly caterpillars.
+* Families expected 100% buildable to n=14: "leaves >= internal vertices"; "every internal vertex has a leaf
+  neighbour"; "at most 5 internal vertices". Expected to fail: lobsters (spider 4,2,2,2,2 at 13 is a lobster),
+  "at most 4 leaves".
+* Expect a removable leaf can always get a twin (one-line argument), so twin-closure should be provable.

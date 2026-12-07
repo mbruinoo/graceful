@@ -1,0 +1,114 @@
+n=12 trees 551 unbuildable 4
+   caterpillar                            trees    272  unbuildable    0
+   lobster                                trees    532  unbuildable    2  e.g. degs [3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1] diam 8
+   every core-leaf has >=2 leaves         trees     82  unbuildable    0
+   leaves>=internal-2                     trees    486  unbuildable    0
+   leaves>=internal-3                     trees    486  unbuildable    0
+   leaves>=5                              trees    486  unbuildable    0
+   leaves>=internal                       trees    363  unbuildable    0
+   leaves>=internal-1                     trees    363  unbuildable    0
+   leaves>=6                              trees    363  unbuildable    0
+   all but two internal have leaf nbr     trees    357  unbuildable    0
+   <=2 vertices of deg 2                  trees    186  unbuildable    0
+   all but one internal have leaf nbr     trees    211  unbuildable    0
+   every internal has leaf nbr            trees     82  unbuildable    0
+   leaves>=7                              trees    205  unbuildable    0
+   diam<=5                                trees    161  unbuildable    0
+   <=1 vertex of deg 2                    trees     83  unbuildable    0
+   every internal deg>=3                  trees     26  unbuildable    0
+   no vertex of deg 2                     trees     26  unbuildable    0
+n=13 trees 1301 unbuildable 11
+   caterpillar                            trees    528  unbuildable    0
+   lobster                                trees   1224  unbuildable    3  e.g. degs [3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1] diam 10
+   every core-leaf has >=2 leaves         trees    167  unbuildable    0
+   leaves>=internal-3                     trees   1210  unbuildable    2  e.g. degs [3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 7
+   leaves>=5                              trees   1210  unbuildable    2  e.g. degs [3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 7
+   leaves>=internal-1                     trees    991  unbuildable    0
+   leaves>=internal-2                     trees    991  unbuildable    0
+   leaves>=6                              trees    991  unbuildable    0
+   leaves>=internal                       trees    641  unbuildable    0
+   leaves>=7                              trees    641  unbuildable    0
+   all but two internal have leaf nbr     trees    738  unbuildable    0
+   <=2 vertices of deg 2                  trees    360  unbuildable    0
+   all but one internal have leaf nbr     trees    422  unbuildable    0
+   <=1 vertex of deg 2                    trees    156  unbuildable    0
+   every internal has leaf nbr            trees    140  unbuildable    0
+   diam<=5                                trees    258  unbuildable    0
+   every internal deg>=3                  trees     42  unbuildable    0
+   no vertex of deg 2                     trees     42  unbuildable    0
+n=14 trees 3159 unbuildable 37
+   caterpillar                            trees   1056  unbuildable    0
+   lobster                                trees   2872  unbuildable    9  e.g. degs [3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 9
+   every core-leaf has >=2 leaves         trees    360  unbuildable    0
+   leaves>=5                              trees   3034  unbuildable   21  e.g. degs [3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal-2                     trees   2657  unbuildable    6  e.g. degs [5, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 8
+   leaves>=internal-3                     trees   2657  unbuildable    6  e.g. degs [5, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 8
+   leaves>=6                              trees   2657  unbuildable    6  e.g. degs [5, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 8
+   all but two internal have leaf nbr     trees   1601  unbuildable    0
+   leaves>=internal                       trees   1930  unbuildable    0
+   leaves>=internal-1                     trees   1930  unbuildable    0
+   leaves>=7                              trees   1930  unbuildable    0
+   <=2 vertices of deg 2                  trees    737  unbuildable    0
+   all but one internal have leaf nbr     trees    838  unbuildable    0
+   <=1 vertex of deg 2                    trees    297  unbuildable    0
+   every internal has leaf nbr            trees    269  unbuildable    0
+   every internal deg>=3                  trees     78  unbuildable    0
+   no vertex of deg 2                     trees     78  unbuildable    0
+   diam<=5                                trees    417  unbuildable    0
+n=15 trees 7741 unbuildable 113
+   caterpillar                            trees   2080  unbuildable    0
+   lobster                                trees   6739  unbuildable   25  e.g. degs [3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1] diam 11
+   every core-leaf has >=2 leaves         trees    766  unbuildable    2  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 7
+   leaves>=5                              trees   7574  unbuildable   90  e.g. degs [4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal-3                     trees   6958  unbuildable   31  e.g. degs [3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=6                              trees   6958  unbuildable   31  e.g. degs [3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal-1                     trees   5530  unbuildable    3  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 7
+   leaves>=internal-2                     trees   5530  unbuildable    3  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 7
+   leaves>=7                              trees   5530  unbuildable    3  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 7
+   all but two internal have leaf nbr     trees   3391  unbuildable    0
+   all but one internal have leaf nbr     trees   1701  unbuildable    0
+   leaves>=internal                       trees   3558  unbuildable    0
+   <=2 vertices of deg 2                  trees   1479  unbuildable    0
+   <=1 vertex of deg 2                    trees    571  unbuildable    0
+   every internal has leaf nbr            trees    486  unbuildable    0
+   every internal deg>=3                  trees    132  unbuildable    0
+   no vertex of deg 2                     trees    132  unbuildable    0
+   diam<=5                                trees    647  unbuildable    0
+n=16 trees 19320 unbuildable 351
+   caterpillar                            trees   4160  unbuildable    0
+   lobster                                trees  15955  unbuildable   88  e.g. degs [3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1] diam 13
+   every core-leaf has >=2 leaves         trees   1692  unbuildable    9  e.g. degs [3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=5                              trees  19099  unbuildable  304  e.g. degs [3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 11
+   leaves>=6                              trees  18121  unbuildable  187  e.g. degs [4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal-2                     trees  15442  unbuildable   54  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal-3                     trees  15442  unbuildable   54  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=7                              trees  15442  unbuildable   54  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal                       trees  11031  unbuildable   11  e.g. degs [7, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1] diam 8
+   leaves>=internal-1                     trees  11031  unbuildable   11  e.g. degs [7, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1] diam 8
+   all but two internal have leaf nbr     trees   7385  unbuildable    0
+   <=2 vertices of deg 2                  trees   3052  unbuildable    0
+   all but one internal have leaf nbr     trees   3450  unbuildable    0
+   every internal has leaf nbr            trees    939  unbuildable    0
+   <=1 vertex of deg 2                    trees   1112  unbuildable    0
+   every internal deg>=3                  trees    249  unbuildable    0
+   no vertex of deg 2                     trees    249  unbuildable    0
+   diam<=5                                trees   1008  unbuildable    0
+n=17 trees 48629 unbuildable 998
+   caterpillar                            trees   8256  unbuildable    0
+   lobster                                trees  37776  unbuildable  216  e.g. degs [3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1] diam 13
+   every core-leaf has >=2 leaves         trees   3726  unbuildable   20  e.g. degs [4, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=5                              trees  48343  unbuildable  917  e.g. degs [4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1] diam 12
+   leaves>=6                              trees  46847  unbuildable  651  e.g. degs [4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1] diam 11
+   leaves>=internal-3                     trees  42043  unbuildable  263  e.g. degs [5, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 10
+   leaves>=7                              trees  42043  unbuildable  263  e.g. degs [5, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1] diam 10
+   leaves>=internal-1                     trees  32725  unbuildable   52  e.g. degs [5, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal-2                     trees  32725  unbuildable   52  e.g. degs [5, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1] diam 9
+   leaves>=internal                       trees  20877  unbuildable    5  e.g. degs [6, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1] diam 7
+   all but two internal have leaf nbr     trees  15897  unbuildable    0
+   <=2 vertices of deg 2                  trees   6250  unbuildable    0
+   all but one internal have leaf nbr     trees   7088  unbuildable    0
+   <=1 vertex of deg 2                    trees   2180  unbuildable    0
+   every internal has leaf nbr            trees   1765  unbuildable    0
+   every internal deg>=3                  trees    445  unbuildable    0
+   no vertex of deg 2                     trees    445  unbuildable    0
+   diam<=5                                trees   1525  unbuildable    0
