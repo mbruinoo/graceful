@@ -18,9 +18,12 @@ def build(m, h, orient=True, reg=False, fix=None):
     for j in range(n): M.Add(sv[j] == sg[j] + m + 1)
     z = [M.NewIntVar(1, U, "") for j in range(n)]
     for j in range(n): M.Add(z[j] == y[j] + sv[j])
-    xs = [M.NewIntVar(1, U, "") for j in range(n)]   # x_{sigma(s)}
+    E = [[M.NewBoolVar("") for t in range(n)] for j in range(n)]
     for j in range(n):
-        M.AddElement(sg[j], x, xs[j]); M.Add(y[j] > xs[j])
+        M.AddExactlyOne(E[j]); M.AddExactlyOne([E[i][j] for i in range(n)])
+        M.Add(sg[j] == sum(t * E[j][t] for t in range(n)))
+        for t in range(n):
+            M.Add(y[j] > x[t]).OnlyEnforceIf(E[j][t])
     a = [M.NewIntVar(1, U, "") for i in range(h)]
     b = [M.NewIntVar(1, U, "") for i in range(h)]
     c = [M.NewIntVar(1, U, "") for i in range(h)]
