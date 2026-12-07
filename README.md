@@ -1302,12 +1302,27 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `{m+2i}`, `i ≤ u`, at the two ends and a middle interval matched by a
   solution of `CP(m,u)`, whose missing comb is exactly the teeth. *Family
   R3* (`k = 6m+3`): the block `1→2, 2→4, 4→1` (inner labels 3, 6, 5)
-  fattened to width `2m+1` by a rotation. *Open:* odd `k` from `4m+3` to
-  `6m+1`; solver blocks exist (`m ≤ 8` above; `k = 4m+3` at `m = 3, 6, 7`
-  with a period-3 comb), no formula.
+  fattened to width `2m+1` by a rotation.
+* **Odd sizes in the window (Proved;**
+  `src/attack2/explore/windowodd/REPORT.md`, referees
+  `src/attack2/referee_windowodd_SS`, `_TT`: no gap found, wording
+  corrections listed there**).** For every `m ≥ 3` there is an explicit top
+  block for every odd `k` with `4m+3 ≤ k ≤ 6m−3` (*family G*, `k = 4m+3+2v`,
+  `0 ≤ v ≤ m−3`), and for `k = 6m−1` when `m` is even (*family T1*). Both
+  are family E's mirror frame with three extra sum legs in a cycle
+  `a→b→c→a` (*frame W3*, `k = 2t+3`); in G the gadget is
+  `(1, m+1, 2m+2v+5)` above the bottom set and the middle is any solution
+  of `CP(m−1, v+3)`.
+* **What is left of the window.** `k = 6m+1` for `m ≥ 3`, and `k = 6m−1`
+  for odd `m ≥ 3`. *Observation:* blocks exist for both for every
+  `3 ≤ m ≤ 24` (solver, each re-checked from the definition,
+  `windowodd/open_blocks.json`); no formula. Offsets 1 and 2 are complete
+  (below). If these two lines close, a top block of `k` legs of length 2
+  exists at every offset `m` for every `k ≥ 2m+1`, by the reduction above.
 * **Corollary (a family of graceful spiders; Proved).** The spider with one
   leg of length `m` and `k` legs of length 2 is graceful for every `m ≥ 1`
-  and every `2m+1 ≤ k ≤ 4m+2`, every even `k` up to `6m+4` and `k = 6m+3`,
+  and every `2m+1 ≤ k ≤ 6m+4` except possibly `k = 6m+1` and, for odd `m`,
+  `k = 6m−1`,
   and for every `k ≥ 3` at `m = 1` and every
   `k ≥ 5` at `m = 2` (offsets 1 and 2 below): centre 0, the long leg as the
   zigzag `0, m, 1, m−1, …`, the short legs as the top block. *Observation:*
