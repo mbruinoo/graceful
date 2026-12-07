@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 50** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 51** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1712,6 +1712,12 @@ Open: derive the mirrors' end constants.
 
 * Referee YY2 (opus) on top3: no gap in the bound, F2, hole insertion, split bound; the equality step ("other three types cannot be tight") was asserted and is now written out (slacks ≥ 3, 2, 1). Notes: the plain-stacking reduction is unconditional (window [2m+1, 16m+7]); a non-zigzag perfect ladder exists at m = 1, k = 6, T = 5. With ZZ2: Proved. README §15 block "Top blocks of k legs of length 3: the start" added.
 
+### Unit 42, 7 Dec 08:51 UTC
+
+* Since unit 41 (entries 18-22): families Q, P Proved (AB, AC); Theorem 15.1 Proved and in README §15; length-3 start Proved (YY2, ZZ2). No helper was running at the start of this unit.
+* Launched (opus): top3b — explicit families of length-3 blocks for 2m+3 ≤ k ≤ 16m+7 (zigzag frame from CP; layering on a length-2 block; split blocks). topL — the lower bound for legs of any length L and mixed lengths, the equality case, sharpness, evidence tables for L = 4, 5. stackpage — a picture page for Theorem 15.1 (web/stacking.html: drawn example, interactive bench with verified blocks, Lemma N as a picture, how the builds are made, what it does and does not show, a say-it-aloud box); to be read and published by the coordinator when it returns.
+* Own work this unit: the three briefs; no computation.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1746,3 +1752,4 @@ Open: derive the mirrors' end constants.
 26. After unit 40: (i) windowlast, top3 returns -> own check, two referees; (ii) even offsets 4, 6 by the merge recursion (classes 0, 2, −2) if the lines stay open; (iii) literature unit on the graceful family only on the author's word.
 27. After unit 41: (i) YY2, ZZ2 -> README §15 (length-3 blocks: bound, forced shape, F2, insertion); (ii) windowlast return; (iii) length 3: a frame for a range of k (the two sum-matchings out of the bottom band are coupled only by L3 < L2; try bottom band = second labels with k up to 3m+1, where zigzag blocks were observed to exist), and a perfect-ladder family; (iv) Lemma N for legs of any length L (is the bound always 2m+1?).
 28. After Theorem 15.1: (i) YY2, ZZ2 on length-3 blocks; (ii) the same theorem for legs of length 3 (bound 2m+1 again; need a frame for a range of k and a split family), then mixed lengths = Conjecture TB; (iii) a picture page for Theorem 15.1 the author can speak to (bench-style: bottom m labels, the block on top, the ladder with its hole); (iv) literature unit on the author's word.
+29. After unit 42: (i) top3b, topL returns -> own check, two referees; (ii) stackpage -> read the page in full, check its numbers against the README, publish, link from the map; (iii) literature unit on the author's word.

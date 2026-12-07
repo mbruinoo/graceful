@@ -61,7 +61,7 @@ dd{margin:0;color:var(--muted)}
 </div>
 <script>
 /* DATA-BEGIN (the scheduled unit edits only this block) */
-const BUDGET={cap:90, used:50, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
+const BUDGET={cap:90, used:51, interval:"every hour", reading:"27% of weekly limit, 19% of Fable (6 Dec, about 19:20 UTC); about 0.7% per run, so about 67% at the cap", target:"stay under 75%", resets:"Thursday 2:00 AM"};
 const UNITS=[
  {id:1, when:"5 Dec 18:25", title:"Stems of length 2: a forced opening and what follows",
   summary:"With one hub at label 0 and its leaves on top, builds exist for 4, 5 and 6 stems in the cases tried; 3 stems fail except for hubs of 3 leaves. A parity count explains some failures. Nothing proved.",
@@ -384,7 +384,14 @@ const UNITS=[
    {model:"Opus", status:"done", task:"Referee AB: the two closing families and the whole assembly, by hand and rebuild", result:"No gap in the families or the assembly. Signed the full statement: legs of length 2 stack above the bottom m labels for every m and every size from 2m+1 up. Now Proved (README Theorem 15.1)."},
    {model:"Sonnet", status:"done", task:"Referee AC: the two closing families, symbolic, and a coverage map", result:"No gap. Rebuilt both families for m up to 1,000. Coverage map: all 13,260 cases for m from 3 to 80 build and check, none missing."},
    {model:"Opus", status:"done", task:"Referee YY2: legs of length 3, by hand", result:"No gap; wrote out one step the report had only asserted. The threshold 2m+1, the forced shape, the 2m+2 family and insertion for length 3 are now Proved. Also showed the reduction to a finite window is unconditional."},
-   {model:"Sonnet", status:"done", task:"Referee ZZ2: legs of length 3, by enumeration", result:"No gap. Full enumeration for m up to 3 agrees with the threshold and the forced shape; the new family checked for m up to 1,000; 24,882 insertions valid. Two wording corrections."}]}
+   {model:"Sonnet", status:"done", task:"Referee ZZ2: legs of length 3, by enumeration", result:"No gap. Full enumeration for m up to 3 agrees with the threshold and the forced shape; the new family checked for m up to 1,000; 24,882 insertions valid. Two wording corrections."}]},
+ {id:42, when:"7 Dec 08:51", title:"After the stacking theorem: length 3, any length, and a page to speak from",
+  summary:"Legs of length 2 now stack at every offset for every size from 2m+1 up (Proved, README Theorem 15.1), and the first results for length 3 are Proved too. Three helpers went out: explicit stacks of length-3 legs across a range of sizes, the threshold for legs of any length, and a picture page that explains the stacking theorem.",
+  self:["Wrote the three briefs; no computation of my own this unit"],
+  agents:[
+   {model:"Opus", status:"running", task:"Legs of length 3: explicit stacks for a whole range of sizes", result:""},
+   {model:"Opus", status:"running", task:"Legs of any length: is the least bundle size always 2m+1, and what is forced there?", result:""},
+   {model:"Opus", status:"running", task:"A picture page for the stacking theorem: drawn example, a bench to play with, the why, and a say-it-aloud box", result:""}]}
 ];
 /* DATA-END */
 const $=id=>document.getElementById(id);
