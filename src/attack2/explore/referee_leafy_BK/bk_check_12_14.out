@@ -1,0 +1,9 @@
+n=2 placements 1 | IC fail 0 | alpha fail 0 | chains 1 (2^(m-1)=1) chain/all-gaps fail 0 | ST cases 8 fail(v!=receiver) 0 fail(v=receiver) 2 | GP cases 16 fail 0 | twin cases 2 fail(m>1) 0 | receivers fail 0
+n=3 placements 2 | IC fail 0 | alpha fail 0 | chains 2 (2^(m-1)=2) chain/all-gaps fail 0 | ST cases 20 fail(v!=receiver) 0 fail(v=receiver) 2 | GP cases 50 fail 0 | twin cases 4 fail(m>1) 0 | receivers fail 0
+n=4 placements 4 | IC fail 0 | alpha fail 0 | chains 4 (2^(m-1)=4) chain/all-gaps fail 0 | ST cases 66 fail(v!=receiver) 0 fail(v=receiver) 6 | GP cases 156 fail 0 | twin cases 10 fail(m>1) 0 | receivers fail 0
+n=5 placements 12 | IC fail 0 | alpha fail 0 | chains 8 (2^(m-1)=8) chain/all-gaps fail 0 | ST cases 196 fail(v!=receiver) 0 fail(v=receiver) 12 | GP cases 534 fail 0 | twin cases 26 fail(m>1) 0 | receivers fail 0
+n=6 placements 40 | IC fail 0 | alpha fail 0 | chains 16 (2^(m-1)=16) chain/all-gaps fail 0 | ST cases 680 fail(v!=receiver) 0 fail(v=receiver) 32 | GP cases 2036 fail 0 | twin cases 82 fail(m>1) 0 | receivers fail 0
+n=7 placements 164 | IC fail 0 | alpha fail 0 | chains 32 (2^(m-1)=32) chain/all-gaps fail 0 | ST cases 2550 fail(v!=receiver) 0 fail(v=receiver) 96 | GP cases 8502 fail 0 | twin cases 294 fail(m>1) 0 | receivers fail 0
+n=8 placements 752 | IC fail 0 | alpha fail 0 | chains 64 (2^(m-1)=64) chain/all-gaps fail 0 | ST cases 10624 fail(v!=receiver) 0 fail(v=receiver) 322 | GP cases 39422 fail 0 | twin cases 1202 fail(m>1) 0 | receivers fail 0
+n=9 placements 4020 | IC fail 0 | alpha fail 0 | chains 128 (2^(m-1)=128) chain/all-gaps fail 0 | ST cases 49118 fail(v!=receiver) 0 fail(v=receiver) 1218 | GP cases 202248 fail 0 | twin cases 5546 fail(m>1) 0 | receivers fail 0
+n=10 placements 23576 | IC fail 0 | alpha fail 0 | chains 256 (2^(m-1)=256) chain/all-gaps fail 0 | ST cases 251920 fail(v!=receiver) 0 fail(v=receiver) 5172 | GP cases 1138434 fail 0 | twin cases 28752 fail(m>1) 0 | receivers fail 0
