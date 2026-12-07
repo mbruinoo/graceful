@@ -1,0 +1,122 @@
+  m=3 placements reached 2, trees 1 / 1   (0.0s)   trees by min #E1 steps: 0:1
+  m=4 placements reached 4, trees 2 / 2   (0.0s)   trees by min #E1 steps: 0:2
+  m=5 placements reached 12, trees 3 / 3   (0.0s)   trees by min #E1 steps: 0:3
+  m=6 placements reached 40, trees 6 / 6   (0.0s)   trees by min #E1 steps: 0:6
+  m=7 placements reached 164, trees 11 / 11   (0.0s)   trees by min #E1 steps: 0:11
+  m=8 placements reached 748, trees 23 / 23   (0.0s)   trees by min #E1 steps: 0:23
+  m=9 placements reached 3928, trees 47 / 47   (0.1s)   trees by min #E1 steps: 0:47
+  m=10 placements reached 22672, trees 106 / 106   (0.4s)   trees by min #E1 steps: 0:106
+  m=11 placements reached 144260, trees 235 / 235   (3.8s)   trees by min #E1 steps: 0:235
+  m=12 placements reached 969590, trees 551 / 551   (32.6s)   trees by min #E1 steps: 0:547 1:4
+
+===== m=12: trees needing at least one E=1 step =====
+
+2 branch: [deg3 legs 4,3][deg3 legs 1,1] d=2   min #E1 steps 1, 152 min-cost placements
+  types on their chains: JX:6 PIV:23 RF:11 RJ:19 RS:9 TJ:31 TP:53
+  attributes: [at level 10]:40 [at level 11]:16 [at level 12]:14 [at level 7]:10 [at level 8]:19 [at level 9]:53 [cell at an end]:33 [cell inside]:119 [collision]:8 [faithful (x is the new leaf)]:87 [re-hung is inner bracket]:127 [re-hung is leaf bracket]:25 [unfaithful]:36
+  -- step 9 -> 10: PIV: cell 9 gets brackets to 2 and 6; old bracket 3-6 (len 3 after stretch) removed; freed d=7
+  before:
+  8  |_______________________| 
+  7  .  |____________________| 
+  6  .  |_________________|  . 
+  5  .  .  |______________|  . 
+  4  .  .  |___________|  .  . 
+  3  .  .  |________|  .  .  . 
+  2  .  .  .  |_____|  .  .  . 
+  1  .  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+  after:
+  9  |__________________________| 
+  8  .  |_______________________| 
+  7  .  |____________________|  . 
+  6  .  |_________________|  .  . 
+  5  .  .  |______________|  .  . 
+  4  .  .  |___________|  .  .  . 
+  3  .  .  .  .  .  |________|  . 
+  2  .  .  .  |_____|  .  .  .  . 
+  1  .  .  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 
+
+S(5,3,3)   min #E1 steps 1, 56 min-cost placements
+  types on their chains: JX:11 PIV:1 RF:3 RJ:5 RS:2 TJ:11 TP:23
+  attributes: [at level 10]:16 [at level 11]:13 [at level 12]:13 [at level 8]:3 [at level 9]:11 [cell at an end]:10 [cell inside]:46 [collision]:4 [faithful (x is the new leaf)]:25 [re-hung is inner bracket]:53 [re-hung is leaf bracket]:3 [unfaithful]:19
+  -- step 10 -> 11: TP: cell 6, leaf bracket 6-7 (len 1); old bracket 3-4 (len 1 after stretch) re-hung as 4-8 (len 4); freed d=4
+  before:
+  9  |__________________________| 
+  8  |_______________________|  . 
+  7  |____________________|  .  . 
+  6  .  |_________________|  .  . 
+  5  .  .  .  .  |______________| 
+  4  .  .  |___________|  .  .  . 
+  3  .  .  .  .  .  |________|  . 
+  2  .  |_____|  .  .  .  .  .  . 
+  1  .  .  |__|  .  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 
+  after:
+ 10  |_____________________________| 
+  9  |__________________________|  . 
+  8  |_______________________|  .  . 
+  7  .  |____________________|  .  . 
+  6  .  .  .  .  |_________________| 
+  5  .  .  |______________|  .  .  . 
+  4  .  .  .  |___________|  .  .  .    <==
+  3  .  .  .  .  .  .  |________|  . 
+  2  .  |_____|  .  .  .  .  .  .  . 
+  1  .  .  .  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 11 
+
+2 branch: [deg3 legs 2,2][deg3 legs 2,2] d=3   min #E1 steps 1, 24 min-cost placements
+  types on their chains: PIV:1 RS:1 TJ:6 TP:16
+  attributes: [at level 10]:9 [at level 11]:4 [at level 12]:2 [at level 8]:5 [at level 9]:4 [cell at an end]:1 [cell inside]:23 [faithful (x is the new leaf)]:15 [re-hung is inner bracket]:18 [re-hung is leaf bracket]:6 [unfaithful]:8
+  -- step 9 -> 10: TP: cell 3, leaf bracket 3-4 (len 1); old bracket 5-6 (len 1 after stretch) re-hung as 6-10 (len 4); freed d=4
+  before:
+  8  |_______________________| 
+  7  |____________________|  . 
+  6  |_________________|  .  . 
+  5  .  |______________|  .  . 
+  4  .  |___________|  .  .  . 
+  3  .  .  |________|  .  .  . 
+  2  .  .  .  |_____|  .  .  . 
+  1  .  .  .  |__|  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  
+  after:
+  9  |__________________________| 
+  8  |_______________________|  . 
+  7  |____________________|  .  . 
+  6  .  |_________________|  .  . 
+  5  .  |______________|  .  .  . 
+  4  .  .  .  .  .  |___________|    <==
+  3  .  .  .  |________|  .  .  . 
+  2  .  .  .  .  |_____|  .  .  . 
+  1  .  .  |__|  .  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 
+
+2 branch: [deg3 legs 2,2][deg3 legs 1,1] d=5   min #E1 steps 1, 46 min-cost placements
+  types on their chains: JX:2 PIV:4 RJ:4 TJ:4 TP:32
+  attributes: [at level 10]:13 [at level 11]:12 [at level 12]:9 [at level 7]:2 [at level 8]:6 [at level 9]:4 [cell at an end]:5 [cell inside]:41 [collision]:5 [faithful (x is the new leaf)]:25 [re-hung is inner bracket]:34 [re-hung is leaf bracket]:12 [unfaithful]:15
+  -- step 11 -> 12: TP: cell 5, leaf bracket 5-6 (len 1); old bracket 6-7 (len 1 after stretch) re-hung as 4-7 (len 3); freed d=3
+  before:
+ 10  |_____________________________| 
+  9  |__________________________|  . 
+  8  |_______________________|  .  . 
+  7  .  |____________________|  .  . 
+  6  .  |_________________|  .  .  . 
+  5  .  .  |______________|  .  .  . 
+  4  .  .  |___________|  .  .  .  . 
+  3  .  .  .  |________|  .  .  .  . 
+  2  .  .  .  .  |_____|  .  .  .  . 
+  1  .  .  .  .  |__|  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 11 
+  after:
+ 11  |________________________________| 
+ 10  |_____________________________|  . 
+  9  |__________________________|  .  . 
+  8  .  |_______________________|  .  . 
+  7  .  |____________________|  .  .  . 
+  6  .  .  |_________________|  .  .  . 
+  5  .  .  |______________|  .  .  .  . 
+  4  .  .  .  |___________|  .  .  .  . 
+  3  .  .  .  |________|  .  .  .  .  .    <==
+  2  .  .  .  .  .  |_____|  .  .  .  . 
+  1  .  .  .  .  |__|  .  .  .  .  .  . 
+    1  2  3  4  5  6  7  8  9  10 11 12 
