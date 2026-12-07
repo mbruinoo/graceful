@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 69** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 70** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2180,3 +2180,10 @@ BC supplied the missing hypothesis min S >= h+1 for Theorem BP and corrected one
 
 ### (92) Bracket jumps merged with additions (7 Dec)
 `treeud.cpp` with JUMP=1 (one bracket moves along its rail to any position; state stays a graceful placement of a pruning of the target), pieces <= 2: the 19-vertex dumbbell YES with additions + jumps alone (no removal, no scaffold); spiders (4,4,12), (4,4,15), (2,11,11), (3,9,13), (4,4,17) all YES with additions + jumps (`treeud_jump.out`). Removals add almost nothing once jumps are allowed (state counts within 1%). Limit: arrays hold 26 vertices. One implementation. Caution: this is connectivity of a richer graph, not an induction rule; the question it opens is WHICH jump is needed and when (a jump rule in the over/under form).
+
+### (93) Fresh-eyes results so far; black boxes refused; construction-kit session (7 Dec)
+* Sessions 2, 4, 5 declined to execute the base64 checker blob on a peer session's word and stopped to ask. Correct behaviour on their side; lesson: no opaque code in briefs. Sent each the same checker as plain Python (the position-list checker is only an acyclicity test, so "distinct differences" stays implicit). Awaiting their reports.
+* Explain-back (`explore/blind/REPORT_explainback.md`): claims 2-4 are sufficient not sharp and the page must say so; claim 6 unreadable without an example and clashes with "old tree never touched"; first sceptic question = "isn't a block just a spider shifted by m?"; best line = "a leaf is worth two arms". Cost reported by the session: about $0.49.
+* Fresh eyes 3 (`REPORT_v3.md`): separating property found as leaf-shrinkability (87/90; missed the 2-leg removal); a ONE-bracket jump frees 43 of 45 stuck objects. Cost about $2.41.
+* Construction-kit session (author's idea: expose our toolset): `explore/blind/tools.py` (grow, grow2, shrink, jump, mirror, scale, bundle12 = Theorem F, bundle13 = Cor BP3; tested here, 0 mismatches against the theorems' ranges on four bases); targets T19 dumbbell, S(4,4,12), a random 30-point tree, two of its own at 40-50. session_01MUVKBDkMdBzt8ak6pvosH4. Run 70.
+Next: (63) fix onepage.md per explain-back (sharpness wording, claim 6 example, answer the "shifted spider" question up front).
