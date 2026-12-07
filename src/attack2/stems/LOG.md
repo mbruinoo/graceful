@@ -1560,6 +1560,13 @@ Open: derive the mirrors' end constants.
 * `explore/topblock4` returned: merge lemma, families H_2, H_5, H_8, recursion T → 3T+s+e; claims every k ≥ 3 at m = 1 and every k ≥ 5 at m = 2. Own check: families T ≤ 60, m = 1 k ≤ 300 pass. Referees AA (opus), BB (sonnet) started.
 * 48-vertex spiders: the two node-cap cases (25,3,3,2^8), (21,2^13) have deals (CP-SAT, re-checked from the definition). (44,2,1) remains the only 48-vertex spider found without a deal; n = 46, 47, 48 runs still going.
 
+### Between units, 7 Dec (2): returns and referees
+
+* topblock4 referees AA (opus), BB (sonnet): no gap. Offset 1, every k ≥ 3: Proved (README §15). Offset 2: verified with a written argument, depends on len2 caps. Fixes: 19 stored blocks; closure argument and explicit H_5 are in AA's report.
+* spiderEq returned: K legs of length 4, closed formulas for every K (own check K ≤ 803). Referee DD (sonnet): no gap, exposition incomplete, full bookkeeping supplied. Referee CC (opus) out.
+* why44 returned: Theorem W (exact failing set of (L,2,1), period 45045), tent-map picture, alternation theorem (hand for L ≥ 517). New counterexamples (727,3,1), (L,2,2) at 549, 744, 879, 1074, 1269. Own check: rule reproduces my 20 failures L ≤ 490; (727,3,1) NONE (404,541,331 nodes), (726,3,1) EXISTS, (549,2,2) NONE. Referees EE (opus, proof), FF (sonnet, computations) out.
+* To do after: promote len2 caps (needs referee pass) to make offset 2 Proved; README §13 update for Theorem W and (L,3,1) once EE/FF report.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

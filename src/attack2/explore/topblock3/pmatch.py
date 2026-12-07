@@ -5,6 +5,7 @@ Instances: list of (A, B, T, u, w, extra) where extra(x, y) is an optional linea
 import sys, json
 from ortools.sat.python import cp_model
 KINDS = [(dA, dB) for dA in (1, 2) for dB in (-2, -1, 1, 2)]
+KINDS4 = KINDS + [(4, dB) for dB in (-4, -2, 2, 4)]
 
 def build(instances, R, op, kinds=KINDS, cb=(-80, 80), cr=(-4, 4), time=300, workers=8):
     M = cp_model.CpModel()

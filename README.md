@@ -1167,10 +1167,31 @@ range.)
 * *Observation:* every window case exists for `m ≤ 8` (solver, each block
   re-checked from the definition).
 
-A recursion in `k` at fixed offset (merge at a split, `T → 3T + s + e`),
-claiming every `k ≥ 3` at `m = 1` and every `k ≥ 5` at `m = 2`, is written in
-`src/attack2/explore/topblock4/REPORT.md` and is with referees; `m ≥ 3` is
-open.
+**Offset 1: every `k ≥ 3`** (Proved; `src/attack2/explore/topblock4/REPORT.md`
+with the closure argument and the explicit family `H_5` written out in
+`src/attack2/referee_topblock4_AA/REPORT.md`; referees `_AA`, `_BB`: no gap
+found). A top block of `k` legs of length 2 at offset 1 exists for every
+`k ≥ 3`, which is the bound of Lemma N. The tools:
+* *Excess and residue.* A split `T` of a block with top label `m + 2k` has
+  *excess* `e = m + 2k − 2T`; the labels above a split number three times the
+  outer labels above it, so `T ≡ −e (mod 3)`.
+* *Merge lemma.* A block with split `T`, and a block at offset `T` with `j`
+  legs and split `S`, merge into one block with a split of excess
+  `2(j − S) − e` (hole insertion is the case `S` = top).
+* *Three families at every offset `T`* with `2T + c` legs and split
+  `2T + c − 1`, `c = 2` (ladder), `5`, `8`. Merging sends excess `e` to
+  `2 − e` and `T` to `3T + c − 1 + e`; the three values of `c` reach every
+  residue, so each larger class block has exactly one predecessor.
+* *Base:* 19 stored blocks at offset 1 (solver, each checked from the
+  definition); strong induction on `T` over the classes `e = 1, −1, 3`.
+* *No constant cap at `e = 1`:* a cap that only shifts at the split and pairs
+  new labels among themselves adds `1 − 2e` legs, so none exists for `e = 1`.
+
+*Offset 2: every `k ≥ 5`* is verified with a written argument (both referees
+rebuilt every `k ≤ 3000`; the induction is closed), but rests on the
+length-2 caps of `src/rules/len2`, which are not yet Proved here. Offsets
+`m ≥ 3` are open; the base blocks needed start near `6m` (Observation,
+`m ≤ 4`).
 
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the

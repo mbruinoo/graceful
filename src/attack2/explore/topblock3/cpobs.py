@@ -32,5 +32,5 @@ if __name__ == "__main__":
             for k, L in blocks_from_cp(h, s, sig).items():
                 assert check(h, k, L) is True and replay(h, L) is True
                 ks.add(k)
-        full = sorted(ks) == list(range(2*h+1, 4*h+3))
-        print(f"m={h}: CP solved for s={'all' if not miss else 'all but ' + str(miss)}; blocks for all 2m+1<=k<=4m+2: {full} ({time.time()-t0:.0f}s)", flush=True)
+        full = sorted(ks) == list(range(2*h+2, 4*h+3))
+        print(f"m={h}: CP solved for s={'all' if not miss else 'all but ' + str(miss)}; blocks for all 2m+2<=k<=4m+2: {full} ({time.time()-t0:.0f}s)", flush=True)
