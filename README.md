@@ -1476,11 +1476,27 @@ edge crossing the cut is Huang–Kotzig–Rosa 1982. *The punctured window* is
 an additive permutation of `[−m, m]` (Abrham–Kotzig 1981) fixing 0; that
 case was not found. *Not found:* the statements for a general graceful
 tree `T` with the thresholds in `m` (15.5, M, A1, LB, F), the parity cut
-and clean cut (P, C). *Unread and possibly overlapping:* Jin et al., "The
-joint sum of graceful trees", Comput. Math. Appl. 26 (1993), whose Thm
-21/22 (as quoted by Edwards–Howard 2006) may give `T` plus an even number
-of legs of length 2 at the vertex labelled 0 with no threshold. Nothing
-here is claimed new until that paper is read.
+and clean cut (P, C). *Read on 7 Dec from copies supplied by the author:* Jin et al., "The
+joint sum of graceful trees", Comput. Math. Appl. 26 (1993) 83–87: Thm
+2.1 joins `T`, `R`, `R` in a chain by new edges between the vertices
+labelled 0 (with `R` a single vertex this hangs one path of length 2 at
+the vertex labelled 0 of any graceful `T`, moving the 0 to the end of the
+path; no bundle of legs, no overlap); its "glue trees" (Thm 3.1) are trees
+with an α-labelling, joined by an edge. Liu et al., "The radical product
+of graceful trees" (same issue): copies glued at a leaf labelled 0. Van
+Bussel 2004 (Discrete Math. 277): which vertices can carry 0; the trees in
+which some vertex cannot number 1, 1, 3, 3, 4, 5, 9, 9, 14 for
+`n = 6 … 14` and all lie in an explicit class built from diameter-4 trees
+(his Conjecture 6), so the bundle theorems apply at almost every vertex
+of almost every small tree. Abrham–Kotzig 1981 (Discrete Math. 37): an
+extended Skolem sequence gives an additive permutation with its 0 where
+the sequence has its 0; so a sequence with the 0 in the middle gives the
+punctured window. Such sequences exist for `m ≡ 0, 3 (mod 4)` and for no
+other `m ≤ 12` (own search `lit_rosa.py`; the classical existence theorem
+for these "Rosa sequences" is quoted from memory, not read). So Theorem PW
+is classical for `m ≡ 0, 3 (mod 4)` and was not found for `m ≡ 1, 2`.
+Guyer 2016 (thesis, Duquesne): leaves attached at the vertex labelled 0
+and then moved elsewhere by transfers; no legs of length 2.
 
 **Theorem F (leaves as filler; Proved).** Let `m ≥ 1`, `a ≥ 0`, `b ≥ 1`.
 There is a top block at offset `m` made of `a` leaves and `b` legs of
