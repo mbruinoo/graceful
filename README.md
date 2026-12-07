@@ -1333,6 +1333,60 @@ corrections at its end; referees `referee_longleg_AO`, `referee_longleg_AP`,
   the doubling lemma predicts, a factor of about `4^{1/m}` per extra leg of
   length 2 (`m = 1`: 10, 54, 246; `m = 2`: 10, 26, 66; `m = 3`: 12, 24, 44).
 
+**Theorem 15.3 (one long leg plus an odd number of legs of length 2; Proved).**
+Let `k ≥ 3` be odd and `L ≥ 1` with `L + k ≡ 1 (mod 3)`. Then the spider with
+one leg of length `L` and `k` legs of length 2 has a valid deal, hence is
+graceful. For `L ≥ (k−1)/2` the deal is explicit: write `L + k = 3q + 1`,
+`m = L + 2k`; the short legs are
+
+      0 → m − (2r mod k) → 2q + (k+1)/2 − r,      r = 0, …, k−1,
+
+and the long leg zigzags high, low, high, … over the remaining labels. For
+`L ≤ (k−1)/2` it is Theorem 15.1 (`k ≥ 2L+1`). Also (Proved): the spider
+`(L, 2, 2, 2)` has an explicit valid deal for **every** `L ≥ 1`: with
+`m = L + 6 = 3p + ρ` the short legs are `m−2, m−1, m` followed by
+`2p−2, 2p, 2p−3` (`ρ = 0`), `2p−2, 2p, 2p−1` (`ρ = 1`), `2p+1, 2p−2, 2p`
+(`ρ = 2`). Arguments: `src/attack2/explore/referee_gridpieces_AR/REPORT.md`
+(directly from the definition) and `referee_gridpieces_AQ/REPORT.md` (through
+the Spiral Lemma); source `src/attack2/explore/gridpieces/REPORT.md`;
+7 Dec 2026. Spiders with at most 5 legs are Classical (§3), so `(L,2,2,2)`
+adds an explicit deal, not a new graceful tree; whether the odd-`k` family is
+in the literature has not been searched.
+
+* *Why it works (the proof in the picture).* The short legs start at the top
+  `k` labels and end on `k` consecutive labels just above `2q`, two thirds of
+  the way up. The long leg zigzags between the bottom and the top; when the
+  top runs out it finishes inside one block. Its lengths are therefore two
+  runs, `[1, q]` and `[q+k+1, L+k]`; the short legs' first lengths are the top
+  `k` labels and their second lengths are exactly the missing run
+  `[q+1, q+k]` (`r ↦ 2r mod k` spreads them out).
+* *Where it came from:* the author's suggestion (7 Dec 2026) to construct on
+  the grid and, when a batch cannot stack, to carry what is missing forward
+  and settle it with later legs. For a long leg the missing part has a
+  formula: each label `c` it skips (a *hole*) removes one length (its
+  *shadow*, `2c − (L+k) +` the number of holes above `c`, Spiral Lemma §13),
+  and a short leg from the top to `c` supplies one length.
+* **Tops Lemma (one referee, AQ, who restated and proved it; awaiting a
+  second).** With holes `2q + g`, `g ∈ G`, `L + k = 3q + ρ`, and tops
+  `m − t(g)`, the deal is valid iff the *core puzzle*
+  `{g + t(g)} = {2ρ + k − 2g − r(g)}` holds (`r(g)` = holes above), given two
+  range conditions implied by `q ≥ k`. The puzzle does not involve `L`.
+  Summing it: `3 | k(2ρ+1)`, so holes all near two thirds need
+  `L + k ≡ 1 (mod 3)` unless `3 | k`.
+* *The mechanism (interpretation).* Scale the rail to `[0,1]`. A hole at `y`
+  needs a short leg ending at `2y` or `2 − 2y`: the tent map. So in the limit
+  the short legs end on its periodic orbits: `2/3`; `{2/5, 4/5}`;
+  `{2/7, 4/7, 6/7}`, …, which is where the moduli 3, 5, 7, 9 of Theorem W come
+  from. The bottom of the rail is a repelling fixed point, which is the
+  doubling chain of the Long-Leg Theorem.
+* *Observation* (`gridpieces/REPORT.md` §0.5, §3): `(L, 2^k)` has a valid
+  deal for every `L ≥ 1` and every `3 ≤ k ≤ 8`: computer-found families
+  mixing holes near `2/3` with holes near `2/5` and `4/5`, one per class of
+  `m` mod 15 (mod 5 for `k = 4`), each checked from the definition to
+  `L = 3000` or more, small `L` by search. *Conjecture:* every `k ≥ 3`.
+  For `k = 2` the spiders `(99,2,2)`, `(159,2,2)`, `(324,2,2)` have no valid
+  deal (they are graceful, having three legs).
+
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
 `src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees

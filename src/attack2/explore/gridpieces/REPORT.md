@@ -139,3 +139,11 @@ So for b ≤ 60 and 2 ≤ k ≤ 8, every (b, 2^k) has a deal. k = 1 fails often;
   - The full enumeration for k = 5 (`dealall`) was too slow (about 70 s per L) and was abandoned for the zone search.
 - **Literature:** not searched. Gracefulness of spiders with one long leg and legs of length 2 may well be classical. What is new here, if anything, is the centre-0 deal with decreasing lengths, and the tent-orbit mechanism.
 - **Next step:** a uniform construction mixing 2/3 and {2/5, 4/5} holes for all k, which would turn the k ≥ 3 Conjecture into a theorem.
+
+
+### Corrections after refereeing (AQ, AR, 7 Dec)
+
+* Odd-k rule: r runs over 0..k-1; the leg is 0 -> m-(2r mod k) -> 2q+(k+1)/2-r with M = L+k = 3q+1, m = L+2k. It is valid by argument for every odd k >= 3 and every L >= (k-1)/2 in the class (not 'L >~ 2k'); it fails exactly below that, where Theorem 15.1 applies. Nothing rests on the k <= 41 check.
+* (L,2,2,2): the argument in section 2 was a sketch. Complete arguments: AR (from the definition, long-leg lengths as runs), AQ (Spiral Lemma, conditions written out: L >= 3, 1, 5 in the three classes; L = 2 by hand). Strict decrease along the long leg follows from the zigzag.
+* Tops Lemma: precise statement and proof in referee_gridpieces_AQ/REPORT.md (core puzzle plus two range conditions; q >= k implies them for every core solution). One referee so far.
+* The 'covered by explicit rule' column for k = 4..8 is Observation, not proved.

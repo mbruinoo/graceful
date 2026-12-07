@@ -1899,6 +1899,14 @@ Open: derive the mirrors' end constants.
 * If AQ agrees: Theorem 'for every odd k and every L with L+k = 1 (mod 3) the spider (L, 2^k) has a valid deal, hence is
   graceful' (rule for L >= (k-1)/2, stacking below). Any number of legs; not searched in the literature.
 
+### Between units, 7 Dec (43): AQ on gridpieces; Theorem 15.3 Proved
+* Referee AQ (opus): no gap in the (L,2,2,2) rule (supplied the range inequalities and the decrease step; L = 2 by hand);
+  Tops Lemma restated precisely and proved (core puzzle + range conditions; q >= k suffices); odd-k rule valid by hand for
+  every odd k >= 3 and L >= (k-1)/2, exactly the bound AR found; programs agree. Report `explore/referee_gridpieces_AQ/REPORT.md`.
+* With AR: README Theorem 15.3 (Proved): odd k >= 3, L + k = 1 mod 3 -> (L, 2^k) has a valid deal; (L,2,2,2) explicit for
+  every L. Tops Lemma: one referee, awaiting a second. k = 4..8 all L: Observation. INTUITION row, map updated.
+* Literature: spiders with <= 5 legs Classical; the odd-k family (k >= 5) not searched. A literature unit needs the author's word.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1941,3 +1949,4 @@ Open: derive the mirrors' end constants.
 34. After unit 47: (i) ladder3 return -> own check, referees; (ii) corrected TB: conjecture a sufficient condition (longest leg below a bound growing like 4^(k/2m)?) from the exact tables; test on mixed short legs; (iii) picture page for the Long-Leg Theorem (spiral, holes, doubling) the author can speak to; (iv) c(m) for every m; (v) literature unit on the author's word.
 35. Author's steer 7 Dec (top priority): constructing on the grid with debt (helper gridpieces); then a picture page of the grid; items in 34 after that.
 36. After unit 48: (i) gridpieces return -> own check; target statement: a spiral with k holes whose (hole, missing length) pairs sum to N-1..N-k exists for every b >= b0(k) -> spider (b, 2^k, 1) graceful; then drop the extra edge; (ii) ladder3 return; (iii) grid picture page.
+37. After Theorem 15.3: (i) second referee for the Tops Lemma; (ii) the other two residue classes for odd k and all classes for even k: a uniform rule mixing holes near 2/3 with 2/5, 4/5 (core certificates exist for k <= 18); goal: (L, 2^k) for every L and k >= 3; (iii) same mechanism with short legs of length 3, and with two long legs; (iv) picture page for Theorem 15.3 and the tent map; (v) literature unit on the author's word (now worth asking: is (L, 2^k) known graceful?).
