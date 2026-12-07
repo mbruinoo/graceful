@@ -1,0 +1,4 @@
+n=6: trees 6; stuck 4; J: 24 pieces, 0 sealed; S: 20 pieces, 0 sealed; F: 11 pieces, 0 sealed; JS: 20 pieces, 0 sealed; JF: 11 pieces, 0 sealed; SF: 10 pieces, 0 sealed; JSF: 10 pieces, 0 sealed
+n=7: trees 11; stuck 30; J: 120 pieces, 26 sealed; S: 68 pieces, 8 sealed; F: 35 pieces, 14 sealed; JS: 68 pieces, 8 sealed; JF: 35 pieces, 14 sealed; SF: 25 pieces, 6 sealed; JSF: 25 pieces, 6 sealed
+n=8: trees 23; stuck 166; J: 491 pieces, 94 sealed; S: 314 pieces, 40 sealed; F: 100 pieces, 22 sealed; JS: 314 pieces, 40 sealed; JF: 100 pieces, 22 sealed; SF: 76 pieces, 14 sealed; JSF: 76 pieces, 14 sealed
+n=9: trees 47; stuck 1110; J: 2870 pieces, 770 sealed; S: 1741 pieces, 478 sealed; F: 485 pieces, 232 sealed; JS: 1741 pieces, 478 sealed; JF: 485 pieces, 232 sealed; SF: 325 pieces, 164 sealed; JSF: 325 pieces, 164 sealed

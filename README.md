@@ -1702,8 +1702,11 @@ of the 1110 stuck placements sit in pieces with no removable leaf at all.
 Moving up to two brackets at once leaves 168 sealed, three leaves 4, four
 leaves none (`n = 7, 8`: 26, 4, 0 and 94, 14, 0, 0). Every tree on
 `n ≤ 9` vertices has at least one placement with a removable leaf. So a
-jump argument has to pass through other trees; inside one tree the moves
-that matter shift about three brackets together.
+jump argument has to pass through other trees. The three-bracket moves
+are not one manoeuvre: at `n = 9`, 85% of the essential ones move three
+brackets by three different amounts; group slides and group flips of any
+size still leave 164 sealed; half are three single jumps through other
+trees (`moves/JUMP.md` §8, `three_b.out`, `clean.out`, `via.out`).
 
 **Branchy blocks** (Proved; `src/attack2/explore/branchy/REPORT.md`,
 referees `referee_branchy_BH`, `referee_branchy_BI`). A *branchy block* at

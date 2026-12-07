@@ -1,0 +1,4 @@
+n=6: essential 2-bracket moves 14, of which two jumps through another tree 12; essential 3-bracket moves 32, of which three jumps through other trees 24
+n=7: essential 2-bracket moves 228, of which two jumps through another tree 150; essential 3-bracket moves 104, of which three jumps through other trees 44
+n=8: essential 2-bracket moves 674, of which two jumps through another tree 330; essential 3-bracket moves 546, of which three jumps through other trees 226
+n=9: essential 2-bracket moves 4148, of which two jumps through another tree 2056; essential 3-bracket moves 3330, of which three jumps through other trees 1402

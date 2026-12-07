@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 74** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 75** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2218,3 +2218,7 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * Referees BH (opus) and BI (sonnet) on `explore/branchy/REPORT.md`: no gap; wording fixes appended to the report. Lemma G, Theorem Q, Q1, S, L, F2, B1, C1 entered in README §15 as Proved.
 * Next (72): what are the three-bracket same-tree moves? (candidate: flip of a branch = one long slide; rotation of three brackets round a vertex). (73) author's idea: a grid of where the known graceful families intersect, given to a fresh session.
 * (73) done as a first pass: `explore/overlap/overlap.py` flags every tree on 7..13 vertices by eight families (caterpillar, diameter ≤ 5, symmetrical, spider ≤ 4 legs, olive, firecracker, banana, Theorem F). In no family: 0 for n ≤ 9, then 5, 37, 165, 567 at n = 10..13 (4.7, 15.7, 29.9, 43.6%). Attributions from memory. Sent to a fresh session as plain source with neutral names (`table.py`, `brief.txt`).
+
+### (100) What the three-bracket same-tree moves are (7 Dec)
+* `moves/three.py`, `three_b.py`, `clean.py`, `via.py` (n ≤ 9). Expected one manoeuvre; found none. 85% of essential three-bracket moves at n=9 are three brackets moving by different amounts, mostly not touching. Group slides and group flips of any size plus single jumps leave 164 sealed at n=9 (any-two-brackets: 168). Half of the essential moves are single jumps through other trees; half pass through non-trees. JUMP.md §8.
+* Reading: stop fencing jumps inside one tree. Next (74): work on the full network: from a stuck placement, the shortest route (jumps through any trees, plus leaf removal and addition) back to a free placement of the SAME tree; is its length bounded?

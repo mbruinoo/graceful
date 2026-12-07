@@ -91,3 +91,22 @@ Join two placements of one tree when they differ in the position of one bracket 
 | 9 | 47 | 4020 | 1110 | 2870 | 770 | 168 | 4 | 0 |
 
 *Sealed* = no placement reachable inside the same tree has a removable leaf. No tree has a connected single-jump graph. Every tree has at least one free placement. Reading: a single bracket can rarely move without changing the tree; three brackets moving together is the natural unit inside one tree.
+
+## 8. What the three-bracket moves are (Observation, n ≤ 9): not one manoeuvre
+
+Expected before running: one recognisable move, such as a branch turned over or a hub stepping sideways with its brackets. Actual: no.
+
+*Essential* pair = two placements of one tree differing in exactly `h` brackets and not already joined by moves of fewer brackets (`three_b.py`).
+
+| n | essential, h=2 | essential, h=3 | h=3: all slide by the same amount | h=3: turned over about one centre | h=3: neither |
+|---|---|---|---|---|---|
+| 7 | 228 | 104 | 6 | 8 | 90 |
+| 8 | 674 | 546 | 19 | 73 | 454 |
+| 9 | 4148 | 3330 | 94 | 394 | 2842 |
+
+* 85% of the essential three-bracket moves at n = 9 are three brackets moving by three different amounts, and in 2415 of those 2842 the three brackets do not even touch each other.
+* The two clean group moves exist: *group slide* (e.g. a hub at 0 steps to 1 carrying brackets of lengths 3, 4, 6) and *group flip* (brackets `(a,b) → (c−b, c−a)` for one centre `c`; the whole mirror is the case `c = m`). Allowing them at every size, together with single jumps, still leaves 6, 14, 164 stuck placements sealed at n = 7, 8, 9 (`clean.py`); "any two brackets" leaves 4, 14, 168. So the clean moves are worth about as much as one extra free bracket, not more.
+* The label view is no cleaner: the relabelling behind a typical three-bracket move permutes almost every label (cycle types such as one 8-cycle, or 2 + 6) (`three.py`).
+* About half of the essential moves are single jumps taken one at a time through other trees: 2056 of 4148 (h=2) and 1402 of 3330 (h=3) at n = 9 (`via.py`). The other half pass through placements that are not trees (a cycle plus a detached part).
+
+Reading: "same tree" is the wrong fence. The jump network is natural on all placements; restricted to one tree it has no simple generating move at these sizes.
