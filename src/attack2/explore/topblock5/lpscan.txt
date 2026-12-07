@@ -1,3 +1,12 @@
+m=1 e=1: LP-infeasible class T: [5]; first LP-feasible T 8 (k=8); scanned to T=32
+m=1 e=-1: LP-infeasible class T: [4, 7]; first LP-feasible T 10 (k=9); scanned to T=31
+m=1 e=3: LP-infeasible class T: []; first LP-feasible T 3 (k=4); scanned to T=30
+m=3 e=1: LP-infeasible class T: [8, 11, 14]; first LP-feasible T 17 (k=16); scanned to T=35
+m=3 e=-1: LP-infeasible class T: [10, 13, 16, 19]; first LP-feasible T 22 (k=20); scanned to T=37
+m=3 e=3: LP-infeasible class T: [9]; first LP-feasible T 12 (k=12); scanned to T=36
+m=5 e=1: LP-infeasible class T: [14, 17, 20, 23, 26]; first LP-feasible T 29 (k=27); scanned to T=41
+m=5 e=-1: LP-infeasible class T: [16, 19, 22, 25, 28, 31]; first LP-feasible T 34 (k=31); scanned to T=43
+m=5 e=3: LP-infeasible class T: [12, 15, 18, 21]; first LP-feasible T 24 (k=23); scanned to T=39
 m=7 e=1: LP-infeasible class T: [20, 23, 26, 29, 32, 35, 38]; first LP-feasible T 41 (k=38); scanned to T=56
 m=7 e=-1: LP-infeasible class T: [19, 22, 25, 28, 31, 34, 37, 40]; first LP-feasible T 43 (k=39); scanned to T=55
 m=7 e=3: LP-infeasible class T: [18, 21, 24, 27, 30, 33]; first LP-feasible T 36 (k=34); scanned to T=54
