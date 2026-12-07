@@ -30,7 +30,7 @@ def run(m, h, mode, tl):
         return S.StatusName(r), vals
     return S.StatusName(r), None
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) > 1:
     mode = sys.argv[1]; tl = float(sys.argv[2])
     for m in map(int, sys.argv[3:]):
         h = m + 2 if m % 2 else m + 3

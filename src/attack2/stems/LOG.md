@@ -1887,6 +1887,18 @@ Open: derive the mirrors' end constants.
   trees, only explicit deals; k >= 5 (six or more legs) is where a new family could be. Not searched.
 * Referees AQ (opus), AR (sonnet) launched on (i)-(iii).
 
+### Between units, 7 Dec (42): AR on gridpieces
+* Referee AR (sonnet): (1) the (L,2,2,2) rule: no gap in statement or table; the report's argument was a sketch; AR's
+  rewrite from the definition (long-leg lengths as explicit runs) is complete, valid for every L >= 1.
+  (2) odd-k rule: the report was ambiguous (r must run 0..k-1; leg is 0 -> m-(2r mod k) -> 2q+(k+1)/2-r, M = L+k = 3q+1,
+  m = L+2k). With that, AR proves it for EVERY odd k and every L >= (k-1)/2 in the class L+k = 1 mod 3 (long leg lengths are
+  [1,q] and [q+k+1,M]; the short legs' second lengths are exactly [q+1,q+k]); it fails exactly for L < (k-1)/2, where
+  Theorem 15.1 (k >= 2L+1) applies. Report `explore/referee_gridpieces_AR/REPORT.md`.
+* Own check (`explore/newshape/own_oddk.py`, from AR's reconstruction): odd k <= 61, L <= 400, 4,133 cases: the deal is valid
+  exactly when L >= (k-1)/2.
+* If AQ agrees: Theorem 'for every odd k and every L with L+k = 1 (mod 3) the spider (L, 2^k) has a valid deal, hence is
+  graceful' (rule for L >= (k-1)/2, stacking below). Any number of legs; not searched in the literature.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
