@@ -1704,6 +1704,10 @@ Open: derive the mirrors' end constants.
 * Referee AB (opus) on windowlast: Part A (Q, P) no gap; Part B (assembly) no gap: re-derived the ladder split, hole insertion and the strong induction on k; coverage table with no uncovered (m, k) (only (2, 11) is a stored block); rebuilt every m ≤ 60 in the window (7,560 blocks) and through the reduction every m ≤ 8, k ≤ 400 (3,128 blocks). With AC: Q and P Proved.
 * **Theorem 15.1 (Proved)** written into README §15: for every m ≥ 1 and k ≥ 2m+1 a top block of k legs of length 2 exists at offset m (none below 2m+1). Consequence: a spider with a deal on m edges plus any k ≥ 2m+1 legs of length 2 has a deal, so is graceful. Obsolete "open" lines in §15 updated; INTUITION table row added; map updated. Not searched for in the literature (search offered to the author, not yet approved).
 
+### Between units, 7 Dec (21)
+
+* Referee ZZ2 (sonnet) on top3: no gap in N3, F2, hole insertion and the split bound. Enumeration m ≤ 3 confirms the bound, the counts 4, 36, 784 and the forced form at k = 2m+1 (m = 4 only by the converse); per-leg inequality on 515,278 legs and general triples; F2 for m ≤ 1000; 24,882 insertions. Corrections: split-bound wording (a value is a summand at most twice as a label and once as a length); "perfect ladders" in the report means zigzag ones (non-zigzag ones exist at m = 1, h = 2 and m = 2, h = 3). YY2 (opus) still out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
