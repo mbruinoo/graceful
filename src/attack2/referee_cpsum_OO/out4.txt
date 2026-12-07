@@ -1,0 +1,2 @@
+boundary moves that leave sigma unchanged (equal-shift neighbours; not perturbations): 2
+numeric negative controls: instances 2312 perturbations 157014 accepted by checker (should be 0): 0 []

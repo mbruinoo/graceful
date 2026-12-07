@@ -1,0 +1,2 @@
+slide admissible (patch,t,m) combos with n<=150: 22430 failures 0 []
+outside stated (u,t) ranges: tried 6243 working 0 []

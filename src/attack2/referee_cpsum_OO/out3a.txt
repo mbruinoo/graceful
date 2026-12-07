@@ -1,0 +1,11 @@
+R7 e=0                 identities failing: none
+R7 e=1                 identities failing: none
+F(u) e=0               identities failing: none
+F(u) e=1               identities failing: none
+G e=0                  identities failing: none
+G e=1                  identities failing: none
+T(t) e=0               identities failing: none
+T(t) e=1               identities failing: none
+slide period e=0       identities failing: none
+slide period e=1       identities failing: none
+ALL SYMBOLIC IDENTITIES HOLD

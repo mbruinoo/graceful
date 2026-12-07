@@ -1254,9 +1254,26 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `s = m, m+1` (identity). Resulting explicit lines: `k = 2m+2`, `3m+1`,
   `3m+2`, `3m+3`, `4m+1`, `4m+2` for all `m`; `3m` for `m ≥ 2`; `2m+3` for
   `m ≠ 5`; `4m` for `m ≥ 2`, `m ≠ 5`. (So `3m+2` no longer needs `m` odd.)
-* *Observation:* `CP(m,s)` has a solution for every `s` and every `m ≤ 60`
-  (solver; independently `m ≤ 40`), so the whole band exists for `m ≤ 60`.
-  *Open:* an explicit `σ` for `3 ≤ s ≤ m−2`.
+* **Theorem (the whole band; Proved).** `CP(h,s)` has an explicit solution
+  for every `h ≥ 1` and every `0 ≤ s ≤ h+1`; hence for every `m ≥ 1` and
+  every `2m+2 ≤ k ≤ 4m+2` there is an explicit top block of `k` legs of
+  length 2 at offset `m`. Write `q = h+1−s = 2Q+e` (`e ∈ {0,1}`),
+  `r = 2Q−1+2e`, `p = Q+r`. Three rules, each a list of translation pieces
+  `σ(i) = i + d` on intervals: the identity (`q ≤ 1`); *R7*, seven pieces
+  with one free length, for `n ≤ 5Q−1+4e` (about `s ≤ h/3`); and the *slide*
+  for `n ≥ 5Q−2+4e`: a low end patch, then `m ≥ 0` periods of length `p`
+  (`Q` cells shifted by `+2r`, then `r` cells shifted by `−2Q`), then a
+  reflected top patch, the patches chosen so that `n` has the right residue
+  mod `p`. Proof by interval bookkeeping (domains, images, half-sums of the
+  even pieces and sums of the odd pieces each chain into the required
+  intervals): `src/attack2/explore/cpsum/REPORT.md` together with the
+  verification tables for the patches and the reformulation, gluing and
+  residue steps written out in `src/attack2/referee_cpsum_NN/REPORT.md`;
+  referees `_NN`, `_OO`: no gap found; rebuilt independently for every
+  `h ≤ 500` and, through the frame, every `m ≤ 150`. Picture:
+  `src/attack2/explore/cpsum/pictures.svg`. Found from solver output with the
+  fewest pieces; not searched for in the literature (the problem is
+  Skolem-like).
 * *Split bound* (argument checked by referee JJ only; brute force agrees for
   `m ≤ 3`): a block with `k` legs and a split at `T` has `T ≥ m + k/2`, so
   hole insertion always yields at least `6m+3` legs; the ladder is the

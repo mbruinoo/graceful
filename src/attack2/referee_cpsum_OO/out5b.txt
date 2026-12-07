@@ -1,0 +1,2 @@
+frame blocks checked 0 (m<=0) invalid blocks 0 [] m with some k in [2m+2,4m+2] missing 0 []
+frame negative control: swapped non-CP cores pushed through lower frame: 2587 accepted 0

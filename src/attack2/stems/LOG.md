@@ -1590,6 +1590,11 @@ Open: derive the mirrors' end constants.
 * Told the Visual proof session that Conjecture S fails (message, information only).
 * Launched (opus): cpsum (explicit CP(h,s) for general s); spiderEq5 (K legs of length 5, 6). Still running: topblock5 (offset 3), Theorem W write-up.
 
+### Between units, 7 Dec (5)
+
+* cpsum returned: explicit CP(h,s) for every (h,s) (identity, R7, slide). Own check via own frame: every k in the band, m ≤ 120, 14,640 blocks. Referees NN (opus), OO (sonnet): no gap; NN supplied the missing patch tables. README §15: whole band 2m+2..4m+2 explicit for every m, Proved. Remaining for length-2 top blocks at general m: the window 4m+3..6m+4 (then every k follows by the reduction).
+* why44/PROOF.md written (hand threshold L ≥ 476; two source steps replaced; two certificates). Referees LL (opus), MM (sonnet) out.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
