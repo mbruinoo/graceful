@@ -10,7 +10,7 @@ sys.path.insert(0, ".")
 from zz import is_block
 
 
-def build(m, k, NP, G, minlen=1):
+def build(m, k, NP, G, minlen=1, lens=None):
     lo, hi = m + 1, m + 3 * k
     M = cp_model.CpModel()
     big = 10 * hi
@@ -18,6 +18,7 @@ def build(m, k, NP, G, minlen=1):
     allb, allc, alla, allp, allq = [], [], [], [], []
     for j in range(NP):
         l = M.NewIntVar(minlen, k, f"l{j}")
+        if lens: M.Add(l == lens[j])
         B = M.NewIntVar(lo - 1, hi, f"B{j}"); E = M.NewIntVar(-3 * hi, 3 * hi, f"E{j}"); F = M.NewIntVar(-3 * hi, 3 * hi, f"F{j}")
         up_p = M.NewBoolVar(f"upp{j}"); up_q = M.NewBoolVar(f"upq{j}")
         slots = []
@@ -56,8 +57,8 @@ def build(m, k, NP, G, minlen=1):
     return M, pieces, gad
 
 
-def run(m, k, NP, G, tl=60, seed=0, workers=4, minlen=1):
-    M, pieces, gad = build(m, k, NP, G, minlen)
+def run(m, k, NP, G, tl=60, seed=0, workers=4, minlen=1, lens=None):
+    M, pieces, gad = build(m, k, NP, G, minlen, lens)
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = tl
     S.parameters.num_workers = workers; S.parameters.random_seed = seed
     r = S.Solve(M)
@@ -78,7 +79,8 @@ if __name__ == "__main__":
     tl = float(sys.argv[5]) if len(sys.argv) > 5 else 60
     seed = int(sys.argv[6]) if len(sys.argv) > 6 else 0
     minlen = int(sys.argv[7]) if len(sys.argv) > 7 else 1
-    st, desc, legs = run(m, k, NP, G, tl, seed, minlen=minlen)
+    lens = [int(t) for t in sys.argv[8].split(",")] if len(sys.argv) > 8 else None
+    st, desc, legs = run(m, k, NP, G, tl, seed, minlen=minlen, lens=lens)
     print(m, k, NP, G, st)
     if desc:
         for d in desc: print("piece l=%d B=%d p=E%s*i E=%d  q=F%s*i F=%d" % (d[0], d[1], d[3], d[2], d[5], d[4]))
