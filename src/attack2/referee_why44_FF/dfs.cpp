@@ -8,9 +8,27 @@ using namespace std;
 int m, K; int rem_[8], tip[8]; bool used[4000]; long long nodes, ndeal, nonalt; int mode; bool found;
 int lastdir[8]; bool alt_ok; // leg 0 is long
 int nonaltflag;
+bool feasible(int d){ // every unused label must chain (gaps<=d) to a tip that still has edges
+  int comp_has_tip=1; int last=-1000000; bool pend=false; bool hastip=false; int cnt=0;
+  // positions: unused labels and tips of unfinished legs; scan 1..m plus tip 0
+  static char mark[4000];
+  // mark tips
+  for(int i=0;i<K;i++) if(rem_[i]) mark[tip[i]]=1;
+  bool ok=true; bool inc=false; int lastpos=-1000000; bool compUnused=false, compTip=false;
+  for(int x=0;x<=m;x++){
+    bool t=mark[x]; bool u=(x>=1&&!used[x]);
+    if(!t&&!u) continue;
+    if(x-lastpos>d){ if(compUnused&&!compTip){ok=false;break;} compUnused=false;compTip=false; }
+    if(t) compTip=true; if(u) compUnused=true; lastpos=x;
+  }
+  if(ok&&compUnused&&!compTip) ok=false;
+  for(int i=0;i<K;i++) mark[tip[i]]=0;
+  return ok;
+}
 void rec(int d){
   if(mode==0&&found) return;
   nodes++;
+  if(d>0&&!feasible(d)) return;
   if(d==0){ ndeal++; if(nonaltflag) nonalt++; found=true; return; }
   for(int i=0;i<K;i++){
     if(!rem_[i]) continue;
