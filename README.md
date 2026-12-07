@@ -1775,7 +1775,11 @@ reach only caterpillars (`n ≤ 15`, `ft.out`), so they cannot prove L;
 "at most 6 vertices in the core" as a carried class (one tree at `n = 14`
 needs a 7-vertex seed, `route/coresize14.out`: the tree is two forks and a
 bare path of 7 edges at one vertex, the seed is the two forks with that
-vertex at 0, `4-5 2-4 3-6 0-4 1-6 0-6`).
+vertex at 0, `4-5 2-4 3-6 0-4 1-6 0-6`). At `n = 15`
+(`seeds/hard15.out`, every labelling of each of the 113 trees with no
+buildable placement) the smallest core has 5 vertices for 87 trees, 6
+for 24 and 8 for two, so the largest seed needed is 6, 6, 7, 8 at
+`n = 12…15`.
 **The conveyor** (Proved; `src/attack2/explore/leafy2/REPORT.md` with the
 wording of referees `referee_leafy2_BN`, `referee_leafy2_BO`, as below).
 *Lemma C.* Let gap `g`, `1 ≤ g ≤ m`, be usable with length `r`. After
