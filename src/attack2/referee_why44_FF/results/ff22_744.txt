@@ -1,0 +1,1 @@
+L=744 m=748 deals=0 nonalt=0 nodes=144637777 NONE

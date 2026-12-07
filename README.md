@@ -871,6 +871,32 @@ methods; WW exhaustively for `L ≤ 200` and `L ≤ 170`), each with its own
 code. *Not explained:* why `L = 44` fails. Twenty placements of the short
 legs let the long leg complete 43 of its 44 steps; no parity or sum
 invariant was found, so the non-existence is "the computer checked it".
+
+**Which `L` fail (7 Dec).** *Observation*, exhaustive for `3 ≤ L ≤ 1266`
+(three independent programs: `src/attack2/explore/why44/alldeals.cpp`,
+`src/attack2/referee_why44_FF/dfs.cpp`, and `coordinator_check.cpp` for
+`L ≤ 490`): `(L, 2, 1)` has no valid deal exactly when
+`L ≡ 5, 14, 35, 44 (mod 45)`, `L ≢ 1 (mod 7)`, `L ≢ 3, 5, 8 (mod 11)` and
+`L ≢ 4, 9 (mod 13)` — 55 values, the first `44, 59, 89, 125`. The classes
+that are removed come from seven further explicit spiral deals
+(`L ≡ 1 (mod 7)`, `2 (mod 9)`, `3, 5, 8 (mod 11)`, `4, 9 (mod 13)`), each
+checked from the definition for every `L ≤ 5000` in its class (referee FF).
+The picture: up to a bounded correction the shadow of a hole `h` is
+`|m − 2h|`, "fold the line at `m/2` and stretch by 2", and a spiral deal is
+a solution of `{T(x), T(y), T(z)} = {x, y, |z − y|}` for that tent map; each
+of the finitely many solutions works for one residue class of `L`. In every
+deal with `33 ≤ L ≤ 1081` the long leg alternates (all deals enumerated;
+58 non-alternating deals exist, the last at `L = 32`). The claim that the
+rule holds for *every* `L` (a hand proof of alternation for `L ≥ 517` plus a
+finite classification) is written in `src/attack2/explore/why44/REPORT.md`
+and is with a referee; it is not recorded as Proved here.
+
+**More failures with three legs (Fails).** `(727, 3, 1)` has no valid deal
+(404,541,331 search nodes; three programs), and it is the smallest failure
+of the form `(L, 3, 1)`: every `3 ≤ L ≤ 726` has a deal (exhaustive, referee
+FF). Also `(772, 3, 1)`. For `(L, 2, 2)` the failures with `L ≤ 560` are
+exactly `99, 159, 324, 549`; `744` and `879` also fail. No failure of
+`(L, 3, 2)` is known (exhaustive `L ≤ 420`, helper only).
 A *pumping* method that produces such families (insert one label in each
 of a balanced set of gaps and re-spiral) is in the helper's report; referee
 VV supplied two missing steps, and it is recorded as a method, not a lemma.
