@@ -1834,6 +1834,41 @@ Conjecture L is an *Observation* for `n ≤ 20`. Z* holds for `n ≤ 16` (`ancho
 for all leafy trees (two trees at `n = 16`); guaranteed receivers alone
 (the star with a leaf at every vertex, `n = 8`). Open step for Conjecture
 L: a bounded number of conveyor runs for every leafy tree.
+**Three arms** (Proved; statements `src/attack2/explore/leafy3/REPORT.md`,
+proofs as written out by referees `referee_leafy3_BP` (T3 in full) and
+`referee_leafy3_BQ`). *Ladder lemma.* Let gap `g` be usable with length
+`r`, with left receiver `g−r`. After feeding it `x` times, each gap
+`g+i`, `0 ≤ i ≤ x`, is usable with length `r+i`; its left receiver is the
+fed vertex and its right receiver, when it exists, is label `g+r+2i−1`.
+Mirror image for the right receiver. *Proof.* The point at label `g+t`
+has bracket `[g−r, g+t]`, crossing gap `g+i` iff `t ≥ i`; the old
+crossing brackets now have lengths `r+x..m+x` and cross all these gaps;
+nothing else does; so gap `g+i` is crossed by exactly `r+i..m+x`. ∎
+Picture: the fed vertex keeps a ladder of gaps and its partner moves out
+two labels per rung.
+*Theorem 3A.* Every tree made of a centre `c` with `β ≥ 1` leaves and
+three arms with `s_1, s_2, s_3 ≥ 1` leaves is buildable from a
+caterpillar by at most two conveyor runs. Seed (nested, so built by end
+insertions): arm `u_3` with its leaves at `0..s_3−1` and `u_3` on top,
+`c = s_3`, `u_1 = c+1`, one centre leaf `c+2`, `u_2 = c+3`, the other
+centre leaves above. If some arm is even, call it `u_1`: at gap `c+2`
+(`r = 2`) feed right once (to `u_2`), then left `s_1` times (to `u_1`);
+rung `s_1/2` of `u_1`'s ladder has `u_2` as partner; feed `u_2` there
+`s_2 − 1` times. Otherwise take `s_2` odd: at gap `c+2` feed right `s_2`
+times; rung `(s_2−1)/2` of `u_2`'s ladder has `u_1` as partner; feed
+`u_1` there `s_1` times. One of the two always applies. Example: centre
+with 1 leaf, arms 4, 4, 4: seed `4-5 4-6 4-7 4-8 3-8 2-8 1-8 0-8`, run 1
+at gap 6 (right, then left four times), run 2 at gap 9 with `r = 4`
+(right three times). *One run* suffices when the smallest arm has at most
+`2β+1` leaves (Theorem D with one arm appended, or the construction T3 of
+the report); *Observation* (`β ≤ 4`, arms `≤ 10`, 880 trees, `k3.out`):
+exactly then.
+*Corollary 3S.* Replace `u_3` by an arbitrary caterpillar hanging from the
+centre (first spine vertex adjacent to `c`): still buildable, by the two
+rules above (which leave `u_3` on top), a flip, and Theorem G.
+Not searched for in the literature.
+*Observation* (star skeletons, `n ≤ 22`, 1978 trees, `star_8_22.out`):
+1862 need one run, 112 two, 4 three; four arms and more are open.
 **Two checks that came back negative** (kept). *Fails:* "every tree with
 no buildable placement lies in a classical family": such trees in no
 family of the grid of §15 number 3, 5, 32, 104, 337 at `n = 12…16`
