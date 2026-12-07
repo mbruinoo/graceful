@@ -1,0 +1,38 @@
+n=12 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 6 median 9.5 max 22
+n=12 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 8 median 27.0 max 75
+n=12 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 12 median 50.0 max 179
+n=12 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 9 median 107.0 max 377
+n=14 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 4 median 9.0 max 18
+n=14 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 10 median 23.0 max 72
+n=14 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 7 median 51.0 max 220
+n=14 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 14 median 152.0 max 521
+n=16 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 4 median 12.0 max 18
+n=16 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 4 median 20.0 max 58
+n=16 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 10 median 45.0 max 262
+n=16 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 17 median 125.0 max 509
+n=18 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 3 median 6.0 max 20
+n=18 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 6 median 14.5 max 47
+n=18 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 11 median 38.0 max 134
+n=18 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 18 median 106.0 max 543
+n=20 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 2 median 7.0 max 25
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 9 11 8 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19
+n=20 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 1; margins min 0 median 10.0 max 38
+n=20 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 4 median 25.5 max 100
+n=20 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 10 median 73.5 max 346
+n=22 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 1 median 6.0 max 34
+n=22 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 2 median 11.0 max 32
+n=22 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 4 median 20.0 max 92
+n=22 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 14 median 44.5 max 224
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 5 18 18 19 19 20 20 21 21 22 22 23 23 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 6 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 11 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 5 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 5 13 13 14 14 15 15 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24
+n=25 leaves=3 2 moves: sampled 100 (+0 timed out); zero margin: 5; margins min 0 median 5.0 max 17
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 5 19 19 20 20 21 21 22 22 23 17 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 9 12 12 13 13 14 14 15 9 16 16 17 17 18 18 19 19 20 20 21 21 22 22 23 23 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 6 20 4 21 21 22 22 23 23 24
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 1 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 19 2 20 20 21 21 22 22 23 23 24
+n=25 leaves=4 2 moves: sampled 100 (+0 timed out); zero margin: 4; margins min 0 median 7.0 max 73
+n=25 leaves=5 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 1 median 14.0 max 130
+n=25 leaves=6 2 moves: sampled 100 (+0 timed out); zero margin: 0; margins min 1 median 31.5 max 318

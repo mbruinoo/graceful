@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 59** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 60** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2089,3 +2089,27 @@ Also this stretch (entries (50)-(54) above): Corollary 15.4 literature check com
 50. Next: full beam with LEG3 to 21+; the 8 misses at 21; all-moves search (slide, gap bundles, 3-legs); literature search on generating graceful trees by insertions; referees for mixed23 (M, A1), cutrule (P, C), hairs45 (LB, PW), rehang twin-leaf lemma.
 
 (66) 7 Dec: family.py, dumbbells (path with a fork of two legs at each end; forks (2,2)|(2,2), (2,2)|(3,3), (3,3)|(3,3), (2,3)|(2,3)), 15 to 23 vertices, exact restricted search with leaf + 2-leg additions: every one is buildable EXCEPT the 19-vertex (2,2)|(2,2) one; but the number of labellings reached is tiny throughout (1 to 23; for the (2,2)|(2,2) line: 1, 5, 4, 3, 0, 4, 3, 4, 1 at 15..23 vertices). So the n = 19 failure is a thin margin hitting zero, not the start of a growing family in this line. With the 3-leg move the count at 19 is 64. Reading: long-armed few-leaf trees have very few buildable labellings under small moves; richer moves widen the margin.
+
+## Unit 51 (7 Dec 2026, 17:51 UTC)
+Referees launched (Opus, first referees): AU = mixed23 (Lemma D, Theorems M, A1, B); AV = cutrule (Theorems P, C, the Fails example); AW = hairs45 (Theorems PW, LB).
+(67) Sampling the lay of the land (author, 7 Dec: sample more, state 'expected' before 'actual'). Margin = number of labellings of the target tree reached by the exact restricted search. First pass (30 trees per group, leaf + 2-leg): 20 vertices, leaves 3/4/5: zero 0/0/0, median 6/10/21; 25 vertices: zero 0/1/0, median 6/6/11.
+PREDICTIONS written before reading sample_b.out (100 trees per group; sizes 12..25; leaves 3..6; leaf + 2-leg):
+ P1 three-leaf median margin stays between 5 and 8 at every size from 14 up.
+ P2 zero-margin trees are at most 2 per group of 100, and at most 10 in all 2800.
+ P3 at each size the median rises with the number of leaves (3 < 4 < 5 < 6).
+ P4 for 4 to 6 leaves the median falls by a third to a half from 16 to 25 vertices.
+PREDICTIONS for two further probes (same samples):
+ P5 leaf-only: zero-margin share for three-leaf trees about 20% at 16 vertices and above 50% at 25; for six leaves under 10% at 16.
+ P6 three moves (with the 3-leg) at 25 vertices: no zero margins; medians at least 5 times the two-move medians.
+
+ACTUAL (sample_b.out, 100 random long-armed trees per group, leaf + 2-leg; median margin by leaves 3/4/5/6):
+ 12 vertices 9.5/27/50/107; 14: 9/23/51/152; 16: 12/20/45/125; 18: 6/14.5/38/106; 20: 7/10/25.5/73.5; 22: 6/11/20/44.5; 25: 5/7/14/31.5.
+ Zero margins: none up to 18; 1 at 20 (4 leaves); none at 22; at 25: 5 (3 leaves), 4 (4 leaves). 10 in 2800.
+ P1 WRONG at 14, 16 (medians 9, 12): the three-leaf margin is not flat, it sinks slowly from about 10 to 5.
+ P2 WRONG per group (5 and 4 at 25), right in total (10): zeros are not spread evenly, they concentrate at the largest size.
+ P3 RIGHT at every size.
+ P4 WRONG in size: the fall from 16 to 25 is 65% to 75%, not a third to a half.
+ P5 (sample_leaf.out) roughly RIGHT: leaf-only zero share, three leaves: 4% at 12, 28% at 16, 22% at 20, 48% at 25; six leaves 0%, 2%, 25%, 64%.
+ Reading: under leaf + 2-leg the margin decays steadily with size (roughly halving every 5 vertices for 4 to 6 leaves) and zeros start to appear around 20 to 25; it is the leaf-only curve delayed by about 10 vertices, not a flat thin margin. So the two-move set does give out; the 19-vertex dumbbell was the first hole. Holes are sporadic at first (author: 'swiss cheese').
+(68) Literature (two searches + one paper read by a helper): Dagal and Hugo, 'Propagating Graceful Graphs and Trees', arXiv:2105.01514 (2021): adjacency-matrix view; add one vertex, shifting labels up to make room; claims to generate all trees 'but not necessarily graceful'; no computation, no multi-vertex pieces for trees, no removal. Nearest thing found to the moves graph; the reachability measurements here were not found. Mehendale arXiv:math/0503484 claims a proof by recursive generation; not accepted. Not found: counts of trees reachable by graceful-preserving insertions.
+51. Next: referees AU, AV, AW; second referees (sonnet) after; P6 result (three moves at 25); README entries for the day's results once refereed; independent re-implementation of the restricted search before the Fails-at-19 claim goes in the README.

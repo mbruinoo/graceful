@@ -1,0 +1,7 @@
+n=25 leaves=3 2 moves: sampled 30 (+0 timed out); zero margin: 0; margins min 1 median 6.0 max 14
+   ZERO: 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 12 13 13 14 9 15 15 16 16 17 17 18 18 19 2 20 20 21 21 22 22 23 23 24
+n=25 leaves=4 2 moves: sampled 30 (+0 timed out); zero margin: 1; margins min 0 median 6.0 max 52
+n=25 leaves=5 2 moves: sampled 30 (+0 timed out); zero margin: 0; margins min 2 median 11.0 max 30
+n=20 leaves=3 2 moves: sampled 30 (+0 timed out); zero margin: 0; margins min 3 median 6.0 max 14
+n=20 leaves=4 2 moves: sampled 30 (+0 timed out); zero margin: 0; margins min 1 median 10.0 max 29
+n=20 leaves=5 2 moves: sampled 30 (+0 timed out); zero margin: 0; margins min 6 median 21.0 max 146
