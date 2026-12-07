@@ -110,3 +110,11 @@ Expected before running: one recognisable move, such as a branch turned over or 
 * About half of the essential moves are single jumps taken one at a time through other trees: 2056 of 4148 (h=2) and 1402 of 3330 (h=3) at n = 9 (`via.py`). The other half pass through placements that are not trees (a cycle plus a detached part).
 
 Reading: "same tree" is the wrong fence. The jump network is natural on all placements; restricted to one tree it has no simple generating move at these sizes.
+
+## 9. Stepping through a neighbouring tree, formally
+
+* **Two structures on the same edges.** Take the complete graph on the labels `0…m` and give the edge `ij` the length `|i−j|`. A placement picks one edge of each length (a *transversal* of the length classes); it is a tree placement when those edges form a spanning tree. So tree placements are the sets that are at once a spanning tree and a transversal: the common bases of the graphic matroid and the partition matroid of lengths. (Classical viewpoint, recalled from memory: "rainbow spanning trees" under the distance colouring.)
+* **Jump = exchange.** A jump removes one edge `e` and adds one edge `e′` of the same length. For abstract trees, `T′ = T − e + e′` is the ordinary edge exchange; call `T, T′` *exchange neighbours*.
+* **Shape map.** `π`: placement → tree shape. The conjecture says `π` is onto. A jump either stays in a fibre of `π` (same tree) or crosses to the fibre of an exchange neighbour.
+* **Observation (`quotient.py`, all shapes, n ≤ 9).** Of the pairs of distinct shapes that are exchange neighbours, the share realised by a jump between two graceful placements is 2/2, 9/10, 27/30, 111/115, 371/378 at n = 5…9 (98% at 9). The graph of shapes under realised jumps is connected, with diameter 2, 3, 4, 5, 6 = n − 3.
+* **What a theorem would look like (not proved).** *Lifting:* for a named kind of exchange (for example, moving one leaf to a neighbouring vertex), if `T` has a placement then some placement of `T` jumps to a placement of `T′`. Since every tree is reached from the star by leaf moves, lifting for leaf moves would give the conjecture. Hrnčiar and Haviar's "transfers" of leaves (2001, recalled from memory) are lifts of this kind for particular label patterns.

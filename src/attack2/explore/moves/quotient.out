@@ -1,0 +1,5 @@
+n=5: shapes 3; exchange-neighbour pairs 2; realised by a jump 2 (100%); shape graph connected True; diameter 2
+n=6: shapes 6; exchange-neighbour pairs 10; realised by a jump 9 (90%); shape graph connected True; diameter 3
+n=7: shapes 11; exchange-neighbour pairs 30; realised by a jump 27 (90%); shape graph connected True; diameter 4
+n=8: shapes 23; exchange-neighbour pairs 115; realised by a jump 111 (97%); shape graph connected True; diameter 5
+n=9: shapes 47; exchange-neighbour pairs 378; realised by a jump 371 (98%); shape graph connected True; diameter 6

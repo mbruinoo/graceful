@@ -2222,3 +2222,6 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 ### (100) What the three-bracket same-tree moves are (7 Dec)
 * `moves/three.py`, `three_b.py`, `clean.py`, `via.py` (n ≤ 9). Expected one manoeuvre; found none. 85% of essential three-bracket moves at n=9 are three brackets moving by different amounts, mostly not touching. Group slides and group flips of any size plus single jumps leave 164 sealed at n=9 (any-two-brackets: 168). Half of the essential moves are single jumps through other trees; half pass through non-trees. JUMP.md §8.
 * Reading: stop fencing jumps inside one tree. Next (74): work on the full network: from a stuck placement, the shortest route (jumps through any trees, plus leaf removal and addition) back to a free placement of the SAME tree; is its length bounded?
+
+### (101) Jumps as edge exchanges; the shape graph (7 Dec)
+* `moves/quotient.py`: exchange-neighbour pairs of shapes realised by a jump: 2/2, 9/10, 27/30, 111/115, 371/378 (n=5..9); shape graph connected, diameter n−3. JUMP.md §9. Placements = common bases of graphic matroid and length-partition matroid. Next (75): which 7 pairs at n=9 are not realised and why; lifting for leaf moves only (share of leaf-move neighbours realised, and from EVERY placement or only some).
