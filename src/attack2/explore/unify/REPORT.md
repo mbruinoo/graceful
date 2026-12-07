@@ -270,3 +270,15 @@ README's fattening (the Theorem 13 map) is the gap-exactly-b case. The new ingre
 - **Rebuild:** `g++ -O2 -o dfs dfs.cpp && g++ -O2 -o gadget gadget.cpp`.
 
 **Literature:** not searched (no web access). The leaf lemma is Dumitru–Nacu's "self-matched legs" idea as quoted in README §15. Theorem BP extends README's fattening. No novelty is claimed.
+
+
+## Corrections after refereeing (7 Dec, referees BC and BD)
+
+* Theorem BP needs the extra hypothesis `min S ≥ h+1` for the sentence "Σ^b is a skeleton" (BC: with S = {1} and
+  b = 3 a band reaches the label 0). The top-block sentence already implies it, so no corollary changes.
+* Step 2: the reason Q ≥ b is that Q is a difference of two distinct elements of S, not that Q lies in S.
+* Step 1 uses that τ is a bijection of [−h, h]: τ(u) = −u−h for u ≤ 0 and h+1−u for u > 0; u − τ(u) = 2u+h and
+  2u−h−1 on the two ranges, the two parity classes of [−h, h]. Step 3 covers the first length (δ = u).
+* BP4: sufficiency is refereed. "Least possible for b = 1, 3" depends on the window bound (§1.2), which is not
+  refereed; until then it is an Observation (brute force b = 1, m ≤ 6; b = 3, m ≤ 3).
+* Status: BP, BP3, BP4 (sufficiency) Proved and in README §15. Everything else here still awaits referees.

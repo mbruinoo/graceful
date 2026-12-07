@@ -2174,3 +2174,6 @@ Loose thread started: `treeud.cpp` now has JUMP=1 (same-size move: one bracket j
 ### (90) Build history as a word; the toolkit as a grid (7 Dec)
 Fresh eyes 5 (author's favourite skin): letters (p, s) = open cell p, attach on side s; black boxes legal(word), same(w1, w2); `explore/blind/make_v5.py`, `v5.txt`; session_01MUVKBF8WR5AdHRUi7vaj9M. Own count: legal words 4, 20, 132, 992 at lengths 1..4 building 2, 4, 10, 26 distinct placements (26 of 40 matches fresh eyes 1). Run 69.
 `explore/GRID.md`: every result as a cell (direction, where, piece, under it); empty cells listed. Referee BD: no gap on BP, BP3, leaf rule (wording fixes pending); BC still out.
+
+### (91) Referees BC and BD: band product, BP3, BP4 (sufficiency), leaf-removal rule -> Proved, README §15 (7 Dec)
+BC supplied the missing hypothesis min S >= h+1 for Theorem BP and corrected one reason in step 2; BD asked for the tau calculation to be written out. BP4 exactness stays an Observation (depends on the unrefereed window bound). Lemma LR (leaf removal) in README with both referees and the independent rediscovery by fresh eyes 1. Still unrefereed from unify: window bound, Theorem R, FR, FR6.

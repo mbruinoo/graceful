@@ -6,11 +6,11 @@ are exactly the brackets longer than r** (every longer bracket passes over v, no
 
 *Argument.* Closing cell v shortens by one exactly the brackets passing over v and leaves the others alone.
 Write S for the set of lengths passing over v and K for the rest (without r). The new lengths are K ∪ (S − 1)
-and must be 1..m−1. If S = {r+1..m} then K = {1..r−1}, S − 1 = {r..m−1}: graceful. Conversely, for L in S the
-value L − 1 must not be in K, so L − 1 is in S or equals r; hence S = {r+1..r+k}. If r + k < m then r + k + 1 is
+and must be 1..m−1. If S = {r+1..m} then K = {1..r−1}, S − 1 = {r..m−1}: graceful. Conversely, a bracket over v has length L ≥ 2 (a bracket of length 1 passes over no cell), and for L in S the
+value L − 1 must not be in K, so L − 1 is in S or equals r; hence S = {r+1..r+k} (no L < r can be in S: descending from it would put 1 in S). If r + k < m then r + k + 1 is
 in K and S − 1 = {r..r+k−1}, so length r + k is missing. So S = {r+1..m}.
 Status: argument above, checked on every tree placement with 4..10 vertices (`removable.py`, 0 mismatches);
-not yet refereed. It is the add-a-leaf move read backwards: opening a cell lengthens exactly the brackets over it, and the
+refereed by BC and BD (no gap; `explore/referee_bp_BC`, `explore/referee_bp_BD`); now Lemma LR in README §15. It is the add-a-leaf move read backwards: opening a cell lengthens exactly the brackets over it, and the
 new leaf takes the one length left free.
 
 **Picture.** A leaf can come off exactly when its vertex sits under all the longer brackets and beside all the

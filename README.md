@@ -1604,6 +1604,59 @@ found no gap, each with its own code. Literature not searched; not claimed
 new. *Observation:* for `L = 4` (`m ≤ 5`) and `L = 5` (`m ≤ 4`) search found
 a block for every `k` tried from `2m+1` to about `2m+12`.
 
+**Theorem BP (band product; Proved).** Call a set of legs at 0 a *skeleton*
+if lengths strictly decrease outward along every leg and the set of labels
+equals the set of lengths, `S`. Let `b = 2h+1`, suppose any two elements of
+`S` differ by at least `b`, and `min S ≥ h+1`. Let `τ(u) = h − ((u+2h) mod b)`
+on `[−h, h]` (a bijection, and `u − τ(u)` takes every value of `[−h, h]`
+once). Replace each leg `(P_1, …, P_ℓ)` by the `b` legs
+`(P_1+u, P_2+τ(u), …, P_ℓ+τ^{ℓ−1}(u))`, `u ∈ [−h, h]`. The result is a
+skeleton with label set `S + [−h, h]`, and for every `m` with
+`m+1 ≤ min S − h`, together with leaves on the free labels of
+`[m+1, max S + h]` it is a top block at offset `m`.
+*Picture.* Every label of the skeleton widens into a band of `b` labels and
+every leg into `b` parallel legs; `τ` shuffles the copies so that each
+bracket length `Q` also widens into the band `Q + [−h, h]`. Bands do not
+collide because the skeleton's labels are at least `b` apart, and leaves
+fill what is left.
+**Corollary BP3 (leaves and legs of length 3; Proved).** For `m ≥ 0`,
+`a ≥ 0` and odd `b`, there is a top block at offset `m` of `a` leaves and
+`b` legs of length 3 **if and only if `a + b ≥ 2m+1`**: one leaf is worth
+one leg. (Only if: the coin bound. If, `b ≤ 2m+1`: the skeleton
+`(3c, c, 2c)`, `c = m+1+h`. If, `b ≥ 2m+1`: Theorem 15.2 plus leaves on top.)
+Example, `m = 3`, `b = 3`: legs `0–14–5–9`, `0–15–4–10`, `0–16–6–11`,
+leaves 7, 8, 12, 13; labels and lengths are both `4 … 16`.
+**Corollary BP4 (Proved: sufficiency).** For odd `b ≤ 2m+1`, `2m+1−b` leaves
+and `b` legs of length 4 form a top block at offset `m` (skeleton
+`(3c+b, c, 2c+b, c+b)`). *Observation:* this is the least number of leaves
+for `b = 1`, `m ≤ 6` and `b = 3`, `m ≤ 3` (brute force, referee BC).
+*Refereeing:* helper's proof in `src/attack2/explore/unify/REPORT.md` §3,
+with corrections appended; referees BC (`explore/referee_bp_BC`, 273 + 2,184
+blocks rebuilt, rows checked symbolically; supplied the hypothesis
+`min S ≥ h+1`) and BD (`explore/referee_bp_BD`, 264 blocks) found no gap,
+each with its own code. The gap-exactly-`b` case is the fattening map of
+Theorem 13. Literature not searched; not claimed new. The same report's
+window bound, Theorem R, Theorems FR and FR6 are **not** refereed yet.
+
+**Lemma LR (when a leaf comes off; Proved).** In a graceful placement with
+brackets of lengths `1 … m`, let `v` be a leaf whose bracket has length `r`.
+Deleting `v` and closing its cell leaves a graceful placement **if and only
+if the brackets passing strictly over `v` are exactly the brackets longer
+than `r`**. (Closing the cell shortens exactly the brackets over `v` by one;
+if these are the lengths `r+1 … m` they become `r … m−1`, and conversely a
+shortened length `L−1 ≥ 1` must be `r` or again a shortened one, which
+forces the set to be `r+1 … m`.) It is the add-a-leaf move read backwards.
+At the ends of the rail it gives the classical case: the leaf on the longest
+bracket. *Refereeing:* `src/attack2/explore/moves/REMOVAL.md`; referees BC
+and BD, each testing all 21,116 (placement, leaf) pairs on trees with at
+most 9 vertices, no mismatch. A context-free session
+(`src/attack2/explore/blind/REPORT_v1.md`) arrived at the same rule
+independently. Elementary; literature not searched; not claimed new.
+*Observation* (`moves/removable.out`, every tree placement, `n ≤ 10`
+vertices): the share of placements from which neither a leaf nor a pendant
+path of two edges can be removed is 0, 0, 10, 15, 19, 24, 29 % at
+`n = 4 … 10`.
+
 **Two proved obstructions beyond the coin bound** (Proved; arguments in
 `src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
 `src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees

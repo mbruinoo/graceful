@@ -18,8 +18,8 @@ Every result so far is one cell of the same small grid. A cell is named by four 
 | `+ 0 2,3 T` | every split of 2m+1; one 2 with even b ≥ 2m | Proved | Thms M, A1 | window |
 | `+ 0 4 T`, `+ 0 5 T` | k = 2m+2, 2m+3 | Proved | Thm LB | bands |
 | `+ 0 1,2 T` | iff 2a+b ≥ 2m+1 (b odd) / 2m+2 (b even) | Proved; odd case in Lean | Thm F | cells |
-| `+ 0 1,3 T` | iff a+b ≥ 2m+1, b odd | one referee so far, no gap | explore/unify (BP3) | bands |
-| `+ 0 1,4 T` | a+b ≥ 2m+1 suffices, b odd ≤ 2m+1 | one referee so far, no gap | explore/unify (BP4) | bands |
+| `+ 0 1,3 T` | iff a+b ≥ 2m+1, b odd | Proved | Cor BP3 | bands |
+| `+ 0 1,4 T` | a+b ≥ 2m+1 suffices, b odd ≤ 2m+1 | Proved | Cor BP4 | bands |
 | `+ 0 L T` | k = 2m+2 for L = 11, 15, 17, 19–28, 30–40; L = 6: k = 2m+3 | awaiting referees | explore/unify (FR, FR6) | bands |
 | `+ 0 punctured window T` | every m ≥ 3 | Proved | Thm PW | window |
 | `+ u 2 T` | parity cut: any k; clean cut: k ≥ 2t+1 exactly | Proved | Thms P, C | brackets |
@@ -27,7 +27,7 @@ Every result so far is one cell of the same small grid. A cell is named by four 
 | `+ * 1 ·` one at a time | builds every tree ≤ 11 vertices; fails at 12 | Observation / Fails | explore/moves | search |
 | `+ * 1,2 ·` one at a time | every tree ≤ 18; one miss at 19; spiders from 21 | Observation / Fails | explore/moves | search |
 | `+ * 1,2,3 ·` one at a time | every 3-legged spider 21..36 | Observation | moves/scale_3.out | search |
-| `− * 1` | leaf comes off iff brackets over it = the longer ones | one referee so far, no gap | moves/REMOVAL.md | brackets |
+| `− * 1` | leaf comes off iff brackets over it = the longer ones | Proved | Lemma LR | brackets |
 | `± * 1,2` up and down | closes 37 of 58 spider holes (21..30); dumbbell with a scaffold | Observation | moves/updown.out | search |
 | `− 0 bundle` | bundles are rigid, only one leaf comes off | Fails | moves/shrink.py | search |
 | `= * bracket` slide | islands of the slide graph | Observation | README §8 | brackets |
