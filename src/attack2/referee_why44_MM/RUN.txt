@@ -1,0 +1,4 @@
+g++ -O2 -o /tmp/mm_why44/enum enum.cpp ; ./enum 3 362 (split in ranges) > dall.txt   # exhaustive deals, own enumerator
+g++ -O2 -o /tmp/mm_why44/spiralq spiralq.cpp ; ./spiralq brute 4 478 ; python3 cands.py out [wide] ; ./spiralq cand candfile 4 1500
+python3 -B check_window.py dall.txt ; nonalt_check.py ; residues.py nodeal 362 ; rows_mm.py 5000 300 ; hand_constants.py ; rows_vs_types.py
+python3 -B analyse_cands.py cand_tight.txt out 1500 88 ; permlist.py ; complete.py b478.txt out

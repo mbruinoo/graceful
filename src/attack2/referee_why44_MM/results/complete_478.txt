@@ -1,0 +1,3 @@
+m in [4,478]: candidate-derived spiral deals == brute-force spiral deals for every m: True
+m with no spiral deal in [4,478]: [47, 62, 92, 128, 152, 188, 197, 218, 227, 278, 287, 317, 323, 353, 362, 377, 398, 422, 443, 458]
+max deals at one m: 8

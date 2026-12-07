@@ -1,0 +1,12 @@
+candidates 170923 with at least one real deal for m<=4000: 1032
+document types found among candidates: 22 of 22
+integral classes examined (only candidates with some deal): 1177
+largest last-flip m over all candidate classes (<= 4000): 264 (54000, 10, 4)
+document bound B = 288  observed last flip <= B: True
+alive classes (final outcome = deal): 44  distinct candidates: 22
+alive types: 22
+alive types equal the 22 document types: True  extra: 0  missing: 0
+type class mismatches: 0
+period 90090 comparison (alive-union vs Theorem W complement): mismatching residues of m mod 90090: 0
+alive-union density 0.9531135531135531  expected 0.9531135531135531
+lcm of moduli 90090

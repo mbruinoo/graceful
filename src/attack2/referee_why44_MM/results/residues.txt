@@ -1,0 +1,10 @@
+equivalence of the two forms for L in [0,90090): OK
+failures per period 2112 (claimed 2112); 4*6*8*11 = 2112
+density 2112 / 45045 = 0.046886446886446886  vs 64/1365 = 0.046886446886446886  exact equal: True
+minimal period 45045
+first failures L>=3: [44, 59, 89, 125, 149, 185, 194]
+CRT: [(0, 5, [5]), (4, 5, [14]), (0, 8, [35]), (4, 8, [44])]
+L=5,14 mod 15 and not 2 mod 9 -> 5,8 mod 9: [5, 8]
+complement of 0,1 mod 3 and 1,2,3 mod 5 : [5, 14]
+union of twelve row classes == exists_form for all L in [0,2P): OK; fails == complement: True
+exhaustive no-deal list == rule on 3..362: True [44, 59, 89, 125, 149, 185, 194, 215, 224, 275, 284, 314, 320, 350, 359]

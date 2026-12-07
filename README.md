@@ -872,28 +872,41 @@ take all but `5, 14 (mod 15)`. ∎ Similar families for `(L, 2, 2)`:
 *Refereeing:* referees VV and WW found no gap in the lemma, the families
 (each checked for every `L ≤ 3000`) or the non-existence claims (VV by two
 methods; WW exhaustively for `L ≤ 200` and `L ≤ 170`), each with its own
-code. *Not explained:* why `L = 44` fails. Twenty placements of the short
+code. *Explained 7 Dec by Theorem W below (the remark that follows is kept as written on 6 Dec):* why `L = 44` fails. Twenty placements of the short
 legs let the long leg complete 43 of its 44 steps; no parity or sum
 invariant was found, so the non-existence is "the computer checked it".
 
-**Which `L` fail (7 Dec).** *Observation*, exhaustive for `3 ≤ L ≤ 1266`
-(three independent programs: `src/attack2/explore/why44/alldeals.cpp`,
-`src/attack2/referee_why44_FF/dfs.cpp`, and `coordinator_check.cpp` for
-`L ≤ 490`): `(L, 2, 1)` has no valid deal exactly when
+**Theorem W (which `L` fail; Proved, computer-assisted).** For `L ≥ 3` the
+spider `(L, 2, 1)` has no valid deal exactly when
 `L ≡ 5, 14, 35, 44 (mod 45)`, `L ≢ 1 (mod 7)`, `L ≢ 3, 5, 8 (mod 11)` and
-`L ≢ 4, 9 (mod 13)` — 55 values, the first `44, 59, 89, 125`. The classes
-that are removed come from seven further explicit spiral deals
-(`L ≡ 1 (mod 7)`, `2 (mod 9)`, `3, 5, 8 (mod 11)`, `4, 9 (mod 13)`), each
-checked from the definition for every `L ≤ 5000` in its class (referee FF).
-The picture: up to a bounded correction the shadow of a hole `h` is
-`|m − 2h|`, "fold the line at `m/2` and stretch by 2", and a spiral deal is
-a solution of `{T(x), T(y), T(z)} = {x, y, |z − y|}` for that tent map; each
-of the finitely many solutions works for one residue class of `L`. In every
-deal with `33 ≤ L ≤ 1081` the long leg alternates (all deals enumerated;
-58 non-alternating deals exist, the last at `L = 32`). The claim that the
-rule holds for *every* `L` (a hand proof of alternation for `L ≥ 517` plus a
-finite classification) is written in `src/attack2/explore/why44/REPORT.md`
-and is with a referee; it is not recorded as Proved here.
+`L ≢ 4, 9 (mod 13)`. The failing set has period 45045 and density
+`64/1365 ≈ 4.7%`; it begins `44, 59, 89, 125, 149, 185, 194`. Equivalently a
+deal exists iff `L ≡ 0, 1 (mod 3)`, or `1, 2, 3 (mod 5)`, or `1 (mod 7)`, or
+`2 (mod 9)`, or `3, 5, 8 (mod 11)`, or `4, 9 (mod 13)` — twelve explicit
+spiral deals (five are Theorem 13.1).
+
+*The picture.* For `L ≥ 33` the long leg must alternate, so it is the spiral
+over the labels the short legs leave free. Each of the three holes casts a
+shadow, and the three shadows must be the short legs' lengths
+`{a, b, |c − b|}`. Up to a bounded correction the shadow of `h` is
+`|m − 2h|`: fold the line at `m/2` and stretch by 2. Solving
+`{T(x), T(y), T(z)} = {x, y, |z − y|}` for this tent map, with the integer
+corrections put back, gives finitely many affine families
+`(a, b, c) = P·m + Q`, each alive on one residue class of `m`; 22 survive,
+and the classes they cover are exactly the complement of the failing set.
+
+*What is argued by hand and what is computed.* Full text:
+`src/attack2/explore/why44/PROOF.md` (referees
+`src/attack2/referee_why44_LL`, `_MM` read it fresh and found no gap;
+earlier referees `_EE`, `_FF`). By hand: the window lemma; alternation of
+the long leg for `L ≥ 476`; the bounded-defect lemma and the reduction to
+finitely many candidates with eventually periodic status; the twelve
+existence families for general `p`; the residue arithmetic. By computer,
+each by at least two independent programs: every deal for `3 ≤ L ≤ 475`
+(so the statement at `L = 44` itself, and alternation for `33 ≤ L ≤ 475`,
+are "the computer checked it" — 58 non-alternating deals exist, the last at
+`L = 32`); the 324 linear systems, the evaluation of the 19,790 candidates
+(status constant beyond `m = 88`) and the one-period comparison.
 
 **More failures with three legs (Fails).** `(727, 3, 1)` has no valid deal
 (404,541,331 search nodes; three programs), and it is the smallest failure

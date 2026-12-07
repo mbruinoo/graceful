@@ -829,3 +829,21 @@ Not used in the proof, kept as context: the 27 tent-map solutions
 * `results/alldeals_21_3_600.txt`, `results/exh_21_3_150.txt`,
   `results/certificates.txt`, `results/spiral21_21_3_5000.txt`: run summaries
   (7 Dec 2026).
+
+## Referee notes (added by the coordinator, 7 Dec)
+
+Referees LL and MM (`src/attack2/referee_why44_LL`, `_MM`) found no gap. Their
+points, none affecting the argument:
+
+1. Claim K uses `b + e > m` in the case `σ(a) = b`; this needs `m > 6K + 5 = 347`,
+   implied by `m ≥ 479`. Add it to "The conditions used".
+2. §2.2 step 7 uses `p_2 > 1`: if `k = 2` then `p_2 = D ≥ 12`; if `k ≥ 4` then
+   label 1 is unvisited.
+3. §2.4(iv): read "its shadow is smaller than `a` and `b`".
+4. §2.4(ii): the sharp distance for the second free label is `2D − 3`; and the
+   sharp bounds in sub-case (γ) are `m ≤ 55, 67, 40, 28` (the text's 66, 78 are
+   valid but loose).
+5. The remark on row F ("whose class also contains `L = 1`") is unnecessary.
+6. The independent exhaustive ranges: all deals for `3 ≤ L ≤ 1081` (referee FF),
+   `≤ 600` (`alldeals`), `≤ 362` (MM), `≤ 200` (LL, EE); spiral deals by brute
+   force over all hole triples for `m ≤ 478` (MM).

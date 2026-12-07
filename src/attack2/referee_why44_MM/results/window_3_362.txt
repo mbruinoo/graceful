@@ -1,0 +1,9 @@
+file /tmp/mm_why44/dall.txt deals 1094 L range with deals 3 362
+prefix tests 189460 spiral deals 1036
+range of lo+hi-m seen: -3 4
+FAIL counts: none
+non-alternating deals: 58 largest L: 32
+  D at first turn: max 7 dist [(2, 25), (3, 15), (4, 8), (5, 4), (6, 4), (7, 2)]
+  turn side Counter({'hi': 30, 'lo': 28})
+  L values of nonalternating: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 31, 32]
+L with no deal (3..362): [44, 59, 89, 125, 149, 185, 194, 215, 224, 275, 284, 314, 320, 350, 359]

@@ -1601,6 +1601,10 @@ Open: derive the mirrors' end constants.
 * Exhaustive n = 48 run finished: 124,730 spiders, NONE = 1 ((44,2,1)), node-cap UNRESOLVED = 5. Three of the five have deals (CP-SAT, re-checked from the definition): (25,3,3,2^8), (21,2^13), (8,5,3^4,2^11). The last two, (6,5,5,3,3,3,2^11) and (6,4,4,3,3,3,2^12), also have deals (CP-SAT, verified). So (44,2,1) is the smallest counterexample to Conjecture S and the only one on 48 vertices; README §13 says so; solver and verifier saved as spiderOffset/coordinator_sat.py, coordinator_vfy.py.
 * Launched (opus): window (direct construction for 4m+3 ≤ k ≤ 6m+4). Still running: topblock5 (offset 3), spiderEq5 (legs of length 5, 6), referee MM.
 
+### Between units, 7 Dec (6)
+
+* Referee MM (sonnet) on why44/PROOF.md: no gap; own exhaustive enumeration L ≤ 362, window lemma tested at 189,460 prefixes, brute-force spiral classification m ≤ 478, candidates and alive classes reproduced. With LL: Theorem W recorded in README §13 as Proved (computer-assisted), with the hand/computer split stated. Referee notes appended to PROOF.md.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

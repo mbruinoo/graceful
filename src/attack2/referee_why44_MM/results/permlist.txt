@@ -1,0 +1,4 @@
+m in [6,600] with no candidate giving a deal -> L: [44, 59, 89, 125, 149, 185, 194, 215, 224, 275, 284, 314, 320, 350, 359, 374, 395, 419, 440, 455, 494, 530, 539, 545, 584, 590]
+ equals formula failures for L in [3,597]: True
+m in (88,600]: types giving a deal == types predicted by documented classes; mismatches: 0
+m<=88 with some non-documented candidate giving a deal: 36 largest such m: 64

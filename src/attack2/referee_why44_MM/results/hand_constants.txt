@@ -1,0 +1,19 @@
+5D+2 for D=11: 57 (K=57)
+both bounds equal 5D+2 for D=1..11
+  need m > 172  : sigma(a)>K  [m-2K-1>K]
+  need m > 245  : b>hi in case sigma(a)=b  [m-2K-1>(m+15)/2]
+  need m > 289  : sigma(b)>K in case sigma(a)=b [m-4K-4>K]
+  need m > 347  : b+e>m in case sigma(a)=b [2(m-2K-1)... = 2m-6K-5>m]
+  need m > 478  : c<lo in case sigma(a)=b [4K+4<(m-14)/2]
+  need m > 287  : sigma(b)>K in case sigma(a)=e [m-4K-2>K]
+  need m > 244  : c<lo in case sigma(a)=e [2K+1<(m-14)/2]
+  need m > 289  : case b<=K: sigma(a)>K [m-4K-4>K]
+smallest m satisfying all (strict): 479    document: 8K+23 = 479
+all inequalities hold at m=479: True  at m=478: False  at m=480: True
+lo>=(m-3-D)/2>=(m-14)/2 and hi<=(m+4+D)/2<=(m+15)/2 for D<=11: OK; lo at m=479 >= 233
+D=5-s: {1: 4, 2: 3, 3: 2}
+alpha/beta: max sigma(c) below 12 above 12 (text: <=12)
+gamma row below ab : formula for c-b verified; max real m with |c-b|=3 is 55.0 ; text bound 66 OK
+gamma row below ba : formula for c-b verified; max real m with |c-b|=3 is 67.0 ; text bound 78 OK
+gamma row above ab : formula for c-b verified; max real m with |c-b|=3 is 40.0 ; text bound 40 OK
+gamma row above ba : formula for c-b verified; max real m with |c-b|=3 is 28.0 ; text bound 28 OK

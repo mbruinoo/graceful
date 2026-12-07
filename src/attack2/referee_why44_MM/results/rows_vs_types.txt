@@ -1,0 +1,36 @@
+row A -> type index 1 (document marks 1 )
+row B -> type index 0 (document marks 0 )
+row C -> type index 4 (document marks 4 )
+row D -> type index 3 (document marks 3 )
+row E -> type index 2 (document marks 2 )
+row F -> type index 5 (document marks 5 )
+row G -> type index 9 (document marks 9 )
+row H -> type index 13 (document marks 13 )
+row I -> type index 15 (document marks 15 )
+row J -> type index 12 (document marks 12 )
+row K -> type index 16 (document marks 16 )
+row M -> type index 17 (document marks 17 )
+row letters match the table marks: True
+type 0 moduli 6 classes [0, 3] inside union of rows: True 
+type 1 moduli 6 classes [1, 4] inside union of rows: True 
+type 2 moduli 10 classes [0, 5] inside union of rows: True 
+type 3 moduli 10 classes [1, 6] inside union of rows: True 
+type 4 moduli 10 classes [4, 9] inside union of rows: True 
+type 5 moduli 14 classes [4, 11] inside union of rows: True 
+type 6 moduli 14 classes [4, 11] inside union of rows: True (unmarked)
+type 7 moduli 18 classes [0, 9] inside union of rows: True (unmarked)
+type 8 moduli 18 classes [1, 10] inside union of rows: True (unmarked)
+type 9 moduli 18 classes [5, 14] inside union of rows: True 
+type 10 moduli 18 classes [6, 15] inside union of rows: True (unmarked)
+type 11 moduli 18 classes [6, 15] inside union of rows: True (unmarked)
+type 12 moduli 22 classes [0, 11] inside union of rows: True 
+type 13 moduli 22 classes [6, 17] inside union of rows: True 
+type 14 moduli 22 classes [6, 17] inside union of rows: True (unmarked)
+type 15 moduli 22 classes [8, 19] inside union of rows: True 
+type 16 moduli 26 classes [7, 20] inside union of rows: True 
+type 17 moduli 26 classes [12, 25] inside union of rows: True 
+type 18 moduli 30 classes [0, 15] inside union of rows: True (unmarked)
+type 19 moduli 30 classes [4, 19] inside union of rows: True (unmarked)
+type 20 moduli 30 classes [9, 24] inside union of rows: True (unmarked)
+type 21 moduli 42 classes [7, 28] inside union of rows: True (unmarked)
+distinct moduli: [6, 10, 14, 18, 22, 26, 30, 42]
