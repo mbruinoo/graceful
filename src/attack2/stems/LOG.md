@@ -1786,6 +1786,9 @@ Open: derive the mirrors' end constants.
 * top3b (opus, about three hours with the restart): explore/top3b/REPORT.md. Claims (awaiting referees AL opus, AM sonnet): family O — an explicit top block of k = 2m+1+2t legs of length 3 for every m >= 0, t >= 1 (three translation pieces and two single legs), so with F1 every odd k >= 2m+1 at every offset; every even k >= 16m+8 by stacking F1 with O; even lines L4, L6, L8 (k = 2m+4, 2m+6, 2m+8); fattening for top blocks (k = (2m+1)G). Open: even k in [2m+10, 16m+6] apart from sparse lines. Dead ends: layering on (x1,x2) impossible (argument), on (x2,x3) UNSAT in range, CP-core frame infeasible, no two-parameter even family found.
 * Own check (explore/newshape/own_famO.py, typed from the report's table): O for all 0 <= m <= 120, 1 <= t <= 120 (14,520 blocks) and L4 for m <= 120: valid from the definition and graceful on the base leg.
 
+### Between units, 7 Dec (35): AM on top3b
+* AM (sonnet): no gap in family O (write-up error: L2−L3 for T1 is 2m+2t+1, not 2m+1), in the even k >= 16m+8 stacking (k = 16m+8 is F1(m) under F1(7m+3), not O), or in L4. L6, L8 have no written bookkeeping: checked for m <= 500 only. Spider consequence: k = 2m+2 needs m >= 1 (F2). Own program: O for m, t <= 150 (22,650), lines m <= 500, stacked m <= 20. Waiting for AL.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
