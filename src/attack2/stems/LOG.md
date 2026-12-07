@@ -1745,6 +1745,10 @@ Open: derive the mirrors' end constants.
 ### Between units, 7 Dec (27): band-block count Proved
 * AG (sonnet): no gap in the band-order step and the uniqueness of the path; three wording corrections (appended to referee_band_AF/REPORT.md). README §15 bullet rewritten: count (#CP(m,0))^(L-1) Proved (AF, AG); totals for L >= 4 Observation.
 
+### Between units, 7 Dec (28): mix23 returned, referees out
+* mix23 (opus): explore/mix23/REPORT.md. Claims (awaiting referees AH opus, AI sonnet): M1 family Rot3 — n legs of length 2 and n of length 3 stack at offset m exactly when 7n >= 6m+3 (for n <= m), explicit, two doubling rotations plus one sum permutation; so mixed stacks below 2m+1 exist for every m >= 3 (k = 2*ceil((6m+3)/7), ratio 6/7 against the bound 0.854). M2 a lift (m -> about 5.83 m) on blocks in "frame Phi". M3 the lift keeps k = c(m), giving blocks exactly at the coin bound on four infinite sequences (m = 3, 20, 119, ...; 8, 49, ...; 13, 78, ...; 18, 107, ...). Observation: frame-Phi blocks at c(m) for every 3 <= m <= 40 (CP-SAT). Open: c(m) for every m. Dead ends listed in its §5.
+* Own check (explore/newshape/own_rot3.py, written from the formulas, with a different sum permutation for even n found by CP-SAT): 474 Rot3 blocks, all admissible (m,n) with m <= 80, valid from the definition and graceful on the base leg 0,m,1,...
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

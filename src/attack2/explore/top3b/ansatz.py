@@ -4,6 +4,8 @@ Piece j, i = 1..l_j:  b = B_j + i,  p = E_j + sp_j*i,  q = F_j + sq_j*i,  sp_j, 
 (so c = b+p and a = b+q have slopes 2 or -1).  Gadget legs are unrestricted zigzag legs.
 Usage: ansatz.py m k NP G [time] [seed]"""
 import sys
+GENERAL = '--general' in sys.argv
+if GENERAL: sys.argv.remove('--general')
 sys.dont_write_bytecode = True
 from ortools.sat.python import cp_model
 sys.path.insert(0, ".")
@@ -45,7 +47,14 @@ def build(m, k, NP, G, minlen=1, lens=None):
     for g in range(G):
         b = M.NewIntVar(lo, hi, ""); p = M.NewIntVar(lo, hi, ""); q = M.NewIntVar(lo, hi, "")
         c = M.NewIntVar(lo, hi, ""); a = M.NewIntVar(lo, hi, "")
-        M.Add(c == b + p); M.Add(a == b + q); M.Add(p < q)
+        if GENERAL:
+            u2 = M.NewBoolVar(""); u3 = M.NewBoolVar("")
+            M.Add(a == b + q).OnlyEnforceIf(u2); M.Add(a == b - q).OnlyEnforceIf(u2.Not())
+            M.Add(c == b + p).OnlyEnforceIf(u3); M.Add(c == b - p).OnlyEnforceIf(u3.Not())
+            M.Add(q < a)
+        else:
+            M.Add(c == b + p); M.Add(a == b + q)
+        M.Add(p < q)
         allb.append(b); allc.append(c); alla.append(a); allp.append(p); allq.append(q)
         gad.append((b, c, a, p, q))
     M.Add(sum(pc[0] for pc in pieces) + G == k)
