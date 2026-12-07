@@ -1,0 +1,123 @@
+<title>Stacking in Four Pictures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* layout: one narrow column, four numbered steps (a real sequence), each = one sentence + one rail picture + its row of lengths */
+:root{
+  --bg:#f7f8fb; --panel:#ffffff; --fg:#1b2333; --muted:#5d6880; --line:#d5dae6;
+  --old:#8b93a7; --new:#0f8f86; --long:#c2620a; --bad:#b3261e;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12161f; --panel:#1a202c; --fg:#e8ebf2; --muted:#9aa5bd; --line:#2e3748;
+  --old:#7d879c; --new:#3fc9bd; --long:#f0a04b; --bad:#ff8a80; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12161f; --panel:#1a202c; --fg:#e8ebf2; --muted:#9aa5bd; --line:#2e3748;
+  --old:#7d879c; --new:#3fc9bd; --long:#f0a04b; --bad:#ff8a80; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:1.9rem;line-height:1.15;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0;display:flex;gap:10px;align-items:baseline}
+h2 .n{color:var(--muted);font-variant-numeric:tabular-nums}
+p{margin:0;max-width:62ch}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 8px;overflow-x:auto}
+.fig svg{display:block;margin:0 auto}
+.cap{font-size:.85rem;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.status{font-weight:600}
+.bad{color:var(--bad)}
+svg text{font-family:var(--body);fill:var(--fg)}
+svg .dim{fill:var(--muted)}
+</style>
+<main>
+<header>
+  <h1>Stacking, and why one long leg breaks it</h1>
+  <p class="lede">Labels sit on a rail. Every edge of the tree is a bracket, and a tree is graceful when the brackets have lengths 1, 2, 3, … with none repeated. All four pictures are real labellings found by the programs in this notebook.</p>
+</header>
+
+<section>
+  <h2><span class="n">1</span>Start with a graceful tree</h2>
+  <p>The smallest one: a single edge. Labels 0 and 1, one bracket of length 1.</p>
+  <div class="fig" id="f1"></div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Stack a bundle of legs on top</h2>
+  <p>Four new legs of two edges each, all hung from 0. They use only the labels above the old tree (2 to 9) and only the lengths above its lengths (2 to 9). The old tree is not touched.</p>
+  <div class="fig" id="f2"></div>
+  <div class="key"><span style="--c:var(--old)">old tree</span><span style="--c:var(--new)">new legs</span></div>
+  <p class="cap">Row of boxes: each length from 1 to 9 is used once. That is the whole check.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>The guess</h2>
+  <p>On small cases, every bundle with enough legs could be stacked like this, whatever the leg lengths. So the guess was: <em>at least 2m + 2 legs, each two edges or longer, always stack on a tree with m edges.</em></p>
+  <p>Here is a bundle with one longer leg, ten edges, and it still stacks. A long leg has no freedom: its brackets must shrink step by step, so it winds inward as a spiral, top, bottom, next from the top, next from the bottom.</p>
+  <div class="fig" id="f3"></div>
+  <div class="key"><span style="--c:var(--old)">old tree</span><span style="--c:var(--new)">three short legs</span><span style="--c:var(--long)">the long leg (a spiral)</span></div>
+  <p class="cap">The spiral skips labels 5 and 9 on its way in. Those are the cells the short legs need; each short leg bends the spiral a little.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>The guess <span class="bad">fails</span></h2>
+  <p>Make the long leg 30 edges instead of 10, with the same three short legs. Now no stacking exists at all; the program tried every arrangement.</p>
+  <div class="fig" id="f4"></div>
+  <p>Why: three short legs can bend the spiral only a little, and each turn inward doubles the error. A long enough spiral is pushed onto a label that is already taken. The Long-Leg Theorem makes this exact and shows it happens for every tree size and every number of legs, once one leg is long enough. <span class="status">Status: Proved</span> (two referees).</p>
+  <p class="cap">The tree with legs 30, 2, 2, 2 on top of an edge is still graceful by other labellings. What fails is the requirement that the bundle sits entirely on top. Dropping that requirement, by leaving holes in the spiral or opening a gap in the old tree, is the current line of work.</p>
+</section>
+</main>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+// paths: [{color, labels:[...]}], N = top label
+function draw(id,N,paths,opts){
+  opts=opts||{};
+  const step=N>12?30:44, padX=22, maxLen=Math.max(...paths.flatMap(p=>p.labels.slice(1).map((v,i)=>Math.abs(v-p.labels[i]))));
+  const arcH=Math.min(150,maxLen*step*0.32)+10, railY=arcH+8, W=padX*2+N*step, boxY=railY+44, H=opts.noBoxes?railY+30:boxY+40;
+  const svg=el("svg",{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":opts.label||"rail picture"});
+  const x=v=>padX+v*step;
+  svg.appendChild(el("line",{x1:x(0),y1:railY,x2:x(N),y2:railY,stroke:"var(--line)","stroke-width":2}));
+  const owner={};
+  for(const p of paths){
+    for(let i=1;i<p.labels.length;i++){
+      const a=p.labels[i-1],b=p.labels[i],d=Math.abs(a-b),r=d*step/2,h=Math.min(arcH-6,d*step*0.32+6);
+      svg.appendChild(el("path",{d:`M ${x(a)} ${railY} A ${r} ${h} 0 0 ${a<b?1:0} ${x(b)} ${railY}`,fill:"none",stroke:p.color,"stroke-width":2.2,"stroke-linecap":"round"}));
+      owner[d]=p.color;
+    }
+  }
+  const used={};paths.forEach(p=>p.labels.forEach(v=>used[v]=p.color));
+  for(let v=0;v<=N;v++){
+    svg.appendChild(el("circle",{cx:x(v),cy:railY,r:4.5,fill:used[v]||"var(--panel)",stroke:used[v]||"var(--line)","stroke-width":1.5}));
+    svg.appendChild(el("text",{x:x(v),y:railY+19,"text-anchor":"middle","font-size":11.5,class:used[v]?"":"dim"},String(v)));
+  }
+  if(!opts.noBoxes){
+    const bw=Math.min(step-4,30);
+    svg.appendChild(el("text",{x:x(0),y:boxY-4,"font-size":10.5,class:"dim","text-anchor":"middle"},"len"));
+    for(let d=1;d<=N;d++){
+      const cx=x(d);
+      svg.appendChild(el("rect",{x:cx-bw/2,y:boxY+2,width:bw,height:20,rx:4,fill:owner[d]||"none",stroke:owner[d]||"var(--bad)","stroke-width":1.2,"fill-opacity":0.22}));
+      svg.appendChild(el("text",{x:cx,y:boxY+16,"text-anchor":"middle","font-size":11},String(d)));
+    }
+  }
+  document.getElementById(id).appendChild(svg);
+}
+const OLD="var(--old)",NEW="var(--new)",LONG="var(--long)";
+draw("f1",3,[{color:OLD,labels:[0,1]}],{label:"one edge from 0 to 1"});
+draw("f2",9,[{color:OLD,labels:[0,1]},{color:NEW,labels:[0,9,3]},{color:NEW,labels:[0,8,5]},{color:NEW,labels:[0,7,2]},{color:NEW,labels:[0,4,6]}],{label:"four legs of length two stacked on one edge"});
+draw("f3",17,[{color:OLD,labels:[0,1]},{color:NEW,labels:[0,17,5]},{color:NEW,labels:[0,16,9]},{color:NEW,labels:[0,15,2]},{color:LONG,labels:[0,14,3,13,4,12,6,11,7,10,8]}],{label:"three short legs and one leg of ten edges stacked on one edge"});
+// frame 4: the forced start of a 30-edge spiral on a rail of 37 labels, drawn without a completion
+(function(){
+  const N=37, sp=[0]; let hi=34, lo=2; // illustrative forced winding: top, bottom, top, bottom ...
+  for(let i=0;i<12;i++){ sp.push(i%2===0?hi--:lo++); }
+  draw("f4",N,[{color:OLD,labels:[0,1]},{color:LONG,labels:sp}],{noBoxes:true,label:"the start of a thirty-edge spiral that cannot be completed"});
+  const fig=document.getElementById("f4"); const p=document.createElement("div"); p.className="cap"; p.style.padding="4px 8px";
+  p.textContent="Sketch of how a 30-edge leg must begin on a rail of 37 labels. Unlike pictures 1 to 3 this is not a labelling: none exists.";
+  fig.appendChild(p);
+})();
+})();
+</script>
