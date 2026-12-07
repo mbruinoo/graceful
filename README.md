@@ -1019,6 +1019,44 @@ least 2, and a list of natural rules that are now known not to work.
 explicit dealing rule now exists for one family: every spider with equal legs
 of length 3, for every number of legs (**Proved**, §20, Corollary 20.12).
 
+**Theorem 13.3 (`K` legs of length 5; Proved).** For every `K ≥ 1` the
+spider with `K` legs of length 5 has a valid deal (centre 0, lengths
+decreasing outward on every leg). `K = 1`: labels `5,1,4,2,3`. `K = 2`:
+`10,6,3,5,4` and `9,1,8,2,7`. Every `K ≥ 3` by three families `K = 3a+3`,
+`3a+4`, `3a+5` (`a ≥ 0`): three fat groups `A_u, B_u, C_u`, each leg going
+up, down, up, down, up with numbers and labels affine in `a` and `u`, plus
+three single legs. For `K = 3a+3` (`u = 1..a`; numbers, largest first):
+
+| leg | numbers | labels |
+|---|---|---|
+| `A_u` | `10a+9+u, 10a+9−u, 9a+8−u, 6a+5+2u, 2u+1` | `10a+9+u, 2u, 9a+8+u, 3a+3−u, 3a+4+u` |
+| `B_u` | `11a+10+u, 6a+4+2u, 4a+3−u, 3a+3−u, 2u+2` | `11a+10+u, 5a+6−u, 9a+9−2u, 6a+6−u, 6a+8+u` |
+| `C_u` | `14a+13+u, 14a+14−u, 13a+13−u, 6a+4−u, 5a+4−u` | `14a+13+u, 2u−1, 13a+12+u, 7a+8+2u, 12a+12+u` |
+| `T1` | `12a+11, 10a+9, 9a+8, 8a+7, 1` | `12a+11, 2a+2, 11a+10, 3a+3, 3a+4` |
+| `T2` | `15a+15, 11a+10, 6a+4, 4a+3, 2` | `15a+15, 4a+5, 10a+9, 6a+6, 6a+8` |
+| `T3` | `15a+14, 13a+13, 12a+12, 8a+6, 6a+5` | `15a+14, 2a+1, 14a+13, 6a+7, 12a+12` |
+
+The tables for `3a+4` and `3a+5`, and the proof (each label is the previous
+one ± the next number; the numbers tile `1..m` and the labels tile `1..m`
+as lists of consecutive intervals, pairs of groups interleaving on odd and
+even cells; every difference of consecutive numbers on a leg is positive),
+are in `src/attack2/explore/spiderEq5/REPORT.md`; referees
+`src/attack2/referee_len5_UU`, `_VV`: no gap found; rebuilt from the
+written tables and checked from the definition for every `K ≤ 3100`
+(`spiderEq5/rule5.py`). That such spiders are graceful is Classical
+(equal-leg spiders; Bahls–Lake–Wertheim); the deal with the centre at 0 was
+not searched for in the literature. Found by passing to the infinite-width
+limit (six three-group shapes) and then searching exactly for the single
+legs; the same pipeline reproduces Theorem 13.2.
+
+*Legs of length 6.* No rule. *Fails:* two legs of length 6 have no valid
+deal (smallest equal two-leg failure is `(3,3)`; also `(6,6)` … `(10,10)`,
+exhaustive, `spiderEq5/small.py`; `(3,3)`, `(6,6)` re-found by
+`src/attack2/explore/newshape/anybase.py`). `K = 1, 3, 4` have deals.
+*Observation:* in the infinite-width limit there is no shape with one, two
+or three equal groups for length 6 (exhaustive search); four-group shapes
+exist.
+
 ## 14. What a skip does (worked by hand)
 
 **Setting.** Labels `1..n`, brackets placed longest first. At any moment call

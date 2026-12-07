@@ -1668,6 +1668,10 @@ Open: derive the mirrors' end constants.
 
 * Referee XX2 (sonnet) on topblock5: no gap; closure arithmetic to T = 300,000 by own program, all 119 stored blocks valid with split and top, every k ≤ 3000 rebuilt, 4,000 random merges with own merge. Rests on the cited family proofs H_2, H_5, H_8 for every T (tested T ≤ 120). WW (opus) still out.
 
+### Between units, 7 Dec (16)
+
+* Referee UU (opus) on the length-5 theorem: no gap; hand check of all 18 leg types, both tilings, decreases, u-ranges; deals rebuilt from the tables for K ≤ 3100. With VV: Proved. README Theorem 13.3 added, with the length-6 findings ((6,6) fails; no 1-3 group limit shape).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
