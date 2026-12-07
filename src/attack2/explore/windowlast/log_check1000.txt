@@ -1,0 +1,2 @@
+Q (k=6m+1): m=1..1000: 1000 blocks, failures []
+P (k=6m-1): m=3..1000: 998 blocks, failures []

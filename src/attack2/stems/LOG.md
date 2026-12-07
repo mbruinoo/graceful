@@ -1689,6 +1689,12 @@ Open: derive the mirrors' end constants.
 * Launched referees YY2 (opus), ZZ2 (sonnet) on N3, F2, hole insertion and the split bound. Awaiting referees.
 * Helper windowlast (last two window lines) still running.
 
+### Between units, 7 Dec (18)
+
+* Helper windowlast returned (`src/attack2/explore/windowlast/REPORT.md`): two explicit families close both remaining lines. Q(m): k = 6m+1, every m ≥ 1 (9 groups: two-piece rotations b1 → Y, b2 → b1, Y → b2 plus 3 single difference legs). P(m): k = 6m−1, every m ≥ 3, odd and even (12 groups, 6 difference legs). Same picture as R3 reversed; a "ladder" R3-type → Q → P. Merge route shown impossible (k ≥ 6m+3). Useful filter: Σ inners = 2Σ outers − 2Σ(d of difference legs). Dead ends in the report.
+* Own check (`explore/newshape/own_last.py 1000`): both families typed from the written tables, valid for every m ≤ 1000, and graceful on a zigzag long leg.
+* If the referees agree, the window is complete, and with the Proved reduction: a top block of k legs of length 2 at every offset m ≥ 1 for every k ≥ 2m+1. Launched referees AB (opus; Q, P and the whole assembly: reduction re-derived, coverage table, rebuild) and AC (sonnet; Q, P symbolic, coverage map by program). Awaiting referees.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

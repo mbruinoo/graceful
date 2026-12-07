@@ -1,0 +1,1 @@
+spiders checked graceful from the definition: m <= 200, k = 6m+1 and (m>=3) k = 6m-1: 398 trees, failures []

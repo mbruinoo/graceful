@@ -380,7 +380,9 @@ const UNITS=[
   summary:"Stacking legs of length 3 starts like length 2: at least 2m+1 legs are needed above the bottom m labels, the shape at exactly 2m+1 is forced, and every size tried above that exists. There is a new explicit family at 2m+2. Arguments are written and with two referees. The helper on the last two window lines for length 2 is still out.",
   self:["Rebuilt the new family from its written table for every m up to 500: valid, and graceful when stacked on a long leg","My own brute force agrees with the threshold for m = 1, 2, 3"],
   agents:[
-   {model:"Opus", status:"running", task:"The last two lines of the window: sizes 6m+1, and 6m-1 for odd m (from unit 40)", result:""},
+   {model:"Opus", status:"done", task:"The last two lines of the window: sizes 6m+1, and 6m-1 for odd m (from unit 40)", result:"Both closed by explicit families (6m+1 for every m; 6m-1 for every m from 3 up). If the referees agree, legs of length 2 stack at every offset for every size from 2m+1 up. Awaiting referees."},
+   {model:"Opus", status:"running", task:"Referee AB: the two closing families and the whole assembly, by hand and rebuild", result:""},
+   {model:"Sonnet", status:"running", task:"Referee AC: the two closing families, symbolic, and a coverage map", result:""},
    {model:"Opus", status:"running", task:"Referee YY2: legs of length 3, by hand", result:""},
    {model:"Sonnet", status:"running", task:"Referee ZZ2: legs of length 3, by enumeration", result:""}]}
 ];
