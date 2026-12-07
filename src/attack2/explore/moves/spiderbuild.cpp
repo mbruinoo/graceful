@@ -1,11 +1,11 @@
 // Exact test: can the spider S(a,b,c) be built from one edge by cell insertions (add a leaf: one new cell;
 // add a two-edge leg: two new cells, anywhere), every intermediate tree graceful and a sub-spider of the target?
 // States are labelled trees (sorted edge lists), identified with their mirror image.  No size limit from key width.
-// usage: spiderbuild a b c [leg3]     prints the number of labellings of the target reached.
+// usage: spiderbuild a b c [largest piece, default 2]     prints the number of labellings of the target reached.
 #include <bits/stdc++.h>
 using namespace std;
 typedef vector<pair<int,int>> EL;
-int A[3]; bool LEG3;
+int A[3]; int PMAX = 2;
 static string key(EL e, int n) {           // n = number of vertices, labels 0..n-1
     auto enc = [&](EL x) { for (auto &p : x) if (p.first > p.second) swap(p.first, p.second); sort(x.begin(), x.end());
         string s; for (auto &p : x) { s += (char)p.first; s += (char)p.second; } return s; };
@@ -20,13 +20,13 @@ static bool fits(const EL &e, int n) {     // is the tree a sub-spider of S(A)?
     sort(L, L + 3); return L[0] <= A[0] && L[1] <= A[1] && L[2] <= A[2];
 }
 int main(int argc, char **argv) {
-    A[0] = atoi(argv[1]); A[1] = atoi(argv[2]); A[2] = atoi(argv[3]); sort(A, A + 3); LEG3 = argc > 4;
+    A[0] = atoi(argv[1]); A[1] = atoi(argv[2]); A[2] = atoi(argv[3]); sort(A, A + 3); PMAX = argc > 4 ? atoi(argv[4]) : 2;
     int N = A[0] + A[1] + A[2] + 1;
     vector<unordered_map<string, EL>> lev(N + 1);
     { EL e = {{0, 1}}; lev[2][key(e, 2)] = e; }
     for (int n = 2; n < N; n++) {
         for (auto &kv : lev[n]) { const EL &e = kv.second;
-            for (int add = 1; add <= (LEG3 ? 3 : 2) && n + add <= N; add++) {
+            for (int add = 1; add <= PMAX && n + add <= N; add++) {
                 int M = n + add;                       // new vertex count; new labels 0..M-1
                 vector<int> cells(add);
                 // choose 'add' increasing new cells in 0..M-1

@@ -1462,6 +1462,26 @@ this); Barrientos–Minion, pendant copies of `P_3` for the weaker
 ρ-labellings; Dumitru–Nacu 2026, many leaves around fixed legs. Not claimed
 new.
 
+**Literature for the blocks at the vertex labelled 0** (search of 7 Dec,
+`src/attack2/explore/literature2/REPORT.md`, which lists what was read and
+what could not be opened). *The framework is not new:* Superdock 2014
+(arXiv:1403.1564, Def. 5.3, Lemma 5.4, Thm 5.1) has labellings whose
+vertex labels equal the edge labels plus `{0}` and uses them to attach
+leaves and doubling legs at the vertex labelled 0; a top block at offset
+`m` is that object on `{0} ∪ [m+1, m+N]`. *The case `m = 0`* (a spider
+with centre 0) of Corollary 15.5, Theorems M and LB for an odd number of
+legs is Bahls–Lake–Wertheim 2010 (Involve 3, Thm 1); of Theorem F it is
+Shan–Zhong 2026 (Graphs Combin. 42, Thm 4). *The one-gap move* with every
+edge crossing the cut is Huang–Kotzig–Rosa 1982. *The punctured window* is
+an additive permutation of `[−m, m]` (Abrham–Kotzig 1981) fixing 0; that
+case was not found. *Not found:* the statements for a general graceful
+tree `T` with the thresholds in `m` (15.5, M, A1, LB, F), the parity cut
+and clean cut (P, C). *Unread and possibly overlapping:* Jin et al., "The
+joint sum of graceful trees", Comput. Math. Appl. 26 (1993), whose Thm
+21/22 (as quoted by Edwards–Howard 2006) may give `T` plus an even number
+of legs of length 2 at the vertex labelled 0 with no threshold. Nothing
+here is claimed new until that paper is read.
+
 **Theorem F (leaves as filler; Proved).** Let `m ≥ 1`, `a ≥ 0`, `b ≥ 1`.
 There is a top block at offset `m` made of `a` leaves and `b` legs of
 length 2 if and only if `2a + b ≥ 2m+1` (`b` odd) or `2a + b ≥ 2m+2` (`b`
