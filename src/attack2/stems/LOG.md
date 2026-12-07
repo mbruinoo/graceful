@@ -1672,6 +1672,10 @@ Open: derive the mirrors' end constants.
 
 * Referee UU (opus) on the length-5 theorem: no gap; hand check of all 18 leg types, both tilings, decreases, u-ranges; deals rebuilt from the tables for K ≤ 3100. With VV: Proved. README Theorem 13.3 added, with the length-6 findings ((6,6) fails; no 1-3 group limit shape).
 
+### Between units, 7 Dec (17)
+
+* Referee WW (opus) on topblock5: no gap; re-derived L1, L2 and the families H_2, H_5, H_8 for general offset; stored ranges match; every k ≤ 3000 rebuilt with own families and merge. Corrections: "stored range cannot be avoided" holds only for single merges in this recursion (reworded in README as an observation about this recursion); "L_e minimal" is Observation. With XX2: offsets 3 and 5 Proved. README §15 block added; corollary now every k ≥ 2m+1 at m = 1, 2, 3, 5.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

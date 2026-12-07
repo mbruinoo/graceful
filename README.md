@@ -1361,8 +1361,7 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   leg of length `m` and `k` legs of length 2 is graceful for every `m ≥ 1`
   and every `2m+1 ≤ k ≤ 6m+4` except possibly `k = 6m+1` and, for odd `m`,
   `k = 6m−1`,
-  and for every `k ≥ 3` at `m = 1` and every
-  `k ≥ 5` at `m = 2` (offsets 1 and 2 below): centre 0, the long leg as the
+  and for every `k ≥ 2m+1` at `m = 1, 2, 3, 5` (offsets 1, 2, 3, 5 below): centre 0, the long leg as the
   zigzag `0, m, 1, m−1, …`, the short legs as the top block. *Observation:*
   the labelling was rebuilt and checked from the definition for all
   `m ≤ 200`, `2m+2 ≤ k ≤ 3m+2` (20,300 trees,
@@ -1410,6 +1409,27 @@ found). A top block of `k` legs of length 2 at offset 1 exists for every
 every `k ≤ 3000` and closed the induction; it uses the length-2 caps below,
 Proved 7 Dec). Offsets `m ≥ 3` are open; the base blocks needed start near
 `6m` (Observation, `m ≤ 4`).
+
+**Offsets 3 and 5: every `k ≥ 2m+1`** (Proved;
+`src/attack2/explore/topblock5/REPORT.md`, referees
+`src/attack2/referee_topblock5_WW`, `_XX2`: no gap found). A top block of
+`k` legs of length 2 exists at offset 3 for every `k ≥ 7` and at offset 5
+for every `k ≥ 11`. Same recursion as offsets 1 and 2 (the merge lemma and
+the families `H_2`, `H_5`, `H_8` hold at every offset; referee WW re-derived
+them for general `m` and `T`): classes `e ∈ {1, −1, 3}`, a class-`e` block
+with split `T' ≡ −e (mod 3)` comes from a class-`(2−e)` block with split
+`T = (T' − (2−e) − s)/3`, `s ∈ {1, 4, 7}`; once `T' ≥ 3L_{2−e} + 1 − e` the
+source lies at or above the class start `L_{2−e}`. The base is finite and
+stored (`topblock5/bases5.json`, each block checked from the definition):
+class starts `(L_1, L_{−1}, L_3) = (17, 22, 12)` at `m = 3` and
+`(29, 34, 24)` at `m = 5`, class blocks up to `T = 63` resp. `99`, and
+direct blocks for `k = 7–11, 13, 14, 17` resp. `k = 11–22, 24, 25, 28`
+(44 and 75 blocks, found by solver). Rebuilt for every `k ≤ 3000` by both
+referees. So the two open window lines above are closed at `m = 3, 5`; they
+remain open for `m = 4` and `m ≥ 6`. *Observation:* the class starts are
+minimal (solver; partly re-checked exhaustively by WW) and grow by about
+`5.4` per unit of `m` for `m ≤ 11` (LP bound), so this recursion needs a
+base reaching about `17m`; a formula for the base blocks is not known.
 
 **Explicit rules for two more spider families** (written arguments exist in
 `src/rules/…`; each was re-implemented and confirmed by a referee on the
