@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 85** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 86** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2279,3 +2279,10 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * Reruns at 400 s: exceptional family now 534/535 (one 26-vertex case undecided). Coarse scan for a proof on that family (`urem` with RLO/RHI): expected a single short bracket length to work throughout; wrong. Length 1 never works (no α-labelling with the end on bracket 1), nor m−1, m; length 2 fails for D′(6,3,0), D′(5,4,0), D′(5,2,2), D′(6,3,1) (+leaf); length 3 fails for D′(6,3,0). No uniform construction seen yet.
 * `coresize.cpp` extended to print each tree whose smallest core has ≥ 7 vertices with one placement and its core; n = 14 rerun in progress.
 * `coresize14.out` rerun: the one 14-vertex tree whose smallest core has 7 vertices is D(2,2) with a bare path of 7 edges hung at its middle vertex (two forks and a long tail; placement `7-8 5-7 6-9 3-7 4-9 3-9 3-10 2-10 2-11 1-11 1-12 0-12 0-13`). Its 7-vertex seed is a placement of D(2,2) itself with the middle vertex at 0 (`4-5 2-4 3-6 0-4 1-6 0-6`); the tail is then grown by end insertions. Same shape family as Van Bussel's exceptions (two stars at a vertex plus a tail), though D(2,2) itself passes the divisor rule.
+
+### (111) Scheduled unit 21:51 UTC: hard-tree profile; helpers on Conjecture L and literature (7 Dec)
+* Budget: run 86 of 90 (the cap is a reporting line since the author's note of 7 Dec).
+* `leafy/hardstat.py` (expected: the hard trees all carry a long bare tail, as the 7-seed tree does; wrong as an "all"): trees with no buildable placement are over-represented among trees whose longest bare pendant path has 4 to 6 edges (n = 15: 29/1036, 26/423, 12/170, against 113/7741 overall) but occur at every tail length from 1 up; two of the 113 at n = 15 have no pendant path of length ≥ 2 at all.
+* Rerunning the single undecided exceptional-family case (26 vertices) with three seeds at 500 s (background).
+* Launched (opus): literature check on the insertion catalogue, nested placements, Theorem G, coronas / leafy trees and the buildable-placement count sequence; attack on Conjecture L (canonical insertion orders, coronas, wider receiver classes) in `explore/leafy2/`.
+* Next: (88) process the two helpers; referees if the Conjecture L helper proves anything; (85 done) the 7-seed tree is two forks plus a 7-edge tail; (87) exact check of leaf-removability on the exceptional family past order 22; (89) seed sizes at 15 need a different method (14! bytes is too much): cores by forward growth from candidate seeds.
