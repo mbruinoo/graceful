@@ -4,3 +4,17 @@
 [2, 2, 2, 2, 8]  OPTIMAL 0.1
 [2, 2, 2, 2, 10]  INFEASIBLE 0.7
 [2, 2, 2, 2, 2, 2, 10]  OPTIMAL 1.7
+[2, 2, 2, 2, 2, 2, 12]  INFEASIBLE 91.7
+[2, 2, 2, 2, 2, 2, 2, 2, 10]  OPTIMAL 12.1
+[2, 2, 2, 2, 2, 2, 2, 2, 12]  UNKNOWN 600.1
+[2, 7, 8]  OPTIMAL 0.1
+[2, 7, 9]  INFEASIBLE 0.1
+[2, 4, 9]  INFEASIBLE 0.1
+
+[exited with code 0]
+[2, 2, 2, 30]  INFEASIBLE 0.6
+[2, 2, 2, 28]  OPTIMAL 0.4
+[2, 2, 10]  INFEASIBLE 0.0
+[2, 2, 2, 30] nodec OPTIMAL 344.0
+
+[exited with code 0]

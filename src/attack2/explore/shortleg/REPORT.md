@@ -164,3 +164,12 @@ All in `/home/user/graceful/src/attack2/explore/shortleg/`:
 The `tbl` binary is deleted and there is no `__pycache__`.
 
 Commit `2fb4129` (someone else's) had already committed early versions of `scan.py`, `relax.py`, three logs and the `tbl` binary from this folder. So `git status` shows the binary as deleted. The modified files in `top3b/` are not mine.
+
+
+## Corrections after refereeing (coordinator, 7 Dec 2026)
+
+Referees AJ (opus) and AK (sonnet) found no gap in Theorem F or Theorem S2 and both reproduced the counterexample (2,2,2,30).
+* Theorem F: the proof as written here is too terse. The complete version is in referee_shortleg_AJ/REPORT.md, section (F): the monotonicity step (peaks decrease and valleys increase outward, from decreasing lengths), the definitions of column, g_i and hole, g_1 ≤ m, and the tip-edge bound H+3 (a tip edge's upper end has column ≥ 2). The theorem is sharp only at m = 1.
+* Lemma B: replace "Suppose λ ≥ 9" by: min(λ−1, N−3) ≤ R(variant), R the table's longest run; lengths 2..min(λ−1, N−3) are neither the short leg's lengths nor first lengths, so they are non-first edges of the two long legs. For N ≥ 18, N−3 > 7 ≥ R, so λ ≤ R+1.
+* Lemma NL: the "H+1 four-coin labels" reason is redundant.
+* TB coverage at m = 1 (AJ): every multiset with k ≥ 4 legs, each ≥ 2, N ≤ 40: (2,2,2,30) is the only one without a block.

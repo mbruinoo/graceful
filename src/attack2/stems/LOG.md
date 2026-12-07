@@ -1777,6 +1777,11 @@ Open: derive the mirrors' end constants.
 * Own computation (explore/newshape/own_longleg.sh, .out; own_tb.cpp, 60 s cap, no timeouts): legs (2^j, b) at offset m, the b with no top block. j = 2m: b >= 10, 10, 12 for m = 1, 2, 3. j = 2m+1 (the TB case): m=1: 30, 38, 39, 42, 43, 48-51, then every b >= 54 (to 110); m=2: every b >= 26 (to 70); m=3: every b >= 24 (to 60); m=4: every b >= 22 (to 36). j = 2m+2: m=3: every b >= 44 (to 64) (m=2: >= 66, m=1: sporadic from 129, helper's runs). So TB fails at every offset tried (N = 36, 36, 38, 40 for m = 1..4), odd b included, and the threshold in b falls as m grows.
 * Launched (opus): longleg — a proof that (2^j, b) has no block for all b >= B(m,j), explicit B, by extending Theorem F's hole argument beyond the exact ladder.
 
+### Between units, 7 Dec (33): Theorem F and S2 Proved
+* AJ (opus): no gap in F (full write-up in its report) or S2 (Lemma B reworded); own blk.cpp, CP-SAT, corner2.cpp. TB counterexample confirmed and smallest: m=1, all k >= 4, N <= 40, 35,476 multisets, only (2,2,2,30) fails.
+* README §15: "Two proved obstructions beyond the coin bound" (F, S2, two Observations). Corrections appended to shortleg/REPORT.md. Map entry replaced (obs -> proved).
+* Still running: top3b, longleg.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

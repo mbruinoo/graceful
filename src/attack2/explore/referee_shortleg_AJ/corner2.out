@@ -1,0 +1,9 @@
+(3,0) S@H+1    VVSEEH longest run 2..6
+(3,0) S@H+2    VVESEH longest run 2..4
+(3,0) S@H+3    VVEESH longest run 2..2
+(2,1)a S@H     VSVEOH longest run 2..7
+(2,1)a S@H+2   VEVSOH longest run 2..3
+(2,1)b S@H+1   VVSEHO longest run 2..1
+(2,1)b S@H+2   VVESHO longest run 2..3
+(1,2)a S@H     VSVOOH longest run 2..6
+(1,2)b S@H+1   VVSOHO longest run 2..4

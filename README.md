@@ -1286,6 +1286,42 @@ implication above stays true but its hypothesis is false. This is about
 stacking only: the spiders `(30,2,2,2,1)` and `(26,2,2,2,2,2,2)` do have valid
 deals (`own_tb 0 1 2 2 2 30`, `own_tb 0 2 2 2 2 2 2 26`).
 
+**Two proved obstructions beyond the coin bound** (Proved; arguments in
+`src/attack2/explore/shortleg/REPORT.md` §1–2 as written out in
+`src/attack2/explore/referee_shortleg_AJ/REPORT.md`; referees
+`referee_shortleg_AJ`, `referee_shortleg_AK`, 7 Dec 2026).
+
+* **Theorem F (one long even leg among `2m` legs of length 2).** The legs
+  `(2^{2m}, b)` with `b` even have no top block at offset `m` when
+  `b ≥ 4m+4` (`m ≥ 2`) or `b ≥ 10` (`m = 1`, sharp). All legs are even, so the
+  block would be an exact ladder and the long leg owns every valley. Measure
+  an edge by its *depth* `N+1 −` length. The long leg's edges cover a run of
+  depths with one hole for every short leg whose first label lies between two
+  of its peaks; the top of the picture forces `m` short legs there, plugging
+  their holes uses the other `m`, and the holes those make can only be plugged
+  by tip edges, which lie too deep. *Observation:* the true threshold is
+  lower for `m ≥ 2`: the largest `b` with a block is 8, 8, 10, 10 for
+  `m = 1 … 4` (odd `b` included in `own_longleg.out`).
+* **Theorem S2 (`m = 1`, three legs, one of length 2; computer-assisted).**
+  If the legs are `(2, a, b)`, each `≥ 2`, a top block at offset 1 forces
+  `N ≤ 17`, and `N = 17` occurs (`(2,7,8)`, …). The block is a ladder or one
+  coin away from one (two cases, by the coin identity); the three first
+  labels are `N+1`, `N` and `N−1` or `N−2`; and near the tips the two long
+  legs can make a run of consecutive small lengths of at most 2 … 7, which
+  caps the second length of the short leg. Two of the nine corner cases are
+  done by hand, seven by a finite search (`shortleg/corner.py`, re-implemented
+  by both referees).
+* *Observation* (`shortleg/REPORT.md` §0, exhaustive for `N ≤ 40`, 1,461
+  multisets): at `m = 1`, `k = 3`, legs `s ≤ a ≤ b`, a block exists exactly
+  when `N ≤ 7s+3`, not (`a = s` and `N ≥ 7s`), and `(s,a,b) ≠ (s, s+2, 5s−1)`.
+  Not proved for `s ≥ 3`.
+* *Observation* (`src/attack2/explore/newshape/own_longleg.out`): with
+  `2m+1` legs of length 2 and one leg `b`, no block for every `b ≥ 54, 26,
+  24, 22` at `m = 1, 2, 3, 4` (searched to `b = 110, 70, 60, 36`); with
+  `2m+2` legs of length 2, none for `b ≥ 44` at `m = 3` (to 64). Referee AJ:
+  at `m = 1`, `(2,2,2,30)` is the only multiset of `k ≥ 4` legs with
+  `N ≤ 40` and no block (35,476 multisets).
+
 **Theorem 15.1 (legs of length 2 stack at every offset; Proved).** For
 every `m ≥ 1` and every `k ≥ 2m+1` there is a top block of `k` legs of
 length 2 at offset `m`; for `k ≤ 2m` there is none (Lemma N). Hence: **if a
