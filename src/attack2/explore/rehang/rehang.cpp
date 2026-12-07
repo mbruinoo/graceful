@@ -644,6 +644,7 @@ void modeDead(int N) {
 int main(int argc, char** argv) {
   string mode = argv[1];
   int N = atoi(argv[2]);
+  if (N > 16) { fprintf(stderr, "N <= 16 (4-bit positions)\n"); return 1; }
   if (mode == "shapes") {
     buildShapes(N);
     for (int n = 1; n <= N; n++) printf("n=%d shapes %zu (expected %ld)\n", n, SHP[n].size(), TREECOUNT[n]);
