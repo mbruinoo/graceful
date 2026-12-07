@@ -192,3 +192,11 @@ In `/home/user/graceful/src/attack2/explore/cutrule/`. The C++ programs share th
 | `dump.py`, `redpic.py`, `nonclean.py`, `families.py`, `k12.py`, `qtable.py` | inspection |
 
 Build with `g++ -O2 -o X X.cpp`. `./cleancut2 11 3` takes about 5 minutes.
+
+## Corrections after first referee (AV, 7 Dec): no gap in Theorems P, C, the converse or the Fails example
+
+1. **Reduction §4, wrong as written.** "A far cell f must be matched by the difference f mod w" is false pair by pair (m=1, k=2, p=1: legs 0–4–1 and 0–2–3). True as a statement about sets: {second lengths} = {f mod w : f a far cell}. Nothing else used the per-pair form.
+2. **Converse, k=2: reorder.** The sum bound alone does not force second lengths {1,3}; distinctness over the three matchings of 4 cells does. "Crossing evens form an up-set from 2e" follows only after showing the two even representatives are consecutive (2f, 2f+2); closure under +4 alone does not give it.
+3. Theorem C at t=0 rests on Theorem P, not Theorem 15.1 (which needs offset ≥ 1).
+4. Status of Theorems P and C: awaiting second referee, not Proved.
+5. Scope of the Fails example: it is about the one-gap move from that labelling, not about whether the tree plus k legs at u is graceful.
