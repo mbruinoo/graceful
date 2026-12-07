@@ -1783,6 +1783,49 @@ receive a leaf in some placement. Here: *Observation*, all trees
 neither 0 nor `m`, which for `n ≤ 15` are the ends of Van Bussel's
 exceptional trees (`zero/REPORT.md`).
 
+**Which vertices can carry 0** (`src/attack2/explore/zero/REPORT.md` §2
+with the wording of referees `referee_zero_BJ`, `referee_zero_BM`, who
+found no gap). `D(a,b)`: a vertex `w` joined to the centres of two stars
+with `a` and `b` leaves (`m = a+b+2` edges); `D′(a,b,L)`: a path of `L`
+edges hung at `w`, considered at its far end (Van Bussel 2004).
+*Leaf peel (Proved).* A leaf `v` with neighbour `w` carries 0 in `T` iff
+`w` carries 0 in `T − v`: the longest bracket is 0–`m`, so `w` is at `m`;
+lift that bracket off and flip what remains. Hence a leaf at the end of a
+bare path carries 0 iff the vertex where the path starts carries 0 once
+the path is removed.
+*Divisor rule (Classical as a statement: Van Bussel's diameter-4
+criterion, known to us through secondary sources, his wording not
+compared; proof here own, two referees).* `w` carries 0 in `D(a,b)` iff
+some `d | m`, `d ≤ m/2`, and some `0 ≤ j ≤ d−1` (`j` even when `d` is
+odd) give `a` or `b` equal to `m/d − 2 + j`. *Proof.* One centre is at
+`m`; let the other be at `y`, `d = m − y`, with leaf set `Z`. Comparing
+with "all leaves at `m`" the lengths are right iff the tent map
+`φ(z) = m − |y − z|` carries `Z` one-to-one onto `(Z∖{d}) ∪ {y}` (onto
+`Z` when `y = m/2`, where `d = y` is not a leaf). Below `y`, `φ` adds
+`d`; above `y` it is the mirror `z ↦ m + y − z` of `(y, m)` to itself.
+If `y ≠ m/2`, `d` has no preimage, so its chain `d, 2d, …` must end at
+`y` and cannot once it is above `y`: so `d < y`, `d | y`, hence `d | m`,
+and the chain is the staircase `d, 2d, …, y − d`. Everything else in `Z`
+lies on cycles, which sit in `(y, m)` as mirror pairs and, when `d` is
+even, optionally the midpoint: `j ≤ d − 1` further leaves, `j` even when
+`d` is odd. If `y = m/2` the staircase is empty. Conversely any such `Z`
+gives lengths `1..m`. ∎ Example `D(4,3)`: `m = 9`, `d = 3`, `y = 6`;
+centre 9 with leaves 1, 2, 4, 5, centre 6 with leaves 3, 7, 8. `D(2,1)`:
+`m = 5` is prime, `d = 1` needs a star with 3 leaves, so `w` cannot
+carry 0.
+*Corollary (Proved).* The end of `D′(a,b,L)` carries 0 iff `D(a,b)`
+passes the divisor rule. *Reduction (Proved).* "Every vertex that cannot
+carry 0 is such an end" (**Conjecture**, Van Bussel 2004; *Observation*
+here, all trees `n ≤ 15`: 1, 1, 3, 3, 4, 5, 9, 9, 14, 16 exceptional
+rooted trees at `n = 6…15`) is equivalent, size by size, to its
+restriction to non-leaf vertices: "a non-leaf vertex that cannot carry 0
+is `w` in a tree isomorphic to `D(a,b)`".
+*Two small constructions (Proved).* `D(a,1)` plus `k ≥ 1` legs of length
+2 at `w` is graceful (Theorem P at cut 2; also implied by the Classical
+diameter-5 result). If `v–p₁–p₂` starts a bare pendant path and
+`T − {v, p₁}` (at least one edge) has a graceful labelling with `p₂` at
+1, then `v` carries 0 in `T` plus one leg at `v`.
+
 **Branchy blocks** (Proved; `src/attack2/explore/branchy/REPORT.md`,
 referees `referee_branchy_BH`, `referee_branchy_BI`). A *branchy block* at
 offset `m` is a set of rooted arms hung at the 0-vertex with labels and
