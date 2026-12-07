@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 43** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 44** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -1583,6 +1583,13 @@ Open: derive the mirrors' end constants.
 
 * Referees JJ (opus), KK (sonnet) on topblock3: no gap. README §15: band 2m+2..4m+2 = CP(m,s) (duality, Proved), explicit lines, Observation m ≤ 60, split bound T ≥ m + k/2 (JJ only). Open: explicit CP for 3 ≤ s ≤ m−2; window 4m+3..6m+4.
 
+### Unit 35, 7 Dec 01:51 UTC
+
+* Booked since unit 34: len2 rule and offset 2 Proved (GG, HH); band 2m+2..4m+2 = CP(m,s) Proved (JJ, KK); Theorem W computations reproduced (FF), proof referee EE: no mathematical gap but write-up incomplete (constants inconsistent, mstar.py unsound, own certificate threshold 288) -> helper writing why44/PROOF.md, then two fresh referees.
+* Exhaustive spiders: n = 47 clean (105,534 spiders). So (44,2,1) is the smallest counterexample to Conjecture S unless another 48-vertex spider fails; n = 48 run still going, third node-cap case (8,5,3^4,2^11) sent to CP-SAT.
+* Told the Visual proof session that Conjecture S fails (message, information only).
+* Launched (opus): cpsum (explicit CP(h,s) for general s); spiderEq5 (K legs of length 5, 6). Still running: topblock5 (offset 3), Theorem W write-up.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1607,3 +1614,4 @@ Open: derive the mirrors' end constants.
 16. After unit 31: Conjecture S is false. (i) results of the n = 44..48 exhaustive search and the four-leg scan -> README 13 (smallest counterexample; evidence for S'); (ii) referees VV, WW -> Spiral Lemma and (L,2,1) theorem into README; (iii) topblock2, spiderEq, bp4pic when they return; (iv) characterise exactly which three-leg spiders fail (mod-15 pattern); (v) then items 15(ii), (iii).
 17. After unit 32: (i) topblock3, topblock4, why44, spiderEq when they return; (ii) referees for topblock2 (families, reduction, hole obstruction) and bp4pic (mirror picture); (iii) n = 46..48 exhaustive results -> smallest counterexample; (iv) then top blocks for length 3 and mixed lengths.
 18. After unit 34: (i) EE/FF on Theorem W -> README §13 (exact failing set; (L,3,1) observation must change: 727 fails); (ii) GG/HH on len2 caps -> offset 2 Proved; (iii) topblock5 (offset 3), topblock3; (iv) n = 47, 48 results; (v) tell the Visual proof session that Conjecture S fails; (vi) legs of length 5 equal-leg rule needs three groups; (vii) hand argument for alternation at small L (why 44 by hand).
+19. After unit 35: (i) why44/PROOF.md -> two referees -> README Theorem W; (ii) topblock5, cpsum, spiderEq5 returns; (iii) n = 48 result -> state smallest counterexample; (iv) split bound T ≥ m + k/2 needs a second referee (cheap); (v) window 4m+3..6m+4 direct construction; (vi) hand argument at L = 44.

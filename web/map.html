@@ -106,9 +106,11 @@ const B=[
    ["fails","The guess that such a spider needs exactly k/3 rounded down: true for 3 to 17 legs, but 18 legs need only 5."]]},
  {t:"Spiders and dealing", from:"For spiders, put the centre at one end and deal the remaining labels to the legs.",
   items:[
-   ["fails","Conjecture S (every spider has such a deal) is false: the spider with legs of 44, 2 and 1 edges has none (found 6 Dec; confirmed by four programs). Every spider on up to 46 vertices does have one. The failures found all have one very long leg and two short ones; with four or more legs none has been found."],
+   ["fails","Conjecture S (every spider has such a deal) is false: the spider with legs of 44, 2 and 1 edges has none (found 6 Dec; confirmed by four programs). Every spider on up to 47 vertices does have one. The failures found all have one very long leg and two short ones; with four or more legs none has been found."],
    ["proved","Any number of legs of length 4: an explicit build for every K, two formulas (even and odd K) plus three small cases (README Theorem 13.2; two referees, 7 Dec)."],
    ["proved","Stacking legs of length 2 above the bottom m labels: at least 2m+1 legs are needed; five explicit families; reduction to a window; and above the bottom label every bundle of 3 or more stacks (README §15; four referees, 7 Dec)."],
+   ["proved","Any number of legs of length 2: an explicit build by a rule with no search (README §15; two referees, 7 Dec)."],
+   ["obs","Exactly which starfish with legs L, 2, 1 fail: a rule in remainders mod 45, 7, 11 and 13 (about 4.7% of all L), matching exhaustive search for every L up to 1,266. Legs 727, 3, 1 is the smallest failure of its shape. A full proof is being written out."],
    ["proved","One long spiralling leg: when a leg spirals inward over the labels left to it, every label it skips removes exactly one length, the distance to the label facing it across the spiral. With this, the spider with legs L, 2 and 1 has an explicit build for every L except those leaving remainder 5 or 14 on division by 15, which is where all the known failures sit (README section 13, Spiral Lemma and Theorem 13.1)."]]},
  {t:"Folds: how irregular is a build?", from:"Count the steps of a build that are not plain staircase steps.",
   items:[
