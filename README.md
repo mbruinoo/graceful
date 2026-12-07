@@ -1315,11 +1315,15 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `m ≤ 200`, `2m+2 ≤ k ≤ 3m+2` (20,300 trees,
   `src/attack2/explore/newshape/endtoend.py`). Whether these spiders were
   already known to be graceful has not been searched.
-* *Split bound* (argument checked by referee JJ only; brute force agrees for
-  `m ≤ 3`): a block with `k` legs and a split at `T` has `T ≥ m + k/2`, so
-  hole insertion always yields at least `6m+3` legs; the ladder is the
-  equality case and gives `6m+5`. The window `4m+3 ≤ k ≤ 6m+2` therefore
-  needs a direct construction too.
+* *Split bound* (Proved; referees `src/attack2/referee_topblock3_JJ`,
+  `src/attack2/referee_split_PP`: no gap found; every block with `m ≤ 3`,
+  `k ≤ 9` enumerated). A block with `k` legs and a split at `T` has
+  `2(T − m) ≥ k`: every leg equation `a + b = c` has at least one summand
+  `≤ T`, and each of the `T − m` labels in `[m+1, T]` is a summand at most
+  twice. So hole insertion (a block at offset `T` has at least `2T+1` legs,
+  Lemma N) always yields at least `6m+3` legs; the ladder (`k = 2m+2`,
+  `T = 2m+1`) meets the bound and gives `6m+5`. The window
+  `4m+3 ≤ k ≤ 6m+2` therefore needs a direct construction too.
 
 **Offset 1: every `k ≥ 3`** (Proved; `src/attack2/explore/topblock4/REPORT.md`
 with the closure argument and the explicit family `H_5` written out in

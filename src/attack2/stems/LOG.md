@@ -1622,6 +1622,10 @@ Open: derive the mirrors' end constants.
 
 * Referees QQ (opus) and RR (sonnet) on window families E and R3: both no gap; QQ also ran E with every CP solution for m ≤ 4 (358 blocks). Five wording corrections (d < inner; G ⊂ [u+1, t] is where u ≤ m+1 is used; R3 wording). README §15: "Half of the window (Proved)"; corollary extended to even k ≤ 6m+4 and k = 6m+3. Open: odd k in [4m+3, 6m+1].
 
+### Between units, 7 Dec (9)
+
+* Referee PP (sonnet) on the split bound: no gap; wording fix ("at least one summand ≤ T", not "exactly one"); own enumeration m ≤ 3, k ≤ 9, 0 violations; bound tight at (1,4),(1,6),(1,8),(2,6),(2,8),(3,8); k = 2m+1 blocks have no split in range. README split bound now Proved (JJ, PP).
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
