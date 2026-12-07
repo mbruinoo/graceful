@@ -1921,6 +1921,21 @@ Open: derive the mirrors' end constants.
   the tent-map mechanism. README and map say so.
 * Their edge labels along the long leg are not decreasing (m-4 follows m-2s-3), so their labelling is not a deal.
 
+### Between units, 7 Dec (45): second preprint read; ladder3 returned; author's new question
+* arXiv:2605.02303 (Niu, k legs of length 3 plus pendant leaves at the centre): WITHDRAWN by its author on 14 May 2026 'on
+  novelty grounds': the result is Bahls-Lake-Wertheim 2010 Theorem 1 (legs differing by at most one, with an apex-zero
+  labelling) plus a pendant-extension lemma. Only the abstract page is available. Relevance: equal legs of length 3 from a
+  bare centre are Classical (BLW 2010); Theorem 15.2 (an odd number of length-3 legs on top of ANY base with a deal) is not
+  that statement. No paper found so far covering it. BLW 2010 itself not yet read here.
+* ladder3 (opus) returned, `explore/ladder3/REPORT.md`: no perfect-ladder formula for every odd m. Kept: fattening keeps a
+  perfect ladder perfect (argument written, unrefereed), so each solver ladder at (m0,h0) gives even k >= (2m+1)(2m0+7h0+1)/(2m0+1)
+  at every offset m with (2m0+1) | (2m+1): ratio to 2m+1 between 4.84 and 6.44 instead of 8, for 51.4% of m <= 100000
+  (Observation). New solver ladders at m = 13, 15. Long list of dead ends. Not entered in README (needs referees; partial).
+* Author (7 Dec), new direction: observe what it is like to build a given tree in bracket notation one node or one edge at a
+  time from a pre-solved small tree; and encouragement to keep extending the data model when a limitation appears and look for
+  the pattern in the limitation. Helper onestep (opus) launched: pure extension (ends of the rail = 0-rotatability/anchors),
+  minimal repair distance, greedy one-leaf-at-a-time builds, edge subdivision, n <= 12.
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as
@@ -1965,3 +1980,4 @@ Open: derive the mirrors' end constants.
 36. After unit 48: (i) gridpieces return -> own check; target statement: a spiral with k holes whose (hole, missing length) pairs sum to N-1..N-k exists for every b >= b0(k) -> spider (b, 2^k, 1) graceful; then drop the extra edge; (ii) ladder3 return; (iii) grid picture page.
 37. After Theorem 15.3: (i) second referee for the Tops Lemma; (ii) the other two residue classes for odd k and all classes for even k: a uniform rule mixing holes near 2/3 with 2/5, 4/5 (core certificates exist for k <= 18); goal: (L, 2^k) for every L and k >= 3; (iii) same mechanism with short legs of length 3, and with two long legs; (iv) picture page for Theorem 15.3 and the tent map; (v) literature unit on the author's word (now worth asking: is (L, 2^k) known graceful?).
 38. Literature follow-up (cheap, do next unit): read arXiv:2605.02303 (three-edge legs + pendant leaves) against Theorem 15.2; Gallian survey 2025 spider section; then choose targets NOT covered: bases with several long legs, legs of length 3, two long legs + 2s beyond Shan-Zhong Thm 5.
+39. After (45): (i) onestep return -> report to the author with pictures; (ii) read Bahls-Lake-Wertheim 2010 (open access) and Gallian 2025 spider section; (iii) referees for ladder3's fattened-ladder statement if the even gap is pursued; (iv) item 37.
