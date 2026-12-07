@@ -2,3 +2,5 @@
 # 727 731 0 404541331
 # 772 776 0 509313826
 legs 727 3 1  m=731  deals(stop-at-first)=0  nodes=404541331
+# 1707 1711 0 11135198376
+# predicted next (L,3,1) failure: 1882 (not run). (L,3,2): exhaustive 3<=L<=300 no failure; 609 spiral types verified to give deals for every 215<=L<=3000
