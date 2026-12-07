@@ -1618,6 +1618,10 @@ Open: derive the mirrors' end constants.
 * Own check (`explore/newshape/own_window.py 150`, independent checker): 11,775 blocks, 0 failures.
 * Launched referees QQ (opus), RR (sonnet) on families E and R3. Status until they report: awaiting referees.
 
+### Between units, 7 Dec (8)
+
+* Referees QQ (opus) and RR (sonnet) on window families E and R3: both no gap; QQ also ran E with every CP solution for m ≤ 4 (358 blocks). Five wording corrections (d < inner; G ⊂ [u+1, t] is where u ≤ m+1 is used; R3 wording). README §15: "Half of the window (Proved)"; corollary extended to even k ≤ 6m+4 and k = 6m+3. Open: odd k in [4m+3, 6m+1].
+
 ## Next
 0. DONE (README 20.6-20.9 Proved). Was: When referees F and G report: write Theorems A and B (hub-set rule) and the four pairing families into README §20
    with the referees' general-s arguments; if two "no gap", mark Proved and restate Corollary 20.5 as

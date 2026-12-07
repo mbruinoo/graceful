@@ -344,7 +344,9 @@ const UNITS=[
   summary:"One long leg of any length m plus k legs of length 2 is graceful whenever k is between 2m+1 and 4m+2 (Proved, as a corollary of the stacking rules). I rebuilt the labelling and checked it from the definition for 20,300 trees. Whether this family was already known has not been searched. The three long-running helpers are still out.",
   self:["Built the full labelling (centre 0, zigzag long leg, explicit top block) and checked it from the definition for every m up to 200 and k from 2m+2 to 3m+2: 20,300 trees, no failures","Wrote the corollary into README section 15"],
   agents:[
-   {model:"Opus", status:"running", task:"The last window: an explicit rule for bundle sizes 4m+3 to 6m+4 (from unit 36)", result:""},
+   {model:"Opus", status:"done", task:"The last window: an explicit rule for bundle sizes 4m+3 to 6m+4 (from unit 36)", result:"Half closed. Explicit blocks for every even size in the window and for 6m+3. The odd sizes 4m+3 to 6m+1 are still open; solver blocks exist but no formula."},
+   {model:"Opus", status:"done", task:"Referee QQ: the even-size window blocks, by hand", result:"No gap. Five wording corrections. Also works with every middle solution, not just the stored one."},
+   {model:"Sonnet", status:"done", task:"Referee RR: the even-size window blocks, by rebuild", result:"No gap. Rebuilt 20,700 blocks from the written description; identical to the code."},
    {model:"Opus", status:"running", task:"Any number of legs of length 5 (and 6): find the formula (from unit 35)", result:""},
    {model:"Opus", status:"running", task:"Offset 3: starting blocks and closure (from unit 34)", result:""},
    {model:"Sonnet", status:"running", task:"Referee PP: second check of the split bound", result:""}]}

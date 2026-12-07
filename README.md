@@ -1291,9 +1291,24 @@ whose sums `i + σ(i)` are exactly `[c−m, c+m]` minus the comb
   `src/attack2/explore/cpsum/pictures.svg`. Found from solver output with the
   fewest pieces; not searched for in the literature (the problem is
   Skolem-like).
+* **Half of the window (Proved;** `src/attack2/explore/window/REPORT.md`,
+  referees `src/attack2/referee_window_QQ`, `_RR`: no gap found, wording
+  corrections listed there**).** For every `m ≥ 1` there is an explicit top
+  block of `k` legs of length 2 at offset `m` for every even `k` with
+  `4m+2 ≤ k ≤ 6m+4` and for `k = 6m+3`. *Family E* (`k = 4m+2+2u`,
+  `0 ≤ u ≤ m+1`, `t = 2m+1+u`): the bottom `t` labels `X` are outer labels;
+  a mirror-symmetric `t`-set `P` above them is matched to `X` twice, once by
+  differences and once (mirrored) by sums; `P` is two combs
+  `{m+2i}`, `i ≤ u`, at the two ends and a middle interval matched by a
+  solution of `CP(m,u)`, whose missing comb is exactly the teeth. *Family
+  R3* (`k = 6m+3`): the block `1→2, 2→4, 4→1` (inner labels 3, 6, 5)
+  fattened to width `2m+1` by a rotation. *Open:* odd `k` from `4m+3` to
+  `6m+1`; solver blocks exist (`m ≤ 8` above; `k = 4m+3` at `m = 3, 6, 7`
+  with a period-3 comb), no formula.
 * **Corollary (a family of graceful spiders; Proved).** The spider with one
   leg of length `m` and `k` legs of length 2 is graceful for every `m ≥ 1`
-  and every `2m+1 ≤ k ≤ 4m+2`, and for every `k ≥ 3` at `m = 1` and every
+  and every `2m+1 ≤ k ≤ 4m+2`, every even `k` up to `6m+4` and `k = 6m+3`,
+  and for every `k ≥ 3` at `m = 1` and every
   `k ≥ 5` at `m = 2` (offsets 1 and 2 below): centre 0, the long leg as the
   zigzag `0, m, 1, m−1, …`, the short legs as the top block. *Observation:*
   the labelling was rebuilt and checked from the definition for all
