@@ -1475,8 +1475,8 @@ second labels. Take seconds `s_i = m+1+i` (`i = 0 … b−1`) and firsts
 `f_i = 2m+2 + i + p(i)` with `p(i) = (j+i) mod (2j+1)` for `b = 2j+1`, and
 `p(i) = 2j−2i` (`i ≤ j`), `4j+3−2i` (`i > j`) for `b = 2j+2`; the
 differences `m+1+p(i)` are the seconds again, and the `m − j` cells not
-used are leaves. Example, `m = 3`: legs `0–9–4`, `0–10–5`, `0–11–6`, leaves
-`7, 8`. *Only if:* the differences of `b` disjoint pairs sum to at most
+used are leaves. Example, `m = 3`: legs `0–9–4`, `0–11–5`, `0–10–6`, leaves
+`7, 8` (differences `5, 6, 4`). *Only if:* the differences of `b` disjoint pairs sum to at most
 (top `b` labels) − (bottom `b`), and they must sum to the seconds.
 *Refereeing:* own proof in `src/attack2/explore/leaffill/REPORT.md`;
 referees BA (`referee_leaffill_BA`, brute force `m ≤ 6`, 44,508 blocks
