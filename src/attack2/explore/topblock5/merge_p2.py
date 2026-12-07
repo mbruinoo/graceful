@@ -14,5 +14,12 @@ for f in sorted(glob.glob(os.path.join(tb5.HERE, f"p2_{m}_*.json"))):
             legs = [tuple(x) for x in legs]
             assert tb5.check(m, legs) and tb5.replay(m, legs) and tb5.is_split(legs, int(T))
             B.setdefault(f"{m}:{e}", {})[T] = legs
+fd = os.path.join(tb5.HERE, f"direct_{m}.json")
+if os.path.exists(fd):
+    for k, d in json.load(open(fd)).items():
+        legs = d.pop('legs'); R[f"{m}:direct:{k}"] = d
+        if d['status'] == 'found':
+            legs = [tuple(x) for x in legs]; assert len(legs) == int(k) and tb5.check(m, legs) and tb5.replay(m, legs)
+            B.setdefault(f"{m}:direct", {})[k] = legs
 json.dump(B, open(tb5.BASEFILE, 'w')); json.dump(R, open(RES, 'w'), indent=0)
 print("merged", {k: len(v) for k, v in B.items() if k.startswith(f"{m}:")})
