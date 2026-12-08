@@ -1,0 +1,54 @@
+Expectations, written before each computation (8 Dec 2026). Outcome appended after each, marked RIGHT / WRONG.
+Move D: two new points on the rail at once, one new leaf on each (attached to old vertices). IC2 (legmove/REPORT.md).
+
+[X1] IC2 at large m. The local form of IC2 (forbid windows 10, 21, 2?0 in the straddle word) agrees with a
+  direct injectivity test, and the two holes are a+1 and m-b+2, on random placements reached during searches
+  at m up to 200.  Expect: no mismatch (IC2 was hand-derived; the m <= 7 brute force agreed).
+[X2] Speed. New finder dfind (incremental O(m^2) per node instead of O(m^3)): expect >= 20x faster node rate
+  at m = 100 than lfind, and the thin100 sample (lfind D: 9/16 in 30 s) to go to >= 14/16 in 30 s.
+[X3] Conjecture D at n = 100 and 200, 16 trees per family, cap 60 s:
+  thin 100: 16/16; thin 200: >= 12/16.  uniform 100: >= 12/16; uniform 200: about half.
+  leafy 100/200: most (leafy was easy at 50, 80).  path 100, 200: found (paths look easy for graceful).
+  3-leg spiders with long legs: found.  complete binary trees (n = 127, 255 trimmed to 100/200?): unsure,
+  maybe hard (many vertices of degree 3, the end-gap trick is the only cheap one).  caterpillars: found.
+[X4] Paths: a D move on a path must extend both ends by one (two new leaves, each on an old vertex, tree stays
+  a path).  Expect a readable recipe exists, e.g. the standard 0, m, 1, m-1, ... labelling grown from the
+  middle with gap pairs (g, m+1-g)-like symmetric insertions.
+[X5] 3-leg spiders: expect a recipe exists when legs are balanced; unbalanced legs (one long, two short)
+  may need the long leg grown by interior-interior D steps; pattern less clear.
+  -> [X2] first run: dfind on legmove thin100 (30 s): 11 found, 4 notfound, and thin100_15 (a 3-leg spider,
+     legs 7, 75, 17) EXHAUSTED: the search finished with no D build from any edge.  Unexpected.
+[X6] Before the coarse spider scan: if thin100_15 is a genuine D-failure, unbalanced 3-leg spiders (one very
+  long leg, two short ones) should fail already at n = 20-40.  Expect: all spiders at n = 20 found; some
+  exhausted at n = 30-40 with one leg >> the other two.
+  -> [X6] WRONG in shape, RIGHT in kind: all 3-leg spiders on n <= 39 found (n = 20, 21, 30, 31, 32..39, cap 5 s);
+     the first failure is at n = 40, sp(6,13,20) EXHAUSTED, not one-long-two-short but short + two medium legs.
+     Confirmed by dexh.cpp (independent plain exhaustive search, no IC2, no dedupe): NONE, 93,636 states.
+     lfind D also exhausts thin100_15.  Conjecture D Fails (from one edge).  lfind LD builds sp(6,13,20) in 0.4 s.
+[X7] Families at n = 100, 200, D only, 16 each, cap 60 s, now knowing D fails on some spiders:
+  thin (mostly spider-like / few branch points): expect 30-60% found, several exhausted.
+  uniform: expect few exhausted (many leaves give freedom) but cap hits at 200: found 100: 10/16, 200: 4/16.
+  leafy: most found at 100, half at 200.  caterpillars: most found.  random 3-leg spiders: half exhausted.
+  paths: found at 100, 101, 200, 201.  binary: unsure, guess found at 100, cap at 200.
+  -> [X7] mostly RIGHT for spiders, WRONG (too optimistic) elsewhere.  D only, cap 30 s (some runs shared cores
+     with dexh):  n=100: thin 2/16, uniform 2/16, leafy 3/16, caterpillar 14/16, random 3-leg spider 9/16,
+     path 100, 101 found, binary 99 found, binary 100 and 127 cap.  n=200: thin 0, uniform 0, leafy 0,
+     caterpillar 2/16, spider 4/16, path 200, 201 found, binary 199/200/255 cap.  No exhaustions at 100/200
+     (other than thin100_15 earlier).  Seed test on legmove leafy80_2: dfind and lfind both heavy-tailed
+     (found in 8-18 s or not in 30 s): the wall is search order, not move generation.
+[X8] Move-ordering heuristics on uniform 100, cap 30: HEUR=1 (feed vertices with many unbuilt neighbours)
+  expect better, 5-8/16; HEUR=2 (prefer end gaps) expect worse.
+  -> [X8] HEUR=1 6/16, HEUR=2 5/16 vs default 2/16 (contended run): heuristics give a modest gain, within the
+     run-to-run luck seen on leafy80_2.  Not pursued further.
+  -> [X4] RIGHT: zigzag Z(m) = 0, m, 1, m-1, ... minus both ends, closed up, is comp Z(m-2).  pathrule.py replays
+     the chain for n up to 1001: OK.  Gaps alternate (0, middle) and (middle, top): every step splits into two L.
+  -> [X5] WRONG in direction: unbalanced legs fail only when NO two legs are within 1 of each other.  The
+     three-block labelling L(a, b, b+1) peels by D (tips of the two near-equal legs) for every a, b <= 40 and
+     at n = 159..1002 (spiderrule.py).  c = b+2 and c = b (b odd) versions of the formula do not peel this way.
+[X9] L + D (MOVES=LD) on n = 100 thin, uniform, leafy, random spiders, cap 30: expect L+D finds more than D
+  (legmove: L+D found all hard trees and all n = 50 D-failures): thin 12/16, uniform 6/16, leafy 8/16, spiders 14/16.
+  -> [X9] roughly RIGHT for uniform/leafy, WRONG for thin and spiders: L+D, cap 30: thin 5/16, uniform 10/16,
+     leafy 10/16, spiders 10/16 (D only: 2, 2, 3, 9).  The D-exhausted spider (7,75,17) is not found by L+D in
+     60 s either (cap, not exhausted).  The 6 spiders L+D missed all have three legs far apart.
+  IC2 large-m test (CHECK=1): 553,194,429 gap pairs at placements with m up to 199, 0 mismatches.
+  verify.py (../legmove) on every samples/*.out: 1429 witnesses replayed, 0 bad.

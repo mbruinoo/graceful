@@ -1,0 +1,10 @@
+sp5_19_25 n=50 verdict=NONE states=101912 time=18.6
+sp6_16_27 n=50 verdict=NONE states=122852 time=23.2
+sp6_17_26 n=50 verdict=NONE states=124438 time=25.8
+sp6_18_25 n=50 verdict=NONE states=125722 time=28.7
+sp7_15_27 n=50 verdict=NONE states=152840 time=36.3
+sp7_16_26 n=50 verdict=NONE states=154702 time=31.9
+sp7_17_25 n=50 verdict=NONE states=156492 time=32.3
+sp7_18_24 n=50 verdict=NONE states=157672 time=31.0
+sp8_17_24 n=50 verdict=NONE states=216212 time=59.3
+sp9_15_25 n=50 verdict=NONE states=310832 time=90.4

@@ -2554,7 +2554,15 @@ single-leaf insertions in a row, so every D move that is not is interior–inter
 *Observation* (`explore/legmove`, `lfind.cpp`, replayed by `verify.py`): D alone builds every tree on `n ≤ 17` from one edge
 (`n` even) or the path 0–2–1 (`n` odd), including the 1,514 trees on 12–17 vertices with no buildable placement. Samples of
 16 trees: thin `n = 30, 40, 50` 16 each, thin `n = 100` 9 (search cap), uniform 40 16, leafy 50 16, leafy 80 15.
-*Conjecture D*: every tree is built by D moves from one edge or 0–2–1. It implies the Graceful Tree Conjecture. Literature
+"D alone builds every tree from one edge or 0–2–1" **Fails**: the spider S(6,13,20) (n = 40) has no D-only build
+(two independent exhaustive searches, `src/attack2/explore/dmove/dfind.cpp`, `dexh.cpp`); smallest failing 3-leg spider, other
+families not searched for smaller ones; ten more at n = 50 and S(7,75,17) at n = 100. With single-leaf insertion allowed too
+(L + D) S(6,13,20) and the ten n = 50 spiders are built. *Observation*: S(a, b, b+1) is D-buildable by a fixed recipe (block
+zigzag labelling, peel the tips of the two long legs together; `dmove/spiderrule.py`, all a, b ≤ 40 and sizes to 1,002);
+every spider failure seen has no two legs differing by 1. Paths: Rosa's zigzag minus both ends is the mirrored zigzag, so
+paths are D-buildable, each step splitting into two single insertions (`dmove/pathrule.py`; written, unrefereed).
+The statement that would imply the Graceful Tree Conjecture is now "L + D from one edge" (*Conjecture*, evidence: every
+tree n ≤ 17 by D alone; all D-failures checked; S(7,75,17) unresolved). Literature
 (`src/attack2/explore/lit8/REPORT.md`): not found in Gallian's survey (29th ed., trees section), Edwards–Howard, Superdock, Van Bussel or
 2015–2026 arXiv. The one-leaf operation itself (open a gap, shift larger labels, add a leaf) is in print: Dagal–Hugo,
 arXiv:2105.01514 (Algorithm 3.1, no gracefulness result), and MathWorld "Graceful Tree Conjecture" credits it to E. Pegg Jr.

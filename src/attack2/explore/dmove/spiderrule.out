@@ -1,0 +1,11 @@
+grid a, b <= 40, c = b+0: 800 spiders, 760 failures
+grid a, b <= 40, c = b+1: 1600 spiders, 0 failures
+grid a, b <= 40, c = b+2: 800 spiders, 800 failures
+S(100,200,201) n=502: OK steps=250 complement=False
+S(300,100,101) n=502: OK steps=250 complement=False
+S(1,249,250) n=501: OK steps=249 complement=False
+S(250,1,2) n=254: OK steps=126 complement=False
+S(167,166,167) n=501: OK steps=249 complement=True
+S(333,333,334) n=1001: OK steps=499 complement=False
+S(500,250,251) n=1002: OK steps=500 complement=False
+S(7,75,76) n=159: OK steps=78 complement=True
