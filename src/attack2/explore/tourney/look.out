@@ -1,0 +1,8 @@
+ANY LD K=0 N=5 builder LOSES states=17
+ANY LD K=1 N=7 builder LOSES states=230
+ANY LD K=2 N=7 builder LOSES states=1252
+ANY LD K=3 N=7 builder LOSES states=1568
+ANY LD K=4 N=7 builder LOSES states=1908
+ANY LD K=5 N=7 builder LOSES states=1908
+DEEP LD K=2 N=8 builder LOSES states=807
+DEEP LD K=4 N=9 builder LOSES states=5784

@@ -1,0 +1,16 @@
+BFSF LD ALL C n=14: FAIL n=14 edges 1 0 1 2 0 6 0 11 2 3 2 5 3 4 6 7 6 10 7 8 8 9 11 12 11 13 FAIL n=14 edges 1 0 1 2 0 6 0 10 2 3 2 4 2 5 6 7 6 9 7 8 10 11 10 13 11 12 FAIL n=14 edges 1 0 1 2 0 6 0 10 2 3 2 4 2 5 6 7 6 9 7 8 10 11 10 12 10 13 SUM n=14 trees=3159 pass=3156 capped=0 time=0.848447 
+BFSF LD ALL C n=15: FAIL n=15 edges 1 0 1 2 0 7 0 11 2 3 3 4 3 5 3 6 7 8 8 9 9 10 11 12 11 13 11 14 FAIL n=15 edges 1 0 1 2 1 7 0 8 0 12 2 3 2 6 3 4 3 5 8 9 9 10 10 11 12 13 12 14 FAIL n=15 edges 1 0 1 2 0 6 0 11 2 3 3 4 3 5 6 7 7 8 8 9 8 10 11 12 11 13 11 14 SUM n=15 trees=7741 pass=7726 capped=0 time=6.12473 
+DEEP D ALL C n=14: FAIL n=14 edges 1 0 1 2 1 6 0 7 0 12 2 3 3 4 4 5 7 8 8 9 9 10 10 11 12 13 FAIL n=14 edges 1 0 1 2 0 7 0 11 2 3 3 4 3 5 3 6 7 8 8 9 9 10 11 12 11 13 SUM n=14 trees=3159 pass=3157 capped=0 time=1.63009 
+DEEP D ALL C n=15: FAIL n=15 edges 1 0 1 2 1 6 1 7 0 8 0 13 2 3 3 4 4 5 8 9 9 10 10 11 11 12 13 14 FAIL n=15 edges 1 0 1 2 0 6 0 11 0 13 2 3 3 4 4 5 6 7 7 8 8 9 9 10 11 12 13 14 FAIL n=15 edges 1 0 1 2 0 7 0 11 2 3 3 4 3 5 3 6 7 8 8 9 9 10 11 12 11 13 11 14 SUM n=15 trees=7741 pass=7736 capped=2 time=45.0943 
+DPE D ALL N n=14: FAIL n=14 edges 1 0 1 2 1 6 0 7 0 12 2 3 3 4 4 5 7 8 8 9 9 10 10 11 12 13 FAIL n=14 edges 1 0 1 2 1 6 0 7 0 12 2 3 3 4 4 5 7 8 8 9 9 10 9 11 12 13 FAIL n=14 edges 1 0 1 2 0 7 2 3 3 4 3 5 3 6 7 8 7 11 8 9 9 10 11 12 12 13 SUM n=14 trees=3159 pass=3152 capped=4 time=269.5 
+DPE D ALL N n=15: FAIL n=15 edges 1 0 1 2 0 8 0 14 2 3 3 4 4 5 4 6 4 7 8 9 8 12 9 10 10 11 12 13 
+LPE D ALL N n=14: SUM n=14 trees=3159 pass=3159 capped=0 time=15.1004 
+LPE D ALL N n=15: FAIL n=15 edges 1 0 1 2 1 5 1 6 1 7 1 8 1 9 1 10 1 11 0 12 2 3 2 4 12 13 13 14 (CAP) FAIL n=15 edges 1 0 1 2 1 4 1 5 1 6 1 7 1 8 1 9 1 10 1 11 0 12 2 3 12 13 13 14 (CAP) FAIL n=15 edges 1 0 1 2 1 4 0 5 2 3 5 6 5 7 5 8 5 9 5 10 5 11 5 12 5 13 5 14 (CAP) SUM n=15 trees=7741 pass=7736 capped=5 time=105.268 
+DEEP LD ROOT0 E n=14: SUM n=14 trees=3159 pass=3159 capped=5 time=62.6889 
+DEEP LD ROOT0 E n=15: SUM n=15 trees=7741 pass=7741 capped=7 time=104.727 
+ANY LD ONESIDE E n=14: SUM n=14 trees=3159 pass=3159 capped=6 time=73.7372 
+ANY LD ONESIDE E n=15: SUM n=15 trees=7741 pass=7741 capped=7 time=183.6 
+DEEP LD ALL C n=14: SUM n=14 trees=3159 pass=3159 capped=0 time=0.738748 
+DEEP LD ALL C n=15: SUM n=15 trees=7741 pass=7741 capped=0 time=8.7385 
+BFSF LD ALL E n=14: SUM n=14 trees=3159 pass=3159 capped=0 time=0.495227 
+BFSF LD ALL E n=15: SUM n=15 trees=7741 pass=7741 capped=0 time=3.85591 

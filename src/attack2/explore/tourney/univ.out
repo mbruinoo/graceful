@@ -1,0 +1,13 @@
+SUM L n=6 trees=6 pass=5 worst-best-fraction=0.75
+SUM L n=7 trees=11 pass=7 worst-best-fraction=0.5
+SUM L n=8 trees=23 pass=11 worst-best-fraction=0.25
+SUM L n=9 trees=47 pass=13 worst-best-fraction=0.35
+SUM L n=10 trees=106 pass=19 worst-best-fraction=0.340909
+FAIL n=8 edges 1 0 1 2 0 5 2 3 3 4 5 6 6 7 best pair 4,7 16/24
+SUM LD n=8 trees=23 pass=20 worst-best-fraction=0.5
+FAIL n=9 edges 1 0 1 2 0 5 2 3 3 4 5 6 6 7 7 8 best pair 4,8 16/32
+SUM LD n=9 trees=47 pass=29 worst-best-fraction=0.5
+FAIL n=10 edges 1 0 1 2 0 6 2 3 3 4 4 5 6 7 7 8 8 9 best pair 5,9 36/40
+SUM LD n=10 trees=106 pass=40 worst-best-fraction=0.416667
+SUM LD n=8 trees=23 pass=20 worst-best-fraction=0.5
+SUM LD n=10 trees=106 pass=50 worst-best-fraction=0.411765

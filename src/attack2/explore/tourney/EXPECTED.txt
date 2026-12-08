@@ -1,0 +1,53 @@
+TOURNEY: candidate induction hypotheses (peeling rule R, class C, moves), written BEFORE any test.
+8 Dec 2026.  Moves: L = single-leaf insertion (Lemma IC); D = double-leaf insertion (IC2);
+LD = either at each step.  A D step peels two leaves that are two consecutive R-peels.
+Rooted rules are tested two ways: "E" = some root works, "A" = every root works, "c" = root = centre.
+
+Test 1 (existential, "builder knows the tree"): for every tree, is there a chain obeying R with every
+placement in C?  Necessary for H.  Test 2 (online, "builder does not know the future"): the adversary
+grows the tree by any R-legal leaf; does the builder always have a move?  Test 2 is what an induction
+step needs; a loss in Test 2 means no class C whatsoever carries the induction for that R and move set.
+
+Predictions (E: = expected result).
+
+R0  any leaf, C all, L                 E: Fails at n=12 (known: buildable fails at 12).
+R0  any leaf, C all, LD                E: survives 13 (known to 17).
+LPE leaf ending a longest path, L      E: Fails by 12 (subset of R0-L).
+LPE leaf ending a longest path, LD     E: survives 13 (longest-path ends are "outer"; zigzag peel of paths).
+DPE D on both ends of a longest path (forced while diam>=3? pairs = diameter ends), D only
+                                       E: Fails early (n ~ 8-10): stars and brooms have no such pairs workable.
+DEEP-E deepest leaf, some root, L      E: Fails by 12.
+DEEP-E deepest leaf, some root, LD     E: survives 13.
+DEEP-A deepest leaf, every root, LD    E: Fails (n ~ 9-11): root deep in a path is bad.
+DEEP-c deepest leaf, centre root, LD   E: survives 13.
+BFS-fixed canonical BFS order (children by decreasing subtree size), some root, LD   E: Fails ~ 11-13.
+BFS-fixed same, every root, LD         E: Fails ~ 8.
+DFS-any  some DFS preorder, some root, LD   E: survives 13.
+DFS-any  every root, LD                E: Fails ~ 10.
+DFS-heavy fixed preorder heavy child first, some root, LD   E: Fails ~ 11-13.
+DFS-light fixed preorder light child first, some root, LD   E: survives longer than heavy (small subtrees early = leaves near root, star-like start).
+SPINE   longest path first, then layers away from it, LD   E: Fails ~ 10-12 (caterpillar first then hard hairs).
+SIB-forced  peel two sibling leaves by D whenever some vertex has two leaf neighbours, else any leaf by L
+                                       E: Fails early (~7-9).
+SIB-pref  D only on sibling pairs, L any   E: Fails at 12 like R0-L (sibling D = two twins, adds little).
+COUSIN  deepest leaves, D only on cousin pairs, L single, some root   E: Fails ~12.
+ROOT0  some vertex stays at label 0 throughout, any leaf, LD   E: survives 13? (centre at 0 is the band2 picture). Honestly 50/50.
+ROOT0+DEEP  deepest leaf, root at 0 all along, some root, LD   E: Fails ~ 10.
+ROOTEND+DEEP  deepest leaf, root at 0 or m, some root, LD     E: survives longer than ROOT0, fails ~12.
+ALPHA  every placement an alpha-labelling, any leaf, L    E: Fails at 7 or so (trees with no alpha labelling).
+ONESIDE  rooted, every vertex has all its descendants on one side of it, some root, LD  E: Fails ~ 8-10.
+TP-root  deepest leaf, L only, each feed at a gap whose two receivers are the root and the fed vertex  E: Fails ~ 6.
+TP-walk  any leaf, L only, each feed at a gap whose other receiver is the vertex fed in the previous step  E: Fails ~ 8.
+
+Online games (Test 2), L only, horizon N:
+ON-ANY  adversary hangs a leaf anywhere              E: lost at n ~ 5-6 (receivers).
+ON-DEEP adversary hangs at depth >= D-1, root free  E: lost ~ 6-7.
+ON-DFS  adversary hangs on the root-to-last path    E: lost ~ 7.
+ON-CUR  adversary hangs on the last vertex or the root only (caterpillar/spider-like growth)  E: survives longest; lost ~ 9.
+Overall expectation: every Test-1 survivor with LD survives because LD itself is very strong; every online game is lost
+early, which would say the hypothesis must carry knowledge of the future tree (an "order" chosen with the tree), not a
+local class.
+
+OUTCOME (added after the runs, see TOURNEY.md): online games RIGHT (all lost by n<=7, lookahead does not help);
+DPE D WRONG (survived to 13, fails 14); DFS-any LD WRONG (fails 13, S(4,4,4)); BFSF LD some root WRONG (survives 15);
+ONESIDE WRONG (survives 15 with any peel); SIBF RIGHT (fails 4); ALPHA RIGHT (7); TPROOT RIGHT (5); TPWALK fails 10 (said 8).

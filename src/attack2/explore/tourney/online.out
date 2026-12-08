@@ -1,0 +1,27 @@
+ANY L N=5 builder LOSES states=19
+DEEP L N=5 builder LOSES states=23
+DFS L N=6 builder LOSES states=67
+CUR L N=7 builder LOSES states=81
+UP2 L N=6 builder LOSES states=65
+UP3 L N=6 builder LOSES states=67
+LAST L N=14 builder WINS states=10273
+ANY LD2 N=5 builder LOSES states=13
+DEEP LD2 N=5 builder LOSES states=15
+DFS LD2 N=7 builder LOSES states=80
+CUR LD2 N=7 builder LOSES states=38
+UP2 LD2 N=7 builder LOSES states=75
+UP3 LD2 N=7 builder LOSES states=80
+ANY DPE N=7 builder LOSES states=16
+ANY DPE N=8 builder LOSES states=36
+ANY L K=0 N=5 builder LOSES states=17
+ANY L K=1 N=6 builder LOSES states=65
+ANY L K=2 N=7 builder LOSES states=179
+ANY L K=3 N=7 builder LOSES states=1021
+ANY LD K=0 N=5 builder LOSES states=17
+ANY LD K=1 N=7 builder LOSES states=230
+ANY LD K=2 N=7 builder LOSES states=1252
+ANY LD K=3 N=7 builder LOSES states=1568
+ANY LD K=4 N=7 builder LOSES states=1908
+ANY LD K=5 N=7 builder LOSES states=1908
+DEEP LD K=2 N=8 builder LOSES states=807
+DEEP LD K=4 N=9 builder LOSES states=5784

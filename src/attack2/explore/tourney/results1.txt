@@ -1,0 +1,91 @@
+ANY L ALL N | FAILS SUM n=12 trees=551 pass=547 capped=0 time=0.240441
+    FAIL n=12 edges 1 0 1 2 0 6 2 3 3 4 3 5 6 7 7 8 7 10 8 9 10 11
+    FAIL n=12 edges 1 0 1 2 0 7 2 3 2 5 3 4 5 6 7 8 7 10 8 9 10 11
+ANY D ALL N | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.222129
+ANY LD ALL N | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.0654312
+LPE L ALL N | FAILS SUM n=12 trees=551 pass=545 capped=0 time=0.444688
+    FAIL n=12 edges 1 0 1 2 1 6 0 8 2 3 3 4 3 5 6 7 8 9 9 10 10 11
+    FAIL n=12 edges 1 0 1 2 0 6 2 3 3 4 3 5 6 7 7 8 7 10 8 9 10 11
+LPE LD ALL N | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=1.93319
+LPE D ALL N | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=1.16594
+DPE D ALL N | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=52.7791
+DPE LD ALL N | FAILS SUM n=5 trees=3 pass=0 capped=0 time=0.000174405
+    FAIL n=5 edges 1 0 1 2 0 3 3 4
+    FAIL n=5 edges 1 0 1 2 0 3 0 4
+DEEP L ALL E | FAILS SUM n=10 trees=106 pass=104 capped=0 time=0.0042884
+    FAIL n=10 edges 1 0 1 2 0 5 2 3 3 4 5 6 5 8 6 7 8 9
+    FAIL n=10 edges 1 0 1 2 0 5 0 8 2 3 2 4 5 6 5 7 8 9
+DEEP LD ALL E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.124813
+DEEP D ALL E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.555908
+DEEP LD ALL A | FAILS SUM n=10 trees=106 pass=105 capped=0 time=0.0356404
+    FAIL n=10 edges 1 0 1 2 0 5 2 3 3 4 5 6 5 8 6 7 8 9 badroot 6
+DEEP LD ALL C | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.124557
+DEEP L ALL C | FAILS SUM n=10 trees=106 pass=103 capped=0 time=0.00436673
+    FAIL n=10 edges 1 0 1 2 0 5 2 3 3 4 5 6 5 8 6 7 8 9
+    FAIL n=10 edges 1 0 1 2 0 5 0 8 2 3 2 4 5 6 5 7 8 9
+BFSF LD ALL E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.0885537
+BFSF L ALL E | FAILS SUM n=10 trees=106 pass=104 capped=0 time=0.00470986
+    FAIL n=10 edges 1 0 1 2 0 5 2 3 3 4 5 6 5 8 6 7 8 9
+    FAIL n=10 edges 1 0 1 2 0 5 0 8 2 3 2 4 5 6 5 7 8 9
+BFSF LD ALL A | FAILS SUM n=10 trees=106 pass=104 capped=0 time=0.0265047
+    FAIL n=10 edges 1 0 1 2 0 5 2 3 3 4 5 6 5 8 6 7 8 9 badroot 6
+    FAIL n=10 edges 1 0 1 2 1 5 0 7 2 3 2 4 5 6 7 8 8 9 badroot 8
+DFS LD ALL E | FAILS SUM n=13 trees=1301 pass=1299 capped=1 time=8.00829
+    FAIL n=13 edges 1 0 1 2 0 5 0 9 2 3 3 4 5 6 6 7 7 8 9 10 10 11 11 12
+    FAIL n=13 edges 1 0 1 2 0 4 0 7 0 10 2 3 4 5 5 6 7 8 8 9 10 11 11 12
+DFS L ALL E | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.000367393
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+DFS LD ALL A | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.00026285
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6 badroot 0
+DFSH LD ALL E | FAILS SUM n=13 trees=1301 pass=1298 capped=0 time=1.09158
+    FAIL n=13 edges 1 0 1 2 0 5 0 9 2 3 3 4 5 6 6 7 7 8 9 10 10 11 11 12
+    FAIL n=13 edges 1 0 1 2 0 5 0 9 0 12 2 3 2 4 5 6 6 7 6 8 9 10 10 11
+DFSL LD ALL E | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.000277505
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+DFSH L ALL E | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.000213035
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+DFSL L ALL E | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.000236878
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+SPINE LD ALL N | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=0.480514
+SPINE L ALL N | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.000215235
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+SIBF LD ALL N | FAILS SUM n=4 trees=2 pass=1 capped=0 time=6.1948e-05
+    FAIL n=4 edges 1 0 1 2 0 3
+SIBP LD ALL N | FAILS SUM n=12 trees=551 pass=548 capped=0 time=0.191035
+    FAIL n=12 edges 1 0 1 2 0 7 2 3 2 5 3 4 5 6 7 8 7 10 8 9 10 11
+    FAIL n=12 edges 1 0 1 2 1 5 0 8 2 3 3 4 5 6 6 7 8 9 9 10 10 11
+COUSIN LD ALL E | FAILS SUM n=13 trees=1301 pass=1298 capped=0 time=0.965553
+    FAIL n=13 edges 1 0 1 2 0 6 0 11 2 3 3 4 4 5 6 7 7 8 8 9 9 10 11 12
+    FAIL n=13 edges 1 0 1 2 0 6 0 10 2 3 3 4 4 5 6 7 7 8 8 9 10 11 11 12
+ANY LD ROOT0 E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=1.00723
+ANY L ROOT0 E | FAILS SUM n=12 trees=551 pass=547 capped=0 time=2.49043
+    FAIL n=12 edges 1 0 1 2 0 6 2 3 3 4 3 5 6 7 7 8 7 10 8 9 10 11
+    FAIL n=12 edges 1 0 1 2 0 7 2 3 2 5 3 4 5 6 7 8 7 10 8 9 10 11
+ANY LD ROOT0 A | FAILS SUM n=6 trees=6 pass=5 capped=0 time=0.00013608
+    FAIL n=6 edges 1 0 1 2 1 3 0 4 4 5 badroot 0
+ANY LD ROOTEND A | FAILS SUM n=6 trees=6 pass=5 capped=0 time=0.000174803
+    FAIL n=6 edges 1 0 1 2 1 3 0 4 4 5 badroot 0
+DEEP LD ROOT0 E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=2.42053
+DEEP LD ROOTEND E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=4.66099
+DEEP LD ROOTEND A | FAILS SUM n=6 trees=6 pass=5 capped=0 time=0.000176806
+    FAIL n=6 edges 1 0 1 2 1 3 0 4 4 5 badroot 0
+DEEP LD ROOT0 C | FAILS SUM n=6 trees=6 pass=5 capped=0 time=9.7387e-05
+    FAIL n=6 edges 1 0 1 2 1 3 0 4 4 5
+ANY L ALPHA N | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.00017675
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+ANY LD ALPHA N | FAILS SUM n=7 trees=11 pass=10 capped=0 time=0.000335607
+    FAIL n=7 edges 1 0 1 2 0 3 0 5 3 4 5 6
+DEEP LD ONESIDE E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=12.3268
+ANY LD ONESIDE E | SURVIVES n<=13  last: SUM n=13 trees=1301 pass=1301 capped=0 time=4.8967
+DEEP L TPROOT E | FAILS SUM n=5 trees=3 pass=2 capped=0 time=6.6295e-05
+    FAIL n=5 edges 1 0 1 2 0 3 3 4
+ANY L TPROOT E | FAILS SUM n=5 trees=3 pass=2 capped=0 time=6.9153e-05
+    FAIL n=5 edges 1 0 1 2 0 3 3 4
+ANY L TPWALK N | FAILS SUM n=10 trees=106 pass=105 capped=0 time=0.0594933
+    FAIL n=10 edges 1 0 1 2 0 5 2 3 3 4 5 6 5 8 6 7 8 9
+DFS LD ROOTEND E | FAILS SUM n=9 trees=47 pass=45 capped=0 time=0.00912921
+    FAIL n=9 edges 1 0 1 2 1 3 0 4 0 7 4 5 4 6 7 8
+    FAIL n=9 edges 1 0 1 2 0 3 0 5 0 7 3 4 5 6 7 8
+DFS LD ROOT0 E | FAILS SUM n=9 trees=47 pass=45 capped=0 time=0.00501519
+    FAIL n=9 edges 1 0 1 2 1 3 0 4 0 7 4 5 4 6 7 8
+    FAIL n=9 edges 1 0 1 2 0 3 0 5 0 7 3 4 5 6 7 8
