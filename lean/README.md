@@ -46,3 +46,11 @@ LEAN_PATH=build <path>/bin/lean LeafFillTree.lean
 
 Checked with Lean 4.35.0. The only output should be `#print axioms` lines listing `propext`, `Quot.sound` and (for
 the list lemmas) `Classical.choice`: Lean's standard axioms. `sorryAx` would mean an unfinished proof.
+
+## With Mathlib
+
+`GTCStatement.lean` states what a graceful labelling of a graph is and the Graceful Tree Conjecture itself as a
+`Prop`, using Mathlib's `SimpleGraph.IsTree`. It is a statement only; nothing is proved in it. It compiles with
+Lean 4.37.0-rc2 and Mathlib at commit `9f5e3ee` (8 Dec 2026). `setup_mathlib.sh` installs both (about 11 GB);
+then `cd ~/leanml/gtc && lake env lean <repo>/lean/GTCStatement.lean`. `LeafInsert.lean` and `TwoLeaf.lean` do not
+use Mathlib and are not yet connected to this statement.
