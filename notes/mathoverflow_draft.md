@@ -1,28 +1,27 @@
 # Draft MathOverflow question (not posted)
 
-**Title:** Is this two-leaf insertion rule for graceful trees known?
+**Title:** Building graceful trees by inserting two leaves at a time — has this been studied?
 
 **Tags:** co.combinatorics, graph-theory, trees, reference-request
 
 ---
 
-Take a graceful labelling of a tree with $m$ edges (labels $0,\dots,m$, edge differences $1,\dots,m$). Insert two new
-labels: choose gaps $g_1\le g_2$, raise each old label $z$ by $[z\ge g_1]+[z\ge g_2]$, and attach one new leaf at each
-of the two new labels. Each old edge difference $d$ grows by $c_d\in\{0,1,2\}$, the number of new labels strictly
-inside the edge.
+Let $T$ be a tree with $m$ edges and a graceful labelling (labels $0,\dots,m$, edge differences $1,\dots,m$). Insert
+two new labels at gaps $g_1\le g_2$, so each old label $z$ becomes $z+[z\ge g_1]+[z\ge g_2]$, and attach a new leaf
+at each new label. Each old difference $d$ grows by $c_d\in\{0,1,2\}$.
 
-**Lemma.** The new differences $d+c_d$ are pairwise distinct iff the word $c_1c_2\cdots c_m$ has the form
-$0^a\,(1\mid 20)^*\,2^b$. Then the unused differences are exactly $a+1$ and $m-b+2$, so the result is graceful iff the
-two new edges have those two differences.
+**Lemma.** The new differences are distinct iff $c_1c_2\cdots c_m \in 0^a(1\mid 20)^*2^b$; the two missing
+differences are then $a+1$ and $m-b+2$.
 
-(Lean 4 proof: **[link]**. The one-label analogue, word $0^a1^b$, is the insertion step in Dagal–Hugo,
-arXiv:2105.01514, and on MathWorld's Graceful Tree Conjecture page.)
+Inserting one label this way is known (Dagal–Hugo, arXiv:2105.01514), but some trees have no graceful labelling
+reachable from a single edge by one-leaf insertions (the smallest has 12 vertices). With two-leaf insertions, every
+tree on at most 17 vertices is reachable.
 
-By computer search, every tree on at most 17 vertices has a graceful labelling obtained from a single edge by such
-two-leaf insertions, including the 1,514 trees on 12–17 vertices for which no labelling can be built by one-leaf
-insertions. Two-leaf insertions alone do not always suffice: the spider with legs 6, 13, 20 has no such labelling.
+> Is this lemma, or building graceful trees by two-leaf insertions, in the literature?
 
-**Question.** Is this lemma, or the idea of building graceful trees by inserting two leaves at a time, in the
-literature? I did not find it in Gallian's survey.
+Lean proof and code: **[link]**. (Found with AI assistance.)
 
-Code and details: **[repository link]**. (Found with the help of an AI system; the lemma is machine-checked.)
+---
+
+Held back for comments: two-leaf insertions alone fail for the spider with legs 6, 13, 20; MathWorld's page credits
+the one-leaf step to E. Pegg Jr.; not found in Gallian's survey (2026 edition), Edwards–Howard, Superdock.
