@@ -1887,10 +1887,11 @@ the placement is buildable. *Theorem (Proved):* for odd k = 2p+1, every
 F(β,s,k) has a buildable placement with c at 0: the band is s copies of the
 word T_{p+1} … T_1 B_p … B_1. *Proved:* for even k, F(β,s,k) is buildable (graft
 one arm by Theorem G; c lands at label s, not 0 — both referees caught that
-the first draft claimed 0). *Conjecture:* for even k = 2p there is also a
-buildable placement with c at 0, namely centre leaf at m−p, T_τ at m−p+τ, band
-= s copies of T_p … T_1 B_p … B_1 (recipe by referee BR; replayed for β ≤ 5,
-s ≤ 7, even k ≤ 40 and up to k = 500; not yet refereed). That these trees are
+the first draft claimed 0). *Theorem (Proved):* for even k = 2p there is also a
+buildable placement with c at 0: centre leaf at m−p, T_τ at m−p+τ, band
+= s copies of T_p … T_1 B_p … B_1 (recipe found by referee BR; argument
+`referee_even_BT/PROOF_even.txt`; checked independently by BR and by
+`referee_even_BU/`). So every F(β,s,k) is buildable with c at 0. That these trees are
 graceful is Classical (diameter 4: Hrnčiar–Haviar 2001); no literature search
 has been made for the band lemma or the build. *Fails:* dealing the same word
 only to arms that still need leaves, for unequal arms (32 variants, 60 random
