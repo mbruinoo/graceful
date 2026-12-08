@@ -1,0 +1,6 @@
+N=30 mode=small cap=2: 17 of 30 built (replayed, Lemma IC checked every move)
+N=30 mode=mixed cap=2: 19 of 30 built (replayed, Lemma IC checked every move)
+N=50 mode=small cap=2: 18 of 30 built (replayed, Lemma IC checked every move)
+N=50 mode=mixed cap=2: 17 of 30 built (replayed, Lemma IC checked every move)
+N=100 mode=small cap=2: 12 of 30 built (replayed, Lemma IC checked every move)
+N=100 mode=mixed cap=2: 14 of 30 built (replayed, Lemma IC checked every move)

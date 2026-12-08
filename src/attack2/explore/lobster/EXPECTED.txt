@@ -39,3 +39,7 @@ E4 (walkrand.py, 'small' mode: every leaf count in {1,1,2,3}, n = 50): expect cl
 E5 ('ones' mode: every skeleton vertex has exactly one leaf, i.e. coronas of caterpillars that are
     lobsters; n = 50, 100): every line has demand 1, so (with K-only seeds) the walk is a monotone
     diagonal staircase; hub leaves in the seed give zero lines. Expect failures to appear here.
+   RESULT E5: RIGHT. Random search 15/30 (n = 50), 4/20 (n = 100). Exhaustive over every seed
+   (all z, all block orders, both directions, spine extended into an end arm, every gap, pointers
+   within 8 of the seed, 0 budget timeouts) still finds NO walk for 4 trees of 30-32 vertices
+   (e5_fail_all.txt, e5_timeouts.out).
