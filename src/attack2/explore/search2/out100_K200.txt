@@ -1,0 +1,12 @@
+uni100_0 n=100 W=2 H=4 status=cap time=5.04 nodes=35269 restarts=8 maxdepth=55
+uni100_1 n=100 W=2 H=4 status=built time=0.63 nodes=9640 restarts=4 maxdepth=65
+uni100_2 n=100 W=2 H=4 status=cap time=5.03 nodes=23545 restarts=7 maxdepth=66
+uni100_3 n=100 W=2 H=4 status=cap time=5.04 nodes=36293 restarts=8 maxdepth=51
+thin100_0 n=100 W=2 H=4 status=cap time=5.23 nodes=28665 restarts=7 maxdepth=64
+thin100_1 n=100 W=2 H=4 status=built time=0.88 nodes=3609 restarts=2 maxdepth=67
+thin100_2 n=100 W=2 H=4 status=cap time=5.07 nodes=35269 restarts=8 maxdepth=67
+thin100_3 n=100 W=2 H=4 status=cap time=5.11 nodes=28665 restarts=7 maxdepth=64
+leafy100_0 n=100 W=2 H=4 status=cap time=5.09 nodes=43779 restarts=9 maxdepth=48
+leafy100_1 n=100 W=2 H=4 status=cap time=5.04 nodes=47875 restarts=9 maxdepth=47
+leafy100_2 n=100 W=2 H=4 status=cap time=5.17 nodes=37317 restarts=8 maxdepth=58
+leafy100_3 n=100 W=2 H=4 status=cap time=5.06 nodes=29689 restarts=7 maxdepth=67
