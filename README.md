@@ -1818,8 +1818,9 @@ added at every vertex, and the spider with an odd number of legs of
 length 2, are buildable with the centre at 0. The condition is sharp for
 this construction, not for buildability (first tree outside it: `β = 1`,
 arms 2, 2, 1, `n = 10`). Gracefulness of diameter-4 trees is Classical
-(Hrnčiar–Haviar 2001; Theorem D adds buildability and was not searched
-for).
+(Zhao 1989; Jin–Meng–Wang 1993; with the centre at 0 for odd centre degree by
+transfers, Hrnčiar–Haviar 2001). Theorem D adds buildability; no leaf-by-leaf
+statement was found in print (`src/attack2/explore/lit7/REPORT.md`).
 *Reduction.* Let Z* say: in a leafy tree every non-leaf vertex, and every
 leaf with a sibling leaf, carries 0 in some buildable placement. Z* for
 all leafy trees up to a given size follows from Z* at *hard* vertices
@@ -1892,8 +1893,16 @@ buildable placement with c at 0: centre leaf at m−p, T_τ at m−p+τ, band
 = s copies of T_p … T_1 B_p … B_1 (recipe found by referee BR; argument
 `referee_even_BT/PROOF_even.txt`; checked independently by BR and by
 `referee_even_BU/`). So every F(β,s,k) is buildable with c at 0. That these trees are
-graceful is Classical (diameter 4: Hrnčiar–Haviar 2001); no literature search
-has been made for the band lemma or the build. *Fails:* dealing the same word
+graceful is Classical (diameter 4: Zhao 1989; Jin–Meng–Wang 1993; centre at 0
+for odd centre degree by transfers: Hrnčiar–Haviar 2001). Transfers keep the
+number of vertices fixed, so they are not leaf-by-leaf builds; the band lemma,
+Lemma IC's criterion, the conveyor results and "buildable" were not found in
+print (search and its limits: `src/attack2/explore/lit7/REPORT.md`; the
+Zhao and Hrnčiar–Haviar originals were read only through later papers).
+*Observation* (lead, crude scheme): the transfer labellings of diameter-4
+trees, rebuilt in `lit7/code/`, were buildable in every case tried, unequal
+arms included (563 labellings with q ≤ 17 exhaustively; 60 random unequal-arm
+trees with q ≤ 68 by greedy removal). *Fails:* dealing the same word
 only to arms that still need leaves, for unequal arms (32 variants, 60 random
 arm vectors at k = 10, 30, 60: none graceful; `explore/band2/deal.out`).
 
