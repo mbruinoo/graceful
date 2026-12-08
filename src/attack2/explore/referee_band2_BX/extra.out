@@ -1,0 +1,16 @@
+example a reproduced graceful 
+example b reproduced graceful 
+example c reproduced graceful 
+example d reproduced graceful 
+example e reproduced graceful 
+example f reproduced graceful 
+large random: vectors 180 max m 940 fails 0
+  reversed nested excursion [2, 2, 2] -> ('Rule F H', 'H+', 1, 1, [2, 2, 2])
+  reversed nested excursion [2, 4, 2] -> ('Rule F H', 'H+', 1, 1, [2, 4, 2])
+  reversed nested excursion [2, 2, 2, 2, 2, 2, 2] -> ('count', 3, 0, 2)
+  reversed nested excursion [4, 6, 2] -> ('Rule F H', 'H+', 1, 1, [4, 6, 2])
+control nested-reversed: failed 4 of 4
+no gadget, O=0, E=3: kappa = 2
+no gadget, O=0, E=7: kappa = 2
+no gadget, O=0, E=11: kappa = 2
+control flips: caught 153 passed all checks 47
