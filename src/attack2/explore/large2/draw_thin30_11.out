@@ -1,0 +1,50 @@
+thin30_11_l3: inner vertices (letters in order of appearance):
+  A: 0 leaves, inner nbrs GHI
+  B: 0 leaves, inner nbrs FH
+  C: 1 leaves, inner nbrs F
+  D: 1 leaves, inner nbrs E
+  E: 0 leaves, inner nbrs DG
+  F: 0 leaves, inner nbrs CB
+  G: 0 leaves, inner nbrs AE
+  H: 0 leaves, inner nbrs AB
+  I: 0 leaves, inner nbrs AJ
+  J: 0 leaves, inner nbrs KI
+  K: 0 leaves, inner nbrs JL
+  L: 0 leaves, inner nbrs KM
+  M: 0 leaves, inner nbrs NL
+  N: 0 leaves, inner nbrs MO
+  O: 0 leaves, inner nbrs PN
+  P: 0 leaves, inner nbrs OQ
+  Q: 0 leaves, inner nbrs RP
+  R: 0 leaves, inner nbrs QS
+  S: 0 leaves, inner nbrs RT
+  T: 0 leaves, inner nbrs US
+  U: 0 leaves, inner nbrs TV
+  V: 0 leaves, inner nbrs WU
+  W: 0 leaves, inner nbrs XV
+  X: 0 leaves, inner nbrs WY
+  Y: 0 leaves, inner nbrs XZ
+  Z: 0 leaves, inner nbrs Y0
+  0: 1 leaves, inner nbrs Z
+  0   r0     aBCdEFG.H
+  1 a r1  D  aBCDE|.FG.H
+  2 T r1  A  ABCDE|.FG.Hi
+  3 B r1  I  jABCDE|.FG.HI
+  4 T r1  J  JABCDE|.FG.HIk
+  5 B r1  K  lJABCDE|.FG.HIK
+  6 T r1  L  LJABCDE|.FG.HIKm
+  7 B r1  M  nLJABCDE|.FG.HIKM
+  8 T r1  N  NLJABCDE|.FG.HIKMo
+  9 B r1  O  pNLJABCDE|.FG.HIKMO
+ 10 T r1  P  PNLJABCDE|.FG.HIKMOq
+ 11 B r1  Q  rPNLJABCDE|.FG.HIKMOQ
+ 12 T r1  R  RPNLJABCDE|.FG.HIKMOQs
+ 13 B r1  S  tRPNLJABCDE|.FG.HIKMOQS
+ 14 T r1  T  TRPNLJABCDE|.FG.HIKMOQSu
+ 15 B r1  U  vTRPNLJABCDE|.FG.HIKMOQSU
+ 16 T r1  V  VTRPNLJABCDE|.FG.HIKMOQSUw
+ 17 B r1  W  xVTRPNLJABCDE|.FG.HIKMOQSUW
+ 18 T r1  X  XVTRPNLJABCDE|.FG.HIKMOQSUWy
+ 19 B r1  Y  zXVTRPNLJABCDE|.FG.HIKMOQSUWY
+ 20 T r1  Z  ZXVTRPNLJABCDE|.FG.HIKMOQSUWY0
+ 21 B r1  0  .ZXVTRPNLJABCDE|.FG.HIKMOQSUWY0

@@ -1,0 +1,50 @@
+Expectations, written before each run (8 Dec 2026). "Wrong" notes are added after, never edited away.
+
+[1] Witness finder (wfind) validation against exact data, n <= 18.
+Expected: on leafy trees n = 16..18 the randomised K-limited search reproduces the exact least run counts
+(cv16..cv18.out) for every tree within 2 s each; on general trees n = 16, 17 it finds a build for every tree
+listed as buildable (g*_shapes.txt sample) and, of course, none for the missing*.txt trees.
+Result [1]: as expected, and better: leafy n = 16..20 (all 939+1765+3446+6652+13137 trees) reproduce the exact
+least run counts of cv16..cv20.out tree by tree, max 0.33 s per tree; 2000 sampled buildable 17-vertex trees all
+found (0.01 s); all 998 non-buildable 17-vertex trees are "exhausted-none" (the memoised search completes).
+
+[2-coarse] Coarse pass, 8 trees each, cap 10 s: leafy n = 30, 50; prufer n = 30, 40; thin n = 30, 40.
+Expected: leafy all found within 1 s with 1 run typically, some 2; prufer n=30 mostly found in < 1 s, n=40 a few
+not found; thin trees mostly NOT found (thin trees were the non-buildable ones at n <= 17), fraction found
+dropping from ~50% at 30 to ~20% at 40.
+Result [2-coarse]: leafy 30 all found (runs 0/1); leafy 50 only 4-5 of 8 found in 10-20 s (the general search
+fails on leafy trees with many inner vertices); prufer 30: several proven non-buildable (search completes),
+some unresolved; prufer 40: 1 of 8 found; thin 30/40: 5 of 16 found, the rest EXHAUSTED (proved no buildable
+placement by complete search, in < 0.2 s).  Wrong on leafy 50 (expected easy) and on thin (expected "not found",
+got exact answers).  Heuristic tuning (move weights, end-insertions-first, one-step lookahead) changed nothing
+systematic: dead end, kept in tune_*.out, hk*.out, hla*.out.
+
+[2] Leafy samples (gen_large.py leafy, k uniform in 2..n/2), cap 30 s, runs mode: 24 trees each at n = 25,30,40,50,
+12 at n = 80.  Expected: found 100% at 25, 30; ~90% at 40; ~60% at 50; ~30% at 80.  Runs among found: mostly 1,
+some 2, 3 rare, no 4 at n <= 40; at 50/80 the found ones will be biased to small runs (hard ones not found).
+[3a] prufer and thin at 25, 30, 40, 16 trees each, cap 30 s, any mode.  Expected: thin mostly exhausted-none
+(proved non-buildable) at all sizes; prufer: found ~60/40/20%, exhausted ~20%, rest unresolved.
+[2b] Star skeletons S1;3^k (k = 4..12, n = 2+4k up to 50) and S1;5,3^(k-1): expected runs grow like k/2.
+Result [2]: leafy found 24/24, 24/24, 20/24, 16/24, 8/12 at n = 25, 30, 40, 50, 80.  Failures are all trees with
+k >= 17 inner vertices (all leaf counts small); the trees with k <= 9 are found in seconds with 0 or 1 run.
+Wrong: expected ~90% at 40.  Run counts above 3 (4..13) come from the unbudgeted fallback and are poor upper bounds.
+Result [3a]: thin exhausted-none (= proved no buildable placement) 8/16, 12/16, 13/16 at 25, 30, 40; rest found.
+prufer: exhausted 7, 6, 1; found 9, 9, 5; unresolved 0, 1, 10 at 25, 30, 40.  As expected for thin; prufer 40
+worse than expected (most unresolved).
+
+[3b] Seeds for every sampled prufer/thin tree not found from an edge (58 trees), cap 30 s, seed groups in order
+P5, P6, P7, forks7, P8, spider115, P9 (all stuck labellings of each path).  Expected: thin trees mostly take P5
+or P6 (as at n = 15), a few P8 or none; prufer 40 unresolved ones: half found with P5.
+Result [3b]: 29 of 58 found from a stuck path seed (P5 6, P6 8, P7 3, P8 2, P9 10); 29 not found: 9 of 10
+prufer40-unresolved, 7 of 12 thin30, 11 of 13 thin40.  Wrong for thin 40 (expected mostly P5/P6).
+[3c] The 29 left, seeds = all stuck labellings of P10, P11, P12 (78, 216, 490), cap 30 s.
+Expected: a third found, mostly with P10.
+Result [3c]: 10 more found (P10 2, P11 4, P12 4); 19 still not found (9 prufer40, 2 thin30, 8 thin40).
+Wrong (expected mostly P10): the seeds that work are as often P11, P12.
+[2b] skipped: star skeletons S_beta;s^k are being run by the parallel exact study in ../large/.
+[2c] Leafy retries: every leafy tree at 40/50/80 not found or with runs >= 3 (28 trees), 4 independent rng seeds
+in parallel, cap 30 s each, keep the least runs.  Expected: about half of the not-found ones found, with 2-3 runs;
+the 4-13 run counts drop to 2-3.
+Result [2c]: retries lowered most high counts (e.g. 12 -> 1, 9 -> 3, 13 -> 4) and found 4 more trees; final in
+leafy_summary.out.  Still 12 of the 17 trees with k >= 17 inner vertices not found.  Expected half of the not-found
+ones found: wrong, only 4 of 18.  Container restart ended the session here; nothing else was run.

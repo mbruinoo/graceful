@@ -1,0 +1,44 @@
+leafy40_3_k3min4 n=40 seed=40 runlens=[] fedvertices=[] gappos=[] sweep=0.78
+leafy40_11_k7min1 n=40 seed=7 runlens=[33] fedvertices=[7] gappos=[0.29] sweep=0.81
+leafy40_15_k12min1 n=40 seed=5 runlens=[9, 13, 13] fedvertices=[3, 4, 6] gappos=[0.75, 0.71, 0.41] sweep=0.51
+leafy40_19_k3min4 n=40 seed=40 runlens=[] fedvertices=[] gappos=[] sweep=0.89
+leafy40_23_k10min1 n=40 seed=19 runlens=[21] fedvertices=[6] gappos=[0.42] sweep=-0.23
+leafy40_0_k11min1 n=40 seed=7 runlens=[23, 10] fedvertices=[8, 4] gappos=[0.14, 0.5] sweep=0.94
+leafy40_4_k9min1 n=40 seed=25 runlens=[15] fedvertices=[3] gappos=[0.38] sweep=0.85
+leafy40_12_k4min5 n=40 seed=40 runlens=[] fedvertices=[] gappos=[] sweep=0.96
+leafy40_16_k8min1 n=40 seed=14 runlens=[16, 10] fedvertices=[5, 3] gappos=[0.17, 0.47] sweep=0.57
+leafy40_20_k4min3 n=40 seed=13 runlens=[27] fedvertices=[4] gappos=[0.08] sweep=0.39
+leafy40_9_k7min1 n=40 seed=16 runlens=[7, 17] fedvertices=[3, 4] gappos=[0.94, 0.78] sweep=0.60
+leafy40_13_k9min1 n=40 seed=21 runlens=[19] fedvertices=[5] gappos=[0.57] sweep=0.74
+leafy40_17_k14min1 n=40 seed=7 runlens=[17, 16] fedvertices=[6, 8] gappos=[0.57, 0.67] sweep=0.70
+leafy40_21_k4min2 n=40 seed=40 runlens=[] fedvertices=[] gappos=[] sweep=0.90
+leafy40_2_k7min1 n=40 seed=40 runlens=[] fedvertices=[] gappos=[] sweep=0.96
+leafy40_6_k16min1 n=40 seed=12 runlens=[28] fedvertices=[13] gappos=[0.5] sweep=0.59
+leafy40_10_k7min1 n=40 seed=8 runlens=[32] fedvertices=[6] gappos=[0.75] sweep=0.94
+leafy40_14_k7min2 n=40 seed=19 runlens=[21] fedvertices=[4] gappos=[0.92] sweep=0.47
+leafy40_18_k19min1 n=40 seed=13 runlens=[1, 1, 4, 17, 2, 2] fedvertices=[1, 1, 3, 10, 1, 2] gappos=[0.22, 0.21, 0.47, 0.53, 0.72, 0.58] sweep=0.41
+leafy40_22_k4min4 n=40 seed=24 runlens=[16] fedvertices=[3] gappos=[0.17] sweep=0.22
+leafy50_11_k11min1 n=50 seed=6 runlens=[9, 1, 34] fedvertices=[3, 1, 8] gappos=[0.67, 0.53, 0.5] sweep=0.85
+leafy50_19_k5min2 n=50 seed=50 runlens=[] fedvertices=[] gappos=[] sweep=0.87
+leafy50_0_k4min3 n=50 seed=12 runlens=[38] fedvertices=[3] gappos=[0.11] sweep=-0.43
+leafy50_4_k8min1 n=50 seed=28 runlens=[22] fedvertices=[3] gappos=[0.54] sweep=0.12
+leafy50_8_k3min10 n=50 seed=50 runlens=[] fedvertices=[] gappos=[] sweep=0.91
+leafy50_12_k6min1 n=50 seed=25 runlens=[25] fedvertices=[2] gappos=[0.91] sweep=0.96
+leafy50_16_k2min6 n=50 seed=50 runlens=[] fedvertices=[] gappos=[] sweep=0.57
+leafy50_1_k2min2 n=50 seed=50 runlens=[] fedvertices=[] gappos=[] sweep=0.35
+leafy50_5_k12min1 n=50 seed=6 runlens=[3, 14, 5, 4, 1, 3, 7, 6, 1] fedvertices=[1, 7, 1, 1, 1, 1, 2, 2, 1] gappos=[0.5, 0.78, 0.87, 0.32, 0.47, 0.67, 0.61, 0.53, 0.96] sweep=0.49
+leafy50_9_k13min1 n=50 seed=11 runlens=[29, 10] fedvertices=[9, 4] gappos=[0.09, 0.47] sweep=0.90
+leafy50_17_k7min1 n=50 seed=22 runlens=[28] fedvertices=[4] gappos=[0.36] sweep=0.48
+leafy50_21_k8min1 n=50 seed=8 runlens=[42] fedvertices=[7] gappos=[0.12] sweep=0.92
+leafy50_10_k13min1 n=50 seed=12 runlens=[6, 8, 2, 22] fedvertices=[2, 5, 1, 5] gappos=[0.71, 0.44, 0.5, 0.5] sweep=0.80
+leafy50_14_k13min2 n=50 seed=11 runlens=[2, 1, 1, 16, 19] fedvertices=[1, 1, 1, 4, 6] gappos=[0.45, 0.92, 0.57, 0.53, 0.39] sweep=0.73
+leafy50_18_k16min1 n=50 seed=5 runlens=[13, 13, 3, 1, 4, 1, 2, 2, 1, 3, 1, 1] fedvertices=[4, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] gappos=[0.8, 0.61, 0.77, 0.47, 0.57, 0.46, 0.93, 0.31, 0.48, 0.44, 0.58, 0.57] sweep=0.78
+leafy50_22_k9min1 n=50 seed=6 runlens=[1, 11, 32] fedvertices=[1, 4, 6] gappos=[0.17, 0.43, 0.33] sweep=0.66
+leafy80_7_k3min5 n=80 seed=80 runlens=[] fedvertices=[] gappos=[] sweep=0.72
+leafy80_11_k5min3 n=80 seed=80 runlens=[] fedvertices=[] gappos=[] sweep=0.93
+leafy80_0_k4min8 n=80 seed=80 runlens=[] fedvertices=[] gappos=[] sweep=0.89
+leafy80_8_k9min1 n=80 seed=9 runlens=[15, 6, 5, 2, 22, 17, 4] fedvertices=[2, 1, 1, 1, 3, 1, 2] gappos=[0.67, 0.25, 0.63, 0.69, 0.51, 0.56, 0.62] sweep=0.89
+leafy80_1_k7min2 n=80 seed=25 runlens=[12, 12, 1, 12, 18] fedvertices=[1, 1, 1, 4, 2] gappos=[0.5, 0.97, 0.69, 0.66, 0.63] sweep=0.31
+leafy80_5_k9min2 n=80 seed=15 runlens=[5, 5, 1, 1, 15, 12, 5, 12, 8, 1] fedvertices=[1, 2, 1, 1, 4, 1, 1, 2, 2, 1] gappos=[0.23, 0.6, 0.72, 0.85, 0.52, 0.38, 0.72, 0.63, 0.63, 0.65] sweep=0.49
+leafy80_9_k4min1 n=80 seed=80 runlens=[] fedvertices=[] gappos=[] sweep=0.81
+leafy80_2_k12min1 n=80 seed=6 runlens=[6, 4, 5, 2, 1, 5, 3, 11, 20, 11, 1, 4, 1] fedvertices=[1, 1, 1, 1, 1, 2, 2, 3, 2, 2, 1, 1, 1] gappos=[0.83, 0.17, 0.06, 0.43, 0.48, 0.38, 0.45, 0.47, 0.51, 0.54, 0.3, 0.53, 0.53] sweep=0.85
