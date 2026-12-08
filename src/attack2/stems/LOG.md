@@ -2412,3 +2412,9 @@ Mathlib installed here; lean/GTCStatement.lean (statement only). Environment "gr
 Subagents this unit: referee_ld_spiders (opus) as above.
 Next: why S(5,20,26) fails (what do the five have in common; is there a third move that builds them: three leaves, or a leaf plus a re-hang); smallest LD failure among all trees (exact mode on
 lobsters / H-trees / random trees at n = 18-40); the pair hypothesis is now known false at n = 52 at the latest, so the induction hunt needs a wider class of moves; author's README explainer figures.
+
+### (126) 8 Dec about 05:22 UTC: PAUSED by the author (usage limit reached)
+Scheduled task trig_01JzhhVVrsuFRinAZnMs7DZW disabled. Two helpers launched after (125) were stopped within minutes, before producing results:
+smallest_ld (smallest tree with no L+D build: all trees n >= 18, hard families to 50) and thirdmove (why the five spiders fail; which wider move builds them). Their briefs are the "Next" list.
+Also since (125): README on the branch opens with the author's plain-language introduction and four figures (figures/make_readme_figs.py); large-tree animation not made.
+Runs used stay at 98. Do not resume, re-enable the task or launch helpers until the author says so.
