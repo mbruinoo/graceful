@@ -1,0 +1,136 @@
+Expectations, written before each computation (8 Dec 2026). Wrong ones are marked afterwards, not deleted.
+
+[E1] Queue model of one conveyor run (derived by hand from Lemma C before coding).
+  Lists L (labels g-r, g-r+1, ..., g-1 at the start, then new points) and R (labels g+r-1, ..., g).
+  Feed 'a' = left receiver = head of L gets a new child, the child is appended to R, R's head moves on one.
+  Feed 'b' symmetric. So each list is FIFO with exactly r elements from head to tail.
+  Consequence (ruler form): let u_1,u_2,.. be the L-vertices that are fed (in order), a_i their child counts,
+  w_1,w_2,.. the R-vertices fed, b_i theirs, fed alternately u_1 w_1 u_2 w_2 ...  With A_t = a_1+..+a_t,
+  B_t = b_1+..+b_t: w_t is R-list position A_t and u_{t+1} is L-list position B_t; the parent of w_t is the
+  u whose interval [A_{i-1},A_i) contains A_t - r (seed vertex when A_t < r), and the parent of u_{t+1} is
+  the w whose interval contains B_t - r.  The two sides decouple.
+  Expect: a replay on real placements with a from-scratch Lemma IC check agrees with the queue model on
+  every step (0 disagreements) for random words on star seeds.
+  Expect from the ruler form: a vertex can have several inner children only if the vertices fed on its
+  own side shortly after it have small child counts; with leaf counts all comparable, a single run gives
+  (almost) only paths -> branching skeletons will need leaf-count conditions.
+  RESULT E1: confirmed. 3000 random words on star seeds, 0 disagreements (check_queue.py); a deliberately
+  wrong shift (r-1) is flagged in 407 of 500, so the check is not vacuous.
+
+[E2] Coarse pass, sweep.py: one-run lazy builder (walk.py), star seed at any skeleton vertex X, any r,
+  any seed size Ds, six priority rules; 20 random leafy trees per family at n = 50, leaf counts a uniform
+  random composition (large2 convention).
+  Expect: lobsters (caterpillar skeleton) a minority succeed (maybe 20-40%, mostly short spines or few
+  pendants); spiders fewer; general skeletons fewest (< 20%).  Expect most failures to be 'leaf'
+  (landing on a leaf because the child counts after a branching vertex are too big).
+  RESULT E2: lobster 7/20, spider 0/20, general 6/20; failures mostly 'skip' (an inner child passed over),
+  not 'leaf' as expected. The successes are short skeletons or skeleton paths. wfind (large2) one-run
+  builds of 35-vertex lobsters (lob35.out) use large r (5-8) and seeds holding most of the skeleton,
+  i.e. not a walk with a small seed.
+
+[E3] sweep with all leaf counts equal (s = 1, 2, 3), n = 50.  Ruler form predicts that equal child counts
+  give parallel strands (each fed vertex has one inner child) -> spiders with an odd number of legs should
+  start working, lobsters/general branching still fail except via the seed.  Expect spider > 30%,
+  lobster/general < 30%.
+  RESULT E3: equal counts help little with random skeletons (spider 0-4/20).  Uniform spiders
+  (spider_eq.py: k legs of h inner vertices, s leaves each, centre beta leaves): k = 3 works for every h
+  tried once beta >= s+1 or so; k = 5 for h >= 2 needs s >= 2 and beta >= 4-8; k = 7 needs s >= 3,
+  beta = 32; every even k >= 4 with h >= 2 fails.  As the ruler form predicts: odd k = 2d-1 legs in
+  round robin, and the end of the run (last vertices have s, not s+1, children) needs slack.
+
+[E4] Greedy multi-run walk (multirun.py): star seed at a max-degree vertex, then repeatedly the conveyor
+  run (any usable gap, either starting side, lazy slots, priority 'deep') that adds the most vertices;
+  end insertions are free.  Count runs.  This contains the "two-pass" variant (run 2 = mop-up).
+  Expect: n = 50 leafy trees need 1-4 runs, growing with the number of inner vertices k (roughly k/4);
+  at n = 200 with k ~ 50 several runs (5-15) -> no bounded number from this greedy.
+  RESULT E4: wrong. The greedy multi-run rule does not finish at all: 9 of 10 trees at n = 50 end
+  'stuck' (no usable gap whose receiver still needs children) after 1-5 runs, for every priority.
+  Taking the longest run first destroys the receivers a later run needs.  Dead end, kept.
+
+[E5] Single-run walk, sweep over (X among the 3 largest degrees, r, Ds, 6 priorities), random leafy
+  trees with arbitrary leaf counts at n = 50, 100, 200; 12 trees per family and size.
+  Expect: success only when the skeleton is tiny (k <= 4) or a path; rate falls to ~0 at 200 for
+  spider/general, lobsters maybe a few (short spines).
+  RESULT E5: confirmed. Successes at n = 100/200 (sw_*.out): caterpillars (skeleton a path), skeletons
+  with k <= 4 inner vertices, one 5-vertex spider.  Nothing else.
+
+[E6] Uniform spiders but UNEQUAL leg lengths (k = 3, 5; legs h, h+1, ...), constant s, big beta.
+  Ruler form: a leg that ends leaves an empty slot in the round robin -> expect failure whenever
+  lengths differ (except maybe the k=3 case where the strand count can drop to... no, 2 is even).
+  RESULT E6: partly wrong. Leg lengths differing by ONE work (only the last round is partial):
+  (2,2,3), (2,3,3), (2,2,2,2,3), (3,3,3,3,4), (2,2,2,3,3) all build for s >= 2 and beta large;
+  a difference of two fails for every beta: (3,3,5).
+
+[E7] Strand rule (strand.py), stated before running:
+  spider, centre C with beta leaves, k = 2d-1 legs (odd), lengths h or h+1 (longer legs first in the
+  cyclic order), slot s = 1..N fed in round robin, c_s = number of children of the vertex in slot s.
+  Seed: star of C with all its neighbours, gap r.  Condition W(r): for every slot s > k,
+     sum_{j=1}^{d-1} c_{s-k+2j}  <  r  <=  sum_{j=0}^{d-1} c_{s-k+2j},
+  and for the first ring: sum_{even s<k} c_s < r, sum_{odd s<k-1} c_s < r, and beta + k >= 2r - 1.
+  Claim (from the ruler form): W(r) => the run builds the spider (C at label 0).  For h = 1 this is
+  Theorem D.  Expect: 100% of random spiders satisfying W(r) build (any n), and with leaf counts
+  uniform in [s, 2s] the condition holds rarely once d >= 3 (window band too narrow).
+  RESULT E7: confirmed.  Uniform spiders: W(r) holds iff s >= d-1, least beta = s(k-1) = 2s(d-1),
+  r = (d-1)(s+1)+1, independent of h (2, 3, 6), and every such build replays.  400 random spiders
+  (k = 3..11, lengths h/h+1, counts in a band): W(r) for 107, all 107 built, and no tree without W(r)
+  was built by the same rule at any r (so W(r) is exact for this rule on the sample).
+
+[E8] Periodic lobsters (spine of S vertices, each with p pendants; every spine vertex lS leaves, every
+  pendant lP leaves), lazy one-run builder, sweep X over the first 3 spine vertices, all r, Ds, prios.
+  Ruler form: a spine vertex's window must catch p+1 ticks while pendant windows catch none, so expect
+  a working family only when pendants have FEWER children than spine vertices (lP < lS + p + 1) and
+  p = 1; expect nothing for p = 2 beyond short spines.
+  RESULT E8: wrong in an instructive way.  With the six one-sided priorities NOTHING builds (all
+  lS, lP <= 8, p = 1, 2, spines 4/8/16; the walk dies after ~6 of 32 inner vertices).  Working the
+  ruler by hand shows why: the pattern needs spine-first order for children dealt to the right list
+  and pendants-first for children dealt to the left list.  With that side-dependent order
+  (walk.py prio = {'a': 'flat', 'b': 'deep'}) periodic lobsters build at every spine length tried:
+  p = 1 iff 2 lP <= lS + 1, p = 2 iff 4 lP <= lS + 2 -- this is the star-seed requirement
+  deg(S_1) >= 2r - 1 with r = p lP + 1; the bulk needs only lS + p + 1 >= r.
+
+[E9] Lobster rule (first version, lobster.py; superseded by lobster2.py and deleted), stated before running.  Spine S_1..S_L = a longest skeleton path,
+  pendants = the other inner vertices.  Seed: star of S_1, gap r.  One run, fed order
+  S_1 | S_2 | pendants of S_2 interleaved with pendants of S_1 | S_3 | S_4 | ... ; children dealt to the
+  right list spine first, to the left list pendants first.  Guessed condition:
+     r = 1 + max over spine vertices S of (total leaves of S's pendants)
+     every spine vertex S_2..S_{L-1} has at least r children,  deg(S_1) >= 2r - 1,
+     and all spine vertices S_2.. have the same number p of pendants (lockstep).
+  Expect: 100% built when the condition holds (n = 50/100/200); unequal p breaks it.
+  RESULT E9: wrong. Condition true but build fails in 12/60, 19/60, 29/60 (n = 50/100/200), always
+  late in the run.  Working the ruler by hand: the group of pendants dealt after S_a on one side is
+  paired one-for-one with the group dealt after S_{a+1} on the other side, so |pend(S_a)| =
+  |pend(S_{a+1})| is forced for every consecutive pair, and at the end of the run the last vertex's
+  pendants q and the previous one's p must satisfy q in {p, p+1}.  The sampler gave S_L p pendants and
+  S_1 none, which breaks both ends.
+
+[E10] Lobster rule, corrected: spine = longest skeleton path WITHOUT its two end vertices (the old ends
+  become pendants of the new ends), so the new ends carry p+1 pendants when every interior vertex of the
+  longest path has p.  Sample only such lobsters (uniform p), arbitrary leaf counts subject to:
+  r = 1 + max pendant-group total, spine child counts >= r, star seed deg >= 2r-1.
+  Expect: (condition) => built, close to 100%, at n = 50/100/200.
+  RESULT E10 (and follow-ups, same day): three more corrections were needed, each found by tracing a
+  failure through the ruler:  (a) the ends of the longest path must count as pendants of S_1 and S_L,
+  so EVERY spine vertex has exactly p pendants (lobper.py had this; the first sampler did not);
+  (b) for p >= 2 the spine length L must be even (lobper p = 2: L = 4, 6 build, 3, 5, 7, 9 do not;
+  p = 1: every L); (c) the last spine vertex also needs >= r children.  With (a)-(c) the condition
+  matched 239 of 240 before (c) was added; the one miss was (c).
+
+[E11] Final lobster rule check (lobster2.py, EVEN=1): condition = (a)-(c) + r = 1 + max pendant-group
+  total + deg(S_1) >= 2r-1 + every S_j (j >= 2) has >= r children.  Expect (cond) mode: 100% built at
+  n = 50/100/200 (80 each); (arb) mode: built iff condition, or nearly.  EVEN=0 (odd L allowed for
+  p >= 2): failures exactly at odd L with p >= 2.
+  RESULT E11: confirmed. cond: 80/80 built at each of n = 50, 100, 200.  arb: condition => built in
+  every case (202 of 202); 14 more build without it (the condition is sufficient, not necessary: the
+  exact requirement is the window inequalities, of which r = 1 + max group is a uniform bound).
+  EVEN=0: 14 of 80 fail, all with p >= 2 and L odd (the four shown: L = 5, 11, 9, 5).
+
+[E12] Two-pass / multi-run greedy (multirun.py) on general leafy trees n = 100, 200 (8 each): expect
+  'stuck' for nearly all, as at n = 50 (E4).
+  RESULT E12: confirmed, 32 of 32 stuck (general and lobster, n = 100, 200) after 1-8 runs.
+
+[E13] Strand rule at fixed sizes n ~ 50, 100, 200 (strand_sizes.py).  (i) spiders from gen.py (random
+  leg lengths and leaf counts): expect W(r) to hold for ~0 (even legs, unequal lengths).  (ii) odd k,
+  lengths h/h+1, counts in [s, s + floor(s/(d-1))] -ish and beta = the least allowed: expect W(r)
+  for a good fraction and 100% of those built.
+  RESULT E13: confirmed. (i) W(r) for 2/40, 0/40, 0/40 random spiders at n = 50, 100, 200.
+  (ii) near-condition spiders: 40/40 satisfy W(r) and 40/40 build at each size (45..220 vertices).

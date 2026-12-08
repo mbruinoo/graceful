@@ -1,0 +1,13 @@
+lobster_k21_s10 leaves [1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 2, 1, 1, 3, 1] none {'skip': 67, 'seed': 12, 'leaf': 5}
+lobster_k2_s2 leaves [14, 34] FOUND (1, 2, 3, 'few')
+lobster_k7_s3 leaves [12, 1, 1, 6, 5, 16, 2] none {'skip': 222, 'leaf': 468}
+lobster_k2_s2 leaves [27, 21] FOUND (0, 2, 3, 'few')
+lobster_k7_s3 leaves [1, 4, 17, 16, 1, 3, 1] none {'skip': 429, 'leaf': 471, 'seed': 12}
+lobster_k11_s7 leaves [1, 3, 8, 5, 4, 3, 7, 4, 1, 1, 2] none {'skip': 222, 'leaf': 96}
+lobster_k13_s8 leaves [3, 5, 4, 1, 2, 2, 8, 2, 2, 3, 2, 2, 1] none {'skip': 224, 'seed': 6, 'leaf': 40}
+lobster_k18_s10 leaves [3, 2, 1, 1, 2, 1, 1, 1, 5, 1, 1, 1, 1, 2, 2, 3, 2, 2] none {'leaf': 42, 'skip': 66, 'seed': 6}
+lobster_k6_s4 leaves [4, 2, 20, 9, 4, 5] none {'skip': 461, 'leaf': 385}
+lobster_k3_s2 leaves [17, 13, 17] FOUND (0, 2, 3, 'few')
+lobster_k22_s15 leaves [1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1] none {'skip': 78, 'leaf': 24}
+lobster_k24_s12 leaves [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2] none {'skip': 67, 'seed': 24, 'leaf': 5}
+lobster n=50: 3/12 have a one-run walk build; failures mostly: {'skip': 7, 'leaf': 2}

@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 93** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 94** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2346,3 +2346,11 @@ explore/large2 (random trees 25-80 vertices, Observation on samples): big leafy 
 difficulty tracks number of inner vertices; thin trees: seeds of 11-12 vertices common at n = 30-40 (largest 8 at n = 15) -> bounded seed set looks like the wrong tool for long bare legs.
 Container restart stopped helpers; resumed. Running: explore/band2 (unequal arms), literature search (diameter 4/5 attribution, transfers vs leaf-by-leaf, band lemma, Theorem D/3A), explore/walk (spine-walking conveyor as a deterministic rule, launched this unit).
 Next: (a) read band2 / walk reports, referee any all-sizes statement; (b) README attribution fix after literature report; (c) thin trees: a move for long bare legs other than seeds.
+
+### (120) 8 Dec, run 94 (cap 90; author: continue and report)
+Proved since (119): unequal arms D(beta; s_1..s_k), beta >= 1, buildable with c at 0 (band2/PROOF.txt; referees BX, BY on the full text; BV, BW earlier) -> Conjecture L for star skeletons. README "Unequal arms".
+Literature (lit7): diameter 4 = Zhao 1989 (README corrected); transfers are not leaf-by-leaf; band lemma / IC criterion / buildable not found in print; lead: classical transfer labellings were buildable in every case tried.
+explore/walk (handed back, unrefereed): a conveyor run = two rulers (queue form of Lemma C); Theorem S (spiders of stars, odd number of nearly equal legs, banded leaf counts: one run) and Rule L (p-regular lobsters, Observation; Fails for odd spine with p >= 2); lazy walk and greedy multi-run mop-up both break on random leafy trees at n = 50-200 -> a second run must be planned.
+Animations: arms/gif, band2/gif, rules/equal/gif.
+Launched: (a) two-pointer walk from a band seed for lobsters / deeper leafy trees; (b) are classical diameter-5 and banana-tree labellings buildable; (c) a move that lengthens a bare leg in the middle (thin trees).
+Next: referee Theorem S + ruler lemma; one-page explainer for the author.

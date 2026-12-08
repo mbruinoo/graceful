@@ -1,0 +1,21 @@
+uniform spiders: k legs of h vertices, s leaves each; least beta with W(r), and that beta built?
+  k=3 s=1:  h=2: beta>=2 r=3 ok;  h=3: beta>=2 r=3 ok;  h=6: beta>=2 r=3 ok
+  k=3 s=2:  h=2: beta>=4 r=4 ok;  h=3: beta>=4 r=4 ok;  h=6: beta>=4 r=4 ok
+  k=3 s=3:  h=2: beta>=6 r=5 ok;  h=3: beta>=6 r=5 ok;  h=6: beta>=6 r=5 ok
+  k=3 s=4:  h=2: beta>=8 r=6 ok;  h=3: beta>=8 r=6 ok;  h=6: beta>=8 r=6 ok
+  k=3 s=5:  h=2: beta>=10 r=7 ok;  h=3: beta>=10 r=7 ok;  h=6: beta>=10 r=7 ok
+  k=5 s=1:  h=2: none;  h=3: none;  h=6: none
+  k=5 s=2:  h=2: beta>=8 r=7 ok;  h=3: beta>=8 r=7 ok;  h=6: beta>=8 r=7 ok
+  k=5 s=3:  h=2: beta>=12 r=9 ok;  h=3: beta>=12 r=9 ok;  h=6: beta>=12 r=9 ok
+  k=5 s=4:  h=2: beta>=16 r=11 ok;  h=3: beta>=16 r=11 ok;  h=6: beta>=16 r=11 ok
+  k=5 s=5:  h=2: beta>=20 r=13 ok;  h=3: beta>=20 r=13 ok;  h=6: beta>=20 r=13 ok
+  k=7 s=1:  h=2: none;  h=3: none;  h=6: none
+  k=7 s=2:  h=2: none;  h=3: none;  h=6: none
+  k=7 s=3:  h=2: beta>=18 r=13 ok;  h=3: beta>=18 r=13 ok;  h=6: beta>=18 r=13 ok
+  k=7 s=4:  h=2: beta>=24 r=16 ok;  h=3: beta>=24 r=16 ok;  h=6: beta>=24 r=16 ok
+  k=7 s=5:  h=2: beta>=30 r=19 ok;  h=3: beta>=30 r=19 ok;  h=6: beta>=30 r=19 ok
+  k=9 s=1:  h=2: none;  h=3: none;  h=6: none
+  k=9 s=2:  h=2: none;  h=3: none;  h=6: none
+  k=9 s=3:  h=2: none;  h=3: none;  h=6: none
+  k=9 s=4:  h=2: beta>=32 r=21 ok;  h=3: beta>=32 r=21 ok;  h=6: beta>=32 r=21 ok
+  k=9 s=5:  h=2: beta>=40 r=25 ok;  h=3: beta>=40 r=25 ok;  h=6: beta>=40 r=25 ok

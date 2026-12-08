@@ -1,0 +1,6 @@
+Strand rule: spider, centre X with 4 leaves, 3 legs of 2 vertices, 2 leaves each: r = 4, result ok, 23 vertices
+  fed: Ab3 Ba3 Cb3 Da2 Eb2 Fa2   (letter, side a/b, children)
+  rail: X..B..D.F........E.C..A
+Lobster rule: spine of 4, one pendant per spine vertex (path ends count): r = 3, result ok, 33 vertices
+  fed: Ab6 Ba1 Cb2 Da6 Eb6 Fa2 Gb2   (letter, side a/b, children)
+  rail: X.....B.D.....F......G.E.....CA..

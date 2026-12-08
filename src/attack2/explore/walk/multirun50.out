@@ -1,0 +1,11 @@
+general_k6_pr k 6 FAIL(stuck) runs 2
+general_k8_pr k 8 FAIL(stuck) runs 3
+general_k2_pr k 2 ok runs 0
+general_k22_pr k 22 FAIL(stuck) runs 2
+general_k25_pr k 25 FAIL(stuck) runs 1
+general_k14_pr k 14 FAIL(stuck) runs 1
+general_k19_pr k 19 FAIL(stuck) runs 1
+general_k10_pr k 10 FAIL(stuck) runs 2
+general_k21_pr k 21 FAIL(stuck) runs 1
+general_k20_pr k 20 FAIL(stuck) runs 2
+general n=50 prio=deep: runs histogram {'fail': 9, 0: 1}  (0s)

@@ -1,0 +1,3 @@
+lobster n=50: 5/20 have a one-run walk build; failures mostly: {'skip': 12, 'leaf': 2, 'seed': 1}
+spider n=50: 0/20 have a one-run walk build; failures mostly: {'skip': 16, 'leaf': 4}
+general n=50: 6/20 have a one-run walk build; failures mostly: {'skip': 13, 'leaf': 1}

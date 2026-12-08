@@ -1,0 +1,6 @@
+(i) n=50: random spiders (gen.py) satisfying W(r): 2/40
+(i) n=100: random spiders (gen.py) satisfying W(r): 0/40
+(i) n=200: random spiders (gen.py) satisfying W(r): 0/40
+(ii) n~50: {('W', 'ok'): 40}  sizes 45..55
+(ii) n~100: {('W', 'ok'): 40}  sizes 92..110
+(ii) n~200: {('W', 'ok'): 40}  sizes 181..220

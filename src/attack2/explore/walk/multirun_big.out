@@ -1,0 +1,4 @@
+general n=100 prio=deep: runs histogram {'fail': 8}  (0s)
+lobster n=100 prio=deep: runs histogram {'fail': 8}  (0s)
+general n=200 prio=deep: runs histogram {'fail': 8}  (0s)
+lobster n=200 prio=deep: runs histogram {'fail': 8}  (0s)

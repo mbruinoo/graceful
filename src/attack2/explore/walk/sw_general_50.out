@@ -1,0 +1,13 @@
+general_k21_pr leaves [1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 3, 1, 1, 3, 1] none {'skip': 41, 'seed': 6, 'leaf': 13}
+general_k11_pr leaves [2, 1, 7, 1, 6, 3, 4, 3, 6, 1, 5] none {'skip': 162, 'leaf': 78}
+general_k21_pr leaves [1, 1, 2, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 4, 1, 2, 1, 1, 1] none {'skip': 84, 'seed': 6, 'leaf': 6}
+general_k10_pr leaves [6, 4, 4, 4, 4, 2, 9, 2, 3, 2] none {'skip': 264, 'leaf': 12}
+general_k23_pr leaves [1, 1, 1, 1, 1, 1, 1, 1, 3, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1] none {'skip': 42, 'leaf': 18}
+general_k6_pr leaves [18, 3, 9, 1, 1, 12] none {'leaf': 765, 'skip': 57}
+general_k11_pr leaves [3, 3, 6, 6, 4, 2, 2, 4, 2, 1, 6] none {'skip': 194, 'leaf': 28}
+general_k13_pr leaves [1, 8, 3, 4, 1, 1, 1, 3, 3, 3, 4, 2, 3] none {'skip': 156, 'leaf': 18}
+general_k12_pr leaves [5, 6, 1, 5, 6, 1, 3, 2, 2, 2, 4, 1] none {'skip': 192, 'seed': 12, 'leaf': 42}
+general_k7_pr leaves [6, 5, 8, 8, 7, 4, 5] none {'leaf': 134, 'skip': 178}
+general_k23_pr leaves [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1] none {'skip': 58, 'seed': 12, 'leaf': 2}
+general_k13_pr leaves [5, 2, 5, 2, 5, 3, 5, 2, 2, 1, 1, 2, 2] none {'skip': 154, 'leaf': 44}
+general n=50: 0/12 have a one-run walk build; failures mostly: {'skip': 11, 'leaf': 1}

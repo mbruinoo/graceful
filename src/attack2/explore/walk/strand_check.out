@@ -1,0 +1,2 @@
+400 random spiders (k = 3..11 odd, leg lengths h or h+1, leaf counts in [s, s+spread]):
+  W(r) holds for 107; built (and replayed, Lemma IC) 107; disagreements 0
