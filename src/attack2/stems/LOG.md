@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 96** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 97** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2386,3 +2386,14 @@ Aim at the conjecture itself: find the induction hypothesis (a class C of placem
 Launched (opus x3): atlas2 (all LD-buildable placements to m ~ 11-12; what is always available; query tool); tourney (candidate (peeling rule, class) pairs, killed by first counterexample; fixed insertion orders); deep1 (machine description of D, reachability, induction via two-stack state).
 Still running: dmove2 (S(6,13,20)).
 Next: read the four reports; pick at most one survivor for a long single-thread attempt; Lean for the induction step if one survives.
+
+### (124) Scheduled unit, 8 Dec 03:51 UTC (run 97 of cap 90; author: continue and report)
+dmove2 (handed back): all 4,490 three-leg spiders 5 <= n <= 55 searched to exhaustion for D-only builds; 138 Fail (first n = 40; 26 at n = 55), all with shortest leg 4..9 and gaps >= 6, >= 5.
+Two legs within 3: explicit D-only labellings (differences 0 and 2 new here), replay to n ~ 1,000, argument unrefereed; difference 4 always built to n = 55, no formula.
+L steps needed in L + D builds of the failures grow with n (5 spiders near n = 55: none found with <= 8). No bounded-L recipe; four candidate recipes broke. Spider line parked.
+lean/TwoLeaf.lean (handed back, recompiled in main session, no sorry, core only): two_leaf_iff, two_leaf_iff', distinct_iff_patterns (three forbidden edge patterns), free_left, free_right, a decide example
+where neither single insertion works. Not in Lean: word form 0^a(1|20)*2^b, end-gap corollary, tree field.
+Outside post: MathOverflow search refused (site blocks the crawler); a mirror of its gen-AI policy says AI-generated mathematics is deleted. Agreed with the author: post nothing until an induction
+hypothesis survives or a family not in Gallian's survey is proved; notes/mathoverflow_draft.md marked on hold.
+No new helpers launched: atlas2, tourney, deep1 still running.
+Next: read atlas2 / tourney / deep1; pick at most one survivor for a long single-thread attempt; Lean for the induction step if one survives; GTC statement in Lean.

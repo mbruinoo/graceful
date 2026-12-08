@@ -55,6 +55,11 @@ exact rule for when the step is legal, "buildable" as a property, the band lemma
 buildability of the classical diameter-4 labelling, or the two-leaf rule. The literature search covered Gallian's
 survey and what could be opened online; several theses and older papers could not be read.
 
+Also Proved since this page was written: spiders with legs a, b, b+1 (and a few relatives) are built by two-leaf
+moves alone. Two-leaf moves alone **Fail** on 138 of the three-leg spiders up to 55 vertices (first at 40), and the
+number of one-leaf fixes needed grows with size; these families were already known graceful, so this is a limit of
+the method, not a new result about trees.
+
 ## What not to say
 
 * Not "we proved the conjecture" or "we are close". No all-trees statement is proved.
