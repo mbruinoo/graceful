@@ -1,0 +1,10 @@
+small beta=1 arrange=first: 792 multisets, 0 fail
+small beta=1 arrange=last: 792 multisets, 0 fail
+small beta=1 arrange=rand (3 shuffles each): 2376 runs, 0 fail
+small beta=2 arrange=first: 792 multisets, 0 fail
+small beta=2 arrange=last: 792 multisets, 0 fail
+small beta=2 arrange=rand (3 shuffles each): 2376 runs, 0 fail
+
+real	0m2.088s
+user	0m2.057s
+sys	0m0.004s

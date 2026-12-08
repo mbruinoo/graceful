@@ -1,0 +1,20 @@
+Referee BV, expectations written before running anything.
+
+X1 two-pointer lemma (exhaustive over every graceful placement with m <= 8 edges, every usable gap,
+both feeds, both choices): expect the statement to hold for r >= 2, and the "old label" wording of
+the left/right receiver to be wrong at r = 1 (where the moved receiver is the new point, as Lemma C
+says), harmless for the walk because b, t are label coordinates.
+X2 hand plan of REPORT §3, replayed literally (Lemma IC crossing sets, receivers, gracefulness after
+every insertion, tree check at the end): by the hand count done before coding (capacity
+ceil/floor((T-1)/2) >= j+1 with T-1 >= O+x-1) expect every multiset k <= 7, sizes <= 5, beta = 1, 2
+to pass, and random k up to 100 to pass, for every placement of the even turns among the free
+positions.
+
+Results.
+X1 (twoptr.out, m <= 9, 400,888 checks): label-coordinate form holds everywhere; the "old label"
+wording fails exactly in the r = 1 cases (4,170), never for r >= 2.  As expected.
+X2 (walk_small.out, walk_rand.out, grid.out): 0 failures in 9,504 small runs (792 multisets k <= 7,
+sizes <= 5, beta = 1, 2, arrangements first/last/3 random), 276 random runs k up to 100 sizes up to
+30, and every (O, E) with O, E <= 30.  beta = 0 fails exactly in the classes where the text's cost is
+1 (sanity.out).  Mutated gap choices are caught unless they give the same labelled tree (twin swap).
+As expected.
