@@ -17,7 +17,7 @@ ull zob[NM][NM];
 struct St { int m; short lab[NM], vert[NM], rem[NM]; ull h; };
 struct Mv { char kind; short g1, g2, pa, wa, pb, wb; int score; };
 unordered_set<ull> dead; struct St; 
-vector<Mv> chain; St deepest; int deepM = 0; double wt[NM]; double wmax = 1; int chainLast = -1; int ENDK = -1; int PCAP = 1000;
+vector<Mv> chain; St deepest; int deepM = 0; double wt[NM]; double wmax = 1; int chainLast = -1; int ENDK = -1; bool COUNT = false; unordered_set<ull> finals; int PCAP = 1000;
 
 bool graceful(const St &s) {
     static char seen[NM]; memset(seen, 0, s.m + 2);
@@ -91,7 +91,7 @@ long potential(const St &s) {
     return tot;
 }
 bool dfs(const St &s, int depth) {
-    if (s.m == n - 1) return true;
+    if (s.m == n - 1) { if (COUNT) { finals.insert(s.h); return false; } return true; }
     if (dead.count(s.h)) return false;
     nodes++; maxdepth = max(maxdepth, depth); if (s.m > deepM) { deepM = s.m; deepest = s; }
     if (nodes > nodeLimit || ((nodes & 1023) == 0 && el() > CAP)) { cut_ = true; return false; }
@@ -127,15 +127,15 @@ bool dfs(const St &s, int depth) {
 }
 int main(int argc, char **argv) {
     CAP = atof(argv[1]); W = atoi(argv[2]); HEUR = atoi(argv[3]); ull seed = argc > 4 ? atoll(argv[4]) : 7; string cdir = argc > 5 ? argv[5] : "";
-    if (getenv("ENDK")) ENDK = atoi(getenv("ENDK")); if (getenv("PCAP")) PCAP = atoi(getenv("PCAP")); rng.seed(seed); for (auto &r : zob) for (auto &x : r) x = rng();
+    if (getenv("ENDK")) ENDK = atoi(getenv("ENDK")); if (getenv("PCAP")) PCAP = atoi(getenv("PCAP")); COUNT = getenv("COUNT") != nullptr; rng.seed(seed); for (auto &r : zob) for (auto &x : r) x = rng();
     string line;
     while (getline(cin, line)) { istringstream is(line); string tag; is >> tag; vector<pair<int,int>> E; int u, v; n = 0;
         while (is >> u >> v) { E.push_back({u, v}); n = max(n, max(u, v) + 1); }
         for (int i = 0; i < n; i++) adj[i].clear(); for (auto &e : E) { adj[e.first].push_back(e.second); adj[e.second].push_back(e.first); }
-        dead.clear(); deepM = 0; for (int i = 0; i < n; i++) wt[i] = 0; wmax = 1; T0 = chrono::steady_clock::now(); nodes = 0; maxdepth = 0; long total = 0; int restarts = 0; bool built = false, exhausted = false; long lim = 2000;
+        dead.clear(); finals.clear(); deepM = 0; for (int i = 0; i < n; i++) wt[i] = 0; wmax = 1; T0 = chrono::steady_clock::now(); nodes = 0; maxdepth = 0; long total = 0; int restarts = 0; bool built = false, exhausted = false; long lim = 2000;
         St s0; pair<int,int> se;
         bool EXACT = getenv("EXACT") != nullptr; size_t ei = 0;
-        while (el() < CAP) { if (EXACT) { if (ei == E.size()) { exhausted = true; break; } se = E[ei++]; lim = LONG_MAX / 4; } else { se = E[rng() % E.size()]; if (rng() & 1) swap(se.first, se.second); }
+        while (el() < CAP) { if (EXACT) { if (ei == 2 * E.size()) { exhausted = true; break; } se = E[ei / 2]; if (ei & 1) swap(se.first, se.second); ei++; lim = LONG_MAX / 4; } else { se = E[rng() % E.size()]; if (rng() & 1) swap(se.first, se.second); }
             // subtree sizes seen from the seed edge (used only for ordering)
             { vector<int> par(n, -1), order; order.push_back(se.first); par[se.first] = se.first; for (size_t i = 0; i < order.size(); i++) for (int y : adj[order[i]]) if (par[y] < 0) { par[y] = order[i]; order.push_back(y); }
               for (int i = 0; i < n; i++) sub_[i] = 1; for (int i = n - 1; i > 0; i--) sub_[par[order[i]]] += sub_[order[i]]; }
@@ -146,6 +146,7 @@ int main(int argc, char **argv) {
             if (r) { built = true; break; }
             if (EXACT && cut_) break;
             lim = lim + lim / 4; }
+        if (COUNT) printf("%s finals=%zu\n", tag.c_str(), finals.size());
         printf("%s n=%d W=%d H=%d status=%s time=%.2f nodes=%ld restarts=%d maxdepth=%d\n", tag.c_str(), n, W, HEUR, built ? "built" : (exhausted ? "exhausted" : "cap"), el(), total, restarts, maxdepth); fflush(stdout);
         if (!built && getenv("DUMP")) { const St &d = deepest; int m = d.m; brackets(d); printf("  deepest m=%d\n  labels(vertex:rem):", m);
             for (int z = 0; z <= m; z++) printf(" %d%s", d.rem[d.vert[z]], ""); printf("\n  usable gaps (g,r,recvL rem,recvR rem):");
