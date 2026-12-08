@@ -28,10 +28,13 @@ button svg{width:20px;height:20px}
 .lbl.len{paint-order:stroke;stroke:var(--bg);stroke-width:5px;font-weight:600}
 .lbl.dup{fill:var(--bad)}
 button.on{background:var(--ink);color:var(--bg)}
+#ed{position:absolute;transform:translate(-50%,-50%);width:9em;font:16px ui-sans-serif,system-ui,sans-serif;padding:6px 8px;border:2px solid var(--new);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center;outline:none}
+.write svg#s{cursor:text}
 .ghost{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:3 5}
 </style>
 <div id="wrap">
   <div id="tools">
+    <button id="pen" aria-label="write labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></button>
     <button id="lab" aria-label="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></button>
     <button id="undo" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12"/></svg></button>
     <button id="clear" aria-label="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -65,14 +68,14 @@ function render(){
   const txt=(x,y,t,c)=>{const e=el('text',{class:'lbl '+(c||''),x,y,'font-size':fs},LB);e.textContent=t};
   for(const e of edges){const a=idx(e[0]),b=idx(e[1]),lo=Math.min(a,b),hi=Math.max(a,b),xa=rx(lo),xb=rx(hi),r=(xb-xa)/2,dup=cnt[hi-lo]>1;
     el('path',{class:'arc'+(dup?' dup':''),d:`M${xa} ${RY}A${r} ${r} 0 0 1 ${xb} ${RY}`},arcs);
-    const A=nodes[a],B=nodes[b];if(showLab){txt((xa+xb)/2,RY-r,hi-lo,'len'+(dup?' dup':''));txt((A.fx+B.fx)/2,(A.fy+B.fy)/2,hi-lo,'len'+(dup?' dup':''))}
+    const A=nodes[a],B=nodes[b];const lt=e[2]||(showLab?hi-lo:null);if(lt!==null){txt((xa+xb)/2,RY-r,lt,'len'+(dup?' dup':''));txt((A.fx+B.fx)/2,(A.fy+B.fy)/2,lt,'len'+(dup?' dup':''))}
     el('line',{class:'edge'+(dup?' dup':''),x1:A.fx,y1:A.fy,x2:B.fx,y2:B.fy},document.getElementById('edges'))}
   const bw=Math.min(26,640/Math.max(n-1,1));
-  for(let k=1;k<n;k++){const c=cnt[k]||0;el('rect',{class:'box'+(c===1?' one':c>1?' dup':''),x:500+(k-1-(n-1)/2)*bw+2,y:showLab?698:680,width:bw-4,height:Math.min(bw-4,22),rx:3},boxes)}
+  for(let k=1;k<n;k++){const c=cnt[k]||0;el('rect',{class:'box'+(c===1?' one':c>1?' dup':''),x:500+(k-1-(n-1)/2)*bw+2,y:(showLab||nodes.some(v=>v.label))?698:680,width:bw-4,height:Math.min(bw-4,22),rx:3},boxes)}
   nodes.forEach((v,i)=>{
     const cls='node'+(sel===v.id?' sel':hover===v.id?' hi':'');
     el('circle',{class:cls,cx:rx(i),cy:RY,r:sel===v.id||hover===v.id?11:9},rnodes);
-    if(showLab){txt(rx(i),RY+16+fs*.6,i);txt(v.fx,v.fy-14-fs*.6,i)}
+    const nt=v.label||(showLab?i:null);if(nt!==null){txt(rx(i),RY+16+fs*.6,nt);txt(v.fx,v.fy-14-fs*.6,nt)}
     const h=el('circle',{class:'hit',cx:rx(i),cy:RY,r:22},rnodes);h.dataset.id=v.id;h.dataset.kind='r';
     el('circle',{class:cls,cx:v.fx,cy:v.fy,r:sel===v.id||hover===v.id?12:10},fnodes);
     const g=el('circle',{class:'hit',cx:v.fx,cy:v.fy,r:22},fnodes);g.dataset.id=v.id;g.dataset.kind='f'});
@@ -84,14 +87,28 @@ function insertAt(x){snap();let g=0;nodes.forEach((v,i)=>{if(rx(i)<x)g=i+1});
 function toggle(a,b){if(a===b)return;snap();const i=edges.findIndex(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));if(i>=0)edges.splice(i,1);else edges.push([a,b]);render()}
 function remove(id){if(sel===id)sel=null;snap();nodes=nodes.filter(v=>v.id!==id);edges=edges.filter(e=>e[0]!==id&&e[1]!==id);render()}
 function near(p,kind){let best=null,bd=Math.max(28,24*scale());nodes.forEach((v,i)=>{for(const k of kind){const x=k==='r'?rx(i):v.fx,y=k==='r'?RY:v.fy,d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best={id:v.id,kind:k,x,y}}}});return best}
-let drag=null,press=null;
-S.addEventListener('pointerdown',ev=>{const p=pt(ev),h=near(p,['r','f']);S.setPointerCapture(ev.pointerId);
+let drag=null,press=null,writeMode=false;
+function nearEdge(p){let best=null,bd=Math.max(18,20*scale());for(const e of edges){const a=idx(e[0]),b=idx(e[1]),xa=rx(Math.min(a,b)),xb=rx(Math.max(a,b)),r=(xb-xa)/2;
+    if(p.y<=RY+6){const d=Math.abs(Math.hypot(p.x-(xa+xb)/2,p.y-RY)-r);if(d<bd){bd=d;best=e}}
+    const A=nodes[a],B=nodes[b],vx=B.fx-A.fx,vy=B.fy-A.fy,t=Math.max(0,Math.min(1,((p.x-A.fx)*vx+(p.y-A.fy)*vy)/(vx*vx+vy*vy||1))),d2=Math.hypot(p.x-A.fx-t*vx,p.y-A.fy-t*vy);
+    if(d2<bd){bd=d2;best=e}}return best}
+function closeEd(save){const i=document.getElementById('ed');if(!i)return;const t=i._t,v=i.value.trim();i._t=null;i.onblur=null;i.remove();if(!save||!t)return;
+  snap();if(t.node){const n=nodes.find(q=>q.id===t.node);if(n){if(v)n.label=v;else delete n.label}}
+  else{const e=edges.find(q=>(q[0]===t.e[0]&&q[1]===t.e[1]));if(e){if(v)e[2]=v;else e.length=2}}render()}
+function openEd(p,ev){closeEd(true);const h=near(p,['r','f']),e=h?null:nearEdge(p);if(!h&&!e)return;
+  const w=document.getElementById('wrap'),r=w.getBoundingClientRect(),i=document.createElement('input');i.id='ed';i.maxLength=24;i.setAttribute('aria-label','label');
+  i.value=h?(nodes[idx(h.id)].label||''):(e[2]||'');i._t=h?{node:h.id}:{e:[e[0],e[1]]};
+  i.style.left=Math.max(80,Math.min(r.width-80,ev.clientX-r.left))+'px';i.style.top=Math.max(24,ev.clientY-r.top-34)+'px';
+  i.onkeydown=k=>{if(k.key==='Enter')closeEd(true);if(k.key==='Escape')closeEd(false)};i.onblur=()=>closeEd(true);w.appendChild(i);i.focus();i.select()}
+S.addEventListener('pointerdown',ev=>{const p=pt(ev),h=near(p,['r','f']);
+  if(writeMode){ev.preventDefault();drag={mode:'write',p0:p};return}
+  S.setPointerCapture(ev.pointerId);
   if(!h){drag={mode:'bg',p0:p};return}
   drag={mode:h.kind==='f'&&!ev.shiftKey?'move':'link',id:h.id,x0:h.x,y0:h.y,p0:p,moved:false,pre:JSON.stringify({nodes,edges,nextId})};
   clearTimeout(press);const d0=drag;press=setTimeout(()=>{if(drag===d0&&!d0.moved){drag=null;remove(d0.id)}},650)});
 S.addEventListener('pointermove',ev=>{const p=pt(ev);
   if(!drag){const h=near(p,['r','f']),id=h?h.id:null;if(id!==hover){hover=id;render()}return}
-  if(drag.mode==='bg')return;
+  if(drag.mode==='bg'||drag.mode==='write')return;
   if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>Math.max(6,8*scale()))drag.moved=true;
   if(drag.mode==='move'&&drag.moved){const v=nodes[idx(drag.id)];
     const t=near(p,['f']);                          // dropping one free node on another links them
@@ -99,6 +116,7 @@ S.addEventListener('pointermove',ev=>{const p=pt(ev);
   if(drag.mode==='link')document.getElementById('rub').setAttribute('d',`M${drag.x0} ${drag.y0}L${p.x} ${p.y}`)});
 S.addEventListener('pointerup',ev=>{const p=pt(ev),d=drag;drag=null;document.getElementById('rub').setAttribute('d','');if(!d)return;
   clearTimeout(press);
+  if(d.mode==='write'){ev.preventDefault();openEd(d.p0,ev);return}
   if(d.mode==='bg'){if(Math.hypot(p.x-d.p0.x,p.y-d.p0.y)<Math.max(8,10*scale())){if(sel!==null){sel=null;render()}else insertAt(p.x)}return}
   if(!d.moved){if(sel===null){sel=d.id;render()}else if(sel===d.id){sel=null;render()}else{const a=sel;sel=null;toggle(a,d.id)}return}
   if(d.mode==='link'){const t=near(p,['r','f']);if(t)toggle(d.id,t.id)}
@@ -106,6 +124,8 @@ S.addEventListener('pointerup',ev=>{const p=pt(ev),d=drag;drag=null;document.get
     if(p.y>RY-40){const t=near({x:p.x,y:RY},['r']);const s=JSON.parse(d.pre).nodes.find(q=>q.id===d.id);v.fx=s.fx;v.fy=s.fy;if(t)toggle(d.id,t.id);else render()}
     else{let hit=null;nodes.forEach(w=>{if(w.id!==d.id&&Math.hypot(w.fx-p.x,w.fy-p.y)<22)hit=w});
       if(hit){const s=JSON.parse(d.pre).nodes.find(q=>q.id===d.id);v.fx=s.fx;v.fy=s.fy;hist.pop();toggle(d.id,hit.id)}}}});
+document.addEventListener('pointerdown',e=>{if(e.target.id!=='ed')closeEd(true)},true);
+document.getElementById('pen').onclick=()=>{writeMode=!writeMode;sel=null;closeEd(true);document.getElementById('pen').classList.toggle('on',writeMode);document.getElementById('wrap').classList.toggle('write',writeMode);render()};
 document.getElementById('lab').onclick=()=>{showLab=!showLab;try{localStorage.setItem('lab',showLab?'1':'0')}catch(e){}render()};
 S.addEventListener('pointercancel',()=>{clearTimeout(press);drag=null;document.getElementById('rub').setAttribute('d','')});
 addEventListener('resize',render);

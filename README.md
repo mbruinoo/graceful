@@ -2532,6 +2532,18 @@ above are new as graceful trees has not been checked against the literature:
 equal-leg spiders are known to be graceful (Bahls–Lake–Wertheim), spiders
 with legs of two very different lengths in general are not.
 
+**Diameter 4: the classical chain labelling is buildable (Theorem CH).** (**Proved**; argument
+`src/attack2/explore/transfer2/PROOF.txt`; referees `referee_CH_A`, `referee_CH_B` found no gap.) Take a diameter-4 tree whose
+centre `c` has odd degree, `c` at 0, centre neighbours at `n, 1, n−1, 2, …` (arms outermost), and let each arm vertex keep any
+subset of the pool and pass on a remainder symmetric about the next transfer centre (the alternating transfer chain used for
+diameter 4 by Zhao 1989 and Hrnčiar–Haviar 2001; that their exact choices lie in this class was not checked against the
+papers). Then the labelling is buildable with `c` at 0: remove arm leaves in increasing `K(z) = |r_z − (n − τ_z)/2|`, where
+`r_z` is the leaf's bracket length and `τ_z` the step at which it was kept. The proof is the band lemma plus the fact that
+the pool's centre of symmetry drops by ½ each step. Not covered: even centre degree; placements halfway through moving a pool
+(Observation only, `explore/transfer/inter.out`). *Fails*: "a pair transfer keeps buildability" (m = 7:
+`0-7 1-7 2-7 3-4 3-6 3-7 5-7`, move 2 and 5 from 7 to 0). *Observation*: diameter-5 chain labellings (a reconstruction) were
+buildable for 100 of 100 random trees on 40–97 vertices (`explore/transfer/REPORT.md`).
+
 **Two leaves at once (move D).** Insert two new points on the rail together and hang one new leaf on each.
 *Lemma IC2* (**Proved**; `src/attack2/explore/legmove/PROOF_IC2.txt`; referees `referee_ic2_A`, `referee_ic2_B` each wrote
 the argument out independently and found no gap in the statement): give each old bracket the number 0, 1 or 2 of new points
