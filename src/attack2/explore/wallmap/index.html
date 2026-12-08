@@ -1,0 +1,111 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.wm { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--cds-gap-lg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.wm h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.wm h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm) 0; }
+.wm p { margin: 0; font-size: var(--cds-font-size-body); line-height: 1.5; }
+.wm .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.wm .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.wm .chart { position: relative; min-height: 420px; }
+.wm .chart svg { display: block; width: 100%; }
+.wm .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); max-width: 240px; }
+.wm .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.wm .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wm .sw { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.wm .sw.ok { background: var(--color-ok); } .wm .sw.warn { background: var(--color-warn); } .wm .sw.bad { background: var(--color-bad); }
+.wm .sw.ring { background: transparent; border: 2px solid var(--color-fg-muted); width: 8px; height: 8px; }
+.wm .rowlab { font-size: 12px; fill: var(--color-fg); }
+.wm .ticklab { font-size: 11px; fill: var(--cds-text-secondary); }
+.wm .tablewrap { overflow-x: auto; }
+.wm table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.wm th, .wm td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.wm td.num, .wm th.num { text-align: right; }
+.wm .st-Proved { color: var(--color-ok); } .wm .st-Fails { color: var(--color-bad); }
+</style>
+<div class="wm">
+  <div>
+    <h1 id="title">Wall Map</h1>
+    <p id="takeaway">At 100 vertices or more, <b data-draw="allbuilt" data-source="summary" data-field="all_built">—</b> of <b data-draw="bigprobes" data-source="summary" data-field="big">—</b> probes built every tree they were given and <b data-draw="nonebuilt" data-source="summary" data-field="none_built">—</b> built none; the rest built some.</p>
+    <p class="muted">Each dot is one probe: a rule or a search thrown at a batch of trees of one size. Position is the size of the trees, colour is how many were built leaf by leaf. "Not built" by a search means it ran out of time, not that the tree is impossible.</p>
+  </div>
+  <div class="card" id="map-card">
+    <h2 id="map-h">Where each rule holds and where it breaks, by tree size</h2>
+    <div class="legend">
+      <span><i class="sw ok"></i>all built</span><span><i class="sw warn"></i>some built</span><span><i class="sw bad"></i>none built</span>
+      <span><i class="sw" style="background:var(--color-fg-muted)"></i>a rule with no search</span><span><i class="sw ring"></i>a search with a time cap</span>
+    </div>
+    <div class="chart dash-skeleton" data-draw="map" data-source="probes"></div>
+  </div>
+  <div class="card" id="table-card">
+    <h2 id="table-h">Every probe</h2>
+    <div class="tablewrap">
+      <table data-source="probes" data-row-key="id" id="probe-table">
+        <thead><tr><th data-field="rule">Rule or search</th><th data-field="family">Trees</th><th data-field="size">Size</th><th class="num" data-field="tried">Tried</th><th class="num" data-field="built">Built</th><th data-field="status">Status of the rule</th><th data-field="source">File in the notebook</th></tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+dash.calc('summary', {
+  title: 'Probes at 100 vertices or more',
+  description: 'Counts of probes whose trees have at least 100 vertices: all, those that built every tree, those that built none.',
+  inputs: ['probes'],
+  fn: (probes) => {
+    const big = probes.filter((p) => +p.n >= 100);
+    return [{ big: big.length, all_built: big.filter((p) => +p.built === +p.tried).length, none_built: big.filter((p) => +p.built === 0).length }];
+  }
+});
+['allbuilt:all_built', 'bigprobes:big', 'nonebuilt:none_built'].forEach((s) => {
+  const [name, field] = s.split(':');
+  dash.draw(name, (el) => { const c = dash.data('summary'); el.textContent = c.status === 'ok' && c.data && c.data[0] ? String(c.data[0][field]) : '—'; });
+});
+const rateColor = (p) => (+p.built === +p.tried ? 'var(--color-ok)' : +p.built === 0 ? 'var(--color-bad)' : 'var(--color-warn)');
+dash.draw('map', (el) => {
+  const g = dash.data('probes');
+  if (g.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (g.status !== 'ok') { el.textContent = g.status === 'error' ? 'The probe list could not be loaded.' : '—'; return; }
+  const rows = g.data.map((p) => ({ ...p, n: +p.n, tried: +p.tried, built: +p.built }));
+  const groups = d3.groups(rows, (p) => p.rule + ' · ' + p.family);
+  const W = Math.max(el.clientWidth, 280), rowH = 46, top = 8, bottom = 30, left = 10, right = 22;
+  const H = top + groups.length * rowH + bottom;
+  const x = d3.scaleLog().domain([20, 3200]).range([left, W - right]);
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'For each rule or search, dots at the tree sizes it was tried on, coloured by how many trees were built');
+  const ticks = [25, 50, 100, 200, 500, 1000, 2500].filter((t, i) => W > 520 || i % 2 === 0);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'ticklab').attr('x', (d) => x(d)).attr('y', H - bottom + 16).attr('text-anchor', 'middle').text((d) => d + (d === ticks[ticks.length - 1] ? ' vertices' : ''));
+  const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+  const row = svg.append('g').selectAll('g').data(groups).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
+  row.append('text').attr('class', 'rowlab').attr('x', left).attr('y', 14).text((d) => d[0]);
+  row.append('line').attr('x1', left).attr('x2', W - right).attr('y1', 30).attr('y2', 30).style('stroke', 'var(--cds-chart-axis)');
+  row.selectAll('circle').data((d) => d[1]).join('circle').attr('cx', (p) => x(p.n)).attr('cy', 30).attr('r', 6.5)
+    .style('fill', (p) => (p.kind === 'search' ? 'var(--color-panel)' : rateColor(p))).style('stroke', (p) => rateColor(p)).style('stroke-width', 2.5)
+    .on('pointerenter pointermove', (ev, p) => {
+      const b = el.getBoundingClientRect(); tip.attr('hidden', null);
+      tip.node().replaceChildren();
+      const a = document.createElement('div'); a.style.fontWeight = '600'; a.textContent = p.built + ' of ' + p.tried + ' built';
+      const c = document.createElement('div'); c.textContent = p.family + ', ' + p.size;
+      const s = document.createElement('div'); s.textContent = p.rule + ' (' + p.status + ')';
+      tip.node().append(a, c, s);
+      const tx = Math.min(Math.max(ev.clientX - b.left + 12, 0), b.width - 250), ty = ev.clientY - b.top + 14;
+      tip.style('left', Math.max(tx, 0) + 'px').style('top', ty + 'px');
+    })
+    .on('pointerleave', () => tip.attr('hidden', ''));
+});
+dash.draw('rows', (tb) => {
+  const g = dash.data('probes');
+  tb.replaceChildren();
+  if (g.status !== 'ok') return;
+  for (const p of g.data) {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(p.id));
+    [['rule'], ['family'], ['size'], ['tried', 'num'], ['built', 'num'], ['status', 'st-' + p.status], ['source']].forEach(([f, cls]) => {
+      const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = p[f]; tr.append(td);
+    });
+    tb.append(tr);
+  }
+});
+</script>

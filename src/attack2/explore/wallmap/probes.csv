@@ -1,0 +1,38 @@
+id,rule,family,kind,n,size,tried,built,status,source
+p01,Band recipe,Equal arms,rule,180,up to 180 vertices,1446,1446,Proved,explore/arms/sweep.out
+p02,Band recipe,Equal arms,rule,1000,about 1000 vertices,7,7,Proved,explore/referee_arms_BR/sweep.out
+p03,Band recipe (even arms),Equal arms,rule,300,up to about 300 vertices,700,700,Proved,explore/referee_arms_BR/evenfix.out
+p04,Band recipe (even arms),Equal arms,rule,1000,up to about 1000 vertices,4,4,Proved,explore/referee_arms_BR/evenfix.out
+p05,Two-pointer walk,Unequal arms,rule,45,up to about 45 vertices,5145,5145,Proved,explore/band2/sweep_all.out
+p06,Two-pointer walk,Unequal arms,rule,250,random with 10 to 100 arms,160,160,Proved,explore/band2/sweep_rand.out
+p07,Two-pointer walk,Unequal arms,rule,1000,random with 30 to 100 big arms,60,60,Proved,explore/band2/sweep_rand.out
+p08,Two-pointer walk,Unequal arms,rule,2764,120 to 151 arms,4,4,Proved,explore/referee_band2_BX/big.out
+p09,Deal the same pattern,Unequal arms,rule,45,10 arms,20,0,Fails,explore/band2/deal.out
+p10,Deal the same pattern,Unequal arms,rule,135,30 arms,20,0,Fails,explore/band2/deal.out
+p11,Deal the same pattern,Unequal arms,rule,270,60 arms,20,0,Fails,explore/band2/deal.out
+p12,Search (30 s cap),Random leafy trees,search,25,25 vertices,24,24,Observation,explore/large2/leafy_summary.out
+p13,Search (30 s cap),Random leafy trees,search,30,30 vertices,24,24,Observation,explore/large2/leafy_summary.out
+p14,Search (30 s cap),Random leafy trees,search,40,40 vertices,24,22,Observation,explore/large2/leafy_summary.out
+p15,Search (30 s cap),Random leafy trees,search,50,50 vertices,24,18,Observation,explore/large2/leafy_summary.out
+p16,Search (30 s cap),Random leafy trees,search,80,80 vertices,12,8,Observation,explore/large2/leafy_summary.out
+p17,Leaf by leaf from one edge,Random thin trees,search,25,25 vertices,16,8,Observation,explore/large2/REPORT.md
+p18,Leaf by leaf from one edge,Random thin trees,search,30,30 vertices,16,4,Observation,explore/large2/REPORT.md
+p19,Leaf by leaf from one edge,Random thin trees,search,40,40 vertices,16,3,Observation,explore/large2/REPORT.md
+p20,Leaf by leaf from one edge,Uniform random trees,search,25,25 vertices,16,9,Observation,explore/large2/REPORT.md
+p21,Leaf by leaf from one edge,Uniform random trees,search,30,30 vertices,16,9,Observation,explore/large2/REPORT.md
+p22,Leaf by leaf from one edge,Uniform random trees,search,40,40 vertices,16,5,Observation,explore/large2/REPORT.md
+p23,One conveyor walking the tree,Random leafy lobsters,rule,50,50 vertices,12,3,Fails,explore/walk/REPORT.md
+p24,One conveyor walking the tree,Random leafy lobsters,rule,100,100 vertices,12,1,Fails,explore/walk/REPORT.md
+p25,One conveyor walking the tree,Random leafy lobsters,rule,200,200 vertices,12,1,Fails,explore/walk/REPORT.md
+p26,One conveyor walking the tree,Random leafy trees (any inside),rule,50,50 vertices,12,0,Fails,explore/walk/REPORT.md
+p27,One conveyor walking the tree,Random leafy trees (any inside),rule,100,100 vertices,12,1,Fails,explore/walk/REPORT.md
+p28,One conveyor walking the tree,Random leafy trees (any inside),rule,200,200 vertices,12,0,Fails,explore/walk/REPORT.md
+p29,Greedy second pass,Random leafy trees,rule,50,50 vertices,10,1,Fails,explore/walk/REPORT.md
+p30,Greedy second pass,Random leafy trees,rule,150,100 and 200 vertices,32,0,Fails,explore/walk/REPORT.md
+p31,Strand rule,Regular spiders of stars,rule,50,about 50 vertices,40,40,Conjecture,explore/walk/strand_sizes.out
+p32,Strand rule,Regular spiders of stars,rule,100,about 100 vertices,40,40,Conjecture,explore/walk/strand_sizes.out
+p33,Strand rule,Regular spiders of stars,rule,200,about 200 vertices,40,40,Conjecture,explore/walk/strand_sizes.out
+p34,Lobster rule,Regular lobsters,rule,50,50 vertices,80,80,Observation,explore/walk/REPORT.md
+p35,Lobster rule,Regular lobsters,rule,100,100 vertices,80,80,Observation,explore/walk/REPORT.md
+p36,Lobster rule,Regular lobsters,rule,200,200 vertices,80,80,Observation,explore/walk/REPORT.md
+p37,Classical labellings regrown leaf by leaf,Unequal arms,rule,69,up to 69 vertices,60,60,Observation,explore/lit7/REPORT.md
