@@ -1,0 +1,56 @@
+Block-zigzag D recipes: every 3-leg spider with two legs differing by at most 3 is built by D moves alone.
+Status: Observation (formula replayed from the definition, blockrule.py: a, b <= 40 for each d, and n up to 1,004).
+The argument below is written, not refereed; gaps are listed at the end.  d = 1 is dmove/spiderrule.py (three-block).
+
+Notation.  S(a, b, b+d), legs A (a), B (b), C (c = b+d), m = a+2b+d edges, centre K.  Legs are listed from the centre
+outwards.  "Zigzag from (u, v)" means u, v, u-1, v+1, u-2, ... or u, v, u+1, v-1, ... as written.
+
+The labellings (blockrule.py, lab0 / lab2 / lab3; lab1 = spiderrule.labelling):
+
+ d = 3:  K = b+1.
+   A = K+a, K+1, K+a-1, K+2, ...        (inner block [K+1, K+a], lengths a, a-1, ..., 1)
+   C = K+a+1, then 0, m, 1, m-1, ...    (one step of length a+1, then the outer zigzag: K+a+1, m, m-1, ...)
+   B = K+a+2, K-1, K+a+3, K-2, ...      (middle zigzag, lengths a+2, ..., a+b+1)
+ d = 2:  K = m - floor(a/2), L0 = ceil(a/2) - 1.
+   A = L0, K+1, L0-1, K+2, ...          (outer zigzag, lengths m-a+1, ..., m; tip at 0 or m)
+   B = L0+2, K-1, L0+3, K-2, ...        (middle zigzag, lengths m-a-1 down to c)
+   C = L0+1, L0+c, L0+c+1, L0+c-1, L0+c+2, ...   (one step of length m-a, one of c-1, then inner lengths 1..c-2)
+ d = 0:  K, L0 and A as for d = 2.
+   C = L0+1, K-1, L0+2, K-2, ...        (middle zigzag, lengths m-a down to b+1)
+   B = K-b, K-b-1, K-b+1, K-b-2, ...    (one step of length b, then inner lengths 1..b-1)
+
+Step 1 (graceful).  For each d the lengths are read off above and fill 1..m once (d = 3: A gives 1..a, C1 gives a+1,
+B gives a+2..a+b+1, C2 gives K+a+1 = a+b+2, the outer zigzag gives a+b+3..m).  The labels fill 0..m once: the two
+zigzags that share the bottom zone and the top zone meet exactly when floor(c/2) + floor(b/2) = b+1 (d = 3) or
+ceil(c/2) = ceil(b/2) + 1 (d = 2); both hold for every b.  d = 0: the middle zigzag C and the inner zigzag B meet
+at K-b +- ... by the same count.  (Written out for d = 3 and d = 2 in the coordinator notes of this run; d = 0 by the
+same count.)
+
+Step 2 (peel identity).  Delete the tips of B and C of lab_d(a, b) and close up the labels (every label above a
+deleted one drops by the number of deleted labels below it).  The result is exactly lab_d(a, b-1), same leg order,
+no mirror.  Reason: in every case the two tips are the innermost points of the two zigzags that end in the middle
+of the rail; deleting them shortens each zigzag by one step and the closing-up shifts the upper part of the rail
+down by 1 or 2, which is the change of K, m and L0 from (a, b) to (a, b-1).  (Checked symbolically by peelid.py for
+a, b <= 15 in all four cases: 210 of 210 "same".)
+Since deleting two leaves and closing up is the inverse of a D move (two new points at gaps g1 <= g2, gap rule
+z -> z + [z >= g1] + [z >= g2], one new leaf on each, both on old vertices), each peel step read forwards is a D move,
+and the placement before it is graceful by Step 1.
+
+Step 3 (base).  At b = 0 what is left is the path A-reversed, centre, rest of C.  It is a Rosa zigzag up to
+reversal and x -> m-x (peelid.py prints it: d=0 a=4: 4,0,3,1,2; d=2 a=4: 6,0,5,1,4,2,3; d=3 a=4: 3,4,2,5,1,6,0,7).
+Paths: Z(m) minus both ends, closed up, is the mirror of Z(m-2) (dmove/REPORT.md, pathrule.py, written, unrefereed),
+so the path is built by D from the edge 0-1 or the path 0-2-1.
+
+Conclusion.  S(x, y, z) is D-buildable from one edge / 0-2-1 whenever two of its legs differ by 0, 1, 2 or 3:
+call those two legs B, C (shorter first) and the third A; any a >= 1, b >= 1 (a may be longer or shorter than b).
+
+Known gaps.
+ (G1) Step 1 and Step 2 are index checks; Step 2 is verified by computer for a, b <= 15 (and replayed to n ~ 1000)
+      but not written out case by case (parities of a and b change which zone a tip is in).  Needs two referees.
+ (G2) Step 3 relies on the path zigzag statement, itself written but unrefereed.
+ (G3) d = 4 has no formula: D builds of S(a, b, b+4) exist for every n <= 55 (exhaustive), but the R1 schedule
+      (path, then B and C together) fails for many of them and the builds found have defects in the inner zigzag.
+
+What this does NOT give.  No recipe for spiders whose three legs pairwise differ by >= 4.  "D-co-growth" of a pair
+after the block phase (A and C together) stalls after 1-4 steps (EXPECTED.txt Y11), and the L + D builds of the
+D-failures need between 1 and >= 3 L steps with no visible pattern; see REPORT in the hand-back.
