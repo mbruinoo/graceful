@@ -1,0 +1,20 @@
+\documentclass[tikz,border=8pt]{standalone}
+\definecolor{bad}{RGB}{200,40,40}
+\tikzset{
+  dot/.style={circle, fill=black, minimum size=2.6mm, inner sep=0pt},
+  vertex/.style={circle, draw, thick, fill=white, minimum size=7.5mm, inner sep=0pt, font=\large},
+  edge/.style={thick}, badedge/.style={very thick, bad},
+  diff/.style={midway, fill=white, inner sep=2pt, font=\large},
+  ttl/.style={font=\Large},
+}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-0.70,-1.30) rectangle (4.70,0.70);
+\draw[edge] (0.00,0.00) -- (2.00,0.00);
+\draw[edge] (2.00,0.00) -- (4.00,0.00);
+\node[vertex] at (0.00,0.00) {};
+\node[vertex] at (2.00,0.00) {};
+\node[vertex] at (4.00,0.00) {};
+\node[font=\large] at (2.0,-1.0) {3 nodes};
+\end{tikzpicture}
+\end{document}

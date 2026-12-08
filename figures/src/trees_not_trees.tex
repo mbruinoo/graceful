@@ -1,0 +1,153 @@
+\documentclass[tikz,border=8pt]{standalone}
+\definecolor{bad}{RGB}{200,40,40}
+\tikzset{
+  dot/.style={circle, fill=black, minimum size=2.6mm, inner sep=0pt},
+  vertex/.style={circle, draw, thick, fill=white, minimum size=7.5mm, inner sep=0pt, font=\large},
+  edge/.style={thick}, badedge/.style={very thick, bad},
+  diff/.style={midway, fill=white, inner sep=2pt, font=\large},
+  ttl/.style={font=\Large},
+}
+\begin{document}
+\begin{tikzpicture}
+\useasboundingbox (-0.60,-4.30) rectangle (13.60,1.50);
+\node[ttl] at (3.2,1.0) {Trees};
+\node[ttl] at (9.8,1.0) {Not Trees};
+\draw[edge] (3.20,0.00) -- (2.05,-1.25);
+\draw[edge] (3.20,0.00) -- (4.35,-1.25);
+\draw[edge] (2.05,-1.25) -- (1.48,-2.50);
+\draw[edge] (2.05,-1.25) -- (2.62,-2.50);
+\draw[edge] (4.35,-1.25) -- (3.78,-2.50);
+\draw[edge] (4.35,-1.25) -- (4.92,-2.50);
+\node[dot] at (1.48,-2.50) {};
+\node[dot] at (2.62,-2.50) {};
+\node[dot] at (2.05,-1.25) {};
+\node[dot] at (3.78,-2.50) {};
+\node[dot] at (4.92,-2.50) {};
+\node[dot] at (4.35,-1.25) {};
+\node[dot] at (3.20,0.00) {};
+\draw[badedge] (9.80,0.00) -- (8.65,-1.25);
+\draw[badedge] (9.80,0.00) -- (10.95,-1.25);
+\draw[edge] (8.65,-1.25) -- (8.08,-2.50);
+\draw[badedge] (8.65,-1.25) -- (9.23,-2.50);
+\draw[badedge] (10.95,-1.25) -- (10.38,-2.50);
+\draw[edge] (10.95,-1.25) -- (11.53,-2.50);
+\node[dot] at (8.08,-2.50) {};
+\node[dot] at (9.23,-2.50) {};
+\node[dot] at (8.65,-1.25) {};
+\node[dot] at (10.38,-2.50) {};
+\node[dot] at (11.53,-2.50) {};
+\node[dot] at (10.95,-1.25) {};
+\node[dot] at (9.80,0.00) {};
+\draw[badedge] (9.23,-2.50) -- (10.38,-2.50);
+\node[dot] at (8.08,-2.50) {};
+\node[dot] at (9.23,-2.50) {};
+\node[dot] at (8.65,-1.25) {};
+\node[dot] at (10.38,-2.50) {};
+\node[dot] at (11.53,-2.50) {};
+\node[dot] at (10.95,-1.25) {};
+\node[dot] at (9.80,0.00) {};
+\end{tikzpicture}
+\begin{tikzpicture}
+\useasboundingbox (-0.60,-4.30) rectangle (13.60,1.50);
+\node[ttl] at (3.2,1.0) {Trees};
+\node[ttl] at (9.8,1.0) {Not Trees};
+\draw[edge] (3.20,0.00) -- (3.20,-1.25);
+\draw[edge] (3.20,-1.25) -- (2.62,-2.50);
+\draw[edge] (2.62,-2.50) -- (2.62,-3.75);
+\draw[edge] (3.20,-1.25) -- (3.77,-2.50);
+\node[dot] at (2.62,-3.75) {};
+\node[dot] at (2.62,-2.50) {};
+\node[dot] at (3.77,-2.50) {};
+\node[dot] at (3.20,-1.25) {};
+\node[dot] at (3.20,0.00) {};
+\draw[badedge] (9.51,0.00) -- (8.65,-1.25);
+\draw[badedge] (9.51,0.00) -- (10.38,-1.25);
+\draw[edge] (8.65,-1.25) -- (8.65,-2.50);
+\draw[edge] (10.38,-1.25) -- (9.80,-2.50);
+\draw[edge] (10.38,-1.25) -- (10.95,-2.50);
+\node[dot] at (8.65,-2.50) {};
+\node[dot] at (8.65,-1.25) {};
+\node[dot] at (9.80,-2.50) {};
+\node[dot] at (10.95,-2.50) {};
+\node[dot] at (10.38,-1.25) {};
+\node[dot] at (9.51,0.00) {};
+\draw[badedge] (8.65,-1.25) -- (10.38,-1.25);
+\node[dot] at (8.65,-2.50) {};
+\node[dot] at (8.65,-1.25) {};
+\node[dot] at (9.80,-2.50) {};
+\node[dot] at (10.95,-2.50) {};
+\node[dot] at (10.38,-1.25) {};
+\node[dot] at (9.51,0.00) {};
+\end{tikzpicture}
+\begin{tikzpicture}
+\useasboundingbox (-0.60,-4.30) rectangle (13.60,1.50);
+\node[ttl] at (3.2,1.0) {Trees};
+\node[ttl] at (9.8,1.0) {Not Trees};
+\draw[edge] (3.20,0.00) -- (0.33,-1.25);
+\draw[edge] (3.20,0.00) -- (1.48,-1.25);
+\draw[edge] (3.20,0.00) -- (2.62,-1.25);
+\draw[edge] (3.20,0.00) -- (3.77,-1.25);
+\draw[edge] (3.20,0.00) -- (4.92,-1.25);
+\draw[edge] (3.20,0.00) -- (6.08,-1.25);
+\node[dot] at (0.33,-1.25) {};
+\node[dot] at (1.48,-1.25) {};
+\node[dot] at (2.62,-1.25) {};
+\node[dot] at (3.77,-1.25) {};
+\node[dot] at (4.92,-1.25) {};
+\node[dot] at (6.08,-1.25) {};
+\node[dot] at (3.20,0.00) {};
+\draw[badedge] (9.80,0.00) -- (8.65,-1.25);
+\draw[badedge] (9.80,0.00) -- (9.80,-1.25);
+\draw[edge] (9.80,0.00) -- (10.95,-1.25);
+\draw[badedge] (8.65,-1.25) -- (8.65,-2.50);
+\draw[badedge] (9.80,-1.25) -- (9.80,-2.50);
+\draw[edge] (10.95,-1.25) -- (10.95,-2.50);
+\node[dot] at (8.65,-2.50) {};
+\node[dot] at (8.65,-1.25) {};
+\node[dot] at (9.80,-2.50) {};
+\node[dot] at (9.80,-1.25) {};
+\node[dot] at (10.95,-2.50) {};
+\node[dot] at (10.95,-1.25) {};
+\node[dot] at (9.80,0.00) {};
+\draw[badedge] (8.65,-2.50) -- (9.80,-2.50);
+\node[dot] at (8.65,-2.50) {};
+\node[dot] at (8.65,-1.25) {};
+\node[dot] at (9.80,-2.50) {};
+\node[dot] at (9.80,-1.25) {};
+\node[dot] at (10.95,-2.50) {};
+\node[dot] at (10.95,-1.25) {};
+\node[dot] at (9.80,0.00) {};
+\end{tikzpicture}
+\begin{tikzpicture}
+\useasboundingbox (-0.60,-4.30) rectangle (13.60,1.50);
+\node[ttl] at (3.2,1.0) {Trees};
+\node[ttl] at (9.8,1.0) {Not Trees};
+\draw[edge] (3.49,0.00) -- (2.62,-1.25);
+\draw[edge] (3.49,0.00) -- (4.35,-1.25);
+\draw[edge] (2.62,-1.25) -- (2.05,-2.50);
+\draw[edge] (2.62,-1.25) -- (3.20,-2.50);
+\draw[edge] (3.20,-2.50) -- (3.20,-3.75);
+\draw[edge] (4.35,-1.25) -- (4.35,-2.50);
+\draw[edge] (4.35,-2.50) -- (4.35,-3.75);
+\node[dot] at (2.05,-2.50) {};
+\node[dot] at (3.20,-3.75) {};
+\node[dot] at (3.20,-2.50) {};
+\node[dot] at (2.62,-1.25) {};
+\node[dot] at (4.35,-3.75) {};
+\node[dot] at (4.35,-2.50) {};
+\node[dot] at (4.35,-1.25) {};
+\node[dot] at (3.49,0.00) {};
+\draw[badedge] (9.80,0.15) -- (8.41,-0.65);
+\draw[badedge] (8.41,-0.65) -- (8.41,-2.25);
+\draw[badedge] (8.41,-2.25) -- (9.80,-3.05);
+\draw[badedge] (9.80,-3.05) -- (11.19,-2.25);
+\draw[badedge] (11.19,-2.25) -- (11.19,-0.65);
+\draw[badedge] (11.19,-0.65) -- (9.80,0.15);
+\node[dot] at (9.80,0.15) {};
+\node[dot] at (8.41,-0.65) {};
+\node[dot] at (8.41,-2.25) {};
+\node[dot] at (9.80,-3.05) {};
+\node[dot] at (11.19,-2.25) {};
+\node[dot] at (11.19,-0.65) {};
+\end{tikzpicture}
+\end{document}
