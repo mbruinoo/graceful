@@ -1,0 +1,42 @@
+Expectations, written before each computation (results appended after).
+
+E1 (obvious deal recipes, step 1).  Arms sorted by size, copy j holds the arms with s_i > j, each copy
+the word T..T B..B as in arms/recipe.py, several top/bottom choices.  Expect: gracefulness breaks
+already at small k for every unequal vector (copies of different sizes no longer tile the length
+blocks J_h), so no shape survives at k = 10.  The only hope is vectors that are "almost equal".
+E1 result (deal.out): as expected; all 32 variants are not graceful for every one of 60 random vectors
+(k = 10, 30, 60, sizes 1..6) and for near-equal vectors (one to three arms of 4 among 3s).
+
+E2 (CP-SAT band search, step 2).  Model: positions x diagonals, graceful, (i), (ii), chain written
+pairwise.  Expect band placements to exist for most random unequal vectors at k = 5..8 (the equal case
+had 12 solutions at k = 5, s = 2, so there is slack), with p close to k/2; expect solve times to blow
+up somewhere around N = 100.
+E2 result (bandsat.py; bigsat.out): band placements found for every vector tried at k = 1..8 (all
+p tried) but CP-SAT needs ~20 s per p already at k = 12 (N ~ 40); p = 1 infeasible, p = 2 found, in
+3 of 3 random vectors at k = 12.  Solutions put the two largest arms in a 2-label bottom block.
+The pairwise chain encoding does not scale: switched from searching to the seam walk below.
+
+E3 (seam walk).  Observation from Lemma IC: after feeding a receiver at a usable gap, BOTH gaps beside
+the new point are usable; the fed receiver stays, the other receiver moves one label down (one gap) or
+up (other gap).  In a band star (c at 0) the receivers are a bottom label b and a top label t, so a
+build is a walk of two pointers: feed top t -> b moves +-1; feed bottom b -> t moves +-1.  Abstract
+search (walkbrute.py) at beta = 1 on the parity class "even number of odd arms, odd number of even
+arms" (where a monotone staircase is blocked by a parity count): expect walks to exist.
+Result: walks found for (2), (1,1,2), (2,2,2), (1,3,2), (3,3,4), (1,1,1,1,2), (2,2,2,2,2).  The
+monotone parity block is lifted because the last run may overshoot the block ends.
+
+E4 (explicit staircase recipe, recipe.py).  Staircase: b goes up, t goes down; turns alternate top/
+bottom; odd arms turn with run 1, even turn arms with run 2, the run of an even turn passes one label
+of the other block ("straight", filled by another even arm or a centre leaf), the last run may
+overshoot; all remaining leaves by back-and-forth excursions.  Cost in centre leaves = (#centre
+leaves used as straight fillers) + |rows used + 1 - columns used|.  Expect: cost <= 1 is always
+achievable, so every beta >= 1 vector is built; replay with a Lemma IC simulator plus the
+independent greedy-peel checker at k = 10, 30, 60, 100, sizes up to 6 and up to 30.
+E3/E4 results.  Staircase alone left beta = 1 vectors with no plan: first all even k = 2, then (after
+letting the last run reach inside the block) all even k = 3 and k = 7, i.e. O = 0, E = 3 mod 4.  A
+start gadget (one even arm at top label p+2, fed during an up-and-back of row 1) closes them.
+After that: every multiset k <= 7, sizes <= 6, beta = 1..3 built and verified (sweep_all.out, 1715
+per beta); plan exists for every multiset k <= 10, sizes <= 6 at beta = 1 (plancheck.out) and for
+every count pair O, E <= 40 (countgrid.out); random vectors k = 10, 30, 60, 100 (sizes <= 6, beta =
+1, 2, 20 each) and k = 30, 60, 100 (sizes <= 30, beta = 1, 3, 10 each) all built and verified
+(sweep_rand.out).  As expected, with one surprise: beta = 0 has a plan for only 1151 of 1715.

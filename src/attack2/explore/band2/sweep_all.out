@@ -1,0 +1,10 @@
+beta=0 sizes=(1, 1): NO PLAN
+beta=0 sizes=(1, 2): NO PLAN
+beta=0 sizes=(1, 3): NO PLAN
+beta=0 sizes=(1, 4): NO PLAN
+beta=0 sizes=(1, 5): NO PLAN
+beta=0 NO PLAN: 564 vectors
+beta=0 OK: 1151 vectors
+beta=1 OK: 1715 vectors
+beta=2 OK: 1715 vectors
+beta=3 OK: 1715 vectors

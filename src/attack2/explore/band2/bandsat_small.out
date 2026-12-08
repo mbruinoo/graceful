@@ -1,0 +1,39 @@
+beta=1 sizes=13526 p=0: INFEASIBLE 0.2s
+beta=1 sizes=13526 p=1: FOUND 0.1s crit=OK verify=OK
+   bot[5] top[.3621] word: T2 B1 T3 T2 B1 T3 T3 B1 T4 B1 T5 T4 T3 T3 T2 B1 T3
+beta=1 sizes=13526 p=2: FOUND 0.1s crit=OK verify=OK
+   bot[56] top[1.23] word: T3 B1 T4 B1 T4 B2 B2 T1 B2 B1 B1 T3 B2 B2 B2 B1 T4
+beta=1 sizes=13526 p=3: INFEASIBLE 0.0s
+beta=1 sizes=13526 p=4: INFEASIBLE 0.0s
+beta=1 sizes=13526 p=5: INFEASIBLE 0.0s
+beta=1 sizes=13526 p=6: INFEASIBLE 0.0s
+beta=1 sizes=41162 p=0: INFEASIBLE 0.0s
+beta=1 sizes=41162 p=1: FOUND 0.1s crit=OK verify=OK
+   bot[6] top[41.12] word: T2 T1 T1 B1 B1 B1 B1 T5 T4 B1 T5 T1 T1 B1
+beta=1 sizes=41162 p=2: FOUND 0.0s crit=OK verify=OK
+   bot[46] top[1.12] word: T3 B1 T1 B2 B2 B2 B2 T4 B2 T4 B2 B1 B1 B1
+beta=1 sizes=41162 p=3: INFEASIBLE 0.0s
+beta=1 sizes=41162 p=4: INFEASIBLE 0.0s
+beta=1 sizes=41162 p=5: INFEASIBLE 0.0s
+beta=1 sizes=41162 p=6: INFEASIBLE 0.0s
+beta=1 sizes=234561 p=0: INFEASIBLE 0.0s
+beta=1 sizes=234561 p=1: FOUND 0.3s crit=OK verify=OK
+   bot[5] top[.16432] word: T2 B1 T3 T3 T3 B1 T4 T4 B1 B1 T6 T5 T5 T5 B1 T6 T4 T4 T3 T3 T3
+beta=1 sizes=234561 p=2: FOUND 0.1s crit=OK verify=OK
+   bot[56] top[4312.] word: T3 B1 T4 T1 B2 B2 T1 B2 B1 T2 T2 T2 T1 B2 T1 B2 B2 B1 B1 B1 T4
+beta=1 sizes=234561 p=3: FOUND 0.1s crit=OK verify=OK
+   bot[65.] top[4321] word: T4 B1 T2 B1 T2 T1 B2 B2 T3 T1 T1 B2 B2 T3 T1 B2 B1 T2 B1 B1 B1
+beta=1 sizes=234561 p=4: INFEASIBLE 0.0s
+beta=1 sizes=234561 p=5: INFEASIBLE 0.0s
+beta=1 sizes=234561 p=6: INFEASIBLE 0.0s
+beta=1 sizes=234561 p=7: INFEASIBLE 0.0s
+beta=1 sizes=661123 p=0: INFEASIBLE 0.0s
+beta=1 sizes=661123 p=1: INFEASIBLE 0.4s
+beta=1 sizes=661123 p=2: FOUND 0.1s crit=OK verify=OK
+   bot[66] top[.1132] word: T3 B1 T4 B1 B1 T4 B2 B2 B1 T5 B1 T4 B2 B1 T5 B2 T2 B2 B2
+beta=1 sizes=661123 p=3: FOUND 0.1s crit=OK verify=OK
+   bot[361] top[61.2] word: T4 B1 T4 B2 T1 T1 B2 T1 T1 B3 B1 T2 T1 T1 B2 B2 B2 B2 B1
+beta=1 sizes=661123 p=4: INFEASIBLE 0.0s
+beta=1 sizes=661123 p=5: INFEASIBLE 0.0s
+beta=1 sizes=661123 p=6: INFEASIBLE 0.0s
+beta=1 sizes=661123 p=7: INFEASIBLE 0.0s
