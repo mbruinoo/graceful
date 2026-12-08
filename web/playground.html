@@ -36,7 +36,7 @@ button.on{background:var(--ink);color:var(--bg)}
     <button id="undo" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12"/></svg></button>
     <button id="clear" aria-label="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <svg id="s" viewBox="0 0 1000 720" role="img" aria-label="whiteboard">
+  <svg id="s" viewBox="0 0 1000 726" role="img" aria-label="whiteboard">
     <rect class="hit" id="bg" x="0" y="0" width="1000" height="720"/>
     <line id="rail" x1="40" y1="640" x2="960" y2="640"/>
     <g id="arcs"></g><g id="edges"></g><path id="rub" d=""/><g id="boxes"></g><g id="rnodes"></g><g id="fnodes"></g><g id="labels"></g>
@@ -68,7 +68,7 @@ function render(){
     const A=nodes[a],B=nodes[b];if(showLab){txt((xa+xb)/2,RY-r,hi-lo,'len'+(dup?' dup':''));txt((A.fx+B.fx)/2,(A.fy+B.fy)/2,hi-lo,'len'+(dup?' dup':''))}
     el('line',{class:'edge'+(dup?' dup':''),x1:A.fx,y1:A.fy,x2:B.fx,y2:B.fy},document.getElementById('edges'))}
   const bw=Math.min(26,640/Math.max(n-1,1));
-  for(let k=1;k<n;k++){const c=cnt[k]||0;el('rect',{class:'box'+(c===1?' one':c>1?' dup':''),x:500+(k-1-(n-1)/2)*bw+2,y:680,width:bw-4,height:Math.min(bw-4,22),rx:3},boxes)}
+  for(let k=1;k<n;k++){const c=cnt[k]||0;el('rect',{class:'box'+(c===1?' one':c>1?' dup':''),x:500+(k-1-(n-1)/2)*bw+2,y:showLab?698:680,width:bw-4,height:Math.min(bw-4,22),rx:3},boxes)}
   nodes.forEach((v,i)=>{
     const cls='node'+(sel===v.id?' sel':hover===v.id?' hi':'');
     el('circle',{class:cls,cx:rx(i),cy:RY,r:sel===v.id||hover===v.id?11:9},rnodes);
