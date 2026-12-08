@@ -1,0 +1,9 @@
+n=3 (tree, edge) pairs 2, failing 0
+n=4 (tree, edge) pairs 6, failing 0
+n=5 (tree, edge) pairs 12, failing 0
+n=6 (tree, edge) pairs 30, failing 0
+n=7 (tree, edge) pairs 66, failing 0
+n=8 (tree, edge) pairs 161, failing 0
+n=9 (tree, edge) pairs 376, failing 0
+n=10 (tree, edge) pairs 954, failing 0
+n=11 (tree, edge) pairs 2350, failing 0

@@ -1,0 +1,16 @@
+m=2 rooted 2 | least r (L or D0-short): {1: 2} | L only: {1: 2} | trees with an LD-buildable alpha placement: 1 of 1
+m=3 rooted 4 | least r (L or D0-short): {1: 4} | L only: {1: 4} | trees with an LD-buildable alpha placement: 2 of 2
+m=4 rooted 9 | least r (L or D0-short): {1: 8, 2: 1} | L only: {1: 8, 2: 1} | trees with an LD-buildable alpha placement: 3 of 3
+    first rooted trees needing r > 1: ['((())(()))']
+m=5 rooted 20 | least r (L or D0-short): {1: 17, 2: 3} | L only: {1: 17, 2: 3} | trees with an LD-buildable alpha placement: 6 of 6
+    first rooted trees needing r > 1: ['((())(())())', '((()())(()))']
+m=6 rooted 48 | least r (L or D0-short): {1: 42, 2: 6} | L only: {1: 38, 2: 10} | trees with an LD-buildable alpha placement: 10 of 11
+    first rooted trees needing r > 1: ['((()()())(()))', '((()())(()()))']
+m=7 rooted 115 | least r (L or D0-short): {1: 101, 2: 14} | L only: {1: 90, 2: 24, 3: 1} | trees with an LD-buildable alpha placement: 21 of 23
+    first rooted trees needing r > 1: ['(((()())(()())))', '((()()()())(()))']
+m=8 rooted 286 | least r (L or D0-short): {1: 258, 2: 26, 3: 2} | L only: {1: 220, 2: 57, 3: 8, 4: 1} | trees with an LD-buildable alpha placement: 42 of 47
+    first rooted trees needing r > 1: ['(((())())(()()()))', '((((())))(((()))))']
+    first rooted trees needing r > 2: ['((()())(()())(()))', '((()()())(()()()))']
+m=9 rooted 719 | least r (L or D0-short): {1: 648, 2: 65, 3: 6} | L only: {1: 563, 2: 141, 3: 15} | trees with an LD-buildable alpha placement: 95 of 106
+    first rooted trees needing r > 1: ['((((())))(())(())())', '((()()()()())(()()))']
+    first rooted trees needing r > 2: ['(((()))(()())(()()))', '(((()))(()()()())())']
