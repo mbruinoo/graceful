@@ -1,0 +1,37 @@
+Lemma IC2 (two points at once) and the end-gap corollary.
+Text assembled from the two referee reports (referee_ic2_A, referee_ic2_B), which wrote the same steps independently.
+
+Setup.  A placement P has labels 0..m and one bracket [lo_d, lo_d + d] for each length d = 1..m.  Gap g (0 <= g <= m+1) is the
+slot before old label g.  Insert two points at gaps g1 <= g2 (equal allowed).  Old label z moves to z + [z >= g1] + [z >= g2];
+the new points are X = g1 and Y = g2 + 1.  Bracket d straddles gap g when lo_d < g <= lo_d + d.  Let c_d in {0,1,2} be the
+number of the two gaps it straddles, and w = c_1 c_2 ... c_m the stretch word.
+
+Step 1.  The new length of bracket d is d + c_d.  (An old label moves up by the number of new gaps at or below it, so the
+bracket grows by the number of gaps strictly above its low end and at or below its high end.)
+
+(a) The new lengths are pairwise different  iff  w has the form 0^a (1 | 20)* 2^b.
+  Collisions.  d + c_d = e + c_e with d < e means e - d = c_d - c_e, which is 1 or 2.  Distance 1: "10" or "21".  Distance 2:
+  "2?0".  No collision at distance >= 3.  So: all different iff w contains none of "10", "21", "2?0".
+  Forcing the form.  Read left to right after the leading 0s.  After a 1 comes 1 or 2 (not 0: "10").  After a 2 comes 0 or 2
+  (not 1: "21").  After "20" comes 1 or 2 (not 0: "2?0" with ? = 0 ... i.e. "200").  After "22" only 2 can follow ("21" and
+  "220" are excluded).  So the word is: leading 0s, then blocks "1" and "20", then a tail of 2s.
+  Converse.  A word of that form contains none of the three patterns (direct check of adjacent and next-but-one letters).
+  a = number of leading 0s, b = number of trailing 2s; both are determined by w since every block ends in 1 or 0.
+
+(b) In that case the lengths missing from 1..m+2 are a+1 and m-b+2, and a+1 < m-b+2.
+  Lengths 1..a stay.  A block "1" at position d goes to d+1.  A block "20" at d, d+1 goes to {d+2, d+1}.  So positions
+  a+1..m-b fill a+2..m-b+1.  The tail goes to m-b+3..m+2.  Missing: a+1 and m-b+2; they differ because a + b <= m.
+
+(c) Hang a new leaf on X and a new leaf on Y, each on an old vertex.  The result is graceful iff (a) holds and the two new
+  bracket lengths are {a+1, m-b+2}, either way round.  (Immediate from (a), (b).)
+  Remark: (a), (b) hold for any m brackets with lengths 1..m; only "the result is a tree" uses that P is a tree.
+
+Corollary (end gaps).  A two-leaf move with a point at gap 0 or gap m+1 is two single-leaf insertions in a row.
+  Length m+2 must join final positions 0 and m+2.
+  g2 = m+1 (Y = m+2): if g1 = 0 both ends are new points, so no move exists.  Otherwise position 0 is old label 0, and Y hangs
+  on it.  Removing Y leaves the single insertion of X at gap g1 with lengths 1..m+1: graceful.  Then Y is an end insertion.
+  g1 = 0, g2 <= m (X = 0): X hangs on old label m (now at m+2).  Removing X and shifting down by one leaves the single insertion
+  of Y at gap g2 with lengths 1..m+1.  Then X is an end insertion.
+
+Not proved: that every gap pair of the form other than (0, m+1) admits a hanging (Observation: all placements m <= 8, random
+samples to m = 50; referee_ic2_A/nod.out).

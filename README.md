@@ -2532,6 +2532,22 @@ above are new as graceful trees has not been checked against the literature:
 equal-leg spiders are known to be graceful (Bahls–Lake–Wertheim), spiders
 with legs of two very different lengths in general are not.
 
+**Two leaves at once (move D).** Insert two new points on the rail together and hang one new leaf on each.
+*Lemma IC2* (**Proved**; `src/attack2/explore/legmove/PROOF_IC2.txt`; referees `referee_ic2_A`, `referee_ic2_B` each wrote
+the argument out independently and found no gap in the statement): give each old bracket the number 0, 1 or 2 of new points
+it straddles and read these numbers by length, `1..m`. The stretched lengths are all different exactly when the word is
+`0^a (1 | 20)* 2^b`; the two free lengths are then `a+1` and `m−b+2`, and the two new brackets must take them (either way
+round). Lemma IC is the one-point case `0^a 1^b`. *Corollary* (**Proved**, same file): a D move using an end gap is two
+single-leaf insertions in a row, so every D move that is not is interior–interior.
+*Observation* (`explore/legmove`, `lfind.cpp`, replayed by `verify.py`): D alone builds every tree on `n ≤ 17` from one edge
+(`n` even) or the path 0–2–1 (`n` odd), including the 1,514 trees on 12–17 vertices with no buildable placement. Samples of
+16 trees: thin `n = 30, 40, 50` 16 each, thin `n = 100` 9 (search cap), uniform 40 16, leafy 50 16, leafy 80 15.
+*Conjecture D*: every tree is built by D moves from one edge or 0–2–1. It implies the Graceful Tree Conjecture. Literature:
+two web searches only; Gallian's survey not yet checked. No analogue of the conveyor (Lemma C) is known for D: feeding the
+same two leaves again works in 2,064 of 4,652 two-gap moves at `m ≤ 6`.
+*Fails*: subdividing an edge with the new point inside its bracket (never graceful; `m ≤ 7` and a hand argument);
+"L + pendant 2-path" builds 14 of 16 thin trees at `n = 30` with 2 provably impossible.
+
 ## 16. Results of the nine-line panel
 
 A multi-agent run attacked the problem along nine independent lines. Every

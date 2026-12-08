@@ -1,0 +1,14 @@
+m 1 placements 1 {'n': 6, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 5, 'form_but_noD': 1, 'endD': 6, 'cor_bad': 0, 'both_ends': 0}
+m 2 placements 2 {'n': 20, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 18, 'form_but_noD': 2, 'endD': 16, 'cor_bad': 0, 'both_ends': 0}
+m 3 placements 4 {'n': 60, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 56, 'form_but_noD': 4, 'endD': 44, 'cor_bad': 0, 'both_ends': 0}
+m 4 placements 12 {'n': 252, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 216, 'form_but_noD': 12, 'endD': 140, 'cor_bad': 0, 'both_ends': 0}
+m 5 placements 40 {'n': 1120, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 858, 'form_but_noD': 40, 'endD': 508, 'cor_bad': 0, 'both_ends': 0}
+m 6 placements 164 {'n': 5904, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 3938, 'form_but_noD': 164, 'endD': 2076, 'cor_bad': 0, 'both_ends': 0}
+m 7 placements 752 {'n': 33840, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 19248, 'form_but_noD': 752, 'endD': 9588, 'cor_bad': 0, 'both_ends': 0}
+m 8 placements 4020 {'n': 221100, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 106032, 'form_but_noD': 4020, 'endD': 49464, 'cor_bad': 0, 'both_ends': 0}
+random m 12 samples 40 {'n': 4200, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 853, 'form_but_noD': 40, 'endD': 352, 'cor_bad': 0, 'both_ends': 0}
+random m 20 samples 40 {'n': 10120, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 519, 'form_but_noD': 40, 'endD': 254, 'cor_bad': 0, 'both_ends': 0}
+random m 30 samples 40 {'n': 21120, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 239, 'form_but_noD': 40, 'endD': 136, 'cor_bad': 0, 'both_ends': 0}
+random m 50 samples 15 {'n': 20670, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 30, 'form_but_noD': 15, 'endD': 30, 'cor_bad': 0, 'both_ends': 0}
+random m 80 samples 15 {'n': 51045, 'crit_bad': 0, 'hole_bad': 0, 'hang_bad': 0, 'D': 0, 'form_but_noD': 0, 'endD': 0, 'cor_bad': 0, 'both_ends': 0}
+word-level bad 0

@@ -2367,3 +2367,4 @@ explore/legmove (handed back during this unit): move D = double-leaf insertion (
 Launched this unit: two referees for IC2 (opus, sonnet); fast D finder at 100-200 vertices (opus).
 Running: explore/transfer2 (chain step preserves band criterion -> diameter-4 chains buildable at all sizes?), explore/lobster2 (walk may feed its own inserted points).
 Next: IC2 referee verdicts; a class of placements closed under D (the conveyor's analogue); read transfer2 / lobster2; referee Theorem S + ruler lemma + single-leaf-move lemma; one-page explainer for the author.
+IC2 referees A (opus), B (sonnet): statement right, no gap; both wrote the missing steps (same steps); assembled in legmove/PROOF_IC2.txt; README §15 paragraph "Two leaves at once" (IC2 and end-gap corollary Proved; D-buildability Observation n <= 17; Conjecture D).
