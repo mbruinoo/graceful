@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 91** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 92** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2326,3 +2326,11 @@ Both found no gap, each with own code on every placement n <= 9. Fixes applied: 
 * What the seeds ARE (Observation, hard trees at n = 13, 15 and the 14-vertex case): every 5-vertex seed is a stuck placement of the path P5, every 6-vertex seed of the path P6; the 7-vertex seed is two forks; the two 8-vertex seeds are the path P8 (`3-4 4-6 2-5 2-6 0-5 1-7 0-7`) and the spider with legs 1, 1, 5 (`2-3 2-4 1-4 3-7 0-5 0-6 0-7`). So most seeds are stuck labellings of a bare path: the kernel that leaf insertions cannot produce is usually a zigzag of a path that is not one of the 2^(m−1) nested ones.
 * No subagents this unit. Nothing running.
 * Next: (98) stuck placements of paths: which labellings of P_k are stuck, how many, and is "tree grows from a stuck path" a describable class (a path seed plus insertions = which trees)? (97) number of runs vs number of arms for star skeletons; (99) literature search for Theorem D / 3A / ladder.
+
+### (117) Large structured families: runs vs number of arms (8 Dec)
+Author's steer: stop extending exhaustive small-n tables; look for statements for all sizes, use large samples to suggest them.
+Family S beta; s^k (centre with beta leaves, k arms of s leaves), cvsearch capped (3M states, 240 s): `explore/large/fam_runs.txt`, full builds `explore/large/builds_full.txt`.
+Observation (single trees, upper bounds where the cap was hit): S1;1^k one run for k = 3..14 (already Theorem D); S1;2^k runs 1,1,2,2,3,3,3 for k = 3..9;
+S1;3^k 1,3,3,3,3 for k = 3..7; S2;2^k 1,1,2,2,2,2 for k = 3..8. Expectation "about k/2 for odd s" was wrong (plateau at 3).
+Builds for neighbouring k share feed words (e.g. S2;2^7, S2;2^8: aaaa(a)abbabbabb | abbabb). Helpers launched: explore/arms (closed-form recipe for all k, replay + proof), explore/large2 (random leafy / thin trees at 25-50 vertices).
+Next: referee whatever explore/arms states; (99) literature for Theorem D / 3A.

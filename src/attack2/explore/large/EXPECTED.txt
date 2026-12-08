@@ -1,0 +1,4 @@
+Written before running (8 Dec). Family: centre with beta leaves and k equal arms of s leaves ("S beta; s^k").
+Question: least number of conveyor runs after a caterpillar seed, as k grows.
+Expected: for beta = 1 the number of runs grows with k, roughly like k/2 for odd s (3 runs at k = 4, s = 3), and is
+smaller for even s; for beta >= 2 it stays at 1 or 2 much longer. The exact search will run out of time around k = 6.
