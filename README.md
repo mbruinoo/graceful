@@ -2542,8 +2542,11 @@ single-leaf insertions in a row, so every D move that is not is interior–inter
 *Observation* (`explore/legmove`, `lfind.cpp`, replayed by `verify.py`): D alone builds every tree on `n ≤ 17` from one edge
 (`n` even) or the path 0–2–1 (`n` odd), including the 1,514 trees on 12–17 vertices with no buildable placement. Samples of
 16 trees: thin `n = 30, 40, 50` 16 each, thin `n = 100` 9 (search cap), uniform 40 16, leafy 50 16, leafy 80 15.
-*Conjecture D*: every tree is built by D moves from one edge or 0–2–1. It implies the Graceful Tree Conjecture. Literature:
-two web searches only; Gallian's survey not yet checked. No analogue of the conveyor (Lemma C) is known for D: feeding the
+*Conjecture D*: every tree is built by D moves from one edge or 0–2–1. It implies the Graceful Tree Conjecture. Literature
+(`src/attack2/explore/lit8/REPORT.md`): not found in Gallian's survey (29th ed., trees section), Edwards–Howard, Superdock, Van Bussel or
+2015–2026 arXiv. The one-leaf operation itself (open a gap, shift larger labels, add a leaf) is in print: Dagal–Hugo,
+arXiv:2105.01514 (Algorithm 3.1, no gracefulness result), and MathWorld "Graceful Tree Conjecture" credits it to E. Pegg Jr.
+(2026) with a one-step check through order 22; neither states a chain of steps with free choice of leaf, one or two at a time. No analogue of the conveyor (Lemma C) is known for D: feeding the
 same two leaves again works in 2,064 of 4,652 two-gap moves at `m ≤ 6`.
 *Fails*: subdividing an edge with the new point inside its bracket (never graceful; `m ≤ 7` and a hand argument);
 "L + pendant 2-path" builds 14 of 16 thin trees at `n = 30` with 2 provably impossible.
