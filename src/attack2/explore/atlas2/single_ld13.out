@@ -1,0 +1,42 @@
+== class LD
+ n= 2 s1: 0 of 1 placements have a non-receiver  | s2 fails for 0 trees  | s3 fails for 0 trees 
+ n= 3 s1: 0 of 2 placements have a non-receiver  | s2 fails for 0 trees  | s3 fails for 0 trees 
+ n= 4 s1: 0 of 4 placements have a non-receiver  | s2 fails for 0 trees  | s3 fails for 0 trees 
+ n= 5 s1: 0 of 12 placements have a non-receiver  | s2 fails for 0 trees  | s3 fails for 0 trees 
+ n= 6 s1: 0 of 40 placements have a non-receiver  | s2 fails for 0 trees  | s3 fails for 3 trees 0-1 0-2 0-3 0-4 4-5
+ n= 7 s1: 2 of 162 placements have a non-receiver Placement(m=6 D 0-5 0-6 1-4 2-6 3-4 4-6) non-receivers(labels) [2] | s2 fails for 0 trees  | s3 fails for 8 trees 0-1 0-2 0-3 0-4 0-5 0-6
+ n= 8 s1: 10 of 698 placements have a non-receiver Placement(m=7 D 0-3 0-4 0-6 0-7 1-2 2-7 5-7) non-receivers(labels) [3] | s2 fails for 0 trees  | s3 fails for 21 trees 0-1 0-2 0-3 0-4 0-5 0-6 0-7
+ n= 9 s1: 78 of 3308 placements have a non-receiver Placement(m=8 D 0-3 0-4 0-6 0-7 0-8 1-2 2-7 5-7) non-receivers(labels) [3] | s2 fails for 0 trees  | s3 fails for 44 trees 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8
+ n=10 s1: 662 of 16256 placements have a non-receiver Placement(m=9 D 0-1 0-3 0-4 0-5 0-6 0-8 0-9 2-9 5-7) non-receivers(labels) [3] | s2 fails for 0 trees  | s3 fails for 104 trees 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9
+ n=11 s1: 5532 of 84896 placements have a non-receiver Placement(m=10 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=12 s1: 50088 of 452586 placements have a non-receiver Placement(m=11 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=13 s1: 434552 of 2504156 placements have a non-receiver Placement(m=12 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 0-12 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=14 s1: 3357454 of 13964202 placements have a non-receiver Placement(m=13 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 0-12 0-13 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+== class D
+ n= 2 s1: 0 of 1 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 3 s1: 0 of 2 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 4 s1: 0 of 4 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 5 s1: 0 of 12 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 6 s1: 0 of 36 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 7 s1: 2 of 156 placements have a non-receiver Placement(m=6 D 0-5 0-6 1-4 2-6 3-4 4-6) non-receivers(labels) [2] | s2 fails for 0 trees 
+ n= 8 s1: 8 of 612 placements have a non-receiver Placement(m=7 D 0-3 0-4 0-6 0-7 1-2 2-7 5-7) non-receivers(labels) [3] | s2 fails for 0 trees 
+ n= 9 s1: 70 of 3060 placements have a non-receiver Placement(m=8 D 0-3 0-4 0-6 0-7 0-8 1-2 2-7 5-7) non-receivers(labels) [3] | s2 fails for 0 trees 
+ n=10 s1: 488 of 13842 placements have a non-receiver Placement(m=9 D 0-1 0-3 0-4 0-5 0-6 0-8 0-9 2-9 5-7) non-receivers(labels) [3] | s2 fails for 0 trees 
+ n=11 s1: 4514 of 75556 placements have a non-receiver Placement(m=10 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=12 s1: 36354 of 374440 placements have a non-receiver Placement(m=11 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=13 s1: 342656 of 2149108 placements have a non-receiver Placement(m=12 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 0-12 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=14 s1: 2432854 of 11232192 placements have a non-receiver Placement(m=13 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 0-12 0-13 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+== class L
+ n= 2 s1: 0 of 1 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 3 s1: 0 of 2 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 4 s1: 0 of 4 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 5 s1: 0 of 10 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 6 s1: 0 of 26 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 7 s1: 0 of 76 placements have a non-receiver  | s2 fails for 0 trees 
+ n= 8 s1: 4 of 224 placements have a non-receiver Placement(m=7 L+D 0-3 0-4 0-6 0-7 1-2 1-6 5-7) non-receivers(labels) [3] | s2 fails for 0 trees 
+ n= 9 s1: 16 of 694 placements have a non-receiver Placement(m=8 L+D 0-3 0-4 0-6 0-7 0-8 1-2 1-6 5-7) non-receivers(labels) [3] | s2 fails for 0 trees 
+ n=10 s1: 40 of 2148 placements have a non-receiver Placement(m=9 L+D 0-3 0-4 0-6 0-7 0-8 0-9 1-2 1-6 5-7) non-receivers(labels) [3] | s2 fails for 0 trees 
+ n=11 s1: 178 of 6826 placements have a non-receiver Placement(m=10 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=12 s1: 1208 of 21580 placements have a non-receiver Placement(m=11 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=13 s1: 5512 of 69270 placements have a non-receiver Placement(m=12 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 0-12 3-10 7-10) non-receivers(labels) [4] | s2 fails for 0 trees 
+ n=14 s1: 20870 of 221404 placements have a non-receiver Placement(m=13 L+D 0-1 0-2 0-4 0-5 0-6 0-8 0-9 0-10 0-11 0-12 0-13 3-10 7-10) non-receivers(labels) [4] | s2 fails for 5 trees 0-1 0-11 1-2 1-5 1-7 1-9 2-3 2-4 5-6 7-8 9-10 11-12 12-13

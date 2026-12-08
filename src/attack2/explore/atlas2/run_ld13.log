@@ -1,0 +1,30 @@
+m=1 LD=1 gen 0.0s
+m=2 LD=2 gen 0.0s
+m=3 LD=4 gen 0.0s
+m=4 LD=12 gen 0.0s
+m=5 LD=40 gen 0.0s
+m=6 LD=162 gen 0.0s
+m=7 LD=698 gen 0.0s
+m=8 LD=3308 gen 0.0s
+m=9 LD=16256 gen 0.2s
+m=10 LD=84896 gen 0.8s
+m=11 LD=452586 gen 4.6s
+m=12 LD=2504156 gen 2.0s
+m=13 LD=13964202 gen 0.2s
+m=1 analysed 1 placements, 1 trees, 0.0s
+m=2 analysed 2 placements, 1 trees, 0.0s
+m=3 analysed 4 placements, 2 trees, 0.0s
+m=4 analysed 12 placements, 3 trees, 0.0s
+m=5 analysed 40 placements, 6 trees, 0.0s
+m=6 analysed 162 placements, 11 trees, 0.0s
+m=7 analysed 698 placements, 23 trees, 0.0s
+m=8 analysed 3308 placements, 47 trees, 0.0s
+m=9 analysed 16256 placements, 106 trees, 0.2s
+m=10 analysed 84896 placements, 235 trees, 0.8s
+m=11 analysed 452586 placements, 551 trees, 5.2s
+m=12 analysed 2504156 placements, 1301 trees, 38.8s
+m=13 analysed 13964202 placements, 3159 trees, 261.0s
+
+real	5m13.804s
+user	3m54.837s
+sys	0m2.542s

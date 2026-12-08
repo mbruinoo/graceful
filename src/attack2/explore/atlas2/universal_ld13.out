@@ -1,0 +1,78 @@
+=== class LD (placements: LD = LD-buildable, L = L-only reachable, D = D-only reachable, G = all graceful)
+n  #trees #trees-with-placement | failures per statement: a  | b1 | b2 | b3 | b4 | b5 | b6 | c1 | c2 | c3 | c4
+ 2      1      1 |     0     0     0     0     0     0     0     0     0     0     0
+ 3      1      1 |     0     0     0     0     0     0     0     0     0     0     0
+ 4      2      2 |     0     0     0     0     0     0     0     0     0     0     0
+ 5      3      3 |     0     0     0     0     0     0     0     0     0     0     0
+ 6      6      6 |     1     0     0     0     0     0     0     0     0     0     0
+ 7     11     11 |     1     0     0     0     0     0     0     0     0     0     0
+ 8     23     23 |     3     0     0     0     0     0     0     0     0     0     0
+ 9     47     47 |     3     0     0     0     0     0     0     0     0     0     0
+10    106    106 |     6     0     0     0     0     0     0     0     0     0     0
+11    235    235 |     7     0     0     0     0     0     0     0     0     0     0
+12    551    551 |    13     0     0     0     0     0     0     0     0     0     0
+13   1301   1301 |    14     0     0     0     0     0     0     0     0     0     0
+14   3159   3159 |    22     0     0     0     0     0     0     0     0     0     0
+  first failure  a  every vertex at label 0                   n=6 tree 0-1 0-4 1-2 1-3 4-5 ; missing [0] ; degrees [2, 3, 1, 1, 2, 1]
+  never fails    b1 every vertex an L receiver                (n <= 14)
+  never fails    b2 every vertex in a D pair                  (n <= 14)
+  never fails    b3 every vertex L recv or in D pair          (n <= 14)
+  never fails    b4 every pair u<v a D pair                   (n <= 14)
+  never fails    b5 every vertex: D pair (v,v)                (n <= 14)
+  never fails    b6 every pair incl. u=v                      (n <= 14)
+  never fails    c1 every leaf removable (graceful)           (n <= 14)
+  never fails    c2 every leaf removable to LD-buildable      (n <= 14)
+  never fails    c3 every leaf pair removable (graceful)      (n <= 14)
+  never fails    c4 every leaf pair removable to LD-buildable (n <= 14)
+=== class L (placements: LD = LD-buildable, L = L-only reachable, D = D-only reachable, G = all graceful)
+n  #trees #trees-with-placement | failures per statement: a  | b1 | b2 | b3 | b4 | b5 | b6 | c1 | c2 | c3 | c4
+ 2      1      1 |     0     0     0     0     0     0     0     0     0     0     0
+ 3      1      1 |     0     0     0     0     0     0     0     0     0     0     0
+ 4      2      2 |     0     0     0     0     0     0     0     0     0     0     0
+ 5      3      3 |     1     0     0     0     0     0     0     0     0     0     0
+ 6      6      6 |     2     0     0     0     0     0     0     0     0     0     0
+ 7     11     11 |     6     0     0     0     0     0     0     0     0     0     0
+ 8     23     23 |    11     1     0     0     1     0     1     0     0     0     0
+ 9     47     47 |    26     4     0     0     5     2     6     1     1     3     3
+10    106    106 |    60    10     0     0    14     2    14     4     4     8     8
+11    235    235 |   142    31     0     0    32    15    37    12    12    31    31
+12    551    547 |   341    72     0     0   104    38   110    28    28    83    83
+13   1301   1290 |   825   201     0     0   250   122   271    95    95   260   260
+14   3159   3122 |  2013   536     1     1   738   340   792   248   248   751   751
+  first failure  a  every vertex at label 0                   n=5 tree 0-1 0-3 1-2 3-4 ; missing [0] ; degrees [2, 2, 1, 2, 1]
+  first failure  b1 every vertex an L receiver                n=8 tree 0-1 0-4 0-6 1-2 1-3 4-5 6-7 ; missing [5, 7] ; degrees [3, 3, 1, 1, 2, 1, 2, 1]
+  first failure  b2 every vertex in a D pair                  n=14 tree 0-1 0-7 0-9 1-2 2-3 2-5 3-4 5-6 7-8 9-10 10-11 11-12 12-13 ; missing [13] ; degrees [3, 2, 3, 2, 1, 2, 1, 2, 1, 2, 2, 2, 2, 1]
+  first failure  b3 every vertex L recv or in D pair          n=14 tree 0-1 0-7 0-9 1-2 2-3 2-5 3-4 5-6 7-8 9-10 10-11 11-12 12-13 ; missing [13] ; degrees [3, 2, 3, 2, 1, 2, 1, 2, 1, 2, 2, 2, 2, 1]
+  first failure  b4 every pair u<v a D pair                   n=8 tree 0-1 0-4 0-6 1-2 1-3 4-5 6-7 ; missing [(5, 7)] ; degrees [3, 3, 1, 1, 2, 1, 2, 1]
+  first failure  b5 every vertex: D pair (v,v)                n=9 tree 0-1 0-6 1-2 1-5 2-3 2-4 6-7 7-8 ; missing [(5, 5)] ; degrees [2, 3, 3, 1, 1, 1, 2, 2, 1]
+  first failure  b6 every pair incl. u=v                      n=8 tree 0-1 0-4 0-6 1-2 1-3 4-5 6-7 ; missing [(5, 7)] ; degrees [3, 3, 1, 1, 2, 1, 2, 1]
+  first failure  c1 every leaf removable (graceful)           n=9 tree 0-1 0-4 0-6 1-2 1-3 4-5 6-7 7-8 ; missing [8] ; degrees [3, 3, 1, 1, 2, 1, 2, 2, 1]
+  first failure  c2 every leaf removable to LD-buildable      n=9 tree 0-1 0-4 0-6 1-2 1-3 4-5 6-7 7-8 ; missing [8] ; degrees [3, 3, 1, 1, 2, 1, 2, 2, 1]
+  first failure  c3 every leaf pair removable (graceful)      n=9 tree 0-1 0-4 1-2 1-3 4-5 4-7 5-6 7-8 ; missing [(6, 8)] ; degrees [2, 3, 1, 1, 3, 2, 1, 2, 1]
+  first failure  c4 every leaf pair removable to LD-buildable n=9 tree 0-1 0-4 1-2 1-3 4-5 4-7 5-6 7-8 ; missing [(6, 8)] ; degrees [2, 3, 1, 1, 3, 2, 1, 2, 1]
+=== class D (placements: LD = LD-buildable, L = L-only reachable, D = D-only reachable, G = all graceful)
+n  #trees #trees-with-placement | failures per statement: a  | b1 | b2 | b3 | b4 | b5 | b6 | c1 | c2 | c3 | c4
+ 2      1      1 |     0     0     0     0     0     0     0     0     0     0     0
+ 3      1      1 |     0     0     0     0     0     0     0     0     0     0     0
+ 4      2      2 |     0     0     0     0     0     0     0     0     0     0     0
+ 5      3      3 |     0     0     0     0     0     0     0     0     0     0     0
+ 6      6      6 |     1     0     0     0     0     0     0     0     0     0     0
+ 7     11     11 |     1     0     0     0     0     0     0     0     0     0     0
+ 8     23     23 |     3     0     0     0     0     0     0     0     0     0     0
+ 9     47     47 |     3     0     0     0     0     0     0     0     0     0     0
+10    106    106 |     6     0     0     0     0     0     0     0     0     0     0
+11    235    235 |     7     0     0     0     0     0     0     0     0     0     0
+12    551    551 |    15     0     0     0     0     0     0     0     0     0     0
+13   1301   1301 |    16     0     0     0     0     0     0     0     0     0     0
+14   3159   3159 |    28     0     0     0     0     0     0     0     0     0     0
+  first failure  a  every vertex at label 0                   n=6 tree 0-1 0-4 1-2 1-3 4-5 ; missing [0] ; degrees [2, 3, 1, 1, 2, 1]
+  never fails    b1 every vertex an L receiver                (n <= 14)
+  never fails    b2 every vertex in a D pair                  (n <= 14)
+  never fails    b3 every vertex L recv or in D pair          (n <= 14)
+  never fails    b4 every pair u<v a D pair                   (n <= 14)
+  never fails    b5 every vertex: D pair (v,v)                (n <= 14)
+  never fails    b6 every pair incl. u=v                      (n <= 14)
+  never fails    c1 every leaf removable (graceful)           (n <= 14)
+  never fails    c2 every leaf removable to LD-buildable      (n <= 14)
+  never fails    c3 every leaf pair removable (graceful)      (n <= 14)
+  never fails    c4 every leaf pair removable to LD-buildable (n <= 14)

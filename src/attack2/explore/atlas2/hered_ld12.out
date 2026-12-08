@@ -1,0 +1,10 @@
+n= 4 trees 2 | H1 fails 0  | H2 fails 0 
+n= 5 trees 3 | H1 fails 0  | H2 fails 0 
+n= 6 trees 6 | H1 fails 0  | H2 fails 0 
+n= 7 trees 11 | H1 fails 0  | H2 fails 0 
+n= 8 trees 23 | H1 fails 0  | H2 fails 0 
+n= 9 trees 47 | H1 fails 0  | H2 fails 0 
+n=10 trees 106 | H1 fails 0  | H2 fails 0 
+n=11 trees 235 | H1 fails 0  | H2 fails 0 
+n=12 trees 551 | H1 fails 0  | H2 fails 0 
+n=13 trees 1301 | H1 fails 0  | H2 fails 0 

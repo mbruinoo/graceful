@@ -1,0 +1,12 @@
+n= 2 trees with a vertex never at 0: 0 (0 vertices); refined statement fails: 0 
+n= 3 trees with a vertex never at 0: 0 (0 vertices); refined statement fails: 0 
+n= 4 trees with a vertex never at 0: 0 (0 vertices); refined statement fails: 0 
+n= 5 trees with a vertex never at 0: 0 (0 vertices); refined statement fails: 0 
+n= 6 trees with a vertex never at 0: 1 (1 vertices); refined statement fails: 0 
+n= 7 trees with a vertex never at 0: 1 (1 vertices); refined statement fails: 0 
+n= 8 trees with a vertex never at 0: 3 (4 vertices); refined statement fails: 0 
+n= 9 trees with a vertex never at 0: 3 (3 vertices); refined statement fails: 0 
+n=10 trees with a vertex never at 0: 4 (5 vertices); refined statement fails: 0 
+n=11 trees with a vertex never at 0: 5 (5 vertices); refined statement fails: 0 
+n=12 trees with a vertex never at 0: 9 (9 vertices); refined statement fails: 0 
+n=13 trees with a vertex never at 0: 9 (10 vertices); refined statement fails: 0 

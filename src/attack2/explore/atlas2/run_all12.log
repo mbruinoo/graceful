@@ -1,0 +1,40 @@
+m=1 LD=1 gen 0.0s
+m=2 LD=2 gen 0.0s
+m=3 LD=4 gen 0.0s
+m=4 LD=12 gen 0.0s
+m=5 LD=40 gen 0.0s
+m=6 LD=162 gen 0.0s
+m=7 LD=698 gen 0.0s
+m=8 LD=3308 gen 0.0s
+m=9 LD=16256 gen 0.2s
+m=10 LD=84896 gen 0.8s
+m=11 LD=452586 gen 0.3s
+m=12 LD=2504156 gen 0.0s
+m=1 graceful=1 LD=1
+m=2 graceful=2 LD=2
+m=3 graceful=4 LD=4
+m=4 graceful=12 LD=12
+m=5 graceful=40 LD=40
+m=6 graceful=164 LD=162
+m=7 graceful=752 LD=698
+m=8 graceful=4020 LD=3308
+m=9 graceful=23576 LD=16256
+m=10 graceful=155632 LD=84896
+m=11 graceful=1112032 LD=452586
+m=12 graceful=8733628 LD=2504156
+m=1 analysed 1 placements, 1 trees, 0.0s
+m=2 analysed 2 placements, 1 trees, 0.0s
+m=3 analysed 4 placements, 2 trees, 0.0s
+m=4 analysed 12 placements, 3 trees, 0.0s
+m=5 analysed 40 placements, 6 trees, 0.0s
+m=6 analysed 164 placements, 11 trees, 0.0s
+m=7 analysed 752 placements, 23 trees, 0.0s
+m=8 analysed 4020 placements, 47 trees, 0.0s
+m=9 analysed 23576 placements, 106 trees, 0.2s
+m=10 analysed 155632 placements, 235 trees, 1.3s
+m=11 analysed 1112032 placements, 551 trees, 11.6s
+m=12 analysed 8733628 placements, 1301 trees, 135.0s
+
+real	2m33.307s
+user	1m46.496s
+sys	0m1.925s

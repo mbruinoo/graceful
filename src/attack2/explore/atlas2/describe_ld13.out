@@ -1,0 +1,61 @@
+== counts by tag (placements = labelled edge sets on 0..m; L = reachable by L alone, D = by D alone)
+ m      graceful           LD     L-reach     D-reach      both(L&D)   mixed(only LD)  trees  trees-with-L  trees-with-D
+ 1            -            1           1           1           1           0        1        1        1
+ 2            -            2           2           2           2           0        1        1        1
+ 3            -            4           4           4           4           0        2        2        2
+ 4            -           12          10          12          10           0        3        3        3
+ 5            -           40          26          36          26           4        6        6        6
+ 6            -          162          76         156          76           6       11       11       11
+ 7            -          698         224         612         224          86       23       23       23
+ 8            -         3308         694        3060         694         248       47       47       47
+ 9            -        16256        2148       13842        2148        2414      106      106      106
+10            -        84896        6826       75556        6826        9340      235      235      235
+11            -       452586       21580      374440       21580       78146      551      547      551
+12            -      2504156       69270     2149108       69270      355048     1301     1290     1301
+13            -     13964202      221404    11232192      221404     2732010     3159     3122     3159
+
+== fewest LD-buildable placements per tree, and tightness (class LD)
+ n= 2 fewest placements 1 (0-1) | min #placements where v receives (L or D): 1, tree 0-1, v=0 | min for a D pair: 1, tree 0-1, pair (0, 0)
+ n= 3 fewest placements 2 (0-1 0-2) | min #placements where v receives (L or D): 2, tree 0-1 0-2, v=0 | min for a D pair: 2, tree 0-1 0-2, pair (0, 0)
+ n= 4 fewest placements 2 (0-1 0-2 0-3) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3, pair (0, 0)
+ n= 5 fewest placements 2 (0-1 0-2 0-3 0-4) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4, pair (0, 0)
+ n= 6 fewest placements 2 (0-1 0-2 0-3 0-4 0-5) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5, pair (0, 0)
+ n= 7 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6, pair (0, 0)
+ n= 8 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7, pair (0, 0)
+ n= 9 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8, pair (0, 0)
+ n=10 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9, pair (0, 0)
+ n=11 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10, pair (0, 0)
+ n=12 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11, pair (0, 0)
+ n=13 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12, pair (0, 0)
+ n=14 fewest placements 2 (0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13) | min #placements where v receives (L or D): 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13, v=0 | min for a D pair: 2, tree 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13, pair (0, 0)
+
+== single-placement coverage (class LD): trees with NO placement in which ... 
+ n  #trees | every vertex L-or-D receiver | every vertex L receiver | every leaf removable | every leaf removable to LD
+ 2      1 |      0 |      0 |      1 |      1    first: allRecv[] allRem[0-1] allRemB[0-1]
+ 3      1 |      0 |      0 |      0 |      0    first: allRecv[] allRem[] allRemB[]
+ 4      2 |      0 |      1 |      0 |      0    first: allRecv[] allRem[] allRemB[]
+ 5      3 |      0 |      2 |      0 |      0    first: allRecv[] allRem[] allRemB[]
+ 6      6 |      0 |      4 |      0 |      0    first: allRecv[] allRem[] allRemB[]
+ 7     11 |      0 |      9 |      1 |      1    first: allRecv[] allRem[0-1 0-3 0-5 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 1-2 3-4 5-6]
+ 8     23 |      0 |     21 |      3 |      3    first: allRecv[] allRem[0-1 0-3 0-5 0-7 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 1-2 3-4 5-6]
+ 9     47 |      0 |     43 |      9 |      9    first: allRecv[] allRem[0-1 0-3 0-5 0-7 0-8 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 0-8 1-2 3-4 5-6]
+10    106 |      0 |    100 |     25 |     25    first: allRecv[] allRem[0-1 0-3 0-5 0-7 0-8 0-9 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 0-8 0-9 1-2 3-4 5-6]
+11    235 |      0 |    230 |     67 |     67    first: allRecv[] allRem[0-1 0-3 0-5 0-7 0-8 0-9 0-10 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 0-8 0-9 0-10 1-2 3-4 5-6]
+12    551 |      0 |    541 |    180 |    180    first: allRecv[] allRem[0-1 0-3 0-5 0-7 0-8 0-9 0-10 0-11 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 0-8 0-9 0-10 0-11 1-2 3-4 5-6]
+13   1301 |      0 |   1288 |    498 |    498    first: allRecv[] allRem[0-1 0-3 0-5 0-7 0-8 0-9 0-10 0-11 0-12 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 0-8 0-9 0-10 0-11 0-12 1-2 3-4 5-6]
+14   3159 |      0 |   3145 |   1379 |   1379    first: allRecv[] allRem[0-1 0-3 0-5 0-7 0-8 0-9 0-10 0-11 0-12 0-13 1-2 3-4 5-6] allRemB[0-1 0-3 0-5 0-7 0-8 0-9 0-10 0-11 0-12 0-13 1-2 3-4 5-6]
+
+== label 0: vertices that never sit at 0 (class LD), by degree and number of leaf neighbours
+ n= 2 (deg, leaf-nbrs): count {}
+ n= 3 (deg, leaf-nbrs): count {}
+ n= 4 (deg, leaf-nbrs): count {}
+ n= 5 (deg, leaf-nbrs): count {}
+ n= 6 (deg, leaf-nbrs): count {(2, 0): 1}
+ n= 7 (deg, leaf-nbrs): count {(1, 0): 1}
+ n= 8 (deg, leaf-nbrs): count {(1, 0): 2, (2, 0): 2}
+ n= 9 (deg, leaf-nbrs): count {(1, 0): 3}
+ n=10 (deg, leaf-nbrs): count {(1, 0): 4, (2, 0): 3}
+ n=11 (deg, leaf-nbrs): count {(1, 0): 6, (2, 0): 1}
+ n=12 (deg, leaf-nbrs): count {(1, 0): 8, (2, 0): 7}
+ n=13 (deg, leaf-nbrs): count {(1, 0): 14, (2, 0): 2}
+ n=14 (deg, leaf-nbrs): count {(1, 0): 16, (2, 0): 9}

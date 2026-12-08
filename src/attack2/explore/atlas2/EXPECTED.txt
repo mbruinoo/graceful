@@ -1,0 +1,55 @@
+Expectations, written before each computation (8 Dec 2026). Outcomes appended after each, marked RIGHT / WRONG.
+
+[X1] Closure counts.  L-buildable counts are known (README: 1,2,4,10,26,76,224,694,2148,6826,21580,69270 at m=1..12).
+  LD-buildable will be much larger; guess LD-buildable is 60-90% of ALL graceful tree placements at m = 10..12, and the
+  fraction falls slowly with m.  D-only-reachable (edge seed for odd m, P3 seeds for even m) is a smaller set, guess
+  20-50% of LD.  "Mixed" (LD but neither L-only nor D-only) is the majority at m >= 10.
+  Reach: m = 12 in a few minutes; m = 13 maybe (~15M placements?), m = 14 no.
+[X2] Every tree has an LD-buildable placement (legmove: D alone builds every tree n <= 17).  Expect RIGHT trivially.
+[X3] (a) Label 0.  Expect: for most trees every vertex can sit at 0 in some LD-buildable placement; first failure
+  around n = 9-12 (a vertex deep inside a long bare path?).  Label m: same set as label 0 by the complement
+  z -> m - z?  No: complement preserves gracefulness but NOT buildability in general... actually L and D moves commute
+  with reflection (gap g <-> m+1-g), and seeds are closed under reflection, so the buildable sets are reflection-closed
+  and "can sit at 0" = "can sit at m".  Expect identical sets.
+[X4] (b) Every vertex receives a leaf (by L, or as one member of a D pair) in some LD-buildable placement: expect TRUE
+  for all trees in the atlas (leaf-removability is an Observation for all graceful placements n <= 14; buildable
+  placements are a large subset).  L alone (receiver of a usable gap): expect true too, maybe first failure n >= 11.
+  Every PAIR {u,v} (distinct) a D pair: expect FAILS early, n = 5-7 (e.g. two vertices at distance 2 both deep?).
+  Pair u = v (two leaves on one vertex at once): expect fails early too.
+[X5] (c) Every leaf removable (remaining placement graceful) in some buildable placement: expect TRUE throughout.
+  Removable to a BUILDABLE placement: expect TRUE as well (this is "T - l is built and l added last").
+  Every leaf pair removable together: expect FAILS early (n <= 7).
+  -> [X1] (counts, m <= 11 seen so far) WRONG on the fraction: LD / graceful = 100% to m = 5, then 98.8, 92.8, 82.3,
+     69.0, 54.5, 40.7% at m = 6..11; falls fast, not slowly.  Generation is cheap (m = 13: 14.0M placements in < 20 s);
+     the per-placement analysis is the cost.
+  -> [X3]/[X4]/[X5] on n <= 11 (universal.py on data/, class LD and G): label 0 fails from n = 6 (the classical
+     non-0-rotatable phenomenon; same failures in G).  EVERY other statement holds for every tree n <= 11, including
+     every PAIR {u,v} (u = v allowed) being a D pair in some LD-buildable placement, and every leaf PAIR removable to an
+     LD-buildable placement.  [X4] pairs and [X5] pairs: WRONG (expected early failures, found none).
+[X6] (before the n = 12, 13 data)  Expect the pair statements b4/b6 and c4 to fail at n = 12 or 13 (first trees with no
+  L-buildable placement appear at n = 12; the LD set is getting thin: 40% of graceful at m = 11).  Vertex statements
+  b3, c2 expected to survive n = 13.  Tightness: the least number of LD-buildable placements in which a given vertex
+  orbit receives a leaf will be small (1-4) for the n = 12 hard trees.
+[X7] Per placement: "every vertex is an L-or-D receiver in this one placement" holds for 88% of graceful placements and
+  93.5% of LD placements at m = 10 (seen).  Expect: every TREE has at least one LD placement with that property through
+  n = 13 (a single-placement universal statement).  "every leaf removable to LD-buildable in one placement": expect
+  fails early (n ~ 8).
+  -> [X6] WRONG: nothing fails at n = 12, 13 (data_g) nor at n = 14 (data_ld, LD-buildable m = 13): every vertex and
+     every pair {u,v} (u = v allowed) can receive, every leaf and every leaf pair can be removed to an LD-buildable
+     placement, already inside the D-only class.  Tightness is not small: every vertex orbit receives in >= 86% of a
+     tree's LD placements (n <= 14); every pair orbit is a D pair in >= 11%.
+  -> [X7] RIGHT: s2 (one LD placement with every vertex a receiver) holds for every tree n <= 14, also in the D-only
+     class; per-placement (s1) fails from m = 6 (one non-receiver).  One placement with every leaf removable fails at
+     n = 7 (spider 2,2,2).  One placement with every PAIR a D pair fails at n = 6.
+[X8] Hereditary version of s2.  U = LD placements in which every vertex is an L-or-D receiver.  Statement H1: for every
+  tree T (n >= 3) and every leaf l there is P in U of T with l removable and P - l in U.  Expect it to fail somewhere
+  in n = 8..11 (U is 80-90% of LD, but the requirement is two-sided).  H2 (pair version, D): for every leaf pair, P in U
+  with the pair removable and P - pair in U: expect earlier failure.
+  -> [X8] WRONG: H1 and H2 hold for every tree n <= 13 (hered.py, hered_ld12.out).
+[X9] Every-member version.  H4: for EVERY P in U and EVERY vertex v of P, some L move at v or D move with v as one
+  receiver gives a child in U.  H4L: the same with L moves only (and v must be an L receiver of P).  Expect H4 to fail
+  for a few % of placements from m ~ 7; H4L to fail much more (most vertices are D-only receivers).
+  -> [X9] H4 RIGHT in shape: fails from m = 7 (12 of 688 U-placements; first 0-1 0-3 0-4 0-6 0-7 2-7 5-7, the leaf at
+     label 3 has no move into U), then 90/3230, 844/15594, 9136/79364 at m = 8, 9, 10: the failing share grows
+     (1.7, 2.8, 5.4, 11.5%).  H4L fails about as often as H4 (16, 120, 1110, 9954), not "much more": WRONG on that part.
+     Children of U-placements that land in U: 97.6, 96.1, 93.9, 90.3% at m = 7..10.
