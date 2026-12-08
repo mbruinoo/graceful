@@ -1,4 +1,9 @@
-# Draft MathOverflow question (not posted)
+# Draft question (ON HOLD, not posted)
+
+Held 8 Dec 2026 (agreed with the author): post nothing until an induction hypothesis survives, or a family not in
+Gallian's survey is proved graceful. MathOverflow's gen-AI policy likely excludes this post; Lean Zulip or a direct
+email are the venues if it is revived. If revived: put the 40-vertex failure next to the n ≤ 17 line, and state the
+lemma in the forbidden-pattern form that `lean/TwoLeaf.lean` checks (the word form is proved on paper only).
 
 **Title:** Building graceful trees by inserting two leaves at a time — has this been studied?
 
