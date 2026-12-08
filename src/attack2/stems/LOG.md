@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 92** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 93** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2339,3 +2339,10 @@ Next: referee whatever explore/arms states; (99) literature for Theorem D / 3A.
 explore/arms: band lemma + explicit recipe for F(beta,s,k). Referees BR (opus), BS (sonnet): band lemma and odd k no gap; both found the same gap
 (even k: graft moves c to label s). BR supplied an even-k recipe with c at 0 (replayed, unrefereed). README paragraph "Bands" added.
 Next: referee the even-k recipe; unequal arms (explore/band2 running); band inside a band.
+
+### (119) Scheduled unit, 8 Dec 00:51 UTC (run 93 of cap 90; author said continue past the cap and report)
+In since (118): even-k band recipe with c at 0 Proved (argument referee_even_BT/PROOF_even.txt; independent checks BR, BU) -> every F(beta,s,k) buildable with c at 0; README updated.
+explore/large2 (random trees 25-80 vertices, Observation on samples): big leafy builds = short caterpillar seed + one long conveyor walking the skeleton end to end (zigzag);
+difficulty tracks number of inner vertices; thin trees: seeds of 11-12 vertices common at n = 30-40 (largest 8 at n = 15) -> bounded seed set looks like the wrong tool for long bare legs.
+Container restart stopped helpers; resumed. Running: explore/band2 (unequal arms), literature search (diameter 4/5 attribution, transfers vs leaf-by-leaf, band lemma, Theorem D/3A), explore/walk (spine-walking conveyor as a deterministic rule, launched this unit).
+Next: (a) read band2 / walk reports, referee any all-sizes statement; (b) README attribution fix after literature report; (c) thin trees: a move for long bare legs other than seeds.
