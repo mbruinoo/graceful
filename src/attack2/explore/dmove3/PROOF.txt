@@ -1,0 +1,286 @@
+S(a, b, b+1) IS BUILT BY D MOVES ALONE -- WRITTEN ARGUMENT
+(src/attack2/explore/dmove3, 8 Dec 2026.  Not committed.)
+
+RESULT
+  Theorem B.  For all a >= 0, b >= 1 the 3-leg spider S(a, b, b+1) (for a = 0: the path whose two legs at the
+  vertex labelled b+1 have b and b+1 edges) is built by D moves alone, starting from the edge 0-1 (n even) or
+  the path 0-2-1 (n odd).  The chain has b + floor(a/2) moves.  It ends at the block-zigzag labelling L(a,b,b+1)
+  below, or at its complement x -> m-x; the complement happens exactly when a = 3 (mod 4).
+  It comes from a more general statement that never looks inside the tree T:
+  Theorem A (adding legs b, b+1 at the top label).  Let T be a tree, gracefully labelled with 0..t, and let v be
+  the vertex labelled t.  If the placement T_0 (T shifted up by 1, plus a new leaf 0 on v) is built by D moves
+  from a seed, then so is T_b (T with two new legs of b and b+1 vertices at v, labelled below) for every b >= 1,
+  using b more D moves.
+  Further consequences (Section 7):
+    - S(a, b, b) for b odd and S(a, b, b+2) for b even (one extra D move on top of Theorem B);
+    - S(1, x, b, b+1) for all x, b >= 1 (four legs);
+    - S(1, 1, ..., 1, b, b+1) with any number of legs of length 1.
+  Why it matters: Conjecture D (../legmove/REPORT.md) fails among 3-leg spiders (S(6,13,20)).  This gives an
+  infinite family of spiders, every size, where D alone always works, with an explicit chain, and explains the
+  REPORT's empirical rule that every spider failure seen has no two legs differing by 1.
+  Status: the argument below is complete as far as I know but has NOT been refereed, so by the repo's rule it
+  is not yet "Proved".  Until two referees pass it, its status is Observation: check.py replays every
+  formula and every chain from the definition of D for all a, b <= 50 (2,500 spiders), a = 0 with b < 80, and
+  single spiders up to n = 1,002 (check.out).
+  Credit: the D move and the "peel B and C together" rule are from ../dmove/REPORT.md (rule found by search,
+  replayed by spiderrule.py); the zigzag Z(m) is Rosa's; spiders with at most four legs are known to be graceful
+  (Huang, Kotzig and Rosa 1982) -- I did not check whether L(a,b,b+1) is their labelling.  Theorem A is the
+  familiar trick of slotting a graceful tree into the middle gap of an alpha-labelled path; I have not seen it
+  stated for D moves and did not search the literature for that.
+
+0. CONVENTIONS
+  A placement of a tree with m edges is a graceful labelling: the labels are 0..m, each once, and the edge lengths
+  |f(x) - f(y)| are 1..m, each once.  On the rail, edge d is a bracket from its low end to its high end.
+  Move D (../legmove/PROOF_IC2.txt, ../dmove/dexh.cpp): pick gaps g1 <= g2 in 0..m+1; old label z goes to
+  z + [z >= g1] + [z >= g2]; the new points are X = g1 and Y = g2 + 1; hang a new leaf on X and a new leaf on Y,
+  each on an OLD vertex; the result must again be a placement (lengths exactly 1..m+2).
+  A seed is the edge 0-1 or one of the paths 0-2-1, 2-0-1.  "Built" means: a chain of D moves from a seed.
+  Z(m) = 0, m, 1, m-1, 2, ...  (Rosa's zigzag; the label sequence along a path with m edges),
+  Z(m)_j = j/2 for j even, m - (j-1)/2 for j odd, j = 0..m.  comp means x -> (number of edges) - x.
+
+1. TWO SMALL LEMMAS ABOUT D
+  Lemma 0 (backwards description).  Let P' be a placement with m+2 edges, and X < Y two leaves of P' that are
+  not adjacent.  Delete them and close up the labels (z -> z - [z > X] - [z > Y]).  If the result P is a
+  placement, then P' comes from P by one D move with g1 = X, g2 = Y - 1.
+  Proof.  The closing-up map and z -> z + [z >= X] + [z >= Y-1] are inverse to each other on the surviving
+  labels: for z' < X nothing moves; for X < z' < Y the label goes to z' - 1, which is >= X = g1 and < Y - 1 = g2,
+  so it comes back to z'; for z' > Y it goes to z' - 2 >= Y - 1 = g2 and comes back to z'.  So the old labels of
+  P sit in P' exactly where move D puts them, and the new points are X = g1, Y = g2 + 1.  X and Y are leaves and
+  not adjacent, so each hangs on an old vertex.  P' is a placement by hypothesis.  []
+  So a chain of D moves is the same as reading backwards a chain "delete two non-adjacent leaves, close up,
+  still graceful".  Every step below is checked in that form.
+
+  Lemma 6 (complement).  If P -> P' is a D move then comp P -> comp P' is a D move.
+  Proof.  Deleting two leaves and closing up commutes with x -> (edges) - x, gracefulness is preserved by the
+  complement, and leaves stay leaves; apply Lemma 0.  []
+  Consequence: a chain that starts at 2-0-1 becomes, after complementing every placement, a chain from 0-2-1
+  that ends at the complement of the original end.  The tree is the same, so "built from 0-2-1" holds.
+
+2. THE LAYER T_b
+  Data: a placement of a tree T on labels 0..t, and the vertex v labelled t (the top).  For b >= 0 put
+      C = t + b + 1  (the label of v in T_b),      m = t + 2b + 1  (edges of T_b).
+  T_b is: T with every label raised by b + 1 (so v gets C), and two new paths hung at v, listed from v outwards:
+      leg B (b vertices):     B_i = b - i/2            (i even),   C + 1 + (i-1)/2   (i odd),     i = 0..b-1
+                               i.e.  b, C+1, b-1, C+2, b-2, ...
+      leg Cc (b+1 vertices):  Cc_i = i/2               (i even),   m - (i-1)/2       (i odd),     i = 0..b
+                               i.e.  0, m, 1, m-1, 2, ...
+  So T_0 is T raised by 1 with the leaf 0 hung on v (that edge has length t + 1).
+  The block picture (rail from 0 to m):
+      [ low block 0..b ][ T block b+1..C, v = C on top ][ high block C+1..C+b ]
+  Leg B and leg Cc both zigzag between the low and the high block.  Leg B starts with the top of the low block
+  and climbs out from v; leg Cc starts at 0 and m.
+
+  Lemma 1.  T_b is a placement (graceful), for every b >= 0.
+  Labels.  Even-indexed Cc labels are 0, 1, ..., floor(b/2) (Cc has floor(b/2)+1 even indices).  Even-indexed
+  B labels are b, b-1, ..., floor(b/2)+1 (B has ceil(b/2) even indices).  Together: the low block 0..b, once each.
+  Odd-indexed B labels are C+1, ..., C+floor(b/2); odd-indexed Cc labels are m, m-1, ..., m-ceil(b/2)+1
+  = C+floor(b/2)+1 (because m = C + b).  Together: the high block C+1..C+b, once each.  T fills b+1..C.
+  Lengths.  T's edges keep their lengths 1..t (all of T moved by the same amount).
+     leg B: v-B_0 has length C - b = t+1, and B_i - B_{i+1} has length C + 1 + i - b = t + 2 + i (both parities),
+            i = 0..b-2: lengths t+1, t+2, ..., t+b.
+     leg Cc: v-Cc_0 has length C = t+b+1, and Cc_i - Cc_{i+1} has length m - i (both parities), i = 0..b-1:
+            lengths m, m-1, ..., m-b+1 = t+b+2.
+  Altogether 1..t, t+1..t+b, t+b+1, t+b+2..m: each of 1..m once.  []
+  (Picture: T's brackets live inside the T block; every leg bracket spans from the low block to v or beyond.)
+
+  Lemma 2 (the tips).  For b >= 1 the tips of B and Cc are, in increasing order,
+      X = ceil(b/2)  and  Y = C + ceil(b/2).
+  b even: X = Cc_b = b/2 (the top of Cc's low labels), Y = B_{b-1} = C + b/2 (the top of B's high labels).
+  b odd:  X = B_{b-1} = (b+1)/2 (the bottom of B's low labels), Y = Cc_b = m - (b-1)/2 = C + (b+1)/2 (the bottom
+          of Cc's high labels).
+  Their neighbours: b even: X hangs on Cc_{b-1} = Y + 1 and Y on B_{b-2} = X + 1 (for b = 2 that is b = 2 = X + 1);
+  b odd: X hangs on B_{b-2} = Y - 1 (for b = 1 that is v = C = Y - 1) and Y on Cc_{b-1} = X - 1.
+  So the two tips are exactly C apart and hang crosswise, each on the neighbour of the other; their edges have
+  lengths C - 1 = t + b and C + 1 = t + b + 2, the two lengths next to the edge v-0 (length C).  The tips are on
+  different legs, and neither is v, so they are non-adjacent leaves.
+
+  Lemma 3 (one peel).  For b >= 1, deleting X and Y from T_b and closing up gives exactly T_{b-1}: the same T, the
+  same v, and leg by leg, B_i -> B'_i and Cc_i -> Cc'_i of T_{b-1}.
+  Proof.  By Lemma 2, among the surviving labels:
+     Cc's low labels are all < X and B's low labels are all > X   (b even: X is the top of Cc's lows;
+                                                                  b odd: X is the bottom of B's lows);
+     B's high labels are all < Y and Cc's high labels are all > Y (b even: Y is the top of B's highs;
+                                                                  b odd: Y is the bottom of Cc's highs);
+     the T block lies between X and Y.
+  So closing up moves: Cc lows by 0; B lows, the T block, v and B highs by 1; Cc highs by 2.  Check against
+  T_{b-1} (C' = C - 1, m' = m - 2, b' = b - 1):
+     T label x + b + 1  ->  x + b = x + b' + 1;                    v: C -> C - 1 = C'.
+     B_i, i even: b - i/2 - 1 = b' - i/2;                          B_i, i odd: C + 1 + (i-1)/2 - 1 = C' + 1 + (i-1)/2.
+     Cc_i, i even: i/2 (unchanged);                                Cc_i, i odd: m - (i-1)/2 - 2 = m' - (i-1)/2.
+  These are the formulas of T_{b-1}, with B one vertex shorter and Cc one vertex shorter.  []
+  So by Lemma 0 every T_{b-1} -> T_b is a D move, with gaps g1 = ceil(b/2), g2 = t + b + ceil(b/2), measured in
+  T_{b-1}.  The two new points open one gap in the middle of the low block and one in the middle of the high
+  block; the T block sits between them, so T's brackets do not move or stretch.
+
+  Theorem A follows: T_0 -> T_1 -> ... -> T_b is b D moves, and the chain for T_0 goes in front.  If that chain
+  starts at 2-0-1, complement everything (Lemma 6).
+
+3. THE PATH TAIL
+  Lemma 5.  For m >= 3, deleting both ends of Z(m) and closing up gives comp Z(m-2).
+  Proof.  The ends are Z_0 = 0 and Z_m, the middle label (m/2 or (m+1)/2).  The inner labels Z_1..Z_{m-1} are the
+  lows j (j = 1, 2, ...) at even positions 2j, all below Z_m, and the highs m - j at odd positions 2j+1, all above
+  Z_m.  Closing up: lows j -> j - 1, highs m - j -> m - j - 2.  Complementing with m - 2: lows -> m - 1 - j,
+  highs -> j.  Re-index k = position - 1: position 2j+1 (k = 2j) carries j = k/2; position 2j (k = 2j - 1)
+  carries m - 1 - j = (m-2) - (k-1)/2.  That is Z(m-2).  []
+  The two ends are non-adjacent leaves for m >= 3, so by Lemma 0 each peel is a D move (one point at gap 0, one in
+  the middle; by the end-gap Corollary of PROOF_IC2 it even splits into two single-leaf insertions).
+  Applied j times to Z(M): comp^j Z(M - 2j).  It stops at Z(1) or comp Z(1) (both are the edge 0-1) when M is
+  odd, and at comp^j Z(2) when M is even: Z(2) = 0-2-1, comp Z(2) = 2-0-1.  So Z(M) and comp Z(M) are built from a
+  seed for every M >= 1 (Lemma 6 for the second).
+
+4. THEOREM B
+  Take T = the path with a edges, labelled from v outwards a, 0, a-1, 1, ... (that is comp Z(a); v = a is the
+  top).  Then T_b is L(a, b, b+1) of ../dmove/REPORT.md: raising by b+1 gives leg A = C-a, C-1, C-a+1, C-2, ...,
+  and legs B, Cc are as there.  Its shape is S(a, b, b+1) (for a = 0, T is the single vertex v and T_b is a path).
+  T_0 is T raised by 1 with 0 on v: the sequence 0, a+1, 1, a, 2, ... = Z(a+1).
+  By Section 3, Z(a+1) is built from a seed by floor(a/2) moves; by Theorem A, L(a, b, b+1) follows by b more.
+  Which seed: if a is even, Z(a+1) peels to the edge.  If a is odd, it peels in p = (a-1)/2 steps to comp^p Z(2),
+  which is 2-0-1 exactly when p is odd, i.e. a = 3 (mod 4); then the whole chain is complemented (Lemma 6) and
+  ends at comp L(a, b, b+1).  []
+  Forwards, the recipe is: grow the zigzag path Z(a+1) from the seed two ends at a time; then for k = 1..b, insert new points that get
+  the labels ceil(k/2) and a+k+1+ceil(k/2) in the new placement, and hang each new point crosswise on the
+  neighbour of the other (Lemma 2).
+
+5. WORKED EXAMPLE: S(2, 2, 3), n = 8 (python3 draw.py 2 2; a larger one: example_3_4.out)
+  Rail marks: L low block, A leg-A block, C centre, H high block, * the two tips deleted next.
+  Each row is one bracket (edge), longest on top.
+
+T_2 = L(2,2,3),  m = 7,  C = 5;  leg A [3, 4], leg B [2, 6], leg C [0, 7, 1];  next: delete tips X = 1, Y = 6
+    7 [--------------------]          0-7   leg C
+    6    [-----------------]          1-7   leg C  (tip 1 hangs on 7 = Y+1)
+    5 [--------------]                0-5   v-0
+    4       [-----------]             2-6   leg B  (tip 6 hangs on 2 = X+1)
+    3       [--------]                2-5   v-B_0
+    2          [-----]                3-5   leg A
+    1          [--]                   3-4   leg A
+      0  1  2  3  4  5  6  7
+      L  *  L  A  A  C  *  H
+
+  delete 1 and 6, close up (0->0, 2..5 -> 1..4, 7 -> 5):
+
+T_1 = L(2,1,2),  m = 5,  C = 4;  leg B [1], leg C [0, 5];  next: delete tips X = 1, Y = 5
+    5 [--------------]
+    4 [-----------]
+    3    [--------]
+    2       [-----]
+    1       [--]
+      0  1  2  3  4  5
+      L  *  A  A  C  *
+
+T_0 = L(2,0,1) = Z(3) = path 0-3-1-2,  m = 3;  next: delete the ends 0, 2
+    3 [--------]
+    2    [-----]
+    1    [--]
+      0  1  2  3
+      *  A  *  C
+
+seed: edge 0-1.     3 moves = b + floor(a/2) = 2 + 1.
+
+  Read upwards: in T_1 -> T_2 the new points are 1 (= ceil(2/2)) and 6 (= C + 1); every A bracket sits between
+  them and keeps its length; each leg bracket that spans a new point grows by 1 or 2; the two new brackets get
+  lengths 4 = C-1 and 6 = C+1 around v-0, which became 5 = C.
+
+6. WHAT WAS CHECKED BY SCRIPT (check.out; every formula above is computed, not assumed)
+  python3 check.py spider 50 50   Lemmas 1-3 at every level k <= b, new points and crosswise neighbours (Lemma 2),
+                                  T_k minus tips == T_{k-1} leg by leg, each step a D move replayed from the
+                                  definition, Z(a+1) == T_0, the whole chain from the seed, final shape S(a,b,b+1),
+                                  move count b + floor(a/2), complement exactly when a = 3 mod 4:
+                                  2,500 spiders, 0 failures (600 via complement).  Also a = 0, b < 80.
+  python3 check.py big ...        S(100,200,201), S(300,100,101), S(1,250,251), S(250,1,2), S(167,166,167),
+                                  S(333,333,334), S(500,250,251): all pass (n up to 1,002).
+  python3 check.py path 300       Lemma 5 for 3 <= m <= 300, each peel a D move, and its complement a D move.
+  python3 check.py layer 20 2000 7 25   Theorem A's step (Lemmas 1-3) for 2,000 random graceful trees T on
+                                  2..20 vertices with v = top label, b <= 25: 0 failures.
+  python3 check.py extra 60 60    Lemma 7 below, 3,600 cases, 0 failures.
+  python3 check.py four1 60 40    Corollary E below, 0 failures.    python3 check.py star 200: Corollary F, 0 failures.
+  The replay in check.py is written independently of ../dmove/spiderrule.py (same definition of D).
+
+7. HOW FAR THE SAME FAMILY REACHES
+  7a. S(a, b, b) for b odd and S(a, b, b+2) for b even.  (Proved here in the same sense: written, unrefereed;
+      checked a, b <= 60 by check.py extra.)
+  The REPORT's three-block formula L(a, b, c) (leg A as above, B and Cc by the same formulas with lengths b, c,
+  C = a+b+1, m = a+b+c) is graceful also for c = b (b odd) and c = b+2 (b even): the count in Lemma 1 goes through
+  (lows 0..b, T block, highs C+1..m; leg Cc gives lengths C, m, m-1, ..., a+b+2).  The REPORT found that peeling
+  B and C together leaves the family.  But a different pair works:
+  Lemma 7.  (i) b odd: deleting the tips of A and B from L(a, b, b) and closing up gives L(a-1, b-1, b).
+            (ii) b even: deleting the tips of A and Cc from L(a, b, b+2) and closing up gives L(a-1, b, b+1).
+  Proof.  Leg A zigzags in its block b+1..C-1: even-indexed labels C-a, C-a+1, ... climb, odd-indexed labels
+  C-1, C-2, ... fall, and the tip (index a-1) is the last of them, so it is C - ceil(a/2), every other
+  even-indexed A label is below it and every other odd-indexed one above it.
+  (i) The B tip (index b-1, even) is (b+1)/2, the bottom of B's lows.  Closing up moves Cc lows by 0; B lows and
+      A labels below the A tip by 1; A labels above it, v, B highs and Cc highs by 2.  Against L(a-1, b-1, b)
+      (C' = C - 2, m' = m - 2): A even i: C-a+i/2-1 = C' - (a-1) + i/2; A odd i: C-1-(i-1)/2-2 = C'-1-(i-1)/2;
+      B even: b - i/2 - 1 = (b-1) - i/2; B odd: C+1+(i-1)/2-2 = C'+1+(i-1)/2; Cc even: i/2; Cc odd:
+      m-(i-1)/2-2 = m'-(i-1)/2.  These are the formulas of L(a-1, b-1, b).
+  (ii) The Cc tip (index b+1, odd) is m - b/2 = C + b/2 + 1, the bottom of Cc's highs; B's highs C+1..C+b/2 are
+      below it.  Closing up moves Cc lows, B lows and A labels below the A tip by 0; A labels above it, v and B
+      highs by 1; Cc highs by 2.  Against L(a-1, b, b+1) (C' = C - 1, m' = m - 2): A even: C-a+i/2 = C'-(a-1)+i/2;
+      A odd: C-1-(i-1)/2-1 = C'-1-(i-1)/2; B even: b - i/2; B odd: C+1+(i-1)/2-1 = C'+1+(i-1)/2; Cc even: i/2;
+      Cc odd: m-(i-1)/2-2 = m'-(i-1)/2.  These are the formulas of L(a-1, b, b+1).  []
+  The tips are on different legs, so non-adjacent; Lemma 0 makes each a D move, and Theorem B (with a-1 >= 0)
+  finishes.  So S(a, b, b), b odd, and S(a, b, b+2), b even, are built by D moves alone, for every a >= 1.
+  (explore.py variants: from these exact labellings a peel to a seed exists for all a <= 20, b <= 16; in the
+  instances I printed, S(4,5,5) and S(3,4,6), the search's chain is the one of Lemma 7.)
+  Not reached: S(a, b, b) with b even and S(a, b, b+2) with b odd (the formula is not graceful there), unless
+  another pair of legs qualifies.  The 3-leg spiders left over are listed in 7d.
+
+  7b. Corollary E (four legs): S(1, x, b, b+1) for all x, b >= 1.
+  Take T = Z(x+1) = 0, x+1, 1, x, ...; its top label x+1 sits at position 1, so v has legs of 1 and x vertices,
+  and T_b = S(1, x, b, b+1).  T_0 is 1, x+2, 2, x+1, 3, ... with 0 also on x+2.  The leaves 0 and 1 both hang on
+  x+2 (non-adjacent); deleting them and closing up (subtract 2) gives x, 0, x-1, 1, ... = comp Z(x), a placement.
+  So T_0 is one D move above comp Z(x), which Section 3 builds.  Theorem A finishes.  (check.py four1, x <= 60,
+  b <= 40.)  In particular S(1,2,3,4) (consecutive legs, k = 1).
+
+  7c. Corollary F: S(1^s, b, b+1) (s legs of length 1) for every s >= 0.  T = star with centre s on top, leaves
+  0..s-1.  T_0 is the star with centre s+1 and leaves 0..s; deleting leaves 0, 1 gives the star with centre s-1
+  on top: down to the edge 0-1 or 0-2-1.  Theorem A finishes.  (check.py star 200.)
+
+  7d. Where it stops.
+  - Nesting.  Theorem A needs v on the TOP (or, by complement, the bottom) label of T.  In T_b the centre sits at
+    C, inside the label range, so T_b cannot itself be the T of a second layer.  One layer of legs (b, b+1) per
+    construction; everything else has to come from T.
+  - Four legs S(x, y, b, b+1).  Theorem A reduces this to: find a placement of the path T with legs x, y at v,
+    v on top, such that T_0 (a 3-leg spider S(x, y, 1), centre on top, 0 on the centre) is D-buildable.  Proved
+    for x = 1 (7b).  By search (explore.py four 8 3000, four_consec.out; "found" = an explicit chain, checked):
+    every x <= 2, y <= 8 works with the first labelling tried; x = 2, y = 10 after 27 (x = 2, y = 14 did not
+    finish in 300 s: the labelling enumerator in explore.py is the bottleneck); x = 3..7 with y <= 8 mostly
+    found, but the number of labellings tried before success grows fast (x = 6, y = 8: 1,138; x = 7, y = 8:
+    2,381); (3, 8), (4, 8), (8, 8) not found in the first 3,000 -- a search wall, not a counterexample.
+    No pattern found for x >= 2.
+  - Four consecutive legs S(k, k+1, k+2, k+3): all three pairings work for k <= 4 (four_consec.out); with the
+    pair (k+2, k+3) as the layer: k = 5, 6, 7 found after 81, 501, 2,381 labellings (consec_big.out); beyond
+    that the search slows by about 5x per step, so roughly k = 8 is where this brute search stops.
+    Only k = 1 is covered by a written rule (7b).
+  - 3-leg spiders covered by Theorem B + Lemma 7: some two legs (x, y), x <= y, have y = x+1, or y = x odd, or
+    y = x+2 with x even.  Left over (n <= 15): n = 7: S(2,2,2); n = 10: S(1,3,5), S(1,4,4), S(2,2,5); n = 11:
+    S(1,3,6), S(2,2,6); n = 13 adds S(4,4,4), S(1,4,7); at n = 15, 6 of the 16 3-leg spiders.  The share left over
+    grows with n.  These small ones are D-buildable (../legmove, all trees n <= 17), just not by this family;
+    S(6,13,20) has no D build at all (../dmove/REPORT.md).
+
+8. KNOWN GAPS
+  - None known in the argument for Theorems A, B, Lemma 7 and Corollaries E, F.  It has not been refereed.
+  - The seed convention: a chain that peels to 2-0-1 is complemented (Lemma 6), so for a = 3 (mod 4) the
+    spider ends at comp L(a,b,b+1), not L.  If "built from 0-2-1" must end at a prescribed labelling, that case
+    needs the complement stated, as above.
+  - Literature: not checked for D-move (double-leaf) builds of spiders; the labelling itself is probably of the
+    Huang-Kotzig-Rosa / alpha-path kind (not checked which).
+
+9. WHAT A REFEREE SHOULD ATTACK
+  1. Lemma 0: that "delete two non-adjacent leaves, close up, still graceful" is exactly the inverse of move D as
+     defined in PROOF_IC2.txt / dexh.cpp (new points X = g1, Y = g2 + 1; each hung on an old vertex).
+  2. Lemma 2 and Lemma 3's case split by the parity of b: which tip is the low one, and that every surviving low
+     (high) label lies on the claimed side of X (Y).  Small cases b = 1 (B tip hangs on v) and b = 2.
+  3. Lemma 1's label count: floor/ceil of b/2 for the even and odd indices of legs of b and b+1 vertices.
+  4. Lemma 5's re-indexing (comp Z(m-2)), and the seed parity a = 3 (mod 4).
+  5. Lemma 7: the claim that the leg-A tip lies between the climbing and falling halves of the zigzag, and the
+     a = 1 case (leg A disappears; L(0, ., .) is the path case of Theorem B).
+  6. Theorem A's hypothesis: the chain for T_0 must end at exactly the placement "T raised by 1, leaf 0 on v";
+     check that Theorem B and Corollaries E, F supply that exact placement, not just the tree.
+
+FILES (all in src/attack2/explore/dmove3/)
+  PROOF.txt        this file
+  EXPECTED.txt     guesses written before running (X1-X7)
+  check.py         every formula and chain above, replayed from the definition of D   -> check.out
+  draw.py          the rail pictures                                                   -> example_3_4.out
+  explore.py       peel search (exact DFS), variants, four-leg and consecutive searches -> variants.out,
+                   zfour.out, star_explore.out, four_consec.out, consec_big.out

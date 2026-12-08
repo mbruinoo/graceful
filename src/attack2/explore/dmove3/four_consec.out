@@ -1,0 +1,23 @@
+S(x, y, b, b+1) via T = path with legs x, y at v on top; cap 3000 labellings; entry = labellings tried until success, - = none in cap
+  x= 1 y=1..8:    1   1   1   1   1   1   1   1
+  x= 2 y=2..8:    1   1   1   1   1   1   1
+  x= 3 y=3..8:    1   1   2   1  49   -
+  x= 4 y=4..8:    9   4   3 100   -
+  x= 5 y=5..8:   39  81 239 658
+  x= 6 y=6..8:  171 5011138
+  x= 7 y=7..8: 12522381
+  x= 8 y=8..8:    -
+
+real	3m56.643s
+user	3m54.880s
+sys	0m0.099s
+S(1, 2, 3, 4) n=11: pair (1,2): yes (1 tried) | pair (2,3): yes (1 tried) | pair (3,4): yes (1 tried)
+S(2, 3, 4, 5) n=15: pair (2,3): yes (4 tried) | pair (3,4): yes (1 tried) | pair (4,5): yes (1 tried)
+S(3, 4, 5, 6) n=19: pair (3,4): yes (81 tried) | pair (4,5): yes (1 tried) | pair (5,6): yes (1 tried)
+S(4, 5, 6, 7) n=23: pair (4,5): yes (501 tried) | pair (5,6): yes (100 tried) | pair (6,7): yes (4 tried)
+
+real	0m9.384s
+user	0m9.337s
+sys	0m0.004s
+
+[exited with code 0]

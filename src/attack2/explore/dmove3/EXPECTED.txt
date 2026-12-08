@@ -1,0 +1,22 @@
+Expectations written before running the scripts in dmove3/ (8 Dec 2026).
+
+X1 check.py: L(a,b,b+1) graceful; deleting the two tips and compacting gives exactly L(a,b-1,b) (no mirror)
+   for every a, b; new points X = ceil(b/2), Y = C + ceil(b/2); new edges X-(Y+1), Y-(X+1) (b even) or
+   X-(Y-1), Y-(X-1) (b odd), lengths C-1 and C+1.  Expect all pass, a, b <= 80.
+X2 check.py: Z(m) minus both ends, compacted, = comp Z(m-2).  Expect pass.
+X3 check.py: chain ends on comp of 0-2-1 exactly when a = 3 mod 4.  Expect pass.
+X4 check.py layer: for random graceful T with v at the top label, T_b peels to T_0 for every b.  Expect pass
+   (the argument never looks inside T).
+X5 explore.py: the L formula with c = b (b odd) or c = b+2 (b even) is graceful but no peel order from it
+   reaches a seed in most cases (guess: fails for nearly all b >= 3).
+X6 explore.py: S(1,1,t) with v at top (from Z) peels for every t, giving S(1, x, b, b+1) for all x, b.  Unsure;
+   guess 60% yes.
+X7 explore.py: four consecutive legs S(k,k+1,k+2,k+3): some pairing + some T works for small k (guess yes up to
+   k ~ 5, unknown pattern beyond).
+
+Outcomes:
+X1 RIGHT (check.out).  X2 RIGHT.  X3 RIGHT.  X4 RIGHT.
+X5 WRONG: from the same formula a peel to a seed exists for every a <= 20, b <= 16; the right first move deletes
+   the tips of A and B (c = b) or A and C (c = b+2), landing in L(a-1, ., .+1).  Became Lemma 7.
+X6 RIGHT, and with a one-line reason: T_0 minus its leaves 0, 1 is comp Z(x).  Became Corollary E.
+X7 RIGHT as far as the brute search reaches (k <= 7); no rule for k >= 2.

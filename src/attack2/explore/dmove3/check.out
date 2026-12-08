@@ -1,0 +1,14 @@
+spider: a <= 50, b <= 50: 2500 spiders, 0 failures, 600 chains via complement
+S(100,200,201) n=502: lemmas OK | chain OK 
+S(300,100,101) n=502: lemmas OK | chain OK 
+S(1,250,251) n=503: lemmas OK | chain OK 
+S(250,1,2) n=254: lemmas OK | chain OK 
+S(167,166,167) n=501: lemmas OK | chain OK | complement
+S(333,333,334) n=1001: lemmas OK | chain OK 
+S(500,250,251) n=1002: lemmas OK | chain OK 
+path: 3 <= m <= 300: failures []
+layer: 2000 random graceful trees on 2..20 vertices, b <= 25: 0 failures
+extra (Lemma 7): a <= 60, b <= 60: 3600 cases (c = b for b odd, c = b+2 for b even), 0 failures
+four1 (S(1,x,b,b+1)): x <= 60, b <= 40: 0 failures
+star: s <= 200: failures []
+a=0 (path, legs b and b+1 at the vertex labelled b+1), 1 <= b < 80: failures []
