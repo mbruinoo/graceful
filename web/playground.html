@@ -23,22 +23,30 @@ button svg{width:20px;height:20px}
 .good .box.one{fill:var(--ok);stroke:var(--ok)}
 #rub{stroke:var(--new);stroke-width:2.5;stroke-dasharray:6 5;fill:none}
 .hit{fill:transparent}
+.node.sel{fill:var(--new);stroke:var(--ink);stroke-width:2.5}
+.lbl{fill:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lbl.len{paint-order:stroke;stroke:var(--bg);stroke-width:5px;font-weight:600}
+.lbl.dup{fill:var(--bad)}
+button.on{background:var(--ink);color:var(--bg)}
 .ghost{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:3 5}
 </style>
 <div id="wrap">
   <div id="tools">
+    <button id="lab" aria-label="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4 9h17M3 15h17"/></svg></button>
     <button id="undo" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12"/></svg></button>
     <button id="clear" aria-label="clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <svg id="s" viewBox="0 0 1000 720" role="img" aria-label="whiteboard">
     <rect class="hit" id="bg" x="0" y="0" width="1000" height="720"/>
     <line id="rail" x1="40" y1="640" x2="960" y2="640"/>
-    <g id="arcs"></g><g id="edges"></g><path id="rub" d=""/><g id="boxes"></g><g id="rnodes"></g><g id="fnodes"></g>
+    <g id="arcs"></g><g id="edges"></g><path id="rub" d=""/><g id="boxes"></g><g id="rnodes"></g><g id="fnodes"></g><g id="labels"></g>
   </svg>
 </div>
 <script>
 const NS='http://www.w3.org/2000/svg', S=document.getElementById('s'), RY=640, SPLIT=330;
-let nodes=[], edges=[], nextId=1, hist=[], hover=null;
+let nodes=[], edges=[], nextId=1, hist=[], hover=null, sel=null, showLab=false;
+try{showLab=localStorage.getItem('lab')==='1'}catch(e){}
+const scale=()=>1000/S.getBoundingClientRect().width;
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const snap=()=>{hist.push(JSON.stringify({nodes,edges,nextId}));if(hist.length>200)hist.shift()};
 const pt=ev=>{const r=S.getBoundingClientRect();return{x:(ev.clientX-r.left)*1000/r.width,y:(ev.clientY-r.top)*720/r.height}};
@@ -49,19 +57,24 @@ function graceful(){const n=nodes.length;if(n<2||edges.length!==n-1)return false
   const seen=new Set([nodes[0].id]),st=[nodes[0].id];while(st.length){const v=st.pop();for(const e of edges){const w=e[0]===v?e[1]:e[1]===v?e[0]:null;if(w!==null&&!seen.has(w)){seen.add(w);st.push(w)}}}
   return seen.size===n}
 function render(){
-  for(const g of ['arcs','edges','boxes','rnodes','fnodes'])document.getElementById(g).innerHTML='';
+  for(const g of ['arcs','edges','boxes','rnodes','fnodes','labels'])document.getElementById(g).innerHTML='';
   const n=nodes.length,cnt={};
   for(const e of edges){const d=Math.abs(idx(e[0])-idx(e[1]));cnt[d]=(cnt[d]||0)+1}
-  S.classList.toggle('good',graceful());
+  S.classList.toggle('good',graceful());document.getElementById('lab').classList.toggle('on',showLab);
+  const fs=Math.max(15,13*scale()),LB=document.getElementById('labels');
+  const txt=(x,y,t,c)=>{const e=el('text',{class:'lbl '+(c||''),x,y,'font-size':fs},LB);e.textContent=t};
   for(const e of edges){const a=idx(e[0]),b=idx(e[1]),lo=Math.min(a,b),hi=Math.max(a,b),xa=rx(lo),xb=rx(hi),r=(xb-xa)/2,dup=cnt[hi-lo]>1;
     el('path',{class:'arc'+(dup?' dup':''),d:`M${xa} ${RY}A${r} ${r} 0 0 1 ${xb} ${RY}`},arcs);
-    const A=nodes[a],B=nodes[b];el('line',{class:'edge'+(dup?' dup':''),x1:A.fx,y1:A.fy,x2:B.fx,y2:B.fy},document.getElementById('edges'))}
+    const A=nodes[a],B=nodes[b];if(showLab){txt((xa+xb)/2,RY-r,hi-lo,'len'+(dup?' dup':''));txt((A.fx+B.fx)/2,(A.fy+B.fy)/2,hi-lo,'len'+(dup?' dup':''))}
+    el('line',{class:'edge'+(dup?' dup':''),x1:A.fx,y1:A.fy,x2:B.fx,y2:B.fy},document.getElementById('edges'))}
   const bw=Math.min(26,640/Math.max(n-1,1));
   for(let k=1;k<n;k++){const c=cnt[k]||0;el('rect',{class:'box'+(c===1?' one':c>1?' dup':''),x:500+(k-1-(n-1)/2)*bw+2,y:680,width:bw-4,height:Math.min(bw-4,22),rx:3},boxes)}
   nodes.forEach((v,i)=>{
-    const c=el('circle',{class:'node'+(hover===v.id?' hi':''),cx:rx(i),cy:RY,r:hover===v.id?11:9},rnodes);
+    const cls='node'+(sel===v.id?' sel':hover===v.id?' hi':'');
+    el('circle',{class:cls,cx:rx(i),cy:RY,r:sel===v.id||hover===v.id?11:9},rnodes);
+    if(showLab){txt(rx(i),RY+16+fs*.6,i);txt(v.fx,v.fy-14-fs*.6,i)}
     const h=el('circle',{class:'hit',cx:rx(i),cy:RY,r:22},rnodes);h.dataset.id=v.id;h.dataset.kind='r';
-    el('circle',{class:'node'+(hover===v.id?' hi':''),cx:v.fx,cy:v.fy,r:hover===v.id?12:10},fnodes);
+    el('circle',{class:cls,cx:v.fx,cy:v.fy,r:sel===v.id||hover===v.id?12:10},fnodes);
     const g=el('circle',{class:'hit',cx:v.fx,cy:v.fy,r:22},fnodes);g.dataset.id=v.id;g.dataset.kind='f'});
   if(!n){el('circle',{class:'ghost',cx:500,cy:RY,r:10},rnodes)}
 }
@@ -69,30 +82,35 @@ function insertAt(x){snap();let g=0;nodes.forEach((v,i)=>{if(rx(i)<x)g=i+1});
   const fx=Math.max(40,Math.min(960,x+(Math.random()-.5)*30)),fy=90+Math.random()*190;
   nodes.splice(g,0,{id:nextId++,fx,fy});render()}
 function toggle(a,b){if(a===b)return;snap();const i=edges.findIndex(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a));if(i>=0)edges.splice(i,1);else edges.push([a,b]);render()}
-function remove(id){snap();nodes=nodes.filter(v=>v.id!==id);edges=edges.filter(e=>e[0]!==id&&e[1]!==id);render()}
-function near(p,kind){let best=null,bd=28;nodes.forEach((v,i)=>{for(const k of kind){const x=k==='r'?rx(i):v.fx,y=k==='r'?RY:v.fy,d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best={id:v.id,kind:k,x,y}}}});return best}
-let drag=null,lastTap={id:null,t:0};
+function remove(id){if(sel===id)sel=null;snap();nodes=nodes.filter(v=>v.id!==id);edges=edges.filter(e=>e[0]!==id&&e[1]!==id);render()}
+function near(p,kind){let best=null,bd=Math.max(28,24*scale());nodes.forEach((v,i)=>{for(const k of kind){const x=k==='r'?rx(i):v.fx,y=k==='r'?RY:v.fy,d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best={id:v.id,kind:k,x,y}}}});return best}
+let drag=null,press=null;
 S.addEventListener('pointerdown',ev=>{const p=pt(ev),h=near(p,['r','f']);S.setPointerCapture(ev.pointerId);
   if(!h){drag={mode:'bg',p0:p};return}
-  drag={mode:h.kind==='f'&&!ev.shiftKey?'move':'link',id:h.id,x0:h.x,y0:h.y,p0:p,moved:false,pre:JSON.stringify({nodes,edges,nextId})}});
+  drag={mode:h.kind==='f'&&!ev.shiftKey?'move':'link',id:h.id,x0:h.x,y0:h.y,p0:p,moved:false,pre:JSON.stringify({nodes,edges,nextId})};
+  clearTimeout(press);const d0=drag;press=setTimeout(()=>{if(drag===d0&&!d0.moved){drag=null;remove(d0.id)}},650)});
 S.addEventListener('pointermove',ev=>{const p=pt(ev);
   if(!drag){const h=near(p,['r','f']),id=h?h.id:null;if(id!==hover){hover=id;render()}return}
   if(drag.mode==='bg')return;
-  if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>6)drag.moved=true;
+  if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>Math.max(6,8*scale()))drag.moved=true;
   if(drag.mode==='move'&&drag.moved){const v=nodes[idx(drag.id)];
     const t=near(p,['f']);                          // dropping one free node on another links them
     v.fx=Math.max(20,Math.min(980,p.x));v.fy=Math.max(20,Math.min(SPLIT+250,p.y));render()}
   if(drag.mode==='link')document.getElementById('rub').setAttribute('d',`M${drag.x0} ${drag.y0}L${p.x} ${p.y}`)});
 S.addEventListener('pointerup',ev=>{const p=pt(ev),d=drag;drag=null;document.getElementById('rub').setAttribute('d','');if(!d)return;
-  if(d.mode==='bg'){if(Math.hypot(p.x-d.p0.x,p.y-d.p0.y)<8)insertAt(p.x);return}
-  if(!d.moved){const now=Date.now();if(lastTap.id===d.id&&now-lastTap.t<380){remove(d.id);lastTap={id:null,t:0}}else lastTap={id:d.id,t:now};return}
+  clearTimeout(press);
+  if(d.mode==='bg'){if(Math.hypot(p.x-d.p0.x,p.y-d.p0.y)<Math.max(8,10*scale())){if(sel!==null){sel=null;render()}else insertAt(p.x)}return}
+  if(!d.moved){if(sel===null){sel=d.id;render()}else if(sel===d.id){sel=null;render()}else{const a=sel;sel=null;toggle(a,d.id)}return}
   if(d.mode==='link'){const t=near(p,['r','f']);if(t)toggle(d.id,t.id)}
   else if(d.mode==='move'){hist.push(d.pre);const v=nodes[idx(d.id)];
     if(p.y>RY-40){const t=near({x:p.x,y:RY},['r']);const s=JSON.parse(d.pre).nodes.find(q=>q.id===d.id);v.fx=s.fx;v.fy=s.fy;if(t)toggle(d.id,t.id);else render()}
     else{let hit=null;nodes.forEach(w=>{if(w.id!==d.id&&Math.hypot(w.fx-p.x,w.fy-p.y)<22)hit=w});
       if(hit){const s=JSON.parse(d.pre).nodes.find(q=>q.id===d.id);v.fx=s.fx;v.fy=s.fy;hist.pop();toggle(d.id,hit.id)}}}});
-document.getElementById('undo').onclick=()=>{const s=hist.pop();if(s){({nodes,edges,nextId}=JSON.parse(s));render()}};
-document.getElementById('clear').onclick=()=>{if(nodes.length){snap();nodes=[];edges=[];render()}};
+document.getElementById('lab').onclick=()=>{showLab=!showLab;try{localStorage.setItem('lab',showLab?'1':'0')}catch(e){}render()};
+S.addEventListener('pointercancel',()=>{clearTimeout(press);drag=null;document.getElementById('rub').setAttribute('d','')});
+addEventListener('resize',render);
+document.getElementById('undo').onclick=()=>{sel=null;const s=hist.pop();if(s){({nodes,edges,nextId}=JSON.parse(s));render()}};
+document.getElementById('clear').onclick=()=>{if(nodes.length){snap();nodes=[];edges=[];sel=null;render()}};
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();document.getElementById('undo').click()}});
 // start with one edge
 nodes=[{id:nextId++,fx:440,fy:190},{id:nextId++,fx:560,fy:190}];edges=[[1,2]];render();
