@@ -1,5 +1,33 @@
 # graceful — a bracket model for the Graceful Tree Conjecture
 
+In mathematics, a "tree" is a set of points joined by lines, with no loops.
+
+<p align="center"><img src="figures/trees_not_trees.gif" width="640" alt="Trees and not trees"></p>
+
+The points are called "nodes," and the lines are called "edges". Mathematicians use trees to represent many different concepts, but we can think of these problems like a math puzzle. One puzzle in particular has plagued researchers since 1967: the [Graceful Tree Conjecture](https://en.wikipedia.org/wiki/Graceful_labeling).
+
+A graceful labelling means giving a label to every node and edge, with the counting numbers 1, 2, 3, 4, ... like this:
+
+<p align="center"><img src="figures/labelling.gif" width="420" alt="Gracefully labelling a tree"></p>
+
+Each edge's label is the difference between the nodes it connects. For example, an edge that connects 5 and 3 would be labeled **2**. (5 - 3 = 2)
+
+The Graceful Tree Conjecture proposes that *all* trees can be labeled this way. This problem seems simple for smaller trees:
+
+<p align="center"><img src="figures/three_unlabelled.png" width="200" alt="A tree with three nodes"> <img src="figures/three_labelled.png" width="200" alt="The same tree, gracefully labelled"></p>
+
+However, for larger sized trees (n=8), labelling becomes more difficult:
+
+<p align="center"><img src="figures/eight.gif" width="460" alt="Three labellings of one tree with eight nodes"></p>
+
+We've already computed the graceful labelling of every tree with up to 35 nodes ([Fang, 2010](https://arxiv.org/abs/1003.3045)). But the conjecture has not yet been proven: there's no general rule (or set of rules) that prove all trees, even extremely large trees, can be labeled gracefully.
+
+<!-- figure still to come: animation of a very large tree being labelled -->
+
+---
+
+## The notebook
+
 **Status: the Graceful Tree Conjecture is open, and nothing here proves it.**
 This repository makes one picture of the problem exact, proves a few small
 things about it, and records two conjectures that are *stronger* than the
