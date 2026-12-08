@@ -2379,3 +2379,4 @@ Main session: EXPLAINER.md (one page for the author: problem, picture, what is P
 Since (121): IC2 and end-gap corollary Proved; Theorem CH Proved; D-only Fails at S(6,13,20); lobster2 construction Z breaks by 100-200; lit8.
 Launched (opus x3): dmove2 (why S(6,13,20) needs an L step; criterion and L + D recipe for 3-leg spiders); referee_short_A (two-stack lemma, single-leaf move, path zigzag); dmove3 (written argument for S(a,b,b+1) by D moves).
 Next: read the three reports; a class of placements closed under L + D; even centre degree for Theorem CH; referee Theorem S.
+dmove3 (handed back): Theorems A, B (attach legs b, b+1 at the top label by D moves; S(a,b,b+1) and relatives) written; referees dmove3_A (opus), dmove3_B (sonnet) no gap -> Proved; README updated. referee_short_A: two-stack lemma, single-leaf move, path zigzag: no gap (one referee each).

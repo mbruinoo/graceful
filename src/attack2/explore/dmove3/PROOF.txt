@@ -284,3 +284,13 @@ FILES (all in src/attack2/explore/dmove3/)
   draw.py          the rail pictures                                                   -> example_3_4.out
   explore.py       peel search (exact DFS), variants, four-leg and consecutive searches -> variants.out,
                    zfour.out, star_explore.out, four_consec.out, consec_big.out
+
+---------------------------------------------------------------------------------------------------------------
+Referee corrections (referee_dmove3_A, referee_dmove3_B; wording only, no statement changes)
+ 1. Lemma 7(i), case b = 1: the peel lands on L(a-1, 0, 1) = Z(a), which is built by Section 3 (not Theorem B, which
+    needs b >= 1).
+ 2. Lemma 7 and Corollary E use chains that may end at the complement of the target; Lemma 6 (D commutes with
+    complementing) closes this and applies throughout.
+ 3. Section 7d recount of uncovered three-leg spiders: n = 12: S(1,3,7), S(2,2,7); n = 13: S(1,3,8), S(1,4,7),
+    S(2,2,8), S(4,4,4); n = 14: five; n = 15: six of sixteen.
+ 4. There is no Lemma 4 (numbering only).

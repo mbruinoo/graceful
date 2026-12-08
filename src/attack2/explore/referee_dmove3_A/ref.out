@@ -1,0 +1,8 @@
+lemma5 done, fails 0
+theorem B a,b<=30 done, fails 0
+lemma7 done, fails 0
+corE done, fails 0
+corF done, fails 0
+random T layers done, fails 0
+big B done, fails 0
+TOTAL FAILS 0

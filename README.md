@@ -2557,8 +2557,14 @@ single-leaf insertions in a row, so every D move that is not is interior–inter
 "D alone builds every tree from one edge or 0–2–1" **Fails**: the spider S(6,13,20) (n = 40) has no D-only build
 (two independent exhaustive searches, `src/attack2/explore/dmove/dfind.cpp`, `dexh.cpp`); smallest failing 3-leg spider, other
 families not searched for smaller ones; ten more at n = 50 and S(7,75,17) at n = 100. With single-leaf insertion allowed too
-(L + D) S(6,13,20) and the ten n = 50 spiders are built. *Observation*: S(a, b, b+1) is D-buildable by a fixed recipe (block
-zigzag labelling, peel the tips of the two long legs together; `dmove/spiderrule.py`, all a, b ≤ 40 and sizes to 1,002);
+(L + D) S(6,13,20) and the ten n = 50 spiders are built. **Proved** (`src/attack2/explore/dmove3/PROOF.txt`; referees `referee_dmove3_A`, `referee_dmove3_B` found no gap):
+*Theorem A* — if `T` is gracefully labelled on `0..t` with `v` at label `t`, and the placement "`T` raised by 1 plus a leaf
+0 on `v`" is built by D moves, then so is `T` with two legs of `b` and `b+1` vertices attached at `v` (block zigzag; the two
+tips come off together, `b` more D moves). *Theorem B* — every spider S(a, b, b+1) is built by D moves alone from 0–1, 0–2–1
+or 2–0–1, in `b + ⌊a/2⌋` moves. Also S(a, b, b) for `b` odd, S(a, b, b+2) for `b` even, S(1, x, b, b+1), and
+S(1,…,1, b, b+1). The labelling is Rosa's zigzag slotted into a path labelling (classical device; whether it is the
+Huang–Kotzig–Rosa spider labelling was not checked). Theorem A cannot be applied twice (the centre is not at the top label).
+Uncovered three-leg spiders start at S(2,2,2);
 every spider failure seen has no two legs differing by 1. Paths: Rosa's zigzag minus both ends is the mirrored zigzag, so
 paths are D-buildable, each step splitting into two single insertions (`dmove/pathrule.py`; written, unrefereed).
 The statement that would imply the Graceful Tree Conjecture is now "L + D from one edge" (*Conjecture*, evidence: every
