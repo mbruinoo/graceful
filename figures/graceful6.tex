@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\tikzset{
+  vertex/.style={circle, draw, minimum size=7mm, inner sep=0pt},
+  diff/.style={midway, fill=white, inner sep=1.5pt, font=\small},
+}
+\begin{document}
+\begin{tikzpicture}[x=1.4cm, y=1.4cm]
+  \node[vertex] (v0) at (1.75,0) {0};
+  \node[vertex] (v4) at (0.5,-1) {4};
+  \node[vertex] (v5) at (2,-1) {5};
+  \node[vertex] (v2) at (3,-1) {2};
+  \node[vertex] (v3) at (0,-2) {3};
+  \node[vertex] (v1) at (1,-2) {1};
+  \draw (v0) -- (v5) node[diff] {5};
+  \draw (v0) -- (v4) node[diff] {4};
+  \draw (v4) -- (v1) node[diff] {3};
+  \draw (v0) -- (v2) node[diff] {2};
+  \draw (v4) -- (v3) node[diff] {1};
+\end{tikzpicture}
+\end{document}
