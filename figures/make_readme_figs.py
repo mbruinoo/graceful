@@ -32,12 +32,12 @@ def layout(n, edges, root=0, dx=1.15, dy=1.25):
 def page(body, box):
     (x0, y0, x1, y1) = box
     return "\\begin{tikzpicture}\n\\useasboundingbox (%.2f,%.2f) rectangle (%.2f,%.2f);\n%s\\end{tikzpicture}\n" % (x0, y0, x1, y1, body)
-def draw(pos, edges, ox=0.0, labels=None, elabels=False, bad=(), style_nodes=True):
+def draw(pos, edges, ox=0.0, labels=None, elabels=False, bad=(), style_nodes=True, eshow=None):
     s = ""
     for i, (u, v) in enumerate(edges):
         st = "badedge" if i in bad else "edge"
         lab = ""
-        if elabels and labels:
+        if elabels and labels and (eshow is None or abs(labels[u] - labels[v]) in eshow):
             col = "\\color{bad}\\bfseries " if i in bad else ""
             lab = " node[diff] {%s%d}" % (col, abs(labels[u] - labels[v]))
         s += "\\draw[%s] (%.2f,%.2f) -- (%.2f,%.2f)%s;\n" % (st, pos[u][0] + ox, pos[u][1], pos[v][0] + ox, pos[v][1], lab)
@@ -64,21 +64,21 @@ def almost(n, edges, seed):
 
 def tex(name, pages):
     open(os.path.join(SRC, name + ".tex"), "w").write(PRE + "".join(pages) + "\\end{document}\n")
-def build(name, gif=None, hold=300, fade=6):
+def build(name, gif=None, hold=300, fade=6, holds=None):
     """compile src/name.tex; pages -> PNG; if gif: cross-fading GIF (hold in 1/100 s per frame, fade steps between)"""
     tecs = ["pdflatex", "-interaction=nonstopmode"] if shutil.which("pdflatex") else (["tectonic"] if shutil.which("tectonic") else
             ["nix", "--extra-experimental-features", "nix-command", "--extra-experimental-features", "flakes", "run", "nixpkgs#tectonic", "--"])
     subprocess.run(tecs + [name + ".tex"], cwd=SRC, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     pdf = os.path.join(SRC, name + ".pdf")
     if not gif:
-        subprocess.run(["pdftoppm", "-png", "-r", "200", "-singlefile", pdf, os.path.join(HERE, name)], check=True)
+        subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", pdf, os.path.join(HERE, name)], check=True)
     else:
-        tmp = os.path.join(SRC, "_" + name); subprocess.run(["pdftoppm", "-png", "-r", "110", pdf, tmp], check=True)
+        tmp = os.path.join(SRC, "_" + name); subprocess.run(["pdftoppm", "-png", "-r", "220", pdf, tmp], check=True)
         frames = sorted(f for f in os.listdir(SRC) if f.startswith("_" + name + "-") and f.endswith(".png"))
         fr = [os.path.join(SRC, f) for f in frames]; cmd = ["convert", "-loop", "0"]
         for i, f in enumerate(fr):
             nx = fr[(i + 1) % len(fr)]
-            cmd += ["-delay", str(hold), f]
+            cmd += ["-delay", str(holds[i] if holds else hold), f]
             if fade and (gif != "once" or i + 1 < len(fr)): cmd += ["(", "-delay", "7", f, nx, "-morph", str(fade), "-delete", "0,-1", ")"]
         cmd += ["-layers", "Optimize", os.path.join(HERE, name + ".gif")]
         subprocess.run(cmd, check=True)
@@ -128,19 +128,23 @@ for k in range(4):
     pages.append(page(body, BOX))
 tex("trees_not_trees", pages); build("trees_not_trees", gif="loop")
 
-# 2. Gracefully labelling a tree: bare -> node numbers -> edge differences ------------------------------------
+# 2. Gracefully labelling a tree: node numbers one at a time, then edge differences one at a time ---------------
 n6, e6 = 6, [(0,1),(0,2),(0,3),(1,4),(1,5)]
-lab6 = graceful_labellings(n6, e6, 1, 3)[0]; pos6 = centre(layout(n6, e6, dx=1.6, dy=1.9), 3.6); BOX2 = (-0.4, -4.6, 7.6, 1.5); t2 = "\\node[ttl] at (3.6,1.0) {Gracefully labelling a tree};\n"
-tex("labelling", [page(t2 + draw(pos6, e6, labels=[None] * n6), BOX2), page(t2 + draw(pos6, e6, labels=lab6), BOX2), page(t2 + draw(pos6, e6, labels=lab6, elabels=True), BOX2)])
-build("labelling", gif="loop", hold=250)
+lab6 = graceful_labellings(n6, e6, 1, 3)[0]; pos6 = centre(layout(n6, e6, dx=1.6, dy=1.9), 3.6); BOX2 = (-0.4, -5.2, 7.6, 0.6)
+t2 = "\\node[font=\\normalsize\\itshape] at (3.6,-4.8) {Gracefully labelling a tree};\n"
+pg2 = []; holds2 = []
+for k in range(0, n6 + 1): pg2.append(page(t2 + draw(pos6, e6, labels=[x if x <= k else None for x in lab6]), BOX2)); holds2.append(60)
+for k in range(1, n6): pg2.append(page(t2 + draw(pos6, e6, labels=lab6, elabels=True, eshow=set(range(1, k + 1))), BOX2)); holds2.append(60)
+holds2[0] = 120; holds2[-1] = 350
+tex("labelling", pg2); build("labelling", gif="loop", holds=holds2, fade=2)
 
 # 3. three nodes --------------------------------------------------------------------------------------------------
-p3 = {0: (0, 0), 1: (2.0, 0), 2: (4.0, 0)}; e3 = [(0, 1), (1, 2)]; BOX3 = (-0.7, -1.3, 4.7, 0.7); cap = "\\node[font=\\large] at (2.0,-1.0) {3 nodes};\n"
-tex("three_unlabelled", [page(draw(p3, e3, labels=[None] * 3) + cap, BOX3)]); build("three_unlabelled")
-tex("three_labelled", [page(draw(p3, e3, labels=[1, 3, 2], elabels=True) + cap, BOX3)]); build("three_labelled")
+p3 = {0: (1.3, 0), 1: (0, -1.9), 2: (2.6, -1.9)}; e3 = [(0, 1), (0, 2)]; BOX3 = (-0.7, -2.6, 3.3, 0.7)
+tex("three_unlabelled", [page(draw(p3, e3, labels=[None] * 3), BOX3)]); build("three_unlabelled")
+tex("three_labelled", [page(draw(p3, e3, labels=[1, 2, 3], elabels=True), BOX3)]); build("three_labelled")
 
 # 4. eight nodes: two graceful labellings and one that is not --------------------------------------------------
 n8, e8 = 8, [(0,1),(0,2),(0,3),(1,4),(1,5),(3,6),(6,7)]
 g = graceful_labellings(n8, e8, 2, 5); a, badi = almost(n8, e8, 11); pos8 = centre(layout(n8, e8, dx=1.7, dy=1.9), 3.9); BOX8 = (-0.4, -6.5, 8.2, 1.5)
 pg = [page("\\node[ttl] at (3.9,1.0) {%s};\n" % t + draw(pos8, e8, labels=L, elabels=True, bad=b), BOX8) for t, L, b in (("Graceful", g[0], ()), ("Graceful", g[1], ()), ("Not Graceful", a, badi))]
-tex("eight", pg); build("eight", gif="loop")
+tex("eight", pg); build("eight", gif="loop", hold=150, fade=4)

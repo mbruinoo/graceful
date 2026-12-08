@@ -9,12 +9,11 @@
 }
 \begin{document}
 \begin{tikzpicture}
-\useasboundingbox (-0.70,-1.30) rectangle (4.70,0.70);
-\draw[edge] (0.00,0.00) -- (2.00,0.00) node[diff] {2};
-\draw[edge] (2.00,0.00) -- (4.00,0.00) node[diff] {1};
-\node[vertex] at (0.00,0.00) {1};
-\node[vertex] at (2.00,0.00) {3};
-\node[vertex] at (4.00,0.00) {2};
-\node[font=\large] at (2.0,-1.0) {3 nodes};
+\useasboundingbox (-0.70,-2.60) rectangle (3.30,0.70);
+\draw[edge] (1.30,0.00) -- (0.00,-1.90) node[diff] {1};
+\draw[edge] (1.30,0.00) -- (2.60,-1.90) node[diff] {2};
+\node[vertex] at (1.30,0.00) {1};
+\node[vertex] at (0.00,-1.90) {2};
+\node[vertex] at (2.60,-1.90) {3};
 \end{tikzpicture}
 \end{document}
