@@ -1,0 +1,556 @@
+BAND2: EVERY D(beta; s_1..s_k) WITH beta >= 1 IS BUILDABLE WITH THE CENTRE AT 0
+=========================================================================
+
+Result. Let D(beta; s_1..s_k) be the tree made of a centre c with beta >= 1 leaves and k >= 1
+arms, arm i being a neighbour of c carrying s_i >= 1 leaves (any sizes, any order). Every such
+tree has a buildable placement with c at label 0: a sequence of leaf insertions, each one legal
+by Lemma IC, leading from one bracket to a graceful labelling of D(beta; s) in which c is at 0. The
+build is a two-pointer walk from a star. Only beta - kappa extra centre leaves are free, where
+kappa <= 1 is computed in §6, so beta >= 1 is what the argument uses.
+
+Status: the argument below is complete as far as this writer can see; no step resisted. Under
+CLAUDE.md it becomes Proved when two referees have re-read THIS text; until then the README keeps
+the word Conjecture for "Unequal arms". The replay of §10 (proofcheck.py, proofcheck.out) follows
+this text move by move and found 0 failures.
+
+Credit, one line: the walk, plan and gadget are band2/REPORT.md §2-§4; the corrections and the
+points written out here are those of referees referee_band2_BV/REPORT.md and
+referee_band2_BW/REPORT.md; Lemma IC and the conveyor (Lemma C) are README §15; gracefulness of
+diameter-4 trees is Classical (Zhao 1989; Jin-Meng-Wang 1993; centre at 0 for odd centre degree,
+Hrnciar-Haviar 2001), buildability is what is added here.
+
+Contents
+  §1 Definitions and Lemma IC
+  §2 Two-pointer lemma (label coordinates; r = 1; receivers)
+  §3 The band star, the pointer state (b, t), the four moves, excursions
+  §4 Staircase walks: lines, and why odd arms are turns with odd run
+  §5 The plan: words, rows and columns used, p, q, the cost kappa
+  §6 Choosing the plan: the cases on (O, E), with inequalities
+  §7 The start gadget (O = 0, E = 3 mod 4)
+  §8 The theorem; small cases k = 1, 2; beta >= 2; the final tree
+  §9 Worked examples (following the rules of §5-§7)
+  §10 Replay
+  §11 What changed relative to REPORT.md
+
+
+§1 DEFINITIONS AND LEMMA IC
+---------------------------
+
+A placement of a tree with m edges puts its m+1 vertices on the labels 0..m, one per label. The
+edge uv is drawn as the bracket [min, max] of the two labels; its length is the difference. The
+placement is graceful when the lengths are exactly 1, 2, ..., m. A bracket [a, e] (a < e)
+crosses gap h when a < h <= e.
+
+Gap h, 0 <= h <= m+1, is the slot just before label h. Inserting a point at gap h gives the
+new point label h and raises every old label >= h by one; the labels below h do not change.
+A bracket crossing gap h becomes one longer; every other bracket keeps its length.
+
+Lemma IC (README §15, Proved). A new leaf can be inserted at gap h, giving a graceful placement,
+iff the brackets crossing h have exactly the lengths r, r+1, ..., m for some r (r = m+1 when none
+cross); we then call h usable with length r. The new bracket has length r and the leaf hangs on
+the vertex at old label h - r (the left receiver) or at old label h + r - 1 (the right receiver),
+whichever exist; at least one exists.
+
+(In the new labelling the right receiver sits at label h + r: it is at distance r from the new
+point at label h.)
+
+A placement is buildable when it is reached from one bracket (one edge, labels 0 and 1) by
+insertions as in Lemma IC. To feed a vertex means: insert a new leaf on it, at the current gap,
+by Lemma IC.
+
+
+§2 TWO-POINTER LEMMA
+--------------------
+
+Lemma 2.1. Let P be graceful with labels 0..m, and let gap g (1 <= g <= m) be usable with length
+r. Put L = g - r and R = g + r - 1. Feed one receiver (insert at gap g; the new point gets label g).
+In the new placement P' (labels 0..m+1):
+
+   fed      next gap   its length   its left receiver   its right receiver   (labels of P')
+   L        g          r            L                   R
+   L        g+1        r+1          L                   R + 2
+   R        g          r+1          L - 1               R + 1
+   R        g+1        r            L + 1               R + 1
+
+Both gaps g and g+1 of P' are usable, whatever receivers exist.
+
+Proof. Let C be the set of brackets of P crossing g; their lengths are r..m. Every bracket of
+C has one end < g and the other >= g in P, so in P' one end <= g-1 and the other >= g+1: it now
+has length one more (r+1..m+1) and crosses both gaps g and g+1 of P'. A bracket of P not in C
+lies inside [0, g-1] or inside [g, m] of P, hence inside [0, g-1] or [g+1, m+1] of P'; it
+crosses neither gap g nor gap g+1. The new bracket is [L, g] if L was fed: it crosses gap g
+(L < g <= g) and not gap g+1 (g+1 > g). It is [g, g+r] if R was fed (R has label g + r in P'):
+it crosses gap g+1 (g < g+1 <= g+r) and not gap g. Hence the crossing sets are
+   fed L:  gap g: {r} u {r+1..m+1} = r..m+1;   gap g+1: r+1..m+1,
+   fed R:  gap g: r+1..m+1;                    gap g+1: {r} u {r+1..m+1} = r..m+1,
+which are upper intervals of 1..m+1, so both gaps are usable (Lemma IC) with the lengths in the
+table. The receivers of a gap h usable with length r' are the labels h - r' and h + r' - 1 of P'
+(Lemma IC applied to P'); substituting h in {g, g+1} and r' in {r, r+1} gives the last two
+columns: e.g. fed R, gap g: g - (r+1) = L - 1 and g + (r+1) - 1 = g + r = R + 1. ∎
+
+Which vertex sits at a P'-label: label l of P' carries the vertex of P-label l if l < g, the new
+point if l = g, and the vertex of P-label l - 1 if l > g.
+
+The case r = 1. Then L = g - 1 and R = g. In the first row the right receiver R = g is the new
+point; in the last row the left receiver L + 1 = g is the new point. For r >= 2 these labels are
+old vertices (old labels R - 1 and L + 1). The table itself, being in labels of P', needs no
+exception; only a sentence of the kind "the receiver is the vertex at old label R - 1" does
+(Lemma C of README §15 states the same exception). This is why everything below is written in
+label coordinates.
+
+Receivers. A receiver label may lie outside 0..m+1 (no vertex there). Usability of the new gap
+was derived from crossing sets alone and does not need the receiver to exist. A receiver is
+needed only when it is fed, and §3 (Rule F) feeds only receivers that are block vertices, so
+they exist.
+
+Corollary 2.2. Along any sequence of such steps the length r never decreases (it stays or grows
+by one), and the next gap is always the slot immediately to the left or to the right of the
+point just inserted.
+
+
+§3 THE BAND STAR, THE POINTER STATE, THE FOUR MOVES
+---------------------------------------------------
+
+3.1 The band star S(p, q), p >= 0, q >= p+1: centre c at label 0, and p + q leaves of c at labels
+1..p+q. The *bottom block* is the p vertices at labels 1..p; the *top block* is the q vertices at
+labels p+1..p+q; the vertex at label p+i is called *top index i*, 1 <= i <= q. S(p, q) is
+buildable with c at 0: start from the edge c-(leaf) on labels 0, 1, and insert at the top gap
+m+1 each time; nothing crosses it, so r = m+1 and the left receiver is label 0 = c (Lemma IC).
+S(p, q) is graceful since its lengths are 1..p+q.
+
+At the start take gap g = p+1. The brackets crossing it are [0, j] for j = p+1..p+q, of lengths
+p+1..p+q = m: usable with r = p+1. Left receiver label 0 (c); right receiver label 2p+1 = top
+index p+1, which exists since q >= p+1.
+
+3.2 Invariant. All later insertions are made at the current gap and the next gap is chosen by
+Lemma 2.1. Write n for the number of insertions so far (the *band points*), y of them to the left
+of the current gap and x to the right (n = x + y). Then at every time:
+
+ (I1) c is at label 0, the bottom block at labels 1..p in its original order, the band points at
+      labels p+1..p+n, the top block at labels p+n+1..p+n+q in its original order (top index i at
+      label p+n+i);
+ (I2) the current gap is g = p+1+y and is usable with some length r >= p+1.
+
+Proof by induction. True at the start (n = x = y = 0). An insertion at gap g = p+1+y puts the new
+point at label g, so it lies after the y band points left of the gap and before the x band points
+right of it and before the top block; labels < g (c, the bottom block, the left band points) do
+not move, labels >= g move up by one. So the blocks stay where (I1) says, with n+1 band points.
+By Corollary 2.2 the next gap is the slot just left of the new point (then x grows by one and
+the gap label stays g = p+1+y) or just right of it (then y grows by one and the gap label is
+g+1 = p+1+(y+1)); usability comes from Lemma 2.1, and r >= p+1 since r never decreases. ∎
+
+In words: the gap only ever steps over the point just inserted, never over an old vertex. So no
+block label ever changes, c stays at 0, and every new point lands strictly between the two
+blocks. (This is what makes the final placement a band placement.)
+
+3.3 Pointer coordinates. Define
+      b := g - r            (the label of the left receiver),
+      t := (g + r - 1) - p - n   (the right receiver's label, minus the p + n labels below the top block).
+By (I1) the vertex at label p+n+t is top index t, so "the right receiver is top index t" when
+1 <= t <= q. Substituting g = p+1+y and n = x+y:
+      b = p + 1 + y - r,        t = r - x.                                      (S)
+
+Where the pointers can be. Since 1 <= r: b <= g - 1 = p + y, and
+   b < 0         : no vertex;
+   b = 0         : c;
+   1 <= b <= p   : the bottom vertex at label b;
+   p < b <= p+y  : a band point left of the gap.
+Since R = g + r - 1 >= g: t >= 1 - x, and
+   1 - x <= t <= 0 : a band point right of the gap;
+   1 <= t <= q     : top index t;
+   t > q           : no vertex.
+
+3.4 The four moves. Combine Lemma 2.1 with (S). An insertion adds one to n and one to x or y.
+
+   move  feeds                         next gap   r      x, y     new (b, t)
+   H+    right receiver (top index t)  g+1        r      y+1      (b+1, t)
+   H-    right receiver (top index t)  g          r+1    x+1      (b-1, t)
+   V+    left receiver  (label b)      g          r      x+1      (b, t-1)
+   V-    left receiver  (label b)      g+1        r+1    y+1      (b, t+1)
+
+Derivation from (S): H+: y+1 and r fixed give b+1; x and r fixed give t. H-: r+1 with y fixed
+gives b-1; r+1 and x+1 give t. V+: r, y fixed give b; x+1 gives t-1. V-: r+1, y+1 give b;
+r+1, x fixed give t+1. (Equivalently from the table of Lemma 2.1: H+ is "fed R, gap g+1", new left
+receiver L+1, i.e. b+1, and new right receiver R+1, i.e. the same t after the band grew by one.)
+
+THE SIGN CONVENTION, used everywhere below: H+- moves b by +-1 and feeds the top vertex at t;
+V+- moves t by -+1 and feeds the bottom vertex at b. "+" is the forward direction of the walk:
+b up, t down. An H move never changes t and a V move never changes b.
+
+Rule F (feeding rule). An H move is made only when 1 <= t <= q and top index t is an arm vertex;
+a V move only when 1 <= b <= p and the bottom vertex b is an arm vertex. The other pointer is not
+fed and may be anywhere (at c, at a band point, or at no vertex).
+
+Lemma 3.1. Every move made under Rule F is a leaf insertion legal by Lemma IC, so the placement
+stays graceful and buildable; c is never fed, band points are never fed, centre-leaf block
+vertices are never fed.
+Proof. The current gap is usable (I2); the fed receiver is the block vertex named by Rule F, so
+it exists, and Lemma IC allows hanging the new leaf on it. ∎
+
+3.5 Excursions. X_H := H+ H- and X_V := V- V+.
+   X_H at (b, t): feeds top index t twice; (b, t) -> (b+1, t) -> (b, t); r grows by one.
+   X_V at (b, t): feeds bottom label b twice; (b, t) -> (b, t+1) -> (b, t); r grows by one.
+Both moves of an excursion feed the same vertex, because an H move does not change t and a V
+move does not change b. So Rule F holds for the second move iff it holds for the first, and the
+order inside an excursion is immaterial: H- H+ and V+ V- also feed the same vertex twice and
+return to (b, t). There is therefore no "unsafe" order; we fix X_H = H+ H- and X_V = V- V+ for
+definiteness (with this order b never becomes negative in the walks below; with the other order
+b = -1 can occur, which is harmless since b is not fed during an H move). The replay (§10) runs
+both orders.
+
+A nested excursion V- X_H^j V+ at (b, t) feeds bottom label b twice and top index t+1 exactly
+2j times, and returns to (b, t) (used only in the gadget, §7).
+
+
+§4 STAIRCASE WALKS: LINES, AND THE PARITY OF A LINE
+---------------------------------------------------
+
+Picture coordinates: row = b, column u := p + 1 - t (so the walk starts at (b, u) = (0, 0), and
+column u is top index p+1-u). Forward moves: H+ goes to row b+1 in the same column, V+ to column
+u+1 in the same row. H moves feed the current column; V moves feed the current row. (So in the
+REPORT's phrase: a step along b is charged to column t, a step along t to row b.)
+
+A staircase walk is a word made of forward moves H+, V+ with excursions (§3.5) inserted between
+them. Excursions do not change the position, so the forward moves alone trace a monotone lattice
+path from (0, 0). Cut it into maximal runs: the path is H+^rho_1 V+^rho_2 H+^rho_3 V+^rho_4 ...
+with T runs, rho_j >= 1 for j < T and rho_T >= 0. Run j is called *turn j*; odd j are C-turns
+(column turns, H runs) and even j are R-turns (row turns, V runs). The first run must be
+horizontal: at (0, 0) the row is c, which Rule F never feeds. Let (B_j, U_j) be the position at
+the start of turn j: B_1 = U_1 = 0; B_{j+1} = B_j + rho_j, U_{j+1} = U_j after a C-turn;
+B_{j+1} = B_j, U_{j+1} = U_j + rho_j after an R-turn.
+
+Lines. The *turn line* of a C-turn j is column U_j; of an R-turn j it is row B_j. In this text
+rho_j <= 2 always. A C-turn with rho_j = 2 passes through row B_j + 1 without turning: that row is
+its *straight line*; an R-turn with rho_j = 2 likewise has the straight column U_j + 1.
+
+Lemma 4.1 (lines are consecutive). Let nR, nC be the numbers of R- and C-turns and sr, sc the
+numbers of straight rows and columns. The rows that are turn lines or straight lines are exactly
+1, 2, ..., nrows with nrows = nR + sr, each exactly one of the two kinds; the columns that are
+turn lines or straight lines are exactly 0, 1, ..., ncols - 1 with ncols = nC + sc.
+Proof. Row coordinates change only during C-turns. C-turn j runs through rows
+B_j < (B_j + 1 if rho_j = 2) < B_j + rho_j = B_{j+1}, and B_{j+1} is the turn row of R-turn j+1
+when j < T. Turn 1 starts at row 0 (= c, not a line). So, going up from row 1, the rows are
+alternately the straight row of a C-turn (if its run is 2) and the turn row of the next R-turn,
+without gap or repetition, until the last turn; the only rows of the path that are not lines are
+row 0 and, when the last turn is a C-turn with rho_T >= 1, the end row B_T + rho_T (where the
+walk stops). Columns: the same with R-turns, starting at column 0 = turn line of turn 1; the only
+column of the path that is not a line is, when the last turn is an R-turn with rho_T >= 1, the end
+column U_T + rho_T. ∎
+
+The end row or column is an *overshoot*: the walk stands there after its last move and never
+feeds it, so it may lie outside the block (b = p+1, a band point, or t <= 0, a band point). A last
+turn with rho_T = 0 is a turn line on which the walk simply stops (it is fed by excursions only).
+
+Lemma 4.2 (parity of a line). In a staircase walk, a turn line with run rho is fed rho + 2e times
+and a straight line 2e times, where e is the number of excursions made on it (a nested excursion
+counts as one excursion on each of its two lines, feeding the outer line twice and the inner line
+2j times).
+Proof. Every forward move of turn j feeds the turn line of turn j (H+ in column U_j, V+ in row
+B_j); no forward move feeds a straight line, because a straight line is crossed in the other
+direction (an H run passes the straight row, and H moves feed columns). Each excursion feeds one
+line exactly twice (§3.5). ∎
+
+Consequences, which dictate the plan. If arm i sits on a line, then s_i = rho + 2e on a turn line
+and s_i = 2e on a straight line. So
+  * an odd arm must sit on a turn line with odd run; with runs <= 2 that is rho = 1;
+  * an even arm sits on a turn line with rho = 2 (or rho = 0 for the last turn), or on a straight
+    line;
+  * a straight line holds an even arm or is a centre leaf (e = 0);
+  * any arm of the right parity with s_i >= rho can be put on a line with run rho: it receives
+    the rest, s_i - rho (even, >= 0), by (s_i - rho)/2 excursions. Odd arms have s_i >= 1 = rho;
+    even arms have s_i >= 2 >= rho. So the plan depends only on the parities, i.e. on (O, E).
+Runs are capped at 2 by choice: a run rho >= 3 would create rho - 1 straight lines, which the plan
+does not need.
+
+
+§5 THE PLAN
+-----------
+
+A plan is: the number T of turns; for each turn j its kind (C if j odd, R if j even), its arm
+A_j, its run rho_j in {1, 2} (j < T) or {0, 1, 2} (j = T); for each turn with rho_j = 2 the arm
+S_j on its straight line or "none" (a centre leaf); and parities matching Lemma 4.2:
+s_{A_j} = rho_j mod 2, S_j even. Every arm is used exactly once (as some A_j or some S_j).
+
+5.1 Words. Turn j contributes the word W_j:
+   C-turn, rho = 0:  X_H^{s_A/2}
+   C-turn, rho = 1:  X_H^{(s_A-1)/2} H+
+   C-turn, rho = 2:  X_H^{(s_A-2)/2} H+ X_V^{s_S/2} H+          (X_V^0 if S = none)
+   R-turn, rho = 0:  X_V^{s_A/2}
+   R-turn, rho = 1:  X_V^{(s_A-1)/2} V+
+   R-turn, rho = 2:  X_V^{(s_A-2)/2} V+ X_H^{s_S/2} V+          (X_H^0 if S = none)
+The walk is W_1 W_2 ... W_T (with W_1 replaced as in §7 when the gadget is used).
+During W_j of a C-turn: the excursions X_H are made at (B_j, U_j) and feed column U_j = A; H+
+feeds A again and goes to (B_j + 1, U_j); the X_V are made there and feed row B_j + 1 = S; the
+second H+ feeds A. Count: A receives (s_A - rho) + rho = s_A, S receives s_S. The R-turn is the
+same with rows and columns exchanged (the X_H in it are made in column U_j + 1 = S).
+
+5.2 Blocks. With nrows, ncols from Lemma 4.1 put
+      p := max(nrows, ncols - 1),
+put the arm of row i (1 <= i <= nrows) at bottom label i, the arm of column u (0 <= u <= ncols-1)
+at top index p + 1 - u, and make every other block vertex a centre leaf. Since ncols - 1 <= p,
+the columns occupy top indices p+1, p, ..., p+2-ncols, all >= 1. The vertices that must be centre
+leaves inside rows 1..p and top indices 1..p+1 are
+   (p - nrows) unused rows + (p + 1 - ncols) unused top indices + the straight lines with S = none,
+and since p = max(nrows, ncols - 1) the first two add up to |nrows + 1 - ncols|. So the cost is
+      kappa := (#straights with S = none) + |nrows + 1 - ncols|.
+Turns alternate starting with C, so nC - nR = delta := T mod 2. Hence
+      nrows + 1 - ncols = nR + sr + 1 - nC - sc = 1 - delta + sr - sc,
+      kappa = (#unfilled straights) + |1 - delta + sr - sc|.                      (K)
+In every plan below all straights are filled, so kappa = |1 - delta + sr - sc|. When
+kappa <= beta, put the remaining beta - kappa centre leaves at the top indices above all used ones
+(p+2, p+3, ...; above p+2 when the gadget is used): q := p + 1 + gamma + (beta - kappa), gamma = 1
+with the gadget and 0 otherwise.
+
+5.3 Rule F holds along the walk. H moves are made (i) by forward moves and X_H of C-turns, in
+the turn column, which holds the turn arm; (ii) by X_H on straight columns of R-turns, which hold
+S (X_H^0 when S is none); (iii) in the gadget, in top index p+2 = G (§7). Columns 0..ncols-1 are
+top indices in 1..p+1 <= q. V moves are made by forward moves and X_V of R-turns in the turn row
+B_j >= 1 (B_j >= rho_1 >= 1 for j >= 2), and by X_V on straight rows, which hold S; all these rows
+are <= nrows <= p. Nothing is fed at the overshoot, since the walk stops there. So Lemma 3.1
+applies to every move.
+
+
+§6 CHOOSING THE PLAN: THE CASES ON (O, E)
+-----------------------------------------
+
+O = number of odd arms, E = number of even arms, O + E = k >= 1. Odd arms always get run 1. On
+positions 1..T-1 there are ceil((T-1)/2) C positions and floor((T-1)/2) R positions.
+
+Type 0 (E = 0). T = O turns, all rho = 1, the odd arms in any order. No straights: sr = sc = 0,
+      kappa = |1 - delta| = 1 - delta,  delta = O mod 2.   So kappa = 0 for O odd, 1 for O even.
+
+Type A (E odd; except O = 0 with E = 3 mod 4, see §7). x := (E+1)/2 even arms are turn arms; one of
+them is the last turn, position T = O + x, with rho_T = 0; the other x - 1 are turns with rho = 2
+at positions among 1..T-1; their x - 1 straight lines are filled by the remaining E - x = x - 1
+even arms. The O odd arms fill the remaining (T-1) - (x-1) = O positions among 1..T-1. All
+straights are filled. Let a, c' be the numbers of rho = 2 turns on C and R positions
+(a + c' = x - 1) and d' := a - c'. Each C-turn with rho = 2 gives a straight row, each R-turn a
+straight column, so sr - sc = d' and by (K)
+      kappa = |1 - delta + d'|.
+
+Type B (E even, E >= 2). x := E/2 even arms are turn arms, all with rho = 2; one of them is the
+last turn, position T = O + x; the other x - 1 at positions among 1..T-1; the x straights are
+filled by the other E - x = x even arms; the O odd arms fill the other O positions. The kind of
+the last turn is forced by the parity of T: it is a C-turn iff delta = 1, so its straight is a row
+iff delta = 1. With a, c', d' as in Type A for the x - 1 non-last even turns,
+      sr - sc = d' + (2 delta - 1),   kappa = |1 - delta + d' + 2 delta - 1| = |delta + d'|.
+
+(The straight of the last turn is a line, row B_T + 1 or column U_T + 1, so it is counted in
+nrows or ncols and lies inside the block by the choice of p; only the end row/column after it
+overshoots.)
+
+Lemma 6.1 (O >= 1, E >= 1: free placement). Put the x - 1 non-last even turns on any
+      a = floor((x-1)/2) C positions and c' = ceil((x-1)/2) R positions among 1..T-1.
+This is possible, and kappa <= 1 in Types A and B.
+Proof. Capacity: T - 1 = O + x - 1 >= x because O >= 1. For an integer x >= 1,
+ceil((x-1)/2) = floor(x/2). Hence
+      floor((T-1)/2) >= floor(x/2) = ceil((x-1)/2) = c',
+      ceil((T-1)/2) >= floor((T-1)/2) >= c' >= a,
+so there are enough R positions and enough C positions. Then d' = a - c' = 0 if x - 1 is even and
+-1 if x - 1 is odd, so d' is in {-1, 0}, and delta is in {0, 1}:
+      Type A: 1 - delta + d' is in {1-0-1, ..., 1-1+0} = {-1, 0, 1}, so kappa <= 1;
+      Type B: delta + d' is in {0-1, ..., 1+0} = {-1, 0, 1}, so kappa <= 1. ∎
+(Exactly: Type A: kappa = |1 - delta - ((x-1) mod 2)|; Type B: kappa = |delta - ((x-1) mod 2)|.
+The replay checks these closed forms for O, E <= 200.)
+
+Lemma 6.2 (O = 0: forced placement). Every turn is an even arm, so T = x, and every non-last
+position 1..T-1 holds a rho = 2 turn: a = ceil((T-1)/2), c' = floor((T-1)/2), d' = (T-1) mod 2
+= 1 - delta (T >= 1). Then
+      Type A (E odd, x = (E+1)/2): kappa = |1 - delta + 1 - delta| = 2(1 - delta):
+           E = 1 mod 4: x odd, delta = 1, kappa = 0;
+           E = 3 mod 4: x even, delta = 0, kappa = 2   -> replaced by the gadget (§7);
+      Type B (E even, x = E/2): kappa = |delta + 1 - delta| = 1. ∎
+
+Summary of the cost:
+      E = 0:                     kappa = 1 - (O mod 2)
+      O >= 1, E >= 1:            kappa <= 1   (Lemma 6.1)
+      O = 0, E = 1 mod 4:        kappa = 0
+      O = 0, E even:             kappa = 1
+      O = 0, E = 3 mod 4:        kappa = 1 with the gadget (§7)
+so kappa <= 1 <= beta in every case.
+
+
+§7 THE START GADGET (O = 0, E = 3 mod 4)
+----------------------------------------
+
+Here E >= 3. Choose two even arms G and F. Make the Type B plan of §6 for the other E - 1 even
+arms (F among them): E - 1 = 2 mod 4, so x' = (E-1)/2 is odd, T = x' is odd, delta = 1, and by
+Lemma 6.2 kappa' = 1. All its turns have rho = 2 (O = 0), so turn 1 is a C-turn at column 0 with
+rho = 2 and straight row 1; the straight arms can be assigned to the straights in any order, so
+assign F to the straight row 1 of turn 1. (When E - 1 = 2, T = 1 and turn 1 is also the last
+turn; it is still a C-turn with rho = 2 and straight row 1.) Take p, nrows, ncols from this plan;
+nrows >= 1 because row 1 is a line.
+
+Blocks: as in §5.2, and G at top index p + 2. So q = p + 1 + 1 + (beta - 1) = p + 1 + beta >= p + 2.
+
+Word: replace W_1 (turn 1, arm A at column 0) by
+      W_1' = X_H^{(s_A-2)/2}  H+  V- X_H^{s_G/2} V+  X_V^{(s_F-2)/2}  H+
+and keep W_2 ... W_T.
+
+Trace of W_1' (t = p + 1 - u):
+   start (0, p+1)              X_H^{(s_A-2)/2}: feed top index p+1 = A, s_A - 2 times
+   H+                          feed A; to (1, p+1)
+   V-                          feed bottom label 1 = F; to (1, p+2)
+   X_H^{s_G/2}                 feed top index p+2 = G, s_G times; back at (1, p+2)
+   V+                          feed F; to (1, p+1)
+   X_V^{(s_F-2)/2}             feed F, s_F - 2 times
+   H+                          feed A; to (2, p+1), the start of turn 2 (or the overshoot if T = 1)
+Counts: A: (s_A - 2) + 2 = s_A; F: 1 + 1 + (s_F - 2) = s_F (s_F >= 2 as F is even); G: s_G.
+Rule F: the H moves are at top index p+1 (= A) and p+2 (= G <= q); the V moves at bottom label
+1 = F (1 <= p). Positions after W_1' are those of the plan without the gadget, so §5.3 covers the
+rest of the walk.
+
+Counting ("G costs nothing"): the plan for the E - 1 arms has exactly kappa' = 1 centre leaf
+inside rows 1..p and top indices 1..p+1; G occupies the new top index p+2, which is an arm, not a
+centre leaf; the beta - 1 remaining centre leaves go to top indices p+3..p+1+beta. Total centre
+leaves 1 + (beta - 1) = beta. So kappa = 1 for the whole tree.
+
+Parity check (Lemma 4.2): the nested excursion V- X_H^{s_G/2} V+ feeds row 1 twice and the column
+of top index p+2 s_G times (even); so G, with no forward move, must be even, which it is.
+
+
+§8 THE THEOREM, SMALL CASES, beta >= 2, THE FINAL TREE
+------------------------------------------------------
+
+Theorem. For beta >= 1, k >= 1 and any s_1, ..., s_k >= 1, D(beta; s_1..s_k) has a buildable
+placement with c at label 0, in which the neighbours of c form a bottom block 1..p and a top block,
+and every arm leaf lies between the two blocks.
+
+Proof. Count O and E. Choose the plan: Type 0 if E = 0; the gadget plan (§7) if O = 0 and
+E = 3 mod 4; otherwise Type A (E odd) or Type B (E even), with the free placement of Lemma 6.1
+when O >= 1 or the forced one of Lemma 6.2 when O = 0. By §6-§7, kappa <= 1 <= beta. Build the
+band star S(p, q) with q as in §5.2 (§3.1) and run the word W_1 ... W_T (W_1' with the gadget).
+By §5.3 and §7 every move satisfies Rule F, so by Lemma 3.1 each is a legal leaf insertion; the
+whole sequence (star by top insertions, then the walk) is a build from one bracket, and the final
+placement is graceful with c at 0 (I1). It remains to see the tree:
+  * every vertex other than c is a block vertex (a neighbour of c) or a band point;
+  * every band point was inserted as a leaf on the vertex it fed, and band points are never fed
+    (Rule F), so they stay leaves;
+  * every arm sits on exactly one line (or at top index p+2, G), and receives exactly s_i leaves
+    (§5.1 counts; §7 for A, F, G); centre-leaf block vertices are never fed (Rule F);
+  * the centre-leaf block vertices number kappa + (beta - kappa) = beta (§5.2, §7).
+So c has k arm neighbours, arm i has exactly s_i further neighbours, all leaves, and c has beta
+leaf neighbours: the tree is exactly D(beta; s_1..s_k). ∎
+
+Small cases.
+  k = 1. p = 0, so the bottom block is empty and the start is gap 1 with r = 1, the case r = 1 of
+     Lemma 2.1; there are no V moves. s_1 odd: Type 0, T = 1, kappa = 0, word X_H^{(s_1-1)/2} H+.
+     s_1 even: Type A with O = 0, E = 1, x = 1, T = 1, rho_1 = 0, kappa = 0, word X_H^{s_1/2}.
+     Top index 1 is the arm, indices 2..beta+1 centre leaves. (This tree is a caterpillar, a
+     double broom, so buildability also follows from README §15 (iii); the walk gives it with c
+     at 0 directly.)
+  k = 2. (O, E) = (2, 0): Type 0, C then R, both rho = 1; nrows = ncols = 1, p = 1, kappa = 1
+     (top index 1). Word X_H^{(s_1-1)/2} H+ X_V^{(s_2-1)/2} V+.
+     (1, 1): Type A, x = 1, T = 2: position 1 the odd arm (C, rho 1), position 2 the even arm
+     (R, rho 0); nrows = 1, ncols = 1, p = 1, delta = 0, d' = 0, kappa = 1.
+     Word X_H^{(s_odd-1)/2} H+ X_V^{s_even/2}.
+     (0, 2): Type B, x = 1, T = 1: one C-turn with rho = 2, straight row 1 = the other even arm;
+     nrows = ncols = 1, p = 1, delta = 1, d' = 0, kappa = 1.
+     Word X_H^{(s_1-2)/2} H+ X_V^{s_2/2} H+.
+  beta >= 2. The plan uses kappa <= 1 centre leaves inside; the others sit at top indices above
+     all used ones. They are never fed (Rule F). The t pointer can visit index p+2 (during an X_V
+     at column 0, or the gadget) and lies on them only between the two moves of an excursion;
+     nothing else changes.
+  k = 0 (not part of the statement): the star itself.
+  beta = 0 is outside the statement: whenever kappa = 1 the plan has no free centre leaf.
+
+
+§9 WORKED EXAMPLES (word = moves in the sign convention of §3.4; edges from proofcheck.out)
+--------------------------------------------------------------------------------------
+
+(a) beta = 1, arms 1, 3, 2: O = 2, E = 1, Type A, x = 1, T = 3, a = c' = 0, d' = 0, delta = 1,
+    kappa = 0. Turns: C (arm 1, rho 1), R (arm 3, rho 1), C (arm 2, rho 0).
+    Lines: row 1 (R-turn 2), columns 0 and 1; nrows = 1, ncols = 2, p = 1, q = 1 + 1 + 1 = 3.
+    Bottom label 1 = arm 3; top index 2 (column 0) = arm 1, top index 1 (column 1) = arm 2,
+    top index 3 = the centre leaf. Start (b, t) = (0, 2), g = 2, r = 2.
+       H+   g=2 r=2  feed top 2 (arm 1)      -> (1, 2)
+       V-   g=3 r=2  feed bottom 1 (arm 3)   -> (1, 3)     } X_V of turn 2
+       V+   g=4 r=3  feed bottom 1 (arm 3)   -> (1, 2)     }
+       V+   g=4 r=3  feed bottom 1 (arm 3)   -> (1, 1)       forward move of turn 2
+       H+   g=4 r=3  feed top 1 (arm 2)      -> (2, 1)     } X_H of turn 3 (rho = 0)
+       H-   g=5 r=3  feed top 1 (arm 2)      -> (1, 1)     }
+    Word: H+ V- V+ V+ H+ H-  (the walk referee BV gave as the hand-rule walk).
+    Edges: 0-1 0-8 0-9 0-10 1-3 1-6 1-7 2-9 4-8 5-8 (lengths 1..10; c = 0; arm 3 at 1 with
+    leaves 3, 6, 7; arm 2 at 8 with leaves 4, 5; arm 1 at 9 with leaf 2; centre leaf 10).
+
+(b) beta = 1, arms 2, 2, 2: O = 0, E = 3 = 3 mod 4: gadget. E - 1 = 2: Type B with T = 1, one
+    C-turn A with rho = 2, straight row 1 = F; nrows = ncols = 1, p = 1, kappa' = 1 (top index 1),
+    G at top index 3, q = 3.
+       H+   g=2 r=2  feed top 2 (A)          -> (1, 2)
+       V-   g=3 r=2  feed bottom 1 (F)       -> (1, 3)
+       H+   g=4 r=3  feed top 3 (G)          -> (2, 3)
+       H-   g=5 r=3  feed top 3 (G)          -> (1, 3)
+       V+   g=5 r=4  feed bottom 1 (F)       -> (1, 2)
+       H+   g=5 r=4  feed top 2 (A)          -> (2, 2)   (overshoot row 2 > p: never fed)
+    Word: H+ V- H+ H- V+ H+. (REPORT.md wrote this walk as H+V+H+H-V-H+, with V+ meaning "t up";
+    in the convention of §3.4 it is the word above.)
+    Edges: 0-1 0-8 0-9 0-10 1-3 1-6 2-9 4-10 5-9 7-10.
+
+(c) beta = 1, arms 3, 3, 3, 3 (n = 18; needs three conveyor runs in the README's sense):
+    Type 0, T = 4, delta = 0, kappa = 1; p = 2, q = 3.
+    Word: H+ H- H+ | V- V+ V+ | H+ H- H+ | V- V+ V+.
+    Edges: 0-1 0-2 0-15 0-16 0-17 1-5 1-12 1-13 2-8 2-9 2-10 3-17 4-17 6-16 7-16 11-16 14-17.
+
+(d) beta = 1, arms 1, 2, 2, 4, 3: O = 2, E = 3, Type A, x = 2, T = 4, a = 0, c' = 1 (position 2),
+    d' = -1, delta = 0, kappa = |1 - 0 - 1| = 0. Turns: C (1, rho 1), R (2, rho 2, straight
+    column = 4), C (3, rho 1), R (2, rho 0). nrows = 2, ncols = 3, p = 2, q = 4.
+    Word: H+ | V+ H+ H- H+ H- V+ | H+ H- H+ | V- V+.
+    Edges: 0-1 0-2 0-15 0-16 0-17 0-18 1-11 1-14 2-8 2-9 3-17 4-16 5-16 6-15 7-15 10-15 12-16
+    13-16.
+
+(e) beta = 2, one arm of 5 (k = 1, r = 1 throughout the start): p = 0, q = 3, word
+    H+ H- H+ H- H+, edges 0-6 0-7 0-8 1-6 2-6 3-6 4-6 5-6.
+
+(f) beta = 1, arms 2, 2: Type B, T = 1, kappa = 1, p = 1, q = 2; word H+ V- V+ H+;
+    edges 0-1 0-6 0-7 1-3 1-5 2-7 4-7.
+
+
+§10 REPLAY (band2/proofcheck.py; output band2/proofcheck.out; about 20 s)
+------------------------------------------------------------------------
+
+proofcheck.py builds the plan from this text only (types 0/A/B, x, the positions
+a = floor((x-1)/2) on C and c' = ceil((x-1)/2) on R, the words of §5.1, the gadget word of §7,
+p and q of §5.2) and performs every move on an explicit placement. Before each move it computes
+the crossing set of the gap from the edge list and requires it to be {r..m} (Lemma IC); checks
+g = p+1+y, b = g - r = p+1+y-r, t = (g+r-1) - p - n = r - x; checks that c, the bottom and the
+top block are where (I1) says; checks Rule F and that the receiver label carries the intended
+arm vertex. After each move it checks gracefulness (lengths exactly 1..m). At the end it checks
+c at 0, that each arm got s_i leaves and that the tree is exactly D(beta; s). The free choices
+(order of odd arms, which C/R positions take the even turns, which even arms fill which straights,
+the order inside excursions) are taken both "first" and at random.
+
+Results (proofcheck.out):
+  arithmetic of §6-§7 for every (O, E) with O, E <= 200: capacity and the kappa table, 0 failures;
+  every multiset with k <= 7, sizes <= 5, beta = 1: 791 multisets, 3164 replays, 0 failures;
+  the same for beta = 2: 0 failures;
+  random vectors, k up to 150, sizes up to 30, beta = 1, 2, 3, all four parity profiles
+  (mixed, all even, all odd, one odd), k varied mod 4: 72 vectors, largest m = 1892, 0 failures;
+  every (O, E) with O, E <= 24 at beta = 1: 624 vectors, 0 failures;
+  control: 300 random single sign flips of one move; 185 caught; 115 are another legal build of
+  the same final placement (41 flip the last move, which only changes the gap after the last
+  insertion; the rest insert two leaves of one vertex in the other order, e.g. arms 1, 2:
+  H+ V+ V+ instead of H+ V- V+); 0 pass the checks while giving a different placement.
+Expected before running (written in the header of proofcheck.py): 0 failures everywhere.
+
+
+§11 WHAT CHANGED RELATIVE TO REPORT.md §2-§4
+--------------------------------------------
+
+  * The two-pointer lemma is stated in labels of the new placement (§2), with the r = 1 case and
+    receiver existence spelled out (BV 1, BW).
+  * "Pointers only see vertices outside the middle region" is dropped; only "r never decreases"
+    is kept (BV 2). Where a pointer can be is listed exactly, including "no vertex" and "band
+    point" (BV 3, BW) (§3.3).
+  * The state formula b = p+1+y-r, t = r-x and the four moves are derived (§3.3-§3.4, BW); the
+    gap never crosses an old vertex, so the blocks are fixed and c stays at 0 (§3.2).
+  * One sign convention: V+ moves t DOWN. The (2, 2, 2) walk is H+ V- H+ H- V+ H+ in it (BV 7).
+  * Excursion order: either order is safe, since both moves feed the same vertex (§3.5). (BW
+    suggested the reverse order could need a missing receiver; it cannot, because the fed pointer
+    does not move during an excursion and the unfed one need not exist.)
+  * Parity of lines and the cap on runs are derived (§4); rows and columns are consecutive
+    (Lemma 4.1) (BW).
+  * The E even, O >= 1 case accounts for the forced side of the last straight (BV 4): d' in
+    {-1, 0} works for both values of delta, with the capacity inequality written out (Lemma 6.1).
+  * The gadget is a general construction with its count (§7); G is at top index p+2, the extra
+    centre leaves above it (BV 5).
+  * The 3, 1, 2 example follows the hand rules (BV 6): H+ V- V+ V+ H+ H-.

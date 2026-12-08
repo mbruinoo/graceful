@@ -1,0 +1,42 @@
+arithmetic (O, E <= 200, capacity + kappa table): 0 failures
+all multisets k <= 7, sizes <= 5, beta = 1: 791 multisets, 3164 replays, 0 failures
+all multisets k <= 7, sizes <= 5, beta = 2: 791 multisets, 3164 replays, 0 failures
+random: 72 vectors (k up to 150, sizes up to 30, beta 1-3, largest m = 1892): 0 failures
+grid O, E <= 24 (beta = 1): 624 vectors, 0 failures
+mutation control (300 single sign flips): caught 185, same final placement 115, passed with a different placement 0
+example s=(1, 3, 2) beta=1: (O,E)=(2,1) T=3 kappa=0 p=1 q=3
+  turns: C(s=1,rho=1) R(s=3,rho=1) C(s=2,rho=0) 
+  bottom labels: {1: 'arm s=3'}
+  top indices:   {1: 'arm s=2', 2: 'arm s=1', 3: None}
+  word: H+ V- V+ V+ H+ H-
+  edges: 0-1 0-8 0-9 0-10 1-3 1-6 1-7 2-9 4-8 5-8
+example s=(2, 2, 2) beta=1: (O,E)=(0,3) T=1 kappa=1 p=1 q=3
+  turns: C(s=2,rho=2,straight s=2) gadget G s=2 F s=2
+  bottom labels: {1: 'arm s=2'}
+  top indices:   {1: None, 2: 'arm s=2', 3: 'arm s=2'}
+  word: H+ V- H+ H- V+ H+
+  edges: 0-1 0-8 0-9 0-10 1-3 1-6 2-9 4-10 5-9 7-10
+example s=(3, 3, 3, 3) beta=1: (O,E)=(4,0) T=4 kappa=1 p=2 q=3
+  turns: C(s=3,rho=1) R(s=3,rho=1) C(s=3,rho=1) R(s=3,rho=1) 
+  bottom labels: {1: 'arm s=3', 2: 'arm s=3'}
+  top indices:   {1: None, 2: 'arm s=3', 3: 'arm s=3'}
+  word: H+ H- H+ V- V+ V+ H+ H- H+ V- V+ V+
+  edges: 0-1 0-2 0-15 0-16 0-17 1-5 1-12 1-13 2-8 2-9 2-10 3-17 4-17 6-16 7-16 11-16 14-17
+example s=(1, 2, 2, 4, 3) beta=1: (O,E)=(2,3) T=4 kappa=0 p=2 q=4
+  turns: C(s=1,rho=1) R(s=2,rho=2,straight s=4) C(s=3,rho=1) R(s=2,rho=0) 
+  bottom labels: {1: 'arm s=2', 2: 'arm s=2'}
+  top indices:   {1: 'arm s=3', 2: 'arm s=4', 3: 'arm s=1', 4: None}
+  word: H+ V+ H+ H- H+ H- V+ H+ H- H+ V- V+
+  edges: 0-1 0-2 0-15 0-16 0-17 0-18 1-11 1-14 2-8 2-9 3-17 4-16 5-16 6-15 7-15 10-15 12-16 13-16
+example s=(5,) beta=2: (O,E)=(1,0) T=1 kappa=0 p=0 q=3
+  turns: C(s=5,rho=1) 
+  bottom labels: {}
+  top indices:   {1: 'arm s=5', 2: None, 3: None}
+  word: H+ H- H+ H- H+
+  edges: 0-6 0-7 0-8 1-6 2-6 3-6 4-6 5-6
+example s=(2, 2) beta=1: (O,E)=(0,2) T=1 kappa=1 p=1 q=2
+  turns: C(s=2,rho=2,straight s=2) 
+  bottom labels: {1: 'arm s=2'}
+  top indices:   {1: None, 2: 'arm s=2'}
+  word: H+ V- V+ H+
+  edges: 0-1 0-6 0-7 1-3 1-5 2-7 4-7
