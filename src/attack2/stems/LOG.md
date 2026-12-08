@@ -2334,3 +2334,8 @@ Observation (single trees, upper bounds where the cap was hit): S1;1^k one run f
 S1;3^k 1,3,3,3,3 for k = 3..7; S2;2^k 1,1,2,2,2,2 for k = 3..8. Expectation "about k/2 for odd s" was wrong (plateau at 3).
 Builds for neighbouring k share feed words (e.g. S2;2^7, S2;2^8: aaaa(a)abbabbabb | abbabb). Helpers launched: explore/arms (closed-form recipe for all k, replay + proof), explore/large2 (random leafy / thin trees at 25-50 vertices).
 Next: referee whatever explore/arms states; (99) literature for Theorem D / 3A.
+
+### (118) Band lemma and equal arms at every size (8 Dec, same unit as 117's helpers)
+explore/arms: band lemma + explicit recipe for F(beta,s,k). Referees BR (opus), BS (sonnet): band lemma and odd k no gap; both found the same gap
+(even k: graft moves c to label s). BR supplied an even-k recipe with c at 0 (replayed, unrefereed). README paragraph "Bands" added.
+Next: referee the even-k recipe; unequal arms (explore/band2 running); band inside a band.

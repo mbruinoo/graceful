@@ -1,0 +1,9 @@
+even recipe, beta<=5, s<=7, even k<=40: 700 cases, bad 0
+large 1 2 200 True True 0 True
+large 3 5 100 True True 0 True
+large 1 9 100 True True 0 True
+large 2 1 500 True True 0 True
+
+real	0m10.764s
+user	0m10.389s
+sys	0m0.008s

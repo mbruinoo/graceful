@@ -1873,6 +1873,29 @@ rules above (which leave `u_3` on top), a flip, and Theorem G.
 Not searched for in the literature.
 *Observation* (star skeletons, `n ≤ 22`, 1978 trees, `star_8_22.out`):
 1862 need one run, 112 two, 4 three; four arms and more are open.
+**Bands: equal arms at every size** (argument `src/attack2/explore/arms/PROOF.txt`;
+referees `referee_arms_BR/`, `referee_arms_BS/`). F(β,s,k) is a centre c with
+β ≥ 1 leaves and k arms, each an arm vertex with s leaves. A *band placement*
+has c at 0, the neighbours of c in a bottom block 1..p and a top block, and
+every arm leaf in the band between. *Band lemma (Proved):* in a band placement
+the c-edges never decide whether a band leaf is removable, and removing a leaf
+changes neither which brackets pass over which points nor the order of the
+lengths; so removability is a fixed pairwise relation read off the picture. If
+leaves of bottom arms have lengths increasing left to right, leaves of top
+arms decreasing, and the sets "top leaves that must go before v" form a chain,
+the placement is buildable. *Theorem (Proved):* for odd k = 2p+1, every
+F(β,s,k) has a buildable placement with c at 0: the band is s copies of the
+word T_{p+1} … T_1 B_p … B_1. *Proved:* for even k, F(β,s,k) is buildable (graft
+one arm by Theorem G; c lands at label s, not 0 — both referees caught that
+the first draft claimed 0). *Conjecture:* for even k = 2p there is also a
+buildable placement with c at 0, namely centre leaf at m−p, T_τ at m−p+τ, band
+= s copies of T_p … T_1 B_p … B_1 (recipe by referee BR; replayed for β ≤ 5,
+s ≤ 7, even k ≤ 40 and up to k = 500; not yet refereed). That these trees are
+graceful is Classical (diameter 4: Hrnčiar–Haviar 2001); no literature search
+has been made for the band lemma or the build. *Fails:* dealing the same word
+only to arms that still need leaves, for unequal arms (32 variants, 60 random
+arm vectors at k = 10, 30, 60: none graceful; `explore/band2/deal.out`).
+
 **Two checks that came back negative** (kept). *Fails:* "every tree with
 no buildable placement lies in a classical family": such trees in no
 family of the grid of §15 number 3, 5, 32, 104, 337 at `n = 12…16`

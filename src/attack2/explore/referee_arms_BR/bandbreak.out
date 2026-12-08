@@ -1,0 +1,14 @@
+(i, ii, chain, buildable): count   [all asserts of (c),(e),interval formula, criterion, explicit order passed]
+(False, False, None, None) 603
+(False, True, False, False) 36
+(False, True, True, False) 491
+(True, False, None, None) 8398
+(True, True, False, False) 38
+(True, True, True, True) 10434
+(i, ii, chain, buildable): count   [all asserts of (c),(e),interval formula, criterion, explicit order passed]
+(False, False, None, None) 648
+(False, True, False, False) 39
+(False, True, True, False) 449
+(True, False, None, None) 8458
+(True, True, False, False) 45
+(True, True, True, True) 10361

@@ -1,0 +1,16 @@
+F(1,1,2) n=6: graceful labellings with c=0 (sym-reduced) 3, buildable 1, e.g. [(0, 1), (0, 4), (0, 5), (1, 3), (5, 2)]
+F(2,1,2) n=7: graceful labellings with c=0 (sym-reduced) 6, buildable 2, e.g. [(0, 1), (0, 4), (0, 5), (0, 6), (1, 3), (5, 2)]
+F(1,2,2) n=8: graceful labellings with c=0 (sym-reduced) 8, buildable 3, e.g. [(0, 1), (0, 6), (0, 7), (1, 3), (1, 5), (7, 2), (7, 4)]
+F(3,1,2) n=8: graceful labellings with c=0 (sym-reduced) 9, buildable 3, e.g. [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (1, 3), (5, 2)]
+F(2,2,2) n=9: graceful labellings with c=0 (sym-reduced) 21, buildable 9, e.g. [(0, 1), (0, 6), (0, 7), (0, 8), (1, 3), (1, 5), (7, 2), (7, 4)]
+F(1,3,2) n=10: graceful labellings with c=0 (sym-reduced) 7, buildable 2, e.g. [(0, 1), (0, 8), (0, 9), (1, 3), (1, 5), (1, 7), (9, 2), (9, 4), (9, 6)]
+F(1,1,4) n=10: graceful labellings with c=0 (sym-reduced) 32, buildable 1, e.g. [(0, 1), (0, 2), (0, 7), (0, 8), (0, 9), (1, 6), (2, 5), (8, 4), (9, 3)]
+F(1,4,2) n=12: graceful labellings with c=0 (sym-reduced) 16, buildable 5, e.g. [(0, 1), (0, 10), (0, 11), (1, 3), (1, 4), (1, 8), (1, 9), (11, 2), (11, 5), (11, 6), (11, 7)]
+F(2,1,4) n=11: graceful labellings with c=0 (sym-reduced) 139, buildable 7, e.g. [(0, 1), (0, 2), (0, 7), (0, 8), (0, 9), (0, 10), (1, 6), (2, 5), (8, 4), (9, 3)]
+F(1,2,4) n=14: graceful labellings with c=0 (sym-reduced) 770, buildable 18, e.g. [(0, 1), (0, 2), (0, 11), (0, 12), (0, 13), (1, 4), (1, 10), (2, 8), (2, 9), (11, 6), (11, 7), (13, 3), (13, 5)]
+bandsearch 1 2 4 2 3 graceful True F True buildable True c at 0
+bandsearch 1 2 4 2 3 graceful True F True buildable True c at 0
+bandsearch 1 2 6 2 5 graceful True F True buildable True c at 0
+bandsearch 1 2 6 2 5 graceful True F True buildable True c at 0
+bandsearch 1 2 6 3 4 graceful True F True buildable True c at 0
+bandsearch 1 2 6 3 4 graceful True F True buildable True c at 0
