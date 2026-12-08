@@ -1906,6 +1906,21 @@ trees with q ≤ 68 by greedy removal). *Fails:* dealing the same word
 only to arms that still need leaves, for unequal arms (32 variants, 60 random
 arm vectors at k = 10, 30, 60: none graceful; `explore/band2/deal.out`).
 
+**Unequal arms** (Conjecture; write-up `src/attack2/explore/band2/REPORT.md`,
+referees `referee_band2_BV/`, `referee_band2_BW/`). D(β; s_1..s_k) is a centre c
+with β ≥ 1 leaves and k arms, arm i a vertex with s_i ≥ 1 leaves, any sizes:
+the leafy trees whose non-leaf vertices form a star. *Conjecture:* every such
+tree is buildable with c at 0, by a two-pointer walk from a band star (feeding
+a top arm moves the bottom receiver one label, and conversely; odd arms turn
+with a run of 1, even arms with a run of 2). Evidence: recipe replayed for
+every arm multiset with k ≤ 7, sizes ≤ 6, β ≤ 3 and random vectors up to
+k = 100, sizes ≤ 30; referee BV rebuilt the plan from the text and found no
+gap; referee BW found no counterexample by an independent exhaustive search
+(k ≤ 6, sizes ≤ 5, β = 1) and no error, but judged the text incomplete as a
+proof (pointer-state invariant, capacity inequalities for the parity cases and
+the start gadget are asserted, not derived). It becomes Proved when those
+steps are written out and re-read.
+
 **Two checks that came back negative** (kept). *Fails:* "every tree with
 no buildable placement lies in a classical family": such trees in no
 family of the grid of §15 number 3, 5, 32, 104, 337 at `n = 12…16`
