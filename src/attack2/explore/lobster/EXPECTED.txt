@@ -1,0 +1,41 @@
+LOBSTER: expectations, written BEFORE each computation; marked afterwards (RIGHT / WRONG + what happened).
+
+Model (derived before any code, see REPORT §1): seed = nested caterpillar placement of
+K + (some hub leaves), K = skeleton (hubs + arms). Start at the critical gap (r = 1, pointers on the
+two innermost labels) and walk OUTWARD with the two-pointer moves H- / V- (r grows by one each step),
+plus excursions. In seed coordinates the walk is a word w over {v, h}: v = feed the current column,
+enter the next row; h = feed the current row, enter the next column. The run of a line = the number
+of letters spent on it; demand = run + even excursions. So a staircase exists iff some word w has
+v-blocks (between h's) matching the column parities and h-blocks matching the row parities.
+Rows (from the gap outward) = reverse of [h1, B2, h3, B4, ...], columns = reverse of [B1, h2, B3, ...],
+B_j = block of h_j's seed neighbours (arms + z_j seed leaves, any order).
+
+E1 (stair.py, runs capped at 2, free block order, free z_j, both spine directions, random leafy
+    lobsters n = 50, 100, 200): I expect MOST to succeed (>= 70%), failures concentrated on lobsters
+    where consecutive hubs have very different numbers of odd arms and every hub has beta_j = 1
+    (no spare zero lines). Expect no clean dependence on n.
+   RESULT E1: WRONG. 17-19 of 30 at n=30, 17-18/30 at n=50, 12-14/30 at n=100 (cap 2); replays all
+   pass. Failures include STARS (L = 1): at the critical gap a star has one row (c) and all arms as
+   columns, so at most one odd arm is possible (REPORT §2). Band2 needs a gap INSIDE a block.
+   (cap > 2 run: concretisation bug for runs > demand found; not pursued, see E2.)
+
+E2 (walkany.py, exhaustive: every seed K + hub leaves, every nested order, every gap, every
+    two-pointer walk incl. non-monotone ones; small failures of E1, n <= 16): I expect every one of
+    them to have SOME seed + one walk (Conjecture L is an Observation to n = 20 with <= 3 conveyor
+    runs, and one two-pointer walk is stronger than one conveyor run).
+   RESULT E2: RIGHT. All 11 E1 failures (n = 10..21) have a seed + one walk (walkany.out); most use a
+   gap inside a block and non-monotone moves (H- / V- after H+ / V+).
+
+E3 (walkrand.py: random seeds (z, orders, direction), every gap, budgeted DFS over walks; random
+    leafy lobsters n = 50 and 100): expect the DFS budget to be the wall: a good fraction at n = 50
+    (>= 50%), few at n = 100, because blind step-level search is exponential; a successful rate that
+    holds at 100 would say "a walk exists" but not give a rule.
+   RESULT E3: n = 50: 30 of 30 (9 s); n = 100: 18 of 30 (budget wall, as expected). Successful walks
+   (readwalk.out) mix inward and outward moves, start mostly inside a hub's block; no rule readable.
+E4 (walkrand.py, 'small' mode: every leaf count in {1,1,2,3}, n = 50): expect clearly lower than
+    E3, since small demands leave no room for zigzags (all-1 demands force a monotone diagonal).
+   RESULT E4: WRONG (better than expected): 28 of 30 by the random search; the 2 misses both have a
+   walk by the exhaustive search (e4_hard.out).
+E5 ('ones' mode: every skeleton vertex has exactly one leaf, i.e. coronas of caterpillars that are
+    lobsters; n = 50, 100): every line has demand 1, so (with K-only seeds) the walk is a monotone
+    diagonal staircase; hub leaves in the seed give zero lines. Expect failures to appear here.

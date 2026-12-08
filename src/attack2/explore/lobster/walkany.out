@@ -1,0 +1,11 @@
+OK   L1 b3:1,1,1 n=10 gap 2 walk H+V+H-V+V+V-
+OK   L1 b3:1,3,1,1,1 n=16 gap 3 walk V+V-H+V-H+V+V+V+H+
+OK   L2 b1:3,1 | b2: n=11 gap 2 walk H+V+V+V-H-V+V+
+OK   L1 b3:2,1,3 n=13 gap 2 walk H+H-V+V+V-H+V+V+V-
+OK   L1 b2:2,3,3,1 n=16 gap 2 walk H+V+H+H-H-V-V-H+V+V-H+
+OK   L1 b1:1,3,2 n=11 gap 2 walk H+H-V+H+V+V+V-
+OK   L1 b2:1,3,1,3 n=15 gap 2 walk H+V+H+H-H-V-V-H+H+H+
+OK   L2 b3:1,1,3 | b1:1 n=16 gap 5 walk V+V+V+H+V+H+H+H+V+
+OK   L2 b3:1 | b2:3,1,3 n=19 gap 3 walk H+V+H+H-H-V+V-V-H-V+V-V-H+
+OK   L2 b3:1 | b2:3,3,3 n=21 gap 3 walk H+V+H+H-V+V-H-V+V-V-H-V+V-V-H+
+OK   L1 b1:1,2,2,2,2 n=16 gap 3 walk H+H+V+H-H-V+H+V+V-H+

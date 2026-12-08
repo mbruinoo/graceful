@@ -1,0 +1,14 @@
+L7 b1: | b1:1 | b1: | b1:1,1,1 | b1:1 | b1:1,1,1,1 | b1: n=32 walks found 0, timeouts 0
+L6 b1:1,1 | b1: | b1:1,1,1 | b1:1 | b1:1,1,1,1 | b1: n=32 walks found 0, timeouts 0
+L7 b1: | b1:1,1,1 | b1:1,1,1 | b1:1,1 | b1: | b1: | b1: n=30 walks found 0, timeouts 0
+L6 b1:1,1,1,1 | b1:1,1,1 | b1:1,1 | b1: | b1: | b1: n=30 walks found 0, timeouts 0
+L6 b1: | b1:1,1,1 | b1:1,1,1 | b1:1,1 | b1: | b1:1 n=30 walks found 0, timeouts 0
+L5 b1:1,1,1,1 | b1:1,1,1 | b1:1,1 | b1: | b1:1 n=30 walks found 0, timeouts 0
+L6 b1: | b1:1 | b1:1,1,1,1,1 | b1:1 | b1:1,1 | b1: n=30 walks found 0, timeouts 0
+L5 b1:1,1 | b1:1,1,1,1,1 | b1:1 | b1:1,1 | b1: n=30 walks found 0, timeouts 0
+L5 b1: | b1:1 | b1:1,1,1,1,1 | b1:1 | b1:1,1,1 n=30 walks found 0, timeouts 0
+L4 b1:1,1 | b1:1,1,1,1,1 | b1:1 | b1:1,1,1 n=30 walks found 0, timeouts 0
+L6 b1: | b1:1,1,1,1 | b1:1,1 | b1:1,1,1,1 | b1: | b1: n=32 walks found 0, timeouts 0
+L5 b1:1,1,1,1,1 | b1:1,1 | b1:1,1,1,1 | b1: | b1: n=32 walks found 0, timeouts 0
+L5 b1: | b1:1,1,1,1 | b1:1,1 | b1:1,1,1,1 | b1:1 n=32 walks found 0, timeouts 0
+L4 b1:1,1,1,1,1 | b1:1,1 | b1:1,1,1,1 | b1:1 n=32 walks found 0, timeouts 0

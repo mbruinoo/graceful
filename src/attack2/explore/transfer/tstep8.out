@@ -1,0 +1,86 @@
+m 1 buildable placements 1
+m 2 buildable placements 2
+m 3 buildable placements 4
+m 4 buildable placements 10
+m 5 buildable placements 26
+m 6 buildable placements 76
+m 7 buildable placements 224
+m 8 buildable placements 694
+== m 3
+  ('pair', 'movedRemovable', 'end', True) 2
+  ('single', 'movedRemovable', 'end', True) 4
+  total preserved 6 broken 0
+== m 4
+  ('pair', 'movedNotRem', 'end', True) 2
+  ('pair', 'movedRemovable', 'end', True) 6
+  ('single', 'movedNotRem', 'end', False) 2
+  ('single', 'movedRemovable', 'end', True) 8
+  ('single', 'movedRemovable', 'inner', True) 4
+  total preserved 20 broken 2
+  example ('single', 'movedNotRem', 'end', False) ([(0, 1), (0, 3), (0, 4), (2, 4)], 0, 2, (1,), [(0, 3), (0, 4), (1, 2), (2, 4)])
+== m 5
+  ('pair', 'movedNotRem', 'end', True) 6
+  ('pair', 'movedRemovable', 'end', True) 14
+  ('pair', 'movedRemovable', 'inner', True) 4
+  ('single', 'movedNotRem', 'end', False) 4
+  ('single', 'movedNotRem', 'inner', False) 4
+  ('single', 'movedRemovable', 'end', True) 20
+  ('single', 'movedRemovable', 'inner', True) 12
+  total preserved 56 broken 8
+  example ('single', 'movedNotRem', 'end', False) ([(0, 5), (1, 3), (1, 5), (2, 5), (4, 5)], 5, 3, (4,), [(0, 5), (1, 3), (1, 5), (2, 5), (3, 4)])
+  example ('single', 'movedNotRem', 'inner', False) ([(0, 2), (0, 4), (0, 5), (1, 4), (3, 4)], 4, 2, (3,), [(0, 2), (0, 4), (0, 5), (1, 4), (2, 3)])
+== m 6
+  ('pair', 'movedNotRem', 'end', False) 4
+  ('pair', 'movedNotRem', 'end', True) 26
+  ('pair', 'movedNotRem', 'inner', True) 4
+  ('pair', 'movedRemovable', 'end', True) 34
+  ('pair', 'movedRemovable', 'inner', True) 16
+  ('single', 'movedNotRem', 'end', False) 26
+  ('single', 'movedNotRem', 'end', True) 4
+  ('single', 'movedNotRem', 'inner', False) 20
+  ('single', 'movedRemovable', 'end', True) 52
+  ('single', 'movedRemovable', 'inner', True) 48
+  total preserved 184 broken 50
+  example ('pair', 'movedNotRem', 'end', False) ([(0, 1), (0, 3), (0, 5), (0, 6), (2, 6), (4, 6)], 0, 4, (1, 3), [(0, 5), (0, 6), (1, 4), (2, 6), (3, 4), (4, 6)])
+  example ('single', 'movedNotRem', 'end', False) ([(0, 6), (1, 6), (2, 4), (2, 6), (3, 6), (5, 6)], 6, 4, (5,), [(0, 6), (1, 6), (2, 4), (2, 6), (3, 6), (4, 5)])
+  example ('single', 'movedNotRem', 'inner', False) ([(0, 2), (0, 6), (1, 5), (1, 6), (3, 6), (4, 5)], 5, 3, (4,), [(0, 2), (0, 6), (1, 5), (1, 6), (3, 4), (3, 6)])
+== m 7
+  ('pair', 'movedNotRem', 'end', False) 12
+  ('pair', 'movedNotRem', 'end', True) 78
+  ('pair', 'movedNotRem', 'inner', False) 10
+  ('pair', 'movedNotRem', 'inner', True) 24
+  ('pair', 'movedRemovable', 'end', False) 2
+  ('pair', 'movedRemovable', 'end', True) 86
+  ('pair', 'movedRemovable', 'inner', True) 64
+  ('single', 'movedNotRem', 'end', False) 86
+  ('single', 'movedNotRem', 'end', True) 8
+  ('single', 'movedNotRem', 'inner', False) 92
+  ('single', 'movedNotRem', 'inner', True) 12
+  ('single', 'movedRemovable', 'end', True) 152
+  ('single', 'movedRemovable', 'inner', True) 144
+  total preserved 568 broken 202
+  example ('pair', 'movedNotRem', 'end', False) ([(0, 3), (0, 4), (0, 7), (1, 7), (2, 7), (5, 7), (6, 7)], 7, 4, (5, 6), [(0, 3), (0, 4), (0, 7), (1, 7), (2, 7), (4, 5), (4, 6)])
+  example ('pair', 'movedNotRem', 'inner', False) ([(0, 6), (0, 7), (1, 2), (1, 3), (1, 5), (1, 6), (4, 7)], 1, 4, (2, 3), [(0, 6), (0, 7), (1, 5), (1, 6), (2, 4), (3, 4), (4, 7)])
+  example ('pair', 'movedRemovable', 'end', False) ([(0, 7), (1, 7), (2, 7), (3, 4), (3, 6), (3, 7), (5, 7)], 7, 0, (2, 5), [(0, 2), (0, 5), (0, 7), (1, 7), (3, 4), (3, 6), (3, 7)])
+  example ('single', 'movedNotRem', 'end', False) ([(0, 4), (0, 7), (1, 2), (1, 6), (1, 7), (3, 6), (5, 7)], 7, 3, (5,), [(0, 4), (0, 7), (1, 2), (1, 6), (1, 7), (3, 5), (3, 6)])
+  example ('single', 'movedNotRem', 'inner', False) ([(0, 7), (1, 7), (2, 6), (2, 7), (3, 4), (3, 6), (5, 7)], 3, 5, (4,), [(0, 7), (1, 7), (2, 6), (2, 7), (3, 6), (4, 5), (5, 7)])
+== m 8
+  ('pair', 'movedNotRem', 'end', False) 78
+  ('pair', 'movedNotRem', 'end', True) 278
+  ('pair', 'movedNotRem', 'inner', False) 62
+  ('pair', 'movedNotRem', 'inner', True) 120
+  ('pair', 'movedRemovable', 'end', False) 12
+  ('pair', 'movedRemovable', 'end', True) 238
+  ('pair', 'movedRemovable', 'inner', True) 208
+  ('single', 'movedNotRem', 'end', False) 348
+  ('single', 'movedNotRem', 'end', True) 24
+  ('single', 'movedNotRem', 'inner', False) 422
+  ('single', 'movedNotRem', 'inner', True) 68
+  ('single', 'movedRemovable', 'end', True) 408
+  ('single', 'movedRemovable', 'inner', True) 532
+  total preserved 1876 broken 922
+  example ('pair', 'movedNotRem', 'end', False) ([(0, 2), (0, 4), (0, 7), (0, 8), (1, 7), (3, 8), (5, 8), (6, 7)], 0, 6, (4, 2), [(0, 7), (0, 8), (1, 7), (2, 6), (3, 8), (4, 6), (5, 8), (6, 7)])
+  example ('pair', 'movedNotRem', 'inner', False) ([(0, 6), (0, 7), (0, 8), (1, 6), (2, 3), (2, 4), (2, 6), (5, 8)], 2, 5, (4, 3), [(0, 6), (0, 7), (0, 8), (1, 6), (2, 6), (3, 5), (4, 5), (5, 8)])
+  example ('pair', 'movedRemovable', 'end', False) ([(0, 8), (1, 3), (1, 5), (1, 6), (1, 7), (1, 8), (2, 5), (4, 5)], 1, 8, (6, 3), [(0, 8), (1, 5), (1, 7), (1, 8), (2, 5), (3, 8), (4, 5), (6, 8)])
+  example ('single', 'movedNotRem', 'end', False) ([(0, 8), (1, 5), (1, 6), (1, 8), (2, 4), (2, 8), (3, 6), (7, 8)], 6, 0, (3,), [(0, 3), (0, 8), (1, 5), (1, 6), (1, 8), (2, 4), (2, 8), (7, 8)])
+  example ('single', 'movedNotRem', 'inner', False) ([(0, 8), (1, 8), (2, 7), (2, 8), (3, 4), (3, 7), (5, 8), (6, 8)], 3, 5, (4,), [(0, 8), (1, 8), (2, 7), (2, 8), (3, 7), (4, 5), (5, 8), (6, 8)])

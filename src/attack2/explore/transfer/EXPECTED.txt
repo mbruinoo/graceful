@@ -1,0 +1,66 @@
+Expectations, written before each computation (results appended after each one).
+
+E1 (diameter 4, transfer labellings, odd centre degree, centre at 0; random trees 100-300 vertices;
+greedy leaf removal with restarts).  lit7 saw 100% buildable on small/medium cases (q <= 120).
+Expect: buildable in (nearly) every case; if failures appear, expect them where the chain switches
+from type-1 (interval) pools to type-2 (two-interval) pools, i.e. with many even arms.
+Even centre degree: reduces to odd degree plus a caterpillar graft (end insertions), which is
+buildable by Theorem G, so expect 100% whenever the odd base is.
+E1 result (d4_mix.out, d4_small.out, d4_big.out; 900 random trees, 100-305 vertices, half with even
+centre degree): generator found a transfer labelling every time; ALL 900 buildable, and in every case
+the FIRST random greedy removal run reached one edge (no restarts, no DFS).  Better than expected:
+greedy never gets stuck, which hints at a structural reason (random removal order is safe).
+
+E2 (exhaustive refutation tool for the transfer step).  All buildable placements with m <= 10 edges
+(BFS by Lemma IC insertions), every single transfer (a pair x+y = u+v, or one leaf 2x = u+v).
+Expect: transfers do NOT preserve buildability in general (the move is reversible, and non-buildable
+placements of trees that do have buildable ones are common), maybe 60-80% preserved.  Hope: a simple
+condition (moved leaves removable / consecutive labels / u or v at an end 0 or m) gives 100%.
+E2 result (tstep.py 8 -> tstep8.out): counts of buildable placements 1,2,4,10,26,76,224,694 match the
+README.  Transfers break buildability often (922 of 2798 at m = 8).  Pattern: a SINGLE-leaf transfer of
+a REMOVABLE leaf never broke (m <= 8); pair transfers of two removable leaves broke only 2 (m=7) and 12
+(m=8) times, all with u or v at an end.  Reason for the single case (immediate): a removable leaf x
+has two receivers g-r and g+r-1 (Lemma IC) and 2x = u+v says exactly that v is the other receiver;
+P' - x = P - x, so P and P' have the same core (diamond lemma, README §15).  safe.py re-confirms the
+diamond lemma consequence: removing any removable leaf from a buildable placement stays buildable
+(m <= 10, 0 exceptions) -- already Proved in README, so greedy removal is an exact test.
+
+E3 (chain intermediates).  In the diameter-4 chain 0 -> S1 -> S2 -> ..., is every intermediate
+tree (S_{i+1} holding the remaining pool) buildable?  Expect yes (the end result always is, and the
+first intermediate, a star with all pool at S1, is a double star = caterpillar).
+E3 result (inter.py 400 7 -> inter.out): every intermediate of the chain, transferring the pool one
+pair at a time in random order, is buildable: 23066 of 23066 (trees up to ~90 vertices).
+E4 (inter2.py): the obvious local reason "moved leaves removable before and after" holds in only 390
+of 4014 sub-steps, so the reason is not local in that sense.
+E6 (classes.py 300): in chain sub-steps every other arm leaf z is either INSIDE (x,y) with length
+strictly between the two moved lengths S < L, or OUTSIDE [x,y] with length < S or > L.  Never mixed.
+Call this the NEST condition.  In a band placement (README "Bands") I computed by hand what a pair
+transfer h -> A (top to bottom) does to the pairwise blocking relation under NEST: inside leaves z
+never block / are blocked by the pair's brackets except: before, x,y are blocked by inside BOTTOM-arm
+leaves, after by inside TOP-arm leaves; outside short leaves are blocked by the pair before and not
+after; outside long leaves the reverse.  Not monotone, so no one-line proof.
+
+E7 (cond_band.py): exhaustive test of "band placement + top/bottom pair transfer + NEST => P' buildable"
+on all buildable placements m <= 11.  Expect: true (0 counterexamples) -- if false, the chain must use
+more than NEST.
+E7 result (cond_band.out, m <= 12): NEST is not sufficient: band transfers obeying NEST still break
+(smallest m = 9: 0-1 0-6 0-7 0-8 0-9 1-3 1-4 2-7 5-9, move 3,4 from 1 to 6).  Adding "every other
+leaf-carrying arm lies outside [u,v]" still breaks (same example).  So no simple local condition X was
+found; the chain context (arms used in the alternating order, zero arms innermost) matters.
+E8 (d4rand.py): chains with RANDOM symmetric kept sets and random arm orders.  Expect: mostly buildable.
+Result: 1300 of 1300 buildable (6-171 vertices).  So every labelling the alternating chain produces
+was buildable, not just H-H's choice.
+E9 (orient.py): is the peel order simply by chain index?  Result: no; forced orders go both ways
+(later-before-earlier and earlier-before-later both occur, for both B/T types).
+
+E10 (diameter 5, d5.py).  Base: diameter-4 chain labelling with centre u at 0, d = A+B odd; add v = n+1
+on u, transfer the B branches of v in consecutive pairs (S_{2j-1}, S_{2j}) (sum n+1 = f(u)+f(v)).
+Other parities by removing one star branch and grafting it back by end insertions (Theorem G), at u
+(0) or at v (top, via the complement).  Expect: buildable always (the branch transfer swaps two
+c-neighbours' attachment, which looks like the chain step one level up).
+E10 result (d5_mid.out): 100 of 100 diameter-5 trees (40-97 vertices, all four parity classes of
+(deg u - 1, deg v - 1)) buildable.  My generator often finds no chain (1665 failed draws); only the
+trees it did label are counted.  The 100-200 vertex run did not finish in 15 min (generator too
+slow) and was dropped.
+Banana / generalized banana trees (h >= 1): not reconstructed (Superdock gives only the label
+pattern of the auxiliary tree S' and the order v1 -> ... -> vm); nothing tested.

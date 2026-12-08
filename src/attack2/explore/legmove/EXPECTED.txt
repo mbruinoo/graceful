@@ -1,0 +1,42 @@
+Expectations, written before each computation (8 Dec 2026). Outcome appended after each, marked RIGHT / WRONG.
+
+[E1] Subdivision in place (new point x inside the bracket u..v of the edge it subdivides).
+  Hand derivation (one point at gap g, bracket uv crosses g, its two halves sum to d+1):
+  expect NEVER graceful. To be confirmed by brute force over all tree placements, m <= 9.
+[E2] Subdivision with x outside the bracket: hand derivation gives the holes of the shifted kept
+  lengths must be {a, a+d}; expect this to happen often (comparable to leaf insertion).
+[E3] Pendant 2-path (two new points at once, t-x-y): expect usable fairly often but mostly
+  decomposable into two leaf insertions (x then y); expect a minority (< 30%) of 2-path moves to be
+  "new" (intermediate placement after x alone not graceful).
+[E4] Hard trees (no buildable placement), n = 12..17, from one edge:
+  with leaf insertion + subdivision (legs may be lengthened anywhere): expect > 80% rescued
+  (they all have long bare paths).
+  with leaf insertion + pendant 2-path: expect fewer, 20-50%.
+[E5] Random thin trees n = 30, 40 (large2 samples, 16 each) from one edge, 30 s cap:
+  leaf+subdivision: expect 60-90% found; leaf+2-path: expect 30-50% (baseline leaf only: 4/16, 3/16).
+  -> [E1] RIGHT: brute.py 7: sub_in_ok = 0 for every m <= 7.  [E2] RIGHT: hole criterion matches
+     brute force exactly (crit_bad = 0); but it is rarer than leaf insertion (934 vs 5546 at m = 7).
+  -> [E3] WRONG: 2-paths not decomposable are 41% (1888/4610 at m = 7); double leaves not
+     decomposable are 43% (19452/45288).
+  -> [E4] WRONG in the other direction: leaf + 2-path and leaf + double leaf each rescue ALL hard
+     trees n = 12..17 (4+11+37+113+351+998); leaf + subdivision rescues all but 1 (n=16) and 4
+     (n=17), those 5 exhausted (no build with that move set).
+  -> [E5] WRONG (better than expected for D, worse for S): leaf + double leaf (LD) found all 16 thin
+     trees at n = 30 and all 16 at n = 40, each in < 0.4 s; leaf + 2-path (LP) 14/16 and 10/16 with
+     the rest EXHAUSTED; leaf + subdivision (LS) 0/16 found at n = 30 in 30 s (search blow-up: the
+     images along bare paths multiply the branching).
+[E6] Throw LD at big cases, from one edge, 30 s cap: thin n = 50, 100; uniform (Pruefer) n = 40, 100;
+  leafy n = 50, 80; spiders/caterpillar-free shapes.  Expect: thin 50 all found, thin 100 most found;
+  uniform 40 most, uniform 100 half (search, not the move, will be the wall); leafy 80 most.
+  -> [E6] (LD, from one edge, 30 s) thin 50: 16/16; thin 100: 12/16 (4 not found); uniform 40:
+     16/16 (+16/16 on the large2 sample, where leaf-only found 5); the 19 large2 trees with no
+     seed of <= 12 vertices: 19/19; leafy 50: 16/16; leafy 80: 13/16; uniform 100: 1/16 (the search
+     wall: each node costs O(m^3) to generate).  Mostly RIGHT; uniform 100 worse than expected.
+[E7] Double-conveyor: after a D move hanging X, Y on two different vertices, can X and Y always be
+  fed again by one D?  Expect yes for most (a conveyor analogue).
+  -> WRONG: m <= 6, only 44% (two-gap D) and 5% (same-gap D) admit it (dconv.py).  Dead end.
+[E8] D alone (no single leaves), from one edge (even n) or the path 0-2-1 (odd n).
+  Expect: fails often (parity and rigidity), < 50% on thin 30/40.
+  -> WRONG: thin 30: 16/16, thin 40: 16/16, hard n = 15 (from P3): 113/113.
+[E9] D alone, EVERY tree n <= 14 (exhaustive list of trees, edge or P3 start, 10 s cap).
+  Expect: all found except a handful of small exceptions (stars? n = 4, 5).
