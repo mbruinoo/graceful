@@ -10,6 +10,8 @@
     `len_leafEdge`    : len (leafEdge g u) = r  ↔  1 ≤ r ∧ ((r ≤ g ∧ u = g - r) ∨ u = g + r - 1)
                         (the two receivers: old labels g − r and g + r − 1)
     `receiver_exists` : if gap g is usable with 1 ≤ r ≤ m+1, at least one receiver exists
+    `exists_insert`   : hence every usable gap takes a new leaf on some old vertex
+    `usable_iff_counts`: `Usable` agrees with the counting wording "crossing lengths are exactly r..m"
     `end_gaps`        : gaps 0 and m+1 are usable with r = m+1
     `two_pointer`     : PROOF.txt (band2) Lemma 2.1: after the insertion both gaps g and g+1 are usable,
                         with the lengths of the table there.
@@ -230,7 +232,7 @@ theorem usable_of_graceful {E : List Edge} {m g u : Nat} (hE : Graceful E m)
     have : 1 ≤ a (len e) := num_pos he ⟨rfl, hc⟩
     omega
   · intro hle
-    apply Classical.byContradiction
+    apply Decidable.byContradiction
     intro hc
     have : 1 ≤ b (len e) := num_pos he ⟨rfl, hc⟩
     have := hab (len e) (by simp only [len]; omega) (by simp only [len]; omega)
@@ -244,6 +246,141 @@ theorem insert_iff {E : List Edge} {m g u : Nat} (hE : Graceful E m) (hg : g ≤
     Graceful (leafEdge g u :: shift g E) (m + 1) ↔ Usable E g (len (leafEdge g u)) :=
   ⟨usable_of_graceful hE, insert_graceful hE hg hu⟩
 
+/-- `Usable` says the same as the README's wording: for every length k in 1..m, the number of crossing
+    edges of length k is 1 if r ≤ k and 0 otherwise (the crossing lengths are exactly r..m) -/
+theorem usable_iff_counts {E : List Edge} {m g r : Nat} (hE : Graceful E m) :
+    Usable E g r ↔
+      ∀ k, 1 ≤ k → k ≤ m → num (fun e => len e = k ∧ Crosses g e) E = if r ≤ k then 1 else 0 := by
+  constructor
+  · intro hU k hk1 hk2
+    by_cases hrk : r ≤ k
+    · simp only [hrk, ↓reduceIte]
+      rw [← hE.once k hk1 hk2]
+      exact num_congr E (fun e he => by rw [hU e he]; exact ⟨fun h => h.1, fun h => ⟨h, by omega⟩⟩)
+    · simp only [hrk, ↓reduceIte]
+      exact num_zero E (fun e he => by rw [hU e he]; omega)
+  · intro hc e he
+    have hl := hE.ends e he
+    have h1 : 1 ≤ len e := by simp only [len]; omega
+    have h2 : len e ≤ m := by simp only [len]; omega
+    have hs := num_split (fun x => len x = len e) (Crosses g) E
+    rw [hE.once (len e) h1 h2, hc (len e) h1 h2] at hs
+    constructor
+    · intro hcr
+      have := num_pos (p := fun x => len x = len e ∧ ¬ Crosses g x) he
+      have h0 : 1 ≤ (if r ≤ len e then 1 else 0) := by
+        rw [← hc (len e) h1 h2]; exact num_pos he ⟨rfl, hcr⟩
+      by_cases hrk : r ≤ len e
+      · exact hrk
+      · simp only [hrk, ↓reduceIte] at h0; omega
+    · intro hrk
+      simp only [hrk, ↓reduceIte] at hs
+      apply Decidable.byContradiction
+      intro hcr
+      have : 1 ≤ num (fun x => len x = len e ∧ ¬ Crosses g x) E := num_pos he ⟨rfl, hcr⟩
+      omega
+
+/-- (i) of Lemma IC: the end gaps 0 and m+1 are always usable, with r = m+1 -/
+theorem end_gaps {E : List Edge} {m : Nat} (hE : Graceful E m) :
+    Usable E 0 (m + 1) ∧ Usable E (m + 1) (m + 1) := by
+  constructor <;> intro e he <;> have := hE.ends e he <;> simp only [Crosses, len] <;> omega
+
+/-- "at least one receiver exists": if gap g is usable with 1 ≤ r ≤ m+1, then r ≤ g (old label g − r
+    exists) or g + r − 1 ≤ m (old label g + r − 1 exists) -/
+theorem receiver_exists {E : List Edge} {m g r : Nat} (hE : Graceful E m)
+    (hU : Usable E g r) (hr1 : 1 ≤ r) (hrm : r ≤ m + 1) : r ≤ g ∨ g + r - 1 ≤ m := by
+  by_cases h1 : r = 1
+  · omega
+  · -- the edge of length r − 1 does not cross g, so it lies wholly on one side and makes room
+    obtain ⟨e, he, hl⟩ := exists_of_num (E := E) (p := fun e => len e = r - 1)
+      (by rw [hE.once (r - 1) (by omega) (by omega)]; exact Nat.le_refl 1)
+    have hc := hU e he
+    have := hE.ends e he
+    simp only [Crosses, len] at hc hl
+    omega
+
+/-- so every usable gap (1 ≤ r ≤ m+1) takes a new leaf on some old vertex -/
+theorem exists_insert {E : List Edge} {m g r : Nat} (hE : Graceful E m) (hg : g ≤ m + 1)
+    (hU : Usable E g r) (hr1 : 1 ≤ r) (hrm : r ≤ m + 1) :
+    ∃ u, u ≤ m ∧ len (leafEdge g u) = r ∧ Graceful (leafEdge g u :: shift g E) (m + 1) := by
+  have hex : ∃ u, u ≤ m ∧ len (leafEdge g u) = r := by
+    rcases receiver_exists hE hU hr1 hrm with h | h
+    · exact ⟨g - r, by omega, (len_leafEdge g (g - r) r).mpr ⟨hr1, Or.inl ⟨h, rfl⟩⟩⟩
+    · exact ⟨g + r - 1, h, (len_leafEdge g (g + r - 1) r).mpr ⟨hr1, Or.inr rfl⟩⟩
+  obtain ⟨u, hu, hl⟩ := hex
+  exact ⟨u, hu, hl, insert_graceful hE hg hu (hl ▸ hU)⟩
+
+/-! ### Two-pointer lemma (band2/PROOF.txt §2, Lemma 2.1) -/
+
+theorem crosses_shift (g h : Nat) (e : Edge) (he : e.1 < e.2) (hh : h = g ∨ h = g + 1) :
+    Crosses h (up g e.1, up g e.2) ↔ Crosses g e := by
+  simp only [Crosses, up]
+  by_cases h1 : g ≤ e.1 <;> by_cases h2 : g ≤ e.2 <;> 
+    simp only [h1, h2, ↓reduceIte, and_true, and_false] <;>
+    constructor <;> intro hx <;> (try constructor) <;> first | omega | contradiction
+
+/-- an old edge, after the shift, is crossed by gap g and by gap g+1 exactly when it is longer than r'
+    (for r' = r or r + 1) -/
+theorem usable_shift {E : List Edge} {g r r' h : Nat} (hends : ∀ e ∈ E, e.1 < e.2) (hU : Usable E g r)
+    (h1 : r ≤ r') (h2 : r' ≤ r + 1) (hh : h = g ∨ h = g + 1) : Usable (shift g E) h r' := by
+  intro e he
+  simp only [shift, List.mem_map] at he
+  obtain ⟨x, hx, rfl⟩ := he
+  rw [crosses_shift g h x (hends x hx) hh, len_shift g x (hends x hx)]
+  have hux := hU x hx
+  by_cases hc : Crosses g x
+  · simp only [hc, ↓reduceIte, true_iff]; have := hux.mp hc; omega
+  · simp only [hc, ↓reduceIte, false_iff]; have := mt hux.mpr hc; omega
+
+/-- **Two-pointer lemma.**  Insert at gap g, usable with length r, a leaf on a receiver u.
+    Fed the left receiver (u < g):  gap g is usable with r,     gap g+1 with r+1.
+    Fed the right receiver (g ≤ u): gap g is usable with r+1,   gap g+1 with r.
+    (Labels of the new placement; its receivers are then given by `len_leafEdge`.) -/
+theorem two_pointer {E : List Edge} {m g u r : Nat} (hE : Graceful E m)
+    (hU : Usable E g r) (hr : len (leafEdge g u) = r) :
+    (u < g → Usable (leafEdge g u :: shift g E) g r ∧
+             Usable (leafEdge g u :: shift g E) (g + 1) (r + 1)) ∧
+    (g ≤ u → Usable (leafEdge g u :: shift g E) g (r + 1) ∧
+             Usable (leafEdge g u :: shift g E) (g + 1) r) := by
+  have hends : ∀ e ∈ E, e.1 < e.2 := fun e he => (hE.ends e he).1
+  have cons : ∀ {h r'}, (Crosses h (leafEdge g u) ↔ r' ≤ len (leafEdge g u)) →
+      r ≤ r' → r' ≤ r + 1 → (h = g ∨ h = g + 1) → Usable (leafEdge g u :: shift g E) h r' := by
+    intro h r' hn h1 h2 hh e he
+    rcases List.mem_cons.mp he with he | he
+    · subst he; exact hn
+    · exact usable_shift hends hU h1 h2 hh e he
+  rw [← hr]
+  constructor
+  · intro hu
+    have hl : leafEdge g u = (u, g) := by simp [leafEdge, hu]
+    refine ⟨cons ?_ (by omega) (by omega) (Or.inl rfl), cons ?_ (by omega) (by omega) (Or.inr rfl)⟩ <;>
+      simp only [hl, Crosses, len] <;> omega
+  · intro hu
+    have hl : leafEdge g u = (g, u + 1) := by simp [leafEdge]; omega
+    refine ⟨cons ?_ (by omega) (by omega) (Or.inl rfl), cons ?_ (by omega) (by omega) (Or.inr rfl)⟩ <;>
+      simp only [hl, Crosses, len] <;> omega
+
+/-- the README example: edges 1–2, 1–3, 0–3 are graceful, and a leaf at gap 2 on old label 1 (r = 1)
+    gives a graceful labelling.  This only shows that the hypotheses can be met. -/
+theorem example_graceful : Graceful [(1, 2), (1, 3), (0, 3)] 3 := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro e he
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl | rfl <;> decide
+  · intro k h1 h2
+    have : k = 1 ∨ k = 2 ∨ k = 3 := by omega
+    rcases this with rfl | rfl | rfl <;> decide
+
+example : Graceful (leafEdge 2 1 :: shift 2 [(1, 2), (1, 3), (0, 3)]) 4 := by
+  refine insert_graceful example_graceful (by omega) (by omega) ?_
+  intro e he
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl | rfl <;> decide
+
 end LeafInsert
 
 #print axioms LeafInsert.insert_iff
+#print axioms LeafInsert.usable_iff_counts
+#print axioms LeafInsert.end_gaps
+#print axioms LeafInsert.exists_insert
+#print axioms LeafInsert.two_pointer
