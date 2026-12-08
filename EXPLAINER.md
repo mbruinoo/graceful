@@ -60,6 +60,10 @@ moves alone. Two-leaf moves alone **Fail** on 138 of the three-leg spiders up to
 number of one-leaf fixes needed grows with size; these families were already known graceful, so this is a limit of
 the method, not a new result about trees.
 
+8 Dec, later: mixing one-leaf and two-leaf moves also **Fails**. The spider with legs 5, 20 and 26 (52 vertices)
+cannot be built from any starting edge; two independently written exhaustive searches agree. So "grow every tree
+by inserting one or two leaves" cannot be the whole proof. Do not say the mixed method builds every tree.
+
 ## What not to say
 
 * Not "we proved the conjecture" or "we are close". No all-trees statement is proved.

@@ -1,0 +1,4 @@
+S2_2_10 n=15 result=BUILDABLE states=15 nodes=15 time=0.0s
+S6_13_20 n=40 result=BUILDABLE states=27143 nodes=27143 time=0.3s
+S5_20_26 n=52 result=NOT_BUILDABLE(exhaustive) states=560660 nodes=560660 time=7.6s
+S5_16_33 n=55 result=NOT_BUILDABLE(exhaustive) states=547812 nodes=547812 time=7.4s

@@ -2562,7 +2562,12 @@ to exhaustion, `src/attack2/explore/dmove2/D_5_55_verdicts.txt`): 138 have no D-
 shortest leg 4..9 and the other two gaps ≥ 6 and ≥ 5; every spider with two legs differing by at most 4 has a D-only build (explicit labellings for
 differences 0–3 in `dmove2/blockrule.py`, replayed to n ≈ 1,000; argument in `dmove2/PROOF.txt`, unrefereed). The least number of L steps in an
 L + D build of the failures grows with n (65 need 1–2, 49 need 3–4, 19 need 5–8, 5 have none found with ≤ 8), so no recipe with a bounded number of L steps
-covers three-leg spiders in this range. **Proved** (`src/attack2/explore/dmove3/PROOF.txt`; referees `referee_dmove3_A`, `referee_dmove3_B` found no gap):
+covers three-leg spiders in this range. "Every tree is built from one edge by L and D moves" **Fails**: the spider S(5,20,26) (n = 52) has no L + D build from any edge
+(exhaustive search over all L moves and all D moves at every gap pair, `src/attack2/explore/search2/ldsearch.cpp` with `EXACT=1`; an independently written exhaustive search with exact state keys
+and a second, naive move generator agrees, `src/attack2/explore/referee_ld_spiders/`; both programs match a brute-force enumeration on 36 trees with 8–10 vertices). Among the 138 three-leg spiders
+on n ≤ 55 with no D-only build, exactly five have no L + D build: S(5,20,26), S(6,14,33), S(6,15,32), S(5,16,33), S(6,15,33); the other 133 builds replay from the definitions
+(`search2/verify_chain.py`). S(5,20,26) is the smallest among three-leg spiders; other families were not searched for a smaller one. Spiders are graceful (classical), so this limits the
+insertion method, not the conjecture. **Proved** (`src/attack2/explore/dmove3/PROOF.txt`; referees `referee_dmove3_A`, `referee_dmove3_B` found no gap):
 *Theorem A* — if `T` is gracefully labelled on `0..t` with `v` at label `t`, and the placement "`T` raised by 1 plus a leaf
 0 on `v`" is built by D moves, then so is `T` with two legs of `b` and `b+1` vertices attached at `v` (block zigzag; the two
 tips come off together, `b` more D moves). *Theorem B* — every spider S(a, b, b+1) is built by D moves alone from 0–1, 0–2–1
@@ -2572,8 +2577,7 @@ Huang–Kotzig–Rosa spider labelling was not checked). Theorem A cannot be app
 Uncovered three-leg spiders start at S(2,2,2);
 every spider failure seen has no two legs differing by 1. Paths: Rosa's zigzag minus both ends is the mirrored zigzag, so
 paths are D-buildable, each step splitting into two single insertions (`dmove/pathrule.py`; written, unrefereed).
-The statement that would imply the Graceful Tree Conjecture is now "L + D from one edge" (*Conjecture*, evidence: every
-tree n ≤ 17 by D alone; all D-failures checked; S(7,75,17) unresolved). Literature
+The statement "L + D from one edge builds every tree", which would have implied the Graceful Tree Conjecture, **Fails** at S(5,20,26), n = 52 (above). Literature
 (`src/attack2/explore/lit8/REPORT.md`): not found in Gallian's survey (29th ed., trees section), Edwards–Howard, Superdock, Van Bussel or
 2015–2026 arXiv. The one-leaf operation itself (open a gap, shift larger labels, add a leaf) is in print: Dagal–Hugo,
 arXiv:2105.01514 (Algorithm 3.1, no gracefulness result), and MathWorld "Graceful Tree Conjecture" credits it to E. Pegg Jr.

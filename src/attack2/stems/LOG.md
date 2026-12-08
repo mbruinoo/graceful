@@ -23,7 +23,7 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 97** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 98** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2397,3 +2397,18 @@ Outside post: MathOverflow search refused (site blocks the crawler); a mirror of
 hypothesis survives or a family not in Gallian's survey is proved; notes/mathoverflow_draft.md marked on hold.
 No new helpers launched: atlas2, tourney, deep1 still running.
 Next: read atlas2 / tourney / deep1; pick at most one survivor for a long single-thread attempt; Lean for the induction step if one survives; GTC statement in Lean.
+
+### (125) Scheduled unit, 8 Dec 04:51 UTC (run 98 of cap 90; author: continue and report)
+Read since (124): deep1 (comb gaps = machine for D; hypothesis R(T,v) "v is an L-receiver in some LD-buildable placement", Observation n <= 10; one induction case argued, two break),
+atlas2 (full LD closure to m = 13; every vertex / pair / leaf servable in some placement, n <= 14; label 0 fails at n = 6), tourney (about 45 candidates; every online game lost by n <= 9;
+DEEP LD, BFSF LD, ONESIDE survive n <= 15; pure-D rules fail by n = 14; search at n = 100 built 3-5 of 16).
+Author asked for a stronger searcher. explore/search2/ldsearch.cpp: all L moves in O(m) per state (count + sum of crossing lengths), about 1e6 states/s; D by the IC2 word test;
+16/16 random trees at n = 50 in under 6 s total (ordering: fewest open vertices that are not receivers). n = 100: reaches m = 93 of 99, strands the last leaves; six orderings,
+dead-end weights, wide D in the endgame and an order-repair variant (ordsearch.cpp) did not fix it (0-2 of 12 non-spiders in 5 s). EXPECTED.txt: S1 right, S2 right, S3 wrong at 100, S4 untested.
+Exact mode (all seeds both ways, all D gap pairs, no node limit): "every tree is LD-buildable from an edge" FAILS. S(5,20,26), n = 52, has no build; also S(6,14,33), S(6,15,32), S(5,16,33), S(6,15,33).
+The other 133 of the 138 D-only failures (n <= 55) are built; their chains replay from the definitions. Checks: brute-force count of reachable final placements agrees on 36 trees (n = 8-10);
+referee_ld_spiders (opus, own program, exact keys, second naive generator, not told the expected verdict): S(5,20,26) and S(5,16,33) not buildable, S(6,13,20) buildable, same 36 counts.
+Mathlib installed here; lean/GTCStatement.lean (statement only). Environment "graceful" created (Lean 4.37 + Mathlib setup script). figures/ (TikZ -> PNG) for the author's README explainer.
+Subagents this unit: referee_ld_spiders (opus) as above.
+Next: why S(5,20,26) fails (what do the five have in common; is there a third move that builds them: three leaves, or a leaf plus a re-hang); smallest LD failure among all trees (exact mode on
+lobsters / H-trees / random trees at n = 18-40); the pair hypothesis is now known false at n = 52 at the latest, so the induction hunt needs a wider class of moves; author's README explainer figures.
