@@ -1,0 +1,175 @@
+VERDICT: no gap found.  For every beta >= 1, s >= 1, even k = 2p >= 2 the placement below is a graceful placement
+of F(beta,s,k) with c at label 0, and it is buildable.  Referee BT, own code (check_even.py, same directory).
+Status word: this is a referee report; the claim itself becomes Proved only when the second referee agrees.
+Cosmetic notes at the end (none changes a step).
+
+Uses from elsewhere (as allowed): band lemma PROOF.txt section 1 (I re-derived (a)-(f) in section 1 below only
+as far as I need them); Lemma LR, Lemma IC, definition "buildable = reachable from one bracket by leaf
+insertions" (README).  Diamond lemma is not used: I exhibit one explicit removal order and check LR for each step.
+
+====================================================================================================
+0. Definitions fixed
+====================================================================================================
+k = 2p (p >= 1).  m = (s+1)k + 1 for beta = 1.  F(1,s,k): c, one centre leaf, k arms, s leaves per arm;
+vertex count 1 + 1 + k + ks = m + 1, so labels 0..m, m edges.
+
+Labels (beta = 1):
+  c = 0
+  B_b at b                      b = 1..p              (bottom block 1..p)
+  centre leaf at m - p
+  T_tau at m - p + tau          tau = 1..p            (top block m-p .. m, q = p+1 labels)
+  band labels p+1 .. m-q = m-p-1.  Count m - 2p - 1 = (s+1)2p + 1 - 2p - 1 = sk.  Good.
+Band position x = p + jk + t   (copy j = 0..s-1, t = 1..k) carries the leaf of
+  T_{p+1-t}   if 1 <= t <= p          (so a copy reads T_p T_{p-1} ... T_1 B_p ... B_1)
+  B_{k+1-t}   if p+1 <= t <= k        (t = p+1 -> B_p, ..., t = k -> B_1)
+Each of the 2p arm vertices gets exactly one leaf per copy, hence s leaves.  All labels 0..m are used once:
+0, 1..p, band p+1..p+sk, then m-p..m (p+1 labels); p + sk + (p+1) = m.  So the tree is F(1,s,k).
+Example k = 2, s = 2, p = 1, m = 7: c0, B_1 at 1, band 2..5 = T_1 B_1 T_1 B_1, centre leaf at 6, T_1 at 7.
+Edges 0-1, 0-6, 0-7, 7-2, 1-3, 7-4, 1-5: lengths 1,6,7,5,2,3,4.  Graceful.
+
+====================================================================================================
+1. Lengths of every edge, gracefulness
+====================================================================================================
+c-edges:  0-b has length b (1..p);  0-(m-p) has length m-p;  0-(m-p+tau) has length m-p+tau (tau=1..p).
+          So the c-edge lengths are {1..p} U {m-p, ..., m}.
+T-leaf at (j,t), t = 1..p, arm T_tau with tau = p+1-t, label x = p+jk+t:
+  length = (m-p+tau) - x = m - p + p + 1 - t - p - jk - t = m + 1 - p - jk - 2t.
+  m + 1 - p = (s+1)2p + 2 - p = 2ps + p + 2, so length = (s-j)k + p + 2 - 2t.
+  Put lambda = length - p:   lambda_T(j,t) = (s-j)k + 2 - 2t,  t = 1..p.
+  Values: (s-j)k, (s-j)k - 2, ..., (s-j)k - 2p + 2 = (s-1-j)k + 2.  These are all p even numbers of
+  J_{s-1-j} := {(s-1-j)k+1, ..., (s-j)k}   (k even, so J_h contains p even and p odd numbers; the even ones
+  are (h)k+2, ..., (h+1)k).
+B-leaf at (j,t), t = p+1..k, arm B_b with b = k+1-t, label x = p+jk+t:
+  length = x - b = p + jk + t - k - 1 + t = (j-1)k + 2t - 1 + p.
+  lambda_B(j,t) = (j-1)k + 2t - 1,  t = p+1..2p.
+  Values: (j-1)k + 2p + 1 = jk + 1, jk + 3, ..., (j-1)k + 4p - 1 = (j+1)k - 1.  These are all p odd numbers
+  of J_j = {jk+1, ..., (j+1)k}.
+Gracefulness: as j runs 0..s-1, J_{s-1-j} (even parts) and J_j (odd parts) each run over all J_0..J_{s-1}, which
+partition 1..sk.  So the band lengths lambda + p are exactly p+1 .. p+sk = p+1 .. m-q (q = p+1; m-q = p+sk).
+Together with the c-edge lengths {1..p} U {m-p..m}: lengths 1..m each once.  Graceful.   [checked by code]
+(Note the even/odd split needs k even; this is where the odd-k recipe cannot be copied.)
+
+====================================================================================================
+2. Band placement hypotheses (PROOF.txt section 1)
+====================================================================================================
+The neighbours of c are B_1..B_p (bottom block 1..p) and centre leaf, T_1..T_p (top block m-p..m = m-q+1..m).
+Every other vertex is a band leaf, lying in p+1..m-q and joined to a neighbour of c.  Band lemma applies with
+bottom size p, top size q = p+1.  The centre leaf is a c-neighbour with no further leaf; it is just a top-block
+vertex (the lemma never asks that every block vertex has a leaf).
+Facts used (re-derived):
+ (a) B-leaf w (bracket [b_w, w], b_w <= p) passes strictly over band point v iff v < w (b_w < p+1 <= v).
+     T-leaf w (bracket [w, T_w], T_w >= m-p+1 > m-q >= v) passes over v iff w < v.
+ (b) c-edges vs a band leaf v of length r (p < r <= m-q): [0,x], x <= p: does not pass over v, length <= p < r.
+     [0,y], y >= m-p: passes over v (0 < v < y) and length y >= m-p > m-p-1 >= r.  So c-edges are always on
+     the correct side (long ones over, short ones not) and impose nothing.
+ (c) Lemma LR: v removable iff {brackets over v} = {brackets longer than r}.  By (b) this is: for every other
+     band leaf w,  P(v|w): (w passes over v) <=> r_w > r_v.
+ (d) After removing a removable band leaf v, labels > v drop by one, order kept, brackets over v (exactly those
+     longer than r_v) shrink by one: order of lengths and all pass-over relations among remaining points
+     are unchanged; bottom block untouched, top block shifts down with m; band lengths are again exactly
+     p+1..m'-q.  So the new placement is again a band placement with the same P-relations.
+ (e) Pairs:  B,B: P(v|w) and P(w|v) both read "position order = length order".  T,T: both read
+     "position order = reverse length order".  B-leaf v, T-leaf w: with X = [w < v], w passes over v iff X and
+     v passes over w iff X; P(v|w) = (X <=> r_w > r_v), P(w|v) = (X <=> r_v > r_w); exactly one holds (r's differ).
+ (f) Criterion (rederived, section 3 below).
+At the end of peeling only c and the c-neighbours remain: star at 0 with brackets [0,x], nested, buildable by end
+insertions (Lemma IC (iii)).  Hence: placement is buildable (reachable from one bracket by insertions, running
+the peeling backwards).
+
+====================================================================================================
+3. Conditions (i), (ii)
+====================================================================================================
+(i) B-lengths increase with position.  Inside copy j: lambda_B = (j-1)k + 2t - 1 increases with t.  Across
+    copies, copy j's B values lie in J_j, and J_0 < J_1 < ... .  B positions increase with (j,t) lexicographically.
+(ii) T-lengths decrease with position.  Inside copy j: lambda_T = (s-j)k + 2 - 2t decreases with t.  Copy j's T
+    values lie in J_{s-1-j}; as j increases J_{s-1-j} moves down.  Positions of T leaves increase with (j,t).
+Both verified by code for all cases below.
+
+====================================================================================================
+4. The chain condition
+====================================================================================================
+Number T-leaves 1, 2, ..., sp left to right (p per copy); by (ii) lengths decrease with this index.
+For a B-leaf v: P(v|w) fails for T-leaf w  iff  exactly one of {w left of v}, {r_w > r_v} holds.
+  T-leaf i is left of v iff i <= A, A := # T-leaves left of v;
+  T-leaf i is longer than v iff i <= L, L := # T-leaves longer than v   (by (ii), both are initial segments).
+So I(v) := {w : P(v|w) fails} = indices in (min(A,L), max(A,L)].
+For v in copy j (B-part of copy j): the T-leaves left of v are the T-parts of copies 0..j (the T-part of copy j
+precedes its B-part):  A = (j+1)p.
+T-leaves longer than v: copy j' has its T values in J_{s-1-j'}; v's lambda lies in J_j.  J_{s-1-j'} > J_j iff
+j' < s-1-j (all longer: (s-1-j)p leaves); j' > s-1-j shorter; j' = s-1-j: T values are the even numbers of J_j,
+v's lambda is an odd number of J_j; c of the p evens exceed it, 0 <= c <= p.
+So L = (s-1-j)p + c, 0 <= c <= p.  (c depends on v.)  [A, L formulas and 0<=c<=p asserted in code for every v.]
+Put e = 2j+2-s.  Then A - L = (2j+2-s)p - c = ep - c.  Sum A + L = sp + c.
+Real interval between A and L: centre (sp+c)/2, length D = |ep - c|.
+Two real intervals are nested iff |centre difference| <= |half-length difference|, i.e. |c1-c2| <= |D1-D2|.
+Take two B-leaves (j1,c1), (j2,c2), e1 = 2j1+2-s, e2 = 2j2+2-s.  Always c in [0,p], so |c1-c2| <= p.
+ * D formula: if e >= 1: ep >= p >= c, D = ep - c.  If e <= 0: ep - c <= 0, D = |e|p + c.
+ * same j (e1 = e2 = e): e >= 1: D1-D2 = c2-c1;  e <= 0: D1-D2 = c1-c2.  |D1-D2| = |c1-c2|.  ok.
+ * different j: e1 - e2 = 2(j1-j2), so e1 = e2 mod 2 and |e1-e2| >= 2.
+   - both e >= 1: D1-D2 = (e1-e2)p - (c1-c2); |.| >= 2p - |c1-c2| >= p >= |c1-c2|.  ok.
+   - both e <= 0: D = |e|p + c, D1-D2 = (|e1|-|e2|)p + (c1-c2), ||e1|-|e2|| = |e1-e2| >= 2, same bound.  ok.
+   - e1 >= 1, e2 <= 0 (symmetric otherwise): D1 - D2 = (e1p - c1) - (|e2|p + c2) = (e1+e2)p - c1 - c2,
+     and e1+e2 is even (same parity).  e1+e2 = 0: |D1-D2| = c1+c2 >= |c1-c2|.   e1+e2 >= 2: |D1-D2| >=
+     2p - c1 - c2 >= |c1-c2| because 2p >= c1+c2+|c1-c2| = 2 max(c1,c2).   e1+e2 <= -2: |D1-D2| =
+     |e1+e2|p + c1 + c2 >= c1+c2 >= |c1-c2|.  ok.
+ Nested real intervals [a,b] subset [a',b'] give nested integer sets (a,b] subset (a',b']; an empty set (A = L)
+ lies in every set.  So {I(v)} is a chain under inclusion.   (Only w = p enters; k even is used only in
+ section 1.  The argument is the odd-k one verbatim with w = p.)  [chain asserted in code for every case.]
+
+====================================================================================================
+5. Removal order and why it works (criterion (f)(iii), re-derived)
+====================================================================================================
+Order B-leaves v_1, v_2, ... with I(v_1) <= I(v_2) <= ...  Remove: I(v_1) (in any order), v_1,
+I(v_2) \ I(v_1), v_2, ..., then the remaining T-leaves.
+ - Remove v_a: present T-leaves are exactly those not in I(v_a) (everything of I(v_a) was removed; earlier
+   removals are inside I(v_{a-1}) <= I(v_a)), so P(v_a|w) holds for them by definition of I.  Present B-leaves:
+   (i) with (e).  Hence LR holds (by (c) and (d): the relations are read from the given placement).
+ - Remove T-leaf t in I(v_a) \ I(v_{a-1}): present B-leaves are v_a, v_{a+1}, ...; t in I(v_b) for b >= a, i.e.
+   P(v_b|t) fails, hence P(t|v_b) holds by (e).  Present T-leaves: (ii) with (e).  LR holds.
+ - Final T-leaves (in no I(v)): all B gone, only T,T pairs, (ii).
+So all band leaves can be peeled; what remains is the nested star.   [code: this exact order was replayed
+with LR evaluated from the definition on the actual shrinking placement for every case below.]
+
+====================================================================================================
+6. beta > 1
+====================================================================================================
+Given the buildable beta = 1 placement (labels 0..m, brackets lengths 1..m), insert a new label m+1 joined to 0.
+Lemma IC at gap g = m+1: the brackets crossing the gap are those [a,b] with a < m+1 <= b; none, since b <= m.
+The crossing set is the empty upper interval, r = m+1; the new leaf hangs on old label g - r = 0 (the other option
+g + r - 1 = 2m+1 does not exist).  New bracket [0, m+1], length m+1: graceful placement, one more leaf at c,
+c still at 0.  Repeat beta-1 times: F(beta,s,k) with c at 0, obtained from the beta = 1 buildable placement
+by insertions, hence buildable (concatenate the insertion words).  Only Lemma IC (i); Theorem G is not needed
+and no vertex moves (top insertion shifts no label), so c stays at 0 trivially.  Final m = (s+1)k + beta.
+
+====================================================================================================
+7. Flagged steps
+====================================================================================================
+No step fails.  Points that deserve a reader's attention but are fine:
+ * The centre leaf is a top-block vertex without a leaf; the band lemma never needs top vertices to have
+   leaves (checked: (a)-(d) use only that the top block is m-q+1..m and the band is p+1..m-q).
+   The extreme T_p at m is not the centre leaf, centre leaf at m-p has length m-p = p+sk+1, the smallest
+   top c-edge; correct count q = p+1.
+ * Notation clash: in PROOF.txt w, c, v each do double duty; here c (vertex) vs c (count in L) is the same
+   clash.  In section 4 above c denotes the count, in the labelling c is the centre vertex.
+ * The recipe is "unique of its form" per REPORT.md; I did not re-run that search and do not rely on it.
+ * No claim about novelty is made.
+
+====================================================================================================
+8. Computation (own code, check_even.py, from the definitions; nothing reused from other directories)
+====================================================================================================
+Run:  python3 check_even.py sweep   and   python3 check_even.py large
+Per case: build the placement from section 0 (top insertions for beta > 1, with the Lemma IC gap-m+1 test), then
+ - graceful (lengths = 1..m, m edges);
+ - shape: n = 1+beta+k+ks labels, connected, deg(0) = beta+k, exactly beta leaves and k non-leaves at 0,
+   each arm of degree s+1 with s leaf children (so F(beta,s,k)), c at 0;
+ - buildable: greedy peeling with Lemma LR from the definition ({brackets over v} = {brackets longer than r}) on
+   the shrinking placement, down to one bracket (diamond lemma lets the greedy order be arbitrary;
+   additionally the explicit section-5 order is replayed);
+ - proof_checks (beta = 1): (i), (ii), A = (j+1)p, L = (s-1-j)p + c with 0<=c<=p, chain of I(v), explicit order
+   removable at every step, remainder is a star at 0.
+Result:  sweep: beta = 1..3, s = 1..6, k = 2,4,...,30  -> 270 cases, all graceful, F(beta,s,k), c at 0, buildable,
+         proof_checks pass in all 90 (s,k) pairs; 0 bad.
+         large: (beta,s,k) = (1,1,60) (1,3,50) (2,2,40) (1,8,20) (3,1,80) (1,5,36): all pass (m up to 163-217).
+Control: with the centre leaf moved to label m (T_tau at m-p+tau-1) the placement is not graceful in all 9 tested
+cases (k=2,4,6; s=1,2,3), so the checker does discriminate.
+Not tested: beta > 3, and k > 30 beyond the large cases; the argument in sections 1-6 is uniform in these.
