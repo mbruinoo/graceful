@@ -41,6 +41,11 @@ These come from the author's opening brief; treat them as standing.
   if it breaks, note roughly where and move on to the next idea. Do not
   spend time pinning down the exact point of failure unless a proof needs
   it. (Author, 8 Dec 2026.)
+* **Hunt the induction hypothesis, not more families.** The aim is a proof of the conjecture. Look for a
+  property stronger than graceful that every tree has and that survives adding leaves; run candidate
+  properties as a tournament (one sentence each, killed by the first counterexample); mine the set of all
+  buildable placements for what is always present. Prefer fewer, longer single-thread attempts on a
+  surviving candidate over many small units. Put survivors into Lean. (Agreed with the author, 8 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.

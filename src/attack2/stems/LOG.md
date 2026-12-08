@@ -2380,3 +2380,9 @@ Since (121): IC2 and end-gap corollary Proved; Theorem CH Proved; D-only Fails a
 Launched (opus x3): dmove2 (why S(6,13,20) needs an L step; criterion and L + D recipe for 3-leg spiders); referee_short_A (two-stack lemma, single-leaf move, path zigzag); dmove3 (written argument for S(a,b,b+1) by D moves).
 Next: read the three reports; a class of placements closed under L + D; even centre degree for Theorem CH; referee Theorem S.
 dmove3 (handed back): Theorems A, B (attach legs b, b+1 at the top label by D moves; S(a,b,b+1) and relatives) written; referees dmove3_A (opus), dmove3_B (sonnet) no gap -> Proved; README updated. referee_short_A: two-stack lemma, single-leaf move, path zigzag: no gap (one referee each).
+
+### (123) 8 Dec, change of plan agreed with the author (same run 96)
+Aim at the conjecture itself: find the induction hypothesis (a class C of placements every tree meets and that leaf re-insertion preserves). CLAUDE.md bullet added.
+Launched (opus x3): atlas2 (all LD-buildable placements to m ~ 11-12; what is always available; query tool); tourney (candidate (peeling rule, class) pairs, killed by first counterexample; fixed insertion orders); deep1 (machine description of D, reachability, induction via two-stack state).
+Still running: dmove2 (S(6,13,20)).
+Next: read the four reports; pick at most one survivor for a long single-thread attempt; Lean for the induction step if one survives.
