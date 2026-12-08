@@ -35,6 +35,12 @@ These come from the author's opening brief; treat them as standing.
   before reading the actual one. Exact, exhaustive measurement is still
   worthwhile; it comes after the coarse pass says where to look. (Author,
   7 Dec 2026.)
+* **Feel for the walls; don't survey them.** Wall-clock time is the cost
+  that matters. Aim at statements for all sizes, not at larger exhaustive
+  bounds. Test a candidate rule by throwing it at big cases (50, 100, …);
+  if it breaks, note roughly where and move on to the next idea. Do not
+  spend time pinning down the exact point of failure unless a proof needs
+  it. (Author, 8 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
