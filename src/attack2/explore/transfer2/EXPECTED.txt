@@ -1,0 +1,44 @@
+Expectations for transfer2/, written before each run (results appended after).
+
+Preliminary remark (from arms/PROOF.txt §1 (c)-(e)): in a band placement the "must go before"
+relation between band leaves is static under band-leaf removal, B-B and T-T pairs block each other
+both ways or not at all, and each B-T pair is oriented exactly one way.  So band-leaf peeling to the
+star succeeds iff that relation is acyclic iff (i) & (ii) & (iii).  (i)-(iii) is therefore the exact
+condition for band peeling, not just a sufficient one.
+
+T1 (inv.py): random diameter-4 chains (random arm sizes, random kept pairs, random arm order with
+centre leaves innermost), 50, 100, 200 vertices.  Check (i), (ii), (iii) at every stage (whole pool
+at S_i) and at every pair sub-step.
+Expect: all three hold at every stage and every sub-step, because every intermediate was buildable
+in transfer/inter.out and greedy never got stuck.  If something breaks, expect (iii) to break first,
+at sub-steps of the 'random' keep strategy.
+T1 result: (i), (ii), (iii) held at every stage and every pair sub-step: 30 chains each at 50,
+100, 200 vertices with sub-steps (1668 + 4542 + 15475 placements), then 200 chains at 100 (34821)
+and 100 chains at 200 vertices (1099 stages).  0 failures.  The checker does flag failures on random
+non-chain band placements (sanity run, 184 of 200 flagged).
+
+T2 (rule.py): check the pivot rule derived by hand (B-leaf v kept at stage tv, T-leaf w at tw,
+mu = ceil((tv+tw)/2), Z_t = n/2 - t/2:  w before v iff |r_w - Z_mu| < |r_v - Z_mu|) against the
+direct quadrant definition, and test candidate global ranking keys.  Expect: the rule matches
+exactly (it is algebra); expect no simple key of the form |r - Z_{tau+c}| to be a ranking.
+T2 result (rule.py 20 100 3): pivot rule matched the direct relation on all 42179 B-T pairs.
+Surprise: the keys |r - Z_{tau}|, |r - Z_{tau+1/2}|, |r - Z_{tau+1}| never contradicted it.
+T3 (key.py 40 100 5): how often do keys tie?  Expect: never for off = 0 (parity: r - Z_tau lies
+in Z + (n - tau)/2, and a B and a T leaf have stages of different parity).
+T3 result: 0 ties, 0 contradictions for all three offsets on 83687 B-T pairs.  So K = |r - Z_tau|
+looks like a global removal order.  Hand argument in PROOF.txt (Lemma R + pivot algebra).
+
+T4 (order.py): independent check of the theorem's recipe with no band machinery: build the final
+chain placement, remove band leaves in increasing K(z) = |r_z - (n - tau_z)/2| (ties: any), testing
+each removal by Lemma LR on the current placement (brackets over v == brackets longer than v) and
+closing the cell; then check the remaining star.  Random chains at 50, 100, 200, 500, 1000 vertices.
+Expect: every removal legal, every chain reaches the star.
+T4 result (order.out): every chain reached the star with every removal legal by Lemma LR:
+40 chains each at 50, 100, 200 vertices; 200 at 500, 100 at 1000, 20 at 3000 vertices (sizes >= 300
+use random_chain_direct: forced run ends + random symmetric pairs, so every legal kept set can
+occur).  Negative control (order_rev.out): removing in DECREASING K gets stuck in 60 of 60 chains,
+so the checker does reject bad orders.
+Note on reproducibility: counts in inv.out / rule.out / key.out vary slightly between runs because
+transfer/tlib.py choose_keep uses the unseeded global random for the 'random' strategy; the
+verdicts (0 failures) do not.  Latest run: inv.out 0 failures in 3650 stages + 54381 sub-steps;
+rule.out 49035 pairs; key.out 86235 pairs, no ties.

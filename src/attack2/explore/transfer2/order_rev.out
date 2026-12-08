@@ -1,0 +1,62 @@
+STUCK n 107 sv [10, 2, 6, 16, 2, 6, 8, 8, 4, 4, 6, 8] beta 15 strats ['outer', 'mixed', 'mixed', 'outer', 'random', 'outer', 'inner', 'inner', 'outer', 'outer', 'outer', 'random']
+STUCK n 108 sv [29, 11, 37, 6, 18] beta 2 strats ['outer', 'outer', 'outer', 'outer', 'random']
+STUCK n 111 sv [14, 16, 8, 2, 12, 8, 10, 6, 16, 6] beta 3 strats ['outer', 'inner', 'mixed', 'inner', 'inner', 'outer', 'outer', 'mixed', 'random', 'random']
+STUCK n 101 sv [6, 6, 2, 12, 14, 8, 2, 14, 10, 14] beta 3 strats ['mixed', 'inner', 'outer', 'mixed', 'outer', 'mixed', 'mixed', 'outer', 'outer', 'mixed']
+STUCK n 101 sv [14, 4, 10, 2, 8, 10, 14, 8, 14] beta 8 strats ['outer', 'random', 'inner', 'inner', 'inner', 'random', 'random', 'random', 'mixed']
+STUCK n 103 sv [5, 7, 13, 13, 11, 15, 8, 6, 10, 2] beta 3 strats ['random', 'random', 'random', 'mixed', 'random', 'inner', 'inner', 'mixed', 'outer', 'inner']
+STUCK n 99 sv [14, 4, 10, 4, 16, 10, 6, 14] beta 13 strats ['inner', 'inner', 'inner', 'mixed', 'inner', 'inner', 'mixed', 'random']
+STUCK n 112 sv [11, 10, 40, 30, 6, 6] beta 3 strats ['inner', 'outer', 'inner', 'outer', 'mixed', 'outer']
+STUCK n 101 sv [10, 14, 8, 6, 14, 2, 10, 10, 12, 2] beta 3 strats ['inner', 'mixed', 'mixed', 'inner', 'inner', 'random', 'mixed', 'mixed', 'random', 'outer']
+STUCK n 101 sv [12, 12, 16, 6, 10, 14, 8, 2, 2, 6] beta 3 strats ['mixed', 'mixed', 'inner', 'mixed', 'outer', 'mixed', 'outer', 'random', 'outer', 'outer']
+STUCK n 104 sv [9, 3, 15, 13, 11, 12, 12, 6, 12] beta 2 strats ['outer', 'outer', 'random', 'random', 'outer', 'mixed', 'inner', 'inner', 'mixed']
+STUCK n 101 sv [6, 8, 12, 14, 10, 2, 8, 4, 6, 12, 6] beta 2 strats ['random', 'mixed', 'inner', 'mixed', 'outer', 'outer', 'outer', 'random', 'random', 'mixed', 'random']
+STUCK n 107 sv [8, 14, 2, 14, 2, 12, 8, 4, 10, 4, 6] beta 12 strats ['outer', 'inner', 'random', 'outer', 'outer', 'inner', 'mixed', 'mixed', 'outer', 'inner', 'outer']
+STUCK n 106 sv [21, 35, 15, 18] beta 13 strats ['random', 'inner', 'outer', 'outer']
+STUCK n 101 sv [14, 14, 2, 2, 2, 4, 2, 14, 12, 10, 10] beta 4 strats ['mixed', 'outer', 'random', 'outer', 'random', 'inner', 'outer', 'outer', 'mixed', 'random', 'outer']
+STUCK n 109 sv [19, 5, 38, 40] beta 3 strats ['outer', 'random', 'mixed', 'outer']
+STUCK n 103 sv [15, 3, 11, 5, 6, 6, 8, 10, 14, 12] beta 3 strats ['outer', 'random', 'mixed', 'inner', 'mixed', 'inner', 'mixed', 'random', 'mixed', 'outer']
+STUCK n 131 sv [39, 7, 30, 26, 22] beta 2 strats ['mixed', 'mixed', 'random', 'random', 'inner']
+STUCK n 107 sv [9, 9, 13, 13, 14, 12, 12, 12] beta 5 strats ['outer', 'random', 'random', 'random', 'inner', 'random', 'outer', 'outer']
+STUCK n 103 sv [10, 10, 4, 12, 16, 4, 12, 4, 10, 8] beta 3 strats ['inner', 'random', 'outer', 'inner', 'outer', 'mixed', 'mixed', 'outer', 'inner', 'mixed']
+STUCK n 114 sv [31, 34, 10, 32] beta 3 strats ['random', 'inner', 'mixed', 'mixed']
+STUCK n 122 sv [27, 18, 26, 36, 8] beta 2 strats ['outer', 'mixed', 'random', 'random', 'mixed']
+STUCK n 101 sv [15, 15, 7, 9, 2, 10, 12, 12, 8] beta 2 strats ['outer', 'outer', 'inner', 'inner', 'outer', 'mixed', 'mixed', 'random', 'inner']
+STUCK n 103 sv [17, 11, 39, 29] beta 3 strats ['outer', 'random', 'inner', 'outer']
+STUCK n 101 sv [12, 2, 10, 6, 12, 12, 6, 10, 16, 2] beta 3 strats ['mixed', 'random', 'outer', 'inner', 'mixed', 'inner', 'random', 'inner', 'random', 'inner']
+STUCK n 122 sv [27, 27, 25, 26, 12] beta 0 strats ['random', 'outer', 'random', 'mixed', 'inner']
+STUCK n 109 sv [4, 4, 6, 16, 10, 16, 2, 4, 2, 10, 8, 12] beta 3 strats ['random', 'inner', 'random', 'outer', 'mixed', 'inner', 'inner', 'mixed', 'mixed', 'mixed', 'random', 'inner']
+STUCK n 105 sv [30, 10, 10, 22, 26] beta 2 strats ['outer', 'inner', 'mixed', 'random', 'random']
+STUCK n 108 sv [23, 40, 28] beta 14 strats ['random', 'random', 'mixed']
+STUCK n 109 sv [16, 6, 14, 8, 14, 14, 4, 6, 8, 6] beta 3 strats ['outer', 'random', 'inner', 'mixed', 'inner', 'inner', 'random', 'outer', 'random', 'random']
+STUCK n 103 sv [6, 16, 14, 2, 8, 8, 14, 6, 16] beta 4 strats ['inner', 'outer', 'outer', 'random', 'random', 'random', 'inner', 'mixed', 'random']
+STUCK n 111 sv [10, 14, 8, 12, 8, 12, 4, 16, 14, 2] beta 1 strats ['mixed', 'inner', 'mixed', 'mixed', 'mixed', 'inner', 'inner', 'mixed', 'random', 'random']
+STUCK n 105 sv [12, 16, 4, 4, 4, 14, 14, 8, 4, 14] beta 1 strats ['inner', 'mixed', 'random', 'mixed', 'random', 'inner', 'outer', 'outer', 'random', 'outer']
+STUCK n 123 sv [25, 33, 20, 40] beta 1 strats ['random', 'mixed', 'inner', 'random']
+STUCK n 122 sv [37, 20, 30, 28] beta 3 strats ['inner', 'outer', 'outer', 'random']
+STUCK n 101 sv [16, 8, 10, 2, 12, 8, 10, 2, 14, 2] beta 7 strats ['mixed', 'mixed', 'outer', 'inner', 'inner', 'outer', 'outer', 'inner', 'mixed', 'random']
+STUCK n 115 sv [23, 29, 22, 36] beta 1 strats ['random', 'outer', 'mixed', 'random']
+STUCK n 99 sv [1, 3, 1, 1, 3, 3, 3, 3, 3, 3, 2, 2, 4, 2, 4, 2, 2, 4, 2, 4, 2, 2, 2, 4, 2, 2, 4] beta 2 strats ['random', 'outer', 'mixed', 'random', 'mixed', 'random', 'random', 'outer', 'inner', 'random', 'mixed', 'random', 'mixed', 'outer', 'mixed', 'mixed', 'inner', 'outer', 'mixed', 'inner', 'random', 'random', 'mixed', 'random', 'random', 'mixed', 'random']
+STUCK n 110 sv [27, 8, 10, 40, 16] beta 4 strats ['inner', 'random', 'outer', 'inner', 'random']
+STUCK n 103 sv [10, 12, 14, 8, 16, 12, 10, 10] beta 3 strats ['random', 'inner', 'inner', 'random', 'inner', 'outer', 'mixed', 'random']
+NV 100 {'STUCK': 40}
+STUCK n 499 sv [1, 147, 250, 72, 16, 4, 2] beta 0 strats None
+STUCK n 499 sv [147, 287, 48, 10, 2] beta 0 strats None
+STUCK n 499 sv [296, 144, 54] beta 2 strats None
+STUCK n 499 sv [298, 198] beta 1 strats None
+STUCK n 499 sv [150, 346] beta 1 strats None
+STUCK n 499 sv [296, 120, 54, 24] beta 1 strats None
+STUCK n 499 sv [50, 166, 280] beta 0 strats None
+STUCK n 499 sv [50, 444] beta 3 strats None
+STUCK n 499 sv [148, 244, 72, 22, 4, 2] beta 1 strats None
+STUCK n 499 sv [341, 115, 36] beta 4 strats None
+STUCK n 499 sv [83, 73, 92, 78, 168] beta 0 strats None
+STUCK n 499 sv [296, 144, 44, 10] beta 1 strats None
+STUCK n 499 sv [2, 148, 240, 96, 8] beta 0 strats None
+STUCK n 499 sv [50, 230, 214] beta 2 strats None
+STUCK n 499 sv [49, 285, 162] beta 0 strats None
+STUCK n 499 sv [1, 439, 48] beta 8 strats None
+STUCK n 499 sv [49, 443] beta 5 strats None
+STUCK n 499 sv [141, 173, 142, 38] beta 1 strats None
+STUCK n 499 sv [49, 447] beta 1 strats None
+STUCK n 499 sv [295, 169, 18, 10] beta 3 strats None
+NV 500 {'STUCK': 20}

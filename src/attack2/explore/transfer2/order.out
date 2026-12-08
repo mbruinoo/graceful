@@ -1,0 +1,6 @@
+NV 50 {'star': 40}
+NV 100 {'star': 40}
+NV 200 {'star': 40}
+NV 500 {'star': 200}
+NV 1000 {'star': 100}
+NV 3000 {'star': 20}

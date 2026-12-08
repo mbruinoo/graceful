@@ -1,0 +1,155 @@
+Theorem CH (chain labellings are buildable).  Let T be a tree of diameter 4 whose centre c has odd
+degree d = 2p+1, and let f be any alternating-chain transfer labelling of T with c at 0 (definition
+below; any choice of kept sets, any order of the arms).  Then f is buildable leaf by leaf (Lemma IC
+insertions from one bracket).  Explicit build order: delete the band leaves in increasing order of
+
+        K(z) = | r_z - (n - tau_z)/2 |,
+
+r_z = length of z's bracket, tau_z = the step at which z was kept; then the star at 0 is nested.
+Read backwards: start from the star and insert the arm leaves in decreasing K.
+
+In words: every pool of leaves the chain passes on is symmetric about a centre; mark each leaf's
+length against the centre of the pool it was kept from.  The leaf whose length sat nearest the
+middle of its pool comes off first.
+
+Status: complete argument below, no known gap in the argument itself (gaps in its scope are
+listed in §6); Proved only once two referees find no gap.  Evidence: inv.py, rule.py, key.py,
+order.py (EXPECTED.txt T1-T4; run.sh): random chains at 50-3000 vertices, every kept-set strategy, 0
+failures.  Uses: band lemma (arms/PROOF.txt §1, Proved, README "Bands"), Lemma LR, Lemma IC (iii)
+(Proved), transfer lemma for gracefulness (Classical: Hrnciar-Haviar 2001).
+
+----------------------------------------------------------------------------------------------------
+0. The chain (as built by transfer/tlib.py d4_chain)
+----------------------------------------------------------------------------------------------------
+n edges, labels 0..n, c = 0.  The neighbours of c, outermost first:
+        s_0 = n, s_1 = 1, s_2 = n-1, s_3 = 2, ...      i.e.  s_t = n - t/2 (t even), (t+1)/2 (t odd).
+s_0..s_{k-1} are the arm vertices (in any order of arm sizes), s_k..s_{d-1} the leaves of c
+(innermost).  So the bottom block is 1..p, the top block n-p..n (q = p+1), the band is
+W = [p+1, n-p-1].
+Pools: P_0 = W.  For t = 0..k-1, the vertex s_t holds the pool P_t, keeps K_t ⊆ P_t as its own
+leaves and passes P_{t+1} = P_t \ K_t to s_{t+1} by the transfer lemma, which needs P_{t+1}
+symmetric about (s_t + s_{t+1})/2 (pairs x+y = s_t+s_{t+1}, at most one fixed point).  P_k = ∅.
+(The first move, the whole W from 0 to s_0, needs W symmetric about n/2, which holds.)
+This is a band placement in the sense of arms/PROOF.txt §1: B-leaves are those kept at odd t
+(bottom arms), T-leaves those kept at even t.
+Write tau_z = t for z ∈ K_t, r_z = |z - s_t|, and R_t = { |x - s_t| : x ∈ P_t } (the pool's lengths
+while it sits on s_t).
+
+Picture: every stage is the bracket bench with the whole pool hanging on one rail end; passing the
+pool on mirrors it about the midpoint of s_t and s_{t+1}.  Lengths do not change in the mirror, only
+which position carries which length.
+
+----------------------------------------------------------------------------------------------------
+1. Where the pool's lengths sit
+----------------------------------------------------------------------------------------------------
+Lemma Z.  (a) R_{t+1} = R_t \ { r_z : z ∈ K_t }.  (b) R_t is symmetric about Z_t = (n - t)/2.
+Proof.  (a) x -> s_t + s_{t+1} - x maps P_{t+1} onto itself and |x - s_{t+1}| = |x' - s_t| for
+x' = s_t + s_{t+1} - x; so R_{t+1} is the set of lengths of P_{t+1} measured from s_t.  The pool lies
+on one side of s_t, so lengths from s_t are distinct, and (a) follows.
+(b) P_t is symmetric about (s_{t-1}+s_t)/2 (s_{-1} := 0), so its lengths from s_t are symmetric about
+|s_{t-1} - s_t|/2, and |s_{t-1} - s_t| = n - t in both parities (t even: (n - t/2) - t/2; t odd:
+(n - (t-1)/2) - (t+1)/2).  ∎
+So the centre drops by 1/2 at every step: Z_0 = n/2, Z_1 = (n-1)/2, ...
+
+Lemma S (shift).  If 1 <= t+1 <= k-1 and y ∈ R_{t+1}, then y+1 ∈ R_t.
+Proof.  Reflect about Z_{t+1} = Z_t - 1/2: y' = 2Z_t - 1 - y ∈ R_{t+1} ⊆ R_t.  Reflect y' about Z_t:
+2Z_t - y' = y + 1 ∈ R_t.  ∎
+Picture: in the length column, the top length of every run (maximal block of consecutive lengths)
+of the pool must be kept at that step; the surviving pool is "the old one pushed down by one",
+intersected with itself.
+
+Lemma R (run lemma).  If z is kept at step a and z' at a later step b > a, and r_{z'} < r_z, then
+        r_z - r_{z'} >= b - a.
+Proof.  y = r_{z'} ∈ R_b.  Lemma S j times: y + j ∈ R_{b-j} ⊆ R_{a+1} for 0 <= j <= b-a-1.  By
+Lemma Z(a), r_z ∉ R_{a+1}.  So r_z is not in [y, y+b-a-1], and r_z > y gives r_z >= y + b - a.  ∎
+
+----------------------------------------------------------------------------------------------------
+2. Positions
+----------------------------------------------------------------------------------------------------
+T-leaf w (tau even): w = s_tau - r_w = n - tau_w/2 - r_w.   B-leaf v (tau odd): v = (tau_v+1)/2 + r_v.
+For a B-leaf v and a T-leaf w put mu = (tau_v + tau_w + 1)/2 (an integer: the parities differ).  Then
+        v - w = (r_v - Z_mu) + (r_w - Z_mu).                                                    (P)
+(Direct: v - w = r_v + r_w - n + (tau_v + tau_w + 1)/2 and 2 Z_mu = n - mu.)
+
+----------------------------------------------------------------------------------------------------
+3. Conditions (i) and (ii) of the band criterion
+----------------------------------------------------------------------------------------------------
+(i) B-leaves v, v' kept at tau < tau' (both odd): v' - v = (tau'-tau)/2 + (r_{v'} - r_v).  If
+r_{v'} > r_v then v' > v.  If r_{v'} < r_v then Lemma R gives r_v - r_{v'} >= tau'-tau > (tau'-tau)/2,
+so v' < v.  Either way position order = length order.  (Same arm: automatic.)
+(ii) T-leaves w, w' at tau < tau' (both even): w' - w = (r_w - r_{w'}) - (tau'-tau)/2.  If
+r_{w'} > r_w then w' < w.  If r_{w'} < r_w then Lemma R gives w' - w >= (tau'-tau)/2 > 0.  So
+position order = reverse length order.
+So, by band lemma (e), no two leaves of the same type ever block each other.
+
+----------------------------------------------------------------------------------------------------
+4. B against T: a single ranking (this gives (iii))
+----------------------------------------------------------------------------------------------------
+Band lemma (e): for a B-leaf v and a T-leaf w, exactly one must go before the other, and w must go
+before v iff X = [w < v] and [r_w < r_v] agree, i.e. iff (w - v)(r_w - r_v) > 0.
+
+Step 4a (pivot rule).  With a = r_v - Z_mu, b = r_w - Z_mu, (P) gives
+        (w - v)(r_w - r_v) = -(a + b)(b - a) = a^2 - b^2.
+So: of a B-leaf and a T-leaf, the one whose length is nearer to Z_mu goes first.  (No tie: a + b =
+v - w is a nonzero integer.)  Z_mu is the centre of the pool at the middle step mu.
+(Checked against the direct definition on 42179 pairs: rule.py.)
+
+Step 4b (from the pivot to each leaf's own centre).  Let e be the earlier of the two (step alpha),
+l the later (step beta > alpha); alpha + beta = 2 mu - 1, so mu - alpha = (beta-alpha+1)/2 and
+beta - mu = (beta-alpha-1)/2.  Put A = r_e - Z_mu, B = r_l - Z_mu.  Then
+        r_e - Z_alpha = A - (mu-alpha)/2,      r_l - Z_beta = B + (beta-mu)/2,
+and
+        K(l) < K(e)   iff   (A - B - (beta-alpha)/2) (A + B - 1/2) > 0,
+        |B| < |A|     iff   (A - B) (A + B) > 0.
+A + B is a nonzero integer, so A + B - 1/2 has the sign of A + B.  A - B = r_e - r_l.  If r_e < r_l
+both first factors are negative.  If r_e > r_l, Lemma R gives A - B >= beta - alpha > (beta-alpha)/2,
+so both are positive.  Hence  K(l) < K(e)  iff  |B| < |A|.
+No ties: r - Z_tau ∈ Z + (n - tau)/2, and a B and a T leaf have tau of different parity, so
+K(v) ± K(w) ∉ Z, in particular K(v) ≠ K(w).
+
+Conclusion: for every B-leaf v and T-leaf w, the one with smaller K must go first, and the other
+order is not required.  So the "must go before" relation between the two types is induced by the
+ranking K; in particular it has no cycle, and the sets I(v) = {T-leaves with K < K(v)} form a chain:
+condition (iii).
+
+----------------------------------------------------------------------------------------------------
+5. The build
+----------------------------------------------------------------------------------------------------
+Remove the band leaves in increasing K (ties are between leaves of the same type; any order).
+When v comes off, every band leaf of the other type still present has larger K, so P(v|w) holds;
+leaves of the same type never block (§3); c-edges never matter (band lemma (b)).  So v is removable
+(Lemma LR), and by band lemma (d) the relation read off the final placement stays valid after each
+removal.  What remains is the star with c at 0 and leaves 1..d, which is nested, hence built from
+one bracket by end insertions (Lemma IC (iii)).  ∎
+
+Example (n = 10, arms 3, 2, 2, no centre leaves; kept sets 'inner', 'outer'):
+edges 0-1 0-9 0-10 | 10-2 10-5 10-6 | 1-4 1-8 | 9-3 9-7.
+Pool W = 2..8 on 10 (lengths 2..8, Z_0 = 5); 10 keeps 2 (forced: top length 8) and 5, 6 (lengths 5,
+4); pool 3,4,7,8 goes to 1 (lengths 2,3,6,7, Z_1 = 9/2); 1 keeps 4, 8 (forced: tops 3 and 7 of the
+two runs); pool 3,7 goes to 9 (lengths 6,2, Z_2 = 4).
+K: 5:0, 6:1, 4:3/2, 3:2, 7:2, 8:5/2, 2:3.  Remove in that order; each step is a Lemma LR removal.
+
+----------------------------------------------------------------------------------------------------
+6. Scope and known gaps
+----------------------------------------------------------------------------------------------------
+G1 (scope of "chain").  The theorem is about the class defined in §0 (= transfer/tlib.py d4_chain):
+   the whole remaining pool is passed from s_t to s_{t+1}, arms take the outermost centre
+   neighbours, centre leaves the innermost.  That Hrnciar-Haviar's own labelling lies in this class
+   was not checked against their paper (transfer/REPORT.md: reconstruction only).  Kept sets and the
+   order of arm sizes are arbitrary, so any H-H choice inside the class is covered.
+G2 (even centre degree).  Not covered here.  transfer/ handles it by a caterpillar graft (Theorem G),
+   which moves the centre off 0.
+G3 (pair-by-pair sub-steps).  The theorem covers every whole-pool stage (a stage is itself a chain
+   whose last arm keeps the rest), not the placements halfway through moving a pool.  Those satisfied
+   (i)-(iii) in every case tested (inv.py, about 54000 sub-steps), but no argument is written.
+G4 (dependence).  Everything rests on band lemma (b)-(e).  (e) for B-T pairs and (d) are the load-
+   bearing parts; they are Proved and refereed (README "Bands").
+G5 (novelty).  No literature search was made for this ranking; transfer/ and lit7/ found no
+   buildability results for transfer labellings in print.
+G6 (degenerate cases), believed harmless: k = 1 (one arm keeps all of W; caterpillar), p = 0,
+   arms of size 1.  Lemma S is only used for t+1 <= k-1, where P_{t+1} is a passed (symmetric) pool.
+
+What a referee should attack: Lemma Z(b) (the identity |s_{t-1} - s_t| = n - t, including t = 0
+with s_{-1} = 0); Lemma S's use of R_{t+1} ⊆ R_t together with symmetry; formula (P) and the sign
+bookkeeping in 4a/4b; the claim that ties in K only occur within one type; and whether band lemma
+(e)'s orientation ("w before v iff (w - v)(r_w - r_v) > 0") was copied correctly.
