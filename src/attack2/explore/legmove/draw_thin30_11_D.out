@@ -1,0 +1,30 @@
+thin30_11_l3 tree: 19-21 16-26 24-6 4-16 12-7 20-18 28-11 13-15 6-2 18-4 29-19 7-25 14-3 11-13 22-8 8-23 6-0 26-10 15-14 9-17 27-29 23-28 3-1 0-22 2-27 1-20 10-5 5-9 25-24
+start       3 e
+D gaps 1/2     3 f e 1    new: 2-1(len 1) 0-3(len 3)
+                    ^   ^
+D gaps 0/2     k 3 f d e 1    new: 5-0(len 5) 2-3(len 1)
+                  ^     ^    
+D gaps 3/6     k 3 f b d e 1 i    new: 4-3(len 1) 0-7(len 7)
+                        ^       ^
+D gaps 0/4     4 k 3 f b s d e 1 i    new: 9-0(len 9) 4-5(len 1)
+                  ^         ^        
+D gaps 5/10    4 k 3 f b n s d e 1 i g    new: 6-5(len 1) 0-11(len 11)
+                            ^           ^
+D gaps 0/6     q 4 k 3 f b n 8 s d e 1 i g    new: 13-0(len 13) 6-7(len 1)
+                  ^             ^            
+D gaps 7/14    q 4 k 3 f b n m 8 s d e 1 i g a    new: 8-7(len 1) 0-15(len 15)
+                                ^               ^
+D gaps 0/8     5 q 4 k 3 f b n m 0 8 s d e 1 i g a    new: 17-0(len 17) 8-9(len 1)
+                  ^                 ^                
+D gaps 9/18    5 q 4 k 3 f b n m 6 0 8 s d e 1 i g a 9    new: 10-9(len 1) 0-19(len 19)
+                                    ^                   ^
+D gaps 10/10   5 q 4 k 3 f b n m 6 o 2 0 8 s d e 1 i g a 9    new: 9-10(len 1) 9-11(len 2)
+                                      ^ ^                    
+D gaps 10/11   5 q 4 k 3 f b n m 6 r o p 2 0 8 s d e 1 i g a 9    new: 13-10(len 3) 11-12(len 1)
+                                      ^   ^                      
+D gaps 11/13   5 q 4 k 3 f b n m 6 r 7 o p t 2 0 8 s d e 1 i g a 9    new: 13-11(len 2) 10-14(len 4)
+                                        ^     ^                      
+D gaps 4/7     5 q 4 k j 3 f b h n m 6 r 7 o p t 2 0 8 s d e 1 i g a 9    new: 16-4(len 12) 27-8(len 19)
+                          ^       ^                                      
+D gaps 9/17    5 q 4 k j 3 f b h c n m 6 r 7 o p t l 2 0 8 s d e 1 i g a 9    new: 14-9(len 5) 4-18(len 14)
+                                    ^                 ^                      

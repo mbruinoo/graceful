@@ -1,0 +1,57 @@
+samples/leafy50_D.out      16 status=found 
+samples/leafy50_LD.out      16 status=found 
+samples/leafy80_D.out      15 status=found       1 status=notfound 
+samples/leafy80_LD.out      13 status=found       3 status=notfound 
+samples/noseed19_LD.out      19 status=found 
+samples/prufer100_LD.out       1 status=found      15 status=notfound 
+samples/prufer40_D.out      16 status=found 
+samples/prufer40_LD.out      16 status=found 
+samples/prufer40_old_LD.out      16 status=found 
+samples/thin100_D.out       9 status=found       7 status=notfound 
+samples/thin100_LD.out      12 status=found       4 status=notfound 
+samples/thin30_D.out      16 status=found 
+samples/thin30_LD.out      16 status=found 
+samples/thin30_LP.out       2 status=exhausted-none      14 status=found 
+samples/thin30_LPD.out      16 status=found 
+samples/thin30_LS.out      16 status=notfound 
+samples/thin40_D.out      16 status=found 
+samples/thin40_LD.out      16 status=found 
+samples/thin40_LP.out       6 status=exhausted-none      10 status=found 
+samples/thin40_LPD.out      16 status=found 
+samples/thin40_LS.out      16 status=notfound 
+samples/thin50_D.out      16 status=found 
+samples/thin50_LD.out      16 status=found 
+all10_D.out     106 status=found 
+all11_D.out     235 status=found 
+all12_D.out     551 status=found 
+all13_D.out    1301 status=found 
+all14_D.out    3159 status=found 
+all15_D.out    7741 status=found 
+all16_D.out   19320 status=found 
+all17_D.out   48629 status=found 
+all4_D.out       2 status=found 
+all5_D.out       3 status=found 
+all6_D.out       6 status=found 
+all7_D.out      11 status=found 
+all8_D.out      23 status=found 
+all9_D.out      47 status=found 
+h12_D.out       4 status=found 
+h12_LD.out       4 status=found 
+h12_LP.out       4 status=found 
+h12_LS.out       4 status=found 
+h13_LD.out      11 status=found 
+h13_LP.out      11 status=found 
+h13_LS.out      11 status=found 
+h14_LD.out      37 status=found 
+h14_LP.out      37 status=found 
+h14_LS.out      37 status=found 
+h15_D.out     113 status=found 
+h15_LD.out     113 status=found 
+h15_LP.out     113 status=found 
+h15_LS.out     113 status=found 
+h16_LD.out     351 status=found 
+h16_LP.out     351 status=found 
+h16_LS.out       1 status=exhausted-none     350 status=found 
+h17_LD.out     998 status=found 
+h17_LP.out     998 status=found 
+h17_LS.out       4 status=exhausted-none     994 status=found 

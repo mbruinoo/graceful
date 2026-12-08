@@ -1,3 +1,0 @@
-t5_1 n=5 status=found time=0.00 nL=0 nS=0 nP=0 nD=1 start=P3:1-2,0-2 map=1,3,0 steps=D:2/3:1-2;0-4 final=1,3,4,0,2 tree=1-0 1-2 0-3 3-4
-t5_2 n=5 status=found time=0.00 nL=0 nS=0 nP=0 nD=1 start=P3:1-2,0-2 map=0,2,1 steps=D:1/2:0-1;0-3 final=0,4,2,3,1 tree=1-0 1-2 0-3 0-4
-t5_3 n=5 status=found time=0.00 nL=0 nS=0 nP=0 nD=1 start=P3:1-2,0-2 map=3,4,0 steps=D:0/0:4-0;4-1 final=2,1,3,4,0 tree=1-0 0-2 0-3 0-4
