@@ -37,7 +37,7 @@ def draw(pos, edges, ox=0.0, labels=None, elabels=False, bad=(), style_nodes=Tru
     for i, (u, v) in enumerate(edges):
         st = "badedge" if i in bad else "edge"
         lab = ""
-        if elabels and labels and (eshow is None or abs(labels[u] - labels[v]) in eshow):
+        if elabels and labels and labels[u] is not None and labels[v] is not None and (eshow is None or abs(labels[u] - labels[v]) in eshow):
             col = "\\color{bad}\\bfseries " if i in bad else ""
             lab = " node[diff] {%s%d}" % (col, abs(labels[u] - labels[v]))
         s += "\\draw[%s] (%.2f,%.2f) -- (%.2f,%.2f)%s;\n" % (st, pos[u][0] + ox, pos[u][1], pos[v][0] + ox, pos[v][1], lab)
@@ -130,12 +130,19 @@ tex("trees_not_trees", pages); build("trees_not_trees", gif="loop")
 
 # 2. Gracefully labelling a tree: node numbers one at a time, then edge differences one at a time ---------------
 n6, e6 = 6, [(0,1),(0,2),(0,3),(1,4),(1,5)]
-lab6 = graceful_labellings(n6, e6, 1, 3)[0]; pos6 = centre(layout(n6, e6, dx=1.6, dy=1.9), 3.6); BOX2 = (-0.4, -5.2, 7.6, 0.6)
+# among all graceful labellings pick one where an edge gets fixed as early and as often as possible
+def steps_with_edge(L): return [k for k in range(2, n6 + 1) if any((L[u] == k and L[v] < k) or (L[v] == k and L[u] < k) for u, v in e6)]
+lab6 = max(graceful_labellings(n6, e6, 10 ** 9, 3), key=lambda L: (len(steps_with_edge(L)), -sum(steps_with_edge(L))))
+pos6 = centre(layout(n6, e6, dx=1.6, dy=1.9), 3.6); BOX2 = (-0.4, -5.2, 7.6, 0.6)
 t2 = "\\node[font=\\normalsize\\itshape] at (3.6,-4.8) {Gracefully labelling a tree};\n"
 pg2 = []; holds2 = []
-for k in range(0, n6 + 1): pg2.append(page(t2 + draw(pos6, e6, labels=[x if x <= k else None for x in lab6]), BOX2)); holds2.append(60)
-for k in range(1, n6): pg2.append(page(t2 + draw(pos6, e6, labels=lab6, elabels=True, eshow=set(range(1, k + 1))), BOX2)); holds2.append(60)
-holds2[0] = 120; holds2[-1] = 350
+def done(k): return {abs(lab6[u] - lab6[v]) for u, v in e6 if lab6[u] <= k and lab6[v] <= k}   # edges with both ends numbered
+pg2.append(page(t2 + draw(pos6, e6, labels=[None] * n6), BOX2)); holds2.append(120)
+for k in range(1, n6 + 1):
+    part = [x if x <= k else None for x in lab6]
+    pg2.append(page(t2 + draw(pos6, e6, labels=part, elabels=True, eshow=done(k - 1)), BOX2)); holds2.append(70)       # the number goes on
+    if done(k) != done(k - 1): pg2.append(page(t2 + draw(pos6, e6, labels=part, elabels=True, eshow=done(k)), BOX2)); holds2.append(90)  # ...and fixes an edge
+holds2[-1] = 350
 tex("labelling", pg2); build("labelling", gif="loop", holds=holds2, fade=2)
 
 # 3. three nodes --------------------------------------------------------------------------------------------------

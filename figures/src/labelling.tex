@@ -31,9 +31,9 @@
 \draw[edge] (4.00,0.00) -- (6.00,-1.90);
 \draw[edge] (2.00,-1.90) -- (1.20,-3.80);
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
+\node[vertex] at (1.20,-3.80) {};
 \node[vertex] at (2.80,-3.80) {};
-\node[vertex] at (2.00,-1.90) {};
+\node[vertex] at (2.00,-1.90) {1};
 \node[vertex] at (4.40,-1.90) {};
 \node[vertex] at (6.00,-1.90) {};
 \node[vertex] at (4.00,0.00) {};
@@ -46,9 +46,9 @@
 \draw[edge] (4.00,0.00) -- (6.00,-1.90);
 \draw[edge] (2.00,-1.90) -- (1.20,-3.80);
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {};
+\node[vertex] at (2.00,-1.90) {1};
 \node[vertex] at (4.40,-1.90) {};
 \node[vertex] at (6.00,-1.90) {};
 \node[vertex] at (4.00,0.00) {};
@@ -59,14 +59,14 @@
 \draw[edge] (4.00,0.00) -- (2.00,-1.90);
 \draw[edge] (4.00,0.00) -- (4.40,-1.90);
 \draw[edge] (4.00,0.00) -- (6.00,-1.90);
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {};
+\node[vertex] at (2.00,-1.90) {1};
 \node[vertex] at (4.40,-1.90) {};
 \node[vertex] at (6.00,-1.90) {};
-\node[vertex] at (4.00,0.00) {3};
+\node[vertex] at (4.00,0.00) {};
 \end{tikzpicture}
 \begin{tikzpicture}
 \useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
@@ -74,14 +74,14 @@
 \draw[edge] (4.00,0.00) -- (2.00,-1.90);
 \draw[edge] (4.00,0.00) -- (4.40,-1.90);
 \draw[edge] (4.00,0.00) -- (6.00,-1.90);
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {};
-\node[vertex] at (4.40,-1.90) {};
-\node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {};
+\node[vertex] at (2.00,-1.90) {1};
+\node[vertex] at (4.40,-1.90) {3};
+\node[vertex] at (6.00,-1.90) {};
+\node[vertex] at (4.00,0.00) {};
 \end{tikzpicture}
 \begin{tikzpicture}
 \useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
@@ -89,14 +89,14 @@
 \draw[edge] (4.00,0.00) -- (2.00,-1.90);
 \draw[edge] (4.00,0.00) -- (4.40,-1.90);
 \draw[edge] (4.00,0.00) -- (6.00,-1.90);
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {};
-\node[vertex] at (4.40,-1.90) {5};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {};
+\node[vertex] at (2.00,-1.90) {1};
+\node[vertex] at (4.40,-1.90) {3};
 \node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
+\node[vertex] at (4.00,0.00) {};
 \end{tikzpicture}
 \begin{tikzpicture}
 \useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
@@ -104,88 +104,58 @@
 \draw[edge] (4.00,0.00) -- (2.00,-1.90);
 \draw[edge] (4.00,0.00) -- (4.40,-1.90);
 \draw[edge] (4.00,0.00) -- (6.00,-1.90);
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {6};
-\node[vertex] at (4.40,-1.90) {5};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {5};
+\node[vertex] at (2.00,-1.90) {1};
+\node[vertex] at (4.40,-1.90) {3};
 \node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
+\node[vertex] at (4.00,0.00) {};
 \end{tikzpicture}
 \begin{tikzpicture}
 \useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
 \node[font=\normalsize\itshape] at (3.6,-4.8) {Gracefully labelling a tree};
 \draw[edge] (4.00,0.00) -- (2.00,-1.90);
 \draw[edge] (4.00,0.00) -- (4.40,-1.90);
-\draw[edge] (4.00,0.00) -- (6.00,-1.90) node[diff] {1};
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
-\draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {6};
-\node[vertex] at (4.40,-1.90) {5};
-\node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
-\end{tikzpicture}
-\begin{tikzpicture}
-\useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
-\node[font=\normalsize\itshape] at (3.6,-4.8) {Gracefully labelling a tree};
-\draw[edge] (4.00,0.00) -- (2.00,-1.90);
-\draw[edge] (4.00,0.00) -- (4.40,-1.90) node[diff] {2};
-\draw[edge] (4.00,0.00) -- (6.00,-1.90) node[diff] {1};
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
-\draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {6};
-\node[vertex] at (4.40,-1.90) {5};
-\node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
-\end{tikzpicture}
-\begin{tikzpicture}
-\useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
-\node[font=\normalsize\itshape] at (3.6,-4.8) {Gracefully labelling a tree};
-\draw[edge] (4.00,0.00) -- (2.00,-1.90) node[diff] {3};
-\draw[edge] (4.00,0.00) -- (4.40,-1.90) node[diff] {2};
-\draw[edge] (4.00,0.00) -- (6.00,-1.90) node[diff] {1};
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
-\draw[edge] (2.00,-1.90) -- (2.80,-3.80);
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {6};
-\node[vertex] at (4.40,-1.90) {5};
-\node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
-\end{tikzpicture}
-\begin{tikzpicture}
-\useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
-\node[font=\normalsize\itshape] at (3.6,-4.8) {Gracefully labelling a tree};
-\draw[edge] (4.00,0.00) -- (2.00,-1.90) node[diff] {3};
-\draw[edge] (4.00,0.00) -- (4.40,-1.90) node[diff] {2};
-\draw[edge] (4.00,0.00) -- (6.00,-1.90) node[diff] {1};
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80);
+\draw[edge] (4.00,0.00) -- (6.00,-1.90);
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80) node[diff] {4};
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {6};
-\node[vertex] at (4.40,-1.90) {5};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {5};
+\node[vertex] at (2.00,-1.90) {1};
+\node[vertex] at (4.40,-1.90) {3};
 \node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
+\node[vertex] at (4.00,0.00) {};
 \end{tikzpicture}
 \begin{tikzpicture}
 \useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
 \node[font=\normalsize\itshape] at (3.6,-4.8) {Gracefully labelling a tree};
-\draw[edge] (4.00,0.00) -- (2.00,-1.90) node[diff] {3};
-\draw[edge] (4.00,0.00) -- (4.40,-1.90) node[diff] {2};
-\draw[edge] (4.00,0.00) -- (6.00,-1.90) node[diff] {1};
-\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {5};
+\draw[edge] (4.00,0.00) -- (2.00,-1.90);
+\draw[edge] (4.00,0.00) -- (4.40,-1.90);
+\draw[edge] (4.00,0.00) -- (6.00,-1.90);
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
 \draw[edge] (2.00,-1.90) -- (2.80,-3.80) node[diff] {4};
-\node[vertex] at (1.20,-3.80) {1};
-\node[vertex] at (2.80,-3.80) {2};
-\node[vertex] at (2.00,-1.90) {6};
-\node[vertex] at (4.40,-1.90) {5};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {5};
+\node[vertex] at (2.00,-1.90) {1};
+\node[vertex] at (4.40,-1.90) {3};
 \node[vertex] at (6.00,-1.90) {4};
-\node[vertex] at (4.00,0.00) {3};
+\node[vertex] at (4.00,0.00) {6};
+\end{tikzpicture}
+\begin{tikzpicture}
+\useasboundingbox (-0.40,-5.20) rectangle (7.60,0.60);
+\node[font=\normalsize\itshape] at (3.6,-4.8) {Gracefully labelling a tree};
+\draw[edge] (4.00,0.00) -- (2.00,-1.90) node[diff] {5};
+\draw[edge] (4.00,0.00) -- (4.40,-1.90) node[diff] {3};
+\draw[edge] (4.00,0.00) -- (6.00,-1.90) node[diff] {2};
+\draw[edge] (2.00,-1.90) -- (1.20,-3.80) node[diff] {1};
+\draw[edge] (2.00,-1.90) -- (2.80,-3.80) node[diff] {4};
+\node[vertex] at (1.20,-3.80) {2};
+\node[vertex] at (2.80,-3.80) {5};
+\node[vertex] at (2.00,-1.90) {1};
+\node[vertex] at (4.40,-1.90) {3};
+\node[vertex] at (6.00,-1.90) {4};
+\node[vertex] at (4.00,0.00) {6};
 \end{tikzpicture}
 \end{document}
