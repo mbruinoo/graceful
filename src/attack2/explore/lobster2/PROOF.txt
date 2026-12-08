@@ -1,0 +1,133 @@
+LOBSTER2 PROOF NOTES: the two-stack form of the walk, and Construction Z
+=========================================================================
+
+Status: argument written here, NOT yet refereed. Use "Proved" only after two independent
+referees (CLAUDE.md). The lemmas restate band2/PROOF.txt Lemma 2.1 (the two-pointer lemma) and
+Lemma IC (README §15) in other coordinates.
+
+§1 THE TWO STACKS (Lemma S)
+---------------------------
+
+Let P be graceful on labels 0..m, and let gap g be usable with length r (Lemma IC). Read the
+labels as two stacks that meet at the gap:
+   left stack  = labels g-1, g-2, ..., 0      (depth 1 = label g-1, the top)
+   right stack = labels g, g+1, ..., m        (depth 1 = label g, the top).
+The left receiver L = g - r is the vertex at depth r of the left stack (labels g-1..g-r are
+depths 1..r). The right receiver R = g + r - 1 is the vertex at depth r of the right stack
+(labels g..g+r-1 are depths 1..r). So both receivers sit at the SAME depth r.
+
+Lemma S. Feed receiver X (insert a point at gap g, joined to X; Lemma IC) and continue at gap g
+or g+1 (both usable by Lemma 2.1). Then:
+ (a) The new point is the top of the left stack if the next gap is g+1, and the top of the right
+     stack if the next gap is g. All other vertices keep their stack and their order in it.
+ (b) The new length is r' = r if the new point went to the stack opposite X ("cross" move), and
+     r' = r + 1 if it went to X's own stack ("deep" move).
+ (c) Index the old vertices of each stack from the bottom (0 = label 0 on the left, label m on
+     the right). Then X keeps its index (it is not moved), and the other receiver moves one index
+     UP (towards the gap) after a cross move, and one index DOWN after a deep move.
+
+Proof. (a) The new point gets label g. Labels < g do not move and labels >= g move up by one, so
+each stack keeps its vertices in order. If the next gap is g+1 the new point (label g) lies left
+of it: it is the left top. If the next gap is g, the new point lies right of it: the right top.
+(b) The table of Lemma 2.1: fed L, next gap g (new point on the right: cross) gives r; fed L, gap
+g+1 (left: deep) gives r+1; fed R, gap g (right: deep) gives r+1; fed R, gap g+1 (left: cross)
+gives r.
+(c) Let a stack have s vertices; the receiver at depth r has bottom index s - r. Feeding X adds
+one vertex to one stack. Cross move: X's stack does not grow and r stays, so X's index stays;
+the other stack grows by one with r fixed, so the other receiver's index s+1-r is one larger.
+Deep move: X's stack grows by one and r grows by one, so X's index stays; the other stack does
+not grow and r grows, so the other index is one smaller. The index of X is computed for the old
+vertex X: it is still the receiver, as required by Lemma 2.1 (it does not move). []
+
+Names used below (band2's sign letters, with the next gap written as 0 = g, + = g+1):
+   L0  feed the left receiver,  new point on the right (cross)   right receiver index +1
+   L+  feed the left receiver,  new point on the left  (deep)    right receiver index -1
+   R+  feed the right receiver, new point on the left  (cross)   left receiver index +1
+   R0  feed the right receiver, new point on the right (deep)    left receiver index -1
+A receiver index may be negative or exceed the stack: then that receiver does not exist, which
+is harmless as long as it is not fed (band2 PROOF §2, "Receivers").
+
+Consequence (pointer motion). Old vertices never change stack or order; new points only appear on
+the tops; the pointers make unit steps, each step paid for by a feed of the OTHER pointer.
+
+Special case r = 1: the receivers are the two tops. A cross move makes the new point the other
+receiver at once (band2 PROOF §2, "The case r = 1").
+
+
+§2 CONSTRUCTION Z
+-----------------
+
+Target: the corona of a caterpillar. Hubs H_0, ..., H_{L-1} form a path (L >= 2); hub H_j has one
+own leaf and a_j >= 0 arms; every arm has exactly one leaf. (This is the leafy lobster with all
+leaf counts 1, the family of ../lobster/e5_fail_all.txt.)
+
+Seed: the single vertex H_0 at label 0 (m = 0). Gap 0 is usable with r = m + 1 = 1 (nothing
+crosses it). Left stack empty; right stack [H_0]; right receiver H_0.
+
+Phase 1 (spine). For j = 1, ..., L-1: if the last hub H_{j-1} is the right receiver, make R+
+creating H_j; otherwise L0 creating H_j. These are cross moves, so r stays 1 (Lemma S(b)), and the
+new hub is the new top of the opposite stack, hence the other receiver (r = 1). Afterwards
+   left stack (bottom to top):  H_1, H_3, H_5, ...        (p = floor(L/2) vertices)
+   right stack (bottom to top): H_0, H_2, H_4, ...        (q = ceil(L/2) vertices)
+and the receivers are the two tops: indices (i, k) = (p-1, q-1). Every hub H_j has fed exactly its
+spine child H_{j+1}.
+
+Phase 2 (arms: a rook walk). Call row i the left hub at index i and column k the right hub at
+index k. A rook walk W is a sequence of unit steps of (i, k), starting at (p-1, q-1), in which
+   a step k -> k +- 1 is made only when 0 <= i <= p-1 (it is charged to row i),
+   a step i -> i +- 1 is made only when 0 <= k <= q-1 (it is charged to column k),
+and every hub line is charged exactly a_j times (its number of arms). Realise each step by the
+move that feeds the hub of the charged line and creates one of its arms:
+   k+1: L0,   k-1: L+,   i+1: R+,   i-1: R0.
+By Lemma S(c) this is exactly how the receiver indices move. The hub indices never change (old
+vertices keep their order, new points go on top). So each move feeds an existing hub that still
+has an arm due, and is legal by Lemma 2.1 / Lemma IC. Every new point is an arm and sits above
+all hubs of its stack.
+
+Phase 3 (zip). Suppose W ends at (i, k) = (-1, 0). Every vertex now in the stacks has exactly one
+feed due: a hub its own leaf (phase 1 fed its spine child, phase 2 its arms), an arm its leaf.
+Let l and rho be the stack sizes. Since the receivers are at the same depth r,
+i - k = (l - r) - (rho - r) = l - rho, so rho = l + 1, and r = l + 1. Make
+            (R+ L0)^l R+.
+Claim: before the (2s+1)-th move (s = 0..l) the receiver indices are (s-1, s), and before the
+(2s+2)-th move they are (s, s). Induction: R+ feeds right index s, then the left index goes up by
+one (cross); L0 feeds left index s, then the right index goes up by one (cross). So the right
+indices fed are 0, 1, ..., l = rho - 1 and the left indices fed are 0, ..., l - 1: every old
+vertex is fed exactly once. The new points (leaves) go on the tops, at left indices >= l and right
+indices >= rho; the zip feeds only indices < l (left) and < rho (right), so no leaf is ever fed.
+(The case W ending at (0, -1) is the mirror image: (L0 R+)^rho L0 with l = rho + 1.)
+
+Theorem Z (conditional). If the hub grid has a rook walk W as above ending at (-1, 0) or (0, -1),
+then the corona of the caterpillar is built by ONE two-pointer walk from the single vertex H_0;
+in particular it is graceful (and buildable).
+Proof. Phases 1-3 are legal insertions (Lemma S with Lemma IC). The edges created are: H_j H_{j+1}
+(phase 1), a_j arms on H_j (phase 2), one leaf on every hub and every arm (phase 3). That is the
+corona of the caterpillar. []
+
+Variant P (K even). If first R+ feeds H_0 its own leaf (the leaf becomes the bottom of the left
+stack, with no feed due), and the zip starts one index higher on both sides, the same argument
+goes through with the bottoms excluded; this is how the code (rook.py, stairdp.py) handles an
+even number K = L + sum a_j of skeleton vertices. (Parity: K = l + rho must be odd for the zip.)
+
+§3 WHEN DOES THE ROOK WALK EXIST? (reading; not a theorem)
+---------------------------------------------------------
+
+A rook walk is an Euler trail in the multigraph on grid points whose horizontal edges lie on hub
+rows and vertical edges on hub columns, each line carrying a_j edges, from (p-1, q-1) to the end.
+So it exists iff such a multigraph can be chosen connected with odd degree exactly at the two
+ends. Reduce mod 2: the odd-multiplicity edges J form a {start, end}-join that turns only at hub
+crossings, with |J on line j| = a_j (mod 2) and |J on line j| <= a_j; the even rest is spent in
+excursions (L0 L+ / R+ R0) on lines the trail visits.
+ * Smallest failures of Z (rook.py, exact, L <= 4, a_j <= 3: 130 of 336 fail): corona(0,0,0)
+   (n = 6; hubs without arms carry no edges, so the pointers cannot travel to the end), and, with
+   every a_j >= 1, corona(1,1) (n = 8): the grid is one point and the only reachable end needs one
+   of the two lines even (P does not help). The unrestricted walk builds both from one vertex
+   (gtree.py); these are failures of the rule, not of one-walk building.
+ * A monotone W (staircase) is the old word problem of ../lobster REPORT §1 on hub lines only:
+   odd lines must be turn lines with odd runs, straight lines take run 0. It decays with n
+   (stairdp.py, exact).
+ * Non-monotone W: a rectangle on rows i1, i2 and columns k1, k2 flips the parity of the two rows
+   iff k2 - k1 is odd and of the two columns iff i2 - i1 is odd. So in a grid with p, q >= 3,
+   rectangles can fix any parity pattern with the right totals, provided the lines have room
+   (|J| <= a_j). Hubs with a_j = 0 or 1 are what limit this. This is the natural next rule; it
+   was not implemented or tested.

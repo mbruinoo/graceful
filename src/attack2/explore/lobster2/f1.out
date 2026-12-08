@@ -1,0 +1,6 @@
+NONE L6 b1: | b1:1,1,1,1 | b1:1 | b1:1,1,1 | b1: | b1:1,1 n=32
+OK   L5 b1:1 | b1: | b1:1,1 | b1:1,1,1 | b1:1,1,1,1 n=30 seed=spine gap 3 
+     walk L0[arm1] L0[arm1] L+[arm1] L+[arm1] R0[arm1] L0[arm1] L+[arm1] R0[arm1] L+[arm1] L0 R+[arm1] L+ R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R0
+OK   L4 b1:1,1 | b1:1,1,1,1,1 | b1:1 | b1:1,1,1 n=30 seed=spine gap 2 
+     walk L0[arm1] L+ R0[arm1] L0[arm1] L+[arm1] L+ R0[arm1] R+[arm1] R+[arm1] R+[arm1] R+[arm1] L0 R+[arm1] R+[arm1] L+ R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R0
+NONE L4 b1:1 | b1:1,1,1,1 | b1:1,1 | b1:1,1,1,1,1 n=32

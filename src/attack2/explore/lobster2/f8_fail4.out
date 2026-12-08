@@ -1,0 +1,5 @@
+OK n=32 [0, 4, 1, 3, 0, 2] gap 0: R+ R+[hub1] L0[hub2] R+[hub3] L0[hub4] R0[hub5] L0[arm1] R+[arm1] L0[arm1] L+[arm1] R0[arm1] L+[arm1] L+[arm1] R0[arm1] R+ L0[arm1] R+ L0[arm1] R0 L0 R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R0
+OK n=30 [1, 0, 2, 3, 4] gap 0: R+[hub1] L0[hub2] R+[hub3] L0[hub4] R0[arm1] R0[arm1] R+[arm1] R+[arm1] L+[arm1] L+[arm1] R0[arm1] L0 R+[arm1] L+[arm1] L0 R+[arm1] L+ R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R+ L0
+OK n=30 [3, 1, 5, 2] gap 0: R+[hub1] L0[hub2] R+[hub3] L0[arm1] L+[arm1] R0[arm1] R0[arm1] R+[arm1] R0[arm1] R+[arm1] L+[arm1] R0[arm1] R+[arm1] R0[arm1] R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R0
+OK n=32 [1, 4, 2, 5] gap 0: R+[hub1] L0[hub2] R+[hub3] L+[arm1] R+[arm1] R0 L0[arm1] L0[arm1] L+[arm1] R0[arm1] L0[arm1] L+[arm1] R0[arm1] R+ L0[arm1] L0[arm1] R+ L0[arm1] R0 L0 R+ L0 R+ L0 R+ L0 R+ L0 R+ L0 R0
+N=0 single seed budget=5000000: {'OK': 4} (50s)

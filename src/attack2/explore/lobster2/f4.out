@@ -1,0 +1,2 @@
+OK n=20 L2 b1:1,1,1 | b1:1,1,1,1,1 rev=1 gap=5 deep=1/10 seed+8
+N=0 mode=ones moves=all budget=1000000: {'OK': 1} (1s)
