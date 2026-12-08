@@ -1,0 +1,88 @@
+Theorem A (s copies).  For all beta >= 1, s >= 1, k >= 1 the tree F(beta,s,k) (centre c with beta leaves
+and k arms, each arm a vertex with s leaves) has a buildable placement with c at 0.
+Status: complete argument below; Proved once two referees find no gap.  Replay: recipe.py / verify.py,
+every beta <= 4, s <= 6, k <= 60, and k = 100 for beta <= 2, s <= 3 (sweep.out).
+
+----------------------------------------------------------------------------------------------------
+1. Band placements and a pairwise peeling criterion
+----------------------------------------------------------------------------------------------------
+Band placement: c at label 0; the neighbours of c occupy the bottom block 1..p and the top block
+m-q+1..m; every other vertex (an arm leaf) lies in the band p+1..m-q and is joined to a neighbour of c
+(its arm vertex).  So the c-edges have lengths 1..p and m-q+1..m, and the arm-leaf edges have lengths
+exactly p+1..m-q.  An arm leaf is of type B if its arm vertex is in the bottom block, type T if top.
+
+(a) Covering.  The bracket of a B-leaf w, [b_w, w], passes strictly over a band point v iff v < w.
+    The bracket of a T-leaf w, [w, T_w], passes over v iff w < v.
+(b) c-edges never matter for a band leaf v with length r (p < r <= m-q): bottom c-edges [0,x], x <= p,
+    do not pass over v and are shorter; top c-edges pass over v and are longer.
+(c) So (Lemma LR) a band leaf v is removable iff for every other band leaf w:
+        P(v|w):   (w's bracket passes over v)  <=>  r_w > r_v.
+(d) Invariance.  Removing a removable leaf v shifts labels above v down by one (order kept, so all
+    "passes over" relations among the remaining points are unchanged), and the brackets that passed over
+    v are exactly those longer than r_v, which all shrink by one; so the order of lengths is unchanged,
+    the c-edges keep their blocks, and the result is again a band placement.  Hence P(v|w) can be read
+    off the final placement once and for all, and a band placement is peeled down to the star (c at 0,
+    leaves 1..p+q, nested, hence buildable by end insertions, Lemma IC (iii)) by removing band leaves in
+    any order in which each removed leaf v satisfies P(v|w) for every w still present.
+(e) Pairs.  B,B: P(v|w) and P(w|v) both say "position order = length order".  T,T: both say
+    "position order = reverse length order".  B-leaf v, T-leaf w: with X = [w < v] both brackets cover
+    the other point iff X, so P(v|w) = (X <=> r_w > r_v) and P(w|v) = (X <=> r_v > r_w): exactly one holds.
+(f) Criterion.  Suppose (i) B-lengths increase with position, (ii) T-lengths decrease with position.
+    For a B-leaf v let I(v) = {T-leaves w : P(v|w) fails} (these must go before v; every other T-leaf
+    must go after v).  Number the T-leaves 1,2,... left to right; by (ii) this is also decreasing
+    length.  Then I(v) = the T-indices in (min(A,L), max(A,L)], A = #T-leaves left of v,
+    L = #T-leaves longer than v.  (iii) If the sets I(v) form a chain under inclusion, the placement
+    is buildable: order the B-leaves v_1, v_2, ... with I(v_1) ⊆ I(v_2) ⊆ ..., and remove
+    I(v_1), v_1, I(v_2)\I(v_1), v_2, ..., then the remaining T-leaves.  When v_a goes, exactly I(v_a)
+    is gone among T's; when a T-leaf t in I(v_a)\I(v_{a-1}) goes, every B still present has t in its
+    I, i.e. P(t|B) holds; B-B and T-T pairs never block by (i), (ii).
+
+----------------------------------------------------------------------------------------------------
+2. The labelling (beta = 1, k = 2p+1 odd, w = p+1)
+----------------------------------------------------------------------------------------------------
+m = (s+1)k+1.  c = 0.  Bottom block 1..p: arm vertices B_1..B_p (B_b at label b).  Top block of
+q = p+2 labels m-p-1..m: arm vertices T_1..T_{p+1} (T_tau at label m-p-2+tau) and the centre leaf at m.
+Band labels p+1..p+sk; band position i = jk+t (copy j = 0..s-1, t = 1..k) is
+        a leaf of T_{p+2-t}   if t <= p+1,          a leaf of B_{k+1-t}   if t >= p+2.
+So each copy is "T_{p+1} T_p ... T_1 B_p ... B_1" and every arm gets one leaf per copy (s leaves).
+Example s = 2, k = 5 (p = 2), m = 16: c-neighbours 1,2,13,14,15,16 (16 = centre leaf);
+band 3..12 = T3 T2 T1 B2 B1 T3 T2 T1 B2 B1, i.e. edges 15-3 14-4 13-5 2-6 1-7 15-8 14-9 13-10 2-11 1-12.
+
+Lengths (write lambda = length - p, so the band lengths must be exactly 1..sk):
+  T-leaf at (j,t):  lambda = (s-j)k + 2 - 2t,      t = 1..p+1
+  B-leaf at (j,t):  lambda = (j-1)k + 2t - 1,      t = p+2..k
+Let J_h = {hk+1, ..., (h+1)k} (k values; (k+1)/2 of them have the parity of (h+1)k, including both
+ends since k is odd, and (k-1)/2 the other parity).  The T-part of copy j is the (k+1)/2 values of
+J_{s-1-j} of parity (s-j)k; the B-part of copy j is the (k-1)/2 values jk+2, jk+4, ..., (j+1)k-1 of J_j.
+As j runs over 0..s-1 both h = j and h = s-1-j run over 0..s-1, so the lengths are 1..sk once each:
+graceful.  (c-edges: 1..p and m-p-1..m = p+sk+1..m.)
+
+(i) B-lengths increase with position (copy j inside J_j, increasing in t).  (ii) T-lengths decrease
+(copy j inside J_{s-1-j}, decreasing in t).
+(iii) Chain.  A B-leaf of copy j has A = (j+1)w (the T-parts of copies 0..j lie to its left) and
+L = (s-1-j)w + c with 0 <= c <= w (all T-leaves of copies j' < s-1-j are longer; c of those in J_j).
+Put u = A, v = L, e = 2j+2-s.  The real interval between u and v has centre (sw+c)/2 and length
+D = |u-v| = |ew - c|.  Two intervals are nested iff |difference of centres| <= |difference of half
+lengths|, i.e. iff |c1-c2| <= |D1-D2|.  Since 0 <= c <= w:
+  same j: D = ew - c (e >= 1) or |e|w + c (e <= 0), so |D1-D2| = |c1-c2|.
+  different j: e1 ≡ e2 (mod 2), so |e1-e2| >= 2.  Both e >= 1 or both <= 0:
+     |D1-D2| >= 2w - |c1-c2| >= |c1-c2|.   e1 >= 1 >= ... e2 <= 0: D1-D2 = (e1+e2)w - c1 - c2 with
+     e1+e2 even; if 0: |D1-D2| = c1+c2 >= |c1-c2|; if >= 2: >= 2w - c1 - c2 >= |c1-c2|;
+     if <= -2: |D1-D2| >= 2w + c1 + c2.
+Nested real intervals give nested integer sets (min,max] (an empty one is in every set).  So the I(v)
+form a chain and Section 1 gives a build.  This proves Theorem A for beta = 1, k odd.
+
+----------------------------------------------------------------------------------------------------
+3. All beta >= 1, all k
+----------------------------------------------------------------------------------------------------
+Theorem G (Proved, README §15) grafts any caterpillar at the 0-vertex z = c as first spine vertex.
+Graft the caterpillar with spine c-u, beta-1 leaves at c and s leaves at u (k even: from the odd core
+k-1), or just beta-1 leaves at c (k odd).  (In verify.py: top insertions, then bottom insertions, each
+checked against Lemma IC.)  ∎
+
+Remarks.
+* The build is an insertion order, not a caterpillar followed by a few conveyor runs; its number of
+  runs was not computed.  The arm counts s_i must be equal except for the one grafted arm.
+* Same argument, nothing new needed, also covers s = 1 (compare Theorem D) and every s at once.
+* beta = 0 (spider with legs ending in s leaves... i.e. no centre leaf) is not covered: the centre leaf is
+  the top label m in the labelling above.

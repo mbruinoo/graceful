@@ -1,0 +1,12 @@
+beta=0 k=2 n=5: labellings 8, all-arm-leaves-removable 4, max removable arm leaves 2
+beta=0 k=3 n=7: labellings 60, all-arm-leaves-removable 0, max removable arm leaves 1
+beta=0 k=4 n=9: labellings 528, all-arm-leaves-removable 0, max removable arm leaves 2
+beta=1 k=2 n=6: labellings 16, all-arm-leaves-removable 4, max removable arm leaves 2
+beta=1 k=3 n=8: labellings 228, all-arm-leaves-removable 0, max removable arm leaves 2
+beta=1 k=4 n=10: labellings 2304, all-arm-leaves-removable 0, max removable arm leaves 2
+beta=2 k=2 n=7: labellings 64, all-arm-leaves-removable 16, max removable arm leaves 2
+beta=2 k=3 n=9: labellings 1008, all-arm-leaves-removable 0, max removable arm leaves 2
+beta=2 k=4 n=11: labellings 16800, all-arm-leaves-removable 0, max removable arm leaves 2
+beta=3 k=2 n=8: labellings 264, all-arm-leaves-removable 48, max removable arm leaves 2
+beta=3 k=3 n=10: labellings 6120, all-arm-leaves-removable 0, max removable arm leaves 2
+beta=3 k=4 n=12: labellings 109152, all-arm-leaves-removable 0, max removable arm leaves 2

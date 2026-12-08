@@ -1,0 +1,21 @@
+Expectations written before each computation (arms/, 8 Dec 2026).
+
+[1] thmD_W.py / wcheck.py: can all k arm leaves of F(beta,1,k) be removable at once (so Theorem G
+    twins would give every s at once)?  Expected: no for k >= 3 -- removable leaves are forced into a
+    nested chain and two arms on the same side of c already clash.  (Result: at most 2, for k = 3,4.)
+
+[2] bandsearch.py: band labellings (c = 0, c's neighbours = bottom block 1..p and a top block, all arm
+    leaves in between) that pass the pairwise peeling criterion.  Expected: solutions exist for every
+    k tried with beta = 1, 2 (the search builds of large/ are all of this form); twin-only solutions
+    (each arm's two leaves adjacent) expected to exist too, and to show a period-2 or period-4 pattern in k.
+
+[3] recipe "two copies" (beta = 1, k odd = 2p+1, w = p+1 top arms, band = [T_w..T_1 B_p..B_1] twice), found by
+    reading bandsearch output at k = 5.  Hand check says graceful + peelable for every odd k.
+    Expected from verify.py: OK for every odd k up to 101 (s = 2).  For s >= 3 with s copies of the
+    block: unknown; guess it works for odd s and needs a different w for even s.
+    (Result: OK for s = 2, 3, 4, odd k <= 21 and at k = 51, 101.)
+
+[4] sweep.out: general(beta,s,k) = odd core + Theorem G graft, every beta <= 4, s <= 6, k <= 60, plus
+    k = 100 for s <= 3.  Expected: all OK (the proof covers all of them); any FAIL would mean an error in
+    the proof, most likely in the chain argument.
+    (Result: 1446 of 1446 OK.  [1] result: at most 2 removable arm leaves, wcheck.out.)

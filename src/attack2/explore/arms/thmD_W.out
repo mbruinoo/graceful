@@ -1,0 +1,8 @@
+1 centre [0, 1] arms [2] W [2] all arms in W: True
+3 centre [0] arms [1, 5, 6] W [5] all arms in W: False
+5 centre [0] arms [1, 2, 8, 9, 10] W [8] all arms in W: False
+7 centre [0] arms [1, 2, 3, 11, 12, 13, 14] W [11] all arms in W: False
+9 centre [0] arms [1, 2, 3, 4, 14, 15, 16, 17, 18] W [14] all arms in W: False
+11 centre [0] arms [1, 2, 3, 4, 5, 17, 18, 19, 20, 21, 22] W [17] all arms in W: False
+13 centre [0] arms [1, 2, 3, 4, 5, 6, 20, 21, 22, 23, 24, 25, 26] W [20] all arms in W: False
+15 centre [0] arms [1, 2, 3, 4, 5, 6, 7, 23, 24, 25, 26, 27, 28, 29, 30] W [23] all arms in W: False
