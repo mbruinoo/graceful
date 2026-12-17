@@ -2472,3 +2472,10 @@ Helper blockmove (opus) running: Move B (block insertion at an all-crossing gap)
 Helpers smallest_ld and thirdmove from earlier today: no hand-back yet.
 Infrastructure: relay page now draws the current tree and a progress bar from JSON lines; gog/levels.py emits them with LIVE=1.
 Next: (i) blockmove report -> own check -> README 15; (ii) second reading of NC2; (iii) stuck placements one slide / one transfer from buildable?; (iv) Van Bussel Conjecture 6 vs our zero-label atlas data; (v) update web/ideas.html each run.
+
+### (130) 0 on any vertex, against our own placements (17 Dec, between runs)
+`src/attack2/explore/gog/zero_ubiq.py` (output `zero_ubiq.out`), from all graceful placements with m <= 9 edges.
+* Trees with a vertex that cannot carry 0, n=6..10: 1,1,3,3,4. Matches Van Bussel 2004 Table 2 (Classical; our count is an independent re-derivation). Each such tree misses exactly one vertex orbit.
+* Observation (n <= 10): restricted to placements of build level <= 2, the counts are 1,1,3,3,6 -- unchanged to n=9, two extra trees at n=10.
+* Observation (n <= 10): restricted to level 1 (one leaf at a time), 2,6,11,26,60 trees miss an orbit (2,6,14,42,119 orbits). So "0 anywhere" is not kept by one-leaf building alone; with two-leaf steps it nearly is.
+Next: name the two extra n=10 trees; check whether the missing orbit is always the far end of the pendant path.
