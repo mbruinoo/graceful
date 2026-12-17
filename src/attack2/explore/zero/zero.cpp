@@ -1,66 +1,74 @@
-// Which vertices can carry label 0, using (a) all graceful placements, (b) only L+D-buildable ones,
-// (c) only L+D+P-buildable ones.  L = one leaf, D = two leaves, P = pendant pair (README, Lemma IC / IC2 and addendum).
-// Usage: ./zero M [LIVE]    placements with m <= M edges.  Prints one summary line per m and the exception trees.
+// Which (tree, vertex) pairs admit a graceful labelling with label 0 at the vertex?
+// Method A: for every free tree on n vertices (built-in generator, src/treegen.h) and every vertex orbit
+// (orbits = equal rooted canonical codes), a complete search with the vertex pinned at 0.
+// Search: lengths d = m, m-1, ..., 1 in turn; if d is not yet produced, choose its labels (a, a+d) and
+// place them on an edge whose labelled ends agree.  Exhaustive, so "no" means no labelling exists.
+// usage: zero nmin nmax [list]   |   zero pairs [c] < lines "v n edges": does v carry label c (default 0)?   prints per-n counts; with "list", every failing pair (edge list + vertex).
 #include <bits/stdc++.h>
+#include "../../../treegen.h"
 using namespace std;
-typedef unsigned long long u64;
-int M; bool LIVE;
-static inline u64 keyOf(const int*pos,int m){u64 k=0;for(int d=1;d<=m;d++)k|=(u64)pos[d]<<(4*(d-1));return k;}
-vector<unordered_set<u64>> LD, LDP;   // index m
-// remove vertex set S (bitmask) from placement (pos, m); return key or ~0
-static u64 removeS(const int*pos,int m,unsigned S,int k){
-    int mm=m-k; if(mm<1) return ~0ULL; int c[16]; int r=0; for(int x=0;x<=m;x++){c[x]=r; if(!(S>>x&1)) r++;}
-    int np[16]; unsigned seen=0;
-    for(int d=1;d<=m;d++){int a=pos[d],b=a+d; if((S>>a&1)||(S>>b&1)) continue; int nd=c[b]-c[a]; if(seen>>nd&1) return ~0ULL; seen|=1u<<nd; np[nd]=c[a];}
-    if(seen!=((1u<<(mm+1))-2)) return ~0ULL;
-    return keyOf(np,mm);
+typedef unsigned long long U;
+int N, m; vector<int> adj[32]; int lab[32], vert[32]; U usedLen; long long nodes;
+string enc(int v, int p) { vector<string> c; for (int w : adj[v]) if (w != p) c.push_back(enc(w, v)); sort(c.begin(), c.end()); string s = "("; for (auto &x : c) s += x; return s + ")"; }
+// put label l on vertex y; return mask of new lengths or ~0 on conflict
+U put(int y, int l) {
+    U add = 0;
+    for (int z : adj[y]) if (lab[z] >= 0) { int d = abs(lab[z] - l); U b = 1ULL << d; if ((usedLen | add) & b) return ~0ULL; add |= b; }
+    lab[y] = l; vert[l] = y; usedLen |= add; return add;
 }
-struct Code{u64 v;int len; bool operator<(const Code&o)const{return len!=o.len?len<o.len:v<o.v;} bool operator==(const Code&o)const{return len==o.len&&v==o.v;}};
-int adjn[16],adj[16][16];
-static Code rooted(int v,int p){Code ch[16];int n=0;for(int i=0;i<adjn[v];i++){int c=adj[v][i];if(c!=p)ch[n++]=rooted(c,v);}
-    sort(ch,ch+n); Code r{1,1}; for(int i=0;i<n;i++){r.v=(r.v<<ch[i].len)|ch[i].v; r.len+=ch[i].len;} r.v<<=1; r.len++; return r;}
-struct Tree{vector<u64> orb; vector<int> rep; set<u64> all,ld,ldp; u64 ex;};
-int pos[16],par[16],m; long long cntAll,cntLD,cntLDP,total; map<u64,Tree> T; double lastT=0;
-static int fnd(int*p,int x){while(p[x]!=x)x=p[x];return x;}
-static double now(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
-static void handle(){
-    for(int v=0;v<=m;v++)adjn[v]=0;
-    for(int d=1;d<=m;d++){int a=pos[d],b=a+d;adj[a][adjn[a]++]=b;adj[b][adjn[b]++]=a;}
-    int lv[16],nl=0; for(int v=0;v<=m;v++) if(adjn[v]==1) lv[nl++]=v;
-    bool ld=false,ldp=false;
-    for(int i=0;i<nl&&!ld;i++){u64 q=removeS(pos,m,1u<<lv[i],1); if(q!=~0ULL){ if(LD[m-1].count(q)){ld=true;} else if(LDP[m-1].count(q)) ldp=true; }}
-    if(!ld&&m>2) for(int i=0;i<nl&&!ld;i++)for(int j=i+1;j<nl&&!ld;j++){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<lv[j]),2); if(q!=~0ULL){ if(LD[m-2].count(q)) ld=true; else if(LDP[m-2].count(q)) ldp=true; }}
-    if(ld) ldp=true;
-    if(!ldp&&m>2) for(int i=0;i<nl&&!ldp;i++){int x=adj[lv[i]][0]; if(adjn[x]==2){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<x),2); if(q!=~0ULL&&LDP[m-2].count(q)) ldp=true;}}
-    u64 k=keyOf(pos,m); if(ld)LD[m].insert(k); if(ldp)LDP[m].insert(k);
-    cntAll++; cntLD+=ld; cntLDP+=ldp;
-    // tree key: rooted at centre(s)
-    int deg[16],rem=m+1; bool gone[16]={0}; for(int v=0;v<=m;v++)deg[v]=adjn[v];
-    vector<int> cur; for(int v=0;v<=m;v++) if(deg[v]<=1) cur.push_back(v);
-    while(rem>2){vector<int> nx; for(int v:cur){gone[v]=1;rem--; for(int i=0;i<adjn[v];i++){int c=adj[v][i]; if(!gone[c]&&--deg[c]==1) nx.push_back(c);}} cur=nx;}
-    Code best{0,0}; bool first=true; for(int v:cur){Code c=rooted(v,-1); if(first||c<best){best=c;first=false;}}
-    auto it=T.find(best.v);
-    if(it==T.end()){Tree t; t.ex=k; map<u64,int> o; for(int v=0;v<=m;v++){u64 c=rooted(v,-1).v; if(!o.count(c))o[c]=v;} for(auto&p:o){t.orb.push_back(p.first);t.rep.push_back(p.second);} it=T.emplace(best.v,t).first;}
-    Tree&t=it->second; u64 c0=rooted(0,-1).v,cm=rooted(m,-1).v;
-    t.all.insert(c0);t.all.insert(cm); if(ld){t.ld.insert(c0);t.ld.insert(cm);} if(ldp){t.ldp.insert(c0);t.ldp.insert(cm);}
-    if(LIVE){double w=now(); if(w-lastT>0.7){lastT=w; printf("{\"msg\":\"%d edges: %s\",\"done\":%lld,\"total\":%lld,\"cum\":[%lld,%lld,%lld],\"legend\":[\"built\",\"built with pendant pair\",\"not built\"],\"edges\":[",m,ld?"built":ldp?"built with pendant pair":"not built",cntAll,total,cntLD,cntLDP-cntLD,cntAll-cntLDP);
-        for(int d=1;d<=m;d++)printf("%s[%d,%d,%d]",d>1?",":"",pos[d],pos[d]+d,ld?0:1); printf("]}\n"); fflush(stdout);}}
+void unput(int y, U add) { vert[lab[y]] = -1; lab[y] = -1; usedLen &= ~add; }
+bool solve(int d) {
+    nodes++;
+    while (d >= 1 && (usedLen >> d & 1)) d--;
+    if (d == 0) return true;
+    for (int a = 0; a + d <= m; a++) {
+        int b = a + d, xa = vert[a], xb = vert[b];
+        if (xa >= 0 && xb >= 0) continue;
+        if (xa >= 0 || xb >= 0) {
+            int x = xa >= 0 ? xa : xb, l = xa >= 0 ? b : a;
+            for (int y : adj[x]) if (lab[y] < 0) { U r = put(y, l); if (r == ~0ULL) continue; if (solve(d - 1)) return true; unput(y, r); }
+        } else {
+            for (int x = 0; x < N; x++) if (lab[x] < 0) for (int y : adj[x]) if (lab[y] < 0) {
+                U r1 = put(x, a); if (r1 == ~0ULL) continue;
+                U r2 = put(y, b); if (r2 != ~0ULL) { if (solve(d - 1)) return true; unput(y, r2); }
+                unput(x, r1);
+            }
+        }
+    }
+    return false;
 }
-static void rec(int d,int*p){ if(d==0){handle();return;} for(int a=0;a+d<=m;a++){int x=fnd(p,a),y=fnd(p,a+d); if(x==y)continue; int q[16]; memcpy(q,p,sizeof q); q[x]=y; pos[d]=a; rec(d-1,q);} }
-int main(int argc,char**argv){ M=atoi(argv[1]); LIVE=argc>2; LD.resize(M+1);LDP.resize(M+1);
-    int one[16]={0,0}; LD[1].insert(keyOf(one,1)); LDP[1].insert(keyOf(one,1));
-    // graceful tree placement counts (README b_n) for the progress total
-    long long B[]={0,1,2,4,12,40,164,752,4020,23576,155632,1112032,8733628,73547332};
-    for(m=2;m<=M;m++){ cntAll=cntLD=cntLDP=0; T.clear(); total=B[m]; int p[16]; for(int i=0;i<16;i++)p[i]=i; rec(m,p);
-        if(LIVE){printf("{\"msg\":\"%d edges: all checked\",\"done\":%lld,\"total\":%lld,\"cum\":[%lld,%lld,%lld]%s}\n",m,cntAll,cntAll,cntLD,cntLDP-cntLD,cntAll-cntLDP,m==M?",\"end\":\"done\"":""); fflush(stdout);}
-        int ea=0,el=0,ep=0,oa=0,ol=0,op=0,mx=0;
-        for(auto&e:T){Tree&t=e.second;int n=t.orb.size(); int a=n-t.all.size(),l=n-t.ld.size(),q=n-t.ldp.size(); ea+=a>0;el+=l>0;ep+=q>0;oa+=a;ol+=l;op+=q;mx=max(mx,l);}
-        printf("m=%d n=%d placements=%lld LD=%lld LDP=%lld trees=%zu | trees missing a 0-orbit (trees,orbits): all=(%d,%d) LD=(%d,%d) LDP=(%d,%d) | most orbits missed by one tree (LD)=%d\n",m,m+1,cntAll,cntLD,cntLDP,T.size(),ea,oa,el,ol,ep,op,mx);
-        if(m>=5) for(auto&e:T){Tree&t=e.second; if(t.ld.size()==t.orb.size())continue;
-            printf("  EXC n=%d all_missing=%zu LD_missing=%zu LDP_missing=%zu edges:",m+1,t.orb.size()-t.all.size(),t.orb.size()-t.ld.size(),t.orb.size()-t.ldp.size());
-            for(int d=1;d<=m;d++)printf(" %llu-%llu",(t.ex>>(4*(d-1)))&15,((t.ex>>(4*(d-1)))&15)+d);
-            printf(" | missing vertex (LD):"); for(size_t i=0;i<t.orb.size();i++) if(!t.ld.count(t.orb[i])) printf(" %d",t.rep[i]); printf("\n");}
+bool carriesLabel(int v, int c) {
+    for (int i = 0; i < N; i++) lab[i] = -1; for (int i = 0; i <= m; i++) vert[i] = -1; usedLen = 0;
+    put(v, c); return solve(m);
+}
+bool carries0(int v) { return carriesLabel(v, 0); }
+int WANT = 0;
+int main(int argc, char **argv) {
+    if (string(argv[1]) == "pairs") { if (argc > 2) WANT = atoi(argv[2]);   // stdin lines: "v n u1 w1 u2 w2 ..." ; prints v, yes/no, nodes
+        string line; while (getline(cin, line)) { istringstream is(line); int v; is >> v >> N; m = N - 1; for (int i = 0; i < N; i++) adj[i].clear();
+            int x, y; while (is >> x >> y) { adj[x].push_back(y); adj[y].push_back(x); }
+            nodes = 0; bool ok = carriesLabel(v, WANT); printf("%s -> %s (nodes %lld)", line.c_str(), ok ? "carries" : "NO", nodes);
+            if (ok) { printf("  labels:"); for (int i = 0; i < N; i++) printf(" %d", lab[i]); } printf("\n"); fflush(stdout); }
+        return 0; }
+    int n0 = atoi(argv[1]), n1 = atoi(argv[2]); bool list = argc > 3;
+    for (int n = n0; n <= n1; n++) {
+        N = n; m = n - 1; TreeGen g(n); long long trees = 0, orbits = 0, fails = 0, rot = 0, failtrees = 0; vector<int> par;
+        auto t0 = chrono::steady_clock::now(); long long totnodes = 0;
+        while (g.next()) {
+            g.parents(par); for (int i = 0; i < n; i++) adj[i].clear();
+            for (int i = 1; i < n; i++) { adj[i].push_back(par[i]); adj[par[i]].push_back(i); }
+            trees++; map<string, int> rep; for (int v = 0; v < n; v++) rep.emplace(enc(v, -1), v);
+            int f = 0;
+            for (auto &kv : rep) {
+                orbits++; int v = kv.second; nodes = 0; bool ok = carries0(v); totnodes += nodes;
+                if (!ok) { fails++; f++;
+                    if (list) { printf("FAIL n=%d v=%d deg=%zu edges:", n, v, adj[v].size()); for (int i = 1; i < n; i++) printf(" %d-%d", par[i], i); printf("   rooted=%s nodes=%lld\n", kv.first.c_str(), nodes); }
+                }
+            }
+            if (!f) rot++; else failtrees++;
+        }
+        double sec = chrono::duration<double>(chrono::steady_clock::now() - t0).count();
+        printf("n=%d trees=%lld orbits=%lld cannot_carry_0=%lld trees_0rotatable=%lld trees_with_failure=%lld  (search nodes %lld, %.1fs)\n", n, trees, orbits, fails, rot, failtrees, totnodes, sec);
         fflush(stdout);
-        if(m>=2){ if(m-2>=1){unordered_set<u64>().swap(LD[m-2>1?m-2:0]);} }
     }
 }

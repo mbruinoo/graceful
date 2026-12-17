@@ -2510,3 +2510,12 @@ E2 expected LDP to recover the two extra n=10 trees: HALF (one of two).
 * `gog/ldp.py 10` (output `gog/ldp.out`): placements LD-buildable 162/164, 698/752, 3308/4020, 16256/23576, 84896/155632 at m=6..10; with P 164, 716, 3458, 17412, 93066.
 * Candidate induction hypothesis H (Observation, all trees n <= 11): with L+D-buildable placements only, every tree misses at most ONE vertex orbit for label 0. Exception trees n=6..11: 1,1,3,3,6,7 (LDP 1,1,3,3,5,6; all graceful 1,1,3,3,4,5 = Van Bussel Table 2).
 Next: name the exception trees and the missed orbit; try to write the induction step for H (add a leaf at v: which 0-positions of T+leaf come from which of T); push ldp to m=11,12 in C++ to see whether "at most one orbit" holds.
+
+### (135) 0 on any vertex with buildable placements, to n = 13 (17 Dec)
+Correction: the all-labellings side was already done on 7 Dec to n <= 15 (`src/attack2/explore/zero/REPORT.md`); I overwrote its `zero.cpp` by mistake and restored it. New program: `zero/zero_ld.cpp`, output `zero/zero_ld_12.out` (21 s).
+Observation (all trees n <= 13): trees with a vertex orbit that cannot carry 0, n = 6..13:
+  all graceful 1,1,3,3,4,5,9,9 (Classical, Van Bussel) | L+D-buildable 1,1,3,3,6,7,13,14 | L+D+P-buildable 1,1,3,3,5,6,10,10.
+  No tree misses more than one orbit in any column.
+Observation (n = 10..13): the single extra L+D+P tree at each size is D'(4,3,L), L = 0,1,2,3 (two stars with 4 and 3 leaves joined through a centre, path of L edges at the centre); the missed vertex is the end of the path. D(4,3) passes Van Bussel's divisor rule (its centre carries 0 in some labelling) but in no buildable one.
+Extra L+D-only trees include the paths P12 and P13 (P repairs them).
+Next (step 3): why D(4,3)? List its labellings with 0 at the centre and see which move is missing; then the induction step by hand.

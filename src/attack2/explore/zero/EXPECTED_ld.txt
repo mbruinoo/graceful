@@ -2,3 +2,4 @@
 E1 (60%): with L+D-buildable placements, every tree on 12 and 13 vertices still misses at most one vertex orbit for label 0.
 E2 (70%): "all graceful" exception counts match Van Bussel Table 2: n=12: 9, n=13: 9.
 E3 (50%): the L+D exception count stays within +3 of the all-graceful count.
+Outcome: E1 RIGHT (at most one orbit, n <= 13). E2 RIGHT (9, 9). E3 WRONG for L+D (+4, +5); with P it is +1 at each of n=10..13.
