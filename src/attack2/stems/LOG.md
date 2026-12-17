@@ -2487,3 +2487,10 @@ Report: `src/attack2/explore/blockmove/REPORT.md` (one helper, not refereed).
 * B reaches 6/24, 54/306, 442/3218, 2998/31252 of the stuck placements at m=7..10 (share falling).
 * Dead end: on random general trees at n=100, L+D+B (path blocks) builds 0/15, same as L+D; only spiders improve (5/5 against 2/5). B alone is not the third move for general trees.
 Next: referee the rule's derivation, then Lean; compare with thirdmove (transfer) on general trees at n=100.
+
+### (132) Smallest tree with no L+D build: helper report collected (17 Dec)
+Report: `src/attack2/explore/smallest_ld/REPORT.md` (one helper, not refereed; stopped early on request).
+* Observation (all trees n = 18, 19, 20; 1,264,887 trees): every tree has an L+D build. With the earlier n <= 17, every tree on n <= 20 vertices is built.
+* Observation: all 11,067 four-leg spiders with 18 <= n <= 50 and all 39,974 H-trees with 18 <= n <= 35 are built.
+* No tree below 52 vertices without an L+D build was found; S(5,20,26) stays the smallest KNOWN failure. Not settled: 1,165 sampled trees on 30..50 vertices are undecided (fast search timed out; none exhausted).
+Next (low priority): exact search on the undecided lists in increasing n, starting with caterpillar-plus-leg at n=30.

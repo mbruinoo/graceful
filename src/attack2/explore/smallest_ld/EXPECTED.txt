@@ -1,0 +1,26 @@
+Written before any run (8 Dec 2026).
+
+E1. All trees n = 18..20: every tree has an L+D build; the fast randomised mode (HEUR 4, cap ~1 s) builds > 99.9 %
+    of them at once, a few hundred leftovers need EXACT and are all built. No failure below n = 21.
+E2. The smallest failure overall is not a 3-leg spider: some other thin tree (spider with 4 legs, or a double spider /
+    H-tree with long legs) fails earlier, guess somewhere in n = 35..50. Reason: S(5,20,26) fails because two long legs
+    with no length relation get trapped (rotation lemma); a fourth leg adds more ways to get trapped but also more slack.
+    Honest confidence: low (40 %) that anything below 52 fails at all.
+E3. Caterpillars, lobsters with one leaf per inner vertex, subdivided stars S(k,k,...,k): all built quickly (they have
+    many symmetric/regular labellings).
+E4. 4- and 5-leg spiders: failures exist below n = 55, but rarer than 3-leg ones; most likely at legs with no two
+    differing by <= 1.
+E5. Long bare path + end vertex with two legs of length 2 (the L+D0 failures): built by full L+D at every size.
+
+--- Second attempt, written before any run (17 Dec 2026) ---
+The first attempt (above) was stopped before producing any output; its scripts (fam.py, gen_part.py, run_all.sh,
+chk.py) are reused after review. Expectations for this run:
+X1. All trees n = 18, 19, 20 (as far as reached): every tree built; HEUR 4 at 1 s builds all but < 0.1 %; the
+    leftovers are built by EXACT within seconds. No failure below 21 (confidence 90 %).
+X2. 4-leg spiders n <= 50: all built (confidence 70 %). If one fails it has three long legs with no two within 4
+    and one short leg, like S(5,20,26) with an extra short leg.
+X3. H-trees / double spiders: H-trees are the most likely place for a failure below 52 (two "spiders" glued, each
+    trapping). Guess: the smallest failure overall, if below 52, is an H-tree or double spider with n in 40..51
+    (confidence 35 %). Most likely outcome (60 %): nothing below 52 in any family searched, so S(5,20,26) stays the
+    smallest known.
+X4. Lobsters, caterpillar+leg, subdivided stars, bare22, tourney failures: all built quickly (95 %).
