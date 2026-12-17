@@ -4,3 +4,4 @@ E1. Level of a placement = least k such that it can be built from one edge by st
 E2. Expect placements with NO level (no set of leaves can be removed leaving a graceful placement) to exist from m about 5.
 E3. Expect every tree n<=10 to have a placement of level <=2 (known), and some tree to need level 2 (no L-only build) by n<=10.
 E4. Crossings: expect high-level / stuck placements to have MORE properly-crossing bracket pairs than level-1 ones.
+E5 (pinned-L, before running pinned.py): for every tree T, vertex x that can carry 0, leaf u != x: some graceful placement of T with 0 at x stays graceful after deleting u and closing the gap. Expect: fails for a few small triples (n <= 7), then holds for n = 8..10.

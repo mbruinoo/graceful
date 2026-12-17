@@ -1,0 +1,33 @@
+m 3 triples 5 with 0 possible at x 5 pinned-L ok 5 fail 0
+m 4 triples 13 with 0 possible at x 13 pinned-L ok 12 fail 1
+     ((())((*)))
+m 5 triples 35 with 0 possible at x 33 pinned-L ok 32 fail 1
+     (((())((*))))
+m 6 triples 95 with 0 possible at x 93 pinned-L ok 85 fail 8
+     ((((())((*)))))
+     (((()()))((*)))
+     ((((*))())(()))
+     ((((*)))(()()))
+     ((()()())((*)))
+     ((()()(*))(()))
+m 7 triples 262 with 0 possible at x 256 pinned-L ok 245 fail 11
+     (((((())((*))))))
+     ((((()()))((*))))
+     ((((()))())((*)))
+     (((((*))())(())))
+     (((((*)))(()())))
+     (((()()())((*))))
+m 8 triples 727 with 0 possible at x 721 pinned-L ok 690 fail 31
+     ((((((())((*)))))))
+     (((((()()))((*)))))
+     (((((()))())((*))))
+     ((((((*))())(()))))
+     ((((((*)))(()()))))
+     ((((()()())((*)))))
+m 9 triples 2033 with 0 possible at x 2025 pinned-L ok 1974 fail 51
+     (((((((())((*))))))))
+     ((((((()()))((*))))))
+     ((((((()))())((*)))))
+     (((((((*))())(())))))
+     (((((((*)))(()())))))
+     (((((()()())((*))))))
