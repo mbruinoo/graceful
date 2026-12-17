@@ -1,0 +1,100 @@
+<title>Graceful idea map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f7f5f0;--fg:#1d1b18;--mut:#6b655c;--line:#cfc8bb;--card:#fffdf8;--proved:#1f7a4d;--obs:#2364aa;--conj:#8a5a00;--fails:#b3261e;--test:#6a3fa0;--bar:#e6e0d4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161512;--fg:#ece7dd;--mut:#a09889;--line:#3a362f;--card:#1f1d19;--proved:#58c08a;--obs:#6aa8e8;--conj:#e0b050;--fails:#f07a70;--test:#b995e8;--bar:#2c2924;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161512;--fg:#ece7dd;--mut:#a09889;--line:#3a362f;--card:#1f1d19;--proved:#58c08a;--obs:#6aa8e8;--conj:#e0b050;--fails:#f07a70;--test:#b995e8;--bar:#2c2924;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Georgia,"Iowan Old Style",serif;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px;font-weight:600}
+.lede{color:var(--mut);margin:0 0 18px;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:12px/1.3 system-ui,sans-serif;color:var(--mut);margin-bottom:18px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+ul.t{list-style:none;margin:0;padding:0}
+ul.t ul.t{margin-left:14px;padding-left:16px;border-left:1.5px solid var(--line)}
+li.n{margin:8px 0;position:relative}
+ul.t ul.t>li.n::before{content:"";position:absolute;left:-16px;top:19px;width:12px;border-top:1.5px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px;padding:9px 12px;min-width:0}
+.card.root{border-left-width:1px}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ti{font-weight:600;font-size:15.5px}
+.st{font:600 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.star{font:600 11px/1 system-ui,sans-serif;color:var(--fg);border:1px solid var(--fg);border-radius:3px;padding:2px 5px}
+.tx{margin:4px 0 0;color:var(--fg);font-size:14px}
+.tx a{color:inherit}
+.reach{margin-top:7px;font:11.5px/1.3 system-ui,sans-serif;color:var(--mut)}
+.track{height:7px;background:var(--bar);border-radius:4px;position:relative;margin-bottom:3px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:4px}
+.fill.all{background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 13px)}
+button.tg{all:unset;cursor:pointer;font:12px system-ui,sans-serif;color:var(--mut);margin-left:auto}
+button.tg:focus-visible{outline:2px solid var(--obs)}
+.axis{display:flex;justify-content:space-between;font:10.5px system-ui,sans-serif;color:var(--mut);margin:-6px 0 14px}
+footer{color:var(--mut);font-size:13px;margin-top:22px}
+</style>
+<main>
+<h1>Graceful idea map</h1>
+<p class="lede">Each idea tried on the Graceful Tree Conjecture, hung under the idea it grew from. The colour is its status; the bar shows how large a tree it reaches before it breaks. The conjecture itself is open.</p>
+<div class="legend">
+<span><span class="dot" style="background:var(--proved)"></span>Proved</span>
+<span><span class="dot" style="background:var(--obs)"></span>Observation (checked up to a size)</span>
+<span><span class="dot" style="background:var(--conj)"></span>Conjecture</span>
+<span><span class="dot" style="background:var(--fails)"></span>Fails (counterexample recorded)</span>
+<span><span class="dot" style="background:var(--test)"></span>Being tested</span>
+<span><span class="star">KEY</span> most meaningful findings</span>
+</div>
+<div id="tree"></div>
+<footer>Bars use a square-root scale from 2 to 200 vertices; a dashed full bar means "all sizes". Sizes are the smallest known break or the largest size checked, as recorded in the notebook. As of 17 Dec 2026.</footer>
+</main>
+<script>
+const G="https://github.com/mbruinoo/graceful/blob/claude/gallant-cray-edbmih/";
+// s: proved|obs|conj|fails|test ; r: reach in vertices (number) or "all" ; rl: reach label
+const T={t:"The bracket picture",s:"root",x:"Vertices 1..n on a line, one sliding bracket per edge length. A tree is graceful when the brackets can be placed so they form that tree. Everything below is a way of placing or moving brackets.",l:"INTUITION.md",c:[
+ {t:"Sliding brackets",s:"conj",x:"Move one bracket one step along its rail, keeping a tree. Which placements can be reached from the star by slides? The slide graph breaks into islands. This was the starting idea and the first two conjectures; it was set aside when growth and inserts went further.",l:"README.md",r:14,rl:"slide graph fully mapped to 14 vertices"},
+ {t:"Growth placements",s:"obs",x:"Place brackets longest first, each one touching exactly one new vertex. Allowing the unused labels to form three runs, every tree has one.",l:"README.md",r:18,rl:"every tree to 18 vertices",c:[
+   {t:"Online rules (decide each bracket without look-ahead)",s:"fails",x:"About 45 one-sentence rules run as a tournament. Every rule that never looks ahead lost early.",l:"src/attack2/explore/tourney/REPORT.md",r:9,rl:"all killed by 9 vertices"}
+ ]},
+ {t:"Spiders dealt from the centre",s:"obs",x:"Put the centre at label 0 and deal labels out to the legs in a zigzag.",l:"README.md",c:[
+   {t:"Zigzag deal works for every three-leg spider",s:"fails",k:1,x:"Smallest counterexample: legs 44, 2, 1. The first sign that simple rules break only at sizes far beyond exhaustive search.",l:"README.md",r:48,rl:"breaks at 48 vertices"},
+   {t:"Spiders with hubs: Theorems A and B",s:"proved",k:1,x:"Explicit rules for families of spiders whose legs end in stars, with two referees finding no gap. Not yet checked for novelty against the spider papers received 17 Dec.",l:"README.md",r:"all",rl:"all sizes in the stated families"},
+   {t:"Equal legs of length 3; core lemma for longer stems",s:"proved",x:"Explicit deals, README sections 20 and 22. Unequal hubs are partly done.",l:"README.md",r:"all",rl:"all sizes in the stated families"}
+ ]},
+ {t:"Insert moves: open a new point on the line and attach a leaf",s:"proved",x:"Instead of placing all brackets at once, grow a labelled tree. Opening a point shifts the higher labels up by one and stretches every bracket that crosses it.",l:"README.md",c:[
+   {t:"One-leaf rule (L)",s:"proved",k:1,x:"A gap can take a new leaf exactly when the brackets crossing it are the longest ones. Checked in Lean.",l:"lean/LeafInsert.lean",r:"all",rl:"all sizes"},
+   {t:"Two-leaf rule (D)",s:"proved",k:1,x:"Exact condition for adding two leaves at two gaps at once, as a pattern in the crossing counts. Checked in Lean.",l:"lean/TwoLeaf.lean",r:"all",rl:"all sizes"},
+   {t:"Two-leaf moves alone build every tree",s:"fails",x:"Smallest known failure: the spider with legs 6, 13, 20.",l:"src/attack2/explore/dmove2/REPORT.md",r:40,rl:"breaks at 40 vertices"},
+   {t:"One-leaf and two-leaf moves together build every tree",s:"fails",k:1,x:"The spider with legs 5, 20, 26 has no build from any starting edge; confirmed by an independent program. Checked at n ≤ 17 this looked true. It limits the method, not the conjecture.",l:"src/attack2/explore/referee_ld_spiders/REPORT.md",r:52,rl:"breaks at 52 vertices (smallest among three-leg spiders)",c:[
+      {t:"Every pair of vertices can be the two new leaves somewhere",s:"fails",x:"The induction hypothesis that would have made two-leaf moves enough. Dies with its parent.",l:"src/attack2/explore/atlas2/REPORT.md",r:52,rl:"true to 14 vertices, false by 52"},
+      {t:"Search for builds of random large trees",s:"obs",x:"The fast searcher is reliable at 50 vertices; at 100 it places about 93 of 99 brackets and strands the last leaves.",l:"src/attack2/explore/search2/EXPECTED.txt",r:50,rl:"reliable to about 50 vertices"}
+   ]},
+   {t:"Levels: how many leaves at once does a labelling need?",s:"obs",x:"The 'graph of graphs'. At 9 edges: most labellings need two at once, a few need up to five, and 14% cannot be built by adding leaves at all. Labellings with no crossing brackets always need only one.",l:"src/attack2/explore/gog/analyse.out",r:10,rl:"every labelling to 10 vertices"},
+   {t:"Keep 0 on a chosen vertex while adding a leaf",s:"fails",x:"Smallest failure: the path on 5 vertices with 0 at the centre.",l:"src/attack2/explore/gog/pinned.out",r:5,rl:"breaks at 5 vertices"},
+   {t:"Lobsters by walks",s:"obs",x:"A seed plus two pointers walking along the line builds random lobsters at 50 vertices, then degrades. Regular lobsters have a rule that fails for odd spines. Lobsters are open in the literature too.",l:"src/attack2/stems/LOG.md",r:100,rl:"30 of 30 at 50; 18 of 30 at 100"}
+ ]},
+ {t:"A move that rearranges, not just adds",s:"test",k:1,x:"The common lesson of every failure above: adding leaves cannot repair an earlier choice. Candidates come from the papers read on 17 Dec.",l:"notes/papers_read_1.md",c:[
+   {t:"Flip a bracket over its end (transfer)",s:"test",x:"Hrnčiar and Haviar's move: same labels, same lengths, a whole branch re-hung. Being tested on the five spiders that defeat the insert moves.",l:"notes/papers_read_1.md"},
+   {t:"Cut, mirror one side, reattach",s:"test",x:"Broersma and Hoede's move. Not yet tested.",l:"notes/papers_read_2.md"},
+   {t:"Insert a whole path, or a whole small tree, in one step",s:"conj",x:"Would lengthen a spider leg in one move. Rule not yet written down.",l:"notes/papers_read_2.md"}
+ ]},
+ {t:"0 can sit on any vertex you choose",s:"conj",x:"Van Bussel's published conjecture, outside a small explicit list of trees. Anick checked it for every tree up to 16 edges. A helper's reading is that it would imply the whole conjecture; open even for caterpillars.",l:"notes/papers_read_4.md",r:17,rl:"checked by Anick to 17 vertices"}
+]};
+const C={proved:"var(--proved)",obs:"var(--obs)",conj:"var(--conj)",fails:"var(--fails)",test:"var(--test)",root:"var(--line)"};
+const L={proved:"Proved",obs:"Observation",conj:"Conjecture",fails:"Fails",test:"Being tested",root:""};
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function node(n){
+  const li=el("li","n"),card=el("div","card"+(n.s=="root"?" root":""));card.style.setProperty("--c",C[n.s]);
+  const hd=el("div","hd");hd.append(el("span","ti",n.t));
+  if(L[n.s])hd.append(el("span","st",L[n.s]));
+  if(n.k)hd.append(el("span","star","KEY"));
+  card.append(hd);
+  const p=el("p","tx",n.x+" ");const a=el("a",null,"Source");a.href=G+n.l;a.target="_blank";a.rel="noopener";p.append(a);card.append(p);
+  if(n.r){const r=el("div","reach"),tr=el("div","track"),f=el("div","fill"+(n.r=="all"?" all":""));
+    f.style.width=(n.r=="all"?100:Math.max(4,100*(Math.sqrt(n.r)-Math.sqrt(2))/(Math.sqrt(200)-Math.sqrt(2))))+"%";
+    tr.append(f);r.append(tr,document.createTextNode(n.rl));card.append(r)}
+  li.append(card);
+  if(n.c){const ul=el("ul","t");n.c.forEach(c=>ul.append(node(c)));
+    const b=el("button","tg","hide "+n.c.length);b.setAttribute("aria-expanded","true");
+    b.onclick=()=>{ul.hidden=!ul.hidden;b.textContent=(ul.hidden?"show ":"hide ")+n.c.length;b.setAttribute("aria-expanded",String(!ul.hidden))};
+    hd.append(b);li.append(ul)}
+  return li}
+const root=el("ul","t");root.append(node(T));document.getElementById("tree").append(root);
+</script>
