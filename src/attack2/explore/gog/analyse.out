@@ -1,0 +1,52 @@
+m 4 trees 3 tree min level [(1, 3)]
+   level 1 count 10 mean crossing 0.20 nested 5.60 min/max cross 0 1
+   level 2 count 2 mean crossing 1.00 nested 4.00 min/max cross 1 1
+m 5 trees 6 tree min level [(1, 6)]
+   level 1 count 26 mean crossing 0.62 nested 8.85 min/max cross 0 2
+   level 2 count 14 mean crossing 1.71 nested 7.29 min/max cross 1 2
+m 6 trees 11 tree min level [(1, 11)]
+   level 1 count 76 mean crossing 1.34 nested 12.55 min/max cross 0 4
+   level 2 count 86 mean crossing 2.51 nested 11.09 min/max cross 1 4
+   level 3 count 2 mean crossing 3.00 nested 10.00 min/max cross 3 3
+m 7 trees 23 tree min level [(1, 23)]
+   level 1 count 224 mean crossing 2.29 nested 16.94 min/max cross 0 6
+   level 2 count 474 mean crossing 3.64 nested 15.45 min/max cross 1 6
+   level 3 count 30 mean crossing 4.27 nested 14.07 min/max cross 3 5
+   level 99 count 24 mean crossing 4.42 nested 14.67 min/max cross 4 5
+m 8 trees 47 tree min level [(1, 47)]
+   level 1 count 694 mean crossing 3.53 nested 21.82 min/max cross 0 9
+   level 2 count 2614 mean crossing 5.09 nested 20.23 min/max cross 1 9
+   level 3 count 368 mean crossing 5.86 nested 18.81 min/max cross 3 8
+   level 4 count 38 mean crossing 6.16 nested 18.63 min/max cross 4 7
+   level 99 count 306 mean crossing 5.85 nested 19.69 min/max cross 4 8
+m 9 trees 106 tree min level [(1, 106)]
+   level 1 count 2148 mean crossing 5.01 nested 27.34 min/max cross 0 12
+   level 2 count 14108 mean crossing 6.84 nested 25.62 min/max cross 1 12
+   level 3 count 3548 mean crossing 7.69 nested 24.20 min/max cross 3 11
+   level 4 count 538 mean crossing 7.97 nested 24.03 min/max cross 4 10
+   level 5 count 16 mean crossing 9.38 nested 21.75 min/max cross 9 10
+   level 99 count 3218 mean crossing 7.64 nested 25.16 min/max cross 4 11
+[(1, 2), (3, 5), (3, 6), (0, 4), (2, 7), (0, 6), (0, 7)] (((()))((()))())
+[(2, 3), (3, 5), (1, 4), (1, 5), (2, 7), (0, 6), (0, 7)] ((((())))((())))
+[(2, 3), (3, 5), (1, 4), (2, 6), (0, 5), (1, 7), (0, 7)] ((((())))((())))
+[(2, 3), (3, 5), (4, 7), (1, 5), (2, 7), (0, 6), (0, 7)] (((())())((())))
+[(2, 3), (3, 5), (4, 7), (2, 6), (0, 5), (1, 7), (0, 7)] (((()()))((())))
+[(2, 3), (4, 6), (1, 4), (2, 6), (0, 5), (1, 7), (0, 7)] ((((())))((())))
+[(2, 3), (4, 6), (2, 5), (0, 4), (0, 5), (1, 7), (0, 7)] (((())(()))(()))
+[(2, 3), (4, 6), (4, 7), (2, 6), (0, 5), (1, 7), (0, 7)] (((())())((())))
+[(3, 4), (0, 2), (3, 6), (2, 6), (0, 5), (1, 7), (0, 7)] (((())())((())))
+[(3, 4), (1, 3), (2, 5), (1, 5), (2, 7), (0, 6), (0, 7)] ((((())))((())))
+[(3, 4), (1, 3), (2, 5), (2, 6), (0, 5), (1, 7), (0, 7)] ((((())))((())))
+[(3, 4), (1, 3), (4, 7), (1, 5), (2, 7), (0, 6), (0, 7)] (((())())((())))
+[(3, 4), (4, 6), (0, 3), (2, 6), (0, 5), (1, 7), (0, 7)] (((())())((())))
+[(3, 4), (4, 6), (2, 5), (1, 5), (2, 7), (0, 6), (0, 7)] ((((())))((())))
+[(3, 4), (4, 6), (2, 5), (2, 6), (0, 5), (1, 7), (0, 7)] ((((())))((())))
+[(3, 4), (5, 7), (1, 4), (1, 5), (2, 7), (0, 6), (0, 7)] (((())())((())))
+[(4, 5), (1, 3), (0, 3), (1, 5), (2, 7), (0, 6), (0, 7)] (((())())((())))
+[(4, 5), (1, 3), (2, 5), (3, 7), (2, 7), (0, 6), (0, 7)] (((())(()))(()))
+[(4, 5), (1, 3), (3, 6), (1, 5), (2, 7), (0, 6), (0, 7)] ((((())))((())))
+[(4, 5), (2, 4), (0, 3), (1, 5), (2, 7), (0, 6), (0, 7)] (((()()))((())))
+[(4, 5), (2, 4), (0, 3), (2, 6), (0, 5), (1, 7), (0, 7)] (((())())((())))
+[(4, 5), (2, 4), (3, 6), (1, 5), (2, 7), (0, 6), (0, 7)] ((((())))((())))
+[(4, 5), (2, 4), (3, 6), (2, 6), (0, 5), (1, 7), (0, 7)] ((((())))((())))
+[(5, 6), (2, 4), (1, 4), (3, 7), (0, 5), (1, 7), (0, 7)] (((()))((()))())

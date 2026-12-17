@@ -30,7 +30,7 @@ What is already known in the repo:
   Proxy: about 0.7% per run (measured 5-7 Dec), so 4% + 100 x 0.7% = 74%, leaving margin for chat turns outside scheduled runs. **RUN CAP: 100.**
   At the cap: disable the task, ask the author for a meter reading, and continue only if the reading is under 80%.
   Any reading at 85% or more: stop helpers and the task at once.
-  **Runs used this week: 0** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 1** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2436,3 +2436,14 @@ Author, 17 Dec (later): inline links everywhere (CLAUDE.md updated). Meter: auth
 Author's two suggestions for the next units: (a) look at the pattern of which brackets cross which (the crossing structure of a placement) for anything that separates buildable from non-buildable;
 (b) "a graph of graphs": the graph whose points are trees (or placements) and whose links are moves, coloured by what is needed to reach each (2 kinds of move, 3 kinds, ...), and look for emergent structure.
 Author relayed (from another session, unverified) public write-ups of AI-assisted mathematics worth reading for method: a zeta lower-bound write-up with "how it arrived" notes, Knuth's note "Claude's Cycles".
+
+### (128) 2026-12-17 21:55 UTC, run 1 of 100: graph of graphs, first coarse pass (author's suggestion b, with a)
+Level of a graceful placement = least k such that it is built from one edge by steps inserting at most k leaves each (src/attack2/explore/gog/levels.py; all graceful placements m <= 9 edges, all leaf subsets).
+Counts at m = 9 (23,576 placements): level 1: 2,148; level 2: 14,108; level 3: 3,548; level 4: 538; level 5: 16; no level (stuck): 3,218. First level 3 at m = 6, first stuck at m = 7 (24 placements, listed in analyse.out).
+Observation (n <= 10): every tree has a level-1 placement (one leaf at a time suffices). Expected E3 second half wrong.
+Crossings (two brackets cross = intervals overlap without nesting): mean rises with level (m = 9: 5.0, 6.8, 7.7, 8.0, 9.4; stuck 7.6) but ranges overlap.
+Observation (m <= 9): least crossing count at level 1, 2, 3, 4 is 0, 1, 3, 4 (level 5: 9; stuck: 4). In particular every placement with no crossing pair has level 1. Candidate lemma: "level k needs at least f(k) crossings".
+Expectations: E1 wrong (level 2 dominates, 14% stuck at m = 9), E2 right (m = 7), E4 right on average only.
+Helper returned: method reading (notes/method_reading.md). Lessons taken: failure ledger as do-not-repeat list; briefs carry a forecast and a control case; ask helpers for the sharpest obstruction; when search stalls at size, go back and read small solutions.
+Helpers smallest_ld and thirdmove still running.
+Next: (i) prove or kill "no crossing => level 1" and the level/crossing bound; (ii) m = 10, 11 in C++ and the same levels for the five failing spiders' neighbourhood; (iii) what the 24 stuck placements at m = 7 share (all contain 0-7 with 0-6,2-7 or 1-7,0-5).
