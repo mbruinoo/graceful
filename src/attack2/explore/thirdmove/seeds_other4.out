@@ -1,0 +1,16 @@
+S_6_14_33 n=54 moves=LD seed=5 count states=413524 finals=0 built=no minext=-1 time=39.5
+S_6_14_33 n=54 moves=LD seed=6 count states=434294 finals=0 built=no minext=-1 time=40.8
+S_6_14_33 n=54 moves=LD seed=7 count states=430530 finals=0 built=no minext=-1 time=42.0
+S_6_14_33 n=54 moves=LD seed=8 count states=485802 finals=0 built=no minext=-1 time=47.9
+S_6_15_32 n=54 moves=LD seed=5 count states=428892 finals=0 built=no minext=-1 time=40.9
+S_6_15_32 n=54 moves=LD seed=6 count states=450814 finals=0 built=no minext=-1 time=42.6
+S_6_15_32 n=54 moves=LD seed=7 count states=446862 finals=0 built=no minext=-1 time=42.7
+S_6_15_32 n=54 moves=LD seed=8 count states=509256 finals=0 built=no minext=-1 time=51.4
+S_5_16_33 n=55 moves=LD seed=5 count states=220644 finals=0 built=no minext=-1 time=23.3
+S_5_16_33 n=55 moves=LD seed=6 count states=236424 finals=0 built=no minext=-1 time=24.5
+S_5_16_33 n=55 moves=LD seed=7 count states=231874 finals=0 built=no minext=-1 time=24.2
+S_5_16_33 n=55 moves=LD seed=8 count states=268938 finals=0 built=no minext=-1 time=27.7
+S_6_15_33 n=55 moves=LD seed=5 count states=432480 finals=0 built=no minext=-1 time=42.4
+S_6_15_33 n=55 moves=LD seed=6 count states=454842 finals=0 built=no minext=-1 time=45.3
+S_6_15_33 n=55 moves=LD seed=7 count states=450756 finals=0 built=no minext=-1 time=44.1
+S_6_15_33 n=55 moves=LD seed=8 count states=513628 finals=0 built=no minext=-1 time=52.6

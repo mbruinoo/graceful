@@ -1,0 +1,5 @@
+S_6_16_33 n=56 moves=LD seed=2 build states=434808 finals=1 built=yes minext=0 time=51.8
+S_5_17_33 n=56 moves=LD seed=2 build states=28980 finals=1 built=yes minext=0 time=4.6
+S_5_16_34 n=56 moves=LD seed=2 build states=5362 finals=2 built=yes minext=0 time=1.2
+S_7_15_33 n=56 moves=LD seed=2 build states=313729 finals=1 built=yes minext=0 time=36.4
+S_6_15_34 n=56 moves=LD seed=2 build states=4177 finals=1 built=yes minext=0 time=0.6

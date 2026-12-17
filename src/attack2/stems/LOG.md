@@ -2494,3 +2494,11 @@ Report: `src/attack2/explore/smallest_ld/REPORT.md` (one helper, not refereed; s
 * Observation: all 11,067 four-leg spiders with 18 <= n <= 50 and all 39,974 H-trees with 18 <= n <= 35 are built.
 * No tree below 52 vertices without an L+D build was found; S(5,20,26) stays the smallest KNOWN failure. Not settled: 1,165 sampled trees on 30..50 vertices are undecided (fast search timed out; none exhausted).
 Next (low priority): exact search on the undecided lists in increasing n, starting with caterpillar-plus-leg at n=30.
+
+### (133) Third move candidates on the five spiders: helper report collected (17 Dec)
+Report: `src/attack2/explore/thirdmove/REPORT.md` (one helper, not refereed; stopped early on request).
+* Observation (the 5 trees): L+D plus ONE move P builds each of the five. P = insert two labels, hang a new vertex on an old vertex and a new leaf on the new vertex (a pendant 2-path). D and P together are "insert two labels, add any two new vertices". Builds in `thirdmove/min_LDP_five.out`, replayed here with `replay.py`.
+* Observation (same 5): L+D plus at most one transfer also builds each. Three-leaf move T: 1 and 2 for the first two, rest not run. Subdivision E: Fails on S(5,16,33) (exhaustive, 662,417 states). Seeds of 3..7 vertices: no build for any of the five.
+* Why they fail: all 1,399 proper sub-shapes of S(5,20,26) are L+D-reachable; the 36 placements one vertex short can only grow a leg that is already full (22) or no tip (14). Failures are isolated holes, not monotone in leg lengths.
+* Not tested: P or transfer on general trees at n=50/100. Literature not searched for P.
+Next: L+D+P on random general trees at n=50 and 100 (the test B failed, entry 131); exact rule for P; literature check.

@@ -1,0 +1,70 @@
+Expectations, written before each computation (8 Dec 2026). Outcome appended after each, marked RIGHT / WRONG.
+L = one leaf (Lemma IC), D = two leaves on old vertices (Lemma IC2), P = path of two new vertices hung on an old one,
+T = three leaves on old vertices, K4/K5 = four/five leaves on old vertices, E = subdivide a state edge (minor mode).
+Engine: tm.cpp (vertex-identity exhaustive search, exact-ish 128-bit state keys). Brute: brute.py (from definitions).
+
+[X0] Engine check. tm with MOVES=LD, seed = edge, must give exactly the bc.out final counts on all 36 trees of
+  search2/small.txt and the exact138 verdicts on the five failures (exhausted) and a sample of the 133 (built).
+  Expect: exact agreement (any disagreement = bug in tm).
+
+--- Restart (17 Dec 2026). No tm.cpp or brute.py existed; the lines above are kept as the plan. New engine: gm.cpp,
+    states are LABELLED TREES (edge set by length), not vertex maps; a state is kept iff it embeds in the target T.
+    This is exact for buildability (a chain ending at a copy of T pulls back to nested subtrees of T), and the
+    labelled-state set equals the projection of the vertex-identity set. Brute: brute.py (Python, vertex identity,
+    from definitions), compared through that projection.
+[X0'] Engine check on search2/small.txt, moves LD, seed edge: labelled finals*|Aut| = bc.out finals for all 36;
+    labelled states = projected brute states. Expect exact agreement. Then same with T, P, E, seeds3/4 vs brute.py.
+[Q1-pre] Expect: for S(5,20,26) the reachable shapes include every proper sub-spider of right size up to n-3 or so,
+    and the obstruction is in the last 1-3 steps, as for D-only at S(6,13,20). Expect the near-final reachable
+    labellings to have the two long legs as zigzags at the outer labels and the short leg (5) in the middle, with
+    the short leg's tip never a receiver. Weak expectation (40%) that a leg-length statement separates the five:
+    e.g. "c - b and b - a both >= 6 and a <= 6".
+[Q2-pre] (c) K4/K5 (4 or 5 leaves on old vertices): a 3-leg spider has at most 3 vertices with an unplaced
+    neighbour, so these moves never apply; expect identical reachable sets (checked by run anyway).
+    (d) Seeds of 3-4 vertices: expect every graceful placement on <= 4 vertices to be L-reachable from an edge,
+    so no change. (a) T: 55% builds all five. (b) P: 35%. (e) subdivision: 50%.
+[X0' outcome] RIGHT: gm agrees exactly with brute.py on all 36 small trees for LD (and brute.py's identity finals
+    equal bc.out), LDT, LP, LDP, P, D seed 3, LD seeds 3 and 4, LDT4; with brute_e.py for LE, LDE (24 trees n=8,9).
+    gm LD on S(5,20,26): 230,077 labelled states, 0 finals (agrees with the two earlier exhaustive searches).
+[R1] Before running LDT, LDP, LDE, LD seed 3/4 on S(5,20,26): expect T builds (55%), P (35%), E (50%), seeds 3/4
+    change nothing (90%).
+[R1 partial outcomes] LDE on S(5,20,26): BUILT (630,587 states, 6 final placements) -- expectation 50%: RIGHT side.
+    LD seed 3 and seed 4: no build -- RIGHT (and every graceful placement on <= 4 vertices has an end leaf, so
+    seeds of size <= 4 are L-reachable from an edge: (d) at sizes 3, 4 is provably no change).
+[H-pre] Coordinator's extra candidate: Hrnciar-Haviar transfer H (labels fixed). gm move H validated against
+    brute_e.py on 24 trees (a bug in the first brute version, which treated H as E, was found and fixed).
+    Expect LDH with every state a subtree of T: 45% builds S(5,20,26). With RELAX (any <=3-leg spider of size <= n
+    in between, so transfers can pass through other shapes): 70%.
+[R1 outcomes] LDT on S(5,20,26): BUILT (409,977 states, 8 finals, 775 s). LDP: BUILT (528,269 states, 26 finals, 48 s).
+    LDE: BUILT. So T (55%), P (35%), E (50%) all build it: P expectation WRONG (too low).
+    LDH exhaustive count: stopped at 6.5 GB memory (transfers make far more states); rerun as a capped build search.
+[R2-pre] Least number of extension moves (0-1 BFS, gm3) for the five: expect exactly 1 for P, E and T on all five
+    (70%), and that the one move sits in the last 3 steps (60%).
+LDH build killed at ~6.2 GB / 9.5 min without a build (BFS order); state space with unlimited transfers too large here.
+[H1-pre] LD + at most 1 transfer (EXTMAX=1), states subtrees of S(5,20,26): expect 40% builds.
+[R2 outcomes] P: least number of P moves = 1 for all five (RIGHT). Position of the P move: last step for S(5,20,26),
+    S(6,15,32); next-to-last or third-from-last for S(6,14,33), S(5,16,33); step 12 of 30 for S(6,15,33) (in the build
+    found; other builds may place it elsewhere). 60% "last 3 steps": mostly RIGHT, one exception.
+    E: least number of subdivisions 6 (S(5,20,26)), 2 (S(6,14,33)), 3 (S(6,15,32)) -- WRONG (expected 1).
+    H (EXTMAX=1): S(5,20,26) built with one transfer (1,912,351 states with <= 1 transfer, 294 finals); in the build
+    found the transfer is at m = 24 of 51, mid-build. Expectation 40%: RIGHT side.
+[R3 outcomes] E on S(5,16,33): NO build, exhaustive (662,417 states) -- E is not a complete fix.  H (<= 1 transfer)
+    builds S(6,14,33) with one transfer.
+[Q1-a pre] Shape lattice: expect (5,20,26) an isolated hole (all 3 lower and 3 upper neighbours LD-built) -- the
+    verdict files already say lower+upper built for it.  For the n=55 failures expect the n=56 upper neighbours
+    to be built (75%), i.e. the failures are a few isolated points / one small cluster, not a region.
+[Q1-a outcome] RIGHT: all five n=56 upper neighbours of the n=55 failures are LD-built. Failures in the shape lattice:
+    (5,20,26) and (5,16,33) are isolated holes (all lower and upper neighbours built); (6,14,33), (6,15,32), (6,15,33)
+    form one small cluster (each other neighbour built).
+[H outcome] LD + one transfer builds all five (EXTMAX=1 0-1 BFS: least number of transfers = 1).
+[Q1-b] In S(5,20,26), all 36 LD-reachable placements one vertex short: 22 can grow some tip by one L move, but
+    always a leg that is already full (they lead to S(6,19,26)-, S(5,19,27)-, S(5,21,25)-type neighbours);
+    14 can grow no tip. Not predicted in this form.
+[T-pre] Least number of T moves for the five: expect 1 for all (70%).
+[d-pre] Seeds of 5 and 6 vertices on S(5,20,26): expect no build (85%).
+[d outcome] Seeds of 5, 6, 7 vertices: no build of S(5,20,26) (exhaustive). Seeds of 8 vertices: BUILT (2 finals),
+    from the path labelling 3-4-6-0-7-2-5-1, which is one of the 10 (of 20) graceful labelled P8's that LD does not
+    reach from an edge. Expectation (85% no build for 5-6) RIGHT for 5-7; the 8-vertex result was not predicted.
+[big-pre] LDP (any 2-vertex insertion) on D-only failures at n=80/100: S(9,26,44), S(10,27,42), S(8,30,41), S(10,33,56). Expect builds for all within 10 min each (60%).
+[big outcome] LDP build on S(9,26,44), S(10,27,42), S(8,30,41), S(10,33,56): all hit the 600 s / 5 GB cap (the 0-1 BFS expands the whole LD closure first); proves nothing.
+[T outcome] S(5,20,26): 1 T move; S(6,14,33): 2 T moves (exact least, 0-1 BFS). The other three were stopped unfinished on the coordinator's wrap-up request (each T run takes ~25 min). Expectation (1 for all) WRONG for S(6,14,33).

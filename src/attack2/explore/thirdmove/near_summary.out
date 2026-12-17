@@ -1,0 +1,73 @@
+== S(6,14,33)
+8 x shape (5, 14, 33) tips that are receivers on legs of length () reaches target: False
+6 x shape (6, 13, 33) tips that are receivers on legs of length () reaches target: False
+2 x shape (6, 13, 33) tips that are receivers on legs of length (33,) reaches target: False
+14 x shape (6, 14, 32) tips that are receivers on legs of length () reaches target: False
+== S(6,15,32)
+6 x shape (5, 15, 32) tips that are receivers on legs of length () reaches target: False
+14 x shape (6, 14, 32) tips that are receivers on legs of length () reaches target: False
+2 x shape (6, 15, 31) tips that are receivers on legs of length () reaches target: False
+2 x shape (6, 15, 31) tips that are receivers on legs of length (15,) reaches target: False
+== S(5,16,33)
+12 x shape (4, 16, 33) tips that are receivers on legs of length () reaches target: False
+2 x shape (4, 16, 33) tips that are receivers on legs of length (16, 33) reaches target: False
+4 x shape (5, 15, 33) tips that are receivers on legs of length () reaches target: False
+6 x shape (5, 16, 32) tips that are receivers on legs of length () reaches target: False
+== S(6,15,33)
+4 x shape (5, 15, 33) tips that are receivers on legs of length () reaches target: False
+== S(5,20,27)
+8 x shape (4, 20, 27) tips that are receivers on legs of length () reaches target: False
+2 x shape (4, 20, 27) tips that are receivers on legs of length (27,) reaches target: False
+4 x shape (5, 19, 27) tips that are receivers on legs of length () reaches target: False
+10 x shape (5, 19, 27) tips that are receivers on legs of length (5,) reaches target: False
+== S(5,21,26)
+8 x shape (4, 21, 26) tips that are receivers on legs of length (21,) reaches target: False
+2 x shape (4, 21, 26) tips that are receivers on legs of length (21, 26) reaches target: False
+16 x shape (5, 21, 25) tips that are receivers on legs of length () reaches target: False
+2 x shape (5, 21, 25) tips that are receivers on legs of length (5,) reaches target: False
+6 x shape (5, 21, 25) tips that are receivers on legs of length (5, 21) reaches target: False
+== S(6,20,26)
+10 x shape (6, 19, 26) tips that are receivers on legs of length () reaches target: False
+50 x shape (6, 19, 26) tips that are receivers on legs of length (6,) reaches target: False
+20 x shape (6, 19, 26) tips that are receivers on legs of length (6, 19) reaches target: True
+4 x shape (6, 19, 26) tips that are receivers on legs of length (6, 26) reaches target: False
+30 x shape (6, 19, 26) tips that are receivers on legs of length (19,) reaches target: True
+84 x shape (6, 19, 26) tips that are receivers on legs of length (26,) reaches target: False
+36 x shape (6, 20, 25) tips that are receivers on legs of length () reaches target: False
+82 x shape (6, 20, 25) tips that are receivers on legs of length (6, 20) reaches target: False
+2 x shape (6, 20, 25) tips that are receivers on legs of length (6, 25) reaches target: True
+4 x shape (6, 20, 25) tips that are receivers on legs of length (20,) reaches target: False
+20 x shape (6, 20, 25) tips that are receivers on legs of length (25,) reaches target: True
+== S(5,19,26)
+8 x shape (4, 19, 26) tips that are receivers on legs of length () reaches target: False
+26 x shape (5, 18, 26) tips that are receivers on legs of length () reaches target: False
+2 x shape (5, 19, 25) tips that are receivers on legs of length () reaches target: False
+2 x shape (5, 19, 25) tips that are receivers on legs of length (19, 25) reaches target: True
+== S(5,20,25)
+12 x shape (4, 20, 25) tips that are receivers on legs of length () reaches target: False
+4 x shape (4, 20, 25) tips that are receivers on legs of length (25,) reaches target: False
+2 x shape (5, 19, 25) tips that are receivers on legs of length () reaches target: False
+2 x shape (5, 19, 25) tips that are receivers on legs of length (19, 25) reaches target: True
+12 x shape (5, 20, 24) tips that are receivers on legs of length () reaches target: False
+24 x shape (5, 20, 24) tips that are receivers on legs of length (5,) reaches target: False
+2 x shape (5, 20, 24) tips that are receivers on legs of length (24,) reaches target: True
+== S(6,13,20)
+50 x shape (5, 13, 20) tips that are receivers on legs of length () reaches target: False
+50 x shape (5, 13, 20) tips that are receivers on legs of length (5,) reaches target: True
+22 x shape (5, 13, 20) tips that are receivers on legs of length (5, 13) reaches target: True
+62 x shape (5, 13, 20) tips that are receivers on legs of length (5, 20) reaches target: True
+104 x shape (5, 13, 20) tips that are receivers on legs of length (13,) reaches target: False
+60 x shape (5, 13, 20) tips that are receivers on legs of length (20,) reaches target: False
+676 x shape (6, 12, 20) tips that are receivers on legs of length () reaches target: False
+306 x shape (6, 12, 20) tips that are receivers on legs of length (6,) reaches target: False
+58 x shape (6, 12, 20) tips that are receivers on legs of length (6, 12) reaches target: True
+34 x shape (6, 12, 20) tips that are receivers on legs of length (6, 20) reaches target: False
+180 x shape (6, 12, 20) tips that are receivers on legs of length (12, 20) reaches target: True
+8 x shape (6, 12, 20) tips that are receivers on legs of length (20,) reaches target: False
+1060 x shape (6, 13, 19) tips that are receivers on legs of length () reaches target: False
+368 x shape (6, 13, 19) tips that are receivers on legs of length (6,) reaches target: False
+20 x shape (6, 13, 19) tips that are receivers on legs of length (6, 13) reaches target: False
+30 x shape (6, 13, 19) tips that are receivers on legs of length (6, 19) reaches target: True
+14 x shape (6, 13, 19) tips that are receivers on legs of length (13,) reaches target: False
+322 x shape (6, 13, 19) tips that are receivers on legs of length (13, 19) reaches target: True
+32 x shape (6, 13, 19) tips that are receivers on legs of length (19,) reaches target: True
