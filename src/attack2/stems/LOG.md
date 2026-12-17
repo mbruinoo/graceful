@@ -23,7 +23,14 @@ What is already known in the repo:
   Since the 19:50 reading on 5 Dec: 23 points over about 32 runs = about 0.72% per run (Fable bar about 0.44 per run).
   Projection at the cap of 90 runs: about 67% weekly, about 43% on the Fable bar. Cap left at 90 unless the author raises it.
 * RUN CAP (author, 5 Dec: "cap the runs so it can't overshoot 75%"): **90 runs** per week.
-  **Runs used this week: 98** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  (Superseded 17 Dec, see the next bullet.)
+* NEW WEEK, author's direction 17 Dec 2026 (screenshot: fresh week, 4% of the weekly limit used, 7% of the Fable limit; resets Dec 24, 2:00 AM):
+  keep 20% of the weekly limit free for the author's other work (soft ceiling: 80% used), harder ceiling 85%, hard ceiling 90%. Going into extra
+  usage credits is tolerable but not wanted. No fixed run count was given; the run cap below is this notebook's proxy for the soft ceiling.
+  Proxy: about 0.7% per run (measured 5-7 Dec), so 4% + 100 x 0.7% = 74%, leaving margin for chat turns outside scheduled runs. **RUN CAP: 100.**
+  At the cap: disable the task, ask the author for a meter reading, and continue only if the reading is under 80%.
+  Any reading at 85% or more: stop helpers and the task at once.
+  **Runs used this week: 0** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2418,3 +2425,10 @@ Scheduled task trig_01JzhhVVrsuFRinAZnMs7DZW disabled. Two helpers launched afte
 smallest_ld (smallest tree with no L+D build: all trees n >= 18, hard families to 50) and thirdmove (why the five spiders fail; which wider move builds them). Their briefs are the "Next" list.
 Also since (125): README on the branch opens with the author's plain-language introduction and four figures (figures/make_readme_figs.py); large-tree animation not made.
 Runs used stay at 98. Do not resume, re-enable the task or launch helpers until the author says so.
+
+### (127) 17 Dec 2026: RESUMED by the author
+Author: no cryptography concern applies (pure combinatorics); budget as in the Budget section (soft 80% / 85% / hard 90% of the weekly limit, run cap 100 as proxy, count restarted at 0);
+direction left to this notebook's judgment: "what has the best chance at making a meaningful contribution en route to solving the GTC".
+Decision: (1) relaunch the two stopped helpers (smallest tree with no L+D build; why the five spiders fail and which wider move builds them) - cheap and decisive for whether the insertion idea survives;
+(2) then choose between a wider move set with a closed class, and a new graceful family in the field's own currency, on what they return.
+Scheduled task re-enabled. Container state survived the pause (Mathlib install, search2 binaries).
