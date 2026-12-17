@@ -1,4 +1,5 @@
-import sys, itertools
+import sys, itertools, json, time, os
+LIVE=os.environ.get('LIVE'); _last=[0.0]
 from collections import defaultdict, Counter
 M=int(sys.argv[1])
 def is_tree(pos):
@@ -53,6 +54,9 @@ for m in range(2,M+1):
                 best=min(best,max(k,level[q]))
                 if best<=k: break
         level[pos]=best
+        if LIVE and time.time()-_last[0]>0.5:
+            _last[0]=time.time(); _n=len([1 for q in level if len(q)==m])
+            print(json.dumps({'msg':'%d edges: build level %s'%(m,'none' if best==INF else best),'done':_n,'total':len(G),'edges':[[p,p+i+1,1 if best==INF else 0] for i,p in enumerate(pos)]}),flush=True)
     stats[m]=Counter(level[p] for p in G)
     print(m,len(G),sorted(stats[m].items()),flush=True)
 import pickle

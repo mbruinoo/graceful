@@ -1,0 +1,8 @@
+m 2 non-crossing 2 = 2^(m-1)? True all level 1 True all caterpillars True
+m 3 non-crossing 4 = 2^(m-1)? True all level 1 True all caterpillars True
+m 4 non-crossing 8 = 2^(m-1)? True all level 1 True all caterpillars True
+m 5 non-crossing 16 = 2^(m-1)? True all level 1 True all caterpillars True
+m 6 non-crossing 32 = 2^(m-1)? True all level 1 True all caterpillars True
+m 7 non-crossing 64 = 2^(m-1)? True all level 1 True all caterpillars True
+m 8 non-crossing 128 = 2^(m-1)? True all level 1 True all caterpillars True
+m 9 non-crossing 256 = 2^(m-1)? True all level 1 True all caterpillars True

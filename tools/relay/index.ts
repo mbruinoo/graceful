@@ -2,9 +2,10 @@
 // Nothing is stored on disk. Two secrets, both set as service variables, never in the code:
 //   WRITE_TOKEN  required (as "Authorization: Bearer ...") to post a line
 //   VIEW_TOKEN   part of the viewing address; anyone without it gets 404
+// A line may be plain text, or JSON {msg, done, total, edges:[[u,v,highlight?],...]} to draw the current tree and a progress bar.
 // Every other path answers 404. Lines are text only, capped in size and number.
 const W = Bun.env.WRITE_TOKEN ?? "", V = Bun.env.VIEW_TOKEN ?? "";
-const MAX_LINES = 400, MAX_LEN = 600, MAX_VIEWERS = 6, MAX_PER_10S = 200;
+const MAX_LINES = 400, MAX_LEN = 3000, MAX_VIEWERS = 6, MAX_PER_10S = 200;
 type Line = { t: number; run: string; text: string };
 const lines: Line[] = [];
 const viewers = new Set<ReadableStreamDefaultController<Uint8Array>>();
@@ -23,14 +24,25 @@ const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 h1{font:600 18px system-ui;margin:0 0 4px}#s{font:12px system-ui;opacity:.7;margin-bottom:12px}
 .run{border:1px solid color-mix(in srgb,CanvasText 25%,transparent);border-radius:8px;padding:10px 12px;margin:8px 0}
 .name{font:600 13px system-ui}.now{font-size:15px;margin:4px 0;overflow-wrap:anywhere}.age{font:11px system-ui;opacity:.6}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,CanvasText 15%,transparent);overflow:hidden;margin:6px 0}.bar div{height:100%;width:0;background:#1f7a4d;transition:width .4s}svg{width:100%;max-width:600px;height:auto}
 #log{margin-top:14px;max-height:50vh;overflow:auto;border-top:1px solid color-mix(in srgb,CanvasText 25%,transparent);padding-top:8px}
 #log div{white-space:pre-wrap;overflow-wrap:anywhere;opacity:.85}</style></head><body>
 <h1>Progress</h1><div id="s">Connecting…</div><div id="runs"></div><div id="log"></div>
 <script>
 const runs=new Map(),R=document.getElementById("runs"),L=document.getElementById("log"),S=document.getElementById("s");let n=0;
+function draw(svg,e){while(svg.firstChild)svg.firstChild.remove();if(!Array.isArray(e)||!e.length)return;const NS="http://www.w3.org/2000/svg";let mx=1;
+ for(const q of e){if(!Array.isArray(q))return;mx=Math.max(mx,+q[0]||0,+q[1]||0)}const W=600,p=14,u=(W-2*p)/mx,y=150;
+ for(const q of e){const a=Math.min(+q[0],+q[1]),b=Math.max(+q[0],+q[1]);if(!(b>a))continue;const r=(b-a)*u/2,h=Math.min(140,r*.9);const t=document.createElementNS(NS,"path");
+  t.setAttribute("d","M"+(p+a*u)+","+y+" A"+r+","+h+" 0 0 1 "+(p+b*u)+","+y);t.setAttribute("fill","none");t.setAttribute("stroke",q[2]?"#d00000":"currentColor");t.setAttribute("stroke-width",q[2]?"2.2":"1.2");t.setAttribute("opacity",q[2]?"1":".7");svg.append(t)}
+ const l=document.createElementNS(NS,"line");l.setAttribute("x1",p);l.setAttribute("x2",W-p);l.setAttribute("y1",y);l.setAttribute("y2",y);l.setAttribute("stroke","currentColor");l.setAttribute("opacity",".4");svg.append(l)}
 function add(d){n++;let r=runs.get(d.run);if(!r){const b=document.createElement("div");b.className="run";const a=document.createElement("div");a.className="name";a.textContent=d.run;
- const c=document.createElement("div");c.className="now";const e=document.createElement("div");e.className="age";b.append(a,c,e);R.prepend(b);r={c,e,t:0};runs.set(d.run,r)}
- r.c.textContent=d.text;r.t=d.t;const x=document.createElement("div");x.textContent=new Date(d.t).toLocaleTimeString()+"  "+d.run+"  "+d.text;L.prepend(x);while(L.children.length>300)L.lastChild.remove()}
+ const c=document.createElement("div");c.className="now";const g=document.createElement("div");g.className="bar";const f=document.createElement("div");g.append(f);g.hidden=true;
+ const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 600 160");v.style.display="none";
+ const e=document.createElement("div");e.className="age";b.append(a,c,g,v,e);R.prepend(b);r={c,e,g,f,v,t:0};runs.set(d.run,r)}
+ let text=d.text,j=null;if(text[0]=="{"){try{j=JSON.parse(text)}catch{}}
+ if(j&&typeof j=="object"){text=String(j.msg??"");const dn=+j.done,tt=+j.total;if(tt>0&&dn>=0){r.g.hidden=false;const pc=Math.min(100,100*dn/tt);r.f.style.width=pc+"%";text=(text?text+"  ":"")+dn+" of "+tt+" ("+pc.toFixed(pc<10?1:0)+"%)"}
+  if(j.edges){r.v.style.display="block";draw(r.v,j.edges)}}
+ r.c.textContent=text;r.t=d.t;const x=document.createElement("div");x.textContent=new Date(d.t).toLocaleTimeString()+"  "+d.run+"  "+text;L.prepend(x);while(L.children.length>300)L.lastChild.remove()}
 function tick(){for(const r of runs.values()){const s=Math.round((Date.now()-r.t)/1000);r.e.textContent=s<3?"updating now":s<120?s+" s ago":Math.round(s/60)+" min ago"}}
 setInterval(tick,1000);
 const es=new EventSource(location.pathname.replace(/\\/$/,"")+"/stream");
@@ -50,7 +62,7 @@ Bun.serve({
       const now = Date.now();
       if (now - windowStart > 10000) { windowStart = now; windowCount = 0; }
       if (++windowCount > MAX_PER_10S) return new Response("Slow down", { status: 429, headers: base });
-      const raw = (await req.text()).slice(0, 4000);
+      const raw = (await req.text()).slice(0, 8000);
       let run = "run", text = raw;
       try { const j = JSON.parse(raw); run = String(j.run ?? "run"); text = String(j.text ?? ""); } catch {}
       const line = { t: now, run: run.slice(0, 80), text: text.slice(0, MAX_LEN) };
