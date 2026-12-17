@@ -18,6 +18,7 @@ p.lede{color:var(--mut);margin:0 0 12px;max-width:64ch}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 #wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none}
 canvas{display:block;width:100%;height:min(70vh,560px)}
+#stat{font:13px system-ui,sans-serif;color:var(--fg)}
 #info{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:150px}
 #info .cap{font:13px system-ui,sans-serif;color:var(--mut)}
 #info svg{display:block;width:100%;max-width:520px;height:auto}
@@ -31,6 +32,7 @@ footer{color:var(--mut);font-size:13px;margin-top:14px;max-width:70ch}
  <span>Layout</span><span class="seg" id="lsel"><button data-l="layers" aria-pressed="true">layers</button><button data-l="tangle" aria-pressed="false">tangle</button></span>
  <span>Colour</span><span class="seg" id="csel"><button data-c="level" aria-pressed="true">build level</button><button data-c="tilt" aria-pressed="false">tilt</button></span>
 </div>
+<div class="bar"><span class="seg"><button id="run" aria-pressed="false">▶ Run the check: flood from the star</button></span><span id="stat" role="status"></span></div>
 <div class="legend" id="legend"></div>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div id="info"><div class="cap" id="cap">Tap a dot.</div><svg id="pic" viewBox="0 0 520 150" role="img" aria-label="bracket picture"></svg></div>
@@ -41,7 +43,7 @@ footer{color:var(--mut);font-size:13px;margin-top:14px;max-width:70ch}
 const DATA=/*DATA*/null;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const LV={1:["--l1","one leaf at a time"],2:["--l2","needs two at once"],3:["--l3","needs three at once"],4:["--l4","needs four at once"],5:["--l5","needs five"],99:["--l99","cannot be built by adding leaves"]};
-let m=6,mode="level",sim,nodes,links,sel=null,tr=d3.zoomIdentity,focus=null,layout="layers";
+let m=6,mode="level",sim,nodes,links,sel=null,tr=d3.zoomIdentity,focus=null,layout="layers",flood=null,timer=null;
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;return r}
 function colour(n){if(mode=="level")return css(LV[n.l][0]);const t=Math.min(1,n.t/(m/5));return d3.interpolateTurbo(.12+.8*t)}
@@ -50,7 +52,7 @@ function draw(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;ctx.set
  ctx.strokeStyle=css("--link");ctx.lineWidth=.7/tr.k;ctx.beginPath();for(const l of links){ctx.moveTo(l.source.x,l.source.y);ctx.lineTo(l.target.x,l.target.y)}ctx.stroke();
  const R=nodes.length>400?3.2:nodes.length>100?4.5:7;
  const order=focus==null?nodes:[...nodes].sort((a,b)=>(a.l==focus)-(b.l==focus));
- for(const n of order){const on=focus==null||mode!="level"||n.l==focus;ctx.globalAlpha=on?1:.13;ctx.beginPath();ctx.arc(n.x,n.y,on&&focus!=null?R*1.5:R,0,7);ctx.fillStyle=colour(n);ctx.fill();ctx.globalAlpha=1;
+ for(const n of order){const on=flood?n.reached:(focus==null||mode!="level"||n.l==focus);ctx.globalAlpha=on?1:.13;ctx.beginPath();ctx.arc(n.x,n.y,on&&(focus!=null&&!flood||n.fresh)?R*1.5:R,0,7);ctx.fillStyle=colour(n);ctx.fill();ctx.globalAlpha=1;
   if(n.star||n===sel){ctx.lineWidth=2/tr.k;ctx.strokeStyle=css("--fg");ctx.beginPath();ctx.arc(n.x,n.y,R+2.5,0,7);ctx.stroke()}}}
 function legend(){const L=document.getElementById("legend");L.textContent="";
  if(mode=="level"){const present=new Set(nodes.map(n=>n.l));for(const k of [1,2,3,4,5,99])if(present.has(k)){const s=document.createElement("button"),d=document.createElement("span");d.className="dot";d.style.background=css(LV[k][0]);s.append(d,LV[k][1]+" ("+nodes.filter(n=>n.l==k).length+")");s.setAttribute("aria-pressed",focus==k);s.onclick=()=>{focus=focus==k?null:k;legend();draw()};L.append(s)}}
@@ -63,7 +65,7 @@ function show(n){sel=n;const svg=document.getElementById("pic");svg.textContent=
   const t=document.createElementNS(NS,"text");t.setAttribute("x",pad+v*u);t.setAttribute("y",y0+17);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","11");t.setAttribute("font-family","system-ui,sans-serif");t.setAttribute("fill",css("--mut"));t.textContent=v;svg.append(t)}
  const deg=n.links;document.getElementById("cap").textContent=LV[n.l][1].replace(/^./,c=>c.toUpperCase())+". Tilt "+n.t.toFixed(2)+". "+deg+" slide"+(deg==1?"":"s")+" available."+(n.star?" This is the star.":"");draw()}
 function load(){const D=DATA[m];nodes=D.nodes.map(n=>({...n,links:0}));links=D.links.map(l=>({source:nodes[l[0]],target:nodes[l[1]]}));
- links.forEach(l=>{l.source.links++;l.target.links++});nodes.forEach(n=>n.star=n.p.every(q=>q==0));sel=null;focus=null;tr=d3.zoomIdentity;
+ links.forEach(l=>{l.source.links++;l.target.links++});nodes.forEach(n=>n.star=n.p.every(q=>q==0));sel=null;focus=null;tr=d3.zoomIdentity;if(timer)clearInterval(timer);timer=null;flood=null;document.getElementById("run").textContent="▶ Run the check: flood from the star";document.getElementById("stat").textContent="";
  const r=size();if(sim)sim.stop();
  const cs=comp(nodes,links),star=nodes.find(n=>n.star),main=cs[nodes.indexOf(star)];const small=[...new Set(cs.filter(c=>c!==main))];
  const mx=m*(m-1)/2,pad=26;nodes.forEach((n,i)=>{n.sum=n.p.reduce((a,b)=>a+b,0);n.lane=cs[i]===main?-1:small.indexOf(cs[i])});
@@ -77,6 +79,19 @@ function load(){const D=DATA[m];nodes=D.nodes.map(n=>({...n,links:0}));links=D.l
  document.getElementById("foot").textContent=nodes.length+" labellings with "+m+" edges, "+links.length+" slides. "+(new Set(comp(nodes,links))).size+" islands. Build levels are an Observation computed for every labelling at these sizes.";
  document.getElementById("cap").textContent="Tap a dot.";document.getElementById("pic").textContent=""}
 function comp(N,L){const par=new Map(N.map(n=>[n,n]));const f=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x)}return x};L.forEach(l=>par.set(f(l.source),f(l.target)));return N.map(f)}
+function canon(n){const A=Array.from({length:m+1},()=>[]);n.p.forEach((q,i)=>{A[q].push(q+i+1);A[q+i+1].push(q)});
+ const enc=(v,p)=>"("+A[v].filter(w=>w!==p).map(w=>enc(w,v)).sort().join("")+")";let best=null;for(let v=0;v<=m;v++){const e=enc(v,-1);if(best===null||e<best)best=e}return best}
+function stopFlood(){clearInterval(timer);timer=null;flood=null;nodes.forEach(n=>{n.reached=n.fresh=false});document.getElementById("run").textContent="▶ Run the check: flood from the star";document.getElementById("stat").textContent="";draw()}
+function startFlood(){if(flood){stopFlood();return}const adj=new Map(nodes.map(n=>[n,[]]));links.forEach(l=>{adj.get(l.source).push(l.target);adj.get(l.target).push(l.source)});
+ const all=new Set(nodes.map(canon)),seen=new Set();let front=[nodes.find(n=>n.star)],step=0,count=0;flood=true;nodes.forEach(n=>{n.reached=n.fresh=false});
+ document.getElementById("run").textContent="■ Stop";const stat=document.getElementById("stat");
+ const tick=()=>{nodes.forEach(n=>n.fresh=false);if(!front.length){clearInterval(timer);timer=null;
+   stat.textContent="Done after "+(step-1)+" slides: reached "+count+" of "+nodes.length+" labellings and "+seen.size+" of "+all.size+" tree shapes. "+(seen.size==all.size?"Every tree has a labelling reachable from the star.":"Some trees were not reached.")+" The faded dots are the other islands.";draw();return}
+  const next=[];for(const n of front){if(n.reached)continue;n.reached=n.fresh=true;count++;seen.add(canon(n))}
+  for(const n of front)for(const w of adj.get(n))if(!w.reached&&!w.q){w.q=true;next.push(w)}
+  stat.textContent="After "+step+" slide"+(step==1?"":"s")+": "+count+" of "+nodes.length+" labellings reached, "+seen.size+" of "+all.size+" tree shapes found";
+  front=next;step++;draw()};
+ nodes.forEach(n=>n.q=false);front[0].q=true;tick();timer=setInterval(tick,nodes.length>400?450:650)}
 function pick(ev){const r=cv.getBoundingClientRect(),[x,y]=tr.invert([ev.clientX-r.left,ev.clientY-r.top]);return sim.find(x,y,14/tr.k)}
 d3.select(cv).call(d3.drag().container(cv).subject(ev=>{const n=sim.find(...tr.invert([ev.x,ev.y]),14/tr.k);return n}).on("start",ev=>{if(!ev.active)sim.alphaTarget(.3).restart();show(ev.subject)})
  .on("drag",ev=>{const [x,y]=tr.invert([ev.x,ev.y]);ev.subject.fx=x;ev.subject.fy=y}).on("end",ev=>{if(!ev.active)sim.alphaTarget(0);ev.subject.fx=ev.subject.fy=null}))
@@ -85,6 +100,7 @@ cv.addEventListener("click",ev=>{const n=pick(ev);if(n)show(n)});
 const ms=document.getElementById("msel");for(const k of Object.keys(DATA)){const b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",k==m);b.onclick=()=>{m=+k;[...ms.children].forEach(c=>c.setAttribute("aria-pressed",c===b));load()};ms.append(b)}
 document.querySelectorAll("#csel button").forEach(b=>b.onclick=()=>{mode=b.dataset.c;document.querySelectorAll("#csel button").forEach(c=>c.setAttribute("aria-pressed",c===b));legend();draw();if(sel)show(sel)});
 document.querySelectorAll("#lsel button").forEach(b=>b.onclick=()=>{layout=b.dataset.l;document.querySelectorAll("#lsel button").forEach(c=>c.setAttribute("aria-pressed",c===b));load()});
+document.getElementById("run").onclick=startFlood;
 addEventListener("resize",()=>{size();draw()});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{legend();draw()});
 load();
