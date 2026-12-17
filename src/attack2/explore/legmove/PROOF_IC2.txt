@@ -43,3 +43,11 @@ Addendum (17 Dec 2026): the pendant pair (move P).  Not separately refereed; it 
   (c) and (c') together: "open two labels and add any two new vertices" is graceful iff the stretch word is
   0^a (1 | 20)* 2^b and the two new brackets have lengths a+1 and m-b+2.
   Brute-force agreement: src/attack2/explore/gog/pcheck.py, all placements m <= 7, 640,680 cases, 0 mismatches.
+
+Addendum 2 (17 Dec 2026): k points at once (written by the main session; not refereed).
+Insert k new points at gaps g_1 <= ... <= g_k.  Old bracket d straddles c_d of them and gets length d + c_d (Step 1, same
+argument).  The new tree is graceful iff (i) the numbers d + c_d are pairwise different and (ii) the k new brackets have
+exactly the k lengths of 1..m+k that are missing.  (This is the definition of graceful read on the new line.)
+(i) fails exactly when some d < e <= d + k has c_d = c_e + (e - d): two brackets whose lengths differ by j <= k and whose
+straddle counts differ by j the other way.  For k = 1 this is "no 1 before a 0" (Lemma IC); for k = 2 it is (a) above.
+Brute force for k = 3 with three leaves: src/attack2/explore/zero/kcheck.py, all placements m <= 6, 7,570,120 cases, 0 mismatches.

@@ -2528,3 +2528,12 @@ No helpers launched this run (three collected earlier today, entries 131-133). P
 * **Observation (m <= 9, each of LD, LDP, LDPT):** if a buildable placement has 0 on a leaf, deleting that leaf gives a buildable placement (4226/4226, 4396/4396, 4702/4702). The converse direction is an end insertion (an L move), so it is immediate.
 Candidate induction hypothesis H4: "every tree T and vertex v outside D' has an LDPT-buildable placement with 0 on v".
 Next: (i) write the exact rule for T (three-point stretch word, like IC2) and referee it with the P addendum; (ii) for H4, leaves are handled by leaf-peel; attack internal vertices: for v internal with 0, which move was last? tabulate the last move by (deg v, tree) at n <= 11; (iii) n = 14 run of zero_ld with TMOVE (needs ~73M placements; check memory first); (iv) literature check on P and T as moves.
+
+### (137) Between runs, 17 Dec: k-point rule; last-move table; n = 14, 15 run started
+* k-point insertion rule written as Addendum 2 to `legmove/PROOF_IC2.txt` (not refereed); `zero/kcheck.py` k=3, m <= 6, 0 mismatches.
+* `zero/lastmove.py 10` (`lastmove.out`): smallest last move needed to put 0 on v with an LDPT-buildable placement, all trees n <= 11.
+  - v a leaf, or v with a leaf neighbour: one leaf always suffices (as it must: leaf-peel / end insertion).
+  - v "deep" (internal, no leaf neighbour): one leaf suffices for 1,6,17,53,144,400 orbits at n=6..11; the others (1 at n=5; 2 at n=7; 3 at n=9; 2 at n=10; 3 at n=11) need 2, 2P or 3. Those inspected (n <= 10) are all centres of two-star trees D(a,b): D(1,1)=P5, D(3,1), D(4,2), D(5,1), D(6,1), D(4,3).  Observation (n <= 10); n = 11 list being printed.
+* Induction skeleton for H4: leaf v <- leaf-peel; v with leaf neighbour u <- H4(T-u, v) + end insertion (immediate); deep v <- one-leaf insertion away from v (Observation) except D(a,b) centres, which have their own divisor rule (zero/REPORT.md section 2).
+* Running: `TMOVE=1 ./zero_ld 14 LIVE` -> `zero/zero_ldpt_14.out` (relay run "0 on any vertex, four moves: to 15 vertices").
+Next: read zero_ldpt_14.out; for deep v, find WHICH leaf u and which gap work (is there a rule: e.g. u at maximal distance from v?); referee Addenda 1-2.

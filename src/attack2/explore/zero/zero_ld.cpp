@@ -34,7 +34,7 @@ static void handle(){
     if(ld) ldp=true;
     if(!ldp&&m>2) for(int i=0;i<nl&&!ldp;i++){int x=adj[lv[i]][0]; if(adjn[x]==2){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<x),2); if(q!=~0ULL&&LDP[m-2].count(q)) ldp=true;}}
     if(!ldp&&TMOVE&&m>3) for(int i=0;i<nl&&!ldp;i++)for(int j=i+1;j<nl&&!ldp;j++)for(int h=j+1;h<nl&&!ldp;h++){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<lv[j])|(1u<<lv[h]),3); if(q!=~0ULL&&LDP[m-3].count(q)) ldp=true;}
-    u64 k=keyOf(pos,m); if(ld)LD[m].insert(k); if(ldp)LDP[m].insert(k);
+    if(m<M){u64 k=keyOf(pos,m); if(ld)LD[m].insert(k); if(ldp)LDP[m].insert(k);}  // the last size is not needed as a base
     cntAll++; cntLD+=ld; cntLDP+=ldp;
     // tree key: rooted at centre(s)
     int deg[16],rem=m+1; bool gone[16]={0}; for(int v=0;v<=m;v++)deg[v]=adjn[v];
@@ -42,7 +42,7 @@ static void handle(){
     while(rem>2){vector<int> nx; for(int v:cur){gone[v]=1;rem--; for(int i=0;i<adjn[v];i++){int c=adj[v][i]; if(!gone[c]&&--deg[c]==1) nx.push_back(c);}} cur=nx;}
     Code best{0,0}; bool first=true; for(int v:cur){Code c=rooted(v,-1); if(first||c<best){best=c;first=false;}}
     auto it=T.find(best.v);
-    if(it==T.end()){Tree t; t.ex=k; map<u64,int> o; for(int v=0;v<=m;v++){u64 c=rooted(v,-1).v; if(!o.count(c))o[c]=v;} for(auto&p:o){t.orb.push_back(p.first);t.rep.push_back(p.second);} it=T.emplace(best.v,t).first;}
+    if(it==T.end()){Tree t; t.ex=keyOf(pos,m); map<u64,int> o; for(int v=0;v<=m;v++){u64 c=rooted(v,-1).v; if(!o.count(c))o[c]=v;} for(auto&p:o){t.orb.push_back(p.first);t.rep.push_back(p.second);} it=T.emplace(best.v,t).first;}
     Tree&t=it->second; u64 c0=rooted(0,-1).v,cm=rooted(m,-1).v;
     t.all.insert(c0);t.all.insert(cm); if(ld){t.ld.insert(c0);t.ld.insert(cm);} if(ldp){t.ldp.insert(c0);t.ldp.insert(cm);}
     if(LIVE){double w=now(); if(w-lastT>0.7){lastT=w; printf("{\"msg\":\"%d edges: %s\",\"done\":%lld,\"total\":%lld,\"cum\":[%lld,%lld,%lld],\"legend\":[\"built\",\"built with pendant pair\",\"not built\"],\"edges\":[",m,ld?"built":ldp?"built with pendant pair":"not built",cntAll,total,cntLD,cntLDP-cntLD,cntAll-cntLDP);
