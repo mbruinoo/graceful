@@ -1,0 +1,80 @@
+<title>Slide graph</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f7f5f0;--fg:#1d1b18;--mut:#6b655c;--line:#cfc8bb;--card:#fffdf8;--link:#b9b1a2;--l1:#2364aa;--l2:#3a9d8f;--l3:#d39a1a;--l4:#d9661f;--l5:#8e44ad;--l99:#b3261e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161512;--fg:#ece7dd;--mut:#a09889;--line:#3a362f;--card:#1f1d19;--link:#4a453c;--l1:#6aa8e8;--l2:#62c9b8;--l3:#e8bd4a;--l4:#f08a4b;--l5:#c08ae0;--l99:#f07a70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161512;--fg:#ece7dd;--mut:#a09889;--line:#3a362f;--card:#1f1d19;--link:#4a453c;--l1:#6aa8e8;--l2:#62c9b8;--l3:#e8bd4a;--l4:#f08a4b;--l5:#c08ae0;--l99:#f07a70;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Georgia,serif;padding-block:22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px;font-weight:600}
+p.lede{color:var(--mut);margin:0 0 12px;max-width:64ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:13px system-ui,sans-serif;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:5px 11px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--l1);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font:12px system-ui,sans-serif;color:var(--mut);margin-bottom:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:min(70vh,560px)}
+#info{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:150px}
+#info .cap{font:13px system-ui,sans-serif;color:var(--mut)}
+#info svg{display:block;width:100%;max-width:520px;height:auto}
+footer{color:var(--mut);font-size:13px;margin-top:14px;max-width:70ch}
+</style>
+<main>
+<h1>Slide graph</h1>
+<p class="lede">Each dot is one graceful labelling, drawn as brackets on a line. Two dots are joined when sliding a single bracket one step turns one into the other. Colour shows how the labelling can be built by adding leaves. Tap a dot to see its brackets; drag to rearrange.</p>
+<div class="bar">
+ <span>Edges</span><span class="seg" id="msel"></span>
+ <span>Colour</span><span class="seg" id="csel"><button data-c="level" aria-pressed="true">build level</button><button data-c="tilt" aria-pressed="false">tilt</button></span>
+</div>
+<div class="legend" id="legend"></div>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<div id="info"><div class="cap" id="cap">Tap a dot.</div><svg id="pic" viewBox="0 0 520 150" role="img" aria-label="bracket picture"></svg></div>
+<footer id="foot"></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const DATA=/*DATA*/null;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const LV={1:["--l1","one leaf at a time"],2:["--l2","needs two at once"],3:["--l3","needs three at once"],4:["--l4","needs four at once"],5:["--l5","needs five"],99:["--l99","cannot be built by adding leaves"]};
+let m=6,mode="level",sim,nodes,links,sel=null,tr=d3.zoomIdentity;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;return r}
+function colour(n){if(mode=="level")return css(LV[n.l][0]);const t=Math.min(1,n.t/(m/5));return d3.interpolateRgb(css("--l99"),css("--l1"))(t)}
+function draw(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
+ ctx.translate(tr.x,tr.y);ctx.scale(tr.k,tr.k);
+ ctx.strokeStyle=css("--link");ctx.lineWidth=.7/tr.k;ctx.beginPath();for(const l of links){ctx.moveTo(l.source.x,l.source.y);ctx.lineTo(l.target.x,l.target.y)}ctx.stroke();
+ const R=nodes.length>400?3.2:nodes.length>100?4.5:7;
+ for(const n of nodes){ctx.beginPath();ctx.arc(n.x,n.y,R,0,7);ctx.fillStyle=colour(n);ctx.fill();
+  if(n.star||n===sel){ctx.lineWidth=2/tr.k;ctx.strokeStyle=css("--fg");ctx.beginPath();ctx.arc(n.x,n.y,R+2.5,0,7);ctx.stroke()}}}
+function legend(){const L=document.getElementById("legend");L.textContent="";
+ if(mode=="level"){const present=new Set(nodes.map(n=>n.l));for(const k of [1,2,3,4,5,99])if(present.has(k)){const s=document.createElement("span"),d=document.createElement("span");d.className="dot";d.style.background=css(LV[k][0]);s.append(d,LV[k][1]+" ("+nodes.filter(n=>n.l==k).length+")");L.append(s)}}
+ else{for(const [c,t] of [["--l99","balanced"],["--l1","leaning to one side"]]){const s=document.createElement("span"),d=document.createElement("span");d.className="dot";d.style.background=css(c);s.append(d,t);L.append(s)}}
+ const s=document.createElement("span");s.textContent="ringed: the star";L.append(s)}
+function show(n){sel=n;const svg=document.getElementById("pic");svg.textContent="";const W=520,pad=30,u=(W-2*pad)/m,y0=125,NS="http://www.w3.org/2000/svg";
+ n.p.forEach((q,i)=>{const L=i+1,x1=pad+q*u,x2=pad+(q+L)*u,rx=(x2-x1)/2,ry=Math.min(110,rx*.9);const a=document.createElementNS(NS,"path");
+  a.setAttribute("d",`M${x1},${y0} A${rx},${ry} 0 0 1 ${x2},${y0}`);a.setAttribute("fill","none");a.setAttribute("stroke",colour(n));a.setAttribute("stroke-width","2");svg.append(a)});
+ for(let v=0;v<=m;v++){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",pad+v*u);c.setAttribute("cy",y0);c.setAttribute("r",3.5);c.setAttribute("fill",css("--fg"));svg.append(c);
+  const t=document.createElementNS(NS,"text");t.setAttribute("x",pad+v*u);t.setAttribute("y",y0+17);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","11");t.setAttribute("font-family","system-ui,sans-serif");t.setAttribute("fill",css("--mut"));t.textContent=v;svg.append(t)}
+ const deg=n.links;document.getElementById("cap").textContent=LV[n.l][1].replace(/^./,c=>c.toUpperCase())+". Tilt "+n.t.toFixed(2)+". "+deg+" slide"+(deg==1?"":"s")+" available."+(n.star?" This is the star.":"");draw()}
+function load(){const D=DATA[m];nodes=D.nodes.map(n=>({...n,links:0}));links=D.links.map(l=>({source:nodes[l[0]],target:nodes[l[1]]}));
+ links.forEach(l=>{l.source.links++;l.target.links++});nodes.forEach(n=>n.star=n.p.every(q=>q==0));sel=null;tr=d3.zoomIdentity;
+ const r=size();if(sim)sim.stop();
+ sim=d3.forceSimulation(nodes).force("link",d3.forceLink(links).distance(nodes.length>400?14:26).strength(.7)).force("charge",d3.forceManyBody().strength(nodes.length>400?-14:-40))
+  .force("x",d3.forceX(r.width/2).strength(.06)).force("y",d3.forceY(r.height/2).strength(.08)).on("tick",draw);
+ legend();const iso=nodes.filter(n=>n.links==0).length;
+ document.getElementById("foot").textContent=nodes.length+" labellings with "+m+" edges, "+links.length+" slides. "+iso+" labellings have no slide at all and float on their own. Build levels are an Observation computed for every labelling at these sizes.";
+ document.getElementById("cap").textContent="Tap a dot.";document.getElementById("pic").textContent=""}
+function pick(ev){const r=cv.getBoundingClientRect(),[x,y]=tr.invert([ev.clientX-r.left,ev.clientY-r.top]);return sim.find(x,y,14/tr.k)}
+d3.select(cv).call(d3.drag().container(cv).subject(ev=>{const n=sim.find(...tr.invert([ev.x,ev.y]),14/tr.k);return n}).on("start",ev=>{if(!ev.active)sim.alphaTarget(.3).restart();show(ev.subject)})
+ .on("drag",ev=>{const [x,y]=tr.invert([ev.x,ev.y]);ev.subject.fx=x;ev.subject.fy=y}).on("end",ev=>{if(!ev.active)sim.alphaTarget(0);ev.subject.fx=ev.subject.fy=null}))
+ .call(d3.zoom().scaleExtent([.4,6]).on("zoom",ev=>{tr=ev.transform;draw()}));
+cv.addEventListener("click",ev=>{const n=pick(ev);if(n)show(n)});
+const ms=document.getElementById("msel");for(const k of Object.keys(DATA)){const b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",k==m);b.onclick=()=>{m=+k;[...ms.children].forEach(c=>c.setAttribute("aria-pressed",c===b));load()};ms.append(b)}
+document.querySelectorAll("#csel button").forEach(b=>b.onclick=()=>{mode=b.dataset.c;document.querySelectorAll("#csel button").forEach(c=>c.setAttribute("aria-pressed",c===b));legend();draw();if(sel)show(sel)});
+addEventListener("resize",()=>{size();draw()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{legend();draw()});
+load();
+</script>
