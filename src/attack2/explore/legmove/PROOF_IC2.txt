@@ -35,3 +35,11 @@ Corollary (end gaps).  A two-leaf move with a point at gap 0 or gap m+1 is two s
 
 Not proved: that every gap pair of the form other than (0, m+1) admits a hanging (Observation: all placements m <= 8, random
 samples to m = 50; referee_ic2_A/nod.out).
+
+Addendum (17 Dec 2026): the pendant pair (move P).  Not separately refereed; it is the same one-line step as (c).
+(c') Join the two new points X < Y by a bracket (length Y - X = g2 - g1 + 1) and join ONE of them to an old vertex.
+  The result is graceful iff (a) holds and {Y - X, the other new length} = {a+1, m-b+2}.  (Immediate from (a), (b), which do
+  not use where the new brackets attach; the result is a tree because a path of two new vertices is hung on a tree.)
+  (c) and (c') together: "open two labels and add any two new vertices" is graceful iff the stretch word is
+  0^a (1 | 20)* 2^b and the two new brackets have lengths a+1 and m-b+2.
+  Brute-force agreement: src/attack2/explore/gog/pcheck.py, all placements m <= 7, 640,680 cases, 0 mismatches.

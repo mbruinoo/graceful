@@ -2579,6 +2579,16 @@ it straddles and read these numbers by length, `1..m`. The stretched lengths are
 `0^a (1 | 20)* 2^b`; the two free lengths are then `a+1` and `m−b+2`, and the two new brackets must take them (either way
 round). Lemma IC is the one-point case `0^a 1^b`. *Corollary* (**Proved**, same file): a D move using an end gap is two
 single-leaf insertions in a row, so every D move that is not is interior–interior.
+*Pendant pair, move P* (follows from parts (a), (b) of Lemma IC2; addendum (c′) in the same file, not separately refereed;
+brute force `src/attack2/explore/gog/pcheck.py`, all placements `m ≤ 7`): join the two new points to each other and one of
+them to an old vertex. Graceful exactly when the word is `0^a (1 | 20)* 2^b` and the two new brackets have lengths `a+1`
+and `m−b+2`. So "open two labels, add any two new vertices" has one rule. *Observation* (the 5 trees): L + D + one P builds
+each of S(5,20,26), S(6,14,33), S(6,15,32), S(5,16,33), S(6,15,33) (`src/attack2/explore/thirdmove/min_LDP_five.out`).
+*Observation* (`src/attack2/explore/gog/ldp.py`, all placements `m ≤ 10`): P rescues 6/24, 68/306, 590/3218 of the
+placements with no leaf-only build at `m = 7, 8, 9`. *Observation* (all trees `n ≤ 11`): using only L + D-buildable
+placements, 0 can be put on every vertex of every tree except at most one vertex orbit; trees with an exception number
+1, 1, 3, 3, 6, 7 at `n = 6..11` (with P: 1, 1, 3, 3, 5, 6; with all graceful labellings 1, 1, 3, 3, 4, 5, matching
+Van Bussel 2004, Table 2, **Classical**).
 *Observation* (`explore/legmove`, `lfind.cpp`, replayed by `verify.py`): D alone builds every tree on `n ≤ 17` from one edge
 (`n` even) or the path 0–2–1 (`n` odd), including the 1,514 trees on 12–17 vertices with no buildable placement. Samples of
 16 trees: thin `n = 30, 40, 50` 16 each, thin `n = 100` 9 (search cap), uniform 40 16, leafy 50 16, leafy 80 15.

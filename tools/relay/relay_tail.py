@@ -6,7 +6,7 @@ Post counters and tree names only; nothing personal."""
 import sys, os, time, json, threading, urllib.request
 env = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/.relay/env")) if "=" in l)
 run = sys.argv[1] if len(sys.argv) > 1 else "run"
-latest = [None]; done = [False]
+latest = [None]; done = [False]; lastjson = [None]
 def post(text):
     req = urllib.request.Request(env["RELAY_URL"] + "/in", data=json.dumps({"run": run, "text": text}).encode(),
                                  headers={"Authorization": "Bearer " + env["WRITE_TOKEN"], "Content-Type": "application/json"})
@@ -21,5 +21,13 @@ def pump():
 th = threading.Thread(target=pump); th.start()
 for line in sys.stdin:
     sys.stdout.write(line); sys.stdout.flush()
-    if line.strip(): latest[0] = line.strip()
-done[0] = True; th.join(); post("finished")
+    if line.strip():
+        latest[0] = line.strip()
+        if line.lstrip().startswith("{"): lastjson[0] = line.strip()
+done[0] = True; th.join()
+# Final line: repeat the last JSON state with an "end" word (built | done | cap | stranded | ended) so the page can
+# tell a completed check from one that hit its time cap.  The program may set "end" itself in its last JSON line.
+try:
+    j = json.loads(lastjson[0]); j.setdefault("end", "ended"); post(json.dumps(j))
+except Exception:
+    post(json.dumps({"msg": "", "end": "ended"}))

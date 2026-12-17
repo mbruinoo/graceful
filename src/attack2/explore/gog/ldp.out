@@ -1,0 +1,11 @@
+m=2 placements=2 LD=2 LDP=2 | notLD=0 rescued by P=0 | stuck=0 of which LD=0 LDP=0 | trees=1; trees missing a 0-orbit (trees,orbits): all=(0, 0) LD=(0, 0) LDP=(0, 0)
+m=3 placements=4 LD=4 LDP=4 | notLD=0 rescued by P=0 | stuck=0 of which LD=0 LDP=0 | trees=2; trees missing a 0-orbit (trees,orbits): all=(0, 0) LD=(0, 0) LDP=(0, 0)
+m=4 placements=12 LD=12 LDP=12 | notLD=0 rescued by P=0 | stuck=0 of which LD=0 LDP=0 | trees=3; trees missing a 0-orbit (trees,orbits): all=(0, 0) LD=(0, 0) LDP=(0, 0)
+m=5 placements=40 LD=40 LDP=40 | notLD=0 rescued by P=0 | stuck=0 of which LD=0 LDP=0 | trees=6; trees missing a 0-orbit (trees,orbits): all=(1, 1) LD=(1, 1) LDP=(1, 1)
+m=6 placements=164 LD=162 LDP=164 | notLD=2 rescued by P=2 | stuck=0 of which LD=0 LDP=0 | trees=11; trees missing a 0-orbit (trees,orbits): all=(1, 1) LD=(1, 1) LDP=(1, 1)
+m=7 placements=752 LD=698 LDP=716 | notLD=54 rescued by P=18 | stuck=24 of which LD=0 LDP=6 | trees=23; trees missing a 0-orbit (trees,orbits): all=(3, 3) LD=(3, 3) LDP=(3, 3)
+m=8 placements=4020 LD=3308 LDP=3458 | notLD=712 rescued by P=150 | stuck=306 of which LD=0 LDP=68 | trees=47; trees missing a 0-orbit (trees,orbits): all=(3, 3) LD=(3, 3) LDP=(3, 3)
+m=9 placements=23576 LD=16256 LDP=17412 | notLD=7320 rescued by P=1156 | stuck=3218 of which LD=0 LDP=590 | trees=106; trees missing a 0-orbit (trees,orbits): all=(4, 4) LD=(6, 6) LDP=(5, 5)
+   extra tree (0-ubiquitous but not via LDP): example placement (1, 1, 1, 1, 0, 0, 0, 0, 0) missing 1
+m=10 placements=155632 LD=84896 LDP=93066 | notLD=70736 rescued by P=8170 | stuck=0 of which LD=0 LDP=0 | trees=235; trees missing a 0-orbit (trees,orbits): all=(5, 5) LD=(7, 7) LDP=(6, 6)
+   extra tree (0-ubiquitous but not via LDP): example placement (0, 1, 1, 6, 5, 1, 1, 2, 0, 0) missing 1

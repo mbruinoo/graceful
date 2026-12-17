@@ -2502,3 +2502,11 @@ Report: `src/attack2/explore/thirdmove/REPORT.md` (one helper, not refereed; sto
 * Why they fail: all 1,399 proper sub-shapes of S(5,20,26) are L+D-reachable; the 36 placements one vertex short can only grow a leg that is already full (22) or no tip (14). Failures are isolated holes, not monotone in leg lengths.
 * Not tested: P or transfer on general trees at n=50/100. Literature not searched for P.
 Next: L+D+P on random general trees at n=50 and 100 (the test B failed, entry 131); exact rule for P; literature check.
+
+### (134) Pendant pair: rule, rescue counts, and "0 anywhere but one orbit" (17 Dec)
+E1 expected P to rescue most stuck placements: WRONG (25%, 22%, 18% at m=7,8,9; same order as block insertion).
+E2 expected LDP to recover the two extra n=10 trees: HALF (one of two).
+* Rule for P = Lemma IC2 (a),(b) + one line (addendum (c') in `legmove/PROOF_IC2.txt`); brute force `gog/pcheck.py` m <= 7, 0 mismatches.
+* `gog/ldp.py 10` (output `gog/ldp.out`): placements LD-buildable 162/164, 698/752, 3308/4020, 16256/23576, 84896/155632 at m=6..10; with P 164, 716, 3458, 17412, 93066.
+* Candidate induction hypothesis H (Observation, all trees n <= 11): with L+D-buildable placements only, every tree misses at most ONE vertex orbit for label 0. Exception trees n=6..11: 1,1,3,3,6,7 (LDP 1,1,3,3,5,6; all graceful 1,1,3,3,4,5 = Van Bussel Table 2).
+Next: name the exception trees and the missed orbit; try to write the induction step for H (add a leaf at v: which 0-positions of T+leaf come from which of T); push ldp to m=11,12 in C++ to see whether "at most one orbit" holds.
