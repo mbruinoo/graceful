@@ -26,9 +26,11 @@ These come from the author's opening brief; treat them as standing.
   where the claim is made, and move on; do not spend units polishing
   who-did-what. Conjectures A and B are jumping-off points: spend the effort
   on work that could help solve the problem. (Author, 6 Dec 2026.)
-* **Link, don't mention.** When a reply refers to a drawing, page, file or
-  report, give the link or path there, not "I sent it earlier". (Author,
-  6 Dec 2026.)
+* **Link, don't mention; link inline, every time.** When a reply refers to a drawing, page, file, report, paper or
+  earlier result, wrap the words themselves in a Markdown link (`[the valid and invalid two-leaf picture](https://…)`),
+  not "I sent it earlier" and not a bare path. Prefer GitHub links into this repo
+  (`https://github.com/mbruinoo/graceful/blob/<branch>/<path>`); for papers, the DOI or arXiv link. Be exhaustive: every
+  such mention gets its link, including repeats in the same reply. (Author, 6 Dec 2026; strengthened 17 Dec 2026.)
 * **Scan coarse, then dense.** Treat exploration like a 3D scan: a quick
   coarse point cloud over the whole space first, then denser and denser
   sampling where something interesting shows. Write the expected result

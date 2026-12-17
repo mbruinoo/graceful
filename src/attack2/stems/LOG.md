@@ -2432,3 +2432,7 @@ direction left to this notebook's judgment: "what has the best chance at making 
 Decision: (1) relaunch the two stopped helpers (smallest tree with no L+D build; why the five spiders fail and which wider move builds them) - cheap and decisive for whether the insertion idea survives;
 (2) then choose between a wider move set with a closed class, and a new graceful family in the field's own currency, on what they return.
 Scheduled task re-enabled. Container state survived the pause (Mathlib install, search2 binaries).
+Author, 17 Dec (later): inline links everywhere (CLAUDE.md updated). Meter: author will send a screenshot when reminded; ask at about run 30 and run 60. INTUITION.md wording: later.
+Author's two suggestions for the next units: (a) look at the pattern of which brackets cross which (the crossing structure of a placement) for anything that separates buildable from non-buildable;
+(b) "a graph of graphs": the graph whose points are trees (or placements) and whose links are moves, coloured by what is needed to reach each (2 kinds of move, 3 kinds, ...), and look for emergent structure.
+Author relayed (from another session, unverified) public write-ups of AI-assisted mathematics worth reading for method: a zeta lower-bound write-up with "how it arrived" notes, Knuth's note "Claude's Cycles".
