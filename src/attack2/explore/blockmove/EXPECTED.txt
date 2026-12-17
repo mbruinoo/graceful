@@ -1,0 +1,14 @@
+Written before any run (17 Dec 2026).
+E1. Move B at an all-crossing gap always gives a graceful tree placement (it is a one-line length count); the
+    brute-force check will find 0 mismatches for m <= 7, b <= 4.
+E2. All five spiders get an [L/D chain] + [one B with a path block] build. The two shorter legs as a path have
+    an all-crossing (alpha) placement that is L-only buildable (zigzag paths peel from an end), and a graceful
+    path on c vertices exists with the needed end label in most cases. Expect 5/5.
+E3a. The L+D+B closure (blocks from the closure) picks up a minority of the level>=3 / level-99 placements:
+    guess 10-30% of stuck placements at m = 8, 9, falling with m.
+E3b. Every tree n <= 10 already has an L+D build, so every tree is trivially in the closure: yes, all.
+E4. B with path blocks lifts n=50 to most trees (>= 15/20) and n=100 to about half in a short cap; the strand
+    is a placed vertex of degree >= 3 that no usable gap can reach (the same orphan wall as L+D).
+E5. With a graceful block, B is valid at gap g exactly when the lengths NOT crossing g are {b, 2b, ..., kb} for
+    some k >= 0 and the connector has length (k+1)b. (b = 1 gives the L rule: non-crossing = {1..k}, new
+    length k+1.) Brute force for m <= 8, b <= 4 will agree with no exceptions.

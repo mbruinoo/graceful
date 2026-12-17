@@ -1,0 +1,15 @@
+uni100_0 n=100 W=2 H=15 status=cap time=20.09 nodes=173842 restarts=14 maxdepth=55 Bmoves=-1 deepest_m=87
+uni100_1 n=100 W=2 H=15 status=cap time=20.01 nodes=223391 restarts=16 maxdepth=39 Bmoves=-1 deepest_m=73
+uni100_2 n=100 W=2 H=15 status=cap time=20.00 nodes=232607 restarts=16 maxdepth=41 Bmoves=-1 deepest_m=82
+uni100_3 n=100 W=2 H=15 status=cap time=20.06 nodes=202514 restarts=15 maxdepth=48 Bmoves=-1 deepest_m=89
+uni100_4 n=100 W=2 H=15 status=cap time=20.10 nodes=226463 restarts=16 maxdepth=55 Bmoves=-1 deepest_m=91
+thin100_0 n=100 W=2 H=15 status=cap time=20.12 nodes=176914 restarts=15 maxdepth=54 Bmoves=-1 deepest_m=85
+thin100_1 n=100 W=2 H=15 status=cap time=20.07 nodes=190226 restarts=15 maxdepth=64 Bmoves=-1 deepest_m=87
+thin100_2 n=100 W=2 H=15 status=cap time=20.11 nodes=173319 restarts=14 maxdepth=60 Bmoves=-1 deepest_m=90
+thin100_3 n=100 W=2 H=15 status=cap time=20.13 nodes=156935 restarts=14 maxdepth=52 Bmoves=-1 deepest_m=91
+thin100_4 n=100 W=2 H=15 status=cap time=20.01 nodes=171271 restarts=14 maxdepth=66 Bmoves=-1 deepest_m=88
+leafy100_0 n=100 W=2 H=15 status=cap time=20.09 nodes=186130 restarts=15 maxdepth=51 Bmoves=-1 deepest_m=78
+leafy100_1 n=100 W=2 H=15 status=cap time=20.00 nodes=207634 restarts=15 maxdepth=41 Bmoves=-1 deepest_m=80
+leafy100_2 n=100 W=2 H=15 status=cap time=20.01 nodes=212754 restarts=15 maxdepth=43 Bmoves=-1 deepest_m=82
+leafy100_3 n=100 W=2 H=15 status=cap time=20.09 nodes=206610 restarts=15 maxdepth=46 Bmoves=-1 deepest_m=74
+leafy100_4 n=100 W=2 H=15 status=cap time=20.06 nodes=579637 restarts=20 maxdepth=43 Bmoves=-1 deepest_m=76

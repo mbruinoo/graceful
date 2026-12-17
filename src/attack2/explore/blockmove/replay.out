@@ -1,0 +1,10 @@
+chains/S_5_16_33.block.chain n=33 L=15 D=8 B=0 B-gaps all-crossing: [] OK
+chains/S_5_16_33.chain n=55 L=20 D=0 B=1 B-gaps all-crossing: [True] OK
+chains/S_5_20_26.block.chain n=26 L=12 D=6 B=0 B-gaps all-crossing: [] OK
+chains/S_5_20_26.chain n=52 L=12 D=6 B=1 B-gaps all-crossing: [True] OK
+chains/S_6_14_33.block.chain n=33 L=27 D=2 B=0 B-gaps all-crossing: [] OK
+chains/S_6_14_33.chain n=54 L=19 D=0 B=1 B-gaps all-crossing: [True] OK
+chains/S_6_15_32.block.chain n=32 L=16 D=7 B=0 B-gaps all-crossing: [] OK
+chains/S_6_15_32.chain n=54 L=20 D=0 B=1 B-gaps all-crossing: [True] OK
+chains/S_6_15_33.block.chain n=33 L=27 D=2 B=0 B-gaps all-crossing: [] OK
+chains/S_6_15_33.chain n=55 L=20 D=0 B=1 B-gaps all-crossing: [True] OK

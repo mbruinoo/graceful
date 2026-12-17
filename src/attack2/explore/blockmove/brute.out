@@ -1,0 +1,9 @@
+1 {'cases': 150, 'valid': 18, 'mismatch': 0, 'allcross_cases': 50, 'allcross_valid': 16, 'allcross_mismatch': 0}
+2 {'cases': 600, 'valid': 52, 'mismatch': 0, 'allcross_cases': 150, 'allcross_valid': 46, 'allcross_mismatch': 0}
+3 {'cases': 2000, 'valid': 136, 'mismatch': 0, 'allcross_cases': 400, 'allcross_valid': 118, 'allcross_mismatch': 0}
+4 {'cases': 9000, 'valid': 354, 'mismatch': 0, 'allcross_cases': 1000, 'allcross_valid': 282, 'allcross_mismatch': 0}
+5 {'cases': 42000, 'valid': 1012, 'mismatch': 0, 'allcross_cases': 2700, 'allcross_valid': 722, 'allcross_mismatch': 0}
+6 {'cases': 229600, 'valid': 3348, 'mismatch': 0, 'allcross_cases': 8050, 'allcross_valid': 2030, 'allcross_mismatch': 0}
+7 {'cases': 1353600, 'valid': 12558, 'mismatch': 0, 'allcross_cases': 26400, 'allcross_valid': 6182, 'allcross_mismatch': 0}
+8 {'cases': 9045000, 'valid': 54098, 'mismatch': 0, 'allcross_cases': 94050, 'allcross_valid': 20246, 'allcross_mismatch': 0}
+done 42.3 s

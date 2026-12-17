@@ -2479,3 +2479,11 @@ Next: (i) blockmove report -> own check -> README 15; (ii) second reading of NC2
 * Observation (n <= 10): restricted to placements of build level <= 2, the counts are 1,1,3,3,6 -- unchanged to n=9, two extra trees at n=10.
 * Observation (n <= 10): restricted to level 1 (one leaf at a time), 2,6,11,26,60 trees miss an orbit (2,6,14,42,119 orbits). So "0 anywhere" is not kept by one-leaf building alone; with two-leaf steps it nearly is.
 Next: name the two extra n=10 trees; check whether the missing orbit is always the far end of the pendant path.
+
+### (131) Block insertion (Move B): helper report collected and re-checked (17 Dec)
+Report: `src/attack2/explore/blockmove/REPORT.md` (one helper, not refereed).
+* Observation (the 5 trees): each of S(5,20,26), S(6,14,33), S(6,15,32), S(5,16,33), S(6,15,33) is built by L and D moves plus ONE block insertion whose block is the long leg. Chains in `blockmove/chains/`, replayed here.
+* Observation (m <= 8, b <= 4 by the helper; m <= 6, b <= 3 re-checked independently with `blockmove/owncheck.py`, 102,006 cases, 0 mismatches): inserting a graceful block of b vertices at gap g with one connector of length l is graceful exactly when the lengths not crossing g are {b,2b,..,kb} and l=(k+1)b. b=1 is Lemma IC. A derivation is in REPORT.md section 5; not refereed, so not Proved.
+* B reaches 6/24, 54/306, 442/3218, 2998/31252 of the stuck placements at m=7..10 (share falling).
+* Dead end: on random general trees at n=100, L+D+B (path blocks) builds 0/15, same as L+D; only spiders improve (5/5 against 2/5). B alone is not the third move for general trees.
+Next: referee the rule's derivation, then Lean; compare with thirdmove (transfer) on general trees at n=100.
