@@ -1,4 +1,8 @@
-# Non-crossing placements (17 Dec 2026) — status: argument written, awaiting referees
+# Non-crossing placements (17 Dec 2026)
+
+Status: Lemma NC and Corollary NC1 **Proved** (two independent referees, 17 Dec, found no gap; each also checked every statement by its own program for m <= 9). Corollary NC2: **Observation** (m <= 9); its argument below was completed from the referees' remarks and has not been re-refereed.
+
+"Cross" is symmetric: take the bracket that starts further left as [a,b].
 
 Setting. Labels 0..m on a line; a graceful placement has one bracket of each length 1..m and the brackets form a tree
 on the m+1 labels. Two brackets [a,b], [c,d] *cross* if a < c < b < d (they overlap without nesting and without
@@ -24,10 +28,19 @@ Both cannot hold: [1,m] and [0,m-1] cannot both be the bracket of length m-1. �
 (Induction on m with Lemma NC; the base m = 1 is the single bracket.)
 
 **Corollary NC2.** There are exactly 2^(m-1) non-crossing graceful placements on 0..m, and every one draws a
-caterpillar. (Count: each step of the build is one of two choices and, by the "exactly one" in Lemma NC, different
-choice sequences give different placements. Caterpillar: each new leaf is attached to the vertex at label 0 or the top
-label, which is the previous step's new leaf or the vertex it was attached to... see check; the claim "caterpillar"
-is verified by program for m <= 9 and the hand argument for it is NOT written here.)
+caterpillar.
+Argument (from the referees' remarks; not re-refereed).
+(i) Both end insertions keep the class. Left insertion: raise every label by 1, add label 0 joined to the top label
+m+1. Right insertion: add label m+1 joined to 0. The new bracket [0,m+1] contains every other bracket and meets them
+only at an end label, so nothing crosses; old lengths 1..m are kept and m+1 is added; a leaf is added to a tree.
+(ii) After a left insertion the old top bracket is [1,m+1], so the result is in case (a) of Lemma NC; after a right
+insertion it is [0,m], case (b). By the "exactly one" in Lemma NC the two results differ and the insertion is recovered
+from the result, so choice sequences and placements correspond one to one: 2^(m-1).
+(iii) Caterpillar. Invariant: T has a path P such that every vertex is on P or adjacent to P, the last edge of P is
+the top bracket {0,m}, and the last vertex of P is a leaf of T. Base m = 1. An end insertion adds a leaf v at an end
+x of the top bracket. If x is the last vertex of P, put P' = P + v. Otherwise x is next to last and the last vertex y
+is a leaf whose only neighbour is x; put P' = (P - y) + v. Either way the new top bracket {x,v} is the last edge of
+P' and v is a leaf. A tree with such a path is a caterpillar.
 
 Check by program (noncross.py, all graceful placements m <= 9): non-crossing count 2, 4, ..., 256 = 2^(m-1); all level 1;
 all caterpillars.
@@ -35,3 +48,5 @@ all caterpillars.
 Attribution: the two end insertions are the classical "sprouting" step that labels caterpillars (Rosa 1967; quoted as
 Stanton–Zarnke / Hrnčiar–Haviar in notes/papers_read_1.md, notes/papers_read_4.md). What may be ours is only the
 characterisation "non-crossing <=> built by end insertions" and the count; not checked against the literature.
+
+Referees (17 Dec): two independent readings, each with its own brute-force program for m <= 9 (graceful placements 1, 2, 4, 12, 40, 164, 752, 4020, 23576; non-crossing 2^(m-1); exactly one of (a)/(b) in every case). Literature: one referee's brief search found no source pairing graceful labellings with non-crossing drawings or the 2^(m-1) count; not a thorough search.

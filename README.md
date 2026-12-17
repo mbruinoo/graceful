@@ -2637,6 +2637,12 @@ Conjecture or Conjecture B.
 * *Proved: what freezes a bracket.* A bracket of length at least 2 with a leaf
   at one foot has no legal slide; a bracket of length 1 with a leaf foot has
   exactly one. An explicit two-element island exists for every `n ≥ 7`.
+* *Proved (Lemma NC, `src/attack2/explore/gog/NONCROSSING.md`): a placement with no two brackets crossing is built
+  one leaf at a time.* If no two brackets cross, then label 0 or label `m` is a leaf on the longest bracket, and
+  deleting it leaves a non-crossing graceful placement; so every such placement comes from the single edge by end
+  insertions (the classical sprouting step, Rosa 1967). *Observation (`m ≤ 9`, argument written, not re-refereed):*
+  there are exactly `2^(m−1)` of them and each draws a caterpillar. The converse fails: crossing placements can also be
+  built one leaf at a time (2,148 level-1 placements at `m = 9`, 256 non-crossing).
 * *Fails:* "every tree shape is drawn by a placement with no legal left
   slide" is false at `n = 4, 6, 8, 12` (one shape missing each time).
 * *Observation (`n ≤ 13`):* allowing two brackets to slide at once makes all

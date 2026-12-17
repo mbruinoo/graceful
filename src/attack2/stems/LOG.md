@@ -30,7 +30,7 @@ What is already known in the repo:
   Proxy: about 0.7% per run (measured 5-7 Dec), so 4% + 100 x 0.7% = 74%, leaving margin for chat turns outside scheduled runs. **RUN CAP: 100.**
   At the cap: disable the task, ask the author for a meter reading, and continue only if the reading is under 80%.
   Any reading at 85% or more: stop helpers and the task at once.
-  **Runs used this week: 1** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 2** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2465,3 +2465,10 @@ Stuck labellings: all 24 at m = 7 are in the main island; 20 of 306 (m = 8) and 
 LIVE FEED (author asked to watch runs as they happen, 17 Dec): page web/live.html, artifact https://claude.ai/artifact/RtBuSdoCysAd9DDT64HUwF, database collection "feed". In EVERY run, post an entry at each meaningful step with ArtifactData (action set, collection "feed", doc_id "e<ms>", data {ms: <date +%s%3N>, run: "<date, run n>", kind: start|step|result|dead|done, text: one plain sentence}). Post before starting a computation and when its result is read, not only at the end. No names or private details in entries.
 All findings and computations are already kept in one place: this LOG (chronological), README.md (statements and status), src/attack2/explore/*/REPORT.md (each unit's detail), web/ideas.html (the map).
 PROGRESS RELAY (author approved 17 Dec; budget: aim under $10/month, hard limit $20/month): Railway project "progress-relay" (private), service "relay" (one Bun file, tools/relay/index.ts, no stored data). Long searches pipe their output through `python3 tools/relay/relay_tail.py "<run name>"`; the author watches a private page. The address and the two tokens are NOT in the repo: they are Railway service variables (WRITE_TOKEN, VIEW_TOKEN) and in ~/.relay/env in the container; if the container was recycled, re-create ~/.relay/env from the Railway variables (list-variables) with RELAY_URL=https://<service domain>. Post counters and tree names only. Use it for any computation expected to run longer than about a minute.
+
+### (129) 2026-12-17 22:55 UTC, run 2 of 100: non-crossing lemma; block insertion handed to a helper; live relay
+Lemma NC (gog/NONCROSSING.md): no two brackets cross => label 0 or m is a leaf on the longest bracket and deleting it keeps the class; so non-crossing placements are exactly those built by end insertions (level 1). Two referees (opus, sonnet), each with its own program m <= 9: no gap in Lemma NC and NC1 -> **Proved**, README (Slides section list). NC2 (count 2^(m-1), caterpillars): gaps found in my first write-up; completed from their remarks; stays Observation m <= 9 until re-read.
+Helper blockmove (opus) running: Move B (block insertion at an all-crossing gap) on the five spiders, closure with L, D for m <= 9, random trees at 50/100, exact rule when not every bracket crosses.
+Helpers smallest_ld and thirdmove from earlier today: no hand-back yet.
+Infrastructure: relay page now draws the current tree and a progress bar from JSON lines; gog/levels.py emits them with LIVE=1.
+Next: (i) blockmove report -> own check -> README 15; (ii) second reading of NC2; (iii) stuck placements one slide / one transfer from buildable?; (iv) Van Bussel Conjecture 6 vs our zero-label atlas data; (v) update web/ideas.html each run.
