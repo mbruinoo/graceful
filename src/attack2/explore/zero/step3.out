@@ -1,0 +1,10 @@
+LD exception trees (all graceful, buildable) by n: {6: (1, 1), 7: (1, 1), 8: (3, 3), 9: (3, 3), 10: (4, 6)}
+   leaf-peel: buildable placements with 0 on a leaf: 4226; peeled placement also buildable: 4226
+LDP exception trees (all graceful, buildable) by n: {6: (1, 1), 7: (1, 1), 8: (3, 3), 9: (3, 3), 10: (4, 5)}
+   leaf-peel: buildable placements with 0 on a leaf: 4396; peeled placement also buildable: 4396
+LDPT exception trees (all graceful, buildable) by n: {6: (1, 1), 7: (1, 1), 8: (3, 3), 9: (3, 3), 10: (4, 4)}
+   leaf-peel: buildable placements with 0 on a leaf: 4702; peeled placement also buildable: 4702
+D(4,3): graceful placements with 0 or 9 on the middle vertex:
+  9 at middle; brackets [(2, 3), (1, 3), (3, 6), (0, 4), (0, 5), (3, 9), (0, 7), (0, 8), (0, 9)] | leaf sets removable keeping graceful, by size: [3, 5, 6, 7] | leading to an LDP-buildable one: [(3, (1, 4, 7)), (3, (1, 4, 8)), (3, (1, 5, 7))]
+  0 at middle; brackets [(6, 7), (6, 8), (3, 6), (5, 9), (4, 9), (0, 6), (2, 9), (1, 9), (0, 9)] | leaf sets removable keeping graceful, by size: [3, 5, 6, 7] | leading to an LDP-buildable one: [(3, (1, 2, 3)), (3, (1, 3, 4)), (3, (1, 3, 5))]
+count 2

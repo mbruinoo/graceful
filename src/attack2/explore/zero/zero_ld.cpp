@@ -5,7 +5,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef unsigned long long u64;
-int M; bool LIVE;
+int M; bool LIVE; bool TMOVE=getenv("TMOVE")!=0;   // TMOVE=1: the third column also allows T (three leaves at once)
 static inline u64 keyOf(const int*pos,int m){u64 k=0;for(int d=1;d<=m;d++)k|=(u64)pos[d]<<(4*(d-1));return k;}
 vector<unordered_set<u64>> LD, LDP;   // index m
 // remove vertex set S (bitmask) from placement (pos, m); return key or ~0
@@ -33,6 +33,7 @@ static void handle(){
     if(!ld&&m>2) for(int i=0;i<nl&&!ld;i++)for(int j=i+1;j<nl&&!ld;j++){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<lv[j]),2); if(q!=~0ULL){ if(LD[m-2].count(q)) ld=true; else if(LDP[m-2].count(q)) ldp=true; }}
     if(ld) ldp=true;
     if(!ldp&&m>2) for(int i=0;i<nl&&!ldp;i++){int x=adj[lv[i]][0]; if(adjn[x]==2){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<x),2); if(q!=~0ULL&&LDP[m-2].count(q)) ldp=true;}}
+    if(!ldp&&TMOVE&&m>3) for(int i=0;i<nl&&!ldp;i++)for(int j=i+1;j<nl&&!ldp;j++)for(int h=j+1;h<nl&&!ldp;h++){u64 q=removeS(pos,m,(1u<<lv[i])|(1u<<lv[j])|(1u<<lv[h]),3); if(q!=~0ULL&&LDP[m-3].count(q)) ldp=true;}
     u64 k=keyOf(pos,m); if(ld)LD[m].insert(k); if(ldp)LDP[m].insert(k);
     cntAll++; cntLD+=ld; cntLDP+=ldp;
     // tree key: rooted at centre(s)

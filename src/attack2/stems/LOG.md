@@ -30,7 +30,7 @@ What is already known in the repo:
   Proxy: about 0.7% per run (measured 5-7 Dec), so 4% + 100 x 0.7% = 74%, leaving margin for chat turns outside scheduled runs. **RUN CAP: 100.**
   At the cap: disable the task, ask the author for a meter reading, and continue only if the reading is under 80%.
   Any reading at 85% or more: stop helpers and the task at once.
-  **Runs used this week: 2** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 3** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2519,3 +2519,12 @@ Observation (all trees n <= 13): trees with a vertex orbit that cannot carry 0, 
 Observation (n = 10..13): the single extra L+D+P tree at each size is D'(4,3,L), L = 0,1,2,3 (two stars with 4 and 3 leaves joined through a centre, path of L edges at the centre); the missed vertex is the end of the path. D(4,3) passes Van Bussel's divisor rule (its centre carries 0 in some labelling) but in no buildable one.
 Extra L+D-only trees include the paths P12 and P13 (P repairs them).
 Next (step 3): why D(4,3)? List its labellings with 0 at the centre and see which move is missing; then the induction step by hand.
+
+### (136) Run 3, 17 Dec 23:55 UTC: four moves lose nothing for "0 on v" (n <= 13); leaf-peel holds for buildable
+No helpers launched this run (three collected earlier today, entries 131-133). Prior work index: `notes/INDEX.md` (`src/make_index.py`).
+* D(4,3) (n=10) has exactly one labelling (and its mirror) with 0 on the middle vertex: brackets (6,7),(6,8),(3,6),(5,9),(4,9),(0,6),(2,9),(1,9),(0,9). No one or two leaves and no pendant pair can be removed keeping it graceful; three leaves can (`zero/step3.py`, `step3.out`).
+* Move T = insert three leaves at once (no rule written yet; here it is "delete three leaves, close gaps, still graceful").
+* **Observation (all trees n <= 13, `TMOVE=1 ./zero_ld 12`, `zero/zero_ldpt_12.out`):** with L, D, P, T the set of vertex orbits that carry 0 in a buildable placement equals the set for all graceful placements, for every tree. Exception trees 1,1,3,3,4,5,9,9 = Van Bussel's D' only.
+* **Observation (m <= 9, each of LD, LDP, LDPT):** if a buildable placement has 0 on a leaf, deleting that leaf gives a buildable placement (4226/4226, 4396/4396, 4702/4702). The converse direction is an end insertion (an L move), so it is immediate.
+Candidate induction hypothesis H4: "every tree T and vertex v outside D' has an LDPT-buildable placement with 0 on v".
+Next: (i) write the exact rule for T (three-point stretch word, like IC2) and referee it with the P addendum; (ii) for H4, leaves are handled by leaf-peel; attack internal vertices: for v internal with 0, which move was last? tabulate the last move by (deg v, tree) at n <= 11; (iii) n = 14 run of zero_ld with TMOVE (needs ~73M placements; check memory first); (iv) literature check on P and T as moves.
