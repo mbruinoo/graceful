@@ -36,10 +36,11 @@ for m in range(2,M+1):
             if f: e[nm].add(roots[0]); e[nm].add(roots[m])
         if LIVE and time.time()-last[0]>0.6:
             last[0]=time.time()
-            print(json.dumps({'msg':'%d edges: %s'%(m,'built with pendant pair' if (ldp and not ld) else ('built' if ld else 'not built')),'done':n,'total':len(G),'edges':[[p,p+i+1,0 if ld else 1] for i,p in enumerate(pos)]}),flush=True)
+            print(json.dumps({'msg':'%d edges: %s'%(m,'built with pendant pair' if (ldp and not ld) else ('built' if ld else 'not built')),'done':n,'total':len(G),'cum':[cnt['LD'],cnt['LDP']-cnt['LD'],cnt['all']-cnt['LDP']],'legend':['built','built with pendant pair','not built'],'edges':[[p,p+i+1,0 if ld else 1] for i,p in enumerate(pos)]}),flush=True)
+    if LIVE: print(json.dumps({'msg':'%d edges: all checked'%m,'done':n,'total':len(G),'cum':[cnt['LD'],cnt['LDP']-cnt['LD'],cnt['all']-cnt['LDP']],'legend':['built','built with pendant pair','not built']}),flush=True); time.sleep(1.2)
     z={nm:(sum(1 for e in T.values() if e[nm]!=e['orb']),sum(len(e['orb']-e[nm]) for e in T.values())) for nm in ('all','LD','LDP')}
     print('m=%d placements=%d LD=%d LDP=%d | notLD=%d rescued by P=%d | stuck=%d of which LD=%d LDP=%d | trees=%d; trees missing a 0-orbit (trees,orbits): all=%s LD=%s LDP=%s'%(m,cnt['all'],cnt['LD'],cnt['LDP'],cnt['notLD'],cnt['notLD_resc'],cnt['stuck'],cnt['stuck_LD'],cnt['stuck_LDP'],len(T),z['all'],z['LD'],z['LDP']),flush=True)
     if m>=5:
         for k,e in T.items():
             if e['LDP']!=e['orb'] and e['all']==e['orb']: print('   extra tree (0-ubiquitous but not via LDP): example placement',e['ex'],'missing',len(e['orb']-e['LDP']),flush=True)
-if LIVE: print(json.dumps({'msg':'all sizes to %d edges'%M,'done':1,'total':1,'end':'done'}),flush=True)
+if LIVE: print(json.dumps({'msg':'%d edges: all checked'%M,'done':n,'total':len(G),'cum':[cnt['LD'],cnt['LDP']-cnt['LD'],cnt['all']-cnt['LDP']],'end':'done'}),flush=True)
