@@ -25,9 +25,10 @@ footer{color:var(--mut);font-size:13px;margin-top:14px;max-width:70ch}
 </style>
 <main>
 <h1>Slide graph</h1>
-<p class="lede">Each dot is one graceful labelling, drawn as brackets on a line. Two dots are joined when sliding a single bracket one step turns one into the other. Colour shows how the labelling can be built by adding leaves. Tap a dot to see its brackets; drag to rearrange. Tap a legend entry to make that group stand out.</p>
+<p class="lede">Each dot is one graceful labelling, drawn as brackets on a line. Two dots are joined when sliding a single bracket one step turns one into the other. Colour shows how the labelling can be built by adding leaves. In the layers layout, left to right is how far the brackets have slid from the star (far left) toward its mirror image (far right); the main island is on top and each small island has its own row underneath. Tap a dot to see its brackets; drag to rearrange. Tap a legend entry to make that group stand out.</p>
 <div class="bar">
  <span>Edges</span><span class="seg" id="msel"></span>
+ <span>Layout</span><span class="seg" id="lsel"><button data-l="layers" aria-pressed="true">layers</button><button data-l="tangle" aria-pressed="false">tangle</button></span>
  <span>Colour</span><span class="seg" id="csel"><button data-c="level" aria-pressed="true">build level</button><button data-c="tilt" aria-pressed="false">tilt</button></span>
 </div>
 <div class="legend" id="legend"></div>
@@ -40,7 +41,7 @@ footer{color:var(--mut);font-size:13px;margin-top:14px;max-width:70ch}
 const DATA=/*DATA*/null;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const LV={1:["--l1","one leaf at a time"],2:["--l2","needs two at once"],3:["--l3","needs three at once"],4:["--l4","needs four at once"],5:["--l5","needs five"],99:["--l99","cannot be built by adding leaves"]};
-let m=6,mode="level",sim,nodes,links,sel=null,tr=d3.zoomIdentity,focus=null;
+let m=6,mode="level",sim,nodes,links,sel=null,tr=d3.zoomIdentity,focus=null,layout="layers";
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;return r}
 function colour(n){if(mode=="level")return css(LV[n.l][0]);const t=Math.min(1,n.t/(m/5));return d3.interpolateTurbo(.12+.8*t)}
@@ -64,8 +65,14 @@ function show(n){sel=n;const svg=document.getElementById("pic");svg.textContent=
 function load(){const D=DATA[m];nodes=D.nodes.map(n=>({...n,links:0}));links=D.links.map(l=>({source:nodes[l[0]],target:nodes[l[1]]}));
  links.forEach(l=>{l.source.links++;l.target.links++});nodes.forEach(n=>n.star=n.p.every(q=>q==0));sel=null;focus=null;tr=d3.zoomIdentity;
  const r=size();if(sim)sim.stop();
- sim=d3.forceSimulation(nodes).force("link",d3.forceLink(links).distance(nodes.length>400?14:26).strength(.7)).force("charge",d3.forceManyBody().strength(nodes.length>400?-8:-40))
-  .force("x",d3.forceX(r.width/2).strength(nodes.length>400?.13:.06)).force("y",d3.forceY(r.height/2).strength(nodes.length>400?.17:.08)).on("tick",draw);
+ const cs=comp(nodes,links),star=nodes.find(n=>n.star),main=cs[nodes.indexOf(star)];const small=[...new Set(cs.filter(c=>c!==main))];
+ const mx=m*(m-1)/2,pad=26;nodes.forEach((n,i)=>{n.sum=n.p.reduce((a,b)=>a+b,0);n.lane=cs[i]===main?-1:small.indexOf(cs[i])});
+ const big=nodes.length>400,K=small.length,top=K?r.height*.66:r.height;
+ const laneY=n=>n.lane<0?top/2:top+12+(r.height-top-24)*(K>1?n.lane/(K-1):.5);
+ sim=d3.forceSimulation(nodes).force("link",d3.forceLink(links).distance(big?14:26).strength(layout=="layers"?.15:.7)).force("charge",d3.forceManyBody().strength(big?-8:-40));
+ if(layout=="layers")sim.force("x",d3.forceX(n=>pad+(r.width-2*pad)*n.sum/mx).strength(1)).force("y",d3.forceY(laneY).strength(n=>n.lane<0?.05:.6)).force("col",d3.forceCollide(big?3.4:6));
+ else sim.force("x",d3.forceX(r.width/2).strength(big?.13:.06)).force("y",d3.forceY(r.height/2).strength(big?.17:.08));
+ sim.on("tick",()=>{if(layout=="layers"&&K)for(const n of nodes)if(n.lane<0)n.y=Math.max(8,Math.min(top-10,n.y));draw()});
  legend();const iso=nodes.filter(n=>n.links==0).length;
  document.getElementById("foot").textContent=nodes.length+" labellings with "+m+" edges, "+links.length+" slides. "+(new Set(comp(nodes,links))).size+" islands. Build levels are an Observation computed for every labelling at these sizes.";
  document.getElementById("cap").textContent="Tap a dot.";document.getElementById("pic").textContent=""}
@@ -77,6 +84,7 @@ d3.select(cv).call(d3.drag().container(cv).subject(ev=>{const n=sim.find(...tr.i
 cv.addEventListener("click",ev=>{const n=pick(ev);if(n)show(n)});
 const ms=document.getElementById("msel");for(const k of Object.keys(DATA)){const b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",k==m);b.onclick=()=>{m=+k;[...ms.children].forEach(c=>c.setAttribute("aria-pressed",c===b));load()};ms.append(b)}
 document.querySelectorAll("#csel button").forEach(b=>b.onclick=()=>{mode=b.dataset.c;document.querySelectorAll("#csel button").forEach(c=>c.setAttribute("aria-pressed",c===b));legend();draw();if(sel)show(sel)});
+document.querySelectorAll("#lsel button").forEach(b=>b.onclick=()=>{layout=b.dataset.l;document.querySelectorAll("#lsel button").forEach(c=>c.setAttribute("aria-pressed",c===b));load()});
 addEventListener("resize",()=>{size();draw()});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{legend();draw()});
 load();
