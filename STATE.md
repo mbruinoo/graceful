@@ -27,8 +27,7 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
   covered at n ≤ 10" (truncated list, LOG 165).
 
 ## Running now
-* `leaflast/spider3all.py` → `leaflast/spider3all.out`: three-step certificate, legs shortest first, all 710 three-leg
-  spiders n ≤ 30. When done: read the TOTAL line, log, add to patterns, commit. (379 done, all "increasing order".)
+* Spider run finished: 710 of 710 three-leg spiders n ≤ 30 have the three-step certificate in increasing leg order (LOG 172).
 * No helpers are out. All four of today's helper reports are read, logged and committed: `notes/reusable_lemmas.md`,
   `lean/Parity.lean`, `explore/zerobuild/REPORT.md`, `explore/h5search/REPORT.md`.
 

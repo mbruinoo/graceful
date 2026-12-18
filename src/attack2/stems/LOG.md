@@ -2834,3 +2834,10 @@ Always legal: peel; a leaf hung on the 0 vertex at the top label.  Fraction of a
 0.95, 0.88, 0.79, 0.70, 0.60 at n=7..11.
 Searcher gives out between 30 and 50 vertices; single seed, no sweep speed-up, branch size capped at 8-20 -- all three
 are now known to matter ((166), (170)), so the large-size "undecided" counts say little.
+
+### (172) Three-leg spiders, centre at 0: the three-step certificate in increasing leg order (leaflast/spider3all.out, 18 Dec)
+Observation, all 710 three-leg spiders with n <= 30: the centre carries 0 in a placement built as zigzag on the shortest
+leg, then the middle leg inserted whole, then the longest leg inserted whole (CP-SAT finds each layer; `spider3all.py`).
+710 of 710 in that order; no spider needed another order; none failed.  Includes the eight spiders where the pinned-0
+L/D/P/T build Fails (167).  Expected before reading: all 710 (462 seen at the last check).  A hand rule for the two
+inserts is not written yet.
