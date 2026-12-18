@@ -2580,3 +2580,14 @@ Next: hand proof attempt for "deep, deg >= 3 => one leaf last" on the smallest c
 ### (143) 18 Dec: papers batch 8 (helper's reading, unrefereed)
 `notes/papers_read_8.md`: Younso, "Every sufficiently large tree is graceful" (hexagon:2612.01789v4, rev 1.5, 13 Dec 2026; by its own statement AI-developed, "No human verification or end-to-end formal proof is claimed", p. 79). Claim: some n0, non-effective. Compactness over four cases; builds on Dumas sec. 7. Helper checked the explicit gadgets by script (p. 6 join, B.3, E.1, F table: correct) but could not check the probabilistic core (Lemma 4, A.1, D.3, I, O, P); text has dangling cross-references (e.g. "Appendix D.2, sec. 3" absent). Side statements worth knowing: Lemma 5 (finitely many non-graceful trees per skeleton), Thm 11 (any vertex at 0 with span <= 2^312 s), Lemma 7 (many leaves at once). Nothing on adding a leaf with 0 fixed, nothing on Van Bussel's exceptions.
 Letzter-Pokrovskiy-Williams arXiv:2511.11331 (refereed): every large tree has >= (1-eps)n distinct differences.
+
+### (144) 18 Dec: mining the working labellings (deep vertices, n <= 11); meter reading
+Meter (author's screenshot, day 1 of 7): 8% of the weekly limit used. Author: "you're absolutely fine on usage".
+`zero/mine.py 10` -> `zero/mine.out`. For each deep (T,v) with a one-leaf-last placement, does SOME such placement have the shape? deg >= 3 pairs: 1, 2, 8, 23, 68 at n = 7..11. All Fail as universal statements:
+* whole build by one-leaf moves only: Fails, n = 9 (S(2,2,2,2) centre, and one more); 53 of 68 at n = 11. So the hypothesis cannot be "L-only".
+* neighbours of 0 are the largest labels: Fails, n = 7 (S(2,2,2)); 54 of 68 at n = 11.
+* last leaf has length <= 2: Fails, n = 9; 66 of 68 at n = 11.   * last leaf hangs on a neighbour of 0: Fails, n = 9; 65 of 68.
+* last leaf's label is above its parent's: Fails, n = 7; but 68 of 68 at n = 11.   * last leaf has length 1: Fails, n = 7.
+Predicted: "neighbours of 0 largest" would hold. Wrong.
+`zero/buildgif.py` -> `notes/figs/build_leaf_by_leaf.gif` (four random one-leaf builds with 0 fixed, 0 ending deep with >= 3 neighbours; n = 7, 10, 13, 13).
+Next: 8-vertex hand argument; look at the two n = 9 pairs with no L-only build (what replaces the leaf steps).
