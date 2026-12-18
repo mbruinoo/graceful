@@ -2637,3 +2637,12 @@ Hand argument (mine, not refereed): for the spider with j legs of 2 and 0 on the
 Looks like the same phenomenon as the dog-ears bound (README Theorem 23.1): wide spiders with short legs need long reaches. The right statement is then not a constant but "short relative to the tree", or a constant for trees of bounded degree at v. Gap-shape probe `zero/gapshape.py`: "the brackets missing the gap all touch 0" Fails at n = 9.
 Next: settle K = 3 at 10 legs; measure min K against deg v on random trees with a high-degree deep v; restate the rule.
 * (150, settled) `leaflast/one.out`: spider with 10 legs of 2, 0 on the centre, K = 3: infeasible (CP-SAT proof, 89 s); 4 works. **"A last leaf of length <= 3 always exists for deep v with deg >= 3" Fails; smallest known counterexample: the spider with 10 legs of 2 (n = 21).** Holds for all trees n <= 12 (entry 149). One solver's infeasibility proof, not independently re-checked.
+
+### (151) 18 Dec: "a whole branch last" (0 on v, delete one component of T - v, close gaps, remainder LDPT-buildable)
+`zero/branchlast.py 9` -> `zero/branchlast.out`; n = 11 summary in `zero/branchlast_11.out`. All (T,v) with deg v >= 2 that carry 0 at all.
+* Observation (all trees n <= 11): a branch can be added last for every such (T,v) except two: v = centre of [star with 2 leaves + two 2-legs] (n = 8) and [star with 4 leaves + two 2-legs] (n = 10). Counts at n = 11: deep deg 2: 335/335; deep deg >= 3: 68/68; leaf-neighbour deg 2: 286/286; deg >= 3: 433/433.
+* Bridges: 530 of 530 at n <= 11, INCLUDING the 11 two-star middles where no single leaf can come last. For a bridge the remainder is the other half with v as a leaf at 0 (the leaf-peel setting).
+* Both exceptions have a leaf last (entry 142). So "leaf last or branch last" has no counterexample at n <= 11 among vertices of degree >= 2 that carry 0.
+* The branch can be put on consecutive labels (a true block) in most but not all cases (deep deg >= 3 at n = 11: 61 of 68).
+Predicted: branch-last would work for most deg >= 3 and be irrelevant for bridges. Wrong way round: it is the missing bridge statement.
+Next: wide spiders (branch last with the general k-point rule, CP-SAT); the family of the two exceptions at n = 12, 14; write the skeleton H5: leaf v -> leaf-peel; deg v >= 2 -> a branch last, or a leaf last.

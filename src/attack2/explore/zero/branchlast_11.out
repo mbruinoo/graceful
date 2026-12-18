@@ -1,0 +1,6 @@
+      no branch-last (build): ((()())(())(())) []
+      no branch-last (build): ((()()()())(())(())) []
+n=11 deep deg2       pairs=335 | any:335 build:335 contig:310 contig+build:310 nonleaf-branch:335
+n=11 deep deg>=3     pairs=68 | any:68 build:68 contig:61 contig+build:58 nonleaf-branch:68
+n=11 leafnbr deg2    pairs=286 | any:286 build:286 contig:283 contig+build:283 nonleaf-branch:286
+n=11 leafnbr deg>=3  pairs=433 | any:433 build:433 contig:432 contig+build:432 nonleaf-branch:432
