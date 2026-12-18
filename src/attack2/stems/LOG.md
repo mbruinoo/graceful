@@ -2971,3 +2971,12 @@ inserts is not written yet.
   (1,2,3,4): labellings (6),(3,7),(9,1,8),(10,5,4,2) and (9),(8,5),(10,3,2),(4,6,1,7) refuse a leg of 5 (2 of 825; both
   accept 6).  Neither is buildable leg by leg in any leg order (`chk1234.py`; 43 of 825 are, in increasing order).  So
   the surviving candidate is about built placements: "buildable leg by leg" seems closed under adding a longer leg.
+
+### (182) Shrink test at n = 8 (author's playground idea, relayed by the efficiency session; 18 Dec)
+* Candidate: from an all-different placement with enough spare slots, single-dot moves that keep all brackets
+  different and never lengthen the line reach a graceful placement.  `explore/shrink/shrink.cpp` (C++ port of the
+  efficiency session's `src/shrink.py`; reproduces its n = 6, 7 counts).  n = 8, all 23 trees, reach/all by spare slots:
+  1: 121438/215652; 2: 1316288/1509508; 3: 6907894/6949952; 4: 24044312/24045752; 5: 67682752/67682752.
+* So "4 spare slots suffice" **Fails** at n = 8 (1440 stuck placements over 18 trees, e.g. 44 on the path); threshold
+  so far 2, 4, 4, 5 for n = 5..8.  Observation: 5 spare slots suffice for n <= 8.  The stuck fraction is tiny and falls
+  with slack.  Not run: n = 9 (about ten times larger); the variant that allows temporary lengthening.
