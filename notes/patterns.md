@@ -20,12 +20,14 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 | 11 | At 75 vertices, 0 on a bridge is the hardest kind to build (29 of 59 undecided at the short limit) and 0 on a deep vertex with three or more neighbours the easiest (14 of 51). | 221 attempts | same |
 | 12 | Builds at 75 vertices come after about 20 restarts of the search from scratch, not from one long search. | 7 of 7 | `zerolive/rerun75_part*.out` |
 
-| 13 | Among deep bridges up to 10 vertices, three hand constructions (block; doubling; doubling plus one leaf) cover everything except one two-star (6+1 leaves). | 34 block misses, 1 left | `zero/bridge4.out` |
+| 13 | Three hand shapes (block; dilation; dilation plus one leaf) cover most deep bridges: 120 of 123 at 10 vertices, 327 of 335 at 11, 864 of 884 at 12. An earlier line here said "all but one"; that came from a truncated list. | exhaustive n <= 12 | `zero/bridge4.out` |
 | 14 | Trees still undecided after the long rerun have 0 on a leaf, and build in seconds once the leaf is peeled off and 0 is held on its neighbour. | 2 of 2 | `zerolive/rerun75_part2*.out` |
 
 | 15 | New brackets land in the middle of the line and almost every bracket crosses the midpoint; the few short brackets sit in small bundles near the two ends. First noticed by the author watching the live view. | 1 search measured: 83% of inserts in the middle two fifths; 69 of 74 brackets cross the midpoint | `zerolive/frames_r75_9_bridge.jsonl` |
 
 | 16 | The hard two-star labellings are dilations: a small graceful tree with labels multiplied by d (2 at 7 vertices, 3 at 10), leaves on the remaining labels. Anick 2016, Lemma 1, proves the divisor structure for two-stars. | 2 by hand + his theorem | LOG 164 |
+
+| 17 | At 75 and 100 vertices the block shape exists for about 90% of random bridges, always with the large half as the block; when it does not, the small half plus the bridge has no labelling in which every bracket crosses one gap. | 3 of 3 failures, 5 of 5 successes checked | `doubling/blockbridge_all.out` |
 
 ## Questions these raise
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?

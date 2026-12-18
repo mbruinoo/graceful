@@ -2767,3 +2767,17 @@ Consequence for (159): the one labelling of the 6+1 two-star with 0 on the middl
 on 9: the path 3-0-2-1 with labels tripled, non-multiples of 3 hung from the top.  So "doubling" generalises to "dilate by
 d and hang leaves on the non-multiples, lengths = the non-multiples of d" (d=2 at n=7, d=3 at n=10); cf. Broersma-Hoede
 p. 190 generalised spiking.  With that, block / dilation / dilation + one leaf cover every deep bridge that carries 0, n <= 10.
+
+### (165) Block construction at scale; why it fails; corrected coverage at small sizes (18 Dec)
+CORRECTION to (159)/(164): "covers every deep bridge n <= 10 except one two-star" was wrong.  `bridge.out` printed only the
+first 12 misses per size and I read the list as complete.  Recomputed from the small-tree table (`zero/bridge5.py`,
+`bridge5.out`), deep bridges (two neighbours, neither a leaf) that carry 0, covered by block / dilation / dilation + leaf:
+n=7 7/7, n=8 15/15, n=9 48/48, n=10 120/123, n=11 327/335, n=12 864/884.  Block alone: 6, 13, 43, 107, 308, 812.
+The uncovered ones mostly have a half that is a vertex with two 2-legs, or stars on both sides.
+At scale (`doubling/blockbridge_all.out`, CP-SAT, 60 s per order): 75 vertices, block-shape labelling with 0 on the bridge
+found for 18 of 20 random bridges, proved impossible in that shape for 2; 100 vertices: see tally below.  It works with the
+large half as the block; with the small half as block it is impossible because the gap position g (the size of v's colour
+class in the other half + v) exceeds the block size.
+Why the failures fail (3 of 3 checked against the table, 5 of 5 successes checked the other way): the small half + v has no
+interlaced labelling with v a leaf at 0.  So: block works iff small side is interlaced at v and the big side can carry
+label g-1 at its root.

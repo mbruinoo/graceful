@@ -1,0 +1,37 @@
+n=7 deep bridges carrying 0: 7 | block 6 | block or dilation 7 | or dilation+leaf 7
+n=8 deep bridges carrying 0: 15 | block 13 | block or dilation 13 | or dilation+leaf 15
+n=9 deep bridges carrying 0: 48 | block 43 | block or dilation 48 | or dilation+leaf 48
+n=10 deep bridges carrying 0: 123 | block 107 | block or dilation 110 | or dilation+leaf 120
+     not covered: ((((())))((())(())))
+     not covered: (((()())())(()()()))
+     not covered: (((()())(()()))(()))
+n=11 deep bridges carrying 0: 335 | block 308 | block or dilation 327 | or dilation+leaf 327
+     not covered: (((((()))))((())(())))
+     not covered: ((((()))()())(((()))))
+     not covered: ((((())))((())(())()))
+     not covered: ((((())()))((())(())))
+     not covered: (((()())(()()))((())))
+     not covered: (((()())())((())(())))
+     not covered: (((())(())())((())()))
+     not covered: (((())(()))((())(())))
+n=12 deep bridges carrying 0: 884 | block 812 | block or dilation 812 | or dilation+leaf 864
+     not covered: (((((()()))))((())(())))
+     not covered: (((((()))))((())(())()))
+     not covered: (((((()))()))((())(())))
+     not covered: (((((()()()))))(()()()))
+     not covered: ((((()())())())((()())))
+     not covered: ((((())))((())(())(())))
+     not covered: ((((())(())))((())(())))
+     not covered: ((((())()()))((())(())))
+     not covered: ((((()))((())))(()()()))
+     not covered: ((((()())())())(()()()))
+     not covered: (((()())(()()))((()())))
+     not covered: (((()())(()))((())(())))
+     not covered: (((())(())(()))((())()))
+     not covered: (((())(())())((())(())))
+     not covered: (((()()))(()()()()()()))
+     not covered: (((()())())(()()()()()))
+     not covered: (((()()()())(()()))(()))
+     not covered: (((()()()())())(()()()))
+     not covered: (((()()())(()()()))(()))
+     not covered: (((()())(()()))(()()()))
