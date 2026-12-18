@@ -31,8 +31,9 @@ Round 1 tops out at 100 because all three dry-run seats reached 80 within five m
 reached 150 within eighteen. If a round's top tree turns out too hard for everyone, the round
 ends where the seats agree to stop, and that tree opens the next round.
 
-There is a safety stop of three hours per round. It is a limit on runaway compute, not a target,
-and the brief says so.
+Each round is capped at one hour (author, 18 Dec 2026). The cap is so the author can watch a round
+to its end, not a target; the brief says so, and the ladder is sized so that seats can finish well
+inside it. A tree still open at the cap is recorded as "stopped at the cap" and opens the next round.
 
 ## Three tables
 
