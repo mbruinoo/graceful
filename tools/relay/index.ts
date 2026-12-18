@@ -2,7 +2,7 @@
 // Nothing is stored on disk. Two secrets, both set as service variables, never in the code:
 //   WRITE_TOKEN  required (as "Authorization: Bearer ...") to post a line
 //   VIEW_TOKEN   part of the viewing address; anyone without it gets 404
-// A line may be plain text, or JSON {msg, done, total, end?, cum?:[counts per colour], legend?:[names], edges:[[u,v,highlight?],...]} to draw the current tree and a progress bar.
+// A line may be plain text, or JSON {msg, done, total, end?, keep? (card stays visible when quiet, until an end), cum?:[counts per colour], legend?:[names], edges:[[u,v,highlight?],...]} to draw the current tree and a progress bar.
 // Every other path answers 404. Lines are text only, capped in size and number.
 const W = Bun.env.WRITE_TOKEN ?? "", V = Bun.env.VIEW_TOKEN ?? "";
 const MAX_LINES = 400, MAX_LEN = 3000, MAX_VIEWERS = 6, MAX_PER_10S = 200;
@@ -50,8 +50,8 @@ function add(d){n++;let r=runs.get(d.run);if(!r){const b=document.createElement(
   const E={built:["Built (complete)","#1f7a4d"],done:["Check complete","#1f7a4d"],cap:["Stopped at the time cap, not decided","#c98a00"],stranded:["Exhausted: no build exists","#c0392b"],ended:["Run ended","#888"]}[j.end];
   if(!r.cum)r.f.style.background=E?E[1]:"#3b82c4";if(E)text=E[0]+(text?".  "+text:"")}
  else if(text=="finished")text="Run ended";
- r.end=!!(j&&j.end)||text=="Run ended";r.c.textContent=text;r.t=d.t;const x=document.createElement("div");x.textContent=new Date(d.t).toLocaleTimeString()+"  "+d.run+"  "+text;L.prepend(x);while(L.children.length>300)L.lastChild.remove()}
-function tick(){let fc=0;for(const r of runs.values()){const s=Math.round((Date.now()-r.t)/1000);const fin=r.end||s>1800;r.b.classList.toggle("fin",fin);if(fin)fc++;r.e.textContent=s<3?"updating now":s<120?s+" s ago":Math.round(s/60)+" min ago"}document.getElementById("fc").textContent=fc?"("+fc+" hidden or finished)":""}
+ r.end=!!(j&&j.end)||text=="Run ended";r.keep=!!(j&&j.keep)&&!r.end;r.c.textContent=text;r.t=d.t;const x=document.createElement("div");x.textContent=new Date(d.t).toLocaleTimeString()+"  "+d.run+"  "+text;L.prepend(x);while(L.children.length>300)L.lastChild.remove()}
+function tick(){let fc=0;for(const r of runs.values()){const s=Math.round((Date.now()-r.t)/1000);const fin=r.end||(!r.keep&&s>1800);r.b.classList.toggle("fin",fin);if(fin)fc++;r.e.textContent=s<3?"updating now":s<120?s+" s ago":Math.round(s/60)+" min ago"}document.getElementById("fc").textContent=fc?"("+fc+" hidden or finished)":""}
 const HF=document.getElementById("hf");HF.onchange=()=>R.classList.toggle("hf",HF.checked);R.classList.add("hf");
 setInterval(tick,1000);
 const es=new EventSource(location.pathname.replace(/\\/$/,"")+"/stream");
