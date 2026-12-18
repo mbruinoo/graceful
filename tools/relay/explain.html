@@ -20,6 +20,7 @@ main{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-co
 .rw{color:var(--bad)}
 .cn.hy{background:#ffe98a}
 .n.ring.hi circle{fill:#ffe98a}
+.n.md text{font-size:14px}.el.es{font-size:13px;stroke-width:5px}.fl.fs{font-size:14px}
 .fl{font-size:21px;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .hl{background:#ffe98a;font-weight:700;padding:0 4px}
 .el.hl{stroke:#ffe98a;font-weight:700}
@@ -118,7 +119,8 @@ const MAIN="abcdefghi".split(""),T6N="abcdef".split(""),BIGN="abcdefjklmnopq".sp
 const T6=["ab","ac","ad","be","bf"],EX=["cg","gh","di"],LP=["cd","ef","gd"],BG=["cj","ck","dl","lm","en","fo","op","jq"],PE=["ab","ac","ad","be"];
 const MILES={ab:12,ac:7,ad:9,be:5,bf:8,cg:6,gh:4,di:11,cd:3,ef:6,gd:10};
 const L6={a:6,b:1,c:3,d:4,e:2,f:5},LB={a:5,b:1,c:3,d:4,e:2,f:6};
-const KIND={dot:9,bolt:13,ring:17,sm:10};
+const KIND={dot:9,bolt:13,ring:17,sm:10,md:13};
+const BIGL={a:14,b:1,c:2,d:8,e:12,f:9,j:11,k:7,l:5,m:6,n:10,o:13,p:3,q:4},BIGA={...BIGL,a:1,b:14,f:3,p:9};
 const nodes={},edges={};let concl=true,fly=null,coE=false,exOn=false,ex3=false,alpha=0,LEN=74,drag=null,cur="",cfg={},timers=[],playLab={a:"",b:"",c:"",d:"",e:""},dropLab={};
 const START={a:[320,250],b:[215,225],e:[130,165],f:[125,290],c:[410,195],d:[415,320],g:[495,250],h:[560,170],i:[395,420]};
 "abcdefghijklmnopq".split("").forEach((id,i)=>{const p={id,x:(START[id]||[300,250])[0],y:(START[id]||[300,250])[1],vx:0,vy:0,f:false,live:false,r:9,rT:9,kind:"dot",txt:"",tw:null};
@@ -142,13 +144,13 @@ function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(
 function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const e of E){e.d=live(e)&&e.lab&&!cfg.dist?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
  for(const e of E){const lp=live(e)&&!!cfg.loops&&onLoop(e);if(lp)loopy=true;const red=lp||(live(e)&&e.d!==null&&cnt[e.d]>1&&!(cfg.nored&&!concl)),tx=cfg.dist?MILES[e.k]:e.d;
   e.p.setAttribute("class","e"+(live(e)?"":" off")+(red?" red":"")+(cfg.roads&&ROUTE[e.k]?" thick":""));
-  e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":"")+(cfg.only==e.k?" hl":""));if(tx!=null)e.t.textContent=tx}
+  e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":"")+(cfg.only==e.k?" hl":"")+(cfg.kind=="md"?" es":""));if(tx!=null)e.t.textContent=tx}
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
- for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.ends&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
-  p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":"")+(cfg.hi&&cfg.hi.includes(p.id)?" hi":""));if(p.txt!=="")p.t.textContent=p.txt}
+ for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm"||p.kind=="md",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.ends&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
+  p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":"")+(cfg.hi&&cfg.hi.includes(p.id)?" hi":"")+(p.kind=="md"?" md":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));$("late2").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&exOn));$("late3").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&ex3));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt,cfg.nored&&!concl,cfg.only?edges[cfg.only].d:0);let c=cfg.roads?RSUM:cfg.cap||"";if(cfg.nored&&concl)c="Not graceful";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
+ if(!cfg.bench){used(cfg.used||0,cnt,cfg.nored&&!concl,cfg.only?edges[cfg.only].d:0);let c=cfg.roads?RSUM:cfg.cap||"";if(cfg.nored&&concl)c="Not graceful";if(cfg.capOk)c=BIGN.every(id=>nodes[id].txt!=="")&&!Object.values(cnt).some(x=>x>1)?cfg.capOk:"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
 function used(m,cnt,plain,hl){const U=$("used");U.className=m?"":"off";U.textContent="";if(!m)return;const l=document.createElement("span");l.className="lb";l.textContent="Edges:";U.append(l);
  for(let i=1;i<=m;i++){const s=document.createElement("span"),c=cnt[i]||0,t=document.createElement("b");s.className="ce"+(c>1&&!plain?" red":"");if(c){t.textContent=i;if(i===hl)t.className="hl";s.append(t)}U.append(s)}}
 function nline(on){const N=$("nl");N.textContent="";if(!on)return;N.append("Nodes: ");for(let v=1;v<=6;v++){const s=document.createElement("span");s.className="cn";s.textContent=v;s.style.visibility=cur!="nodes"||T6N.some(id=>L6[id]==v&&nodes[id].txt!=="")?"":"hidden";N.append(s)}}
@@ -157,7 +159,7 @@ const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ri
 const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
  tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6n,labs:L6},edges:{...t6n,labs:L6,elab:1,used:5,only:"bf"},rest:{...t6n,labs:L6,elab:1,used:5},graceful:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
  swap:{...t6n,labs:LB,used:5,hi:"af"},recalc:{...t6n,labs:LB,elab:1,used:5,nored:1},bad:{...t6n,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
- big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
+ big:{N:BIGN,E:T6.concat(BG),kind:"md",len:64,labs:BIGL,elab:1,capOk:"A graceful tree"},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
 SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","big","big2","play","drop","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
@@ -174,16 +176,18 @@ function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==OR
  exOn=ex3=name=="edges"&&!staged;concl=true;
  if(staged){
   if(name=="tree")LP.forEach((k,i)=>{edges[k].on=true;later(500+700*i,()=>{edges[k].on=false;alpha=Math.max(alpha,.5)})});
-  if(name=="swap"){for(const id of["a","f"])nodes[id].txt=String(L6[id]);later(1000,()=>{const mkf=(a,b,sd)=>{const el=mk("text","fl",gC);el.textContent=L6[a];return{el,a:nodes[a],b:nodes[b],sd}};fly={t0:performance.now(),items:[mkf("a","f",1),mkf("f","a",-1)]};nodes.a.txt=nodes.f.txt=""})}
+  if(name=="swap"){for(const id of["a","f"])nodes[id].txt=String(L6[id]);later(1000,()=>swapFly("a","f"))}
   if(name=="recalc"){concl=false;later(5600,()=>{concl=true})}
   if(name=="recalc")["be","ad","ac","ab","bf"].forEach((k,i)=>{edges[k].lab=false;later(800+800*i,()=>{edges[k].lab=true})});
   if(name=="nodes")for(const id of T6N){nodes[id].txt="";later(400+450*(L6[id]-1),()=>{nodes[id].txt=String(L6[id])})}
   if(name=="edges"){edges.bf.lab=false;later(1800,()=>{exOn=true;edges.bf.lab=true});later(3200,()=>{ex3=true})}
   if(name=="rest")["be","ad","ac","ab"].forEach((k,i)=>{edges[k].lab=false;later(600+900*i,()=>{edges[k].lab=true})});
-  if(name=="big")fresh.forEach((p,i)=>{p.live=false;later(200+170*i,()=>{p.live=true;alpha=Math.max(alpha,.5)})});
+  if(name=="big"){fresh.forEach((p,i)=>{p.live=false;later(200+170*i,()=>{p.live=true;alpha=Math.max(alpha,.5)})});for(const id of BIGN)nodes[id].txt="";
+   later(2600,()=>{for(const id of BIGN)nodes[id].txt=String(BIGA[id])});later(5200,()=>swapFly("a","b"));later(8200,()=>swapFly("f","p"))}
   if(name=="drop"){const t0=performance.now();for(const id of PLAYN){const p=nodes[id];p.tw={x0:p.x,y0:p.y,t0}}for(const k of PE){edges[k].arcT=0;later(950,()=>{edges[k].arcT=1})}}}
  if(!cfg.drop&&(was.drop||was.bench||was.chart||fresh.length||was.N!==cfg.N||was.len!==cfg.len||was.kind!==cfg.kind))alpha=Math.max(alpha,was.drop?1:.6);
  refresh()}
+function swapFly(x,y){const mkf=(a,b,sd)=>{const el=mk("text","fl"+(cfg.kind=="md"?" fs":""),gC);el.textContent=nodes[a].txt;return{el,a:nodes[a],b:nodes[b],sd,txt:nodes[a].txt}};fly={t0:performance.now(),items:[mkf(x,y,1),mkf(y,x,-1)]};nodes[x].txt=nodes[y].txt=""}
 function lineX(s){return 90+(s-1)*105}
 function fall(u){if(u<.7){const v=u/.7;return v*v}const v=(u-.7)/.3;return 1-.5*v*(1-v)}
 function arcPath(ax,ay,bx,by,t,cap){if(ax>bx){let q=ax;ax=bx;bx=q;q=ay;ay=by;by=q}const dx=bx-ax,dy=by-ay,r=Math.hypot(dx,dy)/2,h=t*Math.min(cap,r*.85);
@@ -197,7 +201,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now();
  if(cfg.co&&cn){cx/=cn;cy/=cn;const p=nodes.i;let dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;at(co.n.l,{x1:p.x+dx*14,y1:p.y+dy*14,x2:p.x+dx*30,y2:p.y+dy*30});at(co.n.t,{x:clamp(p.x+dx*52,30,570),y:p.y+dy*44});
   const e=edges.ab,mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2;let nx=-(e.b.y-e.a.y),ny=e.b.x-e.a.x;d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}at(co.e.l,{x1:mx+nx*5,y1:my+ny*5,x2:mx+nx*24,y2:my+ny*24});at(co.e.t,{x:mx+nx*46,y:my+ny*38})}
  if(fly){const u=(now-fly.t0)/1300,w=sm(u);for(const i of fly.items){const dx=i.b.x-i.a.x,dy=i.b.y-i.a.y,d=Math.hypot(dx,dy)||1,h=Math.sin(Math.PI*w)*34*i.sd;at(i.el,{x:i.a.x+dx*w-dy/d*h,y:i.a.y+dy*w+dx/d*h})}
-  if(u>=1){fly.items.forEach(i=>i.el.remove());fly=null;nodes.a.txt=String(LB.a);nodes.f.txt=String(LB.f);refresh()}}
+  if(u>=1){for(const i of fly.items){i.el.remove();i.b.txt=i.txt}fly=null;refresh()}}
  if(cfg.play)for(const id of PLAYN){const s=ins[id].style;s.left=nodes[id].x/W*100+"%";s.top=nodes[id].y/H*100+"%"}}
 const ins={};for(const id of PLAYN){const i=document.createElement("input");i.inputMode="numeric";i.maxLength=1;i.setAttribute("aria-label","number for this node");i.addEventListener("input",()=>{playLab[id]=i.value.trim();nodes[id].txt=playLab[id];refresh()});$("ins").append(i);ins[id]=i}
 new ResizeObserver(()=>$("stage").style.setProperty("--k",$("stage").clientWidth/W)).observe($("stage"));
