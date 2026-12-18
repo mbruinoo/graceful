@@ -12,22 +12,28 @@ svg{width:100%;height:auto;display:block}#line{touch-action:none;user-select:non
 .mk{font:600 15px ui-monospace,monospace;text-anchor:middle;cursor:pointer}.mk.sq{fill:#2e9e68}.mk.bad{fill:#d0453a;opacity:.6}.mk.ins{fill:currentColor;opacity:.4}
 .te{stroke-width:2.4}.te.ok{stroke:#2e9e68}.te.no{stroke:#d0453a}.tn{font:12px ui-monospace,monospace;fill:currentColor;opacity:.8}
 #msg{font:600 14px system-ui;margin:6px 0;min-height:20px}#msg.ok{color:#2e9e68}#msg.no{color:#d0453a}
-.node.hit{fill:#d0453a}.ghost{fill:none;stroke:#c98a00;stroke-width:2.5;stroke-dasharray:5 4}.ch{display:inline-block;font:12px ui-monospace,monospace;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:9px;padding:0 7px;margin:2px 3px 0 0;opacity:.55}.ch.ok{border-color:#2e9e68;color:#2e9e68;opacity:1}.ch.no{border-color:#d0453a;color:#fff;background:#d0453a;opacity:1}</style></head><body>
+.node.hit{fill:#d0453a}.ghost{fill:none;stroke:#c98a00;stroke-width:2.5;stroke-dasharray:5 4}.ch{display:inline-block;font:12px ui-monospace,monospace;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:9px;padding:0 7px;margin:2px 3px 0 0;opacity:.55}.ch.ok{border-color:#2e9e68;color:#2e9e68;opacity:1}.ch.no{border-color:#d0453a;color:#fff;background:#d0453a;opacity:1}.rd{color:#d0453a}#rlog{font:12px ui-monospace,monospace;white-space:pre-wrap;max-height:240px;overflow:auto;margin:4px 0}</style></head><body>
 <h1>Tree on the floor</h1>
 <div class="sub">A tree dropped onto a line. Each edge becomes a bracket whose number is the distance between its two ends. Drag a dot to another slot (dropping on a taken slot swaps; dragging past either end of the line opens a new slot there). The tree is graceful when the line has no spare slots and every bracket has a different number.</div>
 <div class="ctl"><label>Tree <select id="shape"><option value="rand">random</option><option value="path">path</option><option value="star">star</option><option value="spider">spider</option><option value="cat">caterpillar</option><option value="bin">binary</option></select></label>
 <label>dots <input type="range" id="n" min="4" max="16" value="9"> <span id="nv">9</span></label>
 <label id="legl">legs <input type="number" id="legs" min="2" max="8" value="3" style="width:44px"></label>
 <label>Rule <select id="rule"><option value="line">distance on a line (graceful)</option><option value="circle">distance around a circle</option></select></label></div>
-<div class="ctl"><button id="bdrop">Drop it again</button><button id="bloose">Stretch: lay it out loose</button><button id="bsq">Squeeze out spare slots</button><button id="bsolve">Show one answer</button><label><input type="checkbox" id="lock"> Lock the brackets and swivel</label><button id="bcopy">Copy link to this position</button></div>
+<div class="ctl"><button id="bdrop">Drop it again</button><button id="bloose">Stretch: lay it out loose</button><button id="bsq">Squeeze out spare slots</button><button id="bsolve">Show one answer</button><label><input type="checkbox" id="lock"> Lock the brackets and swivel</label><button id="bcopy">Copy link to this position</button><button id="brec"><span class="rd">●</span><span> Record</span></button></div>
 <div id="msg"></div>
 <div class="box"><div class="cap">On the floor: drag the dots</div><svg id="line" viewBox="0 0 1000 330"></svg></div>
 <div class="box"><div class="cap">Bracket numbers in use</div><div id="ledger"></div></div>
 <div class="box"><div class="cap">The same tree as an object (letters match; small numbers are the slots)</div><svg id="tree"></svg></div>
+<div class="box" id="recbox" hidden><div class="cap">Recording: every decision, with the line after it (letters in slot order, a dot for an empty slot)</div><pre id="rlog"></pre><button id="rcopy">Copy log</button> <button id="rclear">Clear</button></div>
 <div class="sub" id="note"></div>
 <script>
 const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),AX=250,AB="ABCDEFGHIJKLMNOP";
 let n=9,m=8,E=[],pos=[],K=8,rule="line",drag=null,orig=null,extra="",lock=false,anim=null,ghost=null;
+let rec=[],recOn=false,rn=0;const NL=String.fromCharCode(10);
+function href(){return location.origin+location.pathname+enc()}
+function snap(){const by={};pos.forEach((p,v)=>{by[p]=(by[p]||"")+AB[v]});let s="";for(let i=0;i<=K;i++)s+=by[i]?(by[i].length>1?"("+by[i]+")":by[i]):".";const st=stats(pos,K);return s+"   ["+E.map(e=>AB[e[0]]+AB[e[1]]+"="+len(e,pos,K)).join(" ")+"]   "+(st.cl?st.cl+" clash"+(st.cl>1?"es":""):"all different")+", "+(K-K0())+" spare"}
+function showLog(){$("rlog").textContent=rec.join(NL);$("rlog").scrollTop=1e6}
+function log(t){if(!recOn)return;rn++;rec.push(rn+". "+t+NL+"     "+snap());showLog()}
 function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e}
 function mk(){E=[];const sh=$("shape").value,add=(a,b)=>E.push([a,b]);n=+$("n").value;m=n-1;
  if(sh=="path")for(let i=1;i<n;i++)add(i-1,i);
@@ -62,8 +68,8 @@ function U(){return 940/K}
 function nb(){const a=[];for(let i=0;i<n;i++)a.push([]);for(const e of E){a[e[0]].push(e[1]);a[e[1]].push(e[0])}return a}
 function flip(v,w){const a=nb(),c={},stk=[v];c[v]=1;while(stk.length){const x=stk.pop();for(const y of a[x])if(!c[y]&&!(x==v&&y==w)){c[y]=1;stk.push(y)}}
  const from=pos.slice(),to=pos.map((p,i)=>c[i]?2*pos[w]-p:p),all=from.concat(to),lo=Math.min.apply(null,all);
- anim={c,pw:pos[w]-lo,from:from.map(p=>p-lo),t0:performance.now(),K:Math.max.apply(null,all)-lo};pos=to.map(p=>p-lo);extra="";requestAnimationFrame(step)}
-function step(){if(!anim)return;if(performance.now()-anim.t0<420){render();requestAnimationFrame(step)}else{anim=null;const lo=Math.min.apply(null,pos);pos=pos.map(p=>p-lo);K=Math.max(m,Math.max.apply(null,pos));render()}}
+ anim={c,pw:pos[w]-lo,from:from.map(p=>p-lo),t0:performance.now(),K:Math.max.apply(null,all)-lo};pos=to.map(p=>p-lo);extra="";const cr=[];for(let i=0;i<n;i++)if(c[i]&&i!=v)cr.push(AB[i]);anim.tx="swivel "+AB[v]+" over "+AB[w]+(cr.length?" (carrying "+cr.join("")+")":"");requestAnimationFrame(step)}
+function step(){if(!anim)return;if(performance.now()-anim.t0<420){render();requestAnimationFrame(step)}else{const tx=anim.tx;anim=null;const lo=Math.min.apply(null,pos);pos=pos.map(p=>p-lo);K=Math.max(m,Math.max.apply(null,pos));log(tx);render()}}
 function render(){const S=$("line"),Kd=anim?anim.K:K,u=940/Kd,X=s=>30+s*u,st=stats(pos,K),occ={};pos.forEach((p,v)=>occ[p]=v);S.replaceChildren();
  S.append(el("line",{x1:18,x2:982,y1:AX,y2:AX,class:"axis"}));
  let ez=0;if(anim){ez=Math.min(1,(performance.now()-anim.t0)/420);ez=ez*ez*(3-2*ez)}
@@ -76,8 +82,8 @@ function render(){const S=$("line"),Kd=anim?anim.K:K,u=940/Kd,X=s=>30+s*u,st=sta
  const line=rule=="line";
  for(let s=0;s<=Kd;s++){if(Kd<=32||s%5==0)S.append(el("text",{x:X(s),y:AX+36,class:"tk"},s));
   if(occ[s]===undefined){S.append(el("circle",{cx:X(s),cy:AX,r:4,class:"hole"}));
-   if(line&&K>m&&!drag&&!lock&&!anim){const safe=stats(cut(s),K-1).cl<=st.cl&&true,good=stats(cut(s),K-1).cl==0,q=el("text",{x:X(s),y:AX+60,class:"mk "+(good?"sq":"bad")},"x");q.onclick=()=>{pos=cut(s);K--;extra="";render()};S.append(q)}}}
- if(line&&K<60&&!drag&&!lock&&!anim)for(let g=0;g<=K+1;g++){const q=el("text",{x:X(g)-u/2,y:AX+60,class:"mk ins"},"+");q.onclick=()=>{pos=pos.map(p=>p>=g?p+1:p);K++;extra="";render()};S.append(q)}
+   if(line&&K>m&&!drag&&!lock&&!anim){const safe=stats(cut(s),K-1).cl<=st.cl&&true,good=stats(cut(s),K-1).cl==0,q=el("text",{x:X(s),y:AX+60,class:"mk "+(good?"sq":"bad")},"x");q.onclick=()=>{pos=cut(s);K--;extra="";log("remove empty slot "+s);render()};S.append(q)}}}
+ if(line&&K<60&&!drag&&!lock&&!anim)for(let g=0;g<=K+1;g++){const q=el("text",{x:X(g)-u/2,y:AX+60,class:"mk ins"},"+");q.onclick=()=>{pos=pos.map(p=>p>=g?p+1:p);K++;extra="";log("add an empty slot at "+g);render()};S.append(q)}
  const R=Math.max(7,Math.min(15,u*.45));
  const seen={};let coll=0;
  pos.forEach((p,v)=>{const q=P(v);let k=0;if(!anim){k=seen[p]||0;seen[p]=k+1;if(k)coll++}const cy=q[1]-k*R*1.8;S.append(el("circle",{cx:q[0],cy:cy,r:R,class:"node"+(drag&&drag.v==v?" dr":"")+(k?" hit":"")}));S.append(el("text",{x:q[0],y:cy+4.5,class:"nl"},AB[v]))});
@@ -102,17 +108,20 @@ function tree(st){const T=$("tree"),t=order(),ch=[],y=[];T.replaceChildren();for
 const S=$("line");function pt(ev){const r=S.getBoundingClientRect();return[(ev.clientX-r.left)*1000/r.width,(ev.clientY-r.top)*330/r.height]}
 S.addEventListener("pointerdown",ev=>{if(anim)return;const p=pt(ev),u=U();let v=-1,bd=30;const sn={},RR=Math.max(7,Math.min(15,u*.45));pos.forEach((q,i)=>{const k=sn[q]||0;sn[q]=k+1;const d=Math.hypot(30+q*u-p[0],AX-k*RR*1.8-p[1]);if(d<bd){bd=d;v=i}});if(v<0)return;if(lock){drag={v,lock:1};ghost=null;S.setPointerCapture(ev.pointerId);render();ev.preventDefault();return}drag={v};orig=pos.slice();extra="";S.setPointerCapture(ev.pointerId);render();ev.preventDefault()});
 S.addEventListener("pointermove",ev=>{if(!drag)return;if(drag.lock){const x=(pt(ev)[0]-30)/U(),v=drag.v;let best=Math.abs(x-pos[v]),g=null;for(const w of nb()[v]){const c=2*pos[w]-pos[v],d=Math.abs(x-c);if(d<best){best=d;g={s:c,w}}}ghost=g;render();return}const p=pt(ev),sf=(p[0]-30)/U(),ext=rule!="line"||K>=60?0:p[0]<14?-1:p[0]>986?1:0,s=ext<0?-1:ext>0?K+1:Math.max(0,Math.min(K,Math.round(sf)));if(s==pos[drag.v])return;drag.ext=ext;pos=orig.slice();const w=orig.indexOf(s);if(w>=0&&w!=drag.v)pos[w]=orig[drag.v];pos[drag.v]=s;render()});
-const up=()=>{if(drag){const d=drag,g=ghost;drag=null;ghost=null;if(d.lock&&g)flip(d.v,g.w);else{if(d.ext){if(d.ext<0)pos=pos.map(p=>p+1);K++;extra="Opened a new slot at the "+(d.ext<0?"left":"right")+" end."}render()}}};S.addEventListener("pointerup",up);S.addEventListener("pointercancel",up);
+const up=()=>{if(drag){const d=drag,g=ghost;drag=null;ghost=null;if(d.lock&&g)flip(d.v,g.w);else{const a=orig[d.v],sw=orig.indexOf(pos[d.v]);if(d.ext){if(d.ext<0)pos=pos.map(p=>p+1);K++;extra="Opened a new slot at the "+(d.ext<0?"left":"right")+" end.";log("drag "+AB[d.v]+" from slot "+a+" past the "+(d.ext<0?"left":"right")+" end (new slot opened)")}else if(pos[d.v]!=a)log(sw>=0&&sw!=d.v?"swap "+AB[d.v]+" (slot "+a+") with "+AB[sw]+" (slot "+pos[d.v]+")":"move "+AB[d.v]+" from slot "+a+" to empty slot "+pos[d.v]);render()}}};S.addEventListener("pointerup",up);S.addEventListener("pointercancel",up);
 let ready=false;
 function enc(){return "#e="+E.map(e=>e[0]+"-"+e[1]).join(".")+"&p="+pos.join(".")+"&k="+K+(rule=="circle"?"&r=c":"")+(lock?"&l=1":"")}
 function load(){const h={};for(const kv of location.hash.slice(1).split("&")){const i=kv.indexOf("=");if(i>0)h[kv.slice(0,i)]=kv.slice(i+1)}if(!h.e||!h.p)return false;
  const ok=x=>Number.isInteger(x)&&x>=0,p=h.p.split(".").map(Number),e=h.e.split(".").map(q=>q.split("-").map(Number)),N=p.length,k=Math.max(+h.k||0,Math.max.apply(null,p));
  if(N<2||N>16||e.length!=N-1||!p.every(x=>ok(x)&&x<=400)||!e.every(q=>q.length==2&&ok(q[0])&&ok(q[1])&&q[0]<N&&q[1]<N&&q[0]!=q[1]))return false;
  const a=[],sn={0:1},st=[0];let c=1;for(let i=0;i<N;i++)a.push([]);for(const q of e){a[q[0]].push(q[1]);a[q[1]].push(q[0])}while(st.length)for(const y of a[st.pop()])if(!sn[y]){sn[y]=1;c++;st.push(y)}if(c!=N)return false;
- n=N;m=N-1;E=e;pos=p;K=Math.max(k,m);rule=h.r=="c"?"circle":"line";lock=h.l=="1"&&rule=="line";$("rule").value=rule;$("lock").checked=lock;$("n").value=Math.max(4,n);$("nv").textContent=n;$("legl").style.display=$("shape").value=="spider"?"":"none";extra="Loaded this position from the link.";render();return true}
+ n=N;m=N-1;E=e;pos=p;K=Math.max(k,m);rule=h.r=="c"?"circle":"line";lock=h.l=="1"&&rule=="line";$("rule").value=rule;$("lock").checked=lock;$("n").value=Math.max(4,n);$("nv").textContent=n;$("legl").style.display=$("shape").value=="spider"?"":"none";extra="Loaded this position from the link.";log("loaded a link: "+href());render();return true}
 function fresh(){$("nv").textContent=$("n").value;$("legl").style.display=$("shape").value=="spider"?"":"none";mk();drop()}
-$("shape").onchange=fresh;$("n").oninput=fresh;$("legs").onchange=fresh;$("rule").onchange=()=>{rule=$("rule").value;if(rule=="circle"){lock=false;$("lock").checked=false}drop()};$("lock").onchange=()=>{lock=$("lock").checked;if(lock&&rule!="line"){rule="line";$("rule").value="line";K=Math.max(m,Math.max.apply(null,pos))}render()};
-$("bdrop").onclick=()=>{if($("shape").value=="rand")mk();drop()};$("bloose").onclick=loose;$("bsq").onclick=squeezeAll;$("bsolve").onclick=solve;
+const fr=()=>{fresh();log("new tree ("+$("shape").value+", "+n+" dots): "+E.map(e=>AB[e[0]]+"-"+AB[e[1]]).join(" "))};$("shape").onchange=fr;$("n").oninput=fr;$("legs").onchange=fr;$("rule").onchange=()=>{rule=$("rule").value;if(rule=="circle"){lock=false;$("lock").checked=false}drop();log("rule: "+rule)};$("lock").onchange=()=>{lock=$("lock").checked;if(lock&&rule!="line"){rule="line";$("rule").value="line";K=Math.max(m,Math.max.apply(null,pos))}log("lock the brackets: "+(lock?"ON":"OFF"));render()};
+$("bdrop").onclick=()=>{if($("shape").value=="rand")mk();drop();log("Drop it again: "+E.map(e=>AB[e[0]]+"-"+AB[e[1]]).join(" "))};$("bloose").onclick=()=>{loose();log("Stretch: lay it out loose")};$("bsq").onclick=()=>{squeezeAll();log("Squeeze out spare slots")};$("bsolve").onclick=()=>{solve();log("Show one answer")};
+$("brec").onclick=()=>{const B=$("brec").lastChild;if(!recOn){recOn=true;rn=0;if(rec.length)rec.push("");rec.push("start: "+href(),"tree: "+E.map(e=>AB[e[0]]+"-"+AB[e[1]]).join(" ")+(lock?"   (brackets locked)":""),"0. start"+NL+"     "+snap());$("recbox").hidden=false;B.textContent=" Stop recording"}else{rec.push("end: "+href());recOn=false;B.textContent=" Record"}showLog()};
+$("rclear").onclick=()=>{rec=[];showLog();if(!recOn)$("recbox").hidden=true};
+$("rcopy").onclick=()=>{const t=rec.join(NL);try{navigator.clipboard.writeText(t).then(()=>{$("rcopy").textContent="Copied"},()=>{$("rcopy").textContent="Select the text and copy"})}catch(x){$("rcopy").textContent="Select the text and copy"}setTimeout(()=>{$("rcopy").textContent="Copy log"},1500)};
 $("bcopy").onclick=()=>{const done=t=>{extra=t;render()};try{navigator.clipboard.writeText(location.href).then(()=>done("Link copied. It holds the tree and where every dot is."),()=>done("Could not copy; the link is in the address bar."))}catch(x){done("Could not copy; the link is in the address bar.")}};
 window.addEventListener("hashchange",()=>{if(location.hash!=enc())load()});
 ready=true;if(!load())fresh();
