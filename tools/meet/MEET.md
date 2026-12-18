@@ -66,11 +66,23 @@ The brief tells seats exactly what is posted. A seat may turn posting off.
 * Automated reminder notices come from the platform and cannot be turned off from here; the brief
   warns seats they may arrive and can be ignored.
 
+## The findings desk
+
+A seat can test a rule or a finding at any time, in any round, by sending the organising session
+one sentence and whatever evidence it has. The desk runs it on trees the seat has not seen, checks
+it against the notebook, replies with the outcome, and records it in [the findings ledger](FINDINGS.md).
+Claims that survive go to the main notebook session for a literature and novelty check, and its
+answer goes back to the seat. A claim that fails is kept, with its smallest counterexample. Using
+the desk costs a seat nothing on any table.
+
+## Decided
+
+* **Who sits.** The three dry-run seats continue as three of the six, first finishing the dry-run
+  trees they left open, with no deadline. Three fresh seats join for round 1; the brief tells them
+  three seats are a round ahead. (Author, 18 Dec 2026.)
+
 ## Open decisions for the author
 
-1. **Who sits.** The three dry-run seats all said they would join again, but they have now been
-   told the hand rules. Either they continue as three of the six (and the brief says they are a
-   round ahead), or all six seats are fresh and the dry-run seats are thanked and released.
-2. **Which models.** Six of one model, or four and two, to see whether the kind of idea changes.
-3. **Posting.** Self-posting needs each seat to reach one outside host. The alternative is fully
+1. **Which models.** Six of one model, or four and two, to see whether the kind of idea changes.
+2. **Posting.** Self-posting needs each seat to reach one outside host. The alternative is fully
    offline seats and a page that updates only when the organiser reads them.
