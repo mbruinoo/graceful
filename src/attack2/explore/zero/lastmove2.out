@@ -1,0 +1,60 @@
+n=5 bridge(deg2) pairs=1  last-move available: 1:0 2:1 P:1 (of 1 with a pendant pair away from v) 3:0 | no 1 but 2:1, no 1 but P:1, none of 1,2,P:0
+n=6 bridge(deg2) pairs=1  last-move available: 1:1 2:1 P:1 (of 1 with a pendant pair away from v) 3:0 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+n=7 bridge(deg2) pairs=7  last-move available: 1:5 2:7 P:4 (of 6 with a pendant pair away from v) 3:5 | no 1 but 2:2, no 1 but P:1, none of 1,2,P:0
+       no P tree ((((((())))))) v ((((())))(())) avail ['1', '2']
+       no P tree ((((((())))))) v (((()))((()))) avail ['1', '2']
+n=7 deg>=3       pairs=1  last-move available: 1:1 2:1 P:1 (of 1 with a pendant pair away from v) 3:1 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+n=8 bridge(deg2) pairs=15  last-move available: 1:15 2:15 P:12 (of 14 with a pendant pair away from v) 3:13 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+       no P tree (((((()()))()))) v (((())())(()())) avail ['1', '2', '3']
+       no P tree ((((((()())))))) v ((((())))(()())) avail ['1', '2', '3']
+n=8 deg>=3       pairs=2  last-move available: 1:2 2:2 P:1 (of 2 with a pendant pair away from v) 3:2 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+       no P tree ((((()())(())))) v ((()())(())(())) avail ['1', '2', '3']
+n=9 bridge(deg2) pairs=48  last-move available: 1:45 2:48 P:32 (of 41 with a pendant pair away from v) 3:41 | no 1 but 2:3, no 1 but P:1, none of 1,2,P:0
+       no P tree (((((()()()))()))) v (((())())(()()())) avail ['1', '2', '3']
+       no P tree (((((()()))()()))) v (((())()())(()())) avail ['1', '2', '3']
+       no P tree ((((((()()())))))) v ((((())))(()()())) avail ['1', '2', '3']
+       no P tree ((((((()()())))))) v ((((()()())))(())) avail ['1', '2', '3']
+       no P tree ((((((()()())))))) v (((()()()))((()))) avail ['1', '2', '3']
+       no P tree ((((((()())))()))) v (((()()))((())())) avail ['1', '2', '3']
+       no P tree ((((((()()))())))) v ((((()))())(()())) avail ['1', '2', '3']
+       no P tree ((((((()())))()))) v ((((())()))(()())) avail ['1', '2', '3']
+       no P tree ((((((()()))())))) v ((((()()))())(())) avail ['1', '2', '3']
+n=9 deg>=3       pairs=8  last-move available: 1:8 2:8 P:8 (of 8 with a pendant pair away from v) 3:8 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+n=10 bridge(deg2) pairs=123  last-move available: 1:121 2:121 P:95 (of 108 with a pendant pair away from v) 3:120 | no 1 but 2:0, no 1 but P:1, none of 1,2,P:1
+      no D tree ((((()()()()()())))) v ((()()()()()())(())) avail ['3', 'P']
+       no P tree (((((()()))()()()))) v (((())()()())(()())) avail ['1', '2', '3']
+       no P tree (((((()()()))()()))) v (((())()())(()()())) avail ['1', '2', '3']
+       no P tree ((((((()()))()())))) v ((((()))()())(()())) avail ['1', '2', '3']
+       no P tree ((((((()()()())))))) v ((((())))(()()()())) avail ['1', '2', '3']
+       no P tree ((((((()))()()())))) v ((((()))()()())(())) avail ['1', '2', '3']
+       no P tree (((((()()()()))()))) v (((())())(()()()())) avail ['1', '2', '3']
+       no P tree ((((((()()())()))))) v ((((()()())()))(())) avail ['1', '2', '3']
+       no P tree ((((((()()())))()))) v (((()()()))((())())) avail ['1', '2', '3']
+       no P tree ((((((()()()))())))) v ((((()))())(()()())) avail ['1', '2', '3']
+       no P tree (((((()())(()()))))) v (((()())(()()))(())) avail ['1', '2', '3']
+       no P tree ((((((((()())))))))) v ((((()())))(((())))) avail ['1', '2', '3']
+      no D tree ((((()()()()))()())) v ((()()()())(()()())) avail ['3']
+       no P tree ((((((((()())))))))) v (((((()()))))((()))) avail ['1', '2', '3']
+       no P tree ((((((((()())))))))) v ((((((()())))))(())) avail ['1', '2', '3']
+n=10 deg>=3       pairs=23  last-move available: 1:23 2:23 P:20 (of 22 with a pendant pair away from v) 3:23 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+       no P tree ((((()()())(()())))) v ((()()())(()())(())) avail ['1', '2', '3']
+       no P tree ((((()()()())(())))) v ((()()()())(())(())) avail ['1', '2', '3']
+n=11 bridge(deg2) pairs=335  last-move available: 1:332 2:335 P:279 (of 292 with a pendant pair away from v) 3:328 | no 1 but 2:3, no 1 but P:0, none of 1,2,P:0
+       no P tree (((((()())()()()())))) v (((()())()()()())(())) avail ['1', '2', '3']
+       no P tree (((((()()()))()()()))) v (((())()()())(()()())) avail ['1', '2', '3']
+       no P tree (((((()()()()))()()))) v (((())()())(()()()())) avail ['1', '2', '3']
+       no P tree ((((((()()()()())))))) v ((((())))(()()()()())) avail ['1', '2', '3']
+       no P tree (((((()()()()()))()))) v (((())())(()()()()())) avail ['1', '2', '3']
+       no P tree ((((((()()))()()())))) v ((((()()))()()())(())) avail ['1', '2', '3']
+       no P tree ((((((()()()()))())))) v ((((()))())(()()()())) avail ['1', '2', '3']
+       no P tree (((((((()()())))())))) v (((((()))()))(()()())) avail ['1', '2', '3']
+       no P tree ((((((()()()))()())))) v ((((()()()))()())(())) avail ['1', '2', '3']
+       no P tree (((((((()()())())))))) v ((((()()())()))((()))) avail ['1', '2', '3']
+       no P tree (((((((()()())())))))) v (((((()()())())))(())) avail ['1', '2', '3']
+       no P tree (((((()()())(()()))))) v (((()()())(()()))(())) avail ['1', '2', '3']
+       no P tree (((((((((()()))))))))) v (((((((()()))))))(())) avail ['1', '2', '3']
+n=11 deg>=3       pairs=68  last-move available: 1:68 2:68 P:66 (of 66 with a pendant pair away from v) 3:68 | no 1 but 2:0, no 1 but P:0, none of 1,2,P:0
+
+real	0m18.900s
+user	0m18.840s
+sys	0m0.032s
