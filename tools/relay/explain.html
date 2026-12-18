@@ -67,8 +67,10 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <div id="steps">
 <section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies <b>networks</b>.</p></section>
 <section class="step" data-s="parts"><p>Graph theory uses diagrams of <b>nodes</b> (or dots)<span id="late" class="late"> connected by <b>edges</b> (or lines).</span></p></section>
-<section class="step" data-s="roads"><p>Graphs can represent many kinds of systems. If the nodes are towns and the edges are the roads between them, each with its length, a graph can be used to calculate the shortest distance between two of them.</p></section>
-<section class="step" data-s="loops"><p>Some graphs contain <span class="rw">loops</span>, or cycles between nodes.</p></section>
+<section class="step" data-s="places"><p>Graphs can represent many kinds of systems.</p><p>Let's say we wanted to find the shortest travel distance between different places.</p></section>
+<section class="step" data-s="towns"><p>We can create a graph of each town, and label the edges with the distances between each town.</p></section>
+<section class="step" data-s="roads"><p>Then, we can use an algorithm like <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">Dijkstra's</a> to compute the shortest path between those two towns.</p></section>
+<section class="step" data-s="loops"><p>Some graphs, like the one above, contain <span class="rw">loops</span>, or cycles between nodes.</p></section>
 <section class="step" data-s="tree"><p>A special kind of graph, called a tree, contains no loops.</p></section>
 <section class="step" data-s="rule"><p>The nodes and edges of a tree can be labelled with numbers. One set of rules for doing so is called graceful labelling.</p></section>
 <section class="step" data-s="nodes"><p>First, each node is given a different number, from 1 up to the number of nodes in the tree.</p></section>
@@ -123,12 +125,12 @@ function onLoop(skip){const E=Object.values(edges).filter(e=>live(e)&&e!==skip),
 function route(from,to){const d={},pv={},done={};for(const id of MAIN)d[id]=1e9;d[from]=0;for(;;){let v=null;for(const id of MAIN)if(!done[id]&&(v===null||d[id]<d[v]))v=id;if(v===null||v==to)break;done[v]=1;for(const k in MILES){const w=k[0]==v?k[1]:k[1]==v?k[0]:null;if(w&&d[v]+MILES[k]<d[w]){d[w]=d[v]+MILES[k];pv[w]=[v,k]}}}const out={};for(let v=to;pv[v];v=pv[v][0])out[pv[v][1]]=1;return out}
 const ROUTE=route("h","f"),RSUM=(function(){const m=Object.keys(ROUTE).reverse().map(k=>MILES[k]);return m.join(" + ")+" = "+m.reduce((a,b)=>a+b,0)})();
 function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(b)?Math.abs(a-b):null}
-function refresh(){const cnt={},E=Object.values(edges);for(const e of E){e.d=live(e)&&e.lab&&!cfg.roads?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
- for(const e of E){const red=live(e)&&((cfg.loops&&onLoop(e))||(e.d!==null&&cnt[e.d]>1)),tx=cfg.roads?MILES[e.k]:e.d;
+function refresh(){const cnt={},E=Object.values(edges);for(const e of E){e.d=live(e)&&e.lab&&!cfg.dist?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
+ for(const e of E){const red=live(e)&&((cfg.loops&&onLoop(e))||(e.d!==null&&cnt[e.d]>1)),tx=cfg.dist?MILES[e.k]:e.d;
   e.p.setAttribute("class","e"+(live(e)?"":" off")+(red?" red":"")+(cfg.roads&&ROUTE[e.k]?" thick":""));
   e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":""));if(tx!=null)e.t.textContent=tx}
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
- for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.roads&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
+ for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.ends&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
@@ -137,12 +139,12 @@ function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while
  for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
-const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},roads:{...base,roads:1},loops:{...base,loops:1},
+const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1},
  tree:{...base,E:T6.concat(EX),loops:1},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
-SC.big2=SC.big;const ORDER=["graph","parts","roads","loops","tree","rule","nodes","edges","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
+SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","rule","nodes","edges","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];
@@ -150,7 +152,7 @@ function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==OR
  if(cfg.bench){bench.load(cfg.lvl<0?bench.saved:cfg.lvl);return}if(cfg.chart){used(0,{});$("cap").textContent="";return}
  LEN=cfg.len;const fresh=[];if(cfg.drop){const ok=PLAYN.every(id=>/^[1-5]$/.test(playLab[id]))&&new Set(PLAYN.map(id=>playLab[id])).size==5;dropLab=ok?playLab:SOL}
  for(const p of Object.values(nodes)){const on=cfg.N.includes(p.id);if(on&&!p.live)fresh.push(p);p.live=on;p.kind=cfg.kind;p.tw=null;p.txt=String(cfg.labs?cfg.labs[p.id]??"":cfg.play?playLab[p.id]??"":cfg.drop?dropLab[p.id]??"":"")}
- for(const e of Object.values(edges)){e.on=cfg.E.includes(e.k);e.lab=!!(cfg.elab||cfg.roads);e.arcT=cfg.drop?1:0}
+ for(const e of Object.values(edges)){e.on=cfg.E.includes(e.k);e.lab=!!(cfg.elab||cfg.dist);e.arcT=cfg.drop?1:0}
  for(const p of fresh){const e=Object.values(edges).find(e=>e.on&&(e.a===p||e.b===p)&&(e.a===p?e.b:e.a).live&&!fresh.includes(e.a===p?e.b:e.a)),q=e?(e.a===p?e.b:e.a):null;if(q){p.x=q.x+(Math.random()-.5)*30;p.y=q.y+(Math.random()-.5)*30;p.vx=p.vy=0}}
  coE=!!cfg.co&&!staged;if(cfg.co&&staged)later(1700,()=>{coE=true});
  if(staged){
