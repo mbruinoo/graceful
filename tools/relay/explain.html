@@ -18,6 +18,7 @@ main{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-co
 .step.on{opacity:1}
 .step p{margin:0 0 12px}
 .rw{color:var(--bad)}
+.late{opacity:0;transition:opacity .7s}.late.on{opacity:1}
 .small{font-size:16px;font-style:italic}
 #fig{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
 #stage{position:relative;width:min(100%,86vh);aspect-ratio:6/5;margin:0 auto;--k:1}
@@ -65,7 +66,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <main>
 <div id="steps">
 <section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies <b>networks</b>.</p></section>
-<section class="step" data-s="parts"><p>Graph theory uses diagrams of <b>nodes</b> (or dots) connected by <b>edges</b> (or lines).</p></section>
+<section class="step" data-s="parts"><p>Graph theory uses diagrams of <b>nodes</b> (or dots)<span id="late" class="late"> connected by <b>edges</b> (or lines).</span></p></section>
 <section class="step" data-s="roads"><p>Graphs can represent many kinds of systems. If the nodes are towns and the edges are the roads between them, each with its length, a graph can be used to calculate the shortest distance between two of them.</p></section>
 <section class="step" data-s="loops"><p>Some graphs contain <span class="rw">loops</span>, or cycles between nodes.</p></section>
 <section class="step" data-s="tree"><p>A special kind of graph, called a tree, contains no loops.</p></section>
@@ -102,7 +103,7 @@ const T6=["ab","ac","ad","be","bf"],EX=["cg","gh","di"],LP=["cd","ef","gd"],BG=[
 const MILES={ab:12,ac:7,ad:9,be:5,bf:8,cg:6,gh:4,di:11,cd:3,ef:6,gd:10};
 const L6={a:6,b:1,c:3,d:4,e:2,f:5},LB={a:5,b:1,c:3,d:4,e:2,f:6};
 const KIND={dot:9,bolt:13,ring:17,sm:10};
-const nodes={},edges={};let alpha=0,LEN=74,drag=null,cur="",cfg={},timers=[],playLab={a:"",b:"",c:"",d:"",e:""},dropLab={};
+const nodes={},edges={};let coE=false,alpha=0,LEN=74,drag=null,cur="",cfg={},timers=[],playLab={a:"",b:"",c:"",d:"",e:""},dropLab={};
 const START={a:[320,250],b:[215,225],e:[130,165],f:[125,290],c:[410,195],d:[415,320],g:[495,250],h:[560,170],i:[395,420]};
 "abcdefghijklmnopq".split("").forEach((id,i)=>{const p={id,x:(START[id]||[300,250])[0],y:(START[id]||[300,250])[1],vx:0,vy:0,f:false,live:false,r:9,rT:9,kind:"dot",txt:"",tw:null};
  p.g=mk("g","n off",gN);p.c=at(mk("circle","",p.g),{r:9});p.b=at(mk("path","bolt",p.g),{d:"M2.5,-8.5 L-4.5,1.2 H-.3 L-2.5,8.5 L4.5,-1.2 H.3 Z"});p.t=mk("text","",p.g);nodes[id]=p;
@@ -129,7 +130,7 @@ function refresh(){const cnt={},E=Object.values(edges);for(const e of E){e.d=liv
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
  for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.roads&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
- co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co?"":" off"));
+ co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
  if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
 function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while(U.children.length>m)U.lastChild.remove();while(U.children.length<m)U.append(document.createElement("span"));
@@ -151,6 +152,7 @@ function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==OR
  for(const p of Object.values(nodes)){const on=cfg.N.includes(p.id);if(on&&!p.live)fresh.push(p);p.live=on;p.kind=cfg.kind;p.tw=null;p.txt=String(cfg.labs?cfg.labs[p.id]??"":cfg.play?playLab[p.id]??"":cfg.drop?dropLab[p.id]??"":"")}
  for(const e of Object.values(edges)){e.on=cfg.E.includes(e.k);e.lab=!!(cfg.elab||cfg.roads);e.arcT=cfg.drop?1:0}
  for(const p of fresh){const e=Object.values(edges).find(e=>e.on&&(e.a===p||e.b===p)&&(e.a===p?e.b:e.a).live&&!fresh.includes(e.a===p?e.b:e.a)),q=e?(e.a===p?e.b:e.a):null;if(q){p.x=q.x+(Math.random()-.5)*30;p.y=q.y+(Math.random()-.5)*30;p.vx=p.vy=0}}
+ coE=!!cfg.co&&!staged;if(cfg.co&&staged)later(1700,()=>{coE=true});
  if(staged){
   if(name=="tree")LP.forEach((k,i)=>{edges[k].on=true;later(500+700*i,()=>{edges[k].on=false;alpha=Math.max(alpha,.5)})});
   if(name=="nodes")for(const id of T6N){nodes[id].txt="";later(250+380*(L6[id]-1),()=>{nodes[id].txt=String(L6[id])})}
