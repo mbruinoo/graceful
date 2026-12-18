@@ -16,7 +16,7 @@
 <text x="230" y="199" text-anchor="middle" fill="#222">2</text>
 <circle cx="310" cy="175" r="5" fill="#222"/>
 <text x="310" y="199" text-anchor="middle" fill="#222">3</text>
-<text x="20" y="235" font-weight="bold">2. Add a point at 2, hang it on 4</text>
+<text x="20" y="235" font-weight="bold">2. Open a gap between 1 and 2. New point = 2 (old 2,3 become 3,4). Hang it on 4</text>
 <line x1="50" y1="385" x2="410" y2="385" stroke="#888"/>
 <path d="M70 385 C70 259 390 259 390 385" fill="none" stroke="#3b82c4" stroke-width="2"/>
 <text x="230" y="288" text-anchor="middle" fill="#3b82c4" font-size="13">4</text>
@@ -36,7 +36,7 @@
 <text x="310" y="409" text-anchor="middle" fill="#222">3</text>
 <circle cx="390" cy="385" r="5" fill="#222"/>
 <text x="390" y="409" text-anchor="middle" fill="#222">4</text>
-<text x="20" y="445" font-weight="bold">3. Add a point at 3, hang it on 1</text>
+<text x="20" y="445" font-weight="bold">3. Open a gap between 2 and 3. New point = 3 (old 3,4 become 4,5). Hang it on 1</text>
 <line x1="50" y1="595" x2="490" y2="595" stroke="#888"/>
 <path d="M70 595 C70 444 470 444 470 595" fill="none" stroke="#3b82c4" stroke-width="2"/>
 <text x="270" y="479" text-anchor="middle" fill="#3b82c4" font-size="13">5</text>
@@ -60,7 +60,7 @@
 <text x="390" y="619" text-anchor="middle" fill="#222">4</text>
 <circle cx="470" cy="595" r="5" fill="#222"/>
 <text x="470" y="619" text-anchor="middle" fill="#222">5</text>
-<text x="20" y="655" font-weight="bold">4. Add a point at 3, hang it on 5: the three-leg spider, 0 on the centre</text>
+<text x="20" y="655" font-weight="bold">4. Open a gap between 2 and 3. New point = 3. Hang it on 5: the spider, 0 on the centre</text>
 <line x1="50" y1="805" x2="570" y2="805" stroke="#888"/>
 <path d="M70 805 C70 629 550 629 550 805" fill="none" stroke="#3b82c4" stroke-width="2"/>
 <text x="310" y="670" text-anchor="middle" fill="#3b82c4" font-size="13">6</text>
