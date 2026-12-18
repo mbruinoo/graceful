@@ -53,3 +53,5 @@ tools/meet/game_state.json
 __pycache__/
 src/leafnear
 src/leafexact
+src/leafslide
+src/leafchase
