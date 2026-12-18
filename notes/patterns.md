@@ -29,6 +29,8 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 
 | 17 | At 75 and 100 vertices the block shape exists for about 90% of random bridges, always with the large half as the block; when it does not, the small half plus the bridge has no labelling in which every bracket crosses one gap. | 3 of 3 failures, 5 of 5 successes checked | `doubling/blockbridge_all.out` |
 
+| 18 | Where leaf moves with 0 fixed fail (3-leg spiders, one leg about two-thirds of the tree), inserting whole legs at 0 in increasing order of length works at once. | 8 of 8 | `leaflast/spider3g.out` |
+
 ## Questions these raise
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?
 * 3: what do the last vertices have in common (leaf on a deep vertex? neighbour of 0?). The depth log does not record

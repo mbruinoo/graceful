@@ -2804,3 +2804,11 @@ Running: does a whole leg go on last for these spiders (`leaflast/spider3.py`).
 with the remainder graceful after closing up.  First layer only: the remainder (a path with 0 at an interior vertex) is not
 required to be in G here.  Since the 1-leg case is itself a single-leaf last step and the pinned-0 build still fails, a
 first-layer yes is weak evidence; the real test is the full three-step search on these spiders (H5 helper).
+
+### (169) Three-step certificates for the spiders where pinned-0 builds fail (18 Dec)
+Expected: unsure (first-layer evidence was weak).  Actual (`leaflast/spider3g.py`, `spider3g.out`): all eight spiders of (167)
+have a full certificate: zigzag path on the shortest leg + centre (peel steps only), then the middle leg inserted whole at 0,
+then the longest leg inserted whole at 0, graceful after each stage.  Found by CP-SAT in <= 1 s each, first leg order tried;
+each of the three layers re-verified by a separate script (8 of 8).  So the centres of S(14,6,1), S(15,5,1), S(16,6,1),
+S(17,7,1), S(20,5,3), S(20,6,3), S(21,4,4), S(21,7,1) are in class G, where L/D/P/T with 0 pinned fails.
+Shape seen: every certificate is "legs in increasing order of length".
