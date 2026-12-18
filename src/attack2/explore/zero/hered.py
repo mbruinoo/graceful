@@ -38,7 +38,9 @@ for m in range(2,M+1):
     for t,(small,kind,pos,v,u) in triples.items():
         if small in carry[m-1]:
             res[(m+1,kind,'ok' if t in works else 'BAD')]+=1
-            if t not in works and kind=='deep' and firstbad is None: firstbad=(m+1,[(p,p+i+1) for i,p in enumerate(pos)],v,u)
+            if t not in works and kind=='deep':
+                if firstbad is None: firstbad=(m+1,[(p,p+i+1) for i,p in enumerate(pos)],v,u)
+                print('   BAD deep: tree rooted at v, leaf u starred:',t,flush=True)
         else: res[(m+1,kind,'smaller pair cannot carry 0')]+=1
     print('n=%d'%(m+1),{k[1:]:c for k,c in sorted(res.items()) if k[0]==m+1},flush=True)
 print('first deep failure:',firstbad)

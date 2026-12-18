@@ -2552,3 +2552,10 @@ Next: describe the 24 BAD deep triples at n = 11 (is T or T-u always a two-star 
 * `notes/papers_read_5.md` (opus helper, unrefereed reading): Koh-Tan-Rogers, "Interlaced trees: a class of graceful trees", LNM 748 (1979) 65-78, Thm 8 = our block insertion B restricted to interlaced (alpha) labellings at the interlacing gap, base keeps label; small blocks give special cases of L, D, P, T at that gap (helper's derivation). Koh-Rogers-Tan 1980 and Burzio-Ferrarese 1998 are blow-up constructions, not insertions. Cahit 1987 "every tree is cordial": induction removes two leaves on one vertex or a pendant 2-path (D-type / P-type removals).
 * `notes/lit_18dec.md`: Liu arXiv:2612.24069 (leaf extensions, prescribed zero, N >= 10^1500 n); Dumas (almost all trees 0-rotatable, Lean). Must be read before any novelty claim about "0 on v" statements.
 Attribution to fix in README when next edited: B at an all-crossing gap for alpha-labellings is Classical (Koh-Tan-Rogers 1979, Thm 8), alongside Jin et al. 1993 and Panpa et al. 2025.
+
+### (140) 18 Dec: the bad (T, v, u) triples for deep v, n <= 10
+`zero/bad10.txt` (26 triples, tree written as nested brackets rooted at v, leaf u starred; from `zero/hered.py 9`).
+Observation (n <= 10): in 24 of 26, v has degree 2 (the other two: degree 3, n = 9 and 10). In 21 of 26 the leaf u hangs on a neighbour of v that carries only leaves.
+So "any leaf can be added last" fails almost only when v is a degree-2 vertex between two parts; "deg v >= 3 => any leaf works" Fails (smallest n = 9: `(((()()))(())((*)))`).
+Helpers out (opus): Liu arXiv:2612.24069 -> notes/papers_read_6_liu.md; Dumas + one more PDF -> notes/papers_read_7.md.
+Running: n = 15 rerun -> zero/zero_ldpt_15.out.
