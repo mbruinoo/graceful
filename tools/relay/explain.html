@@ -47,6 +47,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 #used span{display:inline-block;width:26px;height:28px;margin:0 5px;border-bottom:1.5px solid #000;font-size:21px;line-height:28px;transition:color .4s}
 #used span.red{color:var(--bad);font-weight:700}
 #cap{text-align:center;font-style:italic;font-size:21px;height:32px;margin-top:6px}
+#cap .cn{display:inline-block;width:26px;height:26px;line-height:26px;border:1.5px solid #000;border-radius:50%;font-style:normal;font-size:18px;margin:0 3px;vertical-align:1px}
 #cap a{cursor:pointer;text-decoration:underline}
 @media(max-width:780px){
  body{font-size:18px}h1{font-size:32px}#intro p{font-size:20px}
@@ -72,7 +73,8 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="roads"><p>Then, we can use an algorithm like <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">Dijkstra's</a> to compute the shortest path between those two towns.</p></section>
 <section class="step" data-s="loops"><p>Some graphs, like the one above, contain <span class="rw">cycles</span> between nodes.</p></section>
 <section class="step" data-s="tree"><p>A special kind of graph, called a <b>tree</b>, contains no cycles.</p></section>
-<section class="step" data-s="nodes"><p>Let's say we labelled the nodes with numbers 1, 2, 3, 4, and so on.</p></section>
+<section class="step" data-s="rule"><p>Let's say we labelled the nodes with numbers 1, 2, 3, 4, and so on.</p></section>
+<section class="step" data-s="nodes"></section>
 <section class="step" data-s="edges"><p>Then each edge is given the difference between the two numbers it connects.</p></section>
 <section class="step" data-s="graceful"><p>If every edge ends up with a different number, the labelling is graceful.</p></section>
 <section class="step" data-s="bad"><p>Not every labelling is graceful. Exchange two of the numbers, and two of the edges can come out the same.</p></section>
@@ -133,17 +135,17 @@ function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)})}}
+ if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});if(cfg.ncap){C.append("Nodes: ");for(let v=1;v<=6;v++){const s=document.createElement("span");s.className="cn";s.textContent=v;s.style.visibility=T6N.some(id=>L6[id]==v&&nodes[id].txt!=="")?"":"hidden";C.append(s)}}}}
 function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while(U.children.length>m)U.lastChild.remove();while(U.children.length<m)U.append(document.createElement("span"));
  for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
 const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
- tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
+ tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6,labs:L6,ncap:1},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
-SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","nodes","edges","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
+SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","rule","nodes","edges","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];
@@ -156,7 +158,7 @@ function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==OR
  coE=!!cfg.co&&!staged;if(cfg.co&&staged)later(1700,()=>{coE=true});
  if(staged){
   if(name=="tree")LP.forEach((k,i)=>{edges[k].on=true;later(500+700*i,()=>{edges[k].on=false;alpha=Math.max(alpha,.5)})});
-  if(name=="nodes")for(const id of T6N){nodes[id].txt="";later(900+420*(L6[id]-1),()=>{nodes[id].txt=String(L6[id])})}
+  if(name=="nodes")for(const id of T6N){nodes[id].txt="";later(400+450*(L6[id]-1),()=>{nodes[id].txt=String(L6[id])})}
   if(name=="edges")for(const k of T6){const e=edges[k];e.lab=false;later(250+480*(diff(e)-1),()=>{e.lab=true})}
   if(name=="big")fresh.forEach((p,i)=>{p.live=false;later(200+170*i,()=>{p.live=true;alpha=Math.max(alpha,.5)})});
   if(name=="drop"){const t0=performance.now();for(const id of PLAYN){const p=nodes[id];p.tw={x0:p.x,y0:p.y,t0}}for(const k of PE){edges[k].arcT=0;later(950,()=>{edges[k].arcT=1})}}}
