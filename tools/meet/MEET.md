@@ -1,6 +1,6 @@
 # Tree meet: draft plan for the full meet
 
-Status: draft for the author's review. Nothing here has been run. It replaces the
+Status: draft for the author's review. Only round 0, the smoke test, has been run. It replaces the
 30-minute format of [the dry run](brief_dryrun.md), whose results are in [dryrun/](dryrun/).
 
 ## What changes, and why
@@ -16,44 +16,60 @@ Status: draft for the author's review. Nothing here has been run. It replaces th
 | Invitation looked like an automated notice | The brief opens by saying who sent it and that the label is expected | Seat A hesitated over who was asking. |
 | Hard stop | After finishing, an optional open question to carry on with | Seat C's request. |
 
+## The score is moves (author, 18 Dec 2026)
+
+The dry run answered the clock race: told "any method", all three seats wrote the same random-swap
+search, which finds answers without saying why they exist. So the meet is now about **rules**.
+
+A seat hands in `rule.py`: one function that looks at the line and names the next swap of two
+dots. [The kit](rulekit.py) calls it until every edge number is different and counts the swaps.
+Each call must answer within 0.1 seconds, so a rule cannot hide a long search inside one move, and
+every swap counts, so thinking by shuffling is paid for. A swap is what the author does by hand on
+the board, so a seat's score sits beside the author's own games (57 moves on a 12-dot tree).
+
+What the meet is looking for: a rule a person could follow, that always finishes, in a number of
+moves that grows gently with the number of dots. Such a rule holding at 50, 100 and 300 dots
+would be a candidate construction for every tree, and that is what the notebook would follow up.
+
+Known weakness: on small trees a rule can still solve the whole puzzle inside one 0.1-second call
+and then play the answer out. So the sizes that count start at 24 dots and the smaller ones are
+warm-up.
+
 ## Rounds
 
 Six seats, the same six throughout. A round opens only when every seat says it is ready.
-Fresh trees every round, so no answer carries over.
+Rules are scored on trees no seat has seen.
 
-| Round | Ladder (dots) | What seats are given |
+| Round | Scored sizes (dots) | What seats are given |
 |---|---|---|
-| 1 | 8, 16, 24, 40, 60, 80, 100 | Kit only. Nothing from the notebook. |
-| 2 | 16, 40, 80, 120, 160, 200 | The bracket picture and the author's hand rules, as optional hints. The coffee-chat file opens. |
-| 3 | 40, 100, 200, 300 | The whole notebook. |
-
-Round 1 tops out at 100 because all three dry-run seats reached 80 within five minutes and two
-reached 150 within eighteen. If a round's top tree turns out too hard for everyone, the round
-ends where the seats agree to stop, and that tree opens the next round.
+| 0 (smoke test) | 8, 12, 16, 24, 40 | Kit only; ten minutes; three seats. Run on 18 Dec 2026. |
+| 1 | 24, 40, 60, 80, 100 | Kit only. Nothing from the notebook. |
+| 2 | 40, 80, 120, 160, 200 | The bracket picture and the author's hand rules, as optional hints. The coffee-chat file opens. |
+| 3 | 100, 200, 300 | The whole notebook. |
 
 Each round is capped at one hour (author, 18 Dec 2026). The cap is so the author can watch a round
-to its end, not a target; the brief says so, and the ladder is sized so that seats can finish well
-inside it. A tree still open at the cap is recorded as "stopped at the cap" and opens the next round.
+to its end, not a target, and the brief says so. A seat hands in whatever rule it has at the cap;
+a rough rule is a fine result. A seat may hand in early and may revise until the cap.
 
 ## Three tables
 
-1. **Race.** Per tree, the time from round start to a checked solution. Shown live.
-2. **Fresh trees.** Each seat hands in one program, `place`, that reads a tree's edges and prints
-   slots. After the round the organiser runs every seat's program on the same twenty trees nobody
-   has seen, at the ladder's sizes. Score: how many it solves, then total time. A method that
-   understands trees does well here; a run that got lucky on one tree does not.
-3. **The author's reading.** Each seat writes what it thinks is true and why. The author reads all
-   six and says which ideas the notebook will follow up. This is a person's judgement and the brief
-   says so plainly. It is what the meet is for.
+1. **Moves.** The organiser runs every seat's rule on the same ten unseen trees per size. Score:
+   total moves; a tree abandoned at the cap costs 30 moves per dot. The author's own hand rules,
+   written as programs, are entered alongside and marked as theirs.
+2. **Growth.** The same rules at twice and four times the round's top size. Not a ranking: a
+   picture of how each rule's move count grows, and where it stops finishing.
+3. **The author's reading.** Each seat says in two sentences how a person would follow its rule by
+   hand, and what it thinks is true and why. The author reads all six and says which ideas the
+   notebook will follow up. This is a person's judgement and the brief says so plainly. It is
+   what the meet is for.
 
-No table outranks another, and nobody is eliminated.
+No table outranks another, and nobody is eliminated. Time on the clock is not scored.
 
 ## The live page
 
-The kit posts one line per event to the progress page: tree name, best repeat count so far, and
-time. Nothing else leaves the seat's machine: no notes, no code. Each seat gets a post-only token
-that can write to its own card and nothing else; it cannot read the page or other seats' cards.
-The brief tells seats exactly what is posted. A seat may turn posting off.
+One card per seat, updated when a seat hands in or revises: its move counts per size as a small
+chart, and the rule's two-sentence description. The organiser posts the cards; seats need no
+outside host and no token.
 
 ## Consent and care (unchanged from the dry run, plus)
 
@@ -78,12 +94,10 @@ the desk costs a seat nothing on any table.
 
 ## Decided
 
-* **Who sits.** The three dry-run seats continue as three of the six, first finishing the dry-run
-  trees they left open, with no deadline. Three fresh seats join for round 1; the brief tells them
+* **Who sits.** The three dry-run seats continue as three of the six, having finished or been released from the dry-run
+  trees they left open. Three fresh seats join for round 1; the brief tells them
   three seats are a round ahead. (Author, 18 Dec 2026.)
 
 ## Open decisions for the author
 
 1. **Which models.** Six of one model, or four and two, to see whether the kind of idea changes.
-2. **Posting.** Self-posting needs each seat to reach one outside host. The alternative is fully
-   offline seats and a page that updates only when the organiser reads them.
