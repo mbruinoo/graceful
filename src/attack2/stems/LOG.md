@@ -2955,3 +2955,15 @@ inserts is not written yet.
   5 legs (counted with arrival order, so some are the same labelling), each next to the extendable placement sharing
   the most brackets.  The 4-leg pair differs only by reversing the inner order of two legs (9,10,5 / 9,5,10 and
   7,3,6 / 7,6,3).  Most extendable 5-leg placements have exactly one way to take a sixth leg.
+
+### (181) Which next-leg lengths a placement accepts; "a longer leg always fits" (18 Dec; idea 2 of the efficiency session)
+* Exhaustive, `leaflast/accept2.py 10 8` (`accept2_10.out`; stopped by its time limit at 60 of 83 spiders with 2-4 legs,
+  <= 10 edges): for every placement reachable leg by leg in increasing order (all inserts kept), the next-leg lengths
+  refused by some placement are within 2..5 and never exceed the longest existing leg (tested up to longest+4, total
+  <= 17 labels).  Length 1 is never refused.  A leg EQUAL to the longest can be refused ((1,4,5) refuses 5).
+* Candidate, **Observation**: a placement built leg by leg (increasing order) accepts every leg strictly longer than all
+  its legs.  Random test `leaflast/longer.py` (greedy CP-SAT insert, 60 s): 40 spiders each at 30, 45, 60 edges with
+  strictly increasing legs: 573 inserts, 0 refused, 8 timeouts (all at 60 edges).
+* Stronger version, every centre-at-0 graceful labelling of a spider accepts any strictly longer leg: **Fails** at legs
+  (1,1,2,3), labelling legs (4), (5), (7,1), (2,3,6), which refuses a leg of 4 (accepts 5 and 6); exhaustive to 7 edges
+  (`leaflast/longer_all.py 7 2`: 460 tests, 1 refusal).  That labelling is not reachable leg by leg (8 of 26 are).
