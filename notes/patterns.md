@@ -8,7 +8,7 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 |---|---|---|---|
 | 1 | The first counterexample to a candidate rule is the middle of a two-star (often the 7-vertex one with 3 leaves on one side and 1 on the other). | 5 | leaf-last (LOG 142-145), length <= 2, branch on consecutive labels (154), block bridge construction (155), "last leaf hangs on a neighbour of 0" |
 | 2 | Every failure of "one leaf can be added last" is at a vertex with exactly two neighbours; vertices with three or more never fail. | 1 exhaustive (n <= 12) | `zero/lastmove2_12.out` |
-| 3 | A search places all but the last one to three vertices within seconds, then spends almost all its time there. | 7 of 7 trees watched at 75 vertices (furthest 74 of 75 inside 25 s) | `zerolive/depth75.csv` |
+| 3 | A search places all but the last one to three vertices within seconds, then spends almost all its time there. | 1 tree measured (74 of 75 placed inside 25 s, built at 67 s); seen by eye on the others | `zerolive/depth75.csv` |
 | 4 | Trees left undecided at a short time limit build when given 5 to 10 times longer; none has yet been shown impossible. | 7 of 7 so far | `zerolive/rerun75_part*.out` |
 | 5 | The more short branches hang on the 0 vertex, the longer the last leaf has to be. | 4 sizes (6, 8, 10, 15-20 legs) | `leaflast/famk.out` |
 | 6 | Star plus two 2-legs: branch-last is impossible with 2, 4, 6, 8 leaves and possible with 3, 5, 10. Not a clean parity pattern; unexplained. | 7 members | `leaflast/branchk.out` |
