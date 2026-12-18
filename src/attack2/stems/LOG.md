@@ -2857,3 +2857,13 @@ inserts is not written yet.
   roughly doubling.  The solver's inserts are spread, not blocks.
 * "Every leaf can carry 0": **Fails**, n = 7 (small.db: leaf-rooted pairs carrying 0 are 19 of 20 at 6 edges, then
   47/48, 112/115, 283/286, 715/719, 1837/1842).  Suggested as a test by the efficiency session.
+
+### (174) Greedy leg inserts can dead-end (leaflast/spiderseq_100.out, 18 Dec)
+* 100 vertices, greedy: 4 spiders finished before the run was stopped at its time limit, all undecided (solver timeout at
+  legs 55, 34, 49 of three 5-leg spiders and at leg 14 of a 12-leg spider); the slowdown tracks the size of the placement
+  already built, not only the new leg.
+* Twenty legs of 2 (41 vertices): yes, first try.  Legs of 6: 3, 4, 5 legs yes first try; 6 legs yes on the third seed;
+  8 legs: on each of three seeds the greedy build reached a placement into which the next leg of 6 provably cannot be
+  inserted (CP-SAT infeasible).  So "any insert will do" **Fails** (first seen: 8 legs of 6, 49 vertices; smallest case not
+  sought); the rule must choose its inserts.  Whether SOME chain of inserts exists for 8 legs of 6 is undecided (joint
+  model `spiderk.py` timed out at 200 s for 6 legs of 6 and 100 s for 8).
