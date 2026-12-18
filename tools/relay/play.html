@@ -12,14 +12,14 @@ svg{width:100%;height:auto;display:block}#line{touch-action:none;user-select:non
 .mk{font:600 15px ui-monospace,monospace;text-anchor:middle;cursor:pointer}.mk.sq{fill:#2e9e68}.mk.bad{fill:#d0453a;opacity:.6}.mk.ins{fill:currentColor;opacity:.4}
 .te{stroke-width:2.4}.te.ok{stroke:#2e9e68}.te.no{stroke:#d0453a}.tn{font:12px ui-monospace,monospace;fill:currentColor;opacity:.8}
 #msg{font:600 14px system-ui;margin:6px 0;min-height:20px}#msg.ok{color:#2e9e68}#msg.no{color:#d0453a}
-.ch{display:inline-block;font:12px ui-monospace,monospace;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:9px;padding:0 7px;margin:2px 3px 0 0;opacity:.55}.ch.ok{border-color:#2e9e68;color:#2e9e68;opacity:1}.ch.no{border-color:#d0453a;color:#fff;background:#d0453a;opacity:1}</style></head><body>
+.node.hit{fill:#d0453a}.ghost{fill:none;stroke:#c98a00;stroke-width:2.5;stroke-dasharray:5 4}.ch{display:inline-block;font:12px ui-monospace,monospace;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:9px;padding:0 7px;margin:2px 3px 0 0;opacity:.55}.ch.ok{border-color:#2e9e68;color:#2e9e68;opacity:1}.ch.no{border-color:#d0453a;color:#fff;background:#d0453a;opacity:1}</style></head><body>
 <h1>Tree on the floor</h1>
 <div class="sub">A tree dropped onto a line. Each edge becomes a bracket whose number is the distance between its two ends. Drag a dot to another slot (dropping on a taken slot swaps). The tree is graceful when the line has no spare slots and every bracket has a different number.</div>
 <div class="ctl"><label>Tree <select id="shape"><option value="rand">random</option><option value="path">path</option><option value="star">star</option><option value="spider">spider</option><option value="cat">caterpillar</option><option value="bin">binary</option></select></label>
 <label>dots <input type="range" id="n" min="4" max="16" value="9"> <span id="nv">9</span></label>
 <label id="legl">legs <input type="number" id="legs" min="2" max="8" value="3" style="width:44px"></label>
 <label>Rule <select id="rule"><option value="line">distance on a line (graceful)</option><option value="circle">distance around a circle</option></select></label></div>
-<div class="ctl"><button id="bdrop">Drop it again</button><button id="bloose">Stretch: lay it out loose</button><button id="bsq">Squeeze out spare slots</button><button id="bsolve">Show one answer</button></div>
+<div class="ctl"><button id="bdrop">Drop it again</button><button id="bloose">Stretch: lay it out loose</button><button id="bsq">Squeeze out spare slots</button><button id="bsolve">Show one answer</button><label><input type="checkbox" id="lock"> Lock the brackets and swivel</label></div>
 <div id="msg"></div>
 <div class="box"><div class="cap">On the floor: drag the dots</div><svg id="line" viewBox="0 0 1000 330"></svg></div>
 <div class="box"><div class="cap">Bracket numbers in use</div><div id="ledger"></div></div>
@@ -27,7 +27,7 @@ svg{width:100%;height:auto;display:block}#line{touch-action:none;user-select:non
 <div class="sub" id="note"></div>
 <script>
 const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),AX=250,AB="ABCDEFGHIJKLMNOP";
-let n=9,m=8,E=[],pos=[],K=8,rule="line",drag=null,orig=null,extra="";
+let n=9,m=8,E=[],pos=[],K=8,rule="line",drag=null,orig=null,extra="",lock=false,anim=null,ghost=null;
 function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e}
 function mk(){E=[];const sh=$("shape").value,add=(a,b)=>E.push([a,b]);n=+$("n").value;m=n-1;
  if(sh=="path")for(let i=1;i<n;i++)add(i-1,i);
@@ -59,25 +59,38 @@ function solve(){const t=order(),k=K0();let lab,ul,ud,cnt,ok=false;
  for(let r=0;r<60&&!ok;r++){lab=[];ul={};ud={};cnt=0;ok=rec(0)}
  if(ok){pos=lab.slice();K=k;extra="One answer (there are usually many)."}else extra="The quick search gave up on this one.";render()}
 function U(){return 940/K}
-function render(){const S=$("line"),u=U(),X=s=>30+s*u,st=stats(pos,K),occ={};pos.forEach((p,v)=>occ[p]=v);S.replaceChildren();
+function nb(){const a=[];for(let i=0;i<n;i++)a.push([]);for(const e of E){a[e[0]].push(e[1]);a[e[1]].push(e[0])}return a}
+function flip(v,w){const a=nb(),c={},stk=[v];c[v]=1;while(stk.length){const x=stk.pop();for(const y of a[x])if(!c[y]&&!(x==v&&y==w)){c[y]=1;stk.push(y)}}
+ const from=pos.slice(),to=pos.map((p,i)=>c[i]?2*pos[w]-p:p),all=from.concat(to),lo=Math.min.apply(null,all);
+ anim={c,pw:pos[w]-lo,from:from.map(p=>p-lo),t0:performance.now(),K:Math.max.apply(null,all)-lo};pos=to.map(p=>p-lo);extra="";requestAnimationFrame(step)}
+function step(){if(!anim)return;if(performance.now()-anim.t0<420){render();requestAnimationFrame(step)}else{anim=null;const lo=Math.min.apply(null,pos);pos=pos.map(p=>p-lo);K=Math.max(m,Math.max.apply(null,pos));render()}}
+function render(){const S=$("line"),Kd=anim?anim.K:K,u=940/Kd,X=s=>30+s*u,st=stats(pos,K),occ={};pos.forEach((p,v)=>occ[p]=v);S.replaceChildren();
  S.append(el("line",{x1:18,x2:982,y1:AX,y2:AX,class:"axis"}));
- for(const e of E){const a=Math.min(pos[e[0]],pos[e[1]]),b=Math.max(pos[e[0]],pos[e[1]]),l=len(e,pos,K),ok=st.c[l]==1,r=(b-a)*u/2,h=Math.min(215,Math.max(14,r*.85));
-  S.append(el("path",{d:"M"+X(a)+","+AX+" A"+r+","+h+" 0 0 1 "+X(b)+","+AX,class:"arc "+(ok?"ok":"no")+(l!=b-a?" wrap":"")}));
-  S.append(el("text",{x:(X(a)+X(b))/2,y:AX-h-5,class:"lab "+(ok?"ok":"no")},l))}
+ let ez=0;if(anim){ez=Math.min(1,(performance.now()-anim.t0)/420);ez=ez*ez*(3-2*ez)}
+ const P=v=>{if(anim&&anim.c[v]){const d=anim.from[v]-anim.pw,th=Math.PI*ez;return[X(anim.pw+d*Math.cos(th)),AX-Math.min(225,Math.abs(d)*u*.45)*Math.sin(th)]}return[X(pos[v]),AX]};
+ for(const e of E){const A=P(e[0]),B=P(e[1]),l=len(e,pos,K),ok=st.c[l]==1;
+  if(A[1]==AX&&B[1]==AX){const a=Math.min(A[0],B[0]),b=Math.max(A[0],B[0]),r=(b-a)/2,h=Math.min(215,Math.max(14,r*.85));
+   S.append(el("path",{d:"M"+a+","+AX+" A"+r+","+h+" 0 0 1 "+b+","+AX,class:"arc "+(ok?"ok":"no")+(l!=Math.abs(pos[e[0]]-pos[e[1]])?" wrap":"")}));
+   S.append(el("text",{x:(a+b)/2,y:AX-h-5,class:"lab "+(ok?"ok":"no")},l))}
+  else{S.append(el("line",{x1:A[0],y1:A[1],x2:B[0],y2:B[1],class:"arc "+(ok?"ok":"no")}));S.append(el("text",{x:(A[0]+B[0])/2,y:(A[1]+B[1])/2-7,class:"lab "+(ok?"ok":"no")},l))}}
  const line=rule=="line";
- for(let s=0;s<=K;s++){if(K<=32||s%5==0)S.append(el("text",{x:X(s),y:AX+36,class:"tk"},s));
+ for(let s=0;s<=Kd;s++){if(Kd<=32||s%5==0)S.append(el("text",{x:X(s),y:AX+36,class:"tk"},s));
   if(occ[s]===undefined){S.append(el("circle",{cx:X(s),cy:AX,r:4,class:"hole"}));
-   if(line&&K>m&&!drag){const safe=stats(cut(s),K-1).cl<=st.cl&&true,good=stats(cut(s),K-1).cl==0,q=el("text",{x:X(s),y:AX+60,class:"mk "+(good?"sq":"bad")},"x");q.onclick=()=>{pos=cut(s);K--;extra="";render()};S.append(q)}}}
- if(line&&K<60&&!drag)for(let g=0;g<=K+1;g++){const q=el("text",{x:X(g)-u/2,y:AX+60,class:"mk ins"},"+");q.onclick=()=>{pos=pos.map(p=>p>=g?p+1:p);K++;extra="";render()};S.append(q)}
+   if(line&&K>m&&!drag&&!lock&&!anim){const safe=stats(cut(s),K-1).cl<=st.cl&&true,good=stats(cut(s),K-1).cl==0,q=el("text",{x:X(s),y:AX+60,class:"mk "+(good?"sq":"bad")},"x");q.onclick=()=>{pos=cut(s);K--;extra="";render()};S.append(q)}}}
+ if(line&&K<60&&!drag&&!lock&&!anim)for(let g=0;g<=K+1;g++){const q=el("text",{x:X(g)-u/2,y:AX+60,class:"mk ins"},"+");q.onclick=()=>{pos=pos.map(p=>p>=g?p+1:p);K++;extra="";render()};S.append(q)}
  const R=Math.max(7,Math.min(15,u*.45));
- pos.forEach((p,v)=>{S.append(el("circle",{cx:X(p),cy:AX,r:R,class:"node"+(drag&&drag.v==v?" dr":"")}));S.append(el("text",{x:X(p),y:AX+4.5,class:"nl"},AB[v]))});
+ const seen={};let coll=0;
+ pos.forEach((p,v)=>{const q=P(v);let k=0;if(!anim){k=seen[p]||0;seen[p]=k+1;if(k)coll++}const cy=q[1]-k*R*1.8;S.append(el("circle",{cx:q[0],cy:cy,r:R,class:"node"+(drag&&drag.v==v?" dr":"")+(k?" hit":"")}));S.append(el("text",{x:q[0],y:cy+4.5,class:"nl"},AB[v]))});
+ if(ghost)S.append(el("circle",{cx:Math.max(8,Math.min(992,X(ghost.s))),cy:AX,r:R,class:"ghost"}));
  const M=$("msg"),spare=K-K0();
- if(st.cl==0&&spare==0){M.className="ok";M.textContent=(line?"Graceful: no spare slots and every bracket from 1 to "+m+" appears exactly once.":"Every distance around the circle from 1 to "+m+" appears exactly once.")}
+ if(coll){M.className="no";M.textContent=coll+" dot"+(coll>1?"s":"")+" landed on a taken slot (stacked, red). Swivel something out of the way."}
+ else if(lock&&st.cl==0&&spare>0){M.className="";M.textContent="Brackets locked and all different. Fold it: swivel dots until the whole tree fits in slots 0 to "+m+" ("+spare+" too wide now)."}
+ else if(st.cl==0&&spare==0){M.className="ok";M.textContent=(line?"Graceful: no spare slots and every bracket from 1 to "+m+" appears exactly once.":"Every distance around the circle from 1 to "+m+" appears exactly once.")}
  else if(st.cl==0){M.className="";M.textContent="All brackets are different, but the line has "+spare+" spare slot"+(spare>1?"s":"")+". Squeeze: a green x removes an empty slot safely."}
  else{M.className="no";M.textContent=st.cl+" clash"+(st.cl>1?"es":"")+": red brackets share a number."+(spare>0?"  ("+spare+" spare slots)":"")}
  const Lg=$("ledger");Lg.replaceChildren();let top=m;for(const q in st.c)top=Math.max(top,+q);
  for(let l=1;l<=top;l++){const c=st.c[l]||0,sp=document.createElement("span");sp.className="ch"+(c==1?" ok":c>1?" no":"");sp.textContent=l+(c>1?" x"+c:"");Lg.append(sp)}
- $("note").textContent=extra||(line?"+ adds an empty slot (every bracket passing over it grows by 1). x removes an empty slot (every bracket passing over it shrinks by 1); green means no two brackets become equal.":"Circle rule: slots 0 to "+K+" are bent into a ring, and a bracket counts the shorter way round (dashed when that is the way round the back). There are "+(K+1)+" slots for "+n+" dots, so most slots stay empty.");
+ $("note").textContent=extra||(lock?"Lock mode: every bracket keeps its number. Drag a dot across one of its neighbours and let go: it swivels over that neighbour, carrying everything attached behind it. The dashed ring shows where it will land.":line?"+ adds an empty slot (every bracket passing over it grows by 1). x removes an empty slot (every bracket passing over it shrinks by 1); green means no two brackets become equal.":"Circle rule: slots 0 to "+K+" are bent into a ring, and a bracket counts the shorter way round (dashed when that is the way round the back). There are "+(K+1)+" slots for "+n+" dots, so most slots stay empty.");
  tree(st)}
 function tree(st){const T=$("tree"),t=order(),ch=[],y=[];T.replaceChildren();for(let i=0;i<n;i++)ch.push([]);for(const v of t.o)if(t.par[v]>=0)ch[t.par[v]].push(v);
  let lf=0;(function go(v){if(!ch[v].length){y[v]=lf++;return}let s=0;for(const w of ch[v]){go(w);s+=y[w]}y[v]=s/ch[v].length})(t.root);
@@ -86,11 +99,11 @@ function tree(st){const T=$("tree"),t=order(),ch=[],y=[];T.replaceChildren();for
   T.append(el("text",{x:(px(e[0])+px(e[1]))/2,y:(py(e[0])+py(e[1]))/2-4,class:"lab "+(ok?"ok":"no"),"font-size":12},l))}
  for(let v=0;v<n;v++){T.append(el("circle",{cx:px(v),cy:py(v),r:10,class:"node"}));T.append(el("text",{x:px(v),y:py(v)+4.5,class:"nl"},AB[v]));T.append(el("text",{x:px(v)+13,y:py(v)+15,class:"tn"},pos[v]))}}
 const S=$("line");function pt(ev){const r=S.getBoundingClientRect();return[(ev.clientX-r.left)*1000/r.width,(ev.clientY-r.top)*330/r.height]}
-S.addEventListener("pointerdown",ev=>{const p=pt(ev),u=U();if(Math.abs(p[1]-AX)>28)return;let v=-1,bd=Math.max(18,u/2);pos.forEach((q,i)=>{const d=Math.abs(30+q*u-p[0]);if(d<bd){bd=d;v=i}});if(v<0)return;drag={v};orig=pos.slice();extra="";S.setPointerCapture(ev.pointerId);render();ev.preventDefault()});
-S.addEventListener("pointermove",ev=>{if(!drag)return;const p=pt(ev),s=Math.max(0,Math.min(K,Math.round((p[0]-30)/U())));if(s==pos[drag.v])return;pos=orig.slice();const w=orig.indexOf(s);if(w>=0&&w!=drag.v)pos[w]=orig[drag.v];pos[drag.v]=s;render()});
-const up=()=>{if(drag){drag=null;render()}};S.addEventListener("pointerup",up);S.addEventListener("pointercancel",up);
+S.addEventListener("pointerdown",ev=>{if(anim)return;const p=pt(ev),u=U();if(Math.abs(p[1]-AX)>28)return;let v=-1,bd=Math.max(18,u/2);pos.forEach((q,i)=>{const d=Math.abs(30+q*u-p[0]);if(d<bd){bd=d;v=i}});if(v<0)return;if(lock){drag={v,lock:1};ghost=null;S.setPointerCapture(ev.pointerId);render();ev.preventDefault();return}drag={v};orig=pos.slice();extra="";S.setPointerCapture(ev.pointerId);render();ev.preventDefault()});
+S.addEventListener("pointermove",ev=>{if(!drag)return;if(drag.lock){const x=(pt(ev)[0]-30)/U(),v=drag.v;let best=Math.abs(x-pos[v]),g=null;for(const w of nb()[v]){const c=2*pos[w]-pos[v],d=Math.abs(x-c);if(d<best){best=d;g={s:c,w}}}ghost=g;render();return}const p=pt(ev),s=Math.max(0,Math.min(K,Math.round((p[0]-30)/U())));if(s==pos[drag.v])return;pos=orig.slice();const w=orig.indexOf(s);if(w>=0&&w!=drag.v)pos[w]=orig[drag.v];pos[drag.v]=s;render()});
+const up=()=>{if(drag){const d=drag,g=ghost;drag=null;ghost=null;if(d.lock&&g)flip(d.v,g.w);else render()}};S.addEventListener("pointerup",up);S.addEventListener("pointercancel",up);
 function fresh(){$("nv").textContent=$("n").value;$("legl").style.display=$("shape").value=="spider"?"":"none";mk();drop()}
-$("shape").onchange=fresh;$("n").oninput=fresh;$("legs").onchange=fresh;$("rule").onchange=()=>{rule=$("rule").value;drop()};
+$("shape").onchange=fresh;$("n").oninput=fresh;$("legs").onchange=fresh;$("rule").onchange=()=>{rule=$("rule").value;if(rule=="circle"){lock=false;$("lock").checked=false}drop()};$("lock").onchange=()=>{lock=$("lock").checked;if(lock&&rule!="line"){rule="line";$("rule").value="line";K=Math.max(m,Math.max.apply(null,pos))}render()};
 $("bdrop").onclick=()=>{if($("shape").value=="rand")mk();drop()};$("bloose").onclick=loose;$("bsq").onclick=squeezeAll;$("bsolve").onclick=solve;
 fresh();
 </script></body></html>
