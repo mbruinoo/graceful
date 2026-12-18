@@ -17,7 +17,7 @@ def pump():
         if latest[0] is not None:
             t, latest[0] = latest[0], None; post(t)
         elif done[0]: return
-        time.sleep(1)
+        time.sleep(float(os.environ.get("RELAY_GAP", "1")))
 th = threading.Thread(target=pump); th.start()
 for line in sys.stdin:
     sys.stdout.write(line); sys.stdout.flush()
