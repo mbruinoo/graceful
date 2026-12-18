@@ -2884,3 +2884,16 @@ inserts is not written yet.
   x 4,5,8,10; of 4 x 4..6; of 5 x 4,5; of 6 x 4..6; of 7 x 4..6; not found (dead ends, not decided) for the rest up to 10
   legs.  Joint model (`spiderk.py`, exact): chains exist for 3x6, 3x7, 3x9 and 4x7, where the partial search failed.
   So dead ends are common but, where decided, a chain exists.  8 legs of 6 remains undecided.
+
+### (176) Stuck against extendable placements, legs of 3, exhaustive (leaflast/stuck.py, chain3.py; 18 Dec)
+* Paper identity for one insert (hand, elementary): if t_g new labels go into gap g of a placement with m brackets and
+  x_g = number of old brackets crossing gap g, then  (sum of the new leg's lengths) - L(L+1)/2 = sum_g t_g (m - x_g).
+  Each new label "costs" the number of old brackets that do NOT cross its gap; the block insert is the cost-0 case.
+  Necessary only.
+* Observation, legs of 3, every placement reachable leg by leg from the zigzag: 1, 3, 7, 17, 28, 62, 203, 943, 5999
+  placements with 1..9 legs.  Stuck ones (no further leg of 3 fits): 0, 0, 0, 1 of 17, 10 of 28.  So the family of
+  buildable placements grows; dead ends are a minority at these sizes but real from 4 legs on.
+* No single simple feature separates stuck from extendable at 5 legs: least cost over gaps, number of cost <= 1 gaps,
+  smallest label next to 0, number of legs starting in the lower half all overlap (`stuck_L3.out`).
+* One full chain to 9 legs is printed in `chain3_L3.out`; in it the first leg stays outermost ([top, 1, top-1]) and each
+  new leg lands in the middle, pushing the older legs outward (cf. pattern 15).
