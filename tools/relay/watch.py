@@ -28,7 +28,7 @@ while any(live.values()):
         o = {"msg": ("Latest: " + last if last else "Started; no result yet.") + ("" if alive is not False else "  (no longer running)")}
         if j.get("count") and j.get("total"): o["done"] = len(re.findall(j["count"], text, re.M)); o["total"] = j["total"]
         if alive is False and (seen.get(j["name"]) or time.time() - t0 > 60):
-            o["end"] = "done" if (not j.get("total") or o.get("done", 0) >= j["total"]) else "stranded"; live[j["name"]] = False
+            o["end"] = "done" if (not j.get("total") or o.get("done", 0) >= j["total"]) else "cap"; live[j["name"]] = False
         if j.get("stopfile") and os.path.exists(j["stopfile"]): o["end"] = "done"; live[j["name"]] = False
         post(j["name"], o)
     time.sleep(20)
