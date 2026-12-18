@@ -2717,3 +2717,11 @@ Expected: peeled form builds.  Actual (`zerolive/peel75.out`): r75_18_leaf and r
 on the leaf, build in 4 s and 15 s once the leaf is removed and 0 is held on its neighbour (74 vertices, one or two leaves at
 a time).  A build of T-leaf with 0 on the neighbour gives T with 0 on the leaf (hang the leaf with the top label, flip).
 Note this final labelling is graceful with 0 on the leaf but its last step is the peel, not a leaf move.
+
+### (161) Attribution for doubling (relayed by the author from a chat session, 18 Dec; page numbers not re-read by me)
+One leaf per vertex with labels doubled ("spiking"): Broersma-Hoede, Ars Combin. 51 (1999) 183-192, proof of Thm 3 p. 185 and
+p. 189; a special case of Koh-Rogers-Tan, Discrete Math. 31 (1980) 279-292, Thm 2 (specialisation worked out by the chat
+session, not stated in the paper), who credit the identical-copies result to Stanton-Zarnke 1973 (unread).
+Not covered by anything read: leaves placed freely on the odd labels (our 7-vertex example hangs all three from the top
+vertex), so the general "every odd label is a leaf" shape of (157) is not yet attributed; novelty not claimed.
+Live rerun final: of 27, 24 built directly, 2 by peel, 1 undecided (r75_20_bridge).
