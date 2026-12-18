@@ -2618,3 +2618,10 @@ Fired while the main session was mid-work with the author; this unit is entries 
 State of long jobs: `zero/short1.py 11` (n = 12) running. The n = 15 four-move rerun (`zero_ldpt_15.out`) is no longer running and did not finish: no n = 15 result. Do not restart it as is; it needs output flushing and a true total first.
 Helpers: opus, papers batch 8 (done, entry 143); opus, builds with 0 fixed on v at n = 20-100 (running, `explore/zerobuild/`).
 Next: (i) read short1_12.out and the zerobuild report; (ii) if "last leaf of length <= 3" survives n = 12, try to prove it for deep v with deg >= 3, starting from what a gap missed by <= 2 brackets forces; (iii) bridges: statement with two leaves last; (iv) README attribution pass (Koh-Tan-Rogers for B; Dumas Lemma 6.1 for P) and the LDPT n <= 14 Observation.
+
+### (149) 18 Dec: short last leaf at n = 12; relay heartbeat; scheduled task off
+* `zero/short1_12.out`: n = 12, with buildable remainder. deg >= 3 (194 pairs): length 1: 74, <= 2: 190, <= 3: 194. Bridges (884 pairs): 626, 872, 884.
+  Observation (all trees n <= 12): every deep (T,v) that allows a leaf last allows one of length <= 3 with LDPT-buildable remainder, except one bridge at n = 11 (331 of 332). For deg >= 3: 296 of 296.
+* The n = 15 four-move rerun died in a container restart (~00:49 UTC) with nothing written; marked "stranded" on the relay page.
+* `tools/relay/watch.py`: heartbeat poster (job name, alive or stopped, last output line, time since last write) so the author's page is not a black box.
+* Scheduled task trig_01JzhhVVrsuFRinAZnMs7DZW disabled at the author's word ("you can stop the scheduled run if it no longer serves us"). Runs used: 4.
