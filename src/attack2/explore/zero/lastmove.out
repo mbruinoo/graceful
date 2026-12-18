@@ -1,0 +1,20 @@
+n=3 {'leaf': {'1': 1}, 'leafnbr': {'1': 1}, 'deep': {}}
+n=4 {'leaf': {'1': 2}, 'leafnbr': {'1': 2}, 'deep': {}}
+n=5 {'leaf': {'1': 4}, 'leafnbr': {'1': 4}, 'deep': {'2': 1}}
+   deep, needs 2 : brackets [(1, 2), (2, 4), (0, 3), (0, 4)] 0-vertex label 4
+n=6 {'leaf': {'1': 9}, 'leafnbr': {'1': 9}, 'deep': {'1': 1}}
+n=7 {'leaf': {'1': 19}, 'leafnbr': {'1': 20}, 'deep': {'1': 6, '2': 2}}
+   deep, needs 2 : brackets [(0, 1), (2, 4), (0, 3), (2, 6), (0, 5), (0, 6)] 0-vertex label 6
+   deep, needs 2 : brackets [(1, 2), (2, 4), (0, 3), (2, 6), (0, 5), (0, 6)] 0-vertex label 6
+n=8 {'leaf': {'1': 47}, 'leafnbr': {'1': 48}, 'deep': {'1': 17}}
+n=9 {'leaf': {'1': 112}, 'leafnbr': {'1': 115}, 'deep': {'1': 53, '2': 3}}
+   deep, needs 2 : brackets [(0, 1), (2, 4), (0, 3), (2, 6), (0, 5), (2, 8), (0, 7), (0, 8)] 0-vertex label 8
+   deep, needs 2 : brackets [(0, 1), (2, 4), (0, 3), (4, 8), (0, 5), (0, 6), (0, 7), (0, 8)] 0-vertex label 8
+   deep, needs 2 : brackets [(1, 2), (2, 4), (0, 3), (2, 6), (0, 5), (2, 8), (0, 7), (0, 8)] 0-vertex label 8
+n=10 {'leaf': {'1': 283}, 'leafnbr': {'1': 286}, 'deep': {'1': 144, '2P': 1, '3': 1}}
+   deep, needs 2P : brackets [(0, 1), (0, 2), (3, 6), (0, 4), (0, 5), (3, 9), (0, 7), (0, 8), (0, 9)] 0-vertex label 9
+   deep, needs 3 : brackets [(2, 3), (1, 3), (3, 6), (0, 4), (0, 5), (3, 9), (0, 7), (0, 8), (0, 9)] 0-vertex label 9
+n=11 {'leaf': {'1': 715}, 'leafnbr': {'1': 719}, 'deep': {'1': 400, '2': 3}}
+   deep, needs 2 : brackets [(0, 1), (2, 4), (0, 3), (2, 6), (0, 5), (2, 8), (0, 7), (2, 10), (0, 9), (0, 10)] 0-vertex label 10
+   deep, needs 2 : brackets [(0, 1), (3, 5), (2, 5), (0, 4), (5, 10), (0, 6), (0, 7), (0, 8), (0, 9), (0, 10)] 0-vertex label 10
+   deep, needs 2 : brackets [(1, 2), (2, 4), (0, 3), (2, 6), (0, 5), (2, 8), (0, 7), (2, 10), (0, 9), (0, 10)] 0-vertex label 10

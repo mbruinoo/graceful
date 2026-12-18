@@ -1,0 +1,62 @@
+m=2 n=3 placements=2 LD=2 LDP=2 trees=1 | trees missing a 0-orbit (trees,orbits): all=(0,0) LD=(0,0) LDP=(0,0) | most orbits missed by one tree (LD)=0
+m=3 n=4 placements=4 LD=4 LDP=4 trees=2 | trees missing a 0-orbit (trees,orbits): all=(0,0) LD=(0,0) LDP=(0,0) | most orbits missed by one tree (LD)=0
+m=4 n=5 placements=12 LD=12 LDP=12 trees=3 | trees missing a 0-orbit (trees,orbits): all=(0,0) LD=(0,0) LDP=(0,0) | most orbits missed by one tree (LD)=0
+m=5 n=6 placements=40 LD=40 LDP=40 trees=6 | trees missing a 0-orbit (trees,orbits): all=(1,1) LD=(1,1) LDP=(1,1) | most orbits missed by one tree (LD)=1
+  EXC n=6 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 0-3 0-4 0-5 | missing vertex (LD): 3
+m=6 n=7 placements=164 LD=162 LDP=164 trees=11 | trees missing a 0-orbit (trees,orbits): all=(1,1) LD=(1,1) LDP=(1,1) | most orbits missed by one tree (LD)=1
+  EXC n=7 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 1-4 0-4 0-5 0-6 | missing vertex (LD): 1
+m=7 n=8 placements=752 LD=698 LDP=734 trees=23 | trees missing a 0-orbit (trees,orbits): all=(3,3) LD=(3,3) LDP=(3,3) | most orbits missed by one tree (LD)=1
+  EXC n=8 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 3-5 1-4 1-5 0-5 0-6 0-7 | missing vertex (LD): 2
+  EXC n=8 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 0-3 0-4 0-5 0-6 0-7 | missing vertex (LD): 3
+  EXC n=8 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 1-4 0-4 0-5 0-6 0-7 | missing vertex (LD): 4
+m=8 n=9 placements=4020 LD=3308 LDP=3746 trees=47 | trees missing a 0-orbit (trees,orbits): all=(3,3) LD=(3,3) LDP=(3,3) | most orbits missed by one tree (LD)=1
+  EXC n=9 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 1-4 0-4 0-5 0-6 0-7 0-8 | missing vertex (LD): 1
+  EXC n=9 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 3-5 1-4 1-5 0-5 0-6 0-7 0-8 | missing vertex (LD): 3
+  EXC n=9 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 4-6 2-5 1-5 1-6 0-6 0-7 0-8 | missing vertex (LD): 2
+m=9 n=10 placements=23576 LD=16256 LDP=20428 trees=106 | trees missing a 0-orbit (trees,orbits): all=(4,4) LD=(6,6) LDP=(4,4) | most orbits missed by one tree (LD)=1
+  EXC n=10 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 3-5 1-4 1-5 0-5 0-6 0-7 0-8 0-9 | missing vertex (LD): 2
+  EXC n=10 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 1-3 2-5 3-7 2-7 0-6 0-7 0-8 0-9 | missing vertex (LD): 5
+  EXC n=10 all_missing=0 LD_missing=1 LDP_missing=0 edges: 1-2 1-3 0-3 0-4 0-5 0-6 0-7 0-8 0-9 | missing vertex (LD): 3
+  EXC n=10 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 1-4 0-4 0-5 0-6 0-7 0-8 0-9 | missing vertex (LD): 4
+  EXC n=10 all_missing=0 LD_missing=1 LDP_missing=0 edges: 1-2 1-3 1-4 1-5 0-5 0-6 0-7 0-8 0-9 | missing vertex (LD): 5
+  EXC n=10 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 2-4 2-5 3-7 1-6 1-7 0-7 0-8 0-9 | missing vertex (LD): 5
+m=10 n=11 placements=155632 LD=84896 LDP=121946 trees=235 | trees missing a 0-orbit (trees,orbits): all=(5,5) LD=(7,7) LDP=(5,5) | most orbits missed by one tree (LD)=1
+  EXC n=11 all_missing=0 LD_missing=1 LDP_missing=0 edges: 2-3 2-4 1-4 0-4 0-5 0-6 0-7 0-8 0-9 0-10 | missing vertex (LD): 1
+  EXC n=11 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 3-5 1-4 1-5 0-5 0-6 0-7 0-8 0-9 0-10 | missing vertex (LD): 3
+  EXC n=11 all_missing=0 LD_missing=1 LDP_missing=0 edges: 2-3 2-4 2-5 2-6 1-6 0-6 0-7 0-8 0-9 0-10 | missing vertex (LD): 1
+  EXC n=11 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 | missing vertex (LD): 3
+  EXC n=11 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 4-6 2-5 1-5 1-6 0-6 0-7 0-8 0-9 0-10 | missing vertex (LD): 2
+  EXC n=11 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 4-7 1-5 1-6 1-7 0-7 0-8 0-9 0-10 | missing vertex (LD): 3
+  EXC n=11 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 4-6 2-5 2-6 3-8 1-7 1-8 0-8 0-9 0-10 | missing vertex (LD): 5
+m=11 n=12 placements=1112032 LD=452586 LDP=763176 trees=551 | trees missing a 0-orbit (trees,orbits): all=(9,9) LD=(13,13) LDP=(9,9) | most orbits missed by one tree (LD)=1
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 1-4 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 1
+  EXC n=12 all_missing=0 LD_missing=1 LDP_missing=0 edges: 2-3 3-5 1-4 1-5 0-5 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 2
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 1-3 2-5 3-7 2-7 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 5
+  EXC n=12 all_missing=0 LD_missing=1 LDP_missing=0 edges: 1-2 3-5 1-4 3-7 1-6 1-7 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 5
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 3
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 1-4 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 4
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 1-4 1-5 0-5 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 5
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 1-4 1-5 1-6 0-6 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 6
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 2-4 2-5 3-7 1-6 1-7 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 5
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 3-5 2-5 4-8 1-6 1-7 1-8 0-8 0-9 0-10 0-11 | missing vertex (LD): 2
+  EXC n=12 all_missing=1 LD_missing=1 LDP_missing=1 edges: 5-6 3-5 4-7 2-6 4-9 2-8 1-8 1-9 0-9 0-10 0-11 | missing vertex (LD): 3
+  EXC n=12 all_missing=0 LD_missing=1 LDP_missing=0 edges: 3-4 3-5 2-5 2-6 1-6 1-7 0-7 0-8 0-9 0-10 0-11 | missing vertex (LD): 5
+  EXC n=12 all_missing=0 LD_missing=1 LDP_missing=0 edges: 5-6 4-6 4-7 3-7 3-8 2-8 2-9 1-9 1-10 0-10 0-11 | missing vertex (LD): 1
+m=12 n=13 placements=8733628 LD=2504156 LDP=5072644 trees=1301 | trees missing a 0-orbit (trees,orbits): all=(9,9) LD=(14,14) LDP=(9,9) | most orbits missed by one tree (LD)=1
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 1-4 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 1
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 3-5 1-4 1-5 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 3
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 2-5 2-6 1-6 0-6 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 1
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 1-2 1-3 4-7 1-5 1-6 1-7 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 4
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 3-5 1-4 1-5 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 2
+  EXC n=13 all_missing=0 LD_missing=1 LDP_missing=0 edges: 3-4 4-6 2-5 1-5 1-6 0-6 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 2
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 2-4 4-7 1-5 1-6 1-7 0-7 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 3
+  EXC n=13 all_missing=0 LD_missing=1 LDP_missing=0 edges: 4-5 1-3 2-5 4-8 1-6 1-7 1-8 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 2
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 4-6 2-5 2-6 3-8 1-7 1-8 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 5
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 3-4 3-5 2-5 2-6 4-9 1-7 1-8 1-9 0-9 0-10 0-11 0-12 | missing vertex (LD): 6
+  EXC n=13 all_missing=0 LD_missing=1 LDP_missing=0 edges: 4-5 4-6 3-6 2-6 2-7 1-7 1-8 0-8 0-9 0-10 0-11 0-12 | missing vertex (LD): 3
+  EXC n=13 all_missing=0 LD_missing=1 LDP_missing=0 edges: 5-6 3-5 4-7 7-11 3-8 2-8 2-9 1-9 1-10 0-10 0-11 0-12 | missing vertex (LD): 12
+  EXC n=13 all_missing=1 LD_missing=1 LDP_missing=1 edges: 4-5 6-8 3-6 3-7 5-10 2-8 2-9 1-9 1-10 0-10 0-11 0-12 | missing vertex (LD): 7
+  EXC n=13 all_missing=0 LD_missing=1 LDP_missing=0 edges: 5-6 5-7 4-7 4-8 3-8 3-9 2-9 2-10 1-10 1-11 0-11 0-12 | missing vertex (LD): 8
+m=13 n=14 placements=73547332 LD=13964202 LDP=34791416 trees=3159 | trees missing a 0-orbit (trees,orbits): all=(14,14) LD=(22,22) LDP=(14,14) | most orbits missed by one tree (LD)=1
+  EXC n=14 all_missing=1 LD_missing=1 LDP_missing=1 edges: 2-3 3-5 1-4 1-5 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13 | missing vertex (LD): 2
+  EXC n=14 all_missing=1 LD

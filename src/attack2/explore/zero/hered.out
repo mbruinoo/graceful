@@ -1,0 +1,10 @@
+n=3 {('leaf', 'ok'): 1, ('leafnbr', 'ok'): 1}
+n=4 {('leaf', 'ok'): 2, ('leafnbr', 'ok'): 3}
+n=5 {('deep', 'BAD'): 1, ('leaf', 'ok'): 5, ('leafnbr', 'ok'): 7}
+n=6 {('deep', 'ok'): 2, ('leaf', 'BAD'): 1, ('leaf', 'ok'): 12, ('leafnbr', 'ok'): 18}
+n=7 {('deep', 'BAD'): 2, ('deep', 'ok'): 8, ('deep', 'smaller pair cannot carry 0'): 4, ('leaf', 'BAD'): 1, ('leaf', 'ok'): 32, ('leafnbr', 'ok'): 45, ('leafnbr', 'smaller pair cannot carry 0'): 1}
+n=8 {('deep', 'BAD'): 2, ('deep', 'ok'): 38, ('leaf', 'BAD'): 3, ('leaf', 'ok'): 85, ('leaf', 'smaller pair cannot carry 0'): 5, ('leafnbr', 'ok'): 122, ('leafnbr', 'smaller pair cannot carry 0'): 1}
+n=9 {('deep', 'BAD'): 6, ('deep', 'ok'): 122, ('deep', 'smaller pair cannot carry 0'): 8, ('leaf', 'BAD'): 5, ('leaf', 'ok'): 245, ('leaf', 'smaller pair cannot carry 0'): 6, ('leafnbr', 'BAD'): 3, ('leafnbr', 'ok'): 323, ('leafnbr', 'smaller pair cannot carry 0'): 3}
+n=10 {('deep', 'BAD'): 15, ('deep', 'ok'): 391, ('leaf', 'BAD'): 14, ('leaf', 'ok'): 690, ('leaf', 'smaller pair cannot carry 0'): 17, ('leafnbr', 'BAD'): 3, ('leafnbr', 'ok'): 892, ('leafnbr', 'smaller pair cannot carry 0'): 3}
+n=11 {('deep', 'BAD'): 24, ('deep', 'ok'): 1185, ('deep', 'smaller pair cannot carry 0'): 4, ('leaf', 'BAD'): 32, ('leaf', 'ok'): 1973, ('leaf', 'smaller pair cannot carry 0'): 20, ('leafnbr', 'BAD'): 5, ('leafnbr', 'ok'): 2457, ('leafnbr', 'smaller pair cannot carry 0'): 4}
+first deep failure: (5, [(1, 2), (2, 4), (0, 3), (0, 4)], 4, 1)

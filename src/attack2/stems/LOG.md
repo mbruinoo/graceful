@@ -2537,3 +2537,13 @@ Next: (i) write the exact rule for T (three-point stretch word, like IC2) and re
 * Induction skeleton for H4: leaf v <- leaf-peel; v with leaf neighbour u <- H4(T-u, v) + end insertion (immediate); deep v <- one-leaf insertion away from v (Observation) except D(a,b) centres, which have their own divisor rule (zero/REPORT.md section 2).
 * Running: `TMOVE=1 ./zero_ld 14 LIVE` -> `zero/zero_ldpt_14.out` (relay run "0 on any vertex, four moves: to 15 vertices").
 Next: read zero_ldpt_14.out; for deep v, find WHICH leaf u and which gap work (is there a rule: e.g. u at maximal distance from v?); referee Addenda 1-2.
+
+### (138) Between runs, 18 Dec: n = 14 passed; tournament of leaf-choice rules; hereditary test
+* `zero/zero_ldpt_14.out`: Observation (all 3,159 trees, n = 14): LDPT-buildable exception trees = 14 = all-graceful count. The n = 15 part died (container restart); rerun owed.
+* n = 11 deep vertices needing more than one leaf: middles of D(5,3), D(6,2), D(4,4). With n <= 10: all 11 such cases are two-star middles (Observation, n <= 11).
+* Tournament (`zero/tourney.py 10`, `tourney.out`), 621 deep (T,v) pairs with a working leaf, n <= 11. All Fail:
+  farthest leaf (n=7), nearest leaf (n=7), leaf on lowest-degree neighbour (n=7), leaf in smallest branch (n=7), every leaf type (n=7),
+  leaf on highest-degree neighbour (n=9; 5 failures in all), leaf in a largest branch (n=10; 3 failures in all). First counterexamples in tourney.out.
+* Hereditary test (`zero/hered.py 10`, `hered.out`): "if v carries 0 in T-u then u can be added last with 0 on v" Fails, smallest P5 with v the centre; but it holds for 1185 of 1209 deep triples at n = 11 (and 391/406 at n = 10). Also fails for a few leaf / leaf-neighbour triples (32 and 5 at n = 11), which is consistent: those v are served by a different leaf.
+* Helper (opus) reading Koh-Rogers-Tan 1980, Burzio-Ferrarese 1998 and a Springer LNM chapter supplied by the author -> `notes/papers_read_5.md` (pending).
+Next: describe the 24 BAD deep triples at n = 11 (is T or T-u always a two-star / D' tree?); rerun n = 15; then a hand proof attempt on the smallest non-trivial deep case.
