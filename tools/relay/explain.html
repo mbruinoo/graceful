@@ -70,8 +70,8 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="places"><p>Graphs can represent many kinds of systems.</p><p>Let's say we wanted to find the shortest travel distance between different places.</p></section>
 <section class="step" data-s="towns"><p>We can create a graph of each town, and label the edges with the distances between each town.</p></section>
 <section class="step" data-s="roads"><p>Then, we can use an algorithm like <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">Dijkstra's</a> to compute the shortest path between those two towns.</p></section>
-<section class="step" data-s="loops"><p>Some graphs, like the one above, contain <span class="rw">loops</span>, or cycles between nodes.</p></section>
-<section class="step" data-s="tree"><p>A special kind of graph, called a <b>tree</b>, contains no loops.</p></section>
+<section class="step" data-s="loops"><p>Some graphs, like the one above, contain <span class="rw">cycles</span> between nodes.</p></section>
+<section class="step" data-s="tree"><p>A special kind of graph, called a <b>tree</b>, contains no cycles.</p></section>
 <section class="step" data-s="rule"><p>The nodes and edges of a tree can be labelled with numbers. One set of rules for doing so is called graceful labelling.</p></section>
 <section class="step" data-s="nodes"><p>First, each node is given a different number, from 1 up to the number of nodes in the tree.</p></section>
 <section class="step" data-s="edges"><p>Then each edge is given the difference between the two numbers it connects.</p></section>
@@ -134,12 +134,12 @@ function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy)c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
+ if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
 function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while(U.children.length>m)U.lastChild.remove();while(U.children.length<m)U.append(document.createElement("span"));
  for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
-const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1},
+const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a cyclic graph"},
  tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a tree"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
