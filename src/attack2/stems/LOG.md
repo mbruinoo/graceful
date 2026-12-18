@@ -2701,3 +2701,13 @@ Picture: `notes/figs/doubling.png`.  Doubling with leaves is surely classical; n
 labels over even-degree labels 0..m.  No sorry; axioms propext, Classical.choice, Quot.sound.  I re-ran the build and read the
 statement.  Source of the identity: Younso preprint p. 53; same idea as Rosa's parity condition.
 Runs database: `tools/runsdb.py` (47,691 attempts).  Patterns list: `notes/patterns.md`.
+
+### (159) Even-sized bridges: doubling plus one leaf (18 Dec)
+Expected: every block-construction miss at n=8,10 is "doubling shape + one leaf added last".  Actual (`zero/bridge4.py`,
+`bridge4.out`, using the small-tree table `tools/smalldb.py`): 11 of 15.  The 4 not covered: three where one half is a single
+leaf (so v has a leaf neighbour; not deep bridges), and the two-star 6+1 middle at n=10 (which has exactly one labelling with
+0 on v).  So for deep bridges, n <= 10: block, doubling, or doubling + one leaf covers all but that one two-star.
+Live rerun of the 27 undecided 75-vertex trees at 300 s: 23 built, 2 undecided (both 0 on a leaf), 2 running.
+Depth log (18 trees): 70+ of 75 placed within 3 s on 14 of 18; <3% of frames under 30 placed; but one recorded search
+(r75_9_bridge) does fall back to ~20.  Gif: `notes/figs/search_75_vertices.gif`.
+Next: the two leaf cases in peeled form (`zerolive/peel75.txt`); what is special about two-star 6+1.

@@ -1,0 +1,16 @@
+n=8 (((()())(()))()): 3 labellings with 0 on v; doubling+one leaf: NO
+n=8 (((()))(()()())): 4 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (6, 2, 2, 3, 0, 1, 0), last leaf at label 4
+n=8 (((()())())(())): 1 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (1, 4, 2, 3, 2, 0, 0), last leaf at label 4
+n=10 ((()()()()()())(())): 1 labellings with 0 on v; doubling+one leaf: NO
+n=10 (((()()())(()()))()): 4 labellings with 0 on v; doubling+one leaf: NO
+n=10 (((())())(()()()())): 3 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (5, 7, 5, 4, 0, 3, 2, 1, 0), last leaf at label 4
+n=10 ((((()))()())(()())): 16 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (6, 5, 5, 3, 4, 2, 0, 1, 0), last leaf at label 2
+n=10 ((((()())())())(())): 8 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (2, 5, 6, 4, 2, 1, 2, 0, 0), last leaf at label 4
+n=10 (((()())()()())(())): 2 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (1, 7, 5, 2, 4, 3, 2, 0, 0), last leaf at label 5
+n=10 (((())()()())(()())): 5 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (6, 5, 4, 4, 2, 3, 0, 1, 0), last leaf at label 5
+n=10 (((()()()())())(())): 1 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (1, 2, 5, 2, 2, 3, 2, 0, 0), last leaf at label 5
+n=10 (((((()())(()))))()): 17 labellings with 0 on v; doubling+one leaf: NO
+n=10 ((((())))(()()()())): 9 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (7, 5, 6, 4, 0, 3, 2, 1, 0), last leaf at label 4
+n=10 (((())(())())(()())): 8 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (4, 5, 6, 3, 2, 2, 0, 1, 0), last leaf at label 3
+n=10 (((()))(()()()()())): 4 labellings with 0 on v; doubling+one leaf: yes, e.g. brackets start at (8, 2, 6, 5, 2, 3, 0, 1, 0), last leaf at label 5
+covered 11 of 15

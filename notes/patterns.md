@@ -20,6 +20,9 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 | 11 | At 75 vertices, 0 on a bridge is the hardest kind to build (29 of 59 undecided at the short limit) and 0 on a deep vertex with three or more neighbours the easiest (14 of 51). | 221 attempts | same |
 | 12 | Builds at 75 vertices come after about 20 restarts of the search from scratch, not from one long search. | 7 of 7 | `zerolive/rerun75_part*.out` |
 
+| 13 | Among deep bridges up to 10 vertices, three hand constructions (block; doubling; doubling plus one leaf) cover everything except one two-star (6+1 leaves). | 34 block misses, 1 left | `zero/bridge4.out` |
+| 14 | Trees still undecided after the long rerun have 0 on a leaf. | 2 of 2 | `zerolive/rerun75_part2*.out` |
+
 ## Questions these raise
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?
 * 3: what do the last vertices have in common (leaf on a deep vertex? neighbour of 0?). The depth log does not record
