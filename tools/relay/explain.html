@@ -5,7 +5,7 @@ html{background:#fff}
 body{margin:0;background:#fff;color:#000;font:19px/1.5 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
 header{max-width:1040px;margin:0 auto;padding:9vh 28px 5vh}
 h1{font-weight:400;font-size:38px;line-height:1.15;margin:0 0 18px}
-header p{max-width:560px;margin:0}
+header p{max-width:560px;margin:0 0 10px}
 a{color:inherit}
 main{max-width:1040px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:48px}
 #steps{padding-bottom:45vh}
@@ -13,13 +13,12 @@ main{max-width:1040px;margin:0 auto;padding:0 28px;display:grid;grid-template-co
 .step.on{opacity:1}
 .step h2{font-weight:400;font-style:italic;font-size:24px;margin:0 0 10px}
 .step p{margin:0 0 10px}
-#again{visibility:hidden;opacity:0;transition:opacity .5s;font-style:italic;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#again.show{visibility:visible;opacity:1}
 #fig{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
 svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .e{stroke:#000;stroke-width:2;stroke-linecap:round;transition:stroke .6s,stroke-width .6s,opacity .45s}
 .e.loop{stroke:var(--bad);stroke-width:3.4}
 .e.gone{opacity:0}
+.e.loop.hov{stroke-dasharray:1 9}
 .h{stroke:transparent;stroke-width:22;stroke-linecap:round}
 .h.loop{cursor:pointer}
 .d{fill:#000;stroke:#fff;stroke-width:2.5;cursor:grab;touch-action:none}
@@ -38,23 +37,19 @@ svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:pan-y;user
 </style></head><body>
 <header>
 <h1>The Graceful Tree Conjecture</h1>
-<p>One puzzle has plagued researchers since 1967. A computer has checked every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>). Nobody has proved it for all trees.</p>
+<p>One puzzle in particular has plagued researchers since 1967: the Graceful Tree Conjecture.</p>
+<p>We've already computed the graceful labelling of every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>). But the conjecture has not yet been proven.</p>
 </header>
 <main>
 <div id="steps">
 <section class="step" data-step="1">
-<h2>A graph</h2>
-<p>A graph is a set of points joined by lines. The points are called &ldquo;nodes,&rdquo; and the lines are called &ldquo;edges&rdquo;.</p>
-<p>Pull it into any shape. It is still the same graph: only what is joined to what matters.</p>
+<p>The points are called &ldquo;nodes,&rdquo; and the lines are called &ldquo;edges&rdquo;.</p>
 </section>
 <section class="step" data-step="2">
-<h2>A tree</h2>
 <p>In mathematics, a &ldquo;tree&rdquo; is a set of points joined by lines, with no loops.</p>
-<p>Take away red lines until no loop is left.</p>
-<p><a id="again">Put the lines back</a></p>
 </section>
 </div>
-<div id="fig"><svg id="g" viewBox="0 0 600 500" aria-label="A graph you can drag"></svg><div id="cap"><span id="c1">A graph</span><span id="c2" class="off">Not a tree</span><span id="c3" class="off">A tree</span></div></div>
+<div id="fig"><svg id="g" viewBox="0 0 600 500" aria-label="A graph you can drag"></svg><div id="cap"><span id="c1"></span><span id="c2" class="off">Not a tree</span><span id="c3" class="off">A tree</span></div></div>
 </main>
 <script>
 // Small force layout in the manner of d3-force (ISC, Mike Bostock): springs on edges, repulsion between nodes, a pull to the centre.
@@ -65,7 +60,7 @@ let step=1,alpha=0,target=0,drag=null,raf=0;
 function mk(t,c){const e=document.createElementNS(NS,t);e.setAttribute("class",c);return e}
 for(let i=0;i<N;i++){const a=2*Math.PI*i/N;nodes.push({x:W/2+150*Math.cos(a),y:H/2+150*Math.sin(a),vx:0,vy:0,f:false})}
 const gl=mk("g",""),gh=mk("g",""),gd=mk("g","");G.append(gl,gh,gd);
-EDGES.forEach((q,i)=>{const e={a:q[0],b:q[1],on:true,loop:false,l:mk("line","e"),h:mk("line","h")};gl.append(e.l);gh.append(e.h);e.h.addEventListener("click",()=>cut(e));edges.push(e)});
+EDGES.forEach((q,i)=>{const e={a:q[0],b:q[1],on:true,loop:false,l:mk("line","e"),h:mk("line","h")};gl.append(e.l);gh.append(e.h);e.h.addEventListener("click",()=>cut(e));e.h.addEventListener("pointerenter",()=>e.l.classList.add("hov"));e.h.addEventListener("pointerleave",()=>e.l.classList.remove("hov"));edges.push(e)});
 nodes.forEach((p,i)=>{p.c=mk("circle","d");p.c.setAttribute("r",10);gd.append(p.c);
  p.c.addEventListener("pointerdown",ev=>{ev.preventDefault();p.c.setPointerCapture(ev.pointerId);p.c.classList.add("drag");drag=p;p.f=true;target=.3;run()});
  p.c.addEventListener("pointermove",ev=>{if(drag!==p)return;const r=G.getBoundingClientRect();p.x=clamp((ev.clientX-r.left)*W/r.width,PAD,W-PAD);p.y=clamp((ev.clientY-r.top)*H/r.height,PAD,H-PAD);p.vx=p.vy=0;run()});
@@ -83,10 +78,9 @@ function run(){if(!raf)raf=requestAnimationFrame(frame)}
 function joined(skip){const seen=nodes.map(()=>false),st=[0];seen[0]=true;let c=1;while(st.length){const v=st.pop();for(const e of edges){if(!e.on||e===skip)continue;const w=e.a==v?e.b:e.b==v?e.a:-1;if(w>=0&&!seen[w]){seen[w]=true;c++;st.push(w)}}}return c==N}
 function paint(){let loops=0,cutN=0;for(const e of edges){e.loop=e.on&&joined(e);if(e.loop)loops++;if(!e.on)cutN++;const red=step==2&&e.loop;e.l.classList.toggle("loop",red);e.h.classList.toggle("loop",red);e.l.classList.toggle("gone",!e.on);e.h.style.display=e.on?"":"none"}
  const show=step==1?"c1":loops?"c2":"c3";for(const id of["c1","c2","c3"])document.getElementById(id).classList.toggle("off",id!=show);
- document.getElementById("again").classList.toggle("show",step==2&&cutN>0)}
-function cut(e){if(step!=2||!e.on||!e.loop)return;e.on=false;alpha=Math.max(alpha,.5);paint();run()}
+}
+function cut(e){if(step!=2||!e.on||!e.loop)return;e.on=false;e.l.classList.remove("hov");alpha=Math.max(alpha,.5);paint();run()}
 function restore(){let any=false;for(const e of edges)if(!e.on){e.on=true;any=true}if(any){alpha=Math.max(alpha,.5);run()}paint()}
-document.getElementById("again").addEventListener("click",restore);
 function setStep(s){if(s==step)return;step=s;if(s==1)restore();else paint();document.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",+x.dataset.step==s))}
 function onScroll(){const mid=innerHeight*(innerWidth<=760?.72:.5);let best=1,bd=1e9;document.querySelectorAll(".step").forEach(x=>{const r=x.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=+x.dataset.step}});setStep(best)}
 alpha=1;for(let i=0;i<300;i++)tick();alpha=0;draw();step=0;setStep(1);onScroll();
