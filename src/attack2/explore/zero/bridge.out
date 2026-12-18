@@ -1,0 +1,31 @@
+n=2 bridges 0, carry 0: 0, block construction works: 0
+n=3 bridges 1, carry 0: 1, block construction works: 1
+n=4 bridges 1, carry 0: 1, block construction works: 1
+n=5 bridges 3, carry 0: 3, block construction works: 3
+n=6 bridges 6, carry 0: 5, block construction works: 5
+n=7 bridges 16, carry 0: 16, block construction works: 15
+    not reached: ((()()())(()))
+n=8 bridges 37, carry 0: 35, block construction works: 32
+    not reached: (((()))(()()()))
+    not reached: (((()())())(()))
+    not reached: (((()())(()))())
+n=9 bridges 96, carry 0: 96, block construction works: 90
+    not reached: ((()()()()())(()))
+    not reached: ((()()()())(()()))
+    not reached: (((())()())(()()))
+    not reached: (((())(()))(()()))
+    not reached: ((((()())(())))())
+    not reached: (((()))(()()()()))
+n=10 bridges 239, carry 0: 238, block construction works: 219
+    not reached: ((()()()()()())(()))
+    not reached: (((()())()()())(()))
+    not reached: (((())()()())(()()))
+    not reached: (((())(())())(()()))
+    not reached: (((()()())(()()))())
+    not reached: ((((()))()())(()()))
+    not reached: (((()()()())())(()))
+    not reached: (((())())(()()()()))
+    not reached: ((((())))(()()()()))
+    not reached: ((((()())())())(()))
+    not reached: (((()))(()()()()()))
+    not reached: (((((()())(()))))())

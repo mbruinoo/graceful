@@ -2666,3 +2666,14 @@ Next: the branch-insertion rule in closed form (what the k-point rule says when 
 * `leaflast/branchk.out` complete: random trees n = 50, 5 trees: 3 yes (via the big branch), 2 undecided at 60 s per branch.
 * Live rerun of the 27 undecided 75-vertex trees (300 s each): first two built at 20 s and 33 s (`zerolive/rerun75_part1.out`); remaining 25 running -> `rerun75_part2.out`.
 * Helper (opus) launched: searcher for H5 builds (leaf / branch at 0 / peel) with a live view, validation against h5.py for n <= 10, then random trees n = 20-100 and families -> `explore/h5search/REPORT.md`.
+
+### (155) Bridge by hand: interlaced half + solid block (18 Dec)
+Construction (hand-checked, unrefereed; likely a special case of the Koh-Tan-Rogers block constructions): bridge v between
+halves A (p vertices, root a) and B (q vertices, root b).  Take a labelling of A+v on 0..p with v a leaf at 0 in which one gap
+(g labels to its left) is crossed by every bracket.  Push the labels right of the gap up by q: lengths 1..p become q+1..q+p.
+Label B gracefully on the q freed labels with b at block position q-g: the block gives 1..q-1 and the bracket 0-b has length q.
+Needs g <= q and B able to carry label q-g (or g-1, by flipping) at b.
+Expected before running: most bridges, failing on two-star middles.  Actual (`zero/bridge.py`, `bridge.out`): of the bridges
+that carry 0, it reaches 3/3 (n=5), 5/5, 15/16, 32/35, 90/96, 219/238 (n=10).  First miss: two-star 3+1 middle (n=7), as
+expected; other misses include paths-with-forks on one side.  Depth logger for live searches added (`tools/relay/depthlog.py`).
+Next: second construction for the misses (interleaved branch); read `zerolive/depth75.csv` when the 22-tree run ends.
