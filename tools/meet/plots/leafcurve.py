@@ -18,6 +18,13 @@ for n in sorted(D):
     ax.scatter([n], [med], s=70, color="#1f4e79" if big else "white", edgecolor="#1f4e79", lw=2, zorder=3)
     ax.scatter([n], [v[-1]], s=28, color="#c0392b", zorder=3)
     ax.annotate("%d game%s" % (len(v), "s" if len(v) > 1 else ""), (n, v[-1]), textcoords="offset points", xytext=(0, 20 if n == 24 else 8), ha="center", fontsize=8, color="#555")
+P = {12: {0: 6, 2: 4, 3: 1, 4: 8, 5: 25, 6: 28, 7: 8}, 16: {0: 6, 2: 4, 3: 2, 4: 2, 5: 3, 6: 13, 7: 21, 8: 22, 9: 5, 10: 2}, 19: {0: 2, 4: 1, 5: 2, 6: 4, 7: 9, 8: 13, 9: 9}}
+px, pm, pw = [], [], []
+for n in sorted(P):
+    v = sorted(sum(([k] * c for k, c in P[n].items()), [])); px.append(n + 0.6); pm.append(v[len(v) // 2]); pw.append(v[-1])
+ax.plot(px, pm, "-s", color="#c98a00", ms=7, lw=1.5, zorder=4, label="paths only: typical")
+ax.plot(px, pw, ":^", color="#c98a00", ms=6, lw=1.2, zorder=4, label="paths only: worst")
+ax.legend(loc="lower right", fontsize=8.5, frameon=False)
 ax.set_xlabel("dots in the tree before the new leaf"); ax.set_ylabel("fewest dots that must change slot")
 ax.set_ylim(-0.5, 12.5); ax.set_xlim(8, 86); ax.set_yticks(range(0, 13, 2)); ax.grid(axis="y", color="#e6e6e6"); ax.set_axisbelow(True)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
