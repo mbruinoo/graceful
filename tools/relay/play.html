@@ -14,7 +14,7 @@ svg{width:100%;height:auto;display:block}#line{touch-action:none;user-select:non
 #msg{font:600 14px system-ui;margin:6px 0;min-height:20px}#msg.ok{color:#2e9e68}#msg.no{color:#d0453a}
 .ch{display:inline-block;font:12px ui-monospace,monospace;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:9px;padding:0 7px;margin:2px 3px 0 0;opacity:.55}.ch.ok{border-color:#2e9e68;color:#2e9e68;opacity:1}.ch.no{border-color:#d0453a;color:#fff;background:#d0453a;opacity:1}</style></head><body>
 <h1>Tree on the floor</h1>
-<div class="sub">A tree dropped onto a line. Each edge becomes a bracket whose number is the distance between its two ends. Drag a dot to another slot (dropping on a taken slot swaps). The tree is graceful when the line has no spare slots and every bracket has a different number. <a id="back" href="#">Back to progress</a></div>
+<div class="sub">A tree dropped onto a line. Each edge becomes a bracket whose number is the distance between its two ends. Drag a dot to another slot (dropping on a taken slot swaps). The tree is graceful when the line has no spare slots and every bracket has a different number.</div>
 <div class="ctl"><label>Tree <select id="shape"><option value="rand">random</option><option value="path">path</option><option value="star">star</option><option value="spider">spider</option><option value="cat">caterpillar</option><option value="bin">binary</option></select></label>
 <label>dots <input type="range" id="n" min="4" max="16" value="9"> <span id="nv">9</span></label>
 <label id="legl">legs <input type="number" id="legs" min="2" max="8" value="3" style="width:44px"></label>
@@ -92,5 +92,5 @@ const up=()=>{if(drag){drag=null;render()}};S.addEventListener("pointerup",up);S
 function fresh(){$("nv").textContent=$("n").value;$("legl").style.display=$("shape").value=="spider"?"":"none";mk();drop()}
 $("shape").onchange=fresh;$("n").oninput=fresh;$("legs").onchange=fresh;$("rule").onchange=()=>{rule=$("rule").value;drop()};
 $("bdrop").onclick=()=>{if($("shape").value=="rand")mk();drop()};$("bloose").onclick=loose;$("bsq").onclick=squeezeAll;$("bsolve").onclick=solve;
-$("back").href=location.pathname.split("/play")[0];fresh();
+fresh();
 </script></body></html>
