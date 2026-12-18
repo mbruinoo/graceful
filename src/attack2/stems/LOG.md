@@ -2591,3 +2591,8 @@ Meter (author's screenshot, day 1 of 7): 8% of the weekly limit used. Author: "y
 Predicted: "neighbours of 0 largest" would hold. Wrong.
 `zero/buildgif.py` -> `notes/figs/build_leaf_by_leaf.gif` (four random one-leaf builds with 0 fixed, 0 ending deep with >= 3 neighbours; n = 7, 10, 13, 13).
 Next: 8-vertex hand argument; look at the two n = 9 pairs with no L-only build (what replaces the leaf steps).
+
+### (145) 18 Dec: 8-vertex hand cases; the two n = 9 trees with no leaves-only build
+`zero/hand8.py` -> `zero/hand8.out`; write-up `notes/hand8.md`. Labellings with 0 on the deep vertex / leaf-last / leaves-only: S(3,2,2) 14/9/1; cherry+2+2 3/2/1; n=9 (3-leg, cherry, 2-leg) 39/13/0; S(2,2,2,2) 7/6/0.
+The "long brackets start at 0" hunch from hand7 did not survive n = 8. Surviving picture: the last leaf has a short bracket (length k means k-1 brackets miss its gap); k = 1 is the interlaced/alpha gap (Classical setting, Koh-Tan-Rogers), k = 2 one short of it. "k <= 2" Fails at n = 9 as a universal.
+Next: test "near-all-crossing gap" at scale (random trees 30-100, deep v with deg >= 3): needs a solver that fixes 0 on v and asks for a gap missed by <= 1 (then <= 2, 3) brackets.
