@@ -1,0 +1,12 @@
+through n=4: increasing order 1, another order 0, none 0 of 1
+through n=5: increasing order 2, another order 0, none 0 of 2
+through n=6: increasing order 4, another order 0, none 0 of 4
+through n=7: increasing order 7, another order 0, none 0 of 7
+through n=8: increasing order 11, another order 0, none 0 of 11
+through n=9: increasing order 16, another order 0, none 0 of 16
+through n=10: increasing order 22, another order 1, none 0 of 23
+through n=11: increasing order 29, another order 2, none 0 of 31
+through n=12: increasing order 38, another order 3, none 0 of 41
+through n=13: increasing order 49, another order 3, none 1 of 53
+through n=14: increasing order 62, another order 4, none 1 of 67
+K=3 n<=14 block-or-block+stray: increasing 62, other order 4, none [(2, 2, 8)]

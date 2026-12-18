@@ -2918,3 +2918,20 @@ inserts is not written yet.
   new leg's odd-distance vertices in one block, even-distance in the other).  Expected before running: unknown.
   A hand proof that removing the middle leg of S(L^r) gives the formula for S(L^(r-1)) should be immediate from the
   formula; not written.
+
+### (178) Unequal legs: two runs per insert, and "one block plus one stray label" (leaflast/twoblock.py, blockstray.py; 18 Dec)
+* "Spread evenly = dilation" killed by parity: if all old labels became even, the new leg would lie on odd labels and its
+  internal lengths would be even, but it must supply every odd length.
+* Observation, exhaustive (zigzag on the first leg, then whole-leg inserts, each new leg's labels in at most two runs of
+  consecutive labels, legs in increasing order): 3 legs n <= 15: 83 of 83; 4 legs n <= 14: 69 of 71; 5 legs n <= 14: 58
+  of 60; 6 legs n <= 14: 44 of 44; paths (2 legs) n <= 16: 56 of 56.  The four failures (2,2,4,4), (2,2,2,7),
+  (1,2,2,4,4), (2,2,3,3,3) all have a two-run chain in another leg order.  With three runs, increasing order: 4 legs
+  n <= 13: 53 of 53.  "Two runs, increasing order" **Fails** at (2,2,4,4), n = 13.
+* Shape of the two-run inserts met (3-leg spiders n <= 13, second and third insert): 194 one run, 16 odd/even positions
+  split between the runs (the equal-arm shape of (177)), 1144 mixed; typical mixed insert = one block of L-1 plus one
+  stray label, the stray being the first or last vertex of the leg.
+* Observation, exhaustive, each insert = one block, or one block of L-1 plus one stray label, any leg order
+  (`blockstray_K.out`), n <= 14: 3 legs 66 of 67 (62 in increasing order); 4 legs 71 of 71 (61); 5 legs 59 of 60 (54);
+  6 legs 44 of 44 (43).  **Fails** at (2,2,8) n = 13 and (2,2,2,2,4) n = 13 (no order works).  Every failure of every
+  shape rule so far starts with two legs of 2 (the centre of P_5, Rosa's one exception for alpha-labellings of paths).
+* Not yet done: exact hand condition for block + stray (analogue of the helper's Lemma 1); big cases.
