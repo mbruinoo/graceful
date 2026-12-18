@@ -2820,3 +2820,17 @@ Their finding: the same tree with the same moves builds in 0.02 s or is undecide
 CORRECTION to (160) and patterns 4, 14: r75_18_leaf, r75_19_leaf and r75_20_bridge are not hard trees; they build directly
 in 2-14 s with another seed.  "Peel beats time" and "block settles the last bridge" are true as stated but the direct search
 also succeeds, so they are not evidence that 0-on-a-leaf is harder.  A single-seed "undecided" says little about the tree.
+
+### (171) Helper report: three-step (H5) searcher (h5search/REPORT.md, 18 Dec; helper's numbers)
+Independent forward check of (153): in complete mode the searcher builds exactly the 0-carrying pairs for all trees n <= 12
+(4,757 at n=12) and proves "no build" exactly for Van Bussel's non-carrying pairs.  150 builds replayed by a checker, 0 fail.
+Random trees: n=20 60/60; n=30 59/60 (one undecided); n=50 2/22 at 30 s; n=75 0/15; n=100 0/6.  No "no build" verdict at
+any size.  Families: spiders with 6-20 legs of 2 4/4; star + 2a leaves + two 2-legs a=1..6 6/6; caterpillars 16/20;
+complete binary trees n=7, 15, 31 built, 63 and 127 undecided.
+Step usage in 150 builds: 2,071 leaf, 571 peel, 264 branch; branches 2-10 vertices, 174 spread over the labels, 90 on
+consecutive labels; with branches capped at 3 vertices 3 of 12 random 30-vertex pairs are exhausted without a build, so the
+general k-point branch rule is needed, not the block rule.  Consecutive-label losses n=7..12: 1, 1, 3, 7, 12, 28.
+Always legal: peel; a leaf hung on the 0 vertex at the top label.  Fraction of all graceful placements in G: 1.0 (n<=6),
+0.95, 0.88, 0.79, 0.70, 0.60 at n=7..11.
+Searcher gives out between 30 and 50 vertices; single seed, no sweep speed-up, branch size capped at 8-20 -- all three
+are now known to matter ((166), (170)), so the large-size "undecided" counts say little.
