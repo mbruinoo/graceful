@@ -1,0 +1,9 @@
+a5_0_bridge 5 0 LDP built 0.00 2 1 4
+a5_0_lnb 5 1 LDP built 0.00 2 1 4
+a5_0_leaf 5 2 LDP built 0.00 2 1 4
+a5_1_lnb 5 0 LDP built 0.00 2 1 4
+a5_1_lnb 5 1 LDP built 0.00 2 1 4
+a5_1_leaf 5 2 LDP built 0.00 3 1 4
+a5_1_leaf 5 3 LDP built 0.00 2 1 4
+a5_2_lnb 5 0 LDP built 0.00 2 1 4
+a5_2_leaf 5 1 LDP built 0.00 2 1 4

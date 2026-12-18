@@ -2786,3 +2786,15 @@ label g-1 at its root.
 Commit 7135dbe (their branch claude/youthful-keller-1aenwz) cherry-picked: two-leaf move check by a sweep, O(m) per first gap.
 Checked by me on 4 trees of inst75.txt (LD, seed 11): identical position counts (403910, 415754, 411426, 407625), wall time
 22-29 s -> 6.5-8.2 s.  Not yet carried to zerobuild/zb.cpp or h5search/h5s.cpp (helpers still running).
+
+### (167) Helper report: builds with 0 pinned (zerobuild/REPORT.md, 18 Dec; helper's numbers, spot checks noted)
+FAILS: "whenever v can carry 0, some L/D/P/T build keeps 0 on v throughout".  Smallest counterexamples are centres of 3-leg
+spiders: L+D: S(14,6,1), S(15,5,1) (n=22); L+D+P: S(16,6,1) (n=24); L+D+P+T: S(17,7,1) (n=26; also S(20,5,3), S(20,6,3),
+S(21,4,4), S(21,7,1)).  Helper: exact backtracking confirms each centre carries 0; an independent brute force agrees at
+n=22, 24; the n=26 verdict rests on the helper's searcher alone.  Among all 710 three-leg spiders n <= 30: 98 fail under
+L+D, 19 under L+D+P, 5 under L+D+P+T; failing spiders have one leg about two-thirds of n.
+Observation (all trees n <= 13, every vertex orbit, 12,486 pairs at n=13): no failure.
+Random trees, L+D, 0 pinned: 80/80 at n=20, 30, 50; 78/80 at n=75; 21/80 at n=100 (36/80 with P, T; rest undecided).
+L only: 35 of 80 at n=20, proved impossible for 45; nothing built at n >= 50.  57,104 builds replayed by a separate checker.
+This kills the pinned-0 form of the induction for spiders; H5's branch and peel steps are not covered by this failure.
+Running: does a whole leg go on last for these spiders (`leaflast/spider3.py`).
