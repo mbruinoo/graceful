@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Breadth pass for leaf repair. For each seed: a random tree on N dots (dot i joins a random earlier dot),
 a graceful line of it (found by leafnear from a random start), then for LEAVES random leaf positions the exact
-fewest dots that must move to absorb the leaf, up to K (leafexact). One line per game, then a tally.
-  python3 leafsweep.py N SEED_FROM SEED_TO K [LEAVES] [JOBS]     needs ./leafnear and ./leafexact built
+fewest dots that must move to absorb the leaf, up to K (leafchase, the damage-following exact check). One line per game, then a tally.
+  python3 leafsweep.py N SEED_FROM SEED_TO K [LEAVES] [JOBS]     needs ./leafnear and ./leafchase built
 """
 import sys, os, subprocess, random
 from collections import Counter
@@ -21,7 +21,7 @@ def one(seed):
     if line is None or repeats(E, line): return ["N=%d seed %d: no graceful line found, skipped" % (N, seed)], []
     rows, res = [], []
     for v in r.sample(range(N), min(L, N)):
-        o = run("leafexact", [str(K)], inst(E + [(v, N)], line + [N]))[0]
+        o = run("leafchase", [str(K)], inst(E + [(v, N)], line + [N]))[0]
         res.append(o.split()[0] if not o.startswith("more") else ">%d" % K)
         rows.append("N=%d seed %d leaf on %d (degree %d before): %s" % (N, seed, v, sum(v in e for e in E), o))
     return rows, res
