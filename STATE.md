@@ -31,14 +31,17 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
 * No helpers are out. All four of today's helper reports are read, logged and committed: `notes/reusable_lemmas.md`,
   `lean/Parity.lean`, `explore/zerobuild/REPORT.md`, `explore/h5search/REPORT.md`.
 
-## Next three steps
-1. Give `h5search/h5s.cpp` and `zerobuild/zb.cpp` the sweep speed-up (LOG 166) and run them under `tools/race.py`
-   (4 seeds); redo 50, 75, 100 vertices. Old "undecided" counts at those sizes say little.
-2. Write the bridge statement up with a picture (`notes/`), then attack the unproved piece: which labels can the root of a
-   large tree carry? (Anick 2016 calls this k-ubiquity; his Theorem 2 gives the known obstruction, high degree.)
-3. README: add today's Observations and attributions (Anick 2016 for parity, two-stars, 0-ubiquity to 17 vertices;
-   Broersma–Hoede 1999 and Koh–Rogers–Tan 1980 for doubling; Koh–Tan–Rogers 1979 for B; Dumas Lemma 6.1 for P); update
-   `web/evidence.json` if numbers are added. Also provable by hand: spider leg pattern, always-legal steps (LOG 171).
+## Next steps (revised 18 Dec after LOG 172-173 and a review note from the efficiency session)
+1. **Spiders, one leg at a time** is the live thread: zigzag on the shortest leg, insert each longer leg whole at 0.
+   710/710 three-leg spiders n ≤ 30; all 4-7-leg spiders n ≤ 12..14; greedy (nothing revised) 12/12 at 40 vertices;
+   solver too slow on the last leg at 100 (undecided). Wanted: a hand rule for one insert. A helper is on it
+   (`leaflast/legrule/REPORT.md` when done). Solid-block inserts only cover super-increasing legs (LOG 173).
+   General spiders graceful is, from memory, open (3 legs HKR 1982; ≤4 legs Panpa–Poomsa-ard 2016; near-equal legs
+   Bahls–Lake–Wertheim 2010) -- check Gallian's survey before saying so anywhere.
+2. If a rule survives: prove it, then widen the branch from a path to a path with leaves.
+3. Dropped: 50/75/100 reruns of the three-step searcher (seed race: 3 of 20 at 50), bridge coverage tables; the bridge
+   statement gets a brief write-up only (its ingredients are Rosa's alpha-labellings and Anick's k-ubiquity).
+4. README attribution pass still owed (Anick 2016; Broersma–Hoede 1999; Koh–Rogers–Tan 1980; Koh–Tan–Rogers 1979; Dumas 6.1).
 
 ## Author preferences not in CLAUDE.md
 * Wants to watch work live: every long job gets a watcher on the relay page; real-time drawing, not replay; a meaningful
