@@ -48,3 +48,4 @@ src/attack2/explore/dogears/*.txt
 src/attack2/explore/dogears/*.err
 lean/build/
 runs.db
+small.db
