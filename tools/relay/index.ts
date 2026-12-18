@@ -2,10 +2,10 @@
 // Nothing is stored on disk. Two secrets, both set as service variables, never in the code:
 //   WRITE_TOKEN  required (as "Authorization: Bearer ...") to post a line
 //   VIEW_TOKEN   part of the viewing address; anyone without it gets 404
-// A line may be plain text, or JSON {msg, done, total, end?, keep? (card stays visible when quiet, until an end), cum?:[counts per colour], legend?:[names], edges:[[u,v,highlight?],...]} to draw the current tree and a progress bar.
+// A line may be plain text, or JSON {msg, done, total, end?, keep? (card stays visible when quiet, until an end), cum?:[counts per colour], legend?:[names], edges:[[u,v,colour?],...], panels?:[{t:title, edges, chips?:[[text,"ok"|"no"|""],...], c?:chips caption, n?:note}]} to draw the current tree, a progress bar, and several small drawings side by side. colour: 0 plain, 1 red highlight, 2.. one colour per group (e.g. per spider leg).
 // Every other path answers 404. Lines are text only, capped in size and number.
 const W = Bun.env.WRITE_TOKEN ?? "", V = Bun.env.VIEW_TOKEN ?? "";
-const MAX_LINES = 400, MAX_LEN = 3000, MAX_VIEWERS = 6, MAX_PER_10S = 200;
+const MAX_LINES = 400, MAX_LEN = 24000, MAX_VIEWERS = 6, MAX_PER_10S = 200;
 type Line = { t: number; run: string; text: string };
 const lines: Line[] = [];
 const viewers = new Set<ReadableStreamDefaultController<Uint8Array>>();
@@ -23,7 +23,7 @@ const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <style>:root{color-scheme:light dark}body{font:14px/1.4 ui-monospace,Menlo,monospace;margin:0;padding:16px;background:Canvas;color:CanvasText}
 h1{font:600 18px system-ui;margin:0 0 4px}#s{font:12px system-ui;opacity:.7;margin-bottom:12px}
 .run{border:1px solid color-mix(in srgb,CanvasText 25%,transparent);border-radius:8px;padding:10px 12px;margin:8px 0}
-.name{font:600 13px system-ui}.now{font-size:15px;margin:4px 0;overflow-wrap:anywhere}.age{font:11px system-ui;opacity:.6}
+.name{font:600 13px system-ui}.now{font-size:15px;margin:4px 0;overflow-wrap:anywhere;white-space:pre-wrap}.pn{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0}.pn>div{flex:1 1 280px;max-width:440px;border:1px solid color-mix(in srgb,CanvasText 15%,transparent);border-radius:6px;padding:6px 8px}.pt{font:600 12px system-ui}.pc{font:11px system-ui;opacity:.85;margin-top:2px}.ch{display:inline-block;font:11px ui-monospace,monospace;border:1px solid color-mix(in srgb,CanvasText 30%,transparent);border-radius:9px;padding:0 6px;margin:2px 3px 0 0}.ch.ok{border-color:#2e9e68;color:#2e9e68}.ch.no{border-color:#d0453a;color:#d0453a;text-decoration:line-through}.age{font:11px system-ui;opacity:.6}
 .bar{height:8px;border-radius:4px;background:color-mix(in srgb,CanvasText 15%,transparent);overflow:hidden;margin:6px 0}.bar{display:flex}.bar div{height:100%;width:0;background:#3b82c4;flex:none}.lg{font:11px system-ui;opacity:.8}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px}svg{width:100%;max-width:600px;height:auto}
 #log{margin-top:14px;max-height:50vh;overflow:auto;border-top:1px solid color-mix(in srgb,CanvasText 25%,transparent);padding-top:8px}
 .hf .run.fin{display:none}#t{font:12px system-ui;display:block;margin:0 0 8px;cursor:pointer}
@@ -31,22 +31,28 @@ h1{font:600 18px system-ui;margin:0 0 4px}#s{font:12px system-ui;opacity:.7;marg
 <h1>Progress</h1><div id="s">Connecting…</div><label id="t"><input type="checkbox" id="hf" checked> Hide finished runs <span id="fc"></span></label><div id="runs"></div><div id="log"></div>
 <script>
 const runs=new Map(),R=document.getElementById("runs"),L=document.getElementById("log"),S=document.getElementById("s");let n=0;
-function draw(svg,e){while(svg.firstChild)svg.firstChild.remove();if(!Array.isArray(e)||!e.length)return;const NS="http://www.w3.org/2000/svg";let mx=1;
+function draw(svg,e){while(svg.firstChild)svg.firstChild.remove();if(!Array.isArray(e)||!e.length)return;const NS="http://www.w3.org/2000/svg",P=[0,"#d0453a","#3b82c4","#2e9e68","#c98a00","#8e5bd0","#1aa3a3","#d0589b"];let mx=1;
  for(const q of e){if(!Array.isArray(q))return;mx=Math.max(mx,+q[0]||0,+q[1]||0)}const W=600,p=14,u=(W-2*p)/mx,y=150;
  for(const q of e){const a=Math.min(+q[0],+q[1]),b=Math.max(+q[0],+q[1]);if(!(b>a))continue;const r=(b-a)*u/2,h=Math.min(140,r*.9);const t=document.createElementNS(NS,"path");
-  t.setAttribute("d","M"+(p+a*u)+","+y+" A"+r+","+h+" 0 0 1 "+(p+b*u)+","+y);t.setAttribute("fill","none");t.setAttribute("stroke",q[2]?"#d00000":"currentColor");t.setAttribute("stroke-width",q[2]?"2.2":"1.2");t.setAttribute("opacity",q[2]?"1":".7");svg.append(t)}
+  t.setAttribute("d","M"+(p+a*u)+","+y+" A"+r+","+h+" 0 0 1 "+(p+b*u)+","+y);const c=+q[2]||0;t.setAttribute("fill","none");t.setAttribute("stroke",c?P[c%8]||P[1]:"currentColor");t.setAttribute("stroke-width",c?"2.2":"1.2");t.setAttribute("opacity",c?"1":".7");svg.append(t)}
+ for(let i=0;i<=mx;i++){const k=document.createElementNS(NS,"line");k.setAttribute("x1",p+i*u);k.setAttribute("x2",p+i*u);k.setAttribute("y1",y);k.setAttribute("y2",y+3);k.setAttribute("stroke","currentColor");k.setAttribute("opacity",".5");svg.append(k);
+  if(mx<=24||i%5==0){const n=document.createElementNS(NS,"text");n.setAttribute("x",p+i*u);n.setAttribute("y",y+17);n.setAttribute("text-anchor","middle");n.setAttribute("font-size","14");n.setAttribute("fill","currentColor");n.setAttribute("opacity",".75");n.textContent=i;svg.append(n)}}
  const l=document.createElementNS(NS,"line");l.setAttribute("x1",p);l.setAttribute("x2",W-p);l.setAttribute("y1",y);l.setAttribute("y2",y);l.setAttribute("stroke","currentColor");l.setAttribute("opacity",".4");svg.append(l)}
 function add(d){n++;let r=runs.get(d.run);if(!r){const b=document.createElement("div");b.className="run";const a=document.createElement("div");a.className="name";a.textContent=d.run;
  const c=document.createElement("div");c.className="now";const g=document.createElement("div");g.className="bar";const f=document.createElement("div");g.append(f);g.hidden=true;
- const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 600 160");v.style.display="none";
- const e=document.createElement("div");e.className="age";const k=document.createElement("div");k.className="lg";b.append(a,c,g,k,v,e);R.prepend(b);r={b,c,e,g,f,v,k,t:0,cum:null};runs.set(d.run,r)}
+ const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 600 172");v.style.display="none";const pn=document.createElement("div");pn.className="pn";
+ const e=document.createElement("div");e.className="age";const k=document.createElement("div");k.className="lg";b.append(a,c,g,k,v,pn,e);R.prepend(b);r={b,c,e,g,f,v,k,pn,t:0,cum:null};runs.set(d.run,r)}
  let text=d.text,j=null;if(text[0]=="{"){try{j=JSON.parse(text)}catch{}}
  if(j&&typeof j=="object"){text=String(j.msg??"");const dn=+j.done,tt=+j.total;if(tt>0&&dn>=0){r.g.hidden=false;const pc=Math.min(100,100*dn/tt);if(Array.isArray(j.cum)){const C=["#1f7a4d","#3b82c4","#c0392b","#c98a00"],sm=x=>x.reduce((p,q)=>p+(+q||0),0);r.f.style.width="0";
    if(!r.cum||sm(j.cum)<sm(r.cum)||r.tt!==tt){while(r.g.children.length>1)r.g.lastChild.remove();r.cum=j.cum.map(()=>0);r.tt=tt}
    j.cum.forEach((x,i)=>{const dl=(+x||0)-(r.cum[i]||0);if(dl>0){const la=r.g.lastChild;if(la!==r.f&&la.dataset.i==i){la.style.width=(parseFloat(la.style.width)+100*dl/tt)+"%"}else{const z=document.createElement("div");z.dataset.i=i;z.style.background=C[i%4];z.style.width=(100*dl/tt)+"%";r.g.append(z)}}});r.cum=j.cum.slice();
    if(Array.isArray(j.legend)&&!r.k.firstChild)j.legend.slice(0,4).forEach((t,i)=>{const q=document.createElement("i");q.style.background=C[i];r.k.append(q,document.createTextNode(String(t)))})}
   else if(!r.cum)r.f.style.width=pc+"%";text=(text?text+"  ":"")+dn+" of "+tt+" ("+pc.toFixed(pc<10?1:0)+"%)"}
-  if(j.edges){r.v.style.display="block";draw(r.v,j.edges)}
+  if(j.edges){r.v.style.display="block";draw(r.v,j.edges)}else r.v.style.display="none";
+  r.pn.replaceChildren();if(Array.isArray(j.panels))for(const q of j.panels.slice(0,24)){if(!q||typeof q!="object")continue;const d=document.createElement("div"),h=document.createElement("div");h.className="pt";h.textContent=String(q.t??"");d.append(h);
+   if(Array.isArray(q.edges)){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 600 172");draw(s,q.edges);d.append(s)}
+   if(Array.isArray(q.chips)){const w=document.createElement("div");w.className="pc";if(q.c)w.append(document.createTextNode(String(q.c)+" "));for(const z of q.chips.slice(0,40)){const sp=document.createElement("span");sp.className="ch"+(z[1]=="ok"?" ok":z[1]=="no"?" no":"");sp.textContent=String(Array.isArray(z)?z[0]:z);w.append(sp)}d.append(w)}
+   if(q.n){const w=document.createElement("div");w.className="pc";w.textContent=String(q.n);d.append(w)}r.pn.append(d)}
   const E={built:["Built (complete)","#1f7a4d"],done:["Check complete","#1f7a4d"],cap:["Stopped at the time cap, not decided","#c98a00"],stranded:["Exhausted: no build exists","#c0392b"],ended:["Run ended","#888"]}[j.end];
   if(!r.cum)r.f.style.background=E?E[1]:"#3b82c4";if(E)text=E[0]+(text?".  "+text:"")}
  else if(text=="finished")text="Run ended";
@@ -71,7 +77,7 @@ Bun.serve({
       const now = Date.now();
       if (now - windowStart > 10000) { windowStart = now; windowCount = 0; }
       if (++windowCount > MAX_PER_10S) return new Response("Slow down", { status: 429, headers: base });
-      const raw = (await req.text()).slice(0, 8000);
+      const raw = (await req.text()).slice(0, 32000);
       let run = "run", text = raw;
       try { const j = JSON.parse(raw); run = String(j.run ?? "run"); text = String(j.text ?? ""); } catch {}
       const line = { t: now, run: run.slice(0, 80), text: text.slice(0, MAX_LEN) };
