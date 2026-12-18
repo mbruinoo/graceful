@@ -2660,3 +2660,9 @@ Next: the branch-insertion rule in closed form (what the k-point rule says when 
 * `zero/h5_12.out`: n = 12, class G (leaf / branch at 0 / peel): leaves 1837/1837, two neighbours 1603/1603, three or more 1317/1317. Observation now reads: all trees n <= 12, every (T,v) that carries 0 carries it in G (4,757 pairs at n = 12; the helper's independent exhaustive LDPT count at n = 12 is also 4,757 built). Branch + peel alone: 4,747; leaf + peel alone: 3,781.
 * `explore/zerolive/zb_live.cpp`: copy of the helper's searcher `zerobuild/zb.cpp` with a LIVE hook (current partial build as edges, 4 times a second, to the relay). Running on the 27 random 75-vertex trees left undecided at 20 s (`zerolive/inst75.txt`), now 300 s each -> `zerolive/rerun75.out`.
 * Relay page: hide-finished toggle (default on); replay script kept (`tools/relay/replay_chain.py`) but switched off at the author's request for real-time only.
+
+### (154) 18 Dec: branch step restricted to consecutive labels; H5 searcher handed out
+* `zero/h5c.py 10` -> `zero/h5c.out`: class G with the branch step restricted to branches on consecutive labels (block insertion). Fails as a universal, smallest n = 7 (middle of the two-star with 3 and 1 leaves), but misses only 12 of 1837 pairs at n = 11 (7 with 0 on a leaf, 4 with two neighbours, 1 with three or more). Most missed trees are two-star-like.
+* `leaflast/branchk.out` complete: random trees n = 50, 5 trees: 3 yes (via the big branch), 2 undecided at 60 s per branch.
+* Live rerun of the 27 undecided 75-vertex trees (300 s each): first two built at 20 s and 33 s (`zerolive/rerun75_part1.out`); remaining 25 running -> `rerun75_part2.out`.
+* Helper (opus) launched: searcher for H5 builds (leaf / branch at 0 / peel) with a live view, validation against h5.py for n <= 10, then random trees n = 20-100 and families -> `explore/h5search/REPORT.md`.

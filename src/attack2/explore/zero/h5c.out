@@ -1,0 +1,33 @@
+n=3 leaf: 1 pairs, all three 1, with the branch on consecutive labels 1 | deg2: 1 pairs, all three 1, with the branch on consecutive labels 1
+n=4 leaf: 2 pairs, all three 2, with the branch on consecutive labels 2 | deg2: 1 pairs, all three 1, with the branch on consecutive labels 1 | deg>=3: 1 pairs, all three 1, with the branch on consecutive labels 1
+n=5 leaf: 4 pairs, all three 4, with the branch on consecutive labels 4 | deg2: 3 pairs, all three 3, with the branch on consecutive labels 3 | deg>=3: 2 pairs, all three 2, with the branch on consecutive labels 2
+n=6 leaf: 9 pairs, all three 9, with the branch on consecutive labels 9 | deg2: 5 pairs, all three 5, with the branch on consecutive labels 5 | deg>=3: 5 pairs, all three 5, with the branch on consecutive labels 5
+n=7 leaf: 19 pairs, all three 19, with the branch on consecutive labels 19 | deg2: 16 pairs, all three 16, with the branch on consecutive labels 15 | deg>=3: 12 pairs, all three 12, with the branch on consecutive labels 12
+     not with consecutive-label branches: deg2 ((()()())(()))
+n=8 leaf: 47 pairs, all three 47, with the branch on consecutive labels 46 | deg2: 35 pairs, all three 35, with the branch on consecutive labels 35 | deg>=3: 30 pairs, all three 30, with the branch on consecutive labels 30
+     not with consecutive-label branches: leaf (((()()())(())))
+n=9 leaf: 112 pairs, all three 112, with the branch on consecutive labels 111 | deg2: 96 pairs, all three 96, with the branch on consecutive labels 94 | deg>=3: 75 pairs, all three 75, with the branch on consecutive labels 75
+     not with consecutive-label branches: deg2 ((()()()())(()()))
+     not with consecutive-label branches: leaf ((((()()())(()))))
+     not with consecutive-label branches: deg2 ((()()()()())(()))
+n=10 leaf: 283 pairs, all three 283, with the branch on consecutive labels 280 | deg2: 238 pairs, all three 238, with the branch on consecutive labels 234 | deg>=3: 194 pairs, all three 194, with the branch on consecutive labels 194
+     not with consecutive-label branches: leaf (((()()()())(()())))
+     not with consecutive-label branches: leaf (((()()()()())(())))
+     not with consecutive-label branches: deg2 ((((())))((())(())))
+     not with consecutive-label branches: deg2 ((((())))(()()()()))
+     not with consecutive-label branches: leaf (((((()()())(())))))
+     not with consecutive-label branches: deg2 ((()()()())(()()()))
+     not with consecutive-label branches: deg2 ((()()()()()())(()))
+n=11 leaf: 715 pairs, all three 715, with the branch on consecutive labels 708 | deg2: 621 pairs, all three 621, with the branch on consecutive labels 617 | deg>=3: 501 pairs, all three 501, with the branch on consecutive labels 500
+     not with consecutive-label branches: deg>=3 ((((())))(())(())(()))
+     not with consecutive-label branches: leaf (((()()()()()())(())))
+     not with consecutive-label branches: leaf (((((())))(()()()())))
+     not with consecutive-label branches: deg2 ((((()))()())(((()))))
+     not with consecutive-label branches: leaf (((((())))((())(()))))
+     not with consecutive-label branches: leaf (((()()()())(()()())))
+     not with consecutive-label branches: leaf ((((()()()())(()()))))
+     not with consecutive-label branches: deg2 ((()()()()()())(()()))
+     not with consecutive-label branches: leaf ((((((()()())(()))))))
+     not with consecutive-label branches: leaf ((((()()()()())(()))))
+     not with consecutive-label branches: deg2 (((()()))(()()()()()))
+     not with consecutive-label branches: deg2 ((()()()()())(()()()))
