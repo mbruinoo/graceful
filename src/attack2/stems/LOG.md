@@ -2711,3 +2711,9 @@ Live rerun of the 27 undecided 75-vertex trees at 300 s: 23 built, 2 undecided (
 Depth log (18 trees): 70+ of 75 placed within 3 s on 14 of 18; <3% of frames under 30 placed; but one recorded search
 (r75_9_bridge) does fall back to ~20.  Gif: `notes/figs/search_75_vertices.gif`.
 Next: the two leaf cases in peeled form (`zerolive/peel75.txt`); what is special about two-star 6+1.
+
+### (160) Peel beats time: the two undecided leaf cases (18 Dec)
+Expected: peeled form builds.  Actual (`zerolive/peel75.out`): r75_18_leaf and r75_19_leaf, both undecided after 300 s with 0
+on the leaf, build in 4 s and 15 s once the leaf is removed and 0 is held on its neighbour (74 vertices, one or two leaves at
+a time).  A build of T-leaf with 0 on the neighbour gives T with 0 on the leaf (hang the leaf with the top label, flip).
+Note this final labelling is graceful with 0 on the leaf but its last step is the peel, not a leaf move.
