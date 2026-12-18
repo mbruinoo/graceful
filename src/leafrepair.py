@@ -34,17 +34,19 @@ def dist(a, b):
             c += 1
             while not seen[i]: seen[i] = 1; i = to[i]
     return n - c
-N = int(sys.argv[1]); S = int(sys.argv[2]) if len(sys.argv) > 2 else 0; R = random.Random(1)
-for n in range(4, N + 1):
-    hist = Counter(); worst = None
-    for T in nx.nonisomorphic_trees(n):
-        E = list(T.edges()); starts = graceful(n, E)
-        if S and len(starts) > S: starts = R.sample(starts, S)
-        for v in range(n):
-            G = graceful(n + 1, E + [(v, n)])
-            for st in starts:
-                a = st + (n,); d = min(dist(a, g) for g in G); hist[d] += 1
-                if worst is None or d > worst[0]: worst = (d, E, v, st)
-    tot = sum(hist.values())
-    print("n=%d -> %d dots: %d cases; swaps needed: %s; worst %d (tree %s, leaf on dot %d, start %s)" % (
-        n, n + 1, tot, " ".join("%d:%.0f%%" % (k, 100 * hist[k] / tot) for k in sorted(hist)), worst[0], worst[1], worst[2], worst[3]), flush=True)
+def main():
+    N = int(sys.argv[1]); S = int(sys.argv[2]) if len(sys.argv) > 2 else 0; R = random.Random(1)
+    for n in range(4, N + 1):
+        hist = Counter(); worst = None
+        for T in nx.nonisomorphic_trees(n):
+            E = list(T.edges()); starts = graceful(n, E)
+            if S and len(starts) > S: starts = R.sample(starts, S)
+            for v in range(n):
+                G = graceful(n + 1, E + [(v, n)])
+                for st in starts:
+                    a = st + (n,); d = min(dist(a, g) for g in G); hist[d] += 1
+                    if worst is None or d > worst[0]: worst = (d, E, v, st)
+        tot = sum(hist.values())
+        print("n=%d -> %d dots: %d cases; swaps needed: %s; worst %d (tree %s, leaf on dot %d, start %s)" % (
+            n, n + 1, tot, " ".join("%d:%.0f%%" % (k, 100 * hist[k] / tot) for k in sorted(hist)), worst[0], worst[1], worst[2], worst[3]), flush=True)
+if __name__ == "__main__": main()
