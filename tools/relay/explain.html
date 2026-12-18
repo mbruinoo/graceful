@@ -2,89 +2,219 @@
 <style>
 :root{color-scheme:light;--bad:#c82828}
 html{background:#fff}
-body{margin:0;background:#fff;color:#000;font:19px/1.5 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
-header{max-width:1040px;margin:0 auto;padding:9vh 28px 5vh}
-h1{font-weight:400;font-size:38px;line-height:1.15;margin:0 0 18px}
-header p{max-width:560px;margin:0 0 10px}
-a{color:inherit}
-main{max-width:1040px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:48px}
-#steps{padding-bottom:45vh}
-.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .5s}
+body{margin:0;background:#fff;color:#000;font:20px/1.5 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
+a{color:inherit;text-underline-offset:3px}
+#intro{height:230vh}
+#intro .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+#intro .in{max-width:680px;padding:0 24px}
+h1{font-weight:400;font-size:44px;line-height:1.15;margin:0 0 28px}
+#intro p{margin:0;font-size:23px}
+.keep{position:relative;display:inline-block;white-space:nowrap;margin-top:6px}
+.q{opacity:0}.q.pre{position:absolute;right:100%;white-space:pre}
+.pm{position:relative}.pm .q{position:absolute;left:0}
+main{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);column-gap:52px}
+#steps{padding-bottom:40vh}
+.step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.18;transition:opacity .5s}
 .step.on{opacity:1}
-.step h2{font-weight:400;font-style:italic;font-size:24px;margin:0 0 10px}
-.step p{margin:0 0 10px}
+.step p{margin:0 0 12px}
+.small{font-size:16px;font-style:italic}
 #fig{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
-svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.e{stroke:#000;stroke-width:2;stroke-linecap:round;transition:stroke .6s,stroke-width .6s,opacity .45s}
-.e.loop{stroke:var(--bad);stroke-width:3.4}
-.e.gone{opacity:0}
-.e.loop.hov{stroke-dasharray:1 9}
-.h{stroke:transparent;stroke-width:22;stroke-linecap:round}
-.h.loop{cursor:pointer}
-.d{fill:#000;stroke:#fff;stroke-width:2.5;cursor:grab;touch-action:none}
-.d.drag{cursor:grabbing}
-#cap{text-align:center;font-style:italic;font-size:21px;height:32px;position:relative;margin-top:4px}
-#cap span{position:absolute;left:0;right:0;transition:opacity .6s}
-#cap span.off{opacity:0}
-@media(max-width:760px){
- body{font-size:18px}h1{font-size:30px}header{padding:6vh 20px 3vh}
+#stage{position:relative;width:min(100%,86vh);aspect-ratio:6/5;margin:0 auto;--k:1}
+svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible}
+.layer{transition:opacity .6s}.layer.off{opacity:0;pointer-events:none}
+.e{fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;transition:stroke .6s,stroke-width .6s,opacity .5s}
+.e.red{stroke:var(--bad);stroke-width:3.4}.e.thick{stroke-width:6}.e.off{opacity:0}
+.el{font-size:19px;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round;transition:opacity .5s,fill .5s}
+.el.off{opacity:0}.el.red{fill:var(--bad);font-weight:700}
+.n{transition:opacity .5s}.n.off{opacity:0;pointer-events:none}
+.n circle{fill:#000;stroke:#fff;stroke-width:2.5;transition:fill .5s,stroke .5s;cursor:grab;touch-action:none}
+.n.ring circle{fill:#fff;stroke:#000;stroke-width:2}
+.n.bad circle{stroke:var(--bad);stroke-width:3}
+.n.tw circle{stroke-width:4}
+.n.fix circle{cursor:default}
+.n text{font-size:21px;text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .45s}
+.n.t text{opacity:1}
+.n .bolt{fill:#fff;opacity:0;transition:opacity .5s;pointer-events:none}.n.bolt .bolt{opacity:1}
+.axis{stroke:#000;stroke-width:1.2;transition:opacity .6s}.axis.off{opacity:0}
+.co{transition:opacity .6s}.co.off{opacity:0}.co line{stroke:#000;stroke-width:1}.co text{font-size:18px;font-style:italic;text-anchor:middle;dominant-baseline:central}
+.ct{font-size:15px;text-anchor:middle}.ci{font-size:16px;font-style:italic;text-anchor:middle}
+.bn text{font-size:17px}
+#ins input{position:absolute;transform:translate(-50%,-50%);width:calc(32px*var(--k));padding:0;border:0;outline:0;background:transparent;text-align:center;font:inherit;font-size:calc(21px*var(--k));color:#000;caret-color:#000}
+#ins.off{display:none}
+#used{height:34px;text-align:center;transition:opacity .5s}#used.off{opacity:0}
+#used span{display:inline-block;width:26px;height:28px;margin:0 5px;border-bottom:1.5px solid #000;font-size:21px;line-height:28px;transition:color .4s}
+#used span.red{color:var(--bad);font-weight:700}
+#cap{text-align:center;font-style:italic;font-size:21px;height:32px;margin-top:6px}
+#cap a{cursor:pointer;text-decoration:underline}
+@media(max-width:780px){
+ body{font-size:18px}h1{font-size:32px}#intro p{font-size:20px}
  main{display:flex;flex-direction:column;padding:0}
- #fig{order:-1;align-self:stretch;height:auto;top:0;background:#fff;z-index:1;padding:6px 12px 2px;border-bottom:1px solid #000}
- svg{max-height:46vh}
+ #fig{order:-1;align-self:stretch;height:auto;background:#fff;z-index:1;padding:6px 10px 2px;border-bottom:1px solid #000}
+ #stage{width:min(100%,50vh)}
+ #used{height:30px}#cap{height:28px;font-size:18px;margin-top:2px}
  #steps{padding:0 20px 40vh}
- .step{min-height:62vh;justify-content:flex-start;padding-top:9vh}
+ .step{min-height:70vh;justify-content:flex-start;padding-top:8vh}
 }
 </style></head><body>
-<header>
-<h1>The Graceful Tree Conjecture</h1>
-<p>One puzzle in particular has plagued researchers since 1967: the Graceful Tree Conjecture.</p>
-<p>We've already computed the graceful labelling of every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>). But the conjecture has not yet been proven.</p>
-</header>
+<header id="intro"><div class="pin"><div class="in">
+<h1 class="fade">What is the Graceful Tree Conjecture?</h1>
+<p><span class="fade">In 1967 the mathematician Alexander Rosa, building on questions raised by Gerhard Ringel and Anton Kotzig, proposed what is now known as the Graceful Tree Conjecture. It has remained an outstanding question in</span><br><span class="keep"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></p>
+</div></div></header>
 <main>
 <div id="steps">
-<section class="step" data-step="1">
-<p>The points are called &ldquo;nodes,&rdquo; and the lines are called &ldquo;edges&rdquo;.</p>
-</section>
-<section class="step" data-step="2">
-<p>In mathematics, a &ldquo;tree&rdquo; is a set of points joined by lines, with no loops.</p>
-</section>
+<section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies networks. A graph is a collection of points, called nodes, joined by lines, called edges.</p></section>
+<section class="step" data-s="grid"><p>Graphs can represent many kinds of systems. The nodes might be the stations of a power grid, and the edges the lines that carry electricity between them.</p></section>
+<section class="step" data-s="roads"><p>Or the nodes might be towns and the edges the roads between them, each with its length, so that the graph can be used to find the shortest route from one town to another.</p></section>
+<section class="step" data-s="loops"><p>Graphs can contain loops: routes that leave a node and come back to it without retracing a step.</p></section>
+<section class="step" data-s="tree"><p>A special kind of graph, called a tree, contains no loops.</p></section>
+<section class="step" data-s="rule"><p>The nodes and edges of a tree can be labelled with numbers, and mathematicians have devised many sets of rules for doing so. One of them is called graceful labelling.</p></section>
+<section class="step" data-s="nodes"><p>First, each node is given a different number, from 1 up to the number of nodes in the tree.</p></section>
+<section class="step" data-s="edges"><p>Then each edge is given the difference between the two numbers it connects. If every edge ends up with a different number, the labelling is graceful.</p></section>
+<section class="step" data-s="bad"><p>Not every labelling is graceful. Exchange two of the numbers, and two of the edges can come out the same.</p></section>
+<section class="step" data-s="ask"><p>Can every tree be gracefully labelled? That is the question behind the Graceful Tree Conjecture.</p></section>
+<section class="step" data-s="big"><p>As trees grow larger, the problem becomes more difficult. Computers have found a graceful labelling for every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>), but no one has shown that one exists for every tree.</p></section>
+<section class="step" data-s="play"><p>It helps to begin with a small tree. Type a number into each node, and see whether you can make the labelling graceful.</p></section>
+<section class="step" data-s="drop"><p>The problem becomes easier to see when the nodes are set down in a row, in the order of their numbers. Each edge becomes a bracket, and its number is simply its width.</p></section>
+<section class="step" data-s="bench"><p>Try labelling a tree again in this form. Drag a node along the row to exchange it with another. The numbers underneath show which edge numbers have been used.</p></section>
+<section class="step" data-s="result"><p>This project studies what happens when one new node is added to a tree that is already graceful: how many of the existing nodes have to move before the labelling is graceful again?</p><p>In the trials run so far, on trees of up to 80 nodes, it has never taken more than nine, and the number does not appear to grow with the size of the tree.</p><p class="small">An observation from a limited number of trials, not a proof.</p></section>
+<section class="step" data-s="end"><p>Now try a harder one yourself. This tree has seven nodes; it can also be opened in the <a id="pg" href="https://playground-production-a6dbbcc1.up.railway.app/#e=0-1.1-2.1-3.3-4.4-5.4-6&p=0.1.2.3.4.5.6&k=6">full playground</a>, which has more ways to move it.</p></section>
 </div>
-<div id="fig"><svg id="g" viewBox="0 0 600 500" aria-label="A graph you can drag"></svg><div id="cap"><span id="c1"></span><span id="c2" class="off">Not a tree</span><span id="c3" class="off">A tree</span></div></div>
+<div id="fig"><div id="stage"><svg id="g" viewBox="0 0 600 500"></svg><div id="ins" class="off"></div></div><div id="used" class="off"></div><div id="cap"></div></div>
 </main>
 <script>
-// Small force layout in the manner of d3-force (ISC, Mike Bostock): springs on edges, repulsion between nodes, a pull to the centre.
-const NS="http://www.w3.org/2000/svg",G=document.getElementById("g"),W=600,H=500,PAD=22,LEN=74;
-const EDGES=[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,6],[6,3],[4,6],[6,7],[0,8]];
-const N=9,nodes=[],edges=[];
-let step=1,alpha=0,target=0,drag=null,raf=0;
-function mk(t,c){const e=document.createElementNS(NS,t);e.setAttribute("class",c);return e}
-for(let i=0;i<N;i++){const a=2*Math.PI*i/N;nodes.push({x:W/2+150*Math.cos(a),y:H/2+150*Math.sin(a),vx:0,vy:0,f:false})}
-const gl=mk("g",""),gh=mk("g",""),gd=mk("g","");G.append(gl,gh,gd);
-EDGES.forEach((q,i)=>{const e={a:q[0],b:q[1],on:true,loop:false,l:mk("line","e"),h:mk("line","h")};gl.append(e.l);gh.append(e.h);e.h.addEventListener("click",()=>cut(e));e.h.addEventListener("pointerenter",()=>e.l.classList.add("hov"));e.h.addEventListener("pointerleave",()=>e.l.classList.remove("hov"));edges.push(e)});
-nodes.forEach((p,i)=>{p.c=mk("circle","d");p.c.setAttribute("r",10);gd.append(p.c);
- p.c.addEventListener("pointerdown",ev=>{ev.preventDefault();p.c.setPointerCapture(ev.pointerId);p.c.classList.add("drag");drag=p;p.f=true;target=.3;run()});
- p.c.addEventListener("pointermove",ev=>{if(drag!==p)return;const r=G.getBoundingClientRect();p.x=clamp((ev.clientX-r.left)*W/r.width,PAD,W-PAD);p.y=clamp((ev.clientY-r.top)*H/r.height,PAD,H-PAD);p.vx=p.vy=0;run()});
- const up=()=>{if(drag!==p)return;drag=null;p.f=false;p.c.classList.remove("drag");target=0};p.c.addEventListener("pointerup",up);p.c.addEventListener("pointercancel",up)});
+// The figure: one SVG that every step changes. The layout of the loose graph is a small force simulation in the manner of
+// d3-force (ISC, Mike Bostock): springs on edges, repulsion between nodes, a pull to the centre.
+const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),G=$("g"),W=600,H=500;
+function mk(t,c,p){const e=document.createElementNS(NS,t);if(c)e.setAttribute("class",c);if(p)p.append(e);return e}
+function at(e,a){for(const k in a)e.setAttribute(k,a[k]);return e}
 function clamp(v,a,b){return v<a?a:v>b?b:v}
-function tick(){alpha+=(target-alpha)*.03;const deg=nodes.map(()=>0);for(const e of edges)if(e.on){deg[e.a]++;deg[e.b]++}
- for(const e of edges){if(!e.on)continue;const a=nodes[e.a],b=nodes[e.b];let dx=b.x+b.vx-a.x-a.vx||.01,dy=b.y+b.vy-a.y-a.vy||.01;const d=Math.hypot(dx,dy),k=(d-LEN)/d*alpha/Math.min(deg[e.a],deg[e.b]),w=deg[e.a]/(deg[e.a]+deg[e.b]);dx*=k;dy*=k;b.vx-=dx*w;b.vy-=dy*w;a.vx+=dx*(1-w);a.vy+=dy*(1-w)}
- for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=nodes[i],b=nodes[j],dx=b.x-a.x||.01,dy=b.y-a.y||.01,s=1500*alpha/Math.max(dx*dx+dy*dy,400);a.vx-=dx*s;a.vy-=dy*s;b.vx+=dx*s;b.vy+=dy*s}
- for(const p of nodes){p.vx+=(W/2-p.x)*.035*alpha;p.vy+=(H/2-p.y)*.045*alpha;if(p.f){p.vx=p.vy=0;continue}p.vx*=.6;p.vy*=.6;p.x=clamp(p.x+p.vx,PAD,W-PAD);p.y=clamp(p.y+p.vy,PAD,H-PAD)}}
-function draw(){for(const e of edges){const a=nodes[e.a],b=nodes[e.b];for(const z of[e.l,e.h]){z.setAttribute("x1",a.x);z.setAttribute("y1",a.y);z.setAttribute("x2",b.x);z.setAttribute("y2",b.y)}}
- for(const p of nodes){p.c.setAttribute("cx",p.x);p.c.setAttribute("cy",p.y)}}
-function frame(){raf=0;tick();draw();if(alpha>.004||target>0||drag)run()}
-function run(){if(!raf)raf=requestAnimationFrame(frame)}
+function sm(u){u=clamp(u,0,1);return u*u*(3-2*u)}
+const net=mk("g","layer",G),gAx=at(mk("line","axis off",net),{x1:40,x2:560,y1:390,y2:390}),gE=mk("g","",net),gL=mk("g","",net),gN=mk("g","",net),gC=mk("g","",net),gB=mk("g","layer off",G),gR=mk("g","layer off",G);
+
+// ---------- the loose graph ----------
+const MAIN="abcdefghi".split(""),T6N="abcdef".split(""),BIGN="abcdefjklmnopq".split(""),PLAYN="abcde".split("");
+const T6=["ab","ac","ad","be","bf"],EX=["cg","gh","di"],LP=["cd","ef","gd"],BG=["cj","ck","dl","lm","en","fo","op","jq"],PE=["ab","ac","ad","be"];
+const MILES={ab:12,ac:7,ad:9,be:5,bf:8,cg:6,gh:4,di:11,cd:3,ef:6,gd:10};
+const L6={a:6,b:1,c:3,d:4,e:2,f:5},LB={a:5,b:1,c:3,d:4,e:2,f:6};
+const KIND={dot:9,bolt:13,ring:17,sm:10};
+const nodes={},edges={};let alpha=0,LEN=74,drag=null,cur="",cfg={},timers=[],playLab={a:"",b:"",c:"",d:"",e:""},dropLab={};
+const START={a:[320,250],b:[215,225],e:[130,165],f:[125,290],c:[410,195],d:[415,320],g:[495,250],h:[560,170],i:[395,420]};
+"abcdefghijklmnopq".split("").forEach((id,i)=>{const p={id,x:(START[id]||[300,250])[0],y:(START[id]||[300,250])[1],vx:0,vy:0,f:false,live:false,r:9,rT:9,kind:"dot",txt:"",tw:null};
+ p.g=mk("g","n off",gN);p.c=at(mk("circle","",p.g),{r:9});p.b=at(mk("path","bolt",p.g),{d:"M2.5,-8.5 L-4.5,1.2 H-.3 L-2.5,8.5 L4.5,-1.2 H.3 Z"});p.t=mk("text","",p.g);nodes[id]=p;
+ p.c.addEventListener("pointerdown",ev=>{if(cfg.drop||cfg.play)return;ev.preventDefault();p.c.setPointerCapture(ev.pointerId);drag=p;p.f=true});
+ p.c.addEventListener("pointermove",ev=>{if(drag!==p)return;const q=pt(ev);p.x=clamp(q[0],20,W-20);p.y=clamp(q[1],20,H-20);p.vx=p.vy=0;alpha=Math.max(alpha,.3)});
+ const up=()=>{if(drag===p){drag=null;p.f=false}};p.c.addEventListener("pointerup",up);p.c.addEventListener("pointercancel",up)});
+T6.concat(EX,LP,BG).forEach(k=>{edges[k]={k,a:nodes[k[0]],b:nodes[k[1]],on:false,arc:0,arcT:0,lab:false,p:mk("path","e off",gE),t:mk("text","el off",gL)}});
+function pt(ev){const r=G.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height]}
+const co={n:mk("g","co off",gC),e:mk("g","co off",gC)};for(const k in co){co[k].l=mk("line","",co[k]);co[k].t=mk("text","",co[k]);co[k].t.textContent=k=="n"?"node":"edge"}
+function live(e){return e.on&&e.a.live&&e.b.live}
+function tick(){const L=Object.values(nodes).filter(p=>p.live),E=Object.values(edges).filter(live),deg={};for(const p of L)deg[p.id]=0;for(const e of E){deg[e.a.id]++;deg[e.b.id]++}
+ for(const e of E){const a=e.a,b=e.b;let dx=b.x+b.vx-a.x-a.vx||.01,dy=b.y+b.vy-a.y-a.vy||.01;const d=Math.hypot(dx,dy),k=(d-LEN)/d*alpha/Math.min(deg[a.id],deg[b.id]),w=deg[a.id]/(deg[a.id]+deg[b.id]);dx*=k;dy*=k;b.vx-=dx*w;b.vy-=dy*w;a.vx+=dx*(1-w);a.vy+=dy*(1-w)}
+ const ch=LEN*LEN*.28;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],dx=b.x-a.x||.01,dy=b.y-a.y||.01,s=ch*alpha/Math.max(dx*dx+dy*dy,400);a.vx-=dx*s;a.vy-=dy*s;b.vx+=dx*s;b.vy+=dy*s}
+ for(const p of L){p.vx+=(W/2-p.x)*.035*alpha;p.vy+=(H/2-p.y)*.045*alpha;if(p.f){p.vx=p.vy=0;continue}p.vx*=.6;p.vy*=.6;const m=p.r+8;p.x=clamp(p.x+p.vx,m,W-m);p.y=clamp(p.y+p.vy,m,H-m)}}
 // An edge lies on a loop exactly when the graph stays in one piece without it.
-function joined(skip){const seen=nodes.map(()=>false),st=[0];seen[0]=true;let c=1;while(st.length){const v=st.pop();for(const e of edges){if(!e.on||e===skip)continue;const w=e.a==v?e.b:e.b==v?e.a:-1;if(w>=0&&!seen[w]){seen[w]=true;c++;st.push(w)}}}return c==N}
-function paint(){let loops=0,cutN=0;for(const e of edges){e.loop=e.on&&joined(e);if(e.loop)loops++;if(!e.on)cutN++;const red=step==2&&e.loop;e.l.classList.toggle("loop",red);e.h.classList.toggle("loop",red);e.l.classList.toggle("gone",!e.on);e.h.style.display=e.on?"":"none"}
- const show=step==1?"c1":loops?"c2":"c3";for(const id of["c1","c2","c3"])document.getElementById(id).classList.toggle("off",id!=show);
-}
-function cut(e){if(step!=2||!e.on||!e.loop)return;e.on=false;e.l.classList.remove("hov");alpha=Math.max(alpha,.5);paint();run()}
-function restore(){let any=false;for(const e of edges)if(!e.on){e.on=true;any=true}if(any){alpha=Math.max(alpha,.5);run()}paint()}
-function setStep(s){if(s==step)return;step=s;if(s==1)restore();else paint();document.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",+x.dataset.step==s))}
-function onScroll(){const mid=innerHeight*(innerWidth<=760?.72:.5);let best=1,bd=1e9;document.querySelectorAll(".step").forEach(x=>{const r=x.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=+x.dataset.step}});setStep(best)}
-alpha=1;for(let i=0;i<300;i++)tick();alpha=0;draw();step=0;setStep(1);onScroll();
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
-// One small tug on arrival, so the figure shows that it moves.
-setTimeout(()=>{if(drag)return;nodes[7].vx+=38;nodes[7].vy-=30;alpha=.35;run()},900);
+function onLoop(skip){const E=Object.values(edges).filter(e=>live(e)&&e!==skip),seen={},st=[skip.a];seen[skip.a.id]=1;while(st.length){const v=st.pop();for(const e of E){const w=e.a===v?e.b:e.b===v?e.a:null;if(w&&!seen[w.id]){seen[w.id]=1;st.push(w)}}}return!!seen[skip.b.id]}
+function route(from,to){const d={},pv={},done={};for(const id of MAIN)d[id]=1e9;d[from]=0;for(;;){let v=null;for(const id of MAIN)if(!done[id]&&(v===null||d[id]<d[v]))v=id;if(v===null||v==to)break;done[v]=1;for(const k in MILES){const w=k[0]==v?k[1]:k[1]==v?k[0]:null;if(w&&d[v]+MILES[k]<d[w]){d[w]=d[v]+MILES[k];pv[w]=[v,k]}}}const out={};for(let v=to;pv[v];v=pv[v][0])out[pv[v][1]]=1;return out}
+const ROUTE=route("h","f");
+function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(b)?Math.abs(a-b):null}
+function refresh(){const cnt={},E=Object.values(edges);for(const e of E){e.d=live(e)&&e.lab&&!cfg.roads?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
+ for(const e of E){const red=live(e)&&((cfg.loops&&onLoop(e))||(e.d!==null&&cnt[e.d]>1)),tx=cfg.roads?MILES[e.k]:e.d;
+  e.p.setAttribute("class","e"+(live(e)?"":" off")+(red?" red":"")+(cfg.roads&&ROUTE[e.k]?" thick":""));
+  e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":""));if(tx!=null)e.t.textContent=tx}
+ const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
+ for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=KIND[p.kind];
+  p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
+ co.n.setAttribute("class","co"+(cur=="graph"?"":" off"));co.e.setAttribute("class","co"+(cur=="graph"?"":" off"));
+ gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
+ if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.cap||"";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
+function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while(U.children.length>m)U.lastChild.remove();while(U.children.length<m)U.append(document.createElement("span"));
+ for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
+function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
+const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
+const SC={graph:base,grid:{...base,kind:"bolt",cap:"A power grid"},roads:{...base,roads:1,cap:"A road map"},loops:{...base,loops:1},
+ tree:{...base,E:T6.concat(EX),loops:1,cap:"A tree"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1,used:5,cap:"A graceful labelling"},
+ bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"A graceful labelling"},
+ big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
+ bench:{bench:1,lvl:-1},result:{chart:1},end:{bench:1,lvl:3}};
+const ORDER=Object.keys(SC);
+// A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
+const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
+function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];
+ net.setAttribute("class","layer"+(cfg.bench||cfg.chart?" off":""));gB.setAttribute("class","layer"+(cfg.bench?"":" off"));gR.setAttribute("class","layer"+(cfg.chart?"":" off"));$("ins").className=cfg.play?"":"off";
+ if(cfg.bench){bench.load(cfg.lvl<0?bench.saved:cfg.lvl);return}if(cfg.chart){used(0,{});$("cap").textContent="";return}
+ LEN=cfg.len;const fresh=[];if(cfg.drop){const ok=PLAYN.every(id=>/^[1-5]$/.test(playLab[id]))&&new Set(PLAYN.map(id=>playLab[id])).size==5;dropLab=ok?playLab:SOL}
+ for(const p of Object.values(nodes)){const on=cfg.N.includes(p.id);if(on&&!p.live)fresh.push(p);p.live=on;p.kind=cfg.kind;p.tw=null;p.txt=String(cfg.labs?cfg.labs[p.id]??"":cfg.play?playLab[p.id]??"":cfg.drop?dropLab[p.id]??"":"")}
+ for(const e of Object.values(edges)){e.on=cfg.E.includes(e.k);e.lab=!!(cfg.elab||cfg.roads);e.arcT=cfg.drop?1:0}
+ for(const p of fresh){const e=Object.values(edges).find(e=>e.on&&(e.a===p||e.b===p)&&(e.a===p?e.b:e.a).live&&!fresh.includes(e.a===p?e.b:e.a)),q=e?(e.a===p?e.b:e.a):null;if(q){p.x=q.x+(Math.random()-.5)*30;p.y=q.y+(Math.random()-.5)*30;p.vx=p.vy=0}}
+ if(staged){
+  if(name=="tree")LP.forEach((k,i)=>{edges[k].on=true;later(500+700*i,()=>{edges[k].on=false;alpha=Math.max(alpha,.5)})});
+  if(name=="nodes")for(const id of T6N){nodes[id].txt="";later(250+380*(L6[id]-1),()=>{nodes[id].txt=String(L6[id])})}
+  if(name=="edges")for(const k of T6){const e=edges[k];e.lab=false;later(250+480*(diff(e)-1),()=>{e.lab=true})}
+  if(name=="big")fresh.forEach((p,i)=>{p.live=false;later(200+170*i,()=>{p.live=true;alpha=Math.max(alpha,.5)})});
+  if(name=="drop"){const t0=performance.now();for(const id of PLAYN){const p=nodes[id];p.tw={x0:p.x,y0:p.y,t0}}for(const k of PE){edges[k].arcT=0;later(950,()=>{edges[k].arcT=1})}}}
+ if(!cfg.drop&&(was.drop||was.bench||was.chart||fresh.length||was.N!==cfg.N||was.len!==cfg.len||was.kind!==cfg.kind))alpha=Math.max(alpha,was.drop?1:.6);
+ refresh()}
+function lineX(s){return 90+(s-1)*105}
+function fall(u){if(u<.7){const v=u/.7;return v*v}const v=(u-.7)/.3;return 1-.5*v*(1-v)}
+function arcPath(ax,ay,bx,by,t,cap){if(ax>bx){let q=ax;ax=bx;bx=q;q=ay;ay=by;by=q}const dx=bx-ax,dy=by-ay,r=Math.hypot(dx,dy)/2,h=t*Math.min(cap,r*.85);
+ return{d:h<.5?"M"+ax+","+ay+" L"+bx+","+by:"M"+ax+","+ay+" A"+r+","+h+" "+Math.atan2(dy,dx)*180/Math.PI+" 0 1 "+bx+","+by,x:(ax+bx)/2+dy/(2*r||1)*h,y:(ay+by)/2-dx/(2*r||1)*h-(t>.5?13*t:0)}}
+function frame(){requestAnimationFrame(frame);const now=performance.now();
+ if(cfg.bench){bench.frame();return}if(cfg.chart)return;
+ if(cfg.drop){for(const id of PLAYN){const p=nodes[id],tx=lineX(+dropLab[id]),ty=390;if(p.tw){const u=(now-p.tw.t0)/1150;if(u>=1){p.tw=null;p.x=tx;p.y=ty}else{p.x=p.tw.x0+(tx-p.tw.x0)*sm(u);p.y=p.tw.y0+(ty-p.tw.y0)*fall(u)}}else{p.x=tx;p.y=ty}}}
+ else if(alpha>.003||drag){alpha+=(0-alpha)*.03;tick()}
+ let cx=0,cy=0,cn=0;for(const p of Object.values(nodes)){p.r+=(p.rT-p.r)*.18;p.c.setAttribute("r",p.r);p.g.setAttribute("transform","translate("+p.x+","+p.y+")");if(p.live){cx+=p.x;cy+=p.y;cn++}}
+ for(const e of Object.values(edges)){e.arc+=(e.arcT-e.arc)*.1;const q=arcPath(e.a.x,e.a.y,e.b.x,e.b.y,e.arc,170);e.p.setAttribute("d",q.d);at(e.t,{x:q.x,y:q.y})}
+ if(cur=="graph"&&cn){cx/=cn;cy/=cn;const p=nodes.i;let dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;at(co.n.l,{x1:p.x+dx*14,y1:p.y+dy*14,x2:p.x+dx*30,y2:p.y+dy*30});at(co.n.t,{x:clamp(p.x+dx*52,30,570),y:clamp(p.y+dy*44,14,486)});
+  const e=edges.ab,mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2;let nx=-(e.b.y-e.a.y),ny=e.b.x-e.a.x;d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}at(co.e.l,{x1:mx+nx*5,y1:my+ny*5,x2:mx+nx*24,y2:my+ny*24});at(co.e.t,{x:mx+nx*46,y:my+ny*38})}
+ if(cfg.play)for(const id of PLAYN){const s=ins[id].style;s.left=nodes[id].x/W*100+"%";s.top=nodes[id].y/H*100+"%"}}
+const ins={};for(const id of PLAYN){const i=document.createElement("input");i.inputMode="numeric";i.maxLength=1;i.setAttribute("aria-label","number for this node");i.addEventListener("input",()=>{playLab[id]=i.value.trim();nodes[id].txt=playLab[id];refresh()});$("ins").append(i);ins[id]=i}
+new ResizeObserver(()=>$("stage").style.setProperty("--k",$("stage").clientWidth/W)).observe($("stage"));
+
+// ---------- the row: nodes on a line, one bracket per edge ----------
+const bench=(function(){const LV=[{n:3,E:[[0,1],[1,2]],p:[1,2,3]},{n:4,E:[[0,1],[1,2],[2,3]],p:[1,2,3,4]},{n:5,E:[[0,1],[0,2],[0,3],[3,4]],p:[3,1,2,4,5]},{n:7,E:[[0,1],[1,2],[1,3],[3,4],[4,5],[4,6]],p:[1,2,3,4,5,6,7]}];
+ const Y=410,B={saved:0};let lv=-1,L,pos,dx,tp,el,dr=-1,done=[false,false,false,false];
+ const X=s=>80+(s-1)*440/(L.n-1);
+ function layout(){const adj=[];for(let i=0;i<L.n;i++)adj.push([]);for(const e of L.E){adj[e[0]].push(e[1]);adj[e[1]].push(e[0])}
+  const far=r=>{const d=[];d[r]=0;const o=[r];for(const v of o)for(const w of adj[v])if(d[w]===undefined){d[w]=d[v]+1;o.push(w)}return Math.max.apply(null,d)};
+  let root=0;for(let r=1;r<L.n;r++)if(far(r)<far(root))root=r;const P=[];let nx=0;(function go(v,par,dep){const ch=adj[v].filter(c=>c!=par);let x;if(!ch.length){x=nx;nx+=70}else{const xs=ch.map(c=>go(c,v,dep+1));x=(xs[0]+xs[xs.length-1])/2}P[v]=[x,45+dep*62];return x})(root,-1,0);
+  const sh=300-(nx-70)/2;return P.map(q=>[q[0]+sh,q[1]])}
+ function twin(v,on){el.tn[v].classList.toggle("tw",on);el.ln[v].classList.toggle("tw",on)}
+ B.load=function(i){if(i==lv&&L){show();return}lv=i;L=LV[i];pos=L.p.slice();dx=pos.map(X);tp=layout();dr=-1;gB.replaceChildren();el={te:[],tl:[],ar:[],al:[],tn:[],ln:[]};
+  at(mk("line","axis",gB),{x1:40,x2:560,y1:Y,y2:Y});
+  for(const e of L.E){el.te.push(at(mk("line","e",gB),{x1:tp[e[0]][0],y1:tp[e[0]][1],x2:tp[e[1]][0],y2:tp[e[1]][1]}));el.ar.push(mk("path","e",gB))}
+  for(const e of L.E){el.tl.push(at(mk("text","el",gB),{x:(tp[e[0]][0]+tp[e[1]][0])/2,y:(tp[e[0]][1]+tp[e[1]][1])/2,"font-size":16}));el.al.push(mk("text","el",gB))}
+  for(let v=0;v<L.n;v++){const g=at(mk("g","n ring t bn fix",gB),{transform:"translate("+tp[v][0]+","+tp[v][1]+")"});at(mk("circle","",g),{r:13});mk("text","",g);el.tn.push(g);
+   g.addEventListener("pointerenter",()=>twin(v,true));g.addEventListener("pointerleave",()=>twin(v,false))}
+  for(let v=0;v<L.n;v++){const g=mk("g","n ring t",gB),c=at(mk("circle","",g),{r:16});mk("text","",g);el.ln.push(g);
+   g.addEventListener("pointerenter",()=>twin(v,true));g.addEventListener("pointerleave",()=>{if(dr!=v)twin(v,false)});
+   c.addEventListener("pointerdown",ev=>{ev.preventDefault();c.setPointerCapture(ev.pointerId);dr=v;twin(v,true)});
+   c.addEventListener("pointermove",ev=>{if(dr!=v)return;const x=clamp(pt(ev)[0],X(1)-20,X(L.n)+20);dx[v]=x;const s=clamp(Math.round(1+(x-80)*(L.n-1)/440),1,L.n);if(s!=pos[v]){const w=pos.indexOf(s);pos[w]=pos[v];pos[v]=s;show()}});
+   const up=()=>{if(dr==v){dr=-1;twin(v,false)}};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up)}
+  show()};
+ function show(){const cnt={},d=L.E.map(e=>Math.abs(pos[e[0]]-pos[e[1]]));for(const x of d)cnt[x]=(cnt[x]||0)+1;
+  L.E.forEach((e,i)=>{const red=cnt[d[i]]>1;for(const z of[el.te[i],el.ar[i]])z.setAttribute("class","e"+(red?" red":""));for(const z of[el.tl[i],el.al[i]]){z.setAttribute("class","el"+(red?" red":""));z.textContent=d[i]}});
+  for(let v=0;v<L.n;v++){el.tn[v].lastChild.textContent=pos[v];el.ln[v].lastChild.textContent=pos[v]}
+  used(L.n-1,cnt);const ok=Object.keys(cnt).length==L.n-1;if(ok)done[lv]=true;const C=$("cap");C.textContent="";
+  if(ok&&lv<2){const a=document.createElement("a");a.textContent="Good. Try the next one.";a.onclick=()=>{B.saved=lv+1;B.load(lv+1)};C.append(a)}else if(ok)C.textContent=lv==2?"Good.":"Graceful";
+  $("pg").href="https://playground-production-a6dbbcc1.up.railway.app/#e="+LV[3].E.map(e=>e.join("-")).join(".")+"&p="+(lv==3?pos:LV[3].p).map(x=>x-1).join(".")+"&k=6"}
+ B.frame=function(){if(!L)return;for(let v=0;v<L.n;v++){if(dr!=v)dx[v]+=(X(pos[v])-dx[v])*.25;el.ln[v].setAttribute("transform","translate("+dx[v]+","+Y+")")}
+  L.E.forEach((e,i)=>{const q=arcPath(dx[e[0]],Y,dx[e[1]],Y,1,150);el.ar[i].setAttribute("d",q.d);at(el.al[i],{x:q.x,y:q.y})})};
+ return B})();
+
+// ---------- the measurement (numbers from tools/meet/plots/leafcurve.py: least, typical and most, by size of tree) ----------
+(function(){const D=[[12,0,5,6],[16,0,5,8],[22,0,6,9],[24,3,8,9],[30,0,6,8],[40,3,5,7],[80,4,7,7]],x=n=>90+(n-10)*6.2,y=v=>400-v*30;
+ at(mk("line","axis",gR),{x1:70,x2:560,y1:400,y2:400});at(mk("line","axis",gR),{x1:70,x2:70,y1:400,y2:85});
+ for(const v of[0,2,4,6,8,10]){mk("text","ct",gR).textContent=v;at(gR.lastChild,{x:52,y:y(v)+5});at(mk("line","axis",gR),{x1:65,x2:70,y1:y(v),y2:y(v)})}
+ for(const n of[20,40,60,80]){mk("text","ct",gR).textContent=n;at(gR.lastChild,{x:x(n),y:424});at(mk("line","axis",gR),{x1:x(n),x2:x(n),y1:400,y2:405})}
+ for(const q of D){at(mk("line","e",gR),{x1:x(q[0]),x2:x(q[0]),y1:y(q[1]),y2:y(q[3])});at(mk("circle","",gR),{cx:x(q[0]),cy:y(q[2]),r:6,fill:"#fff",stroke:"#000","stroke-width":2})}
+ mk("text","ci",gR).textContent="nodes in the tree";at(gR.lastChild,{x:315,y:456});mk("text","ci",gR).textContent="nodes that must move";at(gR.lastChild,{x:22,y:245,transform:"rotate(-90 22 245)"});
+ mk("text","ci",gR).textContent="circle: typical trial  ·  line: fewest to most";at(gR.lastChild,{x:315,y:60})})();
+
+// ---------- scrolling ----------
+const steps=[...document.querySelectorAll(".step")],fades=[...document.querySelectorAll("#intro .fade")],qs=[...document.querySelectorAll("#intro .q")];
+function onScroll(){const ir=$("intro").getBoundingClientRect(),p=clamp(-ir.top/(ir.height-innerHeight),0,1);for(const f of fades)f.style.opacity=1-sm((p-.12)/.3);for(const q of qs)q.style.opacity=sm((p-.5)/.25);
+ const mid=innerHeight*(innerWidth<=780?.78:.5);let best=steps[0],bd=1e9;for(const x of steps){const r=x.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=x}}
+ for(const x of steps)x.classList.toggle("on",x===best);setScene(best.dataset.s)}
+cfg=SC.graph;for(const id of MAIN)nodes[id].live=true;for(const k of base.E)edges[k].on=true;alpha=1;for(let i=0;i<300;i++){alpha+=(0-alpha)*.03;tick()}alpha=0;cfg={};
+onScroll();addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);requestAnimationFrame(frame);
 </script></body></html>
