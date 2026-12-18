@@ -4,11 +4,11 @@
 html{background:#fff}
 body{margin:0;background:#fff;color:#000;font:20px/1.5 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
 a{color:inherit;text-underline-offset:3px}
-#intro{height:230vh}
+#intro{height:330vh}
 #intro .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
 #intro .in{max-width:680px;padding:0 24px}
 h1{font-weight:400;font-size:44px;line-height:1.15;margin:0 0 28px}
-#intro p{margin:0;font-size:23px}
+#intro p{margin:0 0 16px;font-size:23px}
 .nw{white-space:nowrap}.keep{position:relative;display:inline-block;white-space:nowrap}
 .q{opacity:0}.q.pre{position:absolute;right:100%;white-space:pre}
 .pm{position:relative}.pm .q{position:absolute;left:0}
@@ -17,6 +17,7 @@ main{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-co
 .step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.18;transition:opacity .5s}
 .step.on{opacity:1}
 .step p{margin:0 0 12px}
+.rw{color:var(--bad)}
 .small{font-size:16px;font-style:italic}
 #fig{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
 #stage{position:relative;width:min(100%,86vh);aspect-ratio:6/5;margin:0 auto;--k:1}
@@ -58,26 +59,29 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 </style></head><body>
 <header id="intro"><div class="pin"><div class="in">
 <h1 class="fade">What is the Graceful Tree Conjecture?</h1>
-<p><span class="fade">In the 1960s, mathematicians Alexander Rosa, Gerhard Ringel, and Anton Kotzig proposed what is now known as the <a href="https://en.wikipedia.org/wiki/Graceful_labeling">Graceful Tree Conjecture</a>. Since then, it has remained an outstanding </span><span class="nw"><span class="fade">question in </span><span class="keep"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
+<p class="fade" data-a=".1">In the 1960s, mathematicians Alexander Rosa, Gerhard Ringel, and Anton Kotzig proposed what is now known as the <a href="https://en.wikipedia.org/wiki/Graceful_labeling">Graceful Tree Conjecture</a>.</p>
+<p><span class="fade" data-a=".27">Since then, it has remained an outstanding </span><span class="nw"><span class="fade" data-a=".27">question in </span><span class="keep stay" data-a=".27"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
 </div></div></header>
 <main>
 <div id="steps">
 <section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies networks.</p></section>
 <section class="step" data-s="parts"><p>A graph is a collection of points, called nodes, joined by lines, called edges.</p></section>
-<section class="step" data-s="grid"><p>Graphs can represent many kinds of systems. The nodes might be the stations of a power grid, and the edges the lines that carry electricity between them.</p></section>
-<section class="step" data-s="roads"><p>Or the nodes might be towns and the edges the roads between them, each with its length, so that the graph can be used to find the shortest route from one town to another.</p></section>
-<section class="step" data-s="loops"><p>Graphs can contain loops: routes that leave a node and come back to it without retracing a step.</p></section>
+<section class="step" data-s="roads"><p>Graphs can represent many kinds of systems. If the nodes are towns and the edges are the roads between them, each with its length, a graph can be used to calculate the shortest distance between two of them.</p></section>
+<section class="step" data-s="loops"><p>Some graphs contain <span class="rw">loops</span>, or cycles between nodes.</p></section>
 <section class="step" data-s="tree"><p>A special kind of graph, called a tree, contains no loops.</p></section>
-<section class="step" data-s="rule"><p>The nodes and edges of a tree can be labelled with numbers, and mathematicians have devised many sets of rules for doing so. One of them is called graceful labelling.</p></section>
+<section class="step" data-s="rule"><p>The nodes and edges of a tree can be labelled with numbers. One set of rules for doing so is called graceful labelling.</p></section>
 <section class="step" data-s="nodes"><p>First, each node is given a different number, from 1 up to the number of nodes in the tree.</p></section>
-<section class="step" data-s="edges"><p>Then each edge is given the difference between the two numbers it connects. If every edge ends up with a different number, the labelling is graceful.</p></section>
+<section class="step" data-s="edges"><p>Then each edge is given the difference between the two numbers it connects.</p></section>
+<section class="step" data-s="graceful"><p>If every edge ends up with a different number, the labelling is graceful.</p></section>
 <section class="step" data-s="bad"><p>Not every labelling is graceful. Exchange two of the numbers, and two of the edges can come out the same.</p></section>
 <section class="step" data-s="ask"><p>Can every tree be gracefully labelled? That is the question behind the Graceful Tree Conjecture.</p></section>
-<section class="step" data-s="big"><p>As trees grow larger, the problem becomes more difficult. Computers have found a graceful labelling for every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>), but no one has shown that one exists for every tree.</p></section>
+<section class="step" data-s="big"><p>As trees grow larger, the problem becomes more difficult.</p></section>
+<section class="step" data-s="big2"><p>Computers have found a graceful labelling for every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>), but no one has shown that one exists for every tree.</p></section>
 <section class="step" data-s="play"><p>It helps to begin with a small tree. Type a number into each node, and see whether you can make the labelling graceful.</p></section>
 <section class="step" data-s="drop"><p>The problem becomes easier to see when the nodes are set down in a row, in the order of their numbers. Each edge becomes a bracket, and its number is simply its width.</p></section>
-<section class="step" data-s="bench"><p>Try labelling a tree again in this form. Drag a node along the row to exchange it with another. The numbers underneath show which edge numbers have been used.</p></section>
-<section class="step" data-s="result"><p>This project studies what happens when one new node is added to a tree that is already graceful: how many of the existing nodes have to move before the labelling is graceful again?</p><p>In the trials run so far, on trees of up to 80 nodes, it has never taken more than nine, and the number does not appear to grow with the size of the tree.</p><p class="small">An observation from a limited number of trials, not a proof.</p></section>
+<section class="step" data-s="bench"><p>Try labelling a tree again in this form. Drag a node along the row to exchange it with another.</p></section>
+<section class="step" data-s="result"><p>This project studies what happens when one new node is added to a tree that is already graceful: how many of the existing nodes have to move before the labelling is graceful again?</p></section>
+<section class="step" data-s="result2"><p>In the trials run so far, on trees of up to 80 nodes, it has never taken more than nine, and the number does not appear to grow with the size of the tree.</p><p class="small">An observation from a limited number of trials, not a proof.</p></section>
 <section class="step" data-s="end"><p>Now try a harder one yourself. This tree has seven nodes; it can also be opened in the <a id="pg" href="https://playground-production-a6dbbcc1.up.railway.app/#e=0-1.1-2.1-3.3-4.4-5.4-6&p=0.1.2.3.4.5.6&k=6">full playground</a>, which has more ways to move it.</p></section>
 </div>
 <div id="fig"><div id="stage"><svg id="g" viewBox="0 0 600 500"></svg><div id="ins" class="off"></div></div><div id="used" class="off"></div><div id="cap"></div></div>
@@ -116,28 +120,28 @@ function tick(){const L=Object.values(nodes).filter(p=>p.live),E=Object.values(e
 // An edge lies on a loop exactly when the graph stays in one piece without it.
 function onLoop(skip){const E=Object.values(edges).filter(e=>live(e)&&e!==skip),seen={},st=[skip.a];seen[skip.a.id]=1;while(st.length){const v=st.pop();for(const e of E){const w=e.a===v?e.b:e.b===v?e.a:null;if(w&&!seen[w.id]){seen[w.id]=1;st.push(w)}}}return!!seen[skip.b.id]}
 function route(from,to){const d={},pv={},done={};for(const id of MAIN)d[id]=1e9;d[from]=0;for(;;){let v=null;for(const id of MAIN)if(!done[id]&&(v===null||d[id]<d[v]))v=id;if(v===null||v==to)break;done[v]=1;for(const k in MILES){const w=k[0]==v?k[1]:k[1]==v?k[0]:null;if(w&&d[v]+MILES[k]<d[w]){d[w]=d[v]+MILES[k];pv[w]=[v,k]}}}const out={};for(let v=to;pv[v];v=pv[v][0])out[pv[v][1]]=1;return out}
-const ROUTE=route("h","f");
+const ROUTE=route("h","f"),RSUM=(function(){const m=Object.keys(ROUTE).reverse().map(k=>MILES[k]);return m.join(" + ")+" = "+m.reduce((a,b)=>a+b,0)})();
 function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(b)?Math.abs(a-b):null}
 function refresh(){const cnt={},E=Object.values(edges);for(const e of E){e.d=live(e)&&e.lab&&!cfg.roads?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
  for(const e of E){const red=live(e)&&((cfg.loops&&onLoop(e))||(e.d!==null&&cnt[e.d]>1)),tx=cfg.roads?MILES[e.k]:e.d;
   e.p.setAttribute("class","e"+(live(e)?"":" off")+(red?" red":"")+(cfg.roads&&ROUTE[e.k]?" thick":""));
   e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":""));if(tx!=null)e.t.textContent=tx}
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
- for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=KIND[p.kind];
+ for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.roads&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co?"":" off"));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.cap||"";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
+ if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
 function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while(U.children.length>m)U.lastChild.remove();while(U.children.length<m)U.append(document.createElement("span"));
  for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
-const SC={graph:base,parts:{...base,co:1},grid:{...base,kind:"bolt",cap:"A power grid"},roads:{...base,roads:1,cap:"A road map"},loops:{...base,loops:1},
- tree:{...base,E:T6.concat(EX),loops:1,cap:"A tree"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1,used:5,cap:"A graceful labelling"},
- bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"A graceful labelling"},
+const SC={graph:base,parts:{...base,co:1},roads:{...base,roads:1},loops:{...base,loops:1},
+ tree:{...base,E:T6.concat(EX),loops:1},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
+ bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
- bench:{bench:1,lvl:-1},result:{chart:1},end:{bench:1,lvl:3}};
-const ORDER=Object.keys(SC);
+ bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
+SC.big2=SC.big;const ORDER=["graph","parts","roads","loops","tree","rule","nodes","edges","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];
@@ -212,8 +216,8 @@ const bench=(function(){const LV=[{n:3,E:[[0,1],[1,2]],p:[1,2,3]},{n:4,E:[[0,1],
  mk("text","ci",gR).textContent="circle: typical trial  ·  line: fewest to most";at(gR.lastChild,{x:315,y:60})})();
 
 // ---------- scrolling ----------
-const steps=[...document.querySelectorAll(".step")],fades=[...document.querySelectorAll("#intro .fade")],qs=[...document.querySelectorAll("#intro .q")];
-function onScroll(){const ir=$("intro").getBoundingClientRect(),p=clamp(-ir.top/(ir.height-innerHeight),0,1);for(const f of fades)f.style.opacity=1-sm((p-.12)/.3);for(const q of qs)q.style.opacity=sm((p-.5)/.25);
+const steps=[...document.querySelectorAll(".step")],fades=[...document.querySelectorAll("#intro .fade,#intro .stay")],qs=[...document.querySelectorAll("#intro .q")];
+function onScroll(){const ir=$("intro").getBoundingClientRect(),p=clamp(-ir.top/(ir.height-innerHeight),0,1);for(const f of fades)f.style.opacity=(f.dataset.a?sm((p-f.dataset.a)/.1):1)*(f.classList.contains("stay")?1:1-sm((p-.55)/.18));for(const q of qs)q.style.opacity=sm((p-.76)/.12);
  const mid=innerHeight*(innerWidth<=780?.78:.5);let best=steps[0],bd=1e9;for(const x of steps){const r=x.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=x}}
  for(const x of steps)x.classList.toggle("on",x===best);setScene(best.dataset.s)}
 cfg=SC.graph;for(const id of MAIN)nodes[id].live=true;for(const k of base.E)edges[k].on=true;alpha=1;for(let i=0;i<300;i++){alpha+=(0-alpha)*.03;tick()}alpha=0;cfg={};
