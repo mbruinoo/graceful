@@ -18,6 +18,9 @@ main{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-co
 .step.on{opacity:1}
 .step p{margin:0 0 12px}
 .rw{color:var(--bad)}
+.hl{background:#ffe98a;font-weight:700;padding:0 4px}
+.el.hl{stroke:#ffe98a;font-weight:700}
+#used .ce b.hl{display:inline-block;background:#ffe98a;font-weight:700;padding:0 4px}
 .late{opacity:0;transition:opacity .7s}.late.on{opacity:1}
 .small{font-size:16px;font-style:italic}
 #fig{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
@@ -80,7 +83,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="tree"><p>A special kind of graph, called a <b>tree</b>, contains no cycles.</p></section>
 <section class="step" data-s="rule"><p>Let's say we labelled the nodes on this tree with numbers 1, 2, 3, 4, and so on.</p></section>
 <section class="step" data-s="nodes"></section>
-<section class="step" data-s="edges"><p>Then, let's label the edges as the difference between each node.</p><p id="late2" class="late">For example, the edge connecting <span class="nw"><span class="cn">5</span> and <span class="cn">1</span> is 4.</span></p><p id="late3" class="late">(Since 5 &minus; 1 = 4)</p></section>
+<section class="step" data-s="edges"><p>Then, let's label the edges as the difference between each node.</p><p id="late2" class="late">For example, the edge connecting <span class="nw"><span class="cn">5</span> and <span class="cn">1</span> is <span class="hl">4</span>.</span></p><p id="late3" class="late">(Since 5 &minus; 1 = <span class="hl">4</span>)</p></section>
 <section class="step" data-s="rest"><p>Let's label the rest of the edges:</p><p class="late lt" data-at="600"><span class="cn">2</span> &minus; <span class="cn">1</span> = 1</p><p class="late lt" data-at="1500"><span class="cn">6</span> &minus; <span class="cn">4</span> = 2</p><p class="late lt" data-at="2400"><span class="cn">6</span> &minus; <span class="cn">3</span> = 3</p><p class="late lt" data-at="3300"><span class="cn">6</span> &minus; <span class="cn">1</span> = 5</p></section>
 <section class="step" data-s="graceful"><p>If all nodes and edges are unique numbers, then the labelling is graceful.</p></section>
 <section class="step" data-s="swap"><p>Not every labelling is graceful.</p><p>Let's say we swapped <span class="cn">5</span> and <span class="cn">6</span>.</p></section>
@@ -137,15 +140,15 @@ function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(
 function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const e of E){e.d=live(e)&&e.lab&&!cfg.dist?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
  for(const e of E){const lp=live(e)&&!!cfg.loops&&onLoop(e);if(lp)loopy=true;const red=lp||(live(e)&&e.d!==null&&cnt[e.d]>1&&!cfg.nored),tx=cfg.dist?MILES[e.k]:e.d;
   e.p.setAttribute("class","e"+(live(e)?"":" off")+(red?" red":"")+(cfg.roads&&ROUTE[e.k]?" thick":""));
-  e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":""));if(tx!=null)e.t.textContent=tx}
+  e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":"")+(cfg.only==e.k?" hl":""));if(tx!=null)e.t.textContent=tx}
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
  for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=cfg.ends&&(p.id=="h"||p.id=="f")?14:KIND[p.kind];
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));$("late2").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&exOn));$("late3").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&ex3));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt,cfg.nored);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
-function used(m,cnt,plain){const U=$("used");U.className=m?"":"off";U.textContent="";if(!m)return;const l=document.createElement("span");l.className="lb";l.textContent="Edges:";U.append(l);
- for(let i=1;i<=m;i++){const s=document.createElement("span"),c=cnt[i]||0,t=document.createElement("b");s.className="ce"+(c>1&&!plain?" red":"");if(c){t.textContent=i;s.append(t)}U.append(s)}}
+ if(!cfg.bench){used(cfg.used||0,cnt,cfg.nored,cfg.only?edges[cfg.only].d:0);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
+function used(m,cnt,plain,hl){const U=$("used");U.className=m?"":"off";U.textContent="";if(!m)return;const l=document.createElement("span");l.className="lb";l.textContent="Edges:";U.append(l);
+ for(let i=1;i<=m;i++){const s=document.createElement("span"),c=cnt[i]||0,t=document.createElement("b");s.className="ce"+(c>1&&!plain?" red":"");if(c){t.textContent=i;if(i===hl)t.className="hl";s.append(t)}U.append(s)}}
 function nline(on){const N=$("nl");N.textContent="";if(!on)return;N.append("Nodes: ");for(let v=1;v<=6;v++){const s=document.createElement("span");s.className="cn";s.textContent=v;s.style.visibility=T6N.some(id=>L6[id]==v&&nodes[id].txt!=="")?"":"hidden";N.append(s)}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108},t6n={...t6,ncap:1};
