@@ -23,6 +23,8 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 | 13 | Among deep bridges up to 10 vertices, three hand constructions (block; doubling; doubling plus one leaf) cover everything except one two-star (6+1 leaves). | 34 block misses, 1 left | `zero/bridge4.out` |
 | 14 | Trees still undecided after the long rerun have 0 on a leaf, and build in seconds once the leaf is peeled off and 0 is held on its neighbour. | 2 of 2 | `zerolive/rerun75_part2*.out` |
 
+| 15 | New brackets land in the middle of the line and almost every bracket crosses the midpoint; the few short brackets sit in small bundles near the two ends. First noticed by the author watching the live view. | 1 search measured: 83% of inserts in the middle two fifths; 69 of 74 brackets cross the midpoint | `zerolive/frames_r75_9_bridge.jsonl` |
+
 ## Questions these raise
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?
 * 3: what do the last vertices have in common (leaf on a deep vertex? neighbour of 0?). The depth log does not record
