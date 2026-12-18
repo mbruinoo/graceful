@@ -20,10 +20,10 @@ def labellings(shape):
             if j+1==shape[k]: rec(k+1,0,0,used|{v},ds|{d},(),legs+[c])
             else: rec(k,j+1,v,used|{v},ds|{d},c,legs)
     rec(0,0,0,frozenset(),frozenset(),(),[]); return out
-tot=bad=0
+import os; DIST=os.environ.get("DIST"); tot=bad=0
 for k in (1,2,3,4,5):
     for s in itertools.combinations_with_replacement(range(1,N+1),k):
-        if sum(s)>N: continue
+        if sum(s)>N or (DIST and len(set(s))<len(s)): continue
         labs=labellings(s); r=[]
         for L in range(max(s)+1,max(s)+EX+1):
             if sum(s)+L>16: break
@@ -31,7 +31,7 @@ for k in (1,2,3,4,5):
             nb=sum(1 for f in labs if not I[L](f)); tot+=len(labs); bad+=nb; r.append((L,nb))
         print(s,len(labs),'labellings; (longer length, number refusing):',r,'  <-- REFUSED' if any(b for _,b in r) else '',flush=True)
 print('total tests',tot,'refusals',bad)
-if len(sys.argv)>0:
+if not DIST:
     s=(1,1,2,3); labs=labellings(s); bad=[f for f in labs if not I[4](f)]; print('refusing leg 4:',bad)
     for L in (1,2,3):
         if L not in I: I[L]=ins_for(L)
