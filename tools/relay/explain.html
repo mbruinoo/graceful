@@ -140,7 +140,7 @@ function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
 const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
- tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a tree (a graph without cycles)"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
+ tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
