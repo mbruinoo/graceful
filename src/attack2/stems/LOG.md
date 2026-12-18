@@ -2559,3 +2559,9 @@ Observation (n <= 10): in 24 of 26, v has degree 2 (the other two: degree 3, n =
 So "any leaf can be added last" fails almost only when v is a degree-2 vertex between two parts; "deg v >= 3 => any leaf works" Fails (smallest n = 9: `(((()()))(())((*)))`).
 Helpers out (opus): Liu arXiv:2612.24069 -> notes/papers_read_6_liu.md; Dumas + one more PDF -> notes/papers_read_7.md.
 Running: n = 15 rerun -> zero/zero_ldpt_15.out.
+
+### (141) 18 Dec: papers batch 6-7 (helpers' readings, unrefereed)
+* `notes/papers_read_6_liu.md`: Liu arXiv:2612.24069. Large-slack only (smallest hypotheses ~1680n leaves per site); no shifting-insert step; our stretched-lengths rule is a special case of its Prop 2.1 (helper's reading). Lemma 3.1: a single new vertex at a nonzero parent P must take label P/2 from an unused label. Cites an unverified preprint, Younso, "Every sufficiently large tree is graceful" (not seen by us; treat as an unverified claim).
+* `notes/papers_read_7.md`: Dumas, "Almost all trees are graceful" (preprint, 9 Dec 2026; AI-developed arguments by the author's statement; Lean claimed; not checked). Lemma 6.1 = our P-move rule in final coordinates, many pendant 2-paths at once. Lemma 3.1 = leaf / degree-2-with-leaf reductions (L move + reflection). Finishing with 2-paths, not single leaves. Third PDF = Alfalayleh-Brankovic-Giggins-Islam survey (c. 2004); nothing new for us.
+* Idea from the Dumas reading: test a "P last" version of the key sentence (a pendant pair has two free lengths, a leaf only one).
+Next: (i) "P last" and "D last" versions of the deep-vertex test, split by deg v = 2 vs >= 3; (ii) read zero_ldpt_15.out; (iii) attribution pass in README (P rule: also Dumas Lemma 6.1 as a preprint; B: Koh-Tan-Rogers 1979).
