@@ -2990,3 +2990,12 @@ inserts is not written yet.
 * Reading: shrinking from loose to within one slot (n = 20) or 10-25% (n = 50, 100) is easy even blind and was still
   budget-limited at the large sizes; the last spare slots are where a blind walk fails.  Not a test of reachability:
   (182) says a path exists for most states; this says a random walk does not find it.
+
+### (184) One-clash shrink rule at n = 8, 9 (`explore/shrink/shrink1.cpp`; 18 Dec)
+* Rule (author's play, efficiency session's `src/shrink_clash.py`): single-dot moves or swaps, line never longer, at
+  most one repeated bracket length at any moment.  C++ port reproduces their n = 6, 7 counts.
+* Observation: from every all-different placement a graceful one is reachable: n = 8, all 23 trees, 1 and 2 spare
+  slots (215652 and 1509508 placements, 0 stuck); n = 9, all 47 trees, 1 spare slot (1857346, 0 stuck).
+* "Tight labellings with at most one clash form one connected set containing a graceful one": **Fails** at n = 8
+  (116 of 110494 one-clash tight labellings cannot reach graceful; 8 of them on the path); n = 9: 3644 of 982698 tight,
+  and 4 of 15282460 with one spare slot.  These are traps a downward move can enter.
