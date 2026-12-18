@@ -11,5 +11,5 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 1 | A, C (independently) | Random-swap search does better on big trees when it almost never accepts a worse position. | Observation (one 150-dot tree, two seats) | Their own runs in [dryrun/](dryrun/); not re-run by the desk. |
 | 2 | A, B (independently) | About half the dots are leaves, and once the inner dots are placed the leaves are a matching problem. | untested | |
 | 3 | B | A parent-first build that uses big edge numbers first dies on late dots: the numbers left are small and the free slots are scattered. | untested (B's own guess; it did not measure) | |
-| 4 | Author (from two recorded 12-dot games) | Every tree has a graceful line with a most-connected dot on the wall (slot 0). | Observation (all trees on 4 to 11 dots) | `python3 src/hubwall.py 11`. Not yet checked against the literature. |
+| 4 | Author (from two recorded 12-dot games) | Every tree has a graceful line with a most-connected dot on the wall (slot 0). | Observation (all trees on 4 to 12 dots) | `python3 src/hubwall.py 12`. Not yet checked against the literature. |
 | 5 | Author (same games) | ...and that dot's most-connected neighbour can take the far wall. | Fails (smallest: the path on 4 dots) | `python3 src/hubwall.py 11` |
