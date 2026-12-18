@@ -2781,3 +2781,167 @@ class in the other half + v) exceeds the block size.
 Why the failures fail (3 of 3 checked against the table, 5 of 5 successes checked the other way): the small half + v has no
 interlaced labelling with v a leaf at 0.  So: block works iff small side is interlaced at v and the big side can carry
 label g-1 at its root.
+
+### (166) Searcher speed-up taken from the "Repository process efficiency" session (18 Dec)
+Commit 7135dbe (their branch claude/youthful-keller-1aenwz) cherry-picked: two-leaf move check by a sweep, O(m) per first gap.
+Checked by me on 4 trees of inst75.txt (LD, seed 11): identical position counts (403910, 415754, 411426, 407625), wall time
+22-29 s -> 6.5-8.2 s.  Not yet carried to zerobuild/zb.cpp or h5search/h5s.cpp (helpers still running).
+
+### (167) Helper report: builds with 0 pinned (zerobuild/REPORT.md, 18 Dec; helper's numbers, spot checks noted)
+FAILS: "whenever v can carry 0, some L/D/P/T build keeps 0 on v throughout".  Smallest counterexamples are centres of 3-leg
+spiders: L+D: S(14,6,1), S(15,5,1) (n=22); L+D+P: S(16,6,1) (n=24); L+D+P+T: S(17,7,1) (n=26; also S(20,5,3), S(20,6,3),
+S(21,4,4), S(21,7,1)).  Helper: exact backtracking confirms each centre carries 0; an independent brute force agrees at
+n=22, 24; the n=26 verdict rests on the helper's searcher alone.  Among all 710 three-leg spiders n <= 30: 98 fail under
+L+D, 19 under L+D+P, 5 under L+D+P+T; failing spiders have one leg about two-thirds of n.
+Observation (all trees n <= 13, every vertex orbit, 12,486 pairs at n=13): no failure.
+Random trees, L+D, 0 pinned: 80/80 at n=20, 30, 50; 78/80 at n=75; 21/80 at n=100 (36/80 with P, T; rest undecided).
+L only: 35 of 80 at n=20, proved impossible for 45; nothing built at n >= 50.  57,104 builds replayed by a separate checker.
+This kills the pinned-0 form of the induction for spiders; H5's branch and peel steps are not covered by this failure.
+Running: does a whole leg go on last for these spiders (`leaflast/spider3.py`).
+
+### (168) Branch step on the failing spiders, first layer (18 Dec)
+`leaflast/spider3.py`: for all eight spiders of (167), every leg (short, middle, long) can be the last branch inserted at 0
+with the remainder graceful after closing up.  First layer only: the remainder (a path with 0 at an interior vertex) is not
+required to be in G here.  Since the 1-leg case is itself a single-leaf last step and the pinned-0 build still fails, a
+first-layer yes is weak evidence; the real test is the full three-step search on these spiders (H5 helper).
+
+### (169) Three-step certificates for the spiders where pinned-0 builds fail (18 Dec)
+Expected: unsure (first-layer evidence was weak).  Actual (`leaflast/spider3g.py`, `spider3g.out`): all eight spiders of (167)
+have a full certificate: zigzag path on the shortest leg + centre (peel steps only), then the middle leg inserted whole at 0,
+then the longest leg inserted whole at 0, graceful after each stage.  Found by CP-SAT in <= 1 s each, first leg order tried;
+each of the three layers re-verified by a separate script (8 of 8).  So the centres of S(14,6,1), S(15,5,1), S(16,6,1),
+S(17,7,1), S(20,5,3), S(20,6,3), S(21,4,4), S(21,7,1) are in class G, where L/D/P/T with 0 pinned fails.
+Shape seen: every certificate is "legs in increasing order of length".
+
+### (170) Seed variance; racing tool (from the "Repository process efficiency" session, 18 Dec)
+Their finding: the same tree with the same moves builds in 0.02 s or is undecided at 40 s depending on the random seed.
+`tools/race.py` (their commit e063d0a, cherry-picked) runs K seeds per tree and takes the first to finish.  Their run, in
+`zerolive/race75_LD_k4.out`: all 27 trees of inst75.txt built with L+D, 0 pinned, 61 s in total (I read the file: 27 built).
+CORRECTION to (160) and patterns 4, 14: r75_18_leaf, r75_19_leaf and r75_20_bridge are not hard trees; they build directly
+in 2-14 s with another seed.  "Peel beats time" and "block settles the last bridge" are true as stated but the direct search
+also succeeds, so they are not evidence that 0-on-a-leaf is harder.  A single-seed "undecided" says little about the tree.
+
+### (171) Helper report: three-step (H5) searcher (h5search/REPORT.md, 18 Dec; helper's numbers)
+Independent forward check of (153): in complete mode the searcher builds exactly the 0-carrying pairs for all trees n <= 12
+(4,757 at n=12) and proves "no build" exactly for Van Bussel's non-carrying pairs.  150 builds replayed by a checker, 0 fail.
+Random trees: n=20 60/60; n=30 59/60 (one undecided); n=50 2/22 at 30 s; n=75 0/15; n=100 0/6.  No "no build" verdict at
+any size.  Families: spiders with 6-20 legs of 2 4/4; star + 2a leaves + two 2-legs a=1..6 6/6; caterpillars 16/20;
+complete binary trees n=7, 15, 31 built, 63 and 127 undecided.
+Step usage in 150 builds: 2,071 leaf, 571 peel, 264 branch; branches 2-10 vertices, 174 spread over the labels, 90 on
+consecutive labels; with branches capped at 3 vertices 3 of 12 random 30-vertex pairs are exhausted without a build, so the
+general k-point branch rule is needed, not the block rule.  Consecutive-label losses n=7..12: 1, 1, 3, 7, 12, 28.
+Always legal: peel; a leaf hung on the 0 vertex at the top label.  Fraction of all graceful placements in G: 1.0 (n<=6),
+0.95, 0.88, 0.79, 0.70, 0.60 at n=7..11.
+Searcher gives out between 30 and 50 vertices; single seed, no sweep speed-up, branch size capped at 8-20 -- all three
+are now known to matter ((166), (170)), so the large-size "undecided" counts say little.
+
+### (172) Three-leg spiders, centre at 0: the three-step certificate in increasing leg order (leaflast/spider3all.out, 18 Dec)
+Observation, all 710 three-leg spiders with n <= 30: the centre carries 0 in a placement built as zigzag on the shortest
+leg, then the middle leg inserted whole, then the longest leg inserted whole (CP-SAT finds each layer; `spider3all.py`).
+710 of 710 in that order; no spider needed another order; none failed.  Includes the eight spiders where the pinned-0
+L/D/P/T build Fails (167).  Expected before reading: all 710 (462 seen at the last check).  A hand rule for the two
+inserts is not written yet.
+
+### (173) Seed race on the three-step searcher; spiders with more legs, one leg at a time; "every leaf carries 0" (18 Dec)
+* `h5search/out/race50_k4.out`: three-step searcher, 4 seeds racing, 30 s, first 20 trees of `inst/r50.txt`: 3 built, 17
+  undecided.  Seed racing does not rescue it (unlike the plain L/D searcher, (170)); its hot path is the general branch
+  generator, to which the sweep of (166) does not apply.  Thread left here.
+* `leaflast/spiderk.py` (one joint CP-SAT model, legs inserted whole in increasing order, zigzag on the shortest):
+  Observation, every spider with 4 legs n <= 14 (71), 5 legs n <= 14 (60), 6 legs n <= 13 (30), 7 legs n <= 12 (12): all yes.
+  At 40 vertices the joint model times out (3 yes, 5 undecided of 8, 60 s).
+* `leaflast/spiderseq.py` (greedy: the placement so far is kept fixed up to opening gaps; only the new leg's labels are
+  searched): 12 of 12 random spiders at 40 vertices (six 4-leg, six 6-leg), each on the first try, 1-7 s.  At 100 vertices
+  the shorter legs go in but the solver times out on the longest leg (legs 55, 34, 49; 30 s x 3 seeds): undecided.
+* Hand note: inserting the new leg as ONE solid block at the common gap of an interlaced placement works only if the new
+  leg is at least about twice the gap position (the 0-edge must land on the high side of the block's own gap), i.e. legs
+  roughly doubling.  The solver's inserts are spread, not blocks.
+* "Every leaf can carry 0": **Fails**, n = 7 (small.db: leaf-rooted pairs carrying 0 are 19 of 20 at 6 edges, then
+  47/48, 112/115, 283/286, 715/719, 1837/1842).  Suggested as a test by the efficiency session.
+
+### (174) Greedy leg inserts can dead-end (leaflast/spiderseq_100.out, 18 Dec)
+* 100 vertices, greedy: 4 spiders finished before the run was stopped at its time limit, all undecided (solver timeout at
+  legs 55, 34, 49 of three 5-leg spiders and at leg 14 of a 12-leg spider); the slowdown tracks the size of the placement
+  already built, not only the new leg.
+* Twenty legs of 2 (41 vertices): yes, first try.  Legs of 6: 3, 4, 5 legs yes first try; 6 legs yes on the third seed;
+  8 legs: on each of three seeds the greedy build reached a placement into which the next leg of 6 provably cannot be
+  inserted (CP-SAT infeasible).  So "any insert will do" **Fails** (first seen: 8 legs of 6, 49 vertices; smallest case not
+  sought); the rule must choose its inserts.  Whether SOME chain of inserts exists for 8 legs of 6 is undecided (joint
+  model `spiderk.py` timed out at 200 s for 6 legs of 6 and 100 s for 8).
+
+### (175) Literature check on spiders; helper report on the leg-insert rule; equal legs (18 Dec)
+* Gallian's survey (current text, #DS6 2026 edition, searched as text): Bahls-Lake-Wertheim (legs differing by at most one);
+  Panpa-Poomsa-ard (at most four legs longer than one); Panpa-Imnang-Wasuanankul (five legs); Rhys (six legs, marked new):
+  "every spider with at most six legs is graceful".  Nothing found there for general spiders with seven or more legs.
+  None of these is stated with the centre at 0.  (Survey statements, papers themselves not read.)
+* Helper (`leaflast/legrule/REPORT.md`, helper's numbers): no rule covering all spiders.  Lemma 1 (hand argument,
+  unrefereed; brute-force agreement 13,587 cases): a leg of L goes in as one block at gap j iff the non-crossing old
+  lengths are exactly {L, 2L, .., qL}, (q+1)L lies in [j+1, j+L], and P_L has a graceful labelling with an end at relative
+  label (q+1)L-j-1.  One-block-only builds: 83 of 102 three-leg spiders n <= 16; **Fails** at (2,2,3).  Zigzag block chain
+  ("ZB"): explicit, covers legs that roughly double (built at n = 88..193).  Two-block zigzag walks, cut-zigzag, spiral:
+  all **Fail** at small cases (path (2,5); (1,3); P_3).  Solver inserts for long legs are spread over almost every gap
+  (a leg of 25 into 15 labels used 18 runs); allowing at most 2 new labels per old gap still succeeds 10 of 12 at n = 40.
+* Equal legs, partial backtracking (`spiderbt.py`, 4 seeds per level; `spiderbt_equal.out`): builds found for legs of 3
+  x 4,5,8,10; of 4 x 4..6; of 5 x 4,5; of 6 x 4..6; of 7 x 4..6; not found (dead ends, not decided) for the rest up to 10
+  legs.  Joint model (`spiderk.py`, exact): chains exist for 3x6, 3x7, 3x9 and 4x7, where the partial search failed.
+  So dead ends are common but, where decided, a chain exists.  8 legs of 6 remains undecided.
+
+### (176) Stuck against extendable placements, legs of 3, exhaustive (leaflast/stuck.py, chain3.py; 18 Dec)
+* Paper identity for one insert (hand, elementary): if t_g new labels go into gap g of a placement with m brackets and
+  x_g = number of old brackets crossing gap g, then  (sum of the new leg's lengths) - L(L+1)/2 = sum_g t_g (m - x_g).
+  Each new label "costs" the number of old brackets that do NOT cross its gap; the block insert is the cost-0 case.
+  Necessary only.
+* Observation, legs of 3, every placement reachable leg by leg from the zigzag: 1, 3, 7, 17, 28, 62, 203, 943, 5999
+  placements with 1..9 legs.  Stuck ones (no further leg of 3 fits): 0, 0, 0, 1 of 17, 10 of 28.  So the family of
+  buildable placements grows; dead ends are a minority at these sizes but real from 4 legs on.
+* No single simple feature separates stuck from extendable at 5 legs: least cost over gaps, number of cost <= 1 gaps,
+  smallest label next to 0, number of legs starting in the lower half all overlap (`stuck_L3.out`).
+* One full chain to 9 legs is printed in `chain3_L3.out`; in it the first leg stays outermost ([top, 1, top-1]) and each
+  new leg lands in the middle, pushing the older legs outward (cf. pattern 15).
+
+### (177) How the six-leg spider result is proved; equal legs settled leg by leg (18 Dec)
+* Read: K. Rhys, "Every spider with at most six legs is graceful", preprint, 18 Sep 2026, doi:10.5281/zenodo.22837484
+  (not peer reviewed; text extracted locally).  Not leg by leg.  Tools: Rosa (any vertex of P_n at 0 in an
+  alpha-labelling except the centre of P_5), Cattell (an end of P_n takes every label in a graceful labelling; in an
+  alpha-labelling except n = 4s+1, labels s, 3s), Huang-Kotzig-Rosa amalgamation, and his Theorem 3.3 "alpha-offset
+  composition": a root-zero alpha-labelling of index k composed with a rooted tree H that has "offset" k (root 0, other
+  labels [k+1, k+n], differences [1, n]).  **That composition is our block construction / bridge statement (155), (165),
+  and the offset set Omega(H) is our "unproved piece"; credit Rhys 2026 (preprint) there.**  The helper's Lemma 1 third
+  condition (path end at any label) is Cattell's theorem: Classical.  Panpa-Imnang-Wasuanankul 2025 (five legs; not
+  obtained, publisher refused the fetch) is cited there for the root-zero alpha-extension "n > 2 alpha, n != 4 alpha+1",
+  which is the helper's zigzag block chain for roughly doubling legs.  Hub at 0 is proved there for 3 legs, S(2,2,n), equal
+  arms and the four-leg subspiders used; the final six-leg labelling is not claimed hub-zero.
+* Rhys Theorem 3.1 gives an explicit hub-zero labelling of equal-arm spiders S(L^r): leg i, distance j from the hub, gets
+  L(i-1)+rho_j (j odd), L(r-i)+rho_j (j even), rho a graceful path order with rho_1 = L.
+  Observation (`leaflast/equalarm.py`, `equalarm.out`): with rho the zigzag, that labelling comes apart one whole leg
+  at a time down to the zigzag on one leg, for (L, r) = (3,4), (3,6), (4,5), (4,8), (5,7), (6,8), (6,12), (7,9).  So
+  8 legs of 6 (undecided in (174)-(175)) has a leg-by-leg chain; each insert there is two blocks in the middle (the
+  new leg's odd-distance vertices in one block, even-distance in the other).  Expected before running: unknown.
+  A hand proof that removing the middle leg of S(L^r) gives the formula for S(L^(r-1)) should be immediate from the
+  formula; not written.
+
+### (178) Unequal legs: two runs per insert, and "one block plus one stray label" (leaflast/twoblock.py, blockstray.py; 18 Dec)
+* "Spread evenly = dilation" killed by parity: if all old labels became even, the new leg would lie on odd labels and its
+  internal lengths would be even, but it must supply every odd length.
+* Observation, exhaustive (zigzag on the first leg, then whole-leg inserts, each new leg's labels in at most two runs of
+  consecutive labels, legs in increasing order): 3 legs n <= 15: 83 of 83; 4 legs n <= 14: 69 of 71; 5 legs n <= 14: 58
+  of 60; 6 legs n <= 14: 44 of 44; paths (2 legs) n <= 16: 56 of 56.  The four failures (2,2,4,4), (2,2,2,7),
+  (1,2,2,4,4), (2,2,3,3,3) all have a two-run chain in another leg order.  With three runs, increasing order: 4 legs
+  n <= 13: 53 of 53.  "Two runs, increasing order" **Fails** at (2,2,4,4), n = 13.
+* Shape of the two-run inserts met (3-leg spiders n <= 13, second and third insert): 194 one run, 16 odd/even positions
+  split between the runs (the equal-arm shape of (177)), 1144 mixed; typical mixed insert = one block of L-1 plus one
+  stray label, the stray being the first or last vertex of the leg.
+* Observation, exhaustive, each insert = one block, or one block of L-1 plus one stray label, any leg order
+  (`blockstray_K.out`), n <= 14: 3 legs 66 of 67 (62 in increasing order); 4 legs 71 of 71 (61); 5 legs 59 of 60 (54);
+  6 legs 44 of 44 (43).  **Fails** at (2,2,8) n = 13 and (2,2,2,2,4) n = 13 (no order works).  Every failure of every
+  shape rule so far starts with two legs of 2 (the centre of P_5, Rosa's one exception for alpha-labellings of paths).
+* Not yet done: exact hand condition for block + stray (analogue of the helper's Lemma 1); big cases.
+
+### (179) Block + stray: other starts, and 40 vertices (leaflast/bsbig.py; 18 Dec; run still going)
+* A different start does not remove the two-legs-of-2 failures: starting from either hub-0 labelling of the 2+2 path
+  (instead of a zigzag on one leg), block / block+stray chains exist for none of (2,2,8), (2,2,2,2,4), (2,2,4,4),
+  (2,2,7,2)-type cases; the ones that work do so by inserting a leg of 2 later (any-order search of (178)).  (2,2,8) and
+  (2,2,2,2,4) remain without any block/block+stray chain.  Suggested as a test by the efficiency session.
+* Random spiders, depth-first with a budget of 3000 placements and a 4000-node cap on the leg walk, increasing order then
+  20 shuffles (`bsbig_4_40.out`): 4 legs at 40 vertices: 4 increasing order, 2 another order, 4 not found.  6 legs at 40:
+  first three 1 found, 2 not found.  "Not found" is budget-limited, not a proof.  Earlier chat figure "1 of 4" was the
+  first four lines of this run.

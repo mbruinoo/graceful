@@ -1,0 +1,8 @@
+S(14, 6, 1) n=22: leg of 1 last: yes; leg of 6 last: yes; leg of 14 last: yes
+S(15, 5, 1) n=22: leg of 1 last: yes; leg of 5 last: yes; leg of 15 last: yes
+S(16, 6, 1) n=24: leg of 1 last: yes; leg of 6 last: yes; leg of 16 last: yes
+S(17, 7, 1) n=26: leg of 1 last: yes; leg of 7 last: yes; leg of 17 last: yes
+S(20, 5, 3) n=29: leg of 3 last: yes; leg of 5 last: yes; leg of 20 last: yes
+S(20, 6, 3) n=30: leg of 3 last: yes; leg of 6 last: yes; leg of 20 last: yes
+S(21, 4, 4) n=30: leg of 4 last: yes; leg of 4 last: yes; leg of 21 last: yes
+S(21, 7, 1) n=30: leg of 1 last: yes; leg of 7 last: yes; leg of 21 last: yes

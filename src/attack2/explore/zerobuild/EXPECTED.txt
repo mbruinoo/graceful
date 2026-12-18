@@ -1,0 +1,11 @@
+Expected results, written 18 Dec 2026 before any run (zerobuild: build T from one edge at v with label 0 fixed on v).
+
+* L only: succeeds for most (tree, v) at n = 20, fewer at larger n; leaf v and v-with-leaf-neighbour easiest,
+  bridges (deep degree-2) hardest, since n <= 12 already showed two-star middles need a non-leaf last move.
+  Guess: L-only success 60-90% at n = 20, dropping to under half at n = 100 (or timeouts dominate).
+* L + D: near 100% at n = 20 and 30; at n = 50+ the randomised DFS will start timing out; undecided rather than
+  exhausted (the state space is far too big to exhaust at n >= 30).
+* L + D + P: adds a few over L + D, mostly bridges.
+* Structured: spiders with v = centre: should mostly build (known centre-at-0 growth placements); complete
+  binary trees with v = root may be hard for L only.
+* No genuine "exhausted" failure expected beyond n = 20 except maybe for L-only on small cases.

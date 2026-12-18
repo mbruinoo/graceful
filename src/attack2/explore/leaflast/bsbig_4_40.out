@@ -1,0 +1,11 @@
+S(2, 4, 15, 18) n=40: none within budget (81s)
+S(4, 8, 10, 17) n=40: none within budget (46s)
+S(3, 5, 8, 23) n=40: none within budget (24s)
+S(4, 7, 12, 16) n=40: another order (31s)
+S(4, 4, 12, 19) n=40: none within budget (46s)
+S(1, 7, 12, 19) n=40: increasing order (2s)
+S(1, 4, 13, 21) n=40: increasing order (0s)
+S(1, 1, 18, 19) n=40: increasing order (0s)
+S(1, 8, 10, 20) n=40: another order (17s)
+S(2, 3, 11, 23) n=40: increasing order (4s)
+TOTAL 4 legs 40 vertices: {'none within budget': 4, 'another order': 2, 'increasing order': 4}

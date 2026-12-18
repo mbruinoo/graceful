@@ -1,0 +1,9 @@
+through n=7: 1 of 1
+through n=8: 2 of 2
+through n=9: 4 of 4
+through n=10: 7 of 7
+through n=11: 12 of 12
+through n=12: 19 of 19
+through n=13: 30 of 30
+through n=14: 44 of 44
+K=6 legs, n<=14, at most 2 runs per insert: 44 of 44; failures (first 30): []

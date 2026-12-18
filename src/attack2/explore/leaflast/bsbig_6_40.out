@@ -1,0 +1,5 @@
+S(2, 4, 4, 5, 9, 15) n=40: none within budget (23s)
+S(1, 2, 3, 8, 9, 16) n=40: none within budget (41s)
+S(1, 1, 4, 5, 13, 15) n=40: increasing order (5s)
+S(1, 2, 3, 4, 9, 20) n=40: none within budget (55s)
+S(1, 3, 4, 6, 8, 17) n=40: none within budget (42s)

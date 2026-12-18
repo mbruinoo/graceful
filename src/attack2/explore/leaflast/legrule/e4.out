@@ -1,0 +1,21 @@
+[2, 4, 5, 28] FAIL: no at leg 28 (m=11) 0s
+[7, 8, 9, 15] yes (seed 0) 4s
+[2, 4, 8, 25] yes (seed 0) 2s
+[7, 7, 7, 18] yes (seed 0) 1s
+[2, 3, 11, 23] yes (seed 0) 1s
+[1, 10, 11, 17] FAIL: no at leg 10 (m=1) 0s
+CAP=2 K=4 N=40: {'FAIL:': 2, 'yes': 4}
+[1, 2, 3, 5, 8, 20] yes (seed 0) 1s
+[1, 2, 4, 7, 11, 14] yes (seed 0) 3s
+[2, 3, 4, 5, 7, 18] yes (seed 0) 1s
+[1, 1, 3, 9, 11, 14] yes (seed 0) 3s
+[1, 1, 4, 5, 14, 14] yes (seed 0) 3s
+[2, 3, 5, 6, 11, 12] yes (seed 0) 2s
+CAP=2 K=6 N=40: {'yes': 6}
+[1, 2, 3, 5, 8, 20] FAIL: no at leg 2 (m=1) 0s
+[1, 2, 4, 7, 11, 14] FAIL: no at leg 2 (m=1) 0s
+[2, 3, 4, 5, 7, 18] FAIL: no at leg 3 (m=2) 0s
+[1, 1, 3, 9, 11, 14] FAIL: no at leg 3 (m=2) 0s
+[1, 1, 4, 5, 14, 14] FAIL: no at leg 4 (m=2) 0s
+[2, 3, 5, 6, 11, 12] FAIL: no at leg 3 (m=2) 0s
+CAP=1 K=6 N=40: {'FAIL:': 6}

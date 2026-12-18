@@ -1,0 +1,37 @@
+legs of 3 x 4: BUILT [3, 3, 3, 3] legs in ins
+legs of 3 x 5: BUILT [3, 3, 3, 3, 3] legs in 
+legs of 3 x 6: NOT BUILT within the tries [3,
+legs of 3 x 7: NOT BUILT within the tries [3,
+legs of 3 x 8: BUILT [3, 3, 3, 3, 3, 3, 3, 3]
+legs of 3 x 9: NOT BUILT within the tries [3,
+legs of 3 x 10: BUILT [3, 3, 3, 3, 3, 3, 3, 3,
+legs of 4 x 4: BUILT [4, 4, 4, 4] legs in ins
+legs of 4 x 5: BUILT [4, 4, 4, 4, 4] legs in 
+legs of 4 x 6: BUILT [4, 4, 4, 4, 4, 4] legs 
+legs of 4 x 7: NOT BUILT within the tries [4,
+legs of 4 x 8: NOT BUILT within the tries [4,
+legs of 4 x 9: NOT BUILT within the tries [4,
+legs of 4 x 10: NOT BUILT within the tries [4,
+legs of 5 x 4: BUILT [5, 5, 5, 5] legs in ins
+legs of 5 x 5: BUILT [5, 5, 5, 5, 5] legs in 
+legs of 5 x 6: NOT BUILT within the tries [5,
+legs of 5 x 7: NOT BUILT within the tries [5,
+legs of 5 x 8: NOT BUILT within the tries [5,
+legs of 5 x 9: NOT BUILT within the tries [5,
+legs of 5 x 10: NOT BUILT within the tries [5,
+legs of 6 x 4: BUILT [6, 6, 6, 6] legs in ins
+legs of 6 x 5: BUILT [6, 6, 6, 6, 6] legs in 
+legs of 6 x 6: BUILT [6, 6, 6, 6, 6, 6] legs 
+legs of 6 x 7: NOT BUILT within the tries [6,
+legs of 6 x 8: NOT BUILT within the tries [6,
+legs of 6 x 9: NOT BUILT within the tries [6,
+legs of 6 x 10: NOT BUILT within the tries [6,
+legs of 7 x 4: BUILT [7, 7, 7, 7] legs in ins
+legs of 7 x 5: BUILT [7, 7, 7, 7, 7] legs in 
+legs of 7 x 6: BUILT [7, 7, 7, 7, 7, 7] legs 
+legs of 7 x 7: NOT BUILT within the tries [7,
+legs of 7 x 8: NOT BUILT within the tries [7,
+legs of 7 x 9: NOT BUILT within the tries [7,
+legs of 7 x 10: NOT BUILT within the tries [7,
+
+[exited with code 0]
