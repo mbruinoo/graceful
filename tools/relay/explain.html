@@ -83,7 +83,9 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="edges"><p>Then, let's label the edges as the difference between each node.</p><p id="late2" class="late">For example, the edge connecting <span class="nw"><span class="cn">5</span> and <span class="cn">1</span> is 4.</span></p><p id="late3" class="late">(Since 5 &minus; 1 = 4)</p></section>
 <section class="step" data-s="rest"><p>Let's label the rest of the edges:</p></section>
 <section class="step" data-s="graceful"><p>If all nodes and edges are unique numbers, then the labelling is graceful.</p></section>
-<section class="step" data-s="bad"><p>Not every labelling is graceful. Exchange two of the numbers, and two of the edges can come out the same.</p></section>
+<section class="step" data-s="swap"><p>Not every labelling is graceful.</p><p>Let's say we swapped <span class="cn">5</span> and <span class="cn">6</span>.</p></section>
+<section class="step" data-s="recalc"><p>Then, if we recalculate the edge labels,</p><p class="late lt" data-at="1000"><span class="cn">2</span> &minus; <span class="cn">1</span> = 1</p><p class="late lt" data-at="1900"><span class="cn">5</span> &minus; <span class="cn">4</span> = 1</p></section>
+<section class="step" data-s="bad"><p>Edges are no longer unique, so the tree is <b>not graceful</b>.</p></section>
 <section class="step" data-s="ask"><p>Can every tree be gracefully labelled? That is the question behind the Graceful Tree Conjecture.</p></section>
 <section class="step" data-s="big"><p>As trees grow larger, the problem becomes more difficult.</p></section>
 <section class="step" data-s="big2"><p>Computers have found a graceful labelling for every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>), but no one has shown that one exists for every tree.</p></section>
@@ -133,7 +135,7 @@ function route(from,to){const d={},pv={},done={};for(const id of MAIN)d[id]=1e9;
 const ROUTE=route("h","f"),RSUM=(function(){const m=Object.keys(ROUTE).reverse().map(k=>MILES[k]);return m.join(" + ")+" = "+m.reduce((a,b)=>a+b,0)})();
 function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(b)?Math.abs(a-b):null}
 function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const e of E){e.d=live(e)&&e.lab&&!cfg.dist?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
- for(const e of E){const lp=live(e)&&!!cfg.loops&&onLoop(e);if(lp)loopy=true;const red=lp||(live(e)&&e.d!==null&&cnt[e.d]>1),tx=cfg.dist?MILES[e.k]:e.d;
+ for(const e of E){const lp=live(e)&&!!cfg.loops&&onLoop(e);if(lp)loopy=true;const red=lp||(live(e)&&e.d!==null&&cnt[e.d]>1&&!cfg.nored),tx=cfg.dist?MILES[e.k]:e.d;
   e.p.setAttribute("class","e"+(live(e)?"":" off")+(red?" red":"")+(cfg.roads&&ROUTE[e.k]?" thick":""));
   e.t.setAttribute("class","el"+(live(e)&&e.lab&&tx!=null?"":" off")+(red&&!cfg.loops?" red":""));if(tx!=null)e.t.textContent=tx}
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
@@ -141,22 +143,23 @@ function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));$("late2").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&exOn));$("late3").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&ex3));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
-function used(m,cnt){const U=$("used");U.className=m?"":"off";U.textContent="";if(!m)return;const l=document.createElement("span");l.className="lb";l.textContent="Edges:";U.append(l);
- for(let i=1;i<=m;i++){const s=document.createElement("span"),c=cnt[i]||0,t=document.createElement("b");s.className="ce"+(c>1?" red":"");if(c){t.textContent=i;s.append(t)}U.append(s)}}
+ if(!cfg.bench){used(cfg.used||0,cnt,cfg.nored);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
+function used(m,cnt,plain){const U=$("used");U.className=m?"":"off";U.textContent="";if(!m)return;const l=document.createElement("span");l.className="lb";l.textContent="Edges:";U.append(l);
+ for(let i=1;i<=m;i++){const s=document.createElement("span"),c=cnt[i]||0,t=document.createElement("b");s.className="ce"+(c>1&&!plain?" red":"");if(c){t.textContent=i;s.append(t)}U.append(s)}}
 function nline(on){const N=$("nl");N.textContent="";if(!on)return;N.append("Nodes: ");for(let v=1;v<=6;v++){const s=document.createElement("span");s.className="cn";s.textContent=v;s.style.visibility=T6N.some(id=>L6[id]==v&&nodes[id].txt!=="")?"":"hidden";N.append(s)}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108},t6n={...t6,ncap:1};
 const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
  tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6n,labs:L6},edges:{...t6n,labs:L6,elab:1,used:5,only:"bf"},rest:{...t6n,labs:L6,elab:1,used:5},graceful:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
- bad:{...t6n,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
+ swap:{...t6n,labs:LB,used:5},recalc:{...t6n,labs:LB,elab:1,used:5,nored:1},bad:{...t6n,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
-SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","rule","nodes","edges","rest","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
+SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","bad","ask","big","big2","play","drop","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];
  net.setAttribute("class","layer"+(cfg.bench||cfg.chart?" off":""));gB.setAttribute("class","layer"+(cfg.bench?"":" off"));gR.setAttribute("class","layer"+(cfg.chart?"":" off"));$("ins").className=cfg.play?"":"off";
+ for(const x of document.querySelectorAll(".lt")){const i=ORDER.indexOf(x.closest(".step").dataset.s),c=ORDER.indexOf(name);if(i!=c)x.classList.toggle("on",i<c);else if(staged){x.classList.remove("on");timers.push(setTimeout(()=>x.classList.add("on"),+x.dataset.at))}else x.classList.add("on")}
  nline(0);if(cfg.bench){bench.load(cfg.lvl<0?bench.saved:cfg.lvl);return}if(cfg.chart){used(0,{});$("cap").textContent="";return}
  LEN=cfg.len;const fresh=[];if(cfg.drop){const ok=PLAYN.every(id=>/^[1-5]$/.test(playLab[id]))&&new Set(PLAYN.map(id=>playLab[id])).size==5;dropLab=ok?playLab:SOL}
  for(const p of Object.values(nodes)){const on=cfg.N.includes(p.id);if(on&&!p.live)fresh.push(p);p.live=on;p.kind=cfg.kind;p.tw=null;p.txt=String(cfg.labs?cfg.labs[p.id]??"":cfg.play?playLab[p.id]??"":cfg.drop?dropLab[p.id]??"":"")}
