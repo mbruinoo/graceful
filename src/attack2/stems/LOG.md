@@ -2735,3 +2735,19 @@ found (`doubling/profiles.py`).  Limit: needs at least half the vertices to be l
 Block construction by CP-SAT (`doubling/blockbridge.py`): r75_20_bridge, undecided after 300 s of move search, gets a verified
 graceful labelling with 0 on the bridge in 2 s (block = the 66-vertex half, gap g=5; the other order is infeasible).  This is
 a labelling of block shape, not a move-by-move build.  All 75- and 100-vertex bridge instances running.
+
+### (163) Two uploads read: Dagal-Hugo arXiv:2105.01514 and Gallian's survey, 27th ed. (2024) (18 Dec)
+Dagal-Hugo: restates the q! count of gracefully labelled graphs in adjacency-matrix form (one 1 per diagonal = our one
+bracket per length) and adds a vertex by inserting a diagonal; nothing about keeping the graph a tree.  No use to us.
+Gallian 2024 (searched as text, 712 pp.):
+ * Parity rule attribution: Rosa's parity condition; Knuth (TAOCP 4B, ref [1769]) "in any graceful labeling of a graph with
+   edges = 1 or 2 mod 4, the number of vertices with odd degree and odd label is odd" (p. 6 of the survey text).  Our
+   even-degree form is the same identity; credit Rosa / Knuth.
+ * TO READ: D. J. Anick, "Counting graceful labelings of trees: a theoretical and empirical study", Discrete Appl. Math. 198
+   (2016) 65-81.  Survey p. 10: "k-ubiquitously graceful (k-rotatable)"; "gives two new families of trees that are not
+   k-ubiquitously graceful"; enumerates all n! placements; trees with few labellings.  Directly on our 0-on-every-vertex
+   question and on Van Bussel's exceptions.
+ * Wang-Yang-Hsu-Cheng, Appl. Anal. Discrete Math. 9 (2015) 1-12: generalise Stanton-Zarnke / Koh-Rogers-Tan joins; relevant
+   to the block construction's attribution.
+ * Sethuraman et al. question (survey p. 10): if G is a graceful tree and v a leaf, is G-v graceful?  (Equivalent to GTC.)
+ * Fang 2010: all trees <= 35 vertices graceful.  No entries for the 2026 preprints (edition predates them).
