@@ -2841,3 +2841,19 @@ leg, then the middle leg inserted whole, then the longest leg inserted whole (CP
 710 of 710 in that order; no spider needed another order; none failed.  Includes the eight spiders where the pinned-0
 L/D/P/T build Fails (167).  Expected before reading: all 710 (462 seen at the last check).  A hand rule for the two
 inserts is not written yet.
+
+### (173) Seed race on the three-step searcher; spiders with more legs, one leg at a time; "every leaf carries 0" (18 Dec)
+* `h5search/out/race50_k4.out`: three-step searcher, 4 seeds racing, 30 s, first 20 trees of `inst/r50.txt`: 3 built, 17
+  undecided.  Seed racing does not rescue it (unlike the plain L/D searcher, (170)); its hot path is the general branch
+  generator, to which the sweep of (166) does not apply.  Thread left here.
+* `leaflast/spiderk.py` (one joint CP-SAT model, legs inserted whole in increasing order, zigzag on the shortest):
+  Observation, every spider with 4 legs n <= 14 (71), 5 legs n <= 14 (60), 6 legs n <= 13 (30), 7 legs n <= 12 (12): all yes.
+  At 40 vertices the joint model times out (3 yes, 5 undecided of 8, 60 s).
+* `leaflast/spiderseq.py` (greedy: the placement so far is kept fixed up to opening gaps; only the new leg's labels are
+  searched): 12 of 12 random spiders at 40 vertices (six 4-leg, six 6-leg), each on the first try, 1-7 s.  At 100 vertices
+  the shorter legs go in but the solver times out on the longest leg (legs 55, 34, 49; 30 s x 3 seeds): undecided.
+* Hand note: inserting the new leg as ONE solid block at the common gap of an interlaced placement works only if the new
+  leg is at least about twice the gap position (the 0-edge must land on the high side of the block's own gap), i.e. legs
+  roughly doubling.  The solver's inserts are spread, not blocks.
+* "Every leaf can carry 0": **Fails**, n = 7 (small.db: leaf-rooted pairs carrying 0 are 19 of 20 at 6 edges, then
+  47/48, 112/115, 283/286, 715/719, 1837/1842).  Suggested as a test by the efficiency session.
