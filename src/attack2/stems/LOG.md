@@ -2625,3 +2625,14 @@ Next: (i) read short1_12.out and the zerobuild report; (ii) if "last leaf of len
 * The n = 15 four-move rerun died in a container restart (~00:49 UTC) with nothing written; marked "stranded" on the relay page.
 * `tools/relay/watch.py`: heartbeat poster (job name, alive or stopped, last output line, time since last write) so the author's page is not a black box.
 * Scheduled task trig_01JzhhVVrsuFRinAZnMs7DZW disabled at the author's word ("you can stop the scheduled run if it no longer serves us"). Runs used: 4.
+
+### (150) 18 Dec: "last leaf of length <= 3" thrown at structured families (first layer, 0 on the centre / root)
+`leaflast/famk.py 40` -> `leaflast/famk.out` (CP-SAT; "no" = proved infeasible, "?" = 40 s timeout). Smallest K with a last leaf of length <= K:
+* spiders, j legs of 2: j = 3,4,5: 2;  j = 6, 8: 3 (K = 2 infeasible);  j = 10, 12: 4 found, K = 3 undecided;  j = 15, 20: 6 found, smaller undecided.
+* spiders, legs of 3: j = 3,4,6: 2; j = 8, 12: 3 found (2 undecided).  legs of 5: j = 3,5: 2; j = 8: 3 found.
+* centre with j forked branches: j = 3,4: 2; j = 6: 3 (2 infeasible); j = 8: 4 found (3 undecided).
+* complete binary trees, root (a bridge): height 2 none at all (it is the two-star D(2,2)); heights 3, 4, 5: K = 1.
+So: "length <= 2" Fails (smallest found: spider with 6 legs of 2, n = 13; exhaustive data says first failure is at n = 9). "length <= 3" is an Observation for n <= 12 only and probably Fails on wide spiders (10 legs of 2, n = 21): being settled by `leaflast/one.py` (900 s).
+Hand argument (mine, not refereed): for the spider with j legs of 2 and 0 on the centre, K = 1 is impossible for every j >= 2: the leaf must sit at label j with its parent at j+1, the other leaves fill 1..j-1 and the other inner vertices j+2..2j, and the leaf brackets would need a permutation whose displacements t-s take each value 1..j-1 once, but displacements of a permutation sum to 0.
+Looks like the same phenomenon as the dog-ears bound (README Theorem 23.1): wide spiders with short legs need long reaches. The right statement is then not a constant but "short relative to the tree", or a constant for trees of bounded degree at v. Gap-shape probe `zero/gapshape.py`: "the brackets missing the gap all touch 0" Fails at n = 9.
+Next: settle K = 3 at 10 legs; measure min K against deg v on random trees with a high-degree deep v; restate the rule.
