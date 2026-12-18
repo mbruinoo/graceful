@@ -1,6 +1,7 @@
 // Exact: can a graceful line be reached from the start line by moving at most K dots?
 // Input: m (dots), m-1 edges "a b", then m start slots. Tries every set of k dots that contains an end
 // of a repeated bracket (otherwise the repeat survives) and every rearrangement of their slots.
+// Only sets that can create the wall-to-wall bracket are tried (see main); that loses nothing.
 // Output: the least k that works with one such line's moved dots, or "more than K".  usage: leafexact K < instance
 #include <cstdio>
 #include <cstdlib>
@@ -32,10 +33,20 @@ bool tryset(int k) {
     for (auto& e : ed) cnt[abs(s0[e.first] - s0[e.second])]++;
     return found;
 }
+// Sets are built from forced dots plus free choices from a pool (dots in increasing order, no repeats).
+vector<int> pool;
 bool rec(int k, int pos, int from) {
     if (pos == k) return tryset(k);
-    for (int a = from; a <= m - (k - pos); a++) { idx[pos] = a; in[a] = 1; bool r = rec(k, pos + 1, a + 1); in[a] = 0; if (r) return true; }
+    for (int i = from; i <= (int)pool.size() - (k - pos); i++) { int a = pool[i]; idx[pos] = a; in[a] = 1; bool r = rec(k, pos + 1, i + 1); in[a] = 0; if (r) return true; }
     return false;
+}
+bool with(int k, vector<int> forced, int banned) {
+    if ((int)forced.size() > k) return false;
+    pool.clear(); for (int a = 0; a < m; a++) if (a != banned && find(forced.begin(), forced.end(), a) == forced.end()) pool.push_back(a);
+    for (size_t i = 0; i < forced.size(); i++) { idx[i] = forced[i]; in[forced[i]] = 1; }
+    bool r = rec(k, forced.size(), 0);
+    for (int a : forced) in[a] = 0;
+    return r;
 }
 int main(int argc, char** argv) {
     K = atoi(argv[1]); if (scanf("%d", &m) != 1) return 1;
@@ -47,7 +58,10 @@ int main(int argc, char** argv) {
     if (!rep) { printf("0\n"); return 0; }
     for (int k = 2; k <= K; k++) {
         idx.assign(k, 0);
-        if (rec(k, 0, 0)) { printf("%d  moved dots:", k); for (int i = 0; i < k; i++) printf(" %d(%d->%d)", idx[i], s0[idx[i]], s[idx[i]]); printf("\n"); return 0; }
+        // The finished line needs a bracket from slot 0 to the new end slot. The leaf (dot m-1) starts on the end
+        // slot, so either the leaf moves, or it stays and its parent comes to slot 0 (parent and the dot on slot 0 move).
+        int leaf = m - 1, par = adj[leaf][0], zero = 0; for (int a = 0; a < m; a++) if (s0[a] == 0) zero = a;
+        if (with(k, {leaf}, -1) || (par != zero && with(k, {par, zero}, leaf))) { printf("%d  moved dots:", k); for (int i = 0; i < k; i++) printf(" %d(%d->%d)", idx[i], s0[idx[i]], s[idx[i]]); printf("\n"); return 0; }
     }
     printf("more than %d\n", K);
 }
