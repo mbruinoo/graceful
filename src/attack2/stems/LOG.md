@@ -2798,3 +2798,9 @@ Random trees, L+D, 0 pinned: 80/80 at n=20, 30, 50; 78/80 at n=75; 21/80 at n=10
 L only: 35 of 80 at n=20, proved impossible for 45; nothing built at n >= 50.  57,104 builds replayed by a separate checker.
 This kills the pinned-0 form of the induction for spiders; H5's branch and peel steps are not covered by this failure.
 Running: does a whole leg go on last for these spiders (`leaflast/spider3.py`).
+
+### (168) Branch step on the failing spiders, first layer (18 Dec)
+`leaflast/spider3.py`: for all eight spiders of (167), every leg (short, middle, long) can be the last branch inserted at 0
+with the remainder graceful after closing up.  First layer only: the remainder (a path with 0 at an interior vertex) is not
+required to be in G here.  Since the 1-leg case is itself a single-leaf last step and the pinned-0 build still fails, a
+first-layer yes is weak evidence; the real test is the full three-step search on these spiders (H5 helper).
