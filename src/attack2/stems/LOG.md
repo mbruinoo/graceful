@@ -2655,3 +2655,8 @@ Next: wide spiders (branch last with the general k-point rule, CP-SAT); the fami
 * Helpers running (opus): zerobuild (builds with 0 fixed, n = 20-100); reusable lemmas from Dumas / Younso / Liu -> notes/reusable_lemmas.md.
 Running: n = 12 -> `zero/h5_12.out`.
 Next: the branch-insertion rule in closed form (what the k-point rule says when the new points are one branch hung on label 0); hand proof for bridges; Lean statement of G.
+
+### (153) 18 Dec: H5 at n = 12; live search view
+* `zero/h5_12.out`: n = 12, class G (leaf / branch at 0 / peel): leaves 1837/1837, two neighbours 1603/1603, three or more 1317/1317. Observation now reads: all trees n <= 12, every (T,v) that carries 0 carries it in G (4,757 pairs at n = 12; the helper's independent exhaustive LDPT count at n = 12 is also 4,757 built). Branch + peel alone: 4,747; leaf + peel alone: 3,781.
+* `explore/zerolive/zb_live.cpp`: copy of the helper's searcher `zerobuild/zb.cpp` with a LIVE hook (current partial build as edges, 4 times a second, to the relay). Running on the 27 random 75-vertex trees left undecided at 20 s (`zerolive/inst75.txt`), now 300 s each -> `zerolive/rerun75.out`.
+* Relay page: hide-finished toggle (default on); replay script kept (`tools/relay/replay_chain.py`) but switched off at the author's request for real-time only.

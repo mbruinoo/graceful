@@ -1,0 +1,11 @@
+n=3 leaf: 1 pairs, all three 1, branch+peel 1, leaf+peel 1 | deg2: 1 pairs, all three 1, branch+peel 1, leaf+peel 1
+n=4 leaf: 2 pairs, all three 2, branch+peel 2, leaf+peel 2 | deg2: 1 pairs, all three 1, branch+peel 1, leaf+peel 1 | deg>=3: 1 pairs, all three 1, branch+peel 1, leaf+peel 1
+n=5 leaf: 4 pairs, all three 4, branch+peel 4, leaf+peel 4 | deg2: 3 pairs, all three 3, branch+peel 3, leaf+peel 2 | deg>=3: 2 pairs, all three 2, branch+peel 2, leaf+peel 2
+n=6 leaf: 9 pairs, all three 9, branch+peel 9, leaf+peel 8 | deg2: 5 pairs, all three 5, branch+peel 5, leaf+peel 5 | deg>=3: 5 pairs, all three 5, branch+peel 5, leaf+peel 5
+n=7 leaf: 19 pairs, all three 19, branch+peel 19, leaf+peel 18 | deg2: 16 pairs, all three 16, branch+peel 16, leaf+peel 12 | deg>=3: 12 pairs, all three 12, branch+peel 12, leaf+peel 12
+n=8 leaf: 47 pairs, all three 47, branch+peel 47, leaf+peel 42 | deg2: 35 pairs, all three 35, branch+peel 35, leaf+peel 30 | deg>=3: 30 pairs, all three 30, branch+peel 29, leaf+peel 29
+n=9 leaf: 112 pairs, all three 112, branch+peel 111, leaf+peel 101 | deg2: 96 pairs, all three 96, branch+peel 96, leaf+peel 72 | deg>=3: 75 pairs, all three 75, branch+peel 75, leaf+peel 71
+n=10 leaf: 283 pairs, all three 283, branch+peel 282, leaf+peel 244 | deg2: 238 pairs, all three 238, branch+peel 238, leaf+peel 180 | deg>=3: 194 pairs, all three 194, branch+peel 192, leaf+peel 176
+n=11 leaf: 715 pairs, all three 715, branch+peel 712, leaf+peel 600 | deg2: 621 pairs, all three 621, branch+peel 621, leaf+peel 448 | deg>=3: 501 pairs, all three 501, branch+peel 501, leaf+peel 445
+n=12 leaf: 1837 pairs, all three 1837, branch+peel 1834, leaf+peel 1493 | deg2: 1603 pairs, all three 1603, branch+peel 1603, leaf+peel 1151 | deg>=3: 1317 pairs, all three 1317, branch+peel 1310, leaf+peel 1137
+done
