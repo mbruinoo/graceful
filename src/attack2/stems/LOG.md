@@ -2812,3 +2812,11 @@ then the longest leg inserted whole at 0, graceful after each stage.  Found by C
 each of the three layers re-verified by a separate script (8 of 8).  So the centres of S(14,6,1), S(15,5,1), S(16,6,1),
 S(17,7,1), S(20,5,3), S(20,6,3), S(21,4,4), S(21,7,1) are in class G, where L/D/P/T with 0 pinned fails.
 Shape seen: every certificate is "legs in increasing order of length".
+
+### (170) Seed variance; racing tool (from the "Repository process efficiency" session, 18 Dec)
+Their finding: the same tree with the same moves builds in 0.02 s or is undecided at 40 s depending on the random seed.
+`tools/race.py` (their commit e063d0a, cherry-picked) runs K seeds per tree and takes the first to finish.  Their run, in
+`zerolive/race75_LD_k4.out`: all 27 trees of inst75.txt built with L+D, 0 pinned, 61 s in total (I read the file: 27 built).
+CORRECTION to (160) and patterns 4, 14: r75_18_leaf, r75_19_leaf and r75_20_bridge are not hard trees; they build directly
+in 2-14 s with another seed.  "Peel beats time" and "block settles the last bridge" are true as stated but the direct search
+also succeeds, so they are not evidence that 0-on-a-leaf is harder.  A single-seed "undecided" says little about the tree.
