@@ -2695,3 +2695,9 @@ from a smaller graceful tree doubled, odd lengths from the leaves).  Expected: c
 doubling shape; none of the misses at n=8 (3) or n=10 (12) does (best: all but one odd label on a leaf, for 2 of 3 and 7 of 12).
 So block + doubling reaches every 0-carrying bridge at odd n <= 9; even n needs a third idea (doubling then one more step?).
 Picture: `notes/figs/doubling.png`.  Doubling with leaves is surely classical; not looked up yet.
+
+### (158) Parity rule in Lean (helper, checked by me, 18 Dec)
+`lean/Parity.lean`: `parity_rule` -- any edge list on labels <= m whose lengths are a rearrangement of 1..m has an even sum of
+labels over even-degree labels 0..m.  No sorry; axioms propext, Classical.choice, Quot.sound.  I re-ran the build and read the
+statement.  Source of the identity: Younso preprint p. 53; same idea as Rosa's parity condition.
+Runs database: `tools/runsdb.py` (47,691 attempts).  Patterns list: `notes/patterns.md`.
