@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Graceful Tree Conjecture</title>
+<style>
+:root{color-scheme:light;--bad:#c82828}
+html{background:#fff}
+body{margin:0;background:#fff;color:#000;font:19px/1.5 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
+header{max-width:1040px;margin:0 auto;padding:9vh 28px 5vh}
+h1{font-weight:400;font-size:38px;line-height:1.15;margin:0 0 18px}
+header p{max-width:560px;margin:0}
+a{color:inherit}
+main{max-width:1040px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:48px}
+#steps{padding-bottom:45vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .5s}
+.step.on{opacity:1}
+.step h2{font-weight:400;font-style:italic;font-size:24px;margin:0 0 10px}
+.step p{margin:0 0 10px}
+#again{visibility:hidden;opacity:0;transition:opacity .5s;font-style:italic;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#again.show{visibility:visible;opacity:1}
+#fig{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-self:start}
+svg{display:block;width:100%;height:auto;max-height:78vh;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.e{stroke:#000;stroke-width:2;stroke-linecap:round;transition:stroke .6s,stroke-width .6s,opacity .45s}
+.e.loop{stroke:var(--bad);stroke-width:3.4}
+.e.gone{opacity:0}
+.h{stroke:transparent;stroke-width:22;stroke-linecap:round}
+.h.loop{cursor:pointer}
+.d{fill:#000;stroke:#fff;stroke-width:2.5;cursor:grab;touch-action:none}
+.d.drag{cursor:grabbing}
+#cap{text-align:center;font-style:italic;font-size:21px;height:32px;position:relative;margin-top:4px}
+#cap span{position:absolute;left:0;right:0;transition:opacity .6s}
+#cap span.off{opacity:0}
+@media(max-width:760px){
+ body{font-size:18px}h1{font-size:30px}header{padding:6vh 20px 3vh}
+ main{display:flex;flex-direction:column;padding:0}
+ #fig{order:-1;align-self:stretch;height:auto;top:0;background:#fff;z-index:1;padding:6px 12px 2px;border-bottom:1px solid #000}
+ svg{max-height:46vh}
+ #steps{padding:0 20px 40vh}
+ .step{min-height:62vh;justify-content:flex-start;padding-top:9vh}
+}
+</style></head><body>
+<header>
+<h1>The Graceful Tree Conjecture</h1>
+<p>One puzzle has plagued researchers since 1967. A computer has checked every tree with up to 35 nodes (<a href="https://arxiv.org/abs/1003.3045">Fang, 2010</a>). Nobody has proved it for all trees.</p>
+</header>
+<main>
+<div id="steps">
+<section class="step" data-step="1">
+<h2>A graph</h2>
+<p>A graph is a set of points joined by lines. The points are called &ldquo;nodes,&rdquo; and the lines are called &ldquo;edges&rdquo;.</p>
+<p>Pull it into any shape. It is still the same graph: only what is joined to what matters.</p>
+</section>
+<section class="step" data-step="2">
+<h2>A tree</h2>
+<p>In mathematics, a &ldquo;tree&rdquo; is a set of points joined by lines, with no loops.</p>
+<p>Take away red lines until no loop is left.</p>
+<p><a id="again">Put the lines back</a></p>
+</section>
+</div>
+<div id="fig"><svg id="g" viewBox="0 0 600 500" aria-label="A graph you can drag"></svg><div id="cap"><span id="c1">A graph</span><span id="c2" class="off">Not a tree</span><span id="c3" class="off">A tree</span></div></div>
+</main>
+<script>
+// Small force layout in the manner of d3-force (ISC, Mike Bostock): springs on edges, repulsion between nodes, a pull to the centre.
+const NS="http://www.w3.org/2000/svg",G=document.getElementById("g"),W=600,H=500,PAD=22,LEN=74;
+const EDGES=[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,6],[6,3],[4,6],[6,7],[0,8]];
+const N=9,nodes=[],edges=[];
+let step=1,alpha=0,target=0,drag=null,raf=0;
+function mk(t,c){const e=document.createElementNS(NS,t);e.setAttribute("class",c);return e}
+for(let i=0;i<N;i++){const a=2*Math.PI*i/N;nodes.push({x:W/2+150*Math.cos(a),y:H/2+150*Math.sin(a),vx:0,vy:0,f:false})}
+const gl=mk("g",""),gh=mk("g",""),gd=mk("g","");G.append(gl,gh,gd);
+EDGES.forEach((q,i)=>{const e={a:q[0],b:q[1],on:true,loop:false,l:mk("line","e"),h:mk("line","h")};gl.append(e.l);gh.append(e.h);e.h.addEventListener("click",()=>cut(e));edges.push(e)});
+nodes.forEach((p,i)=>{p.c=mk("circle","d");p.c.setAttribute("r",10);gd.append(p.c);
+ p.c.addEventListener("pointerdown",ev=>{ev.preventDefault();p.c.setPointerCapture(ev.pointerId);p.c.classList.add("drag");drag=p;p.f=true;target=.3;run()});
+ p.c.addEventListener("pointermove",ev=>{if(drag!==p)return;const r=G.getBoundingClientRect();p.x=clamp((ev.clientX-r.left)*W/r.width,PAD,W-PAD);p.y=clamp((ev.clientY-r.top)*H/r.height,PAD,H-PAD);p.vx=p.vy=0;run()});
+ const up=()=>{if(drag!==p)return;drag=null;p.f=false;p.c.classList.remove("drag");target=0};p.c.addEventListener("pointerup",up);p.c.addEventListener("pointercancel",up)});
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function tick(){alpha+=(target-alpha)*.03;const deg=nodes.map(()=>0);for(const e of edges)if(e.on){deg[e.a]++;deg[e.b]++}
+ for(const e of edges){if(!e.on)continue;const a=nodes[e.a],b=nodes[e.b];let dx=b.x+b.vx-a.x-a.vx||.01,dy=b.y+b.vy-a.y-a.vy||.01;const d=Math.hypot(dx,dy),k=(d-LEN)/d*alpha/Math.min(deg[e.a],deg[e.b]),w=deg[e.a]/(deg[e.a]+deg[e.b]);dx*=k;dy*=k;b.vx-=dx*w;b.vy-=dy*w;a.vx+=dx*(1-w);a.vy+=dy*(1-w)}
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=nodes[i],b=nodes[j],dx=b.x-a.x||.01,dy=b.y-a.y||.01,s=1500*alpha/Math.max(dx*dx+dy*dy,400);a.vx-=dx*s;a.vy-=dy*s;b.vx+=dx*s;b.vy+=dy*s}
+ for(const p of nodes){p.vx+=(W/2-p.x)*.035*alpha;p.vy+=(H/2-p.y)*.045*alpha;if(p.f){p.vx=p.vy=0;continue}p.vx*=.6;p.vy*=.6;p.x=clamp(p.x+p.vx,PAD,W-PAD);p.y=clamp(p.y+p.vy,PAD,H-PAD)}}
+function draw(){for(const e of edges){const a=nodes[e.a],b=nodes[e.b];for(const z of[e.l,e.h]){z.setAttribute("x1",a.x);z.setAttribute("y1",a.y);z.setAttribute("x2",b.x);z.setAttribute("y2",b.y)}}
+ for(const p of nodes){p.c.setAttribute("cx",p.x);p.c.setAttribute("cy",p.y)}}
+function frame(){raf=0;tick();draw();if(alpha>.004||target>0||drag)run()}
+function run(){if(!raf)raf=requestAnimationFrame(frame)}
+// An edge lies on a loop exactly when the graph stays in one piece without it.
+function joined(skip){const seen=nodes.map(()=>false),st=[0];seen[0]=true;let c=1;while(st.length){const v=st.pop();for(const e of edges){if(!e.on||e===skip)continue;const w=e.a==v?e.b:e.b==v?e.a:-1;if(w>=0&&!seen[w]){seen[w]=true;c++;st.push(w)}}}return c==N}
+function paint(){let loops=0,cutN=0;for(const e of edges){e.loop=e.on&&joined(e);if(e.loop)loops++;if(!e.on)cutN++;const red=step==2&&e.loop;e.l.classList.toggle("loop",red);e.h.classList.toggle("loop",red);e.l.classList.toggle("gone",!e.on);e.h.style.display=e.on?"":"none"}
+ const show=step==1?"c1":loops?"c2":"c3";for(const id of["c1","c2","c3"])document.getElementById(id).classList.toggle("off",id!=show);
+ document.getElementById("again").classList.toggle("show",step==2&&cutN>0)}
+function cut(e){if(step!=2||!e.on||!e.loop)return;e.on=false;alpha=Math.max(alpha,.5);paint();run()}
+function restore(){let any=false;for(const e of edges)if(!e.on){e.on=true;any=true}if(any){alpha=Math.max(alpha,.5);run()}paint()}
+document.getElementById("again").addEventListener("click",restore);
+function setStep(s){if(s==step)return;step=s;if(s==1)restore();else paint();document.querySelectorAll(".step").forEach(x=>x.classList.toggle("on",+x.dataset.step==s))}
+function onScroll(){const mid=innerHeight*(innerWidth<=760?.72:.5);let best=1,bd=1e9;document.querySelectorAll(".step").forEach(x=>{const r=x.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=+x.dataset.step}});setStep(best)}
+alpha=1;for(let i=0;i<300;i++)tick();alpha=0;draw();step=0;setStep(1);onScroll();
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+// One small tug on arrival, so the figure shows that it moves.
+setTimeout(()=>{if(drag)return;nodes[7].vx+=38;nodes[7].vy-=30;alpha=.35;run()},900);
+</script></body></html>
