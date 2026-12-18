@@ -2751,3 +2751,19 @@ Gallian 2024 (searched as text, 712 pp.):
    to the block construction's attribution.
  * Sethuraman et al. question (survey p. 10): if G is a graceful tree and v a leaf, is G-v graceful?  (Equivalent to GTC.)
  * Fang 2010: all trees <= 35 vertices graceful.  No entries for the 2026 preprints (edition predates them).
+
+### (164) Anick 2016 read (uploaded by the author); the 6+1 two-star is a tripling (18 Dec)
+D. J. Anick, Discrete Appl. Math. 198 (2016) 65-81 (read as extracted text, sections 1-2 and 5).
+ * Our parity rule and its corollary are his Lemma 2 and Theorem 3 (p. 69-70): status Classical, credit Anick 2016 (and
+   Rosa / Knuth for the parity idea).  `lean/Parity.lean` is a machine check of a classical lemma.
+ * He tabulated, for every rooted tree with n <= 16 edges and every k, the number of labellings with k on the root, and
+   reports no non-0-ubiquitous trees beyond Van Bussel's family D'.  So "0 on every vertex except Van Bussel's" is checked
+   through 17 vertices by him (ours: 12 vertices).  Classical computation; cite, do not re-run.
+ * Theorem 1 (p. 68): exact criterion, by divisors of n, for when the middle of a two-star C(m-1,0,n-m-1) can carry 0;
+   Lemma 1(e): with the middle at the top label and one centre at 0, the other centre's label k divides n and the proper
+   multiples of k hang on it.
+ * Theorem 2: a vertex of degree d > n/2 cannot carry labels n-d+1..d-1.
+Consequence for (159): the one labelling of the 6+1 two-star with 0 on the middle is 0-9, 0-6, 6-3 plus leaves 1,2,4,5,7,8
+on 9: the path 3-0-2-1 with labels tripled, non-multiples of 3 hung from the top.  So "doubling" generalises to "dilate by
+d and hang leaves on the non-multiples, lengths = the non-multiples of d" (d=2 at n=7, d=3 at n=10); cf. Broersma-Hoede
+p. 190 generalised spiking.  With that, block / dilation / dilation + one leaf cover every deep bridge that carries 0, n <= 10.

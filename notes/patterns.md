@@ -25,6 +25,8 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 
 | 15 | New brackets land in the middle of the line and almost every bracket crosses the midpoint; the few short brackets sit in small bundles near the two ends. First noticed by the author watching the live view. | 1 search measured: 83% of inserts in the middle two fifths; 69 of 74 brackets cross the midpoint | `zerolive/frames_r75_9_bridge.jsonl` |
 
+| 16 | The hard two-star labellings are dilations: a small graceful tree with labels multiplied by d (2 at 7 vertices, 3 at 10), leaves on the remaining labels. Anick 2016, Lemma 1, proves the divisor structure for two-stars. | 2 by hand + his theorem | LOG 164 |
+
 ## Questions these raise
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?
 * 3: what do the last vertices have in common (leaf on a deep vertex? neighbour of 0?). The depth log does not record
