@@ -30,7 +30,7 @@ What is already known in the repo:
   Proxy: about 0.7% per run (measured 5-7 Dec), so 4% + 100 x 0.7% = 74%, leaving margin for chat turns outside scheduled runs. **RUN CAP: 100.**
   At the cap: disable the task, ask the author for a meter reading, and continue only if the reading is under 80%.
   Any reading at 85% or more: stop helpers and the task at once.
-  **Runs used this week: 3** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
+  **Runs used this week: 4** (units 1-2 = 3; unit 3 = six helpers launched by hand at 19:50 on 5 Dec, counted as 4; +1 for the tutor session started 20:03 on 5 Dec).
   At 90 the unit disables the scheduled task and does nothing else. 4% + 90 x 0.7% = 67%.
 * Pace: every hour (the shortest interval allowed), about 100 hours to the reset.
 * When the author gives a new reading: record it here, work out the measured cost per run, and reset the cap so the
@@ -2612,3 +2612,9 @@ bridges at n = 11 (335 pairs, 332 with any leaf last): K=1 228, K=2 324, K=3 331
 * Observation (n <= 11): deep, deg >= 3 => a leaf of length <= 3 can be added last with buildable remainder (102 of 102). "length <= 2" Fails at n = 9; "length 1" Fails at n = 7 and is rare for small trees (17 of 68 at n = 11), although it held on all 24 random trees at n = 20-50 (entry 146): small trees are the hard ones.
 * Not explained by interlaced labellings alone: of the 68 pairs at n = 11, T has an alpha-labelling in 57 and one with 0 on v in 36, but only 18 have a length-1 last leaf.
 Running: n = 12 -> `zero/short1_12.out`. Helper (opus): builds with 0 fixed on v for random trees n = 20-100 -> `explore/zerobuild/REPORT.md`.
+
+### (148) 18 Dec 00:52 UTC: scheduled unit (run 4 of 100)
+Fired while the main session was mid-work with the author; this unit is entries (142)-(147). Meter 8% (author's screenshot).
+State of long jobs: `zero/short1.py 11` (n = 12) running. The n = 15 four-move rerun (`zero_ldpt_15.out`) is no longer running and did not finish: no n = 15 result. Do not restart it as is; it needs output flushing and a true total first.
+Helpers: opus, papers batch 8 (done, entry 143); opus, builds with 0 fixed on v at n = 20-100 (running, `explore/zerobuild/`).
+Next: (i) read short1_12.out and the zerobuild report; (ii) if "last leaf of length <= 3" survives n = 12, try to prove it for deep v with deg >= 3, starting from what a gap missed by <= 2 brackets forces; (iii) bridges: statement with two leaves last; (iv) README attribution pass (Koh-Tan-Rogers for B; Dumas Lemma 6.1 for P) and the LDPT n <= 14 Observation.
