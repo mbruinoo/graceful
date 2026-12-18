@@ -16,6 +16,10 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 | 7 | Restricting a step to its simplest form (solid block, single leaf) loses only a few percent of cases, and the lost ones are two-star-like. | 3 | h5c (12 of 1837), bridge.py (19 of 238), leaf-only H5 (10 of 4757) |
 | 8 | My predictions about *which* vertices a move helps are usually wrong; predictions about *where it first fails* (two-stars) are usually right. | 5 wrong, 2 right | LOG "Expected / Actual" lines, 142-155 |
 
+| 10 | With one or two leaves at a time, undecided searches at 75 vertices stop on average 2 vertices short (4 short when 0 is on a leaf); with single leaves only they stop about 20 short. | 84 undecided attempts | `tools/runsdb.py`, zerobuild/out |
+| 11 | At 75 vertices, 0 on a bridge is the hardest kind to build (29 of 59 undecided at the short limit) and 0 on a deep vertex with three or more neighbours the easiest (14 of 51). | 221 attempts | same |
+| 12 | Builds at 75 vertices come after about 20 restarts of the search from scratch, not from one long search. | 7 of 7 | `zerolive/rerun75_part*.out` |
+
 ## Questions these raise
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?
 * 3: what do the last vertices have in common (leaf on a deep vertex? neighbour of 0?). The depth log does not record
