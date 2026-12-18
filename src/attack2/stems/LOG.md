@@ -2935,3 +2935,13 @@ inserts is not written yet.
   6 legs 44 of 44 (43).  **Fails** at (2,2,8) n = 13 and (2,2,2,2,4) n = 13 (no order works).  Every failure of every
   shape rule so far starts with two legs of 2 (the centre of P_5, Rosa's one exception for alpha-labellings of paths).
 * Not yet done: exact hand condition for block + stray (analogue of the helper's Lemma 1); big cases.
+
+### (179) Block + stray: other starts, and 40 vertices (leaflast/bsbig.py; 18 Dec; run still going)
+* A different start does not remove the two-legs-of-2 failures: starting from either hub-0 labelling of the 2+2 path
+  (instead of a zigzag on one leg), block / block+stray chains exist for none of (2,2,8), (2,2,2,2,4), (2,2,4,4),
+  (2,2,7,2)-type cases; the ones that work do so by inserting a leg of 2 later (any-order search of (178)).  (2,2,8) and
+  (2,2,2,2,4) remain without any block/block+stray chain.  Suggested as a test by the efficiency session.
+* Random spiders, depth-first with a budget of 3000 placements and a 4000-node cap on the leg walk, increasing order then
+  20 shuffles (`bsbig_4_40.out`): 4 legs at 40 vertices: 4 increasing order, 2 another order, 4 not found.  6 legs at 40:
+  first three 1 found, 2 not found.  "Not found" is budget-limited, not a proof.  Earlier chat figure "1 of 4" was the
+  first four lines of this run.
