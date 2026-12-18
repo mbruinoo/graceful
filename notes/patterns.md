@@ -6,6 +6,7 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 
 | # | What keeps happening | Sightings | Where |
 |---|---|---|---|
+| 9 | When the vertex count is odd the missed bridges have a "doubled tree plus leaves on the odd labels" labelling (7 of 7); when it is even none does (0 of 15). | 22 cases | `zero/bridge3.out` |
 | 1 | The first counterexample to a candidate rule is the middle of a two-star (often the 7-vertex one with 3 leaves on one side and 1 on the other). | 5 | leaf-last (LOG 142-145), length <= 2, branch on consecutive labels (154), block bridge construction (155), "last leaf hangs on a neighbour of 0" |
 | 2 | Every failure of "one leaf can be added last" is at a vertex with exactly two neighbours; vertices with three or more never fail. | 1 exhaustive (n <= 12) | `zero/lastmove2_12.out` |
 | 3 | A search places all but the last one to three vertices within seconds, then spends almost all its time there. | 1 tree measured (74 of 75 placed inside 25 s, built at 67 s); seen by eye on the others | `zerolive/depth75.csv` |

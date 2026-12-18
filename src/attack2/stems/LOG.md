@@ -2686,3 +2686,12 @@ condition.  Corollary: a tree's only even-degree vertex carries even labels only
 Consistent-labelling iff (Younso App. J p. 60; Liu arXiv:2612.24069 s1.1): Observation 600/600 (n<=8, k<=2); leaves needed at u
 is 0 or 1 for every rooted tree n<=12 (helper's count, not rechecked by me).  Dumas Lemma 6.1 is more general than move P.
 Fails: converse of Dumas's reduction, smallest D'(2,1,2), n=8.  Helper's numbers otherwise not independently rechecked.
+
+### (157) Second bridge construction: doubling (18 Dec)
+The only labelling of the 7-vertex two-star (3+1) with 0 on the middle is 0-6, 0-4, 4-2, 6-1, 6-3, 6-5: a path 3-0-2-1 with
+labels doubled, plus a leaf on each odd label hung from the top.  Doubling shape = every odd label is a leaf (even lengths come
+from a smaller graceful tree doubled, odd lengths from the leaves).  Expected: covers the two-star-like misses.  Actual
+(`zero/bridge3.py`, `bridge3.out`): every block-construction miss at n=7 (1 of 1) and n=9 (6 of 6) has a 0-on-v labelling of
+doubling shape; none of the misses at n=8 (3) or n=10 (12) does (best: all but one odd label on a leaf, for 2 of 3 and 7 of 12).
+So block + doubling reaches every 0-carrying bridge at odd n <= 9; even n needs a third idea (doubling then one more step?).
+Picture: `notes/figs/doubling.png`.  Doubling with leaves is surely classical; not looked up yet.
