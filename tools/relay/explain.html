@@ -141,15 +141,15 @@ function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
  co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co&&coE?"":" off"));$("late").classList.toggle("on",ORDER.indexOf(cur)>1||!!(cfg.co&&coE));$("late2").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&exOn));$("late3").classList.toggle("on",ORDER.indexOf(cur)>ORDER.indexOf("edges")||(cur=="edges"&&ex3));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
- if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
+ if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.roads?RSUM:cfg.cap||"";if(loopy&&cur=="tree")c="";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"A graceful tree":""}const C=$("cap");C.textContent="";c.split("*").forEach((t,i)=>{if(i%2){const s=document.createElement("span");s.className="rw";s.textContent=t;C.append(s)}else C.append(t)});nline(cfg.ncap)}}
 function used(m,cnt){const U=$("used");U.className=m?"":"off";U.textContent="";if(!m)return;const l=document.createElement("span");l.className="lb";l.textContent="Edges:";U.append(l);
  for(let i=1;i<=m;i++){const s=document.createElement("span"),c=cnt[i]||0,t=document.createElement("b");s.className="ce"+(c>1?" red":"");if(c){t.textContent=i;s.append(t)}U.append(s)}}
 function nline(on){const N=$("nl");N.textContent="";if(!on)return;N.append("Nodes: ");for(let v=1;v<=6;v++){const s=document.createElement("span");s.className="cn";s.textContent=v;s.style.visibility=T6N.some(id=>L6[id]==v&&nodes[id].txt!=="")?"":"hidden";N.append(s)}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108},t6n={...t6,ncap:1};
 const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},places:{...base,ends:1},towns:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
- tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6n,labs:L6},edges:{...t6n,labs:L6,elab:1,used:5,only:"bf"},rest:{...t6n,labs:L6,elab:1,used:5},graceful:{...t6n,labs:L6,elab:1,used:5,cap:"Graceful"},
- bad:{...t6n,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6n,labs:L6,elab:1,used:5,cap:"Graceful"},
+ tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6n,labs:L6},edges:{...t6n,labs:L6,elab:1,used:5,only:"bf"},rest:{...t6n,labs:L6,elab:1,used:5},graceful:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
+ bad:{...t6n,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
 SC.big2=SC.big;const ORDER=["graph","parts","places","towns","roads","loops","tree","rule","nodes","edges","rest","graceful","bad","ask","big","big2","play","drop","bench","result","result2","end"];
@@ -214,7 +214,7 @@ const bench=(function(){const LV=[{n:3,E:[[0,1],[1,2]],p:[1,2,3]},{n:4,E:[[0,1],
   L.E.forEach((e,i)=>{const red=cnt[d[i]]>1;for(const z of[el.te[i],el.ar[i]])z.setAttribute("class","e"+(red?" red":""));for(const z of[el.tl[i],el.al[i]]){z.setAttribute("class","el"+(red?" red":""));z.textContent=d[i]}});
   for(let v=0;v<L.n;v++){el.tn[v].lastChild.textContent=pos[v];el.ln[v].lastChild.textContent=pos[v]}
   used(L.n-1,cnt);const ok=Object.keys(cnt).length==L.n-1;if(ok)done[lv]=true;const C=$("cap");C.textContent="";
-  if(ok&&lv<2){const a=document.createElement("a");a.textContent="Good. Try the next one.";a.onclick=()=>{B.saved=lv+1;B.load(lv+1)};C.append(a)}else if(ok)C.textContent=lv==2?"Good.":"Graceful";
+  if(ok&&lv<2){const a=document.createElement("a");a.textContent="Good. Try the next one.";a.onclick=()=>{B.saved=lv+1;B.load(lv+1)};C.append(a)}else if(ok)C.textContent=lv==2?"Good.":"A graceful tree";
   $("pg").href="https://playground-production-a6dbbcc1.up.railway.app/#e="+LV[3].E.map(e=>e.join("-")).join(".")+"&p="+(lv==3?pos:LV[3].p).map(x=>x-1).join(".")+"&k=6"}
  B.frame=function(){if(!L)return;for(let v=0;v<L.n;v++){if(dr!=v)dx[v]+=(X(pos[v])-dx[v])*.25;el.ln[v].setAttribute("transform","translate("+dx[v]+","+Y+")")}
   L.E.forEach((e,i)=>{const q=arcPath(dx[e[0]],Y,dx[e[1]],Y,1,150);el.ar[i].setAttribute("d",q.d);at(el.al[i],{x:q.x,y:q.y})})};
