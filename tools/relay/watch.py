@@ -25,7 +25,7 @@ while any(live.values()):
         alive = bool(subprocess.run(["pgrep", "-f", j["proc"]], capture_output=True).stdout.strip()) if j.get("proc") else None
         if alive: seen[j["name"]] = True
         quiet = int(time.time() - os.path.getmtime(fs[-1])) if fs else 0
-        o = {"msg": ("running" if alive else "stopped" if alive is False else "helper at work") + " | %d output file(s), last written %s ago | last line: %s" % (len(fs), age(quiet), last)}
+        o = {"msg": ("Latest: " + last if last else "Started; no result yet.") + ("" if alive is not False else "  (no longer running)")}
         if j.get("count") and j.get("total"): o["done"] = len(re.findall(j["count"], text, re.M)); o["total"] = j["total"]
         if alive is False and (seen.get(j["name"]) or time.time() - t0 > 60):
             o["end"] = "done" if (not j.get("total") or o.get("done", 0) >= j["total"]) else "stranded"; live[j["name"]] = False

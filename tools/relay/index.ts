@@ -26,8 +26,9 @@ h1{font:600 18px system-ui;margin:0 0 4px}#s{font:12px system-ui;opacity:.7;marg
 .name{font:600 13px system-ui}.now{font-size:15px;margin:4px 0;overflow-wrap:anywhere}.age{font:11px system-ui;opacity:.6}
 .bar{height:8px;border-radius:4px;background:color-mix(in srgb,CanvasText 15%,transparent);overflow:hidden;margin:6px 0}.bar{display:flex}.bar div{height:100%;width:0;background:#3b82c4;flex:none}.lg{font:11px system-ui;opacity:.8}.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px}svg{width:100%;max-width:600px;height:auto}
 #log{margin-top:14px;max-height:50vh;overflow:auto;border-top:1px solid color-mix(in srgb,CanvasText 25%,transparent);padding-top:8px}
+.hf .run.fin{display:none}#t{font:12px system-ui;display:block;margin:0 0 8px;cursor:pointer}
 #log div{white-space:pre-wrap;overflow-wrap:anywhere;opacity:.85}</style></head><body>
-<h1>Progress</h1><div id="s">Connecting…</div><div id="runs"></div><div id="log"></div>
+<h1>Progress</h1><div id="s">Connecting…</div><label id="t"><input type="checkbox" id="hf" checked> Hide finished runs <span id="fc"></span></label><div id="runs"></div><div id="log"></div>
 <script>
 const runs=new Map(),R=document.getElementById("runs"),L=document.getElementById("log"),S=document.getElementById("s");let n=0;
 function draw(svg,e){while(svg.firstChild)svg.firstChild.remove();if(!Array.isArray(e)||!e.length)return;const NS="http://www.w3.org/2000/svg";let mx=1;
@@ -38,7 +39,7 @@ function draw(svg,e){while(svg.firstChild)svg.firstChild.remove();if(!Array.isAr
 function add(d){n++;let r=runs.get(d.run);if(!r){const b=document.createElement("div");b.className="run";const a=document.createElement("div");a.className="name";a.textContent=d.run;
  const c=document.createElement("div");c.className="now";const g=document.createElement("div");g.className="bar";const f=document.createElement("div");g.append(f);g.hidden=true;
  const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 600 160");v.style.display="none";
- const e=document.createElement("div");e.className="age";const k=document.createElement("div");k.className="lg";b.append(a,c,g,k,v,e);R.prepend(b);r={c,e,g,f,v,k,t:0,cum:null};runs.set(d.run,r)}
+ const e=document.createElement("div");e.className="age";const k=document.createElement("div");k.className="lg";b.append(a,c,g,k,v,e);R.prepend(b);r={b,c,e,g,f,v,k,t:0,cum:null};runs.set(d.run,r)}
  let text=d.text,j=null;if(text[0]=="{"){try{j=JSON.parse(text)}catch{}}
  if(j&&typeof j=="object"){text=String(j.msg??"");const dn=+j.done,tt=+j.total;if(tt>0&&dn>=0){r.g.hidden=false;const pc=Math.min(100,100*dn/tt);if(Array.isArray(j.cum)){const C=["#1f7a4d","#3b82c4","#c0392b","#c98a00"],sm=x=>x.reduce((p,q)=>p+(+q||0),0);r.f.style.width="0";
    if(!r.cum||sm(j.cum)<sm(r.cum)||r.tt!==tt){while(r.g.children.length>1)r.g.lastChild.remove();r.cum=j.cum.map(()=>0);r.tt=tt}
@@ -49,8 +50,9 @@ function add(d){n++;let r=runs.get(d.run);if(!r){const b=document.createElement(
   const E={built:["Built (complete)","#1f7a4d"],done:["Check complete","#1f7a4d"],cap:["Stopped at the time cap, not decided","#c98a00"],stranded:["Exhausted: no build exists","#c0392b"],ended:["Run ended","#888"]}[j.end];
   if(!r.cum)r.f.style.background=E?E[1]:"#3b82c4";if(E)text=E[0]+(text?".  "+text:"")}
  else if(text=="finished")text="Run ended";
- r.c.textContent=text;r.t=d.t;const x=document.createElement("div");x.textContent=new Date(d.t).toLocaleTimeString()+"  "+d.run+"  "+text;L.prepend(x);while(L.children.length>300)L.lastChild.remove()}
-function tick(){for(const r of runs.values()){const s=Math.round((Date.now()-r.t)/1000);r.e.textContent=s<3?"updating now":s<120?s+" s ago":Math.round(s/60)+" min ago"}}
+ r.end=!!(j&&j.end)||text=="Run ended";r.c.textContent=text;r.t=d.t;const x=document.createElement("div");x.textContent=new Date(d.t).toLocaleTimeString()+"  "+d.run+"  "+text;L.prepend(x);while(L.children.length>300)L.lastChild.remove()}
+function tick(){let fc=0;for(const r of runs.values()){const s=Math.round((Date.now()-r.t)/1000);const fin=r.end||s>1800;r.b.classList.toggle("fin",fin);if(fin)fc++;r.e.textContent=s<3?"updating now":s<120?s+" s ago":Math.round(s/60)+" min ago"}document.getElementById("fc").textContent=fc?"("+fc+" hidden or finished)":""}
+const HF=document.getElementById("hf");HF.onchange=()=>R.classList.toggle("hf",HF.checked);R.classList.add("hf");
 setInterval(tick,1000);
 const es=new EventSource(location.pathname.replace(/\\/$/,"")+"/stream");
 es.onopen=()=>S.textContent="Connected. Lines appear as the search posts them.";
