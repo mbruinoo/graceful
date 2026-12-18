@@ -2725,3 +2725,13 @@ session, not stated in the paper), who credit the identical-copies result to Sta
 Not covered by anything read: leaves placed freely on the odd labels (our 7-vertex example hangs all three from the top
 vertex), so the general "every odd label is a leaf" shape of (157) is not yet attributed; novelty not claimed.
 Live rerun final: of 27, 24 built directly, 2 by peel, 1 undecided (r75_20_bridge).
+
+### (162) Free doubling as a statement; block construction at 75 vertices (18 Dec)
+Free doubling lemma (arithmetic, hand-checked, unrefereed): H graceful on 0..k, labels doubled; hang a leaf on each odd label
+2i+1 from an even label 2j.  Graceful iff the k odd lengths |2i+1-2j| are 1,3,..,2k-1 once each; the condition does not involve
+H.  Number of hanging patterns for k=1..9: 2, 4, 12, 40, 168, 784, 4272, 25504, 171168 (`doubling/hang.py`).  Leaf-count
+profiles over the even points that occur: 2/2, 4/6, 12/20, 35/70, 122/252, 415/924, 1514/3432 -- about half, no simple rule
+found (`doubling/profiles.py`).  Limit: needs at least half the vertices to be leaves, so it is for leafy trees only.
+Block construction by CP-SAT (`doubling/blockbridge.py`): r75_20_bridge, undecided after 300 s of move search, gets a verified
+graceful labelling with 0 on the bridge in 2 s (block = the 66-vertex half, gap g=5; the other order is infeasible).  This is
+a labelling of block shape, not a move-by-move build.  All 75- and 100-vertex bridge instances running.

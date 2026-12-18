@@ -1,0 +1,3 @@
+r75_20_bridge n=75 bridge 68: block = half of size 8, other half 66: INFEASIBLE in 3 s
+r75_20_bridge n=75 bridge 68: block = half of size 66, other half 8: OPTIMAL in 2 s
+   verified graceful with 0 on the bridge; gap g=5; labels: [70, 43, 51, 4, 74, 35, 1, 42, 54, 49, 8, 38, 18, 66, 46, 17, 29, 6, 14, 73, 65, 69, 41, 68, 11, 45, 32, 47, 19, 2, 63, 57, 30, 39, 48, 60, 12, 52, 28, 10, 7, 31, 25, 67, 40, 37, 13, 50, 33, 21, 27, 24, 62, 34, 36, 44, 22, 72, 20, 26, 61, 23, 59, 64, 9, 71, 58, 56, 0, 3, 53, 16, 55, 15, 5]

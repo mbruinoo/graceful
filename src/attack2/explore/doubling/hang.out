@@ -1,0 +1,27 @@
+k=1: 2 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 2
+      1<-0
+      1<-2
+k=2: 4 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 2
+      1<-0 3<-0
+      1<-2 3<-0
+      1<-4 3<-2
+      1<-4 3<-4
+k=3: 12 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 4
+      1<-0 3<-0 5<-0
+      1<-0 3<-6 5<-0
+      1<-2 3<-0 5<-0
+      1<-2 3<-6 5<-0
+      1<-4 3<-2 5<-0
+      1<-4 3<-4 5<-0
+      1<-6 3<-0 5<-4
+      1<-6 3<-0 5<-6
+      1<-6 3<-2 5<-2
+      1<-6 3<-4 5<-2
+      1<-6 3<-6 5<-4
+      1<-6 3<-6 5<-6
+k=4: 40 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 8
+k=5: 168 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 8
+k=6: 784 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 24
+k=7: 4272 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 48
+k=8: 25504 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 96
+k=9: 171168 hanging patterns; all from the top: 1; all from 0: 1; at most one leaf per point: 256

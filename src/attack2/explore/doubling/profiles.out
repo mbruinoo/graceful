@@ -1,0 +1,18 @@
+k=1: 2 profiles occur out of 2 ways to distribute k leaves; missing 0
+    missing: []
+    missing although every c_j <= max(j,k-j): 0 []
+k=2: 4 profiles occur out of 6 ways to distribute k leaves; missing 2
+    missing: [(0, 2, 0), (1, 0, 1)]
+    missing although every c_j <= max(j,k-j): 1 [(1, 0, 1)]
+k=3: 12 profiles occur out of 20 ways to distribute k leaves; missing 8
+    missing: [(0, 0, 2, 1), (0, 0, 3, 0), (0, 1, 0, 2), (0, 1, 2, 0), (0, 2, 1, 0), (0, 3, 0, 0), (1, 2, 0, 0), (2, 0, 1, 0)]
+    missing although every c_j <= max(j,k-j): 6 [(0, 0, 2, 1), (0, 1, 0, 2), (0, 1, 2, 0), (0, 2, 1, 0), (1, 2, 0, 0), (2, 0, 1, 0)]
+k=4: 35 profiles occur out of 70 ways to distribute k leaves; missing 35
+    missing: [(0, 0, 0, 2, 2), (0, 0, 0, 3, 1), (0, 0, 0, 4, 0), (0, 0, 1, 0, 3), (0, 0, 1, 2, 1), (0, 0, 1, 3, 0), (0, 0, 2, 1, 1), (0, 0, 2, 2, 0), (0, 0, 3, 0, 1), (0, 0, 3, 1, 0), (0, 0, 4, 0, 0), (0, 1, 0, 3, 0), (0, 1, 1, 2, 0), (0, 1, 2, 0, 1), (0, 1, 2, 1, 0), (0, 1, 3, 0, 0), (0, 2, 0, 1, 1), (0, 2, 0, 2, 0), (0, 2, 1, 1, 0), (0, 2, 2, 0, 0), (0, 3, 0, 1, 0), (0, 3, 1, 0, 0), (0, 4, 0, 0, 0), (1, 0, 0, 0, 3), (1, 0, 1, 0, 2), (1, 0, 2, 1, 0), (1, 0, 3, 0, 0), (1, 1, 0, 2, 0), (1, 1, 2, 0, 0), (1, 2, 1, 0, 0), (1, 3, 0, 0, 0), (2, 0, 1, 0, 1), (2, 2, 0, 0, 0), (3, 0, 0, 0, 1), (3, 0, 1, 0, 0)]
+    missing although every c_j <= max(j,k-j): 28 [(0, 0, 0, 2, 2), (0, 0, 0, 3, 1), (0, 0, 1, 0, 3), (0, 0, 1, 2, 1), (0, 0, 1, 3, 0), (0, 0, 2, 1, 1)]
+k=5: 122 profiles occur out of 252 ways to distribute k leaves; missing 130
+    missing although every c_j <= max(j,k-j): 116 [(0, 0, 0, 0, 2, 3), (0, 0, 0, 0, 3, 2), (0, 0, 0, 0, 4, 1), (0, 0, 0, 1, 0, 4), (0, 0, 0, 1, 2, 2), (0, 0, 0, 1, 3, 1)]
+k=6: 415 profiles occur out of 924 ways to distribute k leaves; missing 509
+    missing although every c_j <= max(j,k-j): 465 [(0, 0, 0, 0, 0, 2, 4), (0, 0, 0, 0, 0, 3, 3), (0, 0, 0, 0, 0, 4, 2), (0, 0, 0, 0, 0, 5, 1), (0, 0, 0, 0, 1, 0, 5), (0, 0, 0, 0, 1, 2, 3)]
+k=7: 1514 profiles occur out of 3432 ways to distribute k leaves; missing 1918
+    missing although every c_j <= max(j,k-j): 1828 [(0, 0, 0, 0, 0, 0, 2, 5), (0, 0, 0, 0, 0, 0, 3, 4), (0, 0, 0, 0, 0, 0, 4, 3), (0, 0, 0, 0, 0, 0, 5, 2), (0, 0, 0, 0, 0, 0, 6, 1), (0, 0, 0, 0, 0, 1, 0, 6)]
