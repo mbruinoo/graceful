@@ -20,7 +20,7 @@ svg{width:100%;height:auto;display:block}#line{touch-action:none;user-select:non
 <label>dots <input type="range" id="n" min="4" max="16" value="9"> <span id="nv">9</span></label>
 <label id="legl">legs <input type="number" id="legs" min="2" max="8" value="3" style="width:44px"></label>
 <label>Rule <select id="rule"><option value="line">distance on a line (graceful)</option><option value="circle">distance around a circle</option></select></label></div>
-<div class="ctl"><button id="bdrop">Drop it again</button><button id="bloose">Stretch: lay it out loose</button><button id="bsq">Squeeze out spare slots</button><button id="bsolve">Show one answer</button><label><input type="checkbox" id="lock"> Lock the brackets and swivel</label></div>
+<div class="ctl"><button id="bdrop">Drop it again</button><button id="bloose">Stretch: lay it out loose</button><button id="bsq">Squeeze out spare slots</button><button id="bsolve">Show one answer</button><label><input type="checkbox" id="lock"> Lock the brackets and swivel</label><button id="bcopy">Copy link to this position</button></div>
 <div id="msg"></div>
 <div class="box"><div class="cap">On the floor: drag the dots</div><svg id="line" viewBox="0 0 1000 330"></svg></div>
 <div class="box"><div class="cap">Bracket numbers in use</div><div id="ledger"></div></div>
@@ -92,6 +92,7 @@ function render(){const S=$("line"),Kd=anim?anim.K:K,u=940/Kd,X=s=>30+s*u,st=sta
  const Lg=$("ledger");Lg.replaceChildren();let top=m;for(const q in st.c)top=Math.max(top,+q);
  for(let l=1;l<=top;l++){const c=st.c[l]||0,sp=document.createElement("span");sp.className="ch"+(c==1?" ok":c>1?" no":"");sp.textContent=l+(c>1?" x"+c:"");Lg.append(sp)}
  $("note").textContent=extra||(lock?"Lock mode: every bracket keeps its number. Drag a dot across one of its neighbours and let go: it swivels over that neighbour, carrying everything attached behind it. The dashed ring shows where it will land.":line?"+ adds an empty slot (every bracket passing over it grows by 1). x removes an empty slot (every bracket passing over it shrinks by 1); green means no two brackets become equal.":"Circle rule: slots 0 to "+K+" are bent into a ring, and a bracket counts the shorter way round (dashed when that is the way round the back). There are "+(K+1)+" slots for "+n+" dots, so most slots stay empty.");
+ if(!anim&&!drag&&ready)try{history.replaceState(null,"",enc())}catch(x){}
  tree(st)}
 function tree(st){const T=$("tree"),t=order(),ch=[],y=[];T.replaceChildren();for(let i=0;i<n;i++)ch.push([]);for(const v of t.o)if(t.par[v]>=0)ch[t.par[v]].push(v);
  let lf=0;(function go(v){if(!ch[v].length){y[v]=lf++;return}let s=0;for(const w of ch[v]){go(w);s+=y[w]}y[v]=s/ch[v].length})(t.root);
@@ -103,10 +104,19 @@ const S=$("line");function pt(ev){const r=S.getBoundingClientRect();return[(ev.c
 S.addEventListener("pointerdown",ev=>{if(anim)return;const p=pt(ev),u=U();let v=-1,bd=30;const sn={},RR=Math.max(7,Math.min(15,u*.45));pos.forEach((q,i)=>{const k=sn[q]||0;sn[q]=k+1;const d=Math.hypot(30+q*u-p[0],AX-k*RR*1.8-p[1]);if(d<bd){bd=d;v=i}});if(v<0)return;if(lock){drag={v,lock:1};ghost=null;S.setPointerCapture(ev.pointerId);render();ev.preventDefault();return}drag={v};orig=pos.slice();extra="";S.setPointerCapture(ev.pointerId);render();ev.preventDefault()});
 S.addEventListener("pointermove",ev=>{if(!drag)return;if(drag.lock){const x=(pt(ev)[0]-30)/U(),v=drag.v;let best=Math.abs(x-pos[v]),g=null;for(const w of nb()[v]){const c=2*pos[w]-pos[v],d=Math.abs(x-c);if(d<best){best=d;g={s:c,w}}}ghost=g;render();return}const p=pt(ev),sf=(p[0]-30)/U(),ext=rule!="line"||K>=60?0:p[0]<14?-1:p[0]>986?1:0,s=ext<0?-1:ext>0?K+1:Math.max(0,Math.min(K,Math.round(sf)));if(s==pos[drag.v])return;drag.ext=ext;pos=orig.slice();const w=orig.indexOf(s);if(w>=0&&w!=drag.v)pos[w]=orig[drag.v];pos[drag.v]=s;render()});
 const up=()=>{if(drag){const d=drag,g=ghost;drag=null;ghost=null;if(d.lock&&g)flip(d.v,g.w);else{if(d.ext){if(d.ext<0)pos=pos.map(p=>p+1);K++;extra="Opened a new slot at the "+(d.ext<0?"left":"right")+" end."}render()}}};S.addEventListener("pointerup",up);S.addEventListener("pointercancel",up);
+let ready=false;
+function enc(){return "#e="+E.map(e=>e[0]+"-"+e[1]).join(".")+"&p="+pos.join(".")+"&k="+K+(rule=="circle"?"&r=c":"")+(lock?"&l=1":"")}
+function load(){const h={};for(const kv of location.hash.slice(1).split("&")){const i=kv.indexOf("=");if(i>0)h[kv.slice(0,i)]=kv.slice(i+1)}if(!h.e||!h.p)return false;
+ const ok=x=>Number.isInteger(x)&&x>=0,p=h.p.split(".").map(Number),e=h.e.split(".").map(q=>q.split("-").map(Number)),N=p.length,k=Math.max(+h.k||0,Math.max.apply(null,p));
+ if(N<2||N>16||e.length!=N-1||!p.every(x=>ok(x)&&x<=400)||!e.every(q=>q.length==2&&ok(q[0])&&ok(q[1])&&q[0]<N&&q[1]<N&&q[0]!=q[1]))return false;
+ const a=[],sn={0:1},st=[0];let c=1;for(let i=0;i<N;i++)a.push([]);for(const q of e){a[q[0]].push(q[1]);a[q[1]].push(q[0])}while(st.length)for(const y of a[st.pop()])if(!sn[y]){sn[y]=1;c++;st.push(y)}if(c!=N)return false;
+ n=N;m=N-1;E=e;pos=p;K=Math.max(k,m);rule=h.r=="c"?"circle":"line";lock=h.l=="1"&&rule=="line";$("rule").value=rule;$("lock").checked=lock;$("n").value=Math.max(4,n);$("nv").textContent=n;$("legl").style.display=$("shape").value=="spider"?"":"none";extra="Loaded this position from the link.";render();return true}
 function fresh(){$("nv").textContent=$("n").value;$("legl").style.display=$("shape").value=="spider"?"":"none";mk();drop()}
 $("shape").onchange=fresh;$("n").oninput=fresh;$("legs").onchange=fresh;$("rule").onchange=()=>{rule=$("rule").value;if(rule=="circle"){lock=false;$("lock").checked=false}drop()};$("lock").onchange=()=>{lock=$("lock").checked;if(lock&&rule!="line"){rule="line";$("rule").value="line";K=Math.max(m,Math.max.apply(null,pos))}render()};
 $("bdrop").onclick=()=>{if($("shape").value=="rand")mk();drop()};$("bloose").onclick=loose;$("bsq").onclick=squeezeAll;$("bsolve").onclick=solve;
-fresh();
+$("bcopy").onclick=()=>{const done=t=>{extra=t;render()};try{navigator.clipboard.writeText(location.href).then(()=>done("Link copied. It holds the tree and where every dot is."),()=>done("Could not copy; the link is in the address bar."))}catch(x){done("Could not copy; the link is in the address bar.")}};
+window.addEventListener("hashchange",()=>{if(location.hash!=enc())load()});
+ready=true;if(!load())fresh();
 </script></body></html>`;
 const H = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'" };
 Bun.serve({ port: Number(Bun.env.PORT ?? 3000), fetch(req) { return new URL(req.url).pathname === "/" && req.method === "GET" ? new Response(PLAY, { headers: H }) : new Response("Not found", { status: 404 }); } });
