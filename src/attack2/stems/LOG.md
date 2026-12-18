@@ -2781,3 +2781,8 @@ class in the other half + v) exceeds the block size.
 Why the failures fail (3 of 3 checked against the table, 5 of 5 successes checked the other way): the small half + v has no
 interlaced labelling with v a leaf at 0.  So: block works iff small side is interlaced at v and the big side can carry
 label g-1 at its root.
+
+### (166) Searcher speed-up taken from the "Repository process efficiency" session (18 Dec)
+Commit 7135dbe (their branch claude/youthful-keller-1aenwz) cherry-picked: two-leaf move check by a sweep, O(m) per first gap.
+Checked by me on 4 trees of inst75.txt (LD, seed 11): identical position counts (403910, 415754, 411426, 407625), wall time
+22-29 s -> 6.5-8.2 s.  Not yet carried to zerobuild/zb.cpp or h5search/h5s.cpp (helpers still running).
