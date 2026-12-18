@@ -2897,3 +2897,24 @@ inserts is not written yet.
   smallest label next to 0, number of legs starting in the lower half all overlap (`stuck_L3.out`).
 * One full chain to 9 legs is printed in `chain3_L3.out`; in it the first leg stays outermost ([top, 1, top-1]) and each
   new leg lands in the middle, pushing the older legs outward (cf. pattern 15).
+
+### (177) How the six-leg spider result is proved; equal legs settled leg by leg (18 Dec)
+* Read: K. Rhys, "Every spider with at most six legs is graceful", preprint, 18 Sep 2026, doi:10.5281/zenodo.22837484
+  (not peer reviewed; text extracted locally).  Not leg by leg.  Tools: Rosa (any vertex of P_n at 0 in an
+  alpha-labelling except the centre of P_5), Cattell (an end of P_n takes every label in a graceful labelling; in an
+  alpha-labelling except n = 4s+1, labels s, 3s), Huang-Kotzig-Rosa amalgamation, and his Theorem 3.3 "alpha-offset
+  composition": a root-zero alpha-labelling of index k composed with a rooted tree H that has "offset" k (root 0, other
+  labels [k+1, k+n], differences [1, n]).  **That composition is our block construction / bridge statement (155), (165),
+  and the offset set Omega(H) is our "unproved piece"; credit Rhys 2026 (preprint) there.**  The helper's Lemma 1 third
+  condition (path end at any label) is Cattell's theorem: Classical.  Panpa-Imnang-Wasuanankul 2025 (five legs; not
+  obtained, publisher refused the fetch) is cited there for the root-zero alpha-extension "n > 2 alpha, n != 4 alpha+1",
+  which is the helper's zigzag block chain for roughly doubling legs.  Hub at 0 is proved there for 3 legs, S(2,2,n), equal
+  arms and the four-leg subspiders used; the final six-leg labelling is not claimed hub-zero.
+* Rhys Theorem 3.1 gives an explicit hub-zero labelling of equal-arm spiders S(L^r): leg i, distance j from the hub, gets
+  L(i-1)+rho_j (j odd), L(r-i)+rho_j (j even), rho a graceful path order with rho_1 = L.
+  Observation (`leaflast/equalarm.py`, `equalarm.out`): with rho the zigzag, that labelling comes apart one whole leg
+  at a time down to the zigzag on one leg, for (L, r) = (3,4), (3,6), (4,5), (4,8), (5,7), (6,8), (6,12), (7,9).  So
+  8 legs of 6 (undecided in (174)-(175)) has a leg-by-leg chain; each insert there is two blocks in the middle (the
+  new leg's odd-distance vertices in one block, even-distance in the other).  Expected before running: unknown.
+  A hand proof that removing the middle leg of S(L^r) gives the formula for S(L^(r-1)) should be immediate from the
+  formula; not written.
