@@ -22,7 +22,7 @@ page keeps showing it (with its age) until a later call passes --end (built | do
 Reads RELAY_URL and WRITE_TOKEN from ~/.relay/env (not in the repo).  Post no personal information."""
 import sys, os, json, argparse, urllib.request
 p = argparse.ArgumentParser(); p.add_argument("run"); p.add_argument("msg")
-p.add_argument("--edges"); p.add_argument("--panels"); p.add_argument("--expected"); p.add_argument("--result"); p.add_argument("--done", type=int); p.add_argument("--total", type=int); p.add_argument("--end"); p.add_argument("--state", choices=["working", "done", "waiting"], default="working")
+p.add_argument("--edges"); p.add_argument("--panels"); p.add_argument("--expected"); p.add_argument("--result"); p.add_argument("--done", type=int); p.add_argument("--total", type=int); p.add_argument("--end"); p.add_argument("--small", action="store_true"); p.add_argument("--state", choices=["working", "done", "waiting"], default="working")
 a = p.parse_args()
 env = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/.relay/env")) if "=" in l)
 def load(x): return json.load(open(x[1:])) if x.startswith("@") else json.loads(x)
@@ -30,6 +30,7 @@ msg = a.msg + ("\nExpected: " + a.expected if a.expected else "") + ("\nResult: 
 o = {"msg": msg, "keep": True, "state": a.state}
 if a.edges: o["edges"] = load(a.edges)
 if a.panels: o["panels"] = load(a.panels)
+if a.small: o["small"] = True
 if a.done is not None and a.total: o["done"] = a.done; o["total"] = a.total
 if a.end: o["end"] = a.end
 req = urllib.request.Request(env["RELAY_URL"] + "/in", data=json.dumps({"run": a.run, "text": json.dumps(o)}).encode(),
