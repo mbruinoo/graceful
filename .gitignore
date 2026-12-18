@@ -50,3 +50,4 @@ lean/build/
 runs.db
 small.db
 tools/meet/game_state.json
+__pycache__/
