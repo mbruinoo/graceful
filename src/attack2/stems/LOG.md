@@ -2574,3 +2574,5 @@ Next: (i) "P last" and "D last" versions of the deep-vertex test, split by deg v
 * Predicted before running: P would cover the bridge failures. Wrong: D covers the odd ones, nothing short of T covers D(4,3).
 Running: n = 12 -> `zero/lastmove2_12.out`. Helper (opus) reading Younso (hexagon:2612.01789v4) and Letzter-Pokrovskiy-Williams (arXiv:2511.11331) -> `notes/papers_read_8.md`.
 Next: hand proof attempt for "deep, deg >= 3 => one leaf last" on the smallest case (n = 7); README attribution pass.
+* (142, continued) n = 12 (`zero/lastmove2_12.out`): all 1,078 deep pairs (884 bridges, 194 with deg >= 3) allow one leaf last. So through n <= 12 the only deep pairs needing more than one leaf are the 11 two-star middles at n <= 11; deg >= 3: 296 of 296.
+* `notes/hand7.md` + `notes/figs/hand7_build.png`: the 7-vertex spider S(2,2,2), 0 on the centre: four labellings, one allows a leaf last; built from the star by three L moves.
