@@ -58,11 +58,12 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 </style></head><body>
 <header id="intro"><div class="pin"><div class="in">
 <h1 class="fade">What is the Graceful Tree Conjecture?</h1>
-<p><span class="fade">In 1967, the mathematician Alexander Rosa (building on questions raised by Gerhard Ringel and Anton Kotzig) proposed what is now known as the <a href="https://en.wikipedia.org/wiki/Graceful_labeling">Graceful Tree Conjecture</a>. Since then, it has remained an outstanding </span><span class="nw"><span class="fade">question in </span><span class="keep"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
+<p><span class="fade">In the 1960s, mathematicians Alexander Rosa, Gerhard Ringel, and Anton Kotzig proposed what is now known as the <a href="https://en.wikipedia.org/wiki/Graceful_labeling">Graceful Tree Conjecture</a>. Since then, it has remained an outstanding </span><span class="nw"><span class="fade">question in </span><span class="keep"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
 </div></div></header>
 <main>
 <div id="steps">
-<section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies networks. A graph is a collection of points, called nodes, joined by lines, called edges.</p></section>
+<section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies networks.</p></section>
+<section class="step" data-s="parts"><p>A graph is a collection of points, called nodes, joined by lines, called edges.</p></section>
 <section class="step" data-s="grid"><p>Graphs can represent many kinds of systems. The nodes might be the stations of a power grid, and the edges the lines that carry electricity between them.</p></section>
 <section class="step" data-s="roads"><p>Or the nodes might be towns and the edges the roads between them, each with its length, so that the graph can be used to find the shortest route from one town to another.</p></section>
 <section class="step" data-s="loops"><p>Graphs can contain loops: routes that leave a node and come back to it without retracing a step.</p></section>
@@ -111,7 +112,7 @@ function live(e){return e.on&&e.a.live&&e.b.live}
 function tick(){const L=Object.values(nodes).filter(p=>p.live),E=Object.values(edges).filter(live),deg={};for(const p of L)deg[p.id]=0;for(const e of E){deg[e.a.id]++;deg[e.b.id]++}
  for(const e of E){const a=e.a,b=e.b;let dx=b.x+b.vx-a.x-a.vx||.01,dy=b.y+b.vy-a.y-a.vy||.01;const d=Math.hypot(dx,dy),k=(d-LEN)/d*alpha/Math.min(deg[a.id],deg[b.id]),w=deg[a.id]/(deg[a.id]+deg[b.id]);dx*=k;dy*=k;b.vx-=dx*w;b.vy-=dy*w;a.vx+=dx*(1-w);a.vy+=dy*(1-w)}
  const ch=LEN*LEN*.28;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],dx=b.x-a.x||.01,dy=b.y-a.y||.01,s=ch*alpha/Math.max(dx*dx+dy*dy,400);a.vx-=dx*s;a.vy-=dy*s;b.vx+=dx*s;b.vy+=dy*s}
- for(const p of L){p.vx+=(W/2-p.x)*.035*alpha;p.vy+=(H/2-p.y)*.045*alpha;if(p.f){p.vx=p.vy=0;continue}p.vx*=.6;p.vy*=.6;const m=p.r+8;p.x=clamp(p.x+p.vx,m,W-m);p.y=clamp(p.y+p.vy,m,H-m)}}
+ for(const p of L){p.vx+=(W/2-p.x)*.035*alpha;p.vy+=(H/2-p.y)*.045*alpha;if(p.f){p.vx=p.vy=0;continue}p.vx*=.6;p.vy*=.6;const m=p.kind=="dot"||p.kind=="bolt"?46:p.r+8;p.x=clamp(p.x+p.vx,m,W-m);p.y=clamp(p.y+p.vy,m,H-m)}}
 // An edge lies on a loop exactly when the graph stays in one piece without it.
 function onLoop(skip){const E=Object.values(edges).filter(e=>live(e)&&e!==skip),seen={},st=[skip.a];seen[skip.a.id]=1;while(st.length){const v=st.pop();for(const e of E){const w=e.a===v?e.b:e.b===v?e.a:null;if(w&&!seen[w.id]){seen[w.id]=1;st.push(w)}}}return!!seen[skip.b.id]}
 function route(from,to){const d={},pv={},done={};for(const id of MAIN)d[id]=1e9;d[from]=0;for(;;){let v=null;for(const id of MAIN)if(!done[id]&&(v===null||d[id]<d[v]))v=id;if(v===null||v==to)break;done[v]=1;for(const k in MILES){const w=k[0]==v?k[1]:k[1]==v?k[0]:null;if(w&&d[v]+MILES[k]<d[w]){d[w]=d[v]+MILES[k];pv[w]=[v,k]}}}const out={};for(let v=to;pv[v];v=pv[v][0])out[pv[v][1]]=1;return out}
@@ -124,14 +125,14 @@ function refresh(){const cnt={},E=Object.values(edges);for(const e of E){e.d=liv
  const n=cfg.play||cfg.drop?5:0,vals={};if(cfg.play)for(const id of PLAYN)if(nodes[id].txt!=="")vals[nodes[id].txt]=(vals[nodes[id].txt]||0)+1;
  for(const p of Object.values(nodes)){const ring=p.kind=="ring"||p.kind=="sm",bad=cfg.play&&p.txt!==""&&(!/^[1-5]$/.test(p.txt)||vals[p.txt]>1);p.rT=KIND[p.kind];
   p.g.setAttribute("class","n"+(p.live?"":" off")+(ring?" ring":"")+(p.kind=="bolt"?" bolt":"")+(p.txt!==""&&!cfg.play?" t":"")+(bad?" bad":"")+(cfg.drop||cfg.play?" fix":""));if(p.txt!=="")p.t.textContent=p.txt}
- co.n.setAttribute("class","co"+(cur=="graph"?"":" off"));co.e.setAttribute("class","co"+(cur=="graph"?"":" off"));
+ co.n.setAttribute("class","co"+(cfg.co?"":" off"));co.e.setAttribute("class","co"+(cfg.co?"":" off"));
  gAx.setAttribute("class","axis"+(cfg.drop?"":" off"));
  if(!cfg.bench){used(cfg.used||0,cnt);let c=cfg.cap||"";if(cfg.play){const ok=PLAYN.every(id=>/^[1-5]$/.test(nodes[id].txt))&&Object.keys(vals).length==5&&Object.keys(cnt).length==4;c=ok?"Graceful":""}$("cap").textContent=c}}
 function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while(U.children.length>m)U.lastChild.remove();while(U.children.length<m)U.append(document.createElement("span"));
  for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
-const SC={graph:base,grid:{...base,kind:"bolt",cap:"A power grid"},roads:{...base,roads:1,cap:"A road map"},loops:{...base,loops:1},
+const SC={graph:base,parts:{...base,co:1},grid:{...base,kind:"bolt",cap:"A power grid"},roads:{...base,roads:1,cap:"A road map"},loops:{...base,loops:1},
  tree:{...base,E:T6.concat(EX),loops:1,cap:"A tree"},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1,used:5,cap:"A graceful labelling"},
  bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"A graceful labelling"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
@@ -164,7 +165,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now();
  else if(alpha>.003||drag){alpha+=(0-alpha)*.03;tick()}
  let cx=0,cy=0,cn=0;for(const p of Object.values(nodes)){p.r+=(p.rT-p.r)*.18;p.c.setAttribute("r",p.r);p.g.setAttribute("transform","translate("+p.x+","+p.y+")");if(p.live){cx+=p.x;cy+=p.y;cn++}}
  for(const e of Object.values(edges)){e.arc+=(e.arcT-e.arc)*.1;const q=arcPath(e.a.x,e.a.y,e.b.x,e.b.y,e.arc,170);e.p.setAttribute("d",q.d);at(e.t,{x:q.x,y:q.y})}
- if(cur=="graph"&&cn){cx/=cn;cy/=cn;const p=nodes.i;let dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;at(co.n.l,{x1:p.x+dx*14,y1:p.y+dy*14,x2:p.x+dx*30,y2:p.y+dy*30});at(co.n.t,{x:clamp(p.x+dx*52,30,570),y:clamp(p.y+dy*44,14,486)});
+ if(cfg.co&&cn){cx/=cn;cy/=cn;const p=nodes.i;let dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;at(co.n.l,{x1:p.x+dx*14,y1:p.y+dy*14,x2:p.x+dx*30,y2:p.y+dy*30});at(co.n.t,{x:clamp(p.x+dx*52,30,570),y:p.y+dy*44});
   const e=edges.ab,mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2;let nx=-(e.b.y-e.a.y),ny=e.b.x-e.a.x;d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}at(co.e.l,{x1:mx+nx*5,y1:my+ny*5,x2:mx+nx*24,y2:my+ny*24});at(co.e.t,{x:mx+nx*46,y:my+ny*38})}
  if(cfg.play)for(const id of PLAYN){const s=ins[id].style;s.left=nodes[id].x/W*100+"%";s.top=nodes[id].y/H*100+"%"}}
 const ins={};for(const id of PLAYN){const i=document.createElement("input");i.inputMode="numeric";i.maxLength=1;i.setAttribute("aria-label","number for this node");i.addEventListener("input",()=>{playLab[id]=i.value.trim();nodes[id].txt=playLab[id];refresh()});$("ins").append(i);ins[id]=i}
@@ -216,5 +217,7 @@ function onScroll(){const ir=$("intro").getBoundingClientRect(),p=clamp(-ir.top/
  const mid=innerHeight*(innerWidth<=780?.78:.5);let best=steps[0],bd=1e9;for(const x of steps){const r=x.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=x}}
  for(const x of steps)x.classList.toggle("on",x===best);setScene(best.dataset.s)}
 cfg=SC.graph;for(const id of MAIN)nodes[id].live=true;for(const k of base.E)edges[k].on=true;alpha=1;for(let i=0;i<300;i++){alpha+=(0-alpha)*.03;tick()}alpha=0;cfg={};
+// The graph starts bunched up and finds its shape the first time it comes into view.
+new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();if(cur!="graph")return;for(const id of MAIN){const p=nodes[id];p.x=W/2+(p.x-W/2)*.3+(Math.random()-.5)*50;p.y=H/2+(p.y-H/2)*.3+(Math.random()-.5)*50;p.vx=p.vy=0}alpha=.3},{threshold:.35}).observe($("stage"));
 onScroll();addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);requestAnimationFrame(frame);
 </script></body></html>
