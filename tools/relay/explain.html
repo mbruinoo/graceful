@@ -64,7 +64,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 </div></div></header>
 <main>
 <div id="steps">
-<section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies networks.</p></section>
+<section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies <b>networks</b>.</p></section>
 <section class="step" data-s="parts"><p>Graph theory uses diagrams of <b>nodes</b> (or dots) connected by <b>edges</b> (or lines).</p></section>
 <section class="step" data-s="roads"><p>Graphs can represent many kinds of systems. If the nodes are towns and the edges are the roads between them, each with its length, a graph can be used to calculate the shortest distance between two of them.</p></section>
 <section class="step" data-s="loops"><p>Some graphs contain <span class="rw">loops</span>, or cycles between nodes.</p></section>
@@ -136,7 +136,7 @@ function used(m,cnt){const U=$("used");U.className=m?"":"off";if(!m)return;while
  for(let i=1;i<=m;i++){const s=U.children[i-1],c=cnt[i]||0;s.textContent=c?i:"";s.className=c>1?"red":""}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108};
-const SC={graph:base,parts:{...base,co:1},roads:{...base,roads:1},loops:{...base,loops:1},
+const SC={graph:{...base,cap:"Example of a network"},parts:{...base,co:1},roads:{...base,roads:1},loops:{...base,loops:1},
  tree:{...base,E:T6.concat(EX),loops:1},rule:t6,nodes:{...t6,labs:L6},edges:{...t6,labs:L6,elab:1},graceful:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  bad:{...t6,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6,labs:L6,elab:1,used:5,cap:"Graceful"},
  big:{N:BIGN,E:T6.concat(BG),kind:"sm",len:56},play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1},
@@ -222,6 +222,6 @@ function onScroll(){const ir=$("intro").getBoundingClientRect(),p=clamp(-ir.top/
  for(const x of steps)x.classList.toggle("on",x===best);setScene(best.dataset.s)}
 cfg=SC.graph;for(const id of MAIN)nodes[id].live=true;for(const k of base.E)edges[k].on=true;alpha=1;for(let i=0;i<300;i++){alpha+=(0-alpha)*.03;tick()}alpha=0;cfg={};
 // The graph starts bunched up and finds its shape the first time it comes into view.
-new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();if(cur!="graph")return;for(const id of MAIN){const p=nodes[id];p.x=W/2+(p.x-W/2)*.3+(Math.random()-.5)*50;p.y=H/2+(p.y-H/2)*.3+(Math.random()-.5)*50;p.vx=p.vy=0}alpha=.3},{threshold:.35}).observe($("stage"));
+new IntersectionObserver((en,ob)=>{if(!en[0].isIntersecting)return;ob.disconnect();if(cur!="graph")return;for(const id of MAIN){const p=nodes[id];p.x=W/2+(p.x-W/2)*.45+(Math.random()-.5)*20;p.y=H/2+(p.y-H/2)*.45+(Math.random()-.5)*20;p.vx=p.vy=0}alpha=.3},{threshold:.35}).observe($("stage"));
 onScroll();addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);requestAnimationFrame(frame);
 </script></body></html>
