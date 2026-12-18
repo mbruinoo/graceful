@@ -49,3 +49,4 @@ src/attack2/explore/dogears/*.err
 lean/build/
 runs.db
 small.db
+tools/meet/game_state.json
