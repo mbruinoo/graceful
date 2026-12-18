@@ -2967,3 +2967,7 @@ inserts is not written yet.
 * Stronger version, every centre-at-0 graceful labelling of a spider accepts any strictly longer leg: **Fails** at legs
   (1,1,2,3), labelling legs (4), (5), (7,1), (2,3,6), which refuses a leg of 4 (accepts 5 and 6); exhaustive to 7 edges
   (`leaflast/longer_all.py 7 2`: 460 tests, 1 refusal).  That labelling is not reachable leg by leg (8 of 26 are).
+* Same with distinct legs only (`DIST=1 longer_all.py 10 3`, `longer_all_dist10.out`, 3857 tests): **Fails** at legs
+  (1,2,3,4): labellings (6),(3,7),(9,1,8),(10,5,4,2) and (9),(8,5),(10,3,2),(4,6,1,7) refuse a leg of 5 (2 of 825; both
+  accept 6).  Neither is buildable leg by leg in any leg order (`chk1234.py`; 43 of 825 are, in increasing order).  So
+  the surviving candidate is about built placements: "buildable leg by leg" seems closed under adding a longer leg.
