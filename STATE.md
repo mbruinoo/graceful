@@ -41,6 +41,9 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
    Known now (LOG 177): Rhys 2026 preprint proves ≤6 legs by alpha-offset composition = our block/bridge construction
    (credit him); his equal-arm labelling comes apart leg by leg (two-block inserts). Stopping rule agreed with the
    author: about two sessions for a surviving property, else write up and stop.
+   **Wall called 18 Dec under the stopping rule: write-up in `notes/spider_legs.md` (LOG 172-179). No surviving
+   invariant. Do not restart the big block+stray runs.** Open if resumed: hand proof that the equal-arm labelling
+   peels leg by leg; an invariant separating stuck from extendable placements.
 2. If a rule survives: prove it, then widen the branch from a path to a path with leaves.
 3. Dropped: 50/75/100 reruns of the three-step searcher (seed race: 3 of 20 at 50), bridge coverage tables; the bridge
    statement gets a brief write-up only (its ingredients are Rosa's alpha-labellings and Anick's k-ubiquity).
