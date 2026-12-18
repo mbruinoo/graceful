@@ -2604,3 +2604,11 @@ Next: test "near-all-crossing gap" at scale (random trees 30-100, deep v with de
 * Length 1 means every other bracket crosses the leaf's label: an interlaced-type labelling with 0 on v. So on random trees the short-leaf version is no harder than the free one; the small failures (n = 7 spider, n = 9) are special trees, not the trend.
 Prediction check: n <= 30 found, k <= 3 "nearly always" when not asked (wrong: free runs gave k up to 85; right once asked), solver limit near 100 (right).
 Next: add the second layer (remainder buildable / same property holds again one leaf down: a peeling chain), and aim at the special trees: which trees have NO length-1 last leaf with 0 on a deep v (exhaustive n <= 12 list, compare with trees lacking alpha-labellings).
+
+### (147) 18 Dec: how short can the last leaf be? exhaustive n <= 11
+`zero/short1.py 10` -> `zero/short1.out`. Deep (T,v) pairs; "first layer" = some labelling with 0 on v has a leaf of length <= K passing Lemma IC; "second" = and the remainder is LDPT-buildable.
+deg >= 3 (pairs 1, 2, 8, 23, 68 at n = 7..11):  K=1: 0, 0, 0, 2, 18 (second layer 17 at n = 11);  K=2: 1, 2, 7, 23, 66;  K=3: 1, 2, 8, 23, 68 (both layers).
+bridges at n = 11 (335 pairs, 332 with any leaf last): K=1 228, K=2 324, K=3 331 (second layer).
+* Observation (n <= 11): deep, deg >= 3 => a leaf of length <= 3 can be added last with buildable remainder (102 of 102). "length <= 2" Fails at n = 9; "length 1" Fails at n = 7 and is rare for small trees (17 of 68 at n = 11), although it held on all 24 random trees at n = 20-50 (entry 146): small trees are the hard ones.
+* Not explained by interlaced labellings alone: of the 68 pairs at n = 11, T has an alpha-labelling in 57 and one with 0 on v in 36, but only 18 have a length-1 last leaf.
+Running: n = 12 -> `zero/short1_12.out`. Helper (opus): builds with 0 fixed on v for random trees n = 20-100 -> `explore/zerobuild/REPORT.md`.
