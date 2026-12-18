@@ -5,6 +5,8 @@
 // A line may be plain text, or JSON {msg, done, total, end?, keep? (card stays visible when quiet, until an end), state?:"working"|"done"|"waiting" (badge beside the title; "done" stays visible, unlike end), cum?:[counts per colour], legend?:[names], edges:[[u,v,colour?],...], panels?:[{t:title, edges, chips?:[[text,"ok"|"no"|""],...], c?:chips caption, n?:note}]} to draw the current tree, a progress bar, and several small drawings side by side. colour: 0 plain, 1 red highlight, 2.. one colour per group (e.g. per spider leg).
 // Every other path answers 404. Lines are text only, capped in size and number.
 const W = Bun.env.WRITE_TOKEN ?? "", V = Bun.env.VIEW_TOKEN ?? "";
+// A second writer (another session) holds its own token; only its SHA-256 is kept here, so the token is in neither the code nor the variables.
+const W2 = "e168723c3ec75ca1c830035fbcaf43e26b831aacb101f851b152b0a78bf8cf05";
 const MAX_LINES = 400, MAX_LEN = 24000, MAX_VIEWERS = 6, MAX_PER_10S = 200;
 type Line = { t: number; run: string; text: string };
 const lines: Line[] = [];
@@ -73,7 +75,7 @@ Bun.serve({
     const url = new URL(req.url), parts = url.pathname.split("/").filter(Boolean);
     if (req.method === "POST" && url.pathname === "/in") {
       const auth = req.headers.get("authorization") ?? "";
-      if (!same(auth, "Bearer " + W)) return nf();
+      if (!same(auth, "Bearer " + W) && !(auth.startsWith("Bearer ") && same(new Bun.CryptoHasher("sha256").update(auth.slice(7)).digest("hex"), W2))) return nf();
       const now = Date.now();
       if (now - windowStart > 10000) { windowStart = now; windowCount = 0; }
       if (++windowCount > MAX_PER_10S) return new Response("Slow down", { status: 429, headers: base });
