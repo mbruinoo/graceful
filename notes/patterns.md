@@ -24,3 +24,12 @@ tenth sighting is recognised as the tenth. Add a sighting whenever a run ends, b
 * 1 + 7: is "two-star-like" a definable class, and does one extra move handle all of it?
 * 3: what do the last vertices have in common (leaf on a deep vertex? neighbour of 0?). The depth log does not record
   which vertex is stuck; the next searcher should.
+
+## What a search looks like
+![One full search on a 75-vertex tree with 0 held fixed](figs/search_75_vertices.gif)
+
+One complete search (tree `r75_9_bridge`, 0 on a bridge, one or two leaves at a time): 403,910 positions tried in 27 s,
+sampled every 0.04 s into 653 frames, ending in a full build. Red bracket = just placed; blue bar = placed now; red tick =
+furthest so far. Made by `tools/relay/frames_gif.py` from `src/attack2/explore/zerolive/frames_r75_9_bridge.jsonl`.
+Seen here: a fast first sprint, long stretches building up and tearing down in the upper range, and a few falls back to
+about 20 placed before the run that goes through.
