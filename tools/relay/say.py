@@ -15,16 +15,19 @@ page keeps showing it (with its age) until a later call passes --end (built | do
 --panels draws several small placements side by side, for comparing cases: a JSON list (or @file.json) of
   {"t": title, "edges": [...], "chips": [["3","ok"],["4","no"]], "c": "chips caption", "n": "note"}.
   tools/relay/panels.py builds these for spiders.  Up to 24 panels; keep the whole post under about 24,000 characters.
+--state working (default) | done | waiting sets the badge beside the title: "Working" pulses (and turns to "Quiet N min"
+  after 15 minutes without a post), "Done" is green and the card stays on the page (unlike --end, which hides it).
+--done K --total N fills the bar: use it for "step K of N" of the plan for this card, or cases checked so far.
 --expected / --result add "Expected: ..." and "Result: ..." lines under the message (write Expected before running).
 Reads RELAY_URL and WRITE_TOKEN from ~/.relay/env (not in the repo).  Post no personal information."""
 import sys, os, json, argparse, urllib.request
 p = argparse.ArgumentParser(); p.add_argument("run"); p.add_argument("msg")
-p.add_argument("--edges"); p.add_argument("--panels"); p.add_argument("--expected"); p.add_argument("--result"); p.add_argument("--done", type=int); p.add_argument("--total", type=int); p.add_argument("--end")
+p.add_argument("--edges"); p.add_argument("--panels"); p.add_argument("--expected"); p.add_argument("--result"); p.add_argument("--done", type=int); p.add_argument("--total", type=int); p.add_argument("--end"); p.add_argument("--state", choices=["working", "done", "waiting"], default="working")
 a = p.parse_args()
 env = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/.relay/env")) if "=" in l)
 def load(x): return json.load(open(x[1:])) if x.startswith("@") else json.loads(x)
 msg = a.msg + ("\nExpected: " + a.expected if a.expected else "") + ("\nResult: " + a.result if a.result else "")
-o = {"msg": msg, "keep": True}
+o = {"msg": msg, "keep": True, "state": a.state}
 if a.edges: o["edges"] = load(a.edges)
 if a.panels: o["panels"] = load(a.panels)
 if a.done is not None and a.total: o["done"] = a.done; o["total"] = a.total
