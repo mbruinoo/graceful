@@ -68,8 +68,22 @@ bool kcheck(int m, int k, const int *G, int *f) {
 inline int oldOf(int q, int k, const short *X) { int o = q; for (int i = 0; i < k; i++) if (q > X[i]) o--; return o; }
 void genMulti(const St &s, vector<Mv> &out) {
     int m = s.m; brackets(s); int G[3], f[3];
-    if (useD || useP) for (int g1 = 1; g1 <= m + 1; g1++) for (int g2 = g1; g2 <= m + 1; g2++) {
-        G[0] = g1; G[1] = g2; if (!kcheck(m, 2, G, f)) continue;
+    // Two-point check by sweep: for fixed g1, moving g2 one step right changes the crossing count only of brackets that
+    // end at label g2 (lose one) or start at label g2 (gain one).  Keep a count per new length and the number of
+    // collisions; a pair is valid iff there are none.  O(m) per g1 instead of O(m^2).
+    static int byLo[NM], byHi[NM], nxLo[NM], nxHi[NM], cntL[NM + 4], curL[NM];
+    if (useD || useP) { for (int z = 0; z <= m + 1; z++) byLo[z] = byHi[z] = 0;
+        for (int d = m; d >= 1; d--) { nxLo[d] = byLo[lo_[d]]; byLo[lo_[d]] = d; nxHi[d] = byHi[hi_[d]]; byHi[hi_[d]] = d; } }
+    if (useD || useP) for (int g1 = 1; g1 <= m + 1; g1++) { int dup = 0;
+      for (int L = 0; L <= m + 3; L++) cntL[L] = 0;
+      for (int d = 1; d <= m; d++) { curL[d] = d + 2 * (lo_[d] < g1 && g1 <= hi_[d]); if (cntL[curL[d]]++) dup++; }
+      for (int g2 = g1; g2 <= m + 1; g2++) {
+        if (g2 > g1) { int z = g2 - 1;
+            for (int d = byHi[z]; d; d = nxHi[d]) { if (--cntL[curL[d]]) dup--; curL[d]--; if (cntL[curL[d]]++) dup++; }
+            for (int d = byLo[z]; d; d = nxLo[d]) { if (--cntL[curL[d]]) dup--; curL[d]++; if (cntL[curL[d]]++) dup++; } }
+        if (dup) continue;
+        { int j = 0; for (int L = 1; L <= m + 2; L++) if (!cntL[L]) f[j++] = L; }
+        G[0] = g1; G[1] = g2;
         short X[2] = {(short)g1, (short)(g2 + 1)}; int M = m + 2;
         auto isNew = [&](int q) { return q == X[0] || q == X[1]; };
         if (useD) for (int sw = 0; sw < 2; sw++) { int fx = f[sw], fy = f[1 - sw];
@@ -87,7 +101,7 @@ void genMulti(const St &s, vector<Mv> &out) {
                         for (int a : adj[u]) if (s.lab[a] < 0) for (int b : adj[a]) if (b != u) {
                             Mv mv; mv.kind = 'P'; mv.k = 2; mv.X[0] = X[0]; mv.X[1] = X[1]; mv.X[2] = 0;
                             mv.w[ai] = a; mv.w[1 - ai] = b; mv.w[2] = 0; out.push_back(mv); } } } } }
-    }
+    } }
     if (useT) for (int g1 = 1; g1 <= m + 1; g1++) for (int g2 = g1; g2 <= m + 1 && g2 - g1 <= W3; g2++) for (int g3 = g2; g3 <= m + 1 && g3 - g1 <= W3; g3++) {
         G[0] = g1; G[1] = g2; G[2] = g3; if (!kcheck(m, 3, G, f)) continue;
         short X[3] = {(short)g1, (short)(g2 + 1), (short)(g3 + 2)}; int M = m + 3;
