@@ -2570,7 +2570,7 @@ Next: (i) "P last" and "D last" versions of the deep-vertex test, split by deg v
 `zero/lastmove2.py 10` -> `zero/lastmove2.out` (all LDPT-buildable placements, n <= 11; last move never removes v). Deep (T,v) pairs: 530 bridges (deg v = 2), 102 with deg v >= 3.
 * Observation (n <= 11): deg v >= 3 and deep => one leaf elsewhere can be added last (102 of 102). Every failure of the key sentence is a bridge.
 * Observation (n <= 11): for every deep pair, "one leaf last or two leaves last" works, except two at n = 10: the middles of D(6,1) (needs P or three leaves) and D(4,3) (needs three leaves). Two leaves last alone works for 630 of 632; the nine odd-n two-star middles that fail one-leaf-last all allow two-leaves-last.
-* "P last whenever T has a pendant pair away from v" Fails, smallest n = 7 (path P7, v the second-from-centre and centre orbits): 482 of 531 at n <= 11. So P last is not the uniform move; D last is closer.
+* "P last whenever T has a pendant pair away from v" Fails, smallest n = 7 (path P7, v the second-from-centre and centre orbits): it works for 520 of the 562 pairs that have one, n <= 11. So P last is not the uniform move; D last is closer.
 * Predicted before running: P would cover the bridge failures. Wrong: D covers the odd ones, nothing short of T covers D(4,3).
 Running: n = 12 -> `zero/lastmove2_12.out`. Helper (opus) reading Younso (hexagon:2612.01789v4) and Letzter-Pokrovskiy-Williams (arXiv:2511.11331) -> `notes/papers_read_8.md`.
 Next: hand proof attempt for "deep, deg >= 3 => one leaf last" on the smallest case (n = 7); README attribution pass.
