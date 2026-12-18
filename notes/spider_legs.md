@@ -49,3 +49,8 @@ alpha-labellings of paths with a prescribed 0.
 Gallian's survey: Bahls–Lake–Wertheim 2010 (legs differing by at most one), Panpa–Poomsa-ard 2016 (four legs),
 Panpa–Imnang–Wasuanankul 2025 (five legs), Rhys 2026 preprint (six legs, not leg by leg). Nothing found there for
 general spiders with seven or more legs, nor for the centre at 0 in general. Novelty of anything here is not claimed.
+
+## Added later on 18 Dec
+
+* [Equal legs, one block per leg](equal_legs_proof.md): hand argument, one referee, no gap found.
+* [Stuck next to extendable, legs of 3](img/stuck_pairs.svg): eleven pairs to look at.

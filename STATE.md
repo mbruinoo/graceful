@@ -42,6 +42,9 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
    (credit him); his equal-arm labelling comes apart leg by leg (two-block inserts). Stopping rule agreed with the
    author: about two sessions for a surviving property, else write up and stop.
    **Wall called 18 Dec under the stopping rule: write-up in `notes/spider_legs.md` (LOG 172-179). No surviving
+   Later 18 Dec (LOG 180): equal legs built one block per leg, hand argument `notes/equal_legs_proof.md` (one referee, no gap;
+   second referee needed for Proved); stuck-vs-extendable pictures `notes/img/stuck_pairs.svg` for the author to look at.
+   Relayed by the efficiency session, NOT yet confirmed by the author in chat: split README into plain intro + NOTEBOOK.md.
    invariant. Do not restart the big block+stray runs.** Open if resumed: hand proof that the equal-arm labelling
    peels leg by leg; an invariant separating stuck from extendable placements.
 2. If a rule survives: prove it, then widen the branch from a path to a path with leaves.
