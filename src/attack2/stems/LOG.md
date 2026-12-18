@@ -2867,3 +2867,20 @@ inserts is not written yet.
   inserted (CP-SAT infeasible).  So "any insert will do" **Fails** (first seen: 8 legs of 6, 49 vertices; smallest case not
   sought); the rule must choose its inserts.  Whether SOME chain of inserts exists for 8 legs of 6 is undecided (joint
   model `spiderk.py` timed out at 200 s for 6 legs of 6 and 100 s for 8).
+
+### (175) Literature check on spiders; helper report on the leg-insert rule; equal legs (18 Dec)
+* Gallian's survey (current text, #DS6 2026 edition, searched as text): Bahls-Lake-Wertheim (legs differing by at most one);
+  Panpa-Poomsa-ard (at most four legs longer than one); Panpa-Imnang-Wasuanankul (five legs); Rhys (six legs, marked new):
+  "every spider with at most six legs is graceful".  Nothing found there for general spiders with seven or more legs.
+  None of these is stated with the centre at 0.  (Survey statements, papers themselves not read.)
+* Helper (`leaflast/legrule/REPORT.md`, helper's numbers): no rule covering all spiders.  Lemma 1 (hand argument,
+  unrefereed; brute-force agreement 13,587 cases): a leg of L goes in as one block at gap j iff the non-crossing old
+  lengths are exactly {L, 2L, .., qL}, (q+1)L lies in [j+1, j+L], and P_L has a graceful labelling with an end at relative
+  label (q+1)L-j-1.  One-block-only builds: 83 of 102 three-leg spiders n <= 16; **Fails** at (2,2,3).  Zigzag block chain
+  ("ZB"): explicit, covers legs that roughly double (built at n = 88..193).  Two-block zigzag walks, cut-zigzag, spiral:
+  all **Fail** at small cases (path (2,5); (1,3); P_3).  Solver inserts for long legs are spread over almost every gap
+  (a leg of 25 into 15 labels used 18 runs); allowing at most 2 new labels per old gap still succeeds 10 of 12 at n = 40.
+* Equal legs, partial backtracking (`spiderbt.py`, 4 seeds per level; `spiderbt_equal.out`): builds found for legs of 3
+  x 4,5,8,10; of 4 x 4..6; of 5 x 4,5; of 6 x 4..6; of 7 x 4..6; not found (dead ends, not decided) for the rest up to 10
+  legs.  Joint model (`spiderk.py`, exact): chains exist for 3x6, 3x7, 3x9 and 4x7, where the partial search failed.
+  So dead ends are common but, where decided, a chain exists.  8 legs of 6 remains undecided.
