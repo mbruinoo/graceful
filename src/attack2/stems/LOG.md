@@ -2646,3 +2646,12 @@ Next: settle K = 3 at 10 legs; measure min K against deg v on random trees with 
 * The branch can be put on consecutive labels (a true block) in most but not all cases (deep deg >= 3 at n = 11: 61 of 68).
 Predicted: branch-last would work for most deg >= 3 and be irrelevant for bridges. Wrong way round: it is the missing bridge statement.
 Next: wide spiders (branch last with the general k-point rule, CP-SAT); the family of the two exceptions at n = 12, 14; write the skeleton H5: leaf v -> leaf-peel; deg v >= 2 -> a branch last, or a leaf last.
+
+### (152) 18 Dec: branch-last at scale; H5 as one closed class survives n <= 11
+* `leaflast/branchk.py 60` -> `leaflast/branchk.out` (first layer, CP-SAT). Branch last: yes for spiders with 3, 6, 10 legs of 2 (15, 20, 30 undecided at 60 s), 4, 8, 12 legs of 3, centres with 3-12 forked branches, 10 of 10 random trees n = 20, 30. No (proved infeasible for every branch): star with 2, 4, 6, 8 leaves + two 2-legs (n = 8, 10, 12, 14); yes with 3, 5, 10 leaves.
+* **H5.** `zero/h5.py 10` -> `zero/h5.out`. Class G: placements with 0 at the left got from one bracket by (leaf) adding a leaf away from the 0 vertex [Lemma IC], (branch) inserting a whole branch at the 0 vertex when it then has >= 2 neighbours, (peel) hanging a new leaf at label 0 on the old top vertex after a left-right flip [the leaf-peel step]. The remainder must again be in G: no reference to the old L, D, P, T class.
+  Observation (all trees n <= 11): every (T,v) that carries 0 in any graceful labelling carries 0 in a placement of G. n = 11: leaves 715/715, two neighbours 621/621, three or more 501/501. So through n = 11, G misses exactly Van Bussel's exceptions.
+  Without the leaf step (branch + peel only): 1834 of 1837 at n = 11. Without the branch step (leaf + peel): 1493 of 1837.
+* Helpers running (opus): zerobuild (builds with 0 fixed, n = 20-100); reusable lemmas from Dumas / Younso / Liu -> notes/reusable_lemmas.md.
+Running: n = 12 -> `zero/h5_12.out`.
+Next: the branch-insertion rule in closed form (what the k-point rule says when the new points are one branch hung on label 0); hand proof for bridges; Lean statement of G.
