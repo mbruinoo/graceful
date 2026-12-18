@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 860" font-family="sans-serif" font-size="15">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="25" font-weight="bold">1. Start: three brackets from 0</text>
+<line x1="50" y1="175" x2="330" y2="175" stroke="#888"/>
+<path d="M70 175 C70 75 310 75 310 175" fill="none" stroke="#444" stroke-width="2"/>
+<text x="190" y="97" text-anchor="middle" fill="#444" font-size="13">3</text>
+<path d="M70 175 C70 100 230 100 230 175" fill="none" stroke="#444" stroke-width="2"/>
+<text x="150" y="116" text-anchor="middle" fill="#444" font-size="13">2</text>
+<path d="M70 175 C70 125 150 125 150 175" fill="none" stroke="#444" stroke-width="2"/>
+<text x="110" y="135" text-anchor="middle" fill="#444" font-size="13">1</text>
+<circle cx="70" cy="175" r="7" fill="#c0392b"/>
+<text x="70" y="199" text-anchor="middle" fill="#c0392b">0</text>
+<circle cx="150" cy="175" r="5" fill="#222"/>
+<text x="150" y="199" text-anchor="middle" fill="#222">1</text>
+<circle cx="230" cy="175" r="5" fill="#222"/>
+<text x="230" y="199" text-anchor="middle" fill="#222">2</text>
+<circle cx="310" cy="175" r="5" fill="#222"/>
+<text x="310" y="199" text-anchor="middle" fill="#222">3</text>
+<text x="20" y="235" font-weight="bold">2. Add a point at 2, hang it on 4</text>
+<line x1="50" y1="385" x2="410" y2="385" stroke="#888"/>
+<path d="M70 385 C70 259 390 259 390 385" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="230" y="288" text-anchor="middle" fill="#3b82c4" font-size="13">4</text>
+<path d="M70 385 C70 285 310 285 310 385" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="190" y="307" text-anchor="middle" fill="#3b82c4" font-size="13">3</text>
+<path d="M230 385 C230 310 390 310 390 385" fill="none" stroke="#1f7a4d" stroke-width="3"/>
+<text x="310" y="326" text-anchor="middle" fill="#1f7a4d" font-size="13">2</text>
+<path d="M70 385 C70 335 150 335 150 385" fill="none" stroke="#444" stroke-width="2"/>
+<text x="110" y="345" text-anchor="middle" fill="#444" font-size="13">1</text>
+<circle cx="70" cy="385" r="7" fill="#c0392b"/>
+<text x="70" y="409" text-anchor="middle" fill="#c0392b">0</text>
+<circle cx="150" cy="385" r="5" fill="#222"/>
+<text x="150" y="409" text-anchor="middle" fill="#222">1</text>
+<circle cx="230" cy="385" r="7" fill="#1f7a4d"/>
+<text x="230" y="409" text-anchor="middle" fill="#1f7a4d">2</text>
+<circle cx="310" cy="385" r="5" fill="#222"/>
+<text x="310" y="409" text-anchor="middle" fill="#222">3</text>
+<circle cx="390" cy="385" r="5" fill="#222"/>
+<text x="390" y="409" text-anchor="middle" fill="#222">4</text>
+<text x="20" y="445" font-weight="bold">3. Add a point at 3, hang it on 1</text>
+<line x1="50" y1="595" x2="490" y2="595" stroke="#888"/>
+<path d="M70 595 C70 444 470 444 470 595" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="270" y="479" text-anchor="middle" fill="#3b82c4" font-size="13">5</text>
+<path d="M70 595 C70 469 390 469 390 595" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="230" y="498" text-anchor="middle" fill="#3b82c4" font-size="13">4</text>
+<path d="M230 595 C230 495 470 495 470 595" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="350" y="517" text-anchor="middle" fill="#3b82c4" font-size="13">3</text>
+<path d="M150 595 C150 520 310 520 310 595" fill="none" stroke="#1f7a4d" stroke-width="3"/>
+<text x="230" y="536" text-anchor="middle" fill="#1f7a4d" font-size="13">2</text>
+<path d="M70 595 C70 545 150 545 150 595" fill="none" stroke="#444" stroke-width="2"/>
+<text x="110" y="555" text-anchor="middle" fill="#444" font-size="13">1</text>
+<circle cx="70" cy="595" r="7" fill="#c0392b"/>
+<text x="70" y="619" text-anchor="middle" fill="#c0392b">0</text>
+<circle cx="150" cy="595" r="5" fill="#222"/>
+<text x="150" y="619" text-anchor="middle" fill="#222">1</text>
+<circle cx="230" cy="595" r="5" fill="#222"/>
+<text x="230" y="619" text-anchor="middle" fill="#222">2</text>
+<circle cx="310" cy="595" r="7" fill="#1f7a4d"/>
+<text x="310" y="619" text-anchor="middle" fill="#1f7a4d">3</text>
+<circle cx="390" cy="595" r="5" fill="#222"/>
+<text x="390" y="619" text-anchor="middle" fill="#222">4</text>
+<circle cx="470" cy="595" r="5" fill="#222"/>
+<text x="470" y="619" text-anchor="middle" fill="#222">5</text>
+<text x="20" y="655" font-weight="bold">4. Add a point at 3, hang it on 5: the three-leg spider, 0 on the centre</text>
+<line x1="50" y1="805" x2="570" y2="805" stroke="#888"/>
+<path d="M70 805 C70 629 550 629 550 805" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="310" y="670" text-anchor="middle" fill="#3b82c4" font-size="13">6</text>
+<path d="M70 805 C70 654 470 654 470 805" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="270" y="689" text-anchor="middle" fill="#3b82c4" font-size="13">5</text>
+<path d="M230 805 C230 679 550 679 550 805" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="390" y="708" text-anchor="middle" fill="#3b82c4" font-size="13">4</text>
+<path d="M150 805 C150 705 390 705 390 805" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<text x="270" y="727" text-anchor="middle" fill="#3b82c4" font-size="13">3</text>
+<path d="M310 805 C310 730 470 730 470 805" fill="none" stroke="#1f7a4d" stroke-width="3"/>
+<text x="390" y="746" text-anchor="middle" fill="#1f7a4d" font-size="13">2</text>
+<path d="M70 805 C70 755 150 755 150 805" fill="none" stroke="#444" stroke-width="2"/>
+<text x="110" y="765" text-anchor="middle" fill="#444" font-size="13">1</text>
+<circle cx="70" cy="805" r="7" fill="#c0392b"/>
+<text x="70" y="829" text-anchor="middle" fill="#c0392b">0</text>
+<circle cx="150" cy="805" r="5" fill="#222"/>
+<text x="150" y="829" text-anchor="middle" fill="#222">1</text>
+<circle cx="230" cy="805" r="5" fill="#222"/>
+<text x="230" y="829" text-anchor="middle" fill="#222">2</text>
+<circle cx="310" cy="805" r="7" fill="#1f7a4d"/>
+<text x="310" y="829" text-anchor="middle" fill="#1f7a4d">3</text>
+<circle cx="390" cy="805" r="5" fill="#222"/>
+<text x="390" y="829" text-anchor="middle" fill="#222">4</text>
+<circle cx="470" cy="805" r="5" fill="#222"/>
+<text x="470" y="829" text-anchor="middle" fill="#222">5</text>
+<circle cx="550" cy="805" r="5" fill="#222"/>
+<text x="550" y="829" text-anchor="middle" fill="#222">6</text>
+<text x="20" y="848" font-size="13" fill="#444">red = label 0 (never moves) · green = new point and its bracket · blue = brackets that cross the new point and grow by one · number = bracket length</text>
+</svg>
