@@ -1,0 +1,5 @@
+n=50 tree 0: start span 143, final span 53 (m=49, ratio 1.08), best 53, lifts 70, steps 1500000
+n=50 tree 1: start span 154, final span 54 (m=49, ratio 1.10), best 53, lifts 67, steps 1500000
+n=50 tree 2: start span 175, final span 56 (m=49, ratio 1.14), best 56, lifts 69, steps 1500000
+n=100 tree 0: start span 262, final span 117 (m=99, ratio 1.18), best 117, lifts 69, steps 1500000
+n=100 tree 1: start span 287, final span 124 (m=99, ratio 1.25), best 124, lifts 68, steps 1500000

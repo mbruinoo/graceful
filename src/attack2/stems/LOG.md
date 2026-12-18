@@ -2980,3 +2980,13 @@ inserts is not written yet.
 * So "4 spare slots suffice" **Fails** at n = 8 (1440 stuck placements over 18 trees, e.g. 44 on the path); threshold
   so far 2, 4, 4, 5 for n = 5..8.  Observation: 5 spare slots suffice for n <= 8.  The stuck fraction is tiny and falls
   with slack.  Not run: n = 9 (about ten times larger); the variant that allows temporary lengthening.
+
+### (183) Shrink walk on big random trees (`explore/shrink/walk.py`; 18 Dec)
+* Blind random walk: loose all-different start (span about 3m), one random dot to a random free slot, all brackets stay
+  different, line never grows; after 20000 tries without progress one move may lengthen by one slot.  Random recursive
+  trees, 1.5 million tries each (0.4 million for n <= 20).
+* n = 10: 2 of 4 reach graceful, 2 end at m+1.  n = 20: 4 of 4 end at m+1.  n = 50: spans 53, 54, 56 (m = 49).
+  n = 100: spans 117, 124 (m = 99).  About 70 lengthening moves per tree, none of which led to a finish.
+* Reading: shrinking from loose to within one slot (n = 20) or 10-25% (n = 50, 100) is easy even blind and was still
+  budget-limited at the large sizes; the last spare slots are where a blind walk fails.  Not a test of reachability:
+  (182) says a path exists for most states; this says a random walk does not find it.
