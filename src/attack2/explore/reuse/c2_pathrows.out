@@ -1,0 +1,13 @@
+(i) n<=8, p in {1,2}: 117710 (tree, path set, valid f) cases, 117710 agree, 0 mismatch
+(ii) m=3: pendant 2-paths in graceful labellings: core graceful after compressing 4, NOT graceful 0 (0.0%);  single leaves: 10 / NOT 0 (0.0%)
+(ii) m=4: pendant 2-paths in graceful labellings: core graceful after compressing 12, NOT graceful 2 (14.3%);  single leaves: 26 / NOT 8 (23.5%)
+(ii) m=5: pendant 2-paths in graceful labellings: core graceful after compressing 26, NOT graceful 26 (50.0%);  single leaves: 82 / NOT 42 (33.9%)
+(ii) m=6: pendant 2-paths in graceful labellings: core graceful after compressing 80, NOT graceful 150 (65.2%);  single leaves: 294 / NOT 288 (49.5%)
+(ii) m=7: pendant 2-paths in graceful labellings: core graceful after compressing 260, NOT graceful 908 (77.7%);  single leaves: 1202 / NOT 1742 (59.2%)
+(ii) m=8: pendant 2-paths in graceful labellings: core graceful after compressing 1048, NOT graceful 5718 (84.5%);  single leaves: 5546 / NOT 11870 (68.2%)
+(ii) m=9: pendant 2-paths in graceful labellings: core graceful after compressing 4610, NOT graceful 38614 (89.3%);  single leaves: 28752 / NOT 82658 (74.2%)
+(ii) m=10: pendant 2-paths in graceful labellings: core graceful after compressing 23244, NOT graceful 283786 (92.4%);  single leaves: 164528 / NOT 636122 (79.5%)
+
+real	0m11.854s
+user	0m10.410s
+sys	0m0.044s

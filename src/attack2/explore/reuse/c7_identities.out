@@ -1,0 +1,8 @@
+(1) Dumas (3.1), m = 7..10000: all correct
+(2) Dumas switch on [-12,12]^3: 0 failures
+(3) Liu 2.2(i) on [0,40)^2: 0 failures
+(4) Liu §3.1 local moves on small P, y: 0 failures
+(5) Liu seven-edge word: 27594 admissible (U,V,x,y) in [1,29]^4, 0 failures
+(6) Liu Lemma 2.5 direct pairs: 101389 cases (N <= 22, |B| <= 2, J <= 3), 0 failures
+(7) Liu Lemma 2.3 reflected columns: 1375190 cases (d <= 7, t <= 2, p_i <= d+2, k_i <= 3), 0 failures
+(8) Younso parity identity: m <= 8, 113680 (labelling, pending-leaf set) cases, 0 failures

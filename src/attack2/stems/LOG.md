@@ -2677,3 +2677,12 @@ Expected before running: most bridges, failing on two-star middles.  Actual (`ze
 that carry 0, it reaches 3/3 (n=5), 5/5, 15/16, 32/35, 90/96, 219/238 (n=10).  First miss: two-star 3+1 middle (n=7), as
 expected; other misses include paths-with-forks on one side.  Depth logger for live searches added (`tools/relay/depthlog.py`).
 Next: second construction for the misses (interleaved branch); read `zerolive/depth75.csv` when the 22-tree run ends.
+
+### (156) Reusable pieces from the Dumas / Younso / Liu preprints (helper, 18 Dec)
+Report: `notes/reusable_lemmas.md`, scripts `explore/reuse/`.  Eight elementary statements checked exhaustively, no mismatch.
+Parity rule (from Younso p. 53; I re-derived it: sum over brackets of (a+b) = sum of deg*label, and total = m(m+1)/2):
+labels on even-degree vertices sum to an even number in every graceful labelling of any tree.  Same idea as Rosa's parity
+condition.  Corollary: a tree's only even-degree vertex carries even labels only.  Hand proof mine, unrefereed.
+Consistent-labelling iff (Younso App. J p. 60; Liu arXiv:2612.24069 s1.1): Observation 600/600 (n<=8, k<=2); leaves needed at u
+is 0 or 1 for every rooted tree n<=12 (helper's count, not rechecked by me).  Dumas Lemma 6.1 is more general than move P.
+Fails: converse of Dumas's reduction, smallest D'(2,1,2), n=8.  Helper's numbers otherwise not independently rechecked.

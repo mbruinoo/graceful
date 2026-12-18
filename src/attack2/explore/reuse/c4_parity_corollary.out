@@ -1,0 +1,5 @@
+m=2: trees with exactly one even-degree vertex: 1; labellings putting it on an odd label: 0; most labels taken: tree ((())) (as unrooted canonical form), labels [0, 2]
+m=4: trees with exactly one even-degree vertex: 2; labellings putting it on an odd label: 0; most labels taken: tree (((()()))) (as unrooted canonical form), labels [0, 2, 4]
+m=6: trees with exactly one even-degree vertex: 5; labellings putting it on an odd label: 0; most labels taken: tree (((()()())())) (as unrooted canonical form), labels [0, 2, 4, 6]
+m=8: trees with exactly one even-degree vertex: 12; labellings putting it on an odd label: 0; most labels taken: tree (((()()()())()())) (as unrooted canonical form), labels [0, 2, 4, 6, 8]
+m=10: trees with exactly one even-degree vertex: 33; labellings putting it on an odd label: 0; most labels taken: tree (((()()()()())()()())) (as unrooted canonical form), labels [0, 2, 4, 6, 8, 10]
