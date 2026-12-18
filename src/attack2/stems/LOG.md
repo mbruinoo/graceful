@@ -2945,3 +2945,13 @@ inserts is not written yet.
   20 shuffles (`bsbig_4_40.out`): 4 legs at 40 vertices: 4 increasing order, 2 another order, 4 not found.  6 legs at 40:
   first three 1 found, 2 not found.  "Not found" is budget-limited, not a proof.  Earlier chat figure "1 of 4" was the
   first four lines of this run.
+
+### (180) Equal legs: one block per leg, hand argument; stuck against extendable, pictures (18 Dec)
+* `notes/equal_legs_proof.md`: with the zigzag as path order, Rhys's equal-arm labelling F(L,r) has its centre leg on
+  L consecutive labels, and removing it and closing the gap gives F(L,r-1).  So S(L^r) is built from the zigzag one
+  leg at a time, each leg one block in the middle.  Hand argument, one referee (no gap), script
+  `leaflast/equalarm_block.py 30 30` (870 removals).  Corrects (177): the insert is one block, not two.
+* `notes/img/stuck_pairs.svg` (`leaflast/stuckpairs.py`): legs of 3, the 1 stuck placement at 4 legs and the 10 at
+  5 legs (counted with arrival order, so some are the same labelling), each next to the extendable placement sharing
+  the most brackets.  The 4-leg pair differs only by reversing the inner order of two legs (9,10,5 / 9,5,10 and
+  7,3,6 / 7,6,3).  Most extendable 5-leg placements have exactly one way to take a sixth leg.

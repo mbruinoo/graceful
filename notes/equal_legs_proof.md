@@ -7,7 +7,7 @@
 * the new leg takes L consecutive labels (one block), placed in the middle of the line;
 * the old labels keep their order: those below the block stay, those above it move up by L.
 
-**Status.** Hand argument below, unrefereed at the time of writing (see the end for checks). That S(L^r) is graceful
+**Status.** Hand argument below; one independent referee found no gap (18 Dec), and a script agrees for L, r ≤ 30. Not yet marked Proved: that word needs a second referee. That S(L^r) is graceful
 with the centre at 0 is not new: the labelling F is Theorem 3.1 of K. Rhys, *Every spider with at most six legs is
 graceful*, preprint 2026, [doi:10.5281/zenodo.22837484](https://doi.org/10.5281/zenodo.22837484) (not peer reviewed),
 with the zigzag chosen as its path order. What is added here is the leg-by-leg reading (parts 2 and 3) and a
@@ -60,7 +60,7 @@ quotients c and c−1 for each positive c in the set, and with quotient 0 when r
 So the non-centre brackets have exactly the lengths in 1..rL that are not multiples of L, each once. Together with
 the centre brackets: every length 1..rL once. ∎
 
-(Only (Z1) and ρ_1 = L were used here; this part is Rhys's theorem.)
+(Only (Z1), ρ_1 = L and ρ being an order of 1..L were used here; this part is Rhys's theorem.)
 
 ## Part 2: the centre leg is one block
 
@@ -74,7 +74,7 @@ Either way leg c occupies L consecutive labels.
 
 ## Part 3: taking the centre leg out leaves F(L, r−1)
 
-Remove leg c and close the gap: labels above the block drop by L, the rest stay. Renumber the remaining legs
+Here r is the number of legs before removal. Remove leg c and close the gap: labels above the block drop by L, the rest stay. Renumber the remaining legs
 1..r−1 in order (leg i keeps its number if i < c and becomes i−1 if i > c). Claim: the result is F(L, r−1).
 
 Take a remaining leg, old number i, new number i′.
