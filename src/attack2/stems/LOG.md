@@ -2596,3 +2596,11 @@ Next: 8-vertex hand argument; look at the two n = 9 pairs with no L-only build (
 `zero/hand8.py` -> `zero/hand8.out`; write-up `notes/hand8.md`. Labellings with 0 on the deep vertex / leaf-last / leaves-only: S(3,2,2) 14/9/1; cherry+2+2 3/2/1; n=9 (3-leg, cherry, 2-leg) 39/13/0; S(2,2,2,2) 7/6/0.
 The "long brackets start at 0" hunch from hand7 did not survive n = 8. Surviving picture: the last leaf has a short bracket (length k means k-1 brackets miss its gap); k = 1 is the interlaced/alpha gap (Classical setting, Koh-Tan-Rogers), k = 2 one short of it. "k <= 2" Fails at n = 9 as a universal.
 Next: test "near-all-crossing gap" at scale (random trees 30-100, deep v with deg >= 3): needs a solver that fixes 0 on v and asks for a gap missed by <= 1 (then <= 2, 3) brackets.
+
+### (146) 18 Dec: leaf-last with 0 on a deep vertex, random trees 20-100 (first layer only)
+`explore/leaflast/leaflast.py` (CP-SAT), `EXPECTED.txt`, `free.out`, `short.out`. Statement: T has a graceful labelling with 0 on a chosen deep v, deg v >= 3, in which some leaf passes the Lemma IC removal test (remainder NOT required to be buildable). Random Pruefer trees, v random among deep vertices of degree >= 3.
+* any leaf length: n = 20: 4/4, 30: 3/3, 50: 6/6, 100: 4 found + 2 timeouts (120 s) of 6. 150, 200 not run (solver limit).
+* leaf length <= 2, exactly 1, <= 3 (8 trees each, same trees): n = 20, 30, 50: 24/24 each size, no infeasible, no timeout. Observation (sampled): 24 random trees.
+* Length 1 means every other bracket crosses the leaf's label: an interlaced-type labelling with 0 on v. So on random trees the short-leaf version is no harder than the free one; the small failures (n = 7 spider, n = 9) are special trees, not the trend.
+Prediction check: n <= 30 found, k <= 3 "nearly always" when not asked (wrong: free runs gave k up to 85; right once asked), solver limit near 100 (right).
+Next: add the second layer (remainder buildable / same property holds again one leaf down: a peeling chain), and aim at the special trees: which trees have NO length-1 last leaf with 0 on a deep v (exhaustive n <= 12 list, compare with trees lacking alpha-labellings).

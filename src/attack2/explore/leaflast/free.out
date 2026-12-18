@@ -1,0 +1,12 @@
+n=50 K=- tree#0 deg(v)=4 leaves=19 -> found k=9  2.4s
+n=50 K=- tree#1 deg(v)=3 leaves=22 -> found k=19  1.4s
+n=50 K=- tree#2 deg(v)=3 leaves=20 -> found k=5  1.3s
+n=50 K=- tree#3 deg(v)=3 leaves=15 -> found k=14  3.4s
+n=50 K=- tree#4 deg(v)=4 leaves=18 -> found k=15  0.8s
+n=50 K=- tree#5 deg(v)=3 leaves=21 -> found k=10  1.9s
+n=100 K=- tree#0 deg(v)=3 leaves=37 -> found k=32  24.5s
+n=100 K=- tree#1 deg(v)=3 leaves=35 -> timeout k=None  120.0s
+n=100 K=- tree#2 deg(v)=3 leaves=35 -> found k=32  20.6s
+n=100 K=- tree#3 deg(v)=3 leaves=38 -> timeout k=None  120.0s
+n=100 K=- tree#4 deg(v)=4 leaves=33 -> found k=85  25.1s
+n=100 K=- tree#5 deg(v)=3 leaves=39 -> found k=19  20.3s

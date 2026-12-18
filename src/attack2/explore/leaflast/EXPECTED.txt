@@ -1,0 +1,4 @@
+Written before running (18 Dec). Statement tested: T has a graceful labelling with 0 on a chosen deep vertex v of degree >= 3
+in which some leaf u passes the Lemma IC removal test (brackets longer than u's all cross u's label, shorter ones do not).
+(The remainder is not required to be buildable; this is the necessary first layer.)
+Expect: found for every sampled tree at n = 20, 30; leaf length k <= 3 nearly always. At n >= 50 the solver, not the statement, is the likely limit.
