@@ -3004,3 +3004,13 @@ inserts is not written yet.
 * **Fails** at the star on 4 vertices (best line serves 3 of 4 dots).  Exhaustive, all graceful lines, all trees
   n <= 8 (`explore/hostline/host.py 8`): trees having such a line: 1/1, 1/2, 1/3, 2/6, 2/11, 2/23 for n = 3..8; worst
   tree at n = 8 serves 5 of 8 dots.  So the line must depend on where the leaf goes.
+
+### (186) "Every leaf peels with bracket 1, 2 or n-1" (helm session's candidate; `explore/peel/`; 19 Dec)
+* **Fails** at n = 13: D(4,5) plus a leaf on the middle vertex w (also D(3,6)+leaf at w, and D(2,5) with a path of 2
+  at w plus a leaf on its end).  CP-SAT proves d = 1, 2, n-1 all infeasible (`peelD.py 7 12 30`); independent direct
+  model (`peelcheck.py`) gives the peelable leaf bracket lengths: D(4,5): {3,5,6,7}; D(3,6): {4,5,8}; D(2,5),L=2:
+  {3,4,5,6,7,10}.  Eight failures among 364 members of the family (a <= b <= 7, L <= 12), all with L <= 2:
+  D(2,5)L2, D(2,7)L2, D(3,6)L0, D(3,6)L1, D(4,5)L0, D(4,7)L0, D(5,6)L0, D(6,7)L0.
+* In the same family d = n-1 is impossible in 143 cases; d = 2 works in 135 of them, d = 1 in none.
+* Random Pruefer trees: n = 20 (30 trees, 248 leaves) and n = 30 (15 trees, 177 leaves): all three of d = 1, 2, n-1
+  work for every leaf.  The leaf-removability conjecture itself is untouched (every killed case peels with another d).

@@ -1,0 +1,15 @@
+n=30 trees 1 pairs 11: d=1 11, d=2 11, d=n-1 11; none of the three: 0 refuted, 0 undecided
+n=30 trees 2 pairs 22: d=1 22, d=2 22, d=n-1 22; none of the three: 0 refuted, 0 undecided
+n=30 trees 3 pairs 33: d=1 33, d=2 33, d=n-1 33; none of the three: 0 refuted, 0 undecided
+n=30 trees 4 pairs 45: d=1 45, d=2 45, d=n-1 45; none of the three: 0 refuted, 0 undecided
+n=30 trees 5 pairs 54: d=1 54, d=2 54, d=n-1 54; none of the three: 0 refuted, 0 undecided
+n=30 trees 6 pairs 66: d=1 66, d=2 66, d=n-1 66; none of the three: 0 refuted, 0 undecided
+n=30 trees 7 pairs 79: d=1 79, d=2 79, d=n-1 79; none of the three: 0 refuted, 0 undecided
+n=30 trees 8 pairs 92: d=1 92, d=2 92, d=n-1 92; none of the three: 0 refuted, 0 undecided
+n=30 trees 9 pairs 105: d=1 105, d=2 105, d=n-1 105; none of the three: 0 refuted, 0 undecided
+n=30 trees 10 pairs 117: d=1 117, d=2 117, d=n-1 117; none of the three: 0 refuted, 0 undecided
+n=30 trees 11 pairs 129: d=1 129, d=2 129, d=n-1 129; none of the three: 0 refuted, 0 undecided
+n=30 trees 12 pairs 143: d=1 143, d=2 143, d=n-1 143; none of the three: 0 refuted, 0 undecided
+n=30 trees 13 pairs 155: d=1 155, d=2 155, d=n-1 155; none of the three: 0 refuted, 0 undecided
+n=30 trees 14 pairs 166: d=1 166, d=2 166, d=n-1 166; none of the three: 0 refuted, 0 undecided
+n=30 trees 15 pairs 177: d=1 177, d=2 177, d=n-1 177; none of the three: 0 refuted, 0 undecided
