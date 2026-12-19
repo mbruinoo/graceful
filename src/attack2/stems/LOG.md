@@ -2999,3 +2999,8 @@ inserts is not written yet.
 * "Tight labellings with at most one clash form one connected set containing a graceful one": **Fails** at n = 8
   (116 of 110494 one-clash tight labellings cannot reach graceful; 8 of them on the path); n = 9: 3644 of 982698 tight,
   and 4 of 15282460 with one spare slot.  These are traps a downward move can enter.
+
+### (185) "One line where every dot can take a leaf by a gap insert" (efficiency session's candidate (a); 19 Dec)
+* **Fails** at the star on 4 vertices (best line serves 3 of 4 dots).  Exhaustive, all graceful lines, all trees
+  n <= 8 (`explore/hostline/host.py 8`): trees having such a line: 1/1, 1/2, 1/3, 2/6, 2/11, 2/23 for n = 3..8; worst
+  tree at n = 8 serves 5 of 8 dots.  So the line must depend on where the leaf goes.
