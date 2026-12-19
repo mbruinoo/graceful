@@ -3014,3 +3014,10 @@ inserts is not written yet.
 * In the same family d = n-1 is impossible in 143 cases; d = 2 works in 135 of them, d = 1 in none.
 * Random Pruefer trees: n = 20 (30 trees, 248 leaves) and n = 30 (15 trees, 177 leaves): all three of d = 1, 2, n-1
   work for every leaf.  The leaf-removability conjecture itself is untouched (every killed case peels with another d).
+
+### (187) Reported by the helm/efficiency session, not rechecked here (19 Dec)
+* On "is the seed set of (108) finite": evidence against.  D(a,b) with a bare path of L edges at w (a, b <= 4,
+  L <= 14): smallest cores 5, 7, 8, 9, 12 occur; D(1,2) + path 14 (n = 20) has smallest core 12 (a stuck line of the
+  12-path); D(1,1): core 5 at L = 16,17,19,20,22,23 and 2 at L = 15,18,21,24.  Their tool reproduces our 4 of 551 at
+  n = 12.  Branch claude/youthful-keller-1aenwz, src/peelcore/, tools/meet/FINDINGS.md row 34.
+* Also theirs: explicit peel for D(a,b)+leaf on w (leaf bracket b+2), which repairs the (186) failures by hand.
