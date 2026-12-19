@@ -3021,3 +3021,10 @@ inserts is not written yet.
   12-path); D(1,1): core 5 at L = 16,17,19,20,22,23 and 2 at L = 15,18,21,24.  Their tool reproduces our 4 of 551 at
   n = 12.  Branch claude/youthful-keller-1aenwz, src/peelcore/, tools/meet/FINDINGS.md row 34.
 * Also theirs: explicit peel for D(a,b)+leaf on w (leaf bracket b+2), which repairs the (186) failures by hand.
+
+### (188) Hard core trees under "one or two leaves at a time" (helm session's L1+L2 question; 19 Dec)
+* Their L2 (two leaves at once) is our move D of `zerolive/zb_live.cpp` (7-17 Dec; patterns row 10), there with 0 pinned
+  on a chosen vertex, which is a special case of their unrestricted reduction.  `zb LD 20 1` on every root:
+  D(1,2)+path 14 (n = 20): built from 18 of 20 roots (2 exhausted); D(3,3)+path 10 (n = 19): 19 of 19;
+  D(3,3)+path 13 (n = 22): 22 of 22; all in under a second.  So all three are buildable from one edge with single and
+  double leaf inserts.  Inputs, outputs and one chain per tree in `explore/peel/ld/`.
