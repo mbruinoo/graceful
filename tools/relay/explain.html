@@ -163,6 +163,7 @@ function onLoop(skip){const E=Object.values(edges).filter(e=>live(e)&&e!==skip),
 function route(from,to){const d={},pv={},done={};for(const id of MAIN)d[id]=1e9;d[from]=0;for(;;){let v=null;for(const id of MAIN)if(!done[id]&&(v===null||d[id]<d[v]))v=id;if(v===null||v==to)break;done[v]=1;for(const k in MILES){const w=k[0]==v?k[1]:k[1]==v?k[0]:null;if(w&&d[v]+MILES[k]<d[w]){d[w]=d[v]+MILES[k];pv[w]=[v,k]}}}const out={};for(let v=to;pv[v];v=pv[v][0])out[pv[v][1]]=1;return out}
 const DJ=(function(){const d={},par={},done={},order=[];for(const id of MAIN)d[id]=1e9;d.h=0;for(;;){let v=null;for(const id of MAIN)if(!done[id]&&(v===null||d[id]<d[v]))v=id;if(v===null)break;done[v]=1;order.push(v);for(const k in MILES){const w=k[0]==v?k[1]:k[1]==v?k[0]:null;if(w&&d[v]+MILES[k]<d[w]){d[w]=d[v]+MILES[k];par[w]=k}}}return{d,par,order}})();
 let djOn={};const dl={};for(const id of MAIN){dl[id]=mk("text","dl off",gC);dl[id].textContent=DJ.d[id]}
+const CYC=[["be","ef","bf"],["ac","cd","ad"],["cg","gd","cd"]];
 const ROUTE=route("h","f"),RSUM=(function(){const m=Object.keys(ROUTE).reverse().map(k=>MILES[k]);return m.join(" + ")+" = "+m.reduce((a,b)=>a+b,0)})();
 function diff(e){const a=e.a.txt,b=e.b.txt;return /^\d+$/.test(a)&&/^\d+$/.test(b)?Math.abs(a-b):null}
 function refresh(){const cnt={},E=Object.values(edges);let loopy=false;for(const e of E){e.d=live(e)&&e.lab&&!cfg.dist?diff(e):null;if(e.d!==null)cnt[e.d]=(cnt[e.d]||0)+1}
@@ -233,7 +234,7 @@ function frame(){requestAnimationFrame(frame);const now=performance.now();
  if(cfg.drop){for(const id of PLAYN){const p=nodes[id],tx=lineX(cfg.row=="fall"?fallRank[id]:+dropLab[id]),ty=390;if(p.tw){const u=(now-p.tw.t0)/1150;if(u>=1){p.tw=null;p.x=tx;p.y=ty}else{p.x=p.tw.x0+(tx-p.tw.x0)*sm(u);p.y=p.tw.y0+(ty-p.tw.y0)*fall(u)}}else{p.x+=(tx-p.x)*.2;p.y+=(ty-p.y)*.2}}}
  else if(alpha>.003||drag){alpha+=(0-alpha)*.03;tick()}
  let cx=0,cy=0,cn=0;for(const p of Object.values(nodes)){p.r+=(p.rT-p.r)*.18;p.c.setAttribute("r",p.r);p.g.setAttribute("transform","translate("+p.x+","+p.y+")");if(p.live){cx+=p.x;cy+=p.y;cn++}}
- for(const e of Object.values(edges)){e.arc+=(e.arcT-e.arc)*.1;const q=arcPath(e.a.x,e.a.y,e.b.x,e.b.y,e.arc,170);e.p.setAttribute("d",q.d);e.u.setAttribute("d",q.d);at(e.t,{x:q.x,y:q.y})}
+ for(const e of Object.values(edges)){e.arc+=(e.arcT-e.arc)*.1;const q=arcPath(e.a.x,e.a.y,e.b.x,e.b.y,e.arc,170);e.p.setAttribute("d",q.d);e.u.setAttribute("d",q.d);const pu=cur=="loops"&&CYC.some(c=>c[Math.floor(now/300)%c.length]==e.k);if(e.pu!==pu){e.pu=pu;e.p.style.transition=cur=="loops"?"stroke-width .22s":"";e.p.style.strokeWidth=pu?"8px":""}at(e.t,{x:q.x,y:q.y})}
  if(cfg.dj&&cn){const gx=cx/cn,gy=cy/cn;for(const id of MAIN){const p=nodes[id];let dx=p.x-gx,dy=p.y-gy,d=Math.hypot(dx,dy)||1;at(dl[id],{x:p.x+dx/d*(p.r+13),y:p.y+dy/d*(p.r+13)})}}
  if(cfg.co&&cn){cx/=cn;cy/=cn;const p=nodes.i;let dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;at(co.n.l,{x1:p.x+dx*14,y1:p.y+dy*14,x2:p.x+dx*30,y2:p.y+dy*30});at(co.n.t,{x:clamp(p.x+dx*52,30,570),y:p.y+dy*44});
   const e=edges.ab,mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2;let nx=-(e.b.y-e.a.y),ny=e.b.x-e.a.x;d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}at(co.e.l,{x1:mx+nx*5,y1:my+ny*5,x2:mx+nx*24,y2:my+ny*24});at(co.e.t,{x:mx+nx*46,y:my+ny*38})}
