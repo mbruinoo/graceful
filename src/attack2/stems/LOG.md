@@ -3028,3 +3028,11 @@ inserts is not written yet.
   D(1,2)+path 14 (n = 20): built from 18 of 20 roots (2 exhausted); D(3,3)+path 10 (n = 19): 19 of 19;
   D(3,3)+path 13 (n = 22): 22 of 22; all in under a second.  So all three are buildable from one edge with single and
   double leaf inserts.  Inputs, outputs and one chain per tree in `explore/peel/ld/`.
+
+### (189) L+D (one or two leaves at a time) on big trees, root free (`explore/peel/ld/big_ld*.out`; 19 Dec)
+* `zb LD`, 15 s (12 s for the n = 100 path/D rerun) per root, up to 8 roots per tree (max-degree vertex, a leaf, 6 random);
+  a tree counts as built if some root builds.  n = 50: 20 of 20 random Pruefer trees, the path, D(1,2), D(3,3), D(2,5),
+  D(4,5) with long tails: all built.  n = 100: random 16 of 20 built, 4 undecided (every root tried hit the cap; the
+  first run was stopped by the 30-minute limit with rand100_19 at 3 roots); path and the four D trees built.
+* Per root, "exhausted" (no pinned-0 build from that root) is common on paths and the D family (about half the roots),
+  so the choice of 0-vertex matters; no tree was exhausted on all roots.  Observation only.
