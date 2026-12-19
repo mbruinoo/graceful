@@ -49,4 +49,4 @@ def main():
                 if worst is None: worst = (sorted(E), sorted(set(leaves)-served))
         print(n, "trees", trees, "leaf pairs", pairs, "served", ok, "trees with an unserved leaf", bad_trees, flush=True)
         if worst: print("  first unserved:", worst, flush=True)
-main()
+if __name__ == "__main__": main()
