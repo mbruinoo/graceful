@@ -13,3 +13,15 @@ Trees with no reducible line (true failures), all trees on m dots:
 | all five | 0 | 0 |
 Status: Observation for m <= 13 (exhaustive). Nothing is claimed for larger m.
 (e) slide.py: bracket slide (one bracket mirrored about one endpoint, same length) of stuck lines to reducible lines of another tree, m<=10.
+
+## Round 2: removal moves and 14 dots (unstick.cpp with letters 2 = two leaves at once, 3 = three leaves, p = pendant 2-path; compile with -fopenmp)
+Trees with no reducible line (all trees on m dots; m=14 has 73,547,332 lines, 3,159 trees). Removal moves are added to single-leaf peels.
+| moves | m=12 | m=13 | m=14 |
+| none | 4 | 11 | 37 |
+| L1+L2 | 0 | 0 | 0 |
+| L1+P2 | 0 | 0 | 0 |
+| L1+L2+L3 | 0 | 0 | not run |
+| shift | 0 | 1 | 0 |
+| block exchange | 0 | 0 | 0 |
+At the last size no closure is needed: M-moves keep the tree, so a tree fails exactly when none of its lines peels into a reducible smaller line.
+Status: Observation, exhaustive m <= 14.

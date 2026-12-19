@@ -42,6 +42,27 @@ void peels(const int*L,int m,vector<u64>&out){
     for(int d=1;d<m&&ok;d++){int a=L[d],b=L[d]+d;if(a==x||b==x)continue;if(a>x)a--;if(b>x)b--;int l=b-a;if(seen>>l&1){ok=false;break;}seen|=1u<<l;nl[l]=a;}
     if(!ok)continue;u64 k=0;for(int i=1;i<m-1;i++)k|=(u64)nl[i]<<(4*(i-1));out.push_back(k);}
 }
+// removal of slot set (bitmask rm): result key at size m-popcount, or false
+static inline bool removeset(const int*L,int m,unsigned rm,u64&key){
+  int k=__builtin_popcount(rm);int nm[16];int c=0;for(int x=0;x<m;x++){nm[x]=c;if(!(rm>>x&1))c++;}
+  int nl[16];unsigned seen=0;
+  for(int d=1;d<m;d++){int a=L[d],b=L[d]+d;if((rm>>a&1)||(rm>>b&1))continue;int l=nm[b]-nm[a];if(seen>>l&1)return false;seen|=1u<<l;nl[l]=nm[a];}
+  u64 kk=0;for(int i=1;i<m-k;i++)kk|=(u64)nl[i]<<(4*(i-1));key=kk;return true;}
+int idx(int m,u64 k);
+// all removal results (size m-k) for enabled removal types in MV: 2 = two leaves, 3 = three leaves, p = pendant 2-path
+void removals(const int*L,int m,vector<pair<int,u64>>&out){
+  out.clear();int deg[16]={0};
+  for(int d=1;d<m;d++){deg[L[d]]++;deg[L[d]+d]++;}
+  vector<int>lv;for(int x=0;x<m;x++)if(deg[x]==1)lv.push_back(x);
+  u64 k;
+  for(int x:lv)if(removeset(L,m,1u<<x,k))out.push_back({m-1,k});
+  bool b2=MV.find('2')!=string::npos,b3=MV.find('3')!=string::npos,bp=MV.find('p')!=string::npos;
+  if(b2&&m>=4)for(size_t i=0;i<lv.size();i++)for(size_t j=i+1;j<lv.size();j++)if(removeset(L,m,(1u<<lv[i])|(1u<<lv[j]),k))out.push_back({m-2,k});
+  if(b3&&m>=5)for(size_t i=0;i<lv.size();i++)for(size_t j=i+1;j<lv.size();j++)for(size_t l=j+1;l<lv.size();l++)if(removeset(L,m,(1u<<lv[i])|(1u<<lv[j])|(1u<<lv[l]),k))out.push_back({m-3,k});
+  if(bp&&m>=4)for(int x:lv){ // neighbour of x
+    int p=-1;for(int d=1;d<m;d++){if(L[d]==x)p=L[d]+d;if(L[d]+d==x)p=L[d];}
+    if(deg[p]==2&&removeset(L,m,(1u<<x)|(1u<<p),k))out.push_back({m-2,k});}
+}
 int idx(int m,u64 k){auto it=lower_bound(keys[m].begin(),keys[m].end(),k);return (it!=keys[m].end()&&*it==k)?it-keys[m].begin():-1;}
 // tree canonical hash
 static u64 mix(u64 x){x^=x>>33;x*=0xff51afd7ed558ccdULL;x^=x>>33;x*=0xc4ceb9fe1a85ec53ULL;x^=x>>33;return x;}
@@ -67,15 +88,18 @@ int main(int argc,char**argv){
     genperms(m,MV);
     if(m==2){R0[m][0]=R[m][0]=1;}
     else{
-      vector<u64>pk;
-      for(size_t i=0;i<N;i++){dec(keys[m][i],m,L);peels(L,m,pk);for(u64 k:pk){int j=idx(m-1,k);if(j>=0&&R[m-1][j]){R0[m][i]=1;break;}}}
+      #pragma omp parallel
+      {vector<pair<int,u64>>pk;int L2[16];
+      #pragma omp for schedule(static,4096)
+      for(size_t i=0;i<(size_t)N;i++){dec(keys[m][i],m,L2);removals(L2,m,pk);for(auto&q:pk){int j=idx(q.first,q.second);if(j>=0&&R[q.first][j]){R0[m][i]=1;break;}}}}
       // union find closure
+      if(m==NM){for(size_t i=0;i<N;i++)R[m][i]=R0[m][i];} else {
       vector<int>uf(N);iota(uf.begin(),uf.end(),0);
       function<int(int)>F=[&](int x){while(uf[x]!=x){uf[x]=uf[uf[x]];x=uf[x];}return x;};
       if(!perms[m].empty())for(size_t i=0;i<N;i++){dec(keys[m][i],m,L);for(auto&pp:perms[m]){u64 k;if(!applyperm(L,m,pp.data(),k))continue;int j=idx(m,k);if(j<0){fprintf(stderr,"BUG\n");exit(1);}int a=F(i),b=F(j);if(a!=b)uf[a]=b;}}
       vector<char>good(N,0);for(size_t i=0;i<N;i++)if(R0[m][i])good[F(i)]=1;
       for(size_t i=0;i<N;i++)R[m][i]=good[F(i)];
-    }
+    }}
     // tree-level stats
     unordered_map<u64,array<long long,3>> T;size_t r0=0,r=0;
     for(size_t i=0;i<N;i++){dec(keys[m][i],m,L);auto&t=T[treehash(L,m)];t[0]++;t[1]+=R0[m][i];t[2]+=R[m][i];r0+=R0[m][i];r+=R[m][i];}
