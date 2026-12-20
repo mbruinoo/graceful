@@ -206,6 +206,16 @@ all keep the star part as one block in the middle, which is the nesting lemma.
 * Exact search with core p_L..p_1 or p_L..p_2 (the star part plus one or two path vertices free) finds no chain for
   (a, b) = (1,2), (2,3), (1,4), (3,4), (2,5) at L = 4, 7, 10 (the node counts do not depend on L, as the lemma
   predicts). So the odd-difference case seems to need the stars split across the zigzag, as in section 3; not tried in time.
+* Two split attempts for b = a+1 (dead ends, exact search over all slots of the two-leaf steps):
+  (i) zigzag of y_0, B, w, p_1..p_L, then A, then a steps (x_t, y_t), the remaining y's at slot 0 (end inserts on B
+  at the top): with A on slot top−1 (always graceful) the steps exist for a = 1 only at L = 1, 7, 13, 22 among
+  L ≡ 1 up to 25; with A on any slot, at L = 7, 10, 13, 16, 22, 25 but not 4, 19 (`chainsearch.cpp` core
+  y,B,w,p1..; scratch scripts). (ii) B, zigzag(A, w, p_1..p_L), y_0 (B on slot 0 hung on w, y_0 on the top hung on
+  B), then a steps (x_t, y_t): solutions only at L = 1, 7, 13 (a = 1, 2, 3; none at L = 4, 10, 16, 19, 25, 31 for
+  a = 1) (`python3 oddcore.py 1 1,4,7,10,13,16,19`). Both are sporadic in L; no rule.
+* So for L ≡ 1 (mod 3) the open cases are a, b ≥ 1 with |a − b| odd or |a − b| ≥ 4. Inside |a − b| ≥ 4 with a ≡ b
+  (mod 2), the pinned builder above gives chains for each pair it built (e.g. (1,5), (2,6), (1,9)), hence chains for
+  T(a,b,L) at every L by the nesting lemma, but no written formula.
 
 ## 5. Not reached
 
@@ -220,6 +230,7 @@ Spiders in general were not reached. The case covered so far: T(1,1,L) is the sp
 | `check.py` | independent chain checker; writes `replay.py` format |
 | `endblock.py` | section 6 construction and check (`python3 endblock.py 20 50`); writes `endblock.chain` |
 | `chainsearch.cpp` | section 6 exploration: exact L/D chain search, optionally from a fixed zigzag core |
+| `oddcore.py` | section 6 dead end (ii): two-leaf steps after B, zigzag, y_0 |
 | `wend.py` | section 6 data: which D(a,b) have a graceful line with w on slot 0 (`python3 wend.py 11`, about 2.5 min) |
 | `caterpillar.py` | section 1 construction and check (`python3 caterpillar.py 16`); writes `caterpillar.chain` |
 | `tail.py` | sections 2–3 construction and check (`python3 tail.py 20 50`); writes `tail.chain` |
