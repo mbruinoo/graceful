@@ -10,7 +10,7 @@ complete bracket-count argument for all sizes:
    single-leaf inserts only.
 3. **T(a,b,L) with L ≡ 2 (mod 3)**, all a, b ≥ 0: a chain with exactly min(a,b) two-leaf (D) steps, all other steps single.
 
-**L ≡ 1 (mod 3) is open.** This splits row 34's hard family by L mod 3, and the split matches row 34's exact data:
+**L ≡ 1 (mod 3) is open except when |a − b| ∈ {0, 2} (section 6, for every L).** This splits row 34's hard family by L mod 3, and the split matches row 34's exact data:
 in `src/peelcore/table_D_ab_L.txt` (a, b ≤ 4, L ≤ 24) every case with L ≡ 0 has smallest seed 2, as family 2
 predicts. All cases with seed > 2 have L ≡ 1 or 2; the 20-dot tree D(1,2) with path 14 (seed 12, row 34) now has a
 chain with one D step.
@@ -143,6 +143,70 @@ section 2.
 L ≡ 1 trees do have chains at small sizes: rows 37 and 38 give all trees on n ≤ 14, plus D(2,2)+7 and D(3,3)+10, 13.
 What is missing is a formula.
 
+## 6. L ≡ 1 (mod 3): the cases |a − b| ∈ {0, 2}, by nesting the stars inside the path
+
+**Result.** For a = b and for |a − b| = 2, T(a,b,L) has an explicit chain for **every** L ≥ 0 (so for L ≡ 1 too),
+with a D steps when a = b and min(a,b)+1 D steps when |a − b| = 2. The idea is different from sections 2–3: the
+stars are not slid into an inner slot of the path zigzag; instead the double star D(a,b) is built first on a line
+with **w on an end slot**, and the path is then grown off w by alternating end inserts (section 1). Together with
+sections 2–3 and caterpillars (min(a,b) = 0), what stays open is **L ≡ 1 (mod 3) with a, b ≥ 1 and |a − b| odd or
+≥ 4**; smallest open triple (1, 2, 1). Status: **Observation** with a complete written argument below, not
+refereed. Attribution: found in this session by exact search under a fixed core (see "How it was found"); the path
+extension off a vertex on an end slot is the caterpillar end-insert step of section 1, in the spirit of the classical
+results that a path may be attached at a vertex labelled 0 (not checked against the literature; no novelty claimed).
+
+**Nesting lemma.** Let S be a graceful line on k dots of a tree containing w, with w on slot 0. Put p_1 on the top
+slot hung on w, then p_2 on slot 0 hung on p_1, p_3 on the top hung on p_2, and so on. Each step is an end insert
+whose new bracket joins the two ends, so it is the new longest length and the old lengths do not change (section 1).
+So the tree S + path w–p_1–…–p_L has a graceful line for every L, and a chain if S has one in which w stays on an end.
+(Read backwards: in the final line every path bracket passes over the whole block S, which sits in the middle of
+the zigzag, adjacent to p_1.)
+
+**Case a = b.** Start with the line [w, A]. Insert B on slot 1 (line w B A). For t = 1..a, one D step: x_t on slot 1
+(hung on A) and y_t on slot t+2 (hung on B). After t steps the line is
+
+> w · x_t … x_1 · B · y_1 … y_t · A  (slots 0, 1..t, t+1, t+2..2t+1, 2t+2).
+
+Brackets: B–y on 1..t; w–B = t+1; A–x on (2t+2) − (1..t) = t+2..2t+1; w–A = 2t+2. That is exactly 1..2t+2 on
+2t+3 dots.
+
+**Case b = a+2** (for a = b+2 swap the names A and B). Start with [w, B]. Insert A on slot 1 (w A B: lengths 1, 2).
+One D step: y_1 on slot 1 and y_2 on slot 3 (w y A y B: lengths w–A 2, w–B 4, B–y 3 and 1). For t = 1..a, one D step:
+y_{t+2} on slot 1 and x_t on slot 2. After t steps the line is
+
+> w · (y x)^t · y · A · y · B  (2t+5 dots; w on 0, B on top 2t+4, A on 2t+2).
+
+Brackets: w–B = 2t+4; w–A = 2t+2; B to the y on slot 2t+3: 1; B to the y's on the odd slots 1, 3, …, 2t+1:
+2t+3, …, 3 (all odd lengths 3..2t+3); A to the x's on the even slots 2, …, 2t: 2t, …, 2 (all even lengths 2..2t).
+Together 1..2t+4.
+
+Then the nesting lemma adds the path. Picture for a = b = 2, L = 4 (final line): `p4 p2 w x x B y y A p1 p3`.
+
+**Checked:** all a, b ≤ 20 with |a − b| ∈ {0, 2} and 0 ≤ L ≤ 50 (3,009 chains), plus a sparse grid a ≤ 39, L up to
+301 (924 chains); every step graceful by `check.py` (`python3 endblock.py 20 50`). Replayed by `replay.py`:
+T(2,2,4), T(3,3,7), T(1,3,4), T(4,2,10), T(0,2,13), T(5,5,1).
+
+**How it was found.** Exact search (`chainsearch.cpp`, all L and D steps, interchangeable leaves taken in order,
+dead-state memo) starting from a fixed zigzag core and adding the rest freely. Core A, w, p_1..p_L (the core of
+sections 2–3): no chain at L = 4 for a = b = 1, 2, 3 nor at L = 10 for a = b = 2, 3; chains at L = 7 (the dead end of section 4 again). Core
+p_L, …, p_1, w, A (reversed, so that w and A meet in the middle): chains for a = b = 2, 3 at L = 4, 7, 10 and for
+(a, b) = (1,3), (2,4), (3,1) at L = 4, 7, 10, 13, none for (1,2), (2,3), (1,4), (2,1), (3,2), (4,1). The chains found
+all keep the star part as one block in the middle, which is the nesting lemma.
+
+**Where the nesting route ends (data).**
+* Lines of D(a,b) with w on slot 0 (exact, `wend.py 11`, a, b ≤ 11): for a, b ≥ 1 they exist for every pair with
+  a ≡ b (mod 2) except (1,7), (1,11), (3,9) and mirrors, and for a few pairs with a − b odd: (1,6), (3,4), (3,10),
+  (5,8) and mirrors (with a = 0 always). No pattern extracted beyond |a − b| ≤ 2.
+* A line is not enough: the chain must keep w on an end. With w pinned at slot 0, the main session's builder
+  (`zb_live.cpp` on `claude/gallant-cray-edbmih`, moves L and D, 3 s cap per tree, 1 ≤ a ≤ b ≤ 12): built for 23
+  same-parity pairs, including (1,9), (2,12), (3,11), (4,12); undecided at the cap for most pairs from about 15 dots
+  on. For a − b odd it built **none**; exhausted (no pinned chain exists) for (1,2), (1,4), (1,6), (2,3), (2,5),
+  (2,7), (3,4), (3,6), (4,5), undecided for the rest. So (1,6) and (3,4) have a line with w on the end but no chain
+  keeping it there, and for |a − b| odd the stars cannot be built as one block at the inner end of the path zigzag.
+* Exact search with core p_L..p_1 or p_L..p_2 (the star part plus one or two path vertices free) finds no chain for
+  (a, b) = (1,2), (2,3), (1,4), (3,4), (2,5) at L = 4, 7, 10 (the node counts do not depend on L, as the lemma
+  predicts). So the odd-difference case seems to need the stars split across the zigzag, as in section 3; not tried in time.
+
 ## 5. Not reached
 
 Spiders in general were not reached. The case covered so far: T(1,1,L) is the spider with legs 2, 2, L, so spiders
@@ -154,6 +218,9 @@ Spiders in general were not reached. The case covered so far: T(1,1,L) is the sp
 | File | What |
 |---|---|
 | `check.py` | independent chain checker; writes `replay.py` format |
+| `endblock.py` | section 6 construction and check (`python3 endblock.py 20 50`); writes `endblock.chain` |
+| `chainsearch.cpp` | section 6 exploration: exact L/D chain search, optionally from a fixed zigzag core |
+| `wend.py` | section 6 data: which D(a,b) have a graceful line with w on slot 0 (`python3 wend.py 11`, about 2.5 min) |
 | `caterpillar.py` | section 1 construction and check (`python3 caterpillar.py 16`); writes `caterpillar.chain` |
 | `tail.py` | sections 2–3 construction and check (`python3 tail.py 20 50`); writes `tail.chain` |
 | `search.py`, `freesearch.py` | exploration only: fixed-order and free-order chain search |
