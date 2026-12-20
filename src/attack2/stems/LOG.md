@@ -3036,3 +3036,11 @@ inserts is not written yet.
   first run was stopped by the 30-minute limit with rand100_19 at 3 roots); path and the four D trees built.
 * Per root, "exhausted" (no pinned-0 build from that root) is common on paths and the D family (about half the roots),
   so the choice of 0-vertex matters; no tree was exhausted on all roots.  Observation only.
+
+### (190) Reported by the helm session, not rechecked here (20 Dec)
+* Search-free rules for L+D builds: negative.  Greedy without backtracking: best of 14 policies builds 770 of 985 trees
+  n <= 12.  Fixed vertex order read off the tree, gaps searched exactly: best order (inner vertices BFS, then leaves
+  grouped by parent, some root) works for all trees n <= 14 but **Fails** at n = 15 (2 of 7741; one is edges 0-1 0-8
+  1-2 1-5 2-3 2-4 5-6 5-7 8-9 8-12 9-10 9-11 12-13 12-14) and decays on random trees (30/30 at 20, 12/30 at 30).
+  Their reading: the insertion order must respond to the line, not only to the tree.  Branch
+  claude/youthful-keller-1aenwz, src/chainmine/, src/chainorder/, ledger rows 40-41.
