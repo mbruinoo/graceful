@@ -123,7 +123,7 @@ Families:
 | 100 (8 each, 60 s) | 6 + 2 via retry | 8/8 | 6 + 2 via retry | 8/8 | 8/8 | 4 + 3 via retry, 1 timeout | not run (Lemma R2) |
 | 150 (3 each, 40 s) | 0/3, 3 timeouts | 2/3, 1 timeout | 1/3, 2 timeouts | 3/3 | 3/3 | 0/3, 3 timeouts | not run (Lemma R2) |
 
-Total: 670 instances, 0 infeasible, 649 solved, 11 unresolved (1 at M = 100, 10 at M = 150; the two densest
+Total: 626 instances, 0 infeasible, 616 solved, 10 unresolved (1 at M = 100, 9 at M = 150; the two densest
 G(150, p) instances also timed out on a 30 s retry). "Via retry" means `retry.py` with a 120 s limit solved the
 complement-reversal (§2c of GRAPHICAL.md) and mapped the solution back; dense instances are much easier that way.
 At M = 150 the solver, not the conjecture, is the wall: no time was spent on longer runs.
