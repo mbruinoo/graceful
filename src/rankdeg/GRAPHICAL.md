@@ -10,7 +10,7 @@ New evidence for the conjecture: exhaustive for every nonincreasing graphical se
 a second, independent search (a vertex-by-vertex search, not the bracket enumeration of `orders.cpp`). Random graphical
 sequences at M = 20, 30 and 50 vertices: every one realised (annealing search; numbers in §4). Literature: the
 statement was not found in the searches run (§6). Four proof routes were killed (§5).
-Nothing here has been refereed. Setting as in [`NOTES.md`](NOTES.md) §1a and §3, and the paper's T1:
+§1 side conditions, §2a, §2b and §3's matching uniqueness were refereed on 20 Dec 2026 by graph_A and graph_B; see [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md), G3a–G3d. The rest has not been refereed. *(corrected after referee report, 20 Dec 2026)* Setting as in [`NOTES.md`](NOTES.md) §1a and §3, and the paper's T1:
 A. Younso, hexagon:2612.01473v1 (https://hexagonmath.org/2612.01473v1).
 
 ## 1. The statement
@@ -66,7 +66,10 @@ equivalence on every profile it sees.
 ## 2. What is proved
 
 **(2a) Threshold sequences are realised.** Let b be a threshold sequence: the degree sequence of a threshold graph,
-equivalently one where every Erdős–Gallai inequality is tight in the corrected-Ferrers sense. Its only realisation
+equivalently one where the Erdős–Gallai inequality is tight for every k ≤ m(b) = max{k : b_k ≥ k−1}
+(Hammer–Ibaraki–Simeone 1978; the inequalities with k > m(b) need not be tight). *(corrected after referee report, 20 Dec 2026)* The earlier wording
+"every Erdős–Gallai inequality is tight" claimed more than the classical characterisation; the proof below uses only
+"degree sequence of a threshold graph". Its only realisation
 is the threshold graph. Label it by nonincreasing degree. In a threshold graph, deg u ≥ deg v implies
 N(v)∖{u} ⊆ N[u] (the vicinal preorder is total; Chvátal–Hammer 1977, Mahadev–Peled 1995). Take an edge (i, j)
 with i < j and any i' ≤ i, j' ≤ j, i' ≠ j':
@@ -84,7 +87,12 @@ M = 3..9. Each has a unique realisation, hence fibre 1 in §4's table.
    Peled–Srinivasan 1989; Merris–Roby 2005).
 3. If b ⪯ c (nonincreasing integer vectors), b is reached from c by unit transfers c → c − e_i + e_j (i < j). Every
    intermediate vector is nonincreasing and lies between b and c (Muirhead 1903; Marshall–Olkin–Arnold, *Inequalities*,
-   5.D).
+   5.D). The sharpest source for "every intermediate is nonincreasing" is T. Brylawski, *The lattice of integer
+   partitions*, Discrete Math. 6 (1973) 201–219: every interval of the dominance order has a maximal chain of covers,
+   and the covers are exactly such unit transfers; the chain stays within vectors of length M because b ⪯ c bounds
+   the number of nonzero parts. *(corrected after referee report, 20 Dec 2026)*
+   Fact 2 is classically stated for partitions without fixed length; that is harmless here because a threshold c
+   above b has no more nonzero parts than b, so it fits in M entries padded with zeros. *(corrected after referee report, 20 Dec 2026)*
 
 **Robin Hood Lemma (Conjecture).** *Let c be nonincreasing, with a shift-closed realisation. Let i < j, and let
 b = c − e_i + e_j be nonincreasing. Then b has a shift-closed realisation.* (b is then automatically graphical.)

@@ -2,7 +2,21 @@
 
 Lines are graceful lines on m dots (slots 0..m-1, bracket lengths 1..m-1 once each, a tree).
 All lines enumerated by `lines.py` (counts 1, 2, 4, 12, 40, 164, 752, 4020, 23576 for m = 2..10).
-Every number below comes from the script named next to it. No result here has been refereed.
+Every number below comes from the script named next to it. Items (b) and (c) and the rule of FINDINGS row 26 were
+refereed on 20 Dec 2026 by two independent referees (tree_A, tree_B); their verdicts and the written-out arguments are
+in [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md) (T1, T4, T5, T5b). The rest has not been refereed.
+
+**Definitions used for every count here** *(corrected after referee report, 20 Dec 2026)*. A line on m dots is *stuck* if no single leaf peels
+from it (lifting any one leaf out and closing the gap never gives a graceful line). Every count is **per size m**,
+over all graceful lines on exactly m dots, mirror images counted separately (no reduction to mirror classes). With
+these definitions `stuck.py` gives stuck counts 0, 0, 2, 4, 30, 166, 1110, 7558 for m = 3..10, and the leaf-pair
+count 218,864 is the number of unordered pairs of leaves over the 23,576 lines on exactly m = 10 dots (111,410
+leaves at m = 10). Referee tree_A reported stuck counts 2, 6, 36, 202, 1312, 8870 for m = 5..10, 132,526 leaves
+"at m = 10" and 298,544 pairs. The stuck and leaf numbers are the same data counted **cumulatively** over all sizes
+up to m: 2 = 0+0+2, 6 = 2+4, 36 = 6+30, 202 = 36+166, 1312 = 202+1110, 8870 = 1312+7558, and
+132,526 = 2 + 4 + 10 + 34 + 124 + 582 + 2944 + 17,416 + 111,410 (leaves on m = 2..10). The cumulative pair count by
+the same definition is 255,297 (m = 2..10), not 298,544; that last number was not reproduced here and its definition
+is unknown. Mirror classes are not the cause (stuck mirror classes are 1, 2, 15, 83, 555 for m = 5..9).
 
 ## 1. Results
 
@@ -26,7 +40,10 @@ target d1 can only come from d1+1 with k = 1, or from d1+2 with k = 2, and in th
 target d1+1, i.e. k = 0; repeat from the next free target. This gives the block word up to d2−1. The lengths
 above d2 then face targets d2−1..m−3, one each, and the same forcing gives k = 2 for each. Conversely the
 conditions give distinct shrunk lengths 1..m−3. Status: Observation (argument written here, not refereed;
-0 disagreements with the direct test over all 218,864 leaf pairs of all lines m ≤ 10, `rulecheck.py`).
+0 disagreements with the direct test over every leaf pair of every line on m = 4..10 dots, 218,864 pairs at
+m = 10 alone, `rulecheck.py`). *(corrected after referee report, 20 Dec 2026)* The earlier wording "all 218,864 leaf pairs of all lines m ≤ 10" gave the
+m = 10 count as if it were the total. Two referees, no gap found in the argument (tree_A, tree_B; written out in
+[`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md) T4).
 The monotone version (every middle bracket over exactly one slot) is wrong from m = 7 (14 pairs; `dblrule.py`,
 `dblexc.py`).
 
@@ -35,9 +52,15 @@ The monotone version (every middle bracket over exactly one slot) is wrong from 
   e(short leaf) = −t − [long leaf's bracket misses x1],   e(long leaf) = t + [short leaf's bracket passes over x2].
 So e1 ≤ 0 ≤ e2 and e1 + e2 ∈ {−1, 0, 1}. Single peels need t = 0 and the indicator conditions; the two-leaf
 peel only counts crossings and does not care which of the two slots a middle bracket covers. Every two-leaf
-peel of a stuck line has t ≥ 1, or t = 0 with both indicators 1 (each leaf bracket "interlocked" with the other
-leaf's slot); counts in `tdist.py` (m = 10: 862 of the second kind, 6,346 of the first). Status: the formula
-follows from (b) by counting (not refereed); Observation for the dichotomy (all stuck lines m ≤ 10).
+peel of a stuck line has t ≥ 1, or t = 0 with both indicators 1, that is: the long leaf's bracket misses x1 **and**
+the short leaf's bracket passes over x2. *(corrected after referee report, 20 Dec 2026)* The earlier gloss "(each leaf bracket 'interlocked' with the
+other leaf's slot)" was wrong: with both indicators 1 only the short leaf's bracket covers the other leaf's slot;
+the long leaf's bracket misses x1. Counts in `tdist.py` (m = 10: 862 of the second kind, 6,346 of the first).
+Status: the formula follows from (b) by counting; two referees, no gap found (tree_A, tree_B). The dichotomy has a
+short proof, written independently by both referees: if t = 0 and the long bracket passes over x1, the short leaf
+peels alone by the bracket rule; if t = 0 and the short bracket misses x2, the long leaf peels alone; a stuck line
+allows neither ([`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md) T5b; status there: argument written by both
+referees independently). The counts 862 and 6,346 remain Observations (all stuck lines m ≤ 10).
 
 **(d) The lab: the stuck 5-path line** 0-3, 0-4, 1-2, 2-4 (path 1-2-4-0-3). Leaf at slot 1 has d = 1, c = 2,
 e = −1: bracket [2,4] (length 2) should pass over it and does not. Leaf at slot 3 has d = 3, c = 2, e = +1:

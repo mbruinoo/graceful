@@ -3,15 +3,18 @@
 **Result.** The fractional form of Conjecture G is **Proved**: every nonincreasing graphical sequence is the degree
 vector of a *fractional* shift-closed graph (weights in [0,1], nonincreasing along each diagonal). The proof is
 three lines. It combines the classical vertex theorem for the polytope of degree partitions with §2a of
-[`GRAPHICAL.md`](GRAPHICAL.md). So the LP relaxation is feasible exactly on the Erdős–Gallai sequences, and every
-Farkas obstruction to the LP is an Erdős–Gallai inequality. What is left of Conjecture G is integrality alone, and two
+[`GRAPHICAL.md`](GRAPHICAL.md). So on nonincreasing integer sequences with even sum, the LP relaxation is feasible
+exactly on the Erdős–Gallai sequences, and a nonincreasing b is LP-infeasible exactly when some Erdős–Gallai
+inequality fails. *(corrected after referee report, 20 Dec 2026)* The earlier wording dropped "with even sum" (without it the claim is false: b = (1,1,1),
+M = 3, has odd sum but the triangle with weights ½ realises it fractionally) and said "every Farkas obstruction is
+an Erdős–Gallai inequality", which is more than is shown: not every certificate vector w is an EG normal. What is left of Conjecture G is integrality alone, and two
 simple integrality routes are dead:
 * the fibre polytope of a fixed b has fractional vertices (smallest: b = 2,2,2,2);
 * the rod polytope fails the integer decomposition property off the chamber (smallest: (2,1,2,1)).
 
 So any rounding argument has to use sortedness. **Proved**: explicit realisations of every k-regular and every
 near-regular sequence k^a (k−1)^{M−a}. Counterexample hunt with an exact CP-SAT solver: 0 infeasible instances
-(tally in §4). Nothing here has been refereed. Notation as in [`GRAPHICAL.md`](GRAPHICAL.md) §1.
+(tally in §4). Theorem F, its corollaries and Lemma R were refereed on 20 Dec 2026 by graph_A and graph_B; see [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md), G5a–G5c. The rest has not been refereed. *(corrected after referee report, 20 Dec 2026)* Notation as in [`GRAPHICAL.md`](GRAPHICAL.md) §1.
 
 ## 1. The rod polytope
 
@@ -64,8 +67,13 @@ shape, so each diagonal is a prefix. Averaging prefixes gives a monotone profile
   and even sum, M ≤ 9 (4,361 graphical out of 12,190 at M = 9; `lp.py scan M`). LP-feasible and Erdős–Gallai
   agree on every one.
 * Farkas: the LP is infeasible exactly when some w satisfies w·b > Σ_d max(0, max_ℓ w·g_{d,ℓ}). On nonincreasing
-  integer b, such a certificate exists exactly when an Erdős–Gallai inequality fails. So **every Hall/Farkas cut of
-  the rod LP on the chamber is an EG inequality**, which is the first half of the brief's proof plan. The second
+  integer b with even sum, such a certificate exists exactly when an Erdős–Gallai inequality fails. So **on the
+  chamber, a Farkas certificate exists exactly when some EG inequality fails** *(corrected after referee report, 20 Dec 2026)*; this does not say
+  that each certificate w is itself an EG inequality (the earlier wording "every Hall/Farkas cut of the rod LP on
+  the chamber is an EG inequality" claimed that). This is the first half of the brief's proof plan.
+  Both referees note that ⇒ needs only *validity* of the EG inequalities on D_M, not Koren's facet theorem: with
+  A = the first k vertices, B = {i > k : b_i ≥ k}, C = the rest, Σ_A b − Σ_C b ≤ k(k−1) + k|B| holds for every
+  degree sequence (count edges at A), hence on D_M ⊇ Q_M, and at b it is the k-th EG inequality. The second
   half, integrality, is false for F_b (§1). It is the whole content of Conjecture G.
 
 **Real points of the chamber.** The vertices of D_M ∩ C, a polytope cut out by the prefix-minus-suffix Koren
@@ -146,15 +154,30 @@ The diagonals used are distinct. ∎
 In brackets: ⌊k/2⌋ pairs of complementary full rails, plus the nested matching of
 [`GRAPHICAL.md`](GRAPHICAL.md) §3 when k is odd.
 
-**Lemma R2 (construction; Proved in the case split below; machine-checked M ≤ 40, 10,699 sequences, `nearreg.py 40`).**
+**Lemma R2 (construction; Proved in the case split below, as corrected; machine-checked M ≤ 60, 36,049 sequences, `nearreg.py 60`).**
 Let b = k^a (k−1)^{M−a} with 0 < a < M be graphical. The sum (k−1)M + a is even.
 
 * If (k−1)M is even, then a is even. Take a (k−1)-regular circulant avoiding the difference a/2 (and M − a/2), and
   add the rod t_{a/2} = a/2. That rod is a perfect matching on vertices 0..a−1, edges (i, i+a/2), so it raises
   exactly the first a degrees by one. The circulant needs ⌊(k−1)/2⌋ half-differences from [1, (M−1)/2] other than
-  a/2. These exist unless ⌊(k−1)/2⌋ = ⌊(M−1)/2⌋, which forces k ≥ M−2.
-* If (k−1)M is odd, or k ≥ M−2, apply complement-reversal ([`GRAPHICAL.md`](GRAPHICAL.md) §2c), t_d ↦ M−d−t_d.
-  It sends b to (M−k)^{M−a} (M−k−1)^a, whose parameters fall in the first case. ∎
+  a/2. These exist unless k = M−1 with M even (then ⌊(k−1)/2⌋ = ⌊(M−1)/2⌋ and the only half-differences are
+  used up; when M is odd the matching is not needed and a/2 can always be avoided).
+* Otherwise, that is if (k−1)M is odd, or k = M−1 with M even, apply complement-reversal
+  ([`GRAPHICAL.md`](GRAPHICAL.md) §2c), t_d ↦ M−d−t_d, once. It sends b to b' = (k')^{a'} (k'−1)^{M−a'} with
+  k' = M−k, a' = M−a, which falls in the first case:
+  * (k−1)M odd means M odd and k even, so k' = M−k is odd, (k'−1)M is even, and k' ≤ M−2 (k ≥ 2), so case 1
+    applies to b';
+  * k = M−1 with M even gives k' = 1, and a is even by parity, so a' is even; case 1 applies with the empty
+    0-regular circulant plus the rod t_{a'/2} = a'/2 (M = 2 has no instance). ∎
+
+*(Corrected after referee report, 20 Dec 2026.)* The earlier split sent "(k−1)M odd, or k ≥ M−2" to
+complement-reversal and claimed the image falls in the first case. That routing is circular when M is odd and
+k = M−2: the image has k' = 2 and (k'−1)M = M odd, so it is sent back. Smallest instance M = 3, b = (1,1,0); next
+M = 5, b = (3,3,2,2,2), which case 1 realises directly (the pentagram, diagonals 2 and 3 full, plus the edge (0,1)).
+Both referees found this (graph_A, graph_B). `nearreg.py` never followed the written routing: it tries case 1
+first and applies complement-reversal once, to case 1, only when the circulant does not exist; that is the split
+written above. Re-run 20 Dec 2026: `python3 nearreg.py 40` gives 10,699 sequences, 0 failures; `python3 nearreg.py 60`
+gives 36,049 sequences, 0 failures.
 
 The script builds every case M ≤ 40 and recomputes degrees: 0 failures. These were the families hardest for greedy
 rules (GRAPHICAL.md §5.1). They are now explicit, and in each one every rail is either empty, full, or a single

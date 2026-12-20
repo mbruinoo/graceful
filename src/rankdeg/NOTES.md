@@ -15,17 +15,24 @@ Setting and words as in `../stuckwhy/NOTES.md` and FINDINGS rows 26, 30, 44. A l
 one bracket of each length 1..K-1. M = K-1. δ_i = degree of the dot at slot i. Gap j lies between slots j and j+1.
 c(j) = brackets over gap j. R_j = brackets lying wholly right of gap j.
 "Bracket vector" = one bracket of each length, any starts, not necessarily a tree (the paper's object).
-Nothing here has been refereed.
+§1a and §1b were refereed on 20 Dec 2026 by graph_A and graph_B (results in [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md), G1, G2); the rest has not been refereed. *(corrected after referee report, 20 Dec 2026)*
 
 ## 1. The algebra (task 1)
 
 **(1a) T1 in crossing counts.** b_j = Σ_{i>j} (δ_i − 1) counts the bracket ends right of gap j, minus the dots
-there: b_j = (2R_j + c(j)) − (M − j). Brackets of length > j all end right of gap j, so equally
-b_j = R_j + #{brackets over gap j with length ≤ j}. That is the degree of vertex j in the paper's auxiliary graph
+there: b_j = (2R_j + c(j)) − (M − j). The M − j brackets of length > j all end right of gap j, so
+b_j = R_j + #{brackets of length ≤ j whose right end is right of gap j} (crossing the gap or lying wholly right
+of it). *(Corrected after referee report, 20 Dec 2026: this line used to say "brackets over gap j with length
+≤ j", which is false; smallest counterexample the star line 2–3, 1–3, 0–3 at j = 1, where b_1 = 2 but that form
+gives 1. Both referees found it; see [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md) G1.)*
+That is the degree of vertex j in the paper's auxiliary graph
 H (edges (i, i+d) for i < a_d): the first term counts edges (j, j+d) (they need a_d > j, i.e. the bracket lies wholly
-right of the gap), the second counts edges (j−d, j) (they need a_d > j−d with d ≤ j, i.e. the bracket crosses the
-gap). Brackets of distinct lengths give distinct pairs, so H is simple. **Proved** (this counting is the whole
-argument; not refereed). So T1 holds, and the EG inequality on b is necessary.
+right of the gap), the second counts edges (j−d, j) (they need a_d > j−d with d ≤ j, i.e. the bracket's right end
+a_d + d is right of the gap; it may cross the gap or lie wholly right). *(Corrected after referee report, 20 Dec
+2026: this used to say "i.e. the bracket crosses the gap"; the two slips cancelled, so T1 stood but the argument
+did not.)* Brackets of distinct lengths give distinct pairs, so H is simple. Two referees, no gap found in this
+corrected form ([`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md) G1, G2); before the correction the written
+argument had a gap (graph_B: GAP, repaired; graph_A: the equivalent form FALSE, T1 itself NO GAP FOUND). So T1 holds, and the EG inequality on b is necessary.
 Also: H is closed under (i, j) → (i−1, j−1), and every graph on 0..M−1 closed under that shift is the H of exactly
 one bracket vector (a_d = number of edges of difference d). Bracket vectors on K dots are in one-to-one
 correspondence with shift-closed graphs on M vertices (M! of each).
@@ -33,7 +40,7 @@ correspondence with shift-closed graphs on M vertices (M! of each).
 **(1b) The EG parity clause is the charge mod 2.** For any M brackets on slots 0..M, Σ_j b_j = Σ_i i·δ_i − M(M+1)/2
 = Σ (left+right ends) − M(M+1)/2 ≡ Σ lengths − M(M+1)/2 (mod 2). Insert a leaf into gap g of a graceful line on
 m+1 dots, with k old brackets over the gap and leaf bracket d. The new lengths sum to (1 + … + m) + k + d, while the
-target is 1 + … + (m+1). So Σ b' ≡ k + d − (m+1) = e (mod 2). **Proved** (not refereed). Rosa's parity condition,
+target is 1 + … + (m+1). So Σ b' ≡ k + d − (m+1) = e (mod 2). **Proved** (two referees, no gap found; [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md) G1c). Rosa's parity condition,
 read off locally at the insertion gap, is the charge's parity. Checked: 0 mismatches over every insert, n ≤ 10.
 
 **(1c) How the insert profile moves.** Inserting a leaf at gap g with parent at new slot p duplicates the entry

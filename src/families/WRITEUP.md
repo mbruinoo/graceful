@@ -15,7 +15,7 @@ in `src/peelcore/table_D_ab_L.txt` (a, b ≤ 4, L ≤ 24) every case with L ≡ 
 predicts. All cases with seed > 2 have L ≡ 1 or 2; the 20-dot tree D(1,2) with path 14 (seed 12, row 34) now has a
 chain with one D step.
 
-Status of 1–3: **Observation** with a complete argument written below, not refereed. The chains were also replayed by
+Status of 1–3: **Observation** with a complete argument written below; sections 1–3 and 6 were refereed on 20 Dec 2026 by tree_A and tree_B, two referees, no gap found (see [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md), T6a–T6e; small repairs marked below). *(corrected after referee report, 20 Dec 2026)* The chains were also replayed by
 an independent checker (`check.py`, no shared code with the constructions) and by `src/peelreplay/replay.py`.
 Literature: caterpillars are classically graceful (Rosa 1967). The lines that family 1 produces are the usual
 caterpillar labellings; the new content here is only the explicit insert chain. I did not search the literature on
@@ -33,7 +33,7 @@ line [s_1, y], where y is a leaf of s_1. Then do runs R_1, …, R_r, where run R
 * odd i: the new vertex goes on the **top** slot and hangs on the vertex at slot 0;
 * even i: the new vertex goes on slot 0 and hangs on the vertex at the top slot.
 
-The last vertex of run R_i is s_{i+1}; every other vertex is a leaf.
+For i < r the last vertex of run R_i is s_{i+1}; the last vertex of R_r, and every other vertex, is a leaf. *(corrected after referee report, 20 Dec 2026)*
 
 **Why it is graceful.** In a graceful line on m dots, putting a new dot at the top and joining it to slot 0 makes a
 bracket of length m. The old brackets do not move. Putting it at slot 0 and joining it to the top shifts every old dot
@@ -43,7 +43,10 @@ the side switches, the vertex at the opposite end is the last one added, s_{i+1}
 with spine degrees d_1..d_r.
 
 **Converse (end inserts build only caterpillars).** After any end insert, the two end dots are the new vertex v and
-its parent t. The next insert therefore hangs on t or on v. So the sequence of distinct parents t_1, t_2, … is a path
+its parent t. (Reason: the new line has a bracket of the new top length, which must join slot 0 to the top slot; the
+new dot v is a leaf on an end slot, so by the corollary of the bracket rule its bracket is that longest one, and its
+parent sits on the other end.) *(corrected after referee report, 20 Dec 2026)* Here "inserts" means single inserts: a two-leaf step with both new dots on
+end slots is impossible, because the longest bracket would join the two new leaves. The next insert therefore hangs on t or on v. So the sequence of distinct parents t_1, t_2, … is a path
 (each new parent is a child of the previous one), and every vertex that never becomes a parent is a leaf. The tree is
 a caterpillar. This is why the first non-caterpillar (the spider with legs 2, 2, 2 on 7 dots) needs an inner insert.
 
@@ -82,8 +85,11 @@ x_t..x_1 on slots g..g+t−1; then the rest of the zigzag, shifted right by t. T
   so their lengths are M−1−i+t, which is g+t, …, 3g−2+t.
 * q_i q_{i+1} with i ≥ 2g−1 (entirely to the right of the block): M−1−i, which is 1, …, g−1.
 
-Together these are exactly 1..3g−2+t, and the line has M+t = 3g−1+t dots. (Here g ≥ 2 because L ≥ 3, and
-2g ≤ M−1, so the left and right halves are as described.)
+Together these are exactly 1..3g−2+t, and the line has M+t = 3g−1+t dots. (Here g ≥ 2 when L ≥ 3, and
+2g ≤ M−1, so the left and right halves are as described. L = 0 (g = 1) is also covered: the same count works with
+the last range empty, and T(a,b,0) is a caterpillar anyway; the earlier text said "g ≥ 2 because L ≥ 3" and so
+silently left out L = 0. *(corrected after referee report, 20 Dec 2026)* If building the zigzag from p_L lands A on the top slot rather than slot 0,
+mirror the whole chain; nothing else changes.)
 
 **Steps 3–4** are end inserts: A–w is the longest bracket, so w is on the top slot. B on slot 0 joined to w is a new
 longest bracket. Each y on the top slot joined to B (still on slot 0) is again a new longest bracket.
@@ -119,7 +125,8 @@ The brackets are:
 * Path brackets with i ≥ 2g−1 jump over neither: lengths 1, …, M−2g, which is 1, …, g−2.
 
 The union is exactly 1..3g−2+2t, on M+1+2t = 3g−1+2t dots. (Here g ≥ 2 because L ≥ 2. Every right-half dot q_{2j+1}
-is to the right of both blocks because its index is at most 3g−3 ≤ 4g−5.) Step 4 is end inserts on B, as in
+is to the right of both blocks: q_{2j+1} sits on slot M − j, which is at least 3g/2 and so at least g + 1 for g ≥ 2.
+*(corrected after referee report, 20 Dec 2026)* The earlier reason, "its index is at most 3g−3 ≤ 4g−5", was obscure.) Step 4 is end inserts on B, as in
 section 2.
 
 **Checked:** the same ranges as section 2, all clean. Replayed by `replay.py`: T(2,2,2), T(5,2,5), T(1,2,14) (the
@@ -159,13 +166,18 @@ results that a path may be attached at a vertex labelled 0 (not checked against 
 slot hung on w, then p_2 on slot 0 hung on p_1, p_3 on the top hung on p_2, and so on. Each step is an end insert
 whose new bracket joins the two ends, so it is the new longest length and the old lengths do not change (section 1).
 So the tree S + path w–p_1–…–p_L has a graceful line for every L, and a chain if S has one in which w stays on an end.
+(Referee tree_B: it is enough that w is on an end in S's final line; "stays on an end" asks for more than is needed.
+*(corrected after referee report, 20 Dec 2026)*)
 (Read backwards: in the final line every path bracket passes over the whole block S, which sits in the middle of
 the zigzag, adjacent to p_1.)
 
 **Case a = b.** Start with the line [w, A]. Insert B on slot 1 (line w B A). For t = 1..a, one D step: x_t on slot 1
 (hung on A) and y_t on slot t+2 (hung on B). After t steps the line is
 
-> w · x_t … x_1 · B · y_1 … y_t · A  (slots 0, 1..t, t+1, t+2..2t+1, 2t+2).
+> w · x_t … x_1 · B · y_t … y_1 · A  (slots 0, 1..t, t+1, t+2..2t+1, 2t+2).
+
+*(corrected after referee report, 20 Dec 2026)*: the display used to read y_1 … y_t; inserting y_t on slot t+2 puts it next to B, so the order is
+y_t … y_1. The leaves are interchangeable and the lengths below are unaffected.
 
 Brackets: B–y on 1..t; w–B = t+1; A–x on (2t+2) − (1..t) = t+2..2t+1; w–A = 2t+2. That is exactly 1..2t+2 on
 2t+3 dots.

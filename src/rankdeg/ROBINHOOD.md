@@ -23,7 +23,7 @@
 
 The exact remaining gap is in §6. Setting and notation: [`GRAPHICAL.md`](GRAPHICAL.md). Vertices 0..M−1. Diagonal d
 holds the edges (0,d), …, (t_d−1, t_d−1+d). Its **top edge** is (t_d−1, t_d−1+d), present when t_d ≥ 1. Its
-**next edge** is (t_d, t_d+d), present when t_d + d ≤ M−1. Nothing here has been refereed.
+**next edge** is (t_d, t_d+d), present when t_d + d ≤ M−1. §1 and §2 (swings, drop identity, big-gap corollary, circulants) were refereed on 20 Dec 2026 by graph_A and graph_B; see [`tools/meet/PROOFS.md`](../../tools/meet/PROOFS.md), G4a–G4d. The rest has not been refereed. *(corrected after referee report, 20 Dec 2026)*
 
 ## 1. Swings: the complete list of one-exchange Robin Hood moves (Proved)
 
@@ -47,7 +47,11 @@ no-op. So the list is complete.
 be the next edge of its diagonal |j−w|. Here w ∉ {i, j} and |i−w| ≠ |j−w|.
 
 **Corollary (Proved).** No exchange of two rods keeps every degree fixed. If both cancellations happened, then
-either d = e, or the added and removed edges would coincide. So any degree-preserving move changes at least three
+either d = e, or the added and removed edges would coincide. This covers unit exchanges; for a change
+t_d += s, t_e −= s with s ≥ 2 use generating polynomials: the added block contributes
+z^x(1 + z^d)(1 + z + … + z^{s−1}) to the degree polynomial and the removed block z^y(1 + z^e)(1 + z + … + z^{s−1}).
+Equality cancels to z^x(1 + z^d) = z^y(1 + z^e), so x = y and d = e. Changes of unequal size on two rods alter the
+degree sum. *(corrected after referee report, 20 Dec 2026)* So any degree-preserving move changes at least three
 rods (L1 ≥ 4). The simplest such move is two swings p → q and q → p.
 
 `rh.cpp` uses exactly this test. Over covers at M = 9, the usable pivots lie only left of i in 4,234 transfers, only right of j in 4,234, and only
@@ -102,7 +106,8 @@ edge. The regular and near-regular sequences are frozen, and every failure in §
 **Regular sequences are realised (Proved; circulant folklore).** For 1 ≤ d < M/2, filling diagonals d and M−d
 completely gives a 2-regular graph: vertex v gets [v ≥ d] + [v ≤ d−1] + [v ≤ M−1−d] + [v ≥ M−d] = 2. For even M,
 diagonal M/2 filled to t = M/2 gives a perfect matching. Unions over distinct d realise every k-regular sequence
-k^M with kM even. So the bottom of the majorisation order, like the top ([`GRAPHICAL.md`](GRAPHICAL.md) §2a), is
+k^M with kM even and 0 ≤ k ≤ M−1 (the bound k ≤ M−1 is needed for ⌊k/2⌋ pairs, plus the matching when k is odd, to
+fit on distinct diagonals below M/2; [`POLY.md`](POLY.md) Lemma R1 states it). *(corrected after referee report, 20 Dec 2026)* So the bottom of the majorisation order, like the top ([`GRAPHICAL.md`](GRAPHICAL.md) §2a), is
 explicit.
 
 ## 3. The wall for local surgery (Fails)
