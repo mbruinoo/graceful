@@ -40,7 +40,7 @@ So a graceful shift usually exists (about three in four stranded lines at 13 dot
 | (f) peel, up to 2 | 1293, 1.00, 0.88 | 84, 3.12, 1.96 | 42, 5.86, 6.35 |
 | (f) peel, up to 3 | 1294, 1.00, 1.05 | 84, 3.12, 4.50 | 46, 6.20, 13.70 |
 
-The (c) margins are two points I tried, not a sweep. Peel is not a repair in the sense of the brief: it undoes a placed leaf and so changes the dot count; it is a one-leaf retreat chosen by the score, and is a weak form of backtracking. It is listed for comparison only. In (c), the 13-dot gain from 1284 to 1288 comes with 17 fewer failures elsewhere unchanged; the hard family and random sets do not improve (81, 32).
+The (c) margins are two points I tried, not a sweep. Peel is not a repair in the sense of the brief: it undoes a placed leaf and so changes the dot count; it is a one-leaf retreat chosen by the score, and is a weak form of backtracking. It is listed for comparison only. In (c) the x2 margin gains 4 trees at 13 dots (1284 to 1288) and 1 in the hard family (81), none on random (32); the x1.25 margin gains none at 13 dots and hard, 1 on random.
 
 ## Verification
 `verify.py` is an independent replay (a check of each step like `../peelreplay/replay.py`, extended with repair steps; it also checks that each repair is of its stated type). Verified clean, every intermediate line graceful and an induced tree: 30 random-tree chains each for shift 3, block 2 (also 30 hard), peel 1, flip 1, and anytime shift x1.25, and 100 chains each at 13 dots for block 2 and anytime shift x1.25. Each run includes both built and failed chains (the claimed end length was compared with the replayed one).
