@@ -78,3 +78,9 @@ of (T, w), w <> v carrying a leaf, get a universal line of T + leaf this way.
 Actual (12): 0 violations on 130,474 steps to 12 dots; 1,083 of 1,135 (T, w) at 12 (95 %).
 ## 13. Random trees with two spares, 16 and 17 dots, every line (fam). Expected: all have a universal line.
 (beam.cpp, the first version of section 8, was removed; climbbig.cpp replaces it.) Second run of climbbig at 30 (25 s, wider beam): 19 of 20. K = 3 plain at 13: 4 failures.
+## 14. Two fixed ends (after the helm session's two-end form): trees rooted at an edge v - u, v on slot 0, u on the last slot, all moves strictly inside
+IU = a line from which every leaf orbit other than v's spares and u peels last without moving u. j = spares of v, u included if it is one.
+Which u work for j >= 2? Expected: u = a spare fails by 9; u = the child with the largest branch holds to 11; every non-spare u fails by 9;
+some u always works (it must, almost: only pairs using u itself are lost). A1 with both ends fixed fails by 7.
+Actual: "for no u at all" holds (0 failures); u a spare fails at 9 and 13 only (1, 3 trees: exactly the j = 1 failures of section 7 with a spare added, a
+cross-check); u the largest branch fails at 8, every non-spare u at 8. A1 with both ends fixed fails at 7 and gets worse.
