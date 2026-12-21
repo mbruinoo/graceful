@@ -1,0 +1,23 @@
+"""Open triples (L = 1 mod 3, a, b >= 1, |a-b| odd or >= 4) covered by families1 (R3, R4, F1) or by the two-port
+bases of gen2.py.  Usage: python3 coverage2.py AMAX LMAX  (counts triples with a, b <= AMAX, both orders)"""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'families1'))
+from gen import chain_lines
+import gen2
+def old(a, b, L): return chain_lines(a, b, L) is not None or chain_lines(b, a, L) is not None
+def new(a, b, L):
+    bs = gen2.base(L)
+    if bs is None: return False
+    _, a0, b0 = bs
+    return (a >= a0 and b >= b0) or (b >= a0 and a >= b0)
+if __name__ == "__main__":
+    AM, LM = int(sys.argv[1]), int(sys.argv[2]); tot = c_old = c_any = 0; miss = {}
+    for L in range(1, LM + 1, 3):
+        for a in range(1, AM + 1):
+            for b in range(1, AM + 1):
+                if not gen2.is_open(a, b, L): continue
+                tot += 1; o = old(a, b, L); c_old += o
+                if o or new(a, b, L): c_any += 1
+                else: miss.setdefault(L, []).append((a, b))
+    print("open: %d; families1: %d; families1 + two-port bases: %d; uncovered: %d" % (tot, c_old, c_any, tot - c_any))
+    for L in miss: print("  L=%d (mod 12: %d, mod 60: %d): %d uncovered, first %s" % (L, L % 12, L % 60, len(miss[L]), miss[L][:8]))
