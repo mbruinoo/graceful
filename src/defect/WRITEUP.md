@@ -97,5 +97,5 @@ vertices (target 13); our near-miss move rescues every tree to 16 dots (README Â
 The donor 12, 24, 03, 04 is our stuck 5-path line (FINDINGS row 47). With the new leaf on vertex 2, **every** insertion
 gives a line with defect exactly 1 (one length doubled, one missing), for s = 0..4 padding leaves. The least number of
 label swaps from such a line to a graceful line of the target is 2 at every gap when s = 0, so his two transpositions
-are optimal there; for s = 1..4 half the gaps need one swap and half need two. This is the cancellation question of
+are optimal there; for s = 1..4 exactly four gaps (1, 2, 4, 6) need one swap and the other s + 2 gaps need two. This is the cancellation question of
 Part B in its smallest instance.
