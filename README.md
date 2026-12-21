@@ -5598,8 +5598,8 @@ Checked by computer only, or not kept:
 * The hypothesis this served, "every rooted tree whose root v has at least two leaf children has a par-universal
   line with v on slot 0, class A", **fails**. It is true for all rooted trees on n ≤ 15 (worker's count, 12,486 at
   15, for the up-to-symmetry form); the smallest known counterexample has 17 dots (16 was not searched in full):
-  `(()()((((((())(()(()()()()))))))))`, v with two leaf children and a stem of 5 edges to a dot carrying one dot
-  with one leaf and one dot with five leaves. It has 3,497 graceful lines with v on slot 0, 50 of them buildable,
+  `(()()((((((())(()(()()()()))))))))`, v with two leaf children and a stem of 5 edges to a dot c; c carries a dot
+  with one leaf, and a dot d with one leaf and a child that has four leaves. It has 3,497 graceful lines with v on slot 0, 50 of them buildable,
   none universal or par-universal; the best serves 2 of the 3 leaf-carrying dots
   ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §9, confirmed by the worker's separate code; ledger rows
   77, 78). With three leaf children on v it fails at 18 dots; four to seven repair this tree. With one leaf child
