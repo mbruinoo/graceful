@@ -5602,8 +5602,12 @@ Checked by computer only, or not kept:
 * "Two-leaf moves cannot be avoided in a universal line of the two-short-legs trees" **fails** on the same 7-dot
   line; it is true for par-universal lines.
 * The hypothesis this served, "every rooted tree whose root v has at least two leaf children has a par-universal
-  line with v on slot 0, class A", **fails**. It is true for all rooted trees on n ≤ 15 (worker's count, 12,486 at
-  15, for the up-to-symmetry form); the smallest known counterexample has 17 dots (16 was not searched in full):
+  line with v on slot 0, class A", **fails**. In the up-to-symmetry form (every leaf other than v's own is served,
+  leaves exchanged by a symmetry fixing v counting as one) it is true for all rooted trees on n ≤ 15 (worker's
+  count, 12,486 at 15). In the strict form (every leaf-carrying dot) it fails earlier: 1, 2, 3, 7 rooted trees at
+  n = 12, 13, 14, 15, for example v with two leaf children and five legs of length 2 (13 dots, 337 lines, none
+  par-universal; `src/bigpar` early note, ledger row 80, not yet pushed by the worker). For both forms the
+  smallest known counterexample has 17 dots (16 was not searched in full):
   `(()()((((((())(()(()()()()))))))))`, v with two leaf children and a stem of 5 edges to a dot c; c carries a dot
   with one leaf, and a dot d with one leaf and a child that has four leaves. It has 3,497 graceful lines with v on slot 0, 50 of them buildable,
   none universal or par-universal; the best serves 2 of the 3 leaf-carrying dots

@@ -1,0 +1,7 @@
+// e1.cpp: E1 with every leaf allowed (spares too, ends free).  For every (T, v): how many moves down from a universal line of T is the nearest smaller universal line (gap)?   usage: ./e1 MAXN
+#include "bl.h"
+struct R { string t; int j = 0; int gap = 99; };
+int main(int, char** a) { int N = atoi(a[1]); vector<SSet> S(N + 1); seed(S); for (int m = 2; m <= N; m++) { vector<unordered_map<u64, R>> Q(NT);
+    if (m > 2) par([&](int s, int th) { Tr T; vector<int> lf; vector<Pred> P; vector<u8> fl; for (auto& it : S[m].h[s]) { adj(it.first, m, T.AD); u64 h = T.dfsh(0, -1); leaves(T.AD, m, lf); preds(it.first, m, lf, S, P, fl); bool U = isU(T, lf, P); int g = 15; for (u8 f : fl) g = min(g, (f & 1) ? 1 : 1 + (f >> 4)); g = min(g, 15); it.second = 8 | U | g << 4; auto& r = Q[th][h]; if (r.t.empty()) { r.t = T.mstr(0, -1, -1); for (int y : lf) r.j += T.AD[y][0] == 0; } if (U) r.gap = min(r.gap, g); } });
+    for (int i = 1; i < NT; i++) for (auto& q : Q[i]) { auto it = Q[0].find(q.first); if (it == Q[0].end()) Q[0].insert(q); else it->second.gap = min(it->second.gap, q.second.gap); }
+    map<int, long> h; string ex; for (auto& q : Q[0]) if (q.second.j >= 2) { h[q.second.gap]++; if (q.second.gap > 1) ex += " " + q.second.t; } printf("m=%d (T,v) j>=2 by gap (99 = no universal line):", m); for (auto& x : h) printf(" %d:%ld", x.first, x.second); printf("  gap over 1:%s\n", ex.c_str()); fflush(stdout); if (m < N) grow(S, m, N); if (m >= 3) S[m - 2].clear(); } }
