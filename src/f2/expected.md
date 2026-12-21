@@ -22,3 +22,9 @@ I expect it to hold for two and three stars and to be in danger first on many eq
 X1 right (0 differences to b = 18). X2 right: periods 2, 3 and 4 in b. X3 wrong in part: F(2; 1, b), b even, has 4 buildable lines but 1 to 3 more that are not. X4 right, but the direct reason is the middle slot N/2. X5 right for L = 1, wrong from L = 2 on.
 X6 **wrong**: LAST(2) fails at 22 dots, D(5; 1, 11); I had not expected a new kill inside the family. X7 right on 90 small trees. X8 right. X9 wrong at 13 with 2 leaves per dot; with 3 or 4 leaves (not predicted) it stands to 18.
 A slip on the way: `cover.py` first mixed up the two dots of equal depth in hooks with a = 1 and reported H(1; a, 1) as covered; `bases.py`, which reads the shape itself, showed that it is not.
+
+## Second round (two bare legs, request of the coordinator)
+
+**Y1.** v with two spares and bare legs (4, 15), (5, 15): the rest-only-graceful form survives, one line serving both tips. **Y2.** With another root, both spiders and D(5; 1, 11) have many buildable lines, and some root gives a universal one.
+
+Outcome: Y1 right, both tips even come off alone. Y2 right in its main point: another root gives universal buildable lines for all three; "many" was wrong for the leg trees (3 to 22 lines per root). UL was not predicted.

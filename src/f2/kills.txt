@@ -8,3 +8,4 @@ SS2 with one spare	graceful	D(2;2,2) = (()(((()())(()()))))	10	all to 14
 SS3 with one spare	graceful	D(2;4,4) = (()(((()()()())(()()()()))))	14	3 or 4 leaves per dot
 SS3 with two spares, whole line buildable	A	D(5;3,3) = (()()((((((()()())(()()())))))))	16	3 or 4 leaves per dot, to 18; one more at 17, D(6;3,3)
 the two stars never both peel alone, for any stem	graceful	D(2;1,1) = (()()(((())(()))))	9	true for L = 1 (two-stars table)
+UL: some leaf of T sits on slot 0 with every other leaf last (up to symmetry) on one buildable line	A	X(6) = path of 7 dots with two legs of 2 on each end	15	all trees to 13

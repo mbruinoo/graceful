@@ -1,0 +1,15 @@
+// edge N : (i) smallest failure of (d) when |D| >= 3 (slot 0 pinned, class A), both halves; (ii) F(1;1,b), v on ANY slot: does x come off alone / with a leaf; (iii) bold line of F(2;1,b+2) = clone of the one for b
+#include "enum.h"
+Builder B;int m;Line cur;long n1=0,b1=0,n2=0,b2=0;string e1,e2;string str(const Line&L){ostringstream o;for(auto&e:L)o<<e.first<<"-"<<e.second<<" ";return o.str();}
+void test(Line L){norm(L);auto d=degs(L);vector<int> lv;for(int i=1;i<m;i++)if(d[i]==1)lv.push_back(i);vector<vector<int>> C;for(int M=1;M<1<<lv.size();M++){vector<int> D;for(size_t i=0;i<lv.size();i++)if(M>>i&1)D.push_back(lv[i]);if((int)D.size()<m-1&&clean(L,D))C.push_back(D);}
+ bool bl=B.ok(L);for(auto&D:C)if(D.size()>=3){bool irr=true;for(auto&E:C)if(E.size()<D.size()&&includes(D.begin(),D.end(),E.begin(),E.end()))irr=false;if(!irr)continue;vector<int>p,c;Line P=clone(L,D,p,c);
+  if(bl){n1++;if(!B.ok(P)&&!b1++){e1=str(L)+" D";for(int x:D)e1+=" "+to_string(x);}}
+  for(auto&E:C)if(B.ok(take(L,E))){vector<int>F;for(int x:E)F.push_back(p[x]);n2++;if(!B.ok(take(P,F))&&!b2++){e2=str(L)+" D";for(int x:D)e2+=" "+to_string(x);e2+=" E";for(int x:E)e2+=" "+to_string(x);}}}}
+void rec(int d,vector<int> p){if(!d){test(cur);return;}for(int s=0;s+d<m;s++){int a=p[s],q=p[s+d];if(a==q)continue;auto r=p;for(int&z:r)if(z==a)z=q;cur.push_back({s,s+d});rec(d-1,r);cur.pop_back();}}
+int main(int c,char**v){int N=atoi(v[1]);for(m=5;m<=N;m++){vector<int>p(m);iota(p.begin(),p.end(),0);rec(m-1,p);printf("%d dots, irreducible clean sets of >=3: buildable L %ld, clone not buildable %ld (first %s) | L-E buildable %ld, clone-E not %ld (first %s)\n",m,n1,b1,e1.c_str(),n2,b2,e2.c_str());fflush(stdout);}
+ for(int b=2;b<=10;b+=2){Tree t=star(1,1,{1,b});long n=0,hit=0;string ex;int M=b+6;for(int v0=0;v0<M;v0++){Enum E(t);E.cb=[&](const Line&L0,const vector<int>&at){Line L=L0;norm(L);n++;auto d=degs(L);int x=-1;for(int y=0;y<dots(L);y++)if(d[y]==1&&parent(L,y)==at[2])x=y;bool h=graceful(take(L,{x}));for(int y=0;y<dots(L);y++)if(y!=x&&d[y]==1&&graceful(take(L,{x,y})))h=true;if(h&&!hit++)ex=str(L)+" v on "+to_string(at[0])+" x on "+to_string(x);};E.us[v0]=1;E.at[0]=v0;
+   // place from inner 1 on, all slots allowed
+   function<void(int)> pl=[&](int i){if(i==E.k){E.fill(E.m-1);return;}int p=E.at[t.par[i]];for(int s=0;s<E.m;s++){int d=abs(s-p);if(E.us[s]||!d||E.ln[d])continue;E.us[s]=E.ln[d]=1;E.at[i]=s;E.cur.push_back({p,s});pl(i+1);E.cur.pop_back();E.us[s]=E.ln[d]=0;}};pl(1);}
+  printf("F(1;1,%d), v anywhere: %ld lines, x peels on %ld %s\n",b,n,hit,ex.c_str());}
+ auto bold=[](int b){int n=b+7,h=n/2;Line L={{0,2*h},{0,2*h-1},{0,2*h-4},{2,2*h},{2*h-2,2*h},{2,h}};set<int> o={0,2*h,2*h-2,2,h,2*h-1,2*h-4};for(int s=0;s<n;s++)if(!o.count(s))L.push_back({s,2*h-2});norm(L);return L;};
+ int ok=0,bad=0;for(int b=6;b<=100;b+=2){Line L=bold(b);int h=(b+7)/2;vector<int>p,q;bool k=graceful(L)&&clean(L,{h})&&clean(L,{3,h+1})&&clone(L,{3,h+1},p,q)==bold(b+2);k?ok++:bad++;}printf("bold line b=6..100 even: x clean alone, pair (3,h+1) of B clean, and its clone is the bold line for b+2: ok %d bad %d\n",ok,bad);}
