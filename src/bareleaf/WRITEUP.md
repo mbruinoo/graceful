@@ -15,7 +15,7 @@
    it, a first leaf on w goes in there and no peel is lost. At 13 dots 31 % of all (S, v, w) with two spares have a universal line with a throat beside w.
 6. **No sharper property closes the induction line by line** (§5), and **no rule for y read from T alone** survives 13 dots (§4).
 
-**Argued** (written here, not refereed): survival rule, nested rule (§2), throat lemma and its corollary (§3), the explicit lines of §8 (their peels; that they can be built is checked for b ≤ 40 only).
+**Argued** (written here; survival rule and throat lemma have one referee so far, [`throat_B`](../../tools/meet/referee/throat_B.md): no gap in the core, two half-lines repaired and now included): survival rule, nested rule (§2), throat lemma and its corollary (§3), the explicit lines of §8 (their peels; that they can be built is checked for b ≤ 40 only).
 **Only checked**: everything else. Expected results, written first, are in [`expected.md`](expected.md).
 
 ---
@@ -46,10 +46,12 @@ T1 is README §24: a leaf peels alone iff every longer bracket passes over it an
 2. By T1, l still peels iff y's bracket passes over l exactly when it is longer than l's.
 3. The brackets over the gap are the longest ones, and y's comes next. So y's is longer than l's iff l's is *not* over the gap. ∎
 
+A leaf that did not peel alone never starts to: T1 for l afterwards contains T1 for l before (clause added by the referee).
+
 **Picture.** Short-bracket leaves must be caught under the new bracket; long-bracket leaves must stay out of it.
 
-**Nested rule.** *If a and b both peel alone and a's bracket is the longer, then a's bracket passes over b and b's does not pass over a* (T1 read twice). So the leaves that peel alone, taken by falling
-bracket length, lie one inside the other. This is why singles cannot do everything: in F(2; 1, 1) no step for either tip is single, and pairs take over.
+**Nested rule.** *If a and b both peel alone and a's bracket is the longer, then a's bracket passes over b and b's does not pass over a* (T1 read twice). So each leaf that peels alone lies under the brackets of all those
+with a longer bracket; the brackets themselves may cross. This is why singles cannot do everything: in F(2; 1, 1) no step for either tip is single, and pairs take over.
 
 **When is a pair needed?** For lengthening a leg, 10 % of the cases to 14 dots have no single universal step (875 of 8,887) and 3.4 % need a partner that is not a spare (306). It is rare when w hangs on v (1.5 %), commoner below
 v (11 %), and commonest when stars with two or more leaves hang beside w (21 % for one star, 6 of 19 for two; `pairmine.py`). **No exact condition on the tree was found.** On the line it is the two rules above.
@@ -66,14 +68,18 @@ does, every pair that peeled together still does, and there is again a throat, b
 2. For a leaf l ≠ w that peeled alone: the gap is under l's bracket, and l is not under y's, which covers nothing. By the survival rule it still peels.
 3. w is never in a true pair: if w is a leaf, the bracket of length 1 ends at w, so it is w's own. All others pass over w, so w peels alone.
 4. Take a true pair p, q. After taking it out every remaining bracket still passes over the gap and w is still beside it, so y can go in there. The result is L⁺ − p − q, which is therefore graceful and buildable. Neither
-   p nor q peels alone from L⁺, by the survival rule. So p, q is a true pair again.
+   p nor q peels alone from L⁺, since neither did from L and a leaf never starts to. So p, q is a true pair again.
 5. The old brackets and y's all pass over the gap between w and y. ∎
 
 **Corollary.** *Call L universal relative to w if every leaf other than the spares can be moved, by a symmetry of (S, v) that fixes w, to one that peels last. If L is so and has a throat beside w, then S with any caterpillar hung on w
-(spine starting at w) has a universal line.* The throat always lies between the last two dots of the spine: put in the leaves of the spine dot first, then its successor. The only thing a throat step can cost is a symmetry
+(spine starting at w) has a universal line.* The throat always lies between the current spine dot and the last dot put in: put in all leaves of the spine dot first, then its successor, and do not go back. The only thing a throat step can cost is a symmetry
 that w had. ∎
 
-Check (`throat 13`): 26,032 throat steps from universal lines, 0 violations; 24,902 stay universal and the other 1,130 all lose a symmetry only. `check.py`, which shares no code, tested all graceful lines to 8 dots, buildable or not: 0 bad.
+So "universal stays universal" is **false** without "relative to w" (smallest 7 dots; 9 with two spares), and *par-universal* does not cure it (8 dots; 9 with two spares): it can be lost exactly when w itself was the leaf that served its
+parent. Exact form and proof: referee report, §4.
+
+Check (`throat 13`): 26,032 throat steps from universal lines, 0 violations; 24,902 stay universal and the other 1,130 all lose a symmetry only, if the rests are asked to be
+graceful; asked to be buildable, the referee counts 24,898 and 1,134. `check.py`, which shares no code, tested all graceful lines to 8 dots, buildable or not: 0 bad.
 
 **How much it covers.** Share of (S, v, w), S with two spares, w any dot but v:
 
