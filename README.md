@@ -5617,3 +5617,42 @@ Checked by computer only, or not kept:
 * Still an **Observation** on that tree and on 800 stars and hooks with two or three leaf children on v, n ≤ 20:
   every leaf is last on *some* buildable line (LAST(2)). On the 17-dot tree there are 114 lines that serve every
   leaf when the rest is only asked to be graceful, not buildable; that form has not been run over all trees.
+
+## 29. What a new leaf spoils, the throat, and the path law
+
+Three statements about a graceful line of a tree (dots on slots 0..m−1, one bracket of each length 1..m−1, the
+brackets forming a tree). Each argument is written in the file cited and was read by two independent referees.
+
+* **Survival rule. Proved** ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §2; referees
+  [`throat_A`](tools/meet/referee/throat_A.md), [`throat_B`](tools/meet/referee/throat_B.md)). Let a leaf y go in
+  at a port of w (§26), and let l ≠ w be a leaf that peeled alone before. Then l still peels alone iff exactly one
+  of these holds: the gap lies under l's bracket; l lies under y's bracket. A leaf that did not peel alone before
+  does not start to.
+* **Throat lemma. Proved** (same file §3; the pairs step and the buildable form as repaired by both referees, the
+  repairs read by a third, [`path_B`](tools/meet/referee/path_B.md) Job 2). A *throat* is a gap that every bracket
+  passes over (such lines are Rosa's α-labelings, 1967). Let L be a buildable line with a throat and w ≠ v a dot
+  beside it. Put a leaf y of w into the throat. Then the new line is graceful and buildable (classes T, N, B, A),
+  y peels alone, every other leaf except w that peeled alone still does, every pair that peeled together still
+  does, and there is again a throat, between w and y.
+* "No peel is lost, so a universal line stays universal" **fails**: 7 dots for universal, 8 dots for par-universal
+  (brackets 0-7 0-6 1-6 3-7 2-5 3-5 4-5, w on slot 4). It can be lost only when w was itself a leaf; it is kept iff
+  every dot other than v carrying a leaf other than w has a leaf other than w that peels last (both referees; the
+  two forms of the condition shown equal by the third).
+* **Path law. Proved** ([`src/mine/PATHLAW.md`](src/mine/PATHLAW.md); referees
+  [`path_A`](tools/meet/referee/path_A.md), [`path_B`](tools/meet/referee/path_B.md)). Take any dot v and hang a
+  bare path on it one dot at a time, each new dot on the one before, each by a sorted-gap insert (§24). Either the
+  path can grow for ever or it stops after at most 2 dots. It grows for ever exactly when v is an end dot, or some
+  gap lies under every bracket and v is one of the two dots of the length-1 bracket. Without "the brackets form a
+  tree" it fails at 4 dots (0-3, 0-2, 2-3). Found by mining the scratch store.
+* **Observation.** Path law: 0 exceptions on every graceful line on m ≤ 14 (73,547,332 lines at 14, referee A's
+  own code) and on random lines to 200 dots (referee B). Throat lemma: 0 violations on 60,358 throat steps,
+  m ≤ 13 (both referees).
+* Consequences in `PATHLAW.md` with no gap found by either referee: a line lacking only one bare path of 3 or
+  more dots can be finished exactly when the path hangs at a special place; a buried dot stays buried in every
+  class; depth bounds 4h ≤ 3r + 2 (3h ≤ 2r + 2 in class T) for live lines.
+* Any fixed bound on the number of placed dots waiting for a branch **fails** in every class, since it bounds the
+  pathwidth of the tree (argument in [`src/mine/WRITEUP.md`](src/mine/WRITEUP.md), no gap found by either referee).
+  "Some class A chain never has more than pathwidth + 1 dots waiting" is true for all trees on n ≤ 15; referee B
+  argues it **fails** on a 70-dot tree of pathwidth 3 by counting (one reader so far).
+* Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
+  repairs the referees'. None was searched for in the literature; no claim of novelty.
