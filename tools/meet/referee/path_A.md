@@ -143,3 +143,75 @@ for s in 1 2 3 4; do ./pathA rnd $s 60 40; ./pathA rnd 1$s 4 120; done
 for s in 21 22 23; do ./pathA common $s 400; done
 python3 legwording.py
 ```
+
+---
+
+# Second job: the two-stars lemma and the one-dot reduction (21 Dec 2026)
+
+**Result.** Both arguments hold. If v carries exactly two stars plus spares, no graceful line lets a leaf of each star peel alone. A line that is good for a
+dot f gives universal lines for every larger number of leaves on f and of spares. One illustration is misdescribed: the example said to have *five* stars has **four**.
+The lemma stops at two stars: with **three** it fails at 12 dots.
+
+| # | claim in [`src/pieces/WRITEUP.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pieces/WRITEUP.md) | verdict |
+|---|---|---|
+| 10 | Two-stars lemma, §4, steps 1–8 | NO GAP FOUND |
+| 11 | "Sharp: with five stars of one leaf it fails at 11 dots", and no other line of that size | the line is right and is the only one; "five" is **FALSE**: it has four stars of one leaf (on slots 1, 5, 6, 10) and two spares (4, 9). GAP REPAIRED by the number |
+| 12 | One-dot reduction, §5, steps 1–4 | NO GAP FOUND; three points written out in §11 |
+| 13 | Last remark of §5: a smallest counterexample to U has no f with two or more leaves for which T minus one of them has an f-good line | NO GAP FOUND (one twin step on that line would give T) |
+
+I did not read any other report on these items. My code is
+[`stars.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_path_A/stars.cpp), from scratch. "Peels alone" is tested by taking the leaf out,
+closing up and looking at the lengths; buildable, universal and f-good are computed from their definitions.
+
+## 9. What I ran
+
+| check | range | exceptions |
+|---|---|---|
+| Two-stars lemma, every graceful line of every such tree | 5 to 19 dots; 68,642 lines at 19, in 25,428 of them exactly one star has a leaf that peels alone | 0 |
+| The same question for any number of stars on v | every line, 7 to 13 dots | fails first at 11 (four stars, 1 line), then 12 (5 lines), 13 (23 lines); all of these have three or more stars and are buildable |
+| One-dot reduction: from every f-good line, three steps (twins on f, with and without a spare in between); after each, universal and f-good tested afresh | every buildable line with 2 or more spares, 6 to 12 dots; at 12, 15,843 pairs (line, f) and 130,638 steps | 0 |
+| Negative control: drop "after which y still peels alone" from (b) | 9 dots | 70 exceptions, so the condition is needed and the test can fail |
+
+My line counts from 7 to 15 dots add up to 13,527, the worker's number. My table of (T, f) with an f-good line at 12 dots is 713 of 737, 255 of 259,
+87 of 90, 32 of 32 for 1 to 4 leaves on f, equal to the worker's.
+
+## 10. The two-stars lemma
+
+* **Step 1** is the hinge: the slots 1..N and the lengths 1..N are each used once, and a neighbour of v uses the same number for both. So the slots left
+  for star leaves are the lengths left for star brackets.
+* **Step 3.** With both u's left of y₂, every dot right of y₂ is a leaf and has one bracket. A bracket over y₂ needs its own such dot, and two brackets cannot share one.
+* **Step 4** uses u₁ ≠ e₁, which holds because v–u₁ and u₁–y₁ are different brackets and so have different lengths.
+* **Step 5.** Neither yᵢ nor eᵢ is the slot of a neighbour of v, since both are in Z. So "x > yᵢ iff x > eᵢ" does clear the whole interval, whichever end is lower.
+* **Step 6** needs both u's right of both y's. This is the first line of step 5.
+* **Steps 7, 8.** In the order of Z, numbered from 0, yᵢ has rank rᵢ and eᵢ has rank z − 1 − rᵢ. Both rank intervals have the centre (z − 1)/2, so one contains the other.
+  On the larger one, slot = rank + constant. Hence y₁ + e₁ = y₂ + e₂, that is u₁ = u₂. The case yᵢ = eᵢ causes no trouble.
+
+**How far it goes.** Two of *three* stars can both be served by single peels, first at 12 dots: 0-11 0-10 2-11 1-9 0-7 0-6 0-5 0-4 3-6 6-8 0-1. The stars sit on slots 1 (leaf 9), 6 (leaves
+3, 8) and 11 (leaf 2). So the word "exactly" in the lemma matters. In all lines found to 13 dots only two stars are served by single peels, never three (**Observation**).
+
+## 11. The one-dot reduction
+
+Three points the text leaves to the reader. None is a gap.
+
+* **"Peels alone" and "peels in a pair" in (b) must mean with the rest buildable**, as (a) says for y. It carries over: L⁺ − l is L − l with a twin beside y, one single insert away from a buildable line. The same holds for L⁺ − p − q.
+* **y is not in the pair.** This is implied by "after which y still peels alone", and the sibling lemma needs it.
+* **Symmetries (step 3).** A symmetry σ of T fixing f moves the leaves of f among themselves. Let it fix y′; it is then a symmetry of the larger tree. If w has no usable leaf of its own but σ(w) has one, that serves w, since leaves on one dot
+  can be exchanged. All leaves of f are served by y for the same reason. This is why the symmetries in (b) must fix f.
+
+A true pair also stays true. If p came to peel alone from L⁺, then y′ would peel alone from L⁺ − p (the order of lengths is kept), so L − p would be graceful already.
+The argument does not need this, because universal allows any pair.
+
+*Dependence.* Claim 12 rests on the sibling lemma of README §28 in its buildable form, which has its own two referees. It adds one step: y peels alone after the pair on the *new* line. That
+is the sibling lemma applied to L − p − q, and I agree with it.
+
+## 12. Not checked
+
+The Observations of `src/pieces` (layers, coverage, depth, F(j; a, b)), its correction to README §28, and the literature.
+
+```sh
+cd tools/meet/referee/work_path_A
+g++ -O2 -march=native -fopenmp -o stars stars.cpp
+for n in $(seq 4 18); do ./stars two $n; done          # n + 1 dots
+for m in $(seq 7 13); do ./stars many $m; done
+for m in $(seq 6 12); do ./stars onedot $m; done; ./stars onedot 9 nopair      # the last is the negative control
+```
