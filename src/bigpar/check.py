@@ -23,21 +23,22 @@ def orbits(v, E):   # dot -> name of its class under the symmetries of (T, v): t
     out = {}
     def walk(x, p, s): out[x] = s + '/' + f(x, p); [walk(y, x, out[x]) for y in A[x] if y != p]
     walk(v, -1, ''); return out
-good = bad = served = total = 0; found = 0
-for f in [a for a in sys.argv[1:] if a != '--orb']:
-    for l in open(f):
-        p = [q.split() for q in l.split('|')]; tag, i, v = p[0][0], p[0][1], int(p[0][2]); E = [tuple(map(int, e.split('-'))) for e in p[1]]; o = [int(x) for x in p[2]]
-        rd = lambda q: [tuple(map(int, s.split('+'))) for s in q]
-        ok = o[0] == v and sorted(o) == list(range(len(E) + 1)) and chain(o, E, rd(p[3][2:]), v)
-        ORB = {}
-        if '--orb' in sys.argv: ORB = orbits(v, E)
-        need = {a if leaf(E, b) else b for a, b in E if (leaf(E, a) or leaf(E, b))} - {v}; need = {ORB.get(w, w) for w in need}; have = set()
-        for q in p[4:]:
-            w, y, z = map(int, q[:3]); S = (y,) if z < 0 else (y, z); have.add(ORB.get(w, w))
-            ok &= leaf(E, y) and any(set(e) == {w, y} for e in E)
-            if z >= 0: ok &= leaf(E, z) and not graceful(*cut(o, E, (y,))) and not graceful(*cut(o, E, (z,)))
-            o2, E2 = cut(o, E, S); ok &= chain(o2, E2, rd(q[4:]), v)
-        ok &= have <= need and (tag != 'FOUND' or have == need); found += tag == 'FOUND'
-        good += ok; bad += not ok; served += len(have); total += len(need)
-        if not ok: print('BAD', f, i)
-print('rows checked', good, 'bad', bad, '; par-universal lines', found, '; dots served', served, 'of', total)
+if __name__ == '__main__':
+  good = bad = served = total = 0; found = 0
+  for f in [a for a in sys.argv[1:] if a != '--orb']:
+      for l in open(f):
+          p = [q.split() for q in l.split('|')]; tag, i, v = p[0][0], p[0][1], int(p[0][2]); E = [tuple(map(int, e.split('-'))) for e in p[1]]; o = [int(x) for x in p[2]]
+          rd = lambda q: [tuple(map(int, s.split('+'))) for s in q]
+          ok = o[0] == v and sorted(o) == list(range(len(E) + 1)) and chain(o, E, rd(p[3][2:]), v)
+          ORB = {}
+          if '--orb' in sys.argv: ORB = orbits(v, E)
+          need = {a if leaf(E, b) else b for a, b in E if (leaf(E, a) or leaf(E, b))} - {v}; need = {ORB.get(w, w) for w in need}; have = set()
+          for q in p[4:]:
+              w, y, z = map(int, q[:3]); S = (y,) if z < 0 else (y, z); have.add(ORB.get(w, w))
+              ok &= leaf(E, y) and any(set(e) == {w, y} for e in E)
+              if z >= 0: ok &= leaf(E, z) and not graceful(*cut(o, E, (y,))) and not graceful(*cut(o, E, (z,)))
+              o2, E2 = cut(o, E, S); ok &= chain(o2, E2, rd(q[4:]), v)
+          ok &= have <= need and (tag != 'FOUND' or have == need); found += tag == 'FOUND'
+          good += ok; bad += not ok; served += len(have); total += len(need)
+          if not ok: print('BAD', f, i)
+  print('rows checked', good, 'bad', bad, '; par-universal lines', found, '; dots served', served, 'of', total)
