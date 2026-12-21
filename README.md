@@ -5551,6 +5551,12 @@ Checked by computer only, or not kept:
   largest remaining demand sits on an end" need not stay one.
 * "The dot of largest demand passes its role only to its own child" **fails** at n = 6 (edges 0-1 0-4 0-5 1-2 1-3:
   the role passes back from child to parent). True version: the role sits on an end dot and moves along tree edges.
+* "Every tree has a class A chain on which, at every line, a dot of largest remaining demand sits on an end"
+  (rule M; true for all trees on n ≤ 17, [`src/opening`](src/opening/WRITEUP.md)) **fails**: smallest known
+  counterexample the spider S(4,12,12), 29 dots, which has class A chains but none obeying M; also S(3,13,13),
+  S(4,9,19), S(5,14,14), S(6,14,14), S(13,18,22). Three-legged spiders to 28 dots all obey M; other trees on
+  18 to 28 dots were not searched in full ([`src/mine/WRITEUP.md`](src/mine/WRITEUP.md); two programs sharing no
+  code exhaust the first two; ledger row 79).
 * **Observation** (the induction candidate this serves, not proved): if v has at least two leaf children, any other
   leaf can be the last dot added with v on its end throughout, class A: all trees on n ≤ 15. With one leaf child
   this **fails** at n = 12.
