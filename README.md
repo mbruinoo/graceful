@@ -5379,7 +5379,7 @@ The two-leaf move is the main session's (`src/attack2/explore/zerolive/zb_live.c
 |---|---|---|
 | T1 | Bracket rule: a leaf with bracket d on slot x peels iff every longer bracket passes over x and no shorter one does. | **Proved** |
 | T2 | Sorted-gap form: a leaf on vertex v fits gap g iff the brackets over g are exactly the k longest and v sits at distance n−k. | **Proved** |
-| T3 | Every double star D(a,b), a, b ≥ 0, with a path of one edge on the middle vertex has a line with a peelable leaf (explicit line). | **Proved** |
+| T3 | For all a, b ≥ 0, the tree with centres A (a leaves) and B (b leaves) joined through w, plus one leaf on w, has an explicit graceful line in which that leaf peels. | **Proved** |
 | T4 | Exact two-leaf peel rule (in-between brackets, read by length, form a word in the blocks "1" and "02"). | **Proved** |
 | T5, T5b | Charge of a leaf, e = c(x) + d − (m−1); a line with no single peel has only nonzero charges, and a two-leaf peel pairs charges with sum in {−1, 0, 1}. | **Proved** |
 | T6a, T6b | The trees built from one edge by inserts at the end slots alone are exactly the caterpillars. | **Proved** (caterpillars graceful: **Classical**, Rosa 1967) |
@@ -5400,5 +5400,5 @@ Still open, with their evidence:
   avoids search is known; fixed orders read from the tree alone **fail** by n = 15.
 * T(a,b,L) with L ≡ 1 (mod 3) and b − a odd or at least 4: no chain found; smallest open case (a,b,L) = (1,2,1).
 
-Caveat on sources: the classical citations inside G3c and G5a (Hakimi; Peled–Srinivasan; Ruch–Gutman; Muirhead)
+Caveat on sources: the classical citations inside G3c and G5a (Hammer–Ibaraki–Simeone; Peled–Srinivasan; Ruch–Gutman; Muirhead; Bhattacharya–Sivasubramanian–Srinivasan in full text)
 were used as stated and not opened by either referee; they are listed at the end of the proofs file.
