@@ -1,0 +1,18 @@
+# rule | smallest counterexample ([ ] marks f where used) | dots | checked to.   Class A, v on slot 0, at least two spares unless stated.
+every tree has a par-universal line (every leaf-bearing dot other than v has a leaf that can be the last one added, no symmetry used) | (()()((())(())(())(()))) | 12 | 12
+bounded leaves: a line of the tree with at most M leaves per dot on which every dot with M leaves has a leaf peeling alone (M = 1) | (()()(())(())) | 7 | 14
+the same, M = 2 | (()()(()())(()())) | 9 | 14
+the same, M = 3 | (()()(()()())(()()())) | 11 | 14
+the same, every M (two equal stars on v; argued for all sizes, two-stars lemma) | (()()(()()()())(()()()())) | 13 | 14
+one fat dot: every (T, f) has a line on which f peels alone and every other leaf-bearing dot is served without spoiling that | (([()](()))()()) | 8 | 13
+the same when f carries at least two leaves | (([()()](()))()()) | 9 | 13
+some universal line loses one leaf from every leaf-bearing dot at once and is universal again | (()()((())(()()))) | 9 | 15
+some universal line loses all its leaves (spares apart) at once and is universal again | (()()((())(()()))) | 9 | 15
+some universal line loses all leaves of one dot and is universal again | (()()((())(()()))) | 9 | 15
+some universal line loses one leaf, or all leaves of one dot, or one leaf per dot, or all leaves, or a proper branch, and is universal again | (()()((())(()()()()))) | 11 | 15
+chain of universal lines by layers of one leaf per dot (Hc) | (()()((())(()()))) | 9 | 13
+chain of universal lines by layers of all leaves (Hd) | (()()((())(()()))) | 9 | 13
+chain of universal lines, each step a leaf, a true pair, a star or a layer (H*) | (()()((())(()()))) | 9 | 14
+H* with at least three spares | (()()()((((((())(()()))))))) | 14 | 14
+chain of universal lines by single leaves and true pairs, at least three spares | (()()()((()())(()()()))) | 12 | 14
+for every S one universal line of S extends to a universal line of every T that is S with new leaves on all its leaves (and perhaps elsewhere) | (()()(()())) | 6 | 13
