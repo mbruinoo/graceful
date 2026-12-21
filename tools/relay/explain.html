@@ -2,17 +2,17 @@
 <style>
 :root{color-scheme:light;--bad:#c82828}
 html{background:#fff}
-body{margin:0;background:#fff;color:#000;font:20px/1.5 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
+body{margin:0;background:#fff;color:#000;font:25px/1.45 "Latin Modern Roman","CMU Serif","Computer Modern Serif","STIX Two Text",Georgia,"Times New Roman",serif}
 a{color:inherit;text-underline-offset:3px}
 #intro{height:330vh}
 #intro .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
 #intro .in{max-width:680px;padding:0 24px}
 h1{font-weight:400;font-size:44px;line-height:1.15;margin:0 0 28px}
-#intro p{margin:0 0 16px;font-size:23px}
+#intro p{margin:0 0 16px;font-size:28px}
 .nw{white-space:nowrap}.keep{position:relative;display:inline-block;white-space:nowrap}
 .q{opacity:0}.q.pre{position:absolute;right:100%;white-space:pre}
 .pm{position:relative}.pm .q{position:absolute;left:0}
-main{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);column-gap:52px}
+main{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);column-gap:52px}
 #steps{padding-bottom:40vh}
 .step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.18;transition:opacity .5s}
 .step.on{opacity:1}
@@ -76,11 +76,11 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 .cn{text-align:center;display:inline-block;width:26px;height:26px;line-height:26px;border:1.5px solid #000;border-radius:50%;font-style:normal;font-size:18px;margin:0 3px;vertical-align:1px}
 #cap a{cursor:pointer;text-decoration:underline}
 @media(max-width:780px){
- body{font-size:18px}h1{font-size:32px}#intro p{font-size:20px}
+ body{font-size:22px}h1{font-size:32px}#intro p{font-size:24px}
  main{display:flex;flex-direction:column;padding:0}
  #fig{order:-1;align-self:stretch;height:auto;background:#fff;z-index:1;padding:6px 10px 2px;border-bottom:1px solid #000}
  #stage{width:min(100%,40vh)}#nl{min-height:28px;font-size:18px;margin:14px 0 10px}
- #used{min-height:30px}#cap{height:28px;font-size:18px;margin-top:2px}
+ #used{min-height:30px}#used.off,#nl:empty{display:none}#cap{min-height:26px;font-size:16px;line-height:1.3;margin-top:2px;padding-bottom:4px}
  #steps{padding:0 20px 40vh}
  .step{min-height:70vh;justify-content:flex-start;padding-top:8vh}
  .step.multi{min-height:210vh;padding-top:0}.step.multi .pin{top:66vh;height:auto;padding-top:3vh}
