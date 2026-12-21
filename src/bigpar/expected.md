@@ -57,3 +57,11 @@ and 15) and the first tree without a line has 27 dots among the sizes run. With 
 ## E9. What survives: no one-child dots
 No tree to 17 dots without a par-universal line has every dot other than v and the leaves carrying at least two children. Claim R2: v with two spares, every other
 non-leaf with at least two children, then a par-universal line exists. Expected: holds for every such tree to 21 dots, and for 30 of 30 random ones at 30 dots.
+
+## E10. The benchmark (bench/, 10 / 30 / 60 / 60 s a tree at 20 / 30 / 50 / 100 dots)
+Random: 30, 28, 12, 0 of 30 found. Trees without one-child dots: 30, 30, 20, 2 of 30. Caterpillars and F(2; a, b): all to 50. Spiders: about half are truly without a line
+at 30 dots, undecided at 50 and 100. Median best share of dots served at 100: 0.4 for random trees.
+
+## E11. Any end dot at all, three bare legs S(a, b, c)
+All trees to 14 dots can be built when no end dot is prescribed. For three-legged spiders the number of lines, summed over all end dots, should stay flat or fall with size.
+Expected: still at least one line for each to 27 dots, the smallest number falling from about 40 to about 5.
