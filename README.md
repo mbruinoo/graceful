@@ -5402,3 +5402,48 @@ Still open, with their evidence:
 
 Caveat on sources: the classical citations inside G3c and G5a (Hammer–Ibaraki–Simeone; Peled–Srinivasan; Ruch–Gutman; Muirhead; Bhattacharya–Sivasubramanian–Srinivasan in full text)
 were used as stated and not opened by either referee; they are listed at the end of the proofs file.
+
+## 25. One band out of place: the second move, and the decision tree in pixels
+
+**Result.** The two-leaf move of §24 is two single inserts through a line that is graceful except for one *band*
+of consecutive bracket lengths shifted by one, and both halves now have exact rules of the same sorted kind as the
+single-leaf rule. With them, single inserts plus one explicit *near-miss* move (hang the leaf one dot short of
+where the sorted-gap rule wants it, then repair at once) build every tree on n ≤ 16 dots. Arguments:
+[`src/bandfix/WRITEUP.md`](src/bandfix/WRITEUP.md), [`src/dmine/WRITEUP.md`](src/dmine/WRITEUP.md),
+[`src/dectree/alphabet/WRITEUP.md`](src/dectree/alphabet/WRITEUP.md),
+[`src/families1/WRITEUP.md`](src/families1/WRITEUP.md); referee reports
+[`tools/meet/referee/band_A.md`](tools/meet/referee/band_A.md) and
+[`band_B.md`](tools/meet/referee/band_B.md) (independent, each with its own brute-force code);
+trail in [`tools/meet/FINDINGS.md`](tools/meet/FINDINGS.md) rows 55–60.
+
+A *one-band line* on n dots has lengths 1..n−1 except that D is doubled and M is missing. The *shadow* of a gap is
+the set of brackets over it.
+
+| Item | Statement | Status |
+|---|---|---|
+| Lemma | Sorted matching: an insert keeps the brackets in order of length, so the shadow that produces a prescribed set of lengths is forced rank by rank. | **Proved** |
+| B1, B2 | Repair: for D < M, a leaf on v at gap g makes a one-band line graceful iff the shadow of g is one of the two D-brackets, every bracket of length D+1..M−1, and the k longest brackets (n − k ≥ M + 1), with v at distance n − k. Dual statement for D > M. | **Proved** |
+| B4, B5 | Creation: which inserts on a graceful line give a one-band line (the shadow is a sorted top set with a hole; the hole becomes the band). | **Proved** |
+| B3, corollary | Below the new bracket a down band can only shrink, at and above it only grow; a band touching the longest length cannot be repaired by one insert. | **Proved** |
+| D-count | In a two-leaf move, each of the two halfway lines has a number of bands equal to the number of runs in an explicit string read off the brackets between the two new lengths (statement and the corrected band directions in the referee reports); the move needs both leaves at once iff the condition of §24 item T5b holds. | **Proved** |
+| Rows | In the longest-first decision tree (row k = the k-th longest bracket, k! nodes, a node red when its bracket closes a loop), row k is the same for all m ≥ 2k−1; the first red is in row 4 for every m ≥ 6; everything below a node is determined by the partition of the slots into connected pieces. | **Proved** |
+| R3, R4, F1 | Explicit chains for T(a,b,L), L ≡ 1 (mod 3): every a, b when L = 1 or L ≡ 7, 13 (mod 15); a or b even when L ≡ 1 (mod 15), L ≥ 16; a or b at least d and of the parity of d, d = ⌈(L−1)/6⌉, for every L. | **Proved** |
+
+Checked by computer only:
+
+* **Observation.** Sorted-gap inserts plus the near-miss move build every tree: all trees on n ≤ 16. At most one
+  near-miss is needed for n ≤ 14, at most two for n ≤ 16, none for n ≤ 11.
+* **Observation.** For every tree and every leaf x there is such a chain whose last move adds x (singly or as one
+  leaf of a near-miss): all trees on n ≤ 16. With a single insert required as the last move this **fails** at n = 13.
+* **Observation.** The partition is the smallest state that determines the subtree below a node: m ≤ 13.
+* **Observation.** Every tree has a growth placement whose four longest brackets form a staircase: all trees on
+  5 to 16 vertices. With five brackets this **fails** at n = 7 (spider S(2,2,2)). Requiring such a line at the end
+  of a chain of inserts and near-misses **fails** at n = 16 (one tree).
+* Rules for choosing the moves without search all **fail**: orders read from the tree (n = 15), near-miss pairs at
+  the ends of a longest path (n = 29, spider S(3,4,5,6,10)), at most one near-miss (n = 15, S(4,4,6)), one run of
+  free labels (n = 13, S(2,2,8)), greedy scores (4 of 20 random trees at 30 dots). T(a,b,L) with L ≡ 4, 10
+  (mod 15) and the wrong parity has no explicit chain; smallest (2,6,4) with a, b ≥ 1, and (0,4,4) otherwise.
+
+The tree-placement counts 4, 12, 40, 164, 752 for 4 to 8 dots are the numbers of gracefully labelled
+trees (OEIS A033472 as recorded in this repo); the pictures are drawn by
+`src/dectree/rows.py`.
