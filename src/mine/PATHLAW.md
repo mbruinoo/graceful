@@ -79,3 +79,41 @@ not empty.
 2. **Legs must be braided.** In a chain of any class, three consecutive single inserts, each hanging on the dot placed just
    before, happen only when the first of them hangs at a special place. So a spider leg whose tip is not at a special place grows by at
    most 2 dots before the build has to turn to another leg.
+
+---
+
+# Buried stays buried
+
+Call a dot of a line **special** if it is an end dot, or if the line has a common gap and the dot is on the length-1 bracket; otherwise
+**buried**. A line has at most 4 special dots. Classes T, N, B, A as in README §27.
+
+**Inheritance.** *In any class, a move never makes a buried dot special, and a leaf that is special after its move was hung on a dot that was
+special before it.* So everything ever hung below a buried dot is buried too.
+
+**Status:** argument written below, **not refereed**. Checked on every move from every reachable line of every tree with 7 to 10 dots, class A
+(2,105,838 moves), and 10 dots, class N (1,043,445): no exception (`./inherit A < out/trees10.txt`).
+
+1. *Ends.* An insert only covers ends. So an old dot that is an end afterwards was one before. A new end dot hangs on the opposite end
+   (README §27), which is an old dot, since a new leaf hangs on an old dot; so that parent was an end before.
+2. *Common gap.* Suppose some gap g′ is under every bracket after the move. Take the new leaves out. Every old bracket still passes over the
+   place where g′ was, so there was a common gap before.
+3. *Shortest bracket, old dot v, after the move.* A common gap lies inside the length-1 bracket, so v is beside g′. If the other dot of that
+   bracket is old, their bracket had length 1 before (lengths never shrink), so v was special. If it is a new leaf on v, take
+   the new leaves out: the old common gap is beside v, and the old length-1 bracket surrounds it, so v was on it.
+4. *Shortest bracket, new dot.* Its only bracket is the length-1 bracket, so its parent is on it as well, and 3 applies to the parent. ∎
+
+**Depth bound.** *Let r dots be missing, and let h be the depth of a branch missing below a buried dot (number of dots on the longest path
+down from it). If the line is live then h ≤ 3(r − h) + 2, that is 4h ≤ 3r + 2. In class T: h ≤ 2(r − h) + 2, that is 3h ≤ 2r + 2.*
+
+**Status:** argument written below, **not refereed**. No exception among all rows of the tables (WRITEUP §4).
+
+1. Take the longest path x₁, …, x_h below the buried dot. Two dots of it never go in together, since each leaf of a two-leaf move hangs on an old dot.
+2. At most j = r − h moves place a dot off the path. All other moves place one x alone.
+3. Three moves of that second kind in a row would be three single inserts, each on the dot just placed, starting on a buried dot (inheritance).
+   The path law forbids it. So these moves come in at most j + 1 groups of at most 2.
+4. Each of the j moves carries at most one x with it, and none in class T. Total h ≤ 2(j + 1) + j. ∎
+
+**The picture of a build.** Follow the dots that are special at some moment. By inheritance they form a subtree of T that contains the start edge:
+the *spine*. Dots that are ends at some moment form a caterpillar (README §24, T6), growing outwards; as long as there is a common gap, a second one grows at
+the centre, on the length-1 bracket. Only the spine can run on by itself. Everything else is buried and has to be braided: at most two single
+steps down any one path, then a step elsewhere. A long leg of a tree is therefore either on the spine or paid for, dot by dot, by the rest.

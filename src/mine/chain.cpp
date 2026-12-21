@@ -4,10 +4,12 @@
 #define main op_main
 #include "../opening/op.cpp"
 #undef main
-struct Ln { int m; VI dem, kids; int mx; vector<pair<int,int>> sg, B; bool common; int lo, hi, a1, b1; VI ports, per; };
-static Ln look(const VI& at) { Ln L; L.m = at.size(); VI pos; posOf(at, pos); L.dem.assign(L.m, 0); L.kids = L.dem; L.mx = 0;
-  for (int i = 0; i < L.m; i++) { int v = at[i]; for (int y : A[v]) if (pos[y] < 0) { L.kids[i]++; L.dem[i] += PAR0[y] == v ? SZ0[y] : n - SZ0[v]; } L.mx = max(L.mx, L.dem[i]); }
-  bracketsOf(at, pos, L.B); L.lo = 0; L.hi = L.m; for (auto& b : L.B) { L.lo = max(L.lo, b.first + 1); L.hi = min(L.hi, b.second); if (b.second - b.first == 1) L.a1 = b.first, L.b1 = b.second; } L.common = L.lo <= L.hi;
+struct Ln { int m; VI dem, kids, dep, spc; int mx; vector<pair<int,int>> sg, B; bool common; int lo, hi, a1, b1; VI ports, per; };
+static map<pair<int,int>, int> HGT; static vector<pair<int,int>> HTE;
+static int hgt(int c, int p) { auto it = HGT.find({c, p}); if (it != HGT.end()) return it->second; int h = 0; for (int y : A[c]) if (y != p) h = max(h, hgt(y, c)); return HGT[{c, p}] = h + 1; }
+static Ln look(const VI& at) { if (HTE != TE) { HGT.clear(); HTE = TE; } Ln L; L.m = at.size(); VI pos; posOf(at, pos); L.dem.assign(L.m, 0); L.kids = L.dep = L.spc = L.dem; L.mx = 0;
+  for (int i = 0; i < L.m; i++) { int v = at[i]; for (int y : A[v]) if (pos[y] < 0) { L.kids[i]++; L.dep[i] = max(L.dep[i], hgt(y, v)); L.dem[i] += PAR0[y] == v ? SZ0[y] : n - SZ0[v]; } L.mx = max(L.mx, L.dem[i]); }
+  bracketsOf(at, pos, L.B); L.lo = 0; L.hi = L.m; for (auto& b : L.B) { L.lo = max(L.lo, b.first + 1); L.hi = min(L.hi, b.second); if (b.second - b.first == 1) L.a1 = b.first, L.b1 = b.second; } L.common = L.lo <= L.hi; L.spc[0] = L.spc[L.m - 1] = 1; if (L.common) L.spc[L.a1] = L.spc[L.b1] = 1;
   sortedGaps(at, L.sg); L.ports.assign(L.m, 0); L.per = L.ports; for (int i = 0; i < L.m; i++) for (auto& x : L.sg) if (lam(x.first, i) == L.m - x.second) { L.ports[i]++; if (x.second == 0 || x.second == L.m - 1) L.per[i]++; } return L; }
 typedef function<bool(const Ln&)> Pred;
 static Pred atom(string r) { int t = 0; size_t e = r.find('='); if (e != string::npos) t = stoi(r.substr(e + 1)), r = r.substr(0, e);
@@ -28,6 +30,9 @@ static Pred atom(string r) { int t = 0; size_t e = r.find('='); if (e != string:
   if (r == "offdem") return [=](const Ln& L) { int c = 0; for (int i = 1; i + 1 < L.m; i++) if (!(L.common && (i == L.a1 || i == L.b1))) c = max(c, L.dem[i]); return c <= t; };
   if (r == "anyend") return [=](const Ln& L) { return L.dem[0] || L.dem[L.m - 1]; };
   if (r == "anyperm") return [=](const Ln& L) { return L.dem[0] || L.dem[L.m - 1] || (L.common && (L.dem[L.a1] || L.dem[L.b1])); };
+  if (r == "bur") return [=](const Ln& L) { for (int i = 0; i < L.m; i++) if (!L.spc[i] && L.dep[i] > t) return false; return true; };          // branches missing below buried dots have depth <= t
+  if (r == "burdem") return [=](const Ln& L) { int c = 0; for (int i = 0; i < L.m; i++) if (!L.spc[i]) c += L.dem[i]; return c <= t; };       // at most t dots missing below buried dots in all
+  if (r == "burone") return [=](const Ln& L) { int c = 0; for (int i = 0; i < L.m; i++) if (!L.spc[i]) c += L.dem[i] > 0; return c <= t; };   // at most t buried dots waiting
   if (r == "short") return [=](const Ln& L) { return L.dem[L.a1] || L.dem[L.b1]; };
   cerr << "unknown rule " << r << "\n"; exit(2); }
 static Pred ruleOf(const string& s) { vector<vector<Pred>> D(1); string cur; for (char ch : s + "/") { if (ch == '+' || ch == '/') { D.back().push_back(atom(cur)); cur = ""; if (ch == '/') D.push_back({}); } else cur += ch; } D.pop_back();
