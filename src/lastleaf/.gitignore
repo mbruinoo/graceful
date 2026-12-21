@@ -1,0 +1,13 @@
+linepeel
+t2vert
+seqpeel
+depth
+chainlast
+*.log
+t2keys_*.txt
+pertree_*.txt
+*.o
+leafpeelsa
+lastsearch
+ytab
+__pycache__/
