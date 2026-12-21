@@ -5654,5 +5654,13 @@ brackets forming a tree). Each argument is written in the file cited and was rea
   pathwidth of the tree (argument in [`src/mine/WRITEUP.md`](src/mine/WRITEUP.md), no gap found by either referee).
   "Some class A chain never has more than pathwidth + 1 dots waiting" is true for all trees on n ≤ 15; referee B
   argues it **fails** on a 70-dot tree of pathwidth 3 by counting (one reader so far).
+* **Two-stars lemma. Proved** ([`src/pieces/WRITEUP.md`](src/pieces/WRITEUP.md) §4; referees
+  [`path_A`](tools/meet/referee/path_A.md), [`path_B`](tools/meet/referee/path_B.md) §9). Let T be v with
+  neighbours u₁ and u₂, a ≥ 1 leaves on u₁, b ≥ 1 leaves on u₂, and any number of leaves on v. In a graceful line
+  of T with v on slot 0, a leaf of u₁ and a leaf of u₂ never both peel alone. With v inside it **fails** at 5 dots
+  (0-4 0-3 1-3 1-2, v on slot 3); with three stars it **fails** at 12 dots (0-11 0-10 2-11 1-9 0-7 0-6 0-5 0-4
+  3-6 6-8 0-1). **Observation:** 0 exceptions on every graceful line of every such tree on 5 to 19 dots (68,642
+  lines at 19, referee A's own code). The pieces worker's; so "every leaf is last, alone" cannot be asked of one
+  line, and the twin step (§28) cannot carry a bounded-leaves hypothesis to all trees.
 * Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
   repairs the referees'. None was searched for in the literature; no claim of novelty.
