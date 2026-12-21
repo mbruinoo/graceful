@@ -5595,6 +5595,15 @@ Checked by computer only, or not kept:
   another).
 * "Two-leaf moves cannot be avoided in a universal line of the two-short-legs trees" **fails** on the same 7-dot
   line; it is true for par-universal lines.
-* **Observation** (the hypothesis this serves, not proved): every rooted tree whose root v has at least two leaf
-  children has a par-universal line with v on slot 0, class A: all rooted trees on n ≤ 15 (worker's count, 12,486
-  at 15, for the up-to-symmetry form). With one leaf child this **fails** from n = 8.
+* The hypothesis this served, "every rooted tree whose root v has at least two leaf children has a par-universal
+  line with v on slot 0, class A", **fails**. It is true for all rooted trees on n ≤ 15 (worker's count, 12,486 at
+  15, for the up-to-symmetry form); the smallest known counterexample has 17 dots (16 was not searched in full):
+  `(()()((((((())(()(()()()()))))))))`, v with two leaf children and a stem of 5 edges to a dot carrying one dot
+  with one leaf and one dot with five leaves. It has 3,497 graceful lines with v on slot 0, 50 of them buildable,
+  none universal or par-universal; the best serves 2 of the 3 leaf-carrying dots
+  ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §9, confirmed by the worker's separate code; ledger rows
+  77, 78). With three leaf children on v it fails at 18 dots; four to seven repair this tree. With one leaf child
+  it **fails** from n = 8.
+* Still an **Observation** on that tree and on 800 stars and hooks with two or three leaf children on v, n ≤ 20:
+  every leaf is last on *some* buildable line (LAST(2)). On the 17-dot tree there are 114 lines that serve every
+  leaf when the rest is only asked to be graceful, not buildable; that form has not been run over all trees.
