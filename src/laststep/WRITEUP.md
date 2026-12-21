@@ -28,7 +28,7 @@ from the run: the tournament of §2 was specified in one go, and the word test's
 ## 1. Setting
 
 Lines, ports, class A and spares as in README §24–26 and [`src/whyend/WRITEUP.md`](../whyend/WRITEUP.md). v is on slot 0 on every line; the fixed-end
-lemma there says nothing is lost. A **spare** is a leaf child of v; j counts them. Trees are written as brackets with v outermost: `(()()(()))` is v
+lemma (README §27, **Proved**) says nothing is lost: the last move is kept unless it places v, and here y ≠ v. A **spare** is a leaf child of v; j counts them. Trees are written as brackets with v outermost: `(()()(()))` is v
 with two spares and one leg of length 2.
 
 A leaf y **peels last** from a buildable line L if L − y is buildable, or L − y − z is buildable for one other leaf z and the two go in as a true
@@ -146,6 +146,25 @@ An existence statement about T − y gives some line, and the step needs a parti
 **The step, restated.** By the sibling lemma the easy half is a new leaf on a dot that already has one. The open half is a new leaf y on a dot w with no other leaf. E1 says a
 suitable y exists for every T to 12 dots. A rule choosing y *and* the universal line of T − y from T is what is missing.
 
+### Both ends fixed
+
+By the two-end form (README §27, **Proved**) a buildable line is built inside its outer bracket v–u, with both dots staying on the ends. So the natural object is
+a tree rooted at the edge v–u, and every last move can be taken strictly inside. `edge` repeats the tests there, for v with at least two spares (u may be one).
+
+| statement | result |
+|---|---|
+| for some neighbour u of v there is a universal line with v and u on the ends and u never moved | **Observation** n ≤ 14 |
+| u can be a spare | **Fails** at 9, one tree, `(()()((())(()())))`; three at 13, one at 14 |
+| u can be the child with the largest branch | **Fails** at 8, `(()()()(()(())))` |
+| u can be any child that is not a spare | **Fails** at 8, same tree |
+| some y such that every universal line of (T − y; v, u) extends to one of (T; v, u) | **Fails** at 7; at 13 for 4,016 of 4,333 edge-rooted trees |
+
+So the edge root keeps the hypothesis and shrinks the choice of last moves, but it does not close the step: the last row is the closing form, and it is worse
+than with one end fixed. *When u is a spare* the line is one of T − u with u hung outside, so "u can be a spare" for j spares is the
+universal-line statement for j − 1. That gives a short reduction: **a tree with two spares needs an argument of its own only when the same tree with one spare has no
+universal line.** (Argued: a bracket over everything keeps every last move, by the picture of README §27; not refereed.)
+There are 1, 0, 0, 0, 3, 1, 7, 2 such exceptions with one spare at 8 to 15 dots (`univ`), and `edge` finds the same numbers one dot later, at 9 to 14.
+
 ## 6. What to try next
 
 * Universal lines for F(2; a, b), all a, b, by the pattern of §3; then for three stars. These have the fewest lines, so the pattern is forced.
@@ -156,8 +175,9 @@ suitable y exists for every T to 12 dots. A rule choosing y *and* the universal 
 
 ```sh
 cd src/laststep; mkdir -p out         # networkx only for ../whyend/rgen.py's tree generator; the rest needs g++ alone
-for p in mine su univ climb word pairlast fwd sib fam climbbig; do g++ -O2 -march=native -pthread -o $p $p.cpp; done; g++ -O2 -o game game.cpp
+for p in mine su univ climb word pairlast fwd sib edge fam climbbig; do g++ -O2 -march=native -pthread -o $p $p.cpp; done; g++ -O2 -o game game.cpp
 ./mine 14 2                           # §2, kinds of last move (2 min)
+./edge 14                             # §5, both ends fixed (40 s)
 ./univ 13; ./univ 15                  # §2, universal lines and stronger forms (7 s; 15 min, 5 GB)
 ./climb 12                            # §2, E1, chains of universal lines, A1
 ./word 14 2; ./word 13 3; ./word 13 2 2 1; ./fwd 11; ./su 13     # §2, prescribed words (last argument 1: nested, paths allowed), §4
