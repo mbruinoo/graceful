@@ -1,0 +1,16 @@
+--- op.cpp
++++ op.cpp
+@@ -225,10 +225,9 @@
+   return (long)S * 1000 - (long)(W - S) * 1000 * SCOREW + min((long)mv.size(), 999L);
+ }
+ static double QW = 0; static VI PAR0, SZ0;   // soft opening preference: bonus QW when a vertex of largest demand is on an end dot
+-static bool qLine(const VI& at) { int m = at.size(); if (m == n) return true; VI pos; posOf(at, pos); long mx = 0, e0 = 0, e1 = 0;
+-  for (int i = 0; i < m; i++) { int v = at[i]; long d = 0; for (int y : A[v]) if (pos[y] < 0) d += (PAR0[y] == v ? SZ0[y] : n - SZ0[v]);
+-    mx = max(mx, d); if (i == 0) e0 = d; if (i == m - 1) e1 = d; }
+-  return mx == 0 || e0 == mx || e1 == mx; }
++static bool qLine(const VI& at) { int m = at.size(); if (m == n) return true; VI pos; posOf(at, pos); long mx = 0; vector<long> dm(m, 0); int lo = 0, hi = m, a1 = 0, b1 = 0;
++  for (int i = 0; i < m; i++) { int v = at[i]; for (int y : A[v]) { if (pos[y] < 0) dm[i] += (PAR0[y] == v ? SZ0[y] : n - SZ0[v]); else if (pos[y] > i) { lo = max(lo, i + 1); hi = min(hi, pos[y]); if (pos[y] == i + 1) a1 = i, b1 = i + 1; } } mx = max(mx, dm[i]); }
++  return mx == 0 || dm[0] == mx || dm[m - 1] == mx || (lo <= hi && max(dm[a1], dm[b1]) == mx); }
+ static void initQ() { PAR0.assign(n, -1); SZ0.assign(n, 1); VI ord = {0}; vector<char> seen(n, 0); seen[0] = 1;
+   for (size_t i = 0; i < ord.size(); i++) for (int y : A[ord[i]]) if (!seen[y]) { seen[y] = 1; PAR0[y] = ord[i]; ord.push_back(y); }
+   for (int i = n - 1; i > 0; i--) SZ0[PAR0[ord[i]]] += SZ0[ord[i]]; }
