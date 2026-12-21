@@ -1,0 +1,17 @@
+// sib.cpp: the sibling step. L par-universal, y a leaf on w that peels alone, L+ = L with a leaf y2 of w in the gap beside y away from w.
+// Counts violations of the sibling lemma, and the pairs (T, w) for which some L+ is again par-universal.   usage: ./sib MAXN   (static peels)
+#include "shard.h"
+struct R { bool ok; int j; string t; };
+static bool ins(const L& x, int m, int g, int p, L& z) { memset(z.a, 0, MX); u32 u = 0; for (int d = 1; d < m; d++) { int a = x.a[d], b = a + d; a += a >= g; b += b >= g; if (u >> (b - a) & 1) return false; u |= 1u << (b - a); z.a[b - a] = a; } int q = p + (p >= g), l = abs(q - g); if (u >> l & 1) return false; z.a[l] = min(q, g); return true; }
+struct Pe { vector<int> lf; u32 one = 0; vector<u32> pr; bool par; };
+static Pe peels(const L& x, int m, const VV& A) { Pe r; L z; for (int y = 1; y < m; y++) if (A[y].size() == 1) { r.lf.push_back(y); if (cut(x, m, 1 << y, 1, z)) r.one |= 1u << y; } u32 g = r.one; for (int a : r.lf) for (int b : r.lf) if (a < b && !(r.one >> a & 1) && !(r.one >> b & 1) && cut(x, m, 1 << a | 1 << b, 2, z)) { r.pr.push_back(1u << a | 1u << b); g |= r.pr.back(); } map<int, bool> n; for (int y : r.lf) if (A[y][0]) n[A[y][0]] |= g >> y & 1; r.par = true; for (auto& q : n) r.par &= q.second; return r; }
+int main(int argc, char** argv) { int N = atoi(argv[1]); vector<SSet> S(N + 1); L e; memset(e.a, 0, MX); S[2].h[SSet::sh(e)][e] = 8; atomic<long> steps{0}, bad{0}, kept{0};
+  for (int m = 2; m <= N; m++) { vector<unordered_map<u64, R>> Q(NT);
+    if (m >= 4) par([&](int s, int th) { Tr T, T2; for (auto& it : S[m].h[s]) { const L& x = it.first; adj(x, m, T.AD); T.dfsh(0, -1); int sp = 0; for (int y : T.AD[0]) sp += T.AD[y].size() == 1; Pe P = peels(x, m, T.AD); set<int> ws; for (int y : P.lf) if (T.AD[y][0]) ws.insert(T.AD[y][0]);
+        for (int w : ws) { auto& r = Q[th][T.marked(w)]; if (r.t.empty()) r = {false, sp, T.mstr(0, -1, w)}; }
+        if (!P.par) continue; for (int y : P.lf) if (P.one >> y & 1) { int w = T.AD[y][0]; if (!w) continue; int g = y > w ? y + 1 : y; L z, q; steps++; if (!ins(x, m, g, w, z)) { bad++; continue; } adj(z, m + 1, T2.AD); Pe P2 = peels(z, m + 1, T2.AD); auto up = [&](u32 M) { u32 o = 0; for (int i = 0; i < m; i++) if (M >> i & 1) o |= 1u << (i + (i >= g)); return o; };
+            if ((up(P.one) & ~P2.one) || !(P2.one >> g & 1)) bad++; for (u32 M : P.pr) { L c, c2; cut(x, m, M, 2, c); int y1 = y - __builtin_popcount(M & ((1u << y) - 1)); bool al = cut(c, m - 2, 1 << y1, 1, c2), sv = cut(z, m + 1, up(M), 2, q); if (al != sv) bad++; }
+            if (P2.par) { kept++; auto& r = Q[th][T.marked(w)]; r.ok = true; } } } });
+    for (int i = 1; i < NT; i++) for (auto& q : Q[i]) { auto it = Q[0].find(q.first); if (it == Q[0].end()) Q[0].insert(q); else it->second.ok |= q.second.ok; }
+    if (m >= 5) { array<long, 7> t{}, b{}; string ex[7]; for (auto& q : Q[0]) { int j = min(6, q.second.j); t[j]++; if (!q.second.ok) { b[j]++; if (ex[j].empty() || q.second.t < ex[j]) ex[j] = q.second.t; } } printf("m=%d (T, w) by spares 0..6:", m); for (long x : t) printf(" %ld", x); printf("  no sibling step:"); for (long x : b) printf(" %ld", x); for (int j = 2; j < 5; j++) if (b[j]) printf("  j%d %s", j, ex[j].c_str()); printf("   steps so far %ld kept universal %ld lemma violations %ld\n", steps.load(), kept.load(), bad.load()); fflush(stdout); }
+    if (m < N) grow(S, m, N); S[m].clear(); } }
