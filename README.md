@@ -5470,3 +5470,43 @@ Checked by computer only:
 The tree-placement counts 4, 12, 40, 164, 752 for 4 to 8 dots are the numbers of gracefully labelled
 trees (OEIS A033472 as recorded in this repo); the pictures are drawn by
 `src/dectree/rows.py`.
+
+## 26. Ports: a gap that takes leaves forever, and what an insert does to the sorted gaps
+
+A hub with a **port** can take any number of leaves by sorted-gap inserts, and two ports in the right relative
+position take leaves of two hubs in any order. With four explicit base lines this gives a chain of single inserts
+(plus one two-leaf step in family Z) for every tree T(a,b,L) left open in §24–25 except L ≡ 19 (mod 60), L ≥ 79;
+the smallest tree without an explicit chain is T(1,2,79), on 85 dots. The arguments are in
+[`src/families2/WRITEUP.md`](src/families2/WRITEUP.md) and [`src/endgame/WRITEUP.md`](src/endgame/WRITEUP.md) §3.2–3.3;
+two independent referees found no gap
+([`port_A.md`](tools/meet/referee/port_A.md), [`port_B.md`](tools/meet/referee/port_B.md)).
+Attribution: found in the helm session, resting on T2 and T4 of §24; that T(a,b,L) is graceful is mostly known
+(§24, "Second pass"), and ports were not found in the literature passes of 21 Dec 2026, which is not a claim of
+novelty.
+
+Notation as in §24: gap g is the place just before slot g, its *shadow* is the set of brackets over it, and it is
+*sorted with count k* when the shadow is exactly the k longest brackets. Gap g is an **H-port** when it is sorted
+with count k and a leaf on hub H put in at g has length m − k.
+
+| Item | Statement | Status |
+|---|---|---|
+| Port lemma | After a leaf on H goes in at an H-port, the gap on the far side of the new dot from H is again an H-port. | **Proved** |
+| Two-port lemma | Let an A-port and a B-port have shadows of different sizes, the one with the larger shadow *inner* (gap gi, hub slot hi), the other *outer* (go, ho), with go < gi, ho ≥ gi, hi ≥ go, or the mirror image. After a leaf at either port both are ports again in the same position, so any word in A-leaves and B-leaves goes in. | **Proved** |
+| F, G, W, Z | Explicit base lines with two ports: F (fold) is T(0,0,L) for L ≡ 1, 10 (mod 12), L ≥ 10; G is T(1,0,L) for L ≡ 4 (mod 12), L ≥ 16; W (wrap) is T(1,0,L) for L ≡ 25 (mod 30); Z (zigzag) is T(1,0,L) for L ≡ 1 (mod 15), L ≥ 16. | **Proved** |
+| Coverage | With R3 of §25 and three fixed bases at L = 4 and L = 19 found by search and replayed by both referees, every open T(a,b,L) has an explicit chain except when L ≡ 19 (mod 60), L ≥ 79 and both a and b are even or odd and below (L−1)/6. | **Proved** |
+| Gap evolution | A sorted-gap insert at a gap of count k0 makes the two gaps beside the new dot sorted (counts k0 + 1 on the parent's side, k0 on the other; both ports of the parent). An old sorted gap of count k stays sorted iff k < k0 and the new bracket does not pass over it, or k > k0 and it does, or k = k0. No other gap is sorted. | **Proved** |
+| Repair gap | After the first leaf of a near-miss move (one short, at a sorted gap), the gap between the new dot and its parent always has the shadow that rule B1 of §25 asks for. A near-miss can fail only for want of a second parent at the right distance. | **Proved** |
+
+Checked by computer only:
+
+* **Observation.** Coverage count: 11,396 of 11,396 open triples with a, b ≤ 30, L ≤ 40
+  (`python3 coverage2.py 30 40` in `src/families2`); with L ≤ 200, 52,740 of 54,538, the other 1,798 all at
+  L ∈ {79, 139, 199} (`python3 coverage2.py 30 200`).
+* **Observation.** Search finds a chain for each of the 7 trees tried in the remaining class.
+* **Observation.** Gap evolution: 0 mismatches on 78,849,023 single inserts (every insert from every line reachable
+  with sorted-gap and near-miss moves, all trees on 12 dots).
+* Correction kept on record: families1's rules R4 and F1 miss two odd stars both below (L−1)/6 when L ≡ 1 (mod 15);
+  the first such tree is T(1,5,76) (both referees), not L = 91 as first written. Families G and Z cover these.
+* Counting arguments built on sorted gaps (Hall-type: more waiting parents than sorted gaps, and five variants) all
+  **fail** on live lines at n = 12; "a hub on an end slot" as a reserve **fails** at n = 6, two compatible ports at
+  n = 7 ([`src/endgame/WRITEUP.md`](src/endgame/WRITEUP.md)).
