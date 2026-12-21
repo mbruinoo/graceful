@@ -162,7 +162,7 @@ UL-leaf and PD are different statements: PD names the dot, UL-leaf leaves the ch
 | u with a largest branch | 3 | 9 | 3 | 23 | 9 | 49 | 15 |
 | u with a smallest branch | 0 | 0 | 3 | 1 | 1 | 1 | 1 |
 
-A given u **fails** from 6 dots on; the smallest branch **fails** at 9, on the path `((())(((((()))))))` with v the third dot and on two more trees, and misses one pair per size after that to 13. The two-end version with the rest *buildable* was not run as a rule of its own; §1 has the class A counts per outer bracket.
+A given u **fails** from 6 dots on; the smallest branch **fails** at 9, on the path `((())(((((()))))))` with v the third dot and on two more pairs, and misses one pair per size after that to 13. The two-end version with the rest *buildable* was not run as a rule of its own; §1 has the class A counts per outer bracket.
 
 ## 5. How PD could join the bushy side
 
