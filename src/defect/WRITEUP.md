@@ -9,7 +9,7 @@
    placed already costs 1 for some edges, and the defect a build is pushed into is limited by what has been placed as
    much as by what is still to come. **Observation** (all trees, m ≤ 11, 8.7 million dead ends at 11; §4).
 2. **Dead builds are almost graceful.** Every line that a chain of sorted-gap inserts and near-miss moves reaches but
-   cannot finish (class N, all trees on 10, 11, 12 dots, up to 8 dots missing) has a completion with defect at most 1,
+   cannot finish (class N, all trees on 11 and 12 dots with up to 8 dots missing, and on 10 dots with up to 4) has a completion with defect at most 1,
    apart from **3 lines** (two at 11 dots, one at 12) whose best completion has defect 2. Roughly half of the dead lines
    with 2 or more dots missing even have a graceful completion: the chain is what fails, not the line. **Observation**
    (§4.3).
