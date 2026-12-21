@@ -69,3 +69,6 @@ Expected: still at least one line for each to 27 dots, the smallest number falli
 ## E12. Form G (asked for by the helm, from src/bareleaf section 9 (c)): v with two spares; ONE graceful line, v on slot 0, from which every leaf class peels, the rest only graceful
 Every class-A universal line is one, so all trees to 17 dots are settled but the two exceptions. Expected: both exceptions have such lines; so has every two-leg tree without
 a buildable line, to 30 dots, since graceful lines grow in number with the bare legs while buildable ones do not. Killer trees: found for nearly all to 40 dots.
+
+(E10 result: random 30, 29, 5, 0 of 30 at 20, 30, 50, 100 dots, so 50 went worse than expected and 30 better; trees without one-child dots 30, 29, 14 at 20, 30, 50. The 100-dot numbers are in WRITEUP.md.)
+(E11 result: at least one line for every three-legged spider at 14, 17, 20, 22, 24 dots; fewest 48, 52, 46, 42, 26. 26 to 30 were stopped for time, undecided.)
