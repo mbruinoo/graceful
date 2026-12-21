@@ -1,0 +1,10 @@
+// dedupe.cpp: keep one row per picture. The picture of an opening = its bracket set by slots plus, at each slot, the multiset of
+// shapes of the branches still to be hung there, up to mirror. stdin/stdout: rows of fetch.sh / op2tsv.py; counts to stderr.
+#include <bits/stdc++.h>
+using namespace std; static vector<vector<int>> A; static map<pair<int,int>, string> M;
+static const string& sh(int c, int p) { auto it = M.find({c, p}); if (it != M.end()) return it->second; vector<string> k; for (int y : A[c]) if (y != p) k.push_back(sh(y, c)); sort(k.begin(), k.end()); string s = "("; for (auto& x : k) s += x; return M[{c, p}] = s + ")"; }
+int main() { ios::sync_with_stdio(false); string ln, last; unordered_map<string, char> seen; long in = 0, out = 0, clash = 0; while (getline(cin, ln)) { vector<string> p; { stringstream q(ln); string x; while (getline(q, x, '\t')) p.push_back(x); } if (p.size() < 6) continue; in++;
+    if (p[5] != last) { last = p[5]; string s = last; for (char& c : s) if (c == '-') c = ' '; stringstream q(s); int a, b; A.assign(stoi(p[4]), {}); M.clear(); while (q >> a >> b) { A[a].push_back(b); A[b].push_back(a); } }
+    vector<int> at, pos(A.size(), -1); { string s = p[3]; for (char& c : s) if (c == ',') c = ' '; stringstream q(s); int v; while (q >> v) { pos[v] = at.size(); at.push_back(v); } } int m = at.size(); string key[2];
+    for (int o = 0; o < 2; o++) { string k = p[0]; for (int i = 0; i < m; i++) { int v = at[o ? m - 1 - i : i]; vector<int> t; vector<string> f; for (int y : A[v]) if (pos[y] >= 0) { int j = o ? m - 1 - pos[y] : pos[y]; if (j > i) t.push_back(j); } else f.push_back(sh(y, v)); sort(t.begin(), t.end()); sort(f.begin(), f.end()); k += '|'; for (int j : t) k += char('A' + j); for (auto& x : f) k += x; } key[o] = k; }
+    auto r = seen.insert({min(key[0], key[1]), p[1][0]}); if (!r.second) { clash += r.first->second != p[1][0]; continue; } out++; cout << ln << '\n'; } cerr << "rows " << in << " pictures " << out << " same picture, different verdict " << clash << "\n"; }

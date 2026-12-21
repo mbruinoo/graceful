@@ -21,6 +21,7 @@ Every saved row carries `run`, the folder and command that made it.
 | `opening` | one opening (start line) with its exact verdict | `class`, `size`, `line`, `live`, `Q` (largest demand on an end dot), `sample` |
 | `opening_summary` | one tree's exact opening table, condensed | `class`, `by_size`: live/dead counts split by Q |
 | `mreach` | the lines reachable under a chain rule for one tree (may be split in `part`s) | `class`, `rule`, `lines` ("size:live:line;..."), `part`, `parts` |
+| `universal` | one tree that has killed several rules; test any new rule on these first (`src/mine/kill.sh`) | `name`, `use` |
 
 New kinds are fine; add a row to this table when one is introduced.
 
