@@ -1,0 +1,14 @@
+KILLS (candidate | killed by | command)
+Adding the path move P (two consecutive dots of a path at once) to class A gives v, with two spares and two bare legs, a line at every size | 26 dots, legs 5 and 18 (class A alone: 23 dots, legs 5 and 15); 3 of 155 trees at 28 dots | python3 ../bigpar/legs.py 26 2 | PM=1 ./famp
+Every leaf can stand on the end of a buildable line | 7 dots, tree (((())(()()))) rooted at a leaf: strips to the 6-dot tree whose root cannot carry 0 | ./sweep.sh 7
+A path with a chosen inner dot on the end always has a class A line | 12 dots, legs 3 and 8 (exhaustive to 12); at 30 dots 8 of the 14 positions have none, shorter leg 3 to 9 and 12 | python3 allroots.py | ./fam32
+C2: a line whose outer bracket is a most evenly cutting edge | 6 dots, 0-1 1-2 0-3 3-4 3-5 (middle dot cannot carry 0) | ./cent.sh 6
+C: a class A line with a centroid dot on slot 0 | 32 dots: S(3,5,23), S(3,6,22), S(3,7,21), S(4,6,21), S(4,11,16); holds for all trees to 13 and all three-legged spiders at 20, 26, 29, 30 | python3 sp3.py 32 | python3 cbr.py | ./ends
+U*: some dot on the end, one class A line, every leaf (up to symmetry) can be last | 31 dots, S(4,7,19): all 31 roots exact, 0 to 15 lines each, none universal; smallest known (all trees to 12, three-legged spiders at 24 and 28 pass) | python3 sp3.py 31 | ./ustar
+Ug with the spares asked for too (v on slot 0, at least two spares, one graceful line from which EVERY leaf class comes off leaving a graceful line) | 13 dots, (()()((())(()()()()()()))): 5 graceful lines, each misses one of three classes | ./ugall.sh 13 2
+Ug with one spare | 8 dots, (()((())(()()))) | ./ugall.sh 8 1
+A throat line at the tip of a bare leg exists once the leg is long enough | the answer does not depend on the length at all: it exists iff the tree without the leg has a throat line beside the leg's base (w is a leaf beside the throat, so its bracket is the length-1 bracket and comes off) | ./alp < out/r14.2.txt, ./alp < out/r15.2.txt
+Cg: some centroid dot v has P(T, v) (a graceful line, v on slot 0, from which every leaf comes off, spares too, leaving a graceful line) | 10 dots, ((())(()())(()()())), v with stars of 1, 2, 3 leaves: 15 graceful lines, none serves all; 1, 0, 1, 1, 2, 0, 1 trees at 10 to 16 dots | ./cg.sh 10
+PD with "degree one less than the largest" in place of largest | 6 dots, ((())(()())) | python3 maxdeg.py out/hh6
+P with v any dot that has one leaf (two leaves) on it | 8 dots, (()((())(()()))) (13 dots, (()()((())(()()()()()())))) | ./ugall.sh 8 1, ./ugall.sh 13 2 with SPARES=1
+Step for PD: some P line of (T, v) minus a leaf (or true pair) not on v is a P line | 9 dots, (()()((())(()()))); 0, 1, 1, 3, 4, 4, 3 (tree, dot) pairs at 8 to 14 dots | ./step < out/pd9.txt
