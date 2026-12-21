@@ -51,3 +51,28 @@
     Actual (T, m <= 7, K up to 10): next to an endless path the buried dot still gets at most 3; two paths at two buried dots at most 4 together;
     two paths on the same end dot: the shorter one gets at most 3 except on one line. Class A (m = 5, 6): two buried dots can both run past K.
     So the two-leaf move is what lets buried dots carry long legs. Stronger split than expected.
+11. **Q* as a search guide.** Class A, 100-dot benchmark, bigbuild's dfs with a soft bonus of 1,000 for Q (known: 94, 93 of 120 against 86) against the
+    same bonus for "Q or Q*". Expected: 1 to 4 more trees than Q alone out of 60; within noise for random trees.
+12. **Lines reachable under M (121,293 pictures, A, n = 9..11).** Expected: no invariant beyond consequences of the definition.
+    Actual: as expected; every tight inequality found (centroid distance <= end demand - 1, ...) follows from Q.
+13. **Class T: how deep can a branch still missing at a buried (non-special) dot be, on a live line?** The two-path table says a buried
+    dot gets at most 3 next to one other path. Expected: on live T lines the depth missing at buried dots is at most 3 at every size; in N, B, A
+    it grows with n.
+    Actual: T: 3 is reached (rarely), 4 almost never (one live row, 7 dots missing, found on the second look: the table
+    above it had rounded it to 0.00), so "at most 3 in class T" Fails. The depth missing at buried dots is the best readable predictor
+    found: depth 0 (every waiting dot at a special place) is live in 0.97 to 0.99 (A), 0.93 to 0.99 (N) of all rows, sizes 8 to 30.
+14. **How deep at a buried dot, given r dots missing?** By the path law steps 3, 4, .. at a buried dot need a partner. Expected: on live lines
+    2 * depth <= r + 2 in every class.
+    Actual: Fails. N has live lines with r = 5 and depth 4; T has one with r = 7 and depth 4.
+15. **What one companion buys.** A buried dot v alone takes at most 2 (path law). Let ONE further leaf be hung somewhere, at any moment. How long a path
+    can v take then? Expected: at most 4 in T and N, sometimes for ever in A (the pair can make v's tip an end).
+    Actual: no dot is ever freed. One companion: T at most 3, A at most 5 on every line with m = 6, 7, 8; two companions: A up to 7 (box 10 and 12). Expected
+    "for ever" was wrong. Reading: 2, 5, 8, ..: between companion moves at most 2 single steps, and each companion move carries one.
+16. **Buried stays buried.** Claim (argument in PATHLAW.md): in any class a move never makes a buried dot special, and a leaf hung on a
+    buried dot is buried. Then on a live line a branch of depth h missing below a buried dot satisfies 4h <= 3r + 2 (T: 3h <= 2r + 2).
+    Expected: no exception anywhere.
+    Actual (16): no violation on 2,105,838 class A moves; no live row beyond the bound.
+17. **Buried depth as a search guide** (class A, 100 dots, cap 15 s, 60 benchmark trees, score minus W times the deepest branch missing below a buried dot).
+    Expected: +5 to +10 trees over the baseline with W = 100 to 1,000; spiders gain most.
+18. **Chain rule "every branch missing below a buried dot has depth at most d".** d = 0 means only the spine ever waits. Expected: d = 0 fails at 7 to 9;
+    d = 1 around 12; d = 2 holds to 15 in A (S(4,4,4) or S(5,5,5) the first danger, since legs must be started before being buried).
