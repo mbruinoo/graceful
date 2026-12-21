@@ -56,3 +56,5 @@ src/leafexact
 src/leafslide
 src/leafchase
 leafpeelsa
+src/families1/cs
+src/families1/*.chain
