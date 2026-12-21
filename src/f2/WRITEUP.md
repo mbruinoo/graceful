@@ -13,6 +13,8 @@
 5. **The hypothesis this suggests, SS₃:** *if v has two spares and every other leaf-bearing dot has at least 3 leaves, one graceful line gives each such dot a clean single or a clean pair of its own.* By the clone lemma it is enough to know it when all these dots have
    3 or 4 leaves. **Observation** there for all 599 trees on 9 to 18 dots. With 2 leaves allowed it **Fails** at 13 dots (§5).
 
+6. **Rerooting rescues what fails with v on the end** (§8). The three trees where LAST(2) dies have universal buildable lines from other roots. That suggests **UL**, with no spares at all: *some leaf of the tree sits on the end, and one graceful line lets every other leaf be last.*
+
 **What it does not do.** SS₃ says nothing about dots with 1 or 2 leaves, and it is not proved. It removes the number of leaves from the problem, not the shape of the tree.
 
 **Argued** (written here, not refereed): clone lemma, coverage (§1, §2), end bound and balance equation (§4), one spare not enough (§4). **Only checked**: everything else. Expected results, written first, are in [`expected.md`](expected.md); kills in
@@ -153,7 +155,9 @@ v on slot 0, two spares unless stated; "own" = a clean single or clean pair of t
 | candidate | result | smallest known counterexample |
 |---|---|---|
 | LAST(2), class A | **Fails** at 22 | D(5; 1, 11) |
-| LAST(3), class A | **Observation**: 230 stars to 22, 109 hooks to 19 | – |
+| LAST(3), class A | **Fails** at 24, and LAST(4) at 26, on two bare legs (reported by the `src/bigpar` worker, not re-run here); true on 230 stars to 22, 109 hooks to 19 | v with two long bare legs |
+| UL: some leaf ℓ of T can sit on slot 0 with every other leaf last on one line, buildable (no spares asked) | **Fails** at 15; all 1,301 trees on 13 dots and all smaller ones (6 to 12) pass | X(6), §8 |
+| **UL, rest only graceful** | **Observation**: all trees on 6 to 13 dots (implied by the row above), and X(6) | – |
 | one spare instead of two, rest only graceful, one line per leaf | **Fails** at 12, then for every even b ≥ 8 | F(1; 1, 6) |
 | U_g: one line serves every leaf up to symmetry, rest graceful | **Observation** to 15 (it follows from U there, [`src/laststep`](../laststep/WRITEUP.md)) | – |
 | every leaf-bearing dot in a clean set of ≤ 2 leaves | **Fails** at 10 | `(()()((())(())(())))` |
@@ -185,7 +189,28 @@ belongs to two unequal *stars*, not to repeated branches. Coarse scan, nothing l
 * **Next.** (a) Referee §1, §2, §4. (b) A step on the *shape* for trees with 3 or 4 leaves per dot: turn a leaf of a star into a star of its own. All 3-or-4 trees with few branch dots are finite lists by §1, so the shape is the only thing left to induct on.
   (c) Trees with one-leaf dots: H(1; a, 1) is the smallest strand that clones do not reach.
 
-## 8. How to run
+## 8. Two bare legs, and choosing another root
+
+The `src/bigpar` worker reported that v with two spares and bare legs of 4 and 15 edges (22 dots) fails LAST(2), with one buildable line, and that legs 5 and 15 (23 dots) have none. `reroot.py` gives the same counts, 1 and 0.
+
+* **The rest-only-graceful form survives on both.** One line with v on slot 0 on which both tips come off *alone* (`legs.py`, found by a constraint solver, re-checked by taking the leaves out). Edges in order, spares first, then each leg from v:
+  * legs 4, 15: 0-14 0-19 / 0-21 1-21 1-16 3-16 / 0-17 5-17 5-12 4-12 4-13 9-13 9-15 10-15 10-20 2-20 2-18 7-18 6-7 6-8 8-11
+  * legs 5, 15: 0-16 0-21 / 0-22 2-22 2-19 1-19 1-20 / 0-14 9-14 9-13 3-13 3-18 7-18 6-7 6-15 8-15 8-11 5-11 5-17 4-17 4-12 10-12
+* **Another root rescues all three trees**, with buildable lines:
+
+| tree | v on the end: lines, universal | a tip of the tree on the end | best other root |
+|---|---|---|---|
+| legs 4, 15 | 1, 0 | short tip 3, 3; long tip 7, 5 | dot 3 of the short leg: 16, 11 |
+| legs 5, 15 | 0, 0 | short tip 3, 3; long tip 7, 7 | dot 4 of the short leg: 13, 11, or dot 14 of the long one: 18, 11 |
+| D(5; 1, 11) | 4, 0 | small star's leaf 7, 3; big star's leaf 443, 47 | third stem dot 172, 52 |
+
+(Leaves hanging on the root itself are not asked for, so inner roots next to a leaf are slightly favoured. A tip as root has no such leaves.)
+
+* **UL.** With a leaf ℓ on the end no spares are needed, and ℓ itself always comes off, since its bracket is over everything. *Every tree has a leaf ℓ and a buildable line with ℓ on slot 0 on which every other leaf, up to symmetry, is last:* true for all trees on 6 to 13 dots (1,301 at 13) and on 38 of the 39
+  trees tried from the killer set (to 18 dots) with the hooks H(5; 1, 4) and H(5; 1, 8). It **Fails** at 15 on X(6), a path of 7 dots with two legs of 2 on each end: 2 buildable lines, neither universal. (14 dots was not run.) If the rest need only be graceful, 20 of X(6)'s 225 lines do it, so that form stands. With an inner root X(6) also has buildable universal lines, 20 of 28 from a branch dot.
+* UL implies that every tree is graceful, so it is a hypothesis about the whole conjecture, not only about trees with two spares. It is an existence statement like the others: no step from T − y to T is claimed.
+
+## 9. How to run
 
 ```sh
 cd src/f2; mkdir -p out                          # g++ and Python 3
@@ -205,6 +230,10 @@ for n in 10 11 12 13; do python3 ssgen.py $n 2 | out/clean 2 | grep 'own2 0'; do
 for n in $(seq 9 18); do python3 ssgen.py $n 2 3 4 | out/ssb | grep ' ss 0'; done; out/dchk 2 3 3 5 2 3 3 6 1 4 4 2      # 18 dots takes about 2 min
 for n in $(seq 13 19); do python3 ssgen.py $n 2 4 5 | out/ssb | grep ' ss 0'; done
 python3 copies.py                                # §6
+python3 reroot.py legs415 0 1; python3 reroot.py legs515 0 1; python3 reroot.py D5_1_11 0 1     # §8 (up to a minute each)
+pip install ortools; python3 legs.py 2 4 15; python3 legs.py 2 5 15
+for n in 6 7 8 9 10 11; do python3 anyroot.py $n; done; python3 anyroot.py 12 leaf; for k in 0 1 2 3; do python3 anyroot.py 13 leaf $k 4; done
+python3 killroot.py 18; python3 x6.py
 bash big.sh                                      # §5, killer and random trees (3 min; uses the clock, so counts vary a little)
 ```
 
