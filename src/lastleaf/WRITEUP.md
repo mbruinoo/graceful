@@ -252,6 +252,28 @@ x last is hard (it needs N; §2, §3), while the annealer finds the lines at onc
 one start edge are not counterexamples (pairrule row 11: the start edge matters); they were not rerun from every edge.
 Nothing was tried at 100 dots: both methods already fail on random trees at 50.
 
+### Hard spiders suggested by the main session
+
+Instances on which the main session's earlier candidates died, prescribed leaf x as stated; "chain" = `lastsearch`
+with x the last T2 insert (its final line is a line from which x peels alone), cap 3·10^6, 3 start edges;
+"anneal" = `leafpeelsa` 3·10^7 × 6. Built by `hardsp.py`.
+
+| spider (leg lengths) | dots | x = tip of | anneal | chain, LAST=T |
+|---|---|---|---|---|
+| S(14,6,1) | 22 | leg 1 | found | found (0 N moves) |
+| S(14,6,1) | 22 | leg 6 | found | found (5 N) |
+| S(14,6,1) | 22 | leg 14 | — | found (5 N) |
+| S(17,7,1) | 26 | leg 1 | none | found (0 N) |
+| S(17,7,1) | 26 | leg 7 | none | found (0 N) |
+| S(20,8,1) | 30 | leg 1 / leg 8 | — | found / found |
+| S(24,10,1) | 36 | leg 1 | — | found (8 N) |
+| ten legs of 2 | 21 | a tip | found | found (7 N) |
+| eleven legs of 2 | 23 | a tip | found | capped (also LAST=A capped) |
+| twelve legs of 2 | 25 | a tip | — | found (4 N) |
+
+Every instance has a line from which the prescribed leaf peels alone. The parent's question whether leg-by-leg spider
+placements are all-sorted or one-band was not tested here (no definition of those placements in this folder).
+
 ## 6. What survives and what a proof would need (step 5)
 
 **Cleanest surviving statement.** *(Leaf-removability, Pegg; Observation n ≤ 16 here, n ≤ 22 on MathWorld.)* For
@@ -292,6 +314,7 @@ python3 ychain.py 24                                                            
 g++ -O2 -o ytab ytab.cpp && ./ytab 7                                                   # §4 item 4 (Y table; memory grows fast)
 g++ -O2 -o leafpeelsa ../leafpeelsa.cpp && python3 bigcases.py random 30 12 7 10000000 6 2   # §5 (also spider, Y)
 g++ -O2 -o lastsearch lastsearch.cpp && python3 chainbig.py random 30 20 5 2000000 2 A      # §5 (also spider, Y; LAST T)
-X=3 LAST=T ./lastsearch - 20000000 -1 < <(python3 yedges.py 6 2)                      # exhaustive: no T2-last chain
+X=3 LAST=T ./lastsearch - 20000000 -1 < <(python3 yedges.py 6 2)
+FMT=chain python3 hardsp.py 17 7 1 -- 2 > c.txt; X=25 LAST=T ./lastsearch - 3000000 3 < c.txt   # hard spiders                      # exhaustive: no T2-last chain
 # pairmine, from src/pairrule: ./pairmine 16  (pertree_N.txt: lastT2 / lastany flags), 7 min, 2 GB
 ```
