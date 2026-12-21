@@ -48,6 +48,8 @@ These come from the author's opening brief; treat them as standing.
   properties as a tournament (one sentence each, killed by the first counterexample); mine the set of all
   buildable placements for what is always present. Prefer fewer, longer single-thread attempts on a
   surviving candidate over many small units. Put survivors into Lean. (Agreed with the author, 8 Dec 2026.)
+* **"Explain this to Emily"** is the author's shorthand for: explain the latest result to a middle school math
+  teacher. Plain words, one concrete small example, no notebook vocabulary without a picture. (Author, 21 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
@@ -78,7 +80,7 @@ Negative results are kept, not deleted (README §7).
 *right slide* (one step along a rail, tree before and after) · *star* (all
 brackets at position 1) · *staircase* · *growth placement* (longest-first,
 one fresh vertex per bracket) · *anchor* (a vertex that can carry label 1 in
-a growth placement) · *island* (connected component of the slide graph; in §11 also a block of used labels between the two end blocks) · *run* (maximal interval of unused labels) · *clean cut*, *gap split* (§9–10) · *deal*, *zigzag deal* (§12–13: spiders with the centre at label 0).
+a growth placement) · *island* (connected component of the slide graph; in §11 also a block of used labels between the two end blocks) · *run* (maximal interval of unused labels) · *clean cut*, *gap split* (§9–10) · *deal*, *zigzag deal* (§12–13: spiders with the centre at label 0) · *outer bracket* (§27: the longest bracket, joining the two end dots; every build can be done inside it).
 Use "spider" in mathematical text; "starfish" is the author's name for it.
 
 ## Layout

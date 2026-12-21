@@ -1,0 +1,9 @@
+*
+!.gitignore
+!*.md
+!*.py
+!*.sh
+!*.cpp
+!*.h
+out/
+__pycache__/

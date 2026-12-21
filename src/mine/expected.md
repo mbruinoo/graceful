@@ -1,0 +1,53 @@
+# Expectations, written before the reading of each result
+
+1. **Broad mining of the 400,000 stored 12-dot openings (features singly, then pairs, then triples).**
+   Expected: no single feature implies live with large support beyond trivialities (few dots missing); the best dead
+   certificates are "the move generator is empty" and "some waiting dot never gets a port". Best single separator:
+   something about ports beats Q for dead rows; I expect P(live) spread of at most 0.9 / 0.1 at 8 dots.
+   Actual: single best separator is the NUMBER OF LEGAL MOVES from the line (AUC 0.86 class A, 0.80 class N at 8 dots),
+   ahead of Q (0.71, 0.69) and of every port feature; the zero-exception rules with large support are near-trivial
+   (at most 2 dots missing, no moves, waiting dots without a move).
+2. **A boosted-tree score trained on stored 12-dot rows, tested on trees it has not seen and on random trees of 16 to 30 dots.**
+   Expected: AUC 0.95 on unseen 12-dot trees, about 0.85 at 16 to 30 dots; Q alone about 0.70.
+   Actual: 0.957 (A) and 0.958 (N) on unseen 12-dot trees, 0.949 and 0.933 on random 16..30 (better than expected); Q 0.72 / 0.69
+   and 0.66 / 0.68. Most useful after the move count: E (all demand on one end and the rest a caterpillar hung there), then
+   SHORTDEM, the demand on the two dots of the length-1 bracket, and KMAX (is there a gap under every bracket?).
+3. **The turn-over.** On a line with a gap under every bracket (all brackets cross one place), reverse the left block and
+   reverse the right block. Every length d becomes m - d, so the line stays graceful, and the two dots of the length-1
+   bracket become the two end dots. Test: is the verdict the same for a line and its turned-over line?
+   Expected: equal in 85 to 95 % of cases (moves that keep a common gap correspond one to one, the others do not); not exact.
+   Actual: one row per picture (merging lines that differ by an automorphism of T; the raw 0.66 at n = 10 was near-stars counted
+   thousands of times), n = 10: agree 0.87 to 1.00 in A, 0.85 to 1.00 in N; random 16..30 dots 0.95 and 0.93. Never exact, but
+   the two kinds of disagreement are EQUAL in every exact row: the reachable common-gap lines are closed under the turn-over (n <= 10).
+4. **Q's twin.** If the turn-over nearly keeps the verdict, "largest demand on a dot of the length-1 bracket of a common-gap line"
+   (Q*) should predict live about as well as Q. Expected at 8 of 12 dots, class A: live 0.8 with Q* only, 0.35 with neither.
+   Actual (one row per picture, store, 7-8 of 12 dots, class A): Q only 0.86, Q* only 0.92, both 0.99, neither 0.41. In class N 0.55 / 0.81 /
+   0.89 / 0.21. Random 16..30 dots, 9-14 placed: A 0.82 (Q only) against 0.99 (Q* only); N 0.53 against 0.75. Q* beats Q everywhere
+   except the 3-6 dot rows of A, where both are above 0.96.
+5. **Chain rule M2: on every line Q or Q* holds** (weaker than M). Class N: M first fails at 14 (the X tree).
+   Expected: M2 passes 14 and 15 in N, and fails somewhere at 16 to 18.
+   Actual: wrong. M2 fails at 14 on the same X tree as M (one tree). The X tree kills rules of this kind as a family.
+6. **Tournament of line rules, classes N and A, all trees n = 8..15.** Expected: "a dot of largest demand has a port" survives N to 15 (known);
+   "at most t waiting dots away from the four special places" fails early for t = 0, later for t = 1, 2; most first failures fall on
+   few trees (X tree, S(4,4,4)-like spiders, double and triple stars).
+   Actual: half right. In N most kills at 14 are the X tree (6 rules at once), at 15 the triple star with 4,4,3 leaves, at 9 the
+   hub with four 2-legs and the triple star (2,2,1), at 13 the spider S(4,4,4). NEW and not expected: "largest demand on an end dot
+   OR on a dot of the length-1 bracket" (no common gap asked) passes the X tree and every tree to 15 in N (one tree of 15 undecided),
+   and in class A "largest demand on a dot of the length-1 bracket" ALONE holds to 15 (one undecided).
+7. **The same two rules one size up (16) and on random trees of 20 to 30 dots.** Expected: both hold at 16; at 20 to 30, found for 80 %
+   within 2 s, never NONE.
+   Actual (partly): N, Q/Qshort: 15 now complete (7,741 of 7,741); 16 has 2 trees with no chain and 4 undecided. The universal list
+   killed it in 2 s without that sweep (S(3,10,11), 25 dots).
+8. **Universal list against the class A survivors.** Expected: most class A survivors die on S(3,10,11), X(8) or Tri2(3,3,3).
+9. **Dead rule from the pool: only a bare path is missing (one missing leaf, r >= 3) and it hangs neither on an end dot nor on a
+   length-1-bracket dot of a common-gap line => dead** (472 of 472 class A rows). A path can only be added by single inserts, so the
+   class does not matter. Expected: true for all sizes for r large; r = 3 may have exceptions beyond 12 dots.
+   Actual: stronger than expected. On EVERY graceful line with m <= 11 dots (155,632 lines at 11) every dot takes a bare path of length
+   0, 1, 2 or for ever (tested to 12), nothing in between, and "for ever" happens exactly on the end dots and on the length-1-bracket dots of a
+   common-gap line. No exception at r = 3.
+10. **Two bare paths at once.** For a line and two dots v, w, which pairs (a, b) of path lengths can both be hung (moves may alternate)?
+    Expected, after the path law: each pair of dots has either a bounded set (say a + b <= 6) or infinite strips "one of them is special".
+    In class A the two-leaf move adds one dot to each path at once, so I expect more, maybe unbounded, sets there.
+    Actual (T, m <= 7, K up to 10): next to an endless path the buried dot still gets at most 3; two paths at two buried dots at most 4 together;
+    two paths on the same end dot: the shorter one gets at most 3 except on one line. Class A (m = 5, 6): two buried dots can both run past K.
+    So the two-leaf move is what lets buried dots carry long legs. Stronger split than expected.
