@@ -5371,8 +5371,23 @@ item, are in [`tools/meet/PROOFS.md`](tools/meet/PROOFS.md); reports are in
 [`tools/meet/FINDINGS.md`](tools/meet/FINDINGS.md) rows 22–54. Item labels below are those of the proofs file.
 
 Setting: dots on slots 0..m−1, one bracket per edge, lengths 1..m−1 each once. *Peel*: remove a leaf and close its
-slot. *Insert*: the reverse. The statement "every tree other than a path has a line with a peelable leaf" is the
-leaf-removability conjecture recorded on MathWorld (E. Pegg, 2026; checked there through order 22) and is not ours.
+slot. *Insert*: the reverse. The insert move is the "leaf extension" on MathWorld's Graceful Tree Conjecture page
+(suggested by E. Pegg, pers. comm. there, Aug 2026), which reports that every rooted tree through order 22 has some
+graceful labeling and gap accepting a new leaf at the root (E. Weisstein); it is not ours and is not called a
+conjecture there.
+**Attribution, after a literature pass on 21 Dec 2026** (FINDINGS row 63; web only, arXiv and most journals not
+reachable). The suffix criterion behind T1 and T2 ("precisely the crossing lengths must form a suffix") and the fact
+that an insert keeps the old lengths in order (the lemma of §25) are stated in A. Younso, *Graceful trees from
+prescribed path extensions*, [hexagon:2612.01478v1](https://hexagonmath.org/2612.01478v1), 12 Dec 2026, p. 4, which
+predates their appearance here; the same preprint (p. 5) has an exact two-slot test for a pendant two-edge path whose
+condition is a word in the blocks 1 and 20, the mechanism of T4. The arguments in the proofs file were written
+independently; **Proved** below records that an argument is written and refereed here, not priority. Not found in the
+sources opened: the removal form with the distance clause, the two-separate-leaves rule T4, the band rules of §25,
+and any statement or computation that inserts plus a second move build every tree. For T(a,b,L): the cases a = 0,
+b = 0 or L = 1 (caterpillars, Rosa), L ≤ 3 (diameter ≤ 5, Hrnčiar–Haviar) and a + b ≤ 3 (at most four leaves,
+Huang–Kotzig–Rosa) are **Classical** as statements of gracefulness; for L ≥ 4, a, b ≥ 1, a + b ≥ 4 no covering
+theorem was found in Gallian's survey (29th ed.), and the lobster papers of Mishra–Panigrahi, which may cover part,
+could not be opened.
 The two-leaf move is the main session's (`src/attack2/explore/zerolive/zb_live.cpp`).
 
 | Item | Statement | Status |

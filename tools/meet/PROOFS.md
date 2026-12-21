@@ -15,6 +15,10 @@ Sources: referee reports [`referee/tree_A.md`](referee/tree_A.md), [`referee/tre
 marked "(corrected after referee report, 20 Dec 2026)". In this file the status of each item is given as the two
 verdicts, quoted, and the phrase "two referees, no gap found" where both say so for the argument as written here.
 
+**Attribution note, 21 Dec 2026.** The suffix criterion of T1/T2 and the order-preservation lemma are stated in
+A. Younso, hexagon:2612.01478v1 (12 Dec 2026, p. 4); a block-word test close to T4 is on its p. 5. The arguments
+below were written independently. See README §24 and FINDINGS row 63.
+
 ## Table
 
 | item | claim (short) | where | tree_A / graph_A verdict | tree_B / graph_B verdict |
