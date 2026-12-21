@@ -23,6 +23,8 @@ struct RuleCtx { int n; const vector<vector<int>>* A; const vector<vector<short>
 struct Rule {
   vector<string> names;
   bool usesCount = false;   // the predicate depends on nTwoBefore: the count is then part of the memo key
+  vector<int> marked;       // vertices the rule names: the search must not treat them as interchangeable with
+                            // isomorphic siblings (the automorphism reduction is switched off for them)
   vector<function<bool(const MoveInfo&)>> preds;
   vector<function<bool(int, int)>> startPreds;   // start edge (u, v)
   bool ok(const MoveInfo& mi) const { for (auto& p : preds) if (!p(mi)) return false; return true; }
@@ -55,7 +57,7 @@ static Rule makeRule(const string& spec, const RuleCtx& C) {
     else if (key == "mindist") { int d = stoi(val); RuleCtx c = C; R.preds.push_back([d, c](const MoveInfo& m) { return m.nv == 1 || (*c.dist)[m.v[0]][m.v[1]] >= d; }); }
     else if (key == "diam") { RuleCtx c = C; R.preds.push_back([c](const MoveInfo& m) { return m.nv == 1 || diametralPair(c, *m.posAfter, m.v[0], m.v[1]); }); }
     else if (key == "diffpar") { R.preds.push_back([](const MoveInfo& m) { return m.nv == 1 || m.par[0] != m.par[1]; }); }
-    else if (key == "lastleaf") { int x = stoi(val); int nn = C.n;
+    else if (key == "lastleaf") { int x = stoi(val); int nn = C.n; R.marked.push_back(x);
       R.preds.push_back([x, nn](const MoveInfo& m) { bool adds = m.v[0] == x || (m.nv == 2 && m.v[1] == x); return !adds || m.mAfter == nn; });
       R.startPreds.push_back([x, nn](int u, int v) { return nn == 2 || (u != x && v != x); }); }
     else { fprintf(stderr, "unknown rule %s\n", key.c_str()); exit(2); }

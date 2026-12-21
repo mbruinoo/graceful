@@ -70,7 +70,8 @@ static bool classOK(int nv, int flags) { if (nv == 1) return true;
 // while RESV sits on an end slot)
 static int RESV = -1; static vector<char> RESERVED; static int NRES = 0; static long RESBONUS = 0;
 static void kidReps(int p, const VI& pos, VI& out, int avoid = -1) { out.clear(); vector<u64> seen;
-  for (int c : A[p]) if (pos[c] < 0 && c != avoid && !(RESV >= 0 && RESERVED[c])) { u64 h = rh(c, p); if (find(seen.begin(), seen.end(), h) == seen.end()) { seen.push_back(h); out.push_back(c); } } }
+  for (int c : A[p]) if (pos[c] < 0 && c != avoid && !(RESV >= 0 && RESERVED[c])) { u64 h = rh(c, p);
+    for (int x : RULE.marked) if (x == c) h ^= 0x7f4a7c159e3779b9ULL * (u64)(c + 1); if (find(seen.begin(), seen.end(), h) == seen.end()) { seen.push_back(h); out.push_back(c); } } }
 
 static bool ruleOK(const VI& bigAt, const VI& bigPos, const Mv& mv, int nTwoBefore, int mBefore) {
   if (RULE.preds.empty()) return true;
@@ -441,7 +442,7 @@ int main(int argc, char** argv) {
     else if (a == "--level") NMCSLEVEL = stoi(nx()); else if (a == "--reserve") RESK = stoi(nx()); else if (a == "--resbonus") RESBONUS = stol(nx());
     else { fprintf(stderr, "unknown option %s\n", a.c_str()); return 2; } }
   // defaults found by the coarse scan: pin a leaf-rich vertex at slot 0 on (every / every other) restart
-  PINK = pinOpt >= 0 ? pinOpt : 2; PINMIX = pinmixOpt || (!nopinmix && CLS <= 1);
+  PINK = pinOpt >= 0 ? pinOpt : 2; PINMIX = pinmixOpt || !nopinmix;
   FILE* cf = chainFile.empty() ? nullptr : fopen(chainFile.c_str(), "a");
   string line; int idx = 0;
   while (getline(cin, line)) {
@@ -451,6 +452,7 @@ int main(int argc, char** argv) {
       if (first == "TREE") { int nn, root; ss >> tag >> nn >> root; int a, b; while (ss >> a >> b) TE.push_back({a, b}); }
       else { string s = line; for (char& ch : s) if (ch == '-') ch = ' '; stringstream s2(s); int a, b; while (s2 >> a >> b) TE.push_back({a, b}); } }
     for (auto& e : TE) n = max(n, max(e.first, e.second) + 1);
+    if ((int)TE.size() != n - 1) { printf("tree %s n %d result BADINPUT (not a tree: %zu edges)\n", tag.c_str(), n, TE.size()); fflush(stdout); continue; }
     A.assign(n, {}); for (auto& e : TE) { A[e.first].push_back(e.second); A[e.second].push_back(e.first); } RHm.clear();
     DIST.assign(n, vector<short>(n, -1)); for (int s = 0; s < n; s++) { VI q = {s}; DIST[s][s] = 0; for (size_t i = 0; i < q.size(); i++) for (int y : A[q[i]]) if (DIST[s][y] < 0) { DIST[s][y] = DIST[s][q[i]] + 1; q.push_back(y); } }
     rng.seed(seed * 1000003ULL + idx); Z.assign(n, vector<u64>(n)); for (auto& r : Z) for (auto& x : r) x = rng();
