@@ -1,0 +1,11 @@
+// fam.cpp: universal lines of given rooted trees (bracket strings on stdin, root = v, spares included). One line of output per tree.
+// usage: ./fam [SHOW] < trees   (SHOW = universal lines printed; ALL=1: every line instead)
+#include "big32.h"
+int main(int argc, char** argv) { int SHW = argc > 1 ? atoi(argv[1]) : 0; vector<string> in; string s; while (cin >> s) in.push_back(s); vector<string> out(in.size()); atomic<size_t> nx{0}; vector<thread> th;
+  for (int t = 0; t < 4; t++) th.emplace_back([&] { size_t i; while ((i = nx++) < in.size()) { VV T = parse(in[i]); int n = T.size(); vector<Set> LV; if (!allLines(T, LV, getenv("CAPL") ? atol(getenv("CAPL")) : 30000000)) { puts((in[i] + " CAPPED").c_str()); continue; } long orb = 0, par = 0, all = 0, tot = 0; int best = 99; map<string, long> each; string sh; Tr X; set<u64> any, tr; X.AD = T; X.dfsh(0, -1); for (int y = 1; y < n; y++) if (T[y].size() == 1) tr.insert(X.marked(y));
+      for (auto& it : LV[n]) { tot++; if (getenv("ALL")) sh += "\n     " + show(it.first, n); const L& x = it.first; adj(x, n, X.AD); X.dfsh(0, -1); vector<int> lf; for (int y = 1; y < n; y++) if (X.AD[y].size() == 1) lf.push_back(y); vector<char> g(n, 0); L z;
+        for (int y : lf) if (cut(x, n, 1 << y, 1, z) && LV[n - 1].count(z)) g[y] = 1;
+        for (size_t a = 0; a < lf.size(); a++) for (size_t b = a + 1; b < lf.size(); b++) if (!(g[lf[a]] && g[lf[b]]) && cut(x, n, 1 << lf[a] | 1 << lf[b], 2, z) && LV[n - 2].count(z)) { L q; if (!cut(x, n, 1 << lf[a], 1, q) && !cut(x, n, 1 << lf[b], 1, q)) g[lf[a]] = g[lf[b]] = 1; }
+        set<u64> A, O; map<int, int> P; bool ev = true; for (int y : lf) if (X.AD[y][0]) { u64 h = X.marked(y); A.insert(h); if (g[y]) O.insert(h); P[X.AD[y][0]] |= g[y]; ev &= g[y]; } for (u64 h : O) any.insert(h); bool p = true; for (auto& q : P) p &= q.second; best = min(best, int(A.size() - O.size())); if (A.size() == O.size()) { orb++; if (orb <= SHW && !getenv("ALL")) sh += "\n     " + show(x, n); } par += p; all += ev; }
+      stringstream o; o << in[i] << " n " << n << " lines " << tot << " orb " << orb << " par " << par << " all " << all << " fewest orbits left " << best << " orbits " << tr.size() << " LASTorbits " << any.size() << sh; out[i] = o.str(); static mutex mu; lock_guard<mutex> gg(mu); puts(out[i].c_str()); fflush(stdout); } });
+  for (auto& x : th) x.join();  }
