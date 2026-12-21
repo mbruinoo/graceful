@@ -5614,6 +5614,13 @@ Checked by computer only, or not kept:
   ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §9, confirmed by the worker's separate code; ledger rows
   77, 78). With three leaf children on v it fails at 18 dots; four to seven repair this tree. With one leaf child
   it **fails** from n = 8.
+* Later exact sweeps (`src/bigpar`, interim, ledger row 87; key cases confirmed by a second program sharing no
+  code): the up-to-symmetry form **fails** first at 16 dots, on exactly one tree,
+  `(()()((((((()((())(()())))))))))` (41 lines, none universal), and on one tree at 17. "Every leaf is last on
+  some buildable line" (LAST(2)) is true for all rooted trees with two leaf children on v, n ≤ 17, and **fails**
+  at 22 dots: v with two leaf children and two bare legs of 4 and 15 edges has exactly one buildable line. At 23
+  dots, v with two leaf children and bare legs of 5 and 15 edges has no class A buildable line with v on an end.
+  The failures are thin trees with long bare paths.
 * Still an **Observation** on that tree and on 800 stars and hooks with two or three leaf children on v, n ≤ 20:
   every leaf is last on *some* buildable line (LAST(2)). On the 17-dot tree there are 114 lines that serve every
   leaf when the rest is only asked to be graceful, not buildable; that form has not been run over all trees.
