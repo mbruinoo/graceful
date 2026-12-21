@@ -18,11 +18,11 @@
    The share of defect-1 lines one move from a graceful line falls from 97% (m = 5) to 27% (m = 10); "within two
    moves" **fails** at m = 8 and "within three" at m = 10. The defect ≤ 1 lines of a tree fall apart into many pieces
    (210 of the 235 trees at 11 dots). At 30 dots only 3 of 20 canonical defect-1 lines are within two moves (§2, §5).
-4. **One level higher the landscape has no traps.** For every tree on m ≤ 10 dots [11 pending] the lines with defect
+4. **One level higher the landscape has no traps.** For every tree on m ≤ 11 dots the lines with defect
    ≤ 2 form one connected piece under swaps and shifts, and from every defect-2 line a walk that never goes above
    defect 2 reaches a graceful line. So "allow one extra missing length, then descend" never gets stuck in this range.
    It is a search, not a repair: at 30 dots such a walk finds a graceful line for 17 of the 17 trees it was run on,
-   but moves 25 to 30 of the 30 dots. **Observation** (m ≤ 10; sampled at 30 and 50, §3, §5).
+   but moves 25 to 30 of the 30 dots. **Observation** (all trees, m ≤ 11; 183 million lines of defect ≤ 2 at m = 11; sampled at 30 and 50 dots, §3, §5).
 
 The idea of Part B, measuring how far a tree is from graceful and following the defect through a build, is the
 author's (21 December 2026; quoted in §2). The quantity is classical: m − 1 − def(T) is the **gracesize** of T
@@ -262,10 +262,10 @@ Every swap or shift of it misses two lengths or more.
 | 8 | 23 | 1 (the spider above) | 2 | 0 | 0 |
 | 9 | 47 | 3 | 6 | 0 | 0 |
 | 10 | 106 | 63 | 772 basins, 838 lines (sizes 1 to 4) | 0 | 0 |
-| 11 | 235 | 210 | 20,432 basins, 23,928 lines (sizes 1 to 8; 0.19% of defect-1 lines) | [pending] | [pending] |
+| 11 | 235 | 210 | 20,432 basins, 23,928 lines (sizes 1 to 8; 0.19% of defect-1 lines) | 0 | 0 |
 
 **Fails**: "for every tree the defect ≤ 1 lines are connected" at m = 8 (spider with legs 1, 3, 3). **Observation**
-(every tree, m ≤ 10 [11 pending]): the defect ≤ 2 lines of every tree are connected, and every defect-2 line has a
+(every tree, m ≤ 11; 183,085,008 lines at m = 11): the defect ≤ 2 lines of every tree are connected, and every defect-2 line has a
 path to a graceful line through lines of defect ≤ 2. So defect is a usable potential if one extra missing length is
 allowed as a buffer, and not if none is. The closed level-1 basins are few (under 0.2%), but they exist at every size
 from 8 on and grow in number faster than the lines.
@@ -349,7 +349,10 @@ surviving statement is about the landscape: *for every tree, the lines of defect
 shifts.* With F1 it would give a route: graceful line of T − ℓ, add ℓ (defect ≤ 1), walk inside defect ≤ 2 to a
 graceful line of T. A proof would need a reason why any defect-2 line has a non-increasing path down, e.g. a
 potential finer than the defect (which lengths are missing, which doubled) that strictly drops along some swap. No
-such potential was found; the strict local minima at defect 1 (§3) show that the defect alone is not it.
+such potential was found. One restriction is certain: the strict local minima at defect 1 (§3) have every swap and
+shift neighbour at defect ≥ 2, so **no potential that refines the defect** (defect first, anything after) can be free
+of local minima under these moves from m = 8 on; a working potential must sometimes prefer a line with more missing
+lengths.
 
 ## 6. Programs and commands
 
@@ -362,7 +365,7 @@ length, union-find with rollback).
 | `python3 younso.py`, `python3 younso2.py`, `python3 rootedarm.py 11`, `python3 younso_t2.py 4` | §1 | seconds to a minute |
 | `./dlines m 99 [two] [ex]` | §2.4, §3 counts, traps, one- and two-move repair | m = 10: several minutes |
 | `./repair m all`, `./repair m top` | §2.3, §2.4 distances | m = 10 / 11: seconds |
-| `./basins m 1`, `./basins m 2` | §3 strict minima, components, closed basins | m = 11, L = 1: 40 s; m = 10, L = 2: 83 s |
+| `./basins m 1`, `./basins m 2` | §3 strict minima, components, closed basins | m = 11, L = 1: 40 s; m = 10, L = 2: 83 s; m = 11, L = 2: 25 min, 5 GB |
 | `./lf m`; `python3 lfsum.py lfM.txt` | §4.2 | m = 11: 6 s |
 | `../endgame/eg N --classify 8 --rowsmin 1 --noext < treesN.txt > cN.rows; ./chaindef treesN.txt 8 < cN.rows` | §4.3 (trees: `python3 ../gentrees.py N` in a-b form, as `../endgame/exact.sh` does) | n = 12: about 10 min, 5 GB of rows |
 | `python3 b1bounds.py N 200 1` | §2.2 F3 | seconds |

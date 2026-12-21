@@ -14,7 +14,7 @@
    guess at N = 30: distance <= 2 for about a third, a walk capped at defect 2 succeeds for nearly all others within
    10^7 proposals; at N = 50 the walk succeeds for about half.
    Result: basins m 1 -- the guess fails at m = 8 (one tree, the spider with legs 1, 3, 3: two isolated defect-1 lines).
-   Added after that result: guess that with defect <= 2 allowed the set is connected for every tree. Result: holds m <= 10.
+   Added after that result: guess that with defect <= 2 allowed the set is connected for every tree. Result: holds m <= 11.
 4b. `lf m`: guess that d grows roughly like j/2 along a build and that the bound d <= j is never attained beyond j = 2.
    Result: d is at most min(j, max(1, k-1)); d = j occurs up to j = 4 (m = 10, 11). The guess was too pessimistic in
    the middle and too optimistic at the end.
