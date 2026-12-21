@@ -5529,6 +5529,7 @@ moves, each containing the one before: **T** sorted-gap inserts only (§24, T2);
 |---|---|---|
 | Ends are joined | On a graceful line of m dots the bracket of length m − 1 joins the two end dots. So a new end dot hangs on the opposite end, and a two-leaf move that makes a new end can be split into two single inserts. | **Proved** |
 | Fixed-end lemma | Let X be T, N, B or A. If a line L with v on an end dot has a chain in X, it has a chain in X with v on that end on every line. The last move is the same unless it places v; if it places v together with a leaf y, the new last move adds y alone. | **Proved** |
+| Two-end form | Let X be T, N, B or A. Every line with a chain in X has a chain in X that starts from the edge joining its two end dots (the *outer bracket*) and keeps both dots on the ends on every line, halfway lines of two-leaf moves included. The new chain is a reordering of the old one; in N and B it uses the same pairs. | **Proved** |
 
 *Why, in one picture.* Take the last time v became an end: it was hung on the opposite end u, outside a smaller line
 L′. Build L′ by induction with u pinned to its end, and draw the bracket v–u over every line of that chain. It is
@@ -5536,8 +5537,14 @@ one new longest bracket over every gap, so the count k of longest brackets over 
 go up by one: every distance m − k, every doubled and missing length, and every halfway line keep their type, and
 each move stays in its class.
 
+The two-end form was written by referee B and checked by two further referees
+([`end_C.md`](tools/meet/referee/end_C.md), [`end_D.md`](tools/meet/referee/end_D.md)). Consequence: the buildable
+lines of a tree split into disjoint classes, one per edge, and each is built strictly inside its outer bracket.
+
 Checked by computer only, or not kept:
 
+* **Observation.** Lines buildable from the outer bracket with both ends pinned equal all buildable lines:
+  0 differences, all trees on n ≤ 14, each class (referee D's own code).
 * **Observation.** Lines buildable with v pinned equal buildable lines with v on an end: 0 differences, all trees and
   all v on n ≤ 14, each class (referee A's own code); n ≤ 13 by a second method (referee B).
 * The lemma does not preserve state rules: the new chain passes through other lines, so a chain obeying "a dot of
