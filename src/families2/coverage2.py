@@ -6,10 +6,8 @@ from gen import chain_lines
 import gen2
 def old(a, b, L): return chain_lines(a, b, L) is not None or chain_lines(b, a, L) is not None
 def new(a, b, L):
-    bs = gen2.base(L)
-    if bs is None: return False
-    _, a0, b0 = bs
-    return (a >= a0 and b >= b0) or (b >= a0 and a >= b0)
+    if (a, b, L) in gen2.FIXED or (b, a, L) in gen2.FIXED: return True
+    return any((a >= a0 and b >= b0) or (b >= a0 and a >= b0) for _, a0, b0 in gen2.bases(L))
 if __name__ == "__main__":
     AM, LM = int(sys.argv[1]), int(sys.argv[2]); tot = c_old = c_any = 0; miss = {}
     for L in range(1, LM + 1, 3):
