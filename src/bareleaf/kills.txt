@@ -1,0 +1,21 @@
+# rule | smallest counterexample ([ ] marks y, or u in the edge-rooted rows) | dots | checked to.   All with j >= 2 spares, class A.
+some universal line of T comes by one move from a smaller universal line (E1) | (()()((())(()()()()()()))) | 13 | 14
+some universal line of T comes by one move from a smaller universal line, the move adding a leaf that is not a spare | (()()((())(()()()()()()))) | 13 | 15
+edge-rooted E1: every (T,v,u) with a universal line has one that comes from a universal line with the same ends v and u ([] = u) | ([(())(()()())]()()) | 10 | 14
+every (T,v,u) with j spares has a universal line with u on the far end | ([()(())]()()()) | 8 | 14
+y the only leaf on a dot that keeps other children: a universal step always exists (case B) | (()()(((([](((()))))))((())))) | 15 | 15
+y a second or later leaf on its dot: a universal step always exists (case C) | (()()(((((([]())(()))))))) | 13 | 15
+y = deepest leaf has a universal step | (()()((([]))(()()()))) | 11 | 15
+y = leaf nearest to v has a universal step | (()()(((((([])(()()))))))) | 13 | 15
+y = leaf whose parent has most leaves | (()()(((((([]())(()))))))) | 13 | 15
+y = leaf whose parent has fewest leaves | (()()((([]))(()()()))) | 11 | 15
+y = leaf whose parent has most children | (()()(((((([]())(()))))))) | 13 | 15
+y = leaf whose parent has fewest children | (()()((([]))(()()()))) | 11 | 15
+y = any leaf on the heaviest branch at v | (()()((([]))(()()()))) | 11 | 15
+y = any leaf on the lightest branch at v other than spares | (()()((([]))(()()()))) | 11 | 15
+y = end of the walk down the heaviest child each time | (()()(((((([]())(()))))))) | 13 | 15
+y = end of the walk down the lightest child each time | (()()((([]))(()()()))) | 11 | 15
+y = end of the walk down the tallest child each time | (()()((([]))(()()()))) | 11 | 15
+the last move is y alone, from universal to universal, for some non-spare y | (()()((())(()))) | 8 | 14
+a property P+ implying universal such that every P+ line of T - y extends by y alone, y from the heaviest or tallest walk | (()()((((()))))) | 8 | 12
+a property P+ implying universal such that every P+ line of T - y extends by y alone, y from the lightest walk | (()()(())) | 5 | 12
