@@ -1,0 +1,16 @@
+--- op.cpp
++++ op.cpp
+@@ -232,7 +232,12 @@
+ static void initQ() { PAR0.assign(n, -1); SZ0.assign(n, 1); VI ord = {0}; vector<char> seen(n, 0); seen[0] = 1;
+   for (size_t i = 0; i < ord.size(); i++) for (int y : A[ord[i]]) if (!seen[y]) { seen[y] = 1; PAR0[y] = ord[i]; ord.push_back(y); }
+   for (int i = n - 1; i > 0; i--) SZ0[PAR0[ord[i]]] += SZ0[ord[i]]; }
+-static long score(const VI& at, int nTwo) { long b = SCOREMODE == 2 ? scoreLine2(at, nTwo) : scoreLine(at); if (QW > 0 && qLine(at)) b += (long)QW; return b; }
++static map<pair<int,int>, int> HGT; static vector<pair<int,int>> HTE;
++static int hgt(int c, int p) { auto it = HGT.find({c, p}); if (it != HGT.end()) return it->second; int h = 0; for (int y : A[c]) if (y != p) h = max(h, hgt(y, c)); return HGT[{c, p}] = h + 1; }
++static int buriedDepth(const VI& at) { if (HTE != TE) { HGT.clear(); HTE = TE; } int m = at.size(); if (m == n) return 0; VI pos; posOf(at, pos); int lo = 0, hi = m, a1 = 0, b1 = 0; VI d(m, 0);
++  for (int i = 0; i < m; i++) for (int y : A[at[i]]) { if (pos[y] < 0) d[i] = max(d[i], hgt(y, at[i])); else if (pos[y] > i) { lo = max(lo, i + 1); hi = min(hi, pos[y]); if (pos[y] == i + 1) a1 = i, b1 = i + 1; } }
++  int r = 0; for (int i = 1; i + 1 < m; i++) if (!(lo <= hi && (i == a1 || i == b1))) r = max(r, d[i]); return r; }
++static long score(const VI& at, int nTwo) { long b = SCOREMODE == 2 ? scoreLine2(at, nTwo) : scoreLine(at); if (QW > 0) b -= (long)QW * buriedDepth(at); return b; }
+ 
+ // ---------------- chain bookkeeping and output ----------------
+ struct Result { bool found = false, exhausted = false; vector<VI> chain; string method; long nodes = 0; };

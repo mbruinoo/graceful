@@ -8,7 +8,7 @@ dots. It grows for ever exactly when v is at one of the **special places**:
 * some gap lies under **every** bracket (a *common gap*) and v is one of the two dots of the length-1 bracket.
 
 **Status:** argument written below, **not refereed**. Checked by computer on every graceful line with m = 4 to 13 dots, every dot
-(8,733,628 lines at 13): no exception (`./path 13 8`). Found by mining the scratch store, not by looking for it (WRITEUP §3).
+(8,733,628 lines at 13): no exception (`./path 13 8`). Found by mining the scratch store, not by looking for it ([WRITEUP](WRITEUP.md) §1).
 Not searched for in the literature.
 
 **Why it matters.** Every move class of the notebook (T, N, B, A) hangs its leaves on old dots, so when all that is missing is one
@@ -105,7 +105,7 @@ special before it.* So everything ever hung below a buried dot is buried too.
 **Depth bound.** *Let r dots be missing, and let h be the depth of a branch missing below a buried dot (number of dots on the longest path
 down from it). If the line is live then h ≤ 3(r − h) + 2, that is 4h ≤ 3r + 2. In class T: h ≤ 2(r − h) + 2, that is 3h ≤ 2r + 2.*
 
-**Status:** argument written below, **not refereed**. No exception among all rows of the tables (WRITEUP §4).
+**Status:** argument written below, **not refereed**. No exception among all rows of the tables ([WRITEUP](WRITEUP.md) §1).
 
 1. Take the longest path x₁, …, x_h below the buried dot. Two dots of it never go in together, since each leaf of a two-leaf move hangs on an old dot.
 2. At most j = r − h moves place a dot off the path. All other moves place one x alone.

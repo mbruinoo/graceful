@@ -5519,7 +5519,7 @@ slot 0, and an induction on leaves may assume the root never moves. The argument
 [`src/whyend/WRITEUP.md`](src/whyend/WRITEUP.md) §2, written out class by class in
 [`end_A.md`](tools/meet/referee/end_A.md) and [`end_B.md`](tools/meet/referee/end_B.md); two independent referees
 found no gap. Attribution: found in the helm session (21 Dec 2026), resting on T2 and T4 of §24 and the one-band
-rules of §25; not searched for in the literature, so no novelty is claimed.
+rules of §25; not found in a literature pass of 21 Dec 2026 (`tools/meet/FINDINGS.md` row 75, which lists what was read and what could not be opened); that is not a claim of novelty.
 
 A *chain* is a sequence of lines from a single edge to the final line, each step one move. The four classes of
 moves, each containing the one before: **T** sorted-gap inserts only (§24, T2); **N** also the near-miss move (§25);
@@ -5551,6 +5551,121 @@ Checked by computer only, or not kept:
   largest remaining demand sits on an end" need not stay one.
 * "The dot of largest demand passes its role only to its own child" **fails** at n = 6 (edges 0-1 0-4 0-5 1-2 1-3:
   the role passes back from child to parent). True version: the role sits on an end dot and moves along tree edges.
+* "Every tree has a class A chain on which, at every line, a dot of largest remaining demand sits on an end"
+  (rule M; true for all trees on n ≤ 17, [`src/opening`](src/opening/WRITEUP.md)) **fails**: smallest known
+  counterexample the spider S(4,12,12), 29 dots, which has class A chains but none obeying M; also S(3,13,13),
+  S(4,9,19), S(5,14,14), S(6,14,14), S(13,18,22). Three-legged spiders to 28 dots all obey M; other trees on
+  18 to 28 dots were not searched in full ([`src/mine/WRITEUP.md`](src/mine/WRITEUP.md); two programs sharing no
+  code exhaust the first two; ledger row 79).
 * **Observation** (the induction candidate this serves, not proved): if v has at least two leaf children, any other
   leaf can be the last dot added with v on its end throughout, class A: all trees on n ≤ 15. With one leaf child
   this **fails** at n = 12.
+
+## 28. Twins: a leaf that comes off cleanly can be doubled in place
+
+If a leaf can be taken off a graceful line by itself, a twin can be slid in beside it, and everything that could be
+taken off before can still be taken off. This is the half of an induction step that adds a leaf next to an
+existing leaf of the same dot; the other half (a first leaf on a dot that has none) is open. The argument is in
+[`src/laststep/WRITEUP.md`](src/laststep/WRITEUP.md) §4, with two steps written out in
+[`sib_A.md`](tools/meet/referee/sib_A.md); two independent referees found no gap
+([`sib_A.md`](tools/meet/referee/sib_A.md), [`sib_B.md`](tools/meet/referee/sib_B.md)). Attribution: found in the
+helm session (21 Dec 2026), resting on the port lemma of §26 and the sorted-matching lemma of §25; not found in a
+literature pass of 21 Dec 2026 (`tools/meet/FINDINGS.md` row 75; the order-keeping ingredient is in Younso, §24); that is not a claim of novelty.
+
+A leaf y *peels alone* from a graceful line L when L − y, with the slot closed up, is graceful (rule T1 of §24).
+A pair of leaves {p, q} *peels* when L − p − q is graceful and the two go back in as a two-leaf move of §24, T4.
+v is on slot 0 throughout (§27).
+
+| Item | Statement | Status |
+|---|---|---|
+| Sibling lemma | Let y be a leaf on w that peels alone from a graceful line L. Put a second leaf y₂ of w in the gap beside y, on the side away from w, giving L⁺. Then L⁺ is graceful; y and y₂ peel alone from it; every other leaf that peels alone from L peels alone from L⁺; and a pair {p, q} without y that peels from L peels from L⁺ if and only if y peels alone from L − p − q. | **Proved** |
+| Buildable form | In classes T, B and A of §27 the same holds with "the rest is buildable" in place of "the rest is graceful", and a pair that was a legal last move stays one. | **Proved** |
+| Two short legs | Let T be v with two legs of length 2, v–u₁–y₁ and v–u₂–y₂, and any number of leaves on v. No graceful line of T with v on slot 0 lets both y₁ and y₂ peel alone. | **Proved** |
+
+*Why the lemma holds, in one picture.* The gap beside y on the side away from w is a port of w (§26): the brackets
+over it are exactly those over y, the longest ones, and w is at the right distance. Taking any other leaf out keeps
+all brackets in order of length (§25), so the same picture is still there, and the twin fits again.
+
+Checked by computer only, or not kept:
+
+* **Observation.** The lemma: 0 violations on every sibling step of every graceful line on n ≤ 12 (1,053,960
+  steps, referee A's own code; referee B's count agrees to within 3).
+* In class N the buildable form **fails**: smallest 5 dots, brackets 0-4 0-3 2-4 0-1, y on slot 2, pair on slots
+  1 and 3 (the pair stops being a near-miss).
+* Call a line *par-universal* when every dot w ≠ v that carries a leaf has a leaf that can be the last one added,
+  alone or in a pair. **Observation**, with an argument written by referee A and one reader so far: a sibling step
+  keeps a line par-universal exactly when each such dot has a leaf that peels alone, or in a pair {l, q} such that
+  y peels alone from L − l − q (classes T, B, A; 125,997 of 129,692 steps at n ≤ 12 in class A).
+* The same claim for lines that are *universal up to symmetry of the rooted tree* **fails** at 7 dots (brackets
+  0-6 0-5 0-4 2-5 1-3 0-1, double the leaf on slot 3: the twin breaks the symmetry that let one leaf stand for
+  another).
+* "Two-leaf moves cannot be avoided in a universal line of the two-short-legs trees" **fails** on the same 7-dot
+  line; it is true for par-universal lines.
+* The hypothesis this served, "every rooted tree whose root v has at least two leaf children has a par-universal
+  line with v on slot 0, class A", **fails**. In the up-to-symmetry form (every leaf other than v's own is served,
+  leaves exchanged by a symmetry fixing v counting as one) it is true for all rooted trees on n ≤ 15 (worker's
+  count, 12,486 at 15). In the strict form (every leaf-carrying dot) it fails earlier: 1, 2, 3, 7 rooted trees at
+  n = 12, 13, 14, 15, for example v with two leaf children and five legs of length 2 (13 dots, 337 lines, none
+  par-universal; `src/bigpar` early note, ledger row 80, not yet pushed by the worker). For both forms the
+  smallest known counterexample has 17 dots (16 was not searched in full):
+  `(()()((((((())(()(()()()()))))))))`, v with two leaf children and a stem of 5 edges to a dot c; c carries a dot
+  with one leaf, and a dot d with one leaf and a child that has four leaves. It has 3,497 graceful lines with v on slot 0, 50 of them buildable,
+  none universal or par-universal; the best serves 2 of the 3 leaf-carrying dots
+  ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §9, confirmed by the worker's separate code; ledger rows
+  77, 78). With three leaf children on v it fails at 18 dots; four to seven repair this tree. With one leaf child
+  it **fails** from n = 8.
+* Still an **Observation** on that tree and on 800 stars and hooks with two or three leaf children on v, n ≤ 20:
+  every leaf is last on *some* buildable line (LAST(2)). On the 17-dot tree there are 114 lines that serve every
+  leaf when the rest is only asked to be graceful, not buildable; that form has not been run over all trees.
+
+## 29. What a new leaf spoils, the throat, and the path law
+
+Three statements about a graceful line of a tree (dots on slots 0..m−1, one bracket of each length 1..m−1, the
+brackets forming a tree). Each argument is written in the file cited and was read by two independent referees.
+
+* **Survival rule. Proved** ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §2; referees
+  [`throat_A`](tools/meet/referee/throat_A.md), [`throat_B`](tools/meet/referee/throat_B.md)). Let a leaf y go in
+  at a port of w (§26), and let l ≠ w be a leaf that peeled alone before. Then l still peels alone iff exactly one
+  of these holds: the gap lies under l's bracket; l lies under y's bracket. A leaf that did not peel alone before
+  does not start to.
+* **Throat lemma. Proved** (same file §3; the pairs step and the buildable form as repaired by both referees, the
+  repairs read by a third, [`path_B`](tools/meet/referee/path_B.md) Job 2). A *throat* is a gap that every bracket
+  passes over (such lines are Rosa's α-labelings, 1967). Let L be a buildable line with a throat and w ≠ v a dot
+  beside it. Put a leaf y of w into the throat. Then the new line is graceful and buildable (classes T, N, B, A),
+  y peels alone, every other leaf except w that peeled alone still does, every pair that peeled together still
+  does, and there is again a throat, between w and y.
+* "No peel is lost, so a universal line stays universal" **fails**: 7 dots for universal, 8 dots for par-universal
+  (brackets 0-7 0-6 1-6 3-7 2-5 3-5 4-5, w on slot 4). It can be lost only when w was itself a leaf; it is kept iff
+  every dot other than v carrying a leaf other than w has a leaf other than w that peels last (both referees; the
+  two forms of the condition shown equal by the third).
+* **Path law. Proved** ([`src/mine/PATHLAW.md`](src/mine/PATHLAW.md); referees
+  [`path_A`](tools/meet/referee/path_A.md), [`path_B`](tools/meet/referee/path_B.md)). Take any dot v and hang a
+  bare path on it one dot at a time, each new dot on the one before, each by a sorted-gap insert (§24). Either the
+  path can grow for ever or it stops after at most 2 dots. It grows for ever exactly when v is an end dot, or some
+  gap lies under every bracket and v is one of the two dots of the length-1 bracket. Without "the brackets form a
+  tree" it fails at 4 dots (0-3, 0-2, 2-3). Found by mining the scratch store.
+* **Observation.** Path law: 0 exceptions on every graceful line on m ≤ 14 (73,547,332 lines at 14, referee A's
+  own code) and on random lines to 200 dots (referee B). Throat lemma: 0 violations on 60,358 throat steps,
+  m ≤ 13 (both referees).
+* Consequences in `PATHLAW.md` with no gap found by either referee: a line lacking only one bare path of 3 or
+  more dots can be finished exactly when the path hangs at a special place; a buried dot stays buried in every
+  class; depth bounds 4h ≤ 3r + 2 (3h ≤ 2r + 2 in class T) for live lines.
+* Any fixed bound on the number of placed dots waiting for a branch **fails** in every class, since it bounds the
+  pathwidth of the tree (argument in [`src/mine/WRITEUP.md`](src/mine/WRITEUP.md), no gap found by either referee).
+  "Some class A chain never has more than pathwidth + 1 dots waiting" is true for all trees on n ≤ 15; referee B
+  argues it **fails** on a 70-dot tree of pathwidth 3 by counting (one reader so far).
+* **Two-stars lemma. Proved** ([`src/pieces/WRITEUP.md`](src/pieces/WRITEUP.md) §4; referees
+  [`path_A`](tools/meet/referee/path_A.md), [`path_B`](tools/meet/referee/path_B.md) §9). Let T be v with
+  neighbours u₁ and u₂, a ≥ 1 leaves on u₁, b ≥ 1 leaves on u₂, and any number of leaves on v. In a graceful line
+  of T with v on slot 0, a leaf of u₁ and a leaf of u₂ never both peel alone. With v inside it **fails** at 5 dots
+  (0-4 0-3 1-3 1-2, v on slot 3); with three stars it **fails** at 12 dots (0-11 0-10 2-11 1-9 0-7 0-6 0-5 0-4
+  3-6 6-8 0-1). **Observation:** 0 exceptions on every graceful line of every such tree on 5 to 19 dots (68,642
+  lines at 19, referee A's own code). The pieces worker's; so "every leaf is last, alone" cannot be asked of one
+  line, and the twin step (§28) cannot carry a bounded-leaves hypothesis to all trees.
+* Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
+  repairs the referees', the two-stars lemma the pieces worker's. Literature pass of 21 Dec 2026 (ledger row 86,
+  partial: Gallian DS6, MathWorld, arXiv hits): the gracefulness part of the throat lemma is **Classical**
+  (Huang, Kotzig and Rosa, Utilitas Math. 21 (1982) 31–48, as quoted in
+  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1: an α-labeled graph and a gracefully labeled graph
+  glued at the right labels are graceful); that peels are kept was not found. The survival rule, path law and
+  two-stars lemma were not found. Not a claim of novelty.

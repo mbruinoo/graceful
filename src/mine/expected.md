@@ -53,6 +53,7 @@
     So the two-leaf move is what lets buried dots carry long legs. Stronger split than expected.
 11. **Q* as a search guide.** Class A, 100-dot benchmark, bigbuild's dfs with a soft bonus of 1,000 for Q (known: 94, 93 of 120 against 86) against the
     same bonus for "Q or Q*". Expected: 1 to 4 more trees than Q alone out of 60; within noise for random trees.
+    Actual: no gain, 35 against 37 of 60 (one seed, cap 15 s; the baseline without a bonus found 29, but ran beside other jobs).
 12. **Lines reachable under M (121,293 pictures, A, n = 9..11).** Expected: no invariant beyond consequences of the definition.
     Actual: as expected; every tight inequality found (centroid distance <= end demand - 1, ...) follows from Q.
 13. **Class T: how deep can a branch still missing at a buried (non-special) dot be, on a live line?** The two-path table says a buried
@@ -74,5 +75,23 @@
     Actual (16): no violation on 2,105,838 class A moves; no live row beyond the bound.
 17. **Buried depth as a search guide** (class A, 100 dots, cap 15 s, 60 benchmark trees, score minus W times the deepest branch missing below a buried dot).
     Expected: +5 to +10 trees over the baseline with W = 100 to 1,000; spiders gain most.
+    Actual: +6 (W = 100), +4 (W = 1,000), so no better than Q (+8); lobsters gain (3 to 10 of 10), spiders do not.
 18. **Chain rule "every branch missing below a buried dot has depth at most d".** d = 0 means only the spine ever waits. Expected: d = 0 fails at 7 to 9;
     d = 1 around 12; d = 2 holds to 15 in A (S(4,4,4) or S(5,5,5) the first danger, since legs must be started before being buried).
+    Actual: d = 0 fails at 9, d = 1 at 13 on S(4,4,4), d = 2 at 16 on S(5,5,5), d = 3 on S(5,9,11,24).
+19. **"At most two buried dots wait" (`burone=2`) in class A.** It passed the 41 hard trees (at most one buried dot waiting fails at 13). Expected: a failure at 14 to 16,
+    since two is a small number; if it holds to 16, then random trees at 20 to 30 dots should pass too. With Q as well: expected to fail by 15.
+    Actual: both hold to 15 and on 60 random trees of 20 to 30 dots. burone=2 dies on S(12,12,12,17), 54 dots, and on Sep4, 67 dots.
+20. **Buried dots waiting against pathwidth.** If at most w placed dots wait after every move, at most w + 1 wait after every single leaf, so the pathwidth is at most w + 1:
+    every rule "at most w wait" must fail, at the latest on the smallest tree of pathwidth w + 2. Expected: the scaled rule "buried waiting at most the pathwidth" holds on
+    random trees of 40 to 60 dots, together with Q.
+    Actual: Fails, S(12,12,12,17) has pathwidth 2 and needs three buried dots waiting. With Q it fails earlier, because Q fails (21).
+21. **(Found before it was predicted.)** Q in class A, i.e. rule M of `src/opening`, was expected to hold everywhere; a control run at 40 to 60 dots returned NONE on S(13,18,22).
+    Expected next: small balanced three-legged spiders already fail (yes: S(4,12,12)); an independent program agrees (first run: no, because it also allowed a two-dot path at once;
+    with the README's class A: yes). Expected of the graded rules "an end dot has at least t % of the largest demand": t = 50 survives, t = 80 does not.
+    Actual: t = 90, 75, 50 and even 25 fail (S(4,9,19)).
+22. **W: some class A chain never has more than pathwidth + 1 dots waiting.** Expected: holds to 15 dots (caterpillars with 2 waiting, the rest with 3), 1 to 3 kills among the 4-legged spiders of
+    40 to 60 dots, and too slow to decide on Sep4.
+    Actual: no kill at all. All trees to 15 dots, all decided; 60 of 60 large ones either found or undecided. "At most pathwidth" fails at 11, on S(2,2,2,2,2). Sep4 undecided with 5 waiting, NONE with 4.
+23. **Stored chains (39, 30 dots, from src/laststep and src/bareleaf).** Expected: few buried dots waiting, two-leaf moves mostly forced.
+    Actual: neither. Up to 11 buried dots wait, Q holds on 154 of 688 lines, and 195 of 404 two-leaf moves split into two single inserts.

@@ -1,0 +1,16 @@
+// step.cpp: every step from a universal line to a universal line that adds a given leaf y (alone, with a spare, with any other leaf).
+// Per (T, v, y), j >= 2, y not a spare: which kinds of step exist.  Case A: w = parent of y is a leaf of T - y; B: w keeps children, none a leaf; C: y has a sibling leaf.
+// Also checks the survival rule for single inserts.    usage: ./step MAXN [FAILFILE] [ROWSFILE ROWMAX: every bare-dot attempt as a line of text]
+#include "bl.h"
+struct R { string t; int j; char c; int f = 0; long nU = 0; };   // f: 1 single, 2 pair with a spare, 4 pair with another leaf, 8 smaller tree still has 2 spares
+int main(int argc, char** argv) { int N = atoi(argv[1]); FILE* FF = argc > 2 ? fopen(argv[2], "w") : nullptr; vector<SSet> S(N + 1); seed(S); atomic<long> sv{0}, bad{0}; array<atomic<long>, 16> kh{}, dh{};
+  for (int m = 2; m <= N; m++) { vector<unordered_map<u64, R>> Q(NT);
+    if (m >= 3) par([&](int s, int th) { Tr T; vector<int> lf, lz; vector<Pred> P; vector<u8> fl; VV Az; for (auto& it : S[m].h[s]) { const L& x = it.first; adj(x, m, T.AD); T.dfsh(0, -1); leaves(T.AD, m, lf); preds(x, m, lf, S, P, fl); bool U = isU(T, lf, P); it.second = 8 | U; int j = 0; for (int y : lf) j += T.AD[y][0] == 0; if (j < 2) continue;
+        int f[MX] = {0}; if (U) for (size_t i = 0; i < P.size(); i++) if (fl[i] & 1) { auto& p = P[i]; for (int o = 0; o < (p.k == 2 ? 2 : 1); o++) { int y = o ? p.q : p.y, q = o ? p.y : p.q; if (T.AD[y][0] == 0) continue; if (p.k == 1) f[y] |= 1 | 8; else if (T.AD[q][0] == 0) f[y] |= 2 | (j >= 3 ? 8 : 0); else f[y] |= 4 | 8; } }
+        for (int y : lf) { int w = T.AD[y][0]; if (!w) continue; auto& r = Q[th][T.marked(y)]; if (r.t.empty()) { u8 lab[MX] = {0}; lab[y] = 1; r.t = lstr(T.AD, 0, -1, lab); r.j = j; int c = 0, l = 0; for (int q : T.AD[w]) if (q != T.PAR[w] && q != y) { c++; l += T.AD[q].size() == 1; } r.c = !c ? 'A' : l ? 'C' : 'B'; } r.f |= f[y]; r.nU += U; }
+        // survival rule on every single insert
+        for (auto& p : P) if (p.k == 1 && T.AD[p.y][0]) { int y = p.y, w = T.AD[y][0]; adj(p.z, m - 1, Az); leaves(Az, m - 1, lz); L t; for (int l : lz) if (cut(p.z, m - 1, 1 << l, 1, t)) { int L1 = l + (l >= y), pp = Az[l][0]; pp += pp >= y; if (L1 == w) continue; bool under = min(L1, pp) < y && y < max(L1, pp), over = min(y, w) < L1 && L1 < max(y, w); sv++; if ((under != over) != cut(x, m, 1 << L1, 1, t)) bad++; } } } });
+    for (int i = 1; i < NT; i++) for (auto& q : Q[i]) { auto it = Q[0].find(q.first); if (it == Q[0].end()) Q[0].insert(q); else { it->second.f |= q.second.f; it->second.nU += q.second.nU; } }
+    if (m >= 5) { printf("m=%d", m); for (char c : {'A', 'B', 'C'}) { long t = 0, s1 = 0, s2 = 0, s3 = 0, s8 = 0; string e; for (auto& q : Q[0]) { auto& r = q.second; if (r.c != c) continue; t++; s1 += r.f & 1; s2 += (r.f & 3) != 0; s3 += (r.f & 7) != 0; s8 += (r.f & 8) != 0; if (!(r.f & 7) && (e.empty() || r.t < e)) e = r.t; } printf(" | %c: %ld single %ld +spare %ld any %ld 2spares-left %ld %s", c, t, s1, s2, s3, s8, e.c_str()); } printf(" | survival rule checked %ld bad %ld\n", sv.load(), bad.load()); fflush(stdout);
+      if (FF) { for (auto& q : Q[0]) fprintf(FF, "%d %s %d %c %d %ld\n", m, q.second.t.c_str(), q.second.j, q.second.c, q.second.f, q.second.nU); fflush(FF); } }
+    if (m < N) grow(S, m, N); if (m >= 3) S[m - 2].clear(); } }
