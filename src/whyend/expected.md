@@ -109,3 +109,14 @@ Actual: BIG holds to 15 in A, B AND N (7,741 trees at 15), the X tree included; 
 At 50 dots (30 random trees, spiders, lobsters): expected N 20/30 in 10 s, A 28/30.
 Rooted table at m = 15: LAST(A, j) 0 misses for j >= 1 (125 at j = 0); LAST(B, j) likewise; PORT(A, 3) 0 misses, PORT(A, 2) 8; PORT(B, 4) 1.
 chkbig.py (separate code): 1,301 + 3,159 chains in N under BIG re-checked, 0 bad.
+Actual at 50: BIG FAILS (search exhausted): A 26 found, 4 NONE of 30; N 8 found, 14 NONE, 8 undecided; plain N in 6 s: 19 of 30.
+## 18. Slack. BIG=s: every missing branch <= smallest placed branch + s.  Expected: A 30/30 from s = 2 on; N 20/30 at s = 2, best near s = 3 to 5.
+Actual: A at 50: s = 1: 28/30, s = 2, 3, 5: 30/30 (0.19, 0.18, 0.12 s mean). N at 50 (5 s): s = 1, 2, 4: 12, 10, 8 (1 NONE at s = 1 and 2): slack does not help N.
+## 19. 100 dots, class A, BIG=s on the 20 random bigbuild trees (bigbuild: 13/20 in 30 s). Expected: s = 3 to 5: 17/20 in 10 s.
+Actual: 9 s at 100 dots: s = 3: 1/20, s = 6, 12: 0/20, M: 0/20 (undecided, 83 to 99 dots reached). BIG gives no gain at 100.
+## 20. BIG at 16 and 17 in A, 16 in N; M and BIG together in A to 15. Expected: A holds at both; N fails at 16; M,BIG holds to 15.
+Actual: BIG holds in N at 16 (19,320) and in A at 17 (48,629); in N at 17 it FAILS on exactly one tree (1-0 1-2 0-10 2-3 3-4 3-7 4-5 4-6 7-8 7-9
+10-11 11-12 12-13 12-15 13-14 15-16; NONE after 496 nodes; M in N fails on it too; BIG=1 in N finds a chain). M and BIG together FAIL at 12 in A
+(6 trees): expected 15. So the two rules are separate routes. Exhaustive dives on very bushy trees can stall for minutes (tie order), hence
+ex2.sh: 1 s dive, then randomised restarts.
+BIG in B: holds at 17 (48,629) and 18 (123,867).
