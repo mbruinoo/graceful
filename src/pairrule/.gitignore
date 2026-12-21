@@ -1,0 +1,8 @@
+pairmine
+explore
+target
+bigsearch
+nochild
+__pycache__/
+*.txt
+!WRITEUP.md
