@@ -1,0 +1,9 @@
+// exc.cpp: rooted trees with exactly J spares and no universal line; for each: number of class-A lines, fewest leaf orbits a line leaves out.   usage: ./exc MAXN J
+#include "bl.h"
+struct R { string t; int j = 0, miss = 99; long n = 0; bool par = false; };
+int main(int, char** a) { int N = atoi(a[1]), J = atoi(a[2]); vector<SSet> S(N + 1); seed(S); for (int m = 2; m <= N; m++) { vector<unordered_map<u64, R>> Q(NT);
+    if (m > 2) par([&](int s, int th) { Tr T; vector<int> lf; vector<Pred> P; vector<u8> fl; for (auto& it : S[m].h[s]) { adj(it.first, m, T.AD); leaves(T.AD, m, lf); int j = 0; for (int y : lf) j += T.AD[y][0] == 0; if (j != J) continue; u64 h = T.dfsh(0, -1); preds(it.first, m, lf, S, P, fl); u32 g = 0; for (auto& p : P) { g |= 1u << p.y; if (p.q >= 0) g |= 1u << p.q; }
+        set<u64> need, have; map<int, bool> pw; for (int y : lf) if (T.AD[y][0]) { u64 k = T.marked(y); need.insert(k); if (g >> y & 1) have.insert(k); pw[T.AD[y][0]] |= g >> y & 1; } bool pu = true; for (auto& q : pw) pu &= q.second; auto& r = Q[th][h]; if (r.t.empty()) r.t = T.mstr(0, -1, -1); r.n++; r.par |= pu; r.miss = min(r.miss, int(need.size() - have.size())); } });
+    for (int i = 1; i < NT; i++) for (auto& q : Q[i]) { auto it = Q[0].find(q.first); if (it == Q[0].end()) Q[0].insert(q); else { it->second.n += q.second.n; it->second.miss = min(it->second.miss, q.second.miss); it->second.par |= q.second.par; } }
+    long t = 0, e = 0, p = 0; string o; for (auto& q : Q[0]) { auto& r = q.second; t++; p += !r.par; if (r.miss) { e++; o += "   " + r.t + " lines " + to_string(r.n) + " orbits left out by the best line " + to_string(r.miss) + "\n"; } else if (!r.par) o += "   " + r.t + " universal but not par-universal, lines " + to_string(r.n) + "\n"; }
+    printf("m=%d trees with %d spares and a line: %ld  no universal line %ld  no par-universal line %ld\n%s", m, J, t, e, p, o.c_str()); fflush(stdout); if (m < N) grow(S, m, N); if (m >= 3) S[m - 2].clear(); } }

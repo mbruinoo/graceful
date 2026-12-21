@@ -5551,6 +5551,12 @@ Checked by computer only, or not kept:
   largest remaining demand sits on an end" need not stay one.
 * "The dot of largest demand passes its role only to its own child" **fails** at n = 6 (edges 0-1 0-4 0-5 1-2 1-3:
   the role passes back from child to parent). True version: the role sits on an end dot and moves along tree edges.
+* "Every tree has a class A chain on which, at every line, a dot of largest remaining demand sits on an end"
+  (rule M; true for all trees on n ≤ 17, [`src/opening`](src/opening/WRITEUP.md)) **fails**: smallest known
+  counterexample the spider S(4,12,12), 29 dots, which has class A chains but none obeying M; also S(3,13,13),
+  S(4,9,19), S(5,14,14), S(6,14,14), S(13,18,22). Three-legged spiders to 28 dots all obey M; other trees on
+  18 to 28 dots were not searched in full ([`src/mine/WRITEUP.md`](src/mine/WRITEUP.md); two programs sharing no
+  code exhaust the first two; ledger row 79).
 * **Observation** (the induction candidate this serves, not proved): if v has at least two leaf children, any other
   leaf can be the last dot added with v on its end throughout, class A: all trees on n ≤ 15. With one leaf child
   this **fails** at n = 12.
@@ -5595,6 +5601,15 @@ Checked by computer only, or not kept:
   another).
 * "Two-leaf moves cannot be avoided in a universal line of the two-short-legs trees" **fails** on the same 7-dot
   line; it is true for par-universal lines.
-* **Observation** (the hypothesis this serves, not proved): every rooted tree whose root v has at least two leaf
-  children has a par-universal line with v on slot 0, class A: all rooted trees on n ≤ 15 (worker's count, 12,486
-  at 15, for the up-to-symmetry form). With one leaf child this **fails** from n = 8.
+* The hypothesis this served, "every rooted tree whose root v has at least two leaf children has a par-universal
+  line with v on slot 0, class A", **fails**. It is true for all rooted trees on n ≤ 15 (worker's count, 12,486 at
+  15, for the up-to-symmetry form); the smallest known counterexample has 17 dots (16 was not searched in full):
+  `(()()((((((())(()(()()()()))))))))`, v with two leaf children and a stem of 5 edges to a dot c; c carries a dot
+  with one leaf, and a dot d with one leaf and a child that has four leaves. It has 3,497 graceful lines with v on slot 0, 50 of them buildable,
+  none universal or par-universal; the best serves 2 of the 3 leaf-carrying dots
+  ([`src/bareleaf/WRITEUP.md`](src/bareleaf/WRITEUP.md) §9, confirmed by the worker's separate code; ledger rows
+  77, 78). With three leaf children on v it fails at 18 dots; four to seven repair this tree. With one leaf child
+  it **fails** from n = 8.
+* Still an **Observation** on that tree and on 800 stars and hooks with two or three leaf children on v, n ≤ 20:
+  every leaf is last on *some* buildable line (LAST(2)). On the 17-dot tree there are 114 lines that serve every
+  leaf when the rest is only asked to be graceful, not buildable; that form has not been run over all trees.

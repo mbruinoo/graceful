@@ -33,6 +33,9 @@ static Pred atom(string r) { int t = 0; size_t e = r.find('='); if (e != string:
   if (r == "bur") return [=](const Ln& L) { for (int i = 0; i < L.m; i++) if (!L.spc[i] && L.dep[i] > t) return false; return true; };          // branches missing below buried dots have depth <= t
   if (r == "burdem") return [=](const Ln& L) { int c = 0; for (int i = 0; i < L.m; i++) if (!L.spc[i]) c += L.dem[i]; return c <= t; };       // at most t dots missing below buried dots in all
   if (r == "burone") return [=](const Ln& L) { int c = 0; for (int i = 0; i < L.m; i++) if (!L.spc[i]) c += L.dem[i] > 0; return c <= t; };   // at most t buried dots waiting
+  if (r == "endpc") return [=](const Ln& L) { return max(L.dem[0], L.dem[L.m - 1]) * 100 >= t * L.mx; };                                    // an end dot has at least t % of the largest demand
+  if (r == "specpc") return [=](const Ln& L) { int c = 0; for (int i = 0; i < L.m; i++) if (L.spc[i]) c = max(c, L.dem[i]); return c * 100 >= t * L.mx; };   // a special dot has
+  if (r == "burpc") return [=](const Ln& L) { int c = 0, a = 0; for (int i = 0; i < L.m; i++) { a += L.dem[i]; if (!L.spc[i]) c += L.dem[i]; } return c * 100 <= t * a || c <= 4; };   // buried dots carry at most t % of all demand (or 4 dots)
   if (r == "short") return [=](const Ln& L) { return L.dem[L.a1] || L.dem[L.b1]; };
   cerr << "unknown rule " << r << "\n"; exit(2); }
 static Pred ruleOf(const string& s) { vector<vector<Pred>> D(1); string cur; for (char ch : s + "/") { if (ch == '+' || ch == '/') { D.back().push_back(atom(cur)); cur = ""; if (ch == '/') D.push_back({}); } else cur += ch; } D.pop_back();
