@@ -19,3 +19,5 @@ y = end of the walk down the tallest child each time | (()()((([]))(()()()))) | 
 the last move is y alone, from universal to universal, for some non-spare y | (()()((())(()))) | 8 | 14
 a property P+ implying universal such that every P+ line of T - y extends by y alone, y from the heaviest or tallest walk | (()()((((()))))) | 8 | 12
 a property P+ implying universal such that every P+ line of T - y extends by y alone, y from the lightest walk | (()()(())) | 5 | 12
+v with 2 spares: one buildable line lets every leaf other than the spares, up to symmetry, be the last one added (universal line) | (()()((((((())(()(()()()())))))))) | 17 | 15
+v with 3 spares: one buildable line lets every leaf other than the spares, up to symmetry, be the last one added (universal line) | (()()()((((((())(()(()()()())))))))) | 18 | 15

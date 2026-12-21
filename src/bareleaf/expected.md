@@ -52,7 +52,7 @@ So for these rules NO property P+ that implies "universal" can have "every P+ li
 ## 6. Case B at 30 and 50 dots (`bigB.cpp`, from `climbbig.cpp`)
 The survivor: "y the only leaf on a dot w that keeps other children: some universal line of T comes from a universal line of T - y by y alone or with one more leaf".
 Search for one line L of T with L par-universal and L - y graceful and par-universal (static peels). Expected in 40 s per tree: 30 dots, 20 of 30 random, 6 of 10 lobsters, 6 of 10 spiders; 50 dots, 0 to 2 of 8.
-Actual at 15 (6 min): case B **Fails** once, `(()()(((([](((()))))))((())))`; case A 17 failures, C 1. No tree on 15 dots has every leaf failing.
+Actual at 15 (6 min): case B **Fails** once, `(()()(((([](((()))))))((()))))`; case A 17 failures, C 1. No tree on 15 dots has every leaf failing.
 E1 with every leaf allowed, spares too (`e1 14`): **Fails** at 13 on two trees, `(()()((())(()()()()()())))` = F(2;1,6) and `(()()((((((())(()())))))))`; holds on 14. laststep had it to 12.
 
 ## 7. How far down is the nearest universal line? (`e1.cpp`, gap) And F(2; 1, b) for more b (`check.py`)
@@ -61,3 +61,13 @@ Expected: F(2; 1, b) has no universal step for every even b from 6 on, checked t
 Actual (7): gap 1 for all but the two trees at 13, where it is 2 and 4 (worse than expected); all 4,766 trees at 14 have gap 1. F(2; 1, b) has universal steps for b = 3, 4, 5, 7, 8, 9, 10, 12:
 only b = 6 fails, so the failure is sporadic, not a family. `check.py`, separate code, agrees on b = 6.
 Actual (6): 30 dots, 25 s per tree: random 4 of 12, lobsters 7 of 12, spiders 9 of 12, all re-checked by `chkB.py`. Fewer random ones than expected. 50 dots: 0 of 4 in 50 s. All undecided, not failures.
+
+## 8. The one-spare exceptions (`exc.cpp`)
+(Asked for by the helm session; counts 1, 0, 0, 0, 3, 1, 7, 2 at 8 to 15 were known, from laststep.) Expected: all have one branch at v, a bare stem to a dot c, and c carries exactly two unequal parts, one of them a short leg.
+Expected at 15: the two trees have the same shape. As a family it is not finite, but F(1; 1, b) with b even is the only infinite strand visible.
+Actual (8): shape right for all 12 to 14 dots (15 pending). Strands: star D(L; a, b) and hook H(L; a, b), and only L = 1, 5, 6, 7 seen to 18 dots. Explicit two-spare lines exist for L = 1.
+Not expected at all: the hook with L = 5, a = 1, b = 4 and TWO spares, 17 dots, has no universal line. Confirmed by `allgr` + `nouniv.py` (3,497 graceful lines, 50 buildable, 0 universal).
+## 9. Neighbours of that tree (`excfam.py`, `fam`), 2 spares to 21 dots and 3 spares to 20
+Expected: more failures with two spares, all hooks with L = 5 and a odd, b even; none with three spares. LAST never fails.
+Actual (9): 445 trees with 2 spares to 20 dots: only the 17-dot hook fails, plus b = 8 at 21 dots. NOT none for three spares: the same tree with 3 spares fails at 18 (confirmed by separate code), b = 8 at 22. With 4 to 7 spares
+(19 to 22 dots) it has universal lines. b = 6 (19 dots, 2 spares) is fine. LAST never fails. If the rest only has to be graceful, not buildable, both trees have universal lines (114 and 246).
