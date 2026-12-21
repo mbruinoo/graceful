@@ -25,3 +25,16 @@ for size in sorted({k[0] for k in data}):
             tot[(size, c)][0] += len(fnd); tot[(size, c)][1] += len(r)
         print("| %d | %s | %s |" % (size, fam, " | ".join(cells)))
     print("| %d | **all** | %s |" % (size, " | ".join("**%d/%d**" % tuple(tot[(size, c)]) for c in cols)))
+# second table: where the undecided searches stopped (mean and largest number of dots short of the whole tree)
+print("\n| dots | " + " | ".join(cols) + " |"); print("|---|" + "---|" * len(cols))
+for size in sorted({k[0] for k in data}):
+    cells = []
+    for c in cols:
+        sh = []
+        for f in sys.argv[1:]:
+            if os.path.basename(f).rsplit(".", 1)[0] != c: continue
+            for ln in open(f):
+                t = ln.split()
+                if len(t) > 17 and int(t[0]) == size and t[7] == "UNDECIDED": sh.append(size - int(t[-1]))
+        cells.append("%d undecided, %.1f short (max %d)" % (len(sh), sum(sh) / len(sh), max(sh)) if sh else "none undecided")
+    print("| %d | %s |" % (size, " | ".join(cells)))
