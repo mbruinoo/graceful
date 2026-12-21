@@ -5663,4 +5663,9 @@ brackets forming a tree). Each argument is written in the file cited and was rea
   lines at 19, referee A's own code). The pieces worker's; so "every leaf is last, alone" cannot be asked of one
   line, and the twin step (§28) cannot carry a bounded-leaves hypothesis to all trees.
 * Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
-  repairs the referees'. None was searched for in the literature; no claim of novelty.
+  repairs the referees', the two-stars lemma the pieces worker's. Literature pass of 21 Dec 2026 (ledger row 86,
+  partial: Gallian DS6, MathWorld, arXiv hits): the gracefulness part of the throat lemma is **Classical**
+  (Huang, Kotzig and Rosa, Utilitas Math. 21 (1982) 31–48, as quoted in
+  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1: an α-labeled graph and a gracefully labeled graph
+  glued at the right labels are graceful); that peels are kept was not found. The survival rule, path law and
+  two-stars lemma were not found. Not a claim of novelty.
