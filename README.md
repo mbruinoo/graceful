@@ -5359,3 +5359,46 @@ placement of the spider for `k = 3..11` (W) and `k = 3..9` (X) with own
 code. The coordinator checked the threshold 226 numerically for
 `k < 20000`. Found by a helper (`src/attack2/explore/spiderdebt/REPORT.md`).
 The gap to the observed `⌊k/3⌋` (`k ≤ 17`) is a factor of about 5.
+
+## 24. Peeling leaves: refereed arguments from the helm session
+
+**Result.** A leaf can be lifted out of a graceful line, and the gap closed, exactly when the brackets around it are
+sorted by length; the same test read backwards says where a new leaf may be inserted. This gives explicit build
+chains, for every size, for caterpillars and for double stars with a path hanging off the middle vertex in two of
+the three residue classes of the path length. The complete arguments, with both referees' verdicts quoted item by
+item, are in [`tools/meet/PROOFS.md`](tools/meet/PROOFS.md); reports are in
+[`tools/meet/referee/`](tools/meet/referee/), the trail of what was tried in
+[`tools/meet/FINDINGS.md`](tools/meet/FINDINGS.md) rows 22–54. Item labels below are those of the proofs file.
+
+Setting: dots on slots 0..m−1, one bracket per edge, lengths 1..m−1 each once. *Peel*: remove a leaf and close its
+slot. *Insert*: the reverse. The statement "every tree other than a path has a line with a peelable leaf" is the
+leaf-removability conjecture recorded on MathWorld (E. Pegg, 2026; checked there through order 22) and is not ours.
+The two-leaf move is the main session's (`src/attack2/explore/zerolive/zb_live.cpp`).
+
+| Item | Statement | Status |
+|---|---|---|
+| T1 | Bracket rule: a leaf with bracket d on slot x peels iff every longer bracket passes over x and no shorter one does. | **Proved** |
+| T2 | Sorted-gap form: a leaf on vertex v fits gap g iff the brackets over g are exactly the k longest and v sits at distance n−k. | **Proved** |
+| T3 | Every double star D(a,b), a, b ≥ 0, with a path of one edge on the middle vertex has a line with a peelable leaf (explicit line). | **Proved** |
+| T4 | Exact two-leaf peel rule (in-between brackets, read by length, form a word in the blocks "1" and "02"). | **Proved** |
+| T5, T5b | Charge of a leaf, e = c(x) + d − (m−1); a line with no single peel has only nonzero charges, and a two-leaf peel pairs charges with sum in {−1, 0, 1}. | **Proved** |
+| T6a, T6b | The trees built from one edge by inserts at the end slots alone are exactly the caterpillars. | **Proved** (caterpillars graceful: **Classical**, Rosa 1967) |
+| T6c, T6d | T(a,b,L), the double star D(a,b) with a bare path of L edges on its middle vertex, has an explicit chain of single and two-leaf inserts for L ≡ 0 and L ≡ 2 (mod 3), all a, b. | **Proved** |
+| T6e | The same for every L when a = b or b = a+2. | **Proved** |
+| G2 | For any bracket vector, b_j = Σ_{i>j}(δ_i − 1) is the degree sequence of the graph with edges (i, i+d), i < a_d. | **Proved** here by two routes; the statement is Younso's Theorem 1 (hexagon:2612.01473v1) |
+| G3b, G4d, G5c | Threshold sequences, k^M and k^a (k−1)^(M−a) have shift-closed realisations. | **Proved** |
+| G5a | Fractional form of Conjecture G below. | **Proved**, given the degree-partition polytope theorem of Bhattacharya, Sivasubramanian and Srinivasan ([doi:10.37236/1072](https://doi.org/10.37236/1072)) |
+
+Still open, with their evidence:
+
+* **Conjecture G.** Every graphical sequence, listed nonincreasing on vertices 0..M−1, has a shift-closed
+  realisation (an edge (i, j) with i ≥ 1 forces (i−1, j−1)). Exhaustive for M ≤ 12; an exact solver found a
+  realisation in 616 of 626 instances up to M = 150 and infeasibility in none (10 undecided). It is equivalent to
+  the Robin Hood Lemma of `src/rankdeg/GRAPHICAL.md` (item G3c, **Proved** given three classical facts listed there).
+* **Observation.** Every tree can be built from one edge by single and two-leaf inserts, graceful at every step:
+  all trees on n ≤ 14. Sampled beyond that (20 trees at 50 dots, 16 of 20 at 100 with 4 undecided). No rule that
+  avoids search is known; fixed orders read from the tree alone **fail** by n = 15.
+* T(a,b,L) with L ≡ 1 (mod 3) and b − a odd or at least 4: no chain found; smallest open case (a,b,L) = (1,2,1).
+
+Caveat on sources: the classical citations inside G3c and G5a (Hakimi; Peled–Srinivasan; Ruch–Gutman; Muirhead)
+were used as stated and not opened by either referee; they are listed at the end of the proofs file.
