@@ -1,4 +1,4 @@
-# Referee path_B: the path law, buried stays buried, the depth bound, the pathwidth argument
+# Referee path_B: the path law, buried stays buried, the depth bound, the pathwidth argument; throat repairs; two stars
 
 **Result.** All four arguments hold for all sizes; I found no counterexample and no missing step in the mathematics. Refereeing the pathwidth argument turned up two things that change the write-up:
 
@@ -19,6 +19,10 @@
 | 9 | Every fixed bound on waiting dots fails, in every class | [WRITEUP](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/mine/WRITEUP.md) §3 | **NO GAP FOUND**, and sharpened |
 | 10 | W is "within 2 of the least possible" | WRITEUP §3, last paragraph | **FALSE**. The distance has no bound in one direction, and W itself fails at 70 dots |
 | J2 | Repairs in [`throat_A`](throat_A.md) and [`throat_B`](throat_B.md): pairs step, buildable form, par condition | Job 2 below | all **NO GAP FOUND**; the two par conditions are **the same statement** |
+| J3a | Two-stars lemma | [pieces](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pieces/WRITEUP.md) §4; Job 3, §9 below | **NO GAP FOUND**. "v on slot 0" is needed: with v inside it is **FALSE** at 5 dots |
+| J3b | Its sharpness remark, "with five stars of one leaf it fails at 11 dots" | pieces §4 | The line is right, the count is **FALSE**: it has **four** stars and two spares. Three stars fail at 12 dots |
+| J3c | One-dot reduction: an f-good line lets f carry any number of leaves | pieces §5 | **NO GAP FOUND**, with "peels" in (b) read as "the rest is buildable" and one line to cite |
+| J3d | "The reduction fails for every M" | pieces §5 | **NO GAP FOUND** |
 
 I did not read `path_A.md`. My programs are in [`work_path_B/`](work_path_B/) and were written from the statements alone.
 
@@ -172,4 +176,60 @@ for n in 5 6 7 8 9 10 11; do /tmp/pathB moves $n; done                # §3, §4
 /tmp/pathB big 60 1500 1; /tmp/pathB big 100 400 2; /tmp/pathB big 200 60 3
 python3 cost.py trees; python3 cost.py brute 150                      # §5; the last line of `trees` lists C(5)
 for n in 3 4 5 6 7 8 9 10 11 12 13; do /tmp/throatP $n; done          # §6; 3 s
+```
+
+## 9. Job 3: two stars on v, and any number of leaves on one dot
+
+Both arguments are in [`src/pieces/WRITEUP.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pieces/WRITEUP.md), §4 and §5. Both hold for all sizes.
+
+### 9.1 The two-stars lemma: NO GAP FOUND
+
+**Restated.** *v is on slot 0 and carries u₁ with a ≥ 1 leaves, u₂ with b ≥ 1 leaves, any number of spares, and nothing else. No graceful line lets a leaf y₁ of u₁ and a leaf y₂ of u₂ both peel alone.* Peeling alone asks only for a graceful rest, so the lemma also covers buildable rests.
+
+* **1.** Slots 1..N hold neighbours of v (set X) and star leaves (Z). Bracket v–x has length x, so the lengths left for the star brackets are exactly Z. Correct.
+* **2.** T1 read twice. Correct.
+* **3.** Every dot right of y₂ is a leaf, on v or on a star centre, so it is the right end of one bracket. The count N − y₂ is right, and u₂ ≥ 1 gives the contradiction.
+* **4.** y₂ lies outside y₁'s bracket and left of y₁, so y₂ < u₁. Then v–u₁ has length u₁, passes over y₂ and not over y₁. T1 twice gives e₂ < u₁ < e₁. Correct.
+* **5.** For a neighbour x of v, "over yᵢ" is x > yᵢ and "longer than eᵢ" is x > eᵢ. Both ends of the interval are in Z, the end eᵢ by step 1. Correct, also if eᵢ < yᵢ.
+* **6.** A star leaf right of yᵢ has its centre right of yᵢ too, because both centres are right of both leaves (steps 4 and 5). Correct.
+* **7.** Works in both directions: eᵢ has rank rᵢ + (eᵢ − yᵢ), and this is z − 1 − rᵢ.
+* **8.** Both intervals are centred at the same rank, so one contains the other. In a run of consecutive slots mirror ranks have equal sums, so u₁ = u₂. If yᵢ = eᵢ the interval is the middle dot and the sum is still right. ∎
+
+**v must be on slot 0.** The setting says so, the headline does not. Smallest failure with v inside, 5 dots: brackets 0-4 0-3 1-3 1-2, v on slot 3. The leaves on 4 (star centre 0) and 2 (star centre 1) both peel alone. This is the bare path on 5 dots.
+
+**How sharp it is.** The line quoted in the write-up is the only one on 11 dots, for any number of stars, and it is buildable. But its stars are 1–8, 5–7, 6–3 and 10–2, and 4 and 9 are spares. So "five stars" should be **four**.
+On 12 dots **three** stars are enough: 0-11 0-10 2-11 1-9 0-7 0-6 0-5 0-4 3-6 6-8 0-1, buildable, with star centres 1, 6, 11. So two is the largest number of stars for which the lemma is true.
+
+**Tested** (`starsP`, leaves really taken out and lengths measured): all 80,796 lines on 5 to 18 dots, and all 56,315 lines with at most 4 star leaves on 24, 30 and 32 dots: none with one leaf of each star.
+A second program, starting from all graceful tree lines, agrees to 12 dots. The write-up's 13,527 lines to 15 dots are my 13,531 without the 4 lines on 5 and 6 dots.
+
+### 9.2 The one-dot reduction: NO GAP FOUND
+
+**Restated.** *L is a line of (T, v), f ≠ v carries a leaf. (a) A leaf y of f peels alone and the rest is buildable. (b) For every other dot g ≠ v with a leaf, some symmetry of (T, v) that fixes f takes g to a dot with a leaf that peels last, alone, or in a true pair {p, q} without y such that y still peels alone from
+L − p − q. "Last" means the rest is buildable. Then T with any further leaves on f and any further spares has a universal line.* The write-up says "peels" in (b); without a buildable rest the result would be graceful but not universal.
+
+* **Step 1.** The sibling lemma (README §28, **Proved**). The rests stay buildable, since L⁺ − l is L − l with one single insert, y′.
+* **Step 2.** L⁺ − p − q is L − p − q with y′ beside y, which is legal exactly because y peels alone there. Two things to add. The pair is still a *true* pair, because a leaf that did not peel alone never starts to ([throat_A](throat_A.md) §1, checked in §6 above).
+  And f is never in the pair, because it carries y. Then y peels alone from L⁺ − p − q by the same lemma, so (b) holds again. Correct.
+* **Step 3.** Extend the symmetry by fixing the new leaf. Correct.
+* **Step 4.** The far-end spare adds one longest bracket over every gap. T1 is unchanged for every other leaf, before and after any peel. Correct.
+* **Universal at the end.** A leaf on f is moved to y by a swap. A leaf on g is moved to the leaf that peels by the symmetry and a swap. Correct. ∎
+
+The pair condition was an **Observation** with one reader in README §28. It enters here only in the direction "y peels alone after the pair, so the pair survives", which is the proved pair clause of the sibling lemma. So the reduction does not rest on that Observation.
+
+**"Fails for every M".** A v with two stars of M leaves each needs, at both centres, a leaf that peels alone from one line. The two-stars lemma forbids it. Correct for every M ≥ 1, any number of spares.
+
+**Tested** (`goodP N 1`): every graceful line on 4 to 10 dots, every f and y: 9,155 f-good cases, each enlarged by 0 to 3 twins and 0 to 2 spares. 100,705 larger lines, all f-good again and all universal, class A.
+The counts for two spares at 12 dots come out as in the write-up's table: 713 of 737, 255 of 259, 87 of 90, 32 of 32. I did not check the 13-dot column or the core table.
+
+### 9.3 Suggested edits
+
+1. §4: "four stars", not "five"; add the 12-dot line with three stars. Say "v on slot 0" in headline 3, with the 5-dot example.
+2. §5: "peels, the rest buildable" in (b); cite the converse line in step 2; drop the remark that (b) leans on an Observation.
+3. README §28, "Two short legs", is now the case a = b = 1.
+
+```sh
+g++ -O2 -std=c++17 -o /tmp/starsP starsP.cpp; g++ -O2 -std=c++17 -o /tmp/goodP goodP.cpp      # in work_path_B; about a minute in all
+for n in 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do /tmp/starsP $n 99; done; for n in 24 30 32; do /tmp/starsP $n 4; done
+for n in 5 6 7 8 9 10 11 12; do /tmp/goodP $n 0; done; for n in 4 5 6 7 8 9 10; do /tmp/goodP $n 1; done; /tmp/goodP 12 2
 ```
