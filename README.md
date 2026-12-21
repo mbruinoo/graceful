@@ -5386,8 +5386,16 @@ sources opened: the removal form with the distance clause, the two-separate-leav
 and any statement or computation that inserts plus a second move build every tree. For T(a,b,L): the cases a = 0,
 b = 0 or L = 1 (caterpillars, Rosa), L ≤ 3 (diameter ≤ 5, Hrnčiar–Haviar) and a + b ≤ 3 (at most four leaves,
 Huang–Kotzig–Rosa) are **Classical** as statements of gracefulness; for L ≥ 4, a, b ≥ 1, a + b ≥ 4 no covering
-theorem was found in Gallian's survey (29th ed.), and the lobster papers of Mishra–Panigrahi, which may cover part,
-could not be opened.
+theorem was found in Gallian's survey (29th ed.).
+**Second pass, same day** (arXiv, OEIS, dml.cz, prideout.net now read; FINDINGS row 65). Nothing opened states the
+suffix criterion before Younso's preprint. As a statement of *gracefulness*, most of T(a,b,L) is already covered:
+for each fixed (a,b), all but finitely many L (Kotzig 1973, as stated in Superdock, arXiv:1403.1564, Thm 2.74);
+every L when the diameter-4 tree on A, w, B has a graceful labeling with w at 0, which includes a = b (Van Bussel
+2004 with the Huang–Kotzig–Rosa gluing lemma; the combination was derived by the search, not found stated); and
+L ≢ 1 (mod 4) for L large enough otherwise (Shan–Zhong, arXiv:2605.14295, Thm 2). Mishra–Panigrahi (Math. Bohem.
+2010) covers none of the family. So what §24–25 and `src/families2` add for T(a,b,L) is the explicit chain, graceful
+at every step, not gracefulness. The trees T(a,b,L) with (a,b) failing Van Bussel's test are his set D′, conjectured
+by him to be exactly the trees with a vertex that cannot carry 0.
 The two-leaf move is the main session's (`src/attack2/explore/zerolive/zb_live.cpp`).
 
 | Item | Statement | Status |
