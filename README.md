@@ -5528,7 +5528,7 @@ moves, each containing the one before: **T** sorted-gap inserts only (§24, T2);
 | Item | Statement | Status |
 |---|---|---|
 | Ends are joined | On a graceful line of m dots the bracket of length m − 1 joins the two end dots. So a new end dot hangs on the opposite end, and a two-leaf move that makes a new end can be split into two single inserts. | **Proved** |
-| Fixed-end lemma | Let X be T, N, B or A. If a line L with v on an end dot has a chain in X, it has a chain in X with v on that end on every line, and with the same last move. | **Proved** |
+| Fixed-end lemma | Let X be T, N, B or A. If a line L with v on an end dot has a chain in X, it has a chain in X with v on that end on every line. The last move is the same unless it places v; if it places v together with a leaf y, the new last move adds y alone. | **Proved** |
 
 *Why, in one picture.* Take the last time v became an end: it was hung on the opposite end u, outside a smaller line
 L′. Build L′ by induction with u pinned to its end, and draw the bracket v–u over every line of that chain. It is
