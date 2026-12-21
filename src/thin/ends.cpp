@@ -1,0 +1,38 @@
+// ends.cpp: exact class A lines of thin trees up to 126 dots, one count per outer bracket (README section 27, two-end form: both end dots fixed from the first line on).
+// stdin: one tree per line, "0-1 1-2 ...", optionally followed by " | x-y x-y" = only these outer brackets.   env: PM=1 also the path move, CAP=max lines kept per outer bracket,
+// SHOW=k print k lines (dots by slot), STOP=1 stop a tree at the first outer bracket with a line, NOPRUNE=1 switch the depth bound off, TIPS=1 also brackets with a leaf end, WIT=1 keep going but print widths
+// output: tree index, outer bracket, number of lines (distinct bracket pictures), or CAPPED
+// pruning (README section 29, used inside the outer bracket): a missing branch of depth h below a dot that is not beside a throat is hopeless if 4h > 3r + 2, r = dots missing. Off when PM=1.
+#include <bits/stdc++.h>
+#include <atomic>
+#include <thread>
+#include <mutex>
+using namespace std; typedef unsigned __int128 B; typedef string S; typedef unsigned char u8;
+static bool PM = getenv("PM"), STOP = getenv("STOP"), NOPR = getenv("NOPRUNE") || getenv("PM"), TIPS = getenv("TIPS"); static size_t CAP = getenv("CAP") ? atol(getenv("CAP")) : 2000000; static int SHOWK = getenv("SHOW") ? atoi(getenv("SHOW")) : 0;
+struct Tree { int n = 0; vector<vector<int>> A; };
+struct Run { const Tree& T; int x, y, n; vector<int> par, dep, sib; vector<vector<int>> ch; vector<S> enc; Run(const Tree& t, int x, int y) : T(t), x(x), y(y), n(t.n), par(n, -1), dep(n, 1), sib(n, -1), ch(n), enc(n) {
+    function<void(int, int)> f = [&](int c, int p) { par[c] = p; vector<S> k; for (int z : T.A[c]) if (z != p) { f(z, c); dep[c] = max(dep[c], dep[z] + 1); k.push_back(enc[z]); ch[c].push_back(z); } sort(k.begin(), k.end()); enc[c] = "("; for (auto& q : k) enc[c] += q; enc[c] += ")"; };
+    f(x, y); f(y, x); for (int c = 0; c < n; c++) for (size_t i = 0; i < ch[c].size(); i++) for (size_t j = 0; j < i; j++) if (enc[ch[c][i]] == enc[ch[c][j]]) sib[ch[c][i]] = ch[c][j]; }
+  // sib[z] = an earlier child of the same dot with the same branch: must be placed first
+  bool dead(const S& L, const vector<int>& pos, int m, const vector<B>& ov) { if (NOPR) return false; int r = n - m; if (r < 3) return false; int lim = (3 * r + 2) / 4; int sa = -1, sb = -1; B all = ((((B)1) << (m - 1)) - 1) << 1; for (int g = 1; g < m; g++) if (ov[g] == all) { sa = g - 1; sb = g; }
+    for (int s = 0; s < m; s++) if (s != sa && s != sb) for (int z : ch[(u8)L[s]]) if (pos[z] < 0 && dep[z] > lim) return true; return false; }
+  bool deadLine(const S& L) { int m = L.size(); vector<int> pos(n, -1); for (int s = 0; s < m; s++) pos[(u8)L[s]] = s; vector<B> ov; over(L, pos, ov); return dead(L, pos, m, ov); }
+  void over(const S& L, const vector<int>& pos, vector<B>& ov) { int m = L.size(); ov.assign(m + 1, 0); for (int s = 0; s < m; s++) { int c = (u8)L[s], p = par[c]; if (c == x) continue; int t = pos[p]; if (c == y) t = pos[x]; int lo = min(s, t), hi = max(s, t); B b = ((B)1) << (hi - lo); for (int g = lo + 1; g <= hi; g++) ov[g] |= b; } }
+  long go(vector<S>& full) { vector<unordered_set<S>> LV(n + 1); S e; e += (char)x; e += (char)y; LV[2].insert(e); size_t tot = 0; vector<int> pos(n); vector<B> ov;
+    for (int m = 2; m < n; m++) { tot += LV[m].size(); if (tot > CAP) return -1; for (auto& L : LV[m]) { fill(pos.begin(), pos.end(), -1); for (int s = 0; s < m; s++) pos[(u8)L[s]] = s; over(L, pos, ov); if (dead(L, pos, m, ov)) continue;
+          B all = ((((B)1) << (m - 1)) - 1) << 1; auto add = [&](const S& M) { LV[M.size()].insert(M); };
+          auto kid = [&](int s, auto f) { int c = (u8)L[s]; for (int z : ch[c]) if (pos[z] < 0 && (sib[z] < 0 || pos[sib[z]] >= 0)) f(z); };
+          for (int g = 1; g < m; g++) { int k = __builtin_popcountll((uint64_t)ov[g]) + __builtin_popcountll((uint64_t)(ov[g] >> 64)); int D = m - k; B top = all & ~((((B)1) << D) - 1); if (ov[g] != top) continue; for (int q : {g - D, g + D - 1}) if (q >= 0 && q < m) kid(q, [&](int z) { S M = L; M.insert(M.begin() + g, (char)z); add(M); }); }
+          if (m + 2 <= n) { B want = ((((B)1) << (m + 1)) - 1) << 1; for (int g = 1; g < m; g++) for (int h = g; h < m; h++) { B a = ov[g], b = ov[h], s1 = a ^ b, s2 = a & b, s0 = all & ~(a | b); B n1 = s1 << 1, n2 = s2 << 2; if ((s0 & n1) || (s0 & n2) || (n1 & n2)) continue; B mi = want & ~(s0 | n1 | n2); int e[2], ne = 0; for (int l = 1; l <= m + 1; l++) if (mi >> l & 1) e[ne++] = l; if (ne != 2) { fprintf(stderr, "bug\n"); exit(1); }
+                int s_[2] = {g, h + 1}; auto old = [&](int t) { return t < 0 || t >= m + 2 || t == g || t == h + 1 ? -1 : t - (t > g) - (t > h + 1); };
+                for (int w = 0; w < 2; w++) for (int sa = -1; sa <= 1; sa += 2) for (int sb = -1; sb <= 1; sb += 2) { int ta = g + sa * e[w], tb = h + 1 + sb * e[1 - w]; int pa = old(ta), pb = old(tb); auto put = [&](int za, int zb) { S M = L; M.insert(M.begin() + g, (char)za); M.insert(M.begin() + h + 1, (char)zb); add(M); };
+                    if (pa >= 0 && pb >= 0) { if (pa != pb) kid(pa, [&](int za) { kid(pb, [&](int zb) { put(za, zb); }); }); else { kid(pa, [&](int za) { for (int zb : ch[(u8)L[pa]]) if (zb != za && pos[zb] < 0 && (sib[zb] < 0 || pos[sib[zb]] >= 0 || sib[zb] == za)) put(za, zb); }); } }
+                    else if (PM && pa >= 0 && tb == g) kid(pa, [&](int za) { if (ch[za].size()) for (int zb : ch[za]) if (sib[zb] < 0) put(za, zb); }); else if (PM && pb >= 0 && ta == h + 1) kid(pb, [&](int zb) { for (int za : ch[zb]) if (sib[za] < 0) put(za, zb); }); } } } }
+      if (m > 2 && m < n) unordered_set<S>().swap(LV[m]); }
+    set<vector<int>> P; for (auto& L : LV[n]) { for (int s = 0; s < n; s++) pos[(u8)L[s]] = s; vector<int> a(n); for (int c = 0; c < n; c++) if (c != x) { int p = c == y ? x : par[c]; a[abs(pos[c] - pos[p])] = min(pos[c], pos[p]); } if (P.insert(a).second) full.push_back(L); } return P.size(); } };
+int main() { vector<S> in; S l; while (getline(cin, l)) if (l.size()) in.push_back(l); atomic<size_t> nx{0}; mutex mu; vector<thread> th; int K = getenv("THREADS") ? atoi(getenv("THREADS")) : 4;
+  struct Job { size_t i; int x, y; }; vector<Tree> TR(in.size()); vector<Job> J; vector<atomic<bool>> done(in.size());
+  for (size_t i = 0; i < in.size(); i++) { size_t bar = in[i].find('|'); stringstream a(in[i].substr(0, bar)); S w; vector<pair<int, int>> E, O; auto rd = [](const S& w) { size_t k = w.find('-'); return make_pair(atoi(w.c_str()), atoi(w.c_str() + k + 1)); }; while (a >> w) E.push_back(rd(w)); Tree& T = TR[i]; T.n = E.size() + 1; T.A.assign(T.n, {}); for (auto& e : E) { T.A[e.first].push_back(e.second); T.A[e.second].push_back(e.first); }
+    if (bar != S::npos) { stringstream b(in[i].substr(bar + 1)); while (b >> w) O.push_back(rd(w)); } else { set<S> seen; for (auto& e : E) { if (!TIPS && (T.A[e.first].size() < 2 || T.A[e.second].size() < 2)) continue; Run R(T, e.first, e.second); S k = min(R.enc[e.first] + R.enc[e.second], R.enc[e.second] + R.enc[e.first]); if (seen.insert(k).second) O.push_back(e); } } for (auto& o : O) J.push_back({i, o.first, o.second}); }
+  for (int t = 0; t < K; t++) th.emplace_back([&] { size_t j; while ((j = nx++) < J.size()) { auto& q = J[j]; if (STOP && done[q.i]) continue; Run R(TR[q.i], q.x, q.y); vector<S> F; long c = R.go(F); if (c > 0) done[q.i] = true; lock_guard<mutex> g(mu); printf("%zu %d-%d %s", q.i, q.x, q.y, c < 0 ? "CAPPED" : to_string(c).c_str()); for (int k = 0; k < SHOWK && k < (int)F.size(); k++) { printf(" |"); for (char d : F[k]) printf(" %d", (u8)d); } puts(""); fflush(stdout); } });
+  for (auto& t : th) t.join(); }
