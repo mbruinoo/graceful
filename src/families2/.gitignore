@@ -6,3 +6,4 @@ wscan2
 __pycache__/
 *.chain
 *.txt
+layers

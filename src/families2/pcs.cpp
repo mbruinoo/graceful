@@ -2,6 +2,8 @@
 // but the final line must have a port (WRITEUP.md section 1):
 //   PORT=1  a B-port (then every further y is a single insert at that gap)
 //   PORT=2  an A-port and a B-port that survive the insert words xxxyyy, yyyxxx, xyxyxy (so x's and y's both grow)
+//   PORT=3  an A-pair-port (two gaps taking one x each in a two-leaf step, again and again) and a B-port: words
+//           PPPyyy, yyyPPP, PyPyPy, P = one two-leaf step of two x's (each gap may follow its x on either side)
 // usage: PORT=2 ./pcs a b L K seed [maxD]     vertices: A0 B1 w2 p_i=2+i, then x's, then y's
 #include "ports.h"
 int a,b,L,n; vector<int> par; vector<string> nm; vector<int> cls; vector<vector<int>> adj; mt19937 rng;
@@ -27,9 +29,25 @@ bool simulate(vector<int> ln, vector<int> pr, int gA, int gB, const string& w){
     else { if(g>h) gB=g+1; if(gA>g) gA++; else if(gA==g) gA = (g>h? g: g+1); }
     if(!gracefulL(ln,pr)) return false; }
   return true; }
+// pair-port simulation: gaps g1<g2 for x's; after the step each gap stays left of its new dot (mode bit 0) or moves right of it
+bool simPair(vector<int> ln, vector<int> pr, int g1, int g2, int mode, int gB, const string& w){
+  int nx=pr.size();
+  for(char c:w){
+    if(c=='y'){ int h=find(ln.begin(),ln.end(),1)-ln.begin(); if(!isPort(ln,pr,gB,h)) return false; int v=nx++; pr.push_back(1); ln.insert(ln.begin()+gB,v);
+      int ng = gB<=h? gB: gB+1; if(g1>gB) g1++; if(g2>gB) g2++; gB=ng; if(!gracefulL(ln,pr)) return false; continue; }
+    // two x's at g1<g2: new slots g1 and g2+1
+    int v1=nx++, v2=nx++; pr.push_back(0); pr.push_back(0); ln.insert(ln.begin()+g1,v1); ln.insert(ln.begin()+g2+1,v2);
+    if(!gracefulL(ln,pr)) return false;
+    int n1 = (mode&1)? g1+1: g1; int n2 = (mode&2)? g2+2: g2+1;
+    if(gB>g2) gB+=2; else if(gB>g1) gB+=1; g1=n1; g2=n2; }
+  return true; }
 bool finalOK(){ int m=line.size(); int hA=pos[0], hB=pos[1];
   vector<int> pr(n); for(int v=0;v<n;v++) pr[v]=par[v];
   if(PORT==1){ for(int g=0;g<=m;g++) if(isPort(line,pr,g,hB)) return true; return false; }
+  if(PORT==3){ for(int gB=0;gB<=m;gB++) if(isPort(line,pr,gB,hB)) for(int g1=0;g1<=m;g1++) for(int g2=g1;g2<=m;g2++) for(int mode=0;mode<4;mode++)
+      if(simPair(line,pr,g1,g2,mode,gB,"PPP")&&simPair(line,pr,g1,g2,mode,gB,"PPPyyy")&&simPair(line,pr,g1,g2,mode,gB,"yyyPPP")&&simPair(line,pr,g1,g2,mode,gB,"PyPyPy")){
+        printf("pair gaps %d %d mode %d, gB=%d ",g1,g2,mode,gB); return true; }
+    return false; }
   for(int gA=0;gA<=m;gA++) if(isPort(line,pr,gA,hA)) for(int gB=0;gB<=m;gB++) if(isPort(line,pr,gB,hB)){
     if(simulate(line,pr,gA,gB,"xxxyyy")&&simulate(line,pr,gA,gB,"yyyxxx")&&simulate(line,pr,gA,gB,"xyxyxy")){
       printf("ports gA=%d gB=%d ",gA,gB); return true; } }
