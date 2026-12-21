@@ -355,5 +355,39 @@ python3 leaflast.py A 13 opening=13:maxend                       # §6 leaf-addi
 ```
 
 Files: `op.cpp`, `rules.h`, `restrict.cpp`, `feat.py`, `mine_lib.py`, `mine.py`, `livefrac.py`, `restab.py`,
-`tourney.py`, `samp.py`, `startedge.py`, `leaflast.py`, `sample.sh`, `bench.sh`, `runbench.sh`, `expected.md`. Raw
-output goes to `out/` (not committed).
+`tourney.py`, `samp.py`, `startedge.py`, `leaflast.py`, `sample.sh`, `bench.sh`, `runbench.sh`, `expected.md`,
+`to_scratch.py`, `to_scratch2.py`. Raw output goes to `out/` (not committed).
+
+### 8.1 Regenerating the bulk tables (not kept anywhere)
+
+The exhaustive tables are too large for the scratch store (about 23 million openings, about 1.4 GB as text) and are
+not committed. They are deterministic; these commands rebuild them from the committed code. Times are on 4 cores.
+
+```sh
+cd src/opening && mkdir -p out && g++ -O2 -o op op.cpp && g++ -O2 -o restrict restrict.cpp
+for n in 5 6 7 8 9 10 11 12 13 14 15 16 17; do
+  python3 ../gentrees.py $n | awk '{s=""; for(i=1;i<=NF;i+=2) s=s $i "-" $(i+1) " "; print s}' > out/trees$n.txt; done
+# exact live/dead verdict of every opening with at most 8 dots
+for C in T N B A; do for n in 5 6 7 8 9 10 11; do ./op $C --opening 8 < out/trees$n.txt; done > out/opsmall_$C.txt; done
+for C in T N B A; do ./op $C --opening 8 < out/trees12.txt > out/op12_$C.txt; done      # 1.5 to 5 min each
+./op N --opening 8 < out/trees13.txt > out/op13_N.txt                                    # runs out of memory on the star; out/op13_N_tail.txt holds 2 trees run separately
+./op N --opening 8 < out/trees14.txt > out/op14_N.txt                                    # about 30 min, 9 GB; the 97 bushiest trees run out of memory
+# the same openings joined to graceful labellings (growth, 1-, 2-, 3-run restriction, extendable; anchors per tree)
+for C in T N B A; do ./restrict < out/opsmall_$C.txt > out/rsmall_$C.txt; ./restrict < out/op12_$C.txt > out/r12_$C.txt; done
+./restrict < out/op13_N.txt > out/r13_N.txt
+# every line reachable under chain rule M (opM) and without it (opA), class A, every opening size
+for n in 9 10 11; do ./op A --opening $n --rule opening=$n:maxend < out/trees$n.txt > out/opM$n.txt
+                     ./op A --opening $n < out/trees$n.txt > out/opA$n.txt; done
+# sampled openings on the benchmark trees (about 25 min for A at 50 with 3 jobs; N at 50 about 1 h)
+for C in N A; do for D in 30 50; do ./sample.sh $C $D 5 4 3; done; done
+```
+
+**Saved in the scratch store** (`tools/scratch`; runs named `src/opening: python3 to_scratch.py MODE` and
+`src/opening: python3 to_scratch2.py MODE`; the header of each script describes its rows): killed rules with smallest
+counterexamples (`kill`, 21 rows plus 18 leaf-adding failures), sampled dead openings (`dead`, 1,750) and live or
+undecided ones (`line`, 5,006), per-tree benchmark outcomes (`stat`, 1,020), every dead start edge (246) and every
+dead 3- and 4-dot opening (26,603) in the exact tables (`dead`), one summary row per tree and table with live/dead
+counts by size split by Q (`opening_summary`), a uniform sample of 200,000 dead and 200,000 live 12-dot openings with
+their Q flag (`opening`), every line reachable under M at n = 9..11 (`mreach`, packed per tree, split in parts), and the
+feature, tournament and leaf-adding text tables (`stat`). Not saved: full move sequences of chains (never kept on disk)
+and the exact tables beyond these extracts.
