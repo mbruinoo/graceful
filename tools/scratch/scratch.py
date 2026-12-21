@@ -14,7 +14,8 @@ A row to save is {"kind": ..., "tree": ..., "n": ..., "data": {...}}; kind is re
   data  anything else, as JSON: the moves, the line, the rule, the counterexample.
 RUN names the run that made the rows: say which folder and command, e.g. "whyend: ./mchain 13 A", so a number
 found here can be traced to a command in the repo.  Queries are read-only: one SELECT or WITH statement.
-Reads SCRATCH_URL and SCRATCH_TOKEN from the environment, else from ~/.relay/env (not in the repo).
+Reads SCRATCH_URL from the environment, else from ~/.relay/env (not in the repo).  No key is needed in a cloud
+session of the "graceful" environment: the network proxy adds it.
 Trees, lines and counters only; nothing personal."""
 import sys, os, json, urllib.request
 def env():
@@ -22,7 +23,8 @@ def env():
     p = os.path.expanduser("~/.relay/env")
     if os.path.exists(p): e = dict(l.strip().split("=", 1) for l in open(p) if "=" in l)
     e.update({k: os.environ[k] for k in ("SCRATCH_URL", "SCRATCH_TOKEN") if k in os.environ})
-    if "SCRATCH_URL" not in e or "SCRATCH_TOKEN" not in e: sys.exit("set SCRATCH_URL and SCRATCH_TOKEN")
+    e.setdefault("SCRATCH_TOKEN", "proxy-injected")   # in the cloud environment the network proxy adds the real key
+    if "SCRATCH_URL" not in e: sys.exit("set SCRATCH_URL")
     return e
 def post(path, obj):
     e = env()

@@ -1,7 +1,8 @@
 // Scratch store: workers save their scratch paper (chains, dead lines, killed rules) as rows in Postgres and query it later.
 //   POST /db/save   {run, rows:[{kind, tree?, n?, data}]}   -> {saved}
 //   POST /db/query  {sql, params?}  one read-only SELECT or WITH statement -> {rows}
-// Both need "Authorization: Bearer <scratch token>"; the token is known here only by its SHA-256. Every other path answers 404.
+// Both need "Authorization: Bearer <scratch token>"; tokens are known here only by their SHA-256.
+//   POST /db/enroll  with X-Admin: <scratch token> enrolls the bearer token as a second key (used for a key the network proxy adds). Every other path answers 404.
 // DATABASE_URL is a service variable (a reference to the Postgres service). Counters, trees and lines only; nothing personal.
 import { SQL } from "bun";
 const S3 = "9d6263d673a3a5ec731ea8e2a65e49b592be5b6f0afaaac9749bc59a7683bf4f";
@@ -22,16 +23,33 @@ async function dbInit() {
   await db`create index if not exists scratch_kind_n on scratch (kind, n)`;
   await db`create index if not exists scratch_run on scratch (run)`;
   await db`create index if not exists scratch_tree on scratch (tree)`;
+  await db`create table if not exists scratch_auth (h text primary key)`;
   dbReady = true;
+}
+const sha = (x: string) => new Bun.CryptoHasher("sha256").update(x).digest("hex");
+const extra = new Set<string>(); let extraAt = 0;
+async function enrolled(h: string) {
+  if (extra.has(h)) return true;
+  if (Date.now() - extraAt < 10000) return false;
+  extraAt = Date.now();
+  try { await dbInit(); for (const r of await db!`select h from scratch_auth`) extra.add(r.h); } catch {}
+  return extra.has(h);
 }
 Bun.serve({
   port: Number(Bun.env.PORT ?? 3000),
   async fetch(req) {
     const path = new URL(req.url).pathname;
-    if (req.method !== "POST" || (path !== "/db/save" && path !== "/db/query")) return nf();
+    if (req.method !== "POST" || (path !== "/db/save" && path !== "/db/query" && path !== "/db/enroll")) return nf();
     const auth = req.headers.get("authorization") ?? "";
-    if (!auth.startsWith("Bearer ") || !same(new Bun.CryptoHasher("sha256").update(auth.slice(7)).digest("hex"), S3)) return nf();
-    if (!db) return js({ error: "no database" }, 503);
+    if (!auth.startsWith("Bearer ") || !db) return nf();
+    const h = sha(auth.slice(7));
+    if (path === "/db/enroll") {
+      // The holder of the scratch token (sent as X-Admin) enrolls the token in Authorization as a second key.
+      if (!same(sha(req.headers.get("x-admin") ?? ""), S3)) return nf();
+      try { await dbInit(); await db`insert into scratch_auth (h) values (${h}) on conflict do nothing`; extra.add(h); return js({ enrolled: true }); }
+      catch (e) { return js({ error: String((e as Error)?.message ?? e).slice(0, 400) }, 400); }
+    }
+    if (!same(h, S3) && !(await enrolled(h))) return nf();
     try {
       await dbInit();
       const raw = await req.text();

@@ -2,7 +2,8 @@
 
 A Postgres table that keeps the scratch paper of the searches, so later work can look for patterns in it without
 recomputing. Service code: [`index.ts`](index.ts) (Railway project `progress-relay`, service `scratch`, beside a
-`Postgres` service). Client: [`scratch.py`](scratch.py). The address and token are not in the repo.
+`Postgres` service). Client: [`scratch.py`](scratch.py). The address is not in the repo (set `SCRATCH_URL`); sessions hold no key, the
+environment's network proxy adds it to each request.
 
 Nothing here is evidence by itself: a number quoted in the README still has to come from a command in the repo.
 Every saved row carries `run`, the folder and command that made it.
