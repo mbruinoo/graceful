@@ -16,6 +16,18 @@ Every saved row carries `run`, the folder and command that made it.
 | `dead` | a line where the build got stuck | `line`, `waiting` (what still had to go in), `class`, `reason` if known |
 | `kill` | a candidate rule and what killed it | `rule` (one sentence), `counterexample` (tree and line), `class`, `checked_to` |
 | `line` | a line of interest that is not a full chain | `line`, `why` |
+| `blob` | a bulk file in the bucket | `name`, `format`, `fields`, `rows`, `command` |
 | `stat` | a count from a run | `what`, `value`, `command` |
+| `opening` | one opening (start line) with its exact verdict | `class`, `size`, `line`, `live`, `Q` (largest demand on an end dot), `sample` |
+| `opening_summary` | one tree's exact opening table, condensed | `class`, `by_size`: live/dead counts split by Q |
+| `mreach` | the lines reachable under a chain rule for one tree (may be split in `part`s) | `class`, `rule`, `lines` ("size:live:line;..."), `part`, `parts` |
 
 New kinds are fine; add a row to this table when one is introduced.
+
+## Bulk files
+
+Full raw runs that are too large for rows (millions of lines) go to a storage bucket (`bulk`, same project) through
+the same service: `scratch.py put FILE NAME RUN` and `scratch.py get NAME OUTFILE`. Compress first (`zstd` or `gzip`),
+one record per line inside. Files are stored in 32 MB parts; the table `scratch_blob` (name, part, bytes, t, run)
+lists them. After a put, save one row of kind `blob` with `data` = `{name, format, fields, rows, command}` so the
+file can be found and read later. Limits: 150 GB in total for bulk files, 3 GB for the database.
