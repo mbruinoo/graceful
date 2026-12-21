@@ -1,0 +1,19 @@
+// edge.cpp: the edge-rooted view. For every (T, v, u), v on slot 0 and u on the last slot: is there a universal line, and does one of them come by one
+// move from a universal line with the same ends?  How many (leaf y, smaller line) pairs do it?       usage: ./edge MAXN [LIST: print triples with exactly one pair at size MAXN]
+#include "bl.h"
+struct R { string t; u64 tv; int j; bool ul; long n = 0, nU = 0, nStep = 0, nStep2 = 0; set<u64> ys, zs, ys2; map<L, set<u64>, bool(*)(const L&, const L&)> *dummy = nullptr; set<pair<u64, u64>> pr, pr2; };
+int main(int argc, char** argv) { int N = atoi(argv[1]); bool LIST = argc > 2; vector<SSet> S(N + 1); seed(S);
+  for (int m = 2; m <= N; m++) { vector<unordered_map<u64, R>> Q(NT);
+    if (m >= 3) par([&](int s, int th) { Tr T; vector<int> lf; vector<Pred> P; vector<u8> fl; for (auto& it : S[m].h[s]) { const L& x = it.first; adj(x, m, T.AD); u64 tv = T.dfsh(0, -1); leaves(T.AD, m, lf); preds(x, m, lf, S, P, fl); bool U = isU(T, lf, P); it.second = 8 | U;
+        u64 h = T.marked(m - 1); auto& r = Q[th][h]; if (r.t.empty()) { u8 lab[MX] = {0}; lab[m - 1] = 1; r.t = lstr(T.AD, 0, -1, lab); r.tv = tv; r.j = 0; for (int y : lf) r.j += T.AD[y][0] == 0; r.ul = T.AD[m - 1].size() == 1; } r.n++; if (!U) continue; r.nU++;
+        bool st = false, st2 = false; for (size_t i = 0; i < P.size(); i++) if (fl[i] & 1) { auto& p = P[i]; if (p.y == m - 1 || p.q == m - 1) continue; u8 lab[MX] = {0}; lab[m - 1] = 1; lab[p.y] = 2; if (p.q > 0) lab[p.q] = 2; u64 ky = lhash(T.AD, 0, -1, lab), kz = H()(p.z); st = true; r.ys.insert(ky); r.zs.insert(kz); r.pr.insert({ky, kz});
+          int spOut = (T.AD[p.y][0] == 0) + (p.q > 0 && T.AD[p.q][0] == 0); if (r.j - spOut >= 2) { st2 = true; r.ys2.insert(ky); r.pr2.insert({ky, kz}); } }
+        r.nStep += st; r.nStep2 += st2; } });
+    for (int i = 1; i < NT; i++) for (auto& q : Q[i]) { auto it = Q[0].find(q.first); if (it == Q[0].end()) Q[0].insert(q); else { auto& a = it->second; auto& b = q.second; a.n += b.n; a.nU += b.nU; a.nStep += b.nStep; a.nStep2 += b.nStep2; a.ys.insert(b.ys.begin(), b.ys.end()); a.zs.insert(b.zs.begin(), b.zs.end()); a.pr.insert(b.pr.begin(), b.pr.end()); a.ys2.insert(b.ys2.begin(), b.ys2.end()); a.pr2.insert(b.pr2.begin(), b.pr2.end()); } }
+    if (m >= 5) for (int J = 0; J < 2; J++) { // J=0: j>=2 ; J=1: j>=3
+        long tot = 0, hasU = 0, step = 0, step2 = 0, one = 0, ones = 0, few = 0, uleafU = 0, uleaf = 0; string e1, e2; map<u64, int> tv; map<int, long> hist; long oneY = 0;
+        for (auto& q : Q[0]) { auto& r = q.second; if (r.j < 2 + J) continue; tot++; uleaf += r.ul; int& b = tv[r.tv]; if (r.nU) { hasU++; uleafU += r.ul; b |= 1; if (r.nStep || m == 3) { step++; b |= 2; } else if (e1.empty() || r.t < e1) e1 = r.t; if (r.nStep2) { step2++; b |= 4; } else if (e2.empty() || r.t < e2) e2 = r.t; hist[min<int>(10, r.pr.size())]++; one += r.pr.size() == 1; oneY += r.ys.size() == 1; if (r.nU == 1) ones++; } }
+        long a = 0, b = 0, c = 0; for (auto& t : tv) { a += t.second & 1; b += t.second >> 1 & 1; c += t.second >> 2 & 1; }
+        printf("m=%d j>=%d triples %ld (u leaf %ld) with U-line %ld (u leaf %ld) same-ends step %ld (no: %s) smaller with 2 spares %ld (no: %s) | (T,v) %zu: U for some u %ld, step for some u %ld, step2 %ld | one U-line only %ld, exactly one (y,line) %ld, one y %ld | pairs hist", m, 2 + J, tot, uleaf, hasU, uleafU, step, e1.c_str(), step2, e2.c_str(), tv.size(), a, b, c, ones, one, oneY); for (auto& h : hist) printf(" %d:%ld", h.first, h.second); printf("\n"); fflush(stdout);
+        if (LIST && m == N && !J) for (auto& q : Q[0]) { auto& r = q.second; if (r.j >= 2) printf("T %s j %d n %ld nU %ld ys %zu pairs %zu pairs2 %zu\n", r.t.c_str(), r.j, r.n, r.nU, r.ys.size(), r.pr.size(), r.pr2.size()); } }
+    if (m < N) grow(S, m, N); if (m >= 3) S[m - 2].clear(); } }

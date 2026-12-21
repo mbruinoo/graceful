@@ -5519,7 +5519,7 @@ slot 0, and an induction on leaves may assume the root never moves. The argument
 [`src/whyend/WRITEUP.md`](src/whyend/WRITEUP.md) §2, written out class by class in
 [`end_A.md`](tools/meet/referee/end_A.md) and [`end_B.md`](tools/meet/referee/end_B.md); two independent referees
 found no gap. Attribution: found in the helm session (21 Dec 2026), resting on T2 and T4 of §24 and the one-band
-rules of §25; not searched for in the literature, so no novelty is claimed.
+rules of §25; not found in a literature pass of 21 Dec 2026 (`tools/meet/FINDINGS.md` row 75, which lists what was read and what could not be opened); that is not a claim of novelty.
 
 A *chain* is a sequence of lines from a single edge to the final line, each step one move. The four classes of
 moves, each containing the one before: **T** sorted-gap inserts only (§24, T2); **N** also the near-miss move (§25);
@@ -5554,3 +5554,47 @@ Checked by computer only, or not kept:
 * **Observation** (the induction candidate this serves, not proved): if v has at least two leaf children, any other
   leaf can be the last dot added with v on its end throughout, class A: all trees on n ≤ 15. With one leaf child
   this **fails** at n = 12.
+
+## 28. Twins: a leaf that comes off cleanly can be doubled in place
+
+If a leaf can be taken off a graceful line by itself, a twin can be slid in beside it, and everything that could be
+taken off before can still be taken off. This is the half of an induction step that adds a leaf next to an
+existing leaf of the same dot; the other half (a first leaf on a dot that has none) is open. The argument is in
+[`src/laststep/WRITEUP.md`](src/laststep/WRITEUP.md) §4, with two steps written out in
+[`sib_A.md`](tools/meet/referee/sib_A.md); two independent referees found no gap
+([`sib_A.md`](tools/meet/referee/sib_A.md), [`sib_B.md`](tools/meet/referee/sib_B.md)). Attribution: found in the
+helm session (21 Dec 2026), resting on the port lemma of §26 and the sorted-matching lemma of §25; not found in a
+literature pass of 21 Dec 2026 (`tools/meet/FINDINGS.md` row 75; the order-keeping ingredient is in Younso, §24); that is not a claim of novelty.
+
+A leaf y *peels alone* from a graceful line L when L − y, with the slot closed up, is graceful (rule T1 of §24).
+A pair of leaves {p, q} *peels* when L − p − q is graceful and the two go back in as a two-leaf move of §24, T4.
+v is on slot 0 throughout (§27).
+
+| Item | Statement | Status |
+|---|---|---|
+| Sibling lemma | Let y be a leaf on w that peels alone from a graceful line L. Put a second leaf y₂ of w in the gap beside y, on the side away from w, giving L⁺. Then L⁺ is graceful; y and y₂ peel alone from it; every other leaf that peels alone from L peels alone from L⁺; and a pair {p, q} without y that peels from L peels from L⁺ if and only if y peels alone from L − p − q. | **Proved** |
+| Buildable form | In classes T, B and A of §27 the same holds with "the rest is buildable" in place of "the rest is graceful", and a pair that was a legal last move stays one. | **Proved** |
+| Two short legs | Let T be v with two legs of length 2, v–u₁–y₁ and v–u₂–y₂, and any number of leaves on v. No graceful line of T with v on slot 0 lets both y₁ and y₂ peel alone. | **Proved** |
+
+*Why the lemma holds, in one picture.* The gap beside y on the side away from w is a port of w (§26): the brackets
+over it are exactly those over y, the longest ones, and w is at the right distance. Taking any other leaf out keeps
+all brackets in order of length (§25), so the same picture is still there, and the twin fits again.
+
+Checked by computer only, or not kept:
+
+* **Observation.** The lemma: 0 violations on every sibling step of every graceful line on n ≤ 12 (1,053,960
+  steps, referee A's own code; referee B's count agrees to within 3).
+* In class N the buildable form **fails**: smallest 5 dots, brackets 0-4 0-3 2-4 0-1, y on slot 2, pair on slots
+  1 and 3 (the pair stops being a near-miss).
+* Call a line *par-universal* when every dot w ≠ v that carries a leaf has a leaf that can be the last one added,
+  alone or in a pair. **Observation**, with an argument written by referee A and one reader so far: a sibling step
+  keeps a line par-universal exactly when each such dot has a leaf that peels alone, or in a pair {l, q} such that
+  y peels alone from L − l − q (classes T, B, A; 125,997 of 129,692 steps at n ≤ 12 in class A).
+* The same claim for lines that are *universal up to symmetry of the rooted tree* **fails** at 7 dots (brackets
+  0-6 0-5 0-4 2-5 1-3 0-1, double the leaf on slot 3: the twin breaks the symmetry that let one leaf stand for
+  another).
+* "Two-leaf moves cannot be avoided in a universal line of the two-short-legs trees" **fails** on the same 7-dot
+  line; it is true for par-universal lines.
+* **Observation** (the hypothesis this serves, not proved): every rooted tree whose root v has at least two leaf
+  children has a par-universal line with v on slot 0, class A: all rooted trees on n ≤ 15 (worker's count, 12,486
+  at 15, for the up-to-symmetry form). With one leaf child this **fails** from n = 8.
