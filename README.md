@@ -5519,7 +5519,7 @@ slot 0, and an induction on leaves may assume the root never moves. The argument
 [`src/whyend/WRITEUP.md`](src/whyend/WRITEUP.md) §2, written out class by class in
 [`end_A.md`](tools/meet/referee/end_A.md) and [`end_B.md`](tools/meet/referee/end_B.md); two independent referees
 found no gap. Attribution: found in the helm session (21 Dec 2026), resting on T2 and T4 of §24 and the one-band
-rules of §25; not searched for in the literature, so no novelty is claimed.
+rules of §25; not found in a literature pass of 21 Dec 2026 (`tools/meet/FINDINGS.md` row 75, which lists what was read and what could not be opened); that is not a claim of novelty.
 
 A *chain* is a sequence of lines from a single edge to the final line, each step one move. The four classes of
 moves, each containing the one before: **T** sorted-gap inserts only (§24, T2); **N** also the near-miss move (§25);
@@ -5563,8 +5563,8 @@ existing leaf of the same dot; the other half (a first leaf on a dot that has no
 [`src/laststep/WRITEUP.md`](src/laststep/WRITEUP.md) §4, with two steps written out in
 [`sib_A.md`](tools/meet/referee/sib_A.md); two independent referees found no gap
 ([`sib_A.md`](tools/meet/referee/sib_A.md), [`sib_B.md`](tools/meet/referee/sib_B.md)). Attribution: found in the
-helm session (21 Dec 2026), resting on the port lemma of §26 and the sorted-matching lemma of §25; a literature
-pass is in progress, so no novelty is claimed.
+helm session (21 Dec 2026), resting on the port lemma of §26 and the sorted-matching lemma of §25; not found in a
+literature pass of 21 Dec 2026 (`tools/meet/FINDINGS.md` row 75; the order-keeping ingredient is in Younso, §24); that is not a claim of novelty.
 
 A leaf y *peels alone* from a graceful line L when L − y, with the slot closed up, is graceful (rule T1 of §24).
 A pair of leaves {p, q} *peels* when L − p − q is graceful and the two go back in as a two-leaf move of §24, T4.
