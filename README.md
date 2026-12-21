@@ -5669,6 +5669,23 @@ brackets forming a tree). Each argument is written in the file cited and was rea
   3-6 6-8 0-1). **Observation:** 0 exceptions on every graceful line of every such tree on 5 to 19 dots (68,642
   lines at 19, referee A's own code). The pieces worker's; so "every leaf is last, alone" cannot be asked of one
   line, and the twin step (§28) cannot carry a bounded-leaves hypothesis to all trees.
+* **Clone lemma. Proved** ([`src/f2/WRITEUP.md`](src/f2/WRITEUP.md) §1 (a)–(c); referees
+  [`clone_A`](tools/meet/referee/clone_A.md), [`clone_B`](tools/meet/referee/clone_B.md)). Let D be a set of
+  leaves of a graceful line. For a bracket β let c(β) be the number of dots of D it passes over and r(β) the number
+  of D's brackets shorter than β; D is *clean* when c(β) = r(β) for every bracket, D's own included (one leaf: rule
+  T1 of §24). A clean set comes off together leaving a graceful line; it can be doubled in place, each copy
+  immediately beside its original on the side away from the parent (the word "immediately" is referee B's
+  repair, needed for 3 or more leaves); and every other clean set stays clean. No condition on v or on the size
+  of D. One leaf gives the sibling lemma (§28); a clean pair on one star gives a step b → b + 2 that no single
+  leaf gives. Buildable form: for sets of at most 2 leaves, class A only (3 leaves **fail** at 7 dots; pairs in
+  class N fail at 7 dots). **Observation:** 0 violations on every graceful line on m ≤ 12, all clean sets
+  (1,112,032 lines at 12 by referee A's count, 1,296,234 lines to 12 by referee B's), and on random lines to
+  200 dots.
+* With it ([`src/f2/WRITEUP.md`](src/f2/WRITEUP.md) §2, §4, no gap found by either referee in the family table):
+  v with two leaf children, a stem of 1 to 4 edges and two stars of a and b leaves has a buildable line serving
+  each star, for all a, b ≥ 1 (F(2; 1, 4) by its own line); the hooks H(1; a, 1) are open for a = 5, 6, 7 and
+  a ≥ 10. All lines of F(j; 1, b), j ≤ 2, are listed for every b (a computer-assisted case list, each referee's
+  own solver agreeing); with one leaf child on v no line serves both stars for any even b ≥ 6.
 * Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
   repairs the referees', the two-stars lemma the pieces worker's. Literature pass of 21 Dec 2026 (ledger row 86,
   partial: Gallian DS6, MathWorld, arXiv hits): the gracefulness part of the throat lemma is **Classical**

@@ -1,0 +1,13 @@
+// clean.cpp: all graceful lines (v on slot 0) of given rooted trees; how each leaf-bearing dot other than v is served by clean sets.
+// stdin "name tree". Per tree: own = lines where every such dot has a clean set of its OWN leaves, sizes up to K; any = every such dot has a leaf in some clean set (any partners), sizes up to K.
+// profiles: the sets of smallest own sizes (dots in the order of their branch code), only the best ones. usage: ./clean K
+#include "clean.h"
+int main(int c, char** v) { int K = atoi(v[1]); vector<pair<string, string>> in; string a, b; while (cin >> a >> b) in.push_back({a, b}); vector<string> out(in.size()); atomic<size_t> nx{0}; vector<thread> th; bool SH = getenv("SHOW");
+  for (int t = 0; t < 4; t++) th.emplace_back([&] { size_t i; while ((i = nx++) < in.size()) { VV T = parse(in[i].second); Lines E(T); E.run(); long own = 0, any1 = 0, anyK = 0, own2 = 0; set<vector<int>> prof; string sh;
+      for (auto& x : E.out) { vector<Leaf> lf = lvs(x); VV A = adj(x); int m = lf.size(); map<int, int> mn, mo; for (auto& l : lf) if (l.w) mn[l.w] = 99, mo[l.w] = 99; vector<int> D, le;
+        function<void(int, int)> rec = [&](int s, int k) { if (D.size() && int(D.size()) == k) { vector<int> S, Ln; bool same = true; for (int q : D) { S.push_back(lf[q].s); Ln.push_back(lf[q].len); same &= lf[q].w == lf[D[0]].w; } if (clean(x, S, Ln)) for (int q : D) if (lf[q].w) { mn[lf[q].w] = min(mn[lf[q].w], k); if (same) mo[lf[q].w] = min(mo[lf[q].w], k); } return; } for (int q = s; q < m; q++) { D.push_back(q); rec(q + 1, k); D.pop_back(); } };
+        for (int k = 1; k <= K; k++) { bool need = false; for (auto& q : mo) need |= q.second == 99; if (need) rec(0, k); }
+        int wo = 0, wn = 0; for (auto& q : mo) wo = max(wo, q.second); for (auto& q : mn) wn = max(wn, q.second); own += wo <= K; own2 += wo <= 2; anyK += wn <= K; any1 += wn <= 2;
+        vector<pair<string, int>> pf; for (auto& q : mo) pf.push_back({canonm(A, 0, -1, q.first), q.second}); sort(pf.begin(), pf.end()); vector<int> p; for (auto& q : pf) p.push_back(q.second); prof.insert(p); if (SH && wo <= K) { sh += "\n   " + show(x) + "  own"; for (int q : p) sh += " " + to_string(q); } }
+      stringstream o; o << in[i].first << " " << in[i].second << " n " << T.size() << " lines " << E.out.size() << " own2 " << own2 << " ownK " << own << " any2 " << any1 << " anyK " << anyK << " prof"; for (auto& p : prof) { bool dom = false; for (auto& q : prof) if (q != p) { bool le = true; for (size_t z = 0; z < p.size(); z++) le &= q[z] <= p[z]; dom |= le; } if (!dom) { o << " "; for (int z : p) o << (z == 99 ? "-" : to_string(z)); } } out[i] = o.str() + sh; } });
+  for (auto& t : th) t.join(); for (auto& s : out) puts(s.c_str()); }

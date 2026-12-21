@@ -1,0 +1,11 @@
+# rule <TAB> class <TAB> counterexample <TAB> dots <TAB> checked to
+LAST(2): with two spares every other leaf is last on some line	A	D(5;1,11) = (()()((((((())(()()()()()()()()()()()))))))), the leaf of the small star	22	263 stars to 22, 166 hooks to 20
+LAST(1), rest only graceful: with one spare every other leaf is last on some graceful line	graceful	F(1;1,6), and F(1;1,b) for every even b >= 6	12	argued from the list of all lines
+two spares: every leaf-bearing dot other than v has a leaf in a clean set of at most 2 leaves	graceful	(()()((())(())(())))	10	all trees to 11
+two spares: the same with clean sets of at most 3 leaves	graceful	F(2;1,4) = (()()((())(()()()())))	11	all trees to 11
+SS2: two spares, >= 2 leaves on every other leaf-bearing dot: one line gives each a clean single or pair of its own	graceful	(()()((()())(()())(()())))	13	all trees with 2 or 3 leaves per dot to 14
+SS2 with one spare	graceful	D(2;2,2) = (()(((()())(()()))))	10	all to 14
+SS3 with one spare	graceful	D(2;4,4) = (()(((()()()())(()()()()))))	14	3 or 4 leaves per dot
+SS3 with two spares, whole line buildable	A	D(5;3,3) = (()()((((((()()())(()()())))))))	16	3 or 4 leaves per dot, to 18; one more at 17, D(6;3,3)
+the two stars never both peel alone, for any stem	graceful	D(2;1,1) = (()()(((())(()))))	9	true for L = 1 (two-stars table)
+UL: some leaf of T sits on slot 0 with every other leaf last (up to symmetry) on one buildable line	A	X(6) = path of 7 dots with two legs of 2 on each end	15	all trees to 13
