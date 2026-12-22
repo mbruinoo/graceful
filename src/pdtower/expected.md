@@ -22,3 +22,29 @@
 18. (Tower-3 at scale: beam upward from the single edge at v, 1 to 3 nodes a step) E: bushy trees to 40 nodes found with steps of 1 and 2 only; thin trees need 3; 60 nodes mostly open for lack of search, no pattern of failure.
 19. (S and long bare paths) S needs v of degree 3 or more AND no very long bare leg. E: all three-legged spiders with legs of at most 13 edges have a leaf-or-pair tower (all smaller failures have a leg of 14 or more).
 20. (tower with the leaf named by the rule "always into the largest branch", ties free, partner free) E: also found on most bushy trees at 30 and 40 nodes, slower than the free tower.
+21. (the bound after leaving the zigzag, r unknown) E: bounded by 6 for every r from 11 on, for three legs by about 16.
+22. (spiders with short legs 5, 1 or 6, 1 and one long leg a) E: no tower for any large a.
+
+# Got
+
+1. As expected, a little earlier: fails at 9 nodes (3 pairs).
+2. Wrong: two rounds also fail at 9 nodes (1 pair), not later.
+3. Nearly: one path misses at 12, one at 13. For other v the misses all have degree 1 or 2.
+4. As expected in kind: 1, 0, 4, 11, 19 at 9 to 13 instead of the plain step's 1, 1, 3, 4, 4.
+5. Wrong: one miss at 11 nodes and one at 12.
+6. S as expected to 17 nodes (then fails at 22). Keeping degree 3 or more on the way: wrong, misses from 10 nodes. Single leaves only: fails at 8. Sorted pairs only: enough to 15.
+7. Better than expected: no exception at 12 and 13, two at 14.
+8. "Largest branch" misses nothing to 15; "deepest" misses 5 at 14. Every other rule tried misses some.
+9. Half right: three nodes at a time do help, but only to about 40 nodes on paths. Folding loops of length at most 2 repairs 10 of 12 thin failures, not all.
+10. As expected to 18 and to 100 nodes. One bushy tree with tied branches stayed open.
+11. As expected.
+12. E_2: samples only, share falling to .08 % at 15. The path-law reason for E_3 stands.
+13. Wrong: paths fail at 42 nodes.
+14. Not as clean: still 10 % missed on slot 1 at 13 nodes, falling.
+15. As expected (42 nodes).
+16. Wrong: 36 and 37 nodes stayed without a line that comes down.
+17. One case open (36 nodes).
+18. Steps of 1 and 2 are found on bushy trees to 60. Steps of 3 were not run at that size.
+19. As expected.
+20. As expected: 23 of 33 finished trees at 30 nodes in 6 s each.
+21. Right for two legs, and the symbolic run then covered every r (computer-assisted, not refereed). Wrong for three: families with 15 nodes added appear far out (r = 21,358), and no bound is known.

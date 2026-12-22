@@ -7,7 +7,7 @@
 1. **A tower of leaves and true pairs down to the star exists for every node of degree 3 or more, at every size to 17 nodes (S), and then S Fails at 22.** 0 misses among 67,500 rooted trees at 16 nodes and 183,290 at 17, every step re-checked. The first failure is v with bare legs of 14, 6 and 1 edges (exhaustive). (§2, §3)
 2. **No property of (T, largest-degree v) can be carried by leaf and pair steps with v fixed and finitely many base cases (§4).** *Argued, with a computer-made case list, for all sizes; not refereed.* Every path on which v has legs b ≥ 8 and a ≥ 4b + 13 has no such tower to the star, and finitely many other base cases do not repair that, whatever the property says.
    The reason is the **zigzag trap**: only the zigzag line can feed one leg for ever, and a tower that leaves the zigzag never gets back to it. After that it dies fast: a tower on a path that leaves the zigzag at r ≥ 11 nodes adds **at most 6 more nodes**, whatever r is.
-   With three legs on v the same dying-out shows (at most 13 nodes added, r from 12 to 130, one r at a time), but there it is an **Observation**, not an argument.
+   It is not only paths: v with legs a, 6, 1 has no tower for a ≥ 41 except in a few residue classes, about one a in 430.
 3. **Any one leaf, alone (E).** *For v of largest degree and any leaf y not on v, some graceful line with v on slot 0 has y coming off alone.* Two exceptions, at 9 and 11 nodes; none at 12 to 18 (622,641 cases at 18); all found on 15 kinds of attack trees at 30, 50, 70 and 100 nodes and on the hard shape at 32, 40 and 60. E implies the conjecture and is much cheaper to test than PD. It is **not a step**: nothing is promised about the rest. (§5)
 4. **PD itself does not carry.** "Every leaf comes off into a line where again every leaf comes off, for ever" **Fails** at 9 nodes, already for two rounds. (§1)
 5. **Up to about 40 nodes the towers are easy to find on bushy trees**, easier than PD lines: the hard shape of [`pdfind`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdfind/WRITEUP.md) at 40 nodes gives 30 of 30 in at most 4 s. What kills them is long bare legs and nothing else we met. (§3)
@@ -15,7 +15,7 @@
 
 **So the exact place where the step breaks:** leaves and pairs, v fixed, one long bare leg beside others. A move that feeds a long leg away from the zigzag is needed. Steps of three nodes only delay it (first failure found on a path of 42 nodes, legs 24 and 17); folding short loops onto v repairs most but not all long thin cases tried (§6).
 
-Status: everything marked *argued* is written below and **not refereed**. Everything else is computed; the bound is given each time. What I expected first, often wrongly, is in [`expected.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdtower/expected.md).
+Status: everything marked *argued* is written below and **not refereed**; the case list of §4 (d) comes from one program, checked against two others at single sizes. Everything else is computed; the bound is given each time. What I expected first, often wrongly, is in [`expected.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdtower/expected.md).
 
 *Literature.* Which nodes can sit on slot 0: Van Bussel, Discrete Math. 277 (2004) 193–218, as quoted in [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) (**Classical**; the rooted trees with no line at all found here, 1, 0, 3, 3, 4, 5, 9, 9, 14 at 6 to 14 nodes, all have v of degree 1 or 2 and are his class). E is the "leaf extension" statement on [MathWorld](https://mathworld.wolfram.com/GracefulTree.html) with v pinned to slot 0.
 Lines with a throat are Rosa's α-labelings (1967). No search was made for the zigzag trap; no claim of novelty.
@@ -114,11 +114,11 @@ Checked separately: among all graceful lines of paths on 4 to 11 nodes exactly 2
 
 **(d) The bound, for every r.** *Computer-assisted, no size limit, one code; not refereed.* From Z or Y with r ≥ 11 nodes, take any step that does not give Z or Y, then go on in every possible way. **At most 6 nodes can be added.** The most, by r:
 
-| r | 3, 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 to 300 |
+| r | 3, 4 | 5 | 6 | 7 | 8 | 9 | 10 | from 11 on |
 |---|---|---|---|---|---|---|---|---|
 | nodes added | no limit seen (61, 60 at 64 nodes) | 6 | 5 | 3 | 2 | 2 | 9 | **at most 6** |
 
-6 is reached at r = 16, 35, 46, 65, 76, 95, …, 286: always r ≡ 5 or 16 (mod 30). At r = 12, 24, 30, 42, 54, 60 there is no way out at all.
+To 300, 6 is reached at r = 16, 35, 46, 65, 76, 95, …, 286: always r ≡ 5 or 16 (mod 30). At r = 12, 24, 30, 42, 54, 60 there is no way out at all.
 
 *How r can be an unknown* (`symb.cpp`, 10 s). Say one leaf goes into gap s with bracket length l. By rule T1 the bracket of length l passes over it and the bracket of length l − 1 does not. Either one of these two is a bracket added earlier, and l is known up to 1; or both are zigzag brackets, and then s sits at their ends: 2s = R ± l + (a small bounded number).
 Together with l = distance from s to the leg's tip that is one linear equation for s, with 1 or 3 in front of s. A pair gives two such equations with determinant 1, 3, 5 or 9. So each step has a short list of candidates, each of the form (p·r + q) / d.
@@ -131,15 +131,24 @@ The program keeps r = Mk + i with k unknown, splits k into residue classes when 
 **Finitely many base cases do not help.** v has largest degree on a path. Suppose some class of lines (v on slot 0) steps down by leaves and true pairs, except on finitely many base trees, whatever else the class asks for. Take a path with legs a, b and a line of it in the class; it comes down to a line L of a base path, whose legs are at most some fixed number q.
 By (b), L is a zigzag or not open. Not open: by (a) and (c), a ≤ q + 4b + 3. A zigzag, left at r ≥ 11: the shorter leg ends with at most 7 nodes, or with at most 1 if it is never left. A zigzag left at r ≤ 10: a ≤ 9 + 4b + 3. So b = 8 and a larger than q + 44 has no line in the class. ∎
 
-**More legs on v. Observation** (`leave.cpp`, one r at a time, any shape of the other legs, stopped at 24 nodes added):
+**Three legs on v: the same trap, without a single bound.** Points (a), (b), (c) hold for every spider with v in the centre. For (d) there is a difference: with three legs the most nodes added is 13 for every r from 12 to 130, but the symbolic run finds families with 15, first at r = 21,358. So the growth has no visible common bound.
+What can be asked instead: *fix the short legs; for which lengths a of the long leg is there a tower?* The program answers for all large a at once (`CAPS`):
 
-| legs on v, at most | r | most nodes added |
+| short legs | share of all large a that have a tower | |
 |---|---|---|
-| 3 | 12 to 130 | 13 |
-| 4 | 14 to 110 | 16 |
+| 2 | .90 | |
+| 3 | .53 | |
+| 4 | .20 | |
+| **5, 6, 7 or 8** | **0** | none with r ≥ 30 |
+| 2, 1 | 1 | |
+| 3, 1 | .94 | |
+| 4, 1 | .49 | |
+| 5, 1 | .017 | a = 103, 126, 158, 159, 216, 306, … |
+| **6, 1** | **.0023** | a = 103, 158, 645, 1561, 1616, 1618, 2103, … |
 
-Points (a), (b), (c) hold here too. So with a bound for every r in place of this table, S would fail for all spiders with one leg long enough and the others not too short together, as the list in §3 suggests.
-**This is the open end:** `symb.cpp` runs with three legs as well, and it already has families with 15 nodes added for r = 21870k + 21358, larger than anything in the table. The first such r is far beyond what plain exhaustion reaches.
+The shares are exact: the good a fill whole residue classes (for 6, 1: a ≡ 103, 158, 645 mod 1458 and two classes mod 7290). *Check:* for short leg 2, 3, 4, 5 and a = 29 to 52 the answer agrees with the plain closure `spi.cpp` at every a; so does "no" for 6, 1 at a = 33 and 40.
+
+So **S fails for v with legs a, 6, 1 for every a ≥ 41 outside those few classes** (*argued with a computer-made case list, not refereed*; r ≤ 10 is covered by (c), which gives a ≤ 40). v has degree 3 there and it is the largest degree. So setting the paths apart does not save a leaf-or-pair induction, and by (b) and (c) finitely many base trees do not either.
 
 ## 5. E: any one leaf, alone
 
@@ -151,7 +160,7 @@ Points (a), (b), (c) hold here too. So with a bound for every r in place of this
 * "Largest" matters: with v of degree 3 or more only, exceptions go on (1, 1, 1, 1, 2, 1, 1, 4 at 9 to 16 nodes; the last two sizes "not found"), all on branches that are nearly stars.
 * Leaves on v are left out: at 7 nodes such a leaf is an exception.
 
-*Two leaves in a given order, both alone* (samples): not found for 12 %, 6.7 %, 4.2 %, 1.3 %, .6 %, .3 %, .08 % at 9 to 15 nodes; 163 of 163 found at 30. *Five in a row:* 96 of 163 at 30. Three at the tip of one leg need an open line (path law), so no fixed number j ≥ 3 can hold in every order for the reason of §4.
+*Two leaves in a given order, both alone* (samples): not found for 12 %, 6.7 %, 4.2 %, 1.3 %, .6 %, .3 %, .08 % at 9 to 15 nodes; 163 of 163 found at 30. *Five in a row:* 96 of 163 at 30. Three at the tip of one leg need an open line (path law), so no fixed j ≥ 3 can hold in every order.
 
 ## 6. Larger moves
 
@@ -167,7 +176,8 @@ The loop move is the only one that touches the long leg far from its tip. That f
 
 ## 7. Where this leaves the hunt
 
-* **Give up** on: any class of lines closed under leaves and pairs with v fixed, whatever else is asked of it. That includes every strengthening of PD of the form "and the rest is good again".
+* **Give up** on: any class of lines that steps down by leaves and pairs only, v fixed, to finitely many base trees, whatever else is asked of it. That includes every strengthening of PD of the form "and the rest is good again". PD itself is not touched: it only speaks of one step.
+* **To referee first:** §4 (a) to (d), above all the candidate list in `symb.cpp`.
 * **Two ways on.** (i) Let a step be a leaf, a pair, *or a loop fold*: the class is not refuted here. (ii) Split off the bare legs: prove S for trees whose bare legs have at most 13 edges (no failure known), and put long legs in by another move.
 * **E** is the most robust simple statement met: cheap, two exceptions, none for seven sizes. Its use would be as a lemma about *one* leaf, not as an induction.
 
@@ -184,7 +194,7 @@ for n in $(seq 6 14); do out/rule $n; done; python3 w.py 14             # sectio
 ./spl.sh sp 3000000 3 4 26; out/spi sp 3000000 14 6 1                   # section 3
 python3 openlines.py 11; python3 phase.py 64; K=3 python3 phase.py 24  # section 4 (a), (b)
 out/leave 6 300; out/symb 7 11                                          # section 4 (d): one r at a time; every r
-out/leave 6 130 3 24; out/leave 6 110 4 24; out/symb 14 72 0 3           # three and four legs
+out/leave 6 130 3 24; out/leave 6 110 4 24; CAPS="6 1" out/symb 99 11 59; CAPS="6 1" out/symb 99 60 > out/c; python3 dens.py out/c   # three legs; some 5 min
 out/trees 18 D | python3 mark.py lone | out/one > out/e18.r; python3 chk1.py < out/e18.r     # section 5
 python3 seqm.py 2 40 1 | out/seq | python3 chks.py -q
 out/spi sptc 3000000 24 17                                              # section 6
