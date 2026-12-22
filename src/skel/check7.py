@@ -49,7 +49,13 @@ for k,C in sorted(rows.items()):
     sy=[m for m in ((0,)+q for q in itertools.permutations(range(1,s))) if m[p]==p and all(par[m[u]]==m[par[u]] for u in range(1,s))]
     for _,_,_,b,G,_,_,_ in C:
         for m in sy: Z.add(z3.Not(z3.And([z3.BoolVal(True)]+inside(b,G,[h[fr.index(m[u])] for u in fr]))))
-    r=Z.check(); good+=r==z3.unsat
+    r=Z.check()
+    if r==z3.unknown:   # too slow in one piece: split by even / odd leaf numbers; every class must be held
+        r=z3.unsat
+        for q in itertools.product((0,1),repeat=len(fr)):
+            Z.push(); hh=[z3.Int(f'c{u}') for u in fr]; Z.add([x==2*c+e for x,c,e in zip(h,hh,q)]); c=Z.check(); Z.pop()
+            if c!=z3.unsat: r=c; break
+    good+=r==z3.unsat
     if r!=z3.unsat: bad.append((k,str(r)))
 print('rows',n,'lines',len(lines),'skeletons',len(rows),'settled for all leaf numbers',good,'not',bad[:5])
 if '-size' in opt:
