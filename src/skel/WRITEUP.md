@@ -10,7 +10,7 @@
 2. **One small tree is enough to start from.** From one labelling of one tree with 2 inner nodes, small steps lead to labellings that settle R for *all* trees with 3 and 4 inner nodes (and so far for 21 of the 26 with 5; the search is still running), whatever the numbers of leaves. A small step: a leaf becomes an inner node with 1, 2 or 3 leaves, or a node goes in on an edge, or one or two leaves go in; at most 3 old edges are re-placed. *Computer-assisted, not refereed.* (§2)
 3. **The labellings above lie very close to those below.** For each of the 130 pairs (a skeleton with 6 inner nodes, one of 5 inside it) some stored labelling below becomes a ready one above with at most 2 edges re-placed; 116 pairs need none. With two leaves given at once, 1 is always enough. (§3)
 4. **R holds for 10 of the 32 skeletons with 6 inner nodes that were open, so far; the separate check of these is still to be run.** *Computer-assisted, not refereed.* (§4)
-5. **The number of labellings needed does grow**, by a factor of about 2.5 to 3 for each inner node. So a proof cannot be a list; it has to be the step. (§4)
+5. **The number of labellings needed does grow**, 2 to 3 times for each inner node up to 6, and faster after that. So a proof cannot be a list; it has to be the step. (§4)
 6. **Building up leaf by leaf, or two leaves at a time, with at most 3 edges re-placed:** all 40 awkward trees tried at 30 nodes and all 40 at 50 were reached (4 of these 80 needed a second or third random start), and 9 of 18 at 100. The other 9 were not found in the time given. (§6)
 
 **Not found:** the step for all skeletons. What is left is R when v has two or more inner nodes next to it, and the case left out in 1. For these the step is an **Observation**, not an argument. No literature search was made; no claim of novelty.
@@ -108,15 +108,18 @@ For each stored line below and each place for a birth: the least K. Then the bes
 
 Interim: z3 finds all leaf numbers held for 10 of the 32 open skeletons. The queue is still running, and the separate check of these certificates has not been run yet.
 
-**Growth.** Lines needed (greedy choice) to reach every tree with at most 3 leaves on each node other than v and p:
+**Growth.** Lines needed (greedy choice) to reach every tree with at most 3 leaves (or at most 2) on each node other than v and p. 7 and 8 inner nodes: a random sample of 12 skeletons each.
 
-| inner nodes | 3 | 4 | 5 | 6 | 7 (sample) |
-|---|---|---|---|---|---|
-| skeletons looked at | 3 | 9 | 26 | 75 | 12 (running) |
-| middle | 2 | 5 | 11 | 33 | (running) |
-| most | 3 | 9 | 20 | 68 | (running) |
+| inner nodes | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| skeletons filled, at most 3 leaves | 3 of 3 | 9 of 9 | 26 of 26 | 75 of 75 | 12 of 12 | 0 of 12 |
+| mean / most lines | 2.0 / 3 | 4.9 / 9 | 11.3 / 20 | 33.4 / 68 | 172.8 / 301 | – |
+| skeletons filled, at most 2 leaves | 3 of 3 | 9 of 9 | 26 of 26 | 75 of 75 | 12 of 12 | 11 of 12 |
+| mean / most lines | 1.7 / 2 | 3.2 / 5 | 6.5 / 12 | 14.4 / 29 | 46.7 / 83 | 129.5 / 206 |
 
-The number of trees in the box grows by 4 each time, the lines by 2.5 to 3. With 8 inner nodes the sample is still running. For 7 and 8 nothing was settled for all leaf numbers. The numbers depend on the lines at hand, so they are upper bounds.
+* From 3 to 6 inner nodes each new inner node multiplies the lines by 2 to 3; after that by 3 to 5. The number of trees in the box grows by 4 (or 3) each time, so from 7 on the lines no longer save anything clear.
+* Part of the jump at 7 is ours: those pools were searched for 10 minutes for 12 skeletons, those for 6 much longer, and a richer pool needs fewer lines. All these numbers are upper bounds.
+* 8 inner nodes with 3 leaves was not tried in earnest: the time ran out at 2 leaves. For 7 and 8 nothing was settled for *all* leaf numbers.
 
 ## 5. Tournament
 
@@ -194,7 +197,7 @@ One leaf or two at a time, p fixed, at most 3 edges re-placed per step, walks in
 | a given line fails at 3 edges one time in five | wrong: one in ten |
 | all with 4 inner nodes and more than 20 of 26 with 5 from below | 4 nodes: right; 5 nodes: 21 so far |
 | 3 to 8 of the 32 stay open | (running) |
-| lines needed grow by 3 per free node | about right: 2.5 to 3 |
+| lines needed grow by 3 per free node | 2 to 3 up to 6 inner nodes, 3 to 5 after that |
 | (a) never the only way | wrong: smallest `(()[])` |
 | (b), (c) die early as only rules | right |
 | 30 fine, 50 mostly, 100 stuck on long legs | 50 better than expected, all reached; at 100 half were missed, and big equal stars are as hard as long legs |
