@@ -34,3 +34,12 @@ Found (6): far better than guessed. H = {0} is enough. "Arm of 1 or 2 leaves at 
 Found (7): "arms 0 or 1" closes on the grid with 7 letters; "1 or 2" with 6. z3 for ALL numbers: 60 of 64 and 112 of 128 patterns proved, the rest have holes on rays such as arms 1,2,2,2,2 with K = (0, big, 0, 0, 0). Exact: with 5 letters no clean set grows K2 alone there.
 
 **8. Chains.** Short rings s>t for all s, t <= 6 (3 letters), chained through middle depths, holes named by z3. Guess: this fills the rays.
+Found (8): chains fill much but not the rays: all left-over holes start with a node that carries only a leg of 2 (K = 0, arm of 1 leaf), then a node with many leaves. With K = 1 the same start is served by one ring of 2 letters for all K.
+
+**9. Bad starts.** Forbid a ring to stop right before a bad start (K1 = 0, arm 1, then K2 >= 4 and arm 2). The hypothesis carried along is then "depth 0, and what follows is not a bad start". Guess: closes with prefixes up to 6 letters.
+Found (9): the bad-start rule as first worded does not close (79 of 128): it only moves the holes. A library of 4-letter pieces fills single points, not the ray.
+
+**10. The cap rule (by hand).** Inner line with x2 on slot 0 and a node z of the same side on slot 1, depths p and p-1, other side q slots. Add outside: y1 at depth p+1; on the other side l1 at q+1, a new leaf w of z at q+2, any number of new leaves of x2 from q+3 on, then x1. New lengths p+q (w), p+q+1 (l1), p+q+2 ... (x2's leaves), then x1x2, x1y1: no gap, none twice. So x1 = (0; arm 1) can be put in front of x2 with K2 completely free.
+Guess: inner lines exist for all needed patterns with 5 letters.
+Found (10): the cap rule is right (asserted on every line it made). Arms 1 or 2: 62 of 64 patterns proved for all leaf numbers; left: 1,2,2,2,2,* with K1 = 0.
+Builder, first try: 60 random lobsters with arms of 1 or 2 leaves, to 1,208 nodes, 0 without a plan, 0 wrong (the table still has one open pattern).

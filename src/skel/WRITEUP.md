@@ -1,15 +1,15 @@
 # From s inner nodes to s + 1
 
-*Interim version: the searches for 5, 6, 7 and 8 inner nodes are still running.*
+*Interim version: the last searches for 6 inner nodes and their separate check are still running.*
 
 **Question.** [Statement R](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#r) is a finite check for each [skeleton](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#skeleton) ([`src/ready`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/WRITEUP.md)). How do we get from the skeletons with s inner nodes to those with s + 1? That is the moment when a leaf gets its first own leaf.
 
 **What was found.**
 
 1. **For all sizes: if the root v has only one inner node next to it, R follows from a smaller tree.** The root end is cut off and glued back on. One case stays out: the first node that branches has exactly two branches and no leaf. *Argued, from the gluing lemma; not refereed.* (§1)
-2. **One small tree is enough to start from.** From one labelling of one tree with 2 inner nodes, small steps lead to labellings that settle R for *all* trees with 3 and 4 inner nodes (and so far for 21 of the 26 with 5; the search is still running), whatever the numbers of leaves. A small step: a leaf becomes an inner node with 1, 2 or 3 leaves, or a node goes in on an edge, or one or two leaves go in; at most 3 old edges are re-placed. *Computer-assisted, not refereed.* (§2)
+2. **One small tree is enough to start from.** From one labelling of one tree with 2 inner nodes, small steps lead to labellings that settle R for *all* trees with 3 and 4 inner nodes and for 24 of the 26 with 5, whatever the numbers of leaves. A small step: a leaf becomes an inner node with 1, 2 or 3 leaves, or a node goes in on an edge, or one or two leaves go in; at most 3 old edges are re-placed. *Computer-assisted, not refereed.* (§2)
 3. **The labellings above lie very close to those below.** For each of the 130 pairs (a skeleton with 6 inner nodes, one of 5 inside it) some stored labelling below becomes a ready one above with at most 2 edges re-placed; 116 pairs need none. With two leaves given at once, 1 is always enough. (§3)
-4. **R holds for 10 of the 32 skeletons with 6 inner nodes that were open, so far; the separate check of these is still to be run.** *Computer-assisted, not refereed.* (§4)
+4. **R holds for 12 of the 32 skeletons with 6 inner nodes that were open, so far (separate check done for 8).** *Computer-assisted, not refereed.* (§4)
 5. **The number of labellings needed does grow**, 2 to 3 times for each inner node up to 6, and faster after that. So a proof cannot be a list; it has to be the step. (§4)
 6. **Building up leaf by leaf, or two leaves at a time, with at most 3 edges re-placed:** all 40 awkward trees tried at 30 nodes and all 40 at 50 were reached (4 of these 80 needed a second or third random start), and 9 of 18 at 100. The other 9 were not found in the time given. (§6)
 
@@ -77,11 +77,12 @@ Start: `(2[1])`, v with two leaves and p with one, the line 0–5, 0–4, 0–3,
 |---|---|---|---|---|
 | 3 | 3 | 3 | 6 | the one line above |
 | 4 | 9 | 9 | 75 | the pool for 3 |
-| 5 | 26 | 21 so far | (running) | the pool for 4 |
+| 5 | 26 | 24 | 775 | the pool for 4 |
 
 * **How** ([`aim.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/aim.py)): z3 names leaf numbers that no cone holds. Lines below are doubled to just the leaf numbers needed, and the step is tried there.
 * **Checks.** [`check7.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/check7.py) shares no code with the search. It checks each line and each clean set from the definitions, and asks z3 again whether the cones hold everything. [`stepcheck.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/stepcheck.py) checks the birth step: 3,574 random births, none with more edges re-placed than allowed. The parent of each line was not stored, so "from below only" rests on the search program.
 * **The hardest ones** are leafless forks: `([()()])` and `((()[()]))` were the last of their sizes to close or among them. These are the skeletons Lemma 1 leaves out.
+* **Two were not reached from below**: `(()()[()])` and `([(()())])`, after three rounds. The rows still missing have no leaf at the branching node, for example `(2[0(0(6)(3))])`. Both are settled in [`src/ready`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/WRITEUP.md) with lines from other sources, so R is not in doubt there; the climb is.
 * **What this does not say.** The lines below were chosen, not given. `src/ready` §5 showed that an arbitrary line below can be 9 edges away. The hypothesis of an induction would have to carry a whole pool.
 
 ## 3. Bigger next to smaller
@@ -106,7 +107,7 @@ For each stored line below and each place for a birth: the least K. Then the bes
 
 ## 4. Six inner nodes, and how many lines are needed
 
-Interim: z3 finds all leaf numbers held for 10 of the 32 open skeletons. The queue is still running, and the separate check of these certificates has not been run yet.
+Interim: z3 finds all leaf numbers held for 12 of the 32 open skeletons; the separate check has confirmed 8 of these so far.
 
 **Growth.** Lines needed (greedy choice) to reach every tree with at most 3 leaves (or at most 2) on each node other than v and p. 7 and 8 inner nodes: a random sample of 12 skeletons each.
 
@@ -195,7 +196,7 @@ One leaf or two at a time, p fixed, at most 3 edges re-placed per step, walks in
 |---|---|
 | every pair within 2 edges, half of them 0 | right from 4 → 5 on, and better: 116 of 130 need none; at 3 → 4 one pair needs 3 |
 | a given line fails at 3 edges one time in five | wrong: one in ten |
-| all with 4 inner nodes and more than 20 of 26 with 5 from below | 4 nodes: right; 5 nodes: 21 so far |
+| all with 4 inner nodes and more than 20 of 26 with 5 from below | right: 9 of 9, and 24 of 26. The two not found from below, `(()()[()])` and `([(()())])`, are settled in `src/ready`, with lines from other sources |
 | 3 to 8 of the 32 stay open | (running) |
 | lines needed grow by 3 per free node | 2 to 3 up to 6 inner nodes, 3 to 5 after that |
 | (a) never the only way | wrong: smallest `(()[])` |
