@@ -14,7 +14,7 @@ for _ in range(k):
         if t<=f-1-t: req.append((nm,t,f))
 def run(lines,corner):
     env={'CORNER':'1' if corner else '0'}
-    p=subprocess.run(['/tmp/claude-0/s/434011510424/scratchpad/corner',LIM,TR],input='\n'.join(lines)+'\n',capture_output=True,text=True,env=env)
+    p=subprocess.run([__import__('os').environ.get('CORNER_BIN','./corner'),LIM,TR],input='\n'.join(lines)+'\n',capture_output=True,text=True,env=env)
     return [int(L.split()[2]) for L in p.stdout.strip().split('\n')]
 t0=time.time()
 plain=run(['%s %d'%(nm,t) for nm,t,f in req],False)

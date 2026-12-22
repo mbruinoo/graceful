@@ -19,4 +19,5 @@ for _ in range(k):
                 if not feasible(nm,{0:t,u:(0 if end==0 else m-1)}): continue
                 r=solve(nm,t,mark=(u,end)); kind='leaf' if deg[u]==1 else ('leafnbr' if any(deg[w]==1 and (par[w]==u or par[u]==w) for w in range(n) if w!=0) else 'other')
                 tot+=1; ok+=bool(r); a=byk.setdefault(kind,[0,0]); a[0]+=1; a[1]+=bool(r)
+    print('#',nm,tot,ok,flush=True)
 print('n',n,'branches',k,'requests',tot,'with a line %.1f%%'%(100*ok/tot),{k:'%d/%d'%(v[1],v[0]) for k,v in byk.items()})

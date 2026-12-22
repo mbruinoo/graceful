@@ -55,7 +55,7 @@ def feats(nm,pos):
 names=sys.argv[1:]
 bad=tot=0
 for nm in names:
-    out=subprocess.run(['/tmp/claude-0/s/434011510424/scratchpad/lines'],input=nm+'\n',capture_output=True,text=True,env={'DUMP':'1'}).stdout.split('\n')
+    out=subprocess.run(['./lines'],input=nm+'\n',capture_output=True,text=True,env={'DUMP':'1'}).stdout.split('\n')
     for L in out:
         if not L.startswith('L '): continue
         p=L.split(); i=p.index('F'); pos=list(map(int,p[1:i])); Fc=int(p[i+1],16)

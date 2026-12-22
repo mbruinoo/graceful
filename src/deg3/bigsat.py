@@ -19,6 +19,6 @@ for _ in range(k):
         if r2 is None: none+=1; notes.append((nm,t,'no line at all (proved)',r))
         elif r2=='timeout': to+=1; notes.append((nm,t,'open',r))
         else: line+=1; notes.append((nm,t,'line without corner leaf','corner: '+('proved none' if r is None else 'timeout')))
-    sys.stdout.flush()
+    print('#',nm,'slots so far',tot,'corner',cor,'line',line,'none',none,'open',to,flush=True)
 print('n',n,'branches',k,'allowed slots (one per mirror pair)',tot,'| corner-leaf line',cor,'| line but no corner-leaf line found',line,'| no line (proved)',none,'| open',to,'| %.0fs'%(time.time()-t0))
 for x in notes: print('  ',*x)

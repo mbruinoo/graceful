@@ -14,16 +14,17 @@
    [corner leaf](../../GLOSSARY.md#corner-leaf)). Taking it away always leaves a labelling of the smaller branch
    with the root on the same or the next slot. Share of (branch, slot) pairs with such a labelling: 96.0% at 14
    nodes, 97.9% at 15, 98.9% at 16, 99.5% at 17 (all branches), 99.95% and 100% on 400 random branches each at 20
-   and 21 nodes. At 30 nodes (20 random branches) see §3.
+   and 21 nodes. At 30 and 40 nodes a randomized search finds one at 141 of 159 and 84 of 104 allowed slots
+   (samples of 20 and 10 branches); the rest are unresolved, none shown impossible (§3).
 3. **"Every leaf comes off" in slot form** is close to true at 20 and 21 nodes (98.8% and 99.2% of (branch, slot)
    pairs on samples): for each leaf of the branch, the root can stand on that slot in some labelling from which
    that leaf comes off alone. The weak leaf is a leaf on the root itself (95%).
 
 **The wall.** Every move except a cut at the root needs a second request on the smaller branch: "root on slot t
-**and** node u at an end of its side". Requests of that kind are often impossible even when balance allows them
-(about a third fail at 14 nodes), so the natural two-request statement is false, and a three-request statement
-would be needed one step later. A chain of corner moves closes only along a caterpillar-like walk (each step
-takes a leaf of the node that the previous step put at the end). §5 says exactly where it stops. Gluing two
+**and** node u at an end of its side". Balance-allowed requests of that kind fail often at small sizes (a third
+at 14 nodes, one in seven at 18), and taking away a corner leaf adds no third request only when that leaf is u
+itself or a leaf of u sitting opposite u. So a chain of corner moves closes only along a caterpillar-like walk;
+§5 says exactly where it stops and what statement would close it. Gluing two
 solved pieces along one cut edge, with up to three requests per piece, reaches only 65–84% of allowed slots
 (**Fails** as a complete method), and growing a labelling leaf by leaf from the root reaches about a third.
 
@@ -99,9 +100,14 @@ argument does not extend; that fits the data (no exception that is not a tail at
 balance rule allows (tails aside), some line has the root on that slot and a corner leaf.*
 
 Evidence: §1 (96.0% → 99.5% exhaustive at 14–17, 99.95% and 100% on samples at 20 and 21). At 30 nodes, 20
-random branches (seed 1), 159 allowed slots up to mirror: a randomized search (`corner.cpp`) found a corner-leaf
+random branches (seed 1), 159 allowed slots up to mirror: a randomized search (`corner.cpp`, `bigtest.py 30 20 2000000 3 1`) found a corner-leaf
 line at 141 and a plain line at 126; the slots it missed sit at 0–2, where the search is weakest.
-SAT_RESULT_HERE
+At 40 nodes (10 random branches, seed 2, `bigtest.py 40 10 4000000 4 2`), 104 allowed slots: a corner-leaf line
+was found at 84, a plain line at 77, together 88; nothing was proved impossible; the 16 unresolved slots are all
+at 0–4, where this search is weakest, and several of these branches end in a long bare tail at the root (where
+the end slots are lost anyway, README §41). A SAT encoding (`satline.py`, `bigsat.py`) settles every slot at 19
+nodes in seconds but timed out on all 8 slots of the first 30-node branch at 30 s each, so it is not the tool at
+these sizes. (C) at 40 nodes is therefore unresolved, not contradicted.
 
 (C) implies the slots Conjecture from the same size on, *if* its smaller instances can be supplied — which is
 the wall of §5.
@@ -136,11 +142,23 @@ its side) has a line, for u in a class 𝒰 of nodes" that (i) holds for every b
 closed under one corner move, i.e. whenever u ∈ 𝒰 has no leaf to eat, some other move hands the two-mark request
 to smaller requests of the same kind.
 
-Why it is not there: the plain two-mark statement is false. Requests "root on t, u at an end", over all non-root
-u, both ends, filtered by the balance rule with both marks fixed (`balance3.feasible`), SAT for each:
-14 nodes, 6 random branches: 64.3% have a line (u a leaf 218/390, u next to a leaf 234/318, other 232/356);
-TWOMARK20_HERE
-So 𝒰 must be a thin class, and nothing in the data so far names it.
+A useful fact for that search: a node u at place 0 of its side is automatically an end of the longest arc (that
+arc joins the two places 0). So for a two-mark request (root on t, u at the outer end) the corner move is free of
+new marks exactly when u is a leaf, or the node w at the other place 0 (a neighbour of u) is a leaf: remove that
+leaf, and the request on the smaller branch again has two marks (root, and w or u at an outer end). That is the
+caterpillar-like walk. It stalls when no line for the request puts a leaf of u opposite u.
+
+Is the plain two-mark statement at least true for big branches? Requests "root on t, u at an end of its side",
+over all non-root u and both ends, filtered by the balance rule with both marks fixed (`balance3.feasible`), SAT
+for each (`twomark.py`):
+
+* 14 nodes, 6 random branches: 64.3% have a line (u a leaf 218/390, u next to a leaf 234/318, other 232/356).
+* 18 nodes, 4 random branches (seed 7): 85.3% (u a leaf 310/408, u next to a leaf 336/384, other 398/432).
+
+So it fails often at these sizes but the share rises with size, as the one-mark slot sets did. A two-mark
+**candidate** ("from some size on, every balance-allowed two-mark request has a line") is consistent with this
+coarse look; it would still need the stalled case above handled by a move other than a corner leaf (a cut of
+the arc u–w is the obvious one) to close the induction.
 
 ## 6. Methods that failed (kept as negative results)
 
@@ -162,8 +180,9 @@ So 𝒰 must be a thin class, and nothing in the data so far names it.
 
 ## 7. Not checked
 
-* (C) beyond 30 nodes; the brief's 40, 60, 100-node test was only run at 30 (SAT on random branches is the
-  practical tool; `bigsat.py n k timeout seed`).
+* (C) at 60 and 100 nodes was not run, and at 30 and 40 nodes the misses were not resolved: the randomized
+  search stops short at slots 0–4 and the SAT encoding times out from 30 nodes. A better solver for single
+  requests at 40+ nodes is the first thing to build next.
 * Literature on corner-leaf or end-leaf induction for α-labellings of trees with maximum degree 3: only the
   references already in README §41 (Brinkmann et al. 2012; Huang–Kotzig–Rosa 1982). The end lemma is elementary
   and is surely folklore; no novelty is claimed.
@@ -173,13 +192,14 @@ So 𝒰 must be a thin class, and nothing in the data so far names it.
 
 ```sh
 cd src/deg3
-g++ -O2 -o lines lines.cpp
+g++ -O2 -o lines lines.cpp && g++ -O2 -o corner corner.cpp
 python3 gen3.py 20 400 20 | ./lines > out_r20.txt          # random branches; or a file of names
 python3 minestat.py out_r20.txt                            # move shares (table of §1)
 python3 rigid19.py 2                                       # 19-node branch, degrees only, slot 2
 python3 balance3.py '((()((()())(()())))(()((()())(()()))))'
 python3 satline.py '((()((()())(()())))(()((()())(()()))))' 0 2 4 6
-python3 bigsat.py 30 20 60 1                               # corner-leaf lines at 30 nodes
+python3 bigtest.py 40 10 4000000 4 2                        # corner-leaf lines at 40 nodes (randomized search)
+python3 bigsat.py 19 5 60 1                                # same by SAT (practical below 30 nodes)
 python3 twomark.py 14 6 3                                  # two-mark requests
 python3 crosstest.py FILE 8 40 100000 wide 2               # gluing builder
 python3 ../figs/deg3_figs.py                               # figures

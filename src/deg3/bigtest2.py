@@ -37,7 +37,7 @@ for tr in range(TR):
         nm,t,f=req[i]; par,_=parse(nm)
         lines.append('%d %d %d %s'%(i,len(par),t,' '.join(map(str,par[1:]))))
     # one.cpp seeds its own generator; vary by permuting? run again with a different limit
-    out=subprocess.run(['/tmp/claude-0/s/434011510424/scratchpad/one',str(int(LIM)*(tr+1)),'1'],input='\n'.join(lines)+'\n',capture_output=True,text=True).stdout.strip().split('\n')
+    out=subprocess.run(['./one',str(int(LIM)*(tr+1)),'1'],input='\n'.join(lines)+'\n',capture_output=True,text=True).stdout.strip().split('\n')
     for L in out:
         p=L.split(); i=int(p[0]); r=int(p[2])
         if r==1:
@@ -52,7 +52,7 @@ for i in nc:
     nm,t,f=req[i]; cl.append('%s %d'%(nm,t)); cl.append('%s %d'%(nm,f-1-t))
 cres=[]
 if cl:
-    o=subprocess.run(['/tmp/claude-0/s/434011510424/scratchpad/corner','2000000','5'],input='\n'.join(cl)+'\n',capture_output=True,text=True,env={'CORNER':'1'}).stdout.strip().split('\n')
+    o=subprocess.run(['./corner','2000000','5'],input='\n'.join(cl)+'\n',capture_output=True,text=True,env={'CORNER':'1'}).stdout.strip().split('\n')
     cres=[int(L.split()[2]) for L in o]
 fixed=sum(1 for j in range(len(nc)) if cres[2*j]==1 or cres[2*j+1]==1)
 print('n',n,'branches',k,'allowed slots (one per mirror pair)',len(req),'| line found',len(found),
