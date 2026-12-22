@@ -6249,7 +6249,10 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   not found (moderate search). Rosa and Širáň, *Bipartite labelings of trees and the
   gracesize*, J. Graph Theory 19 (1995) 201–215, read 22 Dec 2026 from page images: the same degree-weighted sum
   appears inside the proof of their Theorem 7, for comets with the centre on a fixed label only; no statement for
-  general trees, nothing on which labels a chosen node can take, no wide-node bound. It is strictly stronger than their parity property,
+  general trees, nothing on which labels a chosen node can take, no wide-node bound. Closest known form: Shiue and Lu,
+  *Trees which admit no α-labelings*, Ars Combin. 103 (2012) 453–463 (read 22 Dec 2026 from its text layer, proofs
+  partly unreadable): equation (3) in the proof of their Lemma 2.3 is the same two-way count for the s shortest
+  edges of any such labelling; taken over all edges it is the balance rule, though they do not state it. It is strictly stronger than their parity property,
   first at 11 nodes (the spider with five legs of 2 nodes). Not a claim of novelty.
 * **Proved** (same referees): a root with one branch can stand on slot 0 exactly when its child can; a bare tail on
   a branch whose root cannot stand on slot 0 misses exactly the two end slots, at every size; a family with L
@@ -6259,8 +6262,13 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   nodes of the other side not joined to it and h neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1))
   (the last step is the Cauchy–Schwarz inequality). Never wrong on all 32,507 trees with 2 to 16 nodes. So a tree
   of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (Huang–Kotzig–Rosa 1982, as
-  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). The bound for k > 0 was not found (light
-  search; Shiue–Lu 2012 on trees of diameter at most six is unread). Not a claim of novelty.
+  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). Shiue and Lu 2012 credit the diameter-4 statement
+  to Rosa 1967 (their Corollary 2.1). Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
+  any two of them small together: no such labelling) is a different necessary condition: it gives "a centre with
+  p legs of 2 nodes and one leg of 3 nodes has none for p ≥ 3" by hand for every p, where the wide-node bound
+  decides only from p = 6, and it forbids trees the bound cannot (five legs of 3 edges, 16 nodes). The bound for
+  k > 0 is not in their paper and was not found elsewhere (light search). Their Lemma 2.6 is a condition we did
+  not have: the s shortest edges never form two or more separate stars. Not a claim of novelty.
 * With at most 3 edges at every node, "balance allows no slot at all" is the same as the parity property of
   Brinkmann et al., at every size (argued by referee `slots_B`, Part 3; one reader, so not marked Proved; checked
   on all degree data to 35 nodes). Without the degree limit it is not: the spider with five legs of 2 nodes.
