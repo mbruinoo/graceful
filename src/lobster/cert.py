@@ -95,9 +95,17 @@ def badz(p,X,i):
 def isbad(p,x,i=0):
     o=wid(p[:i])
     return any(p[i:i+len(a)]==tuple(a) and all(x[o+j]>=lo and (hi is None or x[o+j]<=hi) for j,lo,hi in cs) for a,cs in BAD)
+MINK=int(os.environ.get('MINK','0'))
+def low(p):
+    """least leaf numbers asked for: MINK leaves on every spine node that has a real arm (an arm-0 letter has a leaf already)"""
+    r=[]
+    for a in p:
+        r.append(MINK if a>0 else max(0,MINK-1))
+        if a==99:r.append(0)
+    return r
 def solve(a):
     p,C,secs=a # C: list of (index, conds in prefix coordinates)
-    hs=[];n=len(p)+sum(x==99 for x in p);X=[z3.Int(f'k{i}') for i in range(n)];S=z3.Solver();S.set('timeout',int(secs*1000));S.add(*[x>=0 for x in X]);S.add(z3.Not(badz(p,X,0)))
+    hs=[];n=len(p)+sum(x==99 for x in p);X=[z3.Int(f'k{i}') for i in range(n)];S=z3.Solver();S.set('timeout',int(secs*1000));S.add(*[x>=low(p)[i] for i,x in enumerate(X)]);S.add(z3.Not(badz(p,X,0)))
     used=[];t0=time.time();C=sorted(C,key=lambda c:(-c[2],sum(c[3])))
     # full cones first, then on demand
     while True:
