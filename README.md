@@ -5885,6 +5885,10 @@ Work: [`src/loopstep/WRITEUP.md`](src/loopstep/WRITEUP.md) §1, §2; referees
   relative read: Gnang and Wass, [arXiv:1808.05551](https://arxiv.org/abs/1808.05551) §4, which lists graceful
   graphs at edit distance one with no connectedness claim. The two-bracket statement was not found (referee B,
   moderate search); Kotzig's paper could contain it. Not a claim of novelty.
+* A stronger relative in what moves: Younso, [hexagonmath.org/2612.01471v1](https://hexagonmath.org/2612.01471v1)
+  (12 Dec 2026, not peer reviewed; read in full by the helm's reader, `tools/meet/referee/younso_read.md`): on fixed
+  slots all graceful trees are joined by moves that change at most one bracket longer than 1 and possibly the
+  bracket of length 1. It does not keep v on slot 0 and gives no route to the star in N − deg(v) steps.
 
 ## 34. The ring rule: a step that leaves the zigzag trap
 
@@ -5948,7 +5952,9 @@ Work: [`src/blocks/WRITEUP.md`](src/blocks/WRITEUP.md); referees [`bush_A`](tool
   (referee B, moderate search: Ng 1986, Wang–Jin–Lu–Zhang 1994 and Morgan 2002 seen only as citations; some
   hosts blocked). Smallest member in no structural class found: 12 nodes; smallest not covered by anything
   found: 36 nodes. Not a claim of novelty.
-* **Exact depth law. Proved** (proof in `bush_B`). For every throat line, Σ over nodes of (2 − degree) ×
+* **Exact depth law. Classical** (the "tip identity", Lemma 2 of Younso,
+  [hexagonmath.org/2612.01789v4](https://hexagonmath.org/2612.01789v4), 13 Dec 2026, pp. 4–5, not peer reviewed;
+  found here independently, proof also in `bush_B`). For every throat line, Σ over nodes of (2 − degree) ×
   (distance to the throat) = (n + 2 + D²)/2, D the difference of the two sides. So two bare legs cannot grow
   together at bounded depth in any order; with a finite list of bushes, an end that waits sinks.
 * **Two combs. Classical in all but wording** (referee B): a graceful line of the bare path with the end on
