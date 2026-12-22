@@ -41,4 +41,6 @@ of the table in §2. The terms a(6) to a(14) from the same program equal the pub
    (`src/attack2/explore/lit5/REPORT.md`): they tested all 7,741 trees with 15 nodes and found every failing root on
    a "scorpion" (Van Bussel's D, D′); the notes record no count per size and nothing past 15 nodes for general
    trees. So a(15) may be implicit there; a(16) on were not found. Cite the paper in the submission
-   (doi 10.56201/ijcsmt.vol.12.no3.2026.pg295.333).
+   by title and journal: M. Arnold, Vitor, "A Flexible Edge Search Algorithm for Graceful Tree Labeling",
+   IJCSMT 12(3) (2026) 295–333. Not re-opened on 22 Dec 2026; the DOI recorded in older notes did not lead to
+   the paper when the author tried it, so give no DOI.
