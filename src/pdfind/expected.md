@@ -18,3 +18,10 @@ E3 right: all found; the hard ones were not S(3,4,5,6,10) but a comb and the 45-
 **E6. All trees on 19 to 21 nodes whose v has only branches with 3 or more nodes.** Expected: all found, a few after a minute.
 
 **E7. Some leaf on slot 0.** Expected: found for every tree the finder can do for PD, faster, since a leaf may be chosen.
+
+**E8. v with 4 or 5 similar branches, no leaf on v, 24 to 40 nodes, 480 random trees.** The hardest shape by the measurements. Expected: all found to 32 nodes, a tenth open at 40.
+
+**E6 to E8, results.** E6 right, and easier than expected: all 27,697 pairs found, none needed a minute (8 needed more than 1 s). E7 right at 30 and 50 nodes (59 of 59 each); at 100 nodes 15 of 59 when I stopped, so "faster" is not shown there.
+E8 wrong at 32 nodes: 3 of 60 trees with five branches stay open there; at 40 nodes 26 of 120 are open, twice the tenth expected. All 240 trees at 24 and 28 nodes found, two only after 25 s and 30 s of a 300 s round.
+
+**E9. All trees on 19 and 20 nodes, every node of largest degree.** Expected: all found, the last few needing the long round. Result: see the write-up, finding 2.
