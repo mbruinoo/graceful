@@ -4,10 +4,10 @@
 
 **What was found.**
 
-1. **A tower of leaves and true pairs down to the star exists for every node of degree 3 or more, at every size to 17 nodes (S), and then S Fails at 22.** 0 misses among 67,500 rooted trees at 16 nodes and 183,290 at 17, every step re-checked. The first failure is v with bare legs of 14, 6 and 1 edges (exhaustive). (§2, §3)
+1. **A tower of leaves and true pairs down to the star exists for every node of degree 3 or more, at every size to 17 nodes (S), and then S Fails at 22.** 0 misses among 67,500 rooted trees at 16 nodes and 183,290 at 17, every step re-checked. The first failure is v with bare legs of 14, 6 and 1 edges (exhaustive); by §4 it fails for infinitely many trees. (§2, §3)
 2. **No property of (T, largest-degree v) can be carried by leaf and pair steps with v fixed and finitely many base cases (§4).** *Argued, with a computer-made case list, for all sizes; not refereed.* Every path on which v has legs b ≥ 8 and a ≥ 4b + 13 has no such tower to the star, and finitely many other base cases do not repair that, whatever the property says.
    The reason is the **zigzag trap**: only the zigzag line can feed one leg for ever, and a tower that leaves the zigzag never gets back to it. After that it dies fast: a tower on a path that leaves the zigzag at r ≥ 11 nodes adds **at most 6 more nodes**, whatever r is.
-   It is not only paths: v with legs a, 6, 1 has no tower for a ≥ 41 except in a few residue classes, about one a in 430.
+   It is not only paths: v with legs a, 7, 1 has no tower for any a ≥ 94.
 3. **Any one leaf, alone (E).** *For v of largest degree and any leaf y not on v, some graceful line with v on slot 0 has y coming off alone.* Two exceptions, at 9 and 11 nodes; none at 12 to 18 (622,641 cases at 18); all found on 15 kinds of attack trees at 30, 50, 70 and 100 nodes and on the hard shape at 32, 40 and 60. E implies the conjecture and is much cheaper to test than PD. It is **not a step**: nothing is promised about the rest. (§5)
 4. **PD itself does not carry.** "Every leaf comes off into a line where again every leaf comes off, for ever" **Fails** at 9 nodes, already for two rounds. (§1)
 5. **Up to about 40 nodes the towers are easy to find on bushy trees**, easier than PD lines: the hard shape of [`pdfind`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdfind/WRITEUP.md) at 40 nodes gives 30 of 30 in at most 4 s. What kills them is long bare legs and nothing else we met. (§3)
@@ -144,11 +144,13 @@ What can be asked instead: *fix the short legs; for which lengths a of the long 
 | 3, 1 | .94 | |
 | 4, 1 | .49 | |
 | 5, 1 | .017 | a = 103, 126, 158, 159, 216, 306, … |
-| **6, 1** | **.0023** | a = 103, 158, 645, 1561, 1616, 1618, 2103, … |
+| 6, 1 | .0023 | a = 103, 158, 645, 1561, 1616, 1618, 2103, … |
+| **7, 1 or 8, 1** | **0** | none with r ≥ 60 |
 
 The shares are exact: the good a fill whole residue classes (for 6, 1: a ≡ 103, 158, 645 mod 1458 and two classes mod 7290). *Check:* for short leg 2, 3, 4, 5 and a = 29 to 52 the answer agrees with the plain closure `spi.cpp` at every a; so does "no" for 6, 1 at a = 33 and 40.
 
-So **S fails for v with legs a, 6, 1 for every a ≥ 41 outside those few classes** (*argued with a computer-made case list, not refereed*; r ≤ 10 is covered by (c), which gives a ≤ 40). v has degree 3 there and it is the largest degree. So setting the paths apart does not save a leaf-or-pair induction, and by (b) and (c) finitely many base trees do not either.
+So **S fails for v with legs a, 7, 1 for every a ≥ 94** (*argued with a computer-made case list, not refereed*): leaving at r ≥ 60 gives none, and leaving at r ≤ 59, with long leg at most 58, gives a ≤ 58 + 4·8 + 3 = 93 by (c). In the same way legs a, 8, 1 for a ≥ 98, and legs a, 6, 1 for a ≥ 41 outside the few classes (r = 11 to 59 run as well).
+v has degree 3 there and it is the largest degree. So setting the paths apart does not save a leaf-or-pair induction, and by (b) and (c) finitely many base trees do not either.
 
 ## 5. E: any one leaf, alone
 
@@ -194,7 +196,7 @@ for n in $(seq 6 14); do out/rule $n; done; python3 w.py 14             # sectio
 ./spl.sh sp 3000000 3 4 26; out/spi sp 3000000 14 6 1                   # section 3
 python3 openlines.py 11; python3 phase.py 64; K=3 python3 phase.py 24  # section 4 (a), (b)
 out/leave 6 300; out/symb 7 11                                          # section 4 (d): one r at a time; every r
-out/leave 6 130 3 24; out/leave 6 110 4 24; CAPS="6 1" out/symb 99 11 59; CAPS="6 1" out/symb 99 60 > out/c; python3 dens.py out/c   # three legs; some 5 min
+out/leave 6 130 3 24; out/leave 6 110 4 24; CAPS="6 1" out/symb 99 11 59; CAPS="7 1" out/symb 99 60 > out/c; python3 dens.py out/c   # three legs; some 5 min
 out/trees 18 D | python3 mark.py lone | out/one > out/e18.r; python3 chk1.py < out/e18.r     # section 5
 python3 seqm.py 2 40 1 | out/seq | python3 chks.py -q
 out/spi sptc 3000000 24 17                                              # section 6

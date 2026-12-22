@@ -48,3 +48,4 @@
 19. As expected.
 20. As expected: 23 of 33 finished trees at 30 nodes in 6 s each.
 21. Right for two legs, and the symbolic run then covered every r (computer-assisted, not refereed). Wrong for three: families with 15 nodes added appear far out (r = 21,358), and no bound is known.
+22. Nearly: a thin set of a remains for 5, 1 (one in 60) and 6, 1 (one in 430); none for 7, 1 and 8, 1.
