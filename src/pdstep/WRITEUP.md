@@ -159,6 +159,11 @@ open('out/p2','w').write(''.join('(()'+leg(n-2)+')\n' for n in range(8,31))); op
 P
 EXACT=1 out/c4 4 12 < out/p2; ./thincount.sh
 python3 fam.py rnd 24 60 3 1 | out/c4 4 4; python3 fam.py cubic 10 60 1 | out/c4 4 4; python3 fam.py comb 8 2 | out/c4 4 6; python3 fam.py rnd 40 12 4 11 | out/c4 5 7   # §2, large trees; other rows alike
+python3 - <<'P'
+leg=lambda k:'('*k+')'*k
+a=''.join(map(leg,(3,4,5,6))); open('out/two','w').write('(()()'+a+leg(10)+')\n('+a+'('*10+'()()'+')'*10+')\n')
+P
+out/c4 4 20 < out/two > out/ftwo; python3 c4chk.py 4 < out/ftwo      # the two 31-node trees
 python3 ../mine/universal.py 40 | cut -f3 | python3 ../thin/maxroot.py | cut -f1 | sort -u | out/c4 4 6
 out/chain 15 svpA2; out/chain 15 svpc2A; out/chain 15 svpctuwdD2A; out/chain 13 xy; out/chain 15 svptuwxy      # §3 (letters explained in chain.cpp)
 ./abl.sh 13 r rf re; for n in 9 10 11 12 13 14; do out/exc $n; done
