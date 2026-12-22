@@ -111,7 +111,7 @@ So the tip half of the problem lives on thin trees only. To have *every* branch 
 
 **Lemma 3 (argued).** *Let H have a throat line with v on 0, q a node at depth t. Let B be a graceful line of a branch, |B| nodes, whose first node b has exactly t slots of B behind it, seen from q. Put B into the throat and join q – b. The result is graceful and v is still on 0. If B has a throat and b is on the far side of it, the result has a throat again.*
 
-*Why.* Old brackets grow by |B|. Inside B nothing changes. The bracket q – b spans t slots of H and all of B but the t slots behind b, so its length is |B|, the one that was missing. ∎ (The method is that of [README §29 and §36](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md). What is used here is that v does not move, and that the last piece needs no throat.)
+*Why.* Old brackets grow by |B|. Inside B nothing changes. The bracket q – b passes over t slots of H and over the |B| − 1 − t slots of B in front of b. That is |B| − 1 slots, so its length is |B|, the one that was missing. ∎ (The method is that of [README §29 and §36](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md). What is used here is that v does not move, and that the last piece needs no throat.)
 
 **Branches that fit every depth, by hand.** Take B = x – y with ℓ leaves on y. Put y at one end, x and the leaves on the other slots, in any order. The throat is beside y, and x may have 0, 1, …, ℓ slots behind it.
 
