@@ -53,6 +53,26 @@ Trees built, in percent. 60 trees per entry, 30 at 200 nodes; the same trees for
 All trees, every branch node as v: 100 % to 14 nodes even when pieces have at most 8 nodes, and at 15 nodes with pieces of at most 12.
 At 14 nodes with pieces of at most 8 nodes the slot sets alone do 78.0 %, and the held-back leaves do the rest. Raw tables: [`tables/`](https://github.com/mbruinoo/graceful/tree/claude/youthful-keller-1aenwz/src/e2e/tables).
 
+### What classical gluing alone builds
+
+Two trees can be glued at nodes on 0 when one of them has a throat (Huang, Kotzig, Rosa 1982; [Superdock, Theorems 2.33 and 2.34](https://arxiv.org/abs/1403.1564)). [`glue.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/e2e/glue.py) uses only that, in chains of any number, with pieces of at most 13 nodes by search. Same trees, percent built:
+
+| kind | v anywhere: 30 | 50 | 100 | 200 | v on 0: 30 | 50 | 100 | 200 |
+|---|---|---|---|---|---|---|---|---|
+| caterpillar-like | 100 | 100 | 100 | 100 | 26.7 | 18.3 | 11.7 | 10 |
+| crowded | 95 | 21.7 | 1.7 | 0 | 21.7 | 1.7 | 1.7 | 0 |
+| no leaf next to a branch | 96.7 | 75 | 8.3 | 0 | 30 | 16.7 | 3.3 | 0 |
+| legs only | 90 | 13.3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| lobsters | 88.3 | 75 | 35 | 6.7 | 25 | 13.3 | 3.3 | 0 |
+| many of degree 2 | 93.3 | 23.3 | 0 | 0 | 5 | 0 | 0 | 0 |
+| uniform | 90 | 21.7 | 0 | 0 | 20 | 0 | 0 | 0 |
+
+So at 30 nodes "graceful" is mostly within reach of gluing alone, and what the other rules add is v on 0. From 100 nodes on, except for caterpillar-like trees and some lobsters, gluing alone builds almost nothing. The gain comes from joining at *any* equal depth (Kotzig's lemma), not only next to the gap, and from keeping the whole slot set.
+Of the 47 trees the final builder misses at 30 to 200 nodes with v on 0, gluing alone makes 5 graceful with v elsewhere and none with v on 0.
+This counts what the program finds, not what gluing could do with larger pieces. It reports that a chain of gluings exists and does not write out the line. At 14 to 16 nodes all 273 yes answers for v on 0 were confirmed by direct search ([`check_glue.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/e2e/check_glue.py)).
+
+The nest and the pair swap of [`src/tips`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/tips/WRITEUP.md) are used here only as constructions whose result is checked each time. The builder never relies on their bounds, so the referees' repairs ([tips_A](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/tips_A.md), [tips_B](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/tips_B.md)) change no number.
+
 ### Where the plan as it stood stops first
 
 At 200 nodes, 210 trees, 203 of them not built. First step without a rule:
@@ -179,6 +199,7 @@ sh run_tables.sh greedy                         # all tables of section 2, about
 python3 census.py all 15 12 150 min=15 all3     # all trees on 15 nodes
 python3 full.py count; python3 full.py join 7; python3 full.py rand 60; python3 truth.py; python3 check_tail.py
 python3 two.py 4; python3 two.py big 16; python3 two.py br 8; python3 two.py worth; python3 nobr.py
+python3 glue.py 100 60; python3 check_glue.py      # gluing alone; after run_tables.sh
 cd ../.. && python3 src/figs/e2e_figs.py
 ```
 

@@ -25,9 +25,9 @@ search from the definition, and the script checks the property it shows. What **
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
-[Root-end lemma](#root-end-lemma) · [Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) · [Zigzag trap](#zigzag-trap) ·
-[Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) ·
-[Sinking of the root](#sinking-of-the-root)
+[Root-end lemma](#root-end-lemma) · [Cut rule](#cut-rule) · [Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) ·
+[Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) ·
+[Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
 
 **[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
 [PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
@@ -658,6 +658,15 @@ beside w. v stays on 0, and a leaf that comes off alone still does. A use of the
 ([`src/skel`](src/skel/WRITEUP.md)).
 
 ![the root end glued on](figures/skel_strip.png)
+
+## Cut rule
+
+A way to build a labelling that is ready for a new leaf out of two smaller ones. Cut the edge from a node w down to a node b. Lay the rest with the
+root on 0 and the [branch](#branch) at b by itself; slide the branch into the [gap with every arc above it](#throat). It fits when b is as many slots from the end of
+its line as there are slots between w and that gap. Both parts have a set of such numbers (see [slot set](#slot-set)); one common number is enough. Argued, not refereed
+([`src/skel`](src/skel/WRITEUP.md) §5).
+
+![a branch slides into the gap](figures/skel_cut.png)
 
 ## Path law
 

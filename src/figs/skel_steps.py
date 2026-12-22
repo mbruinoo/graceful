@@ -38,3 +38,11 @@ line(ax[0],L,{0:"v",3:"c",2:"w"},"The root end: v, c and w as a zigzag.\nEvery e
 line(ax[1],H,{0:"w",7:"x",5:"p",2:"y"},"The branch at w, a smaller tree,\nw on 0, y comes off alone",{**T(H),(2,5):YES},{2:YES}); ax[1].scatter([0],[0],s=270,color=OLD,edgecolor=INK,zorder=3.5)
 line(ax[2],G,{0:"v",10:"c",2:"w",9:"x",7:"p",4:"y"},"Glued at w: the branch slides into the gap. v is still on 0,\nall lengths are there once, y still comes off alone",{**T(H,2),(4,7):YES},{2:OLD,4:YES})
 f.tight_layout(); f.savefig("figures/skel_strip.png",dpi=150,bbox_inches="tight",facecolor="white")
+# 3. the cut rule at any depth: w has t = 1 slot between itself and the gap; b stands on slot |B| - 1 - t of B
+L = [(0,4),(0,3),(1,3),(2,3)]; B = [(0,3),(1,3),(2,3)]; assert good(L) and good(B) and good(off(B,1))
+G = [(0,8),(0,7),(1,7),(2,7)]+[(3+a,3+b) for a,b in B]+[(1,5)]; assert good(G) and good(off(G,4))
+f, ax = plt.subplots(1,3,figsize=(15,4.8),gridspec_kw={"width_ratios":[1,.85,1.9]})
+line(ax[0],L,{0:"v",1:"w"},"The rest L: v on 0. One slot (2) lies\nbetween w and the gap with every edge above it",{},{1:OLD}); ax[0].axvspan(2.35,2.65,ymin=.12,ymax=.95,color=YES,alpha=.2)
+line(ax[1],B,{2:"b",3:"p",1:"y"},"The branch B: b is one slot\naway from the end",{**T(B),(1,3):YES},{1:YES}); ax[1].scatter([0],[0],s=270,color="white",edgecolor=INK,zorder=3.5); ax[1].text(0,0,"0",ha="center",va="center",fontsize=9.5,color=INK,zorder=4)
+line(ax[2],G,{0:"v",1:"w",5:"b",6:"p",4:"y"},"B slides into the gap. The new edge from w to b has length 4,\nthe one length that was missing; y still comes off alone",{**T(B,3),(4,6):YES,(1,5):OLD},{1:OLD,4:YES})
+f.tight_layout(); f.savefig("figures/skel_cut.png",dpi=150,bbox_inches="tight",facecolor="white")
