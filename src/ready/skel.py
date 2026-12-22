@@ -53,11 +53,11 @@ def cone(K,p,line):
     for a,b in E: B[abs(a-b)]=(min(a,b),max(a,b))
     def clean(D): return all(sum(B[l][0]<q<B[l][1] for q,_ in D)==sum(e<l for _,e in D) for l in range(1,N+1))
     assert clean([(y,abs(y-x[p]))])
-    A=[(q,abs(q-x[u]),u) for u in range(1,n) if u!=p for q in L[u]]; V=set()
-    for i,a in enumerate(A):
-        if clean([a[:2]]): V.add((a[2],))
-        for b in A[:i]:
-            if clean([a[:2],b[:2]]): V.add(tuple(sorted((a[2],b[2]))))
+    # D is clean when, for every length l: number of D under arc l = number of D's arcs shorter than l.  (That difference, +1) is one base-8 digit for each l.
+    A=[(sum(((B[l][0]<q<B[l][1])-(abs(q-x[u])<l)+1)<<3*l for l in range(1,N+1)),u) for u in range(1,n) if u!=p for q in L[u]]; one=sum(1<<3*l for l in range(1,N+1)); V={(u,) for t,u in A if t==one}; at={}
+    for t,u in A:
+        for w in at.get(2*one-t,()): V.add((min(u,w),max(u,w)))
+        at.setdefault(t,set()).add(u)
     return tuple(len(l) for l in L),frozenset(V)
 def cones(K,p,a,V,free):
     """simple cones: every free node has step 1, 2 or none (9); some disjoint mixed pairs"""

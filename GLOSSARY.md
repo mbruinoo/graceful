@@ -8,10 +8,10 @@ search from the definition, and the script checks the property it shows. What **
 <!-- contents -->
 
 **[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
-[Inner node](#inner-node) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) · [Path](#path) ·
-[Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) · [Lobster](#lobster) ·
-[K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) ·
-[Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
+[Inner node](#inner-node) · [Skeleton](#skeleton) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) ·
+[Path](#path) · [Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) ·
+[Lobster](#lobster) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [T(a, b, L)](#ta-b-l) ·
+[Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Sorted gap](#sorted-gap) · [Throat](#throat) · [Alpha-labelling](#alpha-labelling) ·
@@ -23,9 +23,9 @@ search from the definition, and the script checks the property it shows. What **
 [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Swap for a leg of 3](#swap-for-a-leg-of-3)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
-[Clone lemma](#clone-lemma) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) · [Path law](#path-law) ·
-[Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) · [Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) ·
-[Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
+[Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
+[Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) · [Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) ·
+[Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
 
 **[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
 [PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
@@ -76,6 +76,12 @@ A node with exactly one neighbour (green in the picture under [Root](#root)).
 ## Inner node
 
 A node that is neither a leaf nor the root (white in the picture under [Root](#root)).
+
+## Skeleton
+
+What is left of a tree when all its leaves are taken off: the [inner nodes](#inner-node) and the edges between them. A tree is its skeleton
+together with one number for each inner node, how many leaves sit there. Picture under [Leaf cone](#leaf-cone): there the skeleton
+is v with two neighbours h and p, or v, p and two big nodes on p.
 
 ## Branch
 
@@ -535,6 +541,15 @@ A [clean set](#clean-set) can be doubled in place: every leaf gets a copy immedi
 node. The new line is graceful and every other clean set stays clean. **Proved** (README §29).
 
 ![the clone lemma](figures/gloss_clone_lemma.png)
+
+## Leaf cone
+
+All the trees that one graceful line gives by doubling [clean sets](#clean-set) in place ([clone lemma](#clone-lemma)). A single
+clean leaf on a node adds 1, 2, 3, … leaves there; a clean pair on one node adds 2, 4, 6, …; a clean pair with one leaf on each of two nodes
+adds the same number to both. The new leaf y still comes off alone in all of them. If a few cones together hold every choice of leaf numbers,
+those few lines settle [R](#r) for the whole [skeleton](#skeleton) ([`src/ready`](src/ready/WRITEUP.md)).
+
+![one line gives every bigger hub](figures/ready_cone.png)
 
 ## Survival rule
 
