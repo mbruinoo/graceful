@@ -6045,3 +6045,48 @@ Repair from referee A: for λ = N there are no margins and nothing to do.
   what separates Kotzig's statement from the two-bracket theorem of §33.
 * Literature: one web search by the worker found no statement of the theorem; Kotzig 1984 unopened. Not a claim
   of novelty.
+
+## 38. The current candidates: W3, R and the legs-first order
+
+Words and pictures: [`GLOSSARY.md`](GLOSSARY.md) ([root](GLOSSARY.md#root), [ready](GLOSSARY.md#ready),
+[comes off alone](GLOSSARY.md#comes-off-alone), [W3](GLOSSARY.md#w3), [R](GLOSSARY.md#r)). Here v is the root,
+on slot 0; T = T′ + y with y a new leaf on p.
+
+* **W3. Observation** (every tree and every v of degree ≥ 3, 5 to 15 nodes; no counterexample in sampled trees
+  to 49 nodes). *Let v have degree ≥ 3 and T not be a star at v. Then some graceful line with v on 0 has a leaf,
+  not on v, that comes off alone.* W3 implies the Graceful Tree Conjecture. It **Fails** at degree 2 (7 nodes).
+  ![W3](figures/w3_example.png)
+* **R. Observation.** *Let v have degree ≥ 3 and p be any node other than v that is not a leaf of T′. Then some
+  graceful line of T′ with v on 0 is ready at p.* All T′ on 5 to 16 nodes; all 1,454,456 rows at 17 nodes
+  (referee B); 21,148 larger cases to 110 nodes (worker); 22,802 awkward trees on 17 to 60 nodes (referee A).
+  When p is a leaf of T′ it **Fails**: 10 cases with T′ ≤ 15 nodes, all with deg v = 3 and another node, not v,
+  carrying two or more leaves. **R*** is R with that exception written in.
+  ![R](figures/r_example.png)
+* **Proved** (referees [`r_A`](tools/meet/referee/r_A.md), [`r_B`](tools/meet/referee/r_B.md); arguments in
+  [`src/count/WRITEUP.md`](src/count/WRITEUP.md) §4 and [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md) §3, §5–§8, with
+  the referees' repairs):
+  * Lemma 1: a new leaf on v or on p never lowers the number of lines ready at p (for v, the gap left of slot 0
+    is excluded).
+  * R* implies W3, and W3 implies the conjecture. Neither step is an induction; R* has no induction yet.
+  * The shape of a smallest counterexample to R*, with the case both referees added: the parent of p is not v
+    and carries one leaf.
+  * Big-leaf-count lemma (§7): holds for every large enough number of leaves on a neighbour of v. Block lemma
+    (§8). The explicit one-ready-line family of §5.
+  * **Computer-assisted:** R for T′ with one more leafy node w of any size, when at most 12 nodes remain after
+    the leaves of v, p and w are cut to the least R allows (the 12 includes up to 5 leaves that stay); 3,821
+    cases, 3,638 by the sibling lemma (§28), 183 by formulas checked by both referees.
+* **Fails** as stated in the write-up: "the fifth rule is R* in other words" (referee B: R* implies the rule,
+  not the converse; nothing rests on it).
+* **Legs first, leaves last** ([`src/join/WRITEUP.md`](src/join/WRITEUP.md), unrefereed; ![order](figures/join_order.png)).
+  Taking leaves off in the order "a leaf, not on v, whose node has another branch if there is one, else a tip"
+  keeps every tip step inside the part of R* that has no exception (argued). That every step has a ready line is
+  an **Observation**: every tree with deg v ≥ 3 to 16 nodes; 14,663 steps toward random trees of up to 103
+  nodes. "Tips last" **Fails** at 9 nodes.
+* **What is missing for a proof:** (A) R for a leaf added at a node that keeps another branch; (B) every tree
+  whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
+  alone. Referee B looked for a closed stronger statement to carry an induction and found none: R* plus a
+  throat Fails at 6 nodes; one line ready at every inner node, at 7; a ready line from which any other leaf
+  comes off alone, at 11 nodes, tree `((()()())(())[(()())])`, so no one-leaf-at-a-time induction reaches that
+  tree whatever the hypothesis.
+* Literature ([`lit9`](tools/meet/referee/lit9.md)): Van Bussel's Conjecture 6 implies the "v on 0" half; a leaf
+  coming off alone with v on 0 was not found. Not a claim of novelty.
