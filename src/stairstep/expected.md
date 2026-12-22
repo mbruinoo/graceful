@@ -20,3 +20,5 @@ i = 1 is the goal. Moving length e_{i-1} to (0, e_{i-1}) lowers i unless slot e_
 10. Words. If R >= lam, push every piece right (bracket g of a piece with top slot u goes to u~u+g). Ends at a "word": slot v owns f(v) and hangs on v+f(v). Every permutation f is a word.
     A smaller length k at v and a larger g at v+k can trade places in two jumps; with the lengths below k parked between, k passes g. So all words are joined. Expected: 0 bad jumps at any size.
 11. Hill-climb on "lines looked at before a winning jump" for the slide of lam, 20 to 200 slots. Expected: depth grows from 2 to 3 or 4, no failure.
+12. Boxes. Box (lam; L, R): lam inner slots, L and R outer slots, all glued. Claim X: if L+R >= 2 and not L=R=1, jumps reach a tree in which one of the extreme outer slots (-L if L>=1, lam-1+R if R>=1) holds no inner bracket (R only when L=0).
+    Then all boxes are joined, by induction. Guess: 0 failures, at most 3 or 4 jumps.
