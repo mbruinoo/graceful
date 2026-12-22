@@ -74,3 +74,6 @@ C expected: under 10 for arms of at most 3 leaves and at most 2 arms per node.
 
 ## Found (walk.py): the closed walks exist in all 12 trial cases, three in a row included; at most 8 leaves needed. Next: least-leaf table (enough.py) and whole lobsters (leafy.py).
 Expected: arms of at most 3 leaves, at most 2 per node: 6 to 12 leaves on every spine node are enough; no failure on random lobsters of 50, 200, 1000 nodes.
+
+## Found (enough.py, checkleafy.py, below.py)
+Leaves enough: 1 to 9 for the small arm sizes (21 for up to 2 arms of up to 2 leaves in groups of three: more than the 6 to 12 guessed). 4,500 random leafy lobsters, 0 wrong. Theorem 2 is least in all 71 cases tried (arms to 5 leaves).
