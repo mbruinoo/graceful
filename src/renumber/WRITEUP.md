@@ -9,10 +9,13 @@ A line of T′ is **p-ready** if a leaf can go in at node p ([sorted-gap rule, R
 1. **Three brackets are enough to get out of the zigzag trap, in everything finished so far.** Start at the star, put in single leaves in an order of our choice, and use j-steps between inserts.
    With j = 3 every rooted tree with a node v of largest degree is reached, except two paths (5 and 9 nodes, v in the middle): exhaustive to 12 nodes. It also reaches the thin trees that kill towers of leaves and pairs: legs 50, 7, 1 (59 nodes), paths 50, 9 and 40, 12. (§3)
    With j = 2 and v of degree 3 or more: no miss to 15 nodes, one tree undecided of 67,500 at 16. **On paths j = 2 fails** (legs 40 and 8, exact).
-2. **But no fixed j can serve every p (§2).** *Argued for all sizes; not refereed.* There are trees G_b on 2b + 4 nodes, v of largest degree, in which the lines ready at one node and the lines ready at another are never joined by j-steps unless j ≥ b − 2. (Computed for b = 3, 5, 7, 9, 11: exactly j = b + 1.) So no property R of lines, however strong, gives "from an R line, every p can be reached in bounded steps".
+2. **But no fixed j can serve every p by plain j-steps (§2).** *Argued for all sizes; not refereed.* There are trees G_b on 2b + 4 nodes, v of largest degree, in which the lines ready at one node and the lines ready at another are never joined by j-steps unless j ≥ b − 2. (Computed for b = 3, 5, 7, 9, 11: exactly j = b + 1.) So no property R of lines, however strong, gives "from an R line, every p can be reached by steps of bounded size", however many steps are allowed.
    Reason: a node with many leaves is **frozen** under small steps.
 3. **A closed statement that needs no property at all, C(5):** *for every tree with v of largest degree and no leaf on v, some leaf y exists such that every line of T − y reaches one ready for y by 5-steps.* **Observation**, all trees on 7 to 14 nodes. If it held at all sizes the conjecture would follow. **I expect it to fail later**: C(2), C(3), C(4) fail from 7, 8, 12 nodes on, and about 1 % of the lines have no 3-step at all, at every size looked at. (§4)
 4. **Why j = 2 dies and j = 3 lives: a count.** On paths a line has about 1.3 neighbours for j = 2 and about 5 for j = 3, *whatever the size*. That is below and above what a connected giant needs. For j = 3 one component holds .96 to .99 of the lines (.4 to .5 in some cases, mostly equal legs), and a tip-ready line is 1.3 to 1.6 steps away on average. (§5)
+
+5. **One more move repairs the hubs, as far as looked (§4b).** Let a step also lift *one node with all its leaves, together with the leaves of v,* and lay them down again. With that and 3 other brackets, **one component serves every p**, for all trees T′ on 10 to 13 nodes (one exception each at 8 and 9), and on G_b and its relatives to 19 nodes and more. *Observation.*
+6. **A property that feeds itself, in the data: "home" (§4c).** Home(T, v) = the largest component for these hub steps with 4 other brackets. *For every tree T that is not a star and every v of largest degree there is a leaf y not on v and a line in home(T − y) from which inserting y lands in home(T).* **Observation**, all T on 6 to 13 nodes, 0 exceptions; .9998 or more of *all* inserts from home land in home at 9 to 12 nodes. It would imply the conjecture. This is the strongest candidate left. It has not been tried on large trees.
 
 **So the exact missing step** (§6): nothing found here says *why* the line one holds is in the large component. Everything positive above is a search result, not a rule. The negative in 2 is the one all-sizes statement.
 
@@ -183,7 +186,7 @@ NO is exact: every set of lines was closed completely. Everything inside the box
 |---|---|---|
 | 20 | 24 of 30 | 30 of 30 |
 | 30 | 20 of 30 (14 s each) | **15 of 15** (slowest 110 s) |
-| 40 | 8 of 30 (20 s each) | running |
+| 40 | 8 of 30 (20 s each) | run not finished when this was written |
 
 With j = 2 the search often stops for lack of lines, not of time, above all on trees whose inner nodes all have degree 3. That is no NO (few lines are carried along), but I would not bet on j = 2 for bushy trees either.
 
@@ -217,6 +220,45 @@ C(j): *for every T with v of largest degree and no leaf on v there is a leaf y s
 
 C(j) is the cleanest form of the step: the hypothesis is just "T − y has a line". The first failure of C(4) is `((()())(()())(()())(()))`. The pattern of the table says each fixed j dies a few nodes after the last; asking that a leaf comes off alone buys about one node.
 
+## 4b. Lifting a hub
+
+An **H(j)-step**: choose a node x of the first line and a node x′ of the second. Brackets of *leaves* of x, x′ and v are free (a length may change place at no charge if it belongs to such a leaf before and after). At most j other brackets change place. It is not a bounded step, but it is easy to describe: the inner nodes hardly move, the leaves of one hub and of v are dealt again.
+
+*H(j): for every (T′, v), v of largest degree, one component of the graph of H(j)-steps holds a ready line for every p that has one.* Trees T′ without such a component (`LIFT=1 out/cover`), next to the plain j-steps:
+
+| nodes of T′ | trees | plain j = 2 | plain j = 3 | H(2) | **H(3)** | H(4) | H(3), largest component only |
+|---|---|---|---|---|---|---|---|
+| 8 | 29 | 7 | 3 | 2 | 1 | 0 | 1 |
+| 9 | 63 | 15 | 3 | 1 | 1 | 0 | 1 |
+| 10 | 145 | 26 | 3 | 0 | **0** | 0 | 0 |
+| 11 | 338 | 60 | 3 | 3 | **0** | 0 | 0 |
+| 12 | 811 | 125 | 2 | 3 | **0** | 0 | 0 |
+| 13 | 1,970 | 276 | 7 | 4 | **0** | 0 | 1 |
+
+* The two exceptions of H(3): `((()())(())(()))`, 3 lines, and `(((()()))(())(()))`, 13 lines. For H(4) there is none from 8 to 13 nodes.
+* *Hub families*, where plain steps need j as large as the hub (`fam.py` B, C, D at 10, 12, 14, 16, 18, 19 nodes; `tied.py`, 7 to 17 nodes; G_b for b = 5, 7, 9, 11): H(3) holds on all of them, and G_b needs only H(2).
+* Not tested: bushy trees beyond 13 nodes that are not hub families, and thin trees, where H(j)-steps are hardly more than j-steps. By §5 the giant component should be there for thin trees too.
+
+
+## 4c. Home to home
+
+**Home** of (T, v): the largest component of the graph of steps on all its lines. The statement: *T not a star, v of largest degree ⇒ some leaf y not on v and some line of home(T − y), ready for y, whose insert lies in home(T).* The degree of v never changes, so the chain goes down to the star. Unlike "in Reach", home is defined from T alone, and all three points (i) to (iii) of the tournament are asked for at once.
+
+Trees T with no such leaf (`home.cpp`, exact):
+
+| nodes of T | 6 to 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|
+| trees (not the star) | 47 | 62 | 144 | 337 | 810 | 1,969 |
+| plain 3-steps | | 3 | 6 | 20 | 47 | |
+| plain 4-steps | | 0 | 0 | 3 | 3 | |
+| hub steps, 3 other brackets | 0 | 0 | 1 | 1 | 1 | 1 |
+| **hub steps, 4 other brackets** | **0** | **0** | **0** | **0** | **0** | **0** |
+
+* The exceptions of the third row at 10, 11 and 12 nodes are paths with one leaf on v (legs 8, 1; 9, 1; 10, 1); at 13 nodes it is `(((()()())(()()()))()()())`.
+* With 3 other brackets, for *every* p rather than some leaf: of 5,849 cases (T′, v, p) at 12 nodes, home is ready at every p, and in 4 cases every insert lands outside; 3 of 2,171 at 11. Share of all inserts from home that land in home: .988, .993, .995, .997, .997 at 8 to 12 nodes.
+* With 4 other brackets: at 12 nodes home is ready at every p, no p has every insert outside, and .99997 of all inserts land in home. The only (T′, v, p) with home not ready, at 6 to 12 nodes, are the two of §1 that have no ready line at all.
+* What §5 suggests (not proved): for long thin trees the lines outside home stay a positive share, so "every insert lands in home" will not become true. "Some insert does" only gets easier as the number of ready lines grows.
+
 ## 5. Why: counting neighbours
 
 To choose j brackets there are about N^j ways, and putting them back with the same lengths asks for j coincidences of size 1/N each. So the number of j-steps from a line of a thin tree should not depend on N. **Observation** (`pathcc.cpp`, every line; v inside a path or centre of a spider):
@@ -238,23 +280,25 @@ To choose j brackets there are about N^j ways, and putting them back with the sa
 ## 6. The exact missing step
 
 * **What would close the induction:** a condition on a line that can be *read off the line*, that forces a j-step towards a ready line, and that the insert restores. Being in the giant component does this in every case looked at, but it is a statement about the whole set of lines.
-* **What it cannot be:** a condition that serves every p with bounded steps (§2). It must name the leaf. Hubs must be filled by twins (§28) or moved whole.
-* **Next moves worth testing.** (a) 3-steps, plus "lift one node with all its leaves and lay them again": it unfreezes hubs, and G_b needs nothing else. Not run beyond G_b's own line list. (b) C(j) with j growing slowly, say like log n: nothing here speaks against it, and by §5 it is what the count suggests.
-* For the conjecture (b) is as good as fixed j. The difficulty is not the size of the step but that the coincidences of §5 are only there on average.
+* **What it cannot be:** a condition that serves every p with bounded steps (§2). It must name the leaf. With steps of bounded size, hubs must be filled by twins (§28); otherwise they have to be lifted whole (§4b).
+* **Next.** (a) Home to home (§4c) on trees of 20 to 40 nodes, where home can only be sampled; and why an insert should stay home. If L and L′ differ in j brackets and both take a leaf at p in the *same* gap, the grown lines differ in at most j brackets when p is on the same slot in both, in at most j + 1 when not. (Argued: a bracket that stays crosses the gap in both lines or in neither, so it grows alike in both; the new bracket is the possible extra one. Checked on 3.2 million random pairs, `liftcheck.py`.) So it is enough to understand steps that keep a sorted gap. (b) C(j) with j growing slowly, say like log n: nothing here speaks against it, and by §5 it is what the count suggests. For the conjecture that is as good as a fixed j.
+* The difficulty is not the size of the step but that the coincidences of §5 are only there on average.
 
 ## 7. Commands
 
 ```sh
 cd src/renumber; mkdir -p out; pip install networkx
-for p in scan lonely cover named closed reach up famj spid pathcc target; do g++ -std=c++17 -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done
+for p in scan lonely cover named closed reach up famj spid pathcc target home; do g++ -std=c++17 -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done
 for n in 8 9 10 11 12 13; do out/scan $n; done; out/scan 13 1 6            # section 1 (second number 1: v of largest degree; third: print stuck lines)
 for n in 9 11 12; do out/named $n; done; for n in 8 10 12 13; do out/lonely $n; done
 python3 fam.py A | out/famj; python3 fam.py B 18 | out/famj | python3 top.py 3   # section 2
-SHOW=1 out/famj "(((()()()()())())()()()()())"; python3 hubslot.py 11; python3 gb.py 61; python3 listcheck.py 29; python3 gb.py 9 show; python3 hubcheck.py 11; python3 zcheck.py
+SHOW=1 out/famj "(((()()()()())())()()()()())"; python3 hubslot.py 11; python3 gb.py 61; python3 listcheck.py 29; python3 gb.py 9 show; python3 hubcheck.py 11; python3 zcheck.py; python3 liftcheck.py   # the last one belongs to section 6
 for j in 0 1 2 3 4; do out/reach 12 $j; done; out/up 16 2 60 1             # section 3; the last one 5 min
 out/spid 0 3000 1 14 6 1; out/spid 2 1000 1 50 7 1; ALL=1 out/spid 3 1000 1 40 8; out/spid 2 20000 1 40 8
 python3 ../pdfind/fam.py all 30 1 1 | out/target 3 30 3000 40 200
 for n in 8 9 10 11 12 13; do out/cover $n 1 3; out/closed $n; done         # section 4
+for n in 8 9 10 11 12 13; do LIFT=1 out/cover $n 1 3; done; python3 fam.py C 18 | LIFT=1 out/famj | python3 top.py 2; python3 tied.py | sort -u | LIFT=1 out/famj | python3 top.py 2   # section 4b
+for n in 5 6 7 8 9 10 11 12; do out/home $n 3; out/home $n 4; done; for j in 3 4; do LIFT=0 out/home 11 $j; done   # section 4c
 out/pathcc 13 4; out/pathcc 8 7 1; DEG=60 DIST=60 out/spid 3 400 1 18 11   # section 5
 ```
 

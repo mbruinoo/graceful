@@ -1,5 +1,6 @@
 // For every (T', v): is there one component of the j-graph (lines joined when at most j brackets change place) that holds, for
 // every allowed p, a p-ready line? j = 0: one line that is ready at every p. Also: does inserting stay in such components (carry)?
+// LIFT=1: brackets of leaves of v and of one other node (any one) are not counted when they are such brackets on both sides (the hub is lifted and laid again).
 // usage: cover n [dom] [show j]
 #include <bits/stdc++.h>
 using namespace std; typedef unsigned long long U;
@@ -19,7 +20,8 @@ int main(int c,char**v){n=atoi(v[1]);N=n-1;if(c>2)dom=atoi(v[2]);if(c>3)show=ato
       #pragma omp critical
       ex++;continue;}
     vector<int>uf(m);iota(uf.begin(),uf.end(),0);function<int(int)>f=[&](int x){while(uf[x]!=x)x=uf[x]=uf[uf[x]];return x;};vector<vector<array<int,2>>>e(6);
-    for(int x=0;x<m;x++)for(int y=0;y<x;y++){int d=diff(A[x],A[y]);if(d<=5)e[d].push_back({x,y});}
+    static const bool lift=getenv("LIFT");vector<vector<int>>M(m);if(lift)for(int t=0;t<m;t++){adj(A[t],a);int v0=0;for(int w:a[0])if(a[w].size()==1)v0|=1<<w;M[t].push_back(v0);for(int q=1;q<n;q++){int z=0;for(int w:a[q])if(w&&a[w].size()==1)z|=1<<abs(w-q);if(z)M[t].push_back(z|v0);}}
+    for(int x=0;x<m;x++)for(int y=0;y<x;y++){int d=diff(A[x],A[y]);if(lift&&d>1){int eq=0;U w=A[x]^A[y];for(int l=1;l<=N;l++)if(!((w>>(4*(l-1)))&15))eq|=1<<l;for(int p:M[x])for(int q:M[y])d=min(d,N-__builtin_popcount(eq|(p&q)));}if(d<=5)e[d].push_back({x,y});}
     for(int j=0;j<=5;j++){for(auto&z:e[j]){int x=f(z[0]),y=f(z[1]);if(x!=y)uf[x]=y;}map<int,pair<U,int>>C;for(int x=0;x<m;x++){auto&z=C[f(x)];z.first|=R[x];z.second++;}bool ok=0,bk=0;int bs=0;U br=0;for(auto&z:C){ok|=z.second.first==full;if(z.second.second>bs)bs=z.second.second,br=z.second.first;}
       #pragma omp critical
       {if(!ok){bad[j]++;if(j==show)out.push_back(name[g]+" lines "+to_string(m)+" p classes "+to_string(P));}if(br!=full)big[j]++;}}}

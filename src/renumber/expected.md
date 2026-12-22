@@ -22,3 +22,6 @@ Written before each run; right or wrong is noted in WRITEUP.md.
    j-bracket re-numberings, a line ready for y". Expected: true for j = 4 to 13 nodes, false for j = 3; for fixed j false in the end, because
    a constant share of lines has no neighbour. Weaker C'(j): only lines from which some leaf comes off alone.
 11. Bushy trees at 30 and 40 nodes: expected j = 2 to be enough. (Wrong: the search closes up small sets and stops; j = 3 needed.)
+12. "Lift one node with its leaves and the leaves of v and lay them again" added to 3-steps: expected to repair all trees where the 3-step graph has
+   no component serving every p.
+13. Home = largest component of the H(3) graph. Expected: for every p some insert from home(T') lands in home(T), and most inserts do.
