@@ -1,0 +1,3 @@
+#!/bin/sh
+# add up the S lines of all shards of one size: sum.sh file...
+grep -h ^S "$@" | awk '{for(i=2;i<=NF;i++){split($i,a,"=");s[a[1]]+=a[2];if(a[1]=="maxnodes"&&a[2]>m)m=a[2]}}END{printf "n=%d shards=%d trees=%d kinds=%d failtrees=%d failkinds=%d stage2=%d exhausted=%d maxnodes=%d\n",s["n"]/NR,NR,s["trees"],s["kinds"],s["failtrees"],s["failkinds"],s["stage2"],s["exhausted"],m}'
