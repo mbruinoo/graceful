@@ -80,7 +80,7 @@ COMMENTS (add):
     For n <= 24, exhaustive search over all trees and all nodes finds that every such tree consists of a path
     u-v-w with a >= 1 pendant edges at u and b >= 1 pendant edges at w, optionally with a pendant path attached
     at v; the node that cannot be labeled 0 is v if there is no such path, and otherwise the far end of that
-    path (v itself can then be labeled 0). These trees are exactly the members of the class D' of Van Bussel
+    path, up to automorphism (v itself can then be labeled 0). These trees are exactly the members of the class D' of Van Bussel
     (2004) (D is the case with no pendant path; membership is decided by his Theorem 3), called "scorpions" by
     Arnold and Vitor (2026). This agrees with Van Bussel's Conjecture 6, which he verified for n <= 14; a(n) is
     the partial sum of his Table 1 (trees with no 0-centred graceful labeling), given for n <= 18. In
@@ -114,5 +114,6 @@ a(15)..a(18). So a(15)–a(18) follow from his Table 1 if his Conjecture 6 holds
 unconditional and adds a(19)–a(24). Conjecture 4: "The class D contains all trees which are not 0-centred
 graceful." Conjecture 6: "The class D′ contains all trees which are not 0-ubiquitously graceful." Theorem 7:
 for diameter ≤ 4 both are proved. If the entry does not already list this paper, add it to REFERENCES.
-One remark not yet reconciled with our list (p. 199): for one branch of size 1 and a pendant path of 2 edges
-"neither endpoint can be labelled 0"; check against `src/exhaust` before submitting.
+The remark on p. 199 ("neither endpoint can be labelled 0") is the case where the pendant path is isomorphic
+to one of the two branches: two nodes fail, and an automorphism swaps them. It does not change the count of
+trees; the comment now says "up to automorphism", as his Theorem 7 does.
