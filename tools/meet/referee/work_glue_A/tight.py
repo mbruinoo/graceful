@@ -1,7 +1,7 @@
 # tight.py onebranch NB | two NB | hubs DMAX : v gets only as many spares as it needs to have the largest degree
 import sys,itertools
 from cover import rooted
-from roots_lib import bran
+from roots_lib import bran   # roots_lib: the function bran of roots.py
 from fam import tree,star,stem
 f,N=sys.argv[1],int(sys.argv[2])
 if f=='onebranch':
