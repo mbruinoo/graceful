@@ -1,0 +1,28 @@
+A 3 sets 2: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+A 4 sets 5: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+A 5 sets 13: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+A 6 sets 35: slots kept 93.9%, same set 91.4%, slot 0 kept 93.3%, nothing left 0.00%, only ends lost 5.7%
+A 7 sets 91: slots kept 91.2%, same set 86.8%, slot 0 kept 90.9%, nothing left 0.00%, only ends lost 7.7%
+A 8 sets 243: slots kept 88.6%, same set 81.5%, slot 0 kept 87.0%, nothing left 2.06%, only ends lost 9.5%
+A 9 sets 674: slots kept 85.6%, same set 75.1%, slot 0 kept 84.3%, nothing left 3.86%, only ends lost 10.8%
+A 10 sets 1889: slots kept 83.6%, same set 68.4%, slot 0 kept 82.8%, nothing left 3.34%, only ends lost 11.2%
+A 11 sets 5367: slots kept 82.8%, same set 64.3%, slot 0 kept 82.0%, nothing left 3.88%, only ends lost 10.8%
+A 12 sets 15304: slots kept 83.4%, same set 63.4%, slot 0 kept 82.5%, nothing left 3.47%, only ends lost 10.1%
+B inner p 3 sets 1: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+B inner p 4 sets 4: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+B inner p 5 sets 13: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+B inner p 6 sets 40: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+B inner p 7 sets 113: slots kept 96.4%, same set 93.8%, slot 0 kept 96.0%, nothing left 0.00%, only ends lost 3.5%
+B inner p 8 sets 328: slots kept 96.3%, same set 92.7%, slot 0 kept 96.2%, nothing left 0.00%, only ends lost 3.4%
+B inner p 9 sets 961: slots kept 95.0%, same set 90.2%, slot 0 kept 94.3%, nothing left 1.25%, only ends lost 4.3%
+B inner p 10 sets 2793: slots kept 94.2%, same set 87.3%, slot 0 kept 93.5%, nothing left 0.93%, only ends lost 5.2%
+B inner p 11 sets 8163: slots kept 94.3%, same set 86.4%, slot 0 kept 93.0%, nothing left 1.07%, only ends lost 5.2%
+B leaf p 3 sets 2: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+B leaf p 4 sets 5: slots kept 100.0%, same set 100.0%, slot 0 kept 100.0%, nothing left 0.00%, only ends lost 0.0%
+B leaf p 5 sets 13: slots kept 92.9%, same set 92.3%, slot 0 kept 91.7%, nothing left 0.00%, only ends lost 7.7%
+B leaf p 6 sets 35: slots kept 86.6%, same set 82.9%, slot 0 kept 83.3%, nothing left 8.57%, only ends lost 14.3%
+B leaf p 7 sets 91: slots kept 83.5%, same set 76.9%, slot 0 kept 80.5%, nothing left 9.89%, only ends lost 15.4%
+B leaf p 8 sets 243: slots kept 80.7%, same set 70.0%, slot 0 kept 77.9%, nothing left 9.88%, only ends lost 16.5%
+B leaf p 9 sets 674: slots kept 80.8%, same set 67.1%, slot 0 kept 77.6%, nothing left 7.27%, only ends lost 15.9%
+B leaf p 10 sets 1889: slots kept 80.4%, same set 63.5%, slot 0 kept 77.9%, nothing left 6.99%, only ends lost 14.2%
+B leaf p 11 sets 5367: slots kept 81.4%, same set 62.4%, slot 0 kept 78.8%, nothing left 6.02%, only ends lost 13.3%

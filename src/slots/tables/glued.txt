@@ -1,0 +1,45 @@
+out/c3_2.txt
+  n 4: slots glued 57.1%, whole set 66.7%, sets short 1
+  n 5: slots glued 100.0%, whole set 100.0%, sets short 0
+  n 6: slots glued 100.0%, whole set 100.0%, sets short 0
+  n 7: slots glued 100.0%, whole set 100.0%, sets short 0
+  n 8: slots glued 96.2%, whole set 91.3%, sets short 4
+  n 9: slots glued 91.4%, whole set 80.6%, sets short 19
+  n 10: slots glued 90.1%, whole set 76.3%, sets short 49
+  n 11: slots glued 91.8%, whole set 76.3%, sets short 107
+  n 12: slots glued 93.5%, whole set 80.0%, sets short 197
+  n 13: slots glued 95.1%, whole set 83.7%, sets short 355
+  n 14: slots glued 97.3%, whole set 90.0%, sets short 486
+  n 15: slots glued 98.8%, whole set 95.0%, sets short 545
+out/cut3_17.txt
+  n 14: slots glued 97.3%, whole set 90.0%, sets short 486
+  n 15: slots glued 98.8%, whole set 95.0%, sets short 545
+  n 16: slots glued 99.5%, whole set 97.7%, sets short 572
+  n 17: slots glued 99.8%, whole set 99.2%, sets short 425
+out/d3_18.txt
+  n 18: slots glued 100.0%, whole set 99.8%, sets short 254
+out/cut4_16.txt
+  n 4: slots glued 50.0%, whole set 50.0%, sets short 2
+  n 5: slots glued 77.8%, whole set 87.5%, sets short 1
+  n 6: slots glued 100.0%, whole set 100.0%, sets short 0
+  n 7: slots glued 100.0%, whole set 100.0%, sets short 0
+  n 8: slots glued 97.8%, whole set 95.5%, sets short 4
+  n 9: slots glued 92.4%, whole set 85.8%, sets short 30
+  n 10: slots glued 88.8%, whole set 76.9%, sets short 117
+  n 11: slots glued 88.0%, whole set 71.5%, sets short 353
+  n 12: slots glued 89.3%, whole set 72.1%, sets short 854
+  n 13: slots glued 91.2%, whole set 74.9%, sets short 1914
+  n 14: slots glued 93.8%, whole set 80.3%, sets short 3798
+  n 15: slots glued 96.0%, whole set 85.9%, sets short 6869
+  n 16: slots glued 97.7%, whole set 91.1%, sets short 11091
+out/c99_2.txt
+  n 4: slots glued 50.0%, whole set 50.0%, sets short 2
+  n 5: slots glued 73.7%, whole set 77.8%, sets short 2
+  n 6: slots glued 87.2%, whole set 90.0%, sets short 2
+  n 7: slots glued 94.3%, whole set 95.8%, sets short 2
+  n 8: slots glued 95.8%, whole set 94.8%, sets short 6
+  n 9: slots glued 93.1%, whole set 88.8%, sets short 32
+  n 10: slots glued 90.4%, whole set 82.1%, sets short 129
+  n 11: slots glued 88.4%, whole set 75.6%, sets short 449
+  n 12: slots glued 88.3%, whole set 73.0%, sets short 1285
+  n 13: slots glued 89.1%, whole set 72.7%, sets short 3405

@@ -1,0 +1,10 @@
+deg3         n 50: slots 85.5%, sets {'all': 6, 'more': 5, 'ends': 1}, 0.1s each
+deg4         n 50: slots 46.8%, sets {'more': 9, 'none': 2, 'ends': 1}, 0.1s each
+deg5         n 50: slots 41.4%, sets {'more': 11, 'ends': 1}, 0.1s each
+uniform      n 50: slots 90.0%, sets {'all': 6, 'more': 4, 'mid': 2}, 0.1s each
+caterpillar  n 50: slots 87.0%, sets {'all': 7, 'more': 5}, 0.1s each
+lobster      n 50: slots 70.5%, sets {'all': 4, 'more': 7, 'none': 1}, 0.1s each
+thin         n 50: slots 95.3%, sets {'all': 7, 'more': 3, 'mid': 2}, 0.2s each
+crowded      n 50: slots 23.2%, sets {'more': 11, 'none': 1}, 0.1s each
+legsonly     n 50: slots 92.9%, sets {'more': 4, 'all': 7, 'mid': 1}, 0.1s each
+farleaf      n 50: slots 81.8%, sets {'more': 5, 'all': 6, 'none': 1}, 0.1s each

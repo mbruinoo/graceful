@@ -21,8 +21,8 @@ search from the definition, and the script checks the property it shows. What **
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
 [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
-[Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) ·
-[Nest](#nest) · [Pair swap](#pair-swap)
+[Balance rule](#balance-rule) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) ·
+[Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -507,6 +507,22 @@ A branch whose root can stand on every slot of its side: its [slot set](#slot-se
 ([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; argued, not refereed).
 
 ![two full branches joined](figures/e2e_join.png)
+
+## Balance rule
+
+In a line with a [gap with every arc above it](#throat), take every node that is not a leaf: (its number of edges − 1) times its
+steps from the middle of its own side, counted positive towards the gap. The sum is 0. So some slots are impossible for a root before
+any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; argued, not refereed). For large branches with at most 3 edges at every node
+it seems to be nearly the only obstacle (Observation, to 18 nodes).
+
+![the balance rule](figures/slots_balance.png)
+
+## Marked slot set
+
+The part of the [slot set](#slot-set) that remains when one more thing is asked of the line: a given leaf y
+[comes off alone](#comes-off-alone), or the line is [ready](#ready) at a given node p ([`src/slots`](src/slots/WRITEUP.md) §4).
+
+![a marked slot set](figures/slots_marked.png)
 
 ## Segment
 

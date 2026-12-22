@@ -1,0 +1,8 @@
+python3 sample.py N COUNT LIMIT TRIES KIND ; random branches, one.cpp, every line found is checked; "?" = not found in the tries given
+N 24, 100 branches each, 300 x 40000: deg3 100 of 100, deg4 100 of 100, deg5 100 of 100 reach every slot the parity form of balance allows
+N 20, 100 branches each, 300 x 40000: deg3 100, deg4 100, deg5 95 of 100 (13 slots not found, 11 of them neither end nor middle)
+N 30, 40 branches each, 300 x 30000: deg3 40 of 40, deg4 40 of 40, deg5 40 of 40
+N 40, 12 branches, 300 x 40000: deg3 12 of 12
+N 50, 5 branches, 200 x 40000: deg3 2 of 5, slots 90.62 % (6 not found)
+N 20, 25 branches each, 300 x 20000: uniform 24 of 25; crowded 11 of 25, slots 63.18 %
+N 24, 25 branches, 300 x 20000: lobster 25 of 25

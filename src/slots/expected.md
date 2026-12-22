@@ -28,3 +28,9 @@ Found: 300 of 300 at n = 24.
 
 ## Run 5 (written before the run): two marks
 Guess: the pair (slot of b, place of q) also fills up to what balance allows, about 3 to 4 nodes later than one mark. The corner pair, b on slot 0 and q beside the gap, stays the worst.
+Found: pairs do fill (at most 3 edges, 3 or more steps apart: 45 % of the pairs balance allows at 9 nodes, 79 % at 14), but later than guessed; the whole pair set only in 2 % at 14.
+The corner is indeed the worst: 11 % for neighbours at 14 nodes, 71 % at 3 or more steps.
+
+## Run 6: at most 4 edges, 17 nodes
+Guess (made from the 16-node counts, written down after the run): the number of exceptions other than tails stops growing at 17.
+Found: wrong, 4,362 to 5,857; only the share falls (3.5 % to 1.8 %).

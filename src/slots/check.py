@@ -30,12 +30,13 @@ def B(p,k):                       # T = T' + y on p; back in T' the root's slot
         z=rest(q,n)
         if grace(z,E): r.add(z[0])
     return r
-N=int(sys.argv[1]);bits=lambda s:sum(1<<t for t in s);c=[0,0]
-for l in open('out/s13.txt'):
-    m,f,s,b,j=l.split()
-    if len(m)//2<=N and len(m)>2:
-        c[0]+=1;assert bits(S(parse(m)[0]))==int(s),l
-for l in open('out/m12.txt'):
-    k,m,f,a,s=l.split();p,y=parse(m)
-    if len(p)<=N-(k=='B'): c[1]+=1;assert bits((A if k=='A' else B)(p,y))==int(a),l
-print('plain sets',c[0],'marked sets',c[1],'all agree')
+if __name__=='__main__':
+    N=int(sys.argv[1]);bits=lambda s:sum(1<<t for t in s);c=[0,0]
+    for l in open('out/s13.txt'):
+        m,f,s,b,j=l.split()
+        if len(m)//2<=N and len(m)>2:
+            c[0]+=1;assert bits(S(parse(m)[0]))==int(s),l
+    for l in open('out/m12.txt'):
+        k,m,f,a,s=l.split();p,y=parse(m)
+        if len(p)<=N-(k=='B'): c[1]+=1;assert bits((A if k=='A' else B)(p,y))==int(a),l
+    print('plain sets',c[0],'marked sets',c[1],'all agree')
