@@ -14,9 +14,9 @@ search from the definition, and the script checks the property it shows. What **
 [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
-[Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Sorted gap](#sorted-gap) · [Throat](#throat) · [Alpha-labelling](#alpha-labelling) ·
-[Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) · [Core](#core) ·
-[Ring](#ring) · [Block](#block)
+[Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
+[Alpha-labelling](#alpha-labelling) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) ·
+[Core](#core) · [Ring](#ring) · [Block](#block)
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
@@ -269,6 +269,13 @@ outer bracket, with both end nodes staying put (**Proved**).
 
 The arcs that pass over one gap between two neighbouring slots (README §25). In the picture under
 [Sorted-gap insert](#sorted-gap-insert), the blue arcs are the shadow of the gap.
+
+## Gap
+
+An ordinary word, used for more than one thing; always say what it is a gap between or in. In the linear diagram: the
+space between two neighbouring nodes, "the gap between nodes 3 and 4" (the dotted lines in the pictures under
+[Throat](#throat)). Other uses in the notebook: a place opened to take a new leaf ("open a gap", an empty slot); a
+number not yet used as a label ([run](#run)); and the older [Main gap](#main-gap).
 
 ## Sorted gap
 
