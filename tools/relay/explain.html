@@ -8,7 +8,7 @@ a{color:inherit;text-underline-offset:3px}
 #intro .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
 #intro .in{max-width:680px;padding:0 24px}
 h1{font-weight:400;font-size:44px;line-height:1.15;margin:0 0 28px}
-#intro p{margin:0 0 16px;font-size:28px}
+#intro p{margin:0 0 16px;font-size:28px;text-wrap:balance}#intro p.since{margin-top:34px}
 .nw{white-space:nowrap}.keep{position:relative;display:inline-block;white-space:nowrap}
 .q{opacity:0}.q.pre{position:absolute;right:100%;white-space:pre}
 .pm{position:relative}.pm .q{position:absolute;left:0}
@@ -76,7 +76,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 .cn{text-align:center;display:inline-block;width:26px;height:26px;line-height:26px;border:1.5px solid #000;border-radius:50%;font-style:normal;font-size:18px;margin:0 3px;vertical-align:1px}
 #cap a{cursor:pointer;text-decoration:underline}
 @media(max-width:780px){
- body{font-size:22px}h1{font-size:32px}#intro p{font-size:24px}
+ body{font-size:22px}h1{font-size:32px}#intro p{font-size:22px}#intro p.since{margin-top:26px}
  main{display:flex;flex-direction:column;padding:0}
  #fig{order:-1;align-self:stretch;height:auto;background:#fff;z-index:1;padding:6px 10px 2px;border-bottom:1px solid #000}
  #stage{width:min(100%,40vh)}#nl{min-height:28px;font-size:18px;margin:14px 0 10px}
@@ -85,20 +85,20 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
  .step{min-height:70vh;justify-content:flex-start;padding-top:8vh}
  .step.multi{min-height:210vh;padding-top:0}.step.multi .pin{top:66vh;height:auto;padding-top:3vh}
 }
+@media(max-width:380px){#intro p{font-size:20px}}
 </style></head><body>
 <header id="intro"><div class="pin"><div class="in">
 <h1 class="fade">What is the Graceful Tree Conjecture?</h1>
 <p class="fade" data-a=".1">In the 1960s, mathematicians Alexander Rosa, Gerhard Ringel, and Anton Kotzig proposed what is now known as the <a href="https://en.wikipedia.org/wiki/Graceful_labeling">Graceful Tree Conjecture</a>.</p>
-<p><span class="fade" data-a=".27">Since then, it has remained an outstanding </span><span class="nw"><span class="fade" data-a=".27">question in </span><span class="keep stay" data-a=".27"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
+<p class="since"><span class="fade" data-a=".27">Since then, it has remained an </span><span class="nw nw2"><span class="fade" data-a=".27">outstanding question in </span><span class="keep stay" data-a=".27"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
 </div></div></header>
 <main>
 <div id="steps">
 <section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies <b>networks</b>.</p></section>
 <section class="step multi" data-s="parts0" data-ph="parts0,parts1,parts2"><div class="pin"><p>Graph theory uses diagrams of<span id="pt1" class="late nf"> <b id="wn">nodes</b> (or dots)</span><span id="late" class="late nf"> connected by <b id="we">edges</b> (or lines).</span></p></div></section>
-<section class="step" data-s="places"><p>Graphs are abstractions that can represent social networks, constellations, and distances between different places.</p><p>For example, let's say we wanted to find the distance between nodes <i>A</i> and <i>B</i> on this graph.</p></section>
-<section class="step" data-s="labd"><p>If we label each edge with the distance between each point, it can still be difficult to see right away what the shortest path is.</p></section>
-<section class="step" data-s="roads"><p>But if we draw the edges to scale, we can see the shortest path right away.</p></section>
-<section class="step" data-s="take"><p>The problem becomes much easier once the labels on a graph stand for real distances. We'll come back to this idea with the Graceful Tree Conjecture.</p></section>
+<section class="step" data-s="places"><p>Graphs are abstractions that can represent social networks, constellations, or distances between different places.</p><p>For example, let's say we wanted to find the distance between nodes <i>A</i> and <i>B</i> on this graph.</p></section>
+<section class="step" data-s="labd"><p>Let's label each edge with the distance it represents, and look for the shortest path between <i>A</i> and <i>B</i>.</p></section>
+<section class="step" data-s="roads"><p>This becomes much easier to see if we draw the edges to scale.</p></section>
 <section class="step" data-s="loops"><p>Some graphs, like this one, contain <span class="rw">cycles</span> between nodes.</p></section>
 <section class="step" data-s="tree"><p>A <b>tree</b>, on the other hand, is a graph that contains no cycles.</p></section>
 <section class="step" data-s="rule"><p>Let's say we labelled the nodes on this tree with numbers 1, 2, 3, 4, and so on.</p></section>
@@ -126,6 +126,9 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <script>
 // The figure: one SVG that every step changes. The layout of the loose graph is a small force simulation in the manner of
 // d3-force (ISC, Mike Bostock): springs on edges, repulsion between nodes, a pull to the centre.
+// ?font=name previews another typeface (system fonts only: the page may not load outside files).
+const FONTS={iowan:'"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif',charter:'Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif',newyork:'ui-serif,"New York",Georgia,serif',georgia:'Georgia,"Times New Roman",serif',baskerville:'Baskerville,"Baskerville Old Face","Hoefler Text",Garamond,Georgia,serif',sans:'-apple-system,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif',avenir:'"Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif'};
+{const f=new URLSearchParams(location.search).get("font");if(FONTS[f])document.body.style.fontFamily=FONTS[f]}
 const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),G=$("g"),W=600,H=500;
 function mk(t,c,p){const e=document.createElementNS(NS,t);if(c)e.setAttribute("class",c);if(p)p.append(e);return e}
 function at(e,a){for(const k in a)e.setAttribute(k,a[k]);return e}
@@ -192,7 +195,7 @@ const SC={graph:{...base,cap:"Example of a network"},parts0:base,parts1:{...base
  big:{N:BIGN,E:T6.concat(BG),kind:"md",len:64,labs:BIGL,elab:1,capOk:"A graceful tree",ncap:1,used:13},grow:{N:GIDS,E:T6.concat(BG,GE),kind:"xs",len:40,labs:GFIN,elab:1,capOk:"A graceful tree",ncap:1,used:"auto"},
  play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1,ncap:1},pre:{N:PLAYN,E:PE,kind:"ring",len:108,used:4,ncap:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,used:4,drop:1,row:"fall",frk:1,ncap:1},rowlab:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1,row:"fall",frk:1,ncap:1},arr:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1,sol:1,ncap:1,capOk:"A graceful tree"},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
-SC.ask2=SC.ask;SC.take=SC.roads;const ORDER=["graph","parts0","parts1","parts2","places","labd","roads","take","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","ask2","big","grow","play","pre","drop","rowlab","arr","bench","result","result2","end"];
+SC.ask2=SC.ask;SC.take=SC.roads;const ORDER=["graph","parts0","parts1","parts2","places","labd","roads","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","ask2","big","grow","play","pre","drop","rowlab","arr","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];if(fly){fly.items.forEach(i=>i.el.remove());fly=null}
