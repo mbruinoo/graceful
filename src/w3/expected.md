@@ -16,3 +16,5 @@ Later, before the runs (after the list of the 11 zeros at degree 3, T' on at mos
 7. Zeros with p a leaf: only when a big hub sits within 3 steps of v and p within 2; expect more families, all with one parity of k.
 8. Statement S: deg v >= 3 and no node of T' other than v has 2 or more leaves: every p other than v is right. Expected to hold; thin trees are easy for the finder.
 9. Big hub next to v, v "even": the construction gives a ready line for every large k. Expect 0 wrong; if wrong, two slots coincide.
+10. Joint lines (y and a leaf a on another node w both come off alone in one line; then every larger hub on w is settled for y by the sibling lemma):
+    expected for most (T, y, a) with p not a leaf at 12 nodes, say 80 %, missing for the parity families of single lines.
