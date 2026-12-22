@@ -130,3 +130,6 @@ A leaf l on the end strips off, so UL-leaf for T is: some leaf l, with neighbour
 Two ends: v of largest degree on slot 0 and a given neighbour u on the last slot, one P line. Expected: fails for some u in many trees; some u always works (that is PD); a rule for u (the neighbour with the largest branch) fails by 12 dots.
 (E26 result: some leaf: no failure, all trees on 5 to 15 dots, and at scale every tree tried has one. Wrong about the reason: a leaf on the dot of largest degree among those with leaves fails once, at 9 dots; the tip of a longest bare leg fails from 8 dots on.
 Two ends: as expected for a given u (10 of 63 at 8 dots) and for the largest branch, which fails already at 6 dots, not 12. The smallest branch, not expected, misses only 3, 1, 1, 1, 1 pairs at 9 to 13 dots.)
+
+## E27. PD on all trees with 18 dots
+Expected: no failure. (Result: none; 197,291 pairs, 4,639 of them needed the full listing after two passes of random search.)
