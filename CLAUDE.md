@@ -56,6 +56,10 @@ These come from the author's opening brief; treat them as standing.
 * **A picture with every new statement.** When a reply introduces a candidate, a term or a result, draw one or two
   small examples as a PNG in `figures/` (script in `src/figs/`), commit it, and link it inline in the reply, so the
   author does not have to ask "what is an x?" or "what does x on a y mean?". (Author, 22 Dec 2026.)
+* **Link the words too.** `GLOSSARY.md` has one heading and one picture per term. In replies to the author, link a
+  term to its heading (`…/GLOSSARY.md#root`) liberally: the first use in every reply at least, so a quick explainer
+  is always one click away. When a new term or candidate appears, add its heading and picture there in the same
+  commit. (Author, 22 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
@@ -87,11 +91,15 @@ Negative results are kept, not deleted (README §7).
 brackets at position 1) · *staircase* · *growth placement* (longest-first,
 one fresh vertex per bracket) · *anchor* (a vertex that can carry label 1 in
 a growth placement) · *island* (connected component of the slide graph; in §11 also a block of used labels between the two end blocks) · *run* (maximal interval of unused labels) · *clean cut*, *gap split* (§9–10) · *deal*, *zigzag deal* (§12–13: spiders with the centre at label 0) · *outer bracket* (§27: the longest bracket, joining the two end dots; every build can be done inside it).
+*spans* (the author's verb, 22 Dec 2026: "the edge spans 3" means its arc has length 3; say an arc *covers* a slot or node strictly between its ends, so an edge that spans 3 covers 2 slots; do not say "passes over" in replies, the author reads it as declining) · *arc* (an edge drawn to scale above the line; "bracket" is the older word).
 Use "spider" in mathematical text; "starfish" is the author's name for it.
 Shape words (§34–35 and later; agreed with the author, 22 Dec 2026): *spine* (a path taken as the backbone; the
 literature's word for caterpillars and lobsters) · *branch* (a piece of tree hanging at a node; use this, not
-"bush", "tuft" or "piece") · *arm* (a branch at the hub v) · *leg* (a bare path hanging at a node, as in a spider) ·
+"bush", "tuft" or "piece") · *limb* (a branch at the root v; the author's word, 22 Dec 2026) · *arm* (a limb that is not bare; a limb is a leg or an arm) · *leg* (a bare path hanging at a node, as in a spider) ·
 *caterpillar*, *lobster*, *k-distant tree* (every node within 1, 2, k steps of the spine) as in the literature.
+*root* (the chosen node v that gets the number 0; the literature's word) · *branch node* (any node with three or
+more neighbours). Do not say "hub": it was used both for v and for any node with many leaves. A *limb* is a
+branch at the root. (Agreed with the author, 22 Dec 2026.)
 
 ## Layout
 

@@ -231,7 +231,7 @@ So even the full statement would leave infinitely many trees: those whose bare l
 cd src/count; mkdir -p out; g++ -O3 -march=native -fopenmp -w -o out/rows rows.cpp; for n in 5 6 7 8 9 10 11 12 13 14 15 16; do out/rows $n > out/r$n; done
 cd ../leg3; mkdir -p out; for p in ins share move1 branch freedom pathcount pathready share1; do g++ -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done
 sh all.sh      # 16 nodes: about 35 minutes for the table, 1 minute for the comparison
- python3 legs.py 11 3; python3 example.py
+python3 legs.py 11 3; python3 example.py
 python3 swapcheck.py 1 300; python3 swapcheck.py 7 1500; python3 iter.py 1 150; python3 iter.py 2 150
 python3 build.py 1 300 1 12; python3 build.py 5 300 1 12; python3 build.py 2 40 20 60; python3 build.py 3 3 150 300; python3 readyrich.py 1 1000 10; python3 readyrich.py 2 150 40
 out/ins 8 3; out/ins 9 3; out/ins 10 3; out/ins 11 3; out/move1 8 3; out/move1 9 3; out/share 24 60 1; python3 pat.py 9 3
