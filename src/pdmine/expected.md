@@ -62,3 +62,6 @@
 33. (HUB3 on all trees with 16 nodes) E: holds.
 34. (PD4 on every core of 8 to 11 nodes, v of degree 4 or more, with 10 and with 11 leaves hung on any one node other than v that has none or some leaves) E: all have a line.
 34 got: right, 3164 of 3164 trees (18 to 22 nodes); 18 entries needed the exhaustive list. The scarcest is (((())())(()()())(()^j)()) and relatives with 3 or 4 lines.
+33 got: right, 19,320 trees.
+35. (HUB3 at 18 to 26 nodes: the cores of item 34 with 3 or 4 leaves in place of the big star; stars of 3 beside unequal small branches; random trees with every leaf-bearing node carrying 1, 3 or 4 leaves) E: no NO.
+35 got: right, 240 of 240 random trees (18 to 26 nodes). The cores of item 34 were not run.

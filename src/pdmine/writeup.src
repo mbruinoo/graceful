@@ -6,7 +6,7 @@ A line like that, for any v, is called a **P line** here. Trees are written as n
 **What was found.**
 
 1. **HUB3, the candidate that survived everything and has a step.** *Every tree has a graceful line in which each node with 3 or more leaves has a clean single or a clean pair among its own leaves.* It implies the conjecture. The clone lemma turns a HUB3 line of T into one of T with two more leaves on such a node,
-   so it is enough to know it for trees with **at most 4 leaves on every node**. **Observation**: all trees on 3 to 15 nodes, and all 967 trees with 3 or 4 leaves on every leaf-bearing node to 21 nodes (§1).
+   so it is enough to know it for trees with **at most 4 leaves on every node**. **Observation**: all trees on 3 to 16 nodes, and all 967 trees with 3 or 4 leaves on every leaf-bearing node to 21 nodes; 240 of 240 random trees on 18 to 26 nodes with at least three nodes of 3 or 4 leaves (§1).
 2. **PD4: the condition on v is weaker than "largest".** *Every v of degree 4 or more has a P line, whatever the rest of the tree.* **Observation**: all trees to 17 nodes (72,791 pairs at 17), and no counterexample in attacks to 33 nodes. "Degree at least 4" survives adding a leaf anywhere; "largest degree" does not (§2).
 3. **With one big star, PD4 is a finite question for each core.** Fix a tree and hang j more leaves on one of its nodes. The set of j for which there is a P line is, from some point on, **periodic** (argued for every such family, not refereed). A single good line with a clean set of k leaves on the big star settles j, j + k, j + 2k, … at once.
    299 such families are settled this way for every j from 6 on (§3).
@@ -41,9 +41,10 @@ Credit: this is SS₃ of [`src/f2`](~/src/f2/WRITEUP.md) with its two conditions
 
 | Statement | Status | Smallest counterexample |
 |---|---|---|
-| HUB3 | **Observation**, all trees on 3 to 15 nodes ([`hub.cpp`](~hub.cpp)) | – |
+| HUB3 | **Observation**, all trees on 3 to 16 nodes ([`hub.cpp`](~hub.cpp)) | – |
 | HUB3, 3 or 4 leaves on each leaf-bearing node | **Observation**, all 967 such trees to 21 nodes ([`kern.py`](~kern.py), [`hubsat.py`](~hubsat.py)) | – |
-| HUB2: the same for nodes with 2 or more leaves | **Fails** at 13 | `((()())(()())(()())(()()))`, the only one to 14 nodes; two more at 15 |
+| HUB3, random trees on 18 to 26 nodes, at least three nodes with 3 or 4 leaves | 240 of 240 found ([`hubatt.py`](~hubatt.py)) | – |
+| HUB2: the same for nodes with 2 or more leaves | **Fails** at 13 | `((()())(()())(()())(()()))`, the only one to 14 nodes; two more at 15, three at 16 |
 | HUB3 with v on slot 0, v of degree 3 or more | **Fails** at 17 (none to 14) | `((()()())(()()())(()()())(()()()))`; with v free it has one, and with five leaves on each star too |
 | HUB3 with v on slot 0, v of degree 2 | **Fails** | one pair among those at 14 |
 | HUB3 and P in the same line | **Fails** at 12, for v of degree 4 | `(()()()((())(()()()())))` |
