@@ -216,6 +216,9 @@ A place on the line, numbered from 0. Every slot holds one node. "Slot", "number
 An edge of the tree, drawn on the line. Its *length* is the difference between its two slots. The notebook's older word
 is *bracket*. Picture under [Slot](#slot).
 
+As a verb: an edge *spans* 3 when its arc has length 3. An arc *covers* the slots strictly between its ends, so
+an edge that spans 3 covers 2 slots. (Older entries say "passes over" for the same thing.)
+
 ## Graceful line
 
 The picture of a [graceful numbering](#graceful-numbering): one node on every slot, one arc of every length. Picture
