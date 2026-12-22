@@ -14,3 +14,6 @@ throat	P	((())(()))	5	to 15
 all but at most 1 bracket pass over one gap	P	((())(())(()()))	8	to 15
 v degree 4 or more: all but at most 2 brackets pass over one gap	P	(()(())(()())(()()()()()))	13	to 15
 v degree 4 or more: three longest brackets on v	P	(()(())(()())(()()()()))	12	to 15
+CP(5): one P line cloneable at every node with 5 or more leaves, v of degree 4 or more	P	(((())())(()()()()())(()()())())	16	all to 15; 16 by finder, SAT and all lines
+CP(4)	P	(((()()()())(()))()()())	12	all to 15
+CP with clean sets of 1, 2 or 4, nodes with 5 or more leaves	P	(((())())(()()()()())(()()())())	16	as CP(5)
