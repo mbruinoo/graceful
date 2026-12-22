@@ -1,0 +1,38 @@
+// Referee's checker for Theorem 2 and the trunk with side combs.  Own exhaustive search; the worker's table is not read.
+// A piece: i nodes of comb 0 and j of comb 1 (each node with one leaf), laid on slots 0..m-1 of the open gap, m = 2(i+j).  State: for each open end its side
+// (0 low, 1 high) and depth.  An end on the low side at depth t sits at -1-t, on the high side at m+t.  Every bracket crosses the new throat, so sides alternate.
+// usage: comb_ref M A HOST TRUNK      M most nodes in a piece, A lengths tried in whole trees, HOST largest host, TRUNK largest a for the trunk table (0: skip)
+#include <bits/stdc++.h>
+using namespace std;typedef array<int,4> St;const int T=4;
+struct P{int i,j;St to;vector<int>l;int p;};      // l: slots, comb 0 first; node, its leaf, node, its leaf ..
+map<St,vector<P>> R;long lines=0;
+void pieces(St s,int i,int j){int m=2*(i+j),par[40],side[40],n=0;for(int c=0;c<2;c++){int q=-1-c;for(int k=0;k<(c?j:i);k++){par[n]=q;side[n]=1-(q<0?s[2*c]:side[q]);q=n++;par[n]=q;side[n]=1-side[q];n++;}}
+ int p=0;for(int k=0;k<m;k++)p+=!side[k];int an[2]={s[0]?m+s[1]:-1-s[1],s[2]?m+s[3]:-1-s[3]};vector<int>l(m);set<St>seen;unsigned us=0,ln=0;
+ function<void(int)>go=[&](int k){if(k==m){lines++;St t;for(int c=0;c<2;c++){int x=c?(j?l[m-2]:an[1]):(i?l[2*i-2]:an[0]);t[2*c]=x>=p;t[2*c+1]=x>=p?x-p:p-1-x;}if(t[1]<=60&&t[3]<=60&&seen.insert(t).second)R[s].push_back({i,j,t,l,p});return;}
+  int q=par[k]<0?an[-1-par[k]]:l[par[k]];for(int x=side[k]?p:0;x<(side[k]?m:p);x++){int d=abs(x-q);if(us>>x&1||d>m||ln>>d&1)continue;us|=1u<<x;ln|=1u<<d;l[k]=x;go(k+1);us&=~(1u<<x);ln&=~(1u<<d);}};go(0);}
+bool test(const vector<pair<int,int>>&E,const vector<int>&x){int n=x.size();vector<char>a(n),b(n);if((int)E.size()!=n-1)return false;vector<int>u(n);iota(u.begin(),u.end(),0);function<int(int)>f=[&](int v){return u[v]==v?v:u[v]=f(u[v]);};
+ for(int v:x){if(v<0||v>=n||a[v])return false;a[v]=1;}for(auto&e:E){int d=abs(x[e.first]-x[e.second]);if(!d||b[d])return false;b[d]=1;int p=f(e.first),q=f(e.second);if(p==q)return false;u[p]=q;}return true;}
+// chain of pieces that lays combs of a and b nodes from state s; an ended comb no longer has a state
+struct Step{const P*p;};map<tuple<St,int,int>,const P*>best;map<tuple<St,int,int>,bool>memo;const P*lastp(St,int,int);
+St cap(St t,int a,int b){if(!a)t[0]=t[1]=0;if(!b)t[2]=t[3]=0;return t;}
+map<St,vector<P>>Rc[3]; // Rc[1]: comb 0 ended, Rc[2]: comb 1 ended (depths of the ended one do not matter: state 0,0)
+bool can(St s,int a,int b){if(!a&&!b)return true;auto k=make_tuple(s,a,b);auto it=memo.find(k);if(it!=memo.end())return it->second;auto r=R.find(s);if(r!=R.end())for(auto&p:r->second)if(p.i<=a&&p.j<=b){St t=cap(p.to,a-p.i,b-p.j);if(t[1]>T||t[3]>T)continue;if(can(t,a-p.i,b-p.j)){best[k]=&p;return memo[k]=true;}}return memo[k]=false;}
+struct Host{vector<int>x;vector<pair<int,int>>E;int g;};vector<Host>H;
+void hosts(int n){vector<int>p(n);function<void(int,int,int,vector<int>)>go=[&](int l,int lo,int hi,vector<int>u){if(!l){Host h;h.g=lo+1;for(int i=0;i<n;i++)h.x.push_back(i);for(int k=1;k<n;k++)h.E.push_back({p[k],p[k]+k});H.push_back(h);return;}for(int i=0;i+l<n;i++){int a=max(lo,i),b=min(hi,i+l);if(a>=b||u[i]==u[i+l])continue;auto w=u;for(int&z:w)if(z==u[i])z=u[i+l];p[l]=i;go(l-1,a,b,w);}};vector<int>u(n);iota(u.begin(),u.end(),0);if(n==1){Host h;h.x={0};h.g=1;H.push_back(h);return;}go(n-1,0,n-1,u);}
+bool whole(const Host&h,int c,int a,int b){int n=h.x.size(),N=n+2*(a+b);vector<int>x(N);auto E=h.E;int lo=h.g,hi=N-(n-h.g);for(int i=0;i<n;i++)x[i]=i<h.g?i:i+2*(a+b);bool low=c<h.g;int e[2]={c,c},u=n;St s={!low,0,!low,0};if(a==1&&b==1){int l[4]={1,2,3,0};for(int k=0;k<4;k++)x[u+k]=low?lo+l[k]:lo+3-l[k];E.push_back({c,u});E.push_back({u,u+1});E.push_back({c,u+2});E.push_back({u+2,u+3});return test(E,x);}
+ int A=a,B=b;while(A||B){s=cap(s,A,B);auto it=best.find(make_tuple(s,A,B));if(it==best.end())return false;const P&p=*it->second;int m=p.l.size(),k=0;for(int q=0;q<2;q++)for(int z=0;z<(q?p.j:p.i);z++){for(int w=0;w<2;w++){int y=p.l[k++];x[u+w]=y<p.p?lo+y:hi-m+y;}E.push_back({e[q],u});E.push_back({u,u+1});e[q]=u;u+=2;}lo+=p.p;hi-=m-p.p;A-=p.i;B-=p.j;s=p.to;}
+ return x[0]==0&&test(E,x);}
+int main(int c,char**v){int M=atoi(v[1]),A=atoi(v[2]),HN=atoi(v[3]),TR=atoi(v[4]);vector<St>S;for(int a=0;a<2;a++)for(int b=0;b<=T;b++)for(int d=0;d<2;d++)for(int e=0;e<=T;e++)S.push_back({a,b,d,e});
+ for(auto&s:S)for(int i=0;2*i<=M;i++)for(int j=0;2*(i+j)<=M;j++)if(i+j)pieces(s,i,j);size_t kinds=0;for(auto&r:R)kinds+=r.second.size();printf("pieces to %d nodes, all of them: %ld lines, %zu kinds\n",M,lines,kinds);
+ if(!TR){// all lengths.  Home: greatest set of states from which, for all a,b >= 2, a chain lands in the set with >= 2 left on both, or ends one comb with the other at depth 0, or ends both
+  const int BIG=10;set<St>Ho(S.begin(),S.end());auto claim=[&](St s,int a,int b){set<tuple<St,int,int>>seen;vector<tuple<St,int,int>>q{{s,a,b}};for(size_t z=0;z<q.size();z++){auto[t,x,y]=q[z];for(auto&p:R[t]){if(p.i>x||p.j>y)continue;int X=x-p.i,Y=y-p.j;bool ex=a<BIG&&!X,ey=b<BIG&&!Y;St n=p.to;if(ex&&ey)return true;if((ex&&n[3]==0)||(ey&&n[1]==0))return true;if(X>=2&&Y>=2&&Ho.count(n))return true;if(ex)n[0]=n[1]=0;if(ey)n[2]=n[3]=0;if(n[1]>T||n[3]>T)continue;if(seen.insert({n,X,Y}).second)q.push_back({n,X,Y});}}return false;};
+  while(true){vector<St>bad;for(auto&s:Ho){bool ok=true;for(int a=2;a<=BIG&&ok;a++)for(int b=2;b<=BIG&&ok;b++)ok=claim(s,a,b);if(!ok)bad.push_back(s);}if(bad.empty())break;for(auto&s:bad)Ho.erase(s);}
+  printf("home states %zu:",Ho.size());for(auto&s:Ho)printf(" %c%d%c%d",s[0]?'H':'L',s[1],s[2]?'H':'L',s[3]);for(int side=0;side<2;side++){printf("\nboth at depth 0, %s: not finished:",side?"high":"low");for(int a=1;a<=BIG;a++)for(int b=1;b<=BIG;b++)if(!claim({side,0,side,0},a,b))printf(" (%d,%d)",a,b);}puts("");
+  for(int n=1;n<=HN;n++)hosts(n);long cnt=0,bad=0;int big=0;for(int a=1;a<=A;a++)for(int b=1;b<=A;b++)for(int s=0;s<2;s++)can({s,0,s,0},a,b);
+  for(auto&h:H){int n=h.x.size();set<int>cs={h.g-1};if(h.g<n)cs.insert(h.g);for(int q:cs)for(int a=1;a<=A;a++)for(int b=1;b<=A;b++){cnt++;big=max(big,n+2*a+2*b);if(!whole(h,q,a,b))bad++;}}
+  printf("whole trees: every throat line on 1..%d nodes (%zu lines), c on either side, all a,b = 1..%d: %ld trees, largest %d nodes, %ld wrong\n",HN,H.size(),A,cnt,big,bad);return bad;}
+ // trunk = comb 1; side comb 0 of a nodes ends, trunk at depth 0
+ auto reach=[&](St s0,int a,int b){set<tuple<St,int,int>>seen{{s0,0,0}};vector<tuple<St,int,int>>q(seen.begin(),seen.end());for(size_t z=0;z<q.size();z++){auto[t,x,y]=q[z];for(auto&p:R[t]){if(x+p.i>a||y+p.j>b||p.to[1]>T||p.to[3]>T)continue;tuple<St,int,int>n{p.to,x+p.i,y+p.j};if(seen.insert(n).second)q.push_back(n);}}return seen;};
+ St L0={0,0,0,0};auto r=reach(L0,TR,9);vector<int>m(TR+1,99);for(auto&[s,x,y]:r)if(x&&y&&s[3]==0)m[x]=min(m[x],y);printf("least trunk nodes m(a), a = 1..%d:",TR);for(int a=1;a<=TR;a++)printf(" %d",m[a]);puts("");
+ int bestk=0;for(auto&h:S){auto o=reach(h,16,2);if(!o.count({h,16,2}))continue;map<int,int>in,out;for(auto&[s,x,y]:r)if(s==h)in[x]=in.count(x)?min(in[x],y):y;for(auto&[s,x,y]:reach(h,22,9))if(s[3]==0&&(x||y))out[x]=out.count(x)?min(out[x],y):y;int w=0;for(int a=4;a<20;a++){int z=99;for(auto&[x,y]:in)if(out.count(a-x)&&(y+out[a-x]>0)&&x+0>=0)z=min(z,y+out[a-x]);w=max(w,z);}if(w<=9){if(!bestk++)printf("turn (16 side, 2 trunk) at %c%d%c%d; through it every a = 4..19 with at most %d trunk nodes: so a >= 4 needs at most 2*floor((a-4)/16)+%d\n",h[0]?'H':'L',h[1],h[2]?'H':'L',h[3],w,w);}}
+ printf("states with such a turn and bound <= 9: %d\n",bestk);}
