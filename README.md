@@ -5939,11 +5939,13 @@ Work: [`src/blocks/WRITEUP.md`](src/blocks/WRITEUP.md); referees [`bush_A`](tool
   number to the next, the depth of its last node. (Classical in method: Younso,
   [hexagonmath.org/2611.01156v1](https://hexagonmath.org/2611.01156v1), 27 Nov 2026, not peer reviewed, opened
   in full by referee B, has the ring lemma and a closed finite table for lobsters of largest degree 3.)
-* **Spine theorem. Proved (computer-assisted).** Every tree that has a path such that each piece hanging on a
-  path node has at most 3 nodes, any shapes in any order, is graceful. The path need not be a longest path (at
-  11 nodes there is a member where no longest path works). The finite table (about 325,000 rings of at most 22
-  nodes) is produced by `src/blocks/spine.cpp`; it differs from run to run and is not committed; each referee
-  regenerated one and checked that it closes with an own checker. v on slot 0 is not claimed.
+* **Spine theorem. Proved (computer-assisted).** Every tree that has a path such that at most 3 further
+  nodes in total hang at each path node, any shapes in any order, is graceful. The path need not be a longest path (at
+  11 nodes there is a member where no longest path works). A fixed finite table is committed
+  ([`src/blocks/table/`](src/blocks/table/README.md): 307,999 rings and 2,236 last pieces of at most 22 nodes,
+  654,760 cases, 0 unserved) and replays from the definitions with `src/blocks/replay.sh` (76 s on 4 cores).
+  Other runs of `src/blocks/spine.cpp` give other tables; each referee regenerated one and checked that it
+  closes with an own checker. v on slot 0 is not claimed.
 * **Observation:** every order of bushes to 21 nodes built and tested (9,183,405 at 21), every member to 18
   nodes, random members to 300 nodes (referee A) and whole trees to 2,951 nodes (referee B): 0 wrong.
 * What was known: caterpillars (Rosa 1967), trees with at most 4 leaves (Huang–Kotzig–Rosa 1982; so
@@ -6010,3 +6012,36 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   caterpillar); remaining risk, abstract only: Lapierre and McGuinness 2015. Not a claim of novelty.
 * Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
   in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
+
+## 37. One bracket at a time: the last third is a sort
+
+**Theorem (Proved; referees [`stair_A`](tools/meet/referee/stair_A.md), [`stair_B`](tools/meet/referee/stair_B.md)).**
+Take a graceful line on slots 0..N in which the brackets N, …, λ + 1 form a staircase, leaving λ free slots in a
+row with L outer slots to their left and R to their right. A *jump* lifts one bracket and puts it down at the same
+length, a tree before and after ([picture](figures/gloss_staircase.png)).
+
+* (a) If R ≥ λ (or L ≥ λ), any two fillings of the free slots are joined by jumps of brackets of length at most λ.
+* (b) If the larger side has at least λ − 1 slots, every filling reaches one from which λ continues the staircase.
+  This always holds when λ ≤ (N + 4)/3. Hence from such a line, jumps alone reach the star.
+
+Argument in [`src/stairstep/WRITEUP.md`](src/stairstep/WRITEUP.md) §2: every inner bracket can be pushed to the
+right until each free slot owns one bracket; such fillings are words; two jumps trade neighbouring letters; sort.
+Repair from referee A: for λ = N there are no margins and nothing to do.
+
+* This concerns Kotzig's conjecture (§3, §33), not the Graceful Tree Conjecture. Kotzig's conjecture stays a
+  **Conjecture**: open for (N + 4)/3 < λ ≤ N − 2 with both sides at most λ − 2. Alone the theorem settles all
+  lines only to 6 nodes.
+* The bound is exact for the argument, not known to be for the statement: the procedure first breaks at N = 7,
+  λ = 4, two slots each side, where all fillings are still joined (referee A).
+* Referees' own checks, every jump tested from the definition, 0 wrong: every eligible line for N ≤ 15
+  (8,029,440 lines at 16 nodes; referee A); every eligible line to 13 nodes and 1,356 random lines to 200 nodes
+  (referee B).
+* Open range, Observation (referee B): every box tried is joined, to λ = 11 with (L, R) = (1, 2), 36.8 million
+  trees. Trading words alone Fails at R = λ/2 (smallest: λ = 8, R = 4, owners 4 8 3 7 6 2 5 1).
+* Two reductions, argued and checked by referee A: either of the write-up's Claim E′ or Claim X gives Kotzig's
+  conjecture. Neither claim is proved.
+* Unrefereed additions by the referees: seven trades with lengths 1 and 2 swap neighbouring longer lengths
+  (O(N³) jumps to the star); Claim X needed only for boxes (λ; 1, 2) and (λ; 0, 2); the *stuck swap* as exactly
+  what separates Kotzig's statement from the two-bracket theorem of §33.
+* Literature: one web search by the worker found no statement of the theorem; Kotzig 1984 unopened. Not a claim
+  of novelty.
