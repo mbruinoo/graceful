@@ -142,7 +142,7 @@ if __name__=='__main__':
     elif c in('hosts','cat','nontree'):
         rd=random.Random(int(sys.argv[2]));N=int(sys.argv[3]);tot=0;ds={};nc=0;md=0;done=0;mr=0
         while done<N:
-            r=rd.randint(4,45) if c=='cat' else rd.randint(5,24)
+            r=rd.randint(4,45) if c!='hosts' else rd.randint(5,24)
             if c=='cat':E,g=cat_throat(rd,r)
             else:g=rd.randint(1,r-1);E=rnd_throat(rd,r,g,c=='hosts')
             assert {b-a for a,b in E}==set(range(1,r)) and all(a<g<=b for a,b in E)
