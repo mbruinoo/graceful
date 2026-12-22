@@ -1,0 +1,10 @@
+7 trees 11 no gap 1 forbidden by the rule 1 sharp 1 (diameter 4: 1 ) wrongly forbidden 0
+8 trees 23 no gap 2 forbidden by the rule 2 sharp 2 (diameter 4: 2 ) wrongly forbidden 0
+9 trees 47 no gap 5 forbidden by the rule 5 sharp 5 (diameter 4: 5 ) wrongly forbidden 0
+10 trees 106 no gap 11 forbidden by the rule 9 sharp 9 (diameter 4: 9 ) wrongly forbidden 0
+11 trees 235 no gap 22 forbidden by the rule 16 sharp 16 (diameter 4: 16 ) wrongly forbidden 0
+12 trees 551 no gap 44 forbidden by the rule 25 sharp 25 (diameter 4: 25 ) wrongly forbidden 0
+13 trees 1301 no gap 82 forbidden by the rule 40 sharp 40 (diameter 4: 40 ) wrongly forbidden 0
+14 trees 3159 no gap 147 forbidden by the rule 58 sharp 59 (diameter 4: 58 ) wrongly forbidden 0
+15 trees 7741 no gap 254 forbidden by the rule 85 sharp 89 (diameter 4: 85 ) wrongly forbidden 0
+16 trees 19320 no gap 432 forbidden by the rule 120 sharp 124 (diameter 4: 119 ) wrongly forbidden 0

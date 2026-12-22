@@ -6178,8 +6178,13 @@ can take in a line with a gap that has every arc above it brings this to 87 to 1
   all trees to 14 nodes; the slot form covers 3,567 of the 4,766 pairs (tree, v) at 12 nodes.
 * Literature (referee B, moderate search): "full and full gives full" and Corollary V for arbitrary branches were
   not found; bare legs with fast-growing sizes are in Shan and Zhong,
-  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 3. Unopened risk: Chen, Lu and Yeh 1997,
-  *Operations of interlaced trees and graceful trees*. Not a claim of novelty.
+  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 3. Chen, Lu and Yeh 1997, *Operations of
+  interlaced trees and graceful trees* (Southeast Asian Bull. Math., pp. 337–348; copy kindly sent to the author
+  by H.-I. Lu, read 22 Dec 2026 from its text layer, formulas partly unreadable): their Theorem 1 (Construction J)
+  is the joining rule, and generalises Koh–Tan–Rogers Theorem 8 in that the second tree need only be graceful;
+  their proof that banana trees are interlaced (Theorem 5) is one instance of the method of Corollary V. The
+  paper has no notion of the set of positions a node can take; Theorem J and Corollary V as statements are not
+  in it. Not a claim of novelty.
 * **Observation** (search, n = 12): of 4,766 rooted branches, 3,051 are full, 360 miss only the middle slot, 285
   have no slot (both referees' counts agree).
 * **Observation** (rates; 60 trees per cell, 30 at 200 nodes; not re-run by the referees), built at 30 / 50 / 100 /

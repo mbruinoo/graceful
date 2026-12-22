@@ -1,0 +1,30 @@
+n 100 trees per kind 60 thin 0.0 tries 300 max 60  94s
+kind            n  trees  1 pass%   built%  missing
+caterpillar   100     60    100.0    100.0  {}   (0.3s)
+crowded       100     60     60.0     96.7  {'v, crowd of leaves near': 1, 'v, no order fits': 1}   (1.6s)
+farleaf       100     60     96.7    100.0  {}   (0.2s)
+legsonly      100     60     88.3     91.7  {'v, no order fits': 5}   (0.9s)
+lobster       100     60     83.3     93.3  {'v, slot sets do not meet': 2, 'v, no order fits': 1, 'q, no slot at all': 1}   (1.8s)
+thin          100     60     95.0     96.7  {'v, no order fits': 2}   (0.7s)
+uniform       100     60     91.7     98.3  {'q, no slot at all': 1}   (0.6s)
+searches 215 of which gave a slot 122 | on branches with no known slot 215 gave 122
+n 200 trees per kind 30 thin 0.0 tries 300 max 60  145s
+kind            n  trees  1 pass%   built%  missing
+caterpillar   200     30    100.0    100.0  {}   (2.1s)
+crowded       200     30     60.0     93.3  {'v, crowd of leaves near': 1, 'q, crowd of leaves near': 1}   (3.9s)
+farleaf       200     30    100.0    100.0  {}   (0.4s)
+legsonly      200     30     66.7     86.7  {'q, no slot at all': 2, 'v, no order fits': 1, 'v, slot sets do not meet': 1}   (2.8s)
+lobster       200     30     73.3     76.7  {'q, no slot at all': 5, 'q, crowd of leaves near': 1, 'v, crowd of leaves near': 1}   (5.4s)
+thin          200     30     86.7     96.7  {'v, slot sets do not meet': 1}   (2.3s)
+uniform       200     30     90.0     96.7  {'v, slot sets do not meet': 1}   (2.1s)
+searches 150 of which gave a slot 106 | on branches with no known slot 150 gave 106
+n 100 trees per kind 60 thin 0.34 tries 300 max 60  333s
+kind            n  trees  1 pass%   built%  missing
+caterpillar   100     60    100.0    100.0  {}   (1.0s)
+crowded       100     60     65.0    100.0  {}   (12.4s)
+farleaf       100     60     96.7    100.0  {}   (0.3s)
+legsonly      100     60     88.3     91.7  {'v, no order fits': 5}   (1.0s)
+lobster       100     60     86.7     93.3  {'v, slot sets do not meet': 2, 'v, no order fits': 1, 'q, no slot at all': 1}   (3.1s)
+thin          100     60     95.0     96.7  {'v, no order fits': 2}   (0.9s)
+uniform       100     60     91.7     98.3  {'v, slot sets do not meet': 1}   (0.8s)
+searches 705 of which gave a slot 632 | on branches with no known slot 141 gave 72
