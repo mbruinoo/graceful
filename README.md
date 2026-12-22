@@ -5748,14 +5748,25 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
   a separate program). Neither is shown to be the smallest. Smaller bounds: 2 fails at 7 nodes, 3 at 9, 4 at 22
   (path, v next to its end; exhaustive). Bound 4 with v of degree 3 fails for every three-legged spider on 101
   nodes with v the centre (referee B).
-* No fixed bound holds (the author's prediction of 22 Dec 2026). Two arguments for all sizes, one by each
-  referee, **neither refereed yet**: (B) on any graceful line Σ over brackets {u, w} of (u + w − N)² equals
-  N(N+1)/2 + ½ Σ over nodes u of (deg u − 2)(2u − N)², so on a path π(c) stays close to the folding map |2c − N|,
-  and the longest cycle is at least ½ log₂(n / number of leaves) − 2.3; (A) a tree with all cycles of length at
-  most 5 has at least 0.0041 n − 4.7 leaves. On the other side, with v at the end of a path on 2^s + 1 nodes the
-  zigzag has longest cycle at most s + 1.
+* **No fixed bound holds. Proved** (the author's prediction of 22 Dec 2026; arguments by referees
+  [`cycle_B`](tools/meet/referee/cycle_B.md) §2 and [`cycle_A`](tools/meet/referee/cycle_A.md) §2, §4, with the
+  repairs written out in [`growth_C`](tools/meet/referee/growth_C.md) and
+  [`growth_D`](tools/meet/referee/growth_D.md), the two independent referees of those arguments). Let T be a
+  tree with n ≥ 3 nodes and L leaves, on a graceful line with any node v on an end slot. If every cycle of π has
+  length at most k, then n ≤ 6 Q_k² (L − 1) + 2, where Q_k = 2, 4, 10, 22, 52, 106 for k = 1..6 and
+  Q_k ≤ 2^(k+1) − 2. Hence the longest cycle is more than ½ log₂(n / L) − 2.3.
+  Tool: for any labeling f of any graph and any c, Σ over edges (f_u + f_w − c)² = ½ Σ_u deg(u)(2f_u − c)² −
+  Σ over edges (f_u − f_w)² (the parallelogram law summed over the edges; gracefulness fixes the last sum). On a
+  path this makes π close to the folding map c ↦ |2c − N| on average (not bracket by bracket).
+* Paths, any v: no line with all cycles of length at most 2, 3, 4, 5 exists from 10, 20, 51, 148 nodes on, at
+  every size (linear-programming certificates in whole numbers, checked by both growth referees with their own
+  code; these are not shown to be the smallest failures, and exhaustive search gives 7, 9, 22 for bounds 2, 3,
+  4 with v next to the end). Leaf rule for bound 5: at least 0.00412(n − 1) − 2.73 leaves, so every tree with at
+  most 3 leaves fails from 1,388 nodes on (growth_D; growth_C argues 645). Upper side: with v at the end of a
+  path on 2^s + 1 nodes the zigzag has longest cycle at most s + 1.
 * Open: trees in which a fixed share of the nodes are leaves. Combs and sampled cubic trees to 20 nodes need
-  cycles of length only 2 or 3, and neither argument reaches them.
+  cycles of length only 2 or 3, and neither argument reaches them. Also open: a logarithmic upper bound for
+  every tree.
 * Attribution: the loop move and C5 are the PD-step worker's; the failure, the identity and the bounds are the
   referees'. Literature pass of 22 Dec 2026 (ledger row 103, moderate): the loop move was not found; Gnang's
   Composition Lemma is the closest relative. The identity in (B) is elementary: with x_u = f(u) − N/2,
