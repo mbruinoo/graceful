@@ -27,15 +27,17 @@ A node that is neither a leaf nor the root (white in the picture under [Root](#r
 
 A node together with everything hanging below it, seen from the root.
 
-![arm, branch, leg](figures/gloss_arm_branch_leg.png)
+![limb, branch, leg](figures/gloss_limb_branch_leg.png)
 
-## Arm
+## Limb
 
-A branch that starts at a neighbour of the root (the shaded boxes in the picture under [Branch](#branch)).
+A branch that starts at a neighbour of the root (the shaded boxes in the picture under [Branch](#branch)). A limb
+may be bushy or bare; a bare one is a [leg](#leg). (Earlier pages say "arm". "Limb" has some precedent for a rooted
+piece hanging at a node, for instance in Schwenk's work on trees; from memory, not re-checked.)
 
 ## Leg
 
-A branch that is a bare path, as in a spider (arm 1 in the picture under [Branch](#branch)).
+A branch that is a bare path, as in a spider (limb 1 in the picture under [Branch](#branch)).
 
 ## Spine
 
