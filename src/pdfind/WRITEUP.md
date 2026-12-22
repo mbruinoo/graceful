@@ -11,6 +11,7 @@
 4. **The exact procedure** can say NO with a proof that a separate small program checks. It gives the recorded failure counts at 6 to 14 nodes exactly (§1).
 5. **Sorted pairs are not enough.** If the two leaves of a pair may only come off without two brackets changing places in length, PD **fails** at 10 nodes. An induction for PD has to carry the block "02" of the pair rule (§1).
 6. **Up to 50 nodes, what is hard is v in the middle of several big branches**, not long bare paths and not the degree of v. In that shape all 27,697 pairs of the complete lists on 19 and 20 nodes have a line and the number of good lines grows; of 480 random trees with four or five such branches on 24 to 40 nodes, 451 have a line and 29 are open, all at 32 and 40 nodes (§5).
+7. **Group size: pairs become the rule, and three is never needed.** At a node of largest degree the share of trees that need a pair rises from 25% at 5 nodes to 56% at 13 (all trees) and 57%, 68%, 70% and at least 62% in samples at 14, 16, 18, 20 nodes. No tree to 20 nodes needs a group of three there. At other nodes groups of 3 and 4 are needed, from 8 nodes on (§8).
 
 Every line counted passes [`check.py`](check.py), which shares no code with the searches. Nothing here is refereed. Expected results, written first: [`expected.md`](expected.md).
 
@@ -178,7 +179,60 @@ So this shape is slower than anything else of its size and still gives no failur
 At 100 nodes I stopped the second round early; the 44 others are open, not refuted. All 133 lines pass [`check.py`](check.py), which checks the whole line with the leaf on slot 0.
 So where the finder can decide PD at all, this form holds as well, and the tip of the longest bare leg is usually the leaf.
 
-## 7. Commands
+## 8. Group size (added at the helm's request)
+
+*The author's prediction:* PD will need larger and larger groups, first pairs, then 3, 4, 5 leaves together, without bound.
+
+g(T, v) = the least g such that some graceful line with v on slot 0 gives every leaf class a leaf in a *clean set* of at most g leaves (clean: taking the set off leaves a graceful line).
+gB: any clean set. gA: only leaves on the leaf's own node. [`gsize.cpp`](gsize.cpp) goes through every graceful line; [`gcheck.py`](gcheck.py) recomputes all of 6 to 9 nodes from the definition, no difference.
+
+**At a node of largest degree, all trees** (gB):
+
+| nodes | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| pairs (T, v) | 4 | 7 | 14 | 29 | 63 | 145 | 338 | 811 | 1,970 |
+| g = 1 | 3 | 5 | 12 | 21 | 39 | 87 | 185 | 399 | 866 |
+| g = 2 | 1 | 2 | 2 | 8 | 24 | 58 | 153 | 412 | 1,104 |
+| g = 3 or more | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| share needing a pair | 25% | 29% | 14% | 28% | 38% | 40% | 45% | 51% | 56% |
+
+**Larger sizes, random samples of all (T, v) with v of largest degree.** g = 1 is decided exactly by [`exact.py -alone`](exact.py) (which agrees with the table at 10 and 12 nodes); g at most 2 is known for every tree to 20 nodes from §5.
+
+| nodes | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|
+| sampled | 400 | 400 | 200 | 45 |
+| g = 1 | 170 | 127 | 57 | 12 |
+| needs a pair (g = 2) | 230 | 272 | 140 | 28 |
+| undecided after 300 s (1 or 2) | 0 | 1 | 3 | 5 |
+| share needing a pair, at least | 57% | 68% | 70% | 62% |
+
+At 20 nodes I stopped the run after the first 45 of 100 sampled trees; with the 5 undecided the share there is between 62% and 73%.
+
+* **The share needing a pair rises with size**, as the author predicted for the first step. **Observation**, all trees to 13 nodes, samples to 20.
+* **The second step does not show**: no (T, v) with v of largest degree needs three, all trees to 20 nodes. That is PD itself, so this half of the prediction and PD cannot both hold; to 20 nodes the data side with PD.
+* *The smallest tree needing a pair* is the path on 5 nodes with v in the middle, `((())(()))`: the two end leaves are one class, and in neither graceful line with v on slot 0 does an end leaf come off alone; together they do.
+* *What decides it is the number of leaf classes.* At 13 nodes a pair is needed by 3 of 103 trees with 2 classes, 153 of 566 with 3, 574 of 888 with 4, 347 of 378 with 5, 27 of 28 with 6. Trees with many classes are the rule at large sizes, so I expect the share to go on rising (not shown).
+* *Lines found at 30 to 100 nodes* ([`gline.py`](gline.py)): of 1,042 lines, 1 uses no pair; 74% to 79% of the leaf classes are served by a pair. The finder does not look for few pairs, so this is an upper bound.
+
+**Away from largest degree groups do grow.** All rooted trees, v not of largest degree:
+
+| nodes | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| pairs (T, v) | 13 | 34 | 86 | 223 | 574 | 1,504 | 3,955 | 10,516 |
+| g = 1 | 11 | 24 | 57 | 138 | 323 | 775 | 1,863 | 4,553 |
+| g = 2 | 1 | 9 | 24 | 79 | 237 | 713 | 2,060 | 5,924 |
+| g = 3 | 0 | 0 | 2 | 3 | 9 | 10 | 20 | 27 |
+| g = 4 | 0 | 0 | 0 | 0 | 1 | 1 | 2 | 2 |
+| no line with sets of at most 6 | 1 | 1 | 3 | 3 | 4 | 5 | 10 | 10 |
+
+Smallest with g = 3: `((()()())((())))` and `(()((())(()())))`, 8 nodes. Smallest with g = 4: `((())(()(()()()())))`, 10 nodes. `((())(()()))`, 6 nodes, has no line at all.
+The cases with g of 3 or more are among those where the exact procedure of §1 says NO; a few NO cases have g = 2 here, because a clean set of two need not be a true pair.
+So the author's picture of growing groups is what happens when v is badly placed, and v of largest degree is what stops it at two, as far as checked.
+
+**Sets on one node only (gA) are not enough.** At a node of largest degree, 13 nodes: g = 1 for 866 pairs, 2 for 149, 3 for 2, and 953 have no line with sets of at most 6. A leaf that is alone on its node has no partner there. Smallest failure: the path on 5 nodes again.
+The first tree needing three on one node is `(()()()((()()())((()))))`, 12 nodes (with partners from anywhere it needs 2).
+
+## 9. Commands
 
 ```sh
 pip install python-sat networkx; cd src/pdfind; mkdir -p out; g++ -O3 -march=native -pthread -o beam beam.cpp; g++ -O2 -o out/rup rup.cpp
@@ -200,6 +254,14 @@ for n in 24 28 32 40; do for k in heavy4 heavy5; do python3 fam.py $k $n 60 1; d
 awk 'length($1)<=56' out/hv.open > out/hvs; ./rounds.sh out/hvs 300; python3 check.py < out/hvs.r
 for n in 19 20; do ./out/trees $n D | awk '{print $NF}' > out/d$n; ./chain2.sh $n; done                                   # all trees; 19: 10 min, 20: 80 min on 4 cores; counts in out/dN.done, out/dNb.log
 ./chain3.sh                                                                                                              # §6
+g++ -O3 -march=native -o out/gsize gsize.cpp; python3 trees.py 5 all | ./out/gsize 6 > out/g5; for n in $(seq 6 13); do ./out/gsize 6 < out/a$n > out/g$n; done   # §8; columns: tree nodes top gA gB lines; 13: 25 min on 4 cores
+for n in 6 7 8 9; do python3 gcheck.py < out/g$n; done; for n in 10 12; do python3 exact.py -alone < out/d$n | awk '{print $3}' | sort | uniq -c; done
+for n in 16 18; do ./out/trees $n D | awk '{print $NF}' > out/d$n; done; python3 -c "
+import random
+for n,k in ((14,400),(16,400),(18,200),(20,100)):
+    L=open(f'out/d{n}').read().split();random.Random(n).shuffle(L);open(f'out/q{n}','w').write('\\n'.join(L[:k])+'\\n')"
+for n in 14 16 18 20; do ./par.sh out/q$n 4 python3 exact.py -alone -solver glucose4 -t 300; awk '{print $3}' out/q$n.r | sort | uniq -c; done        # NO = needs a pair
+python3 gline.py out/f30.r out/f40.r out/f50.r out/e70.r out/e100.r
 ```
 
 The searches stop on a clock, so one run may leave a few more open. `show.py` prints a line bracket by bracket with the role of each leaf; `tune.py`, `tst.sh`, `cmp.sh` were used to set the finder's weights (`LOG=`, `FIXW=`).

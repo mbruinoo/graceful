@@ -25,3 +25,10 @@ E3 right: all found; the hard ones were not S(3,4,5,6,10) but a comb and the 45-
 E8 wrong at 32 nodes: 3 of 60 trees with five branches stay open there; at 40 nodes 26 of 120 are open, twice the tenth expected. All 240 trees at 24 and 28 nodes found, two only after 25 s and 30 s of a 300 s round.
 
 **E9. All trees on 19 and 20 nodes, every node of largest degree.** Expected: all found, the last few needing the long round. Result: right. 19 nodes: 508,427 pairs, 2 needed the 20 s round. 20 nodes: 1,319,530 pairs, 18 needed it. No line failed the check.
+
+**E10. Least group size g (helm's added measurement).** gB: any clean set of at most g leaves containing the leaf; gA: only leaves on the leaf's own node. Expected, all rooted trees to 13 nodes:
+gB = 1 for most pairs, gB = 2 for a share of a few percent that rises slowly with size; at a node of largest degree never 3 (that is PD). At other nodes, the pairs where the exact procedure says NO mostly have gB = 3.
+gA is worse: a few pairs at a node of largest degree have no line at all with sets on one node, because a leaf alone on its node has no partner there. Smallest tree needing 2: 6 or 7 nodes.
+
+**E10, result.** Wrong on the size of the share: a pair is needed by 25% of the pairs at 5 nodes and 56% at 13, about 70% at 18, not a few percent. Right that three is never needed at a node of largest degree.
+At other nodes right in kind: g = 3 from 8 nodes, g = 4 from 10. gA: wrong on "a few": about half the pairs at 13 nodes have no line with sets on one node. Smallest tree needing a pair: 5 nodes, not 6 or 7.
