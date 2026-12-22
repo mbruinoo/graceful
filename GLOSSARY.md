@@ -20,13 +20,14 @@ search from the definition, and the script checks the property it shows. What **
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
-[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) ·
-[Pair swap](#pair-swap)
+[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
+[Segment](#segment) · [Two at once](#two-at-once) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
-[Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) · [Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) ·
-[Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
+[Root-end lemma](#root-end-lemma) · [Cut rule](#cut-rule) · [Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) ·
+[Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) ·
+[Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
 
 **[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
 [PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
@@ -490,6 +491,45 @@ stays graceful ([`src/hub`](src/hub/WRITEUP.md)).
 
 ![inside out](figures/gloss_inside_out.png)
 
+## Slot set
+
+All the slots on which the root of a [branch](#branch) can stand, counted from the outside, in lines that have a [gap with every arc
+above it](#throat). A leaf has the slot set 0. The set says how deep a waiting node may be when the branch is put in
+([`src/e2e`](src/e2e/WRITEUP.md) §3).
+
+![the slots of a root](figures/e2e_slotset.png)
+
+## Full branch
+
+A branch whose root can stand on every slot of its side: its [slot set](#slot-set) is everything. The branch in the picture under
+[Slot set](#slot-set) is full. A full branch hung on the root of a full branch is full again when the sizes are balanced
+([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; argued, not refereed).
+
+![two full branches joined](figures/e2e_join.png)
+
+## Segment
+
+A branch with one deeper branch cut off at a node p. We keep two numbers for each line of it: the slot of the root b and the
+number of slots between p and the [throat](#throat). Segments are put together like links of a chain
+([`src/e2e`](src/e2e/WRITEUP.md) §3).
+
+![a segment and the same one inside out](figures/e2e_segment.png)
+
+## Two at once
+
+The last two branches of the root put in together, when neither would fit after the other. In the picture the legs of 7 and 9
+nodes go in together ([`src/e2e`](src/e2e/WRITEUP.md) §5; seen in small cases, no rule for all sizes yet).
+
+![two legs put in at once](figures/e2e_two.png)
+
+## Birth step
+
+A leaf becomes an [inner node](#inner-node): it gets its first leaf, or two or three leaves at once. The tree below has one inner node
+less. A few old edges (at most 3) may be re-placed; the rest only makes room. In the picture one edge is re-placed. Used to climb from
+one [skeleton](#skeleton) to the next bigger one ([`src/skel`](src/skel/WRITEUP.md)).
+
+![a leaf becomes an inner node](figures/skel_birth.png)
+
 ## Swap for a leg of 3
 
 Three leaves of the root, on the slots a, x − a and x − 2a, move to the top of the line. The slots and lengths they
@@ -609,6 +649,24 @@ throat of the first, joined at w: the result is graceful (**Classical**: Huang, 
 the big line exactly when it comes off its own part (**Proved**, README §29).
 
 ![the gluing lemma](figures/gloss_gluing_lemma.png)
+
+## Root-end lemma
+
+If the root v has only one [inner node](#inner-node) next to it, the root end of the tree can be cut off and glued back on. Lay v and the nodes after it, up
+to the first node w that branches, as a [zigzag](#zigzag); lay the branch at w, a smaller tree, with w on 0; slide it into the [throat](#throat)
+beside w. v stays on 0, and a leaf that comes off alone still does. A use of the [gluing lemma](#gluing-lemma); argued, not refereed
+([`src/skel`](src/skel/WRITEUP.md)).
+
+![the root end glued on](figures/skel_strip.png)
+
+## Cut rule
+
+A way to build a labelling that is ready for a new leaf out of two smaller ones. Cut the edge from a node w down to a node b. Lay the rest with the
+root on 0 and the [branch](#branch) at b by itself; slide the branch into the [gap with every arc above it](#throat). It fits when b is as many slots from the end of
+its line as there are slots between w and that gap. Both parts have a set of such numbers (see [slot set](#slot-set)); one common number is enough. Argued, not refereed
+([`src/skel`](src/skel/WRITEUP.md) §5).
+
+![a branch slides into the gap](figures/skel_cut.png)
 
 ## Path law
 

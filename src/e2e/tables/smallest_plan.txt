@@ -1,0 +1,39 @@
+== 16 nodes, 300 trees of each kind, 60 passes
+== 17 nodes, 300 trees of each kind, 60 passes
+A first leaf
+    1
+    (17, '((((())()()()()))((()()()()()))())', {'waiting': [['A first leaf', 6, 4]]})
+== 18 nodes, 300 trees of each kind, 60 passes
+A first leaf
+    3
+    (18, '((((())()()()()()))((()()()()()))())', {'waiting': [['A first leaf', 7, 5]]})
+    (18, '((((()))()()()()()()()()())(()())())', {'waiting': [['A first leaf', 11, 9]]})
+    (18, '(((()()())()()()()()()()()())(())())', {'waiting': [['A first leaf', 11, 9]]})
+== 19 nodes, 300 trees of each kind, 60 passes
+== 20 nodes, 300 trees of each kind, 60 passes
+A first leaf
+    1
+    (20, '(((((())()))()()()()()()()())()()()()())', {'waiting': [['A first leaf', 10, 8]]})
+== 21 nodes, 300 trees of each kind, 60 passes
+== 22 nodes, 300 trees of each kind, 60 passes
+A first leaf
+    2
+    (22, '(((((((())))))()()()()()()()()()()())(())())', {'waiting': [['A first leaf', 13, 11]]})
+    (22, '(((((())))()()()()()()()()()()())((())())())', {'waiting': [['A first leaf', 13, 11]]})
+== 23 nodes, 300 trees of each kind, 60 passes
+q too deep
+    2
+    (23, '(((((((((()))))))))((((((((()))))))))(((()))))', {'q': 'q', 't': 7, 'sizes': [4], 'far': 2, 'bare': True, 'waiting': 1})
+    (23, '((((((()))((()))))(((()))))(((((()))())))(()))', {'q': 'q', 't': 6, 'sizes': [2], 'far': 1, 'bare': True, 'waiting': 1})
+v too deep
+    1
+    (23, '((((((())))))((((()))))(((())))(((())))((())))', {'q': 'v', 't': 4, 'sizes': [4, 4, 5], 'far': 2, 'bare': True, 'waiting': 1})
+A first leaf
+    2
+    (23, '((((((((()))))))()()()()()()()()()())()()()())', {'waiting': [['A first leaf', 12, 10]]})
+    (23, '(((((()))()))((())()()()()()()()()()()()())())', {'waiting': [['A first leaf', 14, 12]]})
+== all trees, 14 and 15 nodes, 60 passes
+kind            n  trees  1 pass%   built%  missing
+all            14   9302    100.0    100.0  {'A more leaves': 1}   (0.0s)
+all            15  24976     99.1    100.0  {'q too deep': 1}   (0.0s)
+rules used (number of built trees that used them): {'last fill': 34168, 'clone1': 14979, 'fill': 7260, 'clone2': 658, 'tail': 140, 'tail pair': 135, 'gap': 73, 'nest': 3}

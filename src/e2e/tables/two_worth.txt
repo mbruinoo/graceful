@@ -1,0 +1,5 @@
+rnd26_12_all3 {'v, no order fits': 6, 'repaired by the last two at once': 5}
+rnd30_12_all3 {'v, no order fits': 2, 'repaired by the last two at once': 0}
+rnd50_12_all3 {'v, no order fits': 5, 'repaired by the last two at once': 5}
+rnd100_12_all3 {'q, no slot at all': 6, 'v, no order fits': 12, 'repaired by the last two at once': 11, 'v, crowd of leaves near': 1, 'v, slot sets do not meet': 2}
+rnd200_12_all3 {'q, no slot at all': 9, 'v, no order fits': 2, 'repaired by the last two at once': 2, 'v, slot sets do not meet': 3, 'v, crowd of leaves near': 1, 'q, crowd of leaves near': 4}

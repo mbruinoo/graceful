@@ -1,0 +1,1 @@
+O=src/skel/out; xargs -P 1 -I{} bash src/skel/rise.sh 3 $O/pool3.txt 60 {} < $O/all4.txt; cat $O/up4/*.txt | sort -u > $O/pool4d.txt; python3 src/skel/prove.py $O/pool4d.txt $O/c4d.txt 10 > $O/pr4d; BOX=5 xargs -P 2 -I{} bash src/skel/rise.sh 4 $O/pool4d.txt 150 {} < $O/all5.txt

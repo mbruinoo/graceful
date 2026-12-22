@@ -1,0 +1,12 @@
+kind            n  trees  1 pass%   built%  missing
+all             5      2    100.0    100.0  {}   (0.0s)
+all             6      5    100.0    100.0  {}   (0.0s)
+all             7     12    100.0    100.0  {}   (0.0s)
+all             8     30    100.0    100.0  {}   (0.0s)
+all             9     75    100.0    100.0  {}   (0.0s)
+all            10    194    100.0    100.0  {}   (0.0s)
+all            11    501    100.0    100.0  {}   (0.0s)
+all            12   1317    100.0    100.0  {}   (0.0s)
+all            13   3485     93.3    100.0  {}   (0.0s)
+all            14   9302     91.9    100.0  {}   (0.0s)
+rules used (number of built trees that used them): {'slots': 14923, 'held back': 986}

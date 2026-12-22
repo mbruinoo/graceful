@@ -23,6 +23,7 @@ Every saved row carries `run`, the folder and command that made it.
 | `opening_summary` | one tree's exact opening table, condensed | `class`, `by_size`: live/dead counts split by Q |
 | `mreach` | the lines reachable under a chain rule for one tree (may be split in `part`s) | `class`, `rule`, `lines` ("size:live:line;..."), `part`, `parts` |
 | `piece` | one piece taken out of the universal lines of one rooted tree (`src/pieces`) | `d` (moves back to the nearest smaller universal line), `marked` (tree, [ ] = the piece's dot or leaf), `piece` (leaf, star, branch, layer), `size`, `best` (none, graceful, buildable, universal), `universal_lines`, `of_them_good`, `larger`, `smaller` |
+| `exhaust` | one finished size of an exhaustive check (`src/exhaust`) | `what` (zero3: v of degree 3 or more on 0; zero2: degree 2; R; W3), `complete`, `trees`, `A` `B` `X` (rows of R by kind), `no_line`, `left` (the trees with no line), `steps` |
 | `universal` | one tree that has killed several rules; test any new rule on these first (`src/mine/kill.sh`) | `name`, `use` |
 
 New kinds are fine; add a row to this table when one is introduced.
