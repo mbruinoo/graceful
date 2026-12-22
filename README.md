@@ -6289,6 +6289,12 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 * **Fails:** "from 19 nodes on, the root of a branch with at most 3 edges per node reaches every slot balance
   allows, tails aside." Smallest counterexample, found by both referees independently, 19 nodes:
   `((()((()())(()())))(()((()())(()()))))`; balance allows slots 0, 2, …, 12; slots 2 and 10 are impossible.
+* Why the 19-node branch misses slots 2 and 10, by hand: with the root on slot 2 the balance rule pushes both
+  busy nodes of the root's side away from the outer end, so places 0 and 1 hold leaves; then the
+  [end lemma](GLOSSARY.md#end-lemma) joins one node of the other side to both leaves and to the root, and no child
+  of the root has two leaves. Written out in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, not
+  refereed, so not marked Proved). The same file tries a proof by taking away a
+  [corner leaf](GLOSSARY.md#corner-leaf) and records where it stops.
 * **Conjecture** (slots): for branches with at most 3 edges at every node there is a size from which the root
   reaches every slot the balance rule allows, except bare tails on a branch whose root cannot stand on slot 0.
   Evidence: every branch at 20 nodes (676,157) and 21 nodes (1,563,372); exceptions that are not tails at 16 to
