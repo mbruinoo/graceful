@@ -60,6 +60,9 @@ These come from the author's opening brief; treat them as standing.
   term to its heading (`…/GLOSSARY.md#root`) liberally: the first use in every reply at least, so a quick explainer
   is always one click away. When a new term or candidate appears, add its heading and picture there in the same
   commit. (Author, 22 Dec 2026.)
+* **The wording rules are for the interface with the author.** They bind replies, summaries, `GLOSSARY.md` and
+  the opening of each write-up. Between sessions, in working notes, code and the body of a write-up, use whatever
+  words and loose definitions help find a result; translate when reporting. (Author, 22 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
