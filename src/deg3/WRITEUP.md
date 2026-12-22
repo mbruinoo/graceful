@@ -89,6 +89,12 @@ then hold leaves (x's or depth-4 leaves). By the end lemma with k = 2, the node 
 joined to places 0, 1 and 2: two leaves and the root. A neighbour of r is a or a′, which has only one leaf (x).
 Contradiction. Slot 10 is the mirror (turn the line inside out). Odd slots fail balance already.
 
+**Relation to Shiue and Lu (2012, Ars Combin. 103).** Their prefix conditions look at the s shortest edges;
+by inside-out these are the s longest here. At slot 2 the three longest arcs form a single star at w, which
+their Lemma 2.6 (never two or more separate stars) does not forbid, and they do not form paths, so Lemma 2.3
+does not apply. What rules slot 2 out is the shape of the tree (w is a child of the root with only one leaf),
+not a prefix condition alone. Checked by reading the argument, not by computation.
+
 **What it needs.** `rigid19.py` drops the tree and keeps only degrees and sides: it then finds solutions at
 t = 2 (d-places (3, 11) and (4, 10), always with sums 0, 1, 2 in column 0). So the parent of the two corner leaves
 is what kills it. The same forcing tried on the next member of this family (three heavy nodes, 25 nodes) leaves room, so the
