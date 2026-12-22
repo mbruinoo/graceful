@@ -12,3 +12,6 @@ def comb(n,t,v):
 if sys.argv[1]=='gA':
     print(comb(8,2,2));print(comb(8,2,3));L=''.join(leg(l) for l in (3,4,5,6))
     print('('+L+leg(10)+')');print('('+L+leg(10)+'()())');print('('+L+leg(10,'()()')+')')
+if sys.argv[1]=='kill':                              # reads the "v y edges" lines of src/bigpar/killers.py
+    for l in sys.stdin:
+        w=l.split();print(canon([tuple(map(int,e.split('-'))) for e in w[2:]],int(w[0])))
