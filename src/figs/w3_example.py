@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws figures/w3_example.png: candidate W3 (README, ledger row 151) on one small tree.
 Usage: python3 src/figs/w3_example.py
-Finds by brute force a graceful line of the tree with the hub on slot 0 and a leaf, not on the hub,
+Finds by brute force a graceful line of the tree with the hub on slot 0 and a leaf, not on the root,
 that comes off alone (delete it, close the gap, still graceful), then draws tree, line and smaller line."""
 import itertools, matplotlib
 matplotlib.use("Agg")
@@ -40,8 +40,8 @@ for x, (px, py) in pos.items():
     a.scatter([px], [py], s=620, color=col, edgecolor=INK, lw=1.6, zorder=2)
     a.text(px, py, str(f[x]), ha="center", va="center", fontsize=13,
            color="white" if x in (hub, y) else INK, zorder=3)
-a.text(0.42, 0.12, "hub: three neighbours,\nnumbered 0", color=HUB, fontsize=10, va="bottom")
-a.text(pos[y][0]+0.3, pos[y][1], "a leaf,\nnot on the hub", color=LEAF, fontsize=10, va="center")
+a.text(0.42, 0.12, "root: the node numbered 0\n(a branch node: 3 neighbours)", color=HUB, fontsize=10, va="bottom")
+a.text(pos[y][0]+0.3, pos[y][1], "a leaf,\nnot on the root", color=LEAF, fontsize=10, va="center")
 a.set_title("The tree, numbered 0 to 6", fontsize=12, color=INK)
 a.set_xlim(-2, 2.6); a.set_ylim(-3.6, 1.0); a.axis("off")
 
@@ -65,7 +65,7 @@ line(ax[2], g, E2, n-2, None,
      "Take the green leaf off, close the gap:\narc lengths 1, 2, 3, 4, 5, each once")
 ax[1].text(3, -0.75, "graceful = every arc length appears exactly once", ha="center", fontsize=10, color=INK)
 ax[2].text(2.5, -0.75, "still graceful: the leaf \"comes off alone\"", ha="center", fontsize=10, color=LEAF)
-fig.suptitle("Candidate W3: with any node of 3 or more neighbours as hub on 0, some numbering lets a leaf come off alone",
+fig.suptitle("Candidate W3: with any node of 3 or more neighbours as root on 0, some numbering lets a leaf come off alone",
              fontsize=12.5, color=INK, y=1.0)
 fig.tight_layout()
 fig.savefig("figures/w3_example.png", dpi=160, bbox_inches="tight", facecolor="white")
