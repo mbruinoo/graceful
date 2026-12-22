@@ -15,22 +15,23 @@ def side(f,a2,a3):
         d=e
     un=lambda b:frozenset(i-O for i in range(b.bit_length()) if b>>i&1)
     x,y=un(d.get((a2,a3,0),0)),un(d.get((a2,a3,1),0)); return x|y,y
-for n in range(int(sys.argv[1]),int(sys.argv[2])+1):
-    c=emp=par=diff=noleaf=0; em=[]
-    for f in range(1,n):
-        g=n-f; ex,ey=n-1-f,n-1-g
-        for a3 in range(ex//2+1):
-            a2=ex-2*a3
-            if a2+a3>f: continue
-            for b3 in range(ey//2+1):
-                b2=ey-2*b3
-                if b2+b3>g: continue
-                c+=1; A,A1=side(f,a2,a3);B,B1=side(g,b2,b3)
-                e=not any(-x in B for x in A)
-                oneA={x for x,k in((1,f-a2-a3),(0,a2),(1,a3)) if k};oneB={x for x,k in((1,g-b2-b3),(0,b2),(1,b3)) if k}
-                pp=False
-                if len(oneA)==len(oneB)==1 and oneA!=oneB:
-                    m=f if oneA=={1} else g; pp=(m*(m-1)//2-n*(n-1)//2)%2!=0
-                emp+=e;par+=pp;diff+=e!=pp
-                if not e and not(any(-x in B for x in A1) or any(-x in B1 for x in A)): noleaf+=1
-    print(n,"degree data",c,"balance-empty",emp,"parity property",par,"differ",diff,"solvable but no inner leaf",noleaf,flush=True)
+if __name__=="__main__":
+  for n in range(int(sys.argv[1]),int(sys.argv[2])+1):
+      c=emp=par=diff=noleaf=0; em=[]
+      for f in range(1,n):
+          g=n-f; ex,ey=n-1-f,n-1-g
+          for a3 in range(ex//2+1):
+              a2=ex-2*a3
+              if a2+a3>f: continue
+              for b3 in range(ey//2+1):
+                  b2=ey-2*b3
+                  if b2+b3>g: continue
+                  c+=1; A,A1=side(f,a2,a3);B,B1=side(g,b2,b3)
+                  e=not any(-x in B for x in A)
+                  oneA={x for x,k in((1,f-a2-a3),(0,a2),(1,a3)) if k};oneB={x for x,k in((1,g-b2-b3),(0,b2),(1,b3)) if k}
+                  pp=False
+                  if len(oneA)==len(oneB)==1 and oneA!=oneB:
+                      m=f if oneA=={1} else g; pp=(m*(m-1)//2-n*(n-1)//2)%2!=0
+                  emp+=e;par+=pp;diff+=e!=pp
+                  if not e and not(any(-x in B for x in A1) or any(-x in B1 for x in A)): noleaf+=1
+      print(n,"degree data",c,"balance-empty",emp,"parity property",par,"differ",diff,"solvable but no inner leaf",noleaf,flush=True)
