@@ -24,3 +24,13 @@ Found (4, first pass, exact search, rings to 5 letters and 18 nodes): letters "a
 The guess "K any, L <= 1 closes" needs longer rings for the words with armless nodes.
 
 **5. More letters.** Guess: K any with exactly one arm of 1 or 2 leaves closes with rings to 5; K any and L any does not at any ring length.
+Found (5): "L = 1 or 2, K any" not closed with rings to 4 (random dead words, not a no); K any and L any: far from closed. A single leg of 2 among leafy nodes: 3 letters impossible outright (diameter 4, no such line, exact for K <= 4), 4 letters always possible (K <= 3), but with clean sets of 2-3 leaves shared between nodes, which the "one clean leaf" classes cannot use.
+
+**6. Real cones.** Closure test: a finite set H of depths; from every s in H and every pattern of R arms, every tuple of leaf numbers lies in a cone of some prefix ring s>t with t in H.
+Guess: H = {0} suffices for "K any, arm none or 1 leaf" with R = 4 or 5.
+Found (6): far better than guessed. H = {0} is enough. "Arm of 1 or 2 leaves at every spine node, any K": closed on the grid K <= 5 with rings to 6 letters (exact to 17 nodes, then random search aimed at the holes). "Arm none or 1" with bare nodes allowed cannot close with H = {0}: a leg of 2 and then bare nodes for ever is a path and the depth law keeps it off depth 0. So nodes with nothing at all are left out for now; "no arm" is "arm with 0 leaves" and K counts the other leaves.
+
+**7.** Guess: arms of 0, 1, 2 leaves close with 6 letters; 0..3 too, with more time; arms of any size do not.
+Found (7): "arms 0 or 1" closes on the grid with 7 letters; "1 or 2" with 6. z3 for ALL numbers: 60 of 64 and 112 of 128 patterns proved, the rest have holes on rays such as arms 1,2,2,2,2 with K = (0, big, 0, 0, 0). Exact: with 5 letters no clean set grows K2 alone there.
+
+**8. Chains.** Short rings s>t for all s, t <= 6 (3 letters), chained through middle depths, holes named by z3. Guess: this fills the rays.

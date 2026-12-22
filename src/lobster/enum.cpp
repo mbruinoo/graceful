@@ -15,6 +15,7 @@ void leaf(){cnt++; vector<int> lv;for(int v=0;v<m;v++)if(tp[v]>=2){ if(S>=0&&sid
   function<void(int)> rec=[&](int i){ if(D.size()){ bool ok=true; for(int v=1;v<m&&ok;v++){int u=par[v];int len=at[u]+at[v]-1;int c=0,r=0;for(int d:D){int o=side_[d]==side_[u]?u:v; if(at[d]<at[o])c++; if(at[d]+at[par[d]]-1<len)r++;} ok=c==r;} if(ok){vector<int>w(G,0);for(int d:D)w[grp[d]]++;vs.insert(w);} }
     if((int)D.size()==maxset)return; for(int j=i;j<q;j++){D.push_back(lv[j]);rec(j+1);D.pop_back();}};
   rec(0); vector<vector<int>> M(vs.begin(),vs.end()); int r=rankv(M); hist[r]++;
+  if(mode=='u'){int I=atoi(getenv("PURE"));static set<vector<int>>sn;for(auto&w:vs){bool p=w[I]>0;for(int j=0;j<G;j++)if(j!=I&&w[j])p=false;if(p&&sn.insert(w).second){printf("pure %d after %lld lines %lld nodes\n",w[I],cnt,nodes);fflush(stdout);}}return;}
   if(!ex.count(r)||mode=='p'){ string s; for(int sd=0;sd<2;sd++){ s+=sd?" | ":""; int N=sd?nb:na; for(int i=1;i<=N;i++){int v=pos[sd][i]; char b[16]; static const char*nm[]={"x","y","k","l"}; sprintf(b,"%s%d ",nm[tp[v]],tp[v]==0||tp[v]==1?cls[0][v]:grp[v]/2+1); s+=b;} }
     s+=" :"; for(auto&w:M){s+=" ("; for(int x:w)s+=to_string(x);s+=")";} if(mode=='p'){ if(r==G)puts(s.c_str()); } else ex[r]=s; }
 }

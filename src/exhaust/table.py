@@ -41,7 +41,9 @@ def opens(f): return sorted(set(l.strip() for l in open(f) if l.strip()))
 rows=[]
 def out(what,n,**k): rows.append(dict(what=what,n=n,**k))
 for f in glob.glob("out/*.ck"):
-    b=os.path.basename(f)[:-3];B=read(f);op=opens(f[:-3]+".open");S=[int(sum(x)) for x in zip(*B.values())]
+    b=os.path.basename(f)[:-3];B=read(f)
+    if not B: continue
+    op=opens(f[:-3]+".open");S=[int(sum(x)) for x in zip(*B.values())]
     m=re.match(r"z(\d+)_(\d+)_(\d+)$",b)
     if m:
         n,d0,d1=map(int,m.groups());full=S[0]+1==r[n] or S[0]==r[n]

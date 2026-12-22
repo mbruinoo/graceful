@@ -79,3 +79,10 @@ Guess: a bounded number, about 6, whatever the size; then finitely many formulas
 Found (run 11): 3 or 4 breaks for most cases at M = 10, 13, 16; more than 4 for 0, 11 and 31 cases, mostly small a or t near M - 2. M = 20 was stopped at 90 seconds. Bounded or not: not settled.
 
 Found (run 7 and the final builder): 100 nodes 87 to 100 % (guess about right, legs-only and lobsters lower); 200 nodes 70 to 100 % (guess 85 %). At 15 nodes everything is built.
+
+## Run 12: classical gluing alone (glue.py), asked for by the helm: the same trees, pieces of at most 13 nodes by search
+
+Two trees glued at nodes on 0, one with a throat (Huang, Kotzig, Rosa 1982). v leaves 0 unless the gluing is done deeper than v.
+Guess at 100 nodes: graceful with v anywhere: caterpillar-like 60 %, uniform 5 %, lobsters 10 %, others 5 to 20 %. With v on 0: about half of that. At 200: near 0 but for caterpillars.
+
+Found (run 12): v anywhere at 100 nodes: caterpillar-like 100 % (guess 60, too low), lobsters 35 (guess 10), uniform, thin and legs-only 0 (guess too high). v on 0: 0 to 12 %. At 200 only caterpillar-like and a few lobsters: as guessed.
