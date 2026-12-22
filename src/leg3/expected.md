@@ -35,3 +35,7 @@ Part 2 (the map), written before any computation, by hand.
    drop for a leg of 4 at deg v = 3 beyond 15 nodes.
 16. Counts for v with 2 leaves and a bare path, p next to v: 4, 8, 17 at 8, 11, 14 nodes against 9, 34 at 10, 13 and 19, 90 at 12, 15. So I expect a drop for a leg
    of 4 (16 to 20 nodes) and of 5 (15 to 20 nodes) at deg v = 3: the observation FAILS for legs of 4 and 5. Legs of 3 keep the residue mod 3 and may survive.
+17. BRANCH SWAP (v without leaves). Frozen line except: one child u of v moves with its whole branch, slots of the branch chosen anew, the leg of 3 anywhere free.
+   Expect: with the smallest branch of v (2 or 3 nodes) free to move, most cases at deg v = 3, 4 without leaves on v have a line that works; share of lines small.
+18. TWO LEAVES ON TWO NODES: q1 on x1 > x2 = slot of q2, same parity: leaf of q1 on (x1-x2)/2, leaf of q2 on (x1+x2)/2. Keeps gap g iff g > x1 or (x1-x2)/2 < g <= x2. 0 wrong.
+19. PAIRS OF RIGID PIECES under two high nodes: leaf + leaf works at same parity; I expect leaf + leg of 2 and two legs of 2 to keep a gap below both nodes for most pairs of slots.

@@ -54,10 +54,13 @@ The leaves gave up lengths 1, 5, 4. The leg uses 6-1, 1-5, 5-4, which are 5, 4, 
 | leg of 2 | x/2, x/4 or x/3, 2x/3 | at most 2 | **never** | always |
 | **leg of 3** | **a, x − a, x − 2a** | about x/2 | **when a < g ≤ x − 2a** | always |
 | two leaves | a, x − a | about x/2 | when a < g ≤ x − a | always |
+| one leaf on q₁ (slot x₁) and one on q₂ (slot x₂ < x₁) | (x₁ − x₂)/2 and (x₁ + x₂)/2 | 1, if x₁ and x₂ have the same parity | when (x₁ − x₂)/2 < g ≤ x₂ | when g > x₁ |
 
 *Leg of 3.* The brackets have lengths x − a, x − 2a, a. *All slots below g:* no bracket is over g and all are shorter than g. *x ≥ g:* the bracket of length a joins x − a and x − 2a. If a ≥ g then no new bracket is over g, though a is long. So a < g. Then the first bracket is over g and must be long: x − a ≥ g. Then the second is over g too: x − 2a ≥ g. Then the third is not over g and is short, as wanted.
 
 *One leaf.* The new bracket has the length of its slot s, so |x − s| = s and s = x/2. If x ≥ g it is over g exactly when s < g, the wrong way round.
+
+*Two leaves on two nodes.* The leaf of q₁ gets the length (x₁ + x₂)/2 and the leaf of q₂ the length (x₁ − x₂)/2: each uses the slot of the other. For the gap, the same argument as for a leg of 3. So two single leaves, each of which alone would spoil a gap below, can be hung together. (3,680 swaps and 19,883 gap tests, 0 wrong: `twoleaf.py`.)
 
 *Leg of 2.* Trying the two orders gives only the slots listed. If x ≥ g, the number of new slots at or above g must equal the number of new brackets over g. That leaves only "first node above, second below". The bracket over g is then the one between them, and it would need the length of the higher slot, which is impossible.
 
@@ -96,7 +99,7 @@ Every (T′, v, p, q) with T′ from 5 nodes up and at most 15 nodes in all (`al
 
 * **Observation:** no drop at deg v ≥ 3, largest degree or not. No parity rule shows for legs of 3 and more.
 * **Fails** at degree 2 (5 nodes, a leg of 3, 2 lines to 1) and at degree 1.
-* *Positive stays positive:* for legs of 3 to 7 it fails only at deg v = 1, in 4 cases, all from one tree. v has one child p, p has one child, and that child has six leaves. A leg of 3 on v itself takes the count from 1 to 0. The other three cases have extra nodes between v and p.
+* *Positive stays positive:* for legs of 3 to 7 it fails only at deg v = 1, in 4 cases, all from one tree. v has one child p, p has one child, and that child has six leaves. A leg of 3 on v itself, the parent of p, takes the count from 1 to 0. The other three cases have one to three extra nodes above, with the leg still on the parent of p.
 * For deg v ≥ 4, "positive stays positive" adds nothing new in this range: there every p is ready anyway ([`src/count` §1](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/count/WRITEUP.md)).
 
 **Where it will probably break.** Let v have j leaves and one bare path, with p the first node of the path. Exact counts of ready lines (`pathcount.cpp`):
@@ -169,7 +172,7 @@ A line has few usable gaps, so one line cannot serve all q. *Taken over all line
 
 **Swap on small trees.** Some line of T′ allows the swap in 1,203 of 31,963 cases at 11 nodes and deg v ≥ 3, and in none of the 4,302 cases without a leaf on v.
 
-**Why "leave the rest alone" cannot work without leaves on v.** If q ≠ v and the unmoved nodes keep their slots, the new longest bracket, of length N + 3, must run from v to slot N + 3. The new nodes are not next to v, so an old child of v has to move there, with everything that hangs on it. If that child is a leaf this is the swap. If not, its whole branch changes.
+**Why "leave the rest alone" fails without leaves on v.** The new line has brackets of lengths N + 1, N + 2 and N + 3. All three run between slots 0, 1, 2 and the top three slots N + 1, N + 2, N + 3; there is no other room. So nodes have to change at both ends, wherever q is. The longest one runs from v to slot N + 3, so (for q ≠ v) an old child of v must move there with everything that hangs on it. With leaves on v this is easy, because v itself takes all three. Without them, one moved branch is seldom enough. I let one branch of v (up to 3 nodes) be laid anew together with the leg, all other nodes fixed. At deg v ≥ 3 with no leaf on v, no line works in 229 of 283 cases at 9 nodes and 928 of 1,143 at 10 (`branch.cpp`). This is a dead end.
 
 **My reading of the observation.** The counts grow: a leg of 3 multiplies R by 24 to 31 in the median (T′ on 11 and 12 nodes, deg v ≥ 3). A drop needs a family in which one size class stays small. For legs of 4 such a family exists (§2). For legs of 3 I know of none at degree 3, and no reason why there is none.
 
@@ -188,8 +191,8 @@ A line has few usable gaps, so one line cannot serve all q. *Taken over all line
 So even the full statement would leave infinitely many trees: those whose bare legs all have 1 or 2 nodes (or end in p). It turns every bare leg into one of 0, 1 or 2 nodes, and no more. Single leaves away from v and p, and legs of 2, stay the real problem. The swap shows why they are different: a leaf needs its slot at x/2, and never keeps a gap below q.
 
 **Worth trying next.**
-1. *Two single leaves at once.* The swap for one leaf at q₁ (slot x₁) and one at q₂ (slot x₂) has the solution (x₁ + x₂)/2 and (x₁ − x₂)/2, so it needs only the same parity. Two rigid pieces can free each other.
-2. *A child of v with a small branch in place of a leaf of v.* When such a child moves to the top its own brackets change by known amounts. That is the first case the swap does not cover.
+1. *Pieces that free each other.* Two pieces on two nodes, both above gap g, all pairs of slots with the higher one on 17 to 24 and the lower on 12 or more (68 pairs, `rigid.py`): two leaves keep a gap in 32 pairs, a leaf and a leg of 2 in 36 or 33, **two legs of 2 in none**, although 61 pairs have a swap. In a leaf-rich line this decides which trees can be made ready at every p.
+2. *A map that changes both ends and renumbers in between.* INSERT with one leaf moved nearly always has a solution on small trees, but its share must be watched on longer lines first.
 3. *The path family of §2 at degree 3*, to see whether a leg of 4 really loses, and why the size modulo 3 matters.
 
 ## 6. Expected and found
@@ -203,6 +206,8 @@ So even the full statement would leave infinitely many trees: those whose bare l
 | swap applies to under a third of ready lines | right, far under |
 | INSERT serves nearly every case at deg v ≥ 3 | right only over all lines together |
 | INSERT with one leaf moved leaves no case from 8 nodes on | wrong: 4 of 870 at 8 nodes, 8 of 2,966 at 9 |
+| laying one small branch of v anew works in most cases without leaves on v | wrong: in under a fifth |
+| two legs of 2, or a leaf and a leg of 2, keep a gap for most pairs of slots | wrong: none, and about half |
 | greatest slot in Theorem A a small multiple of k | right for small k; up to 90 k for long paths |
 | a leg of 4 or 5 drops in the path family by 20 nodes at degree 3 | wrong: 368 to 1,495 and 90 to 1,495; the trend still points that way |
 
@@ -210,11 +215,11 @@ So even the full statement would leave infinitely many trees: those whose bare l
 
 ```sh
 cd src/count; mkdir -p out; g++ -O3 -march=native -fopenmp -w -o out/rows rows.cpp; for n in 5 6 7 8 9 10 11 12 13 14 15; do out/rows $n > out/r$n; done
-cd ../leg3; mkdir -p out; for p in ins share move1 freedom pathcount; do g++ -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done
+cd ../leg3; mkdir -p out; for p in ins share move1 branch freedom pathcount; do g++ -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done
 sh all.sh; python3 legs.py 11 3; python3 example.py
 python3 swapcheck.py 1 300; python3 swapcheck.py 7 1500; python3 iter.py 1 150; python3 iter.py 2 150
 python3 build.py 1 300 1 12; python3 build.py 5 300 1 12; python3 build.py 2 40 20 60; python3 build.py 3 3 150 300; python3 readyrich.py 1 1000 10; python3 readyrich.py 2 150 40
 out/ins 8 3; out/ins 9 3; out/ins 10 3; out/ins 11 3; out/move1 8 3; out/move1 9 3; out/share 24 60 1; python3 pat.py 9 3
-out/freedom 3 9 10 11 12 23 24 35 36; out/pathcount 1 14 15 16 17 18 19 20 21 22; out/pathcount 2 14 15 16 17 18 19 20 21 22 23
+python3 twoleaf.py 1 400; python3 rigid.py 24; out/branch 9 3 3; out/branch 10 3 3; out/freedom 3 9 10 11 12 23 24 35 36; out/pathcount 1 14 15 16 17 18 19 20 21 22; out/pathcount 2 14 15 16 17 18 19 20 21 22 23
 python3 remain.py 14 4
 ```
