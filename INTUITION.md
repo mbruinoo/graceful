@@ -65,20 +65,20 @@ Plus a method: keep it visual, and keep to arguments a person can follow.
 
 ## A later way of presenting it: draw the edges to scale
 
-Added 22 Dec 2026. The author's explainer ([`tools/relay/explain.html`](tools/relay/explain.html)) opens with a
-shortest-path question: with distances written on the edges the answer is hard to see; with the edges drawn to
-scale it can be seen at a glance. The same move is then applied to graceful labelling: put the nodes on a line,
-so that an edge's label is the distance between its two nodes. The author's words, as relayed by the session
-that built the explainer:
+*Added 22 Dec 2026, in the author's words as tidied at their request.*
 
-> becomes a lot easier if you assign distances to things
+A problem on a graph becomes much easier once you assign distances to edges. Take a shortest-path question.
+With the distances written as numbers on the edges, the answer is hard to see. Draw the edges to scale, so that
+each edge is as long as its number, and the shortest path can be seen intuitively.
 
-And the author's caveat on where this belongs in the story, in their own words (22 Dec 2026):
+Graceful labelling takes the same step. Put the nodes on a line, and an edge's label is simply the distance
+between its two nodes.
 
-> Dijkstra (sp?) isnt how i initially was inspired to do this, but the geometric piece is
+A note on where this sits in the story. Dijkstra's shortest-path problem is not what first inspired the idea; it
+is a clear way of presenting it. The geometric step, drawing a label as a length, is part of the original
+inspiration.
 
-So the shortest-path example is a way of presenting the idea, not its origin; the geometric step (a label drawn
-as a length) is part of the original inspiration.
+*The explainer that uses this presentation is [`tools/relay/explain.html`](tools/relay/explain.html).*
 
 ## A note on the name "starfish"
 
