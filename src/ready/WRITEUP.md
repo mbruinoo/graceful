@@ -4,16 +4,47 @@
 
 **What was found.**
 
-1. **One line settles whole families of trees, with several big nodes growing at once.** Doubling clean sets in place ([clone lemma](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md), README §29, **Proved**) keeps a line ready at p. So one line gives a [cone](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#leaf-cone) of leaf numbers, and R for *all* trees with a given [skeleton](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#skeleton) can become a finite check. (§1)
+1. **One line settles whole families of trees, with several big nodes growing at once.** Take leaves that can be lifted out together and leave a graceful line. A copy can then be put beside each of them ([clone lemma](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md), README §29, **Proved**) and the line stays ready for the new leaf at p. This can be repeated for ever. So one line gives a [cone](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#leaf-cone) of leaf numbers, and R for *all* trees with a given [skeleton](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#skeleton) can become a finite check. (§1)
 2. **With it, R holds for every tree T′ with at most 5 inner nodes, whatever the numbers of leaves.** *Computer-assisted, not refereed*: 824 lines, each checked from the definition, and a proof by z3 that their cones leave nothing out. With 6 inner nodes 43 of 75 skeletons are settled the same way. (§2)
 3. **One step back is always a leaf or a pair.** For T′ on 12 to 15 nodes every row (T′, v, p) has a ready line from which a leaf or a pair can be lifted so that the smaller line is still ready at p. Exception at each size: the one row with no smaller legal tree. **Observation**, all 227,555 rows. On 6 to 11 nodes 15 more rows fail. (§3)
-4. **A leaf alone is not enough, for ever.** In `((A)[()]())` no single leaf can be the step, for any size of A (argued). A pair on A always works (argued, three lines by hand). (§4)
-5. **As a tower, the unlock is 3 arcs.** Build up with p fixed, always ready: with leaves and pairs only, 977 of 5,829 rows at 12 nodes are out of reach; with at most 3 arcs re-numbered at each step none is lost to 13 nodes; with 2 arcs a few are lost at each size. **Observation.** (§5)
-6. **Dead end:** "any ready line of the smaller tree will do". The number of arcs to change then grows with the size, to 9 at 13 nodes. (§5)
+4. **A leaf alone is not enough, for ever.** In `((A)[()]())` no single leaf can be the step, for any size of A (argued). A pair on A always works (argued, two lines by hand). (§4)
+5. **Building up from the smallest trees, changing 3 edges at a time is enough so far.** Every line on the way must be ready at p. If only leaves and pairs are put in, 977 of 5,829 rows at 12 nodes are out of reach; if at most 3 edges may also change at each step, none is lost to 13 nodes; with 2 edges a few are lost at each size. **Observation.** (§5)
+6. **Dead end:** "any ready line of the smaller tree will do". The number of edges to change then grows with the size, to 9 at 13 nodes. (§5)
 
 **Not found:** a proof of R for all trees. The cones remove the number of leaves from the problem, not the shape of the skeleton. That is the same limit as in [`src/f2`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/f2/WRITEUP.md) (its hypothesis SS₃), where cones of this kind were first used for two stars. No literature search was made; no claim of novelty.
 
-**Words.** T = T′ + y, y the new leaf, p its node. A *row* is (T′, v, p) with deg v ≥ 3 and p an inner node of T′, p ≠ v. A line of T′ is ready at p exactly when y comes off alone from the line of T with y put in. In tree names v is outermost, `[ ]` is p, and a number after a bracket is the number of leaves: `(1(3)[1])` is v with 1 leaf, a node with 3 leaves, and p with 1 leaf. A smaller tree is *legal* if v keeps degree 3 and p stays an inner node, so that R speaks about it.
+## Words
+
+The examples use the line of §1: v on 0, h on 6 with leaves on 1 and 5, a leaf of v on 2, p on 7 with leaves on 3 and 4. The leaf on 4 is y.
+
+| handle | plain meaning | small example |
+|---|---|---|
+| T′, y, T | T′ is the tree we have, y the new leaf, T the tree with y put in | T′ has 7 nodes, T has 8 |
+| v, p | v: the root, on slot 0, with 3 or more neighbours in T′. p: the node that gets the new leaf | v on 0, p on 7 |
+| inner node | a node that is not a leaf | v, h and p |
+| line | a graceful labelling of a tree, drawn: nodes on the number line, one edge of each length | edges 0–7, 0–6, 1–6, 3–7, 4–7, 0–2, 5–6: lengths 7 to 1 |
+| slot, arc | a place on the number line; an edge drawn above it | slot 4; the arc 4–7 has length 3 |
+| comes off alone | take the leaf and its edge out, close the empty slot, move nothing else: the rest is still graceful. The same as: every longer edge has the leaf under it, no shorter one has | y on 4: the edges of length 7, 6, 5, 4 have slot 4 under them, those of length 2 and 1 do not |
+| ready at p | a line of T′ in which a new leaf can be put in at p, moving nothing else | take y out: 0–6, 0–5, 1–5, 3–6, 0–2, 4–5 is ready at p, now on 6 |
+| clean set, clean pair | leaves that come off together, the slots closed, and leave a graceful line | leaves 1 and 5 of h |
+| doubling | put a copy beside every leaf of a clean set, on the side away from its node | h goes from 2 leaves to 4, then 6 |
+| row | one question for R: a tree T′ with v and p chosen | `(1(2)[1])` |
+| tree name `(1(3)[1])` | v outermost, `[ ]` is p, a number after a bracket is that node's number of leaves. In a name without numbers, as in §3, `()` is a leaf; in a skeleton it is an inner node | v with 1 leaf, a node with 3 leaves, p with 1 leaf |
+| skeleton | the tree without its leaves, v and p marked | `(()[])`: v joined to h and to p |
+| cone | all leaf numbers that one line reaches by doubling | h with 2, 4, 6, … leaves |
+| direction | what one doubling adds to the leaf numbers of the big nodes. In `tri.py` it is halved | (1, 1): one leaf more on each of two nodes |
+| ray, place | a place is one choice of leaf numbers; a ray is places in a row going on for ever | (29, 31, 46), (31, 33, 50), … |
+| settled | the cones of finitely many lines contain all leaf numbers of the skeleton, so R holds for all its trees | all 39 skeletons to 5 nodes |
+| big node, hub | a node with many leaves | A in `((A)[()]())` |
+| legal | a smaller tree that R still speaks about: v keeps 3 neighbours, p stays an inner node | in `(1(2)[1])` the leaf of p may not go: p would be a leaf |
+| step | what is lifted out to come to a smaller tree: a leaf, a pair, a leg | the pair {1, 5} |
+| pair | two leaves, of one node or of two nodes | leaves 1 and 5 of h |
+| leg of 2 | a bare path of 2 nodes hanging at a node | `(())` hanging at v |
+| base row | the one row of each size with no legal smaller tree | v with two leaves and a bare leg, p next to its end |
+| re-numbering, k arcs change | the smaller line is changed as well: k of its edges get other ends | k = 3: three edges |
+| gap (§5 only) | the number of edges that differ between the line we want and the line we were given | 0: nothing moves |
+| tower | building up from the base rows one step at a time, p fixed, every line on the way ready at p | §5 |
+| one piece | all ready lines of a row can be reached from each other by small changes | §5 |
 
 ## 1. Cones: a worked example
 
@@ -26,8 +57,8 @@ Left: `(1(2)[1])` with y. v is on 0, h on 6 with leaves 1 and 5, p on 7 with lea
  length    7    6    5    4    3    2    1
 ```
 
-* y (length 3) comes off alone: 7, 6, 5, 4 pass over slot 4; 2 and 1 do not.
-* The pair {1, 5} of h is clean: 7 and 6 pass over both slots, 5, 4, 3, 2 over exactly one, 1 over none.
+* y (length 3) comes off alone: the edges of length 7, 6, 5, 4 have slot 4 under them; those of length 2 and 1 do not.
+* The pair {1, 5} of h is clean: the edges of length 7 and 6 have both slots under them, those of length 5, 4, 3, 2 exactly one, the edge of length 1 none.
 
 Put a copy beside each of the two, away from h. All arcs move up in order, and y is still alone. h now has 4 leaves. Repeat: 6, 8, 10, …
 
