@@ -98,7 +98,7 @@ The count for all a, b that comes out of this argument agrees with a direct coun
 
 **Fewest ready lines** (R, p not a leaf): one line in `(()()[(B9)])`, `(B4[(B7)])`, `((B8)(())[()])` at 14 nodes of T′. The first two are the shape above with u = p; the third is the one-line family of [`src/w3` §5](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/WRITEUP.md). So for the proof search: v with few leaves, a bare node or a short leg, and **one big hub two steps away**.
 
-**Hard to find is something else.** The trees that cost the searcher most have two or three branch nodes above each other and small stars everywhere, such as `(((((()())B5)()))([]()())()())` at 19 nodes. They have many lines, but few of the kind the quick search tries.
+**Hard to find is something else.** The trees that cost the searcher most have two or three branch nodes above each other and small stars everywhere, such as `(((((()())B5)()))([]()())()())` at 19 nodes. They are not the scarce ones: the slowest tree for W3 at 16 nodes, `((((()())())()())(B3)()())`, has 8,978 labellings with v on 0 if symmetric copies count apart (`out/exact 20000000000 count`). It has 48 symmetries, so at least 187 different ones.
 
 ## 6. How it was done, and why to trust it
 
@@ -106,7 +106,7 @@ The count for all a, b that comes out of this argument agrees with a direct coun
 * **Quick search.** Longest edge first, always joined to what is placed. The next edge is chosen at random, leaves first; short tries, then start again. This settles nearly all.
 * **Complete search** for the rest: every edge may go anywhere. It says "no line" only when nothing is left to try. It agrees with `rows.cpp`, which goes through all labellings, on every rooted tree with 5 to 12 nodes.
 * **Every line** is tested by [`check.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/exhaust/check.cpp), which shares no code with the search. A wrong line would stop the run. None did.
-* **Not done:** no second person has read this. The lines are not stored, only the counts; a run makes the same lines again (fixed random numbers).
+* **Not done:** no second person has read this. The lines are not stored, only the counts; a run makes the same lines again (fixed random numbers). The zeros at degree 2 and in R\* rest on the complete search and, for each one, on a second method (arithmetic or `find.cpp`).
 
 ## 7. What is in print
 

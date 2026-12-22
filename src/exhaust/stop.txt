@@ -1,1 +1,1 @@
-the runs are still going; larger sizes will be added.
+after about three hours, by choice, not at a wall. Each further node costs about three times as much: root on 0 at 27 nodes would take over three hours by itself, R\* at T′ = 21 about 50 minutes, W3 at 22 about 7 minutes. Degree 2 was not run at 26 nodes. The run at 26 nodes was stopped once by a time limit and went on from its checkpoint; its time is from start to end.

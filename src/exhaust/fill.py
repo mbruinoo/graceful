@@ -12,6 +12,9 @@ for l in open("out/log"):
     if q[0]=="n": k=("zero"+q[3][0],int(q[1]))
     elif q[0] in "RW": k=("R" if q[0]=="R" else "W3",int(q[2]))
     if k: wall[k]=float(q[-1])
+import os
+st=lambda f:os.stat(f)
+if ('zero3',26) in wall: wall['zero3',26]=st('out/z26_3_99.ck').st_mtime-st('out/z25_2_2.ck').st_mtime   # run in two parts: from the end of the step before to its own end
 def t(s): return "%.0f s"%s if s<100 else "%.0f min"%(s/60)
 def code(t): return "`"+re.sub(r'(?:\(\)){3,}',lambda m:"B%d"%(len(m.group(0))//2),t.split()[0])+"`"
 tm=open("writeup.tmpl").read()
