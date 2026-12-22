@@ -2,7 +2,7 @@
 
 **No false step and no open gap in either argument.** Two small repairs are written out below, and several constants can be improved.
 Argument (B) is the stronger one: argument (A) §2 follows from it in every case, so "a multiple of log log n" can be replaced by "a multiple of log n".
-The linear-program NOs are sound. I rebuilt the ones at 148 and 149 nodes with my own program, and closed the sizes left open: **every path on 329 or more nodes fails bound 5, for every position of v.**
+The linear-program NOs are sound. I rebuilt the ones at 148 and 149 nodes with my own program, and closed the sizes left open: **every path on 148 or more nodes fails bound 5, for every position of v.**
 
 Under review: [cycle_B](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/cycle_B.md) §2 and §4, [cycle_A](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/cycle_A.md) §2 to §4. Setting: [README §30](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md), [WRITEUP §1](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdstep/WRITEUP.md). Own code: [`work_growth_C/`](https://github.com/mbruinoo/graceful/tree/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C).
 
@@ -46,7 +46,7 @@ At those sizes the least possible K is between ½ log₂ n − 2.3 and log₂ n 
 | 2 | .1640 n − 2.23 | 10 nodes | 16 | 57 |
 | 3 | .0585 n − 2.26 | 20 | 38 | 162 |
 | 4 | .0150 n − 2.69 | 51 | 150 | 644 |
-| 5 | .0041 n − 2.74 | **329** | **645** | 2,252 |
+| 5 | .0041 n − 2.74 | **148** | **645** | 2,252 |
 
 The path column holds for every larger size too (§3). cycle_A had 41, 120, 508 and 1,867 in the "3 leaves" column. The sizes are where this method starts to say NO, not the smallest counterexamples.
 
@@ -128,7 +128,7 @@ That gives the leaf rule. cycle_A also counted the two ends |g(1)| and |g(B)|, w
 | cycle_A's file at 148 nodes, cycle_B's at 149 and 151, and its bounds 2 to 4 | [`brute5.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/brute5.cpp): plain nested loops over all closed walks, 10¹⁰ of them at 148 nodes | all correct |
 | 148 and 149 nodes from nothing | [`ownlp.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/ownlp.py), my own program, gives [`k5_n148`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/cert/k5_n148.txt), [`k5_n149`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/cert/k5_n149.txt); then `brute5` | **NO** at both; children too many at least .00254 and .01049 (floating-point optimum .00262, .01056) |
 | 147 nodes | `ownlp.py`, floating point | the relaxation is feasible: this method says nothing there |
-| every path size from 20 to 23 (bound 3), 51 to 130 (bound 4), 148 to 271 (sizes up to 328 still running) (bound 5) | [`sweep.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/sweep.py): own certificate for each size, tested in whole numbers by separate code | **NO** at every one |
+| every path size from 20 to 23 (bound 3), 51 to 130 (bound 4), 150 to 328 (bound 5) | [`sweep.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/sweep.py): own certificate for each size, tested in whole numbers by separate code; five of them also by `brute5` | **NO** at every one |
 | larger sizes: from 11, 24, 131, 329 nodes for bounds 2, 3, 4, 5 | cycle_A's four block certificates, [`allsizes.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/allsizes.py), exact | correct |
 | bound 6 at 513 nodes; three legs, v the centre: bound 3 at 33, bound 4 at 101 nodes | [`extra.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_growth_C/extra.py), exact | correct |
 | the relaxation against the truth | least leaves over all graceful lines on 5 to 11 nodes, bounds 1, 2, 3 | relaxation never above the truth; equal for bound 1 |
@@ -153,7 +153,7 @@ That gives the leaf rule. cycle_A also counted the two ends |g(1)| and |g(B)|, w
 ## 5. Suggested wording for README §30
 
 * Replace the log log n and ".0041 n − 4.7" lines by the theorem above and the table under it.
-* C5 fails on **every** path with 329 or more nodes, and on every tree with at most 3 leaves from 645 nodes on.
+* C5 fails on **every** path with 148 or more nodes, and on every tree with at most 3 leaves from 645 nodes on.
 * "π(c) stays close to |2c − N|" should read "on average".
 
 ## 6. Commands
