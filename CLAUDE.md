@@ -50,6 +50,8 @@ These come from the author's opening brief; treat them as standing.
   surviving candidate over many small units. Put survivors into Lean. (Agreed with the author, 8 Dec 2026.)
 * **"Explain this to Emily"** is the author's shorthand for: explain the latest result to a middle school math
   teacher. Plain words, one concrete small example, no notebook vocabulary without a picture. (Author, 21 Dec 2026.)
+* **Say "nodes".** In replies and reports to the author, call the vertices of a tree *nodes*, not "dots".
+  (Author, 22 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
