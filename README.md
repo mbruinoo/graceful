@@ -5748,19 +5748,64 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
   a separate program). Neither is shown to be the smallest. Smaller bounds: 2 fails at 7 nodes, 3 at 9, 4 at 22
   (path, v next to its end; exhaustive). Bound 4 with v of degree 3 fails for every three-legged spider on 101
   nodes with v the centre (referee B).
-* No fixed bound holds (the author's prediction of 22 Dec 2026). Two arguments for all sizes, one by each
-  referee, **neither refereed yet**: (B) on any graceful line Σ over brackets {u, w} of (u + w − N)² equals
-  N(N+1)/2 + ½ Σ over nodes u of (deg u − 2)(2u − N)², so on a path π(c) stays close to the folding map |2c − N|,
-  and the longest cycle is at least ½ log₂(n / number of leaves) − 2.3; (A) a tree with all cycles of length at
-  most 5 has at least 0.0041 n − 4.7 leaves. On the other side, with v at the end of a path on 2^s + 1 nodes the
-  zigzag has longest cycle at most s + 1.
+* **No fixed bound holds. Proved** (the author's prediction of 22 Dec 2026; arguments by referees
+  [`cycle_B`](tools/meet/referee/cycle_B.md) §2 and [`cycle_A`](tools/meet/referee/cycle_A.md) §2, §4, with the
+  repairs written out in [`growth_C`](tools/meet/referee/growth_C.md) and
+  [`growth_D`](tools/meet/referee/growth_D.md), the two independent referees of those arguments). Let T be a
+  tree with n ≥ 3 nodes and L leaves, on a graceful line with any node v on an end slot. If every cycle of π has
+  length at most k, then n ≤ 6 Q_k² (L − 1) + 2, where Q_k = 2, 4, 10, 22, 52, 106 for k = 1..6 and
+  Q_k ≤ 2^(k+1) − 2. Hence the longest cycle is more than ½ log₂(n / L) − 2.3.
+  Tool: for any labeling f of any graph and any c, Σ over edges (f_u + f_w − c)² = ½ Σ_u deg(u)(2f_u − c)² −
+  Σ over edges (f_u − f_w)² (the parallelogram law summed over the edges; gracefulness fixes the last sum). On a
+  path this makes π close to the folding map c ↦ |2c − N| on average (not bracket by bracket).
+* Paths, any v: no line with all cycles of length at most 2, 3, 4, 5 exists from 10, 20, 51, 148 nodes on, at
+  every size (linear-programming certificates in whole numbers, checked by both growth referees with their own
+  code; these are not shown to be the smallest failures, and exhaustive search gives 7, 9, 22 for bounds 2, 3,
+  4 with v next to the end). Leaf rule for bound 5: at least 0.00412(n − 1) − 2.73 leaves, so every tree with at
+  most 3 leaves fails from 1,388 nodes on (growth_D; growth_C argues 645). Upper side: with v at the end of a
+  path on 2^s + 1 nodes the zigzag has longest cycle at most s + 1.
 * Open: trees in which a fixed share of the nodes are leaves. Combs and sampled cubic trees to 20 nodes need
-  cycles of length only 2 or 3, and neither argument reaches them.
+  cycles of length only 2 or 3, and neither argument reaches them. Also open: a logarithmic upper bound for
+  every tree.
 * Attribution: the loop move and C5 are the PD-step worker's; the failure, the identity and the bounds are the
   referees'. Literature pass of 22 Dec 2026 (ledger row 103, moderate): the loop move was not found; Gnang's
   Composition Lemma is the closest relative. The identity in (B) is elementary: with x_u = f(u) − N/2,
   (x_u + x_w)² = 2x_u² + 2x_w² − (x_u − x_w)²; sum over brackets, use Σ (x_u − x_w)² = Σ k² (graceful) and
   Σ x_u² = N(N+1)(N+2)/12 (each label once). It holds for any graceful graph and was not found written down
-  (ledger row 106; Vietri, Util. Math. 89 (2012) 275–287 and Australas. J. Combin. 73 (2019) 261–273, on
-  necessary conditions, not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
+  (ledger rows 106, 108; not in Vietri, Util. Math. 89 (2012) 275–287, whose conditions are mod 2; his
+  Australas. J. Combin. 73 (2019) 261–273 not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
   a claim of novelty.
+
+## 31. Closed builds (Van Bussel's question) and the two-ended rule
+
+Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00159-8), Def. 10,
+Lemma 11) builds a labeling node by node, keeping the unused labels one block and the unused bracket lengths one
+block (a *closed* partial labeling), and asks (p. 217) whether every tree has a graceful labeling reachable
+through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRITEUP.md); referees
+[`closed_A`](tools/meet/referee/closed_A.md), [`closed_B`](tools/meet/referee/closed_B.md).
+
+* With one node per step, starting from a single node on label 0: true for all trees on n ≤ 15; **fails** at 16
+  nodes (3 of 19,320 trees; 3 at 17, 17 at 18). Adding several children of one node at once still leaves 14 of
+  those 23 trees. With 0 on a node of largest degree it **fails** at 11 nodes, on the spider S(2,4,4). (The
+  worker's exhaustive search; not repeated by the referees.) A one-run growth placement (§11) is a closed build
+  that never takes the shortest bracket.
+* **Two-stack lemma. Proved** (WRITEUP §2 with the repair in closed_A; two referees). Steps that hang a new node
+  on a node carrying Van Bussel's parameter x or y never involve the size of the tree, every stage is a graceful
+  line, and the last node of a closed build comes off alone exactly when every step was of this kind. The
+  method is the transfer method of Hrnčiar and Haviar (Discrete Math. 233 (2001)) taken one leaf at a time
+  (referee A, from memory); the "comes off" statement was not found.
+* **A class built with no search. Proved** (WRITEUP §5 with the repairs in closed_A; two referees; exact class
+  in closed_B). Simplest case: all leaves at one depth and every non-leaf node with an odd number of children;
+  this case is **Classical** (Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) Lemma 3.34, odd
+  radial rooted trees, by the same transfer order; Balbuena, García-Vázquez, Marcote, Valenzuela, Appl. Math.
+  Lett. 20 (2007) 370–375, not opened). The general class allows extra leaves at depths 1 to h − 1. Closest
+  relative: Superdock, [arXiv:1402.6570](https://arxiv.org/abs/1402.6570) Thm 4(d), (e), which allows leaves
+  only on the last two levels and forbids leaf siblings there; an 18-node member not covered by it is given in
+  closed_A and is an instance of Superdock's open Conjecture 6.1. The general class was not found (ledger row
+  115, moderate search; not a claim of novelty). Tested by the referees' own code to 60,899 nodes, 0 failures.
+* Candidate TE (two-ended rule): v on 0, one node per step, each new bracket the longest or the shortest left,
+  unused labels in at most two blocks, from every node of degree ≥ 3. True for all trees on n ≤ 18 (largest
+  degree: n ≤ 20). **Fails** at 36 nodes: the spider S(1,3,31) from its centre (referee B, two exhaustive
+  programs; not shown smallest over all trees). "Some node can start a two-ended build" is not refuted.
+* **Observation** (all such trees on n ≤ 17): if every non-leaf node has a leaf, the two-stack machine works
+  from every non-leaf node.

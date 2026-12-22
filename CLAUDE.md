@@ -3,6 +3,7 @@
 A research notebook on the Graceful Tree Conjecture built around one picture:
 vertices `1..n` on a line, one sliding bracket per edge length. Read
 `README.md` for the mathematics and `INTUITION.md` for where it came from.
+`PHILOSOPHY.md` is the author's working philosophy; the rules below apply it.
 
 ## How the author wants the work done
 
