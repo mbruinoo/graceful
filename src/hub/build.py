@@ -6,12 +6,18 @@ A throat line is kept as two lists of nodes, one for each side, outermost first.
   inside out      = reverse both lists.
 A word is a string of digits: leaves on x_1, x_2, ... ;  half-comb: every second digit is 0.
 """
-import sys,random
+import sys,random,os
+D_=os.path.dirname(os.path.abspath(__file__))+'/'
 sys.setrecursionlimit(100000)
 E=12; R={}; X={}
 def load(fn):
     for l in open(fn):
         a,b=l.split('|');w,s,e=a.split();p=list(map(int,b.split()));R.setdefault(w,{})[int(s),int(e)]=p;X.setdefault(w,{}).setdefault(int(s),p)
+def load2():
+    """the table for words with at most 2 leaves on a node, and the single longer words that the moves of the proof miss (made by one1.cpp)"""
+    load(D_+'rings2_12.txt')
+    for l in open(D_+'more2.txt'):
+        a,b=l.split('|');w,s=a.split();X.setdefault(w,{})[int(s)]=list(map(int,b.split()))
 def nodes(w): return sum(1+int(c) for c in w)
 def cols(w):
     """colour (0 = colour of x) of each node, in table order"""
@@ -60,14 +66,19 @@ class Arm:
         """throat line of the tail i with its first node on slot t (two lists), or None"""
         if not 0<=t<s.L[i]: return None
         if (i,t) in s.memo: return s.memo[i,t]
-        s.memo[i,t]=None;w=s.w[i:];L=s.L[i];r=None
+        L=s.L[i];s.memo[i,t]=None;r=s.raw(i,t)
+        if not r and 2*t!=L-1:                 # the other way round
+            r=s.raw(i,L-1-t)
+            if r: r=(r[0][::-1],r[1][::-1])
+        s.memo[i,t]=r;return r
+    def raw(s,i,t):
+        """the same by one move: table, zigzag, chip inside out, or chip as it stands"""
+        w=s.w[i:];r=None
         if s.off[-1]-s.off[i]<=E:
             p=X[w].get(t);r=lists(w,p,s.off[i]) if p else None
+        elif t in X.get(w,{}): r=lists(w,X[w][t],s.off[i])
         elif t==0: r=s.zigzag(i)
-        elif 2*t>L-1:
-            r=s.line(i,L-1-t)
-            if r: r=(r[0][::-1],r[1][::-1])
-        elif 2*t<L-1 or 1:
+        else:
             D=s.chains(i);lx=0;cy=[0,0]
             for c in range(i+1,s.k):
                 q=(c-1-i)%2;cy[q]+=1;cy[1-q]+=int(s.w[c-1]);z=cy[0]-1-t
@@ -90,7 +101,7 @@ class Arm:
                                 if (c-i)%2: u,v=v,u
                                 r=(A+u,B+v);break
                 if r: break
-        s.memo[i,t]=r;return r
+        return r
 def edges(w,off,parent):
     E_=[];p=parent;o=off
     for c in w:

@@ -6,14 +6,15 @@
 
 1. **Do not keep several arms open. Finish them one at a time.** The price is that the hub sinks: after each finished arm it lies deeper. So the next arm must be able to start at *any* depth. Long arms can.
 
-   **Theorem 1 (any slot).** Take a spine in which every second node is bare and each other node has 0 or 1 leaf, in any pattern (a *half-comb*; either kind may come first). If it has at least 10 nodes, its first node can stand on **every** slot of its side of a throat line, except perhaps the exact middle one.
-   *Status: Proved with a finite computer check ([`step.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/step.cpp), [`base.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/base.cpp), about a second); not yet refereed, so by the rules of this notebook it waits for two readers before it counts as **Proved**.* Everything called a theorem or corollary below has this status.
+   **Theorem 1 (any slot).** Take a spine in which every second node is bare and each other node has 0, 1 or 2 leaves, in any pattern (a *half-comb*; either kind may come first). If it has at least 11 nodes, its first node can stand on **every** slot of its side of a throat line, except perhaps the exact middle one.
+   *Status: a complete argument (§3) with a finite computer check ([`step.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/step.cpp), [`base.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/base.cpp), about half a minute; 18 single lines in [`more2.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/more2.txt)). Not refereed.* Everything called a theorem or corollary below has this status.
 
-2. **Corollary 2 (four arms).** A node v with 0 or 1 leaf and four arms, **of any four lengths**. Every spine node at even distance from v has 0 or 1 leaf, the others are bare, and each arm has at least 6 leaves. Every such tree is graceful. The number of leaves is not bounded.
-3. **Corollary 3 (growing trees).** Start with any half-comb of at least 2 nodes. Again and again choose *any* node of the tree built so far and hang a half-comb on it, with at least 6 times as many nodes as the tree has. All these trees are graceful: any number of branch nodes, of any degree, with any number of long arms on one hub.
+2. **Corollary 2 (four arms).** A node v with at most 2 leaves and four arms, **of any four lengths**. Every spine node at even distance from v has 0, 1 or 2 leaves, the others are bare, and each arm has at least 10 spine nodes and at least 6 leaves. Every such tree is graceful. The number of leaves is not bounded.
+   **Five arms** of any lengths work too, if each arm has at least 7 more leaves than spine nodes at even distance from v.
+3. **Corollary 3 (growing trees).** Start with any half-comb of at least 2 nodes. Again and again choose *any* node of the tree built so far and hang a half-comb on it, with at least 8 times as many nodes as the tree has. All these trees are graceful: any number of branch nodes, of any degree, with any number of long arms on one hub.
 4. **What replaces the single depth** is not a tuple of depths but a *freedom*: for a bushy arm, the slot where it starts and the depth where it ends can be chosen almost independently. For a bare path they are locked together. (§4)
 5. **Several arms open at once is possible too, for a fixed number of them.** Closed rounds exist for k = 2, 3, 4, 5, 6 open combs, with rings of 6 to 8 nodes for each arm. A ring must have more than ⌈k/2⌉ − 1 nodes, so no one ring size serves all k. (§5)
-6. **Where it stops.** Five equal arms: the hub sinks too deep (§3). Unlimited leaves on one spine node: the any-slot statement **fails** (§6). More general arms are one lemma away (§6).
+6. **Where it stops.** Six equal arms, and five with few leaves: the hub sinks too deep (§3). Unlimited leaves on one spine node: the any-slot statement **fails** (§6). More general arms are one lemma away (§6).
 
 *A slip:* I did not write down the expected picture before looking, as the brief asked. For the record, I went in looking for a tuple of depths (item 5), and the useful answer was item 1.
 
@@ -114,15 +115,15 @@ Cut a few letters later, after an F node, with a chip that has x on slot s and y
 | B | F nodes in the chip − e | R − s |
 | F | T + s − e | R − (B-coloured nodes in the extra letters) |
 
-This is the same task for a shorter word, and we are done by induction if 1 ≤ T′ ≤ R′, 2T′ ≠ R′ + 1 (not the middle) and R′ > 5 (not a small exception).
+This is the same task for a shorter word, and we are done by induction if 1 ≤ T′ ≤ R′, 2T′ ≠ R′ + 1 (not the middle) and R′ > 9 (not a small exception).
 
-*Why finitely many cases.* The pairs (s, e) that a chip can have come from chains of rings of at most 12 nodes ending at the cut. They depend only on the last 12 nodes and on the pairs available just before. So the word is read by a finite machine. T enters only through differences, once it is large, and R only through the one value that would hit the middle. For small counts, all R from T to T + 60 are tried; for large counts, one pair must work for all R ≥ T and a second pair must hit the middle at another R. [`step.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/step.cpp) finds a cut in every case, at most 6 letters further on (12 if T ≤ 4), except where T + R ≤ 13 (x is B) or T + R ≤ 11 (x is F). For T ≤ 4 it may also use a chip that is not turned.
+*Why finitely many cases.* The pairs (s, e) that a chip can have come from chains of rings of at most 12 nodes ending at the cut. They depend only on the last 12 nodes and on the pairs available just before. So the word is read by a finite machine. T enters only through differences, once it is large, and R only through the one value that would hit the middle. For small counts, all R from T to T + 60 are tried; for large counts, one pair must work for all R ≥ T and a second pair must hit the middle at another R. [`step.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/step.cpp) finds a cut in every case, at most 6 letters further on (12 if T ≤ 4), except where T + R ≤ 22 (x is B) or T + R ≤ 18 (x is F). For T ≤ 4 it may also use a chip that is not turned.
 
-*Base.* T + R is at least the number of nodes in x's colour. [`base.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/base.cpp) goes through all words with at most 17 nodes in that colour (x is B; 28,650 words) and with at most 13 (x is F; 65,529 words). The only slots missed off the middle are slots 1, 2 of `00010` and slots 1, 3 of `00010000`, both with at most 5 B-coloured nodes. ∎
+*Base.* If x is B, T + R is the number of nodes in x's colour. [`base.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/base.cpp) goes through all words with at most 22 of them (3,945,289 words), and, if x is F, all words for which some T has T + R ≤ 18 (6,542,365 words). The moves above reach every slot off the middle, except two slots each in 15 words. Six of these words have 6 to 10 nodes, and there the slots are truly impossible: `00010`, `0002`, `00020`, `01020`, `00010000`, `00020000`. The other nine have 13 to 18 nodes, and a direct search ([`one1.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/one1.cpp)) finds a line for each slot ([`more2.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/more2.txt)). All six real exceptions start with a B node and have at most 6 nodes of its colour, so R′ > 9 avoids them. ∎
 
-**Hanging rule.** Let v be at depth d in a throat line. A half-comb arm of at least 10 nodes, with o nodes in the colour of its first node and c in the other, can be hung on v if d ≤ o − 1 and 2d ≠ o − 1. The result has a throat, and v is now at depth d + c. *The last arm* needs no throat. It must only fill neighbouring slots, so a mirrored line will do as well: d ≤ o + c − 1 is enough, off the middle slot.
+**Hanging rule.** Let v be at depth d in a throat line. A half-comb arm of at least 11 nodes, with o nodes in the colour of its first node and c in the other, can be hung on v if d ≤ o − 1 and 2d ≠ o − 1. The result has a throat, and v is now at depth d + c. *The last arm* needs no throat. It must only fill neighbouring slots, so a mirrored line will do as well: d ≤ o + c − 1 is enough, off the middle slot.
 
-**Proof of Corollary 2.** In an arm, o = bare nodes + leaves and c = the other spine nodes. So o ≥ c + 6. Number the arms so that c₂ ≤ c₃ ≤ c₄. The word v·a₁ is a half-comb starting with an F node, so v can have depth t₀ at will. Then:
+**Proof of Corollary 2.** In an arm, o = bare nodes + leaves and c = the other spine nodes. So o ≥ c + 6, and c ≥ 5. Number the arms so that c₂ ≤ c₃ ≤ c₄. The word v·a₁ is a half-comb starting with an F node, so v can have any depth t₀ = 0 … 5 (there are c₁ + 1 ≥ 6 slots), the middle excepted. Then:
 
 * arm 2 is hung at depth t₀ ≤ 5 < o₂;
 * arm 3 at depth t₀ + c₂ ≤ c₃ + 5 < o₃;
@@ -130,17 +131,22 @@ This is the same task for a shorter word, and we are done by induction if 1 ≤ 
 
 Each of the four starts forbids at most one t₀, the last at most two (one for each way round). That is at most 5 of the six values t₀ = 0 … 5. ∎
 
-*In the same way:* a hub with k arms is graceful whenever 6 + c₂ + … + c_{j−1} ≤ o_j for j < k, and 6 + c₂ + … + c_{k−1} ≤ o_k + c_k. So any number of arms, if the lengths about double. Five equal arms do not satisfy this: arm 4 would have to start at depth 2c, beyond the o ≈ 1.5c slots there are.
+*In the same way:* a hub with k arms of at least 11 nodes is graceful whenever c₁ > k, k + 2 + c₂ + … + c_{j−1} ≤ o_j for 1 < j < k, and k + 2 + c₂ + … + c_{k−1} ≤ o_k + c_k. So any number of arms, if the lengths about double. 
 
-**Proof of Corollary 3.** The depth d of any node is at most N − 1, with N the size of the tree so far. A half-comb of n nodes has o ≥ n/3 (if x is F: every F node brings at most a leaf and one B node; if x is B even o ≥ n/2). With n ≥ 6N this gives o ≥ 2N, so 2d ≤ 2N − 2 < o − 1. ∎
+*Five arms.* If each arm has at least c + 7 leaves, then o ≥ 2c + 7. With c₂ ≤ … ≤ c₅ the conditions for k = 5 hold: 7 + c₂ + c₃ ≤ o₄ and 7 + c₂ + c₃ + c₄ ≤ o₅ + c₅. ∎
 
-**Test on whole trees.** [`build.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/build.py) builds the lines from the fixed table [`rings1_12.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/rings1_12.txt) (2,655 lines) and tests each whole line from the definition: all lengths once, tree connected.
+*The limit.* With at most 2 leaves on every second node, o is at most about 3c. For six equal arms the fifth would have to start at depth 3c or more, at the very edge or beyond it, with no room to avoid the middle slots. With one leaf, o is about 2c, and five equal arms meet the edge in the same way.
+
+**Proof of Corollary 3.** The depth d of any node is at most N − 1, with N the size of the tree so far. A half-comb of n nodes has o ≥ n/4 (if x is F: every F node brings at most two leaves and one B node; if x is B even o ≥ n/2). With n ≥ 8N this gives o ≥ 2N, so 2d ≤ 2N − 2 < o − 1. ∎
+
+**Test on whole trees.** [`build.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/build.py) builds the lines from the fixed table [`rings2_12.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/rings2_12.txt) (7,338 lines) and `more2.txt` and tests each whole line from the definition: all lengths once, tree connected.
 
 | sampled test | cases | wrong | failed |
 |---|---|---|---|
-| any slot, words to 200 letters ([`t1.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t1.py)) | 107,200 lines | 0 | 0 off the middle |
-| 3 or 4 arms, equal and unequal ([`t2.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t2.py)) | 26,564 trees | 0 | 0 |
-| grown trees, up to 1,404 nodes ([`t2.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t2.py)) | 5,966 trees | 0 | 0 |
+| any slot, words of 14 nodes or more, to 200 letters ([`t1.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t1.py)) | 1,549,213 lines | 0 | 0 off the middle |
+| 3 or 4 arms, equal and unequal ([`t2.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t2.py)) | 13,268 trees | 0 | 0 |
+| 5 arms, equal and unequal ([`t3.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t3.py)) | 16,276 trees | 0 | 0 |
+| grown trees, up to 3,128 nodes ([`t2.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/t2.py)) | 4,995 trees | 0 | 0 |
 
 ## 4. The candidate induction hypothesis: two free ends
 
@@ -150,7 +156,7 @@ The statement that carries the hub is about one arm with two ends, not about the
 
 * For a **bare** path this **fails** as badly as it can: slot t forces depth t. The leaves are what makes the ends free. Each leaf shifts the balance of the two colours by one.
 * One free end (Theorem 1) finishes the arms at a hub. Two free ends would let an arm be a *link* between two hubs.
-* The middle slot is special because turning inside out leaves it where it is, so the main move is lost there. It is usually reachable all the same: in `base.cpp`'s run with 28,650 words, the listed moves miss it for 91 words of 14 or more nodes.
+* The middle slot is special because turning inside out leaves it where it is, so the main move is lost there. It is usually reachable all the same: in the run of `base.cpp` with 3,945,289 words, the listed moves miss it for 720 words of 14 or more nodes.
 
 ## 5. Several arms open at once
 
@@ -175,21 +181,22 @@ With two leaves on every spine node r = 2 is enough for k = 2, 3, 4, 5 (rings of
 
 * **Many leaves on one node.** A double star with many leaves on both nodes: the first node cannot stand on the inner slots of its side, for any size. So "any slot" **fails** without a bound on the leaves. With at most 2 extra nodes in each bush (all words to 15 nodes) the exceptions die out: 176, 159, 111, 59, 16 words for 11 … 15 nodes. With at most 3 they are still rising at 13 nodes.
 * **Clones and siblings** (question 2c) do not mend this for several open arms. A leaf can be copied without limit only if it comes off the ring alone. Rounds in which every leaf does are excluded for k = 2 (r = 2, 3, 4, 6) and k = 3 (r = 2, 4, 6), and in pairs for k = 2 (r = 2, 3, 4) and k = 3 (r = 2, 4) ([`cleanround.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/cleanround.py), [`pairround.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/pairround.py)).
-* **Half-combs with up to 2 leaves on a node.** Unfinished. Base: 12 slots missed off the middle among 2,145,008 words, by the listed moves only. Step: fine when x is F; when x is B it fails for small T, for words that begin `000200`. Missing: starts on slots 4 to 7.
-* **Leaves on any spine nodes** (at most one each). Exact to 14 nodes and by composition to 31 nodes ([`closure.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/closure.cpp)): every slot but the middle, for all words of 14 or more nodes outside the parity class (x of even degree, all others odd). **Observation, n ≤ 31.** Corollary 2 would follow for such arms, with the sizes balanced as in the general condition of §3. The proof above breaks on words like (10)^m(01)^m: leaves first on one colour, then on the other. A small chip is not enough there.
+* **Half-combs with up to 3 leaves on a node.** Unfinished. The step does not close with rings of 12 or 13 nodes (the machine passed 16 million states with cases still open), and in the base (at most 17 nodes in x's colour, 366,341 words) the listed moves miss 870 slots off the middle. Larger rings are needed: going from 1 leaf to 2 needed rings of 12 where 10 had been enough.
+* **Leaves on any spine nodes** (at most one each). By composition to 31 nodes ([`closure.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/closure.cpp)): every slot but the middle, for all words of 14 or more nodes outside the parity class (x of even degree, all others odd). **Observation, n ≤ 31.** Corollary 2 would follow for such arms, with the sizes balanced as in the general condition of §3. The proof above breaks on words like (10)^m(01)^m: leaves first on one colour, then on the other. A small chip is not enough there.
 
-  **The exact missing step, the drift lemma.** For a word of even length let the drift be (nodes of y's colour) − (nodes of x's colour). *With x on slot 0, y can have every depth 0 … drift. With x on slot 1, every depth 1 … drift + 1, parity aside.* Checked by composition for all words to 26 nodes ([`blemma.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/blemma.cpp)), and 38 left-over cases of 14 to 20 nodes one by one ([`oneline.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/oneline.cpp); the 37 lines are in [`extra01.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/extra01.txt)). For slot 0 the exceptions are 11 cores of at most 13 nodes, with bare pairs `00` in front; for slot 1 the last one is `0000001111`, depth 2, 14 nodes. A long chip with the right drift would replace the small one. A first attempt at a finite check of the lemma did not close: its machine has too many states.
+  **The exact missing step, the drift lemma.** For a word of even length let the drift be (nodes of y's colour) − (nodes of x's colour). *With x on slot 0, y can have every depth 0 … drift. With x on slot 1, every depth 1 … drift + 1, parity aside.* Checked by composition for all words to 26 nodes ([`blemma.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/blemma.cpp)), and 38 left-over cases of 14 to 20 nodes one by one ([`oneline.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/oneline.cpp); the 37 lines are in [`extra01.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/hub/extra01.txt)). For slot 0 the exceptions are 11 cores of at most 13 nodes, with bare pairs `00` in front; for slot 1 the last one is `0000001111`, depth 2, 14 nodes. A long chip with the right drift would replace the small one. A first attempt at a finite check of the lemma did not close: behind a long bare stretch it has to look ahead without a bound, because there slot and depth are locked, and its machine has too many states.
 
 ## 7. Commands
 
 ```sh
 cd src/hub && mkdir -p out
-for f in step base slots closure longc blemma oneline ringlines; do g++ -O3 -march=native -fopenmp -w -o out/$f $f.cpp; done
-./out/step 1 12 5                      # induction step, both kinds of first node; also with rings of 10: ./out/step 1 10 5
-./out/base 1 12 b 17; ./out/base 1 12 f 13     # base
-./out/ringlines 1 12 > rings1_12.txt   # the fixed table
+for f in step base slots closure longc blemma oneline one1 ringlines; do g++ -O3 -march=native -fopenmp -w -o out/$f $f.cpp; done
+./out/step 2 12 9                      # induction step, both kinds of first node
+./out/base 2 12 b 22; ./out/base 2 12 m 18     # base
+echo 0002000100 2 | ./out/one1         # one line, exact search
+./out/ringlines 2 12 > rings2_12.txt   # the fixed table
 python3 ex.py                          # the two examples
-python3 t1.py 1 60 30; python3 t2.py 1 60 60   # whole lines, tested from the definition
+python3 t1.py 1 50 30; python3 t2.py 1 50 60; python3 t3.py 1 40 60   # whole lines, tested from the definition
 ./out/closure 12 31                    # all words with at most one leaf per node
 python3 round.py 3 4 2                 # closed round, k = 3, r = 4, 2 ends low (needs ortools)
 ```

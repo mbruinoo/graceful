@@ -1,6 +1,6 @@
 // base: the small cases of the any-slot theorem, by the same moves as the proof only:
 //  exact lines (n<=E); x on slot 0 (zigzag); turning inside out; a chip = inside-out chain of small rings (s->e), then the rest.
-// All half-comb words, both start types.  usage: base q E col lim   (col b: colour of bare nodes + leaves <= lim; col f: number of F nodes <= lim)
+// All half-comb words, both start types.  usage: base q E col lim   (col b: colour of bare nodes + leaves <= lim; col f: number of F nodes <= lim; col m: T+R <= lim, see below)
 // prints every word with >=14 nodes and every slot missed except the middle one, and the short words with a missed slot off the middle.
 #define LIB
 #include "slots.cpp"
@@ -21,7 +21,10 @@ void mk(){vector<string>all;function<void(string,int)>go=[&](string w,int f){if(
 
 typedef unsigned long long U; int maxs=0; // good[i] = bit t: x on slot t possible for the suffix; stored in a stack (index = letters from the end)
 struct Suf{string w;vector<U>good;vector<int>B,P;bool F;}; // B[i],P[i]: beta/phi counts of the last i letters
-string mode;int lim;long total=0,fail=0,mid=0;
+string mode;int lim;
+// mode m: T+R <= lim for the largest T <= phi/2, R = beta nodes after the T-th F node (what step reports for start F)
+bool over(const string&w,bool F,int b,int p){if(mode=="b")return b>lim;if(mode=="f")return p>lim;int need=(p+1)/2,R=0,f=0;bool ty=F!=(w.size()%2==0);for(int i=w.size()-1;i>=0;i--,ty=!ty){if(ty){if(f==need)break;f++;R+=w[i]-'0';}else R++;}return p/2+R>lim;}
+long total=0,fail=0,mid=0;
 U compute(const string&w,bool F,const vector<U>&good,const vector<int>&Bc,const vector<int>&Pc,int beta,int phi){
  int k=w.size();int L=F?phi:beta;U g=1; // slot 0
  if(nn(w)<=E)return exact.at(w);
@@ -35,8 +38,8 @@ U compute(const string&w,bool F,const vector<U>&good,const vector<int>&Bc,const 
  return g;}
 void rec(string&w,bool F,vector<U>&good,vector<int>&Bc,vector<int>&Pc,vector<string>&out,long&tot,long&fl,long&md){
  // w starts with type F?F:B ; stats are in the vectors' back
- bool nF=!F;for(int a=0;a<=(nF?q:0);a++){int b=Bc.back()+(nF?a:1),p=Pc.back()+(nF?1:0);if((mode=="b"?b:p)>lim)continue;
-  string z=char('0'+a)+w;U g=compute(z,nF,good,Bc,Pc,b,p);int L=nF?p:b;int n=b+p;tot++;
+ bool nF=!F;for(int a=0;a<=(nF?q:0);a++){int b=Bc.back()+(nF?a:1),p=Pc.back()+(nF?1:0);string z=char('0'+a)+w;if(over(z,nF,b,p))continue;
+  U g=compute(z,nF,good,Bc,Pc,b,p);int L=nF?p:b;int n=b+p;tot++;
   for(int t=0;t<L;t++)if(!(g>>t&1)){if(2*t==L-1){if(n>=14)md++;}else{if(n>=14)fl++;out.push_back(string(n>=14?"MISS ":"short ")+(nF?"F ":"B ")+z+" n="+to_string(n)+" L="+to_string(L)+" slot "+to_string(t));}}
   good.push_back(g);Bc.push_back(b);Pc.push_back(p);rec(z,nF,good,Bc,Pc,out,tot,fl,md);good.pop_back();Bc.pop_back();Pc.pop_back();}}
 int main(int c,char**v){q=atoi(v[1]);E=atoi(v[2]);mode=v[3];lim=atoi(v[4]);mk();
@@ -49,11 +52,11 @@ int main(int c,char**v){q=atoi(v[1]);E=atoi(v[2]);mode=v[3];lim=atoi(v[4]);mk();
   bool lastF=r&1;int x=r>>1;string w;bool ok=true;bool F=lastF;string z;for(int d=0;d<DEP&&ok;d++){int a=x%(q+1);x/=(q+1);bool ty=(d%2==0)?lastF:!lastF;if(!ty&&a)ok=false;z=char('0'+a)+z;}
   if(!ok||x)continue; // full tails of DEP letters; shorter words are handled as their prefixes below
   vector<U>good={0};vector<int>Bc={0},Pc={0};vector<string>o;long tt=0,fl=0,md=0;bool ok2=true;
-  for(int d=0;d<DEP;d++){string s=z.substr(DEP-1-d);bool ty=(d%2==0)?lastF:!lastF;int a=s[0]-'0';int b=Bc.back()+(ty?a:1),p=Pc.back()+(ty?1:0);if((mode=="b"?b:p)>lim){ok2=false;}
+  for(int d=0;d<DEP;d++){string s=z.substr(DEP-1-d);bool ty=(d%2==0)?lastF:!lastF;int a=s[0]-'0';int b=Bc.back()+(ty?a:1),p=Pc.back()+(ty?1:0);if(over(s,ty,b,p)){ok2=false;}
    U g=compute(s,ty,good,Bc,Pc,b,p);int L=ty?p:b,n=b+p;bool first=true;for(int e=0;e<DEP-1-d;e++)if(z[e]!='0')first=false; // report each short tail once
    if(first&&ok2){tt++;for(int t=0;t<L;t++)if(!(g>>t&1)){if(2*t==L-1){if(n>=14)md++;}else{if(n>=14)fl++;o.push_back(string(n>=14?"MISS ":"short ")+(ty?"F ":"B ")+s+" n="+to_string(n)+" L="+to_string(L)+" slot "+to_string(t));}}}
    good.push_back(g);Bc.push_back(b);Pc.push_back(p);}
   bool ty=((DEP-1)%2==0)?lastF:!lastF; if(ok2)rec(z,ty,good,Bc,Pc,o,tt,fl,md);
   #pragma omp critical
   {total+=tt;fail+=fl;mid+=md;for(auto&s:o)out.push_back(s);}}
- sort(out.begin(),out.end());printf("q=%d rings<=%d %s<=%d: %ld words; n>=14: slots missed off the middle %ld, middle missed %ld\n",q,E,mode.c_str(),lim,total,fail,mid);int k=0;for(auto&s:out)if(k++<40)printf("  %s\n",s.c_str());}
+ sort(out.begin(),out.end());printf("q=%d rings<=%d %s<=%d: %ld words; n>=14: slots missed off the middle %ld, middle missed %ld\n",q,E,mode.c_str(),lim,total,fail,mid);int k=0;for(auto&s:out)if(k++<4000)printf("  %s\n",s.c_str());}

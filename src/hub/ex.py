@@ -1,6 +1,6 @@
 # ex.py: the two worked examples of WRITEUP.md section 2, every slot printed.
 from build import *
-load('rings1_12.txt')
+load2()
 def show(S,Ed,name):
     o=S[0]+S[1][::-1];n=len(o);pos={u:i for i,u in enumerate(o)}
     print('   slot '+' '.join('%3d'%i for i in range(n)));print('   node '+' '.join('%3s'%name[u] for u in o)+'     throat after slot %d'%(len(S[0])-1))
