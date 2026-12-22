@@ -73,7 +73,7 @@ Negative results are kept, not deleted (README §7).
 * `INTUITION.md` is the author's. Quote it, never paraphrase it into
   something stronger, and do not edit the quotations.
 * When adding a result, add a row to the table in `INTUITION.md` if it grows
-  out of one of the four original pieces, and say who contributed what.
+  out of one of the five original pieces, and say who contributed what.
 * Credit classical results to their authors in the README.
 
 ## Vocabulary
