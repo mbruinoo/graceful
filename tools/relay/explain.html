@@ -97,9 +97,8 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies <b>networks</b>.</p></section>
 <section class="step multi" data-s="parts0" data-ph="parts0,parts1,parts2"><div class="pin"><p>Graph theory uses diagrams of<span id="pt1" class="late nf"> <b id="wn">nodes</b> (or dots)</span><span id="late" class="late nf"> connected by <b id="we">edges</b> (or lines).</span></p></div></section>
 <section class="step" data-s="places"><p>Graphs are abstractions that can represent social networks, constellations, or distances between different places.</p><p>For example, let's say we wanted to find the distance between nodes <i>A</i> and <i>B</i> on this graph.</p></section>
-<section class="step" data-s="labd"><p>If we label each edge with the distance between each point, it can still be difficult to see right away what the shortest path is.</p></section>
-<section class="step" data-s="roads"><p>But if we draw the edges to scale, we can see the shortest path right away.</p></section>
-<section class="step" data-s="take"><p>The problem becomes much easier once the labels on a graph stand for real distances. We'll come back to this idea with the Graceful Tree Conjecture.</p></section>
+<section class="step" data-s="labd"><p>Let's label each edge with the distance it represents, and look for the shortest path between <i>A</i> and <i>B</i>.</p></section>
+<section class="step" data-s="roads"><p>This becomes much easier to see if we draw the edges to scale.</p></section>
 <section class="step" data-s="loops"><p>Some graphs, like this one, contain <span class="rw">cycles</span> between nodes.</p></section>
 <section class="step" data-s="tree"><p>A <b>tree</b>, on the other hand, is a graph that contains no cycles.</p></section>
 <section class="step" data-s="rule"><p>Let's say we labelled the nodes on this tree with numbers 1, 2, 3, 4, and so on.</p></section>
@@ -196,7 +195,7 @@ const SC={graph:{...base,cap:"Example of a network"},parts0:base,parts1:{...base
  big:{N:BIGN,E:T6.concat(BG),kind:"md",len:64,labs:BIGL,elab:1,capOk:"A graceful tree",ncap:1,used:13},grow:{N:GIDS,E:T6.concat(BG,GE),kind:"xs",len:40,labs:GFIN,elab:1,capOk:"A graceful tree",ncap:1,used:"auto"},
  play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1,ncap:1},pre:{N:PLAYN,E:PE,kind:"ring",len:108,used:4,ncap:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,used:4,drop:1,row:"fall",frk:1,ncap:1},rowlab:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1,row:"fall",frk:1,ncap:1},arr:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1,sol:1,ncap:1,capOk:"A graceful tree"},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
-SC.ask2=SC.ask;SC.take=SC.roads;const ORDER=["graph","parts0","parts1","parts2","places","labd","roads","take","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","ask2","big","grow","play","pre","drop","rowlab","arr","bench","result","result2","end"];
+SC.ask2=SC.ask;SC.take=SC.roads;const ORDER=["graph","parts0","parts1","parts2","places","labd","roads","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","ask2","big","grow","play","pre","drop","rowlab","arr","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];if(fly){fly.items.forEach(i=>i.el.remove());fly=null}
