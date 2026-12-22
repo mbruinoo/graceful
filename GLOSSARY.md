@@ -106,6 +106,12 @@ slot to the right; the longest arc starts at 0. The arcs nest like steps. The tr
 
 ![star, staircase, one jump](figures/gloss_staircase.png)
 
+Four staircases and the caterpillar each one draws. Each "stay" gives a node one more leaf; each "step" moves the
+spine on. The literature has no single word for this: it is the classical caterpillar labelling, a special
+α-labelling.
+
+![four staircases](figures/gloss_staircases.png)
+
 ## Jump
 
 Lift one arc and put it down somewhere else at the same length, so that the picture is a tree before and after
