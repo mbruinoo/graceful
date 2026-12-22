@@ -25,3 +25,4 @@ Steps down: a leaf; a true pair (two leaves together); a fold (one cycle of pi, 
 8. Wrong: stuck at 6 nodes.
 9. As expected: no failure.
 10. As expected.
+11. (one bracket at a time: make slot 0 or N a leaf, take it off, go on) E: deg 0 + deg N can always be lowered in a few jumps. Got: yes, 0 failures; at most 4 jumps exhaustively to 10 nodes, 5 once in the random runs.

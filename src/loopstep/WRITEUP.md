@@ -83,14 +83,14 @@ With folds only, at 12 nodes and v of degree 3 or more: longest loop 1: 11 trees
 | 22 | 19,285,351 | 11 | 22 | 863 | 90,888 | 0.0047 |
 | 23 | 59,457,495 | 13 | 33 | 965 | 153,811 | 0.0026 |
 
-At 20 nodes K = 1 has no line for legs 15, 4 and 14, 5; at 21, 22, 23 it misses one, two and two positions. K = 2 has a line for every position at all the sizes listed.
+At 20 nodes K = 1 has no line for legs 15, 4 and 14, 5; at 21, 22, 23 it misses one, three and two positions. K = 2 has a line for every position at all the sizes listed.
 
 **Beyond that, samples** (random search, not uniform; share of path lines with a tower):
 
 | n | K ≤ 2 | K = 3 | K = 4 | K = 5 | K = 6 |
 |---|---|---|---|---|---|
 | 22 | .00007 | .005 | .028 | | |
-| 26 | | .0004 | .005 | .022 | .053 |
+| 26 | 5 of 2.8 million | .0004 | .005 | .022 | .053 |
 | 30 | 0 | .00001 | .0006 | .005 | .016 |
 | 34 | 0 | 1 in 3 million | .00007 | .0009 | .004 |
 | 38 | 0 | 0 | 13 of 3.2 million | | |
@@ -134,18 +134,20 @@ What is missing: in 4, the case where s is *not* below the bracket c. Usually E 
 | 18 | 620,386 | 6,080,822 | 323,753 | 965 | 0 |
 | 48 | 16,959 | 953,620 | 28,768 | 1 | 0 |
 
+**A second reduction, by size** (argued). Say slot N (or 0) is a leaf. Taking it off leaves a graceful line with one slot fewer, and every jump there is also a jump here. So by induction all lines with N a leaf are joined, all lines with 0 a leaf are joined, and the staircases join the two kinds. What is then needed: *if neither end is a leaf, jumps can lower deg(0) + deg(N), or make an end a leaf.* **Observation:** 0 failures on every line to 10 nodes (at most 4 jumps) and on about 3.3 million random lines on 10 to 48 nodes taken all the way down (`endleaf.cpp`, `strip.cpp`; one round in 28 million needed 5). It is shorter to state, but here the harder rounds do not get rarer with size.
+
 This is a stronger form of Observation D (it says in which order to go) and the best lead left here.
 
 ## 6. Commands
 
 ```sh
 cd src/loopstep; mkdir -p out
-for p in paths up show frac spid all lift swap swapr tight coin one suf stair pot pot2 kot; do g++ -O3 -march=native -w -pthread -o out/$p $p.cpp; done
+for p in paths up show frac spid all lift swap swapr tight coin one suf stair pot pot2 kot endleaf strip; do g++ -O3 -march=native -w -pthread -o out/$p $p.cpp; done
 for n in 8 9 10 11 12; do out/lift $n; done; python3 big.py 30 300; python3 big.py 200 3   # section 1
 out/swap 13; out/swapr 30 6                                       # section 1, trades inside one loop
 for n in 10 11 12; do out/all $n 3; out/coin $n; done             # sections 3, 4
 out/paths 20 3; out/frac 30 6 8; out/spid 4 7 14 6 1              # section 3
 out/up 12 2 11 0; out/up 60 3 8 8 1 999 5000                      # section 3: exact, then a search
 out/show 14 5 2 2                                                 # two towers, step by step
-for n in 7 8 9 10; do out/one $n; out/suf $n; out/stair $n; out/pot $n; done; out/kot 24 7  # section 5
+for n in 7 8 9 10; do out/one $n; out/suf $n; out/stair $n; out/pot $n; out/endleaf $n; done; out/kot 24 7; out/strip 20 8  # section 5
 ```
