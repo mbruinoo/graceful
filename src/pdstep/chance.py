@@ -13,7 +13,7 @@ for m in range(7,M+1):
             a,b,k=e.split(':')
             if k in K: hit[i].add((int(a),int(b)))
     C=[];low=[]
-    for i,(s,D) in enumerate(t):
+    for i,(s,D,_) in enumerate(t):
         if int(D) in (2,m-1): continue
         c=sum(1/cnt[a][tl[a][b]] for a,b in hit[i]);C.append(c)
         if c<1.5: low.append((c,s,cnt[m][i]))
