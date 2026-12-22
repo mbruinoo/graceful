@@ -1,7 +1,7 @@
 # check7.py FILE.. [-size S] [-tests T] : separate check of cone certificates "tree with leaf numbers |slots of T | clean set ; clean set ; ..", from the definitions.  Shares no code with the search.
 # 1. each row: a tree of the named shape, graceful, v on 0, y comes off alone (y taken out: graceful again).  2. each set: leaves not on v or p, clean by counting.
 # 3. z3: for each skeleton no choice of leaf numbers is outside all cones (base + whole multiples >= 0 of what the sets add).  4. T random chains of doublings carried out arc by arc.
-import sys,itertools,random,z3
+import os,sys,itertools,random,z3
 from collections import defaultdict
 av=sys.argv[1:]; opt={}
 for o in ('-size','-tests'):
@@ -52,7 +52,7 @@ def split(Z,h,deep):   # by even / odd leaf numbers, a class that is still too s
     return z3.unsat
 good=0; bad=[]
 for k,C in sorted(rows.items()):
-    par,p,fr=C[0][:3]; s=len(par); kid=[u in par for u in range(s)]; h=[z3.Int(f'h{u}') for u in fr]; Z=z3.Solver(); Z.set('timeout',15000); Z.add([q>=(0 if kid[u] else 1) for q,u in zip(h,fr)])
+    par,p,fr=C[0][:3]; s=len(par); kid=[u in par for u in range(s)]; h=[z3.Int(f'h{u}') for u in fr]; Z=z3.Solver(); Z.set('timeout',1000*int(os.environ.get('TO','15'))); Z.add([q>=(0 if kid[u] else 1) for q,u in zip(h,fr)])
     sy=[m for m in ((0,)+q for q in itertools.permutations(range(1,s))) if m[p]==p and all(par[m[u]]==m[par[u]] for u in range(1,s))]
     for _,_,_,b,G,_,_,_ in C:
         for m in sy: Z.add(z3.Not(z3.And([z3.BoolVal(True)]+inside(b,G,[h[fr.index(m[u])] for u in fr]))))
