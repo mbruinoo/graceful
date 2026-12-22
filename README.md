@@ -5850,3 +5850,38 @@ plain exhaustive search (r = 11 to 420).
 * **Observation** (candidate PD4, `src/pdmine`): every node v of degree ≥ 4 has a PD line (§29), whatever the
   rest of the tree: all rooted trees on n ≤ 17 (72,791 pairs at 17); two workers' enumerations agree to 15.
   Every known failure of PD has v of degree 1, 2 or 3.
+
+## 33. Two brackets at a time: the jump graph is connected in steps of two
+
+Work: [`src/loopstep/WRITEUP.md`](src/loopstep/WRITEUP.md) §1, §2; referees
+[`twobr_A`](tools/meet/referee/twobr_A.md), [`twobr_B`](tools/meet/referee/twobr_B.md). This continues §3
+(Observation D, the notebook's form of Kotzig's conjecture that one bracket at a time suffices).
+
+* **Two-bracket step. Proved.** Take any graceful line of a tree with v on slot 0, not the star. Let μ be the
+  smallest slot not joined to v, a the node whose bracket towards v has length μ, and x the node whose bracket
+  towards v has length a. Move the bracket of length a to 0–a. If a is not in the branch at x, also move the
+  bracket of length μ to (m − μ, m), where m is the smallest slot of that branch. The result is again a graceful
+  line of a tree, and v has gained a child. So every graceful line is at most N − deg(v) such steps from the
+  star, and any two graceful lines of trees on the same slots are at most 2(N − 1) steps apart, through graceful
+  lines of trees throughout.
+* **Observation:** 0 wrong on every graceful line of every tree on n ≤ 13 (8,733,628 lines at 13; each
+  referee's own code) and on random lines to 1,000 nodes run to the star.
+* The two brackets cannot always be moved one after the other with a tree in between: smallest line, 4 nodes,
+  brackets 0-3, 1-3, 2-3; at 13 nodes 3,896,390 of 6,844,718 two-bracket steps are of that kind. So this does
+  not give Kotzig's one-bracket conjecture, and it gives no line for any new tree: it starts from a line in
+  hand, and the trees on the way are not subtrees of the target.
+* **Folds only. Proved** (with the repairs in the two reports). With loop folds and unfolds (§30) as the only
+  steps, the step size needed is exactly the longest cycle of π off v. For a path with v at its end the zigzag
+  is the only line and its longest cycle k satisfies k ≥ 1 + log₂(N − 1), with equality at N = 2^s + 1; along
+  powers of 5 it exceeds 0.79 N from N = 63 on. So no fixed fold size reaches every path.
+* Leaves, true pairs and folds of at most K nodes: for all rooted trees on n ≤ 12 with v of degree ≥ 3, K = 0
+  is enough; paths, exact to 23 nodes: K = 1 fails from 20 nodes at the latest, K = 2 has a line for every
+  position of v. Samples suggest every fixed K fails on long paths; not proved (the worker's runs, not
+  refereed).
+* Attribution and literature: the step is the loopstep worker's. Kotzig (Congr. Numer. 44 (1984) 197–219, not
+  opened) studied the graph whose vertices are the gracefully labelled trees with m edges, joined when one edge
+  changes its endpoints, proved that an edge of value 1 can always be exchanged, and left connectedness as a
+  conjecture (as described in Van Bussel's MSc thesis, Toronto 2000, §1.2.3, read by the helm). Closest
+  relative read: Gnang and Wass, [arXiv:1808.05551](https://arxiv.org/abs/1808.05551) §4, which lists graceful
+  graphs at edit distance one with no connectedness claim. The two-bracket statement was not found (referee B,
+  moderate search); Kotzig's paper could contain it. Not a claim of novelty.
