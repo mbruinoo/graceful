@@ -216,8 +216,16 @@ A place on the line, numbered from 0. Every slot holds one node. "Slot", "number
 An edge of the tree, drawn on the line. Its *length* is the difference between its two slots. The notebook's older word
 is *bracket*. Picture under [Slot](#slot).
 
-As a verb: an edge *spans* 3 when its arc has length 3. An arc *covers* the slots strictly between its ends, so
-an edge that spans 3 covers 2 slots. (Older entries say "passes over" for the same thing.)
+In the author's words: "Put the nodes on the number line. Each edge is drawn as an arc, and its length is the
+distance between its two nodes. An edge of length 3 has 2 nodes under it." A node or slot is *under* an edge when it
+lies strictly between the edge's two ends. (Older entries say the arc "passes over" it; the literature calls the
+whole picture an *arc diagram*.)
+
+![an edge of length 3 and a path of 4 nodes](figures/gloss_length.png)
+
+Edges are sized by length, paths and legs by counting nodes: *an edge of length 3* is 3 apart on the number
+line; *a path of 4 nodes* is four nodes in a row. (The literature also says "a path of length 3" for that path,
+counting its three edges.)
 
 ## Graceful line
 
