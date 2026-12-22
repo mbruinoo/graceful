@@ -54,8 +54,19 @@ the list lemmas) `Classical.choice`: Lean's standard axioms. `sorryAx` would mea
 
 **Build:** `cd lean && lake build` (Lean 4.37.0-rc2, Mathlib at `9f5e3ee`, both pinned in `lean-toolchain`, `lakefile.toml`,
 `lake-manifest.json`). It builds `GTCStatement`, `Nest`, `LegsFirst` and prints the axioms used: only `propext`, `Classical.choice`,
-`Quot.sound`. On a fresh machine run `lake exe cache get` first, so that Mathlib is downloaded and not compiled; if `setup_mathlib.sh`
-has been run, `mkdir -p .lake && ln -s ~/leanml/gtc/.lake/packages .lake/packages` reuses that copy.
+`Quot.sound`. On a fresh machine (no `lake`), run these first; they install elan, the pinned Lean and the prebuilt Mathlib (about 11 GB)
+and then build:
+
+```sh
+cd lean
+sh setup_mathlib.sh                       # elan, Lean 4.37.0-rc2, Mathlib in ~/leanml/gtc
+export PATH="$HOME/.elan/bin:$PATH"
+mkdir -p .lake && ln -s ~/leanml/gtc/.lake/packages .lake/packages
+lake build
+```
+
+`lake exe cache get` inside `lean/` can replace the `mkdir`/`ln` line (a second copy of Mathlib). Never run `lake build` without one of
+the two: it would compile Mathlib. Fresh-machine run: [report](../tools/meet/referee/lean_rebuild.md).
 
 ### `Nest.lean`: any number of legs of 2 on one node (main README §38, [src/tips §1](../src/tips/WRITEUP.md))
 

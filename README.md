@@ -6145,7 +6145,9 @@ on slot 0; T = T′ + y with y a new leaf on p.
   every K; `nest_below`, `nest_above` add depth 1; `fill_graceful`: any filling of the opened slots that uses
   each new slot and each length 1..2K once is graceful. [`lean/LegsFirst.lean`](lean/LegsFirst.lean),
   `LegsFirst.order_lemma`: the legs-first order lemma for trees. Not in Lean: tables for deeper q, legs of 3
-  nodes, a tip coming off alone, and that every step has a ready line. The build was run by the worker only.
+  nodes, a tip coming off alone, and that every step has a ready line. Rebuilt from nothing on a fresh machine by an independent session
+  ([`lean_rebuild`](tools/meet/referee/lean_rebuild.md)): `lake build` passes, the theorems use only `propext`,
+  `Classical.choice`, `Quot.sound`, and the statements match the prose (the 5-node host with K = 3 reproduces the picture).
 * **What is missing for a proof:** (A) R for a leaf added at a node that keeps another branch; (B) every tree
   with deg v ≥ 3 whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
   alone. Referee B looked for a closed stronger statement to carry an induction and found none: R* plus a
