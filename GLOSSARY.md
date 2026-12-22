@@ -20,7 +20,8 @@ search from the definition, and the script checks the property it shows. What **
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
-[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Swap for a leg of 3](#swap-for-a-leg-of-3)
+[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) ·
+[Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -496,6 +497,22 @@ leave are just right for a leg of 3 nodes on the node at slot x ([`src/leg3`](sr
 refereed).
 
 ![the swap](figures/gloss_swap.png)
+
+## Nest
+
+A way to give one node q any number of legs of 2 nodes at once. The new nodes go into a gap with every arc above it, as nested
+pairs: first with last, second with last but one, and so on. In each pair the node at an even distance from q is joined to q. The even lengths
+are then used from q and the odd ones inside the pairs. It works when q stands next to the gap or one slot away
+([`src/tips`](src/tips/WRITEUP.md) §1; argued, not refereed).
+
+![the nest](figures/tips_nest.png)
+
+## Pair swap
+
+Three pairs of a [nest](#nest) become two legs of 3 nodes, on the same six slots and with the same six lengths
+([`src/tips`](src/tips/WRITEUP.md) §2; argued, not refereed). Not the same move as the [swap for a leg of 3](#swap-for-a-leg-of-3).
+
+![the pair swap](figures/tips_swap.png)
 
 # Lemmas and rules
 
