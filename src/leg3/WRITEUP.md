@@ -8,7 +8,7 @@
 2. **It explains the lengths.** A leg of 1 has at most one swap, a leg of 2 at most two, and only when x is divisible by 2, 3 or 4. Neither ever keeps a gap that lies below q. A leg of 3 has a free number a, and longer legs have at least as much room in the data. (§1)
 3. **It gives a statement for all sizes.** *Every tree in which some node v has enough leaves has a graceful line with v on slot 0.* "Enough" is a cubic in the number k of other nodes. Such a line can also be made ready at any child p of v if at least half of p's children are leaves. (§3; argued, not refereed)
 4. **It is not the reason for the observation.** The swap needs three leaves of v below q, and most small cases do not have them: it applies in 1,203 of 31,963 cases at 11 nodes. Maps that keep the old order also die out, from 4.2 usable nodes per line at 8 nodes to 0.6 at 24. No map was found for v without leaves. (§4)
-5. **The observation holds at degree 3 and more as far as tested.** 0 drops for legs of 3 to 7 (474,315 cases for 3). At degree 1 and 2 it **fails**. In the worst family at degree 3 the gain from a leg of 4 shrinks, 4.7, 4.1, 3.3, 3.1 times, but slows down. In that family the size modulo 3 decides, and a leg of 3 is the shortest that keeps it. (§2)
+5. **The observation holds at degree 3 and more as far as tested.** 0 drops for legs of 3 to 7 (474,315 cases for 3). At degree 1 and 2 it **fails**. In the worst family at degree 3 the gain from a leg of 4 shrinks, 4.7, 4.1, 3.3, 3.1, 2.8 times, up to 29 nodes, but the fall slows down. In that family the size modulo 3 decides, and a leg of 3 is the shortest that keeps it. (§2)
 
 **The pay-off asked for**, "ready at p stays ready at p after a leg of 3 at any q", is argued only when v has leaves to spare. For v without leaves it is open, and it **fails** at degree 1. §5 lists what would remain.
 
@@ -102,7 +102,7 @@ Every (T′, v, p, q) with T′ from 5 nodes up and at most 16 nodes in all (`al
 * *Positive stays positive:* for legs of 3 to 7 it fails only at deg v = 1, in 6 cases, from two trees. v has one child p, p has one child, and that child has six leaves (or ten, at 13 nodes). A leg of 3 on v itself, the parent of p, takes the count from 1 to 0. The remaining four cases have one to four extra nodes above, with p's parent carrying the leg where I checked (up to 11 nodes).
 * For deg v ≥ 4, "positive stays positive" adds nothing new in this range: there every p is ready anyway ([`src/count` §1](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/count/WRITEUP.md)).
 
-**The family with the smallest gains.** Let v have j leaves and one bare path, with p the first node of the path. Exact counts of ready lines (`pathcount.cpp`; `pathready.cpp` agrees and goes on to 137,369 at 24, 1,750,384 at 25 and 272,230 at 26 for j = 2):
+**The family with the smallest gains.** Let v have j leaves and one bare path, with p the first node of the path. Exact counts of ready lines (`pathcount.cpp`; `pathready.cpp` agrees and goes on to 137,369 at 24, 1,750,384 at 25 272,230 at 26 and 4,849,290 at 29 for j = 2):
 
 | nodes of T′ | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -112,7 +112,7 @@ Every (T′, v, p, q) with T′ from 5 nodes up and at most 16 nodes in all (`al
 * The count depends on the size modulo 3. A leg of 3 on the end of the path stays in the same class. A leg of 4 does not.
 * At degree 2 the count is exactly 1 at 9, 12, 15, 18 and 21 nodes. So a leg of 4 takes 274 lines to 1, while a leg of 3 keeps 1 at 1.
 * At degree 3 one more *leaf* on the end loses more and more: 368 to 161, 5,623 to 1,495, 89,227 to 18,337, and 1,750,384 to 272,230 from 25 to 26 nodes. The factors are .44, .27, .21, .16.
-* **A leg of 4** at degree 3 gains less each time, but the fall is slowing: 13 to 17 nodes 4.7 times, 16 to 20 nodes 4.1, 19 to 23 nodes 3.3, 22 to 26 nodes 3.1. I had guessed that it would soon turn into a loss. These numbers do not show that. Whether it ever loses is open.
+* **A leg of 4** at degree 3 gains less each time, but the fall is slowing: 13 to 17 nodes 4.7 times, 16 to 20 nodes 4.1, 19 to 23 nodes 3.3, 22 to 26 nodes 3.1, 25 to 29 nodes 2.8. I had guessed that it would soon turn into a loss. These numbers do not show that. Whether it ever loses is open.
 
 **Why the size modulo 3 matters** *(read off the lists at 14 to 22 nodes; the arithmetic is exact, the shape is an Observation)*. In most ready lines (13 of 17 at 14 nodes, 5,622 of 5,623 at 19, 7,842 of 9,948 at 21; nearly all others have p one slot lower) p sits on the top slot N, and then the gap that serves it has g + h = N. The N − h = g longest brackets all cross the gap. Above the gap are N + 1 − g slots, and a path node carries at most two brackets. So exactly 2(N + 1 − g) − g = 2N + 2 − 3g places above the gap are left without a long bracket. This number is fixed modulo 3 by N, and it must be small. So g is about two thirds of N, and the long brackets zigzag between the lowest and the highest third. A leg of 3 lets g grow by 2 and h by 1 and leaves the spare places as they were. A leg of 1, 2 or 4 has to change them. `slack.py` lists the possible values.
 
@@ -223,7 +223,8 @@ So even the full statement would leave infinitely many trees: those whose bare l
 | two legs of 2, or a leaf and a leg of 2, keep a gap for most pairs of slots | wrong: none, and about half |
 | INSERT with one leaf moved is below half of the nodes q at 16 nodes | wrong: .87; it reaches .53 at 22 |
 | greatest slot in Theorem A a small multiple of k | right for small k; up to 90 k for long paths |
-| a leg of 4 or 5 drops in the path family by 20 nodes at degree 3 | wrong: 368 to 1,495 and 90 to 1,495; nor by 26 nodes for a leg of 4 |
+| a leg of 4 or 5 drops in the path family by 20 nodes at degree 3 | wrong: 368 to 1,495 and 90 to 1,495; nor by 29 nodes for a leg of 4 |
+| 29 nodes in that family: about 5,000,000 | 4,849,290 |
 
 ## 7. Commands
 
@@ -236,5 +237,5 @@ python3 swapcheck.py 1 300; python3 swapcheck.py 7 1500; python3 iter.py 1 150; 
 python3 build.py 1 300 1 12; python3 build.py 5 300 1 12; python3 build.py 2 40 20 60; python3 build.py 3 3 150 300; python3 readyrich.py 1 1000 10; python3 readyrich.py 2 150 40
 out/ins 8 3; out/ins 9 3; out/ins 10 3; out/ins 11 3; out/move1 8 3; out/move1 9 3; out/share 24 60 1; python3 pat.py 9 3
 python3 twoleaf.py 1 400; python3 rigid.py 24; out/branch 9 3 3; out/branch 10 3 3; out/freedom 3 9 10 11 12 23 24 35 36; out/pathcount 1 14 15 16 17 18 19 20 21 22; out/pathcount 2 14 15 16 17 18 19 20 21 22 23
-python3 remain.py 14 4; python3 slack.py 2 13 40; python3 least.py 10 4; out/share1 22 24 1 3; DIST=1 out/pathready 2 14 19 21; out/pathready 2 24 25 26      # 26 nodes: some minutes
+python3 remain.py 14 4; python3 slack.py 2 13 40; python3 least.py 10 4; out/share1 22 24 1 3; DIST=1 out/pathready 2 14 19 21; out/pathready 2 24 25 26      # 26 nodes: some minutes; 29 nodes: about 40 minutes
 ```
