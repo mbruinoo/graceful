@@ -6231,3 +6231,45 @@ the spine. By hand; no table. ([`src/lobster/WRITEUP.md`](src/lobster/WRITEUP.md
 * Not reached: lobsters with few leaves, lone armed spine nodes between bare ones, all lobsters (Bermond's
   conjecture stays a **Conjecture**). The finite table without a leaf condition did not close (62 of 64 and 120 of
   128 patterns).
+
+## 41. Which slots: the balance rule
+
+**Found.** In a labelling with a gap that has every arc above it, the nodes that are not leaves must balance
+around the middle of their own side: the sum of (edges − 1) × (distance from the middle of the node's side,
+positive towards the gap) is 0. For branches with at most 3 edges at every node this is, on the evidence, almost
+the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.md`](src/slots/WRITEUP.md);
+![balance](figures/slots_balance.png); words: [balance rule](GLOSSARY.md#balance-rule),
+[marked slot set](GLOSSARY.md#marked-slot-set), [wide node](GLOSSARY.md#wide-node).)
+
+* **Balance rule. Proved** (referees [`slots_A`](tools/meet/referee/slots_A.md),
+  [`slots_B`](tools/meet/referee/slots_B.md)). It is the sum of the edge lengths written out; the edge above the
+  root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings).
+  Literature: taken mod 2 it is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen, DMTCS 14:1 (2012)
+  159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). The exact identity was
+  not found (moderate search; Rosa–Širáň 1995 not opened). It is strictly stronger than their parity property,
+  first at 11 nodes (the spider with five legs of 2 nodes). Not a claim of novelty.
+* **Proved** (same referees): a root with one branch can stand on slot 0 exactly when its child can; a bare tail on
+  a branch whose root cannot stand on slot 0 misses exactly the two end slots, at every size; a family with L
+  leaves on one node whose root has only the first and last slot, for every L; the joining rule for a marked leaf
+  (a lower bound for the marked slot set, for "a given leaf comes off alone" only).
+* **Wide-node rule.** A node c with f nodes on its side, k nodes of the other side not joined to it and h
+  neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1)). So a tree of diameter 4 has such a labelling
+  exactly when it is a caterpillar ("when": **Classical**, Rosa). One referee (`slots_A` §6b): no gap; never
+  wrong on all 32,507 trees with 2 to 16 nodes. Second referee pending, so not yet marked Proved.
+* **Fails:** "from 19 nodes on, the root of a branch with at most 3 edges per node reaches every slot balance
+  allows, tails aside." Smallest counterexample, found by both referees independently, 19 nodes:
+  `((()((()())(()())))(()((()())(()()))))`; balance allows slots 0, 2, …, 12; slots 2 and 10 are impossible.
+* **Conjecture** (slots): for branches with at most 3 edges at every node there is a size from which the root
+  reaches every slot the balance rule allows, except bare tails on a branch whose root cannot stand on slot 0.
+  Evidence: every branch at 20 nodes (676,157) and 21 nodes (1,563,372); exceptions that are not tails at 16 to
+  21 nodes: 34, 10, 3, 1, 0, 0; samples to 26 nodes. It is stronger than a yes to Question 6.2.1 of Brinkmann et
+  al. (for maximum degree 3 and at least 15 nodes, is the parity property the same as having no such labelling?),
+  whose data to 36 nodes agree with yes: trees of maximum degree 3 with no such labelling occur only at 7, 8, 9,
+  10, 12, 15, 23, 31 nodes (1, 1, 1, 2, 1, 1, 2, 6 trees). Their data do not bear on root positions.
+* **Observation** (all rooted branches, any degrees): full 64% at 12 nodes, 86.4% at 16; no slot 6% and 1.5%.
+  Totals of trees with no such labelling at 7 to 14 and 16 nodes (1, 2, 5, 11, 22, 44, 82, 147; 432) equal
+  Appendix A of Brinkmann et al. With at most 4 edges per node the exceptions still grow at 17 nodes.
+* **Fails** (write-up's side remark): "Rosa's parity condition is contained in the balance rule" as argued; the
+  true statement is the mod 2 one above.
+* Where an induction stops: joining needs one more marked node than it gives back when two marked nodes are
+  neighbours, one at the outer end and one beside the gap (10.6% of such requests can be met at 14 nodes).
