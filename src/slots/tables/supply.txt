@@ -28,3 +28,13 @@ lobster       100     60     86.7     93.3  {'v, slot sets do not meet': 2, 'v, 
 thin          100     60     95.0     96.7  {'v, no order fits': 2}   (0.9s)
 uniform       100     60     91.7     98.3  {'v, slot sets do not meet': 1}   (0.8s)
 searches 705 of which gave a slot 632 | on branches with no known slot 141 gave 72
+n 200 trees per kind 30 thin 0.34 tries 100 max 110  404s
+kind            n  trees  1 pass%   built%  missing
+caterpillar   200     30    100.0    100.0  {}   (2.8s)
+crowded       200     30     63.3     93.3  {'v, no order fits': 1, 'q, crowd of leaves near': 1}   (22.9s)
+farleaf       200     30    100.0    100.0  {}   (1.0s)
+legsonly      200     30     66.7     86.7  {'q, no slot at all': 2, 'v, no order fits': 1, 'v, slot sets do not meet': 1}   (3.2s)
+lobster       200     30     76.7     80.0  {'q, no slot at all': 5, 'q, crowd of leaves near': 1}   (16.0s)
+thin          200     30     86.7     96.7  {'v, slot sets do not meet': 1}   (3.8s)
+uniform       200     30     90.0     96.7  {'v, slot sets do not meet': 1}   (3.0s)
+searches 735 of which gave a slot 469 | on branches with no known slot 242 gave 63

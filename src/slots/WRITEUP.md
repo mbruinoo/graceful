@@ -195,7 +195,7 @@ So one leaf at q helps two times in three, a leaf and a leg of 2 in 94 of 100. *
 | many of degree 2 | 96.7 | 96.7 | 96.7 | 96.7 | 96.7 |
 | uniform | 96.7 | **98.3** | **98.3** | 96.7 | 96.7 |
 
-60 trees per kind at 100 nodes, 30 at 200, so one tree is 1.7 or 3.3 percent. The step is a search and not a rule: it shows where the rules are too weak, it is no argument for all sizes. "q, no slot at all" goes from 6 trees to 2 at 100 nodes and from 9 to 7 at 200. The 200-node cases left are mostly branches of 76 to 183 nodes, above the search limit of 60.
+60 trees per kind at 100 nodes, 30 at 200, so one tree is 1.7 or 3.3 percent. The step is a search and not a rule: it shows where the rules are too weak, it is no argument for all sizes. "q, no slot at all" goes from 6 trees to 2 at 100 nodes and from 9 to 7 at 200. The 200-node cases left are mostly branches of 76 to 183 nodes, above the search limit of 60. With the limit raised to 110 nodes and thin sets searched too, lobsters at 200 nodes reach 80 % and the other kinds stay as in the last column; 63 of 242 searches on branches without a known slot gave one. The builder stops on a clock, so a difference of one tree may be timing.
 
 ## 7. Expected and found
 
@@ -224,7 +224,7 @@ python3 mk.py out/m3_16.txt 3; python3 none.py; python3 pk.py out/p3_11.txt out/
 python3 check.py 8; python3 checkjoin.py; python3 onecheck.py; python3 crowd.py; python3 fam.py      # checks; check.py and checkjoin.py work from the definitions
 python3 sample.py 24 100 300 40000 deg3 deg4 deg5; python3 big.py 100 8 2                              # big.py needs src/e2e/out/fill.so
 python3 diam4.py 14; python3 wide.py 16; python3 fam1.py; python3 rescue.py; python3 stay.py            # section 6
-python3 supply.py 100 60; python3 supply.py 200 30; python3 supply.py 100 60 thin=0.34                # needs the libraries of src/e2e and src/two
+python3 supply.py 100 60; python3 supply.py 200 30; python3 supply.py 100 60 thin=0.34; python3 supply.py 200 30 thin=0.34 max=110 tries=100                # needs the libraries of src/e2e and src/two
 cd ../.. && python3 src/figs/slots_figs.py
 ```
 
