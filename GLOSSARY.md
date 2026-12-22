@@ -273,6 +273,11 @@ new leaf go in. Picture under [Sorted-gap insert](#sorted-gap-insert).
 
 A gap between two neighbouring slots that every arc passes over.
 
+Older word. In replies say it plainly: *a gap with every arc above it*. Any gap has some number of arcs above it; this
+is the case where that number is all of them. A labelling with such a gap is an [α-labelling](#alpha-labelling), the
+literature's term.
+
+
 ![throat](figures/gloss_throat.png)
 
 Six more on 8 nodes, three with a throat and three without. Of the 752 graceful labellings on 8 nodes, 132 have a
