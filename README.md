@@ -5718,3 +5718,49 @@ brackets forming a tree). Each argument is written in the file cited and was rea
   [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1: an α-labeled graph and a gracefully labeled graph
   glued at the right labels are graceful); that peels are kept was not found. The survival rule, path law and
   two-stars lemma were not found. Not a claim of novelty.
+  Literature pass of 22 Dec 2026 (ledger row 101, partial, primary sources read only through quotations): PD,
+  the clone lemma and the leaf part of the gluing lemma were not found. Relatives: Van Bussel, Discrete Math. 277
+  (2004) 193–218, on which vertices can carry label 0 (0-centred, 0-rotatable trees), as quoted in
+  [arXiv:1403.1564](https://arxiv.org/abs/1403.1564); growing a graceful tree by leaves at the vertex labelled 0
+  ([arXiv:2312.16235](https://arxiv.org/abs/2312.16235) §1), the one-leaf end case of the clone lemma; the
+  Hrnčiar–Haviar transfer; MathWorld's "Leaf extensions". Not a claim of novelty.
+
+## 30. Edges as nodes: the loops of a graceful line, and why they cannot stay short
+
+Put a node v on slot 0 of a graceful line with nodes on slots 0..N. Every other node c owns one bracket, the one
+towards v; write π(c) for its length. Since the lengths are 1..N once each, π is a permutation of 1..N. (π is the
+"permutation basis" of Gnang and Wass, [arXiv:1808.05551](https://arxiv.org/abs/1808.05551), and Gnang,
+[arXiv:2202.03178](https://arxiv.org/abs/2202.03178); the idea of mapping edges to nodes is also the author's
+fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.gif`](src/pdstep/pic/loop.gif).
+
+* **Loop move. Proved** ([`src/pdstep/WRITEUP.md`](src/pdstep/WRITEUP.md) §1; referees
+  [`cycle_A`](tools/meet/referee/cycle_A.md), [`cycle_B`](tools/meet/referee/cycle_B.md)). Let Z be a set of nodes
+  other than v. Re-hanging every node of Z straight onto v leaves a graceful line exactly when π maps Z onto
+  itself, that is, when Z is a union of cycles of π ("exactly when" is referee B's addition). Folding the cycles
+  one after another ends at the star. Needed: a graceful line of a tree and v on an end slot; v need not have the
+  largest degree.
+* **Observation.** 0 violations on every graceful line on 3 to 12 nodes and on random lines to 3000 nodes (the two
+  referees' own code).
+* "Every tree and every node v of largest degree has a graceful line with v on slot 0 and all cycles of π of
+  length at most 5" (C5) is true for all trees on n ≤ 18 and **fails**: on the path with 148 nodes every line has
+  a cycle of length 6 or more, for every position of v (referee A, linear program, the NO answers re-checked in
+  whole numbers by separate code); independently, no line at 149 nodes (referee B, integer certificate checked by
+  a separate program). Neither is shown to be the smallest. Smaller bounds: 2 fails at 7 nodes, 3 at 9, 4 at 22
+  (path, v next to its end; exhaustive). Bound 4 with v of degree 3 fails for every three-legged spider on 101
+  nodes with v the centre (referee B).
+* No fixed bound holds (the author's prediction of 22 Dec 2026). Two arguments for all sizes, one by each
+  referee, **neither refereed yet**: (B) on any graceful line Σ over brackets {u, w} of (u + w − N)² equals
+  N(N+1)/2 + ½ Σ over nodes u of (deg u − 2)(2u − N)², so on a path π(c) stays close to the folding map |2c − N|,
+  and the longest cycle is at least ½ log₂(n / number of leaves) − 2.3; (A) a tree with all cycles of length at
+  most 5 has at least 0.0041 n − 4.7 leaves. On the other side, with v at the end of a path on 2^s + 1 nodes the
+  zigzag has longest cycle at most s + 1.
+* Open: trees in which a fixed share of the nodes are leaves. Combs and sampled cubic trees to 20 nodes need
+  cycles of length only 2 or 3, and neither argument reaches them.
+* Attribution: the loop move and C5 are the PD-step worker's; the failure, the identity and the bounds are the
+  referees'. Literature pass of 22 Dec 2026 (ledger row 103, moderate): the loop move was not found; Gnang's
+  Composition Lemma is the closest relative. The identity in (B) is elementary: with x_u = f(u) − N/2,
+  (x_u + x_w)² = 2x_u² + 2x_w² − (x_u − x_w)²; sum over brackets, use Σ (x_u − x_w)² = Σ k² (graceful) and
+  Σ x_u² = N(N+1)(N+2)/12 (each label once). It holds for any graceful graph and was not found written down
+  (ledger row 106; Vietri, Util. Math. 89 (2012) 275–287 and Australas. J. Combin. 73 (2019) 261–273, on
+  necessary conditions, not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
+  a claim of novelty.

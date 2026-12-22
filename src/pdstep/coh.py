@@ -11,7 +11,7 @@ for m in range(4,N+1):
     for i,w in enumerate(R):
         ti=int(w[0]);x=X[m,i];per.setdefault(ti,[]).append((x,[X[int(a),int(b)] for a,b,k in (e.split(':') for e in w[2:]) if k in K]))
     for ti,L in per.items():
-        s,D=t[ti];D=int(D);free=(D==2 and '2' not in K) or D==m-1
+        s,D=t[ti][:2];D=int(D);free=(D==2 and '2' not in K) or D==m-1
         M.AddExactlyOne([x for x,_ in L])
         if free: continue
         b=B[m,ti]=M.NewBoolVar('');name[m,ti]=s

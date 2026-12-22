@@ -1,0 +1,12 @@
+KILLS (candidate | killed by | command)
+Any P+ stronger than PD whose lines step back by single leaves and true pairs to P+ lines, bases the stars and paths | 9 nodes, (()()((())(()()))); then 6, 9, 23, 49 further pairs at 12 to 15 | out/chain 15 svpA2
+The same with clean sets of up to 4 leaves | 9 nodes, the same tree; 2, 1, 16, 31 at 12 to 15 | out/chain 15 svpc2A
+The same with re-hangs onto v and smoothing of nodes of degree 2 | 14 nodes, (((()))(()(()))(((((())))))) and ((())((((()))))((())((())))) | out/chain 14 svpctuwdD2A
+Slides alone from the star reach a PD line of every pair | 9 nodes, the path ((())(((((())))))) ; only miss to 13 | out/chain 13 xy
+Classical transfers (two branches, one node to one node) and flips reach a PD line of every pair | 5 nodes; 1,533 of 1,970 missing at 13 | ./abl.sh 13 rf
+Some set of leaves always leaves a PD line of the smaller tree | 9 nodes, (()()((())(()()))) and paths at 11, 12, 13 | out/exc 9
+One PD line per pair, chosen for most ports / a throat / most sorted gaps / most single peels, each from a chosen one, no bases but stars and paths | 8 nodes; 2.4 to 3.2 % missed at 13 | out/greedy 13 svpctuwdD p 5
+v of largest degree, graceful line with pi an involution (cycles at most 2) | 7 nodes, ((())(())(())) | out/cyc 7
+Cycles at most 3 | 9 nodes, ((((())))(((())))) | out/cyc 9
+Cycles at most 4 | 22 nodes, the path with v next to its end (exhaustive); all pairs to 18 nodes hold | EXACT=1 out/c4 4 12 < out/p2
+Any fixed bound on the cycles with v arbitrary | needed length 7, 8, 9, 10 at 9 to 12 nodes (n - 2 so far; Observation, not a refutation for all bounds) | out/cyc 12 a

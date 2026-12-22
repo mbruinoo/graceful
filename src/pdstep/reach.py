@@ -23,7 +23,7 @@ for gap in (1,2):
     print('gap',gap,'(trees one leaf up)' if gap==1 else '(trees two leaves up, one move)')
     for m in range(6,N+1-gap):
         up=defaultdict(set)
-        for i,(s,D) in enumerate(tr[m+gap]):
+        for i,(s,D) in enumerate(t[:2] for t in tr[m+gap]):
             if int(D)==2: continue
             P=parse(s);lf=[x for x in range(1,len(P)) if x not in P]
             sets=[{x} for x in lf] if gap==1 else [{x,y} for x in lf for y in lf if x<y]
