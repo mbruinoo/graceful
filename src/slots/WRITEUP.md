@@ -7,9 +7,10 @@
 1. **The surviving candidate (Conjecture, §3).** *Take a branch on 19 or more nodes with at most 3 edges at every node, the edge above the root counted. Its root reaches every slot that balance allows. The one exception is a bare tail on top of a smaller branch whose root cannot stand on slot 0: there exactly the two end slots are missing.* At 18 nodes 127,868 of 127,912 branches follow the balance rule exactly, 41 are such tails, and 3 are left over. At 16 nodes 34 were left over, at 17 nodes 10.
 2. **Three small facts for all sizes** (argued, not refereed, §2): the balance rule; a tail passes on "slot 0 or not"; a family with a growing crowd of leaves in which the root keeps only the two end slots for ever. So a limit on the edges at a node is needed.
 3. **Marks cost little in large branches (§4).** Ask in addition that a given leaf [comes off alone](../../GLOSSARY.md#comes-off-alone): with at most 3 edges at a node, 98.1 % of the slots remain at 16 nodes. [Ready](../../GLOSSARY.md#ready) at a given inner node p: 99.4 % at 15 nodes, and no branch loses everything at 14 or 15 (Observation). There is an exact joining rule for the marks.
-4. **What does not work yet (§5).** The candidate is not carried by joining alone. A cut needs one more marked node than it gives back when the marked nodes stand close together. This is a precise gap, and it is open.
+4. **Why some branches have no slot at all, and how to get one (§6).** A **wide node**, joined to all or nearly all nodes of the other side, can have only few neighbours that are not leaves (argued, all sizes). So a tree of diameter 4 has a line with a gap only if it is a caterpillar. But most "no slot at all" stops of the builder are not of this kind: the slots exist and the rules miss them. With those slots found by search, the builder of [`src/two`](../two/WRITEUP.md) makes more trees: at 100 nodes crowded ones go from 96.7 to 100 %, lobsters from 90 to 93.3 %.
+5. **What does not work yet (§5).** The candidate is not carried by joining alone. A cut needs one more marked node than it gives back when the marked nodes stand close together. This is a precise gap, and it is open.
 
-Status: 1 and 3 are search results. The number 19 in 1 is read off the trend: no size above 18 was searched completely. Nothing here proves the Graceful Tree Conjecture, and the literature risk in §7 is real.
+Status: 1 and 3 are search results. The number 19 in 1 is read off the trend: no size above 18 was searched completely. Nothing here proves the Graceful Tree Conjecture, and the literature risk in §8 is real.
 
 ## Words
 
@@ -22,6 +23,7 @@ Status: 1 and 3 are search results. The number 19 in 1 is read off the trend: no
 | full | S(B) is everything, 0 to f − 1 | bare leg of 4 |
 | [balance](../../GLOSSARY.md#balance-rule) | §2, Lemma 1 | the picture there |
 | tail | nodes above a branch, one after another, with nothing else on them; the root is the top one | b in the picture of Lemma 2 |
+| wide node | a node joined to all nodes of the other side except k, with k small | the centre of a tree of diameter 4: k = 0 |
 | stem | a branch whose root has two or more branches and cannot stand on slot 0; tails on it miss both ends | `((())(()))`, slot 1 only |
 | crowd | many leaves on one node | w in the picture of Lemma 3 |
 | at most D edges | every node of the branch has at most D edges, the edge above the root counted | D = 3: every node has at most two branches below |
@@ -40,7 +42,7 @@ All rooted branches to 16 nodes, and to 18 nodes with at most 3 edges at a node 
 | 14 | 32,973 | 25,049 | 1,089 | 1,666 | 25,116 |
 | 16 | 235,381 | 203,312 (86 %) | 3,579 (1.5 %) | 6,508 | 203,427 |
 
-* **The 285 with no slot.** "No slot" belongs to the tree and not to the root: some root has a slot exactly when the tree has a line with a gap. The 285 are 44 trees on 12 nodes with different roots. Number of such trees on 7 to 13 nodes: 1, 2, 5, 11, 22, 44, 82. The smallest is the spider with three legs of 2, which balance forbids. Of the 285 none is forbidden by balance, so another cause is at work. I did not find it.
+* **The 285 with no slot.** "No slot" belongs to the tree and not to the root: some root has a slot exactly when the tree has a line with a gap. The 285 are 44 trees on 12 nodes with different roots. Number of such trees on 7 to 13 nodes: 1, 2, 5, 11, 22, 44, 82. The smallest is the spider with three legs of 2, which balance forbids. Of the 285 none is forbidden by balance, so another cause is at work: for more than half of these trees (25 of 44) it is the wide node of §6. The other 19 are not explained.
 * **The 360 that miss only the middle.** Balance explains 6. A crowded node on the root's side, my first guess, is not more frequent among them (24 %) than among full branches (26 %). **No common cause found.** They thin out with size: with at most 3 edges at a node 63 at 13 nodes, 32 at 16, 8 at 17, 2 at 18 (balance cases not counted).
 * **What decides is crowding.** At 16 nodes 1.4 % of the branches whose largest degree inside the branch is 3 are not full, 30 % at degree 6, 60 % at degree 9.
 * **Bare paths, any root.** S = balance for all of them to 18 nodes, except two: the root next to an end on 6 nodes, and the middle of 9 (Observation).
@@ -157,20 +159,58 @@ Pairs fill up as well (3 or more steps: 45 % at 9 nodes, 63 % at 12, 79 % at 14)
 
 **Argued:** the three lemmas, the marked joining rule, and that a cut between the marks keeps their number. **Observed:** H(3) to 18 nodes, the filling of marked sets and pairs, the share of glued lines. **Missing:** H for all sizes; for that, a way to place two *neighbouring* nodes b and q, one outside and one beside the gap. It is the smallest statement I know that a cut cannot reach.
 
-## 6. Expected and found
+## 6. No slot at all: why, and what gives one back
+
+**Lemma 4 (wide node; argued, all sizes, not refereed).** *Let c be a node, f the number of nodes on its side, k the number of nodes of the other side that are not joined to c, and h the number of neighbours of c that are not leaves. If the tree has a line with a gap, then h ≤ 2 + k + √(2k(f − 1)).*
+
+![wide node](../../figures/slots_wide.png)
+
+*Why, for k = 0.* Let c have place r. Its arcs use the sums r, r + 1, …, r + g − 1, one for each place on the other side. Left are the r sums below r and the f − 1 − r sums above. All other nodes of c's side are joined only to one neighbour of c, so each has one arc. A small sum can only come from a node with place below r. There are r of those, places 0 to r − 1, one arc each, and their sums must be 0 to r − 1, which already is the total of their own places. So all their arcs end at place 0 of the other side. In the same way all large sums end at the last place. So only two neighbours of c have a second arc. ∎
+
+*For k > 0.* Now k more arcs of other nodes may use the sums that c leaves free in the middle. Say k₁ of them start at places below r and k₂ above, k₁ + k₂ ≤ k. The r arcs with small sums still start below r. A place below r without a small arc needs a middle arc, so the small arcs start at r − k₁ or more different places, and the total of those places is at least 0 + 1 + … + (r − k₁ − 1). The total of the sums is 0 + … + (r − 1). So at most k₁·r is left for the places at the other end. If h₁ different places other than 0 are used there, h₁(h₁ + 1)/2 ≤ k₁·r, so h₁ ≤ √(2k₁r). The same for the large sums, with h₂ ≤ √(2k₂(f − 1 − r)). Both together are at most √(2k(f − 1)). Add the two end places, and k for the middle arcs. ∎
+
+* **Diameter 4.** The centre has k = 0. So *a tree of diameter 4 has a line with a gap exactly when it is a caterpillar* (that caterpillars have one is Classical, Rosa 1967). I believe this is known, in the work of Huang, Kotzig and Rosa, but did not find the page. Checked: all 98 such trees on 7 to 13 nodes and 58 on 14 have none ([`diam4.py`](diam4.py)).
+* **One leg longer.** A centre with p legs of 2 and one leg of 3 has k = 1. No line with a gap for any p ≥ 3: full search for p = 3 to 6, the same count done exactly for p = 5 and up to 13, the formula from p = 6 on ([`fam1.py`](fam1.py)). For p = 2 there is one.
+* **How much it explains.** Trees without a line with a gap: 44 on 12 nodes, 147 on 14, 432 on 16. The rule, counted exactly, forbids 25, 59 and 124 of them, and never a tree that has one (all 32,494 trees on 7 to 16 nodes, [`wide.py`](wide.py)). The rest have diameter 5 or more and are **not explained**.
+
+**What gives a slot back.** Let C be a branch without a slot, and q the node above it. The unit "q with C and some leaves or legs of its own" may have slots, and then C is no obstacle. Branches C for which the unit still has none ([`rescue.py`](rescue.py), exact):
+
+| nodes of C | C without a slot | q alone | q + leaf | q + 3 leaves | q + leg of 2 | q + leaf + leg of 2 |
+|---|---|---|---|---|---|---|
+| 10 | 58 | 40 | 20 | 15 | 19 | 4 |
+| 11 | 128 | 88 | 43 | 32 | 41 | 8 |
+| 12 | 285 | 182 | 92 | 65 | 80 | 17 |
+
+So one leaf at q helps two times in three, a leaf and a leg of 2 in 94 of 100. **Leaves at q never help** when C is a tree of diameter 4 hung by its centre with three or more branches: the unit is again of diameter 4 and no caterpillar (Lemma 4, any number of leaves). That is 25 of the 92 at 12 nodes ([`stay.py`](stay.py)).
+
+**In the builder.** The builder reports "q, no slot at all" when its *rules* know no slot. I gave the ten smallest recorded cases ([`no_slot.txt`](../e2e/tables/no_slot.txt), 16 to 46 nodes) to the search: seven have slots, six of them all or all but two. The 16- and 18-node branches have none (known from [`src/e2e`](../e2e/WRITEUP.md)); one of 21 nodes stays open. [`supply.py`](supply.py) asks the search whenever the rules know no slot for a branch, or at most a third of its slots, and keeps the line found. Nothing else changes, and every finished tree is checked from the definition. Same random trees as in `src/two`, trees built in percent:
+
+| kind | 100 nodes, `src/two` | no slot: search | at most a third: search | 200 nodes, `src/two` | no slot: search |
+|---|---|---|---|---|---|
+| caterpillar-like | 100 | 100 | 100 | 100 | 100 |
+| crowded | 96.7 | 96.7 | **100** | 90 | **93.3** |
+| no leaf next to a branch | 100 | 100 | 100 | 100 | 100 |
+| legs only | 91.7 | 91.7 | 91.7 | 86.7 | 86.7 |
+| lobsters | 90 | **93.3** | **93.3** | 70 | **76.7** |
+| many of degree 2 | 96.7 | 96.7 | 96.7 | 96.7 | 96.7 |
+| uniform | 96.7 | **98.3** | **98.3** | 96.7 | 96.7 |
+
+60 trees per kind at 100 nodes, 30 at 200, so one tree is 1.7 or 3.3 percent. The step is a search and not a rule: it shows where the rules are too weak, it is no argument for all sizes. "q, no slot at all" goes from 6 trees to 2 at 100 nodes and from 9 to 7 at 200. The 200-node cases left are mostly branches of 76 to 183 nodes, above the search limit of 60. With the limit raised to 110 nodes and thin sets searched too, lobsters at 200 nodes reach 80 % and the other kinds stay as in the last column; 63 of 242 searches on branches without a known slot gave one. The builder stops on a clock, so a difference of one tree may be timing.
+
+## 7. Expected and found
 
 [`expected.md`](expected.md) was written run by run. Wrong guesses: that balance explains most small gaps (8 %); that the joining rule is exact for 60 % (24 %); that a mark costs a third of the slots for good (2 % at 16 nodes); that pairs fill only 3 or 4 nodes later than single slots (later than that).
 
 A counterexample row saved to the scratch store with a wrong tree was followed by a corrected one; use the rows with a `note`.
 
-## 7. Literature
+## 8. Literature
 
 Light search only (22 Dec 2026).
 * **The main risk, not read:** Brinkmann, Crevals, Mélot, Rylands, Steffen, *α-labelings and the structure of trees with nonzero α-deficit*, [DMTCS 14 (2012)](https://dmtcs.episciences.org/569). By its abstract it covers all trees to 26 nodes and trees with at most 3 edges at a node to 36, and it generalises a criterion for having no line with a gap. That may well contain Lemma 1, the count of trees with no slot, and the "no slot" part of H. The site cannot be reached from here.
 * The parity condition is Rosa's (1967). Slot sets are Kotzig's depth sets (1973), the gaps of bare legs Cattell's (2007), both as quoted in [referee B](../../tools/meet/referee/e2e_B.md).
 * Slot sets of *all* rooted branches, H and the marked sets: nothing found, which after so light a search means little. Not a claim of novelty.
 
-## 8. Commands
+## 9. Commands
 
 ```sh
 cd src/slots && mkdir -p out tables
@@ -183,6 +223,8 @@ python3 table.py; python3 settle.py; python3 ends.py 4 out/s13.txt out/s16.txt; 
 python3 mk.py out/m3_16.txt 3; python3 none.py; python3 pk.py out/p3_11.txt out/p3_14.txt; python3 cuts.py out/cut3_17.txt out/d3_18.txt
 python3 check.py 8; python3 checkjoin.py; python3 onecheck.py; python3 crowd.py; python3 fam.py      # checks; check.py and checkjoin.py work from the definitions
 python3 sample.py 24 100 300 40000 deg3 deg4 deg5; python3 big.py 100 8 2                              # big.py needs src/e2e/out/fill.so
+python3 diam4.py 14; python3 wide.py 16; python3 fam1.py; python3 rescue.py; python3 stay.py            # section 6
+python3 supply.py 100 60; python3 supply.py 200 30; python3 supply.py 100 60 thin=0.34; python3 supply.py 200 30 thin=0.34 max=110 tries=100                # needs the libraries of src/e2e and src/two
 cd ../.. && python3 src/figs/slots_figs.py
 ```
 
