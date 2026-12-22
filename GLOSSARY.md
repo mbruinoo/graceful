@@ -292,6 +292,10 @@ spine on. The literature has no single word for this: it is the classical caterp
 
 ![four staircases](figures/gloss_staircases.png)
 
+Another way to see it (the author's, 22 Dec 2026): a staircase is a graceful line in which no two arcs cross.
+**Observation**, every graceful line on at most 10 nodes: no crossing exactly when staircase
+(`python3 src/figs/noncrossing_check.py 9`).
+
 ## Permutation of a line
 
 With the root on slot 0, every other node owns one arc: the one towards the root. Write down, for each slot, the length of
