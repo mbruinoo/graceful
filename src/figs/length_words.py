@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws figures/gloss_length.png: an edge of length 3 with 2 nodes under it, and a path of length 3.
+"""Draws figures/gloss_length.png: an edge of length 3 with 2 nodes under it, and a path of 4 nodes.
 Usage: python3 src/figs/length_words.py   (the numbering is asserted graceful)"""
 import matplotlib
 matplotlib.use("Agg")
@@ -27,7 +27,7 @@ def draw(a, colour, title, note):
     a.set_xlim(-0.8, N + 0.8); a.set_ylim(-2.0, 3.4); a.set_aspect("equal"); a.axis("off")
 draw(ax[0], {edge: HOT}, "An edge of length 3",
      "The orange edge joins the nodes on 1 and 4:  4 − 1 = 3.\nIt has 2 nodes under it, on 2 and 3 (yellow).\nIts own two ends do not count as under it.")
-draw(ax[1], {e: BLUE for e in path}, "A path of length 3",
-     "The blue path is 0, 5, 1, 4: three edges in a row, four nodes.\nIts edges have lengths 5, 4 and 3.\n7 nodes sit on 0 to 6, so the longest edge has length 6.")
+draw(ax[1], {e: BLUE for e in path}, "A path of 4 nodes",
+     "The blue path is 0, 5, 1, 4: four nodes in a row (three edges).\nIts edges have lengths 5, 4 and 3.\n7 nodes sit on 0 to 6, so the longest edge has length 6.")
 fig.suptitle("The nodes are on the number line. Each edge is drawn as an arc, and its length is the distance between its two nodes.", fontsize=12.5, color=INK, y=1.0)
 fig.tight_layout(); fig.savefig("figures/gloss_length.png", dpi=150, bbox_inches="tight", facecolor="white")

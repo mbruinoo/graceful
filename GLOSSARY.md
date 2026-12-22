@@ -221,10 +221,11 @@ distance between its two nodes. An edge of length 3 has 2 nodes under it." A nod
 lies strictly between the edge's two ends. (Older entries say the arc "passes over" it; the literature calls the
 whole picture an *arc diagram*.)
 
-![an edge of length 3 and a path of length 3](figures/gloss_length.png)
+![an edge of length 3 and a path of 4 nodes](figures/gloss_length.png)
 
-An edge has a length and a path has a length; always say which. *An edge of length 3* is 3 apart on the number
-line. *A path of length 3* is three edges in a row (four nodes), as in the literature.
+Edges are sized by length, paths and legs by counting nodes: *an edge of length 3* is 3 apart on the number
+line; *a path of 4 nodes* is four nodes in a row. (The literature also says "a path of length 3" for that path,
+counting its three edges.)
 
 ## Graceful line
 
