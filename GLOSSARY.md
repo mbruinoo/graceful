@@ -1,8 +1,62 @@
 # Glossary, with a picture for every word
 
-One heading per word, so a reply can link straight to it (`GLOSSARY.md#root`). The pictures are drawn by
-[`src/figs/glossary.py`](src/figs/glossary.py) and the other scripts in [`src/figs/`](src/figs/); the examples in
-them are found by brute force from the definitions.
+One heading per word, so a reply can link straight to it (`GLOSSARY.md#root`). In most pictures the red-orange node is the
+[root](#root). The pictures are drawn by the `gloss*` and other scripts in [`src/figs/`](src/figs/); every example is found by
+search from the definition, and the script checks the property it shows. What **Proved**, **Classical**, **Conjecture**,
+**Observation** and **Fails** mean: [Status words](#status-words).
+
+<!-- contents -->
+
+**[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
+[Inner node](#inner-node) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) · [Path](#path) ·
+[Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) · [Lobster](#lobster) ·
+[K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) ·
+[Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
+
+**[The line picture](#the-line-picture)**: [Graceful numbering](#graceful-numbering) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
+[Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Sorted gap](#sorted-gap) · [Throat](#throat) · [Alpha-labelling](#alpha-labelling) ·
+[Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) · [Core](#core) ·
+[Ring](#ring) · [Block](#block)
+
+**[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
+[Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
+[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Swap for a leg of 3](#swap-for-a-leg-of-3)
+
+**[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
+[Clone lemma](#clone-lemma) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) · [Path law](#path-law) ·
+[Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) · [Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) ·
+[Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
+
+**[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
+[PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
+[C5](#c5) · [TE](#te) · [Home](#home) · [Ready share](#ready-share) · [TL](#tl) · [Conjecture A](#conjecture-a) ·
+[Conjecture B](#conjecture-b) · [Conjecture B3](#conjecture-b3) · [Kotzig's graph](#kotzigs-graph) · [Conjecture G](#conjecture-g)
+
+**[Older words](#older-words)**: [Growth placement](#growth-placement) · [Anchor](#anchor) · [Run](#run) · [Island](#island) · [Hole](#hole) · [Clean cut](#clean-cut) ·
+[Gap split](#gap-split) · [Deal](#deal) · [Zigzag deal](#zigzag-deal) · [Fattening](#fattening) · [Seam](#seam) · [Skolem sequence](#skolem-sequence) ·
+[Debt](#debt) · [Tidiness](#tidiness) · [Spare label](#spare-label) · [Spare leaf](#spare-leaf) · [One-band line](#one-band-line) · [Bracket](#bracket) ·
+[Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
+[Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
+[Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Status words](#status-words)
+
+<!-- end of contents -->
+
+# Shapes of trees
+
+## Node
+
+One of the points of a tree. Two nodes joined by an edge are *neighbours*. (Older pages say "dot" or "vertex".)
+Picture under [Root](#root).
+
+## Tree
+
+Nodes joined by edges so that there is exactly one way to walk from any node to any other. A tree with n nodes has
+n − 1 edges. Picture under [Root](#root); a drawing that is *not* a tree is under [Placement](#placement).
+
+## Degree
+
+The number of neighbours of a node. "v of largest degree" means that no node has more neighbours than v. Picture
+under [PD4](#pd4), where the root has degree 4 and the node on slot 5 has degree 5.
 
 ## Root
 
@@ -43,8 +97,32 @@ them are arms in this sense too.)
 
 ## Leg
 
-A branch that is a bare path, as in a spider (limb 1 in the picture under [Branch](#branch)). A leg can hang at
+A branch that is a bare path, as in a [spider](#spider) (limb 1 in the picture under [Branch](#branch)). A leg can hang at
 any node; when it hangs at the root it is a limb.
+
+## Path
+
+A tree that is one bare line of nodes, with no side nodes. Picture under [Anchor](#anchor).
+
+## Star
+
+One node joined to all the others.
+
+![star and double star](figures/gloss_star_double_star.png)
+
+"The star" can also mean its simplest graceful line: every arc starts at slot 0 (first panel under
+[Conjecture A](#conjecture-a)).
+
+## Double star
+
+Two neighbouring nodes; every other node is a leaf on one of the two (picture under [Star](#star)).
+
+## Spider
+
+A tree with one centre and any number of [legs](#leg). S(3, 2, 1, 1) is the spider with legs of 3, 2, 1 and 1 nodes.
+("Starfish" is the author's name for it.)
+
+![a spider](figures/gloss_spider.png)
 
 ## Spine
 
@@ -54,8 +132,69 @@ A path through the tree taken as its backbone.
 
 ## Caterpillar
 
-A tree in which every node is on the spine or is a leaf hanging directly on it (picture under [Spine](#spine)).
-A *lobster* allows nodes two steps from the spine; a *k-distant tree*, k steps.
+A tree in which every node is on the spine or is a leaf hanging directly on it (pictures under [Spine](#spine) and
+[Lobster](#lobster)). Every caterpillar is graceful: **Classical** (Rosa 1967; README §2). See [Staircase](#staircase).
+
+## Lobster
+
+A tree with a spine that every node can reach in at most 2 steps. A caterpillar allows 1 step.
+
+![caterpillar, lobster, 3-distant tree](figures/gloss_lobster.png)
+
+## K-distant tree
+
+A tree with a spine that every node can reach in at most k steps: k = 1 gives the caterpillars, k = 2 the
+[lobsters](#lobster). Picture under [Lobster](#lobster).
+
+## Comb
+
+A spine with exactly one leaf on every spine node.
+
+![comb and half-comb](figures/gloss_comb.png)
+
+## Half-comb
+
+A caterpillar whose spine nodes are bare in turn: bare, then a node with 0, 1 or 2 leaves, then bare, and so on
+(right side of the picture under [Comb](#comb)). These are the arms of the [any-slot theorem](#any-slot-theorem).
+
+## Word
+
+The leaves along a spine, written as digits: 0201 means no leaf on the first spine node, two on the second, none on the
+third, one on the fourth (README §36).
+
+![the word 0201](figures/gloss_word.png)
+
+## T(a, b, L)
+
+The family of README §24 to §26: a middle node w joined to A (which has a leaves), to B (which has b leaves) and to a
+bare path of L edges.
+
+![T(2, 3, 3)](figures/gloss_t_abl.png)
+
+## Banana tree
+
+A root, some *stems* hanging on it, and at the end of every stem a node with its own bunch of leaves (README §20 to
+§22). Older words there: *mid* for the stem node, *hub* for the node with the leaves. S(J, A, M): J stems of A nodes
+each (the end node included), M leaves on every end node.
+
+![a banana tree](figures/gloss_banana.png)
+
+## Symmetrical tree
+
+A rooted tree in which all nodes at the same distance from the root have the same number of nodes hanging on them. Also
+called *spherically symmetric* (README §11, §22). Graceful: **Classical** (credits in README §22).
+
+![a symmetrical tree](figures/gloss_symmetrical.png)
+
+## Tree name
+
+A way to write a rooted tree as text. Each pair of brackets is one node, and inside it stand the nodes that hang on it.
+The outer pair is the root. In [`src/w3`](src/w3/WRITEUP.md) and [`src/count`](src/count/WRITEUP.md), square brackets
+`[]` mark one special leaf or node.
+
+![how to read a tree name](figures/gloss_tree_name.png)
+
+# The line picture
 
 ## Graceful numbering
 
@@ -65,11 +204,150 @@ The notebook calls the numbers *slots*, the arcs *brackets*, and the whole pictu
 
 ![a graceful numbering, and a leaf coming off](figures/w3_example.png)
 
+## Slot
+
+A place on the line, numbered from 0. Every slot holds one node. "Slot", "number" and "label" mean the same thing.
+(README §1 to §12 mostly number the slots from 1.)
+
+![slots and arcs](figures/gloss_slot_arc.png)
+
+## Arc
+
+An edge of the tree, drawn on the line. Its *length* is the difference between its two slots. The notebook's older word
+is *bracket*. Picture under [Slot](#slot).
+
+As a verb: an edge *spans* 3 when its arc has length 3. An arc *covers* the slots strictly between its ends, so
+an edge that spans 3 covers 2 slots. (Older entries say "passes over" for the same thing.)
+
+## Graceful line
+
+The picture of a [graceful numbering](#graceful-numbering): one node on every slot, one arc of every length. Picture
+under [Slot](#slot). In the write-ups, "a line of T" always means a graceful line of the tree T.
+
+## Rail
+
+The track on which the arc of one length can move. The longest arc has one place, the next one two places, and so on
+(README §1).
+
+![rails](figures/gloss_rail.png)
+
+## Placement
+
+A choice of one place on every [rail](#rail) (README §1). All lengths then appear once, but the arcs need not form a
+tree.
+
+![a tree placement, and one that is not](figures/gloss_placement.png)
+
+## Tree placement
+
+A placement whose arcs do form a tree (left side of the picture under [Placement](#placement)). It is the same thing as a
+[graceful line](#graceful-line) of that tree.
+
+## Outer bracket
+
+The longest arc. It always joins the two end slots. README §27: a line that can be built at all can be built inside its
+outer bracket, with both end nodes staying put (**Proved**).
+
+![the outer bracket](figures/gloss_outer_bracket.png)
+
+## Shadow
+
+The arcs that pass over one gap between two neighbouring slots (README §25). In the picture under
+[Sorted-gap insert](#sorted-gap-insert), the blue arcs are the shadow of the gap.
+
+## Sorted gap
+
+A gap whose shadow is exactly the k longest arcs, for some k (README §24). Only at such a gap can a
+new leaf go in. Picture under [Sorted-gap insert](#sorted-gap-insert).
+
+## Throat
+
+A gap between two neighbouring slots that every arc passes over.
+
+![throat](figures/gloss_throat.png)
+
+## Alpha-labelling
+
+A graceful numbering with a [throat](#throat): colour the nodes in turn, blue and yellow, and all blue numbers are smaller
+than all yellow ones. **Classical** (Rosa 1967). Not every tree has one. Other names met in the
+literature: "bipartite" and "interlaced" labelling (from memory, not re-checked; the notebook does not use them).
+
+![an alpha-labelling](figures/gloss_alpha.png)
+
+## Zigzag
+
+The graceful line of a path that jumps from one end of the line to the other and works inwards: 0, 6, 1, 5, 2, 4, 3. With the
+root at the end of a path and on slot 0, it is the only graceful line (README §32, §33).
+
+![the zigzag](figures/gloss_zigzag.png)
+
+## Staircase
+
+A graceful numbering in which, going from each arc to the next shorter one, the left end stays put or steps one
+slot to the right; the longest arc starts at 0. The arcs nest like steps. The trees drawn this way are exactly the
+[caterpillars](#caterpillar) (**Classical**, Rosa 1967; README §2). The star is the simplest staircase.
+
+![star, staircase, one jump](figures/gloss_staircase.png)
+
+Four staircases and the caterpillar each one draws. Each "stay" gives a node one more leaf; each "step" moves the
+spine on. The literature has no single word for this: it is the classical caterpillar labelling, a special
+α-labelling.
+
+![four staircases](figures/gloss_staircases.png)
+
+Another way to see it (the author's, 22 Dec 2026): a staircase is a graceful line in which no two arcs cross.
+**Observation**, every graceful line on at most 10 nodes: no crossing exactly when staircase
+(`python3 src/figs/noncrossing_check.py 9`).
+
+## Permutation of a line
+
+With the root on slot 0, every other node owns one arc: the one towards the root. Write down, for each slot, the length of
+the arc that its node owns. Every length appears once, so this is a shuffle of the numbers 1 to N. The notebook writes it
+π (README §30).
+
+![the permutation and its loops](figures/gloss_permutation.png)
+
+## Loop
+
+Follow the [permutation](#permutation-of-a-line): from a slot, go to the slot whose number is the length it owns, and so
+on. You always come back to the start. The slots you visit form a *loop* (also called *cycle*). Picture under
+[Permutation of a line](#permutation-of-a-line). Loops cannot all stay short: see [C5](#c5).
+
+## Depth
+
+How many slots lie between a node and the [throat](#throat), or, for a [core](#core), between the first node of the core and
+the core's edge (README §34, §36). README §35 counts one more: there the nodes next to the throat are at *distance* 1.
+
+![depth of each node](figures/gloss_depth.png)
+
+## Core
+
+The last m nodes of a leg, sitting on m neighbouring slots, joined to the rest by an arc of length m, with every other arc
+passing over them (README §34). (README §22 uses "core" for something else: a fixed pattern at the two ends of the line.)
+
+![a core](figures/gloss_core.png)
+
+## Ring
+
+The part of a core that lies around a smaller core of the same shape and depth (README §34). In §35 a ring can be a small
+branch instead of part of a bare leg.
+
+![a ring round a smaller core](figures/gloss_ring.png)
+
+## Block
+
+A whole [branch](#branch) sitting on neighbouring slots, with every arc from outside passing over all of it
+([`src/blocks`](src/blocks/WRITEUP.md), [`src/w3`](src/w3/WRITEUP.md) §8). (README §11 also says "block" for a stretch of used slots.)
+
+![a block](figures/gloss_block.png)
+
+# Moves
+
 ## Comes off alone
 
 A leaf comes off alone if deleting it and closing the gap leaves a graceful numbering of the smaller tree. It
 happens exactly when every arc longer than the leaf's own passes over the leaf's slot and every shorter arc
-stays clear of it.
+stays clear of it. (Older word: the leaf *peels*.)
 
 ![why the leaf comes off alone](figures/w3_separator.png)
 
@@ -80,42 +358,627 @@ on p, is graceful. It is "comes off alone" read backwards.
 
 ![statement R: ready at each inner node](figures/r_example.png)
 
-## Throat
+## Sorted-gap insert
 
-A gap between two neighbouring slots that every arc passes over.
+Open a new slot at a [sorted gap](#sorted-gap) and put a leaf in. The arcs over the gap grow by one, and the new arc takes
+the length that this sets free. The rule is **Proved** (README §24, T2; credit there: Younso; MathWorld's "leaf
+extension").
 
-![throat](figures/gloss_throat.png)
+![a sorted-gap insert](figures/gloss_sorted_gap_insert.png)
+
+## True pair
+
+Two leaves that do not come off alone, but do come off together and leave a graceful line (README §29;
+[`src/thin`](src/thin/WRITEUP.md)). Which pairs do this is settled by the [pair rule](#pair-rule).
+
+![a true pair](figures/gloss_true_pair.png)
+
+## Near-miss move
+
+Hang a new leaf one slot short of where the sorted-gap rule wants it. The line is then not graceful: one length comes
+twice and one is missing. A second leaf repairs it at once (README §25).
+
+![a near-miss move](figures/gloss_near_miss.png)
+
+**Observation:** sorted-gap inserts and near-miss moves together build every tree on n ≤ 16 nodes (README §25).
+
+## Chain
+
+A line built up from a single edge, one move at a time, with a graceful line after every move (README §27). A line that has
+a chain is called *buildable*. The kind of move allowed is named by a letter: T (sorted-gap inserts only), N, B, A (more
+and more two-leaf moves).
+
+![a chain](figures/gloss_chain.png)
+
+## Loop move
+
+Take all nodes of one [loop](#loop), or of several, and hang each of them directly on the root. The line stays graceful, and
+it does so only for whole loops. **Proved** (README §30). Older words: *fold*, and *unfold* for the way back. (§19 uses
+"folds" for something else: see [Tidiness](#tidiness).)
+
+![a loop move](figures/gloss_loop_move.png)
+
+## Transfer
+
+Move two leaves a and b from one node u to another node w. This keeps the line graceful when the slots of a and b add up
+to the slots of u and w (README §31; from Hrnčiar and Haviar 2001, **Classical**).
+
+![a transfer](figures/gloss_transfer.png)
+
+## Slide
+
+Move one arc one step along its [rail](#rail). The slide is *legal* if the picture is a tree before and after (README §1).
+
+![a legal slide and one that is not](figures/gloss_slide.png)
+
+## Right slide
+
+A [slide](#slide) one step to the right (middle panel under [Slide](#slide)). See [Conjecture A](#conjecture-a).
+
+## Jump
+
+Lift one arc and put it down somewhere else at the same length, so that the picture is a tree before and after.
+
+![a jump](figures/gloss_jump.png)
+
+Kotzig's conjecture asks whether jumps connect all graceful numberings on the same slots; README §33 proves it when two arcs
+may move at once. Status of the one-arc case: open; README §37 (**Proved**) settles it when the long arcs already form a
+[staircase](#staircase) and there is room on one side.
+
+## J-step
+
+Go from one graceful line of a tree to another line of the *same* tree, with the root staying on slot 0 and at most j arcs
+changing place. A *3-step* moves at most 3 (README §34).
+
+![a 2-step](figures/gloss_j_step.png)
+
+## Frozen step
+
+A step that puts in one leaf or one [true pair](#true-pair) and moves nothing else; the old nodes only shift to make room.
+Every floor in the picture under [Tower](#tower) is a frozen step (README §32).
+
+## Tower
+
+A line grown by [frozen steps](#frozen-step) only, with the root on slot 0 all the time (README §32).
+
+![a tower](figures/gloss_tower.png)
+
+## Turn
+
+One round of the [ring rule](#ring-rule): at depth t, add 2t + 1 leaves, with 3-steps in between, until the core has its
+old shape again, one ring further in (README §34).
+
+![one turn at depth 1](figures/gloss_turn.png)
+
+## Inside out
+
+Take a line with a [throat](#throat) and reverse the order of the nodes on each side. Length L becomes n − L, so the line
+stays graceful ([`src/hub`](src/hub/WRITEUP.md)).
+
+![inside out](figures/gloss_inside_out.png)
+
+## Swap for a leg of 3
+
+Three leaves of the root, on the slots a, x − a and x − 2a, move to the top of the line. The slots and lengths they
+leave are just right for a leg of 3 nodes on the node at slot x ([`src/leg3`](src/leg3/WRITEUP.md); argued there, not
+refereed).
+
+![the swap](figures/gloss_swap.png)
+
+# Lemmas and rules
+
+## Bracket rule
+
+A leaf comes off alone exactly when every longer arc passes over its slot and every shorter arc does not. **Proved**
+(README §24, T1). Same rule as [Comes off alone](#comes-off-alone).
+
+![the bracket rule, yes and no](figures/gloss_bracket_rule.png)
+
+## Pair rule
+
+Tells when two leaves come off together. Look at an arc and count how many of the two leaves it passes over: 0, 1 or 2.
+Arcs shorter than both leaf arcs must count 0, and arcs longer than both must count 2. For the lengths in between, write
+the counts in order of length: the row must be made of the pieces "1" and "02". **Proved** (README §24, T4).
+
+![the pair rule](figures/gloss_pair_rule.png)
+
+## Block 02
+
+The piece "02" in the [pair rule](#pair-rule): of two arcs next to each other in length, the shorter passes over neither
+leaf and the longer over both. README §29: without it, [PD](#pd) **fails** at 10 nodes, so an induction has to carry it.
+Picture under [Pair rule](#pair-rule).
+
+## Port
+
+A gap where a new leaf on the node w fits ([sorted](#sorted-gap), and at the right distance from w). *Port lemma*: after a leaf
+goes in, the gap beside it, on the side away from w, is again a port. So a port takes leaves for ever. **Proved** (README
+§26).
+
+![a port](figures/gloss_port.png)
+
+## Sibling lemma
+
+If a leaf comes off alone, a second leaf on the same node can be slid in right beside it, on the far side from that node.
+Both then come off alone, and so does every leaf that did before. **Proved** (README §28).
+
+![the sibling lemma](figures/gloss_sibling_lemma.png)
+
+## Clean set
+
+A set of leaves such that every arc passes over as many of them as there are shorter arcs in the set. One leaf is clean exactly
+when it comes off alone. A clean set always comes off together; a pair that needs a [block 02](#block-02) comes off
+but is not clean (README §29). Picture under [Clone lemma](#clone-lemma). (README §9 calls a leaf "clean" in a growth placement: see
+[Clean cut](#clean-cut).)
+
+## Clone lemma
+
+A [clean set](#clean-set) can be doubled in place: every leaf gets a copy immediately beside it, on the side away from its
+node. The new line is graceful and every other clean set stays clean. **Proved** (README §29).
+
+![the clone lemma](figures/gloss_clone_lemma.png)
+
+## Survival rule
+
+Tells which leaves still come off alone after a new leaf goes in at a port. An old leaf survives if the new gap lies under its
+arc, or if it lies under the new leaf's arc, but not both. A leaf that did not come off alone before does not start
+to. **Proved** (README §29).
+
+![the survival rule](figures/gloss_survival_rule.png)
+
+## Fixed-end lemma
+
+If a line with the root on an end slot can be built at all, it can be built with the root on that end from the first edge to
+the last move. **Proved** (README §27).
+
+![the fixed-end lemma](figures/gloss_fixed_end.png)
+
+## Throat lemma
+
+Put a new leaf into the [throat](#throat), on a node beside it. The new leaf comes off alone, there is again a throat, and
+every other leaf that came off still does (except that node, if it was a leaf itself). **Proved** (README §29).
+
+![the throat lemma](figures/gloss_throat_lemma.png)
+
+## Gluing lemma
+
+Take a line with a [throat](#throat) and a node w beside it, and a second line with w on slot 0. Put the second line into the
+throat of the first, joined at w: the result is graceful (**Classical**: Huang, Kotzig and Rosa 1982). A leaf comes off
+the big line exactly when it comes off its own part (**Proved**, README §29).
+
+![the gluing lemma](figures/gloss_gluing_lemma.png)
+
+## Path law
+
+Hang a bare path on a node, one node at a time, by [sorted-gap inserts](#sorted-gap-insert). It stops after at most 2 nodes, or
+it can go on for ever. It goes on for ever exactly when the node is on an end slot, or the line has a throat and the node
+is on the arc of length 1. **Proved** (README §29).
+
+![the path law](figures/gloss_path_law.png)
+
+## Two-stars lemma
+
+The root has two neighbours that carry leaves, and otherwise only leaves of its own. With the root on slot 0, a leaf of the
+one neighbour and a leaf of the other never both come off alone. **Proved** (README §29).
+
+![the two-stars lemma](figures/gloss_two_stars.png)
+
+## Closed build
+
+A way to number a tree node by node, starting with the root on 0: at every moment the unused numbers are one block, and so are
+the unused lengths (Van Bussel 2004; README §31). With one node per step this works for all trees on n ≤ 15 and **fails**
+at 16 nodes.
+
+![a closed build](figures/gloss_closed_build.png)
+
+## Two-stack lemma
+
+A step of a [closed build](#closed-build) that hangs the new node on one of the two nodes at the edges of the unused block never
+depends on the size of the tree. Every stage of such a build is itself a graceful line. **Proved** (README §31).
+
+![the two-stack lemma](figures/gloss_two_stacks.png)
+
+## Zigzag trap
+
+[Frozen steps](#frozen-step) can run one leg for ever only while the line is a [zigzag](#zigzag). Once off the zigzag they never get back
+to it, and the leg stops. So no [tower](#tower) built from finitely many starts reaches all trees. **Proved**
+(computer-assisted; README §32).
+
+![the zigzag trap](figures/gloss_zigzag_trap.png)
+
+## Two-bracket step
+
+If a graceful line with the root on slot 0 is not the star, moving one or two arcs gives a graceful line of a tree in which the
+root has more neighbours. So every line is at most N − deg(v) such steps from the star. **Proved** (README §33).
+
+![a two-bracket step](figures/gloss_two_bracket_step.png)
+
+## Ring rule
+
+At depth 1 to 8, a long enough leg in [core](#core) form can grow for ever by single leaves and 3-steps, all inside the core:
+one [turn](#turn) after another, [ring](#ring) inside ring. The line needs a throat and the root on slot 0. **Proved**
+(computer-assisted; README §34). Pictures under [Ring](#ring) and [Turn](#turn).
+
+## Depth law
+
+On a line with a [throat](#throat), take for every node (2 minus its number of neighbours) times its distance to the throat, and add
+up. The sum is always (n + 2 + D²)/2, where D is the difference between the two sides. **Classical** (the *tip
+identity*, Younso; README §35).
+
+![the depth law](figures/gloss_depth_law.png)
+
+README §34 has a second, different "depth law" (**Proved**): while two legs grow, their depths together rise by one per two
+nodes, so a turn at depth t needs at least 2t + 1 leaves.
+
+## Spine theorem
+
+Every tree that has a path with at most 3 further nodes hanging at each path node, any shapes in any order, is graceful.
+**Proved** (computer-assisted; README §35).
+
+![the spine theorem](figures/gloss_spine_theorem.png)
+
+## Any-slot theorem
+
+Take a [half-comb](#half-comb) with 11 or more nodes. It has a throat line with its first spine node on every slot of that node's
+side, except perhaps the exact middle slot, and except six listed words. **Proved** (computer-assisted; README §36).
+
+![the any-slot theorem](figures/gloss_any_slot.png)
+
+(The picture shows a smaller arm, 10 nodes, that also reaches every slot; found by search.)
+
+## Hanging rule
+
+An arm can be hung on the root by putting it into the [throat](#throat). This works when the arm has a throat line that starts at
+the depth where the root now is ([`src/hub`](src/hub/WRITEUP.md); README §36). For the last arm the referees repaired
+the wording.
+
+![the hanging rule](figures/gloss_hanging_rule.png)
+
+## Sinking of the root
+
+Every arm put into the throat leaves some of its nodes between the root and the new throat, so the root lies deeper after each arm
+(README §36). In the picture under [Hanging rule](#hanging-rule) the root goes from depth 0 to depth 1. The next arm
+must be able to start at that depth, which is why the [any-slot theorem](#any-slot-theorem) is needed.
+
+# Candidates and conjectures
+
+## Graceful Tree Conjecture
+
+Every tree has a [graceful numbering](#graceful-numbering). **Conjecture**, open. Often shortened to GTC. Every other
+entry in this group is a step towards it or a stronger statement.
 
 ## W3
 
 Candidate. Take any branch node as root. Then some graceful numbering with the root on 0 has a leaf, not on the
-root, that comes off alone. Picture under [Graceful numbering](#graceful-numbering). Status and evidence:
+root, that comes off alone. (A star with the root in the middle does not count.) **Observation**: all trees on 5 to 15 nodes.
+Picture under [Graceful numbering](#graceful-numbering). Status and evidence:
 [`src/count/WRITEUP.md`](src/count/WRITEUP.md), [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
 
 ## R
 
 Candidate. Take any branch node as root and any inner node p. Then some graceful numbering with the root on 0 is
-ready for a new leaf at p. Picture under [Ready](#ready). Status and evidence:
-[`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
+ready for a new leaf at p. **Observation**: all trees on 5 to 16 nodes and 21,148 larger cases. Picture under
+[Ready](#ready). Status and evidence: [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
 
-## Staircase
+## R star
 
-A graceful numbering in which, going from each arc to the next shorter one, the left end stays put or steps one
-slot to the right; the longest arc starts at 0. The arcs nest like steps. The trees drawn this way are exactly the
-[caterpillars](#caterpillar) (Classical, Rosa 1967; README §2). The star is the simplest staircase.
+Written R\*. Like [R](#r), but p may also be a leaf, as long as no node other than the root has two or more leaves.
+**Observation** ([`src/w3`](src/w3/WRITEUP.md)). The picture shows the smallest tree (8 nodes) where the
+excluded case really goes wrong.
 
-![star, staircase, one jump](figures/gloss_staircase.png)
+![the exception that R* leaves out](figures/gloss_r_star.png)
 
-Four staircases and the caterpillar each one draws. Each "stay" gives a node one more leaf; each "step" moves the
-spine on. The literature has no single word for this: it is the classical caterpillar labelling, a special
-α-labelling.
+## E
 
-![four staircases](figures/gloss_staircases.png)
+Candidate. Root of largest degree. Then *every* leaf y that is not on the root has its own graceful line, root on 0, in which y
+comes off alone. **Observation**: two exceptions, at 9 and 11 nodes; none on 12 ≤ n ≤ 18 (README §32).
 
-## Jump
+![candidate E](figures/gloss_e.png)
 
-Lift one arc and put it down somewhere else at the same length, so that the picture is a tree before and after
-(right-hand panel under [Staircase](#staircase)). Kotzig's conjecture asks whether jumps connect all graceful
-numberings on the same slots; README §33 proves it when two arcs may move at once. Status of the one-arc case:
-open; [`src/stairstep/WRITEUP.md`](src/stairstep/WRITEUP.md) settles it when the long arcs already form a staircase
-and there is room on one side.
+## E4
+
+Candidate. Like [E](#e), but for any root with four or more neighbours, largest or not. **Observation**, smaller tree on
+n ≤ 15 ([`src/count`](src/count/WRITEUP.md) §1). Picture under [E](#e).
+
+## PD
+
+Candidate. Root of largest degree. Then there is *one* graceful line, root on 0, from which every leaf comes off, alone or in a
+[true pair](#true-pair). (Leaves that a symmetry of the tree exchanges count as one.) **Observation**: all trees on n ≤ 20 (README §29).
+
+![a PD line](figures/gloss_pd.png)
+
+## PD4
+
+Candidate. Every root with four or more neighbours has a [PD](#pd) line, whatever the rest of the tree. **Observation**: all
+rooted trees on n ≤ 17 (README §32).
+
+![a PD line for a root of degree 4](figures/gloss_pd4.png)
+
+## HUB3
+
+Candidate. Every tree has a graceful line in which each node with 3 or more leaves has, among its own leaves, a
+[clean](#clean-set) single or a clean pair. **Observation**: all trees on 3 to 16 nodes
+([`src/pdmine`](src/pdmine/WRITEUP.md); not in the README). With the root also on slot 0 it **fails** at 17 nodes.
+
+![candidate HUB3](figures/gloss_hub3.png)
+
+## UL
+
+Candidate. Every tree has a leaf that can sit on slot 0 while every other leaf comes off (up to symmetry). **Observation**: all
+trees on n ≤ 16 (README §29).
+
+![a leaf on slot 0](figures/gloss_ul.png)
+
+## LAST(2)
+
+Every leaf is the last one added on some [buildable](#chain) line, for a root with two leaves of its own. True for n ≤ 18;
+**fails** at 22 nodes (README §28). In the picture under [Chain](#chain), the green leaf at 6 nodes is last.
+
+## Universal line
+
+A single line in which every leaf, except those on the root, can be the last one added. *Par-universal* asks this for only one leaf on each node
+that has leaves (README §28). "Every rooted tree with two leaves on the root has one" **fails**; so
+[PD](#pd) asks for less. Picture under [PD](#pd) shows the similar idea with "comes off" in place of "last".
+
+## C5
+
+Every tree has a graceful line, root of largest degree on 0, whose [loops](#loop) all have length 5 or less. True for n ≤ 18;
+**fails** on the path with 148 nodes. No other fixed bound works either (**Proved**; README §30). Picture under
+[Permutation of a line](#permutation-of-a-line).
+
+## TE
+
+The *two-ended rule*: one node per step from the root, each new arc the longest or the shortest one left, the unused slots in at most two
+blocks. True from every branch node for n ≤ 18; **fails** at 36 nodes, the spider S(1, 3, 31) (README §31).
+
+![a two-ended build](figures/gloss_two_ended.png)
+
+## Home
+
+Join two graceful lines of the same rooted tree when a small step leads from one to the other. *Home* is the largest connected
+piece. "Home to home" asks for a leaf insert that goes from home to home; [`src/home`](src/home/WRITEUP.md) found that
+home is nearly all lines, so this says little more than [E](#e) with a choice of leaf.
+
+![home](figures/gloss_home.png)
+
+(The picture uses plain 3-steps on a small tree. The write-up uses larger steps, with leaf arcs free.)
+
+## Ready share
+
+Of all lines of a tree with the root on 0, the share that is [ready](#ready) at p. It can be as small as you like, so "most lines
+are ready" cannot be the reason that one is (argued in [`src/count`](src/count/WRITEUP.md) §3, not refereed).
+
+![the ready share](figures/gloss_ready_share.png)
+
+## TL
+
+"The two longest arcs both end on the root." Tried as a property to carry through an induction;
+**fails** at 17 nodes ([`src/home`](src/home/WRITEUP.md) §5). In the picture under [Ready share](#ready-share), line 1 is a TL line.
+
+## Conjecture A
+
+Every tree can be reached from the star by legal [right slides](#right-slide). **Conjecture**, checked for all trees on n ≤ 14 (README
+§3). For caterpillars it is **Proved** (§2).
+
+![from the star to a path by right slides](figures/gloss_right_slides.png)
+
+## Conjecture B
+
+Every tree has a [growth placement](#growth-placement). **Conjecture**; checked here for all trees on n ≤ 26. It is Horton's "edge
+search conjecture" of 2003, checked by Horton to n ≤ 29 (README §3). Picture under [Growth placement](#growth-placement).
+
+## Conjecture B3
+
+Every tree has a growth placement whose unused slots never form more than three [runs](#run). **Conjecture**; all trees on n ≤ 26
+(README §11). Picture under [Run](#run).
+
+## Kotzig's graph
+
+Every graceful line of a tree on slots 0 to m is one point; two points are joined when one [jump](#jump) leads from one to the
+other. Kotzig's conjecture (1984) says that everything is connected; checked here for n ≤ 14 (README §3, Observation D, and
+§33).
+
+![Kotzig's graph for 4 nodes](figures/gloss_kotzig_graph.png)
+
+## Conjecture G
+
+About graphs, not trees. Any possible list of neighbour counts belongs to a *shift-closed* graph: push any arc one
+slot to the left and it lands on another arc of the graph. **Conjecture**, all lists for up to 12 nodes (README §24).
+
+![a shift-closed graph](figures/gloss_shift_closed.png)
+
+# Older words
+
+## Growth placement
+
+A graceful line in which the arcs, put down longest first, form one connected tree at every moment (README §2). The lengths then get
+shorter along every way out from the node on the first slot (Theorem 7, **Proved**).
+
+![a growth placement](figures/gloss_growth.png)
+
+## Anchor
+
+A node that can sit on the first slot in some [growth placement](#growth-placement) (README §7). Not every node is one.
+
+![anchors of the path on 7 nodes](figures/gloss_anchor.png)
+
+## Run
+
+Put down the arcs longest first and watch the slots that are still empty. A *run* is a stretch of neighbouring empty slots
+(README §11).
+
+![the tape](figures/gloss_runs.png)
+
+## Island
+
+Two meanings. (1) In README §11: a stretch of *used* slots between the two end blocks, such as slot 6 in the third row of the
+picture under [Run](#run). (2) In README §1 to §4 and §18: a set of graceful lines that [slides](#slide) join to each other but to no
+other line.
+
+![an island of two lines](figures/gloss_slide_island.png)
+
+## Hole
+
+A single empty slot that a growth placement has skipped and must fill later (README §12, §14). Also called a *skip*. In the
+picture under [Run](#run), slot 7 is a hole from the third row on.
+
+## Clean cut
+
+In a growth placement: a place where the arcs passing over are exactly the longest ones, so that a leaf can go in or come out
+(README §9, Lemma 8, **Proved**). Today's words are [sorted gap](#sorted-gap) and [comes off alone](#comes-off-alone); picture under
+[Bracket rule](#bracket-rule).
+
+## Gap split
+
+Open a gap, put in a new node, hang it on an old node y, and let it take over some of y's arcs (README §10). If it takes none, it
+is an ordinary leaf insert.
+
+![a gap split](figures/gloss_gap_split.png)
+
+## Deal
+
+A game that numbers a spider with its centre on 0. Hand out the numbers m, m − 1, …, 1 to the legs like cards. Each number moves the
+tip of that leg up or down by that much, and no slot may be visited twice (README §13).
+
+![a zigzag deal and another deal](figures/gloss_deal.png)
+
+"Every spider has a deal" (Conjecture S) **fails**: legs 44, 2, 1.
+
+## Zigzag deal
+
+A [deal](#deal) in which every leg goes up, down, up, down in turn (left side of the picture under [Deal](#deal); README §12, §13).
+
+## Fattening
+
+Join a tree S with m edges and 2m + 1 copies of a tree T, all at their roots. If both had growth placements from their roots,
+so has the result. **Proved** (README §15, Theorem 13).
+
+![fattening](figures/gloss_fattening.png)
+
+## Seam
+
+A place in the line of a [banana tree](#banana-tree) where the arcs ending to the right of it are exactly the arcs longer than some
+number. New leaves can be put in there (*row insertion*, README §21, Lemma 21.2, **Proved**).
+
+![a seam](figures/gloss_seam.png)
+
+## Skolem sequence
+
+Cells 1 to 2J, covered by one arc of each length 1 to J, every cell used once (Skolem 1957). README §20 builds banana trees from
+them; "oriented" adds a mark L or U on every arc.
+
+![a Skolem sequence](figures/gloss_skolem.png)
+
+## Debt
+
+While a growth placement is being built: the number of empty slots that are *not* under an arc. The author's picture is a
+folded page corner, a *dog-ear* (README §23). No fixed debt is enough for all trees (Theorem 23.1, **Proved**).
+
+![debt](figures/gloss_debt.png)
+
+## Tidiness
+
+The least number of steps in a growth placement that are not [staircase](#staircase) steps (README §19, where such steps are the
+"folds"). It is 0 exactly for caterpillars (**Proved**). Conjecture F33 there (**Conjecture**, all trees on n ≤ 22): every tree
+has a build whose empty slots are always one run plus single holes. Pictures under [Staircase](#staircase) and [Run](#run).
+
+## Spare label
+
+One number more than there are nodes, so that one slot stays empty. Conjecture S1: every node of every tree can then be the root
+of a growth-type numbering. **Conjecture**, all trees on n ≤ 23 (README §18, §19). Not the same as [Spare leaf](#spare-leaf).
+
+![one spare label](figures/gloss_spare_label.png)
+
+## Spare leaf
+
+A leaf that hangs directly on the root. The write-ups [`src/f2`](src/f2/WRITEUP.md) and [`src/thin`](src/thin/WRITEUP.md) call such leaves
+"spares".
+
+![spare leaves](figures/gloss_spare.png)
+
+## One-band line
+
+A line that is graceful except for one length that comes twice and one that is missing (README §25). It is the halfway
+picture of a [near-miss move](#near-miss-move).
+
+![a one-band line](figures/gloss_one_band.png)
+
+## Bracket
+
+The older word for [Arc](#arc). In the author's first picture an edge was a bracket sliding on a [rail](#rail).
+
+## Dot
+
+The older word for [node](#node), used in README §24 to §29. Picture under
+[Root](#root).
+
+## Label
+
+The number of a node: the same as its [slot](#slot).
+
+## Cycle
+
+The older word for [loop](#loop). Picture under [Permutation of a line](#permutation-of-a-line).
+
+## Fold
+
+The older word for a [loop move](#loop-move). In README §19, "folds" are the steps counted by [tidiness](#tidiness).
+
+## Buildable
+
+A line is buildable if it has a [chain](#chain).
+
+## Insert
+
+Put a new leaf into a gap: see [sorted-gap insert](#sorted-gap-insert).
+
+## Dog-ear
+
+The author's picture for an arc in [debt](#debt).
+
+## Mid
+
+The older word for the stem node of a [banana tree](#banana-tree).
+
+## Starfish
+
+The author's name for a [spider](#spider).
+
+## Main gap
+
+While a growth placement is built: the longest [run](#run) of empty slots. README §14 (Lemma 12, the *offset rule*, **Proved**) tells which
+node a new arc across the main gap must hang on, from the number of [holes](#hole).
+
+## Umbrella
+
+An arc seen from a leaf that it passes over. "Every longer arc is an umbrella over the leaf" is one half of the [bracket
+rule](#bracket-rule). Only used in the picture under [Comes off alone](#comes-off-alone).
+
+## Hub
+
+An older word with two meanings: the [root](#root), or any node with many leaves. Do not use it; say root or
+[branch node](#branch-node). It lives on in the names HUB3 and `src/hub`.
+
+## Bush
+
+An older word for a small [branch](#branch) hanging at a spine node (README §35). Say branch.
+
+## Peel
+
+The older word for [comes off alone](#comes-off-alone).
+
+## Charge
+
+A bookkeeping number for each leaf in README §24 (T5, [`PROOFS.md`](tools/meet/PROOFS.md)): the length of the leaf's arc, plus the
+number of arcs that pass over the leaf, minus the number of edges. A leaf that comes off alone has charge 0; from 8 nodes on, charge 0 is not
+enough. Compare the [bracket rule](#bracket-rule).
+
+## Tip identity
+
+Younso's name for the [depth law](#depth-law) of README §35.
+
+## Status words
+
+**Proved**: a complete argument is written down, and for results from several workers two independent referees found no
+gap. **Classical**: proved by someone else, who is named. **Conjecture**: believed, not proved, with evidence.
+**Observation**: true in every case checked, with the bound. **Fails**: there is a counterexample. "Argued, not refereed"
+means that an argument is written but nobody independent has checked it yet.

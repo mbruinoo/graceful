@@ -151,7 +151,7 @@ def last_leaf():
             if all(st[y] for y in leaves(E) if y): break
         else: continue
         break
-    st, nc, ec = leafcol(f, E); F, ax = fig(1, 7, 4.2); line(ax[0], f, E, {**nc, 0: Y1}, ec, "A leaf (yellow) on slot 0; every other leaf comes off",
+    st, nc, ec = leafcol(f, E); assert f[0] == 0 and deg(E, 0) == 1 and all(st[y] for y in leaves(E) if y); F, ax = fig(1, 7, 4.2); line(ax[0], f, E, {**nc, 0: Y1}, ec, "A leaf (yellow) on slot 0; every other leaf comes off",
         "green: alone" + (".  orange: as a true pair" if AMBER in nc.values() else "")); save(F, "ul")
 def two_ended():
     # one node per step from the centre; each new arc the longest or the shortest left; unused slots in at most two blocks
@@ -199,7 +199,7 @@ def block():
             break
         else: continue
         break
-    B = set(B); assert {L(f, e) for e in E if set(e) <= B} | {L(f, next(e for e in E if len(set(e) & B) == 1))} == set(range(1, len(B) + 1))
+    B = set(B); assert all(min(f[a], f[b]) < sl[0] and max(f[a], f[b]) > sl[-1] for a, b in E if a not in B and b not in B) and {L(f, e) for e in E if set(e) <= B} | {L(f, next(e for e in E if len(set(e) & B) == 1))} == set(range(1, len(B) + 1))
     F, ax = fig(1, 7.5, 4.4); a = ax[0]; a.add_patch(FancyBboxPatch((sl[0] - .42, -.38), len(B) - .16, .76, boxstyle="round,pad=0.05,rounding_size=0.2", fc=G1, ec="none", zorder=.5))
     line(a, f, E, {0: ROOT}, {e: GREEN for e in E if set(e) & B}, "A block: a whole branch on neighbouring slots", f"every arc outside the branch passes over all of it;\nthe green arcs have the lengths 1 to {len(B)}"); save(F, "block")
 if __name__ == "__main__": run([pd, pd4, e, hub3, r_star, ready_share, home, alpha, chain, last_leaf, two_ended, block])
