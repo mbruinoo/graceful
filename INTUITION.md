@@ -63,6 +63,23 @@ Plus a method: keep it visual, and keep to arguments a person can follow.
 | "Starfish and other trivial configurations are the starting point" | Stacking (§15, Theorem 15.1): any starfish with a build on `m` edges, plus any `k ≥ 2m+1` legs of length 2, has a build, so it is graceful; fewer than `2m+1` can never be stacked. Same for any odd number `k ≥ 2m+1` of legs of length 3 (Theorem 15.2). For legs of any lengths the coin bound says how few legs can stack; mixes of 2s and 3s go below `2m+1`; one long leg among short ones does not stack once it passes an explicit bound (Long-Leg Theorem; Conjecture TB fails at every offset). One long leg plus an odd number `k` of legs of length 2 has a build whenever `L + k ≡ 1 (mod 3)` (Theorem 15.3) | idea of starting from starfish: author; idea (7 Dec 2026) of building on the grid and carrying what is missing forward to be settled by later legs, which led to Theorem 15.3: author; statement, constructions and proofs: Claude with helper and referee sessions (7 Dec 2026) |
 | "Rewriting the graph in the form of edges as nodes, mapping the two together" | With a node v on slot 0, each other node owns the bracket towards v; node number ↦ bracket length is a permutation π of `1..n−1`. Re-hanging the nodes of one cycle of π on v keeps the line graceful, and repeating ends at the star (`src/pdstep/WRITEUP.md` §1; argued, referees pending). Candidate C5, cycles of length at most 5 suffice: true for all trees on n ≤ 18, **fails** at 149 nodes on the path (referee cycle_B, ledger row 104); the author predicted on 22 Dec 2026 that no fixed bound would hold | idea of mapping edges to nodes: author; π itself is Gnang and Wass's "permutation basis" (arXiv:1808.05551, arXiv:2202.03178), found independently by the PD-step worker (Claude); the cycle move and C5: the worker; not found in a literature pass (ledger row 103) |
 
+## A later way of presenting it: draw the edges to scale
+
+Added 22 Dec 2026. The author's explainer ([`tools/relay/explain.html`](tools/relay/explain.html)) opens with a
+shortest-path question: with distances written on the edges the answer is hard to see; with the edges drawn to
+scale it can be seen at a glance. The same move is then applied to graceful labelling: put the nodes on a line,
+so that an edge's label is the distance between its two nodes. The author's words, as relayed by the session
+that built the explainer:
+
+> becomes a lot easier if you assign distances to things
+
+And the author's caveat on where this belongs in the story, in their own words (22 Dec 2026):
+
+> Dijkstra (sp?) isnt how i initially was inspired to do this, but the geometric piece is
+
+So the shortest-path example is a way of presenting the idea, not its origin; the geometric step (a label drawn
+as a length) is part of the original inspiration.
+
 ## A note on the name "starfish"
 
 In the literature a star with its arms lengthened is a **spider**. Spiders are
