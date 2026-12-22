@@ -23,11 +23,14 @@ int main(int c,char**v){int E=atoi(v[1]),N=atoi(v[2]);vector<vector<W>>by(N+1);
     auto q=r.P;for(int a=0;a<L;a++)for(unsigned m=q[a];m;m&=m-1)r.P[L-1-a]|=1u<<(r.cy-1-__builtin_ctz(m));}
    res[i]=r;}
 
-  static map<string,map<string,long>> st; map<string,vector<string>> ex; map<string,long> tot;
-  for(size_t i=0;i<V.size();i++){auto[b,k]=V[i];M[key(b,k)]=res[i];auto&r=res[i];int L=r.l,H=n-L;int dr=r.cy-L; string s;for(int j=0;j<k;j++)s+=b>>j&1?'1':'0';
-   for(int q=0;q<3&&q<L;q++){ // slot q
-     string o;for(int d=0;d<r.cy;d++)o+=r.P[q]>>d&1?'#':'.';
-     int hi=max(0,dr)+q; string miss; for(int d=0;d<=hi&&d<r.cy;d++)if(!(r.P[q]>>d&1))miss+=" "+to_string(d);
-     string kk=(k%2?"same":"opp ")+string(" s=")+to_string(q); tot[kk]++; if(miss.size()){st[kk]["n"+to_string(n)]++; ex[kk].push_back(s+" L="+to_string(L)+" H="+to_string(H)+" row "+o+" miss"+miss);}}}
-  for(auto&p:tot){printf("n %d %s words %ld with a miss in 0..drift+s: %zu\n",n,p.first.c_str(),p.second,ex[p.first].size());auto&e=ex[p.first];for(size_t i=0;i<e.size()&&i<4;i++)printf("     %s\n",e[i*e.size()/min<size_t>(4,e.size())].c_str());}
+
+  // claims on even words (y other colour), after stripping leading pairs of bare nodes: s=0: every d in 0..max(0,drift);  s=1: every d in lo..drift+1 (+2 if the last letter is 1), parity aside
+  long tot=0,m0=0,m1=0;vector<string>e0,e1;
+  for(size_t i=0;i<V.size();i++){auto[b,k]=V[i];M[key(b,k)]=res[i];}
+  for(size_t i=0;i<V.size();i++){auto[b,k]=V[i];auto&r=res[i];if(k%2)continue;int L=r.l,H=n-L,dr=H-L;string s;for(int j=0;j<k;j++)s+=b>>j&1?'1':'0';bool z00=s.substr(0,2)=="00";if(!z00)tot++;
+    int ev=0;for(int j=0;j<k;j++){int d=(j==0||j==k-1?1:2)+(b>>j&1);if(d%2==0&&j&&j<k-1)ev++;} // interior even nodes
+    string miss;for(int d=0;d<=dr;d++)if(!(r.P[0]>>d&1))miss+=" "+to_string(d);if(miss.size()&&!z00){m0++;e0.push_back(s+" drift "+to_string(dr)+" miss"+miss);}
+    if(L>1){string o;for(int d=0;d<r.cy;d++)o+=r.P[1]>>d&1?'#':'.';int top=dr+1+(s.back()=='1');string ms;for(int d=1;d<=top&&d<r.cy;d++)if(!(r.P[1]>>d&1))ms+=" "+to_string(d);bool par=k>2&&s.substr(1,k-2)==string(k-2,'1');if(ms.size()&&!par){m1++;e1.push_back(s+" drift "+to_string(dr)+" top "+to_string(top)+" miss"+ms+" row1 "+o);
+       static map<string,long>H;H[ms]++;if(i==V.size()-1||1){} }}}
+  printf("n %d even words not starting 00: %ld;  s=0 miss %ld;  s=1 some depth in 1..drift+1(+1 if last letter 1) missing: %ld\n",n,tot,m0,m1);for(size_t i=0;i<e0.size()&&i<1000;i++)printf("    0: %s\n",e0[i*e0.size()/min<size_t>(1000,e0.size())].c_str());for(size_t i=0;i<e1.size()&&i<1000;i++)printf("    1: %s\n",e1[i*e1.size()/min<size_t>(1000,e1.size())].c_str());
  }}
