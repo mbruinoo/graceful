@@ -1,0 +1,9 @@
+kind            n  trees  1 pass%   built%  missing
+caterpillar    50     60    100.0    100.0  {}   (0.1s)
+crowded        50     60     66.7    100.0  {}   (0.1s)
+farleaf        50     60    100.0    100.0  {}   (0.0s)
+legsonly       50     60     93.3     96.7  {'v, no order fits': 2}   (0.2s)
+lobster        50     60     83.3    100.0  {}   (0.2s)
+thin           50     60     91.7     95.0  {'v, no order fits': 3}   (0.2s)
+uniform        50     60    100.0    100.0  {}   (0.1s)
+rules used (number of built trees that used them): {'slots': 411, 'held back': 30, 'fill': 4, 'arm': 3, 'last from slot set': 3, 'gap': 1, 'tail': 1, 'tail pair': 1}

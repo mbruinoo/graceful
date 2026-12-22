@@ -1,0 +1,6 @@
+M 4 pairs 3 fit for every t to M-2: 1 for every t below M/2: 2 ('y.y', (), (((),),))
+M 5 pairs 6 fit for every t to M-2: 5 for every t below M/2: 5 ('.yy.', ((),), ((), ()))
+M 6 pairs 16 fit for every t to M-2: 10 for every t below M/2: 14 ('yy.y.', ((),), (((), ()),)) ('y..y.', ((),), ((), (), ()))
+M 7 pairs 37 fit for every t to M-2: 31 for every t below M/2: 33 ('yy..yy', (), ((), (), (), (), ())) ('......', ((),), ((), (), (), ())) ('y.yyyy', (((),),), ((), (), ())) ('.y..y.', ((), ()), ((), (), ()))
+M 8 pairs 96 fit for every t to M-2: 82 for every t below M/2: 88 ('yyy.y.y', (), ((((), (), (), ()),),)) ('yyy.y.y', (), (((), (), (), (), ()),)) ('yy.y.yy', (), ((), (), (), (), (), ())) ('y..y...', ((),), ((), (), (), (), ()))
+M 9 pairs 239 fit for every t to M-2: 224 for every t below M/2: 230 ('yyy.yyyy', (), (((),), (), (), (), (), ())) ('yy....yy', (), ((), (), (), (), (), (), ())) ('y....y..', ((),), ((), (), (), (), (), ())) ('y...y.yy', (((),),), ((), (), (), (), ()))

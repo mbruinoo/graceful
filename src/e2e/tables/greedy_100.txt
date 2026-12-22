@@ -1,0 +1,9 @@
+kind            n  trees  1 pass%   built%  missing
+caterpillar   100     60     18.3     45.0  {'q too deep': 24, 'A first leaf': 6, 'A more leaves': 3}   (0.1s)
+crowded       100     60      1.7     50.0  {'q too deep': 18, 'A first leaf': 6, 'A more leaves': 5, 'branch, no piece': 1}   (0.2s)
+farleaf       100     60     11.7     75.0  {'A first leaf': 6, 'q too deep': 4, 'A more leaves': 2, 'v too deep': 2, 'branch, no piece': 1}   (0.2s)
+legsonly      100     60      0.0      1.7  {'q too deep': 35, 'branch, no piece': 18, 'v too deep': 5, 'B legs, no filling': 1}   (0.1s)
+lobster       100     60      3.3     20.0  {'q too deep': 33, 'A first leaf': 5, 'branch, no piece': 4, 'v too deep': 3, 'A more leaves': 3}   (0.2s)
+thin          100     60      0.0      1.7  {'q too deep': 28, 'branch, no piece': 23, 'v too deep': 7, 'B legs, no filling': 1}   (0.1s)
+uniform       100     60      0.0      3.3  {'q too deep': 46, 'branch, no piece': 5, 'A first leaf': 5, 'v too deep': 1, 'B legs, no filling': 1}   (0.3s)
+rules used (number of built trees that used them): {'fill': 118, 'clone1': 110, 'last fill': 101, 'gap': 88, 'tail': 44, 'tail pair': 43, 'thm4': 9, 'arm': 6, 'clone2': 2}
