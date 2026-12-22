@@ -6252,17 +6252,23 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   a branch whose root cannot stand on slot 0 misses exactly the two end slots, at every size; a family with L
   leaves on one node whose root has only the first and last slot, for every L; the joining rule for a marked leaf
   (a lower bound for the marked slot set, for "a given leaf comes off alone" only).
-* **Wide-node rule.** A node c with f nodes on its side, k nodes of the other side not joined to it and h
-  neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1)). So a tree of diameter 4 has such a labelling
-  exactly when it is a caterpillar ("when": **Classical**, Rosa). One referee (`slots_A` §6b): no gap; never
-  wrong on all 32,507 trees with 2 to 16 nodes. Second referee pending, so not yet marked Proved.
+* **Wide-node rule. Proved** (referees `slots_A` §6b, `slots_B` Part 3). A node c with f nodes on its side, k
+  nodes of the other side not joined to it and h neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1))
+  (the last step is the Cauchy–Schwarz inequality). Never wrong on all 32,507 trees with 2 to 16 nodes. So a tree
+  of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (Huang–Kotzig–Rosa 1982, as
+  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). The bound for k > 0 was not found (light
+  search; Shiue–Lu 2012 on trees of diameter at most six is unread). Not a claim of novelty.
+* With at most 3 edges at every node, "balance allows no slot at all" is the same as the parity property of
+  Brinkmann et al., at every size (argued by referee `slots_B`, Part 3; one reader, so not marked Proved; checked
+  on all degree data to 35 nodes). Without the degree limit it is not: the spider with five legs of 2 nodes.
 * **Fails:** "from 19 nodes on, the root of a branch with at most 3 edges per node reaches every slot balance
   allows, tails aside." Smallest counterexample, found by both referees independently, 19 nodes:
   `((()((()())(()())))(()((()())(()()))))`; balance allows slots 0, 2, …, 12; slots 2 and 10 are impossible.
 * **Conjecture** (slots): for branches with at most 3 edges at every node there is a size from which the root
   reaches every slot the balance rule allows, except bare tails on a branch whose root cannot stand on slot 0.
   Evidence: every branch at 20 nodes (676,157) and 21 nodes (1,563,372); exceptions that are not tails at 16 to
-  21 nodes: 34, 10, 3, 1, 0, 0; samples to 26 nodes. It is stronger than a yes to Question 6.2.1 of Brinkmann et
+  21 nodes: 34, 10, 3, 1, 0, 0; samples to 26 nodes. If it holds from size N on, it gives a yes to Question 6.2.1 from N on (short argument in `slots_B`,
+  Part 3; the converse does not follow). That is Question 6.2.1 of Brinkmann et
   al. (for maximum degree 3 and at least 15 nodes, is the parity property the same as having no such labelling?),
   whose data to 36 nodes agree with yes: trees of maximum degree 3 with no such labelling occur only at 7, 8, 9,
   10, 12, 15, 23, 31 nodes (1, 1, 1, 2, 1, 1, 2, 6 trees). Their data do not bear on root positions.
