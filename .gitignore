@@ -60,3 +60,4 @@ src/families1/cs
 src/families1/*.chain
 src/ready/out/
 src/e2e/out/
+lean/.lake

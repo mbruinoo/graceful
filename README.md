@@ -6121,6 +6121,31 @@ on slot 0; T = T′ + y with y a new leaf on p.
   * Not reached: v with no bare leg when 3 does not divide 2K + 2t + 1; trees with no crowded node; q deeper
     than 3 without a table. The worker's builder made 45 of 100 random trees with one crowded node at 50 nodes
     and 54 of 100 at 100 nodes.
+* **R for small shapes, any numbers of leaves. Proved (computer-assisted)** (referees
+  [`ready_A`](tools/meet/referee/ready_A.md), [`ready_B`](tools/meet/referee/ready_B.md);
+  [`src/ready/WRITEUP.md`](src/ready/WRITEUP.md) §1, §2, §4 with their repairs; ![cone](figures/ready_cone.png)).
+  * Cone lemma: if a line is ready at p, doubling a clean set of leaves in place (clone lemma, §29), the copies
+    put immediately beside the originals, keeps it ready at p. So one line settles a cone of leaf numbers.
+  * R holds for every T′ with at most 5 inner nodes, whatever the numbers of leaves: 39 skeletons (1, 3, 9, 26
+    with 2, 3, 4, 5 inner nodes), 824 stored lines in `src/ready/cert`, each checked from the definition;
+    coverage shown by three independent solvers (z3, cvc5, and referee B's exact solver) and a filled box. What
+    remains to trust is the solvers. Also 43 of the 75 skeletons with 6 inner nodes; 32 open.
+  * A single leaf is never enough as the step back for the family v with one leaf, a node with A leaves, p with
+    one leaf (both referees rewrote the argument); a pair always works.
+  * **Fails** as worded in the write-up: "asking for both is the same as a line of T from which y and z each
+    come off alone" (8-node line; smallest whole row 11 nodes, `((())(())(())(()[()]))`).
+  * Literature (referee B, moderate search): that these trees are graceful is **Classical** (diameter ≤ 5,
+    Hrnčiar–Haviar; caterpillars, Rosa). A branch node on 0 is partly known (diameter ≤ 4 outside Van Bussel's
+    family D′; near the ends of caterpillars). "Ready at p" was not found. Relatives, preprints of Nov–Dec 2026,
+    proofs not checked here: Younso hexagon:2611.01141, Wu aiXiv:2612.04431, Liu arXiv:2612.24069 (graceful
+    when leaves are many relative to the number of inner nodes). Not a claim of novelty.
+  * Missing: the step from skeletons with s inner nodes to s + 1.
+* **In Lean** ([`lean/README.md`](lean/README.md); no `sorry`, no new axioms; `cd lean && lake build`):
+  [`lean/Nest.lean`](lean/Nest.lean), `Nest.nest_tree`: the nest at depth 0 with the explicit labelling, for
+  every K; `nest_below`, `nest_above` add depth 1; `fill_graceful`: any filling of the opened slots that uses
+  each new slot and each length 1..2K once is graceful. [`lean/LegsFirst.lean`](lean/LegsFirst.lean),
+  `LegsFirst.order_lemma`: the legs-first order lemma for trees. Not in Lean: tables for deeper q, legs of 3
+  nodes, a tip coming off alone, and that every step has a ready line. The build was run by the worker only.
 * **What is missing for a proof:** (A) R for a leaf added at a node that keeps another branch; (B) every tree
   with deg v ≥ 3 whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
   alone. Referee B looked for a closed stronger statement to carry an induction and found none: R* plus a

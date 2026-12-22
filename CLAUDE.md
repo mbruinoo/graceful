@@ -49,6 +49,10 @@ These come from the author's opening brief; treat them as standing.
   properties as a tournament (one sentence each, killed by the first counterexample); mine the set of all
   buildable placements for what is always present. Prefer fewer, longer single-thread attempts on a
   surviving candidate over many small units. Put survivors into Lean. (Agreed with the author, 8 Dec 2026.)
+* **Families and exhaustive checks are allowed again where they contribute.** The two rules above set the
+  default (statements for all sizes; the induction before more families). The author lifted them as restrictions
+  on 22 Dec 2026: a new family, or an exhaustive check pushed to larger sizes, is welcome when the helm judges
+  it gets closer to solving the problem or adds something to the field. Say which it is when starting one.
 * **"Explain this to Emily"** is the author's shorthand for: explain the latest result to a middle school math
   teacher. Plain words, one concrete small example, no notebook vocabulary without a picture. (Author, 21 Dec 2026.)
 * **Say "nodes".** In replies and reports to the author, call the vertices of a tree *nodes*, not "dots".
