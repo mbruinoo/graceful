@@ -1,7 +1,7 @@
 # Referee A on `src/slots`: balance rule, tails, crowds, marked joining, and the 19-node Conjecture
 
 **The Conjecture is false at its own starting size.** One branch on 19 nodes breaks it: `((()((()())(()())))(()((()())(()()))))`. Its root carries two equal branches and every node has at most 3 edges. Balance allows slots 0, 2, 4, 6, 8, 10, 12; the root reaches 0, 4, 6, 8, 12. **Slots 2 and 10 are impossible**, and it is no tail. My tree search and SAT (three solvers) agree.
-**With "from 20 nodes on" it survives so far.** At 20 nodes I searched all 676,157 branches: 41 tails, nothing else (Observation).
+**With "from 20 nodes on" it survives so far.** I searched all branches at 20 nodes (676,157) and at 21 nodes (1,563,372): 41 tails each, nothing else (Observation).
 **The four all-sizes arguments hold: no gap found.** One remark after Lemma 1, about Rosa's parity condition, is wrong and should go; nothing rests on it.
 
 | Item in [`WRITEUP.md`](../../../src/slots/WRITEUP.md) | Verdict |
@@ -13,11 +13,15 @@
 | Lemma 2, tails | **NO GAP FOUND**; one wording repair (§2) |
 | Lemma 3, a crowd freezes the root | **NO GAP FOUND** (§3) |
 | Marked joining rule | **NO GAP FOUND**; needs a convention for a single node, and it is exact for a joined line, not for a whole marked set (§4) |
+| Lemma 4, wide node (added later) | **NO GAP FOUND**, for k = 0 and k > 0 (§6b) |
+| Its consequence: a tree of diameter 4 has a line with a gap exactly when it is a caterpillar | **NO GAP FOUND**; the "when" half is Classical (Rosa), as they say |
 | Tables of §1 and §3 | reproduced: all branches to 16 nodes, at most 3 edges to 18 nodes, every number compared is equal (§5) |
 | Conjecture, N(3) = 19 | **FALSE**; smallest counterexample above, 19 nodes, the only one of that size (§6) |
 | H(D) "for every D, from some size N(D) on" | not touched; it needs N(3) ≥ 20 |
 
 By the notebook's rule, "Proved" also needs the second referee.
+
+Reviewed: the write-up as of commit [`8d393a56`](https://github.com/mbruinoo/graceful/blob/8d393a56/src/slots/WRITEUP.md). Its later §6 was added afterwards; Lemma 4 (wide node) is refereed in §6b below, the rest of that section is not.
 
 ## 1. Balance rule
 
@@ -91,14 +95,14 @@ Also equal: trees with no gap line on 7 to 13 nodes 1, 2, 5, 11, 22, 44, 82 (14 
 
 ## 6. The Conjecture
 
-At most 3 edges at a node. "Pairs" are (branch, slot) that balance allows and search refuses. Every one is in [`leftovers.txt`](work_slots_A/leftovers.txt) (13 to 20 nodes).
+At most 3 edges at a node. "Pairs" are (branch, slot) that balance allows and search refuses. Every one is in [`leftovers.txt`](work_slots_A/leftovers.txt) (13 to 21 nodes).
 
-| nodes | 13 | 14 | 15 | 16 | 17 | 18 | **19** | **20** |
-|---|---|---|---|---|---|---|---|---|
-| branches | 2,179 | 4,850 | 10,905 | 24,631 | 56,011 | 127,912 | 293,547 | 676,157 |
-| one branch at the root, both ends missing | 27 | 31 | 36 | 41 | 41 | 41 | 41 | 41 |
-| the rest | 107 | 92 | 59 | 34 | 10 | 3 | **1** | 0 |
-| pairs | 226 | 218 | 157 | 119 | 94 | 86 | 84 | 82 |
+| nodes | 13 | 14 | 15 | 16 | 17 | 18 | **19** | **20** | **21** |
+|---|---|---|---|---|---|---|---|---|---|
+| branches | 2,179 | 4,850 | 10,905 | 24,631 | 56,011 | 127,912 | 293,547 | 676,157 | 1,563,372 |
+| one branch at the root, both ends missing | 27 | 31 | 36 | 41 | 41 | 41 | 41 | 41 | 41 |
+| the rest | 107 | 92 | 59 | 34 | 10 | 3 | **1** | 0 | 0 |
+| pairs | 226 | 218 | 157 | 119 | 94 | 86 | 84 | 82 | 82 |
 
 The worker's 34, 10, 3 and 41 are confirmed, and the 3 branches at 18 nodes are the same. The 41 tails are 32 over the listed stems and 9 over stems that balance forbids slot 0 (16 to 19 nodes).
 
@@ -106,28 +110,43 @@ The worker's 34, 10, 3 and 41 are confirmed, and the 3 branches at 18 nodes are 
 * *By hand:* the side of 6 adds 0. So (distance of b) + 2·(distances of the two c) = 0, and b can only have an even distance. That removes the odd slots, and it leaves slots 2 and 10 open (the two c at distances adding up to ±2).
 * *By search:* 2 and 10 are refused. Finished tree search; cadical and minisat with no symmetry assumption; glucose with leaves on one node ordered ([`sat.py`](work_slots_A/sat.py), another encoding). SAT also refuses 1, 3 and 5, as it must, and finds 0, 4 and 6. I have no argument by hand for 2 and 10.
 
-**Second method on all refusals.** 557 questions at sizes up to 18 (one of each mirror pair) and 83 at 19 and 20: SAT refuses every one.
+**Second method on all refusals.** 557 questions at sizes up to 18 (one of each mirror pair) and 124 at 19 to 21: SAT refuses every one.
 
-**Tries above 19 nodes.** Every search finished, nothing left open. "Exceptions" are not = balance; each is a tail on a smaller branch.
+**Tries in families, to 26 nodes.** Every search finished, nothing left open. "Exceptions" are not = balance; each is a tail on a smaller branch.
 
 | family | sizes | branches | exceptions |
 |---|---|---|---|
-| every node has 0 or 2 branches (like the counterexample) | 21, 23, 25 | 207, 451, 983 | 0 |
+| every node has 0 or 2 branches (like the counterexample) | 23, 25 | 451, 983 | 0 |
 | the same with at most one node of one branch | 22 | 3,264 | 0 |
 | one side of degree 3 throughout, root on the other | 22, 25 | 208, 618 | 0 |
-| two equal branches at the root | 21, 23, 25 | 207, 451, 983 | 0 |
-| three-legged spiders and bare paths, every root | 20 to 26 | 525 to 1,222 | 1 per size, a tail |
-| tails on every branch of 5 to 14 nodes with two at the root | 21, 22 | 4,847 each | 38 per size, tails |
-| the same tails with one leaf on one tail node (stems of 7 to 10) | 20 | 1,898 | 9, tails |
+| two equal branches at the root | 23, 25 | 451, 983 | 0 |
+| three-legged spiders and bare paths, every root | 22 to 26 | 715 to 1,222 | 1 per size, a tail |
+| tails on every branch of 5 to 14 nodes with two at the root | 22 | 4,847 | 38, tails |
 | random | 22, 24, 26 | 3,000, 2,000, 1,000 | 0 |
 
-The worker's 3 leftovers with one or two nodes added are inside the complete runs at 19 and 20 nodes.
+The worker's 3 leftovers with one or two nodes added and every size-20 tail with an extra leaf are inside the complete runs at 19 to 21 nodes.
 
-**What to write.** "From 20 nodes on" is again a number read off a trend (3, 1, 0). The 19-node case shows how such a rule breaks: a very regular tree, with one side all of degree 3, long after irregular ones have stopped failing. The form with an unnamed N(D) is the safer Conjecture.
+**What to write.** "From 20 nodes on" is again a number read off a trend (3, 1, 0, 0). The 19-node case shows how such a rule breaks: a very regular tree, with one side all of degree 3, long after irregular ones have stopped failing. The form with an unnamed N(D) is the safer Conjecture.
+
+## 6b. The wide node (Lemma 4)
+
+c stands on place r of a side of f nodes; the other side has g; k nodes there are not joined to c.
+
+**Counting the edges.** The line has f + g − 1 edges, c has g − k of them, so f − 1 + k belong to the other nodes of c's side. c's sums lie in the stretch r … r + g − 1 and leave k of its values free. So the other edges are *exactly* r with small sums (below r), f − 1 − r with large sums, and k in the middle. The write-up says "k more arcs" without this count; it is right.
+
+**Small sums.** Such an edge starts at a place below r. Of these r places, let k₁ be the number of middle edges that start there. Each place carries at least one edge and it cannot be a large one, so at least r − k₁ different places carry a small edge. Their places add up to at least 0 + … + (r − k₁ − 1), the r small sums to r(r − 1)/2. The other ends therefore add up to at most k₁r − k₁(k₁ + 1)/2, which is at most k₁r (for k₁ > r directly). With h₁ different places other than 0 there, h₁² ≤ h₁(h₁ + 1) ≤ 2k₁r. For k₁ = 0 all other ends are at place 0.
+
+**Together.** Large sums are the same turned inside out. √(2k₁r) + √(2k₂(f − 1 − r)) ≤ √(2(k₁ + k₂)(f − 1)) is Cauchy's inequality. A neighbour of c that is not a leaf has a second edge, whose other end is not c. So it is one of: the two end places, h₁ + h₂ further places, k ends of middle edges. This gives h ≤ 2 + k + √(2k(f − 1)). **No gap.** That the graph has no cycle is not even needed in this form; the k = 0 text uses it, correctly, to give each node one edge.
+
+**Diameter 4.** Every node on the other side is a neighbour of the centre, so k = 0 and h ≤ 2. Two inner neighbours and the centre are then all the inner nodes, on one path: a caterpillar. **No gap.**
+
+**Test** ([`wide_check.py`](work_slots_A/wide_check.py), my own tables, every node of every tree tried as c; 32,507 trees on 2 to 16 nodes, 497,379 choices of c). The formula never forbids a tree that has a line with a gap. My own exact form of the count (by trying all placements of the small and large sums, k ≤ 2) forbids 25 of the 44 trees without a line at 12 nodes and 59 of the 147 at 14 and 124 of the 432 at 16, as in the write-up. The 98 trees of diameter 4 on 7 to 13 nodes and the 58 on 14 that are no caterpillars have none.
+* *Reach, to say plainly:* to 14 nodes the square-root formula forbids *only* the diameter-4 trees (25 at 12, 58 at 14). The exact count adds one tree at 14, the centre with 5 legs of 2 and one leg of 3.
+* That family with p legs of 2: my search finds no slot for the centre for p = 3 to 8, and slots 1 and 2 for p = 2. The formula forbids it from p = 6 on, as they say.
 
 ## 7. By hand, or by search
 
-* **By hand, all sizes:** the balance rule; which slots it forbids; the bare-leg remark; Lemma 2; Lemma 3; the marked joining rule for one joined line.
+* **By hand, all sizes:** the balance rule; which slots it forbids; the bare-leg remark; Lemma 2; Lemma 3; Lemma 4 and its consequence for diameter 4; the marked joining rule for one joined line.
 * **By search only:** all counts in §1 and §3; that balance is reached at a given size; that tails miss *only* the two ends; the 41 and the 32; slots 2 and 10 of the counterexample; every percentage in §4 and §5 of the write-up.
 * **Not checked by me:** marked percentages, share of glued lines, pairs, builder tables, 4 or more edges at a node, literature.
 
@@ -138,8 +157,9 @@ cd tools/meet/referee/work_slots_A; O=/tmp/slotsA; mkdir -p $O
 g++ -O3 -march=native -fopenmp -o $O/all all.cpp; g++ -O3 -march=native -fopenmp -o $O/roots roots.cpp; pip install python-sat
 $O/all 2 14 99 every > $O/ev.txt      # every line, balance tested on each: 3 s
 $O/all 13 16 99 need > $O/nd.txt      # 1.5 minutes on 4 cores
-$O/all 2 19 3 need > $O/d3.txt; $O/all 20 20 3 need > $O/d3_20.txt   # 1.5 minutes; about 4 minutes
+$O/all 2 19 3 need > $O/d3.txt; $O/all 20 20 3 need > $O/d3_20.txt   # 1.5 minutes; about 4 minutes; 21 nodes about 9 minutes
 ./leftovers.sh $O/d3.txt $O/d3_20.txt; python3 checks.py $O/ev.txt $O/d3.txt
 python3 sat.py '((()((()())(()())))(()((()())(()()))))' 2; python3 sat.py -f $O/d3.txt 13
+python3 wide_check.py $O/ev.txt
 python3 fam.py full 23 | $O/roots 0; python3 fam2.py rand 22 3000 1 | $O/roots 0
 ```

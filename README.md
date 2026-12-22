@@ -5783,7 +5783,7 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
 
 ## 31. Closed builds (Van Bussel's question) and the two-ended rule
 
-Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00159-8), Def. 10,
+Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00152-3), Def. 10,
 Lemma 11) builds a labeling node by node, keeping the unused labels one block and the unused bracket lengths one
 block (a *closed* partial labeling), and asks (p. 217) whether every tree has a graceful labeling reachable
 through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRITEUP.md); referees
@@ -6231,3 +6231,65 @@ the spine. By hand; no table. ([`src/lobster/WRITEUP.md`](src/lobster/WRITEUP.md
 * Not reached: lobsters with few leaves, lone armed spine nodes between bare ones, all lobsters (Bermond's
   conjecture stays a **Conjecture**). The finite table without a leaf condition did not close (62 of 64 and 120 of
   128 patterns).
+
+## 41. Which slots: the balance rule
+
+**Found.** In a labelling with a gap that has every arc above it, the nodes that are not leaves must balance
+around the middle of their own side: the sum of (edges − 1) × (distance from the middle of the node's side,
+positive towards the gap) is 0. For branches with at most 3 edges at every node this is, on the evidence, almost
+the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.md`](src/slots/WRITEUP.md);
+![balance](figures/slots_balance.png); words: [balance rule](GLOSSARY.md#balance-rule),
+[marked slot set](GLOSSARY.md#marked-slot-set), [wide node](GLOSSARY.md#wide-node).)
+
+* **Balance rule. Proved** (referees [`slots_A`](tools/meet/referee/slots_A.md),
+  [`slots_B`](tools/meet/referee/slots_B.md)). It is the sum of the edge lengths written out; the edge above the
+  root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings).
+  Literature: taken mod 2 it is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen, DMTCS 14:1 (2012)
+  159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). The exact identity was
+  not found (moderate search). Rosa and Širáň, *Bipartite labelings of trees and the
+  gracesize*, J. Graph Theory 19 (1995) 201–215, read 22 Dec 2026 from page images: the same degree-weighted sum
+  appears inside the proof of their Theorem 7, for comets with the centre on a fixed label only; no statement for
+  general trees, nothing on which labels a chosen node can take, no wide-node bound. Closest known form: Shiue and Lu,
+  *Trees which admit no α-labelings*, Ars Combin. 103 (2012) 453–463 (read 22 Dec 2026 from its text layer, proofs
+  partly unreadable): equation (3) in the proof of their Lemma 2.3 is the same two-way count for the s shortest
+  edges of any such labelling; taken over all edges it is the balance rule, though they do not state it. It is strictly stronger than their parity property,
+  first at 11 nodes (the spider with five legs of 2 nodes). Not a claim of novelty.
+* **Proved** (same referees): a root with one branch can stand on slot 0 exactly when its child can; a bare tail on
+  a branch whose root cannot stand on slot 0 misses exactly the two end slots, at every size; a family with L
+  leaves on one node whose root has only the first and last slot, for every L; the joining rule for a marked leaf
+  (a lower bound for the marked slot set, for "a given leaf comes off alone" only).
+* **Wide-node rule. Proved** (referees `slots_A` §6b, `slots_B` Part 3). A node c with f nodes on its side, k
+  nodes of the other side not joined to it and h neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1))
+  (the last step is the Cauchy–Schwarz inequality). Never wrong on all 32,507 trees with 2 to 16 nodes. So a tree
+  of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (Huang–Kotzig–Rosa 1982, as
+  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). Shiue and Lu 2012 credit the diameter-4 statement
+  to Rosa 1967 (their Corollary 2.1), and that is right: Rosa, *On certain valuations of the vertices of a graph*,
+  Theory of Graphs (Rome 1966), pp. 349–355 (read 22 Dec 2026 from its text layer), Theorem 2 (a tree whose
+  base is a path has an α-valuation) and Theorem 3 (no tree of diameter 4 whose base is not a path has one;
+  stated without proof) together give it. So the first source is Rosa 1967, not Huang–Kotzig–Rosa 1982. Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
+  any two of them small together: no such labelling) is a different necessary condition: it gives "a centre with
+  p legs of 2 nodes and one leg of 3 nodes has none for p ≥ 3" by hand for every p, where the wide-node bound
+  decides only from p = 6, and it forbids trees the bound cannot (five legs of 3 edges, 16 nodes). The bound for
+  k > 0 is not in their paper and was not found elsewhere (light search). Their Lemma 2.6 is a condition we did
+  not have: the s shortest edges never form two or more separate stars. Not a claim of novelty.
+* With at most 3 edges at every node, "balance allows no slot at all" is the same as the parity property of
+  Brinkmann et al., at every size (argued by referee `slots_B`, Part 3; one reader, so not marked Proved; checked
+  on all degree data to 35 nodes). Without the degree limit it is not: the spider with five legs of 2 nodes.
+* **Fails:** "from 19 nodes on, the root of a branch with at most 3 edges per node reaches every slot balance
+  allows, tails aside." Smallest counterexample, found by both referees independently, 19 nodes:
+  `((()((()())(()())))(()((()())(()()))))`; balance allows slots 0, 2, …, 12; slots 2 and 10 are impossible.
+* **Conjecture** (slots): for branches with at most 3 edges at every node there is a size from which the root
+  reaches every slot the balance rule allows, except bare tails on a branch whose root cannot stand on slot 0.
+  Evidence: every branch at 20 nodes (676,157) and 21 nodes (1,563,372); exceptions that are not tails at 16 to
+  21 nodes: 34, 10, 3, 1, 0, 0; samples to 26 nodes. If it holds from size N on, it gives a yes to Question 6.2.1 from N on (short argument in `slots_B`,
+  Part 3; the converse does not follow). That is Question 6.2.1 of Brinkmann et
+  al. (for maximum degree 3 and at least 15 nodes, is the parity property the same as having no such labelling?),
+  whose data to 36 nodes agree with yes: trees of maximum degree 3 with no such labelling occur only at 7, 8, 9,
+  10, 12, 15, 23, 31 nodes (1, 1, 1, 2, 1, 1, 2, 6 trees). Their data do not bear on root positions.
+* **Observation** (all rooted branches, any degrees): full 64% at 12 nodes, 86.4% at 16; no slot 6% and 1.5%.
+  Totals of trees with no such labelling at 7 to 14 and 16 nodes (1, 2, 5, 11, 22, 44, 82, 147; 432) equal
+  Appendix A of Brinkmann et al. With at most 4 edges per node the exceptions still grow at 17 nodes.
+* **Fails** (write-up's side remark): "Rosa's parity condition is contained in the balance rule" as argued; the
+  true statement is the mod 2 one above.
+* Where an induction stops: joining needs one more marked node than it gives back when two marked nodes are
+  neighbours, one at the outer end and one beside the gap (10.6% of such requests can be met at 14 nodes).
