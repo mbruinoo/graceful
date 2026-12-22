@@ -84,11 +84,11 @@ def check(T,order):
 class St:
     usetail=True;usepairs=True;reach=0;grant='';fake=False      # grant: letters of lemmas taken for granted (census only, nothing is built): A leaf, L bare leg, S any slot
     """one pass"""
-    def __init__(s,T,rng,cap=12,strict=False,first=False):
+    def __init__(s,T,rng,cap=12,strict=False,first=False,sl=None):
         s.T=T;s.r=rng;s.cap=cap;s.strict=strict;s.first=first;s.S=[[T.v],[]];s.line=None
         s.pb={T.v:list(T.br[T.v])} if T.br[T.v] else {};s.pl={};s.use=Counter();s.E=[]
         s.lam=1.5 if first else rng.choice([.7,1,1.5,2,3]);s.eager=first or rng.random()<.5;s.temp=0 if first else rng.choice([0,1,3])
-        s.vin=set();s.gs='S' in s.grant and (first or rng.random()<.7);s.nc=6 if first else rng.choice([4,8,12]);s.placed=1
+        s.vin=set();s.sl=sl;s.most=rng.choice([4,8,12,30]);s.dead=rng.choice([5,15,40]);s.gs='S' in s.grant and (first or rng.random()<.7);s.nc=6 if first else rng.choice([4,8,12]);s.placed=1
     def where(s,q):
         for i in (0,1):
             if q in s.S[i]: j=s.S[i].index(q);return i,len(s.S[i])-1-j
@@ -261,6 +261,7 @@ class St:
         for u in N: add[T.col[u]]+=1
         x=0
         def pen(t,l):
+            if s.sl: return t*(1+.2*len(l))+4+s.dead*sum(t>=T.far[b] for b in l)+(s.dead/2)*sum(not s.sl.G[b]>>t&1 for b in l if T.size[b]>s.cap)
             m=min(T.far[b] for b in l);b=max(T.size[b] for b in l)
             return t*(1+.2*len(l))+(8 if t>=m else 0)+(6 if t>5 and b>12 else 0)+4
         for p,l in s.pb.items():
@@ -272,7 +273,7 @@ class St:
             else:
                 i,t,_,o=c[:4];k=sum(1 for z in N if T.col[z]==T.col[q]);j=o[N.index(u)+1];d=j-(t+k+1) if T.col[u]!=T.col[q] else t+k-j
             x+=pen(d,l)
-        return x+(c[7]//25*3 if c[0] not in('arm','thm4') else 0)-s.lam*len(N)
+        return x+(c[7]//25*3 if c[0] not in('arm','thm4') else 0)-s.lam*(min(len(N),s.most) if s.sl else len(N))
     def special(s,q):
         """rules for all sizes that keep the throat: any-slot arms, Theorem 4"""
         T=s.T;i,t=s.where(q);r=[]
@@ -281,6 +282,8 @@ class St:
                 N=[b]
                 for u in N: N+=T.ch[u]
                 far=[u for u in N[1:] if T.col[u]==T.col[b]];near=[u for u in N if T.col[u]!=T.col[b]];r.append(('arm',N,near,far[:t]+[b]+far[t:],[b],{},{},1))
+            if s.sl and T.size[b]>2 and s.sl.S[b]>>t&1:            # the branch is closed at once, from its slot set
+                X,Y=s.sl.line(b,T.ch[b],t);r.append(('arm',X+Y,Y,X,[b],{},{}))
             w=T.halfcomb(b)
             if w and T.size[b]>s.cap:
                 w2=[k if k<=2 else 2-k%2 for k in w];a=arm(''.join(map(str,w2)),t)
@@ -330,6 +333,8 @@ class St:
                         u=by[len(l)].pop()
                         for x in l: new[x-t-1]=u;u=(T.ch[u] or [None])[0]
                     s.use['nest']+=1
+            if new is None and s.sl and len(pb)==1 and s.sl.G[pb[0]]>>t&1:
+                new=s.sl.whole(pb[0],T.ch[pb[0]],t)[::-1];s.use['last from slot set']+=1
             if new is None and s.gs and len(pb)==1 and T.size[pb[0]]>max(t,s.cap):
                 N=[pb[0]]
                 for u in N: N+=T.ch[u]
@@ -387,14 +392,14 @@ class St:
         if not s.leaves(o): s.line=o;return 'leaf'
         k=[w for w in T.lv[T.v] if w not in s.vin];o+=k;s.line=o             # leaves on v at the far end
         assert s.fake or check(T,o),'WRONG LINE';return 'ok'
-def solve(adj,v,R=10,cap=12,strict=False,seed=1,tl=None):
+def solve(adj,v,R=10,cap=12,strict=False,seed=1,tl=None,sl=None):
     """returns (result, number of passes used, the best pass)"""
     import time
-    T=Tree(adj,v);T.col=[0]*T.n
+    T=sl.T if sl else Tree(adj,v);T.col=[0]*T.n
     for u in T.order[1:]: T.col[u]=1-T.col[T.par[u]]
     best=None;t0=time.time()
     for k in range(R):
-        s=St(T,random.Random(seed*1000+k),cap,strict,k==0);r=s.run();s.res=r
+        s=St(T,random.Random(seed*1000+k),cap,strict,k==0,sl);r=s.run();s.res=r
         if r=='ok': return r,k+1,s
         if best is None or s.placed>best.placed: best=s
         if tl and time.time()-t0>tl: break

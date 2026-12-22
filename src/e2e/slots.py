@@ -15,7 +15,7 @@ v on slot 0 of the whole tree is the question 'is 0 in G(T,v)'."""
 import sys,itertools,random
 from e2e import *
 L_.profile.restype=ctypes.c_ulonglong
-CAP=12;LIM=150000;TOP2=True;SEG=True
+CAP=12;LIM=150000;TOP2=True;SEG=True;WIDE=True
 def bits(x):
     r=[]
     while x: b=x&-x;r.append(b.bit_length()-1);x^=b
@@ -122,8 +122,8 @@ class Slots:
         """nodes of the segment on b's side, and on p's side"""
         T=s.T;p=T.par[c];same=(T.col[c]==T.col[b]);f=s.far(kids)-(s.F[c] if same else s.N[c]);n=s.num(kids)-T.size[c]
         return f,(f if T.col[p]==T.col[b] else n-f)
-    def segs(s,b,kids):
-        """J for b + kids and every c on the way down in the largest branch; then slots of b from them"""
+    def segs(s,b,kids,wide=True):
+        """J for b + kids and every c below (wide), or only on the way down in the largest branch; then slots of b from them"""
         T=s.T;key=s.key(b,kids);
         if ('j',key) in s.done or not kids: return
         s.done.add(('j',key));c0=max(kids,key=lambda c:T.size[c]);path=[];c=c0;far=s.far(kids);n=s.num(kids)
@@ -131,6 +131,11 @@ class Slots:
             path.append(c)
             if not T.br[c]: break
             c=T.br[c][-1]
+        if wide and WIDE:                                 # upper nodes first; branches of 2 nodes are left to the tables
+            path=[c for c in kids if T.size[c]>2]
+            for c in path: path+=[w for w in T.br[c] if T.size[w]>2]
+            path.sort(key=lambda c:-T.size[c]);at={c:i for i,c in enumerate(path)};top=set(sorted(kids,key=lambda c:-T.size[c])[:3])
+        else: at={c:i for i,c in enumerate(path)};top={c0}
         small=[];rows=1 if b==T.v else None
         for i,c in enumerate(path):
             f,g=s.cnt(b,kids,c);J=np.zeros((f,g),bool);src=np.full((f,g),-1,int);ops=[];p=T.par[c]
@@ -146,8 +151,8 @@ class Slots:
                 for t in range(rows or f):
                     for d in bits(profile(P,t,ip)[0]): M[t,d]=True
                 put(M,('base',N,ip))
-            elif p==b:
-                k=[w for w in kids if w!=c];X=s.branch(b,k)[0];M=np.zeros((f,g),bool)
+            elif p==b and c in top:
+                k=[w for w in kids if w!=c];X=s.branch(b,k,False)[0];M=np.zeros((f,g),bool)
                 for t in bits(X): M[t,f-1-t]=True
                 put(M,('root',k))
             if m>CAP and p!=b or m>CAP and b!=T.v:
@@ -157,7 +162,11 @@ class Slots:
                         for d,e in profile2(P,t,ix[q],ix[p]):
                             if s.S[S]>>d&1: M[t,e+sh]=True
                     put(M,('side',N,S,sh))
-            for j,c1 in enumerate(path[:i]):              # outer part down to c1, inner part from c1 to c
+            up=[];u=p
+            while u!=b: up.append(u);u=T.par[u]
+            for c1 in up[::-1]:                           # outer part down to c1, inner part from c1 to c
+                if c1 not in at: continue
+                j=at[c1]
                 a=s.J.get((key,c1));k1=s.key(c1,T.ch[c1]);z=s.J.get((k1,c))
                 if a is None or z is None or J.all(): continue
                 if n-T.size[c1]<=2*CAP or T.size[c1]-T.size[c]<=2*CAP or j in small: w=min(a[0].shape[1],z[0].shape[0]);W=np.zeros((f,g),bool);R=(a[0][:,:w].astype(np.float32)@z[0][:w].astype(np.float32))>0;W[:R.shape[0],:R.shape[1]]=R;put(W,('comp',c1))
@@ -193,11 +202,11 @@ class Slots:
         A,B=s.seg(b,kids,c1,t,d1);return s.inner(b,A,B,T.par[c1],s.seg(c1,T.ch[c1],c,d1,d))
     def inner(s,b,A,B,p,XY):
         X,Y=XY;return (A+Y,B+X) if s.T.col[p]==s.T.col[b] else (A+X,B+Y)
-    def branch(s,b,ch):
+    def branch(s,b,ch,wide=True):
         T=s.T;key=s.key(b,ch);far=s.far(ch);n=s.num(ch)
         if n<=CAP:
             s.exact(b,ch)
-            if SEG and b!=T.v and n>1: s.segs(b,ch)
+            if SEG and b!=T.v and n>1: s.segs(b,ch,wide)
             return s.get(b,ch)
         if b!=T.v:
             w=T.halfcomb(b)
@@ -210,7 +219,7 @@ class Slots:
         for w in ks:
             if r+T.size[w]<=CAP: small.append(w);r+=T.size[w]
         s.tops(b,ch)
-        if SEG: s.segs(b,ch)
+        if SEG: s.segs(b,ch,wide)
         if s.full(b,ch) or b==T.v and s.get(b,ch)[1]&1: return s.get(b,ch)
         starts=[]
         for k in range(len(small),-1,-1): a=tuple(small[:k]);s.exact(b,a);starts.append(a)
@@ -299,12 +308,38 @@ def solve_slots(adj,v):
     T=mk(adj,v);s=Slots(T);o=s.finish()
     if o: assert check(T,o),'WRONG LINE'
     return o,s
+def solve_trim(adj,v,tries=16,seed=1,tl=20):
+    """legs first, leaves last: some leaves and small tips wait; the rest by slot sets; then they go in at sorted gaps, alone or in pairs.  Returns (order, try, number that waited)"""
+    import time
+    T=mk(adj,v);n=T.n;t0=time.time()
+    for k in range(tries):
+        r=random.Random(seed*100+k);out=set();cap=(99,1,2,3)[k%4]
+        for u in range(n):
+            if u!=v and len(T.lv[u])>cap: out|=set(T.lv[u][cap:])
+        for _ in range((k+3)//4):
+            c=[u for u in range(n) if u!=v and u not in out and T.size[u]<=3]
+            if not c: break
+            u=r.choice(c);st=[u]
+            for w in st: st+=T.ch[w]
+            out|=set(st)
+        keep=[u for u in T.order if u not in out];ix={u:i for i,u in enumerate(keep)}
+        o,_=solve_slots([[ix[w] for w in adj[u] if w in ix] for u in keep],0)
+        if not o: 
+            if time.time()-t0>tl: break
+            continue
+        o=[keep[i] for i in o]
+        if len(o)<n:
+            z=(I*n)();c=I(0);m=L_.tail(n,(I*n)(*T.par),(I*len(o))(*o),len(o),20 if n<120 else 6,r.randint(1,10**8),1,z,ctypes.byref(c));o=list(z)[:m]
+        if len(o)==n: assert check(T,o),'WRONG LINE';return o,k+1,len(out)
+        if time.time()-t0>tl: break
+    return None,tries,0
 if __name__=='__main__':
     import time
     from models import gen,KINDS
     from concurrent.futures import ProcessPoolExecutor
     n,cnt=int(sys.argv[1]),int(sys.argv[2])
     if 'one' in sys.argv: TOP2=False
+    if 'heavy' in sys.argv: WIDE=False
     if 'noseg' in sys.argv: SEG=False
     def job(a):
         k,i=a;r=random.Random(k+str(n)+'x'+str(i));A,v=gen(k,n,r);t=time.time();o,s=solve_slots(A,v);big=[u for u in range(n) if u!=v and s.T.size[u]>12]

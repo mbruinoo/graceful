@@ -49,3 +49,9 @@ Found (run 5): first version 12 % at 100 nodes (guess far too high); with two hu
 ## Run 6: the same at 200 and 400 nodes
 
 Guess: slots of long branches fill up, so the rate RISES with size: 90 % at 200 for all but crowded (50 %) and lobsters (75 %); the same at 400.
+
+Found (run 6): 200 nodes: 67 to 100 %, crowded 54 % (guess 90, too high): the rate does not rise with size for uniform, thin and legs-only trees.
+
+## Run 7: legs first, leaves last with slot sets: hold back leaves above 1, 2 or 3 per node and up to three small tips, build the rest by slot sets, then sorted gaps, one or two nodes at a time
+
+Guess at 100 nodes: crowded 54 to 90 %, lobsters 71 to 90 %, others 95 %. At 200: 85 %.
