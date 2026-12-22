@@ -1,0 +1,3 @@
+// Lines of the path a,b with at most B breaks, written as walks. usage: minbr a b B [show]   (stops at the least B that has a line; ALLB=1: just B)
+#include "enum.h"
+int main(int c,char**v){En e;e.a=atoi(v[1]);e.b=atoi(v[2]);int BB=atoi(v[3]),show=c>4?atoi(v[4]):0;e.N=e.a+e.b;for(e.B=getenv("ALLB")?BB:0;e.B<=BB;e.B++){long t=0;int sh=show;e.f=[&](const En&e,int br){t++;if(sh-->0){printf("  br%d :",br);for(int k=1;k<=e.a;k++)printf(" %d",e.A[k]);printf(" |");for(int k=1;k<=e.b;k++)printf(" %d",e.p[k]);puts("");}};e.run();if(t||e.B==BB){printf("%d,%d min breaks %s%d, %ld lines\n",e.a,e.b,t?"":"> ",e.B,t);break;}}}
