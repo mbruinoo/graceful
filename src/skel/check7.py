@@ -1,7 +1,7 @@
 # check7.py FILE.. [-size S] [-tests T] : separate check of cone certificates "tree with leaf numbers |slots of T | clean set ; clean set ; ..", from the definitions.  Shares no code with the search.
 # 1. each row: a tree of the named shape, graceful, v on 0, y comes off alone (y taken out: graceful again).  2. each set: leaves not on v or p, clean by counting.
 # 3. z3: for each skeleton no choice of leaf numbers is outside all cones (base + whole multiples >= 0 of what the sets add).  4. T random chains of doublings carried out arc by arc.
-import sys,itertools,random,z3
+import os,sys,itertools,random,z3
 from collections import defaultdict
 av=sys.argv[1:]; opt={}
 for o in ('-size','-tests'):
@@ -43,13 +43,22 @@ for f in av:
         for t in g.split(';'):
             if t.strip(): D=set(map(int,t.split(','))); assert len(D)==len(t.split(',')) and all(who[q] in fr for q in D) and clean(E,D); S.append(D); G.append([sum(who[q]==u for q in D) for u in fr])
         rows[''.join(c for c in code if not c.isdigit())].append((par,p,fr,[lv[u] for u in fr],G,E,y,S)); n+=1; lines.add(x)
+def split(Z,h,deep):   # by even / odd leaf numbers, a class that is still too slow again, up to deep times; every class must be held
+    for q in itertools.product((0,1),repeat=len(h)):
+        Z.push(); hh=[z3.FreshInt() for _ in h]; Z.add([x==2*c+e for x,c,e in zip(h,hh,q)]); c=Z.check()
+        if c==z3.unknown and deep>1: c=split(Z,hh,deep-1)
+        Z.pop()
+        if c!=z3.unsat: return c
+    return z3.unsat
 good=0; bad=[]
 for k,C in sorted(rows.items()):
-    par,p,fr=C[0][:3]; s=len(par); kid=[u in par for u in range(s)]; h=[z3.Int(f'h{u}') for u in fr]; Z=z3.Solver(); Z.set('timeout',60000); Z.add([q>=(0 if kid[u] else 1) for q,u in zip(h,fr)])
+    par,p,fr=C[0][:3]; s=len(par); kid=[u in par for u in range(s)]; h=[z3.Int(f'h{u}') for u in fr]; Z=z3.Solver(); Z.set('timeout',1000*int(os.environ.get('TO','15'))); Z.add([q>=(0 if kid[u] else 1) for q,u in zip(h,fr)])
     sy=[m for m in ((0,)+q for q in itertools.permutations(range(1,s))) if m[p]==p and all(par[m[u]]==m[par[u]] for u in range(1,s))]
     for _,_,_,b,G,_,_,_ in C:
         for m in sy: Z.add(z3.Not(z3.And([z3.BoolVal(True)]+inside(b,G,[h[fr.index(m[u])] for u in fr]))))
-    r=Z.check(); good+=r==z3.unsat
+    r=Z.check()
+    if r==z3.unknown: r=split(Z,h,3)   # too slow in one piece
+    good+=r==z3.unsat
     if r!=z3.unsat: bad.append((k,str(r)))
 print('rows',n,'lines',len(lines),'skeletons',len(rows),'settled for all leaf numbers',good,'not',bad[:5])
 if '-size' in opt:
