@@ -34,9 +34,11 @@ of the table in §2. The terms a(6) to a(14) from the same program equal the pub
 **Before submitting, check:**
 
 1. The worker's final summary is in and the numbers above still match `src/exhaust/WRITEUP.md`.
-2. A second, independent recount of a(15) to a(22) (not yet done: these numbers have one source).
+2. **Done** (22 Dec 2026, [recount](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/oeis_recount.md)): own program, all trees and nodes of every degree, full search to
+   n = 24. a(15) to a(22) all agree; it also gives a(23) = 43, a(24) = 53. Every "no labelling" confirmed by a second method.
 3. The count is of *trees*; the program counts failing (tree, node-kind) pairs. They agree because each failing
-   tree found has exactly one failing kind of node; the recount should confirm this directly.
+   tree found has exactly one failing kind of node. **Done:** the recount confirms this directly for n = 6 to 24, and
+   the shape stated in the comment for every failing tree.
 4. Whether Arnold and Vitor (2026) already give these terms. Per the notebook's earlier reading of that paper
    (`src/attack2/explore/lit5/REPORT.md`): they tested all 7,741 trees with 15 nodes and found every failing root on
    a "scorpion" (Van Bussel's D, D′); the notes record no count per size and nothing past 15 nodes for general
@@ -62,3 +64,38 @@ M. Arnold and F. Vitor, "A Flexible Edge Search Algorithm for Graceful Tree Labe
 * So: their paper gives the scorpion counts (to n = 50); what `src/exhaust` adds is the check over **all** trees
   that nothing outside the family fails, for n = 16..24. The submission should say this and cite them; the
   running sum to n = 30 (53, 61, 66, 73, 73, 86 for n = 25..30) is conditional and must not be submitted as terms.
+
+## Ready-to-paste text (after the recount of 22 Dec 2026)
+
+Independent recount: [`tools/meet/referee/oeis_recount.md`](../tools/meet/referee/oeis_recount.md). Full search, all
+trees and nodes of every degree, to n = 24; every "no labelling" answer confirmed by a second program, and for
+n ≤ 17 by a SAT solver. All ten terms agree.
+
+DATA (replace the whole line):
+
+    0, 0, 0, 0, 0, 0, 1, 1, 3, 3, 4, 5, 9, 9, 14, 16, 19, 19, 26, 26, 34, 34, 39, 43, 53
+
+COMMENTS (add):
+
+    For n <= 24, exhaustive search over all trees and all nodes finds that every such tree consists of a path
+    u-v-w with a >= 1 pendant edges at u and b >= 1 pendant edges at w, optionally with a pendant path attached
+    at v; the node that cannot be labeled 0 is v, or the far end of that path. These are the classes D and D'
+    of Van Bussel (2004), called "scorpions" by Arnold and Vitor (2026). In particular, for n <= 24 every node
+    of degree >= 3 can be labeled 0.
+    The first differences of a(n) for n = 6..24 agree with the number of tailless scorpions with a failing
+    centre tabulated by Arnold and Vitor (2026).
+
+REFERENCES (add):
+
+    M. Arnold and F. Vitor, A Flexible Edge Search Algorithm for Graceful Tree Labeling, International Journal
+    of Computer Science and Mathematical Theory 12(3) (2026), 295-333.
+
+EXTENSIONS (add; put your name where shown):
+
+    a(15)-a(24) from [your name], Dec 22 2026
+
+KEYWORD: keep "nonn,more".
+
+Notes for the submitter. (i) By the notebook's reading of Anick (all trees to 17 nodes) and of Arnold and Vitor
+(all trees at 15 nodes), a(15) to a(17) may be derivable from published work; say so if an editor asks. (ii) Do
+not add terms past a(24): the running sum of the Arnold–Vitor table goes further but assumes no other tree fails.

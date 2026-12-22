@@ -21,7 +21,8 @@ search from the definition, and the script checks the property it shows. What **
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
 [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
-[Segment](#segment) · [Two at once](#two-at-once) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+[Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) ·
+[Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -518,9 +519,26 @@ number of slots between p and the [throat](#throat). Segments are put together l
 ## Two at once
 
 The last two branches of the root put in together, when neither would fit after the other. In the picture the legs of 7 and 9
-nodes go in together ([`src/e2e`](src/e2e/WRITEUP.md) §5; seen in small cases, no rule for all sizes yet).
+nodes go in together ([`src/e2e`](src/e2e/WRITEUP.md) §5). A rule by nested [shells](#shell): [`src/two`](src/two/WRITEUP.md).
 
 ![two legs put in at once](figures/e2e_two.png)
+
+## Shell
+
+One piece of a few [branches](#branch) put in at the same time, the pieces nested inside one another like shells. Every shell but the
+innermost has a [gap with every arc above it](#throat), and the next shells go into that gap. The arcs inside all the shells then
+leave free exactly the numbers "nodes still open before shell 1, before shell 2, …", and the arcs that join the shells must take
+those lengths, in any order. In the picture, legs of 4 and 10 nodes are cut into four shells ([`src/two`](src/two/WRITEUP.md)).
+
+![four shells](figures/two_shells.png)
+
+## Keep and swap
+
+The two ways to put two whole branches in at once with two [shells](#shell). *Keep* is one after the other: the outer branch's
+arc at the root is the longest. *Swap*: the two arcs at the root trade lengths and the outer branch's root moves to the root's side
+of the line. Swap reaches depths that one after the other cannot ([`src/two`](src/two/WRITEUP.md) §2).
+
+![keep and swap](figures/two_swap.png)
 
 ## Birth step
 

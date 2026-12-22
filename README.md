@@ -6193,3 +6193,36 @@ can take in a line with a gap that has every arc above it brings this to 87 to 1
   the top t.
 * Where the builder stops (53 failures at 26 to 200 nodes): no order of v's middle-sized branches fits, 27
   (smallest 26 nodes, legs of 4, 5, 7, 9 nodes); a branch with no known slot, 15; crowds of leaves, 6; other, 5.
+
+## 40. Leafy lobsters: handing leaves to the arms
+
+**Found.** A lobster with at least two spine nodes, each carrying at least one arm (a node with leaves of its own;
+any sizes, any number of arms) and enough single leaves, is graceful, and the labelling has a gap with every arc
+above it. "Enough" depends only on the arms in the same group of two or three spine nodes, not on the length of
+the spine. By hand; no table. ([`src/lobster/WRITEUP.md`](src/lobster/WRITEUP.md);
+![leaf hand-over](figures/lobster_hand_over.png); words: [leaf hand-over](GLOSSARY.md#leaf-hand-over).)
+
+* **Leafy lobster theorem. Proved** (referees [`lobster_A`](tools/meet/referee/lobster_A.md),
+  [`lobster_B`](tools/meet/referee/lobster_B.md); Theorem 1, Steps 0 to 4, and the end piece of the write-up, with
+  the referees' corrections). Explicit "enough" (referee B): in a group with m arms, g the gcd of their sizes and
+  M the largest size divided by g, C = (g+1)(2M²+1)^(m−1) leaves on each node of the group suffice; a bare middle
+  node of a group of three needs C leaves too. Far from best.
+* **Theorem 2. Proved** (same referees). Two neighbouring spine nodes with one arm each, of a and b leaves, g a
+  common divisor: b/g − 1 leaves on the first and a/g − 1 on the second suffice.
+* **Fails** as first worded: the gap for a spine of one node. One node with three arms of one leaf each (7 nodes)
+  has no labelling with such a gap, whatever number of leaves is added.
+* Argued by each referee separately, not yet cross-read: for one arm each, the numbers of Theorem 2 are exactly the
+  least for a ring (search agrees: 508 cases below the bound have no ring, 25 of 25 at it do; 312 of 312).
+* **Observation** (referee A; all 9,746 spine words with an arm on every spine node, to 17 nodes): outside the
+  leaf condition 6,510 still have a labelling with such a gap, 1,201 have none, 17 undecided. The condition is
+  needed for the gap in some form; nothing shows it is needed for gracefulness.
+* Literature (referee B, moderate search): **partly known.** Ghosh 2013
+  ([arXiv:1306.2932](https://arxiv.org/abs/1306.2932)): neighbouring pairs with equal arms and any leaves have the
+  gap (Cor. 4.12, 4.14); pairs with the same arms of mixed sizes under conditions (Thm 4.2, Cor. 4.3). The leaf
+  hand-over is an instance of his Example 4.15 (shift 1s in the matrix, keep the set of lengths); it is not the
+  Hrnčiar–Haviar transfer. Mishra and Panigrahi 2010 overlaps the family; neither contains the other. The general
+  theorem (arms of unequal sizes) was not found. Not opened: Barrientos 2019, the 2014–2021 Mishra papers,
+  Wang–Jin–Lu–Zhang, Morgan, and others listed in the report. Not a claim of novelty.
+* Not reached: lobsters with few leaves, lone armed spine nodes between bare ones, all lobsters (Bermond's
+  conjecture stays a **Conjecture**). The finite table without a leaf condition did not close (62 of 64 and 120 of
+  128 patterns).
