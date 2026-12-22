@@ -5691,6 +5691,26 @@ brackets forming a tree). Each argument is written in the file cited and was rea
   each star, for all a, b ≥ 1 (F(2; 1, 4) by its own line); the hooks H(1; a, 1) are open for a = 5, 6, 7 and
   a ≥ 10. All lines of F(j; 1, b), j ≤ 2, are listed for every b (a computer-assisted case list, each referee's
   own solver agreeing); with one leaf child on v no line serves both stars for any even b ≥ 6.
+* **Gluing lemma. Proved** ([`src/thin/WRITEUP.md`](src/thin/WRITEUP.md) §2; referees
+  [`glue_A`](tools/meet/referee/glue_A.md), [`glue_B`](tools/meet/referee/glue_B.md)). Let L be a graceful line
+  with a throat and w a node beside it, and H a graceful line with w on slot 0. Glue H into the throat at w. The
+  result G is graceful (**Classical**: Huang, Kotzig and Rosa 1982). Added here: for any sets of leaves S_L of L
+  and S_H of H not containing w, G minus both is graceful iff L − S_L and H − S_H both are; so a leaf comes off G
+  exactly when it comes off its own part, and no true pair crosses the parts. When w was a leaf of L its own peel
+  is lost. "A spider rooted at its centre does not split at a node of a leg" **fails** at 5 nodes, S(1,1,2); it
+  splits exactly when all other legs are single edges. **Observation:** 0 violations on every pair of lines with
+  at most 13 nodes in total (3,823,458 pairs, referee A's own code) and on random gluings to 200 nodes.
+* **Observation** (candidate PD, [`src/thin/WRITEUP.md`](src/thin/WRITEUP.md) §4; it implies the conjecture; no
+  step is proved): for every tree and every node v of largest degree there is a graceful line with v on slot 0
+  from which every leaf, up to symmetries fixing v, comes off, alone or in a true pair, leaving a graceful line.
+  All trees on n ≤ 18, every node of largest degree (197,291 pairs at 18; the worker's count and referee A's own
+  code agree; referee B's own code to 17). With a node of degree one less than the largest it **fails** at 6
+  nodes. Beyond 18: no counterexample among several thousand designed and random trees to 57 nodes, with some
+  undecided (two 24-node combs, S(3,4,5,6,10) at 29 nodes, 814 of referee B's 6,848). The plain step back (remove
+  a leaf not on v and keep a good line) has 1, 1, 3, 4, 4, 3 exceptions at 9 to 14 nodes.
+* **Observation:** every tree has a leaf l and a graceful line with l on slot 0 from which every other leaf, up to
+  symmetries fixing l, comes off leaving a graceful line: all trees on n ≤ 16 (19,320 at 16, both referees' own
+  code). No rule tried picks the leaf.
 * Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
   repairs the referees', the two-stars lemma the pieces worker's. Literature pass of 21 Dec 2026 (ledger row 86,
   partial: Gallian DS6, MathWorld, arXiv hits): the gracefulness part of the throat lemma is **Classical**
