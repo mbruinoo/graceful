@@ -27,8 +27,8 @@ search from the definition, and the script checks the property it shows. What **
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
 [Root-end lemma](#root-end-lemma) · [Cut rule](#cut-rule) · [Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) ·
-[Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Any-slot theorem](#any-slot-theorem) ·
-[Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
+[Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Leaf hand-over](#leaf-hand-over) ·
+[Leafy lobster theorem](#leafy-lobster-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
 
 **[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
 [PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
@@ -754,6 +754,21 @@ Every tree that has a path with at most 3 further nodes hanging at each path nod
 **Proved** (computer-assisted; README §35).
 
 ![the spine theorem](figures/gloss_spine_theorem.png)
+
+## Leaf hand-over
+
+Hang a leaf at an [arm](#arm)'s centre instead of at a [spine](#spine) node, and leave it on its slot. On a line with a gap with every arc above it, all leaves that go
+from one node to another change their edge length by the same amount. If the ups and downs close up, the line stays graceful.
+[Write-up](src/lobster/WRITEUP.md).
+
+![one leaf goes up by 4, two go down by 2](figures/lobster_hand_over.png)
+
+## Leafy lobster theorem
+
+A [lobster](#lobster) whose spine nodes all carry at least one [arm](#arm), of any sizes, and enough single leaves is graceful. "Enough" depends on the
+arms nearby, not on the length of the spine. Hand argument written, not yet refereed ([write-up](src/lobster/WRITEUP.md)).
+
+![three rings, one inside the other](figures/lobster_rings.png)
 
 ## Any-slot theorem
 
