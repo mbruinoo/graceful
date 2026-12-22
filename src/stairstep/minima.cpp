@@ -1,0 +1,7 @@
+// minima.cpp n [show]: whole lines 0..n-1. Lines where no bracket can jump left (local minima of the sum of positions); and lines from which left jumps alone reach the star.
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long u64; typedef vector<signed char> P; int n; vector<P> all; unordered_map<u64,int> id; u64 key(const P&a){u64 h=0;for(int d=1;d<n;d++)h=h*(n-d)+a[d];return h;} P cur;
+void rec(int d,const array<signed char,16>&cm){if(!d){id[key(cur)]=all.size();all.push_back(cur);return;}for(int x=0;x+d<n;x++){int a=cm[x],b=cm[x+d];if(a==b)continue;auto c=cm;for(auto&v:c)if(v==b)v=a;cur[d]=x;rec(d-1,c);}}
+int main(int c,char**v){n=atoi(v[1]);int show=c>2?atoi(v[2]):0,cnt=0;cur.assign(n,0);array<signed char,16>cm;for(int i=0;i<16;i++)cm[i]=i;rec(n-1,cm);int T=all.size();vector<vector<int>> up(T);vector<int> mn;for(int i=0;i<T;i++){P a=all[i];bool m=1;for(int d=1;d<n;d++){int o=a[d];for(int x=0;x<o;x++){a[d]=x;auto it=id.find(key(a));if(it!=id.end())m=0,up[it->second].push_back(i);}a[d]=o;}if(m)mn.push_back(i);}
+ for(int i:mn)if(cnt++<show){for(int d=n-1;d;d--)printf(" %d-%d",all[i][d],all[i][d]+d);puts("");}
+ vector<char>s(T);vector<int>q{id[key(P(n,0))]};s[q[0]]=1;for(size_t h=0;h<q.size();h++)for(int j:up[q[h]])if(!s[j])s[j]=1,q.push_back(j);printf("n %d lines %d: %zu lines with no left jump; left jumps reach the star from %zu\n",n,T,mn.size(),q.size());}
