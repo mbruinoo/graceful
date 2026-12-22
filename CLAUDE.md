@@ -56,6 +56,10 @@ These come from the author's opening brief; treat them as standing.
 * **A picture with every new statement.** When a reply introduces a candidate, a term or a result, draw one or two
   small examples as a PNG in `figures/` (script in `src/figs/`), commit it, and link it inline in the reply, so the
   author does not have to ask "what is an x?" or "what does x on a y mean?". (Author, 22 Dec 2026.)
+* **Link the words too.** `GLOSSARY.md` has one heading and one picture per term. In replies to the author, link a
+  term to its heading (`…/GLOSSARY.md#root`) liberally: the first use in every reply at least, so a quick explainer
+  is always one click away. When a new term or candidate appears, add its heading and picture there in the same
+  commit. (Author, 22 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.

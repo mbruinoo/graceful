@@ -55,12 +55,12 @@ for row, p in enumerate([1, 2]):
     a.plot([px, px-0.75], [py, py-0.75], color=NEW, lw=1.8, ls="--", zorder=1)
     a.scatter([px-0.75], [py-0.75], s=380, color="white", edgecolor=NEW, lw=1.8, ls="--", zorder=2)
     a.text(px-0.75, py-0.75, "?", ha="center", va="center", fontsize=12, color=NEW, zorder=3)
-    a.text(-2.5, 0.55, "orange: the hub, on 0\nblue: the chosen inner node\ngreen: the leaf we want to add", fontsize=9, color=INK, va="bottom")
+    a.text(-2.5, 0.55, "orange: the root, on 0\nblue: the chosen inner node\ngreen: the leaf we want to add", fontsize=9, color=INK, va="bottom")
     a.set_title(f"Choice {row+1}: add a leaf at the blue node", fontsize=11, color=INK)
     a.set_xlim(-2.6, 1.8); a.set_ylim(-2.7, 1.5); a.axis("off")
     line(ax[row][1], f, E, n-1, "A numbering that is ready: arcs 1, 2, 3, 4, 5", p, opener=s)
     line(ax[row][2], g, E, n, "Slot opened, leaf added: arcs 1, 2, 3, 4, 5, 6", p, newslot=s, newedge=(g[p], s))
-fig.suptitle("Statement R: for any inner node, some graceful numbering (hub on 0) is ready to take a new leaf there",
+fig.suptitle("Statement R: for any inner node, some graceful numbering (root on 0) is ready to take a new leaf there",
              fontsize=13, color=INK, y=0.995)
 fig.tight_layout()
 fig.savefig("figures/r_example.png", dpi=150, bbox_inches="tight", facecolor="white")
