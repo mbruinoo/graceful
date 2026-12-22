@@ -3,10 +3,10 @@
 #pragma once
 #include "trees.h"
 #ifndef B0
-#define B0 8
+#define B0 20
 #endif
 #ifndef R0
-#define R0 20
+#define R0 60
 #endif
 #ifndef CB
 #define CB 2000000L
