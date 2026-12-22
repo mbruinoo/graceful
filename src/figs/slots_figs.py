@@ -1,4 +1,4 @@
-"""Draws figures/slots_fill.png, slots_balance.png, slots_tail.png, slots_crowd.png, slots_marked.png (src/slots/WRITEUP.md).
+"""Draws figures/slots_fill.png, slots_balance.png, slots_tail.png, slots_crowd.png, slots_marked.png, slots_wide.png (src/slots/WRITEUP.md).
 Every line drawn is found here by trying all of them and checked from the definition; the shares are read from src/slots/tables/fill.txt.
 Usage (repo root): python3 src/figs/slots_figs.py"""
 import sys; sys.path.insert(0, "src/figs")
@@ -74,5 +74,21 @@ def marked():
     for a, s in zip(ax, (0, 1, 2)):
         g = next(g for g in S if g[0] == s and (s == 1 or alone(g, E, y))); line(a, g, E, {0: ROOT, y: GREEN}, {}, t.get(s, f"b on slot {s}: y comes off alone"), names={0: "b", y: "y"}, gaps=[(3, GREY, "")])
     fg.suptitle("Bare leg of 6 nodes. Slot set of b: 0, 1, 2. With the mark y: 0 and 2", fontsize=12, color=INK); out(fg, "slots_marked")
+def wide():
+    """a centre joined to every node of the other side: where the other arcs must go"""
+    fg, ax = plt.subplots(1, 2, figsize=(14, 5.4), gridspec_kw={"width_ratios": [1, 1.15]})
+    E = parse("(()(())(())(()))"); tree(ax[0], E, nc={0: ROOT}, title="Diameter 4, three neighbours of the centre are not leaves", cap="The red centre is joined to every node of its other side.\nSuch a tree never has a gap with every arc above it.")
+    a = ax[1]; f, g, r = 4, 4, 1
+    for i in range(f):
+        for j in range(g):
+            col = ROOT if i == r else GREEN if i < r and j == 0 else BLUE if i > r and j == g - 1 else PALE
+            a.add_patch(plt.Rectangle((j, -i), .94, .94, color=col)); a.text(j + .47, -i + .47, i + j, ha="center", va="center", fontsize=11, color="white" if col != PALE else INK)
+    for j in range(g): a.text(j + .47, 1.12, j, ha="center", color=INK)
+    for i in range(f): a.text(-.25, -i + .47, i, ha="right", va="center", color=INK)
+    a.text(g / 2, 1.6, "place on the other side (0 = outermost)", ha="center", color=INK); a.text(-.9, -f / 2 + 1, "place on the centre's side", rotation=90, va="center", ha="center", color=INK)
+    for y, t, c in ((-r + .47, "the centre: takes the sums 1 to 4", ROOT), (.47, "sum 0 is left:\nonly in the outermost column", GREEN), (-2.5 + .47, "sums 5 and 6 are left:\nonly in the innermost column", BLUE)): a.text(g + .2, y, t, va="center", color=c, fontsize=10.5)
+    a.set_xlim(-1.2, g + 4.2); a.set_ylim(-f - .9, 2.1); a.axis("off"); a.set_aspect("equal")
+    a.text(g / 2, -f + .2, "Each square is a possible arc; every sum 0 to 6 is used once.\nOnly 2 columns get a second arc: at most 2 neighbours are not leaves.", ha="center", va="center", fontsize=10.5, color=INK)
+    out(fg, "slots_wide")
 if __name__ == "__main__":
-    for g in (fill, balance, tail, crowd, marked): g()
+    for g in (fill, balance, tail, crowd, marked, wide): g()

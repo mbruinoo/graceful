@@ -21,8 +21,8 @@ search from the definition, and the script checks the property it shows. What **
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
 [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
-[Balance rule](#balance-rule) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) ·
-[Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+[Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) ·
+[Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -516,6 +516,14 @@ any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; argued, not refereed).
 it seems to be nearly the only obstacle (Observation, to 18 nodes).
 
 ![the balance rule](figures/slots_balance.png)
+
+## Wide node
+
+A node joined to all nodes of the other side of the line, or to all but a few. Its arcs use one solid block of lengths, and the lengths
+left over crowd onto two nodes. So few of its neighbours can have further neighbours. This is why a tree of diameter 4 (no path has more than 5 nodes) has
+a [gap with every arc above it](#throat) only if it is a [caterpillar](#caterpillar) ([`src/slots`](src/slots/WRITEUP.md), Lemma 4; argued, not refereed).
+
+![a wide node](figures/slots_wide.png)
 
 ## Marked slot set
 
