@@ -28,3 +28,20 @@ Found: 300 of 300 at n = 24.
 
 ## Run 5 (written before the run): two marks
 Guess: the pair (slot of b, place of q) also fills up to what balance allows, about 3 to 4 nodes later than one mark. The corner pair, b on slot 0 and q beside the gap, stays the worst.
+Found: pairs do fill (at most 3 edges, 3 or more steps apart: 45 % of the pairs balance allows at 9 nodes, 79 % at 14), but later than guessed; the whole pair set only in 2 % at 14.
+The corner is indeed the worst: 11 % for neighbours at 14 nodes, 71 % at 3 or more steps.
+
+## Run 6: at most 4 edges, 17 nodes
+Guess (made from the 16-node counts, written down after the run): the number of exceptions other than tails stops growing at 17.
+Found: wrong, 4,362 to 5,857; only the share falls (3.5 % to 1.8 %).
+
+## Run 7: which branches have no slot, and what gives one back
+
+Seen before writing this: all 98 trees on 7 to 13 nodes that have diameter 4 and are not caterpillars have no line with a gap (also the 58 on 14).
+The node above C with one leaf rescues about two thirds of the no-slot branches, with a leaf and a leg of 2 about 94 % (12 nodes).
+
+Guess before the run: a branch C without a slot stays without one under "node above + one leaf" always when the new tree still has diameter 4
+(that is the argument), and seldom otherwise. For the builder's failing branches (rerun of src/two): most of 20 or more nodes do have a slot and the rules miss it.
+
+Result: first half right, second half half right. All diameter-4 units stay without (25 of 25 at 12 nodes); of the others 67 of 260 stay without, about a quarter, more than "seldom".
+Builder: 7 of the 10 recorded cases have slots (right). Not expected: filling thin sets too brings crowded trees to 60 of 60 at 100 nodes.

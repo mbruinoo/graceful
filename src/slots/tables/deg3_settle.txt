@@ -1,0 +1,27 @@
+n 5 branches 6 not = balance 0 {} glued sets short - stems so far 0
+n 6 branches 11 not = balance 2 {'middle only': 1, 'other': 1} glued sets short - stems so far 0
+n 7 branches 23 not = balance 5 {'new, end missing': 1, 'middle only': 1, 'other': 3} glued sets short - stems so far 1
+n 8 branches 46 not = balance 15 {'tail over a stem, both ends missing': 1, 'new, end missing': 2, 'middle only': 4, 'other': 8} glued sets short - stems so far 3
+n 9 branches 98 not = balance 34 {'tail over a stem, both ends missing': 1, 'new, end missing': 4, 'middle only': 14, 'other': 15} glued sets short - stems so far 7
+n 10 branches 207 not = balance 51 {'tail over a stem, both ends missing': 3, 'new, end missing': 5, 'middle only': 23, 'other': 20} glued sets short - stems so far 12
+n 11 branches 451 not = balance 76 {'tail over a stem, both ends missing': 10, 'new, end missing': 7, 'middle only': 22, 'other': 37} glued sets short - stems so far 19
+n 12 branches 983 not = balance 92 {'tail over a stem, both ends missing': 13, 'new, end missing': 6, 'middle only': 31, 'other': 42} glued sets short - stems so far 25
+n 13 branches 2179 not = balance 134 {'tail over a stem, both ends missing': 24, 'new, end missing': 5, 'middle only': 63, 'other': 42} glued sets short - stems so far 30
+n 14 branches 4850 not = balance 123 {'tail over a stem, both ends missing': 27, 'new, end missing': 2, 'middle only': 49, 'other': 45} glued sets short - stems so far 32
+n 15 branches 10905 not = balance 95 {'tail over a stem, both ends missing': 32, 'middle only': 39, 'other': 24} glued sets short - stems so far 32
+n 16 branches 24631 not = balance 75 {'tail over a stem, both ends missing': 32, 'middle only': 32, 'other': 11} glued sets short - stems so far 32
+n 17 branches 56011 not = balance 51 {'tail over a stem, both ends missing': 32, 'middle only': 8, 'other': 11} glued sets short - stems so far 32
+n 18 branches 127912 not = balance 44 {'tail over a stem, both ends missing': 32, 'middle only': 2, 'other': 10} glued sets short 254 stems so far 32
+stems by size {5: 0, 6: 0, 7: 1, 8: 2, 9: 4, 10: 5, 11: 7, 12: 6, 13: 5, 14: 2, 15: 0, 16: 0, 17: 0, 18: 0}
+((((((((())(())))(()))((())(())))))) 0111111110 1111111111
+((((((((((())(())))(())))(()))())))) 0111111110 1111111111
+((((((((())(())))(((())(()))))())))) 0111111110 1111111111
+(((((((((())(())))(((())(()))))))))) 011111110 111111111
+(((((((((((())(())))(())))(()))))))) 011111110 111111111
+(((((((((((((()())(()()))))))))))))) 01111110 11111111
+((((((((((((((())(()))())))))))))))) 0111111110 1111111111
+(((((((((((((((())(()))))))))))))))) 011111110 111111111
+((((((((((((((()())(())))))))))))))) 0111111110 1111111111
+((((()())(()()))((()())(()())))(())) 110111111011 111111111111
+((((((()))())(((()))))((())))(()())) 11111011111 11111111111
+((((((((()())))(((()())))))))(()())) 11111011111 11111111111
