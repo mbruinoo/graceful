@@ -6,7 +6,7 @@ A line of T′ is **p-ready** if a leaf can go in at node p ([sorted-gap rule, R
 
 **What was found.**
 
-1. **Three brackets are enough to get out of the zigzag trap, in everything finished so far.** Start at the star, put in single leaves in an order of our choice, and use j-steps between inserts.
+1. **Three brackets are enough to get out of the zigzag trap, in every search that finished.** Start at the star, put in single leaves in an order of our choice, and use j-steps between inserts.
    With j = 3 every rooted tree with a node v of largest degree is reached, except two paths (5 and 9 nodes, v in the middle): exhaustive to 12 nodes. It also reaches the thin trees that kill towers of leaves and pairs: legs 50, 7, 1 (59 nodes), paths 50, 9 and 40, 12. (§3)
    With j = 2 and v of degree 3 or more: no miss to 15 nodes, one tree undecided of 67,500 at 16. **On paths j = 2 fails** (legs 40 and 8, exact).
 2. **But no fixed j can serve every p by plain j-steps (§2).** *Argued for all sizes; not refereed.* There are trees G_b on 2b + 4 nodes, v of largest degree, in which the lines ready at one node and the lines ready at another are never joined by j-steps unless j ≥ b − 2. (Computed for b = 3, 5, 7, 9, 11: exactly j = b + 1.) So no property R of lines, however strong, gives "from an R line, every p can be reached by steps of bounded size", however many steps are allowed.
@@ -186,7 +186,7 @@ NO is exact: every set of lines was closed completely. Everything inside the box
 |---|---|---|
 | 20 | 24 of 30 | 30 of 30 |
 | 30 | 20 of 30 (14 s each) | **15 of 15** (slowest 110 s) |
-| 40 | 8 of 30 (20 s each) | run not finished when this was written |
+| 40 | 8 of 30 (20 s each) | 7 of 15 (220 s each; the other 8 ran out of time, at 32 to 39 nodes) |
 
 With j = 2 the search often stops for lack of lines, not of time, above all on trees whose inner nodes all have degree 3. That is no NO (few lines are carried along), but I would not bet on j = 2 for bushy trees either.
 
