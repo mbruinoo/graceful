@@ -114,13 +114,13 @@ Checked: 10,054 random trees with v even, both parities of N, at both ends and t
 |---|---|---|---|---|---|
 | rows, p not a leaf | 26,095 | 51,644 | 152,683 | 450,113 | 1,324,173 |
 | rows, p a leaf, no node but v with two leaves | 5,572 | 8,265 | 20,665 | 51,821 | 130,283 |
-| zeros among these | 0 | 0 | 0 | 0 | 0 so far |
+| zeros among these | 0 | 0 | 0 | 0 | 0 |
 | zeros in the exception of R\* | 7 | 1 | 2 | 0 | not run |
 | least count outside the exception | 1 | 1 | 1 | 1 | not counted |
 
 * **To 16 nodes** these are full counts over all lines (4,085,097,208 lines with deg v ≥ 3 at 16). Every line found belonged to a tree of the separate list.
 * **Comparison at 16**, where the write-up used Lemma 1: its 238,066 and 207,521 reduced cases are exactly what its reduction leaves of my rows. All of them, and all the rows it had left out, have a ready line.
-* **At 17**, beyond the write-up: 969,638 of the 1,454,456 rows are done, all have a line; the rest is still running. Each row was settled by a line found with `find.cpp` and re-checked from the definition, again without Lemma 1.
+* **At 17**, beyond the write-up: all 1,454,456 rows outside the exception have a ready line. Each row was settled by a line found with `find.cpp` and re-checked from the definition, again without Lemma 1.
 
 **What an induction would look like.** T′ − z has a line; put z back; the line should now be ready at p. So a closed S says "some line ready at p, *of a certain sort*", and lines of that sort come from smaller lines of that sort. I tested sorts, one line at a time, over all rows of R\* with T′ on 4 to 13 nodes ([`cand.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_r_B/cand.cpp)). Below, p is not a leaf.
 
