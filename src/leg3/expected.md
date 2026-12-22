@@ -39,3 +39,8 @@ Part 2 (the map), written before any computation, by hand.
    Expect: with the smallest branch of v (2 or 3 nodes) free to move, most cases at deg v = 3, 4 without leaves on v have a line that works; share of lines small.
 18. TWO LEAVES ON TWO NODES: q1 on x1 > x2 = slot of q2, same parity: leaf of q1 on (x1-x2)/2, leaf of q2 on (x1+x2)/2. Keeps gap g iff g > x1 or (x1-x2)/2 < g <= x2. 0 wrong.
 19. PAIRS OF RIGID PIECES under two high nodes: leaf + leaf works at same parity; I expect leaf + leg of 2 and two legs of 2 to keep a gap below both nodes for most pairs of slots.
+20. Path family at degree 3 beyond 23 nodes: leg of 4 from n = 22 to 26 gains about 2.5, 25 to 29 about 1.9, a drop near 34 to 40 nodes if the trend holds.
+21. INSERT + one moved leaf on random lines without a leaf on v: much better than INSERT but also dying out, below half of the nodes q at 16 nodes.
+22. (after the slack count) every residue class of the path family gains the same room, so the leg-of-4 gain may level off instead of falling below 1. 26 nodes: about 250,000.
+23. INSERT + one moved leaf by leg length: legs of 1 and 2 clearly worse than 3 (less freedom); 4 better than 3. For 3 at 22 and 25 nodes: about .7 and .6.
+24. 26 nodes gave 272,230 (gain 3.05 for a leg of 4). 29 nodes: about 5,000,000 (gain 2.9), i.e. levelling off, no drop.
