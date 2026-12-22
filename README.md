@@ -5718,3 +5718,9 @@ brackets forming a tree). Each argument is written in the file cited and was rea
   [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1: an α-labeled graph and a gracefully labeled graph
   glued at the right labels are graceful); that peels are kept was not found. The survival rule, path law and
   two-stars lemma were not found. Not a claim of novelty.
+  Literature pass of 22 Dec 2026 (ledger row 101, partial, primary sources read only through quotations): PD,
+  the clone lemma and the leaf part of the gluing lemma were not found. Relatives: Van Bussel, Discrete Math. 277
+  (2004) 193–218, on which vertices can carry label 0 (0-centred, 0-rotatable trees), as quoted in
+  [arXiv:1403.1564](https://arxiv.org/abs/1403.1564); growing a graceful tree by leaves at the vertex labelled 0
+  ([arXiv:2312.16235](https://arxiv.org/abs/2312.16235) §1), the one-leaf end case of the clone lemma; the
+  Hrnčiar–Haviar transfer; MathWorld's "Leaf extensions". Not a claim of novelty.
