@@ -72,3 +72,31 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
 * `src/attack2/explore/` — `zero/` (exhaustive scripts), `leaflast/` (CP-SAT), `doubling/`, `zerolive/` (live searcher),
   `zerobuild/`, `h5search/`, `reuse/`. `lean/README.md` lists the Lean files.
 * `web/coordination.html` (artifact https://claude.ai/artifact/4emo6PZrLS31257vrsNiVK) is behind: last unit 73.
+
+## Helm session, 22 Dec 2026 (late): what is not yet written elsewhere
+Results and statuses are in `tools/meet/FINDINGS.md` (rows 166–193; next is 194) and README §38–§41.
+* **OEIS A373721.** Not submitted; the author submits. Terms a(15)–a(24) have two full counts; a(25) = 53 has one.
+  A worker (session `session_01MUVKBCENJHPka7mXD3o6az`) is finishing the evidence package in `oeis/A373721/`
+  (fresh search: done to 22, then 23, 24, 25). Wait for its report before giving the author final text.
+  Still to do: read OEIS's guidance on AI-assisted contributions. Agreed with the author: the submission says the
+  programs were written by Claude and the terms confirmed by two independent programs; the author writes the
+  comment (and perhaps later a short illustrated note) in his own words after a walk-through (one tree by hand:
+  path a-b-c-d-e with f on d, c cannot be 0; then the family); I check accuracy only. A dedication is left out.
+* **Correspondence (the author's own, I send nothing).** He thanked the author who sent Chen–Lu–Yeh 1997. He wrote
+  to the corresponding author of Arnold–Vitor 2026 about the ten terms and asked to be put in touch with the
+  entry's author; reply pending. Whether the entry's author and the paper's first author are one person is
+  probable, not confirmed. Use only contact routes a person has published for that purpose.
+* **Library requests pending (the author's):** Huang–Kotzig–Rosa 1982 (Util. Math. 21C, 31–48) and Kotzig 1984
+  (vol. 44, 197–219; title to confirm on arrival). Kotzig 1984 is the last check on Theorem J's "not found".
+* **Papers read today from the author's Drive** (ledger rows 181, 184, 187–190): Chen–Lu–Yeh 1997, Brinkmann et
+  al. 2012, Rosa–Širáň 1995, Van Bussel 2004, Shiue–Lu 2012, Rosa 1967. Liu 2026 is uploaded, unread.
+  Optional next: Shiue–Fu 2006 (Discrete Math. 306, 3290–3296).
+* **Open thought before the next worker.** Three lines today (statement-A step, marked slot sets, the degree-3
+  attempt) stopped at the same wall: tracking one node is never enough, and no fixed number of tracked nodes
+  closes the induction by gluing. Decide whether that is the lesson (a different kind of move, e.g. leaf inserts
+  in the middle, or the Shiue–Lu shortest-edges matrix picture) before sending another worker.
+* **Unrefereed, worth one reader each:** the "exactly one labelling" argument for the scarcest shape
+  (`src/exhaust`); the end lemma and the 19-node explanation (`src/deg3`); referee B's "balance allows nothing =
+  parity property" for at most 3 edges per node (`slots_B` Part 3); the nested-shells rule (`src/two`).
+* Older lines above that are now stale: "Huang–Kotzig–Rosa 1982 (unobtainable)" (requested); Railway cap is now
+  soft $20 / hard $40; workers may be started without asking; families and exhaustive checks are allowed again.
