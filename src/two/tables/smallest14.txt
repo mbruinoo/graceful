@@ -1,0 +1,1 @@
+the 14 failures "v, no order fits" of src/e2e (tables/smallest_final.txt), slot sets plus the last two at once, no other rule: 4 built {'legs': 2, 'k at once': 1, 'swap': 1}

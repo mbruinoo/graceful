@@ -1,0 +1,10 @@
+n 100 trees per kind 60 last two at once 62s
+kind            n  trees  1 pass%   built%  missing
+caterpillar   100     60    100.0    100.0  {}   (0.3s)
+crowded       100     60     60.0     96.7  {'v, crowd of leaves near': 1, 'v, two at once allowed by counting, not found': 1}   (0.5s)
+farleaf       100     60     96.7    100.0  {}   (0.2s)
+legsonly      100     60     88.3     91.7  {'v, two at once allowed by counting, not found': 4, 'v, no order fits even two at once': 1}   (0.8s)
+lobster       100     60     75.0     90.0  {'q, no slot at all': 4, 'v, slot sets do not meet': 1, 'v, two at once allowed by counting, not found': 1}   (1.0s)
+thin          100     60     95.0     96.7  {'v, two at once allowed by counting, not found': 2}   (0.6s)
+uniform       100     60     90.0     96.7  {'q, no slot at all': 2}   (0.5s)
+built trees that used the last two at once: 5

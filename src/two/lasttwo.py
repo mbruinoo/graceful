@@ -11,13 +11,61 @@ D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D+'/../e2e');sys.
 import slots
 from e2e import check
 from twolegs import legs
-STATS={'keep':0,'swap':0,'legs':0}
+STATS={'keep':0,'swap':0,'legs':0,'k at once':0}
+KMAX=4
 def bare(T,c):
     u=c;L=[c]
     while T.ch[u]:
         if len(T.ch[u])>1: return None
         u=T.ch[u][0];L.append(u)
     return L
+def k_at_once(s,XA,XB,group):
+    """the branches in group, one whole branch per shell, all joined to v; the arcs at v take the open counts in any order (shell lemma)"""
+    T=s.T;t=len(XA)-1;k=len(group);M=sum(T.size[c] for c in group)
+    for order in itertools.permutations(group):
+        for sides in itertools.product((0,1),repeat=k-1):
+            lo,hi,r,box=1,M,M,[]
+            for j,c in enumerate(order):
+                if j<k-1:
+                    lb,rb=(s.F[c],s.N[c]) if sides[j]==0 else (s.N[c],s.F[c])
+                else: lb,rb=T.size[c],0
+                box.append((lo,hi,lb,rb,r));lo+=lb;hi-=rb;r-=T.size[c]
+            ns=[b[4] for b in box];ok={}
+            for j,c in enumerate(order):                  # which open counts can shell j's arc take, and with what slot
+                lo,hi,lb,rb,_=box[j];ok[j]={}
+                for e,n in enumerate(ns):
+                    p=n-t
+                    if j==k-1:
+                        g=p-lo
+                        if 0<=g<T.size[c] and s.G[c]>>g&1: ok[j][e]=g
+                    elif sides[j]==0:
+                        i=p-lo
+                        if 0<=i<lb and s.S[c]>>i&1: ok[j][e]=i
+                    else:
+                        i=hi-p
+                        if 0<=i<rb and s.S[c]>>i&1: ok[j][e]=i
+            for sg in itertools.permutations(range(k)):
+                if all(sg[j] in ok[j] for j in range(k)):
+                    L=[];R=[]
+                    for j,c in enumerate(order[:-1]):
+                        P,Q=s.line(c,T.ch[c],ok[j][sg[j]]);assert P[ok[j][sg[j]]]==c
+                        if sides[j]==0: L+=P;R=Q[::-1]+R
+                        else: L+=Q;R=P[::-1]+R
+                    c=order[-1];W=s.whole(c,T.ch[c],ok[k-1][sg[k-1]]);assert W[ok[k-1][sg[k-1]]]==c
+                    return XA+L+W+R+XB[::-1]
+    return None
+def k_last(s,kids):
+    T=s.T;v=T.v
+    for k in range(3,min(KMAX,len(kids))+1):
+        for group in itertools.combinations(kids,k):
+            Rr=[w for w in kids if w not in group]
+            if Rr:
+                if not s.branch(v,Rr)[0]&1: continue
+                XA,XB=s.line(v,Rr,0)
+            else: XA,XB=[v],[]
+            o=k_at_once(s,XA,XB,group)
+            if o: STATS['k at once']+=1;return o
+    return None
 def two_last(s,kids,uselegs=True):
     T=s.T;v=T.v
     for c1,c2 in itertools.permutations(kids,2):          # c1 inner, c2 outer
@@ -53,7 +101,7 @@ def finish(s):
     for lv in range(0,min(4,len(L)+1)):
         kids=T.br[v]+L[:lv]
         if len(kids)>=2:
-            o=two_last(s,kids)
+            o=two_last(s,kids) or k_last(s,kids)
             if o:
                 o=o+L[lv:]
                 if len(o)==T.n: assert check(T,o),'WRONG LINE'
