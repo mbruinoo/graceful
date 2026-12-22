@@ -1,0 +1,3 @@
+#!/bin/bash
+# steploop.sh FILE ROUNDS SEC [CHECKER]: draw new P lines (../pdfind/beam, new seed each round) for the trees in FILE until one has a step; the rest stays in FILE.left.  Lines with a step are appended to FILE.got
+f=$1; ck=${4:-out/stepchk}; cp $f $f.left; : > $f.got; for s in $(seq 2 $(($2+1))); do ../pdfind/beam $3 $s < $f.left 2>/dev/null | LINES=1 $ck > $f.now; awk '$3>0' $f.now >> $f.got; awk '$3>0{print $1}' $f.now | sort > $f.ok; sort $f.left | comm -23 - $f.ok > $f.l2; mv $f.l2 $f.left; [ $((s%10)) = 1 ] && echo "$f round $s left $(wc -l < $f.left)"; [ -s $f.left ] || break; done; rm -f $f.now $f.ok; wc -l $f.left
