@@ -13,7 +13,7 @@ search from the definition, and the script checks the property it shows. What **
 [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) ·
 [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
 
-**[The line picture](#the-line-picture)**: [Graceful numbering](#graceful-numbering) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
+**[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Sorted gap](#sorted-gap) · [Throat](#throat) · [Alpha-labelling](#alpha-labelling) ·
 [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) · [Core](#core) ·
 [Ring](#ring) · [Block](#block)
@@ -196,13 +196,13 @@ The outer pair is the root. In [`src/w3`](src/w3/WRITEUP.md) and [`src/count`](s
 
 # The line picture
 
-## Graceful numbering
+## Graceful labelling
 
 Number the n nodes 0 to n − 1 so that the edges, measured as differences, are 1, 2, …, n − 1, each exactly once.
 Put each node on a line at its number and draw each edge as an arc: then every arc length appears exactly once.
 The notebook calls the numbers *slots*, the arcs *brackets*, and the whole picture a *graceful line*.
 
-![a graceful numbering, and a leaf coming off](figures/w3_example.png)
+![a graceful labelling, and a leaf coming off](figures/w3_example.png)
 
 ## Slot
 
@@ -218,8 +218,9 @@ is *bracket*. Picture under [Slot](#slot).
 
 In the author's words: "Put the nodes on the number line. Each edge is drawn as an arc, and its length is the
 distance between its two nodes. An edge of length 3 has 2 nodes under it." A node or slot is *under* an edge when it
-lies strictly between the edge's two ends. (Older entries say the arc "passes over" it; the literature calls the
-whole picture an *arc diagram*.)
+lies strictly between the edge's two ends. (Older entries say the arc "passes over" it. The whole picture is the *linear diagram* of the labelling, the
+author's preferred name, 22 Dec 2026; the literature says *linear layout* or *arc diagram*, and calls the distance
+between an edge's ends its *length* there too. Older entries say "graceful line".)
 
 ![an edge of length 3 and a path of 4 nodes](figures/gloss_length.png)
 
@@ -229,7 +230,7 @@ counting its three edges.)
 
 ## Graceful line
 
-The picture of a [graceful numbering](#graceful-numbering): one node on every slot, one arc of every length. Picture
+The picture of a [graceful labelling](#graceful-labelling): one node on every slot, one arc of every length. Picture
 under [Slot](#slot). In the write-ups, "a line of T" always means a graceful line of the tree T.
 
 ## Rail
@@ -276,7 +277,7 @@ A gap between two neighbouring slots that every arc passes over.
 
 ## Alpha-labelling
 
-A graceful numbering with a [throat](#throat): colour the nodes in turn, blue and yellow, and all blue numbers are smaller
+A graceful labelling with a [throat](#throat): colour the nodes in turn, blue and yellow, and all blue numbers are smaller
 than all yellow ones. **Classical** (Rosa 1967). Not every tree has one. Other names met in the
 literature: "bipartite" and "interlaced" labelling (from memory, not re-checked; the notebook does not use them).
 
@@ -291,7 +292,7 @@ root at the end of a path and on slot 0, it is the only graceful line (README §
 
 ## Staircase
 
-A graceful numbering in which, going from each arc to the next shorter one, the left end stays put or steps one
+A graceful labelling in which, going from each arc to the next shorter one, the left end stays put or steps one
 slot to the right; the longest arc starts at 0. The arcs nest like steps. The trees drawn this way are exactly the
 [caterpillars](#caterpillar) (**Classical**, Rosa 1967; README §2). The star is the simplest staircase.
 
@@ -353,7 +354,7 @@ A whole [branch](#branch) sitting on neighbouring slots, with every arc from out
 
 ## Comes off alone
 
-A leaf comes off alone if deleting it and closing the gap leaves a graceful numbering of the smaller tree. It
+A leaf comes off alone if deleting it and closing the gap leaves a graceful labelling of the smaller tree. It
 happens exactly when every arc longer than the leaf's own passes over the leaf's slot and every shorter arc
 stays clear of it. (Older word: the leaf *peels*.)
 
@@ -429,7 +430,7 @@ Lift one arc and put it down somewhere else at the same length, so that the pict
 
 ![a jump](figures/gloss_jump.png)
 
-Kotzig's conjecture asks whether jumps connect all graceful numberings on the same slots; README §33 proves it when two arcs
+Kotzig's conjecture asks whether jumps connect all graceful labellings on the same slots; README §33 proves it when two arcs
 may move at once. Status of the one-arc case: open; README §37 (**Proved**) settles it when the long arcs already form a
 [staircase](#staircase) and there is room on one side.
 
@@ -651,19 +652,19 @@ must be able to start at that depth, which is why the [any-slot theorem](#any-sl
 
 ## Graceful Tree Conjecture
 
-Every tree has a [graceful numbering](#graceful-numbering). **Conjecture**, open. Often shortened to GTC. Every other
+Every tree has a [graceful labelling](#graceful-labelling). **Conjecture**, open. Often shortened to GTC. Every other
 entry in this group is a step towards it or a stronger statement.
 
 ## W3
 
-Candidate. Take any branch node as root. Then some graceful numbering with the root on 0 has a leaf, not on the
+Candidate. Take any branch node as root. Then some graceful labelling with the root on 0 has a leaf, not on the
 root, that comes off alone. (A star with the root in the middle does not count.) **Observation**: all trees on 5 to 15 nodes.
-Picture under [Graceful numbering](#graceful-numbering). Status and evidence:
+Picture under [Graceful labelling](#graceful-labelling). Status and evidence:
 [`src/count/WRITEUP.md`](src/count/WRITEUP.md), [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
 
 ## R
 
-Candidate. Take any branch node as root and any inner node p. Then some graceful numbering with the root on 0 is
+Candidate. Take any branch node as root and any inner node p. Then some graceful labelling with the root on 0 is
 ready for a new leaf at p. **Observation**: all trees on 5 to 16 nodes and 21,148 larger cases. Picture under
 [Ready](#ready). Status and evidence: [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
 
