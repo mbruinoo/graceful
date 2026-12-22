@@ -24,3 +24,24 @@
 16. (HUB3 with v pinned on 0) E: holds for v of degree >= 4 and v of largest degree.
 15 got: all reached; the choice form has no exception to 12 nodes and one tree at 13. 16 got: holds for v of degree >= 3 to 13, but FAILS at 17: v with four stars of 3 leaves (exhaustive). v free or 5 leaves each: fine.
 17. (HUB3, v free, on every tree whose leaf-bearing nodes all have 3 or 4 leaves, to 21 nodes) E: no failure.
+17 got: 340 of 340 to 19 nodes.
+18. (FAT CLONE.  D = a set of nodes of a graceful line that is a union of whole branches.  Outer bracket of D: one end in D; inner: both ends in D.  c(B) = nodes of D strictly under bracket B, r(B) = number of D's brackets shorter than B.
+ Condition F: the inner brackets fall into pairs of lengths l, l+1, and c = r for every bracket, except that the longer one of a pair has c = r - 1.  Then replacing every node of D by t neighbouring copies, inner brackets hooked in reverse order, gives a graceful line, for every t.)
+ E: no exception for t = 2, 3, 4; and conversely if t = 2 and t = 3 both work, F holds.
+19. (for every (T, v) and every node w with b equal branches B: some graceful line, v on 0, where 1 or 2 of these branches form an F set) E: b = 2 fails often, b = 4 rarely for v of degree >= 3.
+18 got: 0 exceptions, all 157,220 F-sets of 1 or 2 equal branches to 11 nodes (blow-ups tested there; not tested above 11). The converse fails (177 sets work for t = 2, 3, 4 without F).
+19 got: at 14 nodes, degree of v >= 3: multiplicity 4 or more: no miss at all; multiplicity 3: 18 of 217 (legs of 2), 2 of 24 (3 nodes). One 9-node tree misses at multiplicity 4: v with four legs of 2.
+20. (nesting: D an F-set, E a disjoint F-set, or E a clean set of leaves of a node INSIDE D. After blowing up D: E disjoint is still an F-set; every copy of the inner node still has a clean set of 1 or 2 own leaves) E: disjoint always; nested fails, by pencil.
+20 got: disjoint 0 broken of 198,172 to 10 nodes; nested lost in every one of 404 cases. So a blow-up is an induction step on the number of equal branches AT ONE NODE, not on several levels at once.
+21. (FATv: v of degree >= 3 on slot 0, one line in which every branch type at v with 4 or more copies has 1 or 2 copies forming an F-set) E: v with 4 or 5 copies of any branch of 4, 5, 6 nodes (17 to 31 nodes) has one, except perhaps four copies of a path.
+22. (shape features of P lines, v of largest degree; one sentence each, killed by the first pair with no such P line) E: a throat, "v's brackets are the longest ones", all cycles <= 3 die by 9 nodes; "the leaf-free gap: at most 3 brackets miss the best gap", "slot 1 hangs on the far end", "all neighbours of v in the far half" survive longest but die by 13.
+22 got: v of largest degree: "at most 2 brackets miss some gap" and "even and odd depth split by a gap up to 2 nodes": no miss to 15. v of degree >= 4: "slots m-1 and m-2 both hang on v" and "the shortest bracket ends in a leaf": no miss at any size to 15, both at once.
+23. (one step inside the class P + slot m-2 on v, or + short leaf; v of degree >= 4) E: a few more exceptions than for P alone.
+24. (v with branches: leaf, leg of 2, (()(())), star of j; good lines 19 12 4 3 4 4 4 4 2 3 5 3 at j = 3..14) E: no good line at some j <= 25, so PD4 fails there, as a tree where v is NOT of largest degree.
+24 got: wrong. Between 2 and 5 good lines at every j from 11 to 24 (20 to 33 nodes).
+25. (every core: three small branches at v with at most 8 nodes together, and a star of j = 9, 10 or 12, 13 leaves hung on v, or on the only / a second node of a fourth branch) E: one or two cores with no good line.
+25 got: wrong again, no core without a line: 718 of 718 (the last 5 by the exact search).
+17 got, to 21 nodes: 967 of 967.
+21 got: 4 copies fail for three of seven branch types, 5 copies always worked, 7 larger mixtures undecided at 40 s.
+23 got: with "slot m-2 on v" no more exceptions than P alone; with "short leaf" several, from 9 nodes.
+11 got at 16: two exceptions, both X. At 17: 1,001 of 72,791 trees left open by the finder.

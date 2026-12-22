@@ -2,12 +2,13 @@
 //  one:  some L and some leaf or true pair not on v with the rest a P line of the smaller tree (same v, same degree)
 //  each: for every class c of leaves not on v some L from which c comes off (alone or in a true pair with a leaf not on v) with the rest a P line
 //  par:  for every class c of leaves not on v whose removal... the same as each, c alone only
+//  FILT=t / l / tl in the environment: only P lines with slot m-2 on v (t) and / or whose shortest bracket ends in a leaf (l), before and after the step
 //  same: one L doing this for all classes at once
 #include "../pdstep/pd.h"
 #include <thread>
 #include <atomic>
 struct Rec { u64 t, k; }; typedef vector<u64> Set; static Set PP[20]; static bool has(const Set& s, u64 k) { return binary_search(s.begin(), s.end(), k); }
-static vector<Rec> load(int m) { FILE* o = fopen(("out/P" + to_string(m) + ".bin").c_str(), "rb"); fseek(o, 0, 2); vector<Rec> R(ftell(o) / 16); rewind(o); fread(R.data(), 16, R.size(), o); fclose(o); return R; }
+static vector<Rec> load(int m) { FILE* o = fopen(("out/P" + to_string(m) + ".bin").c_str(), "rb"); fseek(o, 0, 2); vector<Rec> R(ftell(o) / 16); rewind(o); fread(R.data(), 16, R.size(), o); fclose(o); if (const char* F = getenv("FILT")) { bool top = strchr(F, 't'), sl = strchr(F, 'l'); vector<Rec> Z; Info I; for (auto& r : R) { Line L = unkey(r.k, m); if (top && m > 3 && L.a[m - 2] != 0) continue; if (sl) { I.build(L); int q = L.a[1]; if (I.deg[q] != 1 && I.deg[q + 1] != 1) continue; } Z.push_back(r); } return Z; } return R; }
 int main(int c, char** v) { int N = atoi(v[1]), DM = atoi(v[2]); int from = c > 3 ? atoi(v[3]) : 5; const char* nm[] = {"pairs", "one", "each", "alone", "same"}; vector<string> ex;
   for (int m = max(2, from - 2); m <= N; m++) { if (m == 2) continue; auto R = load(m); vector<size_t> st; for (size_t i = 0; i < R.size(); i++) if (!i || R[i].t != R[i - 1].t) st.push_back(i); st.push_back(R.size()); vector<array<char, 6>> res(st.size() - 1); vector<string> nam(st.size() - 1); atomic<size_t> nx{0}; vector<thread> th;
     if (m >= from) for (int k = 0; k < 4; k++) th.emplace_back([&] { size_t b; Line Q; Info I, I0; Peel P; while ((b = nx.fetch_add(8)) + 1 < st.size()) for (size_t t = b; t < min(b + 8, st.size() - 1); t++) { set<u64> cl, un, al; array<char, 6> r{0, 0, 0, 0, 0, 0}; for (size_t i = st[t]; i < st[t + 1]; i++) { Line L = unkey(R[i].k, m); I.build(L); if (i == st[t]) { if (I.deg[0] < DM || I.deg[0] == m - 1) break; r[0] = 1; r[5] = min(I.deg[0], 8); nam[t] = I.str(); I0 = I; for (int j = 0; j < I.nl; j++) if (I.par[I.lf[j]]) cl.insert(I.orb[I.lf[j]]); } peel(L, I, P, true); set<u64> a; 

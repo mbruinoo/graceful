@@ -1,0 +1,16 @@
+# rule <TAB> class of lines <TAB> smallest counterexample <TAB> nodes <TAB> checked to
+v at least as large as every neighbour has a P line (degree 2)	P	((())(((((())(()()))))))	12	all to 15
+v at least as large as every neighbour has a P line (degree 3)	P	(()()((())(()()()()()())))	13	all to 15
+one-step claim, v of degree 4 or more, no exceptions	step	(()()()((())(()())))	10	all to 15; 16, 17 finder then all lines
+HUB2: each node with 2 or more leaves has a clean single or pair of its own	graceful	((()())(()())(()())(()()))	13	all to 15
+HUB3 with v on slot 0, v of degree 3 or more	graceful	((()()())(()()())(()()())(()()()))	17	all to 14
+HUB3 and P in one line, v of degree 4	P	(()()()((())(()()()())))	12	all to 15
+HUB3, any leaf class, one step inside the reached lines	graceful	(()()()()((())(()()()())))	13	all to 14
+one line from which every class comes off all the way down, v of degree 5	P	(()()()((()))(()(())))	11	all to 15
+fat clone without condition F impossible (converse)	graceful	177 sets, see fat.cpp	-	to 11
+fat clone keeps clean sets inside the branch	graceful	(()(())(()))	6	to 10
+FAT(4): branch types with 4 or more copies on v have an F-set of 1 or 2 copies	graceful	((())(())(())(()))	9	to 14
+throat	P	((())(()))	5	to 15
+all but at most 1 bracket pass over one gap	P	((())(())(()()))	8	to 15
+v degree 4 or more: all but at most 2 brackets pass over one gap	P	(()(())(()())(()()()()()))	13	to 15
+v degree 4 or more: three longest brackets on v	P	(()(())(()())(()()()()))	12	to 15
