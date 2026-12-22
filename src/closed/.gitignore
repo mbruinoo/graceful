@@ -1,0 +1,6 @@
+closed
+gen
+out/
+__pycache__/
+*.bad
+*.log
