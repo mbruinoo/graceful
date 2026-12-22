@@ -6,7 +6,7 @@
 
 1. **PD survives, and nothing on record is undecided any more.** All 814 undecided pairs of [`glue_B.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/glue_B.md) (806 different ones), the five trees of [`glue_A.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/glue_A.md),
    the open thin trees of [`src/bigpar`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/bigpar/WRITEUP.md) and the three-legged spiders of [`src/thin`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/thin/WRITEUP.md) to 100 nodes have a line (§3).
-2. **PD: Observation**, all trees on 6 to 19 nodes, every node of largest degree (the record was 18).
+2. **PD: Observation**, all trees on 6 to 20 nodes, every node of largest degree (the record was 18). 508,427 pairs at 19 nodes and 1,319,530 at 20, a checked line for every one (§5).
 3. **At 30 nodes: 319 of 319** attack trees of 15 kinds have a line. At 40: 319 of 327. At 50: 286 of 330. At 70: 84 of 171. At 100: 34 of 171, nearly all thin trees and spiders. The rest is *open*: the search stopped. No tree is refuted (§4).
 4. **The exact procedure** can say NO with a proof that a separate small program checks. It gives the recorded failure counts at 6 to 14 nodes exactly (§1).
 5. **Sorted pairs are not enough.** If the two leaves of a pair may only come off without two brackets changing places in length, PD **fails** at 10 nodes. An induction for PD has to carry the block "02" of the pair rule (§1).
@@ -140,7 +140,7 @@ So I aimed at that shape: no branch of v with fewer than 3 nodes ([`heavy.py`](h
 | found | 20,533 | 6,115 | 1,049 |
 | after 1 s | 20,529 | 6,111 | 1,049 |
 
-At 19 nodes only two pairs of all 508,427 needed more than 5 s: `(((((())()))())(((()))())((())())(()))` and `(((((())))(())())((())())(()()())(()))`, found after 1.43 s and 3.74 s of the 20 s round. Both have four branches, of 7, 5, 4, 2 and 8, 4, 4, 2 nodes: nearly this shape, with no leaf on v.
+*All trees.* At 20 nodes 18 of the 1,319,530 pairs needed more than 5 s, the slowest 12.94 s more. At 19 nodes only two pairs of all 508,427 needed more than 5 s: `(((((())()))())(((()))())((())())(()))` and `(((((())))(())())((())())(()()())(()))`, found after 1.43 s and 3.74 s of the 20 s round. Both have four branches, of 7, 5, 4, 2 and 8, 4, 4, 2 nodes: nearly this shape, with no leaf on v.
 
 *Hard to find is not scarce.* Exact counts for the same shape (complete lists, referee B's `plines.cpp`):
 
@@ -198,7 +198,7 @@ for a in "13 3" "14 3" "15 3" "14 4" "15 4"; do python3 heavy.py $a 3 | ./out/pl
 python3 arms.py 30 3 24 > out/armh; ./rounds.sh out/armh 4 30; python3 check.py < out/armh.r
 for n in 24 28 32 40; do for k in heavy4 heavy5; do python3 fam.py $k $n 60 1; done; done > out/hv; ./rounds.sh out/hv 5 20 60; python3 check.py < out/hv.r
 awk 'length($1)<=56' out/hv.open > out/hvs; ./rounds.sh out/hvs 300; python3 check.py < out/hvs.r
-for n in 19 20; do ./out/trees $n D | awk '{print $NF}' > out/d$n; ./chain2.sh $n; done                                   # all trees; 19: 10 min
+for n in 19 20; do ./out/trees $n D | awk '{print $NF}' > out/d$n; ./chain2.sh $n; done                                   # all trees; 19: 10 min, 20: 80 min on 4 cores; counts in out/dN.done, out/dNb.log
 ./chain3.sh                                                                                                              # §6
 ```
 
