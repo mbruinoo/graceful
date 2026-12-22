@@ -48,3 +48,32 @@ Found: k = 3 with pairs: none lost at 13. k = 2: 2 lost at 13.
 A step takes off a set D of nodes, slots closed up, and the smaller line must be graceful, have v on 0 with degree 3 or more, p not a leaf, and be ready at p.
 Types: leaf; twin (leaf with a sibling leaf); two leaves of one node; two leaves of two nodes; leg of 2; leg of 3; any whole branch (at least 2 nodes); three leaves.
 * Guess: leaf fails for 28 rows at 11 (known); the leaf-or-pair rule needs both kinds of pairs; whole branches alone (no leaf step) fail for about 10 % of the rows; legs of 2 are never the only step that works after 10 nodes.
+
+Found (run 6): leaf or any pair is enough for every row at 12, 13, 14, 15 nodes except the base row. Leaf or pair of ONE node: 3 rows missing at 12. Legs of 2 are the only step for 3 rows at 9 and 1 at 10, never after. "Ready at p and still ready after the leaf is gone" = y and z each come off alone from the same line of T.
+
+## Run 7: leaf or pair, large trees (finder of src/w3, then check)
+For random and thin trees of 20 to 100 nodes: take lines with y alone, look whether another leaf (else a pair) comes off with y still alone.
+* Guess: nearly every line found has another leaf coming off; for thin two-hub families a leaf fails but a pair works; no row without either.
+
+Found (run 7): 250 awkward cases 18 to 32 nodes, 120 at 33 to 50, 60 at 60 to 100, 150 random at 30 to 100: a leaf or a pair for all but 1, 4, 6, 1. Three of these have a line but no step seen after 15 lines; for the others the finder shows no line at all (big equal hubs). Nothing against leaf-or-pair.
+
+## Run 8: the rows without a leaf step, with their hubs made bigger
+52 rows at 14 nodes have no leaf step. Give their hubs 1 to 6 more leaves and look exactly (joint lines, else list all ready lines and test pairs).
+* Guess: ((A)[()]()) and a few like it never get a leaf step (two-stars lemma); most others get one at some size. A pair always works.
+
+Found (run 8): 301 bigger rows, 17 to 22 nodes: a leaf or a pair always works, nearly always a pair on one node. Even ((A)[()]()) has one line and a pair on the big node for A = 3 to 9.
+
+## Run 9: one line for all hub sizes
+Clone lemma (README 29, Proved): a clean set of leaves can be doubled in place and every other clean set stays clean. So: if in one line of T the leaf y is alone and EVERY leafy node w other than v and p has a clean set of 1 or 2 of its own leaves, then R holds for that tree with any number of steps of 1 or 2 more leaves on every w, all at once. Call it a *growing line*.
+* Then R for all trees with a given skeleton (tree without its leaves) is a finite check: cover all leaf numbers by such cones.
+* Guess: 80 % of the rows at 12 nodes have a growing line. Skeletons with up to 4 nodes can be settled completely with lines of at most 14 nodes; with 5 nodes most, not all.
+
+Found (run 9): growing line for 43 % of the rows at 12 nodes, 39 % at 13 (guess 80 %: wrong). But the cones cover far more than that: lines of T' to 14 nodes settle all skeletons to 3 nodes, 7 of 9 at 4 nodes, 8 of 26 at 5 nodes, for ALL leaf numbers. What is missing is mostly one parity class per skeleton.
+
+## Run 10: aimed search for the missing cones
+* Guess: all skeletons at 4 and 5 nodes get settled; at 6 nodes most within the time given.
+
+Found (run 10): 4 nodes: all 9 skeletons settled in 8 seconds. 5 nodes: 24 of 26. The last two need a clean pair made of one leaf from EACH of two hubs: three lines, at (3,3), (3,5) and (3,7), settle v with two leaves, p, m with hubs B, C of equal parity.
+
+## Run 11: cones with mixed pairs; every coverage checked by an integer solver (z3), every line rebuilt from its slots
+* Guess: 5 nodes all settled. 6 nodes (75 or so skeletons) nearly all in ten minutes. 7 nodes: more than half.
