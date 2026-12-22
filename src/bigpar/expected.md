@@ -72,3 +72,5 @@ a buildable line, to 30 dots, since graceful lines grow in number with the bare 
 
 (E10 result: random 30, 29, 5, 0 of 30 at 20, 30, 50, 100 dots, so 50 went worse than expected and 30 better; trees without one-child dots 30, 29, 14 at 20, 30, 50. The 100-dot numbers are in WRITEUP.md.)
 (E11 result: at least one line for every three-legged spider at 14, 17, 20, 22, 24 dots; fewest 48, 52, 46, 42, 26. 26 to 30 were stopped for time, undecided.)
+(E12 result: both exceptions have form G lines, and so have both new ones at 18 dots, as expected. Killer trees 89 of 92 to 37 dots, as expected. Trees failing LAST(2): all 12 to 25 dots, then 8 of 10, 6 of 17, 8 of 20
+at 26, 27, 28; "to 30 dots" was too hopeful for this search. No absence is known. The dedicated search is useless at 50 dots.)
