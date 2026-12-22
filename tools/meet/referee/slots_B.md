@@ -199,7 +199,7 @@ and k sums in between (middle). They belong to the other f − 1 nodes on c's si
 
 For k = 0 this gives h ≤ 2. The write-up's step "both together are at most √(2k(f − 1))" is right, but should name Cauchy–Schwarz.
 
-**Checks** ([`wide.py`](work_slots_B/wide.py)): every node of all 5,443 trees on 5 to 14 nodes, never wrong. The formula forbids 25, 40 and 58 of the 44, 82 and 147 trees with no line on 12, 13 and 14 nodes.
+**Checks** ([`wide.py`](work_slots_B/wide.py)): every node of all 5,442 trees on 5 to 14 nodes, never wrong. The formula forbids 25, 40 and 58 of the 44, 82 and 147 trees with no line on 12, 13 and 14 nodes.
 The write-up's 59 at 14 nodes is for its exact count, which is a little stronger than the formula; both can be right. All 281 trees of diameter 4 to 14 nodes: a line exactly for the caterpillars.
 Legs of 2 and one leg of 3 at a centre: no line for 3, 4 and 5 legs of 2, a line for 2 (solver). From 6 legs on the formula decides.
 
@@ -243,9 +243,9 @@ tables, balance forbids every slot only at 7 and 15 nodes among the sizes to 21.
 
 * **It implies a yes to Question 6.2.1 for all n ≥ N.** The parity property always excludes a line (their theorem). For the other direction take a tree without it. By (a) balance has a solution. If some node has 2 edges, take it as the root; it is not the top of a tail, so it reaches the slot it has in that solution.
   If no node has 2 edges, there are n/2 + 1 leaves, more than 4 once n ≥ 8, so in the balance solution some leaf is on no end slot. Take it as the root: its slot is not one of the two exceptions. Either way the tree has a line. ∎
-* **For N up to 22 it then settles their question from 15 nodes on**, because the sizes 15 to 21 are done by search (theirs to 36, mine to 21).
+* **If H(3) were proved from some N ≤ 22, it would settle their question from 15 nodes on**, because the sizes 15 to 21 are done by search (theirs to 36, mine to 21).
 * **A yes to their question does not imply H(3).** It gives each tree at least one line, so each root at least one slot. H(3) asks for every slot.
-* **What their data say:** they confirm that consequence of H(3) for every size to 36. They cannot refute or confirm any statement about a slot.
+* **What their data say:** they confirm that consequence of H(3) for every size to 36. They do not test which slots a root reaches.
 * Our 19-node branch is no counterexample to their question: its tree has lines.
 
 ## What to change in the write-up
