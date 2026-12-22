@@ -37,4 +37,8 @@ of the table in §2. The terms a(6) to a(14) from the same program equal the pub
 2. A second, independent recount of a(15) to a(22) (not yet done: these numbers have one source).
 3. The count is of *trees*; the program counts failing (tree, node-kind) pairs. They agree because each failing
    tree found has exactly one failing kind of node; the recount should confirm this directly.
-4. Whether Arnold and Vitor (2026) already give these terms (not opened).
+4. Whether Arnold and Vitor (2026) already give these terms. Per the notebook's earlier reading of that paper
+   (`src/attack2/explore/lit5/REPORT.md`): they tested all 7,741 trees with 15 nodes and found every failing root on
+   a "scorpion" (Van Bussel's D, D′); the notes record no count per size and nothing past 15 nodes for general
+   trees. So a(15) may be implicit there; a(16) on were not found. Cite the paper in the submission
+   (doi 10.56201/ijcsmt.vol.12.no3.2026.pg295.333).
