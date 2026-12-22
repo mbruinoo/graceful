@@ -901,7 +901,8 @@ The older word for [Arc](#arc). In the author's first picture an edge was a brac
 
 ## Dot
 
-The older word for [node](#node), used in README §24 to §29.
+The older word for [node](#node), used in README §24 to §29. Picture under
+[Root](#root).
 
 ## Label
 
@@ -909,7 +910,7 @@ The number of a node: the same as its [slot](#slot).
 
 ## Cycle
 
-The older word for [loop](#loop).
+The older word for [loop](#loop). Picture under [Permutation of a line](#permutation-of-a-line).
 
 ## Fold
 
