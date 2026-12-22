@@ -5807,5 +5807,6 @@ through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRI
   unused labels in at most two blocks, from every node of degree ≥ 3. True for all trees on n ≤ 18 (largest
   degree: n ≤ 20). **Fails** at 36 nodes: the spider S(1,3,31) from its centre (referee B, two exhaustive
   programs; not shown smallest over all trees). "Some node can start a two-ended build" is not refuted.
-* **Observation** (all such trees on n ≤ 17): if every non-leaf node has a leaf, the two-stack machine works
-  from every non-leaf node.
+* "If every non-leaf node has a leaf, the two-stack machine works from every non-leaf node" is true for all
+  such trees on n ≤ 17 and **fails** at 18 nodes: the comb with 9 spine nodes, one leaf each, started from the
+  middle node (4 failing pairs of 21,514; `src/leafy`, interim, ledger row 116).
