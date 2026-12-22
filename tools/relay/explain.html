@@ -99,8 +99,8 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="places"><p>Graphs are abstractions that can represent social networks, constellations, or distances between different places.</p><p>For example, let's say we wanted to find the distance between nodes <i>A</i> and <i>B</i> on this graph.</p></section>
 <section class="step" data-s="labd"><p>Let's label each edge with the distance it represents, and look for the shortest path between <i>A</i> and <i>B</i>.</p></section>
 <section class="step" data-s="roads"><p>This becomes much easier to see if we draw the edges to scale.</p></section>
-<section class="step" data-s="loops"><p>Some graphs, like this one, contain <span class="rw">cycles</span> between nodes.</p></section>
-<section class="step" data-s="tree"><p>A <b>tree</b>, on the other hand, is a graph that contains no cycles.</p></section>
+<section class="step" data-s="loops"><p>Let's talk about different types of graphs.</p><p><b>Cyclic graphs</b> (like the one above) have <span class="rw">cycles</span>.</p></section>
+<section class="step" data-s="tree"><p><b>Trees</b>, on the other hand, are acyclic. Meaning they don't have cycles.</p></section>
 <section class="step" data-s="rule"><p>Let's say we labelled the nodes on this tree with numbers 1, 2, 3, 4, and so on.</p></section>
 <section class="step" data-s="nodes"></section>
 <section class="step" data-s="edges"><p>Then, let's create a rule: label every <b>edge</b> with the difference between the nodes it connects.</p><p id="late2" class="late nf">For example, the edge connecting <span class="nw"><span class="cn">5</span> and <span class="cn">1</span> is <span class="hl">4</span>.</span></p><p id="late3" class="late nf">(Since 5 &minus; 1 = <span class="hl">4</span>)</p></section>
