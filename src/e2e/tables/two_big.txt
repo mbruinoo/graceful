@@ -1,0 +1,7 @@
+M 13 cases (a, b, t) 60 without a filling or not finished: []
+M 14 cases (a, b, t) 78 without a filling or not finished: []
+M 15 cases (a, b, t) 84 without a filling or not finished: []
+M 16 cases (a, b, t) 105 without a filling or not finished: []
+M 17 cases (a, b, t) 112 without a filling or not finished: []
+M 18 cases (a, b, t) 136 without a filling or not finished: []
+M 20 cases (a, b, t) 171 without a filling or not finished: []

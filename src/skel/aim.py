@@ -42,7 +42,7 @@ def plain(l): k,a,X,L,y=parse(l); return l
 def tasks(h,low,J,M,R,edge=False,walk=False,KEEPW=6):   # h: numbered bigger tree.  edge: also take out an inner node of degree 2 in the skeleton.  walk: first one step of 3 arcs on the lines below
     k=re.sub(r'\d','',h); K,p=tree(k); a=nums(h); T=[]; can=code(K,p,a)
     for x in range(1,len(K)):
-        if K[x] or x==p or not 1<=a[x]<=J: continue
+        if K[x] or x==p or not 1<=a[x]<=J or NOBIRTH: continue
         u=next(i for i,c in enumerate(K) if x in c); L=[[w for w in c if w!=x] for c in K]; b=list(a)
         if u: b[u]+=1
         else: b[0]=max(0,3-len(L[0]))     # leaves on v are free
@@ -64,7 +64,7 @@ def tasks(h,low,J,M,R,edge=False,walk=False,KEEPW=6):   # h: numbered bigger tre
             if walk: P=walked(c,P,KEEPW)
             T+=[f'{a[x]+1} 0 0 {can} ; {l}' for l in P]
     return T
-WM={}
+WM={}; NOBIRTH=os.environ.get('BIRTH','1')=='0'
 def walked(c,P,keep):
     if (c,len(P)) not in WM: WM[c,len(P)]=P+[l[2:] for l in run([O+'near','3',str(keep),'2000000'],'\n'.join(f'0 0 0 {c} ; {l}' for l in P[:8])+'\n',ALLK='1') if l[0]=='=']
     return WM[c,len(P)]
@@ -79,7 +79,7 @@ if __name__=='__main__':
             if any(b[u]<(0 if Kq[u] else 1) for u in fr): continue
             c=code(Kq,pq,b); me.memo.clear(); T+=[f'{len(d)} 0 0 {code(Kq,pq,a)} ; {l}' for l in me.at(k,tuple(nums(c)),3,R)] if len(d)<3 else []
         return T
-    base=births(st if not PO else R.sample(st,min(len(st),300)),min(K,1),J,5); D=dict(zip(base,dirs(base))); r=0; me.feed(D.values())
+    base=[] if NOBIRTH else births(st if not PO else R.sample(st,min(len(st),300)),min(K,1),J,5); base+=[l.rstrip('\n') for l in open(os.environ['INIT'])] if os.environ.get('INIT') else []; base=list(dict.fromkeys(base)); D=dict(zip(base,dirs(base))); r=0; me.feed(D.values())
     while True:
         H=holes(list(D.values()),S,TOP,3000); op={c:v for c,v in H.items() if c in S and v[0]}
         if time.time()-T0>TL or r>400: break
@@ -101,7 +101,7 @@ if __name__=='__main__':
                 Kq,pq=tree(c); a=nums(q)
                 for x in range(1,len(Kq)):
                     if not Kq[x] and x!=pq and a[x]>J:
-                        b=list(a); t=R.choice([z for z in range(1,J+1) if (a[x]-z)%2==0] if R.random()<.8 else range(1,J+1)); b[x]=t
+                        b=list(a); t=R.choice(([z for z in range(1,J+1) if (a[x]-z)%2==0] or [1]) if R.random()<.8 else range(1,J+1)); b[x]=t
                         for w in range(1,len(Kq)):
                             if w not in (x,pq) and R.random()<.5: b[w]=max(1 if not Kq[w] else 0,a[w]-R.choice([2,a[x]-t,2*R.randrange(1,5)]))
                         pick.append(code(Kq,pq,b))
