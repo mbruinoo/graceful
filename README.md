@@ -6052,16 +6052,27 @@ Words and pictures: [`GLOSSARY.md`](GLOSSARY.md) ([root](GLOSSARY.md#root), [rea
 [comes off alone](GLOSSARY.md#comes-off-alone), [W3](GLOSSARY.md#w3), [R](GLOSSARY.md#r)). Here v is the root,
 on slot 0; T = T′ + y with y a new leaf on p.
 
-* **W3. Observation** (every tree and every v of degree ≥ 3, 5 to 15 nodes; no counterexample in sampled trees
-  to 49 nodes). *Let v have degree ≥ 3 and T not be a star at v. Then some graceful line with v on 0 has a leaf,
+* **W3. Observation** (every tree and every v of degree ≥ 3, to 21 nodes, `src/exhaust`: `out/ready W 21`; no
+  counterexample in sampled trees to 49 nodes). *Let v have degree ≥ 3 and T not be a star at v. Then some graceful line with v on 0 has a leaf,
   not on v, that comes off alone.* W3 implies the Graceful Tree Conjecture. It **Fails** at degree 2 (7 nodes).
   ![W3](figures/w3_example.png)
 * **R. Observation.** *Let v have degree ≥ 3 and p be any node other than v that is not a leaf of T′. Then some
-  graceful line of T′ with v on 0 is ready at p.* All T′ on 5 to 16 nodes; all 1,454,456 rows at 17 nodes
+  graceful line of T′ with v on 0 is ready at p.* With the exception below (R*): every row with T′ to 20 nodes (35,551,533 rows
+  at 20; `src/exhaust`: `out/ready R 21`); independently all T′ on 5 to 16 nodes and all 1,454,456 rows at 17 nodes
   (referee B); 21,148 larger cases to 110 nodes (worker); 22,802 awkward trees on 17 to 60 nodes (referee A).
   When p is a leaf of T′ it **Fails**: 10 cases with T′ ≤ 15 nodes, all with deg v = 3 and another node, not v,
   carrying two or more leaves. **R*** is R with that exception written in.
   ![R](figures/r_example.png)
+* **Root on 0. Observation** (all trees to 26 nodes; [`src/exhaust/WRITEUP.md`](src/exhaust/WRITEUP.md),
+  `out/zero 26 3 99`; not refereed, except the counts to 24 nodes, recounted independently in
+  [`oeis_recount`](tools/meet/referee/oeis_recount.md)). *Every node with 3 or more neighbours can carry 0 in a
+  graceful labelling* (1,729,924,110 pairs of tree and node at 26 nodes alone). For nodes with 1 or 2 neighbours,
+  searched in full to 25 nodes (`out/zero 25 2 2`; one neighbour follows by the leaf peel): the only nodes that
+  cannot carry 0 are those of Van Bussel's class D′ ([Discrete Math. 277 (2004)
+  193–218](https://doi.org/10.1016/S0012-365X(03)00152-3), Conjecture 6, which he checked to 14 nodes). Number of
+  trees with such a node, 15 to 25 nodes: 16, 19, 19, 26, 26, 34, 34, 39, 43, 53, 53 (extends OEIS
+  [A373721](https://oeis.org/A373721), which stops at 14). The scarcest case (v with a leaves, one bare node, then
+  a node with b > a leaves) has exactly one graceful labelling with v on 0 (argued for all sizes, one reader).
 * **Proved** (referees [`r_A`](tools/meet/referee/r_A.md), [`r_B`](tools/meet/referee/r_B.md); arguments in
   [`src/count/WRITEUP.md`](src/count/WRITEUP.md) §4 and [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md) §3, §5–§8, with
   the referees' repairs):

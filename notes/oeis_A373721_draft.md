@@ -117,3 +117,9 @@ for diameter ≤ 4 both are proved. If the entry does not already list this pape
 The remark on p. 199 ("neither endpoint can be labelled 0") is the case where the pendant path is isomorphic
 to one of the two branches: two nodes fail, and an automorphism swaps them. It does not change the count of
 trees; the comment now says "up to automorphism", as his Theorem 7 does.
+
+## a(25) (22 Dec 2026, later)
+
+`src/exhaust` finished degree 2 at 25 nodes: a(25) = 53. It has one count only (the worker's); the independent
+recount in `tools/meet/referee/oeis_recount.md` covers n ≤ 24. Submit to a(24) as drafted, or recount 25 first
+and then replace "24" by "25" throughout and append ", 53" to DATA.
