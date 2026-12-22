@@ -21,3 +21,4 @@
 17. (E on v with D branches, each a star of at most D - 1 leaves or a bare leaf; all of them for D = 4 to 7) E: no exception besides the two known (D = 3).
 18. (Tower-3 at scale: beam upward from the single edge at v, 1 to 3 nodes a step) E: bushy trees to 40 nodes found with steps of 1 and 2 only; thin trees need 3; 60 nodes mostly open for lack of search, no pattern of failure.
 19. (S and long bare paths) S needs v of degree 3 or more AND no very long bare leg. E: all three-legged spiders with legs of at most 13 edges have a leaf-or-pair tower (all smaller failures have a leg of 14 or more).
+20. (tower with the leaf named by the rule "always into the largest branch", ties free, partner free) E: also found on most bushy trees at 30 and 40 nodes, slower than the free tower.
