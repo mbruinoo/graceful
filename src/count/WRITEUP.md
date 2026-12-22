@@ -150,7 +150,7 @@ There are 1,730 equations at 9 nodes, so 520 states failing is a real NO for the
 
 **Attacks on E4** (deg v = 4, 5, 6): 9,000 random trees with 1 to 4 inner nodes and big hubs, 18 to 34 nodes: 8,982 have a line, 18 undecided, 0 NO (`rnd.py`, `hub.cpp`). Random trees with hubs holding .55 to .9 of the nodes, 20 to 41 nodes (`dang.py`, `sat.py`): 149 have a line, 9 undecided, 0 NO.
 
-**Attacks on W3** (deg v = 3): runs in progress.
+**Attacks on W3** (deg v = 3): 2,412 trees with 1 to 3 hubs, up to 49 nodes: 2,304 have a line, 108 undecided, 0 NO (`w3hub.py`, `again.sh`, `wlist.py`; 13 of the 108 stopped at the solver's limit, 95 were not reached by the last run). Random trees on 18 to 34 nodes: 145 have a line, 4 undecided, 0 NO (`wsat.py`; 106 of the 145 without planted hubs). The undecided ones are mostly the larger trees with three hubs, so that is where a counterexample would have room.
 
 The counter `hub.cpp` and the solver `sat.py` share no code, and both reproduce the known zeros.
 
@@ -183,7 +183,7 @@ python3 an.py 13; python3 mins.py 14; python3 mono.py 12; python3 weak.py 12; py
 python3 hang.py 11 3; python3 hang.py 10 4; python3 ops.py 11 2; for F in 1 2 3 4 5 6 7; do python3 lin.py 9 $F; done
 echo '(((()()()()))()()[])' | out/hub; echo '(((()()()()))()()[])' | SHOW=1 out/hub      # exact count; CAP and LIM bound it
 python3 rnd.py 1 3000 4 | CAP=1 LIM=3000000 out/hub; python3 dang.py 1 14 25 40 4 | python3 sat.py 12 0 1
-python3 w3hub.py 3 3 6 0 1; python3 wsat.py 1 400 18 34 3 10
+python3 w3hub.py 3 3 6 0 1; python3 wsat.py 1 400 18 34 3 10; python3 wsat.py 77 300 18 28 3 10 free
 ```
 
 Scratch store, kind `ready`: one row per (T′, v, p), every v to 13 nodes, v of largest degree at 14; full tables for 14 and 15 nodes as `count/rows14.txt.gz` and `count/rows15.txt.gz`.
