@@ -1,5 +1,5 @@
 # tri.py : the one skeleton with 5 nodes that needs clean sets of up to 6 leaves: v with hubs A, B and an arm p, C.  Leaf numbers (A,B,C) = (odd, odd, even).
-# Every line gives directions (even numbers of leaves on each hub), halved; every part of them that extends to a basis of whole numbers gives one cone, and z3 checks the cover.
+# Every line gives directions (even numbers of leaves on each hub), halved; every part of them that extends to a basis of whole numbers gives one cone; so do three directions with determinant 2 or 3, with a condition on remainders, and z3 checks the cover.
 import sys,re,itertools,subprocess,time,os,random; sys.path.insert(0,'src/ready'); from skel import *; import z3
 code='(()()[()])'; K,p=tree(code); free=[1,2,4]; W='src/ready/out/tri.txt'
 def gens(x):
@@ -48,7 +48,7 @@ def gens(x):
     return tuple(len(L[u]) for u in free),G
 def det(M): return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0])
 def inv(M): # columns are the directions, det 1 or -1
-    D=det(M); c=lambda i,j:(M[(i+1)%3][(j+1)%3]*M[(i+2)%3][(j+2)%3]-M[(i+1)%3][(j+2)%3]*M[(i+2)%3][(j+1)%3]); return [[c(j,i)*D for j in range(3)] for i in range(3)]
+    D=det(M); c=lambda i,j:(M[(i+1)%3][(j+1)%3]*M[(i+2)%3][(j+2)%3]-M[(i+1)%3][(j+2)%3]*M[(i+2)%3][(j+1)%3]); s=1 if D>0 else -1; return [[c(j,i)*s for j in range(3)] for i in range(3)],abs(D)   # whole numbers; true inverse = this / |det|
 U=[(1,0,0),(0,1,0),(0,0,1)]
 def simp(G):
     G=sorted(G); out=[]
@@ -59,6 +59,9 @@ def simp(G):
                 if abs(det(M))==1:
                     if any(set(g)<=set(o[2]) for o in out): break
                     out.append((inv(M),k,g)); break
+    for g in itertools.combinations(G,3):
+        M=[list(r) for r in zip(*g)]
+        if abs(det(M)) in (2,3): out.append((inv(M),3,g))
     return out
 class Tri:
     def __init__(s): s.C=[]; s.seen=set()
@@ -72,8 +75,8 @@ class Tri:
             s.seen.add((b,H)); s.C+=[(b,I,k,g,x) for I,k,g in simp(H)]
     def conds(s,c,X):
         b,I,k,g,_=c; h=[(X[i]-(b[i]-U0[i])//2) for i in range(3)]   # X counts halves: value = U0 + 2 X
-        r=[sum(I[i][j]*h[j] for j in range(3)) for i in range(3)]
-        return [r[i]>=0 for i in range(k)]+[r[i]==0 for i in range(k,3)]
+        I,m=I; r=[sum(I[i][j]*h[j] for j in range(3)) for i in range(3)]
+        return [r[i]>=0 for i in range(k)]+[r[i]==0 for i in range(k,3)]+([r[i]%m==0 for i in range(3)] if m>1 else [])
     def hole(s,box=None):
         X=[z3.Int(f'x{i}') for i in range(3)]; Z=z3.Optimize() if box else z3.Solver(); Z.set('timeout',30000)
         for q in X: Z.add(q>=0)
