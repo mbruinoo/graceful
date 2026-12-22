@@ -1,0 +1,8 @@
+# Exhaustive search for OEIS A373721, one line per n.
+# trees     trees searched; equals A000055(n)
+# kinds     pairs (tree, node), counted once if a symmetry of the tree exchanges the nodes; equals A000081(n) for n >= 1
+# nodes     all pairs (tree, node) = n * trees
+# searched  pairs (tree, node) searched one by one; equal to "nodes": none was settled by symmetry or by argument
+# a(n)      trees with a node that gets label 0 in no graceful labeling
+# failnodes such nodes in all these trees together (two in one tree when a symmetry exchanges them)
+# seconds   wall time on 4 cores (2.3 GHz Xeon), other small jobs running at the same time
