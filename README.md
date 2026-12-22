@@ -5761,6 +5761,6 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
   Composition Lemma is the closest relative. The identity in (B) is elementary: with x_u = f(u) − N/2,
   (x_u + x_w)² = 2x_u² + 2x_w² − (x_u − x_w)²; sum over brackets, use Σ (x_u − x_w)² = Σ k² (graceful) and
   Σ x_u² = N(N+1)(N+2)/12 (each label once). It holds for any graceful graph and was not found written down
-  (ledger row 106; Vietri, Util. Math. 89 (2012) 275–287 and Australas. J. Combin. 73 (2019) 261–273, on
-  necessary conditions, not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
+  (ledger rows 106, 108; not in Vietri, Util. Math. 89 (2012) 275–287, whose conditions are mod 2; his
+  Australas. J. Combin. 73 (2019) 261–273 not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
   a claim of novelty.
