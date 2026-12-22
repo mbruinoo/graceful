@@ -3,15 +3,16 @@
 **What was found.** It breaks, and far below 30 dots. The trees that break it are *thin*: long bare paths, few leaves.
 
 1. **Par-universal lines: Fails from 12 dots on.** 1, 2, 3, 7, 18 and 35 rooted trees with two or more spares have none at 12 to 17 dots. Smallest: `(()()((())(())(())(())))`.
-2. **Universal lines (up to symmetry): Fails at 16**, on exactly one tree of 32,973, and on one of 87,811 at 17. None fails to 15 dots. Smallest: `(()()((((((()((())(()())))))))))`, 41 lines.
+2. **Universal lines (up to symmetry): Fails at 16**, on exactly one tree of 32,973, on one of 87,811 at 17 and on two of 235,381 at 18. None fails to 15 dots. Smallest: `(()()((((((()((())(()())))))))))`, 41 lines.
 3. **LAST(2): Fails at 22 dots.** The tree is v with two spares and two bare legs of 4 and 15 edges. It has *one* buildable line, and only one of the two tips can go in last.
-   LAST(2) does hold for every tree to 17 dots (**Observation**).
+   LAST(2) does hold for every tree to 18 dots (**Observation**).
 4. **"With two spares, v can sit on an end of a buildable line": Fails at 23 dots.** With bare legs of 5 and 15 edges there is no buildable line at all.
    More spares only delay this: LAST(3) fails at 24, LAST(4) at 26 (two-leg trees; for four spares only 26 and 28 dots were run).
-5. **What stands** (§4). (a) *Form G*: one graceful line with v on an end from which every leaf class peels, the rest only graceful. (b) *R2*: a par-universal line exists when
+5. **What stands** (§4). (a) *Form G*: one graceful line with v on an end from which every leaf class peels, the rest only graceful; **Observation** for all trees to 18 dots,
+   and found on every LAST(2) failure to 25 dots. (b) *R2*: a par-universal line exists when
    every non-leaf other than v has at least two children; **Observation** for all 44,374 such trees on 15 and 17 to 21 dots.
 6. **Bushy trees are a different matter.** On random trees the finder gets a par-universal line, every rest *buildable*, for 30/30, 29/30, 5/30 and 0/30 trees at 20, 30, 50 and 100 dots.
-   The misses are undecided. Nothing says that the hypothesis fails on them.
+   Those misses are undecided. But two caterpillars and two spiders of the benchmark at 30 dots, all with long bare paths, are proved by exact count to have no such line.
 
 All of this is about our moves (class A), not about gracefulness: the 23-dot tree of item 4 is graceful. Nothing here is refereed. Expected results, often wrong, are in [`expected.md`](expected.md).
 
@@ -46,7 +47,8 @@ Whether some long spider has none at all is open, and would decide whether every
 LAST(3). The bare-dot worker found the 17-dot tree separately ([`src/bareleaf`](../bareleaf/WRITEUP.md) §9), with the same 50 lines.
 v is pinned to slot 0 throughout; by the fixed-end lemma (README §27, **Proved**) nothing is lost.
 
-The counts to 17 dots come in two steps. The finder clears nearly all trees by producing a line; the 3, 4, 9, 32 and 99 it misses at 13 to 17 dots are decided exactly. Its lines there are checked inside the
+The counts come in two steps. The finder clears nearly all trees by producing a line; the 3, 4, 9, 32 and 99 it misses at 13 to 17 dots are decided exactly.
+At 18 dots it looked for universal lines only; its 18 misses were decided exactly, and 2 have none. So there is no par-universal count at 18. Its lines there are checked inside the
 finder only, not by `check.py`.
 
 ## 3. The finder and the benchmark
@@ -89,12 +91,28 @@ Two spares sit on a random dot v (on chosen dots for binary trees, F and "noone"
 
 * At 30 dots earlier work had 19 of 20 with graceful rests; here 29 of 30 with buildable rests. At 50 it had 0 of 8.
 * The median share on random trees is 1.00, 1.00, 0.93, 0.14. The drop at 100 is mostly the search failing to complete lines at all, so it says little about the hypothesis.
-* No absence was proved in the benchmark. The spiders missed at 30 dots and above are the likeliest to be true failures.
+* Five of the eight misses at 30 dots were decided exactly (`out/miss30b.res`): two caterpillars and two spiders have **no** par-universal line, and no universal one either; the third spider has 3 among 156 lines.
+  On all five every leaf can still be last. One random tree, one lobster and one *noone* tree are undecided after 20 minutes.
 * In lines found at 30 dots, 157 dots are served in pairs and 38 alone, and only 8 of the 157 partners are spares.
 
 ## 4. What survives
 
-**Form G** is being run; results will be added here.
+**Form G.** *v has two spares: then some graceful line with v on slot 0 lets every leaf class peel, alone or in a true pair, each rest graceful.* **Observation** for all rooted trees with two or more spares to 18 dots.
+Every universal line is such a line, so only the 1, 1 and 2 exceptions at 16, 17 and 18 dots needed a separate search, and all four have one. Beyond that no tree is known to fail it, but the evidence is thinner:
+
+| where | trees | form G line found | open |
+|---|---|---|---|
+| trees that fail LAST(2), 22 to 25 dots | 12 | 12 | 0 |
+| the same, 26 / 27 / 28 dots | 10 / 17 / 20 | 8 / 6 / 8 | 2 / 11 / 12 |
+| killer trees of `src/mine/universal.py`, two spares on the middle or last dot, to 37 dots | 92 | 89 | 3 |
+| benchmark, 20 dots | 95 | 95 | 0 |
+| benchmark, 30 dots | 96 | 89 | 7 |
+| benchmark, 50 dots | 96 | 38 | 58 |
+| benchmark, 100 dots | 96 | 11 | 85 |
+
+*Open means not found, not absent.* On the benchmark every line found is a buildable one from §3, except that one 30-dot spider was settled by exact count. The search made for form G ([`gsa.cpp`](gsa.cpp), annealing over all placements)
+added nothing there: at 50 dots it did not reach a single graceful line on the 15 trees tried. So the 50 and 100 rows measure the search. On the thin trees it does work, until about 26 dots, and it
+finds a line on the 23-dot tree that has no buildable line at all. [`checkg.py`](checkg.py) rechecks its lines from the definition: 0 bad.
 
 **R2.** *v has two spares and every other non-leaf has at least two children: then there is a par-universal line.* No exception among all 375, 1,434, 2,837, 5,650, 11,311 and 22,767 such trees at 15, 17, 18, 19, 20 and 21 dots.
 It is tight in places: `(()()()()()()()(()(()()()()()()()()())))` has one such line out of 97. The class is not closed under taking off a leaf, so an induction would have to remove a whole hub, or carry a weaker condition.
@@ -112,7 +130,7 @@ for n in $(seq 12 30); do ./sweep.sh $n 3 9; done                               
 for n in 15 17 18 19 20 21; do python3 red.py $n > out/red$n.txt; W=20 ./par 5 < out/red$n.txt | grep -v FOUND; done       # R2 (6 min; the one miss at 20 needs ./par 25 7)
 python3 freeend.py 24 3 > out/fe24.lab; cut -d' ' -f2 out/fe24.lab | sort -u > out/fe24.txt; ./fam32 < out/fe24.txt > out/fe24.res; python3 freesum.py 24
 python3 bench.py bench; ./bench.sh 17 20 30 33 50 65 100; python3 table.py; python3 check.py out/b_*.txt                  # §3 (about 70 min)
-./formg.sh                                                                                           # §4
+python3 roots.py 18 > out/roots18.txt; ./formg.sh; ./rest.sh                                          # §4 and 18 dots (45 min); inputs: see the head of each file
 ```
 
 `fam32` prints, per tree: lines, then universal (`orb`) and par-universal (`par`) lines, leaf classes with the spare (`orbits`) and those that can be last (`LASTorbits`).

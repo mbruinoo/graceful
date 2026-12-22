@@ -6,7 +6,7 @@
    Ask only that the rest be *graceful* and long bare paths become the easy case. S(3,5,23), 32 dots, has no class A line at all with its centre on the end; a graceful line with its centre on the end from which every tip comes off is found in
    under a second (§3).
 2. **A one-sentence candidate, PD.** *Put any dot v of largest degree on the end: there is a graceful line from which every leaf, up to symmetry, comes off, alone or in a true pair, and leaves a graceful line.*
-   **Observation**, all trees on 6 to 17 dots and every dot of largest degree (77,123 pairs at 17). At scale: 57 of 58 pairs from the notebook's killer trees, 210 of 210 trees built to hurt it, three-legged spiders to 100 dots; the rest of the large runs is undecided, nothing refuted (§4).
+   **Observation**, all trees on 6 to 18 dots and every dot of largest degree (197,291 pairs at 18, every line checked by a separate program). At scale: 57 of 58 pairs from the notebook's killer trees, 210 of 210 trees built to hurt it, three-legged spiders to 100 dots; the rest of the large runs is undecided, nothing refuted (§4).
    PD implies the conjecture. "Largest" is sharp: with degree one less it **fails** at 6 dots.
 3. **PD has the right shape for an induction.** A leaf y not on v leaves v with the largest degree, so the hypothesis applies to T − y with the same v on the end, and only a star has all its leaves on v. No step is proved (§5).
 4. **Gluing lemma** (argued, all sizes, not refereed). A line with a throat beside w takes a whole graceful line rooted at w, and nothing that came off either part is lost. The gracefulness is **Classical** (Huang, Kotzig, Rosa 1982); the part about leaves is what is added (§2).
@@ -102,7 +102,7 @@ How it was found: P fails for only 1, 1, 5, 6, 14, 16, 34, 44, 83 rooted trees a
 
 | test | result |
 |---|---|
-| all trees, every dot of largest degree | 0 failures: n = 6 to 14; 12,085, 30,405 and 77,123 (tree, dot) pairs at 15, 16, 17 |
+| all trees, every dot of largest degree | 0 failures: n = 6 to 14; 12,085, 30,405, 77,123 and 197,291 (tree, dot) pairs at 15, 16, 17, 18 |
 | tied stars: v with D branches, each a star of at most D − 1 leaves, D = 3, 4, 5 | 171 of 171 |
 | v of degree 4, all multisets of 4 branches from leaf, legs of 2, 3, stars of 2, 3 leaves, u[1,2], u[1,3] (to 29 dots) | 210 of 210 |
 | killer trees of `src/mine/universal.py` to 60 dots, 58 (tree, dot) pairs | 57, one undecided at 50 dots |
@@ -190,7 +190,7 @@ python3 glue.py 15000 1                                                         
 ./tables.sh 14; python3 split.py 14; ./alp < out/r14.2.txt                      # splits; throat lines by leg length
 python3 ../bigpar/legs.py 16 2 | grep -E '^\(\(\)\(\)\(+\)+\(+\)+\)$' | ./ug     # §3 table
 SPARES=0 ./ugall.sh 18 2; SPARES=1 ./ugall.sh 13 2; python3 stars.py 22 2 | SPARES=0 FIRST=1 ./ug          # Ug
-python3 maxdeg.py out/hh14; ./pd.sh 17; ./cg.sh 10                              # §4: PD, all trees; centroid kill
+python3 maxdeg.py out/hh14; ./pd.sh 17; python3 maxroot.py < out/trees18.txt | cut -f1 > out/pd18.txt; ./hyb.sh 18; ./cg.sh 10                              # §4: PD, all trees; centroid kill
 python3 shapes.py stars 5 | FIRST=1 ./ug; SHOW=1 FIRST=1 ./ug < out/pd16.txt | python3 tochk.py | python3 pchk.py /dev/stdin
 python3 lib4.py > out/lib4.txt; ./hunt.sh out/lib4.txt 1.5 1 2 21 22 23         # hunt.sh FILE SEC SEEDS: random search, all lines checked
 python3 ../mine/universal.py 60 | cut -f3 | python3 maxroot.py | cut -f1 > out/killD.txt; ./hunt.sh out/killD.txt 5 1
