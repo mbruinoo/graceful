@@ -6077,11 +6077,26 @@ on slot 0; T = T′ + y with y a new leaf on p.
     cases, 3,638 by the sibling lemma (§28), 183 by formulas checked by both referees.
 * **Fails** as stated in the write-up: "the fifth rule is R* in other words" (referee B: R* implies the rule,
   not the converse; nothing rests on it).
-* **Legs first, leaves last** ([`src/join/WRITEUP.md`](src/join/WRITEUP.md), unrefereed; ![order](figures/join_order.png)).
-  Taking leaves off in the order "a leaf, not on v, whose node has another branch if there is one, else a tip"
-  keeps every tip step inside the part of R* that has no exception (argued). That every step has a ready line is
-  an **Observation**: every tree with deg v ≥ 3 to 16 nodes; 14,663 steps toward random trees of up to 103
-  nodes. "Tips last" **Fails** at 9 nodes.
+* **Legs first, leaves last. Proved** (referees [`join_A`](tools/meet/referee/join_A.md),
+  [`join_B`](tools/meet/referee/join_B.md); [`src/join/WRITEUP.md`](src/join/WRITEUP.md) with their repairs;
+  ![order](figures/join_order.png)):
+  * Order lemma. Taking leaves off in the order "a leaf, not on v, whose node has another branch if there is one,
+    else any tip not on v" keeps deg v and makes every tip step happen in a tree where no node but v has two
+    leaves, the part of R* without exceptions (used for deg v ≥ 3).
+  * If R holds, every tree with two or more branch nodes, one of them carrying a leaf, is graceful.
+  * Hanging rule with v kept on 0 (the write-up's Theorem 4): into an α-labelling with v on 0, a branch q–x–y
+    with l leaves on y can be hung at any node q of depth at most l, repeatedly. Referees: 108,881 lines (every
+    build to 14 nodes), 9,000 grown trees to 430 nodes, 0 wrong. Partly in print and stronger for one family:
+    Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564), Theorem 4.1; in general not found (moderate
+    search; unopened: Sethuraman–Ragukumar 2017, Koh–Tan–Rogers 1979). Not a claim of novelty.
+  * A bare leg of m nodes can go in last at any q of depth at most m − 1. It uses: for every m and every slot the
+    path of m nodes has a graceful labelling with an end on that slot (Classical, Flandrin–Fournier–Germa, as
+    quoted by Superdock; referee A also gives a full argument and checked every m ≤ 160).
+  * A and B below together give a graceful labelling with v on 0 for every branch node v of every tree.
+  That every step of the order has a ready line stays an **Observation**: every tree with deg v ≥ 3 to 16 nodes;
+  14,663 steps toward random trees of up to 103 nodes. "Tips last" **Fails** at 9 nodes. **Fails** as worded in
+  the write-up: "doubling a leg of 2 in place fails for every k ≥ 2" (6-node counterexample found by both
+  referees), so that route to many short legs is not closed.
 * **What is missing for a proof:** (A) R for a leaf added at a node that keeps another branch; (B) every tree
   with deg v ≥ 3 whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
   alone. Referee B looked for a closed stronger statement to carry an induction and found none: R* plus a
