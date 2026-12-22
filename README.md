@@ -5935,7 +5935,7 @@ graceful line of the same tree, v kept on slot 0, by moving at most 3 brackets.
 Work: [`src/blocks/WRITEUP.md`](src/blocks/WRITEUP.md); referees [`bush_A`](tools/meet/referee/bush_A.md),
 [`bush_B`](tools/meet/referee/bush_B.md). This widens §34 from a bare leg to a spine carrying small pieces.
 
-* **Ring lemma. Proved.** Any piece of tree with a throat line can serve as a ring; a ring hands exactly one
+* **Ring lemma. Proved.** Any branch (a piece of tree; "bush" below) with a throat line can serve as a ring; a ring hands exactly one
   number to the next, the depth of its last node. (Classical in method: Younso,
   [hexagonmath.org/2611.01156v1](https://hexagonmath.org/2611.01156v1), 27 Nov 2026, not peer reviewed, opened
   in full by referee B, has the ring lemma and a closed finite table for lobsters of largest degree 3.)
@@ -5965,3 +5965,41 @@ Work: [`src/blocks/WRITEUP.md`](src/blocks/WRITEUP.md); referees [`bush_A`](tool
 * Not reached: the hard shape (v between four big branches); the ring size needed with v of largest degree
   grows from 3 to 7 between 7 and 13 nodes, so one fixed table for all trees looks false (Observation); three
   or more open arms; unlimited leaves on a spine node.
+
+## 36. Arms one at a time: the any-slot theorem
+
+Work: [`src/hub/WRITEUP.md`](src/hub/WRITEUP.md) (with one fixed table); referees
+[`slot_A`](tools/meet/referee/slot_A.md), [`slot_B`](tools/meet/referee/slot_B.md). This is the first
+treatment here of a hub between several big branches. Method: finish the arms one at a time; after each arm the
+hub lies deeper under the throat, so the next arm must be able to start at that depth.
+
+* **Any slot. Proved (computer-assisted: a step table and a base check, re-done by each referee's own
+  programs).** Take a caterpillar whose spine nodes are alternately bare and carrying 0, 1 or 2 leaves, in any
+  pattern, with 11 or more nodes. It has a throat line with its first spine node on every slot of that node's
+  side, except perhaps the exact middle slot, and except six listed words. The middle slot is impossible for
+  some words at 11, 13 and 17 nodes.
+* **Consequences. Proved (same status).** (1) A hub with at most 2 leaves and four such arms of any four
+  lengths, each with at least 10 spine nodes and 6 leaves, is graceful; smallest 65 nodes. (2) Five such arms,
+  if each has at least 7 more leaves than nodes at even distance; smallest 141 nodes. A general rule for k arms
+  gives 36 nodes for k = 3, 47 for k = 4, 71 for k = 5. (3) Hanging such an arm on any node (leaves included)
+  of ANY graceful tree on N nodes gives a graceful tree when the arm's side count o satisfies o ≥ N + 1, or o
+  even and o ≥ (N + 1)/2 (referee B's stronger form, argued in full in `slot_B`); repeated, this gives trees
+  with any number of branch nodes.
+* **Observation** (referees' own checkers, 0 wrong): every word to 36 nodes at every slot (4,493,432 words);
+  all 11,293,128 four-arm trees with 10 spine nodes per arm; all 127,512 five-arm trees with 14 to 17; random
+  trees to 8,101 nodes.
+* Six equal arms 0202…0 work from 79 nodes on (referee A, one reader; 84 of 84 built); seven stop the method.
+* Several arms open at once: closed rounds with finitely many depths exist for k = 2 to 6 one-leaf combs
+  (replayed by referee B); entering the round from the hub and closing arms at different times are missing.
+* "Two free ends" (start slot and end depth of a leafy arm chosen independently) **fails** as first worded
+  (corner pairs are missing at every size); with the corners added, Observation, exact to 17 nodes.
+* Literature (referee B, moderate search; several papers blocked): Classical for bare arms (Cattell 2007 for
+  bare paths at a prescribed slot, seen through others; Shan and Zhong,
+  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 2, hanging bare paths on any node of a graceful
+  graph, opened); known also hubs with all arms but one alike (Rosa) and equal arms with 0 or 2 leaves per node
+  (Sethuraman and Jesintha, as the survey describes it). Not found: any slot for arms with leaves, and hubs
+  with unlike leafy arms; smallest tree not found, 36 nodes (three arms). Not opened and the main risk:
+  Venkatesh and Balasubramanian 2018; Guruswamy and Varadhan 2020, on joining caterpillars. Not a claim of
+  novelty.
+* Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
+  in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
