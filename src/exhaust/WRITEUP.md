@@ -7,7 +7,7 @@
 1. **No counterexample to any of the three.**
 2. **Root on 0.** *Every node v of degree 3 or more, in every tree on at most 25 nodes, can carry 0 in a graceful labelling.* **Observation**, 619,019,808 pairs (tree, v) at 25 nodes alone. (§1)
 3. **Degree 1 and 2.** The only nodes that cannot carry 0 are the ones Van Bussel named: v between two stars, and a path hung on that v. **Observation**, all trees on at most 24 nodes. This is his Conjecture 6; the public count ([OEIS A373721](https://oeis.org/A373721)) stops at 14 nodes. When the number of edges is a prime from 5 on, *every* such pair of stars fails (**Proved**, from the divisor rule of README §29). (§2)
-4. **R\*** holds for every row with T′ on at most 19 nodes: 12,240,880 rows at 19. Before: 17. (§3)
+4. **R\*** holds for every row with T′ on at most 20 nodes: 35,551,533 rows at 20. Before: 17. (§3)
 5. **W3** holds for every tree on at most 21 nodes and every v of degree 3 or more. Before: 15 directly, 18 by way of referee B's run of R\* at 17. (§4)
 6. **The scarcest trees have one shape, and only one labelling.** v with a leaves, then one bare node, then a hub with b leaves. If b > a there is exactly **one** labelling with v on 0, at every size (argued, not refereed). So no proof can work by showing that there are many. (§5)
 
@@ -85,6 +85,7 @@ T has one node more than T′. Rows are split in three: p not a leaf of T′ (th
 | 17 | 1,324,173 | 130,283 | 0 | 785,632 | 4 |
 | 18 | 3,889,596 | 328,247 | 0 | 2,311,307 | 2 |
 | 19 | 11,412,287 | 828,593 | 0 | 6,786,869 | 3 |
+| 20 | 33,456,415 | 2,095,118 | 0 | 19,900,148 | 1 |
 
 To 17 nodes the counts are those of [referee B](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/r_B.md). No use of Lemma 1.
 
@@ -103,6 +104,7 @@ To 17 nodes the counts are those of [referee B](https://github.com/mbruinoo/grac
 | 17 | `((((B5)(B5)))([])())` `((B12)([])(()))` `((B10)(B3)([]))` `((B7)(B6)([]))` |
 | 18 | `((([]))(B12)(()))` `((([]))(B10)(B3))` |
 | 19 | `((B14)([])(()))` `((B12)(B3)([]))` `((B9)(B6)([]))` |
+| 20 | `((([]))(B14)(()))` |
 
 * The first shape is `((A)(B)([]))`: in T, v has two stars and a leg v, p, y. The second has one more bare node before p: `((A)(B)(([])))`.
 * One zero is of a new kind: `((((B4)(B4)))([])())`, v with a leaf, two stars of 4 on one node, two steps away. Here deg v = 3 as always; no zero has v of degree 4 or more.
@@ -190,7 +192,7 @@ g++ -O3 -march=native -fopenmp -w -o out/rows ../count/rows.cpp; python3 xcheck.
 g++ -std=c++17 -O3 -march=native -pthread -w -o out/find ../../tools/meet/referee/work_r_B/find.cpp; cut -d' ' -f1 out/r20.open | out/find   # zeros again
 ```
 
-Run times (4 cores, wall clock, partly side by side with small tests): root on 0 as in §1; degree 2: 22 nodes 61 s, 23 nodes 3 min, 24 nodes 8 min; R with T′ on 17 nodes 2 min, 18 nodes 94 s, 19 nodes 5 min; W3: 19 nodes 2 min, 20 nodes 40 s, 21 nodes 2 min.
+Run times (4 cores, wall clock, partly side by side with small tests): root on 0 as in §1; degree 2: 22 nodes 61 s, 23 nodes 3 min, 24 nodes 8 min; R with T′ on 18 nodes 94 s, 19 nodes 5 min, 20 nodes 16 min; W3: 19 nodes 2 min, 20 nodes 40 s, 21 nodes 2 min.
 R to T′ = 17 and W3 to 19 nodes were run with 20 quick tries before the complete search, the rest with 60. This changes the time only.
 Where it stopped and why: the runs are still going; larger sizes will be added.
 Scratch store: kind `exhaust`, one row per finished size (the first 43 rows were sent twice).
