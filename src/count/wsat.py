@@ -3,7 +3,7 @@
 import sys,random; from mono import parse,enc,nodes; from sat import solve
 seed,cnt,a,b,d=map(int,sys.argv[1:6]); sec=float(sys.argv[6]); R=random.Random(seed)
 for _ in range(cnt):
-    n=R.randint(a,b); v=[False,[]]; al=[]; kind=R.choice(['hub1','hub2','hub3','free'])
+    n=R.randint(a,b); v=[False,[]]; al=[]; kind=R.choice(sys.argv[7].split(',') if len(sys.argv)>7 else ['hub1','hub2','hub3','free'])
     core=n-1 if kind=='free' else max(d+1,int(n*R.uniform(.15,.4)))
     for i in range(core):
         q=v if i<d else R.choice(al); x=[False,[]]; q[1].append(x); al.append(x)
