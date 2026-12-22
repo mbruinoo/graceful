@@ -1,4 +1,6 @@
-# Machine-checked pieces (Lean 4, core library only, no Mathlib)
+# Machine-checked pieces (Lean 4)
+
+The first table uses the core library only. `Nest.lean` and `LegsFirst.lean` use Mathlib: see [With Mathlib](#with-mathlib).
 
 | File | What Lean checks | README result |
 |---|---|---|
@@ -50,8 +52,65 @@ the list lemmas) `Classical.choice`: Lean's standard axioms. `sorryAx` would mea
 
 ## With Mathlib
 
+**Build:** `cd lean && lake build` (Lean 4.37.0-rc2, Mathlib at `9f5e3ee`, both pinned in `lean-toolchain`, `lakefile.toml`,
+`lake-manifest.json`). It builds `GTCStatement`, `Nest`, `LegsFirst` and prints the axioms used: only `propext`, `Classical.choice`,
+`Quot.sound`. On a fresh machine (no `lake`), run these first; they install elan, the pinned Lean and the prebuilt Mathlib (about 11 GB)
+and then build:
+
+```sh
+cd lean
+sh setup_mathlib.sh                       # elan, Lean 4.37.0-rc2, Mathlib in ~/leanml/gtc
+export PATH="$HOME/.elan/bin:$PATH"
+mkdir -p .lake && ln -s ~/leanml/gtc/.lake/packages .lake/packages
+lake build
+```
+
+`lake exe cache get` inside `lean/` can replace the `mkdir`/`ln` line (a second copy of Mathlib). Never run `lake build` without one of
+the two: it would compile Mathlib. Fresh-machine run: [report](../tools/meet/referee/lean_rebuild.md).
+
+### `Nest.lean`: any number of legs of 2 on one node (main README §38, [src/tips §1](../src/tips/WRITEUP.md))
+
+**In plain words.** A tree H has a graceful labelling on 0..n with a throat g: every edge joins a label at most g to a label greater
+than g. Let q be the node labelled g. For every K, hang K paths of 2 nodes on q. The new tree is graceful: labels at most g stay, labels
+greater than g go up by 2K, and leg i (i = 0, …, K−1) takes the slots g + 2(i+1), joined to q, and g + 2K − 1 − 2i. The legs are nested
+pairs; the edges at q have the even lengths 2, …, 2K, the edges inside the pairs the odd lengths 1, …, 2K−1.
+
+| Lean name | Says |
+|---|---|
+| `Nest.nest_tree` | the statement above, for `SimpleGraph` trees and the `IsGraceful` of `GTCStatement.lean`; the new graph `hang H q K` is again a tree |
+| `Nest.nest_below`, `Nest.nest_above` | the same with explicit labelling, depth t = 0 **or 1**, q below or above the throat; labels are exactly 0..n+2K once each, lengths exactly 1..n+2K once each (`Nest.Graceful`). No tree needed here |
+| `Nest.nest_tree_depth_le_one` | depth 0 or 1, either side, for trees (says that such a labelling exists and what it does to old labels) |
+| `Nest.fill_graceful` | **any** filling works: if the new nodes take g+1..g+2K once each and the new edges the lengths 1..2K once each, the whole is graceful; q at any depth |
+| `Nest.isGraceful_iff` | for a tree, `Nest.Graceful` and `IsGraceful` agree |
+
+v on slot 0 stays there, because 0 is at most g. K = 0 is allowed and gives H back.
+**Not covered:** depth 2 or more (no table of §4 is checked), that the bare nest fails there, legs of 3 (§2), the ring that lengthens the
+path, leaves on v, and everything about a tip that comes off alone (§3).
+
+### `LegsFirst.lean`: legs first, leaves last (main README §38, Lemma 1 of [src/join](../src/join/WRITEUP.md))
+
+**In plain words.** Take a tree and a node v. If some leaf not on v sits on a node with another branch, take such a leaf off
+(`InnerStep`); if there is none, take off any leaf not on v (`TipStep`). Then v keeps its degree, the graph stays a tree, the order can
+always go on until only the star at v is left, and after every tip step no node but v has two leaf neighbours.
+
+| Lean name | Says |
+|---|---|
+| `LegsFirst.order_lemma` | at every stage S that the order can reach, whatever choices were made: a tree containing v, degree of v as at the start, a next step unless S is a star at v, and no node but v with two leaf neighbours after a tip step |
+| `LegsFirst.order_lemma_two_le` | when v has degree 2 or more, the last point needs no exception for v as a leaf |
+| `LegsFirst.reaches_star`, `Star.no_step` | the order can be followed down to the star at v, and stops there |
+| `TipStep.tip` | the leaf taken off in a tip step is a real tip: its node has degree 2, and is a leaf afterwards |
+| `InnerStep.not_leaf` | after an inner step the node that lost its leaf still has at least 2 neighbours |
+
+**How it is stated.** The tree is fixed and `S` is the set of nodes still there; degree and leaf are counted inside `S`. "Another
+branch" means degree 3 or more. "Not on v" means neither v itself nor joined to v. **One exception, as in
+[referee A's report](../tools/meet/referee/join_A.md):** if v has degree 1, v is a leaf too, and it is not counted as one of the two
+leaf neighbours; for degree 2 or more nothing is excepted.
+**Not covered:** anything about labels. That each step has a ready line is an **Observation** and is not in Lean.
+
+### `GTCStatement.lean`
+
 `GTCStatement.lean` states what a graceful labelling of a graph is and the Graceful Tree Conjecture itself as a
 `Prop`, using Mathlib's `SimpleGraph.IsTree`. It is a statement only; nothing is proved in it. It compiles with
 Lean 4.37.0-rc2 and Mathlib at commit `9f5e3ee` (8 Dec 2026). `setup_mathlib.sh` installs both (about 11 GB);
-then `cd ~/leanml/gtc && lake env lean <repo>/lean/GTCStatement.lean`. `LeafInsert.lean` and `TwoLeaf.lean` do not
+then `cd ~/leanml/gtc && lake env lean <repo>/lean/GTCStatement.lean`, or `lake build` as above. `LeafInsert.lean` and `TwoLeaf.lean` do not
 use Mathlib and are not yet connected to this statement.
