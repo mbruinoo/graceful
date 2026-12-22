@@ -5,7 +5,7 @@
 **What was found.**
 
 1. **One line settles whole families of trees, with several big nodes growing at once.** Doubling clean sets in place ([clone lemma](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md), README §29, **Proved**) keeps a line ready at p. So one line gives a [cone](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#leaf-cone) of leaf numbers, and R for *all* trees with a given [skeleton](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#skeleton) can become a finite check. (§1)
-2. **With it, R holds for every tree T′ with at most 4 inner nodes, whatever the numbers of leaves, and for 25 of the 26 skeletons with 5 inner nodes.** *Computer-assisted, not refereed*: 772 lines, each checked from the definition, and a proof by z3 that their cones leave nothing out. (§2)
+2. **With it, R holds for every tree T′ with at most 5 inner nodes, whatever the numbers of leaves.** *Computer-assisted, not refereed*: 824 lines, each checked from the definition, and a proof by z3 that their cones leave nothing out. With 6 inner nodes 43 of 75 skeletons are settled the same way. (§2)
 3. **One step back is always a leaf or a pair.** For T′ on 12 to 15 nodes every row (T′, v, p) has a ready line from which a leaf or a pair can be lifted so that the smaller line is still ready at p. Exception at each size: the one row with no smaller legal tree. **Observation**, all 227,555 rows. On 6 to 11 nodes 15 more rows fail. (§3)
 4. **A leaf alone is not enough, for ever.** In `((A)[()]())` no single leaf can be the step, for any size of A (argued). A pair on A always works (argued, three lines by hand). (§4)
 5. **As a tower, the unlock is 3 arcs.** Build up with p fixed, always ready: with leaves and pairs only, 977 of 5,829 rows at 12 nodes are out of reach; with at most 3 arcs re-numbered at each step none is lost to 13 nodes; with 2 arcs a few are lost at each size. **Observation.** (§5)
@@ -54,17 +54,19 @@ A set on two nodes at once is what makes this work: B and C grow together, and o
 | 2 | 1 | 1 | 1 |
 | 3 | 3 | 3 | 6 |
 | 4 | 9 | 9 | 66 |
-| 5 | 26 | 25 | 699 |
+| 5 | 26 | 26 | 699 + 52 |
+| 6 | 75 | 43 | 5,817 |
 
-The open one is `(()()[()])`: v with two big nodes and an arm p – C. Its lines need clean sets on three nodes at once. A longer search for it is running.
+**The hard one** was `(()()[()])`: v with two big nodes A, B and an arm p – C. Sets of 1 or 2 leaves do not cover the case A, B odd, C even. The last places missing lay on one ray, (a, a + 2, 2a − 12) for odd a ≥ 29. What helps is clean sets of 3 to 6 leaves on up to three nodes, and lines that catch only every third place of the ray: together they catch all. 32 lines do this case ([`cert/tri.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/cert/tri.txt), search [`tri.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/tri.py), separate check [`checktri.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/checktri.py)), 20 the other parities ([`checktri2.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/checktri2.py)).
 
-* **What this says.** Let T have at most 4 inner nodes, v one of them of degree 3 or more, and y a leaf on another node p that has two more neighbours. Then T has a graceful line with v on 0 from which y comes off alone. Leaf numbers are free everywhere: the two or three nodes besides v and p may all be big. The one-hub statement of [`src/w3`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/WRITEUP.md) §6 allowed one more big node and at most 12 nodes in the rest; neither statement contains the other.
+* **What this says.** Let T have at most 5 inner nodes, v one of them of degree 3 or more, and y a leaf on another node p that has two more neighbours. Then T has a graceful line with v on 0 from which y comes off alone. Leaf numbers are free everywhere: the three nodes besides v and p may all be big. The one-hub statement of [`src/w3`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/WRITEUP.md) §6 allowed one more big node and at most 12 nodes in the rest; neither statement contains the other.
+* **6 nodes, what is open.** 32 skeletons. When the search was stopped each of those looked at had one far place missing at a time, with only sets of 1 or 2 leaves tried. That is how `(()()[()])` looked before the larger sets came in, so more search may well close them; that is a guess. No counterexample was met.
 * **Lines:** [`cert/`](https://github.com/mbruinoo/graceful/tree/claude/youthful-keller-1aenwz/src/ready/cert), one per row: tree with leaf numbers, then slot of each skeleton node with the slots of its leaves, last y.
-* **Check:** [`check.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/check.py) shares no code with the search. It makes the list of skeletons afresh, checks every line and every clean set from the definition, and hands z3 the question "is there a choice of leaf numbers in no cone?". It also carries out 500 random chains of doublings for each size, arc by arc, to 54 nodes: 0 wrong.
+* **Check:** [`check.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/check.py) shares no code with the search. It makes the list of skeletons afresh, checks every line and every clean set from the definition, and hands z3 the question "is there a choice of leaf numbers in no cone?". It also carries out random chains of doublings, arc by arc (500 each for 2, 3 and 4 nodes, 400 for 5, 200 for 6; 300 more in `checktri.py`), to 72 nodes: 0 wrong.
 * **How the lines are found:** ask for the smallest leaf numbers not covered yet, search at random ([`gline.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/gline.cpp)), add the cones, repeat ([`skel.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/ready/skel.py)). Four nodes take 16 seconds, five about three minutes.
 * **Most rows have no line that serves every big node.** "y alone and every leafy node has a clean set of its own" holds for only 43 % of the rows at 12 nodes and 39 % at 13. It is not needed: cones of different lines fill each other's gaps.
 
-**Conjecture (weak evidence: skeletons to 5 nodes).** *Every skeleton is settled by finitely many lines.* This would not be a proof of R, since the skeletons are infinitely many. It says that a counterexample to R cannot hide in large leaf numbers.
+**Conjecture (weak evidence: all 39 skeletons to 5 nodes, 43 of 75 with 6).** *Every skeleton is settled by finitely many lines.* This would not be a proof of R, since the skeletons are infinitely many. It says that a counterexample to R cannot hide in large leaf numbers.
 
 ## 3. One step back: the tournament
 
@@ -133,9 +135,9 @@ With k = 3 and pairs, 7,394,543 of the 7,423,360 ready lines at 13 nodes are rea
 
 ## 6. What this leaves for (A)
 
-* **Shown** (computer-assisted): (A) for all trees with at most 4 inner nodes. A counterexample to R has at least 5 inner nodes.
+* **Shown** (computer-assisted): (A) for all trees with at most 5 inner nodes. A counterexample to R has at least 6 inner nodes.
 * **A form an induction could take.** *If every skeleton with fewer nodes is settled by cones, so is this one.* Data to carry: not one line, but for each parity pattern of the big nodes one line with clean sets that point in enough directions. Going from s to s + 1 inner nodes means hanging a first leaf on a leaf. Cones say nothing about that step. It is the same gap as before (p without a leaf, [`src/w3`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/WRITEUP.md) §9), now without the hubs in the way.
-* **Next.** (i) Look at how the cones of a skeleton with s + 1 nodes sit over those with s: is one of the lines always a small change of a line below? (ii) Prove leaf-or-pair for a class, for instance all rows with v, p and stars. (iii) The slowest skeleton is v with two big nodes and one arm p – C; its lines need clean sets on three nodes at once.
+* **Next.** (i) Look at how the cones of a skeleton with s + 1 nodes sit over those with s: is one of the lines always a small change of a line below? (ii) Prove leaf-or-pair for a class, for instance all rows with v, p and stars. (iii) Use larger clean sets and "every third place" lines for the open skeletons with 6 nodes.
 
 ## 7. Expected and found
 
@@ -148,7 +150,7 @@ With k = 3 and pairs, 7,394,543 of the 7,423,360 ready lines at 13 nodes are rea
 | leaf or pair will need a re-numbering again at 14 or 15 | wrong: not from 12 to 15 |
 | ready lines in one piece for k = 3 | wrong: hardly ever |
 | 80 % of the rows have a line serving every big node | wrong: 43 % at 12 |
-| skeletons to 4 nodes settled, 5 not all | right |
+| skeletons to 4 nodes settled, 5 not all | right with sets of 1 or 2 leaves (25 of 26); wrong with larger sets: all |
 
 **Two program faults, both caught.** The first tower program counted empty lengths as equal and so allowed too many arcs; its numbers are not used. The first version of the line finder printed some wrong leaf slots; the checker refused them, and all lines were made again.
 
@@ -157,8 +159,8 @@ With k = 3 and pairs, 7,394,543 of the 7,423,360 ready lines at 13 nodes are rea
 ```sh
 mkdir -p src/ready/out src/w3/out; for p in gap1 tower pieces step3 tour gline; do g++ -O3 -march=native -fopenmp -w -o src/ready/out/$p src/ready/$p.cpp; done
 cd src/ready; out/gap1 13; for k in 0 1 2 3 4; do out/tower 12 $k 1; out/tower 12 $k 0; done; out/tower 13 3 1; for k in 1 2 3 4 5 6; do out/pieces 11 $k; done; out/tour 6 14; out/step3 14 15; cd ../..      # step3 at 15: about 12 minutes, shared
-for s in 2 3 4 5; do python3 src/ready/check.py $s 500; done                       # the certificates; needs z3-solver
-for s in 2 3 4; do python3 src/ready/skel.py $s .5 12 6; done; TL=500 python3 src/ready/skel.py 5 .4 40 6; for s in 2 3 4 5; do python3 src/ready/certs.py $s; done      # find them again (random: other lines)
+for s in 2 3 4 5 6; do python3 src/ready/check.py $s 500; done; python3 src/ready/checktri.py; python3 src/ready/checktri2.py      # the certificates; needs z3-solver. check.py leaves (()()[()]) open, the other two do it
+for s in 2 3 4; do python3 src/ready/skel.py $s .5 12 6; done; TL=500 python3 src/ready/skel.py 5 .4 40 6; for s in 2 3 4 5; do python3 src/ready/certs.py $s; done; python3 src/ready/tri.py 1 60 450; python3 src/ready/tri2.py 2.5 300; python3 src/ready/tricert.py; python3 src/ready/checktri2.py write      # find them again (random: other lines)
 g++ -O3 -march=native -w -pthread -o src/w3/out/w3beam src/w3/w3beam.cpp; g++ -O3 -march=native -fopenmp -o src/ready/out/find tools/meet/referee/work_r_A/find.cpp; g++ -O3 -march=native -w -o src/ready/out/jhub src/w3/jhub.cpp
 src/ready/seeds.sh FILE .4 25                                                      # FILE: trees with y = [], from src/w3/adv.py and yall.py; larger trees
 python3 src/ready/grow.py 1.5 2 < ROWS; python3 src/ready/ten.py; python3 src/figs/ready_cone.py

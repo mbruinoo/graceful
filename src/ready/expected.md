@@ -77,3 +77,6 @@ Found (run 10): 4 nodes: all 9 skeletons settled in 8 seconds. 5 nodes: 24 of 26
 
 ## Run 11: cones with mixed pairs; every coverage checked by an integer solver (z3), every line rebuilt from its slots
 * Guess: 5 nodes all settled. 6 nodes (75 or so skeletons) nearly all in ten minutes. 7 nodes: more than half.
+
+Found (run 11, 5 nodes): with clean sets of 1 or 2 leaves 25 of 26 settled. The last one, `(()()[()])` with leaf numbers odd, odd, even, needed sets of 3 to 6 leaves (guess before that search: a few lines more will do; in fact it stuck on the ray (a, a+2, 2a-12), a from 29). About 600 lines asked for on the ray itself gave no line with the direction (1,1,2). What closed it: directions such as (1,1,0), (0,1,1), (0,0,3), which catch every third place of the ray. All 26 settled. The three lines at (3,3), (3,5), (3,7) named under run 10 came from a finder with a printing fault; the certified ones are at (1,1), (1,3), (1,5).
+6 nodes: 43 of 75 settled (search 19 minutes, certificate and separate check afterwards) with sets of 1 or 2 leaves (guess nearly all: wrong). In each of the 32 others one far place at a time is missing. 7 nodes not tried.
