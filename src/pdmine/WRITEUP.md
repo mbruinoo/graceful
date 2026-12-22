@@ -1,18 +1,21 @@
-# What PD lines have in common: two candidates for the induction hypothesis
+# What PD lines have in common: two candidates for an induction hypothesis
 
 **PD.** *For every tree T and every node v of largest degree there is a graceful line with v on slot 0 from which every leaf, up to symmetries fixing v, comes off, alone or in a true pair, leaving a graceful line.*
 A line like that, for any v, is called a **P line** here. Trees are written as nested brackets, v outermost. "Spare" = a leaf on v. X^j = j copies.
 
 **What was found.**
 
-1. **HUB3, the best candidate for a move that can be described.** *Every tree has a graceful line in which each node with 3 or more leaves has a clean single or a clean pair among its own leaves.* It implies the conjecture, and it has an induction step for all sizes: the
-   clone lemma turns a HUB3 line of T into one of T with two more leaves on such a node. So it is enough to know it for trees with **at most 4 leaves on every node**. **Observation**: all trees on 3 to 15 nodes, and all 967 trees with 3 or 4 leaves on every leaf-bearing node to 21 nodes (§1).
+1. **HUB3, the candidate that survived everything and has a step.** *Every tree has a graceful line in which each node with 3 or more leaves has a clean single or a clean pair among its own leaves.* It implies the conjecture. The clone lemma turns a HUB3 line of T into one of T with two more leaves on such a node,
+   so it is enough to know it for trees with **at most 4 leaves on every node**. **Observation**: all trees on 3 to 15 nodes, and all 967 trees with 3 or 4 leaves on every leaf-bearing node to 21 nodes (§1).
 2. **PD4: the condition on v is weaker than "largest".** *Every v of degree 4 or more has a P line, whatever the rest of the tree.* **Observation**: all trees to 17 nodes (72,791 pairs at 17), and no counterexample in attacks to 33 nodes. "Degree at least 4" survives adding a leaf anywhere; "largest degree" does not (§2).
-3. **PD4 steps down by one leaf or one pair, with one family of exceptions.** For v of degree 4 or more, some P line loses a leaf or a true pair *not on v* and leaves a P line of the smaller tree. **Observation** to 17 nodes: the only exceptions are X(s, j) = `(()^s((())(()^j)))` with j even:
-   v with s spares and one neighbour carrying two stars of 1 and j leaves. The leaf can even be chosen by a fixed rule (§3).
-4. **A clone lemma for whole branches.** If one or two equal branches sit in a graceful line in the right way (condition F), every one of their nodes can be replaced by t copies side by side, for every t, and the line stays graceful. Argued for all sizes, not refereed. It may let an induction run on the number of equal branches as well as on leaves (§4).
-5. **Leaf and pair inserts alone do not reach everything**, even with v of any degree along the way: 3, 9, 35, 107, 310, 919, 2,729 pairs are missed at 9 to 15 nodes. With v of degree 4 or more: 0, 0, 0, 2, 0, 4, 11 (§5).
-6. **Three shapes of line that are always there to 15 nodes** when v has degree 4 or more: the *two* longest brackets both hang on v; the shortest bracket ends in a leaf; both at once (this one checked to 16). A dozen other shapes are killed (§6).
+3. **With one big star, PD4 is a finite question for each core.** Fix a tree and hang j more leaves on one of its nodes. The set of j for which there is a P line is, from some point on, **periodic** (argued for every such family, not refereed). A single good line with a clean set of k leaves on the big star settles j, j + k, j + 2k, … at once.
+   299 such families are settled this way for every j from 6 on (§3).
+4. **PD4 steps down by one leaf or one pair, with one family of exceptions.** For v of degree 4 or more, some P line loses a leaf or a true pair *not on v* and leaves a P line of the smaller tree. **Observation** to 17 nodes: the only exceptions are X(s, j) = `(()^s((())(()^j)))` with j even:
+   v with s spares and one neighbour carrying two stars of 1 and j leaves. The leaf can even be chosen by a fixed rule (§4).
+5. **A clone lemma for whole branches.** If one or two equal branches sit in a graceful line in the right way (condition F), every one of their nodes can be replaced by t copies side by side, for every t, and the line stays graceful. Argued for all sizes, not refereed (§5).
+6. **The best one-line merger of 1 and 2 is dead.** CP(5) = "one P line that can be cloned at every node with 5 or more leaves at once" would have reduced PD4 to trees with at most 6 leaves per node. No miss on any tree to 15 nodes; it **Fails** at 16 (§3).
+7. **Leaf and pair inserts alone do not reach everything**, even with v of any degree along the way: 3, 9, 35, 107, 310, 919, 2,729 pairs are missed at 9 to 15 nodes. With v of degree 4 or more: 0, 0, 0, 2, 0, 4, 11 (§6).
+8. **Three shapes of line that are always there to 15 nodes** when v has degree 4 or more: the *two* longest brackets both hang on v; the shortest bracket ends in a leaf; both at once (this one checked to 16). A dozen other shapes are killed (§7).
 
 **What is still missing.** For HUB3: a step that changes the *shape* of the tree, not only the number of leaves; for trees with at most 2 leaves on every node HUB3 is plain gracefulness. For PD4: a reason why some P line has the step. A P line of the smaller tree does not always extend; what is observed is that *some* does.
 
@@ -62,11 +65,51 @@ Rooted trees with no P line, by the degree of v ([`all.cpp`](https://github.com/
 * **Attack: a huge hub away from v.** 1,664 trees on 18 to 25 nodes: 1,655 found, 9 left open by the finder; the exact search ([`exact.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdfind/exact.py)) finished on 6 of those and found a line each time. So 3 are undecided.
 * **Attack: every core.** v with three small branches (at most 8 nodes together) and a star of 9, 10, 12 or 13 leaves near v: 718 of 718 trees to 22 nodes have a line.
 * **Random trees**, v of degree 4 or more but not largest: 150 of 150 at 20 nodes, 149 of 150 at 24 (one open), 150 of 150 at 28 ([`rnd4.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/rnd4.py)).
-* **The scarcest family known**, `(()(())(()(()))(()^j))`. Its exact number of P lines at j = 3 to 24 (12 to 33 nodes): 19, 12, 4, 3, 4, 4, 4, 4, 2, 3, 5, 3, 2, 3, 4, 3, 3, 3, 4, 3, 2, 3, while its graceful lines grow from 987 to 8,530. I expected a zero by j = 25; there is none to 24. **This is where to attack PD4.**
+* **The scarcest family known**, `(()(())(()(()))(()^j))`. Its exact number of P lines at j = 3 to 24 (12 to 33 nodes): 19, 12, 4, 3, 4, 4, 4, 4, 2, 3, 5, 3, 2, 3, 4, 3, 3, 3, 4, 3, 2, 3, while its graceful lines grow from 987 to 8,530. I expected a zero by j = 25; there is none to 24, and §3 says why.
 
 Conditions that are not enough: *v at least as large as all its neighbours* **Fails** at 12 nodes for degree 2, `((())(((((())(()()))))))`, and at 13 for degree 3, `(()()((())(()()()()()())))`.
 
-## 3. One step down
+## 3. One big star
+
+**Setting.** Fix a tree T₀ (the core), a node v and a node w. T(j) is T₀ with j more leaves on w. Which j have a P line?
+
+**Claim (argued, not refereed).** From some j on, the answer is periodic in j. The same holds with "graceful line" in place of "P line".
+
+*Why.* A line of T(j) is fixed by the slots of the core nodes, a fixed number of unknowns: the new leaves simply take all the other slots. Everything asked can be said with these unknowns, m, "+", "<" and "for every length L":
+
+* *each length once*: for every L from 1 to m−1, exactly one of these holds: L is the length of a core bracket (and of only one), or exactly one of the slots w − L, w + L exists and is not a core slot;
+* *y comes off alone or with z*: a rule about which of the brackets of length L, L+1, L+2 pass over y and z ([`src/pdfind`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdfind/WRITEUP.md) §1); the bracket of length L is a core bracket or goes from w to w ± L.
+
+Statements of this kind are Presburger arithmetic (whole numbers with + and < only). The sets of j they can describe are exactly the sets that become periodic (Presburger 1929, Ginsburg and Spanier 1966; quoted from memory). ∎
+
+So for each core, "a P line for every j" is a question a finite computation can settle. The claim gives no bound on when the period starts or how long it is. It is about *one* star: with two big stars the lines are no longer fixed by boundedly many slots.
+
+**The certificate: a cloneable line.** Take a P line and a clean set D of leaves of w. If the line with D doubled is again a P line, then so is every further doubling. So one line settles j, j + |D|, j + 2|D|, …
+
+*Why.* Read the brackets from short to long and write for each how many of y, z it passes over: 0, 1 or 2. Whether the pair comes off depends only on which numbers stand next to each other or two apart. Doubling D repeats the entries of D's brackets on the spot.
+A repeat makes no new neighbours. It can only push an allowed neighbouring block "0 2" to distance two, which is forbidden, and that shows at the first doubling. Leaves of w are served by D itself, which stays clean. ∎ (for pairs that use no leaf of D; [`clonep.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/clonep.cpp) also allows such pairs, and there the later doublings were tested:
+about 560,000, none bad)
+
+**What it settled.**
+
+* Every core of "three small branches at v, at most 8 nodes together, and a star of j leaves on v or one step further" (296 families): cloneable lines at j = 6 and 7, with |D| = 1 or 2. One family, `(()(()())(()(()))(()^j))`, needs |D| = 4 for j even and has such lines at j = 6 and 8. So all 296 have a P line for every j ≥ 6.
+* This explains the flat counts of the scarcest family in §2: 2 to 5 lines at every size, never zero.
+* Three more, the ones that kill CP(5) and CP(6) below: a P line for every j ≥ 5. The thinnest is `((((())())(()^j))()()())` with 9, 15, 4, 3, 8, 4, 2, 1 lines at j = 5 to 12.
+* Attack: every core of 8 to 11 nodes with v of degree 4 or more, and 10 or 11 more leaves on any one node other than v ([`starcores.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/starcores.py)): 3,164 of 3,164 trees have a P line.
+
+**CP(b), the uniform version.** *One P line with v on slot 0 in which every node with b or more leaves, v included, has a clean set of 1 or 2 of its own leaves, and which stays a P line when all these sets are doubled together.* If CP(b) held for trees with at most b + 1 leaves per node, it would hold for all, and PD4 with it. Pairs missed, v of degree 4 or more ([`cpb.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/cpb.cpp)):
+
+| nodes | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|
+| pairs | 202 | 524 | 1,390 | 3,695 | 9,929 | 26,792 |
+| b = 3 | 1 | 3 | 5 | 11 | 15 | |
+| b = 4 | 0 | 1 | 1 | 6 | 3 | |
+| b = 5 | 0 | 0 | 0 | 0 | 0 | **3** |
+
+At 16 nodes: `(((())())(()()()()())(()()())())`, and with a star of 6 `((((())())(()()()()()()))()()())` and `(((())())(()()()()()())(()())())`, which kill b = 6 as well (all P lines checked). Clean sets of 4 repair the last two but not the first, nor the same core with a star of 7 at 18 nodes. **The number of leaves from which cloning works depends on the core.**
+On trees with two to five big stars, 17 to 31 nodes, CP(5) was found for 127 of 138, the rest undecided; on all 84 trees with 5 or 6 leaves on every leaf-bearing node to 22 nodes it holds. So several big stars do not hurt it; small unequal branches beside one star do.
+
+## 4. One step down
 
 *Claim.* v of degree 4 or more. Some P line of T loses a leaf or a true pair that does not hang on v and leaves a P line for the same v.
 
@@ -76,9 +119,9 @@ Conditions that are not enough: *v at least as large as all its neighbours* **Fa
   Without the rule ("any leaf") there are more exceptions, and in all of them the chosen leaf has no sibling.
 * The step still works inside the smaller class "P, and slot m−2 also hangs on v", to 15 nodes, with the same exceptions. Inside "P, and the shortest bracket ends in a leaf" there are more, from 9 nodes, `(()()((()))((())))`.
 
-This is one step, not a chain: the smaller P line found need not have a step of its own. Chains are §5.
+This is one step, not a chain: the smaller P line found need not have a step of its own. Chains are §6.
 
-## 4. A clone lemma for whole branches
+## 5. A clone lemma for whole branches
 
 D = all nodes of one or more whole branches of a graceful line. A bracket is **outer** if one end is in D (it ties a branch to the rest) and **inner** if both are. For a bracket B let r(B) be the number of shorter brackets with an end in D, and c(B) the number of nodes of D strictly under B.
 
@@ -106,7 +149,7 @@ The smallest example, two legs of 2 nodes on v ([`fatpic.py`](https://github.com
 * **FAT(5), a candidate:** *for v of degree 3 or more, one line in which every branch type with 5 or more copies on v has one or two copies forming an F-set.* It would bring every tree down to at most 6 equal branches on v. Seven branch types with 5 copies (to 21 nodes): all found.
   Of 51 larger mixtures 44 are found and 7 undecided after 40 s, none refuted ([`fsat.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/fsat.py), [`fchk.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/fchk.py)). With 4 copies it **Fails**: `((())(())(())(()))`, 9 nodes.
 
-## 5. What leaf and pair inserts reach (lead b)
+## 6. What leaf and pair inserts reach (lead b)
 
 Start from the single edge. At each step hang one leaf or one true pair, and every line on the way must be a P line. **v may have any degree along the way**, which is the difference from the earlier count in [`src/pdstep`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdstep/WRITEUP.md) §3. Pairs (T, v) that have a P line but are never reached ([`reach.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/reach.cpp)):
 
@@ -123,9 +166,9 @@ Start from the single edge. At each step hang one leaf or one true pair, and eve
 * Adding "glue two lines at a throat" as a move changes nothing. Allowing clean sets of 3 or 4 leaves helps: at 14 nodes the misses for v of largest degree go from 77 to 41.
 * **One line from which everything comes off, all the way down: Fails** at every degree sooner or later. First failures: degree 5 at 11 nodes, `(()()()((()))(()(())))`, 6 at 12, 7 at 13, 8 at 14 ([`level.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/level.cpp)).
 
-So an induction by leaves cannot carry a single line down in all directions. It must be allowed to choose the line after the leaf, as in §3.
+So an induction by leaves cannot carry a single line down in all directions. It must be allowed to choose the line after the leaf, as in §4.
 
-## 6. The tournament of shapes (lead a)
+## 7. The tournament of shapes (lead a)
 
 Each sentence reads: *every (T, v) has a P line with …* Exact, all trees to 15 nodes ([`feat.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdmine/feat.cpp)).
 
@@ -160,25 +203,26 @@ I do not expect the two rows with a fixed number of exceptions ("at most 2 brack
 
 Without spares there is no free leaf to take the second longest bracket, and the clean two-sided picture (v's side near, its neighbours far) blurs.
 
-## 7. What to try next
+## 8. What to try next
 
-1. **HUB3 with a shape step.** Combine leaf cloning with the loop move of [`src/pdstep`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdstep/WRITEUP.md) §1 or with §4, to reach trees with at most 4 leaves per node from smaller ones.
-2. **PD4 on two-hub trees at 35 to 60 nodes**, starting from the scarcest family. One NO there kills it; the counts say it is the place.
+1. **HUB3 with a shape step.** Combine leaf cloning with the loop move of [`src/pdstep`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdstep/WRITEUP.md) §1 or with §5, to reach trees with at most 4 leaves per node from smaller ones.
+2. **PD4 with one big star is now a finite question for each core.** Bound the period, or show that every core has a cloneable line; then only trees with two or more big stars, and thin trees, are left.
 3. **Explain X(s, j).** It is the only obstruction to the one-step claim. For j odd, and for j = 6 with 5 or more spares, the step is there.
 
-## 8. Commands
+## 9. Commands
 
-`mkdir -p out; for p in all reach level step stepchk rulechk own hub h3 fat nest feat topchk; do g++ -O3 -march=native -w -pthread -o out/$p $p.cpp; done; ./mklines.sh; pip install networkx python-sat`. `out/trees` and `out/plines` are built from [`tools/meet/referee/work_glue_B`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_glue_B), `../pdfind/beam` from `beam.cpp` there.
+`mkdir -p out; for p in all reach level step stepchk rulechk own hub h3 fat nest feat topchk cpb clonep cleanp; do g++ -O3 -march=native -w -pthread -o out/$p $p.cpp; done; ./mklines.sh; pip install networkx python-sat`. `out/trees` and `out/plines` are built from [`tools/meet/referee/work_glue_B`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_glue_B), `../pdfind/beam` from `beam.cpp` there.
 
 | Run | Gives | Time |
 |---|---|---|
 | `out/all N`, N = 3 to 15; `python3 cond.py N` | §2 table | 15: 3.5 min |
-| `out/reach N sp` (`spg` glue, `spcg` larger clean sets) | §5 table | |
-| `out/level N`; `out/step N 4` (`FILT=t`, `l`, `tl`) | §5, §3 | |
-| `./steploop.sh FILE ROUNDS SEC`, `./exactstep.sh`; `python3 ruleloop.py OUT ROUNDS SEC EXACTN FILES` | §3 at 16, 17 | 5 to 30 min |
+| `out/reach N sp` (`spg` glue, `spcg` larger clean sets) | §6 table | |
+| `out/level N`; `out/step N 4` (`FILT=t`, `l`, `tl`) | §6, §4 | |
+| `./steploop.sh FILE ROUNDS SEC`, `./exactstep.sh`; `python3 ruleloop.py OUT ROUNDS SEC EXACTN FILES` | §4 at 16, 17 | 5 to 30 min |
 | `out/hub N`; `out/h3 N`; `python3 kern.py A B > F; ./hubpar.sh F 4 -free -t 60` | §1 | 1 to 5 min |
-| `out/fat N`; `out/nest N`; `B=5 ./fpar.sh FILE 4 -b 5 -t 40`; `python3 fatpic.py` | §4 | 1 to 3 min |
-| `out/feat N`; `python3 hardlook.py FILE K` | §6 | |
+| `./cpb.sh N 4`; `./cploop.sh FILE ROUNDS SEC 5`; `./cpar.sh FILE JOBS -b 5 -t 60`; `out/lines < TREES \| out/clonep t`; `python3 starcores.py C J..` | §3 | 15: about 12 min |
+| `out/fat N`; `out/nest N`; `B=5 ./fpar.sh FILE 4 -b 5 -t 40`; `python3 fatpic.py` | §5 | 1 to 3 min |
+| `out/feat N`; `python3 hardlook.py FILE K` | §7 | |
 | `python3 mk.py` | this file from `writeup.src` | |
 
 `pd.h` is from [`src/pdstep`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdstep/WRITEUP.md); the finder and the exact search are from [`src/pdfind`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdfind/WRITEUP.md).

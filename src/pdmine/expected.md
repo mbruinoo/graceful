@@ -45,3 +45,20 @@
 21 got: 4 copies fail for three of seven branch types, 5 copies always worked, 7 larger mixtures undecided at 40 s.
 23 got: with "slot m-2 on v" no more exceptions than P alone; with "short leaf" several, from 9 nodes.
 11 got at 16: two exceptions, both X. At 17: 1,001 of 72,791 trees left open by the finder.
+26. (the five families of item 25 that needed the exact search or 3 s: exact number of good lines as the star grows) E: all stay between 1 and 20, none reaches 0 to 22 nodes; the scarcest is still item 24's.
+26 got: right (2 to 76), two flat families: item 24's and (()(()())(()(()))(()^j)) with 3 to 17.
+27. (CLEAN P line: every leaf class is served by a clean single or by a clean pair with no clean single in it, the big star by leaves of its own.  By the clone lemma one such line for a star of j leaves gives one for j + 2, j + 4, ...  For every core of item 25: is there one for j = 8 or 10 and for j = 9 or 11?) E: yes for nine cores in ten; no for item 24's family.
+27 got: better. 292 of 296 cores have a clean P line at both j = 6 and 7, item 24's family among them, which explains why it never reaches zero. Four cores have none for one or both parities up to 22 nodes.
+28. (CLONEABLE P line: a P line with a clean set D of leaves of the big star such that the line with D doubled is again a P line.  Then all further doublings are P lines too: an "02" pair stays a true pair iff no bracket of D is in one of its blocks, and that shows at the first doubling.) E: the four cores get one, with D of 1 or 2 leaves.
+28 got: right, all 296 cores, j = 6 and 7 (one family, (()(()())(()(()))(()^j)) with j even, needs D of 4 leaves, seen at j = 6, 8, 10, 12).  So each of these 296 families has a P line for every j >= 6.
+29. (CP(b): v of degree >= 4: ONE P line that can be cloned at every node with b or more leaves, v included, by a clean D of 1 or 2 of its leaves each, all at once, and stays a P line; classes under symmetries fixing v and all those nodes.  CP(b) for trees with at most b + 1 leaves per node gives PD4 for all trees.) E: b = 3 a few dozen misses at 14, b = 4 a handful, b = 5 or 6 none.
+29 got: better. All pairs to 14 nodes: b = 5, 6, 7 no miss; b = 4 misses 1 at 12, 1 at 13, 6 at 14, first (((()()()())(()))()()()) = X(3, 4); b = 3 from 11 nodes.
+30. (CP(5) at 15; and on trees with several stars of 5 or 6 leaves at v, 25 to 31 nodes, where v pinned with four stars of 3 had failed) E: no miss at 15; the four-star trees are hard to decide with a finder but none is refuted.
+30 got: no miss at 15 for b = 5, 6, 7 (b = 3: 12, b = 4: 3). Star list: 129 of 138 have a line (all lines or SAT), 9 undecided, none refuted.
+31. (CP(5) with pairs that use no leaf of a doubled set D, so that the argument for the step is complete) E: still no miss to 15.
+31 got: true for b = 5 to 14, but CP(5) FAILS at 16 nodes: (((())())(()()()()())(()()())()) (SAT NO and all 9 P lines), and two trees with a star of 6, which kill b = 6 too.
+32. (CP4(b): the same with clean sets of 1, 2 or 4 leaves.  Step: take four leaves off; clone 4, 2 or 1 times.) E: repairs all three; no miss for b = 5 to 16.
+32 got: only half. Sizes up to 4 repair the two trees with a star of 6; (((())())(()()()()())(()()())()) has no such line, nor has the same core with a star of 7 (18 nodes). So b = 5, 6, 7 all fail with sets of up to 4. The threshold depends on the core.  Each of the three cores still has a P line for every star size from 5 on.
+33. (HUB3 on all trees with 16 nodes) E: holds.
+34. (PD4 on every core of 8 to 11 nodes, v of degree 4 or more, with 10 and with 11 leaves hung on any one node other than v that has none or some leaves) E: all have a line.
+34 got: right, 3164 of 3164 trees (18 to 22 nodes); 18 entries needed the exhaustive list. The scarcest is (((())())(()()())(()^j)()) and relatives with 3 or 4 lines.
