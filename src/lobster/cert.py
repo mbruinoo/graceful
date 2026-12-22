@@ -4,7 +4,8 @@ import sys,itertools,z3,time
 from fractions import Fraction as Fr
 from math import gcd
 from multiprocessing import Pool
-NH=5
+import os
+NH=int(os.environ.get("NH","5"))
 def load(fn):
     D={}
     for l in sorted({l for f in fn.split(",") for l in open(f) if l.startswith("C ")}):
@@ -81,9 +82,22 @@ def form(cs,X):
         r.append(e==0 if k=='=' else e>=0)
         if k=='>' and d>1:r.append(e%d==0)
     return z3.And(*r)
+# BAD starts: list of (arms, ((coordinate, least, most), ...)): a ring may not stop right before such a word, and words that start so are not asked for
+import os
+BAD=eval(os.environ.get('BAD','[]')); LOOK=max([len(b[0]) for b in BAD],default=0)
+def wid(p): return len(p)+sum(x==99 for x in p)
+def badz(p,X,i):
+    """z3 condition: the word p[i:] is a bad start"""
+    o=wid(p[:i]);r=[]
+    for arms,cs in BAD:
+        if p[i:i+len(arms)]==tuple(arms): r.append(z3.And(*[X[o+j]>=lo for j,lo,hi in cs],*[X[o+j]<=hi for j,lo,hi in cs if hi is not None]))
+    return z3.Or(*r) if r else z3.BoolVal(False)
+def isbad(p,x,i=0):
+    o=wid(p[:i])
+    return any(p[i:i+len(a)]==tuple(a) and all(x[o+j]>=lo and (hi is None or x[o+j]<=hi) for j,lo,hi in cs) for a,cs in BAD)
 def solve(a):
     p,C,secs=a # C: list of (index, conds in prefix coordinates)
-    hs=[];n=len(p)+sum(x==99 for x in p);X=[z3.Int(f'k{i}') for i in range(n)];S=z3.Solver();S.set('timeout',int(secs*1000));S.add(*[x>=0 for x in X])
+    hs=[];n=len(p)+sum(x==99 for x in p);X=[z3.Int(f'k{i}') for i in range(n)];S=z3.Solver();S.set('timeout',int(secs*1000));S.add(*[x>=0 for x in X]);S.add(z3.Not(badz(p,X,0)))
     used=[];t0=time.time();C=sorted(C,key=lambda c:(-c[2],sum(c[3])))
     # full cones first, then on demand
     while True:
@@ -93,13 +107,13 @@ def solve(a):
         if r==z3.unknown:return p,hs or '?',used
         m=S.model();x=[m.eval(v,model_completion=True).as_long() for v in X]
         # walk the hole down: smaller holes are more telling
-        h=next((c for c in C if inside(c[1],x)),None)
+        h=next((c for c in C if inside(c[1],x) and not isbad(p,x,c[4])),None)
         if h is None:
             hs.append(x);S.add(z3.Or(*[a!=b for a,b in zip(X,x)]))
             if len(hs)>=NH:return p,hs,used
             S.add(z3.Or(*[a<b for a,b in zip(X,x) if b>0])) if len(hs)%2 and any(x) else None
             continue
-        used.append(h[0]);S.add(z3.Not(form(h[1],X)))
+        used.append(h[0]);S.add(z3.Not(z3.And(form(h[1],X),z3.Not(badz(p,X,h[4])))))
 def main():
     fn,R,al,out=sys.argv[1],int(sys.argv[2]),[99 if x=='m' else int(x) for x in sys.argv[3].split(',')],sys.argv[4];secs=float(sys.argv[5]) if len(sys.argv)>5 else 20
     D=load(fn);I=[];byp={}
@@ -109,7 +123,7 @@ def main():
                 I.append((l,G));byp.setdefault(p,[]).append((len(I)-1,conds(st,G),len(G),st))
     J=[]
     for p in itertools.product(al,repeat=R):
-        C=[c for r in range(1,R+1) for c in [(i,cs,g+(len(p)-r),st) for i,cs,g,st in byp.get(p[:r],[])]];J.append((p,C,secs))
+        C=[c for r in range(1,R-LOOK+1) for c in [(i,cs,g+(len(p)-r),st,r) for i,cs,g,st in byp.get(p[:r],[])]];J.append((p,C,secs))
     ok=bad=unk=0;use=set();H=[]
     with Pool(4) as P:
         for p,x,u in P.imap_unordered(solve,J):
