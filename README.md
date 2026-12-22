@@ -5783,7 +5783,7 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
 
 ## 31. Closed builds (Van Bussel's question) and the two-ended rule
 
-Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00159-8), Def. 10,
+Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00152-3), Def. 10,
 Lemma 11) builds a labeling node by node, keeping the unused labels one block and the unused bracket lengths one
 block (a *closed* partial labeling), and asks (p. 217) whether every tree has a graceful labeling reachable
 through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRITEUP.md); referees
@@ -6052,16 +6052,27 @@ Words and pictures: [`GLOSSARY.md`](GLOSSARY.md) ([root](GLOSSARY.md#root), [rea
 [comes off alone](GLOSSARY.md#comes-off-alone), [W3](GLOSSARY.md#w3), [R](GLOSSARY.md#r)). Here v is the root,
 on slot 0; T = T′ + y with y a new leaf on p.
 
-* **W3. Observation** (every tree and every v of degree ≥ 3, 5 to 15 nodes; no counterexample in sampled trees
-  to 49 nodes). *Let v have degree ≥ 3 and T not be a star at v. Then some graceful line with v on 0 has a leaf,
+* **W3. Observation** (every tree and every v of degree ≥ 3, to 21 nodes, `src/exhaust`: `out/ready W 21`; no
+  counterexample in sampled trees to 49 nodes). *Let v have degree ≥ 3 and T not be a star at v. Then some graceful line with v on 0 has a leaf,
   not on v, that comes off alone.* W3 implies the Graceful Tree Conjecture. It **Fails** at degree 2 (7 nodes).
   ![W3](figures/w3_example.png)
 * **R. Observation.** *Let v have degree ≥ 3 and p be any node other than v that is not a leaf of T′. Then some
-  graceful line of T′ with v on 0 is ready at p.* All T′ on 5 to 16 nodes; all 1,454,456 rows at 17 nodes
+  graceful line of T′ with v on 0 is ready at p.* With the exception below (R*): every row with T′ to 20 nodes (35,551,533 rows
+  at 20; `src/exhaust`: `out/ready R 21`); independently all T′ on 5 to 16 nodes and all 1,454,456 rows at 17 nodes
   (referee B); 21,148 larger cases to 110 nodes (worker); 22,802 awkward trees on 17 to 60 nodes (referee A).
   When p is a leaf of T′ it **Fails**: 10 cases with T′ ≤ 15 nodes, all with deg v = 3 and another node, not v,
   carrying two or more leaves. **R*** is R with that exception written in.
   ![R](figures/r_example.png)
+* **Root on 0. Observation** (all trees to 26 nodes; [`src/exhaust/WRITEUP.md`](src/exhaust/WRITEUP.md),
+  `out/zero 26 3 99`; not refereed, except the counts to 24 nodes, recounted independently in
+  [`oeis_recount`](tools/meet/referee/oeis_recount.md)). *Every node with 3 or more neighbours can carry 0 in a
+  graceful labelling* (1,729,924,110 pairs of tree and node at 26 nodes alone). For nodes with 1 or 2 neighbours,
+  searched in full to 25 nodes (`out/zero 25 2 2`; one neighbour follows by the leaf peel): the only nodes that
+  cannot carry 0 are those of Van Bussel's class D′ ([Discrete Math. 277 (2004)
+  193–218](https://doi.org/10.1016/S0012-365X(03)00152-3), Conjecture 6, which he checked to 14 nodes). Number of
+  trees with such a node, 15 to 25 nodes: 16, 19, 19, 26, 26, 34, 34, 39, 43, 53, 53 (extends OEIS
+  [A373721](https://oeis.org/A373721), which stops at 14). The scarcest case (v with a leaves, one bare node, then
+  a node with b > a leaves) has exactly one graceful labelling with v on 0 (argued for all sizes, one reader).
 * **Proved** (referees [`r_A`](tools/meet/referee/r_A.md), [`r_B`](tools/meet/referee/r_B.md); arguments in
   [`src/count/WRITEUP.md`](src/count/WRITEUP.md) §4 and [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md) §3, §5–§8, with
   the referees' repairs):
@@ -6246,7 +6257,13 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings).
   Literature: taken mod 2 it is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen, DMTCS 14:1 (2012)
   159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). The exact identity was
-  not found (moderate search; Rosa–Širáň 1995 not opened). It is strictly stronger than their parity property,
+  not found (moderate search). Rosa and Širáň, *Bipartite labelings of trees and the
+  gracesize*, J. Graph Theory 19 (1995) 201–215, read 22 Dec 2026 from page images: the same degree-weighted sum
+  appears inside the proof of their Theorem 7, for comets with the centre on a fixed label only; no statement for
+  general trees, nothing on which labels a chosen node can take, no wide-node bound. Closest known form: Shiue and Lu,
+  *Trees which admit no α-labelings*, Ars Combin. 103 (2012) 453–463 (read 22 Dec 2026 from its text layer, proofs
+  partly unreadable): equation (3) in the proof of their Lemma 2.3 is the same two-way count for the s shortest
+  edges of any such labelling; taken over all edges it is the balance rule, though they do not state it. It is strictly stronger than their parity property,
   first at 11 nodes (the spider with five legs of 2 nodes). Not a claim of novelty.
 * **Proved** (same referees): a root with one branch can stand on slot 0 exactly when its child can; a bare tail on
   a branch whose root cannot stand on slot 0 misses exactly the two end slots, at every size; a family with L
@@ -6256,8 +6273,16 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   nodes of the other side not joined to it and h neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1))
   (the last step is the Cauchy–Schwarz inequality). Never wrong on all 32,507 trees with 2 to 16 nodes. So a tree
   of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (Huang–Kotzig–Rosa 1982, as
-  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). The bound for k > 0 was not found (light
-  search; Shiue–Lu 2012 on trees of diameter at most six is unread). Not a claim of novelty.
+  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). Shiue and Lu 2012 credit the diameter-4 statement
+  to Rosa 1967 (their Corollary 2.1), and that is right: Rosa, *On certain valuations of the vertices of a graph*,
+  Theory of Graphs (Rome 1966), pp. 349–355 (read 22 Dec 2026 from its text layer), Theorem 2 (a tree whose
+  base is a path has an α-valuation) and Theorem 3 (no tree of diameter 4 whose base is not a path has one;
+  stated without proof) together give it. So the first source is Rosa 1967, not Huang–Kotzig–Rosa 1982. Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
+  any two of them small together: no such labelling) is a different necessary condition: it gives "a centre with
+  p legs of 2 nodes and one leg of 3 nodes has none for p ≥ 3" by hand for every p, where the wide-node bound
+  decides only from p = 6, and it forbids trees the bound cannot (five legs of 3 edges, 16 nodes). The bound for
+  k > 0 is not in their paper and was not found elsewhere (light search). Their Lemma 2.6 is a condition we did
+  not have: the s shortest edges never form two or more separate stars. Not a claim of novelty.
 * With at most 3 edges at every node, "balance allows no slot at all" is the same as the parity property of
   Brinkmann et al., at every size (argued by referee `slots_B`, Part 3; one reader, so not marked Proved; checked
   on all degree data to 35 nodes). Without the degree limit it is not: the spider with five legs of 2 nodes.

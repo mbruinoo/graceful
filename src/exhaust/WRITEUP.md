@@ -5,7 +5,7 @@
 **What was found.**
 
 1. **No counterexample to any of the three.**
-2. **Root on 0.** *Every node v of degree 3 or more, in every tree on at most 25 nodes, can carry 0 in a graceful labelling.* **Observation**, 619,019,808 pairs (tree, v) at 25 nodes alone. (§1)
+2. **Root on 0.** *Every node v of degree 3 or more, in every tree on at most 26 nodes, can carry 0 in a graceful labelling.* **Observation**, 1,729,924,110 pairs (tree, v) at 26 nodes alone. (§1)
 3. **Degree 1 and 2.** The only nodes that cannot carry 0 are the ones Van Bussel named: v between two stars, and a path hung on that v. **Observation**, all trees on at most 25 nodes. This is his Conjecture 6; the public count ([OEIS A373721](https://oeis.org/A373721)) stops at 14 nodes. When the number of edges is a prime from 5 on, *every* such pair of stars fails (**Proved**, from the divisor rule of README §29). (§2)
 4. **R\*** holds for every row with T′ on at most 20 nodes: 35,551,533 rows at 20. Before: 17. (§3)
 5. **W3** holds for every tree on at most 21 nodes and every v of degree 3 or more. Before: 15 directly, 18 by way of referee B's run of R\* at 17. (§4)
@@ -37,6 +37,7 @@
 | 23 | 79,794,407 | 0 | 2 min |
 | 24 | 221,987,348 | 0 | 7 min |
 | 25 | 619,019,808 | 0 | 22 min |
+| 26 | 1,729,924,110 | 0 | 69 min |
 
 Sizes 4 to 17 were run as well, no exception. For every pair a line was found and tested from the definition.
 
@@ -150,7 +151,7 @@ The count for all a, b that comes out of this argument agrees with a direct coun
 
 **Fewest ready lines** (R, p not a leaf): one line in `(()()[(B9)])`, `(B4[(B7)])`, `((B8)(())[()])` at 14 nodes of T′. The first two are the shape above with u = p; the third is the one-line family of [`src/w3` §5](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/WRITEUP.md). So for the proof search: v with few leaves, a bare node or a short leg, and **one big hub two steps away**.
 
-**Hard to find is something else.** The trees that cost the searcher most have two or three branch nodes above each other and small stars everywhere, such as `(((((()())B5)()))([]()())()())` at 19 nodes. They have many lines, but few of the kind the quick search tries.
+**Hard to find is something else.** The trees that cost the searcher most have two or three branch nodes above each other and small stars everywhere, such as `(((((()())B5)()))([]()())()())` at 19 nodes. They are not the scarce ones: the slowest tree for W3 at 16 nodes, `((((()())())()())(B3)()())`, has 8,978 labellings with v on 0 if symmetric copies count apart (`out/exact 20000000000 count`). It has 48 symmetries, so at least 187 different ones.
 
 ## 6. How it was done, and why to trust it
 
@@ -158,7 +159,7 @@ The count for all a, b that comes out of this argument agrees with a direct coun
 * **Quick search.** Longest edge first, always joined to what is placed. The next edge is chosen at random, leaves first; short tries, then start again. This settles nearly all.
 * **Complete search** for the rest: every edge may go anywhere. It says "no line" only when nothing is left to try. It agrees with `rows.cpp`, which goes through all labellings, on every rooted tree with 5 to 12 nodes.
 * **Every line** is tested by [`check.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/exhaust/check.cpp), which shares no code with the search. A wrong line would stop the run. None did.
-* **Not done:** no second person has read this. The lines are not stored, only the counts; a run makes the same lines again (fixed random numbers).
+* **Not done:** no second person has read this. The lines are not stored, only the counts; a run makes the same lines again (fixed random numbers). The zeros at degree 2 and in R\* rest on the complete search and, for each one, on a second method (arithmetic or `find.cpp`).
 
 ## 7. What is in print
 
@@ -179,7 +180,7 @@ The count for all a, b that comes out of this argument agrees with a direct coun
 | R\* and W3 hold | held |
 | zeros in the exception: 1 to 4 per size | 0 to 4 |
 | hardest: v of degree 3, two short legs and a big star | nearly: the big star sits behind a bare node, v has leaves |
-| 20 microseconds a tree | about 9 for root on 0 |
+| 20 microseconds a tree | about 10 for root on 0 |
 
 ## 9. Commands
 
@@ -195,5 +196,5 @@ g++ -std=c++17 -O3 -march=native -pthread -w -o out/find ../../tools/meet/refere
 
 Run times (4 cores, wall clock, partly side by side with small tests): root on 0 as in §1; degree 2: 23 nodes 3 min, 24 nodes 8 min, 25 nodes 25 min; R with T′ on 18 nodes 94 s, 19 nodes 5 min, 20 nodes 16 min; W3: 19 nodes 2 min, 20 nodes 40 s, 21 nodes 2 min.
 R to T′ = 17 and W3 to 19 nodes were run with 20 quick tries before the complete search, the rest with 60. This changes the time only.
-Where it stopped and why: the runs are still going; larger sizes will be added.
+Where it stopped and why: after about three hours, by choice, not at a wall. Each further node costs about three times as much: root on 0 at 27 nodes would take over three hours by itself, R\* at T′ = 21 about 50 minutes, W3 at 22 about 7 minutes. Degree 2 was not run at 26 nodes. The run at 26 nodes was stopped once by a time limit and went on from its checkpoint; its time is from start to end.
 Scratch store: kind `exhaust`, one row per finished size (the first 43 rows were sent twice).
