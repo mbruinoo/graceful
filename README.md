@@ -5993,13 +5993,20 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   (replayed by referee B); entering the round from the hub and closing arms at different times are missing.
 * "Two free ends" (start slot and end depth of a leafy arm chosen independently) **fails** as first worded
   (corner pairs are missing at every size); with the corners added, Observation, exact to 17 nodes.
-* Literature (referee B, moderate search; several papers blocked): Classical for bare arms (Cattell 2007 for
-  bare paths at a prescribed slot, seen through others; Shan and Zhong,
-  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 2, hanging bare paths on any node of a graceful
-  graph, opened); known also hubs with all arms but one alike (Rosa) and equal arms with 0 or 2 leaves per node
-  (Sethuraman and Jesintha, as the survey describes it). Not found: any slot for arms with leaves, and hubs
-  with unlike leafy arms; smallest tree not found, 36 nodes (three arms). Not opened and the main risk:
-  Venkatesh and Balasubramanian 2018; Guruswamy and Varadhan 2020, on joining caterpillars. Not a claim of
-  novelty.
+* Literature (referee B, then literature pass 9, [`lit9`](tools/meet/referee/lit9.md)): Classical for bare
+  limbs: a prescribed label on a bare path is Kotzig's *depth set* (1973), Cattell 2007 and Flandrin–Fournier–
+  Germa (through Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564)); hanging bare paths on any node
+  of a graceful graph, Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 2
+  (opened). Known for leafy limbs: all limbs alike but one, and two bare limbs with one caterpillar (Rosa 1967);
+  limbs of equal diameter with inner degrees of one parity (Sethuraman and Jesintha); four caterpillars of
+  equal size and about equal diameter at a common root (Barrientos and Minion 2020, seen through the survey and
+  a snippet, not opened), so consequence (1) is **partly known**. A classical route exists for three and four
+  limbs: put v on 0 in two two-limb caterpillars and glue (Huang–Kotzig–Rosa 1982); it builds the examples
+  below but no all-sizes proof that v can carry 0 was found (that is Van Bussel's conjecture for caterpillars),
+  and it stops at four limbs. Not found: any slot other than label 0 near an end for caterpillars with leaves,
+  and three or more unlike leafy limbs of any lengths. Smallest tree not found: 36 nodes (three limbs,
+  words `01010101`, `0101020`, `01020100`); 65 nodes for four limbs of equal size and unequal diameter. The two
+  papers named earlier as risks do not cover this (one is on unicyclic graphs; the other attaches copies of one
+  caterpillar); remaining risk, abstract only: Lapierre and McGuinness 2015. Not a claim of novelty.
 * Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
   in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
