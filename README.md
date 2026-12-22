@@ -5885,3 +5885,43 @@ Work: [`src/loopstep/WRITEUP.md`](src/loopstep/WRITEUP.md) §1, §2; referees
   relative read: Gnang and Wass, [arXiv:1808.05551](https://arxiv.org/abs/1808.05551) §4, which lists graceful
   graphs at edit distance one with no connectedness claim. The two-bracket statement was not found (referee B,
   moderate search); Kotzig's paper could contain it. Not a claim of novelty.
+
+## 34. The ring rule: a step that leaves the zigzag trap
+
+Work: [`src/escape/WRITEUP.md`](src/escape/WRITEUP.md) §3–§5, built on the search of
+[`src/renumber/WRITEUP.md`](src/renumber/WRITEUP.md); referees [`ring_A`](tools/meet/referee/ring_A.md),
+[`ring_B`](tools/meet/referee/ring_B.md). §32 shows that a step which inserts a leaf or a true pair and moves
+nothing else cannot reach long paths and thin spiders. Here the step may also re-number: a *3-step* changes a
+graceful line of the same tree, v kept on slot 0, by moving at most 3 brackets.
+
+* **Core and depth.** A *core* is the last m nodes of a bare leg sitting on m neighbouring slots, joined to the
+  rest by a bracket of length m, every other bracket passing over them. Its *depth* t is the number of slots
+  between the edge of the core and its first node. Depth 0 is the zigzag.
+* **Ring rule. Proved (computer-assisted: a finite table of 8 turns and 16 start towers, checked by the
+  worker's checker and by each referee's own).** Let a host have a graceful line with v on slot 0 and a throat
+  (a gap under every bracket), and let w be a node at depth t, 1 ≤ t ≤ 8, carrying a bare leg of at least
+  5, 9, 9, 11, 13, 15, 17, 19 nodes (t = 1, …, 8) in core form. Then the leg can be grown for ever by single
+  leaf inserts and 3-steps, all inside the core: after 2t + 1 leaves the longest brackets of the core form a
+  ring t, M − t + 1, t − 1, M − t + 2, …, 0 (M the top slot of the core) with a core of the same shape and
+  depth inside, and the turn repeats. Nothing outside the core is touched. The host is arbitrary: only the
+  lengths of its brackets and the throat are used (referee B).
+* From the single edge: legs a, b and legs a, b, 1 for every b = 2 to 17 and every a ≥ a₀(b), a₀ = 9, 12, 9,
+  11, 13, 15, 17, 19 for the pairs b = (2, 3), …, (16, 17). This includes legs a, 8 and a, 7, 1, the two
+  families of §32.
+* **Depth law. Proved.** Laying the longest brackets first leaves a core of depth t at depth t exactly while
+  the inner core has more than t nodes; while two legs grow, their depths together rise by one per two nodes.
+  So every turn at depth t needs at least 2t + 1 leaves, and the table's turns are the shortest possible. With
+  v kept on slot 0, a frozen leg grows for ever only at depth 0.
+* **Observation:** 0 wrong on whole lines for every b = 2 to 17 to 400 nodes, four values of b to 1,200 nodes,
+  and about 900 random hosts with legs to 200 nodes (the two referees' own checkers).
+* **Observation (2-steps):** from every core of at most 20 nodes, at every depth 1 to 19, growth by leaves and
+  2-steps stops after at most 5 leaves; paths with b = 2 to 8 started from every line on 18 nodes also stop.
+  Not proved for larger cores.
+* What it gives: a step that provably works where frozen steps provably fail, with a hypothesis of finite size
+  read off the line (the depth and one of finitely many core shapes). What it does not give: any new graceful
+  tree (paths and three-legged spiders are Classical; a host with a throat plus a leg is graceful by the gluing
+  lemma of §29). Not covered: depth 9 or more (no turn found for t = 9 to 12, undecided); one rule for all b;
+  hosts without a throat; bushy branches (no line with a core of 2 or more nodes for 292 of 1,970 rooted trees
+  on 13 nodes).
+* Attribution: the ring rule and the depth law are the escape worker's. No literature search has been made.
+  Not a claim of novelty.
