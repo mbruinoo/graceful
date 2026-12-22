@@ -275,6 +275,11 @@ A gap between two neighbouring slots that every arc passes over.
 
 ![throat](figures/gloss_throat.png)
 
+Six more on 8 nodes, three with a throat and three without. Of the 752 graceful labellings on 8 nodes, 132 have a
+throat; two trees on 8 nodes have none in any labelling (`python3 src/figs/throats.py`).
+
+![throats, with and without](figures/gloss_throats.png)
+
 ## Alpha-labelling
 
 A graceful labelling with a [throat](#throat): colour the nodes in turn, blue and yellow, and all blue numbers are smaller
