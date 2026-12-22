@@ -91,6 +91,7 @@ Negative results are kept, not deleted (README §7).
 brackets at position 1) · *staircase* · *growth placement* (longest-first,
 one fresh vertex per bracket) · *anchor* (a vertex that can carry label 1 in
 a growth placement) · *island* (connected component of the slide graph; in §11 also a block of used labels between the two end blocks) · *run* (maximal interval of unused labels) · *clean cut*, *gap split* (§9–10) · *deal*, *zigzag deal* (§12–13: spiders with the centre at label 0) · *outer bracket* (§27: the longest bracket, joining the two end dots; every build can be done inside it).
+*spans* (the author's verb, 22 Dec 2026: "the edge spans 3" means its arc has length 3; say an arc *passes over* a slot or node strictly between its ends, so an edge that spans 3 passes over 2 slots) · *arc* (an edge drawn to scale above the line; "bracket" is the older word).
 Use "spider" in mathematical text; "starfish" is the author's name for it.
 Shape words (§34–35 and later; agreed with the author, 22 Dec 2026): *spine* (a path taken as the backbone; the
 literature's word for caterpillars and lobsters) · *branch* (a piece of tree hanging at a node; use this, not
