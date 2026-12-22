@@ -8,7 +8,7 @@
 2. A slightly looser rule has no exception so far. **Two-ended rule (TE):** *start with v on label 0; each step adds one
    node whose bracket is the longest or the shortest one left; the unused labels never form more than two blocks. Every
    node v of degree 3 or more, in every tree, can start such a build.* **Observation** for every such (tree, node) pair
-   on n ≤ 17 (183,290 pairs at 17), and for every node of *largest* degree on n ≤ 20 (823,065 trees at 20). It would
+   on n ≤ 18 (all 123,867 trees at 18), and for every node of *largest* degree on n ≤ 20 (823,065 trees at 20). It would
    imply the conjecture. The step from one tree to the next is not proved (§4).
 3. The part of a closed build that uses only Van Bussel's two special labels x and y is a machine with two stacks in
    which the size of the tree never appears. Every stage of it is a graceful line, and every node comes off again. It
@@ -108,7 +108,7 @@ No characterisation of the failures was found; it was not pursued once TE appear
 
 | test | result |
 |---|---|
-| all trees, every node of degree ≥ 3 | 0 failures, n = 10 to 17 |
+| all trees, every node of degree ≥ 3 | 0 failures, n = 10 to 18 |
 | all trees, every node of largest degree | 0 failures except two nodes of the 16-node path, n = 11 to 20 |
 | 48 killer trees of [`universal.py`](../mine/universal.py), to 60 nodes, all 74 nodes of degree ≥ 3 | 74 |
 | 67 symmetric trees that broke two-run growth or need three runs (`fam.py`), to 94 nodes | 132 of 136, 4 undecided |
@@ -198,6 +198,7 @@ grep -h ^0 out/a1[678] | sed 's/^0 [0-9]* //;s/ |.*//' > out/kill      # after n
 MODE=b ./scan.sh out/kill out/kb; MODE=c CAT=6 FIRST=1 ./scan.sh out/kill out/kc
 export MODE=d BX=2 BY=1 RND=1 RST=30 MAXST=1500                       # TE (BX=1 BY=2: the other tight form)
 ROOTS=3 SHOW=1 ./scan.sh out/t16 out/s16; python3 check.py 2 1 < out/s16
+ROOTS=3 OUT=out/dq ./deep.sh 18 3 0 1 2                                # every node of degree 3 or more, a few minutes
 ROOTS=max RST=40 OUT=out/deep ./deep.sh 20 3 0 1 2                    # tens of minutes on 3 cores
 ROOTS=all RST=40 ./scan.sh out/t13 out/x13; python3 degs.py out/x13; python3 zero.py out/x13
 PEEL=1 RST=100 MAXST=3000 ROOTS=3 ./scan.sh out/t12 out/pe12           # §4, last node comes off
