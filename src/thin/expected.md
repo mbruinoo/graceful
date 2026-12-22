@@ -124,3 +124,9 @@ Step: some P line of (T, v) minus a leaf y not on v (alone, or a true pair, neit
 as for the two-spare form (exceptions at 13 there).
 (E25 result: as expected. Without a step: 0, 0, 1, 1, 3, 4, 4, 3 pairs at 6, 8, 9, 10, 11, 12, 13, 14 dots (145 pairs at 10, 4,857 at 14). Where v has degree above all others the spare step, a leaf on the far end,
 replaces it (T minus a spare has P, so T has). What is left: 1, 0, 2, 2, 3, 0 pairs at 9 to 14 dots, five of the eight are paths.)
+
+## E26. Asked by the helm: UL with a leaf on the end, rest graceful; and the two-end version
+A leaf l on the end strips off, so UL-leaf for T is: some leaf l, with neighbour p, has P(T - l, p). Expected: no failure to 15 dots; the leaf hangs on a dot of large degree.
+Two ends: v of largest degree on slot 0 and a given neighbour u on the last slot, one P line. Expected: fails for some u in many trees; some u always works (that is PD); a rule for u (the neighbour with the largest branch) fails by 12 dots.
+(E26 result: some leaf: no failure, all trees on 5 to 15 dots, and at scale every tree tried has one. Wrong about the reason: a leaf on the dot of largest degree among those with leaves fails once, at 9 dots; the tip of a longest bare leg fails from 8 dots on.
+Two ends: as expected for a given u (10 of 63 at 8 dots) and for the largest branch, which fails already at 6 dots, not 12. The smallest branch, not expected, misses only 3, 1, 1, 1, 1 pairs at 9 to 13 dots.)

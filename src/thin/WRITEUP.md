@@ -14,6 +14,9 @@
    its spares have no line, all other 20 roots do (§1).
 6. **A new move does not repair class A.** Two consecutive dots of a path at once moves the first two-spare, two-leg tree without a line from 23 to 26 dots, no further (§1).
 
+7. **UL with a leaf on the end, rest only graceful, survives everything tried.** *Every tree has a leaf l and a graceful line with l on the end from which every other leaf comes off.* **Observation**, all trees on 5 to 15 dots (7,741 at 15); at scale a good leaf was found for every one of 132 trees,
+   thin spiders at 100 dots included. The buildable version **fails** at 31 dots. No rule tried for *which* leaf holds; the best, a leaf on the leaf-bearing dot of largest degree, misses one tree, at 9 dots (§4b).
+
 **Argued** (written here, not refereed): §2, and the short remarks marked so. **Only checked**: everything else. No literature search was made for PD or for the leaf part of the gluing lemma; no claim of novelty.
 Related work in the notebook, found in parallel: the "form (c)" of [`src/bigpar`](../bigpar) (v with two spares, rest only graceful) is the statement Ug of §3, and [`src/f2`](../f2/WRITEUP.md) §8 has the first graceful-rest lines of the 22- and 23-dot trees and the hypothesis UL (some *leaf* on the end).
 Expected results, written first and often wrong, are in [`expected.md`](expected.md); kills in [`kills.txt`](kills.txt).
@@ -118,6 +121,49 @@ Every line counted in the large runs, and one line for every pair at 12, 14, 15 
 
 **Rules for v that fail** (P asked): a centroid dot (10 dots, `((())(()())(()()()))`); a dot with one spare (8), with two spares (13); degree one less than the largest (6).
 
+## 4b. A leaf on the end, and both ends given
+
+**UL-leaf.** *Some leaf l can stand on the end of a graceful line from which every other leaf, up to symmetry, comes off, alone or in a true pair, leaving a graceful line.* The end leaf strips off, so this says: some leaf l with neighbour p has P(T − l, p). The hypothesis is `src/f2`'s; here the rest is only asked to be graceful.
+
+*All trees* (`ulleaf.py`, `legrule.py`; number of trees where the rule fails):
+
+| dots | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|
+| **some leaf** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| some leaf on the leaf-bearing dot of largest degree | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| some end of a longest path | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| some tip of a longest bare leg | 0 | 1 | 1 | 3 | 5 | 12 | 14 | 30 | 37 |
+| every leaf | 1 | 1 | 5 | 6 | 13 | 16 | 33 | 41 | 77 |
+
+The one exception to the second rule is `1-0 1-2 1-3 0-4 0-7 4-5 4-6 7-8`.
+
+*At scale* (`ulbig.py`, every leaf class tried; "not found" is undecided, not refuted):
+
+| trees | with a good leaf | tip of a longest bare leg | other leaves |
+|---|---|---|---|
+| killer trees to 60 dots | 48 of 48 | 47 of 51 | 32 of 34 |
+| three-legged spiders, 50 dots | 12 of 12 | 12 of 12 | 22 of 22 |
+| three-legged spiders, 100 dots | 12 of 12 | 12 of 12 | 21 of 23 |
+| random thin, 30 dots, 6 leaves | 12 of 12 | 13 of 13 | 48 of 52 |
+| random thin, 50 dots, 4 leaves | 12 of 12 | 12 of 12 | 27 of 31 |
+| random thin, 50 dots, 6 leaves | 12 of 12, one after 7 s a leaf | 10 of 14 | 21 of 56 |
+| random, 30 dots, up to 7 leaf classes | 12 of 12 | 15 of 22 | 40 of 75 |
+| random, largest degree 5, 30 dots | 12 of 12, four after more time | 6 of 22 | 20 of 92 |
+
+So on thin trees the tip of the longest leg is the leaf to try first, although as a rule it fails on small trees.
+
+UL-leaf and PD are different statements: PD names the dot, UL-leaf leaves the choice open. PD is the one with a rule for the end dot that has no exception so far.
+
+**Both ends given.** On a graceful line the longest bracket joins the two end dots, so the far end of a PD line is always a neighbour u of v, and "some u works" *is* PD. Which u (`ug2.cpp`, exact, rest graceful; pairs (T, v) where every such u fails):
+
+| dots | 6 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|
+| pairs | 7 | 29 | 63 | 145 | 338 | 811 | 1,970 |
+| u with a largest branch | 3 | 9 | 3 | 23 | 9 | 49 | 15 |
+| u with a smallest branch | 0 | 0 | 3 | 1 | 1 | 1 | 1 |
+
+A given u **fails** from 6 dots on; the smallest branch **fails** at 9, on the path `((())(((((()))))))` with v the third dot and on two more pairs, and misses one pair per size after that to 13. The two-end version with the rest *buildable* was not run as a rule of its own; §1 has the class A counts per outer bracket.
+
 ## 5. How PD could join the bushy side
 
 * **Twin leaves.** The sibling and clone lemmas (README §28, §29) need only graceful lines, so they apply to P lines as they stand: a leaf added beside a leaf that comes off alone, or a clean pair doubled. Conditions on true pairs are as stated there. Adding a leaf elsewhere than on v can make another dot the largest; then the claim at v is not needed any more.
@@ -133,7 +179,7 @@ Every line counted in the large runs, and one line for every pair at 12, 14, 15 
 ```sh
 pip install networkx; mkdir -p out; export SPARES=1
 g++ -O2 -w -pthread -o fam32 ../bigpar/fam32.cpp; python3 mkp.py; python3 mkparg.py
-for p in ends ustar ug alp step rug famp parg; do g++ -O3 -march=native -w -pthread -o $p $p.cpp; done
+for p in ends ustar ug ug2 alp step rug famp parg; do g++ -O3 -march=native -w -pthread -o $p $p.cpp; done
 for n in $(seq 5 18); do python3 ../gentrees.py $n | awk '{for(i=1;i<NF;i+=2)printf "%s-%s ",$i,$(i+1); print ""}' > out/trees$n.txt; done
 for n in 8 10 11 12; do ./sweep.sh $n; done; python3 cmp.py 11                 # §1: class A, all roots; ends.cpp against fam32
 ./cent.sh 14; python3 sp3.py 32 | python3 cbr.py > out/s; ./ends < out/s > out/s.res; python3 tot.py out/s out/s.res          # centroid rule
@@ -151,6 +197,9 @@ python3 ../mine/universal.py 60 | cut -f3 | python3 maxroot.py | cut -f1 > out/k
 python3 s3.py; ./hunt.sh out/s3_100.txt 20 1; python3 shapes.py sub 30 12 7 > out/b.txt; ./hunt.sh out/b.txt 6 1 2
 python3 thin.py 50 12 1 6 | python3 maxroot.py | sort -u -k2,2n | cut -f1 > out/tD.txt; ./hunt.sh out/tD.txt 8 1 2
 python3 rootline.py < out/legs.txt | OUTF=out/L ./parg 30 1; python3 pchk.py out/L   # second search
+for n in 6 8 9 10 11 12 13; do ./ug2 < out/pd$n.txt | python3 two.py; done       # §4b
+python3 ulleaf.py 15; python3 legrule.py 15                                      # reads out/hh14 of tables.sh; same for smaller N
+python3 ulbig.py out/s3_100.txt 1.2; python3 tochk.py < out/ulbig.r | python3 pchk.py /dev/stdin   # other files as in §4 (out/kill.txt, out/b.txt, out/tD.txt)
 FIRST=1 ./step < out/pd14.txt                                                   # §5
 ```
 
