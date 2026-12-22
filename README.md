@@ -6097,6 +6097,30 @@ on slot 0; T = T′ + y with y a new leaf on p.
   14,663 steps toward random trees of up to 103 nodes. "Tips last" **Fails** at 9 nodes. **Fails** as worded in
   the write-up: "doubling a leg of 2 in place fails for every k ≥ 2" (6-node counterexample found by both
   referees), so that route to many short legs is not closed.
+* **Many short legs on one node. Proved** (referees [`tips_A`](tools/meet/referee/tips_A.md),
+  [`tips_B`](tools/meet/referee/tips_B.md); [`src/tips/WRITEUP.md`](src/tips/WRITEUP.md) §1–3 with their repairs;
+  ![nested pairs](figures/gloss_short_legs.png)). Let H have an α-labelling with v on 0 and let q be next to,
+  or one slot from, the gap with every arc above it.
+  * Nest: any number K ≥ 1 of legs of 2 nodes can be hung on q, v staying on 0 (nested pairs; even lengths
+    from q, odd lengths inside the pairs). By hand. Referees ran K to 800 and to 1,500.
+  * Pair swap: a legs of 2 nodes and b legs of 3 nodes fit when a ≥ 7b/2 + 22 (referee A's argument gives
+    7b/2 + 13). The bound limits the rule only: every (a, b) with 2a + 3b ≤ 17 has a filling.
+  * A tip of H other than q that comes off alone still does after the legs go in, exactly when it is not
+    strictly between q and that gap.
+  * Statement (B) below for infinite families: v with leaves, a path of m nodes to q, K legs of 2 nodes on q,
+    and on v one leg of 2 nodes (all m except 2, 3, 6) or of 3 nodes (all m except 1, 2, 5): by hand plus six
+    printed diagrams. With legs 5 and 3, 7 and 3, 3 and 3, or one leg of 4 to 10 nodes: **computer-assisted**
+    (tables for depth 2 and 3 checked by both referees for all K). The excluded m are limits of the method;
+    all 20 have a labelling by search for K ≤ 10.
+  * Literature (referee B, moderate search): as statements "this tree is graceful" every one of these families
+    is **Classical** (gluing, Huang–Kotzig–Rosa 1982, with Rosa's caterpillar labellings; the referee rebuilt
+    7,527 of the trees that way). The nested pairs at depth 0 are in print: Shan and Zhong,
+    [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), proof of Theorem 4. Not found: the nest at depth 1,
+    the pair swap, and any statement about a tip coming off alone with v on 0. Unread risk: Dumas, aiXiv
+    2612.03218. Not a claim of novelty.
+  * Not reached: v with no bare leg when 3 does not divide 2K + 2t + 1; trees with no crowded node; q deeper
+    than 3 without a table. The worker's builder made 45 of 100 random trees with one crowded node at 50 nodes
+    and 54 of 100 at 100 nodes.
 * **What is missing for a proof:** (A) R for a leaf added at a node that keeps another branch; (B) every tree
   with deg v ≥ 3 whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
   alone. Referee B looked for a closed stronger statement to carry an induction and found none: R* plus a
