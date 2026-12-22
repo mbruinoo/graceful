@@ -5758,5 +5758,9 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
   cycles of length only 2 or 3, and neither argument reaches them.
 * Attribution: the loop move and C5 are the PD-step worker's; the failure, the identity and the bounds are the
   referees'. Literature pass of 22 Dec 2026 (ledger row 103, moderate): the loop move was not found; Gnang's
-  Composition Lemma is the closest relative. The identity in (B) has not been searched for. Not a claim of
-  novelty.
+  Composition Lemma is the closest relative. The identity in (B) is elementary: with x_u = f(u) − N/2,
+  (x_u + x_w)² = 2x_u² + 2x_w² − (x_u − x_w)²; sum over brackets, use Σ (x_u − x_w)² = Σ k² (graceful) and
+  Σ x_u² = N(N+1)(N+2)/12 (each label once). It holds for any graceful graph and was not found written down
+  (ledger rows 106, 108; not in Vietri, Util. Math. 89 (2012) 275–287, whose conditions are mod 2; his
+  Australas. J. Combin. 73 (2019) 261–273 not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
+  a claim of novelty.
