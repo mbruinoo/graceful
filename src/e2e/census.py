@@ -47,11 +47,11 @@ def report(D):
         ok=[d for d in l if d['r']=='ok'];C=Counter(d['cls'] for d in l if d['r']!='ok')
         print('%-12s %4d %6d %8.1f %8.1f  %s   (%.1fs)'%(k,n,len(l),100*sum(d['passes']==1 for d in ok)/len(l),100*len(ok)/len(l),dict(C.most_common()),sum(d['sec'] for d in l)/len(l)))
 if __name__=='__main__':
-    a=sys.argv;strict='strict' in a
+    a=sys.argv;St.usetail='notail' not in a;St.grant=next((x[6:] for x in a if x.startswith('grant=')),'');St.usepairs='nopair' not in a;strict='strict' in a
     if a[1]=='all':
-        cap,R=int(a[3]),int(a[4]);J=[('all',c,None,0,R,cap,strict,1,None) for c in alltrees(int(a[2]))];tag='all%s_%d%s'%(a[2],cap,'s'*strict)
+        cap,R=int(a[3]),int(a[4]);J=[('all',c,None,0,R,cap,strict,1,None) for c in alltrees(int(a[2]))];tag='all%s_%d%s%s'%(a[2],cap,'s'*strict,'_nt'*(not St.usetail)+('_g'+St.grant if St.grant else ''))
     else:
-        n,cnt,cap,R=map(int,a[2:6]);ks=[x for x in a[6:] if x in KINDS] or KINDS;J=[];tag='rnd%d_%d%s'%(n,cap,'s'*strict)
+        n,cnt,cap,R=map(int,a[2:6]);ks=[x for x in a[6:] if x in KINDS] or KINDS;J=[];tag='rnd%d_%d%s%s'%(n,cap,'s'*strict,'_nt'*(not St.usetail)+('_g'+St.grant if St.grant else ''))
         for k in ks:
             r=random.Random(k+str(n))
             for i in range(cnt): A,v=gen(k,n,r);J.append((k,None,A,v,R,cap,strict,i,float(next((x[3:] for x in a if x.startswith('tl=')),20))))

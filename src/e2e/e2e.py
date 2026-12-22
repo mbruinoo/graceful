@@ -82,12 +82,13 @@ def check(T,order):
     for i,u in enumerate(order): p[u]=i
     return sorted(abs(p[a]-p[b]) for a,b in T.edges)==list(range(1,n))
 class St:
+    usetail=True;usepairs=True;reach=0;grant='';fake=False      # grant: letters of lemmas taken for granted (census only, nothing is built): A leaf, L bare leg, S any slot
     """one pass"""
     def __init__(s,T,rng,cap=12,strict=False,first=False):
         s.T=T;s.r=rng;s.cap=cap;s.strict=strict;s.first=first;s.S=[[T.v],[]];s.line=None
         s.pb={T.v:list(T.br[T.v])} if T.br[T.v] else {};s.pl={};s.use=Counter();s.E=[]
         s.lam=1.5 if first else rng.choice([.7,1,1.5,2,3]);s.eager=first or rng.random()<.5;s.temp=0 if first else rng.choice([0,1,3])
-        s.nc=6 if first else rng.choice([4,8,12]);s.placed=1
+        s.vin=set();s.gs='S' in s.grant and (first or rng.random()<.7);s.nc=6 if first else rng.choice([4,8,12]);s.placed=1
     def where(s,q):
         for i in (0,1):
             if q in s.S[i]: j=s.S[i].index(q);return i,len(s.S[i])-1-j
@@ -215,9 +216,11 @@ class St:
             return max(m,0 if T.br[u] else 1)
         tot=sum(T.size[b] for b in bs)
         size=s.cap if not al or s.first else r.choice([s.cap,s.cap,r.randint(1,s.cap)])
-        g=s.grow(q,bs,size,lv)
+        vl=[w for w in T.lv[q] if w not in s.vin] if q==T.v else []      # leaves of v: free at the far end, but some may be wanted inside
+        vl=vl[:0 if not vl or (s.first and al) else (99 if full else (0 if s.first else r.choice([0,1,1,2])))][:max(0,size-len(bs))]
+        g=s.grow(q,bs,size-len(vl),lv)
         if not g: return None
-        N,left,rest=g
+        N,left,rest=g;N=N+vl
         ix={q:0};
         for j,u in enumerate(N): ix[u]=j+1
         inner=[u for u in N if T.ch[u]]
@@ -243,7 +246,7 @@ class St:
         s.S[i]+=[u for _,u in sorted(near)];s.S[1-i]+=[u for _,u in sorted(far,reverse=True)]
         s.note(q,N,left,rest,bs)
     def note(s,q,N,left,rest,bs):
-        s.E+=[(s.T.par[u],u) for u in N];s.placed+=len(N)
+        s.E+=[(s.T.par[u],u) for u in N];s.placed+=len(N);s.vin|={u for u in N if s.T.par[u]==s.T.v}
         l=[b for b in s.pb[q] if b not in bs]
         if l: s.pb[q]=l
         else: del s.pb[q]
@@ -274,6 +277,10 @@ class St:
         """rules for all sizes that keep the throat: any-slot arms, Theorem 4"""
         T=s.T;i,t=s.where(q);r=[]
         for b in s.pb[q]:
+            if s.gs and T.size[b]>s.cap and T.far[b]>t:      # granted: the whole branch goes in, its root with t slots behind it, all its leaves with it
+                N=[b]
+                for u in N: N+=T.ch[u]
+                far=[u for u in N[1:] if T.col[u]==T.col[b]];near=[u for u in N if T.col[u]!=T.col[b]];r.append(('arm',N,near,far[:t]+[b]+far[t:],[b],{},{},1))
             w=T.halfcomb(b)
             if w and T.size[b]>s.cap:
                 w2=[k if k<=2 else 2-k%2 for k in w];a=arm(''.join(map(str,w2)),t)
@@ -323,10 +330,30 @@ class St:
                         u=by[len(l)].pop()
                         for x in l: new[x-t-1]=u;u=(T.ch[u] or [None])[0]
                     s.use['nest']+=1
+            if new is None and s.gs and len(pb)==1 and T.size[pb[0]]>max(t,s.cap):
+                N=[pb[0]]
+                for u in N: N+=T.ch[u]
+                m=len(N);new=N[1:];new.insert(m-1-t,N[0]);s.fake=True
             if new is None: return False
             N=new;left={};rest={};bs=pb
         a,b=s.S[i],s.S[1-i];o=a+new+b[::-1];s.line=o if i==0 else o[::-1];s.note(q,N,{},rest,list(bs));return True
+    def tail(s,o):
+        """what is left goes in node by node at sorted gaps, or two at a time"""
+        T=s.T;n=T.n;out=(I*n)();c=I(0);s.before=len(o)
+        if s.fake or n-len(o)>40: return False
+        k=L_.tail(n,(I*n)(*T.par),(I*len(o))(*o),len(o),3 if s.first or n>120 else 12 if n<80 else 5,s.r.randint(1,10**8),1 if s.usepairs else 0,out,ctypes.byref(c))
+        if k==n: s.line=list(out);s.use['tail']+=1;s.use.update({'tail pair':1} if c.value else {});s.late=n-len(o);return True
+        s.reach=k;return False
     def run(s):
+        r=s.run_()
+        if r!='ok' and s.grant:
+            if r=='leaf' and 'A' in s.grant: s.fake=True;return 'ok'
+            if r=='branch' and 'L' in s.grant and all(s.T.halfcomb(b) and not any(s.T.halfcomb(b)) for l in s.pb.values() for b in l) and (not s.pl or 'A' in s.grant or s.leaves(s.line or s.S[0]+s.S[1][::-1])): s.fake=True;return 'ok'
+        if r!='ok' and s.usetail:
+            o=s.line or s.S[0]+s.S[1][::-1]
+            if s.tail(o): assert check(s.T,s.line),'WRONG LINE';return 'ok'
+        return r
+    def run_(s):
         T=s.T
         while s.pb:
             s.midleaves()
@@ -354,11 +381,12 @@ class St:
             _,_,c,q=min(C)
             if c[0] in('arm','thm4'):
                 i,_=s.where(q);s.S[i]+=c[2];s.S[1-i]+=c[3];s.note(q,c[1],c[5],{k:v for k,v in c[6].items() if v},c[4]);s.use[c[0]]+=1
+                if len(c)==8 and c[0]=='arm': s.fake=True;k=len(c[1]);s.E=s.E[:-k]+[(q,c[4][0])]
             else: s.commit(c,q,1);s.use['fill']+=1
         o=s.line or s.S[0]+s.S[1][::-1]
         if not s.leaves(o): s.line=o;return 'leaf'
-        k=[w for w in T.lv[T.v]];o+=k;s.line=o             # leaves on v at the far end
-        assert check(T,o),'WRONG LINE';return 'ok'
+        k=[w for w in T.lv[T.v] if w not in s.vin];o+=k;s.line=o             # leaves on v at the far end
+        assert s.fake or check(T,o),'WRONG LINE';return 'ok'
 def solve(adj,v,R=10,cap=12,strict=False,seed=1,tl=None):
     """returns (result, number of passes used, the best pass)"""
     import time
