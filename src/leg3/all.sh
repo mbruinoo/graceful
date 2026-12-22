@@ -1,0 +1,3 @@
+# every (T' size, leg) whose table fits in 15 nodes, four at a time; then totals.   sh all.sh
+for r in 3 4 5 6 7; do n=5; while [ $((n+r)) -le 15 ]; do echo $n $r; n=$((n+1)); done; done | sort -rn | xargs -P 4 -L1 sh -c 'python3 legs.py $0 $1 > out/l_$0_$1'
+cat out/l_* | awk '{r=$4;d=$7;match($0,/cases [0-9]+/);c=substr($0,RSTART+6,RLENGTH-6);match($0,/R drops [0-9]+/);a=substr($0,RSTART+8,RLENGTH-8);match($0,/I drops [0-9]+/);i=substr($0,RSTART+8,RLENGTH-8);match($0,/to zero [0-9]+/);z=substr($0,RSTART+8,RLENGTH-8);k=r" "d;C[k]+=c;A[k]+=a;I[k]+=i;Z[k]+=z}END{for(k in C){split(k,b," ");print "leg",b[1],"deg v",b[2],"cases",C[k],"R drops",A[k],"I drops",I[k],"positive to zero",Z[k]}}' | sort -V
