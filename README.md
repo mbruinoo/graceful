@@ -6083,7 +6083,7 @@ on slot 0; T = T′ + y with y a new leaf on p.
   an **Observation**: every tree with deg v ≥ 3 to 16 nodes; 14,663 steps toward random trees of up to 103
   nodes. "Tips last" **Fails** at 9 nodes.
 * **What is missing for a proof:** (A) R for a leaf added at a node that keeps another branch; (B) every tree
-  whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
+  with deg v ≥ 3 whose leaves off v all sit on nodes of degree 2, other than a star, has a line in which some tip comes off
   alone. Referee B looked for a closed stronger statement to carry an induction and found none: R* plus a
   throat Fails at 6 nodes; one line ready at every inner node, at 7; a ready line from which any other leaf
   comes off alone, at 11 nodes, tree `((()()())(())[(()())])`, so no one-leaf-at-a-time induction reaches that
