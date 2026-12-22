@@ -5993,13 +5993,53 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   (replayed by referee B); entering the round from the hub and closing arms at different times are missing.
 * "Two free ends" (start slot and end depth of a leafy arm chosen independently) **fails** as first worded
   (corner pairs are missing at every size); with the corners added, Observation, exact to 17 nodes.
-* Literature (referee B, moderate search; several papers blocked): Classical for bare arms (Cattell 2007 for
-  bare paths at a prescribed slot, seen through others; Shan and Zhong,
-  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 2, hanging bare paths on any node of a graceful
-  graph, opened); known also hubs with all arms but one alike (Rosa) and equal arms with 0 or 2 leaves per node
-  (Sethuraman and Jesintha, as the survey describes it). Not found: any slot for arms with leaves, and hubs
-  with unlike leafy arms; smallest tree not found, 36 nodes (three arms). Not opened and the main risk:
-  Venkatesh and Balasubramanian 2018; Guruswamy and Varadhan 2020, on joining caterpillars. Not a claim of
-  novelty.
+* Literature (referee B, then literature pass 9, [`lit9`](tools/meet/referee/lit9.md)): Classical for bare
+  limbs: a prescribed label on a bare path is Kotzig's *depth set* (1973), Cattell 2007 and Flandrin–Fournier–
+  Germa (through Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564)); hanging bare paths on any node
+  of a graceful graph, Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 2
+  (opened). Known for leafy limbs: all limbs alike but one, and two bare limbs with one caterpillar (Rosa 1967);
+  limbs of equal diameter with inner degrees of one parity (Sethuraman and Jesintha); four caterpillars of
+  equal size and about equal diameter at a common root (Barrientos and Minion 2020, seen through the survey and
+  a snippet, not opened), so consequence (1) is **partly known**. A classical route exists for three and four
+  limbs: put v on 0 in two two-limb caterpillars and glue (Huang–Kotzig–Rosa 1982); it builds the examples
+  below but no all-sizes proof that v can carry 0 was found (that is Van Bussel's conjecture for caterpillars),
+  and it stops at four limbs. Not found: any slot other than label 0 near an end for caterpillars with leaves,
+  and three or more unlike leafy limbs of any lengths. Smallest tree not found: 36 nodes (three limbs,
+  words `01010101`, `0101020`, `01020100`); 65 nodes for four limbs of equal size and unequal diameter. The two
+  papers named earlier as risks do not cover this (one is on unicyclic graphs; the other attaches copies of one
+  caterpillar); remaining risk, abstract only: Lapierre and McGuinness 2015. Not a claim of novelty.
 * Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
   in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
+
+## 37. One bracket at a time: the last third is a sort
+
+**Theorem (Proved; referees [`stair_A`](tools/meet/referee/stair_A.md), [`stair_B`](tools/meet/referee/stair_B.md)).**
+Take a graceful line on slots 0..N in which the brackets N, …, λ + 1 form a staircase, leaving λ free slots in a
+row with L outer slots to their left and R to their right. A *jump* lifts one bracket and puts it down at the same
+length, a tree before and after ([picture](figures/gloss_staircase.png)).
+
+* (a) If R ≥ λ (or L ≥ λ), any two fillings of the free slots are joined by jumps of brackets of length at most λ.
+* (b) If the larger side has at least λ − 1 slots, every filling reaches one from which λ continues the staircase.
+  This always holds when λ ≤ (N + 4)/3. Hence from such a line, jumps alone reach the star.
+
+Argument in [`src/stairstep/WRITEUP.md`](src/stairstep/WRITEUP.md) §2: every inner bracket can be pushed to the
+right until each free slot owns one bracket; such fillings are words; two jumps trade neighbouring letters; sort.
+Repair from referee A: for λ = N there are no margins and nothing to do.
+
+* This concerns Kotzig's conjecture (§3, §33), not the Graceful Tree Conjecture. Kotzig's conjecture stays a
+  **Conjecture**: open for (N + 4)/3 < λ ≤ N − 2 with both sides at most λ − 2. Alone the theorem settles all
+  lines only to 6 nodes.
+* The bound is exact for the argument, not known to be for the statement: the procedure first breaks at N = 7,
+  λ = 4, two slots each side, where all fillings are still joined (referee A).
+* Referees' own checks, every jump tested from the definition, 0 wrong: every eligible line for N ≤ 15
+  (8,029,440 lines at 16 nodes; referee A); every eligible line to 13 nodes and 1,356 random lines to 200 nodes
+  (referee B).
+* Open range, Observation (referee B): every box tried is joined, to λ = 11 with (L, R) = (1, 2), 36.8 million
+  trees. Trading words alone Fails at R = λ/2 (smallest: λ = 8, R = 4, owners 4 8 3 7 6 2 5 1).
+* Two reductions, argued and checked by referee A: either of the write-up's Claim E′ or Claim X gives Kotzig's
+  conjecture. Neither claim is proved.
+* Unrefereed additions by the referees: seven trades with lengths 1 and 2 swap neighbouring longer lengths
+  (O(N³) jumps to the star); Claim X needed only for boxes (λ; 1, 2) and (λ; 0, 2); the *stuck swap* as exactly
+  what separates Kotzig's statement from the two-bracket theorem of §33.
+* Literature: one web search by the worker found no statement of the theorem; Kotzig 1984 unopened. Not a claim
+  of novelty.

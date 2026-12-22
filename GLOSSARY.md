@@ -97,3 +97,25 @@ root, that comes off alone. Picture under [Graceful numbering](#graceful-numberi
 Candidate. Take any branch node as root and any inner node p. Then some graceful numbering with the root on 0 is
 ready for a new leaf at p. Picture under [Ready](#ready). Status and evidence:
 [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
+
+## Staircase
+
+A graceful numbering in which, going from each arc to the next shorter one, the left end stays put or steps one
+slot to the right; the longest arc starts at 0. The arcs nest like steps. The trees drawn this way are exactly the
+[caterpillars](#caterpillar) (Classical, Rosa 1967; README §2). The star is the simplest staircase.
+
+![star, staircase, one jump](figures/gloss_staircase.png)
+
+Four staircases and the caterpillar each one draws. Each "stay" gives a node one more leaf; each "step" moves the
+spine on. The literature has no single word for this: it is the classical caterpillar labelling, a special
+α-labelling.
+
+![four staircases](figures/gloss_staircases.png)
+
+## Jump
+
+Lift one arc and put it down somewhere else at the same length, so that the picture is a tree before and after
+(right-hand panel under [Staircase](#staircase)). Kotzig's conjecture asks whether jumps connect all graceful
+numberings on the same slots; README §33 proves it when two arcs may move at once. Status of the one-arc case:
+open; [`src/stairstep/WRITEUP.md`](src/stairstep/WRITEUP.md) settles it when the long arcs already form a staircase
+and there is room on one side.
