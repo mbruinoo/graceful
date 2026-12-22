@@ -26,6 +26,14 @@ And on how the reasoning should be done:
 Later, on the growth conjecture's leaf-by-leaf form: *"Worth trying?"* — the
 question that led to section 7 of the README.
 
+On 22 Dec 2026, after seeing the loop move of `src/pdstep`, the author added a piece that "connects to an
+intuition I had when I was studying this in undergrad, though obviously underexplored: remapping edges as nodes
+and vice versa", and wrote it down as:
+
+> This will likely be solved by a series of clever maneuvers. One example, rewriting the graph in the form of
+> edges as nodes, mapping the two together. Though I'm not sure how to use that to piece together to solve the
+> final puzzle.
+
 ## The four pieces of the intuition
 
 1. **The line.** Vertices are the numbers `1..n` laid out left to right.
@@ -34,6 +42,9 @@ question that led to section 7 of the README.
 3. **Sliding.** Brackets move; the right "basic sliding rules" are the key.
 4. **Start from the trivial shapes.** Stars / starfish first, then slide away
    from them.
+
+5. **Edges as nodes.** (Added by the author, 22 Dec 2026.) Rewrite the graph with edges as nodes and map the
+   two together.
 
 Plus a method: keep it visual, and keep to arguments a person can follow.
 
@@ -50,6 +61,7 @@ Plus a method: keep it visual, and keep to arguments a person can follow.
 | — (not in the original idea) | Growth placements and the growth conjecture (Conjecture B); anchors; the gluing lemma; the interval variant; the root form (Theorem 7); clean cuts and gap splits (Lemma 8, §10); the three-run conjecture B3 (§11); the offset rule for skips (§14); fattening and the spider rules (§15, found by a multi-agent run and refereed) | Claude |
 | "Starfish and other trivial configurations are the starting point" | Stems ending in hubs (§20): tile the cells `1..2J` with one bracket of each length, then each hub deals every `J`-th label; one tiling builds every hub size (Theorems 20.1, 20.3, Lemma 20.4); the hub-set rule gives every number of stems `J ≥ 3` and every hub size `M ≥ 2` (Theorems 20.6–20.8); hub size 1, the spiders with legs of length 3, for every number of legs (Lemma 20.10, Theorem 20.11); inserting a row at a seam gives hubs of unequal size (§21, Theorem 21.5); for longer stems a finite core at the two ends gives every hub size (§22, Lemma 22.1), with an explicit rule for stems of length 4 and every odd number of stems (Theorem 22.8) and, with Theorems 22.13–22.15, for every number of stems (Theorem 22.16); on stems of length 4 the extra leaves can be dealt to any hubs whose shifts are the jumps of one permutation, which gives hubs of unequal size (Lemma 22.17, Theorems 22.19, 22.20), and the same free dealing on stems of length 2 gives further patterns (Theorems 21.8–21.10) | question and direction (hand-followable builds for these trees): author; rules found by helper agents coordinated by Claude; refereed by independent referee agents (two per theorem); write-up: Claude |
 | "Starfish and other trivial configurations are the starting point" | Stacking (§15, Theorem 15.1): any starfish with a build on `m` edges, plus any `k ≥ 2m+1` legs of length 2, has a build, so it is graceful; fewer than `2m+1` can never be stacked. Same for any odd number `k ≥ 2m+1` of legs of length 3 (Theorem 15.2). For legs of any lengths the coin bound says how few legs can stack; mixes of 2s and 3s go below `2m+1`; one long leg among short ones does not stack once it passes an explicit bound (Long-Leg Theorem; Conjecture TB fails at every offset). One long leg plus an odd number `k` of legs of length 2 has a build whenever `L + k ≡ 1 (mod 3)` (Theorem 15.3) | idea of starting from starfish: author; idea (7 Dec 2026) of building on the grid and carrying what is missing forward to be settled by later legs, which led to Theorem 15.3: author; statement, constructions and proofs: Claude with helper and referee sessions (7 Dec 2026) |
+| "Rewriting the graph in the form of edges as nodes, mapping the two together" | With a node v on slot 0, each other node owns the bracket towards v; node number ↦ bracket length is a permutation π of `1..n−1`. Re-hanging the nodes of one cycle of π on v keeps the line graceful, and repeating ends at the star (`src/pdstep/WRITEUP.md` §1; argued, referees pending). Candidate C5: cycles of length at most 5 suffice (Observation, n ≤ 18; bounds 2, 3, 4 fail at 7, 9, 22 nodes) | idea of mapping edges to nodes: author; π itself is Gnang and Wass's "permutation basis" (arXiv:1808.05551, arXiv:2202.03178), found independently by the PD-step worker (Claude); the cycle move and C5: the worker; not found in a literature pass (ledger row 103) |
 
 ## A note on the name "starfish"
 
