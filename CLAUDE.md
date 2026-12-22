@@ -53,6 +53,9 @@ These come from the author's opening brief; treat them as standing.
   teacher. Plain words, one concrete small example, no notebook vocabulary without a picture. (Author, 21 Dec 2026.)
 * **Say "nodes".** In replies and reports to the author, call the vertices of a tree *nodes*, not "dots".
   (Author, 22 Dec 2026.)
+* **A picture with every new statement.** When a reply introduces a candidate, a term or a result, draw one or two
+  small examples as a PNG in `figures/` (script in `src/figs/`), commit it, and link it inline in the reply, so the
+  author does not have to ask "what is an x?" or "what does x on a y mean?". (Author, 22 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
