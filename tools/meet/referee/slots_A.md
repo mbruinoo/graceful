@@ -13,13 +13,15 @@
 | Lemma 2, tails | **NO GAP FOUND**; one wording repair (§2) |
 | Lemma 3, a crowd freezes the root | **NO GAP FOUND** (§3) |
 | Marked joining rule | **NO GAP FOUND**; needs a convention for a single node, and it is exact for a joined line, not for a whole marked set (§4) |
+| Lemma 4, wide node (added later) | **NO GAP FOUND**, for k = 0 and k > 0 (§6b) |
+| Its consequence: a tree of diameter 4 has a line with a gap exactly when it is a caterpillar | **NO GAP FOUND**; the "when" half is Classical (Rosa), as they say |
 | Tables of §1 and §3 | reproduced: all branches to 16 nodes, at most 3 edges to 18 nodes, every number compared is equal (§5) |
 | Conjecture, N(3) = 19 | **FALSE**; smallest counterexample above, 19 nodes, the only one of that size (§6) |
 | H(D) "for every D, from some size N(D) on" | not touched; it needs N(3) ≥ 20 |
 
 By the notebook's rule, "Proved" also needs the second referee.
 
-Reviewed: the write-up as of commit [`8d393a56`](https://github.com/mbruinoo/graceful/blob/8d393a56/src/slots/WRITEUP.md). Its later §6 (Lemma 4, wide node) came in while I worked and is **not refereed here**. I read only its case k = 0 and saw no gap in it; the case k > 0 I did not check.
+Reviewed: the write-up as of commit [`8d393a56`](https://github.com/mbruinoo/graceful/blob/8d393a56/src/slots/WRITEUP.md). Its later §6 was added afterwards; Lemma 4 (wide node) is refereed in §6b below, the rest of that section is not.
 
 ## 1. Balance rule
 
@@ -126,9 +128,25 @@ The worker's 3 leftovers with one or two nodes added and every size-20 tail with
 
 **What to write.** "From 20 nodes on" is again a number read off a trend (3, 1, 0, 0). The 19-node case shows how such a rule breaks: a very regular tree, with one side all of degree 3, long after irregular ones have stopped failing. The form with an unnamed N(D) is the safer Conjecture.
 
+## 6b. The wide node (Lemma 4)
+
+c stands on place r of a side of f nodes; the other side has g; k nodes there are not joined to c.
+
+**Counting the edges.** The line has f + g − 1 edges, c has g − k of them, so f − 1 + k belong to the other nodes of c's side. c's sums lie in the stretch r … r + g − 1 and leave k of its values free. So the other edges are *exactly* r with small sums (below r), f − 1 − r with large sums, and k in the middle. The write-up says "k more arcs" without this count; it is right.
+
+**Small sums.** Such an edge starts at a place below r. Of these r places, let k₁ be the number of middle edges that start there. Each place carries at least one edge and it cannot be a large one, so at least r − k₁ different places carry a small edge. Their places add up to at least 0 + … + (r − k₁ − 1), the r small sums to r(r − 1)/2. The other ends therefore add up to at most k₁r − k₁(k₁ + 1)/2, which is at most k₁r (for k₁ > r directly). With h₁ different places other than 0 there, h₁² ≤ h₁(h₁ + 1) ≤ 2k₁r. For k₁ = 0 all other ends are at place 0.
+
+**Together.** Large sums are the same turned inside out. √(2k₁r) + √(2k₂(f − 1 − r)) ≤ √(2(k₁ + k₂)(f − 1)) is Cauchy's inequality. A neighbour of c that is not a leaf has a second edge, whose other end is not c. So it is one of: the two end places, h₁ + h₂ further places, k ends of middle edges. This gives h ≤ 2 + k + √(2k(f − 1)). **No gap.** That the graph has no cycle is not even needed in this form; the k = 0 text uses it, correctly, to give each node one edge.
+
+**Diameter 4.** Every node on the other side is a neighbour of the centre, so k = 0 and h ≤ 2. Two inner neighbours and the centre are then all the inner nodes, on one path: a caterpillar. **No gap.**
+
+**Test** ([`wide_check.py`](work_slots_A/wide_check.py), my own tables, every node of every tree tried as c; 32,507 trees on 2 to 16 nodes, 497,379 choices of c). The formula never forbids a tree that has a line with a gap. My own exact form of the count (by trying all placements of the small and large sums, k ≤ 2) forbids 25 of the 44 trees without a line at 12 nodes and 59 of the 147 at 14 and 124 of the 432 at 16, as in the write-up. The 98 trees of diameter 4 on 7 to 13 nodes and the 58 on 14 that are no caterpillars have none.
+* *Reach, to say plainly:* to 14 nodes the square-root formula forbids *only* the diameter-4 trees (25 at 12, 58 at 14). The exact count adds one tree at 14, the centre with 5 legs of 2 and one leg of 3.
+* That family with p legs of 2: my search finds no slot for the centre for p = 3 to 8, and slots 1 and 2 for p = 2. The formula forbids it from p = 6 on, as they say.
+
 ## 7. By hand, or by search
 
-* **By hand, all sizes:** the balance rule; which slots it forbids; the bare-leg remark; Lemma 2; Lemma 3; the marked joining rule for one joined line.
+* **By hand, all sizes:** the balance rule; which slots it forbids; the bare-leg remark; Lemma 2; Lemma 3; Lemma 4 and its consequence for diameter 4; the marked joining rule for one joined line.
 * **By search only:** all counts in §1 and §3; that balance is reached at a given size; that tails miss *only* the two ends; the 41 and the 32; slots 2 and 10 of the counterexample; every percentage in §4 and §5 of the write-up.
 * **Not checked by me:** marked percentages, share of glued lines, pairs, builder tables, 4 or more edges at a node, literature.
 
@@ -142,5 +160,6 @@ $O/all 13 16 99 need > $O/nd.txt      # 1.5 minutes on 4 cores
 $O/all 2 19 3 need > $O/d3.txt; $O/all 20 20 3 need > $O/d3_20.txt   # 1.5 minutes; about 4 minutes; 21 nodes about 9 minutes
 ./leftovers.sh $O/d3.txt $O/d3_20.txt; python3 checks.py $O/ev.txt $O/d3.txt
 python3 sat.py '((()((()())(()())))(()((()())(()()))))' 2; python3 sat.py -f $O/d3.txt 13
+python3 wide_check.py $O/ev.txt
 python3 fam.py full 23 | $O/roots 0; python3 fam2.py rand 22 3000 1 | $O/roots 0
 ```
