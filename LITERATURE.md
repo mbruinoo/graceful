@@ -45,6 +45,24 @@ PDFs are not kept in this repository (see "Where the papers live" at the end).
 | Younso, hexagon [2612.01815v1](https://hexagonmath.org/2612.01815v1), [2612.01855v1](https://hexagonmath.org/2612.01855v1), [2612.01856v1](https://hexagonmath.org/2612.01856v1) | completion and repair of partial lines | **opened, read in full** (estimates of 01855 not checked). The shape of the old tree is free or changes |
 | Younso, hexagon [2612.01858v1](https://hexagonmath.org/2612.01858v1), [2612.02571v1](https://hexagonmath.org/2612.02571v1) | counting; reflections x to m−x | **opened, read in full.** Different maps from the loops of §30 |
 | Younso, hexagon [2612.02566v1](https://hexagonmath.org/2612.02566v1), [2612.02567v1](https://hexagonmath.org/2612.02567v1), [2612.02570v1](https://hexagonmath.org/2612.02570v1) | cyclic and fractional versions | **opened, read in part** (opening sections and results) |
+| Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) §5.2, Cor. 5.10 | [Theorem A of `src/leg3`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/leg3/WRITEUP.md): many leaves at v | **opened, this section read in full.** Enough leaves at any fixed node make a tree graceful, that node on 0 by the proof; no bound stated |
+| Liu, *A linear threshold for graceful leaf extensions of trees*, [arXiv:2612.24069](https://arxiv.org/abs/2612.24069) | the same | **opened in part** (pp. 1–8, 23–24). Cor. 1.9: explicit bound of order n log n, all new leaves at u, u on 0; Cor. 1.5: linear, huge constant. Not peer reviewed |
+| Younso, hexagon [2612.01789v4](https://hexagonmath.org/2612.01789v4) App. J, K, second reading | the leg of three of `src/leg3`; the same | **opened in part** (pp. 59–61). Lemma 10 has the same three moves; Theorem 11: 2³¹²·n, root on 0 |
+| Okechukwu, [arXiv:2611.01340](https://arxiv.org/abs/2611.01340); Sethuraman, Ragukumar, Slater 2017 (via DS6); Acharya, Rao, Arumugam (via DS6) | the same | first **opened in part**. Every tree inside a graceful tree (at most 2m − diameter edges, fewer than 4m, no bound); new nodes not at one chosen node |
+| Dumitru, Nacu, [arXiv:2607.12597](https://arxiv.org/abs/2607.12597) Cor. 3.6 | the same, spiders | **opened in part.** Enough 1-legs, centre on label 1, no bound |
+| Barrientos, Minion, *Folding trees gracefully*, [AKCE 17 (2020) 796–800](https://www.tandfonline.com/doi/full/10.1016/j.akcej.2019.10.001) | four unlike caterpillar arms (§36) | **not opened** (DS6 and a search snippet). Four caterpillars of equal size and about equal diameter at a root: α-labelling. The two descriptions differ |
+| Rosa 1967 classes F, U3; Sethuraman, Jesintha 2008–2011 (via Superdock Thm 2.38–2.41, DS6) | caterpillar arms (§36) | arms alike but one; two bare arms and a caterpillar; equal diameter with inner degrees of one parity |
+| Hossain and others, J. Discrete Math. 2014; Pakpahan and others 2017 | the same | **not opened** (snippet, DS6). Equal sizes with equal or uniform colour classes |
+| Sethuraman, Murugan, Electron. Notes Discrete Math. 53 (2016) 133–147; Venkatesh, Balasubramanian, Int. J. Eng. Tech. 7(4.10) (2018) 570–572 | the same | **abstracts only.** Copies of one caterpillar at many nodes of a tree; not unlike arms at one root |
+| Guruswamy, Varadhan, Ars Combin. 151 (2020) 25–36 | none | **title only**: unicyclic graphs, not the caterpillar paper README §36 took it for |
+| Lapierre, McGuinness, JCMCC 94 (2015) 313–321 | caterpillar arms (§36) | **abstract only.** Attaches trees to a bipartite graceful tree, with conditions; not settled |
+| Shan, Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Thm 2–5; Panpa and others 2025, Rhys (via DS6); Dumitru, Nacu, hexagon [2612.05303v1](https://hexagonmath.org/2612.05303v1) | spiders (§35) | first and last **opened in part**. Spiders with 5, 6 and, claimed, 11 legs |
+| Luiz, Campos, Richter, Graphs Combin. 36 (2020) 1655–1673 | which node can carry 0 (§29, §32) | **not opened** (via Rofa and an abstract). Caterpillars of diameter 5 and 6, and larger ones with enough leaves, have 0 on every node |
+| Rofa, [arXiv:2312.16235](https://arxiv.org/abs/2312.16235); [arXiv:2611.29448](https://arxiv.org/abs/2611.29448) | the same, symmetric spiders | **opened in part.** 0 on every node for legs up to 3, then 4 |
+| Arnold, Vitor, IJCSMT 12(3) (2026) 295–333; Dumas, aiXiv 2612.03218 (via Liu) | the same, all trees | **not opened.** A search whose impossible roots lie in one class; almost all trees have 0 on every node. The second is not peer reviewed |
+| Knuth, quoted in Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877); [OEIS A033472](https://oeis.org/A033472) | Kotzig 1984 (§33) | **opened in part.** Kotzig counted gracefully labelled trees by hand for n ≤ 6. The paper itself: not found |
+
+The rows from Superdock §5.2 down to Kotzig 1984 are compared in [lit9.md](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/lit9.md).
 
 The Younso rows of 22 December 2026 are compared item by item in [younso_read.md](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/younso_read.md). The host marks all of them
 as AI-generated and not human-checked.
@@ -55,13 +73,15 @@ Fixed-end lemma and two-end form (§27); sibling lemma (§28); survival rule, th
 and gluing lemmas, path law, two-stars lemma, clone lemma, PD (§29); loop move, any bound on the cycles of π,
 the leaf bound (§30).
 
+From [lit9.md](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/lit9.md): three or more unlike caterpillar arms of any lengths at one root (§36); a prescribed label
+other than 0 at the first spine node of a caterpillar with leaves (§36); a leaf that comes off with v kept on 0 (candidate E, §32).
+
 ## Wanted and not reached
 
 Huang–Kotzig–Rosa 1982 (the paper itself) · Rosa 1967 · Chung, Hwang, Ars Combin. 11 (1981) ·
 Hrnčiar–Haviar 2001 (the paper itself) · Balbuena et al. 2007 · Koh, Rogers, Tan (several) · Burzio, Ferrarese, Discrete Math. 181
-(1998) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
-0-rotatable caterpillars · Broersma, Hoede 1999 · Horton's thesis · [arXiv:2605.02303](https://arxiv.org/abs/2605.02303)
-(download failed) · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).
+(1998) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; **Barrientos, Minion 2020** (free, host blocked; open first); Lapierre, McGuinness 2015; Hossain and others 2014; Kotzig 1984; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
+0-rotatable caterpillars · Broersma, Hoede 1999 · Horton's thesis · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).
 
 ## Where the papers live
 

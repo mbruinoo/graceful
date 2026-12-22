@@ -1,4 +1,5 @@
 // Spine automaton with certificate.   usage: spine OUT N START letter ..      N = most nodes in a ring, START = bits of the slots allowed for x1
+// The seeds are fixed; with OMP_NUM_THREADS=1 the table is the same on every run. With more threads the order of the work, and so the table, changes.
 // env: TR restarts (default 60), LIM search nodes per restart (3000), T seconds
 // A tree of the class: spine x1 .. xk of any length, xi carries the bush of its letter. Letter b: exactly the bush b (a rooted tree, its root is the
 // spine node).  Letter +b: b and k >= 1 more leaves on the spine node, for every k (one extra leaf y is listed; it must come off alone by rule T1 and lie

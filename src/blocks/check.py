@@ -1,9 +1,12 @@
 """Independent check of a certificate made by spine.cpp (no search here, no code shared with it).
 usage: check.py lines FILE            every ring and closing line, from the definition
-       check.py replay FILE           the finite argument: from the start set and from every home set, every word keeps a run and can be closed
+       check.py replay FILE [exceptions]   the finite argument: from the start set and from every home set, every word keeps a run and can be
+                                      closed.  A word that is not served makes the run fail (exit status 1); with the word "exceptions" those
+                                      from the start set are listed and counted instead (for tables made with v on slot 0, WRITEUP.md section 3)
        check.py grow FILE COUNT SIZE SEED [K]   whole trees: COUNT random words to about SIZE nodes, assembled from the certificate, tested from the
                                       definition; a letter +b gets a random number of leaves up to K"""
 import sys,random
+if not __debug__:sys.exit('check.py: do not run with -O, the tests are assertions')
 from collections import defaultdict
 def load(f):
     S={'R':[],'C':[],'left':1}
@@ -167,7 +170,11 @@ if __name__=='__main__':
     S=load(sys.argv[2]);R,C=lines(S);print('letters',len(S['L']),'| rings',sum(map(len,R.values())),'closing lines',sum(map(len,C.values())),'| all correct, longest ring',max(len(v[0]) for x in R.values() for v in x.values()))
     if sys.argv[1]=='replay':
         t,h,e,lw=replay(S,R,C);show=lambda w:' '.join(S['L'][a] for a in w)
-        print('replay from',S['start'],'and',h,'smallest home sets:',t,'cases, 0 wrong; words from the start set without closing line:',len(e),[show(x) for x in e[:3]],'| most letters between two landings: from the start',lw[0],', from a home set',lw[1])
+        listed=sys.argv[3:4]==['exceptions']
+        print('replay from',S['start'],'and',h,'smallest home sets:',t,'cases,',len(e),'unserved | longest word followed before a landing or a repeated state: from the start',lw[0],', from a home set',lw[1])
+        if e:
+            print('words from the start set that are NOT SERVED:',len(e),[show(x) for x in (e if listed else e[:3])])
+            if not listed:sys.exit('FAILED: %d words from the start set are not served'%len(e))
     if sys.argv[1]=='grow':
         cnt,size,seed=map(int,sys.argv[3:6]);K=int(sys.argv[6]) if len(sys.argv)>6 else 4;random.seed(seed);done=0;non=0;big=0
         while done<cnt:
