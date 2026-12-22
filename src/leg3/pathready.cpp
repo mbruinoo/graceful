@@ -21,7 +21,9 @@ struct S{int N,j,G,H,X;signed char dg[40],en[40],lo[40];int dv=0,go=0;long lines
 };
 int main(int c,char**v){int j=atoi(v[1]);for(int a=2;a<c;a++){int n=atoi(v[a]),N=n-1;struct J{int g,h,x;array<signed char,40>p;};vector<J>q;int D=min(7,N-1);
  for(int g=1;g<=N;g++)for(int h=0;h<N;h++)for(int x:{g+h,g-h-1})if(x>0&&x<=N){S s;s.init(n,j);s.G=g;s.H=h;s.X=x;vector<array<signed char,40>>pre;s.pre=&pre;s.stop=N-D;s.rec(N);for(auto&p:pre)q.push_back({g,h,x,p});}
- long A=0;
+ long A=0;map<array<int,3>,long>T;
  #pragma omp parallel for schedule(dynamic,8) reduction(+:A)
- for(size_t z=0;z<q.size();z++){S t;t.init(n,j);t.stop=-1;t.G=q[z].g;t.H=q[z].h;t.X=q[z].x;function<void(int)>f=[&](int l){if(l==N-D){t.rec(l);return;}t.put(l,q[z].p[l],[&]{f(l-1);});};f(N);A+=t.lines;}
- printf("leaves on v %d nodes %d: ready at p %ld\n",j,n,A);fflush(stdout);}}
+ for(size_t z=0;z<q.size();z++){S t;t.init(n,j);t.stop=-1;t.G=q[z].g;t.H=q[z].h;t.X=q[z].x;function<void(int)>f=[&](int l){if(l==N-D){t.rec(l);return;}t.put(l,q[z].p[l],[&]{f(l-1);});};f(N);A+=t.lines;
+  #pragma omp critical
+  if(t.lines)T[{q[z].g,q[z].h,q[z].x}]+=t.lines;}
+ printf("leaves on v %d nodes %d: ready at p %ld\n",j,n,A);if(getenv("DIST")){for(auto&e:T)printf("  gap %d h %d p on %d: %ld",e.first[0],e.first[1],e.first[2],e.second);puts("");}fflush(stdout);}}
