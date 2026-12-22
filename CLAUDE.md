@@ -90,8 +90,11 @@ a growth placement) · *island* (connected component of the slide graph; in §11
 Use "spider" in mathematical text; "starfish" is the author's name for it.
 Shape words (§34–35 and later; agreed with the author, 22 Dec 2026): *spine* (a path taken as the backbone; the
 literature's word for caterpillars and lobsters) · *branch* (a piece of tree hanging at a node; use this, not
-"bush", "tuft" or "piece") · *arm* (a branch at the hub v) · *leg* (a bare path hanging at a node, as in a spider) ·
+"bush", "tuft" or "piece") · *arm* (a branch at the root v) · *leg* (a bare path hanging at a node, as in a spider) ·
 *caterpillar*, *lobster*, *k-distant tree* (every node within 1, 2, k steps of the spine) as in the literature.
+*root* (the chosen node v that gets the number 0; the literature's word) · *branch node* (any node with three or
+more neighbours). Do not say "hub": it was used both for v and for any node with many leaves. An *arm* is a
+branch at the root. (Agreed with the author, 22 Dec 2026.)
 
 ## Layout
 
