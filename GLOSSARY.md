@@ -507,6 +507,11 @@ are then used from q and the odd ones inside the pairs. It works when q stands n
 
 ![the nest](figures/tips_nest.png)
 
+The situation it answers, "many short legs": one node q carrying several bare paths of 2 or 3 nodes. Same example
+drawn as a tree and as a linear diagram:
+
+![many short legs on one node](figures/gloss_short_legs.png)
+
 ## Pair swap
 
 Three pairs of a [nest](#nest) become two legs of 3 nodes, on the same six slots and with the same six lengths
