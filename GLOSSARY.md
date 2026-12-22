@@ -32,12 +32,19 @@ A node together with everything hanging below it, seen from the root.
 ## Limb
 
 A branch that starts at a neighbour of the root (the shaded boxes in the picture under [Branch](#branch)). A limb
-may be bushy or bare; a bare one is a [leg](#leg). (Earlier pages say "arm". "Limb" has some precedent for a rooted
+is either a [leg](#leg) (bare) or an [arm](#arm) (not bare). (Earlier pages say "arm". "Limb" has some precedent for a rooted
 piece hanging at a node, for instance in Schwenk's work on trees; from memory, not re-checked.)
+
+## Arm
+
+A limb that is not a leg: it carries at least one side node (limbs 2 and 3 in the picture under [Branch](#branch)).
+Legs are bare; arms carry things. (README §36 says "arm" for any limb; its arms are caterpillars, so nearly all of
+them are arms in this sense too.)
 
 ## Leg
 
-A branch that is a bare path, as in a spider (limb 1 in the picture under [Branch](#branch)).
+A branch that is a bare path, as in a spider (limb 1 in the picture under [Branch](#branch)). A leg can hang at
+any node; when it hangs at the root it is a limb.
 
 ## Spine
 
