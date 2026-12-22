@@ -9,9 +9,10 @@
 3. **The only bad spot is a bare tip.** All zeros at degree 3 have p a leaf of T′ *and* another node, not v, with two or more leaves. (§3)
 4. **So the leaf can be named from the shape.** "A leaf on the node with most leaves" never fails, all trees to 16 nodes. "Deepest leaf" and "leaf of the smallest arm" **fail**. (§4)
 5. **R is as tight as it can be.** Three infinite families have exactly one ready line at every size of one parity, as far as counted (hub to 55 leaves). For one of them the line is written down for all sizes. (§5)
-6. **Two arguments for all sizes** (not refereed): a big hub next to v (§6), and a *block lemma* that hands the leaf from a branch to the whole tree. At 15 nodes 87 % of the trees have a line of the block kind. (§7)
+6. **R holds for infinitely many trees: one hub of any size elsewhere, small rest.** Take leaves away from v, p and *one* more node w, down to the least that R allows. If at most 12 nodes are left, R holds for the tree, whatever the numbers of leaves were. So W3 holds for every tree made of two hubs of any sizes, any number of leaves on v, and a small rest. *Computer-assisted, not refereed.* (§6)
+7. **Two more arguments for all sizes** (not refereed): a big hub next to v (§7), and a *block lemma* that hands the leaf from a branch to the whole tree. At 15 nodes 87 % of the trees have a line of the block kind. (§8)
 
-**Not found:** a proof of R. §8 says what it would need. No literature search was made; no claim of novelty.
+**Not found:** a proof of R for all trees. §9 says what it would need. No literature search was made; no claim of novelty.
 
 **Words.** T = T′ + y, y the new leaf, p its parent. N = number of brackets. A line of T′ is *ready* at p if y can go in at p by the sorted-gap rule ([README §24](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md)); the same as: y comes off alone from the line of T. In tree names `[]` marks y, and A, B4 stand for k and 4 leaves. *Lemma 1* is the one of `src/count`: a new leaf on v or on p never lowers the number of ready lines (argued there, not refereed).
 
@@ -144,7 +145,37 @@ One parity is rich, the other has a single line. **For the first family the line
 A hub leaf on slot s has length N − 1 − s. The only one missing is s = N/2, length N/2 − 1, and that slot and length are y's. A hub bracket is longer than y's exactly when s < N/2, that is, when it passes over y.
 Without the other leaf on p this breaks, and there the count is 0. That leaf uses slot N − 2, which the hub can only reach with the length 1 that is already taken.
 
-## 6. A big hub next to v
+## 6. A hub of any size elsewhere
+
+**Statement (computer-assisted, not refereed).** *Let v have degree 3 or more, y a leaf on p ≠ v, p with another branch, and w a third node. Take away leaves of w until one is left, leaves of p other than y while its degree stays at least 3, and leaves of v while its degree stays at least 3. If at most 12 nodes are left, then y comes off alone in some line of the full tree with v on slot 0.*
+
+Leaves on v and p are free by Lemma 1. The new part is w. Let k be its number of leaves. There are 3,821 pairs (small tree, y, w) on 6 to 12 nodes with one leaf on w.
+
+**(a) 3,638 of them have a joint line at some small k:** one line in which y *and* a leaf of w each come off alone. Then a twin goes in beside the leaf of w, and y still comes off alone ([sibling lemma, README §28](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md), **Proved** there). This can be repeated for ever. One line settles all larger k ([`joint.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/joint.cpp), [`jcore.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/jcore.py)).
+
+**(b) The other 183 have none** as far as tried. These are the trees where even and odd k behave differently, as in §5. For each of them and each parity there is a formula, 366 in all, in [`forms/formulas.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/forms/formulas.txt). An example, v with a leaf, p with y and one more leaf, w with k leaves, k odd:
+
+```
+((()[])()({}))     v 0,  w N,  p 1,  y N/2,  p's other leaf N/2 + 1,  v's leaf N - 1,  leaves of w on all other slots
+
+ N = 10, k = 5     bracket  0-10  0-9  2-10  3-10  4-10  1-6  1-5  7-10  8-10  0-1
+                   length    10    9    8     7     6     5    4    3     2     1        y on 5, length 4
+```
+
+*Why a formula holds for all N.* Every slot in it is c, N − c or (N ± c)/2 with c ≤ 14. So every length that matters (of the few brackets not at w, and the ones w cannot use) is c, N/2 + c or N + c with c at most 28 up or down. Two of different kind can only meet while N/2 ≤ 56. Beyond N = 112 nothing changes order, so right for one such N means right for all of that parity. Each formula was checked for every N from its start to 159, and at 201 or 202 and 301 or 302, rebuilt from the slots alone: 0 wrong ([`fcheck.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/fcheck.py)).
+
+*Small k.* The formulas start at k = 19 or before. Below that: T′ on at most 15 nodes by the tables, the rest one by one (741 + 2,218 cases, overlapping, all yes).
+
+**For W3:** if T has a hub p with 2 or more leaves, use y on p, and the second hub as w. So two hubs of any sizes are settled for small rests. With a third hub the same method asks for a line in which a leaf of each other hub comes off alone together with y.
+
+**Joint lines get common.** All pairs (y on p, a on w), any numbers of leaves:
+
+| nodes of T | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|
+| pairs | 14 | 68 | 281 | 1,065 | 3,821 | 13,217 | 44,534 |
+| with a joint line | 57 % | 68 % | 75 % | 84 % | 91 % | 95 % | 98 % |
+
+## 7. A big hub next to v
 
 Call a node *even* (seen from its parent) if its children can be put in pairs with an even node in each pair. A leaf is even. A node with one child is not.
 
@@ -166,7 +197,7 @@ Call a node *even* (seen from its parent) if its children can be put in pairs wi
 * It explains why the counts at a hub grow like a polynomial: each a is free.
 * Not covered: both other arms odd (two legs of 2), and p further away. There the hub was found next to an end slot, not on it.
 
-## 7. The block lemma: where §34 and §36 help
+## 8. The block lemma: where §34 and §36 help
 
 **Lemma (argued, not refereed).** *Let H be a graceful line with v on 0 and a throat, w a node of H with t slots between it and the throat. Let B be a graceful line of a branch whose first node b has exactly t slots of B on its far side, seen from w. If a leaf y of B, on w's side of b, comes off alone in B, then it comes off alone after B is put into the throat and joined by w-b.*
 
@@ -184,15 +215,17 @@ So the question moves from T to the branch B, with "b has t slots behind it" in 
 * **Leafy arms.** The any-slot theorem ([README §36](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md)) gives B with b at any depth. It does not say that a leaf on w's side comes off alone, and it does not put v on 0. Both would have to be added. I did not check them.
 * **Not reached:** hosts without a throat, and trees with only short arms and hubs near v, such as `((B3)(()())())`. The zeros of §3 and the single lines of §5 are trees of that sort.
 
-## 8. What a proof would need
+## 9. What a proof would need
 
 * **Enough for the conjecture:** R\*. It needs no largest degree and names y.
 * **What R\* does not have is a hypothesis that carries itself.** To show T′ ready at p one may use smaller trees, ready at other nodes. That gives lines of T′, but not one that is ready *at p*. The towers of [README §32](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md) show that putting leaves into the line one holds cannot be enough.
 * **What is left after §3:** p without a leaf on it, deg v = 3 or no leaf on v.
-* **What is settled by one line each:** all sizes of the hub y sits on. **What is not:** the size of a hub elsewhere. For a fixed small rest the lines have the shape of §5, inner nodes near the two ends, so one could try to show R for "small rest + one big hub" by a finite list of such shapes, one for each parity. I would do this next. It is the thin spot, and the most likely place for a counterexample to R.
+* **What is settled:** all sizes of the hub y sits on, and of one more hub, for rests of at most 12 nodes in all (§6). The rest itself is still a finite list, so this alone cannot reach all trees.
+* **Next, in this order.** (i) Three hubs: lines in which y and a leaf of *each* other hub come off alone; one such line settles all sizes at once. (ii) The parity cases by a rule: in the formulas the inner nodes sit near the two ends and p's leaves near the middle. A reason for that pattern would replace the list. (iii) A first leaf on a node without one, where Lemma 1 says nothing. This is where a proof is really missing.
+* **Where a counterexample to R would hide:** p near v on a small branch, several hubs elsewhere, the parity where one line is left.
 * **If R fails**, W3 can still hold: with two big hubs one may choose the better one.
 
-## 9. Expected and found
+## 10. Expected and found
 
 | expected | found |
 |---|---|
@@ -202,8 +235,9 @@ So the question moves from T to the branch B, with "b has t slots behind it" in 
 | every shape rule has a few exceptions | wrong: five have none to 16 nodes |
 | wrong p are leaves of v or nodes next to v | nearly: also one step further out |
 | R holds on hub trees to 50 nodes (I gave it 60 %) | held |
+| joint lines for about 80 % of the pairs at 12 nodes | 91 %, and 98 % at 14 |
 
-## 10. Commands
+## 11. Commands
 
 ```sh
 cd src/count; mkdir -p out; for p in rows hub; do g++ -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done; for n in 5 6 7 8 9 10 11 12 13 14 15; do out/rows $n > out/r$n; done
@@ -216,6 +250,8 @@ python3 thin.py 1 1500 18 34 | out/w3beam .5 | python3 chk.py; python3 thinfam.p
 python3 threehub.py | out/w3beam .3 | python3 chk.py -o; python3 spiders.py 40 | python3 yall.py | out/w3beam 3 | python3 chk.py      # open ones: hubcp.py 12, or yex.py 40 (exact)
 python3 red.py 17 | out/w3beam .15 | python3 chk.py -o; python3 red.py 17 leaf | out/w3beam .15 | python3 chk.py -o; echo '((()()()()()())(())([]))' | python3 yex.py; echo '(((()()))(())([]))' | python3 zcert.py
 python3 rules.py 14; out/cover 13; python3 blockchk.py 5000; python3 evenhub.py 1 500; python3 oneline.py; python3 legs.py 13; python3 cnt.py 50 4 29 2 '((A)(())(()[]))' '((A)(B3)(()[]))'
+g++ -O3 -march=native -fopenmp -w -o out/joint joint.cpp; g++ -O3 -march=native -w -o out/jhub jhub.cpp; for n in 6 7 8 9 10 11 12 13 14; do out/joint $n x > out/j$n; done     # §6
+python3 jcore.py 14 10 | tail -n +2 > out/never10; python3 jbig.py 50 5 17 < out/never10; K=18 python3 formula.py < out/never10 > out/fall; python3 fcheck.py < out/fall      # up to 12 nodes: also K = 12, 14
 python3 tally.py; python3 tally.py json > out/w3.jsonl; python3 larger.py; python3 ../figs/w3_right_nodes.py    # tally: needs the run files; figure: from the top folder
 ```
 
