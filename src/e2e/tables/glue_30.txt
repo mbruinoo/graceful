@@ -1,0 +1,8 @@
+n = 30  kind, trees | gluing alone: v on 0, graceful with v anywhere | final builder: v on 0 | not built there but graceful by gluing, with v on 0 | not all splits tried
+uniform        60 |   20.0   90.0 |  100.0 |   0   0 | 0
+caterpillar    60 |   26.7  100.0 |  100.0 |   0   0 | 0
+lobster        60 |   25.0   88.3 |  100.0 |   0   0 | 0
+thin           60 |    5.0   93.3 |   98.3 |   1   0 | 0
+crowded        60 |   21.7   95.0 |  100.0 |   0   0 | 0
+legsonly       60 |    0.0   90.0 |   98.3 |   1   0 | 0
+farleaf        60 |   30.0   96.7 |  100.0 |   0   0 | 0
