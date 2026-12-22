@@ -5775,3 +5775,34 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
   (ledger rows 106, 108; not in Vietri, Util. Math. 89 (2012) 275–287, whose conditions are mod 2; his
   Australas. J. Combin. 73 (2019) 261–273 not opened). No bound on the cycles of π and no leaf bound of this kind was found. Not
   a claim of novelty.
+
+## 31. Closed builds (Van Bussel's question) and the two-ended rule
+
+Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00159-8), Def. 10,
+Lemma 11) builds a labeling node by node, keeping the unused labels one block and the unused bracket lengths one
+block (a *closed* partial labeling), and asks (p. 217) whether every tree has a graceful labeling reachable
+through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRITEUP.md); referees
+[`closed_A`](tools/meet/referee/closed_A.md), [`closed_B`](tools/meet/referee/closed_B.md).
+
+* With one node per step, starting from a single node on label 0: true for all trees on n ≤ 15; **fails** at 16
+  nodes (3 of 19,320 trees; 3 at 17, 17 at 18). Adding several children of one node at once still leaves 14 of
+  those 23 trees. With 0 on a node of largest degree it **fails** at 11 nodes, on the spider S(2,4,4). (The
+  worker's exhaustive search; not repeated by the referees.) A one-run growth placement (§11) is a closed build
+  that never takes the shortest bracket.
+* **Two-stack lemma. Proved** (WRITEUP §2 with the repair in closed_A; two referees). Steps that hang a new node
+  on a node carrying Van Bussel's parameter x or y never involve the size of the tree, every stage is a graceful
+  line, and the last node of a closed build comes off alone exactly when every step was of this kind. The
+  method is the transfer method of Hrnčiar and Haviar (Discrete Math. 233 (2001)) taken one leaf at a time
+  (referee A, from memory); the "comes off" statement was not found.
+* **A class built with no search. Proved** (WRITEUP §5 with the repairs in closed_A; two referees; exact class
+  in closed_B). Simplest case: all leaves at one depth and every non-leaf node with an odd number of children;
+  this case is **Classical** when v is the middle (Superdock, [arXiv:1402.6570](https://arxiv.org/abs/1402.6570)
+  Thm 4(c); Balbuena, García-Vázquez, Marcote, Valenzuela, Appl. Math. Lett. 20 (2007) 370–375, not opened).
+  The general class allows extra leaves at depths 1 to h − 1; whether that part is known is not settled
+  (literature check running). Tested by the referees' own code to 60,899 nodes, 0 failures.
+* Candidate TE (two-ended rule): v on 0, one node per step, each new bracket the longest or the shortest left,
+  unused labels in at most two blocks, from every node of degree ≥ 3. True for all trees on n ≤ 18 (largest
+  degree: n ≤ 20). **Fails** at 36 nodes: the spider S(1,3,31) from its centre (referee B, two exhaustive
+  programs; not shown smallest over all trees). "Some node can start a two-ended build" is not refuted.
+* **Observation** (all such trees on n ≤ 17): if every non-leaf node has a leaf, the two-stack machine works
+  from every non-leaf node.
