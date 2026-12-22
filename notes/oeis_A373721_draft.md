@@ -123,3 +123,27 @@ trees; the comment now says "up to automorphism", as his Theorem 7 does.
 `src/exhaust` finished degree 2 at 25 nodes: a(25) = 53. It has one count only (the worker's); the independent
 recount in `tools/meet/referee/oeis_recount.md` covers n ≤ 24. Submit to a(24) as drafted, or recount 25 first
 and then replace "24" by "25" throughout and append ", 53" to DATA.
+
+## House style, from entries read on oeis.org (22 Dec 2026)
+
+Read in the plain-text format: A373721 itself, A033472 (graceful labellings of trees; Knuth and Elkies),
+A006967 (graceful permutations), A337274, A283299.
+
+* The entry already links Van Bussel 2004 under LINKS ("See Section 2"). Do not add it again.
+* Extension credit is one short line: `a(15)-a(24) from _Name_, Dec 22 2026` (A337274: "a(18)-a(19) from
+  _Bert Dobbelaere_, Sep 06 2020"). The underscores make the name a link to the contributor's OEIS page.
+* A comment by someone other than the entry's author is signed and dated at its end: `... - _Name_, Dec 22 2026`;
+  a comment of several lines is wrapped as `From _Name_, Dec 22 2026: (Start)` ... `(End)` (A006967).
+* How a computation is reported: plain statement, no "proof". A033472: "_Noam D. Elkies_ and I have independently
+  verified the existing terms and computed more, up to a(31)." A283299: "We have verified a(n) > 0 for all
+  n = 0..10^6." So ours: "Verified by exhaustive search over all trees and all nodes for n <= 24 (two independent
+  programs)."
+* Supporting data goes under LINKS as an uploaded text file: `Name, <a href="/A373721/a373721.txt">Trees counted
+  by a(n) for n = 6..24</a>` (A006967: "Solutions for n=5", "MiniZinc model for generating solutions").
+  External program links are also normal (A006967 links Knuth's own programs on his site).
+* A short program goes in PROG with the language in parentheses and a signature in a trailing comment
+  (A006967: `(Python)` ... `# _Chaz Reid_, Nov 26 2026`). It need only be correct, not fast.
+* Papers without a working URL go under REFERENCES, not LINKS (Arnold and Vitor 2026).
+* Keyword: keep `nonn,more` (more terms are still wanted); `hard` could be suggested, as on A006967.
+* Editors may shorten comments. Keep ours to the facts: shape of the trees for n <= 24, the degree statement,
+  and that a(n) agrees with the partial sums of Van Bussel's Table 1 for n <= 18.
