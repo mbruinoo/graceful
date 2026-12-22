@@ -8,7 +8,7 @@ a{color:inherit;text-underline-offset:3px}
 #intro .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
 #intro .in{max-width:680px;padding:0 24px}
 h1{font-weight:400;font-size:44px;line-height:1.15;margin:0 0 28px}
-#intro p{margin:0 0 16px;font-size:28px}
+#intro p{margin:0 0 16px;font-size:28px;text-wrap:balance}#intro p.since{margin-top:34px}
 .nw{white-space:nowrap}.keep{position:relative;display:inline-block;white-space:nowrap}
 .q{opacity:0}.q.pre{position:absolute;right:100%;white-space:pre}
 .pm{position:relative}.pm .q{position:absolute;left:0}
@@ -76,7 +76,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 .cn{text-align:center;display:inline-block;width:26px;height:26px;line-height:26px;border:1.5px solid #000;border-radius:50%;font-style:normal;font-size:18px;margin:0 3px;vertical-align:1px}
 #cap a{cursor:pointer;text-decoration:underline}
 @media(max-width:780px){
- body{font-size:22px}h1{font-size:32px}#intro p{font-size:24px}
+ body{font-size:22px}h1{font-size:32px}#intro p{font-size:22px}#intro p.since{margin-top:26px}
  main{display:flex;flex-direction:column;padding:0}
  #fig{order:-1;align-self:stretch;height:auto;background:#fff;z-index:1;padding:6px 10px 2px;border-bottom:1px solid #000}
  #stage{width:min(100%,40vh)}#nl{min-height:28px;font-size:18px;margin:14px 0 10px}
@@ -85,11 +85,12 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
  .step{min-height:70vh;justify-content:flex-start;padding-top:8vh}
  .step.multi{min-height:210vh;padding-top:0}.step.multi .pin{top:66vh;height:auto;padding-top:3vh}
 }
+@media(max-width:380px){#intro p{font-size:20px}}
 </style></head><body>
 <header id="intro"><div class="pin"><div class="in">
 <h1 class="fade">What is the Graceful Tree Conjecture?</h1>
 <p class="fade" data-a=".1">In the 1960s, mathematicians Alexander Rosa, Gerhard Ringel, and Anton Kotzig proposed what is now known as the <a href="https://en.wikipedia.org/wiki/Graceful_labeling">Graceful Tree Conjecture</a>.</p>
-<p><span class="fade" data-a=".27">Since then, it has remained an outstanding </span><span class="nw"><span class="fade" data-a=".27">question in </span><span class="keep stay" data-a=".27"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
+<p class="since"><span class="fade" data-a=".27">Since then, it has remained an </span><span class="nw nw2"><span class="fade" data-a=".27">outstanding question in </span><span class="keep stay" data-a=".27"><span class="q pre">What is </span>graph theory<span class="pm"><span class="q">?</span><span class="fade">.</span></span></span></span></p>
 </div></div></header>
 <main>
 <div id="steps">
@@ -126,6 +127,9 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <script>
 // The figure: one SVG that every step changes. The layout of the loose graph is a small force simulation in the manner of
 // d3-force (ISC, Mike Bostock): springs on edges, repulsion between nodes, a pull to the centre.
+// ?font=name previews another typeface (system fonts only: the page may not load outside files).
+const FONTS={iowan:'"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif',charter:'Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif',newyork:'ui-serif,"New York",Georgia,serif',georgia:'Georgia,"Times New Roman",serif',baskerville:'Baskerville,"Baskerville Old Face","Hoefler Text",Garamond,Georgia,serif',sans:'-apple-system,"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif',avenir:'"Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif'};
+{const f=new URLSearchParams(location.search).get("font");if(FONTS[f])document.body.style.fontFamily=FONTS[f]}
 const NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),G=$("g"),W=600,H=500;
 function mk(t,c,p){const e=document.createElementNS(NS,t);if(c)e.setAttribute("class",c);if(p)p.append(e);return e}
 function at(e,a){for(const k in a)e.setAttribute(k,a[k]);return e}
