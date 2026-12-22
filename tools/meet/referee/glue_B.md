@@ -3,7 +3,7 @@
 **Result.** The gluing lemma is right as stated, all four steps, and holds in a slightly stronger form (any set of leaves, from both parts at once). Its corollary has a small gap:
 "serves all its leaves" must mean up to symmetries **that fix w**. Without those words the argument breaks at 8 dots. Two side remarks need a correction: the one on spiders is **false** at 5 dots, and the one on
 twin leaves breaks at 7 dots. **PD and UL-leaf both survive.** PD: every tree on 2 to 17 dots and every dot of largest degree. UL-leaf: every tree on 3 to 16 dots, one size further than the write-up.
-Of 6,848 (tree, dot) pairs designed to hurt PD, up to 57 dots, 5,987 have a checked line and 861 are undecided. None is refuted.
+Of 6,848 (tree, dot) pairs designed to hurt PD, up to 57 dots, 6,034 have a checked line and 814 are undecided. None is refuted.
 
 Refereed text: [`src/thin/WRITEUP.md`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/thin/WRITEUP.md). My code is in
 [`work_glue_B/`](https://github.com/mbruinoo/graceful/tree/claude/youthful-keller-1aenwz/tools/meet/referee/work_glue_B), written from scratch. I opened `glue.py`, `split.py`, `pchk.py` and the head of `alp.cpp`
@@ -132,7 +132,7 @@ PD also holds at 2 to 5 dots. Every number the write-up gives in this range agre
 |---|---|---|---|
 | **cubic**: every inner dot of degree 3, all such trees with 9 and 10 inner dots, every inner dot as v | 20, 22 | 402 | 402 |
 | **4-regular** inside, all with 7, 8 inner dots | 23, 26 | 138 | 138 |
-| the same with 9 inner dots | 29 | 229 | 83 |
+| the same with 9 inner dots | 29 | 229 | 130 |
 | 5-regular inside, 6 and 7 inner dots | 26, 30 | 66 | 47 |
 | 6-, 7-, 8-, 10-, 12-regular inside, 3 to 5 inner dots | 17 to 57 | 75 | 73 |
 | regular inside with every leaf pushed out to a leg of 2 | 19 to 25 | 27 | 27 |
@@ -148,7 +148,7 @@ PD also holds at 2 to 5 dots. Every number the write-up gives in this range agre
 | complete binary trees, also with a leaf or cherry missing | 13 to 46 | 64 | 36 |
 | killer trees of [`src/mine/universal.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/mine/universal.py) to 60 dots | 7 to 54 | 57 | 55 |
 
-The undecided pairs are listed in [`undecided.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_glue_B/undecided.txt) (28 binary ones have 44 to 46 dots; the two killers are S(3,4,5,6,10) and S(5,9,11,24)).
+The undecided pairs are listed in [`undecided.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/work_glue_B/undecided.txt) (the 28 binary ones have 29, 30, 44 or 45 dots; the two killers are S(3,4,5,6,10) and S(5,9,11,24)).
 I did not run the trees of `src/bigpar/killers.py` as a set of their own.
 
 **Is there a ceiling?** The write-up's worry is that one line may not be able to serve many classes. Exact counts of good lines (P lines) say the opposite on the shapes where many dots tie. The fewest over all trees and all v:
