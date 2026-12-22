@@ -62,7 +62,11 @@ These come from the author's opening brief; treat them as standing.
   commit. (Author, 22 Dec 2026.)
 * **The wording rules are for the interface with the author.** They bind replies, summaries, `GLOSSARY.md` and
   the opening of each write-up. Between sessions, in working notes, code and the body of a write-up, use whatever
-  words and loose definitions help find a result; translate when reporting. (Author, 22 Dec 2026.)
+  words and loose definitions help find a result; translate when reporting. Go jargon-heavy if it helps: coin
+  handles, abbreviations, whole notations. The one condition is that it can always be translated back: every
+  write-up that coins words carries a **Words** table (handle, plain meaning in the author's wording, one small
+  example), complete enough that a person can be brought back into the loop at any point, even if that takes
+  paragraphs. (Author, 22 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
