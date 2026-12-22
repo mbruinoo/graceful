@@ -5925,3 +5925,37 @@ graceful line of the same tree, v kept on slot 0, by moving at most 3 brackets.
   on 13 nodes).
 * Attribution: the ring rule and the depth law are the escape worker's. No literature search has been made.
   Not a claim of novelty.
+
+## 35. Rings with bushes: long spines as a finite check
+
+Work: [`src/blocks/WRITEUP.md`](src/blocks/WRITEUP.md); referees [`bush_A`](tools/meet/referee/bush_A.md),
+[`bush_B`](tools/meet/referee/bush_B.md). This widens §34 from a bare leg to a spine carrying small pieces.
+
+* **Ring lemma. Proved.** Any piece of tree with a throat line can serve as a ring; a ring hands exactly one
+  number to the next, the depth of its last node. (Classical in method: Younso,
+  [hexagonmath.org/2611.01156v1](https://hexagonmath.org/2611.01156v1), 27 Nov 2026, not peer reviewed, opened
+  in full by referee B, has the ring lemma and a closed finite table for lobsters of largest degree 3.)
+* **Spine theorem. Proved (computer-assisted).** Every tree that has a path such that each piece hanging on a
+  path node has at most 3 nodes, any shapes in any order, is graceful. The path need not be a longest path (at
+  11 nodes there is a member where no longest path works). The finite table (about 325,000 rings of at most 22
+  nodes) is produced by `src/blocks/spine.cpp`; it differs from run to run and is not committed; each referee
+  regenerated one and checked that it closes with an own checker. v on slot 0 is not claimed.
+* **Observation:** every order of bushes to 21 nodes built and tested (9,183,405 at 21), every member to 18
+  nodes, random members to 300 nodes (referee A) and whole trees to 2,951 nodes (referee B): 0 wrong.
+* What was known: caterpillars (Rosa 1967), trees with at most 4 leaves (Huang–Kotzig–Rosa 1982; so
+  four-legged spiders of all lengths), the members of largest degree 3 by Younso's preprint (4 of the 8
+  bushes), and all trees on at most 35 nodes by computer (Fang). For all 8 bushes together no result was found
+  (referee B, moderate search: Ng 1986, Wang–Jin–Lu–Zhang 1994 and Morgan 2002 seen only as citations; some
+  hosts blocked). Smallest member in no structural class found: 12 nodes; smallest not covered by anything
+  found: 36 nodes. Not a claim of novelty.
+* **Exact depth law. Proved** (proof in `bush_B`). For every throat line, Σ over nodes of (2 − degree) ×
+  (distance to the throat) = (n + 2 + D²)/2, D the difference of the two sides. So two bare legs cannot grow
+  together at bounded depth in any order; with a finite list of bushes, an end that waits sinks.
+* **Two combs. Classical in all but wording** (referee B): a graceful line of the bare path with the end on
+  the last slot N (Rosa), node on slot i sent to 2i and its leaf to 2(N − i) − 1 (smallest case of
+  Stanton–Zarnke), then glued into the throat (Huang–Kotzig–Rosa).
+* One bare spine with one bush of 4 to 9 nodes repeated: 474 of 482 bushes (8 open, the search gave up;
+  smallest a hub with three 2-legs). The worker's table; not checked by referee B.
+* Not reached: the hard shape (v between four big branches); the ring size needed with v of largest degree
+  grows from 3 to 7 between 7 and 13 nodes, so one fixed table for all trees looks false (Observation); three
+  or more open arms; unlimited leaves on a spine node.
