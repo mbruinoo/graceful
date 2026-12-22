@@ -7,7 +7,7 @@
 **What was found.**
 
 1. **For all sizes: if the root v has only one inner node next to it, R follows from a smaller tree.** The root end is cut off and glued back on. One case stays out: the first node that branches has exactly two branches and no leaf. *Argued, from the gluing lemma; not refereed.* (§1)
-2. **One small tree is enough to start from.** From one labelling of one tree with 2 inner nodes, small steps lead to labellings that settle R for *all* trees with 3 and 4 inner nodes (and so far for 17 of the 26 with 5; the search is still running), whatever the numbers of leaves. A small step: a leaf becomes an inner node with 1, 2 or 3 leaves, or a node goes in on an edge, or one or two leaves go in; at most 3 old edges are re-placed. *Computer-assisted, not refereed.* (§2)
+2. **One small tree is enough to start from.** From one labelling of one tree with 2 inner nodes, small steps lead to labellings that settle R for *all* trees with 3 and 4 inner nodes (and so far for 21 of the 26 with 5; the search is still running), whatever the numbers of leaves. A small step: a leaf becomes an inner node with 1, 2 or 3 leaves, or a node goes in on an edge, or one or two leaves go in; at most 3 old edges are re-placed. *Computer-assisted, not refereed.* (§2)
 3. **The labellings above lie very close to those below.** For each of the 130 pairs (a skeleton with 6 inner nodes, one of 5 inside it) some stored labelling below becomes a ready one above with at most 2 edges re-placed; 116 pairs need none. With two leaves given at once, 1 is always enough. (§3)
 4. **R holds for 10 of the 32 skeletons with 6 inner nodes that were open, so far; the separate check of these is still to be run.** *Computer-assisted, not refereed.* (§4)
 5. **The number of labellings needed does grow**, by a factor of about 2.5 to 3 for each inner node. So a proof cannot be a list; it has to be the step. (§4)
@@ -33,7 +33,8 @@
 | throat, beside | a gap under every edge; the two nodes at its sides are beside it | gap between 2 and 3, nodes 2 and 3 |
 | root end | v and the nodes after it, each with one inner node below, up to the first node w that branches (or the last inner node) | v – c – w in §1 |
 | leafless fork | an inner node with exactly two inner nodes below it and no leaf | w in `(2(0(1)[1]))` |
-| cut at w | T = L + H, glued at w: H some branches below w, L the rest | §5 |
+| cut at w | cut an edge w–b: B is the whole branch at b, L the rest | §5, picture |
+| depth t of w | t slots lie between w and the throat | w on 1, throat between 2 and 3: t = 1 |
 | arc | an edge, drawn | |
 
 ## 1. The root end can be cut off
@@ -76,7 +77,7 @@ Start: `(2[1])`, v with two leaves and p with one, the line 0–5, 0–4, 0–3,
 |---|---|---|---|---|
 | 3 | 3 | 3 | 6 | the one line above |
 | 4 | 9 | 9 | 75 | the pool for 3 |
-| 5 | 26 | 17 so far | (running) | the pool for 4 |
+| 5 | 26 | 21 so far | (running) | the pool for 4 |
 
 * **How** ([`aim.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/aim.py)): z3 names leaf numbers that no cone holds. Lines below are doubled to just the leaf numbers needed, and the step is tried there.
 * **Checks.** [`check7.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/check7.py) shares no code with the search. It checks each line and each clean set from the definitions, and asks z3 again whether the cones hold everything. [`stepcheck.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/stepcheck.py) checks the birth step: 3,574 random births, none with more edges re-placed than allowed. The parent of each line was not stored, so "from below only" rests on the search program.
@@ -137,15 +138,30 @@ The number of trees in the box grows by 4 each time, the lines by 2.5 to 3. With
 * **(a) survives.** Two or three leaves at once were the only way for `(()[])`, 3 inner nodes, without grow, and for `(()([]))`, 4, with it.
 * **(b) Hang a star by the hanging rule, then change the number of leaves.** A star fits in the throat when its node is beside the throat, or when exactly as many slots lie between as it has leaves; and y must not lie between ([`hang.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/hang.py), every case built). From the stored lines it reaches 1 of 3, 4 of 9, 10 of 26 and 48 of 75 skeletons with 3, 4, 5, 6 inner nodes. Only 46 of the 733 stored lines with 5 have a throat. **Dead as the only rule**, smallest `(()[])`. Removing the leaves of a star at depth 1 or more does not work: its edge then has the wrong length.
 * **(c) Node on an edge** was the only way for the paths `(([]))` and `((([])))`. Lemma 1 settles those by hand, so it is not needed after that in the range tested.
-* **(d) Cut at a node w** (own). Take some branches below w as H, w on 0; the rest L has v on 0 and w beside a throat; y comes off its own part. Rows of T reached when any line may be used for the parts ([`wsplit.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/wsplit.cpp), exact):
+* **(d) Cut the edge from w to a node b below it**, and keep *sets* instead of single lines. This is the strongest rule that is argued for all sizes; it has its own part, next.
 
-| nodes of T | 8 | 9 | 10 | 11 | 12 |
+### The cut rule
+
+![a branch slides into the gap](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/figures/skel_cut.png?raw=true)
+
+**Lemma 2 (argued; the joining is Classical in method, Kotzig 1973, Huang, Kotzig and Rosa 1982, as in [`src/join`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/join/WRITEUP.md)).** *Let B be the whole branch at b, L the rest of the tree. Let L have a line with v on 0, a throat, and t slots between w and the throat. Let B have a line with b on slot |B| − 1 − t. Put B into the throat and join w to b. The result is graceful with v on 0. A leaf y that comes off its own part alone still does, if (y in B) it stands before b, or (y in L) it does not stand between w and the throat.*
+
+*Why.* Every edge of L passes over the gap, so its length grows by |B|: these are the lengths from |B| + 1 up. B has 1 to |B| − 1. The edge from w to b has length t + (|B| − 1 − t) + 1 = |B|, the one missing. Take y out of B: every edge of L and the edge w–b get shorter by 1, and B without y is graceful. Take y out of L: L without y keeps its throat, and w–b keeps its length. ∎
+
+**Sets, not lines.** The helm of this notebook suggested the view of [`src/e2e`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/e2e/WRITEUP.md): keep the *set* of all t that L allows and of all slots that B allows, with y marked. **It does apply to readiness at p**: one common t is enough. Rows of T reached, with the sets taken from all lines ([`dsplit.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/dsplit.cpp), exact):
+
+| v with two or more inner neighbours, nodes of T | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|
-| v with one inner neighbour | 12 of 12 | 33 of 34 | 90 of 94 | 252 of 261 | 708 of 726 |
-| v with two or more | 2 of 7 | 11 of 30 | 50 of 111 | 194 of 375 | 711 of 1,211 |
-| the same, share | 29 % | 37 % | 45 % | 52 % | 59 % |
+| a branch of v itself only ([`vsplit.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/vsplit.cpp)) | 2 of 7 | 10 of 30 | 43 of 111 | 160 of 375 | 549 of 1,211 |
+| w only beside the throat ([`wsplit.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/wsplit.cpp)) | 2 | 11 | 50 | 194 | 711 |
+| **any w, sets** | 3 | 16 | 65 | 238 | 833 |
+| the same, share | 43 % | 53 % | 59 % | 63 % | 69 % |
 
-  The share grows. The smallest row it misses is `((()[])(())())`, 7 nodes, so it is dead as the only rule. Moving a whole branch of v into the throat instead ([`vsplit.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/vsplit.cpp)) reaches 549 of 1,211 at 12.
+With one inner neighbour: 12 of 12, 33 of 34, 90 of 94, 252 of 261, 708 of 726. The sets reach everything the wsplit cut reaches up to 11 nodes. The share still grows. The smallest row missed is still `((()[])(())())`, 7 nodes, so it is **dead as the only rule**; it covers the large trees better than the small ones.
+
+*Check* ([`dcheck.py`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/skel/dcheck.py), no shared code): 20,000 random joins to 18 nodes, 39,978 leaves y tested, 0 wrong.
+
+**What it says about the hypothesis.** Hang the branches of v one after another, the one with p last. The last one needs no throat; it needs a line with its root on slot |C| − 1 − t, ready at p, where t is fixed by the other branches. R is the case t = 0. So for v with two or more inner neighbours the smaller tree must be ready *with its root on a prescribed slot*. That is the stronger statement an induction on inner nodes would have to carry. It cannot hold for every slot of every tree: some of the rows missed above are exactly that.
 
 ## 6. The tower on 30, 50 and 100 nodes
 
@@ -166,7 +182,7 @@ One leaf or two at a time, p fixed, at most 3 edges re-placed per step, walks in
 ## 7. What this leaves for (A)
 
 * **By argument** only two kinds of T′ are left for the step: v with two or more inner neighbours; and a leafless fork at the end of the walk from v.
-* **Next.** (i) The leafless fork: which rows with a root of degree 2 have no ready line? R can fail there, so the list must be known. (ii) v with two or more inner neighbours: the cut at w needs "v on 0 and w beside a throat" for a smaller tree. Which (v, w) have that? The share reached grows with the size, so a statement "from some size on" may be the right one. (iii) Store the parent of each line, to see whether one rule picks the edges that are re-placed.
+* **Next.** (i) The leafless fork: which rows with a root of degree 2 have no ready line? R can fail there, so the list must be known. (ii) v with two or more inner neighbours: for which slots t is a branch ready at p with its root on slot t? The share reached by Lemma 2 grows with the size, so a statement "from some size on", with the small trees by search, may be the right one. (iii) A builder like that of `src/e2e` that carries these marked sets; it should get past the wall at 100 nodes in §6. Not tried here. (iv) Store the parent of each line, to see whether one rule picks the edges that are re-placed.
 
 ## 8. Expected and found
 
@@ -176,7 +192,7 @@ One leaf or two at a time, p fixed, at most 3 edges re-placed per step, walks in
 |---|---|
 | every pair within 2 edges, half of them 0 | right from 4 → 5 on, and better: 116 of 130 need none; at 3 → 4 one pair needs 3 |
 | a given line fails at 3 edges one time in five | wrong: one in ten |
-| all with 4 inner nodes and more than 20 of 26 with 5 from below | 4 nodes: right; 5 nodes: 17 so far |
+| all with 4 inner nodes and more than 20 of 26 with 5 from below | 4 nodes: right; 5 nodes: 21 so far |
 | 3 to 8 of the 32 stay open | (running) |
 | lines needed grow by 3 per free node | about right: 2.5 to 3 |
 | (a) never the only way | wrong: smallest `(()[])` |
@@ -188,9 +204,9 @@ One leaf or two at a time, p fixed, at most 3 edges re-placed per step, walks in
 ## 9. Commands
 
 ```sh
-mkdir -p src/skel/out src/ready/out; for p in dirs holes near climb vsplit wsplit; do g++ -O3 -march=native -fopenmp -w -o src/skel/out/$p src/skel/$p.cpp; done; g++ -O3 -march=native -fopenmp -w -o src/ready/out/gline src/ready/gline.cpp     # needs z3-solver for python
+mkdir -p src/skel/out src/ready/out; for p in dirs holes near climb vsplit wsplit dsplit; do g++ -O3 -march=native -fopenmp -w -o src/skel/out/$p src/skel/$p.cpp; done; g++ -O3 -march=native -fopenmp -w -o src/ready/out/gline src/ready/gline.cpp     # needs z3-solver for python
 python3 src/skel/check7.py src/skel/cert/up3.txt -size 3 -tests 50; python3 src/skel/check7.py src/skel/cert/up4.txt -size 4 -tests 100; python3 src/skel/check7.py src/skel/cert/up5.txt -size 5 -tests 100; python3 src/skel/check7.py src/skel/cert/s6new.txt; python3 src/skel/stepcheck.py 1200
-python3 src/skel/strip.py 3000; src/skel/out/wsplit 12; src/skel/out/vsplit 12; for s in 2 3 4 5; do python3 src/skel/hang.py $s; done
+python3 src/skel/strip.py 3000; src/skel/out/wsplit 12; G=1 src/skel/out/dsplit 12; python3 src/skel/dcheck.py 20000; src/skel/out/vsplit 12; for s in 2 3 4 5; do python3 src/skel/hang.py $s; done
 for J in 1 2 3; do for s in 3 4 5; do python3 src/skel/births.py $s 3 $J 1000000; done; done; python3 src/skel/anyj.py 4 6
 src/skel/chain.sh; src/skel/tourn.sh; src/skel/retry5.sh; src/skel/close.py; src/skel/need.py     # the climb, the tournament, six inner nodes, growth: arguments in the first lines; random search, other lines each time
 python3 src/skel/ptrees.py 30 4 7 > src/skel/out/t30.txt; src/skel/out/climb 15 3 5 < src/skel/out/t30.txt > src/skel/out/c30.txt; python3 src/skel/climbchk.py src/skel/out/c30.txt
