@@ -65,9 +65,9 @@ def job(a):
     t=time.time();r,k,s=solve(adj,v,R,cap,strict,seed,tl);d=dict(kind=kind,n=len(adj),r=r,passes=k,use=dict(s.use),sec=round(time.time()-t,2),degv=len(adj[v]))
     if r!='ok': d['name']=name(adj,v);d['cls'],d['info']=classify(s,r);d['placed']=s.placed;d['noleg']=not any(s.T.halfcomb(b) and not any(s.T.halfcomb(b)) for b in s.T.br[v]) and not s.T.lv[v]
     return d
-def alltrees(nmax):
+def alltrees(nmax,nmin=5):
     import networkx as nx
-    for n in range(5,nmax+1):
+    for n in range(nmin,nmax+1):
         seen=set()
         for G in nx.nonisomorphic_trees(n):
             A=[list(G[i]) for i in range(n)]
@@ -85,7 +85,7 @@ def report(D):
 if __name__=='__main__':
     a=sys.argv;METHOD=next((x for x in ('slots','both','all3') if x in a),'greedy');St.usetail='notail' not in a;St.grant=next((x[6:] for x in a if x.startswith('grant=')),'');St.usepairs='nopair' not in a;strict='strict' in a
     if a[1]=='all':
-        cap,R=int(a[3]),int(a[4]);J=[('all',c,None,0,R,cap,strict,1,None) for c in alltrees(int(a[2]))];tag='all%s_%d%s%s'%(a[2],cap,'s'*strict,'_nt'*(not St.usetail)+('_g'+St.grant if St.grant else '')+('_'+METHOD if METHOD!='greedy' else ''))
+        cap,R=int(a[3]),int(a[4]);J=[('all',c,None,0,R,cap,strict,1,None) for c in alltrees(int(a[2]),int(next((x[4:] for x in a if x.startswith("min=")),5)))];tag='all%s_%d%s%s'%(a[2],cap,'s'*strict,'_nt'*(not St.usetail)+('_g'+St.grant if St.grant else '')+('_'+METHOD if METHOD!='greedy' else ''))
     else:
         n,cnt,cap,R=map(int,a[2:6]);ks=[x for x in a[6:] if x in KINDS] or KINDS;J=[];tag='rnd%d_%d%s%s'%(n,cap,'s'*strict,'_nt'*(not St.usetail)+('_g'+St.grant if St.grant else '')+('_'+METHOD if METHOD!='greedy' else ''))
         for k in ks:

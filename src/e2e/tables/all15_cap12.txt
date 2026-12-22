@@ -1,0 +1,3 @@
+kind            n  trees  1 pass%   built%  missing
+all            15  24976     91.2    100.0  {}   (0.0s)
+rules used (number of built trees that used them): {'slots': 24976, 'held back': 2208}

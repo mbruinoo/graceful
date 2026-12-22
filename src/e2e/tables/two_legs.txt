@@ -1,0 +1,70 @@
+(2,) odd 1 even 1 | throat y | any yy
+(3,) odd 2 even 1 | throat yy | any yyy
+(4,) odd 2 even 2 | throat yy | any yyyy
+(5,) odd 3 even 2 | throat y.y | any yyyyy
+(6,) odd 3 even 3 | throat yyy | any yyyyyy
+(7,) odd 4 even 3 | throat yyyy | any yyyyyyy
+(8,) odd 4 even 4 | throat yyyy | any yyyyyyyy
+(9,) odd 5 even 4 | throat yy.yy | any yyyyyyyyy
+(10,) odd 5 even 5 | throat yyyyy | any yyyyyyyyyy
+(11,) odd 6 even 5 | throat yyyyyy | any yyyyyyyyyyy
+(2, 2) odd 2 even 2 | throat  | any yy
+(2, 3) odd 3 even 2 | throat y | any yyyy
+(2, 4) odd 3 even 3 | throat y | any yyyyy
+(2, 5) odd 4 even 3 | throat yy | any yyyyyy
+(2, 6) odd 4 even 4 | throat y | any yyyyyyy
+(2, 7) odd 5 even 4 | throat yy | any yyyyyyyy
+(2, 8) odd 5 even 5 | throat yy | any yyyyyyyyy
+(2, 9) odd 6 even 5 | throat yyy | any yyyyyyyyyy
+(2, 10) odd 6 even 6 | throat yy | any yyyyyyyyyyy
+(3, 3) odd 4 even 2 | throat y | any yyyy
+(3, 4) odd 4 even 3 | throat yy | any yyyyyy
+(3, 5) odd 5 even 3 | throat yy | any yyyyyyy
+(3, 6) odd 5 even 4 | throat yy | any yyyyyyyy
+(3, 7) odd 6 even 4 | throat yyy | any yyyyyyyyy
+(3, 8) odd 6 even 5 | throat yyy | any yyyyyyyyyy
+(3, 9) odd 7 even 5 | throat yy | any yyyyyyyyyyy
+(4, 4) odd 4 even 4 | throat y | any yyyyyyy
+(4, 5) odd 5 even 4 | throat yy | any yyyyyyyy
+(4, 6) odd 5 even 5 | throat yy | any yyyyyyyyy
+(4, 7) odd 6 even 5 | throat yyy | any yyyyyyyyyy
+(4, 8) odd 6 even 6 | throat yy | any yyyyyyyyyyy
+(5, 5) odd 6 even 4 | throat yyy | any yyyyyyyyy
+(5, 6) odd 6 even 5 | throat yyy | any yyyyyyyyyy
+(5, 7) odd 7 even 5 | throat yy | any yyyyyyyyyyy
+(6, 6) odd 6 even 6 | throat yy | any yyyyyyyyyyy
+(2, 2, 2) odd 3 even 3 | throat  | any yyy
+(2, 2, 3) odd 4 even 3 | throat  | any yyyyy
+(2, 2, 4) odd 4 even 4 | throat  | any yyyyyy
+(2, 2, 5) odd 5 even 4 | throat y | any yyyyyyy
+(2, 2, 6) odd 5 even 5 | throat  | any yyyyyyyy
+(2, 2, 7) odd 6 even 5 | throat y | any yyyyyyyyy
+(2, 2, 8) odd 6 even 6 | throat y | any yyyyyyyyyy
+(2, 3, 3) odd 5 even 3 | throat  | any yyyyyy
+(2, 3, 4) odd 5 even 4 | throat y | any yyyyyyy
+(2, 3, 5) odd 6 even 4 | throat y | any yyyyyyyy
+(2, 3, 6) odd 6 even 5 | throat y | any yyyyyyyyy
+(2, 3, 7) odd 7 even 5 | throat y | any yyyyyyyyyy
+(2, 4, 4) odd 5 even 5 | throat  | any yyyyyyyy
+(2, 4, 5) odd 6 even 5 | throat y | any yyyyyyyyy
+(2, 4, 6) odd 6 even 6 | throat y | any yyyyyyyyyy
+(2, 5, 5) odd 7 even 5 | throat y | any yyyyyyyyyy
+(3, 3, 3) odd 6 even 3 | throat  | any yyyyyyy
+(3, 3, 4) odd 6 even 4 | throat y | any yyyyyyyy
+(3, 3, 5) odd 7 even 4 | throat y | any yyyyyyyyy
+(3, 3, 6) odd 7 even 5 | throat y | any yyyyyyyyyy
+(3, 4, 4) odd 6 even 5 | throat  | any yyyyyyyyy
+(3, 4, 5) odd 7 even 5 | throat y | any yyyyyyyyyy
+(4, 4, 4) odd 6 even 6 | throat  | any yyyyyyyyyy
+(2, 2, 2, 2) odd 4 even 4 | throat  | any yyyy
+(2, 2, 2, 3) odd 5 even 4 | throat  | any yyyyy
+(2, 2, 2, 4) odd 5 even 5 | throat  | any yyyyyyy
+(2, 2, 2, 5) odd 6 even 5 | throat  | any yyyyyyyy
+(2, 2, 2, 6) odd 6 even 6 | throat  | any yyyyyyyyy
+(2, 2, 3, 3) odd 6 even 4 | throat  | any yyyyyyy
+(2, 2, 3, 4) odd 6 even 5 | throat  | any yyyyyyyy
+(2, 2, 3, 5) odd 7 even 5 | throat  | any yyyyyyyyy
+(2, 2, 4, 4) odd 6 even 6 | throat  | any yyyyyyyyy
+(2, 3, 3, 3) odd 7 even 4 | throat  | any yyyyyyyy
+(2, 3, 3, 4) odd 7 even 5 | throat  | any yyyyyyyyy
+(3, 3, 3, 3) odd 8 even 4 | throat  | any yyyyyyyyy

@@ -5,7 +5,10 @@
 #include <algorithm>
 #include <vector>
 using namespace std;
-namespace{ struct S{int M,t,al,k; const int*par,*w,*grp,*need; vector<int>ad[16]; int col[16],pos[16],at[40]; bool us[40]; long nodes,lim; int best,bp[16]; long sols; int pen;
+#ifndef MX
+#define MX 12   // the builder never searches more than 12 new nodes; two.py big compiles with -DMX=40
+#endif
+namespace{ struct S{int M,t,al,k; const int*par,*w,*grp,*need; vector<int>ad[MX+4]; int col[MX+4],pos[MX+4],at[3*MX+4]; bool us[3*MX+4]; long nodes,lim; int best,bp[MX+4]; long sols; int pen;
  int cost(){int c=0; if(al)for(int i=1;i<=M;i++)if(w[i]){int d=col[i]?pos[i]-(t+k+1):t+k-pos[i]; c+=w[i]*d;}
   int g=0; for(int i=1;i<=M;i++)g=max(g,grp[i]);
   for(int G=1;G<=g;G++)if(need[G]){ // group G: leaves of one node, need[G] more wanted. a clean single serves all, a clean pair serves even numbers
@@ -29,7 +32,7 @@ namespace{ struct S{int M,t,al,k; const int*par,*w,*grp,*need; vector<int>ad[16]
    else for(int m=1;m<=M;m++)if(pos[m]<0&&par[m]>0&&pos[par[m]]<0){int p=par[m];for(int o=0;o<2;o++){int i=o?p:m,j=o?m:p;if(!side(i,a)||!side(j,b))continue;
       if(place(i,a,un,u)){if(place(j,b,u2,v2)){rec(L-1);un_(j,u2,v2);}un_(i,un,u);} if(stop())return;}}}}
 };}
-extern "C" int fill(int M,int t,const int*par,int al,const int*w,const int*grp,const int*need,int pen,long lim,int seed,int*out){ if(M>12)return -2;
+extern "C" int fill(int M,int t,const int*par,int al,const int*w,const int*grp,const int*need,int pen,long lim,int seed,int*out){ if(M>MX)return -2;
  S s;s.M=M;s.t=t;s.al=al;s.par=par;s.w=w;s.grp=grp;s.need=need;s.pen=pen;s.lim=lim;s.nodes=0;s.best=1<<29;s.sols=0;
  s.col[0]=0;int k=0;for(int i=1;i<=M;i++){s.col[i]=1-s.col[par[i]];k+=!s.col[i];s.ad[i].push_back(par[i]);s.ad[par[i]].push_back(i);}s.k=k;
  if(seed)for(int i=0;i<=M;i++)for(size_t j=s.ad[i].size();j>1;j--){seed=(seed*1103515245u+12345u)&0x7fffffff;swap(s.ad[i][j-1],s.ad[i][(seed>>8)%j]);}

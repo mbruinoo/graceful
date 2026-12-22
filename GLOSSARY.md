@@ -20,8 +20,8 @@ search from the definition, and the script checks the property it shows. What **
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
 [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
-[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) ·
-[Pair swap](#pair-swap)
+[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
+[Segment](#segment) · [Two at once](#two-at-once) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -489,6 +489,37 @@ Take a line with a [throat](#throat) and reverse the order of the nodes on each 
 stays graceful ([`src/hub`](src/hub/WRITEUP.md)).
 
 ![inside out](figures/gloss_inside_out.png)
+
+## Slot set
+
+All the slots on which the root of a [branch](#branch) can stand, counted from the outside, in lines that have a [gap with every arc
+above it](#throat). A leaf has the slot set 0. The set says how deep a waiting node may be when the branch is put in
+([`src/e2e`](src/e2e/WRITEUP.md) §3).
+
+![the slots of a root](figures/e2e_slotset.png)
+
+## Full branch
+
+A branch whose root can stand on every slot of its side: its [slot set](#slot-set) is everything. The branch in the picture under
+[Slot set](#slot-set) is full. A full branch hung on the root of a full branch is full again when the sizes are balanced
+([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; argued, not refereed).
+
+![two full branches joined](figures/e2e_join.png)
+
+## Segment
+
+A branch with one deeper branch cut off at a node p. We keep two numbers for each line of it: the slot of the root b and the
+number of slots between p and the [throat](#throat). Segments are put together like links of a chain
+([`src/e2e`](src/e2e/WRITEUP.md) §3).
+
+![a segment and the same one inside out](figures/e2e_segment.png)
+
+## Two at once
+
+The last two branches of the root put in together, when neither would fit after the other. In the picture the legs of 7 and 9
+nodes go in together ([`src/e2e`](src/e2e/WRITEUP.md) §5; seen in small cases, no rule for all sizes yet).
+
+![two legs put in at once](figures/e2e_two.png)
 
 ## Swap for a leg of 3
 
