@@ -6263,7 +6263,10 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   (the last step is the Cauchy–Schwarz inequality). Never wrong on all 32,507 trees with 2 to 16 nodes. So a tree
   of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (Huang–Kotzig–Rosa 1982, as
   quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). Shiue and Lu 2012 credit the diameter-4 statement
-  to Rosa 1967 (their Corollary 2.1). Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
+  to Rosa 1967 (their Corollary 2.1), and that is right: Rosa, *On certain valuations of the vertices of a graph*,
+  Theory of Graphs (Rome 1966), pp. 349–355 (read 22 Dec 2026 from its text layer), Theorem 2 (a tree whose
+  base is a path has an α-valuation) and Theorem 3 (no tree of diameter 4 whose base is not a path has one;
+  stated without proof) together give it. So the first source is Rosa 1967, not Huang–Kotzig–Rosa 1982. Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
   any two of them small together: no such labelling) is a different necessary condition: it gives "a centre with
   p legs of 2 nodes and one leg of 3 nodes has none for p ≥ 3" by hand for every p, where the wide-node bound
   decides only from p = 6, and it forbids trees the bound cannot (five legs of 3 edges, 16 nodes). The bound for
