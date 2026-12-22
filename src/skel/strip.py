@@ -16,14 +16,22 @@ def glue(A,w,H):   # H (its root on 0) goes into the throat of A beside w
     f=lambda q: W+q if right else W-q
     return [(up(a),up(b)) for a,b in A]+[(f(a),f(b)) for a,b in H],f
 def off(E,y): D=[(a-(a>y),b-(b>y)) for a,b in E if y not in (a,b)]; return D
-low=[l for s in (2,3,4,5) for l in stored(s)]; n=0; big=0
+low=[l for s in (2,3,4,5) for l in stored(s)]; n=0; big=0; up=0
 for _ in range(int(sys.argv[1])):
     lv=[R.randint(2,9)]+[R.randint(0,6) for _ in range(R.randint(0,5))]; A,w=zig(lv); assert good(A) and sum(0 in e for e in A)==lv[0]+1
     k,a,X,L,y=parse(R.choice(low)); K,p=tree(k); H=[(X[u],X[c]) for u in range(len(K)) for c in K[u]]+[(X[u],q) for u in range(len(K)) for q in L[u]]
-    if R.random()<.5: H.append((X[p],y)); Y=y             # w = root of the row, p deeper
+    t=R.random()
+    if t<.35: H.append((X[p],y)); Y=y             # w = root of the row, p deeper
+    elif t<.7:   # p on the walk above w: from w on 0 up to p on 0, each new node on a new last slot, turned round, then its leaves; y on the longest arc
+        H=off(H+[(X[p],y)],y)
+        for _ in range(R.randint(1,4)):
+            H.append((0,len(H)+1)); N=len(H); H=[(N-a,N-b) for a,b in H]
+            for _ in range(R.randint(0,4)): H.append((0,len(H)+1))
+            assert good(H)
+        H.append((0,len(H)+1)); Y=len(H); up+=1
     else: H=off(H+[(X[p],y)],y); H.append((0,len(H)+1)); Y=len(H)          # w = p on 0, y on the longest arc
     G,f=glue(A,w,H); assert good(G) and good(off(G,f(Y))) and sum(0 in e for e in G)==lv[0]+1; n+=1; big=max(big,len(G)+1)
-print('glued and checked',n,'wrong 0, largest',big,'nodes')
+print('glued and checked',n,'wrong 0, largest',big,'nodes; p above w in',up)
 for s in range(2,9):
     S=skeletons(s); c=Counter()
     for k in S:
