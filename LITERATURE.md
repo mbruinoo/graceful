@@ -32,6 +32,7 @@ PDFs are not kept in this repository (see "Where the papers live" at the end).
 | Gnang, Composition Lemma ([arXiv:2202.03178](https://arxiv.org/abs/2202.03178) Lemma 25) | loop move (§30) | re-hangs every vertex on its grandparent, allows relabelling, an inequality |
 | Vietri, Util. Math. 89 (2012) 275–287 (preprint, 14 pp.) | the identity of §30 | **opened** (ledger row 108): elementary symmetric functions of the edge differences mod 2, applied to spiders; no exact integer identity; the §30 identity reduces mod 2 to Rosa's degree-1 condition, not to his degree-2 one. His Australas. J. Combin. 73 (2019) 261–273: not opened |
 | Dumitru, Nacu, [arXiv:2607.12597](https://arxiv.org/abs/2607.12597); Sethuraman, Ragukumar 2017 (via DS6) | fixed-end lemma, two-end form (§27) | found in pass 3 as relatives; see ledger row 75 |
+| Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) Lemma 3.34; [arXiv:1402.6570](https://arxiv.org/abs/1402.6570) Thm 4; Balbuena, García-Vázquez, Marcote, Valenzuela, Appl. Math. Lett. 20 (2007) 370–375 (**not opened**, via DS6) | the no-search class and two-stack lemma (§31) | simplest case (all leaves at one depth, odd child counts) is theirs; leaves above the last two levels, and leaf siblings there, are not covered; the two-stack machine is the Hrnčiar–Haviar first-type transfer chain |
 | Adamaszek, [arXiv:math/0608513](https://arxiv.org/abs/math/0608513); [OEIS A006967](https://oeis.org/A006967) | graceful labelings of paths | counts; nothing on cycles of π |
 
 ## Not found, after a partial search
@@ -43,7 +44,7 @@ the leaf bound (§30).
 ## Wanted and not reached
 
 Huang–Kotzig–Rosa 1982 (the paper itself) · Rosa 1967 · Chung, Hwang, Ars Combin. 11 (1981) ·
-Hrnčiar–Haviar 2001 (the paper itself) · Koh, Rogers, Tan (several) · Burzio, Ferrarese, Discrete Math. 181
+Hrnčiar–Haviar 2001 (the paper itself) · Balbuena et al. 2007 · Koh, Rogers, Tan (several) · Burzio, Ferrarese, Discrete Math. 181
 (1998) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
 0-rotatable caterpillars · Broersma, Hoede 1999 · Horton's thesis · [arXiv:2605.02303](https://arxiv.org/abs/2605.02303)
 (download failed) · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).

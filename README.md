@@ -5796,10 +5796,13 @@ through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRI
   (referee A, from memory); the "comes off" statement was not found.
 * **A class built with no search. Proved** (WRITEUP §5 with the repairs in closed_A; two referees; exact class
   in closed_B). Simplest case: all leaves at one depth and every non-leaf node with an odd number of children;
-  this case is **Classical** when v is the middle (Superdock, [arXiv:1402.6570](https://arxiv.org/abs/1402.6570)
-  Thm 4(c); Balbuena, García-Vázquez, Marcote, Valenzuela, Appl. Math. Lett. 20 (2007) 370–375, not opened).
-  The general class allows extra leaves at depths 1 to h − 1; whether that part is known is not settled
-  (literature check running). Tested by the referees' own code to 60,899 nodes, 0 failures.
+  this case is **Classical** (Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) Lemma 3.34, odd
+  radial rooted trees, by the same transfer order; Balbuena, García-Vázquez, Marcote, Valenzuela, Appl. Math.
+  Lett. 20 (2007) 370–375, not opened). The general class allows extra leaves at depths 1 to h − 1. Closest
+  relative: Superdock, [arXiv:1402.6570](https://arxiv.org/abs/1402.6570) Thm 4(d), (e), which allows leaves
+  only on the last two levels and forbids leaf siblings there; an 18-node member not covered by it is given in
+  closed_A and is an instance of Superdock's open Conjecture 6.1. The general class was not found (ledger row
+  115, moderate search; not a claim of novelty). Tested by the referees' own code to 60,899 nodes, 0 failures.
 * Candidate TE (two-ended rule): v on 0, one node per step, each new bracket the longest or the shortest left,
   unused labels in at most two blocks, from every node of degree ≥ 3. True for all trees on n ≤ 18 (largest
   degree: n ≤ 20). **Fails** at 36 nodes: the spider S(1,3,31) from its centre (referee B, two exhaustive
