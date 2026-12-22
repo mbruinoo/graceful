@@ -96,8 +96,9 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="graph"><p>Graph theory is the branch of mathematics that studies <b>networks</b>.</p></section>
 <section class="step multi" data-s="parts0" data-ph="parts0,parts1,parts2"><div class="pin"><p>Graph theory uses diagrams of<span id="pt1" class="late nf"> <b id="wn">nodes</b> (or dots)</span><span id="late" class="late nf"> connected by <b id="we">edges</b> (or lines).</span></p></div></section>
 <section class="step" data-s="places"><p>Graphs are abstractions that can represent social networks, constellations, and distances between different places.</p><p>For example, let's say we wanted to find the distance between nodes <i>A</i> and <i>B</i> on this graph.</p></section>
-<section class="step" data-s="roads"><p>If we label each edge with the distance between each point, then we can apply an algorithm like <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">Dijkstra's Algorithm</a> to compute the shortest path between those two locations.</p></section>
-<section class="step" data-s="take"><p>That's one example of how labelling a graph can solve a problem. We can define our own rules to label graphs in different ways.</p></section>
+<section class="step" data-s="labd"><p>If we label each edge with the distance between each point, it can still be difficult to see right away what the shortest path is.</p></section>
+<section class="step" data-s="roads"><p>But if we draw the edges to scale, so that each one is as long as its label says, we can see the shortest path right away.</p></section>
+<section class="step" data-s="take"><p>The problem becomes much easier once the labels on a graph stand for real distances. We'll come back to this idea with the Graceful Tree Conjecture.</p></section>
 <section class="step" data-s="loops"><p>Some graphs, like this one, contain <span class="rw">cycles</span> between nodes.</p></section>
 <section class="step" data-s="tree"><p>A <b>tree</b>, on the other hand, is a graph that contains no cycles.</p></section>
 <section class="step" data-s="rule"><p>Let's say we labelled the nodes on this tree with numbers 1, 2, 3, 4, and so on.</p></section>
@@ -135,7 +136,8 @@ const net=mk("g","layer",G),gAx=at(mk("line","axis off",net),{x1:40,x2:560,y1:39
 // ---------- the loose graph ----------
 const MAIN="abcdefghi".split(""),T6N="abcdef".split(""),BIGN="abcdefjklmnopq".split(""),PLAYN="abcde".split("");
 const T6=["ab","ac","ad","be","bf"],EX=["cg","gh","di"],LP=["cd","ef","gd"],BG=["cj","ck","dl","lm","en","fo","op","jq"],PE=["ab","ac","ad","be"];
-const MILES={ab:12,ac:7,ad:9,be:5,bf:8,cg:6,gh:4,di:11,cd:3,ef:6,gd:10};
+// To-scale positions for the distance example; each edge label is its drawn length in units of 22.
+const TS={h:[545,165],g:[461,190],c:[373,187],d:[392,296],a:[267,214],i:[420,403],b:[137,190],f:[51,165],e:[118,276]},MILES={};for(const k of ["ab","ac","ad","be","bf","cg","gh","di","cd","ef","gd"])MILES[k]=Math.round(Math.hypot(TS[k[0]][0]-TS[k[1]][0],TS[k[0]][1]-TS[k[1]][1])/22);
 const L6={a:6,b:1,c:3,d:4,e:2,f:5},LB={a:5,b:1,c:3,d:4,e:2,f:6};
 const KIND={dot:9,bolt:13,ring:17,sm:10,md:13,xs:9};
 // The tree grown from 14 to 35 nodes: [new node, its parent, swaps used, labels of all nodes so far]. Found by figures-free search: each step is graceful and at most two swaps from the one before.
@@ -145,7 +147,7 @@ const nodes={},edges={};let bulk=false,fallRank={},playHint=false,hintT=0,concl=
 const START={a:[320,250],b:[215,225],e:[130,165],f:[125,290],c:[410,195],d:[415,320],g:[495,250],h:[560,170],i:[395,420]};
 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKL".split("").forEach((id,i)=>{const p={id,x:(START[id]||[300,250])[0],y:(START[id]||[300,250])[1],vx:0,vy:0,f:false,live:false,r:9,rT:9,kind:"dot",txt:"",tw:null};
  p.g=mk("g","n off",gN);p.c=at(mk("circle","",p.g),{r:9});p.b=at(mk("path","bolt",p.g),{d:"M2.5,-8.5 L-4.5,1.2 H-.3 L-2.5,8.5 L4.5,-1.2 H.3 Z"});p.t=mk("text","",p.g);nodes[id]=p;
- p.c.addEventListener("pointerdown",ev=>{if(cfg.drop||cfg.play)return;ev.preventDefault();p.c.setPointerCapture(ev.pointerId);drag=p;p.f=true});
+ p.c.addEventListener("pointerdown",ev=>{if(cfg.drop||cfg.play||cfg.fixed)return;ev.preventDefault();p.c.setPointerCapture(ev.pointerId);drag=p;p.f=true});
  p.c.addEventListener("pointermove",ev=>{if(drag!==p)return;const q=pt(ev);p.x=clamp(q[0],20,W-20);p.y=clamp(q[1],20,H-20);p.vx=p.vy=0;alpha=Math.max(alpha,.3)});
  const up=()=>{if(drag===p){drag=null;p.f=false}};p.c.addEventListener("pointerup",up);p.c.addEventListener("pointercancel",up)});
 const GE=GROW.map(g=>g[1]+g[0]),GIDS=BIGN.concat(GROW.map(g=>g[0])),GFIN={};GROW[GROW.length-1][3].split(".").forEach((v,i)=>GFIN[GIDS[i]]=+v);
@@ -156,7 +158,7 @@ const co={n:mk("g","co off",gC),e:mk("g","co off",gC)};for(const k in co){co[k].
 function live(e){return e.on&&e.a.live&&e.b.live}
 function tick(){const L=Object.values(nodes).filter(p=>p.live),E=Object.values(edges).filter(live),deg={};for(const p of L)deg[p.id]=0;for(const e of E){deg[e.a.id]++;deg[e.b.id]++}
  for(const e of E){const a=e.a,b=e.b;let dx=b.x+b.vx-a.x-a.vx||.01,dy=b.y+b.vy-a.y-a.vy||.01;const d=Math.hypot(dx,dy),k=(d-(e.L||LEN))/d*alpha/Math.min(deg[a.id],deg[b.id]),w=deg[a.id]/(deg[a.id]+deg[b.id]);dx*=k;dy*=k;b.vx-=dx*w;b.vy-=dy*w;a.vx+=dx*(1-w);a.vy+=dy*(1-w)}
- const ch=LEN*LEN*(cfg.dist?.1:.28);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],dx=b.x-a.x||.01,dy=b.y-a.y||.01,s=ch*alpha/Math.max(dx*dx+dy*dy,400);a.vx-=dx*s;a.vy-=dy*s;b.vx+=dx*s;b.vy+=dy*s}
+ const ch=LEN*LEN*.28;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],dx=b.x-a.x||.01,dy=b.y-a.y||.01,s=ch*alpha/Math.max(dx*dx+dy*dy,400);a.vx-=dx*s;a.vy-=dy*s;b.vx+=dx*s;b.vy+=dy*s}
  for(const p of L){p.vx+=(W/2-p.x)*.035*alpha;p.vy+=(H/2-p.y)*.045*alpha;if(p.f){p.vx=p.vy=0;continue}p.vx*=.6;p.vy*=.6;const m=p.kind=="dot"||p.kind=="bolt"?46:p.r+8;p.x=clamp(p.x+p.vx,m,W-m);p.y=clamp(p.y+p.vy,m,H-m)}}
 // An edge lies on a loop exactly when the graph stays in one piece without it.
 function onLoop(skip){const E=Object.values(edges).filter(e=>live(e)&&e!==skip),seen={},st=[skip.a];seen[skip.a.id]=1;while(st.length){const v=st.pop();for(const e of E){const w=e.a===v?e.b:e.b===v?e.a:null;if(w&&!seen[w.id]){seen[w.id]=1;st.push(w)}}}return!!seen[skip.b.id]}
@@ -184,13 +186,13 @@ function used(m,cnt,plain,hl){const U=$("used");U.className=m?(m>8?"tiny":""):"o
 function nlist(n,has){const N=$("nl");N.textContent="";N.className=n>8?"tiny":"";if(!n)return;N.append("Nodes: ");for(let v=1;v<=n;v++){const s=document.createElement("span");s.className="cn";s.textContent=v;s.style.visibility=has(v)?"":"hidden";N.append(s)}}
 function later(ms,f){timers.push(setTimeout(()=>{f();refresh()},ms))}
 const base={N:MAIN,E:T6.concat(EX,LP),kind:"dot",len:74},t6={N:T6N,E:T6,kind:"ring",len:108},t6n={...t6,ncap:1};
-const SC={graph:{...base,cap:"Example of a network"},parts0:base,parts1:{...base,co:1},parts2:{...base,co:2},places:{...base,ends:1},roads:{...base,ends:1,dist:1,roads:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
+const SC={graph:{...base,cap:"Example of a network"},parts0:base,parts1:{...base,co:1},parts2:{...base,co:2},places:{...base,ends:1},labd:{...base,ends:1,dist:1},roads:{...base,ends:1,dist:1,roads:1,fixed:1},loops:{...base,loops:1,cap:"Example of a graph with *cycles*"},
  tree:{...base,E:T6.concat(EX),loops:1,cap:"Example of a graph without cycles (also called a tree)"},rule:t6,nodes:{...t6n,labs:L6},edges:{...t6n,labs:L6,elab:1,used:5,only:"bf",hi:"bf"},rest:{...t6n,labs:L6,elab:1,used:5},graceful:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
  swap:{...t6n,labs:LB,used:5,hi:"af"},recalc:{...t6n,labs:LB,elab:1,used:5,nored:1},bad:{...t6n,labs:LB,elab:1,used:5,cap:"Not graceful"},ask:{...t6n,labs:L6,elab:1,used:5,cap:"A graceful tree"},
  big:{N:BIGN,E:T6.concat(BG),kind:"md",len:64,labs:BIGL,elab:1,capOk:"A graceful tree",ncap:1,used:13},grow:{N:GIDS,E:T6.concat(BG,GE),kind:"xs",len:40,labs:GFIN,elab:1,capOk:"A graceful tree",ncap:1,used:"auto"},
  play:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,play:1,ncap:1},pre:{N:PLAYN,E:PE,kind:"ring",len:108,used:4,ncap:1},drop:{N:PLAYN,E:PE,kind:"ring",len:108,used:4,drop:1,row:"fall",frk:1,ncap:1},rowlab:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1,row:"fall",frk:1,ncap:1},arr:{N:PLAYN,E:PE,kind:"ring",len:108,elab:1,used:4,drop:1,sol:1,ncap:1,capOk:"A graceful tree"},
  bench:{bench:1,lvl:-1},result:{chart:1},result2:{chart:1},end:{bench:1,lvl:3}};
-SC.ask2=SC.ask;SC.take=SC.roads;const ORDER=["graph","parts0","parts1","parts2","places","roads","take","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","ask2","big","grow","play","pre","drop","rowlab","arr","bench","result","result2","end"];
+SC.ask2=SC.ask;SC.take=SC.roads;const ORDER=["graph","parts0","parts1","parts2","places","labd","roads","take","loops","tree","rule","nodes","edges","rest","graceful","swap","recalc","ask","ask2","big","grow","play","pre","drop","rowlab","arr","bench","result","result2","end"];
 // A graceful labelling of the small tree, found by trying every order: used when the reader has not finished their own.
 const SOL=(function(){const out={};(function go(left,got){if(out.a)return;if(got.length==5){const l={};PLAYN.forEach((id,i)=>l[id]=got[i]);if(new Set(PE.map(k=>Math.abs(l[k[0]]-l[k[1]]))).size==4)Object.assign(out,l);return}for(const x of left)go(left.filter(y=>y!=x),got.concat(x))})([3,1,2,4,5],[]);return out})();
 function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==ORDER.indexOf(cur)+1,was=cfg;cur=name;cfg=SC[name];timers.forEach(clearTimeout);timers=[];if(fly){fly.items.forEach(i=>i.el.remove());fly=null}
@@ -200,9 +202,9 @@ function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==OR
  LEN=cfg.len;const fresh=[];if(cfg.drop){const ok=PLAYN.every(id=>/^[1-5]$/.test(playLab[id]))&&new Set(PLAYN.map(id=>playLab[id])).size==5&&new Set(PE.map(k=>Math.abs(playLab[k[0]]-playLab[k[1]]))).size==4;dropLab=ok?playLab:SOL;if(cfg.row=="fall"&&(!was.drop||!fallRank.a)){PLAYN.slice().sort((x,y)=>nodes[x].x-nodes[y].x).forEach((id,i)=>fallRank[id]=i+1);const gr=()=>new Set(PE.map(k=>Math.abs(fallRank[k[0]]-fallRank[k[1]]))).size==4;for(let i=0;i<4&&gr();i++){const x=PLAYN[i],y=PLAYN[i+1],t=fallRank[x];fallRank[x]=fallRank[y];fallRank[y]=t}}}
  for(const p of Object.values(nodes)){const on=cfg.N.includes(p.id);if(on&&!p.live)fresh.push(p);p.live=on;p.kind=cfg.kind;p.tw=null;p.txt=String(cfg.labs?cfg.labs[p.id]??"":cfg.play?playLab[p.id]??"":cfg.sol?dropLab[p.id]??"":cfg.frk?fallRank[p.id]??"":"")}
  if(cfg.ends){nodes.h.txt="A";nodes.f.txt="B"}
- pathOn=!(staged&&name=="roads");if(!pathOn)later(1700,()=>{pathOn=true});
+ pathOn=!(staged&&name=="roads");if(!pathOn)later(2400,()=>{pathOn=true});
  {const prev=djOn;djOn={};if(cfg.dj){let k=0;for(const id of cfg.dj){if(!staged||prev[id])djOn[id]=1;else later(300+900*k++,()=>{djOn[id]=1;nodes[id].nu=performance.now()+1900})}}}
- for(const e of Object.values(edges)){e.on=cfg.E.includes(e.k);e.lab=!!(cfg.elab||cfg.dist)&&(!cfg.only||e.k==cfg.only);e.arcT=cfg.drop?1:0;e.L=cfg.dist&&MILES[e.k]?10+11*MILES[e.k]:0}
+ for(const e of Object.values(edges)){e.on=cfg.E.includes(e.k);e.lab=!!(cfg.elab||cfg.dist)&&(!cfg.only||e.k==cfg.only);e.arcT=cfg.drop?1:0;e.L=0}
  for(const p of fresh){const e=Object.values(edges).find(e=>e.on&&(e.a===p||e.b===p)&&(e.a===p?e.b:e.a).live&&!fresh.includes(e.a===p?e.b:e.a)),q=e?(e.a===p?e.b:e.a):null;if(q){p.x=q.x+(Math.random()-.5)*30;p.y=q.y+(Math.random()-.5)*30;p.vx=p.vy=0}}
  exOn=ex3=name=="edges"&&!staged;concl=true;if(cfg.play&&!playHint)later(12000,()=>{playHint=true});
  if(staged){
@@ -222,7 +224,7 @@ function setScene(name){if(name==cur)return;const staged=ORDER.indexOf(name)==OR
   if(name=="grow"){for(const g of GROW)nodes[g[0]].live=false;for(const id of BIGN)nodes[id].txt=String(BIGL[id]);
    GROW.forEach((g,i)=>later(900+850*i,()=>{const p=nodes[g[0]],q=nodes[g[1]];p.x=q.x+(Math.random()-.5)*24;p.y=q.y+(Math.random()-.5)*24;p.vx=p.vy=0;p.live=true;const l=g[3].split(".");GIDS.forEach((id,j)=>{if(j<l.length)nodes[id].txt=l[j]});alpha=Math.max(alpha,.45)}))}
   if(name=="parts1")nodes.i.nu=performance.now()+1900;if(name=="parts2")edges.ab.fu=performance.now()+1900}
- if(!cfg.drop&&(was.drop||was.bench||was.chart||fresh.length||was.N!==cfg.N||was.len!==cfg.len||was.kind!==cfg.kind||!was.dist!=!cfg.dist))alpha=Math.max(alpha,was.drop?1:.6);
+ if(!cfg.drop&&!cfg.fixed&&(was.fixed||was.drop||was.bench||was.chart||fresh.length||was.N!==cfg.N||was.len!==cfg.len||was.kind!==cfg.kind))alpha=Math.max(alpha,was.drop?1:.6);
  bulk=true;refresh();bulk=false}
 function swapFly(x,y){const mkf=(a,b,sd)=>{const el=mk("text","fl"+(cfg.kind=="md"?" fs":""),gC);el.textContent=nodes[a].txt;return{el,a:nodes[a],b:nodes[b],sd,txt:nodes[a].txt}};fly={t0:performance.now(),items:[mkf(x,y,1),mkf(y,x,-1)]};nodes[x].txt=nodes[y].txt=""}
 function showSol(){PLAYN.forEach((id,i)=>timers.push(setTimeout(()=>{playLab[id]=String(SOL[id]);ins[id].value=playLab[id];nodes[id].txt=playLab[id];refresh()},300*i)))}
@@ -233,6 +235,7 @@ function arcPath(ax,ay,bx,by,t,cap){if(ax>bx){let q=ax;ax=bx;bx=q;q=ay;ay=by;by=
 function frame(){requestAnimationFrame(frame);const now=performance.now();
  if(cfg.bench){bench.frame();return}if(cfg.chart)return;
  if(cfg.drop){for(const id of PLAYN){const p=nodes[id],tx=lineX(cfg.row=="fall"?fallRank[id]:+dropLab[id]),ty=390;if(p.tw){const u=(now-p.tw.t0)/1150;if(u>=1){p.tw=null;p.x=tx;p.y=ty}else{p.x=p.tw.x0+(tx-p.tw.x0)*sm(u);p.y=p.tw.y0+(ty-p.tw.y0)*fall(u)}}else{p.x+=(tx-p.x)*.2;p.y+=(ty-p.y)*.2}}}
+ else if(cfg.fixed){for(const id of MAIN){const p=nodes[id];p.x+=(TS[id][0]-p.x)*.07;p.y+=(TS[id][1]-p.y)*.07;p.vx=p.vy=0}}
  else if(alpha>.003||drag){alpha+=(0-alpha)*.03;tick()}
  let cx=0,cy=0,cn=0;for(const p of Object.values(nodes)){p.r+=(p.rT-p.r)*.18;p.c.setAttribute("r",p.r);p.g.setAttribute("transform","translate("+p.x+","+p.y+")");if(p.live){cx+=p.x;cy+=p.y;cn++}}
  for(const e of Object.values(edges)){e.arc+=(e.arcT-e.arc)*.1;const q=arcPath(e.a.x,e.a.y,e.b.x,e.b.y,e.arc,170);e.p.setAttribute("d",q.d);e.u.setAttribute("d",q.d);const pu=cur=="loops"&&CYC.some(c=>c[Math.floor(now/300)%c.length]==e.k);if(e.pu!==pu){e.pu=pu;e.p.style.transition=cur=="loops"?"stroke-width .22s":"";e.p.style.strokeWidth=pu?"8px":""}at(e.t,{x:q.x,y:q.y})}
