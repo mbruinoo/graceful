@@ -5815,3 +5815,38 @@ through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRI
 * "If every non-leaf node has a leaf, the two-stack machine works from every non-leaf node" is true for all
   such trees on n ≤ 17 and **fails** at 18 nodes: the comb with 9 spine nodes, one leaf each, started from the
   middle node (4 failing pairs of 21,514; `src/leafy`, interim, ledger row 116).
+
+## 32. The zigzag trap: no tower of leaves and pairs
+
+Work: [`src/pdtower/WRITEUP.md`](src/pdtower/WRITEUP.md) §4; referees
+[`trap_A`](tools/meet/referee/trap_A.md), [`trap_B`](tools/meet/referee/trap_B.md), who found no false step and
+wrote out the repairs. Step (d) is computer-assisted: the worker's program with the size r as an unknown, referee
+A's own solver, and referee B's formulas in whole numbers closed by two SMT solvers, all agree, and agree with
+plain exhaustive search (r = 11 to 420).
+
+* **Proved** (computer-assisted). Let C be any set of graceful lines with v on slot 0 such that every line of C,
+  except those on finitely many trees, has a leaf or a true pair whose removal, slots closed up and nothing else
+  moved, leaves a line of C. Then infinitely many pairs (T, v) with v of largest degree have no line in C: all
+  paths with legs a, 8 and a large enough, and all spiders with v the centre and legs a, 7, 1 with a ≥ 94 (the
+  centre is then the only node of largest degree).
+* So no induction whose step is "take the line of the smaller tree that the hypothesis gives, put in one leaf or
+  a true pair, v stays on slot 0" reaches all trees from finitely many, however strong the hypothesis.
+* Why: (a) a line with a gap under every bracket and a leaf on the length-1 bracket cannot be reached again once
+  left; (b) for paths and for spiders with v the centre those lines are exactly the zigzags; (c) outside them
+  one leg cannot run ahead (path law, §29); (d) on a path a tower that leaves the zigzag at r ≥ 11 nodes adds at
+  most 6 more nodes, in at most 4 steps (referee B), for every r.
+* Smallest known failures of such towers: 22 nodes, v with bare legs 14, 6, 1 (the weak tower S, true for every
+  v of degree ≥ 3 in all rooted trees on n ≤ 17); 23 nodes for degree 4, legs 15, 5, 1, 1. Allowing any three
+  nodes per step only delays it (paths fail at 42 nodes, legs 24, 17; the worker's search, not refereed).
+* Not ruled out: PD, E and the conjecture (they ask for one step from a line one may choose); steps that choose
+  a new line for the smaller tree; steps that move v; loop folds (§30) and gluing (§29); steps of unbounded
+  size; infinitely many base trees.
+* **Observation** (candidate E, `src/pdtower` §5): for v of largest degree and every leaf y not on v, some
+  graceful line with v on slot 0 has y coming off alone. Two exceptions, `(((()()))(())(()))` at 9 nodes and
+  `(((()()))((()()))(()))` at 11; none among all trees on 12 ≤ n ≤ 18 (622,641 cases at 18); 1,348 of 1,348
+  cases from 15 attack families at 30 to 100 nodes. It is the leaf-extension statement of
+  [MathWorld](https://mathworld.wolfram.com/GracefulTreeConjecture.html) with v pinned on 0; it implies the
+  conjecture.
+* **Observation** (candidate PD4, `src/pdmine`): every node v of degree ≥ 4 has a PD line (§29), whatever the
+  rest of the tree: all rooted trees on n ≤ 17 (72,791 pairs at 17); two workers' enumerations agree to 15.
+  Every known failure of PD has v of degree 1, 2 or 3.
