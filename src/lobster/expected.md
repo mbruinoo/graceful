@@ -43,3 +43,34 @@ Found (9): the bad-start rule as first worded does not close (79 of 128): it onl
 Guess: inner lines exist for all needed patterns with 5 letters.
 Found (10): the cap rule is right (asserted on every line it made). Arms 1 or 2: 62 of 64 patterns proved for all leaf numbers; left: 1,2,2,2,2,* with K1 = 0.
 Builder, first try: 60 random lobsters with arms of 1 or 2 leaves, to 1,208 nodes, 0 without a plan, 0 wrong (the table still has one open pattern).
+
+## Closing the last pattern 1,2,2,2,2,* with a constraint solver (capsat.py)
+Expected: the cap rule leaves K2 free and depth 0 at the end leaves K6 free, so only (K3,K4,K5) matters. I expect every remaining hole
+to get an inner line with K2', K6' at most 2, and the pattern to close within 3 to 5 rounds, with the wall (if any) at K3 or K5 growing alone.
+
+## Found (capsat.py, probe.py, gapmap.py)
+Wrong guess. For 1,2,2,2,2,* the solver filled about half of the holes, but with K1=K3=K4=K5=0 and K2 up to 4, K6 up to 2 the inner line for the cap rule
+mostly provably does not exist (21 of 30 infeasible, 9 undecided in 8 s). Next guess: a 7th letter gets past it; arms {0,1} has walls of the same kind (K1=0, arm of 1 leaf, then a big K2).
+
+## New family: every spine node has at least one leaf (MINK=1)
+Expected: arms {1,2} closes at once (all holes so far have K1 = 0). Arms {0,1}: holes at K1 = 1..3 exist, but I expect them to be gaps in the search, not walls;
+close in a few rounds. Arms {0,1,2} at 5 letters: about 200 of 243 patterns at first.
+
+## Two-letter rings with both ends free, all arm sizes (two.py)
+M12.cert: with a leaf on every spine node, arms {1,2} close with FOUR two-letter rings, each with K1 and K2 both free. By hand x1 l1.. y2 / x2 l2.. y1 works
+for every L1 = L2 with K1 = K2 = 0. Guess: for L1 different from L2 the least leaf numbers grow with the difference (about |L1-L2|), so arms of any size need a bounded difference. Hope: 1 or 2 leaves always suffice.
+
+## Found (two.py 6 4 3): WRONG GUESS, better than hoped
+Least leaf numbers for arms L1, L2 up to 6: exactly K1 = L2/g - 1, K2 = L1/g - 1 with g = gcd(L1, L2). Hand construction found (pair.py), and it carries
+over to m arms on each of the two nodes: K1 >= (sum of arms of x2)/g - m, K2 >= (sum of arms of x1)/g - m.
+Next guesses: (a) the bound is least for m = 2 as well only sometimes (Ghosh's balanced pairs beat it when sizes are unequal? they force all equal at m = 2, so perhaps never);
+(b) unequal numbers of arms on the two nodes: no line at all; (c) arm, leaves only, arm: lines exist for every middle leaf number once the ends have enough leaves.
+
+## Found (least.py): guess (b) WRONG: 1 arm against 2 arms has lines too, with 1 to 4 leaves. Guess (a) wrong: for 2+2 arms far fewer leaves often do.
+Hand argument (walks): give a near leaf of x2 to an arm centre of x1: its length goes up by a fixed f. Give a far leaf of x1 to an arm centre of x2: down by a fixed h.
+A closed walk of ups and downs with no position twice = a relabelled line. Guess for walk.py: with enough leaves a ring exists for ANY arms, for two spine nodes that both have arms,
+and for three in a row whose first and last have arms (middle one: anything). Then every lobster with an arm and at least C leaves on every spine node is graceful, C depending on the arms only.
+C expected: under 10 for arms of at most 3 leaves and at most 2 arms per node.
+
+## Found (walk.py): the closed walks exist in all 12 trial cases, three in a row included; at most 8 leaves needed. Next: least-leaf table (enough.py) and whole lobsters (leafy.py).
+Expected: arms of at most 3 leaves, at most 2 per node: 6 to 12 leaves on every spine node are enough; no failure on random lobsters of 50, 200, 1000 nodes.
