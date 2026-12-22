@@ -18,17 +18,17 @@ search from the definition, and the script checks the property it shows. What **
 [Alpha-labelling](#alpha-labelling) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) ·
 [Core](#core) · [Ring](#ring) · [Block](#block)
 
-**[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) ·
-[Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) ·
-[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
-[Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) ·
-[Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+**[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) ·
+[Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) ·
+[J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) ·
+[Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
+[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
 [Root-end lemma](#root-end-lemma) · [Cut rule](#cut-rule) · [Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) ·
 [Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Leaf hand-over](#leaf-hand-over) ·
-[Leafy lobster theorem](#leafy-lobster-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root)
+[Leafy lobster theorem](#leafy-lobster-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root) · [End lemma](#end-lemma)
 
 **[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
 [PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
@@ -385,6 +385,16 @@ happens exactly when every arc longer than the leaf's own passes over the leaf's
 stays clear of it. (Older word: the leaf *peels*.)
 
 ![why the leaf comes off alone](figures/w3_separator.png)
+
+## Corner leaf
+
+A leaf, not the [root](#root), at one end of the longest arc or of the shortest arc of a labelling with a gap
+that has every arc above it ([alpha-labelling](#alpha-labelling)). Taking it away always leaves such a labelling of the
+smaller tree, with the leaf's neighbour now at the end of its side; putting it back there is always allowed. For
+branches with at most 3 edges at a node, some labelling with a corner leaf exists for 96% of (branch, slot) pairs
+at 14 nodes and 99.5% at 17 (**Observation**, all branches); [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md).
+
+![a corner leaf and the line without it](figures/gloss_corner_leaf.png)
 
 ## Ready
 
@@ -816,6 +826,15 @@ the wording.
 Every arm put into the throat leaves some of its nodes between the root and the new throat, so the root lies deeper after each arm
 (README §36). In the picture under [Hanging rule](#hanging-rule) the root goes from depth 0 to depth 1. The next arm
 must be able to start at that depth, which is why the [any-slot theorem](#any-slot-theorem) is needed.
+
+## End lemma
+
+If the first k places of one side (counted from the outer end) all hold leaves, then the node at the outer end of
+the other side is joined to all of them and to the next place too: the arcs of lengths n−1, n−2, …, n−1−k all
+start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, not
+refereed); it explains why the 19-node branch of README §41 misses slots 2 and 10.
+
+![leaves at the first places force one node to be joined to all of them](figures/gloss_end_lemma.png)
 
 # Candidates and conjectures
 

@@ -1,0 +1,7 @@
+# nodes  leaf-off  deep-cut  corner-leaf(not root, not its leaf child)  root-cuts-only   (percent of (branch, slot) pairs up to mirror; 20s, 21s = 400 random branches)
+14 99.34 96.63 96.04 39.30
+15 99.79 98.45 97.85 38.70
+16 99.92 99.33 98.91 38.09
+17 99.97 99.80 99.47 37.43
+20s 100.00 100.00 99.95 33.94
+21s 100.00 100.00 100.00 33.57
