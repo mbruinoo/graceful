@@ -34,3 +34,4 @@ def a(n):
     return sum(not all(can_be_zero(g, r) for r in range(n)) for g in trees(n))
 if __name__ == "__main__":
     print([a(n) for n in range(11)])  # 0, 0, 0, 0, 0, 0, 1, 1, 3, 3, 4
+# _[your name]_, Dec 22 2026

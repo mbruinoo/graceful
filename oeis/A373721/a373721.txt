@@ -1,4 +1,4 @@
-# Supporting file for OEIS A373721: all trees on n = 6..22 nodes having a node that gets label 0 in no graceful labeling.
+# Trees counted by A373721(n) for n = 6..22: the trees on n nodes having a node that gets label 0 in no graceful labeling.
 # 262 trees, one per line. The number of lines for n is A373721(n). There are none for n = 0..5.
 #
 # These lines are the output of an exhaustive computer search: all trees on n nodes (nauty gentreeg), every node of

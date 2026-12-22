@@ -93,7 +93,7 @@ if __name__ == "__main__":
         before = now
         for (a, b, t), g6, E, bad in L: lines.append((n, g6, " ".join(f"{x}-{y}" for x, y in E), ",".join(map(str, bad)), a, b, t))
         table.append((n, tot["trees"], tot["kinds"], tot["nodes"], tot["searched"], len(L), tot["failnodes"], times[n][0], "-fast" if fast else ""))
-    with open("a373721_failing.txt", "w") as f:
+    with open("a373721.txt", "w") as f:
         f.write(open("header.txt").read().format(N=N, total=len(lines)))
         for l in lines: print(*l, sep=" | ", file=f)
     with open("a373721_summary.txt", "w") as f:
