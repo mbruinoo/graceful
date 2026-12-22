@@ -75,3 +75,19 @@ extern "C" unsigned long long profile(int M,int t,const int*par,int p,long lim,i
  for(int i=1;i<=M;i++){s.col[i]=1-s.col[par[i]];k+=!s.col[i];s.ad[i].push_back(par[i]);s.ad[par[i]].push_back(i);}s.k=k;s.full=p==1?1:(s.col[p]?M-k:k);
  memset(s.pos,-1,sizeof s.pos);memset(s.at,-1,sizeof s.at);memset(s.us,0,sizeof s.us);s.pos[0]=0;s.at[0]=0;
  int un[16],u; if(t+M>38||!s.place(1,M,un,u))return 0; s.rec2(M); *done=s.nodes<=lim; return s.got;}
+// profile2 : the same for two nodes p, q at once: got[dp] = mask of dq; wit[(dp*13+dq)*(M+1)+i]
+namespace{ struct Q2:S{int p,q;int*got;int*wit;int cnt; int dep(int x){return col[x]?pos[x]-(t+k+1):t+k-pos[x];}
+ void rec3(int L){if(++nodes>lim)return; while(L>0&&us[L])L--;
+  if(L==0){int d=dep(p),e=dep(q); if(!(got[d]>>e&1)){got[d]|=1<<e;cnt++;for(int i=1;i<=M;i++)wit[(d*13+e)*(M+1)+i]=pos[i];}return;}
+  if(pos[p]>=0&&pos[q]>=0&&(got[dep(p)]>>dep(q)&1))return;
+  int un[16],u,u2[16],v2;
+  for(int a=0;a+L<=t+M;a++){if(a>0&&a<=t)continue;int b=a+L;if(b<=t)continue;int x=at[a],y=at[b]; if(x>=0&&y>=0)continue;
+   if(x>=0||y>=0){int z=x>=0?x:y,s=x>=0?b:a;int last=-1;for(int m:ad[z])if(pos[m]<0&&side(m,s)){ if(ad[m].size()==1&&m!=p&&m!=q){if(last==1)continue;last=1;} if(place(m,s,un,u)){rec3(L-1);un_(m,un,u);}}}
+   else for(int m=1;m<=M;m++)if(pos[m]<0&&par[m]>0&&pos[par[m]]<0){int z=par[m];for(int o=0;o<2;o++){int i=o?z:m,j=o?m:z;if(!side(i,a)||!side(j,b))continue;
+      if(place(i,a,un,u)){if(place(j,b,u2,v2)){rec3(L-1);un_(j,u2,v2);}un_(i,un,u);}}}}}
+};}
+extern "C" int profile2(int M,int t,const int*par,int p,int q,long lim,int*got,int*wit){
+ Q2 s;s.M=M;s.t=t;s.al=1;s.par=par;s.lim=lim;s.nodes=0;s.p=p;s.q=q;s.got=got;s.wit=wit;s.cnt=0;s.best=1;s.sols=0;s.col[0]=0;int k=0;
+ for(int i=1;i<=M;i++){s.col[i]=1-s.col[par[i]];k+=!s.col[i];s.ad[i].push_back(par[i]);s.ad[par[i]].push_back(i);}s.k=k;for(int i=0;i<13;i++)got[i]=0;
+ memset(s.pos,-1,sizeof s.pos);memset(s.at,-1,sizeof s.at);memset(s.us,0,sizeof s.us);s.pos[0]=0;s.at[0]=0;
+ int un[16],u; if(t+M>38||!s.place(1,M,un,u))return 0; s.rec3(M);return s.cnt;}

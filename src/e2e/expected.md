@@ -42,3 +42,10 @@ Found: S wins by far (100 nodes: thin 3 to 70 %, legs-only 0 to 70 %, uniform 3 
 For every rooted branch keep the SET of slots its root can take in a throat line. Rules: exact table to 12 nodes; inside out (t to far - 1 - t);
 joining two roots by an edge; a top piece of at most 12 nodes with one big branch hung on one of its nodes. Nothing is granted.
 Guess at 100 nodes: thin 40 %, legs-only 35 %, uniform 40 %, caterpillars 80 %. Guess for the sets themselves: at 30 nodes 80 % of all slots are reached.
+
+Found (run 5): first version 12 % at 100 nodes (guess far too high); with two hung branches 57 %; with segments composed like matrices and turned inside out:
+83 to 100 % at 100 nodes, crowded 54 %, lobsters 71 % (guess far too low).
+
+## Run 6: the same at 200 and 400 nodes
+
+Guess: slots of long branches fill up, so the rate RISES with size: 90 % at 200 for all but crowded (50 %) and lobsters (75 %); the same at 400.
