@@ -186,9 +186,13 @@ def save(f, name, title=None):
 def run(funcs):
     """python3 file.py [name ...]: draw all pictures, or only the named ones"""
     import sys
-    want = sys.argv[1:]
+    want = sys.argv[1:]; bad = False
     for g in funcs:
-        if not want or g.__name__ in want: g()
+        if want and g.__name__ not in want: continue
+        try: g()
+        except Exception as e:
+            import traceback; bad = True; print("FAILED", g.__name__, repr(e), traceback.extract_tb(e.__traceback__)[-1].lineno)
+    if bad: sys.exit(1)
 def show(f, E, names=None):
     """the arcs as text, longest first (for the captions and for checking by eye)"""
     return " ".join(f"{min(f[a], f[b])}-{max(f[a], f[b])}" for a, b in sorted(E, key=lambda e: -L(f, e)))
