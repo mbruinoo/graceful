@@ -34,7 +34,7 @@ and vice versa", and wrote it down as:
 > edges as nodes, mapping the two together. Though I'm not sure how to use that to piece together to solve the
 > final puzzle.
 
-## The four pieces of the intuition
+## The five pieces of the intuition
 
 1. **The line.** Vertices are the numbers `1..n` laid out left to right.
 2. **The brackets.** One bracket for each length `1..n−1`; an edge *is* a
