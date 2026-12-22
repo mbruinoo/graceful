@@ -137,7 +137,7 @@ const net=mk("g","layer",G),gAx=at(mk("line","axis off",net),{x1:40,x2:560,y1:39
 const MAIN="abcdefghi".split(""),T6N="abcdef".split(""),BIGN="abcdefjklmnopq".split(""),PLAYN="abcde".split("");
 const T6=["ab","ac","ad","be","bf"],EX=["cg","gh","di"],LP=["cd","ef","gd"],BG=["cj","ck","dl","lm","en","fo","op","jq"],PE=["ab","ac","ad","be"];
 // To-scale positions for the distance example; each edge label is its drawn length in units of 18.
-const TS={h:[490,128],g:[434,143],c:[346,126],d:[352,388],a:[274,148],i:[406,408],b:[114,123],f:[60,138],e:[98,298]},MILES={};for(const k of ["ab","ac","ad","be","bf","cg","gh","di","cd","ef","gd"])MILES[k]=Math.round(Math.hypot(TS[k[0]][0]-TS[k[1]][0],TS[k[0]][1]-TS[k[1]][1])/18);
+const TS={h:[490,215],g:[420,265],c:[330,200],d:[356,420],a:[250,270],i:[436,440],b:[120,200],f:[60,250],e:[70,90]},MILES={};for(const k of ["ab","ac","ad","be","bf","cg","gh","di","cd","ef","gd"])MILES[k]=Math.round(Math.hypot(TS[k[0]][0]-TS[k[1]][0],TS[k[0]][1]-TS[k[1]][1])/18);
 const L6={a:6,b:1,c:3,d:4,e:2,f:5},LB={a:5,b:1,c:3,d:4,e:2,f:6};
 const KIND={dot:9,bolt:13,ring:17,sm:10,md:13,xs:9};
 // The tree grown from 14 to 35 nodes: [new node, its parent, swaps used, labels of all nodes so far]. Found by figures-free search: each step is graceful and at most two swaps from the one before.
