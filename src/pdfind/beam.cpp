@@ -24,12 +24,12 @@ struct Tree{int m;string s;vector<int> par;vector<vector<int>> K;vector<vector<i
     for(int i=0;i<m;i++){pair<int,string> k(i?orb[par[i]]:-1,C[i]);auto it=id.emplace(k,(int)id.size()).first;orb[i]=it->second;
       if(i&&K[i].empty()){auto r=cl.emplace(orb[i],nc);if(r.second){nc++;ccount.push_back(0);}lc[i]=r.first->second;ccount[lc[i]]++;}}
   }};
-struct Lf{uint8_t p,c,alone;B cand,done;};
+struct Lf{uint8_t p,c,alone;B cand,done,wait;};   // wait: partner slots just passed over together with y; the next shorter bracket must then miss both (block 02)
 struct State{State(){}State(const State&s){memcpy((void*)this,&s,offsetof(State,L)+s.nl*sizeof(Lf));}State&operator=(const State&s){memcpy((void*)this,&s,offsetof(State,L)+s.nl*sizeof(Lf));return *this;}uint8_t pos[128],at[128],unp[64];u64 ph[128];B F,O,rsv;float ha;int pd,re,de,dd;int lo,hi,nl;u64 h;Lf L[64];};   // F free slots, O slots with a child still to place
 static int ST=getenv("ST")?atoi(getenv("ST")):2000;static double DR=getenv("DR")?atof(getenv("DR")):.7;static int WID=getenv("WID")?atoi(getenv("WID")):4;
 static thread_local long KC[200][8];static bool PR=getenv("PROF");
 #define KK(i) (KC[d][i]++)
-struct Mv{float sc;u64 h;int par;uint8_t a,b,x,y;};
+struct Mv{float sc;int par;uint8_t a,b,x,y;};
 struct W{float run,debt,look[6],noise,lcore,need,loose,slack,cnd,opn,hgt,leaf,bal,hol,sum;int pf,cap;};
 struct Run{const Tree&T;mt19937_64 R;vector<State> A,Bv;vector<int> nk;vector<Mv> M;Run(const Tree&t,u64 seed):T(t),R(seed){}
   // draw the bracket of length d with node x on slot a and node y on slot b; either may be placed already
@@ -37,17 +37,17 @@ struct Run{const Tree&T;mt19937_64 R;vector<State> A,Bv;vector<int> nk;vector<Mv
     int l=min(a,b),h=max(a,b);B I=below(h)&~below(l+1);bool nx=s.pos[x]==255,ny=s.pos[y]==255;
     B F=s.F&~bit(a)&~bit(b);int lf=-1,ls=0;if(nx&&T.lc[x]>=0)lf=x,ls=a;if(ny&&T.lc[y]>=0)lf=y,ls=b;bool leaf=lf>=0;B bb=leaf?bit(ls):0;
     // a new node may meet neighbours that are already placed: their brackets are reserved for a later length
-    B rsv=s.rsv&~bit(d);
-    for(int k=0;k<2;k++){int u=k?y:x,o=k?x:y,p=k?b:a;if(!(k?ny:nx))continue;for(int q:T.N[u])if(q!=o&&s.pos[q]!=255){int e=abs((int)s.pos[q]-p);if(e>=d||(rsv>>e&1)){KK(0);return false;}rsv|=bit(e);}}
+    B rsv=s.rsv&~bit(d);int nr=0;
+    for(int k=0;k<2;k++){int u=k?y:x,o=k?x:y,p=k?b:a;if(!(k?ny:nx))continue;for(int q:T.N[u])if(q!=o&&s.pos[q]!=255){int e=abs((int)s.pos[q]-p);if(e>=d||(rsv>>e&1)){KK(0);return false;}rsv|=bit(e);nr++;}}
     if(rsv>>d){KK(0);return false;}
-    Lf tmp[64];int nl=0;u64 sat=0,pot=0;B zs=0,cu=0;bool incore=leaf&&ls>s.lo&&ls<s.hi;u64 lh=0;
+    Lf tmp[64];int nl=0;u64 sat=0,pot=0;B zs=0,cu=0;bool incore=leaf&&ls>s.lo&&ls<s.hi;
     for(int i=0;i<s.nl;i++){Lf y=s.L[i];bool x=(I>>y.p)&1;bool in=leaf&&(y.cand&bb)&&!(incore&&x&&y.alone);
-      if(x){y.alone=0;y.done=0;y.cand&=~I;}else{y.cand&=I;y.done&=~I;}
-      y.cand&=F;if(in&&!y.alone)y.done|=bb;
-      if(!y.alone&&!y.done&&!y.cand)continue;
-      if(y.alone||y.done)sat|=1ull<<y.c;else pot|=1ull<<y.c;zs|=y.done;cu|=y.cand;tmp[nl++]=y;}
+      if(x){y.alone=0;y.done=0;y.wait=y.cand&I;y.cand&=~I;}else{y.cand=(y.cand&I)|(y.wait&~I);y.wait=0;y.done&=~I;}
+      y.cand&=F;y.wait&=F;if(in&&!y.alone)y.done|=bb;
+      if(!y.alone&&!y.done&&!y.cand&&!y.wait)continue;
+      if(y.alone||y.done)sat|=1ull<<y.c;else pot|=1ull<<y.c;zs|=y.done;cu|=y.cand|y.wait;tmp[nl++]=y;}
     int lo=max(s.lo,l),hi=min(s.hi,h);
-    if(leaf&&incore&&nl<64){Lf y;y.p=ls;y.c=T.lc[lf];y.alone=1;y.done=0;
+    if(leaf&&incore&&nl<64){Lf y;y.p=ls;y.c=T.lc[lf];y.alone=1;y.done=0;y.wait=0;
       y.cand=below(min(s.hi,T.m))&~below(s.lo+1)&F;sat|=1ull<<y.c;cu|=y.cand;tmp[nl++]=y;}
     for(B z=zs;z;z&=z-1){int q=ctz(z);sat|=1ull<<T.lc[leaf&&q==ls?lf:s.at[q]];}
     u64 all=T.nc==64?~0ull:(1ull<<T.nc)-1;u64 need=all&~sat;u64 open=need&~pot;int nopen=0,ul=0;
@@ -64,18 +64,18 @@ struct Run{const Tree&T;mt19937_64 R;vector<State> A,Bv;vector<int> nk;vector<Mv
     if(commit){s.pd=xp;s.re=re;s.de=de;s.dd=dd;s.ha+=(nx?T.ht[x]:0)+(ny?T.ht[y]:0);s.pos[x]=a;s.at[a]=x;s.pos[y]=b;s.at[b]=y;s.F=F;s.rsv=rsv;if(leaf)s.unp[T.lc[lf]]--;s.lo=lo;s.hi=hi;s.nl=nl;memcpy(s.L,tmp,nl*sizeof(Lf));
       for(int k=0;k<2;k++){int u=k?y:x;for(int q:T.N[u])if(s.pos[q]!=255)upd(s,q);upd(s,u);}
       return true;}
-    for(int i=0;i<nl;i++){Lf&y=tmp[i];lh+=mix((u64)y.p*131+y.c*7919+y.alone+mix((u64)y.cand)*3+mix((u64)(y.cand>>64))*5+mix((u64)y.done)*7+mix((u64)(y.done>>64))*11);}
-    // open slots and structure hash after the move
-    B O=s.O;u64 hh=0;s.pos[x]=a;s.pos[y]=b;
-    {u64 px=ph(x,s),py=ph(y,s);hh=s.h;if(!nx)hh-=s.ph[a];if(!ny)hh-=s.ph[b];hh+=px+py;if(px)O|=bit(a);else O&=~bit(a);if(py)O|=bit(b);else O&=~bit(b);
-     if(nx||ny)for(int k=0;k<2;k++){if(!(k?ny:nx))continue;int u=k?y:x;for(int q:T.N[u])if(q!=x&&q!=y&&s.pos[q]!=255){u64 z=ph(q,s);int p=s.pos[q];hh+=z-s.ph[p];if(!z)O&=~bit(p);}}}
+    // open slots after the move
+    B O=s.O;s.pos[x]=a;s.pos[y]=b;auto op=[&](int u){for(int q:T.N[u])if(s.pos[q]==255)return true;return false;};
+    if(op(x))O|=bit(a);else O&=~bit(a);if(op(y))O|=bit(b);else O&=~bit(b);
+    if(nr)for(int k=0;k<2;k++){if(!(k?ny:nx))continue;int u=k?y:x;for(int q:T.N[u])if(q!=x&&q!=y&&s.pos[q]!=255&&!op(q))O&=~bit(s.pos[q]);}
     if(nx)s.pos[x]=255;if(ny)s.pos[y]=255;
-    float sc=0;sc+=w.slack*log2f(1+pc(core|cu)-nopen);{float q=0;for(int i=0;i<nl;i++)if(!tmp[i].alone&&!tmp[i].done)q+=log2f(pc(tmp[i].cand));sc+=w.cnd*q;}
+    float sc=0;sc+=w.slack*log2f(1+pc(core|cu)-nopen);{float q=0;for(int i=0;i<nl;i++)if(!tmp[i].alone&&!tmp[i].done)q+=log2f(pc(tmp[i].cand|tmp[i].wait));sc+=w.cnd*q;}
     sc-=w.opn*log2f(1+pc(O));float ha=s.ha+(nx?T.ht[x]:0)+(ny?T.ht[y]:0);sc+=w.hgt*ha*4/T.hs;sc-=w.leaf*(leaf?1:0);
     if(hi-lo>1)sc-=w.bal*fabsf((lo+hi)*.5f-(T.even-.5f))*10/T.m;sc-=w.hol*log2f(1+pc(F&~core));if(w.sum>0){int k=0,sl=0,sr=0,cr=0;for(B f=F;f;f&=f-1){int p=ctz(f);if(k<re)sl+=p,k++;else sr+=p,cr++;}
       float est=xp;if(k)est-=(float)de*sl/k;if(cr)est+=(float)dd*sr/cr;sc-=w.sum*log2f(1+fabsf(est-d*(d-1)*.5f));}for(int j=1;j<=6&&d-j>=1;j++){int e=d-j;int n=pc(O&(F>>e))+pc(O&(F<<e))+(int)((rsv>>e)&1);if(!n&&j==1&&!w.pf){KK(6);return false;}sc+=w.look[j-1]*log2f(n+.3f);}
     B r=F&~(F<<1);sc-=w.run*pc(r);sc-=w.debt*__builtin_popcountll(need&pot);sc-=w.need*nopen;sc+=w.lcore*log2f(1+pc(core));if(nx&&ny)sc-=w.loose;
-    uniform_real_distribution<float> U(0,1);sc+=w.noise*U(R);mv->sc=sc;mv->h=hh+lh*31+mix((u64)rsv)*5;return true;}
+    uniform_real_distribution<float> U(0,1);sc+=w.noise*U(R);mv->sc=sc;return true;}
+  u64 full(const State&s){u64 h=s.h+mix((u64)s.rsv)*5+mix((u64)(s.rsv>>64))*9;for(int i=0;i<s.nl;i++){const Lf&y=s.L[i];h+=mix((u64)y.p*131+y.c*7919+y.alone+mix((u64)y.cand)*3+mix((u64)(y.cand>>64))*5+mix((u64)y.wait+(u64)(y.wait>>64)*3)*13+mix((u64)y.done)*7+mix((u64)(y.done>>64))*11)*31;}return h;}
   void upd(State&s,int u){int p=s.pos[u];u64 z=ph(u,s);s.h+=z-s.ph[p];s.ph[p]=z;if(z)s.O|=bit(p);else s.O&=~bit(p);}
   u64 ph(int u,const State&s){u64 p=0;bool any=false;for(int k:T.N[u])if(s.pos[k]==255)p+=mix(T.orb[k]+77),any=true;return any?mix(mix(s.pos[u]+1000)+p+mix(T.orb[u]+5555)*0):0;}
   int reach=0,last=0;
@@ -97,7 +97,7 @@ struct Run{const Tree&T;mt19937_64 R;vector<State> A,Bv;vector<int> nk;vector<Mv
       if(PR&&(d<14||d%10==0))fprintf(stderr,"P %d %zu\n",d,M.size());if(M.empty()){last=d;{int c=min<int>(4,A.size());for(int q=0;q<c;q++){El e;e.d=d;e.w=w;State&z=A[q?R()%A.size():0];e.pos.assign(z.pos,z.pos+m);pool.push_back(e);}
         stable_sort(pool.begin(),pool.end(),[](const El&x,const El&y){return x.d<y.d;});}reach=max(reach,m-1-d);if(PR){fprintf(stderr,"D %d",d);for(int e=d;e<min(m,d+3);e++){fprintf(stderr," |");for(int i=0;i<7;i++)fprintf(stderr," %ld",KC[e][i]);}fprintf(stderr,"\n");}return false;}
       sort(M.begin(),M.end(),[](const Mv&x,const Mv&y){return x.sc>y.sc;});
-      unordered_set<u64> H;Bv.clear();nk.assign(A.size(),0);for(auto&v:M){if(nk[v.par]>=w.cap)continue;if(!H.insert(v.h).second)continue;nk[v.par]++;Bv.push_back(A[v.par]);step(Bv.back(),d,v.a,v.b,v.x,v.y,true,w,0);if((int)Bv.size()>=(d<16?width*WID:width))break;}
+      unordered_set<u64> H;Bv.clear();nk.assign(A.size(),0);for(auto&v:M){if(nk[v.par]>=w.cap)continue;Bv.push_back(A[v.par]);step(Bv.back(),d,v.a,v.b,v.x,v.y,true,w,0);if(!H.insert(full(Bv.back())).second){Bv.pop_back();continue;}nk[v.par]++;if((int)Bv.size()>=(d<16?width*WID:width))break;}
       swap(A,Bv);}
     out.assign(A[0].pos,A[0].pos+m);return true;}
 };

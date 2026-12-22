@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """exact.py [-t SEC] [-cnf PREFIX] [-solver NAME] < TREES: decides P(T,v) for each tree (nested brackets, v outermost) by SAT.
 Prints "TREE FOUND slots" or "TREE NO" (the formula is unsatisfiable: no line exists) or "TREE TIMEOUT", with the time.
--cnf writes the formula, so that an outside solver can give a proof.
+-sorted: only pairs whose removal keeps the order of the brackets.  -cnf writes the formula, so that an outside solver can give a proof.
 Variables: x[u,p] node u on slot p;  S[L,s] the bracket of length L starts on slot s;  E[e,L] edge e has length L;
 over[y,L] the bracket of length L passes over leaf y;  alone[y], pair[y,z].
 Rule used (argued in WRITEUP): the rest after taking off y (and z) has no repeated length iff no two brackets whose lengths differ by 1 or 2 become equal."""
 import sys,time,threading
 from itertools import combinations
 from pdlib import *
-def model(s,leafroot=False):
+def model(s,sorted_only=False):
     par=parse(s);m=len(par);K=kids(par);n=[0];cl=[]
     def V(): n[0]+=1;return n[0]
     x=[[V() for p in range(m)] for u in range(m)]
@@ -67,15 +67,17 @@ def model(s,leafroot=False):
             if L+1<m:
                 sk=[-P,Ey[L],Ey[L+1],Ez[L],Ez[L+1]];M=L+1
                 cl.append(sk+[a[L],b[L],-a[M],b[M]]);cl.append(sk+[a[L],b[L],a[M],-b[M]])
-                cl.append(sk+[-a[L],b[L],-a[M],-b[M]]);cl.append(sk+[a[L],-b[L],-a[M],-b[M]])
+                cl.append(sk+[-a[L],b[L],-a[M],-b[M]]);
+                if sorted_only: cl.append(sk+[a[L],b[L],-a[M],-b[M]])     # forbids the block 02 (lengths L, L+1 change places)
+                cl.append(sk+[a[L],-b[L],-a[M],-b[M]])
             if L+2<m:
                 M=L+2;cl.append([-P,Ey[L],Ey[M],Ez[L],Ez[M],a[L],b[L],-a[M],-b[M]])
     for c in classes(par):
         cl.append([alone[y] for y in c]+[q for (y,z),q in pair.items() if y in c or z in c])
     return n[0],cl,x,m
-def solve(s,sec=0,name='cadical153'):
+def solve(s,sec=0,name='cadical153',sorted_only=False):
     from pysat.solvers import Solver
-    nv,cl,x,m=model(s)
+    nv,cl,x,m=model(s,sorted_only)
     with Solver(name=name,bootstrap_with=cl) as S:
         if sec and name[:4]!='cadi':
             t=threading.Timer(sec,S.interrupt);t.start();r=S.solve_limited(expect_interrupt=True);t.cancel()
@@ -87,8 +89,9 @@ def solve(s,sec=0,name='cadical153'):
 if __name__=='__main__':
     a=sys.argv;opt=lambda k,d:a[a.index(k)+1] if k in a else d
     for l in sys.stdin:
+        if not l.strip(): continue
         s=l.split()[0];t=time.time()
         if '-cnf' in a:
-            nv,cl,_,_=model(s);open(opt('-cnf','x')+'.cnf','w').write(f'p cnf {nv} {len(cl)}\n'+'\n'.join(' '.join(map(str,c))+' 0' for c in cl)+'\n')
-        r,p=solve(s,float(opt('-t',0)),opt('-solver','cadical153'))
+            nv,cl,_,_=model(s,'-sorted' in a);open(opt('-cnf','x')+'.cnf','w').write(f'p cnf {nv} {len(cl)}\n'+'\n'.join(' '.join(map(str,c))+' 0' for c in cl)+'\n')
+        r,p=solve(s,float(opt('-t',0)),opt('-solver','cadical153'),'-sorted' in a)
         print(s,f'{time.time()-t:.2f}s',r,*(p or []),flush=True)
