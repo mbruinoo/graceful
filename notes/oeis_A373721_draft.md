@@ -79,9 +79,12 @@ COMMENTS (add):
 
     For n <= 24, exhaustive search over all trees and all nodes finds that every such tree consists of a path
     u-v-w with a >= 1 pendant edges at u and b >= 1 pendant edges at w, optionally with a pendant path attached
-    at v; the node that cannot be labeled 0 is v, or the far end of that path. These are the classes D and D'
-    of Van Bussel (2004), called "scorpions" by Arnold and Vitor (2026). In particular, for n <= 24 every node
-    of degree >= 3 can be labeled 0.
+    at v; the node that cannot be labeled 0 is v if there is no such path, and otherwise the far end of that
+    path (v itself can then be labeled 0). These trees are exactly the members of the class D' of Van Bussel
+    (2004) (D is the case with no pendant path; membership is decided by his Theorem 3), called "scorpions" by
+    Arnold and Vitor (2026). This agrees with Van Bussel's Conjecture 6, which he verified for n <= 14; a(n) is
+    the partial sum of his Table 1 (trees with no 0-centred graceful labeling), given for n <= 18. In
+    particular, for n <= 24 every node of degree >= 3 can be labeled 0.
     The first differences of a(n) for n = 6..24 agree with the number of tailless scorpions with a failing
     centre tabulated by Arnold and Vitor (2026).
 
@@ -99,3 +102,17 @@ KEYWORD: keep "nonn,more".
 Notes for the submitter. (i) By the notebook's reading of Anick (all trees to 17 nodes) and of Arnold and Vitor
 (all trees at 15 nodes), a(15) to a(17) may be derivable from published work; say so if an editor asks. (ii) Do
 not add terms past a(24): the running sum of the Arnold–Vitor table goes further but assumes no other tree fails.
+
+## Van Bussel 2004, read in full (22 Dec 2026)
+
+Discrete Mathematics 277 (2004) 193–218, doi:10.1016/S0012-365X(03)00152-3 (author's copy; read by a helper
+agent from the text layer; primes lost in the text layer, D and D′ told apart from context; figures not seen).
+Table 2: trees that are not 0-ubiquitously graceful, n = 3..14: 0, 0, 0, 1, 1, 3, 3, 4, 5, 9, 9, 14 ("the tests
+only went up to order 14"). Table 1: trees of order n ≤ 18 with no 0-centred graceful labelling, n = 3..18:
+0, 0, 0, 1, 0, 2, 0, 1, 1, 4, 0, 5, 2, 3, 0, 7; its running sum gives 16, 19, 19, 26 at n = 15..18, equal to our
+a(15)..a(18). So a(15)–a(18) follow from his Table 1 if his Conjecture 6 holds; our search makes them
+unconditional and adds a(19)–a(24). Conjecture 4: "The class D contains all trees which are not 0-centred
+graceful." Conjecture 6: "The class D′ contains all trees which are not 0-ubiquitously graceful." Theorem 7:
+for diameter ≤ 4 both are proved. If the entry does not already list this paper, add it to REFERENCES.
+One remark not yet reconciled with our list (p. 199): for one branch of size 1 and a pendant path of 2 edges
+"neither endpoint can be labelled 0"; check against `src/exhaust` before submitting.

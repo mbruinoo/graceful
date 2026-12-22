@@ -5783,7 +5783,7 @@ fifth piece in [`INTUITION.md`](INTUITION.md).) Picture: [`src/pdstep/pic/loop.g
 
 ## 31. Closed builds (Van Bussel's question) and the two-ended rule
 
-Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00159-8), Def. 10,
+Van Bussel ([Discrete Math. 277 (2004) 193–218](https://doi.org/10.1016/S0012-365X(03)00152-3), Def. 10,
 Lemma 11) builds a labeling node by node, keeping the unused labels one block and the unused bracket lengths one
 block (a *closed* partial labeling), and asks (p. 217) whether every tree has a graceful labeling reachable
 through closed partial labelings. Work: [`src/closed/WRITEUP.md`](src/closed/WRITEUP.md); referees
