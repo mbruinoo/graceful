@@ -34,9 +34,11 @@ of the table in §2. The terms a(6) to a(14) from the same program equal the pub
 **Before submitting, check:**
 
 1. The worker's final summary is in and the numbers above still match `src/exhaust/WRITEUP.md`.
-2. A second, independent recount of a(15) to a(22) (not yet done: these numbers have one source).
+2. **Done** (22 Dec 2026, [recount](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/oeis_recount.md)): own program, all trees and nodes of every degree, full search to
+   n = 24. a(15) to a(22) all agree; it also gives a(23) = 43, a(24) = 53. Every "no labelling" confirmed by a second method.
 3. The count is of *trees*; the program counts failing (tree, node-kind) pairs. They agree because each failing
-   tree found has exactly one failing kind of node; the recount should confirm this directly.
+   tree found has exactly one failing kind of node. **Done:** the recount confirms this directly for n = 6 to 24, and
+   the shape stated in the comment for every failing tree.
 4. Whether Arnold and Vitor (2026) already give these terms. Per the notebook's earlier reading of that paper
    (`src/attack2/explore/lit5/REPORT.md`): they tested all 7,741 trees with 15 nodes and found every failing root on
    a "scorpion" (Van Bussel's D, D′); the notes record no count per size and nothing past 15 nodes for general
