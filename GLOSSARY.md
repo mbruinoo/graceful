@@ -266,10 +266,10 @@ The arcs that pass over one gap between two neighbouring slots (README §25). In
 
 ## Gap
 
-The space between two neighbouring nodes of the linear diagram; always named by its two nodes, "the gap between 3 and
-4". The dotted lines in the pictures under [Throat](#throat) mark gaps. A place with no node on it, opened to take a new
-leaf, is an *empty slot*, not a gap. (Older entries also say "open a gap" and "close the gap" for that; and
-[Main gap](#main-gap) is a different, older notion.)
+An ordinary word, used for more than one thing; always say what it is a gap between or in. In the linear diagram: the
+space between two neighbouring nodes, "the gap between nodes 3 and 4" (the dotted lines in the pictures under
+[Throat](#throat)). Other uses in the notebook: a place opened to take a new leaf ("open a gap", an empty slot); a
+number not yet used as a label ([run](#run)); and the older [Main gap](#main-gap).
 
 ## Sorted gap
 
