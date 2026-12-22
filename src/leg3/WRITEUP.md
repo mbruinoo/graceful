@@ -8,7 +8,7 @@
 2. **It explains the lengths.** A leg of 1 has at most one swap, a leg of 2 at most two, and only when x is divisible by 2, 3 or 4. Neither ever keeps a gap that lies below q. A leg of 3 has a free number a, and longer legs have at least as much room in the data. (§1)
 3. **It gives a statement for all sizes.** *Every tree in which some node v has enough leaves has a graceful line with v on slot 0.* "Enough" is a cubic in the number k of other nodes. Such a line can also be made ready at any child p of v if at least half of p's children are leaves. (§3; argued, not refereed)
 4. **It is not the reason for the observation.** The swap needs three leaves of v below q, and most small cases do not have them: it applies in 1,203 of 31,963 cases at 11 nodes. Maps that keep the old order also die out, from 4.2 usable nodes per line at 8 nodes to 0.6 at 24. No map was found for v without leaves. (§4)
-5. **The observation holds at degree 3 and more as far as tested.** 0 drops for legs of 3 to 7 (148,557 cases for 3). At degree 1 and 2 it **fails**. In the worst family at degree 3 the gain from a leg of 4 shrinks, 4.7, 4.1, 3.3, 3.1 times, but slows down. In that family the size modulo 3 decides, and a leg of 3 is the shortest that keeps it. (§2)
+5. **The observation holds at degree 3 and more as far as tested.** 0 drops for legs of 3 to 7 (474,315 cases for 3). At degree 1 and 2 it **fails**. In the worst family at degree 3 the gain from a leg of 4 shrinks, 4.7, 4.1, 3.3, 3.1 times, but slows down. In that family the size modulo 3 decides, and a leg of 3 is the shortest that keeps it. (§2)
 
 **The pay-off asked for**, "ready at p stays ready at p after a leg of 3 at any q", is argued only when v has leaves to spare. For v without leaves it is open, and it **fails** at degree 1. §5 lists what would remain.
 
@@ -87,19 +87,19 @@ The leaves gave up lengths 1, 5, 4. The leg uses 6-1, 1-5, 5-4, which are 5, 4, 
 
 ## 2. The observation, tested harder
 
-Every (T′, v, p, q) with T′ from 5 nodes up and at most 15 nodes in all (`all.sh`). R is the number of ready lines, compared before and after.
+Every (T′, v, p, q) with T′ from 5 nodes up and at most 16 nodes in all (`all.sh`). R is the number of ready lines, compared before and after.
 
 | leg | cases, deg v ≥ 3 | drops | cases, deg v = 2 | drops | cases, deg v = 1 | drops |
 |---|---|---|---|---|---|---|
-| 3 | 148,557 | **0** | 217,955 | 3 | 245,282 | 21 |
-| 4 | 45,985 | **0** | 69,932 | 3 | 79,527 | 9 |
-| 5 | 14,016 | **0** | 22,246 | 2 | 25,625 | 3 |
-| 6 | 4,181 | **0** | 6,989 | 1 | 8,187 | 3 |
-| 7 | 1,209 | **0** | 2,130 | 2 | 2,606 | 3 |
+| 3 | 474,315 | **0** | 675,692 | 3 | 752,974 | 26 |
+| 4 | 148,557 | **0** | 217,955 | 3 | 245,282 | 12 |
+| 5 | 45,985 | **0** | 69,932 | 2 | 79,527 | 5 |
+| 6 | 14,016 | **0** | 22,246 | 1 | 25,625 | 4 |
+| 7 | 4,181 | **0** | 6,989 | 2 | 8,187 | 5 |
 
 * **Observation:** no drop at deg v ≥ 3, largest degree or not. No parity rule shows for legs of 3 and more.
 * **Fails** at degree 2 (5 nodes, a leg of 3, 2 lines to 1) and at degree 1.
-* *Positive stays positive:* for legs of 3 to 7 it fails only at deg v = 1, in 4 cases, all from one tree. v has one child p, p has one child, and that child has six leaves. A leg of 3 on v itself, the parent of p, takes the count from 1 to 0. The other three cases have one to three extra nodes above, with the leg still on the parent of p.
+* *Positive stays positive:* for legs of 3 to 7 it fails only at deg v = 1, in 6 cases, from two trees. v has one child p, p has one child, and that child has six leaves (or ten, at 13 nodes). A leg of 3 on v itself, the parent of p, takes the count from 1 to 0. The remaining four cases have one to four extra nodes above, with p's parent carrying the leg where I checked (up to 11 nodes).
 * For deg v ≥ 4, "positive stays positive" adds nothing new in this range: there every p is ready anyway ([`src/count` §1](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/count/WRITEUP.md)).
 
 **The family with the smallest gains.** Let v have j leaves and one bare path, with p the first node of the path. Exact counts of ready lines (`pathcount.cpp`; `pathready.cpp` agrees and goes on to 137,369 at 24, 1,750,384 at 25 and 272,230 at 26 for j = 2):
@@ -187,7 +187,7 @@ A leg of 4 has .94 at 13 nodes. So the longer the leg, the more ways a small cha
 
 **Why "leave the rest alone" fails without leaves on v.** The new line has brackets of lengths N + 1, N + 2 and N + 3. All three run between slots 0, 1, 2 and the top three slots N + 1, N + 2, N + 3; there is no other room. So nodes have to change at both ends, wherever q is. The longest one runs from v to slot N + 3, so (for q ≠ v) an old child of v must move there with everything that hangs on it. With leaves on v this is easy, because v itself takes all three. Without them, one moved branch is seldom enough. I let one branch of v (up to 3 nodes) be laid anew together with the leg, all other nodes fixed. At deg v ≥ 3 with no leaf on v, no line works in 229 of 283 cases at 9 nodes and 928 of 1,143 at 10 (`branch.cpp`). This is a dead end.
 
-**My reading of the observation.** The counts grow: a leg of 3 multiplies R by 24 to 31 in the median (T′ on 11 and 12 nodes, deg v ≥ 3). A drop needs a family in which one size class stays small. For legs of 4 such a family exists at degree 2 (§2). At degree 3 I know of none for either length, and no reason why there is none.
+**My reading of the observation.** The counts grow: a leg of 3 multiplies R by 24 to 31 in the median (T′ on 11 and 12 nodes, deg v ≥ 3; 34 to 37 at 13). A drop needs a family in which one size class stays small. For legs of 4 such a family exists at degree 2 (§2). At degree 3 I know of none for either length, and no reason why there is none.
 
 ## 5. What could be reached, and what remains
 
@@ -228,9 +228,10 @@ So even the full statement would leave infinitely many trees: those whose bare l
 ## 7. Commands
 
 ```sh
-cd src/count; mkdir -p out; g++ -O3 -march=native -fopenmp -w -o out/rows rows.cpp; for n in 5 6 7 8 9 10 11 12 13 14 15; do out/rows $n > out/r$n; done
+cd src/count; mkdir -p out; g++ -O3 -march=native -fopenmp -w -o out/rows rows.cpp; for n in 5 6 7 8 9 10 11 12 13 14 15 16; do out/rows $n > out/r$n; done
 cd ../leg3; mkdir -p out; for p in ins share move1 branch freedom pathcount pathready share1; do g++ -O3 -march=native -fopenmp -w -o out/$p $p.cpp; done
-sh all.sh; python3 legs.py 11 3; python3 example.py
+sh all.sh      # 16 nodes: about 35 minutes for the table, 1 minute for the comparison
+ python3 legs.py 11 3; python3 example.py
 python3 swapcheck.py 1 300; python3 swapcheck.py 7 1500; python3 iter.py 1 150; python3 iter.py 2 150
 python3 build.py 1 300 1 12; python3 build.py 5 300 1 12; python3 build.py 2 40 20 60; python3 build.py 3 3 150 300; python3 readyrich.py 1 1000 10; python3 readyrich.py 2 150 40
 out/ins 8 3; out/ins 9 3; out/ins 10 3; out/ins 11 3; out/move1 8 3; out/move1 9 3; out/share 24 60 1; python3 pat.py 9 3
