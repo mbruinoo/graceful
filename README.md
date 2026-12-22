@@ -5703,10 +5703,15 @@ brackets forming a tree). Each argument is written in the file cited and was rea
 * **Observation** (candidate PD, [`src/thin/WRITEUP.md`](src/thin/WRITEUP.md) §4; it implies the conjecture; no
   step is proved): for every tree and every node v of largest degree there is a graceful line with v on slot 0
   from which every leaf, up to symmetries fixing v, comes off, alone or in a true pair, leaving a graceful line.
-  All trees on n ≤ 18, every node of largest degree (197,291 pairs at 18; the worker's count and referee A's own
-  code agree; referee B's own code to 17). With a node of degree one less than the largest it **fails** at 6
-  nodes. Beyond 18: no counterexample among several thousand designed and random trees to 57 nodes, with some
-  undecided (two 24-node combs, S(3,4,5,6,10) at 29 nodes, 814 of referee B's 6,848). The plain step back (remove
+  All trees on n ≤ 20, every node of largest degree (197,291 pairs at 18, where the worker's count and referee
+  A's own code agree and referee B's own code reaches 17; 508,427 pairs at 19 and 1,319,530 at 20 by the finder
+  of [`src/pdfind`](src/pdfind/WRITEUP.md), one code, every line passed a separate checker). With a node of
+  degree one less than the largest it **fails** at 6 nodes (Van Bussel 2004, Fig. 1). Beyond 20: no
+  counterexample; every case earlier left undecided now has a line (the two 24-node combs, S(3,4,5,6,10), all
+  814 of referee B's); 15 kinds of attack trees: found 319 of 319 at 30 nodes, 319 of 327 at 40, 286 of 330 at
+  50, 84 of 171 at 70, 34 of 171 at 100, the rest undecided (the finder cannot answer NO). With sorted pairs
+  only (no block 02 of the pair rule T4) PD **fails** at 10 nodes, tree `((())(()())(()(())))` (checked RUP
+  proof; one code), so an induction has to carry block 02. The plain step back (remove
   a leaf not on v and keep a good line) has 1, 1, 3, 4, 4, 3 exceptions at 9 to 14 nodes.
 * **Observation:** every tree has a leaf l and a graceful line with l on slot 0 from which every other leaf, up to
   symmetries fixing l, comes off leaving a graceful line: all trees on n ≤ 16 (19,320 at 16, both referees' own
