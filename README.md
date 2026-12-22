@@ -6010,3 +6010,36 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   caterpillar); remaining risk, abstract only: Lapierre and McGuinness 2015. Not a claim of novelty.
 * Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
   in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
+
+## 37. One bracket at a time: the last third is a sort
+
+**Theorem (Proved; referees [`stair_A`](tools/meet/referee/stair_A.md), [`stair_B`](tools/meet/referee/stair_B.md)).**
+Take a graceful line on slots 0..N in which the brackets N, …, λ + 1 form a staircase, leaving λ free slots in a
+row with L outer slots to their left and R to their right. A *jump* lifts one bracket and puts it down at the same
+length, a tree before and after ([picture](figures/gloss_staircase.png)).
+
+* (a) If R ≥ λ (or L ≥ λ), any two fillings of the free slots are joined by jumps of brackets of length at most λ.
+* (b) If the larger side has at least λ − 1 slots, every filling reaches one from which λ continues the staircase.
+  This always holds when λ ≤ (N + 4)/3. Hence from such a line, jumps alone reach the star.
+
+Argument in [`src/stairstep/WRITEUP.md`](src/stairstep/WRITEUP.md) §2: every inner bracket can be pushed to the
+right until each free slot owns one bracket; such fillings are words; two jumps trade neighbouring letters; sort.
+Repair from referee A: for λ = N there are no margins and nothing to do.
+
+* This concerns Kotzig's conjecture (§3, §33), not the Graceful Tree Conjecture. Kotzig's conjecture stays a
+  **Conjecture**: open for (N + 4)/3 < λ ≤ N − 2 with both sides at most λ − 2. Alone the theorem settles all
+  lines only to 6 nodes.
+* The bound is exact for the argument, not known to be for the statement: the procedure first breaks at N = 7,
+  λ = 4, two slots each side, where all fillings are still joined (referee A).
+* Referees' own checks, every jump tested from the definition, 0 wrong: every eligible line for N ≤ 15
+  (8,029,440 lines at 16 nodes; referee A); every eligible line to 13 nodes and 1,356 random lines to 200 nodes
+  (referee B).
+* Open range, Observation (referee B): every box tried is joined, to λ = 11 with (L, R) = (1, 2), 36.8 million
+  trees. Trading words alone Fails at R = λ/2 (smallest: λ = 8, R = 4, owners 4 8 3 7 6 2 5 1).
+* Two reductions, argued and checked by referee A: either of the write-up's Claim E′ or Claim X gives Kotzig's
+  conjecture. Neither claim is proved.
+* Unrefereed additions by the referees: seven trades with lengths 1 and 2 swap neighbouring longer lengths
+  (O(N³) jumps to the star); Claim X needed only for boxes (λ; 1, 2) and (λ; 0, 2); the *stuck swap* as exactly
+  what separates Kotzig's statement from the two-bracket theorem of §33.
+* Literature: one web search by the worker found no statement of the theorem; Kotzig 1984 unopened. Not a claim
+  of novelty.
