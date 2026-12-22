@@ -5939,11 +5939,13 @@ Work: [`src/blocks/WRITEUP.md`](src/blocks/WRITEUP.md); referees [`bush_A`](tool
   number to the next, the depth of its last node. (Classical in method: Younso,
   [hexagonmath.org/2611.01156v1](https://hexagonmath.org/2611.01156v1), 27 Nov 2026, not peer reviewed, opened
   in full by referee B, has the ring lemma and a closed finite table for lobsters of largest degree 3.)
-* **Spine theorem. Proved (computer-assisted).** Every tree that has a path such that each piece hanging on a
-  path node has at most 3 nodes, any shapes in any order, is graceful. The path need not be a longest path (at
-  11 nodes there is a member where no longest path works). The finite table (about 325,000 rings of at most 22
-  nodes) is produced by `src/blocks/spine.cpp`; it differs from run to run and is not committed; each referee
-  regenerated one and checked that it closes with an own checker. v on slot 0 is not claimed.
+* **Spine theorem. Proved (computer-assisted).** Every tree that has a path such that at most 3 further
+  nodes in total hang at each path node, any shapes in any order, is graceful. The path need not be a longest path (at
+  11 nodes there is a member where no longest path works). A fixed finite table is committed
+  ([`src/blocks/table/`](src/blocks/table/README.md): 307,999 rings and 2,236 last pieces of at most 22 nodes,
+  654,760 cases, 0 unserved) and replays from the definitions with `src/blocks/replay.sh` (76 s on 4 cores).
+  Other runs of `src/blocks/spine.cpp` give other tables; each referee regenerated one and checked that it
+  closes with an own checker. v on slot 0 is not claimed.
 * **Observation:** every order of bushes to 21 nodes built and tested (9,183,405 at 21), every member to 18
   nodes, random members to 300 nodes (referee A) and whole trees to 2,951 nodes (referee B): 0 wrong.
 * What was known: caterpillars (Rosa 1967), trees with at most 4 leaves (Huang–Kotzig–Rosa 1982; so
