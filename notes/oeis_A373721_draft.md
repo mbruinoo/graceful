@@ -44,3 +44,21 @@ of the table in §2. The terms a(6) to a(14) from the same program equal the pub
    by title and journal: M. Arnold, Vitor, "A Flexible Edge Search Algorithm for Graceful Tree Labeling",
    IJCSMT 12(3) (2026) 295–333. Not re-opened on 22 Dec 2026; the DOI recorded in older notes did not lead to
    the paper when the author tried it, so give no DOI.
+
+## What Arnold and Vitor (2026) contain (read in full from the author's copy, 22 Dec 2026)
+
+M. Arnold and F. Vitor, "A Flexible Edge Search Algorithm for Graceful Tree Labeling", IJCSMT 12(3) (2026) 295–333.
+
+* The sequence is not printed and A373721 is not mentioned.
+* All trees: tested at n = 15 only (all 7,741 trees, every root); no count of failing trees is printed. "Trees
+  with impossible roots were all of the same class" (scorpions = Van Bussel's D, D′); "these are empirical
+  results only".
+* Tailless scorpions only, 3 ≤ n ≤ 50 (their Tables 6–7): number with a failing centre for n = 6..26:
+  1, 0, 2, 0, 1, 1, 4, 0, 5, 2, 3, 0, 7, 0, 8, 0, 5, 4, 10, 0, 8.
+* Their Theorem 4.2 (a root is graceful iff a new leaf on it is) carries a failing node down a tail, so **if**
+  every failing tree is a scorpion, a(n) is the running sum of that column: 1, 1, 3, 3, 4, 5, 9, 9, 14 for
+  n = 6..14 and 16, 19, 19, 26, 26, 34, 34, 39, 43, 53 for n = 15..24. This sum is our inference, not a
+  statement of the paper. It equals the proposed terms exactly.
+* So: their paper gives the scorpion counts (to n = 50); what `src/exhaust` adds is the check over **all** trees
+  that nothing outside the family fails, for n = 16..24. The submission should say this and cite them; the
+  running sum to n = 30 (53, 61, 66, 73, 73, 86 for n = 25..30) is conditional and must not be submitted as terms.
