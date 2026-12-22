@@ -37,7 +37,9 @@ def chain(D,p,x,big,maxseg):
                 if min(r)<0:continue
                 if big and any(y[j]>=big and not any(g[j] and all(y[k]>=big for k in range(len(y)) if g[k]) for g in G) for j in range(len(y))):continue
                 if not within(G,r):continue
-                if t==0:return [(n,c)]
+                if t==0:
+                    if i+n>len(p)-LOOK or isbad(p,x,i+n):continue
+                    return [(n,c)]
                 z=go(i+n,t)
                 if z:return [(n,c)]+z
         dead.add((i,d));return None
@@ -55,6 +57,7 @@ def compose(ch,p):
         w=len(s0);G+=[(0,)*o+g+(0,)*(W-o-w) for g in vs];st+=bb;o+=w;pos+=n
     q=','.join('m' if a==99 else str(a) for a in p[:pos])
     return f"C {q} 0 0 | {' '.join(map(str,st))} | {' '.join(','.join(map(str,g)) for g in G)} | {' '.join(A)} / {' '.join(B)}"
+from cert import isbad,LOOK
 if __name__=='__main__':
     D=load(sys.argv[2]);big=int(sys.argv[3]);mx=max(len(p) for p,_ in D);f=0;n=0;out=set()
     for l in open(sys.argv[1]):

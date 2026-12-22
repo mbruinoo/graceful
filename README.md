@@ -6156,3 +6156,40 @@ on slot 0; T = T′ + y with y a new leaf on p.
   tree whatever the hypothesis.
 * Literature ([`lit9`](tools/meet/referee/lit9.md)): Van Bussel's Conjecture 6 implies the "v on 0" half; a leaf
   coming off alone with v on 0 was not found. Not a claim of novelty.
+
+## 39. Slot sets: carry the set of places, not one labelling
+
+**Found.** Tested end to end at 30 to 200 nodes, the plan of §38 breaks early and not at the leaves: it builds
+85 to 100% of random trees at 30 nodes and 0 to 17% at 200. Keeping, for each branch, the *set* of slots its root
+can take in a line with a gap that has every arc above it brings this to 87 to 100% at 200 nodes
+([`src/e2e/WRITEUP.md`](src/e2e/WRITEUP.md); ![rates](figures/e2e_rate.png)). Words: [slot set](GLOSSARY.md#slot-set),
+[full branch](GLOSSARY.md#full-branch).
+
+* **Slot set, joining rule. Classical.** The slot set is Kotzig's depth set (1973; Definition 2.6 in Superdock,
+  [arXiv:1403.1564](https://arxiv.org/abs/1403.1564)). The joining rule (if d is in the slot sets of X and C, then
+  with C hung on the root of X the root can stand on far(X) − 1 − d and on near(C) + d) is Koh, Tan and Rogers
+  1979, *Interlaced trees*, Theorem 8 (via our notes; not reopened). ![joining](figures/e2e_join.png)
+* **Theorem J. Proved** (referees [`e2e_A`](tools/meet/referee/e2e_A.md), [`e2e_B`](tools/meet/referee/e2e_B.md)).
+  If X and C are full, near(C) ≤ far(X) and far(X) ≤ far(C), then C hung on the root of X is full. By hand, given
+  full branches. Neither condition can be dropped (smallest failures 5 nodes). Reach is small: it is the last
+  step for 810 of the 25,049 full branches on 14 nodes.
+* **Corollary V. Proved** (same referees). v can carry 0 when the branches of v can be ordered so that each needed
+  slot t_i lies in the slot set of C_i (fullness is not needed; exact condition in the write-up). Never wrong on
+  all trees to 14 nodes; the slot form covers 3,567 of the 4,766 pairs (tree, v) at 12 nodes.
+* Literature (referee B, moderate search): "full and full gives full" and Corollary V for arbitrary branches were
+  not found; bare legs with fast-growing sizes are in Shan and Zhong,
+  [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 3. Unopened risk: Chen, Lu and Yeh 1997,
+  *Operations of interlaced trees and graceful trees*. Not a claim of novelty.
+* **Observation** (search, n = 12): of 4,766 rooted branches, 3,051 are full, 360 miss only the middle slot, 285
+  have no slot (both referees' counts agree).
+* **Observation** (rates; 60 trees per cell, 30 at 200 nodes; not re-run by the referees), built at 30 / 50 / 100 /
+  200 nodes: caterpillar-like 100 / 100 / 100 / 100; uniform 100 / 100 / 97 / 97; many nodes of degree 2
+  98 / 95 / 95 / 97; crowded 100 / 100 / 97 / 87; legs only 98 / 97 / 87 / 87; lobsters 100 / 100 / 90 / 70.
+  Classical gluing alone on the same trees: 0 to 7% at 200 nodes outside caterpillar-like trees.
+* **Fails** as written in the write-up (referee A): "a branch with no slot can never be reached by gluing"
+  (9 nodes: v with one leaf and the branch `((((())(()))))`); "two at once works for every t ≤ M − 2 for two
+  arbitrary branches" (a leaf and a leg of 3 nodes at t = 1; 93 of 4,235 pairs fail at M = 12). For two bare legs
+  of 2 or more nodes it is an **Observation**: every t works for M ≤ 18 and M = 20 except legs 2, 2 and 3, 3 at
+  the top t.
+* Where the builder stops (53 failures at 26 to 200 nodes): no order of v's middle-sized branches fits, 27
+  (smallest 26 nodes, legs of 4, 5, 7, 9 nodes); a branch with no known slot, 15; crowds of leaves, 6; other, 5.
