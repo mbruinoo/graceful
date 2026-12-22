@@ -6246,7 +6246,10 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings).
   Literature: taken mod 2 it is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen, DMTCS 14:1 (2012)
   159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). The exact identity was
-  not found (moderate search; Rosa–Širáň 1995 not opened). It is strictly stronger than their parity property,
+  not found (moderate search). Rosa and Širáň, *Bipartite labelings of trees and the
+  gracesize*, J. Graph Theory 19 (1995) 201–215, read 22 Dec 2026 from page images: the same degree-weighted sum
+  appears inside the proof of their Theorem 7, for comets with the centre on a fixed label only; no statement for
+  general trees, nothing on which labels a chosen node can take, no wide-node bound. It is strictly stronger than their parity property,
   first at 11 nodes (the spider with five legs of 2 nodes). Not a claim of novelty.
 * **Proved** (same referees): a root with one branch can stand on slot 0 exactly when its child can; a bare tail on
   a branch whose root cannot stand on slot 0 misses exactly the two end slots, at every size; a family with L
