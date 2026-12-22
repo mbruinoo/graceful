@@ -136,6 +136,11 @@ order of the arcs at v, k = 3 to 6; `k_at_once` in lasttwo.py) builds none of th
 **The 16-node wall.** A branch with no line with a gap at all can only be the innermost shell, which needs no gap. So shells help it only when
 it hangs on v and goes in last; deeper in the tree (all 15 "q, no slot at all" here) they do not help.
 
+**Referee note (e2e_A, received after these runs).** "Two at once for every t ≤ M − 2" is false for arbitrary branches: smallest exception a leaf with a
+leg of 3 nodes at t = 1, and 93 of 4,235 pairs at M = 12 miss some t ([`e2e_A`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/e2e_A.md) §5). Nothing here claims it: §3 is for
+bare legs of 2 or more nodes, which the referee confirms, and §2 states exact conditions. The exceptions are not characterised here. The referee also
+reports a second route past the "no slot" wall (a leaf at v between a branch's root and the gap supplies the missing depth); not tested here.
+
 ## 5. Dead ends
 
 * **Zigzag runs with few breaks are rigid.** [`mine.cpp`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/two/mine.cpp) collected every filling with at most 6 runs (a + b ≤ 18) and solved, for each,
