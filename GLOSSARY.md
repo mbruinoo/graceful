@@ -1,0 +1,90 @@
+# Glossary, with a picture for every word
+
+One heading per word, so a reply can link straight to it (`GLOSSARY.md#root`). The pictures are drawn by
+[`src/figs/glossary.py`](src/figs/glossary.py) and the other scripts in [`src/figs/`](src/figs/); the examples in
+them are found by brute force from the definitions.
+
+## Root
+
+The node we choose to give the number 0. The notebook's symbol for it is *v*. (Earlier pages say "hub".)
+
+![root, branch node, leaf, inner node](figures/gloss_root_branch_node.png)
+
+## Branch node
+
+Any node with three or more neighbours (blue ring in the picture under [Root](#root)). The root is often chosen
+to be one, but any node can be a branch node.
+
+## Leaf
+
+A node with exactly one neighbour (green in the picture under [Root](#root)).
+
+## Inner node
+
+A node that is neither a leaf nor the root (white in the picture under [Root](#root)).
+
+## Branch
+
+A node together with everything hanging below it, seen from the root.
+
+![arm, branch, leg](figures/gloss_arm_branch_leg.png)
+
+## Arm
+
+A branch that starts at a neighbour of the root (the shaded boxes in the picture under [Branch](#branch)).
+
+## Leg
+
+A branch that is a bare path, as in a spider (arm 1 in the picture under [Branch](#branch)).
+
+## Spine
+
+A path through the tree taken as its backbone.
+
+![spine and caterpillar](figures/gloss_spine_caterpillar.png)
+
+## Caterpillar
+
+A tree in which every node is on the spine or is a leaf hanging directly on it (picture under [Spine](#spine)).
+A *lobster* allows nodes two steps from the spine; a *k-distant tree*, k steps.
+
+## Graceful numbering
+
+Number the n nodes 0 to n − 1 so that the edges, measured as differences, are 1, 2, …, n − 1, each exactly once.
+Put each node on a line at its number and draw each edge as an arc: then every arc length appears exactly once.
+The notebook calls the numbers *slots*, the arcs *brackets*, and the whole picture a *graceful line*.
+
+![a graceful numbering, and a leaf coming off](figures/w3_example.png)
+
+## Comes off alone
+
+A leaf comes off alone if deleting it and closing the gap leaves a graceful numbering of the smaller tree. It
+happens exactly when every arc longer than the leaf's own passes over the leaf's slot and every shorter arc
+stays clear of it.
+
+![why the leaf comes off alone](figures/w3_separator.png)
+
+## Ready
+
+A numbering is ready for a new leaf at a node p if a slot can be opened so that the bigger tree, with the new leaf
+on p, is graceful. It is "comes off alone" read backwards.
+
+![statement R: ready at each inner node](figures/r_example.png)
+
+## Throat
+
+A gap between two neighbouring slots that every arc passes over.
+
+![throat](figures/gloss_throat.png)
+
+## W3
+
+Candidate. Take any branch node as root. Then some graceful numbering with the root on 0 has a leaf, not on the
+root, that comes off alone. Picture under [Graceful numbering](#graceful-numbering). Status and evidence:
+[`src/count/WRITEUP.md`](src/count/WRITEUP.md), [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
+
+## R
+
+Candidate. Take any branch node as root and any inner node p. Then some graceful numbering with the root on 0 is
+ready for a new leaf at p. Picture under [Ready](#ready). Status and evidence:
+[`src/w3/WRITEUP.md`](src/w3/WRITEUP.md).
