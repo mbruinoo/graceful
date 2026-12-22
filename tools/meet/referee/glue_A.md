@@ -141,7 +141,7 @@ A tree counts as decided only by a good line that passes `check.py`. *Undecided*
 
 The families are complete as described; the last two rows for PD and the last for UL-leaf are random samples.
 
-**Undecided for PD:** five trees, each after 240 s of local search on top of earlier runs. Two combs on 24 dots (8 spine dots, teeth of 2 edges, v the third or the fourth spine dot); and S(3,4,5,6,10), 29 dots, centre on the end, bare, with two spares on the centre, and with two leaves on the last tip. None is refuted. They have 6 to 8 leaf classes and are the first places to look.
+**Undecided for PD:** five trees, each after 240 s of local search on top of earlier runs. Two combs on 24 dots (8 spine dots, teeth of 2 edges, v the third or the fourth spine dot); and S(3,4,5,6,10), 29 dots, centre on the end, bare, with two spares on the centre, and with two leaves on the last tip. None is refuted. They have 5 to 8 leaf classes and are the first places to look.
 
 *A link the write-up does not state.* If a dot v carries a leaf l and still has the largest degree in T − l, then PD for (T − l, v) gives UL-leaf for T with that l. So, given PD, UL-leaf is new only on trees without such a dot.
 
