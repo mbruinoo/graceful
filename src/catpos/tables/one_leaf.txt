@@ -1,0 +1,165 @@
+# n=1 words 1 pairs 1 not full 0
+# n=2 words 2 pairs 4 not full 0
+# n=3 words 3 pairs 9 not full 0
+# n=4 words 4 pairs 16 not full 0
+# n=5 words 5 pairs 25 not full 11
+5 1000 spine 1 side 3 missing 0 2
+5 1000 spine 3 side 3 missing 1
+5 1000 leaf 0 side 3 missing 1
+5 00000 spine 0 side 3 missing 1
+5 00000 spine 2 side 3 missing 0 2
+5 00000 spine 4 side 3 missing 1
+5 0100 spine 2 side 3 missing 1
+5 0010 spine 1 side 3 missing 1
+5 0001 spine 0 side 3 missing 1
+5 0001 spine 2 side 3 missing 0 2
+5 0001 leaf 3 side 3 missing 1
+# n=6 words 6 pairs 36 not full 16
+6 10000 spine 0 side 3 missing 1
+6 10000 spine 3 side 3 missing 1
+6 000000 spine 1 side 3 missing 1
+6 000000 spine 4 side 3 missing 1
+6 01000 spine 2 side 4 missing 0 3
+6 01000 spine 4 side 4 missing 1 2
+6 00100 spine 0 side 3 missing 1
+6 00100 spine 1 side 3 missing 1
+6 00100 spine 2 side 3 missing 0 2
+6 00100 spine 3 side 3 missing 1
+6 00100 spine 4 side 3 missing 1
+6 00100 leaf 2 side 3 missing 0 2
+6 00010 spine 0 side 4 missing 1 2
+6 00010 spine 2 side 4 missing 0 3
+6 00001 spine 1 side 3 missing 1
+6 00001 spine 4 side 3 missing 1
+# n=7 words 7 pairs 49 not full 8
+7 010000 spine 1 side 3 missing 1
+7 010000 spine 2 side 4 missing 0 3
+7 010000 spine 4 side 4 missing 1 2
+7 001000 spine 4 side 3 missing 1
+7 000100 spine 1 side 3 missing 1
+7 000010 spine 1 side 4 missing 1 2
+7 000010 spine 3 side 4 missing 0 3
+7 000010 spine 4 side 3 missing 1
+# n=8 words 8 pairs 64 not full 4
+8 0100000 spine 4 side 5 missing 2
+8 0001000 spine 2 side 5 missing 2
+8 0001000 spine 4 side 5 missing 2
+8 0000010 spine 2 side 5 missing 2
+# n=9 words 9 pairs 81 not full 23
+9 10000000 spine 3 side 5 missing 1 3
+9 10000000 spine 7 side 5 missing 2
+9 10000000 leaf 0 side 5 missing 2
+9 000000000 spine 0 side 5 missing 2
+9 000000000 spine 4 side 5 missing 1 3
+9 000000000 spine 8 side 5 missing 2
+9 01000000 spine 2 side 5 missing 1 3
+9 01000000 spine 4 side 5 missing 2
+9 01000000 spine 6 side 5 missing 2
+9 00100000 spine 5 side 5 missing 2
+9 00010000 spine 0 side 5 missing 1 3
+9 00010000 spine 2 side 5 missing 2
+9 00010000 spine 6 side 5 missing 2
+9 00001000 spine 1 side 5 missing 2
+9 00001000 spine 5 side 5 missing 2
+9 00001000 spine 7 side 5 missing 1 3
+9 00000100 spine 2 side 5 missing 2
+9 00000010 spine 1 side 5 missing 2
+9 00000010 spine 3 side 5 missing 2
+9 00000010 spine 5 side 5 missing 1 3
+9 00000001 spine 0 side 5 missing 2
+9 00000001 spine 4 side 5 missing 1 3
+9 00000001 leaf 7 side 5 missing 2
+# n=10 words 10 pairs 100 not full 11
+10 001000000 spine 2 side 5 missing 2
+10 001000000 leaf 2 side 5 missing 2
+10 000010000 spine 0 side 5 missing 2
+10 000010000 spine 1 side 5 missing 2
+10 000010000 spine 3 side 5 missing 0 4
+10 000010000 spine 4 side 5 missing 1 3
+10 000010000 spine 5 side 5 missing 0 4
+10 000010000 spine 7 side 5 missing 2
+10 000010000 spine 8 side 5 missing 2
+10 000000100 spine 6 side 5 missing 2
+10 000000100 leaf 6 side 5 missing 2
+# n=11 words 11 pairs 121 not full 2
+11 0010000000 spine 2 side 5 missing 2
+11 0000000100 spine 7 side 5 missing 2
+# n=12 words 12 pairs 144 not full 4
+12 01000000000 spine 2 side 7 missing 3
+12 00001000000 spine 8 side 6 missing 2 3
+12 00000010000 spine 2 side 6 missing 2 3
+12 00000000010 spine 8 side 7 missing 3
+# n=13 words 13 pairs 169 not full 6
+13 100000000000 spine 11 side 7 missing 3
+13 100000000000 leaf 0 side 7 missing 3
+13 0000000000000 spine 0 side 7 missing 3
+13 0000000000000 spine 12 side 7 missing 3
+13 000000000001 spine 0 side 7 missing 3
+13 000000000001 leaf 11 side 7 missing 3
+# n=14 words 14 pairs 196 not full 0
+# n=15 words 15 pairs 225 not full 0
+# n=16 words 16 pairs 256 not full 0
+# n=17 words 17 pairs 289 not full 6
+17 1000000000000000 spine 15 side 9 missing 4
+17 1000000000000000 leaf 0 side 9 missing 4
+17 00000000000000000 spine 0 side 9 missing 4
+17 00000000000000000 spine 16 side 9 missing 4
+17 0000000000000001 spine 0 side 9 missing 4
+17 0000000000000001 leaf 15 side 9 missing 4
+# n=18 words 18 pairs 324 not full 0
+# n=19 words 19 pairs 361 not full 0
+# n=20 words 20 pairs 400 not full 0
+# n=21 words 21 pairs 441 not full 6
+21 10000000000000000000 spine 19 side 11 missing 5
+21 10000000000000000000 leaf 0 side 11 missing 5
+21 000000000000000000000 spine 0 side 11 missing 5
+21 000000000000000000000 spine 20 side 11 missing 5
+21 00000000000000000001 spine 0 side 11 missing 5
+21 00000000000000000001 leaf 19 side 11 missing 5
+# n=22 words 22 pairs 484 not full 0
+# n=23 words 23 pairs 529 not full 0
+# n=24 words 24 pairs 576 not full 2
+24 01000000000000000000000 spine 22 side 13 missing 6
+24 00000000000000000000010 spine 0 side 13 missing 6
+# n=25 words 25 pairs 625 not full 8
+25 100000000000000000000000 spine 23 side 13 missing 6
+25 100000000000000000000000 leaf 0 side 13 missing 6
+25 0000000000000000000000000 spine 0 side 13 missing 6
+25 0000000000000000000000000 spine 24 side 13 missing 6
+25 001000000000000000000000 spine 23 side 13 missing 6
+25 000000000000000000000100 spine 0 side 13 missing 6
+25 000000000000000000000001 spine 0 side 13 missing 6
+25 000000000000000000000001 leaf 23 side 13 missing 6
+# n=26 words 26 pairs 676 not full 0
+# n=27 words 27 pairs 729 not full 0
+# n=28 words 28 pairs 784 not full 6
+28 010000000000000000000000000 spine 26 side 15 missing 7
+28 000100000000000000000000000 spine 26 side 15 missing 7
+28 000001000000000000000000000 spine 26 side 15 missing 7
+28 000000000000000000000100000 spine 0 side 15 missing 7
+28 000000000000000000000001000 spine 0 side 15 missing 7
+28 000000000000000000000000010 spine 0 side 15 missing 7
+# n=29 words 29 pairs 841 not full 12
+29 1000000000000000000000000000 spine 27 side 15 missing 7
+29 1000000000000000000000000000 leaf 0 side 15 missing 7
+29 00000000000000000000000000000 spine 0 side 15 missing 7
+29 00000000000000000000000000000 spine 28 side 15 missing 7
+29 0010000000000000000000000000 spine 27 side 15 missing 7
+29 0000100000000000000000000000 spine 27 side 15 missing 7
+29 0000001000000000000000000000 spine 27 side 15 missing 7
+29 0000000000000000000001000000 spine 0 side 15 missing 7
+29 0000000000000000000000010000 spine 0 side 15 missing 7
+29 0000000000000000000000000100 spine 0 side 15 missing 7
+29 0000000000000000000000000001 spine 0 side 15 missing 7
+29 0000000000000000000000000001 leaf 27 side 15 missing 7
+# n=30 words 30 pairs 900 not full 0
+# n=31 words 31 pairs 961 not full 0
+# n=32 words 32 pairs 1024 not full 8
+32 0100000000000000000000000000000 spine 30 side 17 missing 8
+32 0001000000000000000000000000000 spine 30 side 17 missing 8
+32 0000010000000000000000000000000 spine 30 side 17 missing 8
+32 0000000100000000000000000000000 spine 30 side 17 missing 8
+32 0000000000000000000000010000000 spine 0 side 17 missing 8
+32 0000000000000000000000000100000 spine 0 side 17 missing 8
+32 0000000000000000000000000001000 spine 0 side 17 missing 8
+32 0000000000000000000000000000010 spine 0 side 17 missing 8
