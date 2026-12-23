@@ -67,7 +67,7 @@ the paper's misprints and its counting convention (does n count nodes or edges?)
 | Cattell 2007 | 16 of 16 by image, **read twice** (35 typed blind, no statement misread; 5 small corrections) | P_n has n nodes. **Note added in proof**, p. 3176. Thm 2 as printed misses labels at the centres of the paths of 5 and 9 nodes; Thms 3 and 5 fail at the centre of the path of 5 nodes |
 | Shiue, Lu 2012 | 11 of 11 by image | in the comet S_{k,q}, q counts the edges of a leg. Thm 2.2 says q ≥ 2, Thm 2.3 says size q ≥ 2 and takes c to be the centre of the tree |
 | Brinkmann and others 2012 | 16 of 16 by image | n = nodes |
-| Vietri 2012 (preprint) | 14 of 14 by image | α there is not an α-labelling |
+| Vietri 2012 (preprint) | 14 of 14 by image, **read twice** (25 typed blind, no statement misread; 4 small corrections) | α there is not an α-labelling |
 | Superdock 2013 | 90 of 90 by image | P_n has n edges |
 | Ghosh, *On certain classes of graceful lobsters*, [arXiv:1306.2932](https://arxiv.org/abs/1306.2932) | 27 of 27 by image | m is edges in one place, matrix rows in another |
 | Rosa, *Anton Kotzig, the founder of graph theory in Slovakia*, Bull. ICA 93 (2021) 16–44 | 30 of 30 by image | history; no theorem used here |

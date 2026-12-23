@@ -5,17 +5,21 @@ Paused: the shared usage limit was reached (resets 23:50 UTC). The same session 
 
 **Finished** (every page read again; corrected copy saved in the private folder with "(verified)" in its title, because the
 folder's connector cannot replace a file's contents): Rosa 1967, Kotzig 1973, Rosa 1977, Huang–Kotzig–Rosa 1982,
-Flandrin–Fournier–Germa 1983, Rosa–Širáň 1995, Chen–Lu–Yeh 1997, Cattell 2007.
+Flandrin–Fournier–Germa 1983, Rosa–Širáň 1995, Chen–Lu–Yeh 1997, Cattell 2007, Vietri 2012.
 
 **Part done** (pages with a finished report / all pages)
 
 | Paper | Finished | Notes |
 |---|---|---|
 | Kotzig 1984 | 16 / 23 | pp. 205–211 open |
-| Vietri 2012 | 7 / 14 | pp. 8–14 open |
 | Shiue, Lu 2012 | 6 / 11 | pp. 459–463 open |
-| Arnold, Vitor 2026 | 4 / 39 | |
-| Van Bussel 2004, thesis 2000, Brinkmann and others 2012, Ghosh 2013, Rosa 2021, Superdock 2013, Shan–Zhong 2026, Liu 2026 | 0 | readers started; blind files for some pages exist |
+| Van Bussel 2004 | 19 / 26 | pp. 200–206 open |
+| Brinkmann and others 2012 | 8 / 16 | pp. 159–166 open |
+| Shan–Zhong 2026 | 8 / 17 | pp. 9–17 open |
+| Rosa 2021 | 10 / 30 | pp. 35–44 done |
+| Arnold, Vitor 2026 | 10 / 39 and a few more | pp. 305–314 done |
+| Liu 2026 | 6 / 77 | pp. 72–77 done |
+| Van Bussel thesis 2000, Superdock 2013, Ghosh 2013 | 0 | readers stopped part way |
 
 **Still to do**
 1. Continue the open pages, about six readers at a time (all at once used up the limit).
