@@ -2,6 +2,8 @@
 
 For correcting README §39, §41 and the write-ups [`src/e2e`](../../src/e2e/WRITEUP.md), [`src/slots`](../../src/slots/WRITEUP.md), [`src/deg3`](../../src/deg3/WRITEUP.md). README and INTUITION.md were not edited.
 
+**Later the same day.** This list describes the first version of the note. Since then: the wider Theorem J and Corollary V are machine-checked in Lean (ledger rows 209, 218); Lemma 6 and Propositions 5 and 7 are Proved (row 219); Kotzig 1973 has been read, and neither Theorem J nor Corollary V is in it (row 221). Where §1, §4 and §5 below say otherwise, the note is right.
+
 **Applied 23 Dec 2026 by the cleanup session** to README, LITERATURE.md, `src/e2e`, `src/slots`, with the later status of ledger rows 217 to 219 where it differs from this list.
 
 **Outcome.** Every proof went through. No theorem was found false. Two theorems have a wider form than we stated, one long case proof became short, and several sentences around the theorems are wrong or out of date.
