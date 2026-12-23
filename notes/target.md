@@ -35,6 +35,9 @@ Every unit must serve one target, name its missing step, and say what would end 
 * The slots Conjecture (README §41), which would answer Brinkmann et al. Question 6.2.1 from some size on.
   A published open problem in its own right; no written route from it to all trees.
 
+* **First unit (23 Dec 2026), a route that does not shrink trees:** every position of every node of a
+  caterpillar, `notes/briefs/2026-12-23_caterpillar_positions.md`.
+
 ## Either way
 
 The short note for specialists (depth sets, Theorem J, Corollary V, balance and wide-node rules, the 19-node
