@@ -2,6 +2,8 @@
 
 For correcting README §39, §41 and the write-ups [`src/e2e`](../../src/e2e/WRITEUP.md), [`src/slots`](../../src/slots/WRITEUP.md), [`src/deg3`](../../src/deg3/WRITEUP.md). README and INTUITION.md were not edited.
 
+**Applied 23 Dec 2026 by the cleanup session** to README, LITERATURE.md, `src/e2e`, `src/slots`, with the later status of ledger rows 217 to 219 where it differs from this list.
+
 **Outcome.** Every proof went through. No theorem was found false. Two theorems have a wider form than we stated, one long case proof became short, and several sentences around the theorems are wrong or out of date.
 
 ## 1. Stronger than before (Argued: one writer, needs a reader)

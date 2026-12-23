@@ -6182,9 +6182,14 @@ can take in a line with a gap that has every arc above it brings this to 87 to 1
   If X and C are full, near(C) ≤ far(X) and far(X) ≤ far(C), then C hung on the root of X is full. By hand, given
   full branches. Neither condition can be dropped (smallest failures 5 nodes). Reach is small: it is the last
   step for 810 of the 25,049 full branches on 14 nodes.
+  Wider form, same proof (one writer; machine-checked as `theoremJ` in [`lean/Graceful`](lean/README.md); ledger rows
+  205, 209, 218): C need not be full; it is enough that its slot set contains 0, …, far(X) − 1. Then 836 instead of 810.
 * **Corollary V. Proved** (same referees). v can carry 0 when the branches of v can be ordered so that each needed
   slot t_i lies in the slot set of C_i (fullness is not needed; exact condition in the write-up). Never wrong on
   all trees to 14 nodes; the slot form covers 3,567 of the 4,766 pairs (tree, v) at 12 nodes.
+  Wider form (same status as the wider form of Theorem J; `corollaryV`): the last branch only needs a graceful
+  labelling, with or without a gap, with its root on label t_m. That step is Chen–Lu–Yeh 1997, Theorem 1. It covers
+  4,407 of the 4,766 pairs. Proofs of both: [note](notes/note_root_positions/note.md) §2.
 * Literature (referee B, moderate search): "full and full gives full" and Corollary V for arbitrary branches were
   not found; bare legs with fast-growing sizes are in Shan and Zhong,
   [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 3. Chen, Lu and Yeh 1997, *Operations of

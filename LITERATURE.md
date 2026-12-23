@@ -12,7 +12,7 @@ PDFs are not kept in this repository (see "Where the papers live" at the end).
 
 | Source | What it gives | How read |
 |---|---|---|
-| Rosa, *On certain valuations of the vertices of a graph*, 1967 | graceful and α-labelings; caterpillars | not opened |
+| Rosa, *On certain valuations of the vertices of a graph*, 1967 | graceful and α-labelings; caterpillars; no α-labelling at diameter 4 unless a caterpillar (Thms 2, 3) | **read 22 Dec 2026** from the OCR text layer, figures and some formulas not legible (ledger row 190) |
 | Huang, Kotzig, Rosa, *Further results on tree labellings*, Utilitas Math. 21C (1982) 31–48 (**read in full 23 Dec 2026**, ledger row 204: Lemma 2.1 gluing at 0; Thm 2.5 at most 4 leaves; Thm 3.2 subdivided double stars; Thm 3.3 parity; Thm 4.1 diameter 4) | gluing an α-labeled tree and a graceful tree at the right labels is graceful (README §29, throat and gluing lemmas) | quoted in [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1 and [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) Thm 2.34 |
 | Fang, *A computational approach to the graceful tree conjecture*, [arXiv:1003.3045](https://arxiv.org/abs/1003.3045) | every tree on at most 35 vertices is graceful | opened |
 | Hrnčiar, Haviar, *All trees of diameter five are graceful*, Discrete Math. 233 (2001) | transfers of leaves; diameter ≤ 5 | quoted in [arXiv:1402.6570](https://arxiv.org/abs/1402.6570), [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) |
