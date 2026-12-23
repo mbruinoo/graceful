@@ -1,0 +1,10 @@
+n=7 trees 6, caterpillars 5, others 1: two caterpillars joined 1, with an alpha-labelling by joining 0, by Theorem J (one node full) 0
+n=8 trees 11, caterpillars 9, others 2: two caterpillars joined 2, with an alpha-labelling by joining 1, by Theorem J (one node full) 0
+n=9 trees 18, caterpillars 12, others 6: two caterpillars joined 6, with an alpha-labelling by joining 5, by Theorem J (one node full) 0
+n=10 trees 37, caterpillars 21, others 16: two caterpillars joined 16, with an alpha-labelling by joining 13, by Theorem J (one node full) 1
+n=11 trees 66, caterpillars 30, others 36: two caterpillars joined 36, with an alpha-labelling by joining 36, by Theorem J (one node full) 6
+n=12 trees 135, caterpillars 51, others 84: two caterpillars joined 83, with an alpha-labelling by joining 82, by Theorem J (one node full) 14
+n=13 trees 265, caterpillars 76, others 189: two caterpillars joined 184, with an alpha-labelling by joining 184, by Theorem J (one node full) 35
+n=14 trees 552, caterpillars 127, others 425: two caterpillars joined 401, with an alpha-labelling by joining 397, by Theorem J (one node full) 76
+n=15 trees 1132, caterpillars 195, others 937: two caterpillars joined 849, with an alpha-labelling by joining 845, by Theorem J (one node full) 191
+n=16 trees 2410, caterpillars 322, others 2088: two caterpillars joined 1782, with an alpha-labelling by joining 1772, by Theorem J (one node full) 478

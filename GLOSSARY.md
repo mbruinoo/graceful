@@ -22,9 +22,9 @@ search from the definition, and the script checks the property it shows. What **
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
 [Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [Repair](#repair) ·
 [Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
-[Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) ·
-[Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) ·
-[Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+[Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Full branch](#full-branch) ·
+[Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) ·
+[Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -594,6 +594,22 @@ above it](#throat). A leaf has the slot set 0. The set says how deep a waiting n
 ([`src/e2e`](src/e2e/WRITEUP.md) §3).
 
 ![the slots of a root](figures/e2e_slotset.png)
+
+## Evenly leafed caterpillar
+
+A [caterpillar](#caterpillar) whose spine nodes carry at most one leaf each, with at most 2 bare spine nodes in a row, at most 3 with a leaf in a row, and the bare
+nodes spread evenly: in every stretch of the spine the bare nodes at even steps and those at odd steps differ by at most 2 in number. From 16 nodes on every node
+of it can stand on every place of its side (argued with a computer-checked base, not refereed: [`src/catpos`](src/catpos/WRITEUP.md)).
+
+![evenly leafed and not](figures/catpos_even.png)
+
+## Halving a caterpillar
+
+Cut a spine edge near the middle, label each half with a [gap with every arc above it](#throat), and put one half inside the other. It works when the two ends of the
+cut edge are equally far from the gap in their halves. A node v of the inner half then stands further in by as many places as the outer half has nodes on v's side
+([`src/catpos`](src/catpos/WRITEUP.md)). The rule for joining is Classical (Kotzig).
+
+![halving](figures/catpos_halving.png)
 
 ## Full branch
 
