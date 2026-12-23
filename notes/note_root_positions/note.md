@@ -2,7 +2,7 @@
 
 *Draft, 23 December 2026.*
 
-**Results.** Let v be a vertex of a tree T. Kotzig's depth set D(v) records the labels v can take in the α-labellings of T. We prove three things.
+**Results.** Let v be a vertex of a tree T. Kotzig's depth set D(v) records the labels v can take in the α-labellings of T that put the low labels on the colour class of v. We prove three things.
 
 * **Composition (§2).** Hanging one tree on the root of another keeps "D(v) is everything" under two size conditions (Theorem J). Hanging branches one after another puts a vertex on label 0 (Corollary V).
 * **Obstruction (§3).** In every α-labelling the non-leaves balance about the middles of the two colour classes. A vertex adjacent to nearly all of the opposite class has few non-leaf neighbours.
@@ -50,7 +50,7 @@ We use (1) as the definition throughout. A single vertex has p = 0 and no sums; 
 
 In particular the theorem applies when both trees are full and near(C) ≤ far(X) ≤ far(C).
 
-**Both conditions matter.** The path v₁…v₅ shows it twice. In every α-labelling v₃ has position 1 (Proposition 2 below: v₂ and v₄ balance each other, so v₃ is in the middle of its class). Hence D(v₃) = {1} and D(v₁) = {0, 2}, out of {0, 1, 2}.
+**Both conditions matter.** The path v₁…v₅ shows it twice. In every α-labelling v₃ has position 1 (Proposition 2 below: v₂ and v₄ balance each other, so v₃ is in the middle of its class). The labelling 0, 4, 1, 3, 2 of v₁, …, v₅ exists. Hence D(v₃) = {1} and D(v₁) = {0, 2}, out of {0, 1, 2}.
 * X = one vertex, C = path on 4 vertices from an end (full): D_C ⊇ {0}, but near(C) = 2 > 1. The result is v₁…v₅ from v₁, not full.
 * X = path on 3 vertices from an end (full, f = 2), C = path on 2 vertices: near(C) = 1 ≤ 2, but D_C = {0} does not contain 1. The result is v₁…v₅ from v₃, not full.
 
@@ -170,6 +170,6 @@ Together with their data, a proof of the Conjecture for any N ≤ 37 would answe
 
 [^1]: `check/depth.cpp`: `g++ -O2 -o depth depth.cpp && ./depth 14 12` (2 seconds). Exhaustive over all α-labellings to 14 vertices and all graceful labellings to 12.
 [^2]: As a check on the text, the statements of §3 and Lemma 6 were tested on all 602,057 α-labellings of trees on 2 to 14 vertices (same command, first line of output). Labellings are counted as in (1), with an ordered pair of classes and vertices of the tree not named.
-[^3]: `tools/meet/referee/work_slots_B/slotsets.cpp` (`slotsets n 3`, all labellings) and `tools/meet/referee/work_slots_A/all.cpp` (`all n n 3 need`, tree by tree; then `leftovers.sh`). For this note the first program was run again at 16 to 20 vertices; the row for 21 is as reported by both referees (`slots_A.md` §6, `slots_B.md` Part 1).
+[^3]: `tools/meet/referee/work_slots_B/slotsets.cpp` (`slotsets n 3`, all labellings) and `tools/meet/referee/work_slots_A/all.cpp` (`all n n 3 need`, tree by tree; then `leftovers.sh`). At 21 vertices the first program ran a sample of the labellings, and a constraint solver (`finish.py`) settled every position still open. For this note the first program was run again at 16 to 20 vertices; the row for 21 is as reported by both referees (`slots_A.md` §6, `slots_B.md` Part 1).
 [^4]: `python3 check/nineteen.py` lists all α-labellings of this tree by the position of r. Up to the symmetries of the tree there are 298, 0, 672, 1645, 672, 0, 298 for positions 0, 2, …, 12, and none for odd positions.
 [^5]: As a check on the statement: `python3 check/parity.py 16` compares both sides for all 2,748 pairs of degree data with classes of at most 16 vertices, no disagreement. A longer argument and a larger check are in `tools/meet/referee/slots_B.md`, Part 3, and `three_C.md`.
