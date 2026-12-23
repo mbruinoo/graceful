@@ -37,6 +37,7 @@ const N = 6, cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); retur
 const T = {                                                   // captions (in loops 2 to 4 the rule's name is the title at the top, and the two drawings keep their names underneath); "scale" is the author's wording, the rest are drafts
   start: "A gracefully labelled tree", scale: "Draw edge labels as lengths, to scale", land: "Lay the nodes on a line",
   fold: "Fold each node over until the nodes are in order", linear: "Linear diagram form", slide: "The slide rule",
+  slideSub: "An edge can \u201cslide\u201d to any position,|as long as it keeps every node connected.",   // the author's wording
   right: "Right slides: from the star to any caterpillar", leaf: "Add a leaf: one new longest arc" };
 
 function plane(s, c) {                                        // s[i] = how far edge i has been pushed out; c = centre
@@ -144,12 +145,12 @@ function Graph(pairs, n) {
   };
 }
 // One loop: `script` must leave everything as it found it. It is run once to warm the left graph up, then recorded.
-function rule(caption, P0, seconds, script) {
+function rule(caption, P0, seconds, script, opt = {}) {
   const P = P0.slice(), slot = LAB.slice(), lab = LAB.slice(), st = { nop: 1 }; let F = [];
   const nodeOf = k => slot.indexOf(k), graph = Graph(P.map((a, i) => [nodeOf(a), nodeOf(a + KS[i])]), N);
   const px = Q => Q.map((a, i) => [XC + a * U, XC + (a + KS[i]) * U]);
   const push = (o = {}) => F.push({ pos: slot.map(k => [XC + k * U, LY]), bend: 1, line: 1, ring: -1, hl: -1, arcs: px(P), lab: lab.slice(), nop: st.nop,
-    capA: 1, top: caption, title: T.linear, prev: "", tw: 1, tx: 900, px: 900, std: graph.step(), ...o });
+    capA: opt.sub ? 0 : 1, top: caption, title: opt.sub || T.linear, prev: "", tw: 1, tx: 900, px: 900, std: graph.step(), ...o });
   const hold = (sec, o) => { for (let f = 0; f < Math.round(sec * FPS); f++) push(o); };
   // slide the arcs in `moves` ({edge: new left end}) together
   const slide = (moves, sec, o = {}, heat = 1) => { const from = P.slice();
@@ -176,7 +177,7 @@ function slideRule() {
       hold(0.5); hold(0.4, { hl: i }); slide({ [i]: Q[i] }, 1.3, { hl: i });
       const red = loopEdges(P); hold(0.3, { red, hl: i }); hold(1.3, { red });
       hold(0.3, { red, hl: i }); slide({ [i]: home }, 1.3, { hl: i, red: red.map((r, j) => r && j !== i) }); hold(0.3, { hl: i }); hold(0.3); }
-  });
+  }, { sub: T.slideSub });
 }
 function rightSlides() {
   const byLen = k => KS.indexOf(k);
@@ -235,7 +236,7 @@ function draw(c,fr){
   for(let v=0;v<S.pos.length;v++) h+=node(S.pos[v],v);
  }
  if(fr.tw<1&&fr.prev) h+='<text x="'+fr.px+'" y="'+CY+'" text-anchor="middle" font-size="18" opacity="'+Math.max(0,1-2*fr.tw)+'">'+fr.prev+'</text>';
- if(fr.title) h+='<text x="'+fr.tx+'" y="'+CY+'" text-anchor="middle" font-size="18" opacity="'+Math.max(0,2*fr.tw-1)+'">'+fr.title+'</text>';
+ if(fr.title) fr.title.split("|").forEach((ln,j,a)=>{h+='<text x="'+fr.tx+'" y="'+(CY+(j-(a.length-1)/2)*23)+'" text-anchor="middle" font-size="18" opacity="'+Math.max(0,2*fr.tw-1)+'">'+ln+'</text>';});
  if(fr.top) h+='<text x="600" y="44" text-anchor="middle" font-size="25">'+fr.top+'</text>';
  if(fr.eq>0) h+='<text x="600" y="'+(LY-135)+'" text-anchor="middle" font-size="46" opacity="'+fr.eq+'">=</text>';
  if(fr.capA>0) h+='<text x="300" y="'+CY+'" text-anchor="middle" font-size="18" opacity="'+fr.capA+'">Standard graph form</text>';
