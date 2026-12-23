@@ -99,7 +99,7 @@ No file of the library contains `sorry`, and `lake build` prints for every theor
 | `lemma4` | a leaf can be at position 0 exactly when its neighbour can, with the leaf deleted | note, Lemma 4 |
 | `wideNode`, `wideNode_sqrt`, `wideNode_zero` | a node in a class of size a, joined to all but k nodes of the other class, has at most 2 + k + √(2k(a − 1)) neighbours that are not leaves | note, Prop. 3 |
 | `rosa3`, `hkr41` | a tree of diameter 4 that is not a caterpillar has no α-labelling | Rosa 1967, Thm 3; Huang–Kotzig–Rosa 1982, Thm 4.1 |
-| `path5_label`, `path5_depth` | the centre of the path of 5 nodes never has label 2, and is always at position 1 | against Cattell 2007, Thms 2 and 3 as printed |
+| `path5_label`, `path5_depth`, `path9_depth`, `cattell2_printed_path9` | the centre of the path of 5 nodes never has label 2, and is always at position 1; the centre of the path of 9 nodes is only at positions 0, 2, 4 | against Cattell 2007, Thms 2 and 3 as printed |
 | `cattell2_printed_false`, `cattellCor1_printed_false`, `cattell3_printed_false`, `flandrin_printed_false`, `shiueLu22_quoted_false`, `shiueLu23_quoted_false`, `rosaSiran14_quoted_false`, `kotzigLemma1_quoted_false`, `kotzig7_quoted_false` | nine statements are false before their repair, each with its witness | [`STATUS.md`](Graceful/Classical/STATUS.md) |
 
 **What formalising showed.** Every proof of the note that was tried goes through; no step had to be repaired. The wider forms of Theorem J and
