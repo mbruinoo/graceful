@@ -163,17 +163,14 @@ two being joined when one comes from the other "by changing the endpoints
 of one of [its] edges" — a bracket jumping along its rail — and "whether
 `T_m` is connected … remained a conjecture"; Kotzig showed that the edge of
 value 1 can always be exchanged. So Observation D is evidence for Kotzig's
-conjecture, not a new statement. *Caution:* Kotzig's own abstract for the
-talk (Fifteenth Southeastern Conference, March 1984, programme booklet,
-supplied by the author) says that for trees a "transformation will be
-described creating any graceful tree on n vertices from one such tree",
-which reads as a claim of connectedness for whatever transformations he
-used. Either his transformations are more than single edge moves, or the
-paper proves less than the abstract announces (Van Bussel's reading); the
-paper is needed to decide, and until then Observation D must not be
-presented as open on our authority. Kotzig's paper itself has not been opened
-here; the OEIS entry A033472 cites its pp. 200, 204 for the number of
-gracefully labelled trees. The slide graph (one step at a time,
+conjecture, not a new statement. *Read 23 Dec 2026* (library scan supplied by the
+author; six pages checked against the page images, the rest from the scan's text layer): the paper states
+connectedness of `T_n` as its Conjecture 1 (p. 204), with diameter at most `C(n,2)` ("I present it only as a
+conjecture because I still have not found the proof"), proves it only for the labellings with no two edges
+crossing (`T*_n`, Theorem 6), and proves that the edge of value 1 can always be exchanged (Theorem 7). So Van
+Bussel's reading is right, the conjecture is open, and the 1984 abstract announced more than the paper proves.
+His Theorem 5 (add edges longest first, each joining two components; the step is always possible and every
+graceful tree arises so) is a relative of the growth placement of §4. The slide graph (one step at a time,
 Conjecture A, Observation C) is a subgraph of `T_m` and was not found in
 print.
 
@@ -2650,7 +2647,8 @@ Conjecture or Conjecture B.
 * *Proved (Lemma NC, `src/attack2/explore/gog/NONCROSSING.md`): a placement with no two brackets crossing is built
   one leaf at a time.* If no two brackets cross, then label 0 or label `m` is a leaf on the longest bracket, and
   deleting it leaves a non-crossing graceful placement; so every such placement comes from the single edge by end
-  insertions (the classical sprouting step, Rosa 1967). *Observation (`m ≤ 9`, argument written, not re-refereed):*
+  insertions (the classical sprouting step, Rosa 1967). *Classical* (Kotzig, Congr. Numer. 44 (1984)
+  197–219: Lemma 1 is this leaf step, Theorem 6 gives the count, Remark 3 the caterpillars; our check `m ≤ 9`):
   there are exactly `2^(m−1)` of them and each draws a caterpillar. The converse fails: crossing placements can also be
   built one leaf at a time (2,148 level-1 placements at `m = 9`, 256 non-crossing).
 * *Fails:* "every tree shape is drawn by a placement with no legal left
@@ -6043,7 +6041,7 @@ Repair from referee A: for λ = N there are no margins and nothing to do.
 * Unrefereed additions by the referees: seven trades with lengths 1 and 2 swap neighbouring longer lengths
   (O(N³) jumps to the star); Claim X needed only for boxes (λ; 1, 2) and (λ; 0, 2); the *stuck swap* as exactly
   what separates Kotzig's statement from the two-bracket theorem of §33.
-* Literature: one web search by the worker found no statement of the theorem; Kotzig 1984 unopened. Not a claim
+* Literature: one web search by the worker found no statement of the theorem; Kotzig 1984 read (23 Dec 2026): nothing of the kind in it. Not a claim
   of novelty.
 
 ## 38. The current candidates: W3, R and the legs-first order
