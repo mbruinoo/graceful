@@ -153,3 +153,7 @@ Rough costs: `slide 13` ≈ 90 s, `slide 14` ≈ 13 min and ~2 GB; `growsolve`
   trees and which families.
 * Compiled binaries and raw run logs are not committed (`.gitignore`).
 * Edit `web/page.template.html`, never `web/index.html` directly.
+* **Keep the tables.** A worker that builds a large table (every request for every tree to n nodes, a census of
+  labellings) puts it in the scratch store (`tools/scratch`; tree names and counters only, nothing personal) and
+  says in its write-up where it is and how to rebuild it, so the next worker starts from it and does not rebuild.
+  Before building one, look in the store and in earlier write-ups for it. (Agreed with the author, 23 Dec 2026.)
