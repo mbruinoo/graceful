@@ -11,8 +11,15 @@
 
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.* Both nodes can stand next to the gap: v's side has an odd number of places when v is the exception (§1). In general the new tree is not a caterpillar.
 
-**Known before** (two searches, 23 Dec 2026; the statement above was not found): paths (Cattell 2007; Flandrin, Fournier, Germa 1983); place 0 for the ends of the longest paths and their neighbours (Hrnčiar and Haviar 2001; Rosa); place 0 for every node of caterpillars in which all inner nodes have the same number of edges (Chung and Hwang 1981) or with a
-perfect matching (Luiz, Campos and Richter 2020). The last two overlap this class. No claim that it is new beyond that.
+**Known before.** Luiz, Campos and Richter 2020 ([doi:10.1007/s00373-020-02226-0](https://doi.org/10.1007/s00373-020-02226-0); read in full on 17 Dec, [`notes/papers_read_4.md`](../../notes/papers_read_4.md), not reopened here), Conjecture 2: "All caterpillars with diameter at least five are 0-rotatable." They settle place 0 for diameter 5 and 6 (Thms 9, 12), for an even number of leaves at
+every inner node (Thm 14, larger diameter), for perfect matchings (Thm 16) and for a star joined to a path (Thm 21). From 15 nodes on only Thm 16 meets the class above, in one tree at each even size: one leaf at every inner node, two at the ends of the inner path. That tree is also in Chung and Hwang 1981 (the same number of leaves everywhere).
+Also known: place 0 for the ends of the longest paths and their neighbours (Rosa; Hrnčiar and Haviar 2001), and paths (Cattell 2007). Van Bussel 2004 conjectures which trees have a node that cannot get 0; the caterpillars among them have diameter 4 (our reading, in the same notes). Five searches on 23 Dec 2026 found no statement on *every* place, or on this class. Not opened: Barrientos, *Folding trees gracefully* (host blocked), and Barrientos and Minion 2020.
+
+**Against the older theorem** ([evenly leafed](../../GLOSSARY.md#evenly-leafed-caterpillar), Proved). Neither contains the other. In words (1 = spine node with a leaf, 0 = bare), both with 16 nodes:
+* 1101010101 is only in the new class: the bare nodes are all on one side, so they pile up there (difference 4, the old class allows 2).
+* 11001001001 is only in the old class: its bare nodes lie on both sides.
+
+**From 21 nodes on no tree is in both classes.** In a common tree at most 2 bare nodes can be on one side apart from the two next to the ends, and the old class allows at most 3 leafed nodes in a row. That leaves at most 36 nodes, and [`overlap.py`](overlap.py) lists them all: the largest has 20 nodes.
 
 **Status.** Complete argument with a computer-checked base (§5). One writer; not refereed, so **not yet marked Proved**.
 

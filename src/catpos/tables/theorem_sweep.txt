@@ -51,3 +51,4 @@ n=88 words 112417448 pairs 9892735424 without a usable cut into good pieces 0
 n=89 words 137232956 pairs 12213733084 without a usable cut into good pieces 0
 n=90 words 167526381 pairs 15077374290 without a usable cut into good pieces 0
 n=91 words 204506785 pairs 18610117435 without a usable cut into good pieces 0
+n=92 words 249650406 pairs 22967837352 without a usable cut into good pieces 0
