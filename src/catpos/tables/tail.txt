@@ -1,0 +1,4 @@
+X of 4 to 9 nodes: stuck cases 300 built by insertion 42 of the rest found directly 258 neither 0 []
+X of 10 to 14 nodes: stuck cases 300 built by insertion 272 of the rest found directly 28 neither 0 []
+X of 15 to 20 nodes: stuck cases 150 built by insertion 149 of the rest found directly 1 neither 0 []
+X of 21 to 28 nodes: stuck cases 100 built by insertion 100 of the rest found directly 0 neither 0 []
