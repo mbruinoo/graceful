@@ -25,16 +25,16 @@ Written with Claude (Anthropic) and others where noted.
 
 - Ringel (1963, printed 1964), Kotzig, and Rosa, *On certain valuations of the vertices of a graph* (1967): the conjecture and the labellings.
 - Golomb, *How to number a graph* (1972).
-- Koh, Rogers and Tan (1979).
+- Koh, Rogers and Tan, *Interlaced trees: a class of graceful trees* (1979) and *Products of graceful trees* (1980).
 - Huang, Kotzig and Rosa, *Further results on tree labellings* (1982).
-- Chen, Lu and Yeh (1997).
+- Chen, Lu and Yeh, *Operations of interlaced trees and graceful trees* (1997).
 - Hrnčiar and Haviar, *All trees of diameter five are graceful* (2001).
 - Van Bussel, *0-centred and 0-ubiquitously graceful trees* (2004).
-- Cattell (2007).
+- Cattell, *Graceful labellings of paths* (2007).
 - Fang, [*A computational approach to the graceful tree conjecture*](https://arxiv.org/abs/1003.3045) (2010).
-- Brinkmann, Crevals, Mélot, Rylands and Steffen (2012).
-- Superdock, [*The graceful tree conjecture: a class of graceful diameter-6 trees*](https://arxiv.org/abs/1403.1564) (2014).
-- Arnold and Vitor (2026): [OEIS A373721](https://oeis.org/A373721).
+- Brinkmann, Crevals, Mélot, Rylands and Steffen, *α-labelings and the structure of trees with nonzero α-deficit* (2012).
+- Superdock, [*The graceful tree conjecture: a class of graceful diameter-6 trees*](https://arxiv.org/abs/1403.1564) (2013; arXiv 2014).
+- Arnold and Vitor, *A flexible edge search algorithm for graceful tree labeling* (2026); [OEIS A373721](https://oeis.org/A373721) (Arnold, 2024).
 - Gallian, [*A dynamic survey of graph labeling*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS6).
 - Everything else read or used: [LITERATURE.md](LITERATURE.md).
 
