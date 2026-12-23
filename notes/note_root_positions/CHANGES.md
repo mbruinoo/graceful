@@ -55,5 +55,5 @@ The second row bears on the builder: `src/two` states the rule with any graceful
 * **Huang–Kotzig–Rosa 1982** was read while this note was being written (ledger row 204); the note uses that reading. Item 5 of the brief is therefore a statement now, not a question.
 * **Not opened by anyone here:** Kotzig 1973, the source of the depth set. README §39 says the list of likely papers is ended; this one should be added to it as open.
 * **Computed afresh** by [`check/depth.cpp`](check/depth.cpp), which shares no code with the earlier programs: full and empty depth sets to 14 vertices, 810, 2,389, 3,567 and 4,757, all equal to the referees' numbers; the 298, 0, 672, 1645 labellings of the 19-vertex tree equal those of three_C.
-* **Re-run, not rewritten:** the table at 16 to 21 vertices. The program of slots_B gives the same numbers again at 16 to 20. The column for 21 is taken from the two referee reports.
+* **Re-run, not rewritten:** the table at 16 to 21 vertices. The program of slots_B gives the same numbers again at 16 to 20, that of slots_A at 16 to 21.
 * The crowd family (Lemma 3 of `src/slots`), used in one sentence of §4, is cited and not rewritten.

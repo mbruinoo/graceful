@@ -160,18 +160,18 @@ Together with their data, a proof of the Conjecture for any N ≤ 37 would answe
 
 ## References
 
-[BCMRS] G. Brinkmann, S. Crevals, H. Mélot, L. Rylands, E. Steffen, α-labelings and the structure of trees with nonzero α-deficit, *DMTCS* 14:1 (2012) 159–174, [link](https://dmtcs.episciences.org/569).
-[CLY] Chen, Lu, Yeh, Operations of interlaced trees and graceful trees, *Southeast Asian Bull. Math.* (1997) 337–348.
-[HKR] C. Huang, A. Kotzig, A. Rosa, Further results on tree labellings, *Utilitas Math.* 21C (1982) 31–48.
-[K] A. Kotzig, On certain vertex-valuations of finite graphs, *Utilitas Math.* 4 (1973) 261–290. **Not read; quoted from [S].**
-[KTR] K. M. Koh, T. Tan, D. G. Rogers, Interlaced trees: a class of graceful trees, in *Combinatorial Mathematics VI*, Springer LNM 748 (1979) 65–78.
-[R] A. Rosa, On certain valuations of the vertices of a graph, in *Theory of Graphs* (Rome 1966), 1967, 349–355.
-[S] M. Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564).
-[SL] Shiue, Lu, Trees which admit no α-labelings, *Ars Combin.* 103 (2012) 453–463.
+* [BCMRS] G. Brinkmann, S. Crevals, H. Mélot, L. Rylands, E. Steffen, α-labelings and the structure of trees with nonzero α-deficit, *DMTCS* 14:1 (2012) 159–174, [link](https://dmtcs.episciences.org/569).
+* [CLY] Chen, Lu, Yeh, Operations of interlaced trees and graceful trees, *Southeast Asian Bull. Math.* (1997) 337–348.
+* [HKR] C. Huang, A. Kotzig, A. Rosa, Further results on tree labellings, *Utilitas Math.* 21C (1982) 31–48.
+* [K] A. Kotzig, On certain vertex-valuations of finite graphs, *Utilitas Math.* 4 (1973) 261–290. **Not read; quoted from [S].**
+* [KTR] K. M. Koh, T. Tan, D. G. Rogers, Interlaced trees: a class of graceful trees, in *Combinatorial Mathematics VI*, Springer LNM 748 (1979) 65–78.
+* [R] A. Rosa, On certain valuations of the vertices of a graph, in *Theory of Graphs* (Rome 1966), 1967, 349–355.
+* [S] M. Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564).
+* [SL] Shiue, Lu, Trees which admit no α-labelings, *Ars Combin.* 103 (2012) 453–463.
 
 [^1]: `check/depth.cpp`: `g++ -O2 -o depth depth.cpp && ./depth 14 12` (2 seconds). Exhaustive over all α-labellings to 14 vertices and all graceful labellings to 12.
 [^2]: As a check on the text, the statements of §3 and Lemma 6 were tested on all 602,057 α-labellings of trees on 2 to 14 vertices (same command, first line of output). Labellings are counted as in (1), with an ordered pair of classes and vertices of the tree not named.
-[^3]: `tools/meet/referee/work_slots_B/slotsets.cpp` (`slotsets n 3`, all labellings) and `tools/meet/referee/work_slots_A/all.cpp` (`all n n 3 need`, tree by tree; then `leftovers.sh`). At 21 vertices the first program ran a sample of the labellings, and a constraint solver (`finish.py`) settled every position still open. For this note the first program was run again at 16 to 20 vertices; the row for 21 is as reported by both referees (`slots_A.md` §6, `slots_B.md` Part 1).
+[^3]: `tools/meet/referee/work_slots_B/slotsets.cpp` (`slotsets n 3`, all labellings) and `tools/meet/referee/work_slots_A/all.cpp` (`all n n 3 need`, tree by tree; then `leftovers.sh`). At 21 vertices the first program ran a sample of the labellings, and a constraint solver (`finish.py`) settled every position still open. For this note the first was run again at 16 to 20 vertices and the second at 16 to 21 (9 minutes at 21), with the same numbers.
 [^4]: `python3 check/nineteen.py` lists all α-labellings of this tree by the position of r. Up to the symmetries of the tree there are 298, 0, 672, 1645, 672, 0, 298 for positions 0, 2, …, 12, and none for odd positions.
 [^5]: As a check on the statement: `python3 check/parity.py 16` compares both sides for all 2,748 pairs of degree data with classes of at most 16 vertices, no disagreement. A longer argument and a larger check are in `tools/meet/referee/slots_B.md`, Part 3, and `three_C.md`.
 [^6]: J. Graph Theory 19 (1995) 201–215; Congr. Numer. 44 (1984) 197–219. The eight papers were read by several readers, some from imperfect scans: `tools/meet/FINDINGS.md`, rows 181, 184, 187, 189, 190, 197, 204, and `notes/papers_read_5.md`.
