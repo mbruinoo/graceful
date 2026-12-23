@@ -8,4 +8,8 @@ rev = "9f5e3ee2890d150b4b0cd169c90365256c03287b"
 
 [[lean_lib]]
 name = "Graceful"
-roots = ["GTCStatement", "Nest", "LegsFirst"]
+roots = ["GTCStatement", "Nest", "LegsFirst", "Graceful.Defs", "Graceful.Bridge"]
+
+[[lean_lib]]
+name = "Core"
+roots = ["Stack", "LeafInsert"]

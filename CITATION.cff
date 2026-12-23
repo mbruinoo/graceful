@@ -1,0 +1,22 @@
+# Draft for the author's review, 23 Dec 2026.
+cff-version: 1.2.0
+message: "If you use this notebook, please cite it as below."
+title: "graceful: a research notebook on the Graceful Tree Conjecture"
+type: software
+authors:
+  - family-names: Bruinooge
+    given-names: Matthew
+repository-code: "https://github.com/mbruinoo/graceful"
+date-released: "2026-12-23"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+keywords:
+  - graceful labelling
+  - Graceful Tree Conjecture
+  - alpha-labelling
+  - trees
+abstract: >-
+  A working notebook on the Graceful Tree Conjecture built around one picture:
+  nodes on a line and one arc per edge length. Written with the assistance of
+  Claude (Anthropic).

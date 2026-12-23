@@ -1,0 +1,41 @@
+# The declared target
+
+*Decided by the author, 23 Dec 2026: **start with C, then B, then A.** The current target is **C**. Move to B
+when C meets its "ends the attempt" condition below (the helm says so in the ledger and tells the author), and
+to A likewise after B.*
+
+Every unit must serve one target, name its missing step, and say what would end the attempt.
+
+## Option C (current target): every tree is a few moves from a caterpillar
+
+* **Hypothesis.** For every tree T and every node v that can carry 0, some graceful labelling of T with v on 0
+  is reached from a graceful labelling of a caterpillar (or a spider centred at v) by at most k(n) moves, each
+  move taking one edge to another position of the same length. No gap condition, no degree limit.
+* **Step.** One move back: from a labelling of the simpler tree T2 in which the old and the new position of one
+  edge have the same length, to a labelling of T.
+* **Missing lemma, exactly.** For every T outside the easy families there is a T2, one move simpler in a fixed
+  order, with a labelling satisfying that equal-length condition (and the further conditions later moves need).
+* **Evidence (unrefereed, ledger row 202).** At 7 to 12 nodes, all trees: at most 3 moves; about 48 percent of
+  T2's labellings lead back. A greedy walk Fails (3 percent at 20 nodes).
+* **Ends the attempt if:** the number of moves needed, or the number of conditions carried, grows with n in a
+  way no rule tracks (as it did inside α-labellings: 2 at 12 nodes, 12 at 30), or no order survives 16 nodes.
+* **Score.** Share of random trees at 30 to 200 nodes built by rule, without search.
+
+## Option B (second): all trees by shells and slot sets
+
+* **Hypothesis.** Every tree is assembled by the joining rule from pieces whose roots take every slot they need
+  (Theorem J, Corollary V, README §39), with one piece at the root allowed to have no gap (shell lemma,
+  `src/two`, unrefereed).
+* **Missing lemma.** A supply statement: enough pieces are full. Today's units (`src/pair`, `src/rehang`) show
+  the shrinking inductions for it stall on rigid labellings.
+* **Ends the attempt if:** the builder's rate at 200 nodes does not move by rule.
+
+## Option A (third): at most 3 edges per node, as a declared goal
+
+* The slots Conjecture (README §41), which would answer Brinkmann et al. Question 6.2.1 from some size on.
+  A published open problem in its own right; no written route from it to all trees.
+
+## Either way
+
+The short note for specialists (depth sets, Theorem J, Corollary V, balance and wide-node rules, the 19-node
+example, the slots Conjecture) is being drafted in `notes/note_root_positions/`; it does not depend on the choice.

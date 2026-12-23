@@ -18,8 +18,12 @@
    gap (8 nodes) there are 52 such labellings, in three separate groups of 48, 2 and 2. This says nothing against his conjecture itself,
    which is about all graceful labellings. The two small groups also give the smallest
    [stuck request](../../GLOSSARY.md#stuck-request), drawn below.
+5. **Without the gap condition the way out is wide open; the way back is easier but still not free.** Take all graceful labellings, with a chosen node v on label
+   0 (§8). Every (tree, v) that has a labelling is at most 3 moves from a caterpillar or a spider centred at v (all trees,
+   7 to 12 nodes), and five of the 14 orders never fail, with or without the 3-edge limit. A labelling of the simpler tree leads back about half the time
+   (48% at 12 nodes) instead of one time in seven. A greedy walk from a caterpillar to a given tree still dies out: 3% at 20 nodes.
 
-**Status.** "Rigid requests are reached by re-hanging downhill in some simple order" **Fails** for all 14 orders tried,
+**Status.** For labellings with a gap: "Rigid requests are reached by re-hanging downhill in some simple order" **Fails** for all 14 orders tried,
 each at 8 nodes. The combined induction is not established: §5 names the missing step. Shares are **Observations** with
 the bounds given. The three small facts of §1 are argued by one writer, not refereed. The slots Conjecture (README §41)
 stays a **Conjecture**.
@@ -40,6 +44,7 @@ sliding: the re-hang is a bracket jumping along its rail. The move on labelled t
 | T, T2 | the tree we want; the tree after the re-hang | — |
 | way-back condition | the edge x–y of T was hung as x′–y′ in T2; a line of T2 gives one of T exactly when x, y are as far apart as x′, y′ | [picture](../../figures/gloss_way_back.png) |
 | open condition | a way-back condition with a node whose place is not yet known: not peeled, not r, not pinned | — |
+| family (§8) | trees where the way in ends: caterpillars with v anywhere, spiders with v at the centre | a path, a star |
 | stuck request | all its lines are rigid and moves never lead out | [picture](../../figures/gloss_stuck_request.png) |
 
 ## 1. What one move can and cannot do (argued, all sizes, one writer, not refereed)
@@ -174,17 +179,70 @@ Observation D (README §3), over all graceful labellings, is not touched: there 
 One arc can move, to one place, and from there only back. Both lines are rigid, however many edges a node may carry. No request at 7 nodes is stuck. Without pins the
 first stuck requests are at 10 nodes, and only under the 3-edge limit.
 
-## 8. Checks
+## 8. The same census without the gap
+
+The conjecture itself needs only graceful labellings, so [`free.cpp`](free.cpp) repeats the census for **all** of them, with one demand:
+node v on label 0. Labels stay on their nodes when an arc moves, so v stays on 0 by itself. The graph with v pinned is therefore
+exactly Kotzig's graph, and pinning costs nothing. "Family" means a caterpillar with v anywhere, or a spider (stars and paths included) with v
+at the centre. Exhaustive at 7 to 12 nodes ([table](tables/free.txt)).
+
+| | with a gap (§2 to §6) | all graceful labellings, v on 0 |
+|---|---|---|
+| what is asked | r on place t, up to one pin per end | v on label 0 only |
+| one arc moves | both its ends change; longest and shortest arc frozen | one end may stay, so a leaf can be re-hung; only the longest arc is frozen |
+| connected, all trees | **Fails** at 8 nodes | **Observation**: yes at 7 to 12 nodes (known to 14, README §3) |
+| connected, at most 3 edges per node | **Fails** at 8 nodes | **Fails** at 9 nodes (2,156 + 1 + 1), 11 and 12; connected at 7, 8, 10 |
+| diameter, all trees, at 7, 8, 9, 10 nodes | 5, 7, 12, 12 (largest group of any side sizes) | 9, 12, 14, 17; at least 17 and 20 at 11 and 12 |
+| target of the escape | a line that is not rigid | a tree in the family |
+| one move is enough, 12 nodes | 76.9% of rigid two-pin requests | 90.8% of the 2,417 pairs (tree, v) outside the family |
+| more | two 19.4%, some never | two 8.7%, three 0.5% (12 pairs), never none |
+| orders without a failure | none of 14 | 7 of 14 for all trees; 5 of 14 with at most 3 edges per node |
+| way back, simpler tree with 10 or more labellings | 13 to 16% (13 nodes) | 48% (all trees), 41% (at most 3 edges), 12 nodes |
+
+The two columns ask different questions (rigid requests against pairs outside a family), so compare them for size, not digit by digit.
+
+**Orders.** Read: for every pair (tree, v) outside the family, *some* labelling with v on 0 has a move after which F is smaller. Without a gap
+there are no corner nodes, so the corner orders use the nodes on the two end labels. **Observation**, 7 to 12 nodes, all
+trees and also at most 3 edges per node, no failure:
+*fewer leaves; a longer longest path; closer to a caterpillar (with or without the tie-break); a larger sum of all distances.* For all trees
+also *a smaller sum of all distances* and *the arc moves towards label 0*, but both of these fail with at most 3 edges per node (first at 9 nodes).
+
+This is weaker than it sounds. Opposite orders survive together, because a tree has many labellings and only one needs to have the move. The
+strong form, "*every* labelling outside the family has a downhill move", **Fails** for all 14 by 9 nodes. The best order, larger sum
+of distances, has 1,859 labellings without one out of 647,170 (0.3%) at 12 nodes.
+
+**Way back.** Best T2 nearer to the family: 48% of its labellings lead back on average, at 9, 10, 11 and 12 nodes 0.45, 0.50, 0.50, 0.48 (T2 with 10 or
+more labellings, all trees); all of them lead back for only 6 of 2,417 pairs. With at most 3 edges per node: 0.46, 0.46, 0.45, 0.41. So there is no clear fall with size for all trees, unlike the gap census,
+but the missing step is the same: a labelling of T2 in which two chosen pairs of nodes are equally far apart.
+
+**The reverse walk.** [`walk.cpp`](walk.cpp) starts at a labelling with v on 0 and walks greedily to a random target (tree, v), 200 targets
+per size, each labelled tree equally likely. The guide is the number of branches, seen from v and weighted by size, that do not match the target. "Look 2" tries all
+pairs of moves when no single move helps ([table](tables/walk.txt)):
+
+| nodes | 8 | 12 | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|---|---|
+| look 1, any of 10 random caterpillar starts | 73% | 18.5% | 6% | 5.5% | 0.5% | 0.5% |
+| look 2, any of 5 caterpillar starts | 70.5% | 33% | 17.5% | 11% | 6% | 3% |
+| look 2, one caterpillar start | 34% | 10% | 5% | 2% | 1% | 0.5% |
+| look 2, from the star centred at v | 9% | 1.5% | 0% | 0% | 0% | 0% |
+
+With at most 3 edges per node the numbers are similar (3% at 20 nodes for look 2, five starts). Allowing sideways moves did not help at 18 and 20 nodes. So the graph is
+connected and short, but this guide does not find the way. Only one guide was tried; a target with no labelling at all
+(the known exceptions, README §38) counts as a miss.
+
+## 9. Checks
 
 * Line counts: [`brute_check.py`](brute_check.py) (every choice of arcs, no pruning) agrees with `grid.h` at 8, 9 and 10 nodes.
 * [`stuck.py`](stuck.py), separate code in Python, gives the same numbers of rigid and stuck requests as the C++ at 7, 8, 9 and 10 nodes
   (104 / 0, 373 / 60, 1,315 / 61, 4,341 / 191).
+* `free.cpp`: the numbers of labellings at 7 to 12 nodes equal README §4, and the pairs (tree, v) without a labelling number 3, 3, 4, 5, 9 at 8 to 12 nodes, as in the A373721 count (ledger row 194).
 * Requests are compared through 64-bit keys; two different requests with one key are possible in principle and were not looked for.
 
-## 9. Not checked
+## 10. Not checked
 
 * Whether a false T often has a true T2. That would measure directly how much a re-hang says about truth.
-* Two arcs moved at once, and moves through labellings without a gap (where the 8-node groups do connect).
+* §8: whether the five surviving orders hold beyond 12 nodes, or can be argued; other guides for the walk; whether every member of the family has a rule (none is needed here, since only actual labellings are counted).
+* With a gap: two arcs moved at once, and moves through labellings without a gap (where the 8-node groups do connect).
 * The least number of open conditions exactly, or over all lines of a request. A lower bound for all methods is not known.
 * The builder with clean splits, or with more time per request.
 * Requests with no line at 15 and 16 nodes beyond the samples; diameters marked "at least".
@@ -203,6 +261,8 @@ out/back 13 3 2                                           # section 4, last numb
 for n in 12 16 20 24 28 30; do out/width $n 25 10 100 2; done
 out/build 12 40 0.6 1 1                                   # nodes, requests, seconds each, seed, 1 = with re-hangs (timed: counts vary a little)
 out/conn 14 99; out/conn 16 3                             # section 6
+g++ -O3 -march=native -std=c++17 -fopenmp -o out/free free.cpp; g++ -O3 -march=native -std=c++17 -fopenmp -o out/walk walk.cpp
+out/free 12 99; out/free 12 3; out/walk 16 200 99 1       # section 8
 python3 stuck.py 8                                        # section 7
 cd ../.. && python3 src/figs/rehang_figs.py               # figures (needs matplotlib)
 ```

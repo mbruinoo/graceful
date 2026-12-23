@@ -189,6 +189,34 @@ Every proof there is by hand, both referees found no gap, and it bears on a publ
 * *Who:* author approves, worker does it. *Cost:* one unit.
 * *In a week:* a newcomer finds the proof of Theorem J within five minutes.
 
+## 8. Working conditions for the agents
+
+Worker briefs are not committed, so I infer them from write-ups.
+
+**Friction**
+
+* **Reading load.** STATE opens on 18 December; the current state starts at line 76. The README has no contents list, and ledger rows run to paragraphs. This was my largest cost.
+* **Lost material.** A referee had to regenerate the spine table (row 144); the `blocks` hard shapes came from throwaway commands; the Lean setup exited 0 having done nothing (170).
+* **Stale clone.** Mine was shallow, two days old, and refused to pull until unshallowed.
+* **Closed sources.** The same blocked hosts recur across the literature rows.
+* **Conflicting rules.** "Fewer, longer attempts" sits beside 28 units in about 38 hours.
+* **Avoidable corrections.** Most hit summary sentences, not the mathematics.
+
+**What goes well.** An exact target, a small counterexample as a legitimate result, the expected answer written first, and a separate checker. The referee brief does this best: fixed verdicts, a time limit, own code.
+
+**Own leads.** Partly. `escape` found its ring rule in its own data, and referees strengthened theorems. But units end at the report; I could not tell whether finders get to follow up.
+
+**Small changes**
+
+1. A one-page start file: current target, live candidates, what is dead, which files to read, blocked hosts, and `git fetch --unshallow`.
+2. Commit every brief beside its write-up.
+3. No report without its tables, seeds and commands.
+4. Reserve about a fifth of each unit for the worker's own lead, and offer the follow-up to the same session.
+5. Tell workers what became of their result. The [dry-run brief](../tools/meet/brief_dryrun.md) promised its seats this.
+6. End each brief with "what slowed you down?" The dry run asked about its process, and [the answers changed the design](../tools/meet/MEET.md).
+
+For engagement, 4 and 5 matter most.
+
 ## What I could not assess
 
 * Actual hours, token cost, or helm messages and worker briefs: not in the repository.

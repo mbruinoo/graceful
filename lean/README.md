@@ -53,7 +53,7 @@ the list lemmas) `Classical.choice`: Lean's standard axioms. `sorryAx` would mea
 ## With Mathlib
 
 **Build:** `cd lean && lake build` (Lean 4.37.0-rc2, Mathlib at `9f5e3ee`, both pinned in `lean-toolchain`, `lakefile.toml`,
-`lake-manifest.json`). It builds `GTCStatement`, `Nest`, `LegsFirst` and prints the axioms used: only `propext`, `Classical.choice`,
+`lake-manifest.json`). It builds `GTCStatement`, `Nest`, `LegsFirst`, the files of `Graceful/` and prints the axioms used: only `propext`, `Classical.choice`,
 `Quot.sound`. On a fresh machine (no `lake`), run these first; they install elan, the pinned Lean and the prebuilt Mathlib (about 11 GB)
 and then build:
 
@@ -67,6 +67,52 @@ lake build
 
 `lake exe cache get` inside `lean/` can replace the `mkdir`/`ln` line (a second copy of Mathlib). Never run `lake build` without one of
 the two: it would compile Mathlib. Fresh-machine run: [report](../tools/meet/referee/lean_rebuild.md).
+
+### `Graceful/`: the classical library
+
+| File | What it holds |
+|---|---|
+| [`Graceful/Defs.lean`](Graceful/Defs.lean) | the definitions below, once; the two forms of "α-labelling" proved equivalent; reversal; the depth set is symmetric |
+| [`Graceful/Bridge.lean`](Graceful/Bridge.lean) | `Stack.Graceful`, `LeafInsert.Graceful` and `Nest.Graceful` each imply (or equal) the project's `IsGraceful`; small checks by `decide` |
+
+#### How to read the definitions of the classical library (this is the part a person must check)
+
+A tree is Mathlib's `SimpleGraph.IsTree` on a finite set `V` of nodes; n is the number of nodes. Running example: the
+path of 4 nodes a, b, c, d with labels 0, 3, 1, 2.
+
+| Lean | In words | On the example |
+|---|---|---|
+| `IsGraceful G f` (from `GTCStatement.lean`) | labels are different and below n; two edges of equal length are the same edge. For a tree the labels are then 0 to n − 1 and the lengths 1 to n − 1, once each (`Nest.isGraceful_iff`) | lengths 3, 2, 1 |
+| `Nest.Throat G f g` | every edge has one end with label at most g and the other end above g | true for g = 1 |
+| `IsAlpha G f` | graceful, and such a g exists: Rosa's α-labelling | yes |
+| `cls c b` | `c` paints every node true or false; `cls c b` is how many nodes have colour b | 2 and 2 |
+| `PosAlpha G c p` | the position form: both ends of an edge have different colours; in each colour the positions `p` are 0, 1, 2, … once each; the sums of positions over the edges are all different | positions a 0, c 1, b 0, d 1; sums 0, 1, 2 |
+| `toLabel c p` | back to labels: the position in the true class, n − 1 − position in the other | 0, 3, 1, 2 |
+| `flip c p` | reversal: count positions from the other end of the class | a 1, c 0, b 1, d 0 |
+| `depthSet G v` | Kotzig's D(v): all positions v takes, over all α-labellings and both ways to name the classes | D(a) = {0, 1} |
+| `far G v`, `near G v` | how many nodes are at even distance from v (v counted), and how many at odd distance | 2, 2 |
+| `Full G v` | D(v) contains every number below `far G v`: Cattell's "complete depth set" | (G, a) is full |
+| `posDepth`, `negDepth` | position counted from one end of the class, and from the other | |
+| `IsCaterpillar G` | a tree with a path such that every node is on the path or joined to a node of it | yes |
+| `CanCarry G v k` | v has label k in some graceful labelling | |
+| `LabTree G`, `Move G H` | the nodes are the labels 0 to n − 1 themselves; a move takes one edge out and puts another in, with a gracefully labelled tree before and after (Kotzig 1984) | |
+
+Three points to check with care. (1) `PosAlpha` does not say "the sums are 0 to n − 2"; that they are below n − 1 is proved
+(`PosAlpha.sum_lt`), and n − 1 different numbers below n − 1 are all of them. (2) Kotzig 1973 is unread: positive and negative
+depth are our reading of Cattell 2007, Definition 5; the depth set does not depend on it, because it is symmetric
+(`depthSet_symm`). (3) A tree of one node has the α-labelling 0 and D(v) = {0}.
+
+**Proved here:** `isAlpha_iff_exists_pos`: a labelling is an α-labelling exactly when it comes from positions by `toLabel`
+(any finite graph, not only trees). `exists_label_of_mem_depthSet`: a position t in D(v) gives v the label t in one
+α-labelling and n − 1 − t in another. All these definitions are decidable, so small cases can be tested with `decide`.
+
+**Search for earlier formal work** (23 Dec 2026; Mathlib by text search, the rest by three web searches, nobody else's proofs checked).
+Mathlib at our pin has no graceful labelling. Others do:
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GracefulLabeling.lean) states the conjecture (opened; its form, "the set of
+lengths is 1 to m", agrees with ours on trees), with an open [pull request](https://github.com/google-deepmind/formal-conjectures/pull/10473) for Rosa's caterpillars;
+[Dumas, almost all trees](https://github.com/udoj/almost-all-trees-are-graceful); [diameter 6 families](https://github.com/Jin-cpu/graceful-diameter-6-trees-lean4);
+[paths and caterpillars, unfinished](https://prideout.net/blog/graceful-lean/). (The last four seen only as search results.) No library of
+the classical statements was found. Not a claim of novelty.
 
 ### `Nest.lean`: any number of legs of 2 on one node (main README §38, [src/tips §1](../src/tips/WRITEUP.md))
 

@@ -268,7 +268,7 @@ Koh–Rogers–Tan as an earlier version said; that it preserves the growth
 property was not found in print.
 
 **State of the conjecture (2026).** Open. Verified for `n ≤ 35` (Fang).
-Spiders: graceful with at most 5 legs (Huang–Kotzig–Rosa; Panpa et al.
+Spiders: graceful with at most 4 legs (Huang–Kotzig–Rosa 1982, Theorem 2.5) and with 5 (Panpa et al.
 2025†), with leg lengths differing by at most 1 (Bahls–Lake–Wertheim 2010),
 and some further families; open in general. Lobsters (Bermond's conjecture):
 open. Asymptotically, every large tree has a labeling using labels up to
@@ -1968,7 +1968,7 @@ receive a leaf in some placement. Here: *Observation*, all trees
 `src/attack2/explore/lit6/REPORT.md`, searches listed there). Classical:
 the gap-insertion move without a criterion (MathWorld, Pegg 2026; in
 matrix form Dagal–Hugo, arXiv:2105.01514); grafting a caterpillar at the
-0-vertex, for gracefulness only (Huang–Kotzig–Rosa 1982, Thm 2.34, read
+0-vertex, (Huang–Kotzig–Rosa 1982, Lemma 2.1; the result is an α-labelling when both pieces are; Superdock's Thm 2.33–2.34, read
 via Superdock 2013); the corona `T ⊙ nK₁` of a graceful tree `T` is
 graceful by multiplying labels by `n+1` (Barrientos, Australas. J.
 Combin. 33 (2005) 99–107, Thm 1), which is the "doubling" tried in
@@ -5717,7 +5717,7 @@ brackets forming a tree). Each argument is written in the file cited and was rea
 * Attribution: the survival rule and throat lemma are the bare-dot worker's, the path law the store miner's, the
   repairs the referees', the two-stars lemma the pieces worker's. Literature pass of 21 Dec 2026 (ledger row 86,
   partial: Gallian DS6, MathWorld, arXiv hits): the gracefulness part of the throat lemma is **Classical**
-  (Huang, Kotzig and Rosa, Utilitas Math. 21 (1982) 31–48, as quoted in
+  (Huang, Kotzig and Rosa, Utilitas Math. 21C (1982) 31–48, Lemma 2.1, p. 32, read 23 Dec 2026; earlier as quoted in
   [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1: an α-labeled graph and a gracefully labeled graph
   glued at the right labels are graceful); that peels are kept was not found. The survival rule, path law and
   two-stars lemma were not found. Not a claim of novelty.
@@ -6208,6 +6208,22 @@ can take in a line with a gap that has every arc above it brings this to 87 to 1
 * Where the builder stops (53 failures at 26 to 200 nodes): no order of v's middle-sized branches fits, 27
   (smallest 26 nodes, legs of 4, 5, 7, 9 nodes); a branch with no known slot, 15; crowds of leaves, 6; other, 5.
 
+**Literature check completed, 23 Dec 2026.** Huang, Kotzig and Rosa, *Further results on tree labellings*, Utilitas
+Math. 21C (1982) 31–48, read in full from a library scan supplied by the author (statements checked against page
+images, pp. 31–42 and 44–47). It has no notion of depth or of the set of labels a node can take, and never joins two
+trees by an edge; its Lemma 2.1 identifies two nodes that both carry 0. Theorem J and Corollary V are not in it.
+With Kotzig 1984 (§3) these papers have now been read: Koh–Tan–Rogers 1979,
+Chen–Lu–Yeh 1997, Rosa–Širáň 1995, Brinkmann et al. 2012, Shiue–Lu 2012, Rosa 1967, Kotzig 1984,
+Huang–Kotzig–Rosa 1982. Not found in any. Cattell, *Graceful labellings of paths*, Discrete Math. 307 (2007) 3161–3176,
+[doi:10.1016/j.disc.2007.03.046](https://doi.org/10.1016/j.disc.2007.03.046) (read 23 Dec 2026 from its text layer, figures not seen),
+restates Kotzig 1973 with attribution: depth and the depth set (his Definitions 5, 6), and the joining rule itself
+(his Lemma 3, "Two representations can be joined by inserting an edge between vertices of equal depth", credited
+to Kotzig). So the joining rule is **Classical, Kotzig 1973**, before Koh–Tan–Rogers 1979. Cattell's own
+"complete depth set" is our "full"; his Theorem 2 gives the depth set of every node of every path, by an
+induction that joins two paths at equal depth, which is Theorem J for paths only. He writes that the joining is
+"just one of several constructions that Kotzig developed", so Theorem J cannot be excluded from Kotzig 1973.
+**Not yet read:** Kotzig, Utilitas Math. 4 (1973) 261–290, the source of the depth set and so the likeliest remaining place; also Rosa, Ars Combin. 3 (1977) 67–74. The literature check is not ended until the first is read. Not a claim of novelty.
+
 ## 40. Leafy lobsters: handing leaves to the arms
 
 **Found.** A lobster with at least two spine nodes, each carrying at least one arm (a node with leaves of its own;
@@ -6254,8 +6270,10 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   [`slots_B`](tools/meet/referee/slots_B.md)). It is the sum of the edge lengths written out; the edge above the
   root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings).
   Literature: taken mod 2 it is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen, DMTCS 14:1 (2012)
-  159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). The exact identity was
-  not found (moderate search). Rosa and Širáň, *Bipartite labelings of trees and the
+  159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). For general trees the exact identity was
+  not found; the paper itself (read 23 Dec 2026 from a library scan, statements checked against page images) uses the
+  exact count for one family, the double star with every edge subdivided (Lemma 3.1, eq. (1), giving |r − s| ≤ 1), and
+  states nothing for general trees. Rosa and Širáň, *Bipartite labelings of trees and the
   gracesize*, J. Graph Theory 19 (1995) 201–215, read 22 Dec 2026 from page images: the same degree-weighted sum
   appears inside the proof of their Theorem 7, for comets with the centre on a fixed label only; no statement for
   general trees, nothing on which labels a chosen node can take, no wide-node bound. Closest known form: Shiue and Lu,
@@ -6270,12 +6288,12 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 * **Wide-node rule. Proved** (referees `slots_A` §6b, `slots_B` Part 3). A node c with f nodes on its side, k
   nodes of the other side not joined to it and h neighbours that are not leaves needs h ≤ 2 + k + √(2k(f − 1))
   (the last step is the Cauchy–Schwarz inequality). Never wrong on all 32,507 trees with 2 to 16 nodes. So a tree
-  of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (Huang–Kotzig–Rosa 1982, as
-  quoted in Van Bussel's thesis, Theorem 1-16; seen as an excerpt only). Shiue and Lu 2012 credit the diameter-4 statement
+  of diameter 4 has such a labelling exactly when it is a caterpillar: **Classical** (proved as Huang–Kotzig–Rosa 1982, Theorem 4.1,
+  pp. 40–41: no tree of diameter 4 that is not a caterpillar has one; paper read 23 Dec 2026). Shiue and Lu 2012 credit the diameter-4 statement
   to Rosa 1967 (their Corollary 2.1), and that is right: Rosa, *On certain valuations of the vertices of a graph*,
   Theory of Graphs (Rome 1966), pp. 349–355 (read 22 Dec 2026 from its text layer), Theorem 2 (a tree whose
   base is a path has an α-valuation) and Theorem 3 (no tree of diameter 4 whose base is not a path has one;
-  stated without proof) together give it. So the first source is Rosa 1967, not Huang–Kotzig–Rosa 1982. Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
+  stated without proof) together give it. So the first statement is Rosa 1967 and the first printed proof Huang–Kotzig–Rosa 1982. The wide-node bound for k > 0 is in neither. Their Theorem 2.3 (a centre whose branches are all stars or single nodes,
   any two of them small together: no such labelling) is a different necessary condition: it gives "a centre with
   p legs of 2 nodes and one leg of 3 nodes has none for p ≥ 3" by hand for every p, where the wide-node bound
   decides only from p = 6, and it forbids trees the bound cannot (five legs of 3 edges, 16 nodes). The bound for

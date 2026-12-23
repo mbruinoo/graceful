@@ -102,3 +102,4 @@ Results and statuses are in `tools/meet/FINDINGS.md` (rows 166–193; next is 19
   soft $20 / hard $40; workers may be started without asking; families and exhaustive checks are allowed again.
 * 23 Dec: Kotzig 1984 arrived and is read (ledger row 197): no joining, depth or parity material; Theorem J's
   "not found" stands. Huang–Kotzig–Rosa 1982 is still the one scan pending.
+* 23 Dec: Huang–Kotzig–Rosa 1982 arrived and is read (ledger row 204). Theorem J and Corollary V are not in it. No library scan is pending. Possible further fetch: Rosa, "Labelling snakes", Ars Combin. 3 (1977) 67–74 (which path nodes take 0).
