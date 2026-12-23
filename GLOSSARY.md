@@ -523,8 +523,8 @@ number of [re-hangs](#re-hang) that keep the root and the pinned places. The sma
 
 One leaf of a gracefully labelled tree is hung on another node. Its edge now usually has a length that is already in use. A repair puts a few edges
 elsewhere so that every length occurs once again, for the new tree. Its size is the number of edges that end up in another place. In random
-labellings a search finds repairs of about 10 edges at 50 to 1,000 nodes ([`src/jump0`](src/jump0/WRITEUP.md)). The shortest possible repair is smaller but
-grows slowly with the number of nodes (**Observation**, sampled; [`src/repair`](src/repair/WRITEUP.md)).
+labellings a search finds repairs of about 10 edges at 50 to 1,000 nodes ([`src/jump0`](src/jump0/WRITEUP.md)); that is what the search finds, not a bound. The shortest
+possible repair is smaller but grows slowly with the number of nodes, so no fixed number is enough (**Observation**, sampled; [`src/repair`](src/repair/WRITEUP.md)).
 
 ![a repair that changes 3 edges](figures/gloss_repair.png)
 
@@ -548,7 +548,7 @@ better ([`src/jump0`](src/jump0/WRITEUP.md) §4).
 
 Cut a tree into [caterpillars](#caterpillar) and lay them from the outside in: each piece takes the lowest and the highest numbers still unused, as a zigzag. Each place between two
 pieces leaves one length free: the number of nodes not yet laid. If the cut edges have exactly those lengths, in any order, the labelling is graceful. The rule is
-Classical (Koh, Rogers and Tan 1980); it is also that of the [shells](#shell). Here it is used for a whole given tree ([`src/jump0`](src/jump0/WAYBACK.md),
+Classical (Koh, Rogers and Tan 1980, Theorem 5 with Corollary 7a); it is also that of the [shells](#shell). Here it is used for a whole given tree ([`src/jump0`](src/jump0/WAYBACK.md),
 [`src/layout`](src/layout/WRITEUP.md)). Equal branches at one node can be laid without any search, their roots alternately high and low (second picture).
 
 ![a tree in three pieces](figures/gloss_piece_layout.png)
@@ -647,7 +647,7 @@ nodes go in together ([`src/e2e`](src/e2e/WRITEUP.md) §5). A rule by nested [sh
 One piece of a few [branches](#branch) put in at the same time, the pieces nested inside one another like shells. Every shell but the
 innermost has a [gap with every arc above it](#throat), and the next shells go into that gap. The arcs inside all the shells then
 leave free exactly the numbers "nodes still open before shell 1, before shell 2, …", and the arcs that join the shells must take
-those lengths, in any order. In the picture, legs of 4 and 10 nodes are cut into four shells ([`src/two`](src/two/WRITEUP.md)).
+those lengths, in any order (Classical: Koh, Rogers and Tan 1980, Theorem 5 with Corollary 7a). In the picture, legs of 4 and 10 nodes are cut into four shells ([`src/two`](src/two/WRITEUP.md)).
 
 ![four shells](figures/two_shells.png)
 

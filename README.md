@@ -173,6 +173,9 @@ His Theorem 5 (add edges longest first, each joining two components; the step is
 graceful tree arises so) is a relative of the growth placement of §4. The slide graph (one step at a time,
 Conjecture A, Observation C) is a subgraph of `T_m` and was not found in
 print.
+Restricted to α-labellings the same statement **Fails** at 8 nodes: with 4 nodes on each side the 52 labellings
+fall into components of 48, 2 and 2 ([`src/rehang`](src/rehang/WRITEUP.md); ledger rows 199, 200; one writer). This
+says nothing against Kotzig's conjecture itself.
 
 ## 4. Evidence
 
@@ -5995,7 +5998,7 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   (corner pairs are missing at every size); with the corners added, Observation, exact to 17 nodes.
 * Literature (referee B, then literature pass 9, [`lit9`](tools/meet/referee/lit9.md)): Classical for bare
   limbs: a prescribed label on a bare path is Kotzig's *depth set* (1973), Cattell 2007 and Flandrin–Fournier–
-  Germa (through Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564)); hanging bare paths on any node
+  Germa (through Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564); all three read since, §39); hanging bare paths on any node
   of a graceful graph, Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 2
   (opened). Known for leafy limbs: all limbs alike but one, and two bare limbs with one caterpillar (Rosa 1967);
   limbs of equal diameter with inner degrees of one parity (Sethuraman and Jesintha); four caterpillars of
@@ -6070,7 +6073,8 @@ on slot 0; T = T′ + y with y a new leaf on p.
   193–218](https://doi.org/10.1016/S0012-365X(03)00152-3), Conjecture 6, which he checked to 14 nodes). Number of
   trees with such a node, 15 to 25 nodes: 16, 19, 19, 26, 26, 34, 34, 39, 43, 53, 53 (extends OEIS
   [A373721](https://oeis.org/A373721), which stops at 14). The scarcest case (v with a leaves, one bare node, then
-  a node with b > a leaves) has exactly one graceful labelling with v on 0 (argued for all sizes, one reader).
+  a node with b > a leaves) has exactly one graceful labelling with v on 0 (argued for all sizes; one writer, one
+  independent referee, [`three_C`](tools/meet/referee/three_C.md): no gap).
 * **Proved** (referees [`r_A`](tools/meet/referee/r_A.md), [`r_B`](tools/meet/referee/r_B.md); arguments in
   [`src/count/WRITEUP.md`](src/count/WRITEUP.md) §4 and [`src/w3/WRITEUP.md`](src/w3/WRITEUP.md) §3, §5–§8, with
   the referees' repairs):
@@ -6097,10 +6101,11 @@ on slot 0; T = T′ + y with y a new leaf on p.
     with l leaves on y can be hung at any node q of depth at most l, repeatedly. Referees: 108,881 lines (every
     build to 14 nodes), 9,000 grown trees to 430 nodes, 0 wrong. Partly in print and stronger for one family:
     Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564), Theorem 4.1; in general not found (moderate
-    search; unopened: Sethuraman–Ragukumar 2017, Koh–Tan–Rogers 1979). Not a claim of novelty.
+    search; unopened: Sethuraman–Ragukumar 2017; Koh–Tan–Rogers 1979 is read, §39, but was not compared for this
+    rule). Not a claim of novelty.
   * A bare leg of m nodes can go in last at any q of depth at most m − 1. It uses: for every m and every slot the
-    path of m nodes has a graceful labelling with an end on that slot (Classical, Flandrin–Fournier–Germa, as
-    quoted by Superdock; referee A also gives a full argument and checked every m ≤ 160).
+    path of m nodes has a graceful labelling with an end on that slot (Classical, Flandrin–Fournier–Germa 1983,
+    Theorems 1 and 2, read 23 Dec 2026; referee A also gives a full argument and checked every m ≤ 160).
   * A and B below together give a graceful labelling with v on 0 for every branch node v of every tree.
   That every step of the order has a ready line stays an **Observation**: every tree with deg v ≥ 3 to 16 nodes;
   14,663 steps toward random trees of up to 103 nodes. "Tips last" **Fails** at 9 nodes. **Fails** as worded in
@@ -6176,15 +6181,20 @@ can take in a line with a gap that has every arc above it brings this to 87 to 1
 
 * **Slot set, joining rule. Classical.** The slot set is Kotzig's depth set (1973; Definition 2.6 in Superdock,
   [arXiv:1403.1564](https://arxiv.org/abs/1403.1564)). The joining rule (if d is in the slot sets of X and C, then
-  with C hung on the root of X the root can stand on far(X) − 1 − d and on near(C) + d) is Koh, Tan and Rogers
-  1979, *Interlaced trees*, Theorem 8 (via our notes; not reopened). ![joining](figures/e2e_join.png)
+  with C hung on the root of X the root can stand on far(X) − 1 − d and on near(C) + d) is Kotzig 1973, Lemma 5
+  (p. 273); again in Koh, Tan and Rogers 1979, *Interlaced trees*, Theorem 8 (via our notes). ![joining](figures/e2e_join.png)
 * **Theorem J. Proved** (referees [`e2e_A`](tools/meet/referee/e2e_A.md), [`e2e_B`](tools/meet/referee/e2e_B.md)).
   If X and C are full, near(C) ≤ far(X) and far(X) ≤ far(C), then C hung on the root of X is full. By hand, given
   full branches. Neither condition can be dropped (smallest failures 5 nodes). Reach is small: it is the last
   step for 810 of the 25,049 full branches on 14 nodes.
+  Wider form, same proof (one writer; machine-checked as `theoremJ` in [`lean/Graceful`](lean/README.md); ledger rows
+  205, 209, 218): C need not be full; it is enough that its slot set contains 0, …, far(X) − 1. Then 836 instead of 810.
 * **Corollary V. Proved** (same referees). v can carry 0 when the branches of v can be ordered so that each needed
   slot t_i lies in the slot set of C_i (fullness is not needed; exact condition in the write-up). Never wrong on
   all trees to 14 nodes; the slot form covers 3,567 of the 4,766 pairs (tree, v) at 12 nodes.
+  Wider form (same status as the wider form of Theorem J; `corollaryV`): the last branch only needs a graceful
+  labelling, with or without a gap, with its root on label t_m. That step is Chen–Lu–Yeh 1997, Theorem 1. It covers
+  4,407 of the 4,766 pairs. Proofs of both: [note](notes/note_root_positions/note.md) §2.
 * Literature (referee B, moderate search): "full and full gives full" and Corollary V for arbitrary branches were
   not found; bare legs with fast-growing sizes are in Shan and Zhong,
   [arXiv:2605.14295](https://arxiv.org/abs/2605.14295), Theorem 3. Chen, Lu and Yeh 1997, *Operations of
@@ -6220,8 +6230,12 @@ restates Kotzig 1973 with attribution: depth and the depth set (his Definitions 
 (his Lemma 3, "Two representations can be joined by inserting an edge between vertices of equal depth", credited
 to Kotzig). So the joining rule is **Classical, Kotzig 1973**, before Koh–Tan–Rogers 1979. Cattell's own
 "complete depth set" is our "full"; his Theorem 2 gives the depth set of every node of every path, by an
-induction that joins two paths at equal depth, which is Theorem J for paths only. He writes that the joining is
-"just one of several constructions that Kotzig developed", so Theorem J cannot be excluded from Kotzig 1973.
+induction that joins two paths at equal depth, which is Theorem J for paths only. As printed that theorem is wrong at
+two nodes: the centre of the path of 5 nodes takes only depth 1 (he allows 1 and 2), and the centre of the path of 9
+nodes takes only depths 0, 2, 4 (he lists no exception). With both added it holds for every path to 17 nodes (ledger
+rows 208, 218). He writes that the joining is
+"just one of several constructions that Kotzig developed", so Theorem J could not be excluded from Kotzig 1973
+until that paper was read:
 **Read in full, 23 Dec 2026 (ledger rows 212, 215, 221):** Kotzig, Utilitas Math. 4 (1973) 261–290; Rosa, Ars Combin. 3 (1977) 67–74; Flandrin, Fournier, Germa, Ars Combin. 16 (1983) 149–181. Kotzig 1973 defines depth and the depth set (p. 269), proves the joining rule (Lemma 5, p. 273: if the depth sets of x′ and x″ meet, the graph with the new edge x′x″ has an α-labelling) and gives the depth set of the end node of a path (Theorem 4). It does not state what the depth set of a node is after joining: Theorem J and Corollary V are not in it, nor the balance rule for trees (the degree-weighted count appears inside two proofs, for degrees 1 and 2 only, pp. 276, 281), nor the wide-node rule, the end lemma, or depth sets of caterpillars or of inner nodes of paths. Nearest statements: Lemma 8 and Remark 12 (a depth passes from a node to the far end of an attached path). With this the literature check of this section is ended for the papers we set out to read: Theorem J and Corollary V were found in none of them. That is the result of a search, not a proof that they are new.
 
 ## 40. Leafy lobsters: handing leaves to the arms
@@ -6268,7 +6282,10 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 
 * **Balance rule. Proved** (referees [`slots_A`](tools/meet/referee/slots_A.md),
   [`slots_B`](tools/meet/referee/slots_B.md)). It is the sum of the edge lengths written out; the edge above the
-  root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings).
+  root is not counted. Checked on every such labelling of every tree to 14 nodes (304,847 labellings). A shorter proof
+  is in [`backlog_23dec`](notes/proofs/backlog_23dec.md) §4, and it is machine-checked (`balance` in
+  [`lean/Graceful`](lean/README.md)). The same count appears inside two proofs of Kotzig 1973, for paths and circuits
+  only (pp. 276, 281).
   Literature: taken mod 2 it is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen, DMTCS 14:1 (2012)
   159–174 (edge parity = vertex parity; generalises Huang–Kotzig–Rosa 1982, Theorem 3.3). For general trees the exact identity was
   not found; the paper itself (read 23 Dec 2026 from a library scan, statements checked against page images) uses the
@@ -6300,16 +6317,18 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   k > 0 is not in their paper and was not found elsewhere (light search). Their Lemma 2.6 is a condition we did
   not have: the s shortest edges never form two or more separate stars. Not a claim of novelty.
 * With at most 3 edges at every node, "balance allows no slot at all" is the same as the parity property of
-  Brinkmann et al., at every size (argued by referee `slots_B`, Part 3; one reader, so not marked Proved; checked
-  on all degree data to 35 nodes). Without the degree limit it is not: the spider with five legs of 2 nodes.
+  Brinkmann et al., at every size. **Proved** (first argued by referee `slots_B`, Part 3; referees `three_C` and
+  [`backlog_A`](tools/meet/referee/backlog_A.md); clean proof in [`backlog_23dec`](notes/proofs/backlog_23dec.md) §7;
+  checked on all degree data to 66 nodes). Without the degree limit it is not: the spider with five legs of 2 nodes.
 * **Fails:** "from 19 nodes on, the root of a branch with at most 3 edges per node reaches every slot balance
   allows, tails aside." Smallest counterexample, found by both referees independently, 19 nodes:
   `((()((()())(()())))(()((()())(()()))))`; balance allows slots 0, 2, …, 12; slots 2 and 10 are impossible.
 * Why the 19-node branch misses slots 2 and 10, by hand: with the root on slot 2 the balance rule pushes both
   busy nodes of the root's side away from the outer end, so places 0 and 1 hold leaves; then the
   [end lemma](GLOSSARY.md#end-lemma) joins one node of the other side to both leaves and to the root, and no child
-  of the root has two leaves. Written out in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, not
-  refereed, so not marked Proved). The same file tries a proof by taking away a
+  of the root has two leaves. **Proved**, and so is the end lemma for n ≥ 2 (referees `three_C`, `backlog_A`; clean
+  proofs in [`backlog_23dec`](notes/proofs/backlog_23dec.md) §5, §6; first written in
+  [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2). The same file tries a proof by taking away a
   [corner leaf](GLOSSARY.md#corner-leaf) and records where it stops.
 * **Conjecture** (slots): for branches with at most 3 edges at every node there is a size from which the root
   reaches every slot the balance rule allows, except bare tails on a branch whose root cannot stand on slot 0.

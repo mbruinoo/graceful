@@ -4,13 +4,13 @@
 
 ![share of branches that reach all slots balance allows](../../figures/slots_fill.png)
 
-1. **The surviving candidate (Conjecture, §3).** *Take a branch on 19 or more nodes with at most 3 edges at every node, the edge above the root counted. Its root reaches every slot that balance allows. The one exception is a bare tail on top of a smaller branch whose root cannot stand on slot 0: there exactly the two end slots are missing.* At 18 nodes 127,868 of 127,912 branches follow the balance rule exactly, 41 are such tails, and 3 are left over. At 16 nodes 34 were left over, at 17 nodes 10.
+1. **The surviving candidate (Conjecture, §3).** *Take a branch on 19 or more nodes with at most 3 edges at every node, the edge above the root counted. Its root reaches every slot that balance allows. The one exception is a bare tail on top of a smaller branch whose root cannot stand on slot 0: there exactly the two end slots are missing.* At 18 nodes 127,868 of 127,912 branches follow the balance rule exactly, 41 are such tails, and 3 are left over. At 16 nodes 34 were left over, at 17 nodes 10. **[Corrected 23 Dec 2026:** "19 or more nodes" **Fails** at 19 nodes; the Conjecture now says "from some size on". README §41.**]**
 2. **Three small facts for all sizes** (argued, not refereed, §2): the balance rule; a tail passes on "slot 0 or not"; a family with a growing crowd of leaves in which the root keeps only the two end slots for ever. So a limit on the edges at a node is needed.
 3. **Marks cost little in large branches (§4).** Ask in addition that a given leaf [comes off alone](../../GLOSSARY.md#comes-off-alone): with at most 3 edges at a node, 98.1 % of the slots remain at 16 nodes. [Ready](../../GLOSSARY.md#ready) at a given inner node p: 99.4 % at 15 nodes, and no branch loses everything at 14 or 15 (Observation). There is an exact joining rule for the marks.
 4. **Why some branches have no slot at all, and how to get one (§6).** A **wide node**, joined to all or nearly all nodes of the other side, can have only few neighbours that are not leaves (argued, all sizes). So a tree of diameter 4 has a line with a gap only if it is a caterpillar. But most "no slot at all" stops of the builder are not of this kind: the slots exist and the rules miss them. With those slots found by search, the builder of [`src/two`](../two/WRITEUP.md) makes more trees: at 100 nodes crowded ones go from 96.7 to 100 %, lobsters from 90 to 93.3 %.
 5. **What does not work yet (§5).** The candidate is not carried by joining alone. A cut needs one more marked node than it gives back when the marked nodes stand close together. This is a precise gap, and it is open.
 
-Status: 1 and 3 are search results. The number 19 in 1 is read off the trend: no size above 18 was searched completely. Nothing here proves the Graceful Tree Conjecture, and the literature risk in §8 is real.
+Status: 1 and 3 are search results. The number 19 in 1 is read off the trend: no size above 18 was searched completely. **[Corrected 23 Dec 2026:** 19, 20 and 21 nodes have been since; one exception at 19 besides the tails, none at 20 and 21 (README §41).**]** Nothing here proves the Graceful Tree Conjecture, and the literature risk in §8 is real.
 
 ## Words
 
@@ -51,13 +51,15 @@ All rooted branches to 16 nodes, and to 18 nodes with at most 3 edges at a node 
 
 ## 2. Three facts for all sizes (argued, not refereed)
 
+**[Corrected 23 Dec 2026:** refereed since, no gap in the three lemmas; **Proved**, README §41.**]**
+
 **Lemma 1 (balance).** *In a line with a gap, take every node that is not a leaf. Multiply (its number of edges − 1) by its distance from the middle of its own side, counted positive towards the gap. The sum is 0.*
 
 ![balance](../../figures/slots_balance.png)
 
 *Why.* An arc between places i and j has length n − 1 − i − j. The lengths are 1 to n − 1, so i + j takes the values 0 to n − 2, once each. Their sum is (n − 1)(n − 2)/2. If every node stood in the middle of its side, each of the n − 1 arcs would give (f − 1)/2 + (g − 1)/2 = (n − 2)/2, the same total. So the sum of (edges) × (distance from the middle) is 0. On each side the plain distances also add up to 0, because the places are all used. Subtract them once: a node counts (edges − 1) times, and a leaf not at all. ∎
 
-* It uses only the numbers of edges. Rosa's parity condition is contained in it: if every node has an odd number of edges, all factors are even. Divide by 2; then the sum can only be 0 when the number of odd terms is right, and that depends on the numbers of edges alone.
+* It uses only the numbers of edges. Rosa's parity condition is contained in it: if every node has an odd number of edges, all factors are even. Divide by 2; then the sum can only be 0 when the number of odd terms is right, and that depends on the numbers of edges alone. **[Corrected 23 Dec 2026:** the first sentence is false as argued. Modulo 2 the identity is Theorem 1.1 of Brinkmann et al. 2012; Rosa's condition is for graphs in which every number of edges is even.**]**
 * It explains the known gap of the bare leg on 5, 9, 13, … nodes. Both ends lie on the root's side and all other nodes have factor 1. The nodes of the root's side other than the two ends must add up to 0, so the ends do too. If the root is in the middle, the other end would have to be there as well.
 * In small branches it explains little: 427 of 5,213 missing slots at 12 nodes.
 
@@ -65,7 +67,7 @@ All rooted branches to 16 nodes, and to 18 nodes with at most 3 edges at a node 
 
 ![tails](../../figures/slots_tail.png)
 
-*Why.* Let b be on 0. The longest arc joins the two outermost nodes, so it is b–c, and c is on the last slot. Take b away: the rest is graceful, keeps its gap, and c is at its outer end. Backwards, put b in front. The last slot follows by turning the line inside out. ∎
+*Why.* Let b be on 0. The longest arc joins the two outermost nodes, so it is b–c, and c is on the last slot (that is, outermost on its own side: place 0). Take b away: the rest is graceful, keeps its gap, and c is at its outer end. Backwards, put b in front. The last slot follows by turning the line inside out. ∎
 
 **Lemma 3 (a crowd freezes the root).** *Let b have a leaf z and a node w. Let w carry L leaves and a node x with one leaf x′, L ≥ 1. Then b can stand on the first and the last slot of its side and nowhere else, for every L.*
 
@@ -84,7 +86,7 @@ For L ≥ 2 balance alone would allow more slots, so the family shows that balan
 | S = balance from some size on when the edges at a node are limited | **Fails**, same tails: the tail nodes make balance allow slot 0, and it stays missing |
 | the joining rule at the root gives S | **Fails**, 4 nodes: `((()()))` has slots 0, 1, 2, the rule gives 0 and 2 |
 | a root with two branches is full when all parts are and the sizes fit (Theorem J, with either branch cut off) | true (it is the joining rule), but reaches 202 of 3,111 at 13 nodes: **no use** |
-| **H(D): for every D, from some size N(D) on, with at most D edges at a node, S = balance except for the two ends of tails** | **survives**; N(3) = 19 is a guess from the table below |
+| **H(D): for every D, from some size N(D) on, with at most D edges at a node, S = balance except for the two ends of tails** | **survives**; N(3) = 19 is a guess from the table below. **[Corrected 23 Dec 2026:** with N(3) = 19 it **Fails**; the form "some N(3)" survives, README §41**]** |
 
 **H(3), size by size.** This is where the evidence is; for D of 4 or more it is only a trend. Exhaustive ([table](tables/fill.txt), [split](tables/deg3_settle.txt)):
 
@@ -169,7 +171,9 @@ Pairs fill up as well (3 or more steps: 45 % at 9 nodes, 63 % at 12, 79 % at 14)
 
 *For k > 0.* Now k more arcs of other nodes may use the sums that c leaves free in the middle. Say k₁ of them start at places below r and k₂ above, k₁ + k₂ ≤ k. The r arcs with small sums still start below r. A place below r without a small arc needs a middle arc, so the small arcs start at r − k₁ or more different places, and the total of those places is at least 0 + 1 + … + (r − k₁ − 1). The total of the sums is 0 + … + (r − 1). So at most k₁·r is left for the places at the other end. If h₁ different places other than 0 are used there, h₁(h₁ + 1)/2 ≤ k₁·r, so h₁ ≤ √(2k₁r). The same for the large sums, with h₂ ≤ √(2k₂(f − 1 − r)). Both together are at most √(2k(f − 1)). Add the two end places, and k for the middle arcs. ∎
 
-* **Diameter 4.** The centre has k = 0. So *a tree of diameter 4 has a line with a gap exactly when it is a caterpillar* (that caterpillars have one is Classical, Rosa 1967). I believe this is known, in the work of Huang, Kotzig and Rosa, but did not find the page. Checked: all 98 such trees on 7 to 13 nodes and 58 on 14 have none ([`diam4.py`](diam4.py)).
+**[Corrected 23 Dec 2026:** refereed since; **Proved**, README §41. The step "k more arcs may use the sums left free" was only asserted here; it is written out, with the case r < k₁, in the [note](../../notes/note_root_positions/note.md), Proposition 3.**]**
+
+* **Diameter 4.** The centre has k = 0. So *a tree of diameter 4 has a line with a gap exactly when it is a caterpillar* (that caterpillars have one is Classical, Rosa 1967). I believe this is known, in the work of Huang, Kotzig and Rosa, but did not find the page. **[Corrected 23 Dec 2026:** **Classical**: stated by Rosa 1967 (Theorems 2, 3), proved in Huang–Kotzig–Rosa 1982, Theorem 4.1.**]** Checked: all 98 such trees on 7 to 13 nodes and 58 on 14 have none ([`diam4.py`](diam4.py)).
 * **One leg longer.** A centre with p legs of 2 and one leg of 3 has k = 1. No line with a gap for any p ≥ 3: full search for p = 3 to 6, the same count done exactly for p = 5 and up to 13, the formula from p = 6 on ([`fam1.py`](fam1.py)). For p = 2 there is one.
 * **How much it explains.** Trees without a line with a gap: 44 on 12 nodes, 147 on 14, 432 on 16. The rule, counted exactly, forbids 25, 59 and 124 of them, and never a tree that has one (all 32,494 trees on 7 to 16 nodes, [`wide.py`](wide.py)). The rest have diameter 5 or more and are **not explained**.
 
@@ -206,7 +210,7 @@ A counterexample row saved to the scratch store with a wrong tree was followed b
 ## 8. Literature
 
 Light search only (22 Dec 2026).
-* **The main risk, not read:** Brinkmann, Crevals, Mélot, Rylands, Steffen, *α-labelings and the structure of trees with nonzero α-deficit*, [DMTCS 14 (2012)](https://dmtcs.episciences.org/569). By its abstract it covers all trees to 26 nodes and trees with at most 3 edges at a node to 36, and it generalises a criterion for having no line with a gap. That may well contain Lemma 1, the count of trees with no slot, and the "no slot" part of H. The site cannot be reached from here.
+* **The main risk, not read:** Brinkmann, Crevals, Mélot, Rylands, Steffen, *α-labelings and the structure of trees with nonzero α-deficit*, [DMTCS 14 (2012)](https://dmtcs.episciences.org/569). By its abstract it covers all trees to 26 nodes and trees with at most 3 edges at a node to 36, and it generalises a criterion for having no line with a gap. That may well contain Lemma 1, the count of trees with no slot, and the "no slot" part of H. The site cannot be reached from here. **[Corrected 23 Dec 2026:** read (ledger row 184). It has Lemma 1 modulo 2 and the same counts of trees with no slot; the exact Lemma 1, the wide-node rule and slot sets are not in it.**]**
 * The parity condition is Rosa's (1967). Slot sets are Kotzig's depth sets (1973), the gaps of bare legs Cattell's (2007), both as quoted in [referee B](../../tools/meet/referee/e2e_B.md).
 * Slot sets of *all* rooted branches, H and the marked sets: nothing found, which after so light a search means little. Not a claim of novelty.
 
