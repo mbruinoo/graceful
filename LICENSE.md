@@ -14,4 +14,4 @@ Copyright 2026 Matthew Bruinooge.
 Not covered: quotations from published papers, which remain their authors'. Mathematical facts are free to all.
 
 How this was made: the idea, direction and decisions are the author's. Much of the code and working text was
-written by Claude (Anthropic) under his direction; see `INTUITION.md` for who contributed what.
+written by Claude (Anthropic) under the author's direction; see `INTUITION.md` for who contributed what.
