@@ -151,3 +151,26 @@ A006967 (graceful permutations), A337274, A283299.
 * Keyword: keep `nonn,more` (more terms are still wanted); `hard` could be suggested, as on A006967.
 * Editors may shorten comments. Keep ours to the facts: shape of the trees for n <= 24, the degree statement,
   and that a(n) agrees with the partial sums of Van Bussel's Table 1 for n <= 18.
+
+## OEIS policy on AI (read 23 Dec 2026): https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions (page last edited 5 Dec 2026)
+
+Applies to updates of existing sequences. In its words: every sequence "must have a human author"; "That author is
+responsible for the correctness of any content produced by a large language model (LLM) or any other AI source";
+the submitter must verify that the terms are correct, that "All programs are correct and produce the terms of the
+sequence", and that "All comments are accurate, free of unnecessary jargon, and comprehensible".
+**Not permitted:** "Pasting AI-generated text into the Pink Boxes as responses to editorial queries"; "Claiming an
+AI-tool or other program as an author or co-author"; "Using AI to generate the full text of comments"; "Submitting
+any AI-generated program that you do not understand how it works or its operational limits"; bulk submissions.
+It quotes Tao (2026): authors should be able to "give a clear, expert-level talk on their results".
+Warning there: erroneous AI-assisted contributions risk all of a contributor's edits being reverted.
+
+**What this means for this submission.**
+* Every draft COMMENT in this file and in `oeis/A373721/README.md` was written by an AI. **Do not paste them.**
+  The author writes the comment himself after the walk-through; they serve as a fact sheet only.
+* The author answers editors' questions himself, in his own words.
+* The extension line names the author only. The AI's part is stated where it belongs: in the linked repository
+  (a sentence in `oeis/A373721/README.md`), not as authorship in the entry.
+* PROG: include a program only if the author can explain how it works and where it stops (`prog.py` reaches
+  a(11) in minutes). Otherwise leave PROG out and give one link to the folder.
+* Keep the edit minimal: DATA, a short comment, the linked list of trees, the extension line.
+* The terms themselves: three programs, every node of every tree, to n = 25 (`oeis/A373721/a373721_summary.txt`).
