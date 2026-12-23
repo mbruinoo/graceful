@@ -1,0 +1,68 @@
+# k3 (CUT=1): corner class, share of true requests with a line that has a corner leaf (not r) or a clean split at r, by kind of the pinned nodes
+  [none | none] 1194/1346=88.7%
+  [none | leaf] 3440/3440=100.0%
+  [none | next to leaf] 3728/4766=78.2%
+  [none | no leaf near] 1208/2932=41.2%
+  [leaf | leaf] 1344/1344=100.0%
+  [leaf | next to leaf] 3654/3654=100.0%
+  [leaf | no leaf near] 1508/1508=100.0%
+  [next to leaf | next to leaf] 2092/2960=70.7%
+  [next to leaf | no leaf near] 1334/3344=39.9%
+  [no leaf near | no leaf near] 80/1232=6.5%
+n=10  pins 0: 1194/1346=88.707%  pins 1: 8376/11138=75.202%  pins 2: 10012/14042=71.300%
+  [none | none] 7052/7558=93.3%
+  [none | leaf] 26074/26074=100.0%
+  [none | next to leaf] 28318/35556=79.6%
+  [none | no leaf near] 13336/28162=47.4%
+  [leaf | leaf] 10228/10228=100.0%
+  [leaf | next to leaf] 31780/31780=100.0%
+  [leaf | no leaf near] 19618/19618=100.0%
+  [next to leaf | next to leaf] 18758/25956=72.3%
+  [next to leaf | no leaf near] 16340/39228=41.7%
+  [no leaf near | no leaf near] 614/15140=4.1%
+n=12  pins 0: 7052/7558=93.305%  pins 1: 67728/89792=75.428%  pins 2: 97338/141950=68.572%
+  [none | none] 16714/17551=95.2%
+  [none | leaf] 73170/73170=100.0%
+  [none | next to leaf] 78888/95792=82.4%
+  [none | no leaf near] 42834/83864=51.1%
+  [leaf | leaf] 30046/30046=100.0%
+  [leaf | next to leaf] 97706/97706=100.0%
+  [leaf | no leaf near] 70014/70014=100.0%
+  [next to leaf | next to leaf] 57744/78682=73.4%
+  [next to leaf | no leaf near] 57780/133374=43.3%
+  [no leaf near | no leaf near] 1704/54368=3.1%
+n=13  pins 0: 16714/17551=95.231%  pins 1: 194892/252826=77.085%  pins 2: 314994/464190=67.859%
+  [none | none] 40997/42343=96.8%
+  [none | leaf] 209962/209962=100.0%
+  [none | next to leaf] 223894/263988=84.8%
+  [none | no leaf near] 138044/249510=55.3%
+  [leaf | leaf] 97052/97052=100.0%
+  [leaf | next to leaf] 317902/317902=100.0%
+  [leaf | no leaf near] 246552/246552=100.0%
+  [next to leaf | next to leaf] 185142/248044=74.6%
+  [next to leaf | no leaf near] 204218/452314=45.1%
+  [no leaf near | no leaf near] 5242/199886=2.6%
+n=14  pins 0: 40997/42343=96.821%  pins 1: 571900/723460=79.051%  pins 2: 1056108/1561750=67.623%
+# same with any clean split allowed (k3any, CUT=1 ANY=1)
+  [none | none] 7365/7558=97.4%
+  [none | leaf] 26074/26074=100.0%
+  [none | next to leaf] 30142/35556=84.8%
+  [none | no leaf near] 18498/28162=65.7%
+  [leaf | leaf] 10228/10228=100.0%
+  [leaf | next to leaf] 31780/31780=100.0%
+  [leaf | no leaf near] 19618/19618=100.0%
+  [next to leaf | next to leaf] 20094/25956=77.4%
+  [next to leaf | no leaf near] 21584/39228=55.0%
+  [no leaf near | no leaf near] 5624/15140=37.1%
+n=12  pins 0: 7365/7558=97.446%  pins 1: 74714/89792=83.208%  pins 2: 108928/141950=76.737%
+  [none | none] 41954/42343=99.1%
+  [none | leaf] 209962/209962=100.0%
+  [none | next to leaf] 233990/263988=88.6%
+  [none | no leaf near] 174086/249510=69.8%
+  [leaf | leaf] 97052/97052=100.0%
+  [leaf | next to leaf] 317902/317902=100.0%
+  [leaf | no leaf near] 246552/246552=100.0%
+  [next to leaf | next to leaf] 195758/248044=78.9%
+  [next to leaf | no leaf near] 253670/452314=56.1%
+  [no leaf near | no leaf near] 58634/199886=29.3%
+n=14  pins 0: 41954/42343=99.081%  pins 1: 618038/723460=85.428%  pins 2: 1169568/1561750=74.888%

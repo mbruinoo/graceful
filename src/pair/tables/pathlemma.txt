@@ -1,0 +1,5 @@
+8 requests 60 violations 0 of these balance allows a place >= m: 43
+10 requests 238 violations 0 of these balance allows a place >= m: 205
+12 requests 1040 violations 0 of these balance allows a place >= m: 979
+14 requests 4860 violations 0 of these balance allows a place >= m: 4739
+16 requests 23777 violations 0 of these balance allows a place >= m: 23532

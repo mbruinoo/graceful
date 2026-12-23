@@ -1,0 +1,14 @@
+R seed 11 n=20 balance-allowed 3000 P1-allowed 2639 found 2624 impossible 15 unresolved 0
+R seed 12 n=26 balance-allowed 1500 P1-allowed 1362 found 1358 impossible 4 unresolved 0
+R seed 23 n=22 balance-allowed 6000 P1-allowed 5323 found 5305 impossible 18 unresolved 0
+U seed 3 n=30 balance-allowed 388 P1-allowed 367 found 367 impossible 0 unresolved 0
+U seed 21 n=24 balance-allowed 5747 P1-allowed 5185 found 5162 impossible 23 unresolved 0
+R seed 4 n=32 balance-allowed 1000 P1-allowed 916 found 916 impossible 0 unresolved 0
+U seed 31 n=28 balance-allowed 5788 P1-allowed 5331 found 5318 impossible 13 unresolved 0
+U seed 32 n=28 balance-allowed 5768 P1-allowed 5295 found 5282 impossible 13 unresolved 0
+R seed 5 n=40 balance-allowed 300 P1-allowed 283 found 283 impossible 0 unresolved 0
+U seed 41 n=36 balance-allowed 2446 P1-allowed 2294 found 2293 impossible 1 unresolved 0
+U seed 42 n=36 balance-allowed 2447 P1-allowed 2299 found 2296 impossible 3 unresolved 0
+R seed 6 n=50 balance-allowed 150 P1-allowed 145 found 145 impossible 0 unresolved 0
+R seed 7 n=60 balance-allowed 100 P1-allowed 94 found 94 impossible 0 unresolved 0
+R seed 8 n=80 balance-allowed 60 P1-allowed 57 found 57 impossible 0 unresolved 0

@@ -1,0 +1,11 @@
+# closure.cpp N: two-mark requests with a line, and how many come from smaller two-mark requests with a line by moves E I R U P (exact tables)
+n=8  beside 156/198=78.79%  leaf 126/126=100.00%  stalled 70/94=74.47%  stalled by move E 0 I 2 R 6 U 22 P 45
+n=10  beside 1143/1572=72.71%  leaf 932/932=100.00%  stalled 503/992=50.71%  stalled by move E 0 I 23 R 66 U 119 P 360
+n=12  beside 9096/12984=70.06%  leaf 7723/7723=100.00%  stalled 3940/10748=36.66%  stalled by move E 0 I 180 R 618 U 751 P 2963
+n=13  beside 26082/36755=70.96%  leaf 22814/22814=100.00%  stalled 10947/33325=32.85%  stalled by move E 0 I 519 R 1822 U 1834 P 8455
+n=14  beside 73936/101922=72.54%  leaf 66344/66344=100.00%  stalled 31196/100382=31.08%  stalled by move E 0 I 1507 R 5361 U 4685 P 24570
+n=15  beside 207990/276212=75.30%  leaf 190205/190205=100.00%  stalled 89039/288693=30.84%  stalled by move E 0 I 4220 R 15608 U 12275 P 71059
+n=16  beside 573792/734033=78.17%  leaf 532746/532746=100.00%  stalled 253034/803193=31.50%  stalled by move E 0 I 11607 R 44995 U 32023 P 204498
+n=17  beside 1551671/1921497=80.75%  leaf 1457697/1457697=100.00%  stalled 710420/2178587=32.61%  stalled by move E 0 I 31238 R 127665 U 83527 P 579691
+n=18  beside 4128023/4982849=82.84%  leaf 3911077/3911077=100.00%  stalled 1982259/5809881=34.12%  stalled by move E 0 I 82736 R 357220 U 216830 P 1631165
+n=19  beside 10843180/12840879=84.44%  leaf 10337105/10337105=100.00%  stalled 5468240/15328396=35.67%  stalled by move E 0 I 215817 R 985053 U 561804 P 4535177

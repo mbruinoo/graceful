@@ -1,0 +1,10 @@
+# rulep: requests that the forced-arc rule P(k) allows but that have no line. 14, 15 exhaustive; 16-19 random samples of the exact table (awk srand 11 at 25/10/4 percent; srand 19 at 1.5 percent)
+n=14 true 268648 balance-only-false 116535 P(0)=49658 P(1)=41873 P(2)=36488
+n=15 true 755110 balance-only-false 248717 P(0)=90003 P(1)=75425 P(2)=66378
+n=16 true 516667 balance-only-false 134483 P(0)=39490 P(1)=32205 P(2)=28260
+n=17 true 556176 balance-only-false 118725 P(0)=27142 P(1)=20975 P(2)=18228
+n=18 true 294282 balance-only-false 53508 P(0)=9981 P(1)=7090 P(2)=5987
+n=18 true 295007 balance-only-false 52852 P(0)=9460 P(1)=6715 P(2)=5637
+n=19 true 193295 balance-only-false 30913 P(0)=4365 P(1)=2834 P(2)=2305
+n=19 true 192435 balance-only-false 30864 P(0)=4470 P(1)=2935 P(2)=2366
+n=19 true 192100 balance-only-false 31168 P(0)=4498 P(1)=2945 P(2)=2423

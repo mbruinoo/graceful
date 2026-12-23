@@ -18,17 +18,18 @@ search from the definition, and the script checks the property it shows. What **
 [Alpha-labelling](#alpha-labelling) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) ·
 [Core](#core) · [Ring](#ring) · [Block](#block)
 
-**[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) · [True pair](#true-pair) · [Near-miss move](#near-miss-move) ·
-[Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) · [Right slide](#right-slide) · [Jump](#jump) ·
-[J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) ·
-[Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
-[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+**[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
+[True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
+[Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) ·
+[Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) ·
+[Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) ·
+[Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
 [Root-end lemma](#root-end-lemma) · [Cut rule](#cut-rule) · [Path law](#path-law) · [Two-stars lemma](#two-stars-lemma) · [Closed build](#closed-build) · [Two-stack lemma](#two-stack-lemma) ·
 [Zigzag trap](#zigzag-trap) · [Two-bracket step](#two-bracket-step) · [Ring rule](#ring-rule) · [Depth law](#depth-law) · [Spine theorem](#spine-theorem) · [Leaf hand-over](#leaf-hand-over) ·
-[Leafy lobster theorem](#leafy-lobster-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root) · [End lemma](#end-lemma)
+[Leafy lobster theorem](#leafy-lobster-theorem) · [Any-slot theorem](#any-slot-theorem) · [Hanging rule](#hanging-rule) · [Sinking of the root](#sinking-of-the-root) · [End lemma](#end-lemma) · [Sealed corner](#sealed-corner)
 
 **[Candidates and conjectures](#candidates-and-conjectures)**: [Graceful Tree Conjecture](#graceful-tree-conjecture) · [W3](#w3) · [R](#r) · [R star](#r-star) · [E](#e) · [E4](#e4) ·
 [PD](#pd) · [PD4](#pd4) · [HUB3](#hub3) · [UL](#ul) · [LAST(2)](#last2) · [Universal line](#universal-line) ·
@@ -395,6 +396,24 @@ branches with at most 3 edges at a node, some labelling with a corner leaf exist
 at 14 nodes and 99.5% at 17 (**Observation**, all branches); [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md).
 
 ![a corner leaf and the line without it](figures/gloss_corner_leaf.png)
+
+## End pin
+
+A node held at the outer end (place 0) or at the inner end (the last place) of its side. Taking away a
+[corner leaf](#corner-leaf) frees the leaf's own corner and holds its neighbour on the matching corner of the other
+side, so a request never needs more than one end pin at each end ([`src/pair`](src/pair/WRITEUP.md) §3). An end pin
+that is not a leaf and has no leaf beside it stops the corner-leaf chain.
+
+![removing a corner leaf pins its neighbour](figures/gloss_end_pin.png)
+
+## Rigid line
+
+A line with no leaf on any of its four corner places (the two outer ends and the two inner ends) and no split into an
+outer and an inner piece: no corner leaf comes off and no cut takes it to smaller lines. Smallest example: the path of
+7 nodes with the root at one end on place 2 and the node two steps in at the outer end; that request has exactly one
+line, and it is rigid ([`src/pair`](src/pair/WRITEUP.md) §3).
+
+![the only line of the request is rigid](figures/gloss_rigid_line.png)
 
 ## Ready
 
@@ -835,6 +854,17 @@ start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/W
 refereed); it explains why the 19-node branch of README §41 misses slots 2 and 10.
 
 ![leaves at the first places force one node to be joined to all of them](figures/gloss_end_lemma.png)
+
+## Sealed corner
+
+The longest arcs fill the first places of both sides exactly, with no arc to spare; then the next length has no arc,
+because both its ends would have to lie beyond the filled places. Example: if a node u stands at the outer end of its
+side and a bare path of m nodes hangs on it, the longest arcs are forced along the path, so u's other neighbour must
+stand on one of the first m places of its side, whatever the [balance rule](#balance-rule) allows. This makes
+infinitely many requests fail that balance allows. Argued in [`src/pair/WRITEUP.md`](src/pair/WRITEUP.md) §1 (one
+writer, not refereed); m = 1 is the [corner leaf](#corner-leaf) fact.
+
+![the longest arcs forced into a staircase](figures/gloss_sealed_corner.png)
 
 # Candidates and conjectures
 
