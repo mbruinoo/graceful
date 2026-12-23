@@ -18,5 +18,5 @@ keywords:
   - trees
 abstract: >-
   A working notebook on the Graceful Tree Conjecture built around one picture:
-  nodes on a line and one arc per edge length. Written with the assistance of
-  Claude (Anthropic).
+  nodes on a line and one arc per edge length. Written with Claude (Anthropic)
+  and others where noted.
