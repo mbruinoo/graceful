@@ -12,7 +12,7 @@ Brief: [`notes/briefs/2026-12-23_caterpillar_positions.md`](../../notes/briefs/2
 4. **The same construction works far outside the class.** Random caterpillars with a leaf at 5, 20, 50 or 80% of the spine nodes: every node and place tried at 200 and 500 nodes was built and checked (§5).
 5. **Where halving cannot work:** v at the end of a bare tail of more than half the nodes, middle place (§6). This is what keeps item 1 from covering all caterpillars.
 
-**Status.** Items 1 and 2: complete argument with a computer-checked base, one writer, not refereed, so **not yet marked Proved**. Item 3: **Observation** (all nodes of all such caterpillars, 16 to 23 nodes); that the two families are exceptions is argued for all sizes (§2).
+**Status.** Items 1 and 2: **Proved**, with a computer-checked base (23 Dec 2026, ledger row 228: referee A found no gap, [`tools/meet/referee/catpos_A.md`](../../tools/meet/referee/catpos_A.md); reader B's clean proof and own check, [`notes/proofs/catpos_23dec.md`](../../notes/proofs/catpos_23dec.md); the class is "some spine word in W(2)"). Item 3: **Observation** (all nodes of all such caterpillars, 16 to 23 nodes); that the two families are exceptions is argued for all sizes (§2).
 Item 4: **Observation** (samples). For paths, item 3 is Classical (Cattell 2007; Flandrin, Fournier, Germa 1983). The joining rule is Classical (Kotzig; Koh, Tan, Rogers 1979). Kotzig 1973 defines these sets and is unread here, so nothing below is checked against it. The Graceful Tree Conjecture stays open.
 
 ![halving](../../figures/catpos_halving.png)
