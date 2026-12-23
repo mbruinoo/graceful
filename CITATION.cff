@@ -16,6 +16,8 @@ keywords:
   - alpha-labelling
   - trees
 abstract: >-
-  A working notebook on the Graceful Tree Conjecture built around one picture:
-  nodes on a line and one arc per edge length. Written with Claude (Anthropic)
-  and others where noted.
+  A working notebook on the Graceful Tree Conjecture (Ringel, Kotzig and Rosa,
+  1963–1967), which visualizes edge labels as lengths, to scale, on a linear
+  diagram. Builds on work by Golomb, Gallian, Koh, Rogers, Tan, Chen, Lu, Yeh,
+  Hrnčiar, Haviar, Cattell, Fang, Huang, Van Bussel, Superdock, Brinkmann,
+  Arnold, Vitor, et al. Written with Claude (Anthropic) and others where noted.
