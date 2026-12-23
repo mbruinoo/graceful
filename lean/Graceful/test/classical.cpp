@@ -5,6 +5,7 @@
 //   ./classical pairs K      two-tree constructions, every pair of labelled trees with at most K nodes each
 //   ./classical paths N      paths to N nodes
 //   ./classical kotzig E D   gracefully labelled trees to E edges; move graph, exact diameter to D edges
+//   Every failure is printed.  Exit code 2 if a statement fails that is not marked "(before repair)".
 //   ./classical graphs E     all graphs with E edges and lengths 1..E on the labels 0..E
 #include <cstdio>
 #include <cstdlib>
@@ -17,12 +18,15 @@
 #include <functional>
 #include <unordered_map>
 using namespace std; typedef unsigned u32; typedef vector<vector<int>> Adj;
-struct Test{string name;long long cases=0,fails=0;string first;};
+struct Test{string name;long long cases=0,fails=0;vector<string> bad;};
 static vector<Test> tests; static map<string,int> tid;
 static void rec(const string&nm,bool ok,function<string()> why=[]{return string();}){
   auto it=tid.find(nm);int i;if(it==tid.end()){i=tests.size();tid[nm]=i;tests.push_back(Test());tests[i].name=nm;}else i=it->second;
-  tests[i].cases++;if(!ok&&!tests[i].fails++)tests[i].first=why();}
-static void report(){for(auto&t:tests)printf("%-34s cases %9lld  failures %7lld%s%s\n",t.name.c_str(),t.cases,t.fails,t.fails?"  first: ":"",t.first.c_str());}
+  tests[i].cases++;if(!ok){tests[i].fails++;tests[i].bad.push_back(why());}}
+static int unexpected=0;
+static void report(){for(auto&t:tests){bool old=t.name.find("(before repair)")!=string::npos;printf("%-42s cases %9lld  failures %7lld%s\n",t.name.c_str(),t.cases,t.fails,t.fails&&!old?"  UNEXPECTED":"");
+    for(auto&x:t.bad)printf("      fails: %s\n",x.c_str());if(t.fails&&!old)unexpected++;}
+  printf(unexpected?"%d STATEMENTS FAIL UNEXPECTEDLY\n":"no unexpected failure\n",unexpected);}
 static string show(const Adj&a){string s;char b[32];for(int i=0;i<(int)a.size();i++)for(int j:a[i])if(i<j){sprintf(b,"%d-%d ",i,j);s+=b;}return to_string(a.size())+" nodes: "+s;}
 // ---- rooted trees, interned by the sorted list of their branches
 struct VH{size_t operator()(const vector<int>&k)const{size_t h=k.size();for(int x:k)h=(h^x)*0x9E3779B97F4A7C15ull,h^=h>>29;return h;}};
@@ -103,16 +107,16 @@ static void trees(int N,int M){
       if(any)rec("BCMRS12 parity property",!al,w);if(mx<=3&&k>=15){rec("BCMRS12 Question 6.2.1",any==!al,w);}}
     if(di==4){bool has=false;for(int c:centre(a)){int leg=0;for(int x:a[c])leg+=a[x].size()>=2;has|=leg>=3;}if(has)rec("SL12 Cor 2.1",!al,w);}
     for(int c=0;c<k;c++){auto C=comps(a,c);bool st=true;vector<int>e;for(auto&S:C){st&=isStar(a,S);e.push_back(S.size()-1);}if(!st||C.empty())continue;sort(e.rbegin(),e.rend());int two=e[0]+(e.size()>1?e[1]:0);
-      if(e.size()<2){rec("SL12 Thm 2.3, c with 1 branch",!al,w);continue;}if(two<farOf(a,c)-1)rec("SL12 Thm 2.3",!al,w);}
+      if(e.size()<2){rec("SL12 Thm 2.3, 1 branch (before repair)",!al,w);continue;}if(two<farOf(a,c)-1)rec("SL12 Thm 2.3",!al,w);}
     {// comet S_{k,q}: a node whose branches are bare paths of q nodes
       for(int c=0;c<k;c++){int K=a[c].size();if(K<3)continue;auto C=comps(a,c);int q=C[0].size();bool ok=true;for(auto&S:C){ok&=(int)S.size()==q;for(int v:S)ok&=a[v].size()<=2;}if(!ok)continue;
-        if(K>4*(q-1))rec(q==1?"SL12 Thm 2.2 at q=1":"SL12 Thm 2.2",!al,w);if(q==3)rec("SL12 Cor 2.2",al==(K<=4),w);
+        if(K>4*(q-1))rec(q==1?"SL12 Thm 2.2, q=1 (before repair)":"SL12 Thm 2.2",!al,w);if(q==3)rec("SL12 Cor 2.2",al==(K<=4),w);
         if(q==2&&k<=13)rec("RS95 Cor 9",alphaSize(a)==(5*(k-1)+4)/6,w);}}
     // subdivisions
     if(2*k-1<=N&&k>=2){Adj b=subdivide(a);u32 da=dset(b,0);bool odd=true;for(auto&x:a)odd&=x.size()%2;if(odd&&k%4==0)rec("HKR82 Thm 3.3",!da,w);
       if(di==3){vector<int>c=centre(a);int r=a[c[0]].size()-1,s=a[c[1]].size()-1;rec("HKR82 Thm 3.2",(da!=0)==(abs(r-s)<=1),w);}
       if(2*k-1<=M)rec("BF98 Thm 3 subdivision",gset(b,0)!=0,w);}
-    if(k<=min(N,12)){asize[t]=al?k-1:alphaSize(a);int s=asize[t];rec("RS95 Thm 14 real bound",7*s>=5*k,[&]{return show(a)+" size "+to_string(s);});rec("RS95 Thm 14 rounded down",s>=5*k/7,w);
+    if(k<=min(N,12)){asize[t]=al?k-1:alphaSize(a);int s=asize[t];rec("RS95 Thm 14 not rounded (before repair)",7*s>=5*k,[&]{return show(a)+" size "+to_string(s);});rec("RS95 Thm 14 rounded down",s>=5*k/7,w);
       for(int v=1;v<k;v++){ // delete the edge above v (nodes are numbered from the root down)
         vector<int>q{v};int p=-1;for(int x:a[v])if(x<v)p=x;vector<int>pp{p};for(size_t i=0;i<q.size();i++)for(int x:a[q[i]])if(x!=pp[i]){q.push_back(x);pp.push_back(q[i]);}
         set<int>S(q.begin(),q.end());Adj P[2];vector<int>ix(k);for(int x=0;x<k;x++){int z=S.count(x);ix[x]=P[z].size();P[z].push_back({});}
@@ -121,6 +125,15 @@ static void trees(int N,int M){
     // Theorem J in the wider form is checked through every last branch
     for(int c=0;c<k;c++)for(int x:a[c]){vector<int>rest;for(int y:a[c])if(y!=x)rest.push_back(rid(a,y,c));int X=intern(rest),C=rid(a,x,c),T=rid(a,c,-1);Adj aX=unroll(X),aC=unroll(C);int f=farOf(aX,0),nc=rn[C]-farOf(aC,0);
       u32 all=(1u<<f)-1;if(D[X]==all&&(D[C]&all)==all&&nc<=f)rec("Theorem J (wide)",D[T]==(1u<<farOf(a,c))-1,w);}
+    // the note: Corollary 1, Lemma 4, Proposition 3 (wide node), Corollary V
+    for(int c=0;c<k;c++){u32 T=D[rid(a,c,-1)];int m=a[c].size();vector<int>C,nc,F;for(int x:a[c]){int r=rid(a,x,c);C.push_back(r);Adj b=unroll(r);F.push_back(farOf(b,0));nc.push_back(rn[r]-F.back());}
+      for(int i=0;i<m;i++){vector<int>rest;for(int j=0;j<m;j++)if(j!=i)rest.push_back(C[j]);int X=intern(rest),f=farOf(unroll(X),0);u32 both=D[X]&D[C[i]];
+        for(int d=0;d<f;d++)if(both>>d&1)rec("note Cor. 1",f+nc[i]==farOf(a,c)&&(T>>(f-1-d)&1)&&(T>>(nc[i]+d)&1),w);}
+      if(m==1)rec("note Lemma 4 leaf at an end position",(T&1)==(D[C[0]]&1),w);
+      if(al){int f=farOf(a,c),kk=k-f-m,h=0;for(int x:a[c])h+=a[x].size()>=2;int e=h-2-kk;rec("note Prop. 3 wide node",e<=0||e*e<=2*kk*(f-1),w);if(kk==0)rec("note Prop. 3, k = 0",h<=2,w);}
+      // Corollary V: ok[S] = the branches of S can be hung in some order that meets condition (i); t depends on S only
+      vector<char>ok(1u<<m);vector<int>t(1u<<m);ok[0]=1;u32 full=(1u<<m)-1;bool last=false;for(u32 S=0;S<=full;S++)if(ok[S])for(int i=0;i<m;i++)if(!(S>>i&1)){u32 S2=S|1u<<i;t[S2]=t[S]+nc[i];if(D[C[i]]>>t[S]&1)ok[S2]=1;if(S2==full&&k<=M&&(G[C[i]]>>t[S]&1))last=true;}
+      if(ok[full])rec("note Cor. V, alpha form",T&1,w);if(last)rec("note Cor. V, last branch graceful",G[rid(a,c,-1)]&1,w);}
     if(k>M)continue;
     bool gr=G[t]!=0;rec("graceful tree conjecture",gr,w);if(lv<5)rec("HKR82 Thm 2.5",gr,w);if(di==5)rec("HH01 diameter 5",gr,w);{int f=farOf(a,0);if(min(f,k-f)<=4)rec("HKR82 colour class <= 4",gr,w);}
     if(di==4){int c=centre(a)[0];bool ok=a[c].size()==3;for(int x:a[c])ok&=a[x].size()>=2;if(ok)rec("HKR82 Thm 4.2 (as read)",gset(a,c)&1,w);}
@@ -172,27 +185,28 @@ static void paths(int N){for(int k=1;k<=N;k++){vector<u32>gs(k),ds(k);long long 
       for(int i=0;i+l<k;i++){int j=i+l;if(a[i].size()>1||a[j].size()>1)continue;int x=f(i),y=f(j);if(x==y)continue;pr[x]=y;a[i].push_back(j);a[j].push_back(i);go(l-1);a[i].pop_back();a[j].pop_back();pr[x]=x;}};
     go(k-1);auto w=[&]{return "path of "+to_string(k)+" nodes";};
     rec("K73 Lemma 1 path ends",endsBad==0,w);
-    for(int v=0;v<k;v++){int F=v%2?k/2:(k+1)/2;u32 all=(1u<<F)-1;u32 exp=all;if(k%4==1&&k>1&&(v==0||v==k-1))exp&=~(1u<<(k/4));if(k==5&&v==2)exp&=~1u;if(k==6&&(v==1||v==4))exp&=~2u;
+    for(int v=0;v<k;v++){int F=v%2?k/2:(k+1)/2;u32 all=(1u<<F)-1;u32 exp=all;if(k%4==1&&k>1&&(v==0||v==k-1))exp&=~(1u<<(k/4));if(k==6&&(v==1||v==4))exp&=~2u;
+      u32 prt=exp;if(k==5&&v==2){prt&=~1u;exp&=~5u;}if(k==9&&v==4)exp&=~10u; // printed; repaired
       auto wv=[&]{return w()+", node "+to_string(v+1)+", missing from D: "+[&]{string s;for(int i=0;i<F;i++)if(!(ds[v]>>i&1))s+=to_string(i)+" ";return s;}();};
-      rec("C07 Thm 2 depth sets",ds[v]==exp,wv);rec("R77 graceful 0",gs[v]&1,wv);rec("R77 alpha 0 iff not centre of P5",(ds[v]&1)==!(k==5&&v==2),wv);
+      rec("C07 Thm 2 printed (before repair)",ds[v]==prt,wv);rec("C07 Thm 2 repaired",ds[v]==exp,wv);rec("R77 graceful 0",gs[v]&1,wv);rec("R77 alpha 0 iff not centre of P5",(ds[v]&1)==!(k==5&&v==2),wv);
       for(int l=0;l<k;l++){bool h=gs[v]>>l&1;auto wl=[&]{return w()+", node "+to_string(v+1)+", label "+to_string(l);};
         if(k%2==0||k>=9)rec("FFG83",h,wl);else if(!h)printf("odd path of %d nodes: node %d never has label %d\n",k,v+1,l);
-        bool larger=(k%2==0)||v%2==0;if(k%2==0||k%12==5||k%12==9||larger||2*l!=k-1)rec("C07 Thm 3",h,wl);}
-      rec("FFG83 at k = n as printed",false,[&]{return w()+": there is no label n";});}
+        bool larger=(k%2==0)||v%2==0;if(k%2==0||k%12==5||k%12==9||larger||2*l!=k-1){rec("C07 Thm 3 printed (before repair)",h,wl);if(!(k==5&&v==2&&l==2))rec("C07 Thm 3 repaired",h,wl);}}}
+    rec("FFG83 as Cattell prints it (before repair)",false,[&]{return w()+": there is no label n";});
   }report();}
 static void kotzig(int E,int DE){for(int m=1;m<=E;m++){vector<vector<int>>T;map<vector<int>,int>ix;allGraceful(m+1,[&]{vector<int>e(n-1);for(int i=0;i<m;i++)e[i]=eu[i];ix[e]=T.size();T.push_back(e);}); // e[l-1] = lower end of the edge of length l
     int K=T.size();string at=to_string(m)+" edges";auto w=[&]{return at;};auto tree=[&](const vector<int>&e){for(int i=0;i<=m;i++)par_[i]=i;for(int l=1;l<=m;l++){int x=fd(e[l-1]),y=fd(e[l-1]+l);if(x==y)return false;par_[x]=y;}return true;};
     auto nc=[&](const vector<int>&e){for(int i=1;i<=m;i++)for(int j=1;j<=m;j++){int a=e[i-1],b=a+i,c=e[j-1],d=c+j;if(a<c&&c<b&&b<d)return false;}return true;};
     vector<vector<int>>nb(K);vector<char>N(K);long long ncN=0;for(int i=0;i<K;i++){auto e=T[i];N[i]=nc(e);ncN+=N[i];bool one=false;for(int l=1;l<=m;l++){int o=e[l-1];for(int x=0;x+l<=m;x++)if(x!=o){e[l-1]=x;if(tree(e)){nb[i].push_back(ix.at(e));one|=l==1;}}e[l-1]=o;}
-      rec(m==1?"K84 Thm 7 at one edge":"K84 Thm 7 edge of length 1",one,w);
-      if(N[i]){vector<int>dg(m+1);for(int l=1;l<=m;l++){dg[T[i][l-1]]++;dg[T[i][l-1]+l]++;}rec(m==1?"K84 Lemma 1 at one edge":"K84 Lemma 1 one end is a leaf",(dg[0]==1)!=(dg[m]==1),w);
+      rec(m==1?"K84 Thm 7, one edge (before repair)":"K84 Thm 7 edge of length 1",one,w);
+      if(N[i]){vector<int>dg(m+1);for(int l=1;l<=m;l++){dg[T[i][l-1]]++;dg[T[i][l-1]+l]++;}rec(m==1?"K84 Lemma 1, one edge (before repair)":"K84 Lemma 1 one end is a leaf",(dg[0]==1)!=(dg[m]==1),w);
         rec("K84 Remark 3 caterpillar",[&]{Adj a(m+1);for(int l=1;l<=m;l++){a[T[i][l-1]].push_back(T[i][l-1]+l);a[T[i][l-1]+l].push_back(T[i][l-1]);}return caterpillar(a);}(),w);}}
     auto bfs=[&](int s,bool only,int&cnt){vector<int>d(K,-1),q{s};d[s]=0;for(size_t i=0;i<q.size();i++)for(int y:nb[q[i]])if(d[y]<0&&(!only||N[y])){d[y]=d[q[i]]+1;q.push_back(y);}cnt=q.size();return d[q.back()];};
     int c;bfs(0,false,c);rec("K84 Conjecture 1 connected",c==K,w);int s=0;while(!N[s])s++;bfs(s,true,c);rec("K84 Thm 6 non-crossing connected",c==ncN,w);rec("K84 Thm 6 count 2^(m-1)",ncN==1LL<<(m-1),w);
-    int dm=-1;if(m<=DE){dm=0;for(int i=0;i<K;i++)dm=max(dm,bfs(i,false,c));rec("K84 Conj 1 diameter <= C(m,2)",dm<=m*(m-1)/2,w);rec("diameter <= C(m+1,2)",dm<=m*(m+1)/2,w);}
+    int dm=-1;if(m<=DE){dm=0;for(int i=0;i<K;i++)dm=max(dm,bfs(i,false,c));rec("K84 Conj 1 diameter <= C(m,2)",dm<=m*(m-1)/2,w);rec("K84 diameter <= C(m+1,2)",dm<=m*(m+1)/2,w);}
     // Theorem 5: longest first, never stuck
     long long bad=0;for(int i=0;i<=m;i++)par_[i]=i;function<void(int)>g=[&](int l){if(!l)return;bool any=false;for(int x=0;x+l<=m;x++){int p=fd(x),q=fd(x+l);if(p==q)continue;any=true;par_[p]=q;g(l-1);par_[p]=p;}bad+=!any;};g(m);rec("K84 Thm 5 never stuck",bad==0,w);
     printf("%d edges: %d labelled trees, %lld non-crossing, diameter %d (C(m,2) = %d)\n",m,K,ncN,dm,m*(m-1)/2);}report();}
 static void graphs(int E){for(int m=1;m<=E;m++){vector<int>dg(m+1);function<void(int)>g=[&](int l){if(!l){for(int x:dg)if(x%2)return;rec("R67 Lemma 1 Euler parity",m%4==0||m%4==3,[&]{return to_string(m)+" edges";});return;}
     for(int i=0;i+l<=m;i++){dg[i]++;dg[i+l]++;g(l-1);dg[i]--;dg[i+l]--;}};g(m);}report();}
-int main(int c,char**v){string s=c>1?v[1]:"";auto i=[&](int k){return atoi(v[k]);};if(s=="trees")trees(i(2),i(3));else if(s=="pairs")pairs(i(2));else if(s=="paths")paths(i(2));else if(s=="kotzig")kotzig(i(2),i(3));else if(s=="graphs")graphs(i(2));else return puts("see the head of the file"),1;}
+int main(int c,char**v){string s=c>1?v[1]:"";auto i=[&](int k){return atoi(v[k]);};if(s=="trees")trees(i(2),i(3));else if(s=="pairs")pairs(i(2));else if(s=="paths")paths(i(2));else if(s=="kotzig")kotzig(i(2),i(3));else if(s=="graphs")graphs(i(2));else return puts("see the head of the file"),1;return unexpected?2:0;}

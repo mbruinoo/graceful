@@ -7,7 +7,8 @@ import Graceful.Shapes
   (ledger row 188, `notes/papers_read_1.md`).
 * K. Cattell, *Graceful labellings of paths*, Discrete Math. 307 (2007) 3161–3176.  Read: text layer, figures not seen
   (ledger row 206, `notes/papers_read_2.md`).
-* E. Flandrin, I. Fournier, A. Germa, 1983: **unread**; from Cattell's note added in proof and Superdock Thm 2.4.
+* E. Flandrin, I. Fournier, A. Germa, *Numérotations gracieuses des chemins*, Ars Combin. 16 (1983) 149–181.  Read:
+  page images (ledger row 215).
 -/
 
 open SimpleGraph
@@ -61,12 +62,12 @@ def VanBussel2004_Conjecture6 : Prop :=
 /-- What Cattell's Theorem 2 leaves out of the depth set of node `v` (counted from 0) of the path with `n` nodes. -/
 def CattellMissing (n v : ℕ) : Set ℕ :=
   {t | (n % 4 = 1 ∧ 1 < n ∧ (v = 0 ∨ v + 1 = n) ∧ t = n / 4) ∨ (n = 5 ∧ v = 2 ∧ (t = 0 ∨ t = 2)) ∨
-    (n = 6 ∧ (v = 1 ∨ v = 4) ∧ t = 1)}
+    (n = 6 ∧ (v = 1 ∨ v = 4) ∧ t = 1) ∨ (n = 9 ∧ v = 4 ∧ (t = 1 ∨ t = 3))}
 
 /-- Cattell 2007, **Theorem 2**, repaired.  Every node of a path has every position of its class, except: an end of
 the path of `4s + 1` nodes misses `s`; the centre of the path of 5 misses **0 and 2**; the neighbour of an end of the
-path of 6 misses 1.  Our notes and Superdock Thm 2.8 have only 0 for the centre of the path of 5, which **Fails**:
-depth sets are symmetric (`depthSet_symm`), so with 0 also 2 is missing. -/
+path of 6 misses 1; the centre of the path of 9 misses **1 and 3**.  Printed: only 0 for the centre of the path of 5, and
+nothing for the path of 9.  Both **Fail**: `path5_depth`, `path9_depth` in `Graceful/Failures.lean`. -/
 def Cattell2007_Theorem2 : Prop :=
   ∀ (n : ℕ) (v : Fin n), depthSet (pathGraph n) v = {t | t < far (pathGraph n) v} \ CattellMissing n v
 
@@ -78,8 +79,10 @@ def Cattell2007_Theorem3 : Prop :=
     (Even n ∨ n % 12 = 5 ∨ n % 12 = 9 ∨ Even v.1 ∨ 2 * k ≠ n - 1) → ¬ (n = 5 ∧ v.1 = 2 ∧ k = 2) →
     CanCarry (pathGraph n) v k
 
-/-- Flandrin–Fournier–Germa 1983 via Cattell: for even `n` and for odd `n ≥ 9`, every node of the path with `n` nodes
-can have every label.  Cattell prints `0 ≤ k ≤ n`; the labels end at `n − 1`. -/
+/-- Flandrin–Fournier–Germa 1983, **Theorems 1 and 2** (p. 150), the graceful part, with `n` the number of nodes: for even
+`n` and for odd `n ≥ 9`, every node of the path can have every label `0, …, n - 1`.  In the paper `n` counts edges and
+the labels are `0, …, n`; the paper is correct.  (Its Theorem 1 gives more: for an even number of nodes other than 6 the
+labelling can be an α-labelling.) -/
 def FlandrinFournierGerma1983 : Prop :=
   ∀ (n : ℕ) (v : Fin n) (k : ℕ), k < n → (Even n ∨ 9 ≤ n) → CanCarry (pathGraph n) v k
 

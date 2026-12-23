@@ -103,3 +103,5 @@ Results and statuses are in `tools/meet/FINDINGS.md` (rows 166–193; next is 19
 * 23 Dec: Kotzig 1984 arrived and is read (ledger row 197): no joining, depth or parity material; Theorem J's
   "not found" stands. Huang–Kotzig–Rosa 1982 is still the one scan pending.
 * 23 Dec: Huang–Kotzig–Rosa 1982 arrived and is read (ledger row 204). Theorem J and Corollary V are not in it. No library scan is pending. Possible further fetch: Rosa, "Labelling snakes", Ars Combin. 3 (1977) 67–74 (which path nodes take 0).
+
+* 23 Dec 2026, evening: targets C and B(first unit) ended (rows 213, 216). Backlog refereed under the new Proved rule (rows 217–219): clean proofs in `notes/proofs/backlog_23dec.md`. Lean library done and its statements read (rows 209, 211, 218); Cattell 2007 Thm 2 fails at the centres of the paths of 5 and 9 nodes. Read today: Kotzig 1984, Huang–Kotzig–Rosa 1982, Cattell 2007, Rosa 1977, Flandrin–Fournier–Germa 1983. Unread and decisive for the short note: Kotzig 1973. Next: target A, by a route other than the double requests of `src/deg3`.

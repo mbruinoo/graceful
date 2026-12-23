@@ -29,11 +29,11 @@ def Rosa1967_Lemma1 : Prop :=
   ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (f : V → ℕ) (m : ℕ), Function.Injective f → (∀ v, f v ≤ m) →
     Set.BijOn (Nest.edgeLen f) G.edgeSet (Set.Icc 1 m) → (∀ v, Even (deg G v)) → m % 4 = 0 ∨ m % 4 = 3
 
-/-- Rosa 1967, **Theorem 5**, first half; proof in Rosa, *Labelling snakes*, Ars Combin. 3 (1977) 67–74 (**unread**,
-known through Cattell 2007 and Superdock Thm 2.3).  Any node of a path can have 0 in a graceful labelling. -/
+/-- Rosa 1967, **Theorem 5**, first half; proof in Rosa, *Labelling snakes*, Ars Combin. 3 (1977) 67–74, p. 68 (A)
+(read: page images, ledger row 212).  Any node of a path can have 0 in a graceful labelling. -/
 def Rosa1967_Theorem5_graceful : Prop := ∀ (n : ℕ) (v : Fin n), CanCarry (pathGraph n) v 0
 
-/-- Rosa 1967, **Theorem 5**, second half (1977: Superdock Thm 2.7).  For α-labellings there is exactly one
+/-- Rosa 1967, **Theorem 5**, second half (1977, p. 68 (B)).  For α-labellings there is exactly one
 exception, the middle node of the path of 5 nodes.  Superdock calls that path `P4` (4 edges). -/
 def Rosa1967_Theorem5_alpha : Prop :=
   ∀ (n : ℕ) (v : Fin n), (∃ f, IsAlpha (pathGraph n) f ∧ f v = 0) ↔ ¬ (n = 5 ∧ v.1 = 2)
