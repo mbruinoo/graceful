@@ -1,6 +1,6 @@
 # Which positions can the root of a tree take in an α-labelling?
 
-*Draft, 23 December 2026.*
+*Draft, 23 December 2026; brought up to date the same evening.*
 
 **Results.** Let v be a vertex of a tree T. Kotzig's depth set D(v) records the labels v can take in the α-labellings of T that put the low labels on the colour class of v. We prove three things.
 
@@ -8,7 +8,9 @@
 * **Obstruction (§3).** In every α-labelling the non-leaves balance about the middles of the two colour classes. A vertex adjacent to nearly all of the opposite class has few non-leaf neighbours.
 * **Maximum degree 3 (§4).** Balance seems to decide almost everything. One tree on 19 vertices is an exception, explained by hand. It is the last exception we know of its kind: there are none on 20 or 21 vertices. We conjecture that there are none from some size on. That would answer, from that size on, a question of Brinkmann, Crevals, Mélot, Rylands and Steffen [BCMRS].
 
-*Status words.* **Proved**: complete argument, passed by two independent readers. **Argued**: complete argument, read by its writer only. **Classical**: due to others. **Observation**: found by computer, within the stated bound.
+*Status words.* **Proved**: complete argument, passed by two independent readers. **Argued**: complete argument that has not yet passed two readers. **Classical**: due to others. **Observation**: found by computer, within the stated bound.
+
+**[L]** marks statements that are machine-checked in Lean 4 ([library](../../lean/README.md)). This covers the proof of the statement as written in Lean. One reader has compared those statements with this note and found them to say the same ([report](../../tools/meet/referee/lean_statements.md)). It does not cover the counts, the conjecture, the attributions, or the plain remark that every tree is built from a vertex by hanging branches.
 
 ## 1. Definitions
 
@@ -20,15 +22,15 @@ T is a tree on n vertices with colour classes A and B, of sizes a and b. A *grac
 
 We use (1) as the definition throughout. A single vertex has p = 0 and no sums; it needs no convention of its own. For v in a class of size f, the *depth* of v is f−1−p(v).
 
-**Depth sets** (Kotzig [K]; Definition 2.6 in [S]). D(v) = D_T(v) is the set of positions of v over all α-labellings of T. It lies in {0, …, f−1}. If it is the whole set we call (T, v) *full*.
+**Depth sets** (Kotzig 1973 [K], p. 269; Definition 2.6 in [S]). D(v) = D_T(v) is the set of positions of v over all α-labellings of T. It lies in {0, …, f−1}. If it is the whole set we call (T, v) *full*.
 
-**Reversal (Classical).** Replacing p(v) by its depth, in both classes, turns a sum s into n−2−s. So (1) is preserved: D(v) is symmetric under t ↦ f−1−t, and the depths that v takes are exactly the elements of D(v).
+**Reversal (Classical) [L].** Replacing p(v) by its depth, in both classes, turns a sum s into n−2−s. So (1) is preserved: D(v) is symmetric under t ↦ f−1−t, and the depths that v takes are exactly the elements of D(v).
 
 **Rooted trees.** For a tree C with root c, far(C) is the number of vertices at even distance from c, c included; near(C) = |C| − far(C). Thus D(c) ⊆ {0, …, far(C)−1}.
 
 ## 2. Joining at the root
 
-**Joining rule (Classical:** Koh, Tan and Rogers 1979 [KTR], Theorem 8; Chen, Lu and Yeh 1997 [CLY], Theorem 1, where the second tree need only be graceful**).** *Let X and C be disjoint trees, b a vertex of X, c a vertex of C, and T = X ∪ C + bc. Fix an α-labelling of X in which b has position t and depth d.*
+**Joining rule (Classical) [L].** Part (a) is Kotzig 1973 [K], Lemma 5 (p. 273): two graphs may be joined by an edge between vertices whose depth sets meet. It is also Koh, Tan and Rogers 1979 [KTR], Theorem 8. Part (b), where the second tree need only be graceful, is Chen, Lu and Yeh 1997 [CLY], Theorem 1. *Let X and C be disjoint trees, b a vertex of X, c a vertex of C, and T = X ∪ C + bc. Fix an α-labelling of X in which b has position t and depth d.*
 
 *(a) If C has an α-labelling in which c has position d, then T has an α-labelling in which b has position t.*
 
@@ -40,11 +42,11 @@ We use (1) as the definition throughout. A single vertex has p = 0 and no sums; 
 
 (b) Let b's class be low in X. Raise the labels of the high class by |C|: the edge labels of X become |C|+1, …, |C|+|X|−1. Let γ be a graceful labelling of C with γ(c) = d; its complement γ′ = |C|−1−γ is graceful too. Give each w in C the label f + γ′(w). These labels fill the gap f, …, f+|C|−1, and the edge labels of C stay 1, …, |C|−1. The edge bc has label f + |C| − 1 − d − t = |C|. ∎
 
-**Corollary 1 (Proved).** *Let T be X with C hung by its root c on the root b of X. If d lies in D_X(b) and in D_C(c), then D_T(b) contains far(X)−1−d and near(C)+d.*
+**Corollary 1 (Proved) [L].** *Let T be X with C hung by its root c on the root b of X. If d lies in D_X(b) and in D_C(c), then D_T(b) contains far(X)−1−d and near(C)+d.*
 
 *Proof.* By reversal X has an α-labelling in which b has depth d, so position far(X)−1−d; apply (a). The class of b in T has far(X)+near(C) vertices, so by reversal in T the position near(C)+d occurs as well. ∎
 
-**Theorem J (Proved** for C full with far(X) ≤ far(C); **Argued** in the wider form stated here**).** *Let (X, b) be full, f = far(X), and let D_C(c) contain 0, 1, …, f−1. If near(C) ≤ f, then X with C hung on its root is full.*
+**Theorem J [L]** (**Proved** for C full with far(X) ≤ far(C); **Argued** and machine-checked in the wider form stated here)**.** *Let (X, b) be full, f = far(X), and let D_C(c) contain 0, 1, …, f−1. If near(C) ≤ f, then X with C hung on its root is full.*
 
 *Proof.* Every d with 0 ≤ d ≤ f−1 lies in both depth sets. By Corollary 1, D_T(b) contains {0, …, f−1} and {near(C), …, near(C)+f−1}. As near(C) ≤ f, these cover {0, …, f+near(C)−1}, which is all of the class of b. ∎
 
@@ -54,7 +56,7 @@ In particular the theorem applies when both trees are full and near(C) ≤ far(X
 * X = one vertex, C = path on 4 vertices from an end (full): D_C ⊇ {0}, but near(C) = 2 > 1. The result is v₁…v₅ from v₁, not full.
 * X = path on 3 vertices from an end (full, f = 2), C = path on 2 vertices: near(C) = 1 ≤ 2, but D_C = {0} does not contain 1. The result is v₁…v₅ from v₃, not full.
 
-**Corollary V (Proved** with (ii) read as: t_m or |C_m|−1−t_m lies in D(c_m); **Argued** in the wider form stated here**).** *Let v have branches C₁, …, C_m with roots c₁, …, c_m, and put t_i = near(C₁) + … + near(C_{i−1}). Suppose*
+**Corollary V [L]** (**Proved** with (ii) read as: t_m or |C_m|−1−t_m lies in D(c_m); **Argued** and machine-checked in the wider form stated here)**.** *Let v have branches C₁, …, C_m with roots c₁, …, c_m, and put t_i = near(C₁) + … + near(C_{i−1}). Suppose*
 
 *(i) t_i ∈ D(c_i) for every i < m, and*
 *(ii) C_m has a graceful labelling in which c_m has label t_m.*
@@ -65,26 +67,33 @@ In particular the theorem applies when both trees are full and near(C) ≤ far(X
 
 Condition (ii) contains the "Proved" form: an α-labelling in which c_m has position q gives c_m the label q or |C_m|−1−q, according to which class is taken as low. For branches that are all full, (i) reads t_i < far(C_i), and (ii) holds if t_m < far(C_m) or near(C_m) ≤ t_m < |C_m|.
 
+**Paths, and two corrections.** For the end vertex of a path the depth set is due to Kotzig ([K], Theorem 4, pp. 275–276): it is full, except that position s is missing on 4s+1 vertices, s ≥ 1. Cattell 2007 [Cat], Theorem 2, treats every vertex of every path by joining shorter paths. As printed, the theorem fails at two vertices:
+* the centre of the path on 5 vertices: printed as missing only position 0, but D = {1}, so position 2 is missing too;
+* the centre of the path on 9 vertices: not printed as an exception, but D = {0, 2, 4}, so positions 1 and 3 are missing.
+
+*By hand for the second.* Call the path v₁…v₉. The other class has only degree 2 and contributes 0 to the balance identity, so p(v₃)+p(v₅)+p(v₇) = 6. Let p(v₅) = 1. Then v₃, v₇ have positions 2 and 3, and v₁, v₉ have 0 and 4; say p(v₁) = 0. The edge with sum 0 is then v₁v₂, so p(v₂) = 0. The edge with sum 1 would be a second edge at v₁ or the edge v₅v₂, and neither exists. Position 3 follows by reversal. With both corrections the list is right for all paths on at most 17 vertices (**Observation**).[^7] The related theorems of Flandrin, Fournier and Germa 1983 [FFG] on labellings of paths agree with our enumeration as they state them, with the length of a path counted in edges.
+
 **Reach (Observation).** Of the 32,973 rooted trees on 14 vertices 25,049 are full. Theorem J gives the last step for 836 of these (810 if C must be full), so it is a way to build infinite families, not an explanation of fullness. Of the 4,766 rooted trees (T, v) on 12 vertices, 4,757 have a graceful labelling with v on 0. Corollary V, given the exact label sets of the branches, finds 4,407 of them; the form with depth sets only finds 3,567, and the form with full branches 2,389.[^1]
 
 ## 3. Two necessary conditions
 
 For v in a class of size f let x(v) = p(v) − (f−1)/2 be its signed distance from the middle of its class.
 
-**Proposition 2 (balance identity; Proved).** *In every α-labelling, Σ_v (deg v − 1) · x(v) = 0.*
+**Proposition 2 (balance identity; Proved) [L].** *In every α-labelling, Σ_v (deg v − 1) · x(v) = 0.*
 
-*Proof.* Add the sums in (1) over all edges: Σ_v deg(v) p(v) = 0 + 1 + … + (n−2) = (n−1)(n−2)/2. Every edge has one end in each class, so the degrees in each class add up to n−1. Hence replacing p by x lowers the left side by (n−1)((a−1)/2 + (b−1)/2) = (n−1)(n−2)/2, and Σ_v deg(v) x(v) = 0. In each class x runs over a set symmetric about 0, so Σ_v x(v) = 0. Subtract. ∎
+*Proof.* Let p′ be the reversed positions, so p(v) − p′(v) = 2x(v). The sums over the edges are 0, …, n−2 for p and for p′ alike. Adding them over all edges counts v once per edge at v, so Σ_v deg(v) p(v) = Σ_v deg(v) p′(v). In each class p and p′ take the same values, so Σ_v p(v) = Σ_v p′(v). Subtract both, and divide by 2. ∎
 
-Leaves drop out. The identity says exactly that the edge labels have the right total, so it is not sufficient.
+Leaves drop out. Written out, the identity says that Σ_v deg(v) p(v) = 0 + 1 + … + (n−2) = (n−1)(n−2)/2, that is, that the edge labels have the right total. So it is not sufficient.
 
 **Relation to earlier work.**
-* *Modulo 2* it is Theorem 1.1 of [BCMRS] ("edge parity equals vertex parity"), which generalises Theorem 3.3 of Huang, Kotzig and Rosa [HKR]. Their **parity property** is: all degrees in one class are odd, all in the other are even, and m(m−1)/2 and n(n−1)/2 have different parity, where m is the size of the odd class. A tree with this property has no α-labelling. *From the identity:* modulo 2, Σ deg(v) p(v) is then the sum of the positions in the odd class, m(m−1)/2. It should be (n−1)(n−2)/2, which has the parity of n(n−1)/2, because n−1, the degree sum of the even class, is even.
+* *The seed is in Kotzig 1973.* The degree-weighted count of positions is used inside two proofs of [K], for paths (p. 276) and circuits (pp. 281–282), where all degrees are 1 or 2. There is no statement for trees.
+* *Modulo 2* it is Theorem 1.1 of [BCMRS] ("edge parity equals vertex parity"), which generalises Theorem 3.3 of Huang, Kotzig and Rosa [HKR]. Their **parity property** is: all degrees in one class are odd, all in the other are even, and m(m−1)/2 and n(n−1)/2 have different parity, where m is the size of the odd class. A tree with this property has no α-labelling **[L]**. *From the identity:* modulo 2, Σ deg(v) p(v) is then the sum of the positions in the odd class, m(m−1)/2. It should be (n−1)(n−2)/2, which has the parity of n(n−1)/2, because n−1, the degree sum of the even class, is even.
 * *The identity is stronger.* Take the spider with five legs of two edges, on 11 vertices. The middle vertices of the legs have degree 2 and fill their class, so they contribute 0. The centre contributes 4·x with x a half-integer, because its class has 6 vertices. So there is no α-labelling, while m = 6 and n = 11 give 15 and 55, both odd: the parity property does not hold.
-* *Shiue and Lu* [SL] count the s shortest edges in the same way (equation (3) in the proof of their Lemma 2.3). In our terms: if deg_s counts only the edges labelled 1, …, s, then Σ_v deg_s(v)·(depth of v) = s(s−1)/2, because an edge has label 1 + the two depths. For s = n−1 this is Proposition 2. They do not state that case.
+* *Shiue and Lu* [SL] count the s shortest edges in the same way (equation (3) in the proof of their Lemma 2.3). In our terms: if deg_s counts only the edges labelled 1, …, s, then Σ_v deg_s(v)·(depth of v) = s(s−1)/2 **[L]**, because an edge has label 1 + the two depths. For s = n−1 this is Proposition 2. They do not state that case.
 * *Huang, Kotzig and Rosa* use the exact count for one family, the double star with every edge subdivided ([HKR], Lemma 3.1, equation (1)).
 * *Rosa's* parity condition [R] concerns graphs with all degrees even, so it does not apply to trees. We did not find Proposition 2 stated for general trees, in a search of moderate depth. No claim of novelty.[^2]
 
-**Proposition 3 (a vertex adjacent to nearly all of the other class; Proved).** *Let c be a vertex in a class of size a, let k be the number of vertices of the other class not adjacent to c, and h the number of neighbours of c that are not leaves. If T has an α-labelling, then h ≤ 2 + k + √(2k(a−1)).*
+**Proposition 3 (a vertex adjacent to nearly all of the other class; Proved) [L].** *Let c be a vertex in a class of size a, let k be the number of vertices of the other class not adjacent to c, and h the number of neighbours of c that are not leaves. If T has an α-labelling, then h ≤ 2 + k + √(2k(a−1)).*
 
 *Proof.* Let c ∈ A have position r, and let b be the size of the other class. The b−k edges at c have sums in the window r, …, r+b−1 and leave k of its values free. So the edges not at c are exactly
 * r *small* edges, with sums 0, …, r−1;
@@ -99,13 +108,13 @@ A small edge has its A-end below position r. A large edge has its A-end above r,
 
 By the Cauchy–Schwarz inequality h₁ + h₂ ≤ √(2(k₁+k₂)(r + a−1−r)) = √(2k(a−1)). A neighbour of c that is not a leaf is the B-end of a small, large or middle edge. It is therefore at position 0, at position b−1, at one of the h₁ + h₂ further positions, or an end of one of the k middle edges. ∎
 
-For k = 0 this gives h ≤ 2. In a tree of diameter 4 the centre is adjacent to its whole opposite class, so *a tree of diameter 4 has an α-labelling exactly when it is a caterpillar*. This is **Classical**: stated by Rosa ([R], Theorems 2 and 3, the second without proof); first printed proof [HKR], Theorem 4.1. For k > 0 we did not find the bound in the literature we could read (light search). It is not comparable with Theorem 2.3 of [SL]. That theorem excludes a centre with p legs of two vertices and one of three for all p ≥ 3, where Proposition 3 needs p ≥ 6.
+For k = 0 this gives h ≤ 2. In a tree of diameter 4 the centre is adjacent to its whole opposite class, so *a tree of diameter 4 has an α-labelling exactly when it is a caterpillar*. This is **Classical**: stated by Rosa ([R], Theorems 2 and 3, the second without proof); first printed proof [HKR], Theorem 4.1. The part "only caterpillars" is machine-checked **[L]**, from Proposition 3. For k > 0 we did not find the bound in the literature we could read (light search). It is not comparable with Theorem 2.3 of [SL]. That theorem excludes a centre with p legs of two vertices and one of three for all p ≥ 3, where Proposition 3 needs p ≥ 6.
 
 ## 4. Maximum degree 3
 
 From here on all degrees are at most 3 and v has degree 1 or 2. Let **B(v)** be the set of positions that *balance allows*: those t for which the two classes can be given positions with p(v) = t and Σ(deg−1)x = 0. Always D(v) ⊆ B(v). How far is this from equality?
 
-**Lemma 4 (Proved).** *Let v be a leaf with neighbour c, n ≥ 2. Then 0 ∈ D_T(v) if and only if 0 ∈ D_{T−v}(c).*
+**Lemma 4 (Proved) [L].** *Let v be a leaf with neighbour c, n ≥ 2. Then 0 ∈ D_T(v) if and only if 0 ∈ D_{T−v}(c).*
 
 *Proof.* If p(v) = 0, the edge with sum 0 joins the two vertices of position 0, so it is vc and p(c) = 0. Delete v and lower all positions in its class by 1. All other sums drop by 1 and become 0, …, n−3. The converse is the joining rule with X = {v}. ∎
 
@@ -123,7 +132,7 @@ So a leaf v whose neighbour cannot take position 0 in T−v misses both end posi
 
 **Proposition 5 (Proved).** *Here B(r) = {0, 2, 4, 6, 8, 10, 12} and D(r) = {0, 4, 6, 8, 12}.*
 
-**Lemma 6 (Proved).** *In an α-labelling let the positions 0, …, k−1 of one class be held by leaves, where k is less than the size of that class. Then the vertex at position 0 of the other class is adjacent to the vertices at positions 0, …, k.*
+**Lemma 6 (Proved).** *In an α-labelling of a tree on n ≥ 2 vertices let the positions 0, …, k−1 of one class be held by leaves, where k is less than the size of that class. Then the vertex at position 0 of the other class is adjacent to the vertices at positions 0, …, k.*
 
 *Proof.* We show for s = 0, …, k that the edge with sum s joins position s of the first class to position 0 of the other. For s = 0 this is clear. Let it hold below s. The edge with sum s has its end in the first class at some position i ≤ s. If i < s, that vertex is a leaf whose only edge has sum i ≠ s. So i = s. ∎
 
@@ -143,9 +152,9 @@ We name no N: "N = 19" was a guess of ours from the first three columns of the t
 
 **Relation to Question 6.2.1 of [BCMRS].** They ask whether, for maximum degree 3 and at least 15 vertices, a tree has no α-labelling exactly when it has the parity property. Their complete search to 36 vertices says yes in that range.
 
-**Proposition 7 (Argued in this form).** *Let T have maximum degree at most 3. Then the classes can be given positions with Σ(deg−1)x = 0 if and only if T does not have the parity property.*
+**Proposition 7 (Proved).** *Let T have maximum degree at most 3. Then the classes can be given positions with Σ(deg−1)x = 0 if and only if T does not have the parity property.*
 
-**Corollary 8 (Argued).** *If the Conjecture holds from N on, then for every tree with n ≥ max(N, 8) vertices and maximum degree at most 3: T has no α-labelling exactly when it has the parity property.*
+**Corollary 8 (Argued;** one referee, no gap**).** *If the Conjecture holds from N on, then for every tree with n ≥ max(N, 8) vertices and maximum degree at most 3: T has no α-labelling exactly when it has the parity property.*
 
 The proofs are in [question_621.md](question_621.md). In short: an exchange of two neighbours changes Σ(deg−1)x by at most 2 and reversal changes its sign, so 0 is reached unless parity forbids it. A vertex on a position that balance allows then gives an α-labelling by the Conjecture.[^5]
 
@@ -153,19 +162,23 @@ Together with their data, a proof of the Conjecture for any N ≤ 37 would answe
 
 ## 5. What we do not know
 
-* **Whether Theorem J is known.** We did not find it, or Corollary V for arbitrary branches, in any of eight papers where it might be: [KTR], [CLY], [BCMRS], [SL], [R], [HKR], Rosa and Širáň 1995 and Kotzig 1984.[^6] [HKR] joins two trees by identifying two vertices of label 0 (Lemma 2.1, p. 32), never by an edge, and has no notion of depth. The theorem takes three lines once the depth set is at hand, so it may still be written down somewhere.
-* **What Kotzig 1973 [K] contains.** The depth set comes from that paper, which we know only through [S]. Of the papers we have not read it is the likeliest place for Theorem J or Lemma 4.
+* **Whether Theorem J is known.** Theorem J, and Corollary V for arbitrary branches, are not found in these six papers, each read through: Kotzig 1973 [K], Rosa 1977 [R2], Huang, Kotzig and Rosa 1982 [HKR], Flandrin, Fournier and Germa 1983 [FFG], Kotzig 1984 [K2], Cattell 2007 [Cat]. We did not find them in [KTR], [CLY], [BCMRS], [SL], [R] or [RS] either.[^6] Closest are [K], which joins two graphs at one common depth and says nothing on the depth set of the result, and [Cat], which works out the depth sets for paths. [HKR] joins two trees by identifying two vertices of label 0 (Lemma 2.1, p. 32), never by an edge. The theorem takes three lines once the depth set is at hand, so it may still be written down somewhere else.
 * For Corollary V we found instances of the method (one is the proof for banana trees in [CLY]; bare paths with fast-growing lengths are in Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295)).
 * Whether the Conjecture holds; whether anything like it holds for maximum degree 4; what happens for v of degree 3, which we did not tabulate.
 
 ## References
 
 * [BCMRS] G. Brinkmann, S. Crevals, H. Mélot, L. Rylands, E. Steffen, α-labelings and the structure of trees with nonzero α-deficit, *DMTCS* 14:1 (2012) 159–174, [link](https://dmtcs.episciences.org/569).
+* [Cat] Cattell, Graceful labellings of paths, *Discrete Math.* 307 (2007) 3161–3176.
 * [CLY] Chen, Lu, Yeh, Operations of interlaced trees and graceful trees, *Southeast Asian Bull. Math.* (1997) 337–348.
+* [FFG] Flandrin, Fournier, Germa, Numérotations gracieuses des chemins, *Ars Combin.* 16 (1983) 149–181.
 * [HKR] C. Huang, A. Kotzig, A. Rosa, Further results on tree labellings, *Utilitas Math.* 21C (1982) 31–48.
-* [K] A. Kotzig, On certain vertex-valuations of finite graphs, *Utilitas Math.* 4 (1973) 261–290. **Not read; quoted from [S].**
+* [K] A. Kotzig, On certain vertex-valuations of finite graphs, *Utilitas Math.* 4 (1973) 261–290.
+* [K2] A. Kotzig, Recent results and open problems in graceful graphs, *Congr. Numer.* 44 (1984) 197–219.
 * [KTR] K. M. Koh, T. Tan, D. G. Rogers, Interlaced trees: a class of graceful trees, in *Combinatorial Mathematics VI*, Springer LNM 748 (1979) 65–78.
 * [R] A. Rosa, On certain valuations of the vertices of a graph, in *Theory of Graphs* (Rome 1966), 1967, 349–355.
+* [R2] A. Rosa, Labeling snakes, *Ars Combin.* 3 (1977) 67–74.
+* [RS] Rosa, Širáň, Bipartite labelings of trees and the gracesize, *J. Graph Theory* 19 (1995) 201–215.
 * [S] M. Superdock, [arXiv:1403.1564](https://arxiv.org/abs/1403.1564).
 * [SL] Shiue, Lu, Trees which admit no α-labelings, *Ars Combin.* 103 (2012) 453–463.
 
@@ -173,5 +186,6 @@ Together with their data, a proof of the Conjecture for any N ≤ 37 would answe
 [^2]: As a check on the text, the statements of §3 and Lemma 6 were tested on all 602,057 α-labellings of trees on 2 to 14 vertices (same command, first line of output). Labellings are counted as in (1), with an ordered pair of classes and vertices of the tree not named.
 [^3]: `tools/meet/referee/work_slots_B/slotsets.cpp` (`slotsets n 3`, all labellings) and `tools/meet/referee/work_slots_A/all.cpp` (`all n n 3 need`, tree by tree; then `leftovers.sh`). At 21 vertices the first program ran a sample of the labellings, and a constraint solver (`finish.py`) settled every position still open. For this note the first was run again at 16 to 20 vertices and the second at 16 to 21 (9 minutes at 21), with the same numbers.
 [^4]: `python3 check/nineteen.py` lists all α-labellings of this tree by the position of r. Up to the symmetries of the tree there are 298, 0, 672, 1645, 672, 0, 298 for positions 0, 2, …, 12, and none for odd positions.
-[^5]: As a check on the statement: `python3 check/parity.py 16` compares both sides for all 2,748 pairs of degree data with classes of at most 16 vertices, no disagreement. A longer argument and a larger check are in `tools/meet/referee/slots_B.md`, Part 3, and `three_C.md`.
-[^6]: J. Graph Theory 19 (1995) 201–215; Congr. Numer. 44 (1984) 197–219. The eight papers were read by several readers, some from imperfect scans: `tools/meet/FINDINGS.md`, rows 181, 184, 187, 189, 190, 197, 204, and `notes/papers_read_5.md`.
+[^5]: As a check on the statement: `python3 check/parity.py 16` compares both sides for all 2,748 pairs of degree data with classes of at most 16 vertices, no disagreement. The second reader's proof and check are in `notes/proofs/backlog_23dec.md`, §7.
+[^6]: Read by several readers, some from imperfect scans: `tools/meet/FINDINGS.md`, rows 181, 184, 187, 189, 190, 197, 204, 206, 212, 215, 221, and `notes/papers_read_5.md`.
+[^7]: `python3 check/paths.py 13` lists every vertex of a path whose depth set is not full, to 13 vertices; to 17 vertices `tools/meet/referee/work_lean_statements/paths.cpp`. That no other positions occur at the two centres is also a Lean theorem (`path5_depth`, `path9_depth` in `lean/Graceful/Failures.lean`). The printed theorem was compared with the text of the paper (`tools/meet/FINDINGS.md`, rows 208 and 218).
