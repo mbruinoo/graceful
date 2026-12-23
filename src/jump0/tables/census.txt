@@ -1,0 +1,46 @@
+n 4 cap 99 minv 1 | labellings 4 rooted 4 trees 2 | jumps mean 1.50 min 1 max 2, none 0 | components 1 largest 4 (100.0000%), rooted trees in it 4 | ecc(star) 3 | diameter 3
+n 4 cap 3 minv 1 | labellings 4 rooted 4 trees 2 | jumps mean 1.50 min 1 max 2, none 0 | components 1 largest 4 (100.0000%), rooted trees in it 4 | ecc(star) 3 | diameter 3
+n 5 cap 99 minv 1 | labellings 12 rooted 9 trees 3 | jumps mean 2.67 min 2 max 4, none 0 | components 1 largest 12 (100.0000%), rooted trees in it 9 | ecc(star) 6 | diameter 6
+n 5 cap 3 minv 1 | labellings 10 rooted 7 trees 2 | jumps mean 2.40 min 1 max 4, none 0 | components 1 largest 10 (100.0000%), rooted trees in it 7 | ecc(star) 999 | diameter 6
+n 6 cap 99 minv 1 | labellings 40 rooted 19 trees 6 | jumps mean 4.00 min 2 max 7, none 0 | components 1 largest 40 (100.0000%), rooted trees in it 19 | ecc(star) 7 | diameter 7
+n 6 cap 3 minv 1 | labellings 32 rooted 13 trees 4 | jumps mean 4.00 min 2 max 7, none 0 | components 1 largest 32 (100.0000%), rooted trees in it 13 | ecc(star) 999 | diameter 7
+n 7 cap 99 minv 1 | labellings 164 rooted 47 trees 11 | jumps mean 5.15 min 2 max 10, none 0 | components 1 largest 164 (100.0000%), rooted trees in it 47 | ecc(star) 9 | diameter 9
+n 7 cap 3 minv 1 | labellings 116 rooted 28 trees 6 | jumps mean 4.79 min 1 max 10, none 0 | components 1 largest 116 (100.0000%), rooted trees in it 28 | ecc(star) 999 | diameter 9
+n 8 cap 99 minv 1 | labellings 752 rooted 112 trees 23 | jumps mean 6.40 min 3 max 14, none 0 | components 1 largest 752 (100.0000%), rooted trees in it 112 | ecc(star) 12 | diameter 12
+n 8 cap 3 minv 1 | labellings 472 rooted 59 trees 11 | jumps mean 5.70 min 1 max 14, none 0 | components 1 largest 472 (100.0000%), rooted trees in it 59 | ecc(star) 999 | diameter 12
+n 9 cap 99 minv 1 | labellings 4020 rooted 283 trees 47 | jumps mean 7.88 min 3 max 19, none 0 | components 1 largest 4020 (100.0000%), rooted trees in it 283 | ecc(star) 12 | diameter 14
+n 9 cap 3 minv 1 | labellings 2158 rooted 126 trees 18 | jumps mean 6.77 min 0 max 19, none 2 | components 3 largest 2156 (99.9073%), rooted trees in it 126 | ecc(star) 999 | diameter 13
+   sizes: 2156x1 1x2
+n 10 cap 99 minv 1 | labellings 23576 rooted 715 trees 106 | jumps mean 9.30 min 2 max 24, none 0 | components 1 largest 23576 (100.0000%), rooted trees in it 715 | ecc(star) 15 | diameter 17
+n 10 cap 3 minv 1 | labellings 10882 rooted 274 trees 37 | jumps mean 7.94 min 1 max 24, none 0 | components 1 largest 10882 (100.0000%), rooted trees in it 274 | ecc(star) 999 | diameter 19
+n 6 cap 99 minv 3 | labellings 12 rooted 5 trees 5 | jumps mean 1.67 min 1 max 3, none 0 | components 4 largest 6 (50.0000%), rooted trees in it 4 | ecc(star) 3 | diameter 3
+   sizes: 6x1 2x3
+n 7 cap 99 minv 3 | labellings 60 rooted 12 trees 10 | jumps mean 3.33 min 1 max 7, none 0 | components 5 largest 52 (86.6667%), rooted trees in it 12 | ecc(star) 9 | diameter 11
+   sizes: 52x1 2x4
+n 8 cap 99 minv 3 | labellings 302 rooted 30 trees 22 | jumps mean 4.63 min 1 max 11, none 0 | components 5 largest 280 (92.7152%), rooted trees in it 30 | ecc(star) 9 | diameter 14
+   sizes: 280x1 8x1 6x1 4x2
+n 9 cap 99 minv 3 | labellings 1818 rooted 75 trees 46 | jumps mean 6.19 min 1 max 15, none 0 | components 4 largest 1802 (99.1199%), rooted trees in it 75 | ecc(star) 12 | diameter 18
+   sizes: 1802x1 8x1 4x2
+n 10 cap 99 minv 3 | labellings 11364 rooted 194 trees 105 | jumps mean 7.67 min 1 max 21, none 0 | components 4 largest 11316 (99.5776%), rooted trees in it 194 | ecc(star) 16 | diameter 22
+   sizes: 11316x1 24x1 16x1 8x1
+n 5 cap 4 minv 1 | labellings 12 rooted 9 trees 3 | jumps mean 2.67 min 2 max 4, none 0 | components 1 largest 12 (100.0000%), rooted trees in it 9 | ecc(star) 6 | diameter 6
+n 6 cap 4 minv 1 | labellings 38 rooted 17 trees 5 | jumps mean 4.00 min 1 max 7, none 0 | components 1 largest 38 (100.0000%), rooted trees in it 17 | ecc(star) 999 | diameter 7
+n 7 cap 4 minv 1 | labellings 154 rooted 41 trees 9 | jumps mean 5.12 min 2 max 10, none 0 | components 1 largest 154 (100.0000%), rooted trees in it 41 | ecc(star) 999 | diameter 9
+n 8 cap 4 minv 1 | labellings 690 rooted 94 trees 18 | jumps mean 6.36 min 2 max 14, none 0 | components 1 largest 690 (100.0000%), rooted trees in it 94 | ecc(star) 999 | diameter 12
+n 7 cap 3 minv 3 | labellings 38 rooted 6 trees 5 | jumps mean 2.11 min 0 max 5, none 2 | components 11 largest 12 (31.5789%), rooted trees in it 4 | ecc(star) 999 | diameter 4
+n 8 cap 3 minv 3 | labellings 180 rooted 14 trees 10 | jumps mean 3.36 min 0 max 8, none 2 | components 21 largest 53 (29.4444%), rooted trees in it 12 | ecc(star) 999 | diameter 10
+n 9 cap 3 minv 3 | labellings 932 rooted 29 trees 17 | jumps mean 4.37 min 0 max 12, none 5 | components 36 largest 242 (25.9657%), rooted trees in it 27 | ecc(star) 999 | diameter 10
+n 9 cap 4 minv 1 | labellings 3570 rooted 227 trees 35 | jumps mean 7.75 min 2 max 19, none 0 | components 1 largest 3570 (100.0000%), rooted trees in it 227 | ecc(star) 999 | diameter 13
+n 10 cap 3 minv 3 | labellings 5155 rooted 68 trees 36 | jumps mean 5.77 min 0 max 17, none 8 | components 57 largest 1237 (23.9961%), rooted trees in it 67 | ecc(star) 999 | diameter 12
+n 10 cap 4 minv 1 | labellings 20320 rooted 547 trees 75 | jumps mean 9.13 min 1 max 24, none 0 | components 1 largest 20320 (100.0000%), rooted trees in it 547 | ecc(star) 999 | diameter 16
+n 11 cap 3 minv 3 | labellings 30464 rooted 147 trees 65 | jumps mean 6.96 min 0 max 22, none 11 | components 105 largest 6688 (21.9538%), rooted trees in it 145 | ecc(star) 999 | diameter 15
+n 11 cap 4 minv 1 | labellings 128750 rooted 1345 trees 159 | jumps mean 10.68 min 2 max 30, none 0 | components 1 largest 128750 (100.0000%), rooted trees in it 1345 | ecc(star) 999 | diameter 17 .. 20
+n 11 cap 99 minv 1 | labellings 155632 rooted 1837 trees 235 | jumps mean 10.95 min 3 max 30, none 0 | components 1 largest 155632 (100.0000%), rooted trees in it 1837 | ecc(star) 17 | diameter 17 .. 20
+n 11 cap 99 minv 3 | labellings 80838 rooted 501 trees 234 | jumps mean 9.36 min 1 max 27, none 0 | components 7 largest 80796 (99.9480%), rooted trees in it 501 | ecc(star) 17 | diameter 22
+n 12 cap 3 minv 1 | labellings 358880 rooted 1319 trees 135 | jumps mean 10.36 min 0 max 37, none 4 | components 5 largest 358876 (99.9989%), rooted trees in it 1319 | ecc(star) 999 | diameter 21 .. 24
+n 12 cap 3 minv 3 | labellings 194318 rooted 337 trees 134 | jumps mean 8.32 min 0 max 28, none 24 | components 176 largest 39889 (20.5277%), rooted trees in it 337 | ecc(star) 999 | diameter 15
+n 12 cap 4 minv 1 | labellings 884760 rooted 3324 trees 355 | jumps mean 12.25 min 2 max 37, none 0 | components 1 largest 884760 (100.0000%), rooted trees in it 3324 | ecc(star) 999 | diameter 19 .. 24
+n 12 cap 99 minv 1 | labellings 1112032 rooted 4757 trees 551 | jumps mean 12.56 min 2 max 37, none 0 | components 1 largest 1112032 (100.0000%), rooted trees in it 4757 | ecc(star) 19 | diameter 20 .. 30
+n 12 cap 99 minv 3 | labellings 603798 rooted 1317 trees 550 | jumps mean 11.02 min 2 max 33, none 0 | components 9 largest 603696 (99.9831%), rooted trees in it 1317 | ecc(star) 20 | diameter 25 .. 30
+n 13 cap 3 minv 1 | labellings 2320258 rooted 2935 trees 265 | jumps mean 11.63 min 0 max 44, none 12 | components 21 largest 2320226 (99.9986%), rooted trees in it 2935 | ecc(star) 999 | diameter 21 .. 28
+n 13 cap 3 minv 3 | labellings 1321365 rooted 757 trees 264 | jumps mean 9.65 min 0 max 35, none 59 | components 344 largest 254967 (19.2957%), rooted trees in it 753 | ecc(star) 999 | diameter 20

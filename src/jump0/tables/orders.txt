@@ -1,0 +1,203 @@
+n 6: 40 labellings, 40 of caterpillars
+  jumps to a caterpillar: 0:100.00% | a worst one: 0-5 1-5 2-5 3-5 4-5  tree ((()()()()))
+  jumps to a staircase: 0:40.00% 1:40.00% 2:15.00% 3:5.00% | a worst one: 0-5 1-5 0-3 0-2 4-5  tree ((()())()())
+  jumps to a spider with centre v: 0:50.00% 1:37.50% 2:10.00% 3:2.50% | a worst one: 0-5 1-5 2-5 3-5 4-5  tree ((()()()()))
+  jumps to the star at v: 0:2.50% 1:5.00% 2:5.00% 3:10.00% 4:25.00% 5:32.50% 6:17.50% 7:2.50% | a worst one: 0-5 1-5 2-5 3-5 4-5  tree ((()()()()))
+  F0  more edges at v  stuck      0 of 0 (0.00%)
+  F1  smaller sum of distances from v  stuck      0 of 0 (0.00%)
+  F2  larger sum of all distances (towards a path)  stuck      0 of 0 (0.00%)
+  F3  smaller sum of all distances (towards a star)  stuck      0 of 0 (0.00%)
+  F4  more leaves  stuck      0 of 0 (0.00%)
+  F5  fewer leaves  stuck      0 of 0 (0.00%)
+  F6  longer longest path  stuck      0 of 0 (0.00%)
+  F7  fewer nodes off the best spine  stuck      0 of 0 (0.00%)
+  F8  fewer nodes off spine, then longer spine  stuck      0 of 0 (0.00%)
+  F9  fewer crossings of arcs  stuck      0 of 0 (0.00%)
+  F10 smaller sum of left ends  stuck      0 of 0 (0.00%)
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck      0 of 0 (0.00%)
+  F12 more long arcs in a staircase  stuck      0 of 0 (0.00%)
+  F13 staircase, then fewer crossings  stuck      0 of 0 (0.00%)
+  F14 staircase, then more edges at v  stuck      0 of 0 (0.00%)
+  F15 more long arcs joined to the longer ones (towards growth)  stuck      0 of 0 (0.00%)
+  F16 growth, then more edges at v  stuck      0 of 0 (0.00%)
+  F17 fewer slots before the first one not on v (more)  stuck      0 of 0 (0.00%)
+  F18 larger sum of squared degrees  stuck      0 of 0 (0.00%)
+  F19 fewer nodes off the best spine, then fewer crossings  stuck      0 of 0 (0.00%)
+  F20 fewer nodes off spine, then more sum of distances  stuck      0 of 0 (0.00%)
+  F21 fewer crossings, then more edges at v  stuck      0 of 0 (0.00%)
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:19 of 19
+  rooted trees reached from any staircase moving only the k shortest edges: 1:16 2:19 of 19
+n 7: 164 labellings, 154 of caterpillars
+  jumps to a caterpillar: 0:93.90% 1:6.10% | a worst one: 0-6 1-6 0-4 2-5 1-3 5-6  tree (((())(()))())
+  jumps to a staircase: 0:19.51% 1:34.15% 2:26.83% 3:14.63% 4:4.88% | a worst one: 0-6 1-6 0-4 0-3 0-2 5-6  tree ((()())()()())
+  jumps to a spider with centre v: 0:31.10% 1:43.29% 2:20.12% 3:4.88% 4:0.61% | a worst one: 0-6 1-6 2-6 3-6 4-6 5-6  tree ((()()()()()))
+  jumps to the star at v: 0:0.61% 1:1.83% 2:3.05% 3:5.49% 4:11.59% 5:20.12% 6:28.05% 7:20.12% 8:7.93% 9:1.22% | a worst one: 0-6 1-6 2-6 3-6 4-6 5-6  tree ((()()()()()))
+  F0  more edges at v  stuck      6 of 10 (60.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F1  smaller sum of distances from v  stuck      6 of 10 (60.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F2  larger sum of all distances (towards a path)  stuck      0 of 10 (0.00%)
+  F3  smaller sum of all distances (towards a star)  stuck      2 of 10 (20.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F4  more leaves  stuck      2 of 10 (20.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F5  fewer leaves  stuck      2 of 10 (20.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F6  longer longest path  stuck      0 of 10 (0.00%)
+  F7  fewer nodes off the best spine  stuck      0 of 10 (0.00%)
+  F8  fewer nodes off spine, then longer spine  stuck      0 of 10 (0.00%)
+  F9  fewer crossings of arcs  stuck      4 of 10 (40.00%)  first: 0-6 0-5 2-6 0-3 1-3 4-5
+  F10 smaller sum of left ends  stuck      0 of 10 (0.00%)
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck      6 of 10 (60.00%)  first: 0-6 0-5 2-6 0-3 1-3 4-5
+  F12 more long arcs in a staircase  stuck      6 of 10 (60.00%)  first: 0-6 0-5 2-6 0-3 1-3 4-5
+  F13 staircase, then fewer crossings  stuck      4 of 10 (40.00%)  first: 0-6 0-5 2-6 0-3 1-3 4-5
+  F14 staircase, then more edges at v  stuck      5 of 10 (50.00%)  first: 0-6 0-5 2-6 0-3 1-3 4-5
+  F15 more long arcs joined to the longer ones (towards growth)  stuck     10 of 10 (100.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F16 growth, then more edges at v  stuck      6 of 10 (60.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F17 fewer slots before the first one not on v (more)  stuck      7 of 10 (70.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F18 larger sum of squared degrees  stuck      2 of 10 (20.00%)  first: 0-6 0-5 1-5 0-3 4-6 2-3
+  F19 fewer nodes off the best spine, then fewer crossings  stuck      0 of 10 (0.00%)
+  F20 fewer nodes off spine, then more sum of distances  stuck      0 of 10 (0.00%)
+  F21 fewer crossings, then more edges at v  stuck      3 of 10 (30.00%)  first: 0-6 0-5 2-6 0-3 1-3 4-5
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:24 5:47 of 47
+  rooted trees reached from any staircase moving only the k shortest edges: 1:32 2:41 3:46 4:47 of 47
+n 8: 752 labellings, 652 of caterpillars
+  jumps to a caterpillar: 0:86.70% 1:13.03% 2:0.27% | a worst one: 0-7 1-7 2-7 1-5 0-3 2-4 6-7  tree (((())(())())())
+  jumps to a staircase: 0:8.51% 1:22.34% 2:29.26% 3:27.66% 4:9.84% 5:1.86% 6:0.53% | a worst one: 0-7 1-7 0-5 3-7 4-7 0-2 6-7  tree ((()()()())()())
+  jumps to a spider with centre v: 0:20.08% 1:36.17% 2:26.99% 3:11.97% 4:3.99% 5:0.66% 6:0.13% | a worst one: 0-7 1-7 2-7 3-7 4-7 5-7 6-7  tree ((()()()()()()))
+  jumps to the star at v: 0:0.13% 1:0.40% 2:0.66% 3:1.20% 4:3.19% 5:8.64% 6:19.02% 7:26.99% 8:23.54% 9:11.57% 10:3.19% 11:1.20% 12:0.27% | a worst one: 0-7 1-7 0-5 3-7 4-7 0-2 6-7  tree ((()()()())()())
+  F0  more edges at v  stuck     40 of 100 (40.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F1  smaller sum of distances from v  stuck     29 of 100 (29.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F2  larger sum of all distances (towards a path)  stuck      0 of 100 (0.00%)
+  F3  smaller sum of all distances (towards a star)  stuck     24 of 100 (24.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F4  more leaves  stuck     26 of 100 (26.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F5  fewer leaves  stuck     26 of 100 (26.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F6  longer longest path  stuck      0 of 100 (0.00%)
+  F7  fewer nodes off the best spine  stuck      2 of 100 (2.00%)  first: 0-7 0-6 0-5 2-6 4-7 3-5 0-1
+  F8  fewer nodes off spine, then longer spine  stuck      0 of 100 (0.00%)
+  F9  fewer crossings of arcs  stuck     28 of 100 (28.00%)  first: 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F10 smaller sum of left ends  stuck      2 of 100 (2.00%)  first: 0-7 0-6 2-7 0-4 0-3 1-3 4-5
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck     16 of 100 (16.00%)  first: 0-7 0-6 0-5 1-5 4-7 0-2 2-3
+  F12 more long arcs in a staircase  stuck     56 of 100 (56.00%)  first: 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F13 staircase, then fewer crossings  stuck     22 of 100 (22.00%)  first: 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F14 staircase, then more edges at v  stuck     32 of 100 (32.00%)  first: 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F15 more long arcs joined to the longer ones (towards growth)  stuck     78 of 100 (78.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F16 growth, then more edges at v  stuck     35 of 100 (35.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F17 fewer slots before the first one not on v (more)  stuck     64 of 100 (64.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F18 larger sum of squared degrees  stuck     22 of 100 (22.00%)  first: 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F19 fewer nodes off the best spine, then fewer crossings  stuck      0 of 100 (0.00%)
+  F20 fewer nodes off spine, then more sum of distances  stuck      0 of 100 (0.00%)
+  F21 fewer crossings, then more edges at v  stuck     20 of 100 (20.00%)  first: 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:27 5:65 6:112 of 112
+  rooted trees reached from any staircase moving only the k shortest edges: 1:64 2:85 3:108 4:112 of 112
+n 9: 4020 labellings, 3004 of caterpillars
+  jumps to a caterpillar: 0:74.73% 1:24.48% 2:0.80% | a worst one: 0-8 1-8 2-8 3-8 2-6 1-4 3-5 7-8  tree (((())(())(())()))
+  jumps to a staircase: 0:3.18% 1:11.74% 2:21.64% 3:32.09% 4:23.83% 5:6.42% 6:1.00% 7:0.10% | a worst one: 0-8 1-8 0-6 0-5 4-8 0-3 0-2 7-8  tree ((()()())()()()())
+  jumps to a spider with centre v: 0:13.53% 1:33.08% 2:31.44% 3:16.79% 4:4.18% 5:0.80% 6:0.15% 7:0.02% | a worst one: 0-8 1-8 2-8 3-8 4-8 5-8 6-8 7-8  tree ((()()()()()()()))
+  jumps to the star at v: 0:0.02% 1:0.10% 2:0.20% 3:0.35% 4:0.85% 5:2.79% 6:7.59% 7:15.42% 8:24.40% 9:26.17% 10:17.01% 11:4.68% 12:0.42% | a worst one: 0-8 1-8 2-8 3-8 2-6 5-8 4-6 7-8  tree ((((()))()()()()))
+  F0  more edges at v  stuck    284 of 1016 (27.95%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F1  smaller sum of distances from v  stuck    172 of 1016 (16.93%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F2  larger sum of all distances (towards a path)  stuck     10 of 1016 (0.98%)  first: 0-8 0-7 0-6 1-6 3-7 5-8 2-4 1-2
+  F3  smaller sum of all distances (towards a star)  stuck    150 of 1016 (14.76%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F4  more leaves  stuck    226 of 1016 (22.24%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F5  fewer leaves  stuck    168 of 1016 (16.54%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F6  longer longest path  stuck     16 of 1016 (1.57%)  first: 0-8 0-7 0-6 1-6 3-7 5-8 2-4 1-2
+  F7  fewer nodes off the best spine  stuck     10 of 1016 (0.98%)  first: 0-8 0-7 0-6 0-5 2-6 4-7 3-5 0-1
+  F8  fewer nodes off spine, then longer spine  stuck      2 of 1016 (0.20%)  first: 0-8 0-7 2-8 0-5 2-6 4-7 3-5 0-1
+  F9  fewer crossings of arcs  stuck    166 of 1016 (16.34%)  first: 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F10 smaller sum of left ends  stuck     24 of 1016 (2.36%)  first: 0-8 0-7 0-6 2-7 0-4 0-3 1-3 4-5
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck    162 of 1016 (15.94%)  first: 0-8 0-7 0-6 0-5 1-5 4-7 0-2 2-3
+  F12 more long arcs in a staircase  stuck    574 of 1016 (56.50%)  first: 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F13 staircase, then fewer crossings  stuck    118 of 1016 (11.61%)  first: 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F14 staircase, then more edges at v  stuck    228 of 1016 (22.44%)  first: 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F15 more long arcs joined to the longer ones (towards growth)  stuck    706 of 1016 (69.49%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F16 growth, then more edges at v  stuck    247 of 1016 (24.31%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F17 fewer slots before the first one not on v (more)  stuck    653 of 1016 (64.27%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F18 larger sum of squared degrees  stuck    132 of 1016 (12.99%)  first: 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F19 fewer nodes off the best spine, then fewer crossings  stuck      0 of 1016 (0.00%)
+  F20 fewer nodes off spine, then more sum of distances  stuck      0 of 1016 (0.00%)
+  F21 fewer crossings, then more edges at v  stuck    116 of 1016 (11.42%)  first: 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:27 5:70 6:162 7:283 of 283
+  rooted trees reached from any staircase moving only the k shortest edges: 1:128 2:173 3:247 4:281 5:283 of 283
+n 10: 23576 labellings, 14760 of caterpillars
+  jumps to a caterpillar: 0:62.61% 1:35.27% 2:2.12% | a worst one: 0-9 1-9 2-9 3-9 0-5 2-6 1-4 7-9 8-9  tree (((())(())()()())())
+  jumps to a staircase: 0:1.09% 1:5.33% 2:13.11% 3:26.75% 4:34.29% 5:16.15% 6:2.88% 7:0.32% 8:0.08% | a worst one: 0-9 1-9 0-7 3-9 4-9 5-9 6-9 0-2 8-9  tree ((()()()()()())()())
+  jumps to a spider with centre v: 0:8.34% 1:27.65% 2:32.83% 3:21.01% 4:7.99% 5:1.85% 6:0.28% 7:0.05% 8:0.01% | a worst one: 0-9 1-9 0-7 3-9 4-9 5-9 6-9 0-2 8-9  tree ((()()()()()())()())
+  jumps to the star at v: 0:0.00% 1:0.02% 2:0.04% 3:0.08% 4:0.19% 5:0.67% 6:2.27% 7:6.30% 8:14.22% 9:23.32% 10:26.51% 11:18.85% 12:6.54% 13:0.89% 14:0.08% 15:0.00% | a worst one: 0-9 1-9 0-7 3-9 4-9 5-9 6-9 0-2 8-9  tree ((()()()()()())()())
+  F0  more edges at v  stuck   2417 of 8816 (27.42%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F1  smaller sum of distances from v  stuck   1124 of 8816 (12.75%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F2  larger sum of all distances (towards a path)  stuck     44 of 8816 (0.50%)  first: 0-9 0-8 0-7 1-7 3-8 5-9 1-4 4-6 2-3
+  F3  smaller sum of all distances (towards a star)  stuck    954 of 8816 (10.82%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F4  more leaves  stuck   1794 of 8816 (20.35%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F5  fewer leaves  stuck   1126 of 8816 (12.77%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F6  longer longest path  stuck    166 of 8816 (1.88%)  first: 0-9 0-8 0-7 0-6 1-6 3-7 5-8 2-4 1-2
+  F7  fewer nodes off the best spine  stuck    120 of 8816 (1.36%)  first: 0-9 0-8 0-7 0-6 0-5 2-6 4-7 3-5 0-1
+  F8  fewer nodes off spine, then longer spine  stuck     12 of 8816 (0.14%)  first: 0-9 0-8 0-7 2-8 0-5 2-6 4-7 3-5 0-1
+  F9  fewer crossings of arcs  stuck   1022 of 8816 (11.59%)  first: 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F10 smaller sum of left ends  stuck    147 of 8816 (1.67%)  first: 0-9 0-8 0-7 0-6 2-7 0-4 0-3 1-3 4-5
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck    414 of 8816 (4.70%)  first: 0-9 0-8 0-7 0-6 1-6 0-4 5-8 0-2 2-3
+  F12 more long arcs in a staircase  stuck   5074 of 8816 (57.55%)  first: 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F13 staircase, then fewer crossings  stuck    778 of 8816 (8.82%)  first: 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F14 staircase, then more edges at v  stuck   1986 of 8816 (22.53%)  first: 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F15 more long arcs joined to the longer ones (towards growth)  stuck   5360 of 8816 (60.80%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F16 growth, then more edges at v  stuck   2024 of 8816 (22.96%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F17 fewer slots before the first one not on v (more)  stuck   5589 of 8816 (63.40%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F18 larger sum of squared degrees  stuck    988 of 8816 (11.21%)  first: 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F19 fewer nodes off the best spine, then fewer crossings  stuck     20 of 8816 (0.23%)  first: 0-9 0-8 0-7 2-8 4-9 3-7 3-6 5-7 0-1
+  F20 fewer nodes off spine, then more sum of distances  stuck      0 of 8816 (0.00%)
+  F21 fewer crossings, then more edges at v  stuck    693 of 8816 (7.86%)  first: 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:27 5:71 6:188 7:429 8:715 of 715
+  rooted trees reached from any staircase moving only the k shortest edges: 1:256 2:349 3:539 4:690 5:708 6:715 of 715
+n 11: 155632 labellings, 78380 of caterpillars
+  jumps to a caterpillar: 0:50.36% 1:44.64% 2:4.93% 3:0.06% | a worst one: 0-10 1-10 2-10 1-8 0-6 2-7 0-4 6-9 3-5 5-6  tree (((())(()))((())())())
+  jumps to a staircase: 0:0.33% 1:2.07% 2:6.48% 3:16.91% 4:31.88% 5:30.08% 6:10.68% 7:1.46% 8:0.11% | a worst one: 0-10 1-10 0-8 3-10 0-6 0-5 0-4 7-10 0-2 9-10  tree ((()()()())()()()()())
+  jumps to a spider with centre v: 0:5.19% 1:21.48% 2:32.22% 3:25.67% 4:11.66% 5:3.15% 6:0.55% 7:0.07% 8:0.01% 9:0.00% | a worst one: 0-10 1-10 2-10 3-10 4-10 5-10 6-10 7-10 8-10 9-10  tree ((()()()()()()()()()))
+  jumps to the star at v: 0:0.00% 1:0.00% 2:0.01% 3:0.02% 4:0.05% 5:0.17% 6:0.58% 7:1.84% 8:5.15% 9:11.83% 10:20.88% 11:25.88% 12:21.09% 13:10.11% 14:2.18% 15:0.20% 16:0.01% 17:0.00% | a worst one: 0-10 1-10 2-10 3-10 4-10 5-10 6-10 7-10 8-10 9-10  tree ((()()()()()()()()()))
+  F0  more edges at v  stuck  16456 of 77252 (21.30%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F1  smaller sum of distances from v  stuck   6552 of 77252 (8.48%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F2  larger sum of all distances (towards a path)  stuck    288 of 77252 (0.37%)  first: 0-10 0-9 0-8 0-7 1-7 3-8 5-9 3-6 2-4 1-2
+  F3  smaller sum of all distances (towards a star)  stuck   4936 of 77252 (6.39%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F4  more leaves  stuck  12494 of 77252 (16.17%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F5  fewer leaves  stuck   7774 of 77252 (10.06%)  first: 0-10 0-9 0-8 0-7 0-6 1-6 3-7 5-8 2-4 2-3
+  F6  longer longest path  stuck   1656 of 77252 (2.14%)  first: 0-10 0-9 0-8 0-7 0-6 1-6 3-7 5-8 2-4 2-3
+  F7  fewer nodes off the best spine  stuck   1556 of 77252 (2.01%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 2-6 4-7 3-5 0-1
+  F8  fewer nodes off spine, then longer spine  stuck    298 of 77252 (0.39%)  first: 0-10 0-9 0-8 0-7 2-8 4-9 3-7 2-5 4-6 0-1
+  F9  fewer crossings of arcs  stuck   5392 of 77252 (6.98%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F10 smaller sum of left ends  stuck    716 of 77252 (0.93%)  first: 0-10 0-9 0-8 0-7 0-6 2-7 0-4 0-3 1-3 4-5
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck   4308 of 77252 (5.58%)  first: 0-10 0-9 0-8 0-7 0-6 1-6 0-4 5-8 0-2 2-3
+  F12 more long arcs in a staircase  stuck  45898 of 77252 (59.41%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F13 staircase, then fewer crossings  stuck   4278 of 77252 (5.54%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F14 staircase, then more edges at v  stuck  14016 of 77252 (18.14%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F15 more long arcs joined to the longer ones (towards growth)  stuck  42498 of 77252 (55.01%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F16 growth, then more edges at v  stuck  13276 of 77252 (17.19%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F17 fewer slots before the first one not on v (more)  stuck  49015 of 77252 (63.45%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F18 larger sum of squared degrees  stuck   5412 of 77252 (7.01%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F19 fewer nodes off the best spine, then fewer crossings  stuck    180 of 77252 (0.23%)  first: 0-10 0-9 0-8 0-7 2-8 4-9 3-7 3-6 5-7 0-1
+  F20 fewer nodes off spine, then more sum of distances  stuck     38 of 77252 (0.05%)  first: 0-10 0-9 0-8 0-7 2-8 5-10 3-7 1-4 4-6 5-6
+  F21 fewer crossings, then more edges at v  stuck   3769 of 77252 (4.88%)  first: 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:27 5:71 6:192 7:488 8:1103 9:1837 of 1837
+  rooted trees reached from any staircase moving only the k shortest edges: 1:512 2:701 3:1132 4:1670 5:1816 6:1836 7:1836 8:1837 of 1837
+n 12: 1112032 labellings, 439820 of caterpillars
+  jumps to a caterpillar: 0:39.55% 1:51.30% 2:8.88% 3:0.27% | a worst one: 0-11 1-11 2-11 3-11 4-11 1-7 0-5 4-8 3-6 9-11 10-11  tree (((())(())(())()()())())
+  jumps to a staircase: 0:0.09% 1:0.72% 2:2.78% 3:8.95% 4:22.34% 5:33.74% 6:24.95% 7:5.90% 8:0.50% 9:0.03% 10:0.00% | a worst one: 0-11 1-11 0-9 3-11 4-11 1-7 6-11 1-5 8-11 0-2 10-11  tree (((()())()()()()())()())
+  jumps to a spider with centre v: 0:3.16% 1:15.41% 2:28.71% 3:28.83% 4:16.70% 5:5.74% 6:1.25% 7:0.19% 8:0.02% 9:0.00% 10:0.00% | a worst one: 0-11 1-11 2-11 3-11 4-11 5-11 6-11 7-11 8-11 9-11 10-11  tree ((()()()()()()()()()()))
+  jumps to the star at v: 0:0.00% 1:0.00% 2:0.00% 3:0.00% 4:0.01% 5:0.02% 6:0.10% 7:0.40% 8:1.37% 9:3.99% 10:9.61% 11:17.97% 12:24.66% 13:23.30% 14:13.81% 15:4.14% 16:0.56% 17:0.05% 18:0.00% 19:0.00% | a worst one: 0-11 1-11 2-11 3-11 4-11 5-11 6-11 7-11 8-11 9-11 10-11  tree ((()()()()()()()()()()))
+  F0  more edges at v  stuck 134971 of 672212 (20.08%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F1  smaller sum of distances from v  stuck  39583 of 672212 (5.89%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F2  larger sum of all distances (towards a path)  stuck   2334 of 672212 (0.35%)  first: 0-11 0-10 0-9 0-8 0-7 2-8 5-10 1-5 1-4 1-3 6-7
+  F3  smaller sum of all distances (towards a star)  stuck  30622 of 672212 (4.56%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F4  more leaves  stuck  92820 of 672212 (13.81%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F5  fewer leaves  stuck  52120 of 672212 (7.75%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 1-6 4-8 0-3 5-7 1-2
+  F6  longer longest path  stuck  14754 of 672212 (2.19%)  first: 0-11 0-10 0-9 0-8 0-7 1-7 3-8 1-5 6-9 2-4 2-3
+  F7  fewer nodes off the best spine  stuck  16596 of 672212 (2.47%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 2-6 4-7 3-5 0-1
+  F8  fewer nodes off spine, then longer spine  stuck   2936 of 672212 (0.44%)  first: 0-11 0-10 0-9 0-8 0-7 2-8 4-9 3-7 2-5 4-6 0-1
+  F9  fewer crossings of arcs  stuck  29622 of 672212 (4.41%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F10 smaller sum of left ends  stuck   3656 of 672212 (0.54%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 2-7 0-4 0-3 1-3 4-5
+  F11 sum of |left end - middle| larger (arcs pushed outwards)  stuck  11098 of 672212 (1.65%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 2-7 0-4 0-3 1-3 4-5
+  F12 more long arcs in a staircase  stuck 400012 of 672212 (59.51%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F13 staircase, then fewer crossings  stuck  23886 of 672212 (3.55%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F14 staircase, then more edges at v  stuck 115772 of 672212 (17.22%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  F15 more long arcs joined to the longer ones (towards growth)  stuck 328468 of 672212 (48.86%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F16 growth, then more edges at v  stuck 104175 of 672212 (15.50%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F17 fewer slots before the first one not on v (more)  stuck 419821 of 672212 (62.45%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F18 larger sum of squared degrees  stuck  35884 of 672212 (5.34%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 1-5 0-3 4-6 2-3
+  F19 fewer nodes off the best spine, then fewer crossings  stuck   1486 of 672212 (0.22%)  first: 0-11 0-10 0-9 0-8 0-7 2-8 4-9 3-7 3-6 5-7 0-1
+  F20 fewer nodes off spine, then more sum of distances  stuck    416 of 672212 (0.06%)  first: 0-11 0-10 0-9 0-8 2-9 4-10 6-11 1-5 3-6 5-7 1-2
+  F21 fewer crossings, then more edges at v  stuck  21030 of 672212 (3.13%)  first: 0-11 0-10 0-9 0-8 0-7 0-6 0-5 2-6 0-3 1-3 4-5
+  rooted trees reached from the star at v moving only the k shortest edges: 1:2 2:4 3:10 4:27 5:71 6:192 7:511 8:1308 9:2919 10:4757 of 4757
+  rooted trees reached from any staircase moving only the k shortest edges: 1:1024 2:1405 3:2327 4:3854 5:4640 6:4753 7:4754 8:4756 9:4757 of 4757

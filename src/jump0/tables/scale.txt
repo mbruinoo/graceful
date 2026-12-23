@@ -1,0 +1,10 @@
+# out/scale n count seed seconds; default 8 evictions, 3 extra nodes, 3000 search nodes per try. Found repairs, not the smallest ones.
+n     labellings  repaired in time     edges changed: mean, median, most   search nodes, median
+14    60          60 (1 s)             6.48  6  10                         186
+20    60          60 (1 s)             7.17  8  12                         458
+30    60          60 (1 s)             8.13  8  14                         881
+50    60          60 (1 s)             9.02  10 14                         3,059
+100   60          60 (2 s)             9.73  10 13                         28,862
+200   200         196 (10 s)           9.77  10 14                         175,915
+500   25          24 (30 s)            10.08 11 14                         2,594,772
+1000  10          8 (30 s)             about 10.4, most 13                 13 and 45 million (two batches of 5)
