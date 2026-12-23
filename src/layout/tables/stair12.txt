@@ -1,0 +1,13 @@
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 1-8 0-6 3-8 2-6 7-10 4-6 5-6
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 5-7 2-3
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 3-5 1-2
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 0-7 0-6 2-7 3-7 2-5 1-3 3-4
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 1-9 1-8 2-8 1-6 3-7 4-7 7-9 5-6
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 1-8 1-7 1-6 4-8 3-6 2-4 5-6
+n=12 labellings by off: 0:1024 1:8040 2:41768 3:161582 4:363314 5:413836 6:121750 7:718
+  exchanges needed 0, least off 0: 272 trees, labellings at the least: min 2 mean 3.8
+  exchanges needed 1, least off 1: 238 trees, labellings at the least: min 2 mean 14.0
+  exchanges needed 1, least off 2: 6 trees, labellings at the least: min 4 mean 19.3
+  exchanges needed 2, least off 2: 32 trees, labellings at the least: min 2 mean 27.5
+  exchanges needed 3, least off 3: 3 trees, labellings at the least: min 20 mean 29.3
+  (T, v) with v on 0, by least off: 0:1024 1:2475 2:1090 3:161 4:7

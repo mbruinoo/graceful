@@ -1,0 +1,19 @@
+m = 1 inner stars: at most 1 free numbers among t and the sizes; 2 patterns
+    H (0,) {(s1, s1)}
+    L (0,) {(1, s1)}
+m = 2 inner stars: at most 1 free numbers among t and the sizes; 4 patterns
+    HH (1, 0) {(s2, 1, s2)}
+    HL (1, 0) {(s2, s2, s2)}
+    LH (0, 1) {(1, s2, s2)}
+    LL (0, 1) {(1, 1, s2)}
+m = 3 inner stars: at most 2 free numbers among t and the sizes; 1 patterns
+    HLH (2, 0, 1) {(s3, s3, s2, s3)}
+m = 4 inner stars: at most 2 free numbers among t and the sizes; 1 patterns
+    LHLH (0, 3, 1, 2) {(1, s4, s4, s3, s4)}
+m = 5 inner stars: at most 2 free numbers among t and the sizes; 4 patterns
+    HHLHH (4, 3, 0, 2, 1) {(s5, s5, 1, s3, 1, s5)}
+    HHLHL (4, 3, 0, 2, 1) {(s5, 1, s5, s3, 1, s5)}
+    HHLLH (4, 3, 0, 1, 2) {(s5, 1, s5, s3, 1, s5)}
+    LLHLH (0, 1, 4, 2, 3) {(1, 1, s5, s5, s4, s5)}
+m = 6 inner stars: at most 3 free numbers among t and the sizes; 1 patterns
+    HLHLHL (5, 0, 4, 1, 3, 2) {(s6, s6, s5, s6, s4, s5, s6)}
