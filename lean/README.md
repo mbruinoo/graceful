@@ -74,6 +74,8 @@ the two: it would compile Mathlib. Fresh-machine run: [report](../tools/meet/ref
 |---|---|
 | [`Graceful/Defs.lean`](Graceful/Defs.lean) | the definitions below, once; the two forms of "α-labelling" proved equivalent; reversal; the depth set is symmetric |
 | [`Graceful/Bridge.lean`](Graceful/Bridge.lean) | `Stack.Graceful`, `LeafInsert.Graceful` and `Nest.Graceful` each imply (or equal) the project's `IsGraceful`; small checks by `decide` |
+| [`Graceful/Shapes.lean`](Graceful/Shapes.lean) | joining by an edge, gluing at a node, subdivision, comet, double star, Van Bussel's D′(a, b, L), branch, parity property |
+| [`Graceful/Classical/`](Graceful/Classical/STATUS.md) | the classical statements, each a `def … : Prop` (it asserts nothing) with source and page; [`STATUS.md`](Graceful/Classical/STATUS.md) has the tests and what failed as quoted |
 
 #### How to read the definitions of the classical library (this is the part a person must check)
 
