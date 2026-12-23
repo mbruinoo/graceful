@@ -6,7 +6,7 @@ Independent review at commit `38ffdef3`. Counts marked (msg) sort commits by key
 
 1. **The project keeps finding statements that imply the conjecture, not steps that prove one.** PD, E, HUB3, W3, R*, "A and B" and "root on 0" are all unproved and lack an induction step; [referee r_B](../tools/meet/referee/r_B.md) looked for a version that carries itself and found none (row 160).
 2. **The proofs do not exist in one correct place.** Of 15 refereed write-ups checked, one ([`src/blocks`](../src/blocks/WRITEUP.md)) took in its referees' repairs. [`src/slots`](../src/slots/WRITEUP.md) still opens with a conjecture "on 19 or more nodes" that **Fails** at 19 (rows 183, 185).
-3. **Known results are missed even when they are in our own notes.** The joining rule was in [`papers_read_5.md`](papers_read_5.md) on 18 Dec, and "depth set" was in README §36 at 17:39 on 22 Dec. At 19:50 [`src/e2e`](../src/e2e/WRITEUP.md) §7 reported finding "nothing on the *set* of slots of a root".
+3. **Known results are missed even when they are in our own notes.** Kotzig's "depth set" was named in our literature report of 7 Dec (`src/attack2/explore/lit5`) and in README §36 at 17:39 on 22 Dec. At 19:50 [`src/e2e`](../src/e2e/WRITEUP.md) §7 reported finding "nothing on the *set* of slots of a root".
 
 ## 1. Where the hours went
 
@@ -55,7 +55,7 @@ Hours cannot be recovered: commits show when work was saved, not started.
 | Never overclaim | Trust | "Not a claim of novelty" appears 18 times in the README, although the rules say to state status once | **Keep**; say it once per section |
 | Write the expected result first | Exposes wrong guesses | Little. No `expected.md` in hub, deg3, pair | **Keep** |
 | Link everything, every time | One click for the author | Long absolute links make source files hard to read | **Move** to replies; relative links in files |
-| A picture with every statement | Author can follow | 134 files in `figures/`, many for candidates that later died | **Move**: after a statement survives a week or is Proved |
+| A picture with every statement | Author can follow | 134 files in `figures/`; some show candidates that later died | **Move**: after a statement survives a week or is Proved |
 | Glossary entry per term | Way back in | 174 headings, some for dead candidates | **Relax**: only words used in README or replies |
 | Words table | Makes write-ups readable | Small | **Keep**; the best of the wording rules |
 | Preferred words ("nodes", "under", "limb") | Author comfort | 11 "vocabulary" commits on 22 Dec. "Gap" was redefined at 18:32 and undone at 18:34. "Hub" is banned but still on 220 README lines | **Freeze** the list; author interface only |
@@ -77,7 +77,7 @@ I found no proof that workers pick questions because they are easy to draw. Ther
 * "enough leaves at v" (154)
 * path ends (162)
 * gracefulness of the short-leg families (166) and of the small shapes (167)
-* depth sets, and the joining rule (172)
+* depth sets, and the full joining rule (172; the write-up credited Kotzig for the basic join, but not Koh–Tan–Rogers, whose theorem is in [`papers_read_5.md`](papers_read_5.md))
 * the balance rule mod 2 (184)
 * diameter 4 (186, 190)
 * the non-crossing count (197)
