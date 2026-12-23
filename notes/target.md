@@ -1,11 +1,12 @@
 # The declared target
 
-*Status: proposal from the helm, 23 Dec 2026. The author picks; until then no new unit is launched (one is
-running: `src/jump0`).*
+*Decided by the author, 23 Dec 2026: **start with C, then B, then A.** The current target is **C**. Move to B
+when C meets its "ends the attempt" condition below (the helm says so in the ledger and tells the author), and
+to A likewise after B.*
 
 Every unit must serve one target, name its missing step, and say what would end the attempt.
 
-## Option C (the helm's recommendation): every tree is a few moves from a caterpillar
+## Option C (current target): every tree is a few moves from a caterpillar
 
 * **Hypothesis.** For every tree T and every node v that can carry 0, some graceful labelling of T with v on 0
   is reached from a graceful labelling of a caterpillar (or a spider centred at v) by at most k(n) moves, each
@@ -20,7 +21,7 @@ Every unit must serve one target, name its missing step, and say what would end 
   way no rule tracks (as it did inside α-labellings: 2 at 12 nodes, 12 at 30), or no order survives 16 nodes.
 * **Score.** Share of random trees at 30 to 200 nodes built by rule, without search.
 
-## Option B (the audit's recommendation): all trees by shells and slot sets
+## Option B (second): all trees by shells and slot sets
 
 * **Hypothesis.** Every tree is assembled by the joining rule from pieces whose roots take every slot they need
   (Theorem J, Corollary V, README §39), with one piece at the root allowed to have no gap (shell lemma,
@@ -29,7 +30,7 @@ Every unit must serve one target, name its missing step, and say what would end 
   the shrinking inductions for it stall on rigid labellings.
 * **Ends the attempt if:** the builder's rate at 200 nodes does not move by rule.
 
-## Option A: at most 3 edges per node, as a declared goal
+## Option A (third): at most 3 edges per node, as a declared goal
 
 * The slots Conjecture (README §41), which would answer Brinkmann et al. Question 6.2.1 from some size on.
   A published open problem in its own right; no written route from it to all trees.
