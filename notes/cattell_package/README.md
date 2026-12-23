@@ -30,9 +30,16 @@ With those two added to the list of exceptions, the theorem agrees with the sear
   position outside {1} and {0, 2, 4}).
 * By exhaustive computer search, two programs: the depth sets of all vertices of P₂ … P₂₀, and so the agreement of
   the corrected statement up to 20 vertices. That the corrected statement holds for all paths is not checked here.
-* Convention: position i of a vertex is its label if it is on the low side, and n − 1 minus its label if on the
-  high side, so positions run over 0 … f − 1 for a class of f vertices. Definition 5 of the paper prints m − i for
-  the negative depth where Example 4 uses m − 1 − i; we follow the example. The P₉ case does not depend on this.
+* Convention. Definition 6 of the paper puts both the positive and the negative depth of v into D(v). Definition 5
+  prints the negative depth of the vertex at position i, in a class of m vertices, as m − i; Example 4 (positive 2,
+  negative 1, m = 4) uses m − 1 − i. We follow the example, which is the reading under which depths stay inside the
+  potential depth set {0, …, m − 1} of Definition 7. **Under the literal m − i the centre of P₅ has depths {1, 2},
+  which is what the theorem prints**, so in Theorem 2 the P₅ case can be read as a matter of that convention.
+* **Free of any convention: Corollary 1, in labels.** The centre of P₅ has label 1 or 3 in every α-labelling
+  (there is one α-labelling up to reversal and complement: 0 4 1 3 2); Corollary 1 excludes 0 and 4 only, so it
+  allows 2. The centre of P₉ has label 0, 2, 4, 6 or 8 in every α-labelling; Corollary 1 allows all of 0 … 8.
+  Lean: `path5_depth`, `path9_depth`. The five α-labellings of P₉ up to reversal and complement, centre in brackets:
+  0 8 1 7 [2] 6 3 5 4 · 1 6 2 8 [0] 7 4 5 3 · 1 6 4 5 [2] 8 0 7 3 · 1 8 0 6 [2] 7 4 5 3 · 1 8 0 6 [4] 5 2 7 3.
 
 ## Rerun
 
