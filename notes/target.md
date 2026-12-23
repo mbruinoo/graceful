@@ -25,7 +25,7 @@ Every unit must serve one target, name its missing step, and say what would end 
 
 * **Hypothesis.** Every tree is assembled by the joining rule from pieces whose roots take every slot they need
   (Theorem J, Corollary V, README §39), with one piece at the root allowed to have no gap (shell lemma,
-  `src/two`, unrefereed).
+  `src/two`, unrefereed; the rule itself is Classical, Koh, Rogers and Tan 1980, Theorem 5 with Corollary 7a).
 * **Missing lemma.** A supply statement: enough pieces are full. Today's units (`src/pair`, `src/rehang`) show
   the shrinking inductions for it stall on rigid labellings.
 * **Ends the attempt if:** the builder's rate at 200 nodes does not move by rule.

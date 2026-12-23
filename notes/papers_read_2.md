@@ -61,6 +61,7 @@ Broersma–Hoede give a second move that keeps labels fixed (Lemma 4, Type 2).**
   - a neighbour of an end in P₆, with i = 1 or 4;
   - the centre of P₅, with i = 0 or 4;
   - an odd path with v in the smaller class, with i = (n−1)/2.
+  - *Added 23 Dec 2026 (ledger rows 208, 218):* as printed this fails at two nodes. The centre of P₅ also misses i = 2 (it takes only 1 and 3). The centre of P₉ takes only 0, 2, 4, 6, 8 and is not in the printed list. Thm 3 below fails for the centre of P₅ with i = 2.
 - **Cattell Thm 3 (graceful).** Any label is possible if n is even, or n≡5 or 9 (mod 12), or v is in the larger class, or i≠(n−1)/2.
 - **Note added in proof** (Flandrin–Fournier–Germa 1983): "for all even n and for all odd n≥9, for all vertices v of P_n and all k, 0≤k≤n, there exists a graceful labelling ψ of P_n such that ψ(v)=k." That k≤n is printed as given; labels run to n−1.
 - **Cattell Thm 5** (strong edge-magic): the analogue holds with exceptions i=s+1 or 3s+1, the P₅ centre with i=1 or 5, and odd paths with i=(n+1)/2.

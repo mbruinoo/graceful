@@ -8,7 +8,7 @@ diameters 9, 12, 14, 17).
 
 **What was found.**
 
-1. **A random graceful labelling can nearly always be repaired by moving about 10 edges, at 50 to 1,000 nodes.** Take a random graceful labelling, take
+1. **A random graceful labelling can nearly always be repaired by moving about 10 edges, at 50 to 1,000 nodes.** **[Corrected 23 Dec 2026:** the size of the repairs this search finds, not a bound; no fixed number is enough (ledger row 213).**]** Take a random graceful labelling, take
    one leaf off and hang it on another random node. Two edges now have the same length. A [repair](../../GLOSSARY.md#repair) puts a few edges elsewhere so that all
    lengths are different again. Repairs were found in 60 of 60 samples at 14, 20, 30, 50 and 100 nodes, 196 of 200 at 200, 24 of 25 at 500 and 8 of 10
    at 1,000. They change 9.0, 9.7, 9.8, 10.1 and 10.4 edges on average at 50, 100, 200, 500 and 1,000 nodes, never more than 14. Only the work to find them grows.

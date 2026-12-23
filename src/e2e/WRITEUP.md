@@ -108,7 +108,7 @@ So the any-slot lemma for all branches is worth most. That is what §3 is about.
 
 ![a full branch](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/figures/e2e_slotset.png?raw=true)
 
-**Joining (Classical in method:** Kotzig 1973, Lemma 3; Huang–Kotzig–Rosa 1982; as used in [`src/join`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/join/WRITEUP.md)**).** Put a line of C into the throat of a line of X.
+**Joining (Classical:** Kotzig 1973, Lemma 5, p. 273; Huang–Kotzig–Rosa 1982 for the case of two nodes on 0; as used in [`src/join`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/join/WRITEUP.md)**).** Put a line of C into the throat of a line of X.
 If the root b of X has depth d and the root c of C stands on slot d from the outside of C, on the other side, then the arc b–c has length |C|. That is exactly the one length that is missing.
 
 **Inside out.** Turn each side of a line round. The root goes from slot t to far − 1 − t and the throat stays.
