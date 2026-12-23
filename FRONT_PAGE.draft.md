@@ -3,7 +3,7 @@
 
 # Notes on Graceful Trees
 
-A working notebook on the [Graceful Tree Conjecture](https://en.wikipedia.org/wiki/Graceful_labeling) (Ringel, Kotzig and Rosa, 1963–1967), visualizing edge labels as lengths, to scale, on a linear diagram. Builds on work by Golomb, Gallian, Koh, Rogers, Tan, Chen, Lu, Yeh, Hrnčiar, Haviar, Cattell, Fang, Huang, Van Bussel, Superdock, Brinkmann, Arnold, Vitor, et al. (see [Attribution](#attribution)). Written with Claude (Anthropic) and others where noted.
+A working notebook on the [Graceful Tree Conjecture](https://en.wikipedia.org/wiki/Graceful_labeling) (Ringel, Kotzig and Rosa, 1963–1967), visualizing edge labels as lengths, to scale, on a linear diagram. Builds on work by Golomb, Gallian, Koh, Rogers, Tan, Chen, Lu, Yeh, Hrnčiar, Haviar, Cattell, Fang, Huang, Van Bussel, Superdock, Brinkmann, Arnold, Vitor, et al. (see [Attribution](#attribution)).
 
 Latest finding:
 
@@ -20,6 +20,8 @@ Visual summary:
 </p>
 
 Attribution:
+
+Written with Claude (Anthropic) and others where noted.
 
 - Ringel (1963, printed 1964), Kotzig, and Rosa, *On certain valuations of the vertices of a graph* (1967): the conjecture and the labellings.
 - Golomb, *How to number a graph* (1972).
