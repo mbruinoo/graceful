@@ -38,7 +38,7 @@ const T = {                                                   // captions (in lo
   start: "A gracefully labelled tree", scale: "Draw edge labels as lengths, to scale", land: "Lay the nodes on a line",
   fold: "Fold each node over until the nodes are in order", linear: "Linear diagram form", slide: "The slide rule",
   slideSub: "An edge can \u201cslide\u201d to any position,|as long as it keeps every node connected.",   // the author's wording
-    right: "Right slides", rightSub: "From the star, edges sliding one step to the right|can build any caterpillar.",
+    right: "Right slides", rightSub: "As long as the edges don\u2019t cross, the labelling remains graceful"   /* the author's wording */,
   leaf: "Adding a leaf", leafSub: "The largest (or smallest) node can always accept a new leaf"   /* the author's wording */ };
 
 function plane(s, c) {                                        // s[i] = how far edge i has been pushed out; c = centre
