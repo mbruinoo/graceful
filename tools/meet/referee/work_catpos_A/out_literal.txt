@@ -1,0 +1,9 @@
+literal proof, 54 nodes: asked 20000 built and checked 20000 wrong 0 no usable cut 0
+literal proof, 55 nodes: asked 20000 built and checked 20000 wrong 0 no usable cut 0
+literal proof, 56 nodes: asked 20000 built and checked 20000 wrong 0 no usable cut 0
+literal proof, 57 nodes: asked 20000 built and checked 20000 wrong 0 no usable cut 0
+literal proof, 58 nodes: asked 20000 built and checked 19990 wrong 0 no usable cut 10
+literal proof, 59 nodes: asked 20000 built and checked 19987 wrong 0 no usable cut 13
+literal proof, 60 nodes: asked 20000 built and checked 19816 wrong 0 no usable cut 184
+stopped at a piece of 34 nodes: 207
+two caterpillars (16..33 nodes each) joined by a random edge: labellings correct 20000, wrong or missing 0

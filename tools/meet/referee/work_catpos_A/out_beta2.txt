@@ -1,0 +1,54 @@
+n=1 words=1 labellings=1 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:1/1 rebuilt=0 bad=0 0.0s
+n=2 words=2 labellings=2 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:2/4 rebuilt=0 bad=0 0.0s
+n=3 words=2 labellings=4 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/6 rebuilt=0 bad=0 0.0s
+n=4 words=4 labellings=12 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/16 rebuilt=0 bad=0 0.0s
+n=5 words=5 labellings=18 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/25 rebuilt=0 bad=0 0.0s
+n=6 words=8 labellings=28 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/48 rebuilt=0 bad=0 0.0s
+n=7 words=10 labellings=48 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/70 rebuilt=0 bad=0 0.0s
+n=8 words=14 labellings=138 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/112 rebuilt=0 bad=0 0.0s
+n=9 words=19 labellings=326 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/171 rebuilt=0 bad=0 0.0s
+n=10 words=27 labellings=772 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/270 rebuilt=0 bad=0 0.0s
+n=11 words=35 labellings=1576 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:0/385 rebuilt=0 bad=0 0.0s
+n=12 words=47 labellings=3940 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:4/564 rebuilt=0 bad=0 0.0s
+n=13 words=62 labellings=10664 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:24/806 rebuilt=0 bad=0 0.0s
+n=14 words=84 labellings=32358 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:118/1176 rebuilt=0 bad=0 0.0s
+n=15 words=111 labellings=90826 join_not_in_exact=0 asked=0 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:386/1665 rebuilt=0 bad=0 0.1s
+n=16 words=148 labellings=0 join_not_in_exact=0 asked=10424 searched=1 found=1 impossible=0 giveup=0 notfull=0 badcert=0 J:154/2368 rebuilt=0 bad=0 0.0s
+n=17 words=191 labellings=0 join_not_in_exact=0 asked=64564 searched=3554 found=2752 impossible=802 giveup=0 notfull=0 badcert=0 J:2778/3247 rebuilt=0 bad=0 4.0s
+n=18 words=252 labellings=0 join_not_in_exact=0 asked=102226 searched=3758 found=3528 impossible=230 giveup=0 notfull=0 badcert=0 J:4389/4536 rebuilt=0 bad=0 10.3s
+n=19 words=329 labellings=0 join_not_in_exact=0 asked=139647 searched=3749 found=3729 impossible=20 giveup=0 notfull=0 badcert=0 J:6231/6251 rebuilt=0 bad=0 5.7s
+n=20 words=437 labellings=0 join_not_in_exact=0 asked=217466 searched=4745 found=4739 impossible=6 giveup=0 notfull=0 badcert=0 J:8734/8740 rebuilt=0 bad=0 9.2s
+n=21 words=568 labellings=0 join_not_in_exact=0 asked=296537 searched=4811 found=4811 impossible=0 giveup=0 notfull=0 badcert=0 J:11928/11928 rebuilt=20000 bad=0 1.3s
+n=22 words=746 labellings=0 join_not_in_exact=0 asked=444270 searched=5500 found=5500 impossible=0 giveup=0 notfull=0 badcert=0 J:16412/16412 rebuilt=40000 bad=0 1.7s
+n=23 words=961 labellings=0 join_not_in_exact=0 asked=604416 searched=5733 found=5733 impossible=0 giveup=0 notfull=0 badcert=0 J:22103/22103 rebuilt=60000 bad=0 2.2s
+n=24 words=1263 labellings=0 join_not_in_exact=0 asked=893790 searched=5965 found=5965 impossible=0 giveup=0 notfull=0 badcert=0 J:30312/30312 rebuilt=80000 bad=0 3.5s
+n=25 words=1637 labellings=0 join_not_in_exact=0 asked=1220076 searched=4829 found=4829 impossible=0 giveup=0 notfull=0 badcert=0 J:40925/40925 rebuilt=100000 bad=0 3.1s
+n=26 words=2153 labellings=0 join_not_in_exact=0 asked=1778752 searched=3252 found=3252 impossible=0 giveup=0 notfull=0 badcert=0 J:55978/55978 rebuilt=120000 bad=0 3.5s
+n=27 words=2778 labellings=0 join_not_in_exact=0 asked=2421030 searched=1750 found=1750 impossible=0 giveup=0 notfull=0 badcert=0 J:75006/75006 rebuilt=140000 bad=0 3.2s
+n=28 words=3636 labellings=0 join_not_in_exact=0 asked=3480756 searched=1053 found=1053 impossible=0 giveup=0 notfull=0 badcert=0 J:101808/101808 rebuilt=160000 bad=0 3.0s
+n=29 words=4684 labellings=0 join_not_in_exact=0 asked=4722207 searched=520 found=520 impossible=0 giveup=0 notfull=0 badcert=0 J:135836/135836 rebuilt=180000 bad=0 2.6s
+n=30 words=6140 labellings=0 join_not_in_exact=0 asked=6731070 searched=180 found=180 impossible=0 giveup=0 notfull=0 badcert=0 J:184200/184200 rebuilt=200000 bad=0 2.2s
+n=31 words=7923 labellings=0 join_not_in_exact=0 asked=9152033 searched=13 found=13 impossible=0 giveup=0 notfull=0 badcert=0 J:245613/245613 rebuilt=220000 bad=0 2.0s
+n=32 words=10377 labellings=0 join_not_in_exact=0 asked=12943974 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:332064/332064 rebuilt=240000 bad=0 3.0s
+n=33 words=13361 labellings=0 join_not_in_exact=0 asked=17530901 searched=0 found=0 impossible=0 giveup=0 notfull=0 badcert=0 J:440913/440913 rebuilt=260000 bad=0 4.0s
+J for all pairs at sizes 21..33: yes
+n=34 words(one of each mirror pair)=8814 pairs=299676 no_usable_cut=68526 open_after_joins=0 1.0s
+n=35 words(one of each mirror pair)=11251 pairs=393785 no_usable_cut=40974 open_after_joins=0 0.5s
+n=36 words(one of each mirror pair)=14829 pairs=533844 no_usable_cut=10080 open_after_joins=0 0.2s
+n=37 words(one of each mirror pair)=18960 pairs=701520 no_usable_cut=4459 open_after_joins=0 0.1s
+n=38 words(one of each mirror pair)=24923 pairs=947074 no_usable_cut=2025 open_after_joins=0 0.1s
+n=39 words(one of each mirror pair)=31899 pairs=1244061 no_usable_cut=16 open_after_joins=0 0.1s
+n=40 words(one of each mirror pair)=41882 pairs=1675280 no_usable_cut=2 open_after_joins=0 0.1s
+n=41 words(one of each mirror pair)=53665 pairs=2200265 no_usable_cut=0 open_after_joins=0 0.2s
+n=42 words(one of each mirror pair)=70390 pairs=2956380 no_usable_cut=0 open_after_joins=0 0.2s
+n=43 words(one of each mirror pair)=90289 pairs=3882427 no_usable_cut=0 open_after_joins=0 0.3s
+n=44 words(one of each mirror pair)=118314 pairs=5205816 no_usable_cut=0 open_after_joins=0 0.5s
+n=45 words(one of each mirror pair)=151803 pairs=6831135 no_usable_cut=0 open_after_joins=0 0.7s
+n=46 words(one of each mirror pair)=198772 pairs=9143512 no_usable_cut=0 open_after_joins=0 0.9s
+n=47 words(one of each mirror pair)=255245 pairs=11996515 no_usable_cut=0 open_after_joins=0 1.3s
+n=48 words(one of each mirror pair)=334112 pairs=16037376 no_usable_cut=0 open_after_joins=0 1.7s
+n=49 words(one of each mirror pair)=429120 pairs=21026880 no_usable_cut=0 open_after_joins=0 2.2s
+n=50 words(one of each mirror pair)=561379 pairs=28068950 no_usable_cut=0 open_after_joins=0 3.1s
+n=51 words(one of each mirror pair)=721280 pairs=36785280 no_usable_cut=0 open_after_joins=0 3.9s
+n=52 words(one of each mirror pair)=943420 pairs=49057840 no_usable_cut=0 open_after_joins=0 5.4s
+n=53 words(one of each mirror pair)=1212413 pairs=64257889 no_usable_cut=0 open_after_joins=0 7.3s
