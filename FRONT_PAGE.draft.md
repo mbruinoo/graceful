@@ -3,6 +3,8 @@
 
 # Notes on Graceful Trees
 
+A working notebook on the [Graceful Tree Conjecture](https://en.wikipedia.org/wiki/Graceful_labeling) (Ringel, Kotzig and Rosa, 1963–1967), visualizing edge labels as lengths, to scale, on a linear diagram. Builds on work by Golomb, Gallian, Koh, Rogers, Tan, Chen, Lu, Yeh, Hrnčiar, Haviar, Cattell, Fang, Huang, Van Bussel, Superdock, Brinkmann, Arnold, Vitor, et al. Written with Claude (Anthropic) and others where noted.
+
 Latest finding:
 
 ```
