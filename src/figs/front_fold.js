@@ -129,7 +129,7 @@ function Graph(pairs, n) {
   const clamp = () => nodes.forEach(m => { m.x = Math.max(A.cx - 255, Math.min(A.cx + 255, m.x)); m.y = Math.max(95, Math.min(395, m.y)); });
   sim.alpha(1); for (let i = 0; i < 400; i++) { sim.tick(); clamp(); }
   return {
-    cut(i, to) { const l = links.find(x => x.i === i); free.set(i, { from: [l.source.index, l.target.index], to, w: 0 });
+    cut(i, from, to) { free.set(i, { from, to, w: 0 });         // both pairs are given left end first, so the travelling edge never turns over
       links = links.filter(x => x.i !== i); fl.links(links); sim.alpha(Math.max(sim.alpha(), 0.2)); },
     setW(i, w) { free.get(i).w = w; },
     join(i, heat = 1) { const f = free.get(i); links.push({ source: nodes[f.to[0]], target: nodes[f.to[1]], i }); fl.links(links); free.delete(i); sim.alpha(heat); },
@@ -141,8 +141,14 @@ function Graph(pairs, n) {
       const ends = [];
       for (let i = 0; i < links.length + free.size; i++) { const l = links.find(x => x.i === i);
         if (l) { ends.push([l.source.x, l.source.y, l.target.x, l.target.y]); continue; }
+        // a travelling edge moves as a stick: its middle, its length and its angle change, turning the short way,
+        // so it never shrinks to a point and never turns over
         const f = free.get(i), p = k => nodes[f.from[k]], q = k => nodes[f.to[k]], w = f.w;
-        ends.push([p(0).x + (q(0).x - p(0).x) * w, p(0).y + (q(0).y - p(0).y) * w, p(1).x + (q(1).x - p(1).x) * w, p(1).y + (q(1).y - p(1).y) * w]); }
+        const a0 = Math.atan2(p(1).y - p(0).y, p(1).x - p(0).x); let a1 = Math.atan2(q(1).y - q(0).y, q(1).x - q(0).x), d = a1 - a0;
+        while (d > Math.PI / 2) d -= Math.PI; while (d < -Math.PI / 2) d += Math.PI;
+        const L0 = Math.hypot(p(1).x - p(0).x, p(1).y - p(0).y), L1 = Math.hypot(q(1).x - q(0).x, q(1).y - q(0).y), L = (L0 + (L1 - L0) * w) / 2, th = a0 + d * w;
+        const mx = (p(0).x + p(1).x) / 2 * (1 - w) + (q(0).x + q(1).x) / 2 * w, my = (p(0).y + p(1).y) / 2 * (1 - w) + (q(0).y + q(1).y) / 2 * w;
+        ends.push([mx - L * Math.cos(th), my - L * Math.sin(th), mx + L * Math.cos(th), my + L * Math.sin(th)]); }
       return { pos: nodes.map(m => [m.x, m.y]), ends }; },
   };
 }
@@ -156,7 +162,7 @@ function rule(caption, P0, seconds, script, opt = {}) {
   const hold = (sec, o) => { for (let f = 0; f < Math.round(sec * FPS); f++) push(o); };
   // slide the arcs in `moves` ({edge: new left end}) together
   const slide = (moves, sec, o = {}, heat = 1) => { const from = P.slice();
-    for (const i in moves) graph.cut(+i, [nodeOf(moves[i]), nodeOf(moves[i] + KS[i])]);
+    for (const i in moves) graph.cut(+i, [nodeOf(from[i]), nodeOf(from[i] + KS[i])], [nodeOf(moves[i]), nodeOf(moves[i] + KS[i])]);
     run(sec, w => { const Q = from.slice(); for (const i in moves) { Q[i] = from[i] + (moves[i] - from[i]) * w; graph.setW(+i, w); } push({ arcs: px(Q), ...o }); });
     for (const i in moves) { graph.join(+i, heat); P[i] = moves[i]; } };
   const ctx = { P, slot, lab, st, graph, push, hold, slide, px };
