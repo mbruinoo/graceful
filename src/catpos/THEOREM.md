@@ -1,6 +1,6 @@
 # Every place of every node, for all caterpillars of one simple class
 
-**Theorem.** *Let T be a [caterpillar](../../GLOSSARY.md#caterpillar) with n ≥ 16 nodes and at most 3 edges per node. Suppose all nodes with exactly two neighbours lie on the same side of T, not counting the two end nodes of the inner path (the path of all nodes that are not leaves). Then in
+**Theorem.** *Let T be a [caterpillar](../../GLOSSARY.md#caterpillar) with n ≥ 15 nodes and at most 3 edges per node. Suppose all nodes with exactly two neighbours lie on the same side of T, not counting the two end nodes of the inner path (the path of all nodes that are not leaves). Then in
 [α-labellings](../../GLOSSARY.md#alpha-labelling) of T every node v takes every place of its side, with one exception: if v is the only node of T with exactly two neighbours, v takes exactly the places 0, 2, 4, … of its side.*
 
 ![in the class and not in the class](../../figures/catpos_sameside.png)
@@ -11,8 +11,15 @@
 
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.* Both nodes can stand next to the gap: v's side has an odd number of places when v is the exception (§1). In general the new tree is not a caterpillar.
 
-**Known before** (two searches, 23 Dec 2026; the statement above was not found): paths (Cattell 2007; Flandrin, Fournier, Germa 1983); place 0 for the ends of the longest paths and their neighbours (Hrnčiar and Haviar 2001; Rosa); place 0 for every node of caterpillars in which all inner nodes have the same number of edges (Chung and Hwang 1981) or with a
-perfect matching (Luiz, Campos and Richter 2020). The last two overlap this class. No claim that it is new beyond that.
+**Known before.** Luiz, Campos and Richter 2020 ([doi:10.1007/s00373-020-02226-0](https://doi.org/10.1007/s00373-020-02226-0); read in full on 17 Dec, [`notes/papers_read_4.md`](../../notes/papers_read_4.md), not reopened here), Conjecture 2: "All caterpillars with diameter at least five are 0-rotatable." They settle place 0 for diameter 5 and 6 (Thms 9, 12), for an even number of leaves at
+every inner node (Thm 14, larger diameter), for perfect matchings (Thm 16) and for a star joined to a path (Thm 21). From 15 nodes on only Thm 16 meets the class above, in one tree at each even size: one leaf at every inner node, two at the ends of the inner path. That tree is also in Chung and Hwang 1981 (the same number of leaves everywhere).
+Also known: place 0 for the ends of the longest paths and their neighbours (Rosa; Hrnčiar and Haviar 2001), and paths (Cattell 2007). Van Bussel 2004 conjectures which trees have a node that cannot get 0; the caterpillars among them have diameter 4 (our reading, in the same notes). Five searches on 23 Dec 2026 found no statement on *every* place, or on this class. Not opened: Barrientos, *Folding trees gracefully* (host blocked), and Barrientos and Minion 2020.
+
+**Against the older theorem** ([evenly leafed](../../GLOSSARY.md#evenly-leafed-caterpillar), Proved). Neither contains the other. In words (1 = spine node with a leaf, 0 = bare), both with 16 nodes:
+* 1101010101 is only in the new class: the bare nodes are all on one side, so they pile up there (difference 4, the old class allows 2).
+* 11001001001 is only in the old class: its bare nodes lie on both sides.
+
+**From 21 nodes on no tree is in both classes.** In a common tree at most 2 bare nodes can be on one side apart from the two next to the ends, and the old class allows at most 3 leafed nodes in a row. That leaves at most 36 nodes, and [`overlap.py`](overlap.py) lists them all: the largest has 20 nodes.
 
 **Status.** Complete argument with a computer-checked base (§5). One writer; not refereed, so **not yet marked Proved**.
 
@@ -47,7 +54,7 @@ A demand is **excluded** if the parity of the places of *all* nodes with exactly
 **Jp(w, v):** *every allowed demand is met by an α-labelling.* **Claim: Jp(w, v) holds for every w in S with n ≥ 31 nodes and every v.**
 
 **The Claim gives the theorem for n ≥ 31.** Each (v, t) other than the stated exception has an allowed demand: if some node with two neighbours has no known parity, any demand; if an end letter 1 carries a demand, choose its parity. Else v is the only node with two neighbours, or (w, v) is tight with t first or last; in shape C let the first node be on place 1; in D and E v is an end of
-a longest path, and the zigzag labelling of a caterpillar has v on the first place (Classical, Rosa), so the parity is right. For 16 ≤ n ≤ 30 the theorem is in the table (§5).
+a longest path, and the zigzag labelling of a caterpillar has v on the first place (Classical, Rosa), so the parity is right. For 15 ≤ n ≤ 30 the theorem is in the table (§5).
 
 ## 3. One cut
 
@@ -128,8 +135,8 @@ The Claim for n ≥ 96 follows by induction from the Claim for 31 ≤ n ≤ 95.
 | the searched labellings | [`vcert.py`](vcert.py), written from the definition | 334,337 checked, 0 wrong |
 | 40 to 98 nodes: a usable cut into good pieces of ≥ 20 nodes? | [`sweep.cpp`](sweep.cpp), separate code ([log](tables/theorem_sweep.txt)) | same counts as `base.cpp` at 40 to 61; **every pair has one from 61 nodes on** |
 | second program for the base | [`cover.cpp`](cover.cpp): no joining, only direct search; each labelling checked from the definition before it counts; own code for demands and cuts ([log](tables/theorem_cover.txt)) | **still running** |
-| 16 to 30 nodes: every place (without demands) | [`full.py`](full.py), one explicit labelling per word, node and place, checked by `vcert.py` | **still running** (joining lists already show it: 16 to 40 nodes, `closure3.cpp` with ONE=2) |
-| the cuts named in §4 | [`casecheck.py`](casecheck.py): the cut chosen as in the text, tested against U1–U5, all words with 18 to 24 letters, all v | 2,005,904 pairs, 0 failures |
+| 15 to 30 nodes: every place (without demands) | [`full.py`](full.py), one explicit labelling per word, node and place, checked by `vcert.py` | all found: 537,472 labellings at 15 to 30 nodes, 0 wrong. (At 14 nodes two requests were not found) |
+| the cuts named in §4 | [`casecheck.py`](casecheck.py): the cut chosen as in the text, tested against U1–U5, all words with 18 to 24 letters, all v | 2,005,896 pairs, 0 failures |
 
 So 31 to 95 nodes: direct to 60, then by usable cuts; from 96 on by Lemma 2.
 
