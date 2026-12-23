@@ -614,7 +614,7 @@ cut edge are equally far from the gap in their halves. A node v of the inner hal
 ## Insertion in a tail
 
 A way to make a bare tail 4 nodes longer (or 8, 12, …). Remove one special edge x–y of the tail: the one whose length is the number of nodes on x's side of the [gap with every arc above it](#throat). Put new nodes at both ends of the line and on both sides of the gap, and run the path through them. If the end of the tail
-stood in the middle of its side, it still does ([`src/catpos/TAIL.md`](src/catpos/TAIL.md); the insertion itself is most likely Kotzig's, 1973).
+stood in the middle of its side, it still does ([`src/catpos/TAIL.md`](src/catpos/TAIL.md); built from Kotzig 1973, Theorem 4, Lemma 5 and the exchange of Lemma 9; the insertion itself is not in that paper (one paper checked; no novelty claimed)).
 
 ![4 new nodes in a tail](figures/catpos_tail.png)
 
