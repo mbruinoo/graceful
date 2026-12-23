@@ -6212,9 +6212,9 @@ can take in a line with a gap that has every arc above it brings this to 87 to 1
 Math. 21C (1982) 31–48, read in full from a library scan supplied by the author (statements checked against page
 images, pp. 31–42 and 44–47). It has no notion of depth or of the set of labels a node can take, and never joins two
 trees by an edge; its Lemma 2.1 identifies two nodes that both carry 0. Theorem J and Corollary V are not in it.
-With Kotzig 1984 (§3) this ends the list of papers named as likely to contain them: Koh–Tan–Rogers 1979,
+With Kotzig 1984 (§3) these papers have now been read: Koh–Tan–Rogers 1979,
 Chen–Lu–Yeh 1997, Rosa–Širáň 1995, Brinkmann et al. 2012, Shiue–Lu 2012, Rosa 1967, Kotzig 1984,
-Huang–Kotzig–Rosa 1982. Not found in any. Not a claim of novelty beyond those.
+Huang–Kotzig–Rosa 1982. Not found in any. **Not yet read:** Kotzig, Utilitas Math. 4 (1973) 261–290, the source of the depth set and so the likeliest remaining place; also Rosa, Ars Combin. 3 (1977) 67–74. The literature check is not ended until the first is read. Not a claim of novelty.
 
 ## 40. Leafy lobsters: handing leaves to the arms
 
