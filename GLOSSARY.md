@@ -547,10 +547,13 @@ better ([`src/jump0`](src/jump0/WRITEUP.md) §4).
 ## Piece layout
 
 Cut a tree into [caterpillars](#caterpillar) and lay them from the outside in: each piece takes the lowest and the highest numbers still unused, as a zigzag. Each place between two
-pieces leaves one length free: the number of nodes not yet laid. If the cut edges have exactly those lengths, in any order, the labelling is graceful. It is the
-rule of the [shells](#shell), used for a whole tree ([`src/jump0`](src/jump0/WAYBACK.md)).
+pieces leaves one length free: the number of nodes not yet laid. If the cut edges have exactly those lengths, in any order, the labelling is graceful. The rule is
+Classical (Koh, Rogers and Tan 1980); it is also that of the [shells](#shell). Here it is used for a whole given tree ([`src/jump0`](src/jump0/WAYBACK.md),
+[`src/layout`](src/layout/WRITEUP.md)). Equal branches at one node can be laid without any search, their roots alternately high and low (second picture).
 
 ![a tree in three pieces](figures/gloss_piece_layout.png)
+
+![five equal stars at one node, laid by rule](figures/layout_equal_stars.png)
 
 ## J-step
 

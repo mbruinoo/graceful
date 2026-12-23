@@ -1,0 +1,3 @@
+equal stars: all 1599 pairs k = 2..40, a = 0..40 graceful; largest n 1641
+k = 5, a = 3: cut lengths in order [4, 12, 8] r on 17
+equal profiles: 20000 random cases graceful, and one with 619 nodes

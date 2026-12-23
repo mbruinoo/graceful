@@ -1,0 +1,8 @@
+n=7: trees with c = 1: 1; by nested pieces 1, only by a leaf halfway 0, neither 0
+n=8: trees with c = 1: 3; by nested pieces 3, only by a leaf halfway 0, neither 0
+n=9: trees with c = 1: 10; by nested pieces 10, only by a leaf halfway 0, neither 0; in the exhaustive list: 0, the same trees: True
+n=10: trees with c = 1: 31; by nested pieces 30, only by a leaf halfway 0, neither 1; in the exhaustive list: 1, the same trees: True
+n=11: trees with c = 1: 88; by nested pieces 86, only by a leaf halfway 0, neither 2; in the exhaustive list: 2, the same trees: True
+n=12: trees with c = 1: 244; by nested pieces 238, only by a leaf halfway 0, neither 6; in the exhaustive list: 6, the same trees: True
+n=13: trees with c = 1: 659; by nested pieces 646, only by a leaf halfway 2, neither 11; in the exhaustive list: 11, the same trees: True
+n=14: trees with c = 1: 1745; by nested pieces 1689, only by a leaf halfway 11, neither 45; in the exhaustive list: 45, the same trees: True

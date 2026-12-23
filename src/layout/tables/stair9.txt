@@ -1,0 +1,5 @@
+n=9 labellings by off: 0:128 1:472 2:1296 3:1714 4:410
+  exchanges needed 0, least off 0: 36 trees, labellings at the least: min 2 mean 3.6
+  exchanges needed 1, least off 1: 10 trees, labellings at the least: min 2 mean 8.8
+  exchanges needed 2, least off 2: 1 trees, labellings at the least: min 6 mean 6.0
+  (T, v) with v on 0, by least off: 0:128 1:120 2:32 3:3

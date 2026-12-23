@@ -1,0 +1,5 @@
+n = 20: two caterpillars joined: 190 of 200 by one cut (edges to choose from: 4.5); spiders with 3 legs: 60 of 60
+n = 30: two caterpillars joined: 186 of 200 by one cut (edges to choose from: 3.8); spiders with 3 legs: 51 of 60
+n = 50: two caterpillars joined: 159 of 200 by one cut (edges to choose from: 3.5); spiders with 3 legs: 42 of 60
+n = 100: two caterpillars joined: 104 of 200 by one cut (edges to choose from: 2.9); spiders with 3 legs: 26 of 60
+n = 200: two caterpillars joined: 25 of 60 by one cut (edges to choose from: 2.5); spiders with 3 legs: 20 of 60

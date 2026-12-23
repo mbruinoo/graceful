@@ -67,7 +67,8 @@ the lengths n − 1 down to n − s₁ + 1, those inside P₂ start at n − s�
 
 * One cut is the Classical joining at equal depth (Kotzig 1973; ledger row 206). With more cuts a cut edge may take the length of *another* joint, as in the picture.
 * With every edge cut the rule says nothing: every graceful labelling is of that kind. The content is in the *number* of cuts.
-* off(L) of a labelling is the number of cuts of its best layout.
+* off(L) of a labelling is the number of cuts of its best layout, if a cut-off single node may also lie in the middle of another piece's zigzag (corrected 23 Dec 2026; [`src/layout` §2](../layout/WRITEUP.md#2-one-cut)). The table below uses this slightly wider sense.
+* Credit (added 23 Dec 2026): the rule is Classical, Koh, Rogers and Tan 1980, Theorem 5 with Corollary 7a; see [`src/layout`](../layout/WRITEUP.md).
 
 **How many cuts?** All labellings of all trees ([`stair.cpp`](stair.cpp), [table](tables/wayback.txt)). off(L) can never be below c(T):
 
@@ -79,7 +80,7 @@ the lengths n − 1 down to n − s₁ + 1, those inside P₂ start at n − s�
 | two more | 0 | 0 | 0 | 0 | 0 | **1** |
 
 * The complete binary tree on 15 nodes behaves the same way: c = 1, but the search finds nothing with 1 or 2 cuts and finds 3 at once. (A search, so not shown to be impossible.)
-* The exceptions lean to trees with few nodes of even degree (at most 3 for 20 of the 22 at 10 to 13 nodes). Parity plays a part, but I have no rule.
+* The exceptions lean to trees with few nodes of even degree (at most 3 for 20 of the 22 at 10 to 13 nodes). With one cut the exceptions are now explained exactly ([`src/layout` §2](../layout/WRITEUP.md#2-one-cut)).
 
 **As a builder** ([`pieces.cpp`](pieces.cpp): change order, side, direction or a cut, keep if better, now and then if worse). Wrong labellings: 0; samples re-checked by [`pieces_check.py`](pieces_check.py).
 

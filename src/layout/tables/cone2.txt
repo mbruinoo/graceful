@@ -1,0 +1,5 @@
+k = 3 stars: 3 solvable patterns; at most 2 free sizes ('MH', (0,)); fewest forced equal pairs 0 ('ML', (0,))
+k = 4 stars: 7 solvable patterns; at most 2 free sizes ('MHH', (1, 0)); fewest forced equal pairs 1 ('MHH', (1, 0))
+k = 5 stars: 15 solvable patterns; at most 3 free sizes ('MHLH', (2, 0, 1)); fewest forced equal pairs 2 ('MHHH', (2, 1, 0))
+k = 6 stars: 31 solvable patterns; at most 3 free sizes ('MLHLH', (0, 3, 1, 2)); fewest forced equal pairs 3 ('MLHLH', (0, 3, 1, 2))
+k = 7 stars: 63 solvable patterns; at most 3 free sizes ('MHHLHH', (4, 3, 0, 2, 1)); fewest forced equal pairs 4 ('MHHLHH', (4, 3, 0, 2, 1))

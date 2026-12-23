@@ -1,0 +1,7 @@
+  extra: needed 1, off 2, nodes of even degree 2: 0-9 0-8 0-7 0-6 2-7 3-7 2-5 1-3 3-4
+n=10 labellings by off: 0:256 1:1256 2:4426 3:9374 4:7552 5:712
+  exchanges needed 0, least off 0: 72 trees, labellings at the least: min 2 mean 3.6
+  exchanges needed 1, least off 1: 30 trees, labellings at the least: min 2 mean 11.3
+  exchanges needed 1, least off 2: 1 trees, labellings at the least: min 4 mean 4.0
+  exchanges needed 2, least off 2: 3 trees, labellings at the least: min 8 mean 15.3
+  (T, v) with v on 0, by least off: 0:256 1:339 2:105 3:15
