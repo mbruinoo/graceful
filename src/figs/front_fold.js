@@ -38,7 +38,9 @@ const T = {                                                   // captions (in lo
   start: "A gracefully labelled tree", scale: "Draw edge labels as lengths, to scale", land: "Lay the nodes on a line",
   fold: "Fold each node over until the nodes are in order", linear: "Linear diagram form", slide: "The slide rule",
   slideSub: "An edge can \u201cslide\u201d to any position,|as long as it keeps every node connected.",   // the author's wording
-  right: "Right slides: from the star to any caterpillar", leaf: "Add a leaf: one new longest arc" };
+  form: "From a graph to a linear diagram",                      // drafts from here down
+  right: "Right slides", rightSub: "From the star, edges sliding one step to the right|can build any caterpillar, a tree at every step.",
+  leaf: "Adding a leaf", leafSub: "One new edge, longer than all the others,|adds a leaf and keeps the labelling graceful." };
 
 function plane(s, c) {                                        // s[i] = how far edge i has been pushed out; c = centre
   const pos = [[0, 0]];
@@ -57,7 +59,7 @@ const loopEdges = Q => { const E = Q.map((a, i) => [a, a + KS[i]]), keep = E.map
 
 // ---------- loop 1: the linear diagram is formed (four sections of six seconds) ----------
 function formation() {
-  const cur = { capA: 0, eq: 0, title: "", prev: "", tw: 1, tx: 600, px: 600, lab: LAB.slice(), nop: 1 }, centre = { ...MID }; let live = false, last = null;
+  const cur = { top: T.form, capA: 0, eq: 0, title: "", prev: "", tw: 1, tx: 600, px: 600, lab: LAB.slice(), nop: 1 }, centre = { ...MID }; let live = false, last = null;
   const title = (t, x = 900) => { cur.prev = cur.title; cur.px = cur.tx; cur.title = t; cur.tx = x; cur.tw = 0; };
   const still = () => { const P = plane(TREE.map(() => 0), centre); return { pos: P, ends: TREE.map(e => [...P[e.p], ...P[e.c]]) }; };
   const F = [], push = (pos, o = {}) => { last = [pos, o]; cur.tw = Math.min(1, cur.tw + 1 / (0.45 * FPS));
@@ -187,7 +189,7 @@ function rightSlides() {
       if (loopEdges(P).some(Boolean)) throw new Error("right slide gave a loop"); hold(0.3, { hl: i }); }
     hold(1.9);
     const back = {}; P.forEach((a, i) => { if (a !== 0) back[i] = 0; }); slide(back, 1.3); hold(0.0);
-  });
+  }, { sub: T.rightSub });
 }
 function addLeaf() {
   const path0 = [0, 2, 1, 1, 2];                              // the path that the right slides end on
@@ -204,7 +206,7 @@ function addLeaf() {
       push({ arcs, fresh: { 6: 1 - w, 7: 1 - w } }); });       // both leaves are taken away
     graph.dropLeaf(); graph.dropLeaf(); slot.length = 6; lab.length = 6; P.length = 5; for (let v = 0; v < 6; v++) lab[v]--;
     run(0.4, (_, x) => { st.nop = x; push(); }); hold(2.45);
-  });
+  }, { sub: T.leafSub });
 }
 
 const PAGE = `<!doctype html><meta charset="utf-8"><style>
