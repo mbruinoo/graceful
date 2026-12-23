@@ -123,6 +123,7 @@ static void trees(int N,int M){
       u32 all=(1u<<f)-1;if(D[X]==all&&(D[C]&all)==all&&nc<=f)rec("Theorem J (wide)",D[T]==(1u<<farOf(a,c))-1,w);}
     if(k>M)continue;
     bool gr=G[t]!=0;rec("graceful tree conjecture",gr,w);if(lv<5)rec("HKR82 Thm 2.5",gr,w);if(di==5)rec("HH01 diameter 5",gr,w);{int f=farOf(a,0);if(min(f,k-f)<=4)rec("HKR82 colour class <= 4",gr,w);}
+    if(di==4){int c=centre(a)[0];bool ok=a[c].size()==3;for(int x:a[c])ok&=a[x].size()>=2;if(ok)rec("HKR82 Thm 4.2 (as read)",gset(a,c)&1,w);}
     // Van Bussel
     {vector<int>c=centre(a);bool z=false;for(int v:c)z|=gset(a,v)&1;no0c[k]+=!z;bool inD=false;if(di==4&&a[c[0]].size()==2){int x=a[a[c[0]][0]].size()-1,y=a[a[c[0]][1]].size()-1;inD=!vbTest(x,y,k-1);rec("VB04 Thm 3",z==!inD,w);}
       if(di<=4)rec("VB04 Thm 5",z==!inD,w);rec("VB04 Conjecture 4",z==!inD,w);

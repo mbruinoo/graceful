@@ -73,9 +73,25 @@ a printed proof.  [P] `Graceful/Diameter4.lean`. -/
 def HuangKotzigRosa1982_Theorem41 : Prop :=
   ∀ (V : Type) [Fintype V] (T : SimpleGraph V), T.IsTree → T.diam = 4 → ¬ IsCaterpillar T → ¬ ∃ f, IsAlpha T f
 
-/-- Huang–Kotzig–Rosa 1982 via Superdock **Theorem 2.71**: a tree with at most 4 nodes in one class is graceful.
-Which number it has in the paper our notes do not say (they list 4.2 and 5.4 without their content). -/
-def HuangKotzigRosa1982_smallClass : Prop :=
+/-- A centre `none` with `m` neighbours; neighbour `i` has `q i` leaves. -/
+def leafStars {m : ℕ} (q : Fin m → ℕ) : SimpleGraph (Option (Σ i : Fin m, Option (Fin (q i)))) where
+  Adj
+    | none, some ⟨_, x⟩ => x = none
+    | some ⟨_, x⟩, none => x = none
+    | some ⟨i, x⟩, some ⟨j, y⟩ => i = j ∧ x.isNone ≠ y.isNone
+    | none, none => False
+  symm := ⟨by rintro (_ | ⟨i, x⟩) (_ | ⟨j, y⟩) h; exacts [h, h, h, ⟨h.1.symm, h.2.symm⟩]⟩
+  loopless := ⟨by rintro (_ | ⟨i, x⟩) h; exacts [h, h.2 rfl]⟩
+
+/-- Huang–Kotzig–Rosa 1982, **Theorem 4.2** (pp. 42–43).  Printed: "For any q1,q2,q3 at least 1 there exists a
+beta-labelling of T(q1,q2,q3;0) with f(x) = 0."  WORDING TO CONFIRM: our notes lack the definition of `T(q1,q2,q3;0)`;
+read here as centre `x` with three neighbours carrying `q1`, `q2`, `q3` leaves, and no leaf at `x`. -/
+def HuangKotzigRosa1982_Theorem42 : Prop :=
+  ∀ q : Fin 3 → ℕ, (∀ i, 1 ≤ q i) → CanCarry (leafStars q) none 0
+
+/-- Huang–Kotzig–Rosa 1982, **Theorem 5.4** (p. 47) = Superdock Theorem 2.71.  Printed: "A tree T with at most four
+vertices of one color has a beta-labelling." -/
+def HuangKotzigRosa1982_Theorem54 : Prop :=
   ∀ (V : Type) [Fintype V] (T : SimpleGraph V) (c : V → Bool), T.IsTree → Proper T c → cls c true ≤ 4 →
     ∃ f, IsGraceful T f
 

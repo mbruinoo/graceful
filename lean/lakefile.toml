@@ -11,7 +11,7 @@ name = "Graceful"
 roots = ["GTCStatement", "Nest", "LegsFirst", "Graceful.Defs", "Graceful.Bridge", "Graceful.Shapes",
   "Graceful.Classical.Rosa", "Graceful.Classical.Kotzig", "Graceful.Classical.Gluing", "Graceful.Classical.NoAlpha",
   "Graceful.Classical.Zero", "Graceful.Joining", "Graceful.Gluing", "Graceful.Balance",
-  "Graceful.KotzigOrder", "Graceful.TheoremJ", "Graceful.WideNode", "Graceful.Failures", "Graceful.Diameter4"]
+  "Graceful.KotzigOrder", "Graceful.TheoremJ", "Graceful.WideNode", "Graceful.Failures", "Graceful.Diameter4", "Graceful.Printed"]
 
 [[lean_lib]]
 name = "Core"

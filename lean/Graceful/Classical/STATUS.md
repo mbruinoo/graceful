@@ -1,10 +1,10 @@
 # The classical statements, tested on small trees
 
-**Found.** 46 statements, each with its source and exact hypotheses in Lean, tested by
+**Found.** 47 statements, each with its source and exact hypotheses in Lean, tested by
 [`classical.cpp`](../test/classical.cpp). As our notes quoted them, **eight fail**. One is a real error about a real
 tree: [Cattell 2007](Zero.lean), Theorems 2 and 3, at the path of 5 nodes. The other failures are missing small-case conditions
 or a misprint. With the repairs below nothing fails.
-**11 of the 46 are Proved in Lean** (the *Lean* column; Rosa's Theorem 3 and HKR's Theorem 4.1 are the same statement).
+**11 of the 47 are Proved in Lean** (the *Lean* column; Rosa's Theorem 3 and HKR's Theorem 4.1 are the same statement).
 
 ## What failed as quoted
 
@@ -18,14 +18,20 @@ or a misprint. With the repairs below nothing fails.
 | Kotzig 1984, Lemma 1 and Thm 7 | one edge | at least 2 edges |
 | Flandrin–Fournier–Germa 1983 as printed by Cattell: labels 0 ≤ k ≤ n | k = n: no such label | k ≤ n − 1 |
 
-The slip at the path of 5 nodes is in the paper as printed (ledger row 208, checked on page images). Both halves are
-**Proved** in Lean, in [`Failures.lean`](../Failures.lean): the centre never has label 2 (`path5_label`), and its only position is 1
-(`path5_depth`).
+The slip at the path of 5 nodes is in the paper as printed (ledger row 208, checked on page images); the Flandrin–Fournier–Germa row is
+as Cattell prints it. For the other rows only the wording of our notes was available.
 
-## Unclear in our notes
+**Both versions are in Lean** ([`Printed.lean`](../Printed.lean)): the unrepaired one as `…_AsPrinted` (wording checked on the page) or `…_AsQuoted`
+(our notes), each **Proved** false with its witness; the repaired one under the plain name. Cattell's Corollary 1 for the same node, which
+allows label 2, is there too.
 
-* Huang–Kotzig–Rosa 1982, Theorems 4.2 and 5.4: our notes give the numbers, not the content. Not formalised under these numbers;
-  Superdock's Theorem 2.71 (at most 4 nodes in one class) is, and may be one of them.
+One repaired definition: Cattell's Definition 5 prints negative depth as m − i, the paper's Example 4 uses m − 1 − i (m the number of nodes
+in the class). The library uses m − 1 − i ([`negDepth`](../Defs.lean)).
+
+## Wording to confirm
+
+* **Huang–Kotzig–Rosa 1982, Theorem 4.2**: the statement is quoted from the page, but our notes do not define T(q1, q2, q3; 0). Read as: a
+  centre with three neighbours that carry q1, q2, q3 leaves, and no leaf at the centre.
 * Shiue–Lu 2012, Lemma 2.3: only equation (3) of its proof is in our notes; that is what is formalised.
 * Shiue–Lu 2012, Theorem 2.3: the letter f is read as the number of nodes in the class of the centre. This fits their examples and all 646 cases.
 * Brinkmann et al. 2012, Theorem 1.1: formalised as its consequence "parity property, so no α-labelling".
@@ -60,7 +66,8 @@ The slip at the path of 5 nodes is in the paper as printed (ledger row 208, chec
 | `HuangKotzigRosa1982_Theorem25` under 5 leaves | HKR 1982, Thm 2.5 | page image | g 13 | 286 | pass | stated |
 | `HuangKotzigRosa1982_Theorem32` | HKR 1982, Thm 3.2 | page image | r + s ≤ 6 | 9 | pass | stated |
 | `HuangKotzigRosa1982_Theorem33` | HKR 1982, Thm 3.3 | page image | 4 and 8 nodes | 4 | pass | stated |
-| `HuangKotzigRosa1982_smallClass` | Superdock Thm 2.71 | second-hand | g 13 | 604 | pass | stated |
+| `HuangKotzigRosa1982_Theorem42` three stars under a centre | HKR 1982, Thm 4.2, pp. 42–43 | page image; T(…) **guessed** | g 13 | 23 | pass | stated |
+| `HuangKotzigRosa1982_Theorem54` at most 4 nodes in one class | HKR 1982, Thm 5.4, p. 47 = Superdock Thm 2.71 | page image | g 13 | 604 | pass | stated |
 | [`RosaSiran1995_Lemma1`](NoAlpha.lean) | Rosa–Širáň 1995, Lemma 1 | page image or OCR | trees to 12 nodes, every edge | 10,019 | pass | stated |
 | `RosaSiran1995_Corollary9` | Rosa–Širáň 1995, Cor. 9 | page image or OCR | m = 3 to 6 | 4 | pass | stated |
 | `RosaSiran1995_Theorem14` | Rosa–Širáň 1995, Thm 14 | page image or OCR | trees to 12 nodes | 987 | pass, repaired | stated |

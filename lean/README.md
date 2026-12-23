@@ -76,7 +76,7 @@ the two: it would compile Mathlib. Fresh-machine run: [report](../tools/meet/ref
 | [`Graceful/Bridge.lean`](Graceful/Bridge.lean) | `Stack.Graceful`, `LeafInsert.Graceful` and `Nest.Graceful` each imply (or equal) the project's `IsGraceful`; small checks by `decide` |
 | [`Graceful/Shapes.lean`](Graceful/Shapes.lean) | joining by an edge, gluing at a node, subdivision, comet, double star, Van Bussel's D′(a, b, L), branch, parity property |
 | [`Graceful/Classical/`](Graceful/Classical/STATUS.md) | the classical statements, each a `def … : Prop` (it asserts nothing) with source and page; [`STATUS.md`](Graceful/Classical/STATUS.md) has the tests and what failed as quoted |
-| [`Joining`](Graceful/Joining.lean), [`Gluing`](Graceful/Gluing.lean), [`Balance`](Graceful/Balance.lean), [`KotzigOrder`](Graceful/KotzigOrder.lean), [`TheoremJ`](Graceful/TheoremJ.lean), [`WideNode`](Graceful/WideNode.lean), [`Diameter4`](Graceful/Diameter4.lean), [`Failures`](Graceful/Failures.lean) | full proofs, listed next |
+| [`Joining`](Graceful/Joining.lean), [`Gluing`](Graceful/Gluing.lean), [`Balance`](Graceful/Balance.lean), [`KotzigOrder`](Graceful/KotzigOrder.lean), [`TheoremJ`](Graceful/TheoremJ.lean), [`WideNode`](Graceful/WideNode.lean), [`Diameter4`](Graceful/Diameter4.lean), [`Failures`](Graceful/Failures.lean), [`Printed`](Graceful/Printed.lean) | full proofs, listed next |
 
 #### What is Proved in Lean
 
@@ -100,6 +100,7 @@ No file of the library contains `sorry`, and `lake build` prints for every theor
 | `wideNode`, `wideNode_sqrt`, `wideNode_zero` | a node in a class of size a, joined to all but k nodes of the other class, has at most 2 + k + √(2k(a − 1)) neighbours that are not leaves | note, Prop. 3 |
 | `rosa3`, `hkr41` | a tree of diameter 4 that is not a caterpillar has no α-labelling | Rosa 1967, Thm 3; Huang–Kotzig–Rosa 1982, Thm 4.1 |
 | `path5_label`, `path5_depth` | the centre of the path of 5 nodes never has label 2, and is always at position 1 | against Cattell 2007, Thms 2 and 3 as printed |
+| `cattell2_printed_false`, `cattellCor1_printed_false`, `cattell3_printed_false`, `flandrin_printed_false`, `shiueLu22_quoted_false`, `shiueLu23_quoted_false`, `rosaSiran14_quoted_false`, `kotzigLemma1_quoted_false`, `kotzig7_quoted_false` | nine statements are false before their repair, each with its witness | [`STATUS.md`](Graceful/Classical/STATUS.md) |
 
 **What formalising showed.** Every proof of the note that was tried goes through; no step had to be repaired. The wider forms of Theorem J and
 Corollary V, marked *Argued* there, are now checked. Two things came out simpler. (1) The balance identity: count
@@ -140,13 +141,18 @@ depth are our reading of Cattell 2007, Definition 5; the depth set does not depe
 (any finite graph, not only trees). `exists_label_of_mem_depthSet`: a position t in D(v) gives v the label t in one
 α-labelling and n − 1 − t in another. All these definitions are decidable, so small cases can be tested with `decide`.
 
-**Search for earlier formal work** (23 Dec 2026; Mathlib by text search, the rest by three web searches, nobody else's proofs checked).
+**Earlier formal work** (searched 23 Dec 2026: Mathlib by text search, the rest by a few web searches; files opened, nothing rebuilt here).
 Mathlib at our pin has no graceful labelling (the letters "graceful" occur only in "gracefully"). Others do:
-[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GracefulLabeling.lean) states the conjecture (opened; its form, "the set of
-lengths is 1 to m", agrees with ours on trees), with an open [pull request](https://github.com/google-deepmind/formal-conjectures/pull/10473) for Rosa's caterpillars;
-[Dumas, almost all trees](https://github.com/udoj/almost-all-trees-are-graceful); [diameter 6 families](https://github.com/Jin-cpu/graceful-diameter-6-trees-lean4);
-[paths and caterpillars, unfinished](https://prideout.net/blog/graceful-lean/). (The last four seen only as search results.) No library of
-the classical statements was found. Not a claim of novelty.
+
+| Work | What it has | Against ours |
+|---|---|---|
+| [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GracefulLabeling.lean) (opened) | states the conjecture; an open [pull request](https://github.com/google-deepmind/formal-conjectures/pull/10473) for Rosa's caterpillars (not opened) | "the set of lengths is 1 to m" agrees with `IsGraceful` on trees |
+| P. Prideout, [Graceful Lean](https://prideout.net/blog/graceful-lean/) (page and its `GracefulLean.lean` opened) | paths and caterpillars are graceful, from three steps declared as `axiom`: the two recipes and the leaf-adding step | own graph type (lists of nodes and edges), labels as a certificate; no α-labelling. We only state the caterpillar theorem |
+| S. Li, [Rainbow maps and the number of graceful labelings of trees](https://arxiv.org/abs/2610.34877), `anc/lean` (README and main files opened) | counts graceful labellings: the main theorem in Lean 4 with Mathlib, on Lean's axioms and two cited analytic results; the combinatorial half on Lean's axioms alone (its README; not rebuilt) | a labelled tree is given by where the edge of each length starts, on the nodes 0 to N, close to our `LabTree`. No joining, depth or α-labelling, so nothing overlaps |
+| E. Gnang, [abstract](https://www.math.fau.edu/combinatorics/abstracts/gnang-57.pdf) of a talk (seen as a search result) | describes an effort to formalise in Lean 4 the author's own claimed proof that all trees are graceful | noted only |
+| [Dumas, almost all trees](https://github.com/udoj/almost-all-trees-are-graceful); [diameter 6 families](https://github.com/Jin-cpu/graceful-diameter-6-trees-lean4) | seen only as search results | not compared |
+
+No library of the classical statements was found. Not a claim of novelty.
 
 ### `Nest.lean`: any number of legs of 2 on one node (main README §38, [src/tips §1](../src/tips/WRITEUP.md))
 

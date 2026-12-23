@@ -51,12 +51,15 @@ theorem path5_label : ¬ CanCarry (pathGraph 5) 2 2 := by
   clear he hi hl adj ne h2
   interval_cases x <;> interval_cases y <;> interval_cases z <;> interval_cases w <;> omega
 
-theorem path5_depth {t : ℕ} (h : t ∈ depthSet (pathGraph 5) 2) : t = 1 := by
-  have hG := connected_pathGraph_add_one 4
+theorem path5_far : far (pathGraph 5) 2 = 3 := by
   have hc : Proper (pathGraph 5) (fun v => decide (v.1 % 2 = 0)) := by
     intro a b hab; have := pathGraph_adj.1 hab
     simp only [ne_eq, decide_eq_decide]; omega
-  have hf : far (pathGraph 5) 2 = 3 := by rw [hc.far_eq hG]; decide
+  rw [hc.far_eq (connected_pathGraph_add_one 4)]; decide
+
+theorem path5_depth {t : ℕ} (h : t ∈ depthSet (pathGraph 5) 2) : t = 1 := by
+  have hG := connected_pathGraph_add_one 4
+  have hf := path5_far
   have two : 2 ∉ depthSet (pathGraph 5) 2 := by
     rintro ⟨c, p, hp, e⟩
     refine path5_label ⟨_, hp.isAlpha.1, ?_⟩

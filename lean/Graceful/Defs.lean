@@ -202,7 +202,9 @@ theorem isAlpha_iff_exists_pos {G : SimpleGraph V} {f : V → ℕ} :
 /-- Positive depth of a node (our reading of Cattell 2007, Def. 5, after Kotzig 1973): its position. -/
 def posDepth (p : V → ℕ) (v : V) : ℕ := p v
 
-/-- Negative depth: the position counted from the other end of the class.  The note calls this "depth". -/
+/-- Negative depth: the position counted from the other end of the class.  The note calls this "depth".
+Cattell's Definition 5 prints `m - i` (`m` the size of the class) for the node of position `i`; Example 4 uses
+`m - 1 - i`.  Repaired here to `m - 1 - i`, which keeps depths inside `0, …, m - 1` and depth sets symmetric. -/
 def negDepth (c : V → Bool) (p : V → ℕ) (v : V) : ℕ := flip c p v
 
 /-- The depth set `D(v)` (Kotzig 1973, via Superdock Def. 2.6 and Cattell Def. 6): all positions of `v` over all
