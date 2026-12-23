@@ -1,5 +1,7 @@
 # Two branches at once: nested shells
 
+> **Credit (helm, 23 Dec 2026, ledger rows 214, 216).** The shell lemma below is Classical: Koh, Rogers, Tan, "Products of graceful trees", Discrete Math. 31 (1980), Theorem 5 with Corollary 7a (see `notes/papers_read_5.md` §1). What is ours here is its use on the branches of a given tree.
+
 **What was found.** When a node must take its last two branches and neither fits after the other, they can still go in together.
 Cut the branches into pieces and put the pieces inside one another like **shells**. Every shell but the innermost keeps a gap under its own
 arcs, and the next shell goes into that gap. Then the arcs *inside* the shells use up every length except one per shell: the number of nodes

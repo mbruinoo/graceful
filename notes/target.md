@@ -1,6 +1,6 @@
 # The declared target
 
-*Decided by the author, 23 Dec 2026: **start with C, then B, then A.** C ended 23 Dec 2026 (ledger rows 210, 213: no order, no bounded repair; it left the piece layout). The current target is **B**, first unit `notes/briefs/2026-12-23_piece_layout.md`. Move to B
+*Decided by the author, 23 Dec 2026: **start with C, then B, then A.** C ended 23 Dec 2026 (ledger rows 210, 213: no order, no bounded repair; it left the piece layout). B's first unit (the piece layout) ended 23 Dec 2026 on its own end condition (row 216: no rule; one cut serves a falling share). Whether B as a whole is ended, and how to enter A given the wall in `src/deg3`, is put to the author. First unit of B was `notes/briefs/2026-12-23_piece_layout.md`. Move to B
 when C meets its "ends the attempt" condition below (the helm says so in the ledger and tells the author), and
 to A likewise after B.*
 
