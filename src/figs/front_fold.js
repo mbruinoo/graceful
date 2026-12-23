@@ -82,12 +82,13 @@ function build() {
   // 1 the ordinary drawing, centred in the whole frame
   const s = TREE.map(() => 0); title(T.start, 600); hold(1.8, plane(s, MID));
   // 2 the drawing becomes two equal copies, which part
-  title(""); hold(0.4, plane(s, MID));
+  hold(0.2, plane(s, MID));
   live = true;
-  for (let f = 0; f < 2.4 * FPS; f++) { const x = (f + 1) / (2.4 * FPS), w = x * x * x * (x * (6 * x - 15) + 10);   // a soft start and a soft stop
+  for (let f = 0; f < 1.5 * FPS; f++) { const x = (f + 1) / (1.5 * FPS), w = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // ease in and out
+    cur.tx = MID.cx + (A.cx - MID.cx) * w;                    // the opening caption travels with the left copy
     left.centre.cx = MID.cx + (A.cx - MID.cx) * w; left.centre.cy = MID.cy + (A.cy - MID.cy) * w;
     push(plane(s, { cx: MID.cx + (B.cx - MID.cx) * w, cy: MID.cy + (B.cy - MID.cy) * w })); }
-  for (let f = 0; f < 0.5 * FPS; f++) { cur.capA = (f + 1) / (0.5 * FPS); push(plane(s, B)); }
+  title("", A.cx); for (let f = 0; f < 0.5 * FPS; f++) { cur.capA = Math.max(0, 2 * (f + 1) / (0.5 * FPS) - 1); push(plane(s, B)); }
   hold(1.2, plane(s, B)); title(T.scale); hold(0.8, plane(s, B));
   // 3 push the edges out, shortest first
   const order = TREE.map((e, i) => i).sort((a, b) => TREE[a].k - TREE[b].k);
