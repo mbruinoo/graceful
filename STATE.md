@@ -1,4 +1,34 @@
-# State of the work (18 Dec 2026, about 03:15 UTC)
+# State of the work (23 Dec 2026, evening)
+
+One page so that a fresh context can pick up; new here, read [START_HERE.md](START_HERE.md) first. The Graceful Tree Conjecture is open.
+Results and statuses: README, and the [ledger](tools/meet/FINDINGS.md) (last row used here: 222).
+
+**Target** ([`notes/target.md`](notes/target.md)). Order set by the author: C, then B, then A.
+* C (every tree a few moves from a caterpillar): ended by its stop condition (rows 207, 210, 213). No order and no bounded repair holds.
+* B (shells and slot sets): first unit, the piece layout, ended on its own condition (row 216). One cut serves a falling share of trees.
+* **A (at most 3 edges per node: the slots Conjecture, README §41) is current.** First unit: every place of every node of a caterpillar
+  ([brief](notes/briefs/2026-12-23_caterpillar_positions.md), `src/catpos`); interim result in row 220, not finished.
+
+**Settled on 22 and 23 December.** **Proved**: Theorem J and Corollary V, also in the wider forms (rows 172, 173, 222); balance rule and wide-node rule (rows 183,
+185, 186); balance identity by a short proof, end lemma, the 19-node tree, balance against parity at maximum degree 3 (row 219,
+[clean proofs](notes/proofs/backlog_23dec.md)). Much of this is in Lean (rows 209, 211, 218; [`lean/README.md`](lean/README.md)).
+The reading list for Theorem J is finished (row 221); it was not found in the papers read ([LITERATURE.md](LITERATURE.md)).
+
+**Open statements in play.** Slots Conjecture (§41). Way back by a disjoint exchange, from 11 nodes on: **Conjecture**, implies the Graceful Tree Conjecture from there on (row 210).
+W3 and R* (§38) and HUB3 (rows 121, 126): **Observations** that imply the Graceful Tree Conjecture; none has an induction step.
+
+**Fails, do not restart.** "Every slot balance allows, from 19 nodes on" (rows 183, 185); balance deciding two-node requests (row 198); all 14 downhill orders in
+`src/rehang` and all 22 in `src/jump0` (rows 200, 207); a fixed bound on repairs (row 213); Kotzig's connectedness conjecture restricted to α-labellings (row 200).
+
+**Not refereed, or one referee only.** `src/two` (what is beyond the Classical shell rule), `src/skel`, `src/home`, `src/pair`, `src/rehang`, `src/jump0`; the counting form of the
+parity rule, the wider equal-branches rule and the "only if" of the one-cut criterion (row 219); the scarcest shape of `src/exhaust` (row 195).
+
+**In hand.** The short note [`notes/note_root_positions`](notes/note_root_positions/note.md) is updated and with a cold reader (row 222). The OEIS A373721 package is
+finished (row 194); the author submits. Outside posting and letters are the author's.
+
+---
+
+# Older state (18 Dec 2026, about 03:15 UTC): kept, superseded by the page above
 
 One page so that a fresh context can pick up. Detail lives in the files named at the end; search them, do not read them whole.
 
@@ -73,7 +103,7 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
   `zerobuild/`, `h5search/`, `reuse/`. `lean/README.md` lists the Lean files.
 * `web/coordination.html` (artifact https://claude.ai/artifact/4emo6PZrLS31257vrsNiVK) is behind: last unit 73.
 
-## Helm session, 22 Dec 2026 (late): what is not yet written elsewhere
+## Helm session, 22 Dec 2026 (late): what is not yet written elsewhere (partly superseded by the top of this file)
 Results and statuses are in `tools/meet/FINDINGS.md` (rows 166–193; next is 194) and README §38–§41.
 * **OEIS A373721.** Not submitted; the author submits. Terms a(15)–a(24) have two full counts; a(25) = 53 has one.
   A worker (session `session_01MUVKBCENJHPka7mXD3o6az`) is finishing the evidence package in `oeis/A373721/`
