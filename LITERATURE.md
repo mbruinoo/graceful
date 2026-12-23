@@ -58,7 +58,7 @@ the paper's misprints and its counting convention (does n count nodes or edges?)
 | Rosa 1977 | 8 of 8 by image, **read twice** (20 typed blind, 0 corrections) | P_n has n edges |
 | Huang, Kotzig, Rosa 1982 | 18 of 18 by image, **read twice** (62 typed blind, no statement misread; 6 small corrections) | P_n has n edges. T(q1,q2,q3;0) in Thm 4.2: a centre with three neighbours, which carry q1, q2, q3 ≥ 1 leaves; the theorem puts 0 on the centre. Its proof misses (1, even, 1); [one line closes the gap](notes/hkr42.md) |
 | Flandrin, Fournier, Germa 1983 | 35 of 35 by image (33 printed pages), **read twice** (177 typed blind, no statement misread in the French; 9 corrections, 3 of them gaps in the added English version) | P_n has n edges. All 89 annex rows checked graceful by script; six edges in Annex 2 reconstructed. The case "path of 4h+1 edges, second node on h", used for all h ≥ 4 in Thm 1, is supported there only by drawings for h = 2 to 15 |
-| Kotzig 1984 | 23 of 23 by image | n = edges. Lemma 1 says "natural number > 1", Thm 7 "integer > 1" |
+| Kotzig 1984 | 23 of 23 by image, **read twice** (93 typed blind; one corrected: Remark 2 points to Fig. 2; 2 figure notes) | n = edges. Lemma 1 says "natural number > 1", Thm 7 "integer > 1" |
 | Rosa, Širáň 1995 | 15 of 15 by image (screenshots), **read twice** (43 typed blind, no statement misread; 4 small corrections) | n = edges. Thm 14 says n ≥ 3 edges; Cor. 16 and the abstract leave it out |
 | Chen, Lu, Yeh 1997 | 12 of 12 by image, **read twice** (41 typed blind, no statement misread; 3 small corrections) | "Banana tree" (p. 344): the i-th star has exactly i−1 edges, so Thm 5 is not about arbitrary stars |
 | Gallian, survey, 1st edition 1998 | 43 of 43 by image | P_n has n nodes |
