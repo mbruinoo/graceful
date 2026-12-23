@@ -1,0 +1,939 @@
+# n=1 words 1 pairs 1 not full 0
+# n=2 words 2 pairs 4 not full 0
+# n=3 words 3 pairs 9 not full 0
+# n=4 words 5 pairs 20 not full 0
+# n=5 words 8 pairs 40 not full 16
+5 1000 spine 1 side 3 missing 0 2
+5 1000 spine 3 side 3 missing 1
+5 1000 leaf 0 side 3 missing 1
+5 00000 spine 0 side 3 missing 1
+5 00000 spine 2 side 3 missing 0 2
+5 00000 spine 4 side 3 missing 1
+5 0100 spine 2 side 3 missing 1
+5 110 spine 0 side 3 missing 1
+5 0010 spine 1 side 3 missing 1
+5 101 spine 1 side 3 missing 0 2
+5 101 leaf 0 side 3 missing 1
+5 101 leaf 2 side 3 missing 1
+5 0001 spine 0 side 3 missing 1
+5 0001 spine 2 side 3 missing 0 2
+5 0001 leaf 3 side 3 missing 1
+5 011 spine 2 side 3 missing 1
+# n=6 words 13 pairs 78 not full 42
+6 10000 spine 0 side 3 missing 1
+6 10000 spine 3 side 3 missing 1
+6 000000 spine 1 side 3 missing 1
+6 000000 spine 4 side 3 missing 1
+6 01000 spine 2 side 4 missing 0 3
+6 01000 spine 4 side 4 missing 1 2
+6 1100 spine 0 side 3 missing 1
+6 1100 spine 1 side 3 missing 0 2
+6 1100 spine 2 side 3 missing 1
+6 1100 spine 3 side 3 missing 1
+6 1100 leaf 0 side 3 missing 1
+6 1100 leaf 1 side 3 missing 0 2
+6 00100 spine 0 side 3 missing 1
+6 00100 spine 1 side 3 missing 1
+6 00100 spine 2 side 3 missing 0 2
+6 00100 spine 3 side 3 missing 1
+6 00100 spine 4 side 3 missing 1
+6 00100 leaf 2 side 3 missing 0 2
+6 1010 spine 1 side 4 missing 0 3
+6 1010 leaf 0 side 4 missing 1 2
+6 00010 spine 0 side 4 missing 1 2
+6 00010 spine 2 side 4 missing 0 3
+6 0110 spine 1 side 3 missing 1
+6 0110 spine 2 side 3 missing 1
+6 1001 spine 0 side 3 missing 1
+6 1001 spine 3 side 3 missing 1
+6 00001 spine 1 side 3 missing 1
+6 00001 spine 4 side 3 missing 1
+6 0101 spine 2 side 4 missing 0 3
+6 0101 leaf 3 side 4 missing 1 2
+6 111 spine 0 side 3 missing 1
+6 111 spine 1 side 3 missing 0 2
+6 111 spine 2 side 3 missing 1
+6 111 leaf 0 side 3 missing 1
+6 111 leaf 1 side 3 missing 0 2
+6 111 leaf 2 side 3 missing 1
+6 0011 spine 0 side 3 missing 1
+6 0011 spine 1 side 3 missing 1
+6 0011 spine 2 side 3 missing 0 2
+6 0011 spine 3 side 3 missing 1
+6 0011 leaf 2 side 3 missing 0 2
+6 0011 leaf 3 side 3 missing 1
+# n=7 words 21 pairs 147 not full 45
+7 010000 spine 1 side 3 missing 1
+7 010000 spine 2 side 4 missing 0 3
+7 010000 spine 4 side 4 missing 1 2
+7 11000 spine 3 side 3 missing 1
+7 001000 spine 4 side 3 missing 1
+7 10100 spine 0 side 3 missing 1
+7 000100 spine 1 side 3 missing 1
+7 01100 spine 1 side 3 missing 1
+7 01100 spine 2 side 4 missing 0 3
+7 01100 spine 3 side 3 missing 1
+7 01100 spine 4 side 4 missing 1 2
+7 01100 leaf 2 side 3 missing 0 2
+7 10010 spine 0 side 4 missing 1 2
+7 10010 spine 2 side 4 missing 0 3
+7 10010 spine 3 side 3 missing 1
+7 000010 spine 1 side 4 missing 1 2
+7 000010 spine 3 side 4 missing 0 3
+7 000010 spine 4 side 3 missing 1
+7 01010 spine 0 side 5 missing 2
+7 01010 spine 2 side 5 missing 0 1 3 4
+7 01010 spine 4 side 5 missing 2
+7 01010 leaf 1 side 5 missing 2
+7 01010 leaf 3 side 5 missing 2
+7 1110 spine 0 side 3 missing 1
+7 1110 spine 1 side 4 missing 0 3
+7 1110 spine 2 side 3 missing 1
+7 1110 leaf 0 side 4 missing 1 2
+7 1110 leaf 1 side 3 missing 0 2
+7 00110 spine 0 side 4 missing 1 2
+7 00110 spine 1 side 3 missing 1
+7 00110 spine 2 side 4 missing 0 3
+7 00110 spine 3 side 3 missing 1
+7 00110 leaf 2 side 3 missing 0 2
+7 01001 spine 1 side 3 missing 1
+7 01001 spine 2 side 4 missing 0 3
+7 01001 spine 4 side 4 missing 1 2
+7 1101 spine 3 side 3 missing 1
+7 00101 spine 4 side 3 missing 1
+7 1011 spine 0 side 3 missing 1
+7 00011 spine 1 side 3 missing 1
+7 0111 spine 1 side 3 missing 1
+7 0111 spine 2 side 4 missing 0 3
+7 0111 spine 3 side 3 missing 1
+7 0111 leaf 2 side 3 missing 0 2
+7 0111 leaf 3 side 4 missing 1 2
+# n=8 words 34 pairs 272 not full 54
+8 0100000 spine 4 side 5 missing 2
+8 101000 spine 1 side 5 missing 2
+8 101000 spine 3 side 5 missing 2
+8 0001000 spine 2 side 5 missing 2
+8 0001000 spine 4 side 5 missing 2
+8 011000 spine 1 side 4 missing 1 2
+8 011000 spine 2 side 4 missing 0 3
+8 011000 spine 3 side 4 missing 0 3
+8 011000 spine 4 side 4 missing 1 2
+8 011000 spine 5 side 4 missing 1 2
+8 011000 leaf 2 side 4 missing 0 3
+8 010100 spine 1 side 3 missing 1
+8 010100 spine 4 side 5 missing 2
+8 100010 spine 1 side 5 missing 2
+8 0000010 spine 2 side 5 missing 2
+8 010010 spine 1 side 4 missing 1 2
+8 010010 spine 4 side 4 missing 1 2
+8 11010 spine 0 side 5 missing 2
+8 11010 spine 3 side 3 missing 1
+8 001010 spine 1 side 5 missing 2
+8 001010 spine 4 side 3 missing 1
+8 10110 spine 0 side 4 missing 1 2
+8 10110 spine 1 side 4 missing 0 3
+8 10110 spine 2 side 4 missing 0 3
+8 10110 spine 3 side 4 missing 1 2
+8 10110 leaf 0 side 4 missing 1 2
+8 10110 leaf 2 side 4 missing 0 3
+8 000110 spine 0 side 4 missing 1 2
+8 000110 spine 1 side 4 missing 1 2
+8 000110 spine 2 side 4 missing 0 3
+8 000110 spine 3 side 4 missing 0 3
+8 000110 spine 4 side 4 missing 1 2
+8 000110 leaf 3 side 4 missing 0 3
+8 01110 spine 0 side 5 missing 2
+8 01110 spine 1 side 3 missing 1
+8 01110 spine 2 side 5 missing 0 1 3 4
+8 01110 spine 3 side 3 missing 1
+8 01110 spine 4 side 5 missing 2
+8 01110 leaf 1 side 5 missing 2
+8 01110 leaf 2 side 3 missing 0 2
+8 01110 leaf 3 side 5 missing 2
+8 010001 spine 4 side 5 missing 2
+8 10101 spine 1 side 5 missing 2
+8 10101 spine 3 side 5 missing 2
+8 000101 spine 2 side 5 missing 2
+8 000101 spine 4 side 5 missing 2
+8 01101 spine 1 side 4 missing 1 2
+8 01101 spine 2 side 4 missing 0 3
+8 01101 spine 3 side 4 missing 0 3
+8 01101 spine 4 side 4 missing 1 2
+8 01101 leaf 2 side 4 missing 0 3
+8 01101 leaf 4 side 4 missing 1 2
+8 01011 spine 1 side 3 missing 1
+8 01011 spine 4 side 5 missing 2
+# n=9 words 55 pairs 495 not full 114
+9 10000000 spine 3 side 5 missing 1 3
+9 10000000 spine 7 side 5 missing 2
+9 10000000 leaf 0 side 5 missing 2
+9 000000000 spine 0 side 5 missing 2
+9 000000000 spine 4 side 5 missing 1 3
+9 000000000 spine 8 side 5 missing 2
+9 01000000 spine 2 side 5 missing 1 3
+9 01000000 spine 4 side 5 missing 2
+9 01000000 spine 6 side 5 missing 2
+9 1100000 spine 4 side 5 missing 2
+9 00100000 spine 5 side 5 missing 2
+9 1010000 spine 1 side 5 missing 2
+9 1010000 spine 5 side 5 missing 2
+9 1010000 leaf 0 side 5 missing 1 3
+9 00010000 spine 0 side 5 missing 1 3
+9 00010000 spine 2 side 5 missing 2
+9 00010000 spine 6 side 5 missing 2
+9 0110000 spine 2 side 5 missing 1 3
+9 0110000 spine 3 side 4 missing 0 3
+9 0110000 spine 4 side 5 missing 2
+9 0110000 spine 5 side 4 missing 1 2
+9 0110000 spine 6 side 5 missing 2
+9 1001000 spine 0 side 5 missing 2
+9 1001000 spine 4 side 5 missing 2
+9 1001000 spine 6 side 5 missing 1 3
+9 00001000 spine 1 side 5 missing 2
+9 00001000 spine 5 side 5 missing 2
+9 00001000 spine 7 side 5 missing 1 3
+9 0101000 spine 4 side 6 missing 2 3
+9 111000 spine 1 side 5 missing 2
+9 111000 spine 3 side 5 missing 2
+9 0011000 spine 2 side 5 missing 2
+9 0011000 spine 4 side 5 missing 2
+9 1000100 spine 1 side 5 missing 2
+9 00000100 spine 2 side 5 missing 2
+9 0100100 spine 4 side 5 missing 2
+9 101100 spine 1 side 5 missing 2
+9 101100 spine 3 side 5 missing 2
+9 0001100 spine 2 side 5 missing 2
+9 0001100 spine 4 side 5 missing 2
+9 011100 spine 4 side 5 missing 1 2 3
+9 011100 leaf 3 side 5 missing 0 4
+9 1000010 spine 0 side 5 missing 2
+9 1000010 spine 2 side 5 missing 2
+9 1000010 spine 4 side 5 missing 1 3
+9 00000010 spine 1 side 5 missing 2
+9 00000010 spine 3 side 5 missing 2
+9 00000010 spine 5 side 5 missing 1 3
+9 110010 spine 1 side 5 missing 2
+9 0010010 spine 2 side 5 missing 2
+9 101010 spine 1 side 6 missing 2 3
+9 0001010 spine 2 side 6 missing 2 3
+9 011010 spine 1 side 5 missing 2
+9 011010 spine 3 side 5 missing 1 3
+9 011010 spine 4 side 4 missing 1 2
+9 100110 spine 0 side 4 missing 1 2
+9 100110 spine 1 side 5 missing 2
+9 100110 spine 2 side 4 missing 0 3
+9 100110 spine 3 side 5 missing 1 3
+9 100110 leaf 0 side 5 missing 2
+9 0000110 spine 0 side 5 missing 2
+9 0000110 spine 1 side 4 missing 1 2
+9 0000110 spine 2 side 5 missing 2
+9 0000110 spine 3 side 4 missing 0 3
+9 0000110 spine 4 side 5 missing 1 3
+9 010110 spine 1 side 4 missing 1 2
+9 010110 spine 2 side 5 missing 1 3
+9 010110 spine 4 side 5 missing 2
+9 11110 spine 0 side 5 missing 1 2 3
+9 11110 leaf 1 side 5 missing 0 4
+9 001110 spine 1 side 5 missing 1 2 3
+9 001110 leaf 2 side 5 missing 0 4
+9 1000001 spine 3 side 5 missing 1 3
+9 1000001 leaf 0 side 5 missing 2
+9 1000001 leaf 6 side 5 missing 2
+9 00000001 spine 0 side 5 missing 2
+9 00000001 spine 4 side 5 missing 1 3
+9 00000001 leaf 7 side 5 missing 2
+9 0100001 spine 2 side 5 missing 1 3
+9 0100001 spine 4 side 5 missing 2
+9 0100001 spine 6 side 5 missing 2
+9 110001 spine 4 side 5 missing 2
+9 0010001 spine 5 side 5 missing 2
+9 101001 spine 1 side 5 missing 2
+9 101001 spine 5 side 5 missing 2
+9 101001 leaf 0 side 5 missing 1 3
+9 0001001 spine 0 side 5 missing 1 3
+9 0001001 spine 2 side 5 missing 2
+9 0001001 spine 6 side 5 missing 2
+9 011001 spine 2 side 5 missing 1 3
+9 011001 spine 3 side 4 missing 0 3
+9 011001 spine 4 side 5 missing 2
+9 011001 spine 5 side 4 missing 1 2
+9 011001 leaf 5 side 5 missing 2
+9 100101 spine 0 side 5 missing 2
+9 100101 spine 4 side 5 missing 2
+9 100101 leaf 5 side 5 missing 1 3
+9 0000101 spine 1 side 5 missing 2
+9 0000101 spine 5 side 5 missing 2
+9 0000101 leaf 6 side 5 missing 1 3
+9 010101 spine 4 side 6 missing 2 3
+9 11101 spine 1 side 5 missing 2
+9 11101 spine 3 side 5 missing 2
+9 001101 spine 2 side 5 missing 2
+9 001101 spine 4 side 5 missing 2
+9 100011 spine 1 side 5 missing 2
+9 0000011 spine 2 side 5 missing 2
+9 010011 spine 4 side 5 missing 2
+9 10111 spine 1 side 5 missing 2
+9 10111 spine 3 side 5 missing 2
+9 000111 spine 2 side 5 missing 2
+9 000111 spine 4 side 5 missing 2
+9 01111 spine 4 side 5 missing 1 2 3
+9 01111 leaf 3 side 5 missing 0 4
+# n=10 words 89 pairs 890 not full 162
+10 11000000 spine 1 side 5 missing 2
+10 11000000 leaf 1 side 5 missing 2
+10 001000000 spine 2 side 5 missing 2
+10 001000000 leaf 2 side 5 missing 2
+10 01100000 spine 4 side 5 missing 2
+10 01100000 spine 5 side 5 missing 2
+10 01100000 spine 6 side 5 missing 2
+10 10010000 spine 0 side 5 missing 2
+10 10010000 spine 2 side 5 missing 0 4
+10 10010000 spine 3 side 5 missing 1 3
+10 10010000 spine 4 side 5 missing 0 4
+10 10010000 spine 6 side 5 missing 2
+10 10010000 spine 7 side 5 missing 2
+10 10010000 leaf 0 side 5 missing 2
+10 000010000 spine 0 side 5 missing 2
+10 000010000 spine 1 side 5 missing 2
+10 000010000 spine 3 side 5 missing 0 4
+10 000010000 spine 4 side 5 missing 1 3
+10 000010000 spine 5 side 5 missing 0 4
+10 000010000 spine 7 side 5 missing 2
+10 000010000 spine 8 side 5 missing 2
+10 1110000 spine 0 side 5 missing 2
+10 1110000 spine 1 side 5 missing 2
+10 1110000 spine 3 side 5 missing 0 4
+10 1110000 spine 4 side 5 missing 2
+10 1110000 spine 5 side 5 missing 1 3
+10 00110000 spine 1 side 5 missing 2
+10 00110000 spine 2 side 5 missing 2
+10 00110000 spine 4 side 5 missing 0 4
+10 00110000 spine 5 side 5 missing 2
+10 00110000 spine 6 side 5 missing 1 3
+10 01001000 spine 1 side 5 missing 2
+10 01001000 spine 4 side 5 missing 2
+10 1011000 spine 1 side 5 missing 2
+10 1011000 spine 4 side 5 missing 2
+10 00011000 spine 2 side 5 missing 2
+10 00011000 spine 5 side 5 missing 2
+10 0111000 spine 4 side 6 missing 2 3
+10 0111000 leaf 3 side 6 missing 0 1 4 5
+10 10000100 spine 5 side 5 missing 2
+10 10000100 leaf 5 side 5 missing 2
+10 000000100 spine 6 side 5 missing 2
+10 000000100 leaf 6 side 5 missing 2
+10 01000100 spine 6 side 6 missing 1 4
+10 1100100 spine 1 side 5 missing 2
+10 1100100 spine 4 side 5 missing 2
+10 00100100 spine 2 side 5 missing 2
+10 00100100 spine 5 side 5 missing 2
+10 0110100 spine 4 side 5 missing 2
+10 0110100 leaf 4 side 5 missing 2
+10 1001100 spine 0 side 5 missing 1 3
+10 1001100 spine 1 side 5 missing 2
+10 1001100 spine 2 side 5 missing 0 4
+10 1001100 spine 4 side 5 missing 2
+10 1001100 spine 5 side 5 missing 2
+10 00001100 spine 1 side 5 missing 1 3
+10 00001100 spine 2 side 5 missing 2
+10 00001100 spine 3 side 5 missing 0 4
+10 00001100 spine 5 side 5 missing 2
+10 00001100 spine 6 side 5 missing 2
+10 0101100 spine 4 side 6 missing 2 3
+10 111100 spine 1 side 5 missing 2
+10 111100 spine 3 side 5 missing 2
+10 0011100 spine 2 side 5 missing 2
+10 0011100 spine 4 side 5 missing 2
+10 01000010 spine 1 side 5 missing 2
+10 01000010 spine 2 side 5 missing 1 3
+10 01000010 spine 5 side 5 missing 1 3
+10 01000010 spine 6 side 5 missing 2
+10 1100010 spine 0 side 6 missing 1 4
+10 00100010 spine 1 side 6 missing 1 4
+10 1010010 spine 2 side 5 missing 2
+10 1010010 spine 5 side 5 missing 2
+10 00010010 spine 3 side 5 missing 2
+10 00010010 spine 6 side 5 missing 2
+10 0110010 spine 5 side 4 missing 1 2
+10 0101010 spine 2 side 7 missing 3
+10 0101010 spine 4 side 7 missing 3
+10 111010 spine 1 side 6 missing 2 3
+10 0011010 spine 2 side 6 missing 2 3
+10 1000110 spine 0 side 5 missing 2
+10 1000110 spine 1 side 5 missing 2
+10 1000110 spine 2 side 5 missing 2
+10 00000110 spine 1 side 5 missing 2
+10 00000110 spine 2 side 5 missing 2
+10 00000110 spine 3 side 5 missing 2
+10 0100110 spine 1 side 4 missing 1 2
+10 110110 spine 1 side 5 missing 2
+10 110110 leaf 1 side 5 missing 2
+10 0010110 spine 2 side 5 missing 2
+10 0010110 leaf 2 side 5 missing 2
+10 101110 spine 1 side 6 missing 2 3
+10 101110 leaf 2 side 6 missing 0 1 4 5
+10 0001110 spine 2 side 6 missing 2 3
+10 0001110 leaf 3 side 6 missing 0 1 4 5
+10 011110 spine 1 side 5 missing 2
+10 011110 spine 4 side 5 missing 2
+10 1100001 spine 1 side 5 missing 2
+10 1100001 leaf 1 side 5 missing 2
+10 00100001 spine 2 side 5 missing 2
+10 00100001 leaf 2 side 5 missing 2
+10 0110001 spine 4 side 5 missing 2
+10 0110001 spine 5 side 5 missing 2
+10 0110001 spine 6 side 5 missing 2
+10 1001001 spine 0 side 5 missing 2
+10 1001001 spine 2 side 5 missing 0 4
+10 1001001 spine 3 side 5 missing 1 3
+10 1001001 spine 4 side 5 missing 0 4
+10 1001001 spine 6 side 5 missing 2
+10 1001001 leaf 0 side 5 missing 2
+10 1001001 leaf 6 side 5 missing 2
+10 00001001 spine 0 side 5 missing 2
+10 00001001 spine 1 side 5 missing 2
+10 00001001 spine 3 side 5 missing 0 4
+10 00001001 spine 4 side 5 missing 1 3
+10 00001001 spine 5 side 5 missing 0 4
+10 00001001 spine 7 side 5 missing 2
+10 00001001 leaf 7 side 5 missing 2
+10 111001 spine 0 side 5 missing 2
+10 111001 spine 1 side 5 missing 2
+10 111001 spine 3 side 5 missing 0 4
+10 111001 spine 4 side 5 missing 2
+10 111001 spine 5 side 5 missing 1 3
+10 0011001 spine 1 side 5 missing 2
+10 0011001 spine 2 side 5 missing 2
+10 0011001 spine 4 side 5 missing 0 4
+10 0011001 spine 5 side 5 missing 2
+10 0011001 spine 6 side 5 missing 1 3
+10 0100101 spine 1 side 5 missing 2
+10 0100101 spine 4 side 5 missing 2
+10 101101 spine 1 side 5 missing 2
+10 101101 spine 4 side 5 missing 2
+10 0001101 spine 2 side 5 missing 2
+10 0001101 spine 5 side 5 missing 2
+10 011101 spine 4 side 6 missing 2 3
+10 011101 leaf 3 side 6 missing 0 1 4 5
+10 1000011 spine 5 side 5 missing 2
+10 1000011 leaf 5 side 5 missing 2
+10 00000011 spine 6 side 5 missing 2
+10 00000011 leaf 6 side 5 missing 2
+10 0100011 spine 6 side 6 missing 1 4
+10 110011 spine 1 side 5 missing 2
+10 110011 spine 4 side 5 missing 2
+10 0010011 spine 2 side 5 missing 2
+10 0010011 spine 5 side 5 missing 2
+10 011011 spine 4 side 5 missing 2
+10 011011 leaf 4 side 5 missing 2
+10 100111 spine 0 side 5 missing 1 3
+10 100111 spine 1 side 5 missing 2
+10 100111 spine 2 side 5 missing 0 4
+10 100111 spine 4 side 5 missing 2
+10 100111 spine 5 side 5 missing 2
+10 0000111 spine 1 side 5 missing 1 3
+10 0000111 spine 2 side 5 missing 2
+10 0000111 spine 3 side 5 missing 0 4
+10 0000111 spine 5 side 5 missing 2
+10 0000111 spine 6 side 5 missing 2
+10 010111 spine 4 side 6 missing 2 3
+10 11111 spine 1 side 5 missing 2
+10 11111 spine 3 side 5 missing 2
+10 001111 spine 2 side 5 missing 2
+10 001111 spine 4 side 5 missing 2
+# n=11 words 144 pairs 1584 not full 140
+11 110000000 spine 1 side 5 missing 2
+11 0010000000 spine 2 side 5 missing 2
+11 011000000 spine 5 side 5 missing 2
+11 011000000 spine 6 side 6 missing 2 3
+11 011000000 leaf 2 side 5 missing 2
+11 010010000 spine 1 side 5 missing 2
+11 010010000 spine 4 side 6 missing 1 4
+11 10110000 spine 1 side 6 missing 2 3
+11 10110000 leaf 2 side 6 missing 0 5
+11 000110000 spine 2 side 6 missing 2 3
+11 000110000 leaf 3 side 6 missing 0 5
+11 01110000 spine 1 side 5 missing 2
+11 01110000 spine 3 side 5 missing 1 3
+11 11001000 spine 1 side 6 missing 2 3
+11 001001000 spine 2 side 6 missing 2 3
+11 10101000 spine 1 side 7 missing 3
+11 10101000 spine 5 side 7 missing 3
+11 000101000 spine 2 side 7 missing 3
+11 000101000 spine 6 side 7 missing 3
+11 01101000 spine 4 side 5 missing 2
+11 10011000 spine 5 side 6 missing 2 3
+11 10011000 leaf 4 side 6 missing 0 5
+11 000011000 spine 6 side 6 missing 2 3
+11 000011000 leaf 5 side 6 missing 0 5
+11 01011000 spine 1 side 5 missing 2
+11 01011000 spine 5 side 5 missing 2
+11 1111000 spine 1 side 5 missing 2
+11 1111000 leaf 3 side 6 missing 0 5
+11 00111000 spine 2 side 5 missing 2
+11 00111000 leaf 4 side 6 missing 0 5
+11 100000100 spine 6 side 5 missing 2
+11 0000000100 spine 7 side 5 missing 2
+11 10100100 spine 5 side 6 missing 2 3
+11 000100100 spine 6 side 6 missing 2 3
+11 01100100 spine 5 side 5 missing 2
+11 01010100 spine 2 side 7 missing 3
+11 01001100 spine 1 side 5 missing 1 2 3
+11 01001100 spine 3 side 5 missing 0 4
+11 1011100 spine 4 side 5 missing 2
+11 1011100 leaf 2 side 6 missing 0 5
+11 00011100 spine 5 side 5 missing 2
+11 00011100 leaf 3 side 6 missing 0 5
+11 0111100 spine 4 side 6 missing 2 3
+11 0111100 spine 5 side 5 missing 1 3
+11 010000010 spine 2 side 7 missing 3
+11 010000010 spine 4 side 7 missing 1 5
+11 010000010 spine 6 side 7 missing 3
+11 01100010 spine 3 side 6 missing 0 5
+11 01100010 spine 6 side 5 missing 2
+11 10010010 spine 3 side 6 missing 1 4
+11 10010010 spine 6 side 5 missing 2
+11 000010010 spine 4 side 6 missing 1 4
+11 000010010 spine 7 side 5 missing 2
+11 01010010 spine 1 side 5 missing 2
+11 01010010 spine 2 side 6 missing 0 5
+11 01010010 spine 3 side 5 missing 2
+11 01010010 spine 6 side 6 missing 2 3
+11 1110010 spine 3 side 5 missing 0 4
+11 1110010 spine 5 side 5 missing 1 2 3
+11 00110010 spine 4 side 5 missing 0 4
+11 00110010 spine 6 side 5 missing 1 2 3
+11 01001010 spine 1 side 6 missing 2 3
+11 01001010 spine 4 side 5 missing 2
+11 01001010 spine 5 side 6 missing 0 5
+11 01001010 spine 6 side 5 missing 2
+11 1101010 spine 4 side 7 missing 3
+11 00101010 spine 5 side 7 missing 3
+11 1011010 spine 1 side 5 missing 2
+11 1011010 spine 5 side 5 missing 2
+11 00011010 spine 2 side 5 missing 2
+11 00011010 spine 6 side 5 missing 2
+11 0111010 spine 2 side 7 missing 3
+11 0111010 spine 4 side 7 missing 1 3 5
+11 10000110 spine 1 side 6 missing 2 3
+11 10000110 spine 2 side 5 missing 2
+11 10000110 leaf 5 side 5 missing 2
+11 000000110 spine 2 side 6 missing 2 3
+11 000000110 spine 3 side 5 missing 2
+11 000000110 leaf 6 side 5 missing 2
+11 01000110 spine 1 side 5 missing 2
+11 01000110 spine 4 side 6 missing 0 5
+11 1100110 spine 1 side 5 missing 2
+11 00100110 spine 2 side 5 missing 2
+11 1010110 spine 2 side 5 missing 2
+11 00010110 spine 3 side 5 missing 2
+11 0110110 spine 3 side 5 missing 1 3
+11 1001110 spine 3 side 5 missing 1 3
+11 1001110 spine 5 side 5 missing 2
+11 00001110 spine 4 side 5 missing 1 3
+11 00001110 spine 6 side 5 missing 2
+11 0101110 spine 2 side 7 missing 1 3 5
+11 0101110 spine 4 side 7 missing 3
+11 111110 spine 0 side 5 missing 1 3
+11 111110 spine 1 side 6 missing 2 3
+11 0011110 spine 1 side 5 missing 1 3
+11 0011110 spine 2 side 6 missing 2 3
+11 11000001 spine 1 side 5 missing 2
+11 001000001 spine 2 side 5 missing 2
+11 01100001 spine 5 side 5 missing 2
+11 01100001 spine 6 side 6 missing 2 3
+11 01100001 leaf 2 side 5 missing 2
+11 01001001 spine 1 side 5 missing 2
+11 01001001 spine 4 side 6 missing 1 4
+11 1011001 spine 1 side 6 missing 2 3
+11 1011001 leaf 2 side 6 missing 0 5
+11 00011001 spine 2 side 6 missing 2 3
+11 00011001 leaf 3 side 6 missing 0 5
+11 0111001 spine 1 side 5 missing 2
+11 0111001 spine 3 side 5 missing 1 3
+11 1100101 spine 1 side 6 missing 2 3
+11 00100101 spine 2 side 6 missing 2 3
+11 1010101 spine 1 side 7 missing 3
+11 1010101 spine 5 side 7 missing 3
+11 00010101 spine 2 side 7 missing 3
+11 00010101 spine 6 side 7 missing 3
+11 0110101 spine 4 side 5 missing 2
+11 1001101 spine 5 side 6 missing 2 3
+11 1001101 leaf 4 side 6 missing 0 5
+11 00001101 spine 6 side 6 missing 2 3
+11 00001101 leaf 5 side 6 missing 0 5
+11 0101101 spine 1 side 5 missing 2
+11 0101101 spine 5 side 5 missing 2
+11 111101 spine 1 side 5 missing 2
+11 111101 leaf 3 side 6 missing 0 5
+11 0011101 spine 2 side 5 missing 2
+11 0011101 leaf 4 side 6 missing 0 5
+11 10000011 spine 6 side 5 missing 2
+11 000000011 spine 7 side 5 missing 2
+11 1010011 spine 5 side 6 missing 2 3
+11 00010011 spine 6 side 6 missing 2 3
+11 0110011 spine 5 side 5 missing 2
+11 0101011 spine 2 side 7 missing 3
+11 0100111 spine 1 side 5 missing 1 2 3
+11 0100111 spine 3 side 5 missing 0 4
+11 101111 spine 4 side 5 missing 2
+11 101111 leaf 2 side 6 missing 0 5
+11 0001111 spine 5 side 5 missing 2
+11 0001111 leaf 3 side 6 missing 0 5
+11 011111 spine 4 side 6 missing 2 3
+11 011111 spine 5 side 5 missing 1 3
+# n=12 words 233 pairs 2796 not full 121
+12 01000000000 spine 2 side 7 missing 3
+12 1001000000 spine 7 side 6 missing 2 3
+12 00001000000 spine 8 side 6 missing 2 3
+12 1000010000 spine 1 side 6 missing 2 3
+12 00000010000 spine 2 side 6 missing 2 3
+12 110010000 spine 1 side 6 missing 2 3
+12 0010010000 spine 2 side 6 missing 2 3
+12 010110000 spine 2 side 7 missing 3
+12 011001000 spine 2 side 7 missing 3
+12 011001000 spine 5 side 5 missing 2
+12 11101000 spine 1 side 7 missing 3
+12 001101000 spine 2 side 7 missing 3
+12 010011000 spine 1 side 5 missing 2
+12 11011000 spine 1 side 6 missing 2 3
+12 001011000 spine 2 side 6 missing 2 3
+12 01111000 spine 4 side 6 missing 2 3
+12 100100100 spine 6 side 6 missing 2 3
+12 0000100100 spine 7 side 6 missing 2 3
+12 010100100 spine 6 side 7 missing 2 4
+12 010010100 spine 4 side 6 missing 1 4
+12 10110100 spine 5 side 6 missing 2 3
+12 000110100 spine 6 side 6 missing 2 3
+12 01110100 spine 2 side 7 missing 3
+12 010001100 spine 6 side 7 missing 2 4
+12 10101100 spine 5 side 7 missing 3
+12 000101100 spine 6 side 7 missing 3
+12 01011100 spine 1 side 5 missing 2
+12 01011100 spine 2 side 7 missing 3
+12 01011100 spine 5 side 5 missing 2
+12 01011100 leaf 3 side 7 missing 0 6
+12 1000000010 spine 7 side 7 missing 3
+12 00000000010 spine 8 side 7 missing 3
+12 011000010 spine 2 side 7 missing 3
+12 011000010 spine 6 side 7 missing 3
+12 11100010 spine 1 side 7 missing 2 4
+12 001100010 spine 2 side 7 missing 2 4
+12 010010010 spine 1 side 5 missing 2
+12 010010010 spine 4 side 7 missing 1 2 4 5
+12 010010010 spine 7 side 5 missing 2
+12 11010010 spine 3 side 6 missing 1 4
+12 001010010 spine 4 side 6 missing 1 4
+12 10110010 spine 6 side 5 missing 2
+12 000110010 spine 7 side 5 missing 2
+12 01110010 spine 0 side 6 missing 2 3
+12 01110010 spine 1 side 6 missing 1 2 3 4
+12 01110010 spine 2 side 6 missing 0 1 4 5
+12 01110010 spine 3 side 6 missing 0 5
+12 01110010 spine 4 side 6 missing 0 5
+12 01110010 spine 6 side 6 missing 1 2 3 4
+12 01110010 leaf 1 side 6 missing 2 3
+12 01110010 leaf 2 side 6 missing 0 2 3 5
+12 01110010 leaf 3 side 6 missing 0 5
+12 11001010 spine 1 side 7 missing 2 4
+12 001001010 spine 2 side 7 missing 2 4
+12 01101010 spine 1 side 7 missing 1 3 5
+12 01101010 spine 5 side 7 missing 3
+12 10011010 spine 5 side 7 missing 3
+12 000011010 spine 6 side 7 missing 3
+12 01011010 spine 1 side 6 missing 2 3
+12 01011010 spine 6 side 6 missing 2 3
+12 1111010 spine 1 side 5 missing 2
+12 1111010 spine 4 side 7 missing 3
+12 1111010 spine 5 side 5 missing 2
+12 1111010 leaf 3 side 7 missing 0 6
+12 00111010 spine 2 side 5 missing 2
+12 00111010 spine 5 side 7 missing 3
+12 00111010 spine 6 side 5 missing 2
+12 00111010 leaf 4 side 7 missing 0 6
+12 010000110 spine 2 side 7 missing 3
+12 010000110 spine 6 side 7 missing 3
+12 10100110 spine 2 side 5 missing 2
+12 10100110 spine 5 side 7 missing 3
+12 000100110 spine 3 side 5 missing 2
+12 000100110 spine 6 side 7 missing 3
+12 01010110 spine 2 side 7 missing 3
+12 01010110 spine 6 side 7 missing 1 3 5
+12 01001110 spine 1 side 6 missing 1 2 3 4
+12 01001110 spine 3 side 6 missing 0 5
+12 01001110 spine 4 side 6 missing 0 5
+12 01001110 spine 5 side 6 missing 0 1 4 5
+12 01001110 spine 6 side 6 missing 1 2 3 4
+12 01001110 spine 7 side 6 missing 2 3
+12 01001110 leaf 4 side 6 missing 0 5
+12 01001110 leaf 5 side 6 missing 0 2 3 5
+12 01001110 leaf 6 side 6 missing 2 3
+12 1101110 spine 4 side 7 missing 3
+12 00101110 spine 5 side 7 missing 3
+12 1011110 spine 2 side 6 missing 2 3
+12 00011110 spine 3 side 6 missing 2 3
+12 0111110 spine 2 side 7 missing 3
+12 0111110 spine 4 side 7 missing 3
+12 0100000001 spine 2 side 7 missing 3
+12 100100001 spine 7 side 6 missing 2 3
+12 0000100001 spine 8 side 6 missing 2 3
+12 100001001 spine 1 side 6 missing 2 3
+12 0000001001 spine 2 side 6 missing 2 3
+12 11001001 spine 1 side 6 missing 2 3
+12 001001001 spine 2 side 6 missing 2 3
+12 01011001 spine 2 side 7 missing 3
+12 01100101 spine 2 side 7 missing 3
+12 01100101 spine 5 side 5 missing 2
+12 1110101 spine 1 side 7 missing 3
+12 00110101 spine 2 side 7 missing 3
+12 01001101 spine 1 side 5 missing 2
+12 1101101 spine 1 side 6 missing 2 3
+12 00101101 spine 2 side 6 missing 2 3
+12 0111101 spine 4 side 6 missing 2 3
+12 10010011 spine 6 side 6 missing 2 3
+12 000010011 spine 7 side 6 missing 2 3
+12 01010011 spine 6 side 7 missing 2 4
+12 01001011 spine 4 side 6 missing 1 4
+12 1011011 spine 5 side 6 missing 2 3
+12 00011011 spine 6 side 6 missing 2 3
+12 0111011 spine 2 side 7 missing 3
+12 01000111 spine 6 side 7 missing 2 4
+12 1010111 spine 5 side 7 missing 3
+12 00010111 spine 6 side 7 missing 3
+12 0101111 spine 1 side 5 missing 2
+12 0101111 spine 2 side 7 missing 3
+12 0101111 spine 5 side 5 missing 2
+12 0101111 leaf 3 side 7 missing 0 6
+# n=13 words 377 pairs 4901 not full 111
+13 100000000000 spine 11 side 7 missing 3
+13 100000000000 leaf 0 side 7 missing 3
+13 0000000000000 spine 0 side 7 missing 3
+13 0000000000000 spine 12 side 7 missing 3
+13 1011000000 spine 7 side 7 missing 3
+13 00011000000 spine 8 side 7 missing 3
+13 0101100000 spine 2 side 7 missing 3
+13 01000010000 spine 2 side 7 missing 3
+13 0110010000 spine 2 side 7 missing 3
+13 111010000 spine 1 side 7 missing 3
+13 0011010000 spine 2 side 7 missing 3
+13 0101001000 spine 6 side 7 missing 3
+13 101101000 spine 2 side 7 missing 3
+13 0001101000 spine 3 side 7 missing 3
+13 011101000 spine 2 side 8 missing 3 4
+13 1000011000 spine 1 side 7 missing 3
+13 00000011000 spine 2 side 7 missing 3
+13 101011000 spine 5 side 7 missing 3
+13 0001011000 spine 6 side 7 missing 3
+13 011011000 spine 2 side 7 missing 3
+13 11111000 spine 1 side 7 missing 3
+13 001111000 spine 2 side 7 missing 3
+13 0110000100 spine 2 side 7 missing 3
+13 0100001100 spine 2 side 7 missing 3
+13 011001100 spine 2 side 7 missing 3
+13 100101100 spine 6 side 7 missing 3
+13 0000101100 spine 7 side 7 missing 3
+13 010011100 spine 6 side 7 missing 2 4
+13 10111100 spine 5 side 7 missing 3
+13 000111100 spine 6 side 7 missing 3
+13 01111100 spine 6 side 7 missing 1 3 5
+13 0110000010 spine 1 side 7 missing 3
+13 1001000010 spine 7 side 7 missing 3
+13 00001000010 spine 8 side 7 missing 3
+13 0101000010 spine 8 side 7 missing 3
+13 111000010 spine 6 side 7 missing 3
+13 0011000010 spine 7 side 7 missing 3
+13 011010010 spine 4 side 7 missing 1 5
+13 011010010 spine 7 side 6 missing 1 4
+13 010110010 spine 4 side 8 missing 2 5
+13 11110010 spine 1 side 7 missing 2 4
+13 001110010 spine 2 side 7 missing 2 4
+13 0100001010 spine 1 side 7 missing 3
+13 101001010 spine 2 side 7 missing 3
+13 0001001010 spine 3 side 7 missing 3
+13 011001010 spine 2 side 8 missing 3 4
+13 011001010 spine 5 side 5 missing 2
+13 010101010 spine 4 side 9 missing 2 6
+13 100011010 spine 6 side 7 missing 3
+13 0000011010 spine 7 side 7 missing 3
+13 010011010 spine 4 side 8 missing 2 5
+13 01111010 spine 5 side 7 missing 1 3 5
+13 01111010 leaf 4 side 7 missing 0 6
+13 0100000110 spine 8 side 7 missing 3
+13 110000110 spine 6 side 7 missing 3
+13 0010000110 spine 7 side 7 missing 3
+13 011000110 spine 2 side 7 missing 3
+13 011000110 spine 6 side 7 missing 3
+13 100100110 spine 6 side 7 missing 3
+13 0000100110 spine 7 side 7 missing 3
+13 010100110 spine 3 side 5 missing 2
+13 010100110 spine 6 side 8 missing 3 4
+13 11100110 spine 5 side 7 missing 3
+13 001100110 spine 6 side 7 missing 3
+13 010010110 spine 1 side 6 missing 1 4
+13 010010110 spine 4 side 7 missing 1 5
+13 10110110 spine 5 side 7 missing 3
+13 000110110 spine 6 side 7 missing 3
+13 01110110 spine 2 side 7 missing 3
+13 01110110 spine 4 side 7 missing 1 3 5
+13 01110110 spine 6 side 7 missing 3
+13 10101110 spine 5 side 8 missing 3 4
+13 000101110 spine 6 side 8 missing 3 4
+13 01101110 spine 1 side 7 missing 3
+13 01101110 spine 3 side 7 missing 1 3 5
+13 01101110 spine 5 side 7 missing 3
+13 01011110 spine 2 side 7 missing 1 3 5
+13 01011110 leaf 3 side 7 missing 0 6
+13 1111110 spine 0 side 7 missing 1 3 5
+13 00111110 spine 1 side 7 missing 1 3 5
+13 10000000001 leaf 0 side 7 missing 3
+13 10000000001 leaf 10 side 7 missing 3
+13 000000000001 spine 0 side 7 missing 3
+13 000000000001 leaf 11 side 7 missing 3
+13 101100001 spine 7 side 7 missing 3
+13 0001100001 spine 8 side 7 missing 3
+13 010110001 spine 2 side 7 missing 3
+13 0100001001 spine 2 side 7 missing 3
+13 011001001 spine 2 side 7 missing 3
+13 11101001 spine 1 side 7 missing 3
+13 001101001 spine 2 side 7 missing 3
+13 010100101 spine 6 side 7 missing 3
+13 10110101 spine 2 side 7 missing 3
+13 000110101 spine 3 side 7 missing 3
+13 01110101 spine 2 side 8 missing 3 4
+13 100001101 spine 1 side 7 missing 3
+13 0000001101 spine 2 side 7 missing 3
+13 10101101 spine 5 side 7 missing 3
+13 000101101 spine 6 side 7 missing 3
+13 01101101 spine 2 side 7 missing 3
+13 1111101 spine 1 side 7 missing 3
+13 00111101 spine 2 side 7 missing 3
+13 011000011 spine 2 side 7 missing 3
+13 010000111 spine 2 side 7 missing 3
+13 01100111 spine 2 side 7 missing 3
+13 10010111 spine 6 side 7 missing 3
+13 000010111 spine 7 side 7 missing 3
+13 01001111 spine 6 side 7 missing 2 4
+13 1011111 spine 5 side 7 missing 3
+13 00011111 spine 6 side 7 missing 3
+13 0111111 spine 6 side 7 missing 1 3 5
+# n=14 words 610 pairs 8540 not full 21
+14 01100001000 spine 2 side 8 missing 3 4
+14 0101101000 spine 6 side 7 missing 3
+14 0110011000 spine 2 side 7 missing 3
+14 011111000 spine 2 side 8 missing 3 4
+14 0110010010 spine 2 side 7 missing 3
+14 011110010 spine 4 side 8 missing 2 5
+14 101011010 spine 2 side 7 missing 3
+14 0001011010 spine 3 side 7 missing 3
+14 010111010 spine 4 side 9 missing 2 6
+14 1010000110 spine 7 side 8 missing 3 4
+14 00010000110 spine 8 side 8 missing 3 4
+14 0100100110 spine 7 side 7 missing 3
+14 101100110 spine 6 side 7 missing 3
+14 0001100110 spine 7 side 7 missing 3
+14 010011110 spine 4 side 8 missing 2 5
+14 10111110 spine 5 side 8 missing 3 4
+14 000111110 spine 6 side 8 missing 3 4
+14 0110000101 spine 2 side 8 missing 3 4
+14 010110101 spine 6 side 7 missing 3
+14 011001101 spine 2 side 7 missing 3
+14 01111101 spine 2 side 8 missing 3 4
+# n=15 words 987 pairs 14805 not full 11
+15 011111100 spine 7 side 7 missing 1 3 5
+15 0110011010 spine 2 side 7 missing 3
+15 011111010 spine 6 side 9 missing 1 3 5 7
+15 0101100110 spine 7 side 7 missing 3
+15 011110110 spine 5 side 7 missing 1 3 5
+15 011101110 spine 4 side 9 missing 1 3 5 7
+15 011011110 spine 3 side 7 missing 1 3 5
+15 010111110 spine 2 side 9 missing 1 3 5 7
+15 11111110 spine 0 side 7 missing 1 3 5
+15 001111110 spine 1 side 7 missing 1 3 5
+15 01111111 spine 7 side 7 missing 1 3 5
+# n=16 words 1597 pairs 25552 not full 0
+# n=17 words 2584 pairs 43928 not full 18
+17 1000000000000000 spine 15 side 9 missing 4
+17 1000000000000000 leaf 0 side 9 missing 4
+17 00000000000000000 spine 0 side 9 missing 4
+17 00000000000000000 spine 16 side 9 missing 4
+17 0111111100 spine 8 side 9 missing 1 3 5 7
+17 0111111010 spine 7 side 9 missing 1 3 5 7
+17 0111110110 spine 6 side 9 missing 1 3 5 7
+17 0111101110 spine 5 side 9 missing 1 3 5 7
+17 0111011110 spine 4 side 9 missing 1 3 5 7
+17 0110111110 spine 3 side 9 missing 1 3 5 7
+17 0101111110 spine 2 side 9 missing 1 3 5 7
+17 111111110 spine 0 side 9 missing 1 3 5 7
+17 0011111110 spine 1 side 9 missing 1 3 5 7
+17 100000000000001 leaf 0 side 9 missing 4
+17 100000000000001 leaf 14 side 9 missing 4
+17 0000000000000001 spine 0 side 9 missing 4
+17 0000000000000001 leaf 15 side 9 missing 4
+17 011111111 spine 8 side 9 missing 1 3 5 7
+# n=18 words 4181 pairs 75258 not full 0
+# n=19 words 6765 pairs 128535 not full 11
+19 01111111100 spine 9 side 9 missing 1 3 5 7
+19 01111111010 spine 8 side 11 missing 1 3 5 7 9
+19 01111110110 spine 7 side 9 missing 1 3 5 7
+19 01111101110 spine 6 side 11 missing 1 3 5 7 9
+19 01111011110 spine 5 side 9 missing 1 3 5 7
+19 01110111110 spine 4 side 11 missing 1 3 5 7 9
+19 01101111110 spine 3 side 9 missing 1 3 5 7
+19 01011111110 spine 2 side 11 missing 1 3 5 7 9
+19 1111111110 spine 0 side 9 missing 1 3 5 7
+19 00111111110 spine 1 side 9 missing 1 3 5 7
+19 0111111111 spine 9 side 9 missing 1 3 5 7
+# n=20 words 10946 pairs 218920 not full 0
+# n=21 words 17711 pairs 371931 not full 20
+21 10000000000000000000 spine 19 side 11 missing 5
+21 10000000000000000000 leaf 0 side 11 missing 5
+21 000000000000000000000 spine 0 side 11 missing 5
+21 000000000000000000000 spine 20 side 11 missing 5
+21 011111111100 spine 10 side 11 missing 1 3 5 7 9
+21 011111111010 spine 9 side 11 missing 1 3 5 7 9
+21 011111110110 spine 8 side 11 missing 1 3 5 7 9
+21 011111101110 spine 7 side 11 missing 1 3 5 7 9
+21 011111011110 spine 6 side 11 missing 1 3 5 7 9
+21 011110111110 spine 5 side 11 missing 1 3 5 7 9
+21 011101111110 spine 4 side 11 missing 1 3 5 7 9
+21 011011111110 spine 3 side 11 missing 1 3 5 7 9
+21 010111111110 spine 2 side 11 missing 1 3 5 7 9
+21 11111111110 spine 0 side 11 missing 1 3 5 7 9
+21 001111111110 spine 1 side 11 missing 1 3 5 7 9
+21 1000000000000000001 leaf 0 side 11 missing 5
+21 1000000000000000001 leaf 18 side 11 missing 5
+21 00000000000000000001 spine 0 side 11 missing 5
+21 00000000000000000001 leaf 19 side 11 missing 5
+21 01111111111 spine 10 side 11 missing 1 3 5 7 9
+# n=22 words 28657 pairs 630454 not full 0
+# n=23 words 46368 pairs 1066464 not full 13
+23 0111111111100 spine 11 side 11 missing 1 3 5 7 9
+23 0111111111010 spine 10 side 13 missing 1 3 5 7 9 11
+23 0111111110110 spine 9 side 11 missing 1 3 5 7 9
+23 0111111101110 spine 8 side 13 missing 1 3 5 7 9 11
+23 0111111011110 spine 7 side 11 missing 1 3 5 7 9
+23 0111110111110 spine 6 side 13 missing 1 3 5 7 9 11
+23 0111101111110 spine 5 side 11 missing 1 3 5 7 9
+23 0111011111110 spine 4 side 13 missing 1 3 5 7 9 11
+23 0110111111110 spine 3 side 11 missing 1 3 5 7 9
+23 0101111111110 spine 2 side 13 missing 1 3 5 7 9 11
+23 111111111110 spine 0 side 11 missing 1 3 5 7 9
+23 0011111111110 spine 1 side 11 missing 1 3 5 7 9
+23 011111111111 spine 11 side 11 missing 1 3 5 7 9
+# n=24 words 75025 pairs 1800600 not full 16
+24 01000000000000000000000 spine 22 side 13 missing 6
+24 1010000000000000000000 spine 21 side 13 missing 6
+24 00010000000000000000000 spine 22 side 13 missing 6
+24 010110000000000000000 spine 20 side 13 missing 6
+24 1000000000000000001000 leaf 0 side 13 missing 6
+24 00000000000000000001000 spine 0 side 13 missing 6
+24 1000000000000000000010 leaf 0 side 13 missing 6
+24 00000000000000000000010 spine 0 side 13 missing 6
+24 10000000000000011010 leaf 0 side 13 missing 6
+24 000000000000000011010 spine 0 side 13 missing 6
+24 0100000000000000000001 leaf 21 side 13 missing 6
+24 101000000000000000001 leaf 20 side 13 missing 6
+24 0001000000000000000001 leaf 21 side 13 missing 6
+24 01011000000000000001 leaf 19 side 13 missing 6
+24 100000000000000000101 leaf 0 side 13 missing 6
+24 0000000000000000000101 spine 0 side 13 missing 6
