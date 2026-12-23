@@ -78,10 +78,11 @@ For v in a class of size f let x(v) = p(v) − (f−1)/2 be its signed distance 
 Leaves drop out. The identity says exactly that the edge labels have the right total, so it is not sufficient.
 
 **Relation to earlier work.**
-* *Modulo 2* it is Theorem 1.1 of [BCMRS] ("edge parity equals vertex parity"), which generalises a theorem of Huang, Kotzig and Rosa [HKR]. Their **parity property** is: all degrees in one class are odd, all in the other are even, and m(m−1)/2 and n(n−1)/2 have different parity, where m is the size of the odd class. A tree with this property has no α-labelling. *From the identity:* modulo 2, Σ deg(v) p(v) is then the sum of the positions in the odd class, m(m−1)/2. It should be (n−1)(n−2)/2, which has the parity of n(n−1)/2, because n−1, the degree sum of the even class, is even.
+* *Modulo 2* it is Theorem 1.1 of [BCMRS] ("edge parity equals vertex parity"), which generalises Theorem 3.3 of Huang, Kotzig and Rosa [HKR]. Their **parity property** is: all degrees in one class are odd, all in the other are even, and m(m−1)/2 and n(n−1)/2 have different parity, where m is the size of the odd class. A tree with this property has no α-labelling. *From the identity:* modulo 2, Σ deg(v) p(v) is then the sum of the positions in the odd class, m(m−1)/2. It should be (n−1)(n−2)/2, which has the parity of n(n−1)/2, because n−1, the degree sum of the even class, is even.
 * *The identity is stronger.* Take the spider with five legs of two edges, on 11 vertices. The middle vertices of the legs have degree 2 and fill their class, so they contribute 0. The centre contributes 4·x with x a half-integer, because its class has 6 vertices. So there is no α-labelling, while m = 6 and n = 11 give 15 and 55, both odd: the parity property does not hold.
 * *Shiue and Lu* [SL] count the s shortest edges in the same way (equation (3) in the proof of their Lemma 2.3). In our terms: if deg_s counts only the edges labelled 1, …, s, then Σ_v deg_s(v)·(depth of v) = s(s−1)/2, because an edge has label 1 + the two depths. For s = n−1 this is Proposition 2. They do not state that case.
-* *Rosa's* parity condition [R] concerns graphs with all degrees even, so it does not apply to trees. We did not find Proposition 2 stated anywhere, in a search of moderate depth. No claim of novelty.[^2]
+* *Huang, Kotzig and Rosa* use the exact count for one family, the double star with every edge subdivided ([HKR], Lemma 3.1, equation (1)).
+* *Rosa's* parity condition [R] concerns graphs with all degrees even, so it does not apply to trees. We did not find Proposition 2 stated for general trees, in a search of moderate depth. No claim of novelty.[^2]
 
 **Proposition 3 (a vertex adjacent to nearly all of the other class; Proved).** *Let c be a vertex in a class of size a, let k be the number of vertices of the other class not adjacent to c, and h the number of neighbours of c that are not leaves. If T has an α-labelling, then h ≤ 2 + k + √(2k(a−1)).*
 
@@ -98,7 +99,7 @@ A small edge has its A-end below position r. A large edge has its A-end above r,
 
 By the Cauchy–Schwarz inequality h₁ + h₂ ≤ √(2(k₁+k₂)(r + a−1−r)) = √(2k(a−1)). A neighbour of c that is not a leaf is the B-end of a small, large or middle edge. It is therefore at position 0, at position b−1, at one of the h₁ + h₂ further positions, or an end of one of the k middle edges. ∎
 
-For k = 0 this gives h ≤ 2. In a tree of diameter 4 the centre is adjacent to its whole opposite class, so *a tree of diameter 4 has an α-labelling exactly when it is a caterpillar*. This is **Classical** (Rosa [R], Theorems 2 and 3, the second stated there without proof). For k > 0 we did not find the bound in the literature we could read (light search). It is not comparable with Theorem 2.3 of [SL]. That theorem excludes a centre with p legs of two vertices and one of three for all p ≥ 3, where Proposition 3 needs p ≥ 6.
+For k = 0 this gives h ≤ 2. In a tree of diameter 4 the centre is adjacent to its whole opposite class, so *a tree of diameter 4 has an α-labelling exactly when it is a caterpillar*. This is **Classical**: stated by Rosa ([R], Theorems 2 and 3, the second without proof); first printed proof [HKR], Theorem 4.1. For k > 0 we did not find the bound in the literature we could read (light search). It is not comparable with Theorem 2.3 of [SL]. That theorem excludes a centre with p legs of two vertices and one of three for all p ≥ 3, where Proposition 3 needs p ≥ 6.
 
 ## 4. Maximum degree 3
 
@@ -152,16 +153,16 @@ Together with their data, a proof of the Conjecture for any N ≤ 37 would answe
 
 ## 5. What we do not know
 
-* **Whether Theorem J is in Huang, Kotzig and Rosa 1982 [HKR].** We have not read that paper. We know from [S] (Theorems 2.33, 2.34) that it joins two trees at a common vertex of label 0. We did not find "full and full gives full" in [CLY], [R], [SL], [BCMRS] or [S]. It takes three lines once the depth set is at hand.
-* **Whether it, or Lemma 4, is in Kotzig 1973 [K].** We know that paper only through [S]. [KTR] we know in full, from our notes on it.
-* Corollary V for arbitrary branches: we found the method (one instance is the proof for banana trees in [CLY]; bare paths with fast-growing lengths are in Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295)), not the statement.
+* **Whether Theorem J is known.** We did not find it, or Corollary V for arbitrary branches, in any of eight papers where it might be: [KTR], [CLY], [BCMRS], [SL], [R], [HKR], Rosa and Širáň 1995 and Kotzig 1984.[^6] [HKR] joins two trees by identifying two vertices of label 0 (Lemma 2.1, p. 32), never by an edge, and has no notion of depth. The theorem takes three lines once the depth set is at hand, so it may still be written down somewhere.
+* **What Kotzig 1973 [K] contains.** The depth set comes from that paper, which we know only through [S]. Of the papers we have not read it is the likeliest place for Theorem J or Lemma 4.
+* For Corollary V we found instances of the method (one is the proof for banana trees in [CLY]; bare paths with fast-growing lengths are in Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295)).
 * Whether the Conjecture holds; whether anything like it holds for maximum degree 4; what happens for v of degree 3, which we did not tabulate.
 
 ## References
 
 [BCMRS] G. Brinkmann, S. Crevals, H. Mélot, L. Rylands, E. Steffen, α-labelings and the structure of trees with nonzero α-deficit, *DMTCS* 14:1 (2012) 159–174, [link](https://dmtcs.episciences.org/569).
 [CLY] Chen, Lu, Yeh, Operations of interlaced trees and graceful trees, *Southeast Asian Bull. Math.* (1997) 337–348.
-[HKR] C. Huang, A. Kotzig, A. Rosa, Further results on tree labellings, *Utilitas Math.* 21 (1982) 31–48. **Not read.**
+[HKR] C. Huang, A. Kotzig, A. Rosa, Further results on tree labellings, *Utilitas Math.* 21C (1982) 31–48.
 [K] A. Kotzig, On certain vertex-valuations of finite graphs, *Utilitas Math.* 4 (1973) 261–290. **Not read; quoted from [S].**
 [KTR] K. M. Koh, T. Tan, D. G. Rogers, Interlaced trees: a class of graceful trees, in *Combinatorial Mathematics VI*, Springer LNM 748 (1979) 65–78.
 [R] A. Rosa, On certain valuations of the vertices of a graph, in *Theory of Graphs* (Rome 1966), 1967, 349–355.
@@ -173,3 +174,4 @@ Together with their data, a proof of the Conjecture for any N ≤ 37 would answe
 [^3]: `tools/meet/referee/work_slots_B/slotsets.cpp` (`slotsets n 3`, all labellings) and `tools/meet/referee/work_slots_A/all.cpp` (`all n n 3 need`, tree by tree; then `leftovers.sh`). At 21 vertices the first program ran a sample of the labellings, and a constraint solver (`finish.py`) settled every position still open. For this note the first program was run again at 16 to 20 vertices; the row for 21 is as reported by both referees (`slots_A.md` §6, `slots_B.md` Part 1).
 [^4]: `python3 check/nineteen.py` lists all α-labellings of this tree by the position of r. Up to the symmetries of the tree there are 298, 0, 672, 1645, 672, 0, 298 for positions 0, 2, …, 12, and none for odd positions.
 [^5]: As a check on the statement: `python3 check/parity.py 16` compares both sides for all 2,748 pairs of degree data with classes of at most 16 vertices, no disagreement. A longer argument and a larger check are in `tools/meet/referee/slots_B.md`, Part 3, and `three_C.md`.
+[^6]: J. Graph Theory 19 (1995) 201–215; Congr. Numer. 44 (1984) 197–219. The eight papers were read by several readers, some from imperfect scans: `tools/meet/FINDINGS.md`, rows 181, 184, 187, 189, 190, 197, 204, and `notes/papers_read_5.md`.

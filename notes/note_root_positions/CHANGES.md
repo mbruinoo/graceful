@@ -36,7 +36,7 @@ The second row bears on the builder: `src/two` states the rule with any graceful
 |---|---|---|
 | `src/slots` opening item 1, §3 row H(D), "Status" line | says "on 19 or more nodes" | **Fails** at 19; see README §41 |
 | `src/slots`, first bullet under Lemma 1 | Rosa's parity condition "is contained in it" | false as argued. Modulo 2 the identity is Theorem 1.1 of Brinkmann et al.; Rosa's condition is for graphs with all degrees even |
-| `src/slots` §6, diameter 4 | "I believe this is known" | Classical, Rosa 1967, Theorems 2 and 3 |
+| `src/slots` §6, diameter 4 | "I believe this is known" | Classical: stated by Rosa 1967 (Theorems 2, 3), proved in Huang–Kotzig–Rosa 1982, Theorem 4.1 |
 | `src/slots` §8 | Brinkmann et al. "not read" | read, ledger row 184 |
 | `src/e2e` item 4 | "gluing can never reach them" | false, 9 vertices (e2e_A §6) |
 | `src/e2e` §4 | 17- and 19-node branches: "about half the slots exist" | false: both are full (e2e_A) |
@@ -46,14 +46,14 @@ The second row bears on the builder: `src/two` states the rule with any graceful
 | README §41, 19-node argument | "one writer, not refereed" | one referee (three_C, row 195), and rewritten and checked here. Under the rule of 23 Dec 2026 this meets **Proved**, if the helm accepts this note as reader B |
 | README §41, "balance = parity property" | "one reader" | same remark for the old proof (writer slots_B, referee three_C); the new proof has one writer |
 | README §39, Corollary V | "each needed slot t_i lies in the slot set of C_i" | true, but the last branch has the weaker condition above |
-| README §41, wide node | the diameter-4 credit starts with Huang–Kotzig–Rosa and corrects itself further on | credit Rosa 1967 at once |
-| [LITERATURE.md](../../LITERATURE.md) | Rosa 1967 "not opened"; no rows for Brinkmann et al., Shiue–Lu, Rosa–Širáň, Chen–Lu–Yeh, Kotzig 1984 | rows 181, 184, 187, 189, 190, 197 of the ledger |
+| [LITERATURE.md](../../LITERATURE.md) | Rosa 1967 "not opened"; no rows for Brinkmann et al., Shiue–Lu, Rosa–Širáň, Chen–Lu–Yeh, Kotzig 1984 | rows 181, 184, 187, 189, 190, 197, 204 of the ledger |
 
 ## 5. What was checked, and what was not
 
 * **Checked at the source:** Superdock, arXiv:1403.1564: Definition 2.6 is the depth set with the credit to Kotzig; Theorems 2.33, 2.34 (joining at a common vertex on 0), 2.76, 2.77. His Theorem 2.8 (quoting Cattell) gives, for the centre of the path with 4 edges, everything except 0. The truth is {1}: position 2 is missing too.
 * **Not opened by me:** Brinkmann et al. (host blocked), Koh–Tan–Rogers, Chen–Lu–Yeh, Shiue–Lu, Rosa 1967. What the note says of them rests on `notes/papers_read_5.md` and ledger rows 181, 184, 189, 190. In particular the wording of the parity property, "Question 6.2.1", and equation (3) of Shiue–Lu were not compared with the originals.
-* **Not opened by anyone here:** Huang–Kotzig–Rosa 1982 and Kotzig 1973.
+* **Huang–Kotzig–Rosa 1982** was read while this note was being written (ledger row 204); the note uses that reading. Item 5 of the brief is therefore a statement now, not a question.
+* **Not opened by anyone here:** Kotzig 1973, the source of the depth set. README §39 says the list of likely papers is ended; this one should be added to it as open.
 * **Computed afresh** by [`check/depth.cpp`](check/depth.cpp), which shares no code with the earlier programs: full and empty depth sets to 14 vertices, 810, 2,389, 3,567 and 4,757, all equal to the referees' numbers; the 298, 0, 672, 1645 labellings of the 19-vertex tree equal those of three_C.
 * **Re-run, not rewritten:** the table at 16 to 21 vertices. The program of slots_B gives the same numbers again at 16 to 20. The column for 21 is taken from the two referee reports.
 * The crowd family (Lemma 3 of `src/slots`), used in one sentence of §4, is cited and not rewritten.
