@@ -1,9 +1,15 @@
 # The classical statements, tested on small trees
 
 **Found.** 47 statements, each with its source and exact hypotheses in Lean, tested by
-[`classical.cpp`](../test/classical.cpp). As our notes quoted them, **eight fail**. One is a real error about a real
-tree: [Cattell 2007](Zero.lean), Theorems 2 and 3, at the path of 5 nodes. The other failures are missing small-case conditions
-or a misprint. With the repairs below nothing fails.
+[`classical.cpp`](../test/classical.cpp). As our notes quoted them, **eight fail**. Two are real errors about real
+trees: [Cattell 2007](Zero.lean), Theorem 2 at the paths of 5 **and 9** nodes and Theorem 3 at the path of 5. The other failures are missing
+small-case conditions or a misprint. With the repairs below no test fails.
+
+*Correction, 23 Dec 2026.* An earlier version of this page said that Theorem 2 passed once the path of 5 nodes was repaired. That was
+wrong: the centre of the path of 9 nodes fails too. The test program had counted 2 failures but printed only the first.
+[The reader of the Lean statements](../../../tools/meet/referee/lean_statements.md) found it. The program now prints every failure and exits with an
+error if a repaired statement fails.
+
 **11 of the 47 are Proved in Lean** (the *Lean* column; Rosa's Theorem 3 and HKR's Theorem 4.1 are the same statement).
 
 ## What failed as quoted
@@ -11,19 +17,20 @@ or a misprint. With the repairs below nothing fails.
 | Statement | Smallest counterexample | Repair used in Lean |
 |---|---|---|
 | Cattell 2007, Thm 2 (same in Superdock Thm 2.8, ledger row 206): the centre of the path of 5 nodes misses only depth 0 | that node: it misses 0 **and 2**, D = {1}. Must be so: a depth set is symmetric ([`depthSet_symm`](../Defs.lean)). [Our note](../../../notes/note_root_positions/note.md) has it right | exception {0, 2} |
+| Cattell 2007, Thm 2: no exception for the path of 9 nodes | its centre misses 1 **and 3**, D = {0, 2, 4} (hand argument in the [reader's report](../../../tools/meet/referee/lean_statements.md)) | exception {1, 3} |
 | Cattell 2007, Thm 3: a node in the larger class, or any node when n ≡ 5, 9 (mod 12), can have any label in a graceful labelling | path of 5 nodes, label 2 on the centre. By hand: 0 and 4 must be neighbours, so 1 and 3 are the other pair, an edge of length 2; the edge from 2 to 0 or to 4 has length 2 as well | except this one case |
 | Shiue–Lu 2012, Thm 2.2, as in ledger row 189 | q = 1: stars, 4 nodes | q ≥ 2, which the paper's abstract has: our quotation |
 | Shiue–Lu 2012, Thm 2.3 | a node with one branch (the condition on two branches is empty), 2 nodes | at least 2 branches |
 | Rosa–Širáň 1995, Thm 14: α-size ≥ 5(n+1)/7, n edges | 0, 1 and 2 edges (one edge: 1 < 10/7) | round down |
 | Kotzig 1984, Lemma 1 and Thm 7 | one edge | at least 2 edges |
-| Flandrin–Fournier–Germa 1983 as printed by Cattell: labels 0 ≤ k ≤ n | k = n: no such label | k ≤ n − 1 |
+| Cattell's quotation of Flandrin–Fournier–Germa 1983, n nodes: labels 0 ≤ k ≤ n | k = n: no such label | k ≤ n − 1. The original is correct: there n counts edges (ledger row 215) |
 
-The slip at the path of 5 nodes is in the paper as printed (ledger row 208, checked on page images); the Flandrin–Fournier–Germa row is
-as Cattell prints it. For the other rows only the wording of our notes was available.
+Cattell's slips are in the paper as printed: the path of 5 nodes checked on page images (ledger row 208), the path of 9 nodes in the PDF text
+(row 218). At 9 nodes Cattell's Corollary 1 then fails as well: in α-labellings the centre takes only even labels. For the other rows only the wording of our notes was available.
 
-**Both versions are in Lean** ([`Printed.lean`](../Printed.lean)): the unrepaired one as `…_AsPrinted` (wording checked on the page) or `…_AsQuoted`
+**Both versions are in Lean** ([`Printed.lean`](../Printed.lean)): the unrepaired one as `…_AsPrinted` (wording checked in the paper) or `…_AsQuoted`
 (our notes), each **Proved** false with its witness; the repaired one under the plain name. Cattell's Corollary 1 for the same node, which
-allows label 2, is there too.
+allows label 2, is there too, and so is the path of 9 nodes (`cattell2_printed_path9`).
 
 One repaired definition: Cattell's Definition 5 prints negative depth as m − i, the paper's Example 4 uses m − 1 − i (m the number of nodes
 in the class). The library uses m − 1 − i ([`negDepth`](../Defs.lean)).
@@ -46,7 +53,7 @@ in the class). The library uses m − 1 − i ([`negDepth`](../Defs.lean)).
 | [`Rosa1967_Theorem2`](Rosa.lean) caterpillars | Rosa 1967, Thm 2 | OCR | α 16 | 8,384 | pass | stated |
 | `Rosa1967_Theorem3`, [`HuangKotzigRosa1982_Theorem41`](Gluing.lean) diameter 4 | Rosa 1967, Thm 3; HKR 1982, Thm 4.1, pp. 40–41 | OCR; page images | α 16 | 360 | pass | [**Proved**](../Diameter4.lean) |
 | `Rosa1967_Lemma1` parity for graphs | Rosa 1967, Lemma 1 | OCR | all graphs to 11 edges | 46,704 | pass | stated |
-| `Rosa1967_Theorem5_graceful`, `…_alpha` 0 on a path | Rosa 1967, Thm 5; Rosa 1977 | OCR; 1977 **unread** | paths to 20 nodes | 210 each | pass | stated |
+| `Rosa1967_Theorem5_graceful`, `…_alpha` 0 on a path | Rosa 1967, Thm 5; Rosa 1977 | OCR; 1977 page images (row 212) | paths to 20 nodes | 210 each | pass | stated |
 | `HrnciarHaviar2001_Theorem3` diameter 5 | Hrnčiar–Haviar 2001, Thm 3 | original | g 13 | 411 | pass | stated |
 | `HrnciarHaviar2001_caterpillarEnd` | Superdock Thm 2.13 | second-hand | α 16 | 50,204 | pass | stated |
 | `BurzioFerrarese1998_Theorem3` subdivision | Burzio–Ferrarese 1998, Thm 3 | original | trees to 7 nodes (13 after) | 24 | pass | stated |
@@ -82,9 +89,23 @@ in the class). The library uses m − 1 − i ([`negDepth`](../Defs.lean)).
 | [`VanBussel2004_Theorem3`](Zero.lean) | Van Bussel 2004, Thm 3 | original | g 13 | 25 | pass | stated |
 | `VanBussel2004_Theorem5`, `…Theorem7_1`, `…Theorem7_2` | Van Bussel 2004, Thms 5, 7 | original | g 13 | 236, 213, 23 | pass | stated |
 | `VanBussel2004_Conjecture4`, `…Conjecture6` | Van Bussel 2004 | original | g 13 | 2,288 | pass | **Conjecture** |
-| `Cattell2007_Theorem2` | Cattell 2007, Thm 2 | text layer | paths to 20 nodes | 210 | pass, repaired | stated |
-| `Cattell2007_Theorem3` | Cattell 2007, Thm 3 | text layer | paths to 20 nodes | 2,839 | pass, repaired | stated |
-| `FlandrinFournierGerma1983` | via Cattell; Superdock Thm 2.4 | **unread** | paths to 20 nodes | 2,786 | pass, repaired. Odd paths below 9: only 3 nodes (node 2, label 1), 5 (node 3, label 2), 7 (nodes 2, 4, 6, label 3) fail | stated |
+| `Cattell2007_Theorem2` | Cattell 2007, Thm 2 | PDF text; page image for the path of 5 | paths to 20 nodes | 210 | pass, repaired at 5 and 9 nodes | stated |
+| `Cattell2007_Theorem3` | Cattell 2007, Thm 3 | text layer | paths to 20 nodes | 2,838 | pass, repaired | stated |
+| `FlandrinFournierGerma1983` | Flandrin–Fournier–Germa 1983, Thms 1 and 2, p. 150, graceful part | page images (row 215) | paths to 20 nodes | 2,786 | pass. Odd paths below 9: only 3 nodes (node 2, label 1), 5 (node 3, label 2), 7 (nodes 2, 4, 6, label 3) fail | stated |
+
+**The note's own statements** ([Which root positions occur](../../../notes/note_root_positions/note.md)), all **Proved** in Lean, tested as a check on the wording:
+
+| Statement | Tested | Cases | Result |
+|---|---|---|---|
+| balance identity | every α-labelling to 16 nodes | 15,826,913 | pass |
+| Theorem J, wide | α 16, every node and branch | 9,477 | pass |
+| Corollary 1 | α 16, every node, branch and common depth | 1,055,024 | pass |
+| Lemma 4 | α 16, every leaf | 244,692 | pass |
+| Proposition 3, wide node | α 16, every node of a tree with an α-labelling | 482,586, of them 437 with k = 0 | pass |
+| Corollary V, α form | α 16, every node whose branches can be hung in some order that fits | 400,505 | pass |
+| Corollary V, last branch only graceful | g 13, the same | 26,394 | pass |
+
+The reader's own program, written from the English, tests the same statements to 14 nodes and finds no failure either.
 
 **Counts that agree with print:** trees without an α-labelling, 7 to 14 and 16 nodes: 1, 2, 5, 11, 22, 44, 82, 147; 432 (Brinkmann et al.,
 Appendix A). Not 0-centred, 6 to 13 nodes: 1, 0, 2, 0, 1, 1, 4, 0; not 0-ubiquitous: 1, 1, 3, 3, 4, 5, 9, 9 (Van Bussel, Tables 1 and 2).
@@ -97,6 +118,8 @@ cd lean/Graceful/test && g++ -O2 -fopenmp -o classical classical.cpp
 ./classical trees 16 10     # a few minutes: alpha-labellings to 16 nodes
 ./classical paths 20 ; ./classical pairs 7 ; ./classical kotzig 10 8 ; ./classical graphs 11   # seconds each
 ```
+
+Every failure is printed; statements marked *(before repair)* are meant to fail, and the exit code is 2 if any other does.
 
 The program is C++, written from the Lean statements by the same hand; `decide` is too slow for searches. So the test checks the
 *mathematics* of each statement; that the Lean text says the same thing has to be read. The constructions
