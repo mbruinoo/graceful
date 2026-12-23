@@ -42,3 +42,15 @@ Reader B (a third session) writes the clean proofs of the items that survive, on
 
 Scratch store authorised for all (tree names and counters only, nothing personal). Workers will be told what
 became of their results.
+
+## Session 3: Reader B (added after Referee A's report, ledger row 217)
+
+Read `tools/meet/referee/backlog_A.md`. Write ONE file, `notes/proofs/backlog_23dec.md`, holding the clean,
+corrected statement and full proof of each surviving item, in your own words, each followed by your own check
+(a program you write from your statement, not A's or the writer's): (1) parity rule for repairs, in A's
+stronger form, with the condition "p is not a leaf"; (2) equal branches in A's WIDER form (A's own argument:
+you are its first independent reader, so attack it first); (3) the one-cut criterion with A's new "only if"
+argument (again attack first); (4) the balance identity by the short proof; (5) the end lemma (n at least 2)
+and the 19-node argument; Lemma 6, Props. 5 and 7 of the root positions note. If a proof does not go through
+for you, say so and leave the item out: an item counts as Proved only if your check passes. Do not cite the
+equal-branches rule as Classical: the Koh, Rogers, Tan comparison rests on garbled reading notes.
