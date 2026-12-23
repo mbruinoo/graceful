@@ -46,7 +46,7 @@ We use (1) as the definition throughout. A single vertex has p = 0 and no sums; 
 
 *Proof.* By reversal X has an α-labelling in which b has depth d, so position far(X)−1−d; apply (a). The class of b in T has far(X)+near(C) vertices, so by reversal in T the position near(C)+d occurs as well. ∎
 
-**Theorem J [L]** (**Proved** for C full with far(X) ≤ far(C); **Argued** and machine-checked in the wider form stated here)**.** *Let (X, b) be full, f = far(X), and let D_C(c) contain 0, 1, …, f−1. If near(C) ≤ f, then X with C hung on its root is full.*
+**Theorem J (Proved) [L].** *Let (X, b) be full, f = far(X), and let D_C(c) contain 0, 1, …, f−1. If near(C) ≤ f, then X with C hung on its root is full.*
 
 *Proof.* Every d with 0 ≤ d ≤ f−1 lies in both depth sets. By Corollary 1, D_T(b) contains {0, …, f−1} and {near(C), …, near(C)+f−1}. As near(C) ≤ f, these cover {0, …, f+near(C)−1}, which is all of the class of b. ∎
 
@@ -56,7 +56,7 @@ In particular the theorem applies when both trees are full and near(C) ≤ far(X
 * X = one vertex, C = path on 4 vertices from an end (full): D_C ⊇ {0}, but near(C) = 2 > 1. The result is v₁…v₅ from v₁, not full.
 * X = path on 3 vertices from an end (full, f = 2), C = path on 2 vertices: near(C) = 1 ≤ 2, but D_C = {0} does not contain 1. The result is v₁…v₅ from v₃, not full.
 
-**Corollary V [L]** (**Proved** with (ii) read as: t_m or |C_m|−1−t_m lies in D(c_m); **Argued** and machine-checked in the wider form stated here)**.** *Let v have branches C₁, …, C_m with roots c₁, …, c_m, and put t_i = near(C₁) + … + near(C_{i−1}). Suppose*
+**Corollary V (Proved) [L].** *Let v have branches C₁, …, C_m with roots c₁, …, c_m, and put t_i = near(C₁) + … + near(C_{i−1}). Suppose*
 
 *(i) t_i ∈ D(c_i) for every i < m, and*
 *(ii) C_m has a graceful labelling in which c_m has label t_m.*
