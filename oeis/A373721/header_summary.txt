@@ -6,3 +6,5 @@
 # a(n)      trees with a node that gets label 0 in no graceful labeling
 # failnodes such nodes in all these trees together (two in one tree when a symmetry exchanges them)
 # seconds   wall time on 4 cores (2.3 GHz Xeon), other small jobs running at the same time
+#           n = 25 ran in two stretches (5529 s and 1495 s, added here): the machine was restarted in between. The 111 of 128
+#           pieces already finished were kept, the rest run again. The first stretch is counted to its last output file.

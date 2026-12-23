@@ -124,6 +124,10 @@ trees; the comment now says "up to automorphism", as his Theorem 7 does.
 recount in `tools/meet/referee/oeis_recount.md` covers n ≤ 24. Submit to a(24) as drafted, or recount 25 first
 and then replace "24" by "25" throughout and append ", 53" to DATA.
 
+**Second count, 23 Dec 2026: a(25) = 53 again**, by the separate program in
+[`oeis/A373721`](../oeis/A373721/README.md), which searched every node of all 104,636,890 trees. That folder holds the
+entry text to a(25), the list of trees for upload and the cross-checks; use it in place of the text above.
+
 ## House style, from entries read on oeis.org (22 Dec 2026)
 
 Read in the plain-text format: A373721 itself, A033472 (graceful labellings of trees; Knuth and Elkies),

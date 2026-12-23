@@ -6,6 +6,8 @@
 # a(n)      trees with a node that gets label 0 in no graceful labeling
 # failnodes such nodes in all these trees together (two in one tree when a symmetry exchanges them)
 # seconds   wall time on 4 cores (2.3 GHz Xeon), other small jobs running at the same time
+#           n = 25 ran in two stretches (5529 s and 1495 s, added here): the machine was restarted in between. The 111 of 128
+#           pieces already finished were kept, the rest run again. The first stretch is counted to its last output file.
  n      trees       kinds       nodes    searched  a(n)  failnodes   seconds  note
  0          1           0           0           0     0          0         -  the empty tree has no node
  1          1           1           1           1     0          0       0.0
@@ -32,3 +34,4 @@
 22    5623756    97055181   123722632   123722632    39         40     223.9
 23   14828074   268282855   341045702   341045702    43         43     780.4
 24   39299897   743724984   943197528   943197528    53         53    2023.2
+25  104636890  2067174645  2615922250  2615922250    53         54    7024.2
