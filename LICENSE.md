@@ -1,7 +1,5 @@
 # Licence
 
-*Draft for the author's review, 23 Dec 2026. Not in force until the author approves it.*
-
 You are welcome to use this notebook. Please credit it (see `CITATION.cff`).
 
 | What | Licence | Full text |

@@ -8,7 +8,10 @@ rev = "9f5e3ee2890d150b4b0cd169c90365256c03287b"
 
 [[lean_lib]]
 name = "Graceful"
-roots = ["GTCStatement", "Nest", "LegsFirst", "Graceful.Defs", "Graceful.Bridge"]
+roots = ["GTCStatement", "Nest", "LegsFirst", "Graceful.Defs", "Graceful.Bridge", "Graceful.Shapes",
+  "Graceful.Classical.Rosa", "Graceful.Classical.Kotzig", "Graceful.Classical.Gluing", "Graceful.Classical.NoAlpha",
+  "Graceful.Classical.Zero", "Graceful.Joining", "Graceful.Gluing", "Graceful.Balance",
+  "Graceful.KotzigOrder", "Graceful.TheoremJ", "Graceful.WideNode", "Graceful.Failures", "Graceful.Diameter4"]
 
 [[lean_lib]]
 name = "Core"
