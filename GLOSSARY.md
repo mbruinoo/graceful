@@ -599,7 +599,7 @@ above it](#throat). A leaf has the slot set 0. The set says how deep a waiting n
 
 A [caterpillar](#caterpillar) whose spine nodes carry at most one leaf each, with at most 2 bare spine nodes in a row, at most 3 with a leaf in a row, and the bare
 nodes spread evenly: in every stretch of the spine the bare nodes at even steps and those at odd steps differ by at most 2 in number. From 16 nodes on every node
-of it can stand on every place of its side (argued with a computer-checked base, not refereed: [`src/catpos`](src/catpos/WRITEUP.md)).
+of it can stand on every place of its side (**Proved**, with a computer-checked base, 23 Dec 2026: [`notes/proofs/catpos_23dec.md`](notes/proofs/catpos_23dec.md); the condition is on some reading of the spine).
 
 ![evenly leafed and not](figures/catpos_even.png)
 
