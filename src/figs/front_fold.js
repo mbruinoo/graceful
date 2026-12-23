@@ -34,8 +34,7 @@ const nodeAt = []; LAB.forEach((k, v) => { nodeAt[k] = v; });
 const T = {                                                   // the caption under the right-hand drawing at each step (the first sits under the single opening drawing); "scale" is the author's wording, the rest are drafts
   start: "A gracefully labelled tree", linear: "Linear diagram form", scale: "Draw edge labels as lengths, to scale",
   land: "Lay the nodes on a line", fold: "Fold each node over until the nodes are in order",
-  slide1: "Slide one arc along the line", loop: "The edge joins two other nodes: here it closes a loop",
-  slide2: "Slide another arc", tree: "A tree again, and a different one" };
+  slide: "The slide rule" };                                    // README Lemma 1; one caption for the whole closing part
 
 function plane(s, c) {                                        // s[i] = how far edge i has been pushed out; c = centre
   const pos = [[0, 0]];
@@ -141,13 +140,13 @@ function build() {
       const cost = nr * 10 + Math.abs(P[i] - arcs[i]) + Math.abs(Q[j] - P[j]); if (!best || cost < best.cost) best = { cost, steps: [[i, P], [j, Q]] }; } }
   const fr = (P, o) => ({ ...on, arcs: P.map((a, i) => [xc + a * U, xc + (a + TREE[i].k) * U]), ...o });
   let P = arcs.slice(), red = P.map(() => false);
-  for (const [i, Q] of best.steps) { const n = Math.round((0.9 + 0.4 * Math.abs(Q[i] - P[i])) * FPS), last = Q === best.steps[1][1];
-    title(last ? T.slide2 : T.slide1); hold(0.6, end, fr(P, { red, hl: i }));
+  for (const [i, Q] of best.steps) { const n = Math.round((1.7 + 0.5 * Math.abs(Q[i] - P[i])) * FPS), last = Q === best.steps[1][1];
+    if (!last) { title(T.slide); hold(1.2, end, fr(P, { red })); } hold(0.9, end, fr(P, { red, hl: i }));
     left.cut(i, [nodeAt[Q[i]], nodeAt[Q[i] + TREE[i].k]]);
     for (let f = 0; f < n; f++) { const w = ez((f + 1) / n), C = P.slice(); C[i] = P[i] + (Q[i] - P[i]) * w; left.setW(w);
       push(end, fr(C, { red: red.map((r, j) => r && j !== i), hl: i })); }
-    left.join(); P = Q; red = loop(P); title(last ? T.tree : T.loop);
-    hold(0.25, end, fr(P, { red, hl: i })); hold(last ? 3.2 : 2.4, end, fr(P, { red })); }
+    left.join(); P = Q; red = loop(P);
+    hold(0.4, end, fr(P, { red, hl: i })); hold(last ? 3.6 : 3.2, end, fr(P, { red })); }
   console.log("slides", arcs.join(""), "->", best.steps.map(x => x[1].join("")).join(" -> "));
   return F;
 }
