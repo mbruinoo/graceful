@@ -7,9 +7,11 @@ A working notebook on the [Graceful Tree Conjecture](https://en.wikipedia.org/wi
 
 Latest finding:
 
+This notebook found 11 new terms for the integer sequence, "Number of trees with n nodes which have nodes that cannot be gracefully labeled 0," originally published as [OEIS A373721](https://oeis.org/A373721) by M. Arnold (2024):
+
 0, 0, 0, 0, 0, 0, 1, 1, 3, 3, 4, 5, 9, 9, 14, **16, 19, 19, 26, 26, 34, 34, 39, 43, 53, 53**
 
-Eleven new terms found for the integer sequence, "Number of trees with n nodes which have nodes that cannot be gracefully labeled 0" ([OEIS A373721](https://oeis.org/A373721), Arnold 2024), from 16 onward. [Details](oeis/A373721/README.md)
+*(New terms in **bold**. [Details](oeis/A373721/README.md))*
 
 Visual summary:
 
