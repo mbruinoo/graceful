@@ -1,5 +1,7 @@
 # The combined build: legs first, leaves last
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`join_A`](../../tools/meet/referee/join_A.md), [`join_B`](../../tools/meet/referee/join_B.md)). README §38 says which parts are **Proved**, with the repairs, and which are not.
+
 **Question.** [Statement R](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/w3/WRITEUP.md) puts new leaves on inner nodes. Its only failures are bare tips. Is there an order of building in which a tip step never fails, and what do the leg tools add?
 
 **What was found.**

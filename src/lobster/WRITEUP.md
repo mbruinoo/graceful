@@ -1,5 +1,7 @@
 # Lobsters with enough leaves are graceful
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`lobster_A`](../../tools/meet/referee/lobster_A.md), [`lobster_B`](../../tools/meet/referee/lobster_B.md)). Theorems 1 and 2 are **Proved**; README §40. False below: the gap with every arc above it for a spine of **one** node with three or more arms (smallest 7 nodes); it holds from two spine nodes on. The reports add an explicit "enough". Literature: partly known, Ghosh, [arXiv:1306.2932](https://arxiv.org/abs/1306.2932).
+
 **Result.** Take a [lobster](../../GLOSSARY.md#lobster) and look at its [spine](../../GLOSSARY.md#spine). If every spine node carries at least one
 [arm](../../GLOSSARY.md#arm) (a node with leaves of its own) and enough single leaves, the lobster is graceful. The arms can be of any sizes, in any
 number, in any order. "Enough" depends only on the arms nearby, never on how long the spine is. The labelling even has a gap with every arc above it

@@ -1,5 +1,7 @@
 # Can the step carry itself? Towers of leaves and pairs with v fixed
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`trap_A`](../../tools/meet/referee/trap_A.md), [`trap_B`](../../tools/meet/referee/trap_B.md)). README §32 says which parts are **Proved**, with the repairs, and which are not.
+
 **The question.** [PD](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md) (§29) says: for every tree and every node v of largest degree, some graceful line with v on slot 0 lets every leaf come off, alone or in a true pair. For an induction we want a property that survives taking those leaves off again and again, with v staying on slot 0: a **tower**.
 
 **What was found.**

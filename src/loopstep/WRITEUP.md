@@ -1,5 +1,7 @@
 # Two brackets at a time always reach the star; short loop folds do not
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`twobr_A`](../../tools/meet/referee/twobr_A.md), [`twobr_B`](../../tools/meet/referee/twobr_B.md)). README §33 says which parts are **Proved**, with the repairs, and which are not.
+
 **The question.** With a node v fixed on slot 0, towers of leaves and true pairs fail ([`pdtower`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/pdtower/WRITEUP.md)). Add the loop fold of [README §30](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md). How small can the steps stay?
 
 **What was found.**

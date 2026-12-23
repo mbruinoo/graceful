@@ -1,5 +1,7 @@
 # Tips that come off alone, and any number of short legs on one node
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`tips_A`](../../tools/meet/referee/tips_A.md), [`tips_B`](../../tools/meet/referee/tips_B.md)). §1 to §3 are **Proved** with the referees' repairs, the table's last rows computer-assisted; README §38. To correct below: a tip of H survives only if it is not q itself; the change for an odd number of legs of 3 and the bound for the pair swap are argued only in the reports; the missing m are limits of the method. As statements "this tree is graceful" all families of the table are Classical, and the nested pairs at depth 0 are in Shan and Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295).
+
 **Found.** Take a tree with a chosen node v, and let one other node q carry K legs of 2 nodes. If the tree without those legs has a
 [linear diagram](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#graceful-line) with v on 0, a gap with every arc above it, and q standing next to that gap or one
 slot away from it, then the whole tree has a graceful labelling with v on 0, **for every K ≥ 1**, by an explicit rule. Legs of 3 nodes
