@@ -6,7 +6,7 @@
 // collision, and a pull toward one height that grows). No floor is drawn. As the tree flattens the edges bend
 // upward so they do not hide behind one another, and end as arcs. The placement is whatever the forces give; the
 // small starting jitter is the first (seeded) whose placement is the wanted number of exchanges from graceful.
-//   figures/front_tree_to_line.gif
+//   figures/front_tree_to_line_a.gif  ("room")   figures/front_tree_to_line_b.gif  ("seat")
 // Run: node src/figs/front_gifs.js      (needs playwright with chromium, and ffmpeg)
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
@@ -45,19 +45,24 @@ function pathDown(D, start, kinds, r) {
   return stages;
 }
 // The flattening. Returns positions and the bend of the edges for every frame (20 per second), and the placement.
-function simulate(tree, r, LY) {
+function simulate(tree, r, LY, mode) {
   const n = tree.n, FPS = 20, SUB = 3, RC = (n > 6 ? 17 : 19) + 3;
   const cy = tree.P.reduce((a, q) => a + q[1], 0) / n;
   const pos = tree.P.map(([x, y]) => [x + (r() - 0.5) * 16, y - cy + 210 + (r() - 0.5) * 16]), vel = pos.map(() => [0, 0]);
   const L = tree.E.map(([u, v]) => Math.hypot(pos[u][0] - pos[v][0], pos[u][1] - pos[v][1]));
   const ext = () => Math.max(...pos.map(q => q[1])) - Math.min(...pos.map(q => q[1])), ext0 = ext();
-  const T0 = 0.9, T2 = 4.6, T3 = 5.5, frames = [], bend = [];
+  const T0 = 0.9, T2 = 3.4, T3 = 4.1, frames = [], bend = [];
+  const X = k => 150 + k * 500 / (n - 1);
+  const rank0 = [...Array(n).keys()].sort((a, b) => pos[a][0] - pos[b][0]), slot0 = []; rank0.forEach((v, k) => slot0[v] = k);
   const cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
   for (let f = 0; f < Math.round(T2 * FPS); f++) {
     frames.push(pos.map(q => q.slice())); bend.push(Math.pow(cl(1 - ext() / ext0), 1.4));
     for (let k = 0; k < SUB; k++) {
       const t = (f + k / SUB) / FPS; if (t < T0) continue;
-      const pull = 0.05 * ez((t - T0) / 2.2), link = 0.25 * (1 - 0.9 * ez((t - T0 - 0.6) / 1.6)), spread = ez((t - T0 - 0.8) / 1.8);
+      // mode "room": the links let go early and the nodes make room along the row while they come down, so nothing jams.
+      // mode "seat": every node is also drawn toward its own seat in the row (its left-to-right rank at the start).
+      const pull = (mode === "seat" ? 0.07 : 0.09) * ez((t - T0) / 1.1), link = 0.25 * (1 - 0.95 * ez((t - T0 - 0.1) / 0.8)),
+        spread = mode === "seat" ? 0 : ez((t - T0 - 0.1) / 0.9), seat = mode === "seat" ? 0.06 * ez((t - T0) / 1.3) : 0;
       tree.E.forEach(([u, v], i) => { const dx = pos[v][0] - pos[u][0], dy = pos[v][1] - pos[u][1], d = Math.hypot(dx, dy) || 1e-6, c = link * (d - L[i]) / d / 2;
         vel[u][0] += dx * c; vel[u][1] += dy * c; vel[v][0] -= dx * c; vel[v][1] -= dy * c; });
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
@@ -65,7 +70,7 @@ function simulate(tree, r, LY) {
         vel[i][0] -= dx * c; vel[i][1] -= dy * c; vel[j][0] += dx * c; vel[j][1] += dy * c;
         const want = spread * 2.6 * RC, ax = Math.abs(dx);                               // room along the row
         if (ax < want) { const c2 = 0.05 * (want - ax) * (dx >= 0 ? 1 : -1); vel[i][0] -= c2; vel[j][0] += c2; } }
-      for (let i = 0; i < n; i++) { vel[i][1] += (LY - pos[i][1]) * pull; vel[i][0] += (400 - pos[i][0]) * 0.002;
+      for (let i = 0; i < n; i++) { vel[i][1] += (LY - pos[i][1]) * pull; vel[i][0] += (400 - pos[i][0]) * 0.002 + (X(slot0[i]) - pos[i][0]) * seat;
         vel[i][0] *= 0.6; vel[i][1] *= 0.6; pos[i][0] += vel[i][0]; pos[i][1] += vel[i][1]; }
       for (let it = 0; it < 4; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {   // collision
         const dx = pos[j][0] - pos[i][0], dy = pos[j][1] - pos[i][1], d = Math.hypot(dx, dy) || 1e-6;
@@ -74,7 +79,6 @@ function simulate(tree, r, LY) {
   }
   const order = [...Array(n).keys()].sort((a, b) => pos[a][0] - pos[b][0]), slot = []; order.forEach((v, k) => slot[v] = k);
   const settled = pos.every(q => Math.abs(q[1] - LY) < 6), b0 = bend[bend.length - 1];
-  const X = k => 150 + k * 500 / (n - 1);
   for (let f = 0; f < Math.round((T3 - T2) * FPS); f++) { const u = ez(f / ((T3 - T2) * FPS - 1));
     frames.push(pos.map((q, v) => [q[0] + (X(slot[v]) - q[0]) * u, q[1] + (LY - q[1]) * u])); bend.push(b0 + (1 - b0) * u); }
   return { frames, bend, slot, settled, T0 };
@@ -135,17 +139,18 @@ function draw(c,t){
 </script>`;
 
 const OPTS = [
-  ["front_tree_to_line", T8, ["swap"], 2, 3, true],
+  ["front_tree_to_line_a", T8, ["swap"], 2, 3, true, "room"],
+  ["front_tree_to_line_b", T8, ["swap"], 2, 3, true, "seat"],
 ];
 
 (async () => {
   const FPS = 20, tmp = fs.mkdtempSync(path.join(os.tmpdir(), "frontgif-"));
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 800, height: 600 } });
   await pg.setContent(PAGE);
-  for (const [name, tree, kinds, dist, seed, tally] of OPTS) {
+  for (const [name, tree, kinds, dist, seed, tally, mode] of OPTS) {
     const D = distances(tree, kinds), r = rng(seed), LY = tally ? 400 : 440; let sim, tilt;
     let best = -1;                       // the wanted number of moves if some tilt gives it, else the nearest below
-    for (let tries = 0; tries < 200; tries++) { const sm = simulate(tree, r, LY), d = D.get(sm.slot.join(""));
+    for (let tries = 0; tries < 200; tries++) { const sm = simulate(tree, r, LY, mode), d = D.get(sm.slot.join(""));
       if (sm.settled && d >= 1 && d <= dist && d > best) { best = d; sim = sm; tilt = tries; if (d === dist) break; } }
     if (!sim) throw new Error("no tilt found for " + name);
     const stages = pathDown(D, sim.slot, kinds, r);
