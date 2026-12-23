@@ -1,0 +1,138 @@
+n 7 cap 3 minv 1: labellings 116, rooted trees 28, (labelling, target) pairs 1615, mean repair 2.168
+  repair size: 1:29.226% 2:36.594% 3:24.149% 4:8.173% 5:1.858%
+  worst labelling, best neighbour S per T: 1:20 2:6 3:2
+  worst 5: ((((()())))()) (3 labellings) from (((()())())()) (8)
+  worst 5: (((()))((()))) (3 labellings) from ((((())))(())) (7)
+  worst 5: (((()()))(())) (3 labellings) from (((()())())()) (8)
+  worst 5: ((()())(()())) (2 labellings) from (((())())(())) (7)
+  base 25 trees (caterpillars); reached with c-safe steps: 1:26 2:27 3:28 of 28. Bottleneck B = 3
+    needs 3: ((())(())(())) (4 labellings)
+n 8 cap 3 minv 1: labellings 472, rooted trees 59, (labelling, target) pairs 10290, mean repair 2.411
+  repair size: 1:22.148% 2:33.547% 3:29.388% 4:11.516% 5:2.741% 6:0.661%
+  worst labelling, best neighbour S per T: 1:36 2:16 3:6 4:1
+  worst 6: ((((()())()))()) (2 labellings) from (((()())())()()) (14)
+  worst 6: (((((()()))()))) (1 labellings) from (((()()))(()())) (5)
+  worst 6: ((((((())()))))) (1 labellings) from (((((()()))))()) (6)
+  worst 6: (((((((()))))))) (1 labellings) from (((((())))())()) (21)
+  base 49 trees (caterpillars); reached with c-safe steps: 1:53 2:57 3:58 4:59 of 59. Bottleneck B = 4
+    needs 4: ((()())(())(())) (3 labellings)
+n 9 cap 3 minv 1: labellings 2158, rooted trees 126, (labelling, target) pairs 68734, mean repair 2.580
+  repair size: 1:18.627% 2:30.286% 3:32.018% 4:14.061% 5:3.767% 6:1.036% 7:0.205%
+  worst labelling, best neighbour S per T: 1:57 2:42 3:22 4:4 5:1
+  worst 7: ((((((()())))()))) (3 labellings) from ((((())()))(()())) (18)
+  worst 7: ((((((()))())()))) (4 labellings) from ((((()))())((()))) (24)
+  worst 7: (((((()))((()))))) (3 labellings) from (((((()))()))(())) (17)
+  worst 7: ((((()())(()())))) (2 labellings) from (((()())(()()))()) (8)
+  base 88 trees (caterpillars); reached with c-safe steps: 1:102 2:115 3:123 4:125 5:126 of 126. Bottleneck B = 5
+    needs 5: ((((())(())))()()) (5 labellings)
+n 10 cap 3 minv 1: labellings 10882, rooted trees 274, (labelling, target) pairs 486944, mean repair 2.742
+  repair size: 1:15.765% 2:26.668% 3:33.691% 4:17.625% 5:4.533% 6:1.245% 7:0.395% 8:0.079%
+  worst labelling, best neighbour S per T: 1:91 2:75 3:86 4:20 5:2
+  worst 8: (((((()())())()))()) (8 labellings) from (((((()()))()))()()) (20)
+  worst 8: ((((()())(()())))()) (2 labellings) from (((((()()))()))()()) (20)
+  worst 8: ((((((()())()))()))) (2 labellings) from (((((()))()))(()())) (33)
+  worst 8: ((((((())(())))()))) (3 labellings) from (((((()))(()))())()) (72)
+  base 160 trees (caterpillars); reached with c-safe steps: 1:190 2:216 3:259 4:273 5:274 of 274. Bottleneck B = 5
+    needs 5: ((()())(()())(()())) (7 labellings)
+n 11 cap 3 minv 1: labellings 59682, rooted trees 597, (labelling, target) pairs 3591835, mean repair 2.881
+  repair size: 1:13.683% 2:23.993% 3:33.944% 4:20.461% 5:5.718% 6:1.487% 7:0.519% 8:0.167% 9:0.029%
+  worst labelling, best neighbour S per T: 1:140 2:114 3:225 4:111 5:7
+  worst 9: (((((()()))((()()))))) (3 labellings) from ((((()()))((()())))()) (19)
+  worst 9: ((((((((())()))()))))) (5 labellings) from (((((())()))())((()))) (200)
+  worst 9: (((((((((()))))()))))) (5 labellings) from (((((()())))(()))(())) (101)
+  worst 9: ((((((((()())))()))))) (3 labellings) from (((((((())())))()))()) (81)
+  base 284 trees (caterpillars); reached with c-safe steps: 1:343 2:396 3:514 4:591 5:597 of 597. Bottleneck B = 5
+    needs 5: ((((()()))(()()))()()) (41 labellings)
+    needs 5: ((((()())(()())))()()) (15 labellings)
+    needs 5: (((()()))(()())(()())) (46 labellings)
+    needs 5: (((()()))((()()))(())) (39 labellings)
+    needs 5: (((()())(()()))((()))) (24 labellings)
+n 12 cap 3 minv 1: labellings 358880, rooted trees 1319, (labelling, target) pairs 28249659, mean repair 3.014
+  repair size: 1:12.061% 2:21.328% 3:33.762% 4:22.973% 5:7.111% 6:1.829% 7:0.616% 8:0.240% 9:0.069% 10:0.011%
+  worst labelling, best neighbour S per T: 1:224 2:162 3:456 4:434 5:39 6:4
+  worst 10: ((((((()())(()())))()))) (2 labellings) from ((((((()())))()))(()())) (131)
+  worst 10: (((((((((()))()))()))))) (10 labellings) from ((((((()()))()))())(())) (255)
+  worst 10: ((((((((()())()))()))))) (2 labellings) from (((((((())()))())()))()) (252)
+  worst 10: ((((((((())(())))()))))) (3 labellings) from ((((((())(())))())())()) (228)
+  base 505 trees (caterpillars); reached with c-safe steps: 1:611 2:713 3:954 4:1281 5:1315 6:1319 of 1319. Bottleneck B = 6
+    needs 6: ((((()()))((()())))()()) (50 labellings)
+    needs 6: (((()()))((()()))(()())) (69 labellings)
+    needs 6: (((()())(()()))(())(())) (69 labellings)
+    needs 6: (((((()())(()()))()))()) (8 labellings)
+n 13 cap 3 minv 1: labellings 2320258, rooted trees 2935, (labelling, target) pairs 233316084, mean repair 3.142
+  repair size: 1:10.738% 2:19.043% 3:32.890% 4:25.147% 5:8.754% 6:2.285% 7:0.722% 8:0.284% 9:0.105% 10:0.027% 11:0.004%
+  worst labelling, best neighbour S per T: 1:377 2:231 3:728 4:1343 5:246 6:8 7:2
+  worst 11: (((((((((()()))()))()))))) (8 labellings) from (((((((()()))()))())())()) (548)
+  worst 11: (((((((((()))(())))()))))) (23 labellings) from ((((((()()))(())))())(())) (714)
+  worst 11: (((((((((((()))))))()))))) (12 labellings) from (((((((()))()))))((())())) (1334)
+  worst 11: (((((((((()())())))()))))) (7 labellings) from (((((((()())())))()))(())) (381)
+  base 885 trees (caterpillars); reached with c-safe steps: 1:1073 2:1247 3:1688 4:2683 5:2925 6:2933 7:2935 of 2935. Bottleneck B = 7
+    needs 7: (((()()))((()()))((()()))) (57 labellings)
+    needs 7: ((((((()())(()()))())))()) (21 labellings)
+n 7 cap 99 minv 1: labellings 164, rooted trees 47, (labelling, target) pairs 2445, mean repair 2.193
+  repair size: 1:29.571% 2:34.969% 3:24.417% 4:8.712% 5:2.331%
+  worst labelling, best neighbour S per T: 1:41 2:4 3:2
+  worst 5: (((()()()))()) (1 labellings) from ((()()())()()) (3)
+  worst 5: ((((()())))()) (3 labellings) from ((()()())()()) (3)
+  worst 5: (((()))((()))) (3 labellings) from ((((())))(())) (7)
+  worst 5: (((()()))(())) (3 labellings) from (((()())())()) (8)
+  base 1 trees (star); reached with c-safe steps: 1:3 2:8 3:47 of 47. Bottleneck B = 3
+    needs 3: (((()))()()()) (3 labellings)
+    needs 3: (((()()))()()) (3 labellings)
+    needs 3: (((())())()()) (5 labellings)
+    needs 3: ((()()())()()) (3 labellings)
+    needs 3: ((())(())(())) (4 labellings)
+n 8 cap 99 minv 1: labellings 752, rooted trees 112, (labelling, target) pairs 17968, mean repair 2.424
+  repair size: 1:23.013% 2:32.447% 3:28.234% 4:12.372% 5:3.256% 6:0.679%
+  worst labelling, best neighbour S per T: 1:85 2:20 3:6 4:1
+  worst 6: (((()()()))()()) (1 labellings) from ((((()())))()()) (8)
+  worst 6: (((()()()()))()) (1 labellings) from ((()()()())()()) (5)
+  worst 6: ((((()())()))()) (2 labellings) from (((()())())()()) (14)
+  worst 6: (((()())()())()) (4 labellings) from (((())()()())()) (5)
+  base 1 trees (star); reached with c-safe steps: 1:4 2:10 3:111 4:112 of 112. Bottleneck B = 4
+    needs 4: ((()())(())(())) (3 labellings)
+n 9 cap 99 minv 1: labellings 4020, rooted trees 283, (labelling, target) pairs 142004, mean repair 2.587
+  repair size: 1:19.659% 2:29.566% 3:30.533% 4:14.519% 5:4.332% 6:1.174% 7:0.217%
+  worst labelling, best neighbour S per T: 1:163 2:71 3:39 4:10
+  worst 7: (((()()()()))()()) (1 labellings) from ((()()()())()()()) (8)
+  worst 7: (((()()()()()))()) (1 labellings) from ((()()()()())()()) (4)
+  worst 7: ((((()())()()))()) (5 labellings) from (((()())()())()()) (17)
+  worst 7: (((((()())())))()) (7 labellings) from (((()())()())()()) (17)
+  base 1 trees (star); reached with c-safe steps: 1:3 2:11 3:273 4:283 of 283. Bottleneck B = 4
+    needs 4: (((())(()))()()()) (9 labellings)
+    needs 4: ((((())(())))()()) (5 labellings)
+    needs 4: (((()())()())()()) (17 labellings)
+    needs 4: (((()()())())()()) (8 labellings)
+    needs 4: ((())(())(())(())) (7 labellings)
+n 10 cap 99 minv 1: labellings 23576, rooted trees 715, (labelling, target) pairs 1183969, mean repair 2.751
+  repair size: 1:16.538% 2:26.702% 3:31.996% 4:17.333% 5:5.329% 6:1.580% 7:0.440% 8:0.081%
+  worst labelling, best neighbour S per T: 1:316 2:166 3:173 4:55 5:5
+  worst 8: (((()()()()))()()()) (1 labellings) from ((((()()())))()()()) (17)
+  worst 8: (((()()()()()))()()) (1 labellings) from ((((()()()())))()()) (7)
+  worst 8: (((()()()()()()))()) (1 labellings) from ((()()()()()())()()) (6)
+  worst 8: ((((()())()()()))()) (6 labellings) from (((()()())()())()()) (17)
+  base 1 trees (star); reached with c-safe steps: 1:5 2:12 3:82 4:710 5:715 of 715. Bottleneck B = 5
+    needs 5: (((()()())(()))()()) (11 labellings)
+    needs 5: ((()()()())(())(())) (3 labellings)
+    needs 5: (((()())())(()()())) (11 labellings)
+    needs 5: ((()())(()())(()())) (7 labellings)
+    needs 5: ((()()()())(()()())) (1 labellings)
+n 11 cap 99 minv 1: labellings 155632, rooted trees 1837, (labelling, target) pairs 10564146, mean repair 2.876
+  repair size: 1:14.612% 2:24.357% 3:32.567% 4:19.494% 5:6.321% 6:1.830% 7:0.613% 8:0.178% 9:0.028%
+  worst labelling, best neighbour S per T: 1:569 2:314 3:588 4:333 5:31 6:2
+  worst 9: (((()()()()()))()()()) (1 labellings) from ((()()()()()())()()()) (10)
+  worst 9: (((()()()()()()))()()) (1 labellings) from ((()()()()()())()()()) (10)
+  worst 9: (((()()()()()()()))()) (1 labellings) from ((()()()()()()())()()) (5)
+  worst 9: ((((()())()()()()))()) (10 labellings) from (((()()()())()())()()) (25)
+  base 1 trees (star); reached with c-safe steps: 1:3 2:11 3:94 4:1793 5:1835 6:1837 of 1837. Bottleneck B = 6
+    needs 6: (((()()()()())())()()) (5 labellings)
+    needs 6: ((()()()()()()())()()) (5 labellings)
+n 12 cap 99 minv 1: labellings 1112032, rooted trees 4757, (labelling, target) pairs 99454494, mean repair 3.006
+  repair size: 1:12.858% 2:22.040% 3:32.616% 4:21.627% 5:7.476% 6:2.252% 7:0.770% 8:0.276% 9:0.074% 10:0.011%
+  worst labelling, best neighbour S per T: 1:1105 2:523 3:1450 4:1459 5:196 6:21 7:2 8:1
+  worst 10: (((()()()()()))()()()()) (1 labellings) from ((((()()()()())))()()()) (19)
+  worst 10: (((()()()()()()))()()()) (1 labellings) from ((()()()()()())()()()()) (20)
+  worst 10: (((()()()()()()()))()()) (1 labellings) from ((((()()()()()())))()()) (8)
+  worst 10: (((()()()()()()()()))()) (1 labellings) from ((()()()()()()()())()()) (7)
+  base 1 trees (star); reached with c-safe steps: 1:4 2:11 3:89 4:4445 5:4731 6:4754 7:4756 8:4757 of 4757. Bottleneck B = 8
+    needs 8: ((()()()()()())(())(())) (2 labellings)

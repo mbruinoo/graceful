@@ -20,10 +20,11 @@ search from the definition, and the script checks the property it shows. What **
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
-[Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [J-step](#j-step) ·
-[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
-[Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) ·
-[Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+[Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [Repair](#repair) ·
+[Walk at fixed size](#walk-at-fixed-size) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) ·
+[Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) ·
+[Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) ·
+[Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -512,6 +513,22 @@ number of [re-hangs](#re-hang) that keep the root and the pinned places. The sma
 ([`src/rehang`](src/rehang/WRITEUP.md) §7).
 
 ![the smallest stuck request](figures/gloss_stuck_request.png)
+
+## Repair
+
+One leaf of a gracefully labelled tree is hung on another node. Its edge now usually has a length that is already in use. A repair puts a few edges
+elsewhere so that every length occurs once again, for the new tree. Its size is the number of edges that end up in another place. In random
+labellings about 10 are enough at 50 as at 1,000 nodes (**Observation**, sampled; [`src/jump0`](src/jump0/WRITEUP.md)).
+
+![a repair that changes 3 edges](figures/gloss_repair.png)
+
+## Walk at fixed size
+
+A way to build a graceful labelling of a wanted tree without ever changing the number of nodes: start from a labelled tree, move one leaf at a time towards
+the wanted tree, and do a [repair](#repair) after each step. The start can be the star or a random labelling; the second works much
+better ([`src/jump0`](src/jump0/WRITEUP.md) §4).
+
+![half way on the two routes](figures/gloss_walk_fixed_size.png)
 
 ## J-step
 

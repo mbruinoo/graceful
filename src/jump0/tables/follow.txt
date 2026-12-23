@@ -1,0 +1,61 @@
+n 6, v with 3 or more edges, trees 4 (T- without labelling: 0)
+  follow number c(T)                 1:2 3:1 4:1
+  nearest pair T-,T                  1:2 2:1 3:1
+  worst T- instead of best           1:2 3:1 4:1
+  jumps from the star                1:1 2:1 3:1 4:1
+  mean over T of the mean distance from the best T-: 2.00
+  worst: ((())(())()) (3 labellings) from ((())()()()) (2)
+  no pair one jump apart: ((()())()()) (4 labellings), nearest 2
+  no pair one jump apart: ((())(())()) (3 labellings), nearest 3
+n 7, v with 3 or more edges, trees 11 (T- without labelling: 0)
+  follow number c(T)                 1:3 2:3 3:1 4:2 5:2
+  nearest pair T-,T                  1:9 2:1 3:1
+  worst T- instead of best           1:2 3:3 4:2 5:2 6:2
+  jumps from the star                1:1 2:2 3:5 4:1 5:2
+  mean over T of the mean distance from the best T-: 1.91
+  worst: ((()()())()()) (3 labellings) from ((()())()()()) (6)
+  worst: ((())(())(())) (4 labellings) from ((())(())()()) (6)
+  no pair one jump apart: ((()())()()()) (6 labellings), nearest 2
+  no pair one jump apart: ((())(())(())) (4 labellings), nearest 3
+n 8, v with 3 or more edges, trees 29 (T- without labelling: 0)
+  follow number c(T)                 1:5 2:6 3:3 4:7 5:3 6:1 7:3 8:1
+  nearest pair T-,T                  1:27 2:1 4:1
+  worst T- instead of best           1:2 3:3 4:5 5:8 6:4 7:4 8:3
+  jumps from the star                1:1 2:2 3:5 4:6 5:10 6:2 7:3
+  mean over T of the mean distance from the best T-: 2.26
+  worst: ((()()())()()()) (3 labellings) from ((()())()()()()) (9)
+  no pair one jump apart: ((()())()()()()) (9 labellings), nearest 2
+  no pair one jump apart: ((()()()())()()) (5 labellings), nearest 4
+n 9, v with 3 or more edges, trees 74 (T- without labelling: 0)
+  follow number c(T)                 1:3 2:9 3:16 4:16 5:15 6:7 7:6 8:1 9:1
+  nearest pair T-,T                  1:72 2:1 4:1
+  worst T- instead of best           1:2 2:1 3:2 4:10 5:14 6:23 7:16 8:3 9:2 10:1
+  jumps from the star                1:1 2:2 3:6 4:8 5:15 6:23 7:11 8:6 9:2
+  mean over T of the mean distance from the best T-: 2.46
+  worst: ((()()()())(())()) (6 labellings) from ((()()())(())()()) (18)
+  no pair one jump apart: ((()())()()()()()) (12 labellings), nearest 2
+  no pair one jump apart: ((()()()())()()()) (8 labellings), nearest 4
+n 10, v with 3 or more edges, trees 193 (T- without labelling: 0)
+  follow number c(T)                 1:7 2:9 3:22 4:42 5:56 6:36 7:9 8:8 9:1 10:3
+  nearest pair T-,T                  1:188 2:1 3:1 4:2 6:1
+  worst T- instead of best           1:3 2:1 3:3 4:4 5:16 6:48 7:59 8:33 9:17 10:7 11:1 12:1
+  jumps from the star                1:1 2:2 3:6 4:10 5:19 6:39 7:64 8:35 9:12 10:3 11:2
+  mean over T of the mean distance from the best T-: 2.71
+  worst: ((()()()()())()()()) (4 labellings) from ((()()()())()()()()) (14)
+  worst: ((()()())(()()())()) (7 labellings) from ((()()())(()())()()) (22)
+  worst: ((()()()())(())(())) (3 labellings) from ((()()())(())(())()) (72)
+  no pair one jump apart: ((()())()()()()()()) (16 labellings), nearest 2
+  no pair one jump apart: ((()()()())()()()()) (14 labellings), nearest 4
+  no pair one jump apart: ((()()()()()())()()) (6 labellings), nearest 6
+  no pair one jump apart: ((()()())(()()())()) (7 labellings), nearest 4
+  no pair one jump apart: ((()()()()())(())()) (6 labellings), nearest 3
+n 11, v with 3 or more edges, trees 500 (T- without labelling: 0)
+  follow number c(T)                 1:10 2:11 3:25 4:84 5:186 6:110 7:42 8:21 9:7 10:2 11:1 12:1
+  nearest pair T-,T                  1:497 2:1 4:1 6:1
+  worst T- instead of best           1:2 2:1 3:3 4:8 5:21 6:120 7:173 8:126 9:31 10:7 11:4 12:3 13:1
+  jumps from the star                1:1 2:2 3:6 4:14 5:27 6:50 7:98 8:186 9:78 10:28 11:7 12:3
+  mean over T of the mean distance from the best T-: 2.76
+  worst: ((()()()()()()())()()) (5 labellings) from ((()()()()()())()()()) (10)
+  no pair one jump apart: ((()())()()()()()()()) (20 labellings), nearest 2
+  no pair one jump apart: ((()()()())()()()()()) (20 labellings), nearest 4
+  no pair one jump apart: ((()()()()()())()()()) (10 labellings), nearest 6
