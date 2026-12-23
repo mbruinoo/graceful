@@ -6,7 +6,7 @@ Brief: [`notes/briefs/2026-12-23_caterpillar_positions.md`](../../notes/briefs/2
 
 **What was found.**
 
-1. **A statement for all sizes.** In an [evenly leafed caterpillar](../../GLOSSARY.md#evenly-leafed-caterpillar) (at most 2 bare spine nodes in a row, at most 3 with a leaf in a row, bare nodes spread evenly) with 16 or more nodes, **every node takes every place of its side** in some
+1. **A statement for all sizes.** In an [evenly leafed caterpillar](../../GLOSSARY.md#evenly-leafed-caterpillar) (at most 2 bare spine nodes in a row, at most 3 with a leaf in a row, bare nodes spread evenly) with 16 or more nodes, **every node takes every place of its side** (it is enough that *some* spine word of the tree has these properties: the spine may end at a leaf or one step before) in some
    [α-labelling](../../GLOSSARY.md#alpha-labelling). The proof [halves the caterpillar](../../GLOSSARY.md#halving-a-caterpillar) again and again (§3); the cases to 53 nodes are checked by computer.
 2. **So any two such caterpillars, joined by any edge, have an α-labelling** (§4), each with 16 or more nodes. In general these trees are not caterpillars.
 3. **The table for all caterpillars with at most 3 edges per node** (§2). From 16 to 23 nodes there are exactly two exceptions, both forced by the [balance rule](../../GLOSSARY.md#balance-rule): the end of a path of 4k + 1 nodes misses the middle; and if v has 2 neighbours and every other
@@ -15,7 +15,7 @@ Brief: [`notes/briefs/2026-12-23_caterpillar_positions.md`](../../notes/briefs/2
 5. **Where halving cannot work:** v at the end of a bare tail of more than half the nodes, middle place (§6). This is what keeps item 1 from covering all caterpillars.
 
 **Status.** Items 1 and 2: **Proved**, with a computer-checked base (23 Dec 2026, ledger row 228: referee A found no gap, [`tools/meet/referee/catpos_A.md`](../../tools/meet/referee/catpos_A.md); reader B's clean proof and own check, [`notes/proofs/catpos_23dec.md`](../../notes/proofs/catpos_23dec.md); the class is "some spine word in W(2)"). Item 3: **Observation** (all nodes of all such caterpillars, 16 to 23 nodes); that the two families are exceptions is argued for all sizes (§2).
-Item 4: **Observation** (samples). For paths, item 3 is Classical (Cattell 2007; Flandrin, Fournier, Germa 1983). The joining rule is Classical (Kotzig; Koh, Tan, Rogers 1979). Kotzig 1973 defines these sets and is unread here, so nothing below is checked against it. The Graceful Tree Conjecture stays open.
+Item 4: **Observation** (samples). For paths, item 3 is Classical (Cattell 2007; Flandrin, Fournier, Germa 1983). The joining rule is Classical (Kotzig; Koh, Tan, Rogers 1979). Kotzig 1973 has been read in full (ledger row 221): it has no sets for caterpillars. The Graceful Tree Conjecture stays open.
 
 ![halving](../../figures/catpos_halving.png)
 
@@ -96,9 +96,9 @@ So always ≤ β + 3 = j. Further |R| ≥ (n − β)/2, so R_x, R_y ≥ (|R| −
 | what joining left open, by search ([`request.cpp`](request.cpp)) | 1,836 demands at 20–25 nodes, all found | 198,546 demands at 20–29 nodes, all found; 12 more, all at 20 nodes, are impossible |
 | remaining sizes | — | 34 to 53: pairs without a usable cut (up to 46 nodes) from the table, all met; from 47 on every pair has a usable cut |
 | labellings found by search, checked by a separate program ([`verify.py`](verify.py)) | 0 wrong | 0 wrong |
-| second program, separate method for the sets ([`second.py`](second.py)): 17 to 37 nodes, 17,318 demands left to search | all found, 0 wrong; from 38 on [`cuts.py`](cuts.py) finds a usable cut for every word and node | **not done** |
+| second program, separate method for the sets ([`second.py`](second.py)): 17 to 37 nodes, 17,318 demands left to search | all found, 0 wrong; from 38 on [`cuts.py`](cuts.py) finds a usable cut for every word and node | referee A's own program: agrees on the whole base, 21 to 53 |
 
-So β = 1 rests on two programs, β = 2 on one (with checked search results).
+So both rest on two separate programs.
 
 ## 4. What it gives
 
@@ -145,7 +145,7 @@ At 200 and 500 nodes: 40 random (node, place) pairs per caterpillar.
 
 ## 7. Not checked
 
-No referee, no Lean. β = 2 has no second program. Literature: two searches (hits: Rosa, Hrnčiar and Haviar for ends, Chung and Hwang, Luiz, Campos and Richter for place 0), no statement on every place of every node of a caterpillar; Kotzig 1973 unread. Guesses before each run: [`expected.md`](expected.md).
+No Lean. Literature: two searches (hits: Rosa, Hrnčiar and Haviar for ends, Chung and Hwang, Luiz, Campos and Richter for place 0), no statement on every place of every node of a caterpillar. Guesses before each run: [`expected.md`](expected.md).
 
 ## 8. Commands
 

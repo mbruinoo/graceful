@@ -11,6 +11,9 @@
 
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.* Both nodes can stand next to the gap: v's side has an odd number of places when v is the exception (§1). In general the new tree is not a caterpillar.
 
+**Known before** (two searches, 23 Dec 2026; the statement above was not found): paths (Cattell 2007; Flandrin, Fournier, Germa 1983); place 0 for the ends of the longest paths and their neighbours (Hrnčiar and Haviar 2001; Rosa); place 0 for every node of caterpillars in which all inner nodes have the same number of edges (Chung and Hwang 1981) or with a
+perfect matching (Luiz, Campos and Richter 2020). The last two overlap this class. No claim that it is new beyond that.
+
 **Status.** Complete argument with a computer-checked base (§5). One writer; not refereed, so **not yet marked Proved**.
 
 ## 1. Words and the balance rule
