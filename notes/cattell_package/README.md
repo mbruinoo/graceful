@@ -45,3 +45,12 @@ With those two added to the list of exceptions, the theorem agrees with the sear
 
     python3 depth_sets.py 18
     g++ -O2 -o depth_sets depth_sets.cpp && ./depth_sets 20
+
+## Graceful labellings (Theorem 3; the survey's sentence)
+
+`graceful_labels.py N` lists every graceful labelling of P₂ … P_N and prints, for each path, the vertices whose
+impossible labels differ from the sentence on p. 10 of Gallian's Dynamic Survey (29th ed.): "the only cases … are
+n ≡ 3 (mod 4) or n ≡ 1 (mod 12), v in the smaller partite set, i = (n − 1)/2". Run to 13: it differs at P₅
+(the centre cannot have 2) and at P₁₁ and P₁₃ (those labels do occur). The impossible pairs up to 13 vertices are
+exactly those of Flandrin, Fournier, Germa (Ars Combin. 16 (1983) 149–181): P₃ centre label 1; P₅ centre label 2;
+P₇ label 3 on the 2nd, 4th, 6th vertex.
