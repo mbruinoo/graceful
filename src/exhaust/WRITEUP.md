@@ -1,5 +1,7 @@
 # Three exhaustive checks: root on 0, R*, W3
 
+> **Status (23 Dec 2026).** The "exactly one labelling" argument of item 6 has one independent referee, no gap ([`three_C`](../../tools/meet/referee/three_C.md)); not marked Proved.
+
 **Question.** Three statements carry the present plan of proof ([README §38](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md)). How far do they hold with no case left out? Is there a counterexample?
 
 **What was found.**

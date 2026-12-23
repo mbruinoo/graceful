@@ -1,5 +1,7 @@
 # One bracket at a time: the last third is a bubble sort; the rest is still open
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`stair_A`](../../tools/meet/referee/stair_A.md), [`stair_B`](../../tools/meet/referee/stair_B.md)). README §37 says which parts are **Proved**, with the repairs, and which are not.
+
 **What was found.**
 
 1. **Once the brackets longer than about N/3 form a staircase, one bracket at a time finishes the job, at every size (§2).** *Argued in full; not refereed.* If the outer staircase leaves at least λ − 1 slots on one side of the inner block, every filling of the block can be brought to the next staircase step. That always holds when λ ≤ (N + 4)/3. With λ slots on one side, *all* fillings of the block are joined to one another. The reason is a picture: the inner brackets can all be pushed to the right, and then they sort like cards.

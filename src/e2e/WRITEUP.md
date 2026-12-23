@@ -1,5 +1,7 @@
 # The plan, run end to end: where it stops, and what gets it going again
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`e2e_A`](../../tools/meet/referee/e2e_A.md), [`e2e_B`](../../tools/meet/referee/e2e_B.md)). Theorem J and Corollary V are **Proved** and the joining rule is Classical (Kotzig 1973); README §39. False below, and marked there: gluing "can never reach" a branch with no slot; "about half the slots" for the 17- and 19-node branches; the last two at once for two arbitrary branches.
+
 **What was found.** The [plan](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md) "legs first, leaves last" was run as one builder, by rules only, on whole trees.
 As it stood it breaks early: it builds nearly every tree on 30 nodes and almost none on 200. It does not break at the leaves. It breaks because a node that still waits for a branch sinks too far from the gap with every arc above it.
 

@@ -1,5 +1,7 @@
 # Where can the root of a branch stand?
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`slots_A`](../../tools/meet/referee/slots_A.md), [`slots_B`](../../tools/meet/referee/slots_B.md)). The candidate of item 1 **Fails** at 19 nodes, `((()((()())(()())))(()((()())(()()))))`; it stands as a **Conjecture** "from some size on". The balance rule, Lemmas 2 and 3 and the wide-node rule are **Proved**; README §41. False below, and marked there: the remark on Rosa's parity condition.
+
 **What was found.** A [branch](../../GLOSSARY.md#branch) has a [slot set](../../GLOSSARY.md#slot-set): the slots its root can take in a line with a gap under every arc. One simple count, the **balance rule**, says which slots are out of the question. For large branches without crowded nodes it seems to be nearly the whole truth.
 
 ![share of branches that reach all slots balance allows](../../figures/slots_fill.png)

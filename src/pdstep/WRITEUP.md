@@ -1,5 +1,7 @@
 # The induction step: undo one short cycle
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`cycle_A`](../../tools/meet/referee/cycle_A.md), [`cycle_B`](../../tools/meet/referee/cycle_B.md)). README §30 says which parts are **Proved**, with the repairs, and which are not.
+
 **What was found.**
 
 1. **A property that steps down by an argument, not by a check.** Put v on slot 0 of a graceful line and let π(c) be the length of the bracket from slot c towards v. Then π is a permutation of 1..n−1, and hanging all nodes of any one cycle of π straight onto v

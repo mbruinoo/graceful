@@ -1,5 +1,7 @@
 # Hubs: what replaces the depth when several arms are open
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`slot_A`](../../tools/meet/referee/slot_A.md), [`slot_B`](../../tools/meet/referee/slot_B.md)). Theorem 1 and Corollaries 2 and 3 are **Proved (computer-assisted)** with the repairs in the reports; README §36. To correct below: "six equal arms" is not a limit in general, some work from 79 nodes on (`slot_A`, one reader); the last-arm rule "d ≤ o + c − 1 is enough" needs an arm that starts with a bare node; "two free ends" (§4) **Fails** as worded, the corner pairs are missing at every size.
+
 **The question.** With one open end, a ring hands one number to the next: the depth of its last node ([`src/blocks`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/blocks/WRITEUP.md), [README §34](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md)). What does a hub with several long arms need? No literature search was made for this file, and it makes no claim of novelty.
 
 ## 1. What was found

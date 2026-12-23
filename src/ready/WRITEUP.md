@@ -1,5 +1,7 @@
 # Where ready lines come from
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`ready_A`](../../tools/meet/referee/ready_A.md), [`ready_B`](../../tools/meet/referee/ready_B.md)). §1, §2 and §4 are **Proved (computer-assisted)** with the referees' repairs; README §38. False below: the §3 sentence "asking for both is the same as asking for a line of T from which y and z each come off alone" (8-node line; smallest whole row 11 nodes). The argument of §4 for "why not one" rested on it and is rewritten in both reports. In Lemma 1 the copies go *immediately* beside the originals. That these trees are graceful is Classical.
+
 **Question.** [Statement R](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/GLOSSARY.md#r) says: v of degree 3 or more on slot 0, p any inner node of T′ other than v; then some line of T′ is ready for a new leaf at p. Lines for bigger trees should come from lines of smaller ones. By which steps?
 
 **What was found.**

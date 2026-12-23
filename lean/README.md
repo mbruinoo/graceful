@@ -133,7 +133,7 @@ path of 4 nodes a, b, c, d with labels 0, 3, 1, 2.
 | `LabTree G`, `Move G H` | the nodes are the labels 0 to n − 1 themselves; a move takes one edge out and puts another in, with a gracefully labelled tree before and after (Kotzig 1984) | |
 
 Three points to check with care. (1) `PosAlpha` does not say "the sums are 0 to n − 2"; that they are below n − 1 is proved
-(`PosAlpha.sum_lt`), and n − 1 different numbers below n − 1 are all of them. (2) Kotzig 1973 is unread: positive and negative
+(`PosAlpha.sum_lt`), and n − 1 different numbers below n − 1 are all of them. (2) Kotzig 1973 was unread when this was written (read on 23 Dec 2026, ledger row 221; the Lean definition has not been compared with p. 269): positive and negative
 depth are our reading of Cattell 2007, Definition 5; the depth set does not depend on it, because it is symmetric
 (`depthSet_symm`). (3) A tree of one node has the α-labelling 0 and D(v) = {0}.
 
