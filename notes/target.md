@@ -1,6 +1,6 @@
 # The declared target
 
-*Decided by the author, 23 Dec 2026: **start with C, then B, then A.** The current target is **C**. Move to B
+*Decided by the author, 23 Dec 2026: **start with C, then B, then A.** C ended 23 Dec 2026 (ledger rows 210, 213: no order, no bounded repair; it left the piece layout). The current target is **B**, first unit `notes/briefs/2026-12-23_piece_layout.md`. Move to B
 when C meets its "ends the attempt" condition below (the helm says so in the ledger and tells the author), and
 to A likewise after B.*
 
