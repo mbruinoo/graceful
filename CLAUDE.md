@@ -71,6 +71,20 @@ These come from the author's opening brief; treat them as standing.
   write-up that coins words carries a **Words** table (handle, plain meaning in the author's wording, one small
   example), complete enough that a person can be brought back into the loop at any point, even if that takes
   paragraphs. (Author, 22 Dec 2026.)
+* **Two interfaces, two sets of rules.** (The author, 23 Dec 2026, after the audit in `notes/audit_23dec.md`.)
+  Helm to author: pictures, consistent plain vocabulary, glossary links, every time, so the author can speak to
+  the field as it is. These are not to be relaxed or delayed. Helm to workers and workers among themselves: no
+  vocabulary or picture requirement at all; whatever finds a result, as long as it can be translated back.
+  The volume of working text is fine ("show your thinking"); it is the author-facing layer that must stay small
+  and correct.
+* **Before any launch** (agreed with the author, 23 Dec 2026): (1) the unit serves the declared target in
+  `notes/target.md` and its brief names the missing step and what result would end the attempt; (2) twenty
+  minutes searching our own notes (README, LITERATURE.md, `notes/`, the ledger) and the literature for the idea
+  under its literature names, with the hits put in the brief; (3) the brief is committed in `notes/briefs/`.
+  Each brief leaves about a fifth of the unit for the worker's own lead; follow-ups go to the session that found
+  the lead while it is alive; workers are told what became of their result.
+* **The public face is the author's.** The README on `main` is to be very short, human-readable, in the author's
+  own words and approved by him. Nothing is pushed to `main` and no public-facing summary is written for him.
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
@@ -79,7 +93,7 @@ These come from the author's opening brief; treat them as standing.
 
 | Word | Meaning |
 |---|---|
-| **Proved** | A complete argument is written in the README, or in a file the README cites, and (for results from multi-agent runs) two independent referees found no gap. |
+| **Proved** | A complete argument is written in the README, or in a file the README cites, and (for results from multi-agent runs) two independent readers passed it. From 23 Dec 2026: referee A attacks the argument; reader B then writes the clean, corrected proof in one file, and it counts only if B's own check passes. Computer-assisted results keep two separate programs. Results marked Proved before that date stand under the old rule (two referees found no gap). |
 | **Classical** | Proved by someone else; cite them. |
 | **Conjecture** | Believed, unproved, with stated evidence. |
 | **Observation** | True in every case checked; give the bound (`n ≤ …`). |
