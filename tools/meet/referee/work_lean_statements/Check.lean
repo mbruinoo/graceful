@@ -1,3 +1,6 @@
+-- NOTE (helm, 23 Dec 2026): this file is the reader's record against the library as of commit f8753869.
+-- Its theorem cattell2_repaired_false refutes the OLD repaired statement, corrected in 5f841802 (ledger row 218),
+-- so the file no longer compiles against the current library. Kept as a record; not part of the build.
 import Graceful.Printed
 import Graceful.TheoremJ
 import Graceful.WideNode
