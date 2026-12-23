@@ -6,7 +6,7 @@
 // collision, and a pull toward one height that grows). No floor is drawn. As the tree flattens the edges bend
 // upward so they do not hide behind one another, and end as arcs. The placement is whatever the forces give; the
 // small starting jitter is the first (seeded) whose placement is the wanted number of exchanges from graceful.
-//   figures/front_tree_to_line_a.gif  ("room")   figures/front_tree_to_line_b.gif  ("seat")
+//   figures/front_tree_to_line.gif   (five nodes; one node at a time is taken out and put into a gap)
 // Run: node src/figs/front_gifs.js      (needs playwright with chromium, and ffmpeg)
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
@@ -14,6 +14,8 @@ const fs = require("fs"), os = require("os"), path = require("path");
 
 const T6 = { n: 6, E: [[4, 1], [0, 3], [0, 2], [5, 1], [0, 1]],
   P: [[500, 235], [300, 235], [595, 140], [595, 330], [205, 140], [205, 330]] };
+const T5 = { n: 5, E: [[0, 1], [1, 2], [2, 3], [1, 4]],
+  P: [[205, 250], [325, 255], [445, 250], [595, 235], [520, 135]] };
 const T8 = { n: 8, E: [[0, 1], [1, 2], [2, 3], [1, 4], [2, 5], [2, 6], [3, 7]],
   P: [[170, 250], [290, 250], [430, 250], [560, 250], [290, 135], [370, 355], [490, 355], [655, 165]] };
 
@@ -23,7 +25,7 @@ function neighbours(pos, kinds) {            // pos[v] = slot of node v
   if (kinds.includes("swap")) for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
     const q = pos.slice(); q[a] = pos[b]; q[b] = pos[a]; out.push(q); }
   if (kinds.includes("insert")) for (let v = 0; v < n; v++) for (let j = 0; j < n; j++) {
-    const i = pos[v]; if (Math.abs(i - j) < 2) continue;
+    const i = pos[v]; if (i === j || (j === i - 1)) continue;     // j = i - 1 is the same move as its neighbour going right
     out.push(pos.map((s, u) => u === v ? j : i < j ? (s > i && s <= j ? s - 1 : s) : (s >= j && s < i ? s + 1 : s))); }
   return out;
 }
@@ -115,7 +117,7 @@ function draw(c,t){
  const vis=c.E.map((e,i)=>op(i)>0);
  const dup=val.map((x,i)=>vis[i]&&val.some((y,j)=>j!==i&&vis[j]&&y===x));
  let h="";
-  for(const v of movers){const q=pos(v); h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+8)+'" fill="'+YEL+'" opacity="'+Math.sin(Math.PI*cl(s*1.02))**0.4+'"/>';}
+  for(const v of movers.slice(0,1)){const q=pos(v); h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+8)+'" fill="'+YEL+'" opacity="'+Math.sin(Math.PI*cl(s*1.02))**0.4+'"/>';}
  c.E.forEach((e,i)=>{const P=pos(e[0]),Q=pos(e[1]),r=Math.abs(P[0]-Q[0])/2,hh=p*4/3*r;
    h+='<path d="M'+P[0]+' '+P[1]+' C'+P[0]+' '+(P[1]-hh)+' '+Q[0]+' '+(Q[1]-hh)+' '+Q[0]+' '+Q[1]+'" fill="none" stroke="'+(dup[i]?RED:"#111")+'" stroke-width="2.5"/>';});
  c.E.forEach((e,i)=>{const a=op(i); if(a<=0)return; const P=pos(e[0]),Q=pos(e[1]),r=Math.abs(P[0]-Q[0])/2,mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2-0.75*4/3*r,col=dup[i]?RED:"#111";
@@ -139,8 +141,7 @@ function draw(c,t){
 </script>`;
 
 const OPTS = [
-  ["front_tree_to_line_a", T8, ["swap"], 2, 3, true, "room"],
-  ["front_tree_to_line_b", T8, ["swap"], 2, 3, true, "seat"],
+  ["front_tree_to_line", T5, ["insert"], 2, 3, true, "seat"],
 ];
 
 (async () => {
