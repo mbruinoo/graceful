@@ -21,10 +21,10 @@ search from the definition, and the script checks the property it shows. What **
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
 [Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [Repair](#repair) ·
-[Walk at fixed size](#walk-at-fixed-size) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) ·
-[Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) ·
-[Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) ·
-[Pair swap](#pair-swap)
+[Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) ·
+[Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) ·
+[Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) ·
+[Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -506,6 +506,11 @@ that arc back exactly when x and y are as far apart as x′ and y′. A line of 
 
 ![one line of T2 leads back, another does not](figures/gloss_way_back.png)
 
+Some graceful labelling with this condition is called a *way back*. If the edge taken out and the edge put in have no node in common, there is one in every case
+checked from 11 nodes on (**Observation**; [`src/jump0`](src/jump0/WAYBACK.md)).
+
+![one labelling serves two trees](figures/gloss_exchange_way_back.png)
+
 ## Stuck request
 
 A request (the root on a given place, some nodes pinned at the ends) whose lines are all [rigid](#rigid-line) and stay so after any
@@ -529,6 +534,14 @@ the wanted tree, and do a [repair](#repair) after each step. The start can be th
 better ([`src/jump0`](src/jump0/WRITEUP.md) §4).
 
 ![half way on the two routes](figures/gloss_walk_fixed_size.png)
+
+## Piece layout
+
+Cut a tree into [caterpillars](#caterpillar) and lay them from the outside in: each piece takes the lowest and the highest numbers still unused, as a zigzag. Each place between two
+pieces leaves one length free: the number of nodes not yet laid. If the cut edges have exactly those lengths, in any order, the labelling is graceful. It is the
+rule of the [shells](#shell), used for a whole tree ([`src/jump0`](src/jump0/WAYBACK.md)).
+
+![a tree in three pieces](figures/gloss_piece_layout.png)
 
 ## J-step
 
