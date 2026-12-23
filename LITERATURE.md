@@ -43,6 +43,43 @@ Theorem J and Corollary V (README §39) were found in none of the papers below t
 | Van Bussel, *0-centred and 0-ubiquitously graceful trees*, Discrete Math. 277 (2004) 193–218 | Conjecture 6 and the tables compared with A373721 | in full, second reading | 188 |
 | Golomb, *How to number a graph* (1972) | coined "graceful"; reference [5] of Rosa 1977 | **not opened** | |
 
+## Readable copies
+
+On 23 December 2026 every paper in the author's private folder was copied out as text, page by page, so a statement can be
+quoted from the page and not from OCR. **Every page was read from its image**; the text layer or OCR was only a second
+witness. Drawn graphs are lists of nodes and edges, and a script checked the labellings the papers call graceful or α. The
+copies are private and are not in this repository. The brief is [here](notes/briefs/2026-12-23_pdf_pass.md). Each copy lists
+the paper's misprints and its counting convention (does n count nodes or edges?).
+
+| Paper | How read | What n counts, and what to watch |
+|---|---|---|
+| Rosa 1967 | 7 of 7 pages by image | n = edges; C_n is a path. Replaces our OCR reading |
+| Kotzig 1973 | 30 of 30 by image | n = edges. Lemma 13 prints q > 4r+4, its proof gives q ≥ 4r+4 |
+| Rosa 1977 | 8 of 8 by image | P_n has n edges |
+| Huang, Kotzig, Rosa 1982 | 18 of 18 by image | P_n has n edges. T(q1,q2,q3;0) in Thm 4.2: a centre with three neighbours, which carry q1, q2, q3 ≥ 1 leaves; the theorem puts 0 on the centre |
+| Flandrin, Fournier, Germa 1983 | 35 of 35 by image (33 printed pages), proofread by a second reader | P_n has n edges. All 89 annex rows checked graceful by script; five edges in Annex 2 reconstructed |
+| Kotzig 1984 | 23 of 23 by image | n = edges. Lemma 1 says "natural number > 1", Thm 7 "integer > 1" |
+| Rosa, Širáň 1995 | 15 of 15 by image (screenshots) | n = edges. Thm 14 says n ≥ 3 edges; Cor. 16 and the abstract leave it out |
+| Chen, Lu, Yeh 1997 | 12 of 12 by image | "Banana tree" (p. 344): the i-th star has exactly i−1 edges, so Thm 5 is not about arbitrary stars |
+| Gallian, survey, 1st edition 1998 | 43 of 43 by image | P_n has n nodes |
+| Van Bussel, MSc thesis 2000 | 168 of 168 by image, second half proofread by a second reader | n = nodes, m = edges |
+| Van Bussel 2004 | 26 of 26 by image | P_k has k nodes |
+| Cattell 2007 | 16 of 16 by image | P_n has n nodes. **Note added in proof**, p. 3176. Thm 2 as printed misses labels at the centres of the paths of 5 and 9 nodes; Thms 3 and 5 fail at the centre of the path of 5 nodes |
+| Shiue, Lu 2012 | 11 of 11 by image | in the comet S_{k,q}, q counts the edges of a leg. Thm 2.2 says q ≥ 2, Thm 2.3 says size q ≥ 2 and takes c to be the centre of the tree |
+| Brinkmann and others 2012 | 16 of 16 by image | n = nodes |
+| Vietri 2012 (preprint) | 14 of 14 by image | α there is not an α-labelling |
+| Superdock 2013 | 90 of 90 by image | P_n has n edges |
+| Ghosh, *On certain classes of graceful lobsters*, [arXiv:1306.2932](https://arxiv.org/abs/1306.2932) | 27 of 27 by image | m is edges in one place, matrix rows in another |
+| Rosa, *Anton Kotzig, the founder of graph theory in Slovakia*, Bull. ICA 93 (2021) 16–44 | 30 of 30 by image | history; no theorem used here |
+| Gallian, survey, 28th edition 2025 | 805 of 805 by image, one reader per page (publisher's open-access file) | P_n has n nodes. More than 1,000 misprints marked: check the cited paper. P. 10 says Cattell showed certain labels cannot be had on a path; Cattell says only that these cases are in doubt |
+| Arnold, Vitor 2026 | 39 of 39 by image | n changes meaning between sections. The failing roots are found by search, not proved |
+| Shan, Zhong 2026 | 17 of 17 by image | P_n has n nodes; leg lengths count edges |
+| Liu 2026 | 77 of 77 by image | N = edges of the final tree, n = nodes of the core |
+
+The five statements that [`lean/Graceful/Printed.lean`](lean/Graceful/Printed.lean) marks `AsQuoted` (Shiue–Lu Thms 2.2 and 2.3,
+Rosa–Širáň Thm 14, Kotzig 1984 Lemma 1 and Thm 7) all print the condition our notes had dropped (n > 1, q ≥ 2 or n ≥ 3): the fault was in our
+notes, not in the papers. Not in the folder, so not copied: Koh, Rogers, Tan 1979 and 1980.
+
 ## Close relatives of results in README §24–30
 
 | Source | Relative of | Difference |
@@ -81,7 +118,7 @@ Theorem J and Corollary V (README §39) were found in none of the papers below t
 | Guruswamy, Varadhan, Ars Combin. 151 (2020) 25–36 | none | **title only**: unicyclic graphs, not the caterpillar paper README §36 took it for |
 | Lapierre, McGuinness, JCMCC 94 (2015) 313–321 | caterpillar arms (§36) | **abstract only.** Attaches trees to a bipartite graceful tree, with conditions; not settled |
 | Shan, Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Thm 2–5; Panpa and others 2025, Rhys (via DS6); Dumitru, Nacu, hexagon [2612.05303v1](https://hexagonmath.org/2612.05303v1) | spiders (§35) | first and last **opened in part**. Spiders with 5, 6 and, claimed, 11 legs |
-| Luiz, Campos, Richter, Graphs Combin. 36 (2020) 1655–1673 | which node can carry 0 (§29, §32) | **not opened** (via Rofa and an abstract). Caterpillars of diameter 5 and 6, and larger ones with enough leaves, have 0 on every node |
+| Luiz, Campos, Richter, Graphs Combin. 36 (2020) 1655–1673 | which node can carry 0 (§29, §32) | **read in full** 17 Dec 2026 ([`notes/papers_read_4.md`](notes/papers_read_4.md)); Conjecture 2: "All caterpillars with diameter at least five are 0-rotatable." Caterpillars of diameter 5 and 6, and larger ones with enough leaves, have 0 on every node |
 | Rofa, [arXiv:2312.16235](https://arxiv.org/abs/2312.16235); [arXiv:2611.29448](https://arxiv.org/abs/2611.29448) | the same, symmetric spiders | **opened in part.** 0 on every node for legs up to 3, then 4 |
 | Arnold, Vitor, IJCSMT 12(3) (2026) 295–333; Dumas, aiXiv 2612.03218 (via Liu) | the same, all trees | **first: read in part** (publisher's PDF, per `src/attack2/explore/lit5/REPORT.md`: all 7,741 trees with 15 nodes; failing roots only on "scorpions"); the DOI in older notes does not resolve to the paper (author, 22 Dec 2026). **Second: not opened.** A search whose impossible roots lie in one class; almost all trees have 0 on every node. The second is not peer reviewed |
 | Knuth, quoted in Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877); [OEIS A033472](https://oeis.org/A033472) | Kotzig 1984 (§33) | **opened in part.** Kotzig counted gracefully labelled trees by hand for n ≤ 6. The paper itself: read since, table above |
