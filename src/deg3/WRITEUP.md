@@ -76,7 +76,7 @@ Branch `((()((()())(()())))(()((()())(()()))))`: root r with two children a, a�
 each d has two children c, each with two leaves. Root's side (even depth): r, x, x′, d, d′ and 8 leaves, f = 13
 nodes on places 0–12. Other side: a, a′ and the four c, g = 6 nodes.
 
-**End lemma** (one writer, not refereed). *If places 0, …, k−1 of one side hold leaves, then for s = 0, …, k
+**End lemma** (one writer; one referee, [`three_C`](../../tools/meet/referee/three_C.md): no gap once the condition "k smaller than the number of nodes on that side" is added, as here). *If places 0, …, k−1 of one side hold leaves, and k is smaller than the number of nodes on that side, then for s = 0, …, k
 the arc of sum s joins place s of that side to place 0 of the other side.* Proof: the arc of sum s joins places
 (i, s−i). For s = 0 that is (0, 0). If it holds below s ≤ k, then each place i < s holds a leaf whose only arc is
 already the one of sum i, so i = s. ∎ ([picture](../../figures/gloss_end_lemma.png))
