@@ -4,7 +4,7 @@ What the notebook's literature passes found, in one place. Each line says what t
 how it was read. "Quoted" means read only through another paper's quotation; "not opened" means wanted and not
 reached. The passes are ledger rows 75, 86, 101, 103 and 106 of
 [`tools/meet/FINDINGS.md`](tools/meet/FINDINGS.md); quotes there were collected by search agents and not
-re-verified by hand. Nothing here is a claim of novelty.
+re-verified by hand. The papers read on 22 and 23 December 2026 have [their own table](#read-on-22-and-23-december-2026). Nothing here is a claim of novelty.
 
 PDFs are not kept in this repository (see "Where the papers live" at the end).
 
@@ -13,11 +13,35 @@ PDFs are not kept in this repository (see "Where the papers live" at the end).
 | Source | What it gives | How read |
 |---|---|---|
 | Rosa, *On certain valuations of the vertices of a graph*, 1967 | graceful and α-labelings; caterpillars; no α-labelling at diameter 4 unless a caterpillar (Thms 2, 3) | **read 22 Dec 2026** from the OCR text layer, figures and some formulas not legible (ledger row 190) |
-| Huang, Kotzig, Rosa, *Further results on tree labellings*, Utilitas Math. 21C (1982) 31–48 (**read in full 23 Dec 2026**, ledger row 204: Lemma 2.1 gluing at 0; Thm 2.5 at most 4 leaves; Thm 3.2 subdivided double stars; Thm 3.3 parity; Thm 4.1 diameter 4) | gluing an α-labeled tree and a graceful tree at the right labels is graceful (README §29, throat and gluing lemmas) | quoted in [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1 and [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) Thm 2.34 |
+| Huang, Kotzig, Rosa, *Further results on tree labellings*, Utilitas Math. 21C (1982) 31–48 (**read in full 23 Dec 2026**, ledger row 204: Lemma 2.1 gluing at 0; Thm 2.5 at most 4 leaves; Thm 3.2 subdivided double stars; Thm 3.3 parity; Thm 4.1 diameter 4) | gluing an α-labeled tree and a graceful tree at the right labels is graceful (README §29, throat and gluing lemmas) | read, see the table below; first known here through [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) Lemma 1 and [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) Thm 2.34 |
 | Fang, *A computational approach to the graceful tree conjecture*, [arXiv:1003.3045](https://arxiv.org/abs/1003.3045) | every tree on at most 35 vertices is graceful | opened |
-| Hrnčiar, Haviar, *All trees of diameter five are graceful*, Discrete Math. 233 (2001) | transfers of leaves; diameter ≤ 5 | quoted in [arXiv:1402.6570](https://arxiv.org/abs/1402.6570), [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) |
+| Hrnčiar, Haviar, *All trees of diameter five are graceful*, Discrete Math. 233 (2001) | transfers of leaves; diameter ≤ 5 | read, [notes](notes/papers_read_1.md) A2; also quoted in [arXiv:1402.6570](https://arxiv.org/abs/1402.6570), [arXiv:1403.1564](https://arxiv.org/abs/1403.1564) |
 | Gnang, Wass, *Growing graceful trees*, [arXiv:1808.05551](https://arxiv.org/abs/1808.05551); Gnang, [arXiv:2202.03178](https://arxiv.org/abs/2202.03178), [arXiv:1811.07614](https://arxiv.org/abs/1811.07614), [arXiv:2409.01981](https://arxiv.org/abs/2409.01981) | the permutation "vertex label ↦ induced edge label" (permutation basis γ), which is π of README §30; the Composition Lemma | opened |
 | Gallian, *A dynamic survey of graph labeling* (DS6), [Electron. J. Combin.](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS6) | the survey; searched by keyword in each pass | opened (grep) |
+
+| Koh, Rogers, Tan, *Products of graceful trees*, Discrete Math. 31 (1980) 279–292 | Thm 5 with Cor. 7a: the rule of the shell lemma ([`src/two`](src/two/WRITEUP.md)) and of the piece layout ([`src/layout`](src/layout/WRITEUP.md)) | read, [notes](notes/papers_read_5.md) §1; not reopened when the credit was found (ledger row 214); our notes on p. 284 are unclear (row 217) |
+| Koh, Tan, Rogers, *Interlaced trees: a class of graceful trees*, Springer LNM 748 (1979) 65–78 | Thm 8, the joining rule with labels; Thm 7, gluing | read, [notes](notes/papers_read_5.md) §3 |
+
+## Read on 22 and 23 December 2026
+
+Library scans and copies supplied by the author, read by helper agents. "Row" is the row of the [ledger](tools/meet/FINDINGS.md) with the details.
+Theorem J and Corollary V (README §39) were found in none of the papers below that were checked for them.
+
+| Source | What it gives here | How much was read | Row |
+|---|---|---|---|
+| Kotzig, *On certain vertex-valuations of finite graphs*, Utilitas Math. 4 (1973) 261–290 | depth and the depth set (p. 269); **the joining rule** (Lemma 5, p. 273); depth set of the end node of a path (Thm 4); the degree-weighted count inside two proofs (pp. 276, 281) | in full, every numbered item on the page images; Lemmas 9 to 13 and Thm 6 read but not verified | 221 |
+| Kotzig, *Recent results and open problems in graceful graphs*, Congr. Numer. 44 (1984) 197–219 | Conjecture 1 (single edge exchanges connect all labellings), Thms 5, 6, 7 (README §3) | read; pp. 197, 199–202, 204 on page images, the rest OCR text | 197 |
+| Huang, Kotzig, Rosa, *Further results on tree labellings*, Utilitas Math. 21C (1982) 31–48 | gluing (Lemma 2.1), parity (Thm 3.3), diameter 4 (Thm 4.1) | in full; pp. 31–42, 44–47 on page images | 204 |
+| Rosa, *On certain valuations of the vertices of a graph*, Rome 1966 (1967) 349–355 | α- and β-valuations; Thms 2, 3 (diameter 4); Thm 5 (paths, any node on 0) | OCR text only; figures and some formulas not legible | 190 |
+| Rosa, *Labeling snakes*, Ars Combin. 3 (1977) 67–74 | any path node on 0, in an α-labelling except the centre of the path of 5 nodes | in full, pp. 67–73 on page images | 212 |
+| Flandrin, Fournier, Germa, *Numérotations gracieuses des chemins*, Ars Combin. 16 (1983) 149–181 | any path node on any label, with the exact exceptions (n counts edges) | abstract, definitions and every numbered statement on page images; annex tables not entry by entry | 215 |
+| Cattell, *Graceful labellings of paths*, Discrete Math. 307 (2007) 3161–3176 | restates Kotzig's depth set and joining rule; depth sets of all path nodes (Thm 2). As printed Thm 2 **Fails** at the centres of the paths of 5 and 9 nodes | text layer; figures not seen | 206, 208, 218 |
+| Chen, Lu, Yeh, *Operations of interlaced trees and graceful trees*, Southeast Asian Bull. Math. (1997) 337–348 | the joining rule with a second tree that is only graceful (Thm 1) | all 12 pages, OCR text; displayed formulas garbled, figures not seen | 181 |
+| Brinkmann, Crevals, Mélot, Rylands, Steffen, *α-labelings and the structure of trees with nonzero α-deficit*, DMTCS 14:1 (2012) 159–174 | the balance rule modulo 2 (Thm 1.1); counts of trees with no α-labelling; Question 6.2.1 | in full, text layer; figures not readable | 184 |
+| Shiue, Lu, *Trees which admit no α-labelings*, Ars Combin. 103 (2012) 453–463 | the balance count for the s shortest edges (eq. (3)); other obstructions (Thms 2.2, 2.3) | OCR text; several proofs garbled | 189 |
+| Rosa, Širáň, *Bipartite labelings of trees and the gracesize*, J. Graph Theory 19 (1995) 201–215 | the degree-weighted sum inside one proof (Thm 7) | all 15 pages, 7 as images, 8 by OCR | 187 |
+| Van Bussel, *0-centred and 0-ubiquitously graceful trees*, Discrete Math. 277 (2004) 193–218 | Conjecture 6 and the tables compared with A373721 | in full, second reading | 188 |
+| Golomb, *How to number a graph* (1972) | coined "graceful"; reference [5] of Rosa 1977 | **not opened** | |
 
 ## Close relatives of results in README §24–30
 
@@ -60,7 +84,7 @@ PDFs are not kept in this repository (see "Where the papers live" at the end).
 | Luiz, Campos, Richter, Graphs Combin. 36 (2020) 1655–1673 | which node can carry 0 (§29, §32) | **not opened** (via Rofa and an abstract). Caterpillars of diameter 5 and 6, and larger ones with enough leaves, have 0 on every node |
 | Rofa, [arXiv:2312.16235](https://arxiv.org/abs/2312.16235); [arXiv:2611.29448](https://arxiv.org/abs/2611.29448) | the same, symmetric spiders | **opened in part.** 0 on every node for legs up to 3, then 4 |
 | Arnold, Vitor, IJCSMT 12(3) (2026) 295–333; Dumas, aiXiv 2612.03218 (via Liu) | the same, all trees | **first: read in part** (publisher's PDF, per `src/attack2/explore/lit5/REPORT.md`: all 7,741 trees with 15 nodes; failing roots only on "scorpions"); the DOI in older notes does not resolve to the paper (author, 22 Dec 2026). **Second: not opened.** A search whose impossible roots lie in one class; almost all trees have 0 on every node. The second is not peer reviewed |
-| Knuth, quoted in Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877); [OEIS A033472](https://oeis.org/A033472) | Kotzig 1984 (§33) | **opened in part.** Kotzig counted gracefully labelled trees by hand for n ≤ 6. The paper itself: not found |
+| Knuth, quoted in Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877); [OEIS A033472](https://oeis.org/A033472) | Kotzig 1984 (§33) | **opened in part.** Kotzig counted gracefully labelled trees by hand for n ≤ 6. The paper itself: read since, table above |
 
 The rows from Superdock §5.2 down to Kotzig 1984 are compared in [lit9.md](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/tools/meet/referee/lit9.md).
 
@@ -78,10 +102,9 @@ other than 0 at the first spine node of a caterpillar with leaves (§36); a leaf
 
 ## Wanted and not reached
 
-Huang–Kotzig–Rosa 1982 (the paper itself) · Rosa 1967 · Chung, Hwang, Ars Combin. 11 (1981) ·
-Hrnčiar–Haviar 2001 (the paper itself) · Balbuena et al. 2007 · Koh, Rogers, Tan (several) · Burzio, Ferrarese, Discrete Math. 181
-(1998) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; **Barrientos, Minion 2020** (free, host blocked; open first); Lapierre, McGuinness 2015; Hossain and others 2014; Kotzig 1984; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
-0-rotatable caterpillars · Broersma, Hoede 1999 · Horton's thesis · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).
+Bell and Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 · Suparta and Ariawan, *Expanding graceful trees*, Electron. J. Graph Theory Appl. 8 (2020) 217–232 (both use the piece layout rule, from search summaries) · Golomb 1972 · Chung, Hwang, Ars Combin. 11 (1981) ·
+Balbuena et al. 2007 · Koh, Rogers, Tan, *Two theorems on graceful trees*, Discrete Math. 25 (1979) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; **Barrientos, Minion 2020** (free, host blocked; open first); Lapierre, McGuinness 2015; Hossain and others 2014; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
+0-rotatable caterpillars · Horton's thesis · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).
 
 ## Where the papers live
 
