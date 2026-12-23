@@ -18,7 +18,7 @@ def Rosa1967_Theorem2 : Prop :=
   ∀ (V : Type) [Fintype V] (T : SimpleGraph V), IsCaterpillar T → ∃ f, IsAlpha T f
 
 /-- Rosa 1967, **Theorem 3** (printed without proof).  Read: OCR.  No tree of diameter 4 whose base is not a path has
-an α-valuation.  First printed proof: Huang–Kotzig–Rosa 1982, Theorem 4.1. -/
+an α-valuation.  First printed proof: Huang–Kotzig–Rosa 1982, Theorem 4.1.  [P] `Graceful/Diameter4.lean`. -/
 def Rosa1967_Theorem3 : Prop :=
   ∀ (V : Type) [Fintype V] (T : SimpleGraph V), T.IsTree → T.diam = 4 → ¬ IsCaterpillar T → ¬ ∃ f, IsAlpha T f
 

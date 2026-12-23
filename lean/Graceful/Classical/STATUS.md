@@ -1,9 +1,10 @@
 # The classical statements, tested on small trees
 
-**Found.** 39 statements, each with its source and exact hypotheses in Lean, tested by
-[`classical.cpp`](../test/classical.cpp). As our notes quoted them, **seven fail**. One is a real error about a real
+**Found.** 46 statements, each with its source and exact hypotheses in Lean, tested by
+[`classical.cpp`](../test/classical.cpp). As our notes quoted them, **eight fail**. One is a real error about a real
 tree: [Cattell 2007](Zero.lean), Theorems 2 and 3, at the path of 5 nodes. The other failures are missing small-case conditions
 or a misprint. With the repairs below nothing fails.
+**11 of the 46 are Proved in Lean** (the *Lean* column; Rosa's Theorem 3 and HKR's Theorem 4.1 are the same statement).
 
 ## What failed as quoted
 
@@ -17,8 +18,9 @@ or a misprint. With the repairs below nothing fails.
 | Kotzig 1984, Lemma 1 and Thm 7 | one edge | at least 2 edges |
 | Flandrin–Fournier–Germa 1983 as printed by Cattell: labels 0 ≤ k ≤ n | k = n: no such label | k ≤ n − 1 |
 
-Whether the slip in Cattell's theorems is in the paper or in our reading of it is open: the reading was made from the text layer, and
-the path of 5 nodes may be treated separately in the text. **Someone with the PDF should look.**
+The slip at the path of 5 nodes is in the paper as printed (ledger row 208, checked on page images). Both halves are
+**Proved** in Lean, in [`Failures.lean`](../Failures.lean): the centre never has label 2 (`path5_label`), and its only position is 1
+(`path5_depth`).
 
 ## Unclear in our notes
 
@@ -36,25 +38,25 @@ the path of 5 nodes may be treated separately in the text. **Someone with the PD
 | Lean name | Source | Read | Tested | Cases | Result | Lean |
 |---|---|---|---|---|---|---|
 | [`Rosa1967_Theorem2`](Rosa.lean) caterpillars | Rosa 1967, Thm 2 | OCR | α 16 | 8,384 | pass | stated |
-| `Rosa1967_Theorem3`, [`HuangKotzigRosa1982_Theorem41`](Gluing.lean) diameter 4 | Rosa 1967, Thm 3; HKR 1982, Thm 4.1, pp. 40–41 | OCR; page images | α 16 | 360 | pass | stated |
+| `Rosa1967_Theorem3`, [`HuangKotzigRosa1982_Theorem41`](Gluing.lean) diameter 4 | Rosa 1967, Thm 3; HKR 1982, Thm 4.1, pp. 40–41 | OCR; page images | α 16 | 360 | pass | [**Proved**](../Diameter4.lean) |
 | `Rosa1967_Lemma1` parity for graphs | Rosa 1967, Lemma 1 | OCR | all graphs to 11 edges | 46,704 | pass | stated |
 | `Rosa1967_Theorem5_graceful`, `…_alpha` 0 on a path | Rosa 1967, Thm 5; Rosa 1977 | OCR; 1977 **unread** | paths to 20 nodes | 210 each | pass | stated |
 | `HrnciarHaviar2001_Theorem3` diameter 5 | Hrnčiar–Haviar 2001, Thm 3 | original | g 13 | 411 | pass | stated |
 | `HrnciarHaviar2001_caterpillarEnd` | Superdock Thm 2.13 | second-hand | α 16 | 50,204 | pass | stated |
 | `BurzioFerrarese1998_Theorem3` subdivision | Burzio–Ferrarese 1998, Thm 3 | original | trees to 7 nodes (13 after) | 24 | pass | stated |
-| [`Kotzig1973_joining`](Kotzig.lean) | Kotzig 1973 via Cattell Lemma 3 | **unread** | pairs to 7 + 7 nodes | 31,888 | pass | stated |
-| `Kotzig1973_pathEnds` | Kotzig 1973 via Cattell Lemma 1 | **unread** | paths to 20 | 20 | pass | stated |
+| [`Kotzig1973_joining`](Kotzig.lean) | Kotzig 1973 via Cattell Lemma 3 | **unread** | pairs to 7 + 7 nodes | 31,888 | pass | [**Proved**](../Joining.lean) |
+| `Kotzig1973_pathEnds` | Kotzig 1973 via Cattell Lemma 1 | **unread** | paths to 20 | 20 | pass | [**Proved**](../Balance.lean) |
 | `Kotzig1973_subdivision` finitely many | Kotzig 1973 via Superdock Thm 2.74 | **unread** | 117 families (tree to 7 nodes, edge) followed to 16 nodes | 117 | no failure once the edge is replaced by 3 or more edges; a finite test cannot settle it | stated |
-| `Kotzig1984_Theorem5` never stuck | Kotzig 1984, Thm 5 | scan, OCR | to 10 edges | all | pass | stated |
+| `Kotzig1984_Theorem5` never stuck | Kotzig 1984, Thm 5 | scan, OCR | to 10 edges | all | pass | [**Proved**](../KotzigOrder.lean) |
 | `Kotzig1984_Lemma1` | Kotzig 1984, Lemma 1 | scan, OCR | to 10 edges | 1,022 | pass, repaired | stated |
 | `Kotzig1984_Theorem6` | Kotzig 1984, Thm 6 | scan, OCR | to 10 edges | 10 sizes | pass | stated |
 | `Kotzig1984_Remark3` | Kotzig 1984, Remark 3 | scan, OCR | to 10 edges | 1,023 | pass | stated |
 | `Kotzig1984_Theorem7` | Kotzig 1984, Thm 7 | scan, OCR | to 10 edges | 184,202 | pass, repaired | stated |
 | `Kotzig1984_Conjecture1` | Kotzig 1984, p. 204 | page image | connected to 10 edges, diameter to 8 | | pass; diameters 0, 1, 3, 6, 7, 9, 12, 14 against 0, 1, 3, 6, 10, 15, 21, 28 | **Conjecture** |
-| [`KohTanRogers1979_Theorem7`](Gluing.lean) | KTR 1979, Thm 7, pp. 70–71 | original | pairs to 7 + 7 | 17,920 | pass | stated |
-| `KohTanRogers1979_Theorem8` | KTR 1979, Thm 8, p. 71 | original | pairs to 7 + 7 | 38,846 | pass; also when the second tree is only graceful (71,272) | stated |
-| `ChenLuYeh1997_Theorem1` | CLY 1997, Thm 1 | OCR, garbled | pairs to 7 + 7 | 110,118 | pass | stated |
-| `HuangKotzigRosa1982_Lemma21` | HKR 1982, Lemma 2.1, p. 32 | page image | pairs to 7 + 7 | 17,920 | pass | stated |
+| [`KohTanRogers1979_Theorem7`](Gluing.lean) | KTR 1979, Thm 7, pp. 70–71 | original | pairs to 7 + 7 | 17,920 | pass | [**Proved**](../Gluing.lean) |
+| `KohTanRogers1979_Theorem8` | KTR 1979, Thm 8, p. 71 | original | pairs to 7 + 7 | 38,846 | pass; also when the second tree is only graceful (71,272) | [**Proved**](../Joining.lean) |
+| `ChenLuYeh1997_Theorem1` | CLY 1997, Thm 1 | OCR, garbled | pairs to 7 + 7 | 110,118 | pass | [**Proved**](../Joining.lean) |
+| `HuangKotzigRosa1982_Lemma21` | HKR 1982, Lemma 2.1, p. 32 | page image | pairs to 7 + 7 | 17,920 | pass | [**Proved**](../Gluing.lean) |
 | `HuangKotzigRosa1982_Theorem25` under 5 leaves | HKR 1982, Thm 2.5 | page image | g 13 | 286 | pass | stated |
 | `HuangKotzigRosa1982_Theorem32` | HKR 1982, Thm 3.2 | page image | r + s ≤ 6 | 9 | pass | stated |
 | `HuangKotzigRosa1982_Theorem33` | HKR 1982, Thm 3.3 | page image | 4 and 8 nodes | 4 | pass | stated |
@@ -66,9 +68,9 @@ the path of 5 nodes may be treated separately in the text. **Someone with the PD
 | `ShiueLu2012_Corollary22` | Shiue–Lu 2012, Cor. 2.2 | OCR | k = 3, 4, 5 | 3 | pass | stated |
 | `ShiueLu2012_Theorem23` | Shiue–Lu 2012, Thm 2.3 | OCR | α 16 | 646 | pass, repaired | stated |
 | `ShiueLu2012_Corollary21` | Shiue–Lu 2012, Cor. 2.1 | OCR | α 16 | 360 | pass | stated |
-| `ShiueLu2012_equation3` | Shiue–Lu 2012, eq. (3) | OCR | every α-labelling to 16 nodes | 15,826,913 | pass | stated |
+| `ShiueLu2012_equation3` | Shiue–Lu 2012, eq. (3) | OCR | every α-labelling to 16 nodes | 15,826,913 | pass | [**Proved**](../Balance.lean) |
 | `ShiueLu2012_Lemma26` | Shiue–Lu 2012, Lemma 2.6 | OCR | every α-labelling to 16 nodes | 15,826,913 | pass | stated |
-| `Brinkmann2012_Theorem11` | Brinkmann et al. 2012, Thm 1.1 | text layer | α 16 | 14 | pass | stated |
+| `Brinkmann2012_Theorem11` | Brinkmann et al. 2012, Thm 1.1 | text layer | α 16 | 14 | pass | [**Proved**](../Balance.lean) |
 | `Brinkmann2012_Question621` | Brinkmann et al. 2012, §6.2 | text layer | 15 and 16 nodes | 3,542 | pass; theirs: 36 nodes | open question |
 | [`VanBussel2004_Theorem3`](Zero.lean) | Van Bussel 2004, Thm 3 | original | g 13 | 25 | pass | stated |
 | `VanBussel2004_Theorem5`, `…Theorem7_1`, `…Theorem7_2` | Van Bussel 2004, Thms 5, 7 | original | g 13 | 236, 213, 23 | pass | stated |
