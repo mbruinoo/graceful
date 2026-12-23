@@ -77,7 +77,7 @@ Earlier runs in this repository saved time with short arguments. Here each skipp
 | nodes of degree 1: a leaf can be 0 exactly if its neighbour can once the leaf is gone ([`src/exhaust`](../../src/exhaust/WRITEUP.md)) | every leaf of every tree searched by itself, n ≤ 25; the statement then tested on the results for each size | yes |
 | a second node taken from the same labelling x, read as n−1−x (first recount) | every node has its own labelling, n ≤ 25 | yes |
 | only one of several nodes that a symmetry exchanges (both) | every node searched, n ≤ 25: 2,615,922,250 at n = 25 | yes |
-| of several equal branches only the first tried, inside a "no" (first recount; also the default here) | search with that shortcut off (`-allbranches`): all nodes of all trees n ≤ 13, and all nodes of the failing trees at n = 14. The formula with no symmetry breaking at all (`plainsat`): every failing node, n ≤ 24 | yes |
+| of several equal branches only the first tried, inside a "no" (first recount; also the default here) | search with that shortcut off (`-allbranches`): all nodes of all trees n ≤ 13, and all nodes of the failing trees at n = 14. The formula with no symmetry breaking at all (`plainsat`): every failing node, n ≤ 25 | yes |
 | quick random search before the complete one (all) | complete search alone (`-onlycomplete`): all nodes, n ≤ 16 | yes |
 | a(0), a(1) "immediate" | n = 1 run like the others: the one node gets 0. n = 0: the empty tree has no node, so nothing to run and a(0) = 0 | yes |
 
@@ -91,7 +91,7 @@ Earlier runs in this repository saved time with short arguments. Here each skipp
 
 ```sh
 ./check.sh complete 6 16;  ./check.sh branches 6 13;  ./check.sh failing-branches 14 14;  ./check.sh every2 6 13
-./check.sh fail2 6 25;  ./check.sh sat 6 25;  ./check.sh plainsat 6 24      # the last two need: pip install python-sat
+./check.sh fail2 6 25;  ./check.sh sat 6 25;  ./check.sh plainsat 6 25      # the last two need: pip install python-sat
 ```
 
 ## The list and Van Bussel's rule
