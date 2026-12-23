@@ -43,7 +43,7 @@ Counts of (word, node) that are not full; a tree appears under several words.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | not full | 114 | 162 | 140 | 121 | 111 | 21 | 11 | 0 | 18 | 0 | 11 | 0 | 20 | 0 | 13 | 16 open |
 
-![the two exceptions](../../figures/catpos_exceptions.png)
+![the two exceptions](../../figures/catpos_two_exceptions.png)
 
 At 16 to 23 nodes every entry is of one of these two kinds:
 

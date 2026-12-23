@@ -1,5 +1,7 @@
 # Closed builds: how far they go, and a two-ended rule that has not failed
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`closed_A`](../../tools/meet/referee/closed_A.md), [`closed_B`](../../tools/meet/referee/closed_B.md)). README §31 says which parts are **Proved**, with the repairs, and which are not.
+
 **Found (22 Dec 2026).**
 
 1. Van Bussel asks whether every tree has a graceful labelling reached through closed partial labellings. One node at a

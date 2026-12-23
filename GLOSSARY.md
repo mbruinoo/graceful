@@ -523,8 +523,8 @@ number of [re-hangs](#re-hang) that keep the root and the pinned places. The sma
 
 One leaf of a gracefully labelled tree is hung on another node. Its edge now usually has a length that is already in use. A repair puts a few edges
 elsewhere so that every length occurs once again, for the new tree. Its size is the number of edges that end up in another place. In random
-labellings a search finds repairs of about 10 edges at 50 to 1,000 nodes ([`src/jump0`](src/jump0/WRITEUP.md)). The shortest possible repair is smaller but
-grows slowly with the number of nodes (**Observation**, sampled; [`src/repair`](src/repair/WRITEUP.md)).
+labellings a search finds repairs of about 10 edges at 50 to 1,000 nodes ([`src/jump0`](src/jump0/WRITEUP.md)); that is what the search finds, not a bound. The shortest
+possible repair is smaller but grows slowly with the number of nodes, so no fixed number is enough (**Observation**, sampled; [`src/repair`](src/repair/WRITEUP.md)).
 
 ![a repair that changes 3 edges](figures/gloss_repair.png)
 
@@ -532,7 +532,7 @@ grows slowly with the number of nodes (**Observation**, sampled; [`src/repair`](
 
 A leaf is to move from node q to node p. If the numbers of q and p differ by an odd number, every [repair](#repair) gives a new number to some node that has an even
 number of edges in the new tree. So leaves alone cannot do it, unless p was itself a leaf. The reason: multiply each node's number by its number of edges and add up. In every graceful labelling
-of a tree with n nodes this sum has the parity of n(n − 1)/2 ([`src/repair`](src/repair/WRITEUP.md) §2, not refereed).
+of a tree with n nodes this sum has the parity of n(n − 1)/2 ([`src/repair`](src/repair/WRITEUP.md) §2; **Proved**, ledger row 219).
 
 ![a repair that must move a node with two edges](figures/gloss_repair_parity.png)
 
@@ -548,7 +548,7 @@ better ([`src/jump0`](src/jump0/WRITEUP.md) §4).
 
 Cut a tree into [caterpillars](#caterpillar) and lay them from the outside in: each piece takes the lowest and the highest numbers still unused, as a zigzag. Each place between two
 pieces leaves one length free: the number of nodes not yet laid. If the cut edges have exactly those lengths, in any order, the labelling is graceful. The rule is
-Classical (Koh, Rogers and Tan 1980); it is also that of the [shells](#shell). Here it is used for a whole given tree ([`src/jump0`](src/jump0/WAYBACK.md),
+Classical (Koh, Rogers and Tan 1980, Theorem 5 with Corollary 7a); it is also that of the [shells](#shell). Here it is used for a whole given tree ([`src/jump0`](src/jump0/WAYBACK.md),
 [`src/layout`](src/layout/WRITEUP.md)). Equal branches at one node can be laid without any search, their roots alternately high and low (second picture).
 
 ![a tree in three pieces](figures/gloss_piece_layout.png)
@@ -615,7 +615,7 @@ cut edge are equally far from the gap in their halves. A node v of the inner hal
 
 A branch whose root can stand on every slot of its side: its [slot set](#slot-set) is everything. The branch in the picture under
 [Slot set](#slot-set) is full. A full branch hung on the root of a full branch is full again when the sizes are balanced
-([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; argued, not refereed).
+([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; **Proved**, README §39).
 
 ![two full branches joined](figures/e2e_join.png)
 
@@ -623,7 +623,7 @@ A branch whose root can stand on every slot of its side: its [slot set](#slot-se
 
 In a line with a [gap with every arc above it](#throat), take every node that is not a leaf: (its number of edges − 1) times its
 steps from the middle of its own side, counted positive towards the gap. The sum is 0. So some slots are impossible for a root before
-any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; argued, not refereed). For large branches with at most 3 edges at every node
+any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; **Proved**, README §41). For large branches with at most 3 edges at every node
 it seems to be nearly the only obstacle (Observation, to 18 nodes).
 
 ![the balance rule](figures/slots_balance.png)
@@ -632,7 +632,7 @@ it seems to be nearly the only obstacle (Observation, to 18 nodes).
 
 A node joined to all nodes of the other side of the line, or to all but a few. Its arcs use one solid block of lengths, and the lengths
 left over crowd onto two nodes. So few of its neighbours can have further neighbours. This is why a tree of diameter 4 (no path has more than 5 nodes) has
-a [gap with every arc above it](#throat) only if it is a [caterpillar](#caterpillar) ([`src/slots`](src/slots/WRITEUP.md), Lemma 4; argued, not refereed).
+a [gap with every arc above it](#throat) only if it is a [caterpillar](#caterpillar) ([`src/slots`](src/slots/WRITEUP.md), Lemma 4; **Proved**, README §41).
 
 ![a wide node](figures/slots_wide.png)
 
@@ -663,7 +663,7 @@ nodes go in together ([`src/e2e`](src/e2e/WRITEUP.md) §5). A rule by nested [sh
 One piece of a few [branches](#branch) put in at the same time, the pieces nested inside one another like shells. Every shell but the
 innermost has a [gap with every arc above it](#throat), and the next shells go into that gap. The arcs inside all the shells then
 leave free exactly the numbers "nodes still open before shell 1, before shell 2, …", and the arcs that join the shells must take
-those lengths, in any order. In the picture, legs of 4 and 10 nodes are cut into four shells ([`src/two`](src/two/WRITEUP.md)).
+those lengths, in any order (Classical: Koh, Rogers and Tan 1980, Theorem 5 with Corollary 7a). In the picture, legs of 4 and 10 nodes are cut into four shells ([`src/two`](src/two/WRITEUP.md)).
 
 ![four shells](figures/two_shells.png)
 
@@ -696,7 +696,7 @@ refereed).
 A way to give one node q any number of legs of 2 nodes at once. The new nodes go into a gap with every arc above it, as nested
 pairs: first with last, second with last but one, and so on. In each pair the node at an even distance from q is joined to q. The even lengths
 are then used from q and the odd ones inside the pairs. It works when q stands next to the gap or one slot away
-([`src/tips`](src/tips/WRITEUP.md) §1; argued, not refereed).
+([`src/tips`](src/tips/WRITEUP.md) §1; **Proved**, README §38).
 
 ![the nest](figures/tips_nest.png)
 
@@ -708,7 +708,7 @@ drawn as a tree and as a linear diagram:
 ## Pair swap
 
 Three pairs of a [nest](#nest) become two legs of 3 nodes, on the same six slots and with the same six lengths
-([`src/tips`](src/tips/WRITEUP.md) §2; argued, not refereed). Not the same move as the [swap for a leg of 3](#swap-for-a-leg-of-3).
+([`src/tips`](src/tips/WRITEUP.md) §2; **Proved**, README §38). Not the same move as the [swap for a leg of 3](#swap-for-a-leg-of-3).
 
 ![the pair swap](figures/tips_swap.png)
 
@@ -901,7 +901,7 @@ from one node to another change their edge length by the same amount. If the ups
 ## Leafy lobster theorem
 
 A [lobster](#lobster) whose spine nodes all carry at least one [arm](#arm), of any sizes, and enough single leaves is graceful. "Enough" depends on the
-arms nearby, not on the length of the spine. Hand argument written, not yet refereed ([write-up](src/lobster/WRITEUP.md)).
+arms nearby, not on the length of the spine. **Proved** by hand ([write-up](src/lobster/WRITEUP.md)).
 
 ![three rings, one inside the other](figures/lobster_rings.png)
 
@@ -932,8 +932,8 @@ must be able to start at that depth, which is why the [any-slot theorem](#any-sl
 
 If the first k places of one side (counted from the outer end) all hold leaves, and that side has more than k nodes, then the node at the outer end of
 the other side is joined to all of them and to the next place too: the arcs of lengths n−1, n−2, …, n−1−k all
-start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, one
-referee: no gap); it explains why the 19-node branch of README §41 misses slots 2 and 10.
+start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (**Proved**,
+ledger row 219); it explains why the 19-node branch of README §41 misses slots 2 and 10.
 
 ![leaves at the first places force one node to be joined to all of them](figures/gloss_end_lemma.png)
 

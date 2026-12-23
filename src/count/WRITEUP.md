@@ -1,5 +1,7 @@
 # Counting ready lines: a share cannot work, a count might
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`r_A`](../../tools/meet/referee/r_A.md), [`r_B`](../../tools/meet/referee/r_B.md)). README §38 says which parts are **Proved**, with the repairs, and which are not.
+
 **Question.** [`src/home`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/home/WRITEUP.md) ended with: count the ready lines of a smaller tree and show the count is never zero. Can that be done?
 
 **What was found.**

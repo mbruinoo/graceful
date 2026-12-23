@@ -3,6 +3,9 @@
 Upload a PDF in the chat and say which number it is. PDFs are read, not committed. Each line says what the paper
 would settle. Order = how much it changes what the notebook may claim.
 
+**Added 23 Dec 2026: read since, no longer wanted:** 1 (ledger rows 108, 188), 2 and 3 ([notes](papers_read_1.md), A2, A3), 5, 9 and 11
+([notes](papers_read_2.md); 9 also rows 206, 208), 10 (row 212). The current list is "Wanted and not reached" in [LITERATURE.md](../LITERATURE.md).
+
 ## First (these touch live claims)
 
 1. F. Van Bussel, "0-Centred and 0-ubiquitously graceful trees", Discrete Math. 277 (2004) 193–218,

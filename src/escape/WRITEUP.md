@@ -1,5 +1,7 @@
 # Out of the zigzag trap by a rule: a small live core, and rings laid round it
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`ring_A`](../../tools/meet/referee/ring_A.md), [`ring_B`](../../tools/meet/referee/ring_B.md)). README §34 says which parts are **Proved**, with the repairs, and which are not.
+
 **The question.** [README §32](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md) shows that towers which only put in leaves (or true pairs) cannot reach long paths. [`src/renumber`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/renumber/WRITEUP.md) found by search that leaves plus *3-steps* (same tree, at most 3 brackets change place) can. What is the rule?
 
 Paths and thin spiders are of course known to be graceful. The point here is a **step** that works where frozen steps provably fail, and what it has to carry. No literature search was made; no claim of novelty. Opening a throat to glue something in is the classical method of Huang, Kotzig and Rosa (README §29).

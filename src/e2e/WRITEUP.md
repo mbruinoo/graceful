@@ -1,5 +1,7 @@
 # The plan, run end to end: where it stops, and what gets it going again
 
+> **Correction (23 Dec 2026).** Written before its referee reports ([`e2e_A`](../../tools/meet/referee/e2e_A.md), [`e2e_B`](../../tools/meet/referee/e2e_B.md)). Theorem J and Corollary V are **Proved** and the joining rule is Classical (Kotzig 1973); README §39. False below, and marked there: gluing "can never reach" a branch with no slot; "about half the slots" for the 17- and 19-node branches; the last two at once for two arbitrary branches.
+
 **What was found.** The [plan](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/README.md) "legs first, leaves last" was run as one builder, by rules only, on whole trees.
 As it stood it breaks early: it builds nearly every tree on 30 nodes and almost none on 200. It does not break at the leaves. It breaks because a node that still waits for a branch sinks too far from the gap with every arc above it.
 
@@ -8,9 +10,9 @@ One change of view repairs most of that. Do not keep *one* line per branch; keep
 ![trees built, by size and kind](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/figures/e2e_rate.png?raw=true)
 
 1. **Every tree on 5 to 15 nodes, with every branch node as v, is built** (Observation, n ≤ 15; 24,976 choices of tree and v at 15 nodes). At 200 nodes 70 to 100 % of random trees are built, depending on the kind.
-2. **[Theorem J](#3-the-rule-that-did-it-argued-not-refereed)** (argued, not refereed): a full branch hung on the root of a full branch is full again, when the sizes are balanced. "Full" means that the root can stand on every slot of its side. No size limit.
-3. **The single most valuable missing lemma is now [the last two at once](#5-the-missing-lemma-the-last-two-at-once)**: put the last two branches of v in together. It would settle 23 of the 27 most common failures. For two bare legs with M nodes together and t slots behind v it held in every case searched, for every t up to M − 2 except in two tiny cases (Observation, M ≤ 18 and M = 20). No other t is possible, by counting. No rule for all sizes yet.
-4. **One wall is real.** Some branches have no line at all with a gap that every arc is above. The smallest that stopped a build has 16 nodes (exhaustive search). Gluing at such a gap can never reach them, so they need another kind of step.
+2. **[Theorem J](#3-the-rule-that-did-it-argued-not-refereed)** (argued, not refereed): a full branch hung on the root of a full branch is full again, when the sizes are balanced. "Full" means that the root can stand on every slot of its side. No size limit. **[Corrected 23 Dec 2026:** refereed since, no gap; **Proved**, README §39.**]**
+3. **The single most valuable missing lemma is now [the last two at once](#5-the-missing-lemma-the-last-two-at-once)**: put the last two branches of v in together. It would settle 23 of the 27 most common failures. For two bare legs with M nodes together and t slots behind v it held in every case searched, for every t up to M − 2 except in two tiny cases (Observation, M ≤ 18 and M = 20). No other t is possible, by counting. No rule for all sizes yet. **[Corrected 23 Dec 2026:** "would settle 23 of the 27" holds only if the last two branches are no exception at that t and the others are full. For two arbitrary branches the statement **Fails**, first for a leaf and a leg of 3 nodes at t = 1 ([e2e_A](../../tools/meet/referee/e2e_A.md) §5).**]**
+4. **One wall is real.** Some branches have no line at all with a gap that every arc is above. The smallest that stopped a build has 16 nodes (exhaustive search). Gluing at such a gap can never reach them, so they need another kind of step. **[Corrected 23 Dec 2026:** the last sentence is false. Such a branch cannot go in as one block before the last step, but other branches of v can stand between its parts; smallest example 9 nodes ([e2e_A](../../tools/meet/referee/e2e_A.md) §6).**]**
 
 Every line counted as built was checked from the definition. The Graceful Tree Conjecture stays open.
 
@@ -104,9 +106,11 @@ So the any-slot lemma for all branches is worth most. That is what §3 is about.
 
 ## 3. The rule that did it (argued, not refereed)
 
+**[Corrected 23 Dec 2026:** both referees found no gap in this section; Theorem J and Corollary V are **Proved**, README §39. Clean proofs and wider forms: [note](../../notes/note_root_positions/note.md) §2.**]**
+
 ![a full branch](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/figures/e2e_slotset.png?raw=true)
 
-**Joining (Classical in method:** Kotzig 1973, Lemma 3; Huang–Kotzig–Rosa 1982; as used in [`src/join`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/join/WRITEUP.md)**).** Put a line of C into the throat of a line of X.
+**Joining (Classical:** Kotzig 1973, Lemma 5, p. 273; Huang–Kotzig–Rosa 1982 for the case of two nodes on 0; as used in [`src/join`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/join/WRITEUP.md)**).** Put a line of C into the throat of a line of X.
 If the root b of X has depth d and the root c of C stands on slot d from the outside of C, on the other side, then the arc b–c has length |C|. That is exactly the one length that is missing.
 
 **Inside out.** Turn each side of a line round. The root goes from slot t to far − 1 − t and the throat stays.
@@ -152,7 +156,7 @@ All failures of the final builder at 26, 30, 50, 100 and 200 nodes, 53 trees:
 
 The names are in [`smallest_final.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/e2e/tables/smallest_final.txt). No failure turned up at 18, 20, 22 or 24 nodes (400 trees of each kind and size). "Smallest" means smallest found.
 
-**The second wall is partly real.** For the four smallest such branches (16 to 19 nodes) an exhaustive search asked whether a line with a throat exists ([`no_slot.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/e2e/tables/no_slot.txt)). For 16 and 18 nodes: none at all. For 17 and 19 nodes: about half the slots exist and the rules miss them.
+**The second wall is partly real.** For the four smallest such branches (16 to 19 nodes) an exhaustive search asked whether a line with a throat exists ([`no_slot.txt`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/e2e/tables/no_slot.txt)). For 16 and 18 nodes: none at all. For 17 and 19 nodes: about half the slots exist and the rules miss them. **[Corrected 23 Dec 2026:** false; both branches are full, and the rules miss every slot. The table prints places, not slots ([e2e_A](../../tools/meet/referee/e2e_A.md) §6).**]**
 All four have a node with several branches of 2 to 4 nodes on it.
 
 ## 5. The missing lemma: the last two at once
@@ -167,7 +171,7 @@ v has t slots behind it and two branches left, with M nodes together. Put both i
 **Observation (two bare legs of 2 or more nodes, M = 13 to 18 and 20).** All 746 cases work, every t up to M − 2.
 **Observation (two arbitrary branches, M = 4 to 9).** 353 of 397 pairs work for every t up to M − 2. Most of the misses shown have a crowd of leaves.
 
-**What it is worth.** Granted for two arbitrary branches at v, it settles 23 of the 27 failures "no order fits". The picture is the smallest failure, finished this way.
+**What it is worth.** Granted for two arbitrary branches at v, it settles 23 of the 27 failures "no order fits" **[Corrected 23 Dec 2026:** by size only, with the condition added to item 3 above**]**. The picture is the smallest failure, finished this way.
 
 **Where it stands.** No rule for all sizes. What was tried:
 
@@ -187,7 +191,7 @@ A warning about aiming too high: the same statement for all k legs at once, at t
 
 ## 7. Literature
 
-A light search (22 Dec 2026) found the joins above in Kotzig 1973 and Huang–Kotzig–Rosa 1982, and joins through one arc in several later papers. It found nothing on the *set* of slots of a root or on "full" branches. That is not enough to call Theorem J new.
+A light search (22 Dec 2026) found the joins above in Kotzig 1973 and Huang–Kotzig–Rosa 1982, and joins through one arc in several later papers. It found nothing on the *set* of slots of a root or on "full" branches. That is not enough to call Theorem J new. **[Corrected 23 Dec 2026:** the set of slots is Kotzig's depth set, 1973. For the papers read since then see README §39.**]**
 
 ## 8. Commands
 

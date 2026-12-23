@@ -1,4 +1,4 @@
-"""Pictures for src/catpos/WRITEUP.md and the glossary: figures/catpos_halving.png, figures/catpos_even.png, figures/catpos_exceptions.png.  Usage (repo root): python3 src/figs/catpos_figs.py"""
+"""Pictures for src/catpos/WRITEUP.md and the glossary: figures/catpos_halving.png, figures/catpos_even.png, figures/catpos_two_exceptions.png.  Usage (repo root): python3 src/figs/catpos_figs.py"""
 import sys; sys.path[:0] = ["src/figs", "src/catpos"]
 from gloss_lib import *
 from solve import solve, tree
@@ -35,4 +35,4 @@ fg.savefig("figures/catpos_even.png", dpi=130, bbox_inches="tight", facecolor="w
 # 3. the two exceptions
 fg, ax = plt.subplots(2, 1, figsize=(12, 4.6)); tree_pic(ax[0], "0" * 17, {0: "#69db7c"}, {0: "v"}); ax[0].set_title("A. the end of a path of 4k + 1 nodes: never the middle place of its side", fontsize=12)
 tree_pic(ax[1], "0111101110", {5: "#69db7c"}, {5: "v"}); ax[1].set_title("B. v has 2 neighbours, every other inner node has 3: every second place is impossible", fontsize=12)
-fg.savefig("figures/catpos_exceptions.png", dpi=130, bbox_inches="tight", facecolor="white")
+fg.savefig("figures/catpos_two_exceptions.png", dpi=130, bbox_inches="tight", facecolor="white")

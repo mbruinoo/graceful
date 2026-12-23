@@ -1,5 +1,7 @@
 # Branches with at most 3 edges at a node: one long attempt at the slots Conjecture
 
+> **Status (23 Dec 2026).** The end lemma (n ≥ 2) and the 19-node explanation of §2, called "not refereed" below, are **Proved** (ledger row 219; clean proofs in [`backlog_23dec`](../../notes/proofs/backlog_23dec.md) §5, §6). The rest is unrefereed.
+
 **What was found.** Three things, and one wall.
 
 1. **The 19-node exception has a short hand explanation.** In the one branch that breaks "every slot balance

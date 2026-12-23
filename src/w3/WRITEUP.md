@@ -1,5 +1,7 @@
 # W3: which leaf comes off alone, and which nodes take a new one
 
+> **Status (23 Dec 2026).** Where the text below says "not refereed", it is older than its referee reports ([`r_A`](../../tools/meet/referee/r_A.md), [`r_B`](../../tools/meet/referee/r_B.md)). README §38 says which parts are **Proved**, with the repairs, and which are not.
+
 **Question.** [`src/count`](https://github.com/mbruinoo/graceful/blob/claude/youthful-keller-1aenwz/src/count/WRITEUP.md) left candidate W3: *v any node of degree 3 or more, T not a star at v; then some graceful line with v on slot 0 has a leaf, not on v, that comes off alone.* Can it be killed? If not, why does it live?
 
 **What was found.**
