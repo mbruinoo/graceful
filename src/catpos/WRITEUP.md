@@ -2,6 +2,8 @@
 
 Brief: [`notes/briefs/2026-12-23_caterpillar_positions.md`](../../notes/briefs/2026-12-23_caterpillar_positions.md) (target A).
 
+**Newer and stronger: [`THEOREM.md`](THEOREM.md)**, all caterpillars with at most 3 edges per node whose nodes with two neighbours lie on one side, any spacing.
+
 **What was found.**
 
 1. **A statement for all sizes.** In an [evenly leafed caterpillar](../../GLOSSARY.md#evenly-leafed-caterpillar) (at most 2 bare spine nodes in a row, at most 3 with a leaf in a row, bare nodes spread evenly) with 16 or more nodes, **every node takes every place of its side** in some
