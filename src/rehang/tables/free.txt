@@ -1,0 +1,228 @@
+n=7 cap=99: labellings 164, components 1, largest 164 (100.0000%), with no move 0, diameter 9
+  (tree,v) pairs 47, outside the family 2; moves to the family: 0:45 1:2
+  single labellings outside the family 6; with no downhill move, by order 1..14: 1 1 6 0 0 1 0 1 5 5 0 0 0 0
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 0 (0.00%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 2 (100.00%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 0 (0.00%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 1 (50.00%)
+    v nearer to a leaf                         0 (0.00%) / 1 (50.00%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 0 (0.00%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 0 (0.00%)
+  way back: pairs 2, mean best share 0.900, always 1; T2 with 10 or more labellings: pairs 1, mean 0.455, always 0
+n=7 cap=3: labellings 116, components 1, largest 116 (100.0000%), with no move 0, diameter 9
+  (tree,v) pairs 28, outside the family 2; moves to the family: 0:26 1:2
+  single labellings outside the family 6; with no downhill move, by order 1..14: 1 1 6 0 0 1 0 1 5 5 0 0 0 0
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 0 (0.00%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 2 (100.00%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 0 (0.00%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 1 (50.00%)
+    v nearer to a leaf                         0 (0.00%) / 1 (50.00%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 0 (0.00%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 0 (0.00%)
+  way back: pairs 2, mean best share 0.900, always 1; T2 with 10 or more labellings: pairs 1, mean 0.455, always 0
+n=8 cap=99: labellings 752, components 1, largest 752 (100.0000%), with no move 0, diameter 12
+  (tree,v) pairs 112, outside the family 12; moves to the family: 0:100 1:12
+  single labellings outside the family 70; with no downhill move, by order 1..14: 16 17 46 0 1 14 0 34 48 49 0 1 13 16
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 0 (0.00%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 7 (58.33%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 2 (16.67%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 5 (41.67%)
+    v nearer to a leaf                         0 (0.00%) / 5 (41.67%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 0 (0.00%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 0 (0.00%)
+  way back: pairs 12, mean best share 0.753, always 4; T2 with 10 or more labellings: pairs 11, mean 0.346, always 0
+n=8 cap=3: labellings 472, components 1, largest 472 (100.0000%), with no move 0, diameter 12
+  (tree,v) pairs 59, outside the family 9; moves to the family: 0:50 1:9
+  single labellings outside the family 48; with no downhill move, by order 1..14: 9 16 44 0 0 9 0 22 33 35 0 0 7 8
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 0 (0.00%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 6 (66.67%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 2 (22.22%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 4 (44.44%)
+    v nearer to a leaf                         0 (0.00%) / 4 (44.44%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 0 (0.00%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 1 (11.11%)
+  way back: pairs 9, mean best share 0.730, always 4; T2 with 10 or more labellings: pairs 8, mean 0.330, always 0
+n=9 cap=99: labellings 4020, components 1, largest 4020 (100.0000%), with no move 0, diameter 14
+  (tree,v) pairs 283, outside the family 58; moves to the family: 0:225 1:56 2:2
+  single labellings outside the family 837; with no downhill move, by order 1..14: 203 113 441 10 7 126 6 379 597 550 8 5 139 142
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 2 (3.45%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       2 (3.45%) / 24 (41.38%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 6 (10.34%)
+    nearest end-to-leaf distance smaller       1 (1.72%) / 22 (37.93%)
+    v nearer to a leaf                         1 (1.72%) / 24 (41.38%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 0 (0.00%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 0 (0.00%)
+  way back: pairs 58, mean best share 0.747, always 16; T2 with 10 or more labellings: pairs 58, mean 0.447, always 1
+n=9 cap=3: labellings 2158, components 3, largest 2156 (99.9073%), with no move 2, diameter 13
+  (tree,v) pairs 126, outside the family 36; moves to the family: 0:90 1:36
+  single labellings outside the family 512; with no downhill move, by order 1..14: 188 92 355 9 4 170 6 227 366 346 30 4 121 118
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 5 (13.89%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 16 (44.44%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 5 (13.89%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 3 (8.33%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 12 (33.33%)
+    v nearer to a leaf                         0 (0.00%) / 15 (41.67%)
+    the arc moves towards label 0              0 (0.00%) / 1 (2.78%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 1 (2.78%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 1 (2.78%)
+  way back: pairs 36, mean best share 0.734, always 12; T2 with 10 or more labellings: pairs 34, mean 0.460, always 1
+n=10 cap=99: labellings 23576, components 1, largest 23576 (100.0000%), with no move 0, diameter 17
+  (tree,v) pairs 715, outside the family 219; moves to the family: 0:496 1:207 2:12
+  single labellings outside the family 7925; with no downhill move, by order 1..14: 1722 814 3336 113 108 878 31 3888 5724 5359 94 58 1245 1250
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 8 (3.65%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       7 (3.20%) / 66 (30.14%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      1 (0.46%) / 27 (12.33%)
+    nearest end-to-leaf distance smaller       5 (2.28%) / 82 (37.44%)
+    v nearer to a leaf                         5 (2.28%) / 88 (40.18%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 2 (0.91%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 1 (0.46%)
+  way back: pairs 219, mean best share 0.667, always 44; T2 with 10 or more labellings: pairs 219, mean 0.498, always 2
+n=10 cap=3: labellings 10882, components 1, largest 10882 (100.0000%), with no move 0, diameter 19
+  (tree,v) pairs 274, outside the family 111; moves to the family: 0:163 1:111
+  single labellings outside the family 3878; with no downhill move, by order 1..14: 1200 513 2172 84 108 883 30 1610 2762 2445 181 70 805 784
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 6 (5.41%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 29 (26.13%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 3 (2.70%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 10 (9.01%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 35 (31.53%)
+    v nearer to a leaf                         0 (0.00%) / 43 (38.74%)
+    the arc moves towards label 0              0 (0.00%) / 1 (0.90%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 5 (4.50%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 4 (3.60%)
+  way back: pairs 111, mean best share 0.643, always 25; T2 with 10 or more labellings: pairs 111, mean 0.460, always 1
+n=11 cap=99: labellings 155632, components 1, largest 155632 (100.0000%), with no move 0, diameter >= 17
+  (tree,v) pairs 1837, outside the family 755; moves to the family: 0:1082 1:700 2:53 3:2
+  single labellings outside the family 72428; with no downhill move, by order 1..14: 12321 5999 24358 1318 1501 4754 223 35877 52413 49432 546 623 9107 9137
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 18 (2.38%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       22 (2.91%) / 156 (20.66%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      6 (0.79%) / 79 (10.46%)
+    nearest end-to-leaf distance smaller       22 (2.91%) / 265 (35.10%)
+    v nearer to a leaf                         23 (3.05%) / 292 (38.68%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 6 (0.79%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 6 (0.79%)
+  way back: pairs 755, mean best share 0.598, always 92; T2 with 10 or more labellings: pairs 755, mean 0.498, always 5
+n=11 cap=3: labellings 59682, components 5, largest 59672 (99.9832%), with no move 2, diameter >= 17
+  (tree,v) pairs 597, outside the family 309; moves to the family: 0:288 1:309
+  single labellings outside the family 28507; with no downhill move, by order 1..14: 8408 3435 12753 805 1194 5340 188 11777 20086 17749 1016 716 5671 5405
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 23 (7.44%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       0 (0.00%) / 59 (19.09%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 7 (2.27%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 21 (6.80%)
+    nearest end-to-leaf distance smaller       0 (0.00%) / 84 (27.18%)
+    v nearer to a leaf                         0 (0.00%) / 110 (35.60%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 7 (2.27%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 6 (1.94%)
+  way back: pairs 309, mean best share 0.563, always 42; T2 with 10 or more labellings: pairs 309, mean 0.445, always 1
+n=12 cap=3: labellings 358880, components 5, largest 358876 (99.9989%), with no move 4, diameter >= 21
+  (tree,v) pairs 1319, outside the family 809; moves to the family: 0:510 1:805 2:4
+  single labellings outside the family 210160; with no downhill move, by order 1..14: 53368 21896 74418 6644 10678 29704 1473 87812 147017 129581 5263 5576 36162 34708
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                0 (0.00%) / 13 (1.61%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       4 (0.49%) / 110 (13.60%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 7 (0.87%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      0 (0.00%) / 54 (6.67%)
+    nearest end-to-leaf distance smaller       2 (0.25%) / 214 (26.45%)
+    v nearer to a leaf                         2 (0.25%) / 280 (34.61%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   0 (0.00%) / 10 (1.24%)
+    ends nearer to leaves, ties: more leaves   0 (0.00%) / 6 (0.74%)
+  way back: pairs 809, mean best share 0.482, always 67; T2 with 10 or more labellings: pairs 809, mean 0.410, always 1
+n=12 cap=99: labellings 1112032, components 1, largest 1112032 (100.0000%), with no move 0, diameter >= 20
+  (tree,v) pairs 4757, outside the family 2417; moves to the family: 0:2340 1:2194 2:211 3:12
+  single labellings outside the family 647170; with no downhill move, by order 1..14: 92408 42250 178107 12555 16304 30125 1859 332120 475320 452183 3121 5712 69578 69224
+  orders, pairs with neither a direct escape nor a downhill move / with no downhill move:
+    more leaves                                3 (0.12%) / 48 (1.99%)
+    fewer leaves                               0 (0.00%) / 0 (0.00%)
+    shorter longest path                       66 (2.73%) / 378 (15.64%)
+    longer longest path                        0 (0.00%) / 0 (0.00%)
+    closer to a caterpillar                    0 (0.00%) / 0 (0.00%)
+    smaller sum of distances                   0 (0.00%) / 0 (0.00%)
+    larger sum of distances                    0 (0.00%) / 0 (0.00%)
+    end nodes nearer to leaves (sum of 2)      22 (0.91%) / 254 (10.51%)
+    nearest end-to-leaf distance smaller       86 (3.56%) / 844 (34.92%)
+    v nearer to a leaf                         88 (3.64%) / 925 (38.27%)
+    the arc moves towards label 0              0 (0.00%) / 0 (0.00%)
+    closer to caterpillar, ties: more leaves   0 (0.00%) / 0 (0.00%)
+    more leaves, ties: ends nearer to leaves   1 (0.04%) / 21 (0.87%)
+    ends nearer to leaves, ties: more leaves   1 (0.04%) / 15 (0.62%)
+  way back: pairs 2417, mean best share 0.537, always 192; T2 with 10 or more labellings: pairs 2417, mean 0.477, always 6
