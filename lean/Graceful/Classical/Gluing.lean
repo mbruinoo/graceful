@@ -26,7 +26,7 @@ def KohTanRogers1979_Theorem7 : Prop :=
 
 /-- Koh–Tan–Rogers 1979, **Theorem 8** (p. 71).  Printed, labels from 1: (i) `θ₁(u₁) − θ₂(u₂) = s₁ < θ₁(u₁)` or
 (ii) `n₂ + θ₁(u₁) − θ₂(u₂) = s₁ ≥ θ₁(u₁)`; then the join is graceful, and interlaced if `θ₂(u₂) ≤ s₂` in case (i),
-`θ₂(u₂) > s₂` in case (ii).  `g < card` pins `g` down for a tree of one node; a normal reading of "size". -/
+`θ₂(u₂) > s₂` in case (ii).  `g < card` pins `g` down for a tree of one node; a normal reading of "size".  [P] `Graceful/Joining.lean`. -/
 def KohTanRogers1979_Theorem8 : Prop :=
   ∀ (V W : Type) [Fintype V] [Fintype W] (X : SimpleGraph V) (C : SimpleGraph W) (b : V) (c : W)
     (f : V → ℕ) (h : W → ℕ) (g k : ℕ),
@@ -69,7 +69,7 @@ def HuangKotzigRosa1982_Theorem33 : Prop :=
     4 ∣ Fintype.card V → ¬ ∃ f, IsAlpha (subdivide T) f
 
 /-- Huang–Kotzig–Rosa 1982, **Theorem 4.1** (pp. 40–41): the same statement as Rosa 1967, Theorem 3; here first with
-a printed proof. -/
+a printed proof.  [P] `Graceful/Diameter4.lean`. -/
 def HuangKotzigRosa1982_Theorem41 : Prop :=
   ∀ (V : Type) [Fintype V] (T : SimpleGraph V), T.IsTree → T.diam = 4 → ¬ IsCaterpillar T → ¬ ∃ f, IsAlpha T f
 

@@ -76,6 +76,38 @@ the two: it would compile Mathlib. Fresh-machine run: [report](../tools/meet/ref
 | [`Graceful/Bridge.lean`](Graceful/Bridge.lean) | `Stack.Graceful`, `LeafInsert.Graceful` and `Nest.Graceful` each imply (or equal) the project's `IsGraceful`; small checks by `decide` |
 | [`Graceful/Shapes.lean`](Graceful/Shapes.lean) | joining by an edge, gluing at a node, subdivision, comet, double star, Van Bussel's D′(a, b, L), branch, parity property |
 | [`Graceful/Classical/`](Graceful/Classical/STATUS.md) | the classical statements, each a `def … : Prop` (it asserts nothing) with source and page; [`STATUS.md`](Graceful/Classical/STATUS.md) has the tests and what failed as quoted |
+| [`Joining`](Graceful/Joining.lean), [`Gluing`](Graceful/Gluing.lean), [`Balance`](Graceful/Balance.lean), [`KotzigOrder`](Graceful/KotzigOrder.lean), [`TheoremJ`](Graceful/TheoremJ.lean), [`WideNode`](Graceful/WideNode.lean), [`Diameter4`](Graceful/Diameter4.lean), [`Failures`](Graceful/Failures.lean) | full proofs, listed next |
+
+#### What is Proved in Lean
+
+No file of the library contains `sorry`, and `lake build` prints for every theorem below exactly the axioms `propext`,
+`Classical.choice`, `Quot.sound`. The *note* is [Which root positions occur](../notes/note_root_positions/note.md).
+
+| Lean name | Says | From |
+|---|---|---|
+| `kotzig_joining` (general form `join_pos`) | join two α-labelled graphs by an edge between nodes of equal depth: again α, and the root keeps its position | Kotzig 1973 via Cattell, Lemma 3; note §2 (a) |
+| `chenLuYeh1` (sharper: `join_graceful`), `kohTanRogers8` | the same when the second graph is only graceful; the older form with labels | Chen–Lu–Yeh 1997, Thm 1; Koh–Tan–Rogers 1979, Thm 8; note §2 (b) |
+| `join_isTree` | two trees joined by an edge are a tree | |
+| `kohTanRogers7`, `huangKotzigRosa21` | glue at a node: α with graceful gives graceful, α with α gives α | Koh–Tan–Rogers 1979, Thm 7; Huang–Kotzig–Rosa 1982, Lemma 2.1 |
+| `balance` | Σ (deg v − 1) · x(v) = 0, x(v) the distance of v from the middle of its class (in Lean: twice that) | note, Prop. 2 |
+| `shiueLu3` | the same count over the s shortest edges gives s(s − 1)/2 | Shiue–Lu 2012, eq. (3) |
+| `brinkmann11` | a tree with the parity property has no α-labelling | Brinkmann et al. 2012, Thm 1.1 |
+| `kotzig_pathEnds` | in an α-labelled path the depth of one end is the opposite depth of the other | Kotzig 1973 via Cattell, Lemma 1 |
+| `kotzig5` | adding edges longest first never gets stuck; `kotzig5_strong`: also when the edges so far contain a cycle | Kotzig 1984, Thm 5 |
+| `corollary1`, `theoremJ`, `theoremJ_full` | a common depth gives two positions of the root; when hanging C on a full X is full again (wider form) | note, Cor. 1 and Theorem J |
+| `corollaryV_alpha`, `corollaryV` | branches hung one after another on v keep v on 0; the last branch need only be graceful, with its root on label t (wider form) | note, Cor. V |
+| `lemma4` | a leaf can be at position 0 exactly when its neighbour can, with the leaf deleted | note, Lemma 4 |
+| `wideNode`, `wideNode_sqrt`, `wideNode_zero` | a node in a class of size a, joined to all but k nodes of the other class, has at most 2 + k + √(2k(a − 1)) neighbours that are not leaves | note, Prop. 3 |
+| `rosa3`, `hkr41` | a tree of diameter 4 that is not a caterpillar has no α-labelling | Rosa 1967, Thm 3; Huang–Kotzig–Rosa 1982, Thm 4.1 |
+| `path5_label`, `path5_depth` | the centre of the path of 5 nodes never has label 2, and is always at position 1 | against Cattell 2007, Thms 2 and 3 as printed |
+
+**What formalising showed.** Every proof of the note that was tried goes through; no step had to be repaired. The wider forms of Theorem J and
+Corollary V, marked *Argued* there, are now checked. Two things came out simpler. (1) The balance identity: count
+Σ deg v · position for the labelling and for its reversal; both give 0 + 1 + … + (n − 2), so subtract. The degree sum of a class is not needed.
+(2) Kotzig's Theorem 5: that the edges so far form a forest is not needed.
+
+**Not covered:** Propositions 5 and 7, Lemma 6 and Corollary 8 of the note, its tables, and every statement marked *stated* in
+[`STATUS.md`](Graceful/Classical/STATUS.md), Rosa's theorem on caterpillars among them.
 
 #### How to read the definitions of the classical library (this is the part a person must check)
 
@@ -109,7 +141,7 @@ depth are our reading of Cattell 2007, Definition 5; the depth set does not depe
 α-labelling and n − 1 − t in another. All these definitions are decidable, so small cases can be tested with `decide`.
 
 **Search for earlier formal work** (23 Dec 2026; Mathlib by text search, the rest by three web searches, nobody else's proofs checked).
-Mathlib at our pin has no graceful labelling. Others do:
+Mathlib at our pin has no graceful labelling (the letters "graceful" occur only in "gracefully"). Others do:
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GracefulLabeling.lean) states the conjecture (opened; its form, "the set of
 lengths is 1 to m", agrees with ours on trees), with an open [pull request](https://github.com/google-deepmind/formal-conjectures/pull/10473) for Rosa's caterpillars;
 [Dumas, almost all trees](https://github.com/udoj/almost-all-trees-are-graceful); [diameter 6 families](https://github.com/Jin-cpu/graceful-diameter-6-trees-lean4);
