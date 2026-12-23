@@ -38,9 +38,8 @@ const T = {                                                   // captions (in lo
   start: "A gracefully labelled tree", scale: "Draw edge labels as lengths, to scale", land: "Lay the nodes on a line",
   fold: "Fold each node over until the nodes are in order", linear: "Linear diagram form", slide: "The slide rule",
   slideSub: "An edge can \u201cslide\u201d to any position,|as long as it keeps every node connected.",   // the author's wording
-  form: "From a graph to a linear diagram",                      // drafts from here down
-  right: "Right slides", rightSub: "From the star, edges sliding one step to the right|can build any caterpillar, a tree at every step.",
-  leaf: "Adding a leaf", leafSub: "One new edge, longer than all the others,|adds a leaf and keeps the labelling graceful." };
+    right: "Right slides", rightSub: "From the star, edges sliding one step to the right|can build any caterpillar.",
+  leaf: "Adding a leaf", leafSub: "The largest (or smallest) node can always accept a new leaf"   /* the author's wording */ };
 
 function plane(s, c) {                                        // s[i] = how far edge i has been pushed out; c = centre
   const pos = [[0, 0]];
@@ -59,7 +58,7 @@ const loopEdges = Q => { const E = Q.map((a, i) => [a, a + KS[i]]), keep = E.map
 
 // ---------- loop 1: the linear diagram is formed (four sections of six seconds) ----------
 function formation() {
-  const cur = { top: T.form, capA: 0, eq: 0, title: "", prev: "", tw: 1, tx: 600, px: 600, lab: LAB.slice(), nop: 1 }, centre = { ...MID }; let live = false, last = null;
+  const cur = { capA: 0, eq: 0, title: "", prev: "", tw: 1, tx: 600, px: 600, lab: LAB.slice(), nop: 1 }, centre = { ...MID }; let live = false, last = null;
   const title = (t, x = 900) => { cur.prev = cur.title; cur.px = cur.tx; cur.title = t; cur.tx = x; cur.tw = 0; };
   const still = () => { const P = plane(TREE.map(() => 0), centre); return { pos: P, ends: TREE.map(e => [...P[e.p], ...P[e.c]]) }; };
   const F = [], push = (pos, o = {}) => { last = [pos, o]; cur.tw = Math.min(1, cur.tw + 1 / (0.45 * FPS));
