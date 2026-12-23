@@ -45,6 +45,10 @@ in the class). The library uses m − 1 − i ([`negDepth`](../Defs.lean)).
 
 ## The table
 
+**Note, 23 Dec 2026:** Kotzig 1973, marked **unread** in three rows below, has since been read from a library scan (ledger row 221): the
+joining rule is its Lemma 5, p. 273; depth sets of path ends Theorem 4, pp. 275–276; subdivision Theorem 6. The Lean statements have not
+been compared with those pages.
+
 "α n" = all trees to n nodes, using the exact depth set of every node; "g n" = the same with all graceful labellings.
 *Lean*: **Proved** in Lean, or *stated*. A statement passing its test is an **Observation** here, whatever the paper proves.
 
