@@ -8,8 +8,8 @@
 //   figures/front_2_slide.gif    12 s  the slide rule (README Lemma 1): one arc slides as a solid thing, the nodes stay
 //                                      put. One slide closes a loop (red in both views) and is taken back; one gives
 //                                      another tree and is taken back
-//   figures/front_3_right.gif    12 s  right slides (README Theorem 3): from the star, single steps to the right reach
-//                                      a path, a tree at every step; then every arc goes back to the left end
+//   figures/front_3_right.gif    18 s  right slides (README Theorem 3): from the star, single steps to the right reach
+//                                      a path, a tree at every step; then the same steps are taken back, one at a time
 //   figures/front_4_leaf.gif     12 s  adding a leaf (README Lemma 6): one new longest arc and one new node, at the
 //                                      right end and then at the left; then both are taken away
 // Loops 2 to 4 end exactly where they begin. The left graph in them is a d3-force graph: an edge lets go, travels to
@@ -192,13 +192,13 @@ function slideRule() {
   }, { sub: T.slideSub });
 }
 function rightSlides() {
-  const byLen = k => KS.indexOf(k);
-  return rule(T.right, TREE.map(() => 0), 12, ({ P, hold, slide }) => {
-    hold(1.0);
-    for (const k of [1, 2, 3, 4, 1, 2]) { const i = byLen(k); hold(0.1, { hl: i }); slide({ [i]: P[i] + 1 }, 0.8, { hl: i }, 0.7);
-      if (loopEdges(P).some(Boolean)) throw new Error("right slide gave a loop"); hold(0.25, { hl: i }); }
-    hold(1.2);
-    const back = {}; P.forEach((a, i) => { if (a !== 0) back[i] = 0; }); slide(back, 1.2); hold(1.7);
+  const byLen = k => KS.indexOf(k), steps = [1, 2, 3, 4, 1, 2];
+  return rule(T.right, TREE.map(() => 0), 18, ({ P, hold, slide }) => {
+    const go = (k, d) => { const i = byLen(k); hold(0.1, { hl: i }); slide({ [i]: P[i] + d }, 0.8, { hl: i }, 0.7);
+      if (loopEdges(P).some(Boolean)) throw new Error("a slide gave a loop"); hold(0.25, { hl: i }); };
+    hold(1.0); for (const k of steps) go(k, 1);
+    hold(1.4); for (const k of steps.slice().reverse()) go(k, -1);     // back the way it came, one step at a time
+    hold(1.8);
   }, { sub: T.rightSub, noTop: true });
 }
 function addLeaf() {
