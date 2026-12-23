@@ -136,6 +136,7 @@ function Graph(pairs, n) {
     addLeaf(at, i) { const p = nodes[at], m = { index: nodes.length, x: p.x + (p.x < A.cx ? -40 : 40), y: p.y - 40 };
       nodes.push(m); sim.nodes(nodes); links.push({ source: p, target: m, i }); fl.links(links); sim.alpha(0.9); },
     dropLeaf() { const m = nodes.pop(); links = links.filter(l => l.source !== m && l.target !== m); sim.nodes(nodes); fl.links(links); sim.alpha(0.8); },
+    rest() { sim.alpha(Math.max(sim.alpha(), 0.3)); for (let i = 0; i < 400; i++) { sim.tick(); clamp(); } sim.alpha(0); },
     step() { if (sim.alpha() > 0.02) { sim.tick(3); clamp(); }
       const ends = [];
       for (let i = 0; i < links.length + free.size; i++) { const l = links.find(x => x.i === i);
@@ -151,7 +152,7 @@ function rule(caption, P0, seconds, script, opt = {}) {
   const nodeOf = k => slot.indexOf(k), graph = Graph(P.map((a, i) => [nodeOf(a), nodeOf(a + KS[i])]), N);
   const px = Q => Q.map((a, i) => [XC + a * U, XC + (a + KS[i]) * U]);
   const push = (o = {}) => F.push({ pos: slot.map(k => [XC + k * U, LY]), bend: 1, line: 1, ring: -1, hl: -1, arcs: px(P), lab: lab.slice(), nop: st.nop,
-    capA: opt.sub ? 0 : 1, top: caption, title: opt.sub || T.linear, prev: "", tw: 1, tx: 900, px: 900, std: graph.step(), ...o });
+    capA: opt.sub ? 0 : 1, top: opt.noTop ? "" : caption, title: opt.sub || T.linear, prev: "", tw: 1, tx: 900, px: 900, std: graph.step(), ...o });
   const hold = (sec, o) => { for (let f = 0; f < Math.round(sec * FPS); f++) push(o); };
   // slide the arcs in `moves` ({edge: new left end}) together
   const slide = (moves, sec, o = {}, heat = 1) => { const from = P.slice();
@@ -159,11 +160,13 @@ function rule(caption, P0, seconds, script, opt = {}) {
     run(sec, w => { const Q = from.slice(); for (const i in moves) { Q[i] = from[i] + (moves[i] - from[i]) * w; graph.setW(+i, w); } push({ arcs: px(Q), ...o }); });
     for (const i in moves) { graph.join(+i, heat); P[i] = moves[i]; } };
   const ctx = { P, slot, lab, st, graph, push, hold, slide, px };
-  script(ctx); F = []; script(ctx);                           // warm-up pass, then the recorded pass
+  script(ctx); graph.rest(); F = []; script(ctx);             // a warm-up pass; the left graph comes fully to rest; then the recorded pass
   if (F.length !== seconds * FPS) throw new Error(caption + " runs " + F.length / FPS + " s, wanted " + seconds);
-  const first = F[0].std, n = 10;                             // ease the left graph back onto its first frame
-  for (let j = 0; j < n; j++) { const fr = F[F.length - n + j], w = ez((j + 1) / n), mix = (a, b) => a.map((q, i) => q.map((x, c) => x + (b[i][c] - x) * w));
-    fr.std = { pos: mix(fr.std.pos, first.pos), ends: mix(fr.std.ends, first.ends) }; }
+  // After the last move the left graph eases back onto the exact pose it started in, and is still before the loop restarts.
+  const bare = fr => JSON.stringify({ ...fr, std: 0 }); let lastMove = 0;
+  for (let j = 1; j < F.length; j++) if (bare(F[j]) !== bare(F[j - 1])) lastMove = j;
+  const first = F[0].std, span = (F.length - lastMove) * 0.75, mix = (a, b, w) => a.map((q, i) => q.map((x, c) => x + (b[i][c] - x) * w));
+  for (let j = lastMove; j < F.length; j++) { const w = ez((j - lastMove) / span); F[j].std = { pos: mix(F[j].std.pos, first.pos, w), ends: mix(F[j].std.ends, first.ends, w) }; }
   return F;
 }
 
@@ -174,21 +177,23 @@ function slideRule() {
   const good = options(P0).filter(x => !loopEdges(x[1]).some(Boolean) && x[0] !== bad[0])[0];
   console.log("slide rule: loop by arc", KS[bad[0]], "to", bad[1][bad[0]], "; tree by arc", KS[good[0]], "to", good[1][good[0]]);
   return rule(T.slide, P0, 12, ({ P, hold, slide }) => {
+    hold(1.0);
     for (const [i, Q] of [bad, good]) { const home = P[i];
-      hold(0.5); hold(0.4, { hl: i }); slide({ [i]: Q[i] }, 1.3, { hl: i });
-      const red = loopEdges(P); hold(0.3, { red, hl: i }); hold(1.3, { red });
-      hold(0.3, { red, hl: i }); slide({ [i]: home }, 1.3, { hl: i, red: red.map((r, j) => r && j !== i) }); hold(0.3, { hl: i }); hold(0.3); }
+      hold(0.3, { hl: i }); slide({ [i]: Q[i] }, 1.2, { hl: i });
+      const red = loopEdges(P); hold(0.3, { red, hl: i }); hold(1.1, { red });
+      hold(0.2, { red, hl: i }); slide({ [i]: home }, 1.2, { hl: i, red: red.map((r, j) => r && j !== i) });
+      hold(i === bad[0] ? 0.9 : 1.5); }
   }, { sub: T.slideSub });
 }
 function rightSlides() {
   const byLen = k => KS.indexOf(k);
   return rule(T.right, TREE.map(() => 0), 12, ({ P, hold, slide }) => {
     hold(1.0);
-    for (const k of [1, 2, 3, 4, 1, 2]) { const i = byLen(k); hold(0.15, { hl: i }); slide({ [i]: P[i] + 1 }, 0.85, { hl: i }, 0.7);
-      if (loopEdges(P).some(Boolean)) throw new Error("right slide gave a loop"); hold(0.3, { hl: i }); }
-    hold(1.9);
-    const back = {}; P.forEach((a, i) => { if (a !== 0) back[i] = 0; }); slide(back, 1.3); hold(0.0);
-  }, { sub: T.rightSub });
+    for (const k of [1, 2, 3, 4, 1, 2]) { const i = byLen(k); hold(0.1, { hl: i }); slide({ [i]: P[i] + 1 }, 0.8, { hl: i }, 0.7);
+      if (loopEdges(P).some(Boolean)) throw new Error("right slide gave a loop"); hold(0.25, { hl: i }); }
+    hold(1.2);
+    const back = {}; P.forEach((a, i) => { if (a !== 0) back[i] = 0; }); slide(back, 1.2); hold(1.7);
+  }, { sub: T.rightSub, noTop: true });
 }
 function addLeaf() {
   const path0 = [0, 2, 1, 1, 2];                              // the path that the right slides end on
@@ -200,12 +205,16 @@ function addLeaf() {
     run(0.35, (_, x) => { st.nop = 1 - x; push(); });                                                  // every number goes up by one
     for (let v = 0; v < lab.length; v++) lab[v]++; slot.push(-1); lab.push(0); P.push(-1); graph.addLeaf(6, 6);   // a leaf at the last node
     run(1.4, (w, x) => { st.nop = cl(x * 3); const arcs = px(P); arcs[6] = [XC + (6 - 7 * w) * U, XC + 6 * U]; push({ arcs, hl: 6, fresh: { 7: cl(w * 3) } }); });
-    hold(2.8);
-    run(0.8, (w, x) => { st.nop = 1 - cl(x * 2); const arcs = px(P); arcs[6] = [XC + (-1 + 7 * w) * U, XC + 6 * U]; arcs[5] = [XC, XC + 6 * (1 - w) * U];
-      push({ arcs, fresh: { 6: 1 - w, 7: 1 - w } }); });       // both leaves are taken away
-    graph.dropLeaf(); graph.dropLeaf(); slot.length = 6; lab.length = 6; P.length = 5; for (let v = 0; v < 6; v++) lab[v]--;
-    run(0.4, (_, x) => { st.nop = x; push(); }); hold(2.45);
-  }, { sub: T.leafSub });
+    hold(2.4);
+    // the leaves go one at a time, the newest first: each is lit, then it is gone
+    hold(0.5, { hl: 6, ring: 7 }); run(0.25, (_, x) => push({ hl: 6, ring: 7, fresh: { 7: 1 - x }, gone: { 6: 1 - x } }));
+    graph.dropLeaf(); slot.pop(); lab.pop(); P.pop();
+    run(0.15, (_, x) => { st.nop = 1 - x; push(); }); for (let v = 0; v < lab.length; v++) lab[v]--; run(0.2, (_, x) => { st.nop = x; push(); });
+    hold(0.35);
+    hold(0.5, { hl: 5, ring: 6 }); run(0.25, (_, x) => push({ hl: 5, ring: 6, fresh: { 6: 1 - x }, gone: { 5: 1 - x } }));
+    graph.dropLeaf(); slot.pop(); lab.pop(); P.pop();
+    hold(1.85);
+  }, { sub: T.leafSub, noTop: true });
 }
 
 const PAGE = `<!doctype html><meta charset="utf-8"><style>
@@ -215,24 +224,24 @@ text{font-family:"Liberation Serif","Times New Roman",serif;fill:#111}
 const YEL="#ffe98a", RED="#d0021b";
 function draw(c,fr){
  const n=fr.pos.length, m=fr.arcs?fr.arcs.length:5, R=15, FS=18, LY=c.LY, CY=450; let h="";
- const col=i=>fr.red&&fr.red[i]?RED:"#111", vop=v=>fr.fresh&&v in fr.fresh?fr.fresh[v]:1;
- const elab=(x,y,i)=>'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic" style="fill:'+col(i)+'">'+c.ks[i]+'</text>';
+ const gop=i=>fr.gone&&i in fr.gone?fr.gone[i]:1, col=i=>fr.red&&fr.red[i]?RED:"#111", vop=v=>fr.fresh&&v in fr.fresh?fr.fresh[v]:1;
+ const elab=(x,y,i)=>'<g opacity="'+gop(i)+'"><circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic" style="fill:'+col(i)+'">'+c.ks[i]+'</text></g>';
  const node=(q,v)=>'<g opacity="'+vop(v)+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="'+FS+'" opacity="'+fr.nop+'">'+fr.lab[v]+'</text></g>';
  // right: the tree that becomes the linear diagram
  if(fr.line>0) h+='<line x1="625" x2="1175" y1="'+LY+'" y2="'+LY+'" stroke="#ccc" stroke-width="1.5" opacity="'+fr.line+'"/>';
- if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'"/>';}
+ if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'" opacity="'+vop(fr.ring)+'"/>';}
  const mid=[];
  for(let i=0;i<m;i++){const e=c.E[i],P=fr.arcs?[fr.arcs[i][0],LY]:fr.pos[e.p],Q=fr.arcs?[fr.arcs[i][1],LY]:fr.pos[e.c],dx=P[0]-Q[0],dy=P[1]-Q[1],hh=fr.bend*(fr.slope?dx*dx/(dx*dx+dy*dy||1):1)*4/3*Math.abs(dx)/2;
    const d='M'+P[0]+' '+P[1]+' C'+P[0]+' '+(P[1]-hh)+' '+Q[0]+' '+(Q[1]-hh)+' '+Q[0]+' '+Q[1];
-   if(fr.arcs&&fr.hl===i) h+='<path d="'+d+'" fill="none" stroke="'+YEL+'" stroke-width="11" stroke-linecap="round"/>';
-   h+='<path d="'+d+'" fill="none" stroke="'+col(i)+'" stroke-width="2.5"/>';
+   if(fr.arcs&&fr.hl===i) h+='<path d="'+d+'" fill="none" stroke="'+YEL+'" stroke-width="11" stroke-linecap="round" opacity="'+gop(i)+'"/>';
+   h+='<path d="'+d+'" fill="none" stroke="'+col(i)+'" stroke-width="2.5" opacity="'+gop(i)+'"/>';
    mid[i]=[(P[0]+Q[0])/2,(P[1]+Q[1])/2-0.75*hh];}
  for(let i=0;i<m;i++) h+=elab(mid[i][0],mid[i][1],i);
  for(let v=0;v<n;v++) h+=node(fr.pos[v],v);
  // left: the standard graph
  if(fr.std){const S=fr.std;
-  S.ends.forEach((q,i)=>{ if(fr.arcs&&fr.hl===i) h+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'" stroke="'+YEL+'" stroke-width="11" stroke-linecap="round"/>';
-    h+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'" stroke="'+col(i)+'" stroke-width="2.5"/>';});
+  S.ends.forEach((q,i)=>{ if(fr.arcs&&fr.hl===i) h+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'" stroke="'+YEL+'" stroke-width="11" stroke-linecap="round" opacity="'+gop(i)+'"/>';
+    h+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+q[2]+'" y2="'+q[3]+'" stroke="'+col(i)+'" stroke-width="2.5" opacity="'+gop(i)+'"/>';});
   S.ends.forEach((q,i)=>{h+=elab((q[0]+q[2])/2,(q[1]+q[3])/2,i);});
   for(let v=0;v<S.pos.length;v++) h+=node(S.pos[v],v);
  }
