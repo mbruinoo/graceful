@@ -21,8 +21,8 @@ const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 const d3 = require("d3-force");
 
-const W = 1200, H = 520, FPS = 20, U = 60, EQ = 115, LY = 415;
-const A = { cx: 300, cy: 265 }, B = { cx: 900, cy: 262 }, MID = { cx: 600, cy: 265 }, X0 = B.cx - 3.5 * U;
+const W = 1200, H = 485, FPS = 20, U = 60, EQ = 115, LY = 380;
+const A = { cx: 300, cy: 230 }, B = { cx: 900, cy: 227 }, MID = { cx: 600, cy: 230 }, X0 = B.cx - 3.5 * U;
 const LAB = [0, 5, 1, 4, 2, 3];                               // node -> label; node 0 is the root (label 0)
 const TREE = [                                                // child, parent, direction in the plane (degrees)
   { c: 1, p: 0, deg: 0 }, { c: 2, p: 0, deg: -135 }, { c: 3, p: 0, deg: -50 }, { c: 4, p: 1, deg: -50 }, { c: 5, p: 1, deg: 40 }];
@@ -31,8 +31,8 @@ const GROUND = [0, 5, -1, 4, 8, 7];                           // where each node
 const FLIPS = [2, 4, 5];                                      // the nodes folded over, in this order
 const N = 6, cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
 const nodeAt = []; LAB.forEach((k, v) => { nodeAt[k] = v; });
-const T = {                                                   // the title of each step; "scale" is the author's wording, the rest are drafts
-  start: "A gracefully labelled tree", split: "Two drawings of the same tree", scale: "Draw edge labels as lengths, to scale",
+const T = {                                                   // the caption under the right-hand drawing at each step (the first sits under the single opening drawing); "scale" is the author's wording, the rest are drafts
+  start: "A gracefully labelled tree", linear: "Linear diagram form", scale: "Draw edge labels as lengths, to scale",
   land: "Lay the nodes on a line", fold: "Fold each node over until the nodes are in order",
   slide1: "Slide one arc along the line", loop: "The edge joins two other nodes: here it closes a loop",
   slide2: "Slide another arc", tree: "A tree again, and a different one" };
@@ -64,7 +64,7 @@ function Left() {
     step() {
       if (!sim) { const P = plane(TREE.map(() => 0), centre); return { pos: P, ends: TREE.map(e => [...P[e.p], ...P[e.c]]) }; }
       if (sim.alpha() > 0.004) sim.tick(3);
-      nodes.forEach(n => { n.x = Math.max(centre.cx - 255, Math.min(centre.cx + 255, n.x)); n.y = Math.max(95, Math.min(430, n.y)); });
+      nodes.forEach(n => { n.x = Math.max(centre.cx - 255, Math.min(centre.cx + 255, n.x)); n.y = Math.max(55, Math.min(395, n.y)); });
       const ends = TREE.map((e, i) => { const l = links.find(x => x.i === i);
         if (l) return [l.source.x, l.source.y, l.target.x, l.target.y];
         const p = k => nodes[free.from[k]], q = k => nodes[free.to[k]], w = free.w;
@@ -74,15 +74,15 @@ function Left() {
 }
 
 function build() {
-  const cur = { capA: 0, capB: 0, flash: 0, title: "", prev: "", tw: 1 }, left = Left(); let live = false;
-  const title = t => { cur.prev = cur.title; cur.title = t; cur.tw = 0; };
+  const cur = { capA: 0, capB: 0, flash: 0, title: "", prev: "", tw: 1, tx: 600, px: 600 }, left = Left(); let live = false;
+  const title = (t, x = 900) => { cur.prev = cur.title; cur.px = cur.tx; cur.title = t; cur.tx = x; cur.tw = 0; };
   const F = [], push = (pos, o = {}) => { cur.tw = Math.min(1, cur.tw + 1 / (0.45 * FPS)); F.push({ pos: pos.map(q => q.slice()), bend: 0, ring: -1, hl: -1, line: 0, ...cur,
     std: live ? left.step() : null, ...o }); };
   const hold = (sec, pos, o) => { for (let f = 0; f < sec * FPS; f++) push(pos, o); };
   // 1 the ordinary drawing, centred in the whole frame
-  const s = TREE.map(() => 0); title(T.start); hold(1.8, plane(s, MID));
+  const s = TREE.map(() => 0); title(T.start, 600); hold(1.8, plane(s, MID));
   // 2 the snapshot: a frame closes round the drawing, then two copies part
-  title(T.split); for (let f = 0; f < 0.5 * FPS; f++) { cur.flash = (f + 1) / (0.5 * FPS); push(plane(s, MID)); }
+  title(""); for (let f = 0; f < 0.5 * FPS; f++) { cur.flash = (f + 1) / (0.5 * FPS); push(plane(s, MID)); }
   live = true;
   for (let f = 0; f < 1.8 * FPS; f++) { const w = ez((f + 1) / (1.8 * FPS)); cur.flash = 1 - w;
     left.centre.cx = MID.cx + (A.cx - MID.cx) * w; left.centre.cy = MID.cy + (A.cy - MID.cy) * w;
@@ -123,7 +123,7 @@ function build() {
     g[v] = g[e.p] + (from === 0 ? -e.k : e.k); hold(0.3, at(), on); }
   // centre the finished row in its half
   const shift = B.cx - (X0 + 2.5 * U);
-  for (let f = 0; f < 0.7 * FPS; f++) { cur.capB = (f + 1) / (0.7 * FPS); push(at().map(q => [q[0] + shift * ez((f + 1) / (0.7 * FPS)), q[1]]), on); }
+  title(T.linear); for (let f = 0; f < 0.7 * FPS; f++) { push(at().map(q => [q[0] + shift * ez((f + 1) / (0.7 * FPS)), q[1]]), on); }
   const end = at().map(q => [q[0] + shift, q[1]]);
   hold(1.4, end, on);
   // 6 slide one arc at a time; the nodes never move
@@ -183,10 +183,10 @@ function draw(c,fr){
   h+='<rect x="'+(Math.min(...xs)-40)+'" y="'+(Math.min(...ys)-40)+'" width="'+(Math.max(...xs)-Math.min(...xs)+80)+'" height="'+(Math.max(...ys)-Math.min(...ys)+80)+'" fill="none" stroke="#999" stroke-width="1.2" opacity="'+fr.flash+'"/>';
   if(fr.std){const xs=fr.std.pos.map(q=>q[0]),ys=fr.std.pos.map(q=>q[1]);
    h+='<rect x="'+(Math.min(...xs)-40)+'" y="'+(Math.min(...ys)-40)+'" width="'+(Math.max(...xs)-Math.min(...xs)+80)+'" height="'+(Math.max(...ys)-Math.min(...ys)+80)+'" fill="none" stroke="#999" stroke-width="1.2" opacity="'+fr.flash+'"/>';}}
- if(fr.tw<1&&fr.prev) h+='<text x="600" y="44" text-anchor="middle" font-size="25" opacity="'+Math.max(0,1-2*fr.tw)+'">'+fr.prev+'</text>';
- if(fr.title) h+='<text x="600" y="44" text-anchor="middle" font-size="25" opacity="'+Math.max(0,2*fr.tw-1)+'">'+fr.title+'</text>';
- if(fr.capA>0) h+='<text x="300" y="488" text-anchor="middle" font-size="18" opacity="'+fr.capA+'">Standard graph form</text>';
- if(fr.capB>0) h+='<text x="900" y="488" text-anchor="middle" font-size="18" opacity="'+fr.capB+'">Linear diagram form</text>';
+ const CY=450;
+ if(fr.tw<1&&fr.prev) h+='<text x="'+fr.px+'" y="'+CY+'" text-anchor="middle" font-size="18" opacity="'+Math.max(0,1-2*fr.tw)+'">'+fr.prev+'</text>';
+ if(fr.title) h+='<text x="'+fr.tx+'" y="'+CY+'" text-anchor="middle" font-size="18" opacity="'+Math.max(0,2*fr.tw-1)+'">'+fr.title+'</text>';
+ if(fr.capA>0) h+='<text x="300" y="'+CY+'" text-anchor="middle" font-size="18" opacity="'+fr.capA+'">Standard graph form</text>';
  document.getElementById("s").innerHTML=h;
 }
 </script>`;
