@@ -1,0 +1,30 @@
+2,3,1, 100 nodes, 2 words, every node and place:
+100 nodes: asked 5000, built and checked 5000, wrong 0
+rand, 100 nodes, 2 words, every node and place:
+100 nodes: asked 5016, built and checked 5016, wrong 0
+p0.2, 100 nodes, 2 words, every node and place:
+100 nodes: asked 5059, built and checked 5059, wrong 0
+2,3,1, 200 nodes, 3 words, 40 random (node, place) pairs each:
+200 nodes: asked 120, built and checked 120, wrong 0
+2,3,1, 500 nodes, 3 words, 40 random (node, place) pairs each:
+500 nodes: asked 120, built and checked 120, wrong 0
+2,3,2, 200 nodes, 3 words, 40 random (node, place) pairs each:
+200 nodes: asked 120, built and checked 120, wrong 0
+2,3,2, 500 nodes, 3 words, 40 random (node, place) pairs each:
+500 nodes: asked 120, built and checked 120, wrong 0
+rand, 200 nodes, 3 words, 40 random (node, place) pairs each:
+200 nodes: asked 120, built and checked 120, wrong 0
+rand, 500 nodes, 3 words, 40 random (node, place) pairs each:
+500 nodes: asked 120, built and checked 120, wrong 0
+p0.2, 200 nodes, 3 words, 40 random (node, place) pairs each:
+200 nodes: asked 120, built and checked 120, wrong 0
+p0.2, 500 nodes, 3 words, 40 random (node, place) pairs each:
+500 nodes: asked 120, built and checked 120, wrong 0
+p0.05, 200 nodes, 3 words, 40 random (node, place) pairs each:
+200 nodes: asked 120, built and checked 120, wrong 0
+p0.05, 500 nodes, 3 words, 40 random (node, place) pairs each:
+500 nodes: asked 120, built and checked 120, wrong 0
+p0.8, 200 nodes, 3 words, 40 random (node, place) pairs each:
+200 nodes: asked 120, built and checked 120, wrong 0
+p0.8, 500 nodes, 3 words, 40 random (node, place) pairs each:
+500 nodes: asked 120, built and checked 120, wrong 0

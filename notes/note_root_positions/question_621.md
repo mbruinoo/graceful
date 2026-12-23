@@ -18,4 +18,4 @@ In this last case let M have size a ≥ 3. Its degree sum is 2a = a+b−1, so b 
 
 **Corollary 8.** *If the Conjecture holds from N on, then for every tree with n ≥ max(N, 8) vertices and maximum degree at most 3: T has no α-labelling exactly when it has the parity property.*
 
-*Proof.* One direction is the theorem of [BCMRS]. For the other let T not have the parity property and take the arrangement of Proposition 7. If some vertex v has degree 2, then p(v) ∈ B(v) = D(v), so T has an α-labelling. Otherwise all degrees are 1 or 3 and there are n/2 + 1 > 4 leaves. At most four vertices are at end positions, so some leaf v is not. Its position is in B(v) and is no exception, so it is in D(v). ∎
+*Proof.* One direction is the theorem of [BCMRS]. For the other let T not have the parity property and take the arrangement of Proposition 7. If some vertex v has degree 2, then p(v) ∈ Bal(v) = D(v), so T has an α-labelling. Otherwise all degrees are 1 or 3 and there are n/2 + 1 > 4 leaves. At most four vertices are at end positions, so some leaf v is not. Its position is in Bal(v) and is no exception, so it is in D(v). ∎

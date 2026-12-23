@@ -1,0 +1,73 @@
+n=1 words 1 pairs 1 without J_5: 0, not full: 0
+n=2 words 2 pairs 4 without J_5: 2, not full: 0
+n=3 words 2 pairs 6 without J_5: 6, not full: 0
+n=4 words 4 pairs 16 without J_5: 16, not full: 0
+n=5 words 5 pairs 25 without J_5: 25, not full: 7
+n=6 words 8 pairs 48 without J_5: 48, not full: 32
+n=7 words 10 pairs 70 without J_5: 70, not full: 30
+n=8 words 14 pairs 112 without J_5: 112, not full: 28
+n=9 words 19 pairs 171 without J_5: 171, not full: 38
+n=10 words 27 pairs 270 without J_5: 270, not full: 61
+n=11 words 35 pairs 385 without J_5: 385, not full: 39
+n=12 words 47 pairs 564 without J_5: 560, not full: 47
+n=13 words 62 pairs 806 without J_5: 782, not full: 26
+n=14 words 84 pairs 1176 without J_5: 1058, not full: 6
+n=15 words 111 pairs 1665 without J_5: 1279, not full: 2
+n=16 words 148 pairs 2368 without J_5: 852, not full: 0
+n=17 words 191 pairs 3247 without J_5: 469, not full: 0
+n=18 words 252 pairs 4536 without J_5: 147, not full: 0
+n=19 words 329 pairs 6251 without J_5: 20, not full: 0
+n=20 words 437 pairs 8740 without J_5: 5310, not full: 0
+n=21 words 568 pairs 11928 without J_5: 6588, not full: 0
+n=22 words 746 pairs 16412 without J_5: 7520, not full: 0
+n=23 words 961 pairs 22103 without J_5: 9401, not full: 0
+n=24 words 1263 pairs 30312 without J_5: 10551, not full: 0
+n=25 words 1637 pairs 40925 without J_5: 9087, not full: 0
+n=26 words 2153 pairs 55978 without J_5: 5690, not full: 0
+n=27 words 2778 pairs 75006 without J_5: 2472, not full: 0
+n=28 words 3636 pairs 101808 without J_5: 677, not full: 0
+n=29 words 4684 pairs 135836 without J_5: 48, not full: 0
+n=30 words 6140 pairs 184200 without J_5: 0, not full: 0
+n=31 words 7923 pairs 245613 without J_5: 0, not full: 0
+n=32 words 10377 pairs 332064 without J_5: 0, not full: 0
+n=33 words 13361 pairs 440913 without J_5: 0, not full: 0
+n=34 words 17472: pairs without a usable cut (pieces >= 21) 594048, in 17472 words
+   of these without J_5 from the table: 0
+n=35 words 22496: pairs without a usable cut (pieces >= 21) 787360, in 22496 words
+   of these without J_5 from the table: 0
+n=36 words 29440: pairs without a usable cut (pieces >= 21) 1059840, in 29440 words
+   of these without J_5 from the table: 0
+n=37 words 37915: pairs without a usable cut (pieces >= 21) 1402855, in 37915 words
+   of these without J_5 from the table: 0
+n=38 words 49580: pairs without a usable cut (pieces >= 21) 1884040, in 49580 words
+   of these without J_5 from the table: 0
+n=39 words 63794: pairs without a usable cut (pieces >= 21) 2487966, in 63794 words
+   of these without J_5 from the table: 0
+n=40 words 83393: pairs without a usable cut (pieces >= 21) 3335720, in 83393 words
+   of these without J_5 from the table: 0
+n=41 words 107325: pairs without a usable cut (pieces >= 21) 4400325, in 107325 words
+   of these without J_5 from the table: 0
+n=42 words 140326: pairs without a usable cut (pieces >= 21) 3426560, in 140326 words
+   of these without J_5 from the table: 0
+n=43 words 180570: pairs without a usable cut (pieces >= 21) 2122874, in 180570 words
+   of these without J_5 from the table: 0
+n=44 words 235997: pairs without a usable cut (pieces >= 21) 829138, in 207739 words
+   of these without J_5 from the table: 0
+n=45 words 303595: pairs without a usable cut (pieces >= 21) 535187, in 120651 words
+   of these without J_5 from the table: 0
+n=46 words 396777: pairs without a usable cut (pieces >= 21) 256872, in 30944 words
+   of these without J_5 from the table: 0
+n=47 words 510479: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0
+n=48 words 667159: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0
+n=49 words 858231: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0
+n=50 words 1121462: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0
+n=51 words 1442551: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0
+n=52 words 1885041: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0
+n=53 words 2424813: pairs without a usable cut (pieces >= 21) 0, in 0 words
+   of these without J_5 from the table: 0

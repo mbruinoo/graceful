@@ -22,9 +22,9 @@ search from the definition, and the script checks the property it shows. What **
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
 [Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [Repair](#repair) ·
 [Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
-[Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) ·
-[Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) ·
-[Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+[Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Full branch](#full-branch) ·
+[Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) ·
+[Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -532,7 +532,7 @@ possible repair is smaller but grows slowly with the number of nodes, so no fixe
 
 A leaf is to move from node q to node p. If the numbers of q and p differ by an odd number, every [repair](#repair) gives a new number to some node that has an even
 number of edges in the new tree. So leaves alone cannot do it, unless p was itself a leaf. The reason: multiply each node's number by its number of edges and add up. In every graceful labelling
-of a tree with n nodes this sum has the parity of n(n − 1)/2 ([`src/repair`](src/repair/WRITEUP.md) §2, not refereed).
+of a tree with n nodes this sum has the parity of n(n − 1)/2 ([`src/repair`](src/repair/WRITEUP.md) §2; **Proved**, ledger row 219).
 
 ![a repair that must move a node with two edges](figures/gloss_repair_parity.png)
 
@@ -595,11 +595,27 @@ above it](#throat). A leaf has the slot set 0. The set says how deep a waiting n
 
 ![the slots of a root](figures/e2e_slotset.png)
 
+## Evenly leafed caterpillar
+
+A [caterpillar](#caterpillar) whose spine nodes carry at most one leaf each, with at most 2 bare spine nodes in a row, at most 3 with a leaf in a row, and the bare
+nodes spread evenly: in every stretch of the spine the bare nodes at even steps and those at odd steps differ by at most 2 in number. From 16 nodes on every node
+of it can stand on every place of its side (argued with a computer-checked base, not refereed: [`src/catpos`](src/catpos/WRITEUP.md)).
+
+![evenly leafed and not](figures/catpos_even.png)
+
+## Halving a caterpillar
+
+Cut a spine edge near the middle, label each half with a [gap with every arc above it](#throat), and put one half inside the other. It works when the two ends of the
+cut edge are equally far from the gap in their halves. A node v of the inner half then stands further in by as many places as the outer half has nodes on v's side
+([`src/catpos`](src/catpos/WRITEUP.md)). The rule for joining is Classical (Kotzig).
+
+![halving](figures/catpos_halving.png)
+
 ## Full branch
 
 A branch whose root can stand on every slot of its side: its [slot set](#slot-set) is everything. The branch in the picture under
 [Slot set](#slot-set) is full. A full branch hung on the root of a full branch is full again when the sizes are balanced
-([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; argued, not refereed).
+([`src/e2e`](src/e2e/WRITEUP.md), Theorem J; **Proved**, README §39).
 
 ![two full branches joined](figures/e2e_join.png)
 
@@ -607,7 +623,7 @@ A branch whose root can stand on every slot of its side: its [slot set](#slot-se
 
 In a line with a [gap with every arc above it](#throat), take every node that is not a leaf: (its number of edges − 1) times its
 steps from the middle of its own side, counted positive towards the gap. The sum is 0. So some slots are impossible for a root before
-any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; argued, not refereed). For large branches with at most 3 edges at every node
+any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; **Proved**, README §41). For large branches with at most 3 edges at every node
 it seems to be nearly the only obstacle (Observation, to 18 nodes).
 
 ![the balance rule](figures/slots_balance.png)
@@ -616,7 +632,7 @@ it seems to be nearly the only obstacle (Observation, to 18 nodes).
 
 A node joined to all nodes of the other side of the line, or to all but a few. Its arcs use one solid block of lengths, and the lengths
 left over crowd onto two nodes. So few of its neighbours can have further neighbours. This is why a tree of diameter 4 (no path has more than 5 nodes) has
-a [gap with every arc above it](#throat) only if it is a [caterpillar](#caterpillar) ([`src/slots`](src/slots/WRITEUP.md), Lemma 4; argued, not refereed).
+a [gap with every arc above it](#throat) only if it is a [caterpillar](#caterpillar) ([`src/slots`](src/slots/WRITEUP.md), Lemma 4; **Proved**, README §41).
 
 ![a wide node](figures/slots_wide.png)
 
@@ -680,7 +696,7 @@ refereed).
 A way to give one node q any number of legs of 2 nodes at once. The new nodes go into a gap with every arc above it, as nested
 pairs: first with last, second with last but one, and so on. In each pair the node at an even distance from q is joined to q. The even lengths
 are then used from q and the odd ones inside the pairs. It works when q stands next to the gap or one slot away
-([`src/tips`](src/tips/WRITEUP.md) §1; argued, not refereed).
+([`src/tips`](src/tips/WRITEUP.md) §1; **Proved**, README §38).
 
 ![the nest](figures/tips_nest.png)
 
@@ -692,7 +708,7 @@ drawn as a tree and as a linear diagram:
 ## Pair swap
 
 Three pairs of a [nest](#nest) become two legs of 3 nodes, on the same six slots and with the same six lengths
-([`src/tips`](src/tips/WRITEUP.md) §2; argued, not refereed). Not the same move as the [swap for a leg of 3](#swap-for-a-leg-of-3).
+([`src/tips`](src/tips/WRITEUP.md) §2; **Proved**, README §38). Not the same move as the [swap for a leg of 3](#swap-for-a-leg-of-3).
 
 ![the pair swap](figures/tips_swap.png)
 
@@ -885,7 +901,7 @@ from one node to another change their edge length by the same amount. If the ups
 ## Leafy lobster theorem
 
 A [lobster](#lobster) whose spine nodes all carry at least one [arm](#arm), of any sizes, and enough single leaves is graceful. "Enough" depends on the
-arms nearby, not on the length of the spine. Hand argument written, not yet refereed ([write-up](src/lobster/WRITEUP.md)).
+arms nearby, not on the length of the spine. **Proved** by hand ([write-up](src/lobster/WRITEUP.md)).
 
 ![three rings, one inside the other](figures/lobster_rings.png)
 
@@ -916,8 +932,8 @@ must be able to start at that depth, which is why the [any-slot theorem](#any-sl
 
 If the first k places of one side (counted from the outer end) all hold leaves, and that side has more than k nodes, then the node at the outer end of
 the other side is joined to all of them and to the next place too: the arcs of lengths n−1, n−2, …, n−1−k all
-start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, one
-referee: no gap); it explains why the 19-node branch of README §41 misses slots 2 and 10.
+start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (**Proved**,
+ledger row 219); it explains why the 19-node branch of README §41 misses slots 2 and 10.
 
 ![leaves at the first places force one node to be joined to all of them](figures/gloss_end_lemma.png)
 

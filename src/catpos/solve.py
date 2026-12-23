@@ -58,7 +58,7 @@ def solve(w, v, t, limit=10**9, cap=10**8):
                                     if r: rem(u, T); return True
                                 rem(u, T)
         return False
-    if v is not None: put(v, t)
+    if v is not None and put(v, t) is None: return [], False
     rec(0); return out, cnt[0] > cap
 if __name__ == "__main__":
     w = sys.argv[1]; L = len(w); S, cut = solve(w, int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 10**9)
