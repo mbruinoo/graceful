@@ -829,10 +829,10 @@ must be able to start at that depth, which is why the [any-slot theorem](#any-sl
 
 ## End lemma
 
-If the first k places of one side (counted from the outer end) all hold leaves, then the node at the outer end of
+If the first k places of one side (counted from the outer end) all hold leaves, and that side has more than k nodes, then the node at the outer end of
 the other side is joined to all of them and to the next place too: the arcs of lengths n−1, n−2, …, n−1−k all
-start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, not
-refereed); it explains why the 19-node branch of README §41 misses slots 2 and 10.
+start there. One line of counting, written in [`src/deg3/WRITEUP.md`](src/deg3/WRITEUP.md) §2 (one writer, one
+referee: no gap); it explains why the 19-node branch of README §41 misses slots 2 and 10.
 
 ![leaves at the first places force one node to be joined to all of them](figures/gloss_end_lemma.png)
 
