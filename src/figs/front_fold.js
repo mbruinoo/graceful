@@ -6,8 +6,9 @@
 //   4 one node at a time is folded over its neighbour, turning above the ground only and keeping its length,
 //     until the nodes stand in order with 0 at the left.
 //   Before step 2 a snapshot of the ordinary drawing shrinks into the corner as an inset ("Standard graph form").
-//   5 at the end one node is slid out of the row and put into a gap: its numbers change, two edges get the same
-//     length and turn red, in the row and in the inset alike; a second slide gives a different graceful labelling.
+//   5 at the end the nodes stay put and one arc is slid along the row as a solid thing (its length kept). The edge
+//     now joins two other nodes, so the inset changes with it. The first slide closes a loop (those edges turn red,
+//     in the row and in the inset alike, and one node is left out); a slide of another arc makes it a tree again.
 // The drawn arcs are allowed to give (they flatten to a spoke as a node turns over); the lengths never change.
 // Tree and labelling: the six-node example of the explainer.
 // Timing of step 2 and the whole of step 3 follow the second take (src/figs/front_fold_b.js), which the author
@@ -88,24 +89,33 @@ function build() {
   for (let f = 0; f < 0.7 * FPS; f++) push(at().map(q => [q[0] + shift * ez((f + 1) / (0.7 * FPS)), q[1]]), { bend: 1, line: 1 });
   const end = at().map(q => [q[0] + shift, q[1]]);
   hold(1.0, end, { bend: 1, line: 1 });
-  // 5 slide one node out and into a gap, twice: first to a labelling with a repeated length, then to a graceful one
-  const graceful = l => new Set(TREE.map(e => Math.abs(l[e.c] - l[e.p]))).size === N - 1;
-  const moves = l => { const out = []; for (let v = 0; v < N; v++) for (let j = 0; j < N; j++) { const i = l[v]; if (Math.abs(i - j) < 2) continue;
-    out.push(l.map((x, u) => u === v ? j : i < j ? (x > i && x <= j ? x - 1 : x) : (x >= j && x < i ? x + 1 : x))); } return out; };
-  let plan = null;
-  for (const bad of moves(LAB)) { if (graceful(bad)) continue;
-    const fix = moves(bad).find(q => graceful(q) && q.join() !== LAB.join()); if (fix) { plan = [bad, fix]; break; } }
-  const xc = X0 + shift, row = l => l.map(k => [xc + k * U, LY]);
-  for (const next of plan) { const old = cur.lab.slice(), mv = old.map((k, v) => v).filter(v => old[v] !== next[v]);
-    const dip = mv.slice().sort((a, b) => Math.abs(next[b] - old[b]) - Math.abs(next[a] - old[a]))[0];
-    mv.forEach(v => { cur.nop[v] = 0; }); TREE.forEach((e, i) => { if (mv.includes(e.c) || mv.includes(e.p)) cur.eop[i] = 0; });
-    hold(0.3, row(old), { bend: 1, line: 1, ring: dip });
-    for (let f = 0; f < 1.2 * FPS; f++) { const w = ez((f + 1) / (1.2 * FPS));
-      push(old.map((k, v) => [xc + (k + (next[v] - k) * w) * U, LY + (v === dip ? Math.sin(Math.PI * w) * 40 : 0)]), { bend: 1, line: 1, ring: dip }); }
-    cur.lab = next.slice();
-    for (let f = 0; f < 0.3 * FPS; f++) { const a = (f + 1) / (0.3 * FPS); cur.nop = cur.nop.map(x => Math.max(x, a)); cur.eop = cur.eop.map(x => Math.max(x, a)); push(row(next), { bend: 1, line: 1 }); }
-    hold(next === plan[1] ? 2.8 : 1.5, row(next), { bend: 1, line: 1 }); }
-  console.log("slides", LAB.join(""), "->", plan.map(l => l.join("")).join(" -> "));
+  // 5 slide one arc at a time; the nodes never move
+  const P0 = plane(TREE.map(() => 0)), nodeAt = []; LAB.forEach((k, v) => { nodeAt[k] = v; });
+  const xc = X0 + shift, arcs = TREE.map(e => Math.min(LAB[e.c], LAB[e.p]));          // left end of each arc, in slots
+  const loop = A => { const E = A.map((a, i) => [a, a + TREE[i].k]), live = E.map(() => true);   // edges left after stripping leaves
+    for (let again = true; again;) { again = false; const deg = Array(N).fill(0);
+      E.forEach((e, i) => { if (live[i]) { deg[e[0]]++; deg[e[1]]++; } });
+      E.forEach((e, i) => { if (live[i] && (deg[e[0]] === 1 || deg[e[1]] === 1)) { live[i] = false; again = true; } }); }
+    return live; };
+  const slides = A => { const out = []; A.forEach((a, i) => { for (let b = 0; b + TREE[i].k < N; b++) if (b !== a) { const B = A.slice(); B[i] = b; out.push([i, B]); } }); return out; };
+  const clash = A => A.some((a, i) => { const p = P0[nodeAt[a]], q = P0[nodeAt[a + TREE[i].k]];     // an inset edge running through a third node
+    return P0.some((r, v) => { if (v === nodeAt[a] || v === nodeAt[a + TREE[i].k]) return false;
+      const t = Math.max(0, Math.min(1, ((r[0] - p[0]) * (q[0] - p[0]) + (r[1] - p[1]) * (q[1] - p[1])) / ((q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2)));
+      return Math.hypot(p[0] + t * (q[0] - p[0]) - r[0], p[1] + t * (q[1] - p[1]) - r[1]) < 26; }); });
+  let best = null;
+  for (const [i, B] of slides(arcs)) { const red = loop(B), nr = red.filter(Boolean).length; if (!nr) continue;
+    for (const [j, C] of slides(B)) { if (j === i || loop(C).some(Boolean)) continue;
+      const cost = nr * 10 + Math.abs(B[i] - arcs[i]) + Math.abs(C[j] - B[j]) + (clash(B) || clash(C) ? 1000 : 0); if (!best || cost < best.cost) best = { cost, steps: [[i, B], [j, C]] }; } }
+  const frameOf = (A, o) => ({ bend: 1, line: 1, arcs: A.map((a, i) => [xc + a * U, xc + (a + TREE[i].k) * U]),
+    ins: A.map((a, i) => { const lo = Math.floor(a + 1e-9), w = a - lo, k = TREE[i].k, q = (s0) => P0[nodeAt[Math.min(N - 1, s0)]],
+      L = [q(lo), q(lo + 1)], R = [q(lo + k), q(lo + k + 1)];
+      return [L[0][0] + (L[1][0] - L[0][0]) * w, L[0][1] + (L[1][1] - L[0][1]) * w, R[0][0] + (R[1][0] - R[0][0]) * w, R[0][1] + (R[1][1] - R[0][1]) * w]; }), ...o });
+  let A = arcs.slice(), red = A.map(() => false);
+  for (const [i, B] of best.steps) { const n = Math.round((0.7 + 0.35 * Math.abs(B[i] - A[i])) * FPS);
+    hold(0.35, end, frameOf(A, { red, hl: i }));
+    for (let f = 0; f < n; f++) { const C = A.slice(); C[i] = A[i] + (B[i] - A[i]) * ez((f + 1) / n); push(end, frameOf(C, { red: red.map((r, j) => r && j !== i), hl: i })); }
+    A = B; red = loop(A); hold(0.25, end, frameOf(A, { red, hl: i })); hold(B === best.steps[1][1] ? 2.8 : 1.4, end, frameOf(A, { red })); }
+  console.log("slides", arcs.join(""), "->", best.steps.map(x => x[1].join("")).join(" -> "));
   return F;
 }
 
@@ -117,15 +127,17 @@ const YEL="#ffe98a", RED="#d0021b";
 function draw(c,fr){
  const n=c.E.length+1, R=15, FS=18, LY=c.LY, lab=fr.lab; let h="";
  const val=c.E.map(e=>Math.abs(lab[e.c]-lab[e.p])), on=c.E.map((e,i)=>fr.eop[i]>0.5);
- const dup=val.map((x,i)=>on[i]&&val.some((y,j)=>j!==i&&on[j]&&y===x)), col=i=>dup[i]?RED:"#111";
+ const dup=val.map((x,i)=>fr.red?fr.red[i]:(on[i]&&val.some((y,j)=>j!==i&&on[j]&&y===x))), col=i=>dup[i]?RED:"#111";
  if(fr.line>0) h+='<line x1="90" x2="710" y1="'+LY+'" y2="'+LY+'" stroke="#ccc" stroke-width="1.5" opacity="'+fr.line+'"/>';
  if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'"/>';}
  const mid=[];
- c.E.forEach((e,i)=>{const P=fr.pos[e.p],Q=fr.pos[e.c],dx=P[0]-Q[0],dy=P[1]-Q[1],hh=fr.bend*(fr.slope?dx*dx/(dx*dx+dy*dy||1):1)*4/3*Math.abs(dx)/2;
-   h+='<path d="M'+P[0]+' '+P[1]+' C'+P[0]+' '+(P[1]-hh)+' '+Q[0]+' '+(Q[1]-hh)+' '+Q[0]+' '+Q[1]+'" fill="none" stroke="'+col(i)+'" stroke-width="2.5"/>';
+ c.E.forEach((e,i)=>{const P=fr.arcs?[fr.arcs[i][0],LY]:fr.pos[e.p],Q=fr.arcs?[fr.arcs[i][1],LY]:fr.pos[e.c],dx=P[0]-Q[0],dy=P[1]-Q[1],hh=fr.bend*(fr.slope?dx*dx/(dx*dx+dy*dy||1):1)*4/3*Math.abs(dx)/2;
+   const d='M'+P[0]+' '+P[1]+' C'+P[0]+' '+(P[1]-hh)+' '+Q[0]+' '+(Q[1]-hh)+' '+Q[0]+' '+Q[1];
+   if(fr.arcs&&fr.hl===i) h+='<path d="'+d+'" fill="none" stroke="'+YEL+'" stroke-width="11" stroke-linecap="round"/>';
+   h+='<path d="'+d+'" fill="none" stroke="'+col(i)+'" stroke-width="2.5"/>';
    mid[i]=[(P[0]+Q[0])/2,(P[1]+Q[1])/2-0.75*hh];});
  c.E.forEach((e,i)=>{const m=mid[i]; if(fr.eop[i]<=0)return;
-   h+='<g opacity="'+fr.eop[i]+'"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="10.5" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+m[0]+'" y="'+(m[1]+6)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic" style="fill:'+col(i)+'">'+val[i]+'</text></g>';});
+   h+='<g opacity="'+fr.eop[i]+'"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="10.5" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+m[0]+'" y="'+(m[1]+6)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic" style="fill:'+col(i)+'">'+(fr.arcs?e.k:val[i])+'</text></g>';});
  for(let v=0;v<n;v++){const q=fr.pos[v];
    h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="'+FS+'" opacity="'+fr.nop[v]+'">'+lab[v]+'</text>';}
  if(fr.snap>=0){                                            // the inset: the ordinary drawing, kept in step
@@ -133,9 +145,10 @@ function draw(c,fr){
   const xs=c.P0.map(q=>q[0]), ys=c.P0.map(q=>q[1]), A=T([Math.min(...xs)-36,Math.min(...ys)-36]), B=T([Math.max(...xs)+36,Math.max(...ys)+36]);
   h+='<rect x="'+A[0]+'" y="'+A[1]+'" width="'+(B[0]-A[0])+'" height="'+(B[1]-A[1])+'" fill="#fff" stroke="#999" stroke-width="1.2" stroke-opacity="'+fr.flash+'"/>';
   const r=R*k+1, fs=FS*k+1.5;
-  c.E.forEach((e,i)=>{const P=T(c.P0[e.p]),Q=T(c.P0[e.c]),mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2;
+  c.E.forEach((e,i)=>{const P=fr.ins?T([fr.ins[i][0],fr.ins[i][1]]):T(c.P0[e.p]),Q=fr.ins?T([fr.ins[i][2],fr.ins[i][3]]):T(c.P0[e.c]),mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2;
+    if(fr.ins&&fr.hl===i) h+='<line x1="'+P[0]+'" y1="'+P[1]+'" x2="'+Q[0]+'" y2="'+Q[1]+'" stroke="'+YEL+'" stroke-width="8" stroke-linecap="round"/>';
     h+='<line x1="'+P[0]+'" y1="'+P[1]+'" x2="'+Q[0]+'" y2="'+Q[1]+'" stroke="'+col(i)+'" stroke-width="'+(2.5*k+0.3)+'"/>';
-    if(fr.eop[i]>0) h+='<g opacity="'+fr.eop[i]+'"><circle cx="'+mx+'" cy="'+my+'" r="'+(10.5*k+0.5)+'" fill="#fff"/><text x="'+mx+'" y="'+(my+fs/3)+'" text-anchor="middle" font-size="'+fs+'" font-style="italic" style="fill:'+col(i)+'">'+val[i]+'</text></g>';});
+    if(fr.eop[i]>0) h+='<g opacity="'+fr.eop[i]+'"><circle cx="'+mx+'" cy="'+my+'" r="'+(10.5*k+0.5)+'" fill="#fff"/><text x="'+mx+'" y="'+(my+fs/3)+'" text-anchor="middle" font-size="'+fs+'" font-style="italic" style="fill:'+col(i)+'">'+(fr.ins?e.k:val[i])+'</text></g>';});
   for(let v=0;v<n;v++){const q=T(c.P0[v]);
     h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="#fff" stroke="#111" stroke-width="'+(2.2*k+0.2)+'"/><text x="'+q[0]+'" y="'+(q[1]+fs/3)+'" text-anchor="middle" font-size="'+fs+'" opacity="'+fr.nop[v]+'">'+lab[v]+'</text>';}
   if(fr.cap>0) h+='<text x="'+((A[0]+B[0])/2)+'" y="'+(B[1]+21)+'" text-anchor="middle" font-size="16" opacity="'+fr.cap+'">Standard graph form</text>';
