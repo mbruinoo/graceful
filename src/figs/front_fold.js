@@ -21,8 +21,8 @@ const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 const d3 = require("d3-force");
 
-const W = 1200, H = 480, FPS = 20, U = 60, EQ = 115, LY = 380;
-const A = { cx: 300, cy: 215 }, B = { cx: 900, cy: 225 }, MID = { cx: 600, cy: 230 }, X0 = B.cx - 3.5 * U;
+const W = 1200, H = 520, FPS = 20, U = 60, EQ = 115, LY = 415;
+const A = { cx: 300, cy: 265 }, B = { cx: 900, cy: 262 }, MID = { cx: 600, cy: 265 }, X0 = B.cx - 3.5 * U;
 const LAB = [0, 5, 1, 4, 2, 3];                               // node -> label; node 0 is the root (label 0)
 const TREE = [                                                // child, parent, direction in the plane (degrees)
   { c: 1, p: 0, deg: 0 }, { c: 2, p: 0, deg: -135 }, { c: 3, p: 0, deg: -50 }, { c: 4, p: 1, deg: -50 }, { c: 5, p: 1, deg: 40 }];
@@ -31,6 +31,11 @@ const GROUND = [0, 5, -1, 4, 8, 7];                           // where each node
 const FLIPS = [2, 4, 5];                                      // the nodes folded over, in this order
 const N = 6, cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
 const nodeAt = []; LAB.forEach((k, v) => { nodeAt[k] = v; });
+const T = {                                                   // the title of each step; "scale" is the author's wording, the rest are drafts
+  start: "A gracefully labelled tree", split: "Two drawings of the same tree", scale: "Draw edge labels as lengths, to scale",
+  land: "Lay the nodes on a line", fold: "Fold each node over until the nodes are in order",
+  slide1: "Slide one arc along the line", loop: "The edge joins two other nodes: here it closes a loop",
+  slide2: "Slide another arc", tree: "A tree again, and a different one" };
 
 function plane(s, c) {                                        // s[i] = how far edge i has been pushed out; c = centre
   const pos = [[0, 0]];
@@ -41,27 +46,25 @@ function plane(s, c) {                                        // s[i] = how far 
   return pos.map(q => [q[0] + dx, q[1] + dy]);
 }
 
-// The left view: a force-directed graph that is stepped once for every frame pushed.
+// The left view: the ordinary drawing, perfectly still until an arc slides. From then on it is a d3-force graph:
+// the edge lets go, travels to its new pair of nodes, and the graph rearranges itself and comes to rest.
 function Left() {
-  const nodes = plane(TREE.map(() => 0), MID).map((q, i) => ({ index: i, x: q[0], y: q[1] }));
-  let links = TREE.map((e, i) => ({ source: nodes[e.p], target: nodes[e.c], i }));
-  const centre = { cx: MID.cx, cy: MID.cy }, fl = d3.forceLink(links).distance(84).strength(0.8);
-  const sim = d3.forceSimulation(nodes).stop().alphaDecay(0.03).alphaTarget(0.05).velocityDecay(0.4)
-    .force("link", fl).force("charge", d3.forceManyBody().strength(-520).distanceMax(300))
-    .force("x", d3.forceX(() => centre.cx).strength(0.05)).force("y", d3.forceY(() => centre.cy).strength(0.07))
-    .force("collide", d3.forceCollide(24));
-  let t = 0, free = null;                                     // free = { i, from:[a,b], to:[a,b], w } while an arc is sliding
+  const centre = { cx: MID.cx, cy: MID.cy }; let nodes = null, links = null, fl = null, sim = null, free = null;
+  const wake = () => { nodes = plane(TREE.map(() => 0), centre).map((q, i) => ({ index: i, x: q[0], y: q[1] }));
+    links = TREE.map((e, i) => ({ source: nodes[e.p], target: nodes[e.c], i })); fl = d3.forceLink(links).distance(88).strength(0.8);
+    sim = d3.forceSimulation(nodes).stop().alphaDecay(0.035).alphaTarget(0).velocityDecay(0.45)
+      .force("link", fl).force("charge", d3.forceManyBody().strength(-520).distanceMax(300))
+      .force("x", d3.forceX(centre.cx).strength(0.05)).force("y", d3.forceY(centre.cy).strength(0.07)).force("collide", d3.forceCollide(24)); };
   return {
-    centre, nodes,
-    cut(i, to) { const l = links.find(x => x.i === i); free = { i, from: [l.source.index, l.target.index], to, w: 0 };
-      links = links.filter(x => x.i !== i); fl.links(links); sim.alpha(0.25); },
+    centre,
+    cut(i, to) { if (!sim) wake(); const l = links.find(x => x.i === i); free = { i, from: [l.source.index, l.target.index], to, w: 0 };
+      links = links.filter(x => x.i !== i); fl.links(links); sim.alpha(0.2); },
     join() { links.push({ source: nodes[free.to[0]], target: nodes[free.to[1]], i: free.i }); fl.links(links); free = null; sim.alpha(1); },
     setW(w) { free.w = w; },
-    step() { t += 1 / FPS;
-      sim.force("x").initialize(nodes); sim.force("y").initialize(nodes);
-      nodes.forEach((n, i) => { n.vx += 0.22 * Math.sin(0.9 * t + 2.1 * i); n.vy += 0.22 * Math.cos(0.7 * t + 1.3 * i); });   // a light drift
-      sim.tick(3);
-      nodes.forEach(n => { n.x = Math.max(centre.cx - 255, Math.min(centre.cx + 255, n.x)); n.y = Math.max(45, Math.min(395, n.y)); });
+    step() {
+      if (!sim) { const P = plane(TREE.map(() => 0), centre); return { pos: P, ends: TREE.map(e => [...P[e.p], ...P[e.c]]) }; }
+      if (sim.alpha() > 0.004) sim.tick(3);
+      nodes.forEach(n => { n.x = Math.max(centre.cx - 255, Math.min(centre.cx + 255, n.x)); n.y = Math.max(95, Math.min(430, n.y)); });
       const ends = TREE.map((e, i) => { const l = links.find(x => x.i === i);
         if (l) return [l.source.x, l.source.y, l.target.x, l.target.y];
         const p = k => nodes[free.from[k]], q = k => nodes[free.to[k]], w = free.w;
@@ -71,24 +74,26 @@ function Left() {
 }
 
 function build() {
-  const cur = { capA: 0, capB: 0, flash: 0 }, left = Left(); let live = false;
-  const F = [], push = (pos, o = {}) => F.push({ pos: pos.map(q => q.slice()), bend: 0, ring: -1, hl: -1, line: 0, ...cur,
-    std: live ? left.step() : null, ...o });
+  const cur = { capA: 0, capB: 0, flash: 0, title: "", prev: "", tw: 1 }, left = Left(); let live = false;
+  const title = t => { cur.prev = cur.title; cur.title = t; cur.tw = 0; };
+  const F = [], push = (pos, o = {}) => { cur.tw = Math.min(1, cur.tw + 1 / (0.45 * FPS)); F.push({ pos: pos.map(q => q.slice()), bend: 0, ring: -1, hl: -1, line: 0, ...cur,
+    std: live ? left.step() : null, ...o }); };
   const hold = (sec, pos, o) => { for (let f = 0; f < sec * FPS; f++) push(pos, o); };
   // 1 the ordinary drawing, centred in the whole frame
-  const s = TREE.map(() => 0); hold(1.1, plane(s, MID));
+  const s = TREE.map(() => 0); title(T.start); hold(1.8, plane(s, MID));
   // 2 the snapshot: a frame closes round the drawing, then two copies part
-  for (let f = 0; f < 0.3 * FPS; f++) { cur.flash = (f + 1) / (0.3 * FPS); push(plane(s, MID)); }
+  title(T.split); for (let f = 0; f < 0.5 * FPS; f++) { cur.flash = (f + 1) / (0.5 * FPS); push(plane(s, MID)); }
   live = true;
-  for (let f = 0; f < 0.9 * FPS; f++) { const w = ez((f + 1) / (0.9 * FPS)); cur.flash = 1 - w;
+  for (let f = 0; f < 1.8 * FPS; f++) { const w = ez((f + 1) / (1.8 * FPS)); cur.flash = 1 - w;
     left.centre.cx = MID.cx + (A.cx - MID.cx) * w; left.centre.cy = MID.cy + (A.cy - MID.cy) * w;
     push(plane(s, { cx: MID.cx + (B.cx - MID.cx) * w, cy: MID.cy + (B.cy - MID.cy) * w })); }
   for (let f = 0; f < 0.5 * FPS; f++) { cur.capA = (f + 1) / (0.5 * FPS); push(plane(s, B)); }
+  hold(1.2, plane(s, B)); title(T.scale); hold(0.8, plane(s, B));
   // 3 push the edges out, shortest first
   const order = TREE.map((e, i) => i).sort((a, b) => TREE[a].k - TREE[b].k);
-  for (const i of order) { const n = Math.round((TREE[i].k === 1 ? 0.55 : 0.8) * FPS);
-    for (let f = 0; f < n; f++) { s[i] = ez((f + 1) / n); push(plane(s, B), { hl: i }); } }
-  hold(0.5, plane(s, B));
+  for (const i of order) { const n = Math.round((TREE[i].k === 1 ? 0.8 : 1.1) * FPS);
+    for (let f = 0; f < n; f++) { s[i] = ez((f + 1) / n); push(plane(s, B), { hl: i }); } hold(0.2, plane(s, B), { hl: i }); }
+  hold(1.0, plane(s, B)); title(T.land); hold(0.7, plane(s, B));
   // 4 down onto the ground: d3-force
   const seat = i => X0 + GROUND[i] * U;
   const nodes = plane(s, B).map((q, i) => ({ index: i, x: q[0], y: q[1], vx: 0, vy: 0 }));
@@ -109,7 +114,7 @@ function build() {
     if (u >= 1) { console.log("landing", fr / FPS, "s"); break; }
   }
   const g = GROUND.slice(), at = () => g.map(k => [X0 + k * U, LY]), on = { bend: 1, line: 1 };
-  hold(0.7, at(), on);
+  hold(1.0, at(), on); title(T.fold); hold(0.6, at(), on);
   // 5 fold one node at a time over its neighbour, above the ground, length kept
   for (const v of FLIPS) { const e = TREE.find(x => x.c === v), from = g[v] > g[e.p] ? 0 : Math.PI, L = e.k * U, piv = X0 + g[e.p] * U;
     hold(0.25, at(), { ...on, ring: v });
@@ -120,7 +125,7 @@ function build() {
   const shift = B.cx - (X0 + 2.5 * U);
   for (let f = 0; f < 0.7 * FPS; f++) { cur.capB = (f + 1) / (0.7 * FPS); push(at().map(q => [q[0] + shift * ez((f + 1) / (0.7 * FPS)), q[1]]), on); }
   const end = at().map(q => [q[0] + shift, q[1]]);
-  hold(1.0, end, on);
+  hold(1.4, end, on);
   // 6 slide one arc at a time; the nodes never move
   const xc = X0 + shift, arcs = TREE.map(e => Math.min(LAB[e.c], LAB[e.p]));          // left end of each arc, in slots
   const loop = P => { const E = P.map((a, i) => [a, a + TREE[i].k]), keep = E.map(() => true);   // edges left after stripping leaves
@@ -135,13 +140,13 @@ function build() {
       const cost = nr * 10 + Math.abs(P[i] - arcs[i]) + Math.abs(Q[j] - P[j]); if (!best || cost < best.cost) best = { cost, steps: [[i, P], [j, Q]] }; } }
   const fr = (P, o) => ({ ...on, arcs: P.map((a, i) => [xc + a * U, xc + (a + TREE[i].k) * U]), ...o });
   let P = arcs.slice(), red = P.map(() => false);
-  for (const [i, Q] of best.steps) { const n = Math.round((0.7 + 0.35 * Math.abs(Q[i] - P[i])) * FPS);
-    hold(0.35, end, fr(P, { red, hl: i }));
+  for (const [i, Q] of best.steps) { const n = Math.round((0.9 + 0.4 * Math.abs(Q[i] - P[i])) * FPS), last = Q === best.steps[1][1];
+    title(last ? T.slide2 : T.slide1); hold(0.6, end, fr(P, { red, hl: i }));
     left.cut(i, [nodeAt[Q[i]], nodeAt[Q[i] + TREE[i].k]]);
     for (let f = 0; f < n; f++) { const w = ez((f + 1) / n), C = P.slice(); C[i] = P[i] + (Q[i] - P[i]) * w; left.setW(w);
       push(end, fr(C, { red: red.map((r, j) => r && j !== i), hl: i })); }
-    left.join(); P = Q; red = loop(P);
-    hold(0.25, end, fr(P, { red, hl: i })); hold(Q === best.steps[1][1] ? 3.0 : 1.9, end, fr(P, { red })); }
+    left.join(); P = Q; red = loop(P); title(last ? T.tree : T.loop);
+    hold(0.25, end, fr(P, { red, hl: i })); hold(last ? 3.2 : 2.4, end, fr(P, { red })); }
   console.log("slides", arcs.join(""), "->", best.steps.map(x => x[1].join("")).join(" -> "));
   return F;
 }
@@ -178,8 +183,10 @@ function draw(c,fr){
   h+='<rect x="'+(Math.min(...xs)-40)+'" y="'+(Math.min(...ys)-40)+'" width="'+(Math.max(...xs)-Math.min(...xs)+80)+'" height="'+(Math.max(...ys)-Math.min(...ys)+80)+'" fill="none" stroke="#999" stroke-width="1.2" opacity="'+fr.flash+'"/>';
   if(fr.std){const xs=fr.std.pos.map(q=>q[0]),ys=fr.std.pos.map(q=>q[1]);
    h+='<rect x="'+(Math.min(...xs)-40)+'" y="'+(Math.min(...ys)-40)+'" width="'+(Math.max(...xs)-Math.min(...xs)+80)+'" height="'+(Math.max(...ys)-Math.min(...ys)+80)+'" fill="none" stroke="#999" stroke-width="1.2" opacity="'+fr.flash+'"/>';}}
- if(fr.capA>0) h+='<text x="300" y="448" text-anchor="middle" font-size="18" opacity="'+fr.capA+'">Standard graph form</text>';
- if(fr.capB>0) h+='<text x="900" y="448" text-anchor="middle" font-size="18" opacity="'+fr.capB+'">Linear diagram form</text>';
+ if(fr.tw<1&&fr.prev) h+='<text x="600" y="44" text-anchor="middle" font-size="25" opacity="'+Math.max(0,1-2*fr.tw)+'">'+fr.prev+'</text>';
+ if(fr.title) h+='<text x="600" y="44" text-anchor="middle" font-size="25" opacity="'+Math.max(0,2*fr.tw-1)+'">'+fr.title+'</text>';
+ if(fr.capA>0) h+='<text x="300" y="488" text-anchor="middle" font-size="18" opacity="'+fr.capA+'">Standard graph form</text>';
+ if(fr.capB>0) h+='<text x="900" y="488" text-anchor="middle" font-size="18" opacity="'+fr.capB+'">Linear diagram form</text>';
  document.getElementById("s").innerHTML=h;
 }
 </script>`;
@@ -197,6 +204,6 @@ function draw(c,fr){
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(tmp, "%04d.png"),
     "-vf", "fps=15,scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=32[p];[b][p]paletteuse=dither=none", "-loop", "0", "figures/front_fold.gif"]);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(tmp, "%04d.png"),
-    "-vf", "select='not(mod(n\\," + Math.floor(F.length / 24) + "))',scale=600:-1,tile=3x8", "-frames:v", "1", path.join(tmp, "sheet.png")]);
+    "-vf", "select='not(mod(n\\," + Math.floor(F.length / 24) + "))',scale=600:-1,tile=4x6", "-frames:v", "1", path.join(tmp, "sheet.png")]);
   console.log(tmp, F.length / FPS + " s");
 })();
