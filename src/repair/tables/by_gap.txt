@@ -1,0 +1,36 @@
+n=7, labellings 164, leaf moves 2710, T has no labelling with v on 0: 50
+  u=0: moves 721, no labelling 9, least repair mean 1.854, most 5; share at least 6: 0.00000
+  u=1: moves 1849, no labelling 41, least repair mean 1.957, most 5; share at least 6: 0.00000
+  u=2: moves 90, no labelling 0, least repair mean 2.011, most 4; share at least 6: 0.00000
+  as drawn at random: share repaired with at most K edges: 0:0.0497 1:0.3584 2:0.7037 3:0.9120 4:0.9704 5:0.9801 6:0.9801 7:0.9801 8:0.9801
+n=8, labellings 752, leaf moves 16680, T has no labelling with v on 0: 160
+  u=0: moves 2796, no labelling 24, least repair mean 2.055, most 6; share at least 6: 0.00536
+  u=1: moves 11154, no labelling 114, least repair mean 2.120, most 6; share at least 6: 0.00143
+  u=2: moves 2570, no labelling 22, least repair mean 2.192, most 6; share at least 6: 0.00350
+  as drawn at random: share repaired with at most K edges: 0:0.0503 1:0.2933 2:0.6397 3:0.8910 4:0.9719 5:0.9883 6:0.9903 7:0.9903 8:0.9903
+n=9, labellings 4020, leaf moves 116648, T has no labelling with v on 0: 212
+  u=0: moves 11532, no labelling 32, least repair mean 2.222, most 7; share at least 6: 0.01023
+  u=1: moves 65890, no labelling 148, least repair mean 2.254, most 7; share at least 6: 0.00434
+  u=2: moves 38832, no labelling 32, least repair mean 2.221, most 7; share at least 6: 0.00239
+  u=3: moves 182, no labelling 0, least repair mean 2.396, most 4; share at least 6: 0.00000
+  as drawn at random: share repaired with at most K edges: 0:0.0447 1:0.2585 2:0.6065 3:0.8842 4:0.9774 5:0.9948 6:0.9980 7:0.9983 8:0.9983
+n=10, labellings 23576, leaf moves 859120, T has no labelling with v on 0: 368
+  u=0: moves 50806, no labelling 42, least repair mean 2.381, most 8; share at least 6: 0.01260
+  u=1: moves 385167, no labelling 241, least repair mean 2.389, most 8; share at least 6: 0.00688
+  u=2: moves 402351, no labelling 81, least repair mean 2.362, most 8; share at least 6: 0.00519
+  u=3: moves 20428, no labelling 4, least repair mean 2.306, most 7; share at least 6: 0.00695
+  as drawn at random: share repaired with at most K edges: 0:0.0417 1:0.2199 2:0.5557 3:0.8599 4:0.9722 5:0.9935 6:0.9984 7:0.9995 8:0.9996
+n=11, labellings 31126, leaf moves 1398222, T has no labelling with v on 0: 118
+  u=0: moves 48538, no labelling 26, least repair mean 2.522, most 9; share at least 6: 0.01300
+  u=1: moves 458053, no labelling 65, least repair mean 2.499, most 9; share at least 6: 0.00734
+  u=2: moves 754805, no labelling 25, least repair mean 2.455, most 9; share at least 6: 0.00453
+  u=3: moves 136636, no labelling 2, least repair mean 2.367, most 8; share at least 6: 0.00250
+  u=4: moves 72, no labelling 0, least repair mean 2.097, most 4; share at least 6: 0.00000
+  as drawn at random: share repaired with at most K edges: 0:0.0368 1:0.1952 2:0.5194 3:0.8462 4:0.9724 5:0.9953 6:0.9990 7:0.9998 8:0.9999
+n=12, labellings 5560, leaf moves 300930, T has no labelling with v on 0: 3
+  u=0: moves 6740, no labelling 0, least repair mean 2.611, most 9; share at least 6: 0.01231
+  u=1: moves 72678, no labelling 2, least repair mean 2.604, most 10; share at least 6: 0.00920
+  u=2: moves 161939, no labelling 1, least repair mean 2.568, most 10; share at least 6: 0.00619
+  u=3: moves 59180, no labelling 0, least repair mean 2.503, most 8; share at least 6: 0.00480
+  u=4: moves 390, no labelling 0, least repair mean 2.062, most 7; share at least 6: 0.01282
+  as drawn at random: share repaired with at most K edges: 0:0.0336 1:0.1721 2:0.4808 3:0.8199 4:0.9678 5:0.9941 6:0.9987 7:0.9998 8:1.0000

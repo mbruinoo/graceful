@@ -21,10 +21,10 @@ search from the definition, and the script checks the property it shows. What **
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
 [Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [Repair](#repair) ·
-[Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) ·
-[Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) ·
-[Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) ·
-[Nest](#nest) · [Pair swap](#pair-swap)
+[Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
+[Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) ·
+[Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) ·
+[Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -523,9 +523,18 @@ number of [re-hangs](#re-hang) that keep the root and the pinned places. The sma
 
 One leaf of a gracefully labelled tree is hung on another node. Its edge now usually has a length that is already in use. A repair puts a few edges
 elsewhere so that every length occurs once again, for the new tree. Its size is the number of edges that end up in another place. In random
-labellings about 10 are enough at 50 as at 1,000 nodes (**Observation**, sampled; [`src/jump0`](src/jump0/WRITEUP.md)).
+labellings a search finds repairs of about 10 edges at 50 to 1,000 nodes ([`src/jump0`](src/jump0/WRITEUP.md)). The shortest possible repair is smaller but
+grows slowly with the number of nodes (**Observation**, sampled; [`src/repair`](src/repair/WRITEUP.md)).
 
 ![a repair that changes 3 edges](figures/gloss_repair.png)
+
+## Parity rule for repairs
+
+A leaf is to move from node q to node p. If the numbers of q and p differ by an odd number, every [repair](#repair) gives a new number to some node that has an even
+number of edges in the new tree. So leaves alone cannot do it, unless p was itself a leaf. The reason: multiply each node's number by its number of edges and add up. In every graceful labelling
+of a tree with n nodes this sum has the parity of n(n − 1)/2 ([`src/repair`](src/repair/WRITEUP.md) §2, not refereed).
+
+![a repair that must move a node with two edges](figures/gloss_repair_parity.png)
 
 ## Walk at fixed size
 

@@ -1,0 +1,20 @@
+zigzag caterpillar r 0.50, leaves 0.47: shaken 0 (0 worked, 0 s), nodes moved 0, turnable leaves 0.31, edges not over the best gap 0: n=30 seed 21 push 0 (K=3 share x n 1.30 -> 1.30): leaf moves tried 192 of 364, not repaired in 1.0 s: 48; by missing length in tenths: 0/16 0/12 0/27 0/0 0/33 4/28 6/18 0/0 14/27 24/31; from 6 leaves
+  repairs: edges 6.3, nodes with a new number 5.5 (inner nodes 2.6), stretch of the line 0.33 n, closed chains 1.4 (largest holds 87% of the nodes), two nodes trade numbers in 31%
+  p inner, p - q even: tried 47, not repaired 13, repaired with leaves only 4, edges 5.7
+  p inner, p - q odd: tried 55, not repaired 15, repaired with leaves only 0, edges 6.2
+  p a leaf: tried 90, not repaired 20, repaired with leaves only 1, edges 6.7
+zigzag caterpillar r 0.50, leaves 0.60: shaken 0 (0 worked, 0 s), nodes moved 0, turnable leaves 0.28, edges not over the best gap 0: n=30 seed 22 push 0 (K=3 share x n 0.95 -> 0.95): leaf moves tried 212 of 504, not repaired in 1.0 s: 48; by missing length in tenths: 0/28 0/12 0/9 0/21 0/29 3/30 2/11 16/37 14/18 13/17; from 10 leaves
+  repairs: edges 6.1, nodes with a new number 5.5 (inner nodes 1.8), stretch of the line 0.34 n, closed chains 1.4 (largest holds 86% of the nodes), two nodes trade numbers in 36%
+  p inner, p - q even: tried 38, not repaired 15, repaired with leaves only 5, edges 6.0
+  p inner, p - q odd: tried 46, not repaired 10, repaired with leaves only 0, edges 5.7
+  p a leaf: tried 128, not repaired 23, repaired with leaves only 5, edges 6.3
+zigzag caterpillar r 0.50, leaves 0.42: shaken 0 (0 worked, 0 s), nodes moved 0, turnable leaves 0.29, edges not over the best gap 0: n=40 seed 21 push 0 (K=3 share x n 0.93 -> 0.93): leaf moves tried 152 of 646, not repaired in 1.0 s: 45; by missing length in tenths: 0/8 0/7 0/34 1/10 2/20 4/8 15/34 7/11 4/6 12/14; from 11 leaves
+  repairs: edges 6.3, nodes with a new number 5.7 (inner nodes 2.9), stretch of the line 0.30 n, closed chains 1.4 (largest holds 85% of the nodes), two nodes trade numbers in 34%
+  p inner, p - q even: tried 49, not repaired 13, repaired with leaves only 3, edges 5.9
+  p inner, p - q odd: tried 37, not repaired 13, repaired with leaves only 0, edges 6.0
+  p a leaf: tried 66, not repaired 19, repaired with leaves only 0, edges 6.7
+zigzag caterpillar r 0.50, leaves 0.50: shaken 0 (0 worked, 0 s), nodes moved 0, turnable leaves 0.50, edges not over the best gap 0: n=40 seed 22 push 0 (K=3 share x n 4.37 -> 4.37): leaf moves tried 139 of 760, not repaired in 1.0 s: 46; by missing length in tenths: 0/23 1/26 2/16 1/10 6/11 6/7 2/6 10/15 7/11 11/14; from 14 leaves
+  repairs: edges 5.5, nodes with a new number 5.2 (inner nodes 1.4), stretch of the line 0.27 n, closed chains 1.2 (largest holds 90% of the nodes), two nodes trade numbers in 25%
+  p inner, p - q even: tried 21, not repaired 5, repaired with leaves only 6, edges 5.1
+  p inner, p - q odd: tried 48, not repaired 13, repaired with leaves only 0, edges 5.5
+  p a leaf: tried 70, not repaired 28, repaired with leaves only 16, edges 5.7

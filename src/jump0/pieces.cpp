@@ -7,6 +7,7 @@ Ed tree(const string& f, int n) { Ed E; if (f == "random") { vector<int> pr(n - 
   else if (f == "binary") for (int i = 1; i < n; i++) E.push_back({(i - 1) / 2, i});
   else if (f == "lobster") { int m = n / 3; for (int i = 1; i < m; i++) E.push_back({i - 1, i}); for (int i = m; i < n; i++) E.push_back({i < 2 * m ? R(m) : m + R(m), i}); }
   else if (f[0] == 's' && f[1] == 't') { int k, a; sscanf(f.c_str(), "st%dx%d", &k, &a); int z = 1; for (int i = 0; i < k; i++) { int c = z++; E.push_back({0, c}); for (int j = 0; j < a; j++) E.push_back({c, z++}); } } // k stars of a leaves at one node; n = 1 + k(a+1)
+  else if (f == "cat") { int lo = 0, hi = n - 1; while (lo < hi) { E.push_back({lo, hi}); if (R(2)) lo++; else hi--; } } // random caterpillar
   else { int k = f == "spider3" ? 3 : f == "spider2" ? (n - 1) / 2 : 4 + R(max(1, n / 4 - 4)); vector<int> e(k, 0); for (int i = 1; i < n; i++) { int j = f == "spider2" ? (i - 1) % k : i <= k ? i - 1 : R(k); E.push_back({e[j], i}); e[j] = i; } }
   return E; }
 struct S { int n; Ed E; vector<vector<int>> ad; vector<char> cut; vector<int> deg; // deg = uncut edges
@@ -25,13 +26,13 @@ struct S { int n; Ed E; vector<vector<int>> ad; vector<char> cut; vector<int> de
   bool verify() { vector<char> l(n, 0), k(n, 0); for (int x : lab) { if (x < 0 || x >= n || l[x]) return false; l[x] = 1; } for (auto& e : E) { int d = abs(lab[e[0]] - lab[e[1]]); if (!d || k[d]) return false; k[d] = 1; } return true; }
   // annealing; lim = most cuts allowed. Returns cuts used, or -1
   int run(double sec, int extra, long& it) { auto t0 = chrono::steady_clock::now(); int bestm = n; Ed keep; vector<char> cb; for (int r = 0; r < 200; r++) { start(); int m = count(cut.begin(), cut.end(), 1); if (m < bestm) bestm = m, cb = cut; } low = bestm; it = 0;
-    while (true) { cut = cb; fill(deg.begin(), deg.end(), 0); for (int i = 0; i < n - 1; i++) if (!cut[i]) deg[E[i][0]]++, deg[E[i][1]]++; int lim = bestm + extra; build(); int c = cost(); double T = 1.0; long K = 200000 + 2000L * n; for (long q = 0; q < K; q++) { it++; if (!c) return verify() ? int(P.size()) - 1 : -2; if (!(q & 1023) && chrono::duration<double>(chrono::steady_clock::now() - t0).count() > sec) return -1; T = 0.55 * pow(0.25, double(q) / K); int k = P.size(), w = R(10); int d;
+    while (true) { cut = cb; fill(deg.begin(), deg.end(), 0); for (int i = 0; i < n - 1; i++) if (!cut[i]) deg[E[i][0]]++, deg[E[i][1]]++; int lim = bestm + extra; int mc = getenv("MINCUT") ? atoi(getenv("MINCUT")) : 0; if (mc) lim = max(lim, mc + 3); while (count(cut.begin(), cut.end(), 1) < mc) { int e = R(n - 1); if (!cut[e]) setc(e, 1); } build(); int c = cost(); double T = 1.0; long K = 200000 + 2000L * n; for (long q = 0; q < K; q++) { it++; if (!c && (int)P.size() - 1 >= mc) return verify() ? int(P.size()) - 1 : -2; if (!(q & 1023) && chrono::duration<double>(chrono::steady_clock::now() - t0).count() > sec) return -1; T = 0.55 * pow(0.25, double(q) / K); int k = P.size(), w = R(10); int d;
         if (w < 3 && k > 1) { int i = R(k), j = R(k); swap(P[i], P[j]); d = cost(); if (d <= c || U01() < exp((c - d) / T)) c = d; else swap(P[i], P[j]); }
         else if (w < 4 && k > 1) { int i = R(k), j = R(k); if (i > j) swap(i, j); auto Q = P; rotate(P.begin() + i, P.begin() + i + 1 + R(j - i + 1), P.begin() + j + 1); d = cost(); if (d <= c || U01() < exp((c - d) / T)) c = d; else P = Q; }
         else if (w < 6) { int i = R(k); P[i].fl ^= 1; d = cost(); if (d <= c || U01() < exp((c - d) / T)) c = d; else P[i].fl ^= 1; }
         else if (w < 7) { int i = R(k); reverse(P[i].sp.begin(), P[i].sp.end()); d = cost(); if (d <= c || U01() < exp((c - d) / T)) c = d; else reverse(P[i].sp.begin(), P[i].sp.end()); }
         else if (w < 8) { int x = R(n); auto Q = ad[x]; shuffle(ad[x].begin(), ad[x].end(), rg); d = cost(); if (d <= c || U01() < exp((c - d) / T)) c = d; else ad[x] = Q; }
-        else { auto Q = P; auto C = cut; auto D = deg; int e = R(n - 1); if (cut[e]) { setc(e, 0); if (!okat(e)) { // must open a cut nearby
+        else { auto Q = P; auto C = cut; auto D = deg; int e = R(n - 1); if (cut[e]) { if (k - 1 <= mc && R(4)) continue; setc(e, 0); if (!okat(e)) { // must open a cut nearby
                 vector<int> cand; for (int z : E[e]) for (int i : ad[z]) if (!cut[i] && i != e) { cand.push_back(i); int y = E[i][0] ^ E[i][1] ^ z; for (int u : ad[y]) if (!cut[u] && u != e && u != i) cand.push_back(u); } if (cand.empty()) { cut = C; deg = D; continue; } setc(cand[R(cand.size())], 1); if (!okat(e)) { cut = C; deg = D; continue; } } }
           else { if (k - 1 >= lim) continue; setc(e, 1); }
           // keep untouched pieces in place, new ones take the freed places in random order

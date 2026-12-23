@@ -1,0 +1,18 @@
+// Exact, all repairs: L a random labelling of S (0 = root v). T = S with a leaf x re-hung on p. Which T (as rooted trees) have a labelling that differs from L in at most K edges, whatever they are?
+// cover_all n K labellings seed. Lists every choice of K lengths and new places for them; T is recognised by a 64-bit code of the rooted tree.
+#include <bits/stdc++.h>
+using namespace std; typedef uint64_t u64; mt19937_64 rg; int R(int a) { return rg() % a; } int n; int par[256], ordr[256];
+static u64 mx(u64 x) { x ^= x >> 31; x *= 0x7fb5d329728ea185ull; x ^= x >> 27; x *= 0x81dadef4bc2dd44dull; return x ^ x >> 33; }
+u64 code(const vector<int>& p) { static int ad[256][256], d[256]; for (int i = 0; i < n; i++) d[i] = 0; for (int k = 1; k < n; k++) { int a = p[k], b = a + k; ad[a][d[a]++] = b; ad[b][d[b]++] = a; } int m = 0; ordr[m++] = 0; par[0] = -1; for (int i = 0; i < m; i++) { int x = ordr[i]; for (int j = 0; j < d[x]; j++) if (ad[x][j] != par[x]) { if (m >= n) return 0; par[ad[x][j]] = x; ordr[m++] = ad[x][j]; } } if (m < n) return 0;
+  static u64 h[256]; for (int i = 0; i < n; i++) h[i] = 0; for (int i = n - 1; i > 0; i--) h[par[ordr[i]]] += mx(mx(h[ordr[i]] + 1234567) + 99); return mx(h[0] + 1234567); }
+int main(int argc, char** argv) { n = atoi(argv[1]); int K = atoi(argv[2]), C = atoi(argv[3]); rg.seed(atoi(argv[4]) * 77 + n); vector<double> cov(K + 1, 0); auto t0 = chrono::steady_clock::now(); double mv = 0;
+  for (int t = 0; t < C; t++) { vector<int> c(n), p(n, 0); iota(c.begin(), c.end(), 0); for (int k = n - 1; k; k--) { vector<int> o; for (int i = 0; i + k < n; i++) if (c[i] != c[i + k]) o.push_back(i); int i = o[R(o.size())], y = c[i + k], z = c[i]; p[k] = i; for (int& w : c) if (w == y) w = z; }
+    vector<int> dg(n, 0), q(n); for (int k = 1; k < n; k++) dg[p[k]]++, dg[p[k] + k]++; code(p); vector<int> pr(par, par + n); // leaf moves as trees
+    auto tcode = [&](int x, int np) { static vector<u64> h; h.assign(n, 0); vector<vector<int>> ch(n); for (int y = 1; y < n; y++) ch[y == x ? np : pr[y]].push_back(y); function<u64(int)> f = [&](int v) { u64 s = 0; for (int y : ch[v]) s += mx(f(y) + 99); return mx(s + 1234567); }; return f(0); };
+    u64 self = code(p); unordered_map<u64,int> want; int tot = 0; map<vector<int>,int> dq; for (int x = 1; x < n; x++) if (dg[x] == 1) for (int np = 0; np < n; np++) if (np != x && np != pr[x]) { u64 h = tcode(x, np); if (h == self) continue; want[h]++; tot++; }
+    unordered_set<u64> got; long now = 0; vector<int> z = p; vector<int> ks; vector<vector<int>> opts; 
+    // degrees of the wanted trees: S with one node down, one up (or same): quick test by sum of squares of degrees and degree of 0
+    function<void(int,int)> rec = [&](int left, int k0) { if (!left) { int dd[256] = {0}; for (int k = 1; k < n; k++) dd[z[k]]++, dd[z[k] + k]++; int cn[256] = {0}; for (int i = 0; i < n; i++) { if (!dd[i]) return; cn[dd[i]]++, cn[dg[i]]--; } int df = 0; for (int i = 0; i < n; i++) df += abs(cn[i]); if (df > 4 || abs(dd[0] - dg[0]) > 1) return; u64 h = code(z); if (!h) return; auto it = want.find(h); if (it != want.end() && got.insert(h).second) now += it->second; return; }
+      for (int k = k0; k < n - 1; k++) { int o = z[k]; for (int i = 0; i + k < n; i++) if (i != o) z[k] = i, rec(left - 1, k + 1); z[k] = o; } };
+    for (int k = 1; k <= K; k++) { rec(k, 1); cov[k] += double(now) / tot; } mv += tot; }
+  printf("n=%-3d labellings %d, leaf moves each %.0f | share repaired by at most K edges of any kind:", n, C, mv / C); for (int k = 1; k <= K; k++) printf(" K=%d %.4f (x n: %.2f)", k, cov[k] / C, n * cov[k] / C); printf(" [%.0f s]\n", chrono::duration<double>(chrono::steady_clock::now() - t0).count()); }

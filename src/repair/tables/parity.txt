@@ -1,0 +1,35 @@
+random n=20   labellings 40 leaves 0.47 | share of leaf moves repaired by at most K leaves: K=1 0.0263 (x n: 0.53) K=2 0.0554 (x n: 1.11) K=3 0.0978 (x n: 1.96) K=4 0.1482 (x n: 2.96) K=5 0.2120 (x n: 4.24) K=6 0.2572 (x n: 5.14) K=7 0.2816 (x n: 5.63) [1 s]
+  by missing length (tenths of n), share x n: 6.58 6.61 6.77 6.55 6.19 6.23 4.56 5.11 2.87 3.98
+  p an inner node: p - q even: 1073 of 1663 repaired, p - q odd: 0 of 1879
+random n=30   labellings 10 leaves 0.43 | share of leaf moves repaired by at most K leaves: K=1 0.0176 (x n: 0.53) K=2 0.0356 (x n: 1.07) K=3 0.0580 (x n: 1.74) K=4 0.0971 (x n: 2.91) K=5 0.1638 (x n: 4.91) K=6 0.2490 (x n: 7.47) K=7 0.3106 (x n: 9.32) [1 s]
+  by missing length (tenths of n), share x n: 10.87 10.92 10.65 11.95 10.50 9.14 7.35 7.36 8.93 0.36
+  p an inner node: p - q even: 710 of 1028 repaired, p - q odd: 0 of 1026
+random n=40   labellings 12 leaves 0.46 | share of leaf moves repaired by at most K leaves: K=1 0.0127 (x n: 0.51) K=2 0.0279 (x n: 1.11) K=3 0.0524 (x n: 2.10) K=4 0.0940 (x n: 3.76) K=5 0.1711 (x n: 6.85) K=6 0.2759 (x n: 11.04) [1 s]
+  by missing length (tenths of n), share x n: 13.48 12.81 14.08 13.02 11.24 10.21 9.12 9.52 5.59 2.89
+  p an inner node: p - q even: 1295 of 2179 repaired, p - q odd: 0 of 2341
+random n=60   labellings 20 leaves 0.44 | share of leaf moves repaired by at most K leaves: K=1 0.0085 (x n: 0.51) K=2 0.0179 (x n: 1.07) K=3 0.0349 (x n: 2.09) K=4 0.0717 (x n: 4.30) K=5 0.1547 (x n: 9.28) [1 s]
+  by missing length (tenths of n), share x n: 12.13 12.24 13.02 11.70 9.40 6.92 4.55 5.20 2.27 1.03
+  p an inner node: p - q even: 2720 of 8448 repaired, p - q odd: 0 of 8632
+stair  n=40   labellings 6 leaves 0.49 | share of leaf moves repaired by at most K leaves: K=1 0.0082 (x n: 0.33) K=2 0.0225 (x n: 0.90) K=3 0.0371 (x n: 1.48) K=4 0.0547 (x n: 2.19) K=5 0.0681 (x n: 2.72) K=6 0.0767 (x n: 3.07) [1 s]
+  by missing length (tenths of n), share x n: 9.76 7.85 6.22 3.83 2.39 1.91 0.96 0.39 0.00 0.00
+  p an inner node: p - q even: 181 of 1063 repaired, p - q odd: 0 of 1183
+n=40 seed 11 push 0 (K=3 share x n 2.01 -> 2.01): leaf moves tried 874 of 874, not repaired in 1.0 s: 0; by missing length in tenths: 0/114 0/76 0/114 0/114 0/76 0/114 0/76 0/114 0/0 0/76; from 0 leaves
+  repairs: edges 8.8, nodes with a new number 8.5 (inner nodes 1.2), stretch of the line 0.68 n, closed chains 1.6 (largest holds 78% of the nodes), two nodes trade numbers in 23%
+  p inner, p - q even: tried 172, not repaired 0, repaired with leaves only 76, edges 8.4
+  p inner, p - q odd: tried 196, not repaired 0, repaired with leaves only 0, edges 9.3
+  p a leaf: tried 506, not repaired 0, repaired with leaves only 126, edges 8.7
+n=40 seed 13 push 0 (K=3 share x n 1.58 -> 1.58): leaf moves tried 760 of 760, not repaired in 1.0 s: 0; by missing length in tenths: 0/114 0/114 0/114 0/38 0/76 0/114 0/76 0/38 0/38 0/38; from 0 leaves
+  repairs: edges 9.0, nodes with a new number 8.3 (inner nodes 1.6), stretch of the line 0.61 n, closed chains 1.6 (largest holds 79% of the nodes), two nodes trade numbers in 25%
+  p inner, p - q even: tried 184, not repaired 0, repaired with leaves only 42, edges 8.9
+  p inner, p - q odd: tried 196, not repaired 0, repaired with leaves only 0, edges 9.3
+  p a leaf: tried 380, not repaired 0, repaired with leaves only 54, edges 8.9
+n=40 seed 12 push 0 (K=3 share x n 2.70 -> 2.70): leaf moves tried 608 of 608, not repaired in 1.0 s: 0; by missing length in tenths: 0/114 0/114 0/0 0/114 0/114 0/38 0/38 0/0 0/76 0/0; from 0 leaves
+  repairs: edges 8.6, nodes with a new number 8.0 (inner nodes 2.1), stretch of the line 0.54 n, closed chains 1.7 (largest holds 77% of the nodes), two nodes trade numbers in 31%
+  p inner, p - q even: tried 176, not repaired 0, repaired with leaves only 32, edges 7.8
+  p inner, p - q odd: tried 192, not repaired 0, repaired with leaves only 0, edges 9.5
+  p a leaf: tried 240, not repaired 0, repaired with leaves only 16, edges 8.5
+n=80 seed 11 push 0 (K=3 share x n 1.88 -> 1.88): leaf moves tried 2808 of 2808, not repaired in 2.0 s: 0; by missing length in tenths: 0/390 0/390 0/234 0/312 0/390 0/468 0/234 0/156 0/234 0/0; from 0 leaves
+  repairs: edges 9.3, nodes with a new number 8.5 (inner nodes 1.3), stretch of the line 0.64 n, closed chains 1.7 (largest holds 78% of the nodes), two nodes trade numbers in 24%
+  p inner, p - q even: tried 768, not repaired 0, repaired with leaves only 288, edges 9.1
+  p inner, p - q odd: tried 780, not repaired 0, repaired with leaves only 0, edges 9.6
+  p a leaf: tried 1260, not repaired 0, repaired with leaves only 252, edges 9.3

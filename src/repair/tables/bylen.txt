@@ -1,0 +1,22 @@
+n=40, missing length in tenths of n:
+  0.0: cases  60, not in time  0, search nodes median 1197, edges changed 8.8
+  0.1: cases  60, not in time  0, search nodes median 1514, edges changed 9.2
+  0.2: cases  59, not in time  0, search nodes median 1689, edges changed 8.2
+  0.3: cases  58, not in time  0, search nodes median 1954, edges changed 8.5
+  0.4: cases  59, not in time  0, search nodes median 2580, edges changed 8.8
+  0.5: cases  57, not in time  0, search nodes median 2297, edges changed 9.4
+  0.6: cases  54, not in time  0, search nodes median 2021, edges changed 9.1
+  0.7: cases  55, not in time  0, search nodes median 3958, edges changed 9.2
+  0.8: cases  49, not in time  3, search nodes median 4981, edges changed 9.6
+  0.9: cases  24, not in time  1, search nodes median 7762, edges changed 10.0
+n=100, missing length in tenths of n:
+  0.0: cases  25, not in time  0, search nodes median 11838, edges changed 8.8
+  0.1: cases  25, not in time  0, search nodes median 14870, edges changed 9.7
+  0.2: cases  25, not in time  0, search nodes median 19735, edges changed 10.4
+  0.3: cases  25, not in time  0, search nodes median 37391, edges changed 9.6
+  0.4: cases  25, not in time  0, search nodes median 27323, edges changed 9.1
+  0.5: cases  25, not in time  0, search nodes median 17018, edges changed 9.7
+  0.6: cases  25, not in time  0, search nodes median 34029, edges changed 10.4
+  0.7: cases  25, not in time  0, search nodes median 57656, edges changed 10.0
+  0.8: cases  22, not in time  1, search nodes median 213966, edges changed 10.8
+  0.9: cases  13, not in time  6, search nodes median 3226845, edges changed 10.9

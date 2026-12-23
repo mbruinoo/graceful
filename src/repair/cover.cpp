@@ -1,0 +1,19 @@
+// Exact, leaves only: for a labelling L, which leaf moves (leaf x, new parent p) are repaired by giving new numbers to at most K leaves (x among them), all other nodes staying put?
+// cover kind n K labellings seed ; kind: random (longest edge first, Kotzig Theorem 5), stair (random staircase)
+#include <bits/stdc++.h>
+using namespace std; mt19937_64 rg; int R(int a) { return rg() % a; }
+vector<array<int,2>> make(const string& kind, int n) { vector<array<int,2>> E; if (kind == "stair") { int a = 0, b = n - 1; while (a < b) { E.push_back({a, b}); if (R(2)) a++; else b--; } return E; }
+  vector<int> c(n); iota(c.begin(), c.end(), 0); vector<vector<int>> m(n); for (int i = 0; i < n; i++) m[i] = {i}; for (int k = n - 1; k; k--) { vector<int> o; for (int i = 0; i + k < n; i++) if (c[i] != c[i + k]) o.push_back(i); int i = o[R(o.size())], x = c[i], y = c[i + k]; if (m[x].size() < m[y].size()) swap(x, y); for (int z : m[y]) c[z] = x, m[x].push_back(z); m[y].clear(); E.push_back({i, i + k}); } return E; }
+int main(int argc, char** argv) { string kind = argv[1]; int n = atoi(argv[2]), K = atoi(argv[3]), C = atoi(argv[4]); rg.seed(atoi(argv[5]) * 1009 + n); vector<double> cov(K + 1, 0); double bl[10][2] = {}; double lf = 0, pz[2][2] = {}; // pz: by parity of p - q, p an inner node
+  auto t0 = chrono::steady_clock::now(); // bl: by missing length
+  for (int t = 0; t < C; t++) { auto E = make(kind, n); vector<int> dg(n, 0), par(n, -1); for (auto& e : E) dg[e[0]]++, dg[e[1]]++; for (auto& e : E) { if (dg[e[0]] == 1) par[e[0]] = e[1]; if (dg[e[1]] == 1) par[e[1]] = e[0]; } vector<int> L; for (int i = 0; i < n; i++) if (dg[i] == 1) L.push_back(i); int m = L.size(); lf += double(m) / n;
+    vector<char> hit(size_t(n) * n, 0); vector<double> now(K + 1, 0);
+    for (int k = 1; k <= K && k <= m; k++) { vector<int> S(k); // S[0] = x, the others increasing
+      vector<int> lab(k), len(k); auto test = [&]() { for (int i = 0; i < k; i++) lab[i] = S[i], len[i] = abs(S[i] - par[S[i]]); // deal numbers and lengths to S[1..]; x takes what is left
+          function<void(int,int,int)> go = [&](int i, int ul, int ud) { if (i == k) { int a = lab[__builtin_ctz(~ul)], d = len[__builtin_ctz(~ud)]; for (int p : {a - d, a + d}) if (p >= 0 && p < n && p != par[S[0]]) { bool in = false; for (int z : S) in |= z == p; if (!in) hit[size_t(S[0]) * n + p] = 1; } return; }
+            for (int a = 0; a < k; a++) if (!(ul >> a & 1)) { int d = abs(lab[a] - par[S[i]]); if (!d) continue; for (int b = 0; b < k; b++) if (!(ud >> b & 1) && len[b] == d) go(i + 1, ul | 1 << a, ud | 1 << b); } }; go(1, 0, 0); };
+      function<void(int,int)> pick = [&](int i, int s) { if (i == k) { test(); return; } for (int j = s; j < m; j++) if (L[j] != S[0]) S[i] = L[j], pick(i + 1, j + 1); }; for (int x : L) S[0] = x, pick(1, 0);
+      now[k] = count(hit.begin(), hit.end(), 1) / double(m * (n - 2)); }
+    for (int k = 1; k <= K; k++) cov[k] += now[k]; for (int x : L) for (int p = 0; p < n; p++) if (p != x && p != par[x] && dg[p] > 1) { int o = (p - par[x]) & 1; pz[o][1]++; pz[o][0] += hit[size_t(x) * n + p]; }
+    for (int x : L) { int b = min(9, abs(x - par[x]) * 10 / n); bl[b][1] += n - 2; for (int p = 0; p < n; p++) bl[b][0] += hit[size_t(x) * n + p]; } }
+  printf("%-6s n=%-4d labellings %d leaves %.2f | share of leaf moves repaired by at most K leaves:", kind.c_str(), n, C, lf / C); for (int k = 1; k <= K; k++) printf(" K=%d %.4f (x n: %.2f)", k, cov[k] / C, n * cov[k] / C); printf(" [%.0f s]\n", chrono::duration<double>(chrono::steady_clock::now() - t0).count());  printf("  by missing length (tenths of n), share x n:"); for (int b = 0; b < 10; b++) printf(" %.2f", bl[b][1] ? n * bl[b][0] / bl[b][1] : 0.0); puts("");  printf("  p an inner node: p - q even: %.0f of %.0f repaired, p - q odd: %.0f of %.0f\n", pz[0][0], pz[0][1], pz[1][0], pz[1][1]); }

@@ -4,9 +4,11 @@
 [`src/rehang` §8](../rehang/WRITEUP.md#8-the-same-census-without-the-gap), made at the same time without knowledge of each other; where both measured, the numbers agree (connected at 7 to 12 nodes, 2,156 + 1 + 1 at 9 nodes,
 diameters 9, 12, 14, 17).
 
+**Corrected on 23 Dec 2026 by [`src/repair`](../repair/WRITEUP.md):** the sizes in item 1 are what a search finds, not the least. The least repair grows slowly with n; no fixed number of edges is enough for typical labellings.
+
 **What was found.**
 
-1. **A random graceful labelling can nearly always be repaired by moving about 10 edges, whatever the size.** Take a random graceful labelling, take
+1. **A random graceful labelling can nearly always be repaired by moving about 10 edges, at 50 to 1,000 nodes.** Take a random graceful labelling, take
    one leaf off and hang it on another random node. Two edges now have the same length. A [repair](../../GLOSSARY.md#repair) puts a few edges elsewhere so that all
    lengths are different again. Repairs were found in 60 of 60 samples at 14, 20, 30, 50 and 100 nodes, 196 of 200 at 200, 24 of 25 at 500 and 8 of 10
    at 1,000. They change 9.0, 9.7, 9.8, 10.1 and 10.4 edges on average at 50, 100, 200, 500 and 1,000 nodes, never more than 14. Only the work to find them grows.
@@ -107,8 +109,9 @@ least repair still grows at the sizes where it can be measured exactly.
 stuck). The search takes up to 3 further nodes off and lets loose nodes evict others, at most 8 evicted edges. So the found sizes have a ceiling built in; what the data show is that a repair *below* that ceiling exists at every
 size tried. The work grows roughly like n³. The misses are "not in the time given".
 
-*Why a bound independent of n is plausible (a count, not an argument).* If a share s of the nodes are leaves, k of them can be exchanged in k! ways, and k lengths must fit: about sᵏ·k! chances, with no n in it.
-For s = 0.4 this passes 1 at k = 5.
+*A count that was wrong.* This section first said: if a share s of the nodes are leaves, k of them can be exchanged in k! ways, and k lengths must fit: about sᵏ·k! chances, with no n in it.
+That forgets that the moved leaf is given, which costs a factor n: about C/n repairs of size k, and measurement
+agrees ([`src/repair` §1](../repair/WRITEUP.md#1-the-1n-law)).
 
 **Two routes to a wanted tree T**, both at n nodes throughout, every labelling checked from the definition, the last one against T:
 
@@ -153,7 +156,7 @@ is no handle by itself: from the staircases, of which there are 2¹⁰, it reach
 
 ## 6. The strongest statement, and what is missing
 
-> **Local repair (Conjecture, weak evidence).** *There is a constant c such that, for a random labelling drawn longest edge first and a random re-hang of one leaf, a repair of at most c edges exists with probability tending to 1.*
+> **Local repair (withdrawn: the measurements in [`src/repair`](../repair/WRITEUP.md) speak against a constant c).** *There is a constant c such that, for a random labelling drawn longest edge first and a random re-hang of one leaf, a repair of at most c edges exists with probability tending to 1.*
 > Evidence: §4, 10 to 200 samples per size to 1,000 nodes, c about 14.
 
 **The missing step.** From *most labellings* to *one labelling that can be followed all the way to T*. Two obstacles, each with its smallest example:

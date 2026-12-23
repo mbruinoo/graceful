@@ -1,0 +1,9 @@
+start n 100: not repaired so far 0 | leaves 0.45, largest degree 6 | search nodes median 0, edges changed mean 0.0 | K=3 share x n: 2.27, fresh random 2.06 | 0 s
+step 100: not repaired so far 1 | leaves 0.39, largest degree 6 | search nodes median 44184, edges changed mean 9.3 | K=3 share x n: 1.49, fresh random 2.14 | 8 s
+step 200: not repaired so far 8 | leaves 0.39, largest degree 6 | search nodes median 17958, edges changed mean 9.3 | K=3 share x n: 1.54, fresh random 2.23 | 40 s
+step 300: not repaired so far 16 | leaves 0.45, largest degree 6 | search nodes median 25935, edges changed mean 9.6 | K=3 share x n: 2.52, fresh random 2.15 | 77 s
+step 400: not repaired so far 28 | leaves 0.40, largest degree 5 | search nodes median 36342, edges changed mean 9.8 | K=3 share x n: 1.30, fresh random 2.52 | 128 s
+step 500: not repaired so far 28 | leaves 0.42, largest degree 7 | search nodes median 33661, edges changed mean 9.6 | K=3 share x n: 2.09, fresh random 2.43 | 132 s
+step 600: not repaired so far 41 | leaves 0.38, largest degree 6 | search nodes median 55308, edges changed mean 9.3 | K=3 share x n: 1.50, fresh random 1.95 | 198 s
+step 700: not repaired so far 48 | leaves 0.39, largest degree 5 | search nodes median 36355, edges changed mean 9.4 | K=3 share x n: 2.25, fresh random 2.01 | 235 s
+STOP n 100: not repaired so far 61 | leaves 0.39, largest degree 6 | search nodes median 116492, edges changed mean 9.5 | K=3 share x n: 0.84, fresh random 2.24 | 296 s
