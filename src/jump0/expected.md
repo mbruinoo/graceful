@@ -54,3 +54,19 @@ last tenth, then 100 times more. Idea: move the hole. If the spare leaf will not
 **Results 4f.** With restarts from fresh random labellings: random 60-node trees 8 of 8, median 0.7 s, no detours needed. Detours alone do not free the walk (busy nodes hardly move). Expect at 100: most within 30 s.
 **Step 2, distances; step 3, orders; step 5, shortest k.** Expect: at most 5 to 6 jumps to a caterpillar at 11 nodes; every single order fails by 8 nodes; labelling orders (staircase prefix) do
 better than tree orders; moving only the k shortest edges from the star needs k = n - 2 for the last trees, about 2n/3 for most.
+
+## Second round (the way back), written before each run
+
+* A move S -> T is a graph U with n nodes, n edges, one cycle, and two marked edges e, f on the cycle (S = U - f, T = U - e). The way back exists
+  when U has labels 0..n-1 with every length 1..n-1 used and e, f the same length. Guess before running `pairs.cpp`: a few failures at 5 to 8 nodes,
+  all near the star, none from about 9 nodes on when v is free; with v pinned on 0 a thin list that never ends, like the scarce trees.
+* `pairs.cpp`: guess wrong with v free (230 of 3,316 fail at 10 nodes). But if e and f share no node: 1 failure at 6, 2 at 9, 1 at 10, none at 7, 8, 11, 12, 13.
+  New guess before `swap.cpp`: cores of 8 or 9 nodes with many leaves on one node will hold (a labelling with that node on 0 stays good when leaves are added);
+  with leaves on TWO nodes some failure at 14 to 16 nodes would not surprise.
+* `rule.cpp`: moves from the zigzag labellings of caterpillars = least number of edge exchanges to a caterpillar, except 1, 2, 6 trees at 10, 11, 12 nodes (one more).
+  Guess before `stair.cpp` (static form: fewest edges of a labelling of T that lie off one staircase): the same numbers.
+* `stair.cpp`: same as the moves count to 12 nodes; 13 of 1,301 trees need one more at 13 nodes. Joint j has length n - (nodes in the first j pieces), whatever the pieces are.
+  Guess before `pieces.cpp` (search over cuts, orders, flips): works easily for random trees at 30 to 50 nodes, because orders times flips grow faster than the conditions; harder for
+  spiders with long legs, where few pieces are needed.
+* `swap.cpp`: no failure at all, also with leaves on two nodes (39,884 cases, 11 to 20 nodes): second half of the guess wrong. `pairs 14`: 0 of 123,325.
+* `pieces.cpp`: guess right to 50 nodes; spiders were not harder than others. "One cut more than the least" fails at 14 nodes (`stair 14`).

@@ -1,5 +1,9 @@
 # One edge at a time among all graceful labellings: no small order leads home, but labellings can be repaired
 
+**Second part: [`WAYBACK.md`](WAYBACK.md)** (which single exchanges always work; trees as caterpillar pieces on one zigzag; a builder from that). Sections 1 to 3 below overlap with
+[`src/rehang` §8](../rehang/WRITEUP.md#8-the-same-census-without-the-gap), made at the same time without knowledge of each other; where both measured, the numbers agree (connected at 7 to 12 nodes, 2,156 + 1 + 1 at 9 nodes,
+diameters 9, 12, 14, 17).
+
 **What was found.**
 
 1. **A random graceful labelling can nearly always be repaired by moving about 10 edges, whatever the size.** Take a random graceful labelling, take

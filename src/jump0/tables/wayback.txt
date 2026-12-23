@@ -1,0 +1,116 @@
+free disjoint 0-2 0-4 0-5 1-4 2-3 | out 0-2 in 4-3
+n=6 labellings 40 trees 6 | v free: moves 39, never 15, least count 2, median 2 | v on 0: moves 186, never 127, of these with both ends labellable 110
+  e, f share no node: moves 10, never 1, least count 2, 1 percent point 2, median 4; thinnest 0-3 0-4 0-5 1-2 1-3 | out 0-3 in 4-1 | v on 0: moves 41, never 13, both ends labellable 9
+n=7 labellings 164 trees 11 | v free: moves 117, never 35, least count 2, median 4 | v on 0: moves 684, never 409, of these with both ends labellable 382
+  e, f share no node: moves 30, never 0, least count 2, 1 percent point 2, median 8; thinnest 0-3 0-4 0-5 0-6 1-2 1-3 | out 1-3 in 2-4 | v on 0: moves 183, never 51, both ends labellable 45
+n=8 labellings 752 trees 23 | v free: moves 362, never 74, least count 2, median 6 | v on 0: moves 2416, never 1299, of these with both ends labellable 1222
+  e, f share no node: moves 111, never 0, least count 2, 1 percent point 2, median 12; thinnest 0-4 0-5 0-6 0-7 1-2 1-3 1-4 | out 0-4 in 5-1 | v on 0: moves 741, never 197, both ends labellable 177
+free disjoint 0-5 0-6 0-7 0-8 1-5 2-5 3-4 4-6 | out 0-6 in 5-3
+free disjoint 0-6 0-7 0-8 1-2 1-6 2-4 3-7 5-8 | out 0-7 in 1-3
+n=9 labellings 4020 trees 47 | v free: moves 1090, never 135, least count 2, median 14 | v on 0: moves 8327, never 3613, of these with both ends labellable 3493
+  e, f share no node: moves 357, never 2, least count 2, 1 percent point 4, median 24; thinnest 0-6 0-7 0-8 1-5 1-6 2-3 2-4 4-7 | out 0-6 in 2-5 | v on 0: moves 2842, never 576, both ends labellable 541
+free disjoint 0-5 0-6 0-7 0-8 0-9 1-5 2-5 3-4 4-6 | out 0-6 in 5-3
+n=10 labellings 23576 trees 106 | v free: moves 3316, never 230, least count 2, median 28 | v on 0: moves 28134, never 9989, of these with both ends labellable 9788
+  e, f share no node: moves 1199, never 1, least count 2, 1 percent point 6, median 52; thinnest 0-2 0-4 0-5 0-6 0-7 0-8 0-9 1-4 2-3 | out 0-2 in 4-3 | v on 0: moves 10449, never 1664, both ends labellable 1596
+n=11 labellings 155632 trees 235 | v free: moves 9986, never 347, least count 2, median 66 | v on 0: moves 93686, never 25698, of these with both ends labellable 25384
+  e, f share no node: moves 3846, never 0, least count 4, 1 percent point 16, median 128; thinnest 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 1-2 1-3 | out 1-3 in 2-4 | v on 0: moves 37312, never 4401, both ends labellable 4281
+n=12 labellings 1112032 trees 551 | v free: moves 30146, never 550, least count 2, median 170 | v on 0: moves 308242, never 68419, of these with both ends labellable 67899
+  e, f share no node: moves 12389, never 0, least count 2, 1 percent point 36, median 322; thinnest 0-2 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 1-4 2-3 | out 0-2 in 4-3 | v on 0: moves 130137, never 11856, both ends labellable 11646
+n=13 labellings 8733628 trees 1301 | v free: moves 90608, never 850, least count 2, median 490 | v on 0: moves 0, never 0, of these with both ends labellable 0
+  e, f share no node: moves 39162, never 0, least count 6, 1 percent point 76, median 898; thinnest 0-2 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 1-4 2-3 | out 0-2 in 4-3 | v on 0: moves 0, never 0, both ends labellable 0
+n=8 labellings by off: 0:64 1:168 2:336 3:184
+  exchanges needed 0, least off 0: 20 trees, labellings at the least: min 2 mean 3.2
+  exchanges needed 1, least off 1: 3 trees, labellings at the least: min 2 mean 6.0
+  (T, v) with v on 0, by least off: 0:64 1:38 2:10
+n=9 labellings by off: 0:128 1:472 2:1296 3:1714 4:410
+  exchanges needed 0, least off 0: 36 trees, labellings at the least: min 2 mean 3.6
+  exchanges needed 1, least off 1: 10 trees, labellings at the least: min 2 mean 8.8
+  exchanges needed 2, least off 2: 1 trees, labellings at the least: min 6 mean 6.0
+  (T, v) with v on 0, by least off: 0:128 1:120 2:32 3:3
+  extra: needed 1, off 2, nodes of even degree 2: 0-9 0-8 0-7 0-6 2-7 3-7 2-5 1-3 3-4
+n=10 labellings by off: 0:256 1:1256 2:4426 3:9374 4:7552 5:712
+  exchanges needed 0, least off 0: 72 trees, labellings at the least: min 2 mean 3.6
+  exchanges needed 1, least off 1: 30 trees, labellings at the least: min 2 mean 11.3
+  exchanges needed 1, least off 2: 1 trees, labellings at the least: min 4 mean 4.0
+  exchanges needed 2, least off 2: 3 trees, labellings at the least: min 8 mean 15.3
+  (T, v) with v on 0, by least off: 0:256 1:339 2:105 3:15
+  extra: needed 1, off 2, nodes of even degree 3: 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 5-7 2-3
+  extra: needed 1, off 2, nodes of even degree 1: 0-10 0-9 0-8 0-7 0-6 2-7 3-7 2-5 1-3 3-4
+n=11 labellings by off: 0:512 1:3224 2:14010 3:41636 4:63034 5:32222 6:994
+  exchanges needed 0, least off 0: 136 trees, labellings at the least: min 2 mean 3.8
+  exchanges needed 1, least off 1: 86 trees, labellings at the least: min 2 mean 12.9
+  exchanges needed 1, least off 2: 2 trees, labellings at the least: min 4 mean 19.0
+  exchanges needed 2, least off 2: 10 trees, labellings at the least: min 2 mean 21.6
+  exchanges needed 3, least off 3: 1 trees, labellings at the least: min 10 mean 10.0
+  (T, v) with v on 0, by least off: 0:512 1:938 2:336 3:48 4:3
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 1-8 0-6 3-8 2-6 7-10 4-6 5-6
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 5-7 2-3
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 3-5 1-2
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 0-7 0-6 2-7 3-7 2-5 1-3 3-4
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 1-9 1-8 2-8 1-6 3-7 4-7 7-9 5-6
+  extra: needed 1, off 2, nodes of even degree 2: 0-11 0-10 0-9 0-8 1-8 1-7 1-6 4-8 3-6 2-4 5-6
+n=12 labellings by off: 0:1024 1:8040 2:41768 3:161582 4:363314 5:413836 6:121750 7:718
+  exchanges needed 0, least off 0: 272 trees, labellings at the least: min 2 mean 3.8
+  exchanges needed 1, least off 1: 238 trees, labellings at the least: min 2 mean 14.0
+  exchanges needed 1, least off 2: 6 trees, labellings at the least: min 4 mean 19.3
+  exchanges needed 2, least off 2: 32 trees, labellings at the least: min 2 mean 27.5
+  exchanges needed 3, least off 3: 3 trees, labellings at the least: min 20 mean 29.3
+  (T, v) with v on 0, by least off: 0:1024 1:2475 2:1090 3:161 4:7
+  extra: needed 2, off 3, nodes of even degree 3: 0-12 0-11 0-10 0-9 1-9 1-8 1-7 4-9 5-9 2-5 4-6 3-4
+  extra: needed 2, off 3, nodes of even degree 5: 0-12 0-11 0-10 0-9 1-9 1-8 1-7 4-9 2-6 6-9 1-3 4-5
+  extra: needed 1, off 2, nodes of even degree 1: 0-12 0-11 0-10 0-9 0-8 1-8 1-7 3-8 4-8 5-8 4-6 1-2
+  extra: needed 1, off 2, nodes of even degree 1: 0-12 0-11 0-10 0-9 0-8 2-9 3-9 2-7 2-6 2-5 1-3 3-4
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 0-9 0-8 1-8 1-7 1-6 4-8 5-8 3-5 1-2
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 5-7 2-3
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 0-9 0-8 0-7 1-7 1-6 3-7 1-4 3-5 1-2
+  extra: needed 1, off 2, nodes of even degree 1: 0-12 0-11 0-10 0-9 0-8 0-7 0-6 2-7 3-7 2-5 1-3 3-4
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 0-9 1-9 1-8 3-9 7-12 6-10 1-4 3-5 2-3
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 0-9 1-9 2-9 4-10 6-11 7-11 5-8 8-10 3-4
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 1-10 1-9 1-8 2-8 4-9 3-7 7-10 3-5 6-7
+  extra: needed 1, off 2, nodes of even degree 3: 0-12 0-11 0-10 1-10 1-9 1-8 3-9 2-7 4-8 7-10 3-5 6-7
+  extra: needed 1, off 2, nodes of even degree 5: 0-12 0-11 0-10 1-10 1-9 1-8 2-8 4-9 3-7 7-10 3-5 5-6
+n=13 labellings by off: 0:2048 1:19608 2:119544 3:573946 4:1739132 5:3196330 6:2657996 7:424630 8:394
+  exchanges needed 0, least off 0: 528 trees, labellings at the least: min 2 mean 3.9
+  exchanges needed 1, least off 1: 648 trees, labellings at the least: min 2 mean 14.4
+  exchanges needed 1, least off 2: 11 trees, labellings at the least: min 4 mean 20.2
+  exchanges needed 2, least off 2: 101 trees, labellings at the least: min 2 mean 32.5
+  exchanges needed 2, least off 3: 2 trees, labellings at the least: min 36 mean 40.0
+  exchanges needed 3, least off 3: 10 trees, labellings at the least: min 10 mean 57.6
+  exchanges needed 4, least off 4: 1 trees, labellings at the least: min 28 mean 28.0
+  (T, v) with v on 0, by least off: 0:2048 1:6379 2:3478 3:545 4:26 5:1
+n=14 labellings by off: 0:4096 1:46952 2:330770 3:1906464 4:7335058 5:18796910 6:27685674 7:16152028 8:1289214 9:166
+  exchanges needed 0, least off 0: 1056 trees, labellings at the least: min 2 mean 3.9
+  exchanges needed 1, least off 1: 1700 trees, labellings at the least: min 2 mean 14.6
+  exchanges needed 1, least off 2: 44 trees, labellings at the least: min 2 mean 30.3
+  exchanges needed 1, least off 3: 1 trees, labellings at the least: min 20 mean 20.0
+  exchanges needed 2, least off 2: 319 trees, labellings at the least: min 2 mean 36.2
+  exchanges needed 2, least off 3: 3 trees, labellings at the least: min 22 mean 30.7
+  exchanges needed 3, least off 3: 33 trees, labellings at the least: min 2 mean 84.0
+  exchanges needed 4, least off 4: 3 trees, labellings at the least: min 54 mean 94.7
+  (T, v) with v on 0, by least off: 0:4096 1:16043 2:10830 3:1883 4:101 5:5 6:1
+n=8 zigzag labellings 64 of 752; trees 23, rooted 112 | after 0: trees 20 rooted 64; after 1: trees 23 rooted 102; after 2: trees 23 rooted 112; after 3: trees 23 rooted 112; after 4: trees 23 rooted 112;
+  exchanges needed 0, moves from a zigzag labelling 0: 20 trees
+  exchanges needed 1, moves from a zigzag labelling 1: 3 trees
+n=9 zigzag labellings 128 of 4020; trees 47, rooted 283 | after 0: trees 36 rooted 128; after 1: trees 46 rooted 248; after 2: trees 47 rooted 279; after 3: trees 47 rooted 283; after 4: trees 47 rooted 283;
+  exchanges needed 0, moves from a zigzag labelling 0: 36 trees
+  exchanges needed 1, moves from a zigzag labelling 1: 10 trees
+  exchanges needed 2, moves from a zigzag labelling 2: 1 trees
+n=10 zigzag labellings 256 of 23576; trees 106, rooted 715 | after 0: trees 72 rooted 256; after 1: trees 102 rooted 595; after 2: trees 106 rooted 695; after 3: trees 106 rooted 715; after 4: trees 106 rooted 715;
+  exchanges needed 0, moves from a zigzag labelling 0: 72 trees
+  exchanges needed 1, moves from a zigzag labelling 1: 30 trees
+  exchanges needed 1, moves from a zigzag labelling 2: 1 trees
+  exchanges needed 2, moves from a zigzag labelling 2: 3 trees
+n=11 zigzag labellings 512 of 155632; trees 235, rooted 1837 | after 0: trees 136 rooted 512; after 1: trees 222 rooted 1450; after 2: trees 234 rooted 1778; after 3: trees 235 rooted 1833; after 4: trees 235 rooted 1837;
+  exchanges needed 0, moves from a zigzag labelling 0: 136 trees
+  exchanges needed 1, moves from a zigzag labelling 1: 86 trees
+  exchanges needed 1, moves from a zigzag labelling 2: 2 trees
+  exchanges needed 2, moves from a zigzag labelling 2: 10 trees
+  exchanges needed 3, moves from a zigzag labelling 3: 1 trees
+n=12 zigzag labellings 1024 of 1112032; trees 551, rooted 4757 | after 0: trees 272 rooted 1024; after 1: trees 510 rooted 3499; after 2: trees 548 rooted 4557; after 3: trees 551 rooted 4744; after 4: trees 551 rooted 4757;
+  exchanges needed 0, moves from a zigzag labelling 0: 272 trees
+  exchanges needed 1, moves from a zigzag labelling 1: 238 trees
+  exchanges needed 1, moves from a zigzag labelling 2: 6 trees
+  exchanges needed 2, moves from a zigzag labelling 2: 32 trees
+  exchanges needed 3, moves from a zigzag labelling 3: 3 trees
+n=14 labellings 73547332 trees 3159 | v free: moves 272299, never 1306, least count 2, median 1480 | v on 0: moves 0, never 0, of these with both ends labellable 0
+  e, f share no node: moves 123325, never 0, least count 2, 1 percent point 170, median 2666; thinnest 0-7 0-8 0-9 0-10 0-11 0-12 0-13 1-2 1-3 1-4 1-5 1-6 1-7 | out 0-7 in 8-1 | v on 0: moves 0, never 0, both ends labellable 0
