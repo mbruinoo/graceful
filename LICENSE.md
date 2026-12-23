@@ -9,7 +9,7 @@ You are welcome to use this notebook. Please credit it (see `CITATION.cff`).
 | Writing, figures and data: all `.md` files, `figures/`, `oeis/` data files, `web/` content | Creative Commons Attribution 4.0 International (CC BY 4.0) | [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt) |
 | Code: `src/`, `lean/`, `tools/`, scripts and programs anywhere in the repository | Apache License 2.0 | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
 
-Copyright 2026 Matt Bruinooge.
+Copyright 2026 Matthew Bruinooge.
 
 Not covered: quotations from published papers, which remain their authors'. Mathematical facts are free to all.
 

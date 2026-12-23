@@ -5,7 +5,7 @@ title: "graceful: a research notebook on the Graceful Tree Conjecture"
 type: software
 authors:
   - family-names: Bruinooge
-    given-names: Matt
+    given-names: Matthew
 repository-code: "https://github.com/mbruinoo/graceful"
 date-released: "2026-12-23"
 license:
