@@ -1,0 +1,72 @@
+n=6 cap=3 sides 2+4: lines 2, components 1 (single lines 0), largest 2 = 100.000%, diameter 1
+n=6 cap=3 sides 3+3: lines 8, components 1 (single lines 0), largest 8 = 100.000%, diameter 4
+n=7 cap=3 sides 2+5: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=7 cap=3 sides 3+4: lines 14, components 1 (single lines 0), largest 14 = 100.000%, diameter 4
+n=8 cap=3 sides 3+5: lines 20, components 1 (single lines 0), largest 20 = 100.000%, diameter 8
+n=8 cap=3 sides 4+4: lines 46, components 3 (single lines 0), largest 42 = 91.304%, diameter 7
+n=9 cap=3 sides 3+6: lines 19, components 3 (single lines 1), largest 13 = 68.421%, diameter 8
+n=9 cap=3 sides 4+5: lines 104, components 2 (single lines 0), largest 95 = 91.346%, diameter 11
+n=10 cap=3 sides 3+7: lines 14, components 14 (single lines 14), largest 1 = 7.143%, diameter 0
+n=10 cap=3 sides 4+6: lines 178, components 3 (single lines 2), largest 176 = 98.876%, diameter 14
+n=10 cap=3 sides 5+5: lines 378, components 1 (single lines 0), largest 378 = 100.000%, diameter 12
+n=11 cap=3 sides 4+7: lines 235, components 9 (single lines 8), largest 227 = 96.596%, diameter 17
+n=11 cap=3 sides 5+6: lines 1030, components 4 (single lines 1), largest 1023 = 99.320%, diameter 14
+n=12 cap=3 sides 4+8: lines 204, components 26 (single lines 18), largest 158 = 77.451%, diameter 20
+n=12 cap=3 sides 5+7: lines 2238, components 15 (single lines 13), largest 2220 = 99.196%, diameter 18
+n=12 cap=3 sides 6+6: lines 4262, components 1 (single lines 0), largest 4262 = 100.000%, diameter 15
+n=13 cap=3 sides 4+9: lines 102, components 102 (single lines 102), largest 1 = 0.980%, diameter 0
+n=13 cap=3 sides 5+8: lines 3826, components 55 (single lines 31), largest 3730 = 97.491%, diameter 22
+n=13 cap=3 sides 6+7: lines 13818, components 10 (single lines 9), largest 13809 = 99.935%, diameter 17
+n=14 cap=3 sides 5+9: lines 5064, components 228 (single lines 149), largest 4689 = 92.595%, diameter 31
+n=14 cap=3 sides 6+8: lines 36264, components 41 (single lines 38), largest 36222 = 99.884%, diameter >= 19
+n=14 cap=3 sides 7+7: lines 63942, components 9 (single lines 4), largest 63930 = 99.981%, diameter >= 18
+n=15 cap=3 sides 5+10: lines 4663, components 736 (single lines 550), largest 3465 = 74.308%, diameter 34
+n=15 cap=3 sides 6+9: lines 77647, components 148 (single lines 127), largest 77472 = 99.775%, diameter >= 26
+n=15 cap=3 sides 7+8: lines 237426, components 42 (single lines 30), largest 237368 = 99.976%, diameter >= 21
+n=16 cap=3 sides 5+11: lines 2546, components 2546 (single lines 2546), largest 1 = 0.039%, diameter 0
+n=16 cap=3 sides 6+10: lines 133552, components 530 (single lines 406), largest 132822 = 99.453%, diameter >= 37
+n=16 cap=3 sides 7+9: lines 731501, components 196 (single lines 157), largest 731252 = 99.966%, diameter >= 24
+n=16 cap=3 sides 8+8: lines 1213072, components 103 (single lines 80), largest 1212928 = 99.988%, diameter >= 22
+n=6 cap=99 sides 1+5: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=6 cap=99 sides 2+4: lines 4, components 1 (single lines 0), largest 4 = 100.000%, diameter 3
+n=6 cap=99 sides 3+3: lines 8, components 1 (single lines 0), largest 8 = 100.000%, diameter 4
+n=7 cap=99 sides 1+6: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=7 cap=99 sides 2+5: lines 5, components 1 (single lines 0), largest 5 = 100.000%, diameter 4
+n=7 cap=99 sides 3+4: lines 17, components 1 (single lines 0), largest 17 = 100.000%, diameter 5
+n=8 cap=99 sides 1+7: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=8 cap=99 sides 2+6: lines 6, components 1 (single lines 0), largest 6 = 100.000%, diameter 5
+n=8 cap=99 sides 3+5: lines 33, components 1 (single lines 0), largest 33 = 100.000%, diameter 6
+n=8 cap=99 sides 4+4: lines 52, components 3 (single lines 0), largest 48 = 92.308%, diameter 7
+n=9 cap=99 sides 1+8: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=9 cap=99 sides 2+7: lines 7, components 1 (single lines 0), largest 7 = 100.000%, diameter 6
+n=9 cap=99 sides 3+6: lines 60, components 1 (single lines 0), largest 60 = 100.000%, diameter 7
+n=9 cap=99 sides 4+5: lines 141, components 1 (single lines 0), largest 141 = 100.000%, diameter 12
+n=10 cap=99 sides 1+9: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=10 cap=99 sides 2+8: lines 8, components 1 (single lines 0), largest 8 = 100.000%, diameter 7
+n=10 cap=99 sides 3+7: lines 105, components 1 (single lines 0), largest 105 = 100.000%, diameter 8
+n=10 cap=99 sides 4+6: lines 352, components 1 (single lines 0), largest 352 = 100.000%, diameter 11
+n=10 cap=99 sides 5+5: lines 524, components 1 (single lines 0), largest 524 = 100.000%, diameter 12
+n=11 cap=99 sides 1+10: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=11 cap=99 sides 2+9: lines 9, components 1 (single lines 0), largest 9 = 100.000%, diameter 8
+n=11 cap=99 sides 3+8: lines 179, components 1 (single lines 0), largest 179 = 100.000%, diameter 10
+n=11 cap=99 sides 4+7: lines 827, components 3 (single lines 0), largest 821 = 99.274%, diameter 13
+n=11 cap=99 sides 5+6: lines 1739, components 1 (single lines 0), largest 1739 = 100.000%, diameter 14
+n=12 cap=99 sides 1+11: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=12 cap=99 sides 2+10: lines 10, components 1 (single lines 0), largest 10 = 100.000%, diameter 9
+n=12 cap=99 sides 3+9: lines 300, components 1 (single lines 0), largest 300 = 100.000%, diameter 11
+n=12 cap=99 sides 4+8: lines 1864, components 1 (single lines 0), largest 1864 = 100.000%, diameter 17
+n=12 cap=99 sides 5+7: lines 5337, components 1 (single lines 0), largest 5337 = 100.000%, diameter 14
+n=12 cap=99 sides 6+6: lines 7560, components 7 (single lines 0), largest 7548 = 99.841%, diameter 13
+n=13 cap=99 sides 1+12: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=13 cap=99 sides 2+11: lines 11, components 1 (single lines 0), largest 11 = 100.000%, diameter 10
+n=13 cap=99 sides 3+10: lines 497, components 1 (single lines 0), largest 497 = 100.000%, diameter 13
+n=13 cap=99 sides 4+9: lines 4073, components 1 (single lines 0), largest 4073 = 100.000%, diameter 16
+n=13 cap=99 sides 5+8: lines 15491, components 3 (single lines 2), largest 15489 = 99.987%, diameter 16
+n=13 cap=99 sides 6+7: lines 29775, components 1 (single lines 0), largest 29775 = 100.000%, diameter >= 16
+n=14 cap=99 sides 1+13: lines 1, components 1 (single lines 1), largest 1 = 100.000%, diameter 0
+n=14 cap=99 sides 2+12: lines 12, components 1 (single lines 0), largest 12 = 100.000%, diameter 11
+n=14 cap=99 sides 3+11: lines 817, components 1 (single lines 0), largest 817 = 100.000%, diameter 14
+n=14 cap=99 sides 4+10: lines 8692, components 3 (single lines 0), largest 8684 = 99.908%, diameter 18
+n=14 cap=99 sides 5+9: lines 43139, components 5 (single lines 2), largest 43133 = 99.986%, diameter >= 18
+n=14 cap=99 sides 6+8: lines 109180, components 3 (single lines 0), largest 109176 = 99.996%, diameter >= 17
+n=14 cap=99 sides 7+7: lines 148500, components 7 (single lines 0), largest 148476 = 99.984%, diameter >= 21

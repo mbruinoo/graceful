@@ -1,0 +1,6 @@
+n=12 pins=0: one-jump requests 353; some escape leaves the pinned nodes alone 100.0%; some escape leaves r alone 91.5%; escape by a corner leaf 92.9%, by a split at r 52.1%
+n=13 pins=0: one-jump requests 617; some escape leaves the pinned nodes alone 100.0%; some escape leaves r alone 91.6%; escape by a corner leaf 93.7%, by a split at r 54.6%
+n=12 pins=1: one-jump requests 12974; some escape leaves the pinned nodes alone 76.1%; some escape leaves r alone 93.3%; escape by a corner leaf 96.2%, by a split at r 20.5%
+n=13 pins=1: one-jump requests 35398; some escape leaves the pinned nodes alone 78.7%; some escape leaves r alone 93.9%; escape by a corner leaf 96.8%, by a split at r 22.3%
+n=12 pins=2: one-jump requests 24621; some escape leaves the pinned nodes alone 39.8%; some escape leaves r alone 93.7%; escape by a corner leaf 97.1%, by a split at r 14.0%
+n=13 pins=2: one-jump requests 86167; some escape leaves the pinned nodes alone 42.3%; some escape leaves r alone 93.9%; escape by a corner leaf 97.4%, by a split at r 14.5%

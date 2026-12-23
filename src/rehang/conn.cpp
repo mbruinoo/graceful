@@ -1,0 +1,8 @@
+// conn.cpp N CAP : the graph of all lines with given side sizes under jumps: components, and the diameter of the largest
+// (exact when it has at most 20,000 lines, otherwise a lower bound from repeated farthest-point search).
+#include "mine.h"
+int main(int argc,char**argv){ int n=atoi(argv[1]),cap=atoi(argv[2]); for(int a=1;a<=n/2;a++){ Graph G; G.build(a,n-a,cap); size_t N=G.K.size(); if(!N) continue; vector<int> C(N,-1); vector<vector<uint32_t>> comp; for(size_t s=0;s<N;s++) if(C[s]<0){ int k=comp.size(); comp.push_back({(uint32_t)s}); C[s]=k; for(size_t h=0;h<comp[k].size();h++){uint32_t x=comp[k][h]; for(uint32_t e=G.off[x];e<G.off[x+1];e++) if(C[G.nb[e]]<0){C[G.nb[e]]=k;comp[k].push_back(G.nb[e]);} } }
+    size_t B=0,iso=0; for(size_t k=0;k<comp.size();k++){ if(comp[k].size()>comp[B].size())B=k; if(comp[k].size()==1)iso++; }
+    vector<int> D(N,-1); vector<uint32_t> q; auto ecc=[&](uint32_t s,uint32_t&far){ q.clear(); q.push_back(s); D[s]=0; for(size_t h=0;h<q.size();h++){uint32_t x=q[h]; for(uint32_t e=G.off[x];e<G.off[x+1];e++) if(D[G.nb[e]]<0){D[G.nb[e]]=D[x]+1;q.push_back(G.nb[e]);} } far=q.back(); int d=D[far]; for(uint32_t x:q) D[x]=-1; return d; };
+    int dia=0; uint32_t f; bool ex=comp[B].size()<=20000; if(ex) for(uint32_t s:comp[B]) dia=max(dia,ecc(s,f)); else { uint32_t s=comp[B][0]; for(int i=0;i<12;i++){ dia=max(dia,ecc(s,f)); s=i%4==3?comp[B][(i*7919ull*104729)%comp[B].size()]:f; } }
+    printf("n=%d cap=%d sides %d+%d: lines %zu, components %zu (single lines %zu), largest %zu = %.3f%%, diameter %s%d\n",n,cap,a,n-a,N,comp.size(),iso,comp[B].size(),100.0*comp[B].size()/N,ex?"":">= ",dia); fflush(stdout); } }

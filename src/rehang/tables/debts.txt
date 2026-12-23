@@ -1,0 +1,9 @@
+n=12 requests 25, never taken apart 1, mean least open debts 1.96, mean jumps 2.3; by least open debts: 1:8 2:11 3:3 4:2
+n=16 requests 25, never taken apart 0, mean least open debts 3.44, mean jumps 4.6; by least open debts: 1:1 2:6 3:7 4:5 5:5 7:1
+n=20 requests 25, never taken apart 0, mean least open debts 4.56, mean jumps 6.7; by least open debts: 2:3 3:5 4:4 5:4 6:8 9:1
+n=24 requests 25, never taken apart 0, mean least open debts 6.60, mean jumps 10.4; by least open debts: 4:4 5:2 6:6 7:6 8:4 9:1 10:2
+n=28 requests 25, never taken apart 0, mean least open debts 10.24, mean jumps 17.2; by least open debts: 4:1 5:1 7:2 8:3 9:1 10:11 12:2 13:1 14:1 18:1 21:1
+n=30 requests 25, never taken apart 1, mean least open debts 12.08, mean jumps 21.8; by least open debts: 7:2 8:1 9:2 10:4 11:3 12:2 13:2 14:3 15:3 18:1 22:1
+effort check at 20 nodes, tries 30 and 1000 per line:
+n=20 requests 25, never taken apart 0, mean least open debts 4.32, mean jumps 6.0; by least open debts: 1:1 2:3 3:3 4:6 5:6 6:5 8:1
+n=20 requests 25, never taken apart 0, mean least open debts 4.12, mean jumps 6.5; by least open debts: 2:3 3:6 4:6 5:6 6:3 7:1
