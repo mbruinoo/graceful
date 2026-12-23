@@ -13,7 +13,7 @@ const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 
-const FPS = 20, U = 62, LY = 430, X0 = 183, EQ = 115;
+const FPS = 20, U = 70, LY = 500, X0 = 155, EQ = 115;   // nodes are small enough that the edge of length 1 stays in view
 const LAB = [0, 5, 1, 4, 2, 3];                               // node -> label; node 0 is the root (label 0)
 const TREE = [                                                // child, parent, direction in the plane (degrees)
   { c: 1, p: 0, deg: 0 }, { c: 2, p: 0, deg: -135 }, { c: 3, p: 0, deg: -50 }, { c: 4, p: 1, deg: -50 }, { c: 5, p: 1, deg: 40 }];
@@ -27,7 +27,7 @@ function plane(s) {                                           // s[i] = how far 
   TREE.forEach((e, i) => { const L = EQ + (e.k * U - EQ) * s[i], a = e.deg * Math.PI / 180;
     pos[e.c] = [pos[e.p][0] + L * Math.cos(a), pos[e.p][1] + L * Math.sin(a)]; });
   const xs = pos.map(q => q[0]), ys = pos.map(q => q[1]);
-  const dx = 400 - (Math.min(...xs) + Math.max(...xs)) / 2, dy = 230 - (Math.min(...ys) + Math.max(...ys)) / 2;
+  const dx = 400 - (Math.min(...xs) + Math.max(...xs)) / 2, dy = 250 - (Math.min(...ys) + Math.max(...ys)) / 2;
   return pos.map(q => [q[0] + dx, q[1] + dy]);
 }
 
@@ -66,7 +66,7 @@ function build() {
   const shift = 400 - (X0 + 2.5 * U);
   for (let f = 0; f < 0.7 * FPS; f++) push(at().map(q => [q[0] + shift * ez((f + 1) / (0.7 * FPS)), q[1]]), { bend: 1, line: 1 });
   const end = at().map(q => [q[0] + shift, q[1]]);
-  for (let f = 0; f < 2.8 * FPS; f++) push(end, { bend: 1, line: 1, done: cl(f / FPS / 0.4) });
+  for (let f = 0; f < 2.8 * FPS; f++) push(end, { bend: 1, line: 1 });
   return F;
 }
 
@@ -76,23 +76,17 @@ text{font-family:"Liberation Serif","Times New Roman",serif;fill:#111}
 </style><svg id="s" width="800" height="600" viewBox="0 0 800 600"></svg><script>
 const YEL="#ffe98a";
 function draw(c,fr){
- const n=c.lab.length, R=19, FS=21, LY=c.LY; let h="";
+ const n=c.lab.length, R=15, FS=18, LY=c.LY; let h="";
  if(fr.line>0) h+='<line x1="90" x2="710" y1="'+LY+'" y2="'+LY+'" stroke="#ccc" stroke-width="1.5" opacity="'+fr.line+'"/>';
- if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+8)+'" fill="'+YEL+'"/>';}
+ if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'"/>';}
  const mid=[];
  c.E.forEach((e,i)=>{const P=fr.pos[e.p],Q=fr.pos[e.c],hh=fr.bend*4/3*Math.abs(P[0]-Q[0])/2;
    h+='<path d="M'+P[0]+' '+P[1]+' C'+P[0]+' '+(P[1]-hh)+' '+Q[0]+' '+(Q[1]-hh)+' '+Q[0]+' '+Q[1]+'" fill="none" stroke="#111" stroke-width="2.5"/>';
    mid[i]=[(P[0]+Q[0])/2,(P[1]+Q[1])/2-0.75*hh];});
  c.E.forEach((e,i)=>{const m=mid[i];
-   h+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="13" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+m[0]+'" y="'+(m[1]+7)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic">'+e.k+'</text>';});
+   h+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="10.5" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+m[0]+'" y="'+(m[1]+6)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic">'+e.k+'</text>';});
  for(let v=0;v<n;v++){const q=fr.pos[v];
-   h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+7)+'" text-anchor="middle" font-size="'+FS+'">'+c.lab[v]+'</text>';}
- h+='<text x="270" y="511" text-anchor="end" font-size="21">Nodes:</text>';
- for(let k=0;k<n;k++) h+='<circle cx="'+(300+k*38)+'" cy="504" r="14" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="'+(300+k*38)+'" y="510" text-anchor="middle" font-size="18">'+k+'</text>';
- h+='<text x="270" y="555" text-anchor="end" font-size="21">Edges:</text>';
- if(fr.done>0) h+='<rect x="282" y="534" width="'+(38*(n-1)-2)+'" height="30" rx="3" fill="'+YEL+'" opacity="'+fr.done+'"/>';
- for(let k=1;k<n;k++){const on=fr.hl>=0&&c.E[fr.hl].k===k; if(on) h+='<circle cx="'+(300+(k-1)*38)+'" cy="548" r="14" fill="'+YEL+'"/>';
-   h+='<text x="'+(300+(k-1)*38)+'" y="555" text-anchor="middle" font-size="21" font-style="italic">'+k+'</text>';}
+   h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="'+FS+'">'+c.lab[v]+'</text>';}
  document.getElementById("s").innerHTML=h;
 }
 </script>`;
