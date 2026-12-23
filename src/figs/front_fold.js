@@ -7,11 +7,17 @@
 //     until the nodes stand in order with 0 at the left.
 // The drawn arcs are allowed to give (they flatten to a spoke as a node turns over); the lengths never change.
 // Tree and labelling: the six-node example of the explainer.
+// Timing of step 2 and the whole of step 3 follow the second take (src/figs/front_fold_b.js), which the author
+// preferred for those: step 3 is a d3-force run (forceY to the row, forceX to each node's seat, rigid threads),
+// and each edge bends up as it flattens (bend ~ cos^2 of its slope).
 //   figures/front_fold.gif
-// Run: node src/figs/front_fold.js      (needs playwright with chromium, and ffmpeg)
+// Needs playwright with chromium, ffmpeg, and d3-force (v3), which is not in the repo:
+//   npm install --prefix /tmp/d3 d3-force@3
+// Run: NODE_PATH=/tmp/d3/node_modules node src/figs/front_fold.js
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
+const d3 = require("d3-force");
 
 const FPS = 20, U = 70, LY = 500, X0 = 155, EQ = 115;   // nodes are small enough that the edge of length 1 stays in view
 const LAB = [0, 5, 1, 4, 2, 3];                               // node -> label; node 0 is the root (label 0)
@@ -35,24 +41,30 @@ function build() {
   const F = [], push = (pos, o = {}) => F.push({ pos: pos.map(q => q.slice()), bend: 0, ring: -1, hl: -1, line: 0, done: 0, ...o });
   const hold = (sec, pos, o) => { for (let f = 0; f < sec * FPS; f++) push(pos, o); };
   // 1 the ordinary drawing
-  const s = TREE.map(() => 0); hold(1.2, plane(s));
+  const s = TREE.map(() => 0); hold(1.1, plane(s));
   // 2 push the edges out, shortest first
   const order = TREE.map((e, i) => i).sort((a, b) => TREE[a].k - TREE[b].k);
-  for (const i of order) { for (let f = 0; f < 0.75 * FPS; f++) { s[i] = ez((f + 1) / (0.75 * FPS)); push(plane(s), { hl: i }); } hold(0.2, plane(s), { hl: i }); }
-  hold(0.6, plane(s));
-  // 3 down onto the ground: rigid threads, a pull to one height, a light pull toward where each node will lie
-  let pos = plane(s); const vel = pos.map(() => [0, 0]), ext = () => Math.max(...pos.map(q => Math.abs(q[1] - LY))), ext0 = ext();
-  const T = 2.6;
-  for (let f = 0; f < T * FPS; f++) {
-    for (let k = 0; k < 4; k++) { const t = (f + k / 4) / FPS, pull = 0.06 * ez(t / 1.2), seat = 0.03 * ez(t / 1.5);
-      for (let i = 0; i < N; i++) { vel[i][1] += (LY - pos[i][1]) * pull; vel[i][0] += (X0 + GROUND[i] * U - pos[i][0]) * seat;
-        vel[i][0] *= 0.6; vel[i][1] *= 0.6; pos[i][0] += vel[i][0]; pos[i][1] += vel[i][1]; }
-      for (let it = 0; it < 12; it++) for (const e of TREE) { const dx = pos[e.c][0] - pos[e.p][0], dy = pos[e.c][1] - pos[e.p][1],
-        d = Math.hypot(dx, dy) || 1e-6, c = (d - e.k * U) / d / 2; pos[e.p][0] += dx * c; pos[e.p][1] += dy * c; pos[e.c][0] -= dx * c; pos[e.c][1] -= dy * c; } }
-    const u = ez((f / FPS - (T - 0.5)) / 0.5);                 // settle exactly
-    const shown = pos.map((q, i) => [q[0] + (X0 + GROUND[i] * U - q[0]) * u, q[1] + (LY - q[1]) * u]);
-    if (u >= 1) pos = shown;
-    push(shown, { bend: Math.max(Math.pow(cl(1 - ext() / ext0), 1.4), u), line: ez(f / FPS / 0.8) });
+  for (const i of order) { const n = Math.round((TREE[i].k === 1 ? 0.55 : 0.8) * FPS);
+    for (let f = 0; f < n; f++) { s[i] = ez((f + 1) / n); push(plane(s), { hl: i }); } }
+  hold(0.5, plane(s));
+  // 3 down onto the ground: d3-force, as in the second take
+  const seat = i => X0 + GROUND[i] * U;
+  const nodes = plane(s).map((q, i) => ({ index: i, x: q[0], y: q[1], vx: 0, vy: 0 }));
+  const links = TREE.map(e => ({ source: e.c, target: e.p, len: e.k * U }));
+  const fy = d3.forceY(LY), fx = d3.forceX(d => seat(d.index));
+  const sim = d3.forceSimulation(nodes).stop().alphaDecay(0).alpha(1).velocityDecay(0.2)
+    .force("thread", d3.forceLink(links).distance(l => l.len).strength(1).iterations(6)).force("row", fy).force("seat", fx);
+  const rigid = () => { for (let it = 0; it < 30; it++) {      // threads exactly rigid, nothing below the ground
+    for (const l of links) { const a = l.source, b = l.target, dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 1e-6, c = (d - l.len) / d / 2;
+      a.x -= dx * c; a.y -= dy * c; b.x += dx * c; b.y += dy * c; }
+    for (const n of nodes) if (n.y > LY) { n.y = LY; if (n.vy > 0) n.vy = 0; } } };
+  const err = () => Math.max(...nodes.map(n => Math.hypot(n.x - seat(n.index), n.y - LY)));
+  for (let fr = 0, blend = -1; ;) {
+    for (let k = 0; k < 2; k++) { const t = (fr + k / 2) / FPS; fy.strength(0.018 * ez(t / 0.5)); fx.strength(0.003 + 0.011 * ez(t / 1.0)); sim.tick(); rigid(); }
+    fr++; if (blend < 0 && (err() < 3 || fr > 3.2 * FPS)) blend = 0;
+    const u = blend < 0 ? 0 : ez(++blend / 5);
+    push(nodes.map(n => [n.x + (seat(n.index) - n.x) * u, n.y + (LY - n.y) * u]), { bend: ez(fr / FPS / 0.45), slope: 1, line: ez(fr / FPS / 0.8) });
+    if (u >= 1) { console.log("landing", fr / FPS, "s"); break; }
   }
   const g = GROUND.slice(), at = () => g.map(k => [X0 + k * U, LY]);
   hold(0.7, at(), { bend: 1, line: 1 });
@@ -80,7 +92,7 @@ function draw(c,fr){
  if(fr.line>0) h+='<line x1="90" x2="710" y1="'+LY+'" y2="'+LY+'" stroke="#ccc" stroke-width="1.5" opacity="'+fr.line+'"/>';
  if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'"/>';}
  const mid=[];
- c.E.forEach((e,i)=>{const P=fr.pos[e.p],Q=fr.pos[e.c],hh=fr.bend*4/3*Math.abs(P[0]-Q[0])/2;
+ c.E.forEach((e,i)=>{const P=fr.pos[e.p],Q=fr.pos[e.c],dx=P[0]-Q[0],dy=P[1]-Q[1],hh=fr.bend*(fr.slope?dx*dx/(dx*dx+dy*dy||1):1)*4/3*Math.abs(dx)/2;
    h+='<path d="M'+P[0]+' '+P[1]+' C'+P[0]+' '+(P[1]-hh)+' '+Q[0]+' '+(Q[1]-hh)+' '+Q[0]+' '+Q[1]+'" fill="none" stroke="#111" stroke-width="2.5"/>';
    mid[i]=[(P[0]+Q[0])/2,(P[1]+Q[1])/2-0.75*hh];});
  c.E.forEach((e,i)=>{const m=mid[i];
