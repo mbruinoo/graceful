@@ -6214,7 +6214,15 @@ images, pp. 31–42 and 44–47). It has no notion of depth or of the set of lab
 trees by an edge; its Lemma 2.1 identifies two nodes that both carry 0. Theorem J and Corollary V are not in it.
 With Kotzig 1984 (§3) these papers have now been read: Koh–Tan–Rogers 1979,
 Chen–Lu–Yeh 1997, Rosa–Širáň 1995, Brinkmann et al. 2012, Shiue–Lu 2012, Rosa 1967, Kotzig 1984,
-Huang–Kotzig–Rosa 1982. Not found in any. **Not yet read:** Kotzig, Utilitas Math. 4 (1973) 261–290, the source of the depth set and so the likeliest remaining place; also Rosa, Ars Combin. 3 (1977) 67–74. The literature check is not ended until the first is read. Not a claim of novelty.
+Huang–Kotzig–Rosa 1982. Not found in any. Cattell, *Graceful labellings of paths*, Discrete Math. 307 (2007) 3161–3176,
+[doi:10.1016/j.disc.2007.03.046](https://doi.org/10.1016/j.disc.2007.03.046) (read 23 Dec 2026 from its text layer, figures not seen),
+restates Kotzig 1973 with attribution: depth and the depth set (his Definitions 5, 6), and the joining rule itself
+(his Lemma 3, "Two representations can be joined by inserting an edge between vertices of equal depth", credited
+to Kotzig). So the joining rule is **Classical, Kotzig 1973**, before Koh–Tan–Rogers 1979. Cattell's own
+"complete depth set" is our "full"; his Theorem 2 gives the depth set of every node of every path, by an
+induction that joins two paths at equal depth, which is Theorem J for paths only. He writes that the joining is
+"just one of several constructions that Kotzig developed", so Theorem J cannot be excluded from Kotzig 1973.
+**Not yet read:** Kotzig, Utilitas Math. 4 (1973) 261–290, the source of the depth set and so the likeliest remaining place; also Rosa, Ars Combin. 3 (1977) 67–74. The literature check is not ended until the first is read. Not a claim of novelty.
 
 ## 40. Leafy lobsters: handing leaves to the arms
 
