@@ -1,0 +1,60 @@
+n=8 words 14 pairs 112  J_5 missing 112  not full 28  | complete lists: 138 labellings, joins outside the list 0
+n=9 words 19 pairs 171  J_5 missing 171  not full 38  | complete lists: 326 labellings, joins outside the list 0
+n=10 words 27 pairs 270  J_5 missing 270  not full 61  | complete lists: 772 labellings, joins outside the list 0
+n=11 words 35 pairs 385  J_5 missing 385  not full 39  | complete lists: 1576 labellings, joins outside the list 0
+n=12 words 47 pairs 564  J_5 missing 560  not full 47  | complete lists: 3940 labellings, joins outside the list 0
+n=13 words 62 pairs 806  J_5 missing 782  not full 26  | complete lists: 10664 labellings, joins outside the list 0
+n=14 words 84 pairs 1176  J_5 missing 1058  not full 6  | complete lists: 32358 labellings, joins outside the list 0
+n=15 words 111 pairs 1665  J_5 missing 1279  not full 2  | complete lists: 90826 labellings, joins outside the list 0
+n=16 words 148 pairs 2368  J_5 missing 852  not full 0  | demands (one word of each mirror pair) 37702, left open by joins 3633, found 1907, impossible 1726, undecided 0, wrong 0
+n=17 words 191 pairs 3247  J_5 missing 469  not full 0  | demands (one word of each mirror pair) 50644, left open by joins 3250, found 2448, impossible 802, undecided 0, wrong 0
+n=18 words 252 pairs 4536  J_5 missing 147  not full 0  | demands (one word of each mirror pair) 80282, left open by joins 3166, found 2936, impossible 230, undecided 0, wrong 0
+n=19 words 329 pairs 6251  J_5 missing 20  not full 0  | demands (one word of each mirror pair) 109782, left open by joins 3167, found 3147, impossible 20, undecided 0, wrong 0
+n=20 words 437 pairs 8740  J_5 missing 6  not full 0  | demands (one word of each mirror pair) 171126, left open by joins 3695, found 3689, impossible 6, undecided 0, wrong 0
+n=21 words 568 pairs 11928  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 233552, left open by joins 4185, found 4185, impossible 0, undecided 0, wrong 0
+n=22 words 746 pairs 16412  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 350144, left open by joins 4920, found 4920, impossible 0, undecided 0, wrong 0
+n=23 words 961 pairs 22103  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 476686, left open by joins 5378, found 5378, impossible 0, undecided 0, wrong 0
+n=24 words 1263 pairs 30312  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 705354, left open by joins 5341, found 5341, impossible 0, undecided 0, wrong 0
+n=25 words 1637 pairs 40925  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 963416, left open by joins 4452, found 4452, impossible 0, undecided 0, wrong 0
+n=26 words 2153 pairs 55978  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 1405310, left open by joins 2876, found 2876, impossible 0, undecided 0, wrong 0
+n=27 words 2778 pairs 75006  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 1913680, left open by joins 1366, found 1366, impossible 0, undecided 0, wrong 0
+n=28 words 3636 pairs 101808  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 2752502, left open by joins 592, found 592, impossible 0, undecided 0, wrong 0
+n=29 words 4684 pairs 135836  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 3735804, left open by joins 194, found 194, impossible 0, undecided 0, wrong 0
+n=30 words 6140 pairs 184200  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 5327156, left open by joins 60, found 60, impossible 0, undecided 0, wrong 0
+n=31 words 7923 pairs 245613  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 7245830, left open by joins 7, found 7, impossible 0, undecided 0, wrong 0
+n=32 words 10377 pairs 332064  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 10251398, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=33 words 13361 pairs 440913  J_5 missing 0  not full 0  | demands (one word of each mirror pair) 13888666, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+sizes 21 to 33: pairs without J_5: 0; wrong search results: 0
+n=34 words (one of each mirror pair) 8814 pairs 299676 without a usable cut 299676, of these J open after joins 0; pairs with a usable cut tested directly 0, without J 0
+n=35 words (one of each mirror pair) 11251 pairs 393785 without a usable cut 393785, of these J open after joins 0; pairs with a usable cut tested directly 0, without J 0
+n=36 words (one of each mirror pair) 14829 pairs 533844 without a usable cut 533844, of these J open after joins 0
+n=37 words (one of each mirror pair) 18960 pairs 701520 without a usable cut 701520, of these J open after joins 0
+n=38 words (one of each mirror pair) 24923 pairs 947074 without a usable cut 947074, of these J open after joins 0
+n=39 words (one of each mirror pair) 31899 pairs 1244061 without a usable cut 1244061, of these J open after joins 0
+n=40 words (one of each mirror pair) 41882 pairs 1675280 without a usable cut 1675280, of these J open after joins 0
+n=41 words (one of each mirror pair) 53665 pairs 2200265 without a usable cut 2200265, of these J open after joins 0
+n=42 words (one of each mirror pair) 70390 pairs 2956380 without a usable cut 1719758, of these J open after joins 0
+n=43 words (one of each mirror pair) 90289 pairs 3882427 without a usable cut 1061441, of these J open after joins 0
+n=44 words (one of each mirror pair) 118314 pairs 5205816 without a usable cut 415763, of these J open after joins 0
+n=45 words (one of each mirror pair) 151803 pairs 6831135 without a usable cut 267599, of these J open after joins 0
+n=46 words (one of each mirror pair) 198772 pairs 9143512 without a usable cut 128860, of these J open after joins 0
+n=47 words (one of each mirror pair) 255245 pairs 11996515 without a usable cut 0, of these J open after joins 0
+n=48 words (one of each mirror pair) 334112 pairs 16037376 without a usable cut 0, of these J open after joins 0
+n=49 words (one of each mirror pair) 429120 pairs 21026880 without a usable cut 0, of these J open after joins 0
+n=50 words (one of each mirror pair) 561379 pairs 28068950 without a usable cut 0, of these J open after joins 0
+n=51 words (one of each mirror pair) 721280 pairs 36785280 without a usable cut 0, of these J open after joins 0
+n=52 words (one of each mirror pair) 943420 pairs 49057840 without a usable cut 0, of these J open after joins 0
+n=53 words (one of each mirror pair) 1212413 pairs 64257889 without a usable cut 0, of these J open after joins 0
+explicit labellings, 16 to 20 nodes (fullness): asked 20000, not built 0, wrong 0
+explicit labellings, 21 to 33 nodes, with demands: asked 20000, not built 0, wrong 0
+explicit labellings, 34 to 53 nodes, with demands: asked 20000, not built 0, wrong 0
+explicit labellings, 54 to 113 nodes, with demands: asked 20000, not built 0, wrong 0
+explicit labellings, 200 to 200 nodes, with demands: asked 5000, not built 0, wrong 0
+explicit labellings, 500 to 500 nodes, with demands: asked 500, not built 0, wrong 0
+steps of the proof carried out 92547, table joins at sizes above 33 21035
+two caterpillars of 16 to 75 nodes joined by a random edge: asked 20000, not built 0, wrong 0
+CHECK PASSED
+
+real	3m26.039s
+user	13m30.403s
+sys	0m0.798s

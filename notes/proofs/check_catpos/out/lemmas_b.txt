@@ -1,0 +1,27 @@
+Lemma 3, beta=2, n=36: all 3952068 words
+   and 3000 random words of 36 to 335 nodes: (word, node) 142825247, failures 0, least slack in the piece size 1, cuts with the difference exactly j 78981
+n=8 words 7 pairs 56  J_3 missing 56  not full 12  | complete lists: 52 labellings, joins outside the list 0
+n=9 words 7 pairs 63  J_3 missing 63  not full 18  | complete lists: 82 labellings, joins outside the list 0
+n=10 words 8 pairs 80  J_3 missing 80  not full 28  | complete lists: 156 labellings, joins outside the list 0
+n=11 words 9 pairs 99  J_3 missing 83  not full 7  | complete lists: 476 labellings, joins outside the list 0
+n=12 words 12 pairs 144  J_3 missing 100  not full 2  | complete lists: 1204 labellings, joins outside the list 0
+n=13 words 14 pairs 182  J_3 missing 66  not full 6  | complete lists: 2976 labellings, joins outside the list 0
+n=14 words 15 pairs 210  J_3 missing 36  not full 2  | complete lists: 5924 labellings, joins outside the list 0
+n=15 words 15 pairs 225  J_3 missing 9  not full 0  | complete lists: 13446 labellings, joins outside the list 0
+n=16 words 17 pairs 272  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 4576, left open by joins 63, found 63, impossible 0, undecided 0, wrong 0
+n=17 words 21 pairs 357  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 5760, left open by joins 72, found 72, impossible 0, undecided 0, wrong 0
+n=18 words 26 pairs 468  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 8874, left open by joins 67, found 67, impossible 0, undecided 0, wrong 0
+n=19 words 29 pairs 551  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 9918, left open by joins 57, found 57, impossible 0, undecided 0, wrong 0
+n=20 words 30 pairs 600  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 12440, left open by joins 22, found 22, impossible 0, undecided 0, wrong 0
+n=21 words 32 pairs 672  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 13800, left open by joins 3, found 3, impossible 0, undecided 0, wrong 0
+n=22 words 38 pairs 836  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 18788, left open by joins 4, found 4, impossible 0, undecided 0, wrong 0
+n=23 words 47 pairs 1081  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 24662, left open by joins 1, found 1, impossible 0, undecided 0, wrong 0
+n=24 words 55 pairs 1320  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 32256, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=25 words 59 pairs 1475  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 36216, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=26 words 62 pairs 1612  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 42952, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=27 words 70 pairs 1890  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 49244, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=28 words 85 pairs 2380  J_3 missing 0  not full 0  | demands (one word of each mirror pair) 67956, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+sizes 17 to 28: pairs without J_3: 0; wrong search results: 0
+Lemma 2 from tables, beta=1, j=3, 16 to 28 nodes: cuts meeting the size conditions 33894, all hypotheses 10404, conclusion missed by joins 0
+Lemma 2 from tables, beta=2, j=3, 16 to 23 nodes: cuts meeting the size conditions 193530, all hypotheses 4684, conclusion missed by joins 0
+Lemma 2 from tables, beta=2, j=4, 16 to 24 nodes: cuts meeting the size conditions 257048, all hypotheses 100, conclusion missed by joins 0

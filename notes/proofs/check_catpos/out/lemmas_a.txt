@@ -1,0 +1,9 @@
+Lemma 1, caterpillars to 7 nodes: place of c = depth of b in 1866951 joins, 0 not valid; otherwise 5160850 joins, 0 valid
+Lemma 2, all words with letters 0..2 to 14 nodes, j=1: cuts meeting the size conditions 86074, meeting all hypotheses 2504
+Lemma 2, all words with letters 0..2 to 14 nodes, j=2: cuts meeting the size conditions 105124, meeting all hypotheses 50
+Lemma 2, all words with letters 0..2 to 14 nodes, j=3: cuts meeting the size conditions 30244, meeting all hypotheses 0
+Lemma 2, all words with letters 0..2 to 14 nodes, j=4: cuts meeting the size conditions 0, meeting all hypotheses 0
+conclusion false: 0
+Lemma 3, beta=1, n=27: all 7655 words
+Lemma 3, beta=1, n=28: all 10565 words
+   and 5000 random words of 27 to 326 nodes: (word, node) 1382336, failures 0, least slack in the piece size 1, cuts with the difference exactly j 1628

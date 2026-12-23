@@ -1,0 +1,40 @@
+n=8 words 16 pairs 128  J_1 missing 84  not full 32  | complete lists: 162 labellings, joins outside the list 0
+n=9 words 22 pairs 198  J_1 missing 93  not full 40  | complete lists: 400 labellings, joins outside the list 0
+n=10 words 31 pairs 310  J_1 missing 124  not full 61  | complete lists: 864 labellings, joins outside the list 0
+n=11 words 44 pairs 484  J_1 missing 118  not full 55  | complete lists: 2112 labellings, joins outside the list 0
+n=12 words 63 pairs 756  J_1 missing 106  not full 67  | complete lists: 5436 labellings, joins outside the list 0
+n=13 words 89 pairs 1157  J_1 missing 44  not full 36  | complete lists: 16212 labellings, joins outside the list 0
+n=14 words 123 pairs 1722  J_1 missing 8  not full 6  | complete lists: 46994 labellings, joins outside the list 0
+n=15 words 172 pairs 2580  J_1 missing 5  not full 3  | complete lists: 141288 labellings, joins outside the list 0
+n=16 words 239 pairs 3824  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 59446, left open by joins 28, found 28, impossible 0, undecided 0, wrong 0
+n=17 words 334 pairs 5678  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 90360, left open by joins 11, found 11, impossible 0, undecided 0, wrong 0
+n=18 words 464 pairs 8352  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 144726, left open by joins 6, found 6, impossible 0, undecided 0, wrong 0
+n=19 words 648 pairs 12312  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 219640, left open by joins 1, found 1, impossible 0, undecided 0, wrong 0
+n=20 words 890 pairs 17800  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 341546, left open by joins 1, found 1, impossible 0, undecided 0, wrong 0
+n=21 words 1230 pairs 25830  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 510372, left open by joins 1, found 1, impossible 0, undecided 0, wrong 0
+n=22 words 1693 pairs 37246  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 783592, left open by joins 1, found 1, impossible 0, undecided 0, wrong 0
+n=23 words 2348 pairs 54004  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 1173134, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=24 words 3230 pairs 77520  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 1779062, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+n=25 words 4456 pairs 111400  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 2638040, left open by joins 4, found 4, impossible 0, undecided 0, wrong 0
+n=26 words 6094 pairs 158444  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 3938328, left open by joins 7, found 7, impossible 0, undecided 0, wrong 0
+n=27 words 8381 pairs 226287  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 5804530, left open by joins 0, found 0, impossible 0, undecided 0, wrong 0
+sizes 16 to 27: pairs without J_1: 0; wrong search results: 0
+
+letters 0, 1, 2, surplus at most 2, single searches capped at 2,000,000 steps
+n=8 words 39 pairs 280  J_1 missing 238  not full 140  | complete lists: 293 labellings, joins outside the list 0
+n=9 words 55 pairs 447  J_1 missing 319  not full 166  | complete lists: 651 labellings, joins outside the list 0
+n=10 words 82 pairs 744  J_1 missing 440  not full 245  | complete lists: 1772 labellings, joins outside the list 0
+n=11 words 113 pairs 1132  J_1 missing 538  not full 252  | complete lists: 4034 labellings, joins outside the list 0
+n=12 words 180 pairs 1962  J_1 missing 694  not full 366  | complete lists: 12024 labellings, joins outside the list 0
+n=13 words 255 pairs 3020  J_1 missing 620  not full 334  | complete lists: 33731 labellings, joins outside the list 0
+n=14 words 396 pairs 5038  J_1 missing 521  not full 310  | complete lists: 115149 labellings, joins outside the list 0
+n=15 words 557 pairs 7598  J_1 missing 300  not full 156  | demands (one word of each mirror pair) 101506, left open by joins 1850, found 1110, impossible 740, undecided 0, wrong 0
+n=16 words 844 pairs 12274  J_1 missing 162  not full 92  | demands (one word of each mirror pair) 181698, left open by joins 1752, found 1368, impossible 384, undecided 0, wrong 0
+n=17 words 1162 pairs 17985  J_1 missing 56  not full 40  | demands (one word of each mirror pair) 275712, left open by joins 1395, found 1289, impossible 106, undecided 0, wrong 0
+n=18 words 1764 pairs 28892  J_1 missing 34  not full 28  | demands (one word of each mirror pair) 481066, left open by joins 1565, found 1481, impossible 23, undecided 61, wrong 0
+n=19 words 2441 pairs 42292  J_1 missing 2  not full 0  | demands (one word of each mirror pair) 732222, left open by joins 1385, found 1378, impossible 0, undecided 7, wrong 0
+n=20 words 3720 pairs 67770  J_1 missing 4  not full 0  | demands (one word of each mirror pair) 1261128, left open by joins 1478, found 1467, impossible 0, undecided 11, wrong 0
+n=21 words 5164 pairs 98870  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 1908722, left open by joins 1666, found 1662, impossible 0, undecided 4, wrong 0
+n=22 words 7802 pairs 156332  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 3201744, left open by joins 2207, found 2198, impossible 0, undecided 9, wrong 0
+n=23 words 10771 pairs 225859  J_1 missing 0  not full 0  | demands (one word of each mirror pair) 4808378, left open by joins 2067, found 2055, impossible 0, undecided 12, wrong 0
+sizes 19 to 23: pairs without J_1: 6; wrong search results: 0
