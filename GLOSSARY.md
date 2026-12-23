@@ -20,10 +20,10 @@ search from the definition, and the script checks the property it shows. What **
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
-[Right slide](#right-slide) · [Jump](#jump) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) ·
-[Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) ·
-[Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) ·
-[Nest](#nest) · [Pair swap](#pair-swap)
+[Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [J-step](#j-step) ·
+[Frozen step](#frozen-step) · [Tower](#tower) · [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Full branch](#full-branch) ·
+[Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) · [Shell](#shell) ·
+[Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -488,6 +488,30 @@ Lift one arc and put it down somewhere else at the same length, so that the pict
 Kotzig's conjecture asks whether jumps connect all graceful labellings on the same slots; README §33 proves it when two arcs
 may move at once. Status of the one-arc case: open; README §37 (**Proved**) settles it when the long arcs already form a
 [staircase](#staircase) and there is room on one side.
+
+## Re-hang
+
+A [jump](#jump) read on the tree: one arc is lifted and put down elsewhere at the same length, every node keeps its place,
+and one branch now hangs by another of its nodes on another node. In a labelling with a gap that has every arc above it
+both ends of the arc change, so a single leaf is never re-hung this way ([`src/rehang`](src/rehang/WRITEUP.md) §1).
+
+![a re-hang that frees a corner leaf](figures/gloss_re_hang.png)
+
+## Way-back condition
+
+After a [re-hang](#re-hang) took the edge x–y of a tree T to x′–y′ and gave the tree T2, a line of T2 turns into a line of T by moving
+that arc back exactly when x and y are as far apart as x′ and y′. A line of T2 need not have this
+([`src/rehang`](src/rehang/WRITEUP.md) §4).
+
+![one line of T2 leads back, another does not](figures/gloss_way_back.png)
+
+## Stuck request
+
+A request (the root on a given place, some nodes pinned at the ends) whose lines are all [rigid](#rigid-line) and stay so after any
+number of [re-hangs](#re-hang) that keep the root and the pinned places. The smallest has 8 nodes
+([`src/rehang`](src/rehang/WRITEUP.md) §7).
+
+![the smallest stuck request](figures/gloss_stuck_request.png)
 
 ## J-step
 

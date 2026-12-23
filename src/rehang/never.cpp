@@ -1,0 +1,13 @@
+// never.cpp N CAPJ RFREE : rigid requests (S reading) on trees with at most 3 edges per node, distance to a non-rigid
+// line when the jumps may pass through trees with up to CAPJ edges per node (RFREE=1: r may also pass through more than 2).
+// Prints the distance table and the first requests that never get out; "frozen" = the line has no jump at all.
+#include "mine.h"
+static string name(const Line&L,int v,int p,int o,int i){ string s=v==o?"[":v==i?"{":"("; M m=L.ad[v]; vector<string> k; while(m){int w=__builtin_ctz(m);m&=m-1; if(w!=p)k.push_back(name(L,w,v,o,i));} sort(k.begin(),k.end()); for(auto&x:k)s+=x; return s+(v==o?"]":v==i?"}":")"); }
+int main(int argc,char**argv){ int n=atoi(argv[1]),cap=atoi(argv[2]),rf=atoi(argv[3]); long long RD[3][13]={{0}},RT[3]={0},frz=0,lines=0; vector<string> ex;
+  for(int a=2;a<=n/2;a++){ Graph G; G.build(a,n-a,cap); size_t N=G.K.size(); if(!N) continue; vector<Line> L(N); vector<M> cu(N); vector<char> ok(N,1); for(size_t x=0;x<N;x++){L[x].load(a,n-a,G.K[x]);cu[x]=L[x].cuts(); for(int v=0;v<n;v++) if(L[x].deg(v)>3) ok[x]=0; if(ok[x]){lines++; if(G.off[x]==G.off[x+1]) frz++;} }
+    struct R{uint8_t mn=99; U ln=0; int r,o,i;}; unordered_map<U,R> H; int O[3]={-1,0,a},I[3]={-1,a-1,n-1};
+    for(int r=0;r<n;r++){ vector<uint8_t> D(N,255); vector<uint32_t> q; for(size_t x=0;x<N;x++){ if(!rf&&L[x].deg(r)>2){D[x]=254;continue;} if(nonrigid(L[x],r,cu[x],false)){D[x]=0;q.push_back(x);} }
+      for(size_t h=0;h<q.size();h++){ uint32_t x=q[h]; for(uint32_t e=G.off[x];e<G.off[x+1];e++) if(D[G.nb[e]]==255){D[G.nb[e]]=D[x]+1;q.push_back(G.nb[e]);} }
+      for(size_t x=0;x<N;x++) if(ok[x]&&L[x].deg(r)<=2) for(int u=0;u<3;u++)for(int w=0;w<3;w++){ if(O[u]==r||I[w]==r) continue; U k=reqkey(L[x],r,O[u],I[w]); auto&z=H[k]; uint8_t d=min<int>(D[x],12); if(d<z.mn) z=R{d,G.K[x],r,O[u],I[w]}; } }
+    for(auto&[k,z]:H){ if(z.mn==0) continue; int p=(z.o>=0)+(z.i>=0); RT[p]++; RD[p][z.mn]++; if(z.mn==12&&p==0&&ex.size()<6){ Line Q;Q.load(a,n-a,z.ln); string s=name(Q,z.r,-1,z.o,z.i)+" r at place "+to_string(z.r<a?z.r:z.r-a)+(z.r<a?" of A":" of B")+", cells"; for(int t=0;t<=n-2;t++) s+=" "+to_string(Q.c[t])+","+to_string(t-Q.c[t]); ex.push_back(s);} } }
+  printf("n=%d jumps through at most %d edges per node%s: lines %lld, with no jump %lld (%.3f%%)\n",n,cap,rf?", r free":"",lines,frz,100.0*frz/lines); for(int k=0;k<3;k++){ printf("  rigid requests, %d pins: %lld ",k,RT[k]); for(int d=1;d<13;d++) if(RD[k][d]) printf(" %s%d:%lld(%.2f%%)",d==12?"never/12+ ":"",d,RD[k][d],100.0*RD[k][d]/RT[k]); puts(""); } for(auto&s:ex) printf("   never: %s\n",s.c_str()); }
