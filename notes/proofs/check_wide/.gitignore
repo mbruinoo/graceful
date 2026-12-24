@@ -1,0 +1,6 @@
+bin/
+big/
+big.bad
+out/b[0-9]*.txt
+out/bad.txt
+__pycache__/

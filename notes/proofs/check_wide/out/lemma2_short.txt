@@ -1,0 +1,8 @@
+L=14 words 2129 pairs so far 58059 failures 0 (pieces with fewer than 7 nodes on a side: 58037) max |R_x-R_y| 6
+L=15 words 3723 pairs so far 163648 failures 0 (pieces with fewer than 7 nodes on a side: 163098) max |R_x-R_y| 6
+L=16 words 6262 pairs so far 350637 failures 0 (pieces with fewer than 7 nodes on a side: 342854) max |R_x-R_y| 7
+L=17 words 10860 pairs so far 688154 failures 0 (pieces with fewer than 7 nodes on a side: 635629) max |R_x-R_y| 7
+L=18 words 18251 pairs so far 1282576 failures 0 (pieces with fewer than 7 nodes on a side: 1056662) max |R_x-R_y| 7
+L=19 words 31462 pairs so far 2348467 failures 0 (pieces with fewer than 7 nodes on a side: 1599865) max |R_x-R_y| 8
+L=20 words 52816 pairs so far 4217058 failures 0 (pieces with fewer than 7 nodes on a side: 2208582) max |R_x-R_y| 8
+branches: 1:2090948 2:6059 3:10568 4:138 5:23242 6:158 7:155 8:1369 9:27 10:39 11:9257 12:549 14:43 15:40 16:103 20:77149 21:2296 22:253 23:466 24:2 25:4 26:11 28:2223 29:78 30:16 31:9316 32:206 33:32 40:1725715 41:33949 42:17506 43:81 44:64 45:29 50:69557 51:1137 52:695 53:22 54:62 60:99164 61:2639 62:26 63:27 64:21 65:11 66:5126 67:1 68:180 69:62 70:26237

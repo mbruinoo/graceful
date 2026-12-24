@@ -1,0 +1,4 @@
+words 105 labellings 92852 demands 163420 allowed 162184 excluded but met 0 allowed and not met 81604
+same list as base.cpp: True 81604
+words 153 labellings 318996 demands 273372 allowed 272020 excluded but met 0 allowed and not met 73640
+same list as base.cpp: True 73640

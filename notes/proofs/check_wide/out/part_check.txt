@@ -1,0 +1,12 @@
+n=52 pairs without a usable cut 407658 words 37869 steps 37313645 43.0s
+n=52 p=18 full 418648 kept 407658 short mode 407658 only full 0 only short 0
+n=52 pairs without a usable cut 21705 words 2465 steps 2740632 1.9s
+n=52 p=24 full 418648 kept 21705 short mode 21705 only full 0 only short 0
+n=56 pairs without a usable cut 300051 words 27677 steps 37629429 35.1s
+n=56 p=18 full 300062 kept 300051 short mode 300051 only full 0 only short 0
+n=56 pairs without a usable cut 7578 words 709 steps 5069003 2.2s
+n=56 p=24 full 300062 kept 7578 short mode 7578 only full 0 only short 0
+n=60 pairs without a usable cut 33203 words 2944 steps 31286360 9.1s
+n=60 p=18 full 33203 kept 33203 short mode 33203 only full 0 only short 0
+n=60 pairs without a usable cut 0 words 0 steps 4960949 1.3s
+n=60 p=24 full 33203 kept 0 short mode 0 only full 0 only short 0
