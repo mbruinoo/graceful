@@ -10,7 +10,7 @@
 | Lemma 2 for all sizes, window check | **holds**: own program, no state without a cut; the reduction to finitely many cases is argued completely (§3) |
 | Lemma 2, small pieces, 65 nodes on | **holds**: own program, 65 to 106 nodes, 0 pairs left (§3) |
 | [`LEMMA2.md`](../../../src/catpos/LEMMA2.md), hand proof for n ≥ 104 | **holds**; one harmless slip (§3a) |
-| Base 31 to 64 nodes | **holds**: own programs, no seeds, 0 open to 57 nodes; RUNNING: 58 to 64 (§4) |
+| Base 31 to 64 nodes | **holds**: own programs, no seeds, 0 open (§4) |
 | 16 to 30 nodes | **holds**: own plain search, nothing missing but the parity exception |
 | The class as worded and as coded | **the same** (§5) |
 
@@ -67,9 +67,11 @@ No labelling, table or list of the writer was used. Every labelling found by sea
 | 16 to 30 (places only) | all trees of the class | [`lead.cpp`](work_wide_A/lead.cpp), [`inclass.cpp`](work_wide_A/inclass.cpp): plain search, no joining | 0 |
 | 31 | all 19,911 | [`base.cpp`](work_wide_A/base.cpp): **search only, no joining**: 143,412,320 demands; 26 needed a longer search | 0 |
 | 32 to 41 | all (483,054 at 41) | [`tab.cpp`](work_wide_A/tab.cpp) / `jn.cpp`: complete lists to 17 or 18 nodes, tables to 32 by joining and search, then joins and search. **Lemma 1 and Lemma 2 are not used** | 0 |
-| 42 to 64 | all (698,873,423 at 64) | [`sweep.cpp`](work_wide_A/sweep.cpp): a cut by U1 to U5 into good pieces; pairs without one go through the joins of all tables (`jn.cpp`, from 48 nodes on `jn64.cpp`) | 0 to 57 nodes; RUNNING: 58 to 64 |
+| 42 to 64 | all (698,873,423 at 64) | [`sweep.cpp`](work_wide_A/sweep.cpp): a cut by U1 to U5 into good pieces; pairs without one go through the joins of all tables (`jn.cpp`, from 48 nodes on `jn64.cpp`) | 0 |
 
 * The numbers of words agree with the writer's at every size compared (25, 28, 31, 39, 42 to 45, 50, 64). At 25, 28 and 31 nodes the numbers of allowed demands agree too, once his "excluded 44 / 52 / 44" are taken off (twice, as each stands for itself and its inside-out twin; that reading is mine).
+* Pairs that needed the joins of all tables, 42 to 64 nodes: falling from 2,296,612 at 42 to 37,234, 6,631, 28, 20, 13 at 60 to 64. Only 9 demands (at 42 nodes) were not met by joins; a search met them. From 58 nodes on nearly every such word needed pieces of more than 32 nodes.
+* **Exactly covered:** 31 to 41 nodes need no lemma. 42 to 64 nodes rest on Lemma 1 (with the repair) for the pairs that have a usable cut into good pieces.
 * Joined tables against complete lists, 12 to 17 nodes: nothing in the joins that is not in the lists.
 * *A fault of my own, found and removed:* `jn.cpp` keeps places in 32 bits, and a side can have 32 places from 48 nodes on. Its results from 48 on were thrown away and redone with 64 bits.
 * What is shared with the writer: the joining rule (Kotzig 1973, Lemma 5) and the list of tight shapes, which says what is asked.
