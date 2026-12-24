@@ -9,7 +9,7 @@
 
 ![in the class and not in the class](../../figures/catpos_wide.png)
 
-[The same-side theorem](THEOREM.md) is the case "no marked node on O" (condition 1 is then automatic). Now marked nodes may lie on both sides, and there may be any number of them on O, as long as they never pile up there.
+[The same-side theorem](THEOREM.md) (**Proved**, 24 Dec 2026) is the case "no marked node on O" (condition 1 is then automatic). Now marked nodes may lie on both sides, and there may be any number of them on O, as long as they never pile up there.
 
 **Corollary 1.** *Every node of T can get the number 0 in a graceful labelling (T is 0-rotatable).* A further case of Conjecture 2 of Luiz, Campos and Richter 2020.
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*

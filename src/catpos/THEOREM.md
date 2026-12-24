@@ -135,7 +135,7 @@ The Claim for n ≥ 96 follows by induction from the Claim for 31 ≤ n ≤ 95.
 | Jp for 20 to 61 nodes | [`base.cpp`](base.cpp): exact lists to 18 nodes, joining along every spine edge, direct search for what joining misses, found labellings back into the lists; pairs with a usable cut into two pieces already known to satisfy Jp are skipped ([log](tables/theorem_base.txt)) | **all allowed demands met for 31 to 61 nodes.** At 20 to 30 nodes some stay open; those pairs are not used as pieces |
 | the searched labellings | [`vcert.py`](vcert.py), written from the definition | 334,337 checked, 0 wrong |
 | 40 to 98 nodes: a usable cut into good pieces of ≥ 20 nodes? | [`sweep.cpp`](sweep.cpp), separate code ([log](tables/theorem_sweep.txt)) | same counts as `base.cpp` at 40 to 61; **every pair has one from 61 nodes on** |
-| second program for the base | [`cover.cpp`](cover.cpp): no joining, only direct search; each labelling checked from the definition before it counts; own code for demands and cuts ([log](tables/theorem_cover.txt)) | **20 to 33 nodes done, larger sizes still running.** One pair at 31 nodes (001010101010101010101, node 10) was left open by its search limit; a longer search of the same kind finds all 176 demands of that pair, checked by `vcert.py` |
+| second program for the base | [`cover.cpp`](cover.cpp): no joining, only direct search; each labelling checked from the definition before it counts; own code for demands and cuts ([log](tables/theorem_cover.txt)) | **20 to 34 nodes done, then stopped:** reader B's own unseeded search covers 31 to 61 nodes ([§6 there](../../notes/proofs/sameside_24dec.md)). One pair at 31 nodes (001010101010101010101, node 10) was left open by its search limit; a longer search of the same kind finds all 176 demands of that pair, checked by `vcert.py` |
 | 15 to 30 nodes: every place (without demands) | [`full.py`](full.py), one explicit labelling per word, node and place, checked by `vcert.py` | all found: 537,472 labellings at 15 to 30 nodes, 0 wrong. (At 14 nodes two requests were not found) |
 | referee A's own programs | [`work_sameside_A`](../../tools/meet/referee/work_sameside_A/): a second base program (started from the labellings above, each checked first), Lemma 1 literally on 165,011,684 demands, Lemma 2 for all sizes as a finite list | base 31 to 61: 0 open; 0 failures; a usable cut every time |
 | the cuts named in §4 | [`casecheck.py`](casecheck.py): the cut chosen as in the text, tested against U1–U5, all words with 18 to 24 letters, all v | 2,005,896 pairs, 0 failures |
@@ -146,7 +146,7 @@ So 31 to 95 nodes: direct to 60, then by usable cuts; from 96 on by Lemma 2.
 cd src/catpos; for p in base sweep cover request; do g++ -O3 -march=native -std=c++17 -fopenmp -o out/$p $p.cpp; done
 CERT=out/base.cert out/base 18 61 5 20 27 61 34           # about 1.5 hours; then: sort -u out/base.cert | python3 vcert.py
 out/sweep 40 98 20 5 < out/base.cert                      # about 45 minutes
-out/cover 20 61 5 4000 1                                  # some hours
+out/cover 20 34 5 4000 1                                  # some hours
 python3 full.py 14 30 | out/request 3000 4000 > out/full.cert; python3 vcert.py < out/full.cert
 python3 casecheck.py 18 24
 ```
