@@ -15,7 +15,7 @@
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 (Both follow as in [THEOREM.md](THEOREM.md).)
 
-**Status.** **Draft: the base run for 44 to 64 nodes is still going (§4), so the theorem is not yet complete.** The rest of the argument is written below: the step by hand, the existence of a cut and the base by computer. No referee has read it, so **not marked Proved**. Literature: the searches recorded in THEOREM.md found no statement on every place; no new search was made for this class, and nothing is claimed as new.
+**Status.** **Draft: the base run for 44 to 64 nodes is still going (§4), so the theorem is not yet complete.** The rest of the argument is written below: the step by hand, the existence of a cut and the base by computer. No referee has read it, so **not marked Proved**. Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every spine node; not held). No new search was made for this class, and nothing is claimed as new.
 
 **At 15 nodes** one place is missing: word 0101100110, spine node of step 8, place 3 of 0 … 6 (impossible, complete search). At 14 nodes 6 of 79 words miss a place.
 
