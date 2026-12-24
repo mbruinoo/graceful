@@ -6372,9 +6372,13 @@ Neither class contains the other, and from 21 nodes on no tree is in both (`src/
 **Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"
 for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos and Richter (Graphs Combin. 36,
 2020); these theorems settle it for the two classes. Not found in the 22 works of
-[`notes/library_check_23dec.md`](notes/library_check_23dec.md) (row 233). **Not opened:** Cahit 2002 (*On
-zero-rotatable small graceful trees: Caterpillars*); Makadia, Karavadiya, Kaneria 2019; Barrientos and Minion
-2017, 2019, 2020. No claim that either theorem is new. Neither is in Lean.
+[`notes/library_check_23dec.md`](notes/library_check_23dec.md) (row 233). **Classical, overlapping in one tree per size:** Chung and Hwang (Ars Combin. 11, 1981, 239–250) prove that in a
+caterpillar whose spine nodes all carry the same number t of leaves (the two spine ends one more) every node can
+get 0 in a graceful labelling; t = 1 is in the second class, so for that tree the corollary is theirs (row 241).
+**Read 24 Dec 2026, no overlap** (rows 237–240): Cahit 2002 (trees of diameter less than 5 only); Makadia,
+Karavadiya, Kaneria 2019 (defines *universal α-graceful*: every node gets 0 or the largest number in some
+α-labelling, which is what both theorems show for their classes); Barrientos and Minion 2017, 2018. **Not opened:**
+Barrientos and Minion 2019, 2020. No claim that either theorem is new. Neither is in Lean.
 
 **Open here.** Bare tails: the rule of [`src/catpos/TAIL.md`](src/catpos/TAIL.md) (insertion in a tail; tested,
 not refereed, row 231). **Observation:** with exactly one bare spine node on the other side every node still
