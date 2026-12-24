@@ -11,11 +11,11 @@
 
 [The same-side theorem](THEOREM.md) (**Proved**, 24 Dec 2026) is the case "no marked node on O" (condition 1 is then automatic). Now marked nodes may lie on both sides, and there may be any number of them on O, as long as they never pile up there.
 
-**Corollary 1.** *Every node of T can get the number 0 in a graceful labelling (T is 0-rotatable).* A further case of Conjecture 2 of Luiz, Campos and Richter 2020. For the tree with one leaf at every inner spine node and two at the ends of the inner path (one per even size) this is Chung and Hwang 1981 (**Classical**). In the word of Makadia, Karavadiya and Kaneria 2019, the trees of the class are *universal α-graceful*.
+**Corollary 1.** *Every node of T can get the number 0 in a graceful labelling (T is 0-rotatable).* A further case of Conjecture 2 of Luiz, Campos and Richter 2020. For the tree with one leaf at every inner spine node and two at the ends of the inner path (one per even size) this is Chung and Hwang 1981 (**Classical**), and their labellings are α-labellings in every case tried ([notes](../../notes/pdf_batch5_24dec.md)). In the word of Makadia, Karavadiya and Kaneria 2019, the trees of the class are *universal α-graceful*.
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 (Both follow as in [THEOREM.md](THEOREM.md).)
 
-**Status.** **The argument is complete, with a computer-checked base and a computer-checked Lemma 2, and waits for two readers; not marked Proved** (24 Dec 2026). By hand: joining two pieces (Lemma 1). By computer: that a cut always exists (Lemma 2, all sizes from 65 nodes on), the base from 31 to 64 nodes with nothing open (§4), and 16 to 30 nodes (§5). Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0 in graceful labellings; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
+**Status.** **The argument is complete, with a computer-checked base, and waits for two readers; not marked Proved** (24 Dec 2026). By hand: joining two pieces (Lemma 1). By hand from 104 nodes on, by computer for all sizes from 65: that a cut always exists (Lemma 2; [hand proof](LEMMA2.md), 24 Dec, not yet read by anyone else), the base from 31 to 64 nodes with nothing open (§4), and 16 to 30 nodes (§5). Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
 
 **At 15 nodes** one place is missing: word 0101100110, spine node of step 8, place 3 of 0 … 6 (impossible, complete search). At 14 nodes 6 of 79 words miss a place.
 
@@ -85,7 +85,7 @@ U3, U4, U5 can fail only if one of the pieces has almost no interior 0. Then the
 *Proof (finite check, two programs).* **(a) Without looking at the size of the pieces.** U1 to U5 depend only on the 16 letters around the balance point, on R_x − R_y there, and on these facts about the two far parts: the end letter, whether there is an interior 0, the surplus (#0 on O) − (#0 on E), and, if v is there, whether v is bare, whether there are other 0s, and whether it is tight. [`window.cpp`](window.cpp) runs through all combinations: 11,722 windows, 1,692,785,934 states, **none without a cut**, |R_x − R_y| ≤ 5 always. (Surpluses below −14 behave like −14.) The far parts have at least 3 letters for n ≥ 63: if there are at most 11 letters left of the balance point, R_x ≤ 11, R_y ≤ 13, and n ≤ 22 + 3·13 + 1 = 62.
 **(b) Small pieces.** J is available for pieces with at least 31 nodes, and for those of 18 to 30 nodes that are not on the list of §4. A piece with at most 30 nodes and |R_x − R_y| ≤ 5 leaves few possibilities; [`small.cpp`](small.cpp) writes that piece out in full (and 9 letters more), keeps the other side abstract, and asks for a cut with y ≥ 31 nodes: from 70 nodes on there always is one. For 65 to 69 nodes, 35,860 written-out beginnings are left; [`cuts.cpp`](cuts.cpp) goes through all their completions (7,453,116 words, 488,818,191 pairs): **none without a cut** ([log](tables/wide_65.txt)). ∎
 
-This is a computer check, not yet a hand proof; the hand proof for the same-side class (reader B, [`sameside_24dec.md`](../../notes/proofs/sameside_24dec.md)) shows what the cases look like.
+**From 104 nodes on there is now a proof by hand: [LEMMA2.md](LEMMA2.md)** (allowing |R_x − R_y| ≤ 8). With it the window check (a) is needed only for 65 to 103 nodes. The way of naming the four nearest cuts follows reader B's proof for the same-side class ([`sameside_24dec.md`](../../notes/proofs/sameside_24dec.md)).
 
 *Dead end, kept:* if 000 is allowed at an end of the word, the words 0 0 0 1 … (v = step 2) are the only ones without a cut, for all sizes. As trees they are 1 0 1 …, so nothing is lost by leaving them out.
 
@@ -108,5 +108,5 @@ This is a computer check, not yet a hand proof; the hand proof for the same-side
 ## 6. What is still to do
 
 * Two readers; a base program that is independent of `unify` / `mid` (both use reader B's [search routine](../../notes/proofs/check_sameside/search.h) for the last step).
-* A hand proof of Lemma 2.
+* A reader for the hand proof of Lemma 2 ([LEMMA2.md](LEMMA2.md)).
 * Surplus 2 with margin 6 is the next step of the same argument: only the base is missing. Condition 1 (three marked nodes in a row) is not used in §3 except through the tight shapes.

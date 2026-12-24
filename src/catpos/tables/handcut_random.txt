@@ -1,0 +1,54 @@
+letters 40-70 words 3100000 pairs 355387793: chosen cut not usable 0; largest |R_x - R_y| 8
+  E K1 r=1: e+1                       17780
+  E K1 r=1: e-1                      358322
+  E K1 r=1: e-2                       57877
+  E K1 r=1: right s+1                   372
+  E K1 r=2: e+1                       16452
+  E K1 r=2: e-2                      111309
+  E K1 r=2: right e+5                     1
+  E K1 r=2: right s+1                   147
+  E K2/K3: e-1                        22885
+  E K2/K3: e-2                       211961
+  E K2/K3: e-3                            2
+  E K3 near: right s+1                 3299
+  E K3 near: right s+2                   67
+  E K4: e-2                           33031
+  E3 11: s-3                             13
+  E3 13/23/33: s-3                     2562
+  E3 31: right s+2                     2142
+  E3 31: s-3                            108
+  E3 32: right s+2                     1307
+  E3 i: right s+1                     15992
+  E3 i: s-2                         1298921
+  E3 ii: right s+1                      807
+  E3 ii: right s+2                   779216
+  E3 ii: right s+4                       81
+  E3 iii: s-2                          1332
+  E3 iii: s-3                        473543
+  E3 iii: s-5                           250
+  E: e                            183694148
+  O K1: e-2                          558267
+  O K2: e-1                          435891
+  O K3: e-1                           11680
+  O K4: e-1                           32787
+  O K4: e-2                             130
+  O2 K1: s-4                           7647
+  O2 K2: right s+1                     6061
+  O2 K2: s-3                           1291
+  O2 K3 b: right s+2                      1
+  O2 K3 b: s-3                         1306
+  O2 K3: right s+1                     6251
+  O2 K3: right s+2                     1304
+  O2 K3: s-3                            259
+  O2: s-2                           2202106
+  O3 11: s-3                             17
+  O3 23: s-3                             71
+  O3 32: right s+2                       67
+  O3 i: right s+1                     16489
+  O3 i: s-2                         1452043
+  O3 ii: right s+1                      320
+  O3 ii: right s+2                  1109109
+  O3 iii: s-2                           668
+  O3 iii: s-3                        699251
+  O3 iii: s-5                           145
+  O: e                            161740705
