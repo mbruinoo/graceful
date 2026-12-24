@@ -20,3 +20,4 @@ for n in (28,29,30):
 import collections
 print(sorted(collections.Counter(o[0] for o in out).items()))
 open('bad_18_30.txt','w').write(''.join(f'BAD {n} {w} {v}\n' for n,w,v in out))
+# after mkbad.py: the pair 1010101010101010 node 15 (24 nodes) is taken off by hand; its two open demands are met in settled_extra.txt
