@@ -10,7 +10,7 @@
 | Lemma 2 for all sizes, window check | **holds**: own program, no state without a cut; the reduction to finitely many cases is argued completely (§3) |
 | Lemma 2, small pieces, 65 nodes on | **holds**: own program, 65 to 106 nodes, 0 pairs left (§3) |
 | [`LEMMA2.md`](../../../src/catpos/LEMMA2.md), hand proof for n ≥ 104 | **holds**; one harmless slip (§3a) |
-| Base 31 to 64 nodes | **holds**: own programs, no seeds, 0 open to 49 nodes; RUNNING: 50 to 64 (§4) |
+| Base 31 to 64 nodes | **holds**: own programs, no seeds, 0 open to 57 nodes; RUNNING: 58 to 64 (§4) |
 | 16 to 30 nodes | **holds**: own plain search, nothing missing but the parity exception |
 | The class as worded and as coded | **the same** (§5) |
 
@@ -25,7 +25,7 @@ Right as written: the turn to t ≥ R_x (U1); d ≤ Q_y − 6 ≤ P_x − 1, and
 
 *Wording.* (a) "The mirror image holds too" needs v at a step ≤ c − 1. (b) In U5 "tight" must mean the shape alone, without looking at the wish; the proof uses it so.
 
-**Literal test** ([`lem1.cpp`](work_wide_A/lem1.cpp)): for every usable cut and every allowed demand, is there a parity (turned inside out or not) for which both smaller demands are allowed at every depth y may return? Random samples of words at 28, 30, 32, 34, 36, 38, 40 nodes (between 1 in 20 and 1 in 400): 530,955 cuts, 156,570,740 demands, 0 failures.
+**Literal test** ([`lem1.cpp`](work_wide_A/lem1.cpp)): for every usable cut and every allowed demand, is there a parity (turned inside out or not) for which both smaller demands are allowed at every depth y may return? Random samples of words at 28, 30, 32, 34, 36, 38, 40 nodes (between 1 in 20 and 1 in 400): 530,955 cuts, 144,570,944 demands, 0 failures.
 
 ## 2. Tight shapes and excluded demands
 
@@ -47,7 +47,7 @@ No excluded demand was ever met by a labelling, in any program (each one stops t
 
 I compared this reduced rule with the literal rule on 100,000 random words of 65 to about 120 nodes (9,793,874 pairs, 176,289,732 comparisons): 0 differences, and no state outside the list.
 
-**Small pieces** ([`pre.cpp`](work_wide_A/pre.cpp)). If the cut of the window check is into two pieces of at least 31 nodes, there is nothing to do. Otherwise one piece has at most 30 nodes; mirrored, it is the left one. The program reads the word from the left, letter by letter, for every pair of side sizes, and lets a cut count only if what is already read proves it good. A piece is good with at least 31 nodes, or with 18 to 30 nodes and not on *my own* list of unsettled pairs (26,160 pairs, longer than the writer's).
+**Small pieces** ([`pre.cpp`](work_wide_A/pre.cpp)). If the cut of the window check is into two pieces of at least 31 nodes, there is nothing to do. Otherwise one piece has at most 30 nodes; mirrored, it is the left one. The program reads the word from the left, letter by letter, for every pair of side sizes, and lets a cut count only if what is already read proves it good. A piece is good with at least 31 nodes, or with 18 to 30 nodes and not on *my own* list of unsettled pairs (26,160 pairs, longer than the writer's; in the scratch store as `wide_refA/bad_18_30.txt.gz`).
 **65 to 106 nodes: 0 pairs without a good cut.** From 93 nodes on no small piece occurs, and by the count of LEMMA2.md none can from 104 on.
 *One thin spot.* In a first run 27, 28 and 21 pairs were left at 65, 66 and 67 nodes. All hung on one piece, 1010101010101010 (24 nodes) asked at its last spine node. Its two open demands are met by the labellings in [`settled_extra.txt`](work_wide_A/settled_extra.txt); with that pair settled a clean rerun leaves 0. Reader B may want to print these two.
 
@@ -67,7 +67,7 @@ No labelling, table or list of the writer was used. Every labelling found by sea
 | 16 to 30 (places only) | all trees of the class | [`lead.cpp`](work_wide_A/lead.cpp), [`inclass.cpp`](work_wide_A/inclass.cpp): plain search, no joining | 0 |
 | 31 | all 19,911 | [`base.cpp`](work_wide_A/base.cpp): **search only, no joining**: 143,412,320 demands; 26 needed a longer search | 0 |
 | 32 to 41 | all (483,054 at 41) | [`tab.cpp`](work_wide_A/tab.cpp) / `jn.cpp`: complete lists to 17 or 18 nodes, tables to 32 by joining and search, then joins and search. **Lemma 1 and Lemma 2 are not used** | 0 |
-| 42 to 64 | all (698,873,423 at 64) | [`sweep.cpp`](work_wide_A/sweep.cpp): a cut by U1 to U5 into good pieces; pairs without one go through the joins of all tables (`jn.cpp`, from 48 nodes on `jn64.cpp`) | 0 to 49 nodes; RUNNING: 50 to 64 |
+| 42 to 64 | all (698,873,423 at 64) | [`sweep.cpp`](work_wide_A/sweep.cpp): a cut by U1 to U5 into good pieces; pairs without one go through the joins of all tables (`jn.cpp`, from 48 nodes on `jn64.cpp`) | 0 to 57 nodes; RUNNING: 58 to 64 |
 
 * The numbers of words agree with the writer's at every size compared (25, 28, 31, 39, 42 to 45, 50, 64). At 25, 28 and 31 nodes the numbers of allowed demands agree too, once his "excluded 44 / 52 / 44" are taken off (twice, as each stands for itself and its inside-out twin; that reading is mine).
 * Joined tables against complete lists, 12 to 17 nodes: nothing in the joins that is not in the lists.
