@@ -13,3 +13,4 @@ n=30 words up to mirror image 545 pairs 16350: with a cut 0; allowed demands of 
 n=31 words up to mirror image 656 pairs 20336: with a cut 0; allowed demands of the rest 4804680, labellings 166343 (each also inside out), wrong 0, pairs not covered 1
 n=32 words up to mirror image 809 pairs 25888: with a cut 0; allowed demands of the rest 6329992, labellings 207111 (each also inside out), wrong 0, pairs not covered 0
 n=33 words up to mirror image 974 pairs 32142: with a cut 0; allowed demands of the rest 8124902, labellings 250243 (each also inside out), wrong 0, pairs not covered 0
+n=34 words up to mirror image 1202 pairs 40868: with a cut 0; allowed demands of the rest 10666084, labellings 314350 (each also inside out), wrong 0, pairs not covered 0
