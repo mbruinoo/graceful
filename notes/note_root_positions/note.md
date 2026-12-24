@@ -136,7 +136,7 @@ For k > 0 we did not find the bound in the literature we could read (light searc
 
 From here on all degrees are at most 3 and v has degree 1 or 2. Let **Bal(v)** be the set of positions that *balance allows*: those t for which the two classes can be given positions with p(v) = t and Σ(deg−1)x = 0. Always D(v) ⊆ Bal(v). How far is this from equality?
 
-**Lemma 4 (Proved) [Lean].** *Let v be a leaf with neighbour c, n ≥ 2. Then 0 ∈ D_T(v) if and only if 0 ∈ D_{T−v}(c).*
+**Lemma 4 (Proved) [Lean].** *Let v be a leaf with neighbour c, n ≥ 2. Then 0 ∈ D_T(v) if and only if 0 ∈ D_{T−v}(c).* *Credit:* for graceful labellings the statement is printed in Van Bussel 2004 (p. 194), his thesis (2000, pp. 100, 134–135) and Arnold and Vitor 2026 (Theorem 4.2); the form with places in an α-labelling is not in the 22 works read.
 
 *Proof.* If p(v) = 0, the edge with sum 0 joins the two vertices of position 0, so it is vc and p(c) = 0. Delete v and lower all positions in its class by 1. All other sums drop by 1 and become 0, …, n−3. The converse is the joining rule with X = {v}. ∎
 
@@ -154,7 +154,7 @@ So a leaf v whose neighbour cannot take position 0 in T−v misses both end posi
 
 **Proposition 5 (Proved).** *Here Bal(v) = {0, 2, 4, 6, 8, 10, 12} and D(v) = {0, 4, 6, 8, 12}.*
 
-**Lemma 6 (Proved).** *In an α-labelling of a tree on n ≥ 2 vertices let the positions 0, …, k−1 of one class be held by leaves, where k is less than the size of that class. Then the vertex at position 0 of the other class is adjacent to the vertices at positions 0, …, k.*
+**Lemma 6 (Proved).** *In an α-labelling of a tree on n ≥ 2 vertices let the positions 0, …, k−1 of one class be held by leaves, where k is less than the size of that class. Then the vertex at position 0 of the other class is adjacent to the vertices at positions 0, …, k.* *Credit:* the case k = 2 is inside the proof of Lemma 3.1 of Huang, Kotzig and Rosa 1982 (p. 36).
 
 *Proof.* We show for s = 0, …, k that the edge with sum s joins position s of the first class to position 0 of the other. For s = 0 this is clear. Let it hold below s. The edge with sum s has its end in the first class at some position i ≤ s. If i < s, that vertex is a leaf whose only edge has sum i ≠ s. So i = s. ∎
 
