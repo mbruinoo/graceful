@@ -4,12 +4,12 @@
 1. **The exact sum is not what is missing for Conjecture H.** Every α-labelling has Δ = 0, so "which Δ occur" has one answer. Read as "which exact places can the two ends have together", in words without 0 0 0 the exact sum excludes nothing beyond the mod 2 rule (**Observation**, §1).
 2. **A demand that passes a cut without looking at the sides** (§2). Carry only this:
 
-> **Statement A.** One end of the inner path stands on place 0 or 1; the other end can stand on *any* place q ≥ λ(n) of its side, with λ(n) = 7⌊n/24⌋ − 3 (4 up to 47 nodes, 11 up to 71, 18 up to 95, about 0.29 n in the long run). Left out: demands with the wrong parity (mod 2 rule, forced runs at an end).
+> **Statement A.** One end of the inner path stands on place 0 or 1; the other end can stand on *any* place q ≥ λ(n) of its side, with λ(n) = 7⌊n/24⌋ − 3 (4 up to 47 nodes, 11 up to 71, 18 up to 95, about 0.29 n in the long run). Words: no three bare inner nodes in a row (the path of 24 nodes misses p = 0, q = 4 to 10). Left out: demands excluded by the parity rule of §3.
 
-   Cut where the count on q's side reaches q. The threshold λ + 3 adds up over the cut, and the surplus never enters. **Argued here for n ≥ 83 given 24 to 82 nodes, except for a short list of parity cases (§3); not refereed; the base is not checked.**
+   Cut where the count on q's side reaches q. The threshold λ + 3 adds up over the cut, and the surplus never enters. **Argued here for n ≥ 83 given 24 to 82 nodes, and with the parity cases T1 to T4 of §3; referee A: the Lemma stands with repairs; the parity cases are not refereed; the base from 28 to 82 nodes is not checked.**
 3. **A seems to be enough for Conjecture H** (§4): with A for the middle piece and "an end takes every place, the rest free" for the outer pieces, all but 58 of 955,102 pairs (node, place) in 120 random words of 100 to 150 nodes are reached (**Observation**, conditional on A and on the statement for ends).
 
-So Conjecture H now has a proof plan. Missing: the base to 82 nodes, the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
+So Conjecture H now has a proof plan. Missing: the base from 28 to 82 nodes, a reader for the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
 
 ![one end on 0, the other on 3, 4 and 6, and the cut](../../figures/sum_statement.png)
 
@@ -64,7 +64,7 @@ Words = [caterpillars](../../GLOSSARY.md#caterpillar) with at most 3 edges per n
 
 Notation of [`wide_24dec.md`](../../notes/proofs/wide_24dec.md): w = x|y, z last spine node of x, u first of y, joined when (place of u) = (depth of z) = d, x on the lower places. G = side of the last spine node and its size, H the other side; G_x = nodes of x on G. A stretch of m nodes has at least (m − 1)/3 on each side, at most (2m + 1)/3.
 
-**Lemma.** *Let n ≥ 83 and let A hold for 24 to n − 1 nodes. Let p ∈ {0, 1} and λ(n) ≤ q ≤ G − 1. Then some cut gives two demands of the form A for the pieces, each with two consecutive values of d to choose from.*
+**Lemma** (referee A: [stands with repairs](../../tools/meet/referee/sum_A.md), made here). *Words without 0 0 0. Let n ≥ 83 and let A hold for 24 to n − 1 nodes. Let p ∈ {0, 1} and λ(n) ≤ q ≤ G − 1. Then some cut gives two demands of the form A for the pieces, each with two consecutive values of d to choose from.*
 
 *Proof.* Run through the steps on side G. There G_x grows by 1 or 2 each time, so at one of them G_x = q − 1 or q. Cut after it: z is on G, u on H.
 
@@ -80,12 +80,15 @@ Notation of [`wide_24dec.md`](../../notes/proofs/wide_24dec.md): w = x|y, z last
 
 **Carried out:** [`axisbuild.cpp`](axisbuild.cpp) makes this cut in 80 random words of 84 and 90 nodes (random p, q), labels both pieces by search, joins them and tests the result from the definition: 76 built, 0 wrong, 4 not built (search limit or no fitting cut).
 
-**Parity: the gap.** If each piece has a bare inner node whose place is not forced, no demand is excluded and the Lemma is all that is needed. If only one piece has none and its cut node has a leaf, one of the two values of d is right. If both have none, their sums add up and the right d for x is right for y (as in `wide_24dec.md`, §3). Not settled by hand:
-* **T1** x = 1 1 … 1 0 and p = 1 (the only two-neighbour node of x would be on an odd place);
-* **T2** y = 0 1 … 1 1 and c = 1 (the same from the other end);
-* **T3** a run 0 0 at an end of w next to leafed nodes only, with its end node on an extreme place in one of the pieces.
+**The parity rule** ([referee A](../../tools/meet/referee/sum_A.md), §2). A *two-node* is a node with exactly two neighbours: a bare inner node, or an end with a leaf. Its place is *known* if it is an end, or if it is next to a bare end that stands on an extreme place (then it is forced onto the same extreme of its side). A demand is **excluded** if every two-node is known and (number of two-nodes on odd places) + (A − 1)(B − 1) is odd, A and B the sizes of the sides. The rule agrees with complete search at 18, 20 and 22 to 27 nodes: every demand of A not excluded is met.
 
-A neighbouring cut usually helps. The word 1¹⁹ 0 1²² with p = 1, q = 20 (83 nodes) is a case where T1 and T2 block the only two cuts; it needs another argument. All 3 losses at 73 to 88 nodes are words of this kind, 1^a 0 1^b.
+**Where parity bites.** If only one piece is without an unknown two-node and its cut node has a leaf, one of the two values of d is right. If neither piece has one, their sums add up and the right d for x is right for y. The rest:
+* **T1** x = 1 1 … 1 0 and p = 1 (the only two-node of x is on an odd place);
+* **T2** y = 0 1 … 1 1 with the last node on an odd place of y (c = 1 in Case 1, any odd q − G_x in Case 2);
+* **T3** y = 1 … 1 0 0 with c = 0: a node is forced in y and not in w;
+* **T4** (found by the referee) a run 0 0 at the cut in Case 2, where d = 0 forces a node: 1¹¹ 0 0 1²⁹ 0, p = 1, q = 30, 83 nodes.
+
+**All four are harmless**, argued by hand twice, independently, and not yet refereed: referee A, §4, and [SUM_PARITY.md](SUM_PARITY.md). A cut one to three steps away works, except for 1^a 0 1^b with p = 1, q = a + 1, b even. There T1 and T2 block the only two cuts (1¹⁹ 0 1²², q = 20, 83 nodes), and a cut that leaves the last node on place 2 works.
 
 ## 4. From A to every place of every node
 
@@ -107,8 +110,8 @@ Assumed: A, and "an end spine node takes every place, parity exception aside" fo
 
 ## 5. What is still to do
 
-1. **Base of A, 24 to 82 nodes.** Up to 47 nodes there are 1.6 · 10⁸ words; joins with small exact tables should settle most demands. From 48 on listing words is out of reach (10⁹ at 55 nodes). There only q from 11 to 17 is hard, which concerns the first 35 nodes or so of the word: a window check in the manner of `window.cpp` is the natural try.
-2. T1 to T3: closed by hand in [SUM_PARITY.md](SUM_PARITY.md) (argued, not refereed).
+1. **Base of A, 28 to 82 nodes.** Up to 47 nodes there are 1.6 · 10⁸ words; joins with small exact tables should settle most demands. From 48 on listing words is out of reach (10⁹ at 55 nodes). There only q from 11 to 17 is hard, which concerns the first 35 nodes or so of the word: a window check in the manner of `window.cpp` is the natural try.
+2. T1 to T3: and T4: closed by hand, twice, not refereed (§3).
 3. §4 by hand.
 4. Three bare nodes in a row: not touched. The Lemma never uses "no 0 0 0"; the base does.
 

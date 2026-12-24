@@ -2,6 +2,8 @@
 
 24 Dec 2026. Follow-up to [SUM.md](SUM.md) §3, whose Lemma left parity aside.
 
+**Correction, same day.** [Referee A](../../tools/meet/referee/sum_A.md) settled the same cases in parallel, by the same key cut, and found that this page's list is incomplete. T2 blocks every *odd* place of the last node in Case 2, and there is a fourth case, **T4**: a run 0 0 at the cut in Case 2 (1^11 0 0 1^29 0, p = 1, q = 30). Both are cured by moving the cut 1 to 3 steps to the right, past the bare nodes. Read §1 and the Case 2 paragraph below with that in mind; the referee's §4 is the fuller version.
+
 **Result.** None of the three is fatal. T1, T2 and T3 can each be avoided by moving the cut one or two steps, with one exception: where T1 and T2 meet, in the family **F**: `1^(q-1) 0 1^b`, b even, first node on 1, last node on q. One cut into Statement A never reaches F; two extra statements about words with at most one bare spine node do. So parity costs Statement A nothing beyond its base.
 
 | Claim | Status |
@@ -30,7 +32,7 @@
 
 ## 1. What they are
 
-The Lemma cuts after a step k on side G with c ∈ {0,1} and offers two consecutive values of d. If only one piece is known and its cut node has a leaf, D changes by 1 between them, so one is right. If both are known and nothing is forced in a piece that is not forced in the whole word, D(x) + D(y) = D(w) = 0 and one d suits both. Three cases remain.
+The Lemma cuts after a step k on side G with c ∈ {0,1} and offers two consecutive values of d. If only one piece is known and its cut node has a leaf, D changes by 1 between them, so one is right. If both are known and nothing is forced in a piece that is not forced in the whole word, D(x) + D(y) = D(w) = 0 and one d suits both. Three cases remain in Case 1 (a fourth in Case 2, see the correction).
 
 **T1.** x = 1^(k−1) 0 with p = 1. The cut is just after the first bare node. In x that node has one neighbour, so the only two-neighbour node of x is its first, on the odd place 1. D(x) = 1 for every d.
 
