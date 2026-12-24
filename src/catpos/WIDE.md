@@ -15,7 +15,7 @@
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 (Both follow as in [THEOREM.md](THEOREM.md).)
 
-**Status.** **Draft: the base run is at 55 of 64 nodes, nothing open so far (§4), so the theorem is not yet complete.** The rest of the argument is written below: the step by hand, the existence of a cut and the base by computer. No referee has read it, so **not marked Proved**. Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0 in graceful labellings; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
+**Status.** **The argument is complete, with a computer-checked base and a computer-checked Lemma 2, and waits for two readers; not marked Proved** (24 Dec 2026). By hand: joining two pieces (Lemma 1). By computer: that a cut always exists (Lemma 2, all sizes from 65 nodes on), the base from 31 to 64 nodes with nothing open (§4), and 16 to 30 nodes (§5). Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0 in graceful labellings; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
 
 **At 15 nodes** one place is missing: word 0101100110, spine node of step 8, place 3 of 0 … 6 (impossible, complete search). At 14 nodes 6 of 79 words miss a place.
 
@@ -95,8 +95,7 @@ This is a computer check, not yet a hand proof; the hand proof for the same-side
 |---|---|---|
 | 16 to 24 | [`unify.cpp`](unify.cpp), tables to 15 nodes, one join, search | only a list of the pairs not settled |
 | 25 to 34 | the same, tables to 24 nodes | pairs not settled: 538, 209, 114, 46, 10, 9 at 25 to 30 nodes, **0 at 31 to 34** (at 34: 66,463 words, 581,224,772 demands) |
-| 35 to 43 | [`cuts.cpp`](cuts.cpp) (pairs with a cut by U1–U5), then [`mid.cpp`](mid.cpp) (demand by demand through every cut, then search); [`wide_base.sh`](wide_base.sh) | **0 open** (5 and 8 pairs at 37 and 38 nodes needed a longer search) |
-| 44 to 64 | the same | running |
+| 35 to 64 | [`cuts.cpp`](cuts.cpp) (pairs with a cut by U1–U5), then [`mid.cpp`](mid.cpp) (demand by demand through every cut, then search); [`wide_base.sh`](wide_base.sh) | **0 open** at every size (5 and 8 pairs at 37 and 38 nodes needed a longer search). At 64 nodes: 698,873,423 words, all but 14 pairs have a cut by U1–U5, and those 14 are met demand by demand ([cuts](tables/wide_cuts.txt), [the rest](tables/wide_mid.txt)). Search is needed up to 58 nodes; from 59 on cuts alone are enough |
 
 "Not settled" means impossible or not found; these pairs form the list of §3 and are never used. The runs to 38 nodes also allow 000 at the ends. Every labelling found by search is checked from the definition when it is found.
 

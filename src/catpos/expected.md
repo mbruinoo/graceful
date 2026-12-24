@@ -43,3 +43,5 @@ Result: 31 to 34 nodes, 0 open (n = 25 to 30: 538, 209, 114, 46, 10, 9 pairs not
 17. **Base above 34 nodes** (`cuts.cpp`, `mid.cpp`, `wide_base.sh`), expected: nothing open; from about 57 nodes on every pair has a simple cut. Samples of 1500 left-over words at 35, 38, 41, 44, 47 nodes: nothing open.
 
 18. **All sizes** (`window.cpp`, `small.cpp`): expected a cut always; found: always, except for words 0 0 0 1 … with v at step 2 (same trees as 1 0 1 …). Left out by the rule "no 000". From 65 nodes on no word is left, so the base is 31 to 64 nodes. Places without wishes, 16 to 30 nodes: nothing missing.
+
+Result of 17 (24 Dec, 07:47 UTC): 35 to 64 nodes, 0 open, as expected; search needed up to 58 nodes, only cuts from 59 on (expected: 57).
