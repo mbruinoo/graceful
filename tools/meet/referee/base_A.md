@@ -1,7 +1,5 @@
 # Referee A: the base and the cut lemma of BASE.md (Statement A′)
 
-> **Interim.** Runs still going when this was committed: the full walk is finished to about 365 of 400 nodes, the Case 2 walk to 569 of 950. Read those two bounds below as targets until this note is removed.
-
 **Verdict: stands with these repairs.** A second, separate program gives the same base: every word without 0 0 0 at 28 to 107 nodes, every place from μ(n) = ⌊8n/25⌋ − 3 on, nothing open. The same program run on, parity included, closes every demand at 108 to 400 nodes and every Case 2 demand at 401 to 950. The hand part is right with two small corrections (§3, §4), neither of them fatal. No counterexample.
 
 A′ is not **Proved**: under the rule, reader B still has to write the clean proof, and family F and the parity moves are hand arguments that only the two of us have compared. Conjecture H stays a **Conjecture**.
@@ -35,8 +33,8 @@ Programs: [`base_A/`](base_A/). They were finished before I opened any program o
 ## 2. The reduction to beginnings, tested directly
 
 [`direct.cpp`](base_A/direct.cpp) does not walk: it takes a full word and tries every cut on it.
-* *All words:* 28 to 36 nodes (2,252,235 words, 44.0 million allowed demands). At 28 to 34 nodes the demands without a cut are the 540 of my list, word for word; at 35 and 36 there are none, as the walk says.
-* *Random full words,* 44 to 107 nodes: 60,000 words, 701,974 demands, 5 without a cut, all in F.
+* *All words:* 28 to 37 nodes (3,335,539 words, 67.0 million allowed demands). The 1,536 demands without a cut are exactly those of my list, word for word.
+* *Random full words,* 44 to 107 nodes: 1,500,000 words, 17,548,365 demands, 134 without a cut, all in F.
 
 *Why it holds:* a beginning enters a cut only through the places it allows, and beyond the tables these depend on its sizes, on parity, and on nothing else. A piece with a bare inner step not beside a bare end is never excluded. The other endings are (–, 0, 00) 1^j (–, 0, 00), at most nine for each size, and are followed one by one.
 
