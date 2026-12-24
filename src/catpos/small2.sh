@@ -3,4 +3,5 @@
 S=../../notes/proofs/check_wide; D=out/b2; mkdir -p $D
 sed 's/if(best<=1)return true;/if(best<=2)return true;/' $S/wide.h > $D/wide.h; cmp -s $S/wide.h $D/wide.h && { echo "class not changed"; exit 1; }
 cp $S/places.cpp $D/; g++ -O3 -march=native -std=c++17 -fopenmp -o $D/places $D/places.cpp || exit 1
+cp $S/base.cpp $D/; g++ -O3 -march=native -std=c++17 -fopenmp -o $D/base $D/base.cpp || exit 1  # every wish, by search alone: used by wide2_tail.sh for the pairs still open
 for n in $(seq $1 $2); do $D/places $n; done
