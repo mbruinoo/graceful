@@ -11,7 +11,7 @@
 
 **Corollary 2.** *Take two such trees and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 
-**Verdict: still open.** The hand part (§§1 to 5) is complete and checked. The computed part for 32 to 48 and 65 to 97 nodes was still running when this version was saved.
+**Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base: 16 to 97 nodes by program, from 98 nodes on by hand (§§3 to 5). No case of the hand part rests on a program. For every size in the computed part there are three separate programs, by the writer, referee A and me (table in §6); I ran only mine. Not a claim that the result is new.
 
 ![where the tree is cut](../../figures/wide_cuts.png)
 
@@ -304,7 +304,41 @@ Everything here is finite and was run by my own programs, written from the text 
 
 | nodes | pairs without a cut by U1–U5 into good pieces | demands not met through a cut | labellings by search | open |
 |---|---|---|---|---|
-| (running) | | | | |
+| 32 | (all 879,040 pairs) | 52,141,132 | 3,934,587 | 0 |
+| 33 | (all 1,246,509 pairs) | 41,564,636 | 3,795,329 | 0 |
+| 34 | (all 1,769,938 pairs) | 31,388,382 | 3,395,203 | 0 |
+| 35 | (all 2,504,530 pairs) | 22,847,644 | 2,855,284 | 0 |
+| 36 | (all 3,546,108 pairs) | 16,288,692 | 2,355,646 | 0 |
+| 37 | (all 5,009,208 pairs) | 11,580,704 | 1,867,678 | 0 |
+| 38 | (all 7,076,322 pairs) | 8,382,162 | 1,510,112 | 0 |
+| 39 | (all 9,977,253 pairs) | 6,099,456 | 1,176,168 | 0 |
+| 40 | (all 14,067,760 pairs) | 4,578,290 | 974,720 | 0 |
+| 41 | 2,109,129 | 3,514,410 | 770,606 | 0 |
+| 42 | 1,796,632 | 2,617,348 | 599,772 | 0 |
+| 43 | 1,530,137 | 1,844,040 | 425,976 | 0 |
+| 44 | 1,413,409 | 1,396,264 | 351,571 | 0 |
+| 45 | 1,363,087 | 1,217,610 | 296,064 | 0 |
+| 46 | 1,242,119 | 1,246,962 | 320,888 | 0 |
+| 47 | 1,100,122 | 1,327,782 | 297,799 | 0 |
+| 48 | 953,873 | 1,293,084 | 308,928 | 0 |
+| 49 | 800,085 | 1,084,088 | 234,534 | 0 |
+| 50 | 618,928 | 756,556 | 188,782 | 0 |
+| 51 | 486,744 | 423,232 | 92,695 | 0 |
+| 52 | 418,648 | 162,148 | 43,698 | 0 |
+| 53 | 391,366 | 31,576 | 6,297 | 0 |
+| 54 | 383,902 | 184 | 41 | 0 |
+| 55 | 358,097 | 0 | 0 | 0 |
+| 56 | 300,062 | 80 | 21 | 0 |
+| 57 | 223,425 | 0 | 0 | 0 |
+| 58 | 153,619 | 0 | 0 | 0 |
+| 59 | 87,805 | 0 | 0 | 0 |
+| 60 | 33,203 | 0 | 0 | 0 |
+| 61 | 5,972 | 0 | 0 | 0 |
+| 62 | 27 | 0 | 0 | 0 |
+| 63 | 20 | 0 | 0 | 0 |
+| 64 | 13 | 0 | 0 | 0 |
+| 65 to 84, each | 0 | | | 0 |
+| 85 to 97, each | 0 (short mode) | | | 0 |
 
 **The seams.** 30 | 31: §2 carries the theorem from 31 on, `places.cpp` to 30. 31 | 32: pieces of 31 nodes are used from 45 nodes on, so their base is needed and done. 64 | 65: the same program on both sides. 84 | 85: from here on Lemma 2 is used; the short mode was also run at 65 to 84. 97 | 98: 4.6 needs n ≥ 98, the short mode reaches 97.
 
