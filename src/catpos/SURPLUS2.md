@@ -7,7 +7,7 @@
 
 *Then for every node v and every place t of the side of v there is an α-labelling of T with v on place t, with one exception: if v is the only node of T with exactly two neighbours, v takes exactly the places 0, 2, 4, … of its side.*
 
-**Status (24 Dec 2026): not proved yet.** The argument is written; the computed part is running (45 to 65 nodes missing), and no reader has seen it. Until then the statement is a **Conjecture**.
+**Status (24 Dec 2026): not proved yet.** The argument is written; the computed part is running (50 to 65 nodes missing), and no reader has seen it. Until then the statement is a **Conjecture**.
 
 It widens [Theorem U](../../notes/proofs/wide_24dec.md) (**Proved**), where the 2 is a 1. So every node of such a tree can get the number 0 in a graceful labelling, and any two such trees, joined by an edge between any two of their nodes, have an α-labelling (same proofs as Corollaries 1 and 2 there).
 
@@ -112,8 +112,8 @@ Every branch that is new in the text occurs. Five branches of my first draft nev
 |---|---|---|
 | 16 to 30 | every node on every place, by search alone ([`small2.sh`](small2.sh): reader B's program with the class widened) | nothing missing except the parity exception ([log](tables/small2.txt)) |
 | 31 to 33 | every wish ([`unify.cpp`](unify.cpp)) | 0 open (two pairs at 33 needed the longer search) ([log](tables/wide2_unify.txt)) |
-| 34 to 44 | every wish, for the words that a cut does not settle ([`mid.cpp`](mid.cpp)) | 0 open (45 pairs at 38 to 44 needed the longer search) ([log](tables/wide2_mid.txt), [44](tables/wide2_tail43.txt)) |
-| 45 to 65 | the same ([`wide2_tail.sh`](wide2_tail.sh)) | **running** |
+| 34 to 49 | every wish, for the words that a cut does not settle ([`mid.cpp`](mid.cpp)) | 0 open (45 pairs at 38 to 44 and 71 at 45 to 49 needed a longer search; for one at 48 and one at 49 that was reader B's search) ([log](tables/wide2_mid.txt), [43 up](tables/wide2_tail43.txt)) |
+| 50 to 65 | the same ([`wide2_tail.sh`](wide2_tail.sh)) | **running** |
 | 66 to 97 | there is a cut into two good pieces ([`fill.cpp`](fill.cpp), [`smallb.cpp`](smallb.cpp), [`window.cpp`](window.cpp)) | always ([rest](tables/wide2_tail.txt), [window](tables/wide2_window.txt)) |
 
 At 15 nodes one place is impossible (0101100110, spine node of step 8, place 3 of 0 … 6; the same as for Theorem U), so 16 is the right start here too.
