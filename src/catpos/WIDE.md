@@ -15,7 +15,7 @@
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 (Both follow as in [THEOREM.md](THEOREM.md).)
 
-**Status.** **The argument is complete, with a computer-checked base, and waits for two readers; not marked Proved** (24 Dec 2026). By hand: joining two pieces (Lemma 1). By hand from 104 nodes on, by computer for all sizes from 65: that a cut always exists (Lemma 2; [hand proof](LEMMA2.md), 24 Dec, not yet read by anyone else), the base from 31 to 64 nodes with nothing open (§4), and 16 to 30 nodes (§5). Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
+**Status.** **The argument is complete, with a computer-checked base, and referee A lets it stand ([report](../../tools/meet/referee/wide_A.md), own programs for Lemma 2 and the base 31 to 64); reader B is at work, so it is not marked Proved yet** (24 Dec 2026). By hand: joining two pieces (Lemma 1). By hand from 104 nodes on, by computer for all sizes from 65: that a cut always exists (Lemma 2; [hand proof](LEMMA2.md), 24 Dec, not yet read by anyone else), the base from 31 to 64 nodes with nothing open (§4), and 16 to 30 nodes (§5). Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
 
 **At 15 nodes** one place is missing: word 0101100110, spine node of step 8, place 3 of 0 … 6 (impossible, complete search). At 14 nodes 6 of 79 words miss a place.
 
@@ -65,7 +65,7 @@ Two remarks. (i) In shape B with b = 0 nothing is excluded: the zigzag labelling
 * **U2** Q_y − P_x ≤ 5; or = 6, if x and y are both free and (y, v) is not tight.
 * **U3** x is free, or z has a leaf, or the first letter is 0.
 * **U4** y is free, or u has a leaf, or the last letter is 0 and v is not an interior 0.
-* **U5** (x, z) is not tight, except shape B with first letter 0. (y, v) is not tight at the end of u. If (y, v) is tight at the far end, then u has a leaf, and x is free or R_y ≥ R_x + 2.
+* **U5** (x, z) is not tight, except shape B with first letter 0. (y, v) is not tight at the end of u. If (y, v) is tight at the far end, then u has a leaf, and x is free or R_y ≥ R_x + 2. ("Tight" here means the shape alone, whatever the wishes are.)
 
 *Then J(w, v). The mirror image holds too.*
 
