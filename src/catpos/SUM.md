@@ -9,7 +9,7 @@
    Cut where the count on q's side reaches q. The threshold λ + 3 adds up over the cut, and the surplus never enters. **Argued here for n ≥ 83 given 24 to 82 nodes, and with the parity cases T1 to T4 of §3; referee A: the Lemma stands with repairs; the parity cases are not refereed; the base from 28 to 82 nodes is not checked.**
 3. **A seems to be enough for Conjecture H** (§4): with A for the middle piece and "an end takes every place, the rest free" for the outer pieces, all but 58 of 955,102 pairs (node, place) in 120 random words of 100 to 150 nodes are reached (**Observation**, conditional on A and on the statement for ends).
 
-So Conjecture H now has a proof plan. Missing: the base from 28 to 82 nodes, (closed for a slightly higher threshold in [BASE.md](BASE.md), not refereed), a reader for the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
+So Conjecture H now has a proof plan. Missing: the base from 28 to 82 nodes (closed for a slightly higher threshold in [BASE.md](BASE.md), not refereed), a reader for the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
 
 ![one end on 0, the other on 3, 4 and 6, and the cut](../../figures/sum_statement.png)
 
