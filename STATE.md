@@ -83,7 +83,7 @@ d=2 "doubling", d=3 for the 6+1 two-star) and dilation + one leaf. Coverage of d
 4. README attribution pass still owed (Anick 2016; Broersma–Hoede 1999; Koh–Rogers–Tan 1980; Koh–Tan–Rogers 1979; Dumas 6.1).
 
 ## Author preferences not in CLAUDE.md
-* Wants to watch work live: every long job gets a watcher on the relay page; real-time drawing, not replay; a meaningful
+* Wants to watch work live: (the relay page and the playground were put to sleep on 24 Dec 2026 at the author's request; do not post to the relay; the play page is now an artifact) real-time drawing, not replay; a meaningful
   progress bar. Relay: tools/relay/ (secrets in `~/.relay/env`, never committed or printed). Hide-finished toggle exists.
 * "Findings" over "proof progress"; short replies with numbered plain lists; say plainly when I was wrong.
 * No new rules in CLAUDE.md ("more workbench space, not a rule"); treat suggestions as suggestions; push back when I disagree.
