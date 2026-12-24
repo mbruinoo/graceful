@@ -1,0 +1,38 @@
+n=58 pieces>=31: words 141839 pairs 8226662 (needing a good piece of 20-30: 8226112) without a cut 550 01010101010101010101011101111111111 step 2
+n=59 pieces>=31: words 172978 pairs 10205702 (needing a good piece of 20-30: 10205582) without a cut 120 0010101010101010111111111111111111 step 24
+n=60 pieces>=31: words 211305 pairs 12678300 (needing a good piece of 20-30: 12678288) without a cut 12 00101010101010101111111111111111110 step 24
+n=61 pieces>=31: words 257735 pairs 15721835 (needing a good piece of 20-30: 15721835) without a cut 0 
+n=62 pieces>=31: words 314818 pairs 19518716 (needing a good piece of 20-30: 13725909) without a cut 0 
+n=63 pieces>=31: words 384048 pairs 24195024 (needing a good piece of 20-30: 11167584) without a cut 0 
+n=64 pieces>=31: words 469041 pairs 30018624 (needing a good piece of 20-30: 11427914) without a cut 0 
+n=65 pieces>=31: words 572269 pairs 37197485 (needing a good piece of 20-30: 9379289) without a cut 0 
+n=66 pieces>=31: words 698867 pairs 46125222 (needing a good piece of 20-30: 8666755) without a cut 0 
+n=67 pieces>=31: words 852741 pairs 57133647 (needing a good piece of 20-30: 7067472) without a cut 0 
+n=68 pieces>=31: words 1041311 pairs 70809148 (needing a good piece of 20-30: 6293030) without a cut 0 
+n=69 pieces>=31: words 1270708 pairs 87678852 (needing a good piece of 20-30: 3978162) without a cut 0 
+n=70 pieces>=31: words 1551609 pairs 108612630 (needing a good piece of 20-30: 2874006) without a cut 0 
+n=71 pieces>=31: words 1893532 pairs 134440772 (needing a good piece of 20-30: 1417454) without a cut 0 
+n=72 pieces>=31: words 2312020 pairs 166465440 (needing a good piece of 20-30: 976093) without a cut 0 
+n=73 pieces>=31: words 2821684 pairs 205982932 (needing a good piece of 20-30: 396760) without a cut 0 
+n=74 pieces>=31: words 3445142 pairs 254940508 (needing a good piece of 20-30: 265233) without a cut 0 
+n=75 pieces>=31: words 4204775 pairs 315358125 (needing a good piece of 20-30: 117912) without a cut 0 
+n=76 pieces>=31: words 5133705 pairs 390161580 (needing a good piece of 20-30: 97527) without a cut 0 
+n=77 pieces>=31: words 6265877 pairs 482472529 (needing a good piece of 20-30: 42556) without a cut 0 
+n=78 pieces>=31: words 7649918 pairs 596693604 (needing a good piece of 20-30: 41404) without a cut 0 
+n=79 pieces>=31: words 9337326 pairs 737648754 (needing a good piece of 20-30: 16346) without a cut 0 
+n=80 pieces>=31: words 11399583 pairs 911966640 (needing a good piece of 20-30: 17820) without a cut 0 
+n=81 pieces>=31: words 13914384 pairs 1127065104 (needing a good piece of 20-30: 5619) without a cut 0 
+n=82 pieces>=31: words 16987245 pairs 1392954090 (needing a good piece of 20-30: 6411) without a cut 0 
+n=83 pieces>=31: words 20735182 pairs 1721020106 (needing a good piece of 20-30: 1351) without a cut 0 
+n=84 pieces>=31: words 25313968 pairs 2126373312 (needing a good piece of 20-30: 1523) without a cut 0 
+n=85 pieces>=31: words 30899525 pairs 2626459625 (needing a good piece of 20-30: 192) without a cut 0 
+n=86 pieces>=31: words 37722428 pairs 3244128808 (needing a good piece of 20-30: 199) without a cut 0 
+n=87 pieces>=31: words 46046584 pairs 4006052808 (needing a good piece of 20-30: 12) without a cut 0 
+n=88 pieces>=31: words 56213494 pairs 4946787472 (needing a good piece of 20-30: 11) without a cut 0 
+n=89 pieces>=31: words 68618814 pairs 6107074446 (needing a good piece of 20-30: 0) without a cut 0 
+n=90 pieces>=31: words 83769013 pairs 7539211170 (needing a good piece of 20-30: 0) without a cut 0 
+n=91 pieces>=31: words 102256246 pairs 9305318386 (needing a good piece of 20-30: 0) without a cut 0 
+n=92 pieces>=31: words 124832309 pairs 11484572428 (needing a good piece of 20-30: 0) without a cut 0 
+n=93 pieces>=31: words 152383156 pairs 14171633508 (needing a good piece of 20-30: 0) without a cut 0 
+n=94 pieces>=31: words 186025260 pairs 17486374440 (needing a good piece of 20-30: 0) without a cut 0 
+n=95 pieces>=31: words 227082849 pairs 21572870655 (needing a good piece of 20-30: 0) without a cut 0 
