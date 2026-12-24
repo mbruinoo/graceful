@@ -30,6 +30,7 @@ void unmet(Tab&W,int v,vector<Dem>&o,long&al){ Tree&T=W.T;bool ha=T.step[v]!=0,h
 bool met(Tab&W,const Dem&d){Tree&T=W.T;for(int f=0;f<W.F;f++)if((d.a<0||(MASK[W.F][d.a]>>f&1))&&(W.row(d.v,f)[d.t]&(d.b<0?~0ull:MASK[W.La][d.b])))return true;return false;}
 void enumall(Tab&W){ Tree&T=W.T; vector<int> ord,par(T.n,-1); for(int i=0;i<T.L;i++){ord.push_back(i);par[i]=i-1;if(T.leafof[i]>=0)ord.push_back(T.leafof[i]),par[T.leafof[i]]=i;}
   vector<int>p(T.n);u64 us[2]={0,0},sm=0; function<void(int)> rec=[&](int i){ if(i==T.n){W.put(p);return;} int x=ord[i],S=T.side[x]; for(int q=0;q<T.sz[S];q++){if(us[S]>>q&1)continue;int z=par[x]>=0?p[par[x]]+q:-1;if(z>=0&&(sm>>z&1))continue; if(z>T.n-2)break; p[x]=q;us[S]|=1ull<<q;if(z>=0)sm|=1ull<<z;rec(i+1);us[S]^=1ull<<q;if(z>=0)sm^=1ull<<z;} }; rec(0); }
+long jt=0,ja=0; // joins against complete lists
 struct St{long al=0,um=0,sf=0,op=0,bad=0,chk=0,wrong=0;};
 void search(Tab&W,vector<Dem>&u,Rng&r,long moves,int tries,St&S,vector<Dem>&open){ // every labelling met on the way goes into the tables
   Lns D(W.T,r); vector<Dem> todo=u, late;
@@ -48,14 +49,16 @@ unordered_map<string,vector<vector<int>>> CERT; long cread=0,cwrong=0; // labell
 void readcert(const char*fn){ ifstream f(fn); string l; while(getline(f,l)){ size_t k=l.find(" : "); if(k==string::npos||l[k+3]=='o')continue; string w=l.substr(0,l.find(' ')); Tree T(w); istringstream i(l.substr(k+3)); vector<int>p; int x; while(i>>x)p.push_back(x); cread++;
     if((int)p.size()!=T.n||!inS(w)||!isalpha_lab(T,p)){cwrong++;continue;} string r(w.rbegin(),w.rend()); if(r<w){Tree R(r);vector<int>q(T.n);for(int v=0;v<T.n;v++){int s=T.L-1-T.step[v];q[T.isleaf[v]?R.leafof[s]:s]=p[v];} CERT[r].push_back(q);} else CERT[w].push_back(p);} 
   printf("labellings read %ld, wrong %ld\n",cread,cwrong);}
-int main(int ac,char**a){ if(getenv("CERT"))readcert(getenv("CERT")); int N0=atoi(a[1]);NT=atoi(a[2]);int N1=atoi(a[3]);long mv=atol(a[4]); int D0=atoi(a[7]); /* directed search from D0 nodes on */ double tl=atof(a[5]); setvbuf(stdout,0,_IOLBF,0);
+int main(int ac,char**a){ setvbuf(stdout,0,_IOLBF,0); if(getenv("CERT"))readcert(getenv("CERT")); int N0=atoi(a[1]);NT=atoi(a[2]);int N1=atoi(a[3]);long mv=atol(a[4]); int D0=atoi(a[7]); /* directed search from D0 nodes on */ double tl=atof(a[5]);
   for(int k=0;k<64;k++)for(int q=0;q<4;q++)MASK[k][q]=dmask(k,q);
   auto T0=chrono::steady_clock::now(); auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-T0).count();}; 
   vector<int> st(N1+2); { for(int n=1;n<=NT;n++){st[n]=TB.size();for(auto&w:words(n)){id[w]=TB.size();TB.emplace_back(w);}} st[NT+1]=TB.size(); }
   for(int n=1;n<=NT;n++){ St S; long pairs=0,wc=0;
     #pragma omp parallel for schedule(dynamic,1) reduction(+:pairs,wc)
     for(int i=st[n];i<st[n+1];i++){ Tab&W=TB[i]; string rv(W.T.w.rbegin(),W.T.w.rend()); if(rv<W.T.w)continue; wc++; Rng r{(u64)i*7919+88172645463325252ull}; St q; vector<Dem>u,open;
-      if(n<=N0)enumall(W); else for(int v=0;v<n;v++)joins(W,v);
+      if(n<=N0){enumall(W); if(getenv("JTEST")){Tab J(W.T.w);long k=0,all=0;for(int v=0;v<n;v++)joins(J,v);for(size_t i=0;i<J.g.size();i++){all+=__builtin_popcountll(W.g[i]);k+=__builtin_popcountll(J.g[i]);if(J.g[i]&~W.g[i]){puts("JOIN GIVES A TRIPLE THAT DOES NOT EXIST");exit(1);}}
+        #pragma omp critical
+        {jt+=k;ja+=all;}}} else for(int v=0;v<n;v++)joins(W,v);
       {auto it=CERT.find(W.T.w); if(it!=CERT.end())for(auto&p:it->second)W.put(p);}
       if(n>N0&&n<=30){ long cm=atol(a[6]); Lns D(W.T,r); for(long k=0;k<cm;k++){ if(k%5000==0)D.zig(); if(D.move(-1))W.put(D.pl);} if(!isalpha_lab(W.T,D.pl)){puts("WRONG WALK");exit(1);} }
       if(n>=20){ for(int v=0;v<n;v++)unmet(W,v,u,q.al); q.um=u.size(); if(n>=D0){ for(int j=u.size()-1;j>0;j--)swap(u[j],u[r()%(j+1)]); search(W,u,r,mv,n<31?2:9,q,open); } else open=u;
@@ -64,6 +67,7 @@ int main(int ac,char**a){ if(getenv("CERT"))readcert(getenv("CERT")); int N0=ato
           for(int f=0;f<W.F;f++)for(int t=0;t<R;t++){u64 m=W.row(v,f)[t];while(m){int l=__builtin_ctzll(m);m&=m-1;V.row(y,l)[t]|=1ull<<f;}} if(&V!=&W)V.good[y]=W.good[v]; }
       #pragma omp critical
       {S.al+=q.al;S.um+=q.um;S.sf+=q.sf;S.op+=q.op;S.bad+=q.bad;S.chk+=q.chk;S.wrong+=q.wrong;} }
+    if(getenv("JTEST"))printf("n=%d so far: triples from joins %ld, all in the complete lists (%ld triples)\n",n,jt,ja);
     if(n>=N0-1)printf("n=%d words %ld pairs %ld allowed %ld unmet by joins %ld searched %ld found+checked %ld open %ld pairs not good %ld  [%.0fs]\n",n,wc,pairs,S.al,S.um,S.sf,S.chk,S.op,S.bad,el()); }
   if(ac>8){ofstream o(a[8]);for(auto&W:TB)if(W.T.n>=20&&W.T.n<=30)for(int v=0;v<W.T.n;v++)if(W.good[v])o<<W.T.w<<' '<<W.T.step[v]<<' '<<W.T.isleaf[v]<<'\n';}
   for(int n=NT+1;n<=N1;n++){ if(el()>tl){printf("time limit before n=%d\n",n);break;} St S; long pairs=0,wc=0,cut=0; auto ws=words(n);
