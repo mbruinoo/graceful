@@ -1,0 +1,9 @@
+# sizes 43 up: fill / listed / mid / longer search of the open pairs
+beta 2, 44 to 44 nodes (all words): written-out parts used 4878342, states 291501507, left 289076763; full words 25997436, tests 571959987, without a cut 9179787; 44:9179787
+beta 2, 45 to 45 nodes (all words): written-out parts used 5948840, states 362581651, left 272441864; full words 37080261, tests 602707310, without a cut 8597624; 45:8597624
+n=44 words 14632 pairs 643808 no cut: pairs 262419 in 13696 words; by number of bare interior nodes: 6:8 7:197 8:1518 9:6745 10:17813 11:33749 12:49013 13:61732 14:43465 15:26091 16:17473 17:4186 18:429
+n=45 words 21024 pairs 946080 no cut: pairs 305007 in 19193 words; by number of bare interior nodes: 7:148 8:1358 9:6062 10:17736 11:34695 12:60747 13:62030 14:48830 15:46738 16:21035 17:4650 18:878 19:100
+n=44 words 396368 demands 5898953804: left after cuts 1105125 in 130555 words; found 1105091, open 34; pairs not OK 10
+n=45 words 379107 demands 5917681164: left after cuts 804111 in 94913 words; found 803987, open 124; pairs not OK 44
+n=43 words 16 demands 224312: left after cuts 139 in 16 words; found 139, open 0; pairs not OK 0
+n=44 words 10 demands 147328: left after cuts 91 in 10 words; found 91, open 0; pairs not OK 0

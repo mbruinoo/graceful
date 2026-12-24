@@ -1,10 +1,8 @@
-# Handover, caterpillar unit (24 Dec 2026)
+# Handover, caterpillar unit (24 Dec 2026, 17 h UTC)
 
-**Settled:** [`WRITEUP.md`](WRITEUP.md) and [`THEOREM.md`](THEOREM.md) (class S), both Proved; [`TAIL.md`](TAIL.md) (bare tails, not refereed).
-**Waiting for two readers:** [`WIDE.md`](WIDE.md), Theorem U (class U, surplus 1). Base 31 to 64 nodes finished, 0 open.
-**Nothing is running.** `cover.cpp` was stopped at 34 nodes; reader B's own search replaces it.
-
-**Files that are not in the repo:** `out/bad1.txt` (pairs not settled at 16 to 34 nodes; needed by `cuts`, `mid`, `small`; rebuild with `BAD=out/bad1.txt out/unify 1 …`, see the head of `unify.cpp`) and the certificates `out/w*.cert` (488 MB; rebuild with `./wide_base.sh 35 64`, about 6 hours on 4 cores).
-
-**Lead:** [`HALF.md`](HALF.md): a short cut lemma for every surplus bound with margin β + 16 (needs a base); the half margin tried there does not close under the induction.
-**Next:** (1) a reader for the hand proof of Lemma 2, [`LEMMA2.md`](LEMMA2.md) (n at least 104; [`handcut.cpp`](handcut.cpp) tests it); (2) a base program that shares nothing with `unify` / `mid` (referee A is asked for one); (3) surplus 2 with margin 6: same argument, only the base is missing (growth 1.43 per node against 1.37), the case list of LEMMA2.md has to be redone; (4) three bare nodes in a row.
+**Settled:** [`WRITEUP.md`](WRITEUP.md), [`THEOREM.md`](THEOREM.md) (class S) and Theorem U ([`WIDE.md`](WIDE.md), clean proof [`wide_24dec.md`](../../notes/proofs/wide_24dec.md)): all Proved. [`TAIL.md`](TAIL.md) (bare tails): not refereed.
+**In work:** [`SURPLUS2.md`](SURPLUS2.md), Theorem U₂. Argument written; computed part done except 45 to 65 nodes.
+**Running:** `./wide2_tail.sh 44 65` (logs `out/tail_fill.txt`, `out/tail_listed.txt`, `out/tail_mid.txt`; about an hour per size, falling later) and `out/follow.sh`, which settles each size's open pairs with the longer search (`RUN3=1 BADOUT=out/sN.bad out/mid 2 16 24 out/badU2.txt 4000000`; log `out/tail_long.txt`). If they are gone, start again at the first size missing in `out/tail_mid.txt`. When both end: copy the logs into `tables/wide2_tail43.txt`, fill the row in SURPLUS2.md §3, tell the helm.
+**Not in the repo:** `out/badU2.txt`, rebuild line in SURPLUS2.md §3.
+**Missing before Proved:** two readers, and a second set of programs for 31 to 97 nodes.
+**Leads:** surplus 3 with margin 6 (one random word of 45 letters wanted 7: see [`HALF.md`](HALF.md)); the exact sum passes through a cut additively (reader B, [B] §9); three marked nodes in a row.

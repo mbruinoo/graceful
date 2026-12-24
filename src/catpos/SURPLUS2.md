@@ -1,13 +1,13 @@
 # Every place of every node, with one side up to two ahead (Theorem U₂)
 
-**Theorem U₂.** *Let T be a caterpillar with n ≥ 31 nodes and at most 3 edges at every node. Walk along the path of all nodes that are not leaves and mark its nodes with exactly two neighbours, the two ends of that path aside. Suppose*
+**Theorem U₂.** *Let T be a caterpillar with n ≥ 16 nodes and at most 3 edges at every node. Walk along the path of all nodes that are not leaves and mark its nodes with exactly two neighbours, the two ends of that path aside. Suppose*
 
 1. *no three marked nodes follow each other directly, and*
 2. *the two sides of T can be named E and O so that in every stretch of that path the marked nodes on O exceed those on E by at most **2**.*
 
 *Then for every node v and every place t of the side of v there is an α-labelling of T with v on place t, with one exception: if v is the only node of T with exactly two neighbours, v takes exactly the places 0, 2, 4, … of its side.*
 
-**Status (24 Dec 2026): not proved yet.** The argument is written; the computed part is running (43 to 65 nodes missing), and no reader has seen it. Until then the statement is a **Conjecture**.
+**Status (24 Dec 2026): not proved yet.** The argument is written; the computed part is running (45 to 65 nodes missing), and no reader has seen it. Until then the statement is a **Conjecture**.
 
 It widens [Theorem U](../../notes/proofs/wide_24dec.md) (**Proved**), where the 2 is a 1. So every node of such a tree can get the number 0 in a graceful labelling, and any two such trees, joined by an edge between any two of their nodes, have an α-labelling (same proofs as Corollaries 1 and 2 there).
 
@@ -30,7 +30,7 @@ This page follows reader B's file for Theorem U, called **[B]** here ([`wide_24d
 * **[B] §2**, with U₂ for U: a stretch of at least two letters of a word in U₂ is in U₂. The rest speaks about one word and uses only "no 0 0 0".
 * **[B] Lemma 1** (one cut): it uses U1 to U5 and "no 0 0 0", not the surplus.
 
-So the **Claim** *"J(w, v) holds for every w in U₂ with n ≥ 31 nodes and every v"* gives Theorem U₂, as there. What is new: Lemma 2 (§2 here) and the computed part (§3).
+So the **Claim** *"J(w, v) holds for every w in U₂ with n ≥ 31 nodes and every v"* gives Theorem U₂ from 31 nodes on, as there; 16 to 30 nodes are checked place by place (§3). What is new: Lemma 2 (§2 here) and the computed part (§3).
 
 ## 2. A cut always exists
 
@@ -106,9 +106,20 @@ The cut at e has miss σ + sur(1 … e) ≤ 6.
 
 Every branch that is new in the text occurs. Five branches of my first draft never occurred; (S₂) forbids them, and the text now says so.
 
-## 3. The computed part: 31 to 97 nodes
+## 3. The computed part: 16 to 97 nodes
 
-Running; this section will hold the table. State on 24 Dec 2026, 14:20 UTC: 31 to 42 nodes 0 open ([log](tables/wide2_unify.txt), [log](tables/wide2_mid.txt)); from 66 nodes on a cut into good pieces always exists ([window](tables/wide2_window.txt), [rest](tables/wide2_tail.txt)); 43 to 65 nodes missing.
+| nodes | what is asked | result |
+|---|---|---|
+| 16 to 30 | every node on every place, by search alone ([`small2.sh`](small2.sh): reader B's program with the class widened) | nothing missing except the parity exception ([log](tables/small2.txt)) |
+| 31 to 33 | every wish ([`unify.cpp`](unify.cpp)) | 0 open (two pairs at 33 needed the longer search) ([log](tables/wide2_unify.txt)) |
+| 34 to 44 | every wish, for the words that a cut does not settle ([`mid.cpp`](mid.cpp)) | 0 open (45 pairs at 38 to 44 needed the longer search) ([log](tables/wide2_mid.txt), [44](tables/wide2_tail43.txt)) |
+| 45 to 65 | the same ([`wide2_tail.sh`](wide2_tail.sh)) | **running** |
+| 66 to 97 | there is a cut into two good pieces ([`fill.cpp`](fill.cpp), [`smallb.cpp`](smallb.cpp), [`window.cpp`](window.cpp)) | always ([rest](tables/wide2_tail.txt), [window](tables/wide2_window.txt)) |
+
+At 15 nodes one place is impossible (0101100110, spine node of step 8, place 3 of 0 … 6; the same as for Theorem U), so 16 is the right start here too.
+The pieces of 18 to 30 nodes carry a list of 21,513 unsettled pairs of node and word (`out/badU2.txt`, not in the repo; rebuilt by `RUN3=1 BAD=out/badU2.txt out/unify 2 14 17 26 5 256` and `… 2 16 26 33 5 4096`); no such pair is ever used as a piece.
+
+**One set of programs only.** Before the word Proved can be used, the table needs a second set that shares nothing with it.
 
 ## 4. What it does not say
 

@@ -7,4 +7,4 @@ n=39 words 271792 demands 3123047764: left after cuts 1201149 in 139526 words; f
 n=40 words 251661 demands 3050548868: left after cuts 905950 in 115812 words; found 905936, open 14; pairs not OK 4
 n=41 words 211654 demands 2704049100: left after cuts 564983 in 72556 words; found 564959, open 24; pairs not OK 6
 n=42 words 166272 demands 2236307400: left after cuts 493745 in 60369 words; found 493725, open 20; pairs not OK 5
-Longer search (limit 4000000) for the pairs left open above: 38 to 42 nodes: 1, 3, 4, 6, 5 words, 15, 34, 38, 79, 44 demands, all found.
+n=43 words 142444 demands 2014557432: left after cuts 409004 in 50927 words; found 408954, open 50; pairs not OK 16
