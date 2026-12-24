@@ -6,7 +6,7 @@
 
 *there is an α-labelling with the first spine node on place p and the last one on place q, unless the parity rule (§2) excludes it. For 18 to 27 nodes the same holds for every q ≥ 4.*
 
-**Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base. **By hand from 66 nodes on**, given two finite facts found by program: the same statement at 18 to 65 nodes (§6), and a lemma about short pieces of 25 to 32 nodes (§3). Each has at least two separate programs (§6). *One thing to know:* my Case 2 (§5.2, §3) is new, so referee A has not read it; it was tested by a program that follows its text. The Case 2 that referee A did pass gives the same theorem from the older texts. No novelty claim.
+**Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base. **By hand from 66 nodes on**, given two finite facts found by program: the same statement at 18 to 65 nodes (§6), and a lemma about short pieces of 25 to 32 nodes (§3). Each has at least two separate programs (§6). *Added by the helm, 24 Dec 2026:* the Case 2 of this file (§5.2, §3) was new when written; referee A has since attacked §3 and §5.2 and what they lean on: holds, no repair ([report, §7](../../tools/meet/referee/base_A.md)). The Case 2 that referee A did pass gives the same theorem from the older texts. No novelty claim.
 
 ![the two cuts](../../figures/aprime_cuts.png)
 
