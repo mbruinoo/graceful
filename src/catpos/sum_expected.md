@@ -28,3 +28,7 @@
 **9. The class 1^k, 1^a 0 1^b on its own (`onebare.cpp`).** Expected: starting only from complete searches of small words (no use of statement A), cuts reach every demand that `parity_rec` reports lost. Not expected: every pair of places; both ends low should stay out of reach of cuts.
 
 **Results of 8 and 9.** 8: every loss is in one family, 1^(q-1) 0 1^b with p = 1; no loss from T3 alone. 9: as expected for the lost family (0 of 2,523 missing, n = 83 to 300); combs with both ends low are not reached. Not expected: nothing of A is missing in the class from 96 to 300 nodes. See [SUM_PARITY.md](SUM_PARITY.md).
+
+**10. The base of A, 28 to 82 nodes, by prefixes (`basewin.cpp`).** Idea: whether a cut after x works depends on x, the sizes and q, not on the rest of the word (unless the rest is nearly all leafed). So walk through beginnings of words, stop as soon as a cut works, and never list whole words. Expected: closes from about 33 nodes up to 47 except q = 4 to 6; at 48 to 71 trouble for q = 11 to 14 when the word begins with many nodes on q's side.
+
+**Result of 10.** With λ: as expected, 48 to 62 and 72 to 86 close, q = 4 to 7 (28 to 47) and 11 to 13 (63 to 71) do not. Not expected: with ⌊8n/25⌋ − 3 everything closes. See [BASE.md](BASE.md).

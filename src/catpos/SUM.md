@@ -9,7 +9,7 @@
    Cut where the count on q's side reaches q. The threshold λ + 3 adds up over the cut, and the surplus never enters. **Argued here for n ≥ 83 given 24 to 82 nodes, and with the parity cases T1 to T4 of §3; referee A: the Lemma stands with repairs; the parity cases are not refereed; the base from 28 to 82 nodes is not checked.**
 3. **A seems to be enough for Conjecture H** (§4): with A for the middle piece and "an end takes every place, the rest free" for the outer pieces, all but 58 of 955,102 pairs (node, place) in 120 random words of 100 to 150 nodes are reached (**Observation**, conditional on A and on the statement for ends).
 
-So Conjecture H now has a proof plan. Missing: the base from 28 to 82 nodes, a reader for the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
+So Conjecture H now has a proof plan. Missing: the base from 28 to 82 nodes, (closed for a slightly higher threshold in [BASE.md](BASE.md), not refereed), a reader for the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
 
 ![one end on 0, the other on 3, 4 and 6, and the cut](../../figures/sum_statement.png)
 
@@ -110,7 +110,7 @@ Assumed: A, and "an end spine node takes every place, parity exception aside" fo
 
 ## 5. What is still to do
 
-1. **Base of A, 28 to 82 nodes.** Up to 47 nodes there are 1.6 · 10⁸ words; joins with small exact tables should settle most demands. From 48 on listing words is out of reach (10⁹ at 55 nodes). There only q from 11 to 17 is hard, which concerns the first 35 nodes or so of the word: a window check in the manner of `window.cpp` is the natural try.
+1. **Base: closed for a slightly higher threshold**, μ(n) = ⌊8n/25⌋ − 3, by program and with no part assumed: [BASE.md](BASE.md) (not refereed). *Earlier plan, no longer needed:* base of A, 28 to 82 nodes. Up to 47 nodes there are 1.6 · 10⁸ words; joins with small exact tables should settle most demands. From 48 on listing words is out of reach (10⁹ at 55 nodes). There only q from 11 to 17 is hard, which concerns the first 35 nodes or so of the word: a window check in the manner of `window.cpp` is the natural try.
 2. T1 to T3: and T4: closed by hand, twice, not refereed (§3).
 3. §4 by hand.
 4. Three bare nodes in a row: not touched. The Lemma never uses "no 0 0 0"; the base does.
