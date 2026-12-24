@@ -45,3 +45,9 @@ Result: 31 to 34 nodes, 0 open (n = 25 to 30: 538, 209, 114, 46, 10, 9 pairs not
 18. **All sizes** (`window.cpp`, `small.cpp`): expected a cut always; found: always, except for words 0 0 0 1 … with v at step 2 (same trees as 1 0 1 …). Left out by the rule "no 000". From 65 nodes on no word is left, so the base is 31 to 64 nodes. Places without wishes, 16 to 30 nodes: nothing missing.
 
 Result of 17 (24 Dec, 07:47 UTC): 35 to 64 nodes, 0 open, as expected; search needed up to 58 nodes, only cuts from 59 on (expected: 57).
+
+19. **Surplus 2, margin 6** (24 Dec, before the run). Expected: pairs not settled die out about 4 to 6 nodes later than at surplus 1 (0 from about 35 to 38 nodes on), since a margin of 6 on both sides needs longer rows; the excluded demands keep the four shapes A to D. Ends the attempt: open demands that a complete search shows impossible at 40 nodes and more outside the four shapes.
+
+Result of 19 (partial, stopped at 26 nodes): 4,939 and 2,980 pairs not settled at 25 and 26 nodes; thins out, but slowly.
+
+20. **Proportional margin** (`half.cpp`). Idea: wish "not on the last M places" with M = floor(side/2) + k instead of 5. It passes to the pieces (M(P+P') - P' is at most M(P)), and a side is at most twice the other plus 1, so the fit of the pieces needs no condition on the sides. First scan, k = 0, runs of at most 2 bare nodes, random words: 24 nodes 10 of 16,000 impossible, 30 nodes 0 impossible and 1 open. Expected for k = 2 to 4: the impossible ones move up by some nodes but vanish by 36.
