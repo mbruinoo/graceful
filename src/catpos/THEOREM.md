@@ -21,7 +21,7 @@ Also known: place 0 for the ends of the longest paths and their neighbours (Rosa
 
 **From 21 nodes on no tree is in both classes.** In a common tree at most 2 bare nodes can be on one side apart from the two next to the ends, and the old class allows at most 3 leafed nodes in a row. That leaves at most 36 nodes, and [`overlap.py`](overlap.py) lists them all: the largest has 20 nodes.
 
-**Status.** Complete argument with a computer-checked base (§5). Referee A found no gap that affects the result ([report](../../tools/meet/referee/sameside_A.md)); one wrong step in the proof of Lemma 1 and four wordings are corrected here as the report asks. Reader B is still to come, so **not yet marked Proved**.
+**Status.** **Proved**, with a computer-checked base (24 Dec 2026): referee A found no gap that affects the result ([report](../../tools/meet/referee/sameside_A.md)); reader B wrote the clean proof and its own check passes ([`notes/proofs/sameside_24dec.md`](../../notes/proofs/sameside_24dec.md)), with an unseeded base program and a new, shorter case analysis for Lemma 2. Reader B's file is the proof of record; this page is the writer's account. Not a claim that the result is new.
 
 ## 1. Words and the balance rule
 
