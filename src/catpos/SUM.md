@@ -11,6 +11,10 @@
 
 So Conjecture H now has a proof plan. Missing: the base to 82 nodes, the parity cases, and a hand proof of §4. **Conjecture H itself stays a Conjecture.** No novelty claim; no new literature search was made in this unit.
 
+![one end on 0, the other on 3, 4 and 6, and the cut](../../figures/sum_statement.png)
+
+*An illustration at 14 nodes; the statement itself is about larger trees. Script: [`sum_statement.py`](../../src/figs/sum_statement.py).*
+
 ## 1. Coarse scan: which exact places occur
 
 Words = [caterpillars](../../GLOSSARY.md#caterpillar) with at most 3 edges per node, no three bare inner nodes in a row, any sides. p, q = places of the first and last spine node ([`exact.cpp`](exact.cpp)).
