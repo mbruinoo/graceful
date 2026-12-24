@@ -1,0 +1,70 @@
+letters 19-21 words 702547 pairs 31400936: chosen cut not usable 0; largest |R_x - R_y| 8
+  +E K1 r=2: e-3                         98
+  +E m=6: e+1                          1076
+  +E m=6: right s+1                      52
+  +E m=6: right s+2                      18
+  +E3 13: s-4                             7
+  +O K2: e+1                            146
+  +O K2: e-2                             74
+  +O K2: e-3                             68
+  +O K3: e-2                             22
+  +O K3: e-3                             22
+  +O m=6: e+1                           174
+  +O2 K3 K3': s-3                        42
+  +O2 m=6: right s+2                      9
+  +O3 11: s-4                             9
+  E K1 r=1: e+1                          42
+  E K1 r=1: e-1                      100945
+  E K1 r=1: e-2                         261
+  E K1 r=1: right s+1                     2
+  E K1 r=2: e+1                        8604
+  E K1 r=2: e-2                       50047
+  E K1 r=2: right s+1                   669
+  E K2/K3: e-1                          704
+  E K2/K3: e-2                        48247
+  E K2/K3: e-3                          140
+  E K3 near: right s+1                 2667
+  E K3 near: right s+2                   16
+  E K4: e-2                              90
+  E3 11: right s+2                        8
+  E3 11: s-3                             24
+  E3 11: s-4                              4
+  E3 13/23/33: s-3                     1695
+  E3 31: right s+2                     2346
+  E3 31: s-3                            207
+  E3 32: right s+2                       15
+  E3 i: right s+1                     12888
+  E3 i: s-2                          507638
+  E3 ii: right s+1                      102
+  E3 ii: right s+2                     9253
+  E3 ii: right s+4                       22
+  E3 iii: s-2                           546
+  E3 iii: s-3                         57473
+  E3 iii: s-5                           112
+  E: e                             15402476
+  O K1: e-2                          116724
+  O K2: e-1                          103362
+  O K3: e-1                           27094
+  O K4: e-1                              50
+  O K4: e-2                              30
+  O2 K1: s-4                           5596
+  O2 K2: right s+1                     1868
+  O2 K2: s-3                             11
+  O2 K3 b: right s+2                      1
+  O2 K3 b: s-3                           14
+  O2 K3: right s+1                     8189
+  O2 K3: right s+2                     1759
+  O2 K3: s-3                            719
+  O2: s-2                            490801
+  O3 11: right s+2                        4
+  O3 11: s-3                             27
+  O3 23: s-3                             24
+  O3 32: right s+2                       16
+  O3 i: right s+1                     14912
+  O3 i: s-2                          740685
+  O3 ii: right s+1                       20
+  O3 ii: right s+2                    30148
+  O3 iii: s-2                           198
+  O3 iii: s-3                        130796
+  O3 iii: s-5                           432
+  O: e                             13518396

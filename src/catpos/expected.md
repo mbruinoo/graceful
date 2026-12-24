@@ -55,3 +55,5 @@ Result of 19 (partial, stopped at 26 nodes): 4,939 and 2,980 pairs not settled a
 Result of 20: the demands behave as expected (0 impossible at 32 nodes in 60,000), but the wish does not pass to a piece on the upper places; the claim that it does was wrong. Run of `unify` with HALF=1 stopped before 28 nodes finished.
 
 21. **Surplus 2 with the old margin 5** (24 Dec, before the run). `margincut.cpp`: in all words of surplus at most 2 with 20 to 22 letters, and in 15,000 random ones of 45, some cut has a miss of at most 5, or 6 with both pieces free and none tight. So the margin of WIDE.md should do. Expected for the base (`unify 2 .. 5`, no 000): 0 open from 31 to 33 nodes on, as at surplus 1; excluded demands the same 36 or 40 per size. Ends it: open pairs at 34 nodes that a longer search does not settle.
+
+Result of 21: as expected. 27 to 33 nodes: 113, 44, 10, 9, 0, 0, 2 pairs not settled; the 2 at 33 found by a longer search. 34 and 35 nodes (cuts, then mid): 0 open.

@@ -167,6 +167,49 @@ K3 hits only B and means: V = 1 and s + 1 is the only other zero after s and bef
 
 Control: with the plain first cut taken everywhere and no kills looked at, 40,949 of the 1,184,240 pairs at 18 letters fail. Two branches of the first version (in K2 and K3 of §4) never occurred and turned out to be impossible by (S); they are gone. The proof does not need this check; `check` is mine too, so it does not replace a reader.
 
+## 7. Surplus 2, with the same margin
+
+**Lemma 2 for β = 2 (n ≥ 104).** *The statement of Lemma 2 holds for all words with no three zeros in a row whose sides can be named so that every stretch of 2 … L − 1 has surplus at most 2.* The margin stays 5 (6 when both pieces are free and v's piece is not tight). **Status:** written 24 Dec 2026, no reader yet.
+
+What changes in §1: (S) becomes "surplus ≤ 2 inside, ≤ 3 with one end letter". So the first cut may have a miss of 3 + 3 = 6. (Z), (F), the kills and the tables stay. Only the places that used (S) with the value 1 have to be looked at again. Everything not named here is unchanged, as it rests on (Z), on (F), or on words that are known letter by letter.
+
+**§2 (v on E), cut at e with m = 6.** Then σ = 3, Y_e = 3: b is a zero on O, e = c₀ − 1, step e + 1 leafed, and y has two zeros on O, so it is free and not tight. If x is free the cut is usable (or killed, see below). If x is not free:
+* *s ≥ e + 3: left cut e + 1:* −g = 1, sur(x) ≥ −2, miss ≤ 3; z leafed; y free; K3 would leave y with surplus ≤ 1.
+* *s = e + 2* (σ₀ = 1): *right cut s + 1:* g = 1 if s + 1 is a zero, otherwise 3; sur(x) ≤ 2, or ≤ 1 if s + 1 is leafed; miss ≤ 4. No K1′ as b = 0, no K3′ as s − 1 is leafed. K2′ needs s + 1 a zero; *then right cut s + 2:* g = 3, sur(y) ≥ 0 there, miss ≤ 3; x free by s + 1; no K1′.
+
+*K1, r = 2, m ≥ 4.* New: σ ≤ 1 (then Y_e = 3, σ = 1). *Left cut e − 3:* −g = σ + 2 + 0 + 2 = 5, sur(x) = 0, all 1s, y free. With σ ≥ 2 the old text holds.
+*K3, s = c₀ + 1:* right cut s + 1 has miss 2 − σ₀ + sur(1 … e) ≤ 5.
+*K2, K3, K4 otherwise:* Y_e ≤ 1 was derived without (S). Unchanged.
+
+**§3 (v the leaf at an O-step).** Only the pair *K1, K3′* used Y ≤ 2. If σ₀ + 2 + Y = 6: *left cut s − 4:* −g = σ₀ + 4 (s − 2 is a zero on O, s − 3 leafed), sur(x) = 0, miss 5, all 1s, y free by s − 1.
+
+**§4 (v on O).** *m = 6, no kill:* σ = 3, sur(1 … e) = 3, x free. If y is free and not tight, usable. *Otherwise left cut e + 1* (= c₀): −g = 1; the zeros after e + 1 are at most v, b or the far run, so sur(y) ≥ −1 by (F), miss ≤ 2; x free; step e + 2 leafed.
+*K2, or K4 with step e + 1 a zero; not K1.* v may now be bare; still Y_e ≥ 1 (rest: b = 1 and v leafed gives 0; v bare gives 1 + (b) ≥ 0). Cut e − 1 as before, miss ≤ 4. **If K1 kills it:** e − 1 is a zero, e leafed, x at e − 2 is 1 … 1 or 1 … 1 0.
+* σ ≥ 2 (e + 1 = c₀): *left cut e + 1:* −g = σ − 2 ≤ 1, sur(y) = Y_e − 1 ≥ 0, x free by e − 1, step e + 2 leafed, no K3 (no zero left beside v).
+* σ ≤ 1, step e − 2 leafed: *left cut e − 2:* −g = σ + 4, sur(x) = 0, miss ≤ 5, all 1s, y free by e + 1.
+* σ ≤ 1, step e − 2 a zero: *left cut e − 3:* −g = σ + 4, sur(y) = Y_e ≥ 1, miss ≤ 4, all 1s.
+
+*K3; not K1.* s = e + 2, zeros s + 1 = e + 3 (and e + 4), perhaps now also e + 1. Y_e = [e + 1] + 1 − [e + 4] + (b) ≥ −1, σ ≤ 1; cut e − 1 has miss ≤ 4. **If K1 kills it** (e leafed): step e − 2 leafed: *left cut e − 2:* −g = σ + 4, miss ≤ 5, all 1s. Step e − 2 a zero: *left cut e − 3:* miss σ + 4 − Y_e ≤ 5 unless σ = 1, Y_e = −1. Then e + 1 is leafed, e + 4 and b are zeros on E: *right cut e + 3* = s + 1: g = 5, sur(y) = −2, miss 3; x free by e − 1; b = 0, so no K1′; s − 1 leafed, no K3′.
+*K4 with step e + 1 leafed:* if e is a zero and a = 0, sur(1 … e) = 0. Unchanged.
+
+**§5a (v the leaf at an E-step).** *Left cut s − 2 with miss 6:* σ₀ = 1, sur(1 … s − 2) = 3, x free. If there is a zero between s − 1 and b (s − 1 excluded), usable unless K3. *Otherwise right cut s + 2:* miss 5 − X with X ≥ 3; steps s + 2, s + 3 leafed; x free.
+*K1, K2:* unchanged (Y = 0 and x is known).
+*K3:* now s − 1 may be a zero. K1′ and K2′ as before (in K1′ the last remark becomes: K1 at s − 3 gives X = 1 − [s − 4] − [s − 2] + [s − 1] ≥ 0 by (Z)). **New: K3′,** the zeros of x are s − 1 (and s − 2): *left cut s − 3:* miss σ₀ + 3 − [s − 2] − Y ≤ 5 as Y ≥ −1; z leafed, x without zeros; y free by s − 1.
+
+**§5b (v the spine node at an O-step).** *(i) K1, K1′ with s − 3 a zero:* s − 1 is leafed. If s + 1 is a zero, as before. **New: s + 1 leafed.** *Left cut s − 4:* −g = σ₀ + 4 (s − 3 is a zero on E), sur(y) = Y = 1 − [s + 3] ≥ 0 (v is leafed, or adds 1 more), miss ≤ 5, all 1s, y free by s − 2.
+*(ii) K2′:* v may be bare; then right cut s + 1 has miss 3 − σ₀ − X ≤ 4 (X = (a) ≥ −1); s − 1 is leafed, so no K3′.
+*(iii) K2:* v may be bare; then left cut s − 2 has miss σ₀ + 1 − Y ≤ 3 (Y = (b) ≥ −1); s + 1 is leafed, so no K3.
+
+**Sizes.** Again |g| ≤ 8. In a piece (nodes on O) ≤ (nodes on E) + 3. *v on E:* p has at most 20 nodes on E, q at most 28 on E and 31 on O, n ≤ 89. *v on O:* p has at most 16 on O, q at most 24 on O and 49 on E, n ≤ 103. ∎
+
+| words of surplus ≤ 2 | pairs | named cut not usable |
+|---|---|---|
+| all, 19 to 21 letters: 702,547 | 31,400,936 | **0** ([log](tables/handcut2_19_21.txt)) |
+| all, 22 and 23 letters: 1,919,737 | 91,076,716 | **0** ([log](tables/handcut2_22_23.txt)) |
+| random, 40 to 60 letters: 840,000 | 97,660,775 | **0** ([log](tables/handcut2_random.txt)) |
+
+Run `BETA=2 out/handcut 19 21`. The branches that are new here carry a "+" in the logs; each of them occurs. Before they were put in, the old choice failed on 485 of 17,208,292 pairs at 21 letters.
+
 ## Words
 
 | Handle | Plain meaning | Example |
