@@ -1,7 +1,7 @@
 # Dropping or loosening the condition on the sides
 
 **Found (24 Dec 2026).**
-1. **A short cut lemma for every surplus** (§3): if in every stretch the marked nodes of one side get at most β ahead, and the margin is β + 16 places instead of 5, then for all large trees a usable cut always exists, by a half-page argument. So for each fixed β the statement "every node takes every place, from some size on" would follow from a finite check. No such check has been run for that margin. *Argued here, not refereed.*
+1. **A short cut lemma for every surplus** (§3): if in every stretch the marked nodes of one side get at most β ahead, and the margin is β + 16 places instead of 5, then for all large trees a usable cut always exists, by a half-page argument. The joining lemma goes through for every constant margin (checked line by line and by program). So for each fixed β the statement "every node takes every place, from some size on" follows if a finite check succeeds. No such check has been run, and at this margin it is out of reach. *Argued here, not refereed.*
 2. **The half margin does not give a proof as first written here.** The wish "not on the last half of the side" passes to a piece only when the piece lies on the lower places. This was claimed for both cases in the first version of this page (same day); that claim **Fails** (§2).
 3. What the scan supports is untouched:
 
@@ -73,7 +73,29 @@ So at least one of the three cuts is usable. ∎
 
 Tested with [`threecut.cpp`](threecut.cpp) on random words of 60 to 90 letters, β = 0, 1, 2, 4, 8, about 420,000 pairs each: never fewer than one of the three; the case of exactly one occurs.
 
-**What it gives.** Lemma 1 of WIDE.md with the margin j = β + 16 in place of 5 (each piece then needs at least β + 18 nodes on each side) would carry the claim J from pieces to the whole. So for each β: *if every allowed demand with margin β + 16 is met for all sizes in some interval from N to about 3N, it is met for all n ≥ N.* Two things to check before using this: that Lemma 1 goes through word for word, and that the list of tight shapes stays the same for the larger margin. Whether such an N is within reach is unknown; for β = 1 the margin 5 of WIDE.md is far cheaper, and LEMMA2.md is the price for it.
+### Lemma 1 for a margin j
+
+Wishes, demands, shapes A to D and "allowed" as in [WIDE.md](WIDE.md), with "the last 5 places" replaced by "the last j places", j ≥ 5. J_j(w, v): every allowed demand of (w, v) with margin j is met.
+
+**Lemma 1_j.** *Let w = x|y be cut after step c, v at a step ≥ c + 2, each piece with at least j + 2 nodes on each side, J_j(x, z) and J_j(y, v) true, and U1, Q_y − P_x ≤ j, U3, U4, U5. Then J_j(w, v). The mirror image holds too.*
+
+*Proof, line by line against WIDE.md.*
+1. *Position.* Turning inside out changes "not on the last j" into "not on the first j" and keeps "allowed". So t ≥ R_x may be assumed: otherwise t < R_x ≤ R_y becomes R_x + R_y − 1 − t ≥ R_x. x goes on the lower places, y on the upper ones.
+2. *What is asked.* y: v on t − R_x, u "not on the last j" with a parity π, the last spine node as in w. x: z at the depth d that u gets, the first spine node as in w.
+3. *Fit.* d ≤ Q_y − j − 1 ≤ P_x − 1.
+4. *Wishes of w.* First spine node: its place is the same in x and in w. "Not on the first j" is the same wish; "not on the last j" is weaker in w than in x, as w has more places. Last spine node: its place grows by the size of that side of x; "not on the last j" is the same wish, "not on the first j" is weaker. *This is where a margin that depends on the size of the side breaks.*
+5. *Both parities are possible inside a wish,* as each side has at least j + 2 nodes.
+6. *Choice of π.* This part of the proof speaks only about parities, about which spine nodes are bare, and about the forced runs. The margin enters in one place: a wish may let the first spine node take the place 0 or 1 instead of the run (shapes C and D). "Not on the last j" allows places 0 and 1, "not on the first j" forbids both, for every j ≥ 2 with j + 2 nodes on the side. So the table of shapes is the same for all j ≥ 2 and the argument is unchanged. (The clause "miss 6 if both are free" of U2 is not used here.) ∎
+
+*Tested from its wording* ([`lemma1j.py`](lemma1j.py), [log](tables/lemma1j.txt)): random long words, cuts that meet the conditions, places near the extremes and near R_x, all wishes; about 3.6 million allowed demands for (β, j) = (1, 5), (1, 17), (2, 18), (4, 20), always with a parity π that both pieces allow. Control: each of U3, U4 and the three parts of U5, when left out, gives failures (words with a pair of bare steps beside the cut are needed to see the first part of U5).
+
+### What it gives: a finite check for each β
+
+**Reduction (argued here, not refereed).** *Let j = β + 16 and N ≥ 3β + 55. If J_j(w, v) holds for all words of U(β) with N ≤ n ≤ 5N/2 + 3β/2 + 45 nodes and all v, then it holds for all n ≥ N, and every node of these trees takes every place, with the one parity exception.*
+
+*Proof.* Take a larger n and the cut of the lemma above; it has |R_x − R_y| ≤ 15. Suppose a piece p has at most N − 1 nodes; q is the other. In a piece (nodes on O) ≤ (nodes on E) + β + 1, and (nodes on E) ≤ 2 · (nodes on O) + 1. *v on O:* p has at most (N + β)/2 nodes on O, q at most 15 more, and at most 3 · (that) + 1 in all; together n ≤ 5N/2 + 3β/2 + 45. *v on E:* p has at most (2N − 1)/3 nodes on E, q at most 15 more, and at most twice that plus β + 1 in all; together n ≤ 7N/3 + β + 30, which is less. So both pieces have at least N nodes, hence at least (N − 1)/3 ≥ β + 18 = j + 2 on each side, and Lemma 1_j applies. From J_j to the places: as in WIDE.md §1. ∎
+
+The hypothesis may be false for a given N: demands outside the four shapes may be impossible at a large margin. Then the check says so and nothing follows. No such check has been run. For β = 2 it would start at 61 nodes or more with a margin of 18, far beyond what the present programs can do word by word; so this is a statement of principle until the margin comes down.
 
 **Longer runs.** If up to r zeros in a row are allowed, K1 kills up to ⌈r/2⌉ of the cuts on E, so one takes more candidates and a larger margin. The tight shapes get longer runs too.
 

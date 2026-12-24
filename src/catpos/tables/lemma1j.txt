@@ -1,0 +1,4 @@
+beta 1, margin 5: cuts 5353, allowed demands 704086, without a parity at the joint 0
+beta 1, margin 17: cuts 7183, allowed demands 990936, without a parity at the joint 0
+beta 2, margin 18: cuts 6914, allowed demands 958210, without a parity at the joint 0
+beta 4, margin 20: cuts 6727, allowed demands 939330, without a parity at the joint 0
