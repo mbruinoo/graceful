@@ -6346,7 +6346,7 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 * Where an induction stops: joining needs one more marked node than it gives back when two marked nodes are
   neighbours, one at the outer end and one beside the gap (10.6% of such requests can be met at 14 nodes).
 
-## 42. Every place of every node: two classes of caterpillars
+## 42. Every place of every node: classes of caterpillars
 
 Three theorems for all sizes, all by the same method (*halving*: cut the spine near the middle, label the two
 halves, lay one inside the other with the joining rule of §39). Each says that in a class of caterpillars **every
@@ -6380,6 +6380,23 @@ The first two classes do not contain each other, and from 21 nodes on no tree is
 **Observation (16 ≤ n ≤ 24, referee A):** among all caterpillars with at most 3 edges at a node, the only trees in
 which some node misses a place, the exception above aside, are the paths of 17 and 21 nodes (for paths of 4k+1
 nodes: Classical, Cattell 2007).
+
+**A fourth theorem, of a different kind: the two ends of the spine, with no condition on the sides.**
+**Proved**, with a computer-checked base (24 Dec 2026; ledger rows 249 to 254). *Let a caterpillar have at most 3
+edges at every node, no three bare spine nodes in a row, and n ≥ 28 nodes. With one end of the spine on place 0 or
+1, the other end takes every place q of its side with q ≥ ⌊8n/25⌋ − 3 in an α-labelling, unless a parity rule
+excludes it (stated in §2 of the proof).* By hand from 66 nodes on; programs for 18 to 65 nodes and for a lemma on
+end pieces of 25 to 32 nodes (three separate programs agree on its 3,818,662 demands). Proof of record:
+[`notes/proofs/aprime_24dec.md`](notes/proofs/aprime_24dec.md) (reader B), attacked by referee A
+([`tools/meet/referee/base_A.md`](tools/meet/referee/base_A.md), §7); found in
+[`src/catpos/SUM.md`](src/catpos/SUM.md) and [`BASE.md`](src/catpos/BASE.md). Method: cut the spine where the
+count on the far end's side reaches q; the request reproduces itself in the two pieces.
+![one tree, two requests, two cuts](figures/aprime_cuts.png)
+It is about the two ends of the spine only. For an inner node the same route reaches about three quarters of
+the pairs (node, place) on samples, so Conjecture H ([`src/catpos/HALF.md`](src/catpos/HALF.md)) stays a
+**Conjecture**. The idea first tried, a demand carrying the exact sum, **Fails** as the key: it excludes nothing
+beyond parity when no three bare spine nodes are in a row (**Observation**: all such caterpillars at 20 and 24
+nodes). Not a claim that the result is new.
 
 **Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"
 for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos and Richter (Graphs Combin. 36,
