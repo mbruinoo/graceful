@@ -1,24 +1,19 @@
-# Second reading of the papers: state on 23 Dec 2026, 23:01 UTC
+# Second reading of the papers: state on 24 Dec 2026, 00:15 UTC
 
-Paused: the shared usage limit was reached (resets 23:50 UTC). The same session resumes at 23:55 UTC. The brief is
+Running again after the pause for the shared usage limit. The brief is
 [here](briefs/2026-12-23_pdf_verify.md). Titles and status only; the copies are private.
 
 **Finished** (every page read again; corrected copy saved in the private folder with "(verified)" in its title, because the
 folder's connector cannot replace a file's contents): Rosa 1967, Kotzig 1973, Rosa 1977, Huang–Kotzig–Rosa 1982,
-Flandrin–Fournier–Germa 1983, Rosa–Širáň 1995, Chen–Lu–Yeh 1997, Cattell 2007, Vietri 2012, Kotzig 1984.
+Flandrin–Fournier–Germa 1983, Rosa–Širáň 1995, Chen–Lu–Yeh 1997, Cattell 2007, Vietri 2012, Kotzig 1984, Van Bussel 2004, Shiue–Lu 2012, Brinkmann and others 2012, Shan–Zhong 2026, Arnold–Vitor 2026, Rosa 2021, Ghosh 2013,
+Superdock 2013.
 
 **Part done** (pages with a finished report / all pages)
 
 | Paper | Finished | Notes |
 |---|---|---|
-| Shiue, Lu 2012 | 6 / 11 | pp. 459–463 open |
-| Van Bussel 2004 | 19 / 26 | pp. 200–206 open |
-| Brinkmann and others 2012 | 8 / 16 | pp. 159–166 open |
-| Shan–Zhong 2026 | 8 / 17 | pp. 9–17 open |
-| Rosa 2021 | 10 / 30 | pp. 35–44 done |
-| Arnold, Vitor 2026 | 10 / 39 and a few more | pp. 305–314 done |
-| Liu 2026 | 21 / 77 | pp. 33–40, 65–77 done |
-| Van Bussel thesis 2000, Superdock 2013, Ghosh 2013 | 0 | readers stopped part way |
+| Liu 2026 | 45 / 77 | pp. 25–32 and 41–64 open |
+| Van Bussel thesis 2000 | 0 / 168 | readers stopped part way; many blind files typed |
 
 **Still to do**
 1. Continue the open pages, about six readers at a time (all at once used up the limit).
