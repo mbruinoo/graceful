@@ -3,7 +3,7 @@
 // For every state and every place of v (in the window; far right / far left with all combinations of: v itself bare, other bare nodes there, v tight with the end) print whether a cut inside the window meets U1-U5 (U2: miss <= 5, or 6 if both pieces have a free parity: then the parity at the joint is chosen so that the place Q_y - 6 is not asked for), and the largest imbalance |R_x - R_y| needed.
 #include <bits/stdc++.h>
 #include <omp.h>
-using namespace std; int W, K; bool run3 = getenv("RUN3"); /* RUN3=1: no three bare spine nodes in a row, end nodes included */
+using namespace std; int W, K, BE = getenv("BETA") ? atoi(getenv("BETA")) : 1; /* BETA=2: surplus 2 */ bool run3 = getenv("RUN3"); /* RUN3=1: no three bare spine nodes in a row, end nodes included */
 struct St { int w[24], par; /* step i is an E-step iff (i+par) even */ int e[2], nz[2], S[2]; /* 0 left, 1 right */ int R, g; /* side of v: 0 = E, 1 = O; g = R_x - R_y at the left border of the window */ int v, leaf; /* v: 0..W-1, or W = far right, -1 = far left */ int vb, oz, tc; };
 static inline bool Estep(const St& s, int i) { return ((i + s.par) & 1) == 0; }
 static St mir(const St& s) { St r = s; for (int i = 0; i < W; i++) r.w[i] = s.w[W - 1 - i]; r.par = (s.par + W - 1) & 1; swap(r.e[0], r.e[1]); swap(r.nz[0], r.nz[1]); swap(r.S[0], r.S[1]); int t = s.g; for (int i = 0; i < W; i++) t += 2 * (Estep(s, i) == (s.R == 0) ? 1 : s.w[i]); r.g = -t; r.v = W - 1 - s.v; return r; }
@@ -17,13 +17,13 @@ static int best(const St& s) { int b = 99; if (s.v < 0) return b; int far[2]; fo
     else { bool yf = s.oz || za > 0; if (six && !(xf && yf && !(s.tc && za == 0))) continue; if (!(yf || ul || (s.e[1] && !s.vb))) continue; if (s.tc && za == 0 && !(ul && (xf || -g >= 2))) continue; }
     b = -g; } return b; }
 int main(int c, char** a) { W = atoi(a[1]); K = W / 2 + 6; vector<vector<int>> win; vector<int> pr; 
-  for (int par = 0; par < 2; par++) { vector<int> w; function<void(int, int, int)> go = [&](int i, int run, int d) { if (i == W) { win.push_back(w); pr.push_back(par); return; } w.push_back(1); go(i + 1, 0, d); w.back() = 0; int d2 = max(0, d + (((i + par) & 1) ? 1 : -1)); if (run < 2 && d2 <= 1) go(i + 1, run + 1, d2); w.pop_back(); }; go(0, 0, 0); }
+  for (int par = 0; par < 2; par++) { vector<int> w; function<void(int, int, int)> go = [&](int i, int run, int d) { if (i == W) { win.push_back(w); pr.push_back(par); return; } w.push_back(1); go(i + 1, 0, d); w.back() = 0; int d2 = max(0, d + (((i + par) & 1) ? 1 : -1)); if (run < 2 && d2 <= BE) go(i + 1, run + 1, d2); w.pop_back(); }; go(0, 0, 0); }
   long st = 0, bad = 0; vector<long> hist(100, 0); 
 #pragma omp parallel for schedule(dynamic, 16) reduction(+ : st, bad)
   for (size_t q = 0; q < win.size(); q++) { vector<long> h(100, 0); St s; for (int i = 0; i < W; i++) s.w[i] = win[q][i]; s.par = pr[q]; int pmax = 0, tot = 0; for (int i = 0; i < W; i++) { if (!s.w[i]) tot += Estep(s, i) ? -1 : 1; pmax = max(pmax, tot); } int smax = 0, t2 = 0; for (int i = W - 1; i >= 0; i--) { if (!s.w[i]) t2 += Estep(s, i) ? -1 : 1; smax = max(smax, t2); }
     for (s.R = 0; s.R < 2; s.R++) { int H = W / 2; auto inc = [&](int i) { return Estep(s, i) == (s.R == 0) ? 1 : s.w[i]; }; if (!inc(H)) continue; int pre = 0; for (int i = 0; i < H; i++) pre += 2 * inc(i);
       for (int g1 = -1; g1 <= 0; g1++) { s.g = g1 - pre;
-        for (int l = 0; l <= K + 2; l++) for (int r = 0; r <= K + 2; r++) { s.nz[0] = l > 0; s.S[0] = l ? 2 - l : 0; s.nz[1] = r > 0; s.S[1] = r ? 2 - r : 0; if (s.S[0] + pmax > 1 || s.S[1] + smax > 1 || s.S[0] + tot + s.S[1] > 1) continue;
+        for (int l = 0; l <= K + 1 + BE; l++) for (int r = 0; r <= K + 1 + BE; r++) { s.nz[0] = l > 0; s.S[0] = l ? BE + 1 - l : 0; s.nz[1] = r > 0; s.S[1] = r ? BE + 1 - r : 0; if (s.S[0] + pmax > BE || s.S[1] + smax > BE || s.S[0] + tot + s.S[1] > BE) continue;
           for (s.e[0] = 0; s.e[0] < 3; s.e[0]++) for (s.e[1] = 0; s.e[1] < 3; s.e[1]++) { auto test = [&]() { st++; int b = best(s); if (b > 0) b = min(b, best(mir(s))); h[b]++; if (b == 99 || (c > 2 && b >= atoi(a[2]))) { bad += b == 99;
 #pragma omp critical
                 { static int shown = 0; string sig = string(1, "EO"[s.R]) + to_string(s.v) + (s.leaf ? "l" : "") + to_string(s.vb) + to_string(s.oz) + to_string(s.tc) + to_string(s.nz[0]) + to_string(s.nz[1]); for (int i = 0; i < W; i++) sig += s.w[i] ? '1' : '0'; static set<string> seen; if (seen.insert(sig).second && shown++ < 40) { printf("%s R=%c b=%d v=%d%s vb%d oz%d tc%d | left end %d nz %d S %d | ", b == 99 ? "NO CUT" : "far cut", "EO"[s.R], b, s.v, s.leaf ? "leaf" : "", s.vb, s.oz, s.tc, s.e[0], s.nz[0], s.S[0]); for (int i = 0; i < W; i++) printf(Estep(s, i) ? "%d" : "%d'", s.w[i]); printf(" | right end %d nz %d S %d g1 %d\n", s.e[1], s.nz[1], s.S[1], g1); } } } };
