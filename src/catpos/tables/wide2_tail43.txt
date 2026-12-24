@@ -1,4 +1,4 @@
-# sizes 43 up: fill / listed / mid / longer search of the open pairs (48, 49: reader B's search, 3000 steps, 3000 restarts)
+# sizes 43 up: fill / listed / mid / longer search of the open pairs (reader B's search, out/b2/base)
 beta 2, 44 to 44 nodes (all words): written-out parts used 4878342, states 291501507, left 289076763; full words 25997436, tests 571959987, without a cut 9179787; 44:9179787
 beta 2, 45 to 45 nodes (all words): written-out parts used 5948840, states 362581651, left 272441864; full words 37080261, tests 602707310, without a cut 8597624; 45:8597624
 beta 2, 46 to 46 nodes (all words): written-out parts used 7213840, states 450352589, left 259505181; full words 52920134, tests 636443967, without a cut 8154510; 46:8154510
@@ -6,6 +6,21 @@ beta 2, 47 to 47 nodes (all words): written-out parts used 8847978, states 55983
 beta 2, 48 to 48 nodes (all words): written-out parts used 10895996, states 694865297, left 337012564; full words 107265257, tests 1120988415, without a cut 7127211; 48:7127211
 beta 2, 49 to 49 nodes (all words): written-out parts used 13085341, states 859215560, left 401996269; full words 150576175, tests 1558522277, without a cut 6670667; 49:6670667
 beta 2, 50 to 50 nodes (all words): written-out parts used 15693460, states 1056077732, left 474287949; full words 205234301, tests 2130046317, without a cut 6035137; 50:6035137
+beta 2, 51 to 51 nodes (all words): written-out parts used 18649956, states 1292458804, left 551020375; full words 268781124, tests 2815211451, without a cut 4969130; 51:4969130
+beta 2, 52 to 52 nodes (all words): written-out parts used 22480027, states 1574933962, left 625681004; full words 334905770, tests 3545867604, without a cut 4050353; 52:4050353
+beta 2, 53 to 53 nodes (all words): written-out parts used 26010008, states 1894364227, left 685807987; full words 389731721, tests 4163753332, without a cut 3590753; 53:3590753
+beta 2, 54 to 54 nodes (all words): written-out parts used 30203176, states 2246209517, left 722193692; full words 420264569, tests 4534322377, without a cut 3485018; 54:3485018
+beta 2, 55 to 55 nodes (all words): written-out parts used 34479695, states 2627497240, left 721324256; full words 411533403, tests 4479544160, without a cut 3457667; 55:3457667
+beta 2, 56 to 56 nodes (all words): written-out parts used 38937459, states 2988879401, left 685555658; full words 367510396, tests 4033079091, without a cut 3397332; 56:3397332
+beta 2, 57 to 57 nodes (all words): written-out parts used 40823093, states 3227853131, left 607936662; full words 295088472, tests 3238255634, without a cut 2941210; 57:2941210
+beta 2, 58 to 58 nodes (all words): written-out parts used 42159967, states 3501220958, left 510847885; full words 214363834, tests 2348630199, without a cut 2282791; 58:2282791
+beta 2, 59 to 59 nodes (all words): written-out parts used 43109849, states 3780610501, left 405462938; full words 143546431, tests 1568453133, without a cut 1681155; 59:1681155
+beta 2, 60 to 60 nodes (all words): written-out parts used 43298753, states 4053656082, left 324945326; full words 91534392, tests 996460196, without a cut 1063937; 60:1063937
+beta 2, 61 to 61 nodes (all words): written-out parts used 45851840, states 4671350816, left 277343676; full words 67049067, tests 720803650, without a cut 452326; 61:452326
+beta 2, 62 to 62 nodes (all words): written-out parts used 50652985, states 5550868312, left 265321167; full words 54527486, tests 591975940, without a cut 95437; 62:95437
+beta 2, 63 to 63 nodes: written-out parts used 5356015, states 462716355, left 2836040; full words 4523360, tests 44783307, without a cut 24; 63:24
+beta 2, 64 to 64 nodes: written-out parts used 4951579, states 416573937, left 1355338; full words 2440910, tests 24314316, without a cut 16; 64:16
+beta 2, 65 to 65 nodes: written-out parts used 4487779, states 369379199, left 528208; full words 940540, tests 9264993, without a cut 0;
 n=44 words 14632 pairs 643808 no cut: pairs 262419 in 13696 words; by number of bare interior nodes: 6:8 7:197 8:1518 9:6745 10:17813 11:33749 12:49013 13:61732 14:43465 15:26091 16:17473 17:4186 18:429
 n=45 words 21024 pairs 946080 no cut: pairs 305007 in 19193 words; by number of bare interior nodes: 7:148 8:1358 9:6062 10:17736 11:34695 12:60747 13:62030 14:48830 15:46738 16:21035 17:4650 18:878 19:100
 n=46 words 29816 pairs 1371536 no cut: pairs 343451 in 23586 words; by number of bare interior nodes: 7:146 8:1444 9:6606 10:18156 11:43079 12:56581 13:63615 14:74771 15:50365 16:18790 17:7416 18:2343 19:139
@@ -13,12 +28,44 @@ n=47 words 42698 pairs 2006806 no cut: pairs 412596 in 34370 words; by number of
 n=48 words 60840 pairs 2920320 no cut: pairs 428298 in 39378 words; by number of bare interior nodes: 7:102 8:1169 9:6482 10:15466 11:30502 12:60348 13:88762 14:77905 15:65716 16:55735 17:20126 18:4843 19:1023 20:119
 n=49 words 86977 pairs 4261873 no cut: pairs 377428 in 38164 words; by number of bare interior nodes: 7:30 8:552 9:2700 10:7864 11:25403 12:53589 13:60910 14:69085 15:82954 16:47225 17:16786 18:7208 19:2843 20:259 21:20
 n=50 words 123639 pairs 6181950 no cut: pairs 355252 in 34679 words; by number of bare interior nodes: 7:30 8:441 9:2065 10:7589 11:24261 12:35800 13:56138 14:82675 15:70156 16:35995 17:22815 18:14777 19:2261 20:222 21:27
+n=51 words 177043 pairs 9029193 no cut: pairs 378666 in 36288 words; by number of bare interior nodes: 7:33 8:292 9:1970 10:8567 11:17846 12:36291 13:67014 14:77359 15:63900 16:47307 17:41426 18:13035 19:3020 20:536 21:70
+n=52 words 251899 pairs 13098748 no cut: pairs 433035 in 41473 words; by number of bare interior nodes: 7:36 8:277 9:2010 10:6381 11:18202 12:41868 13:68764 14:74540 15:75838 16:76479 17:43027 18:17497 19:6100 20:1816 21:190 22:10
+n=53 words 359925 pairs 19076025 no cut: pairs 514986 in 48623 words; by number of bare interior nodes: 7:30 8:245 9:1602 10:6787 11:19266 12:44584 13:61976 14:86980 15:107841 16:87755 17:51980 18:27763 19:14474 20:3093 21:560 22:50
+n=54 words 512748 pairs 27688392 no cut: pairs 626427 in 58542 words; by number of bare interior nodes: 7:30 8:298 9:1845 10:6904 11:21501 12:42104 13:65939 14:110544 15:126216 16:100104 17:68614 18:54950 19:19789 20:5893 21:1448 22:238 23:10
+n=55 words 732703 pairs 40298665 no cut: pairs 714752 in 66991 words; by number of bare interior nodes: 7:33 8:234 9:1891 10:7805 11:19501 12:32455 13:78087 14:130027 15:116928 16:103033 17:118287 18:64436 19:26641 20:11148 21:3709 22:482 23:55
+n=56 words 1042896 pairs 58402176 no cut: pairs 741274 in 69020 words; by number of bare interior nodes: 8:234 9:2077 10:5577 11:8397 12:37216 13:92333 14:83146 15:92058 16:158013 17:123339 18:67081 19:42712 20:23192 21:4779 22:944 23:165 24:11
+n=57 words 1490505 pairs 84958785 no cut: pairs 711964 in 65162 words; by number of bare interior nodes: 8:234 9:735 10:352 11:9167 12:40301 13:32523 14:55138 15:130971 16:142263 17:98093 18:94970 19:76301 20:21840 21:6541 22:2141 23:383 24:11
+n=58 words 2123274 pairs 123149892 no cut: pairs 675955 in 60450 words; by number of bare interior nodes: 9:24 10:372 11:8862 12:7035 13:24264 14:72821 15:99760 16:90146 17:128356 18:149811 19:55112 20:21993 21:12487 22:4354 23:498 24:60
+n=59 words 3031691 pairs 178869769 no cut: pairs 584464 in 51199 words; by number of bare interior nodes: 9:24 10:289 11:1166 12:7297 13:29817 14:42772 15:46539 16:109846 17:180404 18:75643 19:32245 20:34960 21:19922 22:2808 23:564 24:156 25:12
+n=60 words 4319754 pairs 259185240 no cut: pairs 387422 in 33438 words; by number of bare interior nodes: 9:13 10:111 11:1179 12:8239 13:12428 14:11551 15:53496 16:136820 17:53233 18:16164 19:44563 20:44019 21:4166 22:504 23:756 24:180
+n=61 words 6169320 pairs 376328520 no cut: pairs 162486 in 13881 words; by number of bare interior nodes: 10:137 11:1266 12:1830 14:12729 15:59639 16:15093 18:20386 19:48193 20:1845 22:600 23:768
+n=62 words 8789024 pairs 544919488 no cut: pairs 33850 in 2875 words; by number of bare interior nodes: 9:14 10:111 11:9 12:1 14:12729 18:20386 22:600
+n=63 words 12549256 pairs 790603128 no cut: pairs 24 in 11 words; by number of bare interior nodes: 10:20 11:2 12:2
+n=64 words 17886115 pairs 1144711360 no cut: pairs 17 in 5 words; by number of bare interior nodes: 9:13 10:1 11:3
+n=65 words 25530117 pairs 1659457605 no cut: pairs 1 in 1 words; by number of bare interior nodes: 10:1
 n=44 words 396368 demands 5898953804: left after cuts 1105125 in 130555 words; found 1105091, open 34; pairs not OK 10
 n=45 words 379107 demands 5917681164: left after cuts 804111 in 94913 words; found 803987, open 124; pairs not OK 44
 n=46 words 369064 demands 6028562440: left after cuts 633097 in 67158 words; found 633043, open 54; pairs not OK 17
 n=47 words 369420 demands 6308402368: left after cuts 475632 in 40921 words; found 475628, open 4; pairs not OK 1
 n=48 words 348216 demands 6211056656: left after cuts 397178 in 24853 words; found 397156, open 22; pairs not OK 3
 n=49 words 328681 demands 6116060924: left after cuts 342277 in 17807 words; found 342231, open 46; pairs not OK 7
+n=50 words 296808 demands 5752960844: left after cuts 202935 in 7800 words; found 202935, open 0; pairs not OK 0
+n=51 words 245166 demands 4953663272: left after cuts 127179 in 5883 words; found 127179, open 0; pairs not OK 0
+n=52 words 196198 demands 4132931640: left after cuts 166266 in 8116 words; found 166266, open 0; pairs not OK 0
+n=53 words 172500 demands 3779646760: left after cuts 73175 in 3318 words; found 73175, open 0; pairs not OK 0
+n=54 words 164784 demands 3750975608: left after cuts 15231 in 755 words; found 15231, open 0; pairs not OK 0
+n=55 words 163679 demands 3865613884: left after cuts 681 in 55 words; found 681, open 0; pairs not OK 0
+n=56 words 158910 demands 3889491260: left after cuts 579 in 51 words; found 579, open 0; pairs not OK 0
+n=57 words 135586 demands 3443559716: left after cuts 175 in 18 words; found 175, open 0; pairs not OK 0
+n=58 words 103331 demands 2727249032: left after cuts 18 in 9 words; found 18, open 0; pairs not OK 0
+n=59 words 74661 demands 2042461384: left after cuts 0 in 0 words; found 0, open 0; pairs not OK 0
+n=60 words 46521 demands 1314333340: left after cuts 76 in 4 words; found 76, open 0; pairs not OK 0
+n=61 words 19548 demands 570177420: left after cuts 0 in 0 words; found 0, open 0; pairs not OK 0
+n=62 words 4073 demands 122940496: left after cuts 0 in 0 words; found 0, open 0; pairs not OK 0
+n=63 words 11 demands 342244: left after cuts 0 in 0 words; found 0, open 0; pairs not OK 0
+n=64 words 5 demands 160048: left after cuts 0 in 0 words; found 0, open 0; pairs not OK 0
+n=65 words 1 demands 32860: left after cuts 4 in 1 words; found 0, open 4; pairs not OK 1
+done
 n=43 words 16 demands 224312: left after cuts 139 in 16 words; found 139, open 0; pairs not OK 0
 n=44 words 10 demands 147328: left after cuts 91 in 10 words; found 91, open 0; pairs not OK 0
 n=45 words 44 demands 672596: left after cuts 368 in 44 words; found 368, open 0; pairs not OK 0
@@ -28,3 +75,6 @@ n=48 words 3 demands 52536: left after cuts 28 in 3 words; found 22, open 6; pai
 n=49 words 7 demands 127436: left after cuts 206 in 7 words; found 202, open 4; pairs not OK 1
 n=48 words 1 demands 400 excluded 0 labellings 70 unsettled 0 (impossible 0) excluded-but-met 0  0.3s
 n=49 words 1 demands 400 excluded 0 labellings 79 unsettled 0 (impossible 0) excluded-but-met 0  0.3s
+# 65 nodes, word 00101010101010101101111111111111111101: the first run called all 140 demands of node 37 impossible, because (1<<64)-1 is 0 in 64 bits; mask corrected in small2.sh. After it: node 37 with 30000 restarts, then all 65 nodes with 3000 restarts
+n=65 words 1 demands 140 excluded 0 labellings 42 unsettled 0 (impossible 0) excluded-but-met 0  0.3s
+n=65 words 1 demands 32860 excluded 0 labellings 424 unsettled 0 (impossible 0) excluded-but-met 0  2.7s
