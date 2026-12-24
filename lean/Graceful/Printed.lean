@@ -11,7 +11,11 @@ For every statement of `Graceful/Classical/` that needed a repair: the version b
 false, with the witness.  The repaired version has the plain name in the file for that paper.
 
 * `…_AsPrinted`: the wording was checked in the paper (ledger rows 208, 218).
-* `…_AsQuoted`: the wording of our notes; whether the paper prints the missing condition elsewhere is not checked.
+* `…_AsQuoted`: the wording of OUR NOTES, not of the paper.  Checked against the page images on 23 Dec 2026: in all
+  five cases the paper prints the missing condition (Shiue–Lu Thm 2.2 p. 458 and Thm 2.3 p. 460: q ≥ 2, and in 2.3 the
+  vertex is the centre; Rosa–Širáň Thm 14 p. 214: n ≥ 3 edges; Kotzig 1984 Lemma 1 p. 201 and Thm 7 p. 204: greater
+  than 1).  So these record a slip in our quoting, not an error of the authors.  One printed slip remains:
+  Rosa–Širáň Corollary 16 (p. 215) and the abstract omit n ≥ 3.
 -/
 
 open SimpleGraph Finset
