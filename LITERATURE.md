@@ -51,6 +51,9 @@ witness. Drawn graphs are lists of nodes and edges, and a script checked the lab
 copies are private and are not in this repository. The brief is [here](notes/briefs/2026-12-23_pdf_pass.md). Each copy lists
 the paper's misprints and its counting convention (does n count nodes or edges?).
 
+"Read twice" (24 December 2026, [brief](notes/briefs/2026-12-23_pdf_verify.md)): a second reader typed the page's statements from the image before
+seeing the copy, then proofread every line. It says that the copy says what the page says; the papers' proofs were not refereed.
+
 | Paper | How read | What n counts, and what to watch |
 |---|---|---|
 | Rosa 1967 | 7 of 7 pages by image, **read twice** (32 statements typed blind, 0 corrections) | n = edges; C_n is a path. Replaces our OCR reading |
@@ -62,7 +65,7 @@ the paper's misprints and its counting convention (does n count nodes or edges?)
 | Rosa, Širáň 1995 | 15 of 15 by image (screenshots), **read twice** (43 typed blind, no statement misread; 4 small corrections) | n = edges. Thm 14 says n ≥ 3 edges; Cor. 16 and the abstract leave it out |
 | Chen, Lu, Yeh 1997 | 12 of 12 by image, **read twice** (41 typed blind, no statement misread; 3 small corrections) | "Banana tree" (p. 344): the i-th star has exactly i−1 edges, so Thm 5 is not about arbitrary stars |
 | Gallian, survey, 1st edition 1998 | 43 of 43 by image | P_n has n nodes |
-| Van Bussel, MSc thesis 2000 | 168 of 168 by image, second half proofread by a second reader | n = nodes, m = edges |
+| Van Bussel, MSc thesis 2000 | 168 of 168 by image, **read twice** (427 typed blind; one differed, a typeface only; 31 misprints marked) | n = nodes, m = edges. Its own slips: p. 33, k-graceful cycles with n ≡ 3 (mod 4): the bound is too large (the triangle is not 3-graceful); p. 39, line-graceful: m printed for n; p. 65, Lemma 3.1(a): the bound is one too small for its own definition of k-graceful |
 | Van Bussel 2004 | 26 of 26 by image, **read twice** (87 typed blind, no statement misread; 1 misprint marked) | P_k has k nodes |
 | Cattell 2007 | 16 of 16 by image, **read twice** (35 typed blind, no statement misread; 5 small corrections) | P_n has n nodes. **Note added in proof**, p. 3176. Thm 2 as printed misses labels at the centres of the paths of 5 and 9 nodes; Thms 3 and 5 fail at the centre of the path of 5 nodes |
 | Shiue, Lu 2012 | 11 of 11 by image, **read twice** (41 typed blind, no statement misread; 2 misprints marked) | in the comet S_{k,q}, q counts the edges of a leg. Thm 2.2 says q ≥ 2, Thm 2.3 says size q ≥ 2 and takes c to be the centre of the tree |
@@ -74,7 +77,7 @@ the paper's misprints and its counting convention (does n count nodes or edges?)
 | Gallian, survey, 28th edition 2025 | 805 of 805 by image, one reader per page (publisher's open-access file) | P_n has n nodes. More than 1,000 misprints marked: check the cited paper. P. 10 says Cattell showed certain labels cannot be had on a path; Cattell says only that these cases are in doubt |
 | Arnold, Vitor 2026 | 39 of 39 by image, **read twice** (62 typed blind, no statement misread; 14 misprints marked) | n changes meaning between sections. Algorithm 6.1, line 5 prints \<; its own Tables 6 and 7 need ≤. The failing roots are found by search, not proved |
 | Shan, Zhong 2026 | 17 of 17 by image, **read twice** (52 typed blind, no statement misread; 1 slip marked) | P_n has n nodes; leg lengths count edges |
-| Liu 2026 | 77 of 77 by image | N = edges of the final tree, n = nodes of the core |
+| Liu 2026 | 77 of 77 by image, **read twice** (290 typed blind, 0 corrections) | N = edges of the final tree, n = nodes of the core |
 
 The five statements that [`lean/Graceful/Printed.lean`](lean/Graceful/Printed.lean) marks `AsQuoted` (Shiue–Lu Thms 2.2 and 2.3,
 Rosa–Širáň Thm 14, Kotzig 1984 Lemma 1 and Thm 7) all print the condition our notes had dropped (n > 1, q ≥ 2 or n ≥ 3): the fault was in our
