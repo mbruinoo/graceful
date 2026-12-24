@@ -11,7 +11,7 @@
 | – used by `half.cpp` | 36 | no | no |
 | – used by `unify.cpp`, `mid.cpp` (Theorem U) | 64 | no | no, and tested again |
 | – used by `mid.cpp` (surplus 2, Conjecture) | 65 | **yes**: one pair falsely open, since settled with the mask corrected | no |
-| `check_aprime/ap.h`, `Srch` (A′) | about 107 (13 leftover demands of `fam`, `settle`) | **yes** | inside the search from 66 on; `verify` (sets, no masks) then tests every labelling, and 0 were left open |
+| `check_aprime/ap.h`, `Srch` (A′) | at most 110 (leftover demands of `fam`, `settle`) | **yes** | inside the search from 66 on; `verify` (sets, no masks) then tests every labelling, and 0 were left open |
 | `check_aprime/tail_second.cpp` (A′) | 32 | no | yes at 65, but `verify` follows; arrays end at 40 |
 | `inner_truth.cpp` (V′, small sizes) | 24 | no | no recorded claim beyond 24 |
 | referee A `work_wide_A/core.h`, `core64.h` | 64 | no | no, and tested again |
