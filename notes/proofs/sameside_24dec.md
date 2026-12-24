@@ -6,8 +6,6 @@
 
 **Corollary 2.** *Take two such trees and join any node of one to any node of the other by an edge. The new tree has an α-labelling.* In general it is not a caterpillar.
 
-**DRAFT, 24 Dec 2026: the search for 38 to 58 nodes is still running, so there is no verdict yet; marks of the form @@…@@ are still to be filled in.** The line below is what the file will say if that run ends with nothing open.
-
 **Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base: 15 to 95 nodes by program, from 96 nodes on by hand (§§3 to 5). No case of the hand part rests on a program. For every size in the computed part there are two or more separate programs (table in §6). Not a claim that the result is new.
 
 ![where the tree is cut](../../figures/sameside_cuts.png)
@@ -220,18 +218,18 @@ So for n ≥ 96 both pieces have at least 31 nodes. A piece with at least 20 nod
 
 ## 6. The computed part: 15 to 95 nodes
 
-My programs were written, and had their answer, before I opened any program or labelling of the first writer or of referee A. **None of my base labellings comes from joining or from anyone else.** They come from a plain search that always decides next the node, place or sum with the fewest options left ([`search.h`](check_sameside/search.h)); each is tested from the definition before it counts.
+I knew the first write-up and A's report, but opened no program and no labelling of the first writer or of referee A. **None of my base labellings comes from joining or from anyone else.** They come from a plain search that always decides next the node, place or sum with the fewest options left ([`search.h`](check_sameside/search.h)); each is tested from the definition before it counts.
 
 | Nodes | What is shown | My program | Result |
 |---|---|---|---|
 | 15 to 18 | every place of every node | [`check.cpp`](check_sameside/check.cpp) `lists`: complete lists of all α-labellings | nothing missing but the exception; no excluded demand is ever met |
 | 15 to 30 | every place of every node | `check base`: search only | nothing missing but the exception |
-| 31 to @@T@@ | Jp for every word and node | `check base`: search only; from 40 nodes on, pairs with a usable cut into good pieces are skipped | **every allowed demand met, 0 open** |
+| 31 to 61 | Jp for every word and node | `check base`: search only; from 40 nodes on, pairs with a usable cut into good pieces are skipped | **every allowed demand met, 0 open** |
 | 59 to 95 | a usable cut into good pieces for every word and node | [`sweep.cpp`](check_sameside/sweep.cpp) | **no pair without one** |
 
 A *good piece* is a pair (word, node) for which Jp has been shown: all pairs with 31 nodes or more (induction), and those of 20 to 30 nodes for which the search met every allowed demand. At 28 and 30 nodes these are all pairs. From 90 nodes on both pieces have at least 31 nodes.
 
-**The seams.** 30 | 31: the theorem directly to 30, the Claim from 31. 58 | 59: the search handles every pair without a usable cut to @@T@@ nodes; from 59 on there is no such pair. 95 | 96: the sweep goes to 95 (it also passes at 95 with pieces of 31 or more), Lemma 2 starts at 96. No size is left to neither.
+**The seams.** 30 | 31: the theorem directly to 30, the Claim from 31. 58 | 59: the search handles every pair without a usable cut to 58 nodes (8 pairs are left there); from 59 on there is no such pair. 95 | 96: the sweep goes to 95 (from 90 on it passes with pieces of 31 nodes or more alone), Lemma 2 starts at 96. No size is left to neither.
 
 **Two separate programs for every size?** Yes:
 
@@ -247,7 +245,7 @@ For 31 to 58 nodes the two programs that do not depend on each other are the wri
 *Further checks.*
 * At 28 and 31 nodes [`verify.py`](check_sameside/verify.py), which shares no code with the program, reads the labellings (70,493 and 126,818), tests each from the definition, writes out the allowed demands from the shapes C, D, E of §2, and finds all 1,458,300 and 3,203,440 of them met, and none of the excluded ones.
 * Joining rule: every triple (first spine node, v, last spine node) that joining predicts at 4 to 17 nodes is in the complete lists (143,610 at 17 nodes).
-* Lemma 2: [`lemma2.cpp`](check_sameside/lemma2.cpp) makes the choice exactly as the text of §4 and tests U1 to U5 from their wording. @@L2@@ The proof does not need this check.
+* Lemma 2: [`lemma2.cpp`](check_sameside/lemma2.cpp) makes the choice exactly as the text of §4 and tests U1 to U5 from their wording. No failure for all words with 24 to 32 letters (33,601,604 pairs of word and node; every branch of the text occurs), nor for random words with 60 to 62 and 100 to 160 letters (28,062,861 pairs). The proof does not need this check.
 * At 14 nodes the theorem **Fails**: 0 1 0 1 1 1 0 1 0, step 5, places 2 and 6, and 0 1 1 1 1 1 0 1, step 3, places 3 and 4 (complete lists; the same four as the writer and A).
 
 ## 7. What is not claimed
@@ -260,8 +258,15 @@ Nothing here covers interior bare spine nodes on both sides (but see §9), or tw
 * **Lemma 1.** The same conditions U1 to U5. The case "x has no interior 0 and z has a leaf" uses A's count mod 2.
 * **Lemma 2 is a new, shorter argument.** One number per cut (δ, or λ and ρ) measures how far the cut is from the middle, and the conditions become bounds on it that are symmetric under mirroring. All cases are above. I did not go through the case list of the first write-up; it is no longer needed.
 * **Base** without joining.
+* **A cold reading.** A helper session read §§1 to 5 by hand without opening anything else. It found a missing subcase in §4b (b was defined as the smallest step with ρ ≥ 0, which can be a itself) and a wrong value of δ in case 1b. Both are corrected above, and I checked both corrections. It found the rest right.
 
-@@LEAD@@
+## 9. Lead: one bare spine node on the wrong side
+
+Take words with exactly one interior 0 on the other side (and at least one on the first), no two neighbouring 0s at the ends of the word. **Observation:** *every node takes every place at 16 to 26 nodes* (all such words, 1,201 at 26 nodes up to mirroring; [`lead.cpp`](check_sameside/lead.cpp), search only). Referee A had 16 to 20. At 15 nodes one request stays open, the one A found.
+
+*Does the proof extend?* Not done; it looks likely. Lemma 1 hardly uses the class: only "z and the letter before it are not both bare" and the list of tight shapes. In Lemma 2 the wrong 0 shifts δ, λ, ρ by at most 1, so 6 in place of 5 in U2 may do. Two things are missing:
+* new forced places. With 0 0 or 0 0 0 inside the word the chain of forced places next to an end gets longer, and u can be bare in a left cut. The list of tight shapes and the cases for U4 must be redone.
+* a base. With the demands as they are (5 places, the present list of forced places) 4,684 demands are open at 22 nodes and 2,302 at 24, so the number falls. There are about 6 times as many words as in the main class at 24 nodes, so the same base would take a good part of a day on 4 cores.
 
 ## 10. Commands
 
@@ -269,7 +274,7 @@ Nothing here covers interior bare spine nodes on both sides (but see §9), or tw
 cd notes/proofs/check_sameside; mkdir -p bin; for p in check sweep lemma2; do g++ -O3 -march=native -std=c++17 -fopenmp -o bin/$p $p.cpp; done
 bin/check lists 18                                          # 15 seconds
 GOODOUT=bin/good.txt bin/check base 14 31                   # about 1 minute
-GOOD=bin/good.txt bin/check base 32 58                      # @@TIME@@
+GOOD=bin/good.txt bin/check base 32 58                      # about 75 minutes on 4 cores; the last pairs are at 58
 for n in $(seq 57 95); do bin/sweep $n bin/good.txt; done   # about 6 minutes
 bin/check base 31 31 bin/c31.txt; python3 verify.py bin/c31.txt 31
 bin/lemma2 24 32; bin/lemma2 60 62 random 20000; bin/lemma2 100 160 random 1500

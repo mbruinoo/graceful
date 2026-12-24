@@ -1,0 +1,2 @@
+n=28: 248 words, 70493 labellings right, 1458300 allowed demands, 0 not met, 4172 excluded, none of them met
+n=31: 440 words, 126818 labellings right, 3203440 allowed demands, 0 not met, 5316 excluded, none of them met

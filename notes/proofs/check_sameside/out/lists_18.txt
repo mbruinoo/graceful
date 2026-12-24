@@ -1,0 +1,23 @@
+n=2 words 0 labellings 0 | (node,place) pairs missing 0, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 0 all in the lists | 0s
+n=3 words 2 labellings 4 | (node,place) pairs missing 0, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 0 all in the lists | 0s
+n=4 words 2 labellings 8 | (node,place) pairs missing 0, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 0 all in the lists | 0s
+n=5 words 3 labellings 10 | (node,place) pairs missing 4, exception 2 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 0 all in the lists | 0s
+n=6 words 4 labellings 18 | (node,place) pairs missing 18, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 94 all in the lists | 0s
+n=7 words 5 labellings 24 | (node,place) pairs missing 22, exception 4 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 168 all in the lists | 0s
+n=8 words 7 labellings 58 | (node,place) pairs missing 42, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 336 all in the lists | 0s
+n=9 words 9 labellings 174 | (node,place) pairs missing 20, exception 8 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 714 all in the lists | 0s
+n=10 words 11 labellings 446 | (node,place) pairs missing 26, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 1162 all in the lists | 0s
+n=11 words 14 labellings 936 | (node,place) pairs missing 18, exception 12 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 2178 all in the lists | 0s
+n=12 words 18 labellings 2032 | (node,place) pairs missing 28, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 4988 all in the lists | 0s
+n=13 words 22 labellings 4824 | (node,place) pairs missing 16, exception 18 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 10402 all in the lists | 0s
+n=14 words 27 labellings 13312 | (node,place) pairs missing 6, exception 0 | allowed demands 0 not met 0, excluded 0 none met | triples from joining 20656 all in the lists | 0s
+   missing: 10111110 node 5 place 3
+   missing: 10111110 node 5 place 4
+   missing: 01111101 node 2 place 3
+   missing: 01111101 node 2 place 4
+   missing: 010111010 node 4 place 2
+   missing: 010111010 node 4 place 6
+n=15 words 34 labellings 38654 | (node,place) pairs missing 0, exception 24 | allowed demands 50816 not met 23502, excluded 2248 none met | triples from joining 39082 all in the lists | 0s
+n=16 words 42 labellings 113354 | (node,place) pairs missing 0, exception 0 | allowed demands 73856 not met 25320, excluded 1680 none met | triples from joining 76014 all in the lists | 1s
+n=17 words 51 labellings 332886 | (node,place) pairs missing 0, exception 32 | allowed demands 101572 not met 15322, excluded 2940 none met | triples from joining 143610 all in the lists | 3s
+n=18 words 63 labellings 1026352 | (node,place) pairs missing 0, exception 0 | allowed demands 143684 not met 15844, excluded 2180 none met | triples from joining 258086 all in the lists | 15s
