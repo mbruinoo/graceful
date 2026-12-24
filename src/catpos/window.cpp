@@ -1,0 +1,35 @@
+// window W : Lemma 2 of WIDE.md for all sizes as a finite check.  Class U(1); E = the side whose bare interior nodes are never outnumbered by more than 1.
+// A state = W letters around the balance point of side R (the side of v) + facts about the two far parts: end letter (1, bare on E, bare on O), any bare interior node there?, surplus S = #bare O - #bare E of the far interior part (from -K to 1).
+// For every state and every place of v (in the window; far right / far left with all combinations of: v itself bare, other bare nodes there, v tight with the end) print whether a cut inside the window meets U1-U5 (U2: miss <= 5, or 6 if both pieces have a free parity: then the parity at the joint is chosen so that the place Q_y - 6 is not asked for), and the largest imbalance |R_x - R_y| needed.
+#include <bits/stdc++.h>
+#include <omp.h>
+using namespace std; int W, K; bool run3 = getenv("RUN3"); /* RUN3=1: no three bare spine nodes in a row, end nodes included */
+struct St { int w[24], par; /* step i is an E-step iff (i+par) even */ int e[2], nz[2], S[2]; /* 0 left, 1 right */ int R, g; /* side of v: 0 = E, 1 = O; g = R_x - R_y at the left border of the window */ int v, leaf; /* v: 0..W-1, or W = far right, -1 = far left */ int vb, oz, tc; };
+static inline bool Estep(const St& s, int i) { return ((i + s.par) & 1) == 0; }
+static St mir(const St& s) { St r = s; for (int i = 0; i < W; i++) r.w[i] = s.w[W - 1 - i]; r.par = (s.par + W - 1) & 1; swap(r.e[0], r.e[1]); swap(r.nz[0], r.nz[1]); swap(r.S[0], r.S[1]); int t = s.g; for (int i = 0; i < W; i++) t += 2 * (Estep(s, i) == (s.R == 0) ? 1 : s.w[i]); r.g = -t; r.v = W - 1 - s.v; return r; }
+// best |g| over left cuts (v on the right), 99 = none
+static int best(const St& s) { int b = 99; if (s.v < 0) return b; int far[2]; for (int q = 0; q < 2; q++) far[q] = s.S[q] + (s.e[q] == 1 ? -1 : s.e[q] == 2 ? 1 : 0); int tot = 0, zt = 0; for (int i = 0; i < W; i++) if (!s.w[i]) tot += Estep(s, i) ? -1 : 1, zt++;
+  int g = s.g, sx = far[0], zb = 0; /* zb = bare nodes of the window before step k-1 */ for (int k = 1; k < W - 4; k++) { int i = k - 1; g += 2 * (Estep(s, i) == (s.R == 0) ? 1 : s.w[i]); if (!s.w[i]) sx += Estep(s, i) ? -1 : 1; int zbef = zb; if (!s.w[i]) zb++; if (g > 0) break; if (k < 4 || s.v < k + 1) continue; int sy = far[0] + tot + far[1] - sx; bool zE = Estep(s, i); int u2 = -g + (s.R == 0 ? (zE ? sy : -sx) : (zE ? sx : -sy)); if (u2 > 6) continue; bool six = u2 == 6; if (-g >= b) continue;
+    bool zl = s.w[k - 1], ul = s.w[k]; bool xf = s.nz[0] || zbef; if (!(xf || zl || s.e[0])) continue; if (!zl && !s.w[k - 2] && !s.nz[0] && !s.e[0]) { // z bare end node of x, tight only if the far end is leafed (else the zigzag does it)
+      int r = 0; while (k - 2 - r >= 0 && !s.w[k - 2 - r]) r++; if (r == zbef) continue; }
+    int za = zt - zb - !ul; // bare window nodes in y other than u
+    if (s.v < W) { bool vz = !s.leaf && !s.w[s.v]; bool yf = s.nz[1] || za - vz > 0; if (six && !(xf && yf)) continue; if (!(yf || ul || (s.e[1] && !vz))) continue; if (s.v == k + 1 && !s.nz[1]) { int a = s.leaf ? k + 2 : k + 1, r = 0; while (a + r < W && !s.w[a + r]) r++; if (r == za && (s.leaf ? r > 0 : r > 1)) continue; } }
+    else { bool yf = s.oz || za > 0; if (six && !(xf && yf && !(s.tc && za == 0))) continue; if (!(yf || ul || (s.e[1] && !s.vb))) continue; if (s.tc && za == 0 && !(ul && (xf || -g >= 2))) continue; }
+    b = -g; } return b; }
+int main(int c, char** a) { W = atoi(a[1]); K = W / 2 + 6; vector<vector<int>> win; vector<int> pr; 
+  for (int par = 0; par < 2; par++) { vector<int> w; function<void(int, int, int)> go = [&](int i, int run, int d) { if (i == W) { win.push_back(w); pr.push_back(par); return; } w.push_back(1); go(i + 1, 0, d); w.back() = 0; int d2 = max(0, d + (((i + par) & 1) ? 1 : -1)); if (run < 2 && d2 <= 1) go(i + 1, run + 1, d2); w.pop_back(); }; go(0, 0, 0); }
+  long st = 0, bad = 0; vector<long> hist(100, 0); 
+#pragma omp parallel for schedule(dynamic, 16) reduction(+ : st, bad)
+  for (size_t q = 0; q < win.size(); q++) { vector<long> h(100, 0); St s; for (int i = 0; i < W; i++) s.w[i] = win[q][i]; s.par = pr[q]; int pmax = 0, tot = 0; for (int i = 0; i < W; i++) { if (!s.w[i]) tot += Estep(s, i) ? -1 : 1; pmax = max(pmax, tot); } int smax = 0, t2 = 0; for (int i = W - 1; i >= 0; i--) { if (!s.w[i]) t2 += Estep(s, i) ? -1 : 1; smax = max(smax, t2); }
+    for (s.R = 0; s.R < 2; s.R++) { int H = W / 2; auto inc = [&](int i) { return Estep(s, i) == (s.R == 0) ? 1 : s.w[i]; }; if (!inc(H)) continue; int pre = 0; for (int i = 0; i < H; i++) pre += 2 * inc(i);
+      for (int g1 = -1; g1 <= 0; g1++) { s.g = g1 - pre;
+        for (int l = 0; l <= K + 2; l++) for (int r = 0; r <= K + 2; r++) { s.nz[0] = l > 0; s.S[0] = l ? 2 - l : 0; s.nz[1] = r > 0; s.S[1] = r ? 2 - r : 0; if (s.S[0] + pmax > 1 || s.S[1] + smax > 1 || s.S[0] + tot + s.S[1] > 1) continue;
+          for (s.e[0] = 0; s.e[0] < 3; s.e[0]++) for (s.e[1] = 0; s.e[1] < 3; s.e[1]++) { auto test = [&]() { st++; int b = best(s); if (b > 0) b = min(b, best(mir(s))); h[b]++; if (b == 99 || (c > 2 && b >= atoi(a[2]))) { bad += b == 99;
+#pragma omp critical
+                { static int shown = 0; string sig = string(1, "EO"[s.R]) + to_string(s.v) + (s.leaf ? "l" : "") + to_string(s.vb) + to_string(s.oz) + to_string(s.tc) + to_string(s.nz[0]) + to_string(s.nz[1]); for (int i = 0; i < W; i++) sig += s.w[i] ? '1' : '0'; static set<string> seen; if (seen.insert(sig).second && shown++ < 40) { printf("%s R=%c b=%d v=%d%s vb%d oz%d tc%d | left end %d nz %d S %d | ", b == 99 ? "NO CUT" : "far cut", "EO"[s.R], b, s.v, s.leaf ? "leaf" : "", s.vb, s.oz, s.tc, s.e[0], s.nz[0], s.S[0]); for (int i = 0; i < W; i++) printf(Estep(s, i) ? "%d" : "%d'", s.w[i]); printf(" | right end %d nz %d S %d g1 %d\n", s.e[1], s.nz[1], s.S[1], g1); } } } };
+              s.vb = s.oz = s.tc = 0; for (s.v = 0; s.v < W; s.v++) for (s.leaf = 0; s.leaf <= s.w[s.v]; s.leaf++) if ((Estep(s, s.v) != (bool)s.leaf) == (s.R == 0)) test();
+              s.leaf = 0; for (int side = 0; side < 2; side++) { s.v = side ? -1 : W; int z = s.nz[side ? 0 : 1]; for (s.vb = 0; s.vb < 2; s.vb++) for (s.oz = 0; s.oz < 2; s.oz++) if ((s.vb || s.oz) == (z > 0)) for (s.tc = 0; s.tc < 2; s.tc++) { int q = s.S[side ? 0 : 1]; if (s.vb && !s.oz && q != (s.R ? 1 : -1)) continue; if (s.tc) { int e = s.e[side ? 0 : 1], eR = s.R + 1; bool ok; // the tight shapes: leaf of the end node; bare end node; leaf at the next step; bare node at the next step
+                if (s.vb) ok = s.oz && q == 0 && e != eR && !(run3 && e); else if (!z) ok = e == 0; else if (q == 0) ok = (e == 0 || e == eR) && !(run3 && e == eR && false); else ok = abs(q) == 1 && ((q == (s.R ? 1 : -1)) ? (e == 0 || e == eR) : e == eR); if (!ok) continue; } test(); } } } } } }
+#pragma omp critical
+    for (int i = 0; i < 100; i++) hist[i] += h[i]; }
+  printf("W=%d windows %zu states %ld without a cut %ld; imbalance needed:", W, win.size(), st, bad); for (int i = 0; i < 100; i++) if (hist[i]) printf(" %d:%ld", i, hist[i]); puts(""); }

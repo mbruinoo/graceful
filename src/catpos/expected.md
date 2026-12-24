@@ -36,3 +36,10 @@ of bare spine nodes on one side is at most beta in every stretch and j = beta + 
 **14. One start for a whole class.** Guess: cutting inside X with v on place 0 of the inner half gives the start for every X of the class. Result: yes, except 0 1…1 with an even number of 1s, which I had not foreseen: parity on both sides of the cut. Starts exist there too, by search.
 
 15. **Class U(1), `unify.cpp`** (24 Dec, written before the run). Expected: from about 31 to 34 nodes on every demand (j = 5) is met or excluded by its first sums; below that, open pairs thin out with size as for class S (β = 0: 160 pairs at 25 nodes, 0 at 31).
+
+Result: 31 to 34 nodes, 0 open (n = 25 to 30: 538, 209, 114, 46, 10, 9 pairs not found). Excluded by the first sums: always the same 44 or 52 demands per size, all with the bare interior nodes in one run of at most 2 beside v at an end.
+
+16. **Margin**: a cut between a spine node on E and the next on O nearest the balance point misses the balance by at most 3, and O - E inside a piece is at most β + 1, so j = β + 4 should do. (Agrees with the scan: j = 5 enough at M ≤ 6, not at 9; j = 6 enough at 9.)
+17. **Base above 34 nodes** (`cuts.cpp`, `mid.cpp`, `wide_base.sh`), expected: nothing open; from about 57 nodes on every pair has a simple cut. Samples of 1500 left-over words at 35, 38, 41, 44, 47 nodes: nothing open.
+
+18. **All sizes** (`window.cpp`, `small.cpp`): expected a cut always; found: always, except for words 0 0 0 1 … with v at step 2 (same trees as 1 0 1 …). Left out by the rule "no 000". From 65 nodes on no word is left, so the base is 31 to 64 nodes. Places without wishes, 16 to 30 nodes: nothing missing.

@@ -1,0 +1,8 @@
+n=65 words 4494291 pairs 292128915 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=66 words 1915755 pairs 126439830 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=67 words 721037 pairs 48309479 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=68 words 280310 pairs 19061080 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=69 words 41723 pairs 2878887 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=70 words 0 pairs 0 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=71 words 0 pairs 0 no cut: pairs 0 in 0 words; by number of bare interior nodes:
+n=72 words 0 pairs 0 no cut: pairs 0 in 0 words; by number of bare interior nodes:
