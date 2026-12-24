@@ -6375,6 +6375,8 @@ for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos a
 [`notes/library_check_23dec.md`](notes/library_check_23dec.md) (row 233). **Classical, overlapping in one tree per size:** Chung and Hwang (Ars Combin. 11, 1981, 239–250) prove that in a
 caterpillar whose spine nodes all carry the same number t of leaves (the two spine ends one more) every node can
 get 0 in a graceful labelling; t = 1 is in the second class, so for that tree the corollary is theirs (row 241).
+Their labellings, rebuilt from the description, are in fact α-labellings in every case tried (5,568 of 5,568, up
+to 60 spine nodes and t ≤ 6; row 242), though the paper does not say so; "every place" is not in it.
 **Read 24 Dec 2026, no overlap** (rows 237–240): Cahit 2002 (trees of diameter less than 5 only); Makadia,
 Karavadiya, Kaneria 2019 (defines *universal α-graceful*: every node gets 0 or the largest number in some
 α-labelling, which is what both theorems show for their classes); Barrientos and Minion 2017, 2018. **Not opened:**
