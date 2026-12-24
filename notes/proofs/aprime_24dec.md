@@ -6,7 +6,7 @@
 
 *there is an α-labelling with the first spine node on place p and the last one on place q, unless the parity rule (§2) excludes it. For 18 to 27 nodes the same holds for every q ≥ 4.*
 
-**Interim: proof complete, my check passes; the second program for the Tail Lemma is still running, so not yet Proved.** Status then: with a computer-checked base. **By hand from 66 nodes on**, given two finite facts found by program: the same statement at 18 to 65 nodes (§6), and a lemma about short pieces of 25 to 32 nodes (§3). Each has at least two separate programs (table in §6). No novelty claim.
+**Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base. **By hand from 66 nodes on**, given two finite facts found by program: the same statement at 18 to 65 nodes (§6), and a lemma about short pieces of 25 to 32 nodes (§3). Each has at least two separate programs (§6). *One thing to know:* my Case 2 (§5.2, §3) is new, so referee A has not read it; it was tested by a program that follows its text. The Case 2 that referee A did pass gives the same theorem from the older texts. No novelty claim.
 
 ![the two cuts](../../figures/aprime_cuts.png)
 
@@ -182,7 +182,11 @@ Programs: [`check_aprime/`](check_aprime/), written from the definitions. I read
 
 *The hand part needs* the rows to 65 nodes; 66 to 107 is a cross-check of it.
 
-**Two programs for each.** Being completed.
+**Two programs for each.** 
+* *Kind A to 65 nodes:* the worker's, referee A's and mine.
+* *C, Z, E:* mine, and referee A's `family.cpp` (24 to 82 nodes, with the lower threshold 7⌊n/24⌋ − 4 ≤ μ(n) − 1).
+* *Tail Lemma:* `tails.cpp`, and [`tail_second.cpp`](check_aprime/tail_second.cpp), written by a separate agent from the statement alone, without seeing any other program. It uses no tables and no joins. Both find all 3,818,662 allowed demands met, with the same counts of allowed and excluded demands at every size. I read its tester and reran 25 and 32 nodes.
+* Statement N in §8 has one program only.
 
 **The walk.** For one demand and given sizes of both sides, read the word from the first step. At each point ask whether a cut here works *whatever follows*. The rest y has a known size and known sides; if it has an inner bare step not next to a bare end, it is free, and A′ for |y| gives its allowed d. The rests without one are (–, 0, 0 0) 1^j (–, 0, 0 0), at most nine for each size; they are followed one by one. Beginnings of more than 25 nodes that are free count only through size, sides, last two letters and the parity of the number of steps.
 
@@ -228,7 +232,7 @@ The text was read literally by a program ([`recipe_ends.py`](check_aprime/recipe
 ## 9. Commands
 
 ```sh
-cd notes/proofs/check_aprime && sh run.sh      # all rows of section 6 and the checks of section 8, some with smaller samples than quoted; about 6 minutes on 4 cores
+cd notes/proofs/check_aprime && sh run.sh      # all rows of section 6 and the checks of section 8, some with smaller samples than quoted; about 10 minutes on 4 cores
 ```
 
 The tables of pieces take 20 seconds to rebuild, so nothing is in the scratch store.
