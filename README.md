@@ -6392,6 +6392,14 @@ end pieces of 25 to 32 nodes (three separate programs agree on its 3,818,662 dem
 [`src/catpos/SUM.md`](src/catpos/SUM.md) and [`BASE.md`](src/catpos/BASE.md). Method: cut the spine where the
 count on the far end's side reaches q; the request reproduces itself in the two pieces.
 ![one tree, two requests, two cuts](figures/aprime_cuts.png)
+**With the near end left free, the far end takes every place.** **Proved**, with a computer-checked base (24 Dec
+2026; ledger row 258). *Same caterpillars, n ≥ 18: the last spine node takes every place of its side in an
+α-labelling; the only limited word is the spine whose first node is bare and all others leafed, where it takes
+exactly the even places.* By hand from 95 nodes given the theorem above; programs for 18 to 94 nodes (two
+separate ones). Written by reader B ([`aprime_24dec.md`](notes/proofs/aprime_24dec.md) §8), attacked by referee A
+([`base_A.md`](tools/meet/referee/base_A.md) §8): holds, no repair. **Observation** (complete tables, referee A):
+the same already holds at 13 to 17 nodes and fails at 12.
+
 It is about the two ends of the spine only. For an inner node the same route reaches about three quarters of
 the pairs (node, place) on samples, so Conjecture H ([`src/catpos/HALF.md`](src/catpos/HALF.md)) stays a
 **Conjecture**. The idea first tried, a demand carrying the exact sum, **Fails** as the key: it excludes nothing
