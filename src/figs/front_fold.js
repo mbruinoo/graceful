@@ -18,23 +18,30 @@
 // Tree and labelling: the six-node example of the explainer.
 // Needs playwright with chromium, ffmpeg, and d3-force (v3), which is not in the repo:
 //   npm install --prefix /tmp/d3 d3-force@3
-// Run: NODE_PATH=/tmp/d3/node_modules node src/figs/front_fold.js
+// Run: NODE_PATH=/tmp/d3/node_modules node src/figs/front_fold.js          (and again with VARIANT=five in front)
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 const d3 = require("d3-force");
 
-const W = 1200, H = 485, FPS = 20, U = 60, EQ = 115, LY = 380;
-const A = { cx: 900, cy: 230 }, B = { cx: 300, cy: 227 };   // B: the linear diagram, on the left (where the viewer acts); A: the standard graph, on the right (where the effect shows)
-const MID = { cx: 600, cy: 230 }, X0 = B.cx - 3.5 * U, XC = B.cx - 2.5 * U;
-const LAB = [0, 5, 1, 4, 2, 3];                               // node -> label; node 0 is the root (label 0)
-const TREE = [                                                // child, parent, direction in the plane (degrees)
-  { c: 1, p: 0, deg: 0 }, { c: 2, p: 0, deg: -135 }, { c: 3, p: 0, deg: -50 }, { c: 4, p: 1, deg: -50 }, { c: 5, p: 1, deg: 40 }];
+// Two trees. The default is the six-node example of the explainer, numbered from 0 (figures/front_*.gif).
+// VARIANT=five draws a five-node tree numbered from 1, two leaves above a stem of three (figures/five_*.gif).
+const V = process.env.VARIANT === "five"
+  ? { pre: "five", off: 1, U: 58, cy: 205, LAB: [0, 4, 3, 2, 1],
+      TREE: [{ c: 1, p: 0, deg: -135 }, { c: 2, p: 0, deg: -45 }, { c: 3, p: 0, deg: 90 }, { c: 4, p: 3, deg: 90 }],
+      GROUND: [0, -4, 3, -2, -1], FOLDS: [{ set: [3, 4], piv: 0 }, { set: [1], piv: 0 }],
+      steps: [1, 2, 3, 1], stepT: [0.2, 1.1, 0.4], stepHold: [1.0, 1.5, 1.9] }
+  : { pre: "front", off: 0, U: 60, cy: 230, LAB: [0, 5, 1, 4, 2, 3],
+      TREE: [{ c: 1, p: 0, deg: 0 }, { c: 2, p: 0, deg: -135 }, { c: 3, p: 0, deg: -50 }, { c: 4, p: 1, deg: -50 }, { c: 5, p: 1, deg: 40 }],
+      GROUND: [0, 5, -1, 4, 8, 7], FOLDS: [{ set: [2], piv: 0 }, { set: [4], piv: 1 }, { set: [5], piv: 1 }],
+      steps: [1, 2, 3, 4, 1, 2], stepT: [0.1, 0.8, 0.25], stepHold: [1.0, 1.4, 1.8] };
+const W = 1200, H = 485, FPS = 20, U = V.U, EQ = 115, LY = 380;
+const LAB = V.LAB, TREE = V.TREE, GROUND = V.GROUND, N = LAB.length;   // LAB: node -> label (0-based; shown with V.off added); TREE: child, parent, direction (degrees); GROUND: where each node lands, in units from the root
+const A = { cx: 900, cy: V.cy }, B = { cx: 300, cy: V.cy - 3 };   // B: the linear diagram, on the left (where the viewer acts); A: the standard graph, on the right (where the effect shows)
+const MID = { cx: 600, cy: V.cy }, X0 = B.cx - (Math.min(...GROUND) + Math.max(...GROUND)) / 2 * U, XC = B.cx - (N - 1) / 2 * U;
 TREE.forEach(e => { e.k = Math.abs(LAB[e.c] - LAB[e.p]); });
-const KS = TREE.map(e => e.k).concat([6, 7]);                 // the length of every arc, the two added leaves included
-const GROUND = [0, 5, -1, 4, 8, 7];                           // where each node lands, in units from the root
-const FLIPS = [2, 4, 5];                                      // the nodes folded over, in this order
-const N = 6, cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const KS = TREE.map(e => e.k).concat([N, N + 1]);             // the length of every arc, the two added leaves included
+const cl = x => Math.max(0, Math.min(1, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
 const T = {                                                   // captions (in loops 2 to 4 the rule's name is the title at the top, and the two drawings keep their names underneath); "scale" is the author's wording, the rest are drafts
   start: "A gracefully labelled tree", scale: "Draw edge labels as lengths, to scale", land: "Lay the nodes on a line",
   fold: "Fold each node over until the nodes are in order", linear: "Linear diagram form", slide: "The slide rule",
@@ -109,10 +116,11 @@ function formation() {
   hold(0.1, at(), on); endSection("landing");
   // fold one node at a time over its neighbour, above the line, length kept; then centre the row
   title(T.fold); hold(0.4, at(), on);
-  for (const v of FLIPS) { const e = TREE.find(x => x.c === v), from = g[v] > g[e.p] ? 0 : Math.PI, L = e.k * U, piv = X0 + g[e.p] * U;
-    hold(0.2, at(), { ...on, ring: v });
-    run(0.85, w => { const th = from + (Math.PI - 2 * from) * w, p = at(); p[v] = [piv + L * Math.cos(th), LY - L * Math.sin(th)]; push(p, { ...on, ring: v }); });
-    g[v] = g[e.p] + (from === 0 ? -e.k : e.k); hold(0.25, at(), on); }
+  for (const { set, piv } of V.FOLDS) { const from = g[set[0]] > g[piv] ? 0 : Math.PI, px0 = X0 + g[piv] * U;
+    hold(0.2, at(), { ...on, ring: set[0] });
+    run(0.85, w => { const th = from + (Math.PI - 2 * from) * w, p = at();
+      for (const v of set) { const r = Math.abs(g[v] - g[piv]) * U; p[v] = [px0 + r * Math.cos(th), LY - r * Math.sin(th)]; } push(p, { ...on, ring: set[0] }); });
+    for (const v of set) g[v] = 2 * g[piv] - g[v]; hold(0.25, at(), on); }
   run(0.6, w => push(at().map(q => [q[0] + (XC - X0) * w, q[1]]), on));
   const end = LAB.map(k => [XC + k * U, LY]); title(T.linear); run(0.5, (_, x) => { cur.capA = Math.max(0, 2 * x - 1); push(end, on); }); hold(3.0, end, on); endSection("folds", 12);
   return F;
@@ -190,35 +198,35 @@ function slideRule() {
       const red = loopEdges(P); hold(0.3, { red, hl: i }); hold(1.1, { red });
       hold(0.2, { red, hl: i }); slide({ [i]: home }, 1.2, { hl: i, red: red.map((r, j) => r && j !== i) });
       hold(i === bad[0] ? 0.9 : 1.5); }
-  }, { sub: T.slideSub });
+  }, { sub: T.slideSub, noTop: true });
 }
 function rightSlides() {
-  const byLen = k => KS.indexOf(k), steps = [1, 2, 3, 4, 1, 2];
+  const byLen = k => KS.indexOf(k), [tHl, tGo, tRest] = V.stepT, [h0, h1, h2] = V.stepHold;
   return rule(T.right, TREE.map(() => 0), 18, ({ P, hold, slide }) => {
-    const go = (k, d) => { const i = byLen(k); hold(0.1, { hl: i }); slide({ [i]: P[i] + d }, 0.8, { hl: i }, 0.7);
-      if (loopEdges(P).some(Boolean)) throw new Error("a slide gave a loop"); hold(0.25, { hl: i }); };
-    hold(1.0); for (const k of steps) go(k, 1);
-    hold(1.4); for (const k of steps.slice().reverse()) go(k, -1);     // back the way it came, one step at a time
-    hold(1.8);
+    const go = (k, d) => { const i = byLen(k); hold(tHl, { hl: i }); slide({ [i]: P[i] + d }, tGo, { hl: i }, 0.7);
+      if (loopEdges(P).some(Boolean)) throw new Error("a slide gave a loop"); hold(tRest, { hl: i }); };
+    hold(h0); for (const k of V.steps) go(k, 1);
+    hold(h1); for (const k of V.steps.slice().reverse()) go(k, -1);     // back the way it came, one step at a time
+    hold(h2);
   }, { sub: T.rightSub, noTop: true });
 }
 function addLeaf() {
-  const path0 = [0, 2, 1, 1, 2];                              // the path that the right slides end on
+  const path0 = TREE.map(() => 0); V.steps.forEach(k => { path0[KS.indexOf(k)]++; });      // the path that the right slides end on
   return rule(T.leaf, path0, 12, ({ P, slot, lab, st, graph, push, hold, px }) => {
     hold(0.9);
-    slot.push(6); lab.push(6); P.push(0); graph.addLeaf(slot.indexOf(0), 5);                           // a leaf at the node labelled 0
-    run(1.4, w => { const arcs = px(P); arcs[5] = [XC, XC + 6 * w * U]; push({ arcs, hl: 5, fresh: { 6: cl(w * 3) } }); });
+    slot.push(N); lab.push(N); P.push(0); graph.addLeaf(slot.indexOf(0), N - 1);                       // a leaf at the smallest node
+    run(1.4, w => { const arcs = px(P); arcs[N - 1] = [XC, XC + N * w * U]; push({ arcs, hl: N - 1, fresh: { [N]: cl(w * 3) } }); });
     hold(1.5);
     run(0.35, (_, x) => { st.nop = 1 - x; push(); });                                                  // every number goes up by one
-    for (let v = 0; v < lab.length; v++) lab[v]++; slot.push(-1); lab.push(0); P.push(-1); graph.addLeaf(6, 6);   // a leaf at the last node
-    run(1.4, (w, x) => { st.nop = cl(x * 3); const arcs = px(P); arcs[6] = [XC + (6 - 7 * w) * U, XC + 6 * U]; push({ arcs, hl: 6, fresh: { 7: cl(w * 3) } }); });
+    for (let v = 0; v < lab.length; v++) lab[v]++; slot.push(-1); lab.push(0); P.push(-1); graph.addLeaf(N, N);   // a leaf at the largest node
+    run(1.4, (w, x) => { st.nop = cl(x * 3); const arcs = px(P); arcs[N] = [XC + (N - (N + 1) * w) * U, XC + N * U]; push({ arcs, hl: N, fresh: { [N + 1]: cl(w * 3) } }); });
     hold(2.4);
     // the leaves go one at a time, the newest first: each is lit, then it is gone
-    hold(0.5, { hl: 6, ring: 7 }); run(0.25, (_, x) => push({ hl: 6, ring: 7, fresh: { 7: 1 - x }, gone: { 6: 1 - x } }));
+    hold(0.5, { hl: N, ring: N + 1 }); run(0.25, (_, x) => push({ hl: N, ring: N + 1, fresh: { [N + 1]: 1 - x }, gone: { [N]: 1 - x } }));
     graph.dropLeaf(); slot.pop(); lab.pop(); P.pop();
     run(0.15, (_, x) => { st.nop = 1 - x; push(); }); for (let v = 0; v < lab.length; v++) lab[v]--; run(0.2, (_, x) => { st.nop = x; push(); });
     hold(0.35);
-    hold(0.5, { hl: 5, ring: 6 }); run(0.25, (_, x) => push({ hl: 5, ring: 6, fresh: { 6: 1 - x }, gone: { 5: 1 - x } }));
+    hold(0.5, { hl: N - 1, ring: N }); run(0.25, (_, x) => push({ hl: N - 1, ring: N, fresh: { [N]: 1 - x }, gone: { [N - 1]: 1 - x } }));
     graph.dropLeaf(); slot.pop(); lab.pop(); P.pop();
     hold(1.85);
   }, { sub: T.leafSub, noTop: true });
@@ -230,10 +238,10 @@ text{font-family:"Liberation Serif","Times New Roman",serif;fill:#111}
 </style><svg id="s" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"></svg><script>
 const YEL="#ffe98a", RED="#d0021b";
 function draw(c,fr){
- const n=fr.pos.length, m=fr.arcs?fr.arcs.length:5, R=15, FS=18, LY=c.LY, CY=450; let h="";
+ const n=fr.pos.length, m=fr.arcs?fr.arcs.length:c.E.length, R=15, FS=18, LY=c.LY, CY=450; let h="";
  const gop=i=>fr.gone&&i in fr.gone?fr.gone[i]:1, col=i=>fr.red&&fr.red[i]?RED:"#111", vop=v=>fr.fresh&&v in fr.fresh?fr.fresh[v]:1;
  const elab=(x,y,i)=>'<g opacity="'+gop(i)+'"><circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(fr.hl===i?YEL:"#fff")+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="'+FS+'" font-style="italic" style="fill:'+col(i)+'">'+c.ks[i]+'</text></g>';
- const node=(q,v)=>'<g opacity="'+vop(v)+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="'+FS+'" opacity="'+fr.nop+'">'+fr.lab[v]+'</text></g>';
+ const node=(q,v)=>'<g opacity="'+vop(v)+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="'+FS+'" opacity="'+fr.nop+'">'+(fr.lab[v]+c.off)+'</text></g>';
  // right: the tree that becomes the linear diagram
  if(fr.line>0) h+='<line x1="'+(c.bx-275)+'" x2="'+(c.bx+275)+'" y1="'+LY+'" y2="'+LY+'" stroke="#ccc" stroke-width="1.5" opacity="'+fr.line+'"/>';
  if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'" opacity="'+vop(fr.ring)+'"/>';}
@@ -265,8 +273,8 @@ function draw(c,fr){
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "frontfold-"));
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(PAGE);
-  await pg.evaluate(c => { window.C = c; }, { E: TREE, ks: KS, LY, ax: A.cx, bx: B.cx });
-  const jobs = { front_1_linear: formation, front_2_slide: slideRule, front_3_right: rightSlides, front_4_leaf: addLeaf };
+  await pg.evaluate(c => { window.C = c; }, { E: TREE, ks: KS, LY, ax: A.cx, bx: B.cx, off: V.off });
+  const jobs = { [V.pre + "_1_linear"]: formation, [V.pre + "_2_slide"]: slideRule, [V.pre + "_3_right"]: rightSlides, [V.pre + "_4_leaf"]: addLeaf };
   for (const [name, make] of Object.entries(jobs)) {
     const F = make(), dir = path.join(tmp, name); fs.mkdirSync(dir);
     let list = "", shots = 0, prev = null, count = 0, file = null;                 // frames that repeat are stored once
@@ -278,7 +286,7 @@ function draw(c,fr){
     const lastDelay = Math.round(count / FPS * 100); flush();
     fs.writeFileSync(path.join(dir, "list.txt"), list);
     execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(dir, "list.txt"), "-fps_mode", "vfr",
-      "-vf", (name === "front_1_linear" ? "" : "crop=" + W + ":" + (H - 100) + ":0:100,") + "scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=32[p];[b][p]paletteuse=dither=none",
+      "-vf", (name.endsWith("_1_linear") ? "" : "crop=" + W + ":" + (H - 100) + ":0:100,") + "scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=32[p];[b][p]paletteuse=dither=none",
       "-final_delay", String(lastDelay), "-loop", "0", "figures/" + name + ".gif"]);
     { const g = fs.readFileSync("figures/" + name + ".gif"), at = []; let sum = 0;      // make the delays add up to the exact length
       const skip = i => { while (g[i]) i += g[i] + 1; return i + 1; };              // over a chain of sub-blocks
