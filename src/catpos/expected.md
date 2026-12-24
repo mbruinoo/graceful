@@ -51,3 +51,5 @@ Result of 17 (24 Dec, 07:47 UTC): 35 to 64 nodes, 0 open, as expected; search ne
 Result of 19 (partial, stopped at 26 nodes): 4,939 and 2,980 pairs not settled at 25 and 26 nodes; thins out, but slowly.
 
 20. **Proportional margin** (`half.cpp`). Idea: wish "not on the last M places" with M = floor(side/2) + k instead of 5. It passes to the pieces (M(P+P') - P' is at most M(P)), and a side is at most twice the other plus 1, so the fit of the pieces needs no condition on the sides. First scan, k = 0, runs of at most 2 bare nodes, random words: 24 nodes 10 of 16,000 impossible, 30 nodes 0 impossible and 1 open. Expected for k = 2 to 4: the impossible ones move up by some nodes but vanish by 36.
+
+Result of 20: the demands behave as expected (0 impossible at 32 nodes in 60,000), but the wish does not pass to a piece on the upper places; the claim that it does was wrong. Run of `unify` with HALF=1 stopped before 28 nodes finished.
