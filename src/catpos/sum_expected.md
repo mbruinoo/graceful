@@ -22,3 +22,9 @@
 
 7. **An additive threshold** (`axis.cpp` with STEP=a, before the run). lambda(n) = 7*floor(n/a) - 3 for n >= a (4 up to 2a - 1), a = 24. Since lambda + 3 is superadditive, the interval for d has at least two members whenever both pieces have >= a nodes. Expected: closed from 2a = 48 nodes on except (i) q small and the prefix so rich in G that it has < 24 nodes (60 to 72 nodes), (ii) q near the top.
    Result of 7. As expected: random and built words of 72 to 97 nodes, 0 lost except 2 at 79 nodes; 73 to 88 nodes, 3 lost of about 690,000, all in words with exactly one bare inner node (parity, as found by hand). 48 to 69 nodes: 2 to 4 percent lost, all printed ones with q small. So the base has to go to about 71 (by the hand argument 82).
+
+8. **T1 to T3** (`parity.cpp`, before the run). New: use A turned inside out for the pieces too (u on one of the two top places, the far end anywhere with depth >= lambda). By hand: T3 always closes that way; T2 by that or by u on 0/1 with a short stretch in between; T1 the same, tight between 83 and about 110 nodes. Expected: no demand lost at 83 nodes and more, on all words with at most 3 bare inner nodes and on T1/T2 words with random other halves.
+
+**9. The class 1^k, 1^a 0 1^b on its own (`onebare.cpp`).** Expected: starting only from complete searches of small words (no use of statement A), cuts reach every demand that `parity_rec` reports lost. Not expected: every pair of places; both ends low should stay out of reach of cuts.
+
+**Results of 8 and 9.** 8: every loss is in one family, 1^(q-1) 0 1^b with p = 1; no loss from T3 alone. 9: as expected for the lost family (0 of 2,523 missing, n = 83 to 300); combs with both ends low are not reached. Not expected: nothing of A is missing in the class from 96 to 300 nodes. See [SUM_PARITY.md](SUM_PARITY.md).

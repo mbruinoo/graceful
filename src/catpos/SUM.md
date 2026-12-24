@@ -108,7 +108,7 @@ Assumed: A, and "an end spine node takes every place, parity exception aside" fo
 ## 5. What is still to do
 
 1. **Base of A, 24 to 82 nodes.** Up to 47 nodes there are 1.6 · 10⁸ words; joins with small exact tables should settle most demands. From 48 on listing words is out of reach (10⁹ at 55 nodes). There only q from 11 to 17 is hard, which concerns the first 35 nodes or so of the word: a window check in the manner of `window.cpp` is the natural try.
-2. T1 to T3.
+2. T1 to T3: closed by hand in [SUM_PARITY.md](SUM_PARITY.md) (argued, not refereed).
 3. §4 by hand.
 4. Three bare nodes in a row: not touched. The Lemma never uses "no 0 0 0"; the base does.
 
