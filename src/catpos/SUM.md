@@ -27,6 +27,8 @@ Words = [caterpillars](../../GLOSSARY.md#caterpillar) with at most 3 edges per n
 * The impossible pairs have both ends near the same extreme. In the sample of triples at 28 nodes the impossible ones have two of the three within 5 places of the same extreme, or v within 3 steps of an end (34 exceptions, each with one node near an extreme; not looked at one by one).
 * **Fails:** "all exact places outside fixed corners can be carried". By hand: if both ends sit on places at most M and M stays fixed, nested cuts cannot build a long word, as the larger of the two places falls with every cut. **Fails** also as a one-cut statement: "both ends not in the same lowest or highest share g", g = 0.1 to 0.4 ([`region3.cpp`](region3.cpp)); the words 1 0 1 0 … 1 0 0 1 0 1 … 0 1 are among the ones that break it.
 
+**How this fits reader B's table** ([`wide_24dec.md`](../../notes/proofs/wide_24dec.md), §9: "2,456 of 2,464" on the path of 21 nodes). That table does not list values of Δ of α-labellings; those are all 0. Its Δ belongs to *fillings*: nodes put on places, edge sums allowed to repeat, so Δ can be anything. A demand counts as "excluded by the exact sum" if *no filling that meets it* has Δ = 0. On a bare path only the two ends enter Δ, so a demand that names the ends nearly fixes it: hence 2,456 of 2,464. Every leaf and every node with three neighbours adds a free term, and soon some filling with Δ = 0 always exists. The columns "excluded by the exact sum" there and here use the same test. The two results agree: decisive on bare paths, nearly silent once 0 0 0 is forbidden.
+
 ## 2. Statement A
 
 **Base, by search alone** ([`axisbase.cpp`](axisbase.cpp)): p ∈ {0, 1}, every q ≥ 4, every word in both directions.
@@ -96,7 +98,8 @@ A neighbouring cut usually helps. The word 1¹⁹ 0 1²² with p = 1, q = 20 (83
 
 Assumed: A, and "an end spine node takes every place, parity exception aside" for the outer pieces. The second should follow from A by one more cut; not written out.
 
-**An earlier, heavier version** also works as a computation: carry exact pairs for v and one end ([`region2.cpp`](region2.cpp), base *assumed* for 24 to 50 nodes, corners of 5 places left out). 200 random words of 90 nodes: 0 of 828,378 places missing. 10…10 01…01: 8 missing at 84 nodes, 0 at 72 and at 96 to 180.
+**An earlier, heavier version** also works as a computation: carry exact pairs for v and one end ([`region2.cpp`](region2.cpp), base *assumed* for 24 to 50 nodes, corners of 5 places left out). 200 random words of 90 nodes: 0 of 828,378 places missing. 10…10 01…01: 8 missing at 84 nodes, 0 at 72 and at 96 to 180. The base is **assumed, not checked**: only samples of triples at 20 to 34 nodes were run (§1).
+*Cost of running it:* a word of 24 nodes has roughly 40,000 triples, one of 28 roughly 70,000. At the measured speed (about 0.1 and 0.2 ms each on 4 cores) that is some 3 to 4 hours for all words of 24 nodes and about 3 days for 28; the number of words grows by 1.47 per node, and at 50 nodes there would be more than 10¹³ triples. So the whole range 24 to 50 cannot be run this way. Statement A replaces it: two values of p and one q, no v. Its own base is also not checked beyond §2.
 
 ## 5. What is still to do
 
