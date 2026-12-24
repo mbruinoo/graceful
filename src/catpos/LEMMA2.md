@@ -2,7 +2,7 @@
 
 **Lemma 2 (for all n ≥ 104).** *Let w be a word of class U ([WIDE.md](WIDE.md)) with n ≥ 104 nodes. For every node v there is a cut, or a cut of the mirror image, that meets U1 to U5, with |R_x − R_y| ≤ 8 and at least 31 nodes in each piece.*
 
-**Status.** Written 24 Dec 2026; no reader yet. It replaces the window check of WIDE.md §3 from 104 nodes on; for 65 to 103 nodes the program `small.cpp` with `cuts.cpp` remains. The choice made in the text is also a program, [`handcut.cpp`](handcut.cpp), which takes the cut the text names and tests U1 to U5 from their wording (§6).
+**Status.** Written 24 Dec 2026; referee A has re-derived every case by hand and found one slip, now corrected (interim report, [draft](../../tools/meet/referee/wide_A.md)); no second reader yet. It replaces the window check of WIDE.md §3 from 104 nodes on; for 65 to 103 nodes the program `small.cpp` with `cuts.cpp` remains. The choice made in the text is also a program, [`handcut.cpp`](handcut.cpp), which takes the cut the text names and tests U1 to U5 from their wording (§6).
 
 **Idea.** Cut nearest the balance point. The balance rule (U1, U2) always holds there; what can go wrong (U3, U4, U5) goes wrong only if one piece has almost no bare node. Then that piece is known letter by letter, and one of the neighbouring cuts works.
 
@@ -111,7 +111,7 @@ K3 can hit only B, K3′ only B′. No K4.
 Now g stays at zeros on E. σ ≤ 3 as in §2 (if e = c₀ − 1, σ = σ₀ + 2). **Left cut at e:** m = σ + sur(x) ≤ 5. Also: e − 2 has miss m + 4 − [e] − [e − 1]; e − 1 has miss σ + 2 − [e] − Y_e.
 
 * **K1.** a = 1, zeros e (and e − 1), sur(x) = −1 + [e − 1]. *Cut e − 2:* miss σ + 2 ≤ 5, all 1s, y free by step e, not tight.
-* **K2, or K4 with step e + 1 a zero; not K1.** Step e + 1 is on O. In K2, v is not bare, as two zeros on O would have no zero between them (S); so b = 1 and Y_e = 1. In K4 Y_e ≥ 1 by (F). *Cut e − 1:* miss ≤ σ + 1 ≤ 4; y is free by step e + 1; s ≥ c + 4. K1 there: step e − 1 is a zero on O; step e is leafed (else it is K1 at e, or three zeros); then e − 1 and e + 1 contradict (S). Usable.
+* **K2, or K4 with step e + 1 a zero; not K1.** Step e + 1 is on O. In K2, v is not bare, as two zeros on O would have no zero between them (S); so b = 1 and Y_e = 1. In K4 Y_e ≥ 1 by (F). *Cut e − 1:* miss ≤ σ + 1 ≤ 4; y is free by step e + 1; s ≥ c + 3, so no K3. K1 there: step e − 1 is a zero on O; step e is leafed (else it is K1 at e, or three zeros); then e − 1 and e + 1 contradict (S). Usable.
 * **K3; not K1.** s = e + 2 is on E, so v is the leaf; zeros s + 1 = e + 3 (and e + 4). Step e + 1 is leafed by (S). So c₀ = e, σ ≤ 1, Y_e = 1 − [e + 4] + (b) ≥ −1. *Cut e − 1:* miss ≤ 4, y free, s = c + 3. K1 there: e − 1 a zero, e leafed as before; e − 1 and e + 3 contradict (S). Usable.
 * **K4 with step e + 1 leafed; not K1.** x is not free, σ ≤ 1, Y_e ≥ 0. *If step e is leafed: cut e − 1:* miss ≤ 3, −g = σ + 2, z and u leafed. *If step e is a zero:* a = 0 (else K1); sur(x) ≤ 0, m ≤ 1. *Cut e − 2:* miss ≤ 4, z and u leafed, y free by step e and not tight.
 
