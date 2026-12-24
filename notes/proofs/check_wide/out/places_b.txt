@@ -1,0 +1,8 @@
+n=23 words 1499 places 400439 labellings 32623; parity exception 38, otherwise missing 0, open 0
+n=24 words 2094 places 608874 labellings 48008; parity exception 0, otherwise missing 0, open 0
+n=25 words 2876 places 907204 labellings 69246; parity exception 42, otherwise missing 0, open 0
+n=26 words 3995 places 1362880 labellings 100722; parity exception 0, otherwise missing 0, open 0
+n=27 words 5496 places 2021636 labellings 145675; parity exception 51, otherwise missing 0, open 0
+n=28 words 7616 places 3012188 labellings 211327; parity exception 0, otherwise missing 0, open 0
+n=29 words 10471 places 4442163 labellings 303491; parity exception 56, otherwise missing 0, open 0
+n=30 words 14474 places 6570524 labellings 435958; parity exception 0, otherwise missing 0, open 0

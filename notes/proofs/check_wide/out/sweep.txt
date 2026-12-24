@@ -1,0 +1,17 @@
+n=64 pairs without a usable cut 13 words 1 steps 60021689 28.5s
+n=63 pairs without a usable cut 20 words 7 steps 40376830 17.0s
+n=62 pairs without a usable cut 27 words 13 steps 36320142 20.0s
+n=61 pairs without a usable cut 5972 words 537 steps 27388305 23.4s
+n=60 pairs without a usable cut 33203 words 2944 steps 26410389 21.6s
+n=59 pairs without a usable cut 87805 words 7831 steps 18880582 18.9s
+n=58 pairs without a usable cut 153619 words 13879 steps 16948203 22.9s
+n=57 pairs without a usable cut 223425 words 20444 steps 13051512 24.1s
+n=56 pairs without a usable cut 300062 words 27678 steps 12086922 27.2s
+n=55 pairs without a usable cut 358097 words 33218 steps 9150925 32.6s
+n=54 pairs without a usable cut 383902 words 35143 steps 8144733 35.5s
+n=53 pairs without a usable cut 391366 words 36176 steps 6531530 40.3s
+n=52 pairs without a usable cut 418648 words 38980 steps 5969537 57.5s
+n=51 pairs without a usable cut 486744 words 46138 steps 4944960 40.1s
+n=50 pairs without a usable cut 618928 words 58679 steps 4514334 32.5s
+n=49 pairs without a usable cut 800085 words 75930 steps 3979235 37.6s
+n=48 pairs without a usable cut 953873 words 87039 steps 3677613 62.4s

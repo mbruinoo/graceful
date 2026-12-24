@@ -1,0 +1,19 @@
+MISS 01111101 node of step 3 place 3 of 0..7 impossible
+MISS 0100100110 node of step 8 place 3 of 0..6 impossible
+MISS 010110101 node of step 7 place 3 of 0..6 impossible
+MISS 010011110 node of step 5 place 2 of 0..7 impossible
+MISS 01111101 node of step 3 place 4 of 0..7 impossible
+MISS 010111010 node of step 5 place 2 of 0..8 impossible
+MISS 010111010 node of step 5 place 6 of 0..8 impossible
+MISS 010011110 node of step 5 place 5 of 0..7 impossible
+MISS 011001101 node of step 3 place 3 of 0..6 impossible
+n=14 words 79 places 7850 labellings 925; parity exception 0, otherwise missing 9, open 0
+MISS 0101100110 node of step 8 place 3 of 0..6 impossible
+n=15 words 105 places 11965 labellings 1320; parity exception 17, otherwise missing 1, open 0
+n=16 words 153 places 19836 labellings 2108; parity exception 0, otherwise missing 0, open 0
+n=17 words 206 places 30134 labellings 3079; parity exception 20, otherwise missing 0, open 0
+n=18 words 296 places 48484 labellings 4733; parity exception 0, otherwise missing 0, open 0
+n=19 words 402 places 73374 labellings 6853; parity exception 26, otherwise missing 0, open 0
+n=20 words 569 places 115038 labellings 10347; parity exception 0, otherwise missing 0, open 0
+n=21 words 779 places 173543 labellings 15109; parity exception 30, otherwise missing 0, open 0
+n=22 words 1093 places 267158 labellings 22381; parity exception 0, otherwise missing 0, open 0
