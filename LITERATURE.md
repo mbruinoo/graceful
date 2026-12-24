@@ -51,6 +51,8 @@ witness. Drawn graphs are lists of nodes and edges, and a script checked the lab
 copies are private and are not in this repository. The brief is [here](notes/briefs/2026-12-23_pdf_pass.md). Each copy lists
 the paper's misprints and its counting convention (does n count nodes or edges?).
 
+Five more papers were added on 24 December ([report](notes/pdf_batch5_24dec.md)).
+
 "Read twice" (24 December 2026, [brief](notes/briefs/2026-12-23_pdf_verify.md)): a second reader typed the page's statements from the image before
 seeing the copy, then proofread every line. It says that the copy says what the page says; the papers' proofs were not refereed.
 
@@ -78,6 +80,11 @@ seeing the copy, then proofread every line. It says that the copy says what the 
 | Arnold, Vitor 2026 | 39 of 39 by image, **read twice** (62 typed blind, no statement misread; 14 misprints marked) | n changes meaning between sections. Algorithm 6.1, line 5 prints \<; its own Tables 6 and 7 need ≤. The failing roots are found by search, not proved |
 | Shan, Zhong 2026 | 17 of 17 by image, **read twice** (52 typed blind, no statement misread; 1 slip marked) | P_n has n nodes; leg lengths count edges |
 | Liu 2026 | 77 of 77 by image, **read twice** (290 typed blind, 0 corrections) | N = edges of the final tree, n = nodes of the core |
+| Cahit 2002 (working paper) | 9 of 9 by image, **read twice** (13 typed blind, 0 corrections) | t(p,r) has p + r + 3 nodes. **Thm 2 Fails** (first at 10 nodes, t(4,3) and t(6,1)) and so does Lemma 1 as printed: use Van Bussel 2004, Thm 3 ([check](notes/pdf_batch5_24dec.md)) |
+| Chung, Hwang 1981 | 12 of 12 by image, no text layer, **read twice** (36 typed blind, 0 corrections) | a t-toe caterpillar counts the two spine ends as neither feet nor toes. P. 247, case (iii), j even, last line: "+ 2" must go. The rule misses the second of 3 or 4 spine nodes |
+| Makadia, Karavadiya, Kaneria 2019 | 10 of 10 by image, **read twice** (15 typed blind, 0 corrections) | "graceful center" = the node gets 0 or q in some graceful labelling. **Thm 5 as worded Fails** (it needs an α-labelling there); Thm 1 fails for the paths of 2 and 3 nodes |
+| Barrientos, Minion 2017 | 13 of 13 by image, **read twice** (48 typed blind, 0 corrections) | "size" = edges; P_n has n nodes. Thm 4.3 prints a shift with i−2 for i−1; Cor. 2.3 is false for two paths of 2 nodes |
+| Barrientos, Minion 2018 | 11 of 11 by image, **read twice** (35 typed blind, 0 corrections) | "size" = edges; P_{a,b} is b paths between two nodes. "Analogous" needs diameters of the same parity (p. 39), which the abstract leaves out |
 
 The five statements that [`lean/Graceful/Printed.lean`](lean/Graceful/Printed.lean) marks `AsQuoted` (Shiue–Lu Thms 2.2 and 2.3,
 Rosa–Širáň Thm 14, Kotzig 1984 Lemma 1 and Thm 7) all print the condition our notes had dropped (n > 1, q ≥ 2 or n ≥ 3): the fault was in our

@@ -24,7 +24,7 @@ search from the definition, and the script checks the property it shows. What **
 [Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
 [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Insertion in a tail](#insertion-in-a-tail) ·
 [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
-[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap)
+[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) · [Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -718,6 +718,21 @@ Three pairs of a [nest](#nest) become two legs of 3 nodes, on the same six slots
 ([`src/tips`](src/tips/WRITEUP.md) §2; **Proved**, README §38). Not the same move as the [swap for a leg of 3](#swap-for-a-leg-of-3).
 
 ![the pair swap](figures/tips_swap.png)
+
+## Held number
+
+A number skipped on purpose while a [zigzag](#zigzag) numbers a caterpillar, and given to a later leaf. In the upper picture the second
+spine node has 0; the zigzag runs to the left end first, then on to the right, and the number 1 is held for a later leaf (red).
+Chung and Hwang (1981) do this when all spine nodes have the same number of leaves. For other caterpillars see
+[the write-up](notes/pdf_batch5_24dec.md).
+
+![a held number, and leaves on one side](figures/pdf_batch5.png)
+
+## Leaves on one side
+
+The nodes of a tree fall into two sides, so that every edge joins one side to the other. Barrientos and Minion (2017) ask for trees
+where any numbers of leaves may be hung on the nodes of one side and the tree still has an [α-labelling](#alpha-labelling). The lower picture above
+is one: any leaves on the yellow and blue nodes. That follows from Corollary V (README §39, **Proved**).
 
 # Lemmas and rules
 
