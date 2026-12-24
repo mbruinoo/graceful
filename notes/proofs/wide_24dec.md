@@ -275,11 +275,13 @@ K3 can hit only B and means here: V = 1, s + 1 is bare and no other step after s
 
 |g| for the cuts used: at most 5 in 4.1, 8 in 4.2, 5 in 4.3, 6 in 4.4 and 4.5. In a piece (nodes on O) ≤ (nodes on E) + 2, by the surplus: it contains at most one end letter of w. (For w itself: + 3.) And (nodes on E) ≤ 2·(nodes on O) + 1: with k steps there are at most k nodes on E, and at least (k − 1)/2 on O, as only bare E-steps have no node on O. Let one piece p have at most 30 nodes, and let q be the other.
 *v on E:* p has at most 20 nodes on E, q at most 28, so at most 30 on O: n ≤ 30 + 58 = 88. *v on O:* p has at most 16 nodes on O, q at most 22, so at most 45 on E: n ≤ 30 + 67 = 97.
-So for n ≥ 98 both pieces have at least 31 nodes, and then at least 10 on each side. For 65 ≤ n ≤ 97 Lemma 2 is not used in the proof (§6). ∎
+So for n ≥ 98 both pieces have at least 31 nodes, and then at least 10 on each side. ∎
+
+*For 85 ≤ n ≤ 97* the same count gives: a piece with at most 30 nodes has at least 26 (at least 30 from 94 nodes on), and the other piece then has at least 55. This is used in §6. For n ≤ 84 Lemma 2 is not used in the proof.
 
 ## 5. The Claim and the theorem
 
-**Claim.** For 31 ≤ n ≤ 97 by computer (§6). For n ≥ 98, induction on n: Lemma 2 gives a cut into two pieces of the class with 31 or more, but fewer than n, nodes; J holds for them, and Lemma 1 gives J(w, v). ∎
+**Claim.** For 31 ≤ n ≤ 97 by computer (§6; from 85 nodes on together with Lemma 2). For n ≥ 98, induction on n: Lemma 2 gives a cut into two pieces of the class with 31 or more, but fewer than n, nodes; J holds for them, and Lemma 1 gives J(w, v). ∎
 
 **Theorem U.** n ≥ 31: the Claim and §2. 16 ≤ n ≤ 30: by computer (§6). The exception: §1. ∎
 
@@ -294,16 +296,17 @@ Everything here is finite and was run by my own programs, written from the text 
 
 **31 to 97 nodes: the Claim.**
 * *Small pieces.* [`base.cpp`](check_wide/base.cpp) decides J for all words of 14 to 30 nodes, search only. A demand that is not met is "unsettled"; such a demand is never used below. Their number falls from 81,604 at 15 nodes to 110, 36 and 18 at 28, 29 and 30 nodes ([counts](check_wide/out/base.txt)).
-* *31 and 32 nodes, search only, no joining, no lemma:* 0 unsettled of 143,412,320 and (running) allowed demands.
+* *31 and 32 nodes, search only, no joining, no lemma:* 0 unsettled of 143,412,320 and 211,311,952 allowed demands.
 * *32 to 40 nodes, all words* ([`dem.cpp`](check_wide/dem.cpp)): each demand of w is tried through every cut, with the joining rule and the settled demands of the two pieces; what is left goes to the search. Lemma 1 and Lemma 2 are not used. 0 open.
 * *41 to 64 nodes:* [`sweep.cpp`](check_wide/sweep.cpp) finds all pairs (w, v) *without* a cut that meets U1 to U5 and has two good pieces (good: 31 or more nodes, or 18 to 30 nodes with nothing unsettled). For all other pairs J holds by Lemma 1. The remaining pairs go through `dem.cpp`. 0 open.
-* *65 to 97 nodes:* `sweep.cpp` finds no pair without such a cut. (It searches for any cut, and does not use Lemma 2.)
+* *65 to 84 nodes:* `sweep.cpp` finds no pair without such a cut. (It searches for any cut, and does not use Lemma 2.)
+* *85 to 97 nodes, with Lemma 2:* the full sweep became too slow (35 minutes at 84 nodes, and growing), so here the hand part does most of the work. Take the cut of Lemma 2. If both its pieces are good, Lemma 1 gives J(w, v). If not, the piece that is not good has 26 to 30 nodes (4.6) and is one of the few unsettled ones: with v on its unsettled node, or with its unsettled last spine node at the cut and v in the other piece. And on v's side the two pieces differ by at most 8. The short mode of `sweep.cpp` starts from each unsettled piece, reads on through all words of n nodes that begin with it (either way round), and looks for another cut into good pieces. It always finds one, even when started from all unsettled pieces of 18 nodes or more ([log](check_wide/out/sweep_part.txt)). *Control:* at 52, 56 and 60 nodes, where pairs without a cut exist, the short mode gives exactly those pairs of the full list that it should, for pieces from 18 and from 24 nodes ([`part_check.py`](check_wide/part_check.py), [log](check_wide/out/part_check.txt)): for example 407,658 of 418,648 pairs at 52 nodes, no difference. The short mode also gives 0 at 65 to 84 nodes, as the full sweep does.
 
 | nodes | pairs without a cut by U1–U5 into good pieces | demands not met through a cut | labellings by search | open |
 |---|---|---|---|---|
 | (running) | | | | |
 
-**The seams.** 30 | 31: §2 carries the theorem from 31 on, `places.cpp` to 30. 31 | 32: pieces of 31 nodes are used from 45 nodes on, so their base is needed and done. 64 | 65: the same program on both sides. 97 | 98: 4.6 needs n ≥ 98, the sweep reaches 97.
+**The seams.** 30 | 31: §2 carries the theorem from 31 on, `places.cpp` to 30. 31 | 32: pieces of 31 nodes are used from 45 nodes on, so their base is needed and done. 64 | 65: the same program on both sides. 84 | 85: from here on Lemma 2 is used; the short mode was also run at 65 to 84. 97 | 98: 4.6 needs n ≥ 98, the short mode reaches 97.
 
 **Which programs cover which size.** Writer = the first writer's programs ([`src/catpos/`](../../src/catpos/)), A = referee A's ([`work_wide_A/`](../../tools/meet/referee/work_wide_A/)), B = mine. The first two columns are taken from their reports; I did not run or read those programs.
 
@@ -316,7 +319,8 @@ Everything here is finite and was run by my own programs, written from the text 
 | 35 to 40 | `cuts.cpp` (Lemma 1), rest `mid.cpp` | `tab.cpp`/`jn.cpp`: joins and search | `dem.cpp`: joins and search |
 | 41 | `cuts.cpp` (Lemma 1), rest `mid.cpp` | `jn.cpp`: joins and search | `sweep.cpp` (Lemma 1), rest `dem.cpp` |
 | 42 to 64 | `cuts.cpp` (Lemma 1), rest `mid.cpp` | `sweep.cpp` (Lemma 1), rest `jn.cpp`, `jn64.cpp` | `sweep.cpp` (Lemma 1), rest `dem.cpp` |
-| 65 to 97 | `window.cpp`, `small.cpp`, `cuts.cpp` (Lemma 1) | `win.cpp`, `pre.cpp` (Lemma 1) | `sweep.cpp` (Lemma 1) |
+| 65 to 84 | `window.cpp`, `small.cpp`, `cuts.cpp` (Lemma 1) | `win.cpp`, `pre.cpp` (Lemma 1) | `sweep.cpp` (Lemma 1) |
+| 85 to 97 | the same | the same | `sweep.cpp`, short mode (Lemmas 1 and 2) |
 | from 98 | by hand | (`win.cpp`; hand proof read from 104) | by hand (§4) |
 
 So every size from 16 to 97 has three separate programs. *What they share.* No code between A and B, or between B and the writer. The text they were written from is common to all: the joining rule, the demands, the four tight shapes, the conditions U1 to U5. A mistake in the list of tight shapes could not make a wrong statement pass: a missing shape would show as an allowed demand that nobody can meet, and at 31 and 32 nodes, search only, there is none. The writer's `mid.cpp` uses the search routine of the earlier reader B ([`check_sameside/search.h`](check_sameside/)); mine ([`wide.h`](check_wide/wide.h)) is new.
@@ -379,7 +383,7 @@ for p in base dem sweep places lem1 lemma2 lists; do g++ -O3 -march=native -std=
 for n in $(seq 14 32); do bin/base $n > out/b$n.txt; done             # about 60 minutes on 4 cores, most of it at 31 and 32
 cat out/b1[4-9].txt out/b2?.txt out/b30.txt | grep ^BAD > big.bad     # 433,036 unsettled demands
 python3 mkbad.py                                                      # out/bad.txt: 16,256 unsettled pairs at 18 to 30 nodes
-./run_cuts.sh                                                         # 32 to 97 nodes
+./run_cuts.sh                                                         # 32 to 97 nodes, about two and a half hours
 for n in $(seq 14 30); do bin/places $n; done
 bin/lemma2 14 20; bin/lemma2 21 22; bin/lemma2 44 60 random 1500; bin/lemma2 100 130 random 150
 bin/lem1 30 1500; bin/lem1 34 1000; bin/lem1 41 30; bin/lem1 46 60    # controls: a third number 1 to 4

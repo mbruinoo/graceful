@@ -1,6 +1,9 @@
 // Which pairs (word, node) with n nodes have no usable cut (U1..U5) into two good pieces?
 // good = 31 nodes or more, or 18..30 nodes and settled by base.cpp (bad pairs are read from the file).
 // sweep badfile n outfile
+// sweep badfile n outfile p : only pairs where some cut has an unsettled piece of p to 30 nodes. The words start with that piece
+//   (either way round) and are read on from there: v is its unsettled node, or its last spine node is unsettled and v comes later.
+//   On v's side the piece and the rest differ by at most 8 (Lemma 2).
 // Words are read letter by letter; a pair is dropped as soon as the letters read prove a cut. What is left at the end is tested literally.
 #define MX 128
 #include "wide.h"
@@ -36,7 +39,7 @@ bool anycut(const str&w,int v){Tree T(w);int L=T.L;for(int c=1;c<L;c++)if(usable
   str m(w.rbegin(),w.rend());Tree M(m);int mv=v<L?L-1-v:M.lf[L-1-T.step[v]];for(int c=1;c<L;c++)if(usable(m,mv,c))return true;return false;}
 // words with at least one unsettled pair, both ways round, by (nodes on the side of step 1, nodes on the other side)
 std::vector<str> badw[64][64];
-struct Walk{ int n,tot[2]; str w; int cn[MX][2]; bool gz[MX]; std::set<str>*out; long nodesv=0;
+struct Walk{ int n,tot[2]; str w; int cn[MX][2]; bool gz[MX]; std::set<str>*out; long nodesv=0; bool part=false;
   bool bare(int i){return w[i-1]=='0';}
   int zc[MX]={0}; // bare steps among the first k
   bool zero(int i,int j,int not_=-1){if(j<i)return false;int z=zc[j]-zc[i-1];if(not_>=i&&not_<=j)z--;return z>0;}
@@ -103,7 +106,7 @@ struct Walk{ int n,tot[2]; str w; int cn[MX][2]; bool gz[MX]; std::set<str>*out;
       std::vector<int> u2;for(int q:un){int s=q>>1;bool lf=q&1;if(!known(s,lf))u2.push_back(q);}un.swap(u2);
       // by mirroring: only words whose part up to the balance point has at most n/2+4 nodes.
       auto drop=[&](int R){lat&=~(1<<R);std::vector<int>u3;for(int q:un){int s=q>>1;int r=(q&1)?1-((s-1)&1):(s-1)&1;if(r!=R)u3.push_back(q);}un.swap(u3);};
-      for(int R=0;R<2;R++)if(2*(a+b)>n+8&&2*cn[k][R]<=tot[R])drop(R);
+      if(!part)for(int R=0;R<2;R++)if(2*(a+b)>n+8&&2*cn[k][R]<=tot[R])drop(R);
       if(!lat&&un.empty())return; if(!okclass(false))return;}
     int sd=k&1; // side of the next step
     for(int ch=0;ch<2;ch++){ int na=a+(sd==0)+(ch&&sd==1),nb=b+(sd==1)+(ch&&sd==0);if(na>tot[0]||nb>tot[1])continue;
@@ -118,9 +121,18 @@ int main(int c,char**a){std::ifstream f(a[1]);str w;int s;char t;str l;while(std
    for(auto&x:ws){Tree T(x);badw[T.sz[0]][T.sz[1]].push_back(x);}}
   int n=atoi(a[2]);std::set<str> out;double t0=omp_get_wtime();long tot=0;
   // work units: sizes of the sides and the first 8 letters are spread by dynamic scheduling over (A, first letters)
-  struct Job{int A;int pre;};std::vector<Job> J;for(int A=0;A<=n;A++)if(A<=2*(n-A)+2&&n-A<=2*A+2)for(int p=0;p<64;p++)J.push_back({A,p});
+  struct Job{int A;int pre;};std::vector<Job> J;
+  struct Pre{str w;int s;bool leaf,later;};std::vector<Pre> P;
+  if(c>4){int p=atoi(a[4]);for(auto&k:bad){size_t i=k.find_first_of("LN");str x=k.substr(0,i);bool lf=k[i]=='L';int s=atoi(k.c_str()+i+1);if(nodes(x)<p||nodes(x)>30||nodes(x)>=n)continue;
+      for(int m=0;m<2;m++){P.push_back({x,s,lf,false});if(!lf&&s==(int)x.size()-1)P.push_back({x,s,lf,true});x=str(x.rbegin(),x.rend());s=(int)x.size()-1-s;}}
+    for(int A=0;A<=n;A++)if(A<=2*(n-A)+2&&n-A<=2*A+2)for(size_t i=0;i<P.size();i++)J.push_back({A,(int)i});}
+  else for(int A=0;A<=n;A++)if(A<=2*(n-A)+2&&n-A<=2*A+2)for(int p=0;p<64;p++)J.push_back({A,p});
   #pragma omp parallel for schedule(dynamic,1) reduction(+:tot)
   for(size_t j=0;j<J.size();j++){Walk W;W.n=n;W.tot[0]=J[j].A;W.tot[1]=n-J[j].A;W.out=&out;std::vector<int> un;bool ok=true;int x[2]={0,0};
+    if(c>4){Pre&q=P[J[j].pre];W.part=true;int k=0;for(char ch:q.w){int sd=k&1;x[sd]++;if(ch=='1')x[1-sd]++;W.w.push_back(ch);k++;W.zc[k]=W.zc[k-1]+(ch=='0');W.cn[k][0]=x[0];W.cn[k][1]=x[1];W.gz[k]=good(W.w,k-1,false);}
+      if(x[0]>W.tot[0]||x[1]>W.tot[1])continue;int lat=0;auto near=[&](int R){return std::abs(2*x[R]-W.tot[R])<=8;};
+      if(q.later){for(int R=0;R<2;R++)if(near(R))lat|=1<<R;if(!lat)continue;}else{int R=q.leaf?1-(q.s&1):q.s&1;if(!near(R))continue;un.push_back((q.s+1)*2+q.leaf);}
+      W.go(lat,un);tot+=W.nodesv;continue;}
     for(int k=0;k<6&&ok;k++){int ch=J[j].pre>>k&1,sd=k&1;x[sd]++;if(ch)x[1-sd]++;W.w.push_back('0'+ch);W.zc[k+1]=W.zc[k]+!ch;W.cn[k+1][0]=x[0];W.cn[k+1][1]=x[1];W.gz[k+1]=false;un.push_back((k+1)*2);if(ch)un.push_back((k+1)*2+1);if(!W.okclass(false))ok=false;}
     if(ok)W.go(3,un);tot+=W.nodesv;}
   std::ofstream o(a[3]);for(auto&s:out)o<<s<<"\n";

@@ -16,3 +16,4 @@ n=28 words 7616 demands 44393316 excluded 4328 labellings 1999757 unsettled 110 
 n=29 words 10471 demands 65660022 excluded 4770 labellings 2754708 unsettled 36 (impossible 36) excluded-but-met 0  313.9s
 n=30 words 14474 demands 97389988 excluded 4996 labellings 3837287 unsettled 18 (impossible 18) excluded-but-met 0  409.8s
 n=31 words 19911 demands 143412320 excluded 5460 labellings 5318035 unsettled 0 (impossible 0) excluded-but-met 0  842.5s
+n=32 words 27470 demands 211311952 excluded 5704 labellings 7425472 unsettled 0 (impossible 0) excluded-but-met 0  1692.8s

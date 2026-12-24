@@ -1,0 +1,1 @@
+n=30 control 0: words 1500 usable cuts 16061 demands 3114170 failures 0
