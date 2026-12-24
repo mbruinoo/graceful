@@ -2,7 +2,7 @@
 
 **Verdict: stands with these repairs.** A second, separate program gives the same base: every word without 0 0 0 at 28 to 107 nodes, every place from μ(n) = ⌊8n/25⌋ − 3 on, nothing open. The same program run on, parity included, closes every demand at 108 to 400 nodes and every Case 2 demand at 401 to 950. The hand part is right with two small corrections (§3, §4), neither of them fatal. No counterexample.
 
-A′ is not **Proved**: under the rule, reader B still has to write the clean proof, and family F and the parity moves are hand arguments that only the two of us have compared. Conjecture H stays a **Conjecture**.
+*Written before reader B. Reader B has since given a clean proof with a new Case 2; my check of that is in §7: it holds.* At the time of §§1 to 6, family F and the parity moves were hand arguments that only the two of us had compared. Conjecture H stays a **Conjecture**.
 
 | Item | Verdict |
 |---|---|
@@ -89,3 +89,36 @@ out/direct all 28 37; out/direct rnd 44 107 1500000
 out/ends 90 200 6000; out/inner 90 120 60; python3 fmu.py
 ```
 The tables take a minute to rebuild, so they are not in the scratch store.
+
+## 7. Reader B's new Case 2 and main cut (24 Dec 2026, later the same day)
+
+**Verdict: holds.** Attacked: [`aprime_24dec.md`](../../../notes/proofs/aprime_24dec.md) §3 (Tail Lemma) and §5.2 (Case 2), with what they lean on: §1, §2, §4 and the main cut and moves of §5.1. No false step, no counterexample, no repair needed.
+
+**Line by line**
+* *Main cut* (last step on G with G_x ≤ q): c ∈ {0, 1}, and c = 1 forces u leafed, as the next step on G must add 2. So T2 cannot occur there. Holds.
+* *§5.1:* the counts of d for all four kinds, T1 (both values of c), F and T3, including P for 1^k, 0 0 1^k and 0 1^k. Holds. y keeps at least 24 nodes, as only one move shortens it, by 2.
+* *§5.2, side of z:* cut k gives P ≥ |x|/2. Cut k − 1 gives P ≥ (|x′| + 2)/2 or (|x′| + 1)/2, a little more than the text says. Holds.
+* *Room in x:* P − 7 ≥ (|x| − 1)/2 − 7 ≥ μ(|x|) from 24 nodes on, and |x| ≥ 34. Holds.
+* *T1, T2, T3 in Case 2:* sizes of y at most 29, 31, 31, 32; P after two steps back falls by 1 or 2 and |x| by at least 2 or 3; the shapes above 29 nodes are those of the Tail Lemma. Holds.
+* *T4 cannot occur:* right. d ≥ 1 keeps u off place 0, a side of at least 8 nodes keeps it off the last place, and z has depth d ≥ 1 and place at least μ(|x|). So no run at the cut is forced.
+* *The list of pieces that are not free, and D for them* (§2): complete and right.
+
+**Tail Lemma, a third program** ([`tail.cpp`](base_A/tail.cpp); plain search, no tables, no joins; reader B's programs not opened): all 136,601 words of 25 to 32 nodes in its scope, **3,818,662** allowed demands, the same number as in the text. All met with 1 ≤ d ≤ 6, each labelling tested, 0 wrong.
+
+**The text of §5 followed literally** ([`newcut.cpp`](base_A/newcut.cpp)): the named cut is made, and range, room, sizes, shape of y and both parities are tested.
+
+| words | words tried | allowed demands | failures |
+|---|---|---|---|
+| random, 66 to 300 nodes (any density, sides switching, long leafed stretches, nearly all leafed) | 1,500,000 | 21,567,035 | 0 |
+| all with at most 3 bare inner steps, 66 to 74 nodes | 128,210 | 4,184,807 | 0 |
+| all with at most 2, 81 to 130 nodes | 141,675 | 6,631,202 | 0 |
+
+Every branch occurs in each row, also the rare ones (F, and T1 and T2 together in Case 2).
+*Carried out:* all 41,510 demands of 3,000 random words at 66 to 100 nodes labelled along these cuts, joined and tested from the definition: 0 wrong, none left unlabelled.
+
+**Not checked here:** §8 of that file (Statement N), its base programs, and its pictures. The base to 65 nodes is §1 above; the helpers C, Z, E from 24 nodes on are covered by [`family.cpp`](sum_A/family.cpp), whose threshold is not higher.
+
+```sh
+out/tail 25 32                        # about 4 min
+out/newcut rnd 66 300 1500000; out/newcut all 66 74 3; out/newcut all 81 130 2; out/newcut rnd 66 100 3000 carry
+```
