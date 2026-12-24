@@ -119,7 +119,7 @@ svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-we
 <section class="step" data-s="bench"><p>Try labelling a tree again in this form. Drag a node along the row to exchange it with another.</p></section>
 <section class="step" data-s="result"><p>This project studies what happens when one new node is added to a tree that is already graceful: how many of the existing nodes have to move before the labelling is graceful again?</p></section>
 <section class="step" data-s="result2"><p>In the trials run so far, on trees of up to 80 nodes, it has never taken more than nine, and the number does not appear to grow with the size of the tree.</p><p class="small">An observation from a limited number of trials, not a proof.</p></section>
-<section class="step" data-s="end"><p>Now try a harder one yourself. This tree has seven nodes; it can also be opened in the <a id="pg" href="https://playground-production-a6dbbcc1.up.railway.app/#e=0-1.1-2.1-3.3-4.4-5.4-6&p=0.1.2.3.4.5.6&k=6">full playground</a>, which has more ways to move it.</p></section>
+<section class="step" data-s="end"><p>Now try a harder one yourself. This tree has seven nodes; it can also be opened in the <a id="pg" href="https://claude.ai/artifact/4fnRdpaQY3pshk2q62TPew">full playground</a>, which has more ways to move it.</p></section>
 </div>
 <div id="fig"><div id="stage"><svg id="g" viewBox="0 0 600 500"></svg><div id="ins" class="off"></div></div><div id="nl"></div><div id="used" class="off"></div><div id="cap"></div></div>
 </main>
@@ -277,7 +277,7 @@ const bench=(function(){const LV=[{n:3,E:[[0,1],[1,2]],p:[1,2,3]},{n:4,E:[[0,1],
   for(let v=0;v<L.n;v++){el.tn[v].lastChild.textContent=pos[v]-1;el.ln[v].lastChild.textContent=pos[v]-1}
   used(L.n-1,cnt);nlist(L.n,()=>true);const ok=Object.keys(cnt).length==L.n-1;if(ok)done[lv]=true;const C=$("cap");C.textContent="";
   if(ok&&lv<2){const a=document.createElement("a");a.textContent="Good. Try the next one.";a.onclick=()=>{B.saved=lv+1;B.load(lv+1)};C.append(a)}else if(ok)C.textContent=lv==2?"Good.":"A graceful tree";
-  $("pg").href="https://playground-production-a6dbbcc1.up.railway.app/#e="+LV[3].E.map(e=>e.join("-")).join(".")+"&p="+(lv==3?pos:LV[3].p).map(x=>x-1).join(".")+"&k=6"}
+  $("pg").href="https://claude.ai/artifact/4fnRdpaQY3pshk2q62TPew"}
  B.frame=function(){if(!L)return;for(let v=0;v<L.n;v++){if(dr!=v)dx[v]+=(X(pos[v])-dx[v])*.25;el.ln[v].setAttribute("transform","translate("+dx[v]+","+Y+")")}
   L.E.forEach((e,i)=>{const q=arcPath(dx[e[0]],Y,dx[e[1]],Y,1,150);el.ar[i].setAttribute("d",q.d);at(el.al[i],{x:q.x,y:q.y})})};
  return B})();
