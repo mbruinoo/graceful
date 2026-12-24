@@ -1,11 +1,11 @@
 # The end of a long bare tail: 4 new nodes at a time
 
-**What was found.** Halving gets stuck in exactly one spot: v is the end of a bare tail longer than half the tree, on the middle place of its side. A second rule gets past it. It puts new nodes at both ends of the line and around the [gap with every arc above it](../../GLOSSARY.md#throat); the tail grows by 4 nodes and v stays in the middle. It can be repeated for ever, so **for a fixed tree four tail lengths are enough for all longer tails.**
+**What was found.** Halving gets stuck in exactly one spot: v is the end of a bare tail longer than half the tree, on the middle place of its side. A second rule gets past it. It puts new nodes at both ends of the line and around the [gap with every arc above it](../../GLOSSARY.md#throat); the tail grows by 4 nodes and v stays in the middle. It can be repeated for ever, so **for a fixed tree four tail lengths are enough for all longer tails.** For caterpillars with all bare nodes on one side one start can be written down (Rule 4), so there every long enough tail is settled, apart from one family of words.
 In 850 random stuck cases a labelling was found every time.
 
 ![the insertion rule](../../figures/catpos_tail.png)
 
-**Status.** Rules 1 to 3: argued below, tested (15,951 insertions, 0 wrong), one writer, not refereed. That every stuck case has a labelling: **Observation** (850 random cases, 5 to about 65 nodes). **Credit:** built from Kotzig 1973, Theorem 4, Lemma 5 and the exchange of Lemma 9; the insertion itself is not in that paper (one paper checked; no novelty claimed). His Lemma 13 joins two separately labelled trees by a long path, so it does not keep a given labelling; Theorem 6 gives existence for all long tails, without the place of v.
+**Status.** Rules 1 to 4: argued below (Rule 4 rests on `THEOREM.md`, not refereed yet), tested (15,951 insertions, 0 wrong), one writer, not refereed. That every stuck case has a labelling: **Observation** (850 random cases, 5 to about 65 nodes). **Credit:** built from Kotzig 1973, Theorem 4, Lemma 5 and the exchange of Lemma 9; the insertion itself is not in that paper (one paper checked; no novelty claimed). His Lemma 13 joins two separately labelled trees by a long path, so it does not keep a given labelling; Theorem 6 gives existence for all long tails, without the place of v.
 
 ## Rule 1 (insertion)
 
@@ -47,12 +47,39 @@ So Kotzig's Lemma 8 (a depth passes to the end of an attached path) does not rea
 
 The shorter tree is labelled by random search, 60 tries for each length.
 
-## What is missing for a theorem
+## Rule 4 (one start for a whole class)
 
-**Kotzig's Theorem 6 does not supply the start.** It gives some α-labelling for every long enough tail. Rule 1 can then lengthen the tail if the special edge lies in it, and moves v by c places while its side grows by 2c: v keeps its distance from the middle. So v is in the middle afterwards only if it was before, and Theorem 6 does not say where v is.
+**Proposition 4.** *Let X be a caterpillar with at least 130 nodes and at most 3 edges per node, whose nodes with exactly two neighbours lie on one side (the class of [`THEOREM.md`](THEOREM.md)); hang a bare tail at the last spine node, which has a leaf. If X is not a word 0 1…1 with an even number of 1s, there is a K such that for every tail of K or more nodes the end v of the tail can stand on the middle place of its side.*
 
-A start for every X, not for one X at a time. A way in, by hand and not tested: cut the shorter tree inside X so that v stands on place 0 of the inner half. Its edge then has the lowest sum of that half, and it is the edge of Rule 1 when the outer half has as many nodes as one of the sides, less one. That asks for a stretch of X with two equal sides (or sides differing by the total difference) of about the right size, and for the statement J of [`WRITEUP.md`](WRITEUP.md) or
-[`THEOREM.md`](THEOREM.md) in the inner half, which now has a short bare tail itself.
+It uses [`THEOREM.md`](THEOREM.md), which is not refereed yet, so it can be no better than that. The case where v's side is not the larger one is Kotzig's Lemma 8 and is not repeated here; what follows is the stuck case.
+
+*Notation.* R = side of v, s = nodes on R minus nodes on the other side, so s ≥ 1 and the size of R is odd. This fixes the tail length by its remainder by 4, and s does not depend on the tail. Cut X = x1|r with z = last node of x1 on side R. x1 has a nodes on R and a − h on the other side. Choose the start tail t0 so that r with its tail has a + 1 nodes on R. Then R has 2a + 1 nodes.
+
+*The start.* Put x1 outside and r + tail inside, with v on place 0 of the inner part: v is on place a, the middle. In the inner part the tail is forced to run in zigzag from v, with sums 0, 1, 2, …; tail edge number h has sum |x1| + h = 2a in the whole tree. This is (size of R) − 1, so it is the edge of Rule 1. We need t0 ≥ h + 1, and h ≥ 0.
+
+*The cut edge.* Its inner end u is on the other side, which has a + 1 − s + h nodes in the inner part. The depth asked of z is the place d of u, and z has depths 0 … a − 1. By the theorem z takes every depth in x1 (15 or more nodes), or every second one if z is the only node of x1 with two neighbours.
+* *(i) h < s.* Label the inner part in zigzag from v. u comes last on its side: d = a − s + h ≤ a − 1.
+* *(ii) r has 31 or more nodes.* Label r with its last node on place 0 and u not on the last 5 places (the statement J₅ of `THEOREM.md`, §2; the last node of r is a spine node, so no place is forced). Hang the tail outside. Then d ≤ a − 5 − s + h ≤ a − 1, as s − h ≥ −1: it is the number of bare nodes of the inner part on side R minus those on the other side (the two ends u and v lie on different sides, and a leafed step counts on both). If the interior bare nodes of X are on side R this is at least 0. If they are on the other side, s ≥ 1 allows only one of them.
+  If z takes only every second depth, x1 = 0 1…1; if r has a bare node inside, the parity of u's place is free, and we choose it to fit. Otherwise X = 0 1…1 with an odd number of 1s; then s = 2, h = 1 and (i) applies for every cut: d = a − 1, and a is odd (steps 1, 3, 5, … are on R), so d is even as needed.
+
+*A cut exists.* Let r be the shortest end of X with 31 or more nodes and z on R. x1 is then so much longer that t0 ≥ h + 1. If h ≥ 0, use (ii). h < 0 happens only if the first letter is a bare node on the other side and x1 has no bare node on R. Then cut just after the first bare node on R instead (it exists, as s ≥ 1): h = 0 < s, use (i). ∎
+
+| random X of the class, stuck side | cases | start built and checked | no cut |
+|---|---|---|---|
+| 16 to 30 nodes | 200 | 177 | 23 |
+| 31 to 60 | 200 | 191 | 9 |
+| 61 to 99 | 100 | 97 | 3 |
+| 31 to 99, other seed | 200 | 193 | 7 |
+| 100 to 140 | 60 | 58 | 2 |
+
+All 716 labellings right ([`tailstart.py`](tailstart.py), [log](tables/tailstart.txt)); 208 were also lengthened by Rule 1 and checked. Of the 44 words without a cut, 34 are 0 1…1 with an even number of 1s and the other 10 are small (at most 22 nodes). Tails from about twice X's nodes on v's side are settled in the best cases; 113 more in the worst.
+
+## What is open
+
+* **X = 0 1…1 with an even number of 1s.** Here s = h = 1, z takes only the even depths, and the balance rule in r makes d odd for every cut. This is a gap in the construction, not an exception: with 4, 6, …, 14 leafed nodes a search finds starts easily (**Observation**).
+* **Tails between "short" and K.** 850 random cases at the shortest stuck tail were all fine, no argument.
+* **Other places and other nodes.** Only the end v and its middle place are treated here. A theorem "every place of every node" for the class with tails needs the statement J for words with tails.
+* **Kotzig's Theorem 6 does not supply the start.** It gives some α-labelling for every long enough tail. Rule 1 moves v by c places while its side grows by 2c, so v is in the middle afterwards only if it was before, and Theorem 6 does not say where v is.
 
 ## Words
 
@@ -64,5 +91,5 @@ A start for every X, not for one X at a time. A way in, by hand and not tested: 
 
 ```sh
 cd src/catpos; g++ -O3 -march=native -std=c++17 -fopenmp -o out/request request.cpp
-python3 tailinsert.py; for a in "4 9 300" "10 14 300" "15 20 150" "21 28 100"; do python3 tailtest.py $a 7; done; cd ../..; python3 src/figs/catpos_tail.py
+python3 tailinsert.py; python3 tailstart.py 31 60 200 1; for a in "4 9 300" "10 14 300" "15 20 150" "21 28 100"; do python3 tailtest.py $a 7; done; cd ../..; python3 src/figs/catpos_tail.py
 ```

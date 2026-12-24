@@ -1,0 +1,15 @@
+  second way used 10
+X of 16 to 30 nodes: 200 cases, no cut 23, outer half not found 0, start built and checked 177, wrong 0, insertions checked 174; settled from tail >= 2*(X on v's side) + (2, 38)
+  no cut: [('0111111111111', 0), ('011111111', 0), ('01111111111', 0), ('111101111', 0), ('0111111111111', 0), ('011111111111111', 0), ('011111111', 0), ('01111111111', 0), ('011111111', 0), ('0111111111111', 0), ('111101111', 0), ('01111111111', 0), ('011111111', 0), ('110111111', 0), ('01111111111', 0), ('01110111111', 0), ('0111111111111', 0), ('1111101111', 1), ('0010101111', 1), ('101110111111', 1), ('011101111', 0), ('001010101111', 1), ('001011101111', 1)] not found: []
+  second way used 8
+X of 31 to 60 nodes: 200 cases, no cut 9, outer half not found 0, start built and checked 191, wrong 0, insertions checked 24; settled from tail >= 2*(X on v's side) + (2, 81)
+  no cut: [('0111111111111111111', 0), ('01111111111111111111111', 0), ('01111111111111111', 0), ('011111111111111111111', 0), ('011111111111111111111111111', 0), ('0111111111111111111', 0), ('011111111111111111111', 0), ('011111111111111111111', 0), ('011111111111111111111', 0)] not found: []
+  second way used 5
+X of 61 to 99 nodes: 100 cases, no cut 3, outer half not found 0, start built and checked 97, wrong 0, insertions checked 0; settled from tail >= 2*(X on v's side) + (2, 113)
+  no cut: [('011111111111111111111111111111111', 0), ('0111111111111111111111111111111111111', 0), ('0111111111111111111111111111111111111111111111111', 0)] not found: []
+  second way used 1
+X of 100 to 140 nodes: 60 cases, no cut 2, outer half not found 0, start built and checked 58, wrong 0, insertions checked 0; settled from tail >= 2*(X on v's side) + (2, 101)
+  no cut: [('0111111111111111111111111111111111111111111111111111111111111111111', 0), ('01111111111111111111111111111111111111111111111111111111111111111111111', 0)] not found: []
+  second way used 5
+X of 31 to 99 nodes: 200 cases, no cut 7, outer half not found 0, start built and checked 193, wrong 0, insertions checked 10; settled from tail >= 2*(X on v's side) + (2, 97)
+  no cut: [('0111111111111111111111111111111', 0), ('01111111111111111111111111111', 0), ('01111111111111111', 0), ('01111111111111111111111111111111111111111111111', 0), ('01111111111111111', 0), ('0111111111111111111111111111111111111', 0), ('01111111111111111', 0)] not found: []

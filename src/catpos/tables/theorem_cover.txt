@@ -5,3 +5,11 @@ n=23 words up to mirror image 134 pairs 3082: with a cut 0; allowed demands of t
 n=24 words up to mirror image 168 pairs 4032: with a cut 0; allowed demands of the rest 719032, labellings 41734 (each also inside out), wrong 0, pairs not covered 604
 n=25 words up to mirror image 199 pairs 4975: with a cut 0; allowed demands of the rest 928514, labellings 50074 (each also inside out), wrong 0, pairs not covered 561
 n=26 words up to mirror image 248 pairs 6448: with a cut 0; allowed demands of the rest 1257564, labellings 62380 (each also inside out), wrong 0, pairs not covered 545
+n=27 words up to mirror image 296 pairs 7992: with a cut 0; allowed demands of the rest 1624564, labellings 73982 (each also inside out), wrong 0, pairs not covered 556
+n=28 words up to mirror image 368 pairs 10304: with a cut 0; allowed demands of the rest 2179064, labellings 93725 (each also inside out), wrong 0, pairs not covered 43
+n=29 words up to mirror image 440 pairs 12760: with a cut 0; allowed demands of the rest 2804822, labellings 111243 (each also inside out), wrong 0, pairs not covered 14
+n=30 words up to mirror image 545 pairs 16350: with a cut 0; allowed demands of the rest 3729008, labellings 138050 (each also inside out), wrong 0, pairs not covered 9
+  not covered: 001010101010101010101 10
+n=31 words up to mirror image 656 pairs 20336: with a cut 0; allowed demands of the rest 4804680, labellings 166343 (each also inside out), wrong 0, pairs not covered 1
+n=32 words up to mirror image 809 pairs 25888: with a cut 0; allowed demands of the rest 6329992, labellings 207111 (each also inside out), wrong 0, pairs not covered 0
+n=33 words up to mirror image 974 pairs 32142: with a cut 0; allowed demands of the rest 8124902, labellings 250243 (each also inside out), wrong 0, pairs not covered 0
