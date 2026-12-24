@@ -15,3 +15,4 @@ n=51 pairs without a usable cut 486744 words 46138 steps 4944960 40.1s
 n=50 pairs without a usable cut 618928 words 58679 steps 4514334 32.5s
 n=49 pairs without a usable cut 800085 words 75930 steps 3979235 37.6s
 n=48 pairs without a usable cut 953873 words 87039 steps 3677613 62.4s
+n=47 pairs without a usable cut 1100122 words 96138 steps 3349469 41.6s
