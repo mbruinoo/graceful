@@ -1,0 +1,22 @@
+n=14 words 16 (one of each mirror pair) pairs 224 | places 1614 missing 4 | labellings 178, largest step limit used 300 | 0s
+   open: PLACE 010111010 node 4 place 2
+   open: PLACE 010111010 node 4 place 6
+   open: PLACE 10111110 node 5 place 3
+   open: PLACE 10111110 node 5 place 4
+n=15 words 18 (one of each mirror pair) pairs 270 | places 2068 missing 0 | labellings 239, largest step limit used 300 | 0s
+n=16 words 24 (one of each mirror pair) pairs 384 | places 3158 missing 0 | labellings 357, largest step limit used 300 | 0s
+n=17 words 27 (one of each mirror pair) pairs 459 | places 3991 missing 0 | labellings 423, largest step limit used 300 | 0s
+n=18 words 35 (one of each mirror pair) pairs 630 | places 5820 missing 0 | labellings 608, largest step limit used 300 | 0s
+n=19 words 41 (one of each mirror pair) pairs 779 | places 7579 missing 0 | labellings 750, largest step limit used 300 | 0s
+n=20 words 52 (one of each mirror pair) pairs 1040 | places 10670 missing 0 | usable cut 0, by search 1040 pairs, 148784 demands, open 4093 in 309 pairs | labellings 13704, largest step limit used 19200 | 0s
+n=21 words 60 (one of each mirror pair) pairs 1260 | places 13551 missing 0 | usable cut 0, by search 1260 pairs, 190838 demands, open 2778 in 220 pairs | labellings 16280, largest step limit used 2400 | 1s
+n=22 words 77 (one of each mirror pair) pairs 1694 | places 19114 missing 0 | usable cut 0, by search 1694 pairs, 271156 demands, open 1646 in 284 pairs | labellings 21658, largest step limit used 2400 | 1s
+n=23 words 90 (one of each mirror pair) pairs 2070 | places 24381 missing 0 | usable cut 0, by search 2070 pairs, 348424 demands, open 1184 in 135 pairs | labellings 25384, largest step limit used 2400 | 2s
+n=24 words 113 (one of each mirror pair) pairs 2712 | places 33370 missing 0 | usable cut 0, by search 2712 pairs, 479232 demands, open 680 in 131 pairs | labellings 32351, largest step limit used 19200 | 3s
+n=25 words 134 (one of each mirror pair) pairs 3350 | places 42902 missing 0 | usable cut 0, by search 3350 pairs, 619918 demands, open 418 in 96 pairs | labellings 38445, largest step limit used 2400 | 5s
+n=26 words 168 (one of each mirror pair) pairs 4368 | places 58212 missing 0 | usable cut 0, by search 4368 pairs, 845000 demands, open 150 in 28 pairs | labellings 47748, largest step limit used 2400 | 6s
+n=27 words 199 (one of each mirror pair) pairs 5373 | places 74326 missing 0 | usable cut 0, by search 5373 pairs, 1084016 demands, open 134 in 32 pairs | labellings 55858, largest step limit used 2400 | 9s
+n=28 words 248 (one of each mirror pair) pairs 6944 | places 99650 missing 0 | usable cut 0, by search 6944 pairs, 1458300 demands, open 0 in 0 pairs | labellings 70493, largest step limit used 19200 | 13s
+n=29 words 296 (one of each mirror pair) pairs 8584 | places 127535 missing 0 | usable cut 0, by search 8584 pairs, 1873902 demands, open 32 in 8 pairs | labellings 84180, largest step limit used 19200 | 19s
+n=30 words 368 (one of each mirror pair) pairs 11040 | places 169736 missing 0 | usable cut 0, by search 11040 pairs, 2501832 demands, open 0 in 0 pairs | labellings 105216, largest step limit used 19200 | 9s
+n=31 words 440 (one of each mirror pair) pairs 13640 | usable cut 0, by search 13640 pairs, 3203440 demands, open 0 in 0 pairs | labellings 126818, largest step limit used 19200 | 20s

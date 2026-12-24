@@ -1,0 +1,6 @@
+n=90 words 56213494 pairs 5059214460 without usable cut 0  10s
+n=91 words 68618814 pairs 6244312074 without usable cut 0  12s
+n=92 words 83769013 pairs 7706749196 without usable cut 0  16s
+n=93 words 102256246 pairs 9509830878 without usable cut 0  19s
+n=94 words 124832309 pairs 11734237046 without usable cut 0  22s
+n=95 words 152383156 pairs 14476399820 without usable cut 0  29s

@@ -1,0 +1,18 @@
+n=14 words 41 asked 4088 open 4 0s
+   011110010 node 4 place 2
+   011110010 node 4 place 5
+   101011010 node 2 place 3
+   101100110 node 6 place 3
+n=15 words 56 asked 6416 open 1 0s
+   0110011010 node 2 place 3
+n=16 words 76 asked 9900 open 0 0s
+n=17 words 105 asked 15445 open 0 0s
+n=18 words 142 asked 23402 open 0 0s
+n=19 words 187 asked 34343 open 0 0s
+n=20 words 248 asked 50464 open 0 0s
+n=21 words 330 asked 74054 open 0 1s
+n=22 words 429 asked 105632 open 0 1s
+n=23 words 557 asked 149925 open 0 1s
+n=24 words 724 asked 212196 open 0 2s
+n=25 words 938 asked 298362 open 0 4s
+n=26 words 1201 asked 413180 open 0 5s

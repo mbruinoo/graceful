@@ -6345,3 +6345,37 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
   true statement is the mod 2 one above.
 * Where an induction stops: joining needs one more marked node than it gives back when two marked nodes are
   neighbours, one at the outer end and one beside the gap (10.6% of such requests can be met at 14 nodes).
+
+## 42. Every place of every node: two classes of caterpillars
+
+Two theorems for all sizes, both by the same method (*halving*: cut the spine near the middle, label the two
+halves, lay one inside the other with the joining rule of §39). Each says that in a class of caterpillars **every
+node takes every place of its side in some α-labelling**, so in particular every node can get the number 0 in a
+graceful labelling, and two trees of the class joined by any edge have an α-labelling.
+
+* **Evenly leafed caterpillars (Proved, with a computer-checked base; ledger rows 225, 226, 228).** 16 or more
+  nodes; every spine node carries at most one leaf; at most 2 bare spine nodes in a row and at most 3 leafed in a
+  row; in every stretch of the spine the bare nodes at even and at odd steps differ by at most 2. Proof:
+  [`notes/proofs/catpos_23dec.md`](notes/proofs/catpos_23dec.md); referee A:
+  [`tools/meet/referee/catpos_A.md`](tools/meet/referee/catpos_A.md); picture:
+  [`figures/catpos_even.png`](figures/catpos_even.png).
+* **Bare spine nodes all on one side (Proved, with a computer-checked base; rows 230, 234, 235).** 15 or more
+  nodes; at most 3 edges at every node; the spine nodes with exactly two neighbours, the two spine ends aside, all
+  on the same side. One exception: if v is the only node with exactly two neighbours, v takes exactly the places
+  0, 2, 4, …. By hand from 96 nodes on, by two or more separate programs from 15 to 95. Proof:
+  [`notes/proofs/sameside_24dec.md`](notes/proofs/sameside_24dec.md); referee A:
+  [`tools/meet/referee/sameside_A.md`](tools/meet/referee/sameside_A.md); picture:
+  [`figures/catpos_sameside.png`](figures/catpos_sameside.png).
+
+Neither class contains the other, and from 21 nodes on no tree is in both (`src/catpos/overlap.py`).
+
+**Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"
+for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos and Richter (Graphs Combin. 36,
+2020); these theorems settle it for the two classes. Not found in the 22 works of
+[`notes/library_check_23dec.md`](notes/library_check_23dec.md) (row 233). **Not opened:** Cahit 2002 (*On
+zero-rotatable small graceful trees: Caterpillars*); Makadia, Karavadiya, Kaneria 2019; Barrientos and Minion
+2017, 2019, 2020. No claim that either theorem is new. Neither is in Lean.
+
+**Open here.** Bare tails: the rule of [`src/catpos/TAIL.md`](src/catpos/TAIL.md) (insertion in a tail; tested,
+not refereed, row 231). **Observation:** with exactly one bare spine node on the other side every node still
+takes every place at 16 ≤ n ≤ 26 (reader B's search, `notes/proofs/check_sameside`).

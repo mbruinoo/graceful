@@ -1,0 +1,35 @@
+letters 24 to 32: pairs (word, node) 33601604, named cut not usable 0; largest tree with a piece under 31 nodes: 64 nodes
+  E1 e0                  18434798
+  E2 e0-2                98925
+  E3 weak e0+1           552
+  E4 right e0+4          23
+  E5 s-3                 504385
+  E6 weak s-2            2269
+  E7 right s+3           2244
+  E8 weak right s+2      14
+  E9 s-5                 14
+  O1 a                   13806835
+  O2 a-2                 109543
+  O3 a-2                 633559
+  O4 a-4                 3376
+  O5 weak a-1            1216
+  O6 right a+4           2906
+  O7 right a+4           941
+  O8 right a+6           2
+  O9 weak right a+3      2
+letters 60 to 62 random: pairs (word, node) 6588189, named cut not usable 0; largest tree with a piece under 31 nodes: 0 nodes
+  E1 e0                  3983020
+  E2 e0-2                21573
+  E3 weak e0+1           1410
+  E4 right e0+4          25
+  E5 s-3                 47957
+  E6 weak s-2            155
+  E7 right s+3           75
+  O1 a                   2465543
+  O2 a-2                 16856
+  O3 a-2                 51121
+  O4 a-4                 74
+  O5 weak a-1            96
+  O6 right a+4           61
+  O7 right a+4           216
+  O9 weak right a+3      7
