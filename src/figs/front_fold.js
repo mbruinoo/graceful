@@ -190,7 +190,7 @@ function slideRule() {
       const red = loopEdges(P); hold(0.3, { red, hl: i }); hold(1.1, { red });
       hold(0.2, { red, hl: i }); slide({ [i]: home }, 1.2, { hl: i, red: red.map((r, j) => r && j !== i) });
       hold(i === bad[0] ? 0.9 : 1.5); }
-  }, { sub: T.slideSub });
+  }, { sub: T.slideSub, noTop: true });
 }
 function rightSlides() {
   const byLen = k => KS.indexOf(k), steps = [1, 2, 3, 4, 1, 2];
