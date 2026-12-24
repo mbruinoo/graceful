@@ -7,7 +7,7 @@
 
 **Conjecture H.** *There is a number N such that for every [caterpillar](../../GLOSSARY.md#caterpillar) with n ≥ N nodes, at most 3 edges per node, and no three marked nodes in a row (marked: two-neighbour nodes of the inner path, its two ends aside), every node takes every place of its side in α-labellings; only if a tree has a single two-neighbour node, that node takes exactly the even places.*
 
-Evidence: the random scan of §1 only. There is no proof plan for it at present.
+Evidence: the random scan of §1, and referee A's complete run at 16 to 24 nodes ([report, §6](../../tools/meet/referee/wide_A.md)): among *all* caterpillars with at most 3 edges per node the only ones that miss a place, parity exception aside, are the paths of 17 and 21 nodes (an exact count, **Classical**: Cattell 2007). There is no proof plan for it at present.
 
 ## 1. Coarse scan
 
@@ -101,6 +101,7 @@ The hypothesis may be false for a given N: demands outside the four shapes may b
 
 ## 4. What is open
 
+* **Surplus 2 seems to need no larger margin than 5** (**Observation**, [`margincut.cpp`](margincut.cpp)): in all words of surplus at most 2 with 20 to 22 letters, every node has a cut with U1, U3, U4, U5 and a miss of at most 5, or 6 with both pieces free. In 15,000 random words of 45 letters with pieces of 24 nodes or more the same; at surplus 3 the worst was 7, at 4 it was 8. **So surplus 2 is close to a theorem:** the cut lemma for it with margin 5 is written out for n ≥ 104 ([LEMMA2.md §7](LEMMA2.md), not refereed); the base has 0 open at 31 to 35 nodes (2 pairs at 33 needed a longer search) and is running on; the cut lemma for the sizes between the base and 103 is still to be computed.
 * A margin between β + 4 and β + 16 that keeps the case list short and the base small.
 * Any induction for Conjecture H. In the scan the impossible demands ask both ends for the same half, which is also where the induction breaks.
 

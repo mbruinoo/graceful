@@ -1,0 +1,8 @@
+n=27 words up to mirror image 11143 pairs 300861 demands 60084000: not by one join 1035301; excluded 36, found 1034167, open 1098; pairs not OK 113
+n=28 words up to mirror image 16210 pairs 453880 demands 94272444: not by one join 1112007; excluded 40, found 1111641, open 326; pairs not OK 44
+n=29 words up to mirror image 23404 pairs 678716 demands 146419122: not by one join 1173126; excluded 36, found 1172994, open 96; pairs not OK 10
+n=30 words up to mirror image 33951 pairs 1018530 demands 227876708: not by one join 1269238; excluded 40, found 1269146, open 52; pairs not OK 9
+n=31 words up to mirror image 49020 pairs 1519620 demands 352180664: not by one join 1308111; excluded 36, found 1308075, open 0; pairs not OK 0
+n=32 words up to mirror image 70942 pairs 2270144 demands 544280132: not by one join 1410099; excluded 40, found 1410059, open 0; pairs not OK 0
+n=33 words up to mirror image 102404 pairs 3379332 demands 837336694: not by one join 1524397; excluded 36, found 1524351, open 10; pairs not OK 2
+end
