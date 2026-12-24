@@ -24,3 +24,4 @@ n=42 words 135324 pairs 1796632 demands 580772224 not by a cut 2617348 labelling
 n=41 words 163076 pairs 2109129 demands 662626040 not by a cut 3514410 labellings found by search 770606 open 0 excluded-but-met 0  173.9s
 n=40 words 351694 pairs 14067760 demands 4288327672 not by a cut 4578290 labellings found by search 974720 open 0 excluded-but-met 0  530.5s
 n=39 words 255827 pairs 9977253 demands 2961014824 not by a cut 6099456 labellings found by search 1176168 open 0 excluded-but-met 0  432.5s
+n=38 words 186219 pairs 7076322 demands 2043072212 not by a cut 8382162 labellings found by search 1510112 open 0 excluded-but-met 0  259.5s
