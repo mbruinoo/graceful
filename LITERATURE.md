@@ -29,7 +29,7 @@ Theorem J and Corollary V (README §39) were found in none of the papers below t
 
 | Source | What it gives here | How much was read | Row |
 |---|---|---|---|
-| Kotzig, *On certain vertex-valuations of finite graphs*, Utilitas Math. 4 (1973) 261–290 | depth and the depth set (p. 269); **the joining rule** (Lemma 5, p. 273); depth set of the end node of a path (Thm 4); the degree-weighted count inside two proofs (pp. 276, 281) | in full, every numbered item on the page images; Lemmas 9 to 13 and Thm 6 read but not verified | 221 |
+| Kotzig, *On certain vertex-valuations of finite graphs*, Utilitas Math. 4 (1973) 261–290 | depth and the depth set (p. 269); **the joining rule** (Lemma 5, p. 273); depth set of the end node of a path (Thm 4); the degree-weighted count inside two proofs (pp. 276, 281) | in full, every numbered item on the page images; Lemmas 9 to 13 and Thm 6 read twice on the page images; their proofs not refereed | 221 |
 | Kotzig, *Recent results and open problems in graceful graphs*, Congr. Numer. 44 (1984) 197–219 | Conjecture 1 (single edge exchanges connect all labellings), Thms 5, 6, 7 (README §3) | read; pp. 197, 199–202, 204 on page images, the rest OCR text | 197 |
 | Huang, Kotzig, Rosa, *Further results on tree labellings*, Utilitas Math. 21C (1982) 31–48 | gluing (Lemma 2.1), parity (Thm 3.3), diameter 4 (Thm 4.1) | in full; pp. 31–42, 44–47 on page images | 204 |
 | Rosa, *On certain valuations of the vertices of a graph*, Rome 1966 (1967) 349–355 | α- and β-valuations; Thms 2, 3 (diameter 4); Thm 5 (paths, any node on 0) | OCR text only; figures and some formulas not legible | 190 |
@@ -53,27 +53,27 @@ the paper's misprints and its counting convention (does n count nodes or edges?)
 
 | Paper | How read | What n counts, and what to watch |
 |---|---|---|
-| Rosa 1967 | 7 of 7 pages by image | n = edges; C_n is a path. Replaces our OCR reading |
-| Kotzig 1973 | 30 of 30 by image | n = edges. Lemma 13 prints q > 4r+4, its proof gives q ≥ 4r+4 |
-| Rosa 1977 | 8 of 8 by image | P_n has n edges |
-| Huang, Kotzig, Rosa 1982 | 18 of 18 by image | P_n has n edges. T(q1,q2,q3;0) in Thm 4.2: a centre with three neighbours, which carry q1, q2, q3 ≥ 1 leaves; the theorem puts 0 on the centre |
-| Flandrin, Fournier, Germa 1983 | 35 of 35 by image (33 printed pages), proofread by a second reader | P_n has n edges. All 89 annex rows checked graceful by script; five edges in Annex 2 reconstructed |
-| Kotzig 1984 | 23 of 23 by image | n = edges. Lemma 1 says "natural number > 1", Thm 7 "integer > 1" |
-| Rosa, Širáň 1995 | 15 of 15 by image (screenshots) | n = edges. Thm 14 says n ≥ 3 edges; Cor. 16 and the abstract leave it out |
-| Chen, Lu, Yeh 1997 | 12 of 12 by image | "Banana tree" (p. 344): the i-th star has exactly i−1 edges, so Thm 5 is not about arbitrary stars |
+| Rosa 1967 | 7 of 7 pages by image, **read twice** (32 statements typed blind, 0 corrections) | n = edges; C_n is a path. Replaces our OCR reading |
+| Kotzig 1973 | 30 of 30 by image, **read twice** (79 typed blind, no statement misread; 11 small corrections) | n = edges. Lemma 13 prints q > 4r+4, its proof gives q ≥ 4r+4 |
+| Rosa 1977 | 8 of 8 by image, **read twice** (20 typed blind, 0 corrections) | P_n has n edges |
+| Huang, Kotzig, Rosa 1982 | 18 of 18 by image, **read twice** (62 typed blind, no statement misread; 6 small corrections) | P_n has n edges. T(q1,q2,q3;0) in Thm 4.2: a centre with three neighbours, which carry q1, q2, q3 ≥ 1 leaves; the theorem puts 0 on the centre. Its proof misses (1, even, 1); [one line closes the gap](notes/hkr42.md) |
+| Flandrin, Fournier, Germa 1983 | 35 of 35 by image (33 printed pages), **read twice** (177 typed blind, no statement misread in the French; 9 corrections, 3 of them gaps in the added English version) | P_n has n edges. All 89 annex rows checked graceful by script; six edges in Annex 2 reconstructed. The case "path of 4h+1 edges, second node on h", used for all h ≥ 4 in Thm 1, is supported there only by drawings for h = 2 to 15 |
+| Kotzig 1984 | 23 of 23 by image, **read twice** (93 typed blind; one corrected: Remark 2 points to Fig. 2; 2 figure notes) | n = edges. Lemma 1 says "natural number > 1", Thm 7 "integer > 1" |
+| Rosa, Širáň 1995 | 15 of 15 by image (screenshots), **read twice** (43 typed blind, no statement misread; 4 small corrections) | n = edges. Thm 14 says n ≥ 3 edges; Cor. 16 and the abstract leave it out |
+| Chen, Lu, Yeh 1997 | 12 of 12 by image, **read twice** (41 typed blind, no statement misread; 3 small corrections) | "Banana tree" (p. 344): the i-th star has exactly i−1 edges, so Thm 5 is not about arbitrary stars |
 | Gallian, survey, 1st edition 1998 | 43 of 43 by image | P_n has n nodes |
 | Van Bussel, MSc thesis 2000 | 168 of 168 by image, second half proofread by a second reader | n = nodes, m = edges |
-| Van Bussel 2004 | 26 of 26 by image | P_k has k nodes |
-| Cattell 2007 | 16 of 16 by image | P_n has n nodes. **Note added in proof**, p. 3176. Thm 2 as printed misses labels at the centres of the paths of 5 and 9 nodes; Thms 3 and 5 fail at the centre of the path of 5 nodes |
-| Shiue, Lu 2012 | 11 of 11 by image | in the comet S_{k,q}, q counts the edges of a leg. Thm 2.2 says q ≥ 2, Thm 2.3 says size q ≥ 2 and takes c to be the centre of the tree |
-| Brinkmann and others 2012 | 16 of 16 by image | n = nodes |
-| Vietri 2012 (preprint) | 14 of 14 by image | α there is not an α-labelling |
-| Superdock 2013 | 90 of 90 by image | P_n has n edges |
-| Ghosh, *On certain classes of graceful lobsters*, [arXiv:1306.2932](https://arxiv.org/abs/1306.2932) | 27 of 27 by image | m is edges in one place, matrix rows in another |
-| Rosa, *Anton Kotzig, the founder of graph theory in Slovakia*, Bull. ICA 93 (2021) 16–44 | 30 of 30 by image | history; no theorem used here |
+| Van Bussel 2004 | 26 of 26 by image, **read twice** (87 typed blind, no statement misread; 1 misprint marked) | P_k has k nodes |
+| Cattell 2007 | 16 of 16 by image, **read twice** (35 typed blind, no statement misread; 5 small corrections) | P_n has n nodes. **Note added in proof**, p. 3176. Thm 2 as printed misses labels at the centres of the paths of 5 and 9 nodes; Thms 3 and 5 fail at the centre of the path of 5 nodes |
+| Shiue, Lu 2012 | 11 of 11 by image, **read twice** (41 typed blind, no statement misread; 2 misprints marked) | in the comet S_{k,q}, q counts the edges of a leg. Thm 2.2 says q ≥ 2, Thm 2.3 says size q ≥ 2 and takes c to be the centre of the tree |
+| Brinkmann and others 2012 | 16 of 16 by image, **read twice** (47 typed blind, no statement misread; 2 slips marked) | n = nodes |
+| Vietri 2012 (preprint) | 14 of 14 by image, **read twice** (25 typed blind, no statement misread; 4 small corrections) | α there is not an α-labelling |
+| Superdock 2013 | 90 of 90 by image, **read twice** (293 typed blind, no statement misread; 11 misprints marked) | P_n has n edges. Lemma 3.15 (2) prints "parity as j"; i is meant. Thm 2.8 (quoting Cattell) mixes conventions and leaves cases out |
+| Ghosh, *On certain classes of graceful lobsters*, [arXiv:1306.2932](https://arxiv.org/abs/1306.2932) | 27 of 27 by image, **read twice** (56 typed blind, no statement misread; 4 notes added) | m is edges in one place, matrix rows in another. Prop. 3.7 gives a wrong critical number in general (two stars with 3 and 2 edges: classes of 4 and 3 nodes, the number asks for 5 and 2); that an α-labelling exists is not affected |
+| Rosa, *Anton Kotzig, the founder of graph theory in Slovakia*, Bull. ICA 93 (2021) 16–44 | 30 of 30 by image, **read twice** (120 typed blind, no statement misread; 12 small corrections) | history; no theorem used here |
 | Gallian, survey, 28th edition 2025 | 805 of 805 by image, one reader per page (publisher's open-access file) | P_n has n nodes. More than 1,000 misprints marked: check the cited paper. P. 10 says Cattell showed certain labels cannot be had on a path; Cattell says only that these cases are in doubt |
-| Arnold, Vitor 2026 | 39 of 39 by image | n changes meaning between sections. The failing roots are found by search, not proved |
-| Shan, Zhong 2026 | 17 of 17 by image | P_n has n nodes; leg lengths count edges |
+| Arnold, Vitor 2026 | 39 of 39 by image, **read twice** (62 typed blind, no statement misread; 14 misprints marked) | n changes meaning between sections. Algorithm 6.1, line 5 prints \<; its own Tables 6 and 7 need ≤. The failing roots are found by search, not proved |
+| Shan, Zhong 2026 | 17 of 17 by image, **read twice** (52 typed blind, no statement misread; 1 slip marked) | P_n has n nodes; leg lengths count edges |
 | Liu 2026 | 77 of 77 by image | N = edges of the final tree, n = nodes of the core |
 
 The five statements that [`lean/Graceful/Printed.lean`](lean/Graceful/Printed.lean) marks `AsQuoted` (Shiue–Lu Thms 2.2 and 2.3,

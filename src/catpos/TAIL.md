@@ -5,7 +5,7 @@ In 850 random stuck cases a labelling was found every time.
 
 ![the insertion rule](../../figures/catpos_tail.png)
 
-**Status.** Rules 1 to 3: argued below, tested (15,951 insertions, 0 wrong), one writer, not refereed. That every stuck case has a labelling: **Observation** (850 random cases, 5 to about 65 nodes). **Credit:** the insertion is most likely Kotzig's (Utilitas Math. 4 (1973), Lemmas 9 to 13 and Theorem 6: for every edge only finitely many subdivisions lack an α-labelling; ledger row 221 records the matching condition q ≥ 4r + 4). To be checked on the page images. Following v's place through it was not found there.
+**Status.** Rules 1 to 3: argued below, tested (15,951 insertions, 0 wrong), one writer, not refereed. That every stuck case has a labelling: **Observation** (850 random cases, 5 to about 65 nodes). **Credit:** built from Kotzig 1973, Theorem 4, Lemma 5 and the exchange of Lemma 9; the insertion itself is not in that paper (one paper checked; no novelty claimed). His Lemma 13 joins two separately labelled trees by a long path, so it does not keep a given labelling; Theorem 6 gives existence for all long tails, without the place of v.
 
 ## Rule 1 (insertion)
 
@@ -48,6 +48,8 @@ So Kotzig's Lemma 8 (a depth passes to the end of an attached path) does not rea
 The shorter tree is labelled by random search, 60 tries for each length.
 
 ## What is missing for a theorem
+
+**Kotzig's Theorem 6 does not supply the start.** It gives some α-labelling for every long enough tail. Rule 1 can then lengthen the tail if the special edge lies in it, and moves v by c places while its side grows by 2c: v keeps its distance from the middle. So v is in the middle afterwards only if it was before, and Theorem 6 does not say where v is.
 
 A start for every X, not for one X at a time. A way in, by hand and not tested: cut the shorter tree inside X so that v stands on place 0 of the inner half. Its edge then has the lowest sum of that half, and it is the edge of Rule 1 when the outer half has as many nodes as one of the sides, less one. That asks for a stretch of X with two equal sides (or sides differing by the total difference) of about the right size, and for the statement J of [`WRITEUP.md`](WRITEUP.md) or
 [`THEOREM.md`](THEOREM.md) in the inner half, which now has a short bare tail itself.
