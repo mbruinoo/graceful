@@ -21,7 +21,7 @@ Also known: place 0 for the ends of the longest paths and their neighbours (Rosa
 
 **From 21 nodes on no tree is in both classes.** In a common tree at most 2 bare nodes can be on one side apart from the two next to the ends, and the old class allows at most 3 leafed nodes in a row. That leaves at most 36 nodes, and [`overlap.py`](overlap.py) lists them all: the largest has 20 nodes.
 
-**Status.** Complete argument with a computer-checked base (§5). One writer; not refereed, so **not yet marked Proved**.
+**Status.** Complete argument with a computer-checked base (§5). Referee A found no gap that affects the result ([report](../../tools/meet/referee/sameside_A.md)); one wrong step in the proof of Lemma 1 and four wordings are corrected here as the report asks. Reader B is still to come, so **not yet marked Proved**.
 
 ## 1. Words and the balance rule
 
@@ -45,7 +45,7 @@ turning inside out would change the parity of v's place). So v takes only even p
 **Demand** for (w, v): a place t for v; and at each end of the word, unless v belongs to that end letter, for the end spine node: (i) "not on the first 5 places" or "not on the last 5 places" of its side, and (ii) the parity of its place.
 
 **Forced places.** Let v be a leaf on place 0 (for the last place, turn inside out). Its neighbour must be on place 0, for the sum 0. We use this in three *tight* shapes (or their mirror images), where at most one interior 0 exists:
-* **C:** w = a 1 0 1…1 b, v = the leaf at step 2. The sum 1 needs a neighbour of v's neighbour on place 1. If the first spine node is not there, the bare node is.
+* **C:** w = a 1 0 1…1 b, v = the leaf at step 2. The sum 1 needs a neighbour of v's neighbour on place 1. If the demand keeps the first spine node away from place 1 (by its parity or by "not on the first 5"), the bare node is there.
 * **D:** w = 0 0 1…1 b with v the first node, or w = 1 1…1 b with v the leaf at step 1. The neighbour has two neighbours itself and is on place 0.
 * **E:** w = 1 0 1…1 b, v the leaf at step 1. The neighbour is on place 0, the bare node on place 1.
 
@@ -58,22 +58,23 @@ a longest path, and the zigzag labelling of a caterpillar has v on the first pla
 
 ## 3. One cut
 
-**Lemma 1.** *Let v be at a step > c + 1 (so v lies in y, not at u). Jp(w, v) follows from Jp(y, v) and Jp(x, z) if each piece has at least 5 nodes on each side and:*
+**Lemma 1.** *Let v be at a step > c + 1 (so v lies in y, not at u). Jp(w, v) follows from Jp(y, v) and Jp(x, z) if each piece has at least 7 nodes on each side and:* (5 are enough for the join, but with fewer than 7 a demand can leave no place at all; pieces of 20 or more nodes always have 7)
 * **U1** R_x ≤ R_y, *R the side of v.*
 * **U2** Q_y − P_x ≤ 5.
 * **U3** *if z is bare: x has an interior 0, or the first letter is 0.*
 * **U4** *if u is bare: y has an interior 0 other than v, or the last letter is 0 and v is not an interior 0.*
 * **U5** *if (y, v) is tight: u has a leaf; and x has an interior 0, or: v is at the far end of y and R_y ≥ R_x + 2.*
 
-*Proof.* Take an allowed demand. Let t ≥ R_x; else turn inside out, which replaces t by R_x + R_y − 1 − t ≥ R_y ≥ R_x and keeps "allowed". Ask of y: v on t′ = t − R_x; u not on the last 5 places, with a parity π chosen below; at the last node what w asks (if w asks "not on the first 5", ask anything there: its place in w is at least 5 anyway). Then u is on a place
+*Proof.* Take an allowed demand. Let t ≥ R_x; else turn inside out, which replaces t by R_x + R_y − 1 − t ≥ R_y ≥ R_x and keeps "allowed". Ask of y: v on t′ = t − R_x; u not on the last 5 places, with a parity π chosen below; at the last node what w asks (the same wish and the parity that belongs to it; "not on the first 5" holds in w anyway). Then u is on a place
 d < Q_y − 5 ≤ P_x. Ask of x: z on depth d; at the first node what w asks ("not on the last 5" holds anyway). Put x outside and y inside (joining rule: Kotzig 1973, Lemma 5): places in x stay, places in y grow by the part of x on the same side, the cut edge gets the missing sum. All demands of w hold. It remains to choose π so that both demands are allowed.
 
 *y.* If u is bare, y is not tight (U5) and by U4 y has a node of unknown parity or no node with two neighbours at all: every π is allowed. If u has a leaf, u has two neighbours in y, and at least one π is allowed. (In shape C next to the cut with t′ = 0, π odd is allowed.)
 
-*x.* z is a spine node, so (x, z) is not tight. By U3, if x has no interior 0 and z is bare, no node of x has two neighbours: allowed. If x has an interior 0: allowed. In these cases take any π allowed in y. There remains: x has no interior 0 and z has a leaf. Then the balance rule in x turns the parity asked at the first node (if any; x starts with 1 or 0) into a parity of z,
+*x.* (x, z) is not tight: z is a spine node, so only shape D is possible, and there z and the letter before it are both 0. They would be interior 0s of w at neighbouring steps, which S forbids. By U3, if x has no interior 0 and z is bare, no node of x has two neighbours: allowed. If x has an interior 0: allowed. In these cases take any π allowed in y. There remains: x has no interior 0 and z has a leaf. Then the balance rule in x turns the parity asked at the first node (if any; x starts with 1 or 0) into a parity of z,
 so into one value π₀ of π.
  * If y has a node of unknown parity, or u is bare, π₀ is allowed in y.
- * Otherwise all parities in y are known. If no forced place is used, then all parities in w are known too. Take π allowed in y, a labelling of y for it, and any labelling of x with z on the right depth. The join is an α-labelling of w, so the balance rule holds in w; the demand of w is allowed; so the first node has the parity asked, that is π = π₀.
+ * Otherwise all parities in y are known. If no forced place is used, then all parities in w are known too. Take π allowed in y. We only count mod 2; no labelling of x is assumed. For any filling of the places of a tree (sums may repeat) let D be the sum of all its edge sums minus (0 + 1 + … + (n − 2)), mod 2. D depends only on the sizes of the sides and the parities of the places of the nodes with two neighbours, and a demand with all these parities known is allowed exactly when D = 0.
+   When the depth of z is the place of u, the cut edge gets exactly the missing sum, so D(w) = D(x) + D(y). The demand of w is allowed, so D(w) = 0; π is allowed in y, so D(y) = 0. Hence D(x) = 0: the demand of x is allowed, that is π = π₀.
  * If a forced place is used, (y, v) is tight, v at the far end (U5), t′ first or last. If t′ is the last place of y, t is the last place of w, (w, v) is tight in the same way and the last argument applies. If t′ = 0: if R_y ≥ R_x + 2, use the other choice (inside out or not) for t: t = R_x gives R_y − 1 − t = R_y − R_x − 1 ≥ 1, and it is not the last place as R_x ≥ 1. Then no place is forced and
    y has a node of unknown parity. ∎
 
@@ -123,7 +124,7 @@ last letter is on E, it is a 1, U2 holds because the part with v has z ≥ 3.
      If g₁ = −1, ε₁ = 1, z_x = 0: cut from the right at c₁ + 3: −g = −3 if letter c₁ + 2 is 0, else −5; U2 holds unless letter c₁ + 2 is 1, ε₂ = 1 and there is no 0 on E at all, which was ruled out. If U3 fails there, cut from the right at c₁ + 2: the right part starts on O, letter 1; −g ≥ −3 ≥ −6 + z_x with z_x ≤ 1; if letter c₁ + 2 is 0, the left part is 0 1…1 0 with v not bare, U4 holds.
 
 *Sizes.* For R = E all cuts have L − 8 ≤ 2c ≤ L (or mirrored). At most (c + 1)/2 letters of x are 0 on E, so |x| ≥ (3c − 3)/2, and n ≤ |x| + 2(L − c) ≤ |x| + 2c + 16 ≤ (7/3)|x| + 18; for y it is better, as y is not shorter. For R = O, |g(c)| ≤ 6; E_y ≤ 2·O_y + 1 and O_x ≤ (|x| + 1)/2, so n ≤ |x| + 3·O_y + 1 ≤ |x| + 3(O_x + 6) + 1 ≤ (5/2)|x| + 20.5; the same for y. So n ≥ 96 gives pieces with at least 31 nodes,
-and these have at least 5 nodes on each side. ∎
+and these have at least 7 nodes on each side. ∎
 
 The Claim for n ≥ 96 follows by induction from the Claim for 31 ≤ n ≤ 95.
 
@@ -136,6 +137,7 @@ The Claim for n ≥ 96 follows by induction from the Claim for 31 ≤ n ≤ 95.
 | 40 to 98 nodes: a usable cut into good pieces of ≥ 20 nodes? | [`sweep.cpp`](sweep.cpp), separate code ([log](tables/theorem_sweep.txt)) | same counts as `base.cpp` at 40 to 61; **every pair has one from 61 nodes on** |
 | second program for the base | [`cover.cpp`](cover.cpp): no joining, only direct search; each labelling checked from the definition before it counts; own code for demands and cuts ([log](tables/theorem_cover.txt)) | **20 to 33 nodes done, larger sizes still running.** One pair at 31 nodes (001010101010101010101, node 10) was left open by its search limit; a longer search of the same kind finds all 176 demands of that pair, checked by `vcert.py` |
 | 15 to 30 nodes: every place (without demands) | [`full.py`](full.py), one explicit labelling per word, node and place, checked by `vcert.py` | all found: 537,472 labellings at 15 to 30 nodes, 0 wrong. (At 14 nodes two requests were not found) |
+| referee A's own programs | [`work_sameside_A`](../../tools/meet/referee/work_sameside_A/): a second base program (started from the labellings above, each checked first), Lemma 1 literally on 165,011,684 demands, Lemma 2 for all sizes as a finite list | base 31 to 61: 0 open; 0 failures; a usable cut every time |
 | the cuts named in §4 | [`casecheck.py`](casecheck.py): the cut chosen as in the text, tested against U1–U5, all words with 18 to 24 letters, all v | 2,005,896 pairs, 0 failures |
 
 So 31 to 95 nodes: direct to 60, then by usable cuts; from 96 on by Lemma 2.
