@@ -87,6 +87,8 @@ This fails at two vertices:
 * the centre of the path on 5 vertices has D = {1}, so it misses 2 as well as 0;
 * the centre of the path on 9 vertices has D = {0, 2, 4}, so it misses 1 and 3, and it is not among the exceptions.
 
+A caution on the convention: [Cat], Definition 5, prints the depth counted from the far end as m − i, while the example beside it and the rest of the paper use m − 1 − i, which is the reading taken here. The two cases do not depend on it when stated in labels, as in [Cat], Corollary 1: in an α-labelling the centre of the path on 5 vertices takes only the labels 1 and 3 (the corollary allows 2), and the centre of the path on 9 vertices only 0, 2, 4, 6, 8 (the corollary allows all nine). Both lie in the range n ≤ 9 that the proof of Theorem 2 leaves to the reader, and its induction does not use them. For graceful labellings of paths the same question was settled by Flandrin, Fournier and Germa (Ars Combin. 16 (1983) 149–181), as Cattell records in a note added in proof ([Cat], p. 3176).
+
 *By hand for the second.* Call the path v₁…v₉. The other class has only degree 2 and contributes 0 to the balance identity, so p(v₃)+p(v₅)+p(v₇) = 6. Let p(v₅) = 1. Then v₃, v₇ have positions 2 and 3, and v₁, v₉ have 0 and 4; say p(v₁) = 0. The edge with sum 0 is then v₁v₂, so p(v₂) = 0. The edge with sum 1 would be a second edge at v₁ or the edge v₅v₂, and neither exists. Position 3 follows by reversal. With these two corrections the list of exceptions is complete for all paths on at most 17 vertices (**Observation**).[^7] The related theorems of Flandrin, Fournier and Germa 1983 [FFG] on labellings of paths agree with our enumeration as they state them, with the length of a path counted in edges.
 
 **Reach (Observation).** Of the 32,973 rooted trees on 14 vertices 25,049 are full. We say that Theorem J *gives the last step* for (T, v) if some branch C at v and the rest X = T − C satisfy its hypotheses. This holds for 836 of the 25,049 (for 810 if C must also be full with far(X) ≤ far(C)). So the theorem is a way to build infinite families, not an explanation of fullness.
@@ -134,7 +136,7 @@ For k > 0 we did not find the bound in the literature we could read (light searc
 
 From here on all degrees are at most 3 and v has degree 1 or 2. Let **Bal(v)** be the set of positions that *balance allows*: those t for which the two classes can be given positions with p(v) = t and Σ(deg−1)x = 0. Always D(v) ⊆ Bal(v). How far is this from equality?
 
-**Lemma 4 (Proved) [Lean].** *Let v be a leaf with neighbour c, n ≥ 2. Then 0 ∈ D_T(v) if and only if 0 ∈ D_{T−v}(c).*
+**Lemma 4 (Proved) [Lean].** *Let v be a leaf with neighbour c, n ≥ 2. Then 0 ∈ D_T(v) if and only if 0 ∈ D_{T−v}(c).* *Credit:* for graceful labellings the statement is printed in Van Bussel 2004 (p. 194), his thesis (2000, pp. 100, 134–135) and Arnold and Vitor 2026 (Theorem 4.2); the form with places in an α-labelling is not in the 22 works read.
 
 *Proof.* If p(v) = 0, the edge with sum 0 joins the two vertices of position 0, so it is vc and p(c) = 0. Delete v and lower all positions in its class by 1. All other sums drop by 1 and become 0, …, n−3. The converse is the joining rule with X = {v}. ∎
 
@@ -152,7 +154,7 @@ So a leaf v whose neighbour cannot take position 0 in T−v misses both end posi
 
 **Proposition 5 (Proved).** *Here Bal(v) = {0, 2, 4, 6, 8, 10, 12} and D(v) = {0, 4, 6, 8, 12}.*
 
-**Lemma 6 (Proved).** *In an α-labelling of a tree on n ≥ 2 vertices let the positions 0, …, k−1 of one class be held by leaves, where k is less than the size of that class. Then the vertex at position 0 of the other class is adjacent to the vertices at positions 0, …, k.*
+**Lemma 6 (Proved).** *In an α-labelling of a tree on n ≥ 2 vertices let the positions 0, …, k−1 of one class be held by leaves, where k is less than the size of that class. Then the vertex at position 0 of the other class is adjacent to the vertices at positions 0, …, k.* *Credit:* the case k = 2 is inside the proof of Lemma 3.1 of Huang, Kotzig and Rosa 1982 (p. 36).
 
 *Proof.* We show for s = 0, …, k that the edge with sum s joins position s of the first class to position 0 of the other. For s = 0 this is clear. Let it hold below s. The edge with sum s has its end in the first class at some position i ≤ s. If i < s, that vertex is a leaf whose only edge has sum i ≠ s. So i = s. ∎
 
