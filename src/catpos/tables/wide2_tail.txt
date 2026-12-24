@@ -1,0 +1,3 @@
+smallb, n >= 73: 906013 beginnings, 204124068 states, 0 without a cut
+fill, 69 to 72: 2590228 beginnings, 559980103 states, 6673283 full words, 68189682 tests, 0 without a cut
+fill, 66 to 68: 4683212 beginnings, 925883183 states, 66149256 full words, 684056446 tests, 0 without a cut

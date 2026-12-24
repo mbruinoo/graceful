@@ -1,0 +1,10 @@
+n=34 words 70983 demands 613517864: left after cuts 756646 in 46452 words; found 756646, open 0; pairs not OK 0
+n=35 words 89821 demands 824283008: left after cuts 787715 in 56913 words; found 787715, open 0; pairs not OK 0
+n=36 words 119120 demands 1158980080: left after cuts 932139 in 72667 words; found 932139, open 0; pairs not OK 0
+n=37 words 161441 demands 1662692546: left after cuts 1091755 in 95980 words; found 1091755, open 0; pairs not OK 0
+n=38 words 224628 demands 2445057292: left after cuts 1245153 in 125453 words; found 1245151, open 2; pairs not OK 1
+n=39 words 271792 demands 3123047764: left after cuts 1201149 in 139526 words; found 1201137, open 12; pairs not OK 3
+n=40 words 251661 demands 3050548868: left after cuts 905950 in 115812 words; found 905936, open 14; pairs not OK 4
+n=41 words 211654 demands 2704049100: left after cuts 564983 in 72556 words; found 564959, open 24; pairs not OK 6
+n=42 words 166272 demands 2236307400: left after cuts 493745 in 60369 words; found 493725, open 20; pairs not OK 5
+Longer search (limit 4000000) for the pairs left open above: 38 to 42 nodes: 1, 3, 4, 6, 5 words, 15, 34, 38, 79, 44 demands, all found.
