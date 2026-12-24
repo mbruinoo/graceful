@@ -1307,6 +1307,14 @@ enough. Compare the [bracket rule](#bracket-rule).
 
 Younso's name for the [depth law](#depth-law) of README §35.
 
+## Free-neighbour cut
+
+Cut the tree at an edge of the spine and ask only for one node v in one of the two pieces. The end of the cut edge in v's piece may land on any
+number; the other piece then has to answer it, and it can if its side is long enough. Used in [`INNER2.md`](src/catpos/INNER2.md)
+(argued there, not refereed yet: **Conjecture**).
+
+![v on 5 both times, its neighbour u on 4 or on 6](figures/inner_step.png)
+
 ## Status words
 
 **Proved**: a complete argument is written down, and for results from several workers two independent referees found no

@@ -1,7 +1,7 @@
 import sys,random
 n,N,seed=map(int,sys.argv[1:4]);random.seed(seed)
 units=["1","01","10","001","100","1101","0010","1001","11011"]
-for _ in range(N):
+for _ in range(N):  # adversarial: up to 4 stretches of one repeated unit
     while 1:
         k=random.randint(1,4);w=""
         cuts=sorted(random.random() for _ in range(k-1))+[1]

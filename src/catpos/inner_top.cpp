@@ -1,7 +1,8 @@
-// Conjecture H from A' + Statement N + exact small tables (INNER2.md): which places of every spine node are given by the layouts X-M-Y, X-B-M-Y. Counting with the parity rule, no labelling built here (see inner_build.cpp).
-// inner_top TABLES show MID BN < words ; MID = 1 or 2 pieces by A' in the middle, BN = largest number of nodes of the exact piece B round v; FOUR=1 allows X-B-M-Y. Build: g++ -O3 -march=native -std=c++17 -fopenmp -I ../../notes/proofs/check_aprime
+// Conjecture H from Statement A' (Proved), Statement N (Conjecture) and exact small tables: which places of every SPINE node do the cuts of INNER2.md give? Parity rule built in, no labelling built (inner_build.cpp builds).
+// inner_top TABLES show MID BN < words. MID 1: M by A'; 2: two pieces; 3: M closed under joins. BN: most nodes of the exact piece B round v (0 = none). FOUR=1: X-B-M-Y. HS=1: free-neighbour cut first, H assumed for fewer nodes. CK=1: test the description of the remainder (Lemma 2).
+// g++ -O3 -march=native -std=c++17 -fopenmp -I ../../notes/proofs/check_aprime inner_top.cpp
 #include "tab.h"
-typedef bitset<160> BS; static Tables T; static int MID=2,BN=10;static bool FOUR=getenv("FOUR");
+typedef bitset<128> BS; static Tables T; static int MID=2,BN=10;static bool HS=getenv("HS");static bool FOUR=getenv("FOUR");
 static int muf(int n){return n<=27?4:8*n/25-3;}
 struct Wd{ string s; int L; vector<array<int,2>> pre; vector<int> z;
  Wd(string a):s(a),L(a.size()),pre(L+1),z(L+1){pre[0]={0,0};z[0]=0;for(int i=0;i<L;i++){pre[i+1]=pre[i];pre[i+1][i&1]++;if(s[i]=='1')pre[i+1][!(i&1)]++;z[i+1]=z[i]+(s[i]=='0');}}
@@ -27,8 +28,8 @@ struct Solve{ const Wd&w; int L; vector<vector<BS>> S1,S2; vector<BS> Ef,El; // 
     for(int k=0;k<2;k++){for(int q=m;q<G;q++){put(k,q);put(F-1-k,G-1-q);}for(int p=m;p<F;p++){put(p,k);put(F-1-p,G-1-k);}}
     f=lowmask(F);l=lowmask(G);if(w.z[j]-w.z[i]==1){if(w.s[i]=='0')for(int k=1;k<G;k+=2)l[k]=0;if(w.s[j-1]=='0')for(int k=1;k<F;k+=2)f[k]=0;}}
    Ef[id(i,j)]=f;El[id(i,j)]=l;}
-  S2=S1; if(MID>1)for(int i=0;i<L;i++)for(int j=i+2;j<=L;j++){if(i==0&&j==L)continue;int F=w.c(i,j,i&1),G=w.c(i,j,(j-1)&1);if(w.n(i,j)<=T.N)continue;auto&R=S2[id(i,j)];
-   for(int c=i+1;c<j;c++){int zs=(c-1)&1,us=c&1;int P=w.c(i,c,zs),Q=w.c(c,j,us),Fx=w.c(i,c,i&1),Gx=w.c(i,c,(j-1)&1);auto&X=S1[id(i,c)];auto&Y=S1[id(c,j)];
+  S2=S1; if(MID>1)for(int len=2;len<=L;len++)for(int i=0;i+len<=L;i++){int j=i+len;if(i==0&&j==L)continue;int F=w.c(i,j,i&1),G=w.c(i,j,(j-1)&1);if(w.n(i,j)<=T.N)continue;auto&R=S2[id(i,j)];
+   for(int c=i+1;c<j;c++){int zs=(c-1)&1,us=c&1;int P=w.c(i,c,zs),Q=w.c(c,j,us),Fx=w.c(i,c,i&1),Gx=w.c(i,c,(j-1)&1);auto&X=MID>2?S2[id(i,c)]:S1[id(i,c)];auto&Y=MID>2?S2[id(c,j)]:S1[id(c,j)];
     for(int p=0;p<Fx;p++){BS r;for(int d=0;d<P&&d<Q;d++)if(X[p][P-1-d])r|=Y[d];r<<=Gx;if(r.any()){R[p]|=r;R[F-1-p]|=rev(r,G);}}
     int Fy=F-Fx; for(int p=0;p<Fx;p++){BS r;for(int d=0;d<P&&d<Q;d++)if(X[p][d])r|=Y[Q-1-d];if(r.any()){R[p+Fy]|=r;R[Fx-1-p]|=rev(r,G);}}}}
  }
@@ -50,6 +51,11 @@ struct Solve{ const Wd&w; int L; vector<vector<BS>> S1,S2; vector<BS> Ef,El; // 
    for(int b=0;b<2;b++)for(int a=0;a<2;a++){ // Y high b, then X high a
      for(int p=0;p<F;p++){int depth=F-1-p+(b?Yu:0),place=p+(b?0:Yu);int zx=a?depth:PX-1-place;if(zx<0||zx>=PX||!El[id(0,i)][zx])continue; BS q=R[p];if(q.none())continue; for(int k=0;k<G;k++)if(q[k]){int y=b?G-1-k:QY-1-k; if(y<0||y>=QY||!E[y])continue; out[y+(b?Mr:0)+(a?0:Xr)]=1;}}}}
   return out;}
+ // one cut, v in the right piece y=[c,L), y by Conjecture H for fewer nodes (u uncontrolled), x by Statement N (18 nodes or more, all places of z)
+ BS hstep(int s)const{BS out;int r=s&1;for(int c=1;c<=s;c++){if(w.n(0,c)<18||w.n(c,L)<16)continue;int P=w.c(0,c,(c-1)&1),Q=w.c(c,L,c&1);if(Q>P)continue;if(w.s[0]=='0'&&w.z[c]==1)continue;
+   int Rx=w.c(0,c,r),Ry=w.c(c,L,r);int two=0;for(int k=c+1;k<L-1;k++)two+=w.s[k]=='0';two+=(w.s[c]=='1')+(w.s[L-1]=='1');bool me=(s>c&&s<L-1)?w.s[s]=='0':w.s[s]=='1';bool only=two==1&&me;
+   for(int t=0;t<Ry;t++)if(!(only&&t%2)){out[t+Rx]=1;out[t]=1;}}return out;}
+ BS direct(int s)const{BS out;int r=s&1;auto&X=El[id(0,s+1)];int P=w.c(0,s+1,r);if(s==L-1)return X;auto&Y=Ef[id(s+1,L)];int Q=w.c(s+1,L,!r),Yr=w.c(s+1,L,r);for(int a=0;a<P;a++)if(X[a]){int d=P-1-a;if(d<Q&&Y[d])out[a]=1;if(a<Q&&Y[Q-1-a])out[a+Yr]=1;}return out;}
  // B|M as centre: B small exact piece around v, M right of it by S1
  void four(int s,const BS&need,BS&out)const{int r=s&1;int R=w.c(0,L,r);auto done=[&](){return ((out|rev(out,R))&need)==need;};
   for(int len=2;len<=12;len++)for(int i=max(0,s-len+1);i<=s;i++){int j=i+len;if(j>=L||w.n(i,j)>BN)continue;W x=w.sub(i,j);auto it=tri.find({(1ull<<x.L)|x.b,s-i});if(it==tri.end())continue;int F=w.c(i,j,i&1),G=w.c(i,j,(j-1)&1);
@@ -58,16 +64,21 @@ struct Solve{ const Wd&w; int L; vector<vector<BS>> S1,S2; vector<BS> Ef,El; // 
     if(done())return;}}}
  BS small(int s)const{BS out;for(int i=0;i<=s;i++)for(int j=s+1;j<=L;j++){if(w.n(i,j)>BN)continue; if(i==s||j==s+1)continue; W x=w.sub(i,j);auto it=tri.find({(1ull<<x.L)|x.b,s-i});if(it==tri.end())continue; for(auto&h:it->second.v){BS q;q[h[2]]=1;centre(i,j,s,h[0],q,true,h[1],out);}}return out;}
 };
+static bool CK=getenv("CK");static atomic<long> cl[4];static atomic<int> pr2;
+// 0: v in neither long end piece; 1: in one only, with at most t nodes before v and at most t nodes of v's side in that piece; 3: x (or y) has the shape of the parity exception; 2: not described
+static int cls(const Wd&w,int s,int t){int L=w.L,r=s&1,R=w.c(0,L,r),O=w.c(0,L,!r);int K=max(R,O),side=R>=O?!r:r;int e=0,c=L;for(int j=1;j<L;j++)if(((j-1)&1)==side&&w.n(0,j)<=K)e=j;for(int j=L-1;j>0;j--)if((j&1)==side&&w.n(j,L)<=K)c=j;
+ bool a=s<e,b=s>=c;if(!a&&!b)return 0; auto bad=[&](int i,int j){return w.z[j]-w.z[i]<=1;}; // complement or piece nearly all leafed: parity exceptions possible
+ bool A=a&&w.c(0,e,r)<=t&&w.n(0,s)<=t,B=b&&w.c(c,L,r)<=t&&w.n(s+1,L)<=t; if((!a||A)&&(!b||B))return 1; if((a&&!A&&(bad(e,L)||bad(0,e)||bad(0,s)))||(b&&!B&&(bad(0,c)||bad(c,L)||bad(s+1,L))))return 3; return 2;}
 int main(int c,char**v){T.load(v[1]);int show=atoi(v[2]);MID=atoi(v[3]);BN=atoi(v[4]);{vector<W> B;for(int n=1;n<=BN;n++)gen(n,B);
 #pragma omp parallel for schedule(dynamic,1)
  for(size_t i=0;i<B.size();i++)enumB(B[i]);}
- vector<string> ws;string s;while(cin>>s)ws.push_back(s);long tot=0,mis=0,needB=0;int pr=0;map<int,long> where;
-#pragma omp parallel for schedule(dynamic,1) reduction(+:tot,mis,needB)
+ vector<string> ws;string s;while(cin>>s)ws.push_back(s);long tot=0,mis=0,needB=0,h1=0,h2=0;int pr=0;map<int,long> where;
+#pragma omp parallel for schedule(dynamic,1) reduction(+:tot,mis,needB,h1,h2)
  for(size_t i=0;i<ws.size();i++){Wd w(ws[i]);string rs(ws[i].rbegin(),ws[i].rend());Wd rw(rs);int L=w.L;Solve A(w),B(rw);int two=w.z[L-1]-w.z[1]+(rs[0]=='1')+(rs[L-1]=='1');
-  for(int s=0;s<L;s++){int R=w.c(0,L,s&1);bool only=two==1&&((s&&s<L-1)?w.s[s]=='0':w.s[s]=='1');BS o=A.firstOfM(s)|A.firstOfY(s)|B.firstOfM(L-1-s)|B.firstOfY(L-1-s);o|=rev(o,R);BS need=lowmask(R);if(only)for(int k=1;k<R;k+=2)need[k]=0;
+  for(int s=0;s<L;s++){int R=w.c(0,L,s&1);bool only=two==1&&((s&&s<L-1)?w.s[s]=='0':w.s[s]=='1');BS need=lowmask(R);if(only)for(int k=1;k<R;k+=2)need[k]=0;BS o;if(HS){o=A.hstep(s)|B.hstep(L-1-s);o|=rev(o,R);h1+=(need&~o).count();o|=A.direct(s)|B.direct(L-1-s);o|=rev(o,R);h2+=(need&~o).count();if(CK)for(int t=0;t<=(R-1)/2;t++)if(need[t]&&!o[t]){int k=cls(w,s,t);cl[k]++;if(k==2&&pr2++<8)printf("  UNDESCRIBED %s step %d place %d\n",ws[i].c_str(),s,t);}if((need&~o).any()){o|=A.firstOfM(s)|A.firstOfY(s)|B.firstOfM(L-1-s)|B.firstOfY(L-1-s);o|=rev(o,R);}}else{o=A.firstOfM(s)|A.firstOfY(s)|B.firstOfM(L-1-s)|B.firstOfY(L-1-s);o|=rev(o,R);}
    if(only&&(o&~need).any())printf("CONTRADICTION %s %d\n",ws[i].c_str(),s);
    BS m=need&~o;tot+=need.count();if(m.any()&&BN){needB+=m.count();o|=A.small(s);o|=rev(o,R);m=need&~o;if(m.any()){if(FOUR){A.four(s,need,o);o|=rev(o,R);if((need&~o).any()){B.four(L-1-s,need,o);o|=rev(o,R);}}m=need&~o;}}
    if(m.any()){mis+=m.count();
 #pragma omp critical
    {where[10*s/L]+=m.count();if(pr++<show){printf("  %s step %d/%d R%d other%d missing %d:",ws[i].c_str(),s,L,R,w.c(0,L,!(s&1)),(int)m.count());int k=0;for(int t=0;t<R;t++)if(m[t]&&k++<10)printf(" %d",t);puts("");}}}}}
- printf("words %zu pairs %ld needed B %ld not reached %ld (%.4f%%)",ws.size(),tot,needB,mis,100.*mis/tot);for(auto&k:where)printf(" %d:%ld",k.first,k.second);puts("");}
+ if(CK)printf("left, t in the lower half: middle %ld, poor end %ld, parity shapes %ld, UNDESCRIBED %ld; ",cl[0].load(),cl[1].load(),cl[3].load(),cl[2].load());if(HS)printf("after H-step %ld, after N|N %ld; ",h1,h2);printf("words %zu pairs %ld needed B %ld not reached %ld (%.4f%%)",ws.size(),tot,needB,mis,100.*mis/tot);for(auto&k:where)printf(" %d:%ld",k.first,k.second);puts("");}
