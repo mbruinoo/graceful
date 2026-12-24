@@ -1,3 +1,4 @@
+// Does one cut give the corner-sum demands (first on p, last on q, p+q >= mu and depth sum >= mu) from smaller ones? No: see INNER2.md section 5. corner_cut TABLES show < words
 // every place of every spine node from three pieces X|M|Y, v = last step of X (or mirrored); M by A'' (or A' with MODE=1), X,Y by N; pieces <=25 nodes by table
 #include "tab.h"
 static Tables T; static int MODE=0; static vector<vector<uint32_t>> endset; 

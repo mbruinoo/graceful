@@ -113,7 +113,7 @@ The tables take a minute to rebuild, so they are not in the scratch store.
 | all with at most 3 bare inner steps, 66 to 74 nodes | 128,210 | 4,184,807 | 0 |
 | all with at most 2, 81 to 130 nodes | 141,675 | 6,631,202 | 0 |
 
-Every branch occurs in each row, also the rare ones (F, and T1 and T2 together in Case 2).
+Every branch occurs in each row, also the rare ones (F, and T1 and T2 together in Case 2), except one: T3 in Case 2. *(Corrected the same evening; this line first said "every branch".)* That branch is empty: t = 0 means that y has just h + 1 nodes on G, no more than y₀; but y = 1^j 0 0 has an even number of nodes, so at least 26, while y₀ has at most 25, and the leafed first step of y adds a node on G. The paragraph in the proof is right but not needed.
 *Carried out:* all 41,510 demands of 3,000 random words at 66 to 100 nodes labelled along these cuts, joined and tested from the definition: 0 wrong, none left unlabelled.
 
 **Not checked here:** §8 of that file (Statement N), its base programs, and its pictures. The base to 65 nodes is §1 above; the helpers C, Z, E from 24 nodes on are covered by [`family.cpp`](sum_A/family.cpp), whose threshold is not higher.
@@ -121,4 +121,47 @@ Every branch occurs in each row, also the rare ones (F, and T1 and T2 together i
 ```sh
 out/tail 25 32                        # about 4 min
 out/newcut rnd 66 300 1500000; out/newcut all 66 74 3; out/newcut all 81 130 2; out/newcut rnd 66 100 3000 carry
+```
+
+## 8. Statement N (24 Dec 2026, evening)
+
+**Verdict: holds.** Attacked: [`aprime_24dec.md`](../../../notes/proofs/aprime_24dec.md) §8. *Words without 0 0 0, n ≥ 18: with the first step free, the last spine step takes every place of its side; only in 0 1^k is it limited, to exactly the even places.* No false step, no counterexample; one remark, no repair needed. My base takes A′ (**Proved**) as given above 25 nodes, as the text does.
+
+**Line by line, from 95 nodes on**
+* *Turning inside out:* G is odd for 0 1^k, for k even and for k odd, so even places stay even. G ≥ 32, q ≥ 16, |x| ≥ 22: right.
+* *x asked for one place only:* N for fewer nodes, |x| ≥ 18 always. It allows every d, extreme or not, unless x = 0 1^k. Right.
+* *c = 0:* |y| ≤ 3h + 4 (even 3h + 3), and at least 2 values of d. *c = 1:* |y| ≤ 3h + 5, as the leaf of u has one edge only. At q = h the count needs h ≥ 16, and G = 2h + 1 ≥ 32 gives it. This is the tightest place; right.
+* *Room for u:* μ(|y|) + 1 ≤ Q − 2 by (M2). Not said in §8, but it is said in §5.1.
+* *Parity:* if x is not 0 1^k, only T2 could block, and (∗) excludes it. If x = 0 1^k and y picks, every two-node of w is known unless w = 0 1^m 0 0, which is T3. Right. T3: |y′| = 2h + 4, and y′ is free. Right.
+* *y of at most 25 nodes:* x has at least 63 nodes and 21 on each side, so d ≤ 6 always fits; the choice of side for z is not even needed. T2: two steps earlier y is free. T3 is empty here too (§7).
+
+**The exception.** Every other word takes every place. 0 1^k misses all odd places by the mod 2 rule, for every k; complete search for k = 2 to 9 agrees and finds every even place, with one small exception: 0 1⁴ (9 nodes, below the range) also misses place 2.
+
+**Base** ([`nbase.cpp`](base_A/nbase.cpp), reader B's programs not opened)
+
+| nodes | how | result |
+|---|---|---|
+| 18 to 25 | my exact tables by plain search | all 388,490 pairs (word, place) met |
+| 26, 27 | search alone, no A′, no tables ([`nstep.cpp`](base_A/nstep.cpp), `pure`) | all 212,163 and 322,578 met |
+| 28 to 57 | walk over endings, not merged; each surviving word then tried at every cut | nothing open |
+| 58 to 94 | the same walk, merged | no word survives, nothing open |
+| 26 to 32 | cross-check: every word listed and tried at every cut | all 7,186,066 met |
+
+**The text followed literally** ([`nstep.cpp`](base_A/nstep.cpp)): the named cut, the number of d, sizes, shapes and parity.
+
+| words | words tried | pairs | failures |
+|---|---|---|---|
+| random, 95 to 300 nodes | 400,000 | 38,772,439 | 0 |
+| all with at most 2 bare inner steps, 95 to 110 nodes | 42,092 | 2,175,944 | 0 |
+
+The least number of d met is 2, so the count is sharp. *Carried out:* 10,308 pairs in 1,500 random words at 95 to 130 nodes, both pieces labelled by search, joined and tested: 0 wrong, none left unlabelled.
+
+**Own lead: N starts at 13 nodes, not 18.** At 13 to 17 nodes every pair but the odd places of 0 1^k is met too (tables, all 1,390 words). Below that it fails: 01001110 (12 nodes) misses the places 2 and 3, by complete search. So blocks X and Y of 13 to 17 nodes may be used in the inner-node work.
+
+**Not checked:** reader B's `ends.cpp` and `recipe_ends.py`; the inner-node work itself (`INNER2.md`).
+
+```sh
+g++ -O3 -march=native -std=c++17 -fopenmp -o out/nbase nbase.cpp; g++ -O3 -march=native -std=c++17 -fopenmp -o out/nstep nstep.cpp
+out/nbase tab 12 25; MG=99 out/nbase walk 26 57; out/nbase walk 58 94; out/nbase list 26 32
+out/nstep pure 26 27; out/nstep odd; out/nstep rnd 95 300 400000; out/nstep all 95 110 2; out/nstep rnd 95 130 1500 carry
 ```
