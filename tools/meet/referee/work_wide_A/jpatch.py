@@ -1,0 +1,8 @@
+# makes jn.cpp from tab.cpp: tables to KEEP, then for each size only the words listed in a file (first field of each line; the nodes listed after it, or all)
+s=open('tab.cpp').read()
+s=s.replace('int from=c>7?atoi(a[7]):0;','int from=c>7?atoi(a[7]):0;const char*lst=c>8?a[8]:0;')
+s=s.replace('else C=allU(n,true);','else if(n>KEEP&&lst){if(n<from)continue;char fn[200];sprintf(fn,lst,n);ifstream f(fn);string line;while(getline(f,line)){istringstream is(line);string q;is>>q;Word w=parse(q);C.push_back(w);u64 m=0;int v,k=0;while(is>>v){m|=1ull<<v;k++;}VM.push_back(k?m:~0ull);}} else C=allU(n,true);')
+s=s.replace('for(int n=1;n<=NM;n++){auto t0','for(int n=1;n<=NM;n++){VM.clear();auto t0').replace('static u64 key(','static vector<u64> VM;\nstatic u64 key(')
+s=s.replace('for(int v=0;v<n;v++){pairs++;','for(int v=0;v<n;v++){if(!VM.empty()&&!(VM[i]>>v&1))continue;pairs++;')
+s=s.replace('ClassX','')
+open('jn.cpp','w').write(s)
