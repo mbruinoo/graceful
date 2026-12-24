@@ -4,7 +4,7 @@
 
 > **Candidate V′** (**Conjecture**, thin evidence). *Words without 0 0 0. The first step stands on place 0 or 1, and any other spine node v stands on any place t ≥ τ(n) of its side, parity exceptions and a few near the ends aside.* A′ is the case "v = last step".
 
-It is A′ with the asked node moved inside. Why it is worth a unit: given V′, A′ and [Statement N](../../notes/proofs/aprime_24dec.md) (an end takes every place, itself a **Conjecture**), **one cut gives all but 0.2 to 0.6% of the pairs (v, t)** with both ends free, in the counting model below.
+It is A′ with the asked node moved inside. Why it is worth a unit: given V′, A′ and [Statement N](../../notes/proofs/aprime_24dec.md) (an end takes every place, itself a **Conjecture**), **one cut gives all but 0.2 to 0.5% of the pairs (v, t)** with both ends free, in the counting model below.
 
 ![near end low, v inside](../../figures/inner_candidate.png)
 
@@ -20,7 +20,7 @@ It is A′ with the asked node moved inside. Why it is worth a unit: given V′,
 
 At 24 nodes with 2 places the run did not finish. Parity exclusions are not separated out in these counts.
 
-**Does it pass a cut?** *Counting only: sizes and thresholds, parity ignored* ([`inner_low.py`](inner_low.py)); random words, pieces of 24 nodes or more:
+**Does it pass a cut?** *Counting only: sizes and thresholds, parity ignored* ([`inner_low.py`](inner_low.py)); random words, pieces of 24 nodes or more, first step within the first 2 places (within the first 6 the numbers are nearly the same):
 
 | nodes | τ(n) | V′ not given again by one cut | places of v not given, ends free |
 |---|---|---|---|
@@ -28,7 +28,7 @@ At 24 nodes with 2 places the run did not finish. Parity exclusions are not sepa
 | 200 | ⌊0.32 n⌋ − 3 | 16.5% | 0.40% |
 | 400 (6 words) | ⌊0.32 n⌋ − 3 | 8.9% | 0.24% |
 
-So V′ → "every place" nearly works, and **V′ → V′ does not close by one cut yet**. The missing share halves when n doubles, which suggests loss near the ends of the spine; pieces of 6 nodes instead of 24 bring it from 30% to 11% at 100 nodes. Those are tasks for a Tail Lemma. A second loss: with the first step kept low, the outer piece x needs P ≥ μ(|x|) + 2 or so, and the printed cases have t just above τ.
+So V′ → "every place" nearly works, and **V′ → V′ does not close by one cut yet**. The missing share halves when n doubles, which suggests loss near the ends of the spine; pieces of 6 nodes instead of 24 bring it from 30% to 7% at 100 nodes. Those are tasks for a Tail Lemma. A second loss: with the first step kept low, the outer piece x needs P ≥ μ(|x|) + 2 or so, and the printed cases have t just above τ.
 
 ## Dropped
 
@@ -46,7 +46,7 @@ So V′ → "every place" nearly works, and **V′ → V′ does not close by on
 | counting model | a cut is accepted if all places asked for lie in the ranges of A′, N and V′; no labelling is built |
 
 ```sh
-cd src/catpos; python3 inner_low.py 0.32 6 100 60 24        # slope, C, nodes, words, least piece
+cd src/catpos; python3 inner_low.py 0.32 2 100 60 24        # slope, C, nodes, words, least piece
 python3 inner_wish.py 0 0 60 40 8 3 show                    # the dropped one
 # inner_truth: needs the tables of notes/proofs/check_aprime (tables 25 400 3 FILE), then: inner_truth FILE 20 2 400 4
 ```
