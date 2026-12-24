@@ -39,9 +39,15 @@ So t ≥ |X|. ∎
 
 **Tested** (`CK=1`): at 52 to 130 nodes every pair left over is of type (a), of type (b), or has such a nearly all-leafed piece; 0 others. At 44 nodes, below the bound of the lemma, 4 others.
 
+**A smaller bound.** Referee A has an **Observation** by complete tables: N holds from 13 nodes on (fails at 12). With it Lemma 1 needs only 13 nodes in x, and Lemma 2 starts at n = 40 instead of 55 ((n − 1)/3 ≥ 13, K − 3 ≥ 17), with max(t, 12) in (b).
+
 ## 2. By program: the rest
 
 For (a) and (b): blocks **X | M | Y** or **X | B | M | Y**. X and Y get what N gives; M gets what A′ (**Proved**) gives, closed under joins; B has at most 12 nodes, contains v, and comes from complete enumeration. Pieces to 25 nodes come from tables of labellings found. Parity rule built in. Words: random, built from up to 4 stretches of a repeated unit, and regular families; **those of [Theorem U](../../notes/proofs/wide_24dec.md) taken out**, as they are Proved.
+
+![one tree in four pieces, and the labelling they give](../../figures/inner_blocks.png)
+
+*Four pieces on a tree of 19 nodes; script [`inner_blocks.py`](../../src/figs/inner_blocks.py), which tests the labelling.*
 
 | nodes | words | pairs (spine node, place) | left after the free-neighbour cut | after N on both sides of v | needs B | not reached |
 |---|---|---|---|---|---|---|
@@ -55,6 +61,7 @@ For (a) and (b): blocks **X | M | Y** or **X | B | M | Y**. X and Y get what N g
 
 * **Expected** 0 left from about 60 nodes with M in at most two pieces. **Wrong:** (01)…(01)(10)…(10), bare steps switching side once, v about a fifth from an end, t near R/2: 64 pairs left in 70 such words of 80 to 160 nodes. With M closed under joins: 0.
 * **How many pieces does M need?** In that family ([`inner_flip.txt`](tables/inner_flip.txt), 14 words at each of about 80, 100, 120, 140, 160 nodes; [`inner_pieces.cpp`](inner_pieces.cpp), B up to 8 nodes) not reached with one piece: 272, 514, 772, 1,176, 1,604; with two: 1, 6, 12, 12, 33; **with three: 0 throughout.** In the table's words at 80 and 100 nodes three pieces also suffice (two leave 0 and 4); at 130 nodes two suffice. **Observation**; no reason known why three should be enough for all n.
+* *The 59 pairs of the interim report* (outside Theorem U, 26 words, B to 11 nodes, M in two pieces): **all reached** with B to 12 nodes and M closed under joins, also without the free-neighbour cut. They were of two kinds: v in the middle on an extreme place, and the switching words above.
 * *Adversarial:* about 1,600 words of 64 and 100 nodes, mutated to need B as often as possible (up to 111 pairs in one word): with B, 0 left.
 * In words of Theorem U one pair was seen left (1^50 0, step 10, place 25). It is known there.
 * **Built and tested from the definition** ([`inner_build.cpp`](inner_build.cpp); no free-neighbour cut, M a single A′ piece): 1,259 of 1,260 random pairs at 60 and 90 nodes right, 0 wrong, 1 not built (a word of Theorem U).
@@ -73,7 +80,7 @@ So N is needed in full, for all sizes. It became **Proved** during this unit (re
 2. **Hand argument for the poor end (b).** M has to carry its two end nodes at chosen depths a (at most x_r) and b (at most R − t − |X| + a, for M ending on O), with t − a nodes on R. A′ needs one of a, b to be 0 or 1. The natural claim to try is: three pieces by A′ are always enough. *Ends the route if* the number needed grows with n.
 3. **The middle (a):** a bounded number of nodes; the difficult places are the extreme ones (0, 1 and the last two), and there B is needed.
 4. The parity exceptions of §1.
-5. **A base:** every word from 25 nodes to the size where the hand part starts. None was run here; referee A has 16 to 24.
+5. **A base:** every word from 25 nodes to the size where the hand part starts. None was run here; referee A has 16 to 24. That size is **not known**: Lemmas 1 and 2 start at 55 (or 40), but points 2 to 4 have no hand argument yet and will set it.
 6. **Leaves.** Lemma 1 covers them, but the counts in §2 are for spine nodes only. Conjecture H speaks of every node.
 
 ## 5. The candidates of the brief
