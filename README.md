@@ -6348,7 +6348,7 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 
 ## 42. Every place of every node: two classes of caterpillars
 
-Two theorems for all sizes, both by the same method (*halving*: cut the spine near the middle, label the two
+Three theorems for all sizes, all by the same method (*halving*: cut the spine near the middle, label the two
 halves, lay one inside the other with the joining rule of §39). Each says that in a class of caterpillars **every
 node takes every place of its side in some α-labelling**, so in particular every node can get the number 0 in a
 graceful labelling, and two trees of the class joined by any edge have an α-labelling.
@@ -6367,7 +6367,19 @@ graceful labelling, and two trees of the class joined by any edge have an α-lab
   [`tools/meet/referee/sameside_A.md`](tools/meet/referee/sameside_A.md); picture:
   [`figures/catpos_sameside.png`](figures/catpos_sameside.png).
 
-Neither class contains the other, and from 21 nodes on no tree is in both (`src/catpos/overlap.py`).
+* **Bare spine nodes on both sides, neither side more than one ahead (Proved, with a computer-checked base;
+  rows 236, 244–248).** 16 or more nodes; at most 3 edges at every node; among the spine nodes with exactly two
+  neighbours (spine ends aside) never three in a row, and the two sides can be named so that in every stretch of
+  the spine those on the second side outnumber those on the first by at most 1. Same single exception. This
+  contains the class just above. By hand from 98 nodes on, by programs from 16 to 97. Proof:
+  [`notes/proofs/wide_24dec.md`](notes/proofs/wide_24dec.md); referee A:
+  [`tools/meet/referee/wide_A.md`](tools/meet/referee/wide_A.md); pictures:
+  [`figures/catpos_wide.png`](figures/catpos_wide.png), [`figures/wide_cuts.png`](figures/wide_cuts.png).
+
+The first two classes do not contain each other, and from 21 nodes on no tree is in both (`src/catpos/overlap.py`).
+**Observation (16 ≤ n ≤ 24, referee A):** among all caterpillars with at most 3 edges at a node, the only trees in
+which some node misses a place, the exception above aside, are the paths of 17 and 21 nodes (for paths of 4k+1
+nodes: Classical, Cattell 2007).
 
 **Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"
 for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos and Richter (Graphs Combin. 36,

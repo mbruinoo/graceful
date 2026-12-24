@@ -15,7 +15,7 @@
 **Corollary 2.** *Take two trees of this kind and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 (Both follow as in [THEOREM.md](THEOREM.md).)
 
-**Status.** **The argument is complete, with a computer-checked base, and referee A lets it stand ([report](../../tools/meet/referee/wide_A.md), own programs for Lemma 2 and the base 31 to 64); reader B is at work, so it is not marked Proved yet** (24 Dec 2026). By hand: joining two pieces (Lemma 1). By hand from 104 nodes on, by computer for all sizes from 65: that a cut always exists (Lemma 2; [hand proof](LEMMA2.md), 24 Dec, not yet read by anyone else), the base from 31 to 64 nodes with nothing open (§4), and 16 to 30 nodes (§5). Literature: the searches recorded in THEOREM.md found no statement on every place; Cahit 2002, read 24 Dec by the helm, treats diameter less than 5 only, no overlap; nearest known result: Chung and Hwang 1981 (the same number of leaves at every inner spine node; place 0; details in THEOREM.md). No new search was made for this class, and nothing is claimed as new.
+**Status.** **Proved**, with a computer-checked base (24 Dec 2026): referee A found one false sentence in Lemma 1, repaired ([report](../../tools/meet/referee/wide_A.md)); reader B wrote the clean proof and its own check passes ([`notes/proofs/wide_24dec.md`](../../notes/proofs/wide_24dec.md)). Reader B's file is the proof of record; this page is the writer's account. Not a claim that the result is new.
 
 **At 15 nodes** one place is missing: word 0101100110, spine node of step 8, place 3 of 0 … 6 (impossible, complete search). At 14 nodes 6 of 79 words miss a place.
 
