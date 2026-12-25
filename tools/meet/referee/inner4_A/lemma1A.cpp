@@ -14,6 +14,7 @@ static bool good(char U,const TT&T,const string&b,int v,int lf){ int L=b.size();
       for(int a=0;a<T.F&&!f;a++){ if((a&1)!=pa) continue; if(U=='A'&&a>1) continue; if(U=='F'&&a<T.F-2) continue; for(int q=0;q<T.G;q++){ if((q&1)!=pf) continue; if((U=='B'||U=='F')&&q>1) continue; if(U=='E'&&q<T.G-2) continue; if(T.m[a][c]>>q&1){ f=true; break; } } }
       if(!f&&++miss>cap) return false; }
   return true; }
+static const int MING=getenv("MING")?atoi(getenv("MING")):0; // least number of steps of B on each side of v's step
 static bool out(const string&o){ if(o.empty()) return false; size_t i=0; while(i<o.size()&&o[i]=='0') i++; if(i==0) return true; return o.find('0',i)!=string::npos; } // (a), and at least one letter known
 int main(int ac,char**av){ char U=av[1][0]; int G0=atoi(av[2]),G1=atoi(av[3]); double lim=atof(av[4]); struct Bx{int st,R,O;} X=U=='A'||U=='B'?Bx{14,19,23}:U=='D'?Bx{13,15,23}:U=='E'?Bx{17,19,29}:Bx{16,20,28}; TB.build(); completeBlocks(14); double t0=omp_get_wtime(); struct C{string w;int lf,open;}; vector<C> cur; int all=U=='F'?1:3;
   function<void(string&)> gen=[&](string&s){ if((int)s.size()==2*G0+1){ cur.push_back({s,0,all}); if(s[G0]=='1') cur.push_back({s,1,all}); return; } for(char c:{'0','1'}){ s.push_back(c); if(s.size()<3||s.substr(s.size()-3)!="000") gen(s); s.pop_back(); } }; string s0; gen(s0);
@@ -21,7 +22,7 @@ int main(int ac,char**av){ char U=av[1][0]; int G0=atoi(av[2]),G1=atoi(av[3]); d
    #pragma omp parallel
    { Fast F;
    #pragma omp for schedule(dynamic,16)
-   for(size_t i=0;i<cur.size();i++){ C c=cur[i]; if(stop||omp_get_wtime()-t0>lim) stop=true; else { if(F.used>12000000){ F.mem.clear(); F.used=0; } for(int s=2;s<=2*(G-1)&&c.open;s++) for(int g=max(0,s-(G-1));g<=min(G-1,s)&&c.open;g++){ int h=s-g; if(g>X.st||h>X.st) continue; int cell=U=='F'?1:1<<((U=='A'||U=='D')?h&1:g&1); if(!(c.open&cell)) continue; string l=c.w.substr(0,G-g),r=c.w.substr(G+h+1); reverse(l.begin(),l.end()); if(!out(l)||!out(r)) continue; if(G>G0&&g<G-1&&h<G-1&&out(l.substr(0,l.size()-1))&&out(r.substr(0,r.size()-1))) continue; string b=c.w.substr(G-g,s+1); Two S=sizes(b.data(),s+1); int vs=(g&1)^c.lf; if(S.s[vs]>X.R||S.s[1-vs]>X.O) continue; if(good(U,F.get(b,g,c.lf),b,g,c.lf)) c.open&=~cell; } }
+   for(size_t i=0;i<cur.size();i++){ C c=cur[i]; if(stop||omp_get_wtime()-t0>lim) stop=true; else { if(F.used>12000000){ F.mem.clear(); F.used=0; } for(int s=2;s<=2*(G-1)&&c.open;s++) for(int g=max(MING,s-(G-1));g<=min(G-1,s-MING)&&c.open;g++){ int h=s-g; if(g>X.st||h>X.st) continue; int cell=U=='F'?1:1<<((U=='A'||U=='D')?h&1:g&1); if(!(c.open&cell)) continue; string l=c.w.substr(0,G-g),r=c.w.substr(G+h+1); reverse(l.begin(),l.end()); if(!out(l)||!out(r)) continue; if(G>G0&&g<G-1&&h<G-1&&out(l.substr(0,l.size()-1))&&out(r.substr(0,r.size()-1))) continue; string b=c.w.substr(G-g,s+1); Two S=sizes(b.data(),s+1); int vs=(g&1)^c.lf; if(S.s[vs]>X.R||S.s[1-vs]>X.O) continue; if(good(U,F.get(b,g,c.lf),b,g,c.lf)) c.open&=~cell; } }
      if(c.open){
      #pragma omp critical
      nx.push_back(c); } } }

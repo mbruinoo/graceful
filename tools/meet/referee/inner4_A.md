@@ -1,5 +1,7 @@
 # Referee A on INNER4.md: Conjecture H for n ≥ 14,000
 
+*The verdict on reader B's final text is [at the end](#the-final-text-inner_25decmd-follow-up-25-dec-2026): it holds, with small repairs.*
+
 **Verdict (25 Dec 2026): stands with repairs.** The claim of [INNER4.md](../../../src/catpos/INNER4.md) survived every attack, and I rebuilt its three computed parts with other programs: the layouts, the finite lemmas and the size certificate. **Four places in the printed argument are wrong or incomplete.** Each has a repair, given below, and none changes the number 14,000. The status stays **Conjecture** until reader B has written the clean text with these repairs and passed it.
 
 Neither condition that ends the attempt was met: no pair (word, node, place) with n ≥ 14,000 was missed, and every leaf of my size certificate is valid in exact arithmetic.
@@ -123,4 +125,46 @@ for u in D A B E F; do /tmp/lemma1A $u 6 18 3000; done
 /tmp/lem3_A 0 12 3 14 200; UMAX=-1 /tmp/lem3_A 13 60 3 14 200; /tmp/lem3_slip
 sed 's/CX=inf?13:max(10,T1)/CX=13/' ../../../../src/catpos/inner4/lemma3.cpp > /tmp/l3.cpp; g++ -O2 -march=native -fopenmp -I../../../../src/catpos/inner4 -o /tmp/l3 /tmp/l3.cpp; /tmp/l3 14 899 12 30   # item 2
 python3 hard.py 14000 40000 700 11 | /tmp/follow_route 60; python3 hardpar.py 14000 40000 400 5 | /tmp/follow_route 60; TMAX=899 python3 hard.py 14000 16000 300 21 | /tmp/follow_route 60
+```
+
+---
+
+# The final text, `inner_25dec.md` (follow-up, 25 Dec 2026)
+
+**Verdict: holds with these repairs.** I attacked what reader B wrote new in [`inner_25dec.md`](../../../notes/proofs/inner_25dec.md): the Stacking Lemma, the parity section, Lemma 3 by hand for t ≥ 49, the count for a short side, the coverage, and the verifier. **No line of the mathematics is false, and every (t, n) with n ≥ 14,000 is covered.** The repairs concern one missing test in the verifier, which no certificate uses, and the wording of two rows of §8.
+
+## Repairs
+
+| # | Place | What | Repair |
+|---|---|---|---|
+| 1 | `verify.py`, `hypothesis`, row type `x` | It does not test that the two cuts lie on the **same side of v**. "Sizes" says nothing about two cuts on different sides, but the program accepts such a row (example: `G1` against `H1`). A hole in the verifier, **not in the proof**: with the test added ([`strict.py`](inner4_A/strict.py)) all eleven certificates pass | Add `assert a[0]==b[0]!='v'` |
+| 2 | §8, row Lemma 2, t ≤ 27 | The text asks M_l ≥ μ(M) + 3. My run "B up to 26 nodes" did not ask it. | Cite the run with `MINS=7`: closed for t = 0 to 27, B up to **29** nodes |
+| 3 | §8, row Lemma 3 | The same. With `MINS=7`, t = 0 to 13 close with U allowed to 13, and t = 14 to 48 with I alone, all within 10 letters. For t = 13 with I alone and `MINS=7` the run had not closed at 10 letters when I stopped it; this agrees with reader B's item 8 | Cite these runs in place of "t = 13 to 48 with I alone" |
+
+Optional: `verify.py` tests that the regions cover everything inside one range of t. That the eleven ranges join up (880, 1,000, …, 4,000, no end) is seen only in the list in `certs.sh`. I read the list; it has no gap.
+
+## Point by point
+
+1. **Stacking Lemma: right.** Rederived: the sum of the cut edge is N_i − 1. For the eleven layouts, [`levels.py`](inner4_A/levels.py) derives the joints from the printed order and levels alone; **11 of 11** agree with the joints I had tested from the definition of an α-labelling (`stack.py`).
+2. **Parity: right.** The table of pieces that are not free, corrected facts included, against the rule from its definition ([`partable.py`](inner4_A/partable.py); 18 to 21 steps, at most 5 bare): 2,229,280 demands, 0 wrong. (P1), (P2) with the exception, Lemma P and the last paragraph read line by line. The rule for z does not look at c, so choosing z first is allowed in L2, W and R2.
+3. **Lemma 3 by hand: right.** Both inequalities rederived; together they cover every whole number P from t ≥ 48⅓ on, so 49 is right and there is no gap to the programs at t ≤ 48.
+4. **Short side: right.** 13,866 rederived at t = 899 (\|M\| = 2,677, μ = 693, L = 4,865).
+5. **Coverage: right.** t < 900 by the count for all n ≥ 13,866; t ≥ 880 by Claim S with no upper end; the two overlap from 880 to 899. Both pieces short of 0.95 t cannot happen, since R ≥ 2t + 1.
+6. **The verifier: sound apart from repair 1.** It uses its own conditions, exact fractions, and asks a branch for every condition that can fail. Its conditions agree with those I derived for `cert.py`. I rebuilt all eleven certificates and ran it, with and without the extra test: accepted. A second suspicion came to nothing: a cut that keeps ⌊κt⌋ nodes might not exist. It exists in every region where a certificate uses it.
+7. **Two programs for each computed fact: yes**, after repairs 2 and 3. No program of `check_inner` includes a file of `inner4/` or of mine, except `gen.py`, which is not trusted. For Lemma 1 the text asks at least one step of B on each side of v's step; my first run did not. With `MING=1` it closes at the same numbers of letters.
+8. **Three small gaps, nine unclear places:** the text has no separate list of them, so I could not go through them one by one. I read all hand parts as they now stand and found no gap.
+
+## Not checked
+
+* A′-26, Statement N and Theorem U₂ are taken as **Proved**. The base of N has one program.
+* I did not audit reader B's `lemma1.cpp`, `lemma2.cpp`, `lemma3.cpp` line by line, nor the tables (`base.h`) under my own.
+* The certificates were found by one search, mine. Two checkers with separately derived conditions accept them.
+* The remark on 12,500 nodes (§11): I did not run reader B's verifier there. My own program had closed those ranges.
+
+```sh
+cd tools/meet/referee/inner4_A; pip install gmpy2
+python3 levels.py; python3 partable.py
+mkdir -p /tmp/crt; (cd ../../../../notes/proofs/check_inner; sh certs.sh /tmp/crt; python3 verify.py /tmp/crt/*.gz); python3 strict.py /tmp/crt/*.gz
+g++ -O2 -march=native -fopenmp -o /tmp/lemma1B lemma1A.cpp; for u in D A B F E; do MING=1 /tmp/lemma1B $u 6 18 3000; done
+MINS=7 /tmp/lem2_A 0 27 22 3000; MINS=7 UMAX=13 /tmp/lem3_A 0 13 3 14 400; MINS=7 UMAX=-1 /tmp/lem3_A 14 48 3 14 400
 ```
