@@ -2,7 +2,7 @@
 
 25 Dec 2026. Writer's file for the brief [A′ with a smaller slope](../../notes/briefs/2026-12-25_aprime_slope.md).
 
-**Result.** The slope of [Theorem A′](../../notes/proofs/aprime_24dec.md) goes down from 0.32 to 0.26. **Draft, 25 Dec: the labelling at 57, 61 and 83 nodes is still running; the statements below assume it ends with 0 open.** With that the base closes, and the hand part is the old one with new sizes.
+**Result.** The slope of [Theorem A′](../../notes/proofs/aprime_24dec.md) goes down from 0.32 to 0.26. The base closes completely, and the hand part is the old one with new sizes.
 
 > **Statement A′-26.** *Let w be a word without 0 0 0, with n ≥ 27 nodes, and let G be the size of the side of its last spine node. For p = 0 or 1 and every place q with*
 >
@@ -10,7 +10,7 @@
 >
 > *there is an α-labelling with the first spine node on place p and the last one on place q, unless the parity rule (aprime §2) excludes it. For 17 to 38 nodes the same holds for every q ≥ 4.*
 
-Status: **Conjecture** until it has its referee and its reader. The argument is complete: computation at 17 to 84 nodes, by hand from 85 on. One program lineage (mine). No novelty claim.
+Status: **Conjecture** until it has its referee and its reader. The argument is complete: computation at 17 to 84 nodes, by hand from 85 on. One program lineage for the base. No novelty claim.
 
 ![promised places before and now, and one tree](../../figures/slope26.png)
 
@@ -22,7 +22,7 @@ Status: **Conjecture** until it has its referee and its reader. The argument is 
 | Tail Lemma at 28 to 35 nodes | **Observation**, complete: 13,305,134 allowed demands, 0 open |
 | A′-26 for all n | complete argument, not refereed: **Conjecture** |
 | q ≥ 3 instead of q ≥ 4, all sizes from 17 on | **Fails**: 0 0 1 0 0 1 1 1 1 1 0 (17 nodes), p = 0, q = 3, by complete search. Seven such words at 17 to 25 nodes; from 26 on some are still not found, not shown impossible |
-| A′ with slope 0.25, 0.24 or 7/30 | open; hand part and Tail Lemma are ready, the base needs more labellings (§5) |
+| A′ with slope 0.25, 0.24 or 7/30 | open; for 0.24 the hand part and the Tail Lemma went through, the base needs more labellings (§5) |
 
 Words and notation are those of [aprime_24dec.md](../../notes/proofs/aprime_24dec.md) (word, step, side, place, demand, free, kinds A, C, Z, E, family F, T1 to T3). New ones are at the end.
 
@@ -75,7 +75,8 @@ All sums are 128-bit sets, or 64-bit sets in a type that refuses words above 62 
 | tables | against complete search at 2 to 14 nodes | 18,220 pairs: 0 wrong, 2 missing (harmless) |
 | 17 to 32 nodes, p ≤ 1, q ≥ 4, every word | tables, the rest searched (`patch`) | 0 open |
 | 33 to 38, p ≤ 1, q ≥ 4, every word | one cut; what is left is listed and labelled | 3,274,194 labelled, 0 open |
-| 39 to 84, p ≤ 1, q ≥ μ(n), every word | the same | **running**: 42, 45, 46, 48, 49, 52, 53 nodes done (2,802,655 labelled, 0 open); 57, 61 and 83 not finished |
+| 39 to 84, p ≤ 1, q ≥ μ(n), every word | the same | 8,380,452 labelled, 0 open. 42 nodes: 1; 45: 138,475; 46: 389,518; 48: 234,996; 49: 342,225; 52: 249,736; 53: 1,447,704; 57: 2,171,784; 61: 3,406,012; 83: 1 (family F) |
+| 85 to 107, cross-check | the same | one demand left at each of 85, 91, 93, 99, 101, 107 nodes; labelled, 0 open |
 | words that are not free, 33 to 107; kinds C, Z, E, 27 to 107 | joins inside the class, or one cut ([`rest.cpp`](slope/rest.cpp)) | 14,074 allowed demands above 32 nodes or of kinds C, Z, E; 12 left, all labelled |
 | Tail Lemma | [`tails.cpp`](slope/tails.cpp) | 13,305,134 allowed demands, 0 open |
 
@@ -94,23 +95,23 @@ Sizes not named have nothing left after one cut.
 | 39, 40 | 5,736,961 | 148,166,353 | 0 | 0 |
 | 42 | 7,324,621 | 206,796,394 | 1 | the same |
 | 45 | 23,057,166 | 674,031,145 | 138,475 | the same |
-| 54 to 84, 60,000 random words each | 1,860,000 | | to be rerun when the lists at 57, 61, 83 exist |
+| 54 to 84, 60,000 random words each | 1,860,000 | 72,104,462 | 84 (words can repeat) | all in the list |
 
 ## 4. Expected and actual
 
-[Written before the runs](slope/expected.md): hand part from about 89 nodes, base closes, 10⁵ to 10⁷ words to label, no impossible demand at q ≥ 4. *Actual:* hand part from 85; the rest as expected. *Wrong:* I expected q = 3 to fail once per size; it fails at 17, 19, 20, 21, 23, 24 and 25 nodes, not at 18, 22 or 26. The seven words are in the table's gaps and were settled by complete search.
+[Written before the runs](slope/expected.md): hand part from about 89 nodes, base closes, 10⁵ to 10⁷ words to label, no impossible demand at q ≥ 4. *Actual:* hand part from 85; 11.7 million demands labelled, 3.3 million of them for the extra q ≥ 4 up to 38 nodes; no impossible demand. *Wrong:* I expected q = 3 to fail once per size; it fails at 17, 19, 20, 21, 23, 24 and 25 nodes, not at 18, 22 or 26. The seven words are in the table's gaps and were settled by complete search.
 
 *Dead ends.* Larger tables alone did not help until the entries p ≤ 1, q ≥ 4 were completed (at 33 nodes 390 open types instead of 28). Labelling with the old search would have taken about a day.
 
 ## 5. Lead: any slope 7/M0
 
-The slope is tied to the shortest piece M0 only: ⌊s·M0⌋ − 3 = 4, so s ≥ 7/M0. For smaller slopes everything in §1 has been run except the base:
+The slope is tied to the shortest piece M0 only: ⌊s·M0⌋ − 3 = 4, so s ≥ 7/M0. What has been run for smaller slopes:
 
 | slope | M0 | by hand from | Tail Lemma | hand part by program | open types after one cut |
 |---|---|---|---|---|---|
 | 0.26 | 27 | 85 | 28 to 35: 0 open | above | none left |
 | 0.25 | 28 | not run | not run | not run | last ones at 71 nodes, then only F; run to 110 |
-| 0.24 or 7/30 | 30 | 105 | 31 to 38: 45,936,038 demands, 0 open | 110,019 demands at 105 to 160 (0.24), no failure | last ones at 78 nodes (7/30), then only F; run to 125 |
+| 0.24 or 7/30 | 30 | 105 | 31 to 38: 45,936,038 demands, 0 open | 110,019 demands at 105 to 160 (0.24 only), no failure | last ones at 78 nodes (7/30), then only F; run to 125 |
 | 0.22 | 32 | 119 | 33 to 40: 104,471,824 demands, 0 open | 12,844 at 119 to 170, no failure | not run far enough |
 | 0.20 | 35 | 140 | not run | 13,043 at 140 to 200, no failure | not run far enough |
 
@@ -118,7 +119,7 @@ The slope is tied to the shortest piece M0 only: ⌊s·M0⌋ − 3 = 4, so s ≥
 
 ## 6. Where to attack, and what is not checked
 
-* **One program lineage.** No second program for the base or for the Tail Lemma at the new sizes. `tail_second.cpp` would run at 28 to 32 nodes as it is; its arrays end at 40.
+* **One program lineage** for the base. The Tail Lemma has its second program (`tail_second.cpp`, unchanged) only at 28 and 29 nodes: 980,372 and 1,488,169 allowed demands, all met, the same counts as mine. It was not run at 30 to 35 nodes; from 30 on it keeps only words leafed from step 5, so that filter must be moved to 33 first. The search in `ext.h` uses the same idea as that program.
 * The base numbers above 32 nodes rest on "guaranteed places": wrong if two words of one type with different parity behaviour are merged. Only *free* words are merged, and those are never excluded. The enumeration at 33 to 45 nodes tests this.
 * T1 to T3 with the new sizes: the table in §1 is a hand argument, one reader (me), and one reading by program.
 * The labellings are not stored, only counted. The leftover lists are.
@@ -139,10 +140,10 @@ cd src/catpos/slope && mkdir -p /tmp/s && for p in tables patch region list sett
 $B/tables 32 300 2 $B/T32; $B/patch $B/T32 15 30 3 3 $B/P30; $B/patch $B/P30 31 32 2 4 $B/P32          # 15 minutes on 4 cores; or: tools/scratch/scratch.py get catpos/slope/pairs32.bin.gz
 $B/tails $B/P32 27; export FLAT=38
 FULL=38 $B/region $B/P32 38 $B/f/G 600 > $B/r; grep ^TYPE $B/r | sort -u > $B/f/types; ln -s $B/P32 $B/f/P; KEEP=1 sh base.sh $B $B/f 33 38      # 7 minutes
-FULL=50 $B/region $B/P32 107 $B/b/G 600 > $B/r; grep ^TYPE $B/r | sort -u | awk '$2>38' > $B/b/types; ln -s $B/P32 $B/b/P; KEEP=1 sh base.sh $B $B/b 39 84
+FULL=50 $B/region $B/P32 107 $B/b/G 600 > $B/r; grep ^TYPE $B/r | sort -u | awk '$2>38' > $B/b/types; ln -s $B/P32 $B/b/P; KEEP=1 sh base.sh $B $B/b 39 107      # about 50 minutes
 $B/rest $B/P32 $B/b/G 107 > $B/rest; $B/settle $B/rest
 $B/check $B/P32 $B/f/G $B/f 33 36; $B/check $B/P32 $B/b/G $B/b 42 42; $B/check $B/P32 $B/b/G $B/b 54 84 60000
 python3 recipe.py few 85 88; python3 recipe.py 1500 85 130 1; python3 recipe.py ends 2500 85 110 1       # CA, CB, M0 for other slopes
 ```
 
-**Tables** in the scratch store: `catpos/slope/pairs32.bin.gz` (all pairs found, every word to 32 nodes) and `catpos/slope/left26.txt.gz` (every leftover demand: word, p, q).
+**Tables** in the scratch store: `catpos/slope/pairs32.bin.gz` (all pairs found, every word to 32 nodes) and `catpos/slope/left26.txt.gz` (the 11,654,646 leftover demands at 33 to 84 nodes: word, p, q).
