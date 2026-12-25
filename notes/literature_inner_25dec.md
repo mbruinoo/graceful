@@ -202,3 +202,73 @@ caterpillars defined by leaves per spine node. Neither states a conjecture about
 (3m + 2)/4 and m; λ = 2m + a − 2 should be 2m + a − 1; Figure 2 prints the label 12 twice and its caterpillar is not in the family it
 illustrates. 2020, the boundary value in Theorem 1 should be m⌊t/2⌋ + λ; Figure 2 prints 43 for 48; the parameters given for Figure 4
 are those of Figure 5.
+
+## 9. McGill and Ollis 2019, read 25 Dec 2026
+
+**Result. No overlap with statements (1) to (4). On which end labels a path can have, the paper proves nothing of its own and points to
+Abrham and Kotzig 1990; the verdicts of §1 are unchanged.** One thing gained for the method: a finite-state description of the
+α-labellings of a path with a given end label (their "type digraph"), which is the nearest thing in the literature to a transfer matrix
+for end labels and is stated for paths only.
+McGill, Ollis, *On the asymptotic growth of bipartite graceful permutations*, Discrete Math. 342 (2019) 793–799,
+[doi:10.1016/j.disc.2018.10.046](https://doi.org/10.1016/j.disc.2018.10.046). Supplied by the author of this notebook and read in full from
+page images (7 pages); the transcription is in the author's "readable" folder under the name
+*McGill Ollis 2019 - On the asymptotic growth of bipartite graceful permutations.md*. **Seen.** Item 5 of §5 is closed.
+
+**What the paper is.** A counting paper. A *bipartite graceful permutation* is an α-labelling of the path on n nodes read along the
+path; B(n; a) is the number of them whose first node has the label a ("α-labelings of paths with n vertices that have a as a pendant
+label", abstract), B(n; a, b) the number with first label a and last label b. Main result, Theorem 3.3, p. 796 with Table 1, p. 797: for
+each a ≤ 14, B(n; a) = Θ(λⁿ) with λ from 1.395 (a = 1) to 3.461 (a = 14); computer-assisted ("obtained by computation, as are all future
+graphs/matrices", p. 796). The rest is applications (Theorems 3.4, 4.1 to 4.3).
+
+**Everything it says about which end labels occur.**
+
+| Where | What it says | Kind |
+|---|---|---|
+| Theorem 2.2, p. 795, credited to Abrham and Kotzig 1990 | "B(n; 0) = 1": with 0 at an end the α-labelling is the zigzag 0, n − 1, 1, n − 2, … (and also G(n; 0) = 1) | proved in four lines |
+| Theorem 3.3, p. 796 | B(n; a) = Θ(λⁿ) for each fixed a from 1 to 14, so for these a and all large n the label a occurs at an end. Existence for all large n is implicit only; no threshold, no statement for a growing with n, and the Θ cannot be literal for every n (next row) | computer-assisted |
+| p. 796, one sentence | the two-way count of the sum of the edge lengths "was used [1] to give constraints on the possible endpoints of a bipartite graceful permutation" | a pointer to Abrham and Kotzig 1990; the constraints are not stated |
+| Lemma 1.2, p. 794 (from Adamaszek 2006 and Aldred, Širáň, Širáň 2003) | uses B(2m; a, a + m) only: for 2m nodes the two end labels a and a + m | the forced pair is used, not stated as a fact |
+
+Nothing else: no theorem on the set of possible end labels, nothing on both ends beyond the pair (a, a + m), nothing on an inner node,
+nothing on any tree other than a path. The exceptions are not mentioned: by our own count (below) B(n; a) = 0 when n = 4a + 1, so
+B(5; 1) = 0, B(9; 2) = 0, and so on.
+
+**Our own enumeration, made while checking the transcription** (`bf.cpp` in the scratch directory of this unit; plain backtracking; not
+committed). **Observation**, all 178 pairs with 2 ≤ n ≤ 19, 0 ≤ a ≤ 14 (n = 19 to a = 13): the first label decides the last. For n = 2s
+the other end has a + s (or a − s); for n = 2s + 1 it has s − a when a ≤ s is in the class of s + 1 nodes (or 3s − a from the other
+side), and there is no α-labelling at all when 2a = s. In places within the class this is exactly the statement of §3: end places c and
+s − 1 − c for 2s nodes, c and s − c with 2c ≠ s for 2s + 1 nodes. So the Kotzig 1973 / Abrham 1993 credit in §3 stands, and
+**Abrham and Kotzig, Congr. Numer. 72 (1990) 163–174, should be added to it as the source this paper names for the end constraints**
+(cited by McGill and Ollis, not seen; it is in item 2 of §5).
+
+**The structural lemma, and whether it would carry to caterpillars.** Theorem 3.2, p. 795: "The type of N uniquely determines the types
+of the children of N." The set-up (pp. 794–796): build the labelling by placing the edge lengths n − 1, n − 2, … in turn, with n left as
+a variable, so that every label is "small" (i) or "large" (n − i); a state is a set of pieces of path. Its *type* records the fixed end
+label, the two end labels of every other piece measured from the free end y of the piece that holds a, and the positions of the unused
+labels below the largest small label used and above the smallest large label used. The proof that this is enough computes the sum of the
+lengths placed so far in two ways; because inner nodes of a piece count twice and end nodes once, y comes out linear in the step number.
+The types then form a digraph whose adjacency matrix counts the labellings (10 types for a = 1, 1,109,978 for a = 14); finiteness is
+found by computation for a ≤ 14 and "possibly always".
+* *For caterpillars:* not in the paper. The idea of placing lengths longest first with n as a variable and keeping only the pattern of
+  unused labels near the two fronts is the same as our growth placements and runs (README §9–11), there used for counting. The two-way
+  sum would need each node counted with its number of edges, which for a caterpillar with a fixed periodic pattern of leaves is still
+  linear in the step; for a general caterpillar the state would also have to carry which spine node is where. **Conjecture** at most:
+  nothing was tried.
+* *For statement (2):* the method fixes one end label and counts; the other end is whatever the count leaves, and on a path it is
+  forced. It gives no handle on a free range for the second end.
+
+**Verdict per statement.**
+
+| Statement | Verdict | Why |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place | **Not found in this paper** | paths only, ends only |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found in this paper** | for paths it only uses the forced pair (a, a + m), which is the known result of §3 |
+| (3) last spine node on every place of its side | **Not found in this paper**; for the end of a *path* **partly known** here in a weaker form: each fixed label a ≤ 14 occurs at an end for all large n, with counts | paths are outside our class from 16 nodes on; Kotzig 1973, Theorem 4 already gives every place |
+| (4) every node, every place, n ≥ 16 with the balance condition | **Not found in this paper** | as (1) |
+| path end labels (the credits in §3) | **Known, and not from this paper**: it cites Abrham and Kotzig 1990 for the constraints and for B(n; 0) = 1 | add that paper to the credit; Cattell 2007 is not cited by it |
+
+**Checks made on the paper** (details in the transcription): the printed 10 × 10 matrix for a = 1 has the printed characteristic
+equation and largest eigenvalue 1.39534; the sum of the last two entries of its p-th power applied to the first unit vector equals our
+B(p + 2; 1) for p = 1 to 17 (the paper says "length n" for the n-th power: off by 2, harmless). Table 1 for a ≥ 2 was not recomputed.
+Misprints: the type of the starting node on p. 797 should have −a for "1 − a"; on p. 796 the signs of |P| and |Q| in m₁ and m₂ are
+exchanged; on p. 798 G(n − a − 2; a) should be G(n − a − 1; a).
