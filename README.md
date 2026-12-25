@@ -6441,6 +6441,18 @@ such a tree takes every place, by Cattell 2007 with the Broersma–Hoede doublin
 [`src/libcheck/pm_lift.py`](src/libcheck/pm_lift.py) at 6 to 20 nodes. For paths, outside our class, the places
 of the two ends are tied together (Kotzig 1973; Abrham 1993).
 
+**Luiz's thesis, read 25 Dec 2026** ([`notes/literature_luiz_thesis_25dec.md`](notes/literature_luiz_thesis_25dec.md), ledger
+row 276; A. G. Luiz, *Graceful labellings and neighbour-distinguishing labellings of graphs*, Unicamp 2018). None
+of the statements of this section is in it. Its prescribed-label results for caterpillars give the one label 0,
+in graceful and not α form (Thm 3.7, p. 73: perfect matching); "any vertex, any label" appears only for paths,
+cited. **Classical**, to credit: its Thm 4.13 (p. 106) proves that doubling keeps α on a balanced contree, the
+step used in the Conjecture two paragraphs up. It states as Conjecture 3.5 (p. 72; Conjecture 2 of the 2020
+paper): "Every caterpillar with diameter at least five is 0-rotatable." The theorems of this section give place
+0 to every node (0 is an even place, so the parity exception keeps it), hence settle that conjecture, in α form,
+for the caterpillars they cover: the one-ahead and two-ahead classes from 14 and 16 nodes, and every caterpillar
+with at most 3 edges per node and no three bare spine nodes in a row from 14,000 nodes. Not a claim of novelty
+beyond "not found in the sources searched".
+
 **Every node, with no condition on the sides, for large trees.** **Proved**, computer-assisted (25 Dec 2026;
 ledger rows 267 to 273). *Every caterpillar with n ≥ 14,000 nodes, at most 3 edges at every node and no three
 bare spine nodes in a row: every node takes every place of its side in an α-labelling; only if the tree has a
