@@ -17,18 +17,27 @@ inline Lab join(const string&x,const Lab&a,const string&y,const Lab&b,bool xlow)
 inline Lab insideOut(const string&w,Lab a){ Sz S=size_(w); for(size_t i=0;i<w.size();i++){ a.st[i]=S.s[i&1]-1-a.st[i]; if(a.le[i]>=0) a.le[i]=S.s[!(i&1)]-1-a.le[i]; } return a; }
 inline Lab back(Lab a){ reverse(a.st.begin(),a.st.end()); reverse(a.le.begin(),a.le.end()); return a; }
 inline string back(string s){ reverse(s.begin(),s.end()); return s; }
-static const int FULL=11, NE=24;                    // complete search to FULL nodes; tables of the two ends to NE nodes
+#ifndef FULLN
+#define FULLN 15
+#endif
+static const int FULL=FULLN, NE=24;                    // complete search to FULL nodes; tables of the two ends to NE nodes
 template<class F> bool searchAll(const string&w,F out){ int L=w.size(); Sz S=size_(w); u64 us[2]={0,0},su=0; Lab a; a.st.assign(L,-1); a.le.assign(L,-1); function<bool(int)> go=[&](int i)->bool{ if(i==L) return out(a); int k=i&1; for(int x=0;x<S.s[k];x++){ if(us[k]>>x&1) continue; int q=i?x+a.st[i-1]:63; if(su>>q&1) continue; us[k]|=1ull<<x; su|=1ull<<q; a.st[i]=x; bool stop=false; if(w[i]=='1'){ for(int y=0;y<S.s[!k]&&!stop;y++) if(!(us[!k]>>y&1)&&!(su>>(x+y)&1)){ us[!k]|=1ull<<y; su|=1ull<<(x+y); a.le[i]=y; stop=go(i+1); us[!k]&=~(1ull<<y); su&=~(1ull<<(x+y)); } } else stop=go(i+1); us[k]&=~(1ull<<x); su&=~(1ull<<q); if(stop) return true; } return false; }; return go(0); }
-struct Tables{ // one per thread
+struct Block3{ int F,V,G; vector<u64> m; u64 at(int a,int c)const{return m[a*V+c];} };
+static string key3(const string&w,int v,int lf){ return w+char('A'+v)+char('0'+lf); }
+static unordered_map<string,vector<u64>> BASE_E; static unordered_map<string,Block3> BASE_B; // words of at most FULL nodes, complete search, shared, never changed after baseTables()
+static void baseTables(){ vector<string> W; function<void(string)> go=[&](string s){ if(s.size()) W.push_back(s); for(char c:{'0','1'}) if((s+c).find("000")==string::npos&&size_(s+c).n()<=FULL) go(s+c); }; go(""); sort(W.begin(),W.end(),[](const string&a,const string&b){ return size_(a).n()>size_(b).n(); });
+  #pragma omp parallel for schedule(dynamic,1)
+  for(size_t z=0;z<W.size();z++){ const string&w=W[z]; int L=w.size(); Sz S=size_(w); vector<u64> r(S.s[0],0); vector<Block3> B(2*L); for(int k=0;k<2*L;k++){ B[k]={S.s[0],S.s[(k/2+k)&1],S.s[(L-1)&1],{}}; B[k].m.assign(B[k].F*B[k].V,0); }
+    searchAll(w,[&](const Lab&a){ u64 q=1ull<<a.st[L-1]; r[a.st[0]]|=q; for(int v=0;v<L;v++){ B[2*v].m[a.st[0]*B[2*v].V+a.st[v]]|=q; if(w[v]=='1') B[2*v+1].m[a.st[0]*B[2*v+1].V+a.le[v]]|=q; } return false; });
+    #pragma omp critical
+    { BASE_E[w]=r; for(int k=0;k<2*L;k++) if(!(k&1)||w[k/2]=='1') BASE_B[key3(w,k/2,k&1)]=B[k]; } } }
+struct Tables{ // one per thread; baseTables() first
   unordered_map<string,vector<u64>> E;            // E[w][p] = places of the last step with the first on p
-  struct T3{ int F,V,G; vector<u64> m; u64 at(int a,int c)const{return m[a*V+c];} }; unordered_map<string,T3> B; size_t used=0; // B[w v lf]: (first, v) -> places of the last step
-  const vector<u64>& ends(const string&w){ auto it=E.find(w); if(it!=E.end()) return it->second; Sz S=size_(w); int n=S.n(),L=w.size(); vector<u64> r(S.s[0],0); if(n<=FULL) searchAll(w,[&](const Lab&a){ r[a.st[0]]|=1ull<<a.st[L-1]; return false; });
-    else for(int c=1;c<L;c++){ string x=w.substr(0,c),y=w.substr(c); Sz A=size_(x); const vector<u64> X=ends(x); const vector<u64>&Y=ends(y); int zs=(c-1)&1,us=c&1,ls=(L-1)&1; int P=A.s[zs],Q=S.s[us]-A.s[us]; for(int p=0;p<A.s[0];p++) for(u64 m=X[p];m;m&=m-1){ int z=__builtin_ctzll(m); int d=P-1-z; if(d<Q) r[p]|=Y[d]<<A.s[ls]; d=Q-1-z; if(d>=0) r[p+S.s[0]-A.s[0]]|=Y[d]; } }
+  typedef Block3 T3; unordered_map<string,T3> B; size_t used=0; // B[w v lf]: (first, v) -> places of the last step
+  const vector<u64>& ends(const string&w){ auto b=BASE_E.find(w); if(b!=BASE_E.end()) return b->second; auto it=E.find(w); if(it!=E.end()) return it->second; Sz S=size_(w); int n=S.n(),L=w.size(); vector<u64> r(S.s[0],0); NEED(n>FULL); for(int c=1;c<L;c++){ string x=w.substr(0,c),y=w.substr(c); Sz A=size_(x); const vector<u64> X=ends(x); const vector<u64>&Y=ends(y); int zs=(c-1)&1,us=c&1,ls=(L-1)&1; int P=A.s[zs],Q=S.s[us]-A.s[us]; for(int p=0;p<A.s[0];p++) for(u64 m=X[p];m;m&=m-1){ int z=__builtin_ctzll(m); int d=P-1-z; if(d<Q) r[p]|=Y[d]<<A.s[ls]; d=Q-1-z; if(d>=0) r[p+S.s[0]-A.s[0]]|=Y[d]; } }
     used+=r.size()+8; return E[w]=r; }
-  static string key(const string&w,int v,int lf){ return w+char('A'+v)+char('0'+lf); }
-  const T3& block(const string&w,int v,int lf){ string k=key(w,v,lf); auto it=B.find(k); if(it!=B.end()) return it->second; Sz S=size_(w); int L=w.size(),vs=(v+lf)&1,ls=(L-1)&1; NEED(S.s[0]<64&&S.s[1]<64); T3 r{S.s[0],S.s[vs],S.s[ls],{}}; r.m.assign(r.F*r.V,0);
-    if(S.n()<=FULL) searchAll(w,[&](const Lab&a){ r.m[a.st[0]*r.V+(lf?a.le[v]:a.st[v])]|=1ull<<a.st[L-1]; return false; });
-    else for(int c=1;c<L;c++){ string x=w.substr(0,c),y=w.substr(c); Sz A=size_(x); int zs=(c-1)&1,us=c&1; int P=A.s[zs],Q=S.s[us]-A.s[us],Bv=S.s[vs]-A.s[vs]; if((v>=c?A.n():S.n()-A.n())>NE) continue;
+  const T3& block(const string&w,int v,int lf){ string k=key3(w,v,lf); auto b=BASE_B.find(k); if(b!=BASE_B.end()) return b->second; auto it=B.find(k); if(it!=B.end()) return it->second; Sz S=size_(w); int L=w.size(),vs=(v+lf)&1,ls=(L-1)&1; NEED(S.s[0]<64&&S.s[1]<64); T3 r{S.s[0],S.s[vs],S.s[ls],{}}; r.m.assign(r.F*r.V,0);
+    for(int c=1;c<L;c++){ string x=w.substr(0,c),y=w.substr(c); Sz A=size_(x); int zs=(c-1)&1,us=c&1; int P=A.s[zs],Q=S.s[us]-A.s[us],Bv=S.s[vs]-A.s[vs]; if((v>=c?A.n():S.n()-A.n())>NE) continue;
       if(v>=c){ const T3 Y=block(y,v-c,lf); const vector<u64>&X=ends(x); for(int p=0;p<A.s[0];p++) for(u64 m=X[p];m;m&=m-1){ int z=__builtin_ctzll(m),d=P-1-z; if(d<Q) for(int e=0;e<Y.V;e++) r.m[p*r.V+e+A.s[vs]]|=Y.at(d,e)<<A.s[ls]; d=Q-1-z; if(d>=0) for(int e=0;e<Y.V;e++) r.m[(p+S.s[0]-A.s[0])*r.V+e]|=Y.at(d,e); } }
       else { const T3 X=block(x,v,lf); const vector<u64>&Y=ends(y); for(int p=0;p<X.F;p++) for(int e=0;e<X.V;e++) for(u64 m=X.at(p,e);m;m&=m-1){ int z=__builtin_ctzll(m),d=P-1-z; if(d<Q) r.m[p*r.V+e]|=Y[d]<<A.s[ls]; d=Q-1-z; if(d>=0) r.m[(p+S.s[0]-A.s[0])*r.V+e+Bv]|=Y[d]; } } }
     used+=r.m.size()+20; return B[k]=r; }

@@ -2,7 +2,7 @@
 #include "blk.h"
 #include <omp.h>
 struct C{ string w; int lf; int open; }; // open: bits (use,side): A0 A1 B0 B1 D0 D1 E0 E1 F     side = side of f (A, D) or of e (B, E), 0 = v's side
-int main(int ac,char**av){ int GM=atoi(av[1]); double lim=atof(av[2]),t0=omp_get_wtime(); vector<C> cur; for(char m:{'0','1'}) for(int lf=0;lf<=(m=='1');lf++) cur.push_back({string(1,m),lf,511}); int mx[5]={};
+int main(int ac,char**av){ baseTables(); int GM=atoi(av[1]); double lim=atof(av[2]),t0=omp_get_wtime(); vector<C> cur; for(char m:{'0','1'}) for(int lf=0;lf<=(m=='1');lf++) cur.push_back({string(1,m),lf,511}); int mx[5]={};
  for(int G=0;G<=GM;G++){ vector<C> nx; bool stop=false;
   #pragma omp parallel
   { Tables T; int my[5]={};
@@ -16,5 +16,6 @@ int main(int ac,char**av){ int GM=atoi(av[1]); double lim=atof(av[2]),t0=omp_get
   #pragma omp critical
   for(int u=0;u<5;u++) mx[u]=max(mx[u],my[u]); }
   int o[5]={}; for(auto&c:nx){ o[0]+=!!(c.open&3); o[1]+=!!(c.open&12); o[2]+=!!(c.open&48); o[3]+=!!(c.open&192); o[4]+=!!(c.open&256); } printf("%2d letters: %zu surroundings, open%s A %d B %d D %d E %d F %d  (%.0f s)\n",G,cur.size(),stop?" STOPPED":"",o[0],o[1],o[2],o[3],o[4],omp_get_wtime()-t0); fflush(stdout);
+  if(stop||G==GM) for(size_t i=0;i<nx.size()&&i<12;i++) printf("  %s leaf %d open %x\n",nx[i*(nx.size()/12+1)%nx.size()].w.c_str(),nx[i].lf,nx[i].open);
   if(stop) return 1; if(nx.empty()){ printf("CLOSED. largest window: A %d B %d D %d E %d F %d nodes\n",mx[0],mx[1],mx[2],mx[3],mx[4]); return 0; }
   vector<C> up; for(auto&c:nx) for(char a:{'0','1'}) for(char b:{'0','1'}){ string w=a+c.w+b; if(w.find("000")==string::npos) up.push_back({w,c.lf,c.open}); } cur.swap(up); } return 1; }
