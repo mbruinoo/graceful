@@ -1,13 +1,13 @@
 # Referee A: A′ with slope 0.26
 
-**Draft, no verdict yet: 83 and 84 nodes are still running.** No gap and no counterexample so far.
+**Verdict: stands. No gap, no counterexample, no repair needed.** The slope 0.26 holds at every size by the argument of SLOPE.md: my own programs close the whole base (17 to 84 nodes) and the Tail Lemma, and the hand part from 85 nodes on is right line by line.
 
 | Item | Verdict |
 |---|---|
 | Hand part, 85 nodes on: every inequality whose sizes changed (§1) | **holds**, no repair |
 | Tail Lemma, 28 to 35 nodes (§2) | **holds**: 13,305,134 allowed demands, 0 open; the writer's number |
 | 17 to 38 nodes, q ≥ 4, every word (§3) | **holds**: 0 open |
-| 39 to 84 nodes, q ≥ μ(n), every word (§3) | 0 open at 39 to 82; **83 and 84 still running** |
+| 39 to 84 nodes, q ≥ μ(n), every word (§3) | **holds**: 0 open |
 | Kinds C, Z, E, 27 to 84 nodes | **holds**: 1,782 allowed demands, 1 searched, 0 open |
 | q = 3 fails for exactly seven words at 17 to 25 nodes | **holds**, by complete search: 17, 19, 20, 21, 23, 24, 25 nodes |
 | The text followed literally, 85 to 300 nodes (§4) | **holds**: 0 failures, 0 wrong labellings |
@@ -79,10 +79,9 @@ Also tested: whether such a demand is allowed depends on d only through its pari
 | 39 to 42, q ≥ μ(n) | 58,712,717; 89,453,636; 136,107,140; 206,796,394 | 0; 1; 0; 0 | 0 |
 | 43 to 57 | not counted (words are not listed) | 96,027 (43); 361,389 (44); 170,838 (46); 370,209 (47); 792,929 (48); 277,095 (53); none at the other sizes | 0 (all 2,068,487 labelled) |
 | 58 to 80 | the same | 13: 60 (2), 61 (7), 65, 67, 73, 75 | 0 |
-| 81, 82 | the same | none | 0 |
-| 83, 84 | the same | still running | still running |
+| 81 to 84 | the same | 1, at 83 nodes | 0 |
 
-The four at 65, 67, 73 and 75 nodes are family F.
+The five at 65, 67, 73, 75 and 83 nodes are family F. The one at 83 is the writer's too.
 
 **Every labelling found by search is tested from the definition** (`verify` in [`ref.h`](slope_A/ref.h): lists of places and sums, no masks). Masks in my programs hold places of one side, never sums: 32 bits in tables (sides to 28), 128 bits above. A piece "met" by joins alone is not built each time; the joins were compared with complete search at 2 to 14 nodes (0 wrong), and §4 builds and tests real labellings.
 
@@ -116,11 +115,11 @@ The four at 65, 67, 73 and 75 nodes are family F.
 
 * *Tail Lemma*, `tails T42 30` and `tails T42 32`: for slope 0.24 (31 to 38 nodes) 45,936,038 allowed demands, for 0.22 (33 to 40 nodes) 104,471,824. 0 open, the writer's numbers.
 * *Hand part*, `SLOPE="24 100 30 105" breaks.py 105 107` and `SLOPE="22 100 32 119" breaks.py 119 120`: words with two inner breaks, every q: 39,494 and 32,720 demands, 0 failures.
-* *q ≥ 4 beyond 38 nodes* ([`flat.cpp`](slope_A/flat.cpp)): every word at 39 nodes: 13,960,963 allowed demands with 4 ≤ q < μ(n), 2,323,009 searched, 0 open. 40 nodes is still running. Together with 17 to 38 this supports the writer's guess that q ≥ 4 is enough at every size.
+* *q ≥ 4 beyond 38 nodes* ([`flat.cpp`](slope_A/flat.cpp)): every word at 39 nodes: 13,960,963 allowed demands with 4 ≤ q < μ(n), 2,323,009 searched, 0 open. 40 nodes was not finished. Together with 17 to 38 this supports the writer's guess that q ≥ 4 is enough at every size.
 
 So for 0.24 only the base from 39 to 104 nodes is missing. My walk would need another idea for that: its work grows about tenfold from one step of μ to the next (87 million half-words at 80 nodes, 663 million at 81), because it never merges words.
 
-**Table.** `catpos/slope/left26_refA.txt.gz` in the scratch store: my 2,068,500 leftover demands at 43 to 84 nodes (word, p, q). The 2 GB table of pairs is not stored; it is rebuilt in about 15 minutes.
+**Table.** `catpos/slope/left26_refA.txt.gz` in the scratch store: my 2,068,501 leftover demands at 43 to 84 nodes (word, p, q). The 2 GB table of pairs is not stored; it is rebuilt in about 15 minutes.
 
 ## Commands
 
@@ -130,7 +129,7 @@ for p in tables walk settle family flat serve; do g++ $F -o $B/$p $p.cpp; done; 
 $B/tables 42 14 $B/T42 29          # 15 minutes, 2 GB; also proves 17 to 42 nodes
 $B/tables 35 14 $B/T35 29; $B/tails $B/T35; $B/three $B/T35
 $B/family $B/T42 $B/fam; $B/settle $B/fam
-export LOW=7:44,8:48; $B/walk $B/T42 43 84 $B/left; $B/settle $B/left      # LOW: the stronger statement carried at 43 to 48 nodes
+export LOW=7:44,8:48; $B/walk $B/T42 43 84 $B/left; $B/settle $B/left      # LOW: the stronger statement carried at 43 to 48 nodes. About an hour; 81 to 84 are nearly all of it
 ENUM=1 RND=30000 $B/walk $B/T42 45 80 $B/rnd                               # random full words; must be part of left
 python3 recipe.py 85 85 100 1; python3 breaks.py 85 89; python3 build.py $B/serve 85 86 3000 11; python3 build.py $B/serve 85 88 150 13 rare
 ```
