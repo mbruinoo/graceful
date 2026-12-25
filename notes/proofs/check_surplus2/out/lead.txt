@@ -1,0 +1,12 @@
+BAD 00100101001010101 14 4 2 2 impossible
+BAD 00100101001010101 14 6 0 0 impossible
+BAD 00101001010010101 14 4 2 2 impossible
+BAD 00101001010010101 14 6 0 0 impossible
+BAD 00101010010100101 14 4 2 2 impossible
+BAD 00101010010100101 14 6 0 0 impossible
+BAD 00101010100101001 14 4 2 2 impossible
+BAD 00101010100101001 14 6 0 0 impossible
+n=24 words 146 demands 614564 excluded 0 labellings 37123 unsettled 8 (impossible 8) excluded-but-met 0  3.6s
+n=25 words 243 demands 1112292 excluded 0 labellings 61297 unsettled 0 (impossible 0) excluded-but-met 0  30.0s
+n=26 words 443 demands 2203500 excluded 0 labellings 111781 unsettled 0 (impossible 0) excluded-but-met 0  49.2s
+n=27 words 731 demands 3929228 excluded 0 labellings 184096 unsettled 0 (impossible 0) excluded-but-met 0  73.6s

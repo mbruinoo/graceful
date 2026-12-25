@@ -1,0 +1,8 @@
+00101001010010101 step 15 leaf 0 place 4 wishes 2 2: allowed 1, IMPOSSIBLE (search complete) after 15920511 states
+00100101001010101 step 15 leaf 0 place 4 wishes 2 2: allowed 1, IMPOSSIBLE (search complete) after 16945452 states
+00101010010100101 step 15 leaf 0 place 4 wishes 2 2: allowed 1, IMPOSSIBLE (search complete) after 17810226 states
+00101001010010101 step 15 leaf 0 place 6 wishes 0 0: allowed 1, IMPOSSIBLE (search complete) after 41486573 states
+00100101001010101 step 15 leaf 0 place 6 wishes 0 0: allowed 1, IMPOSSIBLE (search complete) after 42868385 states
+00101010100101001 step 15 leaf 0 place 4 wishes 2 2: allowed 1, IMPOSSIBLE (search complete) after 32270549 states
+00101010010100101 step 15 leaf 0 place 6 wishes 0 0: allowed 1, IMPOSSIBLE (search complete) after 45002108 states
+00101010100101001 step 15 leaf 0 place 6 wishes 0 0: allowed 1, IMPOSSIBLE (search complete) after 79061111 states

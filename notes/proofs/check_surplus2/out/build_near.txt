@@ -1,0 +1,1 @@
+98 to 300 nodes: words 5000 demands 19999 built and tested 19999 not built 0 failures 0 | cuts by section 4 40770, joins 116941, pieces by search 137057, demand turned (case 3) 2, 38s
