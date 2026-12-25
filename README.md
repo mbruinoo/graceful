@@ -6430,6 +6430,17 @@ the pairs (node, place) on samples, so Conjecture H ([`src/catpos/HALF.md`](src/
 beyond parity when no three bare spine nodes are in a row (**Observation**: all such caterpillars at 20 and 24
 nodes). Not a claim that the result is new.
 
+**Prior work, corrected after a literature search (25 Dec 2026; [`notes/literature_inner_25dec.md`](notes/literature_inner_25dec.md),
+ledger row 274).** None of the statements of this section, nor a stronger one, was found in the sources searched
+(listed there; MathSciNet, zbMATH and several papers were not reachable, so this is "not found in", not a claim
+of novelty). Partly known, and wider than the "one tree per size" credited further down: for the caterpillars of
+our class that have a perfect matching (words made of blocks 1 and 00, with ends 1), every node can get 0 by
+Luiz, Campos and Richter 2020, Thm 16 ([doi](https://doi.org/10.1007/s00373-020-02226-0)); "one tree per size" is
+right for Chung and Hwang 1981 only. **Conjecture** (one writer, not refereed): when 4 divides n, every node of
+such a tree takes every place, by Cattell 2007 with the Broersma–Hoede doubling; checked by
+[`src/libcheck/pm_lift.py`](src/libcheck/pm_lift.py) at 6 to 20 nodes. For paths, outside our class, the places
+of the two ends are tied together (Kotzig 1973; Abrham 1993).
+
 **Every node, with no condition on the sides, for large trees.** **Proved**, computer-assisted (25 Dec 2026;
 ledger rows 267 to 273). *Every caterpillar with n ≥ 14,000 nodes, at most 3 edges at every node and no three
 bare spine nodes in a row: every node takes every place of its side in an α-labelling; only if the tree has a
