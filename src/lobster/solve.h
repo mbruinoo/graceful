@@ -1,17 +1,24 @@
 // solve.h: tree of a lobster word; parity and balance test; complete randomized search for an alpha-labelling with prescribed places.
 // Places on the two sides (side 0 = side of the first spine node); an alpha-labelling = both sides filled, sums of the n-1 edges are 0..n-2.
 #pragma once
-struct Demand{int k=0,v[4],p[4];void add(int a,int b){v[k]=a;p[k++]=b;}};
+struct Demand{int k=0,v[8],p[8];void add(int a,int b){v[k]=a;p[k++]=b;}};
 struct Tree{int n=0;vector<int> sp;vector<vector<int>> ad;vector<int> side,deg,twin;int sz[2]={0,0};vector<pair<int,int>> ed;
  int nw(int par){int x=n++;ad.push_back({});side.push_back(par<0?0:1-side[par]);twin.push_back(-1);if(par>=0){ad[par].push_back(x);ad[x].push_back(par);}return x;}
  Tree(const string&w){int pr=-1;for(char c:w){int s=nw(pr);sp.push_back(s);pr=s;if(c=='1')nw(s);if(c=='2')nw(nw(s));if(c=='3'){int m=nw(s);int a=nw(m),b=nw(m);twin[b]=a;}}fin();}
  void fin(){for(int i=0;i<n;i++){deg.push_back(ad[i].size());sz[side[i]]++;for(int j:ad[i])if(side[i]==0)ed.push_back({i,j});}}
  // necessary conditions: exact weighted sum (balance) in range, and parity when it is determined
- bool allowed(const Demand&d)const{long target=(long)(n-1)*(n-2)/2,lo=0,hi=0;int par=0;bool det=true;
-  for(int s=0;s<2;s++){vector<char> fx(n,0);vector<char> us(sz[s],0);for(int i=0;i<d.k;i++)if(side[d.v[i]]==s){if(d.p[i]<0||d.p[i]>=sz[s]||us[d.p[i]])return false;fx[d.v[i]]=1;us[d.p[i]]=1;long x=(long)deg[d.v[i]]*d.p[i];lo+=x;hi+=x;par+=x&1;}
+ // Forcing at an end of both sides (place 0, or the last places): a fixed leaf on the extreme place has its neighbour y on the extreme place
+ // (that edge has the extreme sum); if y has exactly two neighbours, the other one is on the next place (the next sum has no other edge).
+ // reason: 0 allowed, 1 excluded by parity, 2 excluded otherwise (two nodes forced onto one place, a node onto two, or balance out of range)
+ bool allowed(const Demand&d)const{return reason(d)==0;}
+ int reason(Demand d)const{auto fix=[&](int y,int e){for(int j=0;j<d.k;j++)if(d.v[j]==y)return d.p[j]==e;if(d.k==8)return true;d.add(y,e);return true;};
+  if(n>=4)for(int i=0,k=d.k;i<k;i++){int x=d.v[i],s=side[x];if(deg[x]!=1)continue;for(int top=0;top<2;top++){if(d.p[i]!=(top?sz[s]-1:0)||sz[s]<2)continue;int y=ad[x][0];if(!fix(y,top?sz[1-s]-1:0))return 2;
+    if(deg[y]==2){int z=ad[y][0]==x?ad[y][1]:ad[y][0];if(!fix(z,top?sz[s]-2:1))return 2;}}}
+  long target=(long)(n-1)*(n-2)/2,lo=0,hi=0;int par=0;bool det=true;
+  for(int s=0;s<2;s++){vector<char> fx(n,0);vector<char> us(sz[s],0);for(int i=0;i<d.k;i++)if(side[d.v[i]]==s){if(d.p[i]<0||d.p[i]>=sz[s]||us[d.p[i]])return 2;fx[d.v[i]]=1;us[d.p[i]]=1;long x=(long)deg[d.v[i]]*d.p[i];lo+=x;hi+=x;par+=x&1;}
    vector<int> g,pl;for(int i=0;i<n;i++)if(side[i]==s&&!fx[i])g.push_back(deg[i]);for(int p=0;p<sz[s];p++)if(!us[p])pl.push_back(p);sort(g.begin(),g.end());int m=g.size(),o=0;long sum=0;
    for(int i=0;i<m;i++){hi+=(long)g[i]*pl[i];lo+=(long)g[m-1-i]*pl[i];o+=g[i]&1;sum+=pl[i];}if(o==m)par+=sum&1;else if(o!=0)det=false;}
-  if(target<lo||target>hi)return false;if(det&&((par^target)&1))return false;return true;}
+  if(target<lo||target>hi)return 2;if(det&&((par^target)&1))return 1;return 0;}
 };
 struct Solver{const Tree&t;mt19937&rng;U left;int A,B,n;vector<int> pl;int at[2][64];vector<char> res;
  Solver(const Tree&t,mt19937&r,U b):t(t),rng(r),left(b),A(t.sz[0]),B(t.sz[1]),n(t.n),pl(t.n,-1),res(t.n+2,0){memset(at,-1,sizeof at);}
