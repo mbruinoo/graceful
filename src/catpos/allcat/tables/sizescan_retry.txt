@@ -1,0 +1,12 @@
+slope 0.22 n>=5000 t 852-865: 12117 leaves ALL CLOSED 40 s 
+slope 0.22 n>=5000 t 990-1005: 10027 leaves ALL CLOSED 20 s 
+slope 0.22 n>=5000 t 865-878: 19673 leaves ALL CLOSED 73 s 
+slope 0.22 n>=5000 t 1005-1020: 9544 leaves ALL CLOSED 21 s 
+slope 0.24 n>=7000 t 976-990: 6406 leaves ALL CLOSED 11 s 
+slope 0.24 n>=7000 t 1067-1083: 9119 leaves ALL CLOSED 15 s 
+slope 0.24 n>=7000 t 1051-1067: 9326 leaves ALL CLOSED 15 s 
+slope 0.24 n>=7000 t 961-976: 8707 leaves ALL CLOSED 18 s 
+slope 0.24 n>=7000 t 1083-1100: 15102 leaves ALL CLOSED 27 s 
+slope 0.24 n>=7000 t 1100-1116: 23387 leaves ALL CLOSED 35 s 
+slope 0.24 n>=7000 t 1150-1168: 13993 leaves ALL CLOSED 20 s 
+slope 0.24 n>=7000 t 1168-1185: 29434 leaves ALL CLOSED 57 s 

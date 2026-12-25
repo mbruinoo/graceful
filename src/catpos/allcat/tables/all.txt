@@ -1,0 +1,20 @@
+n 26: 011110011111110 6 0 0 0 0 | OPEN n 26 step 6 place 0 of 14
+n 26: found by search 8283, impossible 0, known exceptions 0
+n 26: words 37701 pairs (node, place) 12837886, not built by joining (half the places) 1
+n 26:   20.. nodes: pairs 12837886 not built 1
+n 27: found by search 9469, impossible 0, known exceptions 24
+n 27: words 60813 pairs (node, place) 22325177, not built by joining (half the places) 0
+n 27:   20.. nodes: pairs 22325177 not built 0
+n 28: found by search 13236, impossible 0, known exceptions 0
+n 28: words 98514 pairs (node, place) 38882530, not built by joining (half the places) 0
+n 28:   20.. nodes: pairs 38882530 not built 0
+n 29: found by search 16202, impossible 0, known exceptions 30
+n 29: words 159094 pairs (node, place) 67341486, not built by joining (half the places) 0
+n 29:   20.. nodes: pairs 67341486 not built 0
+n 30: 01010111111111110 9 3 0 0 0 | OPEN n 30 step 9 place 3 of 13
+n 30: found by search 27377, impossible 0, known exceptions 0
+n 30: words 257608 pairs (node, place) 116660862, not built by joining (half the places) 1
+n 30:   30.. nodes: pairs 116660862 not built 1
+n 31: found by search 35324, impossible 0, known exceptions 32
+n 31: words 416325 pairs (node, place) 201272681, not built by joining (half the places) 0
+n 31:   30.. nodes: pairs 201272681 not built 0
