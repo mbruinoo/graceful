@@ -191,7 +191,7 @@ Let t < 900. M has at most t nodes on R, so |M| ≤ 3t + 1; B has at most 34 nod
 | 83 to 131 | 40,000 | 278; with B up to 34 nodes 265 | 219 |
 | 143 to 251 | 40,002 | 3 | 3 |
 | 293 to 401 | 40,005 | 1 | 1 |
-| 302 to 3,000 | 6,000 | 0 | |
+| 307 to 2,998 | 6,004 | 1 | 1 |
 | 898 to 1,101 | 6,006 | 0 | |
 | 1,318 to 16,886 (referee A's own families, `words_y.py`) | 168 | 0 | |
 | 2,801 to 3,200 | 3,005 | 0 | |
