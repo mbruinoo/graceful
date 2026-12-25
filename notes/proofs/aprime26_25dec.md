@@ -6,7 +6,7 @@
 
 *there is an α-labelling with the first spine node on place p and the last one on place q, unless the parity rule (§2) excludes it. For 17 to 38 nodes the same holds for every q ≥ 4.*
 
-**DRAFT, check still running (listing of every word to 57 nodes). Not to be cited yet; marks between @@ are numbers still to come.** @@VERDICT@@
+**Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base. **By hand from 85 nodes on**, given two finite facts found by program: the same statement at 17 to 84 nodes (§6), and a lemma about short pieces of 28 to 35 nodes (§3). Each has three separate programs. No novelty claim.
 
 ![promised places before and now, and one tree](../../figures/slope26.png)
 
@@ -183,19 +183,35 @@ Call this y now y₀. The last step of w has depth h = G − 1 − q, and G_{y�
 | what | writer ([`slope/`](../../src/catpos/slope/)) | referee A ([`slope_A/`](../../tools/meet/referee/slope_A/)) | mine ([`check_aprime26/`](check_aprime26/)) |
 |---|---|---|---|
 | kind A, 17 to 38 nodes, q ≥ 4 | tables, one cut, search | every word listed | every word listed |
-@@ROWS@@
+| kind A, 39 to 57 | the same | every word listed to 42, then a walk that does not list words | every word listed |
+| kind A, 58 to 84 | the same | the walk | the argument of §5 with better pieces, and short lists (§6.2) |
 | kinds C, Z, E, 27 to 84 | joins, search | joins, search | search alone: 1,782 allowed demands, 0 open |
 | Tail Lemma | 13,305,134 allowed, 0 open | the same number, 0 open | the same number, 0 open |
 
-### 6.1 Every word, 17 to @@TOP@@ nodes
+### 6.1 Every word, 17 to 57 nodes
 
 [`enum.cpp`](check_aprime26/enum.cpp) writes out every word; no words are merged. For each word it tries every cut into two pieces with known pairs of places, and searches for a labelling when no cut works. Pieces to 28 nodes have tables of all pairs, larger ones only p ≤ 5.
 
-@@ENUMTABLE@@
+| nodes | places asked | words | allowed demands | searched after the cuts | open |
+|---|---|---|---|---|---|
+| 17 to 28 | q ≥ 4 | 108,209 | 1,970,019 | in the tables | 0 |
+| 29 to 36 | q ≥ 4 | 2,217,506 | 58,718,350 | 1,434,140 | 0 |
+| 37 | q ≥ 4 | 1,083,304 | 31,666,265 | 1,326,816 | 0 |
+| 38 | q ≥ 4 | 1,587,660 | 48,001,421 | 2,296,560 | 0 |
+| 39 to 40 | q ≥ 6 | 5,736,961 | 159,640,272 | 571,516 | 0 |
+| 41 to 42 | q ≥ μ = 7 | 12,322,413 | 342,903,534 | 205,382 | 0 |
+| 43 to 44 | q ≥ 7 | 26,467,299 | not counted | 1,280,094 | 0 |
+| 45 to 49 | q ≥ μ | 285,328,734 | not counted | 886,382 | 0 |
+| 50 to 52 | q ≥ μ | 719,230,865 | not counted | 0 | 0 |
+| 53 | q ≥ μ | 490,751,216 | not counted | 376,827 | 0 |
+| 54 to 56 | q ≥ μ | 3,318,150,210 | not counted | 0 | 0 |
+| 57 | q ≥ μ | 2,264,066,145 | not counted | 10,345 | 0 |
+
+In all 7,127,050,522 words and 8,388,062 labellings found by search. The numbers of allowed demands at 37, 38, 41 and 42 nodes are the referee's numbers.
 
 It also proves a little more, used in §6.2: **q ≥ 6 is enough at 39 and 40 nodes, and q ≥ 7 at 43 and 44.**
 
-### 6.2 @@BOT@@ to 84 nodes: the argument of §5 again, with better pieces
+### 6.2 58 to 84 nodes: the argument of §5 again, with better pieces
 
 Here most of the work is by hand. Let τ(m) be the first place known to be enough for m nodes: 4 for 17 to 38 nodes, 6 at 39 and 40, 7 at 43 and 44, and μ(m) at all other sizes. Go by induction on n; only kind A is needed.
 
@@ -207,13 +223,24 @@ Here most of the work is by hand. Let τ(m) be the first place known to be enoug
 
 | nodes | x listed (word, p, q, next letter) | without a cut | whole words labelled | open |
 |---|---|---|---|---|
-@@BRIDGE@@
+| 58 to 61 | 18,320 | 0 | 144 | 0 |
+| 62 to 65 | 36,896 | 0 | 146 | 0 |
+| 66 to 69 | 9,094 | 0 | 139 | 0 |
+| 70 to 73 | 19,996 | 0 | 174 | 0 |
+| 74 to 77 | 4,246 | 0 | 101 | 0 |
+| 78 to 84 | 466 | 0 | 200 | 0 |
+| 85 to 107 (cross-check) | 0 | 0 | 864 | 0 |
 
 So the hand part really begins at 58 nodes, with a finite list to help it up to 84. The same program run on to 107 nodes also finds nothing open: this closes the gap the referee named (no second walk at 85 to 107 nodes).
 
 ### 6.3 Checks
 
-@@CHECKS@@
+* *The text of §5, read literally* ([`follow.cpp`](check_aprime26/follow.cpp)): it makes the cut the text names and tests every size, kind, inequality and both parities. **850,100 demands** at 85 to 600 nodes: all words with at most two bare steps at 85 to 87 nodes, words with one inner pattern of up to 5 letters at every place, words with short irregular ends, and random words. Every branch occurs, "T2, then T1" too. 0 failures.
+* *Carried out:* 28,173 of such demands at 85 to 200 nodes are labelled along these cuts (pieces below 85 nodes by search) and tested from the definition. 0 wrong, 0 not built.
+* *No cut at all* ([`spot.cpp`](check_aprime26/spot.cpp)): 27,316 random demands at 43 to 84 nodes with q from μ(n) to μ(n) + 3, by search alone. All met.
+* *Tables against complete search* ([`agree.cpp`](check_aprime26/agree.cpp)), every pair at 2 to 14 nodes: 15,013 pairs, 0 wrong, 0 missing.
+* *Excluded means impossible* is proved in §2. As an illustration, complete search ([`excluded.cpp`](check_aprime26/excluded.cpp)) finds none of the 792 excluded demands at 14 to 24 nodes, and no excluded pair was ever met at 17 to 42 nodes.
+* *Sums and masks:* sums are kept in plain lists. Masks hold places of one side only: at most 32 bits for pieces to 48 nodes, 64 bits above.
 
 ## 7. What differs from the sources
 
@@ -230,14 +257,25 @@ So the hand part really begins at 58 nodes, with a finite list to help it up to 
 
 ## 8. Lead: slope 0.24
 
-@@LEAD@@
+**The base for slope 0.24 comes down to words of at most 58 nodes.** SLOPE.md left it open: the hand part (from 105 nodes) and its Tail Lemma went through, the base from 39 to 104 nodes was missing.
+
+> *Suppose that for p = 0, 1 every allowed demand is met at these sizes, for every word: q ≥ 4 at 17 to 40 nodes, q ≥ 5 at 41 to 43, q ≥ 6 at 44 to 46, q ≥ 7 at 47 to 49, q ≥ 8 at 50 to 54, and q ≥ ⌊24n/100⌋ − 3 at 55 to 58. Then q ≥ ⌊24n/100⌋ − 3 is enough at 59 to 107 nodes.*
+
+Status: **Observation** (one program, `bridge.cpp` with `SLOPE=24` and tables to 30 nodes: 49 sizes, 0 open). The assumption is tested only in part: q ≥ 4 to 38 nodes (§6.1) and, by [referee A](../../tools/meet/referee/slope_A.md), at 39. The rest is a plain listing like §6.1 with more searching; it was not run. So slope 0.24 stays a **Conjecture**.
+
+*Why it looks general.* The cut needs only that short pieces start at 4. The longer the sizes with "q ≥ 4" reach, the smaller the slope that follows.
 
 ## 9. Not checked
 
-@@NOT@@
+* The base above 42 nodes: allowed demands are not counted, only the words and the demands that needed a search.
+* The labellings found by search are tested and counted, not stored.
+* `bridge.cpp` has one reader. Its result, kind A at 58 to 84 nodes, is also covered by the writer's and the referee's walks, which I did not read.
+* The step from this theorem to Conjecture H, and [`THREE.md`](../../src/catpos/THREE.md), are not touched.
 
 ## 10. Commands
 
 ```sh
-cd notes/proofs/check_aprime26 && sh run.sh      # @@RUN@@
+cd notes/proofs/check_aprime26 && sh run.sh      # about 50 minutes on 4 cores with the listing to 42 nodes; TOP=57 sh run.sh: about 1 hour 45 minutes, 6 GB
 ```
+
+The tables of pieces take 2 minutes to rebuild, so nothing is in the scratch store. For §8: `enum 30 30 30 38 T30`, then `SLOPE=24 THR=39:4,40:4,41:5,42:5,43:5,44:6,45:6,46:6,47:7,48:7,49:7,50:8,51:8,52:8,53:8,54:8 bridge 30 T30 59 107`.
