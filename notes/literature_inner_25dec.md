@@ -118,3 +118,18 @@ idea as unusual.
   [`src/catpos/THEOREM.md`](../src/catpos/THEOREM.md) ("Known before") has a slip: it gives the tree with *two* leaves at each end as the one Theorem 16 covers in the same-side class. That tree is Chung and Hwang's and has no perfect matching. Theorem 16 covers the comb, one leaf at *every* spine node, ends included. So two trees per even size are credited there, not one.
 * `inner_25dec.md` says "no new literature search was made": this file is that search.
 * The lift of §2 needs a second reader before it is used as more than a credit.
+
+## 7. Added by the helm, 25 Dec 2026: Barrientos 2025, now read
+
+Barrientos, *Alpha-trees over paths and caterpillars*, Utilitas Math. 123 (2025) 195–204
+([doi:10.61091/um123-15](https://doi.org/10.61091/um123-15), open access), supplied by the author of this notebook
+and read in full (text layer, 10 pages; figures not checked against page images). **Seen. No overlap with
+statements (1) to (4).** It is a construction paper: Lemma 2.1 (chain of three α-trees), Lemma 2.3 (two
+equivalent α-trees joined at their 0-vertices), Theorem 2.4 and Theorem 2.5 (amalgamating the 0-vertices of two
+equivalent α-trees with two adjacent vertices of a path or path-like tree). Nothing prescribes the label of a
+given vertex of a caterpillar. The "at least four vertices that can be labeled 0" of the search summary is the
+remark in its §3 that in any α-labelling the vertices labelled 0, λ, λ + 1 and n − 1 can each be given 0 (by the
+complement and the reverse labelling): general and elementary. Its caterpillars have all inner spine vertices of
+the same degree r ≥ 2, so only the comb (r = 3) and the path (r = 2) meet our class. It restates Rosa 1977: every
+vertex of a path can get 0 in an α-labelling except the centre of P₅. Item 3 of §5 is closed; the verdicts of §1
+are unchanged.
