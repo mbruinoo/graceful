@@ -1,0 +1,2 @@
+n 65..97: allowed random demands 40000, whole labellings built and tested 40000 (largest 97 nodes), not built 0, 78s
+n 98..118: allowed random demands 15000, whole labellings built and tested 15000 (largest 118 nodes), not built 0, 22s
