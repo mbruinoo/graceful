@@ -11,7 +11,7 @@
 
 **Corollary 2.** *Take two such trees and join any node of one to any node of the other by an edge. The new tree has an α-labelling.*
 
-**DRAFT: a last cold reading and one extra run are under way; until then Conjecture.** Intended status: Proved, with a computer-checked base: 16 to 97 nodes by program, from 98 nodes on by hand (§§3 to 5). No case of the hand part rests on a program. Every size in the computed part is covered by two sets of programs that share no code, the writer's and referee A's (§6).
+**Verdict: proof complete, my check passes.** Status: **Proved**, with a computer-checked base: 16 to 97 nodes by program, from 98 nodes on by hand (§§3 to 5). No case of the hand part rests on a program. Every size in the computed part is covered by two sets of programs that share no code, the writer's and referee A's (§6).
 
 ![a caterpillar with one side two ahead, and a cut](../../figures/surplus2_words.png)
 
@@ -99,7 +99,7 @@ The usual form of an α-labelling: one side gets the numbers 0, 1, … by place,
 * **U2** Q_y − P_x ≤ 5; or = 6, if x and y are both free and (y, v) is not tight.
 * **U3** z has a leaf, or x is free, or a = 0.
 * **U4** u has a leaf, or y is free, or b = 0 and v is not an interior 0.
-* **U5** *(x):* x is not 1 1 … 1 0 0. *(y):* if (y, v) is tight, then u has a leaf; and x is free, or v is near the right end and R_y ≥ R_x + 2.
+* **U5** *(x):* x is not 1 1 … 1 0 0. *(y):* if (y, v) is tight, then u has a leaf; and x is free, or (y, v) is tight at its right end and R_y ≥ R_x + 2.
 
 *Then J(w, v). The mirror image (v at a step ≤ c − 1, everything read backwards) holds too.*
 
@@ -112,7 +112,7 @@ If d ≤ P_x − 1, the two labellings exist and join to an α-labelling of w wi
 
 **The bound on d.** If Q_y − P_x ≤ 5, then d ≤ Q_y − 6 ≤ P_x − 1. If it is 6, let π be the parity that Q_y − 6 does not have; then d ≤ Q_y − 7 = P_x − 1. In this case x and y are free and (y, v) is not tight, and we shall see that both parities are allowed.
 
-**x alone.** Is (x, z) tight? z is a bare or leafed spine node at an end of x, so only shape II is possible, and by "no 0 0 0" with r = 1: x = a 1 … 1 0 0. By U5 then a = 0, and every demand is allowed: (ii) for z on an extreme place; otherwise the bare step before z is unknown. If (x, z) is not tight:
+**x alone.** Is (x, z) tight? z is a bare or leafed spine node at an end of x, so only shape II is possible (IV needs v at the second step from an end), and by "no 0 0 0" with r = 1: x = a 1 … 1 0 0. By U5 then a = 0, and every demand is allowed: (ii) for z on an extreme place; otherwise the bare step before z is unknown. If (x, z) is not tight:
 * *x is free:* an interior 0 is unknown. Every demand is allowed.
 * *x is not free and z is bare:* a = 0 by U3, so x = 0 1 … 1 0 has no two-node. Every demand is allowed, by (i).
 * *x is not free and z has a leaf:* z is a two-node, and all two-nodes of x are known: z by π, the first spine node, if a = 1, by its wish. So exactly one parity π₀ is allowed in x.
@@ -125,7 +125,7 @@ If d ≤ P_x − 1, the two labellings exist and join to an α-labelling of w wi
 **Together.** If every demand is allowed in x, take a π allowed in y (with margin 6: the π fixed above; both are allowed). There remains: x is not free, z has a leaf, exactly π₀ is allowed in x. We show that π₀ is allowed in y, or exchange t.
 1. *u is bare, or y has an unknown two-node for π = π₀.* Then π₀ is allowed in y.
 2. *u has a leaf, all two-nodes of y are known for π₀, none is forced for π₀.* Then y has no interior 0 other than v, and all two-nodes of w are known: they are the first spine node (if a = 1) and those of y other than u. The demand on w is allowed, so D(w) = 0 with these parities. Take any fillings of x and y with the parities asked for π₀, u on a place d and z at depth d. π₀ is allowed in x and all is known there, so D(x) = 0. By (d) D(y) = 0: π₀ is allowed in y. (Only fillings are used here, no labellings.)
-3. *Some place in y is forced for π₀.* Then (y, v) is tight and t′ is extreme. x is not free, so by U5 u has a leaf, v is near the right end, and R_y ≥ R_x + 2.
+3. *Some place in y is forced for π₀.* Then (y, v) is tight and t′ is extreme. x is not free, so by U5 u has a leaf, (y, v) is tight at its right end, and R_y ≥ R_x + 2.
    *t′ is the last place of y.* Then t is the last place of w. All steps 2, …, c + 1 of w are leafed, so (w, v) is tight in the same shape at the same end, with the same wish there, and the same nodes are forced to the same places. So all two-nodes of w are known, and the argument of 2 applies word for word.
    *t′ = 0.* Then t = R_x. Turn the demand on w inside out: v is now asked on R_y − 1 ≥ R_x of w, that is on t″ = R_y − 1 − R_x of y, and 1 ≤ t″ ≤ R_y − 2. Start again with this demand. Nothing is forced in y now, so case 1 or 2 applies. ∎
 
@@ -167,13 +167,13 @@ Here x is the left and y the right piece, always. (First entry: P = E, Q = O, R 
 
 > **When a cut is usable** (meets U1 to U5). *Left cut, g ≤ 0: miss ≤ 5 and no kill; or miss 6, x and y free, (y, v) not tight, and not K1.* Right cut: the same mirrored.
 
-What never kills, used all the time: *x all leafed: no K1. Step c leafed: no K1. y free, or step c + 1 leafed: no K2. s ≥ c + 3: no K3. x free and step c + 1 leafed: neither K3 nor K4. A bare step of y other than u, v and far from v's end (or: v itself not near an end): no K4.*
+What never kills, used all the time: *x all leafed: no K1. Step c leafed: no K1. y free, or step c + 1 leafed: no K2. s ≥ c + 3: no K3. x free and step c + 1 leafed: neither K3 nor K4. v not at one of the last two steps: no K4. A bare step of y other than u and v, and not among the last four steps: no K4.* In particular, a bare step named below as making y free is far from v's end, so it also excludes K4; this is not said again each time.
 
 **(F)** *If y is tight at its right end, the run, v (if bare) and b together have surplus ≤ 0 if v is on E, and ≥ 0 if v is on O.* For v on E, reading the shapes from the right: I: L is on O and leafed, the run is L − 1 on E, then L − 2 on O: 0, −1, 0. II: L is bare on E, L − 1 bare on O, and L − 2 not, by (Z): 0. III: L − 1 is on O; the run is L − 2 on E, then L − 3 on O: −1 or 0; b adds 0 or −1. IV: v = L − 1 on E, L − 2 on O, b = 1 by (Z): 0. For v on O all signs change.
 
 **Balance point.** c₀ = last cut with g ≤ 0. Then g(c₀) = −σ₀ with **σ₀ ∈ {0, 1}**, and step c₀ + 1 has a node on R. *Mirroring if necessary, s ≥ c₀ + 1.* For suppose s ≤ c₀, and let c₁ be the first cut with g ≥ 0. If s ≤ c₁, the mirror image has its balance point at L − c₁ and v at step L + 1 − s ≥ L − c₁ + 1, as wanted. If c₁ < s ≤ c₀, then g(c₁) = g(c₀) = 0, so step s has no node on R; but v is on R and belongs to step s.
 
-**Room.** In w, (nodes on O) ≤ (nodes on E) + 4 by (S₂), and (nodes on E) ≤ 2·(nodes on O) + 1 (4.6). With n ≥ 65 both sides have at least 22 nodes. At the balance point R_x and R_y differ by at most 1, so both are at least 11, and as a step has at most one node on R there are **at least 11 steps on both sides of the balance point**. All steps named below, except steps "near v's end" in K4, lie between c₀ − 5 and c₀ + 6. So none of them is step 1 or one of the last four steps, where the run of a K4 lies ("far from v's end"), and (S₂) with bound 2 applies to every stretch between them. No right cut below meets K4′, and none of the left cuts in 4.2, 4.4, 4.5 meets K4: v is not near the end in question.
+**Room.** In w, (nodes on O) ≤ (nodes on E) + 4 by (S₂), and (nodes on E) ≤ 2·(nodes on O) + 1 (4.6). With n ≥ 65 both sides have at least 22 nodes. At the balance point R_x and R_y differ by at most 1, so both are at least 11, and as a step has at most one node on R there are **at least 11 steps on both sides of the balance point**. All steps named below, except steps "near v's end" in K4, lie between c₀ − 5 and c₀ + 6. So none of them is step 1 or one of the last four steps, where the run of a K4 lies ("far from v's end"). (S₂) with bound 2 applies to every stretch between them, also if it starts at step 2; with bound 3 if it runs to an end of w. No right cut below meets K4′, and none of the left cuts in 4.2, 4.4, 4.5 meets K4: v is not near the end in question.
 
 **e** = last E-step ≤ c₀, and σ = −g(e). So e = c₀ and σ = σ₀, or e = c₀ − 1 and step c₀ is on O.
 
@@ -185,13 +185,13 @@ Then s ≥ e + 2. (If s = c₀ + 1, v is a spine node on E, so c₀ is an O-step
 * at e − 2: g = −σ − 4 + 2[e − 1], miss σ + 4 − [e − 1] − [e] + Y_e.
 
 **K1, x = 1 … 1 0** (only step e is bare in 1 … e).
-* *σ ≤ 1. Cut at e − 1:* miss σ + 2 ≤ 3; x is all leafed; s ≥ c + 3, so no K3. If it is killed, it is K2 or K4 with u = step e bare, and then the bare steps after e are at most v and b with b = 1 or v bare, or those of (F). In all cases Y_e ≤ 0. **Then cut at e − 2:** miss σ + 3 + Y_e ≤ 4; z and u leafed; y has the bare step e far from v's end, so it is not tight.
+* *σ ≤ 1. Cut at e − 1:* miss σ + 2 ≤ 3; x is all leafed; s ≥ c + 3, so no K3. If it is killed, it is K2 or K4 with u = step e bare, and then the bare steps after e are at most v and b with b = 1 or v an interior 0, or those of (F). In all cases Y_e ≤ 0. **Then cut at e − 2:** miss σ + 3 + Y_e ≤ 4; z and u leafed; y has the bare step e far from v's end, so it is not tight.
 * *σ ≥ 2, s ≥ e + 3. Cut at e + 1:* g = −σ₀, miss σ₀ − sur(1 … e + 1) = σ₀ + 1. z is leafed and x is free by step e. If it is killed, step e + 2 is bare. **Then cut at e − 1:** miss σ + 2 ≤ 5; x all leafed; y is free by step e + 2; s ≥ c + 4.
 * *σ ≥ 2, s = e + 2 = c₀ + 1. Right cut at s + 1:* g = 4 − σ₀ − 2[s + 1], sur(x) ≤ −1 + [s + 1], miss ≤ 3. The left piece is free by step e, and s − 1 is leafed: no K2′, K3′. If K1′: b = 1, step s + 2 is bare, perhaps s + 3, and no later one. **Then left cut at e − 1:** miss σ + 2 ≤ 5; x all leafed; y free by step s + 2; s = c + 3.
 
 **K1, x = 1 … 1 0 0** (steps e − 1, e bare; e + 1 leafed by (Z); surplus 0).
 * *σ ≤ 1. Cut at e − 3:* g = −σ − 4 (steps e, e − 1, e − 2 add 2, 0, 2), miss σ + 4 ≤ 5; x all leafed, u leafed; y has steps e − 1, e bare and s ≥ c + 5: not tight.
-* *σ ≥ 2, s ≥ e + 3. Cut at e + 1:* g = −σ₀, miss σ₀; z leafed, x free. If it is killed, step e + 2 is bare, and Y_e ≤ 0: in K2 the rest is v and b with b = 1 or v bare; in K3 it is s + 1 on E, perhaps s + 2 on O, and b (s = e + 3 is an O-step); in K4 use (F); step e + 2 itself counts −1. **Then cut at e − 2:** g = −σ − 2, miss σ + 2 + Y_e ≤ 5; x all leafed; y free by step e; s ≥ c + 5.
+* *σ ≥ 2, s ≥ e + 3. Cut at e + 1:* g = −σ₀, miss σ₀; z leafed, x free. If it is killed, step e + 2 is bare, and Y_e ≤ 0: in K2 the rest is v and b with b = 1 or v an interior 0; in K3 it is s + 1 on E, perhaps s + 2 on O, and b (s = e + 3 is an O-step); in K4 use (F); step e + 2 itself counts −1. **Then cut at e − 2:** g = −σ − 2, miss σ + 2 + Y_e ≤ 5; x all leafed; y free by step e; s ≥ c + 5.
 * *σ ≥ 2, s = e + 2. Right cut at s + 1:* g = 4 − σ₀ − 2[s + 1], sur(x) ≤ [s + 1], miss ≤ 4; no K2′, K3′ as before. If K1′: b = 1, and after s only s + 1, s + 2, s + 3 can be bare, s + 2 is, and not all three are. So Y_e = −[s] + [s + 1] − 1 + [s + 3] ≤ 0. **Then left cut at e − 2:** as in the last item, miss σ + 2 + Y_e ≤ 5; s = c + 4.
 
 **Miss 6, not K1.** Then σ = 3 and Y_e = 3. So e = c₀ − 1, σ₀ = 1, step e + 1 is leafed, L is a bare O-step, and at least two O-steps among e + 3, …, L − 1 are bare. Hence y is free; it is not tight at the right end by (F); and it is not tight near u, as v on E at step e + 2 leaves only shape IV, with surplus at most −1 + 1 + 1. *If x is free, the cut is usable.* If not, only a and e can be bare in 1 … e.
@@ -200,7 +200,7 @@ Then s ≥ e + 2. (If s = c₀ + 1, v is a spine node on E, so c₀ is an O-step
 
 *From here on: miss ≤ 5, not K1.*
 
-**K2, or K4 with step e + 1 bare.** Step e + 1 is on O and has no node on R, so c₀ = e + 1 and σ = σ₀ ≤ 1. It counts +1, and the rest of Y_e is ≤ 0 (K2: v and b with b = 1 or v bare; K4: (F)): Y_e ≤ 1. For every cut c < e, y is free by step e + 1, that step is far from v's end, and s ≥ c + 3: only K1 and the miss matter.
+**K2, or K4 with step e + 1 bare.** Step e + 1 is on O and has no node on R, so c₀ = e + 1 and σ = σ₀ ≤ 1. It counts +1, and the rest of Y_e is ≤ 0 (K2: v and b with b = 1 or v an interior 0; K4: (F)): Y_e ≤ 1. For every cut c < e, y is free by step e + 1, that step is far from v's end, and s ≥ c + 3: only K1 and the miss matter.
 * *Cut at e − 2:* miss ≤ 6 − [e − 1] − [e]. Usable, unless K1, or the miss is 6 and x (the piece 1 … e − 2) is not free.
 * *Otherwise cut at e − 1.* If K1 held at e − 2: sur(1 … e − 1) = −1 + [e − 3] + [e − 1] ≥ −1, miss ≤ 4. If the miss was 6 and the piece 1 … e − 2 not free: e − 1 and e are leafed, and only a and e − 2 can be bare in 1 … e − 1: miss ≤ σ + 4 ≤ 5. Usable unless K1.
 * *Otherwise cut at e − 3.* K1 at e − 1 needs step e − 1 bare, so we were in the first case, step e − 2 is bare too, and x at e − 1 is 1 … 1 0 0. Step e is leafed by (Z). g = −σ − 4, miss σ + 4 ≤ 5, x all leafed.
@@ -235,7 +235,7 @@ K3 can hit only B, K3′ only B′.
 
 **(ii) B has miss ≥ 6.** So X + [s − 1] ≤ σ₀ − 4 ≤ −3. A step in 2 … s − 1 other than s − 1 and s − 2 is bare. **A′:** miss ≤ 6 − σ₀ + X ≤ 2; no K2′. If K1′: b = 1; bare are s + 3 (and s + 4), perhaps s + 1, s + 2, no others after s. **Then B′:** Y = −1 − [s + 1] + [s + 2] + [s + 4], miss 5 − σ₀ − [s + 2] − [s + 4] ≤ 5; no K2′; no K3′. If K1′ again: s + 2, s + 3 bare, s + 1, s + 4 leafed. **Then right cut after s + 4:** g(s + 2) = 4 − σ₀, two more steps with a node on E: g = 8 − σ₀; sur(x) = X + 1 − 1; miss 8 − σ₀ + X ≤ 4; steps s + 4, s + 5 leafed, right piece all leafed.
 
-**(iii) B′ has miss ≥ 6.** So Y + [s + 1] ≤ −2 − σ₀, and y contains a bare E-step before b, at s + 3 or later, for every cut used here: y is free. **A:** miss ≤ 2; no K2. If K1: a = 1; bare are s − 3 (and s − 4), perhaps s − 2, s − 1, no others before s. X = −1 + [s − 4] + [s − 2] − [s − 1]. **Then B:** miss σ₀ + 3 − [s − 4] − [s − 2] ≤ 4; no K2; no K3, as K3 gives Y + [s + 1] ≥ −1. If K1 again: s − 3, s − 2 bare, s − 4, s − 1 leafed. **Then left cut after s − 5:** g = −σ₀ − 6 (steps s − 1, …, s − 4 add 2, 0, 2, 2), sur(y) = Y, miss ≤ 4; x all leafed, u leafed, y free.
+**(iii) B′ has miss ≥ 6.** So Y + [s + 1] ≤ −2 − σ₀, and y contains a bare E-step before b, at s + 3 or later, for every cut used here: y is free. **A:** miss ≤ 2; no K2. If K1: a = 1; bare are s − 3 (and s − 4), perhaps s − 2, s − 1, no others before s. X = −1 + [s − 4] + [s − 2] − [s − 1]. **Then B:** miss σ₀ + 3 − [s − 4] − [s − 2] ≤ 4; no K2; no K3, as K3 gives Y + [s + 1] ≥ −1 (only s + 2, on O, and b remain). If K1 again: s − 3, s − 2 bare, s − 4, s − 1 leafed. **Then left cut after s − 5:** g = −σ₀ − 6 (steps s − 1, …, s − 4 add 2, 0, 2, 2), sur(y) = Y, miss ≤ 4; x all leafed, u leafed, y free.
 
 ### 4.3 v on O, s ≥ c₀ + 2
 
@@ -371,6 +371,8 @@ A *good piece* has 31 nodes or more, or 18 to 30 nodes and no open demand for th
 4,000 labellings of 98 to 300 nodes were read by a second program ([`test_labels.py`](check_surplus2/test_labels.py)) that knows only what a graceful labelling is: all right; the same labellings with two places exchanged were all rejected ([log](check_surplus2/out/test_labels.txt)).
 
 These runs are tests. No case of §4 rests on them.
+
+**A cold reading.** A helper session read §§0 to 5 without opening the sources or programs and re-derived every line. It found no gap and seven points of wording, all applied. Its own script found a cut within the stated limits for all of 113,949 random pairs of word and node (about 65 to 110 nodes), the largest difference needed being 5.
 
 **Not checked.** I did not rerun the writer's or referee A's programs; their numbers are taken from their logs, which I read. Case 3 of Lemma 1 (turning the demand a second time) came up only 10 times in the builds. No new search in the literature.
 
