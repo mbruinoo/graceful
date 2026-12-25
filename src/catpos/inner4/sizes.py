@@ -108,11 +108,14 @@ class Problem:
         S.A=np.array([-row(a) for a,_ in L]); S.B=np.array([c for _,c in L]); S.C=[(np.array([row(a) for a,_ in l]),np.array([c for _,c in l])) for l in S.opt]
         # all conditions stacked, for speed
         S.big=np.vstack([c[0] for c in S.C]); S.bc=np.concatenate([c[1] for c in S.C]); S.st=np.cumsum([0]+[len(c[1]) for c in S.C])[:-1]
-        S.nl=S.lv=0; S.rc=S.gap=0.; S.used={}; S.cert=[]
+        S.nl=S.lv=S.ni=0; S.ms=9.; S.rc=S.gap=0.; S.used={}; S.cert=[]
     def lp(S,rows,rhs):
         S.nl+=1; c=np.zeros(len(S.V)); c[-1]=1; A=np.vstack([S.A]+rows) if rows else S.A; B=np.concatenate([S.B,rhs]) if rows else S.B
         r=linprog(c,A_ub=A,b_ub=B,bounds=[(0,None)]*(len(S.V)-1)+[(-1,1)],method='highs')
-        if r.status==2: return 9.,None
+        if r.status==2:                                                        # no solution at all: do not trust the solver, bound from below the least s with A x - s <= B, 0 <= s <= 9
+            c1=np.append(0*c,1.); r=linprog(c1,A_ub=np.hstack([A,-np.ones((len(A),1))]),b_ub=B,bounds=[(0,None)]*(len(S.V)-1)+[(-1,1),(0,9)],method='highs'); assert r.status==0,r.message
+            y=np.maximum(0,-r.ineqlin.marginals); red=A.T@y; lb=-(y@B)-abs(red[-1])+9*min(0,1-y.sum()); S.rc=max(S.rc,-red[:-1].min()); assert lb>1e-6,('infeasible not certified',lb)
+            S.ni+=1; S.ms=min(S.ms,lb); return 9.,None
         assert r.status==0,r.message
         y=np.maximum(0,-r.ineqlin.marginals); red=c+A.T@y                      # weak duality: any feasible point has rho >= red.x - y.B, with red.x >= 0 up to rounding
         lb=-(y@B)-abs(red[-1]); S.rc=max(S.rc,-red[:-1].min()); S.gap=max(S.gap,abs(r.fun-lb)); return min(r.fun,lb),r.x      # |rho| <= 1
@@ -128,7 +131,7 @@ class Problem:
             S.used[S.O[j][0]]=S.used.get(S.O[j][0],0)+1; M,c=S.C[j]
             for i in range(len(c)):
                 r=M[i].copy(); r[-1]-=1; st.append((rows+[r[None,:]],rhs+[-c[i]]))
-        return ('CLOSED',S.nl,S.lv,len(S.used),float('%.2g'%(worst/e)),float('%.1g'%max(S.rc,S.gap)))
+        return ('CLOSED',S.nl,S.lv,len(S.used),float('%.2g'%(worst/e)),float('%.1g'%max(S.rc,S.gap)),S.ni,float('%.2g'%(S.ms/e)))
 def stretch(p,q): # nodes between two cuts: o<=2r+1, r<=2o+1
     r,o=q[0]-p[0],q[1]-p[1]; return [2*r+1-o,2*o+1-r]
 XX=(var('XR'),var('XO')); Rt=var('Rt'); Yh=(Rt-XX[0]-1,var('YO')); ZERO=(E(),E())
@@ -181,12 +184,12 @@ def setN(n):
 def job(j):
     """one problem: ('long',case) or ('short',n,k): slab k/n <= X_R/t <= (k+1)/n on a grid of step t/n"""
     t=time.time(); tl=float(sys.argv[1])
-    if j[0]=='long': r=run_long(*j[1],min(tl,8))
+    if j[0]=='long': r=run_long(*j[1],min(tl,8) if split(j) else tl)      # short limit while the case can still be halved
     else: setN(j[1]); r=short_problem(j[2]).run(tl=tl)
     return j,r,round(time.time()-t,1)
 if __name__=="__main__":
     import concurrent.futures as cf
-    nmax=int(sys.argv[2]); t0=time.time(); bad=lps=0; least=9e9; err=0.
+    nmax=int(sys.argv[2]); t0=time.time(); bad=lps=ni=0; least=ms=9e9; err=0.
     rg=[(.95,1.),(1.,1.9),(1.9,99)]; todo=[('long',a+b) for a in rg for b in rg if (a[0]>=1 or b[0]>=1)]+[('short',20,k) for k in range(19)]
     if len(sys.argv)>3: todo=[j for j in todo if j[0]==sys.argv[3]]
     with cf.ProcessPoolExecutor(int(os.environ.get('P','4'))) as p:
@@ -195,8 +198,8 @@ if __name__=="__main__":
             done,run=cf.wait(run,return_when=cf.FIRST_COMPLETED)
             for f in done:
                 j,r,t=f.result()
-                if r[0]=='CLOSED': lps+=r[1]; least=min(least,r[4]); err=max(err,r[5]); print(j[0],j[1] if j[0]=='long' else 'X_R/t %.5f to %.5f'%(j[2]/j[1],(j[2]+1)/j[1]),r,t,'s',flush=True)
+                if r[0]=='CLOSED': lps+=r[1]; least=min(least,r[4]); err=max(err,r[5]); ni+=r[6]; ms=min(ms,r[7]); print(j[0],j[1] if j[0]=='long' else 'X_R/t %.5f to %.5f'%(j[2]/j[1],(j[2]+1)/j[1]),r,t,'s',flush=True)
                 elif j[0]=='short' and 2*j[1]<=nmax: run|={p.submit(job,('short',2*j[1],2*j[2]+q)) for q in (0,1)}       # grid too coarse: halve the slab and the grid
                 elif j[0]=='long' and split(j): run|={p.submit(job,q) for q in split(j)}
                 else: bad+=1; print('OPEN',j,r,t,'s',flush=True)
-    print('T0 %g NU %g LAM %g W %d BS %d: linear programs in closed trees %d, least closing value %g nodes, largest dual error %g, %s, %d s'%(T0,NU,LAM,W,BS,lps,least,err,'ALL CLOSED' if not bad else '%d OPEN'%bad,time.time()-t0))
+    print('T0 %g NU %g LAM %g W %d BS %d: linear programs in closed trees %d, least closing value %g nodes, largest dual error %g, leaves without any solution %d (least slack %g nodes), %s, %d s'%(T0,NU,LAM,W,BS,lps,least,err,ni,ms,'ALL CLOSED' if not bad else '%d OPEN'%bad,time.time()-t0))

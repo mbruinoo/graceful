@@ -16,8 +16,9 @@ Status: **Conjecture**. The argument below is complete and computer-assisted; no
 |---|---|
 | The claim above | **Conjecture** (complete argument, unrefereed) |
 | The eleven layouts give real labellings exactly when the printed joints hold (§2) | argued in §2; also tested on 960,000 random stacks, 0 disagreements |
+| The size conditions as programmed ([`conds.py`](inner4/conds.py)) are enough for the joints of §2 | **Observation**: about 200,000 random cases where the conditions hold, every joint solvable ([`test_conds.py`](inner4/test_conds.py)) |
 | Lemma 1 (short piece round v, both sides long), Lemma 2 (v near an end, or t small), Lemma 3 (t small, both sides long) | closed, all surroundings, one program each (§4) |
-| Sizes: some layout has room for every t ≥ 850 once n ≥ 14,000 (§5) | closed: a finite search tree, each leaf a linear program in floating point with half a node to spare; not redone in exact arithmetic |
+| Sizes: some layout has room for every t ≥ 900 once n ≥ 14,000 (§5) | closed: a finite search tree, each leaf a linear program in floating point, bounded again from its dual solution; not redone in exact arithmetic |
 | The printed conditions, followed literally by a program, reach every pair (node, place) outside Theorem U₂ | **Observation**, sampled: @@TESTS@@ |
 
 ## Words
@@ -58,7 +59,7 @@ Every long piece has at least 18 nodes on side R (so at least 27 nodes) in §5, 
 | | word order | low to high | v's place t | joints and conditions |
 |---|---|---|---|---|
 | **U** | X B Y | B < X < Y | c | X takes place ᾱ; Y takes β̄ + x_r ≤ y_r̄ − 1 |
-| **I** | X′ M B Y | M < B < X′ < Y | m_R + c | α ∈ {0,1} = depth of M's last step; M's first step (side q̄) at depth μ or μ + 1 ≤ m − 2; X′: μ + 1 + b_q ≤ x′_q − 1; Y: β̄ + x′_r ≤ y_r̄ − 1 |
+| **I** | X′ M B Y | M < B < X′ < Y | m_R + c | α ∈ {0,1} = depth of M's last step; M's first step (side q) at depth μ or μ + 1 ≤ m_q − 2; X′: μ + 1 + b_q ≤ x′_q̄ − 1; Y: β̄ + x′_r ≤ y_r̄ − 1 |
 | **S** | X B M Y | X < M < B < Y | x_R + m_R + c | X: m_s + α ≤ x_s̄ − 1; β ∈ {0,1}; M ends by (e), u = b_l |
 | **L0** | X B M Y | M < B < X < Y | m_R + c | X takes place ᾱ; β ∈ {0,1}; M ends by (e), u = b_l + x_l |
 | **L1** | X B M Y | M < X < B < Y | x_R + m_R + c | X: α ≤ x_s̄ − 1; D = β + x_r; M ends by (d) or (p), u = x_l + b_l |
@@ -66,12 +67,14 @@ Every long piece has at least 18 nodes on side R (so at least 27 nodes) in §5, 
 | **L4** | X B M₂ M₃ Y | M₃ < M₂ < X < B < Y | x_R + m₂_R + m₃_R + c | X: α ≤ x_s̄ − 1; D₂ = β + x_r: either μ(M₂) ≤ D₂ ≤ m₂ − 2 and D = m₂_q − 1 − (0 or 1), or D₂ ≤ m₂ − 1 − μ(M₂) and D ∈ {0,1}; M₃ ends by (d), (p), or in the second case (e); u as in L2 |
 | **L6** | X B M₂ M₃ Y | M₃ < M₂ < B < X < Y | m₂_R + m₃_R + c | X takes place ᾱ; β ∈ {0,1}; D between 0 and m₂_q − 1 − μ(M₂); M₃ ends by (d) or (e); u as in L2 |
 | **L7** | X B M₂ M₃ Y | M₃ < X < M₂ < B < Y | x_R + m₂_R + m₃_R + c | X: m₂_s + α ≤ x_s̄ − 1; β ∈ {0,1}; D between x_q and x_q + m₂_q − 1 − μ(M₂); M₃ ends by (d) or (p); u as in L2 |
-| **W** | X′ M₁ B M₂ Y | M₂ < X′ < B < M₁ < Y | x′_R + m₂_R + c | ᾱ ∈ {0,1} = place of M₁'s last step; M₁'s first step on place μ or μ + 1 ≤ m₁ − 2; X′: μ(M₁) + 1 + b_q ≤ x′_q − 1; D = β + x′_r; M₂ ends by (d) or (p), u = x′_l + b_l + m₁_l |
-| **R2** | X′ M₁ B M₂ Y | X′ < M₂ < B < M₁ < Y | x′_R + m₂_R + c | ᾱ, β ∈ {0,1}; M₁ as in W; X′: μ(M₁) + 1 + b_q + m₂_q ≤ x′_q − 1; M₂ ends by (e), u = b_l + m₁_l |
+| **W** | X′ M₁ B M₂ Y | M₂ < X′ < B < M₁ < Y | x′_R + m₂_R + c | ᾱ ∈ {0,1} = place of M₁'s last step; M₁'s first step (side q) on place μ or μ + 1 ≤ m₁_q − 2; X′: μ(M₁) + 1 + b_q ≤ x′_q̄ − 1; D = β + x′_r; M₂ ends by (d) or (p), u = x′_l + b_l + m₁_l |
+| **R2** | X′ M₁ B M₂ Y | X′ < M₂ < B < M₁ < Y | x′_R + m₂_R + c | ᾱ, β ∈ {0,1}; M₁ as in W; X′: μ(M₁) + 1 + b_q + m₂_q ≤ x′_q̄ − 1; M₂ ends by (e), u = b_l + m₁_l |
 
 Each may also be used on the word read backwards. *Why they are right:* every column "joints" is the joining rule for the stack in column 3. [`layouts.py`](inner4/layouts.py) tests the equations of the table, written once more by hand, against the definition: 960,000 random stacks of eleven kinds, 0 where the joints hold and the labelling is wrong or the other way round.
 
-**Two values at every joint.** Wherever a long piece ends far out, the table offers two consecutive values. This is what parity needs in §3. The conditions ask that both fit.
+The third column of conditions is programmed once, in [`conds.py`](inner4/conds.py), and used by the certificate of §5. [`test_conds.py`](inner4/test_conds.py) compares it with the joints: random sizes, every choice of sides, every end value; whenever the conditions of an option hold, all joints can be filled.
+
+**Two values at every joint.** Wherever a long piece ends far out, the table offers two consecutive values. This is what parity needs in §3. The conditions ask that both fit. A far end is kept off the last place of its side (hence m − 2 in the table), except M₂ in L6: there M₂ is not 1^k 0 0 by the choice of the cut (§3, ii), and only that word would be bound there.
 
 ## 3. Parity
 
@@ -107,7 +110,7 @@ In L0 and U the piece X may be short. There Lemma 2 checks the parities one by o
 | Use | asked of B | layouts | sides |
 |---|---|---|---|
 | A | α ∈ {0,1} | I | f on either side as wanted |
-| B | β ∈ {0,1} | S, L7 | e on either side as wanted |
+| B | β ∈ {0,1} | S, L6, L7 | e on either side as wanted |
 | D | nothing | L1, L4 | f on either side as wanted |
 | E | β̄ ∈ {0,1} | L2; read backwards (ᾱ ∈ {0,1}) W | L2: any; W: f on either side as wanted |
 | F | ᾱ ∈ {0,1}, β ∈ {0,1} | R2 | some choice of the sides of e and f |
@@ -127,23 +130,23 @@ Result ([`lemma2.cpp`](inner4/lemma2.cpp)): **closed** for each t = 0, …, 27 w
 *How.* In I the only size condition that is not automatic is β̄ + x′_r ≤ y_r̄ − 1. With P = (nodes of X̂ on the side of f) − (nodes of Ŷ on the other side) it reads P ≤ κ, κ a number read off the surroundings. The mirror image reads P ≥ −κ′. The program checks for one of the two choices of sides that no integer P of the right parity lies strictly between. If the unknown letters are all leafed the parities of X̂, Ŷ are followed exactly.
 Result ([`lemma3.cpp`](inner4/lemma3.cpp)): **closed** for t = 0, …, 12 and for all t ≥ 13 at once, within 10 letters; B at most 34 nodes.
 
-## 5. Sizes for t ≥ 850
+## 5. Sizes for t ≥ 900
 
 By symmetry let X̂ have at most as many nodes on R as Ŷ. Write x̂ = X̂_R.
 
 **The question.** Let every condition of the table be written with worst values for all bounded terms: the counts of nodes of B on each side (at most 18 before and 18 after v's step, at most 29 together), the places inside B, c ∈ {7, …, 10}, roundings, the shifts of §3 (0 to 6 on R, hence at most 13 on O), the difference of at most 2d + 1 on O when a cut moves by d on R, and μ(m) ≤ 0.26 m − 3. Each condition is then "a linear expression in the sizes ≥ 0". The unknown sizes are: x̂, X̂_O, R, Ŷ_O and the number of nodes on O up to each of finitely many cuts, placed where the number of nodes on R is ⌊i t/N⌋ from v, or t − x̂ + ⌊i t/N⌋, or ⌊i t/N⌋ from the left end. They satisfy the inequality "Sizes" of §1 between neighbouring cuts, R ≥ 2t + 1, and n ≥ ν t.
 
-**The certificate** ([`sizes.py`](inner4/sizes.py)). *Suppose every layout option fails. Then in each option some condition fails.* Search over which one: a node of the search tree is a list of conditions that fail, and a linear program finds the least ρ such that all of them can have value ≤ ρ. The conditions are whole numbers, so a failing one is ≤ −1 node. If ρ > −½ node, the branch is impossible. If all branches are, some option always works.
+**The certificate** ([`sizes.py`](inner4/sizes.py)). *Suppose every layout option fails. Then in each option some condition fails.* Search over which one: a node of the search tree is a list of conditions that fail, and a linear program finds the least ρ such that all of them can have value ≤ ρ. The conditions are whole numbers, so a failing one is ≤ −1. Written with that −1 taken over to the left side, a branch with least ρ > 0 is impossible. If all branches are, some option always works.
 
-*Why one run covers all larger t.* Divide by t. The bounded terms enter with weight 1/t, always against us, and the hypotheses with bounded terms get tighter as 1/t falls. So what is impossible at 1/T is impossible for every t ≥ T.
+*Why one run covers all larger t.* Divide by t. A condition reads ℓ + m/t ≥ 0, ℓ linear in the sizes divided by t and m a number of nodes taken at its worst. If it fails, ℓ + (m + 1)/t ≤ 0, and so ℓ + min(m + 1, 0)/T ≤ 0 for every T ≤ t. A hypothesis ℓ + m/t ≥ 0, m now at its **best**, gives ℓ + max(m, 0)/T ≥ 0. Only these two forms with T enter the program. So one run at T serves every t ≥ T.
 
-*Cases.* x̂ ≤ 0.95 t: slabs of x̂/t of width 1/20, halved (with N doubled) where the tree does not close, down to 1/160; options S, L0, L1, L2, L4, L6, L7, W. x̂ ≥ 0.95 t (then also Ŷ_R): eight cases by which of x̂, Ŷ_R lie below t or above 1.9 t; options I, R2 and mirror images. When x̂ is less than 42 only L0 is ever offered, so X may be as small as Lemma 2 allows.
+*Cases.* x̂ ≤ 0.95 t: slabs of x̂/t of width 1/20, halved (with N doubled) where the tree does not close, down to 1/160; options S, L0, L1, L2, L4, L6, L7, W. x̂ ≥ 0.95 t (then also Ŷ_R): rectangles of (x̂/t, Ŷ_R/t), first cut at 1 and 1.9, then halved where the tree does not close; options I, L0, R2, W and mirror images. In R2 and W the outer piece X′ keeps ⌊κt⌋ nodes on R, κ one of 0.98, 0.96, 0.95, 0.9, 0.8, …, 0.3. L0 asks nothing of X here, so X may be as small as Lemma 2 allows; every other layout asks for 13 nodes of X on R.
 
 | t from | to | n ≥ ν t used, ν = 14,000/(upper end) | linear programs | least closing value (nodes) |
 |---|---|---|---|---|
 @@CHAIN@@
 
-All closed. *Rounding:* the bound at each leaf is recomputed from the dual solution; the largest error seen is about 10⁻¹⁴ in units of t, against the half node of margin, more than 10⁻⁴.
+All closed. *Rounding:* the bound at each leaf is recomputed from the dual solution. A branch without any solution is not taken on the solver's word either: the same is done for the least amount by which the hypotheses would have to be relaxed (at least @@SLACK@@ nodes everywhere). The largest dual error seen is about @@ERR@@ in units of t, against a closing threshold of 10⁻⁶.
 
 *The tight spot* is x̂ between 0.10 t and 0.17 t with t near R/2, the corner referee A described. For t ≥ 4,000 no condition on n is needed at all.
 
@@ -154,7 +157,7 @@ Let t < 900. M has at most t nodes on R, so |M| ≤ 3t + 1; B has at most 34 nod
 * **Both sides long.** Put L = 33 + (3t + 1) + 3(μ(3t + 1) + 2 + 23) + 1, or 33 + 73 if larger. If X̂ and Ŷ both have at least L nodes, then in I the piece X′ has at least μ(M) + 2 + b nodes on each side and answers M, and likewise in the mirror image. In U, X takes every depth that occurs in B. Lemma 3 applies.
 * **One side short, say |X̂| ≤ L − 1.** Lemma 2 applies. For t ≥ 28 L0 may choose the side l. It needs μ(M) + 2 + b_l + x_l ≤ y_l̄. If this fails for both l, adding gives |Y| ≤ |X| + |B| + 2(μ(M) + 2) − 2. For t ≤ 27 the side is given and |Y| ≥ 3(μ(M) + 2 + 23 + x_l) + 1 is enough.
 
-[`bounds.py`](inner4/bounds.py) adds this up: for t < 900, L ≤ 4,901 and **n ≥ 13,965 is enough**. With §5 for t ≥ 850, every t is covered for n ≥ 14,000. ∎ (as far as this page goes)
+[`bounds.py`](inner4/bounds.py) adds this up: for t < 900, L ≤ 4,901 and **n ≥ 13,965 is enough**. With §5 for t ≥ 900, every t is covered for n ≥ 14,000. ∎ (as far as this page goes)
 
 **The exception.** Theorem U₂ carries the case of a single node with two neighbours; that is the only place where even places alone appear.
 
@@ -164,7 +167,7 @@ Let t < 900. M has at most t nodes on R, so |M| ≤ 3t + 1; B has at most 34 nod
 
 @@TESTTABLE@@
 
-The words come from families written anew after referee A's description ([`pairs.py`](inner4/pairs.py)): poor first part and rich last part, nearly all leafed, many switches, mixed stretches; t near R/2, small, near |X̂|; v near an end. The program answers "do the printed conditions hold"; it does not build labellings of thousands of nodes. All 11 layouts were built and tested at small sizes (§2). With B of at most 13 nodes 205 pairs of small t were left at first; B of at most 20 nodes takes them all.
+The words come from families written anew after referee A's description ([`pairs.py`](inner4/pairs.py)): poor first part and rich last part, nearly all leafed, many switches, mixed stretches; t near R/2, small, near |X̂|; v near an end. The program answers "do the printed conditions hold"; it does not build labellings of thousands of nodes. All 11 layouts were built and tested at small sizes (§2). B has at most 20 nodes here, 34 in the last try at the pairs left in the first row.
 
 ## 8. The earlier programs
 
@@ -178,22 +181,23 @@ The words come from families written anew after referee A's description ([`pairs
 * *Expected:* room about 0.017 t and n₀ of some tens of thousands. *Actual:* 14,000. Using n ≥ ν t for t below 4,000 was the step that brought it from about 60,000.
 * The strict form of Lemma 1 for F does not close (§4).
 * A first count treated "demand exactly at the far end" as fine and showed room 0.24 at |X̂| = t. That was a slip.
-* A search with a coarse grid (cuts at t/20) fails for x̂/t from 0.05 to 0.25; the grid has to go to t/160 there. That is the grid, not the mathematics.
+* **Four slips of my own, found on re-reading the size program and corrected before this page was finished.** (1) In I, R2 and W the nodes of B (and of M₂ in R2) were counted on the wrong side; the table of §2 had the same slip, the follower of §7 did not. (2) L1, L2 and L4 compared X with one side of B only, and the wrong one. (3) L6 had no condition on X, though Lemma 1 is used there. (4) The roundings in the hypotheses were taken at their worst instead of their best value. The corrected version did **not** close with the old options when both sides are long: near x̂ = 1.79 t neither I nor R2 with X′ at 0.9 t has room. W, L0 and more places for the cut close it. Since then the conditions stand in one file with a test of their own.
+* A search with a coarse grid (cuts at t/20) fails for x̂/t from 0.05 to 0.25; the grid has to go to t/@@GRID@@ there. That is the grid, not the mathematics.
 
 ## 10. What is not done
 
 1. No referee. Lemmas 1 to 3 have one program each and share their tables (`pieces.h`). Referee A's programs closed nearby forms of Lemmas 1 and 3.
-2. The leaves of §5 are floating-point linear programs with a margin, not exact ones.
+2. The leaves of §5 are floating-point linear programs, not exact ones.
 3. Statement N has one program for its base.
-4. **From 14,000 down to 16 nodes** the statement stays open. All samples suggest it is true from about 90 nodes on or earlier; neither this method nor more computing of whole trees reaches that. The largest loss is in B (29 nodes per side taken at worst everywhere) and in §6.
+4. **From 14,000 down to 16 nodes** the statement stays open. The samples at 150 to 3,000 nodes left nothing; neither this method nor more computing of whole trees reaches that. The follower still leaves 46 of 40,000 sampled pairs at 90 to 111 nodes, so its layouts are not enough there. The largest loss is in B (29 nodes per side taken at worst everywhere) and in §6.
 5. Slopes 0.24 or 0.22 for A′ were not tried.
 
 ## Commands
 
 ```sh
 pip install scipy matplotlib
-sh src/catpos/inner4/run.sh /tmp/inner4        # everything on this page but the certificate for t >= 2,800; about 6 minutes on 4 processors
-LAST=1 sh src/catpos/inner4/chain.sh 14000 /tmp/inner4/n14 850 1000 1500 2000 2200 2500 2800 3100 3400 3700 4000     # the table of section 5; about @@MIN@@ minutes
+sh src/catpos/inner4/run.sh /tmp/inner4        # everything on this page but the certificate for t >= 2,500; about 6 minutes on 4 processors
+LAST=1 sh src/catpos/inner4/chain.sh 14000 /tmp/inner4/n14 900 1000 1500 2000 2200 2500 2800 3100 3400 3700 4000     # the table of section 5; about @@MIN@@ minutes
 python3 src/figs/inner_lift.py                 # the picture
 ```
 
