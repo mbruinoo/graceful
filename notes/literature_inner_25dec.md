@@ -1,0 +1,120 @@
+# Literature search for the caterpillar position theorems (24 and 25 December 2026)
+
+**Result.** None of the four statements, and nothing stronger, was **found in the sources searched**. Statements (1), (3) and (4) are
+**partly known**, and the known part is larger than README §42 says: for every caterpillar of our class that has a perfect matching,
+"every node can get 0" is already Theorem 16 of Luiz, Campos and Richter 2020, and when 4 divides n, "every node takes every place"
+follows in half a page from known results (Cattell's theorem on paths and Broersma and Hoede's doubling). The number of these trees grows with n (21 words at 16 nodes, 987 at 32);
+§42 names one tree per size.
+
+Brief: [`briefs/2026-12-25_literature_inner.md`](briefs/2026-12-25_literature_inner.md). The class throughout: caterpillars with at most 3
+edges per node and no three bare spine nodes in a row. "Not found" is a statement about the list in §4, no more.
+
+How a source was read: **seen** = I opened it on 25 Dec 2026 and read the cited place. **notebook** = read earlier for this notebook
+([LITERATURE.md](../LITERATURE.md)), not reopened by me. **cited by X, not seen** = as it says.
+
+## 1. Verdicts
+
+| Statement | Verdict | What is known |
+|---|---|---|
+| (1) n ≥ 14,000: every node, every place ([`inner_25dec.md`](proofs/inner_25dec.md)) | **Partly known** (a subclass follows from known results); the statement itself not found | trees with a perfect matching, §2; place 0 only, for the same trees with every even n |
+| (2) first spine node on 0 or 1, last on any q ≥ 0.26n − 3 ([`aprime26_25dec.md`](proofs/aprime26_25dec.md)) | **Not found** | only for paths, which are outside the class: both ends of an α-labelled path, §3 |
+| (3) last spine node on every place ([`aprime_24dec.md`](proofs/aprime_24dec.md) §8) | **Partly known** (same subclass); the statement itself not found | place 0 for every caterpillar (Rosa; Hrnčiar and Haviar); every place for the ends of paths |
+| (4) two-ahead class, n ≥ 16: every node, every place ([`surplus2_25dec.md`](proofs/surplus2_25dec.md), [`wide_24dec.md`](proofs/wide_24dec.md)) | **Partly known** (same subclass, all of it inside the two-ahead class); the statement itself not found | as (1) |
+
+No source searched states a stronger theorem that contains any of the four.
+
+## 2. The overlap: caterpillars with a perfect matching
+
+**Which trees.** In a caterpillar with a perfect matching each leaf is matched to its spine node, so no spine node has two leaves and
+bare spine nodes come in adjacent pairs. In our class the word is a row of blocks 1 and 0 0, first and last block 1, no two blocks 0 0
+together. **All of them are in the two-ahead class of statement (4)**: a whole pair 0 0 has one bare node on each side, so a stretch
+can only be out of balance through the two half pairs at its ends, by at most 2 (also checked on all words of 16 to 32 nodes). Numbers of words, read
+from one end: 21 at n = 16, 55 at 20, 987 at 32 (Fibonacci numbers).
+
+**Place 0: known.** Luiz, Campos, Richter 2020, Theorem 16: every caterpillar with a perfect matching is 0-rotatable (notebook,
+[`papers_read_4.md`](papers_read_4.md); the abstract, seen only in search results, says the same). Corollary 1 of statements (1) and (4) is
+theirs for these trees. Our notes on the paper do not record that the labellings are α.
+
+**Every place, when 4 divides n: follows from known results.** Contract the matching edges. For these trees the result (the *contree*) is the path on
+k = n/2 nodes. Broersma and Hoede 1999 double a graceful labelling of the contree (Superdock, arXiv:1403.1564, Theorem 2.31, printed p. 14: seen).
+Written for one side A of T, with f an α-labelling of the path in which the even class has the labels 0, …, a − 1, a = ⌈k/2⌉, and c = 0 or 1:
+
+> the A-node of the pair x gets 2f(x) + c if x is even in the path, 2k − 1 − c − 2f(x) if x is odd; its partner gets 2k − 1 minus that.
+
+* *Graceful:* an edge between the pairs x and y gets the length 2|f(x) − f(y)|, so these give all even lengths; a matching edge gets
+  |2k − 1 − 2c − 4f(x)|, and these are the odd lengths 1, …, 2k − 1 once each.
+* *α when k is even:* then a = k/2 and all A-nodes have labels at most k − 1.
+* *Places:* for x even the A-node takes the places 2f(x) + c. By Cattell 2007 f(x) takes every value 0, …, a − 1 when k is even, except one label
+  at the second node of the path of 6. With c = 0 and 1 this gives every place 0, …, k − 1. For x odd the same, from the other end. ∎
+
+So for k even, k ≠ 6 (n divisible by 4, n ≠ 12), every node of T takes every place, with no exception, for *any* caterpillar
+with at most 3 edges per node and a perfect matching, also with longer even bare runs. For n = 2k with k odd the same lift gives at most every second place.
+**Status:** one writer, not refereed. **Observation:** [`src/libcheck/pm_lift.py`](../src/libcheck/pm_lift.py) builds the
+lifts for all words of the class with 6 to 20 nodes: 0 lifts not graceful; at n = 8, 16, 20 no place missing; at n = 12 places 2, 3 missing at 32 nodes,
+as the path of 6 predicts. I did not find the combination printed anywhere.
+
+This does not touch the proofs. It is a credit, and a quick independent check of (1), (3), (4) on those trees.
+
+**Other overlaps in place 0 only.** Chung and Hwang 1981 (Superdock Def. 2.14, Thm 2.15, printed p. 8: seen; paper: notebook): all inner nodes with the same
+number of neighbours; in our class one tree per even size (one leaf at every inner spine node, two at each end). It has no perfect matching, so it comes on top of those above. The other theorems of Luiz, Campos, Richter do not meet our class from 16 nodes on:
+Theorems 9 and 12 are diameter 5 and 6 (at most 12 nodes with 3 edges per node), Theorem 14 needs at least two leaves at every inner node, Theorem 21 is a star with a tail.
+
+## 3. Nearest results, statement by statement
+
+**(1) and (4), every node and every place**
+* *Paths, the model result.* Cattell, Discrete Math. 307 (2007) 3161–3176, Theorem 2 (notebook, with corrections at 5 and 9 nodes); restated in Superdock Thm 2.8, printed p. 6
+  (seen; one exception is converted wrongly there), and Shan and Zhong, arXiv:2605.14295, p. 3 and Lemma 2 (c), p. 4 (seen; p. 3 leaves out exceptions). Paths of 16 or more nodes have three
+  bare nodes in a row, so they are outside our class.
+* *Paths, graceful only.* Flandrin, Fournier, Germa 1983: any label at any node (Superdock Thm 2.4, printed p. 5: seen; paper: notebook).
+* *Caterpillars, place 0.* Conjecture 2 of Luiz, Campos, Richter: all caterpillars of diameter at least 5 are 0-rotatable (notebook). Searches found no proof of it. Rofa,
+  arXiv:2312.16235, p. 2 (seen) still reports it as open at the end of 2023. arXiv:2611.29448, p. 1 (seen), says in passing that caterpillars "are known to be 0-rotatable", with no
+  source; that is false in general (smallest: 6 nodes, OEIS A373721, seen).
+* *The survey.* Gallian, 29th edition, 6 Nov 2026 (seen, by keyword): p. 10 Cattell; p. 11 *k-ubiquitously graceful* or *k-rotatable* (every node can get the label k), Anick; p. 66 *universal α-graceful* (Makadia
+  and others). No caterpillar class is given there with any of these properties. "Every node, every label" has no name of its own there.
+* *Almost all trees, place 0.* Dumas, *Almost all trees are graceful*, aiXiv 2612.03218: 0 at any prescribed node, outside an exponentially small share of all trees
+  (cited by Younso, hexagon 2612.01789v4, p. 2: seen; Dumas: notebook). Caterpillars are themselves such a small share, so it says nothing certain about our class.
+* *Every large tree.* Younso, hexagon 2612.01789v4 (seen, pp. 1–2, 61–62; AI-developed, not checked by us): graceful for n ≥ some unstated n₀, and p. 2 says that the node on 0 is allowed to vary. No prescribed node, no α.
+  Theorem 11, p. 61, prescribes one root, but the labels are spread over a range of 2³¹²·s.
+* *Many bare nodes, α.* Zhang, hexagon 2612.06107v1, p. 1 (seen; not checked): a tree with few leaves for its size has an α-labelling. Younso, hexagon 2612.01478v1, Theorems 4 and 5, p. 5 (seen): α for long
+  subdivisions. Existence only, and our trees have at least about n/4 leaves.
+
+**(2), both ends of the spine**
+* *Paths.* In an α-labelled path with an even number 2s of nodes the first place decides the last: end places c and s − 1 − c, each c possible (Kotzig 1973, as Lemma 5.5 of
+  arXiv:1904.07646, p. 17: seen). For 2s + 1 nodes: c and s − c in the larger class, 2c ≠ s. With its own construction in Zhang, hexagon 2612.06107v1, §1.1, p. 2 (seen); as Lemma 2.4 of
+  arXiv:2010.07231, p. 10 (seen), credited there to Abrham 1993.
+* So on a path the two ends are tied together and there is no free range. Statement (2) says that leaves on the spine free them. Nothing on two prescribed nodes of a caterpillar with leaves was found.
+
+**(3), the last spine node**
+* Place 0 for a node of largest eccentricity, or a neighbour of one, in every caterpillar: Hrnčiar and Haviar 2001 (Superdock Thm 2.13, printed p. 7: seen; the zigzag is Rosa's 1967).
+* Every place for the end of a path: Kotzig 1973, Theorem 4 (notebook). Every other place of the end of a caterpillar with leaves: not found.
+
+**Method.** The joining rule is Kotzig 1973, Lemma 5 (notebook). Induction by cutting is in Cattell's proof, for paths. Stacking blocks and giving the depth of one end as the place of the next is also in Zhang,
+p. 1 (seen). A stack of more than two pieces in which *where the extra sums go* is chosen by levels, as in our Stacking Lemma, was not found in this form, but Zhang's §1.2 is close and the proofs should not present the
+idea as unusual.
+
+## 4. What was searched
+
+* **Our own files:** README §42, LITERATURE.md, `notes/library_check_23dec.md`, `notes/papers_read_*.md`, `src/catpos/`.
+* **Opened 25 Dec, searched by keyword, cited places read:** the survey DS6 (29th edition, 859 pages); arXiv 1403.1564, 1412.6984, 2312.16235, 2611.29448, 2605.14295, 1402.0196, 2010.07231, 1904.07646, 2310.02810, 2406.09075, 2603.05662,
+  1608.01577, 1210.4370, 1306.2932 (downloaded, not used), 2607.12597, math/0608513, 2301.11713; hexagon 2612.01789v4, 2612.06107v1, 2612.06295v1, 2612.01478v1, 2611.01156v1.
+* **Site searches:** hexagonmath.org (caterpillar, 0-rotatable, graceful, alpha-labeling, prescribed label), OEIS (A373721, A392797, A395104 are the nearest), MathOverflow by question title
+  (graceful caterpillar, 0-rotatable, alpha-labeling, graceful labeling): nothing on this question.
+* **Web searches:** 15, under: prescribed vertex or label, 0-rotatable, depth set, bipartite graceful permutations, constraints on the first label, both end labels, universal α-graceful, subcubic caterpillar.
+* **Not possible here:** arXiv's search interface, MathSciNet, zbMATH, Google Scholar, publishers' sites.
+
+## 5. Not reached, most likely to change a verdict first
+
+1. **Luiz, doctoral thesis** (Unicamp; in Portuguese, on graceful and semi-strong labellings) and the technical reports and the 2016 conference paper behind Luiz, Campos, Richter 2020. Could hold more caterpillar classes, or α-versions. Touches (1), (4).
+2. **Abrham, *Existence theorems for certain types of graceful valuations of snakes***, Congr. Numer. 93 (1993) 17–22; **Abrham, Kotzig** 1990 (Congr. Numer. 72, 163–174) and 1991 (α-valuations of snakes); **Frucht, Salinas**, Ars Combin. 20-B (1985) 143–157. Prescribed ends; paths by their titles. Touches (2), (3).
+3. **Barrientos, *Alpha-trees over paths and caterpillars***, Utilitas Math. 123 (2025). A search summary quotes "at least four vertices that can be labeled 0". Touches (1), (3), (4).
+4. **Barrientos, Minion**, *Folding trees gracefully* (2020), *Constructing graceful graphs with caterpillars* (2016), and the 2019 paper named in README §42.
+5. **McGill, Ollis**, *On the asymptotic growth of bipartite graceful permutations*, Discrete Math. 342 (2019) 793–799. Paths; ends. Touches (2).
+6. **Mavronicolas, Michael**, *A substitution theorem for graceful trees and its applications*, Discrete Math. 309 (2009) 3757–3766. Method only.
+7. **Suparta, Ariawan** 2020 (caterpillars built by expansion); **Anick** 2016 (notebook; its families that are not k-ubiquitously graceful should be compared once with our class).
+
+## 6. For the helm
+
+* README §42, credit paragraph: "overlapping in one tree per size" is right for Chung and Hwang, but Theorem 16 of Luiz, Campos, Richter covers all perfect-matching trees of the class (§2). I did not edit the README.
+  [`src/catpos/THEOREM.md`](../src/catpos/THEOREM.md) ("Known before") has a slip: it gives the tree with *two* leaves at each end as the one Theorem 16 covers in the same-side class. That tree is Chung and Hwang's and has no perfect matching. Theorem 16 covers the comb, one leaf at *every* spine node, ends included. So two trees per even size are credited there, not one.
+* `inner_25dec.md` says "no new literature search was made": this file is that search.
+* The lift of §2 needs a second reader before it is used as more than a credit.
