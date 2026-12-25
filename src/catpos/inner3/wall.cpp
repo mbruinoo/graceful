@@ -1,3 +1,4 @@
+// SUPERSEDED by ../inner4/sizes.py. The L0 line below is false: it leaves out the nodes of X on side R (referee A, inner3_A.md, finding 3). Kept as the record of what INNER3.md printed.
 // Limit problem for a short left end X, slope MU. Scale t = 1, R - t = 1 (the worst case). X = (b on R, a on O), a+b<=1.
 // The word right of v is a path in the plane (r,o) from (0,0), slopes 1/2..2. For fixed (a,b,H), H = o(1-b), every layout with one
 // free cut gives a value g(r,o) = its least slack; the adversary looks for the path minimising the largest g it meets (exact DP on a grid).

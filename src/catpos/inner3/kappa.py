@@ -1,3 +1,4 @@
+# SUPERSEDED by ../inner4/sizes.py. The L0 line below is false: it leaves out the nodes of X on side R (referee A, inner3_A.md, finding 3). Kept as the record of what INNER3.md printed.
 # Case III of INNER3.md: after L1, L0, L2 fail (each with margin k), does L4 always hold with margin k? Exact inequalities of the hand proof on a fine grid of (a,b).
 def ok(k,N=700,mu=.26):
     worst=9;arg=None

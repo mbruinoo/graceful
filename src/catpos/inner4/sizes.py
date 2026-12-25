@@ -2,11 +2,12 @@
 All quantities are divided by t. A term that is only bounded (a node count of B, a rounding, a place 0 or 1) is an ATOM with a stated range, counted in nodes;
 it enters with weight e = 1/t. The constraints and the conditions get easier as e falls, so a certificate at e = 1/T0 serves every t >= T0 (text, section 5).
 Certificate: depth-first search. At a node the linear program asks for the least rho such that every condition list met so far has a condition with value <= rho.
-Every condition is an inequality "whole number >= 0", and the value used here is a lower bound for that number, so a condition that fails has value <= -1 node = -1/t.
-A node is closed if rho > -1/2 node, half a node away from what is needed; the solver works to 1e-7. The bound is recomputed from the dual solution (class Problem, lp). Otherwise the list with the best value at the LP solution is added, one child for each condition that may fail."""
+Every condition is an inequality "whole number >= 0", so one that fails is <= -1 (functions fails and holds: how one run covers every t >= T0).
+A node is closed if the least rho is above 1e-6. That bound is recomputed from the dual solution (class Problem, lp), so it does not depend on the tolerance of the solver. Otherwise the list with the best value at the LP solution is added, one child for each condition that may fail."""
 import sys,os,time
 import numpy as np
 from scipy.optimize import linprog
+from conds import F
 N=int(os.environ.get('N','40')); d=1.0/N; T0=float(os.environ.get('T0','4000')); e=1/T0
 W=int(os.environ.get('W','18')); BS=int(os.environ.get('BS','29'))   # Lemma 1: at most W steps of B on each side of v's step; at most BS nodes of B on each side of the tree
 SL=0.26
@@ -33,23 +34,29 @@ cnt=[0]
 def atom(lo,hi,name=None):
     if name is None: cnt[0]+=1; name='q%d'%cnt[0]
     RNG[name]=(lo,hi); return E({name:1.0})
-def low(x):
-    """replace atoms by their worst values: returns (LP part, constant in units of t)"""
-    lp={}; c=0.0; g={}
+def parts(x):
+    """replace atoms by their worst values: returns (LP part, constant in units of t, number of nodes)"""
+    lp={}; c=0.0; m0=0.0; g={}
     for k,a in x.v.items():
         if k=='1': c+=a
-        elif k=='n': c+=a*e
+        elif k=='n': m0+=a
         elif k in ('gR','gO','hR','hO'): g[k]=a
-        elif k in RNG: lo,hi=RNG[k]; c+=e*min(a*lo,a*hi)
+        elif k in RNG: lo,hi=RNG[k]; m0+=min(a*lo,a*hi)
         elif abs(a)>1e-15: lp[k]=a
     for s in 'RO':                       # 0<=g,h<=W and g+h<=BS (one side)
-        p,q=g.get('g'+s,0),g.get('h'+s,0); m=max(0,BS-W); c+=e*min(p*i+q*j for i,j in ((0,0),(W,0),(0,W),(W,min(W,m)),(min(W,m),W)))
-    return lp,c
+        p,q=g.get('g'+s,0),g.get('h'+s,0); m=max(0,BS-W); m0+=min(p*i+q*j for i,j in ((0,0),(W,0),(0,W),(W,min(W,m)),(min(W,m),W)))
+    return lp,c,m0
+def fails(x):
+    """condition x >= 0 (a whole number). If it fails at some t >= T0, then lp + c + (m+1)/t <= 0, hence lp + c + min(m+1,0)/T0 <= 0. Returns (lp, c + min(m+1,0)/T0)."""
+    lp,c,m=parts(x); return lp,c+e*min(m+1,0)
+def holds(x):
+    """hypothesis x >= 0 at some t >= T0, with best values: lp + c + m/t >= 0, hence lp + c + max(m,0)/T0 >= 0"""
+    lp,c,m=parts(-x); return {k:-v for k,v in lp.items()},-c+e*max(-m,0)
 gg=(E({'gR':1.0}),E({'gO':1.0})); hh=(E({'hR':1.0}),E({'hO':1.0})); U=(nodes(1),atom(0,1,'U')); C=atom(7,10,'c')
 bb=tuple(gg[s]+U[s]+hh[s] for s in (0,1))
 def rngs(x):
     """range of an expression made of atoms only"""
-    lo=low(x)[1]/e; hi=-low(-x)[1]/e; return lo,hi
+    return parts(x)[2],-parts(-x)[2]
 def near(P,dr):
     """a cut whose number of R-nodes is that of the base cut P plus dr (atoms): its O-nodes differ by at most 2|dr|+1"""
     lo,hi=rngs(dr); return (P[0]+dr, P[1]+atom(-(2*max(0,-lo)+1) if lo<0 else 0, 2*max(0,hi)+1 if hi>0 else (1 if hi==0 else 0)))
@@ -59,74 +66,39 @@ def minus(p,q): return (p[0]-q[0],p[1]-q[1])
 def plus(*ps): return (sum((p[0] for p in ps),E()),sum((p[1] for p in ps),E()))
 def M27(m): return m[0]-18               # 18 nodes on R give 27 nodes
 RO='RO'
-def last_wide(M): return [M27(M)]
-def answers(name,pre,M,D,f,y,below):
-    """last long piece M, lowest or with only `below` above its last step; first step at depth D on side f (None: depth 0 or 1). Y on top."""
-    out=[]
-    for l in (0,1):
-        u=below[l]; m=mu(M)
-        if D is None: out.append((name+'e'+RO[l],pre+[M27(M),M[l]-2-(m+1),y[1-l]-1-(m+1+u)]))
-        else:
-            out.append((name+'d'+RO[l],pre+[M27(M),D-m,M[f]-2-D,y[1-l]-1-(1+u)]))
-            out.append((name+'p'+RO[l],pre+[M27(M),D-1,M[f]-1-m-D,y[1-l]-1-(M[l]-1+u)]))
-    return out
 def shorts(k,H,G,XX,Yh):
-    """layouts for slab k (k d <= X_R/t <= (k+1) d). H(i,0): base cut right of v with floor(i d t) nodes on R; H(i,1): with t-X_R+floor(i d t). G(i): left of v."""
-    O=[]; x=minus(XX,gg); big=[x[0]-13]
-    rest=lambda q: minus(Yh,q)
-    be=[atom(0,BS-1) for _ in (0,1)]     # place of e or f in B when only its parity is asked
-    endS=near(H(0,1),hh[0]+gg[0]-C); M=minus(endS,hh); y=rest(endS); yo=[y[0]-13]
-    for s in (0,1): O+=answers('S'+RO[s],big+yo+[x[1-s]-1-(M[s]+be[s])],M,None,None,y,bb)                     # S  X<M<B<Y
-    q=near(H(N,0),hh[0]-C); O+=answers('L0',[rest(q)[0]-13],minus(q,hh),None,None,rest(q),plus(bb,x))            # L0 M<B<X<Y  (X may be small: Lemma 2)
-    for s in (0,1): O+=answers('L1'+RO[s],big+yo+[x[1-s]-be[1-s]-1],M,be[s]+x[s],1-s,y,plus(bb,x))               # L1 M<X<B<Y
-    for i in range(1,N+k):                                                                                       # L2 M3<X<B<M2<Y
-        z=free(H(i,0)); q=(None,None); dz=z[0]-H(i,0)[0]; q=near(H(i,1),dz+gg[0]-C); m2=minus(z,hh); m3=minus(q,z); y2=rest(q); un=plus(x,bb,m2)
-        for t in (0,1):
-            lo=x[t]+bb[t]+mu(m2); hi=x[t]+bb[t]+m2[t]-2; f=m3[1-t]; pre=big+[y2[0]-13,M27(m2),M27(m3),hi-lo-1]+[x[s]-be[s]-1 for s in (0,1)]
-            for l in (0,1):
-                O.append((f'L2i{i}'+RO[t]+RO[l],pre+[hi-mu(m3)-1,f-2-lo-1,f-2-mu(m3)-1,y2[1-l]-1-(1+un[l])]))
-                O.append((f'L2p{i}'+RO[t]+RO[l],pre+[f-1-mu(m3)-lo-1,y2[1-l]-1-(m3[l]-1+un[l])]))
-    for i in range(1,N-k-1):                                                                                     # two long pieces with t-c-x_R nodes on R together
-        z=free(H(i,0)); m2=minus(z,hh); m3=minus(endS,z); un=plus(x,bb,m2); pre0=big+yo+[M27(m2)]
-        for s in (0,1):
-            for t in (0,1):                                                                                      # L4 M3<M2<X<B<Y
-                D=be[s]+x[s]; pr=pre0+[x[1-s]-be[1-s]-1]
-                O+=answers(f'L4d{i}'+RO[s]+RO[t],pr+[D-mu(m2),m2[1-s]-2-D],m3,m2[t]-1-atom(0,1),1-t,y,un)
-                O+=answers(f'L4p{i}'+RO[s]+RO[t],pr+[D-1,m2[1-s]-1-mu(m2)-D],m3,None,None,y,un)
-                hi=x[t]+m2[t]-1-mu(m2); f=m3[1-t]; pr=pre0+[M27(m3),x[1-s]-1-(m2[s]+be[s]),m2[t]-1-mu(m2)-2]     # L7 M3<X<M2<B<Y
-                for l in (0,1):
-                    O.append((f'L7i{i}'+RO[s]+RO[t]+RO[l],pr+[f-2-(x[t]+1)-1,hi-mu(m3)-1,f-2-mu(m3)-1,y[1-l]-1-(1+un[l])]))
-                    O.append((f'L7p{i}'+RO[s]+RO[t]+RO[l],pr+[f-1-mu(m3)-(x[t]+2),y[1-l]-1-(m3[l]-1+un[l])]))
-    q=near(H(N,0),hh[0]-C); y3=rest(q)
-    for i in range(1,N-1):                                                                                       # L6 M3<M2<B<X<Y
-        z=free(H(i,0)); m2=minus(z,hh); m3=minus(q,z); un=plus(x,bb,m2)
-        for t in (0,1):
-            hi=m2[t]-1-mu(m2); f=m3[1-t]; pr=[y3[0]-13,M27(m2),M27(m3)]
-            for l in (0,1):
-                O.append((f'L6i{i}'+RO[t]+RO[l],pr+[hi-2,hi-mu(m3)-1,f-2-mu(m3)-1,y3[1-l]-1-(1+un[l])]))
-                O.append((f'L6e{i}'+RO[t]+RO[l],pr+[hi-1,m3[l]-2-(mu(m3)+1),y3[1-l]-1-(mu(m3)+1+un[l])]))
-    for i in range(1,k+1):                                                                                       # W  M2<X'<B<M1<Y
-        z=free(G(i)); dz=z[0]-G(i)[0]; m1=minus(z,gg); xp=minus(XX,z); q=near(H(i,1),dz+hh[0]-C); m2=minus(q,hh); y2=rest(q)
-        for t in (0,1):
-            for s in (0,1): O+=answers(f'W{i}'+RO[t]+RO[s],[xp[0]-13,y2[0]-13,M27(m1),m1[1-t]-2-(mu(m1)+1),xp[t]-1-(mu(m1)+1+bb[t])],m2,be[s]+xp[s],1-s,y2,plus(xp,bb,m1))
+    """options for slab k (k d <= X_R/t <= (k+1) d). H(i,0): base cut right of v with floor(i d t) nodes on R; H(i,1): with t-X_R+floor(i d t). G(i): left of v. The conditions are those of conds.py."""
+    O=[]; x=minus(XX,gg); be=[atom(0,BS-1) for _ in (0,1)]; K=lambda lo,hi: atom(lo,hi); a=(bb,be,mu,K)
+    def put(name,tag,*P): O.extend((name+tag+n[len(name) if n.startswith(name) else 0:],c) for n,c in F[name](*P,be,mu,K))
+    endS=near(H(0,1),hh[0]+gg[0]-C); M=minus(endS,hh); y=minus(Yh,endS)          # cut decided by t when X lies below v
+    q0=near(H(N,0),hh[0]-C); y0=minus(Yh,q0)                                     # and when it lies above
+    put('S','',x,bb,M,y); put('L0','',x,bb,minus(q0,hh),y0); put('L1','',x,bb,M,y)
+    for i in range(1,N+k):
+        z=free(H(i,0)); dz=z[0]-H(i,0)[0]; q=near(H(i,1),dz+gg[0]-C); put('L2',str(i),x,bb,minus(z,hh),minus(q,z),minus(Yh,q))
+    for i in range(1,N-k-1):
+        z=free(H(i,0)); put('L4',str(i),x,bb,minus(z,hh),minus(endS,z),y); put('L7',str(i),x,bb,minus(z,hh),minus(endS,z),y)
+    for i in range(1,N-1):
+        z=free(H(i,0)); put('L6',str(i),x,bb,minus(z,hh),minus(q0,z),y0)
+    for i in range(1,k+1):
+        z=free(G(i)); dz=z[0]-G(i)[0]; q=near(H(i,1),dz+hh[0]-C); put('W',str(i),minus(XX,z),minus(z,gg),bb,minus(q,hh),minus(Yh,q))
     return O
-KAP=.9
-def longs(XX,Yh,G1,Gk,H1,Hk):
-    """both sides long. G1/H1: cut with t nodes on R; Gk/Hk: base cuts for R2 or None: left cut leaving X' floor(.9t) nodes on R, right cut with t-floor(.9t)."""
-    O=[]; be=[atom(0,BS-1) for _ in (0,1)]
-    def one(tag,X,Y,g,h,G1,Gk,Hk):
-        z=near(G1,g[0]-C); m=minus(z,g); xp=minus(X,z); y=minus(Y,h)                                             # I  M<B<X'<Y
-        for t in (0,1):
-            for s in (0,1): O.append((f'I{tag}'+RO[t]+RO[s],[M27(m),xp[0]-13,y[0]-13,m[1-t]-2-(mu(m)+1),xp[t]-1-(mu(m)+1+bb[t]),y[1-s]-1-(be[s]+xp[s])]))
-        if Gk is not None:                                                                                       # R2 X'<M2<B<M1<Y
-            dz=atom(-6,0); z=near(Gk,dz); m1=minus(z,g); xp=minus(X,z); q=near(Hk,h[0]-C+dz); m2=minus(q,h); y=minus(Y,q)
-            for t in (0,1):
-                for l in (0,1): O.append((f'R{tag}'+RO[t]+RO[l],[M27(m1),M27(m2),xp[0]-13,y[0]-13,m1[1-t]-2-(mu(m1)+1),xp[t]-1-(mu(m1)+1+bb[t]+m2[t]),m2[l]-2-(mu(m2)+1),y[1-l]-1-(mu(m2)+1+bb[l]+m1[l])]))
-    one('',XX,Yh,gg,hh,G1,Gk[0],Hk[0]); one("'",Yh,XX,hh,gg,H1,Hk[1],Gk[1]); return O
+KAPS=(.98,.96,.95,.9,.8,.7,.6,.5,.4,.3)   # X' of R2 and W keeps floor(kappa t) nodes on R (long X); above .95 only if X_R >= t
+def longs(XX,Yh,G1,Gk,Gs,H1,Hk,Hs):
+    """both sides long. G1/H1: cut with t nodes on R. Gk[j]/Hk[j]: the cut that leaves the outer piece X' (Y') floor(kappa_j t) nodes on R, None if not offered; Gs[j]/Hs[j]: cut with t-floor(kappa_j t) nodes on R."""
+    O=[]; be=[atom(0,BS-1) for _ in (0,1)]; K=lambda lo,hi: atom(lo,hi)
+    def one(tag,X,Y,g,h,G1,Gk,Hs):
+        z=near(G1,g[0]-C); O.extend(('I'+tag+n[1:],c) for n,c in F['I'](minus(X,z),minus(z,g),bb,minus(Y,h),be,mu,K))
+        for j in range(len(KAPS) if Gk else 0):
+            if Gk[j] is None: continue
+            dz=atom(-6,0); z=near(Gk[j],dz); q=near(Hs[j],h[0]-C+dz)          # z moves out by -dz nodes, X' loses... the count t stays right through q
+            for f in ('R2','W'): O.extend((f[0]+tag+str(j)+n,c) for n,c in F[f](minus(X,z),minus(z,g),bb,minus(q,h),minus(Y,q),be,mu,K))
+    for tag,X,Y,g,h,A in (('',XX,Yh,gg,hh,H1),("'",Yh,XX,hh,gg,G1)):          # L0: M on the side of Y
+        q=near(A,h[0]-C); O.extend(('L'+tag+n[2:],c) for n,c in F['L0'](minus(X,g),bb,minus(q,h),minus(Y,q),be,mu,K))
+    one('',XX,Yh,gg,hh,G1,Gk,Hs); one("'",Yh,XX,hh,gg,H1,Hk,Gs); return O
 class Problem:
     def __init__(S,opts,hyps):
         S.O=opts; ks=set(['1'])
-        L=[low(x) for x in hyps]; S.opt=[[low(x) for x in l] for _,l in opts]
+        L=[holds(x) for x in hyps]; S.opt=[[fails(x) for x in l] for _,l in opts]
         V=set(); [V.update(a) for a,_ in L]; [V.update(a) for l in S.opt for a,_ in l]
         S.V=sorted(V,key=str)+['rho']; S.ix={v:i for i,v in enumerate(S.V)}
         def row(a): 
@@ -145,7 +117,7 @@ class Problem:
         y=np.maximum(0,-r.ineqlin.marginals); red=c+A.T@y                      # weak duality: any feasible point has rho >= red.x - y.B, with red.x >= 0 up to rounding
         lb=-(y@B)-abs(red[-1]); S.rc=max(S.rc,-red[:-1].min()); S.gap=max(S.gap,abs(r.fun-lb)); return min(r.fun,lb),r.x      # |rho| <= 1
     def run(S,tl=1e9):
-        eps=-.5*e
+        eps=1e-6
         st=[([],[])]; t0=time.time(); worst=9.
         while st:
             rows,rhs=st.pop(); v,x=S.lp(rows,rhs)
@@ -179,41 +151,43 @@ def short_problem(k):
     P=[ZERO]+[seenG[i] for i in sorted(seenG)]+[XX]
     for p,q in zip(P,P[1:]): h+=stretch(p,q)
     return Problem(O,h)
-def long_problem(cx,cy):
-    """cx=0: .95t<=X_R<=1.9t, cx=1: X_R>=1.9t; the same for Y"""
-    G1=(const(1),var('G1')); H1=(const(1),var('H1')); h=[]; fl=const(KAP)+atom(-1,0)
-    def side(P,A1,c,n):
-        ak=(P[0]-fl,var(n+'k')); s=(const(1)-fl,var(n+'s')); r=[2*P[0]+1-P[1],2*P[1]+1-P[0]]
-        if c==0: r+=[P[0]-const(.95),const(1.9)-P[0]]+stretch(ZERO,ak)+stretch(ak,P)+stretch(ZERO,s)+stretch(s,P)
-        else: r+=[P[0]-const(1.9)]+stretch(ZERO,s)+stretch(s,A1)+stretch(A1,P)
-        return r,(ak if c==0 else None),s
-    # with X_R<1.9t the cut at t need not exist on that side when X_R<t: layout I is offered only if its first condition can hold, so A1 is tied by stretch only where it exists (case split)
-    return G1,H1,side
-def run_long(cx,cy,sx,sy,tl):
-    G1,H1,side=long_problem(cx,cy); hx,Gk,Gs=side(XX,G1,cx,'G'); hy,Hk,Hs=side(Yh,H1,cy,'H'); h=hx+hy+[Rt-const(LAM)-1,XX[0]+XX[1]+Yh[0]+Yh[1]+2-const(NU)]
-    # sx: X_R>=t (then the cut at t exists) or X_R<=t (then layout I is not offered)
-    def tie(P,A1,s,ak,c,sg):
-        r=[]
-        if c: return r
-        if sg: r+=[P[0]-const(1)]+stretch(A1,P)+stretch(s,A1)+stretch(ak,A1)
-        else: r+=[const(1)-P[0]]
-        return r
-    h+=tie(XX,G1,Gs,Gk,cx,sx)+tie(Yh,H1,Hs,Hk,cy,sy)
-    O=longs(XX,Yh,G1,(Gk,Gs),H1,(Hs,Hk)); O=[o for o in O if not (o[0][0]=='I' and ((o[0][1]!="'" and not sx) or (o[0][1]=="'" and not sy)))]
-    O=[o for o in O if o is not None]; return Problem(O,h).run(tl=tl)
+def run_long(xl,xh,yl,yh,tl):
+    """both sides long: xl t <= X_R <= xh t, yl t <= Y_R <= yh t, all bounds at least .95; 99 = no upper bound. Bounds below 1 end at 1. Above 1 the cut with t nodes on R exists; below 1 it does not, and I (or L0) with M on that side is not offered."""
+    G1=(const(1),var('G1')); H1=(const(1),var('H1')); h=[Rt-const(LAM)-1,XX[0]+XX[1]+Yh[0]+Yh[1]+2-const(NU)]
+    def side(P,A1,lo,hi,n):
+        sg=lo>=1; r=[2*P[0]+1-P[1],2*P[1]+1-P[0],P[0]-const(lo)]+([const(hi)-P[0]] if hi<99 else []); ak=[]; s=[]
+        for j,kp in enumerate(KAPS): fl=const(kp)+atom(-1,0); s.append((const(1)-fl,var((n,'s',j)))); ak.append((P[0]-fl,var((n,'k',j))) if kp<=.95 or sg else None)
+        for ch in (s,ak):
+            c0=[ZERO]+[q for q in ch if q]+([A1] if sg and ch is s else [])+[P]
+            for p,q in zip(c0,c0[1:]): r+=stretch(p,q)
+        if sg:                                                              # the cut at t among the cuts X_R - kappa t: neighbours only
+            below=[j for j,kp in enumerate(KAPS) if hi<=1+kp]; above=[j for j,kp in enumerate(KAPS) if lo>=1+kp+1/T0]
+            if below: r+=stretch(ak[max(below)],A1)
+            if above: r+=stretch(A1,ak[min(above)])
+        return r,ak,s
+    hx,Gk,Gs=side(XX,G1,xl,xh,'G'); hy,Hk,Hs=side(Yh,H1,yl,yh,'H')
+    O=[o for o in longs(XX,Yh,G1,Gk,Gs,H1,Hk,Hs) if not (o[0][0]=='I' and (yl if o[0][1]=="'" else xl)<1) and not (o[0][0]=='L' and (xl if o[0][1]=="'" else yl)<1)]
+    return Problem(O,h+hx+hy).run(tl=tl)
+def split(j):
+    """halve the longer of the two ranges of a long case; an open range [a,99) with a < 4 is cut at a + 1; None if everything is short enough"""
+    xl,xh,yl,yh=j[1]; w=lambda l,h: h-l if h<99 else (5. if l<4 else 0.); wx,wy=w(xl,xh),w(yl,yh)
+    if max(wx,wy)<.03: return None
+    cut=lambda l,h: round((l+h)/2,6) if h<99 else l+1
+    if wx>=wy: c=cut(xl,xh); return [('long',(xl,c,yl,yh)),('long',(c,xh,yl,yh))]
+    c=cut(yl,yh); return [('long',(xl,xh,yl,c)),('long',(xl,xh,c,yh))]
 def setN(n):
     global N,d
     N=n; d=1.0/n
 def job(j):
     """one problem: ('long',case) or ('short',n,k): slab k/n <= X_R/t <= (k+1)/n on a grid of step t/n"""
     t=time.time(); tl=float(sys.argv[1])
-    if j[0]=='long': r=run_long(*j[1],tl)
+    if j[0]=='long': r=run_long(*j[1],min(tl,8))
     else: setN(j[1]); r=short_problem(j[2]).run(tl=tl)
     return j,r,round(time.time()-t,1)
 if __name__=="__main__":
     import concurrent.futures as cf
     nmax=int(sys.argv[2]); t0=time.time(); bad=lps=0; least=9e9; err=0.
-    todo=[('long',c) for c in [(0,0,1,1),(0,0,0,1),(0,0,1,0),(0,1,1,1),(0,1,0,1),(1,0,1,1),(1,0,1,0),(1,1,1,1)]]+[('short',20,k) for k in range(19)]
+    rg=[(.95,1.),(1.,1.9),(1.9,99)]; todo=[('long',a+b) for a in rg for b in rg if (a[0]>=1 or b[0]>=1)]+[('short',20,k) for k in range(19)]
     if len(sys.argv)>3: todo=[j for j in todo if j[0]==sys.argv[3]]
     with cf.ProcessPoolExecutor(int(os.environ.get('P','4'))) as p:
         run={p.submit(job,j) for j in todo}
@@ -223,5 +197,6 @@ if __name__=="__main__":
                 j,r,t=f.result()
                 if r[0]=='CLOSED': lps+=r[1]; least=min(least,r[4]); err=max(err,r[5]); print(j[0],j[1] if j[0]=='long' else 'X_R/t %.5f to %.5f'%(j[2]/j[1],(j[2]+1)/j[1]),r,t,'s',flush=True)
                 elif j[0]=='short' and 2*j[1]<=nmax: run|={p.submit(job,('short',2*j[1],2*j[2]+q)) for q in (0,1)}       # grid too coarse: halve the slab and the grid
+                elif j[0]=='long' and split(j): run|={p.submit(job,q) for q in split(j)}
                 else: bad+=1; print('OPEN',j,r,t,'s',flush=True)
     print('T0 %g NU %g LAM %g W %d BS %d: linear programs in closed trees %d, least closing value %g nodes, largest dual error %g, %s, %d s'%(T0,NU,LAM,W,BS,lps,least,err,'ALL CLOSED' if not bad else '%d OPEN'%bad,time.time()-t0))

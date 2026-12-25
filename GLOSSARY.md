@@ -1328,6 +1328,12 @@ A long piece may also stand between the left end and the short piece. With both 
 
 ![the long piece between the left end and the short piece with v](figures/inner_direct.png)
 
+There may also be a long piece on each side of the short piece. In the linear diagram below, the blue long piece lies further in than the short piece with v,
+and the brown one lies outermost. With this order added, an argument for every such caterpillar with 14,000 nodes or more is written out in
+[`INNER4.md`](src/catpos/INNER4.md) (**Conjecture**: no referee has read it yet).
+
+![one long piece on each side of the short piece with v](figures/inner_lift.png)
+
 *Room*: how far the tightest of the size conditions is from failing, as a part of the number of nodes. Room 0.0027 at 2,000 nodes is about 5 nodes.
 
 ## Status words
