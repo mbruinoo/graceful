@@ -175,6 +175,13 @@ third, one on the fourth (README §36).
 
 ![the word 0201](figures/gloss_word.png)
 
+## Bare run
+
+Spine nodes without a leaf that follow each other directly. The tree at the top has a bare run of 11 nodes. A bare run at an
+end of the tree is a *tail* ([`src/catpos/ALLCAT.md`](src/catpos/ALLCAT.md)).
+
+![a caterpillar with a bare run of 11 nodes](figures/allcat.png)
+
 ## T(a, b, L)
 
 The family of README §24 to §26: a middle node w joined to A (which has a leaves), to B (which has b leaves) and to a

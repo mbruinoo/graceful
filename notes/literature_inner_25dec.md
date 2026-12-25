@@ -133,3 +133,142 @@ complement and the reverse labelling): general and elementary. Its caterpillars 
 the same degree r ≥ 2, so only the comb (r = 3) and the path (r = 2) meet our class. It restates Rosa 1977: every
 vertex of a path can get 0 in an α-labelling except the centre of P₅. Item 3 of §5 is closed; the verdicts of §1
 are unchanged.
+
+## 8. Barrientos and Minion 2016 and 2020, read 25 Dec 2026
+
+**Result. No overlap with statements (1), (2), (4); for (3) only place 0, which is Rosa's and was already credited in §3. The verdicts of §1 are
+unchanged.** One thing gained: an open problem in the 2016 paper that statements (1) and (4) would settle in part (end of this section).
+Both papers were supplied by the author of this notebook and read in full from page images (9 and 6 pages), with every labelled figure
+rebuilt and checked by program; the transcriptions are in the author's "readable" folder under the names
+*Barrientos Minion 2016 - Constructing graceful graphs with caterpillars.md* and *Barrientos Minion 2020 - Folding trees gracefully.md*.
+**Seen.** Item 4 of §5 is closed except for the 2019 paper named in README §42.
+
+**A. Barrientos, Minion, *Constructing graceful graphs with caterpillars*, J. Algorithms Comput. 48 (2016) 117–125** (no DOI printed).
+A construction paper: a cycle together with a caterpillar, and a tree built from 2t caterpillars. Every result that says something about
+the label of a particular node:
+
+| Where | What it says | Class | Labels | Kind |
+|---|---|---|---|---|
+| Theorem 2.2, p. 119 (Rosa 1967) | "there exists an α-labeling of T" | every path and caterpillar | none prescribed | α |
+| remark and Figure 1, p. 119 | "the label 0 can be assigned to any of the four vertices highlighted": an end leaf and its neighbour, at each end of a longest path | every caterpillar | 0 only | α |
+| definition of the families 𝒢_i, pp. 120–121 | the node "labeled a − m − 1 is adjacent to a leaf" (for cycles C_{4m−1}, C_{4m}); the nodes labelled a − m and a − 2 (for C_{4m+1}, C_{4m+2}) | caterpillars, **with Rosa's labelling fixed** | a condition on the tree, not a result that a node can be moved to a label | α |
+| proof of Theorem 4.1, p. 122 | with 0 on one end u_i of a longest path, the glued node x_i "has label \|A\| − 1" and its pendant neighbour n + \|A\| | caterpillars glued from two with \|A\| = \|B\| + 1 and both ends in A | forced by Rosa's zigzag: the far end of the first half sits on the last place of its side | α |
+
+Nothing else. No node is moved off the zigzag anywhere in the paper.
+
+**B. Barrientos, Minion, *Folding trees gracefully*, AKCE Int. J. Graphs Comb. 17:3 (2020) 796–800,
+[doi:10.1016/j.akcej.2019.10.001](https://doi.org/10.1016/j.akcej.2019.10.001)** (open access). Gluing copies of an α-tree along whole runs
+of equal labels (Theorems 1 to 3, Proposition 1), then one family of trees (Proposition 2: four caterpillars of the same size joined to a
+centre).
+
+| Where | What it says | Class | Labels | Kind |
+|---|---|---|---|---|
+| p. 796 | if 0 is in A "then its boundary value is λ = a − 1" | every α-tree | bookkeeping | α |
+| proof of Theorem 3, p. 798 | analogous trees have α-labellings with 0 in A and in A′ | α-trees with classes of the same sizes | the **side** of 0, no node | α |
+| proof of Proposition 2, p. 799 | for a node v_i of eccentricity 2k in the larger class (an end leaf, or the neighbour of an end leaf) there is an α-labelling with "f_i(v_i) = 2m", the largest label; credited to Rosa | caterpillars of size 2m with \|A\| = m = \|B\| − 1 and diameter 2k or 2k + 1 | the largest label (place 0 after the complement) | α |
+| same proof | the star K_{1,t} with 0 at its centre | stars | 0 | α |
+| remark, p. 800 | the caterpillars "can be replaced by α-trees for which there exist α-labelings that place the label 0 on vertices u_i satisfying the same conditions" | any α-tree | 0 at an end-like node, as a hypothesis | α |
+
+**Verdict per statement, both papers together.**
+
+| Statement | Verdict | Why |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place | **Not found in these papers** | only the label 0 (or the largest label), and only for the four end nodes of Rosa's zigzag |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found in these papers** | the proof of Theorem 4.1 (2016) uses one pair only: one end on 0, the other end on the last place of its side, as the zigzag forces |
+| (3) last spine node on every place of its side | **Partly known: place 0 only** (2016 p. 119; 2020 p. 799), which is Rosa 1967, as recorded in §3 | no other place of an end node appears |
+| (4) every node, every place, n ≥ 16 with the balance condition | **Not found in these papers** | as (1) |
+
+Neither paper has a result on an inner node of a caterpillar, a result on a place other than the first or last of a side, or a class of
+caterpillars defined by leaves per spine node. Neither states a conjecture about which nodes can get which labels.
+
+**Open questions in these papers that our statements touch.**
+
+1. *2016, p. 122:* "it is an open problem to determine the gracefulness of C_r ∪ G_n for all the caterpillars that are not in these
+   families." The proof of their Theorem 3.1 uses Rosa's labelling only through one fact: the smaller tree G − v (v a leaf at u) has an
+   α-labelling in which u is on place a − m − 1 of the small side, a the size of that side. With any such α-labelling the same
+   construction goes through. So statements (1) and (4), applied to G − v, would give: **for a caterpillar G of our class with a leaf v at
+   a spine node u such that G − v is still in the class and large enough, and every m from 1 to a − 1, the union C_{4m−1} ∪ G is graceful and
+   C_{4m} ∪ G has an α-labelling** (the parity exception aside), with no condition on where the leaf is. **Status: Conjecture** in the sense of this
+   notebook: a half-page derivation by one writer, not refereed, no program run. What was checked by program is only their own theorem:
+   27,320 random Rosa-labelled caterpillars meeting their hypothesis, 0 failures, with the boundary value corrected to 2m + a − 1
+   (the paper prints 2m + a − 2). For cycles C_{4m+1} and C_{4m+2} their construction needs two nodes on two prescribed places at once
+   (a − m and a − 2), which our statements do not give.
+2. *2020, p. 800:* "Is it possible to extend this result to trees T such that T – r result in any number of caterpillars of equal size and
+   similar diameters?" Not answered by our statements. Their proof for four caterpillars needs each caterpillar's attaching node on the
+   first or last place of its side, which Rosa already gives; the obstacle for more caterpillars is fitting the label blocks together, not
+   placing a node. Statements (2) and (3) widen the choice of attaching node and place and could be tried on it; nothing was tried.
+
+**Misprints found while reading** (details in the transcriptions): 2016, the missing labels of the cycle for m ≡ 2 (mod 4) should be
+(3m + 2)/4 and m; λ = 2m + a − 2 should be 2m + a − 1; Figure 2 prints the label 12 twice and its caterpillar is not in the family it
+illustrates. 2020, the boundary value in Theorem 1 should be m⌊t/2⌋ + λ; Figure 2 prints 43 for 48; the parameters given for Figure 4
+are those of Figure 5.
+
+## 9. McGill and Ollis 2019, read 25 Dec 2026
+
+**Result. No overlap with statements (1) to (4). On which end labels a path can have, the paper proves nothing of its own and points to
+Abrham and Kotzig 1990; the verdicts of §1 are unchanged.** One thing gained for the method: a finite-state description of the
+α-labellings of a path with a given end label (their "type digraph"), which is the nearest thing in the literature to a transfer matrix
+for end labels and is stated for paths only.
+McGill, Ollis, *On the asymptotic growth of bipartite graceful permutations*, Discrete Math. 342 (2019) 793–799,
+[doi:10.1016/j.disc.2018.10.046](https://doi.org/10.1016/j.disc.2018.10.046). Supplied by the author of this notebook and read in full from
+page images (7 pages); the transcription is in the author's "readable" folder under the name
+*McGill Ollis 2019 - On the asymptotic growth of bipartite graceful permutations.md*. **Seen.** Item 5 of §5 is closed.
+
+**What the paper is.** A counting paper. A *bipartite graceful permutation* is an α-labelling of the path on n nodes read along the
+path; B(n; a) is the number of them whose first node has the label a ("α-labelings of paths with n vertices that have a as a pendant
+label", abstract), B(n; a, b) the number with first label a and last label b. Main result, Theorem 3.3, p. 796 with Table 1, p. 797: for
+each a ≤ 14, B(n; a) = Θ(λⁿ) with λ from 1.395 (a = 1) to 3.461 (a = 14); computer-assisted ("obtained by computation, as are all future
+graphs/matrices", p. 796). The rest is applications (Theorems 3.4, 4.1 to 4.3).
+
+**Everything it says about which end labels occur.**
+
+| Where | What it says | Kind |
+|---|---|---|
+| Theorem 2.2, p. 795, credited to Abrham and Kotzig 1990 | "B(n; 0) = 1": with 0 at an end the α-labelling is the zigzag 0, n − 1, 1, n − 2, … (and also G(n; 0) = 1) | proved in four lines |
+| Theorem 3.3, p. 796 | B(n; a) = Θ(λⁿ) for each fixed a from 1 to 14, so for these a and all large n the label a occurs at an end. Existence for all large n is implicit only; no threshold, no statement for a growing with n, and the Θ cannot be literal for every n (next row) | computer-assisted |
+| p. 796, one sentence | the two-way count of the sum of the edge lengths "was used [1] to give constraints on the possible endpoints of a bipartite graceful permutation" | a pointer to Abrham and Kotzig 1990; the constraints are not stated |
+| Lemma 1.2, p. 794 (from Adamaszek 2006 and Aldred, Širáň, Širáň 2003) | uses B(2m; a, a + m) only: for 2m nodes the two end labels a and a + m | the forced pair is used, not stated as a fact |
+
+Nothing else: no theorem on the set of possible end labels, nothing on both ends beyond the pair (a, a + m), nothing on an inner node,
+nothing on any tree other than a path. The exceptions are not mentioned: by our own count (below) B(n; a) = 0 when n = 4a + 1, so
+B(5; 1) = 0, B(9; 2) = 0, and so on.
+
+**Our own enumeration, made while checking the transcription** (`bf.cpp` in the scratch directory of this unit; plain backtracking; not
+committed). **Observation**, all 178 pairs with 2 ≤ n ≤ 19, 0 ≤ a ≤ 14 (n = 19 to a = 13): the first label decides the last. For n = 2s
+the other end has a + s (or a − s); for n = 2s + 1 it has s − a when a ≤ s is in the class of s + 1 nodes (or 3s − a from the other
+side), and there is no α-labelling at all when 2a = s. In places within the class this is exactly the statement of §3: end places c and
+s − 1 − c for 2s nodes, c and s − c with 2c ≠ s for 2s + 1 nodes. So the Kotzig 1973 / Abrham 1993 credit in §3 stands, and
+**Abrham and Kotzig, Congr. Numer. 72 (1990) 163–174, should be added to it as the source this paper names for the end constraints**
+(cited by McGill and Ollis, not seen; it is in item 2 of §5).
+
+**The structural lemma, and whether it would carry to caterpillars.** Theorem 3.2, p. 795: "The type of N uniquely determines the types
+of the children of N." The set-up (pp. 794–796): build the labelling by placing the edge lengths n − 1, n − 2, … in turn, with n left as
+a variable, so that every label is "small" (i) or "large" (n − i); a state is a set of pieces of path. Its *type* records the fixed end
+label, the two end labels of every other piece measured from the free end y of the piece that holds a, and the positions of the unused
+labels below the largest small label used and above the smallest large label used. The proof that this is enough computes the sum of the
+lengths placed so far in two ways; because inner nodes of a piece count twice and end nodes once, y comes out linear in the step number.
+The types then form a digraph whose adjacency matrix counts the labellings (10 types for a = 1, 1,109,978 for a = 14); finiteness is
+found by computation for a ≤ 14 and "possibly always".
+* *For caterpillars:* not in the paper. The idea of placing lengths longest first with n as a variable and keeping only the pattern of
+  unused labels near the two fronts is the same as our growth placements and runs (README §9–11), there used for counting. The two-way
+  sum would need each node counted with its number of edges, which for a caterpillar with a fixed periodic pattern of leaves is still
+  linear in the step; for a general caterpillar the state would also have to carry which spine node is where. **Conjecture** at most:
+  nothing was tried.
+* *For statement (2):* the method fixes one end label and counts; the other end is whatever the count leaves, and on a path it is
+  forced. It gives no handle on a free range for the second end.
+
+**Verdict per statement.**
+
+| Statement | Verdict | Why |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place | **Not found in this paper** | paths only, ends only |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found in this paper** | for paths it only uses the forced pair (a, a + m), which is the known result of §3 |
+| (3) last spine node on every place of its side | **Not found in this paper**; for the end of a *path* **partly known** here in a weaker form: each fixed label a ≤ 14 occurs at an end for all large n, with counts | paths are outside our class from 16 nodes on; Kotzig 1973, Theorem 4 already gives every place |
+| (4) every node, every place, n ≥ 16 with the balance condition | **Not found in this paper** | as (1) |
+| path end labels (the credits in §3) | **Known, and not from this paper**: it cites Abrham and Kotzig 1990 for the constraints and for B(n; 0) = 1 | add that paper to the credit; Cattell 2007 is not cited by it |
+
+**Checks made on the paper** (details in the transcription): the printed 10 × 10 matrix for a = 1 has the printed characteristic
+equation and largest eigenvalue 1.39534; the sum of the last two entries of its p-th power applied to the first unit vector equals our
+B(p + 2; 1) for p = 1 to 17 (the paper says "length n" for the n-th power: off by 2, harmless). Table 1 for a ≥ 2 was not recomputed.
+Misprints: the type of the starting node on p. 797 should have −a for "1 − a"; on p. 796 the signs of |P| and |Q| in m₁ and m₂ are
+exchanged; on p. 798 G(n − a − 2; a) should be G(n − a − 1; a).
