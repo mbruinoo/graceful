@@ -1,6 +1,6 @@
 # Referee A: every place of every node, one side up to two ahead (Theorem U₂)
 
-**Verdict: @@VERDICT@@**
+**Verdict: stands. No gap, no counterexample, no repair needed**
 
 | Item | Verdict |
 |---|---|
@@ -62,16 +62,53 @@ I re-derived the four tables of misses, the four kills and (F), the "Room" count
 * [`dir.cpp`](surplus2_A/dir.cpp), 31 to 40 nodes, all words: every cut, both orders of the pieces, exact places for pieces to 30 nodes; the rest by search. **Neither Lemma 1 nor Lemma 2 is used.**
 * 41 to 64 nodes: [`sweep.cpp`](surplus2_A/sweep.cpp) lists the words that have a node without a cut by U1 to U5 into good pieces (Lemma 1 is used here), and `dir.cpp` settles every demand of every node of these words. Control: at 36 and 38 nodes the list is the same as the one found by going through every word, node and cut ([`brute.cpp`](surplus2_A/brute.cpp)).
 
-@@TABLE@@
+| nodes | words gone through whole | pairs of word and node in them | demands left after joins, met by search | open |
+|---|---|---|---|---|
+| 31 | all 49,020 | 1,519,620 | 2,180,640 | 0 (3 by `perm.cpp`) |
+| 32 | all 70,942 | 2,270,144 | 1,855,520 | 0 |
+| 33 | all 102,404 | 3,379,332 | 1,542,934 | 0 |
+| 34 | all 147,931 | 5,029,654 | 1,021,144 | 0 |
+| 35 | all 213,396 | 7,468,860 | 681,346 | 0 |
+| 36 | all 307,777 | 11,079,972 | 451,378 | 0 |
+| 37 | all 443,687 | 16,416,419 | 307,614 | 0 |
+| 38 | all 639,075 | 24,284,850 | 236,102 | 0 |
+| 39 | all 920,548 | 35,901,372 | 160,744 | 0 |
+| 40 | all 1,324,452 | 52,978,080 | 119,856 | 0 |
+| 41 | 645,879 | 26,481,039 | 70,404 | 0 |
+| 42 | 450,671 | 18,928,182 | 53,818 | 0 |
+| 43 | 275,239 | 11,835,277 | 26,984 | 0 |
+| 44 | 255,447 | 11,239,668 | 10,776 | 0 |
+| 45 | 256,657 | 11,549,565 | 3,380 | 0 |
+| 46 | 300,511 | 13,823,506 | 208 | 0 |
+| 47 | 317,766 | 14,935,002 | 58 | 0 |
+| 48 | 277,495 | 13,319,760 | 1,044 | 0 |
+| 49 | 249,694 | 12,235,006 | 228 | 0 |
+| 50 | 209,234 | 10,461,700 | 79,606 | 0 |
+| 51 | 174,071 | 8,877,621 | 145,124 | 0 |
+| 52 | 157,717 | 8,201,284 | 319,096 | 0 |
+| 53 | 144,649 | 7,666,397 | 944,474 | 0 |
+| 54 | 178,757 | 9,652,878 | 623,968 | 0 |
+| 55 | 169,750 | 9,336,250 | 1,556,662 | 0 |
+| 56 | 160,284 | 8,975,904 | 2,591,076 | 0 |
+| 57 | 135,617 | 7,730,169 | 3,935,210 | 0 |
+| 58 | 103,319 | 5,992,502 | 1,936,420 | 0 |
+| 59 | 74,659 | 4,404,881 | 523,000 | 0 |
+| 60 | 46,522 | 2,791,320 | 6,988 | 0 |
+| 61 | 19,548 | 1,192,428 | 156 | 0 |
+| 62 | 4,073 | 252,526 | 276 | 0 |
+| 63 | 10 | 630 | 0 | 0 |
+| 64 | 3 | 192 | 0 | 0 |
+
+31 to 40 nodes: all words of the class. 41 to 64 nodes: the words with at least one node without a good cut; every node of these words is gone through, not only that one. Labellings of long words are searched in two steps from 57 nodes on: only the piece of 16 to 48 nodes that holds v is searched, the other piece answers from the table, and the whole tree is the fallback (never needed).
 
 At 31 nodes three demands of one word, 0 0 1 0 1 … 0 1, stayed open in the normal search. [`perm.cpp`](surplus2_A/perm.cpp) meets them (places of the smaller side first, then the sums); the labellings are in [`settled31.txt`](surplus2_A/settled31.txt). One of them is, read backwards, the hardest demand of the earlier [referee A](wide_A.md) (§4 there).
-The demand numbers agree with the writer's where I compared them: at 33 nodes 837,336,622, his 837,336,694 less the 72 excluded. (My count at 31 and 32 nodes is too high: it counts demands at the two ends four times. This does not touch the result.)
+The demand numbers agree where I compared them: at 33 nodes 837,336,622, the writer's 837,336,694 less the 72 excluded. (My count at 31 and 32 nodes is too high: it counts demands at the two ends four times. This does not touch the result.)
 
 ## 5. 65 to 97 nodes
 
-By §3 every pair has a cut with |R_x − R_y| ≤ 5. If both pieces have 31 nodes or more, nothing is left to do. Otherwise one piece has at most 30 nodes; read so that it is the left one. `sweep.cpp` goes through all these pairs, with my own list of open demands. **0 pairs left at every size from 65 to 97.** @@FULL@@
+By §3 every pair has a cut with |R_x − R_y| ≤ 5. If both pieces have 31 nodes or more, nothing is left to do. Otherwise one piece has at most 30 nodes; read so that it is the left one. `sweep.cpp` goes through all these pairs, with my own list of open demands. **0 pairs left at every size from 65 to 97.** (These runs rest on §3. A run at 65 nodes without that shortcut was stopped by its time limit and says nothing.)
 
-*The writer's word at 65 nodes.* He lists 0 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 1 0 1 … 1 0 1 as having a node (the last spine node) without a cut. It has one: 27 | 38 nodes, miss 3. His `cuts.cpp` treats an end spine node *with* a leaf as tight, which the table of shapes does not ask. That is on the safe side, so nothing is wrong. My joins meet all 32,860 demands of this word without a search.
+*The writer's word at 65 nodes.* The writer lists 0 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 1 0 1 … 1 0 1 as having a node (the last spine node) without a cut. It has one: 27 | 38 nodes, miss 3. The writer's `cuts.cpp` treats an end spine node *with* a leaf as tight, which the table of shapes does not ask. That is on the safe side, so nothing is wrong. My joins meet all 32,860 demands of this word without a search.
 
 ## 6. Whole labellings, and sizes above 64
 
@@ -83,7 +120,15 @@ By §3 every pair has a cut with |R_x − R_y| ≤ 5. If both pieces have 31 nod
 
 [`lead.cpp`](surplus2_A/lead.cpp): all words without 0 0 0 that are *outside* U₂, every allowed demand, by search only.
 
-@@LEAD@@
+| nodes | words | allowed demands | open |
+|---|---|---|---|
+| 24 | 146 | 614,564 | 8 |
+| 26 | 443 | 2,203,500 | 0 |
+| 28 | 1,275 | 7,398,452 | 0 |
+| 30 | 3,523 | 23,589,952 | 0 |
+| 31 | 5,697 | 40,811,760 | 0 |
+
+The 8 at 24 nodes belong to 4 words (v = the spine node at step 14, counted from 0; places 4 and 6). `perm.cpp` did not meet them in 12 seconds each either; whether they can be met is not settled. The search says nothing about impossible demands.
 
 **Observation** (these sizes only). The surplus condition seems to belong to the proof, not to the truth, and that now holds for the full list of demands, not only for places (compare [`wide_A.md`](wide_A.md) §6). So a proof for surplus 3 or more should not look for a stronger demand but for a better cut: `win.cpp` with surplus 3 leaves 900,890 of 13,550,402,460 states without one.
 
