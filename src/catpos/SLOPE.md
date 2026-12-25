@@ -75,7 +75,7 @@ All sums are 128-bit sets, or 64-bit sets in a type that refuses words above 62 
 | tables | against complete search at 2 to 14 nodes | 18,220 pairs: 0 wrong, 2 missing (harmless) |
 | 17 to 32 nodes, p ≤ 1, q ≥ 4, every word | tables, the rest searched (`patch`) | 0 open |
 | 33 to 38, p ≤ 1, q ≥ 4, every word | one cut; what is left is listed and labelled | 3,274,194 labelled, 0 open |
-| 39 to 84, p ≤ 1, q ≥ μ(n), every word | the same | **running**: 42, 45, 46, 48, 49, 52, 53 nodes done (2,802,675 labelled, 0 open); 57, 61 and 83 not finished |
+| 39 to 84, p ≤ 1, q ≥ μ(n), every word | the same | **running**: 42, 45, 46, 48, 49, 52, 53 nodes done (2,802,655 labelled, 0 open); 57, 61 and 83 not finished |
 | words that are not free, 33 to 107; kinds C, Z, E, 27 to 107 | joins inside the class, or one cut ([`rest.cpp`](slope/rest.cpp)) | 14,074 allowed demands above 32 nodes or of kinds C, Z, E; 12 left, all labelled |
 | Tail Lemma | [`tails.cpp`](slope/tails.cpp) | 13,305,134 allowed demands, 0 open |
 
