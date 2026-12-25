@@ -7,7 +7,7 @@
 
 *Then for every node v and every place t of the side of v there is an α-labelling of T with v on place t, with one exception: if v is the only node of T with exactly two neighbours, v takes exactly the places 0, 2, 4, … of its side.*
 
-**Status (24 Dec 2026): Conjecture.** The argument is written for all sizes and the computed part has nothing open (§3). Missing before the word Proved: a second set of programs, and the two readers.
+**Status (25 Dec 2026): Proved**, with a computer-checked base: referee A attacked it ([report](../../tools/meet/referee/surplus2_A.md): stands, no repair) and reader B wrote the proof of record, whose check passes ([`surplus2_25dec.md`](../../notes/proofs/surplus2_25dec.md)). This file is the writer's working text; cite the proof of record. *(Status line updated by the helm.)*
 
 It widens [Theorem U](../../notes/proofs/wide_24dec.md) (**Proved**), where the 2 is a 1. So every node of such a tree can get the number 0 in a graceful labelling, and any two such trees, joined by an edge between any two of their nodes, have an α-labelling (same proofs as Corollaries 1 and 2 there).
 
