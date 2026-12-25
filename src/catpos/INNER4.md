@@ -155,9 +155,19 @@ By symmetry let X̂ have at most as many nodes on R as Ŷ. Write x̂ = X̂_R.
 
 | t from | to | n ≥ ν t used, ν = 14,000/(upper end) | linear programs | least closing value (nodes) |
 |---|---|---|---|---|
-@@CHAIN@@
+| 900 | 1,000 | 14 | 209 | 3.7 |
+| 1,000 | 1,500 | 9.333 | 1,049 | 0.41 |
+| 1,500 | 2,000 | 7 | 8,782 | 0.061 |
+| 2,000 | 2,200 | 6.363 | 10,106 | 1.2 |
+| 2,200 | 2,500 | 5.6 | 24,632 | 0.072 |
+| 2,500 | 2,800 | 5 | 54,032 | 0.023 |
+| 2,800 | 3,100 | 4.516 | 93,069 | 0.0093 |
+| 3,100 | 3,400 | 4.117 | 187,855 | 0.016 |
+| 3,400 | 3,700 | 3.783 | 78,135 | 0.0095 |
+| 3,700 | 4,000 | 3.5 | 42,098 | 0.015 |
+| 4,000 | no end | none | 69,890 | 0.0044 |
 
-All closed. *Rounding:* the bound at each leaf is recomputed from the dual solution. A branch without any solution is not taken on the solver's word either: the same is done for the least amount by which the hypotheses would have to be relaxed (at least @@SLACK@@ nodes everywhere). The largest dual error seen is about @@ERR@@ in units of t, against a closing threshold of 10⁻⁶.
+All closed. *Rounding:* the bound at each leaf is recomputed from the dual solution. A branch without any solution is not taken on the solver's word either: the same is done for the least amount by which the hypotheses would have to be relaxed (at least 0.5 nodes everywhere). The largest dual error seen is about 10⁻¹⁴ in units of t, against a closing threshold of 10⁻⁶. The closing values in the table are small because the search stops at a branch as soon as its value is positive; they are not the room of the best layout.
 
 *The tight spot* is x̂ between 0.10 t and 0.17 t with t near R/2, the corner referee A described. For t ≥ 4,000 no condition on n is needed at all.
 
@@ -205,7 +215,7 @@ The words come from families written anew after referee A's description ([`pairs
 * A first count treated "demand exactly at the far end" as fine and showed room 0.24 at |X̂| = t. That was a slip.
 * **Four slips of my own, found on re-reading the size program and corrected before this page was finished.** (1) In I, R2 and W the nodes of B (and of M₂ in R2) were counted on the wrong side; the table of §2 had the same slip, the follower of §7 did not. (2) L1, L2 and L4 compared X with one side of B only, and the wrong one. (3) L6 had no condition on X, though Lemma 1 is used there. (4) The roundings in the hypotheses were taken at their worst instead of their best value. The corrected version did **not** close with the old options when both sides are long: near x̂ = 1.79 t neither I nor R2 with X′ at 0.9 t has room. W, L0 and more places for the cut close it. Since then the conditions stand in one file with a test of their own.
 * **Rounding.** With "Sizes" only between neighbouring cuts of the grid, one node is lost at each of some hundred cuts, and t below about 6,000 would need n ≥ 5 t. Tying the named cuts directly removes this and makes the programs small; it is what keeps the number at 14,000 after the corrections.
-* A search with a coarse grid (cuts at t/20) fails for x̂/t from 0.05 to 0.25; the grid has to go to t/@@GRID@@ there. That is the grid, not the mathematics.
+* A search with a coarse grid (cuts at t/20) fails for small and middle x̂/t; the grid has to go to t/160 in places. That is the grid, not the mathematics.
 
 ## 10. What is not done
 
@@ -220,7 +230,7 @@ The words come from families written anew after referee A's description ([`pairs
 ```sh
 pip install scipy matplotlib
 sh src/catpos/inner4/run.sh /tmp/inner4        # everything on this page but the certificate for t >= 2,500; about 6 minutes on 4 processors
-LAST=1 sh src/catpos/inner4/chain.sh 14000 /tmp/inner4/n14 900 1000 1500 2000 2200 2500 2800 3100 3400 3700 4000     # the table of section 5; about @@MIN@@ minutes
+LAST=1 sh src/catpos/inner4/chain.sh 14000 /tmp/inner4/n14 900 1000 1500 2000 2200 2500 2800 3100 3400 3700 4000     # the table of section 5; about 20 minutes
 python3 src/figs/inner_lift.py                 # the picture
 ```
 
