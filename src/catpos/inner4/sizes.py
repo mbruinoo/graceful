@@ -2,13 +2,16 @@
 All quantities are divided by t. A term that is only bounded (a node count of B, a rounding, a place 0 or 1) is an ATOM with a stated range, counted in nodes;
 it enters with weight e = 1/t. The constraints and the conditions get easier as e falls, so a certificate at e = 1/T0 serves every t >= T0 (text, section 5).
 Certificate: depth-first search. At a node the linear program asks for the least rho such that every condition list met so far has a condition with value <= rho.
-If rho > 0 the node is closed. Otherwise the list with the best value at the LP solution is added, one child for each condition that may fail."""
+Every condition is an inequality "whole number >= 0", and the value used here is a lower bound for that number, so a condition that fails has value <= -1 node = -1/t.
+A node is closed if rho > -1/2 node, half a node away from what is needed; the solver works to 1e-7. The bound is recomputed from the dual solution (class Problem, lp). Otherwise the list with the best value at the LP solution is added, one child for each condition that may fail."""
 import sys,os,time
 import numpy as np
 from scipy.optimize import linprog
 N=int(os.environ.get('N','40')); d=1.0/N; T0=float(os.environ.get('T0','4000')); e=1/T0
-W=int(os.environ.get('W','18')); BS=int(os.environ.get('BS','26'))   # Lemma 1: at most W steps of B on each side of v's step; at most BS nodes of B on each side of the tree
+W=int(os.environ.get('W','18')); BS=int(os.environ.get('BS','29'))   # Lemma 1: at most W steps of B on each side of v's step; at most BS nodes of B on each side of the tree
 SL=0.26
+NU=float(os.environ.get('NU','3'))     # hypothesis n >= NU t (n > 3t always, so NU = 3 is no restriction)
+LAM=float(os.environ.get('LAM','2'))   # hypothesis R >= LAM t + 1 (LAM = 2 is no restriction: t <= (R-1)/2)
 RNG={}                                   # atom -> (lo,hi)
 class E:                                 # linear expression: LP variables (tuples/strings), '1' constant, atoms in RNG
     __slots__=('v',)
@@ -133,14 +136,16 @@ class Problem:
         S.A=np.array([-row(a) for a,_ in L]); S.B=np.array([c for _,c in L]); S.C=[(np.array([row(a) for a,_ in l]),np.array([c for _,c in l])) for l in S.opt]
         # all conditions stacked, for speed
         S.big=np.vstack([c[0] for c in S.C]); S.bc=np.concatenate([c[1] for c in S.C]); S.st=np.cumsum([0]+[len(c[1]) for c in S.C])[:-1]
-        S.nl=S.lv=0; S.used={}; S.cert=[]
+        S.nl=S.lv=0; S.rc=S.gap=0.; S.used={}; S.cert=[]
     def lp(S,rows,rhs):
         S.nl+=1; c=np.zeros(len(S.V)); c[-1]=1; A=np.vstack([S.A]+rows) if rows else S.A; B=np.concatenate([S.B,rhs]) if rows else S.B
         r=linprog(c,A_ub=A,b_ub=B,bounds=[(0,None)]*(len(S.V)-1)+[(-1,1)],method='highs')
         if r.status==2: return 9.,None
         assert r.status==0,r.message
-        return r.fun,r.x
-    def run(S,eps=1e-6,tl=1e9):
+        y=np.maximum(0,-r.ineqlin.marginals); red=c+A.T@y                      # weak duality: any feasible point has rho >= red.x - y.B, with red.x >= 0 up to rounding
+        lb=-(y@B)-abs(red[-1]); S.rc=max(S.rc,-red[:-1].min()); S.gap=max(S.gap,abs(r.fun-lb)); return min(r.fun,lb),r.x      # |rho| <= 1
+    def run(S,tl=1e9):
+        eps=-.5*e
         st=[([],[])]; t0=time.time(); worst=9.
         while st:
             rows,rhs=st.pop(); v,x=S.lp(rows,rhs)
@@ -151,7 +156,7 @@ class Problem:
             S.used[S.O[j][0]]=S.used.get(S.O[j][0],0)+1; M,c=S.C[j]
             for i in range(len(c)):
                 r=M[i].copy(); r[-1]-=1; st.append((rows+[r[None,:]],rhs+[-c[i]]))
-        return ('CLOSED',S.nl,S.lv,len(S.used),round(worst,5))
+        return ('CLOSED',S.nl,S.lv,len(S.used),float('%.2g'%(worst/e)),float('%.1g'%max(S.rc,S.gap)))
 def stretch(p,q): # nodes between two cuts: o<=2r+1, r<=2o+1
     r,o=q[0]-p[0],q[1]-p[1]; return [2*r+1-o,2*o+1-r]
 XX=(var('XR'),var('XO')); Rt=var('Rt'); Yh=(Rt-XX[0]-1,var('YO')); ZERO=(E(),E())
@@ -165,12 +170,12 @@ def short_problem(k):
         if i not in seenG: seenG[i]=(const(i*d)+atom(-1,0),var(('G',i)))
         return seenG[i]
     O=shorts(k,H,G,XX,Yh); lo,hi=k*d,(k+1)*d; mid=lo+d/2
-    h=[XX[0]-const(lo),const(hi)-XX[0],2*XX[0]+1-XX[1],2*XX[1]+1-XX[0],Rt-const(2)-1]
+    h=[XX[0]-const(lo),const(hi)-XX[0],2*XX[0]+1-XX[1],2*XX[1]+1-XX[0],Rt-const(LAM)-1,XX[0]+XX[1]+Yh[0]+Yh[1]+2-const(NU)]
     P=[ZERO]+[seenH[q] for q in sorted(seenH,key=lambda q:q[0]*d+(1-mid if q[1] else 0))]
     for p,q in zip(P,P[1:]): h+=stretch(p,q)
     for q in sorted(seenH):
         pos=q[0]*d+((1-lo) if q[1] else 0)
-        if pos<=2-(lo if q[1] else hi)+1e-9: h+=stretch(seenH[q],Yh)
+        if pos<=LAM-(lo if q[1] else hi)+1e-9: h+=stretch(seenH[q],Yh)
     P=[ZERO]+[seenG[i] for i in sorted(seenG)]+[XX]
     for p,q in zip(P,P[1:]): h+=stretch(p,q)
     return Problem(O,h)
@@ -185,7 +190,7 @@ def long_problem(cx,cy):
     # with X_R<1.9t the cut at t need not exist on that side when X_R<t: layout I is offered only if its first condition can hold, so A1 is tied by stretch only where it exists (case split)
     return G1,H1,side
 def run_long(cx,cy,sx,sy,tl):
-    G1,H1,side=long_problem(cx,cy); hx,Gk,Gs=side(XX,G1,cx,'G'); hy,Hk,Hs=side(Yh,H1,cy,'H'); h=hx+hy+[Rt-const(2)-1]
+    G1,H1,side=long_problem(cx,cy); hx,Gk,Gs=side(XX,G1,cx,'G'); hy,Hk,Hs=side(Yh,H1,cy,'H'); h=hx+hy+[Rt-const(LAM)-1,XX[0]+XX[1]+Yh[0]+Yh[1]+2-const(NU)]
     # sx: X_R>=t (then the cut at t exists) or X_R<=t (then layout I is not offered)
     def tie(P,A1,s,ak,c,sg):
         r=[]
@@ -199,23 +204,24 @@ def run_long(cx,cy,sx,sy,tl):
 def setN(n):
     global N,d
     N=n; d=1.0/n
-def short_slab(n,k,tl,nmax,out):
-    """slab k/n <= X_R/t <= (k+1)/n; if the grid is too coarse, halve the slab and the grid"""
-    setN(n); t=time.time(); r=short_problem(k).run(tl=tl)
-    if r[0]!='CLOSED' and 2*n<=nmax: return short_slab(2*n,2*k,tl,nmax,out)&short_slab(2*n,2*k+1,tl,nmax,out)
-    out.append((n,k,r,round(time.time()-t,1))); return r[0]=='CLOSED'
+def job(j):
+    """one problem: ('long',case) or ('short',n,k): slab k/n <= X_R/t <= (k+1)/n on a grid of step t/n"""
+    t=time.time(); tl=float(sys.argv[1])
+    if j[0]=='long': r=run_long(*j[1],tl)
+    else: setN(j[1]); r=short_problem(j[2]).run(tl=tl)
+    return j,r,round(time.time()-t,1)
 if __name__=="__main__":
-    import multiprocessing as mp
-    tl=float(sys.argv[1]); nmax=int(sys.argv[2]); n0=20; jobs=[('long',c) for c in [(0,0,1,1),(0,0,0,1),(0,0,1,0),(0,1,1,1),(0,1,0,1),(1,0,1,1),(1,0,1,0),(1,1,1,1)]]+[('short',k) for k in (2,3,4,1,5,6,7,8,9,10,0)+tuple(range(11,19))]
-    if len(sys.argv)>3: jobs=[j for j in jobs if j[0]==sys.argv[3]]
-    def go(j):
-        out=[]; t=time.time()
-        if j[0]=='short': ok=short_slab(n0,j[1],tl,nmax,out)
-        else: r=run_long(*j[1],tl); ok=r[0]=='CLOSED'; out.append(('long',j[1],r,round(time.time()-t,1)))
-        return j,ok,out
-    mp.set_start_method('fork'); bad=0; lps=0; tm=time.time()
-    with mp.Pool(4) as p:
-        for j,ok,out in p.imap_unordered(go,jobs,chunksize=1):
-            bad+=not ok
-            for n,k,r,t in out: lps+=r[1] if r[0]=='CLOSED' else 0; print(n,k,'' if n=='long' else 'X_R/t from %.4f to %.4f'%(k/n,(k+1)/n),r,t,'s',flush=True)
-    print('T0',T0,'W',W,'BS',BS,'linear programs',lps,'ALL CLOSED' if not bad else '%d OPEN'%bad,round(time.time()-tm),'s')
+    import concurrent.futures as cf
+    nmax=int(sys.argv[2]); t0=time.time(); bad=lps=0; least=9e9; err=0.
+    todo=[('long',c) for c in [(0,0,1,1),(0,0,0,1),(0,0,1,0),(0,1,1,1),(0,1,0,1),(1,0,1,1),(1,0,1,0),(1,1,1,1)]]+[('short',20,k) for k in range(19)]
+    if len(sys.argv)>3: todo=[j for j in todo if j[0]==sys.argv[3]]
+    with cf.ProcessPoolExecutor(int(os.environ.get('P','4'))) as p:
+        run={p.submit(job,j) for j in todo}
+        while run:
+            done,run=cf.wait(run,return_when=cf.FIRST_COMPLETED)
+            for f in done:
+                j,r,t=f.result()
+                if r[0]=='CLOSED': lps+=r[1]; least=min(least,r[4]); err=max(err,r[5]); print(j[0],j[1] if j[0]=='long' else 'X_R/t %.5f to %.5f'%(j[2]/j[1],(j[2]+1)/j[1]),r,t,'s',flush=True)
+                elif j[0]=='short' and 2*j[1]<=nmax: run|={p.submit(job,('short',2*j[1],2*j[2]+q)) for q in (0,1)}       # grid too coarse: halve the slab and the grid
+                else: bad+=1; print('OPEN',j,r,t,'s',flush=True)
+    print('T0 %g NU %g LAM %g W %d BS %d: linear programs in closed trees %d, least closing value %g nodes, largest dual error %g, %s, %d s'%(T0,NU,LAM,W,BS,lps,least,err,'ALL CLOSED' if not bad else '%d OPEN'%bad,time.time()-t0))
