@@ -69,7 +69,8 @@ int main(int ac,char**av){ baseTables(); bool bld=ac>1&&atoi(av[1]); struct Job{
      #pragma omp atomic
      u2+=j.t.size(); continue; } a.load(j.w,j.v,j.lf); b.load(back(j.w),(int)j.w.size()-1-j.v,j.lf); a.lemma1W(b); b.lemma1W(a); int R=a.pre.back()[0]; for(int t0:j.t){ int t=t0<=(R-1)/2?t0:R-1-t0; double q0=omp_get_wtime(); Out o; Solver&lo=a.xR_()<=b.xR_()?a:b; Solver&hi=&lo==&a?b:a; a.small=b.small=false; Router r{lo,t,bld,o,{}},q{hi,t,bld,o,{}}; int xl=lo.xR_(); bool ok=false; string reg;
       int nl=lo.nX(),nh=hi.nX(),big=bound(t); if(t<900&&a.n>=2000){ if(min(nl,nh)>=big){ reg="deep "; ok=r.deep()||q.deep(); } else { reg="start "; Router&y=nl<=nh?r:q; y.s.small=true; ok=t>=28?y.L0box(7,10,true):y.L0box(0,t,false); } } else if(t<28){ reg="start "; r.s.small=q.s.small=true; ok=r.L0box(0,t,false)||q.L0box(0,t,false); }
-      else { if(100L*xl<=95L*t){ reg="slab "; ok=r.slab(); } else { reg="both "; ok=r.both()||q.both(); } if(!ok&&a.n<14000){ reg="other "; ok=r.L0box(7,10,true)||q.L0box(7,10,true)||r.both()||q.both()||r.slab()||q.slab(); } }
+      else { if(100L*xl<=95L*t){ reg="slab "; ok=r.slab(); } else { reg="both "; ok=r.both()||q.both(); } }
+      if(!ok&&a.n<14000&&t>=28){ reg="other "; a.small=b.small=false; ok=r.L0box(7,10,true)||q.L0box(7,10,true)||r.both()||q.both()||r.slab()||q.slab(); } // the text promises nothing below 14,000 nodes
       double d=omp_get_wtime()-q0;
       #pragma omp critical
       { tot++; slow=max(slow,d); nmin=min(nmin,a.n); nmax=max(nmax,a.n); if(ok){ cn[reg+o.tag]++; if(bld) (o.built?built:nob)++; } else { left++; if(left<=20) printf("LEFT n %d t %d R %d v %d leaf %d %s\n",a.n,t,R,j.v,j.lf,j.w.size()<200?j.w.c_str():reg.c_str()); } } } }

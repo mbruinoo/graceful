@@ -4,7 +4,7 @@
 // D = parity rule from its definition (aprime26 section 2), never from a table of shapes.
 #include "blk.h"
 #include <omp.h>
-static const u64 EV=0x5555555555555555ull; static bool BIG=false,BOX=false; static int C0=7,SMIN=18; static int WMAX=34,LM=getenv("LM")?atoi(getenv("LM")):99; // LM: the left side is not lengthened beyond LM letters (it stays "at least one more letter")
+static const u64 EV=0x5555555555555555ull; static bool BIG=false,BOX=false; static int C0=7,SMIN=18; static bool T16=false; /* t = 16, C0 = 2: M has at least 11 nodes on R, so 11 steps, and 17 nodes unless M = 01010101010 (c = 5); that value of c is then not used */ static int WMAX=34,LM=getenv("LM")?atoi(getenv("LM")):99; // LM: the left side is not lengthened beyond LM letters (it stays "at least one more letter")
 inline int thr(int n){ return n<=38?4:26*n/100-3; }
 // is the demand "first on place p, last on place q" allowed? both ends known
 static bool allowed(const string&w,int p,int q){ int L=w.size(); Sz S=size_(w); int ls=(L-1)&1; int D=(S.s[0]-1)*(S.s[1]-1); for(int i=0;i<L;i++){ int deg=(i>0)+(i<L-1)+(w[i]=='1'); if(deg!=2) continue; if(i==0) D+=p; else if(i==L-1) D+=q; else if(i==1&&w[0]=='0'&&(p==0||p==S.s[0]-1)) D+=p?S.s[1]-1:0; else if(i==L-2&&w[L-1]=='0'&&(q==0||q==S.s[ls]-1)) D+=q?S.s[!ls]-1:0; else return true; } return !(D&1); }
@@ -24,11 +24,11 @@ static int rightBig(const string&rr,bool ins,bool lIsFirst,int rho,bool&star){ s
     if(z==2){ if(b==1||((k1+1+rho)&1)==0) r|=1<<b; }  // 0 0 1^(k-2), b = 0: far = k mod 2 
   } return r; }
 struct C{ string l,r; bool closed; int lf; };
-int main(int ac,char**av){ baseTables(); BIG=!strcmp(av[1],"big"); int T0=BIG?28:atoi(av[1]),T1=BIG?28:atoi(av[2]),GM=atoi(av[3]); double lim=atof(av[4]); if(BIG){ int k=atoi(av[2]); BOX=k==28; C0=BOX?7:k; SMIN=BOX?18:12; } int bad=0;
+int main(int ac,char**av){ baseTables(); BIG=!strcmp(av[1],"big"); int T0=BIG?28:atoi(av[1]),T1=BIG?28:atoi(av[2]),GM=atoi(av[3]); double lim=atof(av[4]); if(BIG){ int k=atoi(av[2]); BOX=k==28; C0=BOX?7:k; SMIN=BOX?18:12; T16=getenv("T16")!=0; if(T16){ NEED(C0==2); SMIN=11; } } int bad=0;
  { // the closed forms above against the definition
-  for(int k=12;k<=23;k++) for(string h:{"","0","00"}){ string M=h+string(k-h.size(),'1'); Sz S=size_(M); int G=S.s[(k-1)&1]; for(int b=0;b<2;b++) for(int d=4;d<6;d++){ bool a=allowed(M,S.s[0]-1-b,G-1-d); bool f=h==""?!((b+d+k-1)&1):h=="0"?!(d&1):(b==1||!((d+k)&1)); NEED(a==f); } } 
-  for(int k=12;k<=23;k++) for(string h:{"0","00"}) for(int b=0;b<2;b++) for(int d=4;d<6;d++){ string M=h+string(k,'1')+"0"; Sz S=size_(M); NEED(allowed(M,S.s[0]-1-b,S.s[(M.size()-1)&1]-1-d)); }
-  for(int k=12;k<=23;k++) for(int b=0;b<2;b++) for(int d=4;d<6;d++){ string M=string(k,'1')+"0"; Sz S=size_(M); NEED(allowed(M,S.s[0]-1-b,S.s[k&1]-1-d)==(b==0)); } }
+  for(int k=11;k<=23;k++) for(string h:{"","0","00"}){ string M=h+string(k-h.size(),'1'); Sz S=size_(M); int G=S.s[(k-1)&1]; for(int b=0;b<2;b++) for(int d=4;d<6;d++){ bool a=allowed(M,S.s[0]-1-b,G-1-d); bool f=h==""?!((b+d+k-1)&1):h=="0"?!(d&1):(b==1||!((d+k)&1)); NEED(a==f); } } 
+  for(int k=11;k<=23;k++) for(string h:{"0","00"}) for(int b=0;b<2;b++) for(int d=4;d<6;d++){ string M=h+string(k,'1')+"0"; Sz S=size_(M); NEED(allowed(M,S.s[0]-1-b,S.s[(M.size()-1)&1]-1-d)); }
+  for(int k=11;k<=23;k++) for(int b=0;b<2;b++) for(int d=4;d<6;d++){ string M=string(k,'1')+"0"; Sz S=size_(M); NEED(allowed(M,S.s[0]-1-b,S.s[k&1]-1-d)==(b==0)); } }
  #pragma omp parallel for schedule(dynamic,1) if(!BIG)
  for(int t=T0;t<=T1;t++){ double t0=omp_get_wtime(); vector<C> cur; for(char m:{'0','1'}) for(int lf=0;lf<=(m=='1');lf++) for(int cl=0;cl<2;cl++) if(!(cl&&!lf)) cur.push_back({"",string(1,m),(bool)cl,lf}); int mx[5]={}; string log; bool done=false; // v = the node of the first step: Statement N
   for(int G=0;G<=GM&&!done;G++){ vector<C> nx; bool stop=false;
@@ -45,7 +45,7 @@ int main(int ac,char**av){ baseTables(); BIG=!strcmp(av[1],"big"); int T0=BIG?28
         auto lastOf=[&](int cc,int Li){ u64 m=0; for(int a=0;a<B.F;a++) if(of[Li]>>min(63,B.F-1-a)&1) m|=B.at(a,cc); return m; }; bool any=false; int fs=sd(j-1);
         u64 L[2][64]; if(!BIG) for(int q=0;q<2;q++) for(int cc=0;cc<B.V;cc++) L[q][cc]=lastOf(cc,q);
         for(size_t q=0;q<cl.size();){ auto [Li,Ri,a,bb,l]=cl[q]; int xp[2]={(a+gn[0])&1,(bb+gn[1])&1}; bool ok=false;
-          if(BIG){ bool star; int R=rightBig(rr,Ri,sd(j)==l,(bn[l]+xp[l])&1,star); if(R>0){ int n=0,n0=0; for(int cc=C0;cc<=C0+3&&cc<B.V;cc++){ u64 m=lastOf(cc,Li)&3&R; n+=m!=0; n0+=m&1; } ok=star?(n==4||n0>=3):n>=3; } /* M = 1^k 0 still allows b = 0 */ }
+          if(BIG){ bool star; int R=rightBig(rr,Ri,sd(j)==l,(bn[l]+xp[l])&1,star); if(R>0){ int n=0,n0=0; for(int cc=C0;cc<=C0+3&&cc<B.V;cc++){ u64 m=lastOf(cc,Li)&3&R; n+=m!=0; n0+=m&1; } ok=star?(n==4||n0>=3):n>=3; if(T16&&ok){ const string e="01010101010"; size_t k=min(rr.size(),e.size()); if(rr.compare(0,k,e,0,k)==0){ int m3=0; for(int cc=2;cc<=4&&cc<B.V;cc++) m3+=(lastOf(cc,Li)&3&R)!=0; ok=m3==3; } } } /* M = 1^k 0 still allows b = 0 */ }
           else { bool insY=Ri&&leafed(rr); if(t<B.V){ u64 m=L[Li][t]; if(insY){ int need=(B.G-1+xp[fs])&1; m&=need?~EV:EV; } if(m) ok=true; } // U: Y takes the place (depth of f) + x_f
             int rn=0,on=0; for(int e=j;e<N-1&&!ok;e++){ int se=sd(e); (se?on:rn)++; if(w[e]=='1') (se?rn:on)++; int cc=t-rn; if(cc<0) break; if(cc>=B.V||rn+on<17) continue; u64 m=L[Li][cc]&3; if(!m) continue; string M=w.substr(j,e-j+1); Sz Z=size_(M); int ml=se?on:rn,mu=thr(rn+on); if(ml<mu+3) continue; bool iY=Ri&&leafed(w.substr(e+1)); for(int be=0;be<2;be++) if(m>>be&1) for(int d=mu;d<=mu+1;d++) if((!iY||!((d+bn[se]+xp[se])&1))&&allowed(M,Z.s[0]-1-be,ml-1-d)) ok=true; } }
           if(ok){ any=true; cl[q]=cl.back(); cl.pop_back(); } else q++; }

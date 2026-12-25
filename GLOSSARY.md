@@ -1329,8 +1329,8 @@ A long piece may also stand between the left end and the short piece. With both 
 ![the long piece between the left end and the short piece with v](figures/inner_direct.png)
 
 There may also be a long piece on each side of the short piece. In the linear diagram below, the blue long piece lies further in than the short piece with v,
-and the brown one lies outermost. With this order added, an argument for every such caterpillar with 14,000 nodes or more is written out in
-[`INNER4.md`](src/catpos/INNER4.md) (**Conjecture**: no referee has read it yet).
+and the brown one lies outermost. With this order added, every such caterpillar with 14,000 nodes or more is settled:
+[`inner_25dec.md`](notes/proofs/inner_25dec.md) (**Proved**, computer-assisted; first written in [`INNER4.md`](src/catpos/INNER4.md)).
 
 ![one long piece on each side of the short piece with v](figures/inner_lift.png)
 
