@@ -130,7 +130,7 @@ By §3 every pair has a cut with |R_x − R_y| ≤ 5. If both pieces have 31 nod
 
 The 8 at 24 nodes belong to 4 words (v = the spine node at step 14, counted from 0; places 4 and 6). `perm.cpp` did not meet them in 12 seconds each either; whether they can be met is not settled. The search says nothing about impossible demands.
 
-**Observation** (these sizes only). The surplus condition seems to belong to the proof, not to the truth, and that now holds for the full list of demands, not only for places (compare [`wide_A.md`](wide_A.md) §6). So a proof for surplus 3 or more should not look for a stronger demand but for a better cut: `win.cpp` with surplus 3 leaves 900,890 of 13,550,402,460 states without one.
+**Observation** (26, 28, 30 and 31 nodes; other sizes from 25 on not run): every allowed demand is met without the surplus condition, not only every place (compare [`wide_A.md`](wide_A.md) §6). This suggests that the condition belongs to the proof, not to the truth. So a proof for surplus 3 or more should not look for a stronger demand but for a better cut: `win.cpp` with surplus 3 leaves 900,890 of 13,550,402,460 states without one.
 
 ## 8. Not checked
 
