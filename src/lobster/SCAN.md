@@ -2,7 +2,7 @@
 
 **Found.** Ranges survive legs of 2 nodes. In a lobster whose branches are leaves or legs of 2 nodes, with no three bare spine nodes in a row:
 
-1. **Every node takes every place** of its side in some [α-labelling](../../GLOSSARY.md#alpha-labelling), unless a count mod 2 forbids it: all such lobsters with 20 and 21 nodes (52,878 trees). Below that, misses die out: 203, 126, 24, 6, 1 at 15 to 19 nodes. **Observation** (n = 20, 21; samples at 24 to 60).
+1. **Every node takes every place** of its side in some [α-labelling](../../GLOSSARY.md#alpha-labelling), unless a count mod 2 forbids it: all such lobsters with 20 and 21 nodes (19,374 + 33,504 trees). Below that, misses die out: 203, 126, 24, 6, 1 at 15 to 19 nodes. **Observation** (n = 20, 21; samples at 24 to 60).
 2. **Both spine ends at once, any two places**, unless parity forbids it or both ends are asked within 4 places of the same end of the labelling: all such lobsters with 19 to 25 nodes, one tree of 22 nodes excepted. **Observation.** This contains the analogues of N (far end alone) and A′ (one end on 0 or 1, the other from 4 on).
 3. **For long lobsters** the joining rule carries a weaker range from short pieces to long ones: first end on place 0, 1 or 2, last end on every place q ≥ 0.36 n, checked by program at 64 to 95 nodes. **Observation**, one program, no second reader. A proof for all sizes was not reached; §5 says which base it needs.
 4. **Lobsters with no α-labelling never stop.** One family, a leg on every second spine node, has none at 7, 15, 23, 31, 39, … nodes. This is parity (the theorem is **Classical**, Brinkmann et al. 2012, Theorem 1.1; the family is an application, §3).
@@ -91,7 +91,7 @@ What changes with legs: a step 2 adds 2 nodes to its own side, so along the step
 | 36 to 39 | sizes only, no search | 11 |
 | 44, 50, 56, 60, 63 | the same | 14, 17, 20, 22, 22 |
 | 64 to 95 | the same, only the statement q ≥ ⌊0.36 n⌋ carried | 0.36 n, no failure |
-| 96 to 110 | the same | fails to close at 96 and from 104 on: the constant 3 is used up |
+| 96 to 110 | the same | no failure at 97 to 103; fails to close at 96 (one case) and at 104 to 110: the constant 3 is used up |
 
 "Fails to close" is about the method; no lobster with such a miss is known. Excluded pairs are left out throughout. At 26 to 35 nodes about 2 million pairs had to be searched and every one was found.
 
@@ -119,7 +119,7 @@ What changes with legs: a step 2 adds 2 nodes to its own side, so along the step
 
 ## 8. Tables and commands
 
-Scratch store: `lobster/lob_pairs25.tgz` (exact pair tables, class K, 1 to 25 nodes), `lobster/lob_L25_missing.gz`, `lob_Y20_missing.gz`, `lob_all18_missing.gz` (what is not met), `lobster/lob_long.tgz` (26 to 63 nodes and logs). The missing lists and tables predate the full form of the forcing rule; this changes no "met".
+Scratch store: `lobster/lob_pairs25.tgz` (exact pair tables, class K, 1 to 25 nodes), `lobster/lob_L25_missing.gz`, `lob_Y20_missing.gz`, `lob_all18_missing.gz` (what is not met), `lobster/lob_long.tgz` (26 to 63 nodes and logs). The missing lists and tables predate the full form of the forcing rule; this changes no "met". The 20-node run of `places` first printed 2 misses under the older rule; the full rule excludes both, and the re-run gave 0.
 
 ```sh
 cd src/lobster; for f in pairs places lift induct far again; do g++ -O2 -march=native -pthread -o $f $f.cpp; done; g++ -O2 -o agree agree.cpp
