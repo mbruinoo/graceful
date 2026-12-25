@@ -1,0 +1,3 @@
+// stdin "word v lf t": prints the solution found: layout, mirrored or not, pieces with (R-nodes, O-nodes)/t, end places
+#include "lay.h"
+int main(int ac,char**av){ TB.build(); completeBlocks(13); string w; int v,lf,t; while(cin>>w>>v>>lf>>t){ Blocks B; Sol s; bool ok=direct(w,v,lf,t,B,13,s,false); if(!ok){ puts("NONE"); continue; } string u=w; int vv=v; if(s.mir){ reverse(u.begin(),u.end()); vv=w.size()-1-v; } Word W(u); int R=(vv&1)^lf; printf("%s%s t %d |",s.name,s.mir?" mirror":"",t); for(int p=0;p<s.k;p++) printf(" h%d R%.3f O%.3f f%d l%d;",s.h[p],W.c(s.cut[p],s.cut[p+1],R)/(double)t,W.c(s.cut[p],s.cut[p+1],!R)/(double)t,s.f[p],s.l[p]); puts(""); } }
