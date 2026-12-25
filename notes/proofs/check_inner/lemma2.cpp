@@ -4,7 +4,7 @@
 // D = parity rule from its definition (aprime26 section 2), never from a table of shapes.
 #include "blk.h"
 #include <omp.h>
-static const u64 EV=0x5555555555555555ull; static bool BIG=false,BOX=false; static int C0=7,SMIN=18; static int WMAX=34;
+static const u64 EV=0x5555555555555555ull; static bool BIG=false,BOX=false; static int C0=7,SMIN=18; static int WMAX=34,LM=getenv("LM")?atoi(getenv("LM")):99; // LM: the left side is not lengthened beyond LM letters (it stays "at least one more letter")
 inline int thr(int n){ return n<=38?4:26*n/100-3; }
 // is the demand "first on place p, last on place q" allowed? both ends known
 static bool allowed(const string&w,int p,int q){ int L=w.size(); Sz S=size_(w); int ls=(L-1)&1; int D=(S.s[0]-1)*(S.s[1]-1); for(int i=0;i<L;i++){ int deg=(i>0)+(i<L-1)+(w[i]=='1'); if(deg!=2) continue; if(i==0) D+=p; else if(i==L-1) D+=q; else if(i==1&&w[0]=='0'&&(p==0||p==S.s[0]-1)) D+=p?S.s[1]-1:0; else if(i==L-2&&w[L-1]=='0'&&(q==0||q==S.s[ls]-1)) D+=q?S.s[!ls]-1:0; else return true; } return !(D&1); }
@@ -56,7 +56,7 @@ int main(int ac,char**av){ baseTables(); BIG=!strcmp(av[1],"big"); int T0=BIG?28
    #pragma omp critical(mx)
    for(int q=0;q<5;q++) mx[q]=max(mx[q],my[q]); }
    log+=" "+to_string(G)+":"+to_string(nx.size()); if(nx.empty()&&!stop){ log+=" CLOSED"; done=true; break; } if(stop||G==GM){ log+=stop?" OPEN (time)":" OPEN"; for(size_t i=0;i<nx.size()&&i<6;i++) log+="\n    "+string(nx[i].closed?"|":"..")+back(nx[i].l)+"["+nx[i].r[0]+"]"+nx[i].r.substr(1)+" leaf "+to_string(nx[i].lf); break; }
-   vector<C> up; for(auto&c:nx) for(char b:{'0','1'}){ string r=c.r+b; if((back(c.l)+r).find("000")!=string::npos) continue; if(c.closed){ up.push_back({c.l,r,true,c.lf}); continue; } for(char a:{'0','1'}) if((a+back(c.l)+r).find("000")==string::npos) for(int cl=0;cl<2;cl++) up.push_back({c.l+a,r,(bool)cl,c.lf}); } cur.swap(up); }
+   vector<C> up; for(auto&c:nx) for(char b:{'0','1'}){ string r=c.r+b; if((back(c.l)+r).find("000")!=string::npos) continue; if(c.closed||(int)c.l.size()>=LM){ up.push_back({c.l,r,c.closed,c.lf}); continue; } for(char a:{'0','1'}) if((a+back(c.l)+r).find("000")==string::npos) for(int cl=0;cl<2;cl++) up.push_back({c.l+a,r,(bool)cl,c.lf}); } cur.swap(up); }
   #pragma omp critical(out)
   { if(!done) bad++; printf("%s%d:%s | largest window: %d nodes, %d on v's side, %d on the other, %d steps left, %d right (%.0f s)\n",BIG?(BOX?"t >= ":"C0 = "):"t = ",BIG&&!BOX?C0:t,log.c_str(),mx[0],mx[1],mx[2],mx[3],mx[4],omp_get_wtime()-t0); fflush(stdout); } }
  return bad; }
