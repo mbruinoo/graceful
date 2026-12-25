@@ -4,7 +4,8 @@
 //  R(class)[p] = places q such that EVERY word of the class (first step on the side of the last or not, G, H = nodes on the side of the last step, other)
 //  meets (p,q), or parity excludes it. For words outside F "in R" means met. For words of T the test is made with the exact table or with parity.
 //  A demand of a class is given up as soon as one word (a path of size counts) avoids every good cut.
-// usage: induct TABLEPREFIX M NMAX KSHOW
+//  With LIFT = file prefix, the tables of lift.cpp (every word listed, rows p < 5) are added at the sizes where they exist.
+// usage: [LIFT=prefix] induct TABLEPREFIX M NMAX KSHOW
 #include <bits/stdc++.h>
 #include <thread>
 #include <atomic>
@@ -39,7 +40,7 @@ int main(int c,char**v){int M=atoi(v[2]),NM=atoi(v[3]),K=atoi(v[4]);unordered_ma
  printf("family by shape %zu, more found in the tables %zu, prefixes %zu\n",shape,extra,T.size());
  // exact tables for the short nodes of T: read again
  for(int n=1;n<=M;n++){FILE*f=fopen((string(v[1])+to_string(n)).c_str(),"rb");U w;int A;while(fread(&w,8,1,f)==1){if(fread(&A,4,1,f)!=1)abort();vector<u32> r(A);if((int)fread(r.data(),4,A,f)!=A)abort();auto it=tid.find(str(w));if(it==tid.end())continue;Node&x=T[it->second];x.r.assign(r.begin(),r.end());setd(x.r,x.d,x.gl);}fclose(f);}
- auto show=[&](int n){printf("n=%d:",n);for(int sm=0;sm<2;sm++){printf(sm?" | same":" opp");for(int G=1;G<n;G++){int H=n-G;Cls&t=R[sm][G][H];if(!t.ex)continue;int w=0;for(int p=0;p<=min(K,(int)t.r.size()-1);p++){U m=t.r[p];if(sm)m|=1ull<<p;int q=G;while(q>0&&(m>>(q-1)&1))q--;w=max(w,q);}printf(" %d:%d",G,w);}}int nf=0;for(int sm=0;sm<2;sm++)for(int G=1;G<n;G++){Cls&t=R[sm][G][n-G];if(!t.ex)continue;U u=0;for(U z:t.r)u|=z;nf+=G-__builtin_popcountll(u);}printf(" | far end alone: %d missing",nf);puts("");fflush(stdout);};
+ auto show=[&](int n){printf("n=%d:",n);for(int sm=0;sm<2;sm++){printf(sm?" | same":" opp");for(int G=1;G<n;G++){int H=n-G;Cls&t=R[sm][G][H];if(!t.ex)continue;int w=0;for(int p=0;p<=min(K,(int)t.r.size()-1);p++){U m=t.r[p];if(sm)m|=1ull<<p;int q=G;while(q>0&&(m>>(q-1)&1))q--;w=max(w,q);}printf(" %d:%d",G,w);}}int nf=0;for(int sm=0;sm<2;sm++)for(int G=1;G<n;G++){Cls&t=R[sm][G][n-G];if(!t.ex)continue;U u=0;for(U z:t.r)u|=z;int m=G-__builtin_popcountll(u);nf+=m;if(m&&getenv("SHOWN")&&n<=atoi(getenv("SHOWN"))){printf("  [%d:G%d ",sm,G);for(int q=0;q<G;q++)if(!(u>>q&1))printf("%d,",q);printf("]");}}printf(" | far end alone: %d missing",nf);puts("");fflush(stdout);};
  for(int n=max(1,M-3);n<=M;n++)show(n);
  for(int n=M+1;n<=NM;n++){vector<array<int,2>> jobs;for(int sm=0;sm<2;sm++)for(int G=1;G<n&&G<=63;G++)jobs.push_back({sm,G});atomic<int> nx(0);
   auto work=[&]{typedef array<array<unsigned char,3>,2> C6;vector<vector<C6>> rc(NX,vector<C6>(NX));vector<char> tr(T.size());for(;;){int id=nx++;if(id>=(int)jobs.size())return;int sm=jobs[id][0],G=jobs[id][1],H=n-G;int A=sm?G:H;Cls out;
@@ -79,6 +80,9 @@ int main(int c,char**v){int M=atoi(v[2]),NM=atoi(v[3]),K=atoi(v[4]);unordered_ma
     for(int p=0;p<=(A-1)/2;p++){U m=rv(out.r[p],G);if(p==A-1-p)out.r[p]|=m;else out.r[A-1-p]=m;}
     setd(out.r,out.d,G);R[sm][G][H]=out;}};
   vector<thread> h;for(int k=0;k<4;k++)h.emplace_back(work);for(auto&x:h)x.join();
+  if(getenv("LIFT")){ifstream in(string(getenv("LIFT"))+to_string(n)+".txt");string line;while(getline(in,line)){istringstream is(line);int a,G,H;is>>a>>G>>H;is>>hex;Cls&t=R[a][G][H];if(!t.ex)abort();U m;for(int p=0;is>>m;p++){int A=t.r.size();if(p>=A)break;if(a)m&=~(1ull<<p);t.r[p]|=m;t.r[A-1-p]|=rv(m,G);}setd(t.r,t.d,G);}}
   for(int xn:Tn[n]){Node&x=T[xn];vector<U> pm=parmask(x.w);x.r=R[x.same][x.gl][x.go].r;for(size_t p=0;p<x.r.size();p++)x.r[p]&=~pm[p];setd(x.r,x.d,x.gl);}
   show(n);}
+ if(getenv("DUMPR")){FILE*f=fopen(getenv("DUMPR"),"w");for(int sm=0;sm<2;sm++)for(int G=1;G<NX;G++)for(int H=0;H<NX;H++){Cls&t=R[sm][G][H];if(!t.ex||G+H>NM)continue;fprintf(f,"C %d %d %d",sm,G,H);for(U x:t.r)fprintf(f," %llx",x);fprintf(f,"\n");}
+  for(auto&x:T)if(x.n<=NM){fprintf(f,"T %s",x.w.c_str());for(U m:x.r)fprintf(f," %llx",m);fprintf(f,"\n");}fclose(f);}
 }
