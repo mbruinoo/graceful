@@ -1,0 +1,13 @@
+n=85 pairs without a usable cut 0 words 0 steps 401209 0.3s
+n=86 pairs without a usable cut 0 words 0 steps 322367 0.3s
+n=87 pairs without a usable cut 0 words 0 steps 229817 0.3s
+n=88 pairs without a usable cut 0 words 0 steps 179804 0.3s
+n=89 pairs without a usable cut 0 words 0 steps 144279 0.3s
+n=90 pairs without a usable cut 0 words 0 steps 106926 0.3s
+n=91 pairs without a usable cut 0 words 0 steps 85453 0.3s
+n=92 pairs without a usable cut 0 words 0 steps 70259 0.3s
+n=93 pairs without a usable cut 0 words 0 steps 48977 0.2s
+n=94 pairs without a usable cut 0 words 0 steps 40226 0.3s
+n=95 pairs without a usable cut 0 words 0 steps 33115 0.3s
+n=96 pairs without a usable cut 0 words 0 steps 23584 0.2s
+n=97 pairs without a usable cut 0 words 0 steps 18614 0.3s
