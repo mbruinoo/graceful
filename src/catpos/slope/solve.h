@@ -23,5 +23,5 @@ struct Solver { const Tables& T; Srch s; long how[4] = {0, 0, 0, 0}; map<array<u
     dead[key] = true; return false; }
   bool search(W w, int p, int q, long lim, int k, int seed, Lab& a) { for (int t = 0; t < k; t++) { bool r = t & 1; if (s.run(r ? w.rev() : w, r ? q : p, r ? p : q, lim, true, seed + t) != 1) continue; a = s.a; if (r) reverse(a.s.begin(), a.s.end()), reverse(a.l.begin(), a.l.end()); return true; } return false; }
   bool demand(W w, int p, int q, Lab& a, int hard = 3) { int k = 0; bool f = chain(w, p, q, a); if (!f) { k = 1; Lab b; f = chain(w.rev(), q, p, b); if (f) { reverse(b.s.begin(), b.s.end()); reverse(b.l.begin(), b.l.end()); a = b; } }
-    if (!f) { k = 2; budget = 300; dead.clear(); f = nested(w, p, q, a); } if (!f) { k = 3; f = search(w, p, q, 5000, 20, 1, a) || (hard > 0 && search(w, p, q, 100000, 60, 101, a)) || (hard > 1 && search(w, p, q, 2000000, 200, 1001, a)); } if (!f) return false; how[k]++;
+    if (!f) { k = 2; budget = 300; dead.clear(); f = nested(w, p, q, a); } if (!f && hard >= 0) { k = 3; f = search(w, p, q, 5000, 20, 1, a) || (hard > 0 && search(w, p, q, 100000, 60, 101, a)) || (hard > 1 && search(w, p, q, 2000000, 200, 1001, a)); } if (!f) return false; how[k]++;
     if (!verify(w, a, p, q)) { printf("WRONG %s %d %d\n", w.str().c_str(), p, q); exit(1); } return true; } };

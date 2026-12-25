@@ -1,6 +1,6 @@
 """Follows the hand part of SLOPE.md (= sections 4 and 5 of aprime_24dec.md with new sizes) literally: which cut, which d, and tests every inequality and both parities.
 python3 recipe.py N LO HI SEED [list]   random words; python3 recipe.py few LO HI   all words with at most 2 bare steps, extreme and random q
-From reader B's recipe.py. Slope: CA/CB (default 26/100), shortest piece M0 (27)."""
+From reader B's recipe.py. python3 recipe.py ends N LO HI SEED   words with long leafed ends, every q. Slope: CA/CB (default 26/100), shortest piece M0 (27)."""
 import random, sys, re, os
 CA, CB, M0 = (int(os.environ.get(k, d)) for k, d in (('CA', 26), ('CB', 100), ('M0', 27)))
 mu = lambda n: CA * n // CB - 3
@@ -91,6 +91,17 @@ if sys.argv[1] == "few":
             if comb(w): test(w, lambda lo, G: range(lo, G), (0, 1, 2), 1)
             if zed(w): test(w, lambda lo, G: range(lo, G), (0, 1), 1)
             if re.fullmatch("1+01", w): test(w, lambda lo, G: range(lo, G), (2,))
+elif sys.argv[1] == "ends":                                             # words made to meet the branches T1, T2, T3, F: leafed ends, few bare steps in front
+    random.seed(int(sys.argv[5]))
+    for j in range(12, 18):                                              # for the branch 'T2 back'
+        for k in range(20, 60):
+            w = '1' * k + '0100' + '1' * j
+            if int(sys.argv[3]) <= nodes(w) <= int(sys.argv[4]): test(w, lambda lo, G: range(lo, G))
+    for _ in range(int(sys.argv[2])):
+        n = random.randint(int(sys.argv[3]), int(sys.argv[4])); j = random.randint(8, 20); y = random.choice(["0" + "1" * j, "1" * j + "00", "10" + "1" * j, "000"[:random.randint(1, 2)] + "1" * j, "1" * j + "0"])
+        m = n - nodes(y); a = random.randint(0, m // 2 - 6); f = random.choice(["", "0", "00"]); r = random.choice([rnd(max(2, m - 2 * a - len(f))), "0" + "1" * ((m - 2 * a - len(f)) // 2 - 1), "010" + "1" * 9, "01010" + "1" * 5, "10101010"]); w = f + "1" * a + r + y
+        if "000" in w or not int(sys.argv[3]) <= nodes(w): continue
+        test(w, lambda lo, G: range(lo, G))
 else:
     random.seed(int(sys.argv[4]))
     for _ in range(int(sys.argv[1])): test(rnd(random.randint(int(sys.argv[2]), int(sys.argv[3]))), some, out=len(sys.argv) > 5)
