@@ -37,7 +37,7 @@ int main(int c,char**v){ setvbuf(stdout,0,_IOLBF,0); loadTabs(v[1]); int n=atoi(
   int part=c>3?atoi(v[3]):0,of=c>4?atoi(v[4]):1; double t0=omp_get_wtime(); long nw=0,np=0,nd=0,nl=0,nf=0,no=0,bad=0,lw=0,ex=0,hard=0;
   #pragma omp parallel for schedule(dynamic,8) reduction(+:nw,np,nd,nl,nf,no,bad,lw,ex,hard)
   for(size_t i=part;i<W.size();i+=of){ Word w(W[i]); REQ(w.n>=31&&w.m[0]<=62&&w.m[1]<=62&&inClass(w.a)); nw++; int L=w.L; SM S(32*L,0),A(32*L,0); AM am(w);
-    for(int x=0;x<2*L;x++) if(isNode(w,x)){ np++; for(int j=0;j<16;j++){ u64 a=am.get(x,j>>2,j&3); A[16*x+j]=a; nd+=__builtin_popcountll(a); ex+=w.m[sideOf(x)]-__builtin_popcountll(a); } }
+    for(int x=0;x<2*L;x++) if(isNode(w,x)){ np++; for(int j=0;j<16;j++){ u64 a=am.get(x,j>>2,j&3); A[16*x+j]=a; if(((x>>1)==0&&(j>>2))||((x>>1)==L-1&&(j&3))) continue; /* no wish at v's own step: count once */ nd+=__builtin_popcountll(a); ex+=w.m[sideOf(x)]-__builtin_popcountll(a); } }
     std::vector<std::pair<int,int>> cs; { int k=0; for(int s=0;s<L-1;s++){ k+=1+w.a[s]; cs.push_back({abs(2*k-w.n),s+1}); } std::sort(cs.begin(),cs.end()); }
     auto done=[&]{ for(size_t j=0;j<S.size();j++) if(A[j]&~S[j]) return false; return true; };
     for(auto&q:cs){ int s=q.second; Vec y(w.a.begin()+s,w.a.end()), x(w.a.begin(),w.a.begin()+s); std::reverse(x.begin(),x.end()); Piece X(x),Y(y);
@@ -45,7 +45,7 @@ int main(int c,char**v){ setvbuf(stdout,0,_IOLBF,0); loadTabs(v[1]); int n=atoi(
       if(done()) break; }
     for(size_t j=0;j<S.size();j++) if(S[j]&~A[j]) bad++;
     if(done()) continue; lw++; Search F(i+7); F.init(w); int m0=w.m[0],me=w.m[(L-1)&1];
-    for(int x=0;x<2*L;x++) if(isNode(w,x)) for(int j=0;j<16;j++){ u64 l=A[16*x+j]&~S[16*x+j]; nl+=__builtin_popcountll(l); }
+    for(int x=0;x<2*L;x++) if(isNode(w,x)) for(int j=0;j<16;j++){ if(((x>>1)==0&&(j>>2))||((x>>1)==L-1&&(j&3))) continue; u64 l=A[16*x+j]&~S[16*x+j]; nl+=__builtin_popcountll(l); }
     for(int x=0;x<2*L;x++) if(isNode(w,x)) for(int j=0;j<16;j++) while(u64 l=A[16*x+j]&~S[16*x+j]){ int t=__builtin_ctzll(l); bool ok=false; u64 m1=wishMask(j>>2,m0),m2=wishMask(j&3,me);
         ok=F.find(x,t,m1,m2,10,200); if(!ok){ hard++; ok=F.find(x,t,m1,m2,300,1500)||F.find(x,t,m1,m2,100,30000); }
         if(ok){ REQ(checkLab(w,F.p)&&F.p[x]==t); nf++; addLab(w,F.p,S); REQ(S[16*x+j]>>t&1); }
