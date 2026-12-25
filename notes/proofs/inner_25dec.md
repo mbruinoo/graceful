@@ -8,6 +8,8 @@
 
 **Verdict: proof complete, my check passes.** Status: **Proved**, computer-assisted: the finite facts about short pieces and the size part are computed, each by two separate programs, the size part in exact fractions (§8). By hand: stacking (§2), parity (§5), and how the parts fit together (§§6, 7).
 
+*Added by the helm, 25 Dec 2026:* the parity section, the Stacking Lemma and the hand part of Lemma 3 are new in this file. The notebook's ledger and README hold the word Proved until referee A has attacked them (ledger row 272).
+
 This settles [Conjecture H](../../src/catpos/HALF.md) for all trees of at least 14,000 nodes. From 16 to 13,999 nodes it stays a **Conjecture** (Theorem U₂ covers part of these trees; §11 lowers the number to 12,500). No novelty claim; no new literature search was made.
 
 ![a tree in five pieces, one long piece above and one below the short piece with v](../../figures/inner_lift.png)
