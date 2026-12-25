@@ -134,9 +134,19 @@ Result ([`lemma3.cpp`](inner4/lemma3.cpp)): **closed** for t = 0, …, 12 and fo
 
 By symmetry let X̂ have at most as many nodes on R as Ŷ. Write x̂ = X̂_R.
 
-**The question.** Let every condition of the table be written with worst values for all bounded terms: the counts of nodes of B on each side (at most 18 before and 18 after v's step, at most 29 together), the places inside B, c ∈ {7, …, 10}, roundings, the shifts of §3 (0 to 6 on R, hence at most 13 on O), the difference of at most 2d + 1 on O when a cut moves by d on R, and μ(m) ≤ 0.26 m − 3. Each condition is then "a linear expression in the sizes ≥ 0". The unknown sizes are: x̂, X̂_O, R, Ŷ_O and the number of nodes on O up to each of finitely many cuts, placed where the number of nodes on R is ⌊i t/N⌋ from v, or t − x̂ + ⌊i t/N⌋, or ⌊i t/N⌋ from the left end. They satisfy the inequality "Sizes" of §1 between neighbouring cuts, R ≥ 2t + 1, and n ≥ ν t.
+**The question.** Let every condition of the table be written with worst values for all bounded terms: the counts of nodes of B before and after v's step on each side (table below), the places inside B, c ∈ {7, …, 10}, roundings, the shifts of §3 (0 to 6 on R, hence at most 13 on O), the difference of at most 2d + 1 on O when a cut moves by d on R, and μ(m) ≤ 0.26 m − 3. Each condition is then "a linear expression in the sizes ≥ 0". The unknown sizes are: x̂, X̂_O, R, Ŷ_O and the number of nodes on O up to each of finitely many cuts, placed where the number of nodes on R is ⌊i t/N⌋ from v, or t − x̂ + ⌊i t/N⌋, or ⌊i t/N⌋ from the left end. They satisfy the inequality "Sizes" of §1 between any two cuts, R ≥ 2t + 1, and n ≥ ν t.
 
-**The certificate** ([`sizes.py`](inner4/sizes.py)). *Suppose every layout option fails. Then in each option some condition fails.* Search over which one: a node of the search tree is a list of conditions that fail, and a linear program finds the least ρ such that all of them can have value ≤ ρ. The conditions are whole numbers, so a failing one is ≤ −1. Written with that −1 taken over to the left side, a branch with least ρ > 0 is impossible. If all branches are, some option always works.
+| layout | Lemma, use | steps of B before / after v's step, at most | nodes of B on R / on O, at most |
+|---|---|---|---|
+| I, S, L6, L7 | 1, A and B | 14 / 14 | 19 / 23 |
+| L1, L4 | 1, D | 13 / 13 | 15 / 23 |
+| L2, W | 1, E | 17 / 17 | 19 / 29 |
+| R2 | 1, F | 16 / 16 | 20 / 28 |
+| L0 | 2, t ≥ 28 | 11 / 18 | 15 / 21 |
+
+(The numbers are the maxima printed by `lemma1` and `lemma2`.)
+
+**The certificate** ([`sizes.py`](inner4/sizes.py)). *Suppose every layout option fails. Then in each option some condition fails.* Search over which one: a node of the search tree is a list of conditions that fail, and a linear program finds the least ρ such that all of them can have value ≤ ρ. The conditions are whole numbers, so a failing one is ≤ −1. Written with that −1 taken over to the left side, a branch with least ρ > 0 is impossible. If all branches are, some option always works. Each program contains only the cuts that its branch names, tied by "Sizes" from each to the next; leaving a hypothesis out can only make a branch harder to close.
 
 *Why one run covers all larger t.* Divide by t. A condition reads ℓ + m/t ≥ 0, ℓ linear in the sizes divided by t and m a number of nodes taken at its worst. If it fails, ℓ + (m + 1)/t ≤ 0, and so ℓ + min(m + 1, 0)/T ≤ 0 for every T ≤ t. A hypothesis ℓ + m/t ≥ 0, m now at its **best**, gives ℓ + max(m, 0)/T ≥ 0. Only these two forms with T enter the program. So one run at T serves every t ≥ T.
 
@@ -182,6 +192,7 @@ The words come from families written anew after referee A's description ([`pairs
 * The strict form of Lemma 1 for F does not close (§4).
 * A first count treated "demand exactly at the far end" as fine and showed room 0.24 at |X̂| = t. That was a slip.
 * **Four slips of my own, found on re-reading the size program and corrected before this page was finished.** (1) In I, R2 and W the nodes of B (and of M₂ in R2) were counted on the wrong side; the table of §2 had the same slip, the follower of §7 did not. (2) L1, L2 and L4 compared X with one side of B only, and the wrong one. (3) L6 had no condition on X, though Lemma 1 is used there. (4) The roundings in the hypotheses were taken at their worst instead of their best value. The corrected version did **not** close with the old options when both sides are long: near x̂ = 1.79 t neither I nor R2 with X′ at 0.9 t has room. W, L0 and more places for the cut close it. Since then the conditions stand in one file with a test of their own.
+* **Rounding.** With "Sizes" only between neighbouring cuts of the grid, one node is lost at each of some hundred cuts, and t below about 6,000 would need n ≥ 5 t. Tying the named cuts directly removes this and makes the programs small; it is what keeps the number at 14,000 after the corrections.
 * A search with a coarse grid (cuts at t/20) fails for x̂/t from 0.05 to 0.25; the grid has to go to t/@@GRID@@ there. That is the grid, not the mathematics.
 
 ## 10. What is not done
@@ -189,7 +200,7 @@ The words come from families written anew after referee A's description ([`pairs
 1. No referee. Lemmas 1 to 3 have one program each and share their tables (`pieces.h`). Referee A's programs closed nearby forms of Lemmas 1 and 3.
 2. The leaves of §5 are floating-point linear programs, not exact ones.
 3. Statement N has one program for its base.
-4. **From 14,000 down to 16 nodes** the statement stays open. The samples at 150 to 3,000 nodes left nothing; neither this method nor more computing of whole trees reaches that. The follower still leaves 46 of 40,000 sampled pairs at 90 to 111 nodes, so its layouts are not enough there. The largest loss is in B (29 nodes per side taken at worst everywhere) and in §6.
+4. **From 14,000 down to 16 nodes** the statement stays open. The samples at 150 to 3,000 nodes left nothing; neither this method nor more computing of whole trees reaches that. The follower still leaves 46 of 40,000 sampled pairs at 90 to 111 nodes, so its layouts are not enough there. §6 alone needs 13,965.
 5. Slopes 0.24 or 0.22 for A′ were not tried.
 
 ## Commands
