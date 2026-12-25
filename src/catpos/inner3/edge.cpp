@@ -1,0 +1,25 @@
+// Edge |X| = t: S needs c - a >= k+1 (last step of B on place <= 1), L1 needs c + b <= k-1, where k = t - |X'|. With g = nodes of B before the step of v, both windows together cover every
+// position iff max(c-a-g) over S-windows >= min(c+b-g) over L1-windows. Each for four consecutive c and all allowed parities. First step of B on R for S, last step on O for L1. Random contexts.
+// Finite lemma about the exact block B round v (v a spine node, or the leaf of its step). Triples (place of first step, place of v, place of last step)
+// come from complete enumeration to 10 nodes and joins with the tables (all pairs of end places, words to 25 nodes) above that: "found", never "impossible".
+// For every context of GL steps on each side of v: is there a window for each of the five uses, for all c = 0..5 and all allowed parities?
+#include "chain.h"
+typedef vector<array<unsigned char,3>> TV; struct Key{int L;unsigned b;int v,lf; bool operator<(const Key&o)const{return tie(L,b,v,lf)<tie(o.L,o.b,o.v,o.lf);} };
+static thread_local size_t used=0; static thread_local map<Key,TV> mem; static int EX=getenv("EX")?atoi(getenv("EX")):10; static int SA=4,CM=getenv("CM")?atoi(getenv("CM")):3,WM=getenv("WM")?atoi(getenv("WM")):26;
+static void sz(int L,unsigned b,int*S){ S[0]=S[1]=0; for(int i=0;i<L;i++){S[i&1]++; if(b>>i&1)S[!(i&1)]++;} }
+static const TV& tri(int L,unsigned b,int v,int lf){ Key k{L,b,v,lf}; auto it=mem.find(k); if(it!=mem.end()) return it->second; int S[2]; sz(L,b,S); int n=S[0]+S[1]; static thread_local bool seen[48][64][48]; memset(seen,0,sizeof seen); vector<array<unsigned char,3>> R; auto add=[&](int a,int c,int f){ if(c<=CM&&!seen[a][c][f]){seen[a][c][f]=1;R.push_back({(unsigned char)a,(unsigned char)c,(unsigned char)f});} };
+ if(n<=EX){ int pl[40],ly[40]; function<void(int,unsigned,unsigned,unsigned)> go=[&](int i,unsigned u0,unsigned u1,unsigned sm){ if(i==L){ if(sm==(1u<<(n-1))-1) add(pl[0],lf?ly[v]:pl[v],pl[L-1]); return; } int sd=i&1; for(int x=0;x<S[sd];x++){ if((sd?u1:u0)>>x&1) continue; unsigned s2=sm; if(i){int e=x+pl[i-1]; if(sm>>e&1)continue; s2|=1u<<e;} pl[i]=x; unsigned v0=u0,v1=u1; (sd?v1:v0)|=1u<<x; if(!(b>>i&1)){go(i+1,v0,v1,s2);continue;} for(int y=0;y<S[!sd];y++){ unsigned&o=sd?v0:v1; if(o>>y&1||s2>>(x+y)&1)continue; o|=1u<<y; ly[i]=y; go(i+1,v0,v1,s2|1u<<(x+y)); o&=~(1u<<y);} } }; go(0,0,0,0); }
+ else { int vs=lf?!(v&1):(v&1),es=0,fs=(L-1)&1; for(int c=1;c<L;c++){ bool right=c<=v; // v in the right piece
+   int Lx=c,Ly=L-c; unsigned bx=b&((1u<<c)-1),by=b>>c; int A[2],Bs[2],t2[2]; sz(Lx,bx,A); sz(Ly,by,t2); Bs[c&1]=t2[0];Bs[!(c&1)]=t2[1]; int zs=(c-1)&1,us=c&1; TV V=right?tri(Ly,by,v-c,lf):tri(Lx,bx,v,lf); memset(seen,0,sizeof seen); for(auto&r:R) seen[r[0]][r[1]][r[2]]=1; Wd o{right?Lx:Ly,right?bx:by}; if((right?A[0]+A[1]:Bs[0]+Bs[1])>T.N) continue; const uint32_t*Rw=T.row(o);
+   for(auto&r:V) for(int low=0;low<2;low++){ // low: x low
+     if(right){ int u=r[0]; int z=low?A[zs]-1-u:Bs[us]-1-u; if(z<0||z>=A[zs]) continue; int c2=r[1]+(low?A[vs]:0),f=r[2]+(low?A[fs]:0); for(int e=0;e<A[0];e++) if(Rw[e]>>z&1) add(e+(low?0:Bs[es]),c2,f); }
+     else { int z=r[2]; int u=low?A[zs]-1-z:Bs[us]-1-z; if(u<0||u>=Bs[us]) continue; int c2=r[1]+(low?0:Bs[vs]),e=r[0]+(low?0:Bs[es]); uint32_t m=Rw[u]; for(;m;m&=m-1) add(e,c2,__builtin_ctz(m)+(low?A[fs]:0)); } } } }
+ used+=R.size(); return mem[k]=R; }
+int main(int ac,char**av){ if(!T.load(av[1])) return 1; int GL=atoi(av[2]),N=atoi(av[3]); atomic<int> bad{0}; int mn=99; 
+ #pragma omp parallel for schedule(dynamic,1)
+ for(int q=0;q<N;q++){ mt19937 g(q); string w; double p[2]={g()%100/100.,g()%100/100.}; while((int)w.size()<2*GL+1){ bool z=(g()%1000)/1000.<p[w.size()&1]; if(z&&w.size()>1&&w[w.size()-1]=='0'&&w[w.size()-2]=='0') z=false; w+=z?'0':'1'; } int lf=q&1; if(lf) w[GL]='1'; int K1=-99,K2=99; for(int gg=1;gg<=GL;gg++) for(int h=1;h<=GL;h++){ int L=gg+h+1; unsigned b=0; for(int k=0;k<L;k++) if(w[GL-gg+k]=='1') b|=1u<<k; int S[2]; sz(L,b,S); if(S[0]+S[1]>WM) continue; int vs=lf?!(gg&1):(gg&1),es=0,fs=(L-1)&1,before=0; for(int k=0;k<gg;k++) before+=1+(b>>k&1); bool c1=es==vs,c2=fs!=vs; if(!c1&&!c2) continue; const TV&V=tri(L,b,gg,lf); bool fre=false; for(int i=1;i<L-1;i++) if(!(b>>i&1)&&(i!=gg||lf)) fre=true; bool vb=!lf&&!(b>>gg&1); int A[64][4],B[64][4]; for(auto&x:A)for(int&y:x)y=99; for(auto&x:B)for(int&y:x)y=99; for(auto&r:V){ int pq=(r[0]&1)|(r[2]&1)<<1; if(r[2]<=1) A[r[1]][pq]=min<int>(A[r[1]][pq],r[0]); B[r[1]][pq]=min<int>(B[r[1]][pq],r[2]); }
+   auto al=[&](int c,int pq){ int D=(S[0]-1)*(S[1]-1); if(b&1)D+=pq&1; if(b>>(L-1)&1)D+=pq>>1; if(vb)D+=c; return fre||!(D&1); };
+   for(int c0=0;c0+3<S[vs];c0++){ int k1=99,k2=-99; for(int c=c0;c<c0+4;c++) for(int pq=0;pq<4;pq++) if(al(c,pq)){ k1=min(k1,c-A[c][pq]); k2=max(k2,c+B[c][pq]); } if(c1) K1=max(K1,k1-before); if(c2) K2=min(K2,k2-before); } }
+  #pragma omp critical
+  { mn=min(mn,K1-K2); if(K1<K2){ if(bad++<4) printf("gap %d..%d lf %d %s\n",K1,K2,lf,w.c_str()); } } mem.clear(); }
+ printf("contexts %d, not covered %d, least overlap %d\n",N,(int)bad,mn); }

@@ -345,7 +345,12 @@ A *good piece* has 31 nodes or more, or 18 to 30 nodes and no open demand for th
 
 **Seams.** 30 | 31: §2 carries the theorem from 31 on. 64 | 65 in referee A's set: from here on `win.cpp` gives the cut, for all sizes. 62 | 63 in the writer's set: from here on `window.cpp` does. 97 | 98: 4.6 needs n ≥ 98. **Masks:** neither set has a sum mask above 64 nodes except the one fault at 65 nodes that the writer found and corrected ([`MASK.md`](../../src/catpos/MASK.md)); referee A counts sums in arrays. The programs for 66 to 97 nodes handle words as strings or lists of letters, and no labellings.
 
-**A third set, my earlier programs with the class widened** ([`widen.sh`](check_surplus2/widen.sh), [`run_all.sh`](check_surplus2/run_all.sh)): still running.
+**A third set, my earlier programs with the class widened** ([`widen.sh`](check_surplus2/widen.sh), [`run_all.sh`](check_surplus2/run_all.sh)). An extra, not needed for the two-program count, and stopped before it was complete. It shares no code with referee A; with the writer it shares the search named above.
+
+* *14 to 31 nodes, every demand, by search only, no joins and no lemma:* at 31 nodes 0 open of 352,180,592 demands (49,020 words). This was still missing from both other sets. At 28, 29 and 30 nodes 110, 36 and 18 demands are left, all impossible (complete searches), the same numbers as for Theorem U ([counts](check_surplus2/out/base.txt)). No excluded demand was ever met. The list of unsettled demands is in the scratch store: `surplus2/reader_B_unsettled_demands_14_30.txt.gz`.
+* *51 to 64 nodes:* 15,720,004 pairs of word and node have no cut by U1 to U5 into good pieces; of their demands 6,183,944 are not met through a cut, and 1,449,893 labellings found by search meet them: 0 open ([cuts](check_surplus2/out/sweep.txt), [demands](check_surplus2/out/dem.txt)).
+* *85 to 97 nodes, with Lemma 2:* starting from the unsettled pieces of 18 to 30 nodes there is always another cut into good pieces, 0 pairs left ([log](check_surplus2/out/sweep_part.txt)). (By the count of 4.6 the smaller piece has at least 19 nodes and at least 8 on each side from 85 nodes on, so no smaller piece needs to be looked at.)
+* *Not run in this set:* 32 to 50 and 65 to 84 nodes. There the pair (writer, referee A) stands alone.
 
 ## 7. My own check
 
@@ -408,7 +413,7 @@ NEAR=1 bin/follow cuts 1000000 11 98 300 v; NEAR=1 bin/follow cuts 400000 12 65 
 NEAR=1 bin/follow build 5000 21 98 300; bin/follow build 4000 22 98 300; bin/follow build 8000 23 31 97
 DUMP=1 NEAR=1 bin/follow build 1000 7 98 300 | python3 test_labels.py
 SUR=3 NEAR=1 bin/follow cuts 5000 3 98 300                                               # control, must fail
-sh widen.sh && ./run_all.sh                                                              # my earlier programs, class widened (section 6)
+sh widen.sh && ./run_all.sh        # my earlier programs, class widened (section 6): 14 to 31 nodes in 75 minutes, then sweeps and demands; stopped after 51
 python3 outside.py 25 > big/o25.txt; bin/base 25 300 3000 big/o25.txt                    # section 9
 (cd ../../..; python3 src/figs/surplus2_words.py)                                         # the picture
 ```

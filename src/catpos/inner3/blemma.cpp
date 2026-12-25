@@ -1,0 +1,32 @@
+// Finite lemma about the exact block B round v (v a spine node, or the leaf of its step). Triples (place of first step, place of v, place of last step)
+// come from complete enumeration to 10 nodes and joins with the tables (all pairs of end places, words to 25 nodes) above that: "found", never "impossible".
+// For every context of GL steps on each side of v: is there a window for each of the five uses, for all c = CL..CM (7..10 in INNER3.md) and all allowed parities?
+#include "chain.h"
+typedef vector<array<unsigned char,3>> TV; typedef unsigned long long W64; struct Key{int L;W64 b;int v,lf; bool operator<(const Key&o)const{return tie(L,b,v,lf)<tie(o.L,o.b,o.v,o.lf);} };
+static thread_local size_t used=0; static thread_local map<Key,TV> mem; static int EX=getenv("EX")?atoi(getenv("EX")):10; static int SA=4,CM=getenv("CM")?atoi(getenv("CM")):3,WM=getenv("WM")?atoi(getenv("WM")):26;
+static void sz(int L,W64 b,int*S){ S[0]=S[1]=0; for(int i=0;i<L;i++){S[i&1]++; if(b>>i&1)S[!(i&1)]++;} }
+static const TV& tri(int L,W64 b,int v,int lf){ Key k{L,b,v,lf}; auto it=mem.find(k); if(it!=mem.end()) return it->second; int S[2]; sz(L,b,S); int n=S[0]+S[1]; static thread_local bool seen[48][64][48]; memset(seen,0,sizeof seen); vector<array<unsigned char,3>> R; auto add=[&](int a,int c,int f){ if(c<=CM&&!seen[a][c][f]){seen[a][c][f]=1;R.push_back({(unsigned char)a,(unsigned char)c,(unsigned char)f});} };
+ if(n<=EX){ int pl[40],ly[40]; function<void(int,unsigned,unsigned,unsigned)> go=[&](int i,unsigned u0,unsigned u1,unsigned sm){ if(i==L){ if(sm==(1u<<(n-1))-1) add(pl[0],lf?ly[v]:pl[v],pl[L-1]); return; } int sd=i&1; for(int x=0;x<S[sd];x++){ if((sd?u1:u0)>>x&1) continue; unsigned s2=sm; if(i){int e=x+pl[i-1]; if(sm>>e&1)continue; s2|=1u<<e;} pl[i]=x; unsigned v0=u0,v1=u1; (sd?v1:v0)|=1u<<x; if(!(b>>i&1)){go(i+1,v0,v1,s2);continue;} for(int y=0;y<S[!sd];y++){ unsigned&o=sd?v0:v1; if(o>>y&1||s2>>(x+y)&1)continue; o|=1u<<y; ly[i]=y; go(i+1,v0,v1,s2|1u<<(x+y)); o&=~(1u<<y);} } }; go(0,0,0,0); }
+ else { int vs=lf?!(v&1):(v&1),es=0,fs=(L-1)&1; for(int c=1;c<L;c++){ bool right=c<=v; // v in the right piece
+   int Lx=c,Ly=L-c; W64 bx=b&((1ull<<c)-1),by=b>>c; int A[2],Bs[2],t2[2]; sz(Lx,bx,A); sz(Ly,by,t2); Bs[c&1]=t2[0];Bs[!(c&1)]=t2[1]; int zs=(c-1)&1,us=c&1; TV V=right?tri(Ly,by,v-c,lf):tri(Lx,bx,v,lf); memset(seen,0,sizeof seen); for(auto&r:R) seen[r[0]][r[1]][r[2]]=1; if((right?A[0]+A[1]:Bs[0]+Bs[1])>T.N) continue; Wd o{right?Lx:Ly,(unsigned)(right?bx:by)}; const uint32_t*Rw=T.row(o);
+   for(auto&r:V) for(int low=0;low<2;low++){ // low: x low
+     if(right){ int u=r[0]; int z=low?A[zs]-1-u:Bs[us]-1-u; if(z<0||z>=A[zs]) continue; int c2=r[1]+(low?A[vs]:0),f=r[2]+(low?A[fs]:0); for(int e=0;e<A[0];e++) if(Rw[e]>>z&1) add(e+(low?0:Bs[es]),c2,f); }
+     else { int z=r[2]; int u=low?A[zs]-1-z:Bs[us]-1-z; if(u<0||u>=Bs[us]) continue; int c2=r[1]+(low?0:Bs[vs]),e=r[0]+(low?0:Bs[es]); uint32_t m=Rw[u]; for(;m;m&=m-1) add(e,c2,__builtin_ctz(m)+(low?A[fs]:0)); } } } }
+ used+=R.size(); return mem[k]=R; }
+// use q: 1 L1,L4 (a small, b small); 2 L0,L1* (a small,b<=1); 3 L2 (a small, depth b<=1); 4 I (a<=1, depth b small); 5 R2 (depth a<=1, b<=1). small = <=SA
+ static double PR=1; static int CL=getenv("CL")?atoi(getenv("CL")):0; static double PRx=getenv("PR")?atof(getenv("PR")):1; static thread_local map<array<W64,4>,int> okm;
+static int uses(int L,W64 b,int v,int lf){ array<W64,4> k{(W64)L,b,(W64)v,(W64)lf}; auto it=okm.find(k); if(it!=okm.end()) return it->second; int S[2]; sz(L,b,S); int vs=lf?!(v&1):(v&1); int res=0; if(S[vs]>CM&&S[0]>2&&S[(L-1)&1]>2){ const TV&V=tri(L,b,v,lf); bool fre=false; for(int i=1;i<L-1;i++) if(!(b>>i&1)&&(i!=v||lf)) fre=true; bool vb=!lf&&!(b>>v&1); int F=S[0],G=S[(L-1)&1]; unsigned got[6][16]={}; for(auto&r:V) if(r[1]<=CM){ int a=r[0],c=r[1],f=r[2],da=F-1-a,df=G-1-f; int pq=(a&1)|(f&1)<<1; if(a<=SA&&f<=SA)got[1][c]|=1<<pq; if(a<=SA&&f<=1)got[2][c]|=1<<pq; if(a<=SA&&df<=1)got[3][c]|=1<<pq; if(a<=1&&df<=SA)got[4][c]|=1<<pq; if(da<=1&&f<=1)got[5][c]|=1<<pq; }
+   for(int q=1;q<=5;q++){ bool ok=true; for(int c=CL;c<=CM&&ok;c++) for(int pq=0;pq<4;pq++){ int D=(F-1)*(((S[0]+S[1])-F)-1); if(b&1)D+=pq&1; if(b>>(L-1)&1)D+=pq>>1; if(vb)D+=c; if(!fre&&(D&1)) continue; if(!(got[q][c]>>pq&1)){ok=false;break;} } if(ok)res|=1<<q; } }
+ return okm[k]=res; }
+// lazy tree: contexts of GL steps on each side; those with all 20 (use, side of e, side of f) settled stop, the others grow by one step on each side
+int main(int ac,char**av){ if(!T.load(av[1])) return 1; int G0=atoi(av[2]),G1=atoi(av[3]); double lim=atof(av[4]); SA=60; double t0=omp_get_wtime(); struct C{unsigned long long w;int lf;unsigned open;}; vector<C> cur; for(int lf=0;lf<2;lf++) for(unsigned w=0;w<(1u<<(2*G0+1));w++){ if(lf&&!(w>>G0&1)) continue; bool z=false; for(int i=0;i+2<2*G0+1;i++) if(!(w>>i&7)) z=true; if(!z) cur.push_back({w,lf,0xfffff}); }
+ if(PRx<1){ mt19937 g(5); shuffle(cur.begin(),cur.end(),g); cur.resize(max<size_t>(1,cur.size()*PRx)); }
+ for(int GL=G0;GL<=G1&&!cur.empty();GL++){ vector<C> nx; atomic<bool> stop{false}; atomic<long> done{0}; 
+  #pragma omp parallel for schedule(dynamic,16)
+  for(size_t i=0;i<cur.size();i++){ if(stop) continue; if(omp_get_wtime()-t0>lim){stop=true;continue;} C c=cur[i]; if(used>40000000){mem.clear();okm.clear();used=0;} for(int s=2;s<=2*GL&&c.open;s++) for(int g=1;g<=GL&&c.open;g++){ int h=s-g; if(h<1||h>GL||(GL>G0&&g<GL&&h<GL)) continue; int L=g+h+1; W64 b=(c.w>>(GL-g))&((1ull<<L)-1); int S[2]; sz(L,b,S); if(S[0]+S[1]>WM) continue; int u=uses(L,b,g,c.lf); for(int q=1;q<=5;q++) if(u>>q&1) c.open&=~(1u<<((q-1)*4+(g&1)*2+(h&1))); } done++;
+   if(c.open){
+    #pragma omp critical
+    nx.push_back(c); } }
+  printf("steps each side %d: contexts %zu, still open %zu%s (%.0fs)\n",GL,cur.size(),nx.size(),stop?" STOPPED by time":"",omp_get_wtime()-t0); fflush(stdout); if(stop||GL==G1){ for(size_t i=0;i<nx.size()&&i<5;i++){ printf("  open %05x lf %d ",nx[i].open,nx[i].lf); for(int k=0;k<2*GL+1;k++) putchar('0'+(nx[i].w>>k&1)); puts(""); } break; }
+  if(const char*sv=getenv("SAVE")){ FILE*f=fopen(sv,"w"); fprintf(f,"%d\n",GL); for(auto&c:nx) fprintf(f,"%llx %d %x\n",c.w,c.lf,c.open); fclose(f); }  // open list of the last level, to restart by hand
+  vector<C> up; for(auto&c:nx) for(int e=0;e<4;e++){ unsigned long long w=(c.w<<1)|(e&1)|((unsigned long long)(e>>1)<<(2*GL+2)); if(!(w&7)||!(w>>(2*GL)&7)) continue; up.push_back({w,c.lf,c.open}); } cur.swap(up); } printf("time %.0fs\n",omp_get_wtime()-t0); }
