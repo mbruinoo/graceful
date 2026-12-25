@@ -38,8 +38,8 @@ inline bool verify(W w, const Lab& a, int p, int q) { int S[2]; w.sides(S); set<
   for (int i = 0; i < L; i++) { if (!put(i & 1, a.s[i])) return false; if (w.at(i)) { if (!put(!(i & 1), a.l[i])) return false; sums.insert(a.s[i] + a.l[i]); } if (i) sums.insert(a.s[i] + a.s[i - 1]); }
   return (int)sums.size() == w.n() - 1 && *sums.begin() == 0 && *sums.rbegin() == w.n() - 2; }
 inline int envi(const char* k, int d) { const char* e = getenv(k); return e ? atoi(e) : d; }
-// threshold: floor(CA n / CB) - CC, never below LO
-inline int mu(int n) { static const int CA = envi("CA", 26), CB = envi("CB", 100), CC = envi("CC", 3), LO = envi("LO", 4); return max(LO, CA * n / CB - CC); }
+// threshold: floor(CA n / CB) - CC, never below LO; LO up to FLAT nodes (more than the statement needs, but it makes the larger sizes easier)
+inline int mu(int n) { static const int CA = envi("CA", 26), CB = envi("CB", 100), CC = envi("CC", 3), LO = envi("LO", 4), FL = envi("FLAT", 0); return n <= FL ? LO : max(LO, CA * n / CB - CC); }
 // search along the spine for one demand: 1 found, 0 none, -1 limit
 struct Srch { W w; int S[2], L, q; long lim, cnt; M use[2], sm, full; Lab a; mt19937 rng{1}; bool rnd = false;
   bool go(int i) { if (i == L) return true; if (++cnt > lim) return false; int sd = i & 1, prev = i ? a.s[i - 1] : 0, e = (L - 1) & 1;

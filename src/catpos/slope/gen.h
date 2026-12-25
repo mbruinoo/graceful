@@ -4,7 +4,7 @@
 // Words that are not free, (-,0,00) 1^j (-,0,00): own rows NF, by joins inside the class.
 #pragma once
 #include "tab.h"
-const int NM = 124;
+const int NM = 144;
 struct Ty { int n, s, par, a, b; int id() const { return (((n * 96 + s) * 2 + par) * 2 + a) * 2 + b; } int F() const { return s; } int G() const { return par ? n - s : s; } Ty rev() const { return {n, G(), par, b, a}; } };
 struct Know { Tables T; vector<u32> at; vector<M> d; map<W, vector<M>> nf; vector<vector<W>> forms;
   Know() : at(NM * 96 * 8, ~0u), forms(NM) {}
@@ -30,7 +30,7 @@ struct Know { Tables T; vector<u32> at; vector<M> d; map<W, vector<M>> nf; vecto
   void save(const char* f) const { FILE* o = fopen(f, "wb"); size_t a[2] = {at.size(), d.size()}; fwrite(a, 8, 2, o); fwrite(at.data(), 4, a[0], o); fwrite(d.data(), 16, a[1], o); fclose(o); }
   bool load(const char* f) { FILE* o = fopen(f, "rb"); if (!o) return false; size_t a[2]; if (fread(a, 8, 2, o) != 2) return false; at.resize(a[0]); d.resize(a[1]); bool r = fread(at.data(), 4, a[0], o) == a[0] && fread(d.data(), 16, a[1], o) == a[1]; fclose(o); return r; } };
 // The walk for one demand (type t, p, q): read the word from the first step; before each letter ask whether a cut here works whatever the rest is.
-struct Walk { const Know& K; Ty t; int p, q, S[2], g; vector<u32> seen; u32 stamp = 0; long steps, cap; Walk(const Know& k) : K(k), seen(NM * 128 * 32, 0) {}
+struct Walk { const Know& K; Ty t; int p, q, S[2], g; vector<u32> seen; u32 stamp = 0; long steps, cap; int XN; /* free beginnings of more than XN nodes are merged; right for every XN <= T.N, larger is stronger */ Walk(const Know& k) : K(k), XN(k.T.N), seen(NM * 128 * 32, 0) {}
   bool fits(int r0, int r1) const { return r0 >= 0 && r1 >= 0 && 3 * min(r0, r1) >= r0 + r1 - 1; }
   // cut before letter l; x given by its known rows xo (p itself) and xi (p - Fy); rest: type of the free rests
   bool cutOK(M xo, M xi, int c0, int c1, int len, int l) const { int m = t.n - c0 - c1, r[2] = {S[0] - c0, S[1] - c1}, zs = (len - 1) & 1; int c[2] = {c0, c1}; int P = c[zs], Q = r[!zs]; // the rest starts on side !zs
@@ -43,12 +43,12 @@ struct Walk { const Know& K; Ty t; int p, q, S[2], g; vector<u32> seen; u32 stam
         if (q >= Gx && (rv(K.g(x, p), P) & K.row(yr, q - Gx) & low(Q))) f = true; else if (q < S[g] - Gx && (K.g(x, p - (S[0] - c[0])) & rv(K.row(yr, q), Q) & low(P))) f = true; }
       if (!f) return false; }
     return true; }
-  // k = explicit beginning, or null for a free one of more than T.N nodes, known only by sizes, last two letters (tail, older = bit 0) and first letter a
+  // k = explicit beginning, or null for a free one of more than XN nodes, known only by sizes, last two letters (tail, older = bit 0) and first letter a
   bool go(const W* k, int c0, int c1, int len, int tail, int a) { if (++steps > cap) return false; int m = t.n - c0 - c1; if (m == 0) return ((len - 1) & 1) != g || c0 != S[0] || (tail >> 1) != t.b || (k && !isFree(*k)); if (!fits(S[0] - c0, S[1] - c1)) return true;
     if (!k) { size_t h = ((((size_t)(c0 + c1) * 128 + c0) * 4 + tail) * 2 + (len & 1)) * 2 + a; if (seen[h] == stamp) return true; seen[h] = stamp; }
     int Fy = S[0] - c0; M xo, xi; if (k) xo = K.row(*k, p), xi = K.row(*k, p - Fy); else { Ty x{c0 + c1, c0, (len - 1) & 1, a, tail >> 1}; xo = K.g(x, p); xi = K.g(x, p - Fy); }
     for (int l = 0; l < 2; l++) { if (!l && len >= 2 && tail == 0) continue; if ((xo || xi) && cutOK(xo, xi, c0, c1, len, l) && restsOK(k, c0, c1, len, tail, a, l)) continue; int d[2] = {c0, c1}; d[len & 1]++; if (l) d[!(len & 1)]++; int t2 = (tail >> 1) | l << 1;
-      if (k) { W w = k->add(l); bool ex = d[0] + d[1] <= K.T.N || !isFree(w); if (!go(ex ? &w : nullptr, d[0], d[1], len + 1, t2, a)) return false; } else if (!go(nullptr, d[0], d[1], len + 1, t2, a)) return false; }
+      if (k) { W w = k->add(l); bool ex = d[0] + d[1] <= XN || !isFree(w); if (!go(ex ? &w : nullptr, d[0], d[1], len + 1, t2, a)) return false; } else if (!go(nullptr, d[0], d[1], len + 1, t2, a)) return false; }
     return true; }
   void set(Ty t_, int p_, int q_, long cap_) { t = t_; p = p_; q = q_; cap = cap_; steps = 0; S[0] = t.s; S[1] = t.n - t.s; g = t.par; stamp++; }
   bool run(Ty t_, int p_, int q_, long cap_) { set(t_, p_, q_, cap_); W w{1, (M)t.a}; return go(&w, 1, t.a, 1, t.a << 1, t.a); } };
