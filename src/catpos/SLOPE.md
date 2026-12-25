@@ -10,6 +10,8 @@
 >
 > *there is an α-labelling with the first spine node on place p and the last one on place q, unless the parity rule (aprime §2) excludes it. For 17 to 38 nodes the same holds for every q ≥ 4.*
 
+*Added by the helm, 25 Dec 2026:* **Proved**, with a computer-checked base. Referee A: stands, no repair ([report](../../tools/meet/referee/slope_A.md)); reader B's proof of record, whose check passes: [`aprime26_25dec.md`](../../notes/proofs/aprime26_25dec.md). The status words below are the writer's, as written before those two.
+
 Status: **Conjecture** until it has its referee and its reader. The argument is complete: computation at 17 to 84 nodes, by hand from 85 on. One program lineage for the base. No novelty claim.
 
 ![promised places before and now, and one tree](../../figures/slope26.png)
