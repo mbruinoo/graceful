@@ -1,0 +1,36 @@
+// (block triples as in blemma.cpp) Finite lemma about the exact block B round v (v a spine node, or the leaf of its step). Triples (place of first step, place of v, place of last step)
+// come from complete enumeration to 10 nodes and joins with the tables (all pairs of end places, words to 25 nodes) above that: "found", never "impossible".
+// For every context of GL steps on each side of v: is there a window for each of the five uses, for all c = 0..5 and all allowed parities?
+#include "chain.h"
+typedef vector<array<unsigned char,3>> TV; struct Key{int L;unsigned b;int v,lf; bool operator<(const Key&o)const{return tie(L,b,v,lf)<tie(o.L,o.b,o.v,o.lf);} };
+static thread_local size_t used=0; static thread_local map<Key,TV> mem; static int EX=getenv("EX")?atoi(getenv("EX")):10; static int SA=4,CM=getenv("CM")?atoi(getenv("CM")):3,WM=getenv("WM")?atoi(getenv("WM")):26;
+static void sz(int L,unsigned b,int*S){ S[0]=S[1]=0; for(int i=0;i<L;i++){S[i&1]++; if(b>>i&1)S[!(i&1)]++;} }
+static const TV& tri(int L,unsigned b,int v,int lf){ Key k{L,b,v,lf}; auto it=mem.find(k); if(it!=mem.end()) return it->second; int S[2]; sz(L,b,S); int n=S[0]+S[1]; static thread_local bool seen[48][64][48]; memset(seen,0,sizeof seen); vector<array<unsigned char,3>> R; auto add=[&](int a,int c,int f){ if(c<=CM&&!seen[a][c][f]){seen[a][c][f]=1;R.push_back({(unsigned char)a,(unsigned char)c,(unsigned char)f});} };
+ if(n<=EX){ int pl[40],ly[40]; function<void(int,unsigned,unsigned,unsigned)> go=[&](int i,unsigned u0,unsigned u1,unsigned sm){ if(i==L){ if(sm==(1u<<(n-1))-1) add(pl[0],lf?ly[v]:pl[v],pl[L-1]); return; } int sd=i&1; for(int x=0;x<S[sd];x++){ if((sd?u1:u0)>>x&1) continue; unsigned s2=sm; if(i){int e=x+pl[i-1]; if(sm>>e&1)continue; s2|=1u<<e;} pl[i]=x; unsigned v0=u0,v1=u1; (sd?v1:v0)|=1u<<x; if(!(b>>i&1)){go(i+1,v0,v1,s2);continue;} for(int y=0;y<S[!sd];y++){ unsigned&o=sd?v0:v1; if(o>>y&1||s2>>(x+y)&1)continue; o|=1u<<y; ly[i]=y; go(i+1,v0,v1,s2|1u<<(x+y)); o&=~(1u<<y);} } }; go(0,0,0,0); }
+ else { int vs=lf?!(v&1):(v&1),es=0,fs=(L-1)&1; for(int c=1;c<L;c++){ bool right=c<=v; // v in the right piece
+   int Lx=c,Ly=L-c; unsigned bx=b&((1u<<c)-1),by=b>>c; int A[2],Bs[2],t2[2]; sz(Lx,bx,A); sz(Ly,by,t2); Bs[c&1]=t2[0];Bs[!(c&1)]=t2[1]; int zs=(c-1)&1,us=c&1; TV V=right?tri(Ly,by,v-c,lf):tri(Lx,bx,v,lf); memset(seen,0,sizeof seen); for(auto&r:R) seen[r[0]][r[1]][r[2]]=1; Wd o{right?Lx:Ly,right?bx:by}; if((right?A[0]+A[1]:Bs[0]+Bs[1])>T.N) continue; const uint32_t*Rw=T.row(o);
+   for(auto&r:V) for(int low=0;low<2;low++){ // low: x low
+     if(right){ int u=r[0]; int z=low?A[zs]-1-u:Bs[us]-1-u; if(z<0||z>=A[zs]) continue; int c2=r[1]+(low?A[vs]:0),f=r[2]+(low?A[fs]:0); for(int e=0;e<A[0];e++) if(Rw[e]>>z&1) add(e+(low?0:Bs[es]),c2,f); }
+     else { int z=r[2]; int u=low?A[zs]-1-z:Bs[us]-1-z; if(u<0||u>=Bs[us]) continue; int c2=r[1]+(low?0:Bs[vs]),e=r[0]+(low?0:Bs[es]); uint32_t m=Rw[u]; for(;m;m&=m-1) add(e,c2,__builtin_ctz(m)+(low?A[fs]:0)); } } } }
+ used+=R.size(); return mem[k]=R; }
+// THE DIRECT ARGUMENT, tested: every node v (spine node, or leaf with LEAF=1), every place t <= (R-1)/2, only the eight layouts of INNER3.md with B exact round v (at most BN nodes):
+// U: X|B|Y (B<X<Y); I: X|M|B|Y (M<B<X<Y); S: X|B|M|Y (X<M<B<Y); L0, L1; L2, L4; R2: X|M|B|M'|Y (X<M'<B<M<Y); and their mirror images. All cuts are tried; exact integer conditions with parity.
+// input: words, one per line. Pieces between: 14 nodes or more. MM,CA,CB = threshold of A'. No use of "N on both sides of v", no induction.
+static Lay lay(int nb,initializer_list<int> h){ Lay l; l.k=nb-2; int i=0; for(int x:h) l.h[i++]=x; if(!sepm(l.h,0,nb-1,l)) abort(); return l; }
+static Lay U_,I_,S_,L0,L1,L2,L4,R2; static const int ML=getenv("ML")?atoi(getenv("ML")):14; static int BB=12;
+struct Tr{ set<array<int,3>> s; }; static thread_local map<Key,Tr> tm_;
+static const set<array<int,3>>& TRI(const string&w,int i,int j,int v,int lf){ unsigned b=0; for(int k=i;k<j;k++) if(w[k]=='1') b|=1u<<(k-i); Key k{j-i,b,v-i,lf}; auto it=tm_.find(k); if(it!=tm_.end()) return it->second.s; Tr t; for(auto&r:tri(j-i,b,v-i,lf)) t.s.insert({r[0],r[1],r[2]}); return tm_[k].s=t.s; }
+static const char* go1(const Pz&P,int v,int lf,int t,int stage){ int L=P.w.size(),vs=lf?!(v&1):(v&1); for(int i=v;i>=1;i--){ if(P.nodes(i,v+1)>BB) break; for(int j=v+1;j<L&&P.nodes(i,j)<=BB;j++){ int b=P.cnt(i,j,vs),xr=P.cnt(0,i,vs); const auto&TR=TRI(P.w,i,j,v,lf); if(TR.empty()) continue;
+  if(stage==0){ int st[4]={0,i,j,L}; if(t<b&&chainOrd(P,st,3,1,U_,TR,vs,t)) return "U";
+   for(int c=i-1;c>=1;c--){ int r=P.cnt(c,i,vs); if(r>t) break; if(r<=t-b||P.nodes(c,i)<ML) continue; int s[5]={0,c,i,j,L}; if(chainOrd(P,s,4,2,I_,TR,vs,t)) return "I"; }
+   for(int c=j+1;c<L;c++){ int r=P.cnt(j,c,vs); if(r>t) break; if(P.nodes(j,c)<ML) continue; int s[5]={0,i,j,c,L}; if(r>t-b&&chainOrd(P,s,4,1,L0,TR,vs,t)) return "L0"; if(r+xr<=t&&r+xr>t-b){ if(chainOrd(P,s,4,1,S_,TR,vs,t)) return "S"; if(chainOrd(P,s,4,1,L1,TR,vs,t)) return "L1"; } } }
+  else if(stage==1){ for(int c=1;c<i;c++){ if(P.nodes(c,i)<ML) break; int p=P.cnt(0,c,vs); if(p>t) break; for(int d=j+1;d<L;d++){ int r=p+P.cnt(j,d,vs); if(r>t) break; if(r<=t-b||P.nodes(j,d)<ML) continue; int s[6]={0,c,i,j,d,L}; if(chainOrd(P,s,5,2,R2,TR,vs,t)) return "R2"; } } }
+  else { for(int c=j+1;c<L;c++){ if(P.nodes(j,c)<ML) continue; int m2=P.cnt(j,c,vs); for(int d=c+1;d<L;d++){ int m3=P.cnt(c,d,vs); if(xr+m3>t) break; if(P.nodes(c,d)<ML) continue; int s[6]={0,i,j,c,d,L}; if(xr+m3>t-b&&chainOrd(P,s,5,1,L2,TR,vs,t)) return "L2"; if(xr+m2+m3<=t&&xr+m2+m3>t-b&&chainOrd(P,s,5,1,L4,TR,vs,t)) return "L4"; } } } } } return nullptr; }
+int main(int ac,char**av){ if(!T.load(av[1])) return 1; if(ac>2) BB=atoi(av[2]); double lim=ac>3?atof(av[3]):50; double pr=ac>4?atof(av[4]):1; initOrd(); U_=lay(3,{1,0,2}); I_=lay(4,{2,0,1,3}); S_=lay(4,{0,2,1,3}); L0=lay(4,{2,1,0,3}); L1=lay(4,{1,2,0,3}); L2=lay(5,{1,2,3,0,4}); L4=lay(5,{2,3,1,0,4}); R2=lay(5,{0,3,2,1,4}); vector<string> ws; string ln; while(cin>>ln) ws.push_back(ln); double t0=omp_get_wtime(); for(int lf=0;lf<2;lf++){ long n=0,bad=0; map<string,long> hk; map<int,int> ht; int skipped=0; double t1=omp_get_wtime();
+ #pragma omp parallel for schedule(dynamic,1)
+ for(size_t q=0;q<ws.size();q++){ if(omp_get_wtime()-t1>lim/2){
+   #pragma omp atomic
+   skipped++; continue; } const string&w=ws[q]; string r(w.rbegin(),w.rend()); Pz P(w),Q(r); int L=w.size(); mt19937 g(q); for(int v=1;v<L-1;v++){ if(lf&&w[v]=='0') continue; int R=P.cnt(0,L,lf?!(v&1):(v&1)); for(int t=0;t<=(R-1)/2;t++){ if(pr<1&&g()%1000000>=pr*1000000) continue; const char*a=nullptr; for(int s=0;s<3&&!a;s++){ a=go1(P,v,lf,t,s); if(!a) a=go1(Q,L-1-v,lf,t,s); }
+   #pragma omp critical
+   { n++; if(a) hk[a]++; else { bad++; ht[t]++; if(bad<=4) printf("LEFT %s n %d R %d v %d t %d %s\n",lf?"leaf":"spine",P.nodes(0,L),R,v,t,w.c_str()); } } } } if(mem.size()>200000){mem.clear();} if(tm_.size()>50000) tm_.clear(); }
+ printf("%s: pairs %ld, left %ld, words skipped for time %d (%.0fs) ",lf?"leaf":"spine",n,bad,skipped,omp_get_wtime()-t0); for(auto&p:hk) printf(" %s:%ld",p.first.c_str(),p.second); puts(""); for(auto&p:ht) printf(" t%d:%d",p.first,p.second); puts(""); fflush(stdout); } }

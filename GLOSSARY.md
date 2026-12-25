@@ -1323,6 +1323,11 @@ stacked. Used in [`THREE.md`](src/catpos/THREE.md): it worked for every tree tri
 
 ![a tree in four pieces, and the labelling they give](figures/three_pieces.png)
 
+A long piece may also stand between the left end and the short piece. With both kinds of cut, every inner node of every large caterpillar tried was reached
+([`INNER3.md`](src/catpos/INNER3.md), **Observation**; the statement for all sizes is a **Conjecture**).
+
+![the long piece between the left end and the short piece with v](figures/inner_direct.png)
+
 *Room*: how far the tightest of the size conditions is from failing, as a part of the number of nodes. Room 0.0027 at 2,000 nodes is about 5 nodes.
 
 ## Status words
