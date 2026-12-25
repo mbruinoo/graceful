@@ -63,7 +63,7 @@ def rngs(x):
     """range of an expression made of atoms only"""
     return parts(x)[2],-parts(-x)[2]
 def near(P,dr):
-    """a cut whose number of R-nodes is that of the base cut P plus dr (atoms): its O-nodes differ by at most 2|dr|+1"""
+    """Base cuts (H, G, G1, H1, Gs, Gk, Hs, Hk) are always the FIRST cut from v outwards with the stated number of nodes on R, so equal numbers mean the same cut. This: a cut whose number of R-nodes is that of the base cut P plus dr (atoms): its O-nodes differ by at most 2|dr|+1"""
     lo,hi=rngs(dr); return (P[0]+dr, P[1]+atom(-(2*max(0,-lo)+1) if lo<0 else 0, 2*max(0,hi)+1 if hi>0 else (1 if hi==0 else 0)))
 def free(P): return near(P,atom(0,6))    # the first cut after P on the wanted side, or two or four steps later
 def mu(m): return SL*(m[0]+m[1])-3       # at least the threshold floor(26|M|/100)-3

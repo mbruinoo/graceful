@@ -17,9 +17,10 @@ Status: **Conjecture**. The argument below is complete and computer-assisted; no
 | The claim above | **Conjecture** (complete argument, unrefereed) |
 | The eleven layouts give real labellings exactly when the printed joints hold (§2) | argued in §2; also tested on 960,000 random stacks, 0 disagreements |
 | The size conditions as programmed ([`conds.py`](inner4/conds.py)) are enough for the joints of §2 | **Observation**: about 200,000 random cases where the conditions hold, every joint solvable ([`test_conds.py`](inner4/test_conds.py)) |
+| The inequalities the certificate of §5 assumes are true of real words | **Observation**: about 830,000 inequalities on 1,300 random words, 0 false ([`test_sizes.py`](inner4/test_sizes.py)) |
 | Lemma 1 (short piece round v, both sides long), Lemma 2 (v near an end, or t small), Lemma 3 (t small, both sides long) | closed, all surroundings, one program each (§4) |
 | Sizes: some layout has room for every t ≥ 900 once n ≥ 14,000 (§5) | closed: a finite search tree, each leaf a linear program in floating point, bounded again from its dual solution; not redone in exact arithmetic |
-| The printed conditions, followed literally by a program, reach every pair (node, place) outside Theorem U₂ | **Observation**, sampled: @@TESTS@@ |
+| The printed conditions, followed literally by a program, reach every pair (node, place) outside Theorem U₂ | **Observation**, sampled: about 95,000 pairs at 143 to 16,886 nodes, 0 left; 46 left of 40,000 at 83 to 131 nodes (§7) |
 
 ## Words
 
@@ -134,7 +135,7 @@ Result ([`lemma3.cpp`](inner4/lemma3.cpp)): **closed** for t = 0, …, 12 and fo
 
 By symmetry let X̂ have at most as many nodes on R as Ŷ. Write x̂ = X̂_R.
 
-**The question.** Let every condition of the table be written with worst values for all bounded terms: the counts of nodes of B before and after v's step on each side (table below), the places inside B, c ∈ {7, …, 10}, roundings, the shifts of §3 (0 to 6 on R, hence at most 13 on O), the difference of at most 2d + 1 on O when a cut moves by d on R, and μ(m) ≤ 0.26 m − 3. Each condition is then "a linear expression in the sizes ≥ 0". The unknown sizes are: x̂, X̂_O, R, Ŷ_O and the number of nodes on O up to each of finitely many cuts, placed where the number of nodes on R is ⌊i t/N⌋ from v, or t − x̂ + ⌊i t/N⌋, or ⌊i t/N⌋ from the left end. They satisfy the inequality "Sizes" of §1 between any two cuts, R ≥ 2t + 1, and n ≥ ν t.
+**The question.** Let every condition of the table be written with worst values for all bounded terms: the counts of nodes of B before and after v's step on each side (table below), the places inside B, c ∈ {7, …, 10}, roundings, the shifts of §3 (0 to 6 on R, hence at most 13 on O), the difference of at most 2d + 1 on O when a cut moves by d on R, and μ(m) ≤ 0.26 m − 3. Each condition is then "a linear expression in the sizes ≥ 0". The unknown sizes are: x̂, X̂_O, R, Ŷ_O and the number of nodes on O up to each of finitely many cuts, placed where the number of nodes on R is ⌊i t/N⌋ from v, or t − x̂ + ⌊i t/N⌋, or on the left of v where it is ⌊i t/N⌋ from v (always the first such cut, counted from v). They satisfy the inequality "Sizes" of §1 between any two cuts, R ≥ 2t + 1, and n ≥ ν t.
 
 | layout | Lemma, use | steps of B before / after v's step, at most | nodes of B on R / on O, at most |
 |---|---|---|---|
@@ -175,7 +176,18 @@ Let t < 900. M has at most t nodes on R, so |M| ≤ 3t + 1; B has at most 34 nod
 
 [`follow.cpp`](inner4/follow.cpp) takes a tree, v and t, and tries exactly the layouts and the end values printed in §2, both ways round, with the parity rule evaluated and B from tables. No other choices are allowed.
 
-@@TESTTABLE@@
+| nodes | pairs | left over | of these in words of Theorem U₂ |
+|---|---|---|---|
+| 83 to 131 | 40,000 | 278; with B up to 34 nodes 265 | 219 |
+| 143 to 251 | 40,002 | 3 | 3 |
+| 293 to 401 | 40,005 | 1 | 1 |
+| 302 to 3,000 | 6,000 | 0 | |
+| 898 to 1,101 | 6,006 | 0 | |
+| 1,318 to 16,886 (referee A's own families, `words_y.py`) | 168 | 0 | |
+| 2,801 to 3,200 | 3,005 | 0 | |
+| 13,512 to 14,485 | 406 | 0 | |
+
+In the first row 46 pairs at 90 to 111 nodes, outside Theorem U₂, are not reached by the printed layouts. That is far below the claim.
 
 The words come from families written anew after referee A's description ([`pairs.py`](inner4/pairs.py)): poor first part and rich last part, nearly all leafed, many switches, mixed stretches; t near R/2, small, near |X̂|; v near an end. The program answers "do the printed conditions hold"; it does not build labellings of thousands of nodes. All 11 layouts were built and tested at small sizes (§2). B has at most 20 nodes here, 34 in the last try at the pairs left in the first row.
 

@@ -7,6 +7,7 @@ for q in "L0 S I" "L1 L2 R2" "L4 L7" "L6 W"; do python3 "$D/test_conds.py" 20000
 "$O/lemma1" 5 30 1200 | cut -c1-400                               # Lemma 1; about 3 minutes
 "$O/lemma2" 0 27 20 60; "$O/lemma2" big 24 120                    # Lemma 2
 "$O/lemma3" 0 12 14 60; "$O/lemma3" 13 inf 14 60                  # Lemma 3
+for s in 3 4 5 6; do python3 "$D/test_sizes.py" 300 $s & done; wait     # section 5: hypotheses of the certificate on real words
 sh "$D/chain.sh" 14000 "$O/n14" 900 1000 1500 2000 2200 2500 # section 5, t from 900 to 2,500
 python3 "$D/bounds.py" 900                                        # section 6
 t(){ python3 "$D/pairs.py" $1 $2 $3 $4 | "$O/follow" 20 | tail -1; }
