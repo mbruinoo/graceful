@@ -8,7 +8,7 @@
 
 **Verdict: proof complete, my check passes.** Status: **Proved**, computer-assisted: the finite facts about short pieces and the size part are computed, each by two separate programs, the size part in exact fractions (§8). By hand: stacking (§2), parity (§5), and how the parts fit together (§§6, 7).
 
-*Added by the helm, 25 Dec 2026:* the parity section, the Stacking Lemma and the hand part of Lemma 3 are new in this file. The notebook's ledger and README hold the word Proved until referee A has attacked them (ledger row 272).
+*Added by the helm, 25 Dec 2026:* referee A has attacked the parts that were new in this file (Stacking Lemma, parity, Lemma 3 by hand, coverage): holds, with three repairs that do not touch the argument ([report, last section](../../tools/meet/referee/inner4_A.md)): `verify.py` should also test that the two cuts of a row of type 'x' lie on the same side of v (no certificate uses such a row; all pass with the test added, `inner4_A/strict.py`); in §8 the rows for Lemma 2 and Lemma 3 should cite the referee's MINS=7 runs. Ledger row 273.
 
 This settles [Conjecture H](../../src/catpos/HALF.md) for all trees of at least 14,000 nodes. From 16 to 13,999 nodes it stays a **Conjecture** (Theorem U₂ covers part of these trees; §11 lowers the number to 12,500). No novelty claim; no new literature search was made.
 

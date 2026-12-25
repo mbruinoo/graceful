@@ -6348,7 +6348,7 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 
 ## 42. Every place of every node: classes of caterpillars
 
-Three theorems for all sizes, all by the same method (*halving*: cut the spine near the middle, label the two
+Several theorems for all sizes (the latest, for every node with no side condition, at the end of this section). Three theorems for all sizes, all by the same method (*halving*: cut the spine near the middle, label the two
 halves, lay one inside the other with the joining rule of §39). Each says that in a class of caterpillars **every
 node takes every place of its side in some α-labelling**, so in particular every node can get the number 0 in a
 graceful labelling, and two trees of the class joined by any edge have an α-labelling.
@@ -6429,6 +6429,24 @@ the pairs (node, place) on samples, so Conjecture H ([`src/catpos/HALF.md`](src/
 **Conjecture**. The idea first tried, a demand carrying the exact sum, **Fails** as the key: it excludes nothing
 beyond parity when no three bare spine nodes are in a row (**Observation**: all such caterpillars at 20 and 24
 nodes). Not a claim that the result is new.
+
+**Every node, with no condition on the sides, for large trees.** **Proved**, computer-assisted (25 Dec 2026;
+ledger rows 267 to 273). *Every caterpillar with n ≥ 14,000 nodes, at most 3 edges at every node and no three
+bare spine nodes in a row: every node takes every place of its side in an α-labelling; only if the tree has a
+single two-neighbour node does that node take exactly the even places.* This is Conjecture H of
+[`src/catpos/HALF.md`](src/catpos/HALF.md) with an explicit size. One direct cut, no induction on the node: a short
+piece round v from an exact table, the two ends by the far-end theorem, at most two long pieces by the 26 percent
+theorem, stacked in one of eleven orders; trees in the two-ahead class are taken from Theorem U₂. The sizes are
+settled by about 210,800 linear certificates verified in exact fractions by two checkers. Proof of record:
+[`inner_25dec.md`](notes/proofs/inner_25dec.md) (reader B; whole labellings built and tested to 39,842 nodes, 0
+wrong), attacked twice by referee A ([`inner4_A.md`](tools/meet/referee/inner4_A.md): the writer's text stands
+with repairs; reader B's final text holds, with three repairs to a checker and to two citations, none touching
+the argument). Found in [`INNER3.md`](src/catpos/INNER3.md) and [`INNER4.md`](src/catpos/INNER4.md), where seven
+false lines were found and repaired on the way. Picture: [`figures/inner_lift.png`](figures/inner_lift.png).
+Known limits: the certificates come from one search (verified, not re-found); tests on whole trees are samples;
+below 14,000 nodes the statement is open (the printed layouts do miss a few pairs below about 3,000 nodes), and
+complete tables exist only to 24 nodes. **No literature search has been made for this statement: not a claim of
+novelty.**
 
 **Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"
 for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos and Richter (Graphs Combin. 36,

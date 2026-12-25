@@ -7,6 +7,8 @@
 
 **Conjecture H.** *There is a number N such that for every [caterpillar](../../GLOSSARY.md#caterpillar) with n ≥ N nodes, at most 3 edges per node, and no three marked nodes in a row (marked: two-neighbour nodes of the inner path, its two ends aside), every node takes every place of its side in α-labellings; only if a tree has a single two-neighbour node, that node takes exactly the even places.*
 
+*Added by the helm, 25 Dec 2026:* **Proved for N = 14,000**, computer-assisted: [`inner_25dec.md`](../../notes/proofs/inner_25dec.md), ledger rows 267 to 273. The least N is not known; below 14,000 the statement stays a Conjecture.
+
 Evidence: the random scan of §1, and referee A's complete run at 16 to 24 nodes ([report, §6](../../tools/meet/referee/wide_A.md)): among *all* caterpillars with at most 3 edges per node the only ones that miss a place, parity exception aside, are the paths of 17 and 21 nodes (an exact count, **Classical**: Cattell 2007). There is no proof plan for it at present.
 
 ## 1. Coarse scan
