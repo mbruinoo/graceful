@@ -1,6 +1,6 @@
 # Every inner node at slope 0.26: a direct cut, without induction
 
-**Found (25 Dec 2026).** Granting Statement A′ with slope 0.26, an inner node v of a large caterpillar can be put on any place by **one cut into at most five pieces**. Only one short piece contains v. Nothing is assumed about inner nodes of smaller trees, so there is no induction and no computed base of trees between 25 nodes and the large ones. Leaves are treated the same way as spine nodes.
+**Found (25 Dec 2026).** Granting Statement A′ with slope 0.26, an inner node v of a large caterpillar can be put on any place by **one cut into at most five pieces** (**Conjecture**: the hand argument is an outline, the programs found no exception). Only one short piece contains v. Nothing is assumed about inner nodes of smaller trees, so there is no induction and no computed base of trees between 25 nodes and the large ones. Leaves are treated the same way as spine nodes.
 
 > **Direct cut.** *Cut the word into **X | … | B | … | Y**. X and Y are the two ends of the word and use [Statement N](../../notes/proofs/aprime_24dec.md). B is a short piece with v inside, labelled exactly. Between them stand at most two long pieces, which use [A′-26](SLOPE.md). Eight orders of stacking the pieces, and their mirror images, are enough.*
 
