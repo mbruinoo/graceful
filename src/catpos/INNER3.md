@@ -12,7 +12,7 @@
 
 | Claim | Status |
 |---|---|
-| [Conjecture H](HALF.md) follows from A′-26, by the direct cut | **Conjecture**. Hand argument in outline (§2 to §4); two finite lemmas only partly run (§5) |
+| [Conjecture H](HALF.md) follows from A′-26, by the direct cut | **Conjecture**. Hand argument in outline (§2 to §4); of the two finite lemmas one is closed, the other only for t = 0 and 1 (§5) |
 | Short X at slope 0.26: L0, L1, L2, L4 always leave room, by hand, for t large | **Conjecture**, argued in §3 |
 | All eight layouts give real labellings with v where the formula says | **Observation**: 16,917 built from random small pieces (249 for I, the rarest, 5,033 for U), 0 wrong; the counts vary a little with the speed of the machine |
 | Every pair (inner node, place) is reached, 90 to 420 nodes, words outside [Theorem U](../../notes/proofs/wide_24dec.md) | **Observation** on sampled words (§6): 0 left once B may have 16 nodes |
@@ -67,7 +67,7 @@ Scale t to 1. The worst case is R − t = 1. Let X have b nodes on R and a on O,
 
 ## 4. Parity
 
-A piece obeys a parity rule only if it has at most one bare step with two neighbours. If a long piece does, move its cut by two steps: it then becomes 1^k, which has no rule, or gains a second bare step. This costs a freedom of four consecutive values of c, which B supplies (§5). The pieces form a chain and each gives at most one parity equation, so the system can only fail if *every* piece carries one. Then the word has no bare inner step except perhaps v, and it is covered by Theorem U. In particular x = 0 1^k and "v is the only node with two neighbours in its piece", the two cases referee A listed, need no separate treatment.
+A piece obeys a parity rule only if it has at most one bare step with two neighbours. If a long piece does, move its cut by two steps: it then becomes 1^k, which has no rule, or gains a second bare step. This costs a freedom of four consecutive values of c, which B supplies, up to one combination that is not needed (§5). The pieces form a chain and each gives at most one parity equation, so the system can only fail if *every* piece carries one. Then the word has no bare inner step except perhaps v, and it is covered by Theorem U. In particular x = 0 1^k and "v is the only node with two neighbours in its piece", the two cases referee A listed, need no separate treatment.
 
 ## 5. The base
 
@@ -77,12 +77,16 @@ A piece obeys a parity rule only if it has at most one bare step with two neighb
 
 | Lemma | Run | Result |
 |---|---|---|
-| B exists for each use with α, β, ᾱ, β̄ on 0 or 1 as asked, for every c = 7, 8, 9, 10, spine node and leaf (`blemma.cpp`) | 0.3% sample of surroundings | closes at 14 steps on each side |
-| the same | **all** surroundings, run not finished | 1,065,040 surroundings open at most (11 steps), 596 at 15 steps |
+| **Block lemma.** Round every v (spine node or leaf), for each use in §1 and each choice of sides, there is a B in which at most one of the 16 combinations (c = 7, 8, 9, 10; parity at each end) is missing (`blemma.cpp`) | **all** surroundings | **closes**: 0 open, 19 steps on each side are enough |
+| the same with none of the 16 missing | all surroundings | does **not** close: 565 open at 19 steps, 741 at 20, not shrinking. A 0.3% sample had closed at 14 steps and hid this |
 | Layout U for t = 0 and 1 (`small_t.cpp`) | all surroundings | **closes at 7 steps on each side** |
 | Layout U for t = 2 to 21 | samples only | open cases vanish as the window grows: t = 2 by about 11 steps, t = 17 by about 19; t = 20 and 21 still partly open at 20 |
 
-From t about 17 on, layout I with c = 7 to 10 and M of 14 nodes or more takes over. Words M of 14 to 25 nodes have every pair they need (`small_m.cpp`, complete); gaps occur only at 5 to 13 nodes. With c = 0 to 3 in place of 7 to 10 the first lemma **Fails**: v and an end of B then compete for the lowest places.
+From t about 17 on, layout I with c = 7 to 10 and M of 14 nodes or more takes over. Words M of 14 to 25 nodes have every pair they need (`small_m.cpp`, complete); gaps occur only at 5 to 13 nodes.
+
+*Why one missing combination does no harm.* c is chosen so that a long piece next to B carries no parity rule (§4). Then the parity at that end of B is free, so two combinations serve for this c, and at most one is missing. The cases still open in the strict form are nearly all-leafed on one side of v; in those examined, windows lack one combination each, not always the same one.
+
+With c = 0 to 3 in place of 7 to 10 the block lemma **Fails**: v and an end of B then compete for the lowest places.
 
 ## 6. The direct test
 
@@ -114,7 +118,7 @@ Written before the runs ([`expected.md`](inner3/expected.md)):
 ## 8. What is not done
 
 1. A′-26 itself: reader B.
-2. The first finite lemma in full, and U in full for t = 2 to about 17.
+2. U in full for t = 2 to about 17. The block lemma has one program and no second reader.
 3. §2 and §3 written with all constants, K derived line by line, and a referee.
 4. The leaves of the first and last step were not tested.
 5. The 42 middle pairs near n/5 counted in THREE.md were not run again one by one; the 5,962 are a new sample.
@@ -138,9 +142,10 @@ Written before the runs ([`expected.md`](inner3/expected.md)):
 sh src/catpos/inner3/run.sh /tmp/inner3            # tables, all programs, build.py, the 120- and 200-node rows, the 90-node leftover; about 3 minutes
 export MM=27 CA=26 CB=100; cd /tmp/inner3          # always set these: the default is the older slope 8/25
 HM=8 EX=15 CM=1 WM=19 ./small_t T 5 9 2400        # layout U, t = 0 and 1; about 2 minutes
-EX=11 CL=7 CM=10 WM=64 ./blemma T 8 20 2400       # first lemma, all surroundings; about 20 minutes
+EX=11 CL=7 CM=10 WM=64 SAVE=open ./blemma T 8 20 2400       # block lemma, strict form, all surroundings; about 20 minutes
+EX=11 CL=7 CM=10 WM=64 MISS=1 LOAD=<repo>/src/catpos/inner3/blemma_open19.txt ./blemma T 0 21 90   # the 565 left, form used in the text; 1 second
 python3 src/catpos/inner3/kappa.py                 # margin of the short-X argument
 python3 src/figs/inner_direct.py                   # picture
 ```
 
-No large tables were made; nothing is in the scratch store. The 25-node tables rebuild in 10 seconds.
+No large tables were made; nothing is in the scratch store. The 565 surroundings are in [`blemma_open19.txt`](inner3/blemma_open19.txt). The 25-node tables rebuild in 10 seconds.
