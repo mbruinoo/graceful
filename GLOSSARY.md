@@ -1315,6 +1315,16 @@ number; the other piece then has to answer it, and it can if its side is long en
 
 ![v on 5 both times, its neighbour u on 4 or on 6](figures/inner_step.png)
 
+## Short piece with v
+
+A way to put a chosen node v of a caterpillar on a chosen number. Cut the tree into four or five pieces: the left end, a **short piece with v** (at most
+11 nodes, small enough to list all its labellings), one or two long pieces, and the right end. Each piece is labelled by itself, then the pieces are
+stacked. Used in [`THREE.md`](src/catpos/THREE.md): it worked for every tree tried when v is near a poor end (**Observation**, samples from 80 to 6,000 nodes).
+
+![a tree in four pieces, and the labelling they give](figures/three_pieces.png)
+
+*Room*: how far the tightest of the size conditions is from failing, as a part of the number of nodes. Room 0.0027 at 2,000 nodes is about 5 nodes.
+
 ## Status words
 
 **Proved**: a complete argument is written down, and for results from several workers two independent referees found no
