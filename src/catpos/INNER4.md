@@ -167,7 +167,7 @@ By symmetry let X̂ have at most as many nodes on R as Ŷ. Write x̂ = X̂_R.
 | 3,700 | 4,000 | 3.5 | 42,098 | 0.015 |
 | 4,000 | no end | none | 69,890 | 0.0044 |
 
-All closed. *Rounding:* the bound at each leaf is recomputed from the dual solution. A branch without any solution is not taken on the solver's word either: the same is done for the least amount by which the hypotheses would have to be relaxed (at least 0.5 nodes everywhere). The largest dual error seen is about 10⁻¹⁴ in units of t, against a closing threshold of 10⁻⁶. The closing values in the table are small because the search stops at a branch as soon as its value is positive; they are not the room of the best layout.
+All closed. (The number of programs can change a little from run to run: a long case is halved after 8 seconds.) *Rounding:* the bound at each leaf is recomputed from the dual solution. A branch without any solution is not taken on the solver's word either: the same is done for the least amount by which the hypotheses would have to be relaxed (at least 0.5 nodes everywhere). The largest dual error seen is about 10⁻¹⁴ in units of t, against a closing threshold of 10⁻⁶. The closing values in the table are small because the search stops at a branch as soon as its value is positive; they are not the room of the best layout.
 
 *The tight spot* is x̂ between 0.10 t and 0.17 t with t near R/2, the corner referee A described. For t ≥ 4,000 no condition on n is needed at all.
 
@@ -229,7 +229,7 @@ The words come from families written anew after referee A's description ([`pairs
 
 ```sh
 pip install scipy matplotlib
-sh src/catpos/inner4/run.sh /tmp/inner4        # everything on this page but the certificate for t >= 2,500; about 6 minutes on 4 processors
+sh src/catpos/inner4/run.sh /tmp/inner4        # everything on this page but the certificate for t >= 2,500; about 8 minutes on 4 processors
 LAST=1 sh src/catpos/inner4/chain.sh 14000 /tmp/inner4/n14 900 1000 1500 2000 2200 2500 2800 3100 3400 3700 4000     # the table of section 5; about 20 minutes
 python3 src/figs/inner_lift.py                 # the picture
 ```
