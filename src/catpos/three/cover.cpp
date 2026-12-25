@@ -1,0 +1,21 @@
+#include "rooms.cpp"
+// cover greedy INSTFILE FRAC FLOOR OUT [known library ids...]: smallest greedy set of layouts so that every instance has room >= min(FRAC*best, FLOOR)
+// cover adv LIBFILE SECS SEED OUT : adversary against that fixed set (no additions); worst instances written to OUT
+static vector<Sig> U; 
+static vector<Inst> readI(const char*f){ vector<Inst> v; ifstream in(f); string ln; while(getline(in,ln)){ stringstream ss(ln); Inst I; if(!(ss>>I.xv>>I.t)) continue; I.C.m={0};I.C.r={0}; D b,s; while(ss>>b>>s){ I.C.r.push_back(I.C.r.back()+(b-I.C.m.back())*s); I.C.m.push_back(b);} I.Rt=I.C.r.back(); v.push_back(I);} return v; }
+int main(int ac,char**av){ if(getenv("MU"))MU=atof(getenv("MU")); enumerate(); vector<size_t> gid; { vector<Sig> F; for(int k=1;k<=3;k++) for(auto&s:all[k]) F.push_back(s); if(getenv("UNI")&&string(av[1])=="greedy"){ ifstream in(getenv("UNI")); size_t i; while(in>>i){U.push_back(F[i]);gid.push_back(i);} } else { U=F; gid.resize(F.size()); iota(gid.begin(),gid.end(),0);} }
+ if(string(av[1])=="greedy"){ auto V=readI(av[2]); D frac=atof(av[3]),flo=atof(av[4]); size_t n=U.size(),m=V.size(); vector<float> M(n*m,-1);
+  #pragma omp parallel for schedule(dynamic,256)
+  for(size_t i=0;i<n;i++) for(size_t j=0;j<m;j++){ D c[6]; int g=U[i].gr.size(); D r=room(U[i],V[j],c,g>=2?10:30); if(r>-0.012) r=room(U[i],V[j],c); M[i*m+j]=r; }
+  vector<float> best(m,-1); for(size_t i=0;i<n;i++) for(size_t j=0;j<m;j++) best[j]=max(best[j],M[i*m+j]); vector<char> done(m,0); if(getenv("SAVEU")){ ofstream o(getenv("SAVEU")); size_t q=0; for(size_t i=0;i<n;i++){ bool k=false; for(size_t j=0;j<m;j++) k|=M[i*m+j]>0.5*best[j]&&best[j]>0; if(k){o<<gid[i]<<"\n";q++;} } printf("# universe kept %zu of %zu\n",q,n);} float worst=1; for(auto b:best) worst=min(worst,b); printf("# %zu instances, least best room %.4f\n",m,worst); ofstream out(av[5]); size_t left=m; for(size_t j=0;j<m;j++) if(best[j]<=0){ done[j]=1;left--; printf("# NONE for instance %zu best %.4f: ",j,best[j]); show(V[j]); puts(""); }
+  auto good=[&](size_t i,size_t j){ return M[i*m+j]>=min((float)(frac*best[j]),(float)flo); };
+  while(left){ size_t bi=0; D bc=-1; for(size_t i=0;i<n;i++){ D c=0; for(size_t j=0;j<m;j++) if(!done[j]&&good(i,j)) c+=1+min(0.9f,M[i*m+j]*5)/m; c-=0.3*U[i].l.k/10; if(c>bc){bc=c;bi=i;} } int nw=0; for(size_t j=0;j<m;j++) if(!done[j]&&good(bi,j)){done[j]=1;left--;nw++;} printf("%zu +%d %s\n",gid[bi],nw,name(U[bi]).c_str()); out<<gid[bi]<<"\n"; }
+ } else { vector<Sig> lib; { ifstream in(av[2]); size_t i; while(in>>i) lib.push_back(U[i]); } D secs=atof(av[3]); int seed=atoi(av[4]); D t0=omp_get_wtime(); vector<pair<D,string>> ends; map<string,int> wins;
+  #pragma omp parallel
+  for(long it=omp_get_thread_num();omp_get_wtime()-t0<secs;it+=omp_get_num_threads()){ mt19937_64 g(seed*7919ull+it); uniform_real_distribution<D> Un(0,1); normal_distribution<D> N(0,1); int ns=2+g()%4; vector<D> b(ns-1),sl(ns); D xf,tf; Inst I; do{ for(auto&x:b)x=Un(g); sort(b.begin(),b.end()); D a[3]={1/3.,.5,2/3.}; for(auto&x:sl) x=g()%3?a[g()%3]:1/3.+Un(g)/3; xf=g()%3?Un(g):1; tf=g()%2?1:.5+Un(g)/2; }while(!build(I,b,sl,xf,tf));
+   int bi=0; auto eval=[&](const Inst&J,D stop){ D v=-1; for(size_t i=0;i<lib.size();i++){ D c[6]; D r=room(lib[i],J,c); if(r>v){v=r;bi=i;} if(v>stop) break; } return v; };
+   D cur=eval(I,9); int st=0; for(;st<400&&omp_get_wtime()-t0<secs;st++){ auto b2=b;auto s2=sl;D x2=xf,t2=tf; D sc=.1*pow(.01,Un(g)); int w=g()%4; if(w==0) b2[g()%b2.size()]+=sc*N(g); else if(w==1){D&q=s2[g()%ns];q=min(2/3.,max(1/3.,q+1.5*sc*N(g)));} else if(w==2)x2=min(1.,x2+3*sc*N(g)); else t2=min(1.,t2+sc*N(g)); Inst J; if(x2<=0||!build(J,b2,s2,x2,t2)) continue; D v=eval(J,cur+1e-9); if(v<=cur){cur=v;b=b2;sl=s2;xf=x2;tf=t2;I=J;} }
+   cur=eval(I,9); char buf[400]; int p=sprintf(buf,"%.5f %.5f",I.xv,I.t); for(size_t i=1;i<I.C.m.size();i++) p+=sprintf(buf+p," %.5f %.5f",I.C.m[i],(I.C.r[i]-I.C.r[i-1])/(I.C.m[i]-I.C.m[i-1]));
+   #pragma omp critical
+   { ends.push_back({cur,buf}); wins[name(lib[bi])]++; } }
+  sort(ends.begin(),ends.end()); ofstream out(av[5],ios::app); printf("walks %zu\n",ends.size()); for(size_t i=0;i<ends.size()&&i<14;i++){ if(i<8) printf("%.4f %s\n",ends[i].first,ends[i].second.c_str()); out<<ends[i].second<<"\n"; } } }
