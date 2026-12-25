@@ -6392,6 +6392,17 @@ end pieces of 25 to 32 nodes (three separate programs agree on its 3,818,662 dem
 [`src/catpos/SUM.md`](src/catpos/SUM.md) and [`BASE.md`](src/catpos/BASE.md). Method: cut the spine where the
 count on the far end's side reaches q; the request reproduces itself in the two pieces.
 ![one tree, two requests, two cuts](figures/aprime_cuts.png)
+**The fourth theorem, strengthened: from 26 percent along.** **Proved**, with a computer-checked base (25 Dec 2026;
+ledger rows 264, 265, 269). *Same caterpillars, n ≥ 27: with the first spine node on place 0 or 1, the last spine
+node takes every place q of its side with q ≥ ⌊26n/100⌋ − 3, unless the parity rule excludes it; for 17 to 38
+nodes, every q ≥ 4* (q ≥ 3 **Fails**: seven trees, the smallest of 17 nodes). By hand from 85 nodes; base 17 to 84
+nodes by three programs sharing no code (writer, referee A, reader B), and the Tail Lemma at 28 to 35 nodes
+(13,305,134 demands) likewise. Proof of record: [`aprime26_25dec.md`](notes/proofs/aprime26_25dec.md) (reader B,
+self-contained), attacked by referee A ([`slope_A.md`](tools/meet/referee/slope_A.md)): stands, no repair. Found
+in [`src/catpos/SLOPE.md`](src/catpos/SLOPE.md); picture [`figures/slope26.png`](figures/slope26.png). Reader B's
+shorter argument for 58 to 84 nodes has one reader; that range is also covered by the other two programs. Not a
+claim of novelty. Slope 0.24: **Conjecture** (hand part and Tail Lemma go through by program; base not run).
+
 **One side may be two ahead (Theorem U₂).** **Proved**, with a computer-checked base (25 Dec 2026; ledger rows
 256, 263, 266). *Caterpillar, n ≥ 16, at most 3 edges at every node, no three bare spine nodes in a row, and in
 every stretch of the spine the bare nodes of one side exceed the other's by at most 2: every node takes every
