@@ -6392,6 +6392,19 @@ end pieces of 25 to 32 nodes (three separate programs agree on its 3,818,662 dem
 [`src/catpos/SUM.md`](src/catpos/SUM.md) and [`BASE.md`](src/catpos/BASE.md). Method: cut the spine where the
 count on the far end's side reaches q; the request reproduces itself in the two pieces.
 ![one tree, two requests, two cuts](figures/aprime_cuts.png)
+**One side may be two ahead (Theorem U₂).** **Proved**, with a computer-checked base (25 Dec 2026; ledger rows
+256, 263, 266). *Caterpillar, n ≥ 16, at most 3 edges at every node, no three bare spine nodes in a row, and in
+every stretch of the spine the bare nodes of one side exceed the other's by at most 2: every node takes every
+place of its side in an α-labelling, with the one parity exception.* The wider-class theorem above is the case
+"at most 1". By hand from 98 nodes; 16 to 97 nodes by two sets of programs sharing no code (writer, referee A),
+31 nodes also by search alone (352,180,592 demands, 0 open). Proof of record:
+[`surplus2_25dec.md`](notes/proofs/surplus2_25dec.md) (reader B; its own program follows the text on 30,202,519
+pairs at 65 to 300 nodes, 0 failures; 67,995 labellings built, 0 wrong), attacked by referee A
+([`surplus2_A.md`](tools/meet/referee/surplus2_A.md)): stands, no repair. Picture:
+[`figures/surplus2_words.png`](figures/surplus2_words.png). Not a claim of novelty. **Observation** (readers' lead):
+outside this class, at 25 to 28, 30 and 31 nodes, every allowed demand of every caterpillar with no three bare
+nodes in a row is met; at 24 nodes 8 joint demands in 4 trees are impossible (two complete searches).
+
 **With the near end left free, the far end takes every place.** **Proved**, with a computer-checked base (24 Dec
 2026; ledger row 258). *Same caterpillars, n ≥ 18: the last spine node takes every place of its side in an
 α-labelling; the only limited word is the spine whose first node is bare and all others leafed, where it takes
