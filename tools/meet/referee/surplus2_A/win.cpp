@@ -11,6 +11,9 @@ typedef unsigned __int128 M128;
 struct Far{ int f0,f1,b,fz,s,pre,hasv,vint,tf; auto t()const{return std::make_tuple(f0,f1,b,fz,s,pre,hasv,vint,tf);} bool operator<(const Far&o)const{return t()<o.t();} };
 struct Mid{ int len,f0,f1,l1,l2,l3,fz,s,pre,cur,tot,v,vb,vlast; auto t()const{return std::make_tuple(len,f0,f1,l1,l2,l3,fz,s,pre,cur,tot,v,vb,vlast);} bool operator<(const Mid&o)const{return t()<o.t();} };
 static const int CAP=-14;
+#ifndef LIM
+#define LIM 5   // largest |R_x-R_y| allowed; with 4 the check fails
+#endif
 // tight at the far end, everything else leafed. l1,l2,l3 = last interior letters (l1 next to the end), b end letter, v: 1 end leaf, 2 end spine, 3 leaf of l1's step, 4 spine of l1's step
 static bool tfar(int kind,int b,int l1,int l2,int l3,int fz){ int r;
   if(kind==1){ r=l1?0:(l2?1:(l3?2:3)); return r<=2&&fz==r; }
@@ -37,7 +40,7 @@ struct W12{ int w[12]; int op,rs,v; }; // letters of steps -5..6; op parity of O
 static inline int at(const W12&W,int j){ return W.w[j+5]; }
 // left cuts, v to the right. g[c+6]=R_x-R_y at cut c. Fills masks for the left and right far states
 struct Cond{ bool on; bool sx; int base; bool leafu; int wzx,wzy; int c; bool g2; int near; int nearz; bool vint; bool z0,zz; };
-static int prep(const W12&W,const int*g,int cmax,int cmin,Cond*C){ int n=0; int vs=99,vl=0; if(W.v>=2){ vs=(W.v-2)/2-5; vl=(W.v-2)&1; } if(W.v==1) return 0; int lim=W.rs?6:8;
+static int prep(const W12&W,const int*g,int cmax,int cmin,Cond*C){ int n=0; int vs=99,vl=0; if(W.v>=2){ vs=(W.v-2)/2-5; vl=(W.v-2)&1; } if(W.v==1) return 0; int lim=LIM;
   for(int c=cmin;c<=cmax;c++){ if(W.v>=2&&vs<c+2) continue; if(W.v==0&&c>4) continue; int G=g[c+6]; if(G>0||G<-lim) continue; Cond q; q.c=c; bool cO=((c&1)==W.op); q.sx=(W.rs==1)!=cO; // O-step & v on E: x; E-step & v on O: x
     // v on E: E-step +y, O-step -x ; v on O: E-step +x, O-step -y
     q.on=true; int ws=0; for(int j=-5;j<=6;j++) if(!at(W,j)&&((j<=c)==q.sx)) ws+=((j&1)==W.op)?1:-1; q.base=cO?(-G-ws):(-G+ws); q.g2=G<=-2; q.leafu=at(W,c+1); q.wzx=q.wzy=0; for(int j=-5;j<c;j++) q.wzx+=!at(W,j);
@@ -66,7 +69,7 @@ int main(int c,char**v){ std::set<Far> FS[2][2][2]; for(int o=0;o<2;o++) for(int
       Word w(a); if(w.n<65) continue; Vec ra(a.rbegin(),a.rend()); for(int x=0;x<2*L;x++) if(isNode(w,x)){ int rs=((((x>>1)+1)&1)==op)!=((x&1)==1); auto rn=[&](int k){ return ((((k&1)==op)==(rs==1))||a[k-1])?1:0; }; int g=0,c0=0; for(int k=1;k<=L;k++) g-=rn(k); while(g+2*rn(c0+1)<=0){ c0++; g+=2*rn(c0); } int s0=-g; REQ(c0>=11&&L-c0>=11&&s0<=1);
           W12 W; for(int j=0;j<12;j++) W.w[j]=a[c0-6+j]; W.op=((op-c0)%2+2)%2; W.rs=rs; int rel=(x>>1)+1-c0; int place=rel>6?0:(rel<-5?1:2*(rel+5)+(x&1)+2); Vec fr(a.begin()+c0+6,a.end()),fl(ra.begin()+(L-(c0-6)),ra.end()); 
           Far r=farOf(fr,place==0?x-2*(c0+6):-1,W.op),l=farOf(fl,place==1?2*(c0-6-1-(x>>1))+(x&1):-1,1-W.op); if(!FS[W.op][rs][place==0].count(r)||!FS[1-W.op][rs][place==1].count(l)) out++;
-          Setup S; setup(W,place,s0,S); bool pred=(leftMask(S,l)&rightMask(S,r))!=0; bool lit=false; int lim=rs?6:8; for(int d=-4;d<=5&&!lit;d++){ if(place==0&&d>4) continue; int gg=g; if(d>0) for(int k=1;k<=d;k++) gg+=2*rn(c0+k); else for(int k=0;k>d;k--) gg-=2*rn(c0+k); if(abs(gg)>lim) continue; lit=cutUsable(a,ra,x,c0+d); }
+          Setup S; setup(W,place,s0,S); bool pred=(leftMask(S,l)&rightMask(S,r))!=0; bool lit=false; int lim=LIM; for(int d=-4;d<=5&&!lit;d++){ if(place==0&&d>4) continue; int gg=g; if(d>0) for(int k=1;k<=d;k++) gg+=2*rn(c0+k); else for(int k=0;k>d;k--) gg-=2*rn(c0+k); if(abs(gg)>lim) continue; lit=cutUsable(a,ra,x,c0+d); }
           cmp++; if(pred!=lit){ if(diff++<5) printf("DIFF %s x=%d c0=%d pred %d lit %d\n",w.str().c_str(),x,c0,pred,lit); } if(!lit) none++; } }
     printf("random words %ld: pairs compared %ld, reduced rule differs from the literal one %ld, states not in the list %ld, pairs without a cut %ld\n",N,cmp,diff,out,none); return 0; }
   printf("far states:"); for(int o=0;o<2;o++) for(int r=0;r<2;r++) printf(" op%d rs%d: %zu without v, %zu with v;",o,r,FS[o][r][0].size(),FS[o][r][1].size()); puts("");

@@ -1,7 +1,7 @@
 // all words of n nodes of the class: which have a node v without a cut that meets U1-U5 and has two good pieces?
 // good = at least 7 nodes on each side, and 31 or more nodes, or 18 to 30 nodes and no open demand for that node in my own tables.
 // The word is read from the left with the two side sizes fixed; a pair is dropped as soon as what is read proves a good cut.
-// usage: sweep OPENFILE n PRE   PRE=1 (n>=65): only pairs (w,v) that have a cut with |R_x-R_y|<=8 and a left piece of <=30 nodes;
+// usage: sweep OPENFILE n PRE   PRE=1 (n>=65): only pairs (w,v) that have a cut with |R_x-R_y|<=5 and a left piece of <=30 nodes;
 // the others have a good cut by win.cpp. Output: words with a pair left (stdout), counts (stderr).
 #include "lem1.h"
 #include <unordered_set>
@@ -10,7 +10,7 @@
 static std::unordered_set<u64> badPair; static std::unordered_map<u64,int> badPre; // prefix of an open piece with its side sizes -> 1 joining node open, 2 other node open
 static int n,PRE; static u64 pk(u32 key,int v){ return (u64)key*64+v; } static u64 qk(u32 key,int m0,int m1){ return ((u64)key<<12)|(m0<<6)|m1; }
 static const int CM=80;
-struct St{ int l=0; char a[CM]; int c0[CM+1],c1[CM+1],Z[CM+1],lz[CM+1]; int cur[2]={0,0},mx[2]={0,0}; bool fut[2]={false,false}; bool chk=false; int nu=0; int un[2*CM]; };
+struct St{ int l=0; char a[CM]; unsigned char c0[CM+1],c1[CM+1],Z[CM+1]; signed char lz[CM+1]; int cur[2]={0,0},mx[2]={0,0}; bool fut[2]={false,false}; bool chk=false; int nu=0; unsigned char un[2*CM]; };
 struct Run{ int M[2]; long nodes=0,full=0,left=0; std::vector<std::string> out;
   bool bigX(const St&S,int c,int v){ int a=S.c0[c],b=S.c1[c]; if(a<7||b<7||a+b<18) return false; if(a+b>30) return true; u32 k=1; for(int i=0;i<c;i++) k=k*2+S.a[i]; return !badPair.count(pk(k,v)); }
   bool bigY(const St&S,int c,int bit){ int y0=M[0]-S.c0[c],y1=M[1]-S.c1[c]; if(y0<7||y1<7||y0+y1<18) return false; if(y0+y1>30) return true; u32 k=1; for(int i=c;i<S.l;i++) k=k*2+S.a[i];
@@ -39,10 +39,17 @@ struct Run{ int M[2]; long nodes=0,full=0,left=0; std::vector<std::string> out;
       T.Z[l+1]=T.Z[l]+(l>=1&&!b); T.lz[l+1]=b?T.lz[l]:l;
       if(l-1>=1&&!S.a[l-1]){ bool ok=false; for(int o=0;o<2;o++){ T.cur[o]=std::max(0,T.cur[o]+(((l-1)&1)==o?1:-1)); T.mx[o]=std::max(T.mx[o],T.cur[o]); ok|=T.mx[o]<=2; } if(!ok) continue; }
       for(int k=0;k<=b;k++){ int v=2*l+k; if(!T.fut[sideOf(v)]) T.un[T.nu++]=v; }
-      if(PRE&&!T.chk&&T.c0[l+1]+T.c1[l+1]>30){ T.chk=true; for(int R=0;R<2;R++){ int x=R?T.c1[l]:T.c0[l]; if(2*x-M[R]<-8){ T.fut[R]=true; int k=0; for(int i=0;i<T.nu;i++) if(sideOf(T.un[i])!=R) T.un[k++]=T.un[i]; T.nu=k; } } }
+      if(PRE&&!T.chk&&T.c0[l+1]+T.c1[l+1]<=30){ int r30=30-T.c0[l+1]-T.c1[l+1]; for(int R=0;R<2;R++) if(!T.fut[R]&&2*((R?T.c1[l+1]:T.c0[l+1])+r30)-M[R]<-5){ T.fut[R]=true; int k=0; for(int i=0;i<T.nu;i++) if(sideOf(T.un[i])!=R) T.un[k++]=T.un[i]; T.nu=k; } if(T.fut[0]&&T.fut[1]&&T.nu==0) continue; }
+      if(PRE&&!T.chk&&T.c0[l+1]+T.c1[l+1]>30){ T.chk=true; // which v can have the cut of win.cpp with a left piece of <=30 nodes? (|R_x-R_y|<=5, miss<=6)
+        int lo[2]={CM,CM},hi[2]={-1,-1}; for(int c=1;c<=l;c++){ int X[2]={T.c0[c],T.c1[c]},Y[2]={M[0]-X[0],M[1]-X[1]}; int us=c&1; for(int R=0;R<2;R++){ int g=X[R]-Y[R]; if(g<=0&&g>=-5&&Y[us]-X[1-us]<=6) lo[R]=std::min(lo[R],c); if(g>=0&&g<=5&&X[1-us]-Y[us]<=6) hi[R]=std::max(hi[R],c); } }
+        for(int R=0;R<2;R++) if(lo[R]==CM) T.fut[R]=true; int k=0; for(int i=0;i<T.nu;i++){ int v=T.un[i],s=v>>1,R=sideOf(v); if(s>=lo[R]+1||s<=hi[R]-2) T.un[k++]=v; } T.nu=k; if(T.fut[0]&&T.fut[1]&&T.nu==0) continue; }
       if(rem>1+b){ int L=l+1; 
-        for(int c=2;c<L;c++){ if(S.c0[c]+S.c1[c]<14&&c<l) continue; bool gz=false,gzd=false; for(int R=0;R<2;R++) if(!T.fut[R]&&leftOK(T,c,R,-1)){ if(!gzd){ gzd=true; gz=bigX(T,c,2*(c-1))&&bigY(T,c,2); } if(gz) T.fut[R]=true; } }
-        int k=0; for(int i=0;i<T.nu;i++){ int v=T.un[i],s=v>>1; bool ok=false; for(int c=2;c<L&&!ok;c++){ if(s>=c+1) ok=leftOK(T,c,sideOf(v),v)&&bigX(T,c,2*(c-1))&&bigY(T,c,2); else if(s<=c-2) ok=rightOK(T,c,v)&&bigX(T,c,v)&&bigY(T,c,1); } if(!ok) T.un[k++]=v; } T.nu=k;
+        // cuts whose sizes can do at all, by side of v: lc = left cuts, rc = right cuts
+        int lc[2][CM],nl[2]={0,0},rc[2][CM],nr[2]={0,0}; for(int c=2;c<L;c++){ int X[2]={T.c0[c],T.c1[c]},Y[2]={M[0]-X[0],M[1]-X[1]}; if(X[0]<7||X[1]<7||Y[0]<7||Y[1]<7||X[0]+X[1]<18||Y[0]+Y[1]<18) continue; int us=c&1;
+          for(int R=0;R<2;R++){ if(X[R]<=Y[R]&&Y[us]-X[1-us]<=6) lc[R][nl[R]++]=c; if(Y[R]<=X[R]&&X[1-us]-Y[us]<=6) rc[R][nr[R]++]=c; } }
+        for(int R=0;R<2;R++) for(int i=0;i<nl[R]&&!T.fut[R];i++){ int c=lc[R][i]; if(leftOK(T,c,R,-1)&&bigX(T,c,2*(c-1))&&bigY(T,c,2)) T.fut[R]=true; }
+        if(nl[0]+nl[1]+nr[0]+nr[1]){ int k=0; for(int i=0;i<T.nu;i++){ int v=T.un[i],s=v>>1,R=sideOf(v); bool ok=false; for(int j=0;j<nl[R]&&!ok;j++){ int c=lc[R][j]; if(s>=c+1) ok=leftOK(T,c,R,v)&&bigX(T,c,2*(c-1))&&bigY(T,c,2); }
+          for(int j=0;j<nr[R]&&!ok;j++){ int c=rc[R][j]; if(s<=c-2) ok=rightOK(T,c,v)&&bigX(T,c,v)&&bigY(T,c,1); } if(!ok) T.un[k++]=v; } T.nu=k; }
         if(T.fut[0]&&T.fut[1]&&T.nu==0) continue; }
       rec(T); } } };
 int main(int c,char**v){ FILE*f=fopen(v[1],"r"); REQ(f); n=atoi(v[2]); PRE=atoi(v[3]); char ln[256],w[128]; int x; long pairs=0;
