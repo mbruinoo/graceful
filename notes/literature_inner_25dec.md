@@ -133,3 +133,72 @@ complement and the reverse labelling): general and elementary. Its caterpillars 
 the same degree r ≥ 2, so only the comb (r = 3) and the path (r = 2) meet our class. It restates Rosa 1977: every
 vertex of a path can get 0 in an α-labelling except the centre of P₅. Item 3 of §5 is closed; the verdicts of §1
 are unchanged.
+
+## 8. Barrientos and Minion 2016 and 2020, read 25 Dec 2026
+
+**Result. No overlap with statements (1), (2), (4); for (3) only place 0, which is Rosa's and was already credited in §3. The verdicts of §1 are
+unchanged.** One thing gained: an open problem in the 2016 paper that statements (1) and (4) would settle in part (end of this section).
+Both papers were supplied by the author of this notebook and read in full from page images (9 and 6 pages), with every labelled figure
+rebuilt and checked by program; the transcriptions are in the author's "readable" folder under the names
+*Barrientos Minion 2016 - Constructing graceful graphs with caterpillars.md* and *Barrientos Minion 2020 - Folding trees gracefully.md*.
+**Seen.** Item 4 of §5 is closed except for the 2019 paper named in README §42.
+
+**A. Barrientos, Minion, *Constructing graceful graphs with caterpillars*, J. Algorithms Comput. 48 (2016) 117–125** (no DOI printed).
+A construction paper: a cycle together with a caterpillar, and a tree built from 2t caterpillars. Every result that says something about
+the label of a particular node:
+
+| Where | What it says | Class | Labels | Kind |
+|---|---|---|---|---|
+| Theorem 2.2, p. 119 (Rosa 1967) | "there exists an α-labeling of T" | every path and caterpillar | none prescribed | α |
+| remark and Figure 1, p. 119 | "the label 0 can be assigned to any of the four vertices highlighted": an end leaf and its neighbour, at each end of a longest path | every caterpillar | 0 only | α |
+| definition of the families 𝒢_i, pp. 120–121 | the node "labeled a − m − 1 is adjacent to a leaf" (for cycles C_{4m−1}, C_{4m}); the nodes labelled a − m and a − 2 (for C_{4m+1}, C_{4m+2}) | caterpillars, **with Rosa's labelling fixed** | a condition on the tree, not a result that a node can be moved to a label | α |
+| proof of Theorem 4.1, p. 122 | with 0 on one end u_i of a longest path, the glued node x_i "has label \|A\| − 1" and its pendant neighbour n + \|A\| | caterpillars glued from two with \|A\| = \|B\| + 1 and both ends in A | forced by Rosa's zigzag: the far end of the first half sits on the last place of its side | α |
+
+Nothing else. No node is moved off the zigzag anywhere in the paper.
+
+**B. Barrientos, Minion, *Folding trees gracefully*, AKCE Int. J. Graphs Comb. 17:3 (2020) 796–800,
+[doi:10.1016/j.akcej.2019.10.001](https://doi.org/10.1016/j.akcej.2019.10.001)** (open access). Gluing copies of an α-tree along whole runs
+of equal labels (Theorems 1 to 3, Proposition 1), then one family of trees (Proposition 2: four caterpillars of the same size joined to a
+centre).
+
+| Where | What it says | Class | Labels | Kind |
+|---|---|---|---|---|
+| p. 796 | if 0 is in A "then its boundary value is λ = a − 1" | every α-tree | bookkeeping | α |
+| proof of Theorem 3, p. 798 | analogous trees have α-labellings with 0 in A and in A′ | α-trees with classes of the same sizes | the **side** of 0, no node | α |
+| proof of Proposition 2, p. 799 | for a node v_i of eccentricity 2k in the larger class (an end leaf, or the neighbour of an end leaf) there is an α-labelling with "f_i(v_i) = 2m", the largest label; credited to Rosa | caterpillars of size 2m with \|A\| = m = \|B\| − 1 and diameter 2k or 2k + 1 | the largest label (place 0 after the complement) | α |
+| same proof | the star K_{1,t} with 0 at its centre | stars | 0 | α |
+| remark, p. 800 | the caterpillars "can be replaced by α-trees for which there exist α-labelings that place the label 0 on vertices u_i satisfying the same conditions" | any α-tree | 0 at an end-like node, as a hypothesis | α |
+
+**Verdict per statement, both papers together.**
+
+| Statement | Verdict | Why |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place | **Not found in these papers** | only the label 0 (or the largest label), and only for the four end nodes of Rosa's zigzag |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found in these papers** | the proof of Theorem 4.1 (2016) uses one pair only: one end on 0, the other end on the last place of its side, as the zigzag forces |
+| (3) last spine node on every place of its side | **Partly known: place 0 only** (2016 p. 119; 2020 p. 799), which is Rosa 1967, as recorded in §3 | no other place of an end node appears |
+| (4) every node, every place, n ≥ 16 with the balance condition | **Not found in these papers** | as (1) |
+
+Neither paper has a result on an inner node of a caterpillar, a result on a place other than the first or last of a side, or a class of
+caterpillars defined by leaves per spine node. Neither states a conjecture about which nodes can get which labels.
+
+**Open questions in these papers that our statements touch.**
+
+1. *2016, p. 122:* "it is an open problem to determine the gracefulness of C_r ∪ G_n for all the caterpillars that are not in these
+   families." The proof of their Theorem 3.1 uses Rosa's labelling only through one fact: the smaller tree G − v (v a leaf at u) has an
+   α-labelling in which u is on place a − m − 1 of the small side, a the size of that side. With any such α-labelling the same
+   construction goes through. So statements (1) and (4), applied to G − v, would give: **for a caterpillar G of our class with a leaf v at
+   a spine node u such that G − v is still in the class and large enough, and every m from 1 to a − 1, the union C_{4m−1} ∪ G is graceful and
+   C_{4m} ∪ G has an α-labelling** (the parity exception aside), with no condition on where the leaf is. **Status: Conjecture** in the sense of this
+   notebook: a half-page derivation by one writer, not refereed, no program run. What was checked by program is only their own theorem:
+   27,320 random Rosa-labelled caterpillars meeting their hypothesis, 0 failures, with the boundary value corrected to 2m + a − 1
+   (the paper prints 2m + a − 2). For cycles C_{4m+1} and C_{4m+2} their construction needs two nodes on two prescribed places at once
+   (a − m and a − 2), which our statements do not give.
+2. *2020, p. 800:* "Is it possible to extend this result to trees T such that T – r result in any number of caterpillars of equal size and
+   similar diameters?" Not answered by our statements. Their proof for four caterpillars needs each caterpillar's attaching node on the
+   first or last place of its side, which Rosa already gives; the obstacle for more caterpillars is fitting the label blocks together, not
+   placing a node. Statements (2) and (3) widen the choice of attaching node and place and could be tried on it; nothing was tried.
+
+**Misprints found while reading** (details in the transcriptions): 2016, the missing labels of the cycle for m ≡ 2 (mod 4) should be
+(3m + 2)/4 and m; λ = 2m + a − 2 should be 2m + a − 1; Figure 2 prints the label 12 twice and its caterpillar is not in the family it
+illustrates. 2020, the boundary value in Theorem 1 should be m⌊t/2⌋ + λ; Figure 2 prints 43 for 48; the parameters given for Figure 4
+are those of Figure 5.
