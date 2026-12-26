@@ -16,6 +16,8 @@
 
 ![which pairs of places are settled, for one tail of 51 nodes](../../figures/lobster_tail_pairs.png)
 
+**Helm note, 26 Dec 2026.** A second referee attacked the material new in this file (Pasting Lemma, Lemma 1, sides differ by at most 3, the skeleton): all stand ([`lobster_tails_onB.md`](../../tools/meet/referee/lobster_tails_onB.md)). Its one repair is made below: in the Pasting Lemma and its proof "finished steps" now reads "steps before i or after j" (a finished step can lie between i and j). K may depend on the labelling; K = 4 works for all 311,093 stored labellings. Its §3 gives a proof by hand that the sides differ by at most 3. The theorem is entered as **Proved** in README §43; the Corollary (§7) is not.
+
 First writer: [`TAILS.md`](../../src/lobster/TAILS.md). Referee A: [`lobster_tails_A.md`](../../tools/meet/referee/lobster_tails_A.md), stands with repairs. Where each repair is made: §9. The joining rule is **Classical** (Kotzig 1973, Lemma 5); the count mod 2 is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen 2012 (**Classical**), here with forcing. No statement of this kind for lobsters was found in our searches of 25 and 26 December; I made no new one.
 
 ## Words
@@ -107,13 +109,13 @@ Fix an α-labelling f of a tail word w, and a number t. An edge is *used* if its
 
 *States are equal* if 1 to 4 agree with the same K, and 5 holds for both. The number of unfinished steps is **not** part of the state.
 
-**Pasting Lemma.** *Let (w, f) at t and (w\*, f\*) at t\* have equal states. Replace the steps i, …, j of w by the steps i\*, …, j\* of w\*. Keep the places of f on all finished steps; on the new steps take the places of f\*, raised by α − α\* on side 0 and by β − β\* on side 1. This is an α-labelling of the new word W, and both spine ends are on the places they have in f.*
+**Pasting Lemma.** *Let (w, f) at t and (w\*, f\*) at t\* have equal states. Replace the steps i, …, j of w by the steps i\*, …, j\* of w\*. Keep the places of f on all steps before i or after j; on the new steps take the places of f\*, raised by α − α\* on side 0 and by β − β\* on side 1. This is an α-labelling of the new word W, and both spine ends are on the places they have in f.*
 
 *Proof.* By item 3 the letters and sides fit at both seams, so W is the word of a tree with these sides, and it alternates where w did. Let Q be the set of placed nodes in the steps i, …, j of w, and Q\* the same for w\*. By items 4 and 5 there is a bijection Q → Q\*: count steps from i for the first K, from j for the last K. By item 4, *on Q\* the new places are those of f on Q* (†). In particular a spine end that lies in an unfinished step keeps its place.
 
 *Places.* Take side 0. In w the occupied places at t are those of the finished steps and of Q; by item 1 they are 0, …, α − 1 and certain places above α. In w\* they are 0, …, α\* − 1 and the same places above α\*. The nodes of w\* that are not placed fill exactly the other places; raised by α − α\* they fill exactly the places that the occupied ones of w leave free. By (†) every place of side 0 is taken once. The same for side 1.
 
-*Sums, edges at a finished step.* All are used, so sum < t. If such an edge leads into step i or j, its end there is in Q, and by (†) its sum in W is the one in w.
+*Sums, edges at a step before i or after j.* All are used, so sum < t. If such an edge leads into step i or j, its end there is in Q, and by (†) its sum in W is the one in w.
 
 *Sums, edges inside the steps i\*, …, j\*.* Each sum of w\* grows by (α − α\*) + (β − β\*) = t − t\* (item 2). An edge with sum below t\* has both ends placed, so both in Q\*; condition 5 leaves an empty step between the two groups, so both ends are in the same group and the matching nodes of Q are joined by an edge of w, with the same sum in W by (†), below t. The other way round it is the same. So these edges and those of the last paragraph have together exactly the sums 0, …, t − 1, once each. The edges of w\* with sums t\*, …, |w\*| − 2 are not used, so none is at a finished step: all lie inside i\*, …, j\*. In W they have the sums t, …, |w\*| − 2 + t − t\*, once each. There is no gap and no repetition, and since W is a tree with one node more than edges, the last sum is |W| − 2. ∎
 
