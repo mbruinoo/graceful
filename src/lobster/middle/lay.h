@@ -10,11 +10,15 @@ static bool IND=false; // true: pieces of 26 nodes or more may use every pair ou
 static bool inT0(int p,int q){int a=min(p,q),b=max(p,q);return a<=4&&!(a==0&&b<=4);}
 struct Word{string w;int L;vector<int> A,B; // A[i],B[i]: nodes of the first i letters on side 0 / 1
  Word(const string&s):w(s),L(s.size()),A(L+1),B(L+1){for(int i=0;i<L;i++){int l=w[i]-'0',own=l==2?2:1,oth=l?1:0;A[i+1]=A[i]+(i&1?oth:own);B[i+1]=B[i]+(i&1?own:oth);}}
+ bool gaps=false; vector<int> gp; // gp: prefix count of gap letters
+ // word with gaps: g[k] = (nodes on side 0, on side 1) of the k-th gap ('G' or 'GG')
+ Word(const string&s,const vector<array<int,2>>&g):w(s),L(s.size()),A(L+1),B(L+1),gaps(true),gp(L+1){int k=0;for(int i=0;i<L;i++){gp[i+1]=gp[i];if(w[i]=='G'){gp[i+1]++;bool sec=i&&w[i-1]=='G';A[i+1]=A[i]+(sec?0:g[k][0]);B[i+1]=B[i]+(sec?0:g[k][1]);if(!sec)k++;continue;}int l=w[i]-'0',own=l==2?2:1,oth=l?1:0;A[i+1]=A[i]+(i&1?oth:own);B[i+1]=B[i]+(i&1?own:oth);}}
+ bool cutok(int i)const{return i<=0||i>=L||!(w[i-1]=='G'&&w[i]=='G');}
  int c(int s,int i,int j)const{return s?B[j]-B[i]:A[j]-A[i];} int n(int i,int j)const{return c(0,i,j)+c(1,i,j);}
  mutable unordered_map<u64,char> memo; mutable unordered_map<int,char> bnd; mutable unordered_map<int,const vector<unsigned>*> tp;
  bool boundish(int i,int j)const{int k=i*256+j;auto it=bnd.find(k);if(it!=bnd.end())return it->second;bool one=true,alt=true;for(int t=i+3;t<j-3;t++){if(w[t]!='1')one=false;if(w[t]=='1'||(t>i+3&&w[t]==w[t-1]))alt=false;}return bnd[k]=one||alt;}
  // piece i..j-1, first spine node on place e of its side, last on f of its side (places inside the piece)
- bool ok(int i,int j,int e,int f)const{int s=i&1,t=(j-1)&1,S=c(s,i,j),R=c(t,i,j);if(e<0||f<0||e>=S||f>=R)return false;if(j==i+1)return e==f&&(w[i]=='2'||e==0);if(s==t&&e==f)return false;
+ bool ok(int i,int j,int e,int f)const{int s=i&1,t=(j-1)&1,S=c(s,i,j),R=c(t,i,j);if(e<0||f<0||e>=S||f>=R)return false;if(gaps){if(!cutok(i)||!cutok(j))return false;if(gp[j]>gp[i])return !(s==t&&e==f)&&(inT0(e,f)||inT0(S-1-e,R-1-f));}if(j==i+1)return e==f&&(w[i]=='2'||e==0);if(s==t&&e==f)return false;
   int n_=n(i,j);if(n_<=25){int k=i*256+j;auto it=tp.find(k);const vector<unsigned>*r;if(it==tp.end()){auto q=TAB[n_].find(code(w.substr(i,j-i)));if(q==TAB[n_].end()){fprintf(stderr,"no table %s\n",w.substr(i,j-i).c_str());exit(1);}r=tp[k]=&q->second;}else r=it->second;return (*r)[e]>>f&1;}
   if(IND){if((min(e,f)==0&&max(e,f)<=4)||(min(S-1-e,R-1-f)==0&&max(S-1-e,R-1-f)<=4))return false;}else if(!inT0(e,f)&&!inT0(S-1-e,R-1-f))return false;if(!boundish(i,j))return true;
   u64 k=((((u64)i<<8|j)<<8|e)<<8)|f;auto it=memo.find(k);if(it!=memo.end())return it->second;return memo[k]=!excluded(Tree(w.substr(i,j-i)),e,f);}
@@ -23,7 +27,7 @@ struct Lay{int r;int cut[8];int ord[7];int bd[7];int e[7],f[7];}; // piece t = l
 struct Reach{const Word&W;int p,q;Lay g;int off[2][8],N[8];int lo[7][2]; vector<array<int,2>> last;
  Reach(const Word&w,int p,int q):W(w),p(p),q(q){}
  bool chain(int t,int e){int i=g.cut[t],j=g.cut[t+1];g.e[t]=e;int s=(j-1)&1;if(t==g.r-1){int f=q-lo[t][s];g.f[t]=f;return W.ok(i,j,e,f);}
-  int R=W.c(s,i,j);for(int f=0;f<R;f++){if(!W.ok(i,j,e,f))continue;g.f[t]=f;for(int b=0;b<g.r-1;b++){bool us=false;for(int u=0;u<t;u++)if(g.bd[u]==b)us=true;if(us)continue;int y=N[b]-1-(f+lo[t][s])-lo[t+1][1-s];if(y<0)continue;g.bd[t]=b;if(chain(t+1,y))return true;}}return false;}
+  int R=W.c(s,i,j);for(int f=0;f<R;f++){if(W.gaps&&f==9&&R>18)f=R-9;if(!W.ok(i,j,e,f))continue;g.f[t]=f;for(int b=0;b<g.r-1;b++){bool us=false;for(int u=0;u<t;u++)if(g.bd[u]==b)us=true;if(us)continue;int y=N[b]-1-(f+lo[t][s])-lo[t+1][1-s];if(y<0)continue;g.bd[t]=b;if(chain(t+1,y))return true;}}return false;}
  bool tryorder(){int inv[7];for(int t=0;t<g.r;t++)inv[g.ord[t]]=t;int a=0,b=0;for(int l=0;l<g.r;l++){int t=inv[l];lo[t][0]=a;lo[t][1]=b;a+=W.c(0,g.cut[t],g.cut[t+1]);b+=W.c(1,g.cut[t],g.cut[t+1]);N[l]=a+b;}
   int e=p-lo[0][0];if(e<0||e>=W.c(0,g.cut[0],g.cut[1]))return false;int s=(W.L-1)&1;int f=q-lo[g.r-1][s];if(f<0||f>=W.c(s,g.cut[g.r-1],W.L))return false;return chain(0,e);}
  bool orders(){for(int t=0;t<g.r;t++)g.ord[t]=t;do{if(tryorder())return true;}while(next_permutation(g.ord,g.ord+g.r));return false;}
