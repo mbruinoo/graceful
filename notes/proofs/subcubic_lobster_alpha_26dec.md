@@ -10,9 +10,11 @@
 
 **Corollary.** *Among lobsters with at most 3 edges per node and at least 15 nodes, the ones without an α-labelling are exactly the ones with the parity property (§8).* This is a yes, **for lobsters**, to Question 6.2.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen 2012. The question for all trees with at most 3 edges per node stays open.
 
-**Credit.** The method is Younso's: the ring lemma (§3), the numbered exits, and closing a finite table of labelled blocks all come from *A Finite Certificate for Graceful Labelings of Subcubic Lobsters* ([hexagon 2611.01156v1](https://hexagonmath.org/2611.01156v1), not peer reviewed), which claims **graceful** for all these lobsters. Its table was not seen here. What is added: the gap survives the ring step, so α start blocks give α; the exceptions; and a new table. Written first in [younso_table_check.md](../../tools/meet/referee/younso_table_check.md); [referee A](../../tools/meet/referee/subcubic_lobster_alpha_A.md) found it stands with one repair, made in §5.
+**Credit.** The method is Younso's: the four-letter words (the longest path as spine, letters 0 L P C, a cap at each end; §2), the ring lemma (§3), the numbered exits, and closing a finite table of labelled blocks all come from *A Finite Certificate for Graceful Labelings of Subcubic Lobsters* ([hexagon 2611.01156v1](https://hexagonmath.org/2611.01156v1), not peer reviewed), which claims **graceful** for all these lobsters. Its table was not seen here. What is added: the gap survives the ring step, so α start blocks give α; the exceptions; and a new table. Written first in [younso_table_check.md](../../tools/meet/referee/younso_table_check.md); [referee A](../../tools/meet/referee/subcubic_lobster_alpha_A.md) found it stands with one repair, made in §5.
 
 **Verdict: proof complete, my check passes.** Computer-assisted.
+
+**Helm note, 26 Dec 2026.** A further referee read the parts of this file that were new ([`subcubic_lobster_alpha_onB.md`](../../tools/meet/referee/subcubic_lobster_alpha_onB.md)): §7 by hand and by a separate complete search to 16 nodes, its own closure on the 1,031 rows (one loop, the same 30 words), 89,311 whole trees built and tested. It stands; its two wording repairs are made above and in §8. Entered as **Proved** (computer-assisted) in README §43.3.
 
 | Part | How |
 |---|---|
@@ -151,7 +153,7 @@ So none of the five has an α-labelling, and with §§2 to 6 this completes the 
 
 ## 8. Question 6.2.1, for lobsters
 
-A tree has the **parity property** (Brinkmann et al. 2012) if on one side all nodes have an odd number of edges, on the other all have an even number, and m(m − 1)/2 and n(n − 1)/2 have different parity, where m is the size of the odd side and n the number of nodes. Such a tree has no α-labelling (their Theorem 1.1). Their question: for at most 3 edges per node and at least 15 nodes, is that the only reason?
+A tree has the **parity property** (Brinkmann et al. 2012) if on one side all nodes have an odd number of edges, on the other all have an even number, and m(m − 1)/2 and n(n − 1)/2 have different parity, where m is the size of the odd side and n the number of nodes. Such a tree has no α-labelling (their Theorem 1.1). Their question, in our words (its exact text is not in our notes; we have it through Luiz's thesis, p. 92): for at most 3 edges per node and at least 15 nodes, is that the only reason?
 
 **Lemma 3.** *A lobster with at most 3 edges per node has the parity property exactly when it is `(0P)^k 0` with k odd.*
 

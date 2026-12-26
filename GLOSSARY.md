@@ -1403,7 +1403,7 @@ and the brown one lies outermost. With this order added, every such caterpillar 
 A way to put both ends of a lobster's spine on numbers in the middle. Cut the lobster into four pieces x, N, M, y along the spine, label each by itself, and
 stack them: M outermost, then x, then y, N innermost. The three cut edges get exactly the lengths the pieces leave free. *Slide* means: move the piece M
 one spine node along and try again. Among 7 neighbouring pieces M of the right size one works, except along a regular stretch of bare nodes and legs of 2 nodes
-in turn. Written out in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md) (argued there, not refereed yet: **Conjecture**).
+in turn. **Proved** (computer-assisted), README §43.2: [proof](notes/proofs/lobster_middle_26dec.md).
 
 ![one lobster in four pieces, stacked](figures/lobster_middle_stack.png)
 
@@ -1412,7 +1412,7 @@ in turn. Written out in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md) (argued ther
 A claim about lobsters whose spine nodes are bare, or carry one leaf, or one leg of 2 nodes. Number each side of the tree from its outermost place to its
 innermost. If both ends of the spine are to sit at least 1,000 places from the extremes, an α-labelling with exactly those two places exists, whatever the
 places are. Two conditions: never three bare spine nodes in a row, and no regular stretch of 6 spine nodes (six leaves in a row, or leg of 2 nodes and bare
-node in turn). Argued in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md), not refereed yet: **Conjecture**.
+node in turn). **Proved** (computer-assisted), README §43.2: [proof](notes/proofs/lobster_middle_26dec.md).
 
 ![which pairs of places are settled](figures/lobster_middle_map.png)
 
@@ -1421,7 +1421,7 @@ node in turn). Argued in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md), not refere
 Take a lobster in which no node has more than 3 edges. It has an [α-labelling](#alpha-labelling), with bare spine runs as long as you like, unless it is one
 of five small trees (8, 9, 10, 10 and 12 nodes) or belongs to one family: spine nodes in turn bare and with a path of 2 nodes, bare at both ends, with an odd
 number of paths (7, 15, 23, 31, … nodes). Computer-assisted argument in
-[`younso_table_check.md`](tools/meet/referee/younso_table_check.md), not refereed yet: **Conjecture**.
+[`younso_table_check.md`](tools/meet/referee/younso_table_check.md); **Proved** (computer-assisted) on 26 Dec 2026: [proof](notes/proofs/subcubic_lobster_alpha_26dec.md), README §43.3. The method is Younso's.
 
 The trees without one:
 
