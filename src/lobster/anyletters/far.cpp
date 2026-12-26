@@ -1,0 +1,48 @@
+// Step for n >= 35, pairs with one end low and the other not: p = 0..4, q >= 5.  Two tools: a block of at most 16 nodes (as in core.cpp; q <= 11), and one cut w = x|y with x the first letters
+// (at most 16 nodes, exact table): w is met at (p,q) if x is met at (p, P-1-d) and y at (d, q-G); P, G = nodes of x on the side of its own last spine node, of w's last spine node.  The rest always has >= 19 nodes and a pair in T.
+// (A) every way of reading letters from both ends, rest taken as free of parity, q = 5..QM (QM = 25 stands for all larger q: then q-G >= 5 always).
+//     A place promised in the rest is at most 5, or is the image q-G of q itself, so it exists.
+// (B) every word n >= 35 whose rest can be bound by parity (rests of 19..N nodes), every q in the side: not excluded => a tool whose rest is not excluded.
+// usage: far blocktable TABDIR states N threads [N0 C [B extra.txt [larger_parity.txt]]]   (n >= N0, cut pieces of at most C nodes; default 35 16; N0-C >= 19)
+#include "tabs.h"
+#include "small_solver.h"
+#include "larger.h"
+#include <thread>
+#include <atomic>
+#include <mutex>
+Tabs T;u64 In[2];const int QM=30;int N0=35,C=16;bool inT(int p,int q){return min(p,q)<=4&&!(min(p,q)==0&&max(p,q)<=4);}
+bool low(int p,int q){return max(p,q)<=5&&inT(p,q);} // places 0..5 exist on both sides of every word with 19 or more nodes (sides.py)
+struct X{int n=0,P=0,G[2]={0,0};array<u64,16> r{};};unordered_map<u64,X> E;const X*ex_(const string&w){auto it=E.find(Tabs::code(w));return it==E.end()?0:&it->second;}
+typedef array<u64,24> OK;struct Op{bool cut;u64 st;OK o;};
+Op okof(const string&y,bool par){Op R;R.cut=false;R.st=0;Tree X(y);int sd=(y.size()-1)&1;for(int d=0;d<24;d++){R.o[d]=0;if(d<X.S[0])for(int r=0;r<X.S[sd];r++)if(inT(d,r)&&(sd||d!=r)){if(par&&excluded(X,d,r))R.cut=true;else R.o[d]|=1ull<<r;}}
+ for(size_t i=0;i<T.W.size();i++)if(T.W[i][0]==sd){int a=T.W[i][1],b=T.W[i][2];if((a>0&&R.o[a-1]>>b&1)||(b>0&&R.o[a]>>(b-1)&1))R.st|=1ull<<i;}return R;}
+bool shape(const string&w){int L=w.size();if(L<8)return true;bool one=true,alt=true;for(int i=3;i<L-3;i++){if(w[i]!='1')one=false;if(w[i]=='1'||(i>3&&w[i]==w[i-1]))alt=false;}return one||alt;}
+typedef bitset<5*(QM+1)> P;int s;P failP;map<int,string> exF;
+P cutmask(const string&w){P m;auto z=ex_(w);if(!z)return m;auto&x=*z;bool same=((s+w.size())&1)==0;for(int p=0;p<5;p++)for(int q=5;q<=QM;q++){int r=q-x.G[s];if(r<0)continue;for(int d=0;d<6;d++)if((x.r[p]>>d&1)&&inT(d,r)&&!(same&&d==r)){m[p*(QM+1)+q]=1;break;}}return m;}
+// larger blocks (17..B nodes), found by search when needed, kept in extra[x|y|s] and written out; the state may be any with a closing pair in T
+struct Ext{int p,q,a,b;vector<int> pl;};map<string,vector<Ext>> extra;int B=0;long asked=0,nof=0;mt19937 gen(5);set<string> dead;
+bool closes(int s2,int a,int b){return (a>0&&low(a-1,b)&&(s2||a-1!=b))||(b>0&&low(a,b-1)&&(s2||a!=b-1));}
+bool larger(const string&U,const string&V,int p,int q){string ks=char('0'+s)+to_string(p)+","+to_string(q)+" ";vector<array<int,3>> o;for(size_t i=1;i<=U.size();i++)for(size_t j=1;j<=V.size();j++){int k=nodes(U.substr(0,i))+nodes(V.substr(0,j));if(k>16&&k<=B)o.push_back({k,(int)i,(int)j});}sort(o.begin(),o.end());
+ for(auto&z:o){auto it=extra.find(U.substr(0,z[1])+"|"+V.substr(0,z[2])+"|"+char('0'+s));if(it!=extra.end())for(auto&e:it->second)if(e.p==p&&e.q==q)return true;}
+ for(auto&z:o){string x=U.substr(0,z[1]),y=V.substr(0,z[2]),key=x+"|"+y+"|"+char('0'+s);if(!dead.insert(ks+key).second)continue;int s2=(s+x.size()+y.size())&1;for(int a=0;a<8;a++)for(int b=0;b<8;b++)if(!(s2==0&&a==b)&&closes(s2,a,b)){asked++;Two F(x,y,s,gen);if(F.run(p,q,a,b,4000,3)){extra[key].push_back({p,q,a,b,F.pl});return true;}}}nof++;return false;}
+P hit(int x,int y){P m;const u64*e=T.get(x,y,s);if(!e)return m;int s2=(s+T.ws[x].size()+T.ws[y].size())&1;for(int p=0;p<5;p++)for(int q=5;q<J;q++)if(e[p*J+q]&In[s2])m[p*(QM+1)+q]=1;return m;}
+void rec(string U,string V,bool lo,bool ro,vector<int>&pu,vector<int>&pv,P pp,int cap){if(pp.none())return;int a=nodes(U),b=nodes(V);bool l=lo&&(!ro||a<=b);if(!lo&&!ro){if(B)for(int i=0;i<(int)P().size();i++)if(pp[i]&&larger(U,V,i/(QM+1),i%(QM+1)))pp[i]=0;failP|=pp;for(int i=0;i<(int)P().size();i++)if(pp[i]&&!exF.count(i))exF[i]=U+" ... "+string(V.rbegin(),V.rend());return;}
+ for(char q='0';q<'3';q++){string x=(l?U:V)+q;if(x.find("000")!=string::npos)continue;int k=T.id(x);P p2=pp;if(l)p2&=~cutmask(x);if(k<0){bool more=nodes(x)<C;rec(l?x:U,l?V:x,l?more:lo,l?ro:more,pu,pv,p2,cap);continue;}for(int z:l?pv:pu)p2&=~hit(l?k:z,l?z:k);(l?pu:pv).push_back(k);rec(l?x:U,l?V:x,lo,ro,pu,pv,p2,cap);(l?pu:pv).pop_back();}}
+int main(int c,char**v){T.states(v[3]);T.load(v[1]);int N=atoi(v[4]),th=atoi(v[5]);if(c>7){N0=atoi(v[6]);C=atoi(v[7]);}if(c>8)B=atoi(v[8]);for(int z=10;z<c;z++)loadlg(v[z]);E.reserve(30000);
+ for(int n=1;n<=C;n++){ifstream f(string(v[2])+"/L"+to_string(n),ios::binary);u64 z;int A;vector<unsigned> r;while(f.read((char*)&z,8)){f.read((char*)&A,4);r.resize(A);f.read((char*)r.data(),4*A);string w;for(int i=(63-__builtin_clzll(z))/2-1;i>=0;i--)w+=char('0'+(z>>(2*i)&3));if(w.find("000")!=string::npos)continue;Tree Q(w);X&x=E[z];x.n=n;x.P=Q.S[(Q.w.size()-1)&1];x.G[0]=Q.S[0];x.G[1]=Q.S[1];if(A!=Q.S[0])abort();for(int p=0;p<16&&p<A;p++)for(int q=0;q<x.P;q++)if(r[p]>>q&1)x.r[p]|=1ull<<(x.P-1-q);}}
+ for(size_t i=0;i<T.W.size();i++){int s=T.W[i][0],a=T.W[i][1],b=T.W[i][2];if((low(a-1,b)&&(s||a-1!=b))||(low(a,b-1)&&(s||a!=b-1)))In[s]|=1ull<<i;}
+ int nf=0;for(s=0;s<2;s++){P all;for(int p=0;p<5;p++)for(int q=5;q<=QM;q++)all[p*(QM+1)+q]=1;failP.reset();exF.clear();vector<int> a,b;rec("","",true,true,a,b,all,15);nf+=failP.count();printf("(A) s%d: pairs %zu, failing %zu:",s,all.count(),failP.count());for(auto&k:exF)printf(" (%d,%d) %s;",k.first/(QM+1),k.first%(QM+1),k.second.c_str());puts("");}
+ if(B){printf("larger blocks kept %zu, searches %ld, endings without one %ld\n",extra.size(),asked,nof);FILE*f=fopen(v[9],"w");for(auto&k:extra)for(auto&e:k.second){fprintf(f,"%s %d %d %d %d :",k.first.c_str(),e.p,e.q,e.a,e.b);for(int z:e.pl)fprintf(f," %d",z);fprintf(f,"\n");}fclose(f);fflush(stdout);}
+ vector<string> en={""};for(size_t i=0;i<en.size();i++)if(en[i].size()<3)for(char l='0';l<'3';l++)en.push_back(en[i]+l);
+ map<string,Op> op;for(int pat=0;pat<3;pat++)for(auto&a:en)if(a.size()==3)for(auto&e:en)if(e.size()==3)for(int k=1;k<60;k++){string m;for(int i=0;i<k;i++)m+=pat==0?'1':((i+pat)&1?'2':'0');string w=a+m+e;int n=nodes(w);if(n<19)continue;if(n>N)break;if(w.find("000")!=string::npos||op.count(w))continue;Op o=okof(w,true);if(o.cut)op[w]=o;}
+ for(auto&k:extra){string z=k.first;size_t a=z.find('|'),b=z.rfind('|');for(auto&e:k.second)lg.push_back({z.substr(0,a),z.substr(a+1,b-a-1),z[b+1]-'0',e.p,e.q,e.a,e.b});}
+ vector<pair<string,string>> XY;for(int x=0;x<T.N;x++)for(int y=-1;y<T.N;y++)if(T.wn[x]+(y<0?0:T.wn[y])<=16)XY.push_back({T.ws[x],y<0?"":string(T.ws[y].rbegin(),T.ws[y].rend())});{vector<string> q={""};while(q.size()){string w=q.back();q.pop_back();int n=nodes(w);if(n>C)continue;if(n>15)XY.push_back({w,""});for(char l='0';l<'3';l++)if((w+l).find("000")==string::npos)q.push_back(w+l);}}for(auto&z:lg)XY.push_back({z.x,string(z.y.rbegin(),z.y.rend())});sort(XY.begin(),XY.end());XY.erase(unique(XY.begin(),XY.end()),XY.end());printf("ends put around a rest: %zu\n",XY.size());
+ vector<string> Y;for(auto&k:op)Y.push_back(k.first);printf("(B) rests of 19..%d nodes that parity can bind: %zu\n",N,Y.size());fflush(stdout);
+ atomic<size_t> nx{0};atomic<long> ev{0},pr{0},ex{0},ff{0},lu{0};mutex mu;map<string,long> fl;vector<thread> ts;
+ for(int t=0;t<th;t++)ts.emplace_back([&]{unordered_map<string,Op> loc;while(true){size_t i=nx++;if(i>=Y.size())break;int m=nodes(Y[i]);loc.clear();
+  for(auto&xy:XY){string w=xy.first+Y[i]+xy.second;int k=nodes(xy.first)+nodes(xy.second);if(m+k<N0)continue;if(w.find("000")!=string::npos)continue;ev++;int n=m+k,L=w.size(),s=(L-1)&1;array<u64,5> met{};int sz[2]={0,0};for(int i=0;i<L;i++){int l=w[i]-'0';sz[i&1]+=1+(l==2);sz[1-(i&1)]+=l>0;}
+   auto look=[&](const string&r)->const Op&{auto it=op.find(r);if(it!=op.end())return it->second;auto jt=loc.find(r);if(jt!=loc.end())return jt->second;return loc[r]=okof(r,false);};u64 all=((1ull<<sz[s])-1)&~31ull;auto full=[&]{for(int p=0;p<5&&p<sz[0];p++)if((met[p]&all)!=all)return false;return true;};
+   bool done=false;for(int l=1;l<L&&!done;l++){auto id=ex_(w.substr(0,l));if(!id||n-id->n<19)break;auto&xx=*id;const Op&o=look(w.substr(l));for(int p=0;p<5;p++)for(int d=0;d<24;d++)if(xx.r[p]>>d&1)met[p]|=o.o[d]<<xx.G[s];done=full();}
+   string A;for(int i=0;i<L&&!done;i++){A+=w[i];int a=T.id(A);if(a<0)break;string B;for(int j=0;j<L-i-2;j++){B+=w[L-1-j];int b=T.id(B);if(b<0||T.wn[a]+T.wn[b]>16||n-T.wn[a]-T.wn[b]<19)break;const u64*e=T.get(a,b,s);if(!e)continue;string r=w.substr(i+1,L-i-j-2);u64 cl=In[(r.size()-1)&1];auto it=op.find(r);if(it!=op.end())cl=it->second.st;for(int p=0;p<5;p++)for(int q=5;q<J;q++)if(e[p*J+q]&cl)met[p]|=1ull<<q;}done=full();}
+   if(done){pr+=5*(sz[s]-5);continue;}Tree W(w);for(int p=0;p<5&&p<sz[0];p++)for(int q=5;q<sz[s];q++){pr++;if(met[p]>>q&1)continue;if(excluded(W,p,q)){ex++;continue;}if(bylarger(w,s,p,q,[&](const string&r,int a,int b){const Op&o=look(r);return (a>0&&o.o[a-1]>>b&1)||(b>0&&o.o[a]>>(b-1)&1);})){lu++;continue;}ff++;lock_guard<mutex> l(mu);char b[99];sprintf(b," (%d,%d) n=%d",p,q,n);fl[w+b]++;}}}});
+ for(auto&t:ts)t.join();printf("(B) words %ld, pairs %ld, excluded and not met %ld, met by a larger block %ld, FAILS %ld (distinct %zu)\n",(long)ev,(long)pr,(long)ex,(long)lu,(long)ff,fl.size());int z=0;for(auto&k:fl)if(z++<4000)printf("  %s\n",k.first.c_str());return 0;}
