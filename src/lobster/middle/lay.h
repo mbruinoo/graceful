@@ -6,6 +6,7 @@
 static unordered_map<u64,vector<unsigned>> TAB[26];
 static u64 code(const string&w){u64 z=1;for(char c:w)z=z<<2|(c-'0');return z;}
 static void loadtabs(const char*dir){for(int n=1;n<=25;n++){ifstream f(string(dir)+"/L"+to_string(n),ios::binary);u64 z;int A;while(f.read((char*)&z,8)){f.read((char*)&A,4);vector<unsigned> r(A);f.read((char*)r.data(),4*A);TAB[n][z]=r;}}}
+static bool IND=false; // true: pieces of 26 nodes or more may use every pair outside the corners (strong induction)
 static bool inT0(int p,int q){int a=min(p,q),b=max(p,q);return a<=4&&!(a==0&&b<=4);}
 struct Word{string w;int L;vector<int> A,B; // A[i],B[i]: nodes of the first i letters on side 0 / 1
  Word(const string&s):w(s),L(s.size()),A(L+1),B(L+1){for(int i=0;i<L;i++){int l=w[i]-'0',own=l==2?2:1,oth=l?1:0;A[i+1]=A[i]+(i&1?oth:own);B[i+1]=B[i]+(i&1?own:oth);}}
@@ -15,7 +16,7 @@ struct Word{string w;int L;vector<int> A,B; // A[i],B[i]: nodes of the first i l
  // piece i..j-1, first spine node on place e of its side, last on f of its side (places inside the piece)
  bool ok(int i,int j,int e,int f)const{int s=i&1,t=(j-1)&1,S=c(s,i,j),R=c(t,i,j);if(e<0||f<0||e>=S||f>=R)return false;if(j==i+1)return e==f&&(w[i]=='2'||e==0);if(s==t&&e==f)return false;
   int n_=n(i,j);if(n_<=25){int k=i*256+j;auto it=tp.find(k);const vector<unsigned>*r;if(it==tp.end()){auto q=TAB[n_].find(code(w.substr(i,j-i)));if(q==TAB[n_].end()){fprintf(stderr,"no table %s\n",w.substr(i,j-i).c_str());exit(1);}r=tp[k]=&q->second;}else r=it->second;return (*r)[e]>>f&1;}
-  if(!inT0(e,f)&&!inT0(S-1-e,R-1-f))return false;if(!boundish(i,j))return true;
+  if(IND){if((min(e,f)==0&&max(e,f)<=4)||(min(S-1-e,R-1-f)==0&&max(S-1-e,R-1-f)<=4))return false;}else if(!inT0(e,f)&&!inT0(S-1-e,R-1-f))return false;if(!boundish(i,j))return true;
   u64 k=((((u64)i<<8|j)<<8|e)<<8)|f;auto it=memo.find(k);if(it!=memo.end())return it->second;return memo[k]=!excluded(Tree(w.substr(i,j-i)),e,f);}
 };
 struct Lay{int r;int cut[8];int ord[7];int bd[7];int e[7],f[7];}; // piece t = letters cut[t]..cut[t+1]-1, layer ord[t], link t at border bd[t]
