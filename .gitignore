@@ -64,3 +64,5 @@ lean/.lake
 lean/Graceful/test/classical
 src/libcheck/cahit_tpr2
 src/libcheck/heldback
+
+src/newtrees/place
