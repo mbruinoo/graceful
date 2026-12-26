@@ -10,13 +10,14 @@ search from the definition, and the script checks the property it shows. What **
 **[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
 [Inner node](#inner-node) · [Skeleton](#skeleton) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) ·
 [Path](#path) · [Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) ·
-[Lobster](#lobster) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [Bare run](#bare-run) ·
-[Side](#side) · [Every number its side allows](#every-number-its-side-allows) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
+[Lobster](#lobster) · [Lobster with both ends on chosen places](#lobster-with-both-ends-on-chosen-places) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) ·
+[Bare run](#bare-run) · [Side](#side) · [Every number its side allows](#every-number-its-side-allows) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) ·
+[Tree name](#tree-name)
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
-[Alpha-labelling](#alpha-labelling) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) ·
-[Core](#core) · [Ring](#ring) · [Block](#block) · [Rainbow copy](#rainbow-copy)
+[Alpha-labelling](#alpha-labelling) · [Tucking into the gap](#tucking-into-the-gap) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) ·
+[Depth](#depth) · [Core](#core) · [Ring](#ring) · [Block](#block) · [Rainbow copy](#rainbow-copy)
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
@@ -44,7 +45,7 @@ search from the definition, and the script checks the property it shows. What **
 [Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
 [Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
 [Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
-[Status words](#status-words)
+[Slide statement](#slide-statement) · [Status words](#status-words)
 
 <!-- end of contents -->
 
@@ -1390,6 +1391,15 @@ and the brown one lies outermost. With this order added, every such caterpillar 
 ![one long piece on each side of the short piece with v](figures/inner_lift.png)
 
 *Room*: how far the tightest of the size conditions is from failing, as a part of the number of nodes. Room 0.0027 at 2,000 nodes is about 5 nodes.
+
+## Slide statement
+
+A way to put both ends of a lobster's spine on numbers in the middle. Cut the lobster into four pieces x, N, M, y along the spine, label each by itself, and
+stack them: M outermost, then x, then y, N innermost. The three cut edges get exactly the lengths the pieces leave free. *Slide* means: move the piece M
+one spine node along and try again. If three such pieces M in a row have the right sizes, one of them works, except along a regular stretch of bare nodes and
+legs of 2 nodes in turn. Stated in [`lobster_middle_26dec.md`](notes/lobster_middle_26dec.md) (argued there with a program, not refereed yet: **Conjecture**).
+
+![one lobster in four pieces, stacked](figures/lobster_middle_stack.png)
 
 ## Status words
 

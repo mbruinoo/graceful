@@ -26,6 +26,10 @@ struct Fast{const string&w;Word F,R;int A,B,t;long nc=0,nf=0; bool wide=false;
  bool five(const Word&W,int p,int q,int X,Lay*o=0)const{int T=(W.L-1)&1;Reach R(W,p,q);R.g.r=5;R.g.cut[0]=0;R.g.cut[5]=W.L;
   for(int tot=2;tot<=2*X;tot++)for(int l=max(1,tot-X);l<=X&&l<tot;l++){int m=tot-l;if(W.gaps&&(W.gp[l]>0||W.gp[W.L]>W.gp[W.L-m]))continue;R.g.cut[1]=l;R.g.cut[4]=W.L-m;for(int sw=0;sw<2;sw++){int r1[]={1,4,0,3,2},r2[]={2,4,0,3,1};copy(sw?r2:r1,(sw?r2:r1)+5,R.g.ord);int az=sw?W.c(0,W.L-m,W.L):0,bx=sw?0:W.c(T,0,l),ax=W.c(0,0,l),bz=W.c(T,W.L-m,W.L);
    for(int i=l+1;i<W.L-m-1;i++){R.g.cut[2]=i;for(int j=i+1;j<W.L-m;j++){int e=p-W.c(0,i,j)-az;if(e<0)break;if(e>=ax)continue;int f=q-W.c(T,i,j)-bx;if(f<0)break;if(f>=bz)continue;R.g.cut[3]=j;if(R.tryorder()){if(o)*o=R.g;return true;}}}}}return false;}
+ // five pieces  w = x N M y z, x at most X letters, y (just right of the window) at most Y letters; stacked M, y, x, z, N
+ bool fiveb(const Word&W,int p,int q,int X,int Y,Lay*o=0)const{int T=(W.L-1)&1;Reach R(W,p,q);R.g.r=5;R.g.cut[0]=0;R.g.cut[5]=W.L;int r[]={2,4,0,1,3};copy(r,r+5,R.g.ord);
+  for(int l=1;l<=X;l++){if(W.gaps&&W.gp[l]>0)break;R.g.cut[1]=l;int ax=W.c(0,0,l),bx=W.c(T,0,l);for(int i=l+1;i<W.L-2;i++){R.g.cut[2]=i;for(int k=i+2;k<W.L;k++){int e=p-W.c(0,i,k);if(e<0)break;if(e>=ax)continue;int f=q-W.c(T,i,k)-bx;if(f<0)break;if(f>=W.c(T,k,W.L))continue;R.g.cut[4]=k;
+   for(int j=k-1;j>i&&k-j<=Y;j--){if(W.gaps&&W.gp[k]>W.gp[j])break;R.g.cut[3]=j;if(R.tryorder()){if(o)*o=R.g;return true;}}}}}return false;}
  bool gform(int k,int X,int p,int q,Lay*o=0)const{if(k&2){p=A-1-p;q=B-1-q;}if(k&1)swap(p,q);return gen(k&1?R:F,p,q,X,o);}
  // form: 0 as is, 1 backwards, 2 from the top, 3 both
  bool form(int k,bool c,int p,int q,Lay*o=0)const{if(k&2){p=A-1-p;q=B-1-q;}if(k&1)swap(p,q);const Word&W=k&1?R:F;return c?cut(W,p,q,o):four(W,p,q,o);}
