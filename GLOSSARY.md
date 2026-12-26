@@ -45,7 +45,9 @@ search from the definition, and the script checks the property it shows. What **
 [Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
 [Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
 [Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
-[Slide statement](#slide-statement) · [Middle statement](#middle-statement) · [Status words](#status-words)
+[Slide statement](#slide-statement) · [Middle statement](#middle-statement) · [Alpha for lobsters with at most 3 edges per node](#alpha-for-lobsters-with-at-most-3-edges-per-node) · [Doubling](#doubling) · [Flip](#flip) · [Leaf at 0](#leaf-at-0) ·
+[Leaves at the gap](#leaves-at-the-gap) · [Subdivision](#subdivision) · [Glue at a node](#glue-at-a-node) · [Copies at every node](#copies-at-every-node) · [Two copies joined](#two-copies-joined) · [Stacking](#stacking) ·
+[Two copies joined by a path](#two-copies-joined-by-a-path) · [Leaves on every node](#leaves-on-every-node) · [Status words](#status-words)
 
 <!-- end of contents -->
 
@@ -528,7 +530,8 @@ it does so only for whole loops. **Proved** (README §30). Older words: *fold*, 
 ## Transfer
 
 Move two leaves a and b from one node u to another node w. This keeps the line graceful when the slots of a and b add up
-to the slots of u and w (README §31; from Hrnčiar and Haviar 2001, **Classical**).
+to the slots of u and w (README §31; from Hrnčiar and Haviar 2001, **Classical**). The same sum rule moves whole branches
+([operations page](OPERATIONS.md#re-hang-one-or-two-branches)).
 
 ![a transfer](figures/gloss_transfer.png)
 
@@ -1403,7 +1406,7 @@ and the brown one lies outermost. With this order added, every such caterpillar 
 A way to put both ends of a lobster's spine on numbers in the middle. Cut the lobster into four pieces x, N, M, y along the spine, label each by itself, and
 stack them: M outermost, then x, then y, N innermost. The three cut edges get exactly the lengths the pieces leave free. *Slide* means: move the piece M
 one spine node along and try again. Among 7 neighbouring pieces M of the right size one works, except along a regular stretch of bare nodes and legs of 2 nodes
-in turn. Written out in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md) (argued there, not refereed yet: **Conjecture**).
+in turn. **Proved** (computer-assisted), README §43.2: [proof](notes/proofs/lobster_middle_26dec.md).
 
 ![one lobster in four pieces, stacked](figures/lobster_middle_stack.png)
 
@@ -1412,7 +1415,7 @@ in turn. Written out in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md) (argued ther
 A claim about lobsters whose spine nodes are bare, or carry one leaf, or one leg of 2 nodes. Number each side of the tree from its outermost place to its
 innermost. If both ends of the spine are to sit at least 1,000 places from the extremes, an α-labelling with exactly those two places exists, whatever the
 places are. Two conditions: never three bare spine nodes in a row, and no regular stretch of 6 spine nodes (six leaves in a row, or leg of 2 nodes and bare
-node in turn). Argued in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md), not refereed yet: **Conjecture**.
+node in turn). **Proved** (computer-assisted), README §43.2: [proof](notes/proofs/lobster_middle_26dec.md).
 
 ![which pairs of places are settled](figures/lobster_middle_map.png)
 
@@ -1421,7 +1424,7 @@ node in turn). Argued in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md), not refere
 Take a lobster in which no node has more than 3 edges. It has an [α-labelling](#alpha-labelling), with bare spine runs as long as you like, unless it is one
 of five small trees (8, 9, 10, 10 and 12 nodes) or belongs to one family: spine nodes in turn bare and with a path of 2 nodes, bare at both ends, with an odd
 number of paths (7, 15, 23, 31, … nodes). Computer-assisted argument in
-[`younso_table_check.md`](tools/meet/referee/younso_table_check.md), not refereed yet: **Conjecture**.
+[`younso_table_check.md`](tools/meet/referee/younso_table_check.md); **Proved** (computer-assisted) on 26 Dec 2026: [proof](notes/proofs/subcubic_lobster_alpha_26dec.md), README §43.3. The method is Younso's.
 
 The trees without one:
 
@@ -1430,6 +1433,74 @@ The trees without one:
 One that has it, with three bare spine nodes in a row. Every arc is above the gap between nodes 5 and 6:
 
 ![an example with 11 nodes](figures/subcubic_alpha_example.png)
+
+## Doubling
+
+Make a tree twice as large: every node becomes a pair of nodes joined by an edge, and each old edge is hung on either node of its two pairs. The new numbers are twice the old
+ones, and the two numbers of a pair always add up to the largest number (Broersma and Hoede 1999: **Classical**). If the small tree has equally many nodes on both
+[sides](#side) and every node can be given every number its side allows, the same is true of the large one: [note](notes/new_trees_from_placement_26dec.md), §9, not refereed yet: **Conjecture**.
+
+![a path of 4 nodes, a tree of 8 nodes over it, and its linear diagram](figures/doubling.png)
+
+## Flip
+
+Replace every number x by n − 1 − x. Lengths do not change. **Classical** ([operations page](OPERATIONS.md#flip-the-numbers)).
+
+![flip](figures/ops_flip.png)
+
+## Leaf at 0
+
+A new leaf on the node numbered 0 gets the next number, n; its edge is the new longest one. **Classical** ([operations page](OPERATIONS.md#add-a-leaf-at-0-or-at-the-largest-number)).
+
+![leaf at 0](figures/ops_leaf_at_end.png)
+
+## Leaves at the gap
+
+In an α-labelling, any number of leaves can be added on node 0 and on the first node above the gap. **Classical** (Chen, Lu and Yeh 1997).
+
+![leaves at the gap](figures/ops_leaves_at_gap.png)
+
+## Subdivision
+
+A new node in the middle of every edge. A graceful tree stays graceful. **Classical** (Burzio and Ferrarese 1998).
+
+![subdivision](figures/ops_subdivide.png)
+
+## Glue at a node
+
+Two trees become one by making a node of each into a single node. **Classical** (Huang, Kotzig and Rosa 1982); the conditions are on the [operations page](OPERATIONS.md#glue-two-trees-at-one-node).
+
+![glue at a node](figures/ops_glue.png)
+
+## Copies at every node
+
+A copy of one graceful tree hung at every node of another graceful tree, always by the same node. **Classical** (Stanton and Zarnke 1973).
+
+![copies at every node](figures/ops_copies.png)
+
+## Two copies joined
+
+Two copies of one graceful tree, joined by an edge between the two copies of any node, have an α-labelling. **Classical** (Chen, Lu and Yeh 1997).
+
+![two copies joined](figures/ops_two_copies.png)
+
+## Stacking
+
+Several α-labelled pieces put on top of each other and joined by one edge fewer than there are pieces; each new edge has one equation to satisfy. **Proved** ([operations page](OPERATIONS.md#stack-several-trees-and-join-them)).
+
+![stacking](figures/ops_stack.png)
+
+## Two copies joined by a path
+
+Two copies of an α-labelled tree joined by a short path between the copies of a node on a suitable number. **Classical** (Barrientos and Minion 2019).
+
+![two copies joined by a path](figures/ops_twin_path2.png)
+
+## Leaves on every node
+
+Leaves added to every node of an α-labelled tree at once, under counting conditions. **Classical** (Lapierre and McGuinness 2015).
+
+![leaves on every node](figures/ops_leaves_everywhere.png)
 
 ## Status words
 

@@ -6010,7 +6010,8 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   and three or more unlike leafy limbs of any lengths. Smallest tree not found: 36 nodes (three limbs,
   words `01010101`, `0101020`, `01020100`); 65 nodes for four limbs of equal size and unequal diameter. The two
   papers named earlier as risks do not cover this (one is on unicyclic graphs; the other attaches copies of one
-  caterpillar); remaining risk, abstract only: Lapierre and McGuinness 2015. Not a claim of novelty.
+  caterpillar); Lapierre and McGuinness 2015, since read in full, does not
+  cover it either ([note](notes/new_trees_from_placement_26dec.md), §7). Not a claim of novelty.
 * Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
   in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
 
@@ -6598,4 +6599,46 @@ Not covered: places between 5 and 1,000 from an extreme with ends on opposite si
 (two programs, ledger rows 297, 301): in 420 random such lobsters of 40 to 100 nodes every pair outside the corners
 and not excluded was met. No statement of this kind was found in the literature read to 26 Dec
 (`notes/literature_inner_25dec.md` §1–13); that these lobsters are graceful is not new (43.1).
+
+### 43.3 Every lobster with at most 3 edges per node: which have an α-labelling
+
+**Theorem (Proved, computer-assisted; 26 Dec 2026).** Every lobster with at least 3 nodes and at most 3 edges per
+node has an α-labelling, bare stretches of the spine of any length included, except five trees (`0PL`, `0CL`, `LCL`,
+`00CL`, `0PCL`, with 8, 9, 10, 10 and 12 nodes) and the family `(0P)^k 0` with k odd (7, 15, 23, … nodes). None of
+these has one.
+
+![the five trees and the first members of the family](figures/subcubic_alpha_exceptions.png)
+
+**Corollary (Proved).** Among lobsters with at most 3 edges per node and at least 15 nodes, the ones without an
+α-labelling are exactly the ones with the parity property of Brinkmann, Crevals, Mélot, Rylands and Steffen (2012):
+a yes, for lobsters, to their Question 6.2.1 (in our words; we have the question through Luiz's thesis, p. 92). The
+question for all trees with at most 3 edges per node stays open.
+
+**The method is Younso's** ("A finite certificate for graceful labelings of subcubic lobsters", hexagon 2611.01156v1,
+27 Nov 2026, not peer reviewed): four-letter words, the ring lemma, numbered exits, a finite table of labelled blocks.
+His paper claims *graceful* for these lobsters; his own table was not seen here, and a table rebuilt from his
+definitions closes (ledger row 309: one session, **Observation**). Added here: the gap with every arc above it
+survives the ring step, so α start blocks give α; the exceptions; a table of 1,031 rows.
+
+Proof: [`notes/proofs/subcubic_lobster_alpha_26dec.md`](notes/proofs/subcubic_lobster_alpha_26dec.md) (reader B;
+`check_subcubic_lobster_alpha/check.py`, no search, 2 s). First written in
+[`younso_table_check.md`](tools/meet/referee/younso_table_check.md); referees
+[`subcubic_lobster_alpha_A.md`](tools/meet/referee/subcubic_lobster_alpha_A.md),
+[`subcubic_lobster_alpha_onB.md`](tools/meet/referee/subcubic_lobster_alpha_onB.md). Ledger rows 309, 313 to 315.
+By hand: the ring lemma with α, the five trees (a count of edge sums), the parity argument for the family. By
+program: the closure of a finite graph (19,619 states in the proof; 1,203,425 unmerged and 63 merged in the last
+referee's own program; one loop, reading 0P0P) and the 1,044 stored labellings.
+
+| Check | Count | Programs |
+|---|---|---|
+| Every tree with at most 3 edges per node, 3 to 20 nodes, searched to the end | 96,838 trees; exceptions exactly the listed lobsters | referee A |
+| Lobsters of the class, 3 to 16 nodes, search built from the labels | exceptions: the five trees, `0P0`, `0P0P0P0` | last referee |
+| Closure on the table | every word served but the family and 30 words (19 stored, 11 readings of the five trees) | reader B, last referee; referee A on two larger tables |
+| Whole trees built from the 1,031 rows and tested | all words to 8 letters: 87,367 built, 13 exceptions; 1,944 of 2,000 long words to 1,999 nodes, 56 exceptions; 0 wrong | last referee |
+
+This theorem gives an α-labelling; it does not place a chosen node (43.1 and 43.2 do, for their classes).
+
+Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. We have not found
+the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
+Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 

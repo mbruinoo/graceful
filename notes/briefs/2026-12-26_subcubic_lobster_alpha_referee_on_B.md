@@ -1,0 +1,9 @@
+# Brief: referee on reader B, α for lobsters with at most 3 edges per node (26 Dec 2026)
+
+**Target** A. **Missing step.** Reader B's proof `notes/proofs/subcubic_lobster_alpha_26dec.md` (row 314) passes its own check. New and read only by B: (1) §7, the five small trees excluded by hand from the count of the edge sums; (2) the thinned table of 1,031 rows and the closure of the finite graph (19,619 states; exactly one loop, reading 0P0P; 30 words left besides the family); (3) the corollary on Question 6.2.1 of Brinkmann et al. B did not open the earlier closure programs; the stored rows come from referee A's search.
+
+**Task.** Attack exactly those. (1) §7 line by line; confirm each of the five trees has no α-labelling by your own complete search with a plan of your own. (2) Your own closure program written from the text, run on B's 1,031 rows: every word served except the stated ones; exactly one loop; test that the states cover every lobster of the class (every word, both reading directions, short ones). (3) Build whole α-labellings from B's table on all words to 8 letters and on 2,000 random and adversarial words to 2,000 nodes, tested from the definition. (4) Is the corollary worded correctly against Brinkmann et al. (what exactly is their Question 6.2.1; quote it from our notes or the paper)? (5) Is Younso credited correctly, and is anything claimed that is his? Run `check.py` once.
+
+**Ends when:** stands / stands with repairs (list lines) / gap (smallest case). Write `tools/meet/referee/subcubic_lobster_alpha_onB.md`, verdict first.
+
+**Gear.** Small: one session, no helpers, about an hour. Report ONCE with send_message to the parent. Scratch store allowed (tree names and counters only, nothing personal; export SCRATCH_URL=https://scratch-production-8d75443a.up.railway.app). Branch `claude/youthful-keller-1aenwz` only; pull before push (clone may be shallow); never write Proved.
