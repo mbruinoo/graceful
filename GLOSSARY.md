@@ -10,8 +10,8 @@ search from the definition, and the script checks the property it shows. What **
 **[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
 [Inner node](#inner-node) · [Skeleton](#skeleton) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) ·
 [Path](#path) · [Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) ·
-[Lobster](#lobster) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [T(a, b, L)](#ta-b-l) ·
-[Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
+[Lobster](#lobster) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [Bare run](#bare-run) ·
+[Side](#side) · [Every number its side allows](#every-number-its-side-allows) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
@@ -24,7 +24,8 @@ search from the definition, and the script checks the property it shows. What **
 [Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
 [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Insertion in a tail](#insertion-in-a-tail) ·
 [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
-[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) · [Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
+[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) ·
+[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -42,7 +43,8 @@ search from the definition, and the script checks the property it shows. What **
 [Debt](#debt) · [Tidiness](#tidiness) · [Spare label](#spare-label) · [Spare leaf](#spare-leaf) · [One-band line](#one-band-line) · [Bracket](#bracket) ·
 [Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
 [Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
-[Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Status words](#status-words)
+[Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
+[Status words](#status-words)
 
 <!-- end of contents -->
 
@@ -181,6 +183,25 @@ Spine nodes without a leaf that follow each other directly. The tree at the top 
 end of the tree is a *tail* ([`src/catpos/ALLCAT.md`](src/catpos/ALLCAT.md)).
 
 ![a caterpillar with a bare run of 11 nodes](figures/allcat.png)
+
+## Side
+
+Colour the nodes of a tree with two colours so that every edge joins two different colours. Every tree can be
+coloured this way, in one way only (up to swapping the colours). The nodes of one colour are a *side*. In the
+picture, red and blue are one side (6 nodes) and grey is the other (3 nodes). In an α-labelling one side gets all
+the small numbers and the other side all the large ones. The literature says *bipartition* for the colouring and
+*stable set* or *partite set* for a side.
+
+![one tree, its two sides, and one node given each number its side allows](figures/every_place.png)
+
+## Every number its side allows
+
+The model sentence (the author, 26 Dec 2026): *every node can be given every number its side allows.* In full:
+colour the tree in two colours as under [Side](#side); pick a node; for each number that its side receives (in
+the picture 0 to 5 for the red node) there is an α-labelling of the whole tree that gives the node that number.
+The picture shows the six labellings for one node. The sides can also be swapped, so that the node's side gets
+the large numbers; that is the same picture mirrored. Older pages say "every node takes every place of its side"
+(*place*: which of its side's numbers the node gets, counted from the small end).
 
 ## T(a, b, L)
 
