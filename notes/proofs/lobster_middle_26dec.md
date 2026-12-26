@@ -12,6 +12,8 @@
 
 **Verdict: proof complete, my check passes.** Computer-assisted. By hand: §2 to §6, except that a finite list of short words is computed (§1) and six sums of inequalities are added up (§5). By program: the finite table of §7 and the one for q = p + 1 (§2.3). Every computation has at least two separate programs (§8). The status word is for the helm to enter.
 
+**Helm note, 26 Dec 2026.** A further referee read the parts of this file that were new ([`lobster_middle_onB.md`](../../tools/meet/referee/lobster_middle_onB.md)): the hand proof of the window lemma (§4; brute force on all words to 14 letters, 7 is sharp), the hand step of §6 (38 nodes suffice), the six sums of §5 (largest exactly 124) all stand; all 14,592 damaged layouts that passed the check are right layouts; one pointer in §10 was repaired. The theorem is entered as **Proved** (computer-assisted) in README §43.2.
+
 ![the four ways a word is taken apart](../../figures/lobster_middle_proof.png)
 
 First writer: [`MIDDLE.md`](../../src/lobster/middle/MIDDLE.md). Referees: [Part 1](../../tools/meet/referee/lobster_middle_cut_A.md), [the rest](../../tools/meet/referee/lobster_middle_A.md) (both: stands with repairs; where they went is in §10). My check: [`check_lobster_middle/`](check_lobster_middle/).
@@ -304,7 +306,7 @@ The other labellings use one cut. Words below about 3,000 nodes have no pair at 
 3. Numbers in the overlap argument: §5, 86 against 81.
 4. Numbers for "M and N are long", and why seven windows exist: §5.
 5. The hand proof of the window lemma treated one of two ways to fail: §4 treats all and replaces the program.
-6. Two different places if both ends are on one side; the source for q = p + 1 at a jump: in the statement, and §2.3.
+6. Two different places if both ends are on one side; the source for q = p + 1 at a jump: in the statement, and in the table of §8.
 
 ## 11. Not checked
 

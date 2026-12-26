@@ -6557,3 +6557,45 @@ statement placing the spine ends was found in the literature read to 26 Dec (`no
 **Observation** (one program, samples; ledger row 297): with this theorem for the pieces, one cut, four pieces or a
 core of at most 12 nodes met every pair (p, q) not excluded and outside the corners, in 420 random such lobsters of
 40 to 100 nodes (about 544,600 pairs asked).
+
+### 43.2 Both spine ends in the middle
+
+**Middle theorem (Proved, computer-assisted; 26 Dec 2026).** Take a lobster in which every spine node is bare, or has
+one leaf, or has one leg of 2 nodes, with no three bare spine nodes in a row. Write its spine as a word (0 = bare,
+1 = leaf, 2 = leg) and suppose the word contains none of 1 1 1 1 1 1, 2 0 2 0 2 0, 0 2 0 2 0 2. Choose a place for the
+first spine node and one for the last, each at least 1,000 places from the lowest and from the highest place of its
+side (two different places, if both ends are on one side). Then some α-labelling puts the two ends there. No pair is
+excluded.
+
+**Part 1 (Proved, computer-assisted).** For any lobster of this kind, with regular stretches or without: let both
+spine ends be on one side, with A nodes, and ask for the places p < q. The pair is met if q ≥ p + 2, p ≥ 16 and
+q ≤ A − 17, provided no beginning and no end of the word with at least 25 nodes is parity-type; and if q = p + 1,
+p ≥ 36 and q ≤ A − 36, provided no part of the word with at least 25 nodes is parity-type.
+
+![one lobster cut into four pieces, each labelled by itself, then stacked](figures/lobster_middle_stack.png)
+
+Proof: [`notes/proofs/lobster_middle_26dec.md`](notes/proofs/lobster_middle_26dec.md) (reader B; check in
+`notes/proofs/check_lobster_middle/`, no search). The pieces are labelled by the theorem of 43.1 and joined by
+Kotzig's rule (1973, Lemma 5: Classical): one cut, or four pieces stacked, or a finite table for the end of the word.
+By hand: the cut, the four pieces, "of 7 neighbouring windows one is good", "one of the two readings has room" (six
+sums of inequalities), the end of the word once 38 nodes follow the last heavy window. By program: a finite list of
+short words, the end table for 0 to 37 nodes, the table for q = p + 1. First writer
+[`src/lobster/middle/MIDDLE.md`](src/lobster/middle/MIDDLE.md); referees
+[`lobster_middle_cut_A.md`](tools/meet/referee/lobster_middle_cut_A.md),
+[`lobster_middle_A.md`](tools/meet/referee/lobster_middle_A.md),
+[`lobster_middle_onB.md`](tools/meet/referee/lobster_middle_onB.md). Ledger rows 300 to 307.
+
+| Computation | Count | Programs |
+|---|---|---|
+| End table, 0 to 37 nodes after the last heavy window | 38 sizes, 408,706 layouts, 0 failures | reader B; referee A's end check (all sizes 0 to 145, 0 open) |
+| q = p + 1 at a jump | 3,463 layouts, 0 open | referee on the cut, reader B |
+| Window lemma (now by hand) | 296 states, longest bad run 6 | writer, referee A; brute force to 14 letters by the last referee |
+| Whole labellings built and tested | 8,223 at 3,822 to 5,978 nodes, places 1,000 from an extreme; 0 wrong | reader B (2,744 more by referee A) |
+
+Not covered: places between 5 and 1,000 from an extreme with ends on opposite sides; words with a regular stretch of
+6 letters and ends on opposite sides; the corners. **Conjecture** (one writer each, not refereed): 1,000 can be 250
+(referee A) or 125 (reader B: 69,552 labellings at distance 125 on 537 to 1,051 nodes, 0 wrong). **Observation**
+(two programs, ledger rows 297, 301): in 420 random such lobsters of 40 to 100 nodes every pair outside the corners
+and not excluded was met. No statement of this kind was found in the literature read to 26 Dec
+(`notes/literature_inner_25dec.md` §1–13); that these lobsters are graceful is not new (43.1).
+
