@@ -372,3 +372,76 @@ both cited, in the same section, for different theorems.
 
 **Misprints found while reading** (details in the transcription): the caption of Figure 6(c) repeats that of 6(b), the tree drawn
 is T_6(2, 0, 1, 0, a + 1); p. 1669 "z = b − r_1 = 1" should be z = a − r_1 = 1; p. 1665 a list numbered (i), (ii), (iv).
+
+## 11. Anick 2016, the paper itself, read 26 Dec 2026
+
+**Result. The parity exception is in this paper, and in a stronger form than ours: Theorem 3, p. 70, proved for every graceful
+labelling of any tree with exactly one node of even degree. The credit "Anick 2016, Thm 3" in ledger row 281 is right. Nothing
+else in the paper meets statements (1) to (4): it has no α-labelling anywhere, no "every label" theorem, and no conjecture that
+from some size on every node can get every label. The verdicts of §1 are unchanged.**
+David Anick, *Counting graceful labelings of trees: A theoretical and empirical study*, Discrete Appl. Math. 198 (2016) 65–81,
+[doi:10.1016/j.dam.2015.05.031](https://doi.org/10.1016/j.dam.2015.05.031). Supplied by the author of this notebook and read in
+full from page images (17 pages); the transcription is in the author's "readable" folder under the name *Anick 2016 - Counting
+graceful labelings of trees, a theoretical and empirical study.md* (first reading; the reader is an AI model). **Seen.** What is
+quoted is **Classical** (proved there). In the paper n is the number of **edges**, labels run 0..n, and *k-ubiquitous* (also
+"k-rotatable") means: for every node some graceful labelling gives it the label k.
+
+**(1) Every statement about which label a node can or cannot receive.** All are about graceful labellings; none mentions α.
+
+| Where | Printed wording (short) | Trees | Labels | Kind |
+|---|---|---|---|---|
+| p. 66, cited (Van Bussel) | in the family 𝒟 "the center vertex v\* cannot be labeled 0 in any graceful labeling"; with a path attached at v\*, 𝒟′; "van Bussel conjectured that these are the only non-0-ubiquitous trees" | two stars sharing a leaf, C(m − 1, 0, n − m − 1), and the same with a path at v\* | 0 (and n) | graceful |
+| Lemma 1, p. 67 | seven facts (a) to (g) about a labelling with v\* on n; (e) "k\|n", (g) "n/2 ≥ n/k + k − 2 ≥ m ≥ n/k − 1" | C(m − 1, 0, n − m − 1) | n at v\* | graceful |
+| **Theorem 1**, p. 68 ("cf. [25], Theorem 3") | for 2 ≤ m ≤ n/2 equivalent: (A) the tree "is 0-ubiquitous", (B) it "has a GL in which v\* has the label 0", (C) a divisor test: n ≡ 0 mod 4; or n odd composite, m even, m between n/s − 1 and n/s + s − 2 for the largest proper divisor s; or n ≡ 2 mod 4 with m odd, or 2m + 2 = n, or the same test on n/2 | the same | 0 | graceful |
+| Proposition 1, p. 69 | a node of degree d > n/2 with label k, d ≥ k ≥ n/2, forces d = k and the tree "C(d − 1, n − d) with labeling as shown in Fig. 2" | any tree | middle labels | graceful |
+| **Theorem 2**, p. 69 | v\* of degree d > n/2: "(a) If n − d + 1 ≤ k ≤ d − 1, then λ(v\*) ≠ k and T is not k-ubiquitous. (b) If k = n − d or k = d, and T is not the caterpillar C(d − 1, n − d)", the same | any tree with a node of more than n/2 edges | n − d, …, d | graceful |
+| Lemma 2, p. 69 | with d_i the degree of the node labelled i: "Σ (d_i − 1)i = 2 Σ min(i, j)" over the edges; "Consequently the number of vertices of even degree that have odd labels is even." | any tree | parity | graceful |
+| **Theorem 3**, p. 70 | "Suppose a tree T has a unique vertex v\* of even degree. In any graceful labeling of T, the label on v\* must be even, and T is non-k-ubiquitous for any odd k." | any tree with exactly one node of even degree (then n is even, p. 67) | all odd labels | graceful |
+| Remarks, p. 70 | "C(2, 1, 7) … is only 2- and 10-ubiquitous"; "we found many trees that are non-k-ubiquitous for various k but are not covered by these theorems. In these cases there is a vertex of high degree d, and k is just outside the range that is excluded by Theorem 2." | examples only | | graceful |
+| p. 76 (data, n = 15) | for k < n/2 the labels k and n − k "occur just one time at degree n − k and never at degree above n − k" | all trees | | graceful |
+
+"0-ubiquitous" and "k-ubiquitous" are the only terms; "ubiquitously graceful" without a k, "forbidden label" and "α" do not occur.
+
+**(2) Our parity exception.** Yes. In our classes every node has 1, 2 or 3 neighbours, so "the single node with exactly two
+neighbours" is exactly Anick's "unique vertex of even degree". The number of edges is then even, so in an α-labelling the number
+of the node (its place, or the number of edges minus its place) has the parity of its place; Theorem 3 says the number is even, so
+the place is even. What Anick proves is wider in two ways (any graceful labelling, not only α; any tree, the other nodes may have
+5, 7, … neighbours) and says nothing in the other direction: that such a node does take every even place is ours. His proof is the
+same count as referee A's in `tools/meet/referee/allcat_A.md` (add up over the edges, mod 2). Lemma 2 is also the graceful form
+of the parity rule of `notes/proofs/aprime26_25dec.md` §2 (the number of two-neighbour nodes on odd places is fixed mod 2), which
+we credit to Brinkmann et al. 2012 "in another form": add Anick 2016, Lemma 2, to that credit line.
+
+**(3) Computation in the paper.** All graceful labellings of all trees with n ≤ 17 edges were generated; "analyzed in detail only
+for n ≤ 16". For each n ≤ 16 a table of g_k(R), the number of labellings with the label k on the root of each rooted tree R, "was
+constructed and was scanned for zero entries" (p. 67). Reported: "Most trees turn out to be k-ubiquitous for all or nearly all k";
+three families "that deserve mention" (𝒟′, Theorem 2, Theorem 3); "we did not find any new non-0-ubiquitous examples" (p. 66),
+which is what Luiz, Campos and Richter cite as verifying Van Bussel's conjecture up to 16 edges; and the "many trees" of the
+Remarks above. **No list** of the remaining exceptional trees, **no count** of them, and **no conjecture** about label ubiquity
+(no "from some size on"). Trees named: C(2, 1, 7); the families C(m − 1, 0, n − m − 1), C(d − 1, n − d); in Section 4, as the
+trees with the fewest labellings, the star, C(n−k−1, k), C(n−k−2, 0, k), C(k, 0, …, 0, k), C(n−4, 0, 0, 1), C(1, n−4, 1),
+C(n−4, 1, 1), C(2, 0, …, 0, 1) and one tree of diameter four.
+*Our own re-run of his method, 4 to 14 edges (**Observation**, one program, written for the transcription check; not in the
+paper):* Theorem 1 agrees with the complete lists; the only nodes that cannot get 0 are the centre v\* of a tree of 𝒟 and the far
+end of a path attached there; Theorems 2 and 3 never fail; and the pairs (node, label) that are impossible without being covered
+by Theorems 1 to 3 number 11, 22, 74, 122, 296, 552, 1164, 1980, 4020 at 6 to 14 edges (label k and n − k both counted). For
+caterpillars with at most 3 edges at a node, at 10 to 14 edges, the only impossible pairs in **graceful** labellings are the
+single two-neighbour node on odd labels.
+
+**(4) Caterpillars and lobsters.** Lobsters: nothing. Caterpillars: the notation C(n_1, …, n_p) (leaf counts along the central
+path; the ends of that path are not leaves); Rosa's "standard" labelling, of which there are four, or two for a palindromic
+caterpillar (p. 66), used once, to put 0 "anywhere other than v\*" in C(m − 1, 0, n − m − 1) (proof of Theorem 1); the two
+families of (1); and the remark that the trees with the fewest graceful labellings "are all caterpillars", one tree of diameter
+four aside (p. 77). No theorem gives a node of a general caterpillar a prescribed label.
+
+**(5) Verdict per statement.**
+
+| Statement | Verdict | Changed? |
+|---|---|---|
+| The exception "a single two-neighbour node takes only even places" | **Known** (Classical): Anick 2016, Theorem 3, from Lemma 2; graceful, any tree | credit confirmed |
+| The parity rule for several two-neighbour nodes (§2 of the A′ proof) | **Known** in graceful form: Lemma 2 | add to the credit |
+| (1), (4) every node, every place, α | **Not found** in this paper | unchanged |
+| (2), (3) the ends of the spine | **Not found** in this paper | unchanged |
+| "Only two exceptions" (ledger rows 279, 281) | **Not found**: the paper names families of impossible pairs and says there are many more, without a list | unchanged |
+
+**Slips found while reading** (details in the transcription): Theorem 4 is printed with a strict inequality for n ≥ 4, and at
+n = 4 both sides are 12; p. 70 gives the vertex set as {1, …, n} for {0, …, n}; p. 66 writes a_j for the leaf counts n_j.
