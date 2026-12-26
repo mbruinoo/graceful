@@ -445,3 +445,88 @@ four aside (p. 77). No theorem gives a node of a general caterpillar a prescribe
 
 **Slips found while reading** (details in the transcription): Theorem 4 is printed with a strict inequality for n ≥ 4, and at
 n = 4 both sides are 12; p. 70 gives the vertex set as {1, …, n} for {0, …, n}; p. 66 writes a_j for the leaf counts n_j.
+
+## 12. Barrientos and Minion 2019 (JCMCC 108), read 26 Dec 2026
+
+**Result. No overlap with statements (1) to (4): not found in this paper. One open question of the paper is answered for our class, for every
+node and every path length, by the paper's own Lemma 1 together with place 0 alone; "every place" is not needed for it.** The verdicts of §1 are
+unchanged. C. Barrientos, S. Minion, *New α-Trees and Graceful Unions of α-Graphs and Linear Forests*, J. Combin. Math. Combin. Comput. 108 (2019)
+205–220 (no DOI printed), supplied by the author of this notebook as a scan. The scan is too large for the Drive connector, so it was read from 16
+phone screenshots of its 16 pages, every page as an image, figures and proofs enlarged; all eight figures rebuilt and checked by program. The
+transcription is in the author's "readable" folder as *Barrientos Minion 2019 - New alpha-trees and graceful unions of alpha-graphs and linear
+forests.md* (first reading, AI reader, not compared by a person). **Seen.** This closes the last open part of item 4 of §5.
+
+**(1) Every statement about the label of a particular node.** Size n = number of edges; λ = boundary value (largest label of the small side A).
+
+| Where | What it says | Class | Labels | Kind |
+|---|---|---|---|---|
+| remark, p. 208 | "every α-graph G has, at least, four vertices that can be labeled zero by an α-labeling f; indeed, there exists an α-labeling g such that g(v) = 0 if f(v) ∈ {0, λ, λ + 1, n}" | every α-graph | 0, for the nodes on the first and last place of each side of one given labelling; by complement and reverse | α |
+| Lemma 1, p. 207 (credited to Barrientos, Util. Math. 78, 2009) | "If u_i, v_i ∈ V(G_i) satisfy f_i(u_i) = 0 and f_i(v_i) = λ_i, then the graph G obtained amalgamating v_1 and u_2 is an α-graph" | two α-graphs | hypothesis: one node on 0, one on λ | α |
+| Theorem 3.1, p. 208 | the same, in a chain of s trees: "f_i(u_i) = 0 and f_i(v_i) = λ_i" | α-trees | hypothesis, as Lemma 1 | α |
+| Theorem 3.2, p. 209 | if "the labels λ + 1, λ + 2, ..., λ + κ are assigned to leaves adjacent to the vertex labeled λ", then T_v^{+2} is an α-tree "when v is any of the vertices labeled λ, λ − 1, ..., λ − κ" | a tree with one given α-labelling | hypothesis on a labelling; v is whichever node sits on the last κ + 1 places of side A | α |
+| Proposition 1, p. 211 | "If there exists an α-labeling f of T such that f(v) = λ − 1, then T_v^{+4} is an α-tree" | α-tree of size n ≥ 3 | hypothesis: v on the last place but one of its side | α |
+| Theorem 3.3, pp. 212–213 | the new node w is joined to "the vertices labeled n in T_1 and T_3 and the vertices labeled n/2 in T_2 and T_4" (λ = n/2 − 1) | α-trees of even size with sides n/2 and n/2 + 1 | the last and the first place of the larger side, of whichever node is there | α |
+| proof of Lemma 2, p. 216 | "the α-labeling of P_{n+1} that places the label n on a leaf" | paths | Rosa's zigzag | α |
+| Wu, cited p. 212 | copies of a gracefully labelled G joined to a new node at "the vertex labeled 0" | graceful graphs | 0 | graceful |
+
+T_v^{+r} is two copies of T with the two copies of v joined by a path of r edges. Nowhere does the paper prove that a *given* node can be moved
+to a place; every result takes the node that a labelling happens to put there. The p. 208 remark is the same general fact as in the 2025 paper (§7).
+
+**(2) The open questions of Section 5, p. 219, in full.**
+
+1. "In Theorem 3 we observed that if κ = |A| − 1, then T_v^{+2} is an α-tree for every v ∈ A. Is it possible to extend this result to v ∈ B
+   and/or r ≠ 2?" ("Theorem 3" is the printed Theorem 3.2.)
+2. "In Theorem 5 we analyzed the one-point union (or vertex amalgamation) of four α-trees of size n. Can we go beyond the four copies?"
+   ("Theorem 5" is Theorem 3.3.)
+3. Not a question: a wider version of Theorem 4.1 (H "or any forest obtained by decomposing H into subtrees"), stated without proof.
+
+*What a theorem "every node of T can be given every number its side allows in an α-labelling" does for question 1.*
+
+* **As asked, it does not answer it.** Their hypothesis κ = |A| − 1 means: T has an α-labelling in which the node on λ has |A| − 1 leaves, labelled
+  λ + 1, …, 2λ. That node has at least |A| − 1 neighbours, so in our class (at most 3 edges per node) |A| ≤ 4 and the tree is tiny. The two classes
+  share no tree of the sizes our statements are about. The question for *their* trees stays open.
+* **For any tree T in which a node v can be given 0 in an α-labelling, T_v^{+r} is an α-tree for every r ≥ 0.** Take f with f(v) = 0; its
+  reverse puts v on λ. Lemma 1 glues the copy with v on λ to the end of the path P_{r+1} labelled 0, λ', 1, … (Rosa's zigzag, r edges). The far end
+  of the path is then on the boundary value of the union if r is even, and one above it if r is odd; in the odd case take the complement, which puts
+  it on the boundary value. Lemma 1 again glues it to the second copy at v on 0. For r = 0 use Lemma 1 once. **Status: Conjecture** in the sense
+  of this notebook (a five-line derivation by one writer from the paper's Lemma 1, not refereed). **Observation:** built by program for every
+  α-labelled tree with at most 6 edges, v the node on 0, r = 0, …, 7: 632 cases, all α-labellings of T_v^{+r} (scratch script `bm2019/work/chain.py`).
+  For r = 2 the same follows from the proof of Theorem 3.2 with x = 0, which uses no leaf (211 of 211 α-labelled trees with at most 7 edges).
+* **So for our class** statements (1) and (4) give: for every caterpillar T of the class (n ≥ 14,000, or the two-ahead class from 16 nodes) and
+  **every node v on either side** and every r ≥ 0, T_v^{+r} is an α-tree. This is the conclusion asked for ("v ∈ B and/or r ≠ 2") with no leaf
+  hypothesis, for a different class. It needs **only Corollary 1 (place 0, in α form)**, not the full statement; where place 0 was already known in
+  α form (the four end nodes of any caterpillar, Rosa) it is not new. For v ∈ B the argument is the same after taking the complement of T's labelling.
+* *Where "every place" would be used:* Proposition 1 (v on λ − 1) and Theorem 3.2 with x ≥ 1 (v on λ − x, plus x leaves at the node on λ labelled
+  λ + 1, …, λ + x) ask for places inside the side. Our statements supply v on λ − 1 for every v, so Proposition 1 applies to every node; but it gives
+  T_v^{+4}, which the chain already gives. For Theorem 3.2 with x ≥ 1 our statements are **not enough**: it needs two things at once, v on λ − x
+  *and* the leaves of the node on λ on the next labels, and we place one node at a time. So no new tree comes from "every place" through this
+  paper; only more labellings of the same trees.
+* *Still missing for question 1 as asked:* any node of B, and any r other than 2, for trees with a node of |A| − 1 leaves in which v cannot be
+  given 0. A proof that every node of such a tree can be given 0 in an α-labelling would settle it by the chain above; our statements say
+  nothing about those trees.
+
+*Question 2 (more than four copies):* not answered. Theorem 3.3 attaches each tree at the node on the first or last place of its larger side; with
+our statements that node can be **any node of the larger side** when T is in our class and has even size with sides n/2 and n/2 + 1. That widens
+Theorem 3.3 for four copies. For five or more the obstacle is fitting the blocks of labels together, as in the 2020 paper (§8, question 2).
+
+**(3) Caterpillars.** One sentence, p. 206, about the 2016 paper: "we considered the gracefulness of graphs of the form C_s ∪ G_n, where G_n is any
+caterpillar of size n", and reference [5], given as "preprint". No statement, proof or figure is about caterpillars as a class (the trees of
+Figures 1 to 4 are small examples; the paths of Lemma 2 use the zigzag). Nothing on which node of a caterpillar can get which label.
+
+**(4) Verdict per statement.**
+
+| Statement | Verdict | Why |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place | **Not found in this paper** | the paper never places a chosen node; it has the general "four vertices that can be labeled zero" only |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found in this paper** | no result on two nodes of one tree beyond the pair (0, λ) of one labelling in Lemma 1 |
+| (3) last spine node on every place of its side | **Not found in this paper** | places 0, λ, λ − 1, λ + 1, n appear only as hypotheses |
+| (4) every node, every place, n ≥ 16 with the balance condition | **Not found in this paper** | as (1) |
+
+**Misprints and defects found while reading** (details in the transcription; counts from the scratch scripts `bm2019/work/maths19.py`, `t41.py`).
+The body cites its statements by a second numbering ("Theorem 3", "Theorem 5", "Theorem 8", "Lemma 9" for Theorems 3.2, 3.3, 4.1 and Lemma 2).
+Proof of Theorem 3.2: the middle label "n + 2 + κ" should be n + 2 + λ (as printed 70 of 287 small cases pass, exactly those with κ = λ; corrected,
+287 of 287). Figure 2, fourth drawing: four labels are printed one node away from their place. Lemma 2: the construction gives the label −1 when
+the first component is one edge and there is a second (1,020 of 2,044 small cases); harmless where it is used. Theorem 4.1: the construction in
+the proof is graceful in 234 of 666 small cases, and for two graphs with 6 edges and 6 nodes under no α-labelling of G; whether the statement
+holds for them was not tested. Lemma 1, Theorem 3.1, Proposition 1, Theorem 3.3, Theorem 4.2: 0 failures on 1,089, 3,375, 203, 20,082 and 434
+small cases.
