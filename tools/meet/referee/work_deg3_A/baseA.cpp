@@ -1,0 +1,9 @@
+// one size n: reads every word (dfs of read.h), whole words by base.h; pairs left go to a file
+// baseA n Bmax out pieces... T:table
+#include "base.h"
+static int ev(const char*n,int d){return getenv(n)?atoi(getenv(n)):d;}
+int main(int c,char**v){sides();int n=atoi(v[1]),K=atoi(v[2]);for(int i=4;i<c;i++){string a=v[i];if(a[0]=='C')CT.load(a.c_str()+2);else if(a[0]=='T')TB.load(a.c_str()+2);else PC.load(a.c_str()+2,K);}
+ cutsfromtab(18);
+ FILE*o=fopen(v[3],"w");mutex mu;atomic<u64>st{0},wh{0},ex{0},left{0};int GRP=ev("GRP",0),NG=GRP==1?Reader::NG:GRP==2?4:1;int STEP=ev("SAMPLE",1);par(4096*2*NG/STEP,4,[&](int,u64 a,u64 b){string out;for(u64 k0=a;k0<b;k0++){u64 kk=(k0*2654435761u)%(8192*NG);u64 k=kk/NG;Reader r(n<0?0:n,k&1);if(n<0){r.nlo=-n;r.nhi=ev("HI",74);}if(GRP){if(GRP==1)r.group(kk%NG);else r.group4(kk%NG);r.LV=ev("LV",8);r.capB=ev("CAPB",3300);if(r.none())continue;}else{r.LV=-1;r.FQ=14;}r.whole=[&](Reader&R,const M5&got){wh++;u8 w[90];int L=R.l+R.r,N=R.nL[R.l]+R.nR[R.r];for(int i=0;i<R.l;i++)w[i]=R.L[i];for(int i=0;i<R.r;i++)w[L-1-i]=R.R[i];int S[2]={R.cL[R.l][0]+R.cR[R.r][0],R.cL[R.l][1]+R.cR[R.r][1]};M5 nd;bool any=0;/* got holds only when no rest can be bound */bool mp=mayparity(w,L);for(int p=0;p<5;p++){nd[p]=R.need[p]&~(mp?0:got[p])&((1ull<<S[R.sg])-1);if(p>=S[0])nd[p]=0;any|=nd[p]!=0;}if(!any)return;whole(w,L,N,nd);W x;for(int p=0;p<5;p++)for(u64 z=nd[p];z;z&=z-1){int q=__builtin_ctzll(z);if(x.empty())x.assign(w,w+L);if(exclG(x,p,q)){ex++;continue;}R.out+=W2S(x)+" "+to_string(p)+" "+to_string(q)+"\n";}};
+   r.start(k>>1,6);st+=r.states+r.wasted;out+=r.out;left+=count(r.out.begin(),r.out.end(),'\n');}if(out.size()){lock_guard<mutex>l(mu);fputs(out.c_str(),o);}},1);fclose(o);
+ printf("n=%d states %lu whole words %lu excluded (among those left) %lu left %lu\n",n,st.load(),wh.load(),ex.load(),left.load());}
