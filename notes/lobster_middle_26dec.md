@@ -1,13 +1,13 @@
 # Lobsters: putting both spine ends in the middle, and why the block catalogue is finite
 
-**Found.** [Statement T](../src/lobster/ANYLETTERS.md) puts the two ends of the spine on chosen places only when one of them is within 4 of an extreme. Cutting the lobster into a few pieces, asking T for each piece and stacking the pieces reaches places in the middle, at every size:
+**Found.** [Statement T](proofs/lobster_anyletters_26dec.md) (**Proved**, computer-assisted; README §43.1) puts the two ends of the spine on chosen places only when one of them is within 4 of an extreme. Cutting the lobster into a few pieces, asking T for each piece and stacking the pieces reaches places in the middle, at every size:
 
 1. **One cut** settles most middle pairs, by a short argument (§2). If both ends are on the same side, at least 17 places from the extremes and at least 4 apart, one cut always works.
 2. **Four or five pieces** settle nearly all the rest. The **slide statement** (§3) says: three good windows in a row are enough. The only exception is a window sliding along 2 0 2 0 … at both its ends.
 3. **What is left** (§5) is a thin class. Of the large mixed words tried (2,000 nodes), 94.5% of the pairs have a cut, and 99.3% of the others have three good windows. The rest seen are mostly words of one constant slope.
 4. **Finiteness** (§6): the catalogue is finite exactly when every endless ending has a block. That explains why it closes, and why it cannot close once long bare runs are allowed.
 
-**Status.** §2 and §3: argued here, not refereed: **Conjecture** (§3 is computer-assisted, one program). §4: **Observation**. §6: argued, not refereed, except where said. All of it rests on Statement T, whose own check by reader B is pending. The full middle (every pair) is **not** settled.
+**Status.** §2 and §3: argued here, not refereed: **Conjecture** (§3 is computer-assisted, one program). §4: **Observation**; its first row has a second program. §6: argued, not refereed, except where said. The full middle (every pair) is **not** settled.
 
 ![one lobster in four pieces, stacked](../figures/lobster_middle_stack.png)
 
@@ -83,14 +83,23 @@ Cut w = x N M y, with x the first one to three letters and M a window. Stack M, 
 
 | what | sizes | result |
 |---|---|---|
-| all pairs at least 12 from the extremes, by cut, four pieces or core ([`tri.cpp`](../src/lobster/middle/tri.cpp), 60 random words of each of 7 kinds) | 40 to 100 nodes | 544,611 pairs, 11,398 excluded by parity, **0 missed** |
+| **every pair except the corners** (§5) ([`tri.cpp`](../src/lobster/middle/tri.cpp), 60 random words of each of 7 kinds) | 40 to 100 nodes | 544,611 pairs: 246,204 are pairs of T, 6,394 more are excluded by parity, 292,013 are new (one cut 266,546, four pieces 24,894, core of at most 12 nodes 573); **0 missed** |
 | the same for a random start and a long periodic end 12, 21, 02, 20, 001 ([`per.cpp`](../src/lobster/middle/per.cpp), 8 from the extremes, 12 words each) | about 70 to 85 nodes | 37,815 pairs, 0 missed |
 | whole labellings built from the layouts and tested from the definition ([`whole.cpp`](../src/lobster/middle/whole.cpp); cut, four pieces and core) | 40 to 80 nodes | 2,161 built, 0 wrong; 11 pieces not found in the time given; one kind of word (kind 3) gave no count |
 | slide statement on real words, parity of each piece counted ([`slide3.cpp`](../src/lobster/middle/slide3.cpp), 104 mixed words) | about 90 to 360 nodes | 10,458 pairs with three good windows, all have a layout; 10,456 with four pieces and one letter for x |
 
+**Second program for the first row.** [`emit.cpp`](../src/lobster/middle/emit.cpp) writes the layout of each of the 292,013 new pairs to a file. [`check_tri.py`](../src/lobster/middle/check_tri.py) shares no code with the first program and tests each layout from the definitions: places, borders, sums of the cut edges. A piece passes only if it is a pair of T with at least 26 nodes that parity does not exclude, or if it has an explicit α-labelling, which the checker tests too (35,145 different small pieces). It also derives the 6,394 exclusions again from the written rule, and searches the cores itself. Result: all pass, no pair left out. A certificate damaged on purpose is caught. The other rows have one program.
+
 Pairs in the first two rows count as met when T or the exact tables give every piece. The five-piece layouts were not built into whole labellings.
 
-## 5. What is still missing for every middle pair
+## 5. What is outside, and what is still missing
+
+**The corners.** The target is: *every pair is met, unless it is a corner or parity excludes it.* The corners are exactly these pairs, counted both from the bottom or both from the top:
+
+> one place is 0 and the other is 0, 1, 2, 3 or 4.
+
+That is 9 pairs at each end if the spine ends are on opposite sides (18 in all), and 8 at each end on the same side (16 in all; two ends cannot share a place). They are the pairs Statement T leaves out as well. Nothing is claimed about them: some are met and some are not, depending on the word. No other pair was missed in any sample. For what is *argued*, the pairs outside are those that fail the conditions of §2 and §3.
+
 
 How often do three good windows exist? This is counting only ([`geom.cpp`](../src/lobster/middle/geom.cpp); words of one to four stretches, each periodic or random; parity-type pieces and the 2 0 2 0 exception not taken out):
 
@@ -143,6 +152,8 @@ In `src/lobster/middle/`. TABDIR is the unpacked `lobster/lob_pairs25.tgz` from 
 g++ -O2 -pthread -o stuck stuck.cpp && ./stuck TABDIR 1 4 2 4 0 -14          # slide statement; SIZES=N0,N1,M0,M1,y0,y1 for other sizes
 g++ -O2 -pthread -o zones zones.cpp && ./zones TABDIR S 12 17                # mode S;  B 12 20 0 7 = mode B;  NOTIE=1 ... A 12 26 = mode A
 g++ -O2 -pthread -o tri tri.cpp ; g++ -O2 -o slide3 slide3.cpp && ./slide3 TABDIR 180 240 16 9 1
+./emit TABDIR 11 60 40 100 3 12 > c3.txt                                     # second program; build emit and pieces like the others (pieces needs tb.inc, see whole.cpp)
+python3 check_tri.py need c3.txt > ask.txt; LIM=200000 ./pieces TABDIR < ask.txt | grep -v NONE > got.txt; python3 check_tri.py check got.txt c3.txt
 g++ -O2 -pthread -o per per.cpp && ./per TABDIR 20 24 26 12 8
 g++ -O2 -o geom geom.cpp && ./geom 2000 1500 0                               # KIND=R: random letters only
 python3 ../../figs/lobster_middle.py                                         # the picture (from the repository root)
