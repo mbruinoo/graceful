@@ -82,6 +82,8 @@ So I cannot say whether *his* 6,104 rows are right. The paper prints the table's
 
 These have none.
 
+![the exceptions](../../../figures/subcubic_alpha_exceptions.png)
+
 **Why the ring lemma keeps α.** Let the exit be on the low side with label a (turn the labelling round if it is on the high side). D goes below everything and H above everything, so every block edge crosses the old gap. The new edge runs from the low side to H and crosses it too. The new exit is again b from the outer end of its own side. So it is enough that the *start* row is an α-labelling with its exit b from the outer end of its side. The extension rows do not change.
 
 **Closure.** With α start rows (26,410 found, blocks up to 6), both closure programs reject the same words:
