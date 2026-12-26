@@ -6694,10 +6694,16 @@ Proof: [`notes/proofs/new_trees_B_26dec.md`](notes/proofs/new_trees_B_26dec.md) 
 and 17 nodes and samples at 18 and 24, each joined at |B| = 2s, 2s + 1 and in α form, 0 wrong). No step of the proof
 file is machine-only; the theorems of §42 it cites are computer-assisted. Ledger rows 310 to 312, 322, 323.
 
-**Conjecture** (full proofs in the same file, read by reader B only; at a referee): rows may shrink when a piece
-hangs by both spine ends (Theorem 2 (ii)); a lobster of §43.1 with at least 19 nodes may stand between a caterpillar
-and a graceful tree much smaller than itself (Theorem 3); lobsters hung by a spine end, with an exact table of
-exceptions (Theorem 4); a lobster between an α-labelled tree and a graceful tree by §43.2 (Theorem 6).
+**Stronger forms (Proved; 26 Dec 2026).** Here a lobster means one of §43.1: every spine node bare, with one leaf,
+or with one leg of 2 nodes, no three bare spine nodes in a row, at least 19 nodes. Rows may shrink when a piece hangs
+by both spine ends (Theorem 2 (ii)). Such a lobster, under condition (M) of the proof file, may stand between a
+caterpillar and a graceful tree much smaller than itself (Theorem 3). Lobsters hung by a spine end, with an exact
+table of exceptions by n mod 8 (Theorem 4). A lobster between an α-labelled tree and a graceful tree, by §43.2
+(Theorem 6). Second referee: [`new_trees_onB.md`](tools/meet/referee/new_trees_onB.md) (Lemma 4 against every word
+of 19 to 40 nodes; Theorem 4's table against all 22,415,201 words of 19 to 30 nodes; 600, 2,400 and 951 trees built
+for Theorems 2 (ii), 3 and 6; two wording repairs). The trees of Theorem 4 are not among those of Lapierre and
+McGuinness 2015 (all nine pages read by the referee). Further credit for the joining rule: Van Bussel 2000,
+Theorem 3.5. Ledger row 327.
 
 **Fails** at 15 nodes (complete search, one program): "every node of every tree can get a number at distance 0 or 1
 from an end of the line in some graceful labelling". A node joined to the centres of two stars with 9 and 3 leaves

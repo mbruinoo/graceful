@@ -21,6 +21,8 @@ The step can be repeated, without limit and also with smaller pieces (Theorem 2)
 
 First writer: [`new_trees_from_placement_26dec.md`](../new_trees_from_placement_26dec.md). Referee A: [`new_trees_A.md`](../../tools/meet/referee/new_trees_A.md).
 
+**Helm note (26 Dec).** A second referee passed the statements marked Conjecture above ([report](../../tools/meet/referee/new_trees_onB.md)); they are entered as Proved in README §44. Its two wording repairs: in the opening, "a lobster with at most 3 edges at every node" means class K with n ≥ 19 (and (M) for Theorem 3); in §8, last paragraph, for the paper's Theorem 3.1 read s ≥ max(|X|, |Y|).
+
 ## 1. Words
 
 * **Side, place, depth.** The two colour classes of a tree are its sides. In an α-labelling with N nodes one side has the lowest numbers, the other the highest. The *place* of a node is its distance from the end its side touches: number t on the low side has place t, on the high side N − 1 − t. The *depth* is (size of the side) − 1 − place.
