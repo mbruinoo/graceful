@@ -19,8 +19,9 @@ def fill(g, left, right, side, odd, want=None):  # letters between left and righ
     seen = set()
     def rec(x, a, b, s):
         if a == b == 0: return x if len(x) % 2 == odd and not bad((ctx + x)[-S:] + right[:S]) else None
-        if (len(x), a, b, x[-S:]) in seen: return None
-        seen.add((len(x), a, b, x[-S:]))
+        k = (len(x) % 2, a, b, (ctx + x)[-S:])
+        if a > 2 * b + 2 or b > 2 * a + 2 or k in seen: return None
+        seen.add(k)
         for c in g.sample("012", 3):
             m = cnt(c, s)
             if m[0] <= a and m[1] <= b and not bad((ctx + x)[-S:] + c):

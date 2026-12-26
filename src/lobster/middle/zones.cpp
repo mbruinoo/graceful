@@ -17,7 +17,7 @@ static mutex hm;static map<int,long> how;
 static bool closed(const Job&J,const Z&z,bool wide=false){string w;vector<array<int,2>> g;int is;
  auto gap=[&](array<int,2> c,int side){ // side wanted for the letter after the gap
   w+='G';if((int)(w.size()&1)!=side)w+='G';g.push_back(c);};
- if(mode=='A'){w=z[ZF];int s=(J.sI+(int)z[ZI0].size())&1;gap(J.sc.g0,s);w+=rev(z[ZI0]);}else w=J.L;
+ if(mode=='A'){if(z[ZI0].empty()&&z[ZI].empty())return false;/* else the gaps in front of W and inside W touch */w=z[ZF];int s=(J.sI+(int)z[ZI0].size())&1;gap(J.sc.g0,s);w+=rev(z[ZI0]);}else w=J.L;
  is=w.size();w+=z[ZI];gap(J.sc.g1,(J.sl+(int)z[ZJ1].size()-1)&1);w+=rev(z[ZJ1]);int js=w.size();w+=z[ZJ2];int last=mode=='S'?0:1;gap(J.sc.g2,(last+(int)z[ZK].size()+1)&1);w+=rev(z[ZK]);
  if(z[ZK].empty()){ // the last piece ends inside the gap: side of its last node must be `last`
   if((int)((w.size()-1)&1)!=last){if(w[w.size()-2]=='G')w.pop_back();else w+='G';}}
