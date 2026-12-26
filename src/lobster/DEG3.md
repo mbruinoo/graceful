@@ -95,9 +95,9 @@ At 45 to 74 nodes nothing is left. Of the 614,362 pairs in the table all are lab
 
 *Rests that are not allowed.* 3 1 3 1 0 1 3 1 3 on (2, 3) or (3, 2) is never used as a rest. A state counts as good only if one of its two pairs belongs to the statement and is not excluded for this word. A first run broke both rules, so all sizes from 26 on were run again. The step was not touched: no word is read to the end there.
 
-*The exact tables* to 24 nodes come from [`pairs.cpp`](pairs.cpp). Up to 23 nodes, every entry "possible" was confirmed by a separate program ([`recheck.cpp`](anyletters/recheck.cpp), and `one` for what that one left: 32,386 entries), with no contradiction. At 24 nodes that check is still running.
+*The exact tables* to 24 nodes come from [`pairs.cpp`](pairs.cpp). Every entry "possible" was confirmed by a separate program ([`recheck.cpp`](anyletters/recheck.cpp), and `one` for what that one left: 87,319 entries), with no contradiction.
 
-*Not checked.* No referee has read this file. The base has one program (`drive`) for the pairs it closes itself; only the pairs in the table above carry a labelling of their own. The entries "possible" of the exact table at 24 nodes are not all confirmed yet. All programs were written by one hand.
+*Not checked.* No referee has read this file. The base has one program (`drive`) for the pairs it closes itself; only the pairs in the table above carry a labelling of their own. All programs were written by one hand.
 
 ## 5. The second program
 
