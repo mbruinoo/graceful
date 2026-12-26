@@ -6521,3 +6521,39 @@ replaced by: p and q differ by at least 14 (§7 of the proof file; base 427,401 
 **Observation (one program; row 288).** With blocks of 16 nodes a set of 38 states can be kept for ever whatever
 steps the spine has (no three bare in a row): the middle of every long lobster of this kind can be built without
 getting stuck. Not yet a statement about whole lobsters (closing and starting steps open).
+
+### 43.1 Every spine pattern
+
+**Theorem (Proved, computer-assisted; 26 Dec 2026).** Take any lobster in which every spine node is bare, or has one
+leaf, or has one leg of 2 nodes, with no three bare spine nodes in a row, and with n ≥ 19 nodes. Colour the nodes in
+two colours so that every edge joins two colours (the two sides). Ask for the first spine node on place p of its side
+and the last on place q of its side, both counted from the bottom or both from the top, where the smaller of p, q is
+at most 4 and it is not the case that one is 0 and the other at most 4 (and p ≠ q if the two ends are on one side).
+Then some α-labelling does it, unless the count mod 2 with forcing excludes the pair; an excluded pair is impossible.
+
+![one step of the induction, and the promised pairs](figures/lobster_anyletters.png)
+
+Proof: [`notes/proofs/lobster_anyletters_26dec.md`](notes/proofs/lobster_anyletters_26dec.md) (reader B; check in
+`notes/proofs/check_lobster_anyletters/`, which contains no search). Induction on the number of nodes: remove a block
+at both spine ends that carries the longest arcs, or cut a short piece off one end (Kotzig 1973, Lemma 5: Classical);
+the step from 47 nodes on is by hand, finitely many cases of the step and the sizes 19 to 37 are by program. First
+writer [`src/lobster/ANYLETTERS.md`](src/lobster/ANYLETTERS.md); referee A
+[`tools/meet/referee/anyletters_A.md`](tools/meet/referee/anyletters_A.md); referee on the clean proof
+[`tools/meet/referee/anyletters_onB.md`](tools/meet/referee/anyletters_onB.md). Ledger rows 291, 293, 298, 299.
+
+| Computation | Count | Programs |
+|---|---|---|
+| Step, 38 nodes and more | 276 cases of places, 1,096,214 branches, 0 open | writer, referee A, reader B; for q ≥ 12 reader B and second referee |
+| Count mod 2 | 259 words of 19 to 46 nodes, 0 open | writer, referee A, reader B |
+| Base, 19 to 25 nodes | 83,466,258 pairs, 1,424 excluded, 0 open | writer, referee A, reader B |
+| Base, 26 to 37 nodes | every word, 0 open | writer, referee A, reader B |
+| Whole labellings built and tested | 35,796 at 38 to 164 nodes | reader B |
+
+19 is the right start: at 18 nodes the word 0 0 2 0 0 1 2 2 2 with (0, 6) is impossible and not excluded (referee A).
+The theorem does not contain the one above: the tail theorem also promises (0, 4). That such lobsters are graceful is
+not new (Luiz 2018, Thm 4.4; Morgan 2005 and Krop 2014 for those with a perfect or almost perfect matching); no
+statement placing the spine ends was found in the literature read to 26 Dec (`notes/literature_inner_25dec.md` §1–13).
+
+**Observation** (one program, samples; ledger row 297): with this theorem for the pieces, one cut, four pieces or a
+core of at most 12 nodes met every pair (p, q) not excluded and outside the corners, in 420 random such lobsters of
+40 to 100 nodes (about 544,600 pairs asked).
