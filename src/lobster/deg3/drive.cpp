@@ -42,9 +42,12 @@ void setup(){for(int par=0;par<2;par++){set<array<int,2>> seen;for(int L=par;L<=
 // may u ... (reverse of v) still be bound?
 inline bool half(const char*u,int l,int k,char&ph){if(!PU[k].count(string(u,min(l,3))))return false;for(int i=3;i<l;i++){char c=u[i];if(k==0){if(c=='0'||c=='2')return false;}else if(c=='1'||c=='3'||(i>3&&u[i-1]==c))return false;}return true;}
 inline bool mayb(const string&X,int i,const string&Y,int j){char c;for(int k=0;k<2;k++)if(half(X.data()+i,X.size()-i,k,c)&&half(Y.data()+j,Y.size()-j,k,c))return true;return false;}
+// ---- the exception of 25 nodes, 313101313 with places (2,3) and (3,2), is never used as a rest
+const string W25="313101313";const int N25=25;bool X25=true;
+inline bool ex25(const string&w,int p,int q){return X25&&w==W25&&((p==2&&q==3)||(p==3&&q==2));}
 // ---- exceptions of the statement at 19..22 nodes: (first letters, last letters read inward), up to 7 letters each
-unordered_set<u64> XC[23];map<string,int> xcount;inline u64 cc(const char*u,int l){u64 z=1;for(int i=0;i<min(l,7);i++)z=z<<2|(u[i]-'0');return z;}
-inline bool mayx(int m,const string&X,int i,const string&Y,int j){return m<START&&XC[m].count(cc(X.data()+i,X.size()-i)<<20|cc(Y.data()+j,Y.size()-j));}
+unordered_set<u64> XC[26];map<string,int> xcount;inline u64 cc(const char*u,int l){u64 z=1;for(int i=0;i<min(l,7);i++)z=z<<2|(u[i]-'0');return z;}
+inline bool mayx(int m,const string&X,int i,const string&Y,int j){return (m<START||(X25&&m==N25))&&XC[m].count(cc(X.data()+i,X.size()-i)<<20|cc(Y.data()+j,Y.size()-j));}
 // ---- larger blocks
 struct Big{int p,q,a,b,s2;string pl;};struct Key{u64 x,y;bool operator==(const Key&o)const{return x==o.x&&y==o.y;}};struct KH{size_t operator()(const Key&k)const{return k.x*0x9E3779B97F4A7C15ull^(k.y*0xC2B2AE3D27D4EB4Full>>7);}};
 shared_mutex bm;unordered_map<Key,vector<Big>,KH> big;unordered_map<u64,int> bigx;atomic<long> nbig{0},asked{0},opened{0},excl{0},fullw{0},nodesv{0};atomic<int> deepest{0};mutex pm;set<string> dead;mutex dm;
@@ -53,7 +56,7 @@ bool REC=false;mutex cm_;set<string> CERT;
 struct Tool{int t;int i,j;P m;const u64*e;const Ex*x;vector<Big> b;}; // t 0 block of the table, 1 cut, 2 larger block
 struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly from the left */ bool nextleft()const{int a=xn.back(),b=yn.back();return far&&Y.size()>=3?(a<=28||a<=b):a<=b;}
  mt19937 g;string X,Y;vector<int> xi,yi;vector<int> xn,yn;vector<Tool> pend;
- bool sure(const Tool&t){int k=xn[t.i]+yn[t.j],m=n?n-k:1000;if(m<19)return false;if(m<START&&mayx(m,X,t.i,Y,t.j))return false;return !mayb(X,t.i,Y,t.j);}
+ bool sure(const Tool&t){int k=xn[t.i]+yn[t.j],m=n?n-k:1000;if(m<19)return false;if(mayx(m,X,t.i,Y,t.j))return false;return !mayb(X,t.i,Y,t.j);}
  // is (p,q) closed by tool t when the rest is M (bound shape or not)?
  bool serves(const Tool&t,int p,int q,bool top,const R*r){if(t.t==0){u64 z=t.e[p*J+q];return z&(r?r->st:In[(s+t.i+t.j)&1]);}if(t.t==2){for(auto&b:t.b)if(b.p==p&&b.q==q){int sd=b.s2;for(int h=0;h<2;h++){int a=b.a-!h,c=b.b-h;if(low(a,c)&&(sd||a!=c)&&!(r&&(r->ex[a]>>c&1)))return true;}}return false;}
   const Ex&x=*t.x;int z=q-x.G[s];u32 w=raw[x.off+p];int sd=(s+t.i)&1;for(int d=0;d<8&&d<x.B;d++)if((w>>(x.B-1-d)&1)&&z>=0&&inT(d,z)&&(sd||d!=z)&&!(r&&(top?(r->top>>d&1):(r->ex[d]>>z&1))))return true;return false;}
@@ -65,7 +68,7 @@ struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly f
    if(a<0)abort();o="B "+x+" "+y+" "+to_string(s)+" "+to_string(p)+" "+to_string(q)+" "+to_string(a)+" "+to_string(b)+pl;}
   if(o.empty())abort();lock_guard<mutex> l(cm_);CERT.insert(o);}
  void noteall(const Tool&t,const P&m){if(REC)for(size_t z=m._Find_first();z<m.size();z=m._Find_next(z))note(t,z/QN,z%QN,false,0);}
- void classes(P&pp){vector<int> mt;P c;for(size_t i=0;i<pend.size();i++){auto&t=pend[i];if((pend[i].m&pp).none())continue;int m=n?n-xn[t.i]-yn[t.j]:1000;if(m<START||(int)X.size()-t.i<3||(int)Y.size()-t.j<3)continue;mt.push_back(i);c|=t.m;}c&=pp;if(c.none())return;string rY(Y.rbegin(),Y.rend());int par=(s+1+X.size()+Y.size())&1;
+ void classes(P&pp){vector<int> mt;P c;for(size_t i=0;i<pend.size();i++){auto&t=pend[i];if((pend[i].m&pp).none())continue;int m=n?n-xn[t.i]-yn[t.j]:1000;if(m<START||mayx(m,X,t.i,Y,t.j)||(int)X.size()-t.i<3||(int)Y.size()-t.j<3)continue;mt.push_back(i);c|=t.m;}c&=pp;if(c.none())return;string rY(Y.rbegin(),Y.rend());int par=(s+1+X.size()+Y.size())&1;
   vector<tuple<int,int,int,bool,const R*>> used;
   for(auto&md:mids[par]){if(c.none())return;string W=X+md.m+rY;int gm[2]={0,0},gw[2]={0,0};sides(W,0,gw);sides(md.m,X.size()&1,gm);int rd=gw[s]-gm[s];if(W.find("000")!=string::npos&&md.k==2)continue;const R*w=rest(W);int g[2]={0,0};sides(W,0,g);vector<const R*> rs;for(int i:mt)rs.push_back(rest(W.substr(pend[i].i,W.size()-pend[i].i-pend[i].j)));
    for(size_t z=c._Find_first();z<c.size();z=c._Find_next(z)){int p=z/QN,q=z%QN;for(int top=0;top<2;top++){if(top&&((!n&&q>=30)?((g[s]-1-q)&1):((g[s]-1-q)&3)))continue;if(top&&q<5)continue;if(top&&(n||q<30)&&rd>q+1)continue; /* more nodes read on that side than q + 1: q is not the top place */if(w&&(top?(w->top>>p&1):(w->ex[p]>>q&1)))continue;bool ok=false;for(size_t i=0;i<mt.size()&&!ok;i++)if(pend[mt[i]].m[z]&&(!rs[i]||serves(pend[mt[i]],p,q,top,rs[i]))){ok=true;if(REC)used.push_back({(int)z,mt[i],0,(bool)top,rs[i]});}if(!ok){c[z]=0;break;}}}}
@@ -86,10 +89,10 @@ struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly f
   return false;}
  void full(P pp){if(((X.size()+Y.size()+1)&1)!=(size_t)s)return;string w=X+string(Y.rbegin(),Y.rend());if(w.find("000")!=string::npos)return;fullw++;int L=w.size();Tree W(w);int A=W.S[0],Bq=W.S[s];for(size_t z=pp._Find_first();z<pp.size();z=pp._Find_next(z)){int p=z/QN,q=z%QN;if(p>=A||q>=Bq)pp[z]=0;else if(excluded(W,p,q)){excl++;pp[z]=0;}}if(pp.none())return;
   vector<string> pre(L+1),suf(L+1);vector<int> pn(L+1),sn(L+1),pi(L+1),si(L+1);string r(w.rbegin(),w.rend());for(int i=0;i<=L;i++){pre[i]=w.substr(0,i);suf[i]=r.substr(0,i);pn[i]=::nodes(pre[i]);sn[i]=::nodes(suf[i]);pi[i]=T.id(pre[i]);si[i]=T.id(suf[i]);}
-  auto rst=[&](const string&M,int m)->u64{if(m<=T0){auto it=T.cm.find(Tabs::code(M));return it==T.cm.end()?0:it->second;}return T.open(M)&In[(M.size()-1)&1];};
+  auto rst=[&](const string&M,int m)->u64{if(m<=T0){auto it=T.cm.find(Tabs::code(M));return it==T.cm.end()?0:it->second;}/* a state counts only through a pair of the statement that parity allows (T.open would also accept a pair outside it) */Tree Z(M);int sd=(M.size()-1)&1;u64 st=0;auto okp=[&](int p,int q){return low(p,q)&&Tabs::valid(Z,p,q)&&!excluded(Z,p,q)&&!ex25(M,p,q);};for(size_t f=0;f<T.W.size();f++)if(T.W[f][0]==sd){int a=T.W[f][1],b=T.W[f][2];if(okp(a-1,b)||okp(a,b-1))st|=1ull<<f;}return st;};
   // cuts: x exact or by the statement, y exact or by the statement
   for(int i=1;i<L&&pp.any();i++){int nx=pn[i],ny=n-nx;if(nx>T0&&(nx<START||(ny>T0&&(nx>27||!ex_(Tabs::code(pre[i]))))))continue;if(ny>T0&&ny<START)continue;string y=w.substr(i);const Ex*x=nx<=max(T0,27)?ex_(Tabs::code(pre[i])):0,*yy=ny<=T0?ex_(Tabs::code(y)):0;if((nx<=T0&&!x)||(ny<=T0&&!yy))continue;Tree XX(pre[i]);int pd=(i-1)&1,Pn=XX.S[pd],G=XX.S[s];unique_ptr<Tree> TY;if(!yy)TY.reset(new Tree(y));int sy=(s+i)&1;
-   for(size_t z=pp._Find_first();z<pp.size();z=pp._Find_next(z)){int p=z/QN,q=z%QN,t=q-G;if(t<0||p>=XX.S[0])continue;int dm=min(Pn,yy?(int)yy->A:TY->S[0]);for(int d=0;d<dm;d++){int e=Pn-1-d;bool okx=(x&&(raw[x->off+p]>>e&1))||(nx>T0&&inT(p,e)&&(pd||p!=e)&&!excluded(XX,p,e)); /* pieces of 25..27 nodes: the listed places as well as the statement's */if(!okx)continue;bool oky=yy?(t<yy->B&&(raw[yy->off+d]>>t&1)):(inT(d,t)&&t<TY->S[sy]&&(sy||d!=t)&&!excluded(*TY,d,t));if(oky){pp[z]=0;break;}}}}
+   for(size_t z=pp._Find_first();z<pp.size();z=pp._Find_next(z)){int p=z/QN,q=z%QN,t=q-G;if(t<0||p>=XX.S[0])continue;int dm=min(Pn,yy?(int)yy->A:TY->S[0]);for(int d=0;d<dm;d++){int e=Pn-1-d;bool okx=(x&&(raw[x->off+p]>>e&1))||(nx>T0&&inT(p,e)&&(pd||p!=e)&&!excluded(XX,p,e)&&!ex25(pre[i],p,e)); /* pieces of 25..27 nodes: the listed places as well as the statement's */if(!okx)continue;bool oky=yy?(t<yy->B&&(raw[yy->off+d]>>t&1)):(inT(d,t)&&t<TY->S[sy]&&(sy||d!=t)&&!excluded(*TY,d,t)&&!ex25(y,d,t));if(oky){pp[z]=0;break;}}}}
   if(pp.none())return;
   for(int i=1;i<L;i++)for(int j=1;i+j<L;j++){int k=pn[i]+sn[j];if(k>B)break;int m=n-k;if(m>T0&&m<START)continue;if(k<=KW){int h=(pi[i]<0||si[j]<0)?-1:T.at[(size_t)pi[i]*T.N+si[j]];if(h<0)continue;const u64*e=T.R[h+s].data();u64 st=rst(w.substr(i,L-i-j),m);if(!st)continue;for(size_t z=pp._Find_first();z<pp.size();z=pp._Find_next(z)){int p=z/QN,q=z%QN;if(q<J&&(e[p*J+q]&st))pp[z]=0;}}
     else{shared_lock<shared_mutex> l(bm);auto it=big.find({Tabs::code(pre[i]),Tabs::code(suf[j])});if(it==big.end())continue;u64 st=rst(w.substr(i,L-i-j),m);for(auto&b:it->second)if(b.s2==((s+i+j)&1)&&pp[ix(b.p,b.q)]){int id=-1;for(size_t f=0;f<T.W.size();f++)if(T.W[f][0]==b.s2&&T.W[f][1]==b.a&&T.W[f][2]==b.b)id=f;if(id>=0&&(st>>id&1))pp[ix(b.p,b.q)]=0;}}
@@ -117,6 +120,7 @@ int main(int c,char**v){int n=atoi(v[1]);KW=getenv("KW")?atoi(getenv("KW")):16;T
    if(m<=T0)for(int s=0;s<2;s++){int sd=(s+L)&1;for(int p=0;p<5&&p<A;p++)for(int q=1;q<QN;q++){int t=q-x.G[s];if(t<0||(!s&&p==q))continue;for(int d=0;d<8&&d<x.B;d++)if((r[p]>>(x.B-1-d)&1)&&inT(d,t)&&(sd||d!=t)){(d<6?x.cut:x.cut8)[s][ix(p,q)]=1;if(d<6)break;}}}
    if(m>=19&&m<START){bool bad=false;int sd=(L-1)&1;Tree X(w);for(int p=0;p<A&&!bad;p++)for(int q=0;q<x.B&&!bad;q++)if(inT(p,q)&&(sd||p!=q)&&!(r[p]>>q&1)&&!excluded(X,p,q))bad=true;for(int p=0;p<6;p++)for(int q=0;q<6;q++)if(low(p,q)&&(sd||p!=q)&&(p>=A||q>=x.B))bad=true;if(bad){xcount[to_string(m)]++;string y(w.rbegin(),w.rend());for(int i=0;i<=min(L,7);i++)for(int j=0;j<=min(L,7);j++)XC[m].insert(cc(w.data(),i)<<20|cc(y.data(),j));}}
    E[z]=x;}}
+ if(X25)for(int i=0;i<=7;i++)for(int j=0;j<=7;j++)XC[N25].insert(cc(W25.data(),i)<<20|cc(W25.data(),j)); /* it reads the same backwards */
  fprintf(stderr,"words with an exception:");for(auto&k:xcount)fprintf(stderr," %s:%d",k.first.c_str(),k.second);fprintf(stderr,"\n");setup();
  Run::HM.resize(T.R.size());for(int x=0;x<T.N;x++)for(int y=0;y<T.N;y++){int h=T.at[(size_t)x*T.N+y];if(h<0)continue;for(int s=0;s<2;s++){int s2=(s+T.ws[x].size()+T.ws[y].size())&1;for(int p=0;p<5;p++)for(int q=0;q<J;q++)if(T.R[h+s][p*J+q]&In[s2])Run::HM[h+s][ix(p,q)]=1;}}
  {ifstream f("cuts25.lst");string l;map<string,vector<array<int,2>>> m;while(getline(f,l)){istringstream i(l);string t,w,d;int k,p,q,x;if(!(i>>t>>k>>w>>p>>q>>d))continue;vector<int> pl;while(i>>x)pl.push_back(x);Tree X(w);if(!good(X,pl,p,q))abort();m[w].push_back({p,q});}

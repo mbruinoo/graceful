@@ -1,6 +1,6 @@
 # Lobsters with at most 3 edges per node: both spine ends on chosen places
 
-**Found.** Take any lobster in which no node has more than 3 edges and no three bare spine nodes follow each other. From 22 nodes on it has an [α-labelling](../../GLOSSARY.md#alpha-labelling) with its two spine ends on any two chosen places, as long as one of the two is within 4 of an extreme place. Three things are left out: pairs that a count mod 2 forbids, pairs with one end on an extreme place and the other within 4 of it, and one lobster of 22 nodes on two pairs. [Statement T](ANYLETTERS.md) had this without the Y (a spine node carrying a node with two leaves). The Y needs no new idea, only a bigger catalogue.
+**Found.** Take any lobster in which no node has more than 3 edges and no three bare spine nodes follow each other. From 22 nodes on it has an [α-labelling](../../GLOSSARY.md#alpha-labelling) with its two spine ends on any two chosen places, as long as one of the two is within 4 of an extreme place. Three things are left out: pairs that a count mod 2 forbids, pairs with one end on an extreme place and the other within 4 of it, and two single lobsters, of 22 and 25 nodes, on a few pairs. [Statement T](ANYLETTERS.md) had this without the Y (a spine node carrying a node with two leaves). The Y needs no new idea, only a bigger catalogue.
 
 ![the four things a spine node may carry, and one step of the induction](../../figures/lobster_deg3.png)
 
@@ -12,12 +12,16 @@ Letters: 0 a bare spine node, 1 a spine node with one leaf, 2 with a leg of 2 no
 > * min(p, q) ≤ 4, and
 > * not (min(p, q) = 0 and max(p, q) ≤ 4).
 >
-> Then w has an α-labelling with its first spine node on place p and its last on place q, unless the parity rule excludes (w, p, q), or w = 3 1 3 1 3 1 3 (22 nodes) and {p, q} is {2, 4} or {3, 5}. The same holds with p, q counted from the top of their sides.
+> Then w has an α-labelling with its first spine node on place p and its last on place q, unless the parity rule excludes (w, p, q), or
+> * w = 3 1 3 1 3 1 3 (22 nodes) and {p, q} is {2, 4} or {3, 5}, or
+> * w = 3 1 3 1 0 1 3 1 3 (25 nodes) and {p, q} is {2, 3}.
+>
+> The same holds with p, q counted from the top of their sides.
 
-**Status.** Being finished (26 December 2026). At 22, 23 and 24 nodes: **Observation**, from exact tables of every pair. The step for every n ≥ 75 is a complete computer-assisted argument, run by two programs, **not refereed**. Sizes 25 to 74: running; done with 0 open so far: 55 and 57 to 74. Until they are all done Statement D is not claimed. Not Proved in this repository's sense.
+**Status.** Being finished (26 December 2026). At 22, 23 and 24 nodes: **Observation**, from exact tables of every pair. The step for every n ≥ 75 is a complete computer-assisted argument, run by two programs, **not refereed**. Sizes 25 to 74 are being run again: the first run used the 25-node exception as a rest, and accepted some rests too easily (§4). Until that is done Statement D is not claimed. Not Proved in this repository's sense.
 
 * **22 is the right start.** At 21 nodes several words miss pairs such as (2, 3) that parity allows (§7).
-* **The exception is alone.** 3 1 3 1 3 1 3 1 3 (28 nodes) and 3 1 3 1 3 1 3 1 3 1 3 (34 nodes) have both pairs (direct search).
+* **The exceptions stay alone.** 3 1 3 1 3 1 3 1 3 (28 nodes) and 3 1 3 1 3 1 3 1 3 1 3 (34 nodes) have both pairs of the first exception (direct search). The second was found by a complete search, run once as (2, 3) and once from the top as (14, 13).
 * **Existence** of a graceful labelling for lobsters with at most 3 edges per node is claimed by Younso (§9). What Statement D adds is α and the choice of places.
 
 ## 2. The step
@@ -28,7 +32,7 @@ Turning the labelling inside out and reading the word backwards give p ≤ q and
 
 **Tool 2, a cut** (Kotzig). w = x y; P nodes of x are on the side of its last spine node, G nodes of x on the side of w's last spine node. If x has ends on (p, P − 1 − d) and y on (d, q − G), then w has ends on (p, q).
 
-The rest (M or y) has at least 23 nodes, so Statement D applies to it with no exception. The program reads letters from both ends, all ways, and stops when a tool works for every possible unread middle. "The unread middle" is dealt with in §3.
+For n ≥ 75 a piece taken off has at most 28 nodes, so the rest (M or y) has at least 47 and Statement D applies to it with no exception. In the base the rest can be smaller. There 3 1 3 1 0 1 3 1 3 on (2, 3) or (3, 2) is never accepted as a rest. The program reads letters from both ends, all ways, and stops when a tool works for every possible unread middle. "The unread middle" is dealt with in §3.
 
 *Places asked of the rest exist.* A side of a word of class D has at least 8 nodes from 23 nodes on. Blocks ask for places at most 5 and cuts for d ≤ 7. The place q − G exists because q does.
 
@@ -75,7 +79,7 @@ So whether (p, q) is excluded depends on: the first 3 and last 3 letters, the ki
 
 ## 4. The base
 
-22 to 24 nodes: exact tables. 25 to 74 nodes: running.
+22 to 24 nodes: exact tables. 25 to 74 nodes: running again. The first run had two faults, both in how the first program treats a fully read word: it could use 3 1 3 1 0 1 3 1 3 on (2, 3) as a rest, and it counted a state as good when parity allows only a pair outside the statement. Neither touches the step for n ≥ 75, where no word is ever read to the end.
 
 ## 5. The second program
 
