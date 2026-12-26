@@ -349,6 +349,12 @@ literature: "bipartite" and "interlaced" labelling (from memory, not re-checked;
 
 ![an alpha-labelling](figures/gloss_alpha.png)
 
+## Tucking into the gap
+
+The joining move for α-labellings (in the literature this family of constructions goes back to Kotzig and to Stanton and Zarnke). Take a tree A with an [α-labelling](#alpha-labelling) and a tree B with a graceful labelling. Pull the two sides of A apart at the gap that has every arc above it, set B down in the opening, and add one new edge from the node of A just left of the opening to the node of B with B's largest number. Every arc of A grows by the number of nodes of B, B's arcs are unchanged, and the new edge fills the one missing length. If B is also α-labelled, so is the result.
+
+![B tucked into the gap of A](figures/tuck_alpha.png)
+
 ## Zigzag
 
 The graceful line of a path that jumps from one end of the line to the other and works inwards: 0, 6, 1, 5, 2, 4, 3. With the
