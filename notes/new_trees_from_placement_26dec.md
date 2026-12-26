@@ -9,7 +9,8 @@ The joining rule is **Classical**; what is ours is that every node of the caterp
 
 **Status.** Theorems 1 to 4: complete hand arguments from theorems marked **Proved** in README §42 and §43, one writer, not refereed. In this notebook's words they
 are **Conjecture** until two readers have passed them. Literature: **not found in the sources of §5**. The nearest title,
-Lapierre and McGuinness 2015, has now been read in full (§7): it contains none of the four theorems, and none of the trees it labels outright is one of ours. A 2026 preprint claims every tree above some unstated size is graceful (§5); if it is right, what
+Lapierre and McGuinness 2015, has now been read in full (§7): it contains none of the four theorems, and none of the trees it labels outright is one of ours. Barrientos and Minion 2019 (§8) and Broersma and Hoede 1999 (§9)
+contain none of the theorems either, but some single trees are in common; and the second paper widens Theorem 1 (**Theorem 5**, §9). A 2026 preprint claims every tree above some unstated size is graceful (§5); if it is right, what
 remains ours is the explicit range from about 20 nodes on, and the α-labelling.
 
 ## 1. The statements
@@ -101,6 +102,8 @@ Our own notes on Kotzig 1973, Koh–Rogers–Tan, Chen–Lu–Yeh, Huang–Kotzi
 | Kotzig 1973; Chen, Lu, Yeh 1997 | the joining rule, for nodes whose places match | our tool; no supply of places |
 | Shan, Zhong 2026, Thm 2 | a path joined by its **end** to any node y, same kind of bound | nearest statement read; paths only, end only |
 | Lapierre, McGuinness 2015, all 9 pages | trees glued on at **every** node of an α-labelled tree (Thm 1.2), or at every inner node of a caterpillar (Thm 3.1), an even number of edges at each node but one | contains none of Theorems 1 to 4; no tree in common where their paper gives a labelling outright (§7) |
+| Barrientos, Minion 2019, all pages (AI transcription) | chains of α-trees glued where a labelling happens to have its 0 and its gap (Thm 3.1); two copies joined by a path; four trees at a new node | overlaps Theorem 2 in single trees, never "any node" (§8) |
+| Broersma, Hoede 1999, all 10 pages | trees with a perfect matching, by contracting the matching | covers part of Theorem 1 when both trees have a perfect matching (§9) |
 | Sethuraman, Murugan 2016 (survey p. 11) | a caterpillar T₀, then at each step a copy of **one** caterpillar at **every** node with 2 or more edges | different: copies, everywhere at once |
 | Koh–Rogers–Tan; Stanton–Zarnke; Burzio–Ferrarese; Barrientos–Minion | copies of trees, or trees joined at nodes with extreme numbers | none lets the node be chosen |
 | Survey, trees of diameter at most 5 (7 claimed), at most 4 leaves, spiders with at most 6 legs, lobsters with (almost) perfect matching, banana trees, firecrackers | classes | the example is in none of them |
@@ -113,7 +116,7 @@ Our own notes on Kotzig 1973, Koh–Rogers–Tan, Chen–Lu–Yeh, Huang–Kotzi
 
 * Next step if wanted: referee A on §2 (one page); brief in [`notes/briefs/`](briefs/2026-12-26_new_trees_referee_A.md). Lapierre and McGuinness no longer stands in the way (§7).
 * The gain comes from "every node, every place". "Every node can get 0" alone gives only y on 0 or on the largest number.
-* A wider supply theorem (more edges per node, or three bare spine nodes in a row) widens Theorems 1 and 2 with no new argument.
+* A wider supply theorem (more edges per node, or three bare spine nodes in a row) widens Theorems 1 and 2 with no new argument. A first one is Theorem 5 (§9).
 
 ## 7. Lapierre and McGuinness 2015, read in full (26 Dec 2026)
 
@@ -162,3 +165,58 @@ In all of these every leaf is equally far from the root. So in their tree all le
 
 **Checks.** Their proofs were read, not refereed; we saw no gap. Corollary 1.3 was tried on 20 random small cases (at most 26 nodes): each time a graceful labelling with their numbers on H exists (`python3 lm_check.py labels`).
 The 36-node tree of README §36 (three unlike limbs at one root) is not one of their trees either, by the same test.
+
+## 8. Barrientos and Minion 2019, read against Theorems 1 to 4 (26 Dec 2026)
+
+C. Barrientos, S. Minion, *New α-Trees and Graceful Unions of α-Graphs and Linear Forests*, JCMCC 108 (2019) 205–220. Read whole, in the AI transcription made from page screenshots (no person has compared it with the paper; I did not see the pages).
+Its results on the number of one node are listed in [`literature_inner_25dec.md`](literature_inner_25dec.md) §12.
+
+**Result: none of Theorems 1 to 4 is contained. Theorem 2 overlaps in single trees.** The paper always joins at the nodes where a given labelling happens to have its outermost or innermost numbers. It never lets the node be chosen.
+
+| Ours | Verdict | Why, with pages |
+|---|---|---|
+| Theorem 1 | **overlap at one place only** | Lemma 1, p. 207, and the sentence after its proof, p. 208 (the second piece may be only graceful): gluing at 0, the case d = 0 of our Classical rule. With an edge as a middle piece it gives a joining edge, but only to a node of B with the number 0 or the largest |
+| Theorem 2 | **overlap in single trees; statement not contained** | Theorem 3.1, pp. 208–209: *some* chain can be made from any α-trees, any sizes. With single edges as extra pieces, a row of caterpillars joined at nodes that zigzags put at the right places is such a chain. The paper has no size condition, we need one; we have any node, the paper has not |
+| Theorem 2, two equal pieces | **ours covers a case the paper leaves open** | T_v^{+1}, two copies joined by an edge at the same node v. Theorem 3.2, p. 209, treats a path of 2 edges, for v next to the gap; p. 219 asks for other lengths. For good caterpillars every v works except the odd node (already by place 0: §12 of the other note) |
+| Theorem 3 | **untouched** | no statement with one piece in the middle and two chosen nodes; a chain needs its middle piece on 0 and λ in one labelling |
+| Theorem 4 | **untouched** | no lobsters as a class |
+| — | not ours | Theorem 3.3, p. 213: four α-trees of equal even size joined to a new node. Our theorems do not give this |
+
+## 9. Broersma and Hoede 1999, and what it adds (26 Dec 2026)
+
+H. J. Broersma, C. Hoede, *Another equivalent of the graceful tree conjecture*, Ars Combin. 51 (1999) 183–192. All ten pages read as page images.
+
+**Result: none of Theorems 1 to 4 is contained, but together with our placement theorems the paper gives a new one.** Every tree obtained from a good caterpillar with equal colours by *doubling*, as often as we like, can stand in for the caterpillar in Theorem 1 (Theorem 5 below).
+
+*Doubling:* replace every node of a tree L by two nodes joined by an edge (a pair), and hang each old edge on either node of its pairs. The new tree T has a perfect matching, the pairs; contracting them gives L back (the *contree*, p. 184). All trees with a perfect matching arise so.
+
+![a path of 4 nodes, a tree of 8 nodes over it, and its linear diagram](../figures/doubling.png)
+
+**What the paper states.** Theorem 3, p. 185: all trees are graceful if and only if every tree with a perfect matching is *strongly graceful* (the two numbers of a pair always add up to n − 1). The proof works tree by tree: a node with number f gives its pair the numbers 2f and n − 1 − 2f.
+Lemma 4, p. 186: two ways to move an edge. Lemma 5, p. 187: only the contree matters. Lemmas 6 and 7, p. 188: adding a pair. Theorem 8 to Corollary 11, pp. 189–190: caterpillars, and trees whose contree is a caterpillar.
+P. 190: one star with p leaves put at every node. P. 187: induction fails "essentially by the fact that the vertex label 0 cannot be assumed to occur at an arbitrary vertex".
+
+| Ours | Verdict | Why |
+|---|---|---|
+| Theorem 1 | **part of it is within reach** | if A and B both have a perfect matching, the contree of the joined tree is a path (that of A) joined by an edge to the contree of B. If the contree of B is graceful and small enough, Cattell 2007 (any node of a path, any number) with the joining rule and Theorem 3 gives a graceful labelling. The paper does not say this. Nothing for A without a perfect matching, and no α |
+| Theorem 2 | the same, for rows in which all pieces have a perfect matching | same argument, step by step; single rows with a caterpillar as contree are in Corollary 11, p. 190 |
+| Theorem 3 | the same, only if all three pieces have a perfect matching | not stated in the paper |
+| Theorem 4 | only lobsters with a perfect matching | not stated in the paper |
+| the 40- and 60-node trees | **not covered** | a largest matching misses 6 and 8 nodes |
+
+**What the equivalence gives with our theorems.** By itself, nothing towards the conjecture: a tree and its contree are graceful together, so Theorem 1 for the big tree is a statement about a tree of half the size, and the authors say themselves (p. 187) that this "hardly improves the situation". But the doubling step carries more than gracefulness.
+It carries "every node can be given every number its side allows", as long as both colours have equally many nodes. We proved that for good caterpillars only; doubling takes it to trees that are neither caterpillars nor lobsters and have nodes with more than 3 edges, and it can be repeated. That is a wider supply for Theorem 1, which §6 asked for.
+
+**Theorem 5 (doubling).** *Say that a tree has property P if both colours have equally many nodes and every node can be given every number its side allows in an α-labelling. (a) If the contree of T has P, so has T. (b) So every tree obtained by repeated doubling from a good caterpillar with equal colours, or from a path with an even number of nodes other than 6 (Cattell 2007), has P.
+(c) If A has P and B is any graceful tree with |B| ≤ |A|, then A and B joined by any edge form a graceful tree; if B has an α-labelling and the joined node's colour has at most |A|/2 nodes in B, an α-labelling.*
+
+*Proof.* (a) Let L be the contree, with k nodes, k/2 of each colour, and T have 2k. Fix a colour of T, to be low, and a node v in it, in the pair x. Each pair has one node of the low colour. Take an α-labelling f of L with x's colour low, and c = 0 or 1. Give the low node of a pair y the number 2f(y) + c if f(y) < k/2, and 2k − 1 − c − 2f(y) if not; give its partner 2k − 1 minus that.
+*Numbers:* the pairs get all pairs of numbers with sum 2k − 1, one each, and the low nodes get at most k − 1. *Lengths:* an old edge between y and z joins the low node of one pair to the high node of the other, since the colours in L alternate; its length is 2|f(y) − f(z)|, so these edges have the lengths 2, 4, …, 2k − 2.
+The edge inside the pair y has the length |2k − 1 − 2c − 4f(y)|; over all y these are 1, 3, …, 2k − 1, once each. So this is an α-labelling. Now v has 2f(x) + c, and f(x) can be any of 0, …, k/2 − 1: every number from 0 to k − 1 occurs. T has k nodes of each colour. (b) Repeat; a good caterpillar with equal colours has no odd node.
+(c) The proof of Theorem 1 with s = |A|/2: only the places of x were used. ∎
+
+*Example of a gain.* A may have as many nodes as B, not 3/2 as many. And a smallest tree that is not graceful has no edge cutting off a tree with P that has at least half of all nodes.
+
+**Status: Conjecture** (one writer, not refereed). **Tests** ([`doubling.py`](../src/newtrees/doubling.py) 4, seeds 1 to 4): 12 trees doubled once, all nodes on all numbers, and doubled twice, a sample: 9,672 placements; 160 joins with |B| = |A| exactly, up to 176 nodes, B itself made by doubling. All correct from the definition; up to 5 edges at a node.
+**Credit.** The doubling: Broersma and Hoede 1999. That it keeps α when the contree has balanced colours: Luiz 2018, Theorem 4.13 (journal version, seen only in search results: Luiz, Campos, Richter 2019, *On α-labellings of lobsters and trees with a perfect matching*). The same closure for the number 0, graceful: Luiz 2018, Theorem 3.6.
+The formula for paths: `literature_inner_25dec.md` §2. For "every number", **not found** in these sources or in two web searches. That is a thin search.
