@@ -14,7 +14,7 @@ Letters: 0 a bare spine node, 1 a spine node with one leaf, 2 with a leg of 2 no
 >
 > Then w has an α-labelling with its first spine node on place p and its last on place q, unless the parity rule excludes (w, p, q), or w = 3 1 3 1 3 1 3 (22 nodes) and {p, q} is {2, 4} or {3, 5}. The same holds with p, q counted from the top of their sides.
 
-**Status.** Being finished (26 December 2026). At 22, 23 and 24 nodes: **Observation**, from exact tables of every pair. The step for every n ≥ 75 is a complete computer-assisted argument, run by two programs, **not refereed**. Sizes 25 to 74: running; done with 0 open so far: 55 to 74. Until they are all done Statement D is not claimed. Not Proved in this repository's sense.
+**Status.** Being finished (26 December 2026). At 22, 23 and 24 nodes: **Observation**, from exact tables of every pair. The step for every n ≥ 75 is a complete computer-assisted argument, run by two programs, **not refereed**. Sizes 25 to 74: running; done with 0 open so far: 55 and 57 to 74. Until they are all done Statement D is not claimed. Not Proved in this repository's sense.
 
 * **22 is the right start.** At 21 nodes several words miss pairs such as (2, 3) that parity allows (§7).
 * **The exception is alone.** 3 1 3 1 3 1 3 1 3 (28 nodes) and 3 1 3 1 3 1 3 1 3 1 3 (34 nodes) have both pairs (direct search).
