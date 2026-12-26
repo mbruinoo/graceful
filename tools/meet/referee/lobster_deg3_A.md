@@ -11,8 +11,8 @@ Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 
 | Step for n ≥ 75 | reproduced: 0 pairs open, deepest reading 75 nodes |
 | Parity: rule, finite list of middles | **NO GAP FOUND**: by hand, and 3,387,671 pairs of words |
 | Base 22 to 24 nodes | complete: exactly the first exception |
-| Base 25 to 30 nodes | complete: exactly the second exception |
-| Base 31 to 74 nodes | running, not yet confirmed |
+| Base 25 to 36 nodes | complete: exactly the second exception |
+| Base 37 to 74 nodes | running, not yet confirmed |
 | The two exceptions | impossible, by complete search |
 
 ## 1. Lines to repair
@@ -60,6 +60,12 @@ None of these changes a claim.
 | 28 | 14,624,713 | 221,095 | 0 |
 | 29 | 26,896,624 | 214,238 | 0 |
 | 30 | 49,450,762 | 199,758 | 0 |
+| 31 | 90,600,206 | 189,614 | 0 |
+| 32 | 160,955,953 | 178,226 | 0 |
+| 33 | 253,816,085 | 173,749 | 0 |
+| 34 | 339,860,621 | 185,941 | 0 |
+| 35 | 375,391,460 | 220,763 | 0 |
+| 36 | 393,124,865 | 306,690 | 0 |
 
 *The search.* `exactA` places the edges of sum 0, 1, 2, … and remembers states that failed (by a 128-bit key). Against my complete tables at 9, 12, 14 and 16 nodes it gives the same answer on 55,400 random questions, 16,241 of them "impossible". 15,000 random "possible" entries of my tables at 18, 20 and 22 nodes were all labelled by it. The complete tables themselves agree in count with a brute force over all orders at 5 to 8 nodes.
 
@@ -93,7 +99,7 @@ So the condition min(p, q) ≤ 4 in D is a limit of the method, not of the lobst
 
 ## 7. Not checked
 
-* Base sizes 31 to 74: still running.
+* Base sizes 37 to 74: still running.
 * §6 (three bare nodes in a row), the literature (§9), the picture.
 * The writer's base run and its lists: not rerun. `drive.cpp` was read in part after mine were written; `second.cpp`, `one.cpp`, `places.cpp` were not opened.
 * That blocks to 28 nodes are *needed* (§7): not tested.
@@ -114,7 +120,7 @@ zcat certificate.gz | $D/certA $D/cb $D/cc                       # tests the cer
 $D/tabA 24 16 $D/T24 $D/b15 $D/cb > $D/left24                    # tables; pairs left at 22 to 24 nodes, about 10 min
 $D/exactA 60000000 4 < $D/left24                                 # prints only what is impossible
 $D/stepA 28 B:$D/b15 B:$D/cb C:$D/cc T:$D/T24                    # the step, about 30 min on 4 cores
-./runbase.sh $D 25 26 27 28 29 30 31 32 33 34 35 36              # base, one size at a time
-./runbase.sh $D 37:g 38:g 39:g 40:g 41:g 42:g 43:g 44:g 45:g 46:g 47:g 48:g 49:g 50-54 55-74
+./runbase.sh $D 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40  # base, one size at a time
+./runbase.sh $D 41:g 42:g 43:g 44:g 45:g 46:g 47:g 48:g 49:g 50:g 51:g 52:g 53:g 54:g 55-74
 $D/parF 1 3000000; $D/buildA 11 100000 75 300 1 20 20 B:$D/b15 B:$D/cb C:$D/cc T:$D/T24
 ```
