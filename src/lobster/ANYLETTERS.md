@@ -50,7 +50,7 @@ The **parity rule**: the edge sums 0, …, n − 2 add up to a known number. A n
 **The check.** For every bound rest M' of 19 to 46 nodes (259 words) the programs put around it all ends that a tool can take off, and test for each resulting word that each pair not excluded has a tool whose rest is not excluded.
 
 * p, q in 1..4: 8,693,585 words. Blocks of 16 nodes leave 110 cases, all from the family 2 1 (2 0) … 2 1 2 with ends (1, 2). One block of 17 nodes, x = 2 1 2 and y = 2 1 2 0, settles the family.
-* p in 0..4, q ≥ 5: 23,404,175 words. Blocks of 17 to 20 nodes are needed in 1,372 cases, from the same list. No case fails.
+* p in 0..4, q ≥ 5: **running again.** A first run (23,404,175 words, no case failing) treated rests of more than 46 nodes as free of parity, which is wrong; the program is corrected, and the corrected run is complete only for rests of 19 to 24 nodes (3,056,867 words, no case failing).
 
 The larger blocks for parity are listed with their places in [`larger_parity.lst`](anyletters/larger_parity.lst); each is tested from the definition when it is read.
 
@@ -79,7 +79,7 @@ The larger blocks for parity are listed with their places in [`larger_parity.lst
 
 ## 5. Checks by separate programs
 
-* [`build.cpp`](anyletters/build.cpp) shares no code with the others. For a given word it builds a labelling for **every** pair of T by the two tools, with its own search for the pieces and its own parity rule, and tests it from the definition. 48 random words of 39 to 80 nodes (an eighth of the pairs) and 41 words of the bound shapes of 39 to 70 nodes (all pairs): 18,853 labellings built, **none missing**; 1,934 pairs excluded.
+* [`build.cpp`](anyletters/build.cpp) shares no code with the others. For a given word it builds a labelling for **every** pair of T by the two tools, with its own search for the pieces and its own parity rule, and tests it from the definition. 73 random words of 39 to 140 nodes (an eighth of the pairs) and 81 words of the bound shapes of 39 to 140 nodes (all pairs): 49,137 labellings built, **none missing**; 7,606 pairs excluded.
 * [`recheck.cpp`](anyletters/recheck.cpp), also separate: every "possible" entry of the exact tables is derived again, by joining smaller entries or by a search whose result is tested. Done for 1 to 20 nodes: 7,529,236 entries, none unshown (21 to 25 nodes: running). Only these entries are used in the argument; "impossible" entries are not.
 
 ## 6. Words

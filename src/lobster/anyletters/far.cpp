@@ -3,6 +3,7 @@
 // (A) every way of reading letters from both ends, rest taken as free of parity, q = 5..QM (QM = 25 stands for all larger q: then q-G >= 5 always).
 //     A place promised in the rest is at most 5, or is the image q-G of q itself, so it exists.
 // (B) every word n >= 35 whose rest can be bound by parity (rests of 19..N nodes), every q in the side: not excluded => a tool whose rest is not excluded.
+//     A rest above N nodes that has the shape of a bound word is tested too, not only the listed ones.
 // usage: [EFFORT=4000] far blocktable TABDIR states N threads [N0 C [B extra.txt [larger_parity.txt]]]   (n >= N0, cut pieces of at most C nodes; default 35 16; N0-C >= 19)
 #include "tabs.h"
 #include "small_solver.h"
@@ -41,8 +42,8 @@ int main(int c,char**v){T.states(v[3]);T.load(v[1]);int N=atoi(v[4]),th=atoi(v[5
  atomic<size_t> nx{0};atomic<long> ev{0},pr{0},ex{0},ff{0},lu{0};mutex mu;map<string,long> fl;vector<thread> ts;
  for(int t=0;t<th;t++)ts.emplace_back([&]{unordered_map<string,Op> loc;while(true){size_t i=nx++;if(i>=Y.size())break;int m=nodes(Y[i]);loc.clear();
   for(auto&xy:XY){string w=xy.first+Y[i]+xy.second;int k=nodes(xy.first)+nodes(xy.second);if(m+k<N0)continue;if(w.find("000")!=string::npos)continue;ev++;int n=m+k,L=w.size(),s=(L-1)&1;array<u64,5> met{};int sz[2]={0,0};for(int i=0;i<L;i++){int l=w[i]-'0';sz[i&1]+=1+(l==2);sz[1-(i&1)]+=l>0;}
-   auto look=[&](const string&r)->const Op&{auto it=op.find(r);if(it!=op.end())return it->second;auto jt=loc.find(r);if(jt!=loc.end())return jt->second;return loc[r]=okof(r,false);};u64 all=((1ull<<sz[s])-1)&~31ull;auto full=[&]{for(int p=0;p<5&&p<sz[0];p++)if((met[p]&all)!=all)return false;return true;};
+   auto look=[&](const string&r)->const Op&{auto it=op.find(r);if(it!=op.end())return it->second;auto jt=loc.find(r);if(jt!=loc.end())return jt->second;return loc[r]=okof(r,shape(r));};u64 all=((1ull<<sz[s])-1)&~31ull;auto full=[&]{for(int p=0;p<5&&p<sz[0];p++)if((met[p]&all)!=all)return false;return true;};
    bool done=false;for(int l=1;l<L&&!done;l++){auto id=ex_(w.substr(0,l));if(!id||n-id->n<19)break;auto&xx=*id;const Op&o=look(w.substr(l));for(int p=0;p<5;p++)for(int d=0;d<24;d++)if(xx.r[p]>>d&1)met[p]|=o.o[d]<<xx.G[s];done=full();}
-   string A;for(int i=0;i<L&&!done;i++){A+=w[i];int a=T.id(A);if(a<0)break;string B;for(int j=0;j<L-i-2;j++){B+=w[L-1-j];int b=T.id(B);if(b<0||T.wn[a]+T.wn[b]>16||n-T.wn[a]-T.wn[b]<19)break;const u64*e=T.get(a,b,s);if(!e)continue;string r=w.substr(i+1,L-i-j-2);u64 cl=In[(r.size()-1)&1];auto it=op.find(r);if(it!=op.end())cl=it->second.st;for(int p=0;p<5;p++)for(int q=5;q<J;q++)if(e[p*J+q]&cl)met[p]|=1ull<<q;}done=full();}
+   string A;for(int i=0;i<L&&!done;i++){A+=w[i];int a=T.id(A);if(a<0)break;string B;for(int j=0;j<L-i-2;j++){B+=w[L-1-j];int b=T.id(B);if(b<0||T.wn[a]+T.wn[b]>16||n-T.wn[a]-T.wn[b]<19)break;const u64*e=T.get(a,b,s);if(!e)continue;string r=w.substr(i+1,L-i-j-2);u64 cl=In[(r.size()-1)&1];if(shape(r))cl&=look(r).st;for(int p=0;p<5;p++)for(int q=5;q<J;q++)if(e[p*J+q]&cl)met[p]|=1ull<<q;}done=full();}
    if(done){pr+=5*(sz[s]-5);continue;}Tree W(w);for(int p=0;p<5&&p<sz[0];p++)for(int q=5;q<sz[s];q++){pr++;if(met[p]>>q&1)continue;if(excluded(W,p,q)){ex++;continue;}if(bylarger(w,s,p,q,[&](const string&r,int a,int b){const Op&o=look(r);return (a>0&&o.o[a-1]>>b&1)||(b>0&&o.o[a]>>(b-1)&1);})){lu++;continue;}ff++;lock_guard<mutex> l(mu);char b[99];sprintf(b," (%d,%d) n=%d",p,q,n);fl[w+b]++;}}}});
  for(auto&t:ts)t.join();printf("(B) words %ld, pairs %ld, excluded and not met %ld, met by a larger block %ld, FAILS %ld (distinct %zu)\n",(long)ev,(long)pr,(long)ex,(long)lu,(long)ff,fl.size());int z=0;for(auto&k:fl)if(z++<4000)printf("  %s\n",k.first.c_str());return 0;}
