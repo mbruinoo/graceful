@@ -1,6 +1,6 @@
 # Operations on labelled trees
 
-**The map of moves: 22 tested operations that turn labelled trees into labelled trees, and four wishes that no operation can grant.**
+**The map of moves: 23 tested operations that turn labelled trees into labelled trees, and four wishes that no operation can grant.**
 Most need only a [graceful labelling](GLOSSARY.md#graceful-labelling). The ones that join trees nearly all ask one of them for an
 [α-labelling](GLOSSARY.md#alpha-labelling), or a chosen node on a chosen number; that is where the
 [placement theorems](#where-a-node-on-a-given-number-comes-from) come in. None of this settles the conjecture: it is open.
@@ -47,7 +47,8 @@ no person has compared them with print. The same list for programs is [`web/oper
 | [A copy of one tree at every node of another](#a-copy-of-one-tree-at-every-node-of-another) | H and G graceful; any node r of G | h · g nodes | Classical |
 | [Two copies of a tree joined at any node](#two-copies-of-a-tree-joined-at-any-node) | graceful; any node v | 2n nodes, α | Classical |
 | [Stack several trees and join them](#stack-several-trees-and-join-them) | every piece α; one equation per new edge | α | Proved |
-| [Two copies joined by a path](#two-copies-joined-by-a-path) | α; v on a given number | 2n + 1 or 2n + 3 nodes, α | Classical |
+| [Two copies joined by a path](#two-copies-joined-by-a-path) | α; v on a given number | 2n + 1 nodes, α | Classical |
+| [Two copies joined by a longer path](#two-copies-joined-by-a-longer-path) | α; v on k − 1 | 2n + 3 nodes, α | Classical |
 
 **Cannot be done**
 
@@ -87,6 +88,13 @@ Source: Chen, Lu, Yeh 1997, Lemma 1, p. 339 ([our reading](LITERATURE.md)).
 On the node numbered 0: the new node is n. On the node numbered n − 1: every number goes up by one and the new node is 0.
 
 ![add a leaf at 0, or at the largest number](figures/ops_leaf_at_end.png)
+
+**Seen with the line running on to the left** (the author's idea): labels matter only up to a shift, since only the differences
+count. So on the node numbered n − 1 the new node can simply be put at −1, with nothing renumbered. It is the move on node 0 seen in a mirror: there the new node goes
+to n. Either way the new edge has length n. Adding 1 to every number brings −1 … n − 1 back
+to 0 … n.
+
+![a new leaf at n joined to node 0, and its mirror image at -1 joined to node n-1](figures/ops_leaf_mirror.png)
 
 Source: Hrnčiar and Haviar 2001, p. 134; [README §2](README.md#2-what-is-proved), Lemma 6.
 
@@ -274,13 +282,21 @@ Source: [notes/proofs/inner_25dec.md §2](notes/proofs/inner_25dec.md); the plac
 
 ### Two copies joined by a path
 
-*(T_v^{+2}, T_v^{+4})* · **Classical** · glossary: [two copies joined by a path](GLOSSARY.md#two-copies-joined-by-a-path)
+*(T_v^{+2})* · **Classical** · glossary: [two copies joined by a path](GLOSSARY.md#two-copies-joined-by-a-path)
 
-Path of 2 edges: v is numbered k − x, where the numbers k + 1 … k + x are leaves on the node numbered k (x = 0 needs no leaves). Path of 4 edges (`twin_path4`, not drawn: its smallest result has 11 nodes): v is numbered k − 1, and the tree has at least 3 edges.
+The path has 2 edges; v is numbered k − x, where the numbers k + 1 … k + x are leaves on the node numbered k (x = 0 needs no leaves).
 
 ![two copies joined by a path](figures/ops_twin_path2.png)
 
-Source: Barrientos and Minion 2019, Theorem 3.2 (the printed proof misnumbers the middle node) and Proposition 1, pp. 209–211 ([our reading](notes/new_trees_from_placement_26dec.md)).
+Source: Barrientos and Minion 2019, Theorem 3.2, pp. 209–211 (the printed proof misnumbers the middle node) ([our reading](notes/new_trees_from_placement_26dec.md)).
+
+### Two copies joined by a longer path
+
+*(T_v^{+4})* · **Classical** · glossary: [two copies joined by a path](GLOSSARY.md#two-copies-joined-by-a-path)
+
+The path has 4 edges; v is numbered k − 1, and the tree has at least 3 edges (`twin_path4`). Not drawn: its smallest result has 11 nodes.
+
+Source: Barrientos and Minion 2019, Proposition 1, p. 211 ([our reading](notes/new_trees_from_placement_26dec.md)).
 
 ## Part 3: no operation exists for this
 
