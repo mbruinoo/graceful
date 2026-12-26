@@ -1,4 +1,4 @@
-# Reader B, lobster tails: every computation of section 8 of lobster_tails_26dec.md.   sh run.sh DIR   (needs SCRATCH_URL; about 10 minutes on 4 cores)
+# Reader B, lobster tails: every computation of section 8 of lobster_tails_26dec.md.   sh run.sh DIR   (needs SCRATCH_URL; about 1 minute on 4 cores; MAKE=1: about 15 more)
 set -e; cd "$(dirname "$0")"; D=${1:-/tmp/tails}; mkdir -p $D; S=../../../tools/scratch/scratch.py
 for f in blocks cuts parity read small agree; do g++ -O2 -march=native -pthread -w -o $D/$f $f.cpp; done
 for f in lob_tails_refA_blocks lob_tails_refA_blocks59 lob_tails_B_small; do [ -f $D/$f ] || { python3 $S get lobster/$f.gz $D/$f.gz; gunzip -f $D/$f.gz; }; done

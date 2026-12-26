@@ -1,7 +1,7 @@
 # Long tails with a leg on every second spine node: the two spine ends (reader B)
 
 **Theorem.** *Take a lobster whose spine, read from one end, has at most 3 steps of any kind, then at least 4 steps "bare, with a leg of 2 nodes, bare, with a leg, …" (starting with either), then again at most 3 steps of any kind; a step is a spine node that is bare, or has one leaf, or has one leg of 2 nodes; no three bare spine nodes follow each other. Let it have n ≥ 19 nodes. Ask for the first spine node on place p and the last one on place q, where*
-* *one of p, q is at most 2 from the same extreme (both counted from the bottom, or both from the top), and*
+* *one of p, q is at most 2, or one of them is at most 2 from the top of its side, and*
 * *p, q are not both below 4, and not both within 4 of the top.*
 
 *Then some [α-labelling](../../GLOSSARY.md#alpha-labelling) does it, unless the count mod 2 with forcing (§2) excludes the pair; an excluded pair is impossible.*
@@ -10,7 +10,7 @@
 
 **Why it matters.** This is a statement for all sizes with both ends chosen, for trees that are not caterpillars. One labelling with a repeatable block of 8 arcs settles infinitely many sizes.
 
-**Verdict: DRAFT.** The argument is written in full; my own run for the small sizes (§6) is not finished yet, so my check has not passed.
+**Verdict: proof complete, my check passes** (theorem). Computer-assisted: the small sizes, the cuts at 47 to 54 nodes and the labellings with a block at 73 to 80 nodes are computed, each by two separate programs and read a third time by mine (§8). By hand: the count mod 2, the step from n to n + 8, pasting and repeating (§§2 to 5). The status word is for the helm to enter. The Corollary has one program and one reader (§10).
 
 ![the same block of 8 arcs used once, then twice](../../figures/lobster_tail_repeat.png)
 
@@ -167,7 +167,7 @@ What is left open for tails of at least 47 nodes: the corners, and the strip whe
 
 | Fact | Writer ([`src/lobster/`](../../src/lobster/)) | Referee A ([`work_lobster_tails_A/`](../../tools/meet/referee/work_lobster_tails_A/)) | Reader B ([`check_lobster_tails/`](check_lobster_tails/)) |
 |---|---|---|---|
-| small sizes (§6) | `tail`, `again`: 998,164 pairs, none open | `small`, `rest`, `loops`: 1,025,193 pairs, none open | `small`, `read`: running (done to 51 nodes, none open) |
+| small sizes (§6) | `tail`, `again`: 998,164 pairs, none open | `small`, `rest`, `loops`: 1,025,193 pairs, none open | `small` makes them, `read` and `blocks` test each from the definition: 965,904 pairs, none open (764,730 in my own file, 201,174 reached from referee A's blocks). For 44 to 46 nodes and q ≥ 12 I have the 59,289 cuts of §9 instead; together 1,025,193 pairs, the same number as referee A |
 | cuts at 47 to 54 nodes (§3) | `tshift`: none missing | `cuts`: 199,180 pairs, none missing | `cuts cut`: 199,180 pairs, none missing, in the sharper form of §3 (both pieces normal) |
 | labellings with a block, 73 to 80 nodes (§5) | `tailall`: all but 3 pairs, which have a cut | `loops`, `insert`: 119,549 of 119,552 | `blocks`: reads referee A's 119,549 labellings; all right by the definition of a graceful labelling, all states equal; reaches 119,549 of 119,552 |
 | the three pairs (§5) | has blocks for them | `cuts`: cuts | `cuts one`: cuts |
@@ -210,4 +210,4 @@ Also changed: 12 ≤ q ≤ 15 needs y with a small *place*; the good cut now ask
 
 ## 11. Commands
 
-`sh notes/proofs/check_lobster_tails/run.sh DIR` runs every line of §8 in the last column. The labellings are in the scratch store: `lobster/lob_tails_refA_blocks.gz`, `lobster/lob_tails_refA_blocks59.gz` (referee A), `lobster/lob_tails_B_small.gz` (mine; made anew with `MAKE=1`).
+`sh notes/proofs/check_lobster_tails/run.sh DIR` runs every line of §8 in the last column (about 1 minute on 4 cores). The labellings are in the scratch store: `lobster/lob_tails_refA_blocks.gz`, `lobster/lob_tails_refA_blocks59.gz` (referee A), `lobster/lob_tails_B_small.gz` (mine; made anew with `MAKE=1`, about 15 minutes).
