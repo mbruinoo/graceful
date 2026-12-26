@@ -35,7 +35,7 @@ So T for n follows from T below n once every (w, p, q) has a tool whose rest is 
 | pairs | sizes | blocks | cuts | ways of reading that fail | program |
 |---|---|---|---|---|---|
 | p, q in 1..4 | n ≥ 35 | up to 16 nodes, 39 states | none | 0 of 28 pairs | [`core.cpp`](anyletters/core.cpp) |
-| p in 0..4, q ≥ 5 | n ≥ 38 | up to 16 nodes, and 530 single blocks of 17 to 19 | up to 19 nodes | 0 of 260 pairs | [`far.cpp`](anyletters/far.cpp) |
+| p in 0..4, q ≥ 5 | n ≥ 38 | up to 16 nodes, and 530 single blocks of 17 to 19 ([`larger_free.lst`](anyletters/larger_free.lst)) | up to 19 nodes | 0 of 260 pairs | [`far.cpp`](anyletters/far.cpp) |
 
 This table takes the rest as free of parity. That is repaired next.
 
@@ -50,7 +50,7 @@ The **parity rule**: the edge sums 0, …, n − 2 add up to a known number. A n
 **The check.** For every bound rest M' of 19 to 46 nodes (259 words) the programs put around it all ends that a tool can take off, and test for each resulting word that each pair not excluded has a tool whose rest is not excluded.
 
 * p, q in 1..4: 8,693,585 words. Blocks of 16 nodes leave 110 cases, all from the family 2 1 (2 0) … 2 1 2 with ends (1, 2). One block of 17 nodes, x = 2 1 2 and y = 2 1 2 0, settles the family.
-* p in 0..4, q ≥ 5: **running again.** A first run (23,404,175 words, no case failing) treated rests of more than 46 nodes as free of parity, which is wrong; the program is corrected, and the corrected run is complete only for rests of 19 to 24 nodes (3,056,867 words, no case failing).
+* p in 0..4, q ≥ 5: 23,404,175 words. Larger blocks are needed in 1,433 cases (from `larger_parity.lst` or `larger_free.lst`). No case fails. (A first run treated rests of more than 46 nodes as free of parity; this is the corrected run.)
 
 The larger blocks for parity are listed with their places in [`larger_parity.lst`](anyletters/larger_parity.lst); each is tested from the definition when it is read.
 
