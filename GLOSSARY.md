@@ -16,7 +16,7 @@ search from the definition, and the script checks the property it shows. What **
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
-[Alpha-labelling](#alpha-labelling) · [Tucking into the gap](#tucking-into-the-gap) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) ·
+[Alpha-labelling](#alpha-labelling) · [Tucking into the gap](#tucking-into-the-gap) · [Level](#level) · [Wall, region](#wall-region) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) ·
 [Depth](#depth) · [Core](#core) · [Ring](#ring) · [Block](#block) · [Rainbow copy](#rainbow-copy)
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
@@ -363,6 +363,23 @@ literature: "bipartite" and "interlaced" labelling (from memory, not re-checked;
 The joining move for α-labellings (in the literature this family of constructions goes back to Kotzig and to Stanton and Zarnke). Take a tree A with an [α-labelling](#alpha-labelling) and a tree B with a graceful labelling. Pull the two sides of A apart at the gap that has every arc above it, set B down in the opening, and add one new edge from the node of A just left of the opening to the node of B with B's largest number. Every arc of A grows by the number of nodes of B, B's arcs are unchanged, and the new edge fills the one missing length. If B is also α-labelled, so is the result.
 
 ![B tucked into the gap of A](figures/tuck_alpha.png)
+
+## Level
+
+Give every node a height so that each edge goes up exactly 1 from its smaller number to its larger number. The *levels*
+of a labelling are the heights used. An [α-labelling](#alpha-labelling) has two levels; the picture has three (bottom, middle, top).
+**Observation:** for every tree on up to 16 nodes and every leaf of it, some graceful labelling with at most three levels lets
+that leaf [come off alone](#comes-off-alone). With two levels this **Fails** at 7 nodes ([write-up](notes/walls_dimensions_26dec.md)).
+
+![three levels, and a leaf that comes off](figures/walls_levels.png)
+
+## Wall, region
+
+Let the nodes slide along the line to positions between the whole numbers. A *wall* is where two edges have the same length. A *region* is everything
+that can be reached without touching a wall. No region holds two graceful labellings, so every move crosses a wall
+(argued, not refereed; [write-up](notes/walls_dimensions_26dec.md)). In the picture one wall is crossed: the red and the blue edge trade lengths.
+
+![one wall crossed](figures/walls_one_wall.png)
 
 ## Zigzag
 
