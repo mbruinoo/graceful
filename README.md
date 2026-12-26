@@ -6636,7 +6636,9 @@ referee's own program; one loop, reading 0P0P) and the 1,044 stored labellings.
 | Closure on the table | every word served but the family and 30 words (19 stored, 11 readings of the five trees) | reader B, last referee; referee A on two larger tables |
 | Whole trees built from the 1,031 rows and tested | all words to 8 letters: 87,367 built, 13 exceptions; 1,944 of 2,000 long words to 1,999 nodes, 56 exceptions; 0 wrong | last referee |
 
-This theorem does not place a chosen node (43.1 and 43.2 do, for their classes). Literature: light searches only;
-no statement for the whole class was seen; Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees
-with a perfect matching", is not yet read. No novelty claim.
+This theorem gives an α-labelling; it does not place a chosen node (43.1 and 43.2 do, for their classes).
+
+Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. We have not found
+the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
+Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 

@@ -86,6 +86,10 @@ These come from the author's opening brief; treat them as standing.
 * **Machine first, then by hand.** Every reader B brief asks: where a computation the proof rests on is small, try to
   replace it with a written argument, and say which computations remain machine-only. (Agreed with the author,
   26 Dec 2026, after three such replacements in the lobster proofs.)
+* **Report results in the field's idiom.** State a result the way a paper does: what is proved; by what method and
+  whose ("using the method of X, who showed the weaker Y"); what is known about prior work ("not found in what we
+  have read; Z is unread"). Method credit and prior-work status are separate things; do not merge them into a
+  "what I'm not claiming" list. The chat's own habits must not overrule the outside world's idioms. (Author, 26 Dec 2026.)
 * **The public face is the author's.** The README on `main` is to be very short, human-readable, in the author's
   own words and approved by him. Nothing is pushed to `main` and no public-facing summary is written for him.
 * **Verified transcriptions go to the author's Drive without asking.** A second-read ("verified") transcription
