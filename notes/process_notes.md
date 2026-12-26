@@ -1,0 +1,52 @@
+# What other people's ways of working could teach ours (26 December 2026)
+
+From the survey [`public_work_survey_26dec.md`](public_work_survey_26dec.md). Mostly read as page summaries; none
+of the projects' tests or builds was run by us.
+
+## Seen
+
+* A small checker that never searches, run by one command, printing its counts:
+  [sparklesviii, degree four](https://github.com/sparklesviii23/solved-conjectures/tree/main/results/graph-theory/bermond-degree-four).
+  (Our `notes/proofs/check_*` folders already do this; we have no one command for all of them that we know of.)
+* One ledger table with separate columns for written argument, exact computation and Lean, so the kind of evidence
+  shows per result: [sparklesviii](https://github.com/sparklesviii23/solved-conjectures).
+* One command that re-runs every headline claim, with a quick mode and a full mode:
+  [tearsofphoenix](https://github.com/tearsofphoenix/graceful-trees).
+* A continuous-integration job that builds Lean and runs the Python audit on each push:
+  [Jin-cpu](https://github.com/Jin-cpu/graceful-diameter-6-trees-lean4/blob/main/.github/workflows/verify.yml).
+  (Its counts disagree between sections: generate numbers, do not retype them.)
+* One file holding every statement a reader must trust: [Uyar](https://zenodo.org/records/24765082).
+* Lean statement in the library's own terms (graph, tree, lobster), apart from the certificate machinery, with a
+  table file → result: [Younso](https://zenodo.org/records/23932907).
+* Audit of the axioms of every declaration plus a replay through the Lean kernel, and saying what was only run
+  locally: [Uyar](https://zenodo.org/records/24765082).
+* An index from every numbered result to its Lean declaration, checked by script; checksums; a mode that checks the
+  article against the statements without building Lean:
+  [Dumas](https://github.com/udoj/almost-all-trees-are-graceful).
+* Pin the statement first, compile proofs against it: [open-math-agents](https://github.com/lefttosolve2/open-math-agents).
+* Call a result a claim until build, statement comparison, axiom audit and replay pass:
+  [Svyable/500](https://github.com/Svyable/500).
+* Say what is not formalised: [constwuys06-web](https://github.com/constwuys06-web/graceful-leaf-extensions).
+* A table "what each earlier result already gives / what this adds", saying outright what is not new:
+  [Zhu](https://zenodo.org/records/24082641).
+* Predictions written and hashed before computing: [Moriyama](https://zenodo.org/records/24083955),
+  [sem-lobsters](https://github.com/thefullnacho/sem-lobsters).
+* Cited references marked "not read; unverified" in the source:
+  [atlas-lean](https://github.com/facebookresearch/atlas-lean/pull/51200).
+* `CITATION.cff`, a licence file and a DOI, so others can use and credit the work:
+  [tearsofphoenix](https://github.com/tearsofphoenix/graceful-trees).
+
+## Top five recommendations
+
+1. **One command that re-runs every Proved computer check**, quick and full, printing the counts the README quotes
+   ([example](https://github.com/tearsofphoenix/graceful-trees)).
+2. **A front table of results**: statement, status word, proof file, check command, kind of evidence (hand, program,
+   Lean), nearest earlier result. It would have shown the missing credit in §43.3
+   ([ledger columns](https://github.com/sparklesviii23/solved-conjectures), [prior-work table](https://zenodo.org/records/24082641)).
+3. **Run the checks and the Lean build automatically on each push**
+   ([workflow](https://github.com/Jin-cpu/graceful-diameter-6-trees-lean4/blob/main/.github/workflows/verify.yml)).
+4. **State the §42–44 theorems in Lean before proving anything about them**, in one file, in mathlib's graph terms,
+   beside the [published statement of the conjecture](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GracefulLabeling.lean)
+   ([why](https://zenodo.org/records/24765082)).
+5. **Make it citable and checkable from outside**: `CITATION.cff` is there; a deposit with a DOI and checksums
+   would date the results. The deposits above show how fast this field is being posted to. The author's call.
