@@ -16,7 +16,7 @@ search from the definition, and the script checks the property it shows. What **
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
 [Alpha-labelling](#alpha-labelling) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) ·
-[Core](#core) · [Ring](#ring) · [Block](#block)
+[Core](#core) · [Ring](#ring) · [Block](#block) · [Rainbow copy](#rainbow-copy)
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
@@ -405,6 +405,17 @@ A whole [branch](#branch) sitting on neighbouring slots, with every arc from out
 ([`src/blocks`](src/blocks/WRITEUP.md), [`src/w3`](src/w3/WRITEUP.md) §8). (README §11 also says "block" for a stretch of used slots.)
 
 ![a block](figures/gloss_block.png)
+
+## Rainbow copy
+
+Give every possible arc a colour, its length. A graceful labelling is then a copy of the tree with every colour once: a *rainbow* copy, the
+literature's word. On a circle every length has equally many places; on the line the longest arc has only one, and under the condition "every arc
+above one gap" so has the shortest. *Pinned* means that one chosen node must stand on one chosen number (the red node in the second picture;
+[notes](notes/rainbow_26dec.md)).
+
+![every arc coloured by its length, and a tree with one arc of each colour](figures/rainbow.png)
+
+![one tree as arcs and as dots; places per length on the line and round a circle](figures/rainbow_line_cycle.png)
 
 # Moves
 
