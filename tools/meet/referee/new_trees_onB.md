@@ -1,13 +1,11 @@
 # Referee on reader B: graceful trees by joining (26 Dec 2026)
 
-*Interim: the run for the Theorem 4 table on real labellings is not finished; its row is open.*
-
 **Verdict: every statement at review stands. No gap, no counterexample.** Two repairs of wording are needed, both outside the proofs (§1), and §8 gets stronger: the paper's own parity condition removes the lobsters of 19 and 20 nodes that B had to leave out.
 
 | Statement of [`new_trees_B_26dec.md`](../../../notes/proofs/new_trees_B_26dec.md) | Verdict |
 |---|---|
 | Lemma 4 by hand (§5) | **stands**; every line checked, and every word of 19 to 40 nodes by my program |
-| Theorem 4 with its table by n mod 8 | **stands**; every word of 19 to 30 nodes on real labellings: (run in progress, not yet counted) |
+| Theorem 4 with its table by n mod 8 | **stands**; every word of 19 to 30 nodes on real labellings: all 22,415,201 words, every promised place met, no forbidden place ever met |
 | Lemma 3 and condition (M), (α) and (β) | **stand** |
 | Theorem 2 with (ii) | **stands**; 600 rows |
 | Theorem 3, exceptional node and d = G − 1 included | **stands**; 2,400 trees |
@@ -41,9 +39,9 @@ README §42 and §43.1 to 43.2 are taken as **Proved**. My programs: [`new_trees
 
 | Test | Count | Result |
 |---|---|---|
-| Theorem 4, [`places.cpp`](new_trees_onB/places.cpp): every word of 19 to 30 nodes, every place of b | (run in progress, not yet counted) | promised and not found: 0; found and forbidden: 0 |
-| of these rebuilt as whole labellings and tested | (run in progress, not yet counted) | 0 wrong |
-| Forbidden places by complete search, [`impossible.cpp`](new_trees_onB/impossible.cpp) | (run in progress, not yet counted) | no labelling |
+| Theorem 4, [`places.cpp`](new_trees_onB/places.cpp): every word of 19 to 30 nodes, every place of b | 22,415,201 words, 324,741,604 places met, 454,907 of them by direct search | promised and not found: 0; found and forbidden: 0 |
+| of these rebuilt as whole labellings and tested | 33,292 | 0 wrong |
+| Forbidden places by complete search, [`impossible.cpp`](new_trees_onB/impossible.cpp) | 13 searches; with turning inside out, every forbidden place of every exceptional word of 19 to 21 nodes | no labelling |
 | Theorem 3, [`builds.cpp`](new_trees_onB/builds.cpp) | 2,400 trees to 143 nodes, 800 in α form; q = 0, 1, 2, 3, 4 and q ≥ 5, 400 each; 798 at the exceptional node; 267 with exactly 6 nodes of x′'s colour at d = G − 1; 697 with exactly 5; 315 with O and B together smaller than the middle | 0 wrong |
 | Theorem 2 (ii) | 600 rows to 394 nodes, 300 in α form, 1,528 steps to a smaller piece; last piece with exactly 6 nodes of x's colour: 300, of which 100 at depth 5, the limit | 0 wrong |
 | Theorem 2 (i) with lobsters of Theorem 4 (B: not tested) | 300 rows, 150 in α form | 0 wrong |
@@ -80,4 +78,4 @@ As B says, the claim is about the strongly graceful trees the paper names. For a
 
 Class C from 14,000 nodes was not built. Theorem 6 was tested on samples. The corners of Theorem 3 at 19 to 60 nodes likewise. I read none of the cited proofs again.
 
-Run: `g++ -O2 -std=c++17` on each file; `lemma4 19 40`, `lemma4 19 24 full`, `mcheck 19 27`, `places 30 j 12` for j = 0 … 11 (about 15 minutes on 3 cores), `common_lm 8 21`, `builds t2 1 600`, `t3 1 1800`, `t3 2 600`, `t2i 1 300`, `t6opp 1 40`, `t6opp 2 100`, `t6same 1 100`, `damage 1 1000`.
+Run: `g++ -O2 -std=c++17` on each file; `lemma4 19 40`, `lemma4 19 24 full`, `mcheck 19 27`, `places 30 j 12` for j = 0 … 11 (about 35 minutes on 3 cores), `common_lm 8 21`, `builds t2 1 600`, `t3 1 1800`, `t3 2 600`, `t2i 1 300`, `t6opp 1 40`, `t6opp 2 100`, `t6same 1 100`, `damage 1 1000`.
