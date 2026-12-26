@@ -48,7 +48,7 @@ T as in README §43.1: at least 19 nodes; the smaller entry at most 4; if it is 
 
 **The jump, second program.** The word is u M₁ M₂ v. M₁ lies lowest, u and v share one layer, M₂ lies highest. M₁ and M₂ are only asked for pairs of T with entries at most 5. The program reads letters at the two ends of the word and around the jump, and nothing else. With fewer letters read or a smaller core, branches stay open (12 at 10 letters).
 
-**No impossible promised pair can be small.** The Cut statement starts at 50 nodes, the corollary at A ≥ 52, so a complete search cannot reach either. What it shows is how the bounds would fail lower down: at 14 nodes, 2 2 2 1 2 with (2, 4) is impossible and not excluded. At that size all 23 pairs with q = p + 2 and three free places outside on each side are met.
+**No impossible promised pair can be small.** The Cut statement starts at 50 nodes, the corollary at A ≥ 52, so a complete search cannot reach either. What it shows is how the bounds would fail lower down: at 14 nodes, 2 2 2 2 1 with (2, 4) is impossible and not excluded. At that size all 23 pairs with q = p + 2 and three free places outside on each side are met.
 
 ## 4. My own lead: the corollary holds from 16 on
 
