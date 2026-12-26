@@ -1,0 +1,15 @@
+# Brief: referee A on Statement T, all class K lobsters (26 Dec 2026)
+
+**Target** (`notes/target.md`): A; lobsters with at most 3 edges per node.
+
+**What is claimed** (`src/lobster/ANYLETTERS.md`, ledger row 291; one writer, not refereed): every word of class K (letters 0, 1, 2 = bare spine node, with a leaf, with a leg of 2 nodes; no 000) with n at least 19 nodes has an α-labelling with its spine ends on places (p, q) whenever min(p, q) is at most 4, except min = 0 with max at most 4, unless the parity rule excludes the pair; the same counted from the top. Argument: induction, taking a block off both ends (at most 16 nodes, 39 states, plus 530 listed blocks of 17 to 19) or cutting a piece of at most 19 nodes off one end; base 19 to 37 nodes by computation.
+
+**Missing step.** An independent attack. The writer names where to look: (1) the step logic in `core.cpp` and `far.cpp` has one program; `build.cpp` samples its conclusion, not the exhaustion; (2) section 3, "Why 46 is enough"; (3) the writer found and fixed three errors of its own (promised places that might not exist on a short side; prefixes of 17 to 20 nodes missing from the parity sweep; rests above 46 nodes treated as free of parity): look for a fourth; (4) `witness.cpp` did not finish.
+
+**Task.** Write your own program for the induction step from the text alone, before opening the writer's code: for every way a word of class K can begin and end, and every pair in T, is there a block or cut whose rest is a shorter class K word with a pair in T that parity does not exclude? Compare its exhaustion with the writer's. Check the induction is well founded (the rest has at least 19 nodes or is in the base; the rest's pair really lies in T, including when a side is short). Check the parity rule used is the one of `notes/proofs/lobster_tails_26dec.md` §2 and that excluded pairs are impossible. Test against known facts: the Brinkmann family (4k+3 nodes, k odd legs) has no α-labelling; the tail theorem (README §43) must be a consequence where the two overlap, and any pair T promises that the tail tables call impossible is a counterexample. Hunt for a counterexample directly at 38 to 60 nodes on adversarial words (long runs of 1, of 2 0, of 0 0 1, mixed) with a solver of your own.
+
+**Ends when:** verdict stands / stands with repairs (list the lines) / fails (smallest counterexample or the uncovered case). Write `tools/meet/referee/anyletters_A.md`.
+
+**Prior hits.** Own: `tools/meet/referee/lobster_tails_A.md`, `lobster_tails_onB.md`, `src/lobster/SCAN.md`, `TAILS.md`; scratch store `lobster/` (tables; tree names and counters only, nothing personal; export SCRATCH_URL=https://scratch-production-8d75443a.up.railway.app). Literature: Brinkmann, Crevals, Mélot, Rylands, Steffen 2012 Thm 1.1; Luiz 2018 Thm 4.4 (existence); Kotzig 1973 Lemma 5 (cut). No statement with both ends on chosen places found (searches 25, 26 Dec).
+
+**Size.** One session, at most 2 helpers; a fifth for your own lead. Branch `claude/youthful-keller-1aenwz` only, pull before push; no binaries or raw logs committed. Report to the parent with send_message.
