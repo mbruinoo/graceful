@@ -8,7 +8,9 @@
 
 ![a tree with a long bare run, and the two exceptions](../../figures/allcat.png)
 
-**Conjecture H∞.** *Every caterpillar with at most 3 edges at every node and n ≥ 16 nodes: every node takes every place of its side in some α-labelling, except (i) and (ii).* It contains [Conjecture H](HALF.md). For paths: **Classical** (Cattell 2007). No novelty claim; no new literature search was made.
+**Conjecture H∞.** *Every caterpillar with at most 3 edges at every node and n ≥ 16 nodes: every node takes every place of its side in some α-labelling, except (i) and (ii).* It contains [Conjecture H](HALF.md). For paths: **Classical** (Cattell 2007).
+
+*Helm note, 26 Dec 2026, after referee A ([`allcat_A.md`](../../tools/meet/referee/allcat_A.md), ledger row 281: stands with repairs; 16 to 31 nodes reproduced by a second program).* Repairs: (1) for paths the Classical statement holds from 10 nodes on (as printed, Cattell's theorem misses the centres of the paths of 5 and 9 nodes; ledger rows 208, 218); (2) where this page says misses outside (i) and (ii) occur "at 14 nodes and below", read 15: at 15 nodes there is exactly one (inner path 10110011, its 7th inner node on place 3 of 0..6), so n ≥ 16 is sharp; (3) exception (i) is Classical (Anick 2016, Thm 3). No novelty claim; no new literature search was made.
 
 *Why (i) and (ii) are impossible.* (i) is the parity rule of A′-26, §2. (ii) Let the path have 2k + 1 nodes on the side of its ends and 2k on the other. Add up the sums 0, …, 4k − 1 of all edges: every inner node counts twice, each end once. This gives (place of one end) + (place of the other) = 2k. They are different nodes on one side, so neither is on k. ∎
 
