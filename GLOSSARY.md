@@ -160,10 +160,16 @@ A tree with a spine that every node can reach in at most 2 steps. A caterpillar 
 Take a [lobster](#lobster) whose spine nodes are bare, carry one leaf, or carry a leg of 2 nodes. The question is which
 numbers its two spine ends (green) can be given in an [α-labelling](#alpha-labelling). Each square of the lower picture is one
 pair of places. The green squares are promised at every size from 19 nodes, unless a count mod 2 forbids it
-([`src/lobster/ANYLETTERS.md`](src/lobster/ANYLETTERS.md); argued, not refereed). The upper picture shows why: the longest arcs use only
+([`src/lobster/ANYLETTERS.md`](src/lobster/ANYLETTERS.md); **Proved**). The upper picture shows why: the longest arcs use only
 the two ends of the spine, and what is left is a shorter lobster.
 
 ![one lobster, one step of the argument, and the pairs of places](figures/lobster_anyletters.png)
+
+The same question with one more thing a spine node may carry, a node with two leaves (right end of the top row below). These are
+all lobsters with at most 3 edges per node; three bare spine nodes in a row are left out. The statement and its exact status
+are in [`src/lobster/DEG3.md`](src/lobster/DEG3.md).
+
+![the four things a spine node may carry, and one step of the argument](figures/lobster_deg3.png)
 
 ## K-distant tree
 
