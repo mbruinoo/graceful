@@ -48,6 +48,8 @@ inline bool mayx(int m,const string&X,int i,const string&Y,int j){return m<START
 // ---- larger blocks
 struct Big{int p,q,a,b,s2;string pl;};struct Key{u64 x,y;bool operator==(const Key&o)const{return x==o.x&&y==o.y;}};struct KH{size_t operator()(const Key&k)const{return k.x*0x9E3779B97F4A7C15ull^(k.y*0xC2B2AE3D27D4EB4Full>>7);}};
 shared_mutex bm;unordered_map<Key,vector<Big>,KH> big;unordered_map<u64,int> bigx;atomic<long> nbig{0},asked{0},opened{0},excl{0},fullw{0},nodesv{0};atomic<int> deepest{0};mutex pm;set<string> dead;mutex dm;
+// ---- certificate (REC=file): every piece that closes a pair, for the second program (second.cpp)
+bool REC=false;mutex cm_;set<string> CERT;
 struct Tool{int t;int i,j;P m;const u64*e;const Ex*x;vector<Big> b;}; // t 0 block of the table, 1 cut, 2 larger block
 struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly from the left */ bool nextleft()const{int a=xn.back(),b=yn.back();return far&&Y.size()>=3?(a<=28||a<=b):a<=b;}
  mt19937 g;string X,Y;vector<int> xi,yi;vector<int> xn,yn;vector<Tool> pend;
@@ -55,12 +57,22 @@ struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly f
  // is (p,q) closed by tool t when the rest is M (bound shape or not)?
  bool serves(const Tool&t,int p,int q,bool top,const R*r){if(t.t==0){u64 z=t.e[p*J+q];return z&(r?r->st:In[(s+t.i+t.j)&1]);}if(t.t==2){for(auto&b:t.b)if(b.p==p&&b.q==q){int sd=b.s2;for(int h=0;h<2;h++){int a=b.a-!h,c=b.b-h;if(low(a,c)&&(sd||a!=c)&&!(r&&(r->ex[a]>>c&1)))return true;}}return false;}
   const Ex&x=*t.x;int z=q-x.G[s];u32 w=raw[x.off+p];int sd=(s+t.i)&1;for(int d=0;d<8&&d<x.B;d++)if((w>>(x.B-1-d)&1)&&z>=0&&inT(d,z)&&(sd||d!=z)&&!(r&&(top?(r->top>>d&1):(r->ex[d]>>z&1))))return true;return false;}
+ // the piece that serves (p,q) here, written to the certificate
+ void note(const Tool&t,int p,int q,bool top,const R*r){string o;string x=X.substr(0,t.i),y=Y.substr(0,t.j);int s2=(s+t.i+t.j)&1;
+  if(t.t==1){const Ex&x_=*t.x;int z=q-x_.G[s];u32 w=raw[x_.off+p];int sd=(s+t.i)&1;for(int d=0;d<8&&d<x_.B;d++)if((w>>(x_.B-1-d)&1)&&z>=0&&inT(d,z)&&(sd||d!=z)&&!(r&&(top?(r->top>>d&1):(r->ex[d]>>z&1)))){o="C "+x+" "+to_string(p)+" "+to_string(d);break;}}
+  else{int a=-1,b=-1;string pl;if(t.t==0){u64 z=t.e[p*J+q]&(r?r->st:In[s2]);if(!z)abort();int f=__builtin_ctzll(z);a=T.W[f][1];b=T.W[f][2];}
+   else for(auto&g_:t.b)if(a<0&&g_.p==p&&g_.q==q)for(int h=0;h<2;h++){int u=g_.a-!h,c=g_.b-h;if(low(u,c)&&(s2||u!=c)&&!(r&&(r->ex[u]>>c&1))){a=g_.a;b=g_.b;pl=g_.pl;break;}}
+   if(a<0)abort();o="B "+x+" "+y+" "+to_string(s)+" "+to_string(p)+" "+to_string(q)+" "+to_string(a)+" "+to_string(b)+pl;}
+  if(o.empty())abort();lock_guard<mutex> l(cm_);CERT.insert(o);}
+ void noteall(const Tool&t,const P&m){if(REC)for(size_t z=m._Find_first();z<m.size();z=m._Find_next(z))note(t,z/QN,z%QN,false,0);}
  void classes(P&pp){vector<int> mt;P c;for(size_t i=0;i<pend.size();i++){auto&t=pend[i];if((pend[i].m&pp).none())continue;int m=n?n-xn[t.i]-yn[t.j]:1000;if(m<START||(int)X.size()-t.i<3||(int)Y.size()-t.j<3)continue;mt.push_back(i);c|=t.m;}c&=pp;if(c.none())return;string rY(Y.rbegin(),Y.rend());int par=(s+1+X.size()+Y.size())&1;
+  vector<tuple<int,int,int,bool,const R*>> used;
   for(auto&md:mids[par]){if(c.none())return;string W=X+md.m+rY;int gm[2]={0,0},gw[2]={0,0};sides(W,0,gw);sides(md.m,X.size()&1,gm);int rd=gw[s]-gm[s];if(W.find("000")!=string::npos&&md.k==2)continue;const R*w=rest(W);int g[2]={0,0};sides(W,0,g);vector<const R*> rs;for(int i:mt)rs.push_back(rest(W.substr(pend[i].i,W.size()-pend[i].i-pend[i].j)));
-   for(size_t z=c._Find_first();z<c.size();z=c._Find_next(z)){int p=z/QN,q=z%QN;for(int top=0;top<2;top++){if(top&&((!n&&q>=30)?((g[s]-1-q)&1):((g[s]-1-q)&3)))continue;if(top&&q<5)continue;if(top&&(n||q<30)&&rd>q+1)continue; /* more nodes read on that side than q + 1: q is not the top place */if(w&&(top?(w->top>>p&1):(w->ex[p]>>q&1)))continue;bool ok=false;for(size_t i=0;i<mt.size()&&!ok;i++)if(pend[mt[i]].m[z]&&(!rs[i]||serves(pend[mt[i]],p,q,top,rs[i])))ok=true;if(!ok){c[z]=0;break;}}}}
+   for(size_t z=c._Find_first();z<c.size();z=c._Find_next(z)){int p=z/QN,q=z%QN;for(int top=0;top<2;top++){if(top&&((!n&&q>=30)?((g[s]-1-q)&1):((g[s]-1-q)&3)))continue;if(top&&q<5)continue;if(top&&(n||q<30)&&rd>q+1)continue; /* more nodes read on that side than q + 1: q is not the top place */if(w&&(top?(w->top>>p&1):(w->ex[p]>>q&1)))continue;bool ok=false;for(size_t i=0;i<mt.size()&&!ok;i++)if(pend[mt[i]].m[z]&&(!rs[i]||serves(pend[mt[i]],p,q,top,rs[i]))){ok=true;if(REC)used.push_back({(int)z,mt[i],0,(bool)top,rs[i]});}if(!ok){c[z]=0;break;}}}}
+  if(REC){P d;for(auto&[z,i,o,top,r]:used)if(c[z]){note(pend[i],z/QN,z%QN,top,r);d[z]=1;}P e=c&~d;/* w excluded in every class but the middle may be free: any tool */for(size_t z=e._Find_first();z<e.size();z=e._Find_next(z))for(int i:mt)if(pend[i].m[z]){note(pend[i],z/QN,z%QN,false,0);break;}}
   pp&=~c;}
  bool addbig(int i,int j,P&pp){Key k{Tabs::code(X.substr(0,i)),Tabs::code(Y.substr(0,j))};Tool t;t.t=2;t.i=i;t.j=j;t.e=0;t.x=0;{shared_lock<shared_mutex> l(bm);auto it=big.find(k);if(it==big.end())return false;for(auto&b:it->second)if(b.s2==((s+i+j)&1)&&b.p<5&&pp[ix(b.p,b.q)]&&closes(b.s2,b.a,b.b)){t.b.push_back(b);t.m[ix(b.p,b.q)]=1;}}if(t.b.empty())return false;add(t,pp);return true;}
- void add(Tool&t,P&pp){t.m&=pp;if(t.m.none())return;if(sure(t))pp&=~t.m;else pend.push_back(t);}
+ void add(Tool&t,P&pp){t.m&=pp;if(t.m.none())return;if(sure(t)){noteall(t,t.m);pp&=~t.m;}else pend.push_back(t);}
  void fresh(bool left,P&pp){int i=X.size(),j=Y.size();if(left){int z=xi.back();if(xn[i]<=max(T0,27)&&i&&(!n||n-xn[i]>=19)){const Ex*x=ex_(Tabs::code(X));if(x){Tool t;t.t=1;t.i=i;t.j=0;t.e=0;t.x=x;t.m=x->cut[s];if(!n||n-xn[i]>=23)t.m|=x->cut8[s]; /* from 23 nodes on each side has 8 nodes or more */add(t,pp);}}}
   for(int o=1;o<=(left?j:i);o++){int a=left?i:o,b=left?o:j,k=xn[a]+yn[b];if(n&&n-k<19)break;if(k<=KW){if(xi[a]<0||yi[b]<0)continue;int h=T.at[(size_t)xi[a]*T.N+yi[b]];if(h<0)continue;Tool t;t.t=0;t.i=a;t.j=b;t.e=T.R[h+s].data();t.x=0;t.m=HM[h+s];add(t,pp);}else if(k<=B)addbig(a,b,pp);if(pp.none())return;}}
  static vector<P> HM;
@@ -84,7 +96,7 @@ struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly f
     if(pp.none())return;}
   for(size_t z=pp._Find_first();z<pp.size();z=pp._Find_next(z)){int p=z/QN,q=z%QN;opened++;lock_guard<mutex> l(pm);printf("OPEN %d %s %d %d\n",n,w.c_str(),p,q);}}
  void go(P pp,int left){ // a letter was just added on that side (left -1: start)
-  size_t keep=pend.size();vector<Tool> save;if(left>=0){nodesv++;vector<Tool> old;old.swap(pend);save=old;for(auto&t:old){t.m&=pp;if(t.m.none())continue;if(sure(t))pp&=~t.m;else pend.push_back(t);}for(auto&t:pend)t.m&=pp;if(pp.any())fresh(left,pp);}
+  size_t keep=pend.size();vector<Tool> save;if(left>=0){nodesv++;vector<Tool> old;old.swap(pend);save=old;for(auto&t:old){t.m&=pp;if(t.m.none())continue;if(sure(t)){noteall(t,t.m);pp&=~t.m;}else pend.push_back(t);}for(auto&t:pend)t.m&=pp;if(pp.any())fresh(left,pp);}
   int r=n?n-xn.back()-yn.back():1000;
   if(pp.any()&&r>0)classes(pp);
   if(pp.any()&&r==0){full(pp);pp.reset();}
@@ -96,9 +108,9 @@ struct Run{int s,n;bool far=false; /* pairs with q>=12: cuts only, read mostly f
  size_t split=0;vector<pair<string,string>>*jobs=0;
  void init(int s_,int n_){s=s_;n=n_;X=Y="";xn=yn={0};xi=yi={-1};pend.clear();}
  // replay a prefix with all tools, then go on
- void from(P pp,const string&A,const string&C){init(s,n);size_t i=0,j=0;while(i<A.size()||j<C.size()){bool l=nextleft();char q=l?A[i++]:C[j++];string&S=l?X:Y;S+=q;(l?xn:yn).push_back((l?xn:yn).back()+1+q-'0');(l?xi:yi).push_back(T.id(S));if(i==A.size()&&j==C.size()){go(pp,l);return;}vector<Tool> old;old.swap(pend);for(auto&t:old){t.m&=pp;if(t.m.none())continue;if(sure(t))pp&=~t.m;else pend.push_back(t);}if(pp.any())fresh(l,pp);if(pp.none())return;}}
+ void from(P pp,const string&A,const string&C){init(s,n);size_t i=0,j=0;while(i<A.size()||j<C.size()){bool l=nextleft();char q=l?A[i++]:C[j++];string&S=l?X:Y;S+=q;(l?xn:yn).push_back((l?xn:yn).back()+1+q-'0');(l?xi:yi).push_back(T.id(S));if(i==A.size()&&j==C.size()){go(pp,l);return;}vector<Tool> old;old.swap(pend);for(auto&t:old){t.m&=pp;if(t.m.none())continue;if(sure(t)){noteall(t,t.m);pp&=~t.m;}else pend.push_back(t);}if(pp.any())fresh(l,pp);if(pp.none())return;}}
 };vector<P> Run::HM;
-int main(int c,char**v){int n=atoi(v[1]);KW=getenv("KW")?atoi(getenv("KW")):16;T.states(v[3]);T.load(v[2]);T0=atoi(v[5]);int th=atoi(v[7]);if(getenv("EFFORT"))EF=atol(getenv("EFFORT"));if(getenv("B"))B=atoi(getenv("B"));if(getenv("START"))START=atoi(getenv("START"));
+int main(int c,char**v){int n=atoi(v[1]);KW=getenv("KW")?atoi(getenv("KW")):16;T.states(v[3]);T.load(v[2]);T0=atoi(v[5]);int th=atoi(v[7]);REC=getenv("REC");if(getenv("EFFORT"))EF=atol(getenv("EFFORT"));if(getenv("B"))B=atoi(getenv("B"));if(getenv("START"))START=atoi(getenv("START"));
  for(size_t i=0;i<T.W.size();i++)if(closes(T.W[i][0],T.W[i][1],T.W[i][2]))In[T.W[i][0]]|=1ull<<i;
  T.exact(v[4],1,T0);
  for(int m=1;m<=T0;m++){ifstream f(string(v[4])+"/L"+to_string(m),ios::binary);if(!f)abort();u64 z;int A;vector<u32> r;while(f.read((char*)&z,8)){f.read((char*)&A,4);r.resize(A);f.read((char*)r.data(),4*A);string w;int L=(63-__builtin_clzll(z))/2;for(int i=L-1;i>=0;i--)w+=char('0'+(z>>(2*i)&3));int g[2]={0,0};sides(w,0,g);if(g[0]!=A)abort();Ex x;x.off=raw.size();x.n=m;x.A=A;x.B=g[(L-1)&1];x.G[0]=g[0];x.G[1]=g[1];raw.insert(raw.end(),r.begin(),r.end());while(r.size()<5){raw.push_back(0);r.push_back(0);}
@@ -115,5 +127,5 @@ int main(int c,char**v){int n=atoi(v[1]);KW=getenv("KW")?atoi(getenv("KW")):16;T
  auto save=[&]{if(nbig==nb0)return;shared_lock<shared_mutex> l(bm);FILE*f=fopen((string(v[6])+".tmp").c_str(),"w");for(auto&k:big){auto de=[](u64 z){string w;for(int i=(63-__builtin_clzll(z))/2-1;i>=0;i--)w+=char('0'+(z>>(2*i)&3));return w;};string x=de(k.first.x),y=de(k.first.y);for(auto&b:k.second)fprintf(f,"%s %s %d %d %d %d %d%s\n",x.c_str(),y.c_str(),(int)((b.s2+x.size()+y.size())&1),b.p,b.q,b.a,b.b,b.pl.c_str());}fclose(f);rename((string(v[6])+".tmp").c_str(),v[6]);};
  for(int gr=0;gr<2;gr++)for(int s=0;s<2;s++){P all;for(int p=0;p<5;p++)for(int q=1;q<(n?min(QN,(3*n)/4+1):32);q++)if(inT(p,q)&&(s||p!=q)&&!(q<5&&q<p)&&(q>=12)==(gr==1))all[ix(p,q)]=1;if(getenv("PAIR")){int s0,p0,q0;sscanf(getenv("PAIR"),"%d,%d,%d",&s0,&p0,&q0);all.reset();if(s0==s&&(q0>=12)==(gr==1))all[ix(p0,q0)]=1;}
   vector<pair<string,string>> js;Run a;a.far=gr;a.init(s,n);a.split=6;a.jobs=&js;a.go(all,-1);atomic<size_t> nx{0};vector<thread> ts;for(int t=0;t<th;t++)ts.emplace_back([&,t]{Run r;r.far=gr;r.g.seed(t+1);r.s=s;r.n=n;size_t i;while((i=nx++)<js.size()){r.s=s;r.n=n;r.from(all,js[i].first,js[i].second);if(i%512==0)save();if(i%128==0)fprintf(stderr,"%d s%d job %zu of %zu, nodes %ld, asked %ld, larger %ld, full %ld, open %ld\n",gr,s,i,js.size(),(long)nodesv,(long)asked,(long)nbig,(long)fullw,(long)opened);}});for(auto&t:ts)t.join();}
- save();
+ save();if(REC){ofstream f(getenv("REC"));for(auto&o:CERT)f<<o<<"\n";}
  printf("n=%d: readings %ld, deepest reading %d nodes, full words %ld, pairs excluded %ld, larger blocks %ld (new %ld), open %ld\n",n,(long)nodesv,(int)deepest,(long)fullw,(long)excl,(long)nbig,(long)nbig-nb0,(long)opened);}
