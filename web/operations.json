@@ -1,0 +1,640 @@
+{
+ "about": "A labelled tree is a list of edges (a, b); a, b are the numbers on the ends; n nodes use 0..n-1. A node is named by its number. 'alpha' means an alpha-labelling; k is its largest low number. In 'test', len(E) is the number of edges (n-1); names are those of src/ops/ops.py. See OPERATIONS.md.",
+ "operations": [
+  {
+   "id": "flip",
+   "name": "flip the numbers",
+   "literature_name": "complementary labelling",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [],
+    "params": []
+   },
+   "precondition": "E graceful.",
+   "test": "is_graceful(E)",
+   "output": "every number x becomes n-1-x; same tree; alpha stays alpha",
+   "source": "Rosa 1967; Hrnciar and Haviar 2001, Lemma 1, p. 134",
+   "status": "Classical",
+   "function": "src/ops/ops.py:flip",
+   "picture": "figures/ops_flip.png"
+  },
+  {
+   "id": "flip_sides",
+   "name": "flip within each side",
+   "literature_name": "inverse labelling of an alpha-labelling",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "alpha"
+     }
+    ],
+    "nodes": [],
+    "params": []
+   },
+   "precondition": "E an alpha-labelling.",
+   "test": "is_alpha(E)",
+   "output": "low number x becomes k-x, high number y becomes n+k-y (k the largest low number); edge length d becomes n-d",
+   "source": "Chen, Lu, Yeh 1997, Lemma 1, p. 339",
+   "status": "Classical",
+   "function": "src/ops/ops.py:flip_sides",
+   "picture": "figures/ops_flip_sides.png"
+  },
+  {
+   "id": "leaf_at_end",
+   "name": "add a leaf at 0 or at the largest number",
+   "literature_name": "leaf extension, sprouting",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "v",
+      "needs": "numbered 0 or n-1"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "E graceful and v is numbered 0 or n-1.",
+   "test": "is_graceful(E) and v in (0, len(E))",
+   "output": "v = 0: new node n joined to 0. v = n-1: all numbers go up by 1 and new node 0 is joined to v",
+   "source": "Hrnciar and Haviar 2001, p. 134; README section 2, Lemma 6",
+   "status": "Classical",
+   "function": "src/ops/ops.py:leaf_at_end",
+   "picture": "figures/ops_leaf_at_end.png"
+  },
+  {
+   "id": "leaves_at_gap",
+   "name": "add any number of leaves on the two end nodes",
+   "literature_name": "Lemma 3 of Chen, Lu and Yeh",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "alpha"
+     }
+    ],
+    "nodes": [],
+    "params": [
+     "l = leaves on node 0",
+     "m = leaves on node k+1"
+    ]
+   },
+   "precondition": "E an alpha-labelling with at least one edge; k its largest low number.",
+   "test": "is_alpha(E) and len(E) >= 1",
+   "output": "l leaves on the node numbered 0 and m leaves on the node numbered k+1; result is alpha",
+   "source": "Chen, Lu, Yeh 1997, Lemma 3, p. 340",
+   "status": "Classical",
+   "function": "src/ops/ops.py:leaves_at_gap",
+   "picture": "figures/ops_leaves_at_gap.png"
+  },
+  {
+   "id": "insert_leaf",
+   "name": "open a gap and hang a leaf in it",
+   "literature_name": "leaf extension; sorted-gap insert",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "v",
+      "needs": "at distance n-c from the new slot, c the number of edges over the gap"
+     }
+    ],
+    "params": [
+     "g = gap, 0..n"
+    ]
+   },
+   "precondition": "E graceful; the c edges over gap g are exactly the c longest; after numbers >= g go up by one, v is at distance n-c from g.",
+   "test": "is_graceful(E) and 0 <= g <= len(E)+1 and 0 <= v <= len(E) and (lambda n, over: over == list(range(n-len(over), n)) and abs(v+(v >= g)-g) == n-len(over))(len(E)+1, sorted(abs(a-b) for a, b in E if min(a, b) < g <= max(a, b)))",
+   "output": "new node numbered g joined to v; numbers >= g go up by one",
+   "source": "README section 24, T2; Younso, hexagon 2612.01478v1, p. 4",
+   "status": "Proved",
+   "function": "src/ops/ops.py:insert_leaf",
+   "picture": "figures/ops_insert_leaf.png"
+  },
+  {
+   "id": "remove_leaf",
+   "name": "delete a leaf and close its gap",
+   "literature_name": "peel; clean cut",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "x",
+      "needs": "a leaf"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "E graceful, x a leaf with edge length d; every longer edge passes over x and no shorter edge does.",
+   "test": "is_graceful(E) and len(nbrs(E, x)) == 1 and (lambda d: all((abs(a-b) > d) == (min(a, b) < x < max(a, b)) for a, b in E if x not in (a, b)))(abs(x-nbrs(E, x)[0]))",
+   "output": "x removed; numbers above x go down by one",
+   "source": "README section 24, T1; section 9, Lemma 8",
+   "status": "Proved",
+   "function": "src/ops/ops.py:remove_leaf",
+   "picture": "figures/ops_remove_leaf.png"
+  },
+  {
+   "id": "clone",
+   "name": "copy a set of leaves",
+   "literature_name": "sibling lemma, clone lemma",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "D",
+      "needs": "a clean set of leaves"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "E graceful, D a set of leaves; every edge has as many nodes of D under it as D has edges shorter than it.",
+   "test": "is_graceful(E) and len(E) >= 2 and len(D) > 0 and all(len(nbrs(E, p)) == 1 for p in D) and all(sum(min(e) < p < max(e) for p in D) == sum(abs(p-nbrs(E, p)[0]) < abs(e[0]-e[1]) for p in D) for e in E)",
+   "output": "each leaf of D gets a copy beside it on the same node, on the side away from that node; D stays clean, so it can be repeated",
+   "source": "README sections 28 and 29",
+   "status": "Proved",
+   "function": "src/ops/ops.py:clone",
+   "picture": "figures/ops_clone.png"
+  },
+  {
+   "id": "remove_two",
+   "name": "delete two leaves together",
+   "literature_name": "two-leaf rule",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "x1",
+      "needs": "a leaf"
+     },
+     {
+      "arg": "x2",
+      "needs": "another leaf"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "d1 < d2 the two leaf-edge lengths; count for every other edge how many of x1, x2 are under it: 0 below d1, 2 above d2, and between them the counts in order of length are made of the blocks 1 and 02.",
+   "test": "is_graceful(E) and len(E) >= 2 and x1 != x2 and len(nbrs(E, x1)) == 1 and len(nbrs(E, x2)) == 1 and (lambda d1, d2, k: all(k[v] == 0 for v in k if v < d1) and all(k[v] == 2 for v in k if v > d2) and re.fullmatch('(1|02)*', ''.join(str(k[v]) for v in range(d1+1, d2))) is not None)(*sorted(abs(x-nbrs(E, x)[0]) for x in (x1, x2)), {abs(a-b): (min(a, b) < x1 < max(a, b)) + (min(a, b) < x2 < max(a, b)) for a, b in E if x1 not in (a, b) and x2 not in (a, b)})",
+   "output": "both leaves removed, both gaps closed",
+   "source": "README section 24, T4",
+   "status": "Proved",
+   "function": "src/ops/ops.py:remove_two",
+   "picture": "figures/ops_remove_two.png"
+  },
+  {
+   "id": "jump",
+   "name": "move one edge to another place of the same length",
+   "literature_name": "jump; slide when it moves one step",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [],
+    "params": [
+     "old = edge",
+     "new = place"
+    ]
+   },
+   "precondition": "E graceful; new has the length of old and the result is a tree.",
+   "test": "is_graceful(E) and tuple(sorted(old)) in norm(E) and abs(new[0]-new[1]) == abs(old[0]-old[1]) and min(new) >= 0 and max(new) <= len(E) and is_tree([e for e in norm(E) if e != tuple(sorted(old))] + [tuple(sorted(new))])",
+   "output": "the edge is replaced; the tree usually changes",
+   "source": "README section 2, Lemma 1",
+   "status": "Proved",
+   "function": "src/ops/ops.py:jump",
+   "picture": "figures/ops_jump.png"
+  },
+  {
+   "id": "transfer",
+   "name": "re-hang one or two branches",
+   "literature_name": "transfer; component moving",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "u",
+      "needs": "node the branches hang on"
+     },
+     {
+      "arg": "v",
+      "needs": "node they move to, not in a moved branch"
+     }
+    ],
+    "params": [
+     "moved = one or two neighbours of u"
+    ]
+   },
+   "precondition": "two branches at u1, u2: u1 + u2 = u + v. One branch at u1: 2*u1 = u + v.",
+   "test": "is_graceful(E) and len(moved) in (1, 2) and len(set(moved)) == len(moved) and u != v and all(c in nbrs(E, u) for c in moved) and not any(v in branch(E, c, u) for c in moved) and (sum(moved) if len(moved) == 2 else 2*moved[0]) == u + v",
+   "output": "edges u-c replaced by v-c; the set of edge lengths is unchanged",
+   "source": "Hrnciar and Haviar 2001, Lemma 3, pp. 134-135; Mishra and Panigrahi 2006, Lemma 1.6, p. 133",
+   "status": "Classical",
+   "function": "src/ops/ops.py:transfer",
+   "picture": "figures/ops_transfer.png"
+  },
+  {
+   "id": "two_bracket_step",
+   "name": "give the node numbered 0 one more neighbour",
+   "literature_name": "two-bracket step",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "0",
+      "needs": "the node numbered 0 is not joined to every other node"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "E graceful and not a star centred on 0.",
+   "test": "is_graceful(E) and len(nbrs(E, 0)) < len(E)",
+   "output": "at most two edges move; lengths unchanged; node 0 gains at least one neighbour",
+   "source": "README section 33",
+   "status": "Proved",
+   "function": "src/ops/ops.py:two_bracket_step",
+   "picture": "figures/ops_two_bracket_step.png"
+  },
+  {
+   "id": "loop_move",
+   "name": "join a closed set of nodes straight to node 0",
+   "literature_name": "loop move",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "Z",
+      "needs": "set of nodes other than 0"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "E graceful; the lengths of the edges from the nodes of Z towards 0 are exactly the numbers in Z.",
+   "test": "is_graceful(E) and len(Z) > 0 and 0 not in Z and {abs(z-depths(E, 0)[0][z]) for z in Z} == set(Z)",
+   "output": "every z in Z is re-hung on node 0",
+   "source": "README section 30",
+   "status": "Proved",
+   "function": "src/ops/ops.py:loop_move",
+   "picture": "figures/ops_loop_move.png"
+  },
+  {
+   "id": "gap_split",
+   "name": "split a node into two",
+   "literature_name": "gap split",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "y",
+      "needs": "any node"
+     }
+    ],
+    "params": [
+     "g = gap",
+     "moved = neighbours of y handed to the new node"
+    ]
+   },
+   "precondition": "No condition is known in advance: build the result and test it.",
+   "test": "not isinstance(gap_split(E, g, y, moved), str)",
+   "output": "new node g joined to y, the chosen edges of y now start at the new node",
+   "source": "README section 10",
+   "status": "no claim (try, then test)",
+   "function": "src/ops/ops.py:gap_split",
+   "picture": "figures/ops_gap_split.png"
+  },
+  {
+   "id": "subdivide",
+   "name": "put a node in the middle of every edge",
+   "literature_name": "subdivision graph",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [],
+    "params": []
+   },
+   "precondition": "E graceful with at least one edge.",
+   "test": "is_graceful(E) and len(E) >= 1",
+   "output": "2n-1 nodes; the node numbered n-1 gets 2n-2, a node x at even distance from it gets 2x, at odd distance 2n-3-2x",
+   "source": "Burzio and Ferrarese 1998, Theorem 3, p. 279",
+   "status": "Classical",
+   "function": "src/ops/ops.py:subdivide",
+   "picture": "figures/ops_subdivide.png"
+  },
+  {
+   "id": "double",
+   "name": "double the tree",
+   "literature_name": "strongly graceful tree over a contree",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [],
+    "params": [
+     "choice = 0 or 1 for every edge"
+    ]
+   },
+   "precondition": "E graceful.",
+   "test": "is_graceful(E) and len(choice) == len(E)",
+   "output": "node f becomes the pair (2f, 2n-1-2f) joined by an edge; each old edge is hung on the same member of both pairs",
+   "source": "Broersma and Hoede 1999, Theorem 3, p. 185",
+   "status": "Classical",
+   "function": "src/ops/ops.py:double",
+   "picture": "figures/ops_double.png"
+  },
+  {
+   "id": "join",
+   "name": "join two trees by one new edge",
+   "literature_name": "joining rule; Construction J; tucking into the gap",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "A",
+      "needs": "alpha"
+     },
+     {
+      "arg": "B",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "x",
+      "needs": "any node of A"
+     },
+     {
+      "arg": "y",
+      "needs": "x+b-s if x <= k, else x-s (b nodes in B, s = k+1)"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "A alpha with s low numbers, B graceful on b nodes, y = x+b-s for x on the low side and x-s on the high side.",
+   "test": "is_alpha(A) and is_graceful(B) and y == (x+len(B)+1-(boundary(A)+1) if x <= boundary(A) else x-(boundary(A)+1))",
+   "output": "low numbers of A kept, high ones raised by b, B raised by s, edge x-y of length b; alpha if B is alpha and x, y are on different sides (low/high)",
+   "source": "Kotzig 1973, Lemma 5, p. 273; Chen, Lu, Yeh 1997, Theorem 1, p. 340",
+   "status": "Classical",
+   "function": "src/ops/ops.py:join",
+   "picture": "figures/ops_join.png"
+  },
+  {
+   "id": "glue",
+   "name": "glue two trees at one node",
+   "literature_name": "identification; gluing",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "A",
+      "needs": "alpha"
+     },
+     {
+      "arg": "B",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "u",
+      "needs": "numbered 0, k, k+1 or n-1 in A"
+     },
+     {
+      "arg": "v",
+      "needs": "numbered 0 or the largest number in B"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "A alpha and u an end of one of its two sides; B graceful and v on 0 or on the largest number.",
+   "test": "is_alpha(A) and is_graceful(B) and u in (0, boundary(A), boundary(A)+1, len(A)) and v in (0, len(B))",
+   "output": "u and v become one node; alpha if B is alpha",
+   "source": "Huang, Kotzig, Rosa 1982, Lemma 2.1, p. 32",
+   "status": "Classical",
+   "function": "src/ops/ops.py:glue",
+   "picture": "figures/ops_glue.png"
+  },
+  {
+   "id": "copies",
+   "name": "a copy of one tree at every node of another",
+   "literature_name": "rooted product",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "H",
+      "needs": "graceful"
+     },
+     {
+      "arg": "G",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "r",
+      "needs": "any node of G, the same in every copy"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "H and G graceful.",
+   "test": "is_graceful(H) and is_graceful(G) and 0 <= r <= len(G)",
+   "output": "h*g nodes: copy i of G sits on node i of H; an edge of H of length d gets length g*d",
+   "source": "Stanton and Zarnke 1973, as Theorem 1 of Koh, Rogers, Tan 1980, p. 280",
+   "status": "Classical",
+   "function": "src/ops/ops.py:copies",
+   "picture": "figures/ops_copies.png"
+  },
+  {
+   "id": "two_copies",
+   "name": "two copies of one tree joined at any node",
+   "literature_name": "Construction K",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "G",
+      "needs": "graceful"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "v",
+      "needs": "any node"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "G graceful.",
+   "test": "is_graceful(G) and 0 <= v <= len(G)",
+   "output": "an alpha-labelling on 2n nodes",
+   "source": "Chen, Lu, Yeh 1997, Theorem 3, pp. 341-342",
+   "status": "Classical",
+   "function": "src/ops/ops.py:two_copies",
+   "picture": "figures/ops_two_copies.png"
+  },
+  {
+   "id": "stack",
+   "name": "stack several trees and join them",
+   "literature_name": "Stacking Lemma",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "pieces",
+      "needs": "alpha"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "cuts",
+      "needs": "the two end nodes of each new edge and its level"
+     }
+    ],
+    "params": [
+     "order = the pieces from low to high"
+    ]
+   },
+   "precondition": "one equation per new edge: depth of the lower end + nodes of its side in the pieces up to the level = place of the upper end + nodes of the other side above the level (README pointer in source).",
+   "test": "not isinstance(stack(pieces, order, cuts), str)",
+   "output": "one alpha-labelling of the joined tree",
+   "source": "notes/proofs/inner_25dec.md section 2",
+   "status": "Proved",
+   "function": "src/ops/ops.py:stack",
+   "picture": "figures/ops_stack.png"
+  },
+  {
+   "id": "twin_path2",
+   "name": "two copies joined by a path of 2 edges",
+   "literature_name": "T_v^{+2}",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "alpha"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "v",
+      "needs": "numbered k-x"
+     }
+    ],
+    "params": [
+     "x"
+    ]
+   },
+   "precondition": "E alpha, 0 <= x <= k, and the numbers k+1..k+x are leaves on the node numbered k.",
+   "test": "is_alpha(E) and 0 <= x <= boundary(E) and all(nbrs(E, boundary(E)+i) == [boundary(E)] for i in range(1, x+1))",
+   "output": "an alpha-labelling on 2n+1 nodes",
+   "source": "Barrientos and Minion 2019, Theorem 3.2, pp. 209-211 (middle number misprinted there)",
+   "status": "Classical",
+   "function": "src/ops/ops.py:twin_path2",
+   "picture": "figures/ops_twin_path2.png"
+  },
+  {
+   "id": "twin_path4",
+   "name": "two copies joined by a path of 4 edges",
+   "literature_name": "T_v^{+4}",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "E",
+      "needs": "alpha"
+     }
+    ],
+    "nodes": [
+     {
+      "arg": "v",
+      "needs": "numbered k-1"
+     }
+    ],
+    "params": []
+   },
+   "precondition": "E alpha with at least 3 edges and k >= 1.",
+   "test": "is_alpha(E) and boundary(E) >= 1 and len(E) >= 3",
+   "output": "an alpha-labelling on 2n+3 nodes",
+   "source": "Barrientos and Minion 2019, Proposition 1, p. 211",
+   "status": "Classical",
+   "function": "src/ops/ops.py:twin_path4",
+   "picture": "figures/ops_twin_path2.png"
+  },
+  {
+   "id": "leaves_everywhere",
+   "name": "leaves on every node",
+   "literature_name": "Corollary 1.3 of Lapierre and McGuinness",
+   "inputs": {
+    "trees": [
+     {
+      "arg": "H",
+      "needs": "alpha"
+     }
+    ],
+    "nodes": [],
+    "params": [
+     "count = leaves wanted on each node"
+    ]
+   },
+   "precondition": "H alpha, low side not larger than high side; node k gets at least one leaf, every other node a positive even number; the low side gets at least twice the size of the high side in all.",
+   "test": "is_alpha(H) and boundary(H)+1 <= len(H)-boundary(H) and count[boundary(H)] >= 1 and all(count[a] >= 2 and count[a] % 2 == 0 for a in range(len(H)+1) if a != boundary(H)) and sum(count[:boundary(H)+1]) >= 2*(len(H)-boundary(H))",
+   "output": "graceful; low numbers of H kept, high ones raised by the number of leaves; the leaf numbers are found here by search",
+   "source": "Lapierre and McGuinness 2015, Corollary 1.3, p. 315",
+   "status": "Classical",
+   "function": "src/ops/ops.py:leaves_everywhere",
+   "picture": "figures/ops_leaves_everywhere.png"
+  }
+ ]
+}

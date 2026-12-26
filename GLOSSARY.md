@@ -26,7 +26,7 @@ search from the definition, and the script checks the property it shows. What **
 [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Insertion in a tail](#insertion-in-a-tail) ·
 [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
 [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) ·
-[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side) · [Doubling](#doubling)
+[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -45,7 +45,9 @@ search from the definition, and the script checks the property it shows. What **
 [Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
 [Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
 [Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
-[Slide statement](#slide-statement) · [Middle statement](#middle-statement) · [Status words](#status-words)
+[Slide statement](#slide-statement) · [Middle statement](#middle-statement) · [Alpha for lobsters with at most 3 edges per node](#alpha-for-lobsters-with-at-most-3-edges-per-node) · [Doubling](#doubling) · [Flip](#flip) · [Leaf at 0](#leaf-at-0) ·
+[Leaves at the gap](#leaves-at-the-gap) · [Subdivision](#subdivision) · [Glue at a node](#glue-at-a-node) · [Copies at every node](#copies-at-every-node) · [Two copies joined](#two-copies-joined) · [Stacking](#stacking) ·
+[Two copies joined by a path](#two-copies-joined-by-a-path) · [Leaves on every node](#leaves-on-every-node) · [Status words](#status-words)
 
 <!-- end of contents -->
 
@@ -528,7 +530,8 @@ it does so only for whole loops. **Proved** (README §30). Older words: *fold*, 
 ## Transfer
 
 Move two leaves a and b from one node u to another node w. This keeps the line graceful when the slots of a and b add up
-to the slots of u and w (README §31; from Hrnčiar and Haviar 2001, **Classical**).
+to the slots of u and w (README §31; from Hrnčiar and Haviar 2001, **Classical**). The same sum rule moves whole branches
+([operations page](OPERATIONS.md#re-hang-one-or-two-branches)).
 
 ![a transfer](figures/gloss_transfer.png)
 
@@ -1438,6 +1441,66 @@ ones, and the two numbers of a pair always add up to the largest number (Broersm
 [sides](#side) and every node can be given every number its side allows, the same is true of the large one: [note](notes/new_trees_from_placement_26dec.md), §9, not refereed yet: **Conjecture**.
 
 ![a path of 4 nodes, a tree of 8 nodes over it, and its linear diagram](figures/doubling.png)
+
+## Flip
+
+Replace every number x by n − 1 − x. Lengths do not change. **Classical** ([operations page](OPERATIONS.md#flip-the-numbers)).
+
+![flip](figures/ops_flip.png)
+
+## Leaf at 0
+
+A new leaf on the node numbered 0 gets the next number, n; its edge is the new longest one. **Classical** ([operations page](OPERATIONS.md#add-a-leaf-at-0-or-at-the-largest-number)).
+
+![leaf at 0](figures/ops_leaf_at_end.png)
+
+## Leaves at the gap
+
+In an α-labelling, any number of leaves can be added on node 0 and on the first node above the gap. **Classical** (Chen, Lu and Yeh 1997).
+
+![leaves at the gap](figures/ops_leaves_at_gap.png)
+
+## Subdivision
+
+A new node in the middle of every edge. A graceful tree stays graceful. **Classical** (Burzio and Ferrarese 1998).
+
+![subdivision](figures/ops_subdivide.png)
+
+## Glue at a node
+
+Two trees become one by making a node of each into a single node. **Classical** (Huang, Kotzig and Rosa 1982); the conditions are on the [operations page](OPERATIONS.md#glue-two-trees-at-one-node).
+
+![glue at a node](figures/ops_glue.png)
+
+## Copies at every node
+
+A copy of one graceful tree hung at every node of another. **Classical** (Stanton and Zarnke 1973).
+
+![copies at every node](figures/ops_copies.png)
+
+## Two copies joined
+
+Two copies of one graceful tree, joined by an edge between the two copies of any node, have an α-labelling. **Classical** (Chen, Lu and Yeh 1997).
+
+![two copies joined](figures/ops_two_copies.png)
+
+## Stacking
+
+Several α-labelled pieces put on top of each other and joined by one edge fewer than there are pieces; each new edge has one equation to satisfy. **Proved** ([operations page](OPERATIONS.md#stack-several-trees-and-join-them)).
+
+![stacking](figures/ops_stack.png)
+
+## Two copies joined by a path
+
+Two copies of an α-labelled tree joined by a short path between the copies of a node on a suitable number. **Classical** (Barrientos and Minion 2019).
+
+![two copies joined by a path](figures/ops_twin_path2.png)
+
+## Leaves on every node
+
+Leaves added to every node of an α-labelled tree at once, under counting conditions. **Classical** (Lapierre and McGuinness 2015).
+
+![leaves on every node](figures/ops_leaves_everywhere.png)
 
 ## Status words
 
