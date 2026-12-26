@@ -6487,3 +6487,37 @@ Barrientos and Minion 2019, 2020. No claim that either theorem is new. Neither i
 **Open here.** Bare tails: the rule of [`src/catpos/TAIL.md`](src/catpos/TAIL.md) (insertion in a tail; tested,
 not refereed, row 231). **Observation:** with exactly one bare spine node on the other side every node still
 takes every place at 16 ≤ n ≤ 26 (reader B's search, `notes/proofs/check_sameside`).
+
+## 43. Lobsters: the two spine ends of a long tail
+
+**Theorem (Proved, computer-assisted; 26 Dec 2026).** Take a lobster whose spine, read from one end, has at most 3
+steps of any kind, then at least 4 steps "bare, with a leg of 2 nodes, bare, with a leg, …", then again at most 3
+steps of any kind; a step is a spine node that is bare, or has one leaf, or has one leg of 2 nodes; no three bare
+spine nodes follow each other. Let it have n ≥ 19 nodes. Ask for the first spine node on place p of its side and the
+last on place q of its side, where one of p, q is at most 2 from an end of its side, and p, q are not both below 4
+and not both within 4 of the top. Then some α-labelling does it, unless the count mod 2 with forcing excludes the
+pair; an excluded pair is impossible.
+
+![the same block of 8 arcs used once, then twice](figures/lobster_tail_repeat.png)
+
+Proof: [`notes/proofs/lobster_tails_26dec.md`](notes/proofs/lobster_tails_26dec.md) (reader B; check in
+`notes/proofs/check_lobster_tails/`, about a minute). Three parts: a cut (Kotzig 1973, Lemma 5, **Classical**) when
+the far place is at least 12; for far places 4 to 11 one labelling with a repeatable block of 8 arcs, pasted to give
+n, n + 8, n + 16, …; the sizes 19 to 72 by computation. First writer [`src/lobster/TAILS.md`](src/lobster/TAILS.md);
+referee A [`tools/meet/referee/lobster_tails_A.md`](tools/meet/referee/lobster_tails_A.md) (stands with repairs);
+referee on the clean proof [`tools/meet/referee/lobster_tails_onB.md`](tools/meet/referee/lobster_tails_onB.md)
+(stands, one wording repair, made). Three separate programs agree on the tables: 1,025,193 pairs at 19 to 72 nodes;
+119,552 pairs at 73 to 80 nodes (119,549 by a block, three by a cut); 199,180 cuts at 47 to 54 nodes. Ledger rows
+282, 287, 289, 290. The count mod 2 is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen 2012
+(**Classical**), here with forcing. No statement of this kind for lobsters was found in our searches of 25 and 26
+Dec 2026 ([`notes/literature_inner_25dec.md`](notes/literature_inner_25dec.md)); no claim that it is new beyond
+that. Not in Lean.
+
+**Observation with a hand step (one program, one reader, not refereed).** For n ≥ 47 the first condition may be
+replaced by: p and q differ by at least 14 (§7 of the proof file; base 427,401 pairs at 47 to 64 nodes).
+
+![which pairs of places are settled, for one tail of 51 nodes](figures/lobster_tail_pairs.png)
+
+**Observation (one program; row 288).** With blocks of 16 nodes a set of 38 states can be kept for ever whatever
+steps the spine has (no three bare in a row): the middle of every long lobster of this kind can be built without
+getting stuck. Not yet a statement about whole lobsters (closing and starting steps open).

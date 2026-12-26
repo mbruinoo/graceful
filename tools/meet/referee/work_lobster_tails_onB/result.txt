@@ -1,0 +1,22 @@
+largest difference of the sides, all sizes: words without 000: 3  words with 000: 2
+pairs 19-46 all q, 47-72 q<=11: 1025193
+pairs 73-80 q<=11: 119552
+Lemma 1, 19-80 nodes: pairs 2413371, against part 1: 0, part 2: 0, part 3: 0; excluded set free at q = G-1: 214; excluded 9368
+turning, 19-26 nodes: pairs 325098, bad 0
+good cuts, 47-54: pairs 199180, none: 0; lengthened 258956, false 0
+the three pairs: 79 1002020202 19 60 [(9, True, True, True), (10, True, True, True), (11, True, True, True)]
+labellings, states, with a finished step inside: [311093, 14724884, 3359697] 
+least K at the marked t {1: 252709, 2: 57287, 3: 1096, 4: 1} 
+spare steps above 2K at t+8 {10: 681, 11: 123, 12: 27873, 13: 13472, 14: 181145, 15: 33402, 16: 29998, 17: 21994, 18: 1915, 19: 282, 20: 201, 21: 6, 22: 1} 
+least unfinished steps at t+8 (per part) {16: 201783}
+equal states, two labellings: pasted 6400957 (other word than the first: 727810), not an alpha-labelling 0, a spine end moved 0, a spine end unfinished in one only 59401; Lemma II: 11596278 earlier states compared, changed 0; with another K at the earlier sum the state is lost 1466 times
+only item 1 other places taken above the lowest empty one differs: pasted 1255588, alpha-labelling with the ends kept 0, with an end moved 0, first and last letter fitting (item three only) 0, alpha = beta in the first 0, of these good 0
+only item 2 t - alpha - beta differs: pasted 1300594, alpha-labelling with the ends kept 1300594, with an end moved 0, first and last letter fitting (item three only) 0, alpha = beta in the first 0, of these good 0
+only item 3 letters and sides differs: pasted 3099546, alpha-labelling with the ends kept 708763, with an end moved 0, first and last letter fitting (item three only) 708763, alpha = beta in the first 765686, of these good 708763
+only item 4 which nodes are placed differs: pasted 3034518, alpha-labelling with the ends kept 7218, with an end moved 11, first and last letter fitting (item three only) 0, alpha = beta in the first 0, of these good 0
+only item 4 their places differs: pasted 7202658, alpha-labelling with the ends kept 96365, with an end moved 367, first and last letter fitting (item three only) 0, alpha = beta in the first 0, of these good 0
+only item five fails, exactly twice K steps: pasted 408145, still an alpha-labelling 408145
+only item five fails, fewer than twice K steps: pasted 0, still an alpha-labelling 0
+only 'steps alternate' fails in the second: pasted 412871, still an alpha-labelling (of a word that is no longer the lengthened one) 412871
+one K = 4 for all: labellings 119549, states at t and t+8 equal 119549
+one K = 4 for all: labellings 191544, states at t and t+8 equal 191544
