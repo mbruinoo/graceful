@@ -81,6 +81,7 @@ The larger blocks for parity are listed with their places in [`larger_parity.lst
 
 * [`build.cpp`](anyletters/build.cpp) shares no code with the others. For a given word it builds a labelling for **every** pair of T by the two tools, with its own search for the pieces and its own parity rule, and tests it from the definition. 73 random words of 39 to 140 nodes (an eighth of the pairs) and 81 words of the bound shapes of 39 to 140 nodes (all pairs): 49,137 labellings built, **none missing**; 7,606 pairs excluded.
 * [`recheck.cpp`](anyletters/recheck.cpp), also separate: every "possible" entry of the exact tables is derived again, by joining smaller entries or by a search whose result is tested. Done for 1 to 20 nodes: 7,529,236 entries, none unshown (21 to 25 nodes: running). Only these entries are used in the argument; "impossible" entries are not.
+* [`witness.cpp`](anyletters/witness.cpp), a second program for the first row of the table in §2 (inner pairs, letters free). It takes from `core.cpp` only the *names* of the blocks to try, runs through all ways of reading letters itself, and finds and tests each block itself: 28 of 28 pairs shown, 16,345 blocks. It does not cover parity or the far pairs.
 
 ## 6. Words
 
@@ -105,8 +106,8 @@ The larger blocks for parity are listed with their places in [`larger_parity.lst
 
 ## 8. Not checked, and what comes next
 
-* No referee. The logic of the step (`core.cpp`, `far.cpp`) has one program; `build.cpp` tests its conclusion on samples, not the exhaustion.
-* The block table (`blocks.cpp`) has no second full program. A separate search ([`blockcheck.cpp`](anyletters/blockcheck.cpp)) found the block again for all of 520,931 "possible" entries drawn at random, and none for 1,017,095 "impossible" ones. An attempt to redo the 28 inner pairs with separately found blocks (`witness.cpp`) did not finish in the time given.
+* No referee. The far pairs (`far.cpp`) and the parity sweeps have one program; `build.cpp` tests its conclusion on samples, not the exhaustion.
+* The block table (`blocks.cpp`) has no second full program. A separate search ([`blockcheck.cpp`](anyletters/blockcheck.cpp)) found the block again for all of 520,931 "possible" entries drawn at random, and none for 1,017,095 "impossible" ones.
 * **Both ends away from the extremes: open.** At 19 to 25 nodes *every* pair of places that parity allows is possible, except one end at 0 with the other at most 4 ([`allpairs.cpp`](anyletters/allpairs.cpp); Observation). Cuts should give much of this at large sizes (a sketch, not worked out): if both ends are on the same side and q ≥ p + 4, cut off a piece x with between p + 2 and q − 1 nodes on that side; then p is near the top of x, and both pieces are asked for pairs in T. What cuts do not reach is a strip where the two places are about equal. A tool for that strip would give all pairs, and then inner spine nodes by joining two lobsters at a node.
 * Letter 3 (two leaves at a side node) and three bare spine nodes in a row are outside class K.
 
@@ -114,11 +115,12 @@ The larger blocks for parity are listed with their places in [`larger_parity.lst
 
 ```sh
 cd src/lobster/anyletters            # TABDIR: unpack lobster/lob_pairs25.tgz from the scratch store (files L1 .. L25)
-for f in blocks brute base core far recheck build parity allpairs special; do g++ -O3 -march=native -pthread -o $f $f.cpp; done
+for f in blocks brute base core far recheck build parity allpairs special witness; do g++ -O3 -march=native -pthread -o $f $f.cpp; done
 ./blocks 16 W16.lst BLOCKS 4                              # block table, 15 min, 199 MB (also lobster/lob_anyletters_blocks16.gz)
 ./core BLOCKS W16.lst 2 larger_parity.lst                 # step, inner pairs, 1 min
 ./far BLOCKS TABDIR W16.lst 46 2 38 19 19 extra.txt larger_parity.lst    # step, far pairs, about 15 min
 for n in 26 27 28 29 30 31 32 33 34; do ./brute OUT$n ...; done          # see the head of each file for arguments
 for n in $(seq 26 37); do ./base TABDIR $n 3 left$n.txt BLOCKS W16.lst; done   # 37 nodes: about 30 min
+HINTS=hints.txt ONLYA=1 ./core BLOCKS W16.lst 1; cat witness_head.lst hints.txt > w.txt; ./witness w.txt 4    # seconds
 ./recheck TABDIR 1 25 4;  ./build 1 45 39 80 0;  ./build 2 45 39 70 1;  ./parity 17 23 50;  ./allpairs TABDIR 19 25
 ```
