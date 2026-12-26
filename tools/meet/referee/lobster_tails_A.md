@@ -66,9 +66,13 @@ My words are counted in both reading directions, with p ≤ 2, q ≥ 4.
 
 ## 4. Own lead: can the strands read any letters?
 
-**Not with clean states up to 14 nodes per block.** A clean state has no holes: places 0 to a − 1 and 0 to b − 1 used, one open spine node per strand. The letters 0, 1, 2 come in any order (no 0 0 0), and a block may take any number of them from each strand. The question is whether some set of clean states can be kept for ever ([`anyletters.cpp`](work_lobster_tails_A/anyletters.cpp)). States that survive the first round: 0 with blocks of at most 10 nodes, 2 at 11, 12 at 12, 9 at 13, 21 at 14; after the second round none.
+**Not with clean states and blocks of at most 15 nodes, but it gets close.** A clean state has no holes: places 0 to a − 1 and 0 to b − 1 are used, and each strand has one open spine node. The letters 0, 1, 2 come in any order (no 0 0 0), and a block may take any number of them from each strand. Is there a set of clean states that can be kept for ever, whatever letters come? [`anyletters.cpp`](work_lobster_tails_A/anyletters.cpp) starts from all clean states and removes, round by round, those from which some letters lead out of the set:
 
-If such a set exists for longer blocks, or for states with holes, it would give a statement for the middle of **every** lobster of class K, not only tails. The numbers grow, so I would try 15 to 18 nodes before giving up. **Observation** about a method, nothing more. States with holes were not tried.
+| nodes per block, at most | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|
+| states left after each round | 0 | 2, 0 | 12, 0 | 9, 0 | 21, 0 | 38, 20, 3, 0 |
+
+(Open nodes at most 5 deep up to 12 nodes per block, 6 deep from 13 on.) Such a set would give the middle of **every** lobster of class K, not only of tails; the two ends would still be needed. **Observation** about a method, one program, no second reader. States with holes were not tried.
 
 ## 5. Not checked
 
