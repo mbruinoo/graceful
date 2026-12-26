@@ -172,7 +172,7 @@ full list. "Credit" means the README should name it where the result is stated.
 | Source | What it gives here | How much was read |
 |---|---|---|
 | Luiz, thesis 2018, Thm 4.4 (pp. 92, 105); Luiz, Campos, Richter, [Discrete Appl. Math. 268 (2019) 137–151](https://doi.org/10.1016/j.dam.2019.05.004) | α for part of the class of §43.3. Credit | thesis: read 25 Dec; article: **snippet of the abstract only** |
-| Khalladi, [Zenodo 21959907](https://zenodo.org/records/21959907), 16 Aug 2026, CC BY 4.0 | the leaf-insertion test of §24 (Thm 3). Credit; earlier than Younso 2612.01478 | Thm 3 and pp. 1–4 |
+| Khalladi, [Zenodo 21959907](https://zenodo.org/records/21959907), 16 Aug 2026, CC BY 4.0 | the leaf-insertion test of §24 (Thm 3). Credit; earlier than Younso 2612.01478. Also: a leaf added through a gap can be followed by another on the same node (Thm 7) | **read in full** (7 pp.; code and data not seen) |
 | Panigrahi, Mishra, Southeast Asian Bull. Math. 33 (2009) 509–525 | joins of lobsters keeping α with an end-label condition (§43, §44) | **not opened**; second-hand through the next row |
 | Zhu, [Zenodo 24082641](https://zenodo.org/records/24082641), 9 Nov 2026, CC BY 4.0 | α for uniform lobsters; map of the joining literature | pp. 1–12 and related-work passages |
 | sparklesviii, [solved-conjectures, degree-four lobsters](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/graph-theory/bermond-degree-four/PROOF.md), Dec 2026, all rights reserved | claims graceful for lobsters with at most 4 edges per node; blocks with chosen end labels | proof notes in full; checker not run; not refereed |

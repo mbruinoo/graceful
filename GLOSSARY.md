@@ -1511,6 +1511,14 @@ Leaves added to every node of an α-labelled tree at once, under counting condit
 
 ![leaves on every node](figures/ops_leaves_everywhere.png)
 
+## Forbidden ending, Y-leg
+
+Words of Luiz's thesis (2018) for lobsters with at most 3 edges per node. A *Y-leg* is a node with two leaves hanging
+on the spine (our letter `C`). A *forbidden ending* is a spine that starts, reading from either end, `0P`, `LP` or
+`LLP` (0 bare, L one leaf, P a path of 2 nodes). Both pictures below are ones the thesis asked about.
+
+![one lobster with two forbidden endings, one with a Y-leg](figures/luiz_questions.png)
+
 ## Status words
 
 **Proved**: a complete argument is written down, and for results from several workers two independent referees found no
