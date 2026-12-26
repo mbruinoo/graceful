@@ -8,8 +8,8 @@ The joining rule is **Classical**; what is ours is that every node of the caterp
 ![a tree of 40 nodes built by the rule, and its linear diagram](../figures/new_trees_join.png)
 
 **Status.** Theorems 1 to 4: complete hand arguments from theorems marked **Proved** in README §42 and §43, one writer, not refereed. In this notebook's words they
-are **Conjecture** until two readers have passed them. Literature: **not found in the sources of §5**, and the nearest title
-(Lapierre and McGuinness 2015) could not be opened. A 2026 preprint claims every tree above some unstated size is graceful (§5); if it is right, what
+are **Conjecture** until two readers have passed them. Literature: **not found in the sources of §5**. The nearest title,
+Lapierre and McGuinness 2015, has now been read in full (§7): it contains none of the four theorems, and none of the trees it labels outright is one of ours. A 2026 preprint claims every tree above some unstated size is graceful (§5); if it is right, what
 remains ours is the explicit range from about 20 nodes on, and the α-labelling.
 
 ## 1. The statements
@@ -30,7 +30,7 @@ at distance at most s − 1 from the nearer end of 0, …, |B| − 1. Then A and
 * *|T₀| ≤ 2s₁, with s₁ the number of nodes of A₁ with the colour of its joined node, and*
 * *for each i ≥ 2, the node used in A_{i−1} has at most as many nodes of its colour in A_{i−1} as the node used in A_i has in A_i.*
 
-*Simplest case:* good caterpillars with equally many nodes of both colours, sizes never decreasing, in a row, joined by any edges whatever. These trees even have α-labellings. The size of the tree built so far does not matter, only the last caterpillar. The rows are not lobsters in general, and have no bound on their
+*Simplest case:* good caterpillars with equally many nodes of both colours, sizes never decreasing, in a row, joined by any edges whatever (no odd node can occur here: a caterpillar of this kind with only one node with exactly two neighbours has an odd number of nodes). These trees even have α-labellings. The size of the tree built so far does not matter, only the last caterpillar. The rows are not lobsters in general, and have no bound on their
 length, their number of leaves or their number of branch nodes.
 
 **Theorem 3 (a caterpillar in the middle).** *Let A be a caterpillar with n ≥ 27 nodes, at most 3 edges per node, no three marked nodes in a row (no colour condition), and a marked node that is not next to an end of the path of non-leaves.
@@ -100,17 +100,65 @@ Our own notes on Kotzig 1973, Koh–Rogers–Tan, Chen–Lu–Yeh, Huang–Kotzi
 |---|---|---|
 | Kotzig 1973; Chen, Lu, Yeh 1997 | the joining rule, for nodes whose places match | our tool; no supply of places |
 | Shan, Zhong 2026, Thm 2 | a path joined by its **end** to any node y, same kind of bound | nearest statement read; paths only, end only |
+| Lapierre, McGuinness 2015, all 9 pages | trees glued on at **every** node of an α-labelled tree (Thm 1.2), or at every inner node of a caterpillar (Thm 3.1), an even number of edges at each node but one | contains none of Theorems 1 to 4; no tree in common where their paper gives a labelling outright (§7) |
 | Sethuraman, Murugan 2016 (survey p. 11) | a caterpillar T₀, then at each step a copy of **one** caterpillar at **every** node with 2 or more edges | different: copies, everywhere at once |
 | Koh–Rogers–Tan; Stanton–Zarnke; Burzio–Ferrarese; Barrientos–Minion | copies of trees, or trees joined at nodes with extreme numbers | none lets the node be chosen |
 | Survey, trees of diameter at most 5 (7 claimed), at most 4 leaves, spiders with at most 6 legs, lobsters with (almost) perfect matching, banana trees, firecrackers | classes | the example is in none of them |
 | Zhang 2026 (preprint) | α-labelling when a tree has very few leaves for its size | our trees have at least about a quarter leaves |
 | Younso 2026 (preprint, AI-developed, not checked by us) | every tree with at least n₀ nodes is graceful, n₀ not stated | would contain our large trees as graceful trees, without a bound and without α |
 
-**Not opened, could change the verdict**, most dangerous first: Lapierre and McGuinness, *Constructing trees with graceful labelings using caterpillars*, JCMCC 94 (2015) 313–321 (a search summary only: it attaches trees to the nodes of a tree with a bipartite graceful labeling, extending Hrnčiar and Haviar's transfers);
-Sethuraman and Murugan 2016 and Venkatesh and Balasubramanian 2018 (survey only); a Duke manuscript *Constructing graceful graphs by extending paths from graceful graphs* (search summary: a path extended from any node with number x, if long enough); Hossain and others 2014; Edwards and Howard's survey; Mavronicolas and Michael 2009 (abstract); Wu, aiXiv 2612.04431 (cited by Liu: pendant paths on any tree). Their hosts are blocked here.
+**Not opened, could change the verdict**, most dangerous first: Sethuraman and Murugan 2016 and Venkatesh and Balasubramanian 2018 (survey only); a Duke manuscript *Constructing graceful graphs by extending paths from graceful graphs* (search summary: a path extended from any node with number x, if long enough); Hossain and others 2014; Edwards and Howard's survey; Mavronicolas and Michael 2009 (abstract); Wu, aiXiv 2612.04431 (cited by Liu: pendant paths on any tree). Their hosts are blocked here.
 
 ## 6. For the helm
 
-* Next step if wanted: referee A on §2 (one page), after someone opens Lapierre and McGuinness.
+* Next step if wanted: referee A on §2 (one page); brief in [`notes/briefs/`](briefs/2026-12-26_new_trees_referee_A.md). Lapierre and McGuinness no longer stands in the way (§7).
 * The gain comes from "every node, every place". "Every node can get 0" alone gives only y on 0 or on the largest number.
 * A wider supply theorem (more edges per node, or three bare spine nodes in a row) widens Theorems 1 and 2 with no new argument.
+
+## 7. Lapierre and McGuinness 2015, read in full (26 Dec 2026)
+
+L. Lapierre, S. McGuinness, *Constructing Trees with Graceful Labelings Using Caterpillars*, JCMCC 94 (2015) 313–321. All nine pages read as page images (the copy supplied by the author has no text layer).
+
+**Result: it contains none of Theorems 1 to 4, and it leaves the trees of all four untouched.** The two papers go opposite ways. Theirs needs *many* edges at the nodes of the inner tree and never lets one tree hang by one edge at a chosen node; ours is
+about exactly that one edge. What is shared is one Classical step, the joining rule at a single place.
+
+**What the paper states.**
+
+| Page | Statement |
+|---|---|
+| 313 | Aim: attach rooted trees "to the vertices of a tree admitting a bipartite graceful labeling" (= α-labelling), by the transfers of Hrnčiar and Haviar; generalises Balbuena and others 2007 |
+| 314 | A rooted tree whose root t has μ neighbours and which has m edges is *strongly graceful* if the neighbours of t can be given the numbers 1, …, ⌊μ/2⌋, m − ⌈μ/2⌉ + 1, …, m **in any order**, and the rest completed with t on 0. Named examples: fans, and by Theorem 1.1 (Balbuena and others) trees of even or quasi-even degree sequence |
+| 314 | **Theorem 1.2** (main). H has an α-labelling f_H with sides X (low) and Y, \|X\| ≤ \|Y\|. A rooted tree is glued by its root to **every** node of H: at the highest low node an amount μ₀ > 0 of edges, at every other node a **positive even** number; the total over X is at least 2\|Y\|. If all these trees glued at one root form a strongly graceful tree T, the whole is graceful; X keeps its numbers, Y moves up by \|E(T)\| |
+| 315 | **Corollary 1.3**: the same with leaves only (a fan at every node), then no further hypothesis |
+| 315 | §2: the transfer of pairs of neighbours from u to v (Hrnčiar and Haviar) |
+| 316–317 | **Theorem 3.1**: H a caterpillar. The numbers of added edges are even except perhaps at the first spine node, may be 0, and are **at least 2(h − 1)** at a spine node with h edges in H; T strongly graceful. Proof pp. 317–320, figure p. 318 |
+| 320 | Proof of Theorem 1.2: replace H by a caterpillar with the same numbers, then use Theorem 3.1 |
+
+The results are graceful labellings; no α-labelling is claimed for the new trees.
+
+**Statement by statement.**
+
+| Ours | Verdict | Why |
+|---|---|---|
+| Theorem 1 (one edge) | **untouched** | no statement about a single joining edge; no choice of the joined node; no bound comparing two sizes. For the trees, see below |
+| Theorem 1, α form | **untouched** | the paper makes no α-labellings |
+| Theorem 2 (rows) | **untouched** | the last caterpillar of a row hangs by one edge, so the check below applies |
+| Theorem 3 (caterpillar in the middle) | **untouched** | the caterpillar O hangs by one edge, same check |
+| Theorem 4 (lobsters; caterpillars without the colour condition) | **untouched** | same check, for lobsters by a spine end |
+| Joining rule (Classical, not ours) | **overlap at one place** | p. 317, the tree G₁: any graceful tree with its root on 0 is glued to the highest low node of H. This is gluing at 0 (Huang, Kotzig and Rosa 1982), the case d = 0 of the rule, glued at a node and not joined by an edge |
+
+**No tree in common.** *Claim: a tree in which a good caterpillar A (even without the colour condition) hangs by one edge at any node x, or a lobster of Theorem 4 hangs by a spine end, is never one of theirs, as long as T is one of the strongly graceful trees the paper names.*
+In all of these every leaf is equally far from the root. So in their tree all leaves outside H are equally far from H. Let S be the part of H inside A.
+
+* *S is small.* A node with h ≥ 2 edges in H has at least 2(h − 1) edges outside H (3.1), or at least 2, one node v₀ excepted, which has at least 1 (1.2). So it has at least 4 edges in all, v₀ at least 3. But A's nodes have at most 3 edges, and x at most 4. So only x and v₀ can have two or more edges in H, and S has at most 4 nodes.
+* *The rest is short.* Beyond S the spine of A runs on, with a leaf hanging at least at every third node and leaves at its end. If they are all equally far from S, at most three spine nodes fit on a side (six if x itself is a leaf on the way). That gives at most 18 nodes, and for the lobsters at most 23.
+* *But A has at least 16 nodes, a lobster at least 25.* For 16 to 20 nodes [`lm_check.py`](../src/newtrees/lm_check.py) goes through every caterpillar, every x and every possible S: none is left. (At 15 nodes two cases are left, so 16 is sharp for this argument.) ∎
+
+(One writer, one program, like the rest of this note. The argument uses nothing about the other tree B, so it covers the rows and Theorem 3 too, and the 40- and 60-node examples.)
+
+**What this does not say.** Theorem 1.2 is conditional: for any other T someone proves strongly graceful, it gives more trees. The paper offers no such T beyond the named ones, and we have not looked for one.
+
+**What we can use.** Their trees may serve as our B. In them the nodes of H keep the lowest \|X\| and the highest \|Y\| numbers, however much is glued on. So by Theorem 1 **a good caterpillar with s ≥ \|Y\| may be joined to any node of H**, with no condition on the size of the whole tree. (Conjecture, like Theorem 1.)
+
+**Checks.** Their proofs were read, not refereed; we saw no gap. Corollary 1.3 was tried on 20 random small cases (at most 26 nodes): each time a graceful labelling with their numbers on H exists (`python3 lm_check.py labels`).
+The 36-node tree of README §36 (three unlike limbs at one root) is not one of their trees either, by the same test.

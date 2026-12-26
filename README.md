@@ -6010,7 +6010,8 @@ hub lies deeper under the throat, so the next arm must be able to start at that 
   and three or more unlike leafy limbs of any lengths. Smallest tree not found: 36 nodes (three limbs,
   words `01010101`, `0101020`, `01020100`); 65 nodes for four limbs of equal size and unequal diameter. The two
   papers named earlier as risks do not cover this (one is on unicyclic graphs; the other attaches copies of one
-  caterpillar); remaining risk, abstract only: Lapierre and McGuinness 2015. Not a claim of novelty.
+  caterpillar); Lapierre and McGuinness 2015, since read in full, does not
+  cover it either ([note](notes/new_trees_from_placement_26dec.md), §7). Not a claim of novelty.
 * Not reached: unlimited leaves on one node; up to 3 leaves per spine node; at most one leaf on any spine node
   in any pattern (Observation for words of 14 to 31 nodes; missing the drift lemma of the write-up's §6).
 
