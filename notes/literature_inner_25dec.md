@@ -278,3 +278,97 @@ n = 2a + 1: both 0 and n − 1 then occur at the other end (for example (2,1,3,0
 pairs checked. The formula for the possible last labels holds in all 178. The agreement of the matrix recurrence
 with brute force is for p = 2..17 (not p = 1): the paper's digraph covers all permutations starting with a only
 for n ≥ 2a + 2. Table 1 was rebuilt independently for a = 1..6 and agrees.
+
+## 10. Luiz, Campos and Richter 2020, the paper itself, read 26 Dec 2026
+
+**Result. No overlap beyond what §2 already credits; the verdicts of §1 are unchanged.** The paper prescribes one label only, the
+label 0, and its labellings are graceful, not α: 0-rotatable is defined by "there exists a graceful labelling f of T such that
+f(v) = 0" (abstract and p. 1656). The question left open in §2 ("our notes on the paper do not record that the labellings are α")
+is now answered for the paper as it was for the thesis: α is not claimed anywhere for a caterpillar with a prescribed node, except
+in the two cited results of Rosa. Compared with the thesis, the paper adds no theorem and drops one.
+Luiz, Campos, Richter, *On 0-Rotatable Graceful Caterpillars*, Graphs Combin. 36 (2020) 1655–1673,
+[doi:10.1007/s00373-020-02226-0](https://doi.org/10.1007/s00373-020-02226-0). Supplied by the author of this notebook and read in
+full from page images (19 pages and one distributor's page); the transcription is in the author's "readable" folder under the name
+*Luiz Campos Richter 2020 - On 0-rotatable graceful caterpillars.md* (first reading; the reader is an AI model). **Seen.** Everything
+quoted is **Classical** (proved or cited there); nothing was re-proved by us, but all 22 drawings were rebuilt and checked by program
+(5 numbered ones; 17 schemes with m open, 575 instances; all graceful) and the twelve set formulas of Lemma 7 on 5,460 cases.
+
+**(1), (2) Every statement about which label a node can receive.**
+
+| Where | Printed wording (short) | Class | Labels prescribed | Kind |
+|---|---|---|---|---|
+| Conjecture 1, p. 1656 (Bussel) | "The class 𝒟′ contains all non-0-rotatable trees." | all trees | 0 | graceful |
+| Conjecture 2, p. 1657 | "All caterpillars with diameter at least five are 0-rotatable." | caterpillars, diameter ≥ 5 | 0 | graceful |
+| Lemma 3, p. 1657 (Rosa 1967) | v "a leaf of P or … adjacent to a leaf of P. Then, T has an α-labelling f such that f(v) = 0" | every caterpillar, spine P; four nodes | 0 | **α** |
+| p. 1659, plan of §3 | f "assigns label 0 to v and label \|E(T)\| to any leaf u ∈ V(T) adjacent to v", then the complement | a non-leaf node and one leaf at it | 0 and the largest, at two adjacent nodes | graceful |
+| Lemma 8, p. 1661 | w "a central vertex or a leaf neighbour of a central vertex … f(w) = 0" | caterpillars of diameter 5 | 0 | graceful |
+| **Theorem 9**, p. 1663 | "Every caterpillar with diameter five is 0-rotatable." | diameter 5 | 0 | graceful |
+| Lemmas 10, 11, pp. 1663–1664 | the same for the central node, for u_2, u_4, and for leaves at them | diameter 6 | 0 | graceful |
+| **Theorem 12**, p. 1667 | "Every caterpillar with diameter six is 0-rotatable." | diameter 6 | 0 | graceful |
+| Lemma 13, p. 1667 (Rosa 1977) | an α-labelling of P_n with f(v) = 0 "if and only if v is not the central vertex of P_5"; for that node a graceful one | paths | 0 | **α** |
+| **Theorem 14**, p. 1667 | diameter at least 7, t = 2 for odd diameter and 4 otherwise: "If every non-leaf vertex of T has an even number, at least t, of leaf neighbours, then T is 0-rotatable." | as stated | 0 | graceful (an α-labelling of an auxiliary tree is used inside the proof, then destroyed by transfers) |
+| Lemma 15, p. 1669 (Broersma and Hoede) | contree labelled with f′(x) = 0 gives strongly graceful f_1, f_2 with "f_1(u) = 0 and f_1(v) = \|E(T)\|" and the reverse | trees with a perfect matching | 0 and the largest, on a matching edge | graceful (strongly graceful) |
+| **Theorem 16**, p. 1670 | "Every caterpillar with a perfect matching is 0-rotatable." | as stated | 0 | graceful (strongly graceful); α not claimed |
+| Lemma 17, p. 1670 (Cattell) | P_n, any v: "a graceful labelling of P_n in which v has label i, 0 ≤ i ≤ n − 1", under one of four conditions (n even; n ≡ 5 or 9 mod 12; v in the larger part; i ≠ (n − 1)/2) | paths | **every label** | graceful as printed |
+| Lemma 18, p. 1670 | v a leaf of a path or a star, S = {t, …, t + n − 1}: "for each i ∈ S" a labelling into S with f(v) = i and edge labels 1, …, n − 1 | a leaf of a path or star | **every label** of the window | graceful (shifted) |
+| Lemma 20, p. 1670 | an α-labelling gives the labels 0, …, \|A\| − 1 to one part | trees with an α-labelling | none | α, bookkeeping |
+| **Theorem 21**, p. 1670 | a leaf of K_{1,s−1} linked to a leaf of P_n: "If n ≥ 3 and s ≥ ⌈n/2⌉, then T is 0-rotatable." | as stated | 0 | graceful |
+| end of the proof of Theorem 14, p. 1669 | why even diameter needs 4 leaves: "it is impossible to obtain label 0 in a leaf adjacent to v_0 by applying the complementary labelling" | a limit of the method, not of the trees | 0 | graceful |
+
+Nothing else. No statement gives a node of a caterpillar with leaves any label other than 0 (or the largest label, at a neighbour of
+the node on 0). "Every label" occurs only for paths (Lemma 17, cited) and for a leaf of a path or star (Lemma 18, a tool). No
+statement is about two prescribed nodes, and none is about the place of a node within its side.
+
+**(3) Differences from the thesis as recorded in [`literature_luiz_thesis_25dec.md`](literature_luiz_thesis_25dec.md).**
+
+* *Same theorems, renumbered:* thesis 3.15, 3.18, 3.19, 3.7, 3.12 are the paper's Theorems 9, 12, 14, 16, 21, with the wording our
+  thesis notes quote; Conjectures 3.4, 3.5 are Conjectures 1, 2. Cited results: thesis Theorem 2.19 with Corollary 2.20 is Lemma 3;
+  Theorem 2.15 is Lemma 13; Lemma 2.50 is Lemma 15; Theorem 3.2 is Lemma 17 (same four conditions); Lemma 3.9 is Lemma 18.
+* *Dropped:* thesis **Theorem 3.10** (K_2 identified with a central node of P_n) is not in the paper. Thesis Theorem 3.6 ("If the
+  contree of T is 0-rotatable, then T is 0-rotatable") is not stated; the paper goes from Lemma 15 straight to Theorem 16. Flandrin,
+  Fournier and Germa (thesis Theorem 3.1) are not cited. The remark that the reverse of an α-labelling moves place 0 to the last
+  place of the side (thesis observation (iii)) is not there. Chung and Hwang's Δ theorem is reduced to one sentence. Nothing of
+  thesis Chapter 4 (Kotzig's joining rule, Lemma 4.10, the strongly-α Theorem 4.13) is in the paper; Kotzig 1973 is not cited.
+* *Weakened to prose:* Van Bussel's characterisation (thesis Theorem 3.3) is described in words on p. 1656, not stated. Thesis
+  Question 7.1 (odd number of leaves, diameter at least seven) appears only as a sentence of §6: "A natural extension of this work
+  would be to consider caterpillars in which non-leaf vertices are adjacent to an odd number of leaves."
+* *Strengthened or added:* nothing among the statements. No α version of any theorem. Section 6 adds two remarks: the results show
+  that "for each integer d ≥ 5, there exist 0-rotatable caterpillars with diameter d and arbitrary number of vertices", and the hope
+  that a modification of the model-tree of Theorem 14 "would help to settle this new case or even Conjecture 2". No numbered open
+  problem.
+* So item 1 of §3 of the thesis notes ("whether the paper has them was not checked") is closed: the paper has neither Theorem 3.10
+  nor Question 7.1 as a statement.
+
+**(4) What the paper says is known about Conjecture 2, and whom it credits.** P. 1657: Anick "verified Conjecture 1 for trees up to
+16 edges" (2016, by computer), and "Since then, no progress has yet been achieved on Conjectures 1 and 2." Conjecture 2 is called
+"a restriction of Conjecture 1 and the main motivation of this work" (p. 1656); it carries no attribution, so it is the authors' own
+statement, derived from Van Bussel's. Credits, all on pp. 1656–1657 unless said:
+
+| Whom | What the paper credits to them |
+|---|---|
+| Rosa 1967, 1977 | first to study 0-rotatability; "proved that all paths are 0-rotatable"; Lemma 3 (α, the two nodes at each end of a spine); Lemma 13 (α on paths, all nodes but the centre of P_5) |
+| Chung and Hwang 1981 | "every caterpillar whose non-leaf vertices have the same degree is 0-rotatable" |
+| Huang, Kotzig, Rosa 1982 | "all trees with diameter at most three are 0-rotatable" |
+| Van Bussel 2004 (printed "Bussel") | the non-0-rotatable trees of diameter four (class 𝒟′); every non-0-rotatable tree "with at most 14 vertices" is in 𝒟′; Conjecture 1 |
+| Anick 2016 | Conjecture 1 for trees up to 16 edges |
+| Cattell 2007 | Lemma 17, p. 1670; used only to prove Lemma 18 (a leaf of a path), never combined with the contree |
+| Broersma and Hoede 1999 | strongly graceful labellings; Lemma 15, p. 1669; the only tool in the proof of Theorem 16 |
+| Hrnčiar and Haviar 2001; Mishra and Panigrahi 2007 | the transfer lemmas 4, 5, 6 |
+
+**(5) Verdict per statement.**
+
+| Statement | Verdict | Changed? |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place, α | **Partly known**: label 0, graceful, for the trees of the class with a perfect matching (Theorem 16). The statement itself **not found** | unchanged |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found** | unchanged |
+| (3) last spine node on every place of its side | **Partly known**: place 0 only (Lemma 3, which is Rosa's) | unchanged |
+| (4) every node, every place, n ≥ 16 with the balance condition | as (1) | unchanged |
+
+The other theorems do not meet the class from 16 nodes on, as §2 says: Theorems 9 and 12 are diameter 5 and 6; Theorem 14 needs at
+least two leaves at every inner node; Theorem 21 is a star with a tail. Conjecture 2 is still the right name for what Corollary 1
+of statements (1) and (4) proves a part of, and what they prove is stronger there in two ways the paper does not attempt: α, and
+every place. The lift of §2 (Cattell fed into the Broersma and Hoede doubling) is not in the paper: Cattell and Broersma–Hoede are
+both cited, in the same section, for different theorems.
+
+**Misprints found while reading** (details in the transcription): the caption of Figure 6(c) repeats that of 6(b), the tree drawn
+is T_6(2, 0, 1, 0, a + 1); p. 1669 "z = b − r_1 = 1" should be z = a − r_1 = 1; p. 1665 a list numbered (i), (ii), (iv).
