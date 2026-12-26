@@ -9,3 +9,5 @@ Start list (the helm's, from memory; correct it against the sources, and add wha
 **Ends when:** the page is pushed and every picture passes its test. Then an independent check: a fresh helper reads the page against the sources and lists any condition stated wrongly; fix those.
 
 **Gear.** Report ONCE, at the end, with send_message to the parent. At most 2 helpers. Branch `claude/youthful-keller-1aenwz` only; pull before push; no paper text or Drive ids in the repository.
+
+**Added (author, 26 Dec): this should become interactive in the playground.** So also write `web/operations.json`: one record per operation with id, plain name, literature name, inputs (how many trees; graceful or α; which node must sit on which number), a precondition written so a program can test it on a labelled tree given as an edge list with numbers, the output rule, source and status. And `src/ops/ops.py`: one small tested function per operation that takes labelled trees and returns the new labelled tree or the reason it does not apply; the pictures are drawn from these functions. The UI session builds the interactive version from these two files; do not build the interface yourself.
