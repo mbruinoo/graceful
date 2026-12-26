@@ -272,3 +272,9 @@ equation and largest eigenvalue 1.39534; the sum of the last two entries of its 
 B(p + 2; 1) for p = 1 to 17 (the paper says "length n" for the n-th power: off by 2, harmless). Table 1 for a ≥ 2 was not recomputed.
 Misprints: the type of the starting node on p. 797 should have −a for "1 − a"; on p. 796 the signs of |P| and |Q| in m₁ and m₂ are
 exchanged; on p. 798 G(n − a − 2; a) should be G(n − a − 1; a).
+
+**Correction to §9 by the second reader (26 Dec 2026).** "The first end label decides the last" is not true when
+n = 2a + 1: both 0 and n − 1 then occur at the other end (for example (2,1,3,0,4) and (2,3,1,4,0)); 9 of the 178
+pairs checked. The formula for the possible last labels holds in all 178. The agreement of the matrix recurrence
+with brute force is for p = 2..17 (not p = 1): the paper's digraph covers all permutations starting with a only
+for n ≥ 2a + 2. Table 1 was rebuilt independently for a = 1..6 and agrees.

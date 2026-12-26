@@ -133,6 +133,11 @@ literature's word for caterpillars and lobsters) · *branch* (a piece of tree ha
 more neighbours). Do not say "hub": it was used both for v and for any node with many leaves. A *limb* is a
 branch at the root. (Agreed with the author, 22 Dec 2026.)
 
+*side* (the author, 26 Dec 2026): colour the nodes in two colours so that every edge joins two different colours; the
+nodes of one colour are a side (the literature: bipartition, stable set). In replies do not say "takes every place of its
+side"; say "every node can be given every number its side allows", and say the colouring when the sentence is first used
+in a reply (link `GLOSSARY.md#side`).
+
 ## Layout
 
 ```
