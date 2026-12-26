@@ -5,13 +5,14 @@
 //  meets (p,q), or parity excludes it. For words outside F "in R" means met. For words of T the test is made with the exact table or with parity.
 //  A demand of a class is given up as soon as one word (a path of size counts) avoids every good cut.
 //  With LIFT = file prefix, the tables of lift.cpp (every word listed, rows p < 5) are added at the sizes where they exist.
+//  TAIL=1 (a hypothesis, not a result): words of T with the body 2 0 2 0 .. and more than M nodes meet every allowed pair outside the corner; TAIL=2: all words of T.
 // usage: [LIFT=prefix] induct TABLEPREFIX M NMAX KSHOW
 #include <bits/stdc++.h>
 #include <thread>
 #include <atomic>
 using namespace std; typedef unsigned long long U; typedef unsigned u32;
 #include "solve.h"
-static const int NX=92;
+static const int NX=92;static int TAIL=getenv("TAIL")?atoi(getenv("TAIL")):0;
 static string str(U c){string s;while(c>1){s+=char('0'+(c&3));c>>=2;}reverse(s.begin(),s.end());return s;}
 static U rv(U x,int n){U r=0;for(int i=0;i<n;i++)if(x>>i&1)r|=1ull<<(n-1-i);return r;}
 struct Cls{bool ex=false;vector<U> r,d;}; // r[p] mask of places of the last step, d[p] the same as depths
@@ -81,7 +82,8 @@ int main(int c,char**v){int M=atoi(v[2]),NM=atoi(v[3]),K=atoi(v[4]);unordered_ma
     setd(out.r,out.d,G);R[sm][G][H]=out;}};
   vector<thread> h;for(int k=0;k<4;k++)h.emplace_back(work);for(auto&x:h)x.join();
   if(getenv("LIFT")){ifstream in(string(getenv("LIFT"))+to_string(n)+".txt");string line;while(getline(in,line)){istringstream is(line);int a,G,H;is>>a>>G>>H;is>>hex;Cls&t=R[a][G][H];if(!t.ex)abort();U m;for(int p=0;is>>m;p++){int A=t.r.size();if(p>=A)break;if(a)m&=~(1ull<<p);t.r[p]|=m;t.r[A-1-p]|=rv(m,G);}setd(t.r,t.d,G);}}
-  for(int xn:Tn[n]){Node&x=T[xn];vector<U> pm=parmask(x.w);x.r=R[x.same][x.gl][x.go].r;for(size_t p=0;p<x.r.size();p++)x.r[p]&=~pm[p];setd(x.r,x.d,x.gl);}
+  for(int xn:Tn[n]){Node&x=T[xn];vector<U> pm=parmask(x.w);x.r=R[x.same][x.gl][x.go].r;if(TAIL&&(TAIL==2||x.w.find("2020")!=string::npos||x.w.find("0202")!=string::npos)){int A=x.r.size(),G=x.gl;for(int p=0;p<A;p++)for(int q=0;q<G;q++)if((min(p,q)<=2||min(A-1-p,G-1-q)<=2)&&!(x.same&&p==q)&&!((p<4&&q<4)||(A-1-p<4&&G-1-q<4)))x.r[p]|=1ull<<q;}
+   for(size_t p=0;p<x.r.size();p++)x.r[p]&=~pm[p];setd(x.r,x.d,x.gl);}
   show(n);}
  if(getenv("DUMPR")){FILE*f=fopen(getenv("DUMPR"),"w");for(int sm=0;sm<2;sm++)for(int G=1;G<NX;G++)for(int H=0;H<NX;H++){Cls&t=R[sm][G][H];if(!t.ex||G+H>NM)continue;fprintf(f,"C %d %d %d",sm,G,H);for(U x:t.r)fprintf(f," %llx",x);fprintf(f,"\n");}
   for(auto&x:T)if(x.n<=NM){fprintf(f,"T %s",x.w.c_str());for(U m:x.r)fprintf(f," %llx",m);fprintf(f,"\n");}fclose(f);}
