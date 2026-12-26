@@ -1,5 +1,5 @@
 # Reader B, Statement T: the check of lobster_anyletters_26dec.md.   sh run.sh DIR     (needs SCRATCH_URL for the two lists; check: about 1 minute on 4 cores)
-# TESTS=1: the tests of section 6 too (about 2 minutes more).   MAKE=1: make the two lists anew (referee A's blocksA first, 11 minutes; then about 6)
+# TESTS=1: the tests of section 6 too (about 2 minutes more).   MAKE=1: make the two lists anew (referee A's blocksA first, 11 minutes; then about 3)
 set -e; cd "$(dirname "$0")"; D=${1:-/tmp/anyletters_B}; mkdir -p $D; S=../../../tools/scratch/scratch.py; A=../../../tools/meet/referee/work_anyletters_A
 for f in check tests below; do g++ -std=c++20 -O3 -march=native -pthread -w -o $D/$f $f.cpp; done
 if [ -n "$MAKE" ]; then g++ -std=c++20 -O3 -march=native -pthread -w -o $D/make make.cpp; g++ -O3 -march=native -pthread -w -o $D/blocksA $A/blocksA.cpp; $D/blocksA 16 $D/B16

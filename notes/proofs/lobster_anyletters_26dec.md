@@ -231,4 +231,4 @@ I looked for one sentence that covers the failures and found none: at 17 nodes 3
 
 ## 11. Commands
 
-`sh notes/proofs/check_lobster_anyletters/run.sh DIR` fetches the two lists from the scratch store (`lobster/lob_anyletters_B_blocks.gz`, `lobster/lob_anyletters_B_labels.gz`) and runs `check`: about 1 minute on 4 cores. `TESTS=1` runs the tests and §8 as well (about 2 minutes more). `MAKE=1` makes the lists anew (about 17 minutes, 11 of them `blocksA`).
+`sh notes/proofs/check_lobster_anyletters/run.sh DIR` fetches the two lists from the scratch store (`lobster/lob_anyletters_B_blocks.gz`, `lobster/lob_anyletters_B_labels.gz`) and runs `check`: about 1 minute on 4 cores. `TESTS=1` runs the tests and §8 as well (about 2 minutes more). `MAKE=1` makes the lists anew (`blocksA` 11 minutes, then about 3). A second making from nothing gave other lists (212,783 blocks, 110,305 labellings), again with nothing open.
