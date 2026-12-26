@@ -8,7 +8,9 @@
 
 **Why it matters.** The spine may carry *any* pattern of leaves and legs, at every length, and both ends stand on chosen places. The induction behind it is plain: take a small block off both ends, or cut a piece off one end, and a shorter lobster of the same kind is left, asked for a pair of the same kind.
 
-**Verdict: proof complete, my check passes.** Computer-assisted. By hand: the count mod 2 and which words it can touch (§2), the two tools (§3), the step from a word to one with 8 nodes fewer (§5). By program: finitely many ways of reading letters (§4), 259 words that the count touches (§5), the sizes 19 to 37 (§6). Each of these now has three separate programs. The status word is for the helm to enter.
+**Verdict: proof complete, my check passes.** Computer-assisted. By hand: the count mod 2 and which words it can touch (§2), the two tools (§3), the step from a word to one with 8 nodes fewer (§5). By program: finitely many ways of reading letters (§4), 259 words that the count touches (§5), the sizes 19 to 37 (§6). Each of these has at least two separate programs (most have three; see §6). The status word is for the helm to enter.
+
+**Helm note, 26 Dec 2026.** A second referee read the new parts of this file ([`anyletters_onB.md`](../../tools/meet/referee/anyletters_onB.md)): the hand proof of the step for 47 nodes and more with its Lemma 2, the rule d = 5 only for q ≤ 11, the top-of-rest point (for which its report gives a short hand proof for all sizes) and the five repairs all stand. One sentence was repaired here and in §6 (which programs cover q ≥ 12). The statement is entered as **Proved** (computer-assisted) in README §43.
 
 ![one step of the induction, and the promised pairs](../../figures/lobster_anyletters.png)
 
@@ -163,7 +165,7 @@ There are 276 cases (p, q, same side or not); 1,096,214 branches are closed, by 
 | sizes of the sides (§1) | `sides.py` | in `stepA`, to 40 nodes | `check`, to 60 nodes |
 | larger blocks | `larger_free.lst`, `larger_parity.lst` | `bigA.lst` | my own list, tested |
 
-No computation is covered by one program only. The writer's far pairs and parity sweep had one program before the referee; now they have three.
+No computation is covered by one program only. The writer's far pairs and parity sweep had one program before the referee; now they have three, with one exception: for q ≥ 12 with d ≤ 4 the programs are `check` and the second referee's `far` (the writer and referee A allowed d = 5 there, which shows a weaker thing).
 
 **The six open entries of `recheck.cpp`.** The writer's second reading of the writer's own tables has 6 entries at 22 nodes for which it has not yet found a labelling. **The proof here does not depend on them:** `check` never reads those tables. Every entry it uses comes from a labelling or a block tested from the definition, or from the joining rule and turning. Referee A's tables are also separate from the writer's.
 
