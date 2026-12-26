@@ -26,7 +26,7 @@ search from the definition, and the script checks the property it shows. What **
 [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Insertion in a tail](#insertion-in-a-tail) ·
 [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
 [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) ·
-[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
+[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side) · [Doubling](#doubling)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -1415,6 +1415,29 @@ places are. Two conditions: never three bare spine nodes in a row, and no regula
 node in turn). Argued in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md), not refereed yet: **Conjecture**.
 
 ![which pairs of places are settled](figures/lobster_middle_map.png)
+
+## Alpha for lobsters with at most 3 edges per node
+
+Take a lobster in which no node has more than 3 edges. It has an [α-labelling](#alpha-labelling), with bare spine runs as long as you like, unless it is one
+of five small trees (8, 9, 10, 10 and 12 nodes) or belongs to one family: spine nodes in turn bare and with a path of 2 nodes, bare at both ends, with an odd
+number of paths (7, 15, 23, 31, … nodes). Computer-assisted argument in
+[`younso_table_check.md`](tools/meet/referee/younso_table_check.md), not refereed yet: **Conjecture**.
+
+The trees without one:
+
+![the exceptions](figures/subcubic_alpha_exceptions.png)
+
+One that has it, with three bare spine nodes in a row. Every arc is above the gap between nodes 5 and 6:
+
+![an example with 11 nodes](figures/subcubic_alpha_example.png)
+
+## Doubling
+
+Make a tree twice as large: every node becomes a pair of nodes joined by an edge, and each old edge is hung on either node of its two pairs. The new numbers are twice the old
+ones, and the two numbers of a pair always add up to the largest number (Broersma and Hoede 1999: **Classical**). If the small tree has equally many nodes on both
+[sides](#side) and every node can be given every number its side allows, the same is true of the large one: [note](notes/new_trees_from_placement_26dec.md), §9, not refereed yet: **Conjecture**.
+
+![a path of 4 nodes, a tree of 8 nodes over it, and its linear diagram](figures/doubling.png)
 
 ## Status words
 
