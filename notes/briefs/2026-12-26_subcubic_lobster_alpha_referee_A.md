@@ -1,0 +1,13 @@
+# Brief: referee A, α-labellings of all lobsters with at most 3 edges per node (26 Dec 2026)
+
+**Target** A. **Missing step.** `tools/meet/referee/younso_table_check.md` (row 309; one writer) rebuilt the table of Younso's subcubic lobster preprint (hexagon 2611.01156v1) and, as its own lead, states: every lobster with at most 3 edges per node, bare runs of any length included, has an α-labelling, except five trees (0PL=0C0, 8 nodes; 0CL, 9; LCL and 00CL, 10; 0PCL, 12) and the family (0P)^k 0 with k odd (7, 15, 23, … nodes), which has none by the known parity condition. Method: Younso's ring lemma with α start rows, blocks of at most 6 spine nodes, two closure programs, one hand. Status Conjecture. It would answer Question 6.2.1 of Brinkmann et al. for lobsters.
+
+**Task.** Attack it, starting where the file says to. Write your own programs from the text before opening the writer's code. (1) The ring lemma with α: read the hand argument line by line; does wrapping keep the gap with every arc above it? (2) Your own complete search for α-labellings of every such lobster to as many nodes as time allows (at least 20): are the exceptions exactly the five and the family? Compare with the published counts of trees without α-labellings (Brinkmann et al.; our LITERATURE.md). (3) Your own closure check: the table (scratch store, `deg3rows/`) tested from the definition, and that every word is served, 000 and short lobsters included. (4) The parity argument for the family, by hand. (5) Build whole α-labellings on random and adversarial words of 30 to 2,000 nodes following the argument, tested from the definition. (6) Light literature look under its names (α-labelling / α-valuation of lobsters, subcubic, Brinkmann Question 6.2.1): say what you searched.
+
+**Ends when:** stands / stands with repairs / gap (smallest lobster). Write `tools/meet/referee/subcubic_lobster_alpha_A.md`, verdict first. If it stands, write the brief for reader B yourself as `notes/briefs/2026-12-26_subcubic_lobster_alpha_reader_B.md`.
+
+**Gear.** Report ONCE, at the end, with send_message to the parent.
+
+**Prior hits.** `tools/meet/referee/younso_read.md`; README §35, §43 to 43.2; `src/lobster/DEG3.md` (Statement D: α with both ends placed, no 000); Luiz 2018; Morgan 2005; Krop 2014; Anick 2016 Lemma 2 (parity).
+
+**Size.** One session, at most 2 helpers; a fifth for your own lead. Scratch store allowed (tree names and counters only, nothing personal; export SCRATCH_URL=https://scratch-production-8d75443a.up.railway.app). Branch `claude/youthful-keller-1aenwz` only; pull before push (clone may be shallow); no binaries or raw logs; never write Proved.
