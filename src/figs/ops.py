@@ -20,7 +20,7 @@ def colours(E):
     _, D = ops.depths(E, 0)
     return [B1 if D[x] % 2 == 0 else Y1 for x in range(ops.size(E))]
 
-def panel(ax, E, x0, title, red=(), rednodes=()):
+def panel(ax, E, x0, title, red=(), rednodes=(), shift=0):
     assert ops.is_graceful(E), E
     n, col = ops.size(E), colours(E)
     red = {tuple(sorted(e)) for e in red}
@@ -29,7 +29,7 @@ def panel(ax, E, x0, title, red=(), rednodes=()):
         ax.add_patch(Arc((x0 + (a + b) / 2, 0), b - a, b - a, theta1=0, theta2=180, color=c, lw=2.2 if (a, b) in red else 1.3))
     for x in range(n):
         ax.scatter([x0 + x], [0], s=250, c=col[x], edgecolors=ROOT if x in rednodes else INK, linewidths=2.2 if x in rednodes else 1, zorder=3)
-        ax.text(x0 + x, 0, str(x), ha="center", va="center", fontsize=8.5, zorder=4, color=INK)
+        ax.text(x0 + x, 0, str(x - shift).replace("-", "−"), ha="center", va="center", fontsize=8.5, zorder=4, color=INK)
     ax.text(x0 + (n - 1) / 2, -0.75, title, ha="center", va="top", fontsize=9, color=INK)
     return x0 + n - 1
 
@@ -50,6 +50,18 @@ def draw(name, before, after):
         x = panel(ax, E, x, cap, red, rn)
     ax.set_xlim(-0.6, x + 0.6); ax.set_ylim(-1.5, top); ax.set_aspect("equal"); ax.axis("off")
     fig.savefig(os.path.join(OUT, "ops_%s.png" % name), dpi=170); plt.close(fig)
+
+def mirror_pic():
+    """a new leaf at n on node 0, and the mirror image: a new leaf at -1 on node n-1, nothing renumbered"""
+    P = [(0, 3), (1, 3), (1, 2)]
+    right = good(ops.leaf_at_end(P, 0))                  # 0..4, no renumbering
+    left = good(ops.leaf_at_end(P, 3))                   # 0..4; drawn shifted down by 1, so it reads -1..3
+    assert ops.norm((a - 1, b - 1) for a, b in left) == ops.norm(P + [(-1, 3)])
+    fig = plt.figure(figsize=(7, 2.1)); ax = fig.add_axes([0, 0, 1, 1])
+    panel(ax, left, 0, "new node −1 on node 3", red=[(0, 4)], rednodes=(0,), shift=1)
+    panel(ax, right, 6.5, "new node 4 on node 0", red=[(0, 4)], rednodes=(4,))
+    ax.set_xlim(-0.6, 11.1); ax.set_ylim(-1.5, 2.3); ax.set_aspect("equal"); ax.axis("off")
+    fig.savefig(os.path.join(OUT, "ops_leaf_mirror.png"), dpi=170); plt.close(fig)
 
 def T(E, cap, red=(), rn=()): return (ops.norm(E), cap, red, rn)
 
@@ -162,6 +174,7 @@ def main():
     draw("no_gap", [], T(bad, "no gap takes a new leaf on node 2", rn=(2,)))
     draw("no_removal", [], T([(0, 3), (0, 4), (1, 2), (2, 4)], "neither leaf can be deleted and the gap closed", rn=(1, 3)))
     spider_pic()
+    mirror_pic()
     print("pictures written")
 
 def spider_pic():

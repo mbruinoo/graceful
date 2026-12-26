@@ -161,6 +161,7 @@ def jump(E, old, new):
 def transfer(E, u, v, moved):
     """re-hang one or two branches from u to v (Hrnciar and Haviar)"""
     if not is_graceful(E): return NOT_G
+    if not (0 <= u < size(E) and 0 <= v < size(E)): return "no such node"
     if len(moved) not in (1, 2) or len(set(moved)) != len(moved) or u == v: return "move one branch, or two different ones"
     if not all(c in nbrs(E, u) for c in moved): return "every moved node must be a neighbour of u"
     if any(v in branch(E, c, u) for c in moved): return "v lies inside a moved branch"
@@ -192,7 +193,7 @@ def loop_move(E, Z):
     if not is_graceful(E): return NOT_G
     P, _ = depths(E, 0)
     Z = set(Z)
-    if not Z or 0 in Z: return "Z must be a set of nodes other than 0"
+    if not Z or 0 in Z or not Z <= set(range(size(E))): return "Z must be a set of nodes other than 0"
     if {abs(z - P[z]) for z in Z} != Z: return "the edge lengths of Z (towards 0) must be exactly the numbers in Z"
     gone = [tuple(sorted((z, P[z]))) for z in Z]
     return norm([e for e in norm(E) if e not in gone] + [(0, z) for z in Z])
@@ -240,6 +241,7 @@ def join(A, x, B, y):
     if k is None: return "the first tree is not alpha-labelled"
     if not is_graceful(B): return "the second tree is not graceful"
     s, b = k + 1, size(B)
+    if not (0 <= x < size(A) and 0 <= y < b): return "no such node"
     want = x + b - s if x <= k else x - s
     if y != want: return "with x = %d the second node must be numbered %d" % (x, want)
     newA = renum(A, lambda z: z if z <= k else z + b)
@@ -290,6 +292,7 @@ def stack(pieces, order, cuts, new_edges=None):
     K = len(pieces)
     if sorted(order) != list(range(K)) or len(cuts) != K - 1 or sorted(c[4] for c in cuts) != list(range(1, K)):
         return "k pieces need an order, k-1 new edges and the levels 1 .. k-1"
+    if not all(0 <= u < size(pieces[i]) and 0 <= w < size(pieces[j]) for i, u, j, w, _ in cuts): return "no such node"
     T = {(i, z) for i, P in enumerate(pieces) for z in range(size(P))}
     adj = {t: [] for t in T}
     new = [((i, a), (i, b)) for i, P in enumerate(pieces) for a, b in P] + [((i, u), (j, w)) for i, u, j, w, _ in cuts]

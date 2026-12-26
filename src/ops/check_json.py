@@ -28,9 +28,9 @@ def inputs(name):
             yield from (dict(E=E, x1=a, x2=b) for a, b in itertools.combinations(leaves(E), 2))
         if name == "jump": yield from (dict(E=E, old=e, new=(a, a + length(e))) for e in E for a in range(n - length(e)))
         if name == "transfer":
-            yield from (dict(E=E, u=u, v=v, moved=list(m)) for u in range(n) for v in range(n) for r in (1, 2)
+            yield from (dict(E=E, u=u, v=v, moved=list(m)) for u in range(n) for v in range(-1, n + 1) for r in (1, 2)
                         for m in itertools.combinations(nbrs(E, u), r))
-        if name == "loop_move": yield from (dict(E=E, Z=list(Z)) for r in (1, 2, 3) for Z in itertools.combinations(range(1, n), r))
+        if name == "loop_move": yield from (dict(E=E, Z=list(Z)) for r in (1, 2, 3) for Z in itertools.combinations(range(1, n + 1), r))
         if name == "gap_split": yield from (dict(E=E, g=g, y=y, moved=nbrs(E, y)[:1]) for g in range(n + 1) for y in range(n))
         if name == "double": yield dict(E=E, choice=[0] * (n - 1))
         if name == "two_copies": yield from (dict(G=E, v=v) for v in range(n))
@@ -39,8 +39,8 @@ def inputs(name):
     if name in ("join", "glue"):
         for P, Q in itertools.product(small, small):
             x, y = ("x", "y") if name == "join" else ("u", "v")
-            for a in range(size(P)):
-                for b in range(size(Q)): yield {"A": P, "B": Q, x: a, y: b}
+            for a in range(-1, size(P) + 1):
+                for b in range(-1, size(Q) + 1): yield {"A": P, "B": Q, x: a, y: b}
     if name == "copies":
         for H, Q in itertools.product(small, small): yield from (dict(H=H, G=Q, r=r) for r in range(size(Q)))
     if name == "leaves_everywhere":
@@ -57,7 +57,6 @@ def main():
     for op in data["operations"]:
         f, total, yes = globals()[op["id"]], 0, 0
         for args in inputs(op["id"]):
-            if op["id"] == "join" and args["x"] >= size(args["A"]): continue
             out = f(**args)
             said = bool(eval(op["test"], dict(globals(), re=re, **args)))
             assert said == (not isinstance(out, str)), (op["id"], args, said, out)
