@@ -530,3 +530,164 @@ the first component is one edge and there is a second (1,020 of 2,044 small case
 the proof is graceful in 234 of 666 small cases, and for two graphs with 6 edges and 6 nodes under no α-labelling of G; whether the statement
 holds for them was not tested. Lemma 1, Theorem 3.1, Proposition 1, Theorem 3.3, Theorem 4.2: 0 failures on 1,089, 3,375, 203, 20,082 and 434
 small cases.
+
+## 13. Five lobster papers supplied by the author, overlap read 26 Dec 2026
+
+**Result. None of the five states that a chosen node of a lobster can be put on a chosen place, and none works with α-labellings: not found
+in these papers, for README §43 and for Statement T of [`src/lobster/ANYLETTERS.md`](../src/lobster/ANYLETTERS.md). What is known from them is
+existence of a graceful labelling for two parts of our lobster class: the trees with a perfect matching (Morgan; the same statement as Broersma
+and Hoede 1999, Corollary 11, by Krop's account) and the trees with a matching that misses one node (Krop, whose proof rests on a proposition
+that is false as printed).** The other three papers reach no tree of our class with 19 or more nodes. The verdicts of §1 are unchanged.
+
+Our class here: lobsters with at most 3 edges per node, each spine node bare, or with one leaf, or with one leg of 2 nodes, or with one node
+carrying two leaves. This was an overlap read, not a transcription: statement pages as page images, proofs only as far as needed to see what
+kind of labelling comes out. Every worked figure that could be typed was typed as an edge list and tested by program (scratch script
+`lob5/scripts/figs.py`): 7 figures, all graceful as printed, 2 of them α. All five: **seen**.
+
+| Paper | Class of trees | Kind of labelling | Label of a named node | Trees of our class reached | Verdict for our statements |
+|---|---|---|---|---|---|
+| Morgan 2005 | lobsters with a perfect matching (and some trees one step wider) | graceful, strongly graceful by construction; α not mentioned, and not α in general | one end of the spine gets 0, its neighbour the largest | those with a perfect matching | **Partly known**: existence, graceful, for that part. Places: not found |
+| Krop 2014 | lobsters with a matching missing one node | graceful | the missed node gets the largest | those with such a matching (odd number of nodes) | **Partly known**: existence, graceful, for that part, with a gap in the proof. Places: not found |
+| Mishra and Panigrahi 2006 | lobsters where every spine node but the first has an even number (2 or more) of branches | graceful; not α in the worked example | "x_m gets the largest label and x_{m−1} gets the label 0" | none with more than 11 nodes | **Not found** |
+| Wang, Jin, Lu, Zhang 1994 | the same with one kind of branch throughout and 3 or more at the first spine node | graceful; not α in the figures | from the construction only | none | **Not found** |
+| Hrnčiar and Haviar 2001 | trees of diameter 5 | graceful; not α in the figures | 0 on a caterpillar node of largest eccentricity or next to one (Lemma 2) | none with more than 14 nodes | **Not found** |
+
+### 13.1 Morgan, *All lobsters with perfect matchings are graceful*, Univ. Alberta TR05-01, January 2005
+
+12 PDF pages (title page, then printed 1 to 11). The text layer is unusable, so read from page images: 9 of 12 (title, printed 1 to 5, 9 to
+11). Not read: printed pp. 6 to 8, the case analysis showing the labels are distinct.
+
+1. **Theorem 3, printed p. 2:** "Any 3-distant tree satisfying both of the following properties is graceful. 1. The tree has a perfect
+   matching. 2. The tree can be constructed by attaching paths of length two to the vertices of a 1-distant tree (caterpillar); these
+   attachments are made by identifying an end vertex of each path of length two with a vertex of the 1-distant tree." **Corollary 4, printed
+   p. 10:** "All 2-distant trees (lobsters) with perfect matchings are graceful." (m-distant, Definition 2: every node within m steps of a
+   longest path.) *Kind:* graceful only is claimed. The rule (printed pp. 3 to 4) gives each matching edge a number s and labels its two ends
+   "s_{i,j} and n − 1 − s_{i,j}", so every matched pair sums to n − 1: this is Broersma and Hoede's *strongly graceful*, though the report
+   does not use the word. It is α exactly when every s is below n/2. Figure 1 (10 nodes) and Figure 4 (22 nodes), typed and tested: graceful,
+   and both α. The rule itself, programmed from equations (1) and (3) for all 364 sequences f with f(0) = 1, entries 1 to 3 and at most 6
+   entries: graceful 364 of 364, α 152 of 364; smallest case not α is f = (1, 3, 1), 10 nodes (the s-side gets 0, 1, 2, 4, 6). This agrees
+   with Luiz 2018, Thm 4.13 (strongly-α if and only if the contree is balanced and α).
+2. *Named node:* "s_{0,1} = 0" where e_{0,1} is the matching edge "containing a pendant vertex of P_{C_T}" (printed p. 3): one end node of
+   the caterpillar's longest path gets 0 and its neighbour n − 1. Nothing about any other node, and no choice.
+3. *Method:* a closed formula read along the spine from one end: matching edges get the odd edge labels, the edges joining them the even
+   ones, in decreasing order n − 2, n − 4, … as one walks away from the first end. It is **not our induction** (no block removed at both
+   ends, no cut, no smaller lobster labelled the same way); it is the doubling idea, written as a formula. *Same result as Broersma and
+   Hoede?* Krop (below, p. 1 to 2) says so: Morgan proved it "although this claim was already stated in slightly different language as
+   Corollary 11 in [2]" (Broersma and Hoede, Ars Combin. 51, 1999). Morgan's report does not cite Broersma and Hoede; its 12 references are
+   Bermond, Bhat-Nayak and Deshmukh, Bloom, Chen–Lu–Yeh, Gallian, Ling, three of Morgan's own on Skolem sequences, Ng, Ringel, Rosa. Its
+   Theorem 3 is worded for a slightly wider class than lobsters (legs of 2 nodes on a caterpillar with a perfect matching); in both the
+   matching edges contract to a caterpillar, which is Broersma and Hoede's hypothesis. Luiz Thm 4.13 is the α form and is strictly more
+   than Morgan gives. I did not reopen Broersma and Hoede for this read.
+4. *Our class:* a lobster of our class has a perfect matching exactly when it has no node with two leaves and every maximal run of spine
+   nodes without a leaf (bare, or with a leg of 2 nodes) has even length. For these: a graceful labelling with one spine end on 0. α only
+   when the contracted tree is balanced. No second end, no other place.
+5. *Open problems:* none stated; Bermond's conjecture is cited (printed p. 2).
+6. **Verdict: partly known** (existence of a graceful labelling for the perfect-matching part of the class, one spine end on 0; already
+   Broersma and Hoede 1999). Both ends on chosen places, α: **not found in this paper**.
+
+### 13.2 Krop, *Lobsters with an almost perfect matching are graceful*, arXiv:1402.3994v1 (17 Feb 2014)
+
+4 pages; all read in the text layer, pp. 2 and 3 also as page images. No figures.
+
+1. **Theorem 1.6, p. 2:** "Every lobster with a matching that covers all but one vertex, that is, an almost perfect matching, is graceful."
+   Quoted tools: Theorem 1.3 (Broersma–Hoede) "Every tree is graceful if and only if every tree containing a perfect matching is strongly
+   graceful"; Theorem 1.5 (Superdock) "If the tree T has an almost perfect matching, and the contree of T is 0-rotatable, then T is
+   graceful"; Theorems 2.2 and 2.4 (Stanton and Zarnke's Δ and Δ₊₁). **Proposition 2.5, p. 3:** "Let T be a tree with an almost perfect
+   matching M. For every path of maximum length with end vertex v, T accepts an almost perfect matching which covers all vertices but v."
+   *Kind:* graceful; α is not mentioned and the Δ₊₁ labelling is not α in general.
+2. *Named node:* the node u missed by the matching "receives the maximum label" (pp. 3 to 4), as the exceptional node of Δ₊₁; u is taken to
+   be an end of a longest path. Also quoted: Rosa's labelling of a caterpillar "in which any end vertex on a path of maximum length may be
+   labeled 0", and Definition 1.4 (0-rotatable).
+3. *Method:* contract the matching to get a caterpillar, label it by Rosa's zigzag complemented so that u is largest, and blow each other
+   node up to an edge by Δ₊₁ with P₂ (the generalised form of Burzio and Ferrarese, which lets two copies be joined at either end). This is
+   **doubling, not our induction**. *Credit:* the perfect-matching case is credited to Broersma and Hoede (Corollary 11) with Morgan
+   as a later rediscovery (Bull. ICA 53, 2008, 82–86 is the version cited); the approach to Superdock's thesis; the theorem is said to answer
+   "Conjecture 2.14 of [3]" (Barrientos and Krop, arXiv:1402.0196, not seen).
+4. *Our class:* the trees with an odd number of nodes and a matching missing one node (for example one node with two leaves and everything
+   else matched). Graceful only; the label of the missed node only.
+5. *Open problems:* none stated in the paper itself.
+6. **Verdict: partly known** (existence, graceful, for that part of the class, subject to the gap below). Places and α: **not found in this
+   paper**.
+
+*Defect noticed.* Proposition 2.5 is false as printed. Take the caterpillar with spine 1–2–3–4–5–6, one leaf z at 3 and two leaves x, y at 4
+(9 nodes). It has a matching missing only y (12, 3z, 4x, 56). Its only longest path is 1…6, and no matching misses only 1 or only 6
+(program: the nodes that can be the missed one are x and y alone). The slip in the proof is the sentence "every leaf edge of T must be in
+M", which fails when the missed node is a leaf. The proof of Theorem 1.6 uses the proposition to make u an end of a longest path of T. In
+the example y is still an end of a longest path of the *contracted* caterpillar, which is what Rosa's labelling needs, so the theorem may
+well stand with a repaired proposition; I did not try to repair it. **Status of this remark: one reader, one program, not refereed.**
+
+### 13.3 Mishra and Panigrahi, *Graceful lobsters obtained by component moving of diameter four trees*, Ars Combin. 81 (2006) 129–146 (manuscript dated 9 July 2004)
+
+A scan without text layer, 18 pages; 17 read as page images (not read: p. 142, the proofs for Tables 2.1(b) and 2.2).
+
+1. **Theorem 2.3, p. 136:** "The tree T_1 in Construction 2.2 is graceful." **Theorem 2.4, p. 137:** "The lobsters in the Tables 2.1, 2.2
+   and 2.3 below are graceful." **Theorem 2.6, p. 144:** "The following lobsters are graceful", three more lists. The class (abstract):
+   lobsters of diameter at least five "in which the degree of the vertex x_m is odd and the degree of each of the remaining vertices on the
+   central path is even"; in every row of the tables x_0 carries an odd number of branches and each x_i, i ≥ 1, an even non-zero number, of
+   one kind or of two kinds in listed combinations (branch = a star K_{1,s} whose centre is joined to the spine; odd, even or pendant by s).
+   *Kind:* graceful only. The worked example (Figures 7 to 11, 92 nodes) is too dense in the scan to type; two readings from Figure 11
+   decide it: x_5 = 0 has a branch centre labelled 9, and x_6 = 91 has branch centres 81 and 80, so the side of 0 holds 81 and the other
+   side holds 9. **Not α.** Figures tested by program: none.
+2. *Named node:* **Concluding Remark, p. 145:** "In all the lobsters to which we have given a graceful labeling in this paper, the vertex
+   x_m gets the largest label and x_{m−1} gets the label 0." Lemma 1.7, pp. 133–134 (credited to Hrnčiar and Haviar): a diameter-four tree
+   with centre a_0 of degree 2k + 1 has a graceful labelling with "f(a_0) = 0 and the labelings of the neighbours of a_0 are 1, 2, …, k, q,
+   q − 1, …, q − k". So the last spine node and the one before it are on the two extreme labels; the first spine node is not placed.
+3. *Method:* fold the whole lobster onto x_0 to get a diameter-four tree, label it (Lemma 1.7), then for i = 1, …, m: add the next spine
+   node as a leaf at the node labelled 0 with the new largest label, move to it the branches that belong further along (Lemma 1.6: two
+   components at a with f(u) + f(v) = f(a) + f(b) may be moved to b), and complement ("inverse transformation"); Lemma 2.1, p. 134, keeps the
+   pair sums alternating so the step can be repeated. This shares one feature with our induction, **one spine node per step, carrying the
+   new largest edge**, but it is one-sided, it is Rosa's "add a leaf at 0 and complement" plus transfers, it needs two or more branches at
+   every spine node to have pairs to move, and it keeps neither α nor any place other than 0 and the largest. Not the same idea as removing
+   a block at both ends, and no cut.
+4. *Our class:* each x_i with 1 ≤ i ≤ m − 1 has 2 or more branches, so 4 or more edges. With at most 3 edges per node only m = 1 is left:
+   at most 11 nodes. Nothing at 19 nodes or more.
+5. *Open problems:* none stated. The Concluding Remark adds that a caterpillar may be attached at x_m, or suitable branches at x_{m−1}.
+   Remark 2.5, p. 144: Table 2.3(i) "is the main result of Wang et al." except that there the number of branches at x_0 is at least three.
+6. **Verdict: not found in this paper.**
+
+*Misprints:* reference [4] has "Havier" for Haviar; Gallian's survey is given as "DS5".
+
+### 13.4 Wang, Jin, Lu, Zhang, *The gracefulness of a class of lobster trees*, Math. Comput. Modelling 20 no. 9 (1994) 105–110
+
+6 pages; p. 105 in the text layer, pp. 106 to 110 as page images (the text layer garbles the formulas).
+
+1. **Theorem 1, pp. 107–108:** for a graceful tree T whose node 0 has neighbours labelled as in condition (4), (1) "Sticking to the
+   vertices 0 of T … a path H = x_0 x_1 … x_m, m ≥ 1, one gets a graceful tree T · H", with the labels given by formula, and (2) of the
+   2n + 1 components at 0, "2λ_0 + 1 components of these can be retained at x_0 … and 2λ_i components of the others can be moved,
+   respectively, to vertices x_i (1 ≤ i ≤ m). Thus, one can obtain a graceful new tree G." **Theorem 2, p. 109:** "Let {T_i} (i = 1, 2, …,
+   2n + 1) be star trees, whose degrees of the center vertices are all positive evens (or positive odds). For given positive integers λ_0,
+   λ_1, …, λ_m with Σ λ_i = n, from {T_i}, select out 2λ_0 + 1, 2λ_1, …, 2λ_m components and stick these respectively to the m + 1 vertices
+   of the path H = x_0 x_1 … x_m. Then the derived lobster tree R is graceful." *Kind:* graceful only. Figure 3(b) (48 nodes, the
+   intermediate caterpillar), Figure 4 (48 nodes) and Figure 5 (53 nodes), typed and tested: all three graceful as printed, none α.
+2. *Named node:* Lemma 3, p. 107 (credited to Jin and Wang 1993): a diameter-4 tree with centre a_0 of degree 2n + 1 and no leaf at the
+   centre has a graceful labelling with "f(a_0) = 0", neighbours k and q − k, and one neighbour on q. In the figures the last two spine nodes
+   are on the two extreme labels (0 and 47; 0 and 52), as Mishra and Panigrahi's remark says of their own. Nothing chosen.
+3. *Method:* the one Mishra and Panigrahi took over (§13.3 item 3): a double star, a leaf added at 0 with the new largest label, complement,
+   move pairs of components whose labels sum to the right constant (Lemma 1, credited to Long 1991; Lemma 2: the condition survives the
+   complement). One-sided, graceful only. **Not our induction**, for the same reasons.
+4. *Our class:* every x_i has 2 or more stars (x_0 three or more), so interior spine nodes have 4 or more edges. **None.**
+5. *Open problems:* none; Bermond's conjecture is cited.
+6. **Verdict: not found in this paper.**
+
+*Misprints:* Theorem 1 has "m = 2 (mod 2)" and "m = 3 (mod 3)" for m even and m odd; Theorem 2 prints the sum of the λ_i from i = 1, where
+Theorem 1 and the count 2n + 1 need i = 0; the introduction has "Huang Koezig and Rosa".
+
+### 13.5 Hrnčiar and Haviar, *All trees of diameter five are graceful*, Discrete Math. 233 (2001) 133–150
+
+18 pages. pp. 133–141 and the reference page read in the text layer, pp. 134, 137, 140 also as page images; pp. 142–149 (the cases of
+Theorem 3) only searched for statements and for the words conjecture, problem, open.
+
+1. **Theorem 1, p. 137:** "Every tree of diameter 4 is graceful." (a new proof). **Theorem 2, p. 138:** "Every tree T of diameter 5 is
+   graceful or nearly graceful". **Theorem 3, p. 143:** "Every tree of diameter 5 is graceful." *Kind:* graceful only; Figure 8 (20 nodes)
+   and Figure 12 (22 nodes), typed and tested: graceful as printed, not α.
+2. *Named node:* **Lemma 2, p. 134:** if f(u) = 0 or f(u) = n in a graceful tree T, and v is a node of a caterpillar H that "either has a
+   maximal eccentricity or is adjacent to a vertex of maximal eccentricity", then gluing u to v gives a graceful tree. This is the source of
+   "place 0 for a caterpillar end or its neighbour" already recorded in §3 from Superdock; now seen in the paper. Proof of Theorem 1: "a
+   graceful labelling such that the label of the central vertex is maximal".
+3. *Method:* **Lemma 3, pp. 134–135**, the transfer: if u_1, u_2 are neighbours of u and "f(u_1) + f(u_2) = f(u) + f(v)", the two branches
+   may be moved from u to v (or one branch if 2f(u_1) = f(u) + f(v)); start from a labelled star or double star and run chains of transfers
+   0 → n − 1 → 1 → n − 2 → …, of a "first type" (labels k, …, k + m) and a "second type" (two such sections). This is the component
+   moving of §13.3 and §13.4 (which credit it to Long 1991 and to this paper). **Not our induction.**
+4. *Our class:* a tree of diameter 5 with at most 3 edges per node has at most 14 nodes. Nothing at 19 nodes or more.
+5. *Open problems:* none stated. The introduction notes "It is not known whether every lobster … is graceful."
+6. **Verdict: not found in this paper** beyond Lemma 2, already counted in §3.
