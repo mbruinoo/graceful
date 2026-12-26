@@ -1,0 +1,28 @@
+// every word of n nodes, 26 <= n <= 37: one cut into two pieces of at most 25 nodes from the own tables; what is left: parity, then a search tested from the definition
+// then one own block with a rest of at most 25 nodes; usage: baseA TAB n BLOCKS.  From 35 nodes on pairs with p, q in 1..4 are left to the step (stepA)
+#include "ra.h"
+static vector<array<u32,20>> tab;
+struct K3{int x,y,sg;}; static unordered_map<u64,array<u8,280>> B; static u64 key(int x,int y,int s){ return ((u64)x<<33)|((u64)y<<1)|s; }
+int main(int c,char**v){ setvbuf(stdout,0,_IOLBF,0); const int N=25; Trie R; R.build(N); tab.resize(R.ch.size()); { FILE*f=fopen(v[1],"rb"); if(!f||fread(tab.data(),sizeof(tab[0]),tab.size(),f)!=tab.size()) return 1; fclose(f);} int n=atoi(v[2]);
+  { Trie S; S.build(15); FILE*f=fopen(v[3],"rb"); K3 k; array<u8,280> a; while(fread(&k,sizeof k,1,f)==1){ if(fread(a.data(),280,1,f)!=1) return 1; B[key(conv(S,R,k.x),conv(S,R,k.y),k.sg)]=a; } fclose(f); }
+  // all q at once for the five p: which pairs still needed can be had by one block with a rest of at most 25 nodes
+  auto via=[&](const vector<int>&w,u32*need){ int m=w.size(),sg=(m-1)&1; int x=0; auto left=[&]{ for(int p=0;p<5;p++) if(need[p]&0xfff) return true; return false; }; for(int i=1;i<m;i++){ x=R.ch[x][w[i-1]]; if(R.sz[x]>15) break; int y=0; for(int j=1;i+j<m;j++){ y=R.ch[y][w[m-j]]; int k=R.sz[x]+R.sz[y]; if(k>16) break; if(n-k>N) continue; if(!left()) return; auto it=B.find(key(x,y,sg)); if(it==B.end()) continue; int M=0; for(int t=i;t<m-j;t++) M=R.ch[M][w[t]]; u64 cl=0; for(int P=0;P<6;P++) cl|=(u64)(tab[M][P]&63)<<(6*P); for(int p=0;p<5;p++) for(u32 z=need[p]&0xfff;z;z&=z-1){ int q=__builtin_ctz(z); int b0=(p*12+q)*36; u64 t; memcpy(&t,it->second.data()+(b0>>3),8); if((t>>(b0&7))&cl) need[p]&=~(1u<<q); } } } };
+  // words = prefix of about n/3 nodes, then free
+  vector<int> st; int H=9; for(int i=1;i<(int)R.ch.size();i++) if(R.sz[i]<=H&&R.sz[i]+3>H) { bool leaf=R.sz[i]==H; if(leaf) st.push_back(i); else { // prefix that can jump over H
+        for(int l=1;l<3;l++) if(R.sz[i]+l+1>H) st.push_back(-(i*4+l)); } }
+  atomic<long> ind{0},words{0},exc{0},left_{0},open{0},imp{0}; mutex mu; vector<string> lf; 
+  struct Item{ vector<int> w; int p,q; }; vector<Item> items;
+  par(st.size(),[&](size_t z,int){ vector<int> w; if(st[z]>0) w=R.word(st[z]); else { w=R.word((-st[z])/4); w.push_back((-st[z])%4); } long cnt=0; vector<Item> loc; vector<int> pid{0}; int sz=0; for(int l:w){ pid.push_back(R.ch[pid.back()][l]); sz+=l+1; }
+    vector<int> total; int cA[64]={0},cB[64]={0}; // nodes on side 0 / 1 of prefix
+    auto side=[&](int k){ int l=w[k-1]; int own=l==2?2:1,oth=l?1:0; int s=(k-1)&1; cA[k]=cA[k-1]+(s?oth:own); cB[k]=cB[k-1]+(s?own:oth); }; for(size_t k=1;k<=w.size();k++) side(k);
+    function<void(int)> rec=[&](int sz){ if(sz==n){ cnt++; int m=w.size(); int ls=(m-1)&1; int Bc=ls?cB[m]:cA[m]; u32 got[5]={0,0,0,0,0}; int r=0,ys=0; for(int k=m-1;k>0;k--){ r=R.ch[r][w[k]]; if(r<0) break; ys=R.sz[r]; if(n-ys>N) continue; int x=pid[k],y=R.rev[r]; if(x<0) continue; int lx=(k-1)&1; int P=lx?cB[k]:cA[k],G=ls?cB[k]:cA[k]; int D=min(P,(int)R.c0[y]); const u32*Y=tab[y].data(); for(int p=0;p<5;p++){ u32 s=tab[x][p],g=0; for(int d=0;d<D;d++) g|=(-(s>>(P-1-d)&1))&Y[d]; got[p]|=g<<G; } }
+          u32 all=(1u<<Bc)-1; u32 nd[5]; bool any=false; for(int p=0;p<5;p++){ u32 need=(p&&n<35)?all&~1u:all&~31u; if(!ls) need&=~(1u<<p); nd[p]=p<cA[m]?need&~got[p]:0; any|=nd[p]!=0; } if(!any) return; via(w,nd); for(int p=0;p<5;p++){ u32 need=nd[p]; while(need){ int q=__builtin_ctz(need); need&=need-1; loc.push_back({w,p,q}); } } return; }
+      for(int l=0;l<3;l++){ if(sz+l+1>n) break; size_t k=w.size(); if(l==0&&w[k-1]==0&&w[k-2]==0) continue; w.push_back(l); int u=pid.back(); pid.push_back(u<0?-1:R.ch[u][l]); side(k+1); rec(sz+l+1); w.pop_back(); pid.pop_back(); } };
+    rec(sz); words+=cnt; lock_guard<mutex> g(mu); for(auto&i:loc) items.push_back(move(i)); });
+  fprintf(stderr,"n=%d words %ld items %zu\n",n,(long)words,items.size()); par(items.size(),[&](size_t z,int){ auto&I=items[z]; Tree T; T.addword(I.w,0); if(excluded(T,I.p,I.q)){ exc++; return; }
+    { // a rest of 26 to n-1 nodes: those sizes are settled before this one
+      int m=I.w.size(),sg=(m-1)&1,x=0; auto okr=[&](int i,int j,int P,int Q){ Tree Y; Y.addword(vector<int>(I.w.begin()+i,I.w.end()-j),0); int s2=(m-i-j-1)&1; return P>=0&&Q>=0&&P<Y.cnt[0]&&Q<Y.cnt[s2]&&!(s2==0&&P==Q)&&inT(P,Q)&&!excluded(Y,P,Q); };
+      for(int i=1;i<m;i++){ x=R.ch[x][I.w[i-1]]; if(n-R.sz[x]<=N) break; int P=R.cnt(x,R.lastside(x)),G=R.cnt(x,sg); for(int d=0;d<P&&I.q>=G;d++) if((tab[x][I.p]>>(P-1-d)&1)&&okr(i,0,d,I.q-G)){ ind++; return; }
+        int y=0; for(int j=1;i+j<m&&I.q<12;j++){ y=R.ch[y][I.w[m-j]]; int k=R.sz[x]+R.sz[y]; if(k>16||n-k<=N) break; auto it=B.find(key(x,y,sg)); if(it==B.end()) continue; for(int b=0;b<36;b++){ int z=(I.p*12+I.q)*36+b; if((it->second[z>>3]>>(z&7)&1)&&okr(i,j,b/6,b%6)){ ind++; return; } } } } }
+    left_++; int f[80]; int r=-1; for(int t=0;t<8&&r<0;t++) r=solve(T,I.p,I.q,f,200000L<<t,4,z+t*77); if(r==1){ if(!good(T,f)||f[T.spine[0]]!=I.p||f[T.spine.back()]!=I.q){ printf("BAD\n"); exit(1);} } else { (r?open:imp)++; lock_guard<mutex> g(mu); lf.push_back(str(I.w)+" ("+to_string(I.p)+","+to_string(I.q)+")"+(r?" open":" impossible")); } });
+  printf("n=%d left after cut and block %zu; ",n,items.size()); printf("words %ld excluded %ld by a longer rest %ld searched %ld impossible %ld open %ld\n",(long)words,(long)exc,(long)ind,(long)left_,(long)imp,(long)open); for(auto&s:lf) printf("  %s\n",s.c_str()); }

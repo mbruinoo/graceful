@@ -1,0 +1,6 @@
+// (1) excluded pairs are impossible: complete search at n <= N, all words, all excluded pairs. (2) the family 0 0 2 0 2 .. 0 2 0 0 with k legs: are all pairs excluded?
+// (3) one pair by complete search: exclA N word p q
+#include "ra.h"
+int main(int c,char**v){ int N=atoi(v[1]); Trie R; R.build(N); if(c>4){ vector<int> w; for(char*s=v[2];*s;s++) w.push_back(*s-'0'); Tree T; T.addword(w,0); int f[80]; printf("%s n=%d (%s,%s): %d\n",v[2],T.n,v[3],v[4],solve(T,atoi(v[3]),atoi(v[4]),f,4000000000L,1,1)); return 0; }
+  for(int n=4;n<=N;n++){ atomic<long> ex{0},met{0},open{0}; par(R.by[n].size(),[&](size_t i,int){ auto w=R.word(R.by[n][i]); if(w.size()<2) return; Tree T; T.addword(w,0); int s=(w.size()-1)&1; for(int p=0;p<T.cnt[0];p++) for(int q=0;q<T.cnt[s];q++){ if(!s&&p==q) continue; if(!excluded(T,p,q)) continue; ex++; int f[80]; int r=solve(T,p,q,f,400000000,1,1); if(r==1) met++; if(r<0) open++; } }); printf("n=%d excluded %ld met %ld open %ld\n",n,(long)ex,(long)met,(long)open); }
+  for(int k=1;k<=11;k++){ vector<int> w{0,0}; for(int i=0;i<k;i++){ w.push_back(2); w.push_back(0);} w.push_back(0); Tree T; T.addword(w,0); int s=(w.size()-1)&1; long a=0,e=0; for(int p=0;p<T.cnt[0];p++) for(int q=0;q<T.cnt[s];q++) if(s||p!=q){ a++; e+=excluded(T,p,q); } printf("legs %d nodes %d: pairs %ld excluded %ld\n",k,T.n,a,e); } }
