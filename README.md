@@ -6593,7 +6593,7 @@ short words, the end table for 0 to 37 nodes, the table for q = p + 1. First wri
 | Window lemma (now by hand) | 296 states, longest bad run 6 | writer, referee A; brute force to 14 letters by the last referee |
 | Whole labellings built and tested | 8,223 at 3,822 to 5,978 nodes, places 1,000 from an extreme; 0 wrong | reader B (2,744 more by referee A) |
 
-**From 32 places (Proved, computer-assisted; 26 Dec 2026).** In the Middle theorem 1,000 can be replaced by 32.
+**From 23 places (Proved, computer-assisted; 26 Dec 2026).** In the Middle theorem 1,000 can be replaced by 23, and by 17 when both spine ends are on one side (32 was entered first, the same day).
 Proof: [`notes/proofs/lobster_middle_low_B_26dec.md`](notes/proofs/lobster_middle_low_B_26dec.md) (reader B, by a
 simpler stopping rule and a three-layer stack; check in `notes/proofs/check_lobster_middle_low/`), after the first
 writer's [`lobster_middle_low.md`](notes/proofs/lobster_middle_low.md), which stands by its own route (two end
@@ -6602,10 +6602,10 @@ tables, 302,688 and 1,735,000 layouts in the referee's own search, 0 open). Refe
 [`lobster_middle_low_onB.md`](tools/meet/referee/lobster_middle_low_onB.md). Machine-only in reader B's route: end
 pieces of 11 to 18 nodes (251,039 labellings), 5,248 endings (16,926 layouts), 130 layouts of the jump; each has
 two programs. Whole labellings at distance exactly 32: 65,532 built and tested by the last referee, 0 wrong.
-Ledger rows 317 to 320. **Conjecture** (reader B's lead; one writer, one referee, who found it stands): 23 places,
-and 17 when both ends are on one side; the argument stops at 22.
+At 23: 61,584 whole labellings built and tested by the last referee, 0 wrong; reader B's check runs at 23 and 17 and refuses 21 and 16.
+Ledger rows 317 to 321. The room lemma stops at 22.
 
-Not covered: places between 5 and 31 from an extreme with ends on opposite sides (the lines below were written for the bound 1,000); words with a regular stretch of
+Not covered: places between 5 and 22 from an extreme with ends on opposite sides (the lines below were written for the bound 1,000); words with a regular stretch of
 6 letters and ends on opposite sides; the corners. **Conjecture** (one writer each, not refereed): 1,000 can be 250
 (referee A) or 125 (reader B: 69,552 labellings at distance 125 on 537 to 1,051 nodes, 0 wrong). **Observation**
 (two programs, ledger rows 297, 301): in 420 random such lobsters of 40 to 100 nodes every pair outside the corners
