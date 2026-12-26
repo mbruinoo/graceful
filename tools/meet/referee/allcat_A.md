@@ -1,6 +1,6 @@
 # Referee A: all caterpillars with at most 3 edges per node (ledger row 279)
 
-**Verdict: STANDS, with two small repairs to the text.** A second program, sharing nothing with the writer's, finds an α-labelling for every pair (node, place) of every caterpillar with at most 3 edges per node at **16 to 28 nodes**, the two exceptions (i) and (ii) aside. Every labelling was tested from the definition. Tree counts, pair counts and numbers of exceptions are the writer's, to the last digit. Both counting arguments are right. No tree chosen to break Conjecture H∞ at 32 to 61 nodes did. The status stays **Observation** (n ≤ 28), now with two programs; H∞ stays a **Conjecture**.
+**Verdict: STANDS, with two small repairs to the text.** A second program, sharing nothing with the writer's, finds an α-labelling for every pair (node, place) of every caterpillar with at most 3 edges per node at **16 to 31 nodes**, the two exceptions (i) and (ii) aside. Every labelling was tested from the definition. Tree counts, pair counts and numbers of exceptions are the writer's, to the last digit. Both counting arguments are right. No tree chosen to break Conjecture H∞ at 32 to 61 nodes did. The status stays **Observation** (n ≤ 31), now with two programs; H∞ stays a **Conjecture**.
 
 ## Repairs
 
@@ -20,9 +20,11 @@
 | 26 | 37,701 | 12,837,886 | 922,454 | 0 | 0 |
 | 27 | 60,813 | 22,325,177 | 1,563,343 | 45 / 24 | 0 |
 | 28 | 98,514 | 38,882,530 | 2,636,241 | 0 | 0 |
-| 29 to 31 | running | | | | |
+| 29 | 159,094 | 67,341,486 | 4,419,175 | 51 / 30 | 0 |
+| 30 | 257,608 | 116,660,862 | 7,429,613 | 0 | 0 |
+| 31 | 416,325 | 201,272,681 | 12,544,284 | 60 / 32 | 0 |
 
-No labelling failed the test. No pair was left open at any of these sizes, so the two pairs the writer had to finish with a longer search (26 and 30 nodes) are covered here too where the size is in the table.
+No labelling failed the test. No pair was left open at any of these sizes, so the two pairs the writer had to finish with a longer search (26 and 30 nodes) are covered here too.
 
 **The list of trees** was checked apart: [`trees.py`](allcat_A/trees.py) grows all such trees leaf by leaf up to isomorphism, 3 to 17 nodes, and gets the same numbers as the words up to reversal. It also counts the exceptions from their wording.
 
@@ -62,7 +64,7 @@ The three hardest (0.6 to 12 million steps) were all the end of a path or of a b
 ```sh
 cd tools/meet/referee/allcat_A; g++ -O3 -march=native -std=c++17 -fopenmp -o /tmp/wit witness.cpp; g++ -O3 -march=native -o /tmp/pos position.cpp
 for n in 7 8 9 10 11 12 13 14 15 16 17; do /tmp/wit complete $n; done; for n in 7 8 9 10 11 12 13 14 15; do /tmp/pos $n; done
-for n in $(seq 16 31); do /tmp/wit all $n; done            # 26: 40 s, 28: 3 min on 4 cores, doubling with each node
+for n in $(seq 16 31); do /tmp/wit all $n; done            # 26: 40 s, 28: 3 min on 4 cores, 31: 19 min on 3 cores
 python3 trees.py 17; for n in $(seq 32 48); do python3 hard.py $n 100 7$n; done | /tmp/wit words 300000 3 | tee /tmp/o
 awk '/^OPEN/{print $2,$4,$6}' /tmp/o | /tmp/wit pairs 2000 50000000
 ```
