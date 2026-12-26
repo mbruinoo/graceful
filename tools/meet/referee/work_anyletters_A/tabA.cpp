@@ -1,0 +1,19 @@
+// own tables of pairs (p,q), all class K words to N nodes: join smaller ones, then search for every pair of T still missing and not excluded.
+// Every searched labelling is tested from the definition.  usage: tabA N OUT BLOCKS   (from 19 nodes on a pair is first tried with one own block)
+#include "ra.h"
+struct K3{int x,y,sg;}; static unordered_map<u64,array<u8,280>> B; static u64 key(int x,int y,int s){ return ((u64)x<<33)|((u64)y<<1)|s; }
+int main(int c,char**v){ int N=atoi(v[1]); Trie R; R.build(N); size_t M=R.ch.size(); vector<array<u32,20>> tab(M); for(auto&a:tab) a.fill(0);
+  { Trie S; S.build(15); FILE*f=fopen(v[3],"rb"); K3 k; array<u8,280> a; while(fread(&k,sizeof k,1,f)==1){ if(fread(a.data(),280,1,f)!=1) return 1; B[key(conv(S,R,k.x),conv(S,R,k.y),k.sg)]=a; } fclose(f); }
+  auto via=[&](const vector<int>&w,int p,int q)->bool{ if(p>4||q>11) return false; int m=w.size(),sg=(m-1)&1,n=0; for(int l:w) n+=l+1; int x=0; for(int i=1;i<m;i++){ x=R.ch[x][w[i-1]]; if(R.sz[x]>15) break; int y=0; for(int j=1;i+j<m;j++){ y=R.ch[y][w[m-j]]; if(R.sz[x]+R.sz[y]>16) break; auto it=B.find(key(x,y,sg)); if(it==B.end()) continue; int b0=(p*12+q)*36; u64 t; memcpy(&t,it->second.data()+(b0>>3),8); t=(t>>(b0&7))&((1ull<<36)-1); if(!t) continue; int M=0; for(int k=i;k<m-j;k++) M=R.ch[M][w[k]]; while(t){ int b=__builtin_ctzll(t); t&=t-1; if(tab[M][b/6]>>(b%6)&1) return true; } } } return false; };
+  printf("words to %d nodes: %zu\n",N,M-1); 
+  for(int n=1;n<=N;n++){ auto&L=R.by[n]; atomic<long> blk{0},pairs{0},exc{0},srch{0},imp{0},open{0},excmet{0}; mutex mu; vector<string> note;
+    par((L.size()+63)/64,[&](size_t z,int){ for(size_t t=z*64;t<min(L.size(),z*64+64);t++){ int i=L[t]; auto w=R.word(i); auto&a=tab[i]; if(n==1){ a[0]=1; continue; }
+      int m=w.size(); vector<int> suf(m+1); int r=0; for(int k=m-1;k>=0;k--){ r=R.ch[r][w[k]]; suf[k]=R.rev[r]; } int x=0; int ls=(m-1)&1;
+      for(int k=1;k<m;k++){ x=R.ch[x][w[k-1]]; int y=suf[k]; int P=R.cnt(x,R.lastside(x)),G=R.cnt(x,ls); int D=min(P,R.cnt(y,0)); for(int p=0;p<R.c0[x];p++){ u32 s=tab[x][p]; for(int d=0;d<D;d++) if(s>>(P-1-d)&1) a[p]|=tab[y][d]<<G; } } } });
+    // turn over and reverse: T-pairs only need p<=4 from below; search the rest
+    par((L.size()+15)/16,[&](size_t z,int){ for(size_t t=z*16;t<min(L.size(),z*16+16);t++){ int i=L[t]; if(n==1) continue; int j=R.rev[i]; if(j<i) continue; auto w=R.word(i); int m=w.size(); Tree T; T.addword(w,0); int A=T.cnt[0],Bc=T.cnt[(m-1)&1]; bool same=(m-1)%2==0; auto&a=tab[i]; auto&b=tab[j];
+      auto set=[&](int p,int q){ a[p]|=1u<<q; b[q]|=1u<<p; p=A-1-p; q=Bc-1-q; a[p]|=1u<<q; b[q]|=1u<<p; };
+      for(int p=0;p<A;p++) for(int q=0;q<Bc;q++) if((a[p]>>q&1)||(b[q]>>p&1)) set(p,q);
+      for(int p=0;p<A;p++) for(int q=0;q<Bc;q++){ if(m==1?p!=q:(same&&p==q)) continue; bool t1=inT(p,q),t2=inT(A-1-p,Bc-1-q); if(n>=17&&!t1&&!t2) continue; pairs++; bool ex=excluded(T,p,q); if(ex) exc++; if(a[p]>>q&1){ if(ex) excmet++; continue; } if(ex) continue; if(n>=19){ vector<int> u(w.rbegin(),w.rend()); if(via(w,p,q)||via(u,q,p)||via(w,A-1-p,Bc-1-q)||via(u,Bc-1-q,A-1-p)){ blk++; set(p,q); continue; } } srch++; int f[80]; int r=solve(T,p,q,f,n<=16?LONG_MAX:200000,n<=16?1:3,i+p*31+q); if(r<0) r=solve(T,p,q,f,20000000,3,i+p*31+q+5); if(r==1){ if(!good(T,f)||f[T.spine[0]]!=p||f[T.spine.back()]!=q){ printf("BAD\n"); exit(1);} set(p,q); } else if(r==0) imp++; else open++; if(r<1&&n>=17){ lock_guard<mutex> g(mu); note.push_back(str(w)+" ("+to_string(p)+","+to_string(q)+")"+(r?" open":" impossible")); } } } });
+    printf("n=%d words %zu pairs asked %ld excluded %ld by a block %ld searched %ld impossible %ld open %ld; excluded but met %ld\n",n,L.size(),(long)pairs,(long)exc,(long)blk,(long)srch,(long)imp,(long)open,(long)excmet); for(auto&s:note) printf("  %s\n",s.c_str()); fflush(stdout); }
+  FILE*f=fopen(v[2],"wb"); fwrite(tab.data(),sizeof(tab[0]),M,f); fclose(f); }
