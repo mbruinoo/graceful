@@ -1,0 +1,11 @@
+# Brief: referee A, the cut statement for middle pairs (26 Dec 2026)
+
+**Target** A. **Missing step:** `src/lobster/middle/MIDDLE.md` section 2 ("Part 1", with facts F1, F2 of section 1) states and argues by hand, from Statement T (Proved, README 43.1; proof `notes/proofs/lobster_anyletters_26dec.md`) and Kotzig 1973 Lemma 5: a lobster word w = xy of class K with both pieces at least 25 nodes and not parity-type, and size conditions on x, has an α-labelling with spine ends on (p, q); corollary: both spine ends on one side, 2 or more apart, p at least 24 and q at most A − 26, always met; q = p + 1 by a finite check (mode S, one program). One writer, not refereed (ledger rows 300 to 302).
+
+**Task.** Attack Part 1 only (sections 1 and 2; not the four-piece statement, not sections 3 to 6). Write your own program from the text before opening the writer's code: for random and for adversarial words (parity-type neighbours, lopsided sides, pieces of exactly 25 nodes) at 50 to 120 nodes, find pairs the corollary promises and try to build the labelling by the stated cut, testing from the definition; also search small sizes for a promised pair that is impossible. Check that the hypotheses of T are met for each piece exactly as T is stated in README 43.1 (pair of T, both places exist, distinct on one side, counted from the bottom or from the top consistently), that "not parity-type" is used correctly (reader B's Lemma 1 from 25 nodes), and the finite check for q = p + 1 with a second program.
+
+**Ends when:** stands / stands with repairs (list lines) / gap (smallest case). Write `tools/meet/referee/lobster_middle_cut_A.md`, verdict first.
+
+**Prior hits.** `tools/meet/referee/anyletters_A.md`, `anyletters_onB.md` (house format); `notes/proofs/inner_25dec.md` (the caterpillar analogue of placing inner places by cuts); `notes/literature_inner_25dec.md` §1–13 (nothing of this kind found).
+
+**Size.** Small: one session, no helpers, about an hour; a fifth for your own lead. Scratch store allowed (tree names and counters only, nothing personal; export SCRATCH_URL=https://scratch-production-8d75443a.up.railway.app). Branch `claude/youthful-keller-1aenwz` only; pull before push; no binaries; never write Proved. Report to the parent with send_message.
