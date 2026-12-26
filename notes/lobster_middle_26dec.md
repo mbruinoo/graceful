@@ -98,7 +98,7 @@ Pairs in the first two rows count as met when T or the exact tables give every p
 
 > one place is 0 and the other is 0, 1, 2, 3 or 4.
 
-That is 9 pairs at each end if the spine ends are on opposite sides (18 in all), and 8 at each end on the same side (16 in all; two ends cannot share a place). They are the pairs Statement T leaves out as well. Nothing is claimed about them: some are met and some are not, depending on the word. No other pair was missed in any sample. For what is *argued*, the pairs outside are those that fail the conditions of §2 and §3.
+That is 9 pairs at each end if the spine ends are on opposite sides (18 in all), and 8 at each end on the same side (16 in all; two ends cannot share a place). They are the pairs Statement T leaves out as well. Nothing is claimed about them for all sizes. On opposite sides (0, 0) is always impossible: the edge of sum 0 joins the two places 0, so it would join the two spine ends. The others depend on the word. Among all 302,620 words with 25 nodes and ends on opposite sides (exact tables, counted from the bottom, words that parity touches included) the pair is **not** met this often: (0, 1) 79,637; (0, 2) 3,598; (0, 3) 3; (0, 4) 1. No other pair was missed in any sample. For what is *argued*, the pairs outside are those that fail the conditions of §2 and §3.
 
 
 How often do three good windows exist? This is counting only ([`geom.cpp`](../src/lobster/middle/geom.cpp); words of one to four stretches, each periodic or random; parity-type pieces and the 2 0 2 0 exception not taken out):
