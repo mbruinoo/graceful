@@ -1,0 +1,7 @@
+# room lemma: case, common denominator, multiplier*inequality ... ; the weighted sum reads C <= bound (names: YNORy = the runs y', N0, O, R0, y)
+A A' 3 1*a(Y)<=2b+1 2*b(y)<=2a+1 4*a(OR)=p>= 2*b(NO)=q>= 4*n<=2p+2q+2 1*C<=q 2*C+q+1<=B 4*A 5*A'
+A B' 3 2*b(YN)<=2a+1 2*b(NO)<=2a+1 2*a(R)<=2b+1 1*b(y)<=2a+1 4*a(OR)=p>= 2*b(ORy)=q+e1<= 6*b(NO)=q>= 2*a(YNO)=p+e2<= 2*e1<=40 2*e2<=40 2*n<=2p+2q+2 3*C<=p 5*A 4*B'
+A D' 10 7*b(YN)<=2a+1 1*b(YNO)<=2a+1 4*a(R)<=2b+1 5*b(y)<=2a+1 14*a(OR)=p>= 7*b(ORy)=q+e1<= 9*b(NO)=q>= 15*a(YNO)=p+e2<= 7*e1<=40 15*e2<=40 1*n<=2p+2q+2 10*C<=p 13*A 9*D'
+B B' 2 1*b(YN)<=2a+1 2*b(N)<=2a+1 2*a(R)<=2b+1 1*a(Ry)<=2b+1 6*a(OR)=p>= 1*b(ORy)=q+e1>= 6*b(NO)=q>= 1*a(YNO)=p+e2>= 3*n<=2p+2q+2 1*C<=p 1*C<=q 4*B 4*B'
+B D' 13 15*b(YN)<=2a+1 2*a(OR)<=2b+1 1*a(ORy)<=2b+1 9*a(R)<=2b+1 33*a(OR)=p>= 1*b(ORy)=q+e1>= 18*b(NO)=q>= 27*a(YNO)=p+e2<= 27*e2<=40 3*n<=2p+2q+2 13*C<=q 22*B 18*D'
+D D' 5 3*b(YN)<=2a+1 2*a(Ry)<=2b+1 6*a(OR)=p>= 9*b(ORy)=q+e1<= 4*b(NO)=q>= 6*a(YNO)=p+e2<= 9*e1<=40 6*e2<=40 5*C+q+1<=B 6*D 4*D'
