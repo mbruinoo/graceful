@@ -1,0 +1,9 @@
+#!/bin/sh
+# dump.sh DIR_WITH_END_TABLES OUT : reader B's check with spoil=2, unchanged except that it also prints layouts (its own random damage, same seed):
+#   D = damaged and accepted (all)   N = damaged and refused (1 in 40)   U = undamaged (1 in 60)
+set -e; cd "$(dirname "$0")"; C=../../../../notes/proofs/check_lobster_middle
+sed -e 's/spoiled++; refused += r != "";/spoiled++; refused += r != ""; hook(r == "" ? "D" : "N", s, full, g, r);/' \
+    -e 's/S r = layout(s, full, line); if (r != "") fail/S r = layout(s, full, line); hook("U", s, full, line, r); if (r != "") fail/' \
+    -e 's/^static void endtree/static void hook(const char *k, const St \&s, bool full, const S \&g, const S \&why) { static long c[2]; if (*k == '"'N'"' \&\& c[0]++ % 40) return; if (*k == '"'U'"' \&\& c[1]++ % 60) return; auto o = [](const S \&x) { return x.empty() ? S("-") : x; }; size_t b = g.rfind(\x27|\x27); S cu = "-", cv = "-", cp = "-"; if (count(g.begin(), g.end(), \x27|\x27) == 3) { size_t id = stoul(g.substr(b + 1)); if (id < cores.size()) { cu = o(cores[id].u); cv = o(cores[id].v); cp = to_string(id); } } fprintf(stderr, "%s %d %d %d %d %d %d %d %s %s %s %s %s %s %s %s %s # %s # %s\\n", k, s.da, s.db, s.sI, s.sJ, s.r[0], s.r[1], (int)full, o(s.A).c_str(), o(s.Fe).c_str(), o(s.W).c_str(), o(s.E).c_str(), o(s.Rs).c_str(), o(s.Re).c_str(), cu.c_str(), cv.c_str(), (curname + ":" + cp).c_str(), g.c_str(), why.c_str()); }\nstatic void endtree/' \
+    -e 's/^static map<S,long> kinds;/static S curname; static map<S,long> kinds;/' -e 's/small.clear(); cores.clear();/curname = nm; small.clear(); cores.clear();/' $C/check.cpp > $1/check_dump.cpp
+g++ -std=c++20 -O3 -march=native -w -o $1/check_dump $1/check_dump.cpp; (cd $C; $1/check_dump $1 37 e0 e13 e16 e19 e23 spoil=2 2> $2 | grep -a -e damaged -e SHOWN -e FAIL)

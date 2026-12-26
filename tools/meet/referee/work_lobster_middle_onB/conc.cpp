@@ -1,0 +1,63 @@
+// Second referee on reader B: decide layouts of the end table by building the labelling on a concrete word (section 7), and the hand step of section 6 likewise.
+// The layout is read from its text by this file alone.  Pieces are labelled with referee A's search `lab` (buildA.cpp); nothing is believed: the whole labelling is tested from the definition here.
+// usage (in work_lobster_middle_A): conc L FILE.cores_dir < dump      or   conc S C NODES WORDS SEED  (section 6: last heavy window with 38..145 nodes after it)
+// buildA_nomain.cpp: a copy of buildA.cpp with main renamed, made by run.sh
+#include "buildA_nomain.cpp"
+static int nd(char l,int sp,int side){return side==sp?(l=='2'?2:1):(l!='0');}
+static array<int,2> cnt2(const string&w,int s){array<int,2>z{0,0};for(char c:w){z[0]+=nd(c,s,0);z[1]+=nd(c,s,1);s^=1;}return z;}
+static bool good6(const string&w){for(const char*r:{"000","111111","202020","020202"})if(w.find(r)!=string::npos)return false;return true;}
+// the test, from the definition, with graceful numbers: side 0 -> place, side 1 -> n-1-place; all numbers 0..n-1 once, all differences 1..n-1 once, side 0 below side 1
+static bool graceful(const string&w,const V&f,int p,int q){vector<int>g,side;vector<pair<int,int>>e;int prev=-1,s=0,lastsp=0;for(char c:w){int v=side.size();side.push_back(s);if(prev>=0)e.push_back({prev,v});if(c>'0'){side.push_back(1-s);e.push_back({v,v+1});}if(c=='2'){side.push_back(s);e.push_back({v+1,v+2});}prev=lastsp=v;s^=1;}
+  int n=side.size();if((int)f.size()!=n)return false;int A=count(side.begin(),side.end(),0);vector<char>u(n,0),d(n,0);for(int v=0;v<n;v++){int x=side[v]?n-1-f[v]:f[v];if(x<0||x>=n||u[x]++)return false;if((x<A)!=(side[v]==0))return false;g.push_back(x);}
+  for(auto&x:e){int k=abs(g[x.first]-g[x.second]);if(k<1||k>=n||d[k]++)return false;}return f[0]==p&&f[lastsp]==q;}
+struct Piece{string w;int s0,s1;array<int,2>z;int lay;int P,Q;V v;};
+// a small piece not found: search it read backwards, and turned
+static bool back(Piece&x){int n=x.z[0]+x.z[1];if(n>30)return false;string r(x.w.rbegin(),x.w.rend());for(int tn=0;tn<2;tn++){Ex e;int p=tn?x.z[x.s0]-1-x.P:x.P,q=tn?x.z[x.s1]-1-x.Q:x.Q;if(e.run(r,x.s1,q,p,100000000)!=1)continue;x.v=rev_(x.w,e.pl);if(tn)x.v=turnV(x.w,x.s0,x.v);return true;}return false;}
+static string put(const string&w,vector<Piece>&c,int p,int q,bool core){int k=c.size();V o;for(int i=0;i<k;i++){auto&x=c[i];if(!(core&&(i==0||i==k-1))){if(x.P<0||x.Q<0||x.P>=x.z[x.s0]||x.Q>=x.z[x.s1])return "place does not exist";
+      if(x.w.size()==1&&x.P!=x.Q)return "one letter, two places";if(x.w.size()>1&&x.s0==x.s1&&x.P==x.Q)return "same place twice";
+      if(!lab(x.w,x.s0,x.P,x.Q,x.v)&&!back(x)){int n=x.z[0]+x.z[1];bool t=Tpair(x.P,x.Q,x.z[x.s0],x.z[x.s1],x.s0==x.s1);return n<19?"small piece not labelled":!t?"not a pair of T":excluded(x.w,x.s0,x.P,x.Q)?"excluded pair":"pair of T, not found";}}
+    array<int,2>b{0,0};for(auto&y:c)if(y.lay<x.lay)b[0]+=y.z[0],b[1]+=y.z[1];Tree t;t.word(x.w,x.s0);for(int j=0;j<t.n;j++)o.push_back(x.v[j]+b[t.side[j]]);}
+  if(graceful(w,o,p,q))return "";
+  // whose fault?  test every piece by itself: places, ends, sums 0..n-2
+  for(int i=0;i<k;i++){auto&x=c[i];if(core&&(i==0||i==k-1))continue;Tree t;t.word(x.w,x.s0);set<int>u[2],s;for(int j=0;j<t.n;j++){u[t.side[j]].insert(x.v[j]);if(j)s.insert(x.v[j]+x.v[t.par[j]]);}bool ok=(int)x.v.size()==t.n&&(int)u[0].size()==x.z[0]&&(int)u[1].size()==x.z[1]&&(int)s.size()==t.n-1&&(t.n==1||*s.rbegin()==t.n-2)&&x.v[0]==x.P&&x.v[t.sp.back()]==x.Q;
+    if(!ok){if(getenv("SHOW"))fprintf(stderr,"piece %s side %d pair (%d,%d) of %d,%d nodes: search returned a non-labelling, first %d last %d sums %zu places %zu %zu\n",x.w.c_str(),x.s0,x.P,x.Q,x.z[0],x.z[1],x.v[0],x.v[t.sp.back()],s.size(),u[0].size(),u[1].size());return "search returned a non-labelling";}}
+  return "WRONG LABELLING";}
+static mt19937 G(7);
+static string fillr(string L,int len,const string&R){for(int t=0;t<400;t++){string w=L;int r=G()%4;for(int i=0;i<len;i++){for(int u=0;u<20;u++){char c='0'+(r==3?G()%3:G()%2?r:G()%3);if(good6((w.size()>6?w.substr(w.size()-6):w)+c)){w+=c;break;}}}if((int)w.size()==(int)L.size()+len&&good6(w+R))return w.substr(L.size());}return "!";}
+static bool exactfill(const string&L,int s,int a,int b,const string&R,int sr,string&o){if(a<0||b<0)return false;if(!a&&!b)return s==sr&&good6(L+o+R);int r=G()%3;for(int i=0;i<3;i++){char c='0'+(i+r)%3;o+=c;if(good6(L+o)&&exactfill(L,1-s,a-nd(c,s,0),b-nd(c,s,1),R,sr,o))return true;o.pop_back();}return false;}
+static map<string,vector<array<string,3>>> CO;
+static string decide(const string&line,const string&dir,int size,string&word){stringstream h(line);string kind,A,Fe,W,E,Rs,Re,cu,cv,cn,t;int da,db,sI,sJ,ra,rb,full;h>>kind>>da>>db>>sI>>sJ>>ra>>rb>>full>>A>>Fe>>W>>E>>Rs>>Re>>cu>>cv>>cn>>t;for(string*x:{&A,&Fe,&W,&E,&Rs,&Re})if(*x=="-")x->clear();
+  string g;getline(h,g,'#');stringstream f(g);string f0;f>>f0;int k=stoi(f0.substr(1));vector<pair<int,int>>cut;for(int i=1;i<k;i++){f>>t;cut.push_back({stoi(t),stoi(t.substr(t.find(':')+1))});}f>>t;vector<int>lay(k);for(int&x:lay)f>>x;f>>t;vector<string>tok(k-1);for(auto&x:tok)f>>x;bool core=lay[0]==lay[k-1];int id=-1;if(core)f>>t>>id;
+  // a word with these letters
+  string w,F,WW,RR;int lenF=0;for(int tr=0;;tr++){if(tr>200)return "no word";int lf=size+G()%9;while((A.size()+lf+Fe.size())%2!=(size_t)sI)lf++;string m=fillr(A,lf,Fe+W);if(m=="!")continue;F=A+m+Fe;int lw=size+G()%9;while((sI+W.size()+lw+E.size()-1)%2!=(size_t)sJ)lw++;m=fillr(F+W,lw,E+Rs+(full?Re:""));if(m=="!")continue;WW=W+m+E;
+    if(full)RR=Rs+Re;else{auto z1=cnt2(Rs,1-sJ);int sr=Re.size()&1;auto z2=cnt2(Re,sr);string o;if(!exactfill(E+Rs,(1-sJ+Rs.size())&1,ra-z1[0]-z2[0],rb-z1[1]-z2[1],Re,sr,o))continue;RR=Rs+o+Re;}w=F+WW+RR;if(good6(w))break;}
+  word=w;lenF=F.size();auto zr=cnt2(RR,1-sJ);if(zr[0]!=ra||zr[1]!=rb||w.size()%2)return "harness: sizes of R";auto zw=cnt2(WW,sI);int p=zw[0]-da,q=zw[1]-db;
+  vector<int>c{0};for(auto&[a,i]:cut){int org=a==0?0:a==1?lenF-(int)Fe.size():a==2?lenF+(int)WW.size()-(int)E.size():(int)w.size()-(int)Re.size();c.push_back(org+i);}c.push_back(w.size());for(int i=0;i<k;i++)if(c[i]>=c[i+1])return "order of cuts";
+  vector<Piece>x(k);for(int i=0;i<k;i++){x[i].w=w.substr(c[i],c[i+1]-c[i]);x[i].s0=c[i]&1;x[i].s1=(c[i+1]-1)&1;x[i].z=cnt2(x[i].w,x[i].s0);x[i].lay=lay[i];}
+  set<int>ls(lay.begin(),lay.end());int K=ls.size();if(K!=k-core||*ls.begin()!=1||*ls.rbegin()!=K)return "layers";auto un=[&](int i,int s){int r=0;for(auto&y:x)if(y.lay<x[i].lay)r+=y.z[s];return r;};
+  int miss=0;if(core){string nm=cn.substr(0,cn.find(':'));auto&cc=CO[nm];if(cc.empty()){ifstream fc(dir+"/"+nm+".core");array<string,3>a;while(fc>>a[0]>>a[1]>>a[2])cc.push_back(a);}if(id<0||id>=(int)cc.size())return "core number";auto&a=cc[id];if(a[0]!=x[0].w||a[1]!=x[k-1].w)return "core letters";V v;for(char ch:a[2])v.push_back(ch<='9'?ch-'0':ch-'a'+10);
+    int nu=cntn(a[0]);x[0].v=V(v.begin(),v.begin()+nu);x[k-1].v=V(v.begin()+nu,v.end());set<int>s;for(int i:{0,k-1}){Tree t;t.word(x[i].w,x[i].s0);for(int j=1;j<t.n;j++)s.insert(x[i].v[j]+x[i].v[t.par[j]]);x[i].P=x[i].v[0];x[i].Q=x[i].v[t.sp.back()];}while(s.count(miss))miss++;}
+  // free sums: boundary above layer l (l>=1), and the missing sum of the core (0)
+  auto top=[&](int l){int r=0;for(auto&y:x)if(y.lay<=l)r+=y.z[0]+y.z[1];return r-1;};auto want=[&](int l){return l?top(l):un(0,0)+un(0,1)+miss;};
+  if(!core){x[0].P=p-un(0,0);x[k-1].Q=q-un(k-1,1);}else if(x[0].P+un(0,0)!=p||x[k-1].Q+un(k-1,1)!=q)return "core: p, q";
+  set<int>used;for(int i=0;i+1<k;i++){size_t j=tok[i].find_first_of("QP");int l=stoi(tok[i]);if(l<(core?0:1)||l>=K||!used.insert(l).second)return "sum used twice";bool Q=tok[i][j]=='Q';int v=stoi(tok[i].substr(j+2));auto&y=Q?x[i]:x[i+1];int side=Q?x[i].s1:x[i+1].s0;if(tok[i][j+1]=='-')v=y.z[side]-1-v;int o=want(l)-un(i,x[i].s1)-un(i+1,x[i+1].s0)-v;int nq=Q?v:o,np=Q?o:v;
+    if(core&&i==0){if(x[0].Q!=nq)return "core: link";}else x[i].Q=nq;if(core&&i+1==k-1){if(x[k-1].P!=np)return "core: link";}else x[i+1].P=np;}
+  return put(w,x,p,q,core);}
+static int layouts(const string&dir,int size,long every){string l;map<string,map<string,long>>r;vector<string>in;while(getline(cin,l))in.push_back(l);map<string,int>shown;long i=0;for(auto&x:in){if(i++%every)continue;string k=x.substr(0,1),w,o;for(int t=0;t<4;t++){try{o=decide(x,dir,size+20*t,w);}catch(...){o="unreadable";}if(o!="pair of T, not found"&&o!="place does not exist")break;}r[k][o]++;if(o.size()&&k!="N"&&shown[k+o]++<3)printf("  %s | %s | %s\n",o.c_str(),x.c_str(),w.c_str());}
+  for(auto&[k,m]:r)for(auto&[o,n]:m)printf("%s  %-28s %ld\n",k.c_str(),o.empty()?"BUILT AND RIGHT":o.c_str(),n);return 0;}
+// ---- section 6
+static int step(int C,int N,int words,int seed,bool build){G.seed(seed);long cases=0,condin=0,noseven=0,nogood=0,cond[5]={},built=0,nf=0,wrong=0,below=0,belowfail=0;int minY=1e9;map<int,int>byR;map<int,long>kk;
+  for(int it=0;it<words;it++){string w;int style=G()%4,wt[2][3];for(auto&a:wt)for(int&x:a)x=1+G()%6;string per;for(int i=0,l=2+G()%7;i<l;i++)per+=char('0'+G()%3);if(G()%3==0){static const char*nr[]={"202021","020201","2020210","2020200","0202022","2020212","20201","11112","20202002021"};per=nr[G()%9];style=2+G()%2;}int nn=0,sw=N/8*(G()%9),i=0;while(nn<N||w.size()%2){auto&a=wt[style==1&&nn>sw];char c;for(int u=0;;u++){int r=G()%(a[0]+a[1]+a[2]);c=r<a[0]?'0':r<a[0]+a[1]?'1':'2';if(style>=2&&u==0&&(style==2||G()%12))c=per[i%per.size()];if(good6((w.size()>5?w.substr(w.size()-5):w)+c))break;}w+=c;nn+=c-'0'+1;i++;}
+    int L=w.size();vector<array<int,2>>S(L+1,{0,0});for(int i=0;i<L;i++)for(int s=0;s<2;s++)S[i+1][s]=S[i][s]+nd(w[i],i&1,s);int A=S[L][0],B=S[L][1];
+    for(int tr=0;tr<60;tr++){int J=L;int R=28+G()%118;while(J>0&&A+B-S[J][0]-S[J][1]<R)J--;R=A+B-S[J][0]-S[J][1];if(R>145)continue;int p=C+G()%max(1,A-2*C);if(S[J][0]<=p)continue;int I=J;while(I>0&&S[J][0]-S[I][0]<=p)I--;/* shortest from I to J with more than p */if(I<1||S[J-1][0]-S[I][0]>p)continue;int bW=S[J][1]-S[I][1];
+      int q=bW-1-(int)(G()%2);if(p<C||q<C||A-1-p<C||B-1-q<C)continue;
+      auto wend=[&](int i){int e=i;while(e<=L&&S[e][0]-S[i][0]<=p)e++;return e;};// > L: none
+      bool ok=true;for(int i=I+1;i<L&&ok;i++){int e=wend(i);if(e>L)e=L;ok=S[e][1]-S[i][1]<=q;}if(!ok)continue; // last heavy window, and C1
+      auto four=[&](int&gi,int&ge)->int{int all=0;for(int i=I+1;i<=I+7&&i<L;i++){int e=wend(i);if(e>L||S[e][1]-S[i][1]>q)all=1;}if(all)return 1;for(int i=I+1;i<=I+7;i++){int e=wend(i);for(int c=1;c<3;c++)if(S[e-c][0]-S[i][0]==p&&S[e-c][1]-S[i][1]<=q-1){gi=i;ge=e-c;return 0;}}return 2;};
+      int i=0,e=0,r=four(i,e);int bad=0;int aR=A-S[J][0],bR=B-S[J][1];bool sz=(bR<=39&&aR<=79)||(aR<=31&&bR<=63);if(!r){auto z=[&](int u,int v,int s){return S[v][s]-S[u][s];};int aM=z(i,e,0),bM=z(i,e,1),ay=z(e,L,0),by=z(e,L,1),aN=z(1,i,0),bN=z(1,i,1),ax=S[1][0],bx=S[1][1],q1=q-bM-bx;if(R>=38)minY=min(minY,ay+by);
+        if(aN+bN<20||aM+bM<20||ay+by<20)bad=1;else if(aM!=p||q1<0||q1>=by||(q1==0&&w[0]=='0'))bad=2;else if(aM<by+bx+1||bM<ay+ax+1)bad=3;else if(bN<ay+ax)bad=4;
+        if(!bad&&build&&R>=38){vector<Piece>x(4);int c[5]={0,1,i,e,L},ly[4]={2,4,1,3};for(int k=0;k<4;k++){x[k].w=w.substr(c[k],c[k+1]-c[k]);x[k].s0=c[k]&1;x[k].s1=(c[k+1]-1)&1;x[k].z=cnt2(x[k].w,x[k].s0);x[k].lay=ly[k];}auto&X=x[0],&Nn=x[1],&M=x[2],&y=x[3];int s=Nn.s1,v=M.s1;X.P=X.Q=0;Nn.P=ay+ax-1;Nn.Q=0;int d1=X.z[s]+y.z[s],h=q1==0?5:q1==2?3:2,d2=h-X.z[v];M.P=M.z[M.s0]-1-d1;M.Q=M.z[v]-1-d2;y.P=h;y.Q=q1;string o=put(w,x,p,q,false);if(o=="")built++;else if(o=="pair of T, not found")nf++;else{if(wrong++<3)printf("%s %s p %d q %d R %d\n",o.c_str(),w.c_str(),p,q,R);}}}
+      if(R>=38){cases++;byR[R/20*20]++;if(r==1)noseven++;else if(r==2)nogood++;else{cond[bad]++;kk[i-I]++;if(bad){if(sz)condin++;}}}else{below++;belowfail+=r||bad;}}}
+  printf("C %d, about %d nodes: %ld cases with 38..145 nodes after the last heavy window; seven light windows missing %ld, no good letter %ld, condition 1/2/3/4 fails %ld/%ld/%ld/%ld; of these with the sizes of section 6 (|R| <= 118): %ld; smallest y %d nodes\n",C,N,cases,noseven,nogood,cond[1],cond[2],cond[3],cond[4],condin,minY);
+  printf("   by size of R:");for(auto&[a,b]:byR)printf(" %d+:%d",a,b);printf("; good letter I+k:");for(auto&[a,b]:kk)printf(" %d:%ld",a,b);printf("; R of 28..37: %ld cases, step fails %ld",below,belowfail);if(build)printf("; labellings built and right %ld, wrong %ld, piece not found %ld",built,wrong,nf);puts("");return 0;}
+int main(int c,char**v){if(v[1][0]=='L')return layouts(v[2],atoi(v[3]),c>4?atol(v[4]):1);return step(atoi(v[2]),atoi(v[3]),atoi(v[4]),atoi(v[5]),c>6);}

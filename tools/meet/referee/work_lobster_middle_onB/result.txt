@@ -1,0 +1,53 @@
+A A' C <= 6 slack {'Na': 4, 'Rb': 2}
+A A' C <= 6 slack {'Na': 2, 'Rb': 4}
+A B' C <= 184/3 slack {}
+B A' C <= 184/3 slack {}
+A D' C <= 93 slack {}
+D A' C <= 93 slack {}
+B B' C <= 14 slack {'e1': 1, 'e2': 1}
+B B' C <= 14 slack {'e1': 1, 'e2': 1}
+B D' C <= 1193/13 slack {'e1': 1}
+D B' C <= 1193/13 slack {'e2': 1}
+D D' C <= 124 slack {}
+D D' C <= 124 slack {}
+9 cases, largest 124
+L 10, stretches of 6 barred: 46271 words, 7187681 light windows, 1626322 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 4  0020012020 p 5 q 5
+L 12, stretches of 6 barred: 391906 words, 122496854 light windows, 26436592 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 5  002021202021 p 6 q 6
+L 13, stretches of 6 barred: 1140563 words, 481055624 light windows, 111613787 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 6  0020200120202 p 7 q 7
+L 14, stretches of 6 barred: 3319377 words, 1830940095 light windows, 382186717 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 6  00202001202021 p 7 q 7
+L 12, stretches of 99 barred: 401392 words, 125298804 light windows, 27054392 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 9  202020202020 p 3 q 4
+L 14, stretches of 99 barred: 3421584 words, 1884822944 light windows, 393539104 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 11  20202020202020 p 3 q 4
+L 14, stretches of 8 barred: 3412092 words, 1879892365 light windows, 392489496 bad; (a) fails 0, (b) fails 0; longest run of bad light windows 6  00112020202200 p 3 q 4
+22020210201 side 1 (8,0): found, test right, backwards
+12201210101 side 1 (6,0): found, test right, backwards
+2111010101012 side 0 (14,1): found, test right, backwards
+  damaged layouts: 204162, refused 189570 (the others are layouts that are right by chance)
+ALL SHOWN (0 failures)
+layouts: D = damaged and accepted (all), N = damaged and refused (sample), U = undamaged (sample)
+  pair of T, not found | D 2 2 1 0 8 6 0 222 - 212 12 001 101 - - e13:- # L4 0:3 1:3 2:0 | 2 4 1 3 | 3Q+1 1Q+2 2Q-0 #  | 22212222202222022222202202222021222222121222200222222002212200202222210122220221121222202222112220122022222222222212212222211212011210020012100100100200112101001001020102102201001022200101001002010020021002020
+  pair of T, not found | D 1 1 0 1 8 8 0 112 - 121 01 022 011 - - e16:- # L4 0:3 1:2 2:0 | 2 4 1 3 | 3Q+1 1Q+2 2Q-2 #  | 11212121002200112110021020022222212210021001201010020200221221021012100120020111120120220120221010022100112100110200110011021002200212111112111112111110112221111102111021111101211201020111012121112111120121110
+D BUILT AND RIGHT  14590
+D pair of T, not found  2
+N BUILT AND RIGHT  144
+N core letters  79
+N core: link  135
+N core: p, q  143
+N layers  1154
+N not a pair of T  145
+N one letter, two places  13
+N order of cuts  669
+N pair of T, not found  2
+N place does not exist  804
+N same place twice  90
+N small piece not labelled  146
+N sum used twice  970
+N unreadable  246
+U BUILT AND RIGHT  6812
+C 1000, about 4400 nodes: 1007 cases with 38..145 nodes after the last heavy window; seven light windows missing 0, no good letter 0, condition 1/2/3/4 fails 0/0/0/0; of these with the sizes of section 6 (|R| <= 118): 0; smallest y 36 nodes
+   by size of R: 20+:21 40+:248 60+:210 80+:173 100+:175 120+:147 140+:33; good letter I+k: 1:891 2:108 3:8; R of 28..37: 149 cases, step fails 0
+C 1000, about 5500 nodes: 861 cases with 38..145 nodes after the last heavy window; seven light windows missing 0, no good letter 0, condition 1/2/3/4 fails 0/0/0/0; of these with the sizes of section 6 (|R| <= 118): 0; smallest y 38 nodes
+   by size of R: 20+:21 40+:224 60+:151 80+:151 100+:155 120+:129 140+:30; good letter I+k: 1:745 2:112 3:4; R of 28..37: 116 cases, step fails 0
+C 125, about 700 nodes: 208 cases with 38..145 nodes after the last heavy window; seven light windows missing 0, no good letter 0, condition 1/2/3/4 fails 0/0/0/3; of these with the sizes of section 6 (|R| <= 118): 0; smallest y 38 nodes
+   by size of R: 20+:5 40+:51 60+:40 80+:50 100+:26 120+:29 140+:7; good letter I+k: 1:180 2:27 3:1; R of 28..37: 28 cases, step fails 0; labellings built and right 193, wrong 0, piece not found 12
+C 125, about 700 nodes: 10422 cases with 38..145 nodes after the last heavy window; seven light windows missing 0, no good letter 0, condition 1/2/3/4 fails 0/0/0/172; of these with the sizes of section 6 (|R| <= 118): 0; smallest y 36 nodes
+   by size of R: 20+:307 40+:2476 60+:2162 80+:1876 100+:1620 120+:1482 140+:499; good letter I+k: 1:9137 2:1240 3:45; R of 28..37: 1411 cases, step fails 0
