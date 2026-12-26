@@ -90,6 +90,12 @@ These come from the author's opening brief; treat them as standing.
   whose ("using the method of X, who showed the weaker Y"); what is known about prior work ("not found in what we
   have read; Z is unread"). Method credit and prior-work status are separate things; do not merge them into a
   "what I'm not claiming" list. The chat's own habits must not overrule the outside world's idioms. (Author, 26 Dec 2026.)
+* **Use public work, with credit.** Work others have posted publicly (repositories, preprints, data) may be used
+  and built on. Credit it where it is used and in `LITERATURE.md` (who, what, link, date). Ideas and results need a
+  citation; copying code or data into this repository needs a licence that allows it, recorded with the copy, and
+  otherwise we re-implement from the description and say so. Check before relying: nothing external counts as
+  Proved or Classical on its host's word alone. Also note what their way of working could teach ours
+  (`notes/process_notes.md`). (Author, 26 Dec 2026.)
 * **The public face is the author's.** The README on `main` is to be very short, human-readable, in the author's
   own words and approved by him. Nothing is pushed to `main` and no public-facing summary is written for him.
 * **Verified transcriptions go to the author's Drive without asking.** A second-read ("verified") transcription
