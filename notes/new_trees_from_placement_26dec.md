@@ -13,6 +13,8 @@ Lapierre and McGuinness 2015, has now been read in full (§7): it contains none 
 contain none of the theorems either, but some single trees are in common; and the second paper widens Theorem 1 (**Theorem 5**, §9). A 2026 preprint claims every tree above some unstated size is graceful (§5); if it is right, what
 remains ours is the explicit range from about 20 nodes on, and the α-labelling.
 
+**Clean version:** [`proofs/new_trees_B_26dec.md`](proofs/new_trees_B_26dec.md) (reader B) replaces §§1, 2 and the hand part of §7, with stronger Theorems 2, 3 and 4.
+
 ## 1. The statements
 
 **Good caterpillar.** At least 16 nodes, at most 3 edges at every node. On the path of all nodes that are not leaves, mark the nodes with exactly two neighbours, the two ends
@@ -63,7 +65,7 @@ Join b to B by the rule. Now a has the number 0 or the largest one. Join a to O 
 ## 3. What was already possible, and what is gained
 
 * **Gluing at 0** (Huang, Kotzig and Rosa 1982) needs y to have the number 0. In the picture y is the middle of the 6-node tree, the well-known node that can never have 0.
-* **Rosa's zigzag** gives a caterpillar node two places at most, one the mirror of the other. The joining rule then works only when y happens to have a matching number. By [`zigzag_only.py`](../src/newtrees/zigzag_only.py) this luck occurs for 288 of the 576 ways to join the three pieces of the picture at inner spine nodes;
+* **Rosa's zigzag** gives a caterpillar node two places at most, one the mirror of the other. The joining rule then works only when y happens to have a matching number. By [`zigzag_only.py`](../src/newtrees/zigzag_only.py) with this cut into three pieces, this luck occurs for 288 of the 576 ways to join the three pieces of the picture at inner spine nodes;
   not for the tree drawn. (My first choice of picture was one of the lucky ones; it was replaced.) So at small sizes many of our trees are within reach of the classical tools, with a search. What is new to us is the word *any*, at every size.
 * **Paths instead of caterpillars.** That a long path may be joined by its *end* to any node y with the same kind of bound is Shan and Zhong 2026, Theorem 2. For *any* node of a path it follows at once from Cattell 2007 with the rule. Theorem 1 is the caterpillar form of this.
 * **Combs** (one leaf at every spine node) and other good caterpillars with a perfect matching: partly within reach through contracting the matching (Broersma and Hoede 1999; `literature_inner_25dec.md` §2). The caterpillars in the picture have no perfect matching.

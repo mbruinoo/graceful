@@ -59,7 +59,7 @@ The writer's `join.py`, `zigzag_only.py` and `lm_check.py` run and give the numb
 | Condition | Answer |
 |---|---|
 | odd node not joined | real for the rule on odd places; if y can be put at an even distance ≤ s − 1, the odd node may be joined too |
-| \|B\| ≤ 2s | limit of the method. **Observation** (all trees on n ≤ 14 nodes, [`near.cpp`](work_new_trees_A/near.cpp)): every node of every tree can get a number at distance **0 or 1** from an end. 53 of 72,139 (tree, node) pairs at 4 to 14 nodes need the 1. No literature search made |
+| \|B\| ≤ 2s | limit of the method. **Observation** (all trees on n ≤ 14 nodes, [`near.cpp`](work_new_trees_A/near.cpp)): every node of every tree can get a number at distance **0 or 1** from an end. 53 of 72,139 (tree, node) pairs at 4 to 14 nodes need the 1. No literature search made. *Added by reader B: **Fails** at 15 nodes, two stars with 9 and 3 leaves ([§12](../../../notes/proofs/new_trees_B_26dec.md))* |
 | s′ ≤ s_i in Theorem 2 | limit of the method (§3) |
 | bound of Theorem 3 | limit of the theorem cited (§3) |
 | lobsters excluded in Theorem 4 | partly real: exact list in §3 |
