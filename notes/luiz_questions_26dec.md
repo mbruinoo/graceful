@@ -1,5 +1,7 @@
 # README §43.3 against Questions 7.2 and 7.3 of Luiz's thesis (26 December 2026)
 
+**Helm note (26 Dec).** Referee: [stands with repairs](../tools/meet/referee/luiz_questions_A.md) (wording). Read with these: legs are "apart from single nodes"; the reason the tree before subdivision must be a caterpillar is in the report, section 2; both answers were known by computer for 15 to 36 nodes (Brinkmann et al. 2012, thesis p. 91), so §43.3 adds all sizes; Luiz, Campos and Richter 2019 is unread, so a later answer in print is not excluded.
+
 **Result.** Read with the thesis's own definitions, the theorem of README §43.3 answers **both** questions with **yes**.
 This is a short deduction from that theorem (itself **Proved**, computer-assisted), written by one session and **not yet
 refereed**. A referee should check §2 (the translation) against pp. 91–93 and 161 of the thesis.

@@ -6658,7 +6658,10 @@ with at most one forbidden ending; so the part of this theorem that is not in pr
 forked branches, the complete list of exceptions, and that the exceptions have none. Read against the thesis's
 definitions, the Theorem answers both its Question 7.2 (no forked branch, two forbidden endings) and its Question 7.3
 (with forked branches) with yes; the translation is in
-[`notes/luiz_questions_26dec.md`](notes/luiz_questions_26dec.md) (one session, **not yet refereed**). We have not found
+[`notes/luiz_questions_26dec.md`](notes/luiz_questions_26dec.md); a referee read it against pages 91 to 93 and 161 of the
+thesis and found it stands ([report](tools/meet/referee/luiz_questions_A.md); **Conjecture**: one writer, one referee). Both
+answers were already known by computer for 15 to 36 nodes (Brinkmann et al. 2012, as quoted on p. 91 of the thesis);
+the Theorem adds all sizes. Whether the questions were answered in print after 2018 is not known to us. We have not found
 the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
 Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
