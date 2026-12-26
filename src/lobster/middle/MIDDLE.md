@@ -2,9 +2,11 @@
 
 **What is argued here.** Take a lobster whose spine nodes are bare, or have one leaf, or one leg of 2 nodes, with no three bare spine nodes in a row. Suppose the spine nowhere has a *regular stretch* of 6 nodes: 1 1 1 1 1 1, or 2 0 2 0 2 0, or 0 2 0 2 0 2.
 
-> **Middle statement.** Every pair of places (p, q) for the two spine ends, both at least 2,000 places from the extremes, is met by an α-labelling. No pair is excluded.
+> **Middle statement.** Every pair of places (p, q) for the two spine ends, both at least 1,000 places from the extremes, is met by an α-labelling. No pair is excluded.
 
-**Status: Conjecture** (argued, not refereed). By hand: §2 to §5. By program: a linear program with nine small cases (§5), a table-free walk through 296 states (§4), and the finite check of §6. The check of §6 is **not finished yet** for rests of 14 to 30 nodes. The bound 2,000 is far from sharp: on sampled words the argument already works at 50 (§7). Everything stands on [Statement T](../../../notes/proofs/lobster_anyletters_26dec.md) (**Proved**).
+**Status: Conjecture** (argued, not refereed). By hand: §2 to §5. By program: nine small linear programs (§5), a table-free walk through 296 states (§4), and the finite check of §6. The check of §6 is **not finished yet** for rests of 14 to 30 nodes. The bound 1,000 is far from sharp: on sampled words the argument already works at 50 (§7). Everything stands on [Statement T](../../../notes/proofs/lobster_anyletters_26dec.md) (**Proved**).
+
+![which pairs of places are settled](../../../figures/lobster_middle_map.png)
 
 **For a referee: Part 1 (§2) stands alone** and needs nothing after it.
 
@@ -46,7 +48,7 @@ Sizes: x has at least p + 1 ≥ 25 nodes on side 0. y has A − v ≥ A − q �
 
 (p > q is the same with the word read backwards.)
 
-**q = p + 1.** If some x has a(x) = p + 1, the Cut statement applies with δ = ε = 0. Otherwise the count jumps from p to p + 2 at a letter 2. For this case the finite check of [`zones.cpp`](zones.cpp), mode S, closes 5,280 branches with none open, and gives the same count at eight choices of the two large sizes.
+**q = p + 1.** If some x has a(x) = p + 1, the Cut statement applies with δ = ε = 0. Otherwise the count jumps from p to p + 2 at a letter 2. For this case the finite check of [`zones.cpp`](zones.cpp), mode S, closes 5,280 branches with none open, for all large sizes at once (see §6, *Why the large sizes do not matter*).
 
 ## 3. Part 2: four pieces
 
@@ -78,7 +80,7 @@ This replaces the program `stuck.cpp` of the overview: nothing here depends on l
 
 ## 4. Which windows are good
 
-From here on the spine ends are on opposite sides (t = b), and w has no regular stretch of 6 letters.
+§2 settles the case of both ends on one side. From here on they are on opposite sides (t = b), and w has no regular stretch of 6 letters.
 
 For a letter i let the **window** M′ᵢ be the shortest run of letters from i with more than p nodes on side 0. It is **light** if it has at most q nodes on side 1, else **heavy**. Call i **good** if some run M from i has a(M) = p and b(M) ≤ q − 1.
 
@@ -108,9 +110,9 @@ Count places from the bottom or from the top, whichever makes p + q ≥ n/2 − 
 
 **Reading 2** is reading 1 for the word backwards.
 
-> **Room lemma.** If all four distances p, q, A − p, B − q are at least 2,000, then reading 1 or reading 2 has room.
+> **Room lemma.** If all four distances (p and q from both extremes) are at least 1,000, then reading 1 or reading 2 has room.
 
-*Proof.* Write everything up to bounded errors. Reading 1: M = (p, q − v), y = (u, v), N the rest. Reading 2: a beginning y′ = (u′, v′), then M′ = (p − u′, q), then the rest N′. No room means
+*Proof.* Reading 1: M = (p, q − v), y = (u, v), N the rest. Reading 2: a beginning y′ = (u′, v′), then M′ = (p − u′, q), then the rest N′. No room means
 
 | reading 1 | reading 2 |
 |---|---|
@@ -120,17 +122,17 @@ Count places from the bottom or from the top, whichever makes p + q ≥ n/2 − 
 
 The end M y and the beginning y′ M′ have together 2(p + q) + u + v′ ≥ n nodes, so they overlap in a run O. N is longer than y′: otherwise B ≤ q + v′, so nothing on side 1 follows y′ M′, but A − p nodes on side 0 do, against F3. In the same way the rest after y′ M′ is longer than y. So N = y′ N₀, M′ = N₀ O and M = O R₀, and F3 holds for all these pieces.
 
-*The central case B and B′.* Let N₀ = (α, β). Then R₀ = (α + u′, β − v). From p + q ≥ n/2 we get α + β + u + u′ + v′ ≤ p + q. With B and B′ this gives α + β ≤ v. But F3 for R₀ gives β − v ≥ (α + u′)/2, so α + β ≥ v + u′/2. And u′ is large: v′ ≥ p − u′ and v′ ≤ 2u′ give u′ ≥ p/3. Contradiction.
+*The central case B and B′, without the bounded errors.* Let N₀ = (α, β). Then R₀ = (α + u′, β − v). From p + q ≥ n/2 we get α + β + u + u′ + v′ ≤ p + q. With B and B′ this gives α + β ≤ v. But F3 for R₀ gives β − v ≥ (α + u′)/2, so α + β ≥ v + u′/2. And u′ is large: v′ ≥ p − u′ and v′ ≤ 2u′ give u′ ≥ p/3. Contradiction.
 
-*All nine cases* are linear programs in p, q, u, v, u′, v′, A, B ([`room_lp.py`](room_lp.py)). It asks for the least error t with which all conditions can hold when the four distances are at least 1:
+*All nine cases, with the errors.* They are linear programs ([`room_lp.py`](room_lp.py)): the lengths above, F3 for all eleven pieces, the first and last letter (at most 2 nodes per side), and errors 0 ≤ e₁, e₂ ≤ 50 in b(M y) = q + e₁ and a(y′ M′) = p + e₂ (true values: at most 40). The program looks for the largest C at which both readings can lack room while all four distances are at least C:
 
 | | A′ | B′ | D′ |
 |---|---|---|---|
-| **A** | 0.333 | 0.167 | 0.250 |
-| **B** | 0.167 | 0.118 | 0.186 |
-| **D** | 0.250 | 0.186 | 0.333 |
+| **A** | 11 | 78 | 119 |
+| **B** | 78 | 15 | 115 |
+| **D** | 119 | 115 | 156 |
 
-So at distances C an error below 0.117 C is harmless. The true errors: the ends from i on are off by at most 30 + 2 · 7 + 2; M is shorter than M′ by at most 4 letters; x has at most 3 nodes. That is below 70 per length and below 220 in every inequality used. So C = 2,000 is enough. ∎
+So from 157 on one reading has room. The other steps ask for more; 1,000 is enough for all of them. ∎
 
 ## 6. The last heavy window near the end
 
@@ -141,16 +143,15 @@ So at distances C an error below 0.117 C is harmless. The true errors: the ends 
 * two layouts with five pieces;
 * the core (a few letters from both ends of the word mixed in one layer).
 
-Pieces of at most 25 nodes are taken from the exact tables. Longer ones come from T, with parity asked exactly when the piece is fully read. A piece with an unread part counts only if it cannot be parity-type.
+Pieces of at most 25 nodes are taken from the exact tables. Longer ones come from T. If a piece holds unread letters of R, the pair must be free of parity for every way to fill them (tested one by one), or the piece must be too long to be parity-type (F4).
 
-| nodes in R | open branches |
-|---|---|
-| 0 to 13 | none (about 52,000 closed) |
-| 14 to 30 | **running** |
-| 31, 32 | none (115,020 and 50,093 closed) |
-| 33 to 145 | 33, 34, 36, 38, 40, 42, 44, 48 done, none; the rest to be run |
+*Why the large sizes do not matter.* Four sizes are large: the nodes on each side in the middle of W and in the front of the word. The program allows in a piece with a large stretch only places within 300 of an extreme, and uses 312,516, 387,723, 131,434 and 175,708. No combination of these with coefficients up to 3 is below 5,374. Each place in a layout is such a combination plus a small number. So a place near an extreme is there because the large sizes cancel, and it stays there for all sizes from about 700 on. That is why 1,000 is asked.
 
-One program so far. The two reading directions are the same statement for the reversed word.
+NEARTABLE
+
+*Second program.* [`check_near.py`](check_near.py) takes a random sample of closed branches, fills every unread stretch with random real letters (a few hundred, other sizes than above), carries the layout over and tests it from the definitions. SAMPLERESULT
+
+*A bug found and repaired on the way.* The four-piece tool read the first letter of the word without asking whether it had been read. All runs above are with the repaired program; no verdict changed.
 
 ## 7. The argument followed on words
 
@@ -165,7 +166,7 @@ One program so far. The two reading directions are the same statement for the re
 
 ## 8. What this does not cover
 
-* **Pairs between T and the middle:** the smaller distance from an extreme is between 5 and 2,000. In samples of 40 to 100 nodes all were met.
+* **Pairs between T and the middle:** the smaller distance from an extreme is between 5 and 1,000. With both ends on one side and at least 2 apart the open strip is only 5 to 25 (§2). In samples of 40 to 100 nodes all pairs were met.
 * **Words with a regular stretch of 6 letters or more.** There M can be locked (§4), and pieces can be parity-type.
 * **The corners:** one place 0 and the other at most 4, from the bottom or from the top. They are outside T as well.
 * Lobsters with three or more bare spine nodes in a row, or with larger branches.
@@ -176,4 +177,5 @@ One program so far. The two reading directions are the same statement for the re
 python3 slide_small.py ; python3 room_lp.py          # needs scipy
 python3 follow.py 12 14000 2000 60 1                  # words, nodes, C, pairs per word, seed
 g++ -O3 -pthread -o nearend nearend.cpp && S=6 ./nearend TABDIR 13 13 99 12      # RMIN RMAX, most letters read, core size
+S=6 SAMPLE=300 ./nearend TABDIR 33 44 99 0 > s.txt      # one closed branch in 300, for check_near.py
 ```

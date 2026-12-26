@@ -45,7 +45,7 @@ search from the definition, and the script checks the property it shows. What **
 [Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
 [Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
 [Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
-[Slide statement](#slide-statement) · [Status words](#status-words)
+[Slide statement](#slide-statement) · [Middle statement](#middle-statement) · [Status words](#status-words)
 
 <!-- end of contents -->
 
@@ -1396,10 +1396,19 @@ and the brown one lies outermost. With this order added, every such caterpillar 
 
 A way to put both ends of a lobster's spine on numbers in the middle. Cut the lobster into four pieces x, N, M, y along the spine, label each by itself, and
 stack them: M outermost, then x, then y, N innermost. The three cut edges get exactly the lengths the pieces leave free. *Slide* means: move the piece M
-one spine node along and try again. If three such pieces M in a row have the right sizes, one of them works, except along a regular stretch of bare nodes and
-legs of 2 nodes in turn. Stated in [`lobster_middle_26dec.md`](notes/lobster_middle_26dec.md) (argued there with a program, not refereed yet: **Conjecture**).
+one spine node along and try again. Among 7 neighbouring pieces M of the right size one works, except along a regular stretch of bare nodes and legs of 2 nodes
+in turn. Written out in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md) (argued there, not refereed yet: **Conjecture**).
 
 ![one lobster in four pieces, stacked](figures/lobster_middle_stack.png)
+
+## Middle statement
+
+A claim about lobsters whose spine nodes are bare, or carry one leaf, or one leg of 2 nodes. Number each side of the tree from its outermost place to its
+innermost. If both ends of the spine are to sit at least 1,000 places from the extremes, an α-labelling with exactly those two places exists, whatever the
+places are. Two conditions: never three bare spine nodes in a row, and no regular stretch of 6 spine nodes (six leaves in a row, or leg of 2 nodes and bare
+node in turn). Argued in [`MIDDLE.md`](src/lobster/middle/MIDDLE.md), not refereed yet: **Conjecture**.
+
+![which pairs of places are settled](figures/lobster_middle_map.png)
 
 ## Status words
 

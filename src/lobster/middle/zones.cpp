@@ -21,7 +21,7 @@ static bool closed(const Job&J,const Z&z,bool wide=false){string w;vector<array<
  is=w.size();w+=z[ZI];gap(J.sc.g1,(J.sl+(int)z[ZJ1].size()-1)&1);w+=rev(z[ZJ1]);int js=w.size();w+=z[ZJ2];int last=mode=='S'?0:1;gap(J.sc.g2,(last+(int)z[ZK].size()+1)&1);w+=rev(z[ZK]);
  if(z[ZK].empty()){ // the last piece ends inside the gap: side of its last node must be `last`
   if((int)((w.size()-1)&1)!=last){if(w[w.size()-2]=='G')w.pop_back();else w+='G';}}
- Fast Q(w,g);Core C(Q);const Word&W=Q.F;int p,q;
+ Fast Q(w,g);if(getenv("NEAR"))const_cast<Word&>(Q.F).near=const_cast<Word&>(Q.R).near=300;Core C(Q);const Word&W=Q.F;int p,q;
  // W is the LAST crossing: its first letter has at least be nodes on side 1, and every later shortest window with p+1 nodes on side 0 has at most q on side 1.  A reading against this cannot occur.
  if(mode!='S'&&!anyw){int P=W.c(0,is,js)-J.al,R=W.c(1,is,js)-J.be;if(!z[ZI].empty()&&W.c(1,is,is+1)<J.be)return true;for(int i=is+1;i<=is+(int)z[ZI].size();i++)for(int j=js;j<=js+(int)z[ZJ2].size();j++)if(W.c(0,i,j)>P){if(W.c(1,i,j)>R)return true;break;}}
 if(mode=='S'){p=W.c(0,is,js)-2;q=p+1;}else{p=W.c(0,is,js)-J.al;q=W.c(1,is,js)-J.be;}

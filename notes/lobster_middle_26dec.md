@@ -78,7 +78,7 @@ Cut w = x N M y, with x the first one to three letters and M a window. Stack M, 
 **Two other finite checks** ([`zones.cpp`](../src/lobster/middle/zones.cpp), parity of the pieces left out), with a third layout added: the **core**, where a few letters from both ends of the word (at most 12 nodes) are mixed in one layer between two long pieces.
 
 * Mode S: same side, q = p + 1. 5,280 branches, none open.
-* Mode B: the window begins at most 7 nodes from the start of the word. 560 start cases, 17,276 branches, none open. With cores of at most 8 nodes 33 start cases stay open, so the core of 12 is used.
+* Mode B: the window begins at most 7 nodes from the start of the word. 560 start cases, 17,296 branches, none open. With cores of at most 8 nodes 33 start cases stay open, so the core of 12 is used.
 * Mode A: a window at the last crossing, only **one** of the two size conditions given. 13 of 32 start cases stay open at every depth from 18 to 44 letters. This was the dead end that led to the slide: the stuck words are periodic, and sliding makes y smaller until both conditions hold.
 
 ## 4. Checks on whole words

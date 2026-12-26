@@ -1,37 +1,34 @@
-"""The room lemma as linear programs.  Lengths are pairs (nodes on side 0, nodes on side 1); every piece has slope between 1/2 and 2.
-Reading 1 (window with p nodes on side 0, light, near the right end): suffix S = M y has q nodes on side 1; M = (p, q-v), y = (u, v), N = rest.
-Reading 2 (the word backwards: window with q nodes on side 1, near the left end): prefix P = y' M' has p nodes on side 0; y' = (u', v'), M' = (p-u', q).
-Reading 1 lacks room if  A: v >= p,  or  B: u >= q-v,  or  D: u >= b(N).   Reading 2 lacks room if  A': u' >= q,  B': v' >= p-u',  D': v' >= a(N').
-Also p+q >= n/2, and p, q, a-p, b-q >= 1 (scaled).  For each pair of failures: least t such that all conditions hold up to an error t.  t > 0 = contradiction, and errors up to t*C are harmless."""
+"""The room lemma (MIDDLE.md section 5) as nine linear programs with exact error terms.
+A length is a pair (nodes on side 0, nodes on side 1).  F3: every run of neighbouring letters (a,b) has b <= 2a+1 and a <= 2b+1.
+Reading 1:  w = x N M y,   a(M) = p, b(M y) = q + e1, 0 <= e1 <= 50, x the first letter.
+Reading 2 (the word backwards):  w = y' M' N' z,   b(M') = q, a(y' M') = p + e2, 0 <= e2 <= 50, z the last letter.
+Everything before M is y' N0,  M' = N0 O,  M = O R0.
+No room in reading 1:  A  b(y)+b(x) >= p     B  a(y)+a(x) >= b(M)     D  a(y)+a(x) >= b(N)      reading 2: the same with the sides exchanged.
+2(p+q) >= a+b-4, and p, q, a-1-p, b-1-q >= C.  Printed: the largest C for which both readings can lack room (over the reals)."""
 from scipy.optimize import linprog
 import itertools
-V = ["p", "q", "u", "v", "u2", "v2", "A", "B", "t"]; ix = {v: i for i, v in enumerate(V)}
-def row(**k): r = [0.0] * len(V); [r.__setitem__(ix[a], b) for a, b in k.items()]; return r
-def lin(*parts):  # sum of coefficient dicts
+N = ["p", "q", "u", "v", "u2", "v2", "a", "b", "e1", "e2", "x0", "x1", "z0", "z1", "C"]
+def lin(*parts):
     d = {}
     for c, e in parts:
         for k, x in e.items(): d[k] = d.get(k, 0) + c * x
     return d
-v = lambda n: {n: 1}
-def base(order):
-    ge = []  # expressions that must be >= -t, with constants
-    def piece(a, b): ge.extend([(lin((2, a), (-1, b)), 0), (lin((2, b), (-1, a)), 0), (a, 0), (b, 0)])
-    p, q, u, w, u2, w2, A, B = map(v, V[:8])
-    M, y, N = (p, lin((1, q), (-1, w))), (u, w), (lin((1, A), (-1, p), (-1, u)), lin((1, B), (-1, q)))
-    M2, y2, N2 = (lin((1, p), (-1, u2)), q), (u2, w2), (lin((1, A), (-1, p)), lin((1, B), (-1, q), (-1, w2)))
-    for x in (M, y, N, M2, y2, N2): piece(*x)
-    piece(lin((1, p), (1, u)), q); piece(p, lin((1, q), (1, w2)))
-    # overlap O of P and S (P and S together cover the word since |P|+|S| >= n when p+q >= n/2):  N = y' N0,  M' = N0 O,  M = O T,  rest after P = T y
-    N0 = (lin((1, N[0]), (-1, u2)), lin((1, N[1]), (-1, w2))); O = (lin((1, M2[0]), (-1, N0[0])), lin((1, M2[1]), (-1, N0[1]))); T = (lin((1, M[0]), (-1, O[0])), lin((1, M[1]), (-1, O[1])))
-    for x in (N0, O, T): piece(*x)
-    ge.append((lin((2, p), (2, q), (-1, A), (-1, B)), 0))
-    F1 = {"A": lin((1, w), (-1, p)), "B": lin((1, u), (1, w), (-1, q)), "D": lin((1, u), (-1, N[1]))}
-    F2 = {"A'": lin((1, u2), (-1, q)), "B'": lin((1, w2), (1, u2), (-1, p)), "D'": lin((1, w2), (-1, N2[0]))}
-    return ge, F1, F2
-ge, F1, F2 = base(0); worst = 9
+def sub(s, t): return tuple(lin((1, i), (-1, j)) for i, j in zip(s, t))
+def add(s, t): return tuple(lin((1, i), (1, j)) for i, j in zip(s, t))
+p, q, u, v, u2, v2, a, b, e1, e2, x0, x1, z0, z1, C = ({n: 1} for n in N)
+W, x, z, y, y2 = (a, b), (x0, x1), (z0, z1), (u, v), (u2, v2)
+M, M2 = (p, lin((1, q), (1, e1), (-1, v))), (lin((1, p), (1, e2), (-1, u2)), q)
+P, Q = add(y2, M2), add(M, y)
+R1, R2 = sub(sub(W, Q), x), sub(sub(W, P), z)  # N and N'
+N0 = sub(add(x, R1), y2); O = sub(M2, N0); R0 = sub(M, O)
+ge = [(lin((2, p), (2, q), (-1, a), (-1, b)), 4)]  # pairs (e, c): e + c >= 0
+for s, t in (M, y, R1, M2, y2, R2, P, Q, N0, O, R0): ge += [(lin((2, s), (-1, t)), 1), (lin((2, t), (-1, s)), 1), (s, 0), (t, 0)]
+for d, c in ((p, 0), (q, 0), (sub(W, (p, q))[0], -1), (sub(W, (p, q))[1], -1)): ge.append((lin((1, d), (-1, C)), c))
+F1 = {"A": sub((lin((1, v), (1, x1)),), (p,))[0], "B": sub((lin((1, u), (1, x0)),), (M[1],))[0], "D": sub((lin((1, u), (1, x0)),), (R1[1],))[0]}
+F2 = {"A'": sub((lin((1, u2), (1, z0)),), (q,))[0], "B'": sub((lin((1, v2), (1, z1)),), (M2[0],))[0], "D'": sub((lin((1, v2), (1, z1)),), (R2[0],))[0]}
+worst = 0
 for f, g in itertools.product(F1, F2):
-    G = ge + [(F1[f], 0), (F2[g], 0)]; Au, bu = [], []
-    for e, c in G: r = row(**{k: -x for k, x in e.items()}); r[ix["t"]] -= 1; Au.append(r); bu.append(c)
-    for e in (v("p"), v("q"), lin((1, v("A")), (-1, v("p"))), lin((1, v("B")), (-1, v("q")))): Au.append(row(**{k: -x for k, x in e.items()})); bu.append(-1)
-    s = linprog(row(t=1), A_ub=Au, b_ub=bu, bounds=[(None, None)] * 8 + [(0, None)]); worst = min(worst, s.fun); print(f, g, "least error t = %.4f" % s.fun)
-print("worst", worst)
+    G = ge + [(F1[f], 0), (F2[g], 0)]
+    s = linprog([-(n == "C") for n in N], A_ub=[[-e.get(n, 0) for n in N] for e, c in G], b_ub=[c for e, c in G], bounds=[(0, None)] * 8 + [(0, 50)] * 2 + [(0, 2)] * 4 + [(0, None)])
+    assert s.status == 0; worst = max(worst, -s.fun); print(f, g, "both without room only if C <= %.1f" % -s.fun)
+print("worst: C <= %.1f" % worst)
