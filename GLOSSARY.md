@@ -1424,6 +1424,10 @@ with 100 nodes on each side, to scale.
 
 ![which pairs are settled with 32 places](figures/lobster_middle_low.png)
 
+A shorter [second write-up](notes/proofs/lobster_middle_low_B_26dec.md) argues 32 again and gets down to 23 places. The 23 is a **Conjecture** (argued by one writer, not refereed).
+
+![32 places, 23 places, and the stack used near the end of the spine](figures/lobster_middle_low_B.png)
+
 ## Alpha for lobsters with at most 3 edges per node
 
 Take a lobster in which no node has more than 3 edges. It has an [α-labelling](#alpha-labelling), with bare spine runs as long as you like, unless it is one

@@ -1,0 +1,15 @@
+// q=p+1, count jumps p -> p+2 at a letter 2 on side 0.  cut just before it (j=0) or just after it (j=1); only the first and last letters of the word are read
+#include <bits/stdc++.h>
+using namespace std; typedef string S;
+static int nd(int l,int sp,int sd){return sp==sd?1+(l==2):l>0;}
+static bool low(int p,int q,bool same){int a=min(p,q),b=max(p,q);return a>=0&&a<=4&&(a||b>=5)&&!(same&&p==q);}
+struct Co{vector<int> par,side,f;int c[2]={0,0},n,lu,fv,ln,su,sf,i0,j;unsigned us=0,u[2]={0,0};S out;long bud=2000000;
+ void add(const S&w,int s){int last=-1;for(char ch:w){int a=par.size();par.push_back(last);side.push_back(s);c[s]++;last=a;if(ch>'0'){par.push_back(a);side.push_back(1-s);c[1-s]++;}if(ch=='2'){par.push_back(a+1);side.push_back(s);c[s]++;}s^=1;}ln=last;}
+ Co(const S&U,const S&Z,int j):j(j){add(U,0);lu=ln;su=side[lu];i0=c[0]-2*j;fv=par.size();sf=(Z.size()-1)&1;add(Z,sf);n=par.size();f.assign(n,-1);}
+ bool test(){int m=0;while(us>>m&1)m++;int s=1-j,s2=1-sf,r=f[lu],r2=f[fv];array<int,3> G{0,m+1,n};sort(G.begin(),G.end());do{int d1=r-G[0];if(d1<0||d1>5)continue;int f2=G[2]-1-c[s2]-r2;if(f2<0||f2>5)continue;for(int d2=0;d2<=5;d2++){int e=G[1]-c[1-s]+d2;if(e<0||e>5)continue;/*M1 first side 1-su,last s; M2 first 1-s,last s2*/if(!low(d1,d2,1-su==s)||!low(e,f2,1-s==s2))continue;stringstream o;o<<j<<" "<<d1<<" "<<d2<<" "<<e<<" "<<f2<<" ";for(int x:f)o<<char(x<10?'0'+x:'a'+x-10);out=o.str();return true;}}while(next_permutation(G.begin(),G.end()));return false;}
+ bool go(int i){if(i==n)return test();if(--bud<0)return false;int s=side[i],lo=0,hi=c[s]-1;if(i==0)lo=hi=i0;if(i==ln)lo=hi=i0+1;for(int x=lo;x<=hi;x++){if(u[s]>>x&1||(s==0&&((x==i0&&i)||(x==i0+1&&i!=ln))))continue;int g=-1;if(par[i]>=0){g=f[par[i]]+x;if(g>n-2||us>>g&1)continue;us|=1u<<g;}u[s]|=1u<<x;f[i]=x;if(go(i+1))return true;u[s]&=~(1u<<x);if(g>=0)us&=~(1u<<g);}return false;}};
+static map<S,S> memo;static S core(const S&U,const S&Z){S k=U+"|"+Z;auto it=memo.find(k);if(it!=memo.end())return it->second;S r;for(int j=1;j>=0&&r.empty();j--){Co q(U,Z,j);if(q.i0>=0&&q.i0+1<q.c[0]&&q.n<=16&&q.go(0))r=q.out;}return memo[k]=r;}
+static S closes(const S&X,const S&Z){for(size_t t=2;t<=X.size()+Z.size();t++)for(size_t a=1;a<t&&a<=X.size();a++)if(t-a<=Z.size()){S U=X.substr(0,a),V=Z.substr(Z.size()-(t-a)),r=core(U,V);if(r.size())return "L "+U+" "+V+" "+r;}return "";}
+static bool dead(const S&w){return w.find("000")!=S::npos;}
+static bool solve(const S&X,const S&Z,int d,vector<S>&o){if(dead(X)||dead(Z)){o.push_back("X");return true;}S l=closes(X,Z);if(l.size()){o.push_back(l);return true;}if(!d)return false;for(int z=0;z<2;z++){size_t k=o.size();o.push_back(z?"S1":"S0");bool ok=true;for(char c='0';c<'3'&&ok;c++)ok=z?solve(X,c+Z,d-1,o):solve(X+c,Z,d-1,o);if(ok)return true;o.resize(k);}return false;}
+int main(){for(int d=2;d<=9;d++){vector<S> o;if(solve("","",d,o)){set<S> L;int n=0;for(auto&x:o){puts(x.c_str());if(x[0]=='L')n++,L.insert(x);}fprintf(stderr,"depth %d leaves %d distinct %zu\n",d,n,L.size());return 0;}}fprintf(stderr,"open\n");}
