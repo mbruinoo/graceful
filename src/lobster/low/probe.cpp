@@ -1,0 +1,11 @@
+// Coarse probe: which pairs do ONE cut, or the stack M,x,y,N with x ANY beginning (w = x N M y), settle?  Pieces: at least MINP nodes (19: only Statement T is used), or exact tables below.
+// usage: probe TABDIR seed words n0 n1 minpiece S
+#include "../middle/core.h"
+#include <thread>
+static string rw(mt19937&g,int n,int S){for(;;){string w;int m=0,k=g()%4;static const char*P[]={"10","12","2100","02","112","1002","221","0012","20","1","20201","02021","11112","212","0010"};while(m<n){string p=P[g()%15];int l=m+n/(1+g()%6);while(m<n&&m<l){char c=k==0||g()%8==0?'0'+g()%3:p[w.size()%p.size()];w+=c;for(int t=0;t<30;t++){bool bad=w.size()>=3&&w.substr(w.size()-3)=="000";if((int)w.size()>=S){bool o=1,a=1;for(int i=w.size()-S;i<(int)w.size();i++){if(w[i]!='1')o=0;if(w[i]=='1'||(i>(int)w.size()-S&&w[i]==w[i-1]))a=0;}bad|=o||a;}if(!bad)break;w.back()='0'+g()%3;}m+=w.back()-'0'+1;}}
+  if(w.find("000")==string::npos)return w;}}
+int main(int c,char**v){loadtabs(v[1]);IND=getenv("IND")!=0;int W=atoi(v[3]),n0=atoi(v[4]),n1=atoi(v[5]),mp=atoi(v[6]),S=atoi(v[7]);map<int,array<long,3>> H;mutex mu;vector<thread> th;atomic<int> nx{0};map<int,string> ex;
+ for(int t=0;t<4;t++)th.emplace_back([&,t]{int i;while((i=nx++)<W){mt19937 g(atoi(v[2])*1000+i);string w=rw(g,n0+g()%(n1-n0+1),S);Fast F(w);F.minpiece=mp;map<int,array<long,3>> h;map<int,string> e;
+  for(int p=0;p<F.A;p++)for(int q=0;q<F.B;q++){if(!F.t&&p==q)continue;int P=F.A-1-p,Q=F.B-1-q;if(inT0(p,q)||inT0(P,Q)||(min(p,q)==0&&max(p,q)<=4)||(min(P,Q)==0&&max(P,Q)<=4))continue;int d=min(min(p,q),min(P,Q));auto&r=h[d+(F.t?0:1000)];bool ok=false;for(int k=0;k<2&&!ok;k++)ok=F.form(k,true,p,q);if(ok){r[0]++;continue;}for(int k=0;k<4&&!ok;k++)ok=F.gform(k,1000,p,q);if(ok)r[1]++;else{r[2]++;if(!e.count(d+(F.t?0:1000)))e[d+(F.t?0:1000)]=w+" "+to_string(p)+" "+to_string(q)+" of "+to_string(F.A)+" "+to_string(F.B);}}
+  lock_guard<mutex> l(mu);for(auto&x:h)for(int j=0;j<3;j++)H[x.first][j]+=x.second[j];for(auto&x:e)ex.insert(x);}});for(auto&t:th)t.join();
+ for(auto&x:H)if(x.second[2]||x.first%1000<12||x.first%10==0)printf("%s min distance %d: cut %ld, four %ld, neither %ld %s\n",x.first<1000?"opp ":"same",x.first%1000,x.second[0],x.second[1],x.second[2],x.second[2]?ex[x.first].c_str():"");}

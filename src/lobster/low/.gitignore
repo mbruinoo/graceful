@@ -1,0 +1,7 @@
+check
+build
+make
+*.tree
+*.small
+*.core
+__pycache__/

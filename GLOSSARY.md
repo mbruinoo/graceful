@@ -1419,6 +1419,11 @@ node in turn). **Proved** (computer-assisted), README §43.2: [proof](notes/proo
 
 ![which pairs of places are settled](figures/lobster_middle_map.png)
 
+With 32 places instead of 1,000 the same is argued in [`lobster_middle_low.md`](notes/proofs/lobster_middle_low.md). **Conjecture** (argued, not refereed). Example: a lobster
+with 100 nodes on each side, to scale.
+
+![which pairs are settled with 32 places](figures/lobster_middle_low.png)
+
 ## Alpha for lobsters with at most 3 edges per node
 
 Take a lobster in which no node has more than 3 edges. It has an [α-labelling](#alpha-labelling), with bare spine runs as long as you like, unless it is one
