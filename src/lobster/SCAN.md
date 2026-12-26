@@ -100,15 +100,14 @@ What changes with legs: a step 2 adds 2 nodes to its own side, so along the step
 * The loss is a constant (3, or 4 with parity) at each cut, so the slope is about (first good place + 4) / (size of the shortest piece). The hand argument needs a slope below 1/3, because a side can have only a third of the nodes.
 * q ≥ 4 at 25 nodes gives 8/25 = 0.32, but it must hold at **all** sizes from 25 to about 50, so that a long word can always be cut into two such pieces. We have 4 to 25 nodes, then 6, 7, 8. The jump to 11 at 36 nodes and the slope 0.36 come from exactly this gap.
 * Listing cannot fill it: the number of words grows by 1.735 per node. Two ways that might: merge prefixes with equal behaviour (tried in [`walk.cpp`](walk.cpp): 4.6 million states at 30 nodes, too many as it stands), or let a word be served by exact pieces of up to 35 nodes instead of 25.
-* The places where the size method is stuck near slope 0.36 all end in a long tail 2 0 2 0 2 0 …. That is a two-parameter family; a hand-made statement for this tail may be the cheapest step. Not tried.
+* The places where the size method is stuck near slope 0.36 all end in a long tail 2 0 2 0 2 0 …. That is a two-parameter family; a hand-made statement for this tail may be the cheapest step. **Done since:** [`TAILS.md`](TAILS.md) (argument for all sizes, not refereed); it lowers the first good place to 18 to 20 at 60 to 64 nodes and about n/3 up to 105.
 
 **Conjecture (lobster ends).** *In class K, from 23 nodes on, every pair (p, q) outside the corner is met unless excluded.* Evidence: §1.
 **Conjecture (lobster places).** *In class K, from 20 nodes on, every node takes every place of its side unless excluded.* Evidence: §1. It would give a yes to the question of Brinkmann et al. for class K.
 
 ## 6. Luiz's open questions
 
-* **Question 4.3 (Brinkmann et al.):** no α-labelling exactly when parity forbids it, from 15 nodes on? For the lobsters listed above: **yes** (Observation; all lobsters 15 to 18 nodes, no 0 0 0 to 20, class K to 25). Not new information: their own search covers all trees of maximum degree 3 to 36 nodes.
-* **Conjecture 4.2, Questions 7.2 and 7.3:** our notes do not quote them, and the thesis and the article could not be opened from here. **Not answered, not compared.** The same for the exact wording of "Y-leg" and "forbidden ending": I read Y-leg as the letter 3. The family of §3 has the ending 2 0 0 at both ends, which fits "at most one forbidden ending", but that is a guess.
+See [`TAILS.md`](TAILS.md) §4, written after the exact wording arrived. In short: nothing in our lists contradicts Conjecture 4.2 or a yes to Questions 4.3, 7.2, 7.3 (**Observation**: all lobsters to 18 nodes, no 0 0 0 to 20, class K to 25), and nothing goes beyond the search of Brinkmann et al. to 36 nodes.
 
 ## 7. What was not checked
 

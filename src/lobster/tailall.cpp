@@ -8,7 +8,8 @@
 // Library: states from which such a building is known, with the number of unfinished body steps (gap). A new bottom only has to reach a library state with
 // the same gap mod 4 and gap at least as large. Every composed labelling is written out for n, n+8, n+16 and tested from the definition.
 // n = 0 in the output is the last round: what is left of all sizes, with wider bands (W .. W+4) and growing budgets.
-// usage: [PRE=n] [SP=8] tailall N1 N2 W passes budget QM [threads]
+// LIKE=word: only words with the same first or last 4 steps; LAST: passes of the last round.
+// usage: [LAST=k] [LIKE=word] [PRE=n] [SP=8] tailall N1 N2 W passes budget QM [threads]
 #include <bits/stdc++.h>
 #include <thread>
 #include <atomic>
@@ -59,8 +60,8 @@ int main(int c,char**v){int N1=atoi(v[1]),N2=atoi(v[2]),W=atoi(v[3]),S=atoi(v[4]
  vector<string> en{""};for(size_t i=0;i<en.size();i++)if(en[i].size()<3)for(char l='0';l<'3';l++)en.push_back(en[i]+l);
  struct J{string w;int la,lb,p,q;};const int SP=getenv("SP")?atoi(getenv("SP")):8;
  vector<int> Ns;if(getenv("PRE"))for(int i=0;i<8;i++)Ns.push_back(-(atoi(getenv("PRE"))+i));for(int n=N1;n<=N2;n++)Ns.push_back(n);Ns.push_back(0);vector<J> over;const int S0=S,W0=W;const long bud0=bud;
- for(int n:Ns){bool pre=n<0;n=abs(n);bool lastn=n==0;if(lastn){S=120;}else S=S0;map<string,pair<int,int>> Ws;if(!lastn)for(int b=0;b<2;b++)for(auto&a:en)for(auto&e:en)for(int k=4;;k++){string m;for(int i=0;i<k;i++)m+=((i+b)&1)?'2':'0';string w=a+m+e;int s=nodesw(w);if(s>n)break;if(s<n||w.find("000")!=string::npos)continue;string r(w.rbegin(),w.rend());pair<int,int> z(a.size(),e.size());if(r<w){w=r;swap(z.first,z.second);}auto it=Ws.find(w);if(it==Ws.end()||it->second.first+it->second.second>z.first+z.second)Ws[w]=z;}
-  vector<J> js;long ex=0;for(auto&x:Ws){if(pre&&x.second.first+x.second.second)continue;if(getenv("ONLY")&&x.first!=getenv("ONLY"))continue;Tree g(x.first);int L=x.first.size();for(int p=0;p<=QM;p++)for(int q=0;q<=QM;q++){if(min(p,q)>2||max(p,q)<4)continue;if((L&1)&&p==q)continue;Demand d;d.add(g.sp[0],p);d.add(g.sp[L-1],q);if(!g.allowed(d)){ex++;continue;}js.push_back({x.first,x.second.first,x.second.second,p,q});}}
+ for(int n:Ns){bool pre=n<0;n=abs(n);bool lastn=n==0;if(lastn){S=getenv("LAST")?atoi(getenv("LAST")):120;}else S=S0;map<string,pair<int,int>> Ws;if(!lastn)for(int b=0;b<2;b++)for(auto&a:en)for(auto&e:en)for(int k=4;;k++){string m;for(int i=0;i<k;i++)m+=((i+b)&1)?'2':'0';string w=a+m+e;int s=nodesw(w);if(s>n)break;if(s<n||w.find("000")!=string::npos)continue;string r(w.rbegin(),w.rend());pair<int,int> z(a.size(),e.size());if(r<w){w=r;swap(z.first,z.second);}auto it=Ws.find(w);if(it==Ws.end()||it->second.first+it->second.second>z.first+z.second)Ws[w]=z;}
+  vector<J> js;long ex=0;for(auto&x:Ws){if(pre&&x.second.first+x.second.second)continue;if(getenv("ONLY")&&x.first!=getenv("ONLY"))continue;if(getenv("LIKE")&&!pre){string k=getenv("LIKE");const string&f=x.first;if(f.substr(0,4)!=k.substr(0,4)&&f.substr(f.size()-4)!=k.substr(k.size()-4))continue;}Tree g(x.first);int L=x.first.size();for(int p=0;p<=QM;p++)for(int q=0;q<=QM;q++){if(min(p,q)>2||max(p,q)<4)continue;if((L&1)&&p==q)continue;Demand d;d.add(g.sp[0],p);d.add(g.sp[L-1],q);if(!g.allowed(d)){ex++;continue;}js.push_back({x.first,x.second.first,x.second.second,p,q});}}
   if(lastn)js=over;
   mt19937 rs(5);shuffle(js.begin(),js.end(),rs);
   atomic<long> viaLib(0),own(0),fail(0),solv(0),bad(0);size_t total=js.size();auto all_=js;for(int ps=0;ps<S&&js.size();ps++){bool lastp=ps==S-1&&lastn;W=lastn?W0+ps%5:W0;bud=lastn?bud0<<min(8,ps/10):bud0;fail=0;solv=0;vector<J> rest_;atomic<int> nx(0);mutex m;vector<thread> h;for(int k=0;k<TH;k++)h.emplace_back([&]{for(;;){int i=nx++;if(i>=(int)js.size())return;auto&j=js[i];bool done=false,any=false;for(int sd=(lastn?1000:0)+ps*SP+1;sd<=(lastn?1000:0)+(ps+1)*SP&&!done;sd++){Pump P(j.w,W,sd,j.la,j.lb);P.left=bud;vector<int> un;if(!P.place(P.t.sp[0],j.p,0,un)||!P.place(P.t.sp.back(),j.q,0,un))break;int r=P.rec(0);if(r<=0)continue;Demand d;d.add(0,j.p);d.add(0,j.q);
