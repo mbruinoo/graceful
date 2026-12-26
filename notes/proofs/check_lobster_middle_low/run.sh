@@ -1,5 +1,6 @@
 #!/bin/sh
-# sh run.sh DIR          the check of the short proof: room sums, end pieces, endings, jump (about 25 seconds; small.txt comes from the scratch store, needs SCRATCH_URL)
+# sh run.sh DIR          the check of the theorem at distance 23 (ends on opposite sides) and 17 (both on one side); other distances: OPP=.. SAME=..
+#                        it does: room sums, end pieces, endings, jump (about 25 seconds; small.txt comes from the scratch store, needs SCRATCH_URL)
 # MAKE=1 sh run.sh DIR   makes small.txt, end.txt and jump.txt anew first (about 1 minute)
 # TABLES=1 ..            my checker on the two large tables of the writer (about 1 minute)          TESTS=1 ..   whole labellings (about 2 minutes on 4 cores)
 set -e; cd "$(dirname "$0")"; D=${1:-/tmp/lobster_low_B}; mkdir -p $D; T=../../../tools/scratch/scratch.py; G="g++ -O2 -std=c++20 -march=native -pthread -w"

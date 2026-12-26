@@ -1424,7 +1424,7 @@ with 100 nodes on each side, to scale.
 
 ![which pairs are settled with 32 places](figures/lobster_middle_low.png)
 
-A shorter [second write-up](notes/proofs/lobster_middle_low_B_26dec.md) argues 32 again and gets down to 23 places. The 23 is a **Conjecture** (argued by one writer, not refereed).
+A shorter [second write-up](notes/proofs/lobster_middle_low_B_26dec.md) needs only 23 places (17 if both spine ends are on one side); 32 follows from it. A referee found that it stands; its status is in README §43.2.
 
 ![32 places, 23 places, and the stack used near the end of the spine](figures/lobster_middle_low_B.png)
 

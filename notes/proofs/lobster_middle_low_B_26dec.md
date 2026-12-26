@@ -1,20 +1,18 @@
-# The middle of a lobster, from 32 places on (reader B)
+# The middle of a lobster, from 23 places on (reader B)
 
-**Statement M32.** *Take an irregular word (§0: spine nodes bare, or with one leaf, or with one leg of 2 nodes; no three bare ones in a row; no regular stretch of 6). Choose a place for the first spine node and one for the last, each at least **32** places from the lowest and from the highest place of its side (two different places, if both are on one side). Then some [α-labelling](../../GLOSSARY.md#alpha-labelling) puts the two spine ends there. No pair is excluded.*
+**Theorem (23 places).** *Take an irregular word (§0: spine nodes bare, or with one leaf, or with one leg of 2 nodes; no three bare ones in a row; no regular stretch of 6). Choose a place for the first spine node and one for the last, two different places if both are on one side. Let each be at least **23** places from the lowest and from the highest place of its side; if both ends are on one side, **17** places are enough. Then some [α-labelling](../../GLOSSARY.md#alpha-labelling) puts the two spine ends there. No pair is excluded.*
 
-*If both ends are on one side, 17 places are enough.*
+**Corollary (32 places; M32).** *The same with 32 in place of 23 and 17.* It is contained in the theorem.
 
-**Why it matters.** The [Middle theorem](lobster_middle_26dec.md) (**Proved**) asks for 1,000 places, [Statement T](lobster_anyletters_26dec.md) (**Proved**) covers the places 0 to 4. The strip between them shrinks from 995 places to 27.
+**Why it matters.** The [Middle theorem](lobster_middle_26dec.md) (**Proved**) asks for 1,000 places, [Statement T](lobster_anyletters_26dec.md) (**Proved**) covers the places 0 to 4. The strip between them shrinks from 995 places to 18: the places 5 to 22 (5 to 16 if both ends are on one side).
 
-**The two large end tables are not needed.** Their 3,213,940 layouts are replaced by 16,926 layouts of one simple kind and a list of labelled end pieces. The reason is a simpler stopping rule (§4).
+**How.** By the stacks and windows of the Middle theorem, with a simpler stopping rule (§4). It makes the first writer's two large end tables (3,213,940 layouts, for 32) unnecessary: 16,926 layouts of one simple kind and a list of labelled end pieces are enough.
 
-**The same proof gives 23 instead of 32.** The proof below is written for distance 23, so that this can be checked line by line. As a statement of its own, **M23 has the status Conjecture**: argued here by one writer, not refereed. The strip would then be 5 to 22.
-
-**Verdict: proof complete, my check passes.** Computer-assisted. What referee A read and what is new here is listed in §9; the helm should decide whether the new parts need another reader. The status word is for the helm to enter.
+**Verdict: proof complete, my check passes at 23 and at 17.** Computer-assisted; §7 says which parts are machine-only. A [referee](../../tools/meet/referee/lobster_middle_low_onB.md) worked through all of it with programs of their own and found that it stands at 23, 17 and 32, with one citation to mend; that and their wording points are mended here (§9). The status word is for the helm to enter, in README §43.2.
 
 ![what is settled, and the stack used near the end of the word](../../figures/lobster_middle_low_B.png)
 
-First writer: [`lobster_middle_low.md`](lobster_middle_low.md). Referee A: [report](../../tools/meet/referee/lobster_middle_low_A.md). My check: [`check_lobster_middle_low/`](check_lobster_middle_low/).
+First writer: [`lobster_middle_low.md`](lobster_middle_low.md). Referee A on that text: [report](../../tools/meet/referee/lobster_middle_low_A.md). Referee on this file: [report](../../tools/meet/referee/lobster_middle_low_onB.md). My check: [`check_lobster_middle_low/`](check_lobster_middle_low/).
 
 ## 0. Words
 
@@ -49,8 +47,12 @@ First writer: [`lobster_middle_low.md`](lobster_middle_low.md). Referee A: [repo
 
 ## 2. Both ends on one side: distance 17
 
-* **q ≥ p + 2:** [Part 1](lobster_middle_26dec.md) of the Middle theorem (**Proved**), for p ≥ 16 and q ≤ A − 17.
-* **q = p + 1, and a beginning x has a(x) = p + 1:** the Cut statement with δ = ε = 0.
+* **q ≥ p + 2.** Cut once, w = x y; here t(x) = a(x). (This is the proof of [Part 1](lobster_middle_26dec.md) of the Middle theorem. Its statement cannot be cited: it asks that no beginning or end with 25 or more nodes is parity-type, and an irregular word can have one, for example 2 2 2 1 1 1 1 1 2 2 2.) For longer and longer beginnings a(x) grows by 0, 1 or 2 per letter, so it takes one of any two neighbouring values.
+  * *q − p ≤ 5:* it takes a value v in {p + 1, p + 2}. Then δ is 0 or 1, and ε = q − v is between 0 and 4.
+  * *q − p ≥ 6:* it takes a value v in {p + 2, p + 3}. Then δ ≥ 1 and ε ≥ 3.
+
+  x has v ≥ 18 nodes on side 0, y has A − v ≥ A − q ≥ 18. By F3 each has at least 9 on side 1, so at least 27 in all. *Both are parts of an irregular word with at least 20 nodes, so they are free by Lemma 1.* The Cut statement applies.
+* **q = p + 1, and a beginning x has a(x) = p + 1:** the Cut statement with δ = ε = 0; x and y have at least 18 nodes on side 0, as before.
 * **q = p + 1, and the count jumps** from p to p + 2 at a letter 2 on side 0. Cut w = u M₁ M₂ v. M₁ ends just before that letter 2 (j = 0) or just after it (j = 1); u and v are the first and last few letters. Stack M₁, then the core of u and v, then M₂. The core has c nodes; its c − 2 edges take all sums 0, …, c − 2 but one, m.
 
   Let u end on place r and v begin on place r′ of the core. Ask M₁ for its ends at depths d₁, d₂, and M₂ for its ends at places e, f. Let s be the side of the last node of M₁ (s = 1 if j = 0, s = 0 if j = 1), s̄ the other one, s′ that of the last node of M₂, and c_z the core nodes on side z. Counted from |M₁| − 1, the three cut edges have the sums r − d₁, c_s̄ + e − d₂, 1 + c_s′ + f + r′. The free sums are 0, m + 1, c. So the layout is right if these are the same three numbers, and in the core the first node is on i = a(u) − 2j and the last on i + 1.
@@ -101,7 +103,9 @@ Let **i\*** be the last letter i with b(w_i) ≥ q + 1. (The first writer asked 
 
 So the seven letters i\* − 6, …, i\* have windows and are not the first letter.
 
-**Lemma 2** ([Middle theorem, §4](lobster_middle_26dec.md), **Proved**; copied because its parts are used). *Among 7 neighbouring light windows one belongs to a good letter.*
+**Lemma 2** ([Middle theorem, §4](lobster_middle_26dec.md), **Proved**; copied because its parts are used). *Let p ≥ 1. Among 7 neighbouring light windows one belongs to a good letter.*
+
+*(For p = 0 the run M is empty and the claim fails: 0 0 1 0 0 1 0 0 1 0 0 1 with p = 0, q = 1. Here p ≥ 23.)*
 
 *Proof.* **(a)** Let W_i be light with last letter ℓ. If i is bad, then ℓ stands on side 0, a(W_i) = p + 1, and ℓ is a 2, or ℓ is a 0, b(W_i) = q and the letter before ℓ is not a 0. For:
 * ℓ on side 1: it has a node on side 0 (else the window would be shorter), so exactly one, and one or two on side 1. Without it: p and at most q − 1. Good.
@@ -140,7 +144,7 @@ If h = 0, then b(W_{j+1}) = q by (a). If j + 1 < i\*, the letter j + 1 is a 0 on
 **There are 774, and R has at most 17 nodes.** For each one the table [`end.txt`](check_lobster_middle_low/end.txt) has a tree of readings: it reads further letters at the beginning of w, before W, after L, or before the end of W, always with all three branches, and ends in a three-layer stack. 2,366 layouts; at most 3 letters are read besides.
 
 **Good letter, y with at most 18 nodes.** Here y is the rest after M. M has p nodes on side 0; t = q − b(M) ≥ 1, and b(M) + b(y) ≥ q + 1 gives t ≤ b(y) − 1. So y and t are enough to know.
-* *11 to 18 nodes: a list.* For each of the 29,519 irregular words y with the last letter on side 1, and each q₁ < b(y), the list has a labelling of y with its last node on q₁ and its first on h, where h is 2, 3 or 4 (or 5, if q₁ = 0). There are 251,039 labellings; 671 pairs (y, q₁) are left out. Now take four layers with n₀ = 1: g = a(y) + a(x) − 1 ≥ 4 − 1 + 1, d₁ = x_s + y_s + 1 ≥ 5, d₂ = h − x_v between 0 and 4. So (g, 1) is a low pair and (d₁, d₂) a high pair.
+* *11 to 18 nodes: a list.* For each of the 29,519 irregular words y with the last letter on side 1, and each q₁ < b(y), the list has a labelling of y with its last node on q₁ and its first on h, where h is 2, 3 or 4 if q₁ ≥ 1, and 2, 3, 4 or 5 if q₁ = 0. (The list labels y, not T, so (h, q₁) need not be a low pair.) There are 251,039 labellings; 671 pairs (y, q₁) are left out. Now take four layers with n₀ = 1: g = a(y) + a(x) − 1 ≥ 4 − 1 + 1, d₁ = x_s + y_s + 1 ≥ 5, d₂ = h − x_v between 0 and 4 (for q₁ = 0 the letter x has x_v ≥ 1). So (g, 1) is a low pair and (d₁, d₂) a high pair.
 * *2 to 10 nodes, and the 671 pairs:* 4,474 endings (y, t, side of the first letter of M) with trees as above, 14,560 layouts in three layers.
 
 The sizes needed are there from C = 22 on. X and Y have at most 23 nodes together. The letters read at the beginning of w and before M are fewer than N has; those read in M are fewer than M has: so no two readings meet.
@@ -213,17 +217,25 @@ B A′, D A′ and D B′ are A B′, A D′ and B D′ read backwards. C is a w
 
 ## 7. What is computed, and by whom
 
-| Fact | Made by | Tested by | Independent of both |
+| Fact | Made by | Tested by | Independent of both: the [referee's programs](../../tools/meet/referee/work_lobster_middle_low_onB/) |
 |---|---|---|---|
 | T, Lemma 1 | | cited, **Proved** | |
-| q = p + 1 at a jump, 130 layouts | `make_jump.cpp` | `check.cpp` | the old table of 3,463 layouts (two programs; referee A's reader) covers it from 21 |
-| end pieces of 11 to 18 nodes | `make_small.cpp` | `check.cpp` | |
-| 774 + 4,474 endings, 16,926 layouts | `make_tree.cpp`; list of endings `start_heavy.py`, `start_good.py` | `check.cpp`, which finds the list of endings by itself, from b(R) ≤ 8 and the seven letters, without Lemma E | at distance 32: the two large tables (§8), three programs |
-| six sums | by hand (D D′) | `room.py` | linear programs, run once and not kept, gave the same or smaller bounds |
+| q = p + 1 at a jump: 130 layouts | `make_jump.cpp` | `check.cpp`, at 17 | own search, closed at 17 with 54 layouts |
+| end pieces of 11 to 18 nodes: 251,039 labellings, 671 pairs left out | `make_small.cpp` | `check.cpp`, at 23 | own search, the same numbers |
+| 774 + 4,474 endings: 16,926 layouts | `make_tree.cpp`; list of endings `start_heavy.py`, `start_good.py` | `check.cpp`, at 23; it finds the list of endings by itself, from b(R) ≤ 8 and the seven letters, without Lemma E | own list, own search at 23: the same endings, 16,883 layouts |
+| six sums | by hand (D D′) | `room.py` | exact linear programs: no bound above 22 |
 
-**Machine-only:** the end pieces, the endings and the 130 layouts of the jump. Everything else is by hand.
+**Machine-only at 23 (ends on opposite sides):**
+1. the 251,039 labellings of end pieces with 11 to 18 nodes;
+2. the 5,248 endings (774 with a heavy window, 4,474 with a good letter), closed by 16,926 layouts.
 
-`check.cpp` searches nothing. It builds each core and each end piece from its letters, tests places and sums from the definition, and recomputes every size. **Result: ALL SHOWN**, 20 seconds; least distance for which all sizes are large enough: 22.
+**Machine-only at 17 (both ends on one side):**
+
+3. the 130 layouts for q = p + 1 at a jump.
+
+Nothing else, apart from what is cited (T and Lemma 1 are computer-assisted themselves). The lists do not depend on the distance; only the sizes of the pieces do, and the check tests them at 23 and 17. By hand: the cuts, Lemmas 2, A, E and R, both stacks, the order of the pieces and the room sums.
+
+`check.cpp` searches nothing. It builds each core and each end piece from its letters, tests places and sums from the definition, and recomputes every size. **Result at 23 and 17, the default: ALL SHOWN**, 20 seconds. The sizes of the tables are large enough from 22 on (opposite sides) and from 17 on (one side). *Control:* with `OPP=21` or `SAME=16` the check refuses.
 
 *Does it notice errors?* One digit changed in each of the 16,926 layouts: all refused. Two unequal places exchanged in 222,221 end pieces: 222,034 refused; the others are other right labellings.
 
@@ -256,15 +268,15 @@ Under the first writer's rule (at least 19 nodes after W_{i\*}) two steps had be
 3. Why M is the window without one or two letters: §4.
 4. What the tests did not meet: this section.
 
-## 9. What is new here, and who has read it
+## 9. Who has read it
 
-* Read by referee A in the first writer's text: C0, C1, Lemma A without k (bound 9), the four layers with 20 nodes, the order of the pieces, D D′ and the other sums with 9 in place of 7.
-* **New, read by me only:** the stopping rule without "19 nodes" (§4), Lemma E, the three layers with a core and their tables (§5), Lemma R, F3 with e and the new sums (§6), the short jump table (§2).
-* The original route proves M32 as well: writer, referee A, and my checker of its tables. So for the opposite sides M32 has two proofs. **M23, and 17 on one side, rest on the new parts alone.**
+* **The whole file**, at 32, at 23 and at 17: the [referee on this file](../../tools/meet/referee/lobster_middle_low_onB.md), by hand and with programs written before opening mine. Mended after that report: the citation of Part 1 (§2), p ≥ 1 in Lemma 2 (§4), the values of h for q₁ = 0 (§5), what stops at 22 (§10). The restatement with 23 as the theorem came after the report; the argument was already written for 23.
+* The parts shared with the first writer's text (C0, C1, Lemma A without k, the four layers, the order of the pieces, the sums with 9 in place of 7): also referee A.
+* For 32 and opposite sides the first writer's route is a second proof: writer, referee A, my checker of its tables.
 
 ## 10. Where it stops
 
-* **22 is the end of the room lemma** as it stands (D D′ with k = 2 and e₁ = e₂ = 7). The tables need 22 as well.
+* **22 is the end of the room lemma** as it stands (D D′ with k = 2 and e₁ = e₂ = 7). Nothing else stops there: my tables have sizes for 22, the referee's close at 21, and their best bounds for the other five cases are below 20.
 * *A lead that gave nothing yet.* Use the last letter i\* at once, without looking for a good one; then e₁ ≤ 2. If the first spine node can be on place 0 of its layer in both readings, linear programs give C ≤ 13. But a bad letter needs it on place 1, and then they gave 26 (one reading) and 30 (both), with beginnings of at most 3 letters. Longer beginnings do better, but 0 0 2 0 0, 0 0 2 1 0, 1 0 2 0 0, 1 0 2 1 0, 1 1 1 1 0 and 1 2 1 1 0 have no labelling of that kind for an odd number of letters up to 5. Dropped; the programs are not kept.
 * Not covered: regular stretches of 6 letters or more; the places 5 to 22; the corners.
 * No new literature search. No claim of novelty beyond that of the Middle theorem. Not in Lean.
@@ -273,7 +285,7 @@ Under the first writer's rule (at least 19 nodes after W_{i\*}) two steps had be
 
 ```sh
 export SCRATCH_URL=…                                                   # address of the scratch store
-sh notes/proofs/check_lobster_middle_low/run.sh DIR                    # the check: ALL SUMS RIGHT, ALL SHOWN (25 seconds)
+sh notes/proofs/check_lobster_middle_low/run.sh DIR                    # the check at 23 and 17: ALL SUMS RIGHT, ALL SHOWN (25 seconds)
 MAKE=1 sh notes/proofs/check_lobster_middle_low/run.sh DIR             # makes all tables anew first (1 minute)
 TABLES=1 sh notes/proofs/check_lobster_middle_low/run.sh DIR           # my checker on the two large tables (1 minute more)
 TESTS=1 sh notes/proofs/check_lobster_middle_low/run.sh DIR            # the tests of §7 and §8 (2 to 3 minutes more)
