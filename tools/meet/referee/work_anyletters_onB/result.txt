@@ -1,0 +1,15 @@
+Lemma 2, all words of 5..28 nodes: stretches of 11 or more nodes 252578, comparisons 76201149 (excluded 8150), clashes 0, shape errors 0
+  no failure at 11 or more nodes
+hypotheses dropped (to 20 nodes): P the top 66 failures, Q the top in (1) 78, Q = 0 in (2) 66
+smallest side at 19..21 nodes: no spine end 6, one 7, both 7; n <= 3S (S+1/3 without an end) holds
+words a R e of 39..54 nodes: 34668; smallest side 18, largest difference of the sides 4; least number of nodes of R left after a tool 11
+step for q = 12..29 and all q >= 30, cuts with d <= 4: 20786 branches closed, 0 open, 571 cuts used, 0 searches given up (counted as not met)
+words with an excluded pair of T: 259 at 19..46 nodes, 411 to 62 nodes; forced places in conflict: 0
+parity part, q >= 12, rests to 62 nodes: 903390 asked, 6917 excluded themselves, 896473 another cut works, 0 fail; given up 0
+0010020202020 (22 nodes), (0,4): impossible, excluded 0 (206599 steps)
+002001222 (18 nodes), (0,6): impossible, excluded 0 (10303 steps)
+step for q = 12..29 and all q >= 30, cuts with d <= 3: 25498 branches closed, 0 open, 718 cuts used, 0 searches given up (counted as not met)
+words with an excluded pair of T: 259 at 19..46 nodes, 259 to 46 nodes; forced places in conflict: 0
+parity part, q >= 12, rests to 46 nodes: 510640 asked, 2512 excluded themselves, 508128 another cut works, 0 fail; given up 0
+0010020202020 (22 nodes), (0,4): impossible, excluded 0 (206599 steps)
+002001222 (18 nodes), (0,6): impossible, excluded 0 (10303 steps)
