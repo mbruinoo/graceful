@@ -26,7 +26,31 @@ const d3 = require("d3-force");
 
 // Two trees. The default is the six-node example of the explainer, numbered from 0 (figures/front_*.gif).
 // VARIANT=five draws a five-node tree numbered from 1, two leaves above a stem of three (figures/five_*.gif).
-const V = process.env.VARIANT === "five"
+// VARIANT=alpha draws one more loop, figures/slide_alpha.gif (18 s): what a slide does to an alpha-labelling. Its tree
+// is found by search (alphaCase below): seven nodes, an alpha-labelling, one one-step slide that keeps every arc above
+// the gap, and one that gives a tree but leaves an arc not above the gap (and no other gap works either).
+function alphaCase(n) {
+  const edges = P => P.map((a, i) => [a, a + i + 1]);                  // P[i] = left end of the arc of length i + 1
+  const isTree = P => { const par = [...Array(n).keys()], f = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+    for (const [a, b] of edges(P)) { const ra = f(a), rb = f(b); if (ra === rb) return false; par[ra] = rb; } return true; };
+  const gaps = P => [...Array(n - 1).keys()].filter(g => edges(P).every(([a, b]) => a <= g && g < b));   // g = the gap between nodes g and g + 1
+  const deg = P => { const d = Array(n).fill(0); for (const [a, b] of edges(P)) { d[a]++; d[b]++; } return d; };
+  const steps = P => { const out = []; P.forEach((a, i) => { for (const b of [a - 1, a + 1]) if (b >= 0 && b + i + 1 < n) { const Q = P.slice(); Q[i] = b; if (isTree(Q)) out.push([i, Q]); } }); return out; };
+  let best = null; const P = [];
+  (function rec(i) { if (i === n - 1) { if (!isTree(P)) return; const d = deg(P), md = Math.max(...d); if (md !== 3) return;
+      for (const g of gaps(P)) { const keep = steps(P).filter(x => gaps(x[1]).includes(g)), lose = steps(P).filter(x => gaps(x[1]).length === 0);
+        for (const A of keep) for (const B of lose) { if (A[0] === B[0]) continue;
+          const score = d.filter(x => x === 3).length * 10 + Math.abs(g - (n - 2) / 2) + (A[0] + B[0]) * 0.01;      // one branch node, a gap near the middle
+          if (!best || score < best.score) best = { score, P: P.slice(), g, A, B }; } } return; }
+    for (let a = 0; a + i + 1 < n; a++) { P[i] = a; rec(i + 1); } P.length = i; })(0);
+  // as a rooted tree for the drawing code: breadth first from node 0
+  const E = edges(best.P), TREE = [], seen = new Set([0]), queue = [0], idx = [];
+  while (queue.length) { const p = queue.shift(); E.forEach(([a, b], i) => { const c = a === p ? b : b === p ? a : -1; if (c >= 0 && !seen.has(c)) { seen.add(c); queue.push(c); idx.push(i); TREE.push({ c, p, deg: 40 * TREE.length }); } }); }
+  return { ...best, TREE, idx, lostArc: Q => edges(Q).map(([a, b]) => !(a <= best.g && best.g < b)) };
+}
+const ALPHA = process.env.VARIANT === "alpha" ? alphaCase(7) : null;
+const V = ALPHA ? { pre: "alpha", off: 0, U: 60, cy: 230, LAB: [0, 1, 2, 3, 4, 5, 6], TREE: ALPHA.TREE, GROUND: [0, 1, 2, 3, 4, 5, 6], FOLDS: [], steps: [], stepT: [], stepHold: [] }
+  : process.env.VARIANT === "five"
   ? { pre: "five", off: 1, U: 58, cy: 205, LAB: [0, 4, 3, 2, 1],
       TREE: [{ c: 1, p: 0, deg: -135 }, { c: 2, p: 0, deg: -45 }, { c: 3, p: 0, deg: 90 }, { c: 4, p: 3, deg: 90 }],
       GROUND: [0, -4, 3, -2, -1], FOLDS: [{ set: [3, 4], piv: 0 }, { set: [1], piv: 0 }],
@@ -200,6 +224,23 @@ function slideRule() {
       hold(i === bad[0] ? 0.9 : 1.5); }
   }, { sub: T.slideSub, noTop: true });
 }
+function slideAlpha() {
+  const P0 = TREE.map(e => Math.min(LAB[e.c], LAB[e.p])), g = ALPHA.g, at = k => KS.indexOf(k + 1);   // at(i): the drawing's index of the arc of length i + 1
+  const where = "the gap between nodes " + g + " and " + (g + 1);
+  const cap = { start: "An \u03b1-labelling: every arc is above|" + where, keep: "After this slide every arc is still above the gap:|still an \u03b1-labelling",
+    lose: "After this slide one arc is not above the gap:|a graceful labelling, but no longer an \u03b1-labelling" };
+  const lostNow = P => { const byLen = []; P.forEach((a, i) => { byLen[KS[i] - 1] = a; }); const lost = ALPHA.lostArc(byLen); return P.map((a, i) => lost[KS[i] - 1]); };
+  console.log("alpha case: left ends by length", ALPHA.P.join(""), "gap", g, "| keeps: arc", ALPHA.A[0] + 1, "to", ALPHA.A[1][ALPHA.A[0]], "| loses: arc", ALPHA.B[0] + 1, "to", ALPHA.B[1][ALPHA.B[0]]);
+  return rule("", P0, 18, ({ P, hold, slide }) => {
+    const G = { gap: g, title: cap.start }; hold(2.3, G);
+    let i = at(ALPHA.A[0]), home = P[i];
+    hold(0.3, { ...G, hl: i }); slide({ [i]: ALPHA.A[1][ALPHA.A[0]] }, 1.2, { ...G, hl: i }); hold(3.2, { gap: g, title: cap.keep });
+    hold(0.2, { gap: g, title: cap.keep, hl: i }); slide({ [i]: home }, 1.2, { ...G, hl: i }); hold(0.9, G);
+    i = at(ALPHA.B[0]); home = P[i];
+    hold(0.3, { ...G, hl: i }); slide({ [i]: ALPHA.B[1][ALPHA.B[0]] }, 1.2, { ...G, hl: i }); hold(4.0, { gap: g, title: cap.lose, red: lostNow(P) });
+    hold(0.2, { gap: g, title: cap.lose, red: lostNow(P), hl: i }); slide({ [i]: home }, 1.2, { ...G, hl: i }); hold(1.8, G);
+  }, { sub: " ", noTop: true });
+}
 function rightSlides() {
   const byLen = k => KS.indexOf(k), [tHl, tGo, tRest] = V.stepT, [h0, h1, h2] = V.stepHold;
   return rule(T.right, TREE.map(() => 0), 18, ({ P, hold, slide }) => {
@@ -244,6 +285,7 @@ function draw(c,fr){
  const node=(q,v)=>'<g opacity="'+vop(v)+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+R+'" fill="#fff" stroke="#111" stroke-width="2.2"/><text x="'+q[0]+'" y="'+(q[1]+6)+'" text-anchor="middle" font-size="'+FS+'" opacity="'+fr.nop+'">'+(fr.lab[v]+c.off)+'</text></g>';
  // right: the tree that becomes the linear diagram
  if(fr.line>0) h+='<line x1="'+(c.bx-275)+'" x2="'+(c.bx+275)+'" y1="'+LY+'" y2="'+LY+'" stroke="#ccc" stroke-width="1.5" opacity="'+fr.line+'"/>';
+ if(fr.gap!=null){const x=c.xc+(fr.gap+0.5)*c.u; h+='<line x1="'+x+'" x2="'+x+'" y1="'+(LY+26)+'" y2="'+(LY-215)+'" stroke="#111" stroke-width="1.6" stroke-dasharray="6 6"/>';}
  if(fr.ring>=0){const q=fr.pos[fr.ring]; h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(R+7)+'" fill="'+YEL+'" opacity="'+vop(fr.ring)+'"/>';}
  const mid=[];
  for(let i=0;i<m;i++){const e=c.E[i],P=fr.arcs?[fr.arcs[i][0],LY]:fr.pos[e.p],Q=fr.arcs?[fr.arcs[i][1],LY]:fr.pos[e.c],dx=P[0]-Q[0],dy=P[1]-Q[1],hh=fr.bend*(fr.slope?dx*dx/(dx*dx+dy*dy||1):1)*4/3*Math.abs(dx)/2;
@@ -273,8 +315,8 @@ function draw(c,fr){
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "frontfold-"));
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(PAGE);
-  await pg.evaluate(c => { window.C = c; }, { E: TREE, ks: KS, LY, ax: A.cx, bx: B.cx, off: V.off });
-  const jobs = { [V.pre + "_1_linear"]: formation, [V.pre + "_2_slide"]: slideRule, [V.pre + "_3_right"]: rightSlides, [V.pre + "_4_leaf"]: addLeaf };
+  await pg.evaluate(c => { window.C = c; }, { E: TREE, ks: KS, LY, ax: A.cx, bx: B.cx, off: V.off, xc: XC, u: U });
+  const jobs = ALPHA ? { slide_alpha: slideAlpha } : { [V.pre + "_1_linear"]: formation, [V.pre + "_2_slide"]: slideRule, [V.pre + "_3_right"]: rightSlides, [V.pre + "_4_leaf"]: addLeaf };
   for (const [name, make] of Object.entries(jobs)) {
     const F = make(), dir = path.join(tmp, name); fs.mkdirSync(dir);
     let list = "", shots = 0, prev = null, count = 0, file = null;                 // frames that repeat are stored once
