@@ -2,7 +2,7 @@
 
 **Found.** Two things are missing from [Statement T](ANYLETTERS.md) to reach every lobster with at most 3 edges per node, and they behave very differently.
 
-* **The Y (a node that carries two leaves) looks like a bigger catalogue, not a new obstruction.** Every ending tried so far has a block, but blocks of 20 to 24 nodes are needed where 16 were enough before.
+* **The Y (a node that carries two leaves) looks like a bigger catalogue, not a new obstruction.** Nearly every ending tried has a block (§1: 5 were left when blocks stopped at 20 nodes), but blocks of 20 to 24 nodes are needed for the inner pairs, where Statement T needed 16 (and 19 for its far pairs).
 * **Long bare runs at both ends are a real obstruction for low pairs.** In a block made of bare spine nodes the two depths obey an exact law, and it drives them to zero. The labellings themselves disappear too: the low pairs that are truly impossible spread as the runs get longer.
 
 **Status.** Everything here is an **Observation** from a quick test with one program; the law in §2 has a two-line reason. Brief: [`2026-12-26_lobster_all_deg3.md`](../../notes/briefs/2026-12-26_lobster_all_deg3.md). Words as in [ANYLETTERS.md](ANYLETTERS.md) §6, with letter **3** = a spine node carrying a node with two leaves (4 nodes in all). An **ending** is one way of reading letters from both ends until each strand has 15 nodes or more.
