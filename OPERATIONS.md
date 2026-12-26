@@ -33,7 +33,7 @@ no person has compared them with print. The same list for programs is [`web/oper
 | [Re-hang one or two branches](#re-hang-one-or-two-branches) | graceful; two nodes u, v | different tree, same numbers | Classical |
 | [Give node 0 one more neighbour](#give-node-0-one-more-neighbour) | graceful; not the star centred on 0 | different tree, same n | Proved |
 | [Join a closed set of nodes straight to node 0](#join-a-closed-set-of-nodes-straight-to-node-0) | graceful; a set Z | different tree, same n | Proved |
-| [Split a node in two](#split-a-node-in-two) | graceful | 1 more node, **if the test passes** | no claim |
+| [Split a node in two](#split-a-node-in-two) | graceful | 1 more node, **if the test passes** | not a theorem |
 | [Put a node in the middle of every edge](#put-a-node-in-the-middle-of-every-edge) | graceful | 2n − 1 nodes | Classical |
 | [Double the tree](#double-the-tree) | graceful | 2n nodes | Classical |
 | [Put leaves on every node](#put-leaves-on-every-node) | α, plus counting conditions | graceful | Classical |
@@ -68,7 +68,7 @@ Replace every number x by n − 1 − x. Every edge keeps its length. An α-labe
 
 ![flip the numbers](figures/ops_flip.png)
 
-Source: Rosa 1967; Hrnčiar and Haviar 2001, Lemma 1, p. 134 ([our reading](LITERATURE.md)).
+Source: Hrnčiar and Haviar 2001, Lemma 1, p. 134; Chen, Lu, Yeh 1997, Lemma 2, p. 339 ([our reading](LITERATURE.md)).
 
 ### Flip within each side
 
@@ -124,7 +124,7 @@ Source: [README §24](README.md#24-peeling-leaves-refereed-arguments-from-the-he
 
 *(sibling lemma, clone lemma)* · **Proved** · glossary: [clone lemma](GLOSSARY.md#clone-lemma)
 
-D is clean when every edge has as many nodes of D under it as D has edges shorter than it (D's own edges included). Each leaf in D gets a copy beside it, on the same node, on the side away from that node. D stays clean, so it can be done again. One leaf is the sibling lemma.
+D is clean when every edge has as many nodes of D under it as D has edges shorter than it (D's own edges included). Each leaf in D gets a copy immediately beside it, on the same node, on the side away from that node. D stays clean, so it can be done again. One leaf is the sibling lemma.
 
 ![copy a set of leaves](figures/ops_clone.png)
 
@@ -134,7 +134,7 @@ Source: [README §28](README.md#28-twins-a-leaf-that-comes-off-cleanly-can-be-do
 
 *(two-leaf rule)* · **Proved** · glossary: [pair rule](GLOSSARY.md#pair-rule)
 
-The two leaf edges have lengths d₁ < d₂. For every other edge count how many of the two leaves are under it (0, 1 or 2). Edges shorter than d₁ must count 0, edges longer than d₂ must count 2, and the counts for the lengths in between, written in order of length, must be made of the blocks `1` and `02`. In the picture neither leaf can be deleted alone.
+The two leaf edges have lengths d₁ < d₂. For every other edge count how many of the two leaves are under it (0, 1 or 2). Edges shorter than d₁ must count 0, edges longer than d₂ must count 2, and the counts for the lengths in between, written in increasing order of length, must be made of the blocks `1` and `02`. In the picture neither leaf can be deleted alone.
 
 ![delete two leaves together](figures/ops_remove_two.png)
 
@@ -158,7 +158,7 @@ Two branches hanging at u by nodes u₁ and u₂ move to v when u₁ + u₂ = u 
 
 ![re-hang one or two branches](figures/ops_transfer.png)
 
-Source: Hrnčiar and Haviar 2001, Lemma 3, pp. 134–135; Mishra and Panigrahi 2006, Lemma 1.6, p. 133 ([our reading](LITERATURE.md)).
+Source: Hrnčiar and Haviar 2001, Lemma 3, pp. 134–135; Mishra and Panigrahi 2006, Lemma 1.6, p. 133 (they credit Wang, Jin, Lu and Zhang 1994) ([our reading](LITERATURE.md)).
 
 ### Give node 0 one more neighbour
 
@@ -182,7 +182,7 @@ Source: [README §30](README.md#30-edges-as-nodes-the-loops-of-a-graceful-line-a
 
 ### Split a node in two
 
-*(gap split)* · **no claim** · glossary: [gap split](GLOSSARY.md#gap-split)
+*(gap split)* · **not a theorem** · glossary: [gap split](GLOSSARY.md#gap-split)
 
 Open a gap, put a new node there joined to y, and hand it some of y's edges. There is no condition known in advance: build it and test it.
 
@@ -226,7 +226,7 @@ Source: Lapierre and McGuinness 2015, Corollary 1.3, p. 315 ([our reading](notes
 
 *(joining rule; Construction J; tucking into the gap)* · **Classical** · glossary: [tucking into the gap](GLOSSARY.md#tucking-into-the-gap)
 
-Let A have s numbers on its low side and B have b nodes. Pick x in A. If x is low, y must be the node of B numbered x + b − s; if x is high, the node numbered x − s. B goes into the gap of A and the new edge has length b. The result is an α-labelling if B is one and x, y are on different sides (one low, one high). The [ring lemma](README.md#35-rings-with-bushes-long-spines-as-a-finite-check) (in method Younso, [hexagon 2611.01156v1](https://hexagonmath.org/2611.01156v1), not peer reviewed) is this rule with B α-labelled, used again and again along a spine.
+Let A have s numbers on its low side and B have b nodes. Pick x in A. If x is low, y must be the node of B numbered x + b − s; if x is high, the node numbered x − s. If B has no node with that number, this x cannot be used. B goes into the gap of A and the new edge has length b. The result is an α-labelling if B is one and x, y are on different sides (one low, one high). The [ring lemma](README.md#35-rings-with-bushes-long-spines-as-a-finite-check) (in method Younso, [hexagon 2611.01156v1](https://hexagonmath.org/2611.01156v1), not peer reviewed) is this rule with B α-labelled, used again and again along a spine.
 
 ![join two trees by one new edge](figures/ops_join.png)
 
@@ -266,7 +266,7 @@ Source: Chen, Lu, Yeh 1997, Theorem 3, pp. 341–342 ([our reading](LITERATURE.m
 
 *(Stacking Lemma (the notebook's cut-and-stack))* · **Proved** · glossary: [stacking](GLOSSARY.md#stacking)
 
-Put the pieces on top of each other in a chosen order; k pieces get k − 1 new edges, with levels 1 … k − 1 (the level of an edge is the number of pieces below the length it fills). Each new edge has one equation: (distance of its lower end from the top of its own side) + (nodes of that side in the pieces above, up to the level) = (distance of its upper end from the bottom of its own side) + (nodes of the other side in the pieces between the level and the upper end). Two pieces is the joining rule above.
+Each piece is α-labelled. Call a node's *place* its number on the low side, and n − 1 − its number on the high side (n the nodes of its piece): both count from the outer end. Put the pieces on top of each other in a chosen order. k pieces get k − 1 new edges with levels 1 … k − 1, once each; an edge between the a-th and the b-th piece from below needs a level i with a ≤ i < b. Each new edge has one equation: (number of places on the lower end's side that lie above it in its own piece) + (nodes of that side in pieces a + 1 … i) = (place of the upper end) + (nodes of the other side in pieces i + 1 … b − 1). Two α-labelled pieces give a case of the joining rule above.
 
 ![stack several trees and join them](figures/ops_stack.png)
 
@@ -276,7 +276,7 @@ Source: [notes/proofs/inner_25dec.md §2](notes/proofs/inner_25dec.md); the plac
 
 *(T_v^{+2}, T_v^{+4})* · **Classical** · glossary: [two copies joined by a path](GLOSSARY.md#two-copies-joined-by-a-path)
 
-Path of 2 edges: v is numbered k − x, where the numbers k + 1 … k + x are leaves on the node numbered k (x = 0 needs no leaves). Path of 4 edges (`twin_path4`, not drawn: its smallest result has 9 or more nodes): v is numbered k − 1, and the tree has at least 3 edges.
+Path of 2 edges: v is numbered k − x, where the numbers k + 1 … k + x are leaves on the node numbered k (x = 0 needs no leaves). Path of 4 edges (`twin_path4`, not drawn: its smallest result has 11 nodes): v is numbered k − 1, and the tree has at least 3 edges.
 
 ![two copies joined by a path](figures/ops_twin_path2.png)
 
@@ -284,8 +284,9 @@ Source: Barrientos and Minion 2019, Theorem 3.2 (the printed proof misnumbers th
 
 ## Part 3: no operation exists for this
 
-"Fails" here means: the thing asked is impossible on the example, found by trying every labelling ([`src/ops/nogo.py`](src/ops/nogo.py)).
-No claim that any of these examples is new.
+"Fails" here means: the thing asked is impossible on the example, checked by trying every labelling ([`src/ops/nogo.py`](src/ops/nogo.py)).
+The tree with no α-labelling and the two nodes that cannot get 0 are in the literature (cited below). The last two are small examples
+found here; we have not searched the literature for them.
 
 ![three trees: one with no α-labelling, and two with a node that cannot get 0](figures/ops_no_such.png)
 
@@ -297,8 +298,8 @@ has to know it has an α-labelling.
 
 ### No operation can always put a chosen node on 0
 
-The middle node of a path of 5 nodes gets 0 in no α-labelling. In the 6-node spider with legs of 1, 1 and 3 nodes, the first node of
-the long leg gets 0 in no graceful labelling at all. No smaller cases exist.
+The middle node of a path of 5 nodes gets 0 in no α-labelling (**Classical**: Rosa 1967, Theorem 5(b), p. 352, stated there without proof). In the 6-node spider with legs of 1, 1 and 3 nodes, the first node of
+the long leg gets 0 in no graceful labelling at all (**Classical**: Van Bussel 2004, Fig. 1). No smaller cases exist.
 
 ### A leaf cannot always be added by opening a gap
 
@@ -315,7 +316,7 @@ In this labelling of the path of 5 nodes no leaf can be deleted (and the gap clo
 
 ![a path labelling from which no leaf can be deleted](figures/ops_no_removal.png)
 
-Also: no operation is known that joins two trees at chosen nodes when both are only graceful. That one is not shown impossible.
+Also: no operation is known that joins two *different* trees at chosen nodes when both are only graceful. That one is not shown impossible.
 
 ## Where a node on a given number comes from
 
@@ -324,16 +325,17 @@ means: for a chosen node and a chosen number on its side there is an α-labellin
 ([words](GLOSSARY.md#every-number-its-side-allows)). In all of them a [caterpillar](GLOSSARY.md#caterpillar) has at most 3 edges at
 every node and no three bare [spine](GLOSSARY.md#spine) nodes in a row unless said otherwise. All are **Proved**, computer-assisted;
 full statements and proof files are in the README.
+In the table a *place* counts from the outer end of the line: the number itself for a node on the low side, n − 1 − number on the high side.
 
 | Trees | What can be chosen | Where |
 |---|---|---|
-| Caterpillars, n ≥ 16, where in every stretch of the spine the bare nodes of one side outnumber those of the other by at most 2 | every node, every number its side allows; one exception: if only one node has exactly two neighbours, it takes every second number | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), Theorem U₂ |
+| Caterpillars, n ≥ 16, where in every stretch of the spine the bare nodes of one side outnumber those of the other by at most 2 (the same side throughout the spine) | every node, every number its side allows; one exception: if only one node has exactly two neighbours, it takes every second number | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), Theorem U₂ |
 | Caterpillars, n ≥ 14,000, no condition on the sides | the same, same exception | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), last theorem |
-| Evenly leafed caterpillars, n ≥ 16: at most one leaf per spine node, at most 2 bare or 3 leafed spine nodes in a row, and in every stretch the bare nodes at even and at odd steps differ by at most 2 | every node, every number its side allows | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), first theorem |
+| Evenly leafed caterpillars, n ≥ 16: at most one leaf per spine node, at most 2 bare or 3 leafed spine nodes in a row, and in every stretch the bare nodes at even and at odd steps differ by at most 2 (the same side throughout the spine) | every node, every number its side allows | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), first theorem |
 | Caterpillars, n ≥ 18, one end of the spine left free | the other end: every number its side allows (one exception) | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), far-end theorem |
-| Caterpillars, n ≥ 27, first end of the spine on the smallest or second smallest number of its side | the last end: any number of its side except the lowest ⌊26n/100⌋ − 3 (for n ≤ 38, except the lowest 4), unless a count mod 2 forbids | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), 26 percent theorem |
-| [Lobsters](GLOSSARY.md#lobster) with a long tail of one repeating pattern, n ≥ 19 | both spine ends, one of them within 2 of an end of its side (some pairs excluded; see the statement) | [§43](README.md#43-lobsters-the-two-spine-ends-of-a-long-tail) |
-| Lobsters whose spine nodes are bare, have one leaf or one leg of 2 nodes, n ≥ 19 | both spine ends, one of them among the 5 nearest an end of its side (some corners excluded) | [§43.1](README.md#431-every-spine-pattern) |
+| Caterpillars, n ≥ 27, first end of the spine on place 0 or 1 | the last end: every place q ≥ ⌊26n/100⌋ − 3 (for n ≤ 38, q ≥ 4), unless a count mod 2 forbids | [§42](README.md#42-every-place-of-every-node-classes-of-caterpillars), 26 percent theorem |
+| [Lobsters](GLOSSARY.md#lobster), n ≥ 19: each spine node bare, with one leaf or one leg of 2 nodes, never three bare in a row; apart from at most 3 spine nodes at each end, the spine alternates bare and leg of 2 (at least 4 such) | both spine ends, one of them within 2 of an end of its side (some pairs excluded; see the statement) | [§43](README.md#43-lobsters-the-two-spine-ends-of-a-long-tail) |
+| Lobsters whose spine nodes are bare, have one leaf or one leg of 2 nodes, never three bare in a row, n ≥ 19 | both spine ends, one of them among the 5 nearest an end of its side (some corners, and pairs barred by a count mod 2, excluded) | [§43.1](README.md#431-every-spine-pattern) |
 | The same lobsters whose spine (0 bare, 1 leaf, 2 leg) has no stretch 111111, 202020 or 020202 | both spine ends, each at least 1,000 numbers from the ends of its side | [§43.2](README.md#432-both-spine-ends-in-the-middle) |
 
 [§43.3](README.md#433-every-lobster-with-at-most-3-edges-per-node-which-have-an-α-labelling) says which lobsters with at most 3 edges per node
@@ -346,7 +348,7 @@ These are in the notebook or the papers read. Their conditions are not restated 
 * Further gluings and joins of copies: Koh, Rogers and Tan 1980, Theorem 1(b), Theorems 2 to 5 ([our reading](notes/papers_read_5.md)); [piece layout](GLOSSARY.md#piece-layout) is Theorem 5.
   Barrientos and Minion 2019, Theorem 3.3, four trees of a special class at a new node ([our reading](notes/new_trees_from_placement_26dec.md)).
   Burzio and Ferrarese's two Δ constructions ([our reading](notes/papers_read_5.md)). Lapierre and McGuinness, Theorems 1.2 and 3.1, rooted trees at every node ([our reading](notes/new_trees_from_placement_26dec.md)).
-* Doubling that keeps α when the small tree has sides of equal size: Luiz's thesis, Theorem 4.13 ([our reading](notes/literature_luiz_thesis_25dec.md)).
+* Doubling that keeps α when the small tree is α-labelled and its sides differ in size by at most one: Luiz's thesis, Theorem 4.13 ([our reading](notes/literature_luiz_thesis_25dec.md)).
 * Notebook moves for particular shapes: [halving](GLOSSARY.md#halving-a-caterpillar), [insertion in a tail](GLOSSARY.md#insertion-in-a-tail),
   [leaf hand-over](GLOSSARY.md#leaf-hand-over), [ring rule](GLOSSARY.md#ring-rule), [shells](GLOSSARY.md#shell) and [keep and swap](GLOSSARY.md#keep-and-swap),
   [swap for a leg of 3](GLOSSARY.md#swap-for-a-leg-of-3), [pair swap](GLOSSARY.md#pair-swap), [birth step](GLOSSARY.md#birth-step),
@@ -354,7 +356,7 @@ These are in the notebook or the papers read. Their conditions are not restated 
 
 ## How this was checked
 
-`python3 src/ops/ops.py` runs every function on every small input and tests each output from the definition (graceful, and α where
-claimed). `python3 src/ops/check_json.py` checks that each precondition in `web/operations.json` is true exactly when the function
+`python3 src/ops/ops.py` runs the functions on small inputs (all of them for most; random samples for stacking, a few leaf counts for leaves on every node) and tests each output from the definition (graceful, and α where
+claimed). `python3 src/ops/check_json.py` checks that each `test` expression in `web/operations.json` is true exactly when the function
 applies. `python3 src/figs/ops.py` draws the pictures from the functions. These tests show the functions do what is said on small
 trees; they are not proofs, and they do not show that a condition is the weakest possible.

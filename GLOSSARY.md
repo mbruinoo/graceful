@@ -1474,7 +1474,7 @@ Two trees become one by making a node of each into a single node. **Classical** 
 
 ## Copies at every node
 
-A copy of one graceful tree hung at every node of another. **Classical** (Stanton and Zarnke 1973).
+A copy of one graceful tree hung at every node of another graceful tree, always by the same node. **Classical** (Stanton and Zarnke 1973).
 
 ![copies at every node](figures/ops_copies.png)
 

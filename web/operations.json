@@ -18,7 +18,7 @@
    "precondition": "E graceful.",
    "test": "is_graceful(E)",
    "output": "every number x becomes n-1-x; same tree; alpha stays alpha",
-   "source": "Rosa 1967; Hrnciar and Haviar 2001, Lemma 1, p. 134",
+   "source": "Hrnciar and Haviar 2001, Lemma 1, p. 134; Chen, Lu, Yeh 1997, Lemma 2, p. 339",
    "status": "Classical",
    "function": "src/ops/ops.py:flip",
    "picture": "figures/ops_flip.png"
@@ -174,7 +174,7 @@
    },
    "precondition": "E graceful, D a set of leaves; every edge has as many nodes of D under it as D has edges shorter than it.",
    "test": "is_graceful(E) and len(E) >= 2 and len(D) > 0 and all(len(nbrs(E, p)) == 1 for p in D) and all(sum(min(e) < p < max(e) for p in D) == sum(abs(p-nbrs(E, p)[0]) < abs(e[0]-e[1]) for p in D) for e in E)",
-   "output": "each leaf of D gets a copy beside it on the same node, on the side away from that node; D stays clean, so it can be repeated",
+   "output": "each leaf of D gets a copy immediately beside it on the same node, on the side away from that node; D stays clean, so it can be repeated",
    "source": "README sections 28 and 29",
    "status": "Proved",
    "function": "src/ops/ops.py:clone",
@@ -203,7 +203,7 @@
     ],
     "params": []
    },
-   "precondition": "d1 < d2 the two leaf-edge lengths; count for every other edge how many of x1, x2 are under it: 0 below d1, 2 above d2, and between them the counts in order of length are made of the blocks 1 and 02.",
+   "precondition": "E graceful, x1 and x2 two different leaves. d1 < d2 the two leaf-edge lengths; count for every other edge how many of x1, x2 are under it: 0 below d1, 2 above d2, and between them the counts in increasing order of length are made of the blocks 1 and 02.",
    "test": "is_graceful(E) and len(E) >= 2 and x1 != x2 and len(nbrs(E, x1)) == 1 and len(nbrs(E, x2)) == 1 and (lambda d1, d2, k: all(k[v] == 0 for v in k if v < d1) and all(k[v] == 2 for v in k if v > d2) and re.fullmatch('(1|02)*', ''.join(str(k[v]) for v in range(d1+1, d2))) is not None)(*sorted(abs(x-nbrs(E, x)[0]) for x in (x1, x2)), {abs(a-b): (min(a, b) < x1 < max(a, b)) + (min(a, b) < x2 < max(a, b)) for a, b in E if x1 not in (a, b) and x2 not in (a, b)})",
    "output": "both leaves removed, both gaps closed",
    "source": "README section 24, T4",
@@ -261,8 +261,8 @@
      "moved = one or two neighbours of u"
     ]
    },
-   "precondition": "two branches at u1, u2: u1 + u2 = u + v. One branch at u1: 2*u1 = u + v.",
-   "test": "is_graceful(E) and len(moved) in (1, 2) and len(set(moved)) == len(moved) and u != v and all(c in nbrs(E, u) for c in moved) and not any(v in branch(E, c, u) for c in moved) and (sum(moved) if len(moved) == 2 else 2*moved[0]) == u + v",
+   "precondition": "u and v two different nodes, v not in a moved branch. two branches at u1, u2: u1 + u2 = u + v. One branch at u1: 2*u1 = u + v.",
+   "test": "is_graceful(E) and 0 <= u <= len(E) and 0 <= v <= len(E) and len(moved) in (1, 2) and len(set(moved)) == len(moved) and u != v and all(c in nbrs(E, u) for c in moved) and not any(v in branch(E, c, u) for c in moved) and (sum(moved) if len(moved) == 2 else 2*moved[0]) == u + v",
    "output": "edges u-c replaced by v-c; the set of edge lengths is unchanged",
    "source": "Hrnciar and Haviar 2001, Lemma 3, pp. 134-135; Mishra and Panigrahi 2006, Lemma 1.6, p. 133",
    "status": "Classical",
@@ -316,7 +316,7 @@
     "params": []
    },
    "precondition": "E graceful; the lengths of the edges from the nodes of Z towards 0 are exactly the numbers in Z.",
-   "test": "is_graceful(E) and len(Z) > 0 and 0 not in Z and {abs(z-depths(E, 0)[0][z]) for z in Z} == set(Z)",
+   "test": "is_graceful(E) and len(Z) > 0 and 0 not in Z and set(Z) <= set(range(len(E)+1)) and {abs(z-depths(E, 0)[0][z]) for z in Z} == set(Z)",
    "output": "every z in Z is re-hung on node 0",
    "source": "README section 30",
    "status": "Proved",
@@ -349,7 +349,7 @@
    "test": "not isinstance(gap_split(E, g, y, moved), str)",
    "output": "new node g joined to y, the chosen edges of y now start at the new node",
    "source": "README section 10",
-   "status": "no claim (try, then test)",
+   "status": "not a theorem (a move to try)",
    "function": "src/ops/ops.py:gap_split",
    "picture": "figures/ops_gap_split.png"
   },
@@ -426,8 +426,8 @@
     ],
     "params": []
    },
-   "precondition": "A alpha with s low numbers, B graceful on b nodes, y = x+b-s for x on the low side and x-s on the high side.",
-   "test": "is_alpha(A) and is_graceful(B) and y == (x+len(B)+1-(boundary(A)+1) if x <= boundary(A) else x-(boundary(A)+1))",
+   "precondition": "A alpha with s low numbers, B graceful on b nodes, y = x+b-s for x on the low side and x-s on the high side. x and y must be nodes (0 <= x < nodes of A, 0 <= y < b).",
+   "test": "is_alpha(A) and is_graceful(B) and 0 <= x <= len(A) and 0 <= y <= len(B) and y == (x+len(B)+1-(boundary(A)+1) if x <= boundary(A) else x-(boundary(A)+1))",
    "output": "low numbers of A kept, high ones raised by b, B raised by s, edge x-y of length b; alpha if B is alpha and x, y are on different sides (low/high)",
    "source": "Kotzig 1973, Lemma 5, p. 273; Chen, Lu, Yeh 1997, Theorem 1, p. 340",
    "status": "Classical",
@@ -548,10 +548,10 @@
      "order = the pieces from low to high"
     ]
    },
-   "precondition": "one equation per new edge: depth of the lower end + nodes of its side in the pieces up to the level = place of the upper end + nodes of the other side above the level (README pointer in source).",
+   "precondition": "Every piece alpha. Order the pieces from low to high; each new edge, between the a-th and b-th piece from below, has its own level i with a <= i < b (levels 1..k-1 once each). Place = the number on the low side, n-1-number on the high side; depth = size of its side in the piece - 1 - place; s = side of the lower end. For each new edge: depth of the lower end + nodes of side s in pieces a+1..i = place of the upper end + nodes of the other side in pieces i+1..b-1.",
    "test": "not isinstance(stack(pieces, order, cuts), str)",
    "output": "one alpha-labelling of the joined tree",
-   "source": "notes/proofs/inner_25dec.md section 2",
+   "source": "notes/proofs/inner_25dec.md section 2, Stacking Lemma",
    "status": "Proved",
    "function": "src/ops/ops.py:stack",
    "picture": "figures/ops_stack.png"
@@ -609,8 +609,7 @@
    "output": "an alpha-labelling on 2n+3 nodes",
    "source": "Barrientos and Minion 2019, Proposition 1, p. 211",
    "status": "Classical",
-   "function": "src/ops/ops.py:twin_path4",
-   "picture": "figures/ops_twin_path2.png"
+   "function": "src/ops/ops.py:twin_path4"
   },
   {
    "id": "leaves_everywhere",
