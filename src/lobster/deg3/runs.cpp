@@ -1,0 +1,7 @@
+// Three bare spine nodes in a row. Reads the missing lists (I/O n word p q) and says, for each length r of the shorter bare run at the two ends and each length m of the longest other bare run, which pairs are missing though parity allows them.
+// usage: runs NMIN NMAX < list       a pair is turned to the corner nearest to 0
+#include "common.h"
+int main(int c,char**v){int a=atoi(v[1]),b=atoi(v[2]);string l;struct C{map<pair<int,int>,long> m[2];};map<array<int,3>,C> R;map<array<int,3>,set<string>> W;while(getline(cin,l)){istringstream i(l);string t,w;int n,p,q;if(!(i>>t>>n>>w)||(t!="I"&&t!="O")||n<a||n>b)continue;if(!(i>>p>>q)||w.find_first_not_of("0123")!=string::npos)continue;Tree T(w);if(excluded(T,p,q))continue;int L=w.size(),e1=0,e2=0;while(e1<L&&w[e1]=='0')e1++;while(e2<L&&w[L-1-e2]=='0')e2++;if(e1==L)continue;
+  // an end leaf 1 is the same tree as an end 0 0: count it as run 2
+  if(!e1&&w[0]=='1'){e1=2;}if(!e2&&w[L-1]=='1'){e2=2;}int m=0,k=0;for(int j=e1;j<L-e2;j++){k=w[j]=='0'?k+1:0;m=max(m,k);}int A=T.S[0]-1,B=T.S[(L-1)&1]-1;if(p+q>A-p+B-q){p=A-p;q=B-q;}if(p>q)swap(p,q);array<int,3> key={min(min(e1,e2),9),min(max(e1,e2),9)>=3,m>=3};R[key].m[(L-1)&1][{p,q}]++;W[key].insert(w);}
+ for(auto&k:R)for(int s=0;s<2;s++){printf("shorter end run %d%s, %s sides, %s: words with a miss %zu;",k.first[0],k.first[0]<3?(k.first[1]?" (longer 3+)":" (longer <3)"):"",s?"different":"same",k.first[2]?"a middle run of 3+":"no middle run of 3",W[k.first].size());for(auto&z:k.second.m[s])printf(" (%d,%d):%ld",z.first.first,z.first.second,z.second);printf("\n");}}
