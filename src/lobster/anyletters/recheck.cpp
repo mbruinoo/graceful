@@ -1,6 +1,7 @@
 // Second program for the exact tables (words of class K up to 25 nodes; made by another program). Only the "met" entries are used in the argument, so only they are checked:
 // an entry (w,p,q) counts as shown if it follows by the joining rule from two entries shown before, or by reversal / inside out from one shown before, or if a search finds a labelling, which is then tested from the definition.
 // Entries not shown are listed on stderr (OPEN n word p q), for ../../../tools/meet/referee/work_lobster_tails_A/rest.cpp.  MAXL: longest search.
+// Letter 3 (a node with two leaves) is allowed too, for the tables of ../deg3.
 // usage: recheck TABDIR n1 n2 threads     (entries below n1 are taken as shown; run 1 25 for everything)
 #include <bits/stdc++.h>
 #include <thread>
@@ -8,7 +9,7 @@
 using namespace std;typedef unsigned long long U;typedef unsigned u32;
 struct Rec{U z;int A,B,L;vector<u32> t,ok;};vector<vector<Rec>> tab(26);vector<unordered_map<U,int>> ix(26);
 int sz(U z,int L){int n=0;for(int i=0;i<L;i++)n+=1+(z>>(2*i)&3);return n;}
-struct Lob{int n=0;vector<int> par,col;int c[2]={0,0},first,last;Lob(U z,int L){int pr=-1;for(int i=L-1;i>=0;i--){int l=z>>(2*i)&3,s=(L-1-i)&1;int v=add(s,pr);if(pr<0)first=v;last=pr=v;for(int k=0;k<l;k++)v=add(1-col[v],v);}}int add(int s,int p){par.push_back(p);col.push_back(s);c[s]++;return n++;}};
+struct Lob{int n=0;vector<int> par,col;int c[2]={0,0},first,last;Lob(U z,int L){int pr=-1;for(int i=L-1;i>=0;i--){int l=z>>(2*i)&3,s=(L-1-i)&1;int v=add(s,pr);if(pr<0)first=v;last=pr=v;for(int k=0,m=v;k<l;k++)if(!k)m=add(1-s,v);else add(s,m);}}int add(int s,int p){par.push_back(p);col.push_back(s);c[s]++;return n++;}};
 // search: edge sums from the top down, places kept in a table side x place
 struct Seek{const Lob&T;vector<vector<int>> nb;vector<int> at;vector<int> who[2];U sums=0;long left;mt19937&g;Seek(const Lob&t,mt19937&g_):T(t),nb(t.n),g(g_){for(int v=1;v<t.n;v++){nb[v].push_back(t.par[v]);nb[t.par[v]].push_back(v);}}
  bool set1(int v,int x){if(x<0||x>=T.c[T.col[v]]||who[T.col[v]][x]>=0)return false;U a=0;for(int u:nb[v])if(at[u]>=0){U b=1ull<<(x+at[u]);if((sums|a)&b)return false;a|=b;}sums|=a;at[v]=x;who[T.col[v]][x]=v;return true;}
