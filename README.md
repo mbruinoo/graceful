@@ -6628,8 +6628,9 @@ question for all trees with at most 3 edges per node stays open.
 
 **The method is Younso's** ("A finite certificate for graceful labelings of subcubic lobsters", hexagon 2611.01156v1,
 27 Nov 2026, not peer reviewed): four-letter words, the ring lemma, numbered exits, a finite table of labelled blocks.
-His paper claims *graceful* for these lobsters; his own table was not seen here, and a table rebuilt from his
-definitions closes (ledger row 309: one session, **Observation**). Added here: the gap with every arc above it
+His paper claims *graceful* for these lobsters. His table of 6,104 blocks (Zenodo record 23932907, checksum as
+printed in the paper) was checked here with separate programs: every row is right and it closes, with his two state
+counts (ledger rows 309, 324: one session, **Observation**). His Lean files were read, not compiled. Added here: the gap with every arc above it
 survives the ring step, so α start blocks give α; the exceptions; a table of 1,031 rows.
 
 Proof: [`notes/proofs/subcubic_lobster_alpha_26dec.md`](notes/proofs/subcubic_lobster_alpha_26dec.md) (reader B;
