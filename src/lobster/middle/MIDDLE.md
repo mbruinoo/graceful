@@ -4,7 +4,7 @@
 
 > **Middle statement.** Every pair of places (p, q) for the two spine ends, both at least 1,000 places from the extremes, is met by an α-labelling. No pair is excluded.
 
-**Status: Conjecture** (argued, not refereed). By hand: §2 to §5. By program: nine small linear programs (§5), a table-free walk through 296 states (§4), and the finite check of §6. The check of §6 is **not finished yet** for rests of 14 to 30 nodes. The bound 1,000 is far from sharp: on sampled words the argument already works at 50 (§7). Everything stands on [Statement T](../../../notes/proofs/lobster_anyletters_26dec.md) (**Proved**).
+**Status: Conjecture** (argued, not refereed). By hand: §2 to §5. By program: nine small linear programs (§5), a table-free walk through 296 states (§4), and the finite check of §6. The check of §6 is complete: 146 sizes, 1,115,369 branches, none open. The bound 1,000 is far from sharp: on sampled words the argument already works at 50 (§7). Everything stands on [Statement T](../../../notes/proofs/lobster_anyletters_26dec.md) (**Proved**).
 
 ![which pairs of places are settled](../../../figures/lobster_middle_map.png)
 
@@ -19,11 +19,11 @@ As in [the overview](../../../notes/lobster_middle_26dec.md) §1. In short: a *w
 | handle | meaning |
 |---|---|
 | **t(x)** | nodes of x on the side of the last spine node of the whole word |
-| **parity-type** | a word whose middle, without three letters at each end, is only 1s or only 2 0 2 0 … |
+| **parity-type** | a word whose middle, without three letters at each end, is only 1s, or only 2s and 0s in turn (2 0 2 0 … or 0 2 0 2 …) |
 | **low pair** | a pair of T counted from the bottom: the smaller place is at most 4, and if it is 0 the larger is at least 5. *High pair*: the same for depths |
 
 **Facts used.**
-* **F1** (T). A piece with at least 25 nodes that is not parity-type has an α-labelling for every low or high pair; the two places differ if the ends are on one side. (Reader B's Lemma 1 needs the 25: only then "excluded" implies parity-type.)
+* **F1** (T). A piece with at least 25 nodes that is not parity-type has an α-labelling for every low or high pair of places that exist; the two places differ if the ends are on one side. (Reader B's Lemma 1 needs the 25: only then "excluded" implies parity-type.)
 * **F2.** In a word with at least 19 nodes a side with a spine end has at least 7 places (reader B, §1); every side has at least 6.
 * **F3** (slope). For every run of neighbouring letters b ≤ 2a + 1 and a ≤ 2b + 1. *Reason:* b − 2a is +1, −1, 0 for a letter 0, 1, 2 on side 1 and −2, −1, −3 on side 0. The sides alternate, so the sum is at most 1.
 * **F4.** Without a regular stretch of 6 letters a parity-type word has at most 9 + 11 + 9 = 29 nodes.
@@ -34,21 +34,25 @@ As in [the overview](../../../notes/lobster_middle_26dec.md) §1. In short: a *w
 
 *Proof.* Give x the lowest places and y the rest. The sums inside x are 0 … |x| − 2, those inside y are |x| … n − 2. The cut edge must take |x| − 1. If the last node of x has depth d in x, and the first node of y has place e in y, the cut edge has sum |x| − 1 − d + e. So e = d is needed, and enough.
 
-The first node of x is on p, which is depth δ in x. The last node of y is on q, which is place ε in y. So we need a d such that (δ, d) is a high pair for x and (d, ε) is a low pair for y.
+The first node of x is on p, which is depth δ in x; so δ < a(x), and in the same way ε < t(y). The last node of y is on q, which is place ε in y. So we need a d such that (δ, d) is a high pair for x and (d, ε) is a low pair for y.
 * *δ, ε ≥ 1:* every d in 1 … 4 gives such pairs, except d = δ if the ends of x are on one side, and d = ε if the ends of y are. Two values are left.
 * *δ = 0 or ε = 0, both at most 4:* take d = 5. It exists by F2 and differs from δ and ε. The smaller entry of each pair is at most 4, and where it is 0 the other is 5. ∎
 
-> **Corollary (same side).** Let the word have an even number of steps between its spine ends, so that both are on side 0, and let A be the number of nodes on side 0. If q ≥ p + 2, p ≥ 24 and q ≤ A − 26, then (p, q) is met, provided no first or last part of the word with at least 25 nodes is parity-type.
+> **Corollary (same side).** Let the word have an even number of steps between its spine ends, so that both are on side 0, and let A be the number of nodes on side 0. If q ≥ p + 2, p ≥ 16 and q ≤ A − 17, then (p, q) is met, provided no first or last part of the word with at least 25 nodes is parity-type. For p > q the same holds with p ≥ q + 2, q ≥ 16 and p ≤ A − 17 (read the word backwards).
 
 *Proof.* Here t = a. Read a(x) for longer and longer x: it grows by 0, 1 or 2 per letter. So it takes one of any two neighbouring values.
 * If q − p ≤ 5: it takes a value v in {p + 1, p + 2}, and v ≤ q. Then δ = v − 1 − p and ε = q − v are both between 0 and 4.
 * If q − p ≥ 6: it takes a value v in {p + 2, p + 3}, and v ≤ q − 1. Then δ, ε ≥ 1.
 
-Sizes: x has at least p + 1 ≥ 25 nodes on side 0. y has A − v ≥ A − q ≥ 26. ∎
+Sizes: x has at least p + 1 ≥ 17 nodes on side 0, and y has A − v ≥ A − q ≥ 17. By F3 each has at least 8 on side 1, so at least 25 in all. ∎ (The first version asked for 24 and 26; 16 and 17 are referee A's.)
 
-(p > q is the same with the word read backwards.)
+**q = p + 1.** *Condition: no part of the word with at least 25 nodes, inside it or at an end, is parity-type.* If some x has a(x) = p + 1, the Cut statement applies with δ = ε = 0, for p ≥ 16 and q ≤ A − 17. Otherwise the count jumps from p to p + 2 at a letter 2. Two programs close that case with no branch open:
+* referee A's, for **p ≥ 36 and q ≤ A − 36**: it asks the long pieces only for places up to 5, so their sizes never enter ([report](../../../tools/meet/referee/lobster_middle_cut_A.md), §3);
+* [`zones.cpp`](zones.cpp), mode S, 5,280 branches, with other layouts, for places from about 700 on (see §6, *Why the large sizes do not matter*).
 
-**q = p + 1.** If some x has a(x) = p + 1, the Cut statement applies with δ = ε = 0. Otherwise the count jumps from p to p + 2 at a letter 2. For this case the finite check of [`zones.cpp`](zones.cpp), mode S, closes 5,280 branches with none open, for all large sizes at once (see §6, *Why the large sizes do not matter*).
+For p from 16 to 35 (and the same distance from the top) the jump case is not shown.
+
+**Referee A on this part: stands with repairs** ([report](../../../tools/meet/referee/lobster_middle_cut_A.md)); the repairs are made above.
 
 ## 3. Part 2: four pieces
 
@@ -143,15 +147,25 @@ So from 157 on one reading has room. The other steps ask for more; 1,000 is enou
 * two layouts with five pieces;
 * the core (a few letters from both ends of the word mixed in one layer).
 
-Pieces of at most 25 nodes are taken from the exact tables. Longer ones come from T. If a piece holds unread letters of R, the pair must be free of parity for every way to fill them (tested one by one), or the piece must be too long to be parity-type (F4).
+Pieces of at most 25 nodes are taken from the exact tables; if such a piece holds unread letters of R, the pair must be in the table for *every* way to fill them. Longer pieces come from T; with unread letters of R the pair must be free of parity for every filling, or the piece too long to be parity-type (F4).
 
 *Why the large sizes do not matter.* Four sizes are large: the nodes on each side in the middle of W and in the front of the word. The program allows in a piece with a large stretch only places within 300 of an extreme, and uses 312,516, 387,723, 131,434 and 175,708. No combination of these with coefficients up to 3 is below 5,374. Each place in a layout is such a combination plus a small number. So a place near an extreme is there because the large sizes cancel, and it stays there for all sizes from about 700 on. That is why 1,000 is asked.
 
-NEARTABLE
+*Result* (all sizes with the same final program, about 7 minutes on 4 cores):
 
-*Second program.* [`check_near.py`](check_near.py) takes a random sample of closed branches, fills every unread stretch with random real letters (a few hundred, other sizes than above), carries the layout over and tests it from the definitions. SAMPLERESULT
+| nodes in R | core of at most | start cases | closed branches | open |
+|---|---|---|---|---|
+| 0 to 13 | 12 nodes | 968 | 38,258 | 0 |
+| 14 to 22 | 12 nodes | 1,200 | 78,065 | 0 |
+| 23 to 28 | not used | 1,040 | 13,338 | 0 |
+| 29 to 60 | not used | 8,800 | 140,933 | 0 |
+| 61 to 145 | not used | 49,856 | 844,775 | 0 |
 
-*A bug found and repaired on the way.* The four-piece tool read the first letter of the word without asking whether it had been read. All runs above are with the repaired program; no verdict changed.
+"Closed" means that a layout exists for every word that fits what has been read, or that no word fits.
+
+*Second program.* [`check_near.py`](check_near.py) takes a random sample of closed branches, fills every unread stretch with random real letters (a few hundred, other sizes than above), carries the layout over and tests it from the definitions. One branch in 40, 88,957 in all: 59,149 layouts, none wrong; 24,233 branches called impossible, all confirmed; for 5,575 no filling exists. It does not test that the branches cover all words; that rests on the reading rule (always the three letters 0, 1, 2).
+
+*Two bugs found and repaired on the way.* The four-piece tool read the first letter of the word without asking whether it had been read. And two unread stretches with nothing read between them were taken for one, with wrong sizes; the second program found this one. All numbers above are from runs with both repaired. `zones.cpp` mode S has only one stretch in front, so only the first bug could touch it; its count is the same after the repair.
 
 ## 7. The argument followed on words
 
@@ -166,10 +180,12 @@ NEARTABLE
 
 ## 8. What this does not cover
 
-* **Pairs between T and the middle:** the smaller distance from an extreme is between 5 and 1,000. With both ends on one side and at least 2 apart the open strip is only 5 to 25 (§2). In samples of 40 to 100 nodes all pairs were met.
+* **Pairs between T and the middle:** the smaller distance from an extreme is between 5 and 1,000. With both ends on one side and at least 2 apart the open strip is only 5 to 16 (§2). In samples of 40 to 100 nodes all pairs were met.
 * **Words with a regular stretch of 6 letters or more.** There M can be locked (§4), and pieces can be parity-type.
 * **The corners:** one place 0 and the other at most 4, from the bottom or from the top. They are outside T as well.
 * Lobsters with three or more bare spine nodes in a row, or with larger branches.
+
+**A lead.** Regular stretches of 6 to 9 letters look within reach by the same argument: the window lemma then needs 11 windows instead of 7 (computed, §4), and the end check closed the two sizes finished so far (R of 5 and 12 nodes). Longer sizes are slow and not done.
 
 ## 9. How to run
 
@@ -177,5 +193,5 @@ NEARTABLE
 python3 slide_small.py ; python3 room_lp.py          # needs scipy
 python3 follow.py 12 14000 2000 60 1                  # words, nodes, C, pairs per word, seed
 g++ -O3 -pthread -o nearend nearend.cpp && S=6 ./nearend TABDIR 13 13 99 12      # RMIN RMAX, most letters read, core size
-S=6 SAMPLE=300 ./nearend TABDIR 33 44 99 0 > s.txt      # one closed branch in 300, for check_near.py
+S=6 SAMPLE=40 ./nearend TABDIR 33 44 99 0 > s.txt       # one closed branch in 40, for check_near.py
 ```
