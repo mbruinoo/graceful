@@ -6651,7 +6651,11 @@ referee's own program; one loop, reading 0P0P) and the 1,044 stored labellings.
 
 This theorem gives an α-labelling; it does not place a chosen node (43.1 and 43.2 do, for their classes).
 
-Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. We have not found
+Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. Luiz's thesis (2018,
+Theorem 4.4) already gives α-labellings for the lobsters with at most 3 edges per node that have no forked branch,
+with at most one forbidden ending; so the part of this theorem that is not in print, as far as we have read, is the
+forked branches, the complete list of exceptions, and that the exceptions have none. Whether this answers Questions
+7.2 and 7.3 of the thesis has not been checked against their definitions. We have not found
 the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
 Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
