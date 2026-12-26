@@ -218,5 +218,15 @@ The edge inside the pair y has the length |2k − 1 − 2c − 4f(y)|; over all 
 *Example of a gain.* A may have as many nodes as B, not 3/2 as many. And a smallest tree that is not graceful has no edge cutting off a tree with P that has at least half of all nodes.
 
 **Status: Conjecture** (one writer, not refereed). **Tests** ([`doubling.py`](../src/newtrees/doubling.py) 4, seeds 1 to 4): 12 trees doubled once, all nodes on all numbers, and doubled twice, a sample: 9,672 placements; 160 joins with |B| = |A| exactly, up to 176 nodes, B itself made by doubling. All correct from the definition; up to 5 edges at a node.
-**Credit.** The doubling: Broersma and Hoede 1999. That it keeps α when the contree has balanced colours: Luiz 2018, Theorem 4.13 (journal version, seen only in search results: Luiz, Campos, Richter 2019, *On α-labellings of lobsters and trees with a perfect matching*). The same closure for the number 0, graceful: Luiz 2018, Theorem 3.6.
-The formula for paths: `literature_inner_25dec.md` §2. For "every number", **not found** in these sources or in two web searches. That is a thin search.
+**Credit: the every-number form is not stated in the sources below, but part (a) follows from Luiz's thesis in a few lines.** So (a) is a short corollary, not a new idea; what is ours is the use: (b) with the placement theorems as seeds, and (c).
+
+| Source | Page | What it says | For Theorem 5 (a) |
+|---|---|---|---|
+| Broersma, Hoede 1999 | 185 | the doubling | the tool |
+| Luiz, thesis 2018 (AI transcription, second-read) | 67–68 | the doubling starts from **any** graceful labelling f′ of the contree, and either parity may be chosen for one node: the pair of x gets 2f′(x) and n − 1 − 2f′(x), either way round. Lemma 2.50 then states this only for f′(x) = 0 | every number, graceful form: one line away, not said |
+| the same | 73, Theorem 3.6 | contree 0-rotatable, then the tree 0-rotatable | the number 0 only |
+| the same | 106–108, Theorem 4.13 | the doubled labelling is an α-labelling if the contree has balanced colours and f′ is α. About existence | with pp. 67–68 and equal colours it gives (a): run f′(x) through all its numbers, take both parities, turn over |
+| Luiz, Campos, Richter 2020, *On 0-Rotatable Graceful Caterpillars*, Graphs Combin. 36 | 1669–1670, Lemma 15, Theorem 16, Lemma 17 | the doubling for the number 0; caterpillars with a perfect matching are 0-rotatable; Cattell's "any label" for paths stands on the same page | not combined; nothing in α form for the doubling |
+
+**Not reached:** Luiz, Campos, Richter 2019, *On α-labellings of lobsters and trees with a perfect matching*. The file supplied under that name is the 2020 paper above, and two searches of the author's Drive did not find the 2019 one. By its abstract (search results) it is the article form of the thesis's Chapter 4, so Theorem 4.13 is probably its main statement; whether it adds a remark on every number is open.
+The formula for paths: `literature_inner_25dec.md` §2. Two web searches found no statement of the every-number form either; that is a thin search.
