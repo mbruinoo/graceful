@@ -6346,9 +6346,9 @@ the only thing that decides which slots the root can take. ([`src/slots/WRITEUP.
 * Where an induction stops: joining needs one more marked node than it gives back when two marked nodes are
   neighbours, one at the outer end and one beside the gap (10.6% of such requests can be met at 14 nodes).
 
-## 42. Every place of every node: two classes of caterpillars
+## 42. Every place of every node: classes of caterpillars
 
-Three theorems for all sizes, all by the same method (*halving*: cut the spine near the middle, label the two
+Several theorems for all sizes (the latest, for every node with no side condition, at the end of this section). Three theorems for all sizes, all by the same method (*halving*: cut the spine near the middle, label the two
 halves, lay one inside the other with the joining rule of §39). Each says that in a class of caterpillars **every
 node takes every place of its side in some α-labelling**, so in particular every node can get the number 0 in a
 graceful labelling, and two trees of the class joined by any edge have an α-labelling.
@@ -6381,6 +6381,96 @@ The first two classes do not contain each other, and from 21 nodes on no tree is
 which some node misses a place, the exception above aside, are the paths of 17 and 21 nodes (for paths of 4k+1
 nodes: Classical, Cattell 2007).
 
+**A fourth theorem, of a different kind: the two ends of the spine, with no condition on the sides.**
+**Proved**, with a computer-checked base (24 Dec 2026; ledger rows 249 to 254). *Let a caterpillar have at most 3
+edges at every node, no three bare spine nodes in a row, and n ≥ 28 nodes. With one end of the spine on place 0 or
+1, the other end takes every place q of its side with q ≥ ⌊8n/25⌋ − 3 in an α-labelling, unless a parity rule
+excludes it (stated in §2 of the proof).* By hand from 66 nodes on; programs for 18 to 65 nodes and for a lemma on
+end pieces of 25 to 32 nodes (three separate programs agree on its 3,818,662 demands). Proof of record:
+[`notes/proofs/aprime_24dec.md`](notes/proofs/aprime_24dec.md) (reader B), attacked by referee A
+([`tools/meet/referee/base_A.md`](tools/meet/referee/base_A.md), §7); found in
+[`src/catpos/SUM.md`](src/catpos/SUM.md) and [`BASE.md`](src/catpos/BASE.md). Method: cut the spine where the
+count on the far end's side reaches q; the request reproduces itself in the two pieces.
+![one tree, two requests, two cuts](figures/aprime_cuts.png)
+**The fourth theorem, strengthened: from 26 percent along.** **Proved**, with a computer-checked base (25 Dec 2026;
+ledger rows 264, 265, 269). *Same caterpillars, n ≥ 27: with the first spine node on place 0 or 1, the last spine
+node takes every place q of its side with q ≥ ⌊26n/100⌋ − 3, unless the parity rule excludes it; for 17 to 38
+nodes, every q ≥ 4* (q ≥ 3 **Fails**: seven trees, the smallest of 17 nodes). By hand from 85 nodes; base 17 to 84
+nodes by three programs sharing no code (writer, referee A, reader B), and the Tail Lemma at 28 to 35 nodes
+(13,305,134 demands) likewise. Proof of record: [`aprime26_25dec.md`](notes/proofs/aprime26_25dec.md) (reader B,
+self-contained), attacked by referee A ([`slope_A.md`](tools/meet/referee/slope_A.md)): stands, no repair. Found
+in [`src/catpos/SLOPE.md`](src/catpos/SLOPE.md); picture [`figures/slope26.png`](figures/slope26.png). Reader B's
+shorter argument for 58 to 84 nodes has one reader; that range is also covered by the other two programs. Not a
+claim of novelty. Slope 0.24: **Conjecture** (hand part and Tail Lemma go through by program; base not run).
+
+**One side may be two ahead (Theorem U₂).** **Proved**, with a computer-checked base (25 Dec 2026; ledger rows
+256, 263, 266). *Caterpillar, n ≥ 16, at most 3 edges at every node, no three bare spine nodes in a row, and in
+every stretch of the spine the bare nodes of one side exceed the other's by at most 2: every node takes every
+place of its side in an α-labelling, with the one parity exception.* The wider-class theorem above is the case
+"at most 1". By hand from 98 nodes; 16 to 97 nodes by two sets of programs sharing no code (writer, referee A),
+31 nodes also by search alone (352,180,592 demands, 0 open). Proof of record:
+[`surplus2_25dec.md`](notes/proofs/surplus2_25dec.md) (reader B; its own program follows the text on 30,202,519
+pairs at 65 to 300 nodes, 0 failures; 67,995 labellings built, 0 wrong), attacked by referee A
+([`surplus2_A.md`](tools/meet/referee/surplus2_A.md)): stands, no repair. Picture:
+[`figures/surplus2_words.png`](figures/surplus2_words.png). Not a claim of novelty. **Observation** (readers' lead):
+outside this class, at 25 to 28, 30 and 31 nodes, every allowed demand of every caterpillar with no three bare
+nodes in a row is met; at 24 nodes 8 joint demands in 4 trees are impossible (two complete searches).
+
+**With the near end left free, the far end takes every place.** **Proved**, with a computer-checked base (24 Dec
+2026; ledger row 258). *Same caterpillars, n ≥ 18: the last spine node takes every place of its side in an
+α-labelling; the only limited word is the spine whose first node is bare and all others leafed, where it takes
+exactly the even places.* By hand from 95 nodes given the theorem above; programs for 18 to 94 nodes (two
+separate ones). Written by reader B ([`aprime_24dec.md`](notes/proofs/aprime_24dec.md) §8), attacked by referee A
+([`base_A.md`](tools/meet/referee/base_A.md) §8): holds, no repair. **Observation** (complete tables, referee A):
+the same already holds at 13 to 17 nodes and fails at 12.
+
+It is about the two ends of the spine only. For an inner node the same route reaches about three quarters of
+the pairs (node, place) on samples, so Conjecture H ([`src/catpos/HALF.md`](src/catpos/HALF.md)) stays a
+**Conjecture**. The idea first tried, a demand carrying the exact sum, **Fails** as the key: it excludes nothing
+beyond parity when no three bare spine nodes are in a row (**Observation**: all such caterpillars at 20 and 24
+nodes). Not a claim that the result is new.
+
+**Prior work, corrected after a literature search (25 Dec 2026; [`notes/literature_inner_25dec.md`](notes/literature_inner_25dec.md),
+ledger row 274).** None of the statements of this section, nor a stronger one, was found in the sources searched
+(listed there; MathSciNet, zbMATH and several papers were not reachable, so this is "not found in", not a claim
+of novelty). Partly known, and wider than the "one tree per size" credited further down: for the caterpillars of
+our class that have a perfect matching (words made of blocks 1 and 00, with ends 1), every node can get 0 by
+Luiz, Campos and Richter 2020, Thm 16 ([doi](https://doi.org/10.1007/s00373-020-02226-0)); "one tree per size" is
+right for Chung and Hwang 1981 only. **Conjecture** (one writer, not refereed): when 4 divides n, every node of
+such a tree takes every place, by Cattell 2007 with the Broersma–Hoede doubling; checked by
+[`src/libcheck/pm_lift.py`](src/libcheck/pm_lift.py) at 6 to 20 nodes. For paths, outside our class, the places
+of the two ends are tied together (Kotzig 1973; Abrham 1993).
+
+**Luiz's thesis, read 25 Dec 2026** ([`notes/literature_luiz_thesis_25dec.md`](notes/literature_luiz_thesis_25dec.md), ledger
+row 276; A. G. Luiz, *Graceful labellings and neighbour-distinguishing labellings of graphs*, Unicamp 2018). None
+of the statements of this section is in it. Its prescribed-label results for caterpillars give the one label 0,
+in graceful and not α form (Thm 3.7, p. 73: perfect matching); "any vertex, any label" appears only for paths,
+cited. **Classical**, to credit: its Thm 4.13 (p. 106) proves that doubling keeps α on a balanced contree, the
+step used in the Conjecture two paragraphs up. It states as Conjecture 3.5 (p. 72; Conjecture 2 of the 2020
+paper): "Every caterpillar with diameter at least five is 0-rotatable." The theorems of this section give place
+0 to every node (0 is an even place, so the parity exception keeps it), hence settle that conjecture, in α form,
+for the caterpillars they cover: the one-ahead and two-ahead classes from 14 and 16 nodes, and every caterpillar
+with at most 3 edges per node and no three bare spine nodes in a row from 14,000 nodes. Not a claim of novelty
+beyond "not found in the sources searched".
+
+**Every node, with no condition on the sides, for large trees.** **Proved**, computer-assisted (25 Dec 2026;
+ledger rows 267 to 273). *Every caterpillar with n ≥ 14,000 nodes, at most 3 edges at every node and no three
+bare spine nodes in a row: every node takes every place of its side in an α-labelling; only if the tree has a
+single two-neighbour node does that node take exactly the even places.* This is Conjecture H of
+[`src/catpos/HALF.md`](src/catpos/HALF.md) with an explicit size. One direct cut, no induction on the node: a short
+piece round v from an exact table, the two ends by the far-end theorem, at most two long pieces by the 26 percent
+theorem, stacked in one of eleven orders; trees in the two-ahead class are taken from Theorem U₂. The sizes are
+settled by about 210,800 linear certificates verified in exact fractions by two checkers. Proof of record:
+[`inner_25dec.md`](notes/proofs/inner_25dec.md) (reader B; whole labellings built and tested to 39,842 nodes, 0
+wrong), attacked twice by referee A ([`inner4_A.md`](tools/meet/referee/inner4_A.md): the writer's text stands
+with repairs; reader B's final text holds, with three repairs to a checker and to two citations, none touching
+the argument). Found in [`INNER3.md`](src/catpos/INNER3.md) and [`INNER4.md`](src/catpos/INNER4.md), where seven
+false lines were found and repaired on the way. Picture: [`figures/inner_lift.png`](figures/inner_lift.png).
+Known limits: the certificates come from one search (verified, not re-found); tests on whole trees are samples;
+below 14,000 nodes the statement is open (the printed layouts do miss a few pairs below about 3,000 nodes), and
+complete tables exist only to 24 nodes. **No literature search has been made for this statement: not a claim of
+novelty.**
+
 **Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"
 for all caterpillars of diameter at least five is Conjecture 2 of Luiz, Campos and Richter (Graphs Combin. 36,
 2020); these theorems settle it for the two classes. Not found in the 22 works of
@@ -6397,3 +6487,37 @@ Barrientos and Minion 2019, 2020. No claim that either theorem is new. Neither i
 **Open here.** Bare tails: the rule of [`src/catpos/TAIL.md`](src/catpos/TAIL.md) (insertion in a tail; tested,
 not refereed, row 231). **Observation:** with exactly one bare spine node on the other side every node still
 takes every place at 16 ≤ n ≤ 26 (reader B's search, `notes/proofs/check_sameside`).
+
+## 43. Lobsters: the two spine ends of a long tail
+
+**Theorem (Proved, computer-assisted; 26 Dec 2026).** Take a lobster whose spine, read from one end, has at most 3
+steps of any kind, then at least 4 steps "bare, with a leg of 2 nodes, bare, with a leg, …", then again at most 3
+steps of any kind; a step is a spine node that is bare, or has one leaf, or has one leg of 2 nodes; no three bare
+spine nodes follow each other. Let it have n ≥ 19 nodes. Ask for the first spine node on place p of its side and the
+last on place q of its side, where one of p, q is at most 2 from an end of its side, and p, q are not both below 4
+and not both within 4 of the top. Then some α-labelling does it, unless the count mod 2 with forcing excludes the
+pair; an excluded pair is impossible.
+
+![the same block of 8 arcs used once, then twice](figures/lobster_tail_repeat.png)
+
+Proof: [`notes/proofs/lobster_tails_26dec.md`](notes/proofs/lobster_tails_26dec.md) (reader B; check in
+`notes/proofs/check_lobster_tails/`, about a minute). Three parts: a cut (Kotzig 1973, Lemma 5, **Classical**) when
+the far place is at least 12; for far places 4 to 11 one labelling with a repeatable block of 8 arcs, pasted to give
+n, n + 8, n + 16, …; the sizes 19 to 72 by computation. First writer [`src/lobster/TAILS.md`](src/lobster/TAILS.md);
+referee A [`tools/meet/referee/lobster_tails_A.md`](tools/meet/referee/lobster_tails_A.md) (stands with repairs);
+referee on the clean proof [`tools/meet/referee/lobster_tails_onB.md`](tools/meet/referee/lobster_tails_onB.md)
+(stands, one wording repair, made). Three separate programs agree on the tables: 1,025,193 pairs at 19 to 72 nodes;
+119,552 pairs at 73 to 80 nodes (119,549 by a block, three by a cut); 199,180 cuts at 47 to 54 nodes. Ledger rows
+282, 287, 289, 290. The count mod 2 is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen 2012
+(**Classical**), here with forcing. No statement of this kind for lobsters was found in our searches of 25 and 26
+Dec 2026 ([`notes/literature_inner_25dec.md`](notes/literature_inner_25dec.md)); no claim that it is new beyond
+that. Not in Lean.
+
+**Observation with a hand step (one program, one reader, not refereed).** For n ≥ 47 the first condition may be
+replaced by: p and q differ by at least 14 (§7 of the proof file; base 427,401 pairs at 47 to 64 nodes).
+
+![which pairs of places are settled, for one tail of 51 nodes](figures/lobster_tail_pairs.png)
+
+**Observation (one program; row 288).** With blocks of 16 nodes a set of 38 states can be kept for ever whatever
+steps the spine has (no three bare in a row): the middle of every long lobster of this kind can be built without
+getting stuck. Not yet a statement about whole lobsters (closing and starting steps open).

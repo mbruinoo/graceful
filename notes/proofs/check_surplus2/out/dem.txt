@@ -1,0 +1,14 @@
+n=64 words 3 pairs 15 demands 7560 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=63 words 10 pairs 23 demands 11620 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=62 words 4073 pairs 47674 demands 25171244 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.6s
+n=61 words 19548 pairs 225130 demands 116373836 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  1.9s
+n=60 words 46521 pairs 528804 demands 269413872 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  5.8s
+n=59 words 74658 pairs 835308 demands 420809464 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  10.4s
+n=58 words 103308 pairs 1136030 demands 563612712 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  12.1s
+n=57 words 135571 pairs 1466197 demands 713431320 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  14.8s
+n=56 words 158908 pairs 1695949 demands 812120212 not by a cut 80 labellings found by search 21 open 0 excluded-but-met 0  16.0s
+n=55 words 163678 pairs 1725598 demands 814420008 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  15.7s
+n=54 words 164772 pairs 1742575 demands 807387352 not by a cut 186392 labellings found by search 49983 open 0 excluded-but-met 0  48.5s
+n=53 words 172500 pairs 1796374 demands 813581444 not by a cut 840024 labellings found by search 180472 open 0 excluded-but-met 0  147.7s
+n=52 words 196113 pairs 2028530 demands 896066348 not by a cut 1972376 labellings found by search 516985 open 0 excluded-but-met 0  420.9s
+n=51 words 245052 pairs 2491797 demands 1068486204 not by a cut 3185072 labellings found by search 702432 open 0 excluded-but-met 0  536.5s

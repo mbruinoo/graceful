@@ -1,0 +1,1 @@
+98 to 300 nodes: words 5000 pairs 106260 (mirrored 55449) failures 93, largest |R_x-R_y| 7 (v on E) 6 (v on O), 49 branches, 0s

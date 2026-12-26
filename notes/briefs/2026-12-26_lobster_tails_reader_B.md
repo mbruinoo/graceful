@@ -1,0 +1,15 @@
+# Brief: reader B, lobster tail statement (26 Dec 2026)
+
+**Target** (`notes/target.md`): A, trees with at most 3 edges per node; lobsters after caterpillars.
+
+**Missing step.** `src/lobster/TAILS.md` states the tail statement (lobster words: up to 3 steps, then 2 0 2 0 ... at least 4 steps, then up to 3 steps, no 000; one spine end within 3 places of an extreme; every pair of places for the two spine ends outside the corner is met unless parity with forcing forbids) and argues it for all sizes from 19 nodes. Referee A (`tools/meet/referee/lobster_tails_A.md`, ledger row 287) found it STANDS WITH REPAIRS: seven lines to repair, with the full state for the repeatable block and a proof that the block repeats in its section 1. Under the Proved rule the result counts only when reader B writes the clean, corrected proof in one file and B's own check passes.
+
+**Task.** Write `notes/proofs/lobster_tails_26dec.md`: statement (with the exact meaning of "excluded": say whether parity alone or parity with forcing, and settle item 4 of the referee's list), definitions, the three parts (cut for q at least 12; repeatable block of 8 arcs for q = 4 to 11; base 19 to 72 nodes), each step either argued or tied to a named computation, with all seven repairs made. Computer-assisted parts need two separate programs: the writer's (`src/lobster/`) and the referee's count as two; your own check is a third reading: write your own short verifier that reads stored labellings (referee's are in the scratch store, `lobster/lob_tails_refA_blocks.gz`, `lob_tails_refA_blocks59.gz`; see `tools/scratch`, export SCRATCH_URL=https://scratch-production-8d75443a.up.railway.app; tree names and counters only, nothing personal) and tests them from the definition, and that tests the repeat step. Put it in `notes/proofs/check_lobster_tails/`. If any step cannot be closed, say exactly which and stop there: do not paper over it.
+
+**Ends when:** the file is written and your check passes (report: proof complete), or a step fails (report: which step, smallest case).
+
+**Prior hits (our notes and literature).** Brinkmann, Crevals, Melot, Rylands, Steffen 2012 Thm 1.1 (infinite family of such lobsters with no α-labelling: check the statement is consistent with it); Luiz 2018 thesis ch. 4 and Questions 7.2, 7.3; Kotzig 1973 Lemma 5 (the cut/joining rule); `src/lobster/SCAN.md`; `src/catpos/` proofs for the caterpillar analogue (`notes/proofs/inner_25dec.md` shows the house format). No lobster statement of this kind was found in the literature searches of 25 and 26 Dec (`notes/literature_inner_25dec.md`).
+
+**Size.** One session, at most 2 helpers. About a fifth for your own lead (for instance: does the proof read more simply with a different state; can the corner condition be weakened).
+
+**House rules.** Branch `claude/youthful-keller-1aenwz` only; pull before push; no binaries or raw logs committed; status words exactly as in CLAUDE.md (do not write Proved yourself: report, and the helm enters it); a Words table for any coined handle. Report to the parent with send_message when done.

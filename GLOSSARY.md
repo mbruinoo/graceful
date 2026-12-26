@@ -10,13 +10,13 @@ search from the definition, and the script checks the property it shows. What **
 **[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
 [Inner node](#inner-node) · [Skeleton](#skeleton) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) ·
 [Path](#path) · [Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) ·
-[Lobster](#lobster) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [T(a, b, L)](#ta-b-l) ·
-[Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
+[Lobster](#lobster) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [Bare run](#bare-run) ·
+[Side](#side) · [Every number its side allows](#every-number-its-side-allows) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
 [Alpha-labelling](#alpha-labelling) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) ·
-[Core](#core) · [Ring](#ring) · [Block](#block)
+[Core](#core) · [Ring](#ring) · [Block](#block) · [Rainbow copy](#rainbow-copy)
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
@@ -24,7 +24,8 @@ search from the definition, and the script checks the property it shows. What **
 [Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
 [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Insertion in a tail](#insertion-in-a-tail) ·
 [Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
-[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) · [Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
+[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) ·
+[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -42,7 +43,8 @@ search from the definition, and the script checks the property it shows. What **
 [Debt](#debt) · [Tidiness](#tidiness) · [Spare label](#spare-label) · [Spare leaf](#spare-leaf) · [One-band line](#one-band-line) · [Bracket](#bracket) ·
 [Dot](#dot) · [Label](#label) · [Cycle](#cycle) · [Fold](#fold) · [Buildable](#buildable) · [Insert](#insert) ·
 [Dog-ear](#dog-ear) · [Mid](#mid) · [Starfish](#starfish) · [Main gap](#main-gap) · [Umbrella](#umbrella) · [Hub](#hub) ·
-[Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Status words](#status-words)
+[Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
+[Status words](#status-words)
 
 <!-- end of contents -->
 
@@ -152,6 +154,16 @@ A tree with a spine that every node can reach in at most 2 steps. A caterpillar 
 
 ![caterpillar, lobster, 3-distant tree](figures/gloss_lobster.png)
 
+## Lobster with both ends on chosen places
+
+Take a [lobster](#lobster) whose spine nodes are bare, carry one leaf, or carry a leg of 2 nodes. The question is which
+numbers its two spine ends (green) can be given in an [α-labelling](#alpha-labelling). Each square of the lower picture is one
+pair of places. The green squares are promised at every size from 19 nodes, unless a count mod 2 forbids it
+([`src/lobster/ANYLETTERS.md`](src/lobster/ANYLETTERS.md); argued, not refereed). The upper picture shows why: the longest arcs use only
+the two ends of the spine, and what is left is a shorter lobster.
+
+![one lobster, one step of the argument, and the pairs of places](figures/lobster_anyletters.png)
+
 ## K-distant tree
 
 A tree with a spine that every node can reach in at most k steps: k = 1 gives the caterpillars, k = 2 the
@@ -174,6 +186,32 @@ The leaves along a spine, written as digits: 0201 means no leaf on the first spi
 third, one on the fourth (README §36).
 
 ![the word 0201](figures/gloss_word.png)
+
+## Bare run
+
+Spine nodes without a leaf that follow each other directly. The tree at the top has a bare run of 11 nodes. A bare run at an
+end of the tree is a *tail* ([`src/catpos/ALLCAT.md`](src/catpos/ALLCAT.md)).
+
+![a caterpillar with a bare run of 11 nodes](figures/allcat.png)
+
+## Side
+
+Colour the nodes of a tree with two colours so that every edge joins two different colours. Every tree can be
+coloured this way, in one way only (up to swapping the colours). The nodes of one colour are a *side*. In the
+picture, red and blue are one side (6 nodes) and grey is the other (3 nodes). In an α-labelling one side gets all
+the small numbers and the other side all the large ones. The literature says *bipartition* for the colouring and
+*stable set* or *partite set* for a side.
+
+![one tree, its two sides, and one node given each number its side allows](figures/every_place.png)
+
+## Every number its side allows
+
+The model sentence (the author, 26 Dec 2026): *every node can be given every number its side allows.* In full:
+colour the tree in two colours as under [Side](#side); pick a node; for each number that its side receives (in
+the picture 0 to 5 for the red node) there is an α-labelling of the whole tree that gives the node that number.
+The picture shows the six labellings for one node. The sides can also be swapped, so that the node's side gets
+the large numbers; that is the same picture mirrored. Older pages say "every node takes every place of its side"
+(*place*: which of its side's numbers the node gets, counted from the small end).
 
 ## T(a, b, L)
 
@@ -377,6 +415,17 @@ A whole [branch](#branch) sitting on neighbouring slots, with every arc from out
 ([`src/blocks`](src/blocks/WRITEUP.md), [`src/w3`](src/w3/WRITEUP.md) §8). (README §11 also says "block" for a stretch of used slots.)
 
 ![a block](figures/gloss_block.png)
+
+## Rainbow copy
+
+Give every possible arc a colour, its length. A graceful labelling is then a copy of the tree with every colour once: a *rainbow* copy, the
+literature's word. On a circle every length has equally many places; on the line the longest arc has only one, and under the condition "every arc
+above one gap" so has the shortest. *Pinned* means that one chosen node must stand on one chosen number (the red node in the second picture;
+[notes](notes/rainbow_26dec.md)).
+
+![every arc coloured by its length, and a tree with one arc of each colour](figures/rainbow.png)
+
+![one tree as arcs and as dots; places per length on the line and round a circle](figures/rainbow_line_cycle.png)
 
 # Moves
 
@@ -1306,6 +1355,35 @@ enough. Compare the [bracket rule](#bracket-rule).
 ## Tip identity
 
 Younso's name for the [depth law](#depth-law) of README §35.
+
+## Free-neighbour cut
+
+Cut the tree at an edge of the spine and ask only for one node v in one of the two pieces. The end of the cut edge in v's piece may land on any
+number; the other piece then has to answer it, and it can if its side is long enough. Used in [`INNER2.md`](src/catpos/INNER2.md)
+(argued there, not refereed yet: **Conjecture**).
+
+![v on 5 both times, its neighbour u on 4 or on 6](figures/inner_step.png)
+
+## Short piece with v
+
+A way to put a chosen node v of a caterpillar on a chosen number. Cut the tree into four or five pieces: the left end, a **short piece with v** (at most
+11 nodes, small enough to list all its labellings), one or two long pieces, and the right end. Each piece is labelled by itself, then the pieces are
+stacked. Used in [`THREE.md`](src/catpos/THREE.md): it worked for every tree tried when v is near a poor end (**Observation**, samples from 80 to 6,000 nodes).
+
+![a tree in four pieces, and the labelling they give](figures/three_pieces.png)
+
+A long piece may also stand between the left end and the short piece. With both kinds of cut, every inner node of every large caterpillar tried was reached
+([`INNER3.md`](src/catpos/INNER3.md), **Observation**; the statement for all sizes is a **Conjecture**).
+
+![the long piece between the left end and the short piece with v](figures/inner_direct.png)
+
+There may also be a long piece on each side of the short piece. In the linear diagram below, the blue long piece lies further in than the short piece with v,
+and the brown one lies outermost. With this order added, every such caterpillar with 14,000 nodes or more is settled:
+[`inner_25dec.md`](notes/proofs/inner_25dec.md) (**Proved**, computer-assisted; first written in [`INNER4.md`](src/catpos/INNER4.md)).
+
+![one long piece on each side of the short piece with v](figures/inner_lift.png)
+
+*Room*: how far the tightest of the size conditions is from failing, as a part of the number of nodes. Room 0.0027 at 2,000 nodes is about 5 nodes.
 
 ## Status words
 

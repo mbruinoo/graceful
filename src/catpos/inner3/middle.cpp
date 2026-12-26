@@ -1,0 +1,6 @@
+// Middle case (a) of INNER2: nodes v in neither x0 nor y0. stdin "v t word" from three/allpairs.py. Which pairs are left after N on both sides of v,
+// then after X|B|Y with X, Y by N alone (B exact, at most BN nodes)?
+#include "chain.h"
+int main(int ac,char**av){ if(!T.load(av[1])) return 1; if(getenv("BN")) BN=atoi(getenv("BN")); initOrd(); string ln; long mid=0,l1=0,l2=0; map<string,int> hk; map<int,int> ht; double t0=omp_get_wtime();
+ while(getline(cin,ln)){ stringstream ss(ln); int v,t; string w; if(!(ss>>v>>t>>w)) continue; Pz P(w); int L=w.size(),R=P.cnt(0,L,v&1),O=P.cnt(0,L,!(v&1)),K=max(R,O),need=K==R?!(v&1):(v&1); int c=0,d=L; for(int i=1;i<L;i++) if(((i-1)&1)==need&&P.nodes(0,i)<=K) c=i; for(int i=L-1;i>0;i--) if((i&1)==need&&P.nodes(i,L)<=K) d=i; if(v<c||v>=d) continue; mid++; if(nBoth(P,v,t)) continue; l1++; string how; bool ok=false; for(int i=v;i>=1&&!ok;i--) for(int j=v+1;j<L&&P.nodes(i,j)<=BN&&!ok;j++){ int st[4]={0,i,j,L}; ok=chain(P,st,3,1,v,t,how); } if(ok){ hk[how.substr(0,17)]++; continue; } l2++; ht[t]++; if(l2<=20||getenv("ALLM")) printf("LEFT n %d R %d v %d t %d %s\n",R+O,R,v,t,w.c_str()); }
+ printf("middle pairs %ld, after N on both sides %ld, after X|B|Y %ld (%.1fs)\n",mid,l1,l2,omp_get_wtime()-t0); for(auto&p:hk) printf(" %s %d\n",p.first.c_str(),p.second); for(auto&p:ht) printf(" t%d:%d",p.first,p.second); puts(""); }

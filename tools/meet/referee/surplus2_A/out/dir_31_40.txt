@@ -1,0 +1,13 @@
+OPEN 001010101010101010101 node 12 place 6 wishes 0 0
+OPEN 001010101010101010101 node 36 place 6 wishes 0 0
+OPEN 001010101010101010101 node 36 place 4 wishes 2 2
+n=31 words 49020 pairs 1519620 demands 379133996 excluded 5652 (met although excluded: 0) | left after joins: 2180640 demands in 23608 words, labellings searched 454545 (hard 129613) | OPEN 3 | 187s
+n=32 words 70942 pairs 2270144 demands 584573928 excluded 5944 (met although excluded: 0) | left after joins: 1855520 demands in 25976 words, labellings searched 417342 (hard 139739) | OPEN 0 | 345s
+n=33 words 102404 pairs 3379332 demands 837336622 excluded 6210 (met although excluded: 0) | left after joins: 1542934 demands in 28881 words, labellings searched 369544 (hard 141652) | OPEN 0 | 377s
+n=34 words 147931 pairs 5029654 demands 1286501320 excluded 6468 (met although excluded: 0) | left after joins: 1021144 demands in 27750 words, labellings searched 271246 (hard 108121) | OPEN 0 | 274s
+n=35 words 213396 pairs 7468860 demands 1970338548 excluded 6988 (met although excluded: 0) | left after joins: 681346 demands in 23635 words, labellings searched 184074 (hard 75710) | OPEN 0 | 132s
+n=36 words 307777 pairs 11079972 demands 3011661560 excluded 7272 (met although excluded: 0) | left after joins: 451378 demands in 17970 words, labellings searched 128733 (hard 53102) | OPEN 0 | 104s
+n=37 words 443687 pairs 16416419 demands 4593898698 excluded 7842 (met although excluded: 0) | left after joins: 307614 demands in 12518 words, labellings searched 84746 (hard 35364) | OPEN 0 | 73s
+n=38 words 639075 pairs 24284850 demands 6990160460 excluded 8132 (met although excluded: 0) | left after joins: 236102 demands in 9300 words, labellings searched 68750 (hard 28661) | OPEN 0 | 76s
+n=39 words 920548 pairs 35901372 demands 10621957472 excluded 8724 (met although excluded: 0) | left after joins: 160744 demands in 5950 words, labellings searched 45607 (hard 19313) | OPEN 0 | 79s
+n=40 words 1324452 pairs 52978080 demands 16098530552 excluded 9032 (met although excluded: 0) | left after joins: 119856 demands in 6103 words, labellings searched 36295 (hard 15950) | OPEN 0 | 91s

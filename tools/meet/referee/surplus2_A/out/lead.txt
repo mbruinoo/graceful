@@ -1,0 +1,14 @@
+OPEN 00100101001010101 node 28 place 6 wishes 0 0
+OPEN 00100101001010101 node 28 place 4 wishes 2 2
+OPEN 00101001010010101 node 28 place 6 wishes 0 0
+OPEN 00101001010010101 node 28 place 4 wishes 2 2
+OPEN 00101010010100101 node 28 place 6 wishes 0 0
+OPEN 00101010010100101 node 28 place 4 wishes 2 2
+OPEN 00101010100101001 node 28 place 6 wishes 0 0
+OPEN 00101010100101001 node 28 place 4 wishes 2 2
+n=24 words outside U2 146, done 146, allowed demands 614564, labellings 32498, open 8, excluded but met 0, 31s
+n=26 words outside U2 443, done 443, allowed demands 2203500, labellings 93827, open 0, excluded but met 0, 72s
+n=28 words outside U2 1275, done 1275, allowed demands 7398452, labellings 260041, open 0, excluded but met 0, 214s
+n=30 words outside U2 3523, done 3523, allowed demands 23589952, labellings 714411, open 0, excluded but met 0, 627s
+n=31 words outside U2 5697, done 5697, allowed demands 40811760, labellings 1143577, open 0, excluded but met 0, 1030s
+end

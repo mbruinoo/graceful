@@ -1,0 +1,48 @@
+# name: T<temperature, if constant>.<host>.<nodes>; finished/requests; mean seconds and mean spread of finished; then count x lengths still missing. ak20, allk, hk: every k. bal<MU>, spare<SP>. long: alpha 50.
+T.25.cyc200 0/24 sec 0.000 spread 0.000 missing: 5x5 12x6 7x7
+T.25.harm50 24/24 sec 0.264 spread -1.000 missing: 24x0
+T0.07.alpha.50 0/24 sec 0.000 spread 0.000 missing: 6x1 18x2
+T0.07.alpha.80 0/24 sec 0.000 spread 0.000 missing: 15x2 9x3
+T0.1.alpha.50 0/24 sec 0.000 spread 0.000 missing: 21x1 3x2
+T0.1.alpha.80 0/24 sec 0.000 spread 0.000 missing: 2x1 22x2
+T0.1.harm.120 15/24 sec 0.397 spread -1.000 missing: 15x0 9x1
+T0.1.spare4.80 1/24 sec 0.841 spread 0.321 missing: 1x0 20x1 3x2
+T0.12.alpha.50 4/24 sec 0.517 spread 0.246 missing: 4x0 19x1 1x2
+T0.12.alpha.80 0/24 sec 0.000 spread 0.000 missing: 10x1 14x2
+T0.15.120 0/12 sec 0.000 spread 0.000 missing: 7x2 5x3
+T0.15.50 12/24 sec 0.755 spread 0.265 missing: 12x0 12x1
+T0.15.80a 0/12 sec 0.000 spread 0.000 missing: 10x1 2x2
+T0.15.80b 0/12 sec 0.000 spread 0.000 missing: 12x1
+T0.15.grace50 11/18 sec 1.064 spread -1.000 missing: 11x0 7x1
+T0.2.50 2/24 sec 0.621 spread 0.278 missing: 2x0 22x1
+T0.25.50 0/24 sec 0.000 spread 0.000 missing: 18x1 6x2
+T0.3.50 0/24 sec 0.000 spread 0.000 missing: 1x1 23x2
+T0.35.50 0/24 sec 0.000 spread 0.000 missing: 11x2 13x3
+T0.4.50 0/24 sec 0.000 spread 0.000 missing: 3x2 21x3
+ak20 403/403 sec 0.017 spread 0.272 missing: 403x0
+allk.a 87/89 sec 0.495 spread 0.273 missing: 87x0 2x1
+allk.b 91/91 sec 0.397 spread 0.275 missing: 91x0
+alpha.30 34/36 sec 0.204 spread 0.271 missing: 34x0 2x1
+alpha.50 5/30 sec 1.107 spread 0.266 missing: 5x0 25x1
+alpha.80 0/30 sec 0.000 spread 0.000 missing: 15x1 15x2
+bal0.1.50 0/24 sec 0.000 spread 0.000 missing: 23x1 1x2
+bal0.3.50 4/24 sec 0.745 spread 0.274 missing: 4x0 14x1 6x2
+bal0.50 1/24 sec 0.697 spread 0.278 missing: 1x0 22x1 1x2
+bal0.6.50 1/24 sec 1.138 spread 0.278 missing: 1x0 1x1 22x2
+bal1.50 0/24 sec 0.000 spread 0.000 missing: 24x2
+cycbip.120 24/24 sec 0.042 spread -1.000 missing: 24x0
+cycbip.200 23/24 sec 0.865 spread -1.000 missing: 23x0 1x1
+cycbip.30 36/36 sec 0.003 spread -1.000 missing: 36x0
+cycbip.50 30/30 sec 0.010 spread -1.000 missing: 30x0
+cycbip.80 30/30 sec 0.023 spread -1.000 missing: 30x0
+grace.30 34/36 sec 0.221 spread -1.000 missing: 34x0 2x1
+harm.120 7/24 sec 1.943 spread -1.000 missing: 7x0 17x1
+harm.200 0/24 sec 0.000 spread 0.000 missing: 15x1 9x2
+harm.30 36/36 sec 0.021 spread -1.000 missing: 36x0
+hk13 520/520 sec 0.000 spread -1.000 missing: 520x0
+hk20 500/500 sec 0.001 spread -1.000 missing: 500x0
+long.a 14/18 sec 1.518 spread 0.273 missing: 14x0 4x1
+long.b 7/18 sec 1.886 spread 0.253 missing: 7x0 11x1
+spare1.80 0/24 sec 0.000 spread 0.000 missing: 19x1 5x2
+spare3.80 2/24 sec 0.968 spread 0.314 missing: 2x0 21x1 1x2
+spare6.120 0/18 sec 0.000 spread 0.000 missing: 4x1 13x2 1x3

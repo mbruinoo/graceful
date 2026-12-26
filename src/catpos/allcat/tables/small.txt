@@ -1,0 +1,13 @@
+n 10: trees 21 pairs 1074 searched 78 impossible 41 open 0
+n 11: trees 30 pairs 1854 searched 82 impossible 38 open 0
+n 12: trees 51 pairs 3736 searched 89 impossible 44 open 0
+n 13: trees 76 pairs 6536 searched 81 impossible 35 open 0
+n 14: trees 127 pairs 12632 searched 68 impossible 7 open 0
+n 15: trees 195 pairs 22255 searched 42 impossible 9 open 0
+n 16: trees 322 pairs 41746 searched 40 impossible 0 open 0
+n 17: trees 504 pairs 73728 searched 27 impossible 10 open 0
+n 18: trees 826 pairs 135316 searched 21 impossible 0 open 0
+n 19: trees 1309 pairs 238825 searched 63 impossible 0 open 12
+n 20: trees 2135 pairs 431266 searched 80 impossible 0 open 0
+n 21: trees 3410 pairs 759102 searched 183 impossible 0 open 17
+n 22: trees 5545 pairs 1353938 searched 484 impossible 0 open 0

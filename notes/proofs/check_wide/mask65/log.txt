@@ -1,0 +1,47 @@
+# 1. forced.cpp, 2. dem and base before/after, 3. 200 random words of class U at 65 nodes, all nodes, search only
+== before
+n=62 sums 61: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=63 sums 62: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=64 sums 63: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=65 sums 64: search IMPOSSIBLE | zigzag right 1, valid() 0 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=66 sums 65: search IMPOSSIBLE | zigzag right 1, valid() 0 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+== after
+n=62 sums 61: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=63 sums 62: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=64 sums 63: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=65 sums 64: search found, right | zigzag right 1, valid() 1 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+n=66 sums 65: search IMPOSSIBLE | zigzag right 1, valid() 0 | two swaps right 0, valid() 0 | all on place 0, valid() 0
+== before
+n=64 words 1 pairs 13 demands 6860 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=63 words 7 pairs 20 demands 10360 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=62 words 13 pairs 27 demands 13972 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=61 words 537 pairs 5972 demands 3152400 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.1s
+n=60 words 2944 pairs 33203 demands 17199528 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.4s
+n=59 words 7831 pairs 87805 demands 44852860 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  1.2s
+n=58 words 13879 pairs 153619 demands 77581060 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  2.0s
+n=57 words 20444 pairs 223425 demands 111258440 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  1.9s
+n=56 words 27678 pairs 300062 demands 146795560 not by a cut 80 labellings found by search 20 open 0 excluded-but-met 0  3.3s
+n=54 words 35143 pairs 383902 demands 181900268 not by a cut 184 labellings found by search 35 open 0 excluded-but-met 0  4.0s
+n=26 words 3995 demands 19948736 excluded 3716 labellings 1049616 unsettled 774 (impossible 774) excluded-but-met 0  44.9s
+n=27 words 5496 demands 29698420 excluded 4108 labellings 1439634 unsettled 326 (impossible 326) excluded-but-met 0  78.6s
+n=22 words 1093 places 267158 labellings 22343; parity exception 0, otherwise missing 0, open 0
+n=24 words 2094 places 608874 labellings 47977; parity exception 0, otherwise missing 0, open 0
+== after
+n=64 words 1 pairs 13 demands 6860 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=63 words 7 pairs 20 demands 10360 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=62 words 13 pairs 27 demands 13972 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.0s
+n=61 words 537 pairs 5972 demands 3152400 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.1s
+n=60 words 2944 pairs 33203 demands 17199528 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  0.3s
+n=59 words 7831 pairs 87805 demands 44852860 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  1.2s
+n=58 words 13879 pairs 153619 demands 77581060 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  1.8s
+n=57 words 20444 pairs 223425 demands 111258440 not by a cut 0 labellings found by search 0 open 0 excluded-but-met 0  2.0s
+n=56 words 27678 pairs 300062 demands 146795560 not by a cut 80 labellings found by search 22 open 0 excluded-but-met 0  2.2s
+n=54 words 35143 pairs 383902 demands 181900268 not by a cut 184 labellings found by search 37 open 0 excluded-but-met 0  4.0s
+n=26 words 3995 demands 19948736 excluded 3716 labellings 1048658 unsettled 774 (impossible 774) excluded-but-met 0  52.6s
+n=27 words 5496 demands 29698420 excluded 4108 labellings 1439623 unsettled 326 (impossible 326) excluded-but-met 0  82.1s
+n=22 words 1093 places 267158 labellings 22331; parity exception 0, otherwise missing 0, open 0
+n=24 words 2094 places 608874 labellings 48059; parity exception 0, otherwise missing 0, open 0
+== before, 65 nodes
+n=65 words 200 demands 6489602 excluded 20182 labellings 0 unsettled 6489602 (impossible 6489602) excluded-but-met 0  3.7s
+== after, 65 nodes
+n=65 words 200 demands 6489602 excluded 20182 labellings 86386 unsettled 0 (impossible 0) excluded-but-met 0  176.9s

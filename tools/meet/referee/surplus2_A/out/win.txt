@@ -1,0 +1,3 @@
+far states: op0 rs0: 335 without v, 699 with v; op0 rs1: 335 without v, 695 with v; op1 rs0: 339 without v, 704 with v; op1 rs1: 339 without v, 704 with v;
+windows 2702, states (window, two far parts, v, balance) 5865598694, without a cut 0
+random words 20000: pairs compared 1847166, reduced rule differs from the literal one 0, states not in the list 0, pairs without a cut 0
