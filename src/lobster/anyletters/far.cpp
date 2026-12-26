@@ -3,7 +3,7 @@
 // (A) every way of reading letters from both ends, rest taken as free of parity, q = 5..QM (QM = 25 stands for all larger q: then q-G >= 5 always).
 //     A place promised in the rest is at most 5, or is the image q-G of q itself, so it exists.
 // (B) every word n >= 35 whose rest can be bound by parity (rests of 19..N nodes), every q in the side: not excluded => a tool whose rest is not excluded.
-// usage: far blocktable TABDIR states N threads [N0 C [B extra.txt [larger_parity.txt]]]   (n >= N0, cut pieces of at most C nodes; default 35 16; N0-C >= 19)
+// usage: [EFFORT=4000] far blocktable TABDIR states N threads [N0 C [B extra.txt [larger_parity.txt]]]   (n >= N0, cut pieces of at most C nodes; default 35 16; N0-C >= 19)
 #include "tabs.h"
 #include "small_solver.h"
 #include "larger.h"
@@ -20,11 +20,11 @@ bool shape(const string&w){int L=w.size();if(L<8)return true;bool one=true,alt=t
 typedef bitset<5*(QM+1)> P;int s;P failP;map<int,string> exF;
 P cutmask(const string&w){P m;auto z=ex_(w);if(!z)return m;auto&x=*z;bool same=((s+w.size())&1)==0;for(int p=0;p<5;p++)for(int q=5;q<=QM;q++){int r=q-x.G[s];if(r<0)continue;for(int d=0;d<6;d++)if((x.r[p]>>d&1)&&inT(d,r)&&!(same&&d==r)){m[p*(QM+1)+q]=1;break;}}return m;}
 // larger blocks (17..B nodes), found by search when needed, kept in extra[x|y|s] and written out; the state may be any with a closing pair in T
-struct Ext{int p,q,a,b;vector<int> pl;};map<string,vector<Ext>> extra;int B=0;long asked=0,nof=0;mt19937 gen(5);set<string> dead;
+struct Ext{int p,q,a,b;vector<int> pl;};map<string,vector<Ext>> extra;int B=0;long EF=getenv("EFFORT")?atol(getenv("EFFORT")):4000;long asked=0,nof=0;mt19937 gen(5);set<string> dead;
 bool closes(int s2,int a,int b){return (a>0&&low(a-1,b)&&(s2||a-1!=b))||(b>0&&low(a,b-1)&&(s2||a!=b-1));}
 bool larger(const string&U,const string&V,int p,int q){string ks=char('0'+s)+to_string(p)+","+to_string(q)+" ";vector<array<int,3>> o;for(size_t i=1;i<=U.size();i++)for(size_t j=1;j<=V.size();j++){int k=nodes(U.substr(0,i))+nodes(V.substr(0,j));if(k>16&&k<=B)o.push_back({k,(int)i,(int)j});}sort(o.begin(),o.end());
  for(auto&z:o){auto it=extra.find(U.substr(0,z[1])+"|"+V.substr(0,z[2])+"|"+char('0'+s));if(it!=extra.end())for(auto&e:it->second)if(e.p==p&&e.q==q)return true;}
- for(auto&z:o){string x=U.substr(0,z[1]),y=V.substr(0,z[2]),key=x+"|"+y+"|"+char('0'+s);if(!dead.insert(ks+key).second)continue;int s2=(s+x.size()+y.size())&1;for(int a=0;a<8;a++)for(int b=0;b<8;b++)if(!(s2==0&&a==b)&&closes(s2,a,b)){asked++;Two F(x,y,s,gen);if(F.run(p,q,a,b,4000,3)){extra[key].push_back({p,q,a,b,F.pl});return true;}}}nof++;return false;}
+ for(auto&z:o){string x=U.substr(0,z[1]),y=V.substr(0,z[2]),key=x+"|"+y+"|"+char('0'+s);if(!dead.insert(ks+key).second)continue;int s2=(s+x.size()+y.size())&1;for(int a=0;a<8;a++)for(int b=0;b<8;b++)if(!(s2==0&&a==b)&&closes(s2,a,b)){asked++;Two F(x,y,s,gen);if(F.run(p,q,a,b,EF,3)){extra[key].push_back({p,q,a,b,F.pl});return true;}}}nof++;return false;}
 P hit(int x,int y){P m;const u64*e=T.get(x,y,s);if(!e)return m;int s2=(s+T.ws[x].size()+T.ws[y].size())&1;for(int p=0;p<5;p++)for(int q=5;q<J;q++)if(e[p*J+q]&In[s2])m[p*(QM+1)+q]=1;return m;}
 void rec(string U,string V,bool lo,bool ro,vector<int>&pu,vector<int>&pv,P pp,int cap){if(pp.none())return;int a=nodes(U),b=nodes(V);bool l=lo&&(!ro||a<=b);if(!lo&&!ro){if(B)for(int i=0;i<(int)P().size();i++)if(pp[i]&&larger(U,V,i/(QM+1),i%(QM+1)))pp[i]=0;failP|=pp;for(int i=0;i<(int)P().size();i++)if(pp[i]&&!exF.count(i))exF[i]=U+" ... "+string(V.rbegin(),V.rend());return;}
  for(char q='0';q<'3';q++){string x=(l?U:V)+q;if(x.find("000")!=string::npos)continue;int k=T.id(x);P p2=pp;if(l)p2&=~cutmask(x);if(k<0){bool more=nodes(x)<C;rec(l?x:U,l?V:x,l?more:lo,l?ro:more,pu,pv,p2,cap);continue;}for(int z:l?pv:pu)p2&=~hit(l?k:z,l?z:k);(l?pu:pv).push_back(k);rec(l?x:U,l?V:x,lo,ro,pu,pv,p2,cap);(l?pu:pv).pop_back();}}
