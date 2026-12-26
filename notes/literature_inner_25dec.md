@@ -278,3 +278,255 @@ n = 2a + 1: both 0 and n − 1 then occur at the other end (for example (2,1,3,0
 pairs checked. The formula for the possible last labels holds in all 178. The agreement of the matrix recurrence
 with brute force is for p = 2..17 (not p = 1): the paper's digraph covers all permutations starting with a only
 for n ≥ 2a + 2. Table 1 was rebuilt independently for a = 1..6 and agrees.
+
+## 10. Luiz, Campos and Richter 2020, the paper itself, read 26 Dec 2026
+
+**Result. No overlap beyond what §2 already credits; the verdicts of §1 are unchanged.** The paper prescribes one label only, the
+label 0, and its labellings are graceful, not α: 0-rotatable is defined by "there exists a graceful labelling f of T such that
+f(v) = 0" (abstract and p. 1656). The question left open in §2 ("our notes on the paper do not record that the labellings are α")
+is now answered for the paper as it was for the thesis: α is not claimed anywhere for a caterpillar with a prescribed node, except
+in the two cited results of Rosa. Compared with the thesis, the paper adds no theorem and drops one.
+Luiz, Campos, Richter, *On 0-Rotatable Graceful Caterpillars*, Graphs Combin. 36 (2020) 1655–1673,
+[doi:10.1007/s00373-020-02226-0](https://doi.org/10.1007/s00373-020-02226-0). Supplied by the author of this notebook and read in
+full from page images (19 pages and one distributor's page); the transcription is in the author's "readable" folder under the name
+*Luiz Campos Richter 2020 - On 0-rotatable graceful caterpillars.md* (first reading; the reader is an AI model). **Seen.** Everything
+quoted is **Classical** (proved or cited there); nothing was re-proved by us, but all 22 drawings were rebuilt and checked by program
+(5 numbered ones; 17 schemes with m open, 575 instances; all graceful) and the twelve set formulas of Lemma 7 on 5,460 cases.
+
+**(1), (2) Every statement about which label a node can receive.**
+
+| Where | Printed wording (short) | Class | Labels prescribed | Kind |
+|---|---|---|---|---|
+| Conjecture 1, p. 1656 (Bussel) | "The class 𝒟′ contains all non-0-rotatable trees." | all trees | 0 | graceful |
+| Conjecture 2, p. 1657 | "All caterpillars with diameter at least five are 0-rotatable." | caterpillars, diameter ≥ 5 | 0 | graceful |
+| Lemma 3, p. 1657 (Rosa 1967) | v "a leaf of P or … adjacent to a leaf of P. Then, T has an α-labelling f such that f(v) = 0" | every caterpillar, spine P; four nodes | 0 | **α** |
+| p. 1659, plan of §3 | f "assigns label 0 to v and label \|E(T)\| to any leaf u ∈ V(T) adjacent to v", then the complement | a non-leaf node and one leaf at it | 0 and the largest, at two adjacent nodes | graceful |
+| Lemma 8, p. 1661 | w "a central vertex or a leaf neighbour of a central vertex … f(w) = 0" | caterpillars of diameter 5 | 0 | graceful |
+| **Theorem 9**, p. 1663 | "Every caterpillar with diameter five is 0-rotatable." | diameter 5 | 0 | graceful |
+| Lemmas 10, 11, pp. 1663–1664 | the same for the central node, for u_2, u_4, and for leaves at them | diameter 6 | 0 | graceful |
+| **Theorem 12**, p. 1667 | "Every caterpillar with diameter six is 0-rotatable." | diameter 6 | 0 | graceful |
+| Lemma 13, p. 1667 (Rosa 1977) | an α-labelling of P_n with f(v) = 0 "if and only if v is not the central vertex of P_5"; for that node a graceful one | paths | 0 | **α** |
+| **Theorem 14**, p. 1667 | diameter at least 7, t = 2 for odd diameter and 4 otherwise: "If every non-leaf vertex of T has an even number, at least t, of leaf neighbours, then T is 0-rotatable." | as stated | 0 | graceful (an α-labelling of an auxiliary tree is used inside the proof, then destroyed by transfers) |
+| Lemma 15, p. 1669 (Broersma and Hoede) | contree labelled with f′(x) = 0 gives strongly graceful f_1, f_2 with "f_1(u) = 0 and f_1(v) = \|E(T)\|" and the reverse | trees with a perfect matching | 0 and the largest, on a matching edge | graceful (strongly graceful) |
+| **Theorem 16**, p. 1670 | "Every caterpillar with a perfect matching is 0-rotatable." | as stated | 0 | graceful (strongly graceful); α not claimed |
+| Lemma 17, p. 1670 (Cattell) | P_n, any v: "a graceful labelling of P_n in which v has label i, 0 ≤ i ≤ n − 1", under one of four conditions (n even; n ≡ 5 or 9 mod 12; v in the larger part; i ≠ (n − 1)/2) | paths | **every label** | graceful as printed |
+| Lemma 18, p. 1670 | v a leaf of a path or a star, S = {t, …, t + n − 1}: "for each i ∈ S" a labelling into S with f(v) = i and edge labels 1, …, n − 1 | a leaf of a path or star | **every label** of the window | graceful (shifted) |
+| Lemma 20, p. 1670 | an α-labelling gives the labels 0, …, \|A\| − 1 to one part | trees with an α-labelling | none | α, bookkeeping |
+| **Theorem 21**, p. 1670 | a leaf of K_{1,s−1} linked to a leaf of P_n: "If n ≥ 3 and s ≥ ⌈n/2⌉, then T is 0-rotatable." | as stated | 0 | graceful |
+| end of the proof of Theorem 14, p. 1669 | why even diameter needs 4 leaves: "it is impossible to obtain label 0 in a leaf adjacent to v_0 by applying the complementary labelling" | a limit of the method, not of the trees | 0 | graceful |
+
+Nothing else. No statement gives a node of a caterpillar with leaves any label other than 0 (or the largest label, at a neighbour of
+the node on 0). "Every label" occurs only for paths (Lemma 17, cited) and for a leaf of a path or star (Lemma 18, a tool). No
+statement is about two prescribed nodes, and none is about the place of a node within its side.
+
+**(3) Differences from the thesis as recorded in [`literature_luiz_thesis_25dec.md`](literature_luiz_thesis_25dec.md).**
+
+* *Same theorems, renumbered:* thesis 3.15, 3.18, 3.19, 3.7, 3.12 are the paper's Theorems 9, 12, 14, 16, 21, with the wording our
+  thesis notes quote; Conjectures 3.4, 3.5 are Conjectures 1, 2. Cited results: thesis Theorem 2.19 with Corollary 2.20 is Lemma 3;
+  Theorem 2.15 is Lemma 13; Lemma 2.50 is Lemma 15; Theorem 3.2 is Lemma 17 (same four conditions); Lemma 3.9 is Lemma 18.
+* *Dropped:* thesis **Theorem 3.10** (K_2 identified with a central node of P_n) is not in the paper. Thesis Theorem 3.6 ("If the
+  contree of T is 0-rotatable, then T is 0-rotatable") is not stated; the paper goes from Lemma 15 straight to Theorem 16. Flandrin,
+  Fournier and Germa (thesis Theorem 3.1) are not cited. The remark that the reverse of an α-labelling moves place 0 to the last
+  place of the side (thesis observation (iii)) is not there. Chung and Hwang's Δ theorem is reduced to one sentence. Nothing of
+  thesis Chapter 4 (Kotzig's joining rule, Lemma 4.10, the strongly-α Theorem 4.13) is in the paper; Kotzig 1973 is not cited.
+* *Weakened to prose:* Van Bussel's characterisation (thesis Theorem 3.3) is described in words on p. 1656, not stated. Thesis
+  Question 7.1 (odd number of leaves, diameter at least seven) appears only as a sentence of §6: "A natural extension of this work
+  would be to consider caterpillars in which non-leaf vertices are adjacent to an odd number of leaves."
+* *Strengthened or added:* nothing among the statements. No α version of any theorem. Section 6 adds two remarks: the results show
+  that "for each integer d ≥ 5, there exist 0-rotatable caterpillars with diameter d and arbitrary number of vertices", and the hope
+  that a modification of the model-tree of Theorem 14 "would help to settle this new case or even Conjecture 2". No numbered open
+  problem.
+* So item 1 of §3 of the thesis notes ("whether the paper has them was not checked") is closed: the paper has neither Theorem 3.10
+  nor Question 7.1 as a statement.
+
+**(4) What the paper says is known about Conjecture 2, and whom it credits.** P. 1657: Anick "verified Conjecture 1 for trees up to
+16 edges" (2016, by computer), and "Since then, no progress has yet been achieved on Conjectures 1 and 2." Conjecture 2 is called
+"a restriction of Conjecture 1 and the main motivation of this work" (p. 1656); it carries no attribution, so it is the authors' own
+statement, derived from Van Bussel's. Credits, all on pp. 1656–1657 unless said:
+
+| Whom | What the paper credits to them |
+|---|---|
+| Rosa 1967, 1977 | first to study 0-rotatability; "proved that all paths are 0-rotatable"; Lemma 3 (α, the two nodes at each end of a spine); Lemma 13 (α on paths, all nodes but the centre of P_5) |
+| Chung and Hwang 1981 | "every caterpillar whose non-leaf vertices have the same degree is 0-rotatable" |
+| Huang, Kotzig, Rosa 1982 | "all trees with diameter at most three are 0-rotatable" |
+| Van Bussel 2004 (printed "Bussel") | the non-0-rotatable trees of diameter four (class 𝒟′); every non-0-rotatable tree "with at most 14 vertices" is in 𝒟′; Conjecture 1 |
+| Anick 2016 | Conjecture 1 for trees up to 16 edges |
+| Cattell 2007 | Lemma 17, p. 1670; used only to prove Lemma 18 (a leaf of a path), never combined with the contree |
+| Broersma and Hoede 1999 | strongly graceful labellings; Lemma 15, p. 1669; the only tool in the proof of Theorem 16 |
+| Hrnčiar and Haviar 2001; Mishra and Panigrahi 2007 | the transfer lemmas 4, 5, 6 |
+
+**(5) Verdict per statement.**
+
+| Statement | Verdict | Changed? |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place, α | **Partly known**: label 0, graceful, for the trees of the class with a perfect matching (Theorem 16). The statement itself **not found** | unchanged |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found** | unchanged |
+| (3) last spine node on every place of its side | **Partly known**: place 0 only (Lemma 3, which is Rosa's) | unchanged |
+| (4) every node, every place, n ≥ 16 with the balance condition | as (1) | unchanged |
+
+The other theorems do not meet the class from 16 nodes on, as §2 says: Theorems 9 and 12 are diameter 5 and 6; Theorem 14 needs at
+least two leaves at every inner node; Theorem 21 is a star with a tail. Conjecture 2 is still the right name for what Corollary 1
+of statements (1) and (4) proves a part of, and what they prove is stronger there in two ways the paper does not attempt: α, and
+every place. The lift of §2 (Cattell fed into the Broersma and Hoede doubling) is not in the paper: Cattell and Broersma–Hoede are
+both cited, in the same section, for different theorems.
+
+**Misprints found while reading** (details in the transcription): the caption of Figure 6(c) repeats that of 6(b), the tree drawn
+is T_6(2, 0, 1, 0, a + 1); p. 1669 "z = b − r_1 = 1" should be z = a − r_1 = 1; p. 1665 a list numbered (i), (ii), (iv).
+
+## 11. Anick 2016, the paper itself, read 26 Dec 2026
+
+**Result. The parity exception is in this paper, and in a stronger form than ours: Theorem 3, p. 70, proved for every graceful
+labelling of any tree with exactly one node of even degree. The credit "Anick 2016, Thm 3" in ledger row 281 is right. Nothing
+else in the paper meets statements (1) to (4): it has no α-labelling anywhere, no "every label" theorem, and no conjecture that
+from some size on every node can get every label. The verdicts of §1 are unchanged.**
+David Anick, *Counting graceful labelings of trees: A theoretical and empirical study*, Discrete Appl. Math. 198 (2016) 65–81,
+[doi:10.1016/j.dam.2015.05.031](https://doi.org/10.1016/j.dam.2015.05.031). Supplied by the author of this notebook and read in
+full from page images (17 pages); the transcription is in the author's "readable" folder under the name *Anick 2016 - Counting
+graceful labelings of trees, a theoretical and empirical study.md* (first reading; the reader is an AI model). **Seen.** What is
+quoted is **Classical** (proved there). In the paper n is the number of **edges**, labels run 0..n, and *k-ubiquitous* (also
+"k-rotatable") means: for every node some graceful labelling gives it the label k.
+
+**(1) Every statement about which label a node can or cannot receive.** All are about graceful labellings; none mentions α.
+
+| Where | Printed wording (short) | Trees | Labels | Kind |
+|---|---|---|---|---|
+| p. 66, cited (Van Bussel) | in the family 𝒟 "the center vertex v\* cannot be labeled 0 in any graceful labeling"; with a path attached at v\*, 𝒟′; "van Bussel conjectured that these are the only non-0-ubiquitous trees" | two stars sharing a leaf, C(m − 1, 0, n − m − 1), and the same with a path at v\* | 0 (and n) | graceful |
+| Lemma 1, p. 67 | seven facts (a) to (g) about a labelling with v\* on n; (e) "k\|n", (g) "n/2 ≥ n/k + k − 2 ≥ m ≥ n/k − 1" | C(m − 1, 0, n − m − 1) | n at v\* | graceful |
+| **Theorem 1**, p. 68 ("cf. [25], Theorem 3") | for 2 ≤ m ≤ n/2 equivalent: (A) the tree "is 0-ubiquitous", (B) it "has a GL in which v\* has the label 0", (C) a divisor test: n ≡ 0 mod 4; or n odd composite, m even, m between n/s − 1 and n/s + s − 2 for the largest proper divisor s; or n ≡ 2 mod 4 with m odd, or 2m + 2 = n, or the same test on n/2 | the same | 0 | graceful |
+| Proposition 1, p. 69 | a node of degree d > n/2 with label k, d ≥ k ≥ n/2, forces d = k and the tree "C(d − 1, n − d) with labeling as shown in Fig. 2" | any tree | middle labels | graceful |
+| **Theorem 2**, p. 69 | v\* of degree d > n/2: "(a) If n − d + 1 ≤ k ≤ d − 1, then λ(v\*) ≠ k and T is not k-ubiquitous. (b) If k = n − d or k = d, and T is not the caterpillar C(d − 1, n − d)", the same | any tree with a node of more than n/2 edges | n − d, …, d | graceful |
+| Lemma 2, p. 69 | with d_i the degree of the node labelled i: "Σ (d_i − 1)i = 2 Σ min(i, j)" over the edges; "Consequently the number of vertices of even degree that have odd labels is even." | any tree | parity | graceful |
+| **Theorem 3**, p. 70 | "Suppose a tree T has a unique vertex v\* of even degree. In any graceful labeling of T, the label on v\* must be even, and T is non-k-ubiquitous for any odd k." | any tree with exactly one node of even degree (then n is even, p. 67) | all odd labels | graceful |
+| Remarks, p. 70 | "C(2, 1, 7) … is only 2- and 10-ubiquitous"; "we found many trees that are non-k-ubiquitous for various k but are not covered by these theorems. In these cases there is a vertex of high degree d, and k is just outside the range that is excluded by Theorem 2." | examples only | | graceful |
+| p. 76 (data, n = 15) | for k < n/2 the labels k and n − k "occur just one time at degree n − k and never at degree above n − k" | all trees | | graceful |
+
+"0-ubiquitous" and "k-ubiquitous" are the only terms; "ubiquitously graceful" without a k, "forbidden label" and "α" do not occur.
+
+**(2) Our parity exception.** Yes. In our classes every node has 1, 2 or 3 neighbours, so "the single node with exactly two
+neighbours" is exactly Anick's "unique vertex of even degree". The number of edges is then even, so in an α-labelling the number
+of the node (its place, or the number of edges minus its place) has the parity of its place; Theorem 3 says the number is even, so
+the place is even. What Anick proves is wider in two ways (any graceful labelling, not only α; any tree, the other nodes may have
+5, 7, … neighbours) and says nothing in the other direction: that such a node does take every even place is ours. His proof is the
+same count as referee A's in `tools/meet/referee/allcat_A.md` (add up over the edges, mod 2). Lemma 2 is also the graceful form
+of the parity rule of `notes/proofs/aprime26_25dec.md` §2 (the number of two-neighbour nodes on odd places is fixed mod 2), which
+we credit to Brinkmann et al. 2012 "in another form": add Anick 2016, Lemma 2, to that credit line.
+
+**(3) Computation in the paper.** All graceful labellings of all trees with n ≤ 17 edges were generated; "analyzed in detail only
+for n ≤ 16". For each n ≤ 16 a table of g_k(R), the number of labellings with the label k on the root of each rooted tree R, "was
+constructed and was scanned for zero entries" (p. 67). Reported: "Most trees turn out to be k-ubiquitous for all or nearly all k";
+three families "that deserve mention" (𝒟′, Theorem 2, Theorem 3); "we did not find any new non-0-ubiquitous examples" (p. 66),
+which is what Luiz, Campos and Richter cite as verifying Van Bussel's conjecture up to 16 edges; and the "many trees" of the
+Remarks above. **No list** of the remaining exceptional trees, **no count** of them, and **no conjecture** about label ubiquity
+(no "from some size on"). Trees named: C(2, 1, 7); the families C(m − 1, 0, n − m − 1), C(d − 1, n − d); in Section 4, as the
+trees with the fewest labellings, the star, C(n−k−1, k), C(n−k−2, 0, k), C(k, 0, …, 0, k), C(n−4, 0, 0, 1), C(1, n−4, 1),
+C(n−4, 1, 1), C(2, 0, …, 0, 1) and one tree of diameter four.
+*Our own re-run of his method, 4 to 14 edges (**Observation**, one program, written for the transcription check; not in the
+paper):* Theorem 1 agrees with the complete lists; the only nodes that cannot get 0 are the centre v\* of a tree of 𝒟 and the far
+end of a path attached there; Theorems 2 and 3 never fail; and the pairs (node, label) that are impossible without being covered
+by Theorems 1 to 3 number 11, 22, 74, 122, 296, 552, 1164, 1980, 4020 at 6 to 14 edges (label k and n − k both counted). For
+caterpillars with at most 3 edges at a node, at 10 to 14 edges, the only impossible pairs in **graceful** labellings are the
+single two-neighbour node on odd labels.
+
+**(4) Caterpillars and lobsters.** Lobsters: nothing. Caterpillars: the notation C(n_1, …, n_p) (leaf counts along the central
+path; the ends of that path are not leaves); Rosa's "standard" labelling, of which there are four, or two for a palindromic
+caterpillar (p. 66), used once, to put 0 "anywhere other than v\*" in C(m − 1, 0, n − m − 1) (proof of Theorem 1); the two
+families of (1); and the remark that the trees with the fewest graceful labellings "are all caterpillars", one tree of diameter
+four aside (p. 77). No theorem gives a node of a general caterpillar a prescribed label.
+
+**(5) Verdict per statement.**
+
+| Statement | Verdict | Changed? |
+|---|---|---|
+| The exception "a single two-neighbour node takes only even places" | **Known** (Classical): Anick 2016, Theorem 3, from Lemma 2; graceful, any tree | credit confirmed |
+| The parity rule for several two-neighbour nodes (§2 of the A′ proof) | **Known** in graceful form: Lemma 2 | add to the credit |
+| (1), (4) every node, every place, α | **Not found** in this paper | unchanged |
+| (2), (3) the ends of the spine | **Not found** in this paper | unchanged |
+| "Only two exceptions" (ledger rows 279, 281) | **Not found**: the paper names families of impossible pairs and says there are many more, without a list | unchanged |
+
+**Slips found while reading** (details in the transcription): Theorem 4 is printed with a strict inequality for n ≥ 4, and at
+n = 4 both sides are 12; p. 70 gives the vertex set as {1, …, n} for {0, …, n}; p. 66 writes a_j for the leaf counts n_j.
+
+## 12. Barrientos and Minion 2019 (JCMCC 108), read 26 Dec 2026
+
+**Result. No overlap with statements (1) to (4): not found in this paper. One open question of the paper is answered for our class, for every
+node and every path length, by the paper's own Lemma 1 together with place 0 alone; "every place" is not needed for it.** The verdicts of §1 are
+unchanged. C. Barrientos, S. Minion, *New α-Trees and Graceful Unions of α-Graphs and Linear Forests*, J. Combin. Math. Combin. Comput. 108 (2019)
+205–220 (no DOI printed), supplied by the author of this notebook as a scan. The scan is too large for the Drive connector, so it was read from 16
+phone screenshots of its 16 pages, every page as an image, figures and proofs enlarged; all eight figures rebuilt and checked by program. The
+transcription is in the author's "readable" folder as *Barrientos Minion 2019 - New alpha-trees and graceful unions of alpha-graphs and linear
+forests.md* (first reading, AI reader, not compared by a person). **Seen.** This closes the last open part of item 4 of §5.
+
+**(1) Every statement about the label of a particular node.** Size n = number of edges; λ = boundary value (largest label of the small side A).
+
+| Where | What it says | Class | Labels | Kind |
+|---|---|---|---|---|
+| remark, p. 208 | "every α-graph G has, at least, four vertices that can be labeled zero by an α-labeling f; indeed, there exists an α-labeling g such that g(v) = 0 if f(v) ∈ {0, λ, λ + 1, n}" | every α-graph | 0, for the nodes on the first and last place of each side of one given labelling; by complement and reverse | α |
+| Lemma 1, p. 207 (credited to Barrientos, Util. Math. 78, 2009) | "If u_i, v_i ∈ V(G_i) satisfy f_i(u_i) = 0 and f_i(v_i) = λ_i, then the graph G obtained amalgamating v_1 and u_2 is an α-graph" | two α-graphs | hypothesis: one node on 0, one on λ | α |
+| Theorem 3.1, p. 208 | the same, in a chain of s trees: "f_i(u_i) = 0 and f_i(v_i) = λ_i" | α-trees | hypothesis, as Lemma 1 | α |
+| Theorem 3.2, p. 209 | if "the labels λ + 1, λ + 2, ..., λ + κ are assigned to leaves adjacent to the vertex labeled λ", then T_v^{+2} is an α-tree "when v is any of the vertices labeled λ, λ − 1, ..., λ − κ" | a tree with one given α-labelling | hypothesis on a labelling; v is whichever node sits on the last κ + 1 places of side A | α |
+| Proposition 1, p. 211 | "If there exists an α-labeling f of T such that f(v) = λ − 1, then T_v^{+4} is an α-tree" | α-tree of size n ≥ 3 | hypothesis: v on the last place but one of its side | α |
+| Theorem 3.3, pp. 212–213 | the new node w is joined to "the vertices labeled n in T_1 and T_3 and the vertices labeled n/2 in T_2 and T_4" (λ = n/2 − 1) | α-trees of even size with sides n/2 and n/2 + 1 | the last and the first place of the larger side, of whichever node is there | α |
+| proof of Lemma 2, p. 216 | "the α-labeling of P_{n+1} that places the label n on a leaf" | paths | Rosa's zigzag | α |
+| Wu, cited p. 212 | copies of a gracefully labelled G joined to a new node at "the vertex labeled 0" | graceful graphs | 0 | graceful |
+
+T_v^{+r} is two copies of T with the two copies of v joined by a path of r edges. Nowhere does the paper prove that a *given* node can be moved
+to a place; every result takes the node that a labelling happens to put there. The p. 208 remark is the same general fact as in the 2025 paper (§7).
+
+**(2) The open questions of Section 5, p. 219, in full.**
+
+1. "In Theorem 3 we observed that if κ = |A| − 1, then T_v^{+2} is an α-tree for every v ∈ A. Is it possible to extend this result to v ∈ B
+   and/or r ≠ 2?" ("Theorem 3" is the printed Theorem 3.2.)
+2. "In Theorem 5 we analyzed the one-point union (or vertex amalgamation) of four α-trees of size n. Can we go beyond the four copies?"
+   ("Theorem 5" is Theorem 3.3.)
+3. Not a question: a wider version of Theorem 4.1 (H "or any forest obtained by decomposing H into subtrees"), stated without proof.
+
+*What a theorem "every node of T can be given every number its side allows in an α-labelling" does for question 1.*
+
+* **As asked, it does not answer it.** Their hypothesis κ = |A| − 1 means: T has an α-labelling in which the node on λ has |A| − 1 leaves, labelled
+  λ + 1, …, 2λ. That node has at least |A| − 1 neighbours, so in our class (at most 3 edges per node) |A| ≤ 4 and the tree is tiny. The two classes
+  share no tree of the sizes our statements are about. The question for *their* trees stays open.
+* **For any tree T in which a node v can be given 0 in an α-labelling, T_v^{+r} is an α-tree for every r ≥ 0.** Take f with f(v) = 0; its
+  reverse puts v on λ. Lemma 1 glues the copy with v on λ to the end of the path P_{r+1} labelled 0, λ', 1, … (Rosa's zigzag, r edges). The far end
+  of the path is then on the boundary value of the union if r is even, and one above it if r is odd; in the odd case take the complement, which puts
+  it on the boundary value. Lemma 1 again glues it to the second copy at v on 0. For r = 0 use Lemma 1 once. **Status: Conjecture** in the sense
+  of this notebook (a five-line derivation by one writer from the paper's Lemma 1, not refereed). **Observation:** built by program for every
+  α-labelled tree with at most 6 edges, v the node on 0, r = 0, …, 7: 632 cases, all α-labellings of T_v^{+r} (scratch script `bm2019/work/chain.py`).
+  For r = 2 the same follows from the proof of Theorem 3.2 with x = 0, which uses no leaf (211 of 211 α-labelled trees with at most 7 edges).
+* **So for our class** statements (1) and (4) give: for every caterpillar T of the class (n ≥ 14,000, or the two-ahead class from 16 nodes) and
+  **every node v on either side** and every r ≥ 0, T_v^{+r} is an α-tree. This is the conclusion asked for ("v ∈ B and/or r ≠ 2") with no leaf
+  hypothesis, for a different class. It needs **only Corollary 1 (place 0, in α form)**, not the full statement; where place 0 was already known in
+  α form (the four end nodes of any caterpillar, Rosa) it is not new. For v ∈ B the argument is the same after taking the complement of T's labelling.
+* *Where "every place" would be used:* Proposition 1 (v on λ − 1) and Theorem 3.2 with x ≥ 1 (v on λ − x, plus x leaves at the node on λ labelled
+  λ + 1, …, λ + x) ask for places inside the side. Our statements supply v on λ − 1 for every v, so Proposition 1 applies to every node; but it gives
+  T_v^{+4}, which the chain already gives. For Theorem 3.2 with x ≥ 1 our statements are **not enough**: it needs two things at once, v on λ − x
+  *and* the leaves of the node on λ on the next labels, and we place one node at a time. So no new tree comes from "every place" through this
+  paper; only more labellings of the same trees.
+* *Still missing for question 1 as asked:* any node of B, and any r other than 2, for trees with a node of |A| − 1 leaves in which v cannot be
+  given 0. A proof that every node of such a tree can be given 0 in an α-labelling would settle it by the chain above; our statements say
+  nothing about those trees.
+
+*Question 2 (more than four copies):* not answered. Theorem 3.3 attaches each tree at the node on the first or last place of its larger side; with
+our statements that node can be **any node of the larger side** when T is in our class and has even size with sides n/2 and n/2 + 1. That widens
+Theorem 3.3 for four copies. For five or more the obstacle is fitting the blocks of labels together, as in the 2020 paper (§8, question 2).
+
+**(3) Caterpillars.** One sentence, p. 206, about the 2016 paper: "we considered the gracefulness of graphs of the form C_s ∪ G_n, where G_n is any
+caterpillar of size n", and reference [5], given as "preprint". No statement, proof or figure is about caterpillars as a class (the trees of
+Figures 1 to 4 are small examples; the paths of Lemma 2 use the zigzag). Nothing on which node of a caterpillar can get which label.
+
+**(4) Verdict per statement.**
+
+| Statement | Verdict | Why |
+|---|---|---|
+| (1) n ≥ 14,000, every node, every place | **Not found in this paper** | the paper never places a chosen node; it has the general "four vertices that can be labeled zero" only |
+| (2) first spine node on 0 or 1, last on every q ≥ 0.26n − 3 | **Not found in this paper** | no result on two nodes of one tree beyond the pair (0, λ) of one labelling in Lemma 1 |
+| (3) last spine node on every place of its side | **Not found in this paper** | places 0, λ, λ − 1, λ + 1, n appear only as hypotheses |
+| (4) every node, every place, n ≥ 16 with the balance condition | **Not found in this paper** | as (1) |
+
+**Misprints and defects found while reading** (details in the transcription; counts from the scratch scripts `bm2019/work/maths19.py`, `t41.py`).
+The body cites its statements by a second numbering ("Theorem 3", "Theorem 5", "Theorem 8", "Lemma 9" for Theorems 3.2, 3.3, 4.1 and Lemma 2).
+Proof of Theorem 3.2: the middle label "n + 2 + κ" should be n + 2 + λ (as printed 70 of 287 small cases pass, exactly those with κ = λ; corrected,
+287 of 287). Figure 2, fourth drawing: four labels are printed one node away from their place. Lemma 2: the construction gives the label −1 when
+the first component is one edge and there is a second (1,020 of 2,044 small cases); harmless where it is used. Theorem 4.1: the construction in
+the proof is graceful in 234 of 666 small cases, and for two graphs with 6 edges and 6 nodes under no α-labelling of G; whether the statement
+holds for them was not tested. Lemma 1, Theorem 3.1, Proposition 1, Theorem 3.3, Theorem 4.2: 0 failures on 1,089, 3,375, 203, 20,082 and 434
+small cases.
