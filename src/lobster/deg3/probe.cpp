@@ -1,0 +1,5 @@
+// one ending: probe s p q X Yreversed kmin kmax effort tries : which blocks (x beginning of X, y beginning of Y read inward) reach a closing state?
+#include "common.h"
+#include "small_solver.h"
+bool lo(int p,int q,int M){return p>=0&&q>=0&&max(p,q)<=M&&min(p,q)<=4&&!(min(p,q)==0&&max(p,q)<=4);}
+int main(int c,char**v){int s=atoi(v[1]),p=atoi(v[2]),q=atoi(v[3]);string X=v[4],Y=v[5];int k0=atoi(v[6]),k1=atoi(v[7]);long ef=atol(v[8]);int tr=atoi(v[9]),M=c>10?atoi(v[10]):7;mt19937 g(3);for(int k=k0;k<=k1;k++)for(size_t i=1;i<=X.size();i++)for(size_t j=1;j<=Y.size();j++){string x=X.substr(0,i),y=Y.substr(0,j);if(nodes(x)+nodes(y)!=k)continue;int s2=(s+i+j)&1,t=0;string o;for(int a=0;a<=M+1;a++)for(int b=0;b<=M+1;b++){if(!s2&&a==b)continue;if(!((lo(a-1,b,M)&&(s2||a-1!=b))||(lo(a,b-1,M)&&(s2||a!=b-1))))continue;t++;Two F(x,y,s,g);if(F.run(p,q,a,b,ef,tr))o+=" ("+to_string(a)+","+to_string(b)+")";}printf("k=%d %s | %s : %d states tried, met:%s\n",k,x.c_str(),y.c_str(),t,o.c_str());fflush(stdout);}}
