@@ -64,15 +64,24 @@ My words are counted in both reading directions, with p ≤ 2, q ≥ 4.
 
 **Count.** 121,856 pairs in TAILS.md counts words that read the same both ways twice. Different pairs: 119,552.
 
-## 4. Own lead: can the strands read any letters?
+## 4. Own lead: the strands can read any letters
 
-**Not with clean states and blocks of at most 15 nodes, but it gets close.** A clean state has no holes: places 0 to a − 1 and 0 to b − 1 are used, and each strand has one open spine node. The letters 0, 1, 2 come in any order (no 0 0 0), and a block may take any number of them from each strand. Is there a set of clean states that can be kept for ever, whatever letters come? [`anyletters.cpp`](work_lobster_tails_A/anyletters.cpp) starts from all clean states and removes, round by round, those from which some letters lead out of the set:
+**Found: with blocks of at most 16 nodes, 38 states can be kept for ever, whatever letters come.** So the middle of *every* long lobster of class K, not only of a tail, can be built from sum 0 upwards without getting stuck. **Observation** (computer search, one program; tested on samples by separate code; no second reader). It is not a statement about whole lobsters yet: see "Missing".
 
-| nodes per block, at most | 10 | 11 | 12 | 13 | 14 | 15 |
-|---|---|---|---|---|---|---|
-| states left after each round | 0 | 2, 0 | 12, 0 | 9, 0 | 21, 0 | 38, 20, 3, 0 |
+A *clean state* has no holes: places 0 to a − 1 and 0 to b − 1 are used, the sums below a + b − 2 are used, and each strand has one open spine node. It is given by the depths (dL, dR) of the two open nodes below the lowest empty place of their side, and by whether they are on the same side. A block takes at least one letter from each strand and ends in a clean state. The next letters 0, 1, 2 may come in any order without 0 0 0. [`anyletters.cpp`](work_lobster_tails_A/anyletters.cpp) starts from all clean states and removes, round by round, those from which some letters give no block that stays in the set:
 
-(Open nodes at most 5 deep up to 12 nodes per block, 6 deep from 13 on.) Such a set would give the middle of **every** lobster of class K, not only of tails; the two ends would still be needed. **Observation** about a method, one program, no second reader. States with holes were not tried.
+| nodes per block, at most | 10 | 11 | 12 | 13 | 14 | 15 | **16** |
+|---|---|---|---|---|---|---|---|
+| states left after each round | 0 | 2, 0 | 12, 0 | 9, 0 | 21, 0 | 38, 20, 3, 0 | 49, 42, 40, **40** |
+
+The 40 are in [`anyletters_W16.lst`](work_lobster_tails_A/anyletters_W16.lst) (s0 = open nodes on the same side). Two of them, same side with equal depths (2, 2) and (3, 3), would put two nodes on one place; no block ends there, so 38 are real. (Depths at most 5 up to 12 nodes per block, at most 6 from 13 on.)
+
+**Separate test** ([`playtest.py`](work_lobster_tails_A/playtest.py), shares no code): 152 games, four from each real state, against repeated patterns and random words, at least 80 nodes each. Every block was found and written out; all places and all sums of the whole middle were then checked. None failed.
+
+**Missing for a statement about all of class K:**
+1. *Bottom:* from the two ends on places p, q reach one of the 38 states. A finite check.
+2. *Top:* from each state, close every remaining middle of some bounded size. Also finite, but **parity bites here**: if all that remains is 1 1 1 … or 2 0 2 0 …, some states cannot be closed. The set was found without looking at this. One has to choose the state with the parity that fits, or show that both kinds can be kept.
+3. A second program for the set itself.
 
 ## 5. Not checked
 
@@ -93,5 +102,6 @@ ONLY=10020202020202020202020202020202020202001 ./cuts cut 79 79 9
 for n in $(seq 19 46); do ./small $n $n 0 0 4 > s$n.txt; done; for n in $(seq 47 58); do ./small $n $n 11 0 4 > s$n.txt; done
 ./runrest.sh . 19 58 3                          # one pair stays open at 53 and one at 58: again with SEED=21 ./rest, and with ONLY=<word> PQ=p,q ./loops
 D=6 ./loops 59 72 11 4 certm.txt 53 72 1500; cat cert.txt certm.txt > all.txt; LIST=1 ./insert all.txt 59 72 | grep OPEN | ./rest
-./joins 47 62 60 1; ./joins 55 72 40 2; ./anyletters 14 7 4
+./joins 47 62 60 1; ./joins 55 72 40 2; ./anyletters 16 7 4      # the last one: about 25 minutes
+for i in 1 2 3 4; do python3 playtest.py $i 40 80; done
 ```
