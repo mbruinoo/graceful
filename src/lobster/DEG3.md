@@ -18,7 +18,7 @@ Letters: 0 a bare spine node, 1 a spine node with one leaf, 2 with a leg of 2 no
 >
 > The same holds with p, q counted from the top of their sides.
 
-**Status.** Being finished (26 December 2026). At 22, 23 and 24 nodes: **Observation**, from exact tables of every pair. The step for every n ≥ 75 is a complete computer-assisted argument, run by two programs, **not refereed**. Sizes 25 to 74 are being run again: the first run used the 25-node exception as a rest, and accepted some rests too easily (§4). Until that is done Statement D is not claimed. Not Proved in this repository's sense.
+**Status.** A complete computer-assisted argument, **not refereed**: exact tables at 22 to 24 nodes (§7), a base for 25 to 74 nodes (§4), and a step for every n ≥ 75 run by two programs (§2, §5). Not Proved in this repository's sense until two readers have passed it. What a referee should look at first is in §4 and §5.
 
 * **22 is the right start.** At 21 nodes several words miss pairs such as (2, 3) that parity allows (§7).
 * **The exceptions stay alone.** 3 1 3 1 3 1 3 1 3 (28 nodes) and 3 1 3 1 3 1 3 1 3 1 3 (34 nodes) have both pairs of the first exception (direct search). The second was found by a complete search, run once as (2, 3) and once from the top as (14, 13).
@@ -79,7 +79,25 @@ So whether (p, q) is excluded depends on: the first 3 and last 3 letters, the ki
 
 ## 4. The base
 
-22 to 24 nodes: exact tables. 25 to 74 nodes: running again. The first run had two faults, both in how the first program treats a fully read word: it could use 3 1 3 1 0 1 3 1 3 on (2, 3) as a rest, and it counted a state as good when parity allows only a pair outside the statement. Neither touches the step for n ≥ 75, where no word is ever read to the end.
+**Result of the base.** At 22 to 24 nodes the exact tables of all pairs show only the first exception. From 25 to 74 nodes every pair of the statement is possible unless parity excludes it, except {2, 3} for 3 1 3 1 0 1 3 1 3.
+
+For each size n from 25 to 74, [`drive.cpp`](deg3/drive.cpp) reads every word to its end if it must. A pair is closed by a block or a cut whose rest is in the exact tables (at most 24 nodes) or falls under the statement at a smaller size. Sizes are therefore done in order of n, as an induction. What `drive` leaves is searched directly by [`one.cpp`](deg3/one.cpp), in any of four forms (as it is, word reversed, places counted from the top, both), and every labelling found is tested from the definition.
+
+| nodes | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| left by `drive` | 136,631 | 122,474 | 102,647 | 82,003 | 61,793 | 42,905 | 27,971 | 17,079 | 9,977 | 5,330 |
+
+| nodes | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| left by `drive` | 2,882 | 1,394 | 710 | 300 | 151 | 60 | 36 | 12 | 6 | 1 |
+
+At 45 to 74 nodes nothing is left. Of the 614,362 pairs in the table all are labelled but the one exception.
+
+*Rests that are not allowed.* 3 1 3 1 0 1 3 1 3 on (2, 3) or (3, 2) is never used as a rest. A state counts as good only if one of its two pairs belongs to the statement and is not excluded for this word. A first run broke both rules, so all sizes from 26 on were run again. The step was not touched: no word is read to the end there.
+
+*The exact tables* to 24 nodes come from [`pairs.cpp`](pairs.cpp). Up to 23 nodes, every entry "possible" was confirmed by a separate program ([`recheck.cpp`](anyletters/recheck.cpp), and `one` for what that one left: 32,386 entries), with no contradiction. At 24 nodes that check is still running.
+
+*Not checked.* No referee has read this file. The base has one program (`drive`) for the pairs it closes itself; only the pairs in the table above carry a labelling of their own. The entries "possible" of the exact table at 24 nodes are not all confirmed yet. All programs were written by one hand.
 
 ## 5. The second program
 
@@ -156,6 +174,8 @@ Which pairs are missed at small sizes (words with a 3 and no 0 0 0, pairs parity
 
 ## 10. How to run
 
+The certificate of the step is in the scratch store as `deg3/certificate.gz` (`tools/scratch/scratch.py get`); `gunzip` it and start at `second` to check the step alone.
+
 ```sh
 cd src/lobster/deg3
 for f in missed blocks one drive places second barelaw runs; do g++ -O3 -march=native -std=c++17 -pthread -o $f $f.cpp; done
@@ -164,8 +184,8 @@ cd .. && g++ -O2 -pthread -o pairs pairs.cpp && mkdir -p t && DUMP=t/L ./pairs 2
 ./blocks 16 W64.lst b16 4                                                # block table, about 50 min, 386 MB
 touch big; REC=cert B=28 ./drive 0 b16 W64.lst ../t 24 big 4             # the step; run again until "new 0" (big fills with larger blocks)
 ./places 4 < cert > certificate && ./second 4 < certificate              # second program, about 15 min
-for n in $(seq 25 74); do B=28 ./drive $n b16 W64.lst ../t 24 big 4 > n$n; done         # base; lines OPEN go to one
-grep OPEN n26 | ./one 1000000 40 0 4 > s26                               # direct search, every labelling tested
+mkdir -p base; for n in $(seq 25 74); do B=28 ./drive $n b16 W64.lst ../t 24 big 4 > base/n$n; done    # base, 1 to 14 min per size
+python3 settle.py base 25 74                                             # what drive left: labelled by direct search, or impossible
 python3 runs.py 11 300 36 60 > list; ./one 1000000 40 2000000 4 < list > out; python3 runs.py check out      # section 6
 ```
 
