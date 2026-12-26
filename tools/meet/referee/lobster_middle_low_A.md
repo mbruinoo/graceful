@@ -26,6 +26,8 @@ Under review: [`lobster_middle_low.md`](../../../notes/proofs/lobster_middle_low
 
 [`endown.cpp`](work_lobster_middle_low_A/endown.cpp) knows only §6 and Statement T. It finds its own layouts: 2 to 5 pieces, each in its own layer, or the first and last piece together. Small pieces are labelled by its own search and tested from the definition; long ones need 20 nodes (stricter than the text). A letter that no layout used is taken back, so the tree stays small. The arithmetic of every layout is tested once more on random sizes.
 
+*How independent.* The program was written and closing sizes up to R = 6 before I opened any code of the writer. After that I had seen the writer's changes against the two originals and the layout counts, and I made my search faster: letters taken back, a better order, and a sixth reading spot (the end of w, from R = 15 on), which §6 cites from the old proof and the writer also uses. No code, layout or table of the writer went in. The version before that change had closed H to 19 and L to 15 as well.
+
 | | H, R of 0 to 25 nodes | L, R of 1 to 18 nodes |
 |---|---|---|
 | start cases not barred at once | 1,053 | 2,364 |
@@ -46,7 +48,7 @@ The counts differ from the writer's (360,066 and 2,853,874 layouts) because the 
 * **§2, §3.** Every number recomputed. (S2) gives exactly the hypotheses of L: the window exists by C1; b(W) + b(R) ≥ q + 1 is the negation of (S1); later runs lie in light windows or in an end covered by C1. In (S1) a window after i\* has at most b(w_{i\*+1}) ≤ q nodes on side 1, so it is light.
 * **Lemma A.** By brute force ([`lemmaA.cpp`](work_lobster_middle_low_A/lemmaA.cpp)): all 391,906 irregular words of 12 letters, 48,174,370 runs, and every letter strictly between is a 2 on side 0 or a 0 on side 1. The bound 9 is reached: 2 2 0 2 0 2 2 0 1 2 0 2 0 2 2 0, first letter on side 1, p = q = 10.
 * **§4.** Conditions 1 and 2 recomputed; A, B, D are the exact negations of conditions 3 and 4 with b(x) ≤ 1 and a(x) + b(x) ≤ 3.
-* **§5.** The order of the pieces, the nine inequalities, (H) and the case D D′ redone by hand. [`roomown.py`](work_lobster_middle_low_A/roomown.py) adds the five other sums in fractions: all right. A whole-number point with C = 31 satisfies everything (p = q = 31, N₀ = (1, 2), R₀ = (2, 1), y = (21, 10), y′ = (10, 21), e₁ = e₂ = 9), none with C = 32.
+* **§5.** The order of the pieces, the nine inequalities, (H) and the case D D′ redone by hand. [`roomown.py`](work_lobster_middle_low_A/roomown.py) adds the five other sums in fractions: all right. A whole-number point with C = 31 satisfies everything (p = q = 31, N₀ = (1, 2), R₀ = (2, 1), y = (21, 10), y′ = (10, 21), e₁ = e₂ = 9); for C = 32 the sum forbids it.
 * **§1.** [`jumpnum.py`](work_lobster_middle_low_A/jumpnum.py), my own reader of `jump.txt`: 3,463 layouts, 216 readings with 0 0 0, 0 wrong.
 
 ## 4. Trying to break it
