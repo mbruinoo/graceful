@@ -85,6 +85,9 @@ These come from the author's opening brief; treat them as standing.
   the lead while it is alive; workers are told what became of their result.
 * **The public face is the author's.** The README on `main` is to be very short, human-readable, in the author's
   own words and approved by him. Nothing is pushed to `main` and no public-facing summary is written for him.
+* **Verified transcriptions go to the author's Drive without asking.** A second-read ("verified") transcription
+  of a paper or thesis he supplied may be added to his readable folder with no further permission; its note says
+  plainly that the readers are AI models. (Author, 26 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
