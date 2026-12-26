@@ -83,6 +83,9 @@ These come from the author's opening brief; treat them as standing.
   under its literature names, with the hits put in the brief; (3) the brief is committed in `notes/briefs/`.
   Each brief leaves about a fifth of the unit for the worker's own lead; follow-ups go to the session that found
   the lead while it is alive; workers are told what became of their result.
+* **Machine first, then by hand.** Every reader B brief asks: where a computation the proof rests on is small, try to
+  replace it with a written argument, and say which computations remain machine-only. (Agreed with the author,
+  26 Dec 2026, after three such replacements in the lobster proofs.)
 * **The public face is the author's.** The README on `main` is to be very short, human-readable, in the author's
   own words and approved by him. Nothing is pushed to `main` and no public-facing summary is written for him.
 * **Verified transcriptions go to the author's Drive without asking.** A second-read ("verified") transcription
