@@ -6654,3 +6654,45 @@ Prior work. Younso's paper proves the weaker statement (graceful) and does not t
 the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
 Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
+## 44. Graceful trees obtained by joining at a chosen node
+
+**Theorem (Proved; 26 Dec 2026).** Let A be a caterpillar with at most 3 edges at every node from the classes of §42
+(no three two-neighbour spine nodes in a row; at least 14,000 nodes, or at least 16 with the balance condition of
+§42), x any node of A other than its only node with exactly two neighbours (if it has only one), and s the number of
+nodes of A with the colour of x. Join x by one new edge to any node y of any graceful tree B with |B| ≤ 2s. The new
+tree is graceful. If B has an α-labelling in which y's colour has at most s nodes, the new tree has an α-labelling.
+
+**Corollaries (Proved).** The step can be repeated: rows of such caterpillars with equal sides, sizes never
+decreasing, each joined to the one before by any edge, have α-labellings (Theorem 2 (i) of the proof file). If a tree
+has equal sides and every node can be given every number its side allows in an α-labelling, every tree with a perfect
+matching that contracts to it has the same property (Theorem 5). A smallest tree that is not graceful has no edge
+cutting off such a caterpillar with about 3/5 of the nodes.
+
+![a 40-node tree built by joining](figures/new_trees_join.png)
+
+**Method and credit.** The joining rule is Classical (Kotzig 1973, Lemma 5; with B only graceful, Chen, Lu and Yeh
+1997, Theorem 1). Doubling is Broersma and Hoede 1999; that it keeps α-labellings is Luiz 2018 (Theorem 4.13), and
+Theorem 5 is a short corollary of Luiz (pp. 67–68). Added here: the supply of places. §42 says a chosen node can
+take the number the rule asks for.
+
+**Prior work.** Not found in Lapierre and McGuinness 2015, Barrientos and Minion 2019, or Broersma and Hoede 1999,
+as read (the nearest statement read: Shan and Zhong 2026, Theorem 2, a path joined by its end). Unread: Luiz, Campos
+and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching"; Sethuraman and Murugan 2016.
+
+Proof: [`notes/proofs/new_trees_B_26dec.md`](notes/proofs/new_trees_B_26dec.md) (reader B; check in
+`notes/proofs/check_new_trees/`); first writer
+[`notes/new_trees_from_placement_26dec.md`](notes/new_trees_from_placement_26dec.md); referee
+[`new_trees_A.md`](tools/meet/referee/new_trees_A.md) (112,730 (node, place) requests on all such caterpillars of 16
+and 17 nodes and samples at 18 and 24, each joined at |B| = 2s, 2s + 1 and in α form, 0 wrong). No step of the proof
+file is machine-only; the theorems of §42 it cites are computer-assisted. Ledger rows 310 to 312, 322, 323.
+
+**Conjecture** (full proofs in the same file, read by reader B only; at a referee): rows may shrink when a piece
+hangs by both spine ends (Theorem 2 (ii)); a lobster of §43.1 with at least 19 nodes may stand between a caterpillar
+and a graceful tree much smaller than itself (Theorem 3); lobsters hung by a spine end, with an exact table of
+exceptions (Theorem 4); a lobster between an α-labelled tree and a graceful tree by §43.2 (Theorem 6).
+
+**Fails** at 15 nodes (complete search, one program): "every node of every tree can get a number at distance 0 or 1
+from an end of the line in some graceful labelling". A node joined to the centres of two stars with 9 and 3 leaves
+needs distance 2. **Observation**: it holds for all trees on n ≤ 14 nodes (53 of 72,139 (tree, node) pairs need
+distance 1).
+
