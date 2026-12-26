@@ -4,13 +4,37 @@
 
 ## Verdict
 
-1. **The claim stands, by our own table; his table was not seen.** From the paper's definitions I built a table of the same kind (blocks of at most 6 spine nodes, the same four ports). Every row passes a separate test, and two different closure programs say it serves every word. So every lobster with at most 3 edges per node is graceful. No gap, and no smallest uncovered lobster.
+1. **The claim stands, by our own table and, since the evening of 26 December, by his own** (section "Added" below). From the paper's definitions I built a table of the same kind (blocks of at most 6 spine nodes, the same four ports). Every row passes a separate test, and two different closure programs say it serves every word. So every lobster with at most 3 edges per node is graceful. No gap, and no smallest uncovered lobster.
 2. **Blocks of 6 spine nodes are necessary.** The paper leaves open whether 3, 4 or 5 could do. They cannot: no table with blocks of at most 5 and these ports serves `LCLC000PCL`.
 3. **More comes out of the same method (own lead): α.** Every lobster with at most 3 edges per node has an α-labelling, except five trees (8, 9, 10, 10 and 12 nodes) and one family, `0P0P…P0` with an odd number of P (7, 15, 23, 31, … nodes). Bare runs of any length are included.
 
 **Status.** Computer-assisted, one session, **not refereed**: not Proved in this repository's sense. Item 3 is a **Conjecture** here until referee A and reader B have passed it.
 
-## What was and was not seen
+## Added 26 December 2026, evening: his own table and Lean files
+
+**Verdict on his table: right in every row, and it closes.** So his claim, that every lobster with at most 3 edges per node is graceful, stands on his own certificate too, checked here by programs that are not his. (One session, not refereed.)
+
+`zenodo.org` is now open here. The record [10.5281/zenodo.23932907](https://doi.org/10.5281/zenodo.23932907) (3 Nov 2026) holds one archive: the table and ten Lean files. Nothing from it is committed.
+
+| Check, by [`check.py`](work_younso_table/check.py) after [`convert.py`](work_younso_table/convert.py) | Result |
+|---|---|
+| Table file | 250,177 bytes; SHA-256 as printed in the paper |
+| Rows | 6,104 (486 + 6 start, 5,574 + 38 extension), as in the paper; no (word, source, destination) twice |
+| Rows wrong, tested from the definition | **0** |
+| His rows among those my own search had found (111,902) | all 6,104 |
+| Closure, records / prefix subsets | **every word served**; 278,215 / 175,472 states, exactly the paper's two numbers |
+| Rows of length at most 1, 2, 3, 4, 5 only | first words not served `0C0`, `0CL`, `LLLP0`, `00C0LC0`, `LLCL0CL`, as in the paper |
+| Whole trees built from his rows and tested | all 21,844 words of 1 to 7 letters and 3,027 longer ones, to 2,202 nodes; 0 wrong |
+
+**The Lean files, read in full, not compiled.** A build was prepared but was not permitted in this session. So "it compiles" and the printed list of axioms are the author's word.
+
+* *Stated:* `every_subcubic_lobster_is_graceful`, for a finite simple graph that is a tree, has largest degree at most 3, and has a simple path within distance 2 of every node. Conclusion: a bijection from the nodes to 0, …, n−1 and a bijection from the edges to 0, …, n−2 whose value plus one is the difference of the two labels. That is the right statement, with no extra hypothesis.
+* *Argued in Lean, without compiled evaluation in the step itself:* the ring lemma for every size; turning the labels round; the last cap at port 0; that the last 5 letters and 6 port sets are enough; from any such lobster to a word, by a longest path of the wanted kind; carrying the labels back to the graph.
+* *By compiled evaluation (`native_decide`), three places:* `rows_checked` (6,104 rows pass the row test), `concrete_check` (the 278,215 states are closed and every step is accepted), `certifiedGeometry` (the rows, decoded as labelled pieces of the tree, are what the ring lemma needs). For these the Lean compiler must be trusted as well as the kernel. They are the finite facts `check.py` confirms separately, the third one through the row test and the whole trees built.
+* *Not found:* `sorry`, a declared axiom, or a replaced implementation (searched by name and read).
+* Not in the archive: his Python and JavaScript verifiers. The Lean README places them in a separate supplement. Not seen.
+
+## What was and was not seen (first pass, before Zenodo was open)
 
 | Item | Seen? |
 |---|---|
@@ -20,7 +44,7 @@
 | Public repository | none found in two searches |
 | [MathWorld](https://mathworld.wolfram.com/BermondsLobsterConjecture.html) | search extract only. It says the Lean certificate uses compiled evaluation for three finite checks, so Lean's kernel alone does not check those |
 
-So I cannot say whether *his* 6,104 rows are right. The paper prints the table's SHA-256, so anyone with the file can run `check.py` on it after converting the format.
+At that point I could not say whether *his* 6,104 rows are right (now settled, above). The paper prints the table's SHA-256, so anyone with the file can run `check.py` on it after converting the format.
 
 ## His lemma and certificate, in our words
 
@@ -100,7 +124,7 @@ These have none.
 
 ## Suggested wording for our pages
 
-"That every lobster with at most 3 edges per node is graceful was claimed by Younso (2611.01156v1, not peer reviewed). His table was not seen; a table rebuilt here from his definitions closes (one session, not refereed)."
+"That every lobster with at most 3 edges per node is graceful is Younso's (2611.01156v1, not peer reviewed). His table of 6,104 blocks was checked here with separate programs: every row is right and the table closes. His Lean files were read, not compiled."
 
 ## Run it
 
@@ -110,6 +134,7 @@ g++ -O2 -fopenmp -o gen gen.cpp && g++ -O2 -fopenmp -o genlist genlist.cpp
 ./gen 6 300000 > t6.txt                    # 1.5 min on 4 cores
 python3 check.py t6.txt 6                  # 1.5 min
 python3 encode.py 15
+python3 -I convert.py subcubic_lobster_rules.json > his.txt && python3 check.py his.txt 6   # his table, from Zenodo; 1 min
 g++ -O2 -fopenmp -w -o none5 none5.cpp && ./none5 LCLC000PCL 5
 ./gen 6 100000 1 alpha > ta.txt
 python3 -c "import itertools;[print(''.join(w)) for m in (7,8,9) for w in itertools.product('0P',repeat=m)]" > zp.txt
