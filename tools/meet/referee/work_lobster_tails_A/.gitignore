@@ -7,4 +7,5 @@ joins
 forced
 any
 anyletters
+__pycache__
 *.txt
