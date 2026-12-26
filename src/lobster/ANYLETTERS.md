@@ -75,7 +75,7 @@ The larger blocks for parity are listed with their places in [`larger_parity.lst
 | 34 | 86,079,461 | 156 | 1,612 | 0 |
 | 35 | 149,321,296 | 106 | 2,828 | 0 |
 | 36 | 259,026,360 | 114 | 4,915 | 0 |
-| 37 | running | | | |
+| 37 | 449,330,785 | 249 | 8,473 | 0 |
 
 ## 5. Checks by separate programs
 
