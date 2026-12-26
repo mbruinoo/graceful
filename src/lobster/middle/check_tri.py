@@ -141,4 +141,4 @@ def main():
     if mode == "need":
         for x in sorted(ask): print(*x)
     print(dict(H), "explicit pieces", len(ask), "of them longer than 25 nodes", sum(info(x[0])[0] > 25 for x in ask), "BAD", bad, file=sys.stderr if mode == "need" else sys.stdout)
-main()
+if __name__ == "__main__": main()

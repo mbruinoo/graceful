@@ -27,7 +27,8 @@ static bool closed(const Job&J,const Z&z,bool wide=false){string w;vector<array<
 if(mode=='S'){p=W.c(0,is,js)-2;q=p+1;}else{p=W.c(0,is,js)-J.al;q=W.c(1,is,js)-J.be;}
  if(mode=='A'){int gi=z[ZF].size();auto&a=J.sc.g0;auto&r=J.sc.g2;if(!anyw&&(!(a[0]<=p||a[1]>q)||!(r[1]<=q||r[0]>p))){printf("scenario has a cut\n");exit(1);}}
  if(mode=='A'){if(Q.form(0,false,p,q))return true;}else for(int k=0;k<4;k++)if(Q.form(k,true,p,q)||Q.form(k,false,p,q)){if(getenv("HOW")){lock_guard<mutex> l(hm);how[Q.form(k,true,p,q)?k:4+k]++;}return true;}
- if(mode=='A'){if(Q.gform(0,XM,p,q)||Q.five(Q.F,p,q,XM)||Q.fiveb(Q.F,p,q,3,8))return true;if(!wide)return false;
+ if(mode=='A'){static const bool only4=getenv("ONLY4")!=0;if(only4)return XM>0&&Q.gform(0,XM,p,q);
+  if(Q.gform(0,XM,p,q)||Q.five(Q.F,p,q,XM)||Q.fiveb(Q.F,p,q,3,8))return true;if(!wide)return false;
   // a stuck leaf: every order of up to WIDE pieces
   for(int r=3;r<=atoi(getenv("WIDE"));r++){Reach X(Q.F,p,q);if(X.run(r)){lock_guard<mutex> l(hm);printf("  wide %d: %s\n",r,show(Q.F,X.g).c_str());fflush(stdout);return true;}}
   return false;}
@@ -40,7 +41,7 @@ static void dfs(const Job&J,const Z&z,int rd,long&lv,bool&bad,string&ex){if(bad)
  for(char c='0';c<'3';c++){Z y=z;y[b]+=c;string a=(mode=='A'?rev(y[ZI0]):J.L)+y[ZI],d=rev(y[ZJ1])+y[ZJ2];if(a.find("000")!=string::npos||d.find("000")!=string::npos||y[ZF].find("000")!=string::npos||y[ZK].find("000")!=string::npos)continue;dfs(J,y,rd+1,lv,bad,ex);}}
 int main(int c,char**v){loadtabs(v[1]);mode=v[2][0];if(mode=='C'){mode='A';anyw=true;}K=atoi(v[3]);MX=atoi(v[4]);int l0=c>5?atoi(v[5]):0,l1=c>6?atoi(v[6]):0;vector<Job> js;vector<string> Ls;
  if(mode=='B'){if(l0==0)Ls.push_back("");for(int n=max(1,l0);n<=l1;n++)for(auto&kv:TAB[n]){string w;for(int i=(63-__builtin_clzll(kv.first))/2-1;i>=0;i--)w+=char('0'+(kv.first>>(2*i)&3));if(w.find("000")==string::npos)Ls.push_back(w);}}else Ls.push_back("");
- vector<Scen> sc;if(mode!='A')sc={{{0,0},{170,150},{400,430},"L short"}};
+ vector<Scen> sc;if(mode!='A')sc={{{0,0},{170,150},{400,430},"L short"}};if(getenv("SG")){int x[4];sscanf(getenv("SG"),"%d,%d,%d,%d",x,x+1,x+2,x+3);sc={{{0,0},{x[0],x[1]},{x[2],x[3]},"sizes given"}};} // sizes of the two gaps
  else{ // left gap, window, right gap.  form 1 (left small): only one of b_W>=a_L, a_W>=b_L is given; form 0 (right small) likewise; ties: b_L = a_R + t
   // scenario a: only a_W >= b_R + slack is given (b_W < a_R);  scenario b: only b_W >= a_R + slack (a_W < b_R).  In both no cut exists: a_L <= p or b_L > q, and b_R <= q or a_R > p (guarded in closed()).
   int sl=getenv("SLACK")?atoi(getenv("SLACK")):25;array<int,2> Wa={30+sl,35},Ra={60,30},Wb={40,45+sl},Rb={45,37+sl};

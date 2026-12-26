@@ -12,7 +12,7 @@ static void rec(const Job&J,Z&z,int step){ if(closed(J,z))return;
  static vector<int> seq;static once_flag of;call_once(of,[]{int m[6]={3,D0,D1,D2,D3,3};int h[6]={0,0,0,1,0,0};bool any=true;while(any){any=false;for(int x:{ZI,ZJ2,ZJ1,ZF,ZK,ZI0})if(h[x]<m[x]){h[x]++;seq.push_back(x);any=true;}}});
  if(step==(int)seq.size()){lock_guard<mutex> l(sm);S.insert({J.sI,J.sl,J.al,J.be,z[ZI0],z[ZI],z[ZJ1],z[ZJ2]});return;}
  int b=seq[step];for(char c='0';c<'3';c++){z[b]+=c;string a=rev(z[ZI0])+z[ZI],d=rev(z[ZJ1])+z[ZJ2];if(a.find("000")==string::npos&&d.find("000")==string::npos&&z[ZF].find("000")==string::npos&&z[ZK].find("000")==string::npos)rec(J,z,step+1);z[b].pop_back();}}
-int main(int c,char**v){loadtabs(v[1]);D0=atoi(v[2]);D1=atoi(v[3]);D2=atoi(v[4]);D3=atoi(v[5]);int bhi=atoi(v[6]);BLO=atoi(v[7]);XM=3;mode='A';anyw=true;K=0;int sl=25,g=30+sl;Scen sc={{330,300},{g+20,g+20},{40,40},"both"};
+int main(int c,char**v){loadtabs(v[1]);D0=atoi(v[2]);D1=atoi(v[3]);D2=atoi(v[4]);D3=atoi(v[5]);int bhi=atoi(v[6]);BLO=atoi(v[7]);XM=getenv("XM")?atoi(getenv("XM")):3;mode='A';anyw=true;K=0;int sl=25,g=30+sl;Scen sc={{330,300},{g+20,g+20},{40,40},"both"};
  if(c>8&&v[8][0]=='a')sc={{330,300},{30+sl,35},{60,30},"a"};if(c>8&&v[8][0]=='b')sc={{330,300},{40,45+sl},{45,37+sl},"b"};
  if(getenv("SIZES")){int x[6];sscanf(getenv("SIZES"),"%d,%d,%d,%d,%d,%d",x,x+1,x+2,x+3,x+4,x+5);sc={{x[0],x[1]},{x[2],x[3]},{x[4],x[5]},"given sizes"};} // gap sizes: N, M, y (nodes on side 0, side 1)
  vector<Job> js;for(int sI=0;sI<2;sI++)for(int l=0;l<2;l++)for(int al=1;al<=2;al++)for(int be=BLO;be<=bhi;be++)js.push_back({"",sI,l,al,be,sc});

@@ -2,7 +2,7 @@
 
 **Found.** [Statement T](proofs/lobster_anyletters_26dec.md) (**Proved**, computer-assisted; README §43.1) puts the two ends of the spine on chosen places only when one of them is within 4 of an extreme. Cutting the lobster into a few pieces, asking T for each piece and stacking the pieces reaches places in the middle, at every size:
 
-1. **One cut** settles most middle pairs, by a short argument (§2). If both ends are on the same side, at least 17 places from the extremes and at least 4 apart, one cut always works.
+1. **One cut** settles most middle pairs, by a short argument (§2). If both ends are on the same side, at least 26 places from the extremes and at least 2 apart, one cut always works (pieces not parity-type).
 2. **Four or five pieces** settle nearly all the rest. The **slide statement** (§3) says: three good windows in a row are enough. The only exception is a window sliding along 2 0 2 0 … at both its ends.
 3. **What is left** (§5) is a thin class. Of the large mixed words tried (2,000 nodes), 94.5% of the pairs have a cut, and 99.3% of the others have three good windows. The rest seen are mostly words of one constant slope.
 4. **Finiteness** (§6): the catalogue is finite exactly when every endless ending has a block. That explains why it closes, and why it cannot close once long bare runs are allowed.
@@ -10,6 +10,8 @@
 **Status.** §2 and §3: argued here, not refereed: **Conjecture** (§3 is computer-assisted, one program). §4: **Observation**; its first row has a second program. §6: argued, not refereed, except where said. The full middle (every pair) is **not** settled.
 
 ![one lobster in four pieces, stacked](../figures/lobster_middle_stack.png)
+
+**Newer and stronger: [`MIDDLE.md`](../src/lobster/middle/MIDDLE.md).** It replaces §2 and §3 below. The cut statement now needs 25 nodes per piece (the 19 below was too small a bound for the parity remark), the corollary holds for ends 2 or more apart, and the slide statement has become a four-piece statement argued by hand. Together they aim at every middle pair of every lobster of this kind whose spine has no regular stretch of 6 nodes.
 
 Brief: [`2026-12-26_lobster_middle_and_finiteness.md`](briefs/2026-12-26_lobster_middle_and_finiteness.md). Programs: [`src/lobster/middle/`](../src/lobster/middle/).
 
@@ -33,7 +35,7 @@ Brief: [`2026-12-26_lobster_middle_and_finiteness.md`](briefs/2026-12-26_lobster
 
 ## 2. One cut
 
-> **Cut statement.** Let w = x y, neither piece parity-type, each with at least 19 nodes. If a(x) ≥ p + 2 and b(x) ≤ q − 1 (for q on side 1; for q on side 0 read a(x) ≤ q − 1), then w has an α-labelling with its spine ends on p and q.
+> **Cut statement.** Let w = x y, neither piece parity-type, each with at least 25 nodes. If a(x) ≥ p + 2 and b(x) ≤ q − 1 (for q on side 1; for q on side 0 read a(x) ≤ q − 1), then w has an α-labelling with its spine ends on p and q.
 
 *Argument.* Put x outside and y inside. The one free sum is |x| − 1. The cut edge has it exactly when the depth of its end in x equals the place of its end in y; call this d. So we need two labellings:
 
@@ -44,7 +46,7 @@ For d in 1 … 4 both have one end within 4 of an extreme and none on 0, so T gi
 
 The mirror images count too: read the word backwards, or count places from the inside.
 
-**Same side.** If q ≥ p + 4, the numbers p + 2 … q − 1 contain two neighbours. The count a grows by at most 2 per letter, so some x has a(x) among them. With p and q at least 17 from both extremes both pieces have 19 nodes. So every such pair is met when neither piece is parity-type. For the closest case, q = p + 1, the finite check of §3 (mode S) closes in 5,280 branches, none open; differences 2 and 3 were only tested on samples (§4).
+**Same side.** If q ≥ p + 4, the numbers p + 2 … q − 1 contain two neighbours. The count a grows by at most 2 per letter, so some x has a(x) among them. With p and q at least 26 from both extremes both pieces have 25 nodes. So every such pair is met when neither piece is parity-type. For the closest case, q = p + 1, the finite check of §3 (mode S) closes in 5,280 branches, none open; differences 2 and 3 were only tested on samples (§4).
 
 **Opposite sides.** The cuts miss a lens-shaped set of pairs, wide when the word is lopsided.
 
