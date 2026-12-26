@@ -16,17 +16,17 @@ inline bool inT(int p,int q){return min(p,q)<=4&&!(min(p,q)==0&&max(p,q)<=4);}
 inline bool low(int p,int q){return p>=0&&q>=0&&max(p,q)<=5&&inT(p,q);}
 inline bool closes(int s2,int a,int b){return (low(a-1,b)&&(s2||a-1!=b))||(low(a,b-1)&&(s2||a!=b-1));}
 typedef unsigned u32;
-struct Ex{u32 off;unsigned char A,B,G[2],n;P cut[2];bool c=false;};
+struct Ex{u32 off;unsigned char A,B,G[2],n;P cut[2],cut8[2];};
 unordered_map<u64,Ex> E;vector<u32> raw;                         // exact tables: raw[off+p] bit q, both places from the bottom
 const Ex*ex_(u64 z){auto it=E.find(z);return it==E.end()?0:&it->second;}
 inline void sides(const string&w,int s0,int g[2]){for(size_t i=0;i<w.size();i++){int c=(s0+i)&1,l=w[i]-'0';g[c]+=l<2?1:l;g[1-c]+=l>0;}} // letter 3: spine and two leaves on c
 // ---- parity of a bound word by its class
-struct R{u64 ex[6];unsigned top;u64 st;bool any;};               // ex[d] bit r: (d,r) excluded; top bit d: (d, top place) excluded; st: states with an allowed pair of T
+struct R{u64 ex[8];unsigned top;u64 st;bool any;};               // ex[d] bit r: (d,r) excluded; top bit d: (d, top place) excluded; st: states with an allowed pair of T
 shared_mutex rm;unordered_map<u32,R> RM;
 string fillers[2][2][4][4];                                     // long middles: kind 0 ({1,3}), letters mod 2, nodes per side mod 4 (side of the first letter first)
 string altf(char f,int L){string m;for(int i=0;i<L;i++)m+=(i&1)?char('0'+'2'-f):f;return m;}
 int kindof(const string&m,int L){if(L<6)abort();bool o=true,a=true;for(int i=3;i<L-3;i++){char c=m[i];if(c=='0'||c=='2')o=false;else a=false;if(i>3&&m[i-1]==c)a=false;}return (o?1:0)|(a?2:0);}
-R calc(const string&M){R r;Tree X(M);int sd=(M.size()-1)&1;r.top=0;r.st=0;r.any=false;for(int d=0;d<6;d++){r.ex[d]=0;for(int q=0;q<QN;q++)if((sd||d!=q)&&excluded(X,d,q))r.ex[d]|=1ull<<q;if(excluded(X,d,X.S[sd]-1))r.top|=1u<<d;if(d<5||1){for(int q=0;q<QN;q++)if(inT(d,q)&&(sd||d!=q)&&(r.ex[d]>>q&1))r.any=true;if(r.top>>d&1)r.any=true;}}
+R calc(const string&M){R r;Tree X(M);int sd=(M.size()-1)&1;r.top=0;r.st=0;r.any=false;for(int d=0;d<8;d++){r.ex[d]=0;for(int q=0;q<QN;q++)if((sd||d!=q)&&excluded(X,d,q))r.ex[d]|=1ull<<q;if(excluded(X,d,X.S[sd]-1))r.top|=1u<<d;{for(int q=0;q<QN;q++)if(inT(d,q)&&(sd||d!=q)&&(r.ex[d]>>q&1))r.any=true;if(r.top>>d&1)r.any=true;}}
  for(size_t i=0;i<T.W.size();i++)if(T.W[i][0]==sd){int a=T.W[i][1],b=T.W[i][2];if((low(a-1,b)&&(sd||a-1!=b)&&!(r.ex[a-1]>>b&1))||(low(a,b-1)&&(sd||a!=b-1)&&!(r.ex[a]>>(b-1)&1)))r.st|=1ull<<i;}return r;}
 const R*rest(const string&M){ // 0: cannot be bound
  int L=M.size(),k=kindof(M,L);if(!k)return 0;int g[2]={0,0};sides(M,0,g);u32 key=0;for(int i=0;i<3;i++)key=key<<2|(M[i]-'0');for(int i=L-3;i<L;i++)key=key<<2|(M[i]-'0');
@@ -53,14 +53,14 @@ struct Run{int s,n;mt19937 g;string X,Y;vector<int> xi,yi;vector<int> xn,yn;vect
  bool sure(const Tool&t){int k=xn[t.i]+yn[t.j],m=n?n-k:1000;if(m<19)return false;if(m<START&&mayx(m,X,t.i,Y,t.j))return false;return !mayb(X,t.i,Y,t.j);}
  // is (p,q) closed by tool t when the rest is M (bound shape or not)?
  bool serves(const Tool&t,int p,int q,bool top,const R*r){if(t.t==0){u64 z=t.e[p*J+q];return z&(r?r->st:In[(s+t.i+t.j)&1]);}if(t.t==2){for(auto&b:t.b)if(b.p==p&&b.q==q){int sd=b.s2;for(int h=0;h<2;h++){int a=b.a-!h,c=b.b-h;if(low(a,c)&&(sd||a!=c)&&!(r&&(r->ex[a]>>c&1)))return true;}}return false;}
-  const Ex&x=*t.x;int z=q-x.G[s];u32 w=raw[x.off+p];int sd=(s+t.i)&1;for(int d=0;d<6&&d<x.B;d++)if((w>>(x.B-1-d)&1)&&z>=0&&inT(d,z)&&(sd||d!=z)&&!(r&&(top?(r->top>>d&1):(r->ex[d]>>z&1))))return true;return false;}
+  const Ex&x=*t.x;int z=q-x.G[s];u32 w=raw[x.off+p];int sd=(s+t.i)&1;for(int d=0;d<8&&d<x.B;d++)if((w>>(x.B-1-d)&1)&&z>=0&&inT(d,z)&&(sd||d!=z)&&!(r&&(top?(r->top>>d&1):(r->ex[d]>>z&1))))return true;return false;}
  void classes(P&pp){vector<int> mt;P c;for(size_t i=0;i<pend.size();i++){auto&t=pend[i];if((pend[i].m&pp).none())continue;int m=n?n-xn[t.i]-yn[t.j]:1000;if(m<START||(int)X.size()-t.i<3||(int)Y.size()-t.j<3)continue;mt.push_back(i);c|=t.m;}c&=pp;if(c.none())return;string rY(Y.rbegin(),Y.rend());int par=(s+1+X.size()+Y.size())&1;
-  for(auto&md:mids[par]){if(c.none())return;string W=X+md.m+rY;if(W.find("000")!=string::npos&&md.k==2)continue;const R*w=rest(W);int g[2]={0,0};sides(W,0,g);vector<const R*> rs;for(int i:mt)rs.push_back(rest(W.substr(pend[i].i,W.size()-pend[i].i-pend[i].j)));
-   for(size_t z=c._Find_first();z<c.size();z=c._Find_next(z)){int p=z/QN,q=z%QN;for(int top=0;top<2;top++){if(top&&((!n&&q>=30)?((g[s]-1-q)&1):((g[s]-1-q)&3)))continue;if(top&&q<5)continue;if(w&&(top?(w->top>>p&1):(w->ex[p]>>q&1)))continue;bool ok=false;for(size_t i=0;i<mt.size()&&!ok;i++)if(pend[mt[i]].m[z]&&(!rs[i]||serves(pend[mt[i]],p,q,top,rs[i])))ok=true;if(!ok){c[z]=0;break;}}}}
+  for(auto&md:mids[par]){if(c.none())return;string W=X+md.m+rY;int gm[2]={0,0},gw[2]={0,0};sides(W,0,gw);sides(md.m,X.size()&1,gm);int rd=gw[s]-gm[s];if(W.find("000")!=string::npos&&md.k==2)continue;const R*w=rest(W);int g[2]={0,0};sides(W,0,g);vector<const R*> rs;for(int i:mt)rs.push_back(rest(W.substr(pend[i].i,W.size()-pend[i].i-pend[i].j)));
+   for(size_t z=c._Find_first();z<c.size();z=c._Find_next(z)){int p=z/QN,q=z%QN;for(int top=0;top<2;top++){if(top&&((!n&&q>=30)?((g[s]-1-q)&1):((g[s]-1-q)&3)))continue;if(top&&q<5)continue;if(top&&(n||q<30)&&rd>q+1)continue; /* more nodes read on that side than q + 1: q is not the top place */if(w&&(top?(w->top>>p&1):(w->ex[p]>>q&1)))continue;bool ok=false;for(size_t i=0;i<mt.size()&&!ok;i++)if(pend[mt[i]].m[z]&&(!rs[i]||serves(pend[mt[i]],p,q,top,rs[i])))ok=true;if(!ok){c[z]=0;break;}}}}
   pp&=~c;}
  bool addbig(int i,int j,P&pp){Key k{Tabs::code(X.substr(0,i)),Tabs::code(Y.substr(0,j))};Tool t;t.t=2;t.i=i;t.j=j;t.e=0;t.x=0;{shared_lock<shared_mutex> l(bm);auto it=big.find(k);if(it==big.end())return false;for(auto&b:it->second)if(b.s2==((s+i+j)&1)&&b.p<5&&pp[ix(b.p,b.q)]&&closes(b.s2,b.a,b.b)){t.b.push_back(b);t.m[ix(b.p,b.q)]=1;}}if(t.b.empty())return false;add(t,pp);return true;}
  void add(Tool&t,P&pp){t.m&=pp;if(t.m.none())return;if(sure(t))pp&=~t.m;else pend.push_back(t);}
- void fresh(bool left,P&pp){int i=X.size(),j=Y.size();if(left){int z=xi.back();if(xn[i]<=22&&i&&(!n||n-xn[i]>=19)){const Ex*x=ex_(Tabs::code(X));if(x){Tool t;t.t=1;t.i=i;t.j=0;t.e=0;t.x=x;t.m=x->cut[s];add(t,pp);}}}
+ void fresh(bool left,P&pp){int i=X.size(),j=Y.size();if(left){int z=xi.back();if(xn[i]<=22&&i&&(!n||n-xn[i]>=19)){const Ex*x=ex_(Tabs::code(X));if(x){Tool t;t.t=1;t.i=i;t.j=0;t.e=0;t.x=x;t.m=x->cut[s];if(!n||n-xn[i]>=23)t.m|=x->cut8[s]; /* from 23 nodes on each side has 8 nodes or more */add(t,pp);}}}
   for(int o=1;o<=(left?j:i);o++){int a=left?i:o,b=left?o:j,k=xn[a]+yn[b];if(n&&n-k<19)break;if(k<=KW){if(xi[a]<0||yi[b]<0)continue;int h=T.at[(size_t)xi[a]*T.N+yi[b]];if(h<0)continue;Tool t;t.t=0;t.i=a;t.j=b;t.e=T.R[h+s].data();t.x=0;t.m=HM[h+s];add(t,pp);}else if(k<=B)addbig(a,b,pp);if(pp.none())return;}}
  static vector<P> HM;
  bool store(const string&x,const string&y,int p,int q,int a,int b,const vector<int>&pl){int s2=(s+x.size()+y.size())&1;Big z{p,q,a,b,s2,""};for(int v:pl)z.pl+=" "+to_string(v);unique_lock<shared_mutex> l(bm);big[{Tabs::code(x),Tabs::code(y)}].push_back(z);nbig++;return true;}
@@ -101,7 +101,7 @@ int main(int c,char**v){int n=atoi(v[1]);KW=getenv("KW")?atoi(getenv("KW")):16;T
  for(size_t i=0;i<T.W.size();i++)if(closes(T.W[i][0],T.W[i][1],T.W[i][2]))In[T.W[i][0]]|=1ull<<i;
  T.exact(v[4],1,T0);
  for(int m=1;m<=T0;m++){ifstream f(string(v[4])+"/L"+to_string(m),ios::binary);if(!f)abort();u64 z;int A;vector<u32> r;while(f.read((char*)&z,8)){f.read((char*)&A,4);r.resize(A);f.read((char*)r.data(),4*A);string w;int L=(63-__builtin_clzll(z))/2;for(int i=L-1;i>=0;i--)w+=char('0'+(z>>(2*i)&3));int g[2]={0,0};sides(w,0,g);if(g[0]!=A)abort();Ex x;x.off=raw.size();x.n=m;x.A=A;x.B=g[(L-1)&1];x.G[0]=g[0];x.G[1]=g[1];raw.insert(raw.end(),r.begin(),r.end());while(r.size()<5){raw.push_back(0);r.push_back(0);}
-   if(m<=22)for(int s=0;s<2;s++){int sd=(s+L)&1;for(int p=0;p<5&&p<A;p++)for(int q=1;q<QN;q++){int t=q-x.G[s];if(t<0||(!s&&p==q))continue;for(int d=0;d<6&&d<x.B;d++)if((r[p]>>(x.B-1-d)&1)&&inT(d,t)&&(sd||d!=t)){x.cut[s][ix(p,q)]=1;break;}}}
+   if(m<=22)for(int s=0;s<2;s++){int sd=(s+L)&1;for(int p=0;p<5&&p<A;p++)for(int q=1;q<QN;q++){int t=q-x.G[s];if(t<0||(!s&&p==q))continue;for(int d=0;d<8&&d<x.B;d++)if((r[p]>>(x.B-1-d)&1)&&inT(d,t)&&(sd||d!=t)){(d<6?x.cut:x.cut8)[s][ix(p,q)]=1;if(d<6)break;}}}
    if(m>=19&&m<START){bool bad=false;int sd=(L-1)&1;Tree X(w);for(int p=0;p<A&&!bad;p++)for(int q=0;q<x.B&&!bad;q++)if(inT(p,q)&&(sd||p!=q)&&!(r[p]>>q&1)&&!excluded(X,p,q))bad=true;for(int p=0;p<6;p++)for(int q=0;q<6;q++)if(low(p,q)&&(sd||p!=q)&&(p>=A||q>=x.B))bad=true;if(bad){xcount[to_string(m)]++;string y(w.rbegin(),w.rend());for(int i=0;i<=min(L,7);i++)for(int j=0;j<=min(L,7);j++)XC[m].insert(cc(w.data(),i)<<20|cc(y.data(),j));}}
    E[z]=x;}}
  fprintf(stderr,"words with an exception:");for(auto&k:xcount)fprintf(stderr," %s:%d",k.first.c_str(),k.second);fprintf(stderr,"\n");setup();

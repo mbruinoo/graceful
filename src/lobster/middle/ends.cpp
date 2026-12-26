@@ -1,0 +1,5 @@
+// What a SHORT outer piece can do.  For every word of n nodes (exact tables): is there, for every place g of its first spine node, some place g' of its last one with (g,g') possible,
+// with g' in 1..5, and with both parities of g' available?   usage: ends TABDIR n1 n2
+#include "lay.h"
+int main(int c,char**v){loadtabs(v[1]);for(int n=atoi(v[2]);n<=atoi(v[3]);n++){long W=0,anybad=0,smallbad=0,parbad=0;string e1,e2,e3;map<int,long> wh;for(auto&kv:TAB[n]){string w;for(int i=(63-__builtin_clzll(kv.first))/2-1;i>=0;i--)w+=char('0'+(kv.first>>(2*i)&3));if(w.find("000")!=string::npos)continue;W++;bool a=0,b=0,d=0;for(size_t g=0;g<kv.second.size();g++){unsigned r=kv.second[g];if(!r)a=1;unsigned s=r&62;if(!s){b=1;wh[g]++;}if(!(s&42)||!(s&20))d=1;}if(a){anybad++;e1=w;}if(b){smallbad++;e2=w;}if(d){parbad++;e3=w;}}
+ printf("n=%d words %ld; no g' at all: %ld %s; none in 1..5: %ld %s; not both parities: %ld %s ;",n,W,anybad,e1.c_str(),smallbad,e2.c_str(),parbad,e3.c_str());for(auto&k:wh)printf(" g=%d:%ld",k.first,k.second);puts("");}}

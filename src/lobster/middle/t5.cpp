@@ -1,0 +1,5 @@
+#include "core.h"
+int main(int c,char**v){loadtabs(v[1]);mt19937 g(3);long n=0,y=0,both=0,only5=0;for(int t=0;t<40;t++){string w=randword(g,70,3+t%2);Fast Q(w);for(int p=8;p<Q.A-8;p++)for(int q=8;q<Q.B-8;q++){if(!Q.t&&p==q)continue;bool a=Q.form(0,false,p,q),b=Q.five(Q.F,p,q,4);n++;y+=b;both+=a&&b;only5+=b&&!a;}}printf("pairs %ld five %ld both %ld only five %ld\n",n,y,both,only5);
+ // one stuck leaf, asked directly: every window near the start, how far the chain gets
+ string F="0010",I="2210100",J1="011",J2="0010100",K="0100";string w=F+"G";int is;{while((w.size()&1)!=1)w+="G";}is=w.size();w+=I+"G";while(((w.size()+J1.size()-1)&1)!=0)w+="G";w+=J1;int js=w.size();w+=J2+"G";while(((w.size()+K.size()-1)&1)!=1)w+="G";w+=K;vector<array<int,2>> G={{330,300},{40,70},{45,62}};Fast Q(w,G);const Word&W=Q.F;int p=W.c(0,is,js)-1,q=W.c(1,is,js)-1;printf("%s p=%d q=%d L=%d is=%d js=%d five %d\n",w.c_str(),p,q,W.L,is,js,(int)Q.five(W,p,q,4));
+ for(int i=is;i<=is+7;i++)for(int j=js-3;j<=js+7;j++){int da=p-W.c(0,i,j),db=q-W.c(1,i,j);if(da>=0&&da<=3&&db>=0&&db<=4)printf("  M starts +%d (side %d) ends %+d: p-a=%d q-b=%d\n",i-is,i&1,j-js,da,db);}}
