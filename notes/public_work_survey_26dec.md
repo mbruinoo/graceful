@@ -152,6 +152,8 @@ so the sweep is not complete.
 
 ## 5. Not reached
 
+The first pass; the question-and-answer sites, HAL and gists were tried again afterwards, see §6.
+
 * **MathOverflow and Math StackExchange:** the fetch tool refuses both. Nothing collected.
 * **HAL:** answered with its anti-robot page. **Zenodo, doi.org:** refused by the fetch tool; one helper read
   Zenodo through the session's proxy, so the Zenodo search is that helper's alone.
@@ -161,3 +163,54 @@ so the sweep is not complete.
 * Search engines and GitHub search are not exhaustive. New deposits are appearing daily (several dated 25–26 Dec).
 * One departure from the helpers' instructions: one fetched four public files of the sparklesviii repository with
   `curl` instead of the web fetch tool.
+
+## 6. The sites not reached the first time (follow-up, 26 December 2026)
+
+Brief: [`2026-12-26_survey_followup.md`](briefs/2026-12-26_survey_followup.md) part 3. **Nothing found that states or
+overlaps §42, §43 or §44.** This is a shallow pass: result lists and a few pages.
+
+| Site | What was read | Found |
+|---|---|---|
+| MathOverflow | search lists for "graceful tree", "graceful labeling", "alpha labeling" (0 results), "graceful lobster" (0); five question pages | nothing on our statements. [314330](https://mathoverflow.net/q/314330) asks how many distinct lengths every tree can get (answers: at least half the nodes by a star decomposition; almost all for degree o(n / log n), [arXiv:1608.01577](https://arxiv.org/abs/1608.01577)); [66529](https://mathoverflow.net/q/66529) counting graceful labellings of paths |
+| Math StackExchange | search lists only, for "graceful tree", "graceful labeling", "graceful caterpillar", "graceful lobster" | titles are textbook and background questions. **Question pages not read**: the site puts an anti-robot page on them; not worked around |
+| HAL | **not reached**: the site's search answers with its anti-robot page; api.archives-ouvertes.fr is not on the network list. A web search restricted to HAL showed only the deposit of Brinkmann and others (known) and unrelated papers | nothing new |
+| GitHub gists | search "graceful tree" and "graceful labeling", first pages, by relevance and by date | only the two already in §4 (Ajaypal260; sennsennsennshuu) |
+
+**How.** MathOverflow refuses the session's built-in search and fetch tools; its pages here were read with plain `curl`
+through the session's proxy (a dozen requests) after the host was allowed. If the site's refusal of those tools should
+be taken to cover this too, say so and it will not be repeated. Content under the sites' CC BY-SA terms; nothing copied.
+
+## 7. People who might want to share findings
+
+For the author. One line per active project: what they do, how it touches ours, and a contact route **they publish for
+the purpose**. Addresses are not copied here: follow the link. "Issues" = the repository's issue tracker; whether each
+tracker is open was not checked. **Nobody has been contacted.** None of these pages says the person wants to hear from
+us. Standing of their claims: §1–4.
+
+**Nearest to the linear diagram** (drawings of labellings as points and edges on lines, or the gap between them):
+
+| Who | What they do | How it touches ours | Route |
+|---|---|---|---|
+| Atílio G. Luiz (with C. N. Campos, R. B. Richter) | α-labellings of lobsters as π-representations (points on two lines) | the closest drawing to ours; our §43.3 answers their Questions 7.2, 7.3 ([note](luiz_questions_26dec.md), not refereed) | e-mail printed on p. 1 of [the 2020 article](https://doi.org/10.1007/s00373-020-02226-0); [repository](https://github.com/Atilio-Luiz/backtracking_graceful_labelling) issues |
+| Mohamed Khalladi | when a gap in the labels takes a new leaf | the §24 test; same move | ORCID [0009-0000-0719-8636](https://orcid.org/0009-0000-0719-8636), on [the deposit](https://zenodo.org/records/21959907) (no address in the PDF) |
+| Akram Younso | rule tables for subcubic lobsters; many preprints | the method of §43.3; §24 | [repositories](https://github.com/Aky-lab) issues; no address seen on the deposits |
+
+**Lobsters and caterpillars:**
+
+| Who | What they do | How it touches ours | Route |
+|---|---|---|---|
+| Xishun Zhu | explicit α-labellings of uniform lobster families | §43, §44 (joining) | corresponding-author footnote, p. 1 of the article file in [the deposit](https://zenodo.org/records/24082641) |
+| sparklesviii23 | claims graceful for lobsters with at most 4 edges per node | §43; blocks with chosen end labels | [issue 59](https://github.com/sparklesviii23/solved-conjectures/issues/59) of the repository |
+| Isaac Liu (tearsofphoenix) | lobster and caterpillar-chain formulas, gluing | §44 | [repository](https://github.com/tearsofphoenix/graceful-trees) issues; ORCID [0009-0003-7255-9217](https://orcid.org/0009-0003-7255-9217) |
+
+**Large classes, spiders, tools and data:**
+
+| Who | What they do | How it touches ours | Route |
+|---|---|---|---|
+| Xuchen Zhang (eiwoqu) | α for large trees with few leaves | α-labellings | [repository](https://github.com/eiwoqu/graceful-trees) issues |
+| udoj (Dumas) | "almost all trees are graceful, any node on 0" | chosen places | [repository](https://github.com/udoj/almost-all-trees-are-graceful) issues |
+| Ali Uyar | Lean proof, trees with at most 5 leaves | Lean | [repository](https://github.com/aliuyar1234/verified-combinatorics) issues |
+| Salem Levinstein | equal-leg spiders, any node on 0 | chosen places | [repository](https://github.com/tirpitzsuki-sketch/zero-rotatability-equal-leg-spiders) issues (account not confirmed to be theirs); [deposit](https://zenodo.org/records/24536097) |
+| Keisuke Sato | α-labellings of spiders with the centre on 0 | chosen places | ORCID [0009-0005-4230-0268](https://orcid.org/0009-0005-4230-0268) |
+| Kelly Rhys | spiders; moves between labellings | README §33 | ORCID [0009-0009-4744-1923](https://orcid.org/0009-0009-4744-1923) |
+| Google DeepMind, `formal-conjectures` | Lean statements, lobster conjecture pending | our `lean/` | [repository](https://github.com/google-deepmind/formal-conjectures) issues and pull requests |

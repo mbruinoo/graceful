@@ -5377,19 +5377,20 @@ slot. *Insert*: the reverse. The insert move is the "leaf extension" on MathWorl
 graceful labeling and gap accepting a new leaf at the root (E. Weisstein); it is not ours and is not called a
 conjecture there.
 **Attribution, after a literature pass on 21 Dec 2026** (FINDINGS row 63; web only, arXiv and most journals not
-reachable). The suffix criterion behind T1 and T2 ("precisely the crossing lengths must form a suffix") and the fact
-that an insert keeps the old lengths in order (the lemma of §25) are stated in A. Younso, *Graceful trees from
-prescribed path extensions*, [hexagon:2612.01478v1](https://hexagonmath.org/2612.01478v1), 12 Dec 2026, p. 4, which
-predates their appearance here; the same preprint (p. 5) has an exact two-slot test for a pendant two-edge path whose
+reachable). The test of T1 and T2 is Theorem 3 of M. Khalladi, *Gap Extensions of Graceful Labelings*,
+[Zenodo 21959907](https://zenodo.org/records/21959907), 16 Aug 2026; it is stated again ("precisely the crossing
+lengths must form a suffix"), with the fact that an insert keeps the old lengths in order (the lemma of §25), in
+A. Younso, *Graceful trees from prescribed path extensions*,
+[hexagon:2612.01478v1](https://hexagonmath.org/2612.01478v1), 12 Dec 2026, p. 4; both predate its appearance here; the same preprint (p. 5) has an exact two-slot test for a pendant two-edge path whose
 condition is a word in the blocks 1 and 20, the mechanism of T4. The arguments in the proofs file were written
 independently; **Proved** below records that an argument is written and refereed here, not priority. Not found in the
-sources opened: the removal form with the distance clause, the two-separate-leaves rule T4, the band rules of §25,
+sources opened: the two-separate-leaves rule T4, the band rules of §25,
 and any statement or computation that inserts plus a second move build every tree. For T(a,b,L): the cases a = 0,
 b = 0 or L = 1 (caterpillars, Rosa), L ≤ 3 (diameter ≤ 5, Hrnčiar–Haviar) and a + b ≤ 3 (at most four leaves,
 Huang–Kotzig–Rosa) are **Classical** as statements of gracefulness; for L ≥ 4, a, b ≥ 1, a + b ≥ 4 no covering
 theorem was found in Gallian's survey (29th ed.).
 **Second pass, same day** (arXiv, OEIS, dml.cz, prideout.net now read; FINDINGS row 65). Nothing opened states the
-suffix criterion before Younso's preprint. As a statement of *gracefulness*, most of T(a,b,L) is already covered:
+suffix criterion before Younso's preprint (Khalladi's deposit was found later, on 26 Dec 2026). As a statement of *gracefulness*, most of T(a,b,L) is already covered:
 for each fixed (a,b), all but finitely many L (Kotzig 1973, as stated in Superdock, arXiv:1403.1564, Thm 2.74);
 every L when the diameter-4 tree on A, w, B has a graceful labeling with w at 0, which includes a = b (Van Bussel
 2004 with the Huang–Kotzig–Rosa gluing lemma; the combination was derived by the search, not found stated); and
@@ -6654,8 +6655,10 @@ This theorem gives an α-labelling; it does not place a chosen node (43.1 and 43
 Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. Luiz's thesis (2018,
 Theorem 4.4) already gives α-labellings for the lobsters with at most 3 edges per node that have no forked branch,
 with at most one forbidden ending; so the part of this theorem that is not in print, as far as we have read, is the
-forked branches, the complete list of exceptions, and that the exceptions have none. Whether this answers Questions
-7.2 and 7.3 of the thesis has not been checked against their definitions. We have not found
+forked branches, the complete list of exceptions, and that the exceptions have none. Read against the thesis's
+definitions, the Theorem answers both its Question 7.2 (no forked branch, two forbidden endings) and its Question 7.3
+(with forked branches) with yes; the translation is in
+[`notes/luiz_questions_26dec.md`](notes/luiz_questions_26dec.md) (one session, **not yet refereed**). We have not found
 the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
 Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
