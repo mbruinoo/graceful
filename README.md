@@ -6657,8 +6657,8 @@ referee's own program; one loop, reading 0P0P) and the 1,044 stored labellings.
 
 This theorem gives an α-labelling; it does not place a chosen node (43.1 and 43.2 do, for their classes).
 
-Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. Luiz's thesis (2018,
-Theorem 4.4) already gives α-labellings for the lobsters with at most 3 edges per node that have no forked branch,
+Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. Luiz, Campos and
+Richter (report IC-17-14, Unicamp 2017, Theorem 3; Luiz's thesis 2018, Theorem 4.4) already give α-labellings for the lobsters with at most 3 edges per node that have no forked branch,
 with at most one forbidden ending; so the part of this theorem that is not in print, as far as we have read, is the
 forked branches, the complete list of exceptions, and that the exceptions have none.
 
@@ -6669,12 +6669,13 @@ spine"; read as "for every spine", 7.2 is yes at every size). Both answers were 
 (Brinkmann et al. 2012, as quoted on p. 91 of the thesis). (b) Every lobster with at most 3 edges per node and a
 perfect matching has an α-labelling: each of the five exceptional trees has two leaves on one node, and the
 exceptional family has an odd number of nodes. This is Conjecture 4.2 of the thesis (Brankovic, Murch, Pond and
-Rosa) for these lobsters; the cases with a balanced contree or at most one forbidden ending are Luiz's (Theorem 4.4,
-Corollary 4.7). Proof: [`notes/proofs/luiz_questions_27dec.md`](notes/proofs/luiz_questions_27dec.md) (reader B; check
+Rosa) for these lobsters; the cases with a balanced contree or at most one forbidden ending are Luiz, Campos and
+Richter's (report 2017, Theorem 3 and Corollary 6; thesis Theorem 4.4 and Corollary 4.7). Proof: [`notes/proofs/luiz_questions_27dec.md`](notes/proofs/luiz_questions_27dec.md) (reader B; check
 `notes/proofs/check_luiz_questions/run.sh`); referees [`luiz_questions_A.md`](tools/meet/referee/luiz_questions_A.md),
 [`luiz_questions_onB.md`](tools/meet/referee/luiz_questions_onB.md) (all 6,868 such lobsters with a perfect matching
 to 22 nodes, an α-labelling found for each). Whether (a) or (b) was settled in print after 2018 is not known to us:
-of Luiz, Campos and Richter 2019 only the abstract has been seen; Gallian's survey (December 2023 edition) still lists
+of the article of Luiz, Campos and Richter (2019) only the abstract has been seen (their 2017 report, read, answers
+neither: [`notes/ic_17_14_read_27dec.md`](notes/ic_17_14_read_27dec.md)); Gallian's survey (December 2023 edition) still lists
 the conjecture as open. Ledger rows 326, 328, 338, 340.
 
 ![a lobster with a perfect matching](figures/luiz_perfect_matching.png)
@@ -6702,9 +6703,10 @@ is met: no condition near the extremes, no exclusion by the count mod 2 (proof f
 
 **Method.** The induction of 43.1 (the same statement without the letter 3): take a block off both ends, or cut a
 piece off one end by the joining rule (Kotzig 1973, Lemma 5; Classical), and ask a shorter lobster of the same kind
-for a pair of the same kind. **Prior work.** Luiz 2018, Theorem 4.4 (α for part of the class, no chosen places);
+for a pair of the same kind. **Prior work.** Luiz, Campos and Richter 2017, Theorem 3 (= thesis Theorem 4.4; α for part of the class, no chosen places);
 Younso's preprint of November 2026 (graceful for the class, neither α nor chosen places). No statement placing both
-spine ends was found in what we have read; Luiz, Campos and Richter 2019 is unread.
+spine ends was found in what we have read; the 2019 article of Luiz, Campos and Richter is unread (its 2017 report places
+no chosen node in any statement).
 
 Proof: [`notes/proofs/lobster_deg3_27dec.md`](notes/proofs/lobster_deg3_27dec.md) (reader B; check
 `notes/proofs/check_lobster_deg3/run.sh`); first writer [`src/lobster/DEG3.md`](src/lobster/DEG3.md); referees
