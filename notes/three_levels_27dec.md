@@ -1,5 +1,7 @@
 # Three levels as an induction (27 December 2026)
 
+**Helm note (27 Dec).** Item 2, the branches (b, 1, 1), was refereed: [stands, three wording repairs](../tools/meet/referee/three_levels_b11_A.md) (say that "only a above B" cannot happen; mention the skipped length matching, which needs a negative number; list the lengths in (iii)). The referee's case list also shows the labelling in (iii) is the only one. The rest of this note is not refereed.
+
 Brief: [`2026-12-27_three_levels.md`](briefs/2026-12-27_three_levels.md). Programs: [`src/levels/`](../src/levels). One session, no helpers.
 "Argued" = a complete argument is written below, not refereed. Two levels = *gracious* (Grannell, Griggs, Holroyd) = *near α*
 (El-Zanati, Kenig, Vanden Eynden) = *locally bipartite graceful* (Van Bussel); that every tree has one is their open conjecture; see the [literature check](three_levels_literature_27dec.md).
