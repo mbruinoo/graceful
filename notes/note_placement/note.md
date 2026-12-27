@@ -81,7 +81,7 @@ A place 0 is the label 0 or n−1 in a graceful labelling, so "v takes place 0" 
 
 ### 2.2 The linear diagram
 
-Put the vertices on the number line at their labels and draw each edge as an arc above the line. The **length** of an edge is the distance between its two ends, which is its label. A labelling is graceful when the lengths are 1, …, n−1, once each. It is an α-labelling when one gap between consecutive vertices lies under every arc: the vertices to the left of the gap are the low class. The place of a vertex is then its distance from its own end of the line, counted in vertices of its class.
+Put the vertices on the number line at their labels and draw each edge as an arc above the line.[^diagram] The **length** of an edge is the distance between its two ends, which is its label. A labelling is graceful when the lengths are 1, …, n−1, once each. It is an α-labelling when one gap between consecutive vertices lies under every arc: the vertices to the left of the gap are the low class. The place of a vertex is then its distance from its own end of the line, counted in vertices of its class.
 
 ![a lobster with a perfect matching, and its linear diagram with one gap under every arc](../../figures/luiz_perfect_matching.png)
 
@@ -310,6 +310,8 @@ A reader must trust the following programs. Each check verifies every labelling 
 The check for letters 0123 does the step and the base from 41 to 53 vertices. The base from 22 to 40 vertices is in two other sets of programs, the first writer's (`DEG3.md` §10) and the referee's ([report](../../tools/meet/referee/lobster_deg3_A.md) §9), and the second also reads the certificate.
 
 **Independence.** The programs for different readers share no code where the proof file says so; several share the text from which they were written, and some share a search routine or use another's output as a hint. Each proof file has a section listing what is and is not independent.
+
+[^diagram]: The earliest drawing of a graceful labelling in this form that we found is Figure 1.1(c) of Alemany-Puig, Esteban and Ferrer-i-Cancho ([arXiv:2312.04487](https://arxiv.org/abs/2312.04487), 2023), who use it in their introduction to relate graceful labellings to linear arrangements; they do not study moves on the diagram, such as sliding an arc along the line or cutting and stacking diagrams, which is how it is used here.
 
 ## 9. References
 
