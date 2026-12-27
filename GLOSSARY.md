@@ -1539,6 +1539,16 @@ on the spine (our letter `C`). A *forbidden ending* is a spine that starts, read
 
 ![one lobster with two forbidden endings, one with a Y-leg](figures/luiz_questions.png)
 
+## Parity property
+
+A tree has it when all nodes of one colour have an even number of edges, all nodes of the other an odd number, and adding up
+the lengths of all edges then gives odd = even. Such a tree has no α-labelling. **Classical** (Brinkmann and others 2012). For lobsters with
+at most 4 edges per node: the spine nodes are in turn plain (bare, or with two leaves) and branched (a path of 2 nodes, or a node with
+three leaves), plain at both ends, and the number of branched ones is odd. Top row of the picture; below it, trees with no
+α-labelling for no such simple reason ([write-up](src/lobster/DEG4.md)).
+
+![the parity family and seven other lobsters with no α-labelling](figures/lobster_deg4_exceptions.png)
+
 ## Status words
 
 **Proved**: a complete argument is written down, and for results from several workers two independent referees found no
