@@ -9,7 +9,7 @@ Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress
 Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved: README §42 (caterpillars, every node on every number its side allows), §43.1, §43.2 (from 23 places), §43.3 (α for every lobster with at most 3 edges per node, exact exceptions; corollaries: Luiz's Questions 7.2 and 7.3, and Conjecture 4.2 for these lobsters), §43.4 (forked branches, both spine ends placed), §44 (joining). Observation: the public claim that lobsters with at most 4 edges per node are graceful stands by our check (row 339). The short note `notes/note_placement/note.md` was revised today into a paper's idiom (theorems renumbered; lobster theorem first).
 
 ## Running now (updated 27 Dec by the deputy, from ledger rows 341 to 343 and the briefs of 27 Dec)
-* **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them).
+* **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them). Digests: `notes/DIGEST.md`.
 * Reserve scan, Sonnet, session_01MUVKBC3L2Ydtaa7VRMzZz2, brief `notes/briefs/2026-12-27_reserve_scan.md`.
 * Reader B on lobster every node (rows 345, 348), Sonnet, session_01MUVKBGkpjrihyv9mqeNM3m, brief `notes/briefs/2026-12-27_lobster_every_node_reader_B.md`; reports to the deputy.
 * One command for every check and the deposit list, Sonnet, session_01MUVKBFocdjFXLtpJCNevHc, brief `notes/briefs/2026-12-27_run_all_and_deposit.md`. Reports to the OLD helm, which forwards.
