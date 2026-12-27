@@ -70,6 +70,14 @@ full()  { [ "$MODE" = full ]  || [ "$MODE" = list ]; }
 export SUMF='{for(i=1;i<NF;i++) if($i==k) s+=$(i+1)} END{printf "SUM %s %.0f\n", tag, s}'
 
 # ---------------------------------------------------------------- Theorem 1, Theorem 6
+check luiz "Corollaries 1.1 and 1.2 (Luiz 7.2, 7.3, perfect matchings)" - \
+  "sh notes/proofs/check_luiz_questions/run.sh" \
+  "^6 47 66 1 yes" "=6:^[1-6] [0-9]+ [0-9]+ 1 yes" \
+  "^15 \| 1132 \| 824 \| 1 \| 594/0 \| 20/0 \| 276/0 " "^16 \| 2410 \| 1595 \| 0 \| 1092/0 \| 40/0 \| 586/0 " \
+  "^17 \| 5098 \| 3035 \| 0 \| 1990/0 \| 69/0 \| 1201/0 " "^18 \| 11020 \| 5862 \| 0 \| 3661/0 \| 127/0 \| 2488/0 " \
+  "exceptions of 43.3 at these sizes: 7, found without a labelling: 7, sets equal" \
+  "=4:found without a labelling: [0-9]+, sets equal" "!sets differ"
+
 check t5 "Theorem 1: subcubic lobsters with an alpha-labelling" - \
   "cd notes/proofs/check_subcubic_lobster_alpha && python3 check.py && python3 five.py" \
   "1\. 1031 rows .* and 13 whole labellings: all right" "2\. 19619 states" "all checks passed" \
