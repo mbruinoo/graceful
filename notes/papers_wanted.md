@@ -32,3 +32,5 @@ would settle. Order = how much it changes what the notebook may claim.
 12. L. Younso, "Polynomial thresholds for graceful leaf extensions" (2026; cited on MathWorld's Graceful Tree Conjecture page).
 
 DOIs for 4, 5 and 9 are from memory; check them against the journal page.
+
+Added 27 Dec 2026: R. Frucht, "Nearly graceful labelings of graphs", Scientia 5 (1992–93) 47–59. Known only through Gallian's survey; the short note cites it for α as a shared unit interval.

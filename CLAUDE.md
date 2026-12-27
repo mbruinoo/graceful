@@ -101,6 +101,19 @@ These come from the author's opening brief; treat them as standing.
 * **Verified transcriptions go to the author's Drive without asking.** A second-read ("verified") transcription
   of a paper or thesis he supplied may be added to his readable folder with no further permission; its note says
   plainly that the readers are AI models. (Author, 26 Dec 2026.)
+* **Do not underclaim either.** An encoding that is in print (Sheppard's labelling sequences, the graceful
+  chessboard) is credited for the data it encodes; it does not make a different drawing or way of working "the same
+  object". Say what is theirs and what is ours, each once, at full strength: "the one-step slide between trees, and the islands of its graph, were not found in
+  what we have read" is the right sentence when that is the state of the search. Self-prescribed humility that
+  shrinks a real contribution is as inaccurate as overclaiming. (Author, 27 Dec 2026.)
+* **"Is this new?" means "is this worth writing up?"** A paper states its finding and cites the related work;
+  it does not prove priority, and it does not carry an audit of what was and was not read. In the note and in
+  replies: state the result, credit the method and the nearest results, and stop. "To our knowledge" at most once,
+  in the introduction. The reading record (read / abstract / unread) lives in `LITERATURE.md` and the ledger, not
+  in the statement of a result. (Author, 27 Dec 2026.)
+* **Inside the delegation, start it and say so.** Searches, referees, readers, credits, README corrections and
+  follow-ups on a lead are started without a closing question. Ask only for what is the author's: what is said in
+  public, contact with people, money, the paper's claims. (Author, 27 Dec 2026: "i have to remind a lot".)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.

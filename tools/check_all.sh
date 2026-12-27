@@ -5,7 +5,7 @@
 #   tools/check_all.sh full ID ID ...   only these checks (tools/check_all.sh list shows the IDs)
 # Environment: SCRATCH_DIR  absolute path of a folder holding the deposited files (notes/note_placement/DEPOSIT.md), or
 #              SCRATCH_URL  the private store; CHECK_WORK  work folder (default /tmp/graceful_check_all).
-# Needs bash, g++, python3; Theorem 2 also numpy scipy highspy python-flint gmpy2.
+# Needs bash, g++, python3; Theorem 3 also numpy scipy highspy python-flint gmpy2.
 # Every check runs in a fresh copy of the repository's notes/, src/ and tools/ with all committed out/ folders
 # removed, so that nothing is skipped because a result is already there. A check passes only if its command ends
 # well, every quoted line or count is printed, and no forbidden line is. Exit status: 0 all passed, 1 a check
@@ -35,7 +35,7 @@ fi
 CXX17="g++ -O3 -march=native -std=c++17 -fopenmp"
 
 # check ID "theorem" NEEDS "command" want...
-#   NEEDS: - none, store (deposited files), py (the packages of Theorem 2)
+#   NEEDS: - none, store (deposited files), py (the packages of Theorem 3)
 #   want:  "text"  an extended regular expression some line must match
 #          "=N:re" exactly N lines match    "!re" no line may match
 check() {
@@ -69,8 +69,8 @@ full()  { [ "$MODE" = full ]  || [ "$MODE" = list ]; }
 # sum of the field that follows word $1 on the lines matching $2, printed as "SUM <tag> <total>"
 export SUMF='{for(i=1;i<NF;i++) if($i==k) s+=$(i+1)} END{printf "SUM %s %.0f\n", tag, s}'
 
-# ---------------------------------------------------------------- Theorem 5, Theorem 6
-check t5 "Theorem 5: subcubic lobsters with an alpha-labelling" - \
+# ---------------------------------------------------------------- Theorem 1, Theorem 6
+check t5 "Theorem 1: subcubic lobsters with an alpha-labelling" - \
   "cd notes/proofs/check_subcubic_lobster_alpha && python3 check.py && python3 five.py" \
   "1\. 1031 rows .* and 13 whole labellings: all right" "2\. 19619 states" "all checks passed" \
   "0PL: 8 nodes, .* 0 can be completed" "0PCL: 12 nodes, .* 0 can be completed" "=5:: [0-9]+ nodes, .* 0 can be completed"
@@ -79,55 +79,55 @@ check t6 "Theorem 6 and §6 (tests of the hand proof)" - \
   "=14:nothing wrong, nothing missing" "words of 19 nodes: 22211" "words of 20 nodes: 38529" "cat 20 nodes: 1632 words" "lob 22 nodes: 115940 words" \
   "!FAILED" "!Traceback"
 
-# ---------------------------------------------------------------- Theorem 3
-check t3a "Theorem 3, letters 012" store \
+# ---------------------------------------------------------------- Theorem 4
+check t3a "Theorem 4, letters 012" store \
   "sh notes/proofs/check_lobster_anyletters/run.sh $B/any" \
   "19 to 25 nodes: 83466258 pairs asked, 1424 excluded, none open" "259 at 19..46 nodes" \
   "n >= 38: 276 pairs of places, 1096214 branches closed, 0 left open" "^ALL SHOWN \(0 open\)"
-quick && check t3b "Theorem 3, letters 0123: step and base 41 to 42 (reduced)" store \
+quick && check t3b "Theorem 4, letters 0123: step and base 41 to 42 (reduced)" store \
   "sh notes/proofs/check_lobster_deg3/run.sh $B/deg3 >/dev/null 2>&1 & p=\$!; while [ ! -x $B/deg3/lone ] || [ ! -f $B/deg3/LABELS ]; do sleep 1; kill -0 \$p; done; sleep 1; pkill -P \$p; kill \$p 2>/dev/null; wait \$p || true
    $B/deg3/check $B/deg3/CERT $B/deg3/LABELS step 54; $B/deg3/check $B/deg3/CERT $B/deg3/LABELS base 41 42; $B/deg3/lone" \
   "step for n >= 54: 286 pairs of places, 215348272 readings, .* not closed 0" "=2:^0 open" \
   "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded"
-full && check t3b "Theorem 3, letters 0123: step, base 41 to 53, exceptions, tests" store \
+full && check t3b "Theorem 4, letters 0123: step, base 41 to 53, exceptions, tests" store \
   "TESTS=1 sh notes/proofs/check_lobster_deg3/run.sh $B/deg3" \
   "step for n >= 54: 286 pairs of places, 215348272 readings, .* not closed 0" "=5:^0 open" \
   "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded" \
   "92596 pairs, 540 excluded, 0 of them met" "51876 cases, 12635 excluded" "861802 normal pairs, 1514 excluded" \
   "not closed 49 " "535314 spoiled blocks, 535314 refused, 0 accepted"
-full && check t3b-onB "Theorem 3, letters 0123: referee's programs on reader B's text (step, base 44 to 53, whole labellings)" store \
+full && check t3b-onB "Theorem 4, letters 0123: referee's programs on reader B's text (step, base 44 to 53, whole labellings)" store \
   "sh tools/meet/referee/work_deg3_onB/run.sh $B/onB" "jobs open 0" "!Traceback"
-full && check t3a-make "Theorem 3, letters 012: the two lists made anew, then the check and its tests" - \
+full && check t3a-make "Theorem 4, letters 012: the two lists made anew, then the check and its tests" - \
   "MAKE=1 TESTS=1 sh notes/proofs/check_lobster_anyletters/run.sh $B/anymake" \
   "n >= 38: 276 pairs of places, .* 0 left open" "^ALL SHOWN \(0 open\)"
 
-# ---------------------------------------------------------------- long tails, Theorem 4
-check tails "Long tails (§4.2)" store \
+# ---------------------------------------------------------------- long tails, Theorem 5
+check tails "Long tails (§5.2)" store \
   "sh notes/proofs/check_lobster_tails/run.sh $B/tails | tee $B/tails.out
    awk -v k=pairs -v tag=strip '/q - p >= 14/{sub(/^n=[0-9]+ /,\"\")} /q - p >= 14/{s+=\$2} END{printf \"SUM strip %.0f\n\",s}' $B/tails.out" \
   "sum: pairs 119552, excluded 448, reached 119549, not reached 3" "sum: pairs 209240, excluded 784, reached 201174, not reached 8066" \
   "lines 764730, not a labelling 0, twice 0; needed 764730 .* missing 0" "sum: pairs 258469 without a cut 0 steps 681334 false 0" \
   "SUM strip 427401"
-check t4 "Theorem 4 (23 and 17 places)" store \
+check t4 "Theorem 5 (23 and 17 places)" store \
   "sh notes/proofs/check_lobster_middle_low/run.sh $B/low" \
   "251039 labellings right" "774 possible, 774 in the file, 2366 layouts right" "4474 needed, 4474 in the file, 14560 layouts right" \
   "130 layouts right" "distance 17, both ends on one side" "Distance tested, ends on opposite sides: 23" "^ALL SHOWN \(0 failures\)"
-check t4-early "Theorem 4, earlier form (1,000 places)" store \
+check t4-early "Theorem 5, earlier form (1,000 places)" store \
   "sh notes/proofs/check_lobster_middle/run.sh $B/mid" "408706 layouts right" "^ALL SHOWN \(0 failures\)"
-full && check t4-make "Theorem 4 (23 places): its files made anew, then the check" store \
+full && check t4-make "Theorem 5 (23 places): its files made anew, then the check" store \
   "MAKE=1 sh notes/proofs/check_lobster_middle_low/run.sh $B/lowmake" "^ALL SHOWN \(0 failures\)"
-full && check t4-early-make "Theorem 4, earlier form: end tables made anew, check, whole labellings" store \
+full && check t4-early-make "Theorem 5, earlier form: end tables made anew, check, whole labellings" store \
   "MAKE=1 TESTS=1 sh notes/proofs/check_lobster_middle/run.sh $B/midmake" "^ALL SHOWN \(0 failures\)"
 full && check tails-make "Long tails: the file of small labellings made anew" store \
   "MAKE=1 sh notes/proofs/check_lobster_tails/run.sh $B/tailsmake" \
   "lines 764730, not a labelling 0, twice 0; needed 764730 .* missing 0"
 
-# ---------------------------------------------------------------- Theorem 1
+# ---------------------------------------------------------------- Theorem 2
 FOLLOW="cd notes/proofs/check_surplus2 && mkdir -p bin && g++ -O2 -std=c++17 -fopenmp -o bin/follow follow.cpp"
-quick && check t1-follow "Theorem 1: the hand text followed, 65 to 97 vertices; 1,000 built (reduced)" - \
+quick && check t1-follow "Theorem 2: the hand text followed, 65 to 97 vertices; 1,000 built (reduced)" - \
   "$FOLLOW && NEAR=1 bin/follow cuts 400000 12 65 97 v && NEAR=1 bin/follow build 1000 21 98 300" \
   "words 400000 pairs 8628798 .* failures 0," "built and tested 4000 not built 0 failures 0"
-full && check t1-follow "Theorem 1: the hand text followed and built (proof file §11)" - \
+full && check t1-follow "Theorem 2: the hand text followed and built (proof file §11)" - \
   "$FOLLOW && NEAR=1 bin/follow cuts 1000000 11 98 300 v && NEAR=1 bin/follow cuts 400000 12 65 97 v
    NEAR=1 bin/follow build 5000 21 98 300 && bin/follow build 4000 22 98 300 && bin/follow build 8000 23 31 97
    DUMP=1 NEAR=1 bin/follow build 1000 7 98 300 | python3 test_labels.py
@@ -135,15 +135,15 @@ full && check t1-follow "Theorem 1: the hand text followed and built (proof file
   "words 1000000 pairs 21573721 .* failures 0," "words 400000 pairs 8628798 .* failures 0," \
   "demands 19999 built and tested 19999 not built 0 failures 0" "demands 15996 built and tested 15996 not built 0 failures 0" \
   "demands 32000 built and tested 32000 not built 0 failures 0" "4000 labellings right, 0 wrong" "CONTROL stops as it should"
-quick && check t1-search "Theorem 1: every place by search alone, 16 to 18 (reduced)" - \
+quick && check t1-search "Theorem 2: every place by search alone, 16 to 18 (reduced)" - \
   "cd src/catpos && sh small2.sh 16 18" "=3:^n=1[678] .*otherwise missing 0, open 0" "n=17 .*parity exception 20,"
-full && check t1-search "Theorem 1: every place by search alone, 16 to 31" - \
+full && check t1-search "Theorem 2: every place by search alone, 16 to 31" - \
   "cd src/catpos && sh small2.sh 16 31" "=16:^n=[0-9]+ words .*otherwise missing 0, open 0"
-full && check t1-refA "Theorem 1: base 16 to 97, referee A's programs (tables about 2 GB)" - \
+full && check t1-refA "Theorem 2: base 16 to 97, referee A's programs (tables about 2 GB)" - \
   "W=$B/refA sh tools/meet/referee/surplus2_A/run.sh build; cd $B/refA; grep '^OPEN' dir.log | ./perm 900; cat dir.log dirrest.log" \
   "n=31 words 49020 .* OPEN 3" "still open 0" "n=40 words 1324452 .* OPEN 0" "^ALLDONE" "!FAILED" \
   "!^n=(3[2-9]|40) .* OPEN [1-9]" "!^(rest|pre) .* OPEN [1-9]" "!met although excluded: [1-9]" "=57:^(rest|pre) n=[0-9]+ "
-full && check t1-readerB "Theorem 1: reader B's third set (14 to 31 by search, sweeps to 97)" - \
+full && check t1-readerB "Theorem 2: reader B's third set (14 to 31 by search, sweeps to 97)" - \
   "cd notes/proofs/check_surplus2 && sh widen.sh && ./run_all.sh; cat out/base.txt out/sweep.txt out/sweep_part.txt out/dem.txt" \
   "n=31 words 49020 demands 352180592 excluded 5460 .* unsettled 0" "!excluded-but-met [1-9]" "!open [1-9]"
 
@@ -176,12 +176,12 @@ full && check tB-second "Theorem B: second base, 18 to 94, referee A's nbase.cpp
   "^tab n=25 words=11032 pairs=139164 .* impossible=0 open=0" "^walk n=94 .* open=0$" "tab 12\.\.25 done: open or impossible 2," \
   "walk 26\.\.57 done: open or impossible 0," "walk 58\.\.94 done: open or impossible 0,"
 
-# ---------------------------------------------------------------- Theorem 2
+# ---------------------------------------------------------------- Theorem 3
 INNER="cd notes/proofs/check_inner"
-quick && check t2 "Theorem 2: size bounds and one range of certificates (reduced)" py \
+quick && check t2 "Theorem 3: size bounds and one range of certificates (reduced)" py \
   "$INNER && python3 bounds.py && python3 gen.py 2000 2200 14000 40 $B/2000.gz && python3 verify.py $B/2000.gz" \
   "t = 800 to 899: L at most 4865, n >= 13866 suffices" "t 2000 to 2200, n >= 14000: .* ALL CLOSED" "27 regions cover everything, 10606 leaves, all exact"
-full && check t2 "Theorem 2: every computation of §8 that is reader B's (run.sh, LONG=1)" py \
+full && check t2 "Theorem 3: every computation of §8 that is reader B's (run.sh, LONG=1)" py \
   "$INNER && LONG=1 sh run.sh $B/inner | tee $B/inner.out
    awk '/regions cover everything/{for(i=1;i<NF;i++) if(\$(i+1)==\"leaves,\" && !(\$0 ~ /t >= 2000 and < 2200/ && seen++)) s+=\$i} END{printf \"SUM certificates %.0f\\n\",s}' $B/inner.out" \
   "18 letters: 96 surroundings, open A 0 B 0 D 0 E 0 F 0" "t = 48: .* CLOSED" "n >= 13866 suffices" "t >= 4000, n >= 14000: .* all exact" \
@@ -212,7 +212,7 @@ full && check s42-wide "§42: one side at most one ahead (proof file §10, about
    bin/lem1 30 1500; bin/lem1 34 1000; bin/lem1 41 30; bin/lem1 46 60; python3 wordlist.py 16 | bin/lists | python3 verify.py lists out/b16.txt
    grep -h . out/b31.txt out/b32.txt out/sweep.txt out/dem.txt | grep -v ^BAD" \
   "n=31 words 19911 .* unsettled 0" "n=32 words 27470 .* unsettled 0" "n=84 pairs without a usable cut 0 " "!excluded-but-met [1-9]" "!Traceback"
-full && check s31-allcat "§3 Observation: every caterpillar 16 to 31 (referee A's program)" - \
+full && check s31-allcat "§4 Observation: every caterpillar 16 to 31 (referee A's program)" - \
   "cd tools/meet/referee/allcat_A && $CXX17 -o $B/wit witness.cpp && for n in \$(seq 16 31); do $B/wit all \$n; done" \
   "=16:^all [0-9]+ trees .* failed-verify 0 .* open 0 " "^all 31 trees 416325 pairs 201272681 " "!Traceback"
 

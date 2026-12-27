@@ -219,9 +219,14 @@ partial text) found the following. Items marked † were not read directly.
 **The model is known.** Choosing one position for each length is Sheppard's
 "labelling sequence" (1976†), which gives the `(n−1)!` count; as a picture it
 is the *graceful chessboard* of Haviar and Ivaška (2015†): one dot on each
-diagonal of the adjacency matrix. The bracket-and-rail drawing is the same
-object. What was not found in the literature: slides as moves, the slide
-graph and its islands, and Conjecture A.
+diagonal of the adjacency matrix. That is the same data, one position per
+length; the drawing is a different one. The linear diagram (nodes on the
+number line, an arc per edge, length as distance) **is in print** (Alemany-Puig, Esteban, Ferrer-i-Cancho,
+[arXiv:2312.04487](https://arxiv.org/abs/2312.04487), 2023, Figure 1.1(c); Li,
+[arXiv:2610.34877](https://arxiv.org/abs/2610.34877), 2026), and an α-labelling as a unit interval shared by all
+edges is Frucht's observation (as reported in Gallian's survey). Moving one edge at the same length is Kotzig's
+exchange (§3). Slides as one-step moves, the slide graph's islands and Conjecture A were not found. Search:
+[`notes/linear_diagram_search_27dec.md`](notes/linear_diagram_search_27dec.md).
 
 **The growth order is known as a search order.** Fang's computer verification
 of GTC for `n ≤ 35` (*A computational approach to the graceful tree

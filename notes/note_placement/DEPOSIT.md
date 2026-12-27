@@ -13,7 +13,7 @@ The same variable works for each `run.sh` on its own (`tools/scratch/scratch.py 
 `check_all.sh` first compares the files with [`DEPOSIT.sha256`](DEPOSIT.sha256). To collect them from the store:
 `python3 tools/scratch/scratch.py get NAME DATA/NAME` for each name below.
 
-The check IDs are those of `tools/check_all.sh list`. "Yes, by the check" means a command of the repository makes
+The check IDs are those of `tools/check_all.sh list`; they are names only and do not follow the note's theorem numbers. "Yes, by the check" means a command of the repository makes
 a file the check accepts; it need not be the same bytes, so the SHA-256 names the file that was read, not the only good one.
 
 | File | Bytes | What it is | Read by | Can a script remake it? |
@@ -49,5 +49,5 @@ c900f44b2e1ffa4e454168008d9f049bddbe4dfc6b0d0766a85132727c26d1c9  lobster/lob_ta
 `check_lobster_middle_low/run.sh` with `TABLES=1` or `TESTS=1` (the first writer's two large tables, and whole
 labellings). No theorem rests on it and `check_all.sh` does not ask for it.
 
-Theorems 1, 2, A, B, 5 and 6 need no file. The records of open demands kept in the store for other readers
+Theorems 1, 2, 3, 6, A and B need no file. The records of open demands kept in the store for other readers
 (under `surplus2/`, `surplus2_refA/`, `wide/`) are not read by any check.
