@@ -1539,6 +1539,13 @@ on the spine (our letter `C`). A *forbidden ending* is a spine that starts, read
 
 ![one lobster with two forbidden endings, one with a Y-leg](figures/luiz_questions.png)
 
+## Perfect matching
+
+A choice of edges that uses every node exactly once: the nodes are split into pairs, and each pair is joined by an edge. A tree has at most one. It has none if its number of
+nodes is odd, or if two leaves hang on one node. Shrinking each pair to a single node gives the smaller tree called the *contree*; [doubling](#doubling) is the way back.
+
+![left and middle: a lobster of 10 nodes with a perfect matching (thick) and an α-labelling; right: a lobster with none](figures/luiz_perfect_matching.png)
+
 ## Status words
 
 **Proved**: a complete argument is written down, and for results from several workers two independent referees found no
