@@ -6665,6 +6665,42 @@ the Theorem adds all sizes. Whether the questions were answered in print after 2
 the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
 Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
+### 43.4 Forked branches too: every lobster with at most 3 edges per node, no three bare spine nodes in a row
+
+**Theorem (Proved, computer-assisted; 27 Dec 2026).** Take a lobster in which no node has more than 3 edges and no
+three bare spine nodes follow each other, with n ≥ 22 nodes. Colour the nodes in two colours so that every edge joins
+two different colours; a side is the nodes of one colour, and a place is a position 0, 1, 2, … on a side. Ask for the
+first spine node on place p of its side and the last on place q of its side (different places, if the same side), where
+the smaller of p, q is at most 4 and, if the smaller is 0, the larger is at least 5. Then some α-labelling does it,
+unless the count mod 2 of the proof file (§2) excludes the pair, or the lobster is 3 1 3 1 3 1 3 (22 nodes) with the
+places 2 and 4 or 3 and 5, or 3 1 3 1 0 1 3 1 3 (25 nodes) with the places 2 and 3. An excluded pair is impossible,
+and so are those three. The same holds with p and q both counted from the top of their sides. (Letters: 0 a bare spine
+node, 1 with a leaf, 2 with a leg of 2 nodes, 3 with a node that carries two leaves.)
+
+![the four things a spine node may carry, and one step of the induction](figures/lobster_deg3.png)
+
+**Corollary (Proved).** Cut such a lobster into two pieces of at least 22 nodes each, each with a letter from {0, 2}
+and one from {1, 3} among its inner letters. Then every pair with p at least 2 below the cut and q at least 1 above it
+is met: no condition near the extremes, no exclusion by the count mod 2 (proof file §10; the referee's report §4 for 22).
+
+**Method.** The induction of 43.1 (the same statement without the letter 3): take a block off both ends, or cut a
+piece off one end by the joining rule (Kotzig 1973, Lemma 5; Classical), and ask a shorter lobster of the same kind
+for a pair of the same kind. **Prior work.** Luiz 2018, Theorem 4.4 (α for part of the class, no chosen places);
+Younso's preprint of November 2026 (graceful for the class, neither α nor chosen places). No statement placing both
+spine ends was found in what we have read; Luiz, Campos and Richter 2019 is unread.
+
+Proof: [`notes/proofs/lobster_deg3_27dec.md`](notes/proofs/lobster_deg3_27dec.md) (reader B; check
+`notes/proofs/check_lobster_deg3/run.sh`); first writer [`src/lobster/DEG3.md`](src/lobster/DEG3.md); referees
+[`lobster_deg3_A.md`](tools/meet/referee/lobster_deg3_A.md) and
+[`lobster_deg3_onB.md`](tools/meet/referee/lobster_deg3_onB.md). By hand: the count mod 2 and which words it can
+touch, the two tools, the bridge between base and step. Machine-only: the finite reading of the step from 54 nodes
+(three programs: 0 open), the base at 22 to 53 nodes (at least two programs at every size), the tests of the lists of
+pieces, the last search for the three impossible pairs. The last referee built 18,811 whole labellings at 54 to 120
+nodes, 0 wrong. Ledger rows 308, 330 to 332.
+
+Not covered: three bare spine nodes in a row with chosen places; both ends more than 4 from an extreme outside the
+Corollary (q − p ≤ 4, pieces with a regular middle).
+
 ## 44. Graceful trees obtained by joining at a chosen node
 
 **Theorem (Proved; 26 Dec 2026).** Let A be a caterpillar with at most 3 edges at every node from the classes of §42

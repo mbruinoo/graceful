@@ -20,6 +20,8 @@
 
 First writer: [`DEG3.md`](../../src/lobster/DEG3.md). Referee A: [`lobster_deg3_A.md`](../../tools/meet/referee/lobster_deg3_A.md) (stands with five repairs; where they went is in §8). My check: [`check_lobster_deg3/`](check_lobster_deg3/).
 
+**Helm note (27 Dec).** A second referee passed this file ([report](../../tools/meet/referee/lobster_deg3_onB.md)); entered as Proved in README §43.4. Its repairs, to be read with the text: §7, machine-only list: add the test of the lists of pieces, the tables to 21 nodes, and "q − g ≥ 5 (tested)"; §10: "at least 26 nodes" can be 22, by the three lines of the report's §4.
+
 ## 0. Words
 
 | Handle | Plain meaning | Small example |
