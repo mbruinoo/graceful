@@ -117,7 +117,14 @@ These come from the author's opening brief; treat them as standing.
 * **Budget: a soft 80% of the plan's weekly usage, no bought credits, all of it for the problem.** The author sends
   screenshots of the usage page; the helm paces the launches to them and says in each status how much is running.
   The helm session itself runs on the scarcer model: keep its own turns short, give searches and reading to Sonnet
-  workers, and keep at most two Opus workers at a time. (Author, 27 Dec 2026.)
+  workers. There is no cap on the number of Opus workers (the earlier "two at a time" was a heuristic; the author
+  removed it on 27 Dec 2026): the 80% rule is the limit. (Author, 27 Dec 2026.)
+* **Cheapest model that can do the job.** Sonnet is the default worker: searches, reading, scans and measurements,
+  second programs, pictures, write-ups, ledger rows, first drafts of proofs along a known route, and the first
+  referee pass that looks for a counterexample by program. Haiku for mechanical jobs (re-running checks, counting,
+  format repairs). Opus only where a cheaper pass has shown the need: a proof with no known route, or the deciding
+  read of an argument. Each brief says why its model was chosen. (Author, 27 Dec 2026: "Sonnet was more capable than
+  we thought".)
 * **Score a unit by the smallest piece it handles, not by how many trees it covers.** The route to all trees is a
   list of things a smallest counterexample cannot contain, plus a proof that every tree contains one of them. So for
   each result say how small a piece it lets us cut off or attach, at how many nodes of the tree, and under what

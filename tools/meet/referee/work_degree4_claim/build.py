@@ -4,7 +4,7 @@ import sys, os, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rows import CARRY, graceful, gap, colours, tree
 L1={0:'d',1:'a',2:'b',3:'c'}
-AL=len(sys.argv)>7
+AL=len(sys.argv)>7; PC=int(os.environ.get("PC","5"))      # PC: most places looked at for the cap
 def zigzag(p,m):
     """numbers for e^m, p -> p"""
     if p==0: return [i//2 for i in range(m)]
@@ -67,7 +67,7 @@ def label(w,rnd):
                     if i==0 and first is None:
                         for b,f in start.get(seg,()):
                             if (b not in here or rnd.random()<.3) and (keep is None or b==0): here[b]=("T",0,None,None,seg,f)
-                        for p in range(5):                 # a first block that holds the cap: no condition on its source
+                        for p in range(PC):                # a first block that holds the cap: no condition on its source
                             for b,f in row.get((p,"e"+seg),()):
                                 if (b not in here or rnd.random()<.3) and (keep is None or b==0): here[b]=("C",0,None,None,seg,f)
     if not at[n,None]: return None
@@ -116,7 +116,7 @@ def main():
             else: short+=1
     sizes=[]
     for r in range(cnt):
-        L=rnd.randint(8,60) if r%20 else rnd.randint(100,250); z=rnd.random()
+        L=rnd.randint(8,60) if r%20 else rnd.randint(100,int(os.environ.get("LONG","250"))); z=rnd.random()
         if z<.2: pat="".join(rnd.choice(A) for _ in range(rnd.randint(1,4))); w=(pat*L)[:L]             # periodic
         elif z<.4: w="".join(rnd.choice(A)+"e"*rnd.choice([0,0,1,2,5,9,17,30]) for _ in range(L//4+2))   # long bare runs
         else: wt=[rnd.random()**3+.001 for _ in A]; w="".join(rnd.choices(A,wt,k=L))

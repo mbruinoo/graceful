@@ -1551,6 +1551,16 @@ on the spine (our letter `C`). A *forbidden ending* is a spine that starts, read
 
 ![one lobster with two forbidden endings, one with a Y-leg](figures/luiz_questions.png)
 
+## Parity property
+
+A tree has it when all nodes of one colour have an even number of edges, all nodes of the other an odd number, and adding up
+the lengths of all edges then gives odd = even. Such a tree has no α-labelling. **Classical** (Brinkmann and others 2012). For lobsters with
+at most 4 edges per node: the spine nodes are in turn plain (bare, or with two leaves) and branched (a path of 2 nodes, or a node with
+three leaves), plain at both ends, and the number of branched ones is odd. Top row of the picture; below it, trees with no
+α-labelling for no such simple reason ([write-up](src/lobster/DEG4.md)).
+
+![the parity family and seven other lobsters with no α-labelling](figures/lobster_deg4_exceptions.png)
+
 ## Perfect matching
 
 A choice of edges that uses every node exactly once: the nodes are split into pairs, and each pair is joined by an edge. A tree has at most one. It has none if its number of
@@ -1564,3 +1574,13 @@ nodes is odd, or if two leaves hang on one node. Shrinking each pair to a single
 gap. **Classical**: proved by someone else, who is named. **Conjecture**: believed, not proved, with evidence.
 **Observation**: true in every case checked, with the bound. **Fails**: there is a counterexample. "Argued, not refereed"
 means that an argument is written but nobody independent has checked it yet.
+
+## Reserve
+
+A way to finish a graceful labelling in one step at the end (candidate of 27 Dec 2026; the idea is the absorber of
+Montgomery, Pokrovskiy and Sudakov and of Adamaszek and others, and the reserve of Dumas's preprint). Set a part of
+the tree aside (here: five leaves). Number the rest loosely: all numbers different, all lengths different, but some
+lengths missing. Then give every set-aside leaf a free number so that each missing length appears exactly once: a
+marriage problem between leaves and missing lengths. The example is found by search and checked by its script.
+
+![leaves set aside, the rest numbered loosely, then each leaf married to a missing length](figures/reserve_finish.png)
