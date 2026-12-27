@@ -169,7 +169,7 @@ tries choices that look alike once (told apart by 64-bit hashes).
 | 24 | `3.3.3-0.0-o-0-3` | 7,908,210 |
 | 25 | `3.3.3-0.0-o-0.0-3` | 46,465,920 |
 
-**The count, all trees again.** 3 to 23 nodes done: the same numbers as §3, and the same 199 trees outside the parity family; 24 to 27 nodes are running. (Over 21 nodes the trees with the parity property are counted by §2, not searched.)
+**The count, all trees again.** All 3 to 27 nodes, about 90 minutes on 4 cores: the same numbers as §3, and exactly the same 201 trees outside the parity family. At 27 nodes there are 50,252,663 trees, of which 24 have no α-labelling, all in the parity family; at 26 nodes there are 22,629,737, and all have one. Every labelling found is tested from the definition. (Over 21 nodes the trees with the parity property are counted by §2, not searched.)
 
 ```sh
 cd src/lobster/deg4; g++ -O3 -march=native -std=c++17 -pthread -o second second.cpp
