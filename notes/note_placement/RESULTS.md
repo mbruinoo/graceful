@@ -2,7 +2,7 @@
 
 One row per Proved statement; n is the number of vertices. Status words are those of `CLAUDE.md`; readers are separate sessions of an AI model. "Computer-assisted" means a finite computation is part of the proof; "hand" means none is (cited theorems may be computer-assisted). "nf" = no such statement found in what we have read. The note is [`note.md`](note.md).
 
-Commands are from the repository root. Those marked † need the private scratch store (`SCRATCH_URL`).
+Commands are from the repository root. Those marked † need nine files: from the private scratch store (`SCRATCH_URL`) or from a local copy (`SCRATCH_DIR`, see [DEPOSIT.md](DEPOSIT.md)). All checks at once: `tools/check_all.sh quick` or `full`; what was run and how it came out: [CHECKS.md](CHECKS.md).
 
 ## Names: the note, the proof files, the README
 
@@ -32,7 +32,7 @@ The words *vertex*, *class*, *bare* of the note are *node*, *side*, *bare* in th
 | U: one class at most 1 ahead, no three marked in a row, n ≥ 16 | **Proved** (contained in U₂) | [wide_24dec](../proofs/wide_24dec.md) | in the file | computer-assisted; hand from 98; base 16–97, three programs | Luiz–Campos–Richter 2020, Thm 16, Conj. 2 |
 | A′: n ≥ 28, p ∈ {0,1}, q ≥ ⌊8n/25⌋−3 (18–27: q ≥ 4) | **Proved** (superseded by A′-26) | [aprime_24dec](../proofs/aprime_24dec.md) | `cd notes/proofs/check_aprime && sh run.sh` | computer-assisted; hand from 66 | Rosa 1967 (nf for both ends) |
 | A′-26: n ≥ 27, p ∈ {0,1}, ⌊26n/100⌋−3 ≤ q ≤ G−1, unless parity excluded (17–38: q ≥ 4) | **Proved** | [aprime26_25dec](../proofs/aprime26_25dec.md) | `cd notes/proofs/check_aprime26 && sh run.sh` (~50 min) | computer-assisted; hand from 85; base 17–84, three programs | nf |
-| N: n ≥ 18, the last spine vertex takes every place of its class; exception 0 1^k | **Proved** | [aprime_24dec](../proofs/aprime_24dec.md) §8 | `check_aprime/run.sh`; `tools/meet/referee/base_A/nbase.cpp` | computer-assisted; hand from 95; base 18–94, two programs | Rosa 1967 (place 0) |
+| N: n ≥ 18, the last spine vertex takes every place of its class; exception 0 1^k | **Proved** | [aprime_24dec](../proofs/aprime_24dec.md) §8 | `check_aprime/run.sh`; `tools/check_all.sh full tB-second` (builds the tables, then `tools/meet/referee/base_A/nbase.cpp`) | computer-assisted; hand from 95; base 18–94, two programs | Rosa 1967 (place 0) |
 | U₂: one class at most 2 ahead, no three marked in a row, n ≥ 16: every vertex every place, one exception | **Proved** | [surplus2_25dec](../proofs/surplus2_25dec.md) | §11 of the file; `sh tools/meet/referee/surplus2_A/run.sh build` | computer-assisted; hand from 98; base 16–97, two program sets | Luiz–Campos–Richter 2020, Thm 16, Conj. 2 |
 | H-large: n ≥ 14,000, no three marked in a row, any classes: every vertex every place, one exception | **Proved** | [inner_25dec](../proofs/inner_25dec.md) | `cd notes/proofs/check_inner && sh run.sh /tmp/inner` | computer-assisted; about 210,800 exact certificates, found by one search, verified by two checkers | Chung–Hwang 1981; Conj. 2 above |
 

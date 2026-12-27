@@ -12,6 +12,7 @@
 # failed, 2 none failed but one could not be run.
 set -u
 export LC_ALL=C
+{   # parsed whole before it runs, so that editing this file cannot disturb a running check
 MODE=${1:-}; [ $# -gt 0 ] && shift
 case "$MODE" in quick|full|list) ;; *) sed -n 2,9p "$0"; exit 64 ;; esac
 ONLY=" $* "
@@ -90,8 +91,12 @@ quick && check t3b "Theorem 3, letters 0123: step and base 41 to 42 (reduced)" s
   "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded"
 full && check t3b "Theorem 3, letters 0123: step, base 41 to 53, exceptions, tests" store \
   "TESTS=1 sh notes/proofs/check_lobster_deg3/run.sh $B/deg3" \
-  "step for n >= 54: 286 pairs of places, 215348272 readings, .* not closed 0" "=2:^0 open" \
-  "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded"
+  "step for n >= 54: 286 pairs of places, 215348272 readings, .* not closed 0" "=5:^0 open" \
+  "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded" \
+  "92596 pairs, 540 excluded, 0 of them met" "51876 cases, 12635 excluded" "861802 normal pairs, 1514 excluded" \
+  "not closed 49 " "535314 spoiled blocks, 535314 refused, 0 accepted"
+full && check t3b-onB "Theorem 3, letters 0123: referee's programs on reader B's text (step, base 44 to 53, whole labellings)" store \
+  "sh tools/meet/referee/work_deg3_onB/run.sh $B/onB" "jobs open 0" "!Traceback"
 full && check t3a-make "Theorem 3, letters 012: the two lists made anew, then the check and its tests" - \
   "MAKE=1 TESTS=1 sh notes/proofs/check_lobster_anyletters/run.sh $B/anymake" \
   "n >= 38: 276 pairs of places, .* 0 left open" "^ALL SHOWN \(0 open\)"
@@ -217,3 +222,4 @@ printf '%s\n' "${SUMMARY[@]}"
 [ $NFAIL -gt 0 ] && { echo "######## $NFAIL CHECK(S) FAILED"; exit 1; }
 [ $NSKIP -gt 0 ] && exit 2
 exit 0
+}
