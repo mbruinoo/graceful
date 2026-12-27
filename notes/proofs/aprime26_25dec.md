@@ -251,7 +251,7 @@ So the hand part really begins at 58 nodes, with a finite list to help it up to 
 * The writer's and referee's texts contain no error that I found.
 * *Slips of my own, repaired before the final runs:* the first tables used only the joins with x below y, not those with y below x, and searched for what they missed. The first version of `bridge.cpp` reported some T1 words as failures where it should have listed them.
 
-**Credit.** Statement, Tail Lemma sizes and first base: the writer of SLOPE.md. Cut on side G: the writer of [`SUM.md`](../../src/catpos/SUM.md). T3 and the short Case 2: reader B of slope 8/25. "No 0 0 0", the parity rule: referee A of slope 8/25. Joining rule: Kotzig 1973. Zigzag and α-labellings: Rosa 1967. Parity count: Brinkmann et al. 2012, in another form. No new literature search was made.
+**Credit.** Statement, Tail Lemma sizes and first base: the writer of SLOPE.md. Cut on side G: the writer of [`SUM.md`](../../src/catpos/SUM.md). T3 and the short Case 2: reader B of slope 8/25. "No 0 0 0", the parity rule: referee A of slope 8/25. Joining rule: Kotzig 1973. Zigzag and α-labellings: Rosa 1967. Parity count: Brinkmann et al. 2012, in another form. The same count is Lemma 2 of Anick 2016 (read twice, 27 Dec 2026; added by the helm). No new literature search was made.
 
 **Statement N** ([§8 there](aprime_24dec.md): the far end takes every place, n ≥ 18) is unchanged. It already holds at all sizes; the smaller slope could only move the size at which its hand part begins.
 
