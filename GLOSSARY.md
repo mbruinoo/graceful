@@ -157,6 +157,8 @@ A tree with a spine that every node can reach in at most 2 steps. A caterpillar 
 
 ![caterpillar, lobster, 3-distant tree](figures/gloss_lobster.png)
 
+For a reader who knows none of the words: [what the note on lobsters provides, as a moving picture](figures/paper_for_everyone.gif).
+
 ## Lobster with both ends on chosen places
 
 Take a [lobster](#lobster) whose spine nodes are bare, carry one leaf, or carry a leg of 2 nodes. The question is which
