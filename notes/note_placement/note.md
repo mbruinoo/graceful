@@ -1,4 +1,4 @@
-# Which positions can chosen vertices take in an α-labelling of a caterpillar or a lobster?
+# α-labellings of subcubic lobsters
 
 *[Author line: left open, for the author to write.]*
 
@@ -8,7 +8,7 @@
 
 ## Abstract
 
-We show that every lobster with at least 3 vertices and maximum degree at most 3 has an α-labelling, except five small trees and one infinite family, none of which has one. Hence Questions 7.2 and 7.3 of Luiz's thesis have the answer yes at every size, and the conjecture of Brankovic, Murch, Pond and Rosa, that trees of maximum degree 3 with a perfect matching have an α-labelling, holds for lobsters. We then ask where chosen vertices can sit. In a caterpillar of maximum degree 3 without three consecutive inner spine vertices of degree 2, every vertex takes every position in its colour class, apart from one parity exception, if there are at least 14,000 vertices, or at least 16 and a balance condition holds. For lobsters we place both spine ends at once, and we join such trees to arbitrary graceful trees. Most proofs are computer-assisted.
+We show that every subcubic lobster (maximum degree at most 3) with at least 3 vertices has an α-labelling, except five small trees and one infinite family, none of which has one. Hence Questions 7.2 and 7.3 of Luiz's thesis have the answer yes at every size, and the conjecture of Brankovic, Murch, Pond and Rosa, that trees of maximum degree 3 with a perfect matching have an α-labelling, holds for lobsters. We then ask where chosen vertices can sit. In a caterpillar of maximum degree 3 without three consecutive inner spine vertices of degree 2, every vertex takes every position in its colour class, apart from one parity exception, if there are at least 14,000 vertices, or at least 16 and a balance condition holds. For lobsters we place both spine ends at once, and we join such trees to arbitrary graceful trees. Most proofs are computer-assisted.
 
 ## 1. Introduction
 
