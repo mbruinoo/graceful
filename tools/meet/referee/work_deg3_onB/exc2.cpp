@@ -1,0 +1,7 @@
+// 313101313 on (2,3) by my own search, with the spine nodes of the large side placed first: s,t the inner 3s, r the bare node, 2(s+t)+r = 51
+#include "rb.h"
+int main(){W w=sw("313101313");T t(w);printf("sides %d %d\n",t.cnt[0],t.cnt[1]);
+ {W w2=sw("3131313");T t2(w2);for(auto pq:vector<pair<int,int>>{{2,4},{3,5},{2,6},{3,7}}){int p=pq.first,q=pq.second,cs=0,fd=0;u64 tot=0;for(int s=0;s<15;s++)for(int u=0;u<15;u++){set<int>z{p,q,s,u};if(z.size()<4||2*(s+u)+p+q!=42)continue;cs++;Solver S(t2,1);S.pl.assign(t2.n,-1);S.at[0].assign(15,-1);S.at[1].assign(7,-1);S.used.assign(t2.n,0);S.cap=3000000000ull;S.cnt=0;S.capd=false;vector<int>tr;bool ok=S.put(t2.sp[0],p,tr)&&S.put(t2.sp[6],q,tr)&&S.put(t2.sp[2],s,tr)&&S.put(t2.sp[4],u,tr);int g=ok?S.go(0):0;tot+=S.cnt;fd+=g==1;}printf("3131313 (%d,%d): %d cases of (s,t), with a labelling %d, %llu positions\n",p,q,cs,fd,tot);}}
+ for(int q:{3,4,5}){int cases=0,found=0,cap=0;u64 tot=0;for(int r=0;r<17;r++)for(int s=0;s<17;s++)for(int u=0;u<17;u++){set<int>z{2,q,r,s,u};if(z.size()<5||2*(s+u)+r+2+q!=56)continue;cases++;Solver S(t,1);S.pl.assign(t.n,-1);S.at[0].assign(t.cnt[0],-1);S.at[1].assign(t.cnt[1],-1);S.used.assign(t.n,0);S.cap=3000000000ull;S.cnt=0;S.capd=false;vector<int>tr;
+    bool ok=S.put(t.sp[0],2,tr)&&S.put(t.sp[8],q,tr)&&S.put(t.sp[2],s,tr)&&S.put(t.sp[6],u,tr)&&S.put(t.sp[4],r,tr);int g=ok?S.go(0):0;tot+=S.cnt;if(g==1){found++;if(!isalpha(t,S.pl))abort();}if(g<0)cap++;}
+  printf("(2,%d): %d cases of (r,s,t), with a labelling %d, capped %d, %llu positions\n",q,cases,found,cap,tot);fflush(stdout);}}
