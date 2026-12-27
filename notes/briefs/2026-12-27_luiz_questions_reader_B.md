@@ -1,0 +1,9 @@
+# Brief: reader B on Luiz's Questions 7.2 and 7.3, and referee of the (b, 1, 1) argument (27 Dec 2026)
+
+Two short reads in one session, both waiting for a second reader.
+
+**A. Luiz's questions** (rows 326, 328; target A; the note's remark stays Conjecture until this passes). Writer: `notes/luiz_questions_26dec.md`; referee: `tools/meet/referee/luiz_questions_A.md` (stands with repairs). Write the clean, corrected statement and argument in one file, `notes/proofs/luiz_questions_27dec.md`, reading the thesis definitions (Y-leg, forbidden ending, family ℱ, Theorem 4.4, Questions 7.2 and 7.3) yourself from the page images or verified transcription in the author's Drive readable folder (id in the launch message; never written into the repository; short quotations only). Your own check: classify all lobsters with at most 3 edges per node to 18 nodes by the thesis definitions with a program that does not use our words, and compare with README §43.3. Opening in the field's idiom: what is shown (§43.3 gives yes for every size), what was known (Luiz Thm 4.4; by computer for 15 to 36 nodes, Brinkmann et al. 2012), what is unread (Luiz, Campos and Richter 2019 and what cites it: so "open as far as we have read"). Machine first, then by hand.
+
+**B. The (b, 1, 1) argument** (`notes/three_levels_27dec.md` item 2; row 336; induction hunt): a centre with branches of b, 1, 1 leaves; a leaf on a 1-branch comes off alone from a two-level labelling exactly when 3 divides b; an explicit three-level labelling with one leaf the wrong way always works. Attack it as referee A: your own brute force to b = 20 from the definitions, then the hand argument line by line. Verdict in `tools/meet/referee/three_levels_b11_A.md`.
+
+Never write Proved. One Opus session, about 90 minutes; report ONCE to the parent, A then B. Branch `claude/youthful-keller-1aenwz` only; pull before push.
