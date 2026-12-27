@@ -147,7 +147,8 @@ Separate check by brute force (`b11.cpp`, b ≤ 24): y comes off in exactly one 
 * **By rule.** Caterpillars: the classical labelling (Rosa 1967) serves every leaf at once. Sort the edges by length, longest first: the low ends only go up and the high ends only go down. A leaf's longer edges
   therefore pass over it and its shorter ones do not (argued; already noted in this notebook in other words, FINDINGS row 78). `cat_rule.py`: 400 random ones to 200 nodes. Also the family of §3.
 * **By solver** (`near.py`, one wrong leaf allowed; every leaf of each tree). 18 nodes: 24 trees (random, lobsters, spiders, diameter 4, caterpillars, degree ≤ 3), 132 of 132 leaves. 26 nodes: 10 trees, 67 of 69, the other
-  2 undecided (spider). 36 nodes: one random tree and one lobster, 25 of 25. 50 nodes: one random tree, 2 of 16 found in 25 s each, 14 undecided. No "no" in these samples (the "no" of §3 come from three-branch trees). Two random trees at 26 nodes with two levels only: 17 of 17. No rule is known for lobsters or spiders.
+  2 undecided (spider). 36 nodes: one random tree and one lobster, 25 of 25. 50 nodes: one random tree, 2 of 16 found in 25 s each, 14 undecided. No "no" in these samples (the "no" of §3 come from three-branch trees). With two levels only (statement 1): 22 nodes, 18 trees
+  (3 each of the six kinds), 107 of 107 leaves; 26 nodes, two random trees, 17 of 17. No rule is known for lobsters or spiders.
 
 ## 5. Why it does not feed itself
 
@@ -191,9 +192,9 @@ g++ -O3 -march=native -fopenmp -o game game.cpp && ./game 14            # repair
 g++ -O3 -march=native -fopenmp -o game128 game128.cpp && INNER=4 ./game128 19
 g++ -O3 -march=native -fopenmp -include array -o dfsgame dfsgame.cpp && ./dfsgame 13 3
 g++ -O3 -march=native -o wrong wrong.cpp && ./wrong 0 7 3 1; python3 wrongscan.py 17; python3 exc.py   # number of wrong nodes
-python3 near.py 26 2 2 8 lobster                           # solver (needs ortools)
+python3 near.py 22 3 7 6 spider 0; python3 near.py 26 2 2 8 lobster                           # solver (needs ortools)
 python3 cat_rule.py && python3 ../figs/three_levels_fig.py
 ```
 
-Read the repair number off `game` as the least k with "lost" 0 at every size (`val.py` does it). Costs: seconds, except `tourn 13` and `game 14` about 2 minutes, `gap3 15` about 4, `gap3 16` longer, `game128 19` about 10.
+Read the repair number off `game` as the least k with "lost" 0 at every size (`val.py` does it). Costs: seconds, except `tourn 13` and `game 14` about 2 minutes, `gap3 15` about 4, `gap3 16` stopped unfinished after 12 minutes on 3 cores with no failure printed (so 17 nodes is not claimed), `game128 19` about 10.
 Per-tree table, 7 to 12 nodes: scratch store, bulk file `levels/mine_7_12.txt.gz` (rebuild with `DUMP`).
