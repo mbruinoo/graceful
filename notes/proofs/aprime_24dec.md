@@ -211,7 +211,7 @@ Programs: [`check_aprime/`](check_aprime/), written from the definitions. I read
 
 > **Statement N.** *Let w be a word without 0 0 0 with n ≥ 18 nodes. Then its last step takes every place of its side in α-labellings (the first step is left free), except: if w = 0 1^k, where the last step is the only two-node, it takes exactly the even places.*
 
-Status: complete argument, one reader (me), one program: **Conjecture** until it is refereed. This is the first of the two assumptions of SUM.md §4 ("an end takes every place"), which referee A had tested on random words.
+*Helm note:* referee A has since passed this section and covered its base, 18 to 94 nodes, with a program of its own ([`base_A.md`](../../tools/meet/referee/base_A.md) §8); entered as **Proved** in README §42. Status when written: complete argument, one reader (me), one program: **Conjecture** until it is refereed. This is the first of the two assumptions of SUM.md §4 ("an end takes every place"), which referee A had tested on random words.
 
 *Base:* 18 to 26 nodes from the tables and search ([`ends.cpp`](check_aprime/ends.cpp)), 27 to 94 by the walk (run to 107): nothing open.
 
