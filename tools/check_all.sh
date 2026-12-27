@@ -164,7 +164,7 @@ quick && check tB "Theorem B and A′: search alone at 18 to 21, hand text read 
   "demands 12685 no failure"
 full && check tB "Theorem B and A′: run.sh (section 6 and 8 of the proof file)" - \
   "cd notes/proofs/check_aprime && sh run.sh $B/aprime | tee $B/aprime.out
-   awk '/^n [0-9]+ words .* left after one cut/{ if(\$2>=28){a+=\$6; l+=\$12} } END{printf \"SUM kindA allowed %.0f left %.0f\n\",a,l}' $B/aprime.out
+   awk '/^n [0-9]+ words .* left after one cut/{ if(\$2>=28){a+=\$6; l+=\$13} } END{printf \"SUM kindA allowed %.0f left %.0f\n\",a,l}' $B/aprime.out
    awk -F'[= ]' '/^n=[0-9]+ part/{for(i=1;i<NF;i++) if(\$i==\"found\") s+=\$(i+1)} END{printf \"SUM tail_second %.0f\n\",s}' $B/aprime.out" \
   "n 24 .* found 122099 .* open 0 bad 0" "n 27 .* allowed 455582 .* open 0" "SUM kindA allowed 742732070 left 50527" "^64$" \
   "listed demands 13, labelled and tested 13, open 0" "SUM tail_second 3818662" "cuts of the hand proof carried out: 22631, built and right 22631, wrong 0" \
