@@ -51,7 +51,7 @@ The method of Theorem 1, four-letter spine words, a ring lemma and a finite tabl
 
 The joining rule is Classical (Kotzig 1973, Lemma 5; with a second tree that is only graceful, Chen, Lu and Yeh 1997, Theorem 1). Every induction for Theorems 2 to 5 uses it: cut the spine, label the pieces, stack the labellings. A second tool, a "block" removed from both ends of the spine, is used for lobsters. The parity count modulo 2 is Theorem 1.1 of Brinkmann, Crevals, Mélot, Rylands and Steffen 2012 (Classical); we use it with forced positions, and Theorem 1 uses the exact form.
 
-The data that a linear diagram of a graceful tree encodes (§2.2), one position for each edge length, is Sheppard's labelling sequence (1976), drawn as a chessboard by Haviar and Ivaška (2015).
+The linear diagram (§2.2) is in print: Alemany-Puig, Esteban and Ferrer-i-Cancho draw a graceful caterpillar with its vertices at consecutive integers of a line and its edges as semicircles, and read each label as a length ([arXiv:2312.04487](https://arxiv.org/abs/2312.04487), 2023, Figure 1.1(c)); Li draws a graceful tree with arcs marked by their lengths ([arXiv:2610.34877](https://arxiv.org/abs/2610.34877), 2026). That the edges of an α-labelling, taken as intervals of the line, share a unit interval was observed by Frucht (1992–93; reported in Gallian's survey). One position for each length is Sheppard's labelling sequence (1976).
 
 ### 1.3 Related work
 
@@ -313,6 +313,7 @@ The check for letters 0123 does the step and the base from 41 to 53 vertices. Th
 
 ## 9. References
 
+* L. Alemany-Puig, J. L. Esteban, R. Ferrer-i-Cancho, Maximum linear arrangement: exact algorithms for specific classes of graphs and approximation algorithms for wide classes of graphs, [arXiv:2312.04487](https://arxiv.org/abs/2312.04487), 2023.
 * D. Anick, Counting graceful labelings of trees: a theoretical and empirical study, *Discrete Appl. Math.* 198 (2016) 65–81, [doi](https://doi.org/10.1016/j.dam.2015.05.031).
 * G. Brinkmann, S. Crevals, H. Mélot, L. Rylands, E. Steffen, α-labelings and the structure of trees with nonzero α-deficit, *DMTCS* 14:1 (2012) 159–174, [link](https://dmtcs.episciences.org/569).
 * L. Brankovic, C. Murch, J. Pond, A. Rosa, Alpha-size of trees with maximum degree three and perfect matching, *Proc. AWOCA 2005*, 47–56.
@@ -322,11 +323,13 @@ The check for letters 0123 does the step and the base from 41 to 53 vertices. Th
 * W.-C. Chen, H.-I. Lu, Y.-N. Yeh, Operations of interlaced trees and graceful trees, *Southeast Asian Bull. Math.* (1997) 337–348.
 * F. R. K. Chung, F. K. Hwang, Rotatable graceful graphs, *Ars Combin.* 11 (1981) 239–250.
 * W. Fang, A computational approach to the graceful tree conjecture, [arXiv:1003.3045](https://arxiv.org/abs/1003.3045).
+* R. Frucht, Nearly graceful labelings of graphs, *Scientia* 5 (1992–93) 47–59 (as reported in Gallian's survey).
+* J. A. Gallian, A dynamic survey of graph labeling, *Electron. J. Combin.*, Dynamic Survey DS6.
 * C. Huang, A. Kotzig, A. Rosa, Further results on tree labellings, *Utilitas Math.* 21C (1982) 31–48.
-* M. Haviar, M. Ivaška, *Vertex Labellings of Simple Graphs*, Research and Exposition in Mathematics 34, Heldermann, 2015.
 * A. Kotzig, On certain vertex-valuations of finite graphs, *Utilitas Math.* 4 (1973) 261–290.
 * E. Krop, Lobsters with an almost perfect matching are graceful, [arXiv:1402.3994](https://arxiv.org/abs/1402.3994).
 * G. Lapierre, S. McGuinness, Constructing trees with graceful labelings using caterpillars, *JCMCC* 94 (2015) 313–321.
+* S. Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877), 2026.
 * A. G. Luiz, *Graceful labellings and neighbour-distinguishing labellings of graphs*, doctoral thesis, Unicamp, 2018.
 * A. G. Luiz, C. N. Campos, R. B. Richter, *Graphs Combin.* 36 (2020) 1655–1673, [doi](https://doi.org/10.1007/s00373-020-02226-0).
 * A. G. Luiz, C. N. Campos, R. B. Richter, On α-labellings of lobsters and trees with a perfect matching, *Discrete Appl. Math.* 268 (2019) 137–151, [doi](https://doi.org/10.1016/j.dam.2019.05.004).

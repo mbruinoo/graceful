@@ -16,7 +16,7 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 
 ## Open with the author
 * Paper: title (still names only placement), author line and how-it-was-made statement, the Krop sentence (his decision; the Krop Proposition 2.5 defect and the Lapierre–McGuinness gap are unrefereed and go to nobody outside), where to deposit nine data files, reference details for three unopened papers.
-* Lookups: Unicamp report IC-17-14 (2017) or Luiz, Campos, Richter 2019 (DAM 268) — top; Sheppard 1976; Haviar and Ivaška 2015; Panigrahi and Mishra 2009; Brankovic et al. 2005; Sethuraman and Murugan 2016; Barrientos–Minion 2019 under 10 MB.
+* Lookups: Unicamp report IC-17-14 (2017) or Luiz, Campos, Richter 2019 (DAM 268) — top; Sheppard 1976; Haviar and Ivaška 2015; Panigrahi and Mishra 2009; Brankovic et al. 2005; Sethuraman and Murugan 2016; Barrientos–Minion 2019 under 10 MB; Frucht, Nearly graceful labelings of graphs, Scientia 5 (1992–93) 47–59 (α as a shared unit interval; known only through Gallian).
 * Outreach (drafts only when asked; send nothing): Younso written to by the author; Luiz next, as a question; Khalladi third. OEIS A373721: he submits himself.
 * Unanswered: may curl-reading of MathOverflow be repeated; log outside contact in the repo or not.
 

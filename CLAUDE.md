@@ -103,7 +103,7 @@ These come from the author's opening brief; treat them as standing.
   plainly that the readers are AI models. (Author, 26 Dec 2026.)
 * **Do not underclaim either.** An encoding that is in print (Sheppard's labelling sequences, the graceful
   chessboard) is credited for the data it encodes; it does not make a different drawing or way of working "the same
-  object". Say what is theirs and what is ours, each once, at full strength: "the linear diagram was not found in
+  object". Say what is theirs and what is ours, each once, at full strength: "the one-step slide between trees, and the islands of its graph, were not found in
   what we have read" is the right sentence when that is the state of the search. Self-prescribed humility that
   shrinks a real contribution is as inaccurate as overclaiming. (Author, 27 Dec 2026.)
 * **"Is this new?" means "is this worth writing up?"** A paper states its finding and cites the related work;
