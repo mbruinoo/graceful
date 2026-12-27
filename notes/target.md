@@ -30,7 +30,7 @@ Every unit must serve one target, name its missing step, and say what would end 
   the shrinking inductions for it stall on rigid labellings.
 * **Ends the attempt if:** the builder's rate at 200 nodes does not move by rule.
 
-## Option A (third; current target since 23 Dec 2026): at most 3 edges per node, as a declared goal
+## Option A (third; current target): at most 3 edges per node, as a declared goal
 
 * The slots Conjecture (README §41), which would answer Brinkmann et al. Question 6.2.1 from some size on.
   A published open problem in its own right; no written route from it to all trees.
