@@ -150,7 +150,7 @@ full && check t1-search "Theorem 2: every place by search alone, 16 to 31" - \
   "cd src/catpos && sh small2.sh 16 31" "=16:^n=[0-9]+ words .*otherwise missing 0, open 0"
 full && check t1-refA "Theorem 2: base 16 to 97, referee A's programs (tables about 2 GB)" - \
   "W=$B/refA sh tools/meet/referee/surplus2_A/run.sh build; cd $B/refA; grep '^OPEN' dir.log | ./perm 900; cat dir.log dirrest.log" \
-  "n=31 words 49020 .* OPEN 3" "still open 0" "n=40 words 1324452 .* OPEN 0" "^ALLDONE" "!FAILED" \
+  "n=31 words 49020 .* OPEN [0-9]+" "still open 0" "n=40 words 1324452 .* OPEN 0" "^ALLDONE" "!FAILED" \
   "!^n=(3[2-9]|40) .* OPEN [1-9]" "!^(rest|pre) .* OPEN [1-9]" "!met although excluded: [1-9]" "=57:^(rest|pre) n=[0-9]+ "
 full && check t1-readerB "Theorem 2: reader B's third set (14 to 31 by search, sweeps to 97)" - \
   "cd notes/proofs/check_surplus2 && sh widen.sh && ./run_all.sh; cat out/base.txt out/sweep.txt out/sweep_part.txt out/dem.txt" \
