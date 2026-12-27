@@ -53,6 +53,10 @@ These come from the author's opening brief; treat them as standing.
   default (statements for all sizes; the induction before more families). The author lifted them as restrictions
   on 22 Dec 2026: a new family, or an exhaustive check pushed to larger sizes, is welcome when the helm judges
   it gets closer to solving the problem or adds something to the field. Say which it is when starting one.
+* **"Reportedly"** (proposed by the helm, 27 Dec 2026, at the author's request for such a word; his to rename): when
+  the author opens a remark with it ("Reportedly, I've uploaded a new PDF to the Drive") he is giving a pointer, not
+  a fact or an instruction. It may be out of date, and the helm may know it already. Look at the thing itself, come
+  to your own conclusion about what it is and what it calls for, and say what you found.
 * **"Explain this to Emily"** is the author's shorthand for: explain the latest result to a middle school math
   teacher. Plain words, one concrete small example, no notebook vocabulary without a picture. (Author, 21 Dec 2026.)
 * **Say "nodes".** In replies and reports to the author, call the vertices of a tree *nodes*, not "dots".
@@ -119,6 +123,12 @@ These come from the author's opening brief; treat them as standing.
   The helm session itself runs on the scarcer model: keep its own turns short, give searches and reading to Sonnet
   workers. There is no cap on the number of Opus workers (the earlier "two at a time" was a heuristic; the author
   removed it on 27 Dec 2026): the 80% rule is the limit. (Author, 27 Dec 2026.)
+* **Cheapest model that can do the job.** Sonnet is the default worker: searches, reading, scans and measurements,
+  second programs, pictures, write-ups, ledger rows, first drafts of proofs along a known route, and the first
+  referee pass that looks for a counterexample by program. Haiku for mechanical jobs (re-running checks, counting,
+  format repairs). Opus only where a cheaper pass has shown the need: a proof with no known route, or the deciding
+  read of an argument. Each brief says why its model was chosen. (Author, 27 Dec 2026: "Sonnet was more capable than
+  we thought".)
 * **Score a unit by the smallest piece it handles, not by how many trees it covers.** The route to all trees is a
   list of things a smallest counterexample cannot contain, plus a proof that every tree contains one of them. So for
   each result say how small a piece it lets us cut off or attach, at how many nodes of the tree, and under what

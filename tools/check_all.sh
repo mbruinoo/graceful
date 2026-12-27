@@ -163,7 +163,7 @@ quick && check tA "Theorem A: end pieces, exclusions, hand text on a few words (
    $B/a26_kinds 27 84; $B/a26_excluded 14 20; $B/a26_follow few 85 87; $B/a26_spot 600 43 84 1" \
   "allowed 1782, OPEN 0;.* allowed 7142, OPEN 0" "=7: nodes: excluded [0-9]+, met 0$" "43..84 nodes: random demands 1169, OPEN 0" "!OPEN [1-9]" "!wrong [1-9]"
 full && check tA "Theorem A: every row of §6 of the proof file, base to 57" - \
-  "TOP=57 B=$B/a26 sh $AP26/run.sh" "!OPEN [1-9]" "!open [1-9]" "!wrong [1-9]" "!met [1-9]" \
+  "$AP26 && TOP=57 B=$B/a26 sh run.sh" "!OPEN [1-9]" "!open [1-9]" "!wrong [1-9]" "!met [1-9]" \
   "allowed 1782, OPEN 0;.* allowed 7142, OPEN 0"
 
 # ---------------------------------------------------------------- Theorem B (and the earlier A′)

@@ -176,6 +176,24 @@ are in [`src/lobster/DEG3.md`](src/lobster/DEG3.md).
 
 ![the four things a spine node may carry, and one step of the argument](figures/lobster_deg3.png)
 
+## Inner node as a joint
+
+Two trees can be joined by a new edge if the two nodes at its ends can be given numbers that fit. For a [lobster](#lobster) this
+was known for the two ends of the spine. The picture shows how to steer a node v in the middle: cut the spine next to v, label
+each piece alone, and put one labelling inside the other. The orange piece holds the smallest numbers and pushes v up by 3.
+Statement and its exact status: [`notes/proofs/lobster_every_node_27dec.md`](notes/proofs/lobster_every_node_27dec.md).
+
+![a lobster in three pieces, and its linear diagram](figures/lobster_every_node.png)
+
+## Stiff side
+
+Cut a lobster at a node v of the spine and read one of the two parts outward from v. Leave out its first few letters. The part
+is stiff if what follows is completely regular (only spine nodes with a leaf or a forked branch, say) and its far end then
+fixes a parity: in the picture, ending in a bare node is stiff, ending in a node with a leaf is allowed. The statements about
+inner nodes leave stiff sides out. Exact definition: [`notes/proofs/lobster_every_node_27dec.md`](notes/proofs/lobster_every_node_27dec.md) §2.
+
+![a stiff side and an allowed side](figures/stiff_side.png)
+
 ## K-distant tree
 
 A tree with a spine that every node can reach in at most k steps: k = 1 gives the caterpillars, k = 2 the
