@@ -29,6 +29,9 @@ for w,s in D.items():
             a,b=min(r[0]),min(r[1]); k,l=len(d[0]),len(d[1]); m=k+l-1
             # sum of edge sums: m(m-1)/2 = a k(k-1)/2 + b l(l-1)/2 - x (mod p), x = number of the last spine node counted from 0; its place from the top is k-1-x
             x=(a*(k*(k-1)//2)+b*(l*(l-1)//2)-m*(m-1)//2)%p; q=(k-1-x)%p
+            if p==3: assert q==0                                                   # the closed forms of section 6
+            elif all(c in "bd" for c in w): assert q==0
+            else: assert set(w)<=set("e0ac") and q==sum(c in "ac" for c in w)%2
             for y in s: tot[p,"agree" if y%p==q else "WRONG"]+=1
             tot[p,"words"]+=1
 print({f"mod {p}: {t}":v for (p,t),v in sorted(tot.items(),key=str)})
