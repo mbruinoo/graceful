@@ -4,7 +4,8 @@
 // members of the family are searched to the end here and have none (the note proves it for the whole family).
 //   figures/paper_for_everyone.gif          (1000 x 600, loops)
 //   figures/paper_for_everyone_result.png   (the still of the result frame)
-// Run: node src/figs/paper_for_everyone.js [directory for still frames]      (needs playwright with chromium, and ffmpeg)
+//   figures/paper_for_everyone/             (one still per frame, README.md with the captions, contact_sheet.png)
+// Run: node src/figs/paper_for_everyone.js      (needs playwright with chromium, and ffmpeg)
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
@@ -67,11 +68,60 @@ must(FAMILY.map(t => t.n).join() === "7,15", "node counts of the family");
 for (const t of [...SINGLES, ...FAMILY]) must(!alpha(t), "no α-labelling: " + t.word);
 console.log("searched to the end, no α-labelling:", [...SINGLES, ...FAMILY].map(t => t.word + "(" + t.n + ")").join(" "));
 
-// ---------- the lobster of frame 5 and the two of frame 7 ----------
+// ---------- the lobster of frame 5 ----------
 const BIG = lobster("LPCLP", true);
-const PIECES = ["0LPLPPL0LP0", "0PLLP0PLPL0"].map(w => lobster(w, false));
-for (const p of PIECES) must(p.n >= 22 && !p.word.includes("000") && !p.word.includes("C"), "a piece of the kind of Theorem 4: " + p.word + " " + p.n);
-must(!(PIECES[0].word + PIECES[1].word).includes("000"), "the joined spine has no three bare nodes");
+
+// ---------- frames 8 to 11: a lobster between two trees that are not lobsters (note section 6; proof file Theorem 6) ----------
+// The theorem needs far larger pieces than a picture holds, so this small joined tree is labelled by search and checked.
+function shape(pos, E) { return { n: pos.length, pos, E }; }
+const MID = lobster("0PLP0", false);                          // spine of 5, its two ends are a and b
+const L = shape(MID.nodes.map(v => [370 + v.col * 65, 310 + v.depth * 65]), MID.E);
+const leg = (pos, E, from, pts) => pts.reduce((u, q) => { pos.push(q); E.push([u, pos.length - 1]); return pos.length - 1; }, from);
+const P = (() => { const pos = [[150, 310]], E = [];          // a node of 4 edges, three branches three deep
+  const x = leg(pos, E, 0, [[195, 310], [240, 310], [285, 310]]);
+  leg(pos, E, 0, [[118, 270], [86, 230], [54, 190]]); leg(pos, E, 0, [[118, 350], [86, 390], [54, 430]]); leg(pos, E, 0, [[178, 250]]);
+  return Object.assign(shape(pos, E), { join: x }); })();
+const B = (() => { const pos = [[850, 310]], E = [];          // a node of 5 edges, another shape
+  const y = leg(pos, E, 0, [[805, 310], [760, 310], [715, 310]]);
+  leg(pos, E, 0, [[885, 265], [920, 225], [965, 225]]); leg(pos, E, 0, [[885, 355], [920, 395], [965, 395]]);
+  leg(pos, E, 0, [[850, 240]]); leg(pos, E, 0, [[850, 380]]); 
+  return Object.assign(shape(pos, E), { join: y }); })();
+const isLobster = t => { let keep = new Set([...Array(t.n).keys()]);   // cut all leaves twice: what is left must be a path
+  const deg = v => t.E.filter(([a, b]) => keep.has(a) && keep.has(b) && (a === v || b === v)).length;
+  for (let r = 0; r < 2; r++) keep = new Set([...keep].filter(v => deg(v) > 1));
+  return [...keep].every(v => deg(v) <= 2); };
+must(isLobster(L) && !isLobster(P) && !isLobster(B), "the middle is a lobster, the two others are not");
+const JOIN = { n: L.n + P.n + B.n, E: [], piece: [] };        // nodes: the lobster first, then P, then B
+[[L, 0], [P, L.n], [B, L.n + P.n]].forEach(([t, o], k) => t.E.forEach(([a, b]) => { JOIN.E.push([a + o, b + o]); JOIN.piece.push(k); }));
+JOIN.E.push([0, L.n + P.join]); JOIN.piece.push(3); JOIN.E.push([MID.word.length - 1, L.n + P.n + B.join]); JOIN.piece.push(3);
+function graceful({ n, E }) {                                 // swap two numbers until no difference is missing (seeded)
+  let seed = 1; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const inc = [...Array(n)].map(() => []); E.forEach(([a, b], i) => { inc[a].push(i); inc[b].push(i); });
+  for (let tries = 0; tries < 400; tries++) {
+    const f = [...Array(n).keys()]; for (let i = n - 1; i; i--) { const j = Math.floor(rnd() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
+    const d = E.map(([a, b]) => Math.abs(f[a] - f[b])), c = Array(n).fill(0), w = Array(n).fill(1); d.forEach(x => c[x]++);
+    let miss = 0; for (let x = 1; x < n; x++) if (!c[x]) miss++;
+    for (let step = 0; step < 4000 && miss; step++) {
+      let best = null, bs = -1e18;
+      for (let u = 0; u < n; u++) for (let v = u + 1; v < n; v++) {
+        const es = new Set([...inc[u], ...inc[v]]); [f[u], f[v]] = [f[v], f[u]]; let gain = 0; const nd = [];
+        for (const i of es) { const x = Math.abs(f[E[i][0]] - f[E[i][1]]); c[d[i]]--; if (!c[d[i]]) gain -= w[d[i]]; nd.push([i, x]); }
+        for (const [, x] of nd) { if (!c[x]) gain += w[x]; c[x]++; }
+        for (const [, x] of nd) c[x]--; for (const [i] of nd) c[d[i]]++; [f[u], f[v]] = [f[v], f[u]];
+        const sc = gain + rnd() * 0.01; if (sc > bs) { bs = sc; best = [u, v]; } }
+      if (bs < 0.5) for (let x = 1; x < n; x++) if (!c[x]) w[x]++;            // stuck: make the missing lengths dearer
+      const [u, v] = best; [f[u], f[v]] = [f[v], f[u]];
+      for (const i of new Set([...inc[u], ...inc[v]])) { c[d[i]]--; d[i] = Math.abs(f[E[i][0]] - f[E[i][1]]); c[d[i]]++; }
+      miss = 0; for (let x = 1; x < n; x++) if (!c[x]) miss++;
+    }
+    if (!miss) return f;
+  }
+  return null;
+}
+const G = graceful(JOIN); must(G, "a graceful labelling of the joined tree");
+must(JOIN.E.length === JOIN.n - 1 && [...G].sort((a, b) => a - b).every((x, i) => x === i), "numbers 0..n-1 once each");
+must(JOIN.E.map(([a, b]) => Math.abs(G[a] - G[b])).sort((a, b) => a - b).every((x, i) => x === i + 1), "differences 1..n-1 once each");
+console.log("joined tree:", JOIN.n, "nodes; numbers", G.join(" "));
 
 // ---------- drawing ----------
 const text = (x, y, s, size, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || "middle"}" font-size="${size}"${o.fill ? ` style="fill:${o.fill}"` : ""}${o.op != null ? ` opacity="${o.op}"` : ""}${o.it ? ' font-style="italic"' : ""}>${s}</text>`;
@@ -165,18 +215,37 @@ S.push(["except", 5.5, () => {
     h += text(x + dx * (m + 1) / 2, 570, t.n + " nodes", 22); x += dx * (m + 1) + 70; });
   return h + text(x, 470, "then 23, 31, 39, …", 26, { anchor: "start" }); }]);
 
-S.push(["join", 5.5, t => {
-  let h = title("For larger ones we can also choose, within limits,", "the numbers at the two ends of the path. So pieces join up.");
-  const dx = 40, dy = 58, y = 300, m0 = PIECES[0].word.length, a = ease((t - 1.2) / 1.0), gap = 150 - 75 * a;
-  const x0 = 500 - gap / 2 - (m0 - 1) * dx, x1 = 500 + gap / 2, e0 = [x0 + (m0 - 1) * dx, y], e1 = [x1, y];
-  const ring = ([x, yy]) => `<circle cx="${x}" cy="${yy}" r="18" fill="${YEL}"/>`;
-  h += ring([x0, y]) + ring(e0) + ring(e1) + ring([x1 + (PIECES[1].word.length - 1) * dx, y]);
-  if (t > 2.3) h += line(e0, e1, "#dd6b20", 8).replace("/>", ` opacity="${ease((t - 2.3) / 0.4)}"/>`);
-  h += small(PIECES[0], x0, y, dx, dy, 9) + small(PIECES[1], x1, y, dx, dy, 9);
-  if (t > 2.3) h += text(500, 258, "one new edge", 24, { op: ease((t - 2.3) / 0.4) });
-  h += text(500, 500, "Yellow: the ends whose numbers we choose.", 24);
-  h += text(500, 558, "Only under the conditions in the paper: large enough, certain shapes, not every pair of numbers.", 20, { fill: GREY });
-  return h; }]);
+const PC = [INK, BLUE, GREEN, "#dd6b20"];                     // lobster, first tree, second tree, new edges
+function pieces(stage, t) {                                   // stage 0 the lobster; 1 the first tree arrives; 2 the second
+  const draw = (tr, col, op = 1, off = 0) => `<g opacity="${op}" transform="translate(${off},0)">` + tr.E.map(([a, b]) => line(tr.pos[a], tr.pos[b], col, 3)).join("")
+    + tr.pos.map(q => dot(q[0], q[1], 9, col, col, 1)).join("") + "</g>";
+  const a = L.pos[0], b = L.pos[MID.word.length - 1];
+  let h = `<circle cx="${a[0]}" cy="${a[1]}" r="20" fill="${YEL}"/><circle cx="${b[0]}" cy="${b[1]}" r="20" fill="${YEL}"/>`;
+  [[P, a, BLUE, 1, -40], [B, b, GREEN, 2, 40]].forEach(([tr, end, col, k, from]) => { if (stage < k) return;
+    const u = stage === k ? ease((t - 0.3) / 0.8) : 1, v = stage === k ? ease((t - 1.2) / 0.5) : 1;
+    h += line(end, tr.pos[tr.join], PC[3], 6).replace("/>", ` opacity="${v}"/>`) + draw(tr, col, u, from * (1 - u)); });
+  h += draw(L, INK) + text(500, 520, stage ? "" : "a lobster; yellow: the ends of its path", 24);
+  if (stage) h += text(500, 520, "a lobster in the middle", 24) + text(170, 480, "not a lobster", 24, { fill: BLUE, op: stage === 1 ? ease((t - 1) / 0.5) : 1 })
+    + (stage === 2 ? text(850, 480, "another, not a lobster", 24, { fill: GREEN, op: ease((t - 1) / 0.5) }) : "");
+  return h;
+}
+const SMALL = [text(500, 562, "Small example, checked directly. The theorem is for larger pieces and has conditions", 19, { fill: GREY }),
+  text(500, 586, "(one of the two added trees needs the stronger numbering): see the paper.", 19, { fill: GREY })].join("");
+
+S.push(["ends", 4, () => title("For many larger lobsters we can also choose, within limits,", "the numbers at the two ends of the path.") + pieces(0, 9)]);
+S.push(["first", 4.5, t => title("So a numbered tree can be attached at one end,", "and it need not be a lobster.") + pieces(1, t) + SMALL]);
+S.push(["second", 4.5, t => title("And a different tree can be attached at the other end.") + pieces(2, t) + SMALL]);
+S.push(["joined", 6, () => {
+  let h = title("The result is a new tree that can be numbered:", `every length from 1 to ${JOIN.n - 1}, exactly once.`);
+  const dx = 930 / (JOIN.n - 1), X = i => 35 + G[i] * dx, y = 488, k = 0.77;
+  h += line([20, y], [980, y], "#ccc", 1.5);
+  const arcs = JOIN.E.map(([a, b], i) => ({ x0: Math.min(X(a), X(b)), x1: Math.max(X(a), X(b)), len: Math.abs(G[a] - G[b]), col: PC[JOIN.piece[i]], join: JOIN.piece[i] === 3 }));
+  for (const e of arcs) { const rx = (e.x1 - e.x0) / 2; h += `<path d="M${e.x0} ${y}A${rx} ${rx * k} 0 0 1 ${e.x1} ${y}" fill="none" stroke="${e.col}" stroke-width="${e.join ? 4 : 1.8}"/>`; }
+  for (const e of arcs) { const x = (e.x0 + e.x1) / 2, top = y - (e.x1 - e.x0) / 2 * k;
+    h += `<rect x="${x - 9}" y="${top - 6}" width="18" height="12" fill="#fff"/>` + text(x, top + 5, e.len, 14, { fill: e.col }); }
+  for (let v = 0; v < JOIN.n; v++) { const col = PC[v < L.n ? 0 : v < L.n + P.n ? 1 : 2]; h += dot(X(v), y, 12, "#fff", col, 2.4) + text(X(v), y + 5, G[v], 14); }
+  [["the lobster", PC[0], 215], ["first tree", PC[1], 385], ["second tree", PC[2], 545], ["new edges", PC[3], 715]].forEach(([w, c, x]) => { h += dot(x, 523, 8, c, c) + text(x + 15, 530, w, 21, { anchor: "start" }); });
+  return h + SMALL; }]);
 
 S.push(["credit", 7, () => {
   let h = text(500, 70, "Who did what", 34);
@@ -194,6 +263,22 @@ S.push(["credit", 7, () => {
 
 const sceneAt = (i, t) => S[i][2](t);
 
+const SMALLSAY = "Small type: a small example, checked directly. The theorem is for larger pieces and has conditions (one of the two added trees needs the stronger numbering): see the paper.";
+const CAPTIONS = {
+  tree: "A tree: nodes joined by edges, with no loops.",
+  puzzle: "The puzzle: number the nodes 0, 1, 2, … so that the differences along the edges are 1, 2, 3, …, each exactly once.",
+  line: "Now move each node to its number on a line. The difference is the length of the arc.",
+  open: "Since 1967, nobody knows whether every tree can be numbered this way.",
+  lobster: "A lobster: a path, and nothing more than two edges away from it. Ours have at most 3 edges at every node.",
+  result: "We show: apart from a few exceptions, every such lobster (3 nodes or more) can be numbered so that one gap between neighbours has every arc above it. (Computer-assisted proof.)",
+  except: "Except five small trees and one family: none of them can be numbered with such a gap. The family has 7, 15, 23, 31, 39, … nodes.",
+  ends: "For many larger lobsters we can also choose, within limits, the numbers at the two ends of the path.",
+  first: "So a numbered tree can be attached at one end, and it need not be a lobster. " + SMALLSAY,
+  second: "And a different tree can be attached at the other end. " + SMALLSAY,
+  joined: `The result is a new tree that can be numbered: every length from 1 to ${JOIN.n - 1}, exactly once. Black: the lobster. Blue and green: the two other trees. Orange: the two new edges. ` + SMALLSAY,
+  credit: "Who did what. The puzzle, and the stronger kind of numbering: Ringel, Kotzig and Rosa; Rosa 1967. These lobsters can all be numbered: Younso 2026 (preprint, not peer reviewed). The stronger numbering, for part of them: Luiz 2018. The stronger numbering for the rest, the exact exceptions, and the chosen ends: this notebook 2026 (computer-assisted), using Younso’s method and Kotzig’s joining rule. Whether every tree can be numbered is still open.",
+};
+
 (async () => {
   const frames = [], nf = Math.round(FADE * FPS);                 // [svg, seconds]; equal neighbours are merged
   const push = (h, d) => { const last = frames[frames.length - 1]; if (last && last[0] === h) last[1] += d; else frames.push([h, d]); };
@@ -201,7 +286,7 @@ const sceneAt = (i, t) => S[i][2](t);
     const [name, dur] = S[i], end = sceneAt(i, dur);
     for (let f = 0; f < Math.round(dur * FPS); f++) push(sceneAt(i, f / FPS), 1 / FPS);
     const next = sceneAt((i + 1) % S.length, 0);
-    if (name === "puzzle") continue;                              // the next scene starts from the same picture and moves it
+    if (name === "puzzle" || name === "ends" || name === "first" || name === "second") continue;                              // the next scene starts from the same picture and moves it
     for (let f = 1; f < nf; f++) { const u = f / nf;              // fade out, then in, so two texts never overlap
       push(u < 0.5 ? `<g opacity="${1 - 2 * u}">${end}</g>` : `<g opacity="${2 * u - 1}">${next}</g>`, 1 / FPS); }
   }
@@ -211,8 +296,14 @@ const sceneAt = (i, t) => S[i][2](t);
   let list = "";
   for (let i = 0; i < frames.length; i++) { const f = path.join(tmp, String(i).padStart(4, "0") + ".png");
     await shoot(frames[i][0], f); list += "file '" + f + "'\nduration " + frames[i][1].toFixed(2) + "\n"; }
-  const stills = process.argv[2];
-  if (stills) for (let i = 0; i < S.length; i++) await shoot(sceneAt(i, S[i][1]), path.join(stills, (i + 1) + "_" + S[i][0] + ".png"));
+  const dir = "figures/paper_for_everyone"; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
+  let md = "# What the note on lobsters provides, frame by frame\n\nThe [moving picture](../paper_for_everyone.gif) as stills, in order. Made by [the script](../../src/figs/paper_for_everyone.js).\n";
+  const names = S.map((_, i) => String(i + 1).padStart(2, "0") + ".png");
+  for (let i = 0; i < S.length; i++) { await shoot(sceneAt(i, S[i][1]), path.join(dir, names[i]));
+    md += `\n## ${i + 1}\n\n![frame ${i + 1}](${names[i]})\n\n${CAPTIONS[S[i][0]]}\n`; }
+  fs.writeFileSync(path.join(dir, "README.md"), md);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "1", "-i", path.join(dir, "%02d.png"),
+    "-vf", "scale=500:-1:flags=lanczos,tile=3x4:padding=8:margin=8:color=0x999999", "-frames:v", "1", path.join(dir, "contact_sheet.png")]);
   await shoot(sceneAt(S.findIndex(s => s[0] === "result"), 5.5), "figures/paper_for_everyone_result.png");
   await b.close(); fs.writeFileSync(path.join(tmp, "list.txt"), list);
   const out = "figures/paper_for_everyone.gif";
