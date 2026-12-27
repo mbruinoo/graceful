@@ -6451,7 +6451,7 @@ cited. **Classical**, to credit: its Thm 4.13 (p. 106) proves that doubling keep
 step used in the Conjecture two paragraphs up. It states as Conjecture 3.5 (p. 72; Conjecture 2 of the 2020
 paper): "Every caterpillar with diameter at least five is 0-rotatable." The theorems of this section give place
 0 to every node (0 is an even place, so the parity exception keeps it), hence settle that conjecture, in α form,
-for the caterpillars they cover: the one-ahead and two-ahead classes from 14 and 16 nodes, and every caterpillar
+for the caterpillars they cover: the one-ahead and two-ahead classes from 16 nodes, and every caterpillar
 with at most 3 edges per node and no three bare spine nodes in a row from 14,000 nodes. Not a claim of novelty
 beyond "not found in the sources searched".
 
@@ -6470,7 +6470,7 @@ the argument). Found in [`INNER3.md`](src/catpos/INNER3.md) and [`INNER4.md`](sr
 false lines were found and repaired on the way. Picture: [`figures/inner_lift.png`](figures/inner_lift.png).
 Known limits: the certificates come from one search (verified, not re-found); tests on whole trees are samples;
 below 14,000 nodes the statement is open (the printed layouts do miss a few pairs below about 3,000 nodes), and
-complete tables exist only to 24 nodes. **No literature search has been made for this statement: not a claim of
+complete tables exist only to 31 nodes (two programs, ledger row 281). **No literature search has been made for this statement: not a claim of
 novelty.**
 
 **Credit and prior work.** Built on Kotzig 1973 (Lemma 5, p. 273; Theorem 4, pp. 275–276). "Every node can get 0"

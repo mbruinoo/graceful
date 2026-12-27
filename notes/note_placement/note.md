@@ -8,13 +8,13 @@
 
 ## Abstract
 
-In an α-labelling every vertex has a *place*, its position within its colour class. We ask which places chosen vertices can take. For caterpillars of maximum degree 3 without three consecutive spine vertices of degree two, every vertex takes every place of its class, apart from one parity exception, if a balance condition on the two classes holds or if there are at least 14,000 vertices. For lobsters we place both spine ends at once. We determine which lobsters of maximum degree 3 have an α-labelling, and we join such trees to arbitrary graceful trees. Most proofs are computer-assisted.
+In an α-labelling every vertex has a *place*, its position within its colour class. We ask which places chosen vertices can take. Take a caterpillar of maximum degree 3 without three consecutive inner spine vertices of degree 2. Every vertex takes every place of its class, apart from one parity exception, if there are at least 14,000 vertices, or at least 16 and a balance condition on the two classes holds. For lobsters of maximum degree 3 we place both spine ends at once. We determine which lobsters of maximum degree 3 have an α-labelling, and we join such trees to arbitrary graceful trees. Most proofs are computer-assisted.
 
 ## 1. Introduction
 
 The Graceful Tree Conjecture of Ringel, Kotzig and Rosa says that every tree has a graceful labelling. An α-labelling (Rosa 1967) is a stronger kind. Two trees can be joined by an edge, keeping an α-labelling, when the two ends of the new edge sit at matching places (Kotzig 1973). The joining is then only as useful as the knowledge of *which places a chosen vertex can take*. This note records such knowledge for caterpillars and lobsters, and what it gives.
 
-All terms are defined in §2. Throughout, a *path of spine vertices of degree two* refers to consecutive vertices of the spine that have no pendant branch.
+All terms are defined in §2. Throughout, a spine vertex is *bare* if nothing hangs at it.
 
 **Status words.** *Proved* means: a complete argument is written in the file cited, and it passed the project's two-reader route (one reader attacked the argument, a second wrote the clean version with its own check; for results before 23 December 2026, two readers found no gap). The readers and referees are separate sessions of an AI model, not people. *Classical* means due to others, cited. *Conjecture* means believed, not proved. *Observation* means found by computer within the stated bound. *Fails* means a counterexample is recorded. "Computer-assisted" means that part of the proof is a finite computation (§8). "Machine-checked" means checked in Lean 4; the theorems of §3 to §6 are not in Lean, apart from what is marked so.
 
@@ -24,9 +24,9 @@ All terms are defined in §2. Throughout, a *path of spine vertices of degree tw
 
 **Theorem 2 (large caterpillars; Proved, computer-assisted).** The same conclusion, with the same exception, holds for every caterpillar with **n ≥ 14,000** vertices, maximum degree at most 3 and no three consecutive marked vertices, with no condition on the classes.
 
-In particular every vertex v of these trees can receive the label 0 in a graceful labelling.
+In particular every vertex v of these trees can receive the label 0 in a graceful labelling. That the exceptional vertex takes no odd place is Classical (Anick 2016, Theorem 3).
 
-**Theorem 3 (lobsters, both spine ends; Proved, computer-assisted).** A lobster of maximum degree at most 3 is written as a spine word over 0, 1, 2, 3 (§2.4) with no 000, and has n vertices. Let p, q be places for the first and last spine vertex, distinct if the two are in the same class, with min(p, q) ≤ 4, and if min(p, q) = 0 then max(p, q) ≥ 5. If n ≥ 22, some α-labelling puts the ends on p and q, unless the parity obstruction of §2.3 excludes the pair, or the tree is one of two explicit lobsters (with 22 and 25 vertices) with particular places. For words over 0, 1, 2 the statement holds from n ≥ 19 with no other exception.
+**Theorem 3 (lobsters, both spine ends; Proved, computer-assisted).** Let a lobster of maximum degree at most 3 with n vertices be given by a spine word over 0, 1, 2, 3 (§2.4) with no 000. Let p, q be places for the first and last spine vertex, distinct if the two are in the same class, with min(p, q) ≤ 4, and if min(p, q) = 0 then max(p, q) ≥ 5. If n ≥ 22, some α-labelling puts the ends on p and q, unless the parity obstruction of §2.3 excludes the pair, or the tree is one of two explicit lobsters (with 22 and 25 vertices) with particular places. For words over 0, 1, 2 the statement holds from n ≥ 19 with no other exception.
 
 **Theorem 4 (both ends far from the extremes; Proved, computer-assisted).** For a lobster over 0, 1, 2 whose spine word contains none of 111111, 202020, 020202, any two places of the spine ends that are each at least 23 from the lowest and the highest place of their class (17 if both ends are in one class, the places then distinct) are realised by an α-labelling.
 
@@ -42,9 +42,9 @@ The joining rule is Classical (Kotzig 1973, Lemma 5; with a second tree that is 
 
 *Paths.* Depth sets of path vertices: Kotzig 1973 (end vertex) and Cattell 2007 (every vertex, with the corrections noted in an earlier note of ours).
 
-*Caterpillars.* Rosa 1967 labels every caterpillar, with a spine end on place 0. Chung and Hwang 1981 prove that in a caterpillar whose spine vertices all carry the same number of leaves (the ends one more) every vertex can get 0 in a graceful labelling; this contains one tree per size of our class. Luiz, Campos and Richter 2020 (Theorem 16) show that every vertex can get 0 for caterpillars with a perfect matching, and state as their Conjecture 2: "All caterpillars with diameter at least five are 0-rotatable." Theorems 1 and 2 settle it, in α form, for the trees they cover. The name *universal α-graceful* for "every vertex gets 0 or the largest label in some α-labelling" is from Makadia, Karavadiya and Kaneria 2019 (*Proyecciones*).
+*Caterpillars.* Rosa 1967 labels every caterpillar, with a spine end on place 0. Chung and Hwang 1981 prove that in a caterpillar whose spine vertices all carry the same number of leaves (the ends one more) every vertex can get 0 in a graceful labelling; this contains one tree of our class for each even number of vertices. Luiz, Campos and Richter 2020 (Theorem 16) show that every vertex can get 0 for caterpillars with a perfect matching, and state as their Conjecture 2: "All caterpillars with diameter at least five are 0-rotatable." Theorems 1 and 2 settle it, in α form, for the trees they cover. The name *universal α-graceful* for "every vertex gets 0 or the largest label in some α-labelling" is from Makadia, Karavadiya and Kaneria 2019 (*Proyecciones*).
 
-*Lobsters.* That these lobsters are graceful is not new in several cases: Morgan 2005 (perfect matching), Krop 2014 (almost perfect matching; our reading found a gap in the proof), Luiz 2018, Theorem 4.4 (α for lobsters of maximum degree 3 with no vertex carrying two leaves off the spine, and at most one forbidden ending). Younso (November 2026, preprint) claims graceful for all lobsters of maximum degree 3. A December 2026 repository claims graceful for lobsters of maximum degree 4; it is not peer reviewed and we did not run its checker. We found no statement that places the spine ends.
+*Lobsters.* That these lobsters are graceful is not new in several cases: Morgan 2005 (perfect matching), Krop 2014 (almost perfect matching; the proof uses its Proposition 2.5, which is false as printed: take a path of 4 vertices with a second leaf at its second vertex), Luiz 2018, Theorem 4.4 (α for lobsters of maximum degree 3 with no vertex carrying two leaves off the spine, and at most one forbidden ending). Younso (November 2026, preprint) claims graceful for all lobsters of maximum degree 3. A [December 2026 repository](https://github.com/sparklesviii23/solved-conjectures/blob/main/results/graph-theory/bermond-degree-four/PROOF.md) claims graceful for lobsters of maximum degree 4; it is not peer reviewed and we did not run its checker. A second preprint of Younso ([hexagon 2612.01789](https://hexagonmath.org/2612.01789v4), December 2026, read in part, not peer reviewed) claims that every tree above some unstated size is graceful. If right, it contains the graceful, but not the α or the placement, part of our statements for large trees. We found no statement that places the spine ends.
 
 *Joining.* Huang, Kotzig and Rosa 1982 glue at vertices labelled 0. Barrientos and Minion 2019 build chains of α-trees glued at vertices on 0 and on the gap. Lapierre and McGuinness 2015 attach rooted trees at every vertex of an inner tree. Broersma and Hoede 1999 double a tree across a perfect matching; Luiz 2018, Theorem 4.13, shows that this keeps α. None of these lets the joined vertex be chosen.
 
@@ -72,7 +72,7 @@ A place 0 is the label 0 or n−1 in a graceful labelling, so "v takes place 0" 
 
 *Proof of (a).* Keep the places of X and raise the places of Y by the number of vertices of X in the same class of T. The sums inside X are 0, …, |X|−2; those inside Y become |X|, …, n−2; the new edge has sum |X|−1. *Proof of (b).* Raise the labels of the class of X not containing x (the low class being x's) by |Y|, and label Y by f + (|Y|−1−γ), where γ is the given labelling and f the size of x's class. The edges of Y keep the labels 1, …, |Y|−1, those of X get |Y|+1, …, n−1, and the new edge gets |Y|. ∎
 
-In (a), X is placed "outside" and Y "inside". For k pieces the same rule applied repeatedly gives a stacking lemma: one gives the k−1 new edges different levels and checks one equation for each (proof file for Theorem 2, §2). Both forms of (a) are machine-checked (Lean); the stacking lemma is not.
+In (a), X is placed "outside" and Y "inside". For k pieces the same rule applied repeatedly gives a stacking lemma: one gives the k−1 new edges different levels and checks one equation for each (proof file for Theorem 2, §2). Lemma 1, (a) and (b), is machine-checked (Lean); the stacking lemma is not.
 
 **Proposition 2 (hanging a tree at a full root; Proved, machine-checked).** Call (X, v) *full* if v takes every place of its class, and let f be that class size. If (X, v) is full, a rooted tree (C, c) has all of 0, …, f−1 among the places of c, and C has at most f vertices at odd distance from c, then X with C hung at v by the edge vc is again full at v. (Lemma 1 and reversal; [earlier note](../note_root_positions/note.md), Theorem J.)
 
@@ -82,9 +82,9 @@ In (a), X is placed "outside" and Y "inside". For k pieces the same rule applied
 
 *Proof.* Summing all edge sums counts p(v) deg(v) times, and gives (n−1)(n−2)/2. Subtract Σ_v p(v) = a(a−1)/2 + b(b−1)/2; with n = a+b the difference is (a−1)(b−1). ∎
 
-Modulo 2 only the vertices of degree 2 remain, and the statement is Theorem 1.1 of Brinkmann et al. (Classical). Shiue and Lu 2012 use the same two-way count for the shortest edges.
+Modulo 2 only the vertices of even degree remain; in a tree of maximum degree 3 these are the vertices of degree 2. Modulo 2 the statement is Theorem 1.1 of Brinkmann et al. (Classical). Shiue and Lu 2012 use the same two-way count for the shortest edges.
 
-**Forced places.** If a spine end is a leaf on place 0, then its neighbour is on place 0 of the other class, because the edge with sum 0 joins the two places 0; if that neighbour has degree 2, its other neighbour is on place 1, because of the sum 1. The same holds from the top. A request (places for some vertices) is **excluded** if the forced places make the two sides of Lemma 3 differ modulo 2: on each class, the sum over the degree-2 vertices modulo 2 is known when all of them, or all vertices of odd degree, have known places, and if it is known on both classes, the total is wrong. An excluded request cannot be met. Each proof file states the list of forced vertices for its setting.
+**Forced places.** If a spine end is a leaf on place 0, then its neighbour is on place 0 of the other class, because the edge with sum 0 joins the two places 0; if that neighbour has degree 2, its other neighbour is on place 1, because of the sum 1. The same holds from the top. Call a vertex *known* if its place is requested or forced in this way. On a class, the sum of the places of the degree-2 vertices is known modulo 2 if all of them are known, or if all vertices of odd degree in the class are known (the sum of all places is fixed). A request (places for some vertices) is **excluded** by the parity obstruction if this sum is known on both classes and the total is not (a−1)(b−1) modulo 2. An excluded request cannot be met. Each proof file states the list of forced vertices for its setting.
 
 ### 2.4 Caterpillars, lobsters, words
 
@@ -105,8 +105,8 @@ A *lobster* is a tree that becomes a caterpillar when its leaves are deleted. In
 *By hand* from 98 vertices on. *By computer:* every size from 16 to 97, by two sets of programs that share no code; at 31 vertices also by search alone (352,180,592 demands, 0 open).
 
 Earlier theorems of this line, all **Proved** with computer-checked bases, are now special cases (apart from the size 15 in the second):
-* evenly leafed caterpillars, n ≥ 16 ([proof](../proofs/catpos_23dec.md));
-* all spine vertices of degree 2 in one class, n ≥ 15 ([proof](../proofs/sameside_24dec.md));
+* words with no 000 and no 1111 in which, on every stretch of the spine, the numbers of bare vertices in the two classes differ by at most 2, n ≥ 16 ([proof](../proofs/catpos_23dec.md));
+* all marked vertices in one class, n ≥ 15 ([proof](../proofs/sameside_24dec.md));
 * the same with "at most 1 ahead" in place of 2, n ≥ 16 ([proof](../proofs/wide_24dec.md)).
 
 **Theorem 2** is as stated in §1.1. **Proved**, computer-assisted ([proof](../proofs/inner_25dec.md)).
@@ -117,7 +117,7 @@ Earlier theorems of this line, all **Proved** with computer-checked bases, are n
 
 *The method on a small tree: the pieces are stacked so that the long pieces lift v to its place. The theorem needs 14,000 vertices; the picture only shows the stacking.*
 
-Theorem 2 rests on Theorem 1, Theorems A and B below. The same proof gives 12,500 vertices; we state the number that was refereed as a whole. **Observation:** complete tables reach only 24 vertices, and there, among all caterpillars of maximum degree 3, the only places missed (the exception aside) are on paths of 17 and 21 vertices (for paths of 4k+1 vertices: Classical, Cattell 2007). Whether Theorem 2 holds below 14,000 vertices is a **Conjecture** from 16 vertices on (trees of Theorem 1 aside). The printed layouts of the proof do miss some requests below about 3,000 vertices.
+Theorem 2 rests on Theorem 1, Theorems A and B below. The same proof gives 12,500 vertices; we state the number that was refereed as a whole. **Observation** (all caterpillars of maximum degree at most 3 with 16 to 31 vertices, runs of bare vertices of any length allowed; two programs, [report](../../tools/meet/referee/allcat_A.md)): the only places missed, the exception aside, are the middle places of the two ends of a path on 4k+1 vertices (Classical, Cattell 2007). Whether Theorem 2 holds below 14,000 vertices is a **Conjecture** from 16 vertices on (trees of Theorem 1 aside). The printed layouts of the proof do miss some requests below about 3,000 vertices.
 
 ### 3.1 The two ends of the spine, with no condition on the classes
 
@@ -149,7 +149,7 @@ Throughout this section spine words contain no 000.
 
 *Idea.* Induction on n. Remove a block at both ends of the spine which carries the longest edges, or cut a short piece from one end and join by Lemma 1; what is left is a shorter lobster of the same kind, asked for a pair of the same kind. *By hand:* the count modulo 2 and the words it can touch, the two tools, and the step from a word to a shorter one. *By computer:* finitely many readings of letters, and the base. For letters 0, 1, 2 the step for n ≥ 38 treats 276 cases of places and 1,096,214 branches with none open; the base 19 to 25 vertices runs over 83,466,258 pairs (1,424 excluded, none open). With the letter 3, the step for n ≥ 54 reads 286 pairs of places with 215,348,272 readings and none open, and the base covers 22 to 53 vertices.
 
-**Corollary (Proved).** Cut a word of the second kind into two pieces of at least 22 vertices each, each with a letter from {0, 2} and one from {1, 3} among its inner letters. Let A be the number of vertices of the first piece in the class of x₁, and g the number of its vertices in the class of x_L. Then every pair with p ≤ A − 2 and q ≥ g + 1 is realised, with no condition near the extremes and nothing excluded. (The proof file states 26 vertices; its referee shows 22.)
+**Corollary (Proved).** Cut a word of the second kind into two pieces of at least 22 vertices each, each with a letter from {0, 2} and one from {1, 3} among its *inner letters*, here those with at least three letters of the piece before them and at least three after. Let A be the number of vertices of the first piece in the class of x₁, and g the number of its vertices in the class of x_L. Then every pair with p ≤ A − 2 and q ≥ g + 1 is realised, with no condition near the extremes and nothing excluded. (Proof file, §10; that 22 vertices suffice was shown by its referee.)
 
 ### 4.2 Long tails
 
@@ -220,7 +220,7 @@ All of the following are **Proved** (same file).
 
 **A lobster between two arbitrary trees.** Let L be an irregular word of K, P a tree with an α-labelling and x′ at depth e, B a graceful tree with y at distance d from an end. If place e of a and place G−1−d of b are each at least 23 places from both extremes of their class (17 if a, b are in one class, and then distinct), then L with the edges ax′ and by is graceful; it has an α-labelling if B has one with y on place d.
 
-**Doubling.** Say a tree has property P if its classes are equal and every vertex takes every place of its class. Replacing every vertex by two joined vertices and hanging each old edge on either vertex of its two pairs keeps P. So every tree obtained by repeated doubling from a single edge, a tree of class C with equal classes, or a path on an even number of vertices other than 6, has P; and a tree A with P joined by any edge to a graceful tree B with |B| ≤ |A| is graceful (with an α-labelling if B has one and the class of the joined vertex has at most |A|/2 vertices). The formula, and that doubling keeps α on a balanced contree, are Luiz's (2018, pp. 67–68 and Theorem 4.13); added here are the range of places, the seeds from §3, and the last clause.
+**Doubling.** Say a tree has property P if its classes are equal and every vertex takes every place of its class. Replacing every vertex by two joined vertices and hanging each old edge on either vertex of its two pairs keeps P. So every tree obtained by repeated doubling from a single edge, a tree of class C with equal classes, or a path on an even number of vertices other than 6, has P; and a tree A with P joined by any edge to a graceful tree B with |B| ≤ |A| is graceful (with an α-labelling if B has one and the class of the joined vertex has at most |A|/2 vertices). The doubling is due to Broersma and Hoede (1999, Theorem 3); the formula, and that doubling keeps α on a balanced contree (the tree of the pairs), are Luiz's (2018, pp. 67–68 and Theorem 4.13); added here are the range of places, the seeds from §3, and the last clause.
 
 **Minimal counterexample.** If some tree is not graceful, a smallest one with N vertices has no edge that cuts off a tree A of class C, at a vertex other than its exceptional one, with |A| ≥ (3N + 2)/5.
 
@@ -229,7 +229,7 @@ All of the following are **Proved** (same file).
 ## 7. Open questions
 
 1. **The strip.** Theorems 3 and 4 cover places within 4 of an extreme, or at least 23 (17) away. Is every pair with ends in the strip 5 to 22 (5 to 16 in one class) realised, unless excluded? Is every word with a regular stretch? **Conjecture** (one writer each, not refereed): the 1,000 of the earlier form of Theorem 4 can be 250 or 125.
-2. **Three bare spine vertices.** All placement theorems forbid three consecutive spine vertices without a branch. Theorem 5 does not. What can chosen vertices take then?
+2. **Three bare spine vertices.** All placement theorems forbid three consecutive spine vertices without a branch. Theorem 5 does not. What can chosen vertices take then? For caterpillars with 16 to 31 vertices the Observation of §3 finds no new exception but the paths.
 3. **Maximum degree 4.** Do Theorems 3 to 5 have analogues for lobsters with at most 4 edges per vertex? A repository claims the weaker *graceful* (not peer reviewed). **Observation:** in depth sets of rooted trees with at most 4 edges per vertex the exceptions still grow at 17 vertices.
 4. **Three levels.** Call the *levels* of a graceful labelling the heights of a map that makes every edge go up by exactly 1 from its smaller to its larger label. Two levels for every tree is the gracious (near-α) conjecture, known and open. **Observation** (all trees with at most 16 vertices, one program, not refereed): for every tree and every leaf, some graceful labelling with at most three levels lets that leaf be deleted and its label closed up, leaving a graceful labelling. With two levels this **Fails** at 7 vertices (the spider with three paths of 2 vertices). We did not find the leaf clause stated in what was read.
 5. **Which label next to 0?** **Fails** at 15 vertices (complete search, one program): "every vertex of every tree can get a label at distance 0 or 1 from an end in some graceful labelling". A vertex joined to the centres of two stars with 9 and 3 leaves needs distance 2. **Observation:** the statement holds for all trees with at most 14 vertices.
@@ -240,23 +240,35 @@ A reader must trust the following programs. Each check verifies every labelling 
 
 | Theorem | Program folder | Command | Trusted computation |
 |---|---|---|---|
-| 1 | [check_surplus2](../proofs/check_surplus2/), [`src/catpos`](../../src/catpos/), [surplus2_A](../../tools/meet/referee/surplus2_A/) | §11 of the proof file; `tools/meet/referee/surplus2_A/run.sh`; `src/catpos/small2.sh` | base 16 to 97 vertices, two sets of programs without shared code; reader's program also follows the hand text on 30,202,519 pairs (65 to 300 vertices, 0 failures) and built 67,995 labellings |
+| 1 | [check_surplus2](../proofs/check_surplus2/), [`src/catpos`](../../src/catpos/), [surplus2_A](../../tools/meet/referee/surplus2_A/) | §11 of the proof file; `sh tools/meet/referee/surplus2_A/run.sh build` (tables about 2 GB); `cd src/catpos && sh small2.sh 16 31` | base 16 to 97 vertices, two sets of programs without shared code; reader's program also follows the hand text on 30,202,519 pairs (65 to 300 vertices, 0 failures) and built 67,995 labellings |
 | 2 | [check_inner](../proofs/check_inner/) | `cd notes/proofs/check_inner && sh run.sh /tmp/inner` (needs numpy, scipy, highspy, python-flint, gmpy2) | finite facts on short pieces by two programs; about 210,800 linear certificates verified in exact fractions by two checkers. The certificates come from one search: verified, not re-found. Whole labellings built and tested to 39,842 vertices |
 | A | [check_aprime26](../proofs/check_aprime26/) | `cd notes/proofs/check_aprime26 && sh run.sh` (`TOP=57` for the full base) | base 17 to 84 by three programs; short-piece lemma 13,305,134 demands |
-| B | [check_aprime](../proofs/check_aprime/) | `cd notes/proofs/check_aprime && sh run.sh`; second base: [`base_A/nbase.cpp`](../../tools/meet/referee/base_A/nbase.cpp) | base 18 to 94 vertices |
+| B | [check_aprime](../proofs/check_aprime/) | `cd notes/proofs/check_aprime && sh run.sh`; second base: [`base_A/nbase.cpp`](../../tools/meet/referee/base_A/nbase.cpp) | base 18 to 94 vertices, two programs |
 | 3, letters 012 | [check_lobster_anyletters](../proofs/check_lobster_anyletters/) | `sh notes/proofs/check_lobster_anyletters/run.sh DIR` | step: 276 cases, 1,096,214 branches; 259 words for the count; base 19 to 37; 35,796 whole labellings at 38 to 164 vertices |
-| 3, letters 0123 | [check_lobster_deg3](../proofs/check_lobster_deg3/) | `sh notes/proofs/check_lobster_deg3/run.sh DIR` | step 215,348,272 readings; base 22 to 53; at least two programs at every size; 18,811 whole labellings at 54 to 120 |
+| 3, letters 0123 | [check_lobster_deg3](../proofs/check_lobster_deg3/) | `sh notes/proofs/check_lobster_deg3/run.sh DIR` | step 215,348,272 readings; base 22 to 53 (the command covers 41 to 53, see below); at least two programs at every size; 18,811 whole labellings at 54 to 120 |
 | long tails | [check_lobster_tails](../proofs/check_lobster_tails/) | `sh notes/proofs/check_lobster_tails/run.sh DIR` | pairs at 19 to 72 vertices, 119,552 at 73 to 80, cuts at 47 to 54; three programs agree |
 | 4 | [check_lobster_middle_low](../proofs/check_lobster_middle_low/), [check_lobster_middle](../proofs/check_lobster_middle/) | `sh notes/proofs/check_lobster_middle_low/run.sh DIR`; same for `check_lobster_middle` | the lists of §4.3; end tables of 408,706 layouts (1,000 version) |
 | 5 | [check_subcubic_lobster_alpha](../proofs/check_subcubic_lobster_alpha/) | `cd notes/proofs/check_subcubic_lobster_alpha && python3 check.py && python3 five.py` | closure of 19,619 states; 1,044 labellings; no search |
 | 6 | [check_new_trees](../proofs/check_new_trees/) | `sh notes/proofs/check_new_trees/run.sh` | tests of the hand proof only; nothing machine-only |
 
-**The scratch store.** The checks for Theorem 3, the long tails and Theorem 4 fetch certificates and lists of labellings from a store outside the repository (`SCRATCH_URL`). Before publication these files should be deposited with the sources. Some can be remade (`MAKE=1`) from programs in the repository; the certificate of the letters-0123 step cannot be remade by the check alone.
+**What cannot be rerun from the repository alone.** Five checks (Theorem 3 in both forms, the long tails, Theorem 4 in both forms) first fetch files from a private store (`SCRATCH_URL`) and stop at once without it. These files must be deposited with the note:
+
+| File in the store | Needed for | Can it be made again from the repository? |
+|---|---|---|
+| `lobster/lob_anyletters_B_blocks.gz`, `lobster/lob_anyletters_B_labels.gz` | 3, letters 012; Theorem 4 with `MAKE=1` | yes, `MAKE=1` (about 14 minutes) |
+| `deg3/certificate.gz`, `deg3/readerB_labels.gz` | 3, letters 0123 | not by the check; the first by the first writer's programs ([`DEG3.md`](../../src/lobster/DEG3.md) §10) |
+| `lobster/lob_tails_refA_blocks.gz`, `lobster/lob_tails_refA_blocks59.gz` | long tails | not by the check; the referee's programs `loops` and `rest` made them |
+| `lobster/lob_tails_B_small.gz` | long tails | yes, `MAKE=1` (about 15 minutes), given the two files above |
+| `lobster/lob_middle_low_B_small.txt.xz` | 4 (23 and 17 places) | yes, `MAKE=1`, given the first row |
+| `lobster/lob_middle_B_end.tgz` | 4 (1,000 places) | yes, `MAKE=1` (about 5 minutes) |
+
+The check for letters 0123 does the step and the base from 41 to 53 vertices. The base from 22 to 40 vertices is in two other sets of programs, the first writer's (`DEG3.md` §10) and the referee's ([report](../../tools/meet/referee/lobster_deg3_A.md) §9), and the second also reads the certificate.
 
 **Independence.** The programs for different readers share no code where the proof file says so; several share the text from which they were written, and some share a search routine or use another's output as a hint. Each proof file has a section listing what is and is not independent.
 
 ## 9. References
 
+* D. Anick, Counting graceful labelings of trees: a theoretical and empirical study, *Discrete Appl. Math.* 198 (2016) 65–81, [doi](https://doi.org/10.1016/j.dam.2015.05.031).
 * G. Brinkmann, S. Crevals, H. Mélot, L. Rylands, E. Steffen, α-labelings and the structure of trees with nonzero α-deficit, *DMTCS* 14:1 (2012) 159–174, [link](https://dmtcs.episciences.org/569).
 * C. Barrientos, S. Minion, New α-trees and graceful unions of α-graphs and linear forests, *JCMCC* 108 (2019) 205–220.
 * H. J. Broersma, C. Hoede, Another equivalent of the graceful tree conjecture, *Ars Combin.* 51 (1999) 183–192.
@@ -279,5 +291,6 @@ A reader must trust the following programs. Each check verifies every labelling 
 * Shan, Zhong, [arXiv:2605.14295](https://arxiv.org/abs/2605.14295).
 * W. C. Shiue, H. C. Lu, Trees which admit no α-labelings, *Ars Combin.* 103 (2012) 453–463.
 * A. Younso, A finite certificate for graceful labelings of subcubic lobsters, [hexagon 2611.01156v1](https://hexagonmath.org/2611.01156v1), 2026, not peer reviewed; table: [Zenodo 23932907](https://zenodo.org/records/23932907).
+* A. Younso, Every sufficiently large tree is graceful, [hexagon 2612.01789v4](https://hexagonmath.org/2612.01789v4), 2026, not peer reviewed. **Read in part.**
 
 A table of every statement, its status, proof file, check command and nearest earlier result is in [RESULTS.md](RESULTS.md).

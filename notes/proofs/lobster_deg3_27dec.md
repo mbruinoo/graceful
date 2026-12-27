@@ -216,9 +216,14 @@ New here: the step begins at 54 nodes instead of 75, because overlapping strands
 
 ## 10. A lead: the ends need not be near the extremes
 
-**Corollary (by hand from D; one reader, not refereed).** *Let w be a word of class D, cut as w = x y, with at least 26 nodes in each piece, and let each piece have among its inner letters both a letter from {0, 2} and a letter from {1, 3}. Let A be the number of nodes of x on the side of its first spine node and g their number on the side of the last spine node of w. Then every pair (p, q) with p ≤ A − 2 and q ≥ g + 1 is met: no restriction near the extremes, and nothing is excluded.*
+**Corollary (by hand from D).** *Let w be a word of class D, cut as w = x y, with at least 26 nodes in each piece, and let each piece have among its inner letters both a letter from {0, 2} and a letter from {1, 3}. Let A be the number of nodes of x on the side of its first spine node and g their number on the side of the last spine node of w. Then every pair (p, q) with p ≤ A − 2 and q ≥ g + 1 is met: no restriction near the extremes, and nothing is excluded.*
 
 *Proof.* By Lemma 1 no pair of x or y is excluded. Use Tool 2 with some d in {1, 2, 3, 4}. *The piece y* is asked for (d, q − g): the smaller place is at most 4 and neither is 0, so it is a pair of D if q − g ≠ d. *The piece x* is asked for (p, z − 1 − d). Counted from the top this is (A − 1 − p, d), with A − 1 − p ≥ 1: again a pair of D if A − 1 − p ≠ d. The two conditions rule out at most two of the four values of d. ∎
+
+**22 nodes in each piece are enough** (added 27 Dec 2026 from the second referee's [report](../../tools/meet/referee/lobster_deg3_onB.md) §4, which passed the Corollary; entered as **Proved** in README §43.4). The bound 26 only keeps the exceptions of D away.
+* 3 1 3 1 3 1 3 has only the inner letter 1, so it is never a piece here.
+* 3 1 3 1 0 1 3 1 3 can be a piece. It is refused only on the places 2 and 3: if the other place asked of it is 2 or 3, it rules out d = 2 and d = 3; otherwise it rules out at most one d, as every other piece does.
+* So the two pieces together rule out at most {2, 3} and one more value, and some d in {1, 2, 3, 4} is left. ∎
 
 *What it gives.* Let both ends be on one side, so A = g. If q ≥ p + 5, some cut has p + 2 ≤ A ≤ q − 1: one letter more changes A by at most 3. So all pairs with q ≥ p + 5 are met, as soon as this cut leaves two pieces as above. This is the form of README §43.2, Part 1, now with the letter 3; there q ≥ p + 2 is enough. It fits the referee's Observation at 22 to 24 nodes that only two pairs away from the extremes fail beyond the count. *Open here:* q − p ≤ 4, and pieces with a regular middle.
 
