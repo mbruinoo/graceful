@@ -193,7 +193,7 @@ full list. "Credit" means the README should name it where the result is stated.
 
 | Source | What it gives here | How much was read |
 |---|---|---|
-| Luiz, thesis 2018, Thm 4.4 (pp. 92, 105); Luiz, Campos, Richter, [Discrete Appl. Math. 268 (2019) 137–151](https://doi.org/10.1016/j.dam.2019.05.004) | α for part of the class of §43.3. Credit | thesis: read 25 Dec; article: **snippet of the abstract only** |
+| Luiz, thesis 2018, Thm 4.4 (pp. 92, 105); Luiz, Campos, Richter, [Discrete Appl. Math. 268 (2019) 137–151](https://doi.org/10.1016/j.dam.2019.05.004) | α for part of the class of §43.3. Credit | thesis: read 25 Dec; article: **snippet of the abstract only** (27 Dec: it names the thesis's Theorems 4.4 to 4.6). A report version, Unicamp IC-17-14 (2017), 15 pp., not reached |
 | Khalladi, [Zenodo 21959907](https://zenodo.org/records/21959907), 16 Aug 2026, CC BY 4.0 | the leaf-insertion test of §24 (Thm 3). Credit; earlier than Younso 2612.01478. Also: a leaf added through a gap can be followed by another on the same node (Thm 7) | **read in full** (7 pp.; code and data not seen) |
 | Panigrahi, Mishra, Southeast Asian Bull. Math. 33 (2009) 509–525 | joins of lobsters keeping α with an end-label condition (§43, §44) | **not opened**; second-hand through the next row |
 | Zhu, [Zenodo 24082641](https://zenodo.org/records/24082641), 9 Nov 2026, CC BY 4.0 | α for uniform lobsters; map of the joining literature | pp. 1–12 and related-work passages |
@@ -202,3 +202,15 @@ full list. "Credit" means the README should name it where the result is stated.
 | Younso, [Zenodo 23932907](https://zenodo.org/records/23932907), no licence stated | rule table and Lean files for 2611.01156 | table checked (ledger row 324); Lean read, not compiled |
 | [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/GracefulLabeling.lean), Apache-2.0 | Lean statement of the conjecture | summary |
 | Levinstein, [Zenodo 24536097](https://zenodo.org/records/24536097), 25 Nov 2026, CC BY 4.0 | claims all equal-leg spiders are 0-rotatable; not peer reviewed | full (by a helper) |
+
+## The linear diagram, 27 December 2026
+
+Full account and per-source reading depth: [`notes/linear_diagram_search_27dec.md`](notes/linear_diagram_search_27dec.md).
+
+| Source | What it gives here | How much was read |
+|---|---|---|
+| Alemany-Puig, Esteban, Ferrer-i-Cancho, [arXiv:2312.04487](https://arxiv.org/abs/2312.04487) (2023); also [arXiv:2206.06924](https://arxiv.org/abs/2206.06924) (2022) | the linear diagram of a graceful tree, label = length. Credit | the figure on the page image; the passages |
+| Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877) (2026) | graceful tree with arcs marked by length | §§1–2, Figure 1 |
+| Frucht, Scientia 5 (1992–93) 47–59, via Gallian's survey (1998 pp. 21–22; 29th ed. p. 76) | α = all edge intervals share a unit interval. Credit | the survey's passage; paper **not reached** |
+| Knuth, [pre-fascicle 7A](https://cs.stanford.edu/~knuth/fasc7a.ps.gz) | Sheppard's positions (p. 23); Elkies' line with all arcs (ex. 105) | those passages |
+| Younso, [graceful-tree-reconfiguration](https://github.com/Aky-lab/graceful-tree-reconfiguration), 12 Dec 2026 | claims connectivity under exchange of the unit edge and at most one other; near Kotzig's Conjecture 1 | first two pages; **not checked**, not refereed |

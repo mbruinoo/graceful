@@ -157,6 +157,9 @@ A tree with a spine that every node can reach in at most 2 steps. A caterpillar 
 
 ![caterpillar, lobster, 3-distant tree](figures/gloss_lobster.png)
 
+For a reader who knows none of the words: [what the note on lobsters provides, as a moving picture](figures/paper_for_everyone.gif)
+([frame by frame, as stills](figures/paper_for_everyone/README.md)).
+
 ## Lobster with both ends on chosen places
 
 Take a [lobster](#lobster) whose spine nodes are bare, carry one leaf, or carry a leg of 2 nodes. The question is which
@@ -1549,9 +1552,26 @@ three leaves), plain at both ends, and the number of branched ones is odd. Top r
 
 ![the parity family and seven other lobsters with no α-labelling](figures/lobster_deg4_exceptions.png)
 
+## Perfect matching
+
+A choice of edges that uses every node exactly once: the nodes are split into pairs, and each pair is joined by an edge. A tree has at most one. It has none if its number of
+nodes is odd, or if two leaves hang on one node. Shrinking each pair to a single node gives the smaller tree called the *contree*; [doubling](#doubling) is the way back.
+
+![left and middle: a lobster of 10 nodes with a perfect matching (thick) and an α-labelling; right: a lobster with none](figures/luiz_perfect_matching.png)
+
 ## Status words
 
 **Proved**: a complete argument is written down, and for results from several workers two independent referees found no
 gap. **Classical**: proved by someone else, who is named. **Conjecture**: believed, not proved, with evidence.
 **Observation**: true in every case checked, with the bound. **Fails**: there is a counterexample. "Argued, not refereed"
 means that an argument is written but nobody independent has checked it yet.
+
+## Reserve
+
+A way to finish a graceful labelling in one step at the end (candidate of 27 Dec 2026; the idea is the absorber of
+Montgomery, Pokrovskiy and Sudakov and of Adamaszek and others, and the reserve of Dumas's preprint). Set a part of
+the tree aside (here: five leaves). Number the rest loosely: all numbers different, all lengths different, but some
+lengths missing. Then give every set-aside leaf a free number so that each missing length appears exactly once: a
+marriage problem between leaves and missing lengths. The example is found by search and checked by its script.
+
+![leaves set aside, the rest numbered loosely, then each leaf married to a missing length](figures/reserve_finish.png)

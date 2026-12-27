@@ -1,5 +1,7 @@
 # Two questions of Luiz on lobsters with largest degree three (reader B)
 
+**Helm note (27 Dec).** A referee passed this file ([report](../../tools/meet/referee/luiz_questions_onB.md)); entered as Proved in README §43.3. Read with its repairs: "no lower than 10" for Question 7.2 holds if "without Y-legs" means for some spine (for every spine, 7.2 is yes at every size); §5: no such lobster has a Y-leg, so the thesis leaves only those with two forbidden endings and an unbalanced contree (108 of the 6,868 to 22 nodes; smallest 0PP0).
+
 **Theorem.** *Let G be a [lobster](../../GLOSSARY.md#lobster) with largest degree 3.*
 1. *If G has at least 15 nodes, no Y-leg, two forbidden endings, and is not in the family ℱ, then G has an [α-labelling](../../GLOSSARY.md#alpha-labelling).*
 2. *If G has at least 15 nodes and a Y-leg, then G has an α-labelling.*
@@ -80,6 +82,8 @@ Question 7.2 has the answer yes from **10** nodes on, and not from 9.
 This is Conjecture 4.2 of the thesis (Brankovic and others: all *trees* with largest degree 3 and a perfect matching), for lobsters. The thesis calls it open even for lobsters (p. 92) and
 settles the case of a balanced contree (Corollary 4.7). By computer it was known to 28 nodes (p. 91), and through the search of 2012 to 36. The 2019 article has "trees with a perfect matching" in its title and is unread,
 so the same caution applies.
+
+![a lobster with a perfect matching and its α-labelling; an exception, which has none](../../figures/luiz_perfect_matching.png)
 
 *Proof.* Each of the five trees has a node with two leaves (the fork; in `0PL` it is seen in the reading `0C0`). Two leaves on one node cannot both be matched. The family has 4i + 3 nodes, an odd number. So no exception of §43.3 has a
 perfect matching. ∎

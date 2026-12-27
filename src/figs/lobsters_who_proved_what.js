@@ -1,13 +1,16 @@
-// One lobster, lit up a layer at a time: who has shown which part to be graceful. Six frames of three seconds.
+// One lobster, lit up a layer at a time: who has shown which part to be graceful. Eight frames of three seconds.
 // Sources (README section 43 and LITERATURE.md, read 27 Dec 2026):
 //   1, 2  path and caterpillar: Rosa 1967 (Classical)
 //   3     at most 3 edges per node: Younso, hexagon 2611.01156v1, 27 Nov 2026, preprint, not peer reviewed (his table
 //         was checked here: Observation). Luiz 2018, thesis, Theorem 4.4: alpha-labellings for part of the class.
 //   4     this notebook, 2026: README 43.3 (alpha-labellings for the whole class, exact exceptions; Proved,
 //         computer-assisted) and 43.1, 43.2, 43.4 (the two spine ends on chosen numbers, under the conditions there)
-//   5     at most 4 edges per node: claimed in a public repository, Dec 2026 (LITERATURE.md, sparklesviii); not refereed
+//   5     at most 4 edges per node: claimed in a public repository, Dec 2026 (LITERATURE.md, sparklesviii); checked here
+//         (tools/meet/referee/degree4_claim_check.md, ledger row 339: stands by our check, Observation, one session)
+//   A, B  joining (README 44, Proved): the rule is Kotzig 1973, Lemma 5, and Chen, Lu and Yeh 1997, Theorem 1; the choice
+//         of node is this notebook's. Shown between frames 4 and 5, as two pictures of their own.
 //   6     any number of branches: open. Bermond's conjecture; the year 1979 is from memory, not from LITERATURE.md
-//   figures/lobsters_who_proved_what.gif   18 s
+//   figures/lobsters_who_proved_what.gif   24 s
 // Run: node src/figs/lobsters_who_proved_what.js      (needs playwright with chromium, and ffmpeg)
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
@@ -37,25 +40,66 @@ const STEPS = [
       "Luiz (2018) gave \u03b1-labellings for part of this class"], key: "at most 3 edges per node: Younso 2026", chip: GREEN },
   { layer: 4, who: "This notebook, 2026 (computer-assisted)", what: ["The same class: \u03b1-labellings for all of it, with the exceptions listed exactly,",
       "and results that put the two spine ends on chosen numbers"], key: "\u03b1, and the two spine ends: this notebook 2026", chip: YEL },
-  { layer: 5, who: "A public repository, December 2026 (claimed, being checked)", what: ["At most 4 edges per node: graceful"], key: "at most 4 edges per node: claimed 2026", chip: PURPLE },
+  { scene: "A", who: "Joining rule: Kotzig 1973; Chen, Lu and Yeh 1997. The choice of node: this notebook, 2026",
+    what: ["Join any node of such a caterpillar, by one new edge, to any node of any graceful tree: graceful",
+      "(the other tree has at most twice as many nodes as the caterpillar has on the chosen node\u2019s side)"] },
+  { scene: "B", who: "This notebook, 2026", what: ["Lobsters join by their spine ends; rows of caterpillars join by any edge",
+      "(for the classes and sizes of section 44 of the notebook)"] },
+  { layer: 5, who: "A public claim, December 2026; it stands by our check (not refereed)", what: ["At most 4 edges per node: graceful"], key: "at most 4 edges per node: public claim 2026", chip: PURPLE },
   { layer: 6, who: "Open", what: ["Any number of branches: not known to be graceful (Bermond\u2019s conjecture, 1979)"], key: "any number of branches: open", chip: GREY },
 ];
 const op = (layer, cur, w) => layer < cur ? 1 : layer === cur ? w : 0;
-function frame(si, w) {                               // step si with its new layer at opacity w; the title cross-fades
-  const cur = STEPS[si].layer; let h = "";
+function mainTree(cur, w) {                           // the lobster, layers below cur in full, layer cur at opacity w
+  let h = "";
   if (cur >= 4) for (const v of [spine[0], spine[9]]) h += `<circle cx="${nodes[v].x}" cy="${nodes[v].y}" r="${R + 9}" fill="${YEL}" opacity="${op(4, cur, w)}"/>`;
   for (const e of edges) { const o = op(e.layer, cur, w); if (!o) continue; const a = nodes[e.a], b = nodes[e.b];
     h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${COL[e.layer]}" stroke-width="2.6" opacity="${o}" ${e.layer === 6 ? 'stroke-dasharray="5 5"' : ""}/>`; }
   for (const v of nodes) { const o = op(v.layer, cur, w); if (!o) continue;
     h += `<circle cx="${v.x}" cy="${v.y}" r="${R}" fill="${v.layer === 6 ? "#fff" : COL[v.layer]}" stroke="${COL[v.layer]}" stroke-width="2.4" opacity="${o}" ${v.layer === 6 ? 'stroke-dasharray="4 4"' : ""}/>`; }
-  const text = (s, o) => { const t = STEPS[s]; let g = `<g opacity="${o}"><text x="600" y="44" text-anchor="middle" font-size="27">${t.who}</text>`;
+  return h;
+}
+// the two joining pictures (README 44). Solid nodes: the caterpillar or lobster of the theorem; open nodes: any graceful tree.
+const dot = (x, y, open) => `<circle cx="${x}" cy="${y}" r="${R}" fill="${open ? "#fff" : INK}" stroke="${INK}" stroke-width="2.4"/>`;
+const seg = (x1, y1, x2, y2, join) => (join ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${YEL}" stroke-width="13" stroke-linecap="round"/>` : "") +
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="2.6"/>`;
+function sceneA() {                                   // a caterpillar of 16 nodes, at most 3 edges per node; one node chosen; another tree joined there
+  let e = "", d = ""; const y = 300, x = i => 120 + i * 68, leaves = { 1: 1, 2: -1, 4: 1, 5: -1, 7: 1, 8: -1 };
+  for (let i = 0; i < 9; i++) e += seg(x(i), y, x(i + 1), y);
+  for (const i in leaves) e += seg(x(+i), y, x(+i), y + leaves[i] * 70);
+  const cx = x(5), cy = y - 70;                       // the chosen node: a leaf, to show that it may be anywhere
+  d += `<circle cx="${cx}" cy="${cy}" r="${R + 9}" fill="${YEL}"/>`;
+  for (let i = 0; i < 10; i++) d += dot(x(i), y); for (const i in leaves) d += dot(x(+i), y + leaves[i] * 70);
+  const B = [[900, 185], [975, 145], [975, 235], [1050, 110], [1050, 180], [1050, 265], [1120, 225], [880, 265], [800, 148]], BE = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6], [0, 7], [7, 8]];
+  for (const [a, b] of BE) e += seg(...B[a], ...B[b]);
+  e += seg(cx, cy, ...B[8], true);
+  B.forEach(q => { d += dot(q[0], q[1], true); });
+  return e + d + `<text x="960" y="325" text-anchor="middle" font-size="16">any graceful tree, joined at any of its nodes</text><text x="${x(4.5)}" y="${y + 115}" text-anchor="middle" font-size="16">the chosen node may be any node of the caterpillar</text>`;
+}
+function sceneB() {                                   // three lobsters joined end to end by their spine ends
+  let e = "", d = ""; const y = 290, ends = [];
+  for (let k = 0; k < 3; k++) { const x0 = 95 + k * 370, x = i => x0 + i * 62;
+    for (let i = 0; i < 4; i++) e += seg(x(i), y, x(i + 1), y);
+    const hangs = [[1, -1, k % 2 ? 2 : 1], [2, 1, k === 1 ? 1 : 2], [3, -1, 1]];
+    for (const [i, dir, len] of hangs) { e += seg(x(i), y, x(i), y + dir * 64); if (len === 2) e += seg(x(i), y + dir * 64, x(i), y + dir * 128); }
+    ends.push([x(0), x(4)]);
+    for (let i = 0; i < 5; i++) d += dot(x(i), y);
+    for (const [i, dir, len] of hangs) { d += dot(x(i), y + dir * 64); if (len === 2) d += dot(x(i), y + dir * 128); } }
+  let rings = "";
+  for (let k = 0; k < 2; k++) { e += seg(ends[k][1], y, ends[k + 1][0], y, true);
+    rings += `<circle cx="${ends[k][1]}" cy="${y}" r="${R + 9}" fill="${YEL}"/><circle cx="${ends[k + 1][0]}" cy="${y}" r="${R + 9}" fill="${YEL}"/>`; }
+  return rings + e + d;
+}
+const pic = (si, w) => STEPS[si].scene === "A" ? sceneA() : STEPS[si].scene === "B" ? sceneB() : mainTree(STEPS[si].layer, w);
+function frame(si, w) {                               // step si arriving (w from 0 to 1); the title cross-fades
+  const n = STEPS.length, prev = (si + n - 1) % n, swap = si === 0 || STEPS[si].scene || STEPS[prev].scene;
+  let h = swap ? `<g opacity="${1 - w}">${pic(prev, 1)}</g><g opacity="${w}">${pic(si, 1)}</g>` : pic(si, w);
+  const text = (s, o) => { const t = STEPS[s], long = t.who.length > 70; let g = `<g opacity="${o}"><text x="600" y="44" text-anchor="middle" font-size="${long ? 21 : 27}">${t.who}</text>`;
     t.what.forEach((ln, j) => { g += `<text x="600" y="${74 + j * 23}" text-anchor="middle" font-size="18">${ln}</text>`; }); return g + "</g>"; };
-  if (si > 0 && w < 1) h += text(si - 1, Math.max(0, 1 - 2 * w)); else if (si === 0 && w < 1) h += text(STEPS.length - 1, Math.max(0, 1 - 2 * w));
-  h += text(si, Math.max(0, 2 * w - 1));
-  let x = 60, y = H - 52; const keys = STEPS.filter((t, j) => t.key && j <= si);       // the key: two rows of three
-  keys.forEach((t, j) => { if (j === 3) { x = 60; y = H - 24; } const o = STEPS.indexOf(t) === si ? w : 1;
-    h += `<g opacity="${o}"><circle cx="${x}" cy="${y - 5}" r="8" fill="${t.chip}" ${t.chip === GREY ? 'fill-opacity="0" stroke="#9ca3af" stroke-width="2" stroke-dasharray="3 3"' : ""}/><text x="${x + 15}" y="${y}" font-size="15">${t.key}</text></g>`;
-    x += 370; });
+  h += text(prev, Math.max(0, 1 - 2 * w)) + text(si, Math.max(0, 2 * w - 1));
+  // the key belongs to the big lobster: two rows of three, hidden during the joining pictures
+  const keyFor = (s, o, wNew) => { let x = 60, y = H - 52, g = ""; STEPS.filter((t, j) => t.key && j <= s).forEach((t, j) => { if (j === 3) { x = 60; y = H - 24; }
+    g += `<g opacity="${o * (STEPS.indexOf(t) === s ? wNew : 1)}"><circle cx="${x}" cy="${y - 5}" r="8" fill="${t.chip}" ${t.chip === GREY ? 'fill-opacity="0" stroke="#9ca3af" stroke-width="2" stroke-dasharray="3 3"' : ""}/><text x="${x + 15}" y="${y}" font-size="15">${t.key}</text></g>`; x += 370; }); return g; };
+  if (swap) h += (STEPS[prev].scene ? "" : keyFor(prev, 1 - w, 1)) + (STEPS[si].scene ? "" : keyFor(si, w, 1)); else h += keyFor(si, 1, w);
   return h;
 }
 
