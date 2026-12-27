@@ -61,7 +61,7 @@ induction (Lemmas 4.10 and 4.12).
 
 [lobster_every_node](proofs/lobster_every_node_27dec.md) (inner nodes away from the extremes) is not touched.
 
-## 3. Sentences of note.md that must change (not changed here)
+## 3. Sentences of note.md that must change (made by the deputy, 27 Dec, ledger row 347; the optional one skipped)
 
 All are attribution. Section names as in the note.
 1. §1.3, *Lobsters of maximum degree 3*: "Luiz (thesis 2018, Theorem 4.4) gives ... and settles the perfect-matching

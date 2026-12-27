@@ -2,6 +2,7 @@
   python3 check.py lemma9   # report Lemma 9 and Lemma 10, caterpillars of at most 34 nodes
   python3 check.py ends     # report Theorem 3's lobsters: a spine end on an extreme place
   python3 check.py thm14    # report Theorem 14, trees with a perfect matching, 2..14 nodes
+  python3 check.py fig9     # report Figure 9: trees of 8 nodes with a perfect matching and no alpha-labelling
 """
 import sys, itertools
 from solve import q
@@ -79,4 +80,14 @@ def thm14():
             cnt += 1; bad += lhs != rhs
         print(n, 'trees so far', cnt, 'mismatches', bad, flush=True)
 
-{'lemma9': lemma9, 'ends': ends, 'thm14': thm14}[sys.argv[1]]()
+def fig9():
+    import networkx as nx
+    none = []
+    for T in nx.nonisomorphic_trees(8):
+        if 2*len(nx.max_weight_matching(T, maxcardinality=True)) != 8: continue
+        r = q(8, list(T.edges()), [])
+        assert r != -1
+        if r == 0: none.append(sorted(d for _, d in T.degree()))
+    print('no alpha-labelling:', len(none), 'tree(s), degrees', none)
+
+{'fig9': fig9, 'lemma9': lemma9, 'ends': ends, 'thm14': thm14}[sys.argv[1]]()
