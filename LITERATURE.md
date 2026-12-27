@@ -48,7 +48,8 @@ Theorem J and Corollary V (README §39) were found in none of the papers below t
 On 23 December 2026 every paper in the author's private folder was copied out as text, page by page, so a statement can be
 quoted from the page and not from OCR. **Every page was read from its image**; the text layer or OCR was only a second
 witness. Drawn graphs are lists of nodes and edges, and a script checked the labellings the papers call graceful or α. The
-copies are private and are not in this repository. The brief is [here](notes/briefs/2026-12-23_pdf_pass.md). Each copy lists
+copies are private and are not in this repository. The brief is [here](notes/briefs/2026-12-23_pdf_pass.md). An
+[inventory of 27 December](notes/readings_inventory_27dec.md) lists every paper, its readings and where we lean on it. Each copy lists
 the paper's misprints and its counting convention (does n count nodes or edges?).
 
 Five more papers were added on 24 December ([report](notes/pdf_batch5_24dec.md)).
@@ -86,6 +87,17 @@ seeing the copy, then proofread every line. It says that the copy says what the 
 | Makadia, Karavadiya, Kaneria 2019 | 10 of 10 by image, **read twice** (15 typed blind, 0 corrections) | "graceful center" = the node gets 0 or q in some graceful labelling. **Thm 5 as worded Fails** (it needs an α-labelling there); Thm 1 fails for the paths of 2 and 3 nodes |
 | Barrientos, Minion 2017 | 13 of 13 by image, **read twice** (48 typed blind, 0 corrections) | "size" = edges; P_n has n nodes. Thm 4.3 prints a shift with i−2 for i−1; Cor. 2.3 is false for two paths of 2 nodes |
 | Barrientos, Minion 2018 | 11 of 11 by image, **read twice** (35 typed blind, 0 corrections) | "size" = edges; P_{a,b} is b paths between two nodes. "Analogous" needs diameters of the same parity (p. 39), which the abstract leaves out |
+| Anick 2016 | 17 of 17 by image, **read twice** (27 Dec; statements typed blind, 0 corrections) | n = edges. g(T) counts labellings up to automorphism. Lemma 2 and Theorem 3 also checked by program to 10 edges |
+| Hrnčiar, Haviar 2001 | 18 of 18, **read twice** (27 Dec blind check, 0 corrections) | "nearly graceful" allows one repeated edge number. Fig. 24 needs k ≥ 2 |
+| Wang, Jin, Lu, Zhang 1994 | 6 of 6, **read twice** (27 Dec; 1 symbol corrected: s ≥ 0) | see the copy's header |
+| Mishra, Panigrahi 2006 | 18 of 18, **read twice** (27 Dec; small corrections, none in a numbered statement) | see the copy's header |
+| Morgan 2005 | 12 of 12, **read twice** (27 Dec blind check, 0 corrections) | see the copy's header |
+| Krop 2014 | 4 of 4, **read twice** (27 Dec blind check, 0 corrections) | **Proposition 2.5 Fails** (first at 5 nodes) |
+| Broersma, Hoede 1999 | 10 of 10, **read twice** (27 Dec, 0 corrections) | n = nodes; "strongly graceful" is about a perfect matching |
+| Lapierre, McGuinness 2015 | 9 of 9, **read twice** (27 Dec, 0 corrections) | n, m = edges; "strongly graceful" is a property of a rooted tree. Proof of Theorem 1.2 has a gap at μ_0 = 1 ([inventory](notes/readings_inventory_27dec.md)) |
+| Younso, hexagon 2611.01156v1 | 7 of 7, **read twice** (27 Dec, 0 corrections) | n = nodes; the table is in a supplement not in the PDF |
+| Barrientos 2025; Barrientos, Minion 2016, 2020; Luiz 2018; Luiz, Campos, Richter 2020; McGill, Ollis 2019 | **read twice** (25 and 26 Dec) | see each copy's header |
+| Barrientos, Minion 2019 | **one reading**, from screenshots; the scan is over the connector's size limit | size = edges |
 
 The five statements that [`lean/Graceful/Printed.lean`](lean/Graceful/Printed.lean) marks `AsQuoted` (Shiue–Lu Thms 2.2 and 2.3,
 Rosa–Širáň Thm 14, Kotzig 1984 Lemma 1 and Thm 7) all print the condition our notes had dropped (n > 1, q ≥ 2 or n ≥ 3): the fault was in our
