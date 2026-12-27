@@ -1,6 +1,6 @@
 # Referee A on Statement D: lobsters with letters 0 to 3 (26 Dec 2026)
 
-**Interim (base run still going).** No gap found so far; the repairs in §1 are wording only.
+**Statement D stands with repairs: no gap found.** The repairs (§1) are wording only. I reproduced every part with my own programs except the base at 41 to 54 nodes, where my run has not finished; there D rests on the writer's programs alone.
 
 Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 (000) is not part of D and was not refereed. Programs: [`work_deg3_A/`](work_deg3_A/), written from the text before I opened the writer's code; they share no code with it. By the house rule D is not **Proved** yet: reader B still has to write the clean proof.
 
@@ -11,8 +11,8 @@ Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 
 | Step for n ≥ 75 | reproduced: 0 pairs open, deepest reading 75 nodes |
 | Parity: rule, finite list of middles | **NO GAP FOUND**: by hand, and 3,387,671 pairs of words |
 | Base 22 to 24 nodes | complete: exactly the first exception |
-| Base 25 to 39 and 55 to 74 nodes | complete: exactly the second exception |
-| Base 40 to 54 nodes | running, not yet confirmed |
+| Base 25 to 40 and 55 to 74 nodes | complete: exactly the second exception |
+| Base 41 to 54 nodes | not confirmed by me (still running) |
 | The two exceptions | impossible, by complete search |
 
 ## 1. Lines to repair
@@ -21,7 +21,7 @@ Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 
 2. **§2, "Places asked of the rest exist".** A cut may ask for place 7, and a side can have exactly 8 nodes at 23 to 25 nodes. Then 7 is the *top* place, and an end leaf there makes more places known. In the step this cannot happen (a rest of 47 nodes has at least 16 nodes on each side); in the base the parity rule must see it as the top place. Also say that two equal places on one side are never asked for.
 3. **§3, "with 3 inner letters or more".** The base uses the list of kinds for shorter rests too, so two inner letters 0 0 need a word: they are of neither kind, yet put a node with 2 edges on both sides. Such a word is still never bound, because each end of 3 letters has a letter that is not 0, and its leaf is an unknown node with 1 edge (`in00`: 0 of all such words). With this line the list is right for every number of inner letters.
 4. **§7, "upper bounds".** The rows at 20 and 21 nodes are exact (§3 below).
-5. **§4, "Not checked".** The last two gaps named there are now closed: the base has a second program, and the pairs of 22 to 24 nodes are confirmed (§3 below).
+5. **§4, "Not checked".** The last two gaps named there are now closed, except at 41 to 54 nodes: the base has a second program, and the pairs of 22 to 24 nodes are confirmed (§3 below).
 
 None of these changes a claim.
 
@@ -69,7 +69,10 @@ None of these changes a claim.
 | 37 | 409,967,002 | 478,711 | 0 |
 | 38 | 457,221,218 | 766,286 | 0 |
 | 39 | 589,521,612 | 998,481 | 0 |
-| 55 to 74 | 136,127,667 | 87 | 0 |
+| 40 (in 55 groups of pairs) | 3,874,221,107 | 378,874 | 0 |
+| 55 to 74 (in 55 groups) | 136,127,667 | 87 | 0 |
+
+With 55 groups a word is counted once for each group that reaches it.
 
 *The search.* `exactA` places the edges of sum 0, 1, 2, … and remembers states that failed (by a 128-bit key). From 37 nodes on it also tries random orders, each with a cap; a pair no capped round settles would be listed as UNSETTLED, and there is none. Against my complete tables at 9, 12, 14 and 16 nodes it gives the same answer on 55,400 random questions, 16,241 of them "impossible". 15,000 random "possible" entries of my tables at 18, 20 and 22 nodes were all labelled by it. The complete tables themselves agree in count with a brute force over all orders at 5 to 8 nodes.
 
@@ -103,7 +106,7 @@ So the condition min(p, q) ≤ 4 in D is a limit of the method, not of the lobst
 
 ## 7. Not checked
 
-* Base sizes 40 to 54: still running.
+* Base sizes 41 to 54: still running.
 * §6 (three bare nodes in a row), the literature (§9), the picture.
 * The writer's base run and its lists: not rerun. `drive.cpp` was read in part after mine were written; `second.cpp`, `one.cpp`, `places.cpp` were not opened.
 * That blocks to 28 nodes are *needed* (§7): not tested.
@@ -124,7 +127,7 @@ zcat certificate.gz | $D/certA $D/cb $D/cc                       # tests the cer
 $D/tabA 24 16 $D/T24 $D/b15 $D/cb > $D/left24                    # tables; pairs left at 22 to 24 nodes, about 10 min
 $D/exactA 60000000 4 < $D/left24                                 # prints only what is impossible
 $D/stepA 28 B:$D/b15 B:$D/cb C:$D/cc T:$D/T24                    # the step, about 30 min on 4 cores
-./runbase.sh $D 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40  # base, one size at a time
-./runbase.sh $D 41:g 42:g 43:g 44:g 45:g 46:g 47:g 48:g 49:g 50:g 51:g 52:g 53:g 54:g 55-74
+./runbase.sh $D 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39      # base, one size at a time
+./runbase.sh $D 40:g 41:g 42:g 43:g 44:g 45:g 46:g 47:g 48:g 49:g 50:g 51:g 52:g 53:g 54:g 55-74
 $D/parF 1 3000000; $D/buildA 11 100000 75 300 1 20 20 B:$D/b15 B:$D/cb C:$D/cc T:$D/T24
 ```
