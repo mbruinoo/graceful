@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 341), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 344), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -8,11 +8,14 @@ Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress
 ## Where the mathematics stands
 Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved: README §42 (caterpillars, every node on every number its side allows), §43.1, §43.2 (from 23 places), §43.3 (α for every lobster with at most 3 edges per node, exact exceptions; corollaries: Luiz's Questions 7.2 and 7.3, and Conjecture 4.2 for these lobsters), §43.4 (forked branches, both spine ends placed), §44 (joining). Observation: the public claim that lobsters with at most 4 edges per node are graceful stands by our check (row 339). The short note `notes/note_placement/note.md` was revised today into a paper's idiom (theorems renumbered; lobster theorem first).
 
-## Running now (they report to the OLD helm, which will forward)
-* α-labellings at 4 edges per node, Opus, session_01MUVKBF1UjaGdWP4CRKivqX, brief `notes/briefs/2026-12-27_degree4_alpha.md`.
-* One command for every check and the deposit list, Sonnet, session_01MUVKBFocdjFXLtpJCNevHc.
-* Linear diagram: what to cite, Sonnet, session_01MUVKBEwfnhgyaNMW5U8e5y.
-* UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
+## Running now (updated 27 Dec by the deputy, from ledger rows 341 to 343 and the briefs of 27 Dec)
+* **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them).
+* Lobster, every node, Opus, session_01MUVKBC84nCF5vKuqHompqY, brief `notes/briefs/2026-12-27_lobster_every_node.md`.
+* Reserve scan, Sonnet, session_01MUVKBC3L2Ydtaa7VRMzZz2, brief `notes/briefs/2026-12-27_reserve_scan.md`.
+* Degree-4 follow-up (second program for row 342's largest exceptions and counts), session_01MUVKBF1UjaGdWP4CRKivqX, brief `notes/briefs/2026-12-27_degree4_alpha.md`.
+* One command for every check and the deposit list, Sonnet, session_01MUVKBFocdjFXLtpJCNevHc, brief `notes/briefs/2026-12-27_run_all_and_deposit.md`. Reports to the OLD helm, which forwards.
+* UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
+* Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341).
 
 ## Open with the author
 * Paper: title set by the author 27 Dec ("α-labellings of subcubic lobsters"); still open: author line and how-it-was-made statement, the Krop sentence (his decision; the Krop Proposition 2.5 defect and the Lapierre–McGuinness gap are unrefereed and go to nobody outside), where to deposit nine data files, reference details for three unopened papers.
