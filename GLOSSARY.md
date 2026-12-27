@@ -1555,3 +1555,13 @@ nodes is odd, or if two leaves hang on one node. Shrinking each pair to a single
 gap. **Classical**: proved by someone else, who is named. **Conjecture**: believed, not proved, with evidence.
 **Observation**: true in every case checked, with the bound. **Fails**: there is a counterexample. "Argued, not refereed"
 means that an argument is written but nobody independent has checked it yet.
+
+## Reserve
+
+A way to finish a graceful labelling in one step at the end (candidate of 27 Dec 2026; the idea is the absorber of
+Montgomery, Pokrovskiy and Sudakov and of Adamaszek and others, and the reserve of Dumas's preprint). Set a part of
+the tree aside (here: five leaves). Number the rest loosely: all numbers different, all lengths different, but some
+lengths missing. Then give every set-aside leaf a free number so that each missing length appears exactly once: a
+marriage problem between leaves and missing lengths. The example is found by search and checked by its script.
+
+![leaves set aside, the rest numbered loosely, then each leaf married to a missing length](figures/reserve_finish.png)
