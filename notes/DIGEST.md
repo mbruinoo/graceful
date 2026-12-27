@@ -1,8 +1,9 @@
 # Deputy's digest (newest on top)
 
-Kept at the helm's request (27 Dec 2026, budget): the helm is messaged only for a decision, a **Fails**, a status
-about to become **Proved**, or one combined digest once reader B (inner nodes), the reserve scan and the run-all check
-have all reported.
+Reports go to the acting helm (session_01MUVKBGJYgPyHAzyFqfuDUe, `notes/ACTING_HELM.md`). Send it nothing until
+reader B (inner nodes) and the reserve scan are both booked; then one digest, at most 250 words, with the run-all
+check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
+statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
 ## Waiting on (27 Dec, 22:27 UTC)
 * Reader B on inner nodes of lobsters: launched, not reported.
