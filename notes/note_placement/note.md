@@ -289,14 +289,16 @@ A reader must trust the following programs. Each check verifies every labelling 
 | 2 | [check_surplus2](../proofs/check_surplus2/), [`src/catpos`](../../src/catpos/), [surplus2_A](../../tools/meet/referee/surplus2_A/) | §11 of the proof file; `sh tools/meet/referee/surplus2_A/run.sh build` (tables about 2 GB); `cd src/catpos && sh small2.sh 16 31` | base 16 to 97 vertices, two sets of programs without shared code; reader's program also follows the hand text on 30,202,519 pairs (65 to 300 vertices, 0 failures) and built 67,995 labellings |
 | 3 | [check_inner](../proofs/check_inner/) | `cd notes/proofs/check_inner && sh run.sh /tmp/inner` (needs numpy, scipy, highspy, python-flint, gmpy2) | finite facts on short pieces by two programs; about 210,800 linear certificates verified in exact fractions by two checkers. The certificates come from one search: verified, not re-found. Whole labellings built and tested to 39,842 vertices |
 | A | [check_aprime26](../proofs/check_aprime26/) | `cd notes/proofs/check_aprime26 && sh run.sh` (`TOP=57` for the full base) | base 17 to 84 by three programs; short-piece lemma 13,305,134 demands |
-| B | [check_aprime](../proofs/check_aprime/) | `cd notes/proofs/check_aprime && sh run.sh`; second base: [`base_A/nbase.cpp`](../../tools/meet/referee/base_A/nbase.cpp) | base 18 to 94 vertices, two programs |
+| B | [check_aprime](../proofs/check_aprime/) | `cd notes/proofs/check_aprime && sh run.sh`; second base: `tools/check_all.sh full tB-second` (builds the tables, then [`base_A/nbase.cpp`](../../tools/meet/referee/base_A/nbase.cpp)) | base 18 to 94 vertices, two programs |
 | 4, letters 012 | [check_lobster_anyletters](../proofs/check_lobster_anyletters/) | `sh notes/proofs/check_lobster_anyletters/run.sh DIR` | step: 276 cases, 1,096,214 branches; 259 words for the count; base 19 to 37; 35,796 whole labellings at 38 to 164 vertices |
 | 4, letters 0123 | [check_lobster_deg3](../proofs/check_lobster_deg3/) | `sh notes/proofs/check_lobster_deg3/run.sh DIR` | step 215,348,272 readings; base 22 to 53 (the command covers 41 to 53, see below); at least two programs at every size; 18,811 whole labellings at 54 to 120 |
 | long tails | [check_lobster_tails](../proofs/check_lobster_tails/) | `sh notes/proofs/check_lobster_tails/run.sh DIR` | pairs at 19 to 72 vertices, 119,552 at 73 to 80, cuts at 47 to 54; three programs agree |
 | 5 | [check_lobster_middle_low](../proofs/check_lobster_middle_low/), [check_lobster_middle](../proofs/check_lobster_middle/) | `sh notes/proofs/check_lobster_middle_low/run.sh DIR`; same for `check_lobster_middle` | the lists of §5.3; end tables of 408,706 layouts (1,000 version) |
 | 6 | [check_new_trees](../proofs/check_new_trees/) | `sh notes/proofs/check_new_trees/run.sh` | tests of the hand proof only; nothing machine-only |
 
-**What cannot be rerun from the repository alone.** Five checks (Theorem 4 in both forms, the long tails, Theorem 5 in both forms) first fetch files from a private store (`SCRATCH_URL`) and stop at once without it. These files must be deposited with the note:
+**All checks at once.** `tools/check_all.sh quick` (reduced sizes, under 10 minutes on 4 cores) or `tools/check_all.sh full`; results of a run are in [CHECKS.md](CHECKS.md).
+
+**What cannot be rerun from the repository alone.** Five checks (Theorem 4 in both forms, the long tails, Theorem 5 in both forms) first fetch files from a private store (`SCRATCH_URL`) and stop at once without it; with `SCRATCH_DIR` set they read a local copy of the files instead. These files must be deposited with the note ([sizes and checksums](DEPOSIT.md)):
 
 | File in the store | Needed for | Can it be made again from the repository? |
 |---|---|---|

@@ -12,6 +12,7 @@
 # failed, 2 none failed but one could not be run.
 set -u
 export LC_ALL=C
+{   # parsed whole before it runs, so that editing this file cannot disturb a running check
 MODE=${1:-}; [ $# -gt 0 ] && shift
 case "$MODE" in quick|full|list) ;; *) sed -n 2,9p "$0"; exit 64 ;; esac
 ONLY=" $* "
@@ -90,8 +91,13 @@ quick && check t3b "Theorem 4, letters 0123: step and base 41 to 42 (reduced)" s
   "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded"
 full && check t3b "Theorem 4, letters 0123: step, base 41 to 53, exceptions, tests" store \
   "TESTS=1 sh notes/proofs/check_lobster_deg3/run.sh $B/deg3" \
-  "step for n >= 54: 286 pairs of places, 215348272 readings, .* not closed 0" "=2:^0 open" \
-  "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded"
+  "step for n >= 54: 286 pairs of places, 215348272 readings, .* not closed 0" "=5:^0 open" \
+  "=3:IMPOSSIBLE," "27 pairs searched, 29 excluded" "66 pairs searched, 0 excluded" \
+  "92596 pairs, 540 excluded, 0 of them met" "51876 cases, 12635 excluded" "861802 normal pairs, 1514 excluded" \
+  "not closed 49 " "535314 spoiled blocks, 535314 refused, 0 accepted"
+full && check t3b-onB "Theorem 4, letters 0123: referee's programs on reader B's text (step, base 44 to 53, whole labellings)" store \
+  "sh tools/meet/referee/work_deg3_onB/run.sh $B/onB" "labels 622290 bad 0" "^step 54: jobs 306 .* jobs open 0" "=10:^base [0-9]+: jobs " \
+  "^3131313 \(2,4\): .* with a labelling 0," "^3131313 \(3,5\): .* with a labelling 0," "^\(2,3\): .* with a labelling 0, capped 0" "!Traceback"
 full && check t3a-make "Theorem 4, letters 012: the two lists made anew, then the check and its tests" - \
   "MAKE=1 TESTS=1 sh notes/proofs/check_lobster_anyletters/run.sh $B/anymake" \
   "n >= 38: 276 pairs of places, .* 0 left open" "^ALL SHOWN \(0 open\)"
@@ -159,7 +165,7 @@ quick && check tB "Theorem B and A′: search alone at 18 to 21, hand text read 
   "demands 12685 no failure"
 full && check tB "Theorem B and A′: run.sh (section 6 and 8 of the proof file)" - \
   "cd notes/proofs/check_aprime && sh run.sh $B/aprime | tee $B/aprime.out
-   awk '/^n [0-9]+ words .* left after one cut/{ if(\$2>=28){a+=\$6; l+=\$12} } END{printf \"SUM kindA allowed %.0f left %.0f\n\",a,l}' $B/aprime.out
+   awk '/^n [0-9]+ words .* left after one cut/{ if(\$2>=28){a+=\$6; l+=\$13} } END{printf \"SUM kindA allowed %.0f left %.0f\n\",a,l}' $B/aprime.out
    awk -F'[= ]' '/^n=[0-9]+ part/{for(i=1;i<NF;i++) if(\$i==\"found\") s+=\$(i+1)} END{printf \"SUM tail_second %.0f\n\",s}' $B/aprime.out" \
   "n 24 .* found 122099 .* open 0 bad 0" "n 27 .* allowed 455582 .* open 0" "SUM kindA allowed 742732070 left 50527" "^64$" \
   "listed demands 13, labelled and tested 13, open 0" "SUM tail_second 3818662" "cuts of the hand proof carried out: 22631, built and right 22631, wrong 0" \
@@ -217,3 +223,4 @@ printf '%s\n' "${SUMMARY[@]}"
 [ $NFAIL -gt 0 ] && { echo "######## $NFAIL CHECK(S) FAILED"; exit 1; }
 [ $NSKIP -gt 0 ] && exit 2
 exit 0
+}
