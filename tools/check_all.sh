@@ -96,7 +96,8 @@ full && check t3b "Theorem 4, letters 0123: step, base 41 to 53, exceptions, tes
   "92596 pairs, 540 excluded, 0 of them met" "51876 cases, 12635 excluded" "861802 normal pairs, 1514 excluded" \
   "not closed 49 " "535314 spoiled blocks, 535314 refused, 0 accepted"
 full && check t3b-onB "Theorem 4, letters 0123: referee's programs on reader B's text (step, base 44 to 53, whole labellings)" store \
-  "sh tools/meet/referee/work_deg3_onB/run.sh $B/onB" "jobs open 0" "!Traceback"
+  "sh tools/meet/referee/work_deg3_onB/run.sh $B/onB" "labels 622290 bad 0" "^step 54: jobs 306 .* jobs open 0" "=10:^base [0-9]+: jobs " \
+  "^3131313 \(2,4\): .* with a labelling 0," "^3131313 \(3,5\): .* with a labelling 0," "^\(2,3\): .* with a labelling 0, capped 0" "!Traceback"
 full && check t3a-make "Theorem 4, letters 012: the two lists made anew, then the check and its tests" - \
   "MAKE=1 TESTS=1 sh notes/proofs/check_lobster_anyletters/run.sh $B/anymake" \
   "n >= 38: 276 pairs of places, .* 0 left open" "^ALL SHOWN \(0 open\)"
