@@ -208,6 +208,8 @@ the natural frame for Part 1. Complex numbers add nothing to the box as long as 
 No paper on regions, on levels, or on trees in boxes turned up. A short search; not a claim of novelty. A labelling with two levels is,
 from memory, a *gracious* labelling (Grannell, Griggs and Holroyd, *Modular gracious labellings of trees*), and that every tree
 has one is their conjecture; the paper was not reached and should be read before levels are presented as ours.
+Follow-up, 27 December: [`three_levels_literature_27dec.md`](three_levels_literature_27dec.md) (two levels is indeed their
+open conjecture; the leaf clause was not found).
 
 ## Recommendation
 
