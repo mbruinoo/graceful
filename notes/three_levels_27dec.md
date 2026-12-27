@@ -2,7 +2,7 @@
 
 Brief: [`2026-12-27_three_levels.md`](briefs/2026-12-27_three_levels.md). Programs: [`src/levels/`](../src/levels). One session, no helpers.
 "Argued" = a complete argument is written below, not refereed. Two levels = *gracious* (Grannell, Griggs, Holroyd) = *near α*
-(El-Zanati, Kenig, Vanden Eynden); see the [literature check](three_levels_literature_27dec.md).
+(El-Zanati, Kenig, Vanden Eynden) = *locally bipartite graceful* (Van Bussel); that every tree has one is their open conjecture; see the [literature check](three_levels_literature_27dec.md).
 
 ## Result first
 
@@ -176,7 +176,9 @@ The step wanted: from the labelling of T to one of T + leaf that serves the next
 * Keep statement 1 as the candidate (an **Observation** to 16 nodes; whether to call it a Conjecture is the helm's call). It is more rigid than three levels, so it is
   the better one to attack by construction: joining rules can be asked to keep two levels. The three-branch trees have 4 inner nodes, so they are a separate family to be settled by
   formulas; for branches (b, 1, 1) this is done in §3, for the rest it is missing.
-* Next unit, if any: the leaf clause under the joining rule: glue two-level pieces at a node and ask which leaves still come off. End it if lobsters already need an unbounded table.
+* Next unit, if any: the leaf clause under the joining rule: glue two-level pieces at a node and ask which leaves still come off. Start from Van Bussel's joining rule for two-level labellings
+  (MSc thesis 2000, Thm 3.5: the two labellings must have the same overlap pattern; his Questions 5.6 and 5.7 ask whether bounded patterns suffice), as reported in the
+  [literature check](three_levels_literature_27dec.md); the thesis was not opened in this unit. End it if lobsters already need an unbounded table.
 * Close "insert and repair".
 
 ## Reproducing
