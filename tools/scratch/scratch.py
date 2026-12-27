@@ -21,10 +21,11 @@ A row to save is {"kind": ..., "tree": ..., "n": ..., "data": {...}}; kind is re
   data  anything else, as JSON: the moves, the line, the rule, the counterexample.
 RUN names the run that made the rows: say which folder and command, e.g. "whyend: ./mchain 13 A", so a number
 found here can be traced to a command in the repo.  Queries are read-only: one SELECT or WITH statement.
+With SCRATCH_DIR set (an absolute path), `get` copies DIR/NAME and needs no store.
 Reads SCRATCH_URL from the environment, else from ~/.relay/env (not in the repo).  No key is needed in a cloud
 session of the "graceful" environment: the network proxy adds it.
 Trees, lines and counters only; nothing personal."""
-import sys, os, json, urllib.request
+import sys, os, json, shutil, urllib.request
 def env():
     e = {}
     p = os.path.expanduser("~/.relay/env")
@@ -74,6 +75,11 @@ def put(file, name, run):
             n += 1
     print("stored", name, "in", n, "parts")
 def get(name, out):
+    d = os.environ.get("SCRATCH_DIR")   # a local copy of the bulk files (DIR/NAME), e.g. the deposited ones: no store access needed
+    if d:
+        src = os.path.join(d, name)
+        if not os.path.isfile(src): sys.exit("scratch: %s not found in SCRATCH_DIR (%s)" % (name, d))
+        shutil.copyfile(src, out); print("copied", name, "from SCRATCH_DIR"); return
     from urllib.parse import quote
     n = 0
     with open(out, "wb") as f:

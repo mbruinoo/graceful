@@ -1,6 +1,6 @@
 #!/bin/sh
 # sh run.sh [DIR for binaries]: the whole check, 4 processes at a time, about 2 minutes. Needs g++ and python3.
-cd "$(dirname "$0")" || exit 1; D=${1:-$(mktemp -d)}
+cd "$(dirname "$0")" || exit 1; D=${1:-$(mktemp -d)}; mkdir -p "$D"
 for f in find common two_stars; do g++ -O2 -std=c++17 -o "$D/$f" $f.cpp || exit 1; done
 export FIND="$D/find" D
 printf '%s\n' "python3 check.py words 21 0 2" "python3 check.py words 21 1 2" "python3 check.py words 20 0 1" "python3 check.py words 19 0 1" \
