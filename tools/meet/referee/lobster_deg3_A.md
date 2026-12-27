@@ -11,8 +11,8 @@ Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 
 | Step for n ≥ 75 | reproduced: 0 pairs open, deepest reading 75 nodes |
 | Parity: rule, finite list of middles | **NO GAP FOUND**: by hand, and 3,387,671 pairs of words |
 | Base 22 to 24 nodes | complete: exactly the first exception |
-| Base 25 to 36 nodes | complete: exactly the second exception |
-| Base 37 to 74 nodes | running, not yet confirmed |
+| Base 25 to 39 and 55 to 74 nodes | complete: exactly the second exception |
+| Base 40 to 54 nodes | running, not yet confirmed |
 | The two exceptions | impossible, by complete search |
 
 ## 1. Lines to repair
@@ -66,8 +66,12 @@ None of these changes a claim.
 | 34 | 339,860,621 | 185,941 | 0 |
 | 35 | 375,391,460 | 220,763 | 0 |
 | 36 | 393,124,865 | 306,690 | 0 |
+| 37 | 409,967,002 | 478,711 | 0 |
+| 38 | 457,221,218 | 766,286 | 0 |
+| 39 | 589,521,612 | 998,481 | 0 |
+| 55 to 74 | 136,127,667 | 87 | 0 |
 
-*The search.* `exactA` places the edges of sum 0, 1, 2, … and remembers states that failed (by a 128-bit key). Against my complete tables at 9, 12, 14 and 16 nodes it gives the same answer on 55,400 random questions, 16,241 of them "impossible". 15,000 random "possible" entries of my tables at 18, 20 and 22 nodes were all labelled by it. The complete tables themselves agree in count with a brute force over all orders at 5 to 8 nodes.
+*The search.* `exactA` places the edges of sum 0, 1, 2, … and remembers states that failed (by a 128-bit key). From 37 nodes on it also tries random orders, each with a cap; a pair no capped round settles would be listed as UNSETTLED, and there is none. Against my complete tables at 9, 12, 14 and 16 nodes it gives the same answer on 55,400 random questions, 16,241 of them "impossible". 15,000 random "possible" entries of my tables at 18, 20 and 22 nodes were all labelled by it. The complete tables themselves agree in count with a brute force over all orders at 5 to 8 nodes.
 
 **The exceptions.** 3 1 3 1 3 1 3 on (2, 4) and (3, 5): impossible (13,391 and 15,712 states). 3 1 3 1 0 1 3 1 3 on (2, 3): impossible (30,652 states). The words of 28 and 34 nodes that continue the first one are labelled on both pairs, as the text says.
 
@@ -99,7 +103,7 @@ So the condition min(p, q) ≤ 4 in D is a limit of the method, not of the lobst
 
 ## 7. Not checked
 
-* Base sizes 37 to 74: still running.
+* Base sizes 40 to 54: still running.
 * §6 (three bare nodes in a row), the literature (§9), the picture.
 * The writer's base run and its lists: not rerun. `drive.cpp` was read in part after mine were written; `second.cpp`, `one.cpp`, `places.cpp` were not opened.
 * That blocks to 28 nodes are *needed* (§7): not tested.
