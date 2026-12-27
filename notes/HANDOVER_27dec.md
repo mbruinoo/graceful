@@ -11,9 +11,10 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 ## Running now (updated 27 Dec by the deputy, from ledger rows 341 to 343 and the briefs of 27 Dec)
 * **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them).
 * Reserve scan, Sonnet, session_01MUVKBC3L2Ydtaa7VRMzZz2, brief `notes/briefs/2026-12-27_reserve_scan.md`.
+* Reader B on lobster every node (rows 345, 348), Sonnet, brief `notes/briefs/2026-12-27_lobster_every_node_reader_B.md`; reports to the deputy.
 * One command for every check and the deposit list, Sonnet, session_01MUVKBFocdjFXLtpJCNevHc, brief `notes/briefs/2026-12-27_run_all_and_deposit.md`. Reports to the OLD helm, which forwards.
 * UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
-* Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs; reader B not launched).
+* Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs; reader B launched).
 
 ## Open with the author
 * Paper: title set by the author 27 Dec ("α-labellings of subcubic lobsters"); still open: author line and how-it-was-made statement, the Krop sentence (his decision; the Krop Proposition 2.5 defect and the Lapierre–McGuinness gap are unrefereed and go to nobody outside), where to deposit nine data files, reference details for three unopened papers.
