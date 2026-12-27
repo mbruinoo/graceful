@@ -1,6 +1,6 @@
 # Referee A on Statement D: lobsters with letters 0 to 3 (26 Dec 2026)
 
-**Statement D stands with repairs: no gap found.** The repairs (§1) are wording only. I reproduced every part with my own programs except the base at 41 to 54 nodes, where my run has not finished; there D rests on the writer's programs alone.
+**Statement D stands with repairs: no gap found.** The repairs (§1) are wording only. I reproduced every part with my own programs except the base at 41 to 49 nodes and at 54, where I stopped my run when reader B's own base program had covered these sizes ([`lobster_deg3_27dec.md`](../../../notes/proofs/lobster_deg3_27dec.md); I have not checked B's run).
 
 Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 (000) is not part of D and was not refereed. Programs: [`work_deg3_A/`](work_deg3_A/), written from the text before I opened the writer's code; they share no code with it. By the house rule D is not **Proved** yet: reader B still has to write the clean proof.
 
@@ -11,8 +11,8 @@ Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 
 | Step for n ≥ 75 | reproduced: 0 pairs open, deepest reading 75 nodes |
 | Parity: rule, finite list of middles | **NO GAP FOUND**: by hand, and 3,387,671 pairs of words |
 | Base 22 to 24 nodes | complete: exactly the first exception |
-| Base 25 to 40 and 55 to 74 nodes | complete: exactly the second exception |
-| Base 41 to 54 nodes | not confirmed by me (still running) |
+| Base 25 to 40, 50 to 53 and 55 to 74 nodes | complete: exactly the second exception |
+| Base 41 to 49 and 54 nodes | not run by me |
 | The two exceptions | impossible, by complete search |
 
 ## 1. Lines to repair
@@ -21,7 +21,7 @@ Under review: [`DEG3.md`](../../../src/lobster/DEG3.md) §1 to §5 and §7. §6 
 2. **§2, "Places asked of the rest exist".** A cut may ask for place 7, and a side can have exactly 8 nodes at 23 to 25 nodes. Then 7 is the *top* place, and an end leaf there makes more places known. In the step this cannot happen (a rest of 47 nodes has at least 16 nodes on each side); in the base the parity rule must see it as the top place. Also say that two equal places on one side are never asked for.
 3. **§3, "with 3 inner letters or more".** The base uses the list of kinds for shorter rests too, so two inner letters 0 0 need a word: they are of neither kind, yet put a node with 2 edges on both sides. Such a word is still never bound, because each end of 3 letters has a letter that is not 0, and its leaf is an unknown node with 1 edge (`in00`: 0 of all such words). With this line the list is right for every number of inner letters.
 4. **§7, "upper bounds".** The rows at 20 and 21 nodes are exact (§3 below).
-5. **§4, "Not checked".** The last two gaps named there are now closed, except at 41 to 54 nodes: the base has a second program, and the pairs of 22 to 24 nodes are confirmed (§3 below).
+5. **§4, "Not checked".** The last two gaps named there are now closed, except at 41 to 49 and 54 nodes (which reader B covers): the base has a second program, and the pairs of 22 to 24 nodes are confirmed (§3 below).
 
 None of these changes a claim.
 
@@ -70,6 +70,10 @@ None of these changes a claim.
 | 38 | 457,221,218 | 766,286 | 0 |
 | 39 | 589,521,612 | 998,481 | 0 |
 | 40 (in 55 groups of pairs) | 3,874,221,107 | 378,874 | 0 |
+| 50 (in 55 groups) | 339,854,711 | 3,147 | 0 |
+| 51 (in 55 groups) | 319,813,898 | 4,708 | 0 |
+| 52 (in 55 groups) | 304,620,730 | 3,275 | 0 |
+| 53 (in 55 groups) | 293,205,451 | 4,534 | 0 |
 | 55 to 74 (in 55 groups) | 136,127,667 | 87 | 0 |
 
 With 55 groups a word is counted once for each group that reaches it.
@@ -106,7 +110,7 @@ So the condition min(p, q) ≤ 4 in D is a limit of the method, not of the lobst
 
 ## 7. Not checked
 
-* Base sizes 41 to 54: still running.
+* Base sizes 41 to 49 and 54: my run was stopped before them; no result of mine.
 * §6 (three bare nodes in a row), the literature (§9), the picture.
 * The writer's base run and its lists: not rerun. `drive.cpp` was read in part after mine were written; `second.cpp`, `one.cpp`, `places.cpp` were not opened.
 * That blocks to 28 nodes are *needed* (§7): not tested.
