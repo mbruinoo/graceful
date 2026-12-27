@@ -81,6 +81,8 @@ This is Conjecture 4.2 of the thesis (Brankovic and others: all *trees* with lar
 settles the case of a balanced contree (Corollary 4.7). By computer it was known to 28 nodes (p. 91), and through the search of 2012 to 36. The 2019 article has "trees with a perfect matching" in its title and is unread,
 so the same caution applies.
 
+![a lobster with a perfect matching and its α-labelling; an exception, which has none](../../figures/luiz_perfect_matching.png)
+
 *Proof.* Each of the five trees has a node with two leaves (the fork; in `0PL` it is seen in the reading `0C0`). Two leaves on one node cannot both be matched. The family has 4i + 3 nodes, an odd number. So no exception of §43.3 has a
 perfect matching. ∎
 
