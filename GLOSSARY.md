@@ -176,6 +176,15 @@ are in [`src/lobster/DEG3.md`](src/lobster/DEG3.md).
 
 ![the four things a spine node may carry, and one step of the argument](figures/lobster_deg3.png)
 
+## Inner node as a joint
+
+Two trees can be joined by a new edge if the two nodes at its ends can be given numbers that fit. For a [lobster](#lobster) this
+was known for the two ends of the spine. The picture shows how to steer a node v in the middle: cut the spine next to v, label
+each piece alone, and put one labelling inside the other. The orange piece holds the smallest numbers and pushes v up by 3.
+Statement and its exact status: [`notes/proofs/lobster_every_node_27dec.md`](notes/proofs/lobster_every_node_27dec.md).
+
+![a lobster in three pieces, and its linear diagram](figures/lobster_every_node.png)
+
 ## K-distant tree
 
 A tree with a spine that every node can reach in at most k steps: k = 1 gives the caterpillars, k = 2 the
