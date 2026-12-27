@@ -1,0 +1,22 @@
+// Tournament.  For each condition X (one sentence) : does every tree T on N nodes and every node v have a labelling with <= 3 levels
+// that takes a leaf on v, the RESULT (N+1 nodes) satisfying X?  All conditions are tested on the result.  ./tourn N
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <string>
+#include <vector>
+#include <map>
+#include <algorithm>
+using namespace std; int N,LV=3; 
+const char*nm[]={"three levels","at most 1 odd node","at most 2 odd nodes","at most 3 odd nodes","middle level is an interval of numbers","one end level lies wholly beyond the middle level","both end levels lie wholly beyond the middle","new leaf on an end level","new leaf on the middle level","odd nodes are leaves","odd edges are the shortest","odd edges are consecutive lengths","new leaf's edge at least half","new leaf's edge at most half","at most 1 odd node, a leaf","new leaf is not odd","new leaf is odd or two levels","two levels","at most 1 odd node, a leaf, not the new one"};
+const int C=19; vector<int> adj[24]; string code(int v,int p){ vector<string> c; for(int w:adj[v]) if(w!=p) c.push_back(code(w,v)); sort(c.begin(),c.end()); string s="("; for(auto&q:c) s+=q; return s+")"; }
+struct T{ int no; vector<unsigned> got; }; map<string,T> tab; int comp[24],h[24],p[24]; 
+unsigned test(int*P,int*H,int n,int leaf,int len){ // P low ends, H heights, n nodes
+  int lo=99,hi=-99; for(int i=0;i<n;i++) lo=min(lo,H[i]),hi=max(hi,H[i]); if(hi-lo>2) return 0; int dg[25]={0}; for(int d=1;d<n;d++) dg[P[d]]++,dg[P[d]+d]++; unsigned best=0; bool two=hi-lo<=1; 
+  for(int mid=two?lo:lo+1;mid<=(two?hi:lo+1);mid++){ unsigned r=1; int nb=0,nt=0; for(int i=0;i<n;i++) nb+=H[i]<mid,nt+=H[i]>mid; for(int side=0;side<2;side++){ // odd level = the end level called odd
+      int odd=side?mid+1:mid-1; int t=side?nt:nb; if(two&&t) continue; if(!two&&t>min(nb,nt)) continue; unsigned q=1; if(t<=1) q|=2; if(t<=2) q|=4; if(t<=3) q|=8; int a=99,b=-1; for(int i=0;i<n;i++) if(H[i]==mid) a=min(a,i),b=max(b,i); bool iv=true,bt=true,bb=true,lv=true; for(int i=0;i<n;i++){ if(H[i]!=mid&&i>a&&i<b) iv=false; if(H[i]>mid&&i<b) bt=false; if(H[i]<mid&&i>a) bb=false; if(H[i]==odd&&dg[i]>1) lv=false; } if(iv) q|=16; if((nt&&bt)||(nb&&bb)) q|=32; if(bt&&bb) q|=64; if(H[leaf]!=mid) q|=128; else q|=256; if(lv) q|=512; int c=0,mx=0,mn=99; for(int d=1;d<n;d++) if(H[P[d]]==odd||H[P[d]+d]==odd) c++,mx=max(mx,d),mn=min(mn,d); if(mx==c) q|=1024; if(!c||mx-mn+1==c) q|=2048; if(2*len>=n) q|=4096; if(2*len<=n) q|=8192; if(t<=1&&lv) q|=1<<14; if(H[leaf]!=odd) q|=1<<15; if(H[leaf]==odd||two) q|=1<<16; if(two) q|=1<<17; if(t<=1&&lv&&H[leaf]!=odd) q|=1<<18; best|=q; } } return best; }
+void leaf(){ for(int i=0;i<N;i++) adj[i].clear(); for(int d=1;d<N;d++) adj[p[d]].push_back(p[d]+d),adj[p[d]+d].push_back(p[d]); vector<string> rc(N); for(int i=0;i<N;i++) rc[i]=code(i,-1); auto s=rc; sort(s.begin(),s.end()); s.erase(unique(s.begin(),s.end()),s.end()); T&t=tab[s[0]]; if(t.got.empty()) t.no=s.size(),t.got.assign(s.size(),0);
+  for(int g=0;g<=N;g++){ int k=0; bool ok=true; for(int e=N-1;e;e--) if(p[e]<g&&p[e]+e>=g){ if(k!=N-1-e){ ok=false; break; } k++; } if(!ok) continue; int l=N-k; int P[25],H[25]; for(int i=0;i<N;i++) H[i+(i>=g)]=h[i]; for(int e=1;e<N;e++){ int a=p[e],b=a+e,na=a+(a>=g),nb=b+(b>=g); P[nb-na]=na; }
+    for(int z=0;z<2;z++){ int w=z?g+l-1:g-l; if(w<0||w>=N) continue; P[l]=z?g:g-l; H[g]=h[w]+(z?-1:1); t.got[lower_bound(s.begin(),s.end(),rc[w])-s.begin()]|=test(P,H,N+1,g,l); } } }
+void rec(int d){ if(!d){ leaf(); return; } for(int a=0;a+d<N;a++){ int b=a+d,ca=comp[a],cb=comp[b]; if(ca==cb) continue; int sh=h[a]+1-h[b],sc[24],hh[24],lo=99,hi=-99; memcpy(sc,comp,sizeof sc); memcpy(hh,h,sizeof hh); for(int i=0;i<N;i++){ if(comp[i]==cb) comp[i]=ca,h[i]+=sh; if(comp[i]==ca) lo=min(lo,h[i]),hi=max(hi,h[i]); } if(hi-lo<LV){ p[d]=a; rec(d-1); } memcpy(comp,sc,sizeof sc); memcpy(h,hh,sizeof hh); } }
+int main(int c,char**v){ N=atoi(v[1]); for(int i=0;i<N;i++) comp[i]=i,h[i]=0; rec(N-1); int tot=0; for(auto&q:tab) tot+=q.second.no; printf("T on %d nodes: %zu trees, %d (tree, node) pairs\n",N,tab.size(),tot); for(int i=0;i<C;i++){ int bad=0; string e; for(auto&q:tab) for(int o=0;o<q.second.no;o++) if(!(q.second.got[o]>>i&1)){ bad++; if(getenv("ALLBAD")&&atoi(getenv("ALLBAD"))==i) printf("    BAD %s class %d\n",q.first.c_str(),o); if(e.empty()) e=q.first+" node class "+to_string(o); } printf("  %-52s missing %d %s\n",nm[i],bad,e.c_str()); } }

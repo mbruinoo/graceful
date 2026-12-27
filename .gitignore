@@ -66,3 +66,14 @@ src/libcheck/cahit_tpr2
 src/libcheck/heldback
 
 src/newtrees/place
+src/levels/mine
+src/levels/game
+src/levels/game128
+src/levels/famgame
+src/levels/dfsgame
+src/levels/radius
+src/levels/tourn
+src/levels/two4
+src/levels/b11
+src/levels/gap3
+src/levels/wrong

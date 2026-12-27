@@ -370,6 +370,9 @@ Give every node a height so that each edge goes up exactly 1 from its smaller nu
 of a labelling are the heights used. An [α-labelling](#alpha-labelling) has two levels; the picture has three (bottom, middle, top).
 **Observation:** for every tree on up to 16 nodes and every leaf of it, some graceful labelling with at most three levels lets
 that leaf [come off alone](#comes-off-alone). With two levels this **Fails** at 7 nodes ([write-up](notes/walls_dimensions_26dec.md)).
+From 27 Dec 2026: two levels are enough for every tree on up to 16 nodes except a centre with exactly three leafy branches
+(**Observation**, [write-up](notes/three_levels_27dec.md)). A *wrong leaf* is a leaf that alone breaks the two levels, orange here:
+![one leaf the wrong way](figures/three_levels_one_leaf.png)
 
 ![three levels, and a leaf that comes off](figures/walls_levels.png)
 
