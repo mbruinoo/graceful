@@ -114,6 +114,14 @@ These come from the author's opening brief; treat them as standing.
 * **Inside the delegation, start it and say so.** Searches, referees, readers, credits, README corrections and
   follow-ups on a lead are started without a closing question. Ask only for what is the author's: what is said in
   public, contact with people, money, the paper's claims. (Author, 27 Dec 2026: "i have to remind a lot".)
+* **Budget: a soft 80% of the plan's weekly usage, no bought credits, all of it for the problem.** The author sends
+  screenshots of the usage page; the helm paces the launches to them and says in each status how much is running.
+  The helm session itself runs on the scarcer model: keep its own turns short, give searches and reading to Sonnet
+  workers, and keep at most two Opus workers at a time. (Author, 27 Dec 2026.)
+* **Score a unit by the smallest piece it handles, not by how many trees it covers.** The route to all trees is a
+  list of things a smallest counterexample cannot contain, plus a proof that every tree contains one of them. So for
+  each result say how small a piece it lets us cut off or attach, at how many nodes of the tree, and under what
+  conditions. (Agreed with the author, 27 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.

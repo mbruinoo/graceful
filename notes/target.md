@@ -42,3 +42,12 @@ Every unit must serve one target, name its missing step, and say what would end 
 
 The short note for specialists (depth sets, Theorem J, Corollary V, balance and wide-node rules, the 19-node
 example, the slots Conjecture) is being drafted in `notes/note_root_positions/`; it does not depend on the choice.
+
+## The route to all trees, and the score (agreed with the author, 27 Dec 2026)
+
+Two halves, as in the four colour theorem: (1) a list of things a smallest non-graceful tree cannot contain (first
+entry: the Minimal counterexample statement of README §44, a class-C caterpillar of at least (3N+2)/5 nodes cut off
+by one edge); (2) a proof that every tree contains something on the list. Small pendant pieces are unavoidable, large
+ones are not, so the score of every unit is **how small a piece it lets us cut off or attach**. Three threads run
+under this: every node of a lobster on chosen numbers (Option A); the small-piece step attacked directly; a referee
+read of the public claims that all large trees are graceful. Briefs in `notes/briefs/2026-12-27_*`.
