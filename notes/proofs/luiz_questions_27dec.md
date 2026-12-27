@@ -1,5 +1,7 @@
 # Two questions of Luiz on lobsters with largest degree three (reader B)
 
+**Helm note (27 Dec).** A referee passed this file ([report](../../tools/meet/referee/luiz_questions_onB.md)); entered as Proved in README §43.3. Read with its repairs: "no lower than 10" for Question 7.2 holds if "without Y-legs" means for some spine (for every spine, 7.2 is yes at every size); §5: no such lobster has a Y-leg, so the thesis leaves only those with two forbidden endings and an unbalanced contree (108 of the 6,868 to 22 nodes; smallest 0PP0).
+
 **Theorem.** *Let G be a [lobster](../../GLOSSARY.md#lobster) with largest degree 3.*
 1. *If G has at least 15 nodes, no Y-leg, two forbidden endings, and is not in the family ℱ, then G has an [α-labelling](../../GLOSSARY.md#alpha-labelling).*
 2. *If G has at least 15 nodes and a Y-leg, then G has an α-labelling.*

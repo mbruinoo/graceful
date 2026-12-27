@@ -6655,14 +6655,26 @@ This theorem gives an α-labelling; it does not place a chosen node (43.1 and 43
 Prior work. Younso's paper proves the weaker statement (graceful) and does not treat α-labellings. Luiz's thesis (2018,
 Theorem 4.4) already gives α-labellings for the lobsters with at most 3 edges per node that have no forked branch,
 with at most one forbidden ending; so the part of this theorem that is not in print, as far as we have read, is the
-forked branches, the complete list of exceptions, and that the exceptions have none. Read against the thesis's
-definitions, the Theorem answers both its Question 7.2 (no forked branch, two forbidden endings) and its Question 7.3
-(with forked branches) with yes; the translation is in
-[`notes/luiz_questions_26dec.md`](notes/luiz_questions_26dec.md); a referee read it against pages 91 to 93 and 161 of the
-thesis and found it stands ([report](tools/meet/referee/luiz_questions_A.md); **Conjecture**: one writer, one referee). Both
-answers were already known by computer for 15 to 36 nodes (Brinkmann et al. 2012, as quoted on p. 91 of the thesis);
-the Theorem adds all sizes. Whether the questions were answered in print after 2018 is not known to us. We have not found
-the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
+forked branches, the complete list of exceptions, and that the exceptions have none.
+
+**Corollaries (Proved; 27 Dec 2026).** (a) Read against the thesis's definitions, the Theorem answers its Question 7.2
+(no forked branch, two forbidden endings) and its Question 7.3 (with forked branches) with yes at every size; the
+bound of 15 nodes in the questions can be 13 for 7.3, and 10 for 7.2 (if "without Y-legs" is read as "for some
+spine"; read as "for every spine", 7.2 is yes at every size). Both answers were known by computer for 15 to 36 nodes
+(Brinkmann et al. 2012, as quoted on p. 91 of the thesis). (b) Every lobster with at most 3 edges per node and a
+perfect matching has an α-labelling: each of the five exceptional trees has two leaves on one node, and the
+exceptional family has an odd number of nodes. This is Conjecture 4.2 of the thesis (Brankovic, Murch, Pond and
+Rosa) for these lobsters; the cases with a balanced contree or at most one forbidden ending are Luiz's (Theorem 4.4,
+Corollary 4.7). Proof: [`notes/proofs/luiz_questions_27dec.md`](notes/proofs/luiz_questions_27dec.md) (reader B; check
+`notes/proofs/check_luiz_questions/run.sh`); referees [`luiz_questions_A.md`](tools/meet/referee/luiz_questions_A.md),
+[`luiz_questions_onB.md`](tools/meet/referee/luiz_questions_onB.md) (all 6,868 such lobsters with a perfect matching
+to 22 nodes, an α-labelling found for each). Whether (a) or (b) was settled in print after 2018 is not known to us:
+of Luiz, Campos and Richter 2019 only the abstract has been seen; Gallian's survey (December 2023 edition) still lists
+the conjecture as open. Ledger rows 326, 328, 338, 340.
+
+![a lobster with a perfect matching](figures/luiz_perfect_matching.png)
+
+We have not found the α statement in the literature read to 26 Dec 2026. One paper that may contain part of it has not been read:
 Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
 ### 43.4 Forked branches too: every lobster with at most 3 edges per node, no three bare spine nodes in a row
