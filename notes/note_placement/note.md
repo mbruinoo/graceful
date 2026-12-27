@@ -336,7 +336,7 @@ The check for letters 0123 does the step and the base from 41 to 53 vertices. Th
 * S. Li, [arXiv:2610.34877](https://arxiv.org/abs/2610.34877), 2026.
 * A. G. Luiz, *Graceful labellings and neighbour-distinguishing labellings of graphs*, doctoral thesis, Unicamp, 2018.
 * A. G. Luiz, C. N. Campos, R. B. Richter, *Graphs Combin.* 36 (2020) 1655–1673, [doi](https://doi.org/10.1007/s00373-020-02226-0).
-* A. G. Luiz, C. N. Campos, R. B. Richter, On α-labellings of lobsters and trees with a perfect matching, *Discrete Appl. Math.* 268 (2019) 137–151, [doi](https://doi.org/10.1016/j.dam.2019.05.004).
+* A. G. Luiz, C. N. Campos, R. B. Richter, On α-labellings of lobsters and trees with a perfect matching, *Discrete Appl. Math.* 268 (2019) 137–151, [doi](https://doi.org/10.1016/j.dam.2019.05.004). Report version: Technical Report IC-17-14, Institute of Computing, Unicamp, August 2017.
 * Makadia, Karavadiya, Kaneria, Graceful centers of graceful graphs and universal graceful graphs, *Proyecciones* 38 (2019) 305–314.
 * D. Morgan, All lobsters with perfect matchings are graceful, Univ. Alberta TR05-01, 2005.
 * Panigrahi, Mishra, Larger graceful and interlaced lobsters obtained by joining smaller ones, *Southeast Asian Bull. Math.* 33 (2009) 509–525.
