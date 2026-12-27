@@ -48,7 +48,7 @@ Each piece used was tested from the definition: 604,139 blocks, 29,923 cut piece
 
 `stepB base n` reads every word of n nodes and uses D only at 22 to n − 1 nodes:
 
-| nodes | readings | (word, pair) read whole | of these excluded | left, then labelled by search | open |
+| nodes | readings | (word, pair) read whole | of these excluded | left, then given a labelling | open |
 |---|---|---|---|---|---|
 | 44 | 999,627,290 | 12,671,609 | 22,206 | 397 | 0 |
 | 45 | 993,397,622 | 7,582,277 | 6,087 | 68 | 0 |
@@ -61,7 +61,7 @@ Each piece used was tested from the definition: 604,139 blocks, 29,923 cut piece
 | 52 | 1,074,867,651 | 725,319 | 319 | 0 | 0 |
 | 53 | 1,079,495,518 | 711,789 | 162 | 0 | 0 |
 
-"Left" are pairs that neither tool reaches with my tables. Reader B has fewer (6, 1, 1 at 44 to 46), since more labellings at 15 to 21 nodes follow from reader B's joining. For each of mine a labelling was found by direct search and tested from the definition; reader B's list was not used for them. At 47 to 49 nodes the run itself left 4,683, 40 and 6 pairs. I then closed my tables at 17 to 21 nodes under joining and blocks, and let blocks ask a table for any pair, and tried these pairs again: 10, 0 and 0. The excluded pairs in the table are those met in whole words, so they depend on the order of reading.
+"Left" are pairs that neither tool reaches with my tables. Reader B has fewer (6, 1, 1 at 44 to 46), probably because my tables at 17 to 21 nodes were closed with a narrower use of blocks (only pairs of D asked of the middle). Each of mine got a labelling, tested from the definition: by direct search at 44 to 46 nodes, by the two tools down to small pieces at 47. Reader B's labellings at these sizes were not used. At 47 to 49 nodes the run itself left 4,683, 40 and 6 pairs. I then closed my tables at 17 to 21 nodes under joining and blocks, and let blocks ask a table for any pair, and tried these pairs again: 10, 0 and 0. The excluded pairs in the table are those met in whole words, so they depend on the order of reading.
 
 *Sample at 41 to 53 nodes:* 2,500 words, 9,466 labellings built and tested, 534 pairs excluded, none left. The last one, 1 3 3 3 3 3 3 3 3 3 0 2 on (0, 5), 42 nodes, came from direct search.
 
