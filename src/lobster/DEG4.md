@@ -126,7 +126,7 @@ number of v. Suppose that, *with the extra edge counted*, all nodes of v's colou
 all 3 (its spine nodes carry one branch, which has 1 or 4 edges; 4 would give leaves in the wrong colour, so a leaf: `d`; the others carry two branches with two leaves: `7`). The first end leaf fixes which comes first.
 
 *What it gives.* (3) contains §2: when a tree of the family is one leaf short, x is odd, so the last node is never on an outer number. (1) never forbids a whole tree: with no extra edge, a ≡ 1 or b ≡ 1 makes the sum come out by itself.
-Neither the statement nor the proof uses that T is a lobster; only the lists of words do.
+Rules 1 and 2 hold for any tree; only the lists of words, and the count for rule 3, use that T is one of these lobsters.
 
 *Checked.* All 522 stored places of such words (212 words, up to 17 nodes) obey the three rules ([`places.py`](deg4/places.py)).
 
@@ -159,7 +159,7 @@ python3 -I places.py rows.txt                           # §6
 which gives every tree once with no comparison of trees. Its complete search settles the edge sums in the fixed order 0, m−1, 1, m−2, … (from both corners inwards), and
 tries choices that look alike once (told apart by 64-bit hashes).
 
-**The five exceptions with 22 to 25 nodes: none has an α-labelling** (complete search, 15 s together).
+**The five exceptions with 22 to 25 nodes: none has an α-labelling** (complete search, about 17 s together).
 
 | Nodes | Tree | Steps |
 |---|---|---|
@@ -169,7 +169,7 @@ tries choices that look alike once (told apart by 64-bit hashes).
 | 24 | `3.3.3-0.0-o-0-3` | 7,908,210 |
 | 25 | `3.3.3-0.0-o-0.0-3` | 46,465,920 |
 
-**The count, all trees again.** 3 to 23 nodes done: the same numbers as §3, and the same 199 trees outside the parity family; 24 to 27 nodes are running. (Over 21 nodes the trees with the parity property are counted by §2, not searched.)
+**The count, all trees again.** All 3 to 27 nodes, about 90 minutes on 4 cores: the same numbers as §3, and exactly the same 201 trees outside the parity family. At 27 nodes there are 50,252,663 trees, of which 24 have no α-labelling, all in the parity family; at 26 nodes there are 22,629,737, and all have one. Every labelling found is tested from the definition. (Over 21 nodes the trees with the parity property are counted by §2, not searched.)
 
 ```sh
 cd src/lobster/deg4; g++ -O3 -march=native -std=c++17 -pthread -o second second.cpp
