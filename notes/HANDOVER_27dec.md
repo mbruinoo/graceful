@@ -10,8 +10,8 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 
 ## Running now (updated 27 Dec by the deputy, from ledger rows 341 to 343 and the briefs of 27 Dec)
 * **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them).
-* Referee A on lobster every node (row 345), Sonnet, brief `notes/briefs/2026-12-27_lobster_every_node_referee_A.md`; reports to the deputy.
-* IC-17-14 reading (the author's new PDF), Sonnet, brief `notes/briefs/2026-12-27_ic_17_14_read.md`; reports to the deputy.
+* Referee A on lobster every node (row 345), Sonnet, session_01MUVKBC7vbowKBuJDXmsToh, brief `notes/briefs/2026-12-27_lobster_every_node_referee_A.md`; reports to the deputy.
+* IC-17-14 reading (the author's new PDF), Sonnet, session_01MUVKBFBzFjFtJueA5AMo6g, brief `notes/briefs/2026-12-27_ic_17_14_read.md`; reports to the deputy.
 * Reserve scan, Sonnet, session_01MUVKBC3L2Ydtaa7VRMzZz2, brief `notes/briefs/2026-12-27_reserve_scan.md`.
 * One command for every check and the deposit list, Sonnet, session_01MUVKBFocdjFXLtpJCNevHc, brief `notes/briefs/2026-12-27_run_all_and_deposit.md`. Reports to the OLD helm, which forwards.
 * UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
