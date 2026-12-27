@@ -194,6 +194,16 @@ inner nodes leave stiff sides out. Exact definition: [`notes/proofs/lobster_ever
 
 ![a stiff side and an allowed side](figures/stiff_side.png)
 
+## Forced place
+
+Sometimes a node cannot have every number its [side](#side) allows, only every second or every third one, whatever
+[α-labelling](#alpha-labelling) is chosen. This happens when, counting one more edge at the node, all the node counts
+of edges in each side agree when divided by 2 (or 3). In the picture the middle node of a path of 5 nodes, which is to
+get one more edge, is never number 0 or 2 in its side. Argued by hand, not yet refereed:
+[`src/lobster/DEG4.md`](src/lobster/DEG4.md) §6.
+
+![two small examples of forced places](figures/lobster_deg4_places.png)
+
 ## K-distant tree
 
 A tree with a spine that every node can reach in at most k steps: k = 1 gives the caterpillars, k = 2 the

@@ -7,8 +7,8 @@ Moved out of [`note.md`](note.md) on 27 December 2026 (brief [`2026-12-27_note_r
 | Work | State |
 |---|---|
 | Kotzig 1973; Rosa 1967; Chen–Lu–Yeh 1997; Huang–Kotzig–Rosa 1982; Chung–Hwang 1981; Cattell 2007; Brinkmann et al. 2012; Luiz–Campos–Richter 2020; Barrientos–Minion 2019; Lapierre–McGuinness 2015; Broersma–Hoede 1999 | read in full or in AI transcription |
-| Luiz, doctoral thesis 2018 | read in part |
-| Luiz, Campos, Richter 2019, *On α-labellings of lobsters and trees with a perfect matching* | **abstract only**, seen in search results (the note first said "unread"). By the abstract it may contain part of Theorem 1; its abstract states the thesis's Theorems 4.4 to 4.6 ([referee](../../tools/meet/referee/luiz_questions_onB.md) §3). Report version Unicamp IC-17-14 not reached |
+| Luiz, doctoral thesis 2018 | read in part. Its Theorems 4.4 to 4.6, Corollary 4.7 and Theorem 4.13 are cited to Luiz, Campos and Richter's report of 2017 |
+| Luiz, Campos, Richter 2019, *On α-labellings of lobsters and trees with a perfect matching* | article: **abstract only**, seen in search results. Its report version, Unicamp IC-17-14 (2017), **read twice** in AI transcription on 27 December ([note](../ic_17_14_read_27dec.md)): it has the thesis's Theorems 4.4 to 4.6, Corollary 4.7 and Theorem 4.13, and nothing that contains Theorem 1. The article may differ |
 | Panigrahi, Mishra 2009 | **not read**; known second-hand only: joins of lobsters keeping α, with a condition on an end label |
 | Sethuraman, Murugan 2016 | **abstract only** |
 | Sheppard 1976 | **not opened**; known through [OEIS A338987](https://oeis.org/A338987) and later citations |
@@ -28,4 +28,4 @@ Moved out of [`note.md`](note.md) on 27 December 2026 (brief [`2026-12-27_note_r
 
 ## Still to do before the note goes out
 
-Read the 2019 article (for Theorem 1 and Corollaries 1.1, 1.2) and Panigrahi–Mishra 2009 (for §6). The sentence "to our knowledge" in §1 rests on the table above.
+Read the 2019 article itself (for Theorem 1 and Corollaries 1.1, 1.2; its 2017 report version is read), change the four attribution sentences listed in [the reading](../ic_17_14_read_27dec.md) §3, and Panigrahi–Mishra 2009 (for §6). The sentence "to our knowledge" in §1 rests on the table above.
