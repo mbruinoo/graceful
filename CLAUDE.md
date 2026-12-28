@@ -133,6 +133,12 @@ These come from the author's opening brief; treat them as standing.
   list of things a smallest counterexample cannot contain, plus a proof that every tree contains one of them. So for
   each result say how small a piece it lets us cut off or attach, at how many nodes of the tree, and under what
   conditions. (Agreed with the author, 27 Dec 2026.)
+* **The short note is preliminary, not a stopping point.** The author does not consider it complete; rereading and
+  proofing it will take him a while, and he would prefer a larger finding before putting his name and advocacy behind
+  a paper. So do not call it complete or finished, do not pace the research to it, and aim units at larger findings.
+  (Author, 28 Dec 2026.)
+* **Show a progress bar** when he asks what is next: the units running, how far each is, and the week's usage against
+  the 80% line. (Author, 28 Dec 2026.)
 * **Never overclaim.** The conjecture is open. Do not write "proof" for
   anything unproved, do not round "checked to n" up to "true", and do not
   claim novelty that has not been checked against the literature.
