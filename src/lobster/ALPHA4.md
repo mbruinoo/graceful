@@ -1,14 +1,14 @@
 # Degree-4 lobsters as one automaton: four letter sets close (28 Dec 2026)
 
-**Result (Observation: a computer argument for every size; two programs; one session, not refereed).** Take a lobster with at most 4
+**Result (Observation: a computer argument for every size; two programs; [referee A](../../tools/meet/referee/alpha4_onA.md): stands; no reader B yet).** Take a lobster with at most 4
 edges per node in which **every spine node has at most one branch, or else two branches of which one is a single leaf and the other has at most 2 leaves below it.** It has an α-labelling
 unless it has the parity property of [`DEG4.md`](DEG4.md) §2 (then it has none) or is one of the [201 listed trees](deg4/exceptions.txt)
-(at most 25 nodes). This settles the [Conjecture of `DEG4.md`](DEG4.md) for this part of the class. The full Conjecture is **not**
+(at most 25 nodes; the referee finds that only 24 of them, of 8 to 14 nodes, are lobsters of this kind). This settles the [Conjecture of `DEG4.md`](DEG4.md) for this part of the class. The full Conjecture is **not**
 settled: spine nodes with two branches are not covered when neither branch is a single leaf, or when one is and the other has 3 leaves. **No counterexample was found.**
 
-**Why it matters.** It answers Question 6.2 of Brinkmann et al. 2012 (is the parity property the only obstacle for large trees of bounded
+**Why it matters.** It answers Question 6.2, part 1, of Brinkmann et al. 2012 (is the parity property the only obstacle for large trees of bounded
 degree?) for these lobsters, with branch nodes of 4 edges; [README §43.3](../../README.md) had at most 3 edges per node everywhere.
-*Prior work:* the literature was not searched in this session.
+*Prior work:* nothing stating this was found in a short search (referee A, point 8); not a full search.
 
 ![a lobster of this kind with its α-labelling, as a tree and as a linear diagram](../../figures/lobster_deg4_onearm.png)
 
@@ -22,7 +22,7 @@ degree?) for these lobsters, with branch nodes of 4 edges; [README §43.3](../..
 | `e` | a bare spine node; also the far end leaf | |
 | `0` | two branches, both single leaves | two leaves on the spine node |
 | `1` `2` | two branches: a single leaf, and a node with 1 or 2 leaves | `1`: a leaf and a path of 2 nodes |
-| block, row | a labelled stretch of the spine, from one place to another | a line of the table |
+| block, row | a labelled stretch of the spine, from one place to another; `B p w q`: `p` is the first spine node's number counted from the bottom of its colour, `q` the last one's counted from the top | a line of the table |
 | the automaton N | reads the word letter by letter and keeps every row that may be part-way through | |
 | refused word | a word that no chain of rows labels | |
 | the letter sets | `abcde` (one branch at most), `0abcde` (also two leaves), `01abcde`, `012abcde` (also the letters `1`, `2`) | |
@@ -36,7 +36,7 @@ degree?) for these lobsters, with branch nodes of 4 edges; [README §43.3](../..
 2. **All words at once.** After a word u, what can still follow depends only on the set of rows part-way through, the parity kind of u and
    its number of nodes (up to 28). So the words of every length are walked as states of one automaton.
 3. **Antichain** (De Wulf, Doyen, Henzinger, Raskin, CAV 2006). A state need not be followed if one already followed has a *smaller* set of
-   rows: whatever the smaller can finish, the larger can too. The walk then ends: after finitely many states nothing new appears.
+   rows, provided it also has at least as many nodes (up to 28) and the same parity kind, or one that can no longer become a parity tree: whatever the smaller can finish, the larger can too. The walk then ends: after finitely many states nothing new appears.
 4. **Acceptance.** At every state reached, adding the far end leaf gives a labelled word, unless the tree has at most 27 nodes (settled by
    the Observation of `DEG4.md` §3 and §8) or the parity property (§2, by hand). Every state reached passes, so every word does. ∎
 
