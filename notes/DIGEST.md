@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 28 Dec 09:22 UTC (row 360)
+* **Degree-4:** middle closed (machine, not refereed); endings open: 3,591 short rests with no single block.
+
 ## Sent to the acting helm, 28 Dec 08:25 UTC (row 359)
 * **Degree-4 moves:** closed from places 0, 1, 2; 3 to 5 open; next idea is a state inside a bare stretch.
 
