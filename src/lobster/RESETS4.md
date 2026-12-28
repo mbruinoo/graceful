@@ -3,7 +3,9 @@
 **Result (Observation: one session's programs, not refereed; the check is finite and covers every length).** Take any lobster with at most
 4 edges per node, read along its spine. It can be cut, from the first end leaf on, into stretches from a fixed finite table, each ending on
 place 0, 1 or 2 (inside a long bare run, one stretch stops on place 5 and the next returns to 0, 1 or 2), until what is left is shorter than the next
-stretch (§9). Each stretch has an α-labelling between its places. **What is missing:** finishing what is left at the far end (§10). So the
+stretch (§9). Each stretch has an α-labelling between its places. **What is missing:** finishing what is left at the far end (§10). The
+brief's method for it, growing the unfinishable endings backwards from the far end, was run for one round and did not close. It left 32 million
+failing words, too many to search here; a sample looks like gaps in the table, not like words that cannot be finished. So the
 Conjecture of [`DEG4.md`](DEG4.md) is not yet shown, and no induction is written for whole trees.
 
 ![a start and 11 bare nodes, from place 0 to place 5](../../figures/lobster_deg4_bare.png)
@@ -16,7 +18,61 @@ Conjecture of [`DEG4.md`](DEG4.md) is not yet shown, and no induction is written
 | stretch | some letters in a row, labelled by one block or by blocks joined as in `DEG4.md` §1 | picture above |
 | pair (p, q) | the stretch can be labelled from place p (first node) to place q (last node) | (0, 3), lower picture |
 | reset, for a window W | a stretch with every pair (p, q), p and q in W | `00000` has every pair with q − p divisible by 3 and no other, so it is not a reset for 0 to 5 |
+| rest | what is left at the far end: a word ending in the far end leaf with no first stretch ending on place 0, 1 or 2 | |
 | bare stretch `e^k` | k spine nodes in a row with nothing hanging | `eeee` |
+
+## 9. The middle: places 0, 1, 2, and bare stretches (brief `2026-12-28_degree4_bare.md`)
+
+Check of the reading in the brief: eight starts were right for places 0 and 1; place 2 had not been finished. It adds one start.
+
+**Into {0, 1, 2}.** From places 0, 1, 2 every word of 24 letters begins with a stretch ending on 0, 1 or 2, except nine **starts** followed by bare nodes only:
+
+| From place | Starts | Words open at length 1, 2, 3, … |
+|---|---|---|
+| 0 | `4`, `7`, `9d` | 8, 69, 181, 163, 112, 50, 25, 6, 4, then 3 |
+| 1 | `ee4`, `ee5`, `ee7`, `ee8d`, `ee9` | 9, 66, 278, 726, 1232, 891, 671, 197, 95, 26, 21, 8, 6, then 5 |
+| 2 | `ee8` | 10, 95, 631, 2181, 5593, 4677, 4388, 1196, 502, 109, 26, 3, 2, then 1 |
+
+(`4`: two arms with one leaf each; `7`, `8`, `9`: two arms with 2+2, 2+3, 3+3 leaves; `d`: a leaf; `e`: bare.)
+
+* **(B1)** Each start s, from its place, followed by m bare nodes has a block ending on **place 5**, for every m from 11 to 22; and 12 bare nodes have a block from 5 to 5.
+  Joined, this gives every m ≥ 11.
+* **(B2)** From place 5, every word that begins with 4 bare nodes and then another letter begins with a stretch ending on 0, 1 or 2
+  (open at length 5, 6, …: 12, 112, 242, 507, 309, 321, 83, 55, 2, 1, 1, 0 at length 16).
+* **(B3)** A start with fewer than 15 bare nodes and then another letter is covered by the table above (only the pure bare words are open at length 24).
+
+So: from 0, 1 or 2, either a word begins with a listed stretch into {0, 1, 2}, or it is s followed by m ≥ 15 bare nodes and then something else; cut after m − 4 of them
+(place 5, B1), and go on from there (B2). The first end leaf is itself a stretch ending on place 0, so there is nothing more at the beginning.
+
+## 10. The endings (open; brief `2026-12-28_degree4_endings.md`)
+
+One session's programs ([`run.sh`](deg4/endings/run.sh) repeats every number here from the stored rows, about 20 minutes on 4 cores;
+[expected counts](deg4/endings/expected.md) were written first). "No finish" means: no chain of listed stretches, and no single block found.
+
+**Rests from the middle.** 8,542 rests (from place 0, 1, 2 and the bare-run state on place 5: 308, 1,467, 6,033, 734). The table's blocks finish
+2,655. Of the other 5,887, a search with the far end's place left free finished 1,307, showed that 3,591 have no single block, and left 989
+undecided. The 4,580 not finished are the starting set (195, 824, 3,328, 233).
+
+**One round backwards.** A long rest that cannot be finished must be a listed stretch followed by a shorter such rest. Putting every listed stretch
+in front of the 4,580 gives words that no stretch or chain yet finishes: 107.6 million. The listed stretches were recorded with the places they
+had been searched for, not all the places they can arrive on; asking for the others (563,808 asks, 458,286 found) cuts this to **32.4 million**
+(from place 0, 1, 2, 5: 0.16, 4.7, 24.5, 3.0 million).
+
+**What the failures are.** A sample of 6,914 of them: 6,725 have a single block with the far end free (checked by
+[`check_rows.py`](deg4/check_rows.py), 0 wrong), 189 undecided, none shown to have no block. So the sample looks like missing table rows.
+**No word was found that cannot be labelled**, and none was proved to be impossible among the samples. It is not evidence about all 32 million.
+
+**Why it stopped.** At about 370 searches a second, searching all of them takes about a day, and each round may add more. Adding all stretches of
+up to 5 letters for places 0 to 6 barely changed the counts (10.60 against 10.65 million failing state and next-stretch pairs; a side run, not in
+`run.sh`), so short gaps in the table are not the cause. Steps 3 to 5 of the brief (the forced kinds, the induction, built trees, the referee brief)
+were not done.
+
+**A cheaper route, not tried.** Ask only for the arrival places that the failing words need, most frequent stretch first, and re-count after each
+batch; or let the rest be finished by one search on its last 10 to 15 letters, after a stretch chosen to end on a place that search can use.
+
+---
+
+# History (§1 to §8: how the cut was found)
 
 ## 1. Shares of resets (**Observation**, rows of the 27 Dec table only; lower bounds)
 
@@ -120,38 +176,3 @@ cd src/lobster/deg4/moves && python3 gen.py && g++ -O3 -march=native -pthread -o
 ```
 The new rows are in the scratch store, `deg4/moves_rows_28dec.txt.xz`. A fresh search need not find the same rows (threads).
 
-## 9. The middle: places 0, 1, 2, and bare stretches (brief `2026-12-28_degree4_bare.md`)
-
-Check of the reading in the brief: eight starts were right for places 0 and 1; place 2 had not been finished. It adds one start.
-
-**Into {0, 1, 2}.** From places 0, 1, 2 every word of 24 letters begins with a stretch ending on 0, 1 or 2, except nine **starts** followed by bare nodes only:
-
-| From place | Starts | Words open at length 1, 2, 3, … |
-|---|---|---|
-| 0 | `4`, `7`, `9d` | 8, 69, 181, 163, 112, 50, 25, 6, 4, then 3 |
-| 1 | `ee4`, `ee5`, `ee7`, `ee8d`, `ee9` | 9, 66, 278, 726, 1232, 891, 671, 197, 95, 26, 21, 8, 6, then 5 |
-| 2 | `ee8` | 10, 95, 631, 2181, 5593, 4677, 4388, 1196, 502, 109, 26, 3, 2, then 1 |
-
-(`4`: two arms with one leaf each; `7`, `8`, `9`: two arms with 2+2, 2+3, 3+3 leaves; `d`: a leaf; `e`: bare.)
-
-* **(B1)** Each start s, from its place, followed by m bare nodes has a block ending on **place 5**, for every m from 11 to 22; and 12 bare nodes have a block from 5 to 5.
-  Joined, this gives every m ≥ 11.
-* **(B2)** From place 5, every word that begins with 4 bare nodes and then another letter begins with a stretch ending on 0, 1 or 2
-  (open at length 5, 6, …: 12, 112, 242, 507, 309, 321, 83, 55, 2, 1, 1, 0 at length 16).
-* **(B3)** A start with fewer than 15 bare nodes and then another letter is covered by the table above (only the pure bare words are open at length 24).
-
-So: from 0, 1 or 2, either a word begins with a listed stretch into {0, 1, 2}, or it is s followed by m ≥ 15 bare nodes and then something else; cut after m − 4 of them
-(place 5, B1), and go on from there (B2). The first end leaf is itself a stretch ending on place 0, so there is nothing more at the beginning.
-
-## 10. The endings (open)
-
-A *rest* is what is left after the last stretch: a word ending in the far end leaf, with no first stretch into {0, 1, 2}. It must be finished from its place, or the
-stretch before it cut differently. 8,542 rests have been listed (places 0, 1, 2, and 5 after B2); 2,655 are finished by the table's blocks. Of the other 5,887 a search with a free far
-end finished 1,307, **proved 3,591 to have no single block** and left 989 undecided (one run of [`ask.cpp`](deg4/bare/ask.cpp), not in `check.sh`). The proved ones are all short (at most 11 letters), so the bad list is finite.
-**Not done:** checking each against every stretch that can come before it. That list of stretches runs to hundreds of thousands, so the direct way is large. Also not done: trees built from the lists, a referee.
-
-```sh
-sh src/lobster/deg4/bare/check.sh DIR     # sections 9 and the rest counts of 10, from stored rows; under 10 min
-```
-[`walk.cpp`](deg4/bare/walk.cpp) reads the rows with its own walk (the joins are the same as in the search program, written by the same session), [`b1.py`](deg4/bare/b1.py) checks (B1),
-and all 582,649 rows of `deg4/bare_rows_28dec.txt.xz` (scratch store) pass the test from the definition.
