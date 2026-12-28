@@ -1,0 +1,24 @@
+8 daee eade ebee
+8 e1ee
+9 d1ee e1de e2ee
+9 dade dbee ebde
+10 01ee e10e
+10 0ade 0bee da0e dcee eb0e ecde
+10 d1de d2ee e2de
+10 dbde
+10 dbeee eebde
+11 01de 02ee d10e e20e
+11 0bde db0e dcde
+11 0beee dceee eeb0e eecde
+11 d2de
+11 d2eee ee2de
+12 010e
+12 02de d20e
+12 02eee ee20e
+12 0b0e 0cde dc0e
+12 0ceee eec0e
+12 dbaee eabde
+13 020e
+13 0baee dcaee eab0e eacde
+13 0cede dec0e
+14 0cdeee eedc0e
