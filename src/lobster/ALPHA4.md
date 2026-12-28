@@ -4,7 +4,7 @@
 edges per node in which **every spine node has at most one branch, or else two branches of which one is a single leaf and the other has at most 2 leaves below it.** It has an α-labelling
 unless it has the parity property of [`DEG4.md`](DEG4.md) §2 (then it has none) or is one of the [201 listed trees](deg4/exceptions.txt)
 (at most 25 nodes). This settles the [Conjecture of `DEG4.md`](DEG4.md) for this part of the class. The full Conjecture is **not**
-settled: two branches with leaves below them are not yet covered. **No counterexample was found.**
+settled: spine nodes with two branches are not covered when neither branch is a single leaf, or when one is and the other has 3 leaves. **No counterexample was found.**
 
 **Why it matters.** It answers Question 6.2 of Brinkmann et al. 2012 (is the parity property the only obstacle for large trees of bounded
 degree?) for these lobsters, with branch nodes of 4 edges; [README §43.3](../../README.md) had at most 3 edges per node everywhere.
