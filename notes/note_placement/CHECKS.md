@@ -1,6 +1,6 @@
 # Run of every check, 27 December 2026
 
-**Quick mode: 14 passed, 0 failed, 7 min 42 s. Full mode: every check but two passed; those two were not run (time).**
+**Quick mode: 14 passed, 0 failed, 7 min 42 s. Full mode: every check but one passed; `t1-readerB` was not run (time).**
 
 `tools/check_all.sh quick|full [ID...]` (`list` shows the names). Set `SCRATCH_DIR` to a folder holding the files of
 [DEPOSIT.md](DEPOSIT.md), or `SCRATCH_URL` for the store. Machine: 4 cores, 15 GB. This run used a local copy of
@@ -53,7 +53,7 @@ Run in batches, some of them side by side, so times are only a guide. Some check
 | `s31-allcat` | every caterpillar, 16 to 31 | passed | 28 min |
 | `s42-small`, `s42-even` | README §42 | passed | 6 min |
 | `s42-sameside` | §42, bare spine nodes on one side | passed | 77 min |
-| `s42-wide` | §42, one side at most one ahead | **not run** (time; about 4 h) | |
+| `s42-wide` | §42, one side at most one ahead | passed (run 28 December) | 180 min |
 
 Note 1. Referee A's `dir.cpp` leaves **8** demands of the word `001010101010101010101` open at 31 nodes, not the 3 in [their
 report](../../tools/meet/referee/surplus2_A.md). The check first failed on the expected "3"; the expectation was changed and
