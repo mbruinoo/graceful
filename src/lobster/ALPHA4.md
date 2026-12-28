@@ -47,15 +47,15 @@ most 27 nodes.
 
 | Check | `abcde` | `0abcde` | `01abcde` | `012abcde` |
 |---|---|---|---|---|
-| [`auto.cpp`](deg4/auto/auto.cpp): states kept, refused words | 2,570,501; 0 | 2,959,183; 0 | 3,870,197; 0 | 4,918,038; 0 |
-| [`indep.cpp`](deg4/auto/indep.cpp), a second program (own trie, joins and walk; reads rows only) | 4,338,356; 0 | 5,136,374; 0 | 7,188,962; 0 | 9,852,179; 0 |
+| [`auto.cpp`](deg4/auto/auto.cpp): states kept, refused words | 2,599,745; 0 | 2,975,510; 0 | 3,887,075; 0 | 4,918,038; 0 |
+| [`indep.cpp`](deg4/auto/indep.cpp), a second program (own trie, joins and walk; reads rows only) | 4,351,917; 0 | 5,157,940; 0 | 7,212,248; 0 | 9,852,179; 0 |
 | Whole trees built from the rows and tested from the definition ([`trees.py`](deg4/auto/trees.py): 2,000 random and 500 periodic words, 28 to 2,000 nodes) | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong |
 
-**Deputy's rerun (28 Dec, `run.sh` from start to end with all the stored rows).** 0 refused on all four sets in both programs; 2,500 trees built per set, 0 wrong; 5,418,680 rows, 0 wrong. State counts match the table for `012abcde` only. For `abcde`, `0abcde`, `01abcde` they are now 2,599,745; 2,975,510; 3,887,075 (`auto.cpp`) and 4,351,917; 5,157,940; 7,212,248 (`indep.cpp`), probably because the table's figures were taken before the last rows were added.
+**Frozen rows.** The counts above are for one file, `deg4/alpha4_frozen_rows_28dec.txt.xz` in the scratch store (5,418,680 rows, the five row files in name order; SHA-256 unpacked `ae74a6899c2a30c884e87145eeca3618d998db595ce42f69cb20a73d2675a012`). The deputy ran `run.sh` from start to end on them on 28 Dec: 0 refused on all four sets in both programs, 2,500 trees built per set with 0 wrong, rows 0 wrong.
 
 Every row is tested from the definition by [`check_rows.py`](deg4/check_rows.py) (the new ones: 0 wrong). Both programs were written
 in one session by one author. The brief asked for the certificate to be saved as a list of sets: it was **not** saved (millions of sets); the
-second program recomputes the walk instead. Run again: `sh src/lobster/deg4/auto/run.sh DIR` (its steps were run by hand; the script itself was not run from start to end). Rows in the scratch store:
+second program recomputes the walk instead. Run again: `sh src/lobster/deg4/auto/run.sh DIR` (run from start to end by the deputy). Rows in the scratch store:
 `deg4/auto_rows_28dec.txt.xz`, with the four files of `DEG4.md` §7 and `RESETS4.md`.
 
 ## The full letter set: how far (open)
