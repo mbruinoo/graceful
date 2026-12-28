@@ -1,7 +1,7 @@
 # Degree-4 lobsters: forgetting stretches (28 Dec 2026). The theorem is not closed
 
 **Later the same day (§8).** From places 0, 1 and 2, every long enough word begins with a stretch that ends on a place from 0 to 5 (**Observation**;
-words of 8, 14 and 12 letters). Places 3, 4 and 5 are open, so the statement needed for an induction is half proved by machine.
+words of 8, 14 and 12 letters). Places 3, 4 and 5 are open, so the statement needed for an induction is checked by machine for half of the places.
 
 **Result.** The kinds of spine words with forced places each have short stretches that connect every pair of places their
 congruence allows (one kind, `d7`, not finished). Long bare stretches are the opposite: they forget nothing, a bare

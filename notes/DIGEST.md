@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 28 Dec 08:25 UTC (row 359)
+* **Degree-4 moves:** closed from places 0, 1, 2; 3 to 5 open; next idea is a state inside a bare stretch.
+
 ## Sent to the acting helm, 28 Dec 05:00 UTC (rows 357, 358)
 * **Degree-4 resets:** L not determined, induction not closed. `s42-wide` passed.
 
