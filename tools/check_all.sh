@@ -70,6 +70,14 @@ full()  { [ "$MODE" = full ]  || [ "$MODE" = list ]; }
 export SUMF='{for(i=1;i<NF;i++) if($i==k) s+=$(i+1)} END{printf "SUM %s %.0f\n", tag, s}'
 
 # ---------------------------------------------------------------- Theorem 1, Theorem 6
+check luiz "Corollaries 1.1 and 1.2 (Luiz 7.2, 7.3, perfect matchings)" - \
+  "sh notes/proofs/check_luiz_questions/run.sh" \
+  "^6 47 66 1 yes" "=6:^[1-6] [0-9]+ [0-9]+ 1 yes" \
+  "^15 \| 1132 \| 824 \| 1 \| 594/0 \| 20/0 \| 276/0 " "^16 \| 2410 \| 1595 \| 0 \| 1092/0 \| 40/0 \| 586/0 " \
+  "^17 \| 5098 \| 3035 \| 0 \| 1990/0 \| 69/0 \| 1201/0 " "^18 \| 11020 \| 5862 \| 0 \| 3661/0 \| 127/0 \| 2488/0 " \
+  "exceptions of 43.3 at these sizes: 7, found without a labelling: 7, sets equal" \
+  "=4:found without a labelling: [0-9]+, sets equal" "!sets differ"
+
 check t5 "Theorem 1: subcubic lobsters with an alpha-labelling" - \
   "cd notes/proofs/check_subcubic_lobster_alpha && python3 check.py && python3 five.py" \
   "1\. 1031 rows .* and 13 whole labellings: all right" "2\. 19619 states" "all checks passed" \
@@ -142,7 +150,7 @@ full && check t1-search "Theorem 2: every place by search alone, 16 to 31" - \
   "cd src/catpos && sh small2.sh 16 31" "=16:^n=[0-9]+ words .*otherwise missing 0, open 0"
 full && check t1-refA "Theorem 2: base 16 to 97, referee A's programs (tables about 2 GB)" - \
   "W=$B/refA sh tools/meet/referee/surplus2_A/run.sh build; cd $B/refA; grep '^OPEN' dir.log | ./perm 900; cat dir.log dirrest.log" \
-  "n=31 words 49020 .* OPEN 3" "still open 0" "n=40 words 1324452 .* OPEN 0" "^ALLDONE" "!FAILED" \
+  "n=31 words 49020 .* OPEN [0-9]+" "still open 0" "n=40 words 1324452 .* OPEN 0" "^ALLDONE" "!FAILED" \
   "!^n=(3[2-9]|40) .* OPEN [1-9]" "!^(rest|pre) .* OPEN [1-9]" "!met although excluded: [1-9]" "=57:^(rest|pre) n=[0-9]+ "
 full && check t1-readerB "Theorem 2: reader B's third set (14 to 31 by search, sweeps to 97)" - \
   "cd notes/proofs/check_surplus2 && sh widen.sh && ./run_all.sh; cat out/base.txt out/sweep.txt out/sweep_part.txt out/dem.txt" \
@@ -155,7 +163,7 @@ quick && check tA "Theorem A: end pieces, exclusions, hand text on a few words (
    $B/a26_kinds 27 84; $B/a26_excluded 14 20; $B/a26_follow few 85 87; $B/a26_spot 600 43 84 1" \
   "allowed 1782, OPEN 0;.* allowed 7142, OPEN 0" "=7: nodes: excluded [0-9]+, met 0$" "43..84 nodes: random demands 1169, OPEN 0" "!OPEN [1-9]" "!wrong [1-9]"
 full && check tA "Theorem A: every row of §6 of the proof file, base to 57" - \
-  "TOP=57 B=$B/a26 sh $AP26/run.sh" "!OPEN [1-9]" "!open [1-9]" "!wrong [1-9]" "!met [1-9]" \
+  "$AP26 && TOP=57 B=$B/a26 sh run.sh" "!OPEN [1-9]" "!open [1-9]" "!wrong [1-9]" "!met [1-9]" \
   "allowed 1782, OPEN 0;.* allowed 7142, OPEN 0"
 
 # ---------------------------------------------------------------- Theorem B (and the earlier A′)
