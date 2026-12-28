@@ -10,6 +10,7 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 
 ## Running now (updated 27 Dec by the deputy, last 28 Dec; acting helm: launch nothing until the next unit is chosen)
 * **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them). Digests: `notes/DIGEST.md`.
+* Degree-4 lobsters by reset stretches, Sonnet, session_01MUVKBCRkuuoMiGXXN7KeKv, brief `notes/briefs/2026-12-28_degree4_resets.md`, launched 28 Dec 04:07 UTC at the acting helm's word; reports once to the deputy.
 * In the deputy's own shell (detached): `tools/check_all.sh full s42-wide` (about 4 h; the 31-node rerun is done, row 352).
 * UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
 * Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs), reader B (row 349), referee on B (row 353), status Proved entered by the acting helm (row 354), near-end tournament (row 355: no candidate with a working step), lobsters by pairs (row 356: both pair rules Fail).
