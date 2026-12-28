@@ -10,6 +10,8 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 
 ## Running now (updated 27 Dec by the deputy, from ledger rows 341 to 343 and the briefs of 27 Dec)
 * **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them). Digests: `notes/DIGEST.md`.
+* Referee on reader B, inner nodes of lobsters (row 349), Sonnet, session_01MUVKBFDrddWj9Ke2RUnkSb, brief `notes/briefs/2026-12-28_lobster_every_node_referee_on_B.md`; reports to the deputy.
+* In the deputy's own shell (detached): 31 nodes of Theorem 2's base rerun, then `tools/check_all.sh full s42-wide` (about 4 h).
 * UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
 * Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs; reader B launched).
 
