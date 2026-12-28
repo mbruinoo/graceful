@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 353), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 354), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -10,7 +10,6 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 
 ## Running now (updated 27 Dec by the deputy, from ledger rows 341 to 343 and the briefs of 27 Dec)
 * **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them). Digests: `notes/DIGEST.md`.
-* Referee on reader B, inner nodes of lobsters (row 349), Sonnet, session_01MUVKBFDrddWj9Ke2RUnkSb, brief `notes/briefs/2026-12-28_lobster_every_node_referee_on_B.md`; reports to the deputy.
 * In the deputy's own shell (detached): `tools/check_all.sh full s42-wide` (about 4 h; the 31-node rerun is done, row 352).
 * UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
 * Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs; reader B launched).

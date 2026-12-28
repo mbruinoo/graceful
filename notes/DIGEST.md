@@ -5,7 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
-## For the next digest
+## Sent to the acting helm, 28 Dec (rows 352, 353)
+* **Referee on B** (row 353): stands with wording repairs; your call on status.
+
+## Included in it
 * **Reserve scan** (row 350 addendum): a sink node on 0 did not lower the reserve; verdict unchanged.
 * **Theorem 2 base** (row 352): 8 open at 31 nodes reproduces, all met and tested; the 3 was an older program. `s42-wide` running.
 
