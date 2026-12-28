@@ -1619,3 +1619,9 @@ Measured ([scan](notes/reserve_scan_27dec.md), **Observation**, random trees of 
 leaves that must be set aside grows roughly like n^(2/3), far fewer than all the leaves but not a fixed handful.
 
 ![share of loose cores that finish, and the reserve needed against tree size](figures/reserve_growth.png)
+
+## Reset
+
+A stretch of a lobster's spine that can be labelled from any of the chosen places for its first node to any of them for its last, so what came before no longer matters. Used in [`RESETS4.md`](src/lobster/RESETS4.md).
+
+![one stretch, place 0 to place 0 and place 0 to place 3](figures/lobster_deg4_reset.png)
