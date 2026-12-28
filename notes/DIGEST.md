@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 28 Dec 20:35 UTC (row 364)
+* **Reader B on ALPHA4:** passed; smallest table 1,917,969 rows; status is the helm's.
+
 ## Sent to the acting helm, 28 Dec 19:45 UTC (row 363)
 * **Referee A on ALPHA4:** stands; 24 exceptions in the class; no reader B yet.
 
