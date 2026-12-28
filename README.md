@@ -6753,6 +6753,33 @@ Proof: [`notes/proofs/lobster_every_node_B_27dec.md`](notes/proofs/lobster_every
 list of 1,020 labellings of short pieces (needed for 2 only; tested by the writer's and reader B's programs). Ledger
 rows 345, 348, 349, 353, 354.
 
+### 43.6 Lobsters with nodes of 4 edges: which have an α-labelling, for a first large class
+
+**Theorem (Proved, computer-assisted; 28 Dec 2026).** Take a lobster in which what hangs at each spine node is nothing, or
+one branch with at most 3 leaves on it, or two branches of which one is a single leaf and the other has at most 2 leaves
+on it (so at most 4 edges per node). It has an α-labelling, at every size, except when it has the parity property of
+Brinkmann, Crevals, Mélot, Rylands and Steffen (2012) or is one of 24 trees of 8 to 14 nodes. None of these has one.
+
+![what may hang at a spine node, and the 24 trees](figures/lobster_deg4_oneleaf_class.png)
+
+**What it answers.** Their Question 6.2, part 1, asks whether the parity property is the only obstacle for trees with at
+most 4 edges per node and at least 26 nodes. For these lobsters: yes, from 15 nodes on. It contains the theorem of 43.3
+(at most 3 edges per node); its exceptions with at most 3 edges per node are the five trees listed there. The other
+lobsters with at most 4 edges per node, those with two larger branches at a spine node, are open
+([`DEG4.md`](src/lobster/DEG4.md), Conjecture).
+
+**Method.** The ring step of Younso (hexagon 2611.01156) and a join at a shared spine node (idea: the degree-four
+repository of sparklesviii23; none of its code or data) build long lobsters from a table of 1,943,698 labelled stretches.
+Whether the table reaches every lobster of the class is a question about one automaton, settled for all lengths at once
+by antichains (De Wulf, Doyen, Henzinger and Raskin 2006).
+
+Proof: [`notes/proofs/lobster_deg4_one_file_B.md`](notes/proofs/lobster_deg4_one_file_B.md) (reader B; own check
+passed); first written in [`ALPHA4.md`](src/lobster/ALPHA4.md); referee
+[`alpha4_onA.md`](tools/meet/referee/alpha4_onA.md). By hand: the joins, the parity obstruction, the reduction to a finite
+check. Machine-only: the table (each row tested from the definition), the finite check (4,862,922 states in reader B's
+program; the author's two programs and the referee's agree that nothing is refused), and the 236,456,826 words with at most 27 nodes. The table is in the scratch store, not
+in this repository. Ledger rows 362 to 364.
+
 ## 44. Graceful trees obtained by joining at a chosen node
 
 **Theorem (Proved; 26 Dec 2026).** Let A be a caterpillar with at most 3 edges at every node from the classes of §42

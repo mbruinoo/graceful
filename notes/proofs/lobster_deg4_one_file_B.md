@@ -1,6 +1,6 @@
 # α-labellings of a class of lobsters with at most 4 edges per node (reader B, 28 Dec 2026)
 
-**Reader B's check: passed.** Computer-assisted: the proof uses a table of 1,943,698 labelled stretches and two finite checks (§7). This page is meant to be read on its own.
+**Status: Proved** (computer-assisted; referee A and reader B passed; set by the helm, 28 Dec 2026). **Reader B's check: passed.** Computer-assisted: the proof uses a table of 1,943,698 labelled stretches and two finite checks (§7). This page is meant to be read on its own.
 
 **Theorem.** Let T be a tree with a path P (the *spine*) such that every node is within 2 steps of P, and at every node of P what hangs off the path is: nothing, or one branch with at most 3 leaves on it,
 or two branches of which one is a single leaf and the other has at most 2 leaves on it. Then **T has an α-labelling exactly when it does not have the parity property (§3) and is not one of 24 trees** of 8 to 14

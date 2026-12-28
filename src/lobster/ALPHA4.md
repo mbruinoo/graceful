@@ -1,6 +1,9 @@
 # Degree-4 lobsters as one automaton: four letter sets close (28 Dec 2026)
 
-**Result (Observation: a computer argument for every size; two programs; [referee A](../../tools/meet/referee/alpha4_onA.md): stands; no reader B yet).** Take a lobster with at most 4
+**Now Proved** (28 Dec 2026, computer-assisted): the clean statement and proof are in
+[`lobster_deg4_one_file_B.md`](../../notes/proofs/lobster_deg4_one_file_B.md), README §43.6. This page is the first write-up; its last part, on the full letter set, stays open.
+
+**Result (a computer argument for every size; [referee A](../../tools/meet/referee/alpha4_onA.md): stands; reader B: passed).** Take a lobster with at most 4
 edges per node in which **every spine node has at most one branch, or else two branches of which one is a single leaf and the other has at most 2 leaves below it.** It has an α-labelling
 unless it has the parity property of [`DEG4.md`](DEG4.md) §2 (then it has none) or is one of the [201 listed trees](deg4/exceptions.txt)
 (at most 25 nodes; the referee finds that only 24 of them, of 8 to 14 nodes, are lobsters of this kind). This settles the [Conjecture of `DEG4.md`](DEG4.md) for this part of the class. The full Conjecture is **not**
