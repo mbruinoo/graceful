@@ -14,6 +14,8 @@ So at most 118 places are missing for a spine node and 2,910 for any other node,
 * to the same kind of lobster A′ at v′: the tree has an α-labelling once R, R′ ≥ **119** (true for every such A from **356** nodes on);
 * to **any** node of **any** graceful tree B with 119 ≤ |B| ≤ R − 59: the tree is graceful (B with 119 nodes needs R ≥ 178, true from **533** nodes on).
 
+**Status: Proved** (helm, 28 Dec 2026, ledger row 354), computer-assisted: referee A on the first version, this file with its own check, and [a referee on the new parts](../../tools/meet/referee/lobster_every_node_onB.md) (stands, wording repairs made). What follows was written before that referee read it.
+
 **Status I can defend.**
 * The statements of the first writer ([`lobster_every_node_27dec.md`](lobster_every_node_27dec.md): 73 nodes, t from 71; 1,200 nodes, t from 1,800): **proof complete, my check passes.** Referee A passed the argument ([report](../../tools/meet/referee/lobster_every_node_A.md), stands with repairs); this file is the clean proof with the repairs made. Computer-assisted: Statement D and the list of Lemma W.
 * The sharper numbers 50, 59, 920, 1,455, Proposition 3 and the "two cuts" form of the Cut lemma are **mine, read by nobody else.** For them I would claim an argument with my check passing, not more. (If the helm wants to enter only what two readers passed, enter the writer's numbers: they follow from the ones here, and also from the older form of the Cut lemma, §3.)

@@ -6720,6 +6720,39 @@ nodes, 0 wrong. Ledger rows 308, 330 to 332.
 Not covered: three bare spine nodes in a row with chosen places; both ends more than 4 from an extreme outside the
 Corollary (q − p ≤ 4, pieces with a regular middle).
 
+### 43.5 Inner nodes: every node of such a lobster on almost every number its side allows
+
+**Theorem (Proved, computer-assisted; 28 Dec 2026).** Take a lobster in which no node has more than 3 edges and no
+three bare spine nodes follow each other. Colour the nodes in two colours so that every edge joins two different
+colours; let R be the number of nodes with the colour of the chosen node v, and a place a position 0, 1, …, R − 1 on
+that side. Suppose neither part of the lobster beside v is stiff (a regular stretch with one of a few endings, §2 of
+the proof file).
+
+1. If v is a spine node with at least 50 nodes before it and 50 after it along the spine, then for every t with
+   59 ≤ t ≤ R − 60 some α-labelling puts v on place t.
+2. If v is any node with at least 920 nodes before and after, the same holds for 1,455 ≤ t ≤ R − 1,456.
+
+**The condition is needed (Proved).** There are such lobsters of every size, both parts stiff, in which every
+α-labelling puts v on places of one fixed parity. With only one part stiff, nothing is decided.
+
+**Corollaries (Proved), v as in 1.** Joined by an edge at v to v′ of a second such lobster, the tree has an
+α-labelling once R, R′ ≥ 119 (true from 356 nodes on each). Joined at v to any node of any graceful tree B with
+119 ≤ |B| ≤ R − 59, the tree is graceful (|B| = 119: true from 533 nodes on).
+
+![a lobster of 24 nodes cut into three pieces, each labelled alone](figures/lobster_every_node.png)
+
+**Method.** Cut the lobster into three to five pieces, label each by the theorem of 43.4, and stack the labellings, as
+for caterpillars in §42; the joining rule is Kotzig 1973, Lemma 5 (Classical). Nearest results: 43.4 (the two spine
+ends), and Luiz, Campos and Richter 2017, who place no chosen node.
+
+Proof: [`notes/proofs/lobster_every_node_B_27dec.md`](notes/proofs/lobster_every_node_B_27dec.md) (reader B; check
+`notes/proofs/check_lobster_every_B/run.sh`); first writer
+[`lobster_every_node_27dec.md`](notes/proofs/lobster_every_node_27dec.md); referees
+[`lobster_every_node_A.md`](tools/meet/referee/lobster_every_node_A.md) and
+[`lobster_every_node_onB.md`](tools/meet/referee/lobster_every_node_onB.md). Machine-only: the theorem of 43.4, and a
+list of 1,020 labellings of short pieces (needed for 2 only; tested by the writer's and reader B's programs). Ledger
+rows 345, 348, 349, 353, 354.
+
 ## 44. Graceful trees obtained by joining at a chosen node
 
 **Theorem (Proved; 26 Dec 2026).** Let A be a caterpillar with at most 3 edges at every node from the classes of §42
@@ -6766,5 +6799,7 @@ Theorem 3.5. Ledger row 327.
 **Fails** at 15 nodes (complete search, one program): "every node of every tree can get a number at distance 0 or 1
 from an end of the line in some graceful labelling". A node joined to the centres of two stars with 9 and 3 leaves
 needs distance 2. **Observation**: it holds for all trees on n ≤ 14 nodes (53 of 72,139 (tree, node) pairs need
-distance 1).
+distance 1). **Observation**: a node joined to the centres of two stars, any sizes, always gets a number at distance
+at most 3, up to 117 nodes (`src/enddist/twostars.cpp`; an independent complete search agrees to 17 nodes). From 29
+nodes on the worst distance is 0, 1, 2, 3 as n leaves 1, 2, 3, 0 on division by 4.
 

@@ -52,6 +52,7 @@ The words *vertex*, *class*, *bare* of the note are *node*, *side*, *bare* in th
 | Every lobster with at most 3 edges per vertex and a perfect matching has α (Conjecture 4.2 of Luiz's thesis, Brankovic and others, for lobsters) | **Proved** | same, §5 | same | follows from the α theorem above; hand | Luiz–Campos–Richter 2017, Thm 3, Cor. 6 (thesis Thm 4.4, Cor. 4.7) (parts of the class) |
 | D: letters 0123, n ≥ 22, one end within 4 of an extreme; three named exceptions | **Proved** | [lobster_deg3_27dec](../proofs/lobster_deg3_27dec.md) | `sh notes/proofs/check_lobster_deg3/run.sh DIR` † | computer-assisted; base 22–53 two programs per size (the command covers 41–53), step two programs | nf for places |
 | Cut corollary of D (pieces of at least 22 vertices) | **Proved** | same, §10; [referee onB](../../tools/meet/referee/lobster_deg3_onB.md) §4 | none of its own | follows from D | nf |
+| Inner nodes, letters 0123, no stiff side: spine vertex with 50 vertices each side takes every place 59 to R − 60; any vertex with 920 each side, 1,455 to R − 1,456; joins from 356 and 533 vertices (not in the note) | **Proved** | [lobster_every_node_B_27dec](../proofs/lobster_every_node_B_27dec.md); [referee onB](../../tools/meet/referee/lobster_every_node_onB.md) | `sh notes/proofs/check_lobster_every_B/run.sh` (~12 min) | computer-assisted (D; a list of 1,020 labellings); the rest by hand | nf |
 
 *Note on the cut corollary:* the proof file first had 26 nodes; the referee's argument for 22 is now in its §10.
 
