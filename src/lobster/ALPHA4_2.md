@@ -4,7 +4,8 @@
 **every spine node with two branches has a single leaf as one of them.** It has an α-labelling unless it has the parity property of [`DEG4.md`](DEG4.md) §2 (then it
 has none) or is one of the [201 listed trees](deg4/exceptions.txt). This is the letter set `0123abcde`, and it settles the
 [Conjecture of `DEG4.md`](DEG4.md) for it. It contains the class of [`ALPHA4.md`](ALPHA4.md) (`012abcde`), where the other branch could have at most 2 leaves below it.
-The full Conjecture is **not** settled: a spine node with two branches, neither a single leaf, is not covered. **No counterexample was found.**
+Since this session ran, the `012abcde` result has been entered as Proved ([README §43.6](../../README.md), with 24 exceptions for that class; proof in
+[`lobster_deg4_one_file_B.md`](../../notes/proofs/lobster_deg4_one_file_B.md)); this page's added letter `3` has not been refereed. The full Conjecture is **not** settled: a spine node with two branches, neither a single leaf, is not covered. **No counterexample was found.**
 
 *Prior work:* the literature was not searched in this session (the referee brief of `ALPHA4.md` asks for it).
 
