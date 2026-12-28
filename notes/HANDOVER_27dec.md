@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 355), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 356), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -10,11 +10,10 @@ Target order C, B, A; A (lobsters, at most 3 edges per node) is current. Proved:
 
 ## Running now (updated 27 Dec by the deputy, last 28 Dec; acting helm: launch nothing until the next unit is chosen)
 * **Deputy** of the helm, Sonnet, session_01MUVKBFwyvLjQVpCbJoMBsB, standing brief `notes/DEPUTY.md` (routine helm work; takes in reports and books them). Digests: `notes/DIGEST.md`.
-* Near-end tournament (a node near an end of the line), Sonnet, session_01MUVKBFpViqhBRXLwFt3Mzm, brief `notes/briefs/2026-12-28_near_end_tournament.md`, launched 28 Dec 02:48 UTC at the acting helm's word; reports once to the deputy.
 * All lobsters by pairs, Sonnet, session_01MUVKBFgYVEc3yVd9aTmSr6, brief `notes/briefs/2026-12-28_all_lobsters_pairs.md`, launched 28 Dec 03:06 UTC at the acting helm's word; reports once to the deputy; its own digest.
 * In the deputy's own shell (detached): `tools/check_all.sh full s42-wide` (about 4 h; the 31-node rerun is done, row 352).
 * UI session (the author's; front page, GIFs, playground), session_01MUVKBFKRzT39Y1bGg9YgmW: two GIF requests pending at the last writing (who proved what, with joining frames). Do not edit `FRONT_PAGE.draft.md`.
-* Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs), reader B (row 349), referee on B (row 353), status Proved entered by the acting helm (row 354).
+* Done 27 Dec: layperson GIF (`figures/paper_for_everyone.gif`), map of the large-trees claim (row 343), linear diagram search (row 341), degree-4 follow-up (row 344), lobster every node writer (row 345), IC-17-14 reading (row 346; its credit edits to the note made, row 347), referee A on lobster every node (row 348: stands with repairs), reader B (row 349), referee on B (row 353), status Proved entered by the acting helm (row 354), near-end tournament (row 355: no candidate with a working step).
 
 ## Open with the author
 * Paper: title set by the author 27 Dec ("α-labellings of subcubic lobsters"); still open: author line and how-it-was-made statement, the Krop sentence (his decision; the Krop Proposition 2.5 defect and the Lapierre–McGuinness gap are unrefereed and go to nobody outside), where to deposit nine data files, reference details for three unopened papers.
