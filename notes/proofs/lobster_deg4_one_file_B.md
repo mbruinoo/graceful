@@ -132,6 +132,11 @@ Machine only: the rows exist; Machine Lemmas A and B. No further part was found 
 
 **Cutting the table** (tried, not useful). Rows of at most 11 letters (1,917,969) still pass Lemma A (4,834,039 states). Each of these fails, with a refused word of 28 or 29 nodes: rows of at most 10 letters; cap blocks of at most 9 or blocks of at most 9; rows with p and q at most 6. No table small enough to print was found.
 
+**Smaller table** (added later, 28 Dec 2026; the text above is as it was). Growing a table instead of cutting one worked:
+[14,096 of these rows](../../src/lobster/deg4/small/rows.txt.xz) (122 KB packed) pass reader B's unchanged row check and Lemma A (about 171,000 states, 1 s, 30 MB),
+and leave the same 269 words in Lemma B (i), so (ii) to (iv) stand. One command, from the repository alone:
+`sh src/lobster/deg4/small/check.sh` (about 1 minute on 4 cores). How it was found: [`small/README.md`](../../src/lobster/deg4/small/README.md).
+
 ## 8. Picture, credits, words
 
 The 24 exceptions and the letters are drawn at the top of this page ([script](../../src/figs/lobster_deg4_oneleaf_class.py)).
