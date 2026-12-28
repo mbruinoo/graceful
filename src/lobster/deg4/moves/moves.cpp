@@ -3,6 +3,7 @@
 // from P to W; then for blocks of its last letters from the places reached inside it.  Found rows are appended to NEW.
 // OPEN_<P>.txt: the words still open at the last length.  Env: HARD = most open words
 // for which the long searches are run (default 4000); CAP = stop above this many.
+// PRE=r: only words that begin with r bare letters e and then a letter other than e.
 // RD, RU = from which length, and for how many distinct prefixes at most, the long search runs on the prefixes of the open words (8, 200).
 #include "se128.h"
 static const char *HEXD = "0123456789abcdef";
@@ -57,7 +58,7 @@ int main(int c, char **v) { int P = atoi(v[1]); unsigned W = 0; for (char x : st
     for (size_t j = 3; !C.empty() && j <= C[0].size(); j++) { set<string> u; for (auto &x : C) u.insert(x.substr(0, j)); if ((long)u.size() > 400) continue; vector<Ask> A; for (auto &x : u) A.push_back({x, P}); long y = search(A, WL, 0, 1); C = filter(C, P, W); printf("rescue p=%d prefixes of %zu letters: %zu asked, %ld found, %zu open\n", P, j, u.size(), y, C.size()); fflush(stdout); }
     ofstream o(getenv("RESCUE")); for (auto &x : C) o << x << "\n"; return 0; }
   long cap = getenv("CAP") ? atol(getenv("CAP")) : 400000; fprintf(stderr, "table loaded, %zu trie nodes\n", Tr.size()); vector<string> open{""}; time_t t0 = time(0);
-  for (int d = 1; d <= D; d++) { vector<string> C; for (auto &w : open) for (int l = 0; l < 15; l++) C.push_back(w + LT[l]); C = filter(C, P, W); size_t before = C.size(); long found = 0;
+  for (int d = 1; d <= D; d++) { vector<string> C; int pre = getenv("PRE") ? atoi(getenv("PRE")) : 0; for (auto &w : open) for (int l = 0; l < 15; l++) if (!pre || d > pre + 1 || (d <= pre ? l == 14 : l != 14)) C.push_back(w + LT[l]); C = filter(C, P, W); size_t before = C.size(); long found = 0;
     if ((long)C.size() > cap) { printf("p=%d depth %d: %zu open before search, over CAP\n", P, d, C.size()); break; }
     static const int PH[][2] = {{1,0},{0,0},{1,0},{2,0},{1,0},{0,1},{1,1}};
     for (auto &ph : PH) { if (C.empty()) break; if (ph[1] && (d < 8 || (long)C.size() > (getenv("HARD") ? atol(getenv("HARD")) : 4000))) break; vector<int> X = WL; if (ph[0] == 2) X = {6,7,8,9};

@@ -1,15 +1,12 @@
-# Degree-4 lobsters: forgetting stretches (28 Dec 2026). The theorem is not closed
+# Degree-4 lobsters: cutting every word into stretches (28 Dec 2026). The middle is closed, the endings are not
 
-**Later the same day (§8).** From places 0, 1 and 2, every long enough word begins with a stretch that ends on a place from 0 to 5 (**Observation**;
-words of 8, 14 and 12 letters). Places 3, 4 and 5 are open, so the statement needed for an induction is checked by machine for half of the places.
+**Result (Observation: one session's programs, not refereed; the check is finite and covers every length).** Take any lobster with at most
+4 edges per node, read along its spine. It can be cut, from the first end leaf on, into stretches from a fixed finite table, each ending on
+place 0, 1 or 2 (inside a long bare run, one stretch stops on place 5 and the next returns to 0, 1 or 2), until what is left is shorter than the next
+stretch (§9). Each stretch has an α-labelling between its places. **What is missing:** finishing what is left at the far end (§10). So the
+Conjecture of [`DEG4.md`](DEG4.md) is not yet shown, and no induction is written for whole trees.
 
-**Result.** The kinds of spine words with forced places each have short stretches that connect every pair of places their
-congruence allows (one kind, `d7`, not finished). Long bare stretches are the opposite: they forget nothing, a bare
-stretch keeps the place exactly (argued by hand below, not refereed). From place 0, every word of 8 letters begins with
-a stretch that ends on some place in 0 to 5 (**Observation**). The least length L at which every word outside the
-kinds contains a reset was **not determined**, and no induction is written. The Conjecture of [`DEG4.md`](DEG4.md) stands as it was.
-
-![one stretch, place 0 to place 0 and place 0 to place 3](../../figures/lobster_deg4_reset.png)
+![a start and 11 bare nodes, from place 0 to place 5](../../figures/lobster_deg4_bare.png)
 
 ## Words
 
@@ -109,7 +106,7 @@ such stretches, one after another; no reset and no memory is needed.
   searches the shared first letters of open words.
 * So "undecided" counts, including those for place 3, say little. The 62-node limit of `blocks.cpp` is lifted to 126 ([`gen.py`](deg4/moves/gen.py)).
 
-**Smaller W does not work (from 0, 1, 2 into 0, 1, 2).** Eight words stay open to 20 letters, each a short start followed by bare nodes for ever:
+**Into 0, 1, 2 (superseded by §9).** From places 0 and 1 (place 2 was stopped at 8 letters and not closed there), eight words stay open to 20 letters, each a short start followed by bare nodes for ever:
 `4`, `7`, `9d` from place 0 and `ee4`, `ee5`, `ee7`, `ee8d`, `ee9` from place 1. For example `4` and 15 bare nodes reaches places 3 to 8; place 0 is
 impossible, places 1 and 2 were not found (also at 20, 30, 45 bare nodes). This is §4: the bare stretch keeps the place. Such a word needs a stretch that
 takes in the letter after the bare nodes, or a place from 3 up. That (place, "inside a bare stretch") state is the next thing to try in place of places 3 to 5.
@@ -122,3 +119,39 @@ sh src/lobster/deg4/moves/check.sh DIR                  # the table above for 0,
 cd src/lobster/deg4/moves && python3 gen.py && g++ -O3 -march=native -pthread -o moves moves.cpp   # the search: ./moves P 012345 18 new.txt rows.txt
 ```
 The new rows are in the scratch store, `deg4/moves_rows_28dec.txt.xz`. A fresh search need not find the same rows (threads).
+
+## 9. The middle: places 0, 1, 2, and bare stretches (brief `2026-12-28_degree4_bare.md`)
+
+Check of the reading in the brief: eight starts were right for places 0 and 1; place 2 had not been finished. It adds one start.
+
+**Into {0, 1, 2}.** From places 0, 1, 2 every word of 24 letters begins with a stretch ending on 0, 1 or 2, except nine **starts** followed by bare nodes only:
+
+| From place | Starts | Words open at length 1, 2, 3, … |
+|---|---|---|
+| 0 | `4`, `7`, `9d` | 8, 69, 181, 163, 112, 50, 25, 6, 4, then 3 |
+| 1 | `ee4`, `ee5`, `ee7`, `ee8d`, `ee9` | 9, 66, 278, 726, 1232, 891, 671, 197, 95, 26, 21, 8, 6, then 5 |
+| 2 | `ee8` | 10, 95, 631, 2181, 5593, 4677, 4388, 1196, 502, 109, 26, 3, 2, then 1 |
+
+(`4`: two arms with one leaf each; `7`, `8`, `9`: two arms with 2+2, 2+3, 3+3 leaves; `d`: a leaf; `e`: bare.)
+
+* **(B1)** Each start s, from its place, followed by m bare nodes has a block ending on **place 5**, for every m from 11 to 22; and 12 bare nodes have a block from 5 to 5.
+  Joined, this gives every m ≥ 11.
+* **(B2)** From place 5, every word that begins with 4 bare nodes and then another letter begins with a stretch ending on 0, 1 or 2
+  (open at length 5, 6, …: 12, 112, 242, 507, 309, 321, 83, 55, 2, 1, 1, 0 at length 16).
+* **(B3)** A start with fewer than 15 bare nodes and then another letter is covered by the table above (only the pure bare words are open at length 24).
+
+So: from 0, 1 or 2, either a word begins with a listed stretch into {0, 1, 2}, or it is s followed by m ≥ 15 bare nodes and then something else; cut after m − 4 of them
+(place 5, B1), and go on from there (B2). The first end leaf is itself a stretch ending on place 0, so there is nothing more at the beginning.
+
+## 10. The endings (open)
+
+A *rest* is what is left after the last stretch: a word ending in the far end leaf, with no first stretch into {0, 1, 2}. It must be finished from its place, or the
+stretch before it cut differently. 8,542 rests have been listed (places 0, 1, 2, and 5 after B2); 2,655 are finished by the table's blocks. Of the other 5,887 a search with a free far
+end finished 1,307, **proved 3,591 to have no single block** and left 989 undecided (one run of [`ask.cpp`](deg4/bare/ask.cpp), not in `check.sh`). The proved ones are all short (at most 11 letters), so the bad list is finite.
+**Not done:** checking each against every stretch that can come before it. That list of stretches runs to hundreds of thousands, so the direct way is large. Also not done: trees built from the lists, a referee.
+
+```sh
+sh src/lobster/deg4/bare/check.sh DIR     # sections 9 and the rest counts of 10, from stored rows; under 10 min
+```
+[`walk.cpp`](deg4/bare/walk.cpp) reads the rows with its own walk (the joins are the same as in the search program, written by the same session), [`b1.py`](deg4/bare/b1.py) checks (B1),
+and all 582,649 rows of `deg4/bare_rows_28dec.txt.xz` (scratch store) pass the test from the definition.
