@@ -29,7 +29,7 @@ Noted, not edited: in §4, "M_R ≥ t − 18 ≥ 41" is for t ≥ 59; at the sha
 
 ## The writer's row a (brief, item 3)
 
-In row a the number u of the Cut lemma is B_q, the nodes of the short piece B on v's colour. The writer's Cut lemma asks u ≥ 4 and the writer's Lemma W promises nothing about B_q. Of the 519 type-0 labellings in [`lemmaW.txt`](../../../notes/proofs/check_lobster_every/lemmaW.txt), 95 have B_q ≤ 3. **Smallest case:** v a leaf, B its letter alone (2 nodes), B_q = 1, κ = 0. Cutting the list to B_q ≥ 4 (even ≥ 2) leaves it open for v a leaf with 001001… read outward on both sides.
+In row a the number u of the Cut lemma is B_q, the nodes of the short piece B on v's colour. The writer's Cut lemma asks u ≥ 4 and the writer's Lemma W promises nothing about B_q. Of the 519 type-0 labellings in [`lemmaW.txt`](../../../notes/proofs/check_lobster_every/lemmaW.txt), 95 have B_q ≤ 3 (count command added by the deputy: `python3 tools/meet/referee/work_lobster_every_onB/bq.py`). **Smallest case:** v a leaf, B its letter alone (2 nodes), B_q = 1, κ = 0. Cutting the list to B_q ≥ 4 (even ≥ 2) leaves it open for v a leaf with 001001… read outward on both sides.
 
 So **as written, the writer's Theorem 2 does rest on B's lemma** (u ≥ 0). The writer's numbers are not in danger: B's form covers them, and my own search found four κ with B_q ≥ 4 in all 600 random contexts tried, and in the context above (one piece of 7 nodes serves all four). That second route is a test, not a list. Referee A did not catch this, and neither did the end-to-end runs: they succeed with small B_q.
 
