@@ -10,23 +10,24 @@ search from the definition, and the script checks the property it shows. What **
 **[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
 [Inner node](#inner-node) · [Skeleton](#skeleton) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) ·
 [Path](#path) · [Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) ·
-[Lobster](#lobster) · [Lobster with both ends on chosen places](#lobster-with-both-ends-on-chosen-places) · [K-distant tree](#k-distant-tree) · [Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) ·
-[Bare run](#bare-run) · [Side](#side) · [Every number its side allows](#every-number-its-side-allows) · [T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) ·
-[Tree name](#tree-name)
+[Lobster](#lobster) · [Lobster with both ends on chosen places](#lobster-with-both-ends-on-chosen-places) · [Inner node as a joint](#inner-node-as-a-joint) · [Stiff side](#stiff-side) · [Forced place](#forced-place) · [K-distant tree](#k-distant-tree) ·
+[Comb](#comb) · [Half-comb](#half-comb) · [Word](#word) · [Bare run](#bare-run) · [Side](#side) · [Every number its side allows](#every-number-its-side-allows) ·
+[T(a, b, L)](#ta-b-l) · [Banana tree](#banana-tree) · [Symmetrical tree](#symmetrical-tree) · [Tree name](#tree-name)
 
 **[The line picture](#the-line-picture)**: [Graceful labelling](#graceful-labelling) · [Slot](#slot) · [Arc](#arc) · [Graceful line](#graceful-line) · [Rail](#rail) · [Placement](#placement) ·
 [Tree placement](#tree-placement) · [Outer bracket](#outer-bracket) · [Shadow](#shadow) · [Gap](#gap) · [Sorted gap](#sorted-gap) · [Throat](#throat) ·
-[Alpha-labelling](#alpha-labelling) · [Tucking into the gap](#tucking-into-the-gap) · [Level](#level) · [Wall, region](#wall-region) · [Zigzag](#zigzag) · [Staircase](#staircase) · [Permutation of a line](#permutation-of-a-line) · [Loop](#loop) ·
-[Depth](#depth) · [Core](#core) · [Ring](#ring) · [Block](#block) · [Rainbow copy](#rainbow-copy)
+[Alpha-labelling](#alpha-labelling) · [Tucking into the gap](#tucking-into-the-gap) · [Level](#level) · [Wall, region](#wall-region) · [Zigzag](#zigzag) · [Staircase](#staircase) ·
+[Permutation of a line](#permutation-of-a-line) · [Loop](#loop) · [Depth](#depth) · [Core](#core) · [Ring](#ring) · [Block](#block) ·
+[Rainbow copy](#rainbow-copy)
 
 **[Moves](#moves)**: [Comes off alone](#comes-off-alone) · [Corner leaf](#corner-leaf) · [End pin](#end-pin) · [Rigid line](#rigid-line) · [Ready](#ready) · [Sorted-gap insert](#sorted-gap-insert) ·
 [True pair](#true-pair) · [Near-miss move](#near-miss-move) · [Chain](#chain) · [Loop move](#loop-move) · [Transfer](#transfer) · [Slide](#slide) ·
 [Right slide](#right-slide) · [Jump](#jump) · [Re-hang](#re-hang) · [Way-back condition](#way-back-condition) · [Stuck request](#stuck-request) · [Repair](#repair) ·
 [Parity rule for repairs](#parity-rule-for-repairs) · [Walk at fixed size](#walk-at-fixed-size) · [Piece layout](#piece-layout) · [J-step](#j-step) · [Frozen step](#frozen-step) · [Tower](#tower) ·
 [Turn](#turn) · [Inside out](#inside-out) · [Slot set](#slot-set) · [Evenly leafed caterpillar](#evenly-leafed-caterpillar) · [Halving a caterpillar](#halving-a-caterpillar) · [Insertion in a tail](#insertion-in-a-tail) ·
-[Full branch](#full-branch) · [Balance rule](#balance-rule) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) · [Two at once](#two-at-once) ·
-[Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) · [Pair swap](#pair-swap) ·
-[Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
+[Full branch](#full-branch) · [Balance rule](#balance-rule) · [Reached by a cut](#reached-by-a-cut) · [Wide node](#wide-node) · [Marked slot set](#marked-slot-set) · [Segment](#segment) ·
+[Two at once](#two-at-once) · [Shell](#shell) · [Keep and swap](#keep-and-swap) · [Birth step](#birth-step) · [Swap for a leg of 3](#swap-for-a-leg-of-3) · [Nest](#nest) ·
+[Pair swap](#pair-swap) · [Held number](#held-number) · [Leaves on one side](#leaves-on-one-side)
 
 **[Lemmas and rules](#lemmas-and-rules)**: [Bracket rule](#bracket-rule) · [Pair rule](#pair-rule) · [Block 02](#block-02) · [Port](#port) · [Sibling lemma](#sibling-lemma) · [Clean set](#clean-set) ·
 [Clone lemma](#clone-lemma) · [Leaf cone](#leaf-cone) · [Survival rule](#survival-rule) · [Fixed-end lemma](#fixed-end-lemma) · [Throat lemma](#throat-lemma) · [Gluing lemma](#gluing-lemma) ·
@@ -47,7 +48,8 @@ search from the definition, and the script checks the property it shows. What **
 [Bush](#bush) · [Peel](#peel) · [Charge](#charge) · [Tip identity](#tip-identity) · [Free-neighbour cut](#free-neighbour-cut) · [Short piece with v](#short-piece-with-v) ·
 [Slide statement](#slide-statement) · [Middle statement](#middle-statement) · [Alpha for lobsters with at most 3 edges per node](#alpha-for-lobsters-with-at-most-3-edges-per-node) · [Doubling](#doubling) · [Flip](#flip) · [Leaf at 0](#leaf-at-0) ·
 [Leaves at the gap](#leaves-at-the-gap) · [Subdivision](#subdivision) · [Glue at a node](#glue-at-a-node) · [Copies at every node](#copies-at-every-node) · [Two copies joined](#two-copies-joined) · [Stacking](#stacking) ·
-[Two copies joined by a path](#two-copies-joined-by-a-path) · [Leaves on every node](#leaves-on-every-node) · [Status words](#status-words)
+[Two copies joined by a path](#two-copies-joined-by-a-path) · [Leaves on every node](#leaves-on-every-node) · [Forbidden ending, Y-leg](#forbidden-ending-y-leg) · [Parity property](#parity-property) · [Perfect matching](#perfect-matching) · [Status words](#status-words) ·
+[Reserve](#reserve)
 
 <!-- end of contents -->
 
@@ -750,6 +752,15 @@ any search ([`src/slots`](src/slots/WRITEUP.md), Lemma 1; **Proved**, README §4
 it seems to be nearly the only obstacle (Observation, to 18 nodes).
 
 ![the balance rule](figures/slots_balance.png)
+
+## Reached by a cut
+
+A pair (tree, [node](#node) v) is reached when some edge can be cut so that the joining rule builds a [graceful
+labelling](#graceful-labelling) with v near an end of the line: the side holding v must have an
+[α-labelling](#alpha-labelling), the other side only a graceful one. The middle of a spider with 4 legs of 2 nodes is
+never reached ([note](notes/near_end_28dec.md)).
+
+![a pair no cut reaches](figures/near_end_wide.png)
 
 ## Wide node
 

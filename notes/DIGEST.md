@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 28 Dec 03:30 UTC (row 355)
+* **Near-end:** distance from an end stays 0 or 1 but once (2); no candidate survives with a step; wide spiders are unreachable by one join.
+
 ## Sent to the acting helm, 28 Dec (rows 352, 353)
 * **Referee on B** (row 353): stands with wording repairs; your call on status.
 
