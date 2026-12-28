@@ -1,0 +1,17 @@
+2 1 trees 0 bad
+3 1 trees 0 bad
+4 2 trees 0 bad
+5 3 trees 0 bad
+6 6 trees 0 bad
+7 11 trees 0 bad
+8 23 trees 0 bad
+9 47 trees 0 bad
+10 106 trees 0 bad
+11 235 trees 0 bad
+12 551 trees 0 bad
+13 1301 trees 0 bad
+14 3159 trees 0 bad
+15 7741 trees 0 bad
+16 19320 trees 0 bad
+17 48629 trees 0 bad
+18 123867 trees 0 bad

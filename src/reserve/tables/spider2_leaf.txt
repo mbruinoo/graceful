@@ -1,0 +1,16 @@
+spider2 60 6 have 20 solved 0 tried 785 built 83 parity 40 transport 23 impossible 20 unfinished 0 left 6
+spider2 60 10 have 20 solved 0 tried 284 built 75 parity 34 transport 21 impossible 13 unfinished 7 left 10
+spider2 60 15 have 20 solved 9 tried 121 built 75 parity 33 transport 22 impossible 1 unfinished 10 left 15
+spider2 60 20 have 20 solved 20 tried 246 built 208 parity 96 transport 92 impossible 0 unfinished 0 left 20
+spider2 120 12 have 20 solved 0 tried 1513 built 51 parity 19 transport 12 impossible 20 unfinished 0 left 12
+spider2 120 20 have 20 solved 2 tried 292 built 67 parity 37 transport 10 impossible 7 unfinished 11 left 20
+spider2 120 30 have 20 solved 20 tried 227 built 141 parity 75 transport 46 impossible 0 unfinished 0 left 30
+spider2 120 40 have 20 solved 20 tried 374 built 292 parity 140 transport 132 impossible 0 unfinished 0 left 40
+spider2 250 25 have 20 solved 0 tried 10608 built 78 parity 44 transport 14 impossible 17 unfinished 3 left 25
+spider2 250 41 have 20 solved 19 tried 419 built 91 parity 48 transport 23 impossible 0 unfinished 1 left 41
+spider2 250 62 have 20 solved 18 tried 209 built 133 parity 70 transport 43 impossible 0 unfinished 2 left 62
+spider2 250 83 have 20 solved 20 tried 2279 built 1798 parity 949 transport 829 impossible 0 unfinished 0 left 83
+spider2 500 50 have 20 solved 2 tried 35720 built 49 parity 23 transport 13 impossible 4 unfinished 7 left 50
+spider2 500 83 have 20 solved 17 tried 428 built 86 parity 45 transport 21 impossible 0 unfinished 3 left 83
+spider2 500 125 have 20 solved 16 tried 312 built 212 parity 110 transport 82 impossible 0 unfinished 4 left 125
+spider2 500 166 have 20 solved 5 tried 17415 built 14938 parity 7477 transport 7441 impossible 0 unfinished 15 left 166

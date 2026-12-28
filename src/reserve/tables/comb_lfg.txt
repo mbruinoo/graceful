@@ -1,0 +1,5 @@
+comb 120 25 have 40 solved 16 tried 54569 built 109 parity 69 transport 0 impossible 10 unfinished 14 left 22
+comb 250 48 have 40 solved 5 tried 6472995 built 12 parity 6 transport 0 impossible 1 unfinished 0 left 42
+comb 500 95 have 40 solved 0 tried 3422216 built 0 parity 0 transport 0 impossible 0 unfinished 0 left 0
+comb 1000 190 have 40 solved 0 tried 2007232 built 0 parity 0 transport 0 impossible 0 unfinished 0 left 0
+comb 1000 300 have 40 solved 0 tried 1527131 built 0 parity 0 transport 0 impossible 0 unfinished 0 left 0

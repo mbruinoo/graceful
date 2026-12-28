@@ -1565,3 +1565,8 @@ lengths missing. Then give every set-aside leaf a free number so that each missi
 marriage problem between leaves and missing lengths. The example is found by search and checked by its script.
 
 ![leaves set aside, the rest numbered loosely, then each leaf married to a missing length](figures/reserve_finish.png)
+
+Measured ([scan](notes/reserve_scan_27dec.md), **Observation**, random trees of 60 to 1000 nodes): the number of
+leaves that must be set aside grows roughly like n^(2/3), far fewer than all the leaves but not a fixed handful.
+
+![share of loose cores that finish, and the reserve needed against tree size](figures/reserve_growth.png)
