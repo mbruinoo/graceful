@@ -13,6 +13,8 @@ statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing 
   meet u at least 4, fixed by §3. §3's 170,000 long sides reads 111,000.
 * **Reserve scan** (row 350): least leaf reserve 14, 22, 32, 50, 87 at 60 to 1000 nodes (sampled); grows like a power
   of n. No proof unit.
+  Fable helm's note, to weigh (added after sending): this closes thread 2 as a route to small pieces in its present
+  form (the loose core is the weak part, not the finish); reusable: the pairing condition and the comb failure.
 * **Run-all** (row 351): quick 14/14; full all but two. Note numbers with no command: 18,811 labellings at 54 to 120;
   to 39,842 vertices; inner_25dec section 8 counts. Four of nine deposit files cannot be remade.
 
