@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## For the next digest
+* **Reserve scan** (row 350 addendum): a sink node on 0 did not lower the reserve; verdict unchanged.
+* **Theorem 2 base** (row 352): 8 open at 31 nodes reproduces, all met and tested; the 3 was an older program. `s42-wide` running.
+
 ## Sent to the acting helm, 28 Dec 00:50 UTC (rows 349 to 351)
 * **Decision:** Theorem 2 base. A rerun left 8 demands open at 31 nodes, not 3 (all met by `perm.cpp`); expected count
   changed and applied to the saved log. Owed: a clean rerun (2 h) plus `t1-readerB` (hours) and `s42-wide` (4 h).

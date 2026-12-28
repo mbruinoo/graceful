@@ -125,6 +125,28 @@ Many inner bare paths as the reserve; lfg for path reserves; a core rule that ca
 n = 1000 for path reserves; reserve shares "half" and "quarter of the leaves" as separate columns (the threshold
 tables replace them). No literature search beyond the brief's; no referee.
 
+## 7. A sink on number 0 (added after the map of Younso 2612.01789)
+
+**Observation: it did not lower the reserve needed** (random trees, lfg, one core, 100 trees per cell,
+`tables/sink.txt`; [the map](large_trees_claim_map_27dec.md) describes the sink: a leaf under a node numbered 0 has
+length equal to its own number). Cells where 1 core in 10 or so finishes, finished out of 100:
+
+| nodes, leaves aside | 60, 15 | 120, 25 | 250, 36 | 500, 57 |
+|---|---|---|---|---|
+| no sink | 30 | 43 | 21 | 40 |
+| the node with most reserve leaves on 0 | 18 | 53 | 29 | 44 |
+| the same, with its leaves' values kept unused by the core | 4 | 25 | 15 | 35 |
+| half the reserve planted at one node | 0 | 0 | 0 | 0 |
+| planted, node on 0, values kept unused | 0 | 0 | 0 | 0 |
+
+* A leaf on the 0 node can only take a number y that is both free and a missing length y, and a loose core leaves few
+  such values. Keeping s values unused for it works, but those s leaves then add no freedom to the finish: what counts
+  is the leaves spread elsewhere. With the reserve doubled so that the other half is large enough, planted trees do
+  finish again (60 and 120 nodes, `designed-extra` and `plant-extra`).
+* **Parity** does not explain the other failures: cores failing the parity test are thrown away before the finish
+  and counted separately. The finish was already the matching of triples (leaf, free number, missing length).
+* Not tested: a core built by Younso's random process, which is what their sink is designed for.
+
 ## Reproducing
 
 `sh src/reserve/run.sh` (some hours on 4 cores). Program: `src/reserve/reserve.cpp` (cores, the tests of section 3,
@@ -152,3 +174,12 @@ Third expectation, before the 1000-node one-core cells: the 1-in-10 reserve is 9
 How they did: parity and "a power of n, not a fixed share" held. √(n·log n) and n^(2/3) are both still possible.
 "lf cores do better than uniform by a constant factor" was too weak: uniform never finished, and lf is itself much
 worse than lfm. The 1000-node expectation held (87 for random trees; at most 75 for legs of 3).
+
+Fourth expectation, before the sink test (a node with several reserve leaves numbered 0, after the helm's note on
+Younso 2612.01789): in random trees, where the largest such node has only a few leaves, the needed reserve drops by
+under 15%; with half the reserve planted at one node it drops more, perhaps 30%; the growth stays a power of n.
+
+Fifth expectation: a sink helps only if the core is told to leave the same s values unused as numbers and as
+lengths; then the planted tree should behave about like the unplanted one (no large gain below it).
+
+The sink expectations failed: no drop of 15% or 30%. The fifth held only in that the designed version is no gain.
