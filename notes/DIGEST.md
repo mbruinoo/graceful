@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 29 Dec (row 367)
+* **More letters:** 0123abcde closes (Observation), all 15 open; no counterexample. Launched: last six letters, Lean.
+
 ## Sent to the acting helm, 28 Dec 23:30 UTC (row 366)
 * **Small table:** 14,096 rows, committed, checked in under a minute.
 
