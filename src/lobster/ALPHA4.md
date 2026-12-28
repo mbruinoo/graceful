@@ -1,7 +1,7 @@
-# Degree-4 lobsters as one automaton: three letter sets close (28 Dec 2026)
+# Degree-4 lobsters as one automaton: four letter sets close (28 Dec 2026)
 
 **Result (Observation: a computer argument for every size; two programs; one session, not refereed).** Take a lobster with at most 4
-edges per node in which **every spine node has at most one branch, or else two branches of which one is a single leaf and the other a single leaf or a path of 2 nodes.** It has an α-labelling
+edges per node in which **every spine node has at most one branch, or else two branches of which one is a single leaf and the other has at most 2 leaves below it.** It has an α-labelling
 unless it has the parity property of [`DEG4.md`](DEG4.md) §2 (then it has none) or is one of the [201 listed trees](deg4/exceptions.txt)
 (at most 25 nodes). This settles the [Conjecture of `DEG4.md`](DEG4.md) for this part of the class. The full Conjecture is **not**
 settled: two branches with leaves below them are not yet covered. **No counterexample was found.**
@@ -21,16 +21,16 @@ degree?) for these lobsters, with branch nodes of 4 edges; [README §43.3](../..
 | `d` | one branch with no leaf: a single leaf on the spine node | |
 | `e` | a bare spine node; also the far end leaf | |
 | `0` | two branches, both single leaves | two leaves on the spine node |
-| `1` | two branches: a single leaf, and a node with one leaf | a leaf and a path of 2 nodes |
+| `1` `2` | two branches: a single leaf, and a node with 1 or 2 leaves | `1`: a leaf and a path of 2 nodes |
 | block, row | a labelled stretch of the spine, from one place to another | a line of the table |
 | the automaton N | reads the word letter by letter and keeps every row that may be part-way through | |
 | refused word | a word that no chain of rows labels | |
-| the letter sets | `abcde` (one branch at most), `0abcde` (also two leaves), `01abcde` (also the letter `1`) | |
+| the letter sets | `abcde` (one branch at most), `0abcde` (also two leaves), `01abcde`, `012abcde` (also the letters `1`, `2`) | |
 
 ## The argument (half a page)
 
 1. **Reading.** A word is labelled if it can be cut into stretches, each with a stored labelling, that fit: a stretch ending on place q is
-   followed by one starting on place q (the ring step, Younso, hexagon 2611.01156). A stretch can be read backwards. For letters `0` and `1` there is
+   followed by one starting on place q (the ring step, Younso, hexagon 2611.01156). A stretch can be read backwards. For letters `0`, `1`, `2` there is
    also the join at a shared spine node (the idea of the degree-four repository of sparklesviii23; none of its code or data; both joins in
    [`DEG4.md`](DEG4.md) §1). `abcde` uses the ring step only. A first stretch may include the cap.
 2. **All words at once.** After a word u, what can still follow depends only on the set of rows part-way through, the parity kind of u and
@@ -45,11 +45,11 @@ most 27 nodes.
 
 ## Checks
 
-| Check | `abcde` | `0abcde` | `01abcde` |
-|---|---|---|---|
-| [`auto.cpp`](deg4/auto/auto.cpp): states kept, refused words | 2,570,501; 0 | 2,959,183; 0 | 3,870,197; 0 |
-| [`indep.cpp`](deg4/auto/indep.cpp), a second program (own trie, joins and walk; reads rows only) | 4,338,356; 0 | 5,136,374; 0 | 7,188,962; 0 |
-| Whole trees built from the rows and tested from the definition ([`trees.py`](deg4/auto/trees.py): 2,000 random and 500 periodic words, 28 to 2,000 nodes) | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong |
+| Check | `abcde` | `0abcde` | `01abcde` | `012abcde` |
+|---|---|---|---|---|
+| [`auto.cpp`](deg4/auto/auto.cpp): states kept, refused words | 2,570,501; 0 | 2,959,183; 0 | 3,870,197; 0 | 4,918,038; 0 |
+| [`indep.cpp`](deg4/auto/indep.cpp), a second program (own trie, joins and walk; reads rows only) | 4,338,356; 0 | 5,136,374; 0 | 7,188,962; 0 | 9,852,179; 0 |
+| Whole trees built from the rows and tested from the definition ([`trees.py`](deg4/auto/trees.py): 2,000 random and 500 periodic words, 28 to 2,000 nodes) | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong |
 
 Every row is tested from the definition by [`check_rows.py`](deg4/check_rows.py) (the new ones: 0 wrong). Both programs were written
 in one session by one author. The brief asked for the certificate to be saved as a list of sets: it was **not** saved (millions of sets); the
@@ -76,13 +76,13 @@ refused words of rounds 1 to 4, about 131,000, were labelled when asked (a stret
 the cap, for any place of the last node. So those words need long first stretches, and they are the bulk of the refusals. About 80% of the
 refused words were accepted when read from the other end, which one automaton reading forwards does not use.
 
-**Next step, if wanted.** Go on adding letters one at a time (`grow` order `012abcde`, `0123abcde`, …): each refused word becomes a row
+**Next step, if wanted.** Go on adding letters one at a time (`grow` order `0123abcde`, `01234abcde`, …): each refused word becomes a row
 ([`loop.sh`](deg4/auto/loop.sh)). Or give the automaton both reading directions.
 
 ## Draft brief for referee A (not launched)
 
 Attack the result above. Read this page and `DEG4.md` §1 to §3. In order: (1) is the word description complete (every lobster of the stated kind
-is a word over `01abcde` for some spine; both spine ends leaves)? (2) is the dominance rule in `auto.cpp` (`Anti::covered`) safe, including the
+is a word over `012abcde` for some spine; both spine ends leaves)? (2) is the dominance rule in `auto.cpp` (`Anti::covered`) safe, including the
 parity state and the node count? (3) do the two joins in `table.h` (`step`) give α-labellings, and is reading a row backwards right for rows
 that start at the cap? (4) is the excuse for at most 27 nodes sound, given that `DEG4.md` rests on an Observation there? (5) write your own walk
 for `abcde` from the rows and the definition of the ring step. State the first gap found, or that none was found and what was not checked.
