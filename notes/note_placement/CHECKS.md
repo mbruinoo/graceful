@@ -55,9 +55,11 @@ Run in batches, some of them side by side, so times are only a guide. Some check
 | `s42-sameside` | §42, bare spine nodes on one side | passed | 77 min |
 | `s42-wide` | §42, one side at most one ahead | **not run** (time; about 4 h) | |
 
-Note 1. Referee A's programs left **8** demands open at 31 nodes in this run; [their report](../../tools/meet/referee/surplus2_A.md) says 3.
-All 8 are the same word (`001010101010101010101`), and `perm.cpp` met all 8. The check first failed on the expected "3";
-the expectation was changed and applied to the saved log, without running the two hours again.
+Note 1. Referee A's `dir.cpp` leaves **8** demands of the word `001010101010101010101` open at 31 nodes, not the 3 in [their
+report](../../tools/meet/referee/surplus2_A.md). The check first failed on the expected "3"; the expectation was changed and
+applied to the saved log. A rerun of 31 nodes alone (28 December) gave the same 8; `perm.cpp` met all 8, and the labellings pass
+[`check_settled31.py`](../../tools/meet/referee/surplus2_A/check_settled31.py). The report's counts are from an earlier version
+of the program; the committed one is deterministic here. Nothing is left open.
 
 ## Faults found and fixed
 
