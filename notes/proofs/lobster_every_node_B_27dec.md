@@ -114,7 +114,7 @@ Read a side that is not stiff (h letters left out) as letters 1, …, e outward 
 
 *The older form* ("at most three bad", which referee A passed) is the same proof without the last paragraph: {K − 2, K − 1, K} has at most two of one parity, plus k′. It gives the writer's numbers.
 
-*Tests* (not part of the proof): all sides of 11 and 12 letters, and about 170,000 long sides: never three; exactly two does occur (sides with two regular stretches).
+*Tests* (not part of the proof): all sides of 11 and 12 letters, and about 111,000 long sides: never three; exactly two does occur (sides with two regular stretches).
 
 ## 4. Theorem 1
 
@@ -155,7 +155,7 @@ This stays machine-only. Each labelling can be checked by hand; I found no short
 
 A spine node: Theorem 1 (the hypotheses there are weaker). Let v be off the spine. Both parts have at least 920 nodes, so at least 307 on R and on O. As before t ≤ (R − 1)/2, Ŷ_R ≥ X̂_R, and now t ≥ 1,455.
 
-Write w = X1 X2 B M Y, where X1 X2 = X̂ and M Y is what B leaves of Ŷ. Let ρ_X be the number of nodes on R between v̂ and the cut X1 | X2, and ρ_M that between v̂ and the cut M | Y. M's last spine node is always on O. Let α, β be the measures of B's first and last spine node as in Lemma W.
+Write w = X1 X2 B M Y, where X1 X2 and M Y are what B leaves of X̂ and of Ŷ. Let ρ_X be the number of nodes on R between v̂ and the cut X1 | X2, and ρ_M that between v̂ and the cut M | Y. M's last spine node is always on O. Let α, β be the measures of B's first and last spine node as in Lemma W.
 
 | | low to high | t | X2's last | X2's first | X1's last | M's first | Y's first on place |
 |---|---|---|---|---|---|---|---|
@@ -177,7 +177,7 @@ Here q = side of X2's first spine node, s = side of B's last; d ∈ {1, 2} is th
 
 *The right cut lies where it should.* The value wanted for ρ_M is at least 39 (below), and at most Ŷ_R − 4: in rows a, b it is t − ρ_X − κ = Ŷ_R − (N + ρ_X + κ) with N ≥ 91; in row G it is at most 268 ≤ Ŷ_R − 4.
 
-*The part left out in the Cut lemma.* A side of B̂ has at most 18 nodes outside v̂; with three more letters at most 30 nodes beyond v̂. Let h be the number of letters lying completely in the first 30 nodes: 24 letters have at least 32 nodes (no 0 0 0), so h ≤ 23, and every M begins early enough. A cut with ρ ≥ 30 has at least 44 nodes before it, so at least three letters beyond these h. A side that is stiff after leaving out h letters is stiff after leaving out 23. Both ρ_X and ρ_M are at least 30.
+*The part left out in the Cut lemma.* A side of B̂ has at most 18 nodes outside v̂; with three more letters at most 30 nodes beyond v̂. Let h be the number of letters lying completely in the first 30 nodes: 24 letters have at least 32 nodes (no 0 0 0), so h ≤ 23, and every M begins early enough. A cut with ρ ≥ 30 has at least 44 nodes before it, so at least four letters beyond these h. A side that is stiff after leaving out h letters is stiff after leaving out 23. Both ρ_X and ρ_M are at least 30.
 
 **Sizes.** Used: B_side ≤ 15; the nodes of a stretch on O are at most 2ρ + 1. X2 has at least 30 − 12 = 18 nodes on R, so 9 on O and 27 in all: the depths up to 8 and P exist.
 
