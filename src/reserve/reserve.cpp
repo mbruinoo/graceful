@@ -12,6 +12,7 @@ struct Tree{ int n; vector<vector<int>> a; Tree(int n):n(n),a(n){} void e(int u,
 
 Tree spider(vector<int> legs){ int n=1; for(int l:legs)n+=l; Tree t(n); int k=1; for(int l:legs){int p=0; for(int i=0;i<l;i++){t.e(p,k);p=k++;}} return t; }
 Tree make(const string&f,int n){
+  if(f=="random"&&getenv("PLANTN")){ int s=atoi(getenv("PLANTN")); Tree b=make("path",2); unsetenv("PLANTN"); b=make("random",n-s); setenv("PLANTN",to_string(s).c_str(),1); Tree t(n); for(int u=0;u<b.n;u++)for(int v:b.a[u])if(u<v)t.e(u,v); for(int i=0;i<s;i++)t.e(0,b.n+i); return t; }
   if(f=="random"){ Tree t(n); vector<int>s(n-2),d(n,1); for(int&x:s){x=rnd(n);d[x]++;}
     priority_queue<int,vector<int>,greater<int>>q; for(int i=0;i<n;i++)if(d[i]==1)q.push(i);
     for(int x:s){int l=q.top();q.pop(); t.e(l,x); if(--d[x]==1)q.push(x);} int u=q.top();q.pop(); t.e(u,q.top()); return t; }
@@ -27,7 +28,8 @@ struct Res{ vector<char> in; vector<pair<int,int>> leaves; vector<array<int,3>> 
 bool choose(const Tree&t,const string&kind,int r,Res&R){
   int n=t.n; R=Res(); R.in.assign(n,0); vector<int>ord(n); iota(ord.begin(),ord.end(),0); shuffle(ord.begin(),ord.end(),rng);
   auto deg=[&](int v){return (int)t.a[v].size();};
-  if(kind=="leaf"){ for(int v:ord){ if((int)R.leaves.size()==r)break; if(deg(v)!=1)continue; int p=t.a[v][0]; if(R.in[p])continue; R.in[v]=1; R.leaves.push_back({v,p}); }
+  if(kind=="leaf"){ if(getenv("PLANTN")){ int s=atoi(getenv("PLANTN")); stable_partition(ord.begin(),ord.end(),[&](int v){return v>=n-s;}); }
+    for(int v:ord){ if((int)R.leaves.size()==r)break; if(deg(v)!=1)continue; int p=t.a[v][0]; if(R.in[p])continue; R.in[v]=1; R.leaves.push_back({v,p}); }
     R.freeN=r; return (int)R.leaves.size()==r && r<=n-2; }
   if(kind=="path2"){ for(int y:ord){ if((int)R.p2.size()==r)break; if(deg(y)!=1)continue; int x=t.a[y][0]; if(deg(x)!=2||R.in[x]||R.in[y])continue;
       int p=t.a[x][0]==y?t.a[x][1]:t.a[x][0]; if(R.in[p]||deg(p)==1)continue; R.in[x]=R.in[y]=1; R.p2.push_back({p,x,y}); }
@@ -60,12 +62,19 @@ bool buildCore(const Tree&t,const Res&R,const string&rule,Core&C,vector<pair<int
       for(int w:t.a[u]) if(!R.in[w]&&!seen[w]){seen[w]=1;par[w]=u;fr.push_back(w);} } }
   int core=ord.size(), edges=core-(int)roots.size();
   auto put=[&](int v,int x){ C.f[v]=x; C.used[x]=1; };
+  if(getenv("SINKD")&&left&&!left->empty()&&roots.size()==1){ // designed sink: s values left unused both as numbers and as lengths
+    vector<int>c(n,0); for(auto&l:*left)c[l.second]++; int v=max_element(c.begin(),c.end())-c.begin(); roots[0]=v;
+    vector<int>S; for(int y=max(1,n/8);y<=n/2;y++)S.push_back(y); shuffle(S.begin(),S.end(),rng); int m=min<int>(c[v],S.size()),done=0;
+    for(int i=0;i<(int)left->size()&&done<m;){ if((*left)[i].second==v){ int y=S[done++]; C.used[y]=1; C.len[y]=1; C.f[(*left)[i].first]=y; (*left)[i]=left->back(); left->pop_back(); } else i++; }
+  }
   if(rule=="lf"||rule=="lfm"||rule=="lfg"){
-    for(size_t i=0;i<roots.size();i++){ int x; if(i==0) x= rnd(2)?0:n-1; else do x=rnd(n); while(C.used[x]); put(roots[i],x); }
+    bool sink=(getenv("SINK")||getenv("SINKD"))&&left&&!left->empty()&&roots.size()==1;
+    if(sink){ vector<int>c(n,0); for(auto&l:*left)c[l.second]++; roots[0]=max_element(c.begin(),c.end())-c.begin(); }
+    for(size_t i=0;i<roots.size();i++){ int x; if(i==0) x= sink?0:rnd(2)?0:n-1; else do x=rnd(n); while(C.used[x]); put(roots[i],x); }
     vector<pair<int,int>>fr; for(int v:roots) for(int w:t.a[v]) if(!R.in[w]) fr.push_back({v,w});
     int placed=0; vector<pair<int,int>>cand;
-    int budget=n-1-edges; double share=getenv("SHARE")?atof(getenv("SHARE")):0.8; double TOP=getenv("TOP")?atof(getenv("TOP")):0.6; int spread=(int)(share*budget);
-    for(int d=n-1;d>=1&&placed<edges;d--){ cand.clear();
+    int budget=n-1-edges; for(int d=1;d<n;d++)budget-=C.len[d]; double share=getenv("SHARE")?atof(getenv("SHARE")):0.8; double TOP=getenv("TOP")?atof(getenv("TOP")):0.6; int spread=(int)(share*budget);
+    for(int d=n-1;d>=1&&placed<edges;d--){ cand.clear(); if(C.len[d])continue; // already kept for the sink
       if(rule!="lf"&&d<=TOP*n&&spread>0&&rnd(d)<spread){spread--;budget--;continue;}
       for(int i=0;i<(int)fr.size();i++){ int x=C.f[fr[i].first]; if(x+d<n&&!C.used[x+d])cand.push_back({i,x+d}); if(x-d>=0&&!C.used[x-d])cand.push_back({i,x-d}); }
       if(cand.empty()){ // lfg: a long length the core cannot take goes to a reserve leaf now, not at the end

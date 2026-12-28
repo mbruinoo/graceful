@@ -9,6 +9,7 @@ for n in 7 8 9 10; do python3 -c "
 from unavoidable import trees
 for l in trees($n): print(*l)" | ./allcores; done > tables/allcores_small.txt
 sh rates.sh
+sh sink.sh
 python3 rate.py
 python3 scan.py
 # tables/comb_lfg.txt and tables/spider2_leaf.txt: single cells
