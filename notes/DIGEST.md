@@ -5,13 +5,15 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
-## Waiting on (27 Dec, 22:27 UTC)
-* Reader B: **booked** (row 349). Deputy rerun of its check: passes, counts match (§3's 170,000 long sides reads 111,000). Not sent yet (waiting on the reserve scan).
-  Draft entry: writer's theorems hold, clean proof, check passes; new material (two bad cuts, 50/59, 920/1,455, joints
-  356/533 nodes, stiff exclusion needed) is read by B only and **needs a referee** (§3 Cut lemma, §4 to §8). Note: B
-  says the writer's row a did not always meet the lemma's u ≥ 4, fixed by B's §3, so that part is new too.
-* Reserve scan: not reported; no `notes/reserve_scan_27dec.md` on the branch yet.
-* Run-all check: no `notes/note_placement/CHECKS.md` on the branch yet (`tools/check_all.sh` and the deposit list are
-  there); it reports to the old helm.
+## Sent to the acting helm, 28 Dec 00:50 UTC (rows 349 to 351)
+* **Decision:** Theorem 2 base. A rerun left 8 demands open at 31 nodes, not 3 (all met by `perm.cpp`); expected count
+  changed and applied to the saved log. Owed: a clean rerun (2 h) plus `t1-readerB` (hours) and `s42-wide` (4 h).
+* **Reader B** (row 349): writer's theorems hold, check passes on rerun. New, read by B only: two bad cuts, 50/59,
+  920/1,455, joints 356/533 nodes, stiff exclusion needed; needs a referee (§3 to §8). Writer's row a did not always
+  meet u at least 4, fixed by §3. §3's 170,000 long sides reads 111,000.
+* **Reserve scan** (row 350): least leaf reserve 14, 22, 32, 50, 87 at 60 to 1000 nodes (sampled); grows like a power
+  of n. No proof unit.
+* **Run-all** (row 351): quick 14/14; full all but two. Note numbers with no command: 18,811 labellings at 54 to 120;
+  to 39,842 vertices; inner_25dec section 8 counts. Four of nine deposit files cannot be remade.
 
 Earlier reports of the day are ledger rows 344 to 348, already sent to the helm.

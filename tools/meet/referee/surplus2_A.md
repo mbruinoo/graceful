@@ -104,6 +104,8 @@ I re-derived the four tables of misses, the four kills and (F), the "Room" count
 At 31 nodes three demands of one word, 0 0 1 0 1 … 0 1, stayed open in the normal search. [`perm.cpp`](surplus2_A/perm.cpp) meets them (places of the smaller side first, then the sums); the labellings are in [`settled31.txt`](surplus2_A/settled31.txt). One of them is, read backwards, the hardest demand of the earlier [referee A](wide_A.md) (§4 there).
 The demand numbers agree where I compared them: at 33 nodes 837,336,622, the writer's 837,336,694 less the 72 excluded. (My count at 31 and 32 nodes is too high: it counts demands at the two ends four times. This does not touch the result.)
 
+**Correction note (27 Dec 2026, run-all check, ledger row 351).** A rerun left **8** demands of that word open at 31 nodes in the normal search, not 3; `perm.cpp` met all 8. The expected count in `tools/check_all.sh` was changed and applied to the saved log; one clean rerun is still owed.
+
 ## 5. 65 to 97 nodes
 
 By §3 every pair has a cut with |R_x − R_y| ≤ 5. If both pieces have 31 nodes or more, nothing is left to do. Otherwise one piece has at most 30 nodes; read so that it is the left one. `sweep.cpp` goes through all these pairs, with my own list of open demands. **0 pairs left at every size from 65 to 97.** (These runs rest on §3. A run at 65 nodes without that shortcut was stopped by its time limit and says nothing.)
