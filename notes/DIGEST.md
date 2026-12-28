@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 28 Dec (row 362)
+* **Degree-4 automaton:** four letter sets close, full alphabet open (29,103 refused); no counterexample.
+
 ## Sent to the acting helm, 28 Dec 10:20 UTC (row 361)
 * **Degree-4 endings:** not closed; 32.4 million failing words after one round, sample looks like table gaps; no counterexample.
 

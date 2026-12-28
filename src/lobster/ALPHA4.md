@@ -51,6 +51,8 @@ most 27 nodes.
 | [`indep.cpp`](deg4/auto/indep.cpp), a second program (own trie, joins and walk; reads rows only) | 4,338,356; 0 | 5,136,374; 0 | 7,188,962; 0 | 9,852,179; 0 |
 | Whole trees built from the rows and tested from the definition ([`trees.py`](deg4/auto/trees.py): 2,000 random and 500 periodic words, 28 to 2,000 nodes) | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong | 2,500 built, 0 wrong |
 
+**Deputy's rerun (28 Dec, `run.sh` from start to end with all the stored rows).** 0 refused on all four sets in both programs; 2,500 trees built per set, 0 wrong; 5,418,680 rows, 0 wrong. State counts match the table for `012abcde` only. For `abcde`, `0abcde`, `01abcde` they are now 2,599,745; 2,975,510; 3,887,075 (`auto.cpp`) and 4,351,917; 5,157,940; 7,212,248 (`indep.cpp`), probably because the table's figures were taken before the last rows were added.
+
 Every row is tested from the definition by [`check_rows.py`](deg4/check_rows.py) (the new ones: 0 wrong). Both programs were written
 in one session by one author. The brief asked for the certificate to be saved as a list of sets: it was **not** saved (millions of sets); the
 second program recomputes the walk instead. Run again: `sh src/lobster/deg4/auto/run.sh DIR` (its steps were run by hand; the script itself was not run from start to end). Rows in the scratch store:
