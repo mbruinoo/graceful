@@ -319,5 +319,9 @@ Kotzig 1973 (joining rule, depth); stacking of pieces as in README §§42, 43.5;
 [`long_arms_2_onA.md`](../../tools/meet/referee/long_arms_2_onA.md). The literature record is LONG_ARMS.md §5 and the
 referees' reports; no statement of this theorem was found there. No new search by reader B. Not in Lean.
 
+Trees with α-labellings and any number of long arms are in print when the arms match in size (Barrientos and Minion 2016;
+Barrientos 2025), and Kotzig 1973 treats one long bare path in any tree; here the arm lengths are free and unequal
+([literature note](../literature_long_arms_29dec.md)).
+
 **Not covered:** stretches that are not mixed; arms that are not long; bare legs; three bare spine nodes in a row;
 meetings inside meetings where the conditions of rules G and H both fail.

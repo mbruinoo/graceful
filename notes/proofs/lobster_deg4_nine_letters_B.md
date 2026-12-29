@@ -132,7 +132,7 @@ They are listed with all their words in [`exceptions.txt`](../../tools/meet/refe
 After the results were in, the list of 30 was compared with referee A's: same count at every size, and 24 of the 30 are the exceptions of the eight-letter theorem (README §43.6), compared tree by tree.
 
 **What is by hand and what is machine only.** By hand: Lemmas 1 to 6 and the theorem from the two machine lemmas; also the words in `e`, `d`, `0` alone, which are caterpillars (Rosa 1967: all have α-labellings; Classical).
-Machine only: the rows exist; Machine Lemma A; Machine Lemma B, including that the 30 have no α-labelling (trees of at most 15 nodes; no written argument was found or seriously sought here, so this remains a search). No machine part was replaced by hand. No Lean for this class.
+Machine only: the rows exist; Machine Lemma A; Machine Lemma B, including that the 30 have no α-labelling (trees of at most 15 nodes; no written argument was found or seriously sought here, so this remains a search). No machine part was replaced by hand. In Lean since (29 Dec 2026): [`lean/Lobster4Nine`](../../lean/Lobster4Nine/README.md).
 
 ## 8. The 30 trees, credits, words
 
