@@ -1,0 +1,54 @@
+n=4 trees=1 no_alpha=0 undecided=0 
+n=5 trees=2 no_alpha=0 undecided=0 
+n=6 trees=6 no_alpha=0 undecided=0 
+n=7 trees=17 no_alpha=4 undecided=0 1 1 1
+n=8 trees=41 no_alpha=5 undecided=0 1 1 10
+n=9 trees=100 no_alpha=5 undecided=0 1 10 10
+n=10 trees=236 no_alpha=6 undecided=0 10 10 2
+n=11 trees=541 no_alpha=0 undecided=0 
+n=12 trees=1215 no_alpha=7 undecided=0 10 10 21
+n=13 trees=2692 no_alpha=0 undecided=0 
+n=14 trees=5857 no_alpha=0 undecided=0 
+n=15 trees=12612 no_alpha=12 undecided=0 1 021 021
+n=16 trees=26848 no_alpha=0 undecided=0 
+n=17 trees=56627 no_alpha=0 undecided=0 
+n=18 trees=118421 no_alpha=0 undecided=0 
+  none: n=7 arms 00 | 00 | 00
+  none: n=7 arms 00 | 00 | 1
+  none: n=7 arms 00 | 1 | 1
+  none: n=7 arms 1 | 1 | 1
+  none: n=8 arms 0 | 0 | 200
+  none: n=8 arms 0 | 0 | 21
+  none: n=8 arms 00 | 00 | 10
+  none: n=8 arms 00 | 1 | 10
+  none: n=8 arms 1 | 1 | 10
+  none: n=9 arms 0 | 0 | 210
+  none: n=9 arms 0 | 0 | 300
+  none: n=9 arms 0 | 0 | 31
+  none: n=9 arms 00 | 10 | 10
+  none: n=9 arms 1 | 10 | 10
+  none: n=10 arms 0 | 0 | 301
+  none: n=10 arms 0 | 0 | 310
+  none: n=10 arms 0 | 0 | 32
+  none: n=10 arms 01 | 10 | 10
+  none: n=10 arms 10 | 10 | 10
+  none: n=10 arms 10 | 10 | 2
+  none: n=12 arms 0 | 0 | 3200
+  none: n=12 arms 0 | 0 | 321
+  none: n=12 arms 00 | 00 | 310
+  none: n=12 arms 00 | 1 | 310
+  none: n=12 arms 1 | 1 | 310
+  none: n=12 arms 10 | 10 | 200
+  none: n=12 arms 10 | 10 | 21
+  none: n=15 arms 00 | 00 | 020200
+  none: n=15 arms 00 | 00 | 02021
+  none: n=15 arms 00 | 1 | 020200
+  none: n=15 arms 00 | 1 | 02021
+  none: n=15 arms 00 | 0200 | 0200
+  none: n=15 arms 00 | 0200 | 021
+  none: n=15 arms 00 | 021 | 021
+  none: n=15 arms 1 | 1 | 020200
+  none: n=15 arms 1 | 1 | 02021
+  none: n=15 arms 1 | 0200 | 0200
+  none: n=15 arms 1 | 0200 | 021
+  none: n=15 arms 1 | 021 | 021
