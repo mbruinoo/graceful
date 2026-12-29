@@ -1,15 +1,19 @@
 # A rule for every skeleton in which each junction has one heavy stretch
 
 **Found.** Take a tree whose [spine](../../GLOSSARY.md#spine) branches again and again, with lobster stretches
-between the junctions. Suppose each junction has one stretch that is bigger than one of its other two branches. Then
+between the junctions, every stretch [rich](#words) with at least 75 nodes. Suppose each junction can be given one stretch
+that has at least 22 nodes more than one of its other two branches; if the junctions at both ends are given the same
+stretch, it must have at least as many nodes as their two smaller branches together, plus 44. Then
 the tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling), so it is graceful. The big stretch may point in any
 direction, at each junction independently. There is no condition on colours. The labelling is written down by a rule,
 block by block, with fixed margins: nothing grows with the number of junctions.
 
-**This is not the general rule.** A junction where every stretch is smaller than both other branches (equal arms
-everywhere, for example) is still open, apart from what [page two](LONG_ARMS_2.md) covers.
+**This is not the general rule.** A junction where no stretch is 22 nodes bigger than one of the other two branches
+(equal arms everywhere, for example), or two junctions that can only share a stretch too short for both, are still open,
+apart from what [page two](LONG_ARMS_2.md) covers.
 
-**Status: an argument** (29 Dec 2026), not refereed. It uses Statement D (README §43.4, **Proved**,
+**Status: an argument** (29 Dec 2026); [referee A](../../tools/meet/referee/long_arms_4_onA.md): stands with wording repairs (made
+here); no reader B. It uses Statement D (README §43.4, **Proved**,
 computer-assisted), the table [`utable.txt`](longarms/utable.txt) and the joining step of [page one](LONG_ARMS.md).
 
 ![the chosen stretches and the two block orders](../../figures/long_arms4_orient.png)
@@ -38,7 +42,8 @@ choose their long arm.
 
 ## 2. Proof
 
-**A root exists.** Call a free end of T *good* if it lies in no B(u). Two branches B(u), B(v) cannot together be all
+**A root exists.** A *free end* is an end of the spine, never a hair's leaf; in this paragraph drop the hairs (each
+B(u) takes a hair exactly when it takes the hair's spine node). Call a free end of T *good* if it lies in no B(u). Two branches B(u), B(v) cannot together be all
 of T: otherwise B(u) points to v and B(v) to u; then s(u) lies inside B(v) and s(v) inside B(u), so
 nodes(B(v)) > nodes(s(u)) > nodes(B(u)) > nodes(s(v)) > nodes(B(v)). So the complements of the B's, which are
 subtrees, meet two by two, hence all have a common part I (Helly property of subtrees). A node of I can lose only one
@@ -50,9 +55,10 @@ stretch.
 nodes(B(upper junction)) + 22 nodes; the lower piece then has at least nodes(B(lower)) + 19. Both are rich and mixed
 (page one's sense, read either way). The lower piece plays the part of the lower junction's parent stretch.
 
-**Claim.** For a junction u with parent stretch R (mixed, at least 26 nodes) and e ≤ 4, the tree made of R and
-everything below it has an α-labelling with the far end of R on depth e. With R removed, it has one with u on some
-place d ≤ 4. Induction from the bottom of the rooted tree. A child branch that is a single stretch is labelled by
+**Claim.** For a junction u with parent stretch R (the whole stretch or, if it was cut, its lower piece; in either case
+rich, and in case (a) below with at least nodes(B(u)) + 18 nodes) and e ≤ 4, the tree made of R and
+everything below it has an α-labelling with the far end of R on depth e. If u is in case (b), then with R removed it has
+one with u on some place d ≤ 4 (only such junctions are ever asked for this). Induction from the bottom of the rooted tree. A child branch that is a single stretch is labelled by
 Statement D with its end next to u on any depth e ≤ 4.
 
 Blocks are stacked as on page one: cut edges between neighbouring blocks need *depth of the lower end = place of the
@@ -74,13 +80,16 @@ nothing, or the junction v at its end with its own branches and, if S was cut, t
 
 * R–u and u–B join neighbouring blocks: depth d = place in U, and depth p = place p. The edge from U to A skips B and
   lands on place δ + β, as on page one.
-* A to Y are neighbours: the last node of S in A goes on depth 1, or depth d(v).
+* A to Y are neighbours: the last node of S in A goes on depth 1, or depth d(v). If Y is nothing, that node is free
+  (take any depth from 0 to 4).
 * A has room: the count of page one, with S in the place of page one's S (it uses only nodes(S) ≥ nodes(B) + 18).
 * Every request to Statement D has its two places counted from one end, with the smaller at most 4 and the larger at
   least 5, on a mixed piece.
 
 The far end of R is in the lowest block, so it keeps place e. Turn the whole labelling inside out: it is on depth e.
 Without R (the second half of the claim), blocks 2 to 5 are the labelling and u is on place d. ∎
+
+(Every piece has at least 75 nodes, so at least 19 letters; that is why rich pieces are mixed.)
 
 At the root of T, apply the claim with R = the stretch that reaches the chosen free end.
 
@@ -92,19 +101,21 @@ At the root of T, apply the claim with R = the stretch that reaches the chosen f
 * [Page three](LONG_ARMS_3.md) finds labellings for some shapes outside Theorem 4 (for example `tri 10` with all
   stretches equal) by search, one certificate per shape.
 
-**A corollary that was not run as a program.** Page two's Theorems 1 and 2 produce the property of the claim, so they
-can be used at the ends: one junction with two long arms, anywhere it sits as the last junction, is exempt from the
-rule (Theorem 1); an end junction with two long arms whose colour counts pass Theorem 2 is also exempt, provided its
-upper stretch has 75 nodes to spare.
+**Struck (referee A).** A corollary letting [page two](LONG_ARMS_2.md)'s theorems stand in at end junctions was here. As
+written it was not exact (the choice of the root, and a parent junction that chooses the stretch above, were not
+covered).
 
-**What is left.** *Balanced* junctions: every stretch there is smaller than both other branches (within 22).
+**What is left.** *Balanced* junctions (no stretch there is 22 nodes bigger than one of the other two branches), and
+stretches that two junctions must share but that are too short for both.
 
 ## 4. Check
 
 One command: `sh src/lobster/longarms4/run.sh` (a few minutes on 4 cores). [`point.cpp`](longarms4/point.cpp) draws a
 random shape, chooses the stretches at random (parent or child), picks lengths near the lower limits, labels the tree
-by the rule of §2 and tests the whole tree from the definition, with its node count and the root's depth. It does not
-search for the block order.
+by the block order of §2 and tests the whole tree from the definition, with its node count and the root's depth. It does not
+search for the block order. It finds the small piece U by search (within the table's bounds) and takes the first m with
+room, rather than reading the table and using the rule for m; [referee A's builder](../../tools/meet/referee/work_long_arms_4_A/build.py)
+does both as written.
 
 | trees | junctions | nodes | junctions in case (a) / (b) | stretches cut | result |
 |---|---|---|---|---|---|
