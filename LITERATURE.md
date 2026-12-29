@@ -223,7 +223,7 @@ Comparison and what each hit contains: [`notes/literature_long_arms_29dec.md`](n
 
 | Source | What it gives here | How much was read |
 |---|---|---|
-| Pakpahan, Mursidah, Novitasari, Sugeng, [AIP Conf. Proc. 1862, 030121](https://doi.org/10.1063/1.4991225) (2017) | three arbitrary caterpillars at one node, graceful | **read** (29 Dec, the author's copy, text only): Theorem 2, three arbitrary caterpillars, each joined by an end of its backbone to one node: graceful, not α. The printed rule, as the text extraction gives it, fails on about half of random cases; to be re-read on the page images before we lean on it (search summary only; publisher blocked) |
+| Pakpahan, Mursidah, Novitasari, Sugeng, [AIP Conf. Proc. 1862, 030121](https://doi.org/10.1063/1.4991225) (2017) | states that three arbitrary caterpillars at one node are graceful (Thm 2); the labelling given is graceful only when one arm is a single node or the sizes satisfy one equation ([check](notes/literature_long_arms_29dec.md#pakpahan-2017-theorem-2)) | **read**, 4 of 4 pages on the images; copy supplied by the author |
 | Barrientos, Minion, J. Algorithms Comput. 48 (2016) 117–125, Thm 4.1 | α, any number of caterpillar arms of one size on a chain | §4 **read** (verified transcription) |
 | Barrientos, [Utilitas Math. 123 (2025) 195–204](https://doi.org/10.61091/um123-15) | α, equal-sized α-trees at adjacent path nodes | statements **read** in part (verified transcription) |
 | Kotzig 1973, Lemmas 10–13, Thm 6, Remark 13 | one edge lengthened; **conjecture**: finitely many trees of one shape lack an α-labelling | **read** pp. 284–287 (verified transcription) |
