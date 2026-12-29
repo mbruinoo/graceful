@@ -64,6 +64,8 @@ Four colours are enough for any map, so that neighbours always differ. That was 
 [Appel and Haken](https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/) did it with nearly two thousand patches and a computer; later work cut the list to
 [633](https://thomas.math.gatech.edu/FC/fourcolor.html). Infinitely many maps became a finite list.
 
+<p align="center"><img src="figures/explain/06_maps.gif" width="760" alt="A map coloured with four colours; the plan of the proof; and the easy case, a country with three neighbours taken out and put back"></p>
+
 ## 7. What we do that is similar, and what is missing
 
 **Similar.** We also turn endlessly many trees into a finite list that a computer can check. Cut a long tree into pieces. If the table of pieces is rich enough,
