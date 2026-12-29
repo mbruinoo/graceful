@@ -12,8 +12,7 @@ block by block, with fixed margins: nothing grows with the number of junctions.
 (equal arms everywhere, for example), or two junctions that can only share a stretch too short for both, are still open,
 apart from what [page two](LONG_ARMS_2.md) covers.
 
-**Status: an argument** (29 Dec 2026); [referee A](../../tools/meet/referee/long_arms_4_onA.md): stands with wording repairs (made
-here); no reader B. It uses Statement D (README §43.4, **Proved**,
+**Status: Proved** (README §43.8): clean proof in [`long_arms_4_B_29dec.md`](../../notes/proofs/long_arms_4_B_29dec.md); [referee A](../../tools/meet/referee/long_arms_4_onA.md). It uses Statement D (README §43.4, **Proved**,
 computer-assisted), the table [`utable.txt`](longarms/utable.txt) and the joining step of [page one](LONG_ARMS.md).
 
 ![the chosen stretches and the two block orders](../../figures/long_arms4_orient.png)
@@ -143,7 +142,7 @@ path. His Theorem 6 already covers one bare stretch much longer than the rest of
 
 * The brief's leads 1 (which root positions a rooted skeleton can have), 2 (patterns in the certificates) and 4 (a
   better search) were not run. So nothing here says whether balanced junctions always have rough labellings.
-* Reader B, Lean. Stretches that are not rich, short stretches, bare legs.
+* Lean. Stretches that are not rich, short stretches, bare legs.
 
 ## 8. Prior work
 

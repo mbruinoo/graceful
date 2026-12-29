@@ -6783,6 +6783,19 @@ repository, with the commands: [`lobster_deg4_table`](notes/proofs/lobster_deg4_
 trees (`theorem_43_6_trees`), with the corollary on Question 6.2 and that the 24 trees differ; no `sorry`; the finite parts
 by `native_decide`, which trusts the Lean compiler. Ledger rows 362 to 369.
 
+**One more branch pair (Proved, computer-assisted; 29 Dec 2026).** The same holds when the larger of two branches may have 3
+leaves on it: at each spine node nothing, one branch with at most 3 leaves on it, or a single leaf and a branch with at most 3
+leaves on it. The exceptions are then the parity trees and **30** trees of 8 to 15 nodes (the 24, and six that need the new
+pair), and the answer to the question is yes from 16 nodes on.
+
+![the nine things that may hang on a spine node, and the 30 trees](figures/lobster_deg4_nine_letters.png)
+
+Proof: [`lobster_deg4_nine_letters_B.md`](notes/proofs/lobster_deg4_nine_letters_B.md) (reader B; own check passed); first
+written in [`ALPHA4_2.md`](src/lobster/ALPHA4_2.md) and [`ALPHA4_3.md`](src/lobster/ALPHA4_3.md); referee
+[`alpha4_2_onA.md`](tools/meet/referee/alpha4_2_onA.md). Table: 31,166 labelled stretches (278 KB). Machine-only: the table, the
+finite check, the trees of at most 27 nodes. One command: `sh tools/meet/referee/work_alpha4_2_B/run.sh` (15 minutes). Not in
+Lean. Ledger rows 367, 382, 388, 392.
+
 ### 43.7 Beyond lobsters: every tree within 3 steps of a path, at most 3 edges per node
 
 **Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node that has a path such that
@@ -6817,6 +6830,36 @@ leaf to a leaf with every node within 3 steps of it has an α-labelling exactly 
 is not one of the 5 listed trees; from 13 nodes on the parity property is the only obstacle (`question_6_2`). The 5 trees
 are in the class, have no α-labelling and are all different. The one-node tree has no two leaves and is outside the Lean
 class. It uses `native_decide`, so it trusts the Lean compiler as well as the kernel.
+
+### 43.8 Spines that branch any number of times: one heavy stretch at each junction
+
+**Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node whose spine may itself branch,
+any number of times. A *junction* is a spine node with three neighbours on the spine; a *stretch* is the piece of lobster from a
+junction to the next junction or to a free end. Every stretch has at least 75 nodes and is mixed: no three bare spine nodes in a
+row, and no 8 spine nodes in a row that each carry a leaf or a branch with two leaves, or that are in turn bare and with a leg of
+2 nodes. Suppose each junction can choose one of its stretches and, in another direction, everything on that side (a branch), so
+that the stretch has at least 22 nodes more than the branch; a stretch chosen from both its ends must have at least as many nodes
+as both branches together, plus 44. Then the tree has an α-labelling.
+
+![the chosen stretches, and the order in which the pieces are stacked](figures/long_arms4_orient.png)
+
+*Example.* An H: a middle stretch of 80 nodes and at each end arms of 300 and 100 nodes. Each junction chooses its long arm.
+
+**Why it matters.** The constants do not depend on the number of junctions, the stretches have free lengths, and such trees lie
+within no fixed distance of a path. The labelling is written down by a rule, without a search for the order of the pieces.
+
+**Method and prior work.** Statement D (43.4) labels the long pieces; Kotzig's joining rule (1973) stacks them, with one edge
+that skips a piece. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
+Barrientos 2025); here the lengths are free.
+
+**Open.** Balanced junctions, where no stretch outweighs either other branch by 22 (equal arms everywhere, for example); short
+stretches; stretches that are not mixed; bare paths.
+
+Proof: [`long_arms_4_B_29dec.md`](notes/proofs/long_arms_4_B_29dec.md) (reader B; own check passed; it needs only Statement D);
+first written in [`LONG_ARMS_4.md`](src/lobster/LONG_ARMS_4.md); referee
+[`long_arms_4_onA.md`](tools/meet/referee/long_arms_4_onA.md). By hand: everything except Statement D. Checks: 240, 1,500 and 980
+random trees by three programs, to 30 junctions and 99,847 nodes. One command: `sh notes/proofs/check_long_arms_4_B/run.sh`
+(about 10 minutes). Ledger rows 389 to 391.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 

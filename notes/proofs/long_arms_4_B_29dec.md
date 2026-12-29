@@ -22,8 +22,8 @@ with fewer than 75 nodes or not rich; legs that are bare paths.
 1973. Trees with α-labellings and many long arms are in print when the arms match in size (Barrientos and Minion 2016;
 Barrientos 2025); here the lengths are free ([literature note](../literature_long_arms_29dec.md)). No new search by me.
 
-**Reader B's check: passed** (29 Dec 2026; details in §6). Computer-assisted only through Statement D. The status word is for
-the helm to enter.
+**Reader B's check: passed** (29 Dec 2026; details in §6). Computer-assisted only through Statement D. **Status: Proved** (README §43.8; referee A stood, reader B passed, the helm read this
+page line by line and ran its program on 150 further trees).
 
 First writer: [`LONG_ARMS_4.md`](../../src/lobster/LONG_ARMS_4.md). Referee A:
 [`long_arms_4_onA.md`](../../tools/meet/referee/long_arms_4_onA.md). This page needs no other page except the two inputs

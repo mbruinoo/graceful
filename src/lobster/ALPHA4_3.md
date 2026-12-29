@@ -1,5 +1,7 @@
 # Degree-4 lobsters, letters `0123abcde` with a small table; letter `5` does not close (29 Dec 2026)
 
+**The letters `0123abcde`: now Proved** (README §43.6, last part; [`lobster_deg4_nine_letters_B.md`](../../notes/proofs/lobster_deg4_nine_letters_B.md)); the exceptions are 30.
+
 **Result (Observation: computer argument, two walks, one session; referee A passed, no reader B).** The letter set `0123abcde` of [`ALPHA4_2.md`](ALPHA4_2.md)
 (a lobster with at most 4 edges per node in which every spine node with two branches has a single leaf as one of them) closes with a table of
 **31,166 rows** ([`deg4/auto3/rows_0123abcde.txt.xz`](deg4/auto3/rows_0123abcde.txt.xz), 278 KB) in place of about 5.5 million. Both walks refuse no word.

@@ -1,5 +1,6 @@
 # α-labellings of lobsters with at most 4 edges per node, one of two branches a single leaf (reader B, 29 Dec 2026)
 
+**Status: Proved** (README §43.6, last part; referee A stood, reader B passed, the helm read it and reran the rows, the walk and 300 whole trees).
 **Reader B's check: passed** (29 Dec 2026). Computer-assisted: the proof uses a table of 31,166 labelled stretches and two finite checks (§7). One command: `sh tools/meet/referee/work_alpha4_2_B/run.sh` (about 15 minutes, one core, about 4 GB). This page is meant to be read on its own.
 
 **Theorem.** Let T be a tree with a path P (the *spine*) such that every node is within 2 steps of P, and at every node of P what hangs off the path is: nothing, or one branch with at most 3 leaves on it,

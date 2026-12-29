@@ -1,5 +1,7 @@
 # Degree-4 lobsters: one branch of two may now be anything (28 Dec 2026)
 
+**The letters `0123abcde`: now Proved** (README §43.6, last part; [`lobster_deg4_nine_letters_B.md`](../../notes/proofs/lobster_deg4_nine_letters_B.md)); the exceptions are 30.
+
 **Result (Observation: a computer argument for every size; two programs; referee A passed, no reader B).** Take a lobster with at most 4 edges per node in which
 **every spine node with two branches has a single leaf as one of them.** It has an α-labelling unless it has the parity property of [`DEG4.md`](DEG4.md) §2 (then it
 has none) or is one of 30 trees of 8 to 15 nodes ([referee A](../../tools/meet/referee/alpha4_2_onA.md): those of the
