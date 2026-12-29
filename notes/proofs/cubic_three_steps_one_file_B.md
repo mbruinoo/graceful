@@ -58,9 +58,10 @@ A **block** (p, w, q) is a sum labelling of the stretch with word w (w's spine n
 (size of its colour) − 1 − q. A **cap block** (w, q, r) is a sum labelling of the cap joined to the stretch w, in which the last spine node ends as before and the cap has own number r.
 We call q the **place** where the last spine node ends.
 
-**The table.** The file is in the scratch store, `cubic3/three_steps_rows_29dec.txt.xz` (SHA-256 unpacked `282ef805c34c95f57945c4e486b1cc751a7f2f96afb52c6c48cbf1c5e66b8a92`), 4,818,423 lines:
+**The table.** [`src/cubic3/k/rows10.txt.xz`](../../src/cubic3/k/rows10.txt.xz), **11,610 lines** (SHA-256 unpacked `96cf1cfe78b500891199af7373b361c9a26cfd77fea3ea1d25a9006fcd820081`), made by another unit of the project out of a big table of 4,818,423 lines
+(scratch store `cubic3/three_steps_rows_29dec.txt.xz`, SHA-256 unpacked `282ef805c34c95f57945c4e486b1cc751a7f2f96afb52c6c48cbf1c5e66b8a92`); every one of the 11,610 is a line of the big one. The proof uses the small table only. The format:
 `B p w q numbers` is a block, `T w q r numbers` a cap block. `numbers` are own numbers, listed: the cap (in `T` lines), then for each letter the spine node, then (unless the letter is `e`) v, then each child of v followed by its leaves,
-the children in the order of the table in §2. A smaller table that does the same job is in §7.
+the children in the order of the table in §2.
 
 **The row check.** Build the tree of the line, colour it, and test: each colour is numbered exactly 0…size−1; the edge sums are exactly 0…(nodes−2); in a `B` line the first spine node's number is p; in a `T` line the cap's is r;
 in both, the last spine node's number is (size of its colour) − 1 − q.
@@ -121,7 +122,7 @@ All five are lobsters. (The words `ie`, `je` use 3-step letters only because the
 **Machine Lemma A.** With the blocks of §4, a family 𝓕 as in Lemma 5 exists.
 *The check:* start with the state of the empty word; take the states one at a time, smallest sets first; for each, form its ten successors; keep a successor unless a state already kept covers it; test every kept state for goodness. The run ends when nothing is left to take. All kept states then form 𝓕.
 To make it small, open configurations with the same remaining continuations (the same exit places after every further word) are treated as one; they behave the same under every step.
-Reader B's program ([`walk.cpp`](../../tools/meet/referee/work_three_steps_B/walk.cpp)) on the big table: **4,569,250 states kept, 0 bad**; 169,144 classes of open configurations. (Which states are kept depends on the order, so counts differ between programs.)
+Reader B's program ([`walk.cpp`](../../tools/meet/referee/work_three_steps_B/walk.cpp)) on the small table: **246,200 states kept, 0 bad**; 4,397 classes of open configurations; 2 seconds on 4 cores. On the big table, run first: 4,569,250 states, 0 bad. (Which states are kept depends on the order, so counts differ between programs.)
 
 **Machine Lemma B.** Every tree of the class with at most 22 nodes has an α-labelling, except the five of §6 and the parity trees of 7 and 15 nodes, which have none.
 *The check:* form every word v`e` over the ten letters whose tree has at most 22 nodes (2,327,936 words, 366,268 different trees); on each tree run a complete search for a sum labelling (number the nodes one by one in breadth-first order, never repeating a number in a colour or an edge sum); test each labelling found.
@@ -130,19 +131,20 @@ The table is not used. Reader B's program ([`small.cpp`](../../tools/meet/refere
 **What is by hand and what is machine only.** By hand: Lemmas 1 to 5 and the theorem from the two machine lemmas; also the words in `e`, `a` alone, which are caterpillars (Rosa 1967: all have α-labellings; Classical). Machine only: the rows exist; Machine Lemmas A and B.
 No further letter set was settled by hand.
 
-**A smaller table.** See the note at the end of this section if present; the big table above is the one the proof rests on.
+**The size of the table.** 11,610 rows, 109 KB packed; small enough to commit. It was not shown to be a minimum.
 
 ## 8. Reader B's check, credits, words
 
-Written and run from §§1–5 of this page before any program of the author or of referee A was opened.
+Reader B's two programs were written without opening any program of the author or of referee A (the result page and referee A's report had been read). The small table came afterwards, from the other unit, and was run through the same unchanged check.
 
 ```sh
-export SCRATCH_URL=...                     # the scratch store
-python3 tools/scratch/scratch.py get cubic3/three_steps_rows_29dec.txt.xz rows.txt.xz && xz -d rows.txt.xz
-cd tools/meet/referee/work_three_steps_B
-g++ -O3 -march=native -std=c++17 -pthread -o walk walk.cpp && ./walk rows.txt x      # every row (0 wrong), then Lemma A; about 10 minutes, 4 cores
-g++ -O3 -march=native -std=c++17 -pthread -o small small.cpp && ./small 22          # Lemma B; 2 minutes, 4 cores
+W=tools/meet/referee/work_three_steps_B
+g++ -O3 -march=native -std=c++17 -pthread -o $W/walk $W/walk.cpp && g++ -O3 -march=native -std=c++17 -pthread -o $W/small $W/small.cpp
+xz -dc src/cubic3/k/rows10.txt.xz > rows10.txt && $W/walk rows10.txt x      # every row (0 wrong), then Lemma A; seconds
+$W/small 22                                                                # Lemma B; 2 minutes, 4 cores
 ```
+
+The same `walk` was also run on the big table from the scratch store: 4,818,423 rows, 0 wrong, largest place 18; closed, 0 bad; about 2 minutes on 4 cores.
 
 Credits: ring step, Younso (2611.01156); antichains, De Wulf et al. (2006); parity criterion, Brinkmann et al. (2012).
 
@@ -154,4 +156,4 @@ Credits: ring step, Younso (2611.01156); antichains, De Wulf et al. (2006); pari
 | block, row, place | a labelled stretch of spine; a line of the table; how far from the top of its colour its last spine node is | `B 0 b 1 0 0 1` |
 | chain, configuration, state | blocks joined in a row; where one reading of the word may stand; all of those together, with kind and size | §5 |
 
-If the eleventh letter `k` is added: the letter set, the table of rows, the list of exceptions and the threshold of Lemma B change. Lemmas 1, 2, 4 and the ring join stay as written; Lemmas 3 and 5 use letters only through "every letter other than `e`, `b`" (in Lemma 3, `k` puts leaves next to a child, which the same argument excludes).
+If the eleventh letter `k` is added: the letter set, the table of rows, the list of exceptions and the threshold of Machine Lemma B change. Lemmas 1 to 5 and the ring join stay as written.

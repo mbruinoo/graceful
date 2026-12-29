@@ -1,4 +1,7 @@
 // Row check (every row, from the definition) and the walk of Machine Lemma A.
+// walk rows.txt            check the rows only
+// walk rows.txt x          rows, then the walk
+// walk rows.txt x OUT CAP  the walk, writing up to CAP refused words to OUT instead of stopping
 #include "common.h"
 static const int CAP=63;                              // entry "cap"
 struct Row{ int h; string w; int q; };

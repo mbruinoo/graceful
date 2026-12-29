@@ -1,0 +1,3 @@
+rows 11610, wrong 0, largest place 11, blocks after turning 23220
+trie nodes 19605, classes 4397
+states kept 246200, taken 246200, refused 0

@@ -1,4 +1,4 @@
-// Written from the text of notes/proofs/cubic_three_steps_one_file_B.md (sections 2 and 4) only.
+// Reader B's definitions, as in sections 2 and 4 of notes/proofs/cubic_three_steps_one_file_B.md.
 #include <bits/stdc++.h>
 using namespace std;
 static const char *LET = "eabcdfghij";               // the ten letters
