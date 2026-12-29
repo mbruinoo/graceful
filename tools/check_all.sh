@@ -225,6 +225,54 @@ full && check s31-allcat "§4 Observation: every caterpillar 16 to 31 (referee A
   "cd tools/meet/referee/allcat_A && $CXX17 -o $B/wit witness.cpp && for n in \$(seq 16 31); do $B/wit all \$n; done" \
   "=16:^all [0-9]+ trees .* failed-verify 0 .* open 0 " "^all 31 trees 416325 pairs 201272681 " "!Traceback"
 
+# ---------------------------------------------------------------- README §43.6 to §43.10 (reader B's checks)
+check s43-6a "§43.6 part 1: small table, row check and walk (about 2 min)" - \
+  "sh src/lobster/deg4/small/check.sh" \
+  "the words to 27 nodes left over are exactly reader B's 269: \(ii\) to \(iv\) apply unchanged" "!Traceback" "!wrong [1-9]"
+full && check s43-6b "§43.6 part 2: nine letters, walk, words, controls (about 15 min, one core)" - \
+  "sh tools/meet/referee/work_alpha4_2_B/run.sh" \
+  "exceptions as committed" "controls \(refusals expected\)" "!Traceback"
+check s43-7 "§43.7: eleven letters, rows, Machine Lemma A, 1,000 whole trees, control, Machine Lemma B (about 3 min)" - \
+  "sh tools/meet/referee/work_three_steps_k_B/run.sh" \
+  "^42113d2acfff6790428ef90f0c134d9e599cae7d0e18a9c142773091bd01d07b" \
+  "^rows: 12770 B, 4840 T, 0 wrong$" "^walk: 404660 states kept, 404660 expanded, 0 refused, empty sets 0$" \
+  "^whole trees: 1000 built \(23 to 1002 nodes, 51% of letters k\), 0 wrong, 0 not spelled$" \
+  "^rows: 12770 B, 4840 T, 0 wrong \(control: k rows dropped\)$" "REFUSED kfke" \
+  "^words 2370511, different trees 368386$" "^without a labelling: 7$" "!Traceback"
+full && check s43-8 "§43.8: long arms, six seeds and the damage control (about 8 min, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_4_B/run.sh" \
+  "^seed 11 shape 0: 400 trees right, junctions 1\.\.6, nodes 248\.\.6854, .*labeller failures 0$" \
+  "^seed 12 shape 0: 200 trees right, junctions 1\.\.12, nodes 248\.\.32117, .*labeller failures 0$" \
+  "^seed 13 shape 1: 100 trees right, junctions 1\.\.23, nodes 248\.\.79792, .*labeller failures 0$" \
+  "^seed 14 shape 2: 200 trees right, junctions 1\.\.30, nodes 248\.\.6179, .*labeller failures 0$" \
+  "^seed 15 shape 2: 40 trees right, junctions 25\.\.30, nodes 5007\.\.6294, .*labeller failures 0$" \
+  "^seed 16 shape 0: 40 trees right, junctions 11\.\.30, nodes 4042\.\.99847, .*labeller failures 0$" \
+  "^10 damaged labellings, all refused$" "!DAMAGE NOT NOTICED" "!FAILED" "!Traceback"
+full && check s43-9 "§43.9: three long arms, reader B's piece lists and random trees (about an hour, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_B/run.sh" \
+  "^small pieces right: 20$" "^side bound right on all words of 1 to 11 letters: 5592404$" \
+  "^arms of 96 or more nodes meeting the condition, all long: 20000$" \
+  "=7:piece search gave up: 0 " "!Traceback"
+full && check s43-10a "§43.10: rough and whole labellings, heights 1 and 2, controls (about 15 min, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_8_B/run.sh $B/la8" \
+  "=2:^rough seed=[12] control=None: 200 trees, .*failures 0; bound 8\^\(h\+1\)W-3W broken 0 times" \
+  "^rough seed=3 control=onecolour: 24 trees, .*failures 2996;" "^rough seed=4 control=lopsided: 40 trees, .*broken 40 times" \
+  "=2:^real H=1 seed=[12] control=None: 8 whole trees right \(largest [0-9]+ nodes\), 0 wrong," \
+  "^real H=2 seed=5 control=None: 1 whole trees right \(largest 474742 nodes\), 0 wrong," \
+  "^real H=1 seed=1 control=noD: 0 whole trees right \(largest 0 nodes\), 4 wrong," "!Traceback"
+quick && check s43-10r "§43.10 second theorem: run2.sh rough part, reduced (a few minutes)" - \
+  "D=$B/la82r sh notes/proofs/check_long_arms_8_B/run2.sh rough" \
+  "=4:^rough2 seed=[1-4]: 120 trees .*, 0 failures of the rows; .*D: 0$" "!Traceback" "!FAILED"
+full && check s43-10b "§43.10 second theorem: run2.sh, all parts (rough, controls, real; about 20 min)" - \
+  "D=$B/la82 sh notes/proofs/check_long_arms_8_B/run2.sh" \
+  "=4:^rough2 seed=[1-4]: 120 trees .*, 0 failures of the rows; .*D: 0$" \
+  "places with no row 1495 of 7975; trees with such a place 40 of 40" \
+  "places with no row 448 of [0-9]+; trees with such a place 40 of 40" \
+  "places with no row 1046 of [0-9]+; trees with such a place 40 of 40" \
+  "=3:^real H=1 seed=[1-3] noD=[A-Za-z]+: 8 whole trees right \(largest [0-9]+ nodes\), 0 wrong labellings" \
+  "^real H=1 seed=1 noD=[A-Za-z]+: 1 whole trees right \(largest [0-9]+ nodes\), 3 wrong labellings" \
+  "^real2 H=2 seed=2 noD=[A-Za-z]+: 1 whole trees right \(largest 240357 nodes\), 0 wrong labellings" "!Traceback"
+
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"
 printf '%s\n' "${SUMMARY[@]}"
