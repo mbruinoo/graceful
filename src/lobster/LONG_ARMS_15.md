@@ -101,8 +101,8 @@ S's other piece C. Join A's top to u, u to R's bottom, and u to B's root, now se
 
 The root is at z = z_B + v/2 + w: **every z in [M + 1.5 v + w, |B| − S − M − v/2]**.
 
-**B first, S above** ([8] §2.4). z = z_B + w with z_B ∈ U₀; S is one block, free at q = |B| + w − z:
-**every z in [|B| − S + w + m(N), |B| − v − M + w]**.
+**B first, S above** ([8] §2.4). z = z_B + w with z_B ∈ U₀; S is one block, free at q = |B| + 2 w − z:
+**every z in [|B| − S + 2 w + m(N), |B| − v − M + w]**.
 
 **S first, B below** ([8] §2.4). S has its root on top at t ∈ [1.2 w, S − 1.2 w] and z = |B| + w + t (§2.1's three
 shapes with σ = 0, and w, the parent stretch of this join, in the place of v). B is free at q = |B| − t inside R_B: B

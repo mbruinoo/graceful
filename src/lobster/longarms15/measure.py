@@ -32,7 +32,7 @@ def nn(n):
     v, w, m, S, B, M = n.v, n.w, n.m, n.S, n.B, n.M
     out = [(l + v/2 + w, r + v/2 + w) for l, r in bees(n, S + w)]
     U0 = bees(n, 0)
-    out += cut([(l + w, r + w) for l, r in U0], B + w - S + m, B + w - m)
+    out += cut([(l + w, r + w) for l, r in U0], B + 2*w - S + m, B + 2*w - m)
     out += [(B + w + M, B + w + v - M), (B + w + 3*v, B + w + S - M)]
     return union(out)
 

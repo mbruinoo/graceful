@@ -6,7 +6,7 @@ that is short and by hand. One more junction above fills both gaps if its other 
 or somewhat smaller (measured). One whole tree of this shape, which [README §43.8](../../README.md) does not cover,
 was built and tested: 125,854 nodes.
 
-**Status.** §§1-3: a written argument (by one worker; no referee yet), resting on the joining rule of
+**Status.** §§1-3: a written argument (by one worker; [referee A](../../tools/meet/referee/long_arms_14_A.md): stands, with one repair to §3, made here), resting on the joining rule of
 [page eight](../../notes/proofs/long_arms_8_B_29dec.md) and the three-piece stretch of
 [page twelve](LONG_ARMS_12.md), and on the same rough model; the step to real node counts is not written. §4:
 Observation. §5: one certificate.
@@ -90,8 +90,8 @@ stretch R (length w), S's other piece. Join A's top to u, u to R's bottom, and u
 
 The root of N is at z = z_B + t + w, so this row gives **every z in [12 w, |B| − S − 7 w]**.
 
-**B first, S above** (page eight's join). z = z_B + w with z_B ∈ U₀, S free at q = |B| + w − z ∈ [1.4 w, S − 1.4 w]:
-**[|B| − S + 2.4 w, |B| − 8.6 w]**.
+**B first, S above** (page eight's join). z = z_B + w with z_B ∈ U₀, S free at q = |B| + 2 w − z ∈ [1.4 w, S − 1.4 w]:
+**[|B| − S + 3.4 w, |B| − 8.6 w]**.
 
 **S first, B below** (page eight's join). S has its root on top at t ∈ [1.4 w, S − 1.4 w] (§1, σ = 0) and
 z = |B| + w + t. B's root is set free at q = |B| − t inside its parent stretch, so B is taken with its root just above

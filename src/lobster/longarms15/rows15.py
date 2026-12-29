@@ -63,7 +63,7 @@ class N:
         if Bz:
             Z = n.inside(Bz, ride.stretch(S, t))
             if Z and ride.rootpos(Z) == z: return 'inside'
-        if m <= B + w - z <= S - m:                                # B first, S above
+        if m <= B + 2*w - z <= S - m:                              # B first, S above (q = |B| + 2w - z)
             Bz = n.bee(z - w, 0)
             if Bz:
                 Z = done(ride.join(Bz, ride.whole(S), w, True), n.m, None)
