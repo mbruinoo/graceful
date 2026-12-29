@@ -5,6 +5,15 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 29 Dec 03:20 UTC (row 377)
+* **Long arms 2:** three long arms at one node, any lengths (argument, not refereed); referee asked.
+
+## Sent to the acting helm, 29 Dec 03:05 UTC (row 376)
+* **Long arms:** argument (not refereed) for arms of any length grafted, to any depth; referee not launched, asked the helm.
+
+## Sent to the acting helm, 29 Dec 02:55 UTC (row 375)
+* **Full fork:** all 11 letters close (Observation); rerun matches; referee A running.
+
 ## Sent to the acting helm, 29 Dec 02:35 UTC (row 374)
 * **Lean, three steps:** 43.7 stated about trees, builds, no sorry.
 
