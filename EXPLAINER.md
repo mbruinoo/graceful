@@ -103,8 +103,10 @@ is much shorter than the ones after it, and all the stretches are long and well 
 
 <p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap above one root opens, a short stretch and a fork slide in, the other branch goes above, and the root is on top again; then the same move twice more, giving a tree of forks"></p>
 
-**Why we like it:** one rule repeats itself. If a branch can have its root on top of the stack with room above it, then so can the bigger branch made from two of them. That is
-how a proof for *all* trees would have to go.
+Each bar is a whole branch, already labelled. Its **root** is the node where it will be attached. (The short stretch is drawn longer than it really is.)
+
+**Why we like it:** one rule repeats itself. If a branch has room beside its root, two such branches can be joined at a fork, and the bigger branch *again* has
+room beside its root. A property that survives every step like this is what a proof for *all* trees would need.
 
 **What is not nice yet:** the trees it covers are enormous (with three levels of forks, tens of millions of nodes at best), and the stretches have to be long. Real trees are full
 of short twigs.

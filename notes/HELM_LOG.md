@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 29 Dec, 17:52 UTC: **First two GIFs looked at** (15 frames each). `08_stack` good, the labelled tree to come back at the end; `10_newest` to be made easier to enter (bar explained, "room beside the root" in place of "on top", larger tree). Go-ahead for the other five.
 * 29 Dec, 17:55 UTC: **Referee A on page twelve (nearly equal branches): stands**, no gap; 0 failures in about 82,600 root places, four controls fail as they must. Rough labellings only, so reader B is briefed to build whole trees. Row to be booked by the deputy.
 * 29 Dec, 17:50 UTC: **Reader B on short start and ends: own check passed**; sections 2 to 7 read by me by hand, no gap found, programs not rerun by me. Two statements there are sharper than what referee A read (6 letters in place of 8; end junctions with no condition on their arms, 75 nodes): one small referee for those two, then one README edit for the whole page. No status set yet.
 * 29 Dec, 18:00 UTC: **EXPLAINER.md rewritten** at the author's request (GTC to the newest result, for a sophomore; the page of 8 Dec is in `notes/explainer_8dec.md`), first with GIFs we had. Seven new GIFs briefed (Sonnet). The UI session was not woken: a long context on the scarcer model; its style is in its scripts. Upkeep every few days: rule in CLAUDE.md.
