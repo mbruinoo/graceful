@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 07:10 UTC (row 396)
+
+* Short start (`src/lobster/LONG_ARMS_SHORT.md`): an argument, not refereed. Three arms, each mixed with 26+ nodes, one still so after 8 letters; "long arm" is no longer needed. My rerun matches (608 rows, 1,624 trees). A fresh Sonnet referee is being launched, as you ordered.
+
 ## 29 Dec 07:05 UTC (row 395)
 
 * End junctions without a heavy stretch (`src/lobster/LONG_ARMS_4_ENDS.md`): an argument, not refereed. One arm of 160 or more nodes, not beginning 0 0, replaces the heavy stretch; the other arm may be equal. My rerun matches (1,840 whole trees). Needs a fresh reader.
