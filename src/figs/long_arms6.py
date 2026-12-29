@@ -14,13 +14,13 @@ def edge(p,q,col,free=None):
     ax.plot([(p+q)/2]*2,[.0,.2],color=col,lw=.8,ls=':')
 # P: block A (holds P's root on its top) and the rest of P ; then u, R inserted above A ; F on top
 box(0,3,'#1f6fd0','A: top block of child P'); box(3,4,'#c0392b','R: parent stretch')
-box(4,6.6,'#7fb0ea','rest of P'); box(6.6,10,'#e8801a','child F (its whole line)')
+box(4,5.6,'#7fb0ea','rest of P'); box(5.6,10,'#e8801a','child F (its whole line)')
 ax.plot(3,0,'s',ms=12,color='black',zorder=5); ax.text(3,-.55,'u (junction)',ha='center',fontsize=10)
 edge(3,3,'black'); edge(3,3,'black')
-edge(3,2*6.6-3,'#c0392b',free=2*6.6-3)            # u - F
-ax.text(8.6,1.2,"u to F's root: F's end is free (hollow),\n mirror image of u in the line P | F",fontsize=9,color='#c0392b')
+edge(3,2*5.6-3,'#c0392b',free=2*5.6-3)            # u - F
+ax.text(7.6,1.25,"u to F's root: F's end is free (hollow),\n mirror image of u in the line P | F",fontsize=9,color='#c0392b')
 p,m=1.2,4                                          # an old edge of P across the new gap: free end absorbs R
-edge(2*m-5.2,5.2,'#1f6fd0',free=2*m-5.2)
+edge(2*m-5.3,5.3,'#1f6fd0',free=2*m-5.3)
 ax.text(.1,1.2,'an old edge of P across the gap:\nit has a free end, which moves by at most |R|',fontsize=9,color='#1f6fd0')
 ax.plot([4,4],[-.2,1.5],color='gray',lw=1,ls='--'); ax.text(4.05,1.42,"gap above R: the new root's gap",fontsize=9,color='gray')
 ax.set_xlim(-.2,10.2); ax.set_ylim(-.7,1.65); ax.axis('off'); ax.set_title('one rule joins two children at a junction',fontsize=12)
