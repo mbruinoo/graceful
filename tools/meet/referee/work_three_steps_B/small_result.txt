@@ -1,0 +1,9 @@
+words 2327936, different trees 366268
+none: eecae (10 nodes)
+none: ebee (7 nodes)
+none: ebebebee (15 nodes)
+none: ebae (8 nodes)
+none: ebcae (12 nodes)
+none: ecae (9 nodes)
+none: acae (10 nodes)
+trees without an alpha-labelling: 7
