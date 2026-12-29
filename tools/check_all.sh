@@ -269,8 +269,8 @@ full && check s43-10b "§43.10 second theorem: run2.sh, all parts (rough, contro
   "places with no row 1495 of 7975; trees with such a place 40 of 40" \
   "places with no row 448 of [0-9]+; trees with such a place 40 of 40" \
   "places with no row 1046 of [0-9]+; trees with such a place 40 of 40" \
-  "=3:^real H=1 seed=[1-3] noD=[A-Za-z]+: 8 whole trees right \(largest [0-9]+ nodes\), 0 wrong labellings" \
-  "^real H=1 seed=1 noD=[A-Za-z]+: 1 whole trees right \(largest [0-9]+ nodes\), 3 wrong labellings" \
+  "=3:^real2 H=1 seed=[1-3] noD=[A-Za-z]+: 8 whole trees right \(largest [0-9]+ nodes\), 0 wrong labellings" \
+  "^real2 H=1 seed=1 noD=[A-Za-z]+: 1 whole trees right \(largest [0-9]+ nodes\), 3 wrong labellings" \
   "^real2 H=2 seed=2 noD=[A-Za-z]+: 1 whole trees right \(largest 240357 nodes\), 0 wrong labellings" "!Traceback"
 
 [ "$MODE" = list ] && exit 0
