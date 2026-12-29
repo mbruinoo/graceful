@@ -85,6 +85,9 @@ adding to |N| (junctions have length 0), and gives **each boundary its own cut e
 boundary is **exactly halfway** between the edge's two points. A junction's point is its position; a pinned end's point
 is a rim of its block; a free end's point is inside its block. The root of N is on no cut edge of N.
 
+From here to the end of §2, and in §7, |N|, S and B are **lengths** (a junction counts 0; in nodes it counts 1). The two counts
+differ by less than 2^H, and by condition 4 every w is at least 1520·2^H, so every inequality used below has room for it.
+
 "**N with root on top at t**" means: the root is at the top rim of its block, at position t, and
 
 * (a) every cut edge that crosses the boundary just above the root's block has a free end;
@@ -203,7 +206,7 @@ bottom and top of every block.
 **Stacking.** Label each block alone by an α-labelling, and move its places of each colour up by the number of nodes of
 that colour in the blocks below. A block with N nodes below it and n nodes then uses exactly the edge sums
 N, …, N + n − 2 (none if n = 1), and the places of each colour fill 0, 1, 2, …. The sums of {0, …, n_T − 2} not used
-are, once each, M − 1 for the K − 1 boundaries. **So T gets an α-labelling exactly when the cut edge of every boundary has
+are, once each, M − 1 for the K − 1 boundaries. **So T gets an α-labelling if the cut edge of every boundary has
 sum M − 1.**
 
 **The sum condition.** Take a node on place p of its colour in a block with N nodes below, and let D = (colour 0 nodes

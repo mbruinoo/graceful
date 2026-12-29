@@ -6895,7 +6895,9 @@ Proof: [`long_arms_B_29dec.md`](notes/proofs/long_arms_B_29dec.md) (reader B; ow
 ### 43.10 Balanced junctions, to any depth
 
 **Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node, built by joining long lobster
-stretches three at a time, the joins stacked to **any height** H. Let ℓ be the fewest nodes on an end stretch. Suppose:
+stretches three at a time, the joins stacked to **any height** H. At each junction two branches hang below one *parent stretch*; the
+parent stretch of the top junction has its other end free. The other stretches with a free end are the *end stretches*; let ℓ be the
+fewest nodes on one of them (the top parent stretch is not counted). Suppose:
 
 1. the two branches below each junction are comparable: the bigger has at most 2.9 times the nodes of the smaller;
 2. the stretch above a junction (its parent stretch) is short: at most ℓ/(100·8^H) nodes, and at least 8 times as many as the
@@ -6927,18 +6929,20 @@ holes of one order are filled by another.
 about 10^11 in the first theorem. In the second the smallest trees still grow with H, more slowly. No attempt was made to
 lower this.
 
-**Open.** Nearly equal branches without the 8^H ([`LONG_ARMS_11.md`](src/lobster/LONG_ARMS_11.md): an Observation for part of them). Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
+**Open.** A top junction with three large branches (here one of its three stretches is short; for a single junction see 43.9). Nearly
+equal branches without the 8^H ([`LONG_ARMS_11.md`](src/lobster/LONG_ARMS_11.md): an Observation for part of them). Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
 **Method and prior work.** Kotzig's joining rule (1973), with edges that skip pieces; Statement D (43.4) labels the pieces.
 Known trees with many long arms and an α-labelling have arms that match in size (Barrientos and Minion 2016; Barrientos 2025).
 
 Proof: [`long_arms_8_B_29dec.md`](notes/proofs/long_arms_8_B_29dec.md) (reader B; own check passed); first written in
-[`LONG_ARMS_8.md`](src/lobster/LONG_ARMS_8.md); referee [`long_arms_7_A.md`](tools/meet/referee/long_arms_7_A.md), Verdict 1.
+[`LONG_ARMS_8.md`](src/lobster/LONG_ARMS_8.md); referee [`long_arms_7_A.md`](tools/meet/referee/long_arms_7_A.md), Verdict 1, and a
+further reading of both theorems, told to break them, that found no gap: [`long_arms_8_C.md`](tools/meet/referee/long_arms_8_C.md).
 By hand: everything except Statement D. Checks: the rule and the rounding at the theorem's own sizes by two programs; whole trees
 only at smaller sizes than the theorem asks (heights 1 and 2, to 474,742 nodes). The second theorem is §7 of the same proof file;
 first written in [`LONG_ARMS_10.md`](src/lobster/LONG_ARMS_10.md), referee's Verdict 3. Commands:
-`sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 416.
+`sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 
