@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 29 Dec 06:33 UTC (row 391)
+* **Theorem 4:** reader B passed; ready for Proved.
+
 ## Sent to the acting helm, 29 Dec 05:58 UTC (row 390)
 * **Theorem 4:** referee A stands with repairs; corollary struck; reader B launched.
 
