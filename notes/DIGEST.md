@@ -5,6 +5,15 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 17:40 UTC (row 420)
+
+* Page twelve (argument, unrefereed): two equal end stretches now join; an end stretch cut in three has no hole. Part B (long parent stretches) stays open. Referee A launched.
+
+## 29 Dec 16:47 UTC (row 419)
+
+* check_all for §43.6 to §43.10: all passed from a clean clone (one entry first had two mistyped wanted lines, fixed; no value changed).
+* Launched your three units (what stops 43.10; page twelve; reader B short start).
+
 ## 29 Dec 10:58 UTC (row 418)
 
 * **§43.10 deciding read: both theorems stand**, no gap. Three wording repairs for you (README first sentence; the two uses of |N|; 'exactly when' to 'if'). check_all still running.

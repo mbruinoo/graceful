@@ -1,7 +1,9 @@
 # Files to deposit with the note
 
 The nine files of §8 of [the note](note.md). They are in the private scratch store; with a copy of them a reader
-needs no store access. Nothing has been uploaded anywhere: where to deposit them is the author's decision.
+needs no store access. **Four of them are in this repository since 29 Dec 2026** ([`data/`](data/README.md)): the two `deg3/` files and
+the two `lob_tails_refA_blocks` files, the four that no check remakes. The author chose this for now; a deposit with a DOI (Zenodo) is
+planned for publication, or sooner if the files make the repository slow or costly.
 
 **Use.** Keep the two folder names (`deg3/`, `lobster/`) under one folder, say `DATA`, and give its absolute path:
 

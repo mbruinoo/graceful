@@ -298,7 +298,7 @@ A reader must trust the following programs. Each check verifies every labelling 
 
 **All checks at once.** `tools/check_all.sh quick` (reduced sizes, under 10 minutes on 4 cores) or `tools/check_all.sh full`; results of a run are in [CHECKS.md](CHECKS.md).
 
-**What cannot be rerun from the repository alone.** Five checks (Theorem 4 in both forms, the long tails, Theorem 5 in both forms) first fetch files from a private store (`SCRATCH_URL`) and stop at once without it; with `SCRATCH_DIR` set they read a local copy of the files instead. These files must be deposited with the note ([sizes and checksums](DEPOSIT.md)):
+**What cannot be rerun from the repository alone.** Five checks (Theorem 4 in both forms, the long tails, Theorem 5 in both forms) first fetch files from a private store (`SCRATCH_URL`) and stop at once without it; with `SCRATCH_DIR` set they read a local copy of the files instead. The four that no check remakes are in the repository, in [`data/`](data/README.md): with them Theorem 4 for letters 0123 can be rerun from the repository alone. All nine must be deposited with the note ([sizes and checksums](DEPOSIT.md)):
 
 | File in the store | Needed for | Can it be made again from the repository? |
 |---|---|---|
