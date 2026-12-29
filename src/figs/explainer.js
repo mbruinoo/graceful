@@ -174,9 +174,9 @@ async function stack08() {
 // midpoint on the gap at t. Joining: the fork node at t, the short stretch [t, t + w], the rest of P moved up by w,
 // the other branch F above; the edge to F's root has its midpoint on the line between P and F.
 async function newest10() {
-  const H = 700, X0 = 40, WIDE = 920, Y = 355, BAR = 30;
+  const SHRINK = 1.1, H = 700, X0 = 40, WIDE = 920, Y = 355, BAR = 30;
   // the three joins, in line units. A branch: len, t (its root), arc = half-width of the cut edge at its gap, inner arcs
-  const w = L => 0.08 * L;
+  const w = L => 0.14 * L;                      // the short stretch (drawn longer than it may be, to be seen)
   const make = (len, t) => ({ len, t, arcs: [[t, 0.3 * Math.min(t, len - t) + 0.12 * len]], h: 0 });
   const join = (P, F) => {
     const r = w(Math.min(P.len, F.len)), t = P.t, edge = P.len + r, x = edge - t;     // F's root: the mirror image of the fork
@@ -198,6 +198,7 @@ async function newest10() {
   const root = (x, op = 1) => dot([x, Y], 13, INK, INK) + (op > 0 ? text(x, Y + 72, "root", 30, { op }) + line([x, Y + 18], [x, Y + 44], INK, 2, op) : "");
   const sArc = (x, s, [m, hw], col, op = 1, sw = 4) => arc([x + (m - hw) * s, Y], [x + (m + hw) * s, Y], 1, 0.62, col, sw, op)
     + dot([x + (m - hw) * s, Y], 6, col, col, 1) .replace("/>", ` opacity="${f1(op)}"/>`) + dot([x + (m + hw) * s, Y], 6, col, col, 1).replace("/>", ` opacity="${f1(op)}"/>`);
+  const fork = (x, y, op = 1) => `<path d="M${f1(x)} ${f1(y - 14)}l14 14l-14 14l-14 -14z" fill="${INK}" opacity="${f1(op)}"/>`;
   const thin = h => Math.max(1.8, 4 - h);
 
   // one join, at time u (seconds) within it; speed up later rounds by k
@@ -205,7 +206,6 @@ async function newest10() {
     const [P, F, C] = JOINS[j], r = C.r, s = WIDE / C.len, x = C.x;
     const open = ease((u - 1.2) / 1.0), slide = ease((u - 2.7) / 1.0), over = ease((u - 4.2) / 1.0), join_ = ease((u - 5.3) / 0.7), top = ease((u - 6.4) / 0.5);
     const Fx = X0 + (P.len + r) * s;                                 // where F lands
-    const fx = mix(Fx, Fx, over), fy = mix(-150, 0, over);
     let h = "", a = "";
     // P: the block with the root, then the rest (which moves up by r)
     h += bar(X0, P.t, s, BLUE) + rect(X0 + (P.t + r * open) * s, Y, (P.len - P.t) * s, BAR, "#90b4de");
@@ -216,14 +216,11 @@ async function newest10() {
     for (const [m, hw] of P.arcs) { const nm = m === P.t ? m + r * open : m < P.t ? m : m + r * open; a += sArc(X0, s, [nm, hw], BLUE, 1, thin(P.h)); }
     // the short stretch and the fork slide in from above
     const rise = 1 - slide, ry = -150 * rise, ap = ease((u - 2.5) / 0.3);
-    if (ap > 0) h += rect(gx, Y + ry, r * s, BAR, ORANGE, { op: ap }) + rect(gx - 7, Y + ry - 6, 14, BAR + 12, INK, { op: ap });
+    if (ap > 0) h += rect(gx, Y + ry, r * s, BAR, ORANGE, { op: ap }) + fork(gx, Y + ry + BAR / 2, ap);
     // the other branch above
-    const fop = 1, waiting = 1 - over;
-    const wx = mix(Math.min(Fx + 40, X0 + WIDE - F.len * s), Fx, over), wy = -170 * waiting;
-    let other = bar(wx, F.len, s, GREEN) .replace(`y="${Y}"`, `y="${f1(Y + wy)}"`);
-    let oa = F.arcs.map(([m, hw]) => `<g transform="translate(0,${f1(wy)})">${sArc(wx, s, [m, hw], GREEN, fop, thin(F.h))}</g>`).join("");
-    const appear = ease((u - 0.1) / 0.4);
-    h += `<g opacity="${f1(appear * (u < 3.9 ? 1 - 0.0 : 1))}">${other}</g>`; a += `<g opacity="${f1(appear)}">${oa}</g>`;
+    const wx = mix(Math.min(Fx + 40, X0 + WIDE - F.len * s), Fx, over), wy = -170 * (1 - over), appear = ease((u - 0.1) / 0.4);
+    h += `<g opacity="${f1(appear)}">${rect(wx, Y + wy, F.len * s, BAR, GREEN)}</g>`;
+    a += `<g opacity="${f1(appear)}" transform="translate(0,${f1(wy)})">${F.arcs.map(z => sArc(wx, s, z, GREEN, 1, thin(F.h))).join("")}</g>`;
     // the new edge: from the fork to the other branch's root, halfway across the line between the two
     const edge = P.len + r;
     if (u >= 5.3) { a += line([X0 + edge * s, Y - 14], [X0 + edge * s, Y + BAR + 8], INK, 2, join_);
@@ -234,17 +231,17 @@ async function newest10() {
     else a += root(rootX, top);
     // F's own root: at the spot the new edge needs
     a += dot([wx + mix(F.t, x, over) * s, Y + wy], 9, "#fff", INK, 3).replace("/>", ` opacity="${f1(appear)}"/>`);
-    if (top > 0 && open >= 1) h += rect(X0 + (P.t + r) * s - 3, Y - 62, 14, 58, YEL, { op: ease((u - 7) / 0.4) });
+    if (u > 6.6) h += rect(X0 + (P.t + r) * s, Y - 4, 30, BAR + 8, YEL, { op: ease((u - 6.6) / 0.4) });      // room above the new root
     return h + a;
   };
 
   // the finished branch shrinks to the size it has as the first branch of the next join
   const shrink = (j, u) => {
     const C = JOINS[j][2], nextC = JOINS[j + 1][2];
-    const s0 = WIDE / C.len, s1 = WIDE / nextC.len, k = ease(u / 1.3), s = mix(s0, s1, k);
+    const s0 = WIDE / C.len, s1 = WIDE / nextC.len, k = ease(u / SHRINK), s = mix(s0, s1, k);
     const [P, F] = JOINS[j];
     let h = "", a = "";
-    const low = C.t, turn = ease((u - 0.3) / 0.8);
+    const turn = ease((u - 0.3) / 0.8);
     // fade the three colours into the two tones of a single branch
     h += bar(X0, P.t, s, BLUE) + rect(X0 + P.t * s, Y, C.r * s, BAR, ORANGE) + rect(X0 + C.t * s, Y, (P.len - P.t) * s, BAR, "#90b4de")
        + rect(X0 + (P.len + C.r) * s, Y, F.len * s, BAR, GREEN);
@@ -253,28 +250,29 @@ async function newest10() {
     const f0 = F.arcs.map(([m, hw]) => [P.len + C.r + m, hw, GREEN]);
     for (const [m, hw, col] of t0.concat(f0, [[P.len + C.r, C.x, INK]])) { a += sArc(X0, s, [m, hw], col, 1 - turn, thin(C.h)); a += sArc(X0, s, [m, hw], BLUE, turn, thin(C.h)); }
     a += root(X0 + C.t * s, 1);
+    h += rect(X0 + C.t * s, Y - 4, 30, BAR + 8, YEL, { op: 1 - ease(u / 0.5) });
     return h + a;
   };
 
   // ---- the tree, small, under the line: the root on top ----
   const COL = { P: BLUE, F: GREEN, R: ORANGE };
   const treeOf = (h, cx, y, wid, col) => {          // a fork tree of height h hanging from (cx, y)
-    const step = 38, sw = 6;
+    const step = 38, sw = 6, down = 40;
     if (!h) return line([cx, y], [cx, y + step], col, sw);
-    const fy = y + step * 0.6;
+    const fy = y + down;
     let s = line([cx, y], [cx, fy], col, sw);
     for (const d of [-1, 1]) { const x = cx + d * wid / 4; s += line([cx, fy], [x, fy + 14], col, sw) + treeOf(h - 1, x, fy + 14, wid / 2, col); }
     return s + dot([cx, fy], 6, INK, INK, 1);
   };
   const tree = (j, u) => {                          // join j: two trees of height j get a short stretch and a fork
-    const over = ease((u - 4.2) / 1.0), top = 490;
+    const top = 480;
     const wid = [150, 300, 600][j], gap = mix([260, 340, 420][j], wid / 2, ease((u - 2.7) / 1.0));
-    const fork = ease((u - 5.3) / 0.7), dy = 38 * 0.6 + 14;
+    const join_ = ease((u - 5.3) / 0.7), dy = 40 + 14;
     const L = treeOf(j, W / 2 - gap / 2, top + dy, wid / 2 + 0, BLUE), R = treeOf(j, W / 2 + gap / 2, top + dy, wid / 2, GREEN);
     let h = L + `<g opacity="${f1(ease((u - 0.1) / 0.4))}">${R}</g>`;
     h += dot([W / 2 - gap / 2, top + dy], 9, INK, INK) + dot([W / 2 + gap / 2, top + dy], 9, "#fff", INK, 3);
-    const a = ease((u - 2.7) / 1.0), b = fork;
-    const fy = top + 38 * 0.6;
+    const a = ease((u - 2.7) / 1.0), b = join_;
+    const fy = top + 40;
     if (a > 0) h += line([W / 2, top], [W / 2, fy], ORANGE, 6, a) + line([W / 2, fy], [W / 2 - gap / 2, top + dy], INK, 4, a) + dot([W / 2, fy], 7, INK, INK, 1).replace("/>", ` opacity="${f1(a)}"/>`);
     if (b > 0) h += line([W / 2, fy], [W / 2 + gap / 2, top + dy], INK, 4, b);
     if (a >= 1) h += dot([W / 2, top], 9, INK, INK);
@@ -282,8 +280,8 @@ async function newest10() {
   };
   // while the line shrinks, the tree just built moves to the left, ready to be the first branch of the next join
   const treeShrink = (j, u) => {
-    const k = ease(u / 1.3), wid = [150, 300, 600][j], next = [260, 340, 420][j + 1];
-    const x0 = mix(W / 2, W / 2 - next / 2, k), top = mix(490, 490 + 38 * 0.6 + 14, k), dy = 38 * 0.6 + 14, fy = top + 38 * 0.6;
+    const k = ease(u / SHRINK), wid = [150, 300, 600][j], next = [260, 340, 420][j + 1];
+    const x0 = mix(W / 2, W / 2 - next / 2, k), top = mix(480, 480 + 40 + 14, k), dy = 40 + 14, fy = top + 40;
     let h = line([x0, top], [x0, fy], k < 0.5 ? ORANGE : BLUE, 6);
     for (const [d, col] of [[-1, BLUE], [1, GREEN]]) { const x = x0 + d * wid / 4, c = k < 0.5 ? col : BLUE;
       h += line([x0, fy], [x, top + dy], k < 0.5 ? INK : BLUE, 4) + treeOf(j, x, top + dy, wid / 2, c); }
@@ -291,13 +289,13 @@ async function newest10() {
   };
 
   // ---- times: the first join slowly, the next two faster ----
-  const D = [8.6, 7.8, 7.8], K = [1, 1.6, 2.2];     // K: how much faster
-  const SH = 1.3;
+  const K = [1, 1.65, 2.3], U = 7.4;                  // K: how much faster; U: the length of one join at speed 1
+  const SH = SHRINK;
   const T = [], seg = [];
   let at = 0;
-  for (let j = 0; j < 3; j++) { const len = j === 0 ? 8.2 : 8.0 / K[j]; seg.push(["join", j, at, len, j === 0 ? 1 : K[j]]); at += len; if (j < 2) { seg.push(["shrink", j, at, SH, 1]); at += SH; } }
-  const dur = at + 3;
-  const s1 = seg[2][2], s2 = seg[4][2];
+  for (let j = 0; j < 3; j++) { const len = U / K[j]; seg.push(["join", j, at, len, K[j]]); at += len; if (j < 2) { seg.push(["shrink", j, at, SH, 1]); at += SH; } }
+  const dur = at + 2.5;
+  const s2 = seg[4][2];
   const CAP = [[0, "Two branches. The first has its root on top."], [1.2, "The gap above the root opens."], [2.5, "A short stretch and a fork slide in."],
     [4.2, "The other branch goes above."], [5.3, "One new edge joins it to the fork."], [6.5, "The root is on top again, with room above."],
     [seg[1][2], "So the new branch can do the same."], [s2, "And again."], [seg[4][2] + seg[4][3] - 0.3, "One rule: as many forks as you like."]];
@@ -305,7 +303,7 @@ async function newest10() {
     let i = 0; while (i + 1 < seg.length && t >= seg[i + 1][2]) i++;
     const [kind, j, t0, len, k] = seg[i];
     let h = caption(CAP, t);
-    if (kind === "join") { const u = Math.min((t - t0) * k, 8.2); h += scene(j, u) + tree(j, u); }
+    if (kind === "join") { const u = Math.min((t - t0) * k, U); h += scene(j, u) + tree(j, u); }
     else h += shrink(j, t - t0) + treeShrink(j, t - t0);
     return h;
   };

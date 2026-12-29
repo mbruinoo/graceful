@@ -1,7 +1,7 @@
 # The Graceful Tree Conjecture, in moving pictures
 
-*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; pictures 4 and 10 are
-stills for now, and 6 and 7 have no picture yet.*
+*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; picture 4 is a
+still for now, and 6 and 7 have no picture yet.*
 
 **In one line:** a number puzzle about trees has been open since 1967. It is easy for small trees, and nobody knows a rule for all of them. This
 notebook draws the puzzle on a line, cuts trees into pieces, and shows how to put labelled pieces back together for larger and larger kinds of trees.
@@ -101,7 +101,7 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size, the stretch leading into each fork
 is much shorter than the ones after it, and all the stretches are long and well mixed, the tree is graceful. **Proved.**
 
-<p align="center"><img src="figures/long_arms6_rule.png" width="640" alt="The rule that joins two branches at a fork, and the four choices that cover every position"></p>
+<p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap above one root opens, a short stretch and a fork slide in, the other branch goes above, and the root is on top again; then the same move twice more, giving a tree of forks"></p>
 
 **Why we like it:** one rule repeats itself. If a branch can have its root on top of the stack with room above it, then so can the bigger branch made from two of them. That is
 how a proof for *all* trees would have to go.
