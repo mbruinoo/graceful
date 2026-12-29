@@ -1,5 +1,7 @@
 # Three long arms of any lengths
 
+**Now Proved** (README §43.9): clean proof in [`long_arms_B_29dec.md`](../../notes/proofs/long_arms_B_29dec.md). Status lines below were written before.
+
 **Found.** Join three long lobster stretches at one node. The tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling),
 so it is graceful, **whatever the three lengths are**, as long as each arm is *long* in the sense of [Words](#words) (a condition on its letters, not only on its length). One of the three can be replaced by any tree whose joining node
 can take [depths](#words) 0, 1 and 4, of any size. So the condition "the next stretch has 18 more nodes than the arm" of
