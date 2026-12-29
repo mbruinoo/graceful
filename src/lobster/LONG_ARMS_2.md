@@ -1,11 +1,11 @@
 # Three long arms of any lengths
 
 **Found.** Join three long lobster stretches at one node. The tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling),
-so it is graceful, **whatever the three lengths are**. One of the three can be replaced by any tree whose joining node
+so it is graceful, **whatever the three lengths are**, as long as each arm is *long* in the sense of [Words](#words) (a condition on its letters, not only on its length). One of the three can be replaced by any tree whose joining node
 can take [depths](#words) 0, 1 and 4, of any size. So the condition "the next stretch has 18 more nodes than the arm" of
 [`LONG_ARMS.md`](LONG_ARMS.md) is not needed at one meeting node, and at many deeper ones.
 
-**Status: an argument, not refereed** (29 Dec 2026). It uses Statement D (README §43.4, **Proved**, computer-assisted)
+**Status: an argument; referee A: stands with wording repairs** ([report](../../tools/meet/referee/long_arms_2_onA.md), 29 Dec 2026), no reader B. It uses Statement D (README §43.4, **Proved**, computer-assisted)
 and four of the small labellings of [`utable.txt`](longarms/utable.txt).
 
 ![the two block orders](../../figures/long_arms2_orders.png)
@@ -17,10 +17,10 @@ and four of the small labellings of [`utable.txt`](longarms/utable.txt).
 | Handle | Plain meaning | Small example |
 |---|---|---|
 | stretch, letter | a lobster written along its spine: 0 = bare spine node (1 node), 1 = leaf (2 nodes), 2 = leg of 2 nodes (3), 3 = a node carrying two leaves (4); no three 0s in a row | 3 1 0: 7 nodes |
-| mixed | as in LONG_ARMS.md: the middle letters are not all 1s and 3s, and not 0 and 2 in turn | 1 1 2 1 |
+| mixed | as in LONG_ARMS.md: the middle letters (from the sixth to the fifth from the end) are not all 1s and 3s, and not 0 and 2 in turn; a mixed stretch has no three 0s in a row | 1 1 2 1 as middle letters |
 | meeting node u | a node with three neighbours, where three parts meet | a star with three legs has one |
 | arm | a stretch hanging at u, read from u outwards | |
-| long arm | can be cut into a **start** (an even number of letters, at least 12, at least 25 nodes, mixed also with a 0 in front) and a **rest** (at least 32 nodes, mixed) | about 60 nodes or more |
+| long arm | can be cut into a **start** (an even number of letters, at least 12, at least 25 nodes, still a mixed stretch with a 0 put in front, so it does not begin 0 0) and a **rest** (at least 32 nodes, mixed) | any arm of 96 or more nodes that does not begin 0 0 and has no three letters in a row all 1/3 or 0 and 2 in turn. A run of 1s with a single 2 in it is not long at any length |
 | r(Z), o(Z) | colour the tree in two colours; r(Z) = nodes of the part Z with the colour of its node next to u, o(Z) = the others | arm "1": r = 1, o = 1 |
 | place, depth | position counted on the own colour from the bottom; depth = (size of that colour) − 1 − place | |
 | class P | trees with a chosen node that some α-labelling puts on depth e, for e = 0, 1, 4 | every mixed stretch of 32 or more nodes, at an end; every tree of LONG_ARMS.md |
@@ -37,17 +37,18 @@ stretch of at least 32 nodes with **o(X) ≤ r(Y) + 3**. Join u to the first nod
 of R can be given **every** place from 0 to K = (nodes of R on its colour) − 6, and so every such depth. So the tree is
 in class P.
 
-So a tree with two meeting nodes and four long arms has an α-labelling if, on one of its two sides, the two arms satisfy
+So a tree with two meeting nodes, a mixed stretch of at least 32 nodes between them and four long arms has an α-labelling if, on one of its two sides, the two arms satisfy
 o(X) ≤ r(Y) + 3 in one of the two orders; or (LONG_ARMS.md, then Theorem 1) if the middle stretch has 18 more nodes
 than one of the arms. What is left: both sides heavy on the far colour **and** a short middle.
 
-**Theorem 3 (meetings inside meetings).** Call a tree of class M a stretch, or a tree built by the join of Theorem 2
-from X, Y in M and a stretch R, where X's top stretch is a long arm, and, with t = o(X) − 4 and d = r(Y) − 1 − t,
+**Theorem 3 (meetings inside meetings).** Call a tree of class M a mixed stretch of at least 32 nodes, or a tree built by the
+join of Theorem 2 from X, Y in M and a mixed stretch R of at least 32 nodes, where X's top stretch (read from X's root)
+is a long arm, and, with t = o(X) − 4 and d = r(Y) − 1 − t,
 we have t ≥ 0, d ≥ 0, and (t ≤ K_Y or d ≤ K_Y). Here K_Y is the K of Y's top stretch (no limit if Y is a single
 stretch). Every tree of M built by a join has an α-labelling with its root on every place 0..K.
 
 For a balanced binary shape the condition reads: Y's colours and X's colours nearly match, o(X) − 3 ≤ r(Y), and the
-two differ by at most about a third of Y's top stretch. In the random test with balanced letters, 60 of the pairs
+two differ by at most about half of Y's top stretch. In the random test with balanced letters, 60 of the pairs
 tried were refused and 1,506 joins were labelled.
 
 ## 2. Proof
@@ -128,7 +129,7 @@ when
 * **the branches are too unlike:** r(Y) − o(X) is more than K_Y and the other order fails too.
 
 Not found: a tree that has no labelling. Nothing here says these trees are not graceful. Also not covered, as before:
-stretches that are not mixed, short arms, bare legs, three bare spine nodes in a row. Not done: referee, reader B,
+stretches that are not mixed, short arms, arms that begin 0 0 in the role of X (the referee's report has a way), bare legs, three bare spine nodes in a row. Not done: reader B,
 Lean.
 
 ## 5. Prior work

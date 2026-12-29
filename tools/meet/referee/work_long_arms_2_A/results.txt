@@ -1,0 +1,25 @@
+==> t2_1.txt <==
+seed 1: 500 trees right, 105..4313 nodes {'00 start': 121, 'X not long': 303, ('I', 2): 101, ('I', 3): 21, ('I', 4): 171, ('I', 5): 10, ('I', 6): 2, ('II', 2): 86, ('II', 3): 9, ('II', 4): 92, ('II', 5): 6, ('II', 6): 2}
+
+==> t2_2.txt <==
+seed 2: 500 trees right, 103..6007 nodes {'00 start': 135, 'X not long': 311, ('I', 2): 133, ('I', 3): 19, ('I', 4): 161, ('I', 5): 13, ('I', 6): 1, ('II', 2): 68, ('II', 3): 11, ('II', 4): 84, ('II', 5): 9, ('II', 6): 1}
+
+==> t2_3.txt <==
+seed 3: 500 trees right, 98..4310 nodes {'00 start': 131, 'X not long': 316, ('I', 2): 132, ('I', 3): 22, ('I', 4): 158, ('I', 5): 8, ('I', 6): 1, ('II', 2): 67, ('II', 3): 10, ('II', 4): 93, ('II', 5): 8, ('II', 6): 1}
+
+==> t2_4.txt <==
+seed 4: 500 trees right, 105..6010 nodes {'00 start': 132, 'X not long': 328, ('I', 2): 125, ('I', 3): 22, ('I', 4): 147, ('I', 5): 18, ('II', 2): 71, ('II', 3): 10, ('II', 4): 98, ('II', 5): 9}
+
+==> t3_1.txt <==
+seed 1: 80 trees of class M right, up to 10503 nodes; heights {1: 30, 2: 24, 3: 16, 4: 10}; joins {'Y stretch': 125, 'Y by place': 67, 't = K_Y': 0, 'Y by depth': 21, 'd = K_Y': 1}
+
+==> t3_2.txt <==
+seed 2: 80 trees of class M right, up to 11149 nodes; heights {1: 21, 2: 30, 3: 19, 4: 9, 5: 1}; joins {'Y stretch': 129, 'Y by place': 85, 't = K_Y': 2, 'Y by depth': 17, 'd = K_Y': 0}
+
+==> t3_3.txt <==
+seed 3: 80 trees of class M right, up to 7188 nodes; heights {1: 14, 2: 33, 3: 21, 4: 9, 5: 3}; joins {'Y stretch': 138, 'Y by place': 93, 't = K_Y': 0, 'Y by depth': 23, 'd = K_Y': 0}
+
+==> t3_4.txt <==
+seed 4: 80 trees of class M right, up to 7986 nodes; heights {1: 25, 2: 23, 3: 22, 4: 10}; joins {'Y stretch': 135, 'Y by place': 80, 't = K_Y': 0, 'Y by depth': 25, 'd = K_Y': 0}
+Theorem 1 (page rule), unlike lengths: right 30 {'II': 18, 'I': 12}
+Theorem 2, every far place 0..K: 91 trees right
