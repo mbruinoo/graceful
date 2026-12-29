@@ -289,6 +289,11 @@ full && check s43-10d "§43.10 third theorem: one tree at the theorem's sizes, 5
   "D=$B/la12big sh notes/proofs/check_long_arms_12_B/run.sh big" \
   "^tree: 51087213 nodes" "^whole trees: 2 right, 0 wrong" "!Traceback" "!^FAIL"
 
+full && check s43-10e "§43.10 top junction: whole trees and controls (about 35 min, 4 cores)" - \
+  "sh notes/proofs/check_top_junction_B/run.sh $B/tj" \
+  "=23:control=None .*: right$" "=4:control=(nocolour|offbyone) .*: WRONG edge sums" \
+  "=2:control=nohalf .* rejected: not halfway" "!Traceback"
+
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"
 printf '%s\n' "${SUMMARY[@]}"
