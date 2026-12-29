@@ -34,7 +34,7 @@ With 5 nodes there are 3 trees, and you can solve them all on a napkin. Then the
 <p align="center"><img src="figures/explain/03_hard.gif" width="760" alt="All trees on 5 to 8 nodes, then the counts for 10, 20 and 35 nodes; then a numbered tree of 7 nodes gets one more leaf, and most of its numbers have to change"></p>
 
 Computers have checked every tree up to 35 nodes ([Fang, 2010](https://arxiv.org/abs/1003.3045)). No amount of checking settles *all* trees, and a solution
-for one tree does not tell you what to do with the next: add one leaf in the wrong place and every number may have to change. A proof needs a **rule**.
+for one tree does not tell you what to do with the next: in the picture, one new leaf forces at least 5 of the 7 old numbers to change. A proof needs a **rule**.
 
 ## 4. A kind of tree that has a rule: caterpillars
 
@@ -106,7 +106,7 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size, the stretch leading into each fork
 is much shorter than the ones after it, and all the stretches are long and well mixed, the tree is graceful. **Proved.**
 
-<p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap above one root opens, a short stretch and a fork slide in, the other branch goes above, and the root is on top again; then the same move twice more, giving a tree of forks"></p>
+<p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap beside one root opens, a short stretch and a fork slide in, the other branch goes on the end, and the new root has room beside it too; then the same move twice more, giving a tree of forks"></p>
 
 Each bar is a whole branch, already labelled. Its **root** is the node where it will be attached. (The short stretch is drawn longer than it really is.)
 
