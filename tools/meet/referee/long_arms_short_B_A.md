@@ -43,3 +43,19 @@ tested from the definition, against the tree built from the words.
 **Not checked.** Statement D itself. Whole trees with several junctions and a cut R (read by hand only; referee A's first
 report and reader B's run cover them). The labeller often fails on random long pieces; no request made by the trees
 above was left unlabelled.
+
+## Added paragraph of the brief (boundary cases, and a rerun of reader B's script)
+**Boundary cases** (`work_long_arms_short_A2/boundary.py`, own labeller and checker). All right, 0 wrong:
+- §4, smallest X: each c in {1, 4} with o(X) = r(Y) + c - 1 (order II) and o(X) = r(Y) + c (order I), 60 trees in
+  each of the four cases; 80 trees with equal arms X = Y (c = 4: 36, c = 1: 44). Smallest tree 87 nodes.
+- §7, three arms of 75 or 76 nodes: 200 trees, half with equal arms; both orders and both c occur, equal and unlike.
+
+**Reader B's `run.sh`, run once in a copy** (it rewrites its table files; its pieces use `lib.h`). The copy lacked a
+sibling notes file that `check.py` reads, so the §7 part (mode 4) stopped; I added the file and ran mode 4 again.
+Both tables came out identical, and every figure compared agrees with the §9 table: §4 1,200 right (88 to 1,381
+nodes, orders 723 and 477); §5 1,218 (98 to 293); §6 400 (99 to 2,441, Y by place 169, by depth 101); §7 1,000
+(226 to 23,362 nodes, 1,593 exempt junctions, 1,092 by order II with X under 85, 572 arms beginning 0 0); 20 of 20
+damaged labellings refused; with the edge aimed off, 17, 40 and 35 of 40 refused in modes 1, 2 and 4 (§9 claims
+refusal only for trees that use order II).
+
+**Verdicts unchanged: both statements stand.**
