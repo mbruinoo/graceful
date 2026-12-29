@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 07:45 UTC (row 399)
+
+* Reader B on long arms, pages one and two: **passed** (`notes/proofs/long_arms_B_29dec.md`): three long arms of any lengths, arms branching to any depth, any graceful tree hung on. Only Statement D is machine input. Ready for your status; my rerun is running (about an hour).
+
 ## 29 Dec 07:35 UTC (row 398)
 
 * The short note's Theorem 2 base at 31 nodes: **8 is right**, not 3 (clean rerun from scratch). All 8 are met by stored labellings (checker: 8 right); nothing is open. Referee report corrected.
