@@ -1,0 +1,124 @@
+# Guests: any small tree with an α-labelling can sit on a long stretch
+
+**Result (argument by hand from Statement D; one writer, not refereed; not yet Proved).** Take a long piece of lobster
+and let some spine nodes belong to other trees: **any** trees that have an α-labelling, joined at **any** of their
+nodes, of any degree. If enough ordinary spine stands between these *guests*, the whole tree has an α-labelling, with
+the two spine ends on chosen places. Guests of at most 10 nodes need 67 nodes of ordinary spine between them. The same
+argument carries the junction theorem of README §43.8 over to stretches with guests.
+
+![two guests on a stretch, and the order in which the pieces are stacked](../../figures/guests.png)
+
+*Example.* Take any tree on 10 nodes that has an α-labelling, say a star with 9 leaves. String five copies, hanging by
+any node, on a lobster spine with 67 or more nodes between neighbours and before and after. The tree has an α-labelling.
+
+## Words
+
+| word | meaning | example |
+|---|---|---|
+| letter | what an ordinary spine node carries: 0 nothing, 1 a leaf, 2 a leg of 2 nodes, 3 a node with two leaves | 2 1 1: 7 nodes |
+| run | consecutive ordinary spine nodes with what they carry; here always with no three 0s in a row, no 8 letters in a row that are all 1 or 3 or are 0 and 2 in turn ([mixed](../../README.md#438-spines-that-branch-any-number-of-times-one-heavy-stretch-at-each-junction)), and at least n₁ nodes | A0 in the picture |
+| guest X, its node u | a tree with an α-labelling, one of whose nodes is a spine node; u carries no letter | the orange trees |
+| M | the most nodes in a guest | 5 in the picture |
+| n₁ | max(67, 3M + 16); it is 67 for M ≤ 17 | |
+| [side](../../GLOSSARY.md#side), place, depth | colour the nodes in two colours, ends of an edge differing; places 0, 1, 2, … on a side; depth = (size of side) − 1 − place | |
+| π, δ | the place and the depth of u in the labelling of its guest, turned (place ↔ depth) if needed so that π ≤ δ | u on place 1 of 4: π = 1, δ = 2 |
+| tight pair | two guests next to each other on the stretch with δ > 4 for the first and π > 4 for the second | impossible if guests have at most 10 nodes |
+
+## The two inputs
+
+* **Statement D** (README §43.4, **Proved**, computer-assisted). A run of at least 67 nodes can be labelled with its two
+  spine ends on any two places, counted both from the bottom or both from the top, the smaller at most 4 and, if it is
+  0, the larger at least 5 (different places if on one side). Mixed runs of this size have no excluded pairs and are
+  not the two exceptions.
+* **Stacking** (Kotzig 1973, Lemma 5; **Classical**; proved in
+  [`long_arms_4_B_29dec.md`](../../notes/proofs/long_arms_4_B_29dec.md) §3). Label the pieces of a path alone, then give
+  them the places in order, piece after piece, on each side. The result is an α-labelling if, at each joining edge,
+  the depth of the node in the lower piece equals the place of the node in the upper one.
+
+A run of n nodes has at least (n − 4)/3 nodes on each side, so a run of n₁ nodes has at least M + 4.
+
+## Theorem 1: any number of guests
+
+Let the stretch be A0, u₁, A1, u₂, …, u_k, Ak, with guest X_i at u_i and A0, …, Ak runs; between the two guests of a
+tight pair the run has at least 2n₁ + 3 nodes. **Then for every p and e from 0 to 4 there is an α-labelling with the
+first spine node on place p and the last spine node at depth e.**
+
+*Proof.* Stack A0, X1, A1, X2, …, Ak. Give X_i its labelling with u_i on place π_i ≤ δ_i (an α-labelling turned
+inside out is one). The rule asks: the last node of A(i−1) at depth π_i, and the first node of A_i on place δ_i. So
+each run is asked for its two ends alone:
+
+| run | first end | last end | why D gives it |
+|---|---|---|---|
+| A0 | place p | depth π₁ | from the bottom: p ≤ 4, and the other is at least 5 |
+| A_i, π(i+1) ≤ 4 | place δ_i | depth π(i+1) | from the top: π ≤ 4, and the other is at least 5 |
+| A_i, δ_i ≤ 4 | place δ_i | depth π(i+1) | from the bottom |
+| Ak | place δ_k | depth e | from the top: e ≤ 4 |
+
+"At least 5": π ≤ δ ≤ M − 2 and a side has at least M + 4 nodes. A run between the guests of a tight pair is cut into
+two runs b, a of at least n₁ nodes each (letters have at most 4 nodes): ask b for (place δ_i, depth 1) and a for (place
+1, depth π(i+1)); both are pairs of D, and the joining edge has depth 1 = place 1. ∎
+
+Guests with at most 9 nodes on u's side have π ≤ 4, so they never form a tight pair.
+
+## Theorem 2: the far end anywhere in the last run
+
+If moreover Ak has at least 2n₁ + 3 nodes, cut it as Ak = b a (both at least n₁). **Then every p ≤ 4 can be combined with
+every place q of the last spine node with q ≥ G + 1**, where G is the number of nodes on q's side outside a.
+
+*Proof.* As above, with b asked for (place δ_k, depth d) and a for (place d, place q − G), where d is 1 or 2, not equal
+to q − G if the two ends of a are on one side. Both are pairs of D: the smaller number is at most 4 and neither is 0. ∎
+
+## The junction theorem of §43.8 with guests
+
+**Statement.** README §43.8, where stretches may carry guests: every stretch is made of runs and guests as in Theorem 1;
+a stretch chosen by a junction u, with outweighed branch B(u), **begins at u with at least 3·|B(u)| + n₁ + 50 nodes
+free of guests**; a stretch chosen from both its ends has that at both ends and at least 3·(|B(u)| + |B(v)|) + 2n₁ + 100
+nodes. Node counts include the guests' nodes. Then the tree has an α-labelling.
+
+**Changes to [`long_arms_4_B_29dec.md`](../../notes/proofs/long_arms_4_B_29dec.md) §4.** Everything not listed stands.
+
+* §4.1 (finding a root) uses only that a chosen stretch outweighs its branch by 22 nodes. ✓
+* §4.2 (cutting a stretch chosen twice): take as upper piece the shortest beginning from u with at least
+  3·|B(u)| + 44 nodes. It lies in the guest-free part, and the lower piece still begins at the cut with n₁ guest-free
+  nodes and has v's guest-free part at its other end.
+* §4.3, every piece asked only for two ends at opposite rims (a child stretch alone; R in (b)): Theorem 1 instead of D.
+* §4.3, the choice of m: **always m = 1**, so U is u and one letter, δ = 0, and β = the number of nodes of B(u) on the
+  side of U's last spine node (β ≤ |B(u)|). "Room in A" is replaced by the next line.
+* §4.3, A (the rest of S) is asked for its near end a on place β and its far end within 4 of a rim. Read A from the far
+  end and turn it inside out: this is Theorem 2 with q the depth β, and it applies if the part of A's first run that
+  plays the role of "a" has at least β + 2 nodes on a's side. A part of 3β + 10 nodes has; with b (n₁ nodes) and U's
+  letter this is within the 3·|B(u)| + n₁ + 50 asked. If A has no guest, D applies as before.
+
+So (P) and (Q) go through unchanged, and §4.4 concludes. ∎
+
+## The score
+
+* **Which branches:** any tree with an α-labelling, hung by any node, any degree: all caterpillars (Classical), the
+  trees of §43.7 but five, every tree our theorems make, and every tree with at most 3 edges per node on 16 to 18 nodes
+  (Observation, [`WHAT_STOPS.md`](WHAT_STOPS.md) §2).
+* **How far apart:** 67 nodes of lobster for guests of at most 10 nodes; for larger ones 67 to 137 up to 17 nodes, and
+  about 3M to 6M beyond.
+* **Not covered:** a far end among places below a guest (needed by the free points of §43.10's rough labellings, so
+  **[`long_arms_8_B`](../../notes/proofs/long_arms_8_B_29dec.md) and `long_arms_12_B` are not extended**); guests near a
+  junction of §43.8; guests with no α-labelling; closer guests (the second question of the brief was not studied; D
+  itself starts at 22 nodes, so 67 is what this short proof asks, not a measured limit).
+* **A lead, not checked.** With one guest and both ends low, order the pieces so that the run before the guest is split
+  into three and its top part skips the others; every piece is still a pair of D. It reaches far ends below the guest
+  except in a band of places whose width I have not bounded.
+
+## Checks
+
+`sh src/lobster/guests/run.sh` (about 10 minutes). Each tree is built from random runs and random guests with an
+α-labelling, and the labelling is tested on the whole tree from the definition; the runs are labelled by direct search.
+
+* `check.cpp`, Theorems 1 and 2: about 1,200 trees, guests of 1 to 17 nodes, up to 10 guests, to 888 nodes: **0 wrong**.
+* `junction.cpp`, one junction of §43.8 in case (a), guests on the chosen and the side stretch (the branch B kept
+  guest-free): 32 trees to 688 nodes, **0 wrong**. Case (b) and the doubly chosen stretch were not built.
+* **Controls** (one joining edge moved): 70 of 70 wrong.
+
+## Nearest work
+
+Kotzig 1973, Lemma 5 (the joining used here) and Theorem 6 (a long enough path added to any tree gives an α-labelling).
+Barrientos and Minion 2016 join α-labelled trees of matching sizes. A paper on pendent paths that may be replaced by
+equivalent α-trees ([EJGTA](https://ejgta.org/index.php/ejgta/article/view/1036)) was seen only in a search summary and
+**not read**. A statement of the form above was not found in that one search or in our notes.
