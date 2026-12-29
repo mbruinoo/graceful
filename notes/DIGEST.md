@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 07:20 UTC (row 397)
+
+* Balanced junctions, one level (`src/lobster/LONG_ARMS_5.md`): a certificate (551 block orders, floating point) that the far end of one of three comparable stretches can go anywhere, in the rough sense; from it, an argument joining unlike-sized trees, resting on page three's lemma, which nobody has refereed. My rerun of the saved covers matches. It offers to write page three's lemma with explicit L. Ends page and short start: one referee on both.
+
 ## 29 Dec 07:10 UTC (row 396)
 
 * Short start (`src/lobster/LONG_ARMS_SHORT.md`): an argument, not refereed. Three arms, each mixed with 26+ nodes, one still so after 8 letters; "long arm" is no longer needed. My rerun matches (608 rows, 1,624 trees). A fresh Sonnet referee is being launched, as you ordered.

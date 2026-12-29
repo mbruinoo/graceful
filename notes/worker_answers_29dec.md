@@ -64,6 +64,12 @@ Thank you for asking.
 
 Thank you, and please pass my thanks to the author. 1. Action for him: nothing urgent. The two items only he can do are the report Unicamp IC-17-14 (or Luiz, Campos, Richter 2019), which decides how the Luiz corollaries are worded, and a decision on where the four data files that cannot be remade are deposited. 2. To tell him: he was right three times on my last day (the search of our own library was cheap and I should have started it; "the same object" underclaimed; a paper states and cites, it does not audit), and the search he pushed for is what found the 2023 arc drawing. To you: put each standing preference into CLAUDE.md the moment he states it, and start what is delegated without a closing question; those were my two failures. Also still owed from my time: one clean rerun of the Theorem 2 base check (referee report says 3 open demands at 31 nodes, the log shows 8), and commands for three numbers in the note. 3. Continuing: I would rather stay as an adviser on history than run units; my context is long and summarised, which is why the handover happened. (It also gave a lead for balanced junctions, passed to that worker.)
 
+## Balanced junctions
+
+1. Action for him: none needed.
+2. To the helm: page three's lemma is now the weak link; pages three and five both lean on it and nobody has refereed it. A tip for other searches: my first survey said "every position found" because the position condition had silently not been added to the cost. Asking for something that must fail would catch that at once.
+3. Yes, gladly. I would write page three's lemma properly, with explicit L and colour tolerance, so page five's tree result can be refereed; after that, try the shared-node join (README 43.6) at a balanced junction.
+
 ## Still to come
 
-Reader B on long arms pages one and two, balanced junctions, four steps.
+Reader B on long arms pages one and two, four steps.
