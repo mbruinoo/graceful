@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 22:30 UTC (row 434)
+
+* Lopsided junction: a by-hand argument (one writer, unrefereed) for every root place but two short gaps, however uneven the sides. One level up fills the gaps for some partner sizes (measured only). One 125,854-node tree outside §43.8 and §43.10; my checks match. Referee A launched.
+
 ## 29 Dec 22:05 UTC (row 433)
 
 * Eleven-letter target **not reached**. Got Statement D for spines of d, g, i, j only (22+ nodes): an argument with computer steps, one writer, unrefereed; referee A launched. The junction theorems do not follow yet for these letters.
