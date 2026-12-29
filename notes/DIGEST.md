@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 29 Dec 01:25 UTC (row 369)
+* **Lean, trees:** 43.6 stated about trees, Lemma 2 in Lean, builds, no sorry.
+
 ## Sent to the acting helm, 29 Dec 01:10 UTC (row 368)
 * **Lean 43.6:** builds, no sorry, two native_decide; Lemma 2 not in Lean.
 
