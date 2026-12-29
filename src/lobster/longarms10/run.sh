@@ -11,3 +11,5 @@ python3 grow2.py 0.1 1 4                  # section 3: the same with the other l
 python3 cut.py 1 2 80                     # section 5, height 1, w = 1 and 2
 SH=40 python3 cut.py 3/10 700             # section 5, height 1, w = 0.3
 python3 cut2.py 3/10 250; python3 cut2.py 1 250   # section 5, height 2
+python3 check2.py                         # page eleven
+python3 real2.py                          # page eleven

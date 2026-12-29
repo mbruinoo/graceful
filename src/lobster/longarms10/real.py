@@ -12,7 +12,9 @@ def conv(N, unit):                  # pos tree -> ride tree, lengths in nodes: W
     if N.h == 0: return ride.Node(size=Q(N.size*unit//W))
     return ride.Node(kids=(conv(N.kids[0], unit), conv(N.kids[1], unit)), w=Q(N.w*unit//W))
 e = 5
-for H in (1, 2, 3, 4):
+if __name__ != "__main__": H_RANGE = ()
+else: H_RANGE = (1, 2, 3, 4)
+for H in H_RANGE:
     rng = random.Random(100+H); unit = 4**(H-1) * 2**H * (320*e + 1200)          # lowest parent stretch in nodes
     ok = n = edges = badp = 0
     for t in range(10):
