@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 22:50 UTC (rows 436, 437)
+
+* Guests: any α-labelled tree can hang on a long lobster stretch, well spaced; argument, one writer; referee A out.
+* Page fifteen: page eight's theorem keeps with lopsided junctions, no size ratio bound at them; argument, one writer; my rerun matches; referee A out.
+
 ## 29 Dec 22:30 UTC (row 434)
 
 * Lopsided junction: a by-hand argument (one writer, unrefereed) for every root place but two short gaps, however uneven the sides. One level up fills the gaps for some partner sizes (measured only). One 125,854-node tree outside §43.8 and §43.10; my checks match. Referee A launched.
