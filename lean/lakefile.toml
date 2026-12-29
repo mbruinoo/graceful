@@ -34,3 +34,12 @@ precompileModules = true
 [[lean_lib]]
 name = "ThreeStepsTheorem"
 roots = ["ThreeSteps.Cert", "ThreeSteps.Theorem", "ThreeSteps.Graph", "ThreeSteps.Class", "ThreeSteps.Final"]
+
+[[lean_lib]]
+name = "Lobster4Nine"
+roots = ["Lobster4Nine.Exceptions", "Lobster4Nine.Labelled", "Lobster4Nine.Run"]
+precompileModules = true
+
+[[lean_lib]]
+name = "Lobster4NineTheorem"
+roots = ["Lobster4Nine.Cert", "Lobster4Nine.Theorem", "Lobster4Nine.ExceptionIsos", "Lobster4Nine.Final"]

@@ -1,0 +1,45 @@
+0cf9224775d274e1dc9f033c897f5c16908fb19c6c8f12c345c1806db9da9104  -
+rows: 31166 (26758 B, 4408 T), tested from the definition as sum and as alpha labellings: 0 wrong
+blocks with the turned ones: 62332, each tested from the definition
+walk: 360383 states kept, all expanded (360383), 0 refused
+blocks with the turned ones: 62332, each tested from the definition
+words with at most 27 nodes: 260264291, without a chain: 389 (16510329 distinct sets)
+389 words -> 196 different trees; 72 with the parity property (202 words); 94 with an alpha-labelling (14 to 27 nodes, each tested from the definition); 30 with none
+  8 nodes: 2
+  9 nodes: 2
+  10 nodes: 5
+  11 nodes: 5
+  12 nodes: 6
+  13 nodes: 4
+  14 nodes: 4
+  15 nodes: 2
+exceptions as committed
+blocks with the turned ones: 62332, each tested from the definition
+whole trees: 1000 built and tested from the definition (random 251, periodic 249, few letters 250, long bare 250), 0 wrong; up to 1924 nodes; 1 parity words skipped
+joins used: 22863 ring, 14125 shared; 2799 shared joins that make or complete a letter `3`
+ 2 nodes:      1 trees with at most 4 edges per node,      1 in the class,      1 from words: equal
+ 3 nodes:      1 trees with at most 4 edges per node,      1 in the class,      1 from words: equal
+ 4 nodes:      2 trees with at most 4 edges per node,      2 in the class,      2 from words: equal
+ 5 nodes:      3 trees with at most 4 edges per node,      3 in the class,      3 from words: equal
+ 6 nodes:      5 trees with at most 4 edges per node,      5 in the class,      5 from words: equal
+ 7 nodes:      9 trees with at most 4 edges per node,      9 in the class,      9 from words: equal
+ 8 nodes:     18 trees with at most 4 edges per node,     18 in the class,     18 from words: equal
+ 9 nodes:     35 trees with at most 4 edges per node,     34 in the class,     34 from words: equal
+10 nodes:     75 trees with at most 4 edges per node,     72 in the class,     72 from words: equal
+11 nodes:    159 trees with at most 4 edges per node,    148 in the class,    148 from words: equal
+12 nodes:    355 trees with at most 4 edges per node,    318 in the class,    318 from words: equal
+13 nodes:    802 trees with at most 4 edges per node,    677 in the class,    677 from words: equal
+14 nodes:   1858 trees with at most 4 edges per node,   1469 in the class,   1469 from words: equal
+15 nodes:   4347 trees with at most 4 edges per node,   3166 in the class,   3166 from words: equal
+16 nodes:  10359 trees with at most 4 edges per node,   6889 in the class,   6889 from words: equal
+17 nodes:  24894 trees with at most 4 edges per node,  14943 in the class,  14943 from words: equal
+parity: 1109769 words of at most 20 nodes, 37 with the property, 0 mismatches with the word form
+controls (refusals expected)
+22943
+REFUSED e30e33ae (28 nodes)
+REFUSED e30e33be (29 nodes)
+walk: 69 states kept, all expanded (69), 2 refused
+29608
+REFUSED 0cda00eece (28 nodes)
+REFUSED 0cda00ee2e (28 nodes)
+walk: 745 states kept, all expanded (745), 28 refused

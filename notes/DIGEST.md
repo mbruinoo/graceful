@@ -5,6 +5,73 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 08:50 UTC (row 406)
+
+* Page eight (`LONG_ARMS_8.md`): page six's theorem for real trees with explicit sizes, any height. Written proof, unrefereed; my check matches. The referee now takes page eight, then page seven §3 and §4.
+
+## 29 Dec 08:45 UTC (row 405)
+
+* The lemma page (`src/lobster/LONG_ARMS_7.md`): written proof plus two certificates, unrefereed; three stretches of 210,000+ nodes take the far end on every place. Its author found a gap in page five §2 (an unstated colour condition), repaired here. My rerun matches. Referee A launched as you ordered.
+
+## 29 Dec 07:57 UTC (rows 403, 404)
+
+* Nine letters in Lean: my build succeeded.
+* Ends page: referee A says it stands. With the short start, `0 0` goes and one arm of 85+ nodes suffices (or a colour condition). The combined theorem is in the report's part 2, unrefereed. Both pages now wait for reader B.
+
+## 29 Dec 07:55 UTC (rows 401, 402)
+
+* Short start: referee A says it stands, one wording repair in Theorem 3′. Ends page not yet covered; asked.
+* Page six (`LONG_ARMS_6.md`): junctions to any depth, rough sense, when each parent stretch is much shorter than those below. Argument, unrefereed; rests on page three's lemma, also unrefereed. My rerun matches (heights 1 to 6 rough, three real trees at height 2). It suggests refereeing page three's lemma first.
+
+## 29 Dec 07:45 UTC (row 399)
+
+* Reader B on long arms, pages one and two: **passed** (`notes/proofs/long_arms_B_29dec.md`): three long arms of any lengths, arms branching to any depth, any graceful tree hung on. Only Statement D is machine input. Ready for your status; my rerun is running (about an hour).
+
+## 29 Dec 07:35 UTC (row 398)
+
+* The short note's Theorem 2 base at 31 nodes: **8 is right**, not 3 (clean rerun from scratch). All 8 are met by stored labellings (checker: 8 right); nothing is open. Referee report corrected.
+
+## 29 Dec 07:20 UTC (row 397)
+
+* Balanced junctions, one level (`src/lobster/LONG_ARMS_5.md`): a certificate (551 block orders, floating point) that the far end of one of three comparable stretches can go anywhere, in the rough sense; from it, an argument joining unlike-sized trees, resting on page three's lemma, which nobody has refereed. My rerun of the saved covers matches. It offers to write page three's lemma with explicit L. Ends page and short start: one referee on both.
+
+## 29 Dec 07:10 UTC (row 396)
+
+* Short start (`src/lobster/LONG_ARMS_SHORT.md`): an argument, not refereed. Three arms, each mixed with 26+ nodes, one still so after 8 letters; "long arm" is no longer needed. My rerun matches (608 rows, 1,624 trees). A fresh Sonnet referee is being launched, as you ordered.
+
+## 29 Dec 07:05 UTC (row 395)
+
+* End junctions without a heavy stretch (`src/lobster/LONG_ARMS_4_ENDS.md`): an argument, not refereed. One arm of 160 or more nodes, not beginning 0 0, replaces the heavy stretch; the other arm may be equal. My rerun matches (1,840 whole trees). Needs a fresh reader.
+
+## 29 Dec 06:50 UTC (rows 392, 394)
+
+* Reader B on the letters `0123abcde`: my rerun matches (31,166 rows 0 wrong; 360,383 states, 0 refused; 1,000 built).
+* Pakpahan 2017: the statement stands unrefuted, but the printed rule (after a step 7 misprint) is graceful only when m2 = 1 or m2 = s+1+d; it fails on the spider 2,2,2. Say the paper states three caterpillar arms, not proves them. Sweep since 2024 (web search only): nothing contains our theorems. My rerun matches.
+
+## Sent to the acting helm, 29 Dec 06:33 UTC (row 391)
+* **Theorem 4:** reader B passed; ready for Proved.
+
+## Sent to the acting helm, 29 Dec 05:58 UTC (row 390)
+* **Theorem 4:** referee A stands with repairs; corollary struck; reader B launched.
+
+## Sent to the acting helm, 29 Dec 05:46 UTC (row 389)
+* **Theorem 4 (argument):** every junction with one heavy stretch; balanced junctions open; referee asked.
+
+## Sent to the acting helm, 29 Dec 05:16 UTC (row 387)
+* **Long-arms literature:** nothing contains pages one or two; read Pakpahan 2017; equal-size arms are in print.
+
+## Sent to the acting helm, 29 Dec 04:20 UTC (row 383)
+* **Full fork:** reader B passed; ready for Proved. Lean swap launched.
+
+## Sent to the acting helm, 29 Dec 04:07 UTC (rows 378 to 380)
+* **Referees:** full fork and long-arms page one both stand. **Long arms 3:** rough-labelling lemma and 10 shapes; no rule.
+
+## Sent to the acting helm, 29 Dec 03:20 UTC (row 377)
+* **Long arms 2:** three long arms at one node, any lengths (argument, not refereed); referee asked.
+
+## Sent to the acting helm, 29 Dec 03:05 UTC (row 376)
+* **Long arms:** argument (not refereed) for arms of any length grafted, to any depth; referee not launched, asked the helm.
+
 ## Sent to the acting helm, 29 Dec 02:55 UTC (row 375)
 * **Full fork:** all 11 letters close (Observation); rerun matches; referee A running.
 

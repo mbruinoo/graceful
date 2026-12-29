@@ -3,7 +3,7 @@ import ThreeSteps.Cert
 /-!
 # README §43.7, over words
 
-`theorem_43_7`: for a word `v` in the ten letters, the tree of `v e` (the cap, the letters of `v`, a last bare
+`theorem_43_7`: for a word `v` in the eleven letters, the tree of `v e` (the cap, the letters of `v`, a last bare
 spine node) has a sum labelling — by `GT.exists_isAlpha_iff` an α-labelling, see `ThreeSteps.Graph` — exactly when
 it is not a parity word (`kind v = 3`) and not one of the listed exception words (5 trees).
 -/
@@ -43,26 +43,26 @@ theorem built_of (C : Ctx) (rows lm lcov sm scov find missed)
 theorem ctx_L (L : Letters) (A : Auto) : (Gen.ctx L A).L = L := rfl
 
 /-- Every word that is neither a parity word nor listed is built. -/
-theorem built (v : List Nat) (hv : ∀ l ∈ v, l < 10) (hk : kind abj10 v ≠ 3) (he : v ∉ exceptionWords) :
-    HasSum abj10 v := by
+theorem built (v : List Nat) (hv : ∀ l ∈ v, l < 11) (hk : kind abj11 v ≠ 3) (he : v ∉ exceptionWords) :
+    HasSum abj11 v := by
   have h := checkBuilt_true
   unfold checkBuilt at h
   have key := built_of _ _ _ _ _ _ _ _ h v
   rw [ctx_L] at key
   exact key hv hk he
 
-theorem exceptions_none (v : List Nat) (he : v ∈ exceptionWords) : ¬ HasSum abj10 v := by
+theorem exceptions_none (v : List Nat) (he : v ∈ exceptionWords) : ¬ HasSum abj11 v := by
   have h := List.all_eq_true.1 checkNone_true v he
   exact no_hasSum _ _ (by simpa using h)
 
 /-- Parity words have no labelling: the parity walk, read on the sums. -/
-theorem parity_none (v : List Nat) (hv : ∀ l ∈ v, l < 10) (hk : kind abj10 v = 3) : ¬ HasSum abj10 v := by
+theorem parity_none (v : List Nat) (hv : ∀ l ∈ v, l < 11) (hk : kind abj11 v = 3) : ¬ HasSum abj11 v := by
   rintro ⟨s, hs, hsp⟩
   cases s with
   | nil => exact hs.ne rfl
   | cons a s =>
     obtain ⟨ha, hsp⟩ := hsp
-    have h0 : letter abj10 0 = [] := rfl
+    have h0 : letter abj11 0 = [] := rfl
     rw [h0] at ha
     have hbrs : a.brs = [] := by simpa [shape] using ha.eq_nil
     cases s with
@@ -93,8 +93,8 @@ theorem parity_none (v : List Nat) (hv : ∀ l ∈ v, l < 10) (hk : kind abj10 v
       exact sum_range_shift2 _ (by omega) key
 
 /-- **README §43.7**, over words. -/
-theorem theorem_43_7 (v : List Nat) (hv : ∀ l ∈ v, l < 10) :
-    HasSum abj10 v ↔ kind abj10 v ≠ 3 ∧ v ∉ exceptionWords :=
+theorem theorem_43_7 (v : List Nat) (hv : ∀ l ∈ v, l < 11) :
+    HasSum abj11 v ↔ kind abj11 v ≠ 3 ∧ v ∉ exceptionWords :=
   ⟨fun h => ⟨fun hk => parity_none v hv hk h, fun he => exceptions_none v he h⟩,
    fun ⟨hk, he⟩ => built v hv hk he⟩
 

@@ -15,7 +15,9 @@ The first table uses the core library only. `Nest.lean` and `LegsFirst.lean` use
 
 **Lobsters of README §43.6** (a separate set of files): [`Lobster4/README.md`](Lobster4/README.md). Machine-checked, no `sorry`, as a theorem about trees (`theorem_43_6_trees`); uses `native_decide`.
 
-**Three steps from a spine, README §43.7:** [`ThreeSteps/README.md`](ThreeSteps/README.md). Machine-checked, no `sorry`, as a theorem about trees (`theorem_43_7_trees`); uses `native_decide`.
+**The nine letters `0123abcde`** of §43.6 (30 exceptions): [`Lobster4Nine/README.md`](Lobster4Nine/README.md), on top of `Lobster4`; same standing.
+
+**Three steps from a spine, README §43.7, all eleven letters:** [`ThreeSteps/README.md`](ThreeSteps/README.md). Machine-checked, no `sorry`, as a theorem about trees (`theorem_43_7_trees`); uses `native_decide`.
 
 ## How to read the definitions (this is the part a person must check)
 

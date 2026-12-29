@@ -216,3 +216,20 @@ Full account and per-source reading depth: [`notes/linear_diagram_search_27dec.m
 | Frucht, Scientia 5 (1992–93) 47–59, via Gallian's survey (1998 pp. 21–22; 29th ed. p. 76) | α = all edge intervals share a unit interval. Credit | the survey's passage; paper **not reached** |
 | Knuth, [pre-fascicle 7A](https://cs.stanford.edu/~knuth/fasc7a.ps.gz) | Sheppard's positions (p. 23); Elkies' line with all arcs (ex. 105) | those passages |
 | Younso, [graceful-tree-reconfiguration](https://github.com/Aky-lab/graceful-tree-reconfiguration), 12 Dec 2026 | claims connectivity under exchange of the unit edge and at most one other; near Kotzig's Conjecture 1 | first two pages; **not checked**, not refereed |
+
+## Long arms, 29 December 2026
+
+Comparison and what each hit contains: [`notes/literature_long_arms_29dec.md`](notes/literature_long_arms_29dec.md).
+
+| Source | What it gives here | How much was read |
+|---|---|---|
+| Pakpahan, Mursidah, Novitasari, Sugeng, [AIP Conf. Proc. 1862, 030121](https://doi.org/10.1063/1.4991225) (2017) | states that three arbitrary caterpillars at one node are graceful (Thm 2); the labelling given is graceful only when one arm is a single node or the sizes satisfy one equation ([check](notes/literature_long_arms_29dec.md#pakpahan-2017-theorem-2)) | **read**, 4 of 4 pages on the images; copy supplied by the author |
+| Barrientos, Minion, J. Algorithms Comput. 48 (2016) 117–125, Thm 4.1 | α, any number of caterpillar arms of one size on a chain | §4 **read** (verified transcription) |
+| Barrientos, [Utilitas Math. 123 (2025) 195–204](https://doi.org/10.61091/um123-15) | α, equal-sized α-trees at adjacent path nodes | statements **read** in part (verified transcription) |
+| Kotzig 1973, Lemmas 10–13, Thm 6, Remark 13 | one edge lengthened; **conjecture**: finitely many trees of one shape lack an α-labelling | **read** pp. 284–287 (verified transcription) |
+| Sethuraman, Murugan, Electron. Notes Discrete Math. 53 (2016) 133–147 | recursive hanging of caterpillar copies | **unread** (survey sentence, search summary) |
+| Burzio, Ferrarese, Discrete Math. 181 (1998) 275–281 | paths of one length for every edge of a graceful tree | **unread** (survey sentence) |
+| Barrientos, Minion, refs. 536, 543 of Gallian 29th ed.; Barrientos, refs. 519, 540 | chain trees; series-parallel α; lobster chains; triangular trees | **unread** (survey sentences) |
+| [Hossain and others 2014](https://doi.org/10.1155/2014/194759) | caterpillars of matched sizes at one node | **unread** (search summary) |
+| [arXiv:2605.02303](https://arxiv.org/abs/2605.02303) (2026) | spiders with legs of three edges and leaves at the centre | **unread** (search summary) |
+| [arXiv:2603.05662](https://arxiv.org/abs/2603.05662) (2026) | near α-labellings of trees with no α-labelling | **unread** (search summary) |

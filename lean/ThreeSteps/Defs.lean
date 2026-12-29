@@ -91,9 +91,9 @@ bare spine node `[]`.  A word is a list of letter numbers. -/
 
 abbrev Letters := List (List (List Nat))
 
-/-- The ten letters of §43.7, in the order `e a b c d f g h i j` (the full two-level fork `k = [[2,2]]` is left out). -/
-def abj10 : Letters :=
-  [[], [[]], [[0]], [[0, 0]], [[1]], [[2]], [[0, 1]], [[0, 2]], [[1, 1]], [[1, 2]]]
+/-- The eleven letters, in the order `e a b c d f g h i j k` (`k = [[2,2]]` is the full two-level fork). -/
+def abj11 : Letters :=
+  [[], [[]], [[0]], [[0, 0]], [[1]], [[2]], [[0, 1]], [[0, 2]], [[1, 1]], [[1, 2]], [[2, 2]]]
 
 def letter (L : Letters) (l : Nat) : List (List Nat) := L.getD l []
 

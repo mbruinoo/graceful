@@ -6783,31 +6783,114 @@ repository, with the commands: [`lobster_deg4_table`](notes/proofs/lobster_deg4_
 trees (`theorem_43_6_trees`), with the corollary on Question 6.2 and that the 24 trees differ; no `sorry`; the finite parts
 by `native_decide`, which trusts the Lean compiler. Ledger rows 362 to 369.
 
-### 43.7 Beyond lobsters: trees within 3 steps of a spine, at most 3 edges per node
+**One more branch pair (Proved, computer-assisted; 29 Dec 2026).** The same holds when the larger of two branches may have 3
+leaves on it: at each spine node nothing, one branch with at most 3 leaves on it, or a single leaf and a branch with at most 3
+leaves on it. The exceptions are then the parity trees and **30** trees of 8 to 15 nodes (the 24, and six that need the new
+pair), and the answer to the question is yes from 16 nodes on.
 
-**Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node and a path from a leaf to
-a leaf such that every node is within 3 steps of the path, and no node of the path carries the full two-level fork (a
-branch that splits in two, each half splitting in two again; drawn last in the picture). It has an α-labelling, at every
-size, except when it has the parity property or is one of five lobsters of 8, 9, 10, 10 and 12 nodes. None of these has one.
+![the nine things that may hang on a spine node, and the 30 trees](figures/lobster_deg4_nine_letters.png)
 
-![the five exceptions and the excluded fork](figures/cubic3_three_steps_B.png)
+Proof: [`lobster_deg4_nine_letters_B.md`](notes/proofs/lobster_deg4_nine_letters_B.md) (reader B; own check passed); first
+written in [`ALPHA4_2.md`](src/lobster/ALPHA4_2.md) and [`ALPHA4_3.md`](src/lobster/ALPHA4_3.md); referee
+[`alpha4_2_onA.md`](tools/meet/referee/alpha4_2_onA.md). Table: 31,166 labelled stretches (278 KB). Machine-only: the table, the
+finite check, the trees of at most 27 nodes. One command: `sh tools/meet/referee/work_alpha4_2_B/run.sh` (15 minutes).
+In Lean ([`lean/Lobster4Nine`](lean/Lobster4Nine/README.md)): the theorem as a statement about trees, no `sorry`, with `native_decide`. Ledger rows 367, 382, 388, 392.
+
+### 43.7 Beyond lobsters: every tree within 3 steps of a path, at most 3 edges per node
+
+**Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node that has a path such that
+every node is within 3 steps of it. It has an α-labelling, at every size, except when it has the parity property or is one
+of five lobsters of 8, 9, 10, 10 and 12 nodes. None of these has one.
+
+![the eleven things that may hang on a spine node](figures/cubic3_eleven_letters.png)
+
+![the five exceptions](figures/cubic3_eleven_exceptions.png)
 
 **What it answers.** For these trees, the half of Question 6.2, part 1, of Brinkmann, Crevals, Mélot, Rylands and Steffen
 (2012) about at most 3 edges per node has the answer yes, from 13 nodes on. The class contains all lobsters with at most 3
-edges per node (43.3), and the exceptions are the same five: going one step further from the spine adds none. With the full
-fork the question is open; no tree without a labelling was found beyond those listed (all such trees to 22 nodes, and 1,500
-random ones of 30, 60 and 100 nodes, [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md) §5).
+edges per node (43.3), and the exceptions are the same five: going one step further from the spine adds none.
 
-**Method.** That of 43.6 with the ring step alone (Younso, hexagon 2611.01156), a table of 11,610 labelled stretches, and
+**Method.** That of 43.6 with the ring step alone (Younso, hexagon 2611.01156), a table of 17,610 labelled stretches, and
 antichains (De Wulf, Doyen, Henzinger and Raskin 2006) to settle all lengths at once.
 
-Proof: [`notes/proofs/cubic_three_steps_one_file_B.md`](notes/proofs/cubic_three_steps_one_file_B.md) (reader B; own check
-passed); first written in [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md); referee
-[`three_steps_onA.md`](tools/meet/referee/three_steps_onA.md). By hand: the words, the ring join, the parity trees, the
-reduction to a finite check. Machine-only: the table ([`rows10.txt.xz`](src/cubic3/k/rows10.txt.xz), 87 KB, each row tested
-from the definition), the finite check (246,200 states, 2 seconds) and the 366,268 trees of at most 22 nodes. One command:
-`sh src/cubic3/k/check10.sh` (5 minutes). Ledger rows 370 to 372. In Lean
-([`lean/ThreeSteps`](lean/ThreeSteps/README.md)): the theorem as a statement about trees, no `sorry`, using `native_decide`.
+Proof: [`notes/proofs/cubic_three_steps_eleven_B.md`](notes/proofs/cubic_three_steps_eleven_B.md) (reader B; own check
+passed); first written in [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md) and [`K.md`](src/cubic3/k/K.md); referee
+[`three_steps_k_onA.md`](tools/meet/referee/three_steps_k_onA.md). By hand: the words, the ring join, the parity trees, the
+reduction to a finite check. Machine-only: the table ([`rows11.txt.xz`](src/cubic3/k/rows11.txt.xz), 147 KB, each row tested
+from the definition), the finite check (404,660 states) and the 368,386 trees of 2 to 22 nodes. One command:
+`sh tools/meet/referee/work_three_steps_k_B/run.sh` (3 minutes). Ledger rows 375, 379, 383.
+
+**First form, the same day.** Without the full fork (a branch that splits in two, each half splitting in two again) at a
+node of the path: [`cubic_three_steps_one_file_B.md`](notes/proofs/cubic_three_steps_one_file_B.md), 11,610 stretches, ledger
+rows 370 to 374.
+
+**In Lean: the theorem above, all of it** ([`lean/ThreeSteps`](lean/ThreeSteps/README.md), on the 17,610-row table). It is a
+statement about trees (`theorem_43_7_trees`), with no `sorry`: a tree with at most 3 edges per node that has a path from a
+leaf to a leaf with every node within 3 steps of it has an α-labelling exactly when it does not have the parity property and
+is not one of the 5 listed trees; from 13 nodes on the parity property is the only obstacle (`question_6_2`). The 5 trees
+are in the class, have no α-labelling and are all different. The one-node tree has no two leaves and is outside the Lean
+class. It uses `native_decide`, so it trusts the Lean compiler as well as the kernel.
+
+### 43.8 Spines that branch any number of times: one heavy stretch at each junction
+
+**Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node whose spine may itself branch,
+any number of times. A *junction* is a spine node with three neighbours on the spine; a *stretch* is the piece of lobster from a
+junction to the next junction or to a free end. Every stretch has at least 75 nodes and is mixed: no three bare spine nodes in a
+row, and no 8 spine nodes in a row that each carry a leaf or a branch with two leaves, or that are in turn bare and with a leg of
+2 nodes. Suppose each junction can choose one of its stretches and, in another direction, everything on that side (a branch), so
+that the stretch has at least 22 nodes more than the branch; a stretch chosen from both its ends must have at least as many nodes
+as both branches together, plus 44. Then the tree has an α-labelling.
+
+![the chosen stretches, and the order in which the pieces are stacked](figures/long_arms4_orient.png)
+
+*Example.* An H: a middle stretch of 80 nodes and at each end arms of 300 and 100 nodes. Each junction chooses its long arm.
+
+**Why it matters.** The constants do not depend on the number of junctions, the stretches have free lengths, and such trees lie
+within no fixed distance of a path. The labelling is written down by a rule, without a search for the order of the pieces.
+
+**Method and prior work.** Statement D (43.4) labels the long pieces; Kotzig's joining rule (1973) stacks them, with one edge
+that skips a piece. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
+Barrientos 2025); here the lengths are free.
+
+**Open.** Many balanced junctions, where no stretch outweighs either other branch by 22 (for one junction see 43.9); short
+stretches; stretches that are not mixed; bare paths.
+
+Proof: [`long_arms_4_B_29dec.md`](notes/proofs/long_arms_4_B_29dec.md) (reader B; own check passed; it needs only Statement D);
+first written in [`LONG_ARMS_4.md`](src/lobster/LONG_ARMS_4.md); referee
+[`long_arms_4_onA.md`](tools/meet/referee/long_arms_4_onA.md). By hand: everything except Statement D. Checks: 240, 1,500 and 980
+random trees by three programs, to 30 junctions and 99,847 nodes. One command: `sh notes/proofs/check_long_arms_4_B/run.sh`
+(about 10 minutes). Ledger rows 389 to 391.
+
+### 43.9 Three long arms at one node, of any lengths, and arms on arms
+
+**Theorem (Proved, computer-assisted; 29 Dec 2026).** Join three lobster arms at one node: at most 3 edges per node, and in each
+arm no three bare spine nodes in a row. If two of them are *long* and the third is a mixed stretch of at least 26 nodes, the
+tree has an α-labelling. **There is no condition on how the three lengths compare**, so equal arms are included. An arm is long
+if, for example, it has at least 96 nodes, does not begin with two bare spine nodes, and has no three spine nodes in a row that
+each carry a leaf or a branch with two leaves, or that are in turn bare and with a leg of 2 nodes. (The exact condition, which
+asks less, and "mixed" are in the proof file, §0 and §1.)
+
+![one join with a real labelling](figures/long_arms_graft.png)
+
+![the two orders in which three arms are stacked](figures/long_arms2_orders.png)
+
+**Arms on arms, to any depth.** The proof gives rules that build further: such trees can be used as arms again, under conditions
+on node counts written in the proof file; and any tree with a graceful labelling that puts 0 on a node can be hung on at that
+node (the tree is then graceful).
+
+**Against 43.8.** 43.8 takes any number of junctions, but each needs a heavy stretch; here one junction needs none. Many
+junctions without a heavy stretch are open.
+
+**Method and prior work.** Kotzig's joining rule (1973) stacks the pieces, with one edge that skips a piece; Statement D (43.4)
+labels them. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
+Barrientos 2025). Pakpahan, Mursidah, Novitasari and Sugeng (2017) state that three caterpillars joined at a node are graceful;
+the labelling they give needs a condition on the sizes.
+
+Proof: [`long_arms_B_29dec.md`](notes/proofs/long_arms_B_29dec.md) (reader B; own check passed); first written in
+[`LONG_ARMS.md`](src/lobster/LONG_ARMS.md) and [`LONG_ARMS_2.md`](src/lobster/LONG_ARMS_2.md); referees
+[`long_arms_onA.md`](tools/meet/referee/long_arms_onA.md) and
+[`long_arms_2_onA.md`](tools/meet/referee/long_arms_2_onA.md). By hand: everything except Statement D. One command:
+`sh notes/proofs/check_long_arms_B/run.sh` (about an hour). Ledger rows 376 to 378, 381, 399.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 

@@ -714,14 +714,14 @@ theorem alpha_iff_hasSum (hn : 0 < L.length) (hL : Sorted L) (v : List Nat) (hv 
       revert h0; cases c ⟨0, order_pos L v⟩ <;> cases colour L v 0 <;> simp
   · exact pos_of_hasSum L v
 
-theorem sorted_abj10 : Sorted abj10 := by
-  unfold Sorted abj10; simp [List.mergeSort, List.MergeSort.Internal.splitInTwo, List.merge]
+theorem sorted_abj11 : Sorted abj11 := by
+  unfold Sorted abj11; simp [List.mergeSort, List.MergeSort.Internal.splitInTwo, List.merge]
 
-/-- **README §43.7.**  For a word `v` in the ten letters, the tree of `v e` has an α-labelling exactly when it is
+/-- **README §43.7.**  For a word `v` in the eleven letters, the tree of `v e` has an α-labelling exactly when it is
 not a parity word and not one of the listed exception words. -/
-theorem theorem_43_7_graph (v : List Nat) (hv : ∀ l ∈ v, l < 10) :
-    (∃ f, GT.IsAlpha (tree abj10 v) f) ↔ kind abj10 v ≠ 3 ∧ v ∉ exceptionWords :=
-  (alpha_iff_hasSum abj10 (by decide) sorted_abj10 v hv).trans (theorem_43_7 v hv)
+theorem theorem_43_7_graph (v : List Nat) (hv : ∀ l ∈ v, l < 11) :
+    (∃ f, GT.IsAlpha (tree abj11 v) f) ↔ kind abj11 v ≠ 3 ∧ v ∉ exceptionWords :=
+  (alpha_iff_hasSum abj11 (by decide) sorted_abj11 v hv).trans (theorem_43_7 v hv)
 
 end ThreeSteps
 

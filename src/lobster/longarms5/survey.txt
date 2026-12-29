@@ -1,0 +1,42 @@
+J=1 pieces=1 equal                        found 0, not found 6, not reached 0   lengths 1,1,1
+J=1 pieces=2 equal                        found 6, not found 0, not reached 0   lengths 1,1,1
+J=1 pieces=3 equal                        found 6, not found 0, not reached 0   lengths 1,1,1
+J=1 pieces=1 short root stretch           found 0, not found 6, not reached 0   lengths 0.2,1,1
+J=1 pieces=2 short root stretch           found 6, not found 0, not reached 0   lengths 0.2,1,1
+J=1 pieces=3 short root stretch           found 6, not found 0, not reached 0   lengths 0.2,1,1
+J=1 pieces=1 random 0, lengths 1..6       found 0, not found 6, not reached 0   lengths 1.00,6.00,6.00
+J=1 pieces=2 random 0, lengths 1..6       found 6, not found 0, not reached 0   lengths 1.00,6.00,6.00
+J=1 pieces=3 random 0, lengths 1..6       found 6, not found 0, not reached 0   lengths 1.00,6.00,6.00
+J=1 pieces=1 random 1, lengths 1..6       found 0, not found 6, not reached 0   lengths 6.00,1.00,6.00
+J=1 pieces=2 random 1, lengths 1..6       found 6, not found 0, not reached 0   lengths 6.00,1.00,6.00
+J=1 pieces=3 random 1, lengths 1..6       found 6, not found 0, not reached 0   lengths 6.00,1.00,6.00
+J=1 pieces=1 random 2, lengths 1..6       found 2, not found 4, not reached 0   lengths 1.00,6.00,2.00
+J=1 pieces=2 random 2, lengths 1..6       found 6, not found 0, not reached 0   lengths 1.00,6.00,2.00
+J=1 pieces=3 random 2, lengths 1..6       found 6, not found 0, not reached 0   lengths 1.00,6.00,2.00
+J=1 pieces=1 random 3, lengths 1..6       found 0, not found 6, not reached 0   lengths 6.00,1.00,1.00
+J=1 pieces=2 random 3, lengths 1..6       found 6, not found 0, not reached 0   lengths 6.00,1.00,1.00
+J=1 pieces=3 random 3, lengths 1..6       found 6, not found 0, not reached 0   lengths 6.00,1.00,1.00
+J=3 pieces=1 equal                        found 0, not found 6, not reached 0   lengths 1,1,1,1,1,1,1
+J=3 pieces=2 equal                        found 6, not found 0, not reached 0   lengths 1,1,1,1,1,1,1
+J=3 pieces=3 equal                        found 6, not found 0, not reached 0   lengths 1,1,1,1,1,1,1
+J=3 pieces=1 short root stretch           found 0, not found 6, not reached 0   lengths 1,1,0.2,1,1,1,1
+J=3 pieces=2 short root stretch           found 6, not found 0, not reached 0   lengths 1,1,0.2,1,1,1,1
+J=3 pieces=3 short root stretch           found 6, not found 0, not reached 0   lengths 1,1,0.2,1,1,1,1
+J=3 pieces=1 random 0, lengths 1..6       found 0, not found 6, not reached 0   lengths 6.00,2.00,2.00,1.00,6.00,2.00,6.00
+J=3 pieces=2 random 0, lengths 1..6       found 5, not found 1, not reached 0   lengths 6.00,2.00,2.00,1.00,6.00,2.00,6.00
+J=3 pieces=3 random 0, lengths 1..6       found 6, not found 0, not reached 0   lengths 6.00,2.00,2.00,1.00,6.00,2.00,6.00
+J=3 pieces=1 random 1, lengths 1..6       found 0, not found 6, not reached 0   lengths 6.00,6.00,6.00,6.00,1.00,6.00,2.00
+J=3 pieces=2 random 1, lengths 1..6       found 4, not found 2, not reached 0   lengths 6.00,6.00,6.00,6.00,1.00,6.00,2.00
+J=3 pieces=3 random 1, lengths 1..6       found 5, not found 1, not reached 0   lengths 6.00,6.00,6.00,6.00,1.00,6.00,2.00
+J=3 pieces=1 random 2, lengths 1..6       found 0, not found 6, not reached 0   lengths 6.00,6.00,6.00,6.00,6.00,1.00,1.00
+J=3 pieces=2 random 2, lengths 1..6       found 5, not found 1, not reached 0   lengths 6.00,6.00,6.00,6.00,6.00,1.00,1.00
+J=3 pieces=3 random 2, lengths 1..6       found 5, not found 1, not reached 0   lengths 6.00,6.00,6.00,6.00,6.00,1.00,1.00
+J=3 pieces=1 random 3, lengths 1..6       found 0, not found 6, not reached 0   lengths 1.00,1.00,1.00,1.00,6.00,6.00,2.00
+J=3 pieces=2 random 3, lengths 1..6       found 5, not found 1, not reached 0   lengths 1.00,1.00,1.00,1.00,6.00,6.00,2.00
+J=3 pieces=3 random 3, lengths 1..6       found 4, not found 2, not reached 0   lengths 1.00,1.00,1.00,1.00,6.00,6.00,2.00
+J=7 pieces=3 equal                        found 1, not found 5, not reached 0   lengths 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+J=7 pieces=3 short root stretch           found 1, not found 5, not reached 0   lengths 1,1,1,1,1,1,0.2,1,1,1,1,1,1,1,1
+J=7 pieces=3 random 0, lengths 1..6       found 2, not found 4, not reached 0   lengths 1.00,1.00,6.00,1.00,6.00,6.00,2.00,1.00,6.00,6.00,1.00,6.00,1.00,1.00,2.00
+J=7 pieces=3 random 1, lengths 1..6       found 0, not found 6, not reached 0   lengths 2.00,6.00,1.00,1.00,6.00,6.00,1.00,6.00,1.00,6.00,6.00,6.00,1.00,2.00,1.00
+J=7 pieces=3 random 2, lengths 1..6       found 1, not found 5, not reached 0   lengths 1.00,1.00,1.00,2.00,1.00,2.00,6.00,6.00,6.00,1.00,2.00,1.00,6.00,1.00,6.00
+J=7 pieces=3 random 3, lengths 1..6       found 1, not found 5, not reached 0   lengths 1.00,2.00,1.00,6.00,1.00,6.00,1.00,2.00,1.00,1.00,6.00,6.00,1.00,6.00,2.00

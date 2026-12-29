@@ -1,0 +1,5 @@
+mode 1: 200 right, 0 wrong, 0 not built (piece search); 277..1999 nodes, depth to 8; m=1 1270, m=2 145, sigma0 at beta1+6/7 125, S exactly B+18 370, e=0 770
+mode 1: 200 right, 0 wrong, 0 not built (piece search); 240..1961 nodes, depth to 9; m=1 1560, m=2 115, sigma0 at beta1+6/7 240, S exactly B+18 425, e=0 860
+mode 1: 200 right, 0 wrong, 0 not built (piece search); 198..1898 nodes, depth to 7; m=1 1390, m=2 140, sigma0 at beta1+6/7 205, S exactly B+18 380, e=0 765
+mode 2 (stopped by me):
+tree 10 n=1955 depth=26: right 55 wrong 0 notbuilt 0; m1 1220 m2 210 tight 365 S=B+18 1430

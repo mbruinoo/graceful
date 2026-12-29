@@ -1,8 +1,11 @@
 # The full fork `k`: the eleventh letter closes (29 Dec 2026)
 
-**Result (Observation: a computer argument for every size; one session, not refereed).** Take a tree with at most 3 edges per node and a path P, from leaf
-to leaf, such that every node is within 3 steps of P. It has an α-labelling, at every size, except five small lobsters (`ie`, `je`, `ke`, `adae`, `aiae`;
-8 to 12 nodes) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23, … nodes). This is [`../THREE_STEPS.md`](../THREE_STEPS.md) without its exception
+**Now Proved** (computer-assisted): README §43.7, clean proof in [`cubic_three_steps_eleven_B.md`](../../../notes/proofs/cubic_three_steps_eleven_B.md).
+
+**Result (Observation: a computer argument for every size; [referee A](../../../tools/meet/referee/three_steps_k_onA.md), no reader B yet).** Take a tree with at most 3 edges per node and a path P, from leaf
+to leaf, such that every node is within 3 steps of P. It has an α-labelling, at every size, except five small lobsters (8, 9, 10, 10, 12 nodes: `abee`,
+`acee`, `acae`, `aceee`, `acbee`, the same five as with ten letters) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23, … nodes), which have none.
+One such path is enough: there is no further condition on P. This is [`../THREE_STEPS.md`](../THREE_STEPS.md) without its exception
 for the full fork `k`. Words, rows, the ring join and the walk over all words are exactly as there; only the table of rows is new.
 
 ## Checks ([`check11.sh`](check11.sh), no scratch store needed)

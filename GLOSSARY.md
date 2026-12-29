@@ -1625,3 +1625,15 @@ leaves that must be set aside grows roughly like n^(2/3), far fewer than all the
 A stretch of a lobster's spine that can be labelled from any of the chosen places for its first node to any of them for its last, so what came before no longer matters. Used in [`RESETS4.md`](src/lobster/RESETS4.md).
 
 ![one stretch, place 0 to place 0 and place 0 to place 3](figures/lobster_deg4_reset.png)
+
+## Junction
+
+A node of the spine where the spine itself branches: three pieces of spine meet there. In the picture, the black dots u and v. A plain path has none; an H has two.
+
+![two junctions, u and v](figures/long_arms4_orient.png)
+
+## Stretch
+
+The piece of spine from one junction to the next, or from a junction to a free end, together with the leaves and small branches that hang on it. Its size is its number of nodes, hanging ones included. In the picture above under [Junction](#junction), the thick blue bars are two stretches.
+
+![stretches between junctions](figures/long_arms4_orient.png)

@@ -1,0 +1,4 @@
+rows 17610 good, 0 wrong
+trie 28606 nodes, 6182 classes
+kept 361903 states (0 with empty set), dropped 116839, refused 1
+  refused ebebebebebee
