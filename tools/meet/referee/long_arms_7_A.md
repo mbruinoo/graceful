@@ -96,3 +96,16 @@ with its root on place r(Y), which a composite X offers only if r(Y) ≤ K of X.
 `python3 cert.py`; `g++ -O3 -std=c++17 -o oracle oracle.cpp` (or set `ORACLE`);
 `python3 build.py ends 150 5`; `python3 build.py inner 15 2` (also seeds 3, 4); `python3 worst.py`;
 `python3 orderI.py`; `python3 six.py 1 60 4 600`; `python3 six.py 2 18 6 200`. Needs numpy, scipy.
+
+## Verdict 3: `src/lobster/LONG_ARMS_10.md` §§1–2 stands (asked for later, short pass)
+No gap. By hand: m ≤ 1.4W; c ≤ 3W; 4× between parent stretches gives w(F) > 2m(F); the four rows' x and t ranges are
+right; [w + c(S), |N| − d(S)] is covered, and R3 and R2 fill the middle holes R1 and R4 inherit, each inequality with
+room under conditions 3 (the proof needs about 2S − B ≥ 7.4W where 10W is assumed).
+One thing to notice: I(F) puts the free root **anywhere** inside F's root block, which is more than page eight's rule
+(the middle). The page says so inside §2 and it is valid; "rule as page eight §2" should mention it.
+
+By program (`work_long_arms_7_A/ten.py`, `ten_min.py`; my builder and `six.verify`, nothing of page ten's): trees with
+B − S = 6W, B = 2S − 10W, B = 1.5S − 6W and parent ratio 4 exactly, heights 1–6 (302 trees), a labelling built and
+checked at every breakpoint of the claim at every junction: 60,384 places, all built. End stretches of exactly 100W
+(height 1): 128 places, all built. Controls (equal branches; B − S = 2W; ratio 2.5) fail, in every tree. §§3–6 not read
+as claims; §3 rule-to-real (page eight §3) as in Verdict 1.

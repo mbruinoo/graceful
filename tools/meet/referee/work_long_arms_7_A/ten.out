@@ -1,0 +1,12 @@
+limits, height 1: 150 trees, 9600 places asked, 0 not built
+limits, height 2: 80 trees, 12110 places asked, 0 not built
+limits, height 3: 40 trees, 11996 places asked, 0 not built
+limits, height 4: 20 trees, 11368 places asked, 0 not built
+limits, height 5: 8 trees, 8746 places asked, 0 not built
+limits, height 6: 4 trees, 6564 places asked, 0 not built
+CONTROL equal, height 1: 364 of 1160 not built, 20 of 20 trees
+CONTROL equal, height 3: 2248 of 5528 not built, 20 of 20 trees
+CONTROL near, height 1: 40 of 1280 not built, 20 of 20 trees
+CONTROL near, height 3: 534 of 6224 not built, 20 of 20 trees
+CONTROL wide, height 1: 321 of 1280 not built, 20 of 20 trees
+CONTROL wide, height 3: 1286 of 5326 not built, 20 of 20 trees
