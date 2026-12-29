@@ -35,8 +35,8 @@ rerun until there is none (`bad-coverers 0`).
 * **Base.** Rerun parts 0 and 17 of 32 (183,935 labellings, 0 missed) and all of (4,8) (26,126, 0 missed). The other
   30 parts were not rerun.
 * **Whole words.** Writer's `assemble`, seeds 1 and 2: 2,000 right, 0 wrong.
-* **My own search** (`own.cpp`: min-conflict swaps, tested from the definition). Every word with 22 to 26 nodes (524
-  by two halves' count, each half reporting 524 as the list size) and every D pair: 45,340 built, **0 missed**.
+* **My own search** (`own.cpp`: min-conflict swaps, tested from the definition). Every word with 22 to 26 nodes (524 words)
+  and every D pair: 45,340 built, **0 missed**.
   Random and repetitive words, 27 to 70 nodes: 26 cases it did not find were all built by the writer's construction and
   passed my own test. Control that must fail (`cacacac`, places 2 and 4): none found. 27 to 30 nodes not exhaustive.
 * **Threshold.** Every word with 22 or more nodes has at least 10 nodes on each side (checked). OK.
