@@ -58,7 +58,7 @@ longer depend on q. `cut48.cpp` does the same for (4, 8), which closes with 3 le
 nodes and induction labels it.
 
 **3. Base.** For the pairs of step 2 and 22 ≤ n ≤ 43 (59,380 words) every labelling is built (cuts, walk blocks or direct
-search) and tested on the whole tree from the definition: **0 missed** (BASE_COUNT). ∎
+search) and tested on the whole tree from the definition: **0 missed** (2,956,846 labellings, 26,126 of them for (4, 8)). ∎
 
 Why (4, 8) goes to the cut: one-letter blocks have at most 4 nodes on a side, so they cannot reach place 8, and the
 walk for that pair was labelling words one by one without ending.
