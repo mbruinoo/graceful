@@ -1,4 +1,4 @@
-// The moving pictures of EXPLAINER.md. Brief: notes/briefs/2026-12-29_explainer_gifs.md. One function per picture.
+// The moving pictures of EXPLAINER.md. Briefs: notes/briefs/2026-12-29_explainer_gifs.md and _gifs_2.md. One function per picture.
 // Every labelling shown is found here by search and checked here from the definition.
 //   figures/explain/NN_name.gif   (1000 px wide, loops)   and   figures/explain/NN_name.png (a still: the last frame)
 // Run: node src/figs/explainer.js [08_stack 10_newest ...]   (no name: all)   (needs playwright with chromium, and ffmpeg)
@@ -377,18 +377,100 @@ const tag = (x, y, s, fill = INK, size = 28, back = "#fff") => `<circle cx="${f1
 const fadeIn = (t, t0, d = 0.4) => ease((t - t0) / d);
 const group = (h, op) => op >= 1 ? h : op <= 0 ? "" : `<g opacity="${f1(op)}">${h}</g>`;
 
+// ================= 03: the race against the number of trees, then dominoes =================
+// Times for all trees of one size: Fang 2010 (arXiv 1003.3045), one core of a Core 2 Duo T7200. 31 to 34 are his growth rate
+// 3.09 per node carried on from 30 (marked "about"); 35 is his estimate; 40 and 50 are the same rate carried on from 35.
+function freeTrees(N) {                         // OEIS A000055, by Otter's formula from the rooted trees (A000081)
+  const r = [0n, 1n];
+  for (let n = 1; n < N; n++) { let s = 0n;
+    for (let k = 1; k <= n; k++) { let d = 0n; for (let q = 1; q <= k; q++) if (k % q === 0) d += BigInt(q) * r[q]; s += d * r[n - k + 1]; }
+    r[n + 1] = s / BigInt(n); }
+  const f = [1n];
+  for (let n = 1; n <= N; n++) { let s = 2n * r[n]; for (let i = 1; i < n; i++) s -= r[i] * r[n - i]; if (n % 2 === 0) s += r[n / 2]; f[n] = s / 2n; }
+  return f;
+}
+function randomTree(n, rnd) {                   // a uniformly random labelled tree (Pruefer code)
+  const code = [...Array(n - 2)].map(() => Math.floor(rnd() * n)), deg = Array(n).fill(1), E = [];
+  code.forEach(v => deg[v]++);
+  for (const v of code) { const u = deg.indexOf(1); E.push([u, v]); deg[u]--; deg[v]--; }
+  const last = []; deg.forEach((d, v) => { if (d === 1) last.push(v); }); E.push(last);
+  return E;
+}
+async function race03() {
+  const H = 700, count = freeTrees(35);
+  must(count[5] === 3n && count[20] === 823065n && count[30] === 14830871802n && count[35] === 2262366343746n, "tree counts");
+  const FANG = { 20: 11, 21: 32, 22: 106, 23: 325, 24: 1041, 25: 3098, 26: 9800, 27: 29450, 28: 92218, 29: 279845, 30: 864580 };
+  const DAY = 86400, YEAR = 365.25 * DAY;
+  const words = s => s < 90 ? Math.round(s) + " seconds" : s < 5400 ? Math.round(s / 60) + " minutes" : s < 1.5 * DAY ? Math.round(s / 3600) + " hours"
+    : s < 700 * DAY ? Math.round(s / DAY) + " days" : (s / YEAR).toFixed(1) + " years";
+  const time = n => n < 20 ? "seconds or less" : n <= 30 ? words(FANG[n]) : n < 35 ? "about " + words(FANG[30] * 3.09 ** (n - 30)) : "7.7 years";
+  const far40 = 7.7 * 3.09 ** 5, far50 = 7.7 * 3.09 ** 15;
+  must(far40 > 1800 && far40 < 2300 && Math.abs(far50 / 1e6 - 170) < 15, "40 and 50 nodes");
+  let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const pics = {};
+  for (let n = 4; n <= 35; n++) {
+    const E = randomTree(n, rnd), T = tidy(n, E), ux = Math.min(460 / Math.max(T.w, 1), 90), uy = Math.min(480 / Math.max(T.h, 1), 90);
+    const P = T.pos.map(([x, d]) => [260 + (x - T.w / 2) * ux, 390 + (d - T.h / 2) * uy]);
+    must(P.every((p, i) => P.every((q, j) => i >= j || Math.hypot(p[0] - q[0], p[1] - q[1]) > 14)), "nodes apart, " + n);
+    pics[n] = E.map(([u, v]) => line(P[u], P[v], INK, 3)).join("") + P.map(p => dot(p, 7, INK, INK, 1)).join("");
+  }
+  const at = []; let t0 = 0.2;
+  for (let n = 4; n <= 35; n++) { at[n] = t0; t0 += n < 20 ? 0.18 : n < 31 ? 0.42 : 0.6; }
+  const tAll = t0 + 0.6, tFar = tAll + 1.7, tHand = tFar + 3, tProof = tHand + 3.4, tPush = tProof + 0.6, dur = tPush + 3.8;
+  // ---- dominoes ----
+  const FLOOR = 560, DH = 150, DW = 26;
+  // the angle of a domino at x0 that can fall no further than the face of the next one (at x1, itself at angle b)
+  const rest = (x0, x1, b) => { const free = a => (x0 + DW + DH * Math.sin(a) - (x1 + DW - DW * Math.cos(b))) * Math.cos(b) - (DH * Math.cos(a) - DW * Math.sin(b)) * Math.sin(b) <= 0;
+    let lo = 0, hi = Math.PI / 2; if (free(hi)) return hi; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (free(m)) lo = m; else hi = m; } return lo; };
+  const domino = (x, a) => `<g transform="rotate(${f1(a * 180 / Math.PI)} ${f1(x + DW)} ${FLOOR})"><rect x="${f1(x)}" y="${FLOOR - DH}" width="${DW}" height="${DH}" rx="4" fill="#fff" stroke="${INK}" stroke-width="3.5"/>`
+    + dot([x + DW / 2, FLOOR - DH + 30], 5, INK, INK, 1) + dot([x + DW / 2, FLOOR - 30], 5, INK, INK, 1) + `</g>`;
+  // a hand with one finger out; (x, y) is the finger tip
+  const hand = (x, y) => `<g transform="translate(${f1(x)} ${f1(y)})" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">`
+    + `<path d="M-13 -11H-76C-88 -38 -122 -42 -150 -30L-250 -40V44L-150 40C-135 56 -100 58 -82 46C-66 46 -62 30 -72 24C-60 18 -62 4 -74 3L-13 11C3 11 3 -11 -13 -11Z"/>`
+    + `<path d="M-72 24H-112M-74 3H-116" fill="none"/></g>`;
+  const WIDE = [...Array(9)].map((_, i) => 190 + i * 200), NEAR = [...Array(17)].map((_, i) => 60 + i * 80);
+  const draw = t => {
+    let h = "";
+    if (t < tFar + 3) {
+      const a = 1 - fadeIn(t, tHand - 0.3, 0.3);
+      if (t < tFar) {
+        let n = 4; while (n < 35 && t >= at[n + 1]) n++;
+        const cap = t < tAll ? "Check every tree, one size at a time." : "All checked, by brute force.";
+        let g = pics[n] + text(755, 210, n + " nodes", 56) + text(755, 300, count[n].toLocaleString("en-US"), 52) + text(755, 340, n < 6 ? "trees in all" : "different trees", 28, { fill: GREY })
+          + rect(540, 395, 430, 100, t >= tAll ? "#fff" : YEL, { rx: 12 }) + text(755, 462, time(n), n < 20 ? 46 : 56) + text(755, 530, "to check them all", 28, { fill: GREY });
+        h += text(W / 2, 52, cap, 36) + g + text(W / 2, 682, "one core of a 2006 laptop chip (Fang, 2010)", 26, { fill: GREY });
+      } else if (t < tHand) {
+        h += group(text(W / 2, 52, "At the same rate:", 36) + text(W / 2, 240, "40 nodes", 40, { fill: GREY }) + text(W / 2, 315, "about 2,000 years", 72)
+          + group(text(W / 2, 450, "50 nodes", 40, { fill: GREY }) + text(W / 2, 525, "about 170 million years", 72), fadeIn(t, tFar + 1)), Math.min(fadeIn(t, tFar, 0.3), a));
+      }
+    }
+    if (t >= tHand && t < tProof) {                  // one at a time: each falls only when the hand reaches it
+      const s = t - tHand, hit = [0.6, 1.6, 2.6];
+      let g = text(W / 2, 52, "Checking is knocking them over one by one.", 36) + line([0, FLOOR], [W, FLOOR], INK, 3);
+      WIDE.forEach((x, i) => g += domino(x, i < 3 ? Math.PI / 2 * clamp((s - hit[i]) / 0.55) ** 2 : 0));
+      const key = [[0, 40], [0.35, WIDE[0] - 45], [0.6, WIDE[0]], [1.0, WIDE[0]], [1.35, WIDE[1] - 45], [1.6, WIDE[1]], [2.0, WIDE[1]], [2.35, WIDE[2] - 45], [2.6, WIDE[2]], [3.4, WIDE[2] + 30]];
+      let k = 0; while (k + 2 < key.length && s > key[k + 1][0]) k++;
+      const hx = mix(key[k][1], key[k + 1][1], ease((s - key[k][0]) / (key[k + 1][0] - key[k][0])));
+      g += hand(hx, FLOOR - DH + 22);
+      h += group(g, Math.min(fadeIn(t, tHand, 0.3), 1 - fadeIn(t, tProof - 0.25, 0.25)));
+    }
+    if (t >= tProof) {                               // close together: one push
+      const s = t - tPush, own = NEAR.map((_, i) => Math.PI / 2 * clamp((s - i * 0.17) / 0.5) ** 2), ang = [];
+      for (let i = NEAR.length - 1; i >= 0; i--) ang[i] = i === NEAR.length - 1 ? own[i] : Math.min(own[i], rest(NEAR[i], NEAR[i + 1], ang[i + 1]));
+      let g = text(W / 2, 52, "A proof: each one knocks over the next.", 36) + line([0, FLOOR], [W, FLOOR], INK, 3);
+      NEAR.forEach((x, i) => g += domino(x, ang[i]));
+      const hx = s < 0 ? mix(-60, NEAR[0], ease((s + 0.6) / 0.6)) : mix(NEAR[0], -120, ease((s - 0.3) / 0.8));
+      g += hand(hx, FLOOR - DH + 22);
+      h += group(g, fadeIn(t, tProof, 0.3));
+    }
+    return h;
+  };
+  await record("03_race", H, dur, draw, 14);
+}
+
 // ================= 03: why it gets hard =================
 async function hard03() {
-  const H = 700, counts = { 5: 3, 6: 6, 7: 11, 8: 23 }, forests = {};
-  for (const n of [5, 6, 7, 8]) { forests[n] = allTrees(n); must(forests[n].length === counts[n], "number of trees on " + n); }
-  const grid = (n, cols) => {
-    const rows = Math.ceil(forests[n].length / cols), cw = 960 / cols, ch = Math.min(220, 540 / rows), y0 = 110 + (560 - rows * ch) / 2;
-    return forests[n].map((E, i) => { const T = tidy(n, E), ux = Math.min(cw * 0.75 / Math.max(T.w, 1), 60), uy = Math.min(ch * 0.66 / Math.max(T.h, 1), 58);
-      const inRow = Math.min(cols, forests[n].length - Math.floor(i / cols) * cols);
-      const cx = 500 + (i % cols - (inRow - 1) / 2) * cw, cy = y0 + Math.floor(i / cols) * ch + ch / 2;
-      const P = T.pos.map(([x, d]) => [cx + (x - T.w / 2) * ux, cy + (d - T.h / 2) * uy]);
-      return E.map(([u, v]) => line(P[u], P[v], INK, 3)).join("") + P.map(p => dot(p, n > 6 ? 7 : 9, INK, INK, 1)).join(""); }).join("");
-  };
+  const H = 700;
   // the new leaf: over all numbered trees on 7 nodes and all places for one more leaf, the case where the most old numbers
   // MUST change: every graceful numbering of the bigger tree differs from the old one in at least that many nodes
   let pick = { forced: 0 };
@@ -410,18 +492,12 @@ async function hard03() {
   const T = tidy(8, E2), ux = Math.min(640 / T.w, 190), uy = Math.min(360 / T.h, 130);
   const P = T.pos.map(([x, d]) => [500 + (x - T.w / 2) * ux, 390 + (d - T.h / 2) * uy]);
 
-  const tSix = 2, tSeven = 3.6, tEight = 5.4, tCount = 8, tTree = 11.4, tLeaf = 13.4, tTry = 14.8, tNew = 17.4, tEnd = 19.4, dur = tEnd + 3;
-  const CAP = [[0, "All the trees on 5 nodes: 3."], [tSix, "On 6 nodes: 6."], [tSeven, "On 7 nodes: 11."], [tEight, "On 8 nodes: 23."],
-    [tCount, "Then the number of trees runs away."], [tTree, "A solved tree: every difference once."], [tLeaf, "Add one leaf. Keep the old numbers?"],
+  const tTree = 0, tLeaf = 2, tTry = 3.4, tNew = 6, tEnd = 8, dur = tEnd + 2.8;
+  const CAP = [[tTree, "A solved tree: every difference once."], [tLeaf, "Add one leaf. Keep the old numbers?"],
     [tTry, "Only 8 is left, and a difference repeats."], [tNew, "Change the numbers, and it works."], [tEnd, "At least " + forced + " of the 7 old numbers had to change."]];
   const draw = t => {
     let h = caption(CAP, t);
-    if (t < tCount) { const [n, cols, t0] = t < tSix ? [5, 3, 0] : t < tSeven ? [6, 3, tSix] : t < tEight ? [7, 4, tSeven] : [8, 6, tEight];
-      return h + group(grid(n, cols), Math.min(t0 ? fadeIn(t, t0, 0.3) : 1, 1 - fadeIn(t, tCount - 0.3, 0.3))); }
-    if (t < tTree) { [["10 nodes", "106", 0], ["20 nodes", "823,065", 0.8], ["35 nodes", "2,262,366,343,746", 1.6]].forEach(([a, b, d], i) => {
-        const y = 230 + i * 150; h += group(text(500, y, a, 34, { fill: GREY }) + text(500, y + 68, b, 70), Math.min(fadeIn(t, tCount + d), 1 - fadeIn(t, tTree - 0.3, 0.3))); });
-      return h; }
-    const show = fadeIn(t, tTree), leaf = fadeIn(t, tLeaf), tried = t >= tTry;
+    const leaf = fadeIn(t, tLeaf), tried = t >= tTry;
     const after = t >= tNew + 0.6;
     const label = u => u < 7 ? (after ? g[u] : f[u]) : (after ? g[7] : tried ? 8 : "?");
     let edges = "", tags = "", nodes = "";
@@ -437,7 +513,7 @@ async function hard03() {
       let mark = ""; if (u === 7 && !after) mark = `<circle cx="${f1(P[u][0])}" cy="${f1(P[u][1])}" r="36" fill="${YEL}"/>`;
       if (after && u < 7 && g[u] !== f[u]) mark = `<circle cx="${f1(P[u][0])}" cy="${f1(P[u][1])}" r="36" fill="${YEL}"/>`;          // yellow: changed
       nodes += group(mark + node(P[u], label(u), INK, 25, 32), op); }
-    return h + group(edges + tags + nodes, show);
+    return h + edges + tags + nodes;
   };
   await record("03_hard", H, dur, draw, 14);
 }
@@ -620,30 +696,60 @@ async function maps06() {
   await record("06_maps", H, dur, draw, 14);
 }
 
-// ================= 07: the same plan =================
-async function same07() {
-  const H = 700, M = mapOf(SEEDS, 120, 100, 880, 610), C = fourColour(M);
-  const little = (x, y) => M.cells.map((p, i) => country(p.map(q => [x + (q[0] - 500) * 0.27, y + (q[1] - 355) * 0.27]), HUES[C[i]], 0.75, INK, 2)).join("");
-  const TE = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [2, 6], [6, 7], [3, 8]], TT = tidy(9, TE);
-  const tree = (x, y) => { const P = TT.pos.map(([a, d]) => [x + (a - TT.w / 2) * 60, y + (d - TT.h / 2) * 52]); return TE.map(([u, v]) => line(P[u], P[v])).join("") + P.map(p => dot(p, 10, INK, INK)).join(""); };
-  const box = (x, y, k, mark) => {              // k: 0 to 1, how much of the tick is drawn
-    let h = `<rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="8" fill="${mark === "open" ? YEL : "#fff"}" stroke="${INK}" stroke-width="3.5"/>`;
-    if (mark === "tick" && k > 0) h += `<path d="M${x - 22} ${y + 2}l15 17l31 -40" fill="none" stroke="${GREEN}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="${f1(90 * (1 - k))}"/>`;
-    return h; };
-  const t1 = 2, t2 = 3.4, t3 = 6, t4 = 8, t5 = 9.8, dur = t5 + 3.6;
-  const CAP = [[0, "The same plan for maps and for trees."], [t1, "Half one."], [t3, "Half two."],
-    [t5, "For trees, the second half is missing."]];
+// ================= 07: the two lists, on two shelves =================
+async function lists07() {
+  const H = 760, TOP = 300, LOW = 600;            // the two shelves
+  // a country with k neighbours, drawn as a disc inside a ring of k parts
+  const around = (x, y, k, R = 62) => { const pt = (r, a) => `${f1(x + r * Math.cos(a))} ${f1(y + r * Math.sin(a))}`; let h = "";
+    for (let i = 0; i < k; i++) { const a = -Math.PI / 2 + 2 * Math.PI * i / k, b = a + 2 * Math.PI / k, big = k === 1 ? 1 : 0;
+      h += `<path d="M${pt(R, a)}A${R} ${R} 0 ${big} 1 ${pt(R, b)}L${pt(R * 0.48, b)}A${R * 0.48} ${R * 0.48} 0 ${big} 0 ${pt(R * 0.48, a)}Z" fill="#fff" stroke="${INK}" stroke-width="3"/>`; }
+    return h + dot([x, y], R * 0.48, YEL, INK, 3) + text(x, y + 11, k, 32); };
+  const card = (x, y, inner = "") => rect(x - 36, y - 46, 72, 92, "#fff", { rx: 8, stroke: INK }) + inner;
+  const tick = (x, y, k) => k <= 0 ? "" : `<path d="M${x - 18} ${y + 2}l12 14l26 -32" fill="none" stroke="${GREEN}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="${f1(70 * (1 - clamp(k)))}"/>`;
+  const shelf = y => rect(30, y, 940, 14, PALE, { rx: 4 });
+  const nodes = (P, E, col = INK, sw = 3.5, r = 9) => E.map(([u, v]) => line(P[u], P[v], col, sw)).join("") + P.map(p => dot(p, r, col, col, 1)).join("");
+  // two tiny pieces: two leaves on one node; a leaf at the end of a short tail. The dashed line goes on to the rest of the tree.
+  const dash = (a, b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${GREY}" stroke-width="3.5" stroke-dasharray="7 9"/>`;
+  const cherry = (x, y) => dash([x, y], [x, y - 72]) + nodes([[x, y], [x - 45, y + 55], [x + 45, y + 55]], [[0, 1], [0, 2]], INK, 3.5, 11);
+  const tail = (x, y) => dash([x, y - 20], [x, y - 72]) + nodes([[x, y - 20], [x, y + 20], [x, y + 60]], [[0, 1], [1, 2]], INK, 3.5, 11);
+  // one large piece: a caterpillar holding 12 of the 20 nodes of a tree (three fifths); the other 8 nodes grey
+  const big = (x, y) => { const sp = [...Array(6)].map((_, i) => [x - 150 + i * 60, y]), leaves = [0, 1, 2, 3, 4, 5].map(i => [sp[i][0], y + 58]);
+    const rest = [[x + 210, y], [x + 260, y - 45], [x + 310, y - 45], [x + 260, y + 45], [x + 310, y + 45], [x + 360, y + 45], [x + 210, y + 58], [x + 360, y - 45]];
+    const re = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5], [0, 6], [2, 7]];
+    const C = sp.concat(leaves), ce = [0, 1, 2, 3, 4].map(i => [i, i + 1]).concat([0, 1, 2, 3, 4, 5].map(i => [i, 6 + i]));
+    must(C.length === 12 && rest.length === 8, "three fifths");
+    return line(sp[5], rest[0], GREY, 3.5) + nodes(rest, re, GREY) + nodes(C, ce, BLUE, 5, 11); };
+  const t76 = 6.4, tRoad = 10.6, tTree = 14.2, tBig = 16.2, tGap = 17.8, tAsk = 19, dur = 22.6;
+  const CAP = [[0, "Maps, 1879."], [3.4, "Five neighbours: the argument for taking it out failed."], [t76, "Maps, 1976: the shelves meet."],
+    [tRoad, "Long lobsters, at most 3 edges a node: they meet."], [tTree, "All trees: every one has a tiny piece."], [tBig, "What we can take out is large."],
+    [tAsk, "Small enough to be in every tree, and still removable?"]];
   const draw = t => {
-    let h = caption(CAP, t);
-    h += text(270, 130, "maps", 40) + text(730, 130, "trees", 40) + little(270, 245) + tree(730, 245) + line([500, 110], [500, 660], PALE, 3);
-    const r1 = 450, r2 = 605, row = (y, s) => `<rect x="${500 - s.length * 7.4}" y="${y - 30}" width="${s.length * 14.8}" height="42" fill="#fff"/>` + text(500, y, s, 34);
-    h += group(row(r1 - 58, "pieces we can cut out"), fadeIn(t, t1)) + group(row(r2 - 58, "every one contains such a piece"), fadeIn(t, t3));
-    h += group(box(270, r1, fadeIn(t, t2, 0.6), "tick") + box(730, r1, fadeIn(t, t2 + 1, 0.6), "tick") + group(text(780, r1 + 12, "in part", 36, { anchor: "start" }), fadeIn(t, t2 + 1.4)), fadeIn(t, t1));
-    h += group(box(270, r2, fadeIn(t, t4, 0.6), "tick") + box(730, r2, 0, t >= t5 ? "open" : "") + group(text(730, r2 + 18, "?", 52), fadeIn(t, t5)), fadeIn(t, t3));
+    let h = caption(CAP, t) + text(40, 130, "every one must contain one of these", 32, { anchor: "start", fill: GREY })
+      + text(40, 430, "we can take out", 32, { anchor: "start", fill: GREY }) + shelf(TOP) + shelf(LOW);
+    const scene = (a, b) => Math.min(a ? fadeIn(t, a, 0.4) : 1, b ? 1 - fadeIn(t, b - 0.3, 0.3) : 1);
+    if (t < t76) { let g = "";                     // Kempe: 2 to 5 neighbours; no partner for 5
+      [2, 3, 4, 5].forEach((k, i) => { const x = 170 + i * 220;
+        g += group(around(x, TOP - 75, k), fadeIn(t, 0.3 + i * 0.25));
+        if (k < 5) g += group(around(x, LOW - 75, k), fadeIn(t, 1.7 + i * 0.35));
+        else g += group(`<circle cx="${x}" cy="${LOW - 75}" r="62" fill="${YEL}" stroke="${INK}" stroke-width="3.5" stroke-dasharray="10 9"/>` + text(x, LOW - 55, "?", 60), fadeIn(t, 3.4)); });
+      g += text(W / 2, 690, "a country with 2, 3, 4 or 5 neighbours", 30);
+      h += group(g, scene(0, t76)); }
+    const meet = (a, label) => { let g = "";       // the pieces themselves are not drawn: only that each has its partner
+      for (let i = 0; i < 9; i++) { const x = 100 + i * 100;
+        g += card(x, TOP - 60) + text(x, TOP - 49, "…", 34, { fill: GREY }) + group(card(x, LOW - 60) + tick(x, LOW - 60, (t - a - 1 - i * 0.12) / 0.3), fadeIn(t, a + 0.8 + i * 0.12)); }
+      return g + text(W / 2, 690, label, 30); };
+    if (t >= t76 && t < tRoad) h += group(meet(t76, "nearly two thousand patches, checked by computer"), scene(t76, tRoad));
+    if (t >= tRoad && t < tTree) h += group(meet(tRoad, "a finite list; every piece on it comes out"), scene(tRoad, tTree));
+    if (t >= tTree) {
+      let g = cherry(300, TOP - 82) + group(tail(700, TOP - 82), fadeIn(t, tTree + 0.7));
+      g += group(text(300, TOP + 56, "two leaves on one node", 30), fadeIn(t, tTree)) + group(text(700, TOP + 56, "a short tail", 30), fadeIn(t, tTree + 0.7));
+      g += group(big(410, LOW - 85) + text(W / 2, 660, "for example, a caterpillar with three fifths of the tree", 30), fadeIn(t, tBig));
+      g += group(rect(640, 395, 300, 56, YEL, { rx: 10 }) + text(790, 434, "a gap between", 34), fadeIn(t, tGap));
+      h += group(g, fadeIn(t, tTree, 0.4)); }
     return h;
   };
-  await record("07_same_plan", H, dur, draw, 14);
+  await record("07_lists", H, dur, draw, 14);
 }
 
-const ALL = { "03_hard": hard03, "04_caterpillar": caterpillar04, "05_lobster": lobster05, "06_maps": maps06, "07_same_plan": same07, "08_stack": stack08, "10_newest": newest10 };
+const ALL = { "03_race": race03, "03_hard": hard03, "04_caterpillar": caterpillar04, "05_lobster": lobster05, "06_maps": maps06, "07_lists": lists07, "08_stack": stack08, "10_newest": newest10 };
 (async () => { const want = process.argv.slice(2); for (const name of want.length ? want : Object.keys(ALL)) await ALL[name](); })();

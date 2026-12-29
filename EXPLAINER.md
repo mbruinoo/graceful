@@ -39,12 +39,14 @@ One small tree is a napkin puzzle. The trouble is *how many* there are, and that
 
 *Times to 30 nodes and the estimate for 35: [Fang, 2010](https://arxiv.org/abs/1003.3045), on one core of a 2006 laptop chip. 40 and 50 are his growth rate carried on by us.*
 
-<p align="center"><img src="figures/explain/03_hard.gif" width="760" alt="All trees on 5 to 8 nodes, then the counts for 10, 20 and 35 nodes; then a numbered tree of 7 nodes gets one more leaf, and most of its numbers have to change"></p>
+<p align="center"><img src="figures/explain/03_race.gif" width="760" alt="Random trees of 4 to 35 nodes, one per size, with the number of trees and the time to check them all; then the times for 40 and 50 nodes, and dominoes: knocked over one by one, then each knocking over the next"></p>
 
 So every tree up to 35 nodes is known to be graceful, by brute force. A faster computer buys a few more nodes, never all of them.
 
 **Think of dominoes.** Checking trees one by one is knocking over dominoes by hand. A proof shows that *each domino knocks over the next*: then one push is enough,
 to infinity. What is missing is that link. In the picture, one new leaf forces at least 5 of the 7 old numbers to change, so a solved tree does not simply pass its solution on.
+
+<p align="center"><img src="figures/explain/03_hard.gif" width="760" alt="A numbered tree of 7 nodes gets one more leaf, and most of its numbers have to change"></p>
 
 ## 4. A kind of tree that has a rule: caterpillars
 
@@ -97,7 +99,7 @@ proof in miniature, and it is done.
 **That is the whole difficulty in one line: what every tree must contain is small, and what we can take out is large.** Everything below is about making the second list smaller. After the road
 come the crossroads: spines that fork.
 
-<p align="center"><img src="figures/explain/07_same_plan.gif" width="760" alt="Two columns, maps and trees: maps have both halves of the plan; trees have the first half in part and the second is missing"></p>
+<p align="center"><img src="figures/explain/07_lists.gif" width="760" alt="Two shelves, what every one must contain and what we can take out: they do not meet for maps in 1879, meet for maps in 1976 and for long lobsters, and for all trees the pieces above are tiny and the pieces below are large"></p>
 
 ## 8. The move that makes it work: cut, label, stack
 
