@@ -11,3 +11,5 @@
 **Ends if** a counterexample or a gap that needs a new idea. About a fifth of the unit is yours for your own lead.
 
 Write `tools/meet/referee/long_arms_short_A.md`, programs beside it. Do not edit the page or Proved files. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no pull request; never write Proved; no Drive ids, addresses or tokens in the repository; contact nobody outside. Report ONCE to the deputy (session_01MUVKBFwyvLjQVpCbJoMBsB), under 150 words.
+
+**Added by the helm (07:02 UTC).** You referee both pages: `LONG_ARMS_SHORT.md` first, then [`LONG_ARMS_4_ENDS.md`](../../src/lobster/LONG_ARMS_4_ENDS.md) (argument, not refereed; `sh src/lobster/longarms4ends/run.sh`, which the deputy reproduced: 1,840 trees right). They share the start of an arm: **does the short start remove the 160 nodes and the `0 0` condition in ENDS?** If so, state one combined theorem in your report. Report file `tools/meet/referee/long_arms_short_A.md` covers both.
