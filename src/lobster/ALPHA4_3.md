@@ -1,10 +1,10 @@
 # Degree-4 lobsters, letters `0123abcde` with a small table; letter `5` does not close (29 Dec 2026)
 
-**Result (Observation: computer argument, two walks, one session, not refereed).** The letter set `0123abcde` of [`ALPHA4_2.md`](ALPHA4_2.md)
+**Result (Observation: computer argument, two walks, one session; referee A passed, no reader B).** The letter set `0123abcde` of [`ALPHA4_2.md`](ALPHA4_2.md)
 (a lobster with at most 4 edges per node in which every spine node with two branches has a single leaf as one of them) closes with a table of
 **31,166 rows** ([`deg4/auto3/rows_0123abcde.txt.xz`](deg4/auto3/rows_0123abcde.txt.xz), 278 KB) in place of about 5.5 million. Both walks refuse no word.
-The statement itself is not new in this notebook; the table is. The exceptions are those of `ALPHA4_2.md` (the parity family and the
-[201 listed trees](deg4/exceptions.txt)). The full [Conjecture of `DEG4.md`](DEG4.md) is **not** settled. No counterexample was found.
+The statement itself is not new in this notebook; the table is. The exceptions are the parity family and
+30 trees of 8 to 15 nodes ([referee A](../../tools/meet/referee/alpha4_2_onA.md)). The full [Conjecture of `DEG4.md`](DEG4.md) is **not** settled. No counterexample was found.
 
 ![a lobster of this kind with its α-labelling](../../figures/lobster_deg4_twoarm.png)
 
@@ -21,7 +21,7 @@ As in [`ALPHA4_2.md`](ALPHA4_2.md). New here:
 | Check | Result |
 |---|---|
 | Every row from the definition ([`check_rows.py`](deg4/check_rows.py)) | 31,166 rows, 0 wrong |
-| [`collect.cpp`](deg4/auto3/collect.cpp) (reader B's walk, extended to 15 letters) | 367,559 states, 0 refused, seconds |
+| [`collect.cpp`](deg4/auto3/collect.cpp) (reader B's walk, extended to 15 letters) | about 367,000 states (varies with the number of cores), 0 refused, seconds |
 | Second walk [`indep_b.cpp`](deg4/auto3/indep_b.cpp): `auto/indep.cpp` with the two joins of the proof file it left out | 2,195,811 states, 0 refused, about 10 minutes |
 | 2,500 whole trees built from the rows, to 1,995 nodes ([`trees.py`](deg4/auto/trees.py)) | all built |
 

@@ -1,0 +1,2 @@
+joins ok: {'ring': 1000, 'shared': 1000, 'reversal': 1000, 'cap': 1000} far leaf 1000 ; additions seen: 24 ['0e', '1e', '2e', '3e', 'ad', 'ae', 'bd', 'be', 'cd', 'ce', 'da', 'db', 'dc', 'dd', 'de', 'e0', 'e1', 'e2', 'e3', 'ea', 'eb', 'ec', 'ed', 'ee']
+whole words built 1000 not built 0 parity words skipped 0 largest 1000 nodes
