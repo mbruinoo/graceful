@@ -49,3 +49,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * Helm standing order, 29 Dec 18:33 UTC: the deputy may launch reader B itself whenever referee A says stands or stands with a small repair (usual brief, committed); wake the helm when reader B passed and the deputy's rerun matches, at once for a gap. Top-junction reader B launched.
 * 29 Dec 19:21 UTC: two more explainer GIFs launched (brief 2026-12-29_explainer_gifs_2). Wake the helm when both are in.
 * 29 Dec 21:16 UTC: lopsided junctions running in session_01MUVKBFq3CyaLt6PJvqhppx (brief 2026-12-29_lopsided). Eleven-letter unit running in its own session. Wake the helm with either report. Usage 64%, launches stop at 75.
+* 29 Dec 21:31 UTC: lopsided second part running (session_01MUVKBFq3CyaLt6PJvqhppx). If it writes an argument, referee A at once; wake the helm with that or the eleven-letter unit.
