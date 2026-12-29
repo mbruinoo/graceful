@@ -5,7 +5,8 @@ H the height. The same rule in fact works far beyond that: with the lowest paren
 stretch, 89% to 100% of asked root positions build at every height tried (1 to 7), and every skeleton tried has one.
 So the 8^H in page eight looks like a product of its counting argument, not of the construction.
 
-**Status: Observation** (random skeletons to height 7, exact arithmetic; no proof). These are rough labellings;
+**Status: Observation** (random skeletons to height 7, exact arithmetic; no proof; the last two sections are a coarse
+search). These are rough labellings;
 page eight's lemma turns any one with a margin into real trees.
 
 ![share of root positions that build, by height](../../figures/long_arms9_relax.png)
@@ -42,4 +43,31 @@ condition 2 of page eight says.
 * **Equal lengths are out of this rule's reach** already at height 1, where [page five](LONG_ARMS_5.md) shows they can be
   done with more block orders. So comparable lengths need more orders, not longer arguments about this one.
 
-Not tried here: a parent stretch cut in two; lopsided junctions mixed with page four.
+## Why it dies, and which extra move helps
+
+A long parent stretch goes into the gap above the parent child's top block, and every old free end across that gap has to
+move by the stretch's whole length. With comparable lengths the free end is pushed out of its block. That is the wall
+for this rule; only parent children taken as a single piece (nothing crosses) survive.
+
+[`moves.py`](longarms9/moves.py) tries extra moves, re-matching all cut edges to boundaries each time and checking the
+result exactly. Share of root positions built (each parent stretch 8 times the one above):
+
+| lowest parent stretch | height | the one rule | other child in any gap, re-matched | **also parent stretch cut in two** |
+|---|---|---|---|---|
+| 0.3 | 1 / 2 / 3 | .51 / .48 / .47 | the same | **.67 / .75 / .80** |
+| 1 (equal) | 1 / 2 / 3 | .03 / 0 / 0 | the same | **.14 / .09 / 0** |
+
+* Moving the other child's line into other gaps and re-matching **adds nothing**.
+* **Cutting the parent stretch**, with only one part in that gap, adds much. The extra column is a lower bound: the
+  search guesses the parent child's root at a few places only, and was cut off by time at height 3 (40 and 100
+  positions there).
+
+So the next rule to look for cuts the parent stretch, probably in more than two parts as the lengths even out.
+
+## Handover (29 Dec 2026, from the session that wrote pages four to nine)
+
+Open, in order: (1) a rule with the parent stretch cut: start from `joins2` in `moves.py`, replace the guessed root
+places by the exact set (each block order gives an interval of positions, two linear programs), and see which cut orders
+carry the coverage; (2) an argument for page eight's theorem with a condition free of the height (§ above, the table by
+height); (3) lopsided junctions: not tried. The idea on the table is that the heavy branch's stretch does the work of
+page four's Theorem 4.
