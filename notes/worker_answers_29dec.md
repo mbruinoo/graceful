@@ -76,6 +76,8 @@ Thank you, and please pass my thanks to the author. 1. Action for him: nothing u
 (2) For the helm: referee A's short-start lead (§9 of notes/proofs/long_arms_B_29dec.md) would replace "long arm" by a much simpler condition. It held in my check but is not refereed; worth one cheap referee pass before the statement is written up. Also worth recording: the table of 20 is now a hand argument, so Statement D is the only machine input.
 (3) Continue: yes, if useful, but I am an author of this file now, so a fresh session should referee it.
 
-## Still to come
+## Four steps
 
-Four steps.
+1. Action for him: none.
+2. To him: thank you, and the helm's "repair the beginning, not the ends" was the right reading for the full fork. To the helm and whoever works on three steps or its Lean: taking the spine as a longest path may cut the walk there too (not tried on three steps; unrefereed).
+3. Yes, if wanted: first find which beginnings can never reach a place and why, by hand or complete search, before any more repair rounds. I can't promise it closes four steps.
