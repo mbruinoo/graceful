@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 433), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 434), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -50,3 +50,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 29 Dec 19:21 UTC: two more explainer GIFs launched (brief 2026-12-29_explainer_gifs_2). Wake the helm when both are in.
 * 29 Dec 21:16 UTC: lopsided junctions running in session_01MUVKBFq3CyaLt6PJvqhppx (brief 2026-12-29_lopsided). Eleven-letter unit running in its own session. Wake the helm with either report. Usage 64%, launches stop at 75.
 * 29 Dec 21:31 UTC: lopsided second part running (session_01MUVKBFq3CyaLt6PJvqhppx). If it writes an argument, referee A at once; wake the helm with that or the eleven-letter unit.
+* 29 Dec 22:02 UTC: guests unit running (session_01MUVKBDufDVV64hG9EAMS2x); referee A on ENDS11 (session_01MUVKBEApXfUC6gzgptAZoj); lopsided second part running. Wake the helm with any of the three. No full eleven-letter or dfgij run.
