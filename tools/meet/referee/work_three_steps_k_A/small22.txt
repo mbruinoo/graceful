@@ -1,0 +1,27 @@
+n=1 all=1 class=1 parity-without=0 other-without=0 parity-with=0
+n=2 all=1 class=1 parity-without=0 other-without=0 parity-with=0
+n=3 all=1 class=1 parity-without=0 other-without=0 parity-with=0
+n=4 all=2 class=2 parity-without=0 other-without=0 parity-with=0
+n=5 all=2 class=2 parity-without=0 other-without=0 parity-with=0
+n=6 all=4 class=4 parity-without=0 other-without=0 parity-with=0
+n=7 all=6 class=6 parity-without=1 other-without=0 parity-with=0
+  no labelling, not parity, n=8: ((()())(())(()))
+n=8 all=11 class=11 parity-without=0 other-without=1 parity-with=0
+  no labelling, not parity, n=9: ((()())(()())(()))
+n=9 all=18 class=18 parity-without=0 other-without=1 parity-with=0
+  no labelling, not parity, n=10: ((()())(()())(()()))
+  no labelling, not parity, n=10: (((()())(()()))(()))
+n=10 all=37 class=37 parity-without=0 other-without=2 parity-with=0
+n=11 all=66 class=66 parity-without=0 other-without=0 parity-with=0
+  no labelling, not parity, n=12: (((()())(()()))(())(()))
+n=12 all=135 class=135 parity-without=0 other-without=1 parity-with=0
+n=13 all=265 class=264 parity-without=0 other-without=0 parity-with=0
+n=14 all=552 class=548 parity-without=0 other-without=0 parity-with=0
+n=15 all=1132 class=1112 parity-without=1 other-without=0 parity-with=0
+n=16 all=2410 class=2328 parity-without=0 other-without=0 parity-with=0
+n=17 all=5098 class=4809 parity-without=0 other-without=0 parity-with=0
+n=18 all=11020 class=10078 parity-without=0 other-without=0 parity-with=0
+n=19 all=23846 class=20978 parity-without=0 other-without=0 parity-with=0
+n=20 all=52233 class=43950 parity-without=0 other-without=0 parity-with=0
+n=21 all=114796 class=91781 parity-without=0 other-without=0 parity-with=0
+n=22 all=254371 class=192255 parity-without=0 other-without=0 parity-with=0
