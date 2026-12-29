@@ -1,0 +1,2 @@
+control (one-colour pieces): 228 colourings refused
+int: 12 trees (0 skipped: a resized end stretch broke condition 1, or no labelling), 12 colourings, 69 cut edges, all exact or in range, all pieces pairs of D; smallest slack 25; largest n 3.13e+14

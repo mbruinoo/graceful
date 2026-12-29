@@ -1,4 +1,35 @@
-# Referee A: the lemma page (`src/lobster/LONG_ARMS_7.md`, with `LONG_ARMS_6.md` §§2–3), 29 Dec 2026
+# Referee A: page eight, then the lemma page, 29 Dec 2026
+
+## Verdict 1: `src/lobster/LONG_ARMS_8.md` stands
+No counterexample and no broken step. Read in full; own builder.
+
+**Expected weak places, written before attacking:** the β recursion's constants; the margin of the freed root of F;
+whether 8K + 2E + 20 covers the top-end count and edges that skip many blocks; pinned-pinned edges being separated by
+later insertions; end pairs that Statement D refuses (two zeros, equal places).
+
+**By hand.**
+- §2: the four rows and their x are right; rows overlap since B < 3S − w. Each branch is P twice and F twice, so the
+  4β term is enough. With β ≤ 5W at height 0, β_h ≤ 8^h (5 + 19/7) W − 19W/7 ≤ 8^(h+1) W. (The page's last step is this
+  closed form; the step-by-step bound 8·8^h W + 19W would not close, so "β ≤ 5W at the start" is what carries it. Worth one
+  line.) End stretches in fact lose at most 3m.
+- m(F) < w(F)/2: yes. (a)–(d) survive the insertion.
+- §3: |M − rough| ≤ 2K; β(x block) + |D_x − D_y| + β(y block) ≤ 2E in either order, however many blocks are skipped;
+  free ends land with q ≥ 5 and depth ≥ 8. Junction-and-neighbour edges force the stated 0s. Every piece's pair is one
+  of D's. K < 4·2^H, E ≤ K(2e + 1), μ ≥ 2^H(16e + 60): right.
+
+**By program** (`eight.py` on `six.py`; no authors' building code).
+
+| what | result |
+|---|---|
+| theorem's own sizes (conditions 1–4 asserted), heights 1–4, e = 1, 5, 50, pieces at imbalance 2e, node counts in integers, n to 2·10^15 | 240 trees, 4,800 colourings, 85,880 cut edges: all placed, every piece's pair is one of D's |
+| control: pieces of one colour | 228 of 240 colourings refused |
+| whole real trees at smaller sizes (conditions 1 and 2 relaxed, μ set by §3's 8K + 2E + 20), tested as graceful α-labellings | height 1: 28 trees to 138,210 nodes; height 2: 3 trees to 213,993 nodes; 0 failures |
+
+Not done: whole trees at height 3 or more (too slow for the labeller here), or at the theorem's sizes (not possible).
+Long pieces are labelled by reader B's `lib.h`, as an oracle. Statement D was not re-examined.
+
+## Verdict 2: page seven §§3, 4 (and §1, §2, page six, done before the target changed)
+
 
 **Verdict: the lemma (§1), both certificates and Theorem A stand. `LONG_ARMS_6.md` §§2–3 stand. Theorem B needs one
 condition written in (a wording repair, no new idea).** No counterexample. Separately, the page-five gap is a missing
@@ -57,7 +88,11 @@ o(X) ≤ r(Y) + 3 for places near the ends; only the middle places need the cert
 composite X or Y (and so weakens Theorem 3's colour condition) is worth one look: it needs A = X minus its first letter
 with its root on place r(Y), which a composite X offers only if r(Y) ≤ K of X.
 
-## Run
+## Run (page eight)
+`ORACLE=<path to compiled oracle> python3 eight.py int 1 120` (and seed 2); `… eight.py control 1 12`;
+`… eight.py real 1 40 1` (and seed 2 for height 1); `… eight.py real 5 20 2` (also 6, 7).
+
+## Run (pages seven and six)
 `python3 cert.py`; `g++ -O3 -std=c++17 -o oracle oracle.cpp` (or set `ORACLE`);
 `python3 build.py ends 150 5`; `python3 build.py inner 15 2` (also seeds 3, 4); `python3 worst.py`;
 `python3 orderI.py`; `python3 six.py 1 60 4 600`; `python3 six.py 2 18 6 200`. Needs numpy, scipy.
