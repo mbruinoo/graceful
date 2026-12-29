@@ -119,13 +119,24 @@ sums then fill an interval of length ℓ centred at x + y. The first intervals f
 sum intervals must fill [0, 1]. Adding up the squares over each of the three tilings gives Σ ℓ(x+y)² =
 2 Σ ℓx² + 2 Σ ℓy². Since (x+y)² ≤ 2x² + 2y² with equality only if x = y, **every block has x = y**.
 
-## 6. Not done
+## 6. Why the rule does not carry over to bare paths
+
+Kotzig (1973, Remark 13) conjectures that among all subdivisions of one tree only finitely many have no α-labelling.
+The graft of §2 does not give a case of it, because a bare path's two ends are tied. In an α-labelled path the edge
+sums 0 … n − 2 add up to twice all the places minus the two end places p and q. So p + q = s − 1 when n = 2s, and
+p + q = s when n = 2s + 1. One end decides the other, while case (b) asks the piece A for a large first place **and** a
+last node near the top. The lobster hairs are what free the second end. (His Lemma 8 is this passing of a depth along a
+path. His Theorem 6 already covers one bare stretch much longer than the rest of a fixed tree, with no other condition.)
+
+## 7. Not done
 
 * The brief's leads 1 (which root positions a rooted skeleton can have), 2 (patterns in the certificates) and 4 (a
   better search) were not run. So nothing here says whether balanced junctions always have rough labellings.
 * Referee, reader B, Lean. Stretches that are not rich, short stretches, bare legs.
 
-## 7. Prior work
+## 8. Prior work
 
 Method: the joining rule of Kotzig 1973 and page one's graft; pieces by README §43.4. The choice of the root uses the
-Helly property of subtrees (classical). No new literature search beyond [page one](LONG_ARMS.md) §5.
+Helly property of subtrees (classical). One long bare path in any tree: Kotzig 1973, Theorem 6. Trees with many long
+arms of matched sizes: Barrientos and Minion 2016; Barrientos 2025
+([the literature note](../../notes/literature_long_arms_29dec.md)). No new search was made for this page.
