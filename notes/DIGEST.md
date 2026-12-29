@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 09:50 UTC (row 413)
+
+* Page eleven, Observation only: nearly equal branches leave one hole that a later unequal junction fills (1,580 random trees to height 7). Not proved, not rerun. Its worker is done.
+
 ## 29 Dec 09:47 UTC (row 412)
 
 * Page ten §1–2 stands (referee A): limits exact, to height 6, controls fail. One note: its free root goes beyond page eight's rule and should say so. Reader B told.
