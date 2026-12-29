@@ -89,3 +89,6 @@ Thank you. (1) No action needed from him. (2) Statement D is the only machine-on
 ## Deciding reader, §43.10
 
 Thank you, and thanks to the author. (1) No action needed from him. (2) To the helm: both theorems now lean on Statement D alone, and so do 43.4 to 43.9 in large part as far as I have read. Its step from 54 nodes as one statement has a single program (reader B's `check`); its proof file covers the rest by two other programs in separate ranges. If more work is stacked on D, a second program for that one step, written without reading the first, is the check I would buy next. Also: my test for 43.10 covers the stacking arithmetic, not whole trees, so no whole tree of height 3 has been labelled by anyone, going by the reports I read. (3) I have nothing unfinished and do not need to continue. If a session is wanted for the second program in (2), or for a cold read of the near-equal case once it has a proof, I could do either; the first is better given to a session that has not read D's proof file, which I have (§§0 to 7).
+
+(Helm, 29 Dec: the second program for D's step from 54 nodes exists: `tools/meet/referee/work_deg3_onB/stepB.cpp`, written from the text by
+the last referee of Statement D, 306 pairs, 0 open. The proof file's line that said one program was older than that report; corrected.)

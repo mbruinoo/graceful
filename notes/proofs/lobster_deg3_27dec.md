@@ -168,7 +168,7 @@ The words that continue the first exception, 3 1 3 1 3 1 3 1 3 (28 nodes) and so
 | Fact | Writer ([`deg3/`](../../src/lobster/deg3/)) | Referee A ([`work_deg3_A/`](../../tools/meet/referee/work_deg3_A/)) | Reader B ([`check_lobster_deg3/`](check_lobster_deg3/)) |
 |---|---|---|---|
 | step, n ≥ 75 | `drive`, `second` | `stepA` | `check` (part of n ≥ 54) |
-| step, n ≥ 54 | – | – | `check` |
+| step, n ≥ 54 | – | – (the later referee: `stepB`) | `check` |
 | base 22 to 24 | tables of `pairs`, `recheck` | `tabA`, `exactA` | – |
 | base 25 to 40 | `drive`, `one` | `baseA`, `exactA` | – |
 | base 41 to 53 | `drive`, `one` | not finished | `check` |
@@ -176,7 +176,9 @@ The words that continue the first exception, 3 1 3 1 3 1 3 1 3 (28 nodes) and so
 | the three impossible pairs | `one` | `exactA` | `lone` |
 | short formula for the count | in `second` | `parF`: 3,387,671 pairs of words | `tests`: 51,876 cases, 12,635 excluded |
 
-**Every size and every part has at least two separate programs.** The step for n ≥ 54 as one statement has one program (mine), but its sizes 54 to 74 are also in the writer's base, and those from 75 on in the writer's and the referee's step.
+**Every size and every part has at least two separate programs.** The step for n ≥ 54 as one statement has two: mine, and since the
+last referee's report `stepB`, written from the text without sharing code (306 pairs of places, 0 open;
+[`lobster_deg3_onB.md`](../../tools/meet/referee/lobster_deg3_onB.md) §1). When this file was written it had one (mine), but its sizes 54 to 74 are also in the writer's base, and those from 75 on in the writer's and the referee's step.
 
 **What is by hand:** the reduction (§1), the count mod 2, Lemmas 1 and 2 (§2), the two tools (§3), why overlapping strands do no harm and why 54 (§4), the equation for the exceptions (§6). **What stays with the machine:** the finite reading of the step, the base, the smallest sizes of sides, the last search for the exceptions.
 
