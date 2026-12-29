@@ -1,5 +1,6 @@
 # α-labellings of trees with at most 3 edges per node, within 3 steps of a path (reader B, 29 Dec 2026)
 
+**Status: Proved** (computer-assisted; README §43.7; referee A stood, reader B passed, the helm read it and reran the whole check).
 **Reader B's check: passed** (command in §8). Computer-assisted: the proof uses a table of labelled stretches and two finite checks (§7). This page is meant to be read on its own.
 
 **Theorem.** Let T be a tree with at most 3 edges per node that has a path P such that every node is within 3 steps of P. Then **T has an α-labelling exactly when it does not have the parity property (§3) and is not one of five trees**,

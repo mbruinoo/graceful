@@ -6783,31 +6783,34 @@ repository, with the commands: [`lobster_deg4_table`](notes/proofs/lobster_deg4_
 trees (`theorem_43_6_trees`), with the corollary on Question 6.2 and that the 24 trees differ; no `sorry`; the finite parts
 by `native_decide`, which trusts the Lean compiler. Ledger rows 362 to 369.
 
-### 43.7 Beyond lobsters: trees within 3 steps of a spine, at most 3 edges per node
+### 43.7 Beyond lobsters: every tree within 3 steps of a path, at most 3 edges per node
 
-**Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node and a path from a leaf to
-a leaf such that every node is within 3 steps of the path, and no node of the path carries the full two-level fork (a
-branch that splits in two, each half splitting in two again; drawn last in the picture). It has an α-labelling, at every
-size, except when it has the parity property or is one of five lobsters of 8, 9, 10, 10 and 12 nodes. None of these has one.
+**Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node that has a path such that
+every node is within 3 steps of it. It has an α-labelling, at every size, except when it has the parity property or is one
+of five lobsters of 8, 9, 10, 10 and 12 nodes. None of these has one.
 
-![the five exceptions and the excluded fork](figures/cubic3_three_steps_B.png)
+![the eleven things that may hang on a spine node](figures/cubic3_eleven_letters.png)
+
+![the five exceptions](figures/cubic3_eleven_exceptions.png)
 
 **What it answers.** For these trees, the half of Question 6.2, part 1, of Brinkmann, Crevals, Mélot, Rylands and Steffen
 (2012) about at most 3 edges per node has the answer yes, from 13 nodes on. The class contains all lobsters with at most 3
-edges per node (43.3), and the exceptions are the same five: going one step further from the spine adds none. With the full
-fork the question is open; no tree without a labelling was found beyond those listed (all such trees to 22 nodes, and 1,500
-random ones of 30, 60 and 100 nodes, [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md) §5).
+edges per node (43.3), and the exceptions are the same five: going one step further from the spine adds none.
 
-**Method.** That of 43.6 with the ring step alone (Younso, hexagon 2611.01156), a table of 11,610 labelled stretches, and
+**Method.** That of 43.6 with the ring step alone (Younso, hexagon 2611.01156), a table of 17,610 labelled stretches, and
 antichains (De Wulf, Doyen, Henzinger and Raskin 2006) to settle all lengths at once.
 
-Proof: [`notes/proofs/cubic_three_steps_one_file_B.md`](notes/proofs/cubic_three_steps_one_file_B.md) (reader B; own check
-passed); first written in [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md); referee
-[`three_steps_onA.md`](tools/meet/referee/three_steps_onA.md). By hand: the words, the ring join, the parity trees, the
-reduction to a finite check. Machine-only: the table ([`rows10.txt.xz`](src/cubic3/k/rows10.txt.xz), 87 KB, each row tested
-from the definition), the finite check (246,200 states, 2 seconds) and the 366,268 trees of at most 22 nodes. One command:
-`sh src/cubic3/k/check10.sh` (5 minutes). Ledger rows 370 to 372. In Lean
-([`lean/ThreeSteps`](lean/ThreeSteps/README.md)): the theorem as a statement about trees, no `sorry`, using `native_decide`.
+Proof: [`notes/proofs/cubic_three_steps_eleven_B.md`](notes/proofs/cubic_three_steps_eleven_B.md) (reader B; own check
+passed); first written in [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md) and [`K.md`](src/cubic3/k/K.md); referee
+[`three_steps_k_onA.md`](tools/meet/referee/three_steps_k_onA.md). By hand: the words, the ring join, the parity trees, the
+reduction to a finite check. Machine-only: the table ([`rows11.txt.xz`](src/cubic3/k/rows11.txt.xz), 147 KB, each row tested
+from the definition), the finite check (404,660 states) and the 368,386 trees of 2 to 22 nodes. One command:
+`sh tools/meet/referee/work_three_steps_k_B/run.sh` (3 minutes). Ledger rows 375, 379, 383.
+
+**First form, the same day.** Without the full fork (a branch that splits in two, each half splitting in two again) at a
+node of the path: [`cubic_three_steps_one_file_B.md`](notes/proofs/cubic_three_steps_one_file_B.md), 11,610 stretches, ledger
+rows 370 to 373. That form is in Lean ([`lean/ThreeSteps`](lean/ThreeSteps/README.md)) as a statement about trees, no
+`sorry`, using `native_decide` (row 374).
 
 ## 44. Graceful trees obtained by joining at a chosen node
 
