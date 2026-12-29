@@ -1,0 +1,5 @@
+# Brief: referee A on long arms page twelve (29 Dec 2026)
+
+**Target.** [`src/lobster/LONG_ARMS_12.md`](../../src/lobster/LONG_ARMS_12.md) §§1-3: the three-piece lemma, the junction claim (kinds E, F, N) and the theorem (nearly equal branches allowed). Launched under the helm's standing order. **Model: Sonnet:** first referee pass, along a known route.
+**Your job** (CLAUDE.md: referee A): attack it. Write first where you expect it to fail. In particular: (a)-(d) in the three-piece lemma, the root at t included; the margins c, d ≤ 5W and m < 1.39 W; every interval end in §2.2 (kinds N and F); the holes of Fr; the recount in §3 with three pieces; condition 4; anything taken from reader B's §§2-3 and 7 that no longer holds with three pieces on a stretch. Own program, with a control that must fail; do not run the authors'. §§5-6 are observations: not your task.
+**Ends when** you state: stands / gap (where, smallest repair or counterexample). Report `tools/meet/referee/long_arms_12_A.md`; report ONCE to the deputy, under 100 words. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no PR; no model names in the repository.
