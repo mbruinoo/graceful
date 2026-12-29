@@ -93,7 +93,7 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 |---|---|---|
 | Lobsters | all of them, except five small trees and one family that cannot have this labelling | [README 43.3](README.md) |
 | One step past lobsters | every node within 3 edges of the spine; the same five small trees and the family type are the only exceptions | [README 43.7](README.md) |
-| Three long arms | three long lobster arms at one node, whatever their lengths | [README 43.9](README.md) |
+| Three long arms | three lobster arms at one node, whatever their lengths; about 30 nodes per arm can be enough | [README 43.9](README.md) |
 | Spines that branch, one heavy side | any number of forks, if each fork has one stretch that outweighs a neighbouring side | [README 43.8](README.md) |
 | Spines that branch, balanced | see picture 10 | [README 43.10](README.md) |
 
