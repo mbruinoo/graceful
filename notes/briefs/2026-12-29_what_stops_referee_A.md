@@ -1,0 +1,6 @@
+# Brief: referee A on "what stops §43.10", the top junction first (29 Dec 2026)
+
+**Target.** [`src/lobster/WHAT_STOPS.md`](../../src/lobster/WHAT_STOPS.md) §1: three large branches of any relative sizes join at the top node, with no short stretch. Launched under the helm's standing order. **Model: Sonnet:** first pass along a known route.
+**Your job** (CLAUDE.md: referee A): attack it. Write first where you expect it to fail. In particular: that u of width 0 really moves no free end; the free roots of both larger branches for every admissible t, at extreme size ratios and with all three of height H; the bound on the holes against ℓ; the rounding with height H + 1; the edge A–u. Own program, with a control that must fail; do not run the authors'.
+**Then, short:** §3's parity counterexample (check the count, and the smallest two by exhaustive search) and §2's "at most 2^(k+2) places" argument.
+**Ends when** you state for each: stands / gap (where, smallest repair or counterexample). Report `tools/meet/referee/what_stops_A.md`; report ONCE to the deputy, under 100 words. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no PR; no model names in the repository.
