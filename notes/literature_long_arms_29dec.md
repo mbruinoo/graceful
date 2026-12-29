@@ -4,12 +4,13 @@
 [`LONG_ARMS_2.md`](../src/lobster/LONG_ARMS_2.md), and they contain none of what was seen. Three things should change how
 they are written up.
 
-1. **Three [caterpillar](../GLOSSARY.md#caterpillar) [arms](../GLOSSARY.md#arm) at one [node](../GLOSSARY.md#node) may
-   already be known to be [graceful](../GLOSSARY.md#graceful-labelling).** Pakpahan, Mursidah, Novitasari and Sugeng,
-   [AIP Conf. Proc. 1862, 030121 (2017)](https://doi.org/10.1063/1.4991225), Theorem 2 as a search summary gives it: any
-   three caterpillars, each joined by an end of its [spine](../GLOSSARY.md#spine) to one new node, make a graceful tree.
-   **Not read** (publisher blocked from here). No α-labelling is claimed, and arms with legs of 2 nodes
-   ([lobster](../GLOSSARY.md#lobster) arms) are outside it. Read it before anything says "three caterpillar arms".
+1. **Three [caterpillar](../GLOSSARY.md#caterpillar) [arms](../GLOSSARY.md#arm) at one [node](../GLOSSARY.md#node): the
+   printed proof covers only some cases.** Pakpahan, Mursidah, Novitasari and Sugeng,
+   [AIP Conf. Proc. 1862, 030121 (2017)](https://doi.org/10.1063/1.4991225), Theorem 2 states that any three
+   caterpillars, each joined by an end of its [spine](../GLOSSARY.md#spine) to one new node v, make a
+   [graceful](../GLOSSARY.md#graceful-labelling) tree. All 4 pages read on the page images;
+   [details below](#pakpahan-2017-theorem-2). The statement is not contradicted; its labelling rule is graceful only
+   under a size condition.
 2. **"Not within a fixed distance of a spine" is not new by itself.** [α-trees](../GLOSSARY.md#alpha-labelling) with any
    number of long arms are in print, with arms of **equal size**: Barrientos and Minion 2016, Theorem 4.1; and, for two
    attaching nodes, Barrientos 2025, Theorem 2.4. What was not found is arms of **unequal, free lengths**.
@@ -25,7 +26,7 @@ they are written up.
 
 | source | what is proved | containment | read? |
 |---|---|---|---|
-| Pakpahan and others 2017 (above) | three arbitrary caterpillars joined to a node by a spine end: graceful | contains graceful (not α) for three caterpillar arms; does not reach lobster arms or more meeting nodes | search summary only |
+| Pakpahan and others 2017 (above) | states: three caterpillars joined to a node by a spine end are graceful; the rule given works when one arm is a single node or the sizes satisfy one equation | overlaps only in those cases, graceful (α only when the second arm is a single node) | yes, page images |
 | Barrientos, Minion, [J. Algorithms Comput. 48 (2016) 117–125](https://jac.ut.ac.ir), Thm 4.1 | α: a chain of nodes x₁, x₂, …, joined through one node each, two caterpillars of one common size hung by an end at each x; any number | neither. Equal sizes and a middle of 1 node: covers some short-middle cases page two leaves open | yes (verified transcription) |
 | Barrientos, [Utilitas Math. 123 (2025) 195–204](https://doi.org/10.61091/um123-15), Thms 2.4, 2.5 | α: two α-trees of equal size and colour classes hung, by their node numbered 0, on adjacent path nodes; repeated on path-like trees | neither. The arms can be any such α-trees, so arms on arms; sizes must match in pairs | yes (verified transcription) |
 | Barrientos, Minion, [AKCE 17 (2020) 796–800](https://doi.org/10.1016/j.akcej.2019.10.001), Prop. 2 | α: four caterpillars of equal size and about equal diameter at one node, plus leaves | neither (four equal arms; ours has three unequal) | yes (verified transcription) |
@@ -42,8 +43,48 @@ they are written up.
 | Survey rows for Jesintha–Sethuraman (banana trees), Pradhan–Kumar (combs), Mishra–Panigrahi (lobsters), Shan–Zhong (spiders) | families of small depth or bare legs | neither | survey sentences; Shan–Zhong read earlier |
 
 **On the two shapes asked about.** *Three long lobster arms at one node, any lengths:* not found. Known nearby: three
-bare paths (Huang, Kotzig, Rosa); three caterpillars, graceful only and unread (Pakpahan). *Arms on arms to any depth
+bare paths (Huang, Kotzig, Rosa); three caterpillars under a size condition, graceful (Pakpahan). *Arms on arms to any depth
 with free lengths:* not found; with matched sizes see Barrientos 2025 and Sethuraman–Murugan.
+
+## Pakpahan 2017, Theorem 2
+
+Arms T₁, T₂, T₃ with m₁, m₂, m₃ nodes, joined to v at v₁, v₂, v₃. "Odd level" means an odd distance from v.
+
+* **Misprint.** Step 7 of Algorithm 2 gives T₂'s odd levels as r₁+r₃+1, r₁+r₃+2, …, r₁+r₂+r₃. The upper end should
+  be r₁+r₃+m₂−r₂−1. With that reading the rule reproduces the paper's Figure 3 node for node.
+* **When the labelling is graceful** (no exception among all 35,937 ordered triples of caterpillars with at most 7
+  nodes): exactly when m₂ = 1, or **m₂ = s + 1 + d**, where s counts the nodes of T₃ on odd levels and d the
+  neighbours of v₂ inside T₂. Figure 3 satisfies it (7 = 5 + 1 + 1). The step that needs it is the label of v₂,
+  m₂+m₃+r₁: the edges from v₂ into T₂ then have the right lengths only under this equation.
+* **Smallest failure:** three arms of 2 nodes (the [spider](../GLOSSARY.md#spider) with three legs of 2 nodes,
+  7 nodes). The tree is graceful; this rule does not label it.
+* **Choosing which arm is T₂** helps: 4,644 of the 6,545 unordered triples have a working choice. The others do not,
+  and reordering nodes inside a level rescued none of 504 failing triples with arms of at most 5 nodes.
+* **α-labelling?** Exactly when T₂ is a single node. In general it cannot be: the 7-node spider above has none.
+* **Repair.** One change to steps 6 and 7 is enough *when it can be carried out*: keep T₁ as printed, and give
+  W = T₂ + v + T₃ (itself a caterpillar) any graceful labelling with v on 0, raised by r₁; v₁ takes the label above
+  it. This is the leaf lemma. It proves the triple as soon as one of the three pairs has such a W. Every one of the
+  6,545 triples has one (arms of at most 7 nodes, computer search), but 7 of 561 pairs do not take 0 at v, and that
+  some pair always does is **not proved** here. It is a special case of which nodes of a caterpillar can take 0.
+
+Check: [`src/pakpahan.py`](../src/pakpahan.py) (about 30 seconds).
+
+**What may be said:** "Pakpahan and others (2017) state that three caterpillars joined at one node make a graceful
+tree; the labelling given works only under a condition on the sizes."
+
+## Sweep of arXiv and hexagon since 2024
+
+**Nothing found that contains pages one or two, or is contained in them.** New to these pages, by search summary only:
+
+| source | what it says | to us |
+|---|---|---|
+| [arXiv:2605.02303](https://arxiv.org/abs/2605.02303) (2026) | [spiders](../GLOSSARY.md#spider) with legs of three edges, plus leaves at the centre, are graceful | neither (short legs) |
+| [arXiv:2603.05662](https://arxiv.org/abs/2603.05662) (2026) | near α-labellings of a family of trees that have no α-labelling | neither |
+| [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) (2026), already in LITERATURE.md | spiders, one leg of any length | neither (bare legs) |
+
+Limits: web search only; arXiv's listings and hexagon's own index were not browsed (the container cannot reach them,
+and searches aimed at hexagon returned none of its pages). Hexagon preprints already in
+[`LITERATURE.md`](../LITERATURE.md) were not reread. A preprint could be missed.
 
 ## Suggested wording for the "Prior work" sections (not applied)
 
@@ -55,14 +96,13 @@ with free lengths:* not found; with matched sizes see Barrientos 2025 and Sethur
 
 The network of this container blocks publisher sites, open-access ones included. For the author to decide, in order:
 
-1. [Pakpahan and others 2017](https://doi.org/10.1063/1.4991225) (free at AIP). Decides point 1.
-2. Barrientos, Minion, series-parallel operations (survey ref. 543).
-3. Sethuraman, Murugan 2016.
-4. [Hossain and others 2014](https://doi.org/10.1155/2014/194759) (open access).
-5. Burzio, Ferrarese 1998.
+1. Barrientos, Minion, series-parallel operations (survey ref. 543).
+2. Sethuraman, Murugan 2016.
+3. [Hossain and others 2014](https://doi.org/10.1155/2014/194759) (open access).
+4. Burzio, Ferrarese 1998.
 
 ## How far this looked
 
 About a dozen web searches, the stored transcriptions of Kotzig 1973 and three Barrientos(–Minion) papers, and the tree
 and α sections of Gallian's 29th edition (the connector returned the text without the reference list, hence "survey
-ref."). arXiv and hexagon since 2024 got two or three searches, not a sweep. Our own earlier rows were not searched again.
+ref."). For arXiv and hexagon since 2024 see the sweep above. Our own earlier rows were not searched again.

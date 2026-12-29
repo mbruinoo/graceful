@@ -5,6 +5,27 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 07:35 UTC (row 398)
+
+* The short note's Theorem 2 base at 31 nodes: **8 is right**, not 3 (clean rerun from scratch). All 8 are met by stored labellings (checker: 8 right); nothing is open. Referee report corrected.
+
+## 29 Dec 07:20 UTC (row 397)
+
+* Balanced junctions, one level (`src/lobster/LONG_ARMS_5.md`): a certificate (551 block orders, floating point) that the far end of one of three comparable stretches can go anywhere, in the rough sense; from it, an argument joining unlike-sized trees, resting on page three's lemma, which nobody has refereed. My rerun of the saved covers matches. It offers to write page three's lemma with explicit L. Ends page and short start: one referee on both.
+
+## 29 Dec 07:10 UTC (row 396)
+
+* Short start (`src/lobster/LONG_ARMS_SHORT.md`): an argument, not refereed. Three arms, each mixed with 26+ nodes, one still so after 8 letters; "long arm" is no longer needed. My rerun matches (608 rows, 1,624 trees). A fresh Sonnet referee is being launched, as you ordered.
+
+## 29 Dec 07:05 UTC (row 395)
+
+* End junctions without a heavy stretch (`src/lobster/LONG_ARMS_4_ENDS.md`): an argument, not refereed. One arm of 160 or more nodes, not beginning 0 0, replaces the heavy stretch; the other arm may be equal. My rerun matches (1,840 whole trees). Needs a fresh reader.
+
+## 29 Dec 06:50 UTC (rows 392, 394)
+
+* Reader B on the letters `0123abcde`: my rerun matches (31,166 rows 0 wrong; 360,383 states, 0 refused; 1,000 built).
+* Pakpahan 2017: the statement stands unrefuted, but the printed rule (after a step 7 misprint) is graceful only when m2 = 1 or m2 = s+1+d; it fails on the spider 2,2,2. Say the paper states three caterpillar arms, not proves them. Sweep since 2024 (web search only): nothing contains our theorems. My rerun matches.
+
 ## Sent to the acting helm, 29 Dec 06:33 UTC (row 391)
 * **Theorem 4:** reader B passed; ready for Proved.
 
