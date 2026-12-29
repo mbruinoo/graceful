@@ -57,7 +57,7 @@ The network of this container blocks publisher sites, open-access ones included.
 
 1. [Pakpahan and others 2017](https://doi.org/10.1063/1.4991225) (free at AIP). Decides point 1.
 2. Barrientos, Minion, series-parallel operations (survey ref. 543).
-3. [Sethuraman, Murugan 2016](https://doi.org/10.1016/j.endm.2016.05.024) (DOI not checked).
+3. Sethuraman, Murugan 2016.
 4. [Hossain and others 2014](https://doi.org/10.1155/2014/194759) (open access).
 5. Burzio, Ferrarese 1998.
 
