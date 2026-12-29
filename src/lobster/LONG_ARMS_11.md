@@ -2,7 +2,8 @@
 
 **Found.** When the two branches of a junction are nearly equal, [page ten](LONG_ARMS_10.md)'s four orders leave one
 new hole, near the middle of the junction, a few parent stretches wide. A later junction whose branches differ enough
-fills it. So branches of **any** two lengths can meet at a junction, provided one of them has no hole of its own.
+fills it. So nearly equal branches can meet at a junction too, provided one of them has no hole of its own (lengths
+more than a quarter apart are not covered here).
 
 **Status: Observation** (exact sets on random trees to height 7, with controls; a second program on a sample). The
 covering argument of page ten §2 should extend; it is not written out here.
