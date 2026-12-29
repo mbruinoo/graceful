@@ -292,7 +292,7 @@ rule and re-checks halfway, (a)–(d) from scratch; then does the cuts and end p
 | whole trees, height 1: words, pieces labelled, stacked, tested from the definition of α-labelling | 16 trees, up to 107,817 nodes | all right |
 | whole tree, height 2 | 1 tree, 474,742 nodes | right |
 | **control:** pieces of one colour only | 24 trees | 2,996 failures, as required |
-| **control:** one branch of the top junction many times the other | 40 trees | the bound on β breaks in all 40, as required |
+| **control:** one branch of the top junction many times the other | 40 trees | the bound on β breaks 40 times, as required |
 | **control:** whole trees with the colour counts ignored in the joining edges | 4 trees | all 4 wrong, as required |
 
 **Limits of the check.** The whole trees are smaller than the theorem asks (conditions 1 and 4 relaxed, keeping
