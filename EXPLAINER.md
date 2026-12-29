@@ -41,7 +41,7 @@ for one tree does not tell you what to do with the next: add one leaf in the wro
 A **caterpillar** is a path, called the spine, with leaves hanging straight off it. For these there is a rule: walk along the spine and hand out numbers
 alternately from the bottom and the top. The arcs nest, longest outside, and it works at every size (Rosa, 1967).
 
-<p align="center"><img src="figures/gloss_spine_caterpillar.png" width="560" alt="A caterpillar: a path with leaves on it"></p>
+<p align="center"><img src="figures/explain/04_caterpillar.gif" width="760" alt="Numbers are handed out along a caterpillar from the bottom and the top, and the arcs appear on the line, longest first; then the same on a longer one"></p>
 
 ## 5. The next step: lobsters
 
