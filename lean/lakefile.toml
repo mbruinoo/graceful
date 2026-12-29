@@ -16,3 +16,8 @@ roots = ["GTCStatement", "Nest", "LegsFirst", "Graceful.Defs", "Graceful.Bridge"
 [[lean_lib]]
 name = "Core"
 roots = ["Stack", "LeafInsert"]
+
+[[lean_lib]]
+name = "Lobster4"
+roots = ["Lobster4.Defs", "Lobster4.Join"]
+precompileModules = true

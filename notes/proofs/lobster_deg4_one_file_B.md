@@ -60,7 +60,7 @@ e+z = t+1 = a+c+1 equals 2(e+a)+4(z+c). Then l = m+1−(2t+1) = 2e+4z+2c. Both m
 A **block** (p, w, q) is a sum labelling of the stretch with word w (w's spine nodes in a path, with their branches) in which the first spine node has own number p and the last spine node has own number
 (size of its colour) − 1 − q. A **cap block** (w, q) is the same for the cap joined to the stretch w, with only q recorded. We call q the **place** where the last spine node ends.
 
-**The table.** The file `deg4/alpha4_refA_rows14_28dec.txt.xz` in the scratch store (SHA-256 unpacked `779e2a91da26738f5a7dceaaa5e29f4a9c53a89416a344cced3dce14ac1775e2`), 1,943,698 lines:
+**The table.** The file [`lobster_deg4_table/rows.txt.xz`](lobster_deg4_table/README.md) (also in the scratch store as `deg4/alpha4_refA_rows14_28dec.txt.xz`; SHA-256 unpacked `779e2a91da26738f5a7dceaaa5e29f4a9c53a89416a344cced3dce14ac1775e2`), 1,943,698 lines:
 `B p w q 1 numbers` is a block, `T S w q 1 numbers` a cap block. `numbers` are own numbers, listed: the cap (in `T` lines), then for each letter the spine node, then each branch node followed by its leaves, the branches in the order of the table in §2.
 (The colour changes at every step along an edge.) Every line is tested from the definition by [`check.py`](../../tools/meet/referee/work_alpha4_B/check.py): 1,943,698 lines, 0 wrong.
 
@@ -131,6 +131,11 @@ python3 -c "import sys; sys.path.insert(0,'.'); import runpy; sys.argv=['witness
 Machine only: the rows exist; Machine Lemmas A and B. No further part was found by hand.
 
 **Cutting the table** (tried, not useful). Rows of at most 11 letters (1,917,969) still pass Lemma A (4,834,039 states). Each of these fails, with a refused word of 28 or 29 nodes: rows of at most 10 letters; cap blocks of at most 9 or blocks of at most 9; rows with p and q at most 6. No table small enough to print was found.
+
+**Smaller table** (added later, 28 Dec 2026; the text above is as it was). Growing a table instead of cutting one worked:
+[14,096 of these rows](../../src/lobster/deg4/small/rows.txt.xz) (122 KB packed) pass reader B's unchanged row check and Lemma A (about 171,000 states, 1 s, 30 MB),
+and leave the same 269 words in Lemma B (i), so (ii) to (iv) stand. One command, from the repository alone:
+`sh src/lobster/deg4/small/check.sh` (about 1 minute on 4 cores). How it was found: [`small/README.md`](../../src/lobster/deg4/small/README.md).
 
 ## 8. Picture, credits, words
 

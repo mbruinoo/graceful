@@ -6777,8 +6777,8 @@ Proof: [`notes/proofs/lobster_deg4_one_file_B.md`](notes/proofs/lobster_deg4_one
 passed); first written in [`ALPHA4.md`](src/lobster/ALPHA4.md); referee
 [`alpha4_onA.md`](tools/meet/referee/alpha4_onA.md). By hand: the joins, the parity obstruction, the reduction to a finite
 check. Machine-only: the table (each row tested from the definition), the finite check (4,862,922 states in reader B's
-program; the author's two programs and the referee's agree that nothing is refused), and the 236,456,826 words with at most 27 nodes. The table is in the scratch store, not
-in this repository. Ledger rows 362 to 364.
+program; the author's two programs and the referee's agree that nothing is refused), and the 236,456,826 words with at most 27 nodes. The table is in this
+repository, with the commands: [`lobster_deg4_table`](notes/proofs/lobster_deg4_table/README.md) (10.9 MB). Ledger rows 362 to 364.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 
