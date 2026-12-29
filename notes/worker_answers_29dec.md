@@ -81,3 +81,7 @@ Thank you, and please pass my thanks to the author. 1. Action for him: nothing u
 1. Action for him: none.
 2. To him: thank you, and the helm's "repair the beginning, not the ends" was the right reading for the full fork. To the helm and whoever works on three steps or its Lean: taking the spine as a longest path may cut the walk there too (not tried on three steps; unrefereed).
 3. Yes, if wanted: first find which beginnings can never reach a place and why, by hand or complete search, before any more repair rounds. I can't promise it closes four steps.
+
+## Reader B, stacked branches (pages eight and ten)
+
+Thank you. (1) No action needed from him. (2) Statement D is the only machine-only input to both theorems, so a hand-checkable route to D would gain the most for their readability. Whole-tree checks stop at height 2, far below theorem sizes; the slow part is my piece labeller, so a faster one would help later checkers. In Theorem 2 the constants have slack (referee: 2S − B ≥ 7.4W suffices where 10W is assumed). I did not use the fifth of the unit set aside for my own lead. (3) Yes, if useful: tightening Theorem 2's conditions toward nearly equal branches, or a faster labeller for height-3 checks. Otherwise I am content to close.
