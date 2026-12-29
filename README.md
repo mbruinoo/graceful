@@ -6793,8 +6793,8 @@ pair), and the answer to the question is yes from 16 nodes on.
 Proof: [`lobster_deg4_nine_letters_B.md`](notes/proofs/lobster_deg4_nine_letters_B.md) (reader B; own check passed); first
 written in [`ALPHA4_2.md`](src/lobster/ALPHA4_2.md) and [`ALPHA4_3.md`](src/lobster/ALPHA4_3.md); referee
 [`alpha4_2_onA.md`](tools/meet/referee/alpha4_2_onA.md). Table: 31,166 labelled stretches (278 KB). Machine-only: the table, the
-finite check, the trees of at most 27 nodes. One command: `sh tools/meet/referee/work_alpha4_2_B/run.sh` (15 minutes). Not in
-Lean. Ledger rows 367, 382, 388, 392.
+finite check, the trees of at most 27 nodes. One command: `sh tools/meet/referee/work_alpha4_2_B/run.sh` (15 minutes).
+In Lean ([`lean/Lobster4Nine`](lean/Lobster4Nine/README.md)): the theorem as a statement about trees, no `sorry`, with `native_decide`. Ledger rows 367, 382, 388, 392.
 
 ### 43.7 Beyond lobsters: every tree within 3 steps of a path, at most 3 edges per node
 
@@ -6852,7 +6852,7 @@ within no fixed distance of a path. The labelling is written down by a rule, wit
 that skips a piece. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
 Barrientos 2025); here the lengths are free.
 
-**Open.** Balanced junctions, where no stretch outweighs either other branch by 22 (equal arms everywhere, for example); short
+**Open.** Many balanced junctions, where no stretch outweighs either other branch by 22 (for one junction see 43.9); short
 stretches; stretches that are not mixed; bare paths.
 
 Proof: [`long_arms_4_B_29dec.md`](notes/proofs/long_arms_4_B_29dec.md) (reader B; own check passed; it needs only Statement D);
@@ -6860,6 +6860,37 @@ first written in [`LONG_ARMS_4.md`](src/lobster/LONG_ARMS_4.md); referee
 [`long_arms_4_onA.md`](tools/meet/referee/long_arms_4_onA.md). By hand: everything except Statement D. Checks: 240, 1,500 and 980
 random trees by three programs, to 30 junctions and 99,847 nodes. One command: `sh notes/proofs/check_long_arms_4_B/run.sh`
 (about 10 minutes). Ledger rows 389 to 391.
+
+### 43.9 Three long arms at one node, of any lengths, and arms on arms
+
+**Theorem (Proved, computer-assisted; 29 Dec 2026).** Join three lobster arms at one node: at most 3 edges per node, and in each
+arm no three bare spine nodes in a row. If two of them are *long* and the third is a mixed stretch of at least 26 nodes, the
+tree has an α-labelling. **There is no condition on how the three lengths compare**, so equal arms are included. An arm is long
+if, for example, it has at least 96 nodes, does not begin with two bare spine nodes, and has no three spine nodes in a row that
+each carry a leaf or a branch with two leaves, or that are in turn bare and with a leg of 2 nodes. (The exact condition, which
+asks less, and "mixed" are in the proof file, §0 and §1.)
+
+![one join with a real labelling](figures/long_arms_graft.png)
+
+![the two orders in which three arms are stacked](figures/long_arms2_orders.png)
+
+**Arms on arms, to any depth.** The proof gives rules that build further: such trees can be used as arms again, under conditions
+on node counts written in the proof file; and any tree with a graceful labelling that puts 0 on a node can be hung on at that
+node (the tree is then graceful).
+
+**Against 43.8.** 43.8 takes any number of junctions, but each needs a heavy stretch; here one junction needs none. Many
+junctions without a heavy stretch are open.
+
+**Method and prior work.** Kotzig's joining rule (1973) stacks the pieces, with one edge that skips a piece; Statement D (43.4)
+labels them. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
+Barrientos 2025). Pakpahan, Mursidah, Novitasari and Sugeng (2017) state that three caterpillars joined at a node are graceful;
+the labelling they give needs a condition on the sizes.
+
+Proof: [`long_arms_B_29dec.md`](notes/proofs/long_arms_B_29dec.md) (reader B; own check passed); first written in
+[`LONG_ARMS.md`](src/lobster/LONG_ARMS.md) and [`LONG_ARMS_2.md`](src/lobster/LONG_ARMS_2.md); referees
+[`long_arms_onA.md`](tools/meet/referee/long_arms_onA.md) and
+[`long_arms_2_onA.md`](tools/meet/referee/long_arms_2_onA.md). By hand: everything except Statement D. One command:
+`sh notes/proofs/check_long_arms_B/run.sh` (about an hour). Ledger rows 376 to 378, 381, 399.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 

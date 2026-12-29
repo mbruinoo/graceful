@@ -1,5 +1,7 @@
 # Graceful labellings of trees with any number of long arms
 
+**Now Proved** (README §43.9): clean proof in [`long_arms_B_29dec.md`](../../notes/proofs/long_arms_B_29dec.md). Status lines below were written before.
+
 **Found.** Take a long lobster stretch and join lobster arms to it, one after another (arms of at least 26 nodes, as long
 as you like; "mixed" below is also needed). The tree has an
 [α-labelling](../../GLOSSARY.md#alpha-labelling), so it is graceful, provided the stretch that follows each arm has
