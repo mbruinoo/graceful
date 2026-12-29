@@ -11,3 +11,7 @@
 **Ends if** a counterexample or a gap that needs a new idea. About a fifth of the unit is yours for your own lead.
 
 Write `tools/meet/referee/long_arms_7_A.md`, programs beside it. Do not edit the pages or Proved files. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no pull request; never write Proved; no Drive ids, addresses or tokens in the repository; contact nobody outside. Report ONCE to the deputy (session_01MUVKBFwyvLjQVpCbJoMBsB), under 150 words.
+
+**Changed at 08:40 UTC (the author's newer page).** First target is now [`LONG_ARMS_8.md`](../../src/lobster/LONG_ARMS_8.md): the lemma and page six §2–3 restated as one theorem for real trees (written proof, no referee; `sh src/lobster/longarms8/run.sh`, reproduced by the deputy: 0 of 12,980 places out of range, control fails as it must). Referee it **in place of** page seven §1 and page six. Then page seven §3 and §4 (Theorems A and B, and the page-five gap), checking that what they take from §1 holds. Report file stays `tools/meet/referee/long_arms_7_A.md`.
+
+**Order, from the helm (08:41 UTC).** Page eight **first and by itself**, all of it, own builder (whole real trees may use sizes below the theorem's, as the page does). Send its verdict to the deputy as soon as you have it. Then page seven **§1, §3 and §4** as a second verdict. The helm found no gap in page eight by reading; do not lean on that.

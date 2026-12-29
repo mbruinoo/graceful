@@ -5,6 +5,18 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 09:00 UTC (row 408)
+
+* Page nine (`LONG_ARMS_9.md`), Observation only: the same rule works far beyond page eight's limit (parent stretches a tenth of an end stretch, to height 7); equal lengths do not. Not rerun. Its worker is near the end of its context and left a handover paragraph.
+
+## 29 Dec 08:55 UTC (row 407)
+
+* Four steps: not closed, not even with one new letter (`src/cubic4/FOUR_STEPS.md`). No tree outside the parity family. Next try suggested: find the beginnings that reach no place, and join those another way.
+
+## 29 Dec 08:50 UTC (row 406)
+
+* Page eight (`LONG_ARMS_8.md`): page six's theorem for real trees with explicit sizes, any height. Written proof, unrefereed; my check matches. The referee now takes page eight, then page seven §3 and §4.
+
 ## 29 Dec 08:45 UTC (row 405)
 
 * The lemma page (`src/lobster/LONG_ARMS_7.md`): written proof plus two certificates, unrefereed; three stretches of 210,000+ nodes take the far end on every place. Its author found a gap in page five §2 (an unstated colour condition), repaired here. My rerun matches. Referee A launched as you ordered.
