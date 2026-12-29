@@ -305,7 +305,7 @@ async function newest10() {
     let h = "";
     if (turn > 0) h += `<g opacity="${f1(turn)}">${bar(X0, B0.t, s, BLUE)}${rect(X0 + B0.t * s, Y, (B0.len - B0.t) * s, BAR, "#90b4de")}${sArc(X0, s, B0.arcs[0], BLUE, 1, thin(0))}</g>`;
     if (turn < 1) { let g = PE.map(([a, b]) => arc([X(PF[a]), Y], [X(PF[b]), Y], 1, 0.9, BLUE, 4)).join("");
-      for (let v = 0; v < 6; v++) g += dot([X(v), Y], 22, "#fff", BLUE, 3) + text(X(v), Y + 9, v, 28);
+      for (let v = 0; v < 6; v++) g += dot([X(v), Y], 22, "#fff", BLUE, 3) + text(X(v), Y + 9, v + 1, 28);
       h += `<g opacity="${f1(1 - turn)}">${g}</g>`; }
     const at = W / 2 - APART[0] / 2;
     h += treeOf(0, at, TOP + DY, 0, BLUE);
@@ -581,11 +581,17 @@ async function maps06() {
   const R = fourColour(M, e), used = new Set([...M.adj[e]].map(j => R[j])), free = [0, 1, 2, 3].find(k => !used.has(k));
   must(free != null, "a colour is left for it");
   console.log("06: country", e, "has neighbours", [...M.adj[e]].join(" "), "; left colour", free);
-  // little patches, for the list: a country with k neighbours around it
-  const patch = (x, y, k) => { let h = ""; const ring = [...Array(k)].map((_, i) => i * 2 * Math.PI / k - Math.PI / 2);
-    for (let i = 0; i < k; i++) { const a = ring[i] - Math.PI / k, b = ring[i] + Math.PI / k, pt = (r, z) => [x + r * Math.cos(z), y + r * Math.sin(z)];
-      h += country([pt(30, a), pt(64, a), pt(70, ring[i]), pt(64, b), pt(30, b)], "#fff", 1, INK, 2.5); }
-    return h + country(ring.map(z => [x + 30 * Math.cos(z - Math.PI / k), y + 30 * Math.sin(z - Math.PI / k)]), YEL, 1, INK, 2.5); };
+  // one true patch of the list, the Birkhoff diamond: four countries with five neighbours each, a middle pair (top and
+  // bottom) sharing a border, the other two (left and right) each touching both of the pair; six countries around them
+  const D = mapOf([[380, 390], [500, 335], [620, 390], [500, 445],                              // left, top, right, bottom
+    [355, 550], [240, 390], [355, 230], [645, 230], [760, 390], [645, 550]], 150, 140, 850, 610);      // the ring, r0 ... r5
+  const WANT = [[1, 3, 4, 5, 6], [0, 2, 3, 6, 7], [1, 3, 7, 8, 9], [0, 1, 2, 9, 4]];
+  WANT.forEach((w, i) => must([...D.adj[i]].sort((a, b) => a - b).join() === w.slice().sort((a, b) => a - b).join(), "the diamond: country " + i + " touches " + [...D.adj[i]].join(" ")));
+  for (let r = 0; r < 6; r++) must(D.adj[4 + r].has(4 + (r + 1) % 6), "the six around it form a ring");
+  for (let i = 0; i < 4; i++) must(D.cells[i].every(([x, y]) => x > 151 && x < 849 && y > 141 && y < 609), "the four lie inside the ring, not on the edge of the map");
+  const diamond = () => { let h = "";
+    D.cells.forEach((p, i) => h += country(p.map(q => [30 + (q[0] - 150) * 0.66, 190 + (q[1] - 140) * 0.66]), i < 4 ? YEL : "#fff", 1, INK, 3));
+    return h; };
   const tColour = 1.2, tBad = 4.6, tList = 7.4, tCut = 10.6, tEasy = 13.6, tOut = 15.6, tPaint = 17, tBack = 18.8, tEnd = 20.6, dur = tEnd + 3;
   const CAP = [[0, "A map."], [tColour, "Four colours: neighbours always differ."], [tBad, "Plan: suppose a map needs five. Take the smallest."],
     [tList, "Every map contains a patch from a finite list."], [tCut, "Cut a patch out, colour the rest, put it back."],
@@ -596,8 +602,9 @@ async function maps06() {
     if (t < tList) { M.cells.forEach(p => m += country(p, "#fff"));
       return h + group(m + `<rect x="360" y="300" width="280" height="90" rx="12" fill="#fff" stroke="${INK}" stroke-width="3"/>` + text(500, 360, "needs five?", 46), Math.min(fadeIn(t, tBad), 1 - fadeIn(t, tList - 0.3, 0.3))); }
     if (t < tEasy) {
-      [3, 4, 5].forEach((n, i) => m += patch(260 + i * 200, 380, n));
-      m += text(850, 400, "…", 60) + text(500, 540, "633 patches", 36, { fill: GREY });
+      m += diamond();
+      for (const x of [545, 700]) m += `<rect x="${x}" y="290" width="130" height="130" rx="12" fill="none" stroke="${GREY}" stroke-width="3" stroke-dasharray="11 9"/>`;
+      m += text(900, 368, "…", 60) + text(500, 580, "633 patches", 40, { fill: GREY });
       return h + group(m, Math.min(fadeIn(t, tList), 1 - fadeIn(t, tEasy - 0.3, 0.3)));
     }
     const away = ease((t - tOut) / 1.0) * (1 - ease((t - tBack) / 1.0));
@@ -624,12 +631,13 @@ async function same07() {
     if (mark === "tick" && k > 0) h += `<path d="M${x - 22} ${y + 2}l15 17l31 -40" fill="none" stroke="${GREEN}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="${f1(90 * (1 - k))}"/>`;
     return h; };
   const t1 = 2, t2 = 3.4, t3 = 6, t4 = 8, t5 = 9.8, dur = t5 + 3.6;
-  const CAP = [[0, "The same plan for maps and for trees."], [t1, "Half one: pieces to cut off and return."], [t3, "Half two: every one has such a piece."],
+  const CAP = [[0, "The same plan for maps and for trees."], [t1, "Half one."], [t3, "Half two."],
     [t5, "For trees, the second half is missing."]];
   const draw = t => {
     let h = caption(CAP, t);
     h += text(270, 130, "maps", 40) + text(730, 130, "trees", 40) + little(270, 245) + tree(730, 245) + line([500, 110], [500, 660], PALE, 3);
-    const r1 = 430, r2 = 565;
+    const r1 = 450, r2 = 605, row = (y, s) => `<rect x="${500 - s.length * 7.4}" y="${y - 30}" width="${s.length * 14.8}" height="42" fill="#fff"/>` + text(500, y, s, 34);
+    h += group(row(r1 - 58, "pieces we can cut out"), fadeIn(t, t1)) + group(row(r2 - 58, "every one contains such a piece"), fadeIn(t, t3));
     h += group(box(270, r1, fadeIn(t, t2, 0.6), "tick") + box(730, r1, fadeIn(t, t2 + 1, 0.6), "tick") + group(text(780, r1 + 12, "in part", 36, { anchor: "start" }), fadeIn(t, t2 + 1.4)), fadeIn(t, t1));
     h += group(box(270, r2, fadeIn(t, t4, 0.6), "tick") + box(730, r2, 0, t >= t5 ? "open" : "") + group(text(730, r2 + 18, "?", 52), fadeIn(t, t5)), fadeIn(t, t3));
     return h;
