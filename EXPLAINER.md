@@ -74,6 +74,8 @@ every longer tree is built from pieces already in it.
 **Missing.** The four-colour proof has both halves: patches that can be cut out, *and* a proof that no map avoids them. For trees we have the first half for many
 pieces. **We do not have the second half**: a proof that every tree contains one of our pieces. So the conjecture is open, and nothing here proves it.
 
+<p align="center"><img src="figures/explain/07_same_plan.gif" width="760" alt="Two columns, maps and trees: maps have both halves of the plan; trees have the first half in part and the second is missing"></p>
+
 ## 8. The move that makes it work: cut, label, stack
 
 Label each piece by itself, in a slightly stronger way: there is one gap on the line with *every* arc above it. (The literature calls this an
