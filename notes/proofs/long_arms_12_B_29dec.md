@@ -4,7 +4,8 @@
 So at a junction the two branches may be equal or nearly equal, at any height, while every parent stretch has only to be at
 most 1/400 of the shortest end stretch. The tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling), so it is graceful.
 
-**Reader B's check: passed** (29 Dec 2026; §6). Computer-assisted through Statement D only. No status is set here.
+**Reader B's check: passed** (29 Dec 2026; §6). Computer-assisted through Statement D only. **Status: Proved** (README §43.10, third
+theorem; set by the helm, 29 Dec 2026).
 First writer: [`LONG_ARMS_12.md`](../../src/lobster/LONG_ARMS_12.md) §§1–3; referee A:
 [`long_arms_12_A.md`](../../tools/meet/referee/long_arms_12_A.md) (no gap).
 

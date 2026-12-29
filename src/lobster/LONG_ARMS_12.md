@@ -4,8 +4,8 @@
 The hole at its middle, which every page since [page eight](LONG_ARMS_8.md) has worked around, is gone. So two equal
 end stretches may meet at a junction, and so may any two nearly equal branches that have no hole of their own.
 
-**Status: argument** (§§1-3, written out in full; computer-assisted through Statement D only, as on the pages before; no
-independent reader yet). §4: checks. §5: Observation. §6: coarse search, a lower bound.
+**Status: §§1-3 Proved** (computer-assisted through Statement D only; README §43.10, third theorem; the text to cite is
+[reader B's file](../../notes/proofs/long_arms_12_B_29dec.md)). §4: checks. §5: Observation. §6: coarse search, a lower bound.
 
 ![an end stretch in three pieces, root on top at the middle](../../figures/long_arms12_three.png)
 
