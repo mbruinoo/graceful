@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 21:30 UTC (row 432)
+
+* Lopsided junctions: **Observation** only. The small stretch placed inside the big branch reaches all root places but two short gaps, size ratio tested to 2,534; my rerun matches. Gaps survive under further junctions, so no new trees yet.
+
 ## 29 Dec 20:05 UTC (row 429)
 
 * Top junction: reader B passed and my rerun matches (23 of 23 whole trees, controls fail). Ready for your status.
