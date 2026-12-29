@@ -376,21 +376,80 @@ theorem no_hasSum (L : Letters) (v : List Nat) (h : searchWord L v = false) : ¬
 
 /-! ### Testing a given labelling -/
 
+/-- Read the branches with `ks` leaves off the front of `xs`. -/
+def fillBrs : List Nat → List Nat → List Br × List Nat
+  | [], xs => ([], xs)
+  | k :: ks, xs =>
+    let r := fillBrs ks ((xs.drop 1).drop k)
+    (⟨xs.headD 0, (xs.drop 1).take k⟩ :: r.1, r.2)
+
 /-- The stretch with word `w` and the numbers `xs`, in the order of the items. -/
-def fill (L : Letters) (w : List Nat) (xs : List Nat) : Stretch := Id.run do
-  let mut rest := xs
-  let mut s : Array Nd := #[]
-  for l in w do
-    let x := rest.headD 0
-    rest := rest.drop 1
-    let mut brs : Array Br := #[]
-    for k in letter L l do
-      let y := rest.headD 0
-      rest := rest.drop 1
-      brs := brs.push ⟨y, rest.take k⟩
-      rest := rest.drop k
-    s := s.push ⟨x, brs.toList⟩
-  return s.toList
+def fill (L : Letters) : List Nat → List Nat → Stretch
+  | [], _ => []
+  | l :: w, xs =>
+    let r := fillBrs (letter L l) (xs.drop 1)
+    ⟨xs.headD 0, r.1⟩ :: fill L w r.2
+
+theorem fillBrs_spec (ks : List Nat) (xs : List Nat)
+    (h : (ks.flatMap fun k => 1 :: replicate k 2).length ≤ xs.length) :
+    (fillBrs ks xs).1.map (fun r => r.ls.length) = ks ∧
+    ((fillBrs ks xs).1.flatMap fun r => (1, r.x) :: r.ls.map fun y => (2, y)).map (·.1)
+      = ks.flatMap (fun k => 1 :: replicate k 2) ∧
+    ((fillBrs ks xs).1.flatMap fun r => (1, r.x) :: r.ls.map fun y => (2, y)).map (·.2)
+      = xs.take (ks.flatMap fun k => 1 :: replicate k 2).length ∧
+    (fillBrs ks xs).2 = xs.drop (ks.flatMap fun k => 1 :: replicate k 2).length := by
+  induction ks generalizing xs with
+  | nil => simp [fillBrs]
+  | cons k ks ih =>
+    simp only [flatMap_cons, length_append, length_cons, length_replicate] at h
+    cases xs with
+    | nil => simp at h
+    | cons x xs =>
+      simp only [length_cons] at h
+      obtain ⟨i1, i2, i3, i4⟩ := ih (xs.drop k) (by rw [length_drop]; omega)
+      have hk : (xs.take k).length = k := by rw [length_take]; omega
+      have leaves : ∀ l : List Nat, (l.map fun y => ((2 : Nat), y)).map (·.1) = replicate l.length 2 ∧
+          (l.map fun y => ((2 : Nat), y)).map (·.2) = l := by
+        intro l; induction l with
+        | nil => simp
+        | cons a l ih => exact ⟨congrArg (2 :: ·) ih.1, congrArg (a :: ·) ih.2⟩
+      simp only [fillBrs, drop_succ_cons, drop_zero, headD_cons]
+      refine ⟨by simp only [map_cons, hk, i1], ?_, ?_, ?_⟩
+      · simp only [flatMap_cons, map_append, map_cons, cons_append, (leaves _).1, hk, i2]
+      · simp only [flatMap_cons, map_append, map_cons, cons_append, (leaves _).2, i3, length_append,
+          length_cons, length_replicate]
+        rw [take_succ_cons, take_add]
+      · rw [i4, drop_drop]
+        simp only [flatMap_cons, length_append, length_cons, length_replicate]
+        rw [show k + 1 + (ks.flatMap fun k => 1 :: replicate k 2).length
+          = (k + (ks.flatMap fun k => 1 :: replicate k 2).length) + 1 by omega, drop_succ_cons]
+
+theorem fill_spec (L : Letters) (w xs : List Nat) (h : xs.length = (w.flatMap (kindsOfLetter L)).length) :
+    ((∀ l ∈ w, l < L.length) → Spells L (fill L w xs) w) ∧
+    (items (fill L w xs)).map (·.1) = w.flatMap (kindsOfLetter L) ∧ (items (fill L w xs)).map (·.2) = xs := by
+  induction w generalizing xs with
+  | nil => simp at h; simp [h, fill, items, Spells]
+  | cons l w ih =>
+    rw [flatMap_cons, length_append] at h
+    have hl : (kindsOfLetter L l).length = ((letter L l).flatMap fun k => 1 :: replicate k 2).length + 1 := rfl
+    cases xs with
+    | nil => simp only [length_nil] at h; omega
+    | cons x xs =>
+      rw [length_cons] at h
+      obtain ⟨i1, i2, i3, i4⟩ := fillBrs_spec (letter L l) xs (by omega)
+      obtain ⟨j1, j2, j3⟩ := ih (xs.drop ((letter L l).flatMap fun k => 1 :: replicate k 2).length)
+        (by rw [length_drop]; omega)
+      have hf : fill L (l :: w) (x :: xs) =
+          ⟨x, (fillBrs (letter L l) xs).1⟩ :: fill L w (fillBrs (letter L l) xs).2 := rfl
+      have hit : items (fill L (l :: w) (x :: xs)) =
+          (0, x) :: ((fillBrs (letter L l) xs).1.flatMap fun r => (1, r.x) :: r.ls.map fun y => (2, y)) ++
+            items (fill L w (fillBrs (letter L l) xs).2) := by rw [hf]; simp [items, itemsNd]
+      refine ⟨fun hw => ?_, ?_, ?_⟩
+      · rw [hf]
+        refine ⟨?_, i4 ▸ j1 (fun l hl => hw l (mem_cons_of_mem _ hl))⟩
+        unfold shape; rw [i1]
+      · rw [hit, i4]; simp only [map_cons, map_append, cons_append, i2, j2, flatMap_cons, kindsOfLetter]
+      · rw [hit, i4]; simp only [map_cons, map_append, cons_append, i3, j3, take_append_drop]
 
 /-- Test the numbers `xs` as a labelling of the tree of `v e`, from the definition. -/
 def witness (L : Letters) (v xs : List Nat) : Bool :=
