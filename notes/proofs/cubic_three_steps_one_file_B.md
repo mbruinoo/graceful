@@ -1,5 +1,6 @@
 # α-labellings of trees with at most 3 edges per node, within 3 steps of a spine (reader B, 29 Dec 2026)
 
+**Status: Proved** (computer-assisted; README §43.7; referee A stood, reader B passed, the helm read the hand part and reran the row check and the walk).
 **Reader B's check: passed** (the commands are in §8). Computer-assisted: the proof uses a table of labelled stretches and two finite checks (§7). This page is meant to be read on its own.
 
 **Theorem.** Let T be a tree with at most 3 edges per node that has a path P from a leaf to a leaf (the *spine*) such that every node is within 3 steps of P, and no node of P carries the **full two-level fork**
@@ -131,7 +132,7 @@ The table is not used. Reader B's program ([`small.cpp`](../../tools/meet/refere
 **What is by hand and what is machine only.** By hand: Lemmas 1 to 5 and the theorem from the two machine lemmas; also the words in `e`, `a` alone, which are caterpillars (Rosa 1967: all have α-labellings; Classical). Machine only: the rows exist; Machine Lemmas A and B.
 No further letter set was settled by hand.
 
-**The size of the table.** 11,610 rows, 109 KB packed; small enough to commit. It was not shown to be a minimum.
+**The size of the table.** 11,610 rows, 87 KB packed; small enough to commit. It was not shown to be a minimum.
 
 ## 8. Reader B's check, credits, words
 

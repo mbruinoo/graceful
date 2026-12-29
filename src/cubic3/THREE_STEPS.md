@@ -1,6 +1,6 @@
 # Trees with at most 3 edges per node, within 3 steps of a spine (29 Dec 2026)
 
-**Result (Observation: a computer argument for every size; one session; referee A found no gap, [report](../../tools/meet/referee/three_steps_onA.md); no reader B).** Take a tree with at most 3 edges per node and a path P, from leaf
+**Result (now Proved, computer-assisted: README §43.7, clean proof in [`cubic_three_steps_one_file_B.md`](../../notes/proofs/cubic_three_steps_one_file_B.md); referee A: [report](../../tools/meet/referee/three_steps_onA.md)).** Take a tree with at most 3 edges per node and a path P, from leaf
 to leaf, such that every node is within 3 steps of P and **no node of P carries the full two-level fork** (letter `k` below). It has an α-labelling,
 at every size, except five small lobsters (8, 9, 10, 10, 12 nodes: in the words of §1, `abee`, `acee`, `acae`, `aceee`, `acbee`) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23,
 … nodes), which have none.
