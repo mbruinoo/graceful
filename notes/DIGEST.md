@@ -5,6 +5,22 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 18:34 UTC (row 424)
+
+* Top junction (referee A): stands with at least one junction branch; false as stated for three single stretches (7-node spider). Repair: require a parent-stretch size w in a stated range. §2 and §3 stand.
+
+## 29 Dec 18:16 UTC (row 423)
+
+* What-stops done (`src/lobster/WHAT_STOPS.md`): top junction takes any three large branches (argument; referee A launched). Small branches must be cut, so Statement D's 22 nodes sets the smallest size. One condition is truly needed (parity trees); the others look like limits of the method. Observation: all such trees on 16 to 18 nodes have an α-labelling.
+
+## 29 Dec 17:59 UTC
+
+* All seven explainer GIFs are in EXPLAINER.md. Check section 3's 'every number may have to change' (up to 8 nodes only 5 of 7 were forced). GIFs 3 to 6 are 22 to 24 s.
+
+## 29 Dec 17:47 UTC (row 422)
+
+* Page twelve §§1-3 **stands** (referee A): equal end stretches may join. One sentence to add in §3. Rough labellings only. Reader B at your word.
+
 ## 29 Dec 17:45 UTC (row 421)
 
 * Reader B, short start and ends: **passed**; ready for your status on the refereed statements. It adds two sharper ones (arm 75 at end junctions; 6 letters for three arms), unrefereed; referee A launched on them.
