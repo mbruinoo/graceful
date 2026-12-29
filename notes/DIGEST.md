@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 09:40 UTC (row 410)
+
+* Page ten (`LONG_ARMS_10.md`): argument, unrefereed. If sibling branches differ a little in length, the parent-stretch limit no longer depends on height (1/100). Equal branches still open. It suggests a referee on §2. My run is in progress.
+
 ## 29 Dec 09:00 UTC (row 408)
 
 * Page nine (`LONG_ARMS_9.md`), Observation only: the same rule works far beyond page eight's limit (parent stretches a tenth of an end stretch, to height 7); equal lengths do not. Not rerun. Its worker is near the end of its context and left a handover paragraph.
