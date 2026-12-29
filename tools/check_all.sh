@@ -281,6 +281,14 @@ full && check s43-short "§43.8, §43.9: short arms and exempt end junctions (ab
   "^20 damaged labellings, all refused" "^mode 1 seed 7 BROKEN RULE: 17 of 40 refused" \
   "^mode 2 seed 7 BROKEN RULE: 40 of 40 refused" "^mode 4 seed 7 BROKEN RULE: 35 of 40 refused" "!Traceback"
 
+full && check s43-10c "§43.10 third theorem: small trees and controls (about 20 min; run.sh ends 1 on its last control)" - \
+  "rc=0; D=$B/la12 sh notes/proofs/check_long_arms_12_B/run.sh || rc=\$?; test \$rc = 1" \
+  "=13:^whole trees: 4 right, 0 wrong" "=3:^whole trees: 0 right, 2 wrong" \
+  "=3:^FAIL: row R3 named by the proof fails" "!Traceback"
+full && check s43-10d "§43.10 third theorem: one tree at the theorem's sizes, 51M nodes (about 10 min, 1 GB)" - \
+  "D=$B/la12big sh notes/proofs/check_long_arms_12_B/run.sh big" \
+  "^tree: 51087213 nodes" "^whole trees: 2 right, 0 wrong" "!Traceback" "!^FAIL"
+
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"
 printf '%s\n' "${SUMMARY[@]}"
