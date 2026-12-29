@@ -11,10 +11,10 @@ they are written up.
    [graceful](../GLOSSARY.md#graceful-labelling) tree. All 4 pages read on the page images;
    [details below](#pakpahan-2017-theorem-2). The statement is not contradicted; its labelling rule is graceful only
    under a size condition.
-1. **"Not within a fixed distance of a spine" is not new by itself.** [α-trees](../GLOSSARY.md#alpha-labelling) with any
+2. **"Not within a fixed distance of a spine" is not new by itself.** [α-trees](../GLOSSARY.md#alpha-labelling) with any
    number of long arms are in print, with arms of **equal size**: Barrientos and Minion 2016, Theorem 4.1; and, for two
    attaching nodes, Barrientos 2025, Theorem 2.4. What was not found is arms of **unequal, free lengths**.
-2. **The question is Kotzig's.** Kotzig 1973, Theorem 6 (p. 287): lengthen one edge of any tree enough and it has an
+3. **The question is Kotzig's.** Kotzig 1973, Theorem 6 (p. 287): lengthen one edge of any tree enough and it has an
    α-labelling. Remark 13 conjectures that among all trees of one shape (all subdivisions of one tree) only finitely many
    have none. His stretches are bare paths, ours are lobsters; page three
    ([`LONG_ARMS_3.md`](../src/lobster/LONG_ARMS_3.md), rough labellings) might reach his conjecture's form. No
@@ -82,8 +82,8 @@ tree; the labelling given works only under a condition on the sizes."
 
 The network of this container blocks publisher sites, open-access ones included. For the author to decide, in order:
 
-2. Barrientos, Minion, series-parallel operations (survey ref. 543).
-3. Sethuraman, Murugan 2016.
+1. Barrientos, Minion, series-parallel operations (survey ref. 543).
+2. Sethuraman, Murugan 2016.
 3. [Hossain and others 2014](https://doi.org/10.1155/2014/194759) (open access).
 4. Burzio, Ferrarese 1998.
 
