@@ -1,7 +1,7 @@
 # The Graceful Tree Conjecture, in moving pictures
 
-*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; pictures 3, 4, 6 and 8 are
-stills for now and will move soon.*
+*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; pictures 4 and 10 are
+stills for now, and 6 and 7 have no picture yet.*
 
 **In one line:** a number puzzle about trees has been open since 1967. It is easy for small trees, and nobody knows a rule for all of them. This
 notebook draws the puzzle on a line, cuts trees into pieces, and shows how to put labelled pieces back together for larger and larger kinds of trees.
@@ -77,7 +77,7 @@ Label each piece by itself, in a slightly stronger way: there is one gap on the 
 [α-labelling](GLOSSARY.md#alpha-labelling).) Then one labelled piece fits inside the gap of the next, and each cut edge gets exactly the length that is still free. The joining
 rule is Kotzig's (1973). What we add is control over *where the ends of a piece land*, which is what lets pieces meet.
 
-<p align="center"><img src="figures/lobster_middle_stack.png" width="640" alt="A lobster of 20 nodes in four coloured pieces, stacked inside one another on the line"></p>
+<p align="center"><img src="figures/explain/08_stack.gif" width="760" alt="A lobster of 20 nodes is cut into four pieces; each is labelled on its own small line, the pieces slide inside one another, and the three cut edges take the lengths 6, 11 and 13"></p>
 
 ## 9. What this notebook has shown
 
