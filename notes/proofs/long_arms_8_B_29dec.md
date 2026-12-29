@@ -7,7 +7,8 @@ most two pieces each, labelled with their ends on asked places (README §43.4) a
 runs out of places.
 
 **Reader B's check: passed** (29 Dec 2026; §6). Computer-assisted through Statement D only. **Status: Proved**
-(set by the helm, 29 Dec 2026; README §43.10).
+(set by the helm, 29 Dec 2026; README §43.10). This paragraph is about the first theorem (§§1–6). **Theorem 2** (§7, added
+later): reader B's check passed (§8); its status word is for the helm to enter.
 
 ![the rule that joins two branches](../../figures/long_arms6_rule.png)
 
@@ -415,7 +416,7 @@ each).
 | **control:** equal branches | 40 trees | 1,495 of 7,975 places have none of the four rows; in all 40 trees |
 | **control:** B − S = 2W | 40 trees | 448 places with no row; in all 40 trees |
 | **control:** ratio 2.5 | 40 trees | 1,046 places with no row; in all 40 trees |
-| **control:** colour counts ignored in the joining edges | 4 trees | 3 wrong, 1 right by chance (the colours nearly balance) |
+| **control:** colour counts ignored in the joining edges | 4 trees | 3 wrong, 1 still right |
 
 **Limits.** The whole trees are far smaller than the theorem asks: conditions 1 and 4 are relaxed (ends about 25 W or
 more, parent stretches from about 800 nodes at height 1 and 400 at height 2), with conditions 2 and 3 kept (3 up to the
