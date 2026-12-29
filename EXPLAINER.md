@@ -31,7 +31,7 @@ With 5 nodes there are 3 trees, and you can solve them all on a napkin. Then the
 |---|---|---|---|---|---|---|
 | different trees | 3 | 23 | 106 | 7,741 | 823,065 | 2,262,366,343,746 |
 
-<p align="center"><img src="figures/eight.gif" width="420" alt="Three numberings of one tree of eight nodes; one of them repeats a difference"></p>
+<p align="center"><img src="figures/explain/03_hard.gif" width="760" alt="All trees on 5 to 8 nodes, then the counts for 10, 20 and 35 nodes; then a numbered tree of 7 nodes gets one more leaf, and most of its numbers have to change"></p>
 
 Computers have checked every tree up to 35 nodes ([Fang, 2010](https://arxiv.org/abs/1003.3045)). No amount of checking settles *all* trees, and a solution
 for one tree does not tell you what to do with the next: add one leaf in the wrong place and every number may have to change. A proof needs a **rule**.
