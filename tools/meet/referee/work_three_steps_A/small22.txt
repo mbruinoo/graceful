@@ -1,0 +1,30 @@
+words over ten letters (with the far e) to 22 nodes: 2327936
+n=2 subcubic 1 class(all letters) 1 class(no full fork) 1 | from words 1 1
+n=3 subcubic 1 class(all letters) 1 class(no full fork) 1 | from words 1 1
+n=4 subcubic 2 class(all letters) 2 class(no full fork) 2 | from words 2 2
+n=5 subcubic 2 class(all letters) 2 class(no full fork) 2 | from words 2 2
+n=6 subcubic 4 class(all letters) 4 class(no full fork) 4 | from words 4 4
+NO LABELLING n=7 kfree=1 words: ebee
+n=7 subcubic 6 class(all letters) 6 class(no full fork) 6 | from words 6 6
+NO LABELLING n=8 kfree=1 words: ebae ecee abee ie
+n=8 subcubic 11 class(all letters) 11 class(no full fork) 11 | from words 11 11
+NO LABELLING n=9 kfree=1 words: ecae abae acee je
+n=9 subcubic 18 class(all letters) 18 class(no full fork) 18 | from words 18 18
+NO LABELLING n=10 kfree=1 words: eecae aceee adae
+NO LABELLING n=10 kfree=1 words: acae ke
+n=10 subcubic 37 class(all letters) 37 class(no full fork) 37 | from words 37 37
+n=11 subcubic 66 class(all letters) 66 class(no full fork) 66 | from words 66 66
+NO LABELLING n=12 kfree=1 words: ebcae ekee acbee aiae
+n=12 subcubic 135 class(all letters) 135 class(no full fork) 135 | from words 135 135
+n=13 subcubic 265 class(all letters) 264 class(no full fork) 264 | from words 264 264
+n=14 subcubic 552 class(all letters) 548 class(no full fork) 548 | from words 548 548
+NO LABELLING n=15 kfree=1 words: ebebebee
+n=15 subcubic 1132 class(all letters) 1112 class(no full fork) 1112 | from words 1112 1112
+n=16 subcubic 2410 class(all letters) 2328 class(no full fork) 2327 | from words 2328 2327
+n=17 subcubic 5098 class(all letters) 4809 class(no full fork) 4805 | from words 4809 4805
+n=18 subcubic 11020 class(all letters) 10078 class(no full fork) 10058 | from words 10078 10058
+n=19 subcubic 23846 class(all letters) 20978 class(no full fork) 20915 | from words 20978 20915
+n=20 subcubic 52233 class(all letters) 43950 class(no full fork) 43757 | from words 43950 43757
+n=21 subcubic 114796 class(all letters) 91781 class(no full fork) 91270 | from words 91781 91270
+n=22 subcubic 254371 class(all letters) 192255 class(no full fork) 190929 | from words 192255 190929
+totals: all 368386, no-k 366268, membership mismatches 0
