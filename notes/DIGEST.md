@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 17:59 UTC
+
+* All seven explainer GIFs are in EXPLAINER.md. Check section 3's 'every number may have to change' (up to 8 nodes only 5 of 7 were forced). GIFs 3 to 6 are 22 to 24 s.
+
 ## 29 Dec 17:47 UTC (row 422)
 
 * Page twelve §§1-3 **stands** (referee A): equal end stretches may join. One sentence to add in §3. Rough labellings only. Reader B at your word.
