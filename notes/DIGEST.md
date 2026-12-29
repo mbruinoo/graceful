@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 10:30 UTC (row 414)
+
+* **Page eight: reader B passed** (`notes/proofs/long_arms_8_B_29dec.md`): stacked branches to any height; only Statement D is machine input. Ready for your status. Page ten to follow as a second section. My rerun is running.
+
 ## 29 Dec 09:50 UTC (row 413)
 
 * Page eleven, Observation only: nearly equal branches leave one hole that a later unequal junction fills (1,580 random trees to height 7). Not proved, not rerun. Its worker is done.
