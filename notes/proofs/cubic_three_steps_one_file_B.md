@@ -7,7 +7,7 @@
 (a neighbour v off P with two further neighbours, each of which has two leaves). Then **T has an α-labelling exactly when it does not have the parity property (§3) and is not one of five trees**, with 8, 9, 10, 10 and 12 nodes (§6, picture).
 The trees of the class with the parity property are those of §3, with 7, 15, 23, 31, … nodes.
 
-Trees with the full fork on every possible spine are **not** covered.
+Trees with the full fork on every possible spine are **not** covered here; they are in [`cubic_three_steps_eleven_B.md`](cubic_three_steps_eleven_B.md) (**Proved**).
 
 In particular, for this class the maximum-degree-3 half of Question 6.2, part 1, of Brinkmann, Crevals, Mélot, Rylands and Steffen (2012: for large trees of maximum degree 3, is the parity property the only obstacle?) has the answer yes, from 13 nodes on.
 

@@ -5,7 +5,7 @@ to leaf, such that every node is within 3 steps of P and **no node of P carries 
 at every size, except five small lobsters (8, 9, 10, 10, 12 nodes: in the words of §1, `abee`, `acee`, `acae`, `aceee`, `acbee`) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23,
 … nodes), which have none.
 
-**With the full fork `k`: open.** No tree was found without a labelling, but the method did not close (§5).
+**With the full fork `k`:** closed later the same day, and **Proved**: [`k/K.md`](k/K.md), README §43.7. What follows was written before.
 
 **Why it matters.** It is an infinite class beyond lobsters with almost every shape allowed, and for it the degree-3 half of Question 6.2, part 1, of
 Brinkmann, Crevals, Mélot, Rylands and Steffen (2012) has the answer yes, from 13 nodes on. The question: "Let T be a tree of maximum degree 3 and at least
@@ -64,7 +64,7 @@ after at most four rounds. A fresh search need not find the same rows.
 
 **By hand:** §1 and §2. **By machine only:** the rows, the walk, and the trees of at most 22 nodes.
 
-## 5. The full fork `k` (open)
+## 5. The full fork `k` (open when this was written; now closed, see [`k/K.md`](k/K.md))
 
 * 1,500 random words over all 11 letters at 30, 60 and 100 nodes: every one labelled by direct search ([`scan.cpp`](scan.cpp)). All trees to 22 nodes: above.
 * The walk over all 11 letters **closes each time but still refuses words**: six rounds with 1,430 to 1,859 refused, not falling. Stopped there.

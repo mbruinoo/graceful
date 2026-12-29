@@ -1,5 +1,7 @@
 # The full fork `k`: the eleventh letter closes (29 Dec 2026)
 
+**Now Proved** (computer-assisted): README §43.7, clean proof in [`cubic_three_steps_eleven_B.md`](../../../notes/proofs/cubic_three_steps_eleven_B.md).
+
 **Result (Observation: a computer argument for every size; [referee A](../../../tools/meet/referee/three_steps_k_onA.md), no reader B yet).** Take a tree with at most 3 edges per node and a path P, from leaf
 to leaf, such that every node is within 3 steps of P. It has an α-labelling, at every size, except five small lobsters (8, 9, 10, 10, 12 nodes: `abee`,
 `acee`, `acae`, `aceee`, `acbee`, the same five as with ten letters) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23, … nodes), which have none.
