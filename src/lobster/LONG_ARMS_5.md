@@ -1,5 +1,7 @@
 # Balanced junctions: one end of three stretches can be put anywhere
 
+*29 Dec 2026: §2 is superseded by [page seven](LONG_ARMS_7.md) §3 and §4, which repair a gap: the end positions there need a colour condition this page does not state.*
+
 **Found.** Take three long [lobster](../../GLOSSARY.md#lobster) stretches at one node, none shorter than a tenth of the
 whole. The far end of one of them can be put **anywhere** along the labelling, not only near its bottom or top. This is
 shown in the large-scale form of [page three](LONG_ARMS_3.md) by a finite list of 551 block orders that covers every

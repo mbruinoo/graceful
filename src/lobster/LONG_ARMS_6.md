@@ -1,5 +1,7 @@
 # Junctions on junctions to any depth: one rule writes down a rough labelling
 
+*29 Dec 2026: superseded by [page eight](LONG_ARMS_8.md), which restates the theorem for real trees with explicit sizes (not yet refereed).*
+
 **Found.** One rule writes down a [rough labelling](LONG_ARMS_3.md#1-rough-labelling) for every
 [skeleton](../../GLOSSARY.md#skeleton) in which each junction has two branches, however deep, provided the stretch
 *above* each junction is much shorter than the stretches below it and the two branches at each junction are within a

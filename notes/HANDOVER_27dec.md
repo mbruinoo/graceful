@@ -35,3 +35,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 
 * Page six (helm, 07:54 UTC): its worker (session_01MUVKBEgiNXrqLrknNxmTYB) writes page three's lemma with explicit constants and the real-tree theorem on one page. **When that page is in, launch at once a fresh Sonnet referee A on it** (page six §2–3 included; the referee writes its own builder). Not before.
 * **Held** (helm, 07:56 UTC): reader B on the short start and the ends. One reader B writes both with the combined theorem, after the next usage figure and after the lemma page's referee, which is first in line.
+* Referee A on the lemma pages (session_01MUVKBF8fpyTburo1b9KR5z): page eight first, by itself; then page seven §1, §3, §4. **If page eight stands, launch its reader B at once** (one file, resting only on Statement D and its Lemma 1) (helm, 08:41 UTC).

@@ -1,5 +1,7 @@
 # Skeletons of any shape: rough labellings
 
+*29 Dec 2026: the step from rough to exact (§2) is superseded by the lemma written out in [page seven](LONG_ARMS_7.md) §1 and [page eight](LONG_ARMS_8.md) §3 (neither refereed).*
+
 **Found.** To label a tree with far-apart junctions it is enough to solve a much looser puzzle about a handful of
 intervals on a line (a *rough labelling*, §1). A solution gives an exact
 [α-labelling](../../GLOSSARY.md#alpha-labelling) of every tree of that shape whose stretches are long enough and close
