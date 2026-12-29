@@ -15,6 +15,8 @@ The first table uses the core library only. `Nest.lean` and `LegsFirst.lean` use
 
 **Lobsters of README §43.6** (a separate set of files): [`Lobster4/README.md`](Lobster4/README.md). Machine-checked, no `sorry`, as a theorem about trees (`theorem_43_6_trees`); uses `native_decide`.
 
+**Three steps from a spine, README §43.7:** [`ThreeSteps/README.md`](ThreeSteps/README.md). Machine-checked, no `sorry`, as a theorem about trees (`theorem_43_7_trees`); uses `native_decide`.
+
 ## How to read the definitions (this is the part a person must check)
 
 * A graph is a list of edges between natural numbers; a vertex *is* its label.

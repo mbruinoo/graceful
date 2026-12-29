@@ -6806,7 +6806,8 @@ passed); first written in [`THREE_STEPS.md`](src/cubic3/THREE_STEPS.md); referee
 [`three_steps_onA.md`](tools/meet/referee/three_steps_onA.md). By hand: the words, the ring join, the parity trees, the
 reduction to a finite check. Machine-only: the table ([`rows10.txt.xz`](src/cubic3/k/rows10.txt.xz), 87 KB, each row tested
 from the definition), the finite check (246,200 states, 2 seconds) and the 366,268 trees of at most 22 nodes. One command:
-`sh src/cubic3/k/check10.sh` (5 minutes). Ledger rows 370 to 372.
+`sh src/cubic3/k/check10.sh` (5 minutes). Ledger rows 370 to 372. In Lean
+([`lean/ThreeSteps`](lean/ThreeSteps/README.md)): the theorem as a statement about trees, no `sorry`, using `native_decide`.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 
