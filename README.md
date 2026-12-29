@@ -6914,10 +6914,20 @@ every junction may be balanced and there may be any number of them. The proof is
 have its root on top with an open gap above it, so can the branch one level up. Only the lengths matter for the rule; a rounding
 step then gives the real tree.
 
-**Size.** The trees are very large: for H = 3 and e = 5 the parent stretches have at least 22,400 nodes and the end stretches
-about 10^11. No attempt was made to lower this.
+**Second theorem (Proved, computer-assisted; 29 Dec 2026): sizes free of the height.** Let S and B be the node counts of the smaller
+and the bigger branch at a junction, and W the most nodes on a parent stretch. If at every junction B − S ≥ 6W and
+B ≤ 2S − 10W (and B ≤ 1.5S − 6W when the smaller branch is an end stretch), then 1 and 2 above can be replaced by: parent stretches
+have at most ℓ/100 nodes, and each at least 4 times as many as the next one above it. The reason is a picture: each of the four
+ways of ordering two branches leaves small holes in the places the root can take, and when the lengths differ a little, the
+holes of one order are filled by another.
 
-**Open.** Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
+![the four orders at one junction, and what each leaves out](figures/long_arms10_rows.png)
+
+**Size.** The trees are very large: for H = 3 and e = 5 the parent stretches have at least 22,400 nodes and the end stretches
+about 10^11 in the first theorem. In the second the smallest trees still grow with H, more slowly. No attempt was made to
+lower this.
+
+**Open.** Nearly equal branches without the 8^H ([`LONG_ARMS_11.md`](src/lobster/LONG_ARMS_11.md): an Observation for part of them). Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
 **Method and prior work.** Kotzig's joining rule (1973), with edges that skip pieces; Statement D (43.4) labels the pieces.
@@ -6926,8 +6936,9 @@ Known trees with many long arms and an α-labelling have arms that match in size
 Proof: [`long_arms_8_B_29dec.md`](notes/proofs/long_arms_8_B_29dec.md) (reader B; own check passed); first written in
 [`LONG_ARMS_8.md`](src/lobster/LONG_ARMS_8.md); referee [`long_arms_7_A.md`](tools/meet/referee/long_arms_7_A.md), Verdict 1.
 By hand: everything except Statement D. Checks: the rule and the rounding at the theorem's own sizes by two programs; whole trees
-only at smaller sizes than the theorem asks (heights 1 and 2, to 474,742 nodes). One command:
-`sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes). Ledger rows 402, 406, 411, 414.
+only at smaller sizes than the theorem asks (heights 1 and 2, to 474,742 nodes). The second theorem is §7 of the same proof file;
+first written in [`LONG_ARMS_10.md`](src/lobster/LONG_ARMS_10.md), referee's Verdict 3. Commands:
+`sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 416.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 

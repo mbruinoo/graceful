@@ -8,7 +8,7 @@ runs out of places.
 
 **Reader B's check: passed** (29 Dec 2026; §6). Computer-assisted through Statement D only. **Status: Proved**
 (set by the helm, 29 Dec 2026; README §43.10). This paragraph is about the first theorem (§§1–6). **Theorem 2** (§7, added
-later): reader B's check passed (§8); its status word is for the helm to enter.
+later): reader B's check passed (§8); **Proved**, computer-assisted through Statement D (set by the helm, 29 Dec 2026).
 
 ![the rule that joins two branches](../../figures/long_arms6_rule.png)
 

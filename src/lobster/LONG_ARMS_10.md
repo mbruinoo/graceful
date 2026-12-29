@@ -6,10 +6,9 @@ places that work are **everything except the two ends**, at every height, and no
 [Page eight](LONG_ARMS_8.md)'s condition "parent stretches at most 1/(100·8^H) of an end stretch" becomes "at most
 1/100", for trees whose branches differ in this way.
 
-**Status.** An argument, complete on this page on top of page eight's §2 (rule) and §3 (rough to real) and Statement D
-(README §43.4, **Proved**, computer-assisted). §§1-2: referee A found that they stand ([report](../../tools/meet/referee/long_arms_7_A.md),
-Verdict 3); reader B is at work. One difference from page eight's rule: the free root of the second branch may sit anywhere in its block
-(at least the margin from both ends), not only in the middle.
+**Status: §§1-2 Proved**, computer-assisted through Statement D (29 Dec 2026; README §43.10). The clean proof is §7 of
+[`long_arms_8_B_29dec.md`](../../notes/proofs/long_arms_8_B_29dec.md). One difference from page eight's rule: the free root of the second branch
+may sit anywhere in its block (at least the margin from both ends), not only in the middle. §3: Observation. §5: coarse search.
 
 ![the four orders at one junction](../../figures/long_arms10_rows.png)
 
