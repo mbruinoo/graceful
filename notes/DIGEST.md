@@ -5,6 +5,27 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 17:59 UTC
+
+* All seven explainer GIFs are in EXPLAINER.md. Check section 3's 'every number may have to change' (up to 8 nodes only 5 of 7 were forced). GIFs 3 to 6 are 22 to 24 s.
+
+## 29 Dec 17:47 UTC (row 422)
+
+* Page twelve §§1-3 **stands** (referee A): equal end stretches may join. One sentence to add in §3. Rough labellings only. Reader B at your word.
+
+## 29 Dec 17:45 UTC (row 421)
+
+* Reader B, short start and ends: **passed**; ready for your status on the refereed statements. It adds two sharper ones (arm 75 at end junctions; 6 letters for three arms), unrefereed; referee A launched on them.
+
+## 29 Dec 17:40 UTC (row 420)
+
+* Page twelve (argument, unrefereed): two equal end stretches now join; an end stretch cut in three has no hole. Part B (long parent stretches) stays open. Referee A launched.
+
+## 29 Dec 16:47 UTC (row 419)
+
+* check_all for §43.6 to §43.10: all passed from a clean clone (one entry first had two mistyped wanted lines, fixed; no value changed).
+* Launched your three units (what stops 43.10; page twelve; reader B short start).
+
 ## 29 Dec 10:58 UTC (row 418)
 
 * **§43.10 deciding read: both theorems stand**, no gap. Three wording repairs for you (README first sentence; the two uses of |N|; 'exactly when' to 'if'). check_all still running.

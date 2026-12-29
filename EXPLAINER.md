@@ -1,84 +1,130 @@
-# One page: what this project found, in words you can say out loud
+# The Graceful Tree Conjecture, in moving pictures
 
-*Status words are used exactly as in `CLAUDE.md`. "Proved" means a written argument plus two independent
-referee reads inside this project; none of it has been reviewed by outside mathematicians.*
+*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; the pictures move.*
 
-## The problem
+**In one line:** a number puzzle about trees has been open since 1967. It is easy for small trees, and nobody knows a rule for all of them. This
+notebook draws the puzzle on a line, cuts trees into pieces, and shows how to put labelled pieces back together for larger and larger kinds of trees.
 
-Take any tree with `n` vertices. Number the vertices `0 … n−1` so that the edges, measured as the difference
-of their two end numbers, come out as `1, 2, …, n−1`, each exactly once. The **Graceful Tree Conjecture**
-(Rosa, 1967) says this can always be done. It is open.
+---
 
-## The picture
+## 1. The puzzle
 
-Put the numbers on a line. Each edge becomes a **bracket** (an arch) between two points. "Graceful" means: one
-arch of every width. Everything below is about moving, adding and removing arches in that picture.
+A **tree** is a set of nodes joined by edges, with no loops. Give the nodes the numbers 1, 2, 3, … so that the *differences* along the edges are also
+1, 2, 3, …, each exactly once. Such a numbering is called **graceful**.
 
-## The idea: grow the tree one leaf at a time
+<p align="center"><img src="figures/labelling.gif" width="420" alt="Gracefully labelling a tree of six nodes, one number at a time"></p>
 
-Open a gap in the line, drop in a new point, and hang it on an old point with one new arch. Old arches that span
-the gap get one wider; the rest stay.
+The **Graceful Tree Conjecture** says that every tree has one. It goes back to Ringel, Kotzig and Rosa (1963 to 1967).
 
-**The leaf rule** (Proved; also checked in Lean for all sizes): this keeps the picture graceful exactly when the
-arches spanning the gap are *the widest ones*. Then the new arch has only two possible partners, one each side.
+## 2. The same puzzle on a line
 
-A tree is **buildable** if it can be grown from a single edge this way, graceful at every step.
+Put each node on a line at its number. Each edge becomes an arc, and its difference is now something you can see: the arc's **length**. Graceful means
+*one arc of every length*. This drawing, the **linear diagram**, is how everything in this notebook is done.
 
-## What is Proved
+<p align="center"><img src="figures/five_1_linear.gif" width="760" alt="A labelled tree of five nodes is laid down on a line and becomes a set of arcs"></p>
 
-1. **Arms of any sizes.** A centre with any number of arms, each arm carrying any number of leaves, plus at least
-   one leaf on the centre: always buildable, centre at 0. The recipe is a *two-pointer walk*: two partners, one
-   moves a step each time the other is fed. (README §15, "Unequal arms".)
-2. **The classical diameter-4 labelling is buildable.** The textbook labelling (centre at 0, odd centre degree)
-   was known to be graceful; we show it can be *grown* leaf by leaf, in an explicit order: leaves nearest the
-   middle of their pool come off first. (README §15, Theorem CH.)
-3. **Stacking.** Any graceful tree with a chosen vertex at 0 can sit in the "stomach" of a spider whose legs are
-   added in rings, and stay graceful. (README §13/§15.)
-4. **The two-leaf rule.** Add two points at once. Old arches widen by 0, 1 or 2. There is an exact pattern test
-   for when all widths stay different, and it leaves exactly two widths free for the two new arches.
-   (README §15, "Two leaves at once".)
+## 3. Why it gets hard
 
-## What is observed, not proved
+With 5 nodes there are 3 trees, and you can solve them all on a napkin. Then the number of trees runs away:
 
-* One leaf at a time is **not enough**: 1,514 trees on 12–17 vertices cannot be built that way at all.
-* Two leaves at a time builds **every tree up to 17 vertices** from one edge, including those 1,514.
-* Two leaves at a time alone is **not enough either**: the spider with legs 6, 13, 20 (40 vertices) has no such
-  build. Mixing one-leaf and two-leaf moves builds it.
-* The live conjecture: *every tree can be grown from one edge by one-leaf and two-leaf moves.* It would imply the
-  Graceful Tree Conjecture. It is stronger than that conjecture, so it is not easier; its value is that it comes
-  with a picture and with rules that can be proved family by family.
+| nodes | 5 | 8 | 10 | 15 | 20 | 35 |
+|---|---|---|---|---|---|---|
+| different trees | 3 | 23 | 106 | 7,741 | 823,065 | 2,262,366,343,746 |
 
-## What is new, as far as we could check
+<p align="center"><img src="figures/explain/03_hard.gif" width="760" alt="All trees on 5 to 8 nodes, then the counts for 10, 20 and 35 nodes; then a numbered tree of 7 nodes gets one more leaf, and most of its numbers have to change"></p>
 
-The one-leaf *step* is in print (Dagal–Hugo 2021; MathWorld credits E. Pegg, 2026). We did not find in print: the
-exact rule for when the step is legal, "buildable" as a property, the band lemma and the two-pointer walk, the
-buildability of the classical diameter-4 labelling, or the two-leaf rule. The literature search covered Gallian's
-survey and what could be opened online; several theses and older papers could not be read.
+Computers have checked every tree up to 35 nodes ([Fang, 2010](https://arxiv.org/abs/1003.3045)). No amount of checking settles *all* trees, and a solution
+for one tree does not tell you what to do with the next: in the picture, one new leaf forces at least 5 of the 7 old numbers to change. A proof needs a **rule**.
 
-Also Proved since this page was written: spiders with legs a, b, b+1 (and a few relatives) are built by two-leaf
-moves alone. Two-leaf moves alone **Fail** on 138 of the three-leg spiders up to 55 vertices (first at 40), and the
-number of one-leaf fixes needed grows with size; these families were already known graceful, so this is a limit of
-the method, not a new result about trees.
+## 4. A kind of tree that has a rule: caterpillars
 
-8 Dec, later: mixing one-leaf and two-leaf moves also **Fails**. The spider with legs 5, 20 and 26 (52 vertices)
-cannot be built from any starting edge; two independently written exhaustive searches agree. So "grow every tree
-by inserting one or two leaves" cannot be the whole proof. Do not say the mixed method builds every tree.
+A **caterpillar** is a path, called the spine, with leaves hanging straight off it. For these there is a rule: walk along the spine and hand out numbers
+alternately from the bottom and the top. The arcs nest, longest outside, and it works at every size (Rosa, 1967).
 
-## What not to say
+<p align="center"><img src="figures/explain/04_caterpillar.gif" width="760" alt="Numbers are handed out along a caterpillar from the bottom and the top, and the arcs appear on the line, longest first; then the same on a longer one"></p>
 
-* Not "we proved the conjecture" or "we are close". No all-trees statement is proved.
-* Not "new" without "as far as our search went".
-* Not "verified" for anything beyond the Lean file, which checks the leaf rule and the two-pointer lemma only.
+## 5. The next step: lobsters
 
-## A fair one-sentence version
+A **lobster** is a caterpillar with one more step: every node is at most 2 edges from the spine. The easy rule stops working here. In 1979 Jean-Claude Bermond
+[conjectured that all lobsters are graceful](https://mathworld.wolfram.com/BermondsLobsterConjecture.html), and that is still open in general. (The name "caterpillar" was
+[suggested by Arthur Hobbs](https://en.wikipedia.org/wiki/Caterpillar_tree). We have not found who first said "lobster".)
 
-"We found a way to *grow* graceful trees one or two leaves at a time, with exact drawable rules for when a step is
-legal; it proves gracefulness constructively for some families, explains why one leaf at a time must fail, and
-leaves a concrete conjecture about two-leaf growth."
+<p align="center"><img src="figures/explain/05_lobster.gif" width="760" alt="A path grows leaves and becomes a caterpillar, then a lobster; the caterpillar rule repeats a difference on a tree of 7 nodes, and other numbers work"></p>
 
-## Things to show
+<p align="center"><img src="figures/lobsters_who_proved_what.gif" width="760" alt="One lobster, coloured by who showed which part to be graceful"></p>
 
-* Film of rules tried on real trees at 25/50/100: `src/attack2/explore/wallmap/try_25_50_100.gif`
-* The two-leaf move: `src/attack2/explore/legmove/gif/two_leaf_m12.gif`
-* A 40-vertex build with its Lean check: `src/attack2/explore/band2/gif/lean_build40.gif`, `lean/Walk40.lean`
-* Stacking: `src/rules/equal/gif/stack.gif`
+## 6. How another famous problem was solved: colouring maps
+
+Four colours are enough for any map, so that neighbours always differ. That was a guess in 1852 and a theorem only in 1976. Nobody coloured every map. The plan was:
+
+1. Suppose some map needs a fifth colour, and take the **smallest** one.
+2. Write a finite list of small patches, and show that **every** map contains at least one of them.
+3. Show that each patch on the list can be cut out, so the map was not the smallest after all.
+
+[Appel and Haken](https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/) did it with nearly two thousand patches and a computer; later work cut the list to
+[633](https://thomas.math.gatech.edu/FC/fourcolor.html). Infinitely many maps became a finite list.
+
+<p align="center"><img src="figures/explain/06_maps.gif" width="760" alt="A map coloured with four colours; the plan of the proof, with one true patch from the list (the Birkhoff diamond); and the easy case, a country with three neighbours taken out and put back"></p>
+
+## 7. What we do that is similar, and what is missing
+
+**Similar.** We also turn endlessly many trees into a finite list that a computer can check. Cut a long tree into pieces. If the table of pieces is rich enough,
+every longer tree is built from pieces already in it.
+
+**Missing.** The four-colour proof has both halves: patches that can be cut out, *and* a proof that no map avoids them. For trees we have the first half for many
+pieces. **We do not have the second half**: a proof that every tree contains one of our pieces. So the conjecture is open, and nothing here proves it.
+
+<p align="center"><img src="figures/explain/07_same_plan.gif" width="760" alt="Two columns, maps and trees: maps have both halves of the plan; trees have the first half in part and the second is missing"></p>
+
+## 8. The move that makes it work: cut, label, stack
+
+Label each piece by itself, in a slightly stronger way: there is one gap on the line with *every* arc above it. (The literature calls this an
+[α-labelling](GLOSSARY.md#alpha-labelling).) Then one labelled piece fits inside the gap of the next, and each cut edge gets exactly the length that is still free. The joining
+rule is Kotzig's (1973). What we add is control over *where the ends of a piece land*, which is what lets pieces meet.
+
+<p align="center"><img src="figures/explain/08_stack.gif" width="760" alt="A lobster of 20 nodes is cut into four pieces; each is labelled on its own small line, the pieces slide inside one another, and the three cut edges take the lengths 6, 11 and 13; at the end the tree rises out of the arcs"></p>
+
+## 9. What this notebook has shown
+
+Everything in this table is **Proved** in this notebook, partly by computer, and read by at least two independent AI readers. No outside mathematician has reviewed it.
+All of it is about trees with at most 3 edges at each node, and gives the stronger labelling of picture 8.
+
+| Kind of tree | In words | Details |
+|---|---|---|
+| Lobsters | all of them, except five small trees and one family that cannot have this labelling | [README 43.3](README.md) |
+| One step past lobsters | every node within 3 edges of the spine; the same five small trees and the family type are the only exceptions | [README 43.7](README.md) |
+| Three long arms | three long lobster arms at one node, whatever their lengths | [README 43.9](README.md) |
+| Spines that branch, one heavy side | any number of forks, if each fork has one stretch that outweighs a neighbouring side | [README 43.8](README.md) |
+| Spines that branch, balanced | see picture 10 | [README 43.10](README.md) |
+
+*For lobsters with at most 3 edges per node, that they are graceful was claimed first by Younso (2026 preprint), whose method we use; the stronger labelling and the exact exceptions are ours.*
+
+## 10. The newest result: forks on forks on forks
+
+*Newest as of 29 December 2026. This section is replaced when something bigger comes along.*
+
+Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size, the stretch leading into each fork
+is much shorter than the ones after it, and all the stretches are long and well mixed, the tree is graceful. **Proved.**
+
+<p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap beside one root opens, a short stretch and a fork slide in, the other branch goes on the end, and the new root has room beside it too; then the same move twice more, giving a tree of forks"></p>
+
+Each bar is a whole branch, already labelled. Its **root** is the node where it will be attached. (The short stretch is drawn longer than it really is.)
+
+**Why we like it:** one rule repeats itself. If a branch has room beside its root, two such branches can be joined at a fork, and the bigger branch *again* has
+room beside its root. A property that survives every step like this is what a proof for *all* trees would need.
+
+**What is not nice yet:** the trees it covers are enormous (with three levels of forks, tens of millions of nodes at best), and the stretches have to be long. Real trees are full
+of short twigs.
+
+## 11. What is left
+
+- Forks with **short** branches. This is the big one.
+- Long stretches leading into a fork, and forks that are neither balanced nor have one heavy side.
+- Nodes with many edges.
+- The missing half of picture 7: that every tree contains a piece we can handle.
+
+---
+
+**Words:** [Glossary](GLOSSARY.md), one picture each. **Everything, with proofs:** [README](README.md). **Who did what:** [LITERATURE](LITERATURE.md) and [INTUITION](INTUITION.md).
+The picture on the line is Matthew Bruinooge's; much of the text, code and proofs was written by Claude (Anthropic) under his direction.
+Older versions of this page: [8 December](notes/explainer_8dec.md).
