@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 29 Dec, 09:50 UTC: page ten §§1-2 stand (row 412; 60,384 root places at the exact limits). Status line written. One reader B covers pages eight and ten.
 * 29 Dec, 09:50 UTC: **page eight stands** (referee A, own builder; 85,880 cut edges at the theorem's sizes; whole trees to 213,993 nodes). Reader B briefed. **Page ten** (row 410): branches that differ a little give a limit of 1/100 at every height; the helm checked §2 by hand (four rows, both kinds of hole, the margins): no gap found. Its §2 goes to the same referee session, which has the tools and did not write it.
 * 29 Dec, 09:20 UTC: the finder of pages four to nine is out of context (handover at the end of page nine). One new Sonnet session on `LONG_ARMS_10` (sizes free of the height; parent stretch cut; lopsided): an exception to the hold, since it is the main bet; estimated usage well under the 75% stop. Nothing else before a usage figure, except readers in line.
 * 29 Dec, 09:10 UTC: **four steps from the spine: not closed, unit ended** (row 407). Refused words come in families after one dead beginning; no tree without a labelling outside the parity family. No follow-up now: the week's remaining room goes to long arms.
