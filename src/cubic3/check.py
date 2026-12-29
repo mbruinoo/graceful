@@ -1,6 +1,7 @@
 """Written from the definitions in THREE_STEPS.md; shares no code with the C++ programs.
 python3 -I check.py rows FILE...            test every row from the definition
-python3 -I check.py build N MAXNODES FILE... build N random trees (plus periodic ones) from the rows, test each
+python3 -I check.py small MAXNODES LETTERS FILE... every tree to MAXNODES: spelled by the rows, or searched completely
+python3 -I check.py build N MAXNODES LETTERS FILE... build N random trees over LETTERS (plus periodic ones) from the rows, test each
 A row:  B p w q numbers  |  T w q r numbers."""
 import sys, random
 # letter: list of children of the branch root, each with that many leaves; None = no branch
@@ -63,6 +64,51 @@ def read(files, keep_all):
     for name in files:
         for line in open(name):
             yield parse(line)
+def search(word):
+    """complete search for a sum labelling of cap + word: nodes in breadth-first order, edge sums all different"""
+    n, E, spine, col = tree("e" + word); adj = [[] for _ in range(n)]
+    for a, b in E: adj[a].append(b); adj[b].append(a)
+    root = max(range(n), key=lambda v: len(adj[v])); order = [root]; par = {root: None}
+    for v in order:
+        for u in adj[v]:
+            if u not in par: par[u] = v; order.append(u)
+    f = [None] * n; size = [col.count(0), col.count(1)]; used = [set(), set()]; sums = set()
+    def go(i):
+        if i == n: return True
+        v = order[i]; c = col[v]
+        for x in range(size[c]):
+            if x in used[c]: continue
+            s = None if par[v] is None else x + f[par[v]]
+            if s in sums: continue
+            f[v] = x; used[c].add(x)
+            if s is not None: sums.add(s)
+            if go(i + 1): return True
+            used[c].discard(x); sums.discard(s); f[v] = None
+        return False
+    if not go(0): return False
+    assert sum_labelling(n, E, col, f); return True
+def canon(word):
+    n, E, spine, col = tree("e" + word); adj = [[] for _ in range(n)]
+    for a, b in E: adj[a].append(b); adj[b].append(a)
+    def enc(v, p): return "(" + "".join(sorted(enc(u, v) for u in adj[v] if u != p)) + ")"
+    return n, min(enc(v, None) for v in range(n))
+def small(N, letters, chain, parity, nodes):
+    words = 0; missed = []
+    def go(v):
+        nonlocal words
+        w = v + "e"; words += 1
+        if chain(w) is None: missed.append(w)
+        for c in letters:
+            if nodes(v + c + "e") <= N: go(v + c)
+    go("")
+    trees = {}
+    for w in missed: trees.setdefault(canon(w), []).append(w)
+    none = []; found = 0
+    for (n, _), ws in sorted(trees.items()):
+        if search(ws[0]): found += 1
+        else: none.append((n, ws, any(parity(w) for w in ws)))
+    print("words", words, "not spelled by rows", len(missed), "; their trees", len(trees), "labelled by search", found, "; without a labelling", len(none))
+    for x in none: print(x[0], "parity" if x[2] else "other", " ".join(x[1]))
 def main():
     mode = sys.argv[1]
     if mode == "rows":
@@ -71,10 +117,11 @@ def main():
             n += 1
             if not test(*row): bad += 1; print("BAD", row[:4])
         print("rows", n, "wrong", bad); return
-    N, MAX = int(sys.argv[2]), int(sys.argv[3]); rnd = random.Random(1); Q0 = 16
+    N = int(sys.argv[2]); rnd = random.Random(1); Q0 = 16
+    MAX = N if mode == "small" else int(sys.argv[3])
     start, mid = {}, {}                 # start[word] = [(q, row)], mid[(p, word)] = [(q, row)]; a row is (line, turned?)
     longest = 1
-    for name in sys.argv[4:]:
+    for name in sys.argv[4 if mode == "small" else 5:]:
         for line in open(name):
             t = line.split()
             if t[0] == "B":
@@ -125,7 +172,9 @@ def main():
     def parity(w):
         v = w[:-1]
         return len(v) % 4 == 3 and all(c == "eb"[i % 2] for i, c in enumerate(v))
-    letters = "eabcdfghijk"; done = bad = missed = big = 0
+    letters = sys.argv[3 if mode == "small" else 4]
+    if mode == "small": return small(N, letters, chain, parity, nodes)
+    done = bad = missed = big = 0
     for t in range(N):
         target = rnd.randint(23, MAX) if t % 4 == 0 else rnd.randint(23, 150)
         if t % 5 == 4:
