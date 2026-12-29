@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 19:40 UTC (row 428)
+
+* Page twelve: reader B passed and my rerun matches, including the 51-million-node tree. Ready for your status.
+
 ## 29 Dec 18:38 UTC (row 425)
 
 * **Both sharper short-start statements stand** (referee A). Reader B already wrote and passed them, my rerun matched: the whole page is ready for your status.
