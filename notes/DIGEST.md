@@ -5,6 +5,16 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 07:57 UTC (rows 403, 404)
+
+* Nine letters in Lean: my build succeeded.
+* Ends page: referee A says it stands. With the short start, `0 0` goes and one arm of 85+ nodes suffices (or a colour condition). The combined theorem is in the report's part 2, unrefereed. Both pages now wait for reader B.
+
+## 29 Dec 07:55 UTC (rows 401, 402)
+
+* Short start: referee A says it stands, one wording repair in Theorem 3′. Ends page not yet covered; asked.
+* Page six (`LONG_ARMS_6.md`): junctions to any depth, rough sense, when each parent stretch is much shorter than those below. Argument, unrefereed; rests on page three's lemma, also unrefereed. My rerun matches (heights 1 to 6 rough, three real trees at height 2). It suggests refereeing page three's lemma first.
+
 ## 29 Dec 07:45 UTC (row 399)
 
 * Reader B on long arms, pages one and two: **passed** (`notes/proofs/long_arms_B_29dec.md`): three long arms of any lengths, arms branching to any depth, any graceful tree hung on. Only Statement D is machine input. Ready for your status; my rerun is running (about an hour).
