@@ -1,0 +1,159 @@
+words without chain 389 distinct trees 196 with the parity property 72
+8 e1ee NONE 0.0s
+8 eade NONE 0.0s
+9 e1de NONE 0.0s
+9 ebde NONE 0.0s
+10 dbde NONE 0.0s
+10 e10e NONE 0.0s
+10 e2de NONE 0.0s
+10 eb0e NONE 0.0s
+10 eebde NONE 0.0s
+11 d2de NONE 0.0s
+11 db0e NONE 0.0s
+11 e20e NONE 0.0s
+11 ee2de NONE 0.0s
+11 eeb0e NONE 0.0s
+12 d20e NONE 0.0s
+12 dc0e NONE 0.0s
+12 e30e NONE 0.0s
+12 eabde NONE 0.0s
+12 ee20e NONE 0.0s
+12 eec0e NONE 0.0s
+13 d30e NONE 0.0s
+13 dec0e NONE 0.0s
+13 eab0e NONE 0.0s
+13 ee30e NONE 0.0s
+14 030e NONE 0.0s
+14 de30e NONE 0.0s
+14 ed30e NONE 0.0s
+14 eed3de labelled 0.0s
+14 eedc0e NONE 0.1s
+15 dd30e NONE 0.0s
+15 eed30e NONE 0.1s
+17 ee130e labelled 0.0s
+17 eeea30e labelled 0.0s
+17 eeeed30e labelled 0.1s
+18 deb30e labelled 0.0s
+18 dee030e labelled 0.0s
+18 edb30e labelled 0.0s
+18 ee0d30e labelled 0.0s
+18 eeeb30e labelled 0.1s
+18 eeedd30e labelled 0.1s
+19 0ee030e labelled 0.0s
+22 e3eaec0e labelled 0.2s
+23 03beeeeaee labelled 0.2s
+23 eadee0e30e labelled 0.2s
+24 03be1aee labelled 0.3s
+24 03d0ddaee labelled 0.0s
+24 0c0ae3ee labelled 0.1s
+24 eadeeedd30e labelled 0.2s
+25 032dedaee labelled 0.0s
+25 03bed0aee labelled 0.1s
+25 03bedaaee labelled 0.2s
+25 03d0adaee labelled 0.0s
+25 03d0dd1ee labelled 0.0s
+25 03d0ddbee labelled 0.0s
+25 03ddde0aee labelled 0.2s
+25 03ddeadaee labelled 0.2s
+25 03ddeee0aee labelled 0.0s
+25 03deede0aee labelled 0.2s
+25 03deeed0aee labelled 0.1s
+25 0c0ae3eee labelled 0.2s
+25 dbade03de labelled 0.1s
+25 e1dece0bde labelled 0.3s
+25 ea0ec3aee labelled 0.1s
+26 032ded1ee labelled 0.1s
+26 03bed01ee labelled 0.3s
+26 03bed0ade labelled 0.0s
+26 03bedaade labelled 0.1s
+26 03beeeeebde labelled 0.0s
+26 03d0ad1ee labelled 0.0s
+26 03d0dd1de labelled 0.1s
+26 03d0ddbde labelled 0.0s
+26 03ddabaee labelled 0.4s
+26 03ddde01ee labelled 0.2s
+26 03ddead1ee labelled 0.3s
+26 03ddebdaee labelled 0.3s
+26 03ddeee01ee labelled 0.2s
+26 03deed2aee labelled 0.1s
+26 03deede01ee labelled 0.2s
+26 03deede0ade labelled 0.0s
+26 03deeebbde labelled 0.4s
+26 03deeed01ee labelled 0.4s
+26 0c0a03ee labelled 0.2s
+26 0c0ae30e labelled 0.3s
+26 0c0ce3ee labelled 0.2s
+26 0cdea3aee labelled 0.2s
+26 e1dece0b0e labelled 0.5s
+26 ea0ee0a30e labelled 0.2s
+26 ea0ee330e labelled 0.2s
+26 ecdece0bde labelled 0.4s
+27 03baee0aee labelled 0.4s
+27 03bdddbde labelled 0.2s
+27 03beabaee labelled 0.2s
+27 03beaeedaee labelled 0.3s
+27 03bed01de labelled 0.2s
+27 03beeddbde labelled 0.4s
+27 03d0ae0aee labelled 0.6s
+27 03d0aedbee labelled 0.1s
+27 03d0bedaee labelled 0.3s
+27 03d0dd2de labelled 0.0s
+27 03d1e0bde labelled 0.0s
+27 03dd03dee labelled 0.3s
+27 03ddcedaee labelled 0.2s
+27 03ddeb0aee labelled 0.2s
+27 03ddebd1ee labelled 0.4s
+27 03ddebedaee labelled 0.1s
+27 03ddecdaee labelled 0.6s
+27 03ddede0bee labelled 0.2s
+27 03ddeebbde labelled 0.4s
+27 03de0bcee labelled 0.3s
+27 03deacbee labelled 0.3s
+27 03deed3aee labelled 0.3s
+27 03deede01de labelled 0.1s
+27 03deede0beee labelled 0.1s
+27 03deeea0bee labelled 0.1s
+27 03deeeae0aee labelled 0.3s
+27 03deeeb0aee labelled 0.1s
+27 03deeebb0e labelled 0.2s
+27 0c0ae13e labelled 0.5s
+27 0c0cea2e labelled 0.7s
+27 0cdedb0bee labelled 0.2s
+27 d20ab3de labelled 0.3s
+27 db0ced3de labelled 0.2s
+27 ea0ebedacde labelled 0.2s
+27 eab0eeb3de labelled 0.2s
+non-parity without chain but labelled: 94 [(14, 1), (17, 3), (18, 6), (19, 1), (22, 1), (23, 2), (24, 4), (25, 15), (26, 26), (27, 35)]
+no alpha-labelling: 30 [(8, 2), (9, 2), (10, 5), (11, 5), (12, 6), (13, 4), (14, 4), (15, 2)]
+30 in class; by size [(8, 2), (9, 2), (10, 5), (11, 5), (12, 6), (13, 4), (14, 4), (15, 2)]
+8 4ee
+8 daee
+9 4de
+9 dade
+10 01ee
+10 0ade
+10 5de
+10 dbde
+10 dbeee
+11 01de
+11 0bde
+11 0beee
+11 7de
+11 7eee
+12 02eee
+12 dbaee
+12 010e
+12 0b0e
+12 0ceee
+12 02de
+13 0cede
+13 020e
+13 03eee
+13 0baee
+14 03ede
+14 03ae
+14 030e
+14 0cdeee
+15 03be
+15 03deee
+equal to the listed trees of the class: True
