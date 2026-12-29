@@ -122,3 +122,39 @@ Kotzig 1973, Lemma 5 (the joining used here) and Theorem 6 (a long enough path a
 Barrientos and Minion 2016 join α-labelled trees of matching sizes. A paper on pendent paths that may be replaced by
 equivalent α-trees ([EJGTA](https://ejgta.org/index.php/ejgta/article/view/1036)) was seen only in a search summary and
 **not read**. A statement of the form above was not found in that one search or in our notes.
+
+## Second part: the far end on any place does not follow from this step
+
+**Fails (as a method): the three-piece stacking R1, a, R2 does not put the last spine node on every place when the stretch has
+guests.** So the three theorems of README §43.10 are **not** obtained with guests here. Nothing below says that such labellings
+do not exist.
+
+![the three blocks and the two edges](../../figures/guests_second.png)
+
+Setting (the helm's): first spine node on place p ≤ 4, last on a place x. R1 is the first c nodes, a the last, guest-free
+piece, R2 what lies between. A node on place p ≤ 4 must be in the lowest block (every higher block starts above the nodes of
+that colour below it), so R1 is lowest.
+
+1. **Order R1, R2, a.** Then x is at least the nodes of x's colour in R1 and R2 together: the high far ends, which Theorem 2
+   already gives.
+2. **Order R1, a, R2: which edge takes which boundary is forced.** The two edge sums left over are |R1| − 1 (at R1 | a) and
+   |R1| + |a| − 1 (at a | R2). The edge a–R2 joins two nodes of different colours that both lie above R1, so its sum is at
+   least |R1|. It takes the upper one. The edge R1–R2 therefore takes |R1| − 1. If the R1 end is at depth δ, the R2 end at
+   place e, and β is the number of nodes of a on the colour of the R1 end, its sum is |R1| − 1 − δ + e + β. So **δ = e + β**.
+   This is the brief's case (i). Case (ii), the edge R1–R2 on the upper boundary, cannot happen.
+3. **What R2 is then asked for.** Its first spine node on place e, its last on the place d equal to the depth of a's first
+   node (d ≤ 4 unless a's last node is within 4 of a rim). Both are counted from the bottom.
+   * e ≤ 4: both ends low. Theorem 1 supplies one end at each rim, and a chain of blocks has only one lowest block. So R2
+     must be guest-free. Then every guest is in R1, x is at least the side of everything up to the last guest, and this is
+     again Theorem 2's range.
+   * e large: R2 is the same problem again, read backwards, with far end e. But e = δ − β, and δ needs R1 to end in a
+     guest-free run with more than δ nodes of that colour. The far end gets smaller at every level, by at least β, and is
+     bounded by the length of a run between guests. We do not see how this gets past more than a bounded number of guests.
+
+So the windows argument (choose c away from the guests) is not where it breaks. It breaks because R2 carries guests and needs
+both ends at the same rim. A program that stacked the pieces with δ small and e large (the edge sums as in the rough sketch)
+built trees with repeated edge sums, which is how this was found.
+
+**Lead, not checked.** Cut a long guest-free run into **two** pieces and use each with one end free, as
+[long_arms_8_B](../../notes/proofs/long_arms_8_B_29dec.md) §2 does. Guest blocks only climb the line; such pairs could bring
+the path back down. That is a rough labelling with many blocks, not one step.
