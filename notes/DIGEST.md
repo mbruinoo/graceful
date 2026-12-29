@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 08:45 UTC (row 405)
+
+* The lemma page (`src/lobster/LONG_ARMS_7.md`): written proof plus two certificates, unrefereed; three stretches of 210,000+ nodes take the far end on every place. Its author found a gap in page five §2 (an unstated colour condition), repaired here. My rerun matches. Referee A launched as you ordered.
+
 ## 29 Dec 07:57 UTC (rows 403, 404)
 
 * Nine letters in Lean: my build succeeded.
