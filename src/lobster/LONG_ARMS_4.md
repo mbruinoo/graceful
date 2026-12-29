@@ -143,7 +143,7 @@ path. His Theorem 6 already covers one bare stretch much longer than the rest of
 
 * The brief's leads 1 (which root positions a rooted skeleton can have), 2 (patterns in the certificates) and 4 (a
   better search) were not run. So nothing here says whether balanced junctions always have rough labellings.
-* Referee, reader B, Lean. Stretches that are not rich, short stretches, bare legs.
+* Reader B, Lean. Stretches that are not rich, short stretches, bare legs.
 
 ## 8. Prior work
 
