@@ -1,0 +1,11 @@
+lemma and end-stretch places checked: 21000
+H=1 trees 300 places 16591 bad trees 0 {} junctions {'NEE': 162, 'FEE': 138}
+H=2 trees 300 places 16611 bad trees 0 {} junctions {'NEF': 60, 'FEE': 334, 'FFN': 42, 'NEE': 138, 'FNN': 29, 'FEF': 27, 'FEN': 26, 'NFF': 83, 'FFF': 18}
+H=3 trees 300 places 16487 bad trees 0 {} junctions {'NFF': 138, 'FFN': 154, 'NEE': 305, 'FEE': 406, 'FEN': 83, 'FNN': 72, 'NEF': 113, 'FEF': 61, 'FFF': 47}
+H=4 trees 300 places 16494 bad trees 0 {} junctions {'FFF': 98, 'FEN': 166, 'NFF': 218, 'FEE': 595, 'FNN': 115, 'NEF': 207, 'NEE': 346, 'FEF': 113, 'FFN': 210}
+H=5 trees 300 places 16423 bad trees 0 {} junctions {'FEE': 681, 'NEF': 267, 'FEF': 205, 'FFF': 117, 'FFN': 306, 'NEE': 504, 'FEN': 218, 'NFF': 284, 'FNN': 178}
+rows used {'three': 127818, 'R1': 134261, 'R4': 134420, 'R3': 84552, 'R2': 46288, 'R2sw': 6854}
+CONTROL no three-piece places: bad trees 96 of 100 {'end stretch': 318}
+CONTROL N over N (not allowed): bad trees 100 of 100 {'x in Fr hole of B used': 796, 'kind N': 293}
+CONTROL kind F without switching rows (N branches): bad trees 34 of 100 {'x in Fr hole of B used': 101, 'kind N': 11}
+CONTROL three pieces pushed below 3a: bad trees 38 of 100 {'(d) free': 39}
