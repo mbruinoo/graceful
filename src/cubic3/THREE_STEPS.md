@@ -1,22 +1,22 @@
 # Trees with at most 3 edges per node, within 3 steps of a spine (29 Dec 2026)
 
-**Result (Observation: a computer argument for every size; one session, not refereed).** Take a tree with at most 3 edges per node and a path P, from leaf
+**Result (Observation: a computer argument for every size; one session; referee A found no gap, [report](../../tools/meet/referee/three_steps_onA.md); no reader B).** Take a tree with at most 3 edges per node and a path P, from leaf
 to leaf, such that every node is within 3 steps of P and **no node of P carries the full two-level fork** (letter `k` below). It has an α-labelling,
-at every size, except five small lobsters (8, 9, 10, 10, 12 nodes: `ie`, `je`, `ke`, `adae`, `aiae`) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23,
+at every size, except five small lobsters (8, 9, 10, 10, 12 nodes: in the words of §1, `abee`, `acee`, `acae`, `aceee`, `acbee`) and the parity trees (`ebee`, `ebebebee`, …: 7, 15, 23,
 … nodes), which have none.
 
 **With the full fork `k`: open.** No tree was found without a labelling, but the method did not close (§5).
 
-**Why it matters.** It is a first infinite class beyond lobsters with almost every shape allowed, and it answers Question 6.2, part 1, of
-Brinkmann, Crevals, Mélot, Rylands and Steffen (2012: is the parity property the only obstacle for large trees of bounded degree?) with yes for it,
-from 13 nodes on. It contains the lobster theorem of README §43.3. *Prior work:* nothing stating this was found in a short search (the brief's hits);
-Morgan's thesis treats some 3-distant trees with a perfect matching; Brinkmann et al. checked all such trees by computer to 36 nodes. Not a full search.
+**Why it matters.** It is an infinite class beyond lobsters with almost every shape allowed, and for it the degree-3 half of Question 6.2, part 1, of
+Brinkmann, Crevals, Mélot, Rylands and Steffen (2012) has the answer yes, from 13 nodes on. The question: "Let T be a tree of maximum degree 3 and at least
+15 vertices, or maximum degree 4 and at least 26 vertices. Is the parity property for T equivalent to T having positive α-deficit?" It contains the lobster theorem of README §43.3. *Prior work:* nothing stating this was found in a short search (the brief's hits);
+Morgan's report TR05-01 (2005), Theorem 3, gives graceful (not α) labellings of some 3-distant trees with a perfect matching; Brinkmann et al. checked all such trees by computer to 36 nodes. Not a full search.
 
 ![the eleven letters and one labelled tree](../../figures/cubic3_three_steps.png)
 
 ## 1. Words
 
-Extend P until it cannot be extended: both ends are leaves and every node is still within 3 steps. A node of P other than the ends has at most one
+P runs from leaf to leaf (one such path without a full fork is enough). A node of P other than the ends has at most one
 branch; the branch's first node has at most two children; each child has at most two leaves. So a node of P carries one of **eleven** things:
 
 | letter | `e` | `a` | `b` | `c` | `d` | `f` | `g` | `h` | `i` | `j` | `k` |
@@ -26,7 +26,7 @@ branch; the branch's first node has at most two children; each child has at most
 
 `e a b c` are the lobster letters. The tree is read along P: the first end leaf (the *cap*), then one letter per node, the last being `e` (the other leaf).
 
-**Parity property.** A colour with only even numbers of edges, the other only odd: at most 3 edges then forces the word `(eb)^t e e` with t odd
+**Parity property.** One colour has only nodes with an even number of edges, the other only odd, and a count condition holds ([degree-4 proof](../../notes/proofs/lobster_deg4_one_file_B.md) §3). At most 3 edges then forces the word `(eb)^t e e` with t odd
 (a spine node in the leaves' colour must have a branch whose first node has exactly one child, a leaf; the other spine nodes have none). So the three-step
 branches add **no** new parity trees. Checked against the definition for every word to 18 nodes ([`parity.py`](parity.py)).
 
