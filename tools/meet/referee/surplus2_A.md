@@ -64,7 +64,7 @@ I re-derived the four tables of misses, the four kills and (F), the "Room" count
 
 | nodes | words gone through whole | pairs of word and node in them | demands left after joins, met by search | open |
 |---|---|---|---|---|
-| 31 | all 49,020 | 1,519,620 | 2,180,640 | 0 (3 by `perm.cpp`) |
+| 31 | all 49,020 | 1,519,620 | 2,180,640 | 0 (8 by `perm.cpp`) |
 | 32 | all 70,942 | 2,270,144 | 1,855,520 | 0 |
 | 33 | all 102,404 | 3,379,332 | 1,542,934 | 0 |
 | 34 | all 147,931 | 5,029,654 | 1,021,144 | 0 |
@@ -101,10 +101,10 @@ I re-derived the four tables of misses, the four kills and (F), the "Room" count
 
 31 to 40 nodes: all words of the class. 41 to 64 nodes: the words with at least one node without a good cut; every node of these words is gone through, not only that one. Labellings of long words are searched in two steps from 57 nodes on: only the piece of 16 to 48 nodes that holds v is searched, the other piece answers from the table, and the whole tree is the fallback (never needed).
 
-At 31 nodes three demands of one word, 0 0 1 0 1 … 0 1, stayed open in the normal search. [`perm.cpp`](surplus2_A/perm.cpp) meets them (places of the smaller side first, then the sums); the labellings are in [`settled31.txt`](surplus2_A/settled31.txt). One of them is, read backwards, the hardest demand of the earlier [referee A](wide_A.md) (§4 there).
+At 31 nodes eight demands of one word, 0 0 1 0 1 … 0 1, stay open in the normal search. [`perm.cpp`](surplus2_A/perm.cpp) meets them (places of the smaller side first, then the sums); the labellings are in [`settled31_all8.txt`](surplus2_A/settled31_all8.txt). One of them is, read backwards, the hardest demand of the earlier [referee A](wide_A.md) (§4 there).
 The demand numbers agree where I compared them: at 33 nodes 837,336,622, the writer's 837,336,694 less the 72 excluded. (My count at 31 and 32 nodes is too high: it counts demands at the two ends four times. This does not touch the result.)
 
-**Correction note (28 Dec 2026, ledger rows 351, 352).** With the committed programs `dir.cpp` leaves **8** demands of that word open at 31 nodes, not 3: the same 8 in two runs (run-all check; a rerun of 31 nodes alone). `perm.cpp` meets all 8; the labellings are in [`settled31_all8.txt`](surplus2_A/settled31_all8.txt), tested from the definition by [`check_settled31.py`](surplus2_A/check_settled31.py). `OPEN` means a search budget ran out, not that a demand is impossible. The saved log [`out/dir_31_40.txt`](surplus2_A/out/dir_31_40.txt), and the counts in this section, come from an earlier version of the program (it counts 379,133,996 demands and 5,652 excluded at 31 nodes; the committed one 352,180,592 and 5,460, and it searches one piece first).
+**Correction note (28 Dec 2026, ledger rows 351, 352; sentence and table above changed 29 Dec after a third run, again 8).** With the committed programs `dir.cpp` leaves **8** demands of that word open at 31 nodes, not 3: the same 8 in two runs (run-all check; a rerun of 31 nodes alone). `perm.cpp` meets all 8; the labellings are in [`settled31_all8.txt`](surplus2_A/settled31_all8.txt), tested from the definition by [`check_settled31.py`](surplus2_A/check_settled31.py). `OPEN` means a search budget ran out, not that a demand is impossible. The saved log [`out/dir_31_40.txt`](surplus2_A/out/dir_31_40.txt), and the counts in this section, come from an earlier version of the program (it counts 379,133,996 demands and 5,652 excluded at 31 nodes; the committed one 352,180,592 and 5,460, and it searches one piece first).
 
 ## 5. 65 to 97 nodes
 
