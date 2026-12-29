@@ -7,7 +7,9 @@ places that work are **everything except the two ends**, at every height, and no
 1/100", for trees whose branches differ in this way.
 
 **Status.** An argument, complete on this page on top of page eight's §2 (rule) and §3 (rough to real) and Statement D
-(README §43.4, **Proved**, computer-assisted). Not refereed.
+(README §43.4, **Proved**, computer-assisted). §§1-2: referee A found that they stand ([report](../../tools/meet/referee/long_arms_7_A.md),
+Verdict 3); reader B is at work. One difference from page eight's rule: the free root of the second branch may sit anywhere in its block
+(at least the margin from both ends), not only in the middle.
 
 ![the four orders at one junction](../../figures/long_arms10_rows.png)
 
