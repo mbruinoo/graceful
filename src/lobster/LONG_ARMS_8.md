@@ -5,8 +5,9 @@
 below it, sibling branches of comparable size, all stretches long, mixed and balanced between the two colours. The sizes
 needed are explicit (§1).
 
-**Status.** A written proof, complete on this page apart from Statement D (README §43.4, **Proved**,
-computer-assisted). Not yet refereed. It replaces the sketched steps of pages
+**Status: Proved**, computer-assisted (29 Dec 2026; README §43.10). The clean proof is
+[`long_arms_8_B_29dec.md`](../../notes/proofs/long_arms_8_B_29dec.md); it closes one step of §2 below and rests only on
+Statement D (README §43.4). It replaces the sketched steps of pages
 [three](LONG_ARMS_3.md#2-from-rough-to-exact) and [six](LONG_ARMS_6.md). The joining rule is Kotzig 1973, Lemma 5.
 
 ![the rule that joins two branches](../../figures/long_arms6_rule.png)

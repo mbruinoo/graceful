@@ -6,8 +6,8 @@ most two pieces each, labelled with their ends on asked places (README §43.4) a
 (1973, Lemma 5); a "rough" version of the stacking, in which only lengths matter, is written down by one rule that never
 runs out of places.
 
-**Reader B's check: passed** (29 Dec 2026; §6). Computer-assisted through Statement D only. The status word is for the
-helm to enter.
+**Reader B's check: passed** (29 Dec 2026; §6). Computer-assisted through Statement D only. **Status: Proved**
+(set by the helm, 29 Dec 2026; README §43.10).
 
 ![the rule that joins two branches](../../figures/long_arms6_rule.png)
 
