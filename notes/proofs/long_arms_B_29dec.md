@@ -5,6 +5,8 @@
 have any lengths**, arms may branch again to any depth, any graceful tree may be hung on, and these trees are not within
 any fixed distance of a [spine](../../GLOSSARY.md#spine).
 
+**Status: Proved** (README §43.9; both referees stood, reader B passed, the helm read §§2 to 6 line by line). §9 is a lead and is not included.
+
 **Reader B's check: passed** (29 Dec 2026). Command: `sh notes/proofs/check_long_arms_B/run.sh`; counts in §7. Computer-assisted through Statement D only.
 
 ![one join with a real labelling](../../figures/long_arms_graft.png)
