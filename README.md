@@ -6889,7 +6889,7 @@ compared. Theorem A of [`long_arms_short_B_29dec.md`](notes/proofs/long_arms_sho
 first written in [`LONG_ARMS_SHORT.md`](src/lobster/LONG_ARMS_SHORT.md) and
 [`LONG_ARMS_4_ENDS.md`](src/lobster/LONG_ARMS_4_ENDS.md); referees
 [`long_arms_short_A.md`](tools/meet/referee/long_arms_short_A.md) and
-[`long_arms_short_A2.md`](tools/meet/referee/long_arms_short_A2.md) (the statements as they now stand). By hand: everything
+[`long_arms_short_B_A.md`](tools/meet/referee/long_arms_short_B_A.md) (the statements as they now stand). By hand: everything
 except Statement D and a table of 210 starts. One command: `sh notes/proofs/check_long_arms_short_B/run.sh` (about 10 minutes).
 Ledger rows 421, 425.
 

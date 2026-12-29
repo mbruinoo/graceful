@@ -13,7 +13,7 @@ The trees get an [α-labelling](../../GLOSSARY.md#alpha-labelling), so they are 
 
 **Reader B's check: passed** (29 Dec 2026, §9) for the statements referee A read and for the sharper ones. **The sharper
 ones (6 letters; 75 with no condition) are mine;** a second pass of referee A found that both stand
-([report](../../tools/meet/referee/long_arms_short_A2.md)). **Status: Proved** (README §43.8 and §43.9; set by the helm, 29 Dec 2026). Computer-assisted: §10.
+([report](../../tools/meet/referee/long_arms_short_B_A.md)). **Status: Proved** (README §43.8 and §43.9; set by the helm, 29 Dec 2026). Computer-assisted: §10.
 
 First writers: [`LONG_ARMS_SHORT.md`](../../src/lobster/LONG_ARMS_SHORT.md),
 [`LONG_ARMS_4_ENDS.md`](../../src/lobster/LONG_ARMS_4_ENDS.md). Referee A:
