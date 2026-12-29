@@ -3,10 +3,10 @@ import Mathlib.Data.Multiset.Sort
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# README §43.7 as a statement about trees: Lemma 2 for graphs
+# The eleven-letter theorem as a statement about trees: Lemma 2 for graphs
 
-`InClass G` is the class of §43.7, said with Mathlib's graphs and paths, with no letters in it.  `hanging_abj10`: at a
-spine node of such a tree hangs one of the ten letters.  `exists_word`: for any letter list, a tree with a spine
+`InClass G` is the class, said with Mathlib's graphs and paths, with no letters in it.  `InClass.spine11`: at a
+spine node of such a tree hangs one of the eleven letters.  `exists_word`: for any letter list, a tree with a spine
 (leaf to leaf, every node within 3 steps) at every node of which hangs a letter is isomorphic to `tree L v`.
 -/
 
@@ -18,19 +18,13 @@ variable {V : Type} [Fintype V] [DecidableEq V]
 
 /-! ## The class -/
 
-/-- **The full two-level fork** at the node `s` of the spine `S`: a neighbour `v` of `s` off the spine with two
-further neighbours, each of which has two further neighbours (in the class these are leaves). -/
-def FullFork (G : SimpleGraph V) [DecidableRel G.Adj] (S : List V) (s : V) : Prop :=
-  ∃ v w₁ w₂, G.Adj s v ∧ v ∉ S ∧ w₁ ≠ w₂ ∧ w₁ ≠ s ∧ w₂ ≠ s ∧ G.Adj v w₁ ∧ G.Adj v w₂ ∧
-    G.degree w₁ = 3 ∧ G.degree w₂ = 3
-
-/-- **The class of README §43.7**: a tree with at most 3 edges per node that has a path `P` from a leaf to another
-leaf such that every node is within 3 steps of `P` and no node of `P` carries the full two-level fork. -/
+/-- **The class**: a tree with at most 3 edges per node that has a path `P` from a leaf to another leaf such that
+every node is within 3 steps of `P`. -/
 structure InClass (G : SimpleGraph V) [DecidableRel G.Adj] : Prop where
   tree : G.IsTree
   deg : ∀ x, G.degree x ≤ 3
   spine : ∃ (a b : V) (P : G.Walk a b), P.IsPath ∧ a ≠ b ∧ G.degree a = 1 ∧ G.degree b = 1 ∧
-    (∀ x, ∃ s ∈ P.support, G.dist s x ≤ 3) ∧ ∀ s ∈ P.support, ¬ FullFork G P.support s
+    ∀ x, ∃ s ∈ P.support, G.dist s x ≤ 3
 
 /-- The numbers of further neighbours of the neighbours of `c` other than `u`. -/
 def below (G : SimpleGraph V) [DecidableRel G.Adj] (u c : V) : Multiset ℕ :=
@@ -94,7 +88,7 @@ theorem parent_unique (hG : G.IsTree) {a x y z : V} (hy : G.Adj x y) (hz : G.Adj
     · exact hG.2.eq_penultimate_of_adj_end hp hy h
   exact (key y hy dy).trans (key z hz dz).symm
 
-/-! ## The class has the ten letters -/
+/-! ## The class has the eleven letters -/
 
 /-- A node of a path other than its ends has two different neighbours on it. -/
 theorem two_on {a b : V} {P : G.Walk a b} (hP : P.IsPath) {s : V} (hs : s ∈ P.support) (ha : s ≠ a) (hb : s ≠ b) :
@@ -124,10 +118,10 @@ theorem end_on {a b : V} (P : G.Walk a b) (ne : a ≠ b) (d : G.degree a = 1) : 
     rw [h1, ← h2, Walk.support_cons]
     exact mem_cons_of_mem _ p.start_mem_support
 
-theorem exists_letter (m : Multiset ℕ) (hc : Multiset.card m ≤ 2) (hle : ∀ x ∈ m, x ≤ 2) (hf : m ≠ {2, 2}) :
-    ∃ letter ∈ abj10, ({m} : Multiset (Multiset ℕ)) = asSet letter := by
-  have key : ∀ br : List Nat, [br] ∈ abj10 → m = (br : Multiset ℕ) →
-      ∃ letter ∈ abj10, ({m} : Multiset (Multiset ℕ)) = asSet letter := by
+theorem exists_letter (m : Multiset ℕ) (hc : Multiset.card m ≤ 2) (hle : ∀ x ∈ m, x ≤ 2) :
+    ∃ letter ∈ abj11, ({m} : Multiset (Multiset ℕ)) = asSet letter := by
+  have key : ∀ br : List Nat, [br] ∈ abj11 → m = (br : Multiset ℕ) →
+      ∃ letter ∈ abj11, ({m} : Multiset (Multiset ℕ)) = asSet letter := by
     intro br h e; exact ⟨[br], h, by rw [e]; rfl⟩
   have h3 : ∀ x ≤ 2, x = 0 ∨ x = 1 ∨ x = 2 := by omega
   interval_cases hm : Multiset.card m
@@ -148,11 +142,11 @@ theorem exists_letter (m : Multiset ℕ) (hc : Multiset.card m ≤ 2) (hle : ∀
     · exact key [1, 2] (by decide) rfl
     · exact key [0, 2] (by decide) (Multiset.pair_comm _ _)
     · exact key [1, 2] (by decide) (Multiset.pair_comm _ _)
-    · exact absurd rfl hf
+    · exact key [2, 2] (by decide) rfl
 
-/-- **The class of §43.7 has a spine for the ten letters.** -/
-theorem InClass.spine10 (h : InClass G) : ∃ (a b : V) (P : G.Walk a b), Spine abj10 G P := by
-  obtain ⟨a, b, P, hP, ne, da, db, near, fork⟩ := h.spine
+/-- **The class has a spine for the eleven letters.** -/
+theorem InClass.spine11 (h : InClass G) : ∃ (a b : V) (P : G.Walk a b), Spine abj11 G P := by
+  obtain ⟨a, b, P, hP, ne, da, db, near⟩ := h.spine
   have enda := end_on P ne da
   have endb : ∀ c, G.Adj b c → c ∈ P.support := fun c hc => by
     have := end_on P.reverse ne.symm db c hc
@@ -191,7 +185,7 @@ theorem InClass.spine10 (h : InClass G) : ∃ (a b : V) (P : G.Walk a b), Spine 
     rw [hF, Finset.mem_filter, mem_neighborFinset] at mc
     have hb : branches G P.support s = {below G s c} := by unfold branches; rw [← hF, hc]; rfl
     rw [hb]
-    refine exists_letter _ ?_ (fun x hx => ?_) (fun e => fork s hs ?_)
+    refine exists_letter _ ?_ (fun x hx => ?_)
     · have := h.deg c
       rw [below, Multiset.card_map, Finset.card_val,
         Finset.card_erase_of_mem ((mem_neighborFinset ..).2 mc.1.symm), card_neighborFinset_eq_degree]
@@ -199,22 +193,6 @@ theorem InClass.spine10 (h : InClass G) : ∃ (a b : V) (P : G.Walk a b), Spine 
     · obtain ⟨w, -, rfl⟩ := Multiset.mem_map.1 hx
       have := h.deg w
       omega
-    · have card : ((G.neighborFinset c).erase s).card = 2 := by
-        have := congrArg Multiset.card e
-        rwa [below, Multiset.card_map] at this
-      obtain ⟨w₁, w₂, ne, e12⟩ := Finset.card_eq_two.1 card
-      have m1 : w₁ ∈ (G.neighborFinset c).erase s := by rw [e12]; simp
-      have m2 : w₂ ∈ (G.neighborFinset c).erase s := by rw [e12]; simp
-      have deg : ∀ w ∈ (G.neighborFinset c).erase s, G.degree w = 3 := by
-        intro w hw
-        have : G.degree w - 1 ∈ below G s c := Multiset.mem_map_of_mem _ hw
-        rw [e] at this
-        simp at this
-        omega
-      have d1 := deg _ m1
-      have d2 := deg _ m2
-      rw [Finset.mem_erase, mem_neighborFinset] at m1 m2
-      exact ⟨c, w₁, w₂, mc.1, mc.2, ne, m1.1, m2.1, m1.2, m2.2, d1, d2⟩
 
 /-! ## Sides of an edge -/
 

@@ -1,7 +1,7 @@
 import ThreeSteps.Class
 
 /-!
-# README §43.7, with no word in the statement
+# The theorem, with no word in the statement
 
 `theorem_43_7_trees`: a tree of the class `InClass` (`Class.lean`) has an α-labelling exactly when it does not have
 the parity property and is not isomorphic to one of 5 listed trees.  `question_6_2`: from 13 nodes on, exactly when
@@ -402,23 +402,23 @@ partial def findIso (L : Letters) (w r : List Nat) : List Nat → Option (List N
 /-- Every exception word is, as a tree, one of the listed ones. -/
 def allIsosCheck : Bool :=
   exceptionWords.all fun v => exceptionReps.any fun r =>
-    match findIso abj10 v r [] with
-    | some σ => isoCheck abj10 v r σ
+    match findIso abj11 v r [] with
+    | some σ => isoCheck abj11 v r σ
     | none => false
 
 theorem allIsos_true : allIsosCheck = true := by native_decide
 
-theorem exception_iso {v : List Nat} (h : v ∈ exceptionWords) : ∃ r ∈ exceptionReps, Nonempty (tree abj10 v ≃g tree abj10 r) := by
+theorem exception_iso {v : List Nat} (h : v ∈ exceptionWords) : ∃ r ∈ exceptionReps, Nonempty (tree abj11 v ≃g tree abj11 r) := by
   have := all_eq_true.1 allIsos_true v h
   obtain ⟨r, hr, he⟩ := any_eq_true.1 this
   split at he
   · exact ⟨r, hr, isoCheck_sound he⟩
   · cases he
 
-theorem reps_facts : (∀ r ∈ exceptionReps, r ∈ exceptionWords ∧ 8 ≤ order abj10 r ∧ order abj10 r ≤ 12) ∧
+theorem reps_facts : (∀ r ∈ exceptionReps, r ∈ exceptionWords ∧ 8 ≤ order abj11 r ∧ order abj11 r ≤ 12) ∧
     exceptionReps.length = 5 := by native_decide
 
-theorem words_not_parity : ∀ v ∈ exceptionWords, kind abj10 v ≠ 3 ∧ ∀ l ∈ v, l < 10 := by native_decide
+theorem words_not_parity : ∀ v ∈ exceptionWords, kind abj11 v ≠ 3 ∧ ∀ l ∈ v, l < 11 := by native_decide
 
 /-! ## The 5 trees are different -/
 
@@ -444,10 +444,10 @@ theorem invariant_iso {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {
       · rw [show e.toEquiv y = e y from rfl, ih]
   exact Fintype.sum_equiv e.toEquiv _ _ fun x => by rw [show e.toEquiv x = e x from rfl, m]
 
-theorem reps_invariants : (exceptionReps.map fun r => invariant (tree abj10 r)).Nodup := by native_decide
+theorem reps_invariants : (exceptionReps.map fun r => invariant (tree abj11 r)).Nodup := by native_decide
 
 /-- No two of the 5 are isomorphic. -/
-theorem reps_different : exceptionReps.Pairwise fun r r' => IsEmpty (tree abj10 r ≃g tree abj10 r') := by
+theorem reps_different : exceptionReps.Pairwise fun r r' => IsEmpty (tree abj11 r ≃g tree abj11 r') := by
   have := pairwise_map.1 (nodup_iff_pairwise_ne.1 reps_invariants)
   exact this.imp fun h => ⟨fun e => h (invariant_iso e)⟩
 
@@ -480,13 +480,13 @@ theorem class_theorem {L : Letters} (hb : L.head? = some []) (hS : Sorted L) (ex
       exact (hr r hr').false (e.symm.trans e')
     exact isAlpha_iso e.symm ((alpha_iff_hasSum L pos hS v hv).2 ((words v hv).2 ⟨hk, he⟩))
 
-/-- **README §43.7.**  A tree with at most 3 edges per node that has a leaf-to-leaf path with every node within 3
-steps of it and no full two-level fork on it has an α-labelling exactly when it does not have the parity property and
+/-- **The theorem.**  A tree with at most 3 edges per node that has a leaf-to-leaf path with every node within 3
+steps of it has an α-labelling exactly when it does not have the parity property and
 is not isomorphic to one of the 5 listed trees. -/
 theorem theorem_43_7_trees (h : InClass G) :
-    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G ∧ ∀ r ∈ exceptionReps, IsEmpty (G ≃g tree abj10 r) :=
-  class_theorem rfl sorted_abj10 exceptionWords exceptionReps theorem_43_7 (fun _ => exception_iso)
-    (fun r hr => ⟨(reps_facts.1 r hr).1, (words_not_parity r (reps_facts.1 r hr).1).2⟩) h.tree h.spine10
+    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G ∧ ∀ r ∈ exceptionReps, IsEmpty (G ≃g tree abj11 r) :=
+  class_theorem rfl sorted_abj11 exceptionWords exceptionReps theorem_43_7 (fun _ => exception_iso)
+    (fun r hr => ⟨(reps_facts.1 r hr).1, (words_not_parity r (reps_facts.1 r hr).1).2⟩) h.tree h.spine11
 
 /-- **Question 6.2, part 1, of Brinkmann et al. (maximum degree 3), for this class:** from 13 nodes on the parity
 property is the only obstacle. -/
@@ -503,14 +503,14 @@ theorem question_6_2 (h : InClass G) (h13 : 13 ≤ Fintype.card V) :
 end
 
 /-- For the trees of words, a parity word is exactly a tree with the parity property. -/
-theorem kind_eq_three_iff (v : List Nat) (hv : ∀ l ∈ v, l < 10) :
-    kind abj10 v = 3 ↔ ParityProperty (tree abj10 v) := by
-  refine ⟨parity_of_kind rfl sorted_abj10 v hv, fun hp => ?_⟩
+theorem kind_eq_three_iff (v : List Nat) (hv : ∀ l ∈ v, l < 11) :
+    kind abj11 v = 3 ↔ ParityProperty (tree abj11 v) := by
+  refine ⟨parity_of_kind rfl sorted_abj11 v hv, fun hp => ?_⟩
   by_contra hk
   by_cases he : v ∈ exceptionWords
-  · have : ∀ v ∈ exceptionWords, ¬ ParityProperty (tree abj10 v) := by native_decide
+  · have : ∀ v ∈ exceptionWords, ¬ ParityProperty (tree abj11 v) := by native_decide
     exact this v he hp
-  · exact no_alpha_of_parity (tree_isTree abj10 v) hp ((theorem_43_7_graph v hv).2 ⟨hk, he⟩)
+  · exact no_alpha_of_parity (tree_isTree abj11 v) hp ((theorem_43_7_graph v hv).2 ⟨hk, he⟩)
 
 /-! ## The five really are exceptions: they are in the class -/
 
@@ -519,18 +519,16 @@ def classCheck {n : Nat} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (S : Lis
   decide (∀ x, G.degree x ≤ 3) && decide (S.IsChain G.Adj) && decide S.Nodup &&
   decide (S.head?.map (fun x => G.degree x) = some 1) && decide (S.getLast?.map (fun x => G.degree x) = some 1) &&
   decide (2 ≤ S.length) &&
-  decide (∀ x, ∃ s ∈ S, s = x ∨ G.Adj s x ∨ (∃ m, G.Adj s m ∧ G.Adj m x) ∨ ∃ m m', G.Adj s m ∧ G.Adj m m' ∧ G.Adj m' x) &&
-  decide (∀ s ∈ S, ¬ ∃ v w₁ w₂, G.Adj s v ∧ v ∉ S ∧ w₁ ≠ w₂ ∧ w₁ ≠ s ∧ w₂ ≠ s ∧ G.Adj v w₁ ∧ G.Adj v w₂ ∧
-    G.degree w₁ = 3 ∧ G.degree w₂ = 3)
+  decide (∀ x, ∃ s ∈ S, s = x ∨ G.Adj s x ∨ (∃ m, G.Adj s m ∧ G.Adj m x) ∨ ∃ m m', G.Adj s m ∧ G.Adj m m' ∧ G.Adj m' x)
 
 theorem inClass_of_check {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj] (hG : G.IsTree)
     {S : List (Fin n)} (h : classCheck G S = true) : InClass G := by
   simp only [classCheck, Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨deg, chain⟩, nd⟩, first⟩, last⟩, len⟩, near⟩, fork⟩ := h
+  obtain ⟨⟨⟨⟨⟨⟨deg, chain⟩, nd⟩, first⟩, last⟩, len⟩, near⟩ := h
   have ne : S ≠ [] := by rintro rfl; simp at len
   set P := Walk.ofSupport S ne chain with hP
   have sup : P.support = S := Walk.support_ofSupport ..
-  refine ⟨hG, deg, S.head ne, S.getLast ne, P, ?_, ?_, ?_, ?_, fun x => ?_, fun s hs => ?_⟩
+  refine ⟨hG, deg, S.head ne, S.getLast ne, P, ?_, ?_, ?_, ?_, fun x => ?_⟩
   · rw [Walk.isPath_def, sup]; exact nd
   · intro e
     rw [head_eq_getElem, getLast_eq_getElem] at e
@@ -546,20 +544,18 @@ theorem inClass_of_check {n : Nat} {G : SimpleGraph (Fin n)} [DecidableRel G.Adj
     · exact Nat.le_trans (dist_le h.toWalk) (by simp)
     · exact Nat.le_trans (dist_le (h1.toWalk.append h2.toWalk)) (by simp)
     · exact Nat.le_trans (dist_le (h1.toWalk.append (h2.toWalk.append h3.toWalk))) (by simp)
-  · rw [sup] at hs ⊢
-    exact fork s hs
 
 /-- The spine nodes of the tree of `v e`. -/
 def spineOf (L : Letters) (v : List Nat) : List (Fin (order L v)) :=
   (finRange (order L v)).filter fun i => (kinds L v).getD i.1 1 == 0
 
-theorem reps_check : (exceptionReps.all fun r => classCheck (tree abj10 r) (spineOf abj10 r)) = true := by
+theorem reps_check : (exceptionReps.all fun r => classCheck (tree abj11 r) (spineOf abj11 r)) = true := by
   native_decide
 
 /-- **The list cannot be shortened.**  Each of the 5 trees is in the class, has no α-labelling and does not have the
 parity property. -/
 theorem reps_are_exceptions : ∀ r ∈ exceptionReps,
-    InClass (tree abj10 r) ∧ (¬ ∃ f, GT.IsAlpha (tree abj10 r) f) ∧ ¬ ParityProperty (tree abj10 r) := by
+    InClass (tree abj11 r) ∧ (¬ ∃ f, GT.IsAlpha (tree abj11 r) f) ∧ ¬ ParityProperty (tree abj11 r) := by
   intro r hr
   have h1 := (reps_facts.1 r hr).1
   have h2 := words_not_parity r h1
@@ -570,7 +566,7 @@ theorem reps_are_exceptions : ∀ r ∈ exceptionReps,
 end ThreeSteps
 
 #print axioms ThreeSteps.exists_word
-#print axioms ThreeSteps.InClass.spine10
+#print axioms ThreeSteps.InClass.spine11
 #print axioms ThreeSteps.theorem_43_7_trees
 #print axioms ThreeSteps.question_6_2
 #print axioms ThreeSteps.kind_eq_three_iff
