@@ -6,7 +6,7 @@ sharpens Theorems 1, 2 and 3 of [page two](LONG_ARMS_2.md): their "long arm", wh
 replaced by that one condition, arms may begin with two bare nodes, and the colour conditions are unchanged. The long
 start of page two is replaced by at most 8 letters, labelled from a table of 608 rows.
 
-**Status: an argument, not refereed** (29 Dec 2026), computer-assisted. It uses Statement D (README §43.4, **Proved**,
+**Status: Proved** (29 Dec 2026), in the sharper form of [reader B's file](../../notes/proofs/long_arms_short_B_29dec.md), which is the text to cite. It uses Statement D (README §43.4, **Proved**,
 computer-assisted), the table [`starts.txt`](longarms_short/starts.txt) and four rows of page one's
 [`utable.txt`](longarms/utable.txt).
 
