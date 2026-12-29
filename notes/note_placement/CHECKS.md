@@ -79,4 +79,5 @@ No theorem rests on any of them, as far as read; they were not changed.
 ## Not covered
 
 * Referee's lobster degree-3 base, 22 to 40 nodes, is not repeated by reader B's command (the note says so).
-* Four of the nine stored files cannot be remade by a check ([DEPOSIT.md](DEPOSIT.md)).
+* Four of the nine stored files cannot be remade by a check ([DEPOSIT.md](DEPOSIT.md)). They are in the repository since 29 Dec 2026 ([`data/`](data/README.md)); check `t3b` (quick) passed from
+  that folder, without the store.
