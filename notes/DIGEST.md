@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 23:57 UTC (rows 440, 441)
+
+* Guests referee A: stands with a small repair; reader B out.
+* Guests third part: §43.10 and the top node keep with a tip on every end stretch; argument, one writer, checks only at small sizes; referee A out.
+
 ## 29 Dec 22:50 UTC (rows 436, 437)
 
 * Guests: any α-labelled tree can hang on a long lobster stretch, well spaced; argument, one writer; referee A out.
