@@ -34,12 +34,12 @@ function caption(list, t, y = 52) {
 }
 
 // ---------- recording ----------
-async function record(name, H, dur, draw) {
+async function record(name, H, dur, draw, fps = FPS) {        // fps: lower it to keep a long picture small
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "explain-")), b = await chromium.launch(), pg = await b.newPage({ viewport: { width: W, height: H } });
   await pg.setContent(`<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block}text{font-family:"Liberation Serif","Times New Roman",serif;fill:${INK}}</style><svg id="s" width="${W}" height="${H}"></svg>`);
   const frames = [];                                          // [svg, seconds]; equal neighbours are merged
-  for (let i = 0; i < Math.round(dur * FPS); i++) { const h = draw(i / FPS), last = frames[frames.length - 1];
-    if (last && last[0] === h) last[1] += 1 / FPS; else frames.push([h, 1 / FPS]); }
+  for (let i = 0; i < Math.round(dur * fps); i++) { const h = draw(i / fps), last = frames[frames.length - 1];
+    if (last && last[0] === h) last[1] += 1 / fps; else frames.push([h, 1 / fps]); }
   let list = "";
   for (let i = 0; i < frames.length; i++) { const f = path.join(tmp, String(i).padStart(4, "0") + ".png");
     await pg.evaluate(x => { document.getElementById("s").innerHTML = x; }, frames[i][0]); await pg.screenshot({ path: f });
@@ -47,7 +47,7 @@ async function record(name, H, dur, draw) {
   await b.close(); fs.writeFileSync(path.join(tmp, "list.txt"), list); fs.mkdirSync(OUT, { recursive: true });
   const out = path.join(OUT, name + ".gif");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(tmp, "list.txt"), "-fps_mode", "vfr",
-    "-vf", "split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none",
+    "-vf", "split[a][b];[a]palettegen=max_colors=32:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
     "-final_delay", String(Math.round(frames[frames.length - 1][1] * 100)), "-loop", "0", out]);
   fs.copyFileSync(path.join(tmp, String(frames.length - 1).padStart(4, "0") + ".png"), path.join(OUT, name + ".png"));
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -102,16 +102,17 @@ async function stack08() {
 
   // ---- places ----
   const H = 740, FLAT = 0.6;
-  const treeAt = q => PIECE[q].at.map(([c, d]) => [66 + c * 96.5, 170 + d * 105]);
+  const treeAt = q => PIECE[q].at.map(([c, d]) => [66 + c * 96.5, 240 + d * 115]);
+  const backAt = q => PIECE[q].at.map(([c, d]) => [66 + c * 96.5, 110 + d * 72]);       // the same tree again, at the end
   const smallAt = {}; { let x = 41; for (const q of SPINE) { const f = pick[q].f; smallAt[q] = f.map(v => [x + v * 45, 260]); x += f.length * 45 + 19; } }
   const BX = v => 35 + v * 49, BY = 590;
   const bigAt = q => g[q].map(v => [BX(v), BY]);
 
   // ---- times ----
-  const tCut = 2, tMove = 4, tGap = 5.8, tFly = 7.7, dFly = 1.35, tEdges = tFly + 4 * dFly + 0.1, dEdge = 1.35, tDone = tEdges + 3 * dEdge, dur = tDone + 2.5;
+  const tCut = 1.8, tMove = 3.6, tGap = 5.3, tFly = 7, dFly = 1.25, tEdges = tFly + 4 * dFly + 0.1, dEdge = 1.25, tDone = tEdges + 3 * dEdge, tBack = tDone + 1, dur = tBack + 1.4 + 2.6;
   const CAP = [[0, "A lobster of 20 nodes."], [tCut, "Cut three edges: four pieces."], [tMove, "Label each piece by itself."],
     [tGap, "In each piece, one gap has every arc above it."], [tFly, "Each piece slides into the gap of the one before."],
-    [tEdges, "Each cut edge takes a length still free."], [tDone, "Every length from 1 to 19, exactly once."]];
+    [tEdges, "Each cut edge takes a length still free."], [tDone, "Every length from 1 to 19, exactly once."], [tBack, "The arcs are the tree we started with."]];
 
   const draw = t => {
     let h = caption(CAP, t), arcs = "", nodes = "";
@@ -163,9 +164,17 @@ async function stack08() {
       const hot = 1 - ease((s - 1.2) / 0.4);
       arcs += arc(A, B, rise, FLAT, YEL, 16, hot) + arc(A, B, rise, FLAT, INK, 3.5);
     });
+    // the tree comes back: a copy of the nodes rises from the line, and its arcs straighten into edges
+    if (t > tBack) {
+      const u = ease((t - tBack) / 1.4), pos = {};
+      IN.forEach(q => pos[q] = bigAt(q).map((a, v) => mixP(a, backAt(q)[v], u)));
+      for (const q of IN) PIECE[q].E.forEach(([a, b]) => arcs += arc(pos[q][a], pos[q][b], 1 - u, FLAT, PIECE[q].col, 4));
+      CUT.forEach(([a, i, b, j]) => arcs += arc(pos[a][i], pos[b][j], 1 - u, FLAT, INK, 4));
+      for (const q of IN) pos[q].forEach((a, v) => nodes += dot(a, 20, "#fff", PIECE[q].col, 3) + text(a[0], a[1] + 9, g[q][v], 27));
+    }
     return h + arcs + nodes;
   };
-  await record("08_stack", H, dur, draw);
+  await record("08_stack", H, dur, draw, 14);
 }
 
 // ================= 10: the rule that repeats =================
@@ -174,7 +183,7 @@ async function stack08() {
 // midpoint on the gap at t. Joining: the fork node at t, the short stretch [t, t + w], the rest of P moved up by w,
 // the other branch F above; the edge to F's root has its midpoint on the line between P and F.
 async function newest10() {
-  const SHRINK = 1.1, H = 700, X0 = 40, WIDE = 920, Y = 355, BAR = 30;
+  const SHRINK = 1.1, H = 880, X0 = 40, WIDE = 920, Y = 355, BAR = 30;
   // the three joins, in line units. A branch: len, t (its root), arc = half-width of the cut edge at its gap, inner arcs
   const w = L => 0.14 * L;                      // the short stretch (drawn longer than it may be, to be seen)
   const make = (len, t) => ({ len, t, arcs: [[t, 0.3 * Math.min(t, len - t) + 0.12 * len]], h: 0 });
@@ -257,52 +266,71 @@ async function newest10() {
   // ---- the tree, small, under the line: the root on top ----
   const COL = { P: BLUE, F: GREEN, R: ORANGE };
   const treeOf = (h, cx, y, wid, col) => {          // a fork tree of height h hanging from (cx, y)
-    const step = 38, sw = 6, down = 40;
+    const step = 60, sw = 11, down = 65, drop = 30;
     if (!h) return line([cx, y], [cx, y + step], col, sw);
     const fy = y + down;
     let s = line([cx, y], [cx, fy], col, sw);
-    for (const d of [-1, 1]) { const x = cx + d * wid / 4; s += line([cx, fy], [x, fy + 14], col, sw) + treeOf(h - 1, x, fy + 14, wid / 2, col); }
-    return s + dot([cx, fy], 6, INK, INK, 1);
+    for (const d of [-1, 1]) { const x = cx + d * wid / 4; s += line([cx, fy], [x, fy + drop], col, sw) + treeOf(h - 1, x, fy + drop, wid / 2, col); }
+    return s + dot([cx, fy], 11, INK, INK, 1);
   };
+  const WID = [250, 500, 900], APART = [340, 480, 520], TOP = 500, DY = 65 + 30;
   const tree = (j, u) => {                          // join j: two trees of height j get a short stretch and a fork
-    const top = 480;
-    const wid = [150, 300, 600][j], gap = mix([260, 340, 420][j], wid / 2, ease((u - 2.7) / 1.0));
-    const join_ = ease((u - 5.3) / 0.7), dy = 40 + 14;
-    const L = treeOf(j, W / 2 - gap / 2, top + dy, wid / 2 + 0, BLUE), R = treeOf(j, W / 2 + gap / 2, top + dy, wid / 2, GREEN);
-    let h = L + `<g opacity="${f1(ease((u - 0.1) / 0.4))}">${R}</g>`;
-    h += dot([W / 2 - gap / 2, top + dy], 9, INK, INK) + dot([W / 2 + gap / 2, top + dy], 9, "#fff", INK, 3);
-    const a = ease((u - 2.7) / 1.0), b = join_;
-    const fy = top + 40;
-    if (a > 0) h += line([W / 2, top], [W / 2, fy], ORANGE, 6, a) + line([W / 2, fy], [W / 2 - gap / 2, top + dy], INK, 4, a) + dot([W / 2, fy], 7, INK, INK, 1).replace("/>", ` opacity="${f1(a)}"/>`);
-    if (b > 0) h += line([W / 2, fy], [W / 2 + gap / 2, top + dy], INK, 4, b);
-    if (a >= 1) h += dot([W / 2, top], 9, INK, INK);
+    const wid = WID[j], gap = mix(APART[j], wid / 2, ease((u - 2.7) / 1.0)), fy = TOP + 65;
+    const L = treeOf(j, W / 2 - gap / 2, TOP + DY, wid / 2, BLUE), R = treeOf(j, W / 2 + gap / 2, TOP + DY, wid / 2, GREEN);
+    const a = ease((u - 2.7) / 1.0), b = ease((u - 5.3) / 0.7), in2 = ease((u - 0.1) / 0.4);
+    let h = L + `<g opacity="${f1(in2)}">${R}</g>`;
+    if (a > 0) h += line([W / 2, TOP], [W / 2, fy], ORANGE, 11, a) + line([W / 2, fy], [W / 2 - gap / 2, TOP + DY], INK, 7, a) + `<g opacity="${f1(a)}">${dot([W / 2, fy], 11, INK, INK, 1)}</g>`;
+    if (b > 0) h += line([W / 2, fy], [W / 2 + gap / 2, TOP + DY], INK, 7, b);
+    h += dot([W / 2 - gap / 2, TOP + DY], 15, INK, INK) + `<g opacity="${f1(in2)}">${dot([W / 2 + gap / 2, TOP + DY], 15, "#fff", INK, 5)}</g>`;
+    if (a >= 1) h += dot([W / 2, TOP], 15, INK, INK);
     return h;
   };
   // while the line shrinks, the tree just built moves to the left, ready to be the first branch of the next join
   const treeShrink = (j, u) => {
-    const k = ease(u / SHRINK), wid = [150, 300, 600][j], next = [260, 340, 420][j + 1];
-    const x0 = mix(W / 2, W / 2 - next / 2, k), top = mix(480, 480 + 40 + 14, k), dy = 40 + 14, fy = top + 40;
-    let h = line([x0, top], [x0, fy], k < 0.5 ? ORANGE : BLUE, 6);
-    for (const [d, col] of [[-1, BLUE], [1, GREEN]]) { const x = x0 + d * wid / 4, c = k < 0.5 ? col : BLUE;
-      h += line([x0, fy], [x, top + dy], k < 0.5 ? INK : BLUE, 4) + treeOf(j, x, top + dy, wid / 2, c); }
-    return h + dot([x0, fy], 6, INK, INK, 1) + dot([x0, top], 9, INK, INK);
+    const k = ease(u / SHRINK), wid = WID[j], next = APART[j + 1];
+    const x0 = mix(W / 2, W / 2 - next / 2, k), top = mix(TOP, TOP + DY, k), fy = top + 65, one = k >= 0.5;
+    let h = line([x0, top], [x0, fy], one ? BLUE : ORANGE, 11);
+    for (const [d, col] of [[-1, BLUE], [1, GREEN]]) { const x = x0 + d * wid / 4;
+      h += line([x0, fy], [x, top + DY], one ? BLUE : INK, one ? 11 : 7) + treeOf(j, x, top + DY, wid / 2, one ? BLUE : col); }
+    return h + dot([x0, fy], 11, INK, INK, 1) + dot([x0, top], 15, INK, INK);
+  };
+
+  // ---- the opening: a labelled piece (the orange piece of picture 8, on its own line) turns into a bar ----
+  const PF = [3, 2, 1, 4, 0, 5], PE = [[0, 1], [0, 2], [2, 3], [3, 4], [4, 5]];
+  must(PE.map(([a, b]) => Math.abs(PF[a] - PF[b])).sort().join() === "1,2,3,4,5" && [...PF].sort().join() === "0,1,2,3,4,5", "the piece is labelled");
+  const INTRO = 4.6;
+  const intro = t => {
+    const s = WIDE / JOINS[0][2].len, len = B0.len * s, turn = ease((t - 1.6) / 0.9), r = ease((t - 2.6) / 0.4);
+    const X = v => X0 + (v + 0.5) * len / 6;
+    let h = "";
+    if (turn > 0) h += `<g opacity="${f1(turn)}">${bar(X0, B0.t, s, BLUE)}${rect(X0 + B0.t * s, Y, (B0.len - B0.t) * s, BAR, "#90b4de")}${sArc(X0, s, B0.arcs[0], BLUE, 1, thin(0))}</g>`;
+    if (turn < 1) { let g = PE.map(([a, b]) => arc([X(PF[a]), Y], [X(PF[b]), Y], 1, 0.9, BLUE, 4)).join("");
+      for (let v = 0; v < 6; v++) g += dot([X(v), Y], 22, "#fff", BLUE, 3) + text(X(v), Y + 9, v, 28);
+      h += `<g opacity="${f1(1 - turn)}">${g}</g>`; }
+    const at = W / 2 - APART[0] / 2;
+    h += treeOf(0, at, TOP + DY, 0, BLUE);
+    if (r > 0) h += `<g opacity="${f1(r)}">${root(X0 + B0.t * s, 1)}${dot([at, TOP + DY], 15, INK, INK)}</g>`;
+    return h;
   };
 
   // ---- times: the first join slowly, the next two faster ----
   const K = [1, 1.65, 2.3], U = 7.4;                  // K: how much faster; U: the length of one join at speed 1
   const SH = SHRINK;
-  const T = [], seg = [];
-  let at = 0;
+  const seg = [];
+  let at = INTRO;
   for (let j = 0; j < 3; j++) { const len = U / K[j]; seg.push(["join", j, at, len, K[j]]); at += len; if (j < 2) { seg.push(["shrink", j, at, SH, 1]); at += SH; } }
-  const dur = at + 2.5;
+  const dur = at + 2.6;
   const s2 = seg[4][2];
-  const CAP = [[0, "Two branches. The first has its root on top."], [1.2, "The gap above the root opens."], [2.5, "A short stretch and a fork slide in."],
-    [4.2, "The other branch goes above."], [5.3, "One new edge joins it to the fork."], [6.5, "The root is on top again, with room above."],
-    [seg[1][2], "So the new branch can do the same."], [s2, "And again."], [seg[4][2] + seg[4][3] - 0.3, "One rule: as many forks as you like."]];
+  const t0 = INTRO;                                       // the first join starts here
+  const CAP = [[0, "A long branch, drawn as one bar."], [2.6, "Root: where the branch will be attached."],
+    [t0, "The first branch has room beside its root."], [t0 + 1.2, "The gap opens."], [t0 + 2.5, "A short stretch and a fork slide in."],
+    [t0 + 4.2, "The other branch goes on the end."], [t0 + 5.3, "One new edge joins it to the fork."], [t0 + 6.4, "The new root has room beside it too."],
+    [seg[1][2], "So the bigger branch can do the same."], [s2, "And again."], [seg[4][2] + seg[4][3] - 0.3, "One rule, as many forks as you like."]];
   const draw = t => {
     let i = 0; while (i + 1 < seg.length && t >= seg[i + 1][2]) i++;
     const [kind, j, t0, len, k] = seg[i];
     let h = caption(CAP, t);
+    if (t < INTRO) return h + intro(t);
     if (kind === "join") { const u = Math.min((t - t0) * k, U); h += scene(j, u) + tree(j, u); }
     else h += shrink(j, t - t0) + treeShrink(j, t - t0);
     return h;
