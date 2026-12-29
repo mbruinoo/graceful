@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 07:05 UTC (row 395)
+
+* End junctions without a heavy stretch (`src/lobster/LONG_ARMS_4_ENDS.md`): an argument, not refereed. One arm of 160 or more nodes, not beginning 0 0, replaces the heavy stretch; the other arm may be equal. My rerun matches (1,840 whole trees). Needs a fresh reader.
+
 ## 29 Dec 06:50 UTC (rows 392, 394)
 
 * Reader B on the letters `0123abcde`: my rerun matches (31,166 rows 0 wrong; 360,383 states, 0 refused; 1,000 built).
