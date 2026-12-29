@@ -71,8 +71,8 @@ to q − G if the two ends of a are on one side. Both are pairs of D: the smalle
 ## The junction theorem of §43.8 with guests
 
 **Statement.** README §43.8, where stretches may carry guests: every stretch is made of runs and guests as in Theorem 1;
-a stretch chosen by a junction u, with outweighed branch B(u), **begins at u with at least 3·|B(u)| + n₁ + 50 nodes
-free of guests**; a stretch chosen from both its ends has that at both ends and at least 3·(|B(u)| + |B(v)|) + 2n₁ + 100
+a stretch chosen by a junction u, with outweighed branch B(u), **begins at u with at least 3·|B(u)| + 2n₁ + 50 nodes
+free of guests**; a stretch chosen from both its ends has that at both ends and at least 3·(|B(u)| + |B(v)|) + 3n₁ + 100
 nodes. Node counts include the guests' nodes. Then the tree has an α-labelling.
 
 **Changes to [`long_arms_4_B_29dec.md`](../../notes/proofs/long_arms_4_B_29dec.md) §4.** Everything not listed stands.
@@ -86,8 +86,8 @@ nodes. Node counts include the guests' nodes. Then the tree has an α-labelling.
   side of U's last spine node (β ≤ |B(u)|). "Room in A" is replaced by the next line.
 * §4.3, A (the rest of S) is asked for its near end a on place β and its far end within 4 of a rim. Read A from the far
   end and turn it inside out: this is Theorem 2 with q the depth β, and it applies if the part of A's first run that
-  plays the role of "a" has at least β + 2 nodes on a's side. A part of 3β + 10 nodes has; with b (n₁ nodes) and U's
-  letter this is within the 3·|B(u)| + n₁ + 50 asked. If A has no guest, D applies as before.
+  plays the role of "a" has at least β + 2 nodes on a's side. A part of max(n₁, 3β + 10) nodes has; with b (n₁ nodes)
+  and U's letter this is within the 3·|B(u)| + 2n₁ + 50 asked. If A has no guest, D applies as before.
 
 So (P) and (Q) go through unchanged, and §4.4 concludes. ∎
 
@@ -108,13 +108,13 @@ So (P) and (Q) go through unchanged, and §4.4 concludes. ∎
 
 ## Checks
 
-`sh src/lobster/guests/run.sh` (about 10 minutes). Each tree is built from random runs and random guests with an
+`sh src/lobster/guests/run.sh` (about 20 minutes, no single command over 4). Each tree is built from random runs and random guests with an
 α-labelling, and the labelling is tested on the whole tree from the definition; the runs are labelled by direct search.
 
-* `check.cpp`, Theorems 1 and 2: about 1,200 trees, guests of 1 to 17 nodes, up to 10 guests, to 888 nodes: **0 wrong**.
+* `check.cpp`, Theorems 1 and 2: about 1,200 trees, guests of 1 to 17 nodes, up to 8 guests, to 888 nodes: **0 wrong**.
 * `junction.cpp`, one junction of §43.8 in case (a), guests on the chosen and the side stretch (the branch B kept
   guest-free): 32 trees to 688 nodes, **0 wrong**. Case (b) and the doubly chosen stretch were not built.
-* **Controls** (one joining edge moved): 70 of 70 wrong.
+* **Controls** (one joining edge moved): 50 of 50 wrong.
 
 ## Nearest work
 
