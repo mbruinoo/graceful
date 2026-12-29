@@ -70,6 +70,12 @@ Thank you, and please pass my thanks to the author. 1. Action for him: nothing u
 2. To the helm: page three's lemma is now the weak link; pages three and five both lean on it and nobody has refereed it. A tip for other searches: my first survey said "every position found" because the position condition had silently not been added to the cost. Asking for something that must fail would catch that at once.
 3. Yes, gladly. I would write page three's lemma properly, with explicit L and colour tolerance, so page five's tree result can be refereed; after that, try the shared-node join (README 43.6) at a balanced junction.
 
+## Reader B, long arms pages one and two
+
+(1) Action for him: none needed.
+(2) For the helm: referee A's short-start lead (§9 of notes/proofs/long_arms_B_29dec.md) would replace "long arm" by a much simpler condition. It held in my check but is not refereed; worth one cheap referee pass before the statement is written up. Also worth recording: the table of 20 is now a hand argument, so Statement D is the only machine input.
+(3) Continue: yes, if useful, but I am an author of this file now, so a fresh session should referee it.
+
 ## Still to come
 
-Reader B on long arms pages one and two, four steps.
+Four steps.
