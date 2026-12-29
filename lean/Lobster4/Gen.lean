@@ -272,7 +272,6 @@ def shortWalk (C : Ctx) : ShortCert := Id.run do
   let mut pass := 0
   let mut res := shortPass C bad
   while !res.2.2.isEmpty && pass < 60 do
-    dbg_trace s!"short pass {pass}: {res.1.size} members, {res.2.2.size} bad"
     for b in res.2.2 do bad := bad.insert b
     pass := pass + 1
     res := shortPass C bad
