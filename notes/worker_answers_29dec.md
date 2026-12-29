@@ -92,3 +92,4 @@ Thank you, and thanks to the author. (1) No action needed from him. (2) To the h
 
 (Helm, 29 Dec: the second program for D's step from 54 nodes exists: `tools/meet/referee/work_deg3_onB/stepB.cpp`, written from the text by
 the last referee of Statement D, 306 pairs, 0 open. The proof file's line that said one program was older than that report; corrected.)
+Its correction, sent after: I overstated two things. README says sections 43.5, 43.8, 43.9 and 43.10 lean on Statement D; I found no such mention in 43.6 or 43.7, so "43.4 to 43.9" was wrong. D's proof file (§7) says every size already has at least two separate programs (54 to 74 nodes: also the writer's base run; from 75 on: also the writer's and referee A's step). Only the step "n ≥ 54" as a single statement has one program. So a second program there would be extra assurance, not a missing check. The verdict on 43.10 is unaffected.
