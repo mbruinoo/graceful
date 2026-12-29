@@ -1,7 +1,7 @@
 # Four steps from the spine: not closed (29 Dec 2026)
 
 **Result: the method did not close with any new letter in this unit**, so the largest closed set is still the eleven letters of
-[`../cubic3/k/K.md`](../cubic3/k/K.md) (three steps). Nothing here claims anything about four steps. No tree without an α-labelling was found
+[`../cubic3/k/K.md`](../cubic3/k/K.md) (three steps; **Proved**, README §43.7). Nothing here claims anything about four steps. No tree without an α-labelling was found
 outside the parity family. One session, not refereed; most numbers below are from intermediate runs whose tables were not kept.
 
 ## Two things found by hand that are worth keeping
