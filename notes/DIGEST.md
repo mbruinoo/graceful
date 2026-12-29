@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 17:45 UTC (row 421)
+
+* Reader B, short start and ends: **passed**; ready for your status on the refereed statements. It adds two sharper ones (arm 75 at end junctions; 6 letters for three arms), unrefereed; referee A launched on them.
+
 ## 29 Dec 17:40 UTC (row 420)
 
 * Page twelve (argument, unrefereed): two equal end stretches now join; an end stretch cut in three has no hole. Part B (long parent stretches) stays open. Referee A launched.
