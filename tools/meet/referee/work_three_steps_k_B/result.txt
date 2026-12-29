@@ -1,0 +1,19 @@
+42113d2acfff6790428ef90f0c134d9e599cae7d0e18a9c142773091bd01d07b  -
+rows: 12770 B, 4840 T, 0 wrong
+blocks (both ways round) 35220, largest place 14, open classes 4526
+walk: 404660 states kept, 404660 expanded, 0 refused, empty sets 0
+whole trees: 1000 built (23 to 1002 nodes, 51% of letters k), 0 wrong, 0 not spelled
+rows: 12770 B, 4840 T, 0 wrong (control: k rows dropped)
+blocks (both ways round) 23946, largest place 11, open classes 3401
+REFUSED kfke
+walk: 25 states kept, 7 expanded, 1 refused, empty sets 6
+words 2370511, different trees 368386
+per size: 2:1 3:1 4:2 5:2 6:4 7:6 8:11 9:18 10:37 11:66 12:135 13:264 14:548 15:1112 16:2328 17:4809 18:10078 19:20978 20:43950 21:91781 22:192255
+without a labelling: 7
+  ebee: 7 nodes, parity, lobster; words: ebee; edges: 0-1 1-2 2-3 3-4 2-5 5-6
+  ebae: 8 nodes, lobster; words: ebae ecee abee ie; edges: 0-1 1-2 2-3 3-4 2-5 5-6 5-7
+  ecae: 9 nodes, lobster; words: ecae abae acee je; edges: 0-1 1-2 2-3 3-4 3-5 2-6 6-7 6-8
+  eecae: 10 nodes, lobster; words: eecae aceee adae; edges: 0-1 1-2 2-3 3-4 4-5 4-6 3-7 7-8 7-9
+  acae: 10 nodes, lobster; words: acae ke; edges: 0-1 1-2 1-3 3-4 4-5 4-6 3-7 7-8 7-9
+  ebcae: 12 nodes, lobster; words: ebcae ekee acbee aiae; edges: 0-1 1-2 2-3 3-4 2-5 5-6 6-7 6-8 5-9 9-10 9-11
+  ebebebee: 15 nodes, parity, lobster; words: ebebebee; edges: 0-1 1-2 2-3 3-4 2-5 5-6 6-7 7-8 6-9 9-10 10-11 11-12 10-13 13-14
