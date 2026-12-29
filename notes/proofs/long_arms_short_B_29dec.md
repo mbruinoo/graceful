@@ -5,14 +5,15 @@
 | where | before | after | read by |
 |---|---|---|---|
 | exempt end junction of a spine tree (§7) | one arm of 160 nodes, not beginning 0 0 | 85 nodes, or colours unbalanced | referee A, this page |
-| the same | | **75 nodes, the same as every stretch; nothing else asked** | this page only |
+| the same | | **75 nodes, the same as every stretch; nothing else asked** | referee A (second pass), this page |
 | three arms at one node (§4) | two [long arms](long_arms_B_29dec.md), 57 nodes or more each, and 26 | one arm with 26 good nodes after its first 8 letters, and 26, 26 | referee A, this page |
-| the same | | after its first **6** letters (arms from 34 nodes) | this page only |
+| the same | | after its first **6** letters (arms from 34 nodes) | referee A (second pass), this page |
 
 The trees get an [α-labelling](../../GLOSSARY.md#alpha-labelling), so they are graceful.
 
 **Reader B's check: passed** (29 Dec 2026, §9) for the statements referee A read and for the sharper ones. **The sharper
-ones (6 letters; 75 with no condition) are mine and have no referee.** No status is set here. Computer-assisted: §10.
+ones (6 letters; 75 with no condition) are mine;** a second pass of referee A found that both stand
+([report](../../tools/meet/referee/long_arms_short_B_A.md)). **Status: Proved** (README §43.8 and §43.9; set by the helm, 29 Dec 2026). Computer-assisted: §10.
 
 First writers: [`LONG_ARMS_SHORT.md`](../../src/lobster/LONG_ARMS_SHORT.md),
 [`LONG_ARMS_4_ENDS.md`](../../src/lobster/LONG_ARMS_4_ENDS.md). Referee A:

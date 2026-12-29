@@ -273,6 +273,27 @@ full && check s43-10b "§43.10 second theorem: run2.sh, all parts (rough, contro
   "^real2 H=1 seed=1 noD=[A-Za-z]+: 1 whole trees right \(largest [0-9]+ nodes\), 3 wrong labellings" \
   "^real2 H=2 seed=2 noD=[A-Za-z]+: 1 whole trees right \(largest 240357 nodes\), 0 wrong labellings" "!Traceback"
 
+full && check s43-short "§43.8, §43.9: short arms and exempt end junctions (about 20 min, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_short_B/run.sh" \
+  "^table A: 608 starts, 0 words of 8 letters without a start" "^table B: 210 starts, 0 words of 6 letters without a start" \
+  "=2:^mode 1 seed [12]: 600 labellings right," "^mode 2 seed 1: 608 labellings right," "^mode 2 seed 2: 610 labellings right," \
+  "=2:^mode 3 seed [12]: 200 labellings right," "=2:^mode 4 seed [12]: 500 labellings right," \
+  "^20 damaged labellings, all refused" "^mode 1 seed 7 BROKEN RULE: 17 of 40 refused" \
+  "^mode 2 seed 7 BROKEN RULE: 40 of 40 refused" "^mode 4 seed 7 BROKEN RULE: 35 of 40 refused" "!Traceback"
+
+full && check s43-10c "§43.10 third theorem: small trees and controls (about 20 min; run.sh ends 1 on its last control)" - \
+  "rc=0; D=$B/la12 sh notes/proofs/check_long_arms_12_B/run.sh || rc=\$?; test \$rc = 1" \
+  "=13:^whole trees: 4 right, 0 wrong" "=3:^whole trees: 0 right, 2 wrong" \
+  "=3:^FAIL: row R3 named by the proof fails" "!Traceback"
+full && check s43-10d "§43.10 third theorem: one tree at the theorem's sizes, 51M nodes (about 10 min, 1 GB)" - \
+  "D=$B/la12big sh notes/proofs/check_long_arms_12_B/run.sh big" \
+  "^tree: 51087213 nodes" "^whole trees: 2 right, 0 wrong" "!Traceback" "!^FAIL"
+
+full && check s43-10e "§43.10 top junction: whole trees and controls (about 35 min, 4 cores)" - \
+  "sh notes/proofs/check_top_junction_B/run.sh $B/tj" \
+  "=23:control=None .*: right$" "=4:control=(nocolour|offbyone) .*: WRONG edge sums" \
+  "=2:control=nohalf .* rejected: not halfway" "!Traceback"
+
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"
 printf '%s\n' "${SUMMARY[@]}"

@@ -6852,6 +6852,13 @@ within no fixed distance of a path. The labelling is written down by a rule, wit
 that skips a piece. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
 Barrientos 2025); here the lengths are free.
 
+**The ends need no heavy stretch (Proved, computer-assisted; 29 Dec 2026).** An *end junction* has two stretches (its arms) that
+run to free ends. End junctions may be exempt from the choice above, and nothing is then asked of their arms beyond the 75 nodes
+and the mixing asked of every stretch, provided that (i) where the third stretch of an exempt junction is chosen by the junction
+at its other end, it has at least 100 nodes more than the branch chosen there, and (ii) if two or more are exempt, some free end
+of the tree lies neither on their arms nor in a chosen branch. Example: one junction with three equal arms of 75 nodes.
+Theorem D of [`long_arms_short_B_29dec.md`](notes/proofs/long_arms_short_B_29dec.md).
+
 **Open.** Many balanced junctions, where no stretch outweighs either other branch by 22 (see 43.9 and 43.10); short
 stretches; stretches that are not mixed; bare paths.
 
@@ -6873,6 +6880,18 @@ asks less, and "mixed" are in the proof file, §0 and §1.)
 ![one join with a real labelling](figures/long_arms_graft.png)
 
 ![the two orders in which three arms are stacked](figures/long_arms2_orders.png)
+
+**Shorter arms (Proved, computer-assisted; 29 Dec 2026).** It is enough that, with no three bare spine nodes in a row, one arm
+is a mixed stretch of at least 26 nodes *after its first 6 spine nodes* (so 34 nodes can do), and the other two are mixed
+stretches of at least 26 nodes. Here *mixed* only means: apart from the first three and the last three spine nodes, they do not
+all carry a leaf or a branch with two leaves, and are not in turn bare and with a leg of 2 nodes. The three lengths are again not
+compared. Theorem A of [`long_arms_short_B_29dec.md`](notes/proofs/long_arms_short_B_29dec.md) (reader B; own check passed);
+first written in [`LONG_ARMS_SHORT.md`](src/lobster/LONG_ARMS_SHORT.md) and
+[`LONG_ARMS_4_ENDS.md`](src/lobster/LONG_ARMS_4_ENDS.md); referees
+[`long_arms_short_A.md`](tools/meet/referee/long_arms_short_A.md) and
+[`long_arms_short_B_A.md`](tools/meet/referee/long_arms_short_B_A.md) (the statements as they now stand). By hand: everything
+except Statement D and a table of 210 starts. One command: `sh notes/proofs/check_long_arms_short_B/run.sh` (about 10 minutes).
+Ledger rows 421, 425.
 
 **Arms on arms, to any depth.** The proof gives rules that build further: such trees can be used as arms again, under conditions
 on node counts written in the proof file; and any tree with a graceful labelling that puts 0 on a node can be hung on at that
@@ -6925,12 +6944,29 @@ holes of one order are filled by another.
 
 ![the four orders at one junction, and what each leaves out](figures/long_arms10_rows.png)
 
-**Size.** The trees are very large: for H = 3 and e = 5 the parent stretches have at least 22,400 nodes and the end stretches
-about 10^11 in the first theorem. In the second the smallest trees still grow with H, more slowly. No attempt was made to
-lower this.
+**Third theorem (Proved, computer-assisted; 29 Dec 2026): equal or nearly equal branches, sizes free of the height.** With S, B, W as
+above, let every junction be of one of two kinds: *different*, 50W ≤ B − S ≤ S/4; or *nearly equal*, B − S < 50W, where each of its
+two branches is an end stretch or a junction of the first kind. If parent stretches have at most ℓ/400 nodes, each at least 4 times
+as many as the next one above it, and at least 2^H (400e + 1500), and the stretches are mixed and even as in 3, then the tree has an
+α-labelling. The new step: an end stretch cut in **three** pieces can have its root at every place except near its two ends, so
+the hole at the middle, which kept equal branches apart, is gone.
 
-**Open.** A top junction with three large branches (here one of its three stretches is short; for a single junction see 43.9). Nearly
-equal branches without the 8^H ([`LONG_ARMS_11.md`](src/lobster/LONG_ARMS_11.md): an Observation for part of them). Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
+![an end stretch in three pieces, root on top at the middle](figures/long_arms12_three.png)
+
+**The top node (Proved, computer-assisted; 29 Dec 2026).** Three branches as in the first theorem, each of height at most H and at
+least one of them a junction, may be joined at one new node, **whatever their relative sizes**, and no short stretch is needed there:
+the tree has an α-labelling, if condition 4 is read with 2^(H+1) for 2^H (ℓ and the longest parent stretch are then taken over all
+three branches). The new node has no length, so nothing in the three branches has to move. The size conditions cannot simply be
+dropped: three legs of 2 nodes at one node (7 nodes) have no α-labelling.
+
+![the top junction](figures/what_stops_top.png)
+
+**Size.** The trees are very large: for H = 3 and e = 5 the parent stretches have at least 22,400 nodes and the end stretches
+about 10^11 in the first theorem. In the second and third the smallest trees still grow with H, more slowly. A tree of
+height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the proof's rule and tested from the definition.
+
+**Open.** The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
+nearly equal junction directly over another nearly equal one, and B − S between S/4 and the range of the second theorem. Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
 **Method and prior work.** Kotzig's joining rule (1973), with edges that skip pieces; Statement D (43.4) labels the pieces.
@@ -6941,7 +6977,13 @@ Proof: [`long_arms_8_B_29dec.md`](notes/proofs/long_arms_8_B_29dec.md) (reader B
 further reading of both theorems, told to break them, that found no gap: [`long_arms_8_C.md`](tools/meet/referee/long_arms_8_C.md).
 By hand: everything except Statement D. Checks: the rule and the rounding at the theorem's own sizes by two programs; whole trees
 only at smaller sizes than the theorem asks (heights 1 and 2, to 474,742 nodes). The second theorem is §7 of the same proof file;
-first written in [`LONG_ARMS_10.md`](src/lobster/LONG_ARMS_10.md), referee's Verdict 3. Commands:
+first written in [`LONG_ARMS_10.md`](src/lobster/LONG_ARMS_10.md), referee's Verdict 3. The third:
+[`long_arms_12_B_29dec.md`](notes/proofs/long_arms_12_B_29dec.md) (reader B; own check passed), first written in
+[`LONG_ARMS_12.md`](src/lobster/LONG_ARMS_12.md), referee [`long_arms_12_A.md`](tools/meet/referee/long_arms_12_A.md); `sh notes/proofs/check_long_arms_12_B/run.sh`
+(20 minutes; `run.sh big` for the large tree, 10 minutes and 1 GB), rows 420, 422, 428. The top node:
+[`top_junction_B_29dec.md`](notes/proofs/top_junction_B_29dec.md) (reader B; own check passed, whole trees to 385,309 nodes, below the
+theorem's sizes), first written in [`WHAT_STOPS.md`](src/lobster/WHAT_STOPS.md) §1, referee
+[`what_stops_A.md`](tools/meet/referee/what_stops_A.md); `sh notes/proofs/check_top_junction_B/run.sh`; rows 423, 424, 429. Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
 ## 44. Graceful trees obtained by joining at a chosen node

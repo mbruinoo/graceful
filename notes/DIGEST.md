@@ -5,6 +5,26 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 21:30 UTC (row 432)
+
+* Lopsided junctions: **Observation** only. The small stretch placed inside the big branch reaches all root places but two short gaps, size ratio tested to 2,534; my rerun matches. Gaps survive under further junctions, so no new trees yet.
+
+## 29 Dec 20:05 UTC (row 429)
+
+* Top junction: reader B passed and my rerun matches (23 of 23 whole trees, controls fail). Ready for your status.
+
+## 29 Dec 19:40 UTC (row 428)
+
+* Page twelve: reader B passed and my rerun matches, including the 51-million-node tree. Ready for your status.
+
+## 29 Dec 18:38 UTC (row 425)
+
+* **Both sharper short-start statements stand** (referee A). Reader B already wrote and passed them, my rerun matched: the whole page is ready for your status.
+
+## 29 Dec 18:34 UTC (row 424)
+
+* Top junction (referee A): stands with at least one junction branch; false as stated for three single stretches (7-node spider). Repair: require a parent-stretch size w in a stated range. §2 and §3 stand.
+
 ## 29 Dec 18:16 UTC (row 423)
 
 * What-stops done (`src/lobster/WHAT_STOPS.md`): top junction takes any three large branches (argument; referee A launched). Small branches must be cut, so Statement D's 22 nodes sets the smallest size. One condition is truly needed (parity trees); the others look like limits of the method. Observation: all such trees on 16 to 18 nodes have an α-labelling.

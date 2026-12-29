@@ -7,7 +7,7 @@ nodes above the junction), though the junction itself has almost every place. (3
 part: without "no long run of bare node, leg of 2, bare node, leg of 2" the statement is **false** at sizes as large as
 we like. The others are limits of the method, as far as the evidence goes.
 
-**Status:** (1) an argument, **not refereed**, computer-assisted through Statement D like §43.10; (2) the census is an
+**Status:** (1) **Proved** (README §43.10, the top node; cite [reader B's file](../../notes/proofs/top_junction_B_29dec.md)); computer-assisted through Statement D like §43.10; (2) the census is an
 **Observation** (complete, to 18 nodes); the bound 2^(k+2) is argued below; (3) the counterexample is argued below (the
 count is the balance rule, README §41; mod 2 it is Brinkmann et al. 2012, **Classical**).
 
@@ -24,19 +24,22 @@ count is the balance rule, README §41; mod 2 it is Brinkmann et al. 2012, **Cla
 
 **Statement.** Take three branches N₁, N₂, N₃ as in §43.10 (single stretches or joins of height at most H ≥ 1), each
 satisfying its conditions inside, with ℓ the fewest nodes on any end stretch of the three and condition 4 read with
-2^(H+1) for 2^H. Join their roots to one node u. Then the tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling).
+2^(H+1) for 2^H; and suppose there is a number w, at least the nodes of every parent stretch, with
+2^(H+1) (320 e + 1200) ≤ w ≤ ℓ/(100·8^H) (automatic if one of the three is a junction). Join their roots to one node u. Then the tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling).
 **No condition compares the three branches.** (§43.10 asks one of the three stretches at the top to be short.)
 
 ![the top junction](../../figures/what_stops_top.png)
+
+*Corrected 29 Dec after [referee A](../../tools/meet/referee/what_stops_A.md):* the condition on w was missing. Without it the statement **fails** for
+three single stretches: the spider with three legs of 2 nodes (7 nodes) has no α-labelling.
 
 **Why.** Let P be the smallest branch, F₂ and F₃ the others. Take P with its root on top at t (rough labelling), put u
 just above the root's block, F₃'s line below P's and F₂'s above, with their roots free. u has no width, so every edge of P
 keeps its gap halfway: no free end moves. The two new gaps need the root of F₃ at x₃ = |F₃| − t in its own line and the
 root of F₂ at x₂ = |P| − t. Both lie inside their branches for every t strictly between 0 and |P|. The holes are small:
 P misses at most β(P) values of t, a free root misses at most c(F) places, and by §2.5 and §2.3 of the proof file
-β + c(F₂) + c(F₃) is at most about 0.3 ℓ, less than |P| ≥ ℓ. So a good t exists. The rounding (§3 there) applies
-unchanged: the edge A–u is pinned–pinned between neighbours, each piece still has at most one free end, and the tree has
-height at most H + 1, which is why condition 4 is read with H + 1. ∎
+β + c(F₂) + c(F₃) is at most about 0.3 ℓ, less than |P| ≥ ℓ. So a good t exists. The rounding (§3 there) needs a
+new count (referee A): at most 10.5·2^H − 5 blocks, and 8K + 2E + 20 ≤ 2^H (30 e + 90) ≤ μ still holds. The edge A–u is pinned–pinned between neighbours, each piece still has at most one free end. ∎
 
 **Checks** ([`stops/top3.py`](stops/top3.py), using reader B's code of §43.10 for the rule inside the branches and the
 rounding): `python3 top3.py rough 300 SEED` for seeds 1, 2, 3: 900 triples of branches at the theorem's sizes, largest
