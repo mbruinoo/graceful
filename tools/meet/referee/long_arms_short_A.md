@@ -15,7 +15,7 @@ The proof says X′'s shortened top stretch "is still good (it contains the good
 **root**. In the join, a top stretch R is read from **u** (`trees.py`, `cond`), the other direction, and in that
 direction the shortened stretch need not be mixed.
 
-Example: the top stretch of X read from its root is a start of 8 letters from the table (0 0 1 0 0 1 0 1) followed by a
+Example: the top stretch of X read from its root is the 8 letters 0 0 1 0 0 1 0 1 (the table's start is the first 7) followed by a
 tail of 1s and 3s with one 2 fifth from the end. The whole stretch R is mixed, the tail is mixed, the shortened stretch
 read from u is **not**. With the children and the outer join in `work_long_arms_short_A/rev.py`, `trees.py`'s own
 `label` stops on its assertion. The tree (554 nodes) still has an α-labelling by the page's construction: built and
