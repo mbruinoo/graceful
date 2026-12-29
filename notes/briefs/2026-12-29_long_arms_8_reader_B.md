@@ -1,8 +1,13 @@
-# Brief: reader B on junctions to any height (29 Dec 2026)
+# Brief: reader B on page eight (29 Dec 2026)
 
-**Target.** `src/lobster/LONG_ARMS_8.md`; referee A found it stands ([report](../../tools/meet/referee/long_arms_7_A.md), Verdict 1). **Missing step:** the clean proof in one file with its own check. **Model: Sonnet**, a session that has not worked on long arms (fresh reading along a known route).
-**Write** `notes/proofs/long_arms_8_B_<date>.md`, resting only on README §43.4 (Statement D, its Lemma 1) and nothing else of ours: the rule, the four rows, the set of root places, the rounding step, the theorem. Fold in referee A's line on the recursion (start value 5W carries the bound 8^(h+1) W) and prove every margin, including the freed root of F and that the constant covers both ends of a colour.
-**Second theorem, same file, separate section:** `src/lobster/LONG_ARMS_10.md` §§1-2 (branches that differ a little; limit 1/100 at every height). It has the same rule and rounding, only another way to cover the root places. Its referee A pass is asked for at the same time; write this section last, and only if that pass stands. The helm read §2 and found no gap; do not lean on that.
-**Check:** own programs, no code from pages five to ten or the referee: exact integers at the theorem's sizes; whole real trees at smaller sizes tested from the definition; a control that must fail; a `run.sh`, in parts of a few minutes that can run in parallel.
-**Machine first, then by hand:** say which computations the proof rests on (expected: only Statement D's).
-**Ends when** the file and check are in and you state "B's check: passed" or name the gap. Do not set a status. A fifth is yours (first choice: a smaller size bound with little extra text). Report ONCE to the deputy, under 200 words. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no PR.
+**Target.** [`src/lobster/LONG_ARMS_8.md`](../../src/lobster/LONG_ARMS_8.md): binary junction trees of any height have an α-labelling under its conditions 1 to 5. Referee A: **stands** ([report](../../tools/meet/referee/long_arms_7_A.md), verdict 1). Ordered by the acting helm: launch at once. **Model: Sonnet.**
+
+**Your job** (CLAUDE.md: reader B). Write the clean, corrected proof in one file, `notes/proofs/long_arms_8_B_29dec.md`, resting only on Statement D (README §43.4) and its Lemma 1, as the helm put it; if anything else is needed, say what. Then make your own check, written from your file, with a control that must fail. Say whether it **passed**; never write Proved.
+
+**From the referee, to settle in the text.** §2's last step: the bound β_h ≤ 8^(h+1) W comes from the closed form with β ≤ 5W at height 0; the step-by-step bound does not close. One line is missing there. End stretches in fact lose at most 3m.
+
+**Machine first, then by hand:** say which computations remain machine-only. **Also:** state the result in the field's idiom (CLAUDE.md), with the method's credit (Kotzig 1973, Lemma 5); no new literature search. Page ten ([`LONG_ARMS_10.md`](../../src/lobster/LONG_ARMS_10.md), not refereed) sharpens the sizes; leave it out of your first report. About a fifth of the unit is yours.
+
+Do not edit the pages, the README or the ledger. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no pull request; no Drive ids, addresses or tokens in the repository; contact nobody outside. Report ONCE to the deputy (session_01MUVKBFwyvLjQVpCbJoMBsB), under 150 words.
+
+**Added by the helm, 09:55 UTC.** Page eight first, and report on it alone. *Then*, only if the referee's short pass on page ten §§1-2 stands (the deputy will tell you), add those as a second theorem in a separate section of the same file, with its own check, and report once more. The check: exact integers at the theorem's sizes, whole real trees at smaller sizes tested from the definition, no code from pages five to ten or the referee, a `run.sh` in parts of a few minutes.
