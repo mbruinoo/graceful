@@ -1,0 +1,21 @@
+# figures/long_arms15.png: a tree of the theorem of LONG_ARMS_15.md, with one lopsided junction inside (schematic).
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(9, 5.2))
+def line(p, q, c, lw, t='', dx=0, dy=0, ha='center'):
+    ax.plot([p[0], q[0]], [p[1], q[1]], color=c, lw=lw, solid_capstyle='round')
+    if t: ax.text((p[0]+q[0])/2 + dx, (p[1]+q[1])/2 + dy, t, ha=ha, va='center', fontsize=10, color='#222')
+def dot(p): ax.plot(*p, 'o', color='black', ms=7, zorder=3)
+top, T, K, N, B = (5, 6.2), (5, 5.2), (2.4, 4), (7, 4), (8, 2.7)
+line(top, T, '#888', 4, 'parent stretch', .15, 0, 'left')
+line(T, K, '#888', 4); line(T, N, '#888', 4, 'w', .15, .1, 'left')
+line(K, (.6, .6), '#3a8f5c', 5); line(K, (3.6, .8), '#3a8f5c', 5, 'K: an ordinary branch', .1, -1.9)
+line(N, (6, 3.2), '#d9822b', 6, 'S: much shorter', -.15, .15, 'right')
+line(N, B, '#888', 4, 'v', .15, .1, 'left')
+line(B, (6.4, .5), '#1f6fb2', 5, 'X', -.2, 0, 'right'); line(B, (9.6, .7), '#1f6fb2', 5, 'Y', .2, 0, 'left')
+for p in (T, K, N, B): dot(p)
+ax.text(T[0] - .25, T[1], 'T', ha='right'); ax.text(N[0] + .25, N[1] + .05, 'N: lopsided', ha='left', fontsize=11)
+ax.text(B[0] + .25, B[1] + .05, 'B', ha='left')
+ax.set_title('a lopsided junction N inside a tree of balanced ones: no bound on how many times B outweighs S', fontsize=11)
+ax.set_xlim(0, 10.3); ax.set_ylim(-.2, 6.6); ax.axis('off')
+plt.tight_layout(); plt.savefig('figures/long_arms15.png', dpi=150)
