@@ -1,0 +1,2 @@
+int: 120 trees (0 skipped: a resized end stretch broke condition 1, or no labelling), 2400 colourings, 43400 cut edges, all exact or in range, all pieces pairs of D; smallest slack 12147; largest n 2.04e+15
+int: 120 trees (0 skipped: a resized end stretch broke condition 1, or no labelling), 2400 colourings, 42480 cut edges, all exact or in range, all pieces pairs of D; smallest slack 12146; largest n 2.16e+15

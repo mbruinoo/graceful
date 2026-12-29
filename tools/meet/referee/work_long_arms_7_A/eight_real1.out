@@ -1,0 +1,16 @@
+ H=1 n=54919 E=13 K=5
+ H=1 n=80188 E=60 K=5
+ H=1 n=83230 E=62 K=5
+ H=1 n=72421 E=29 K=5
+ H=1 n=56387 E=11 K=5
+ H=1 n=59884 E=8 K=5
+ H=1 n=60750 E=10 K=5
+ H=1 n=58490 E=12 K=5
+ H=1 n=46787 E=13 K=5
+ H=1 n=84182 E=32 K=5
+ H=1 n=92905 E=63 K=5
+ H=1 n=41955 E=9 K=5
+ H=1 n=138210 E=60 K=5
+ H=1 n=43409 E=15 K=5
+ H=1 n=102823 E=61 K=5
+real H=1: 15 whole trees graceful alpha and checked (0 sizes with no rough labelling); n to 138210, E to 63; smallest slack of a free end 264
