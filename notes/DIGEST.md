@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 29 Dec 06:50 UTC (rows 392, 394)
+
+* Reader B on the letters `0123abcde`: my rerun matches (31,166 rows 0 wrong; 360,383 states, 0 refused; 1,000 built).
+* Pakpahan 2017: the statement stands unrefuted, but the printed rule (after a step 7 misprint) is graceful only when m2 = 1 or m2 = s+1+d; it fails on the spider 2,2,2. Say the paper states three caterpillar arms, not proves them. Sweep since 2024 (web search only): nothing contains our theorems. My rerun matches.
+
 ## Sent to the acting helm, 29 Dec 06:33 UTC (row 391)
 * **Theorem 4:** reader B passed; ready for Proved.
 
