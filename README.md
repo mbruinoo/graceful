@@ -6779,9 +6779,9 @@ passed); first written in [`ALPHA4.md`](src/lobster/ALPHA4.md); referee
 check. Machine-only: the table (each row tested from the definition), the finite check (4,862,922 states in reader B's
 program; the author's two programs and the referee's agree that nothing is refused), and the 236,456,826 words with at most 27 nodes. The table is in this
 repository, with the commands: [`lobster_deg4_table`](notes/proofs/lobster_deg4_table/README.md) (10.9 MB). A smaller table of 14,096 rows does the same work and is checked by one command in a minute
-([`small`](src/lobster/deg4/small/README.md)). In Lean ([`lean/Lobster4`](lean/Lobster4/README.md)): the statement for every word, that is, for every
-such tree given by its spine and what hangs on it; no `sorry`; the finite part by `native_decide`, which trusts the Lean compiler.
-Not yet in Lean: that every lobster of the class is given by a word (Lemma 2, by hand). Ledger rows 362 to 368.
+([`small`](src/lobster/deg4/small/README.md)). In Lean ([`lean/Lobster4`](lean/Lobster4/README.md)): the theorem as a statement about
+trees (`theorem_43_6_trees`), with the corollary on Question 6.2 and that the 24 trees differ; no `sorry`; the finite parts
+by `native_decide`, which trusts the Lean compiler. Ledger rows 362 to 369.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 

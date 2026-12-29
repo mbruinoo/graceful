@@ -4,13 +4,15 @@ import Graceful.Defs
 /-!
 # README §43.6 for graphs
 
-`tree v` is the tree of the word `v e` as a `SimpleGraph`; `theorem_43_6_graph` says when it has an α-labelling
+`tree L v` is the tree of the word `v e` as a `SimpleGraph`; `theorem_43_6_graph` says when it has an α-labelling
 (`GT.IsAlpha` of `Graceful.Defs`: graceful, and some number separates the two ends of every edge).
 -/
 
 namespace Lobster4
 
 open List SimpleGraph
+
+variable (L : Letters)
 
 /-- For every node, in the order spine node, then each branch node followed by its leaves: its colour and the node
 it hangs on.  `col` is the colour of the current spine node, `i` the index of the next node, `sp`, `br` the current
@@ -22,13 +24,13 @@ def nodesOf : List Nat → Bool → Bool → Nat → Nat → Nat → List (Bool 
   | 1 :: ks, col, first, i, sp, _ => (!col, some sp) :: nodesOf ks col first (i + 1) sp i
   | _ :: ks, col, first, i, sp, br => (col, some br) :: nodesOf ks col first (i + 1) sp br
 
-def kinds (v : List Nat) : List Nat := (0 :: (v ++ [0])).flatMap (kindsOfLetter abc8)
+def kinds (L : Letters) (v : List Nat) : List Nat := (0 :: (v ++ [0])).flatMap (kindsOfLetter L)
 
-def nodeList (v : List Nat) : List (Bool × Option Nat) :=
-  nodesOf (kinds v) true true 0 (kinds v).length (kinds v).length
+def nodeList (L : Letters) (v : List Nat) : List (Bool × Option Nat) :=
+  nodesOf (kinds L v) true true 0 (kinds L v).length (kinds L v).length
 
-def parent (v : List Nat) (i : Nat) : Option Nat := (nodeList v).getD i (false, none) |>.2
-def colour (v : List Nat) (i : Nat) : Bool := (nodeList v).getD i (false, none) |>.1
+def parent (L : Letters) (v : List Nat) (i : Nat) : Option Nat := (nodeList L v).getD i (false, none) |>.2
+def colour (L : Letters) (v : List Nat) (i : Nat) : Bool := (nodeList L v).getD i (false, none) |>.1
 
 theorem length_nodesOf (ks col first i sp br) : (nodesOf ks col first i sp br).length = ks.length := by
   induction ks generalizing col first i sp br with
@@ -40,17 +42,17 @@ theorem length_nodesOf (ks col first i sp br) : (nodesOf ks col first i sp br).l
     | n + 2 => simp [nodesOf, ih]
 
 /-- The number of nodes of the tree. -/
-def order (v : List Nat) : Nat := (kinds v).length
+def order (L : Letters) (v : List Nat) : Nat := (kinds L v).length
 
-theorem length_nodeList (v) : (nodeList v).length = order v := length_nodesOf ..
+theorem length_nodeList (L v) : (nodeList L v).length = order L v := length_nodesOf ..
 
 /-- The tree of the word `v e`: each node is joined to the node it hangs on. -/
-def tree (v : List Nat) : SimpleGraph (Fin (order v)) where
-  Adj a b := a ≠ b ∧ (parent v a.1 = some b.1 ∨ parent v b.1 = some a.1)
+def tree (L : Letters) (v : List Nat) : SimpleGraph (Fin (order L v)) where
+  Adj a b := a ≠ b ∧ (parent L v a.1 = some b.1 ∨ parent L v b.1 = some a.1)
   symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
-instance (v) : DecidableRel (tree v).Adj := fun a b => by unfold tree; infer_instance
+instance (L v) : DecidableRel (tree L v).Adj := fun a b => by unfold tree; infer_instance
 
 /-! ## Every node but the first hangs on an earlier node of the other colour -/
 
@@ -163,66 +165,66 @@ theorem hangs_go (ks : List Nat) :
       · intro _; exact ⟨by simp; omega, by rw [old _ _ h3]; exact h4⟩
       · intro _; exact ⟨by simp; omega, by rw [old _ _ h1]; exact h2⟩
 
-theorem hangs (v : List Nat) (i : Nat) (hi : 0 < i) (hlt : i < order v) : Hangs (nodeList v) i := by
-  have := hangs_go (kinds v) [] true true (kinds v).length (kinds v).length false false
+theorem hangs (v : List Nat) (i : Nat) (hi : 0 < i) (hlt : i < order L v) : Hangs (nodeList L v) i := by
+  have := hangs_go (kinds L v) [] true true (kinds L v).length (kinds L v).length false false
     (wf_word _ _ _ _ (by simp)) rfl (fun _ => rfl) (fun _ => rfl) (by simp) (by simp) (fun _ => rfl)
     (fun _ => Or.inl (by simp [kinds, kindsOfLetter])) (fun i _ h => by simp at h) i hi
   simp only [nil_append, length_nil, length_nodesOf] at this
   exact this hlt
 
-theorem hangs' (v : List Nat) (i : Fin (order v)) (hi : 0 < i.1) :
-    ∃ p : Fin (order v), p.1 < i.1 ∧ parent v i.1 = some p.1 ∧ colour v p.1 = !colour v i.1 := by
-  obtain ⟨p, h1, h2, h3⟩ := hangs v i.1 hi i.2
+theorem hangs' (v : List Nat) (i : Fin (order L v)) (hi : 0 < i.1) :
+    ∃ p : Fin (order L v), p.1 < i.1 ∧ parent L v i.1 = some p.1 ∧ colour L v p.1 = !colour L v i.1 := by
+  obtain ⟨p, h1, h2, h3⟩ := hangs L v i.1 hi i.2
   exact ⟨⟨p, by omega⟩, h1, h2, h3⟩
 
-theorem parent_zero (v : List Nat) : parent v 0 = none := by
+theorem parent_zero (v : List Nat) : parent L v 0 = none := by
   simp [parent, nodeList, kinds, kindsOfLetter, nodesOf]
 
-theorem order_pos (v : List Nat) : 0 < order v := by simp [order, kinds, kindsOfLetter]
+theorem order_pos (v : List Nat) : 0 < order L v := by simp [order, kinds, kindsOfLetter]
 
-theorem tree_adj_parent {v} {i p : Fin (order v)} (h1 : p.1 < i.1) (h2 : parent v i.1 = some p.1) :
-    (tree v).Adj i p := ⟨fun h => by subst h; omega, Or.inl h2⟩
+theorem tree_adj_parent {L v} {i p : Fin (order L v)} (h1 : p.1 < i.1) (h2 : parent L v i.1 = some p.1) :
+    (tree L v).Adj i p := ⟨fun h => by subst h; omega, Or.inl h2⟩
 
-theorem adj_colour {v} {a b : Fin (order v)} (h : (tree v).Adj a b) : colour v a.1 ≠ colour v b.1 := by
-  have key : ∀ a b : Fin (order v), parent v a.1 = some b.1 → colour v a.1 ≠ colour v b.1 := by
+theorem adj_colour {L v} {a b : Fin (order L v)} (h : (tree L v).Adj a b) : colour L v a.1 ≠ colour L v b.1 := by
+  have key : ∀ a b : Fin (order L v), parent L v a.1 = some b.1 → colour L v a.1 ≠ colour L v b.1 := by
     intro a b h
     have hp : 0 < a.1 := by
       apply Nat.pos_of_ne_zero
       intro h0; rw [h0, parent_zero] at h; cases h
-    obtain ⟨p, -, hp2, hp3⟩ := hangs' v a hp
+    obtain ⟨p, -, hp2, hp3⟩ := hangs' L v a hp
     rw [h] at hp2
     simp only [Option.some.injEq] at hp2
-    rw [hp2, hp3]; cases colour v a.1 <;> simp
+    rw [hp2, hp3]; cases colour L v a.1 <;> simp
   rcases h.2 with h | h
   · exact key _ _ h
   · exact (key _ _ h).symm
 
-/-- `tree v` is a tree. -/
-theorem tree_isTree (v : List Nat) : (tree v).IsTree := by
-  have reach : ∀ n (i : Fin (order v)), i.1 = n → (tree v).Reachable i ⟨0, order_pos v⟩ := by
+/-- `tree L v` is a tree. -/
+theorem tree_isTree (v : List Nat) : (tree L v).IsTree := by
+  have reach : ∀ n (i : Fin (order L v)), i.1 = n → (tree L v).Reachable i ⟨0, order_pos L v⟩ := by
     intro n
     induction n using Nat.strongRecOn with
     | _ n ih =>
       intro i hi
       by_cases h0 : i.1 = 0
-      · have : i = ⟨0, order_pos v⟩ := Fin.ext h0
+      · have : i = ⟨0, order_pos L v⟩ := Fin.ext h0
         rw [this]
-      · obtain ⟨p, h1, h2, -⟩ := hangs' v i (Nat.pos_of_ne_zero h0)
+      · obtain ⟨p, h1, h2, -⟩ := hangs' L v i (Nat.pos_of_ne_zero h0)
         exact (tree_adj_parent h1 h2).reachable.trans (ih p.1 (by omega) p rfl)
   rw [isTree_iff_connected_and_card]
-  have conn : (tree v).Connected := by
+  have conn : (tree L v).Connected := by
     rw [connected_iff]
-    exact ⟨fun a b => (reach _ a rfl).trans (reach _ b rfl).symm, ⟨⟨0, order_pos v⟩⟩⟩
+    exact ⟨fun a b => (reach _ a rfl).trans (reach _ b rfl).symm, ⟨⟨0, order_pos L v⟩⟩⟩
   refine ⟨conn, ?_⟩
   -- every edge is (node, the node it hangs on) for exactly one node other than the first
-  rw [Nat.card_eq_fintype_card (α := Fin (order v))]
-  have hex : ∀ i : {i : Fin (order v) // i ≠ ⟨0, order_pos v⟩},
-      ∃ p : Fin (order v), p.1 < i.1.1 ∧ parent v i.1.1 = some p.1 := by
+  rw [Nat.card_eq_fintype_card (α := Fin (order L v))]
+  have hex : ∀ i : {i : Fin (order L v) // i ≠ ⟨0, order_pos L v⟩},
+      ∃ p : Fin (order L v), p.1 < i.1.1 ∧ parent L v i.1.1 = some p.1 := by
     intro i
-    obtain ⟨p, h1, h2, -⟩ := hangs' v i.1 (Nat.pos_of_ne_zero fun h => i.2 (Fin.ext h))
+    obtain ⟨p, h1, h2, -⟩ := hangs' L v i.1 (Nat.pos_of_ne_zero fun h => i.2 (Fin.ext h))
     exact ⟨p, h1, h2⟩
   choose par h1 h2 using hex
-  let e : {i : Fin (order v) // i ≠ ⟨0, order_pos v⟩} → (tree v).edgeSet :=
+  let e : {i : Fin (order L v) // i ≠ ⟨0, order_pos L v⟩} → (tree L v).edgeSet :=
     fun i => ⟨s(i.1, par i), tree_adj_parent (h1 i) (h2 i)⟩
   have bij : Function.Bijective e := by
     constructor
@@ -238,9 +240,9 @@ theorem tree_isTree (v : List Nat) : (tree v).IsTree := by
     · rintro ⟨x, hx⟩
       induction x with
       | _ a b =>
-        have key : ∀ a b : Fin (order v), a ≠ b → parent v a.1 = some b.1 → ∃ i, (e i).1 = s(a, b) := by
+        have key : ∀ a b : Fin (order L v), a ≠ b → parent L v a.1 = some b.1 → ∃ i, (e i).1 = s(a, b) := by
           intro a b _ h
-          have ha : a ≠ ⟨0, order_pos v⟩ := by
+          have ha : a ≠ ⟨0, order_pos L v⟩ := by
             intro h0; rw [h0, parent_zero] at h; cases h
           refine ⟨⟨a, ha⟩, ?_⟩
           have : par ⟨a, ha⟩ = b := by
@@ -248,7 +250,7 @@ theorem tree_isTree (v : List Nat) : (tree v).IsTree := by
             have := h2 ⟨a, ha⟩
             rw [h] at this; exact (Option.some.inj this).symm
           simp [e, this]
-        have hx' : (tree v).Adj a b := hx
+        have hx' : (tree L v).Adj a b := hx
         rcases hx'.2 with h | h
         · obtain ⟨i, hi⟩ := key a b hx'.1 h
           exact ⟨i, Subtype.ext hi⟩
@@ -256,7 +258,7 @@ theorem tree_isTree (v : List Nat) : (tree v).IsTree := by
           exact ⟨i, Subtype.ext (hi.trans Sym2.eq_swap)⟩
   rw [← Nat.card_eq_of_bijective e bij, Nat.card_eq_fintype_card, Fintype.card_subtype_compl]
   simp
-  have := order_pos v
+  have := order_pos L v
   omega
 
 /-! ## Numbers on the nodes against numbers on the stretch -/
@@ -353,16 +355,16 @@ theorem fold_nodes (xs : List Nat) (is : List Item) :
         exact perm_middle.trans (by simp)
 
 /-- A stretch whose items are the nodes of `v e`, against the lists read off the tree. -/
-theorem stretch_nums (v : List Nat) (s : Stretch) (hk : (items s).map (·.1) = kinds v) :
+theorem stretch_nums (v : List Nat) (s : Stretch) (hk : (items s).map (·.1) = kinds L v) :
     let xs := (items s).map (·.2)
-    (∀ c, (colourNums xs c (nodeList v) 0).Perm (owns c s)) ∧ (edgeSums xs (nodeList v) 0).Perm (sums s) := by
+    (∀ c, (colourNums xs c (nodeList L v) 0).Perm (owns c s)) ∧ (edgeSums xs (nodeList L v) 0).Perm (sums s) := by
   intro xs
-  have h := fold_nodes xs (items s) Used.init 0 (kinds v).length (kinds v).length (by simp [xs])
+  have h := fold_nodes xs (items s) Used.init 0 (kinds L v).length (kinds L v).length (by simp [xs])
     (by
-      have : xs.length = (kinds v).length := by rw [← hk]; simp [xs]
+      have : xs.length = (kinds L v).length := by rw [← hk]; simp [xs]
       simp [Used.init, getD_eq_getElem?_getD, this])
     (by
-      have : xs.length = (kinds v).length := by rw [← hk]; simp [xs]
+      have : xs.length = (kinds L v).length := by rw [← hk]; simp [xs]
       simp [Used.init, getD_eq_getElem?_getD, this])
   simp only [hk] at h
   obtain ⟨h1, h2⟩ := h
@@ -413,78 +415,78 @@ theorem edgeSums_eq (xs : List Nat) (N : List (Bool × Option Nat)) (i : Nat) :
     cases n.2 <;> simp
 
 theorem colourNums_tree (v : List Nat) (xs : List Nat) (c : Bool) :
-    colourNums xs c (nodeList v) 0 =
-      ((range (order v)).filter fun j => colour v j == c).map fun j => xs.getD j 0 := by
+    colourNums xs c (nodeList L v) 0 =
+      ((range (order L v)).filter fun j => colour L v j == c).map fun j => xs.getD j 0 := by
   rw [colourNums_eq, length_nodeList]; simp only [Nat.zero_add]; rfl
 
 theorem edgeSums_tree (v : List Nat) (xs : List Nat) :
-    edgeSums xs (nodeList v) 0 =
-      (range (order v)).filterMap fun j => (parent v j).map fun p => xs.getD p 0 + xs.getD j 0 := by
+    edgeSums xs (nodeList L v) 0 =
+      (range (order L v)).filterMap fun j => (parent L v j).map fun p => xs.getD p 0 + xs.getD j 0 := by
   rw [edgeSums_eq, length_nodeList]; simp only [Nat.zero_add]; rfl
 
 theorem cls_eq (v : List Nat) (c : Bool) :
-    GT.cls (fun i : Fin (order v) => colour v i.1) c = ((range (order v)).filter fun j => colour v j == c).length := by
+    GT.cls (fun i : Fin (order L v) => colour L v i.1) c = ((range (order L v)).filter fun j => colour L v j == c).length := by
   unfold GT.cls
-  have h : (List.finRange (order v)).map Fin.val = List.range (order v) := by
+  have h : (List.finRange (order L v)).map Fin.val = List.range (order L v) := by
     apply List.ext_getElem <;> simp
   rw [← h, filter_map, length_map, Finset.card_def, Finset.filter_val, Fin.univ_def]
-  have e : (fun b : Fin (order v) => decide (colour v b.1 = c)) = (fun j => colour v j == c) ∘ Fin.val := by
+  have e : (fun b : Fin (order L v) => decide (colour L v b.1 = c)) = (fun j => colour L v j == c) ∘ Fin.val := by
     funext x; exact (Bool.beq_eq_decide_eq _ _).symm
-  exact congrArg (fun p => ((List.finRange (order v)).filter p).length) e
+  exact congrArg (fun p => ((List.finRange (order L v)).filter p).length) e
 
 /-! ## The two directions -/
 
-theorem hasSum_of_pos (v : List Nat) (c : Fin (order v) → Bool) (p : Fin (order v) → ℕ)
-    (h : GT.PosAlpha (tree v) c p) (h0 : c ⟨0, order_pos v⟩ = colour v 0) (hv : ∀ l ∈ v, l < 8) :
-    HasSum abc8 v := by
+theorem hasSum_of_pos (hn : 0 < L.length) (v : List Nat) (c : Fin (order L v) → Bool) (p : Fin (order L v) → ℕ)
+    (h : GT.PosAlpha (tree L v) c p) (h0 : c ⟨0, order_pos L v⟩ = colour L v 0) (hv : ∀ l ∈ v, l < L.length) :
+    HasSum L v := by
   -- the two colourings agree
-  have hcol : ∀ i : Fin (order v), c i = colour v i.1 := by
-    have : ∀ n (i : Fin (order v)), i.1 = n → c i = colour v i.1 := by
+  have hcol : ∀ i : Fin (order L v), c i = colour L v i.1 := by
+    have : ∀ n (i : Fin (order L v)), i.1 = n → c i = colour L v i.1 := by
       intro n
       induction n using Nat.strongRecOn with
       | _ n ih =>
         intro i hi
         by_cases hz : i.1 = 0
-        · have : i = ⟨0, order_pos v⟩ := Fin.ext hz
+        · have : i = ⟨0, order_pos L v⟩ := Fin.ext hz
           rw [this]; exact h0
-        · obtain ⟨q, h1, h2, h3⟩ := hangs' v i (Nat.pos_of_ne_zero hz)
+        · obtain ⟨q, h1, h2, h3⟩ := hangs' L v i (Nat.pos_of_ne_zero hz)
           have hq := ih q.1 (by omega) q rfl
           have := h.proper i q (tree_adj_parent h1 h2)
           rw [hq, h3] at this
-          revert this; cases c i <;> cases colour v i.1 <;> simp
+          revert this; cases c i <;> cases colour L v i.1 <;> simp
     exact fun i => this _ i rfl
-  have hc : c = fun i => colour v i.1 := funext hcol
+  have hc : c = fun i => colour L v i.1 := funext hcol
   subst hc
   let xs := List.ofFn p
   let w := 0 :: (v ++ [0])
-  have hlen : xs.length = (w.flatMap (kindsOfLetter abc8)).length := by
+  have hlen : xs.length = (w.flatMap (kindsOfLetter L)).length := by
     simp only [xs, length_ofFn]; rfl
-  have hw : ∀ l ∈ w, l < 8 := by
+  have hw : ∀ l ∈ w, l < L.length := by
     intro l hl
     simp only [w, mem_cons, mem_append, not_mem_nil, or_false] at hl
     rcases hl with rfl | hl | rfl
-    · omega
+    · exact hn
     · exact hv l hl
-    · omega
-  obtain ⟨hsp, hks, hxs⟩ := fill_spec abc8 w xs hlen
-  have hks' : (items (fill abc8 w xs)).map (·.1) = kinds v := hks
-  obtain ⟨n1, n2⟩ := stretch_nums v _ hks'
+    · exact hn
+  obtain ⟨hsp, hks, hxs⟩ := fill_spec L w xs hlen
+  have hks' : (items (fill L w xs)).map (·.1) = kinds L v := hks
+  obtain ⟨n1, n2⟩ := stretch_nums L v _ hks'
   rw [hxs] at n1 n2
-  have hget : ∀ i : Fin (order v), xs.getD i.1 0 = p i := by
+  have hget : ∀ i : Fin (order L v), xs.getD i.1 0 = p i := by
     intro i; simp [xs, getD_eq_getElem?_getD]
-  have hsz : ∀ b, size b (fill abc8 w xs) = GT.cls (fun i : Fin (order v) => colour v i.1) b := by
+  have hsz : ∀ b, size b (fill L w xs) = GT.cls (fun i : Fin (order L v) => colour L v i.1) b := by
     intro b
     rw [size, ← (n1 b).length_eq, colourNums_tree, length_map, cls_eq]
-  have hcolPerm : ∀ b, (owns b (fill abc8 w xs)).Perm (range (size b (fill abc8 w xs))) := by
+  have hcolPerm : ∀ b, (owns b (fill L w xs)).Perm (range (size b (fill L w xs))) := by
     intro b
-    have nd : (colourNums xs b (nodeList v) 0).Nodup := by
+    have nd : (colourNums xs b (nodeList L v) 0).Nodup := by
       rw [colourNums_tree]
       apply Nodup.map_on _ (nodup_range.filter _)
       intro x hx y hy hxy
       simp only [mem_filter, mem_range, beq_iff_eq] at hx hy
       have := h.inj ⟨x, hx.1⟩ ⟨y, hy.1⟩ (by rw [hx.2, hy.2]) (by rw [← hget, ← hget]; exact hxy)
       exact Fin.mk.inj_iff.1 this
-    have sub : owns b (fill abc8 w xs) ⊆ range (size b (fill abc8 w xs)) := by
+    have sub : owns b (fill L w xs) ⊆ range (size b (fill L w xs)) := by
       intro x hx
       rw [← (n1 b).mem_iff, colourNums_tree] at hx
       simp only [mem_map, mem_filter, mem_range, beq_iff_eq] at hx ⊢
@@ -492,23 +494,23 @@ theorem hasSum_of_pos (v : List Nat) (c : Fin (order v) → Bool) (p : Fin (orde
       rw [hget ⟨j, hj⟩, hsz, ← hjc]
       exact h.lt ⟨j, hj⟩
     exact (subperm_of_subset ((n1 b).nodup_iff.1 nd) sub).perm_of_length_le (by rw [length_range]; exact Nat.le_refl _)
-  have htot : size false (fill abc8 w xs) + size true (fill abc8 w xs) = order v := by
+  have htot : size false (fill L w xs) + size true (fill L w xs) = order L v := by
     rw [hsz, hsz, Nat.add_comm, GT.cls_add, Fintype.card_fin]
-  have hne : fill abc8 w xs ≠ [] := by simp [w, fill]
-  refine ⟨fill abc8 w xs, ⟨hne, hcolPerm false, hcolPerm true, ?_⟩, hsp (fun l hl => ?_)⟩
+  have hne : fill L w xs ≠ [] := by simp [w, fill]
+  refine ⟨fill L w xs, ⟨hne, hcolPerm false, hcolPerm true, ?_⟩, hsp (fun l hl => ?_)⟩
   rotate_left
   · exact hw l hl
   rw [htot]
   -- the sums: all different, all below `order - 1`, and `order - 1` of them
-  have key : ∀ x y : Fin (order v), ∀ a b, parent v x.1 = some a → parent v y.1 = some b →
+  have key : ∀ x y : Fin (order L v), ∀ a b, parent L v x.1 = some a → parent L v y.1 = some b →
       xs.getD a 0 + xs.getD x.1 0 = xs.getD b 0 + xs.getD y.1 0 → x = y := by
     intro x y a b ha hb hs
-    have pos : ∀ (x : Fin (order v)) a, parent v x.1 = some a → 0 < x.1 := by
+    have pos : ∀ (x : Fin (order L v)) a, parent L v x.1 = some a → 0 < x.1 := by
       intro x a ha
       apply Nat.pos_of_ne_zero
       intro hz; rw [hz, parent_zero] at ha; cases ha
-    obtain ⟨q, q1, q2, -⟩ := hangs' v x (pos x a ha)
-    obtain ⟨r, r1, r2, -⟩ := hangs' v y (pos y b hb)
+    obtain ⟨q, q1, q2, -⟩ := hangs' L v x (pos x a ha)
+    obtain ⟨r, r1, r2, -⟩ := hangs' L v y (pos y b hb)
     have ea : a = q.1 := by rw [ha] at q2; exact Option.some.inj q2
     have eb : b = r.1 := by rw [hb] at r2; exact Option.some.inj r2
     rw [ea, eb, hget, hget, hget, hget] at hs
@@ -516,23 +518,23 @@ theorem hasSum_of_pos (v : List Nat) (c : Fin (order v) → Bool) (p : Fin (orde
     rcases Sym2.eq_iff.1 this with ⟨-, e⟩ | ⟨e1, e2⟩
     · exact e
     · rw [e1] at q1; rw [← e2] at r1; omega
-  have nd : (edgeSums xs (nodeList v) 0).Nodup := by
+  have nd : (edgeSums xs (nodeList L v) 0).Nodup := by
     rw [edgeSums_tree]
-    have : ∀ l : List Nat, l.Nodup → (∀ x ∈ l, x < order v) →
-        (l.filterMap fun j => (parent v j).map fun p => xs.getD p 0 + xs.getD j 0).Nodup := by
+    have : ∀ l : List Nat, l.Nodup → (∀ x ∈ l, x < order L v) →
+        (l.filterMap fun j => (parent L v j).map fun p => xs.getD p 0 + xs.getD j 0).Nodup := by
       intro l hl hb
       induction l with
       | nil => simp
       | cons x l ih =>
         have ih := ih hl.of_cons (fun y hy => hb y (mem_cons_of_mem _ hy))
         rw [filterMap_cons]
-        cases hp : parent v x with
+        cases hp : parent L v x with
         | none => simpa using ih
         | some a =>
           simp only [Option.map_some]
           refine nodup_cons.2 ⟨fun hmem => ?_, ih⟩
           obtain ⟨y, hy, hyv⟩ := mem_filterMap.1 hmem
-          cases hpy : parent v y with
+          cases hpy : parent L v y with
           | none => rw [hpy] at hyv; cases hyv
           | some b =>
             rw [hpy] at hyv
@@ -541,12 +543,12 @@ theorem hasSum_of_pos (v : List Nat) (c : Fin (order v) → Bool) (p : Fin (orde
             have e : y = x := Fin.mk.inj_iff.1 this
             exact (nodup_cons.1 hl).1 (e ▸ hy)
     exact this _ nodup_range (fun x hx => mem_range.1 hx)
-  have sub : sums (fill abc8 w xs) ⊆ range (order v - 1) := by
+  have sub : sums (fill L w xs) ⊆ range (order L v - 1) := by
     intro x hx
     rw [← n2.mem_iff, edgeSums_tree] at hx
     obtain ⟨j, hj, hjv⟩ := mem_filterMap.1 hx
     rw [mem_range] at hj
-    cases hp : parent v j with
+    cases hp : parent L v j with
     | none => rw [hp] at hjv; cases hjv
     | some a =>
       rw [hp] at hjv
@@ -554,16 +556,16 @@ theorem hasSum_of_pos (v : List Nat) (c : Fin (order v) → Bool) (p : Fin (orde
       have hz : 0 < j := by
         apply Nat.pos_of_ne_zero
         intro hz; rw [hz, parent_zero] at hp; cases hp
-      obtain ⟨q, q1, q2, -⟩ := hangs' v ⟨j, hj⟩ hz
+      obtain ⟨q, q1, q2, -⟩ := hangs' L v ⟨j, hj⟩ hz
       have ea : a = q.1 := by simp only at q2; rw [hp] at q2; exact Option.some.inj q2
       have := h.sum_lt (tree_adj_parent q1 q2)
       rw [Fintype.card_fin] at this
       rw [mem_range, ← hjv, ea, hget q, show xs.getD j 0 = p ⟨j, hj⟩ from hget ⟨j, hj⟩]
       omega
-  have len : (range (order v - 1)).length ≤ (sums (fill abc8 w xs)).length := by
+  have len : (range (order L v - 1)).length ≤ (sums (fill L w xs)).length := by
     rw [length_range, ← n2.length_eq, edgeSums_tree]
-    have : ∀ n, n ≤ order v → n - 1 ≤
-        ((range n).filterMap fun j => (parent v j).map fun p => xs.getD p 0 + xs.getD j 0).length := by
+    have : ∀ n, n ≤ order L v → n - 1 ≤
+        ((range n).filterMap fun j => (parent L v j).map fun p => xs.getD p 0 + xs.getD j 0).length := by
       intro n
       induction n with
       | zero => intro _; omega
@@ -573,48 +575,48 @@ theorem hasSum_of_pos (v : List Nat) (c : Fin (order v) → Bool) (p : Fin (orde
         rw [range_succ, filterMap_append, length_append]
         by_cases hz : n = 0
         · omega
-        · obtain ⟨q, -, q2, -⟩ := hangs' v ⟨n, by omega⟩ (Nat.pos_of_ne_zero hz)
+        · obtain ⟨q, -, q2, -⟩ := hangs' L v ⟨n, by omega⟩ (Nat.pos_of_ne_zero hz)
           simp only at q2
           simp only [filterMap_cons, filterMap_nil, q2, Option.map_some, length_cons, length_nil]
           omega
     exact this _ (Nat.le_refl _)
   exact (subperm_of_subset (n2.nodup_iff.1 nd) sub).perm_of_length_le len
 
-theorem pos_of_hasSum (v : List Nat) (h : HasSum abc8 v) :
-    ∃ c p, GT.PosAlpha (tree v) c p := by
+theorem pos_of_hasSum (v : List Nat) (h : HasSum L v) :
+    ∃ c p, GT.PosAlpha (tree L v) c p := by
   obtain ⟨s, hs, hsp⟩ := h
-  obtain ⟨s', o, sm, -, -, hk⟩ := normalise abc8 s _ hsp
-  have hk' : (items s').map (·.1) = kinds v := hk
-  obtain ⟨n1, n2⟩ := stretch_nums v s' hk'
+  obtain ⟨s', o, sm, -, -, hk⟩ := normalise L s _ hsp
+  have hk' : (items s').map (·.1) = kinds L v := hk
+  obtain ⟨n1, n2⟩ := stretch_nums L v s' hk'
   generalize hxs : (items s').map (·.2) = xs at n1 n2
-  have c1 : ∀ b, (colourNums xs b (nodeList v) 0).Perm (range (size b s)) := by
+  have c1 : ∀ b, (colourNums xs b (nodeList L v) 0).Perm (range (size b s)) := by
     intro b
     refine ((n1 b).trans (o b)).trans ?_
     cases b
     · exact hs.col0
     · exact hs.col1
-  have hsz : ∀ b, size b s = GT.cls (fun i : Fin (order v) => colour v i.1) b := by
+  have hsz : ∀ b, size b s = GT.cls (fun i : Fin (order L v) => colour L v i.1) b := by
     intro b
     rw [cls_eq, ← length_map (fun j => xs.getD j 0), ← colourNums_tree, (c1 b).length_eq, length_range]
-  have es : (edgeSums xs (nodeList v) 0).Perm (range (size false s + size true s - 1)) :=
+  have es : (edgeSums xs (nodeList L v) 0).Perm (range (size false s + size true s - 1)) :=
     (n2.trans sm).trans hs.edges
-  refine ⟨fun i => colour v i.1, fun i => xs.getD i.1 0, ?_, ?_, ?_, ?_⟩
+  refine ⟨fun i => colour L v i.1, fun i => xs.getD i.1 0, ?_, ?_, ?_, ?_⟩
   · intro a b hab; exact adj_colour hab
   · intro i
     rw [← hsz, ← mem_range, ← (c1 _).mem_iff, colourNums_tree]
     exact mem_map.2 ⟨i.1, mem_filter.2 ⟨mem_range.2 i.2, by simp⟩, rfl⟩
   · intro x y hc hp
-    have nd : (colourNums xs (colour v x.1) (nodeList v) 0).Nodup := (c1 _).nodup_iff.2 nodup_range
+    have nd : (colourNums xs (colour L v x.1) (nodeList L v) 0).Nodup := (c1 _).nodup_iff.2 nodup_range
     rw [colourNums_tree] at nd
     apply Fin.ext
     exact inj_on_of_nodup_map nd (mem_filter.2 ⟨mem_range.2 x.2, by simp⟩)
       (mem_filter.2 ⟨mem_range.2 y.2, by simp [hc]⟩) hp
   · intro a b a' b' hab hab' hsum
-    have nd : (edgeSums xs (nodeList v) 0).Nodup := es.nodup_iff.2 nodup_range
+    have nd : (edgeSums xs (nodeList L v) 0).Nodup := es.nodup_iff.2 nodup_range
     rw [edgeSums_tree] at nd
     -- each edge is (node, the node it hangs on), and different nodes give different sums
-    have inj : ∀ (l : List Nat), (l.filterMap fun j => (parent v j).map fun p => xs.getD p 0 + xs.getD j 0).Nodup →
-        ∀ x ∈ l, ∀ y ∈ l, ∀ a b, parent v x = some a → parent v y = some b →
+    have inj : ∀ (l : List Nat), (l.filterMap fun j => (parent L v j).map fun p => xs.getD p 0 + xs.getD j 0).Nodup →
+        ∀ x ∈ l, ∀ y ∈ l, ∀ a b, parent L v x = some a → parent L v y = some b →
           xs.getD a 0 + xs.getD x 0 = xs.getD b 0 + xs.getD y 0 → x = y := by
       intro l
       induction l with
@@ -622,11 +624,11 @@ theorem pos_of_hasSum (v : List Nat) (h : HasSum abc8 v) :
       | cons z l ih =>
         intro nd x hx y hy a b ha hb hs
         rw [filterMap_cons] at nd
-        have tail : (l.filterMap fun j => (parent v j).map fun p => xs.getD p 0 + xs.getD j 0).Nodup := by
+        have tail : (l.filterMap fun j => (parent L v j).map fun p => xs.getD p 0 + xs.getD j 0).Nodup := by
           split at nd
           · exact nd
           · exact nd.of_cons
-        have no : ∀ x ∈ l, ∀ a, parent v x = some a → ∀ d, parent v z = some d →
+        have no : ∀ x ∈ l, ∀ a, parent L v x = some a → ∀ d, parent L v z = some d →
             xs.getD a 0 + xs.getD x 0 ≠ xs.getD d 0 + xs.getD z 0 := by
           intro x hx a ha d hd he
           simp only [hd, Option.map_some] at nd
@@ -636,8 +638,8 @@ theorem pos_of_hasSum (v : List Nat) (h : HasSum abc8 v) :
         · subst ex; exact absurd hs.symm (no y hy' b hb a ha)
         · subst ey; exact absurd hs (no x hx' a ha b hb)
         · exact ih tail x hx' y hy' a b ha hb hs
-    have orient : ∀ a b : Fin (order v), (tree v).Adj a b →
-        ∃ x y : Fin (order v), s(a, b) = s(x, y) ∧ parent v x.1 = some y.1 ∧
+    have orient : ∀ a b : Fin (order L v), (tree L v).Adj a b →
+        ∃ x y : Fin (order L v), s(a, b) = s(x, y) ∧ parent L v x.1 = some y.1 ∧
           xs.getD a.1 0 + xs.getD b.1 0 = xs.getD y.1 0 + xs.getD x.1 0 := by
       intro a b hab
       rcases hab.2 with h | h
@@ -653,22 +655,22 @@ theorem pos_of_hasSum (v : List Nat) (h : HasSum abc8 v) :
     rw [e1, e2, hx, hy]
 
 /-- The tree of `v e` has an α-labelling exactly when its stretch has a sum labelling. -/
-theorem alpha_iff_hasSum (v : List Nat) (hv : ∀ l ∈ v, l < 8) :
-    (∃ f, GT.IsAlpha (tree v) f) ↔ HasSum abc8 v := by
+theorem alpha_iff_hasSum (hn : 0 < L.length) (v : List Nat) (hv : ∀ l ∈ v, l < L.length) :
+    (∃ f, GT.IsAlpha (tree L v) f) ↔ HasSum L v := by
   rw [GT.exists_isAlpha_iff]
   constructor
   · rintro ⟨c, p, h⟩
-    by_cases h0 : c ⟨0, order_pos v⟩ = colour v 0
-    · exact hasSum_of_pos v c p h h0 hv
-    · refine hasSum_of_pos v _ p h.swap ?_ hv
-      revert h0; cases c ⟨0, order_pos v⟩ <;> cases colour v 0 <;> simp
-  · exact pos_of_hasSum v
+    by_cases h0 : c ⟨0, order_pos L v⟩ = colour L v 0
+    · exact hasSum_of_pos L hn v c p h h0 hv
+    · refine hasSum_of_pos L hn v _ p h.swap ?_ hv
+      revert h0; cases c ⟨0, order_pos L v⟩ <;> cases colour L v 0 <;> simp
+  · exact pos_of_hasSum L v
 
 /-- **README §43.6.**  For a word `v` in the eight letters, the tree of `v e` has an α-labelling exactly when it is
 not a parity word and not one of the listed exception words. -/
 theorem theorem_43_6_graph (v : List Nat) (hv : ∀ l ∈ v, l < 8) :
-    (∃ f, GT.IsAlpha (tree v) f) ↔ kind abc8 v ≠ 3 ∧ v ∉ exceptionWords :=
-  (alpha_iff_hasSum v hv).trans (theorem_43_6 v hv)
+    (∃ f, GT.IsAlpha (tree abc8 v) f) ↔ kind abc8 v ≠ 3 ∧ v ∉ exceptionWords :=
+  (alpha_iff_hasSum abc8 (by decide) v hv).trans (theorem_43_6 v hv)
 
 end Lobster4
 

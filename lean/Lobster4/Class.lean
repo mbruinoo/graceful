@@ -3,8 +3,8 @@ import Lobster4.Graph
 /-!
 # README §43.6 as a statement about trees: Lemma 2 for graphs
 
-`InClass G` is the class of §43.6, said with Mathlib's graphs and paths.  `exists_word`: every tree of the class
-with at least 2 nodes is isomorphic to `tree v` for a word `v` in the eight letters.
+`InClass L G` is the class of §43.6, said with Mathlib's graphs and paths.  `exists_word`: every tree of the class
+with at least 2 nodes is isomorphic to `tree L v` for a word `v` in the eight letters.
 -/
 
 namespace Lobster4
@@ -20,18 +20,31 @@ other neighbours. -/
 def branches (G : SimpleGraph V) [DecidableRel G.Adj] (S : List V) (s : V) : Multiset ℕ :=
   ((G.neighborFinset s).filter (· ∉ S)).val.map fun c => G.degree c - 1
 
-/-- `P` is a spine of `G`: a path, every node within 2 steps of it, and at every node of it what hangs off is one of
-the eight letters: nothing, `{0}`, `{1}`, `{2}`, `{3}`, `{0,0}`, `{0,1}` or `{0,2}`. -/
-structure Spine (G : SimpleGraph V) [DecidableRel G.Adj] {a b : V} (P : G.Walk a b) : Prop where
+/-- `P` is a spine of `G` for the letter list `L`: a path, every node within 2 steps of it, and at every node of it
+what hangs off is one of the letters.  A letter lists, for each branch, its number of leaves; `abc8`, the eight
+letters of §43.6, is: nothing, `{0}`, `{1}`, `{2}`, `{3}`, `{0,0}`, `{0,1}`, `{0,2}`. -/
+structure Spine (L : Letters) (G : SimpleGraph V) [DecidableRel G.Adj] {a b : V} (P : G.Walk a b) : Prop where
   path : P.IsPath
   near : ∀ x, ∃ s ∈ P.support, G.dist s x ≤ 2
-  hanging : ∀ s ∈ P.support, ∃ letter ∈ abc8, branches G P.support s = (letter : Multiset ℕ)
+  hanging : ∀ s ∈ P.support, ∃ letter ∈ L, branches G P.support s = (letter : Multiset ℕ)
 
-/-- **The class of README §43.6.** -/
-def InClass (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
-  G.IsTree ∧ ∃ (a b : V) (P : G.Walk a b), Spine G P
+/-- **The class with letter list `L`.**  `InClass abc8 G` is the class of README §43.6. -/
+def InClass (L : Letters) (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+  G.IsTree ∧ ∃ (a b : V) (P : G.Walk a b), Spine L G P
 
-variable {G : SimpleGraph V} [DecidableRel G.Adj]
+/-- What Lemma 2 needs of a letter list: the bare node first; a branch may be taken away; and with a branch of `k`
+leaves in some letter, any fewer than `k` single leaves make a letter. -/
+structure Closed (L : Letters) : Prop where
+  bare : L.head? = some []
+  erase : ∀ letter ∈ L, ∀ k ∈ letter, ∃ l' ∈ L, l'.Perm (letter.erase k)
+  zeros : ∀ letter ∈ L, ∀ k ∈ letter, ∀ n < k, ∃ l' ∈ L, l'.Perm (replicate n 0)
+
+theorem closed_abc8 : Closed abc8 := ⟨rfl, by decide, by decide⟩
+
+theorem Closed.nil {L} (h : Closed L) : [] ∈ L := mem_of_mem_head? h.bare
+theorem Closed.pos {L} (h : Closed L) : 0 < L.length := length_pos_of_mem h.nil
+
+variable {L : Letters} {G : SimpleGraph V} [DecidableRel G.Adj]
 
 set_option linter.unusedSectionVars false
 
@@ -128,12 +141,8 @@ end
 
 /-! ## A longest spine ends in leaves -/
 
-theorem letters_erase : ∀ letter ∈ abc8, ∀ k ∈ letter, ∃ l' ∈ abc8, l'.Perm (letter.erase k) := by decide
-theorem letters_le : ∀ letter ∈ abc8, ∀ k ∈ letter, k ≤ 3 := by decide
-theorem letters_zeros : ∀ n ≤ 2, ∃ l' ∈ abc8, l'.Perm (replicate n 0) := by decide
-
 /-- At the far end of a spine, a neighbour of `c` other than its parent `b` is a leaf. -/
-theorem beyond_end (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c w : V}
+theorem beyond_end (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine L G P) {c w : V}
     (hc : c ∉ P.support) (hbc : G.Adj b c) (hcw : G.Adj c w) (hwb : w ≠ b) :
     w ∉ P.support ∧ G.dist a w = P.length + 2 ∧ G.degree w = 1 := by
   have hb : b ∈ P.support := P.end_mem_support
@@ -170,15 +179,15 @@ theorem beyond_end (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c
   · rintro rfl; exact hcw.symm
 
 /-- A spine with a neighbour of its far end off it can be made longer. -/
-theorem extend (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c : V}
+theorem extend (cl : Closed L) (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine L G P) {c : V}
     (hc : c ∉ P.support) (hbc : G.Adj b c) :
-    ∃ (b' : V) (P' : G.Walk a b'), Spine G P' ∧ P.length < P'.length := by
+    ∃ (b' : V) (P' : G.Walk a b'), Spine L G P' ∧ P.length < P'.length := by
   have hb : b ∈ P.support := P.end_mem_support
   have db : G.dist a b = P.length := dist_of_path hG _ h.path
   have dc : G.dist a c = P.length + 1 := by rw [off_dist hG h.path hb hc hbc, db]
   -- what hangs at the old nodes stays allowed
   have old : ∀ (S : List V), (∀ x, x ∈ S ↔ x ∈ P.support ∨ x = c ∨ (x ∉ P.support ∧ G.dist a x = P.length + 2 ∧ x ∈ S)) →
-      ∀ s ∈ P.support, ∃ letter ∈ abc8, branches G S s = (letter : Multiset ℕ) := by
+      ∀ s ∈ P.support, ∃ letter ∈ L, branches G S s = (letter : Multiset ℕ) := by
     intro S hS s hs
     obtain ⟨l, hl, e⟩ := h.hanging s hs
     have far : ∀ x, G.Adj s x → x ∉ P.support → (x ∈ S ↔ x = c) := by
@@ -206,7 +215,7 @@ theorem extend (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c : V
           exact ⟨hx, fun hh => hne ((far x hx hxP).1 hh)⟩
       have mk : G.degree c - 1 ∈ l := by
         rw [← Multiset.mem_coe, ← e]; exact Multiset.mem_map_of_mem _ mc
-      obtain ⟨l', hl', pl⟩ := letters_erase l hl _ mk
+      obtain ⟨l', hl', pl⟩ := cl.erase l hl _ mk
       refine ⟨l', hl', ?_⟩
       rw [Multiset.coe_eq_coe.2 pl, ← Multiset.coe_erase, ← e]
       unfold branches
@@ -223,9 +232,9 @@ theorem extend (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c : V
       · simp [hxP, (hS x).2 (Or.inl hxP)]
       · have : x ≠ c := fun e => hsb (off_one hG h.path hc hs hb (e ▸ hx.symm) hbc.symm)
         simp [hxP, far x hx hxP, this]
-  have nil : ∀ (S : List V) (s : V), (∀ x, G.Adj s x → x ∈ S) → ∃ letter ∈ abc8, branches G S s = (letter : Multiset ℕ) := by
+  have nil : ∀ (S : List V) (s : V), (∀ x, G.Adj s x → x ∈ S) → ∃ letter ∈ L, branches G S s = (letter : Multiset ℕ) := by
     intro S s hs
-    refine ⟨[], by decide, ?_⟩
+    refine ⟨[], cl.nil, ?_⟩
     unfold branches
     rw [Finset.filter_false_of_mem (fun x hx => not_not_intro (hs x ((mem_neighborFinset ..).1 hx)))]
     rfl
@@ -269,7 +278,11 @@ theorem extend (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c : V
             simp only [hF, Finset.mem_filter, mem_neighborFinset] at hx
             have : x ≠ b := fun e => hx.2 (mem_append_left _ (e ▸ hb))
             rw [(beyond_end hG h hc hbc hx.1 this).2.2]
-          have card : F.card ≤ 2 := by
+          have mc : c ∈ (G.neighborFinset b).filter (· ∉ P.support) := by simp [hbc, hc]
+          obtain ⟨l, hl, e⟩ := h.hanging b hb
+          have mk : G.degree c - 1 ∈ l := by
+            rw [← Multiset.mem_coe, ← e]; exact Multiset.mem_map_of_mem _ mc
+          have card : F.card < G.degree c - 1 := by
             have sub : insert b (insert w F) ⊆ G.neighborFinset c := by
               intro x hx
               simp only [Finset.mem_insert] at hx
@@ -284,13 +297,8 @@ theorem extend (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c : V
             have := Finset.card_le_card sub
             rw [Finset.card_insert_of_notMem h2, Finset.card_insert_of_notMem h1,
               card_neighborFinset_eq_degree] at this
-            have mc : c ∈ (G.neighborFinset b).filter (· ∉ P.support) := by simp [hbc, hc]
-            obtain ⟨l, hl, e⟩ := h.hanging b hb
-            have mk : G.degree c - 1 ∈ l := by
-              rw [← Multiset.mem_coe, ← e]; exact Multiset.mem_map_of_mem _ mc
-            have := letters_le l hl _ mk
             omega
-          obtain ⟨l', hl', pl⟩ := letters_zeros F.card card
+          obtain ⟨l', hl', pl⟩ := cl.zeros l hl _ mk _ card
           refine ⟨l', hl', ?_⟩
           unfold branches
           rw [← hF, Multiset.coe_eq_coe.2 pl, Multiset.coe_replicate,
@@ -327,7 +335,7 @@ theorem extend (hG : G.IsTree) {a b : V} {P : G.Walk a b} (h : Spine G P) {c : V
       have : x = b := Classical.byContradiction fun hne => hw ⟨x, hx, hne⟩
       exact mem_append_left _ (this ▸ hb)
 
-theorem Spine.reverse {a b : V} {P : G.Walk a b} (h : Spine G P) : Spine G P.reverse := by
+theorem Spine.reverse {a b : V} {P : G.Walk a b} (h : Spine L G P) : Spine L G P.reverse := by
   have mem : ∀ x, x ∈ P.reverse.support ↔ x ∈ P.support := by simp
   refine ⟨h.path.reverse, fun x => ?_, fun s hs => ?_⟩
   · obtain ⟨s, hs, hd⟩ := h.near x
@@ -340,30 +348,30 @@ theorem Spine.reverse {a b : V} {P : G.Walk a b} (h : Spine G P) : Spine G P.rev
     exact h.hanging s ((mem s).1 hs)
 
 /-- **Lemma 2, first half.**  There is a spine neither of whose ends has a neighbour off it. -/
-theorem exists_closed (h : InClass G) :
-    ∃ (a b : V) (P : G.Walk a b), Spine G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support) := by
+theorem exists_closed (cl : Closed L) (h : InClass L G) :
+    ∃ (a b : V) (P : G.Walk a b), Spine L G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support) := by
   obtain ⟨hG, a, b, P, hP⟩ := h
-  have : ∀ n (a b : V) (P : G.Walk a b), Spine G P → Fintype.card V - P.length = n →
-      (∀ (a b : V) (P : G.Walk a b), Spine G P → Fintype.card V - P.length < n →
-        ∃ (a b : V) (P : G.Walk a b), Spine G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support)) →
-      ∃ (a b : V) (P : G.Walk a b), Spine G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support) := by
+  have : ∀ n (a b : V) (P : G.Walk a b), Spine L G P → Fintype.card V - P.length = n →
+      (∀ (a b : V) (P : G.Walk a b), Spine L G P → Fintype.card V - P.length < n →
+        ∃ (a b : V) (P : G.Walk a b), Spine L G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support)) →
+      ∃ (a b : V) (P : G.Walk a b), Spine L G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support) := by
     intro n a b P hP hn ih
     by_cases hb : ∀ c, G.Adj b c → c ∈ P.support
     · by_cases ha : ∀ c, G.Adj a c → c ∈ P.support
       · exact ⟨a, b, P, hP, ha, hb⟩
       · obtain ⟨c, hc⟩ := not_forall.1 ha
         obtain ⟨hac, hc⟩ := Classical.not_imp.1 hc
-        obtain ⟨b', P', hP', lt⟩ := extend hG hP.reverse (c := c) (by simpa using hc) hac
+        obtain ⟨b', P', hP', lt⟩ := extend cl hG hP.reverse (c := c) (by simpa using hc) hac
         have := hP'.path.length_lt
         rw [Walk.length_reverse] at lt
         exact ih _ _ P' hP' (by omega)
     · obtain ⟨c, hc⟩ := not_forall.1 hb
       obtain ⟨hbc, hc⟩ := Classical.not_imp.1 hc
-      obtain ⟨b', P', hP', lt⟩ := extend hG hP hc hbc
+      obtain ⟨b', P', hP', lt⟩ := extend cl hG hP hc hbc
       have := hP'.path.length_lt
       exact ih _ _ P' hP' (by omega)
-  have all : ∀ n (a b : V) (P : G.Walk a b), Spine G P → Fintype.card V - P.length = n →
-      ∃ (a b : V) (P : G.Walk a b), Spine G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support) := by
+  have all : ∀ n (a b : V) (P : G.Walk a b), Spine L G P → Fintype.card V - P.length = n →
+      ∃ (a b : V) (P : G.Walk a b), Spine L G P ∧ (∀ c, G.Adj a c → c ∈ P.support) ∧ (∀ c, G.Adj b c → c ∈ P.support) := by
     intro n
     induction n using Nat.strongRecOn with
     | _ n ih =>
@@ -553,28 +561,38 @@ def isoOfTrees {W : Type} [Fintype W] [DecidableEq W] {H : SimpleGraph W} [Decid
 /-! ## Lemma 2 -/
 
 /-- **Lemma 2.**  A tree of the class with at least 2 nodes is the tree of a word in the eight letters. -/
-theorem exists_word (h : InClass G) (h2 : 2 ≤ Fintype.card V) :
-    ∃ v : List Nat, (∀ l ∈ v, l < 8) ∧ Nonempty (tree v ≃g G) := by
+theorem exists_word (cl : Closed L) (h : InClass L G) (h2 : 2 ≤ Fintype.card V) :
+    ∃ v : List Nat, (∀ l ∈ v, l < L.length) ∧ Nonempty (tree L v ≃g G) := by
   have hG := h.1
-  obtain ⟨a, b, P, hP, ha, hb⟩ := exists_closed h
+  obtain ⟨a, b, P, hP, ha, hb⟩ := exists_closed cl h
   set U := P.support with hU
   have Und : U.Nodup := hP.path.support_nodup
   -- the letter and the order of the branches at each spine node
   set B : V → Finset V := fun u => (G.neighborFinset u).filter (· ∉ U) with hB
   set lv : V → V → List V := fun u c => ((G.neighborFinset c).erase u).toList with hlv
-  have pick : ∀ u, ∃ (l : Nat) (bs : List V), u ∈ U → l < 8 ∧ bs.Perm (B u).toList ∧ bs.map (fun c => G.degree c - 1) = letter abc8 l := by
+  have pick : ∀ u, ∃ (l : Nat) (bs : List V), u ∈ U → l < L.length ∧ bs.Perm (B u).toList ∧ bs.map (fun c => G.degree c - 1) = letter L l := by
     intro u
     by_cases hu : u ∈ U
     · obtain ⟨lt, hlt, e⟩ := hP.hanging u hu
       obtain ⟨l, hl, rfl⟩ := getElem_of_mem hlt
-      have : ((B u).toList.map fun c => G.degree c - 1).Perm abc8[l] := by
+      have : ((B u).toList.map fun c => G.degree c - 1).Perm L[l] := by
         rw [← Multiset.coe_eq_coe, ← e, ← Multiset.map_coe, Finset.coe_toList]
         rfl
       obtain ⟨bs, p, q⟩ := perm_map_of_perm _ _ _ this
-      refine ⟨l, bs, fun _ => ⟨by simpa [abc8] using hl, p, ?_⟩⟩
+      refine ⟨l, bs, fun _ => ⟨hl, p, ?_⟩⟩
       rw [q]; simp [letter, getD_eq_getElem?_getD, hl]
     · exact ⟨0, [], fun h => absurd h hu⟩
-  choose L bs pick using pick
+  have pick0 : ∀ u, ∃ (l : Nat) (bs : List V), (u ∈ U → l < L.length ∧ bs.Perm (B u).toList ∧ bs.map (fun c => G.degree c - 1) = letter L l) ∧ (u ∈ U → B u = ∅ → l = 0) := by
+    intro u
+    by_cases he : B u = ∅
+    · have h0 : letter L 0 = [] := by
+        unfold letter
+        have := cl.bare
+        cases L <;> simp_all
+      refine ⟨0, [], fun _ => ⟨cl.pos, by simp [he], by simp [h0]⟩, fun _ _ => rfl⟩
+    · obtain ⟨l, bs, h⟩ := pick u
+      exact ⟨l, bs, h, fun _ h => absurd h he⟩
+  choose ℓ bs pick pick0 using pick0
   have hbs : ∀ u ∈ U, ∀ c, c ∈ bs u ↔ G.Adj u c ∧ c ∉ U := by
     intro u hu c
     rw [(pick u hu).2.1.mem_iff, Finset.mem_toList, hB]
@@ -639,7 +657,7 @@ theorem exists_word (h : InClass G) (h2 : 2 ≤ Fintype.card V) :
     conv_lhs => rw [h1, ← dropLast_append_getLast h3, h4]
   obtain ⟨mid, hmid⟩ := split
   have memU : ∀ u, u ∈ a :: (mid ++ [b]) → u ∈ U := by intro u hu; rwa [hmid]
-  have ends : ∀ u, u = a ∨ u = b → u ∈ U ∧ bs u = [] ∧ L u = 0 := by
+  have ends : ∀ u, u = a ∨ u = b → u ∈ U ∧ bs u = [] ∧ ℓ u = 0 := by
     intro u hu
     have huU : u ∈ U := by
       rcases hu with rfl | rfl
@@ -652,22 +670,20 @@ theorem exists_word (h : InClass G) (h2 : 2 ≤ Fintype.card V) :
       rcases hu with rfl | rfl
       · exact h2 (ha c h1)
       · exact h2 (hb c h1)
-    refine ⟨huU, nb, ?_⟩
-    have := (pick u huU).2.2
+    refine ⟨huU, nb, pick0 u huU ?_⟩
+    have := (pick u huU).2.1.length_eq
     rw [nb] at this
-    have l8 := (pick u huU).1
-    have : ∀ l < 8, letter abc8 l = [] → l = 0 := by decide
-    exact this _ l8 (by simpa using (pick u huU).2.2.symm.trans (by rw [nb]; rfl))
-  set v := mid.map L with hv
-  have hv8 : ∀ l ∈ v, l < 8 := by
+    exact Finset.card_eq_zero.1 (by simpa using this.symm)
+  set v := mid.map ℓ with hv
+  have hv8 : ∀ l ∈ v, l < L.length := by
     intro l hl
     obtain ⟨u, hu, rfl⟩ := mem_map.1 hl
     exact (pick u (memU u (by simp [hu]))).1
-  have hkinds : N.map (·.1) = kinds v := by
-    have word : 0 :: (v ++ [0]) = U.map L := by
+  have hkinds : N.map (·.1) = kinds L v := by
+    have word : 0 :: (v ++ [0]) = U.map ℓ := by
       rw [hmid]
       simp only [map_cons, map_append, map_nil, (ends a (Or.inl rfl)).2.2, (ends b (Or.inr rfl)).2.2, hv]
-    have one : ∀ u ∈ U, (block (lv u) u (bs u)).map (·.1) = kindsOfLetter abc8 (L u) := by
+    have one : ∀ u ∈ U, (block (lv u) u (bs u)).map (·.1) = kindsOfLetter L (ℓ u) := by
       intro u hu
       have e := (pick u hu).2.2
       simp only [block, map_cons, kindsOfLetter]
@@ -793,19 +809,19 @@ theorem exists_word (h : InClass G) (h2 : 2 ≤ Fintype.card V) :
           omega
   -- the isomorphism
   set M := N.map (·.2) with hM
-  have len : M.length = order v := by rw [hM, length_map, order, ← hkinds, length_map]
-  have inj : Function.Injective fun i : Fin (order v) => M[i.1]'(by rw [len]; exact i.2) := by
+  have len : M.length = order L v := by rw [hM, length_map, order, ← hkinds, length_map]
+  have inj : Function.Injective fun i : Fin (order L v) => M[i.1]'(by rw [len]; exact i.2) := by
     intro i j h
     exact Fin.ext ((ndN.getElem_inj_iff).1 h)
-  have surj : Function.Surjective fun i : Fin (order v) => M[i.1]'(by rw [len]; exact i.2) := by
+  have surj : Function.Surjective fun i : Fin (order L v) => M[i.1]'(by rw [len]; exact i.2) := by
     intro x
     obtain ⟨i, hi, e⟩ := getElem_of_mem (allN x)
     exact ⟨⟨i, len ▸ hi⟩, e⟩
   let e := Equiv.ofBijective _ ⟨inj, surj⟩
-  refine ⟨v, hv8, ⟨isoOfTrees (tree_isTree v) hG e fun x y hxy => ?_⟩⟩
-  have key : ∀ x y : Fin (order v), parent v x.1 = some y.1 → G.Adj (e y) (e x) := by
+  refine ⟨v, hv8, ⟨isoOfTrees (tree_isTree L v) hG e fun x y hxy => ?_⟩⟩
+  have key : ∀ x y : Fin (order L v), parent L v x.1 = some y.1 → G.Adj (e y) (e x) := by
     intro x y hp
-    have := follows_parent (G := G) N [] true true (kinds v).length (kinds v).length none none hfol
+    have := follows_parent (G := G) N [] true true (kinds L v).length (kinds L v).length none none hfol
       (fun _ h => by cases h) (fun _ h => by cases h) (by simp) x.1 y.1
       (by rw [hkinds]; simpa [parent, nodeList] using hp)
     obtain ⟨p, q, h1, h2, h3⟩ := this

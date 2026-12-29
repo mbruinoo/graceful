@@ -181,23 +181,23 @@ theorem sum_filterMap_range {n : Nat} (g : Nat → Option Nat) :
     cases h : g n <;> simp [h]
 
 /-- The edge sums of the indicator of node `i` add up to the number of edges at `i`. -/
-theorem degree_as_sum (v : List Nat) (i : Fin (order v)) (xs : List Nat)
-    (hx : ∀ j : Fin (order v), xs.getD j.1 0 = if j = i then 1 else 0) :
-    (edgeSums xs (nodeList v) 0).sum = (tree v).degree i := by
-  have lt : ∀ j p, j < order v → parent v j = some p → p < j := by
+theorem degree_as_sum (L : Letters) (v : List Nat) (i : Fin (order L v)) (xs : List Nat)
+    (hx : ∀ j : Fin (order L v), xs.getD j.1 0 = if j = i then 1 else 0) :
+    (edgeSums xs (nodeList L v) 0).sum = (tree L v).degree i := by
+  have lt : ∀ j p, j < order L v → parent L v j = some p → p < j := by
     intro j p hj h
     have h0 : 0 < j := by
       apply Nat.pos_of_ne_zero
       intro e; rw [e, parent_zero] at h; cases h
-    obtain ⟨q, q1, q2, -⟩ := hangs' v ⟨j, hj⟩ h0
+    obtain ⟨q, q1, q2, -⟩ := hangs' L v ⟨j, hj⟩ h0
     simp only at q2
     rw [h] at q2
     rw [Option.some.inj q2]; exact q1
   rw [edgeSums_tree, sum_filterMap_range, ← Fin.sum_univ_eq_sum_range, ← card_neighborFinset_eq_degree]
-  have term : ∀ j : Fin (order v), ((parent v j.1).map fun p => xs.getD p 0 + xs.getD j.1 0).getD 0
-      = (if parent v j.1 = some i.1 then 1 else 0) + (if j = i then (if (parent v j.1).isSome then 1 else 0) else 0) := by
+  have term : ∀ j : Fin (order L v), ((parent L v j.1).map fun p => xs.getD p 0 + xs.getD j.1 0).getD 0
+      = (if parent L v j.1 = some i.1 then 1 else 0) + (if j = i then (if (parent L v j.1).isSome then 1 else 0) else 0) := by
     intro j
-    cases h : parent v j.1 with
+    cases h : parent L v j.1 with
     | none => simp
     | some p =>
       have hp := lt j.1 p j.2 h
@@ -207,9 +207,9 @@ theorem degree_as_sum (v : List Nat) (i : Fin (order v)) (xs : List Nat)
         Fin.ext_iff]
   simp only [term]
   rw [Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ i, if_pos (Finset.mem_univ _)]
-  have nb : (tree v).neighborFinset i
-      = (Finset.univ.filter fun j : Fin (order v) => parent v j.1 = some i.1) ∪
-        (Finset.univ.filter fun j : Fin (order v) => parent v i.1 = some j.1) := by
+  have nb : (tree L v).neighborFinset i
+      = (Finset.univ.filter fun j : Fin (order L v) => parent L v j.1 = some i.1) ∪
+        (Finset.univ.filter fun j : Fin (order L v) => parent L v i.1 = some j.1) := by
     ext j
     simp only [mem_neighborFinset, Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
     constructor
@@ -223,11 +223,11 @@ theorem degree_as_sum (v : List Nat) (i : Fin (order v)) (xs : List Nat)
         exact Nat.lt_irrefl _ (lt _ _ i.2 h)
   rw [nb, Finset.card_union_of_disjoint, Finset.card_filter]
   · congr 1
-    cases h : parent v i.1 with
+    cases h : parent L v i.1 with
     | none => simp
     | some p =>
       have hp := lt i.1 p i.2 h
-      have : (Finset.univ.filter fun j : Fin (order v) => some p = some j.1) = {⟨p, by omega⟩} := by
+      have : (Finset.univ.filter fun j : Fin (order L v) => some p = some j.1) = {⟨p, by omega⟩} := by
         ext j
         simp [Fin.ext_iff, eq_comm]
       rw [this]; simp
@@ -238,33 +238,35 @@ theorem degree_as_sum (v : List Nat) (i : Fin (order v)) (xs : List Nat)
     omega
 
 /-- **Lemma 4, one direction.**  The tree of a parity word has the parity property. -/
-theorem parity_of_kind (v : List Nat) (hv : ∀ l ∈ v, l < 8) (hk : kind abc8 v = 3) :
-    ParityProperty (tree v) := by
-  have hL : paritySafe abc8 = true := by decide
-  have h0 : letter abc8 0 = [] := rfl
+theorem parity_of_kind {L : Letters} (cl : Closed L) (hL : paritySafe L = true) (v : List Nat)
+    (hv : ∀ l ∈ v, l < L.length) (hk : kind L v = 3) : ParityProperty (tree L v) := by
+  have h0 : letter L 0 = [] := by
+    have := cl.bare
+    unfold letter
+    cases L <;> simp_all
   let w := 0 :: (v ++ [0])
-  have hw : ∀ l ∈ w, l < 8 := by
+  have hw : ∀ l ∈ w, l < L.length := by
     intro l hl
     simp only [w, mem_cons, mem_append, not_mem_nil, or_false] at hl
     rcases hl with rfl | hl | rfl
-    · omega
+    · exact cl.pos
     · exact hv l hl
-    · omega
+    · exact cl.pos
   -- for any numbers on the nodes: what the parity walk says
-  have walk : ∀ xs : List Nat, xs.length = order v →
-      (edgeSums xs (nodeList v) 0).sum % 2 = (colourNums xs false (nodeList v) 0).sum % 2 ∧
+  have walk : ∀ xs : List Nat, xs.length = order L v →
+      (edgeSums xs (nodeList L v) 0).sum % 2 = (colourNums xs false (nodeList L v) 0).sum % 2 ∧
       ∃ T, T % 2 = 1 ∧ v.length % 4 = 3 ∧
-        (colourNums xs false (nodeList v) 0).length = 1 + T ∧ (colourNums xs true (nodeList v) 0).length = v.length := by
+        (colourNums xs false (nodeList L v) 0).length = 1 + T ∧ (colourNums xs true (nodeList L v) 0).length = v.length := by
     intro xs hlen
-    obtain ⟨hsp, hks, hxs⟩ := fill_spec abc8 w xs hlen
+    obtain ⟨hsp, hks, hxs⟩ := fill_spec L w xs hlen
     have hsp := hsp (fun l hl => hw l hl)
-    obtain ⟨n1, n2⟩ := stretch_nums v _ hks
+    obtain ⟨n1, n2⟩ := stretch_nums L v _ hks
     rw [hxs] at n1 n2
     have c0 := (n1 false).length_eq
     have c1 := (n1 true).length_eq
     have cs := (n1 false).sum_nat
     have es := n2.sum_nat
-    generalize hs : fill abc8 w xs = s at hsp c0 c1 cs es
+    generalize hs : fill L w xs = s at hsp c0 c1 cs es
     cases s with
     | nil => simp [w, Spells] at hsp
     | cons a s =>
@@ -286,35 +288,35 @@ theorem parity_of_kind (v : List Nat) (hv : ∀ l ∈ v, l < 8) (hk : kind abc8 
         rw [es, cs, c0, c1, hsum, howns, howns', sum_cons, sum_cons]
         refine ⟨by omega, size true (b :: s), i3, by simpa using i4, by simp [size]; omega, i2⟩
   -- the colours and the degrees
-  have total : ∀ c, ∀ xs : List Nat, (colourNums xs c (nodeList v) 0).length
-      = (Finset.univ.filter fun i : Fin (order v) => colour v i.1 = c).card := by
+  have total : ∀ c, ∀ xs : List Nat, (colourNums xs c (nodeList L v) 0).length
+      = (Finset.univ.filter fun i : Fin (order L v) => colour L v i.1 = c).card := by
     intro c xs
     rw [colourNums_tree, length_map]
-    exact (cls_eq v c).symm
-  obtain ⟨-, T, hT, hv3, l0, l1⟩ := walk (replicate (order v) 0) length_replicate
+    exact (cls_eq L v c).symm
+  obtain ⟨-, T, hT, hv3, l0, l1⟩ := walk (replicate (order L v) 0) length_replicate
   rw [total] at l0 l1
-  have deg : ∀ i : Fin (order v), ((tree v).degree i % 2 = 1 ↔ colour v i.1 = false) := by
+  have deg : ∀ i : Fin (order L v), ((tree L v).degree i % 2 = 1 ↔ colour L v i.1 = false) := by
     intro i
-    let xs := List.ofFn fun j : Fin (order v) => if j = i then 1 else 0
-    have hx : ∀ j : Fin (order v), xs.getD j.1 0 = if j = i then 1 else 0 := by
+    let xs := List.ofFn fun j : Fin (order L v) => if j = i then 1 else 0
+    have hx : ∀ j : Fin (order L v), xs.getD j.1 0 = if j = i then 1 else 0 := by
       intro j; simp [xs, getD_eq_getElem?_getD]
     have h := (walk xs (by simp [xs])).1
-    rw [degree_as_sum v i xs hx] at h
-    have : (colourNums xs false (nodeList v) 0).sum = if colour v i.1 = false then 1 else 0 := by
+    rw [degree_as_sum L v i xs hx] at h
+    have : (colourNums xs false (nodeList L v) 0).sum = if colour L v i.1 = false then 1 else 0 := by
       rw [colourNums_tree]
-      have e : (((List.range (order v)).filter fun j => colour v j == false).map fun j => xs.getD j 0).sum
-          = ∑ j ∈ Finset.range (order v), if colour v j = false then xs.getD j 0 else 0 := by
-        have : ∀ n, (((List.range n).filter fun j => colour v j == false).map fun j => xs.getD j 0).sum
-            = ∑ j ∈ Finset.range n, if colour v j = false then xs.getD j 0 else 0 := by
+      have e : (((List.range (order L v)).filter fun j => colour L v j == false).map fun j => xs.getD j 0).sum
+          = ∑ j ∈ Finset.range (order L v), if colour L v j = false then xs.getD j 0 else 0 := by
+        have : ∀ n, (((List.range n).filter fun j => colour L v j == false).map fun j => xs.getD j 0).sum
+            = ∑ j ∈ Finset.range n, if colour L v j = false then xs.getD j 0 else 0 := by
           intro n
           induction n with
           | zero => rfl
           | succ n ih =>
             rw [List.range_succ, filter_append, map_append, sum_append, ih, Finset.sum_range_succ]
             congr 1
-            cases h : colour v n <;> simp [h]
+            cases h : colour L v n <;> simp [h]
         exact this _
-      rw [e, ← Fin.sum_univ_eq_sum_range (fun j => if colour v j = false then xs.getD j 0 else 0)]
+      rw [e, ← Fin.sum_univ_eq_sum_range (fun j => if colour L v j = false then xs.getD j 0 else 0)]
       simp only [hx]
       rw [Finset.sum_eq_single i]
       · simp
@@ -322,24 +324,24 @@ theorem parity_of_kind (v : List Nat) (hv : ∀ l ∈ v, l < 8) (hk : kind abc8 
       · simp
     rw [this] at h
     rw [h]
-    cases colour v i.1 <;> simp
-  have odd : (Finset.univ.filter fun i => Odd ((tree v).degree i))
-      = Finset.univ.filter fun i : Fin (order v) => colour v i.1 = false :=
+    cases colour L v i.1 <;> simp
+  have odd : (Finset.univ.filter fun i => Odd ((tree L v).degree i))
+      = Finset.univ.filter fun i : Fin (order L v) => colour L v i.1 = false :=
     Finset.filter_congr fun i _ => by rw [Nat.odd_iff]; exact deg i
   refine ⟨fun a b hab => ?_, ?_⟩
   · rw [Nat.odd_iff, Nat.even_iff, deg a]
     have h1 := adj_colour hab
     have h2 := deg b
     revert h1 h2
-    cases colour v a.1 <;> cases colour v b.1 <;> simp <;> omega
+    cases colour L v a.1 <;> cases colour L v b.1 <;> simp <;> omega
   · rw [Fintype.card_fin, odd, l0]
-    have n : order v = (1 + T) + v.length := by
-      have := GT.cls_add (fun i : Fin (order v) => colour v i.1)
+    have n : order L v = (1 + T) + v.length := by
+      have := GT.cls_add (fun i : Fin (order L v) => colour L v i.1)
       unfold GT.cls at this
       rw [l0, l1, Fintype.card_fin] at this
       omega
-    have halfm : (order v - 1).choose 2 = ((T + v.length) / 2) * (T + v.length - 1) := by
-      rw [Nat.choose_two_right, show order v - 1 = T + v.length by omega,
+    have halfm : (order L v - 1).choose 2 = ((T + v.length) / 2) * (T + v.length - 1) := by
+      rw [Nat.choose_two_right, show order L v - 1 = T + v.length by omega,
         show T + v.length = 2 * ((T + v.length) / 2) by omega, Nat.mul_assoc,
         Nat.mul_div_cancel_left _ (by omega : 0 < 2), Nat.mul_div_cancel_left _ (by omega : 0 < 2)]
     have halfl : (1 + T).choose 2 = ((1 + T) / 2) * T := by
@@ -356,21 +358,21 @@ theorem parity_of_kind (v : List Nat) (hv : ∀ l ∈ v, l < 8) (hk : kind abc8 
 def exceptionReps : List (List Nat) := exceptionTrees.filterMap fun g => g.head?.map ofString
 
 /-- `σ` carries the tree of `w` onto the tree of `r`. -/
-def isoCheck (w r : List Nat) (σ : List Nat) : Bool :=
-  σ.length == order w && order w == order r && decide σ.Nodup && σ.all (· < order r) &&
-  (List.range (order w)).all fun i => match parent w i with
+def isoCheck (L : Letters) (w r : List Nat) (σ : List Nat) : Bool :=
+  σ.length == order L w && order L w == order L r && decide σ.Nodup && σ.all (· < order L r) &&
+  (List.range (order L w)).all fun i => match parent L w i with
     | none => true
-    | some p => parent r (σ.getD i 0) == some (σ.getD p 0) || parent r (σ.getD p 0) == some (σ.getD i 0)
+    | some p => parent L r (σ.getD i 0) == some (σ.getD p 0) || parent L r (σ.getD p 0) == some (σ.getD i 0)
 
-theorem isoCheck_sound {w r σ} (h : isoCheck w r σ = true) : Nonempty (tree w ≃g tree r) := by
+theorem isoCheck_sound {L w r σ} (h : isoCheck L w r σ = true) : Nonempty (tree L w ≃g tree L r) := by
   simp only [isoCheck, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq, all_eq_true, mem_range] at h
   obtain ⟨⟨⟨⟨hl, ho⟩, hnd⟩, hlt⟩, hp⟩ := h
-  have lt : ∀ i : Fin (order w), σ.getD i.1 0 < order r := by
+  have lt : ∀ i : Fin (order L w), σ.getD i.1 0 < order L r := by
     intro i
     have hi : i.1 < σ.length := by rw [hl]; exact i.2
     rw [getD_eq_getElem?_getD, getElem?_eq_getElem hi]
     exact hlt _ (getElem_mem hi)
-  let f : Fin (order w) → Fin (order r) := fun i => ⟨σ.getD i.1 0, lt i⟩
+  let f : Fin (order L w) → Fin (order L r) := fun i => ⟨σ.getD i.1 0, lt i⟩
   have inj : Function.Injective f := by
     intro i j h
     have hi : i.1 < σ.length := by rw [hl]; exact i.2
@@ -381,8 +383,8 @@ theorem isoCheck_sound {w r σ} (h : isoCheck w r σ = true) : Nonempty (tree w 
   have bij : Function.Bijective f := by
     rw [Fintype.bijective_iff_injective_and_card]
     exact ⟨inj, by simp [ho]⟩
-  refine ⟨isoOfTrees (tree_isTree w) (tree_isTree r) (Equiv.ofBijective f bij) fun x y hxy => ?_⟩
-  have key : ∀ x y : Fin (order w), x ≠ y → parent w x.1 = some y.1 → (tree r).Adj (f x) (f y) := by
+  refine ⟨isoOfTrees (tree_isTree L w) (tree_isTree L r) (Equiv.ofBijective f bij) fun x y hxy => ?_⟩
+  have key : ∀ x y : Fin (order L w), x ≠ y → parent L w x.1 = some y.1 → (tree L r).Adj (f x) (f y) := by
     intro x y ne h
     have := hp x.1 x.2
     rw [h] at this
@@ -395,18 +397,18 @@ theorem isoCheck_sound {w r σ} (h : isoCheck w r σ = true) : Nonempty (tree w 
 /-- Every exception word has a certificate onto one of the 24. -/
 def allIsosCheck : Bool :=
   exceptionWords.all fun v => exceptionIsos.any fun e =>
-    v == ofString e.1 && exceptionReps.contains (ofString e.2.1) && isoCheck (ofString e.1) (ofString e.2.1) e.2.2
+    v == ofString e.1 && exceptionReps.contains (ofString e.2.1) && isoCheck abc8 (ofString e.1) (ofString e.2.1) e.2.2
 
 theorem allIsos_true : allIsosCheck = true := by native_decide
 
-theorem exception_iso {v : List Nat} (h : v ∈ exceptionWords) : ∃ r ∈ exceptionReps, Nonempty (tree v ≃g tree r) := by
+theorem exception_iso {v : List Nat} (h : v ∈ exceptionWords) : ∃ r ∈ exceptionReps, Nonempty (tree abc8 v ≃g tree abc8 r) := by
   have := all_eq_true.1 allIsos_true v h
   obtain ⟨e, -, he⟩ := any_eq_true.1 this
   simp only [Bool.and_eq_true, beq_iff_eq, List.contains_iff_mem] at he
   obtain ⟨⟨rfl, h2⟩, h3⟩ := he
   exact ⟨_, h2, isoCheck_sound h3⟩
 
-theorem reps_facts : (∀ r ∈ exceptionReps, r ∈ exceptionWords ∧ 8 ≤ order r ∧ order r ≤ 14) ∧
+theorem reps_facts : (∀ r ∈ exceptionReps, r ∈ exceptionWords ∧ 8 ≤ order abc8 r ∧ order abc8 r ≤ 14) ∧
     exceptionReps.length = 24 := by native_decide
 
 theorem words_not_parity : ∀ v ∈ exceptionWords, kind abc8 v ≠ 3 ∧ ∀ l ∈ v, l < 8 := by native_decide
@@ -435,10 +437,10 @@ theorem invariant_iso {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {
       · rw [show e.toEquiv y = e y from rfl, ih]
   exact Fintype.sum_equiv e.toEquiv _ _ fun x => by rw [show e.toEquiv x = e x from rfl, m]
 
-theorem reps_invariants : (exceptionReps.map fun r => invariant (tree r)).Nodup := by native_decide
+theorem reps_invariants : (exceptionReps.map fun r => invariant (tree abc8 r)).Nodup := by native_decide
 
 /-- No two of the 24 are isomorphic. -/
-theorem reps_different : exceptionReps.Pairwise fun r r' => IsEmpty (tree r ≃g tree r') := by
+theorem reps_different : exceptionReps.Pairwise fun r r' => IsEmpty (tree abc8 r ≃g tree abc8 r') := by
   have := pairwise_map.1 (nodup_iff_pairwise_ne.1 reps_invariants)
   exact this.imp fun h => ⟨fun e => h (invariant_iso e)⟩
 
@@ -454,29 +456,40 @@ theorem alpha_one (hG : G.IsTree) (h : Fintype.card V < 2) : ∃ f, GT.IsAlpha G
   refine ⟨fun _ => 0, ⟨fun a b _ => Subsingleton.elim a b, fun _ => Fintype.card_pos, fun a b _ _ h => absurd h (no a b)⟩,
     0, fun a b h => absurd h (no a b)⟩
 
-/-- **README §43.6.**  A tree of the class has an α-labelling exactly when it does not have the parity property and
-is not isomorphic to one of the 24 listed trees. -/
-theorem theorem_43_6_trees (h : InClass G) :
-    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G ∧ ∀ r ∈ exceptionReps, IsEmpty (G ≃g tree r) := by
+/-- **Any letter list.**  What a new class has to supply: the letter list (`Closed`, `paritySafe`), the theorem over
+words, and for every exception word an isomorphism onto one of the listed trees. -/
+theorem class_theorem {L : Letters} (cl : Closed L) (safe : paritySafe L = true) (ex reps : List (List Nat))
+    (words : ∀ v, (∀ l ∈ v, l < L.length) → (HasSum L v ↔ kind L v ≠ 3 ∧ v ∉ ex))
+    (onto : ∀ v ∈ ex, ∃ r ∈ reps, Nonempty (tree L v ≃g tree L r))
+    (mem : ∀ r ∈ reps, r ∈ ex ∧ ∀ l ∈ r, l < L.length)
+    (h : InClass L G) :
+    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G ∧ ∀ r ∈ reps, IsEmpty (G ≃g tree L r) := by
   constructor
   · intro ha
     refine ⟨fun hp => no_alpha_of_parity h.1 hp ha, fun r hr => ⟨fun e => ?_⟩⟩
-    exact exceptions_none r (reps_facts.1 r hr).1
-      ((alpha_iff_hasSum r (words_not_parity r (reps_facts.1 r hr).1).2).1 (isAlpha_iso e.symm ha))
+    have hr' := mem r hr
+    exact ((words r hr'.2).1 ((alpha_iff_hasSum L cl.pos r hr'.2).1 (isAlpha_iso e.symm ha))).2 hr'.1
   · rintro ⟨hp, hr⟩
     by_cases h2 : Fintype.card V < 2
     · exact alpha_one h.1 h2
-    obtain ⟨v, hv, ⟨e⟩⟩ := exists_word h (by omega)
-    have hk : kind abc8 v ≠ 3 := fun hk => hp ((parity_iso e).2 (parity_of_kind v hv hk))
-    have he : v ∉ exceptionWords := by
+    obtain ⟨v, hv, ⟨e⟩⟩ := exists_word cl h (by omega)
+    have hk : kind L v ≠ 3 := fun hk => hp ((parity_iso e).2 (parity_of_kind cl safe v hv hk))
+    have he : v ∉ ex := by
       intro he
-      obtain ⟨r, hr', ⟨e'⟩⟩ := exception_iso he
+      obtain ⟨r, hr', ⟨e'⟩⟩ := onto v he
       exact (hr r hr').false (e.symm.trans e')
-    exact isAlpha_iso e.symm ((theorem_43_6_graph v hv).2 ⟨hk, he⟩)
+    exact isAlpha_iso e.symm ((alpha_iff_hasSum L cl.pos v hv).2 ((words v hv).2 ⟨hk, he⟩))
+
+/-- **README §43.6.**  A tree of the class has an α-labelling exactly when it does not have the parity property and
+is not isomorphic to one of the 24 listed trees. -/
+theorem theorem_43_6_trees (h : InClass abc8 G) :
+    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G ∧ ∀ r ∈ exceptionReps, IsEmpty (G ≃g tree abc8 r) :=
+  class_theorem closed_abc8 (by decide) exceptionWords exceptionReps theorem_43_6 (fun _ => exception_iso)
+    (fun r hr => ⟨(reps_facts.1 r hr).1, (words_not_parity r (reps_facts.1 r hr).1).2⟩) h
 
 /-- **Question 6.2, part 1, of Brinkmann et al., for this class:** from 15 nodes on the parity property is the only
 obstacle. -/
-theorem question_6_2 (h : InClass G) (h15 : 15 ≤ Fintype.card V) :
+theorem question_6_2 (h : InClass abc8 G) (h15 : 15 ≤ Fintype.card V) :
     (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G := by
   rw [theorem_43_6_trees h, and_iff_left_iff_imp]
   intro _ r hr
@@ -490,17 +503,18 @@ end
 
 /-- **Lemma 4** for the trees of words: a parity word is exactly a tree with the parity property. -/
 theorem kind_eq_three_iff (v : List Nat) (hv : ∀ l ∈ v, l < 8) :
-    kind abc8 v = 3 ↔ ParityProperty (tree v) := by
-  refine ⟨parity_of_kind v hv, fun hp => ?_⟩
+    kind abc8 v = 3 ↔ ParityProperty (tree abc8 v) := by
+  refine ⟨parity_of_kind closed_abc8 (by decide) v hv, fun hp => ?_⟩
   by_contra hk
   by_cases he : v ∈ exceptionWords
-  · have : ∀ v ∈ exceptionWords, ¬ ParityProperty (tree v) := by native_decide
+  · have : ∀ v ∈ exceptionWords, ¬ ParityProperty (tree abc8 v) := by native_decide
     exact this v he hp
-  · exact no_alpha_of_parity (tree_isTree v) hp ((theorem_43_6_graph v hv).2 ⟨hk, he⟩)
+  · exact no_alpha_of_parity (tree_isTree abc8 v) hp ((theorem_43_6_graph v hv).2 ⟨hk, he⟩)
 
 end Lobster4
 
 #print axioms Lobster4.exists_word
+#print axioms Lobster4.class_theorem
 #print axioms Lobster4.theorem_43_6_trees
 #print axioms Lobster4.question_6_2
 #print axioms Lobster4.kind_eq_three_iff

@@ -1,12 +1,21 @@
-# README §43.6 in Lean: the theorem is machine-checked, with no `sorry`
+# README §43.6 in Lean: a theorem about trees, machine-checked, with no `sorry`
 
-For every word `v` in the eight letters `e d a b c 0 1 2`, the tree of `v e` has an α-labelling exactly when `v` is
-not a parity word and not one of 59 listed words (the words of the 24 exceptional trees, 8 to 14 nodes).
+A tree of the class of §43.6 has an α-labelling **exactly when it does not have the parity property and is not one of
+24 listed trees** (8 to 14 nodes). So from 15 nodes on the parity property is the only obstacle (their Question 6.2,
+part 1, for this class). The statement has no words in it ([`Final.lean`](Final.lean)):
 
 ```lean
-theorem theorem_43_6_graph (v : List Nat) (hv : ∀ l ∈ v, l < 8) :
-    (∃ f, GT.IsAlpha (tree v) f) ↔ kind abc8 v ≠ 3 ∧ v ∉ exceptionWords      -- Graph.lean
-theorem tree_isTree (v : List Nat) : (tree v).IsTree                           -- Graph.lean
+def InClass (L : Letters) (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=        -- Class.lean
+  G.IsTree ∧ ∃ (a b : V) (P : G.Walk a b), Spine L G P
+-- Spine: P.IsPath; every node within distance 2 of P; at every node of P what hangs off is a letter of L
+
+theorem theorem_43_6_trees (h : InClass abc8 G) :
+    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G ∧ ∀ r ∈ exceptionReps, IsEmpty (G ≃g tree abc8 r)
+theorem question_6_2 (h : InClass abc8 G) (h15 : 15 ≤ Fintype.card V) :
+    (∃ f, GT.IsAlpha G f) ↔ ¬ ParityProperty G
+theorem reps_different : exceptionReps.Pairwise fun r r' => IsEmpty (tree abc8 r ≃g tree abc8 r')
+theorem exists_word ...        -- Lemma 2: a tree of the class with ≥ 2 nodes is isomorphic to `tree L v`
+theorem kind_eq_three_iff ...  -- Lemma 4: `v` is a parity word iff `tree abc8 v` has the parity property
 ```
 
 The proof is that of [`lobster_deg4_one_file_B.md`](../../notes/proofs/lobster_deg4_one_file_B.md), on the
@@ -17,35 +26,35 @@ The proof is that of [`lobster_deg4_one_file_B.md`](../../notes/proofs/lobster_d
 ```sh
 sh lean/setup_mathlib.sh                                   # once
 cd lean && mkdir -p .lake && ln -sfn ~/leanml/gtc/.lake/packages .lake/packages
-lake build Lobster4.Graph                                  # 91 s on 4 cores from a clean Lobster4, 78 s of it Cert.lean
+lake build Lobster4.Final                                  # 79 s on 4 cores from a clean Lobster4
 ```
 
 ## Axioms (`#print axioms`)
 
 | Theorem | Axioms |
 |---|---|
-| `tree_isTree`, `parity_none` | `propext`, `Classical.choice`, `Quot.sound` |
-| `built` | those three and `checkBuilt_true._native.native_decide` |
-| `theorem_43_6`, `theorem_43_6_graph` | those, and `checkNone_true._native.native_decide` |
+| `tree_isTree`, `parity_none`, `exists_word`, `class_theorem` | `propext`, `Classical.choice`, `Quot.sound` |
+| `theorem_43_6_graph` | those, and `native_decide` twice (`checkBuilt_true`, `checkNone_true`) |
+| `theorem_43_6_trees`, `question_6_2` | those, and `native_decide` for the exceptions (`allIsos_true`, `reps_facts`, `words_not_parity`) |
+| `reps_different` | the three standard ones and `native_decide` (`reps_invariants`) |
 
 **`native_decide` trusts the Lean compiler** (and the machine it ran on), not only the kernel.
 
 ## What a person must read to trust the statement
 
-* `Graph.lean`, up to `tree`: `nodesOf`, `kinds`, `parent` (which tree a word is), with `abc8` and `kindsOfLetter`.
+* `Class.lean`, the first section: `branches`, `Spine`, `InClass`; with `abc8` (`Defs.lean`).
+* `Final.lean`: `ParityProperty`; `exceptionReps` is the first word of each of the 24 lines of
+  [`Exceptions.lean`](Exceptions.lean), and `tree abc8 w` (`Graph.lean`: `nodesOf`, `kinds`, `parent`, `tree`) is the
+  tree it names.
 * `GT.IsAlpha` ([`Graceful/Defs.lean`](../Graceful/Defs.lean)), `IsGraceful` ([`GTCStatement.lean`](../GTCStatement.lean)), `Nest.Throat`.
-* `kind` (`Walk.lean`: `isX`, `isY`, `kstep`): what "parity word" means here.
-* `exceptionWords` ([`Exceptions.lean`](Exceptions.lean)).
 
-Nothing else: the certificates are made by untrusted code (`Gen.lean`) and tested by proved tests.
+Nothing else: the certificates are made by untrusted code (`Gen.lean`, [`isos.py`](isos.py)) and tested by proved
+or compiled tests.
 
 ## Not in Lean
 
-* **Lemma 2**: that every lobster of the class in §43.6 is the tree of some word. The theorem is about words.
-* That the 59 words are exactly 24 different trees (Lean checks only that none of them has an α-labelling).
-* That `kind = 3` is the graph-theoretic parity property (Lemma 4). The theorem does not need it: it proves
-  directly that such words have no labelling.
-* The corollary on Question 6.2 of Brinkmann et al.
+* The converse of Lemma 2 (that `tree abc8 v` is in `InClass`). The theorem does not use it.
+* The count of the walk or table being smallest; nothing about the lobsters of at most 4 edges per node outside this class.
 
 ## How it goes
 
@@ -58,6 +67,8 @@ Nothing else: the certificates are made by untrusted code (`Gen.lean`) and teste
 | parity words have none (Lemmas 3, 4) | `Parity.lean` | kernel |
 | exhaustive search misses nothing | `Search.lean` | kernel proof; run by `native_decide` |
 | sum labellings are α-labellings of the tree | `Graph.lean` (with `GT.exists_isAlpha_iff`, Lemma 1) | kernel |
+| Lemma 2: longest spine ends in leaves; the word; the isomorphism | `Class.lean` | kernel |
+| parity property (Lemmas 3, 4), the 24 trees, the final theorem | `Final.lean`, `ExceptionIsos.lean` | kernel and `native_decide` |
 | the two computations | `Cert.lean` | `native_decide` |
 
 No turning-round lemma was needed: the turned rows are tested from the definition like the others.
@@ -76,17 +87,20 @@ The state counts differ a little from the C++ walk (about 171,000), which treats
 
 ## What a kernel-only proof would cost (not done)
 
-* `decide +kernel` on 100 rows of the table: 2.8 s over the import time. All rows, both ways round, would be about
-  13 minutes (extrapolated).
-* The walk (1.3 million steps in the long certificate alone) **cannot be run by the kernel as written**: the
-  automaton is an `Array` (a list to the kernel), rows are looked up in a hash set, and the builder is `partial`.
-  It would need trie encodings and the certificates written out as terms. Not tried.
-* Smaller letter sets, long walk only, compiled: `e d` 1,946 states (24 ms); `e d a` 15,738 (0.5 s); `e d a b c`
-  96,196 (11 s); no word refused. These are the only sizes where a kernel run looks worth trying.
+* `decide +kernel` on rows of the table: **200 rows of the class `e d a b` (at most 3 edges per node, §43.3) take
+  2.3 s** over the import time. That class uses 1,834 of the 14,096 rows, so about 40 s with both ways round
+  (extrapolated). All 14,096 rows: about 13 minutes (from the first 100 rows, 2.8 s).
+* The walk **cannot be run by the kernel as written** (the automaton is an `Array`, rows are looked up in a hash set,
+  the builder is `partial`), so no part of it was timed there and **no total is estimated**. For `e d a b`, compiled:
+  automaton 1,522 nodes, long walk 39,592 states, 21 s. A kernel run needs trie encodings and the certificates written
+  out as terms. Not tried.
 
-## Changing the class
+## A new class
 
-`Defs`, `Join`, `Check`, `Walk`, `Search` take the letter list as a parameter (at most two levels: branch and leaf;
-places below 32). `Parity` asks that every odd-colour letter have one branch (`paritySafe`). `Run`, `Theorem`,
-`Graph` are fixed to the eight letters. A new class needs its table, its exception list, and these three edited.
-Three steps from the spine needs a deeper `Br`.
+`Class.lean`, `Graph.lean`, `Parity.lean` and `class_theorem` (`Final.lean`) take the letter list as a parameter.
+`class_theorem` asks for: the list is `Closed` and `paritySafe` (both by `decide`); the theorem over words
+(`HasSum L v ↔ kind L v ≠ 3 ∧ v ∉ ex`); and for each word of `ex` an isomorphism onto a listed tree. **Not yet one file
+per class:** `Run.lean`, `Theorem.lean`, `Cert.lean` (the table, the walks, the two computations) name `abc8` and its
+files, and need a copy with the new names. Branches deeper than leaves (three steps from the spine,
+[`THREE_STEPS.md`](../../src/cubic3/THREE_STEPS.md)) need `Br` made recursive: not done. The class `0123abcde`
+([`ALPHA4_2.md`](../../src/lobster/ALPHA4_2.md)) waits for a small table.
