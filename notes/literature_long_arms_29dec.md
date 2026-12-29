@@ -72,6 +72,20 @@ Check: [`src/pakpahan.py`](../src/pakpahan.py) (about 30 seconds).
 **What may be said:** "Pakpahan and others (2017) state that three caterpillars joined at one node make a graceful
 tree; the labelling given works only under a condition on the sizes."
 
+## Sweep of arXiv and hexagon since 2024
+
+**Nothing found that contains pages one or two, or is contained in them.** New to these pages, by search summary only:
+
+| source | what it says | to us |
+|---|---|---|
+| [arXiv:2605.02303](https://arxiv.org/abs/2605.02303) (2026) | [spiders](../GLOSSARY.md#spider) with legs of three edges, plus leaves at the centre, are graceful | neither (short legs) |
+| [arXiv:2603.05662](https://arxiv.org/abs/2603.05662) (2026) | near α-labellings of a family of trees that have no α-labelling | neither |
+| [arXiv:2605.14295](https://arxiv.org/abs/2605.14295) (2026), already in LITERATURE.md | spiders, one leg of any length | neither (bare legs) |
+
+Limits: web search only; arXiv's listings and hexagon's own index were not browsed (the container cannot reach them,
+and searches aimed at hexagon returned none of its pages). Hexagon preprints already in
+[`LITERATURE.md`](../LITERATURE.md) were not reread. A preprint could be missed.
+
 ## Suggested wording for the "Prior work" sections (not applied)
 
 > Method: Kotzig's joining rule. Trees with α-labellings and any number of long arms are known when the arms match in
@@ -91,4 +105,4 @@ The network of this container blocks publisher sites, open-access ones included.
 
 About a dozen web searches, the stored transcriptions of Kotzig 1973 and three Barrientos(–Minion) papers, and the tree
 and α sections of Gallian's 29th edition (the connector returned the text without the reference list, hence "survey
-ref."). arXiv and hexagon since 2024 got two or three searches, not a sweep. Our own earlier rows were not searched again.
+ref."). For arXiv and hexagon since 2024 see the sweep above. Our own earlier rows were not searched again.

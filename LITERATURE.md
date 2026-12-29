@@ -231,3 +231,5 @@ Comparison and what each hit contains: [`notes/literature_long_arms_29dec.md`](n
 | Burzio, Ferrarese, Discrete Math. 181 (1998) 275–281 | paths of one length for every edge of a graceful tree | **unread** (survey sentence) |
 | Barrientos, Minion, refs. 536, 543 of Gallian 29th ed.; Barrientos, refs. 519, 540 | chain trees; series-parallel α; lobster chains; triangular trees | **unread** (survey sentences) |
 | [Hossain and others 2014](https://doi.org/10.1155/2014/194759) | caterpillars of matched sizes at one node | **unread** (search summary) |
+| [arXiv:2605.02303](https://arxiv.org/abs/2605.02303) (2026) | spiders with legs of three edges and leaves at the centre | **unread** (search summary) |
+| [arXiv:2603.05662](https://arxiv.org/abs/2603.05662) (2026) | near α-labellings of trees with no α-labelling | **unread** (search summary) |
