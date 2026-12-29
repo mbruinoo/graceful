@@ -5,6 +5,9 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 29 Dec 04:20 UTC (row 383)
+* **Full fork:** reader B passed; ready for Proved. Lean swap launched.
+
 ## Sent to the acting helm, 29 Dec 04:07 UTC (rows 378 to 380)
 * **Referees:** full fork and long-arms page one both stand. **Long arms 3:** rough-labelling lemma and 10 shapes; no rule.
 
