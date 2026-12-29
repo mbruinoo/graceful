@@ -143,13 +143,16 @@ that colour below it), so R1 is lowest.
    place e, and β is the number of nodes of a on the colour of the R1 end, its sum is |R1| − 1 − δ + e + β. So **δ = e + β**.
    This is the brief's case (i). Case (ii), the edge R1–R2 on the upper boundary, cannot happen.
 3. **What R2 is then asked for.** Its first spine node on place e, its last on the place d equal to the depth of a's first
-   node (d ≤ 4 unless a's last node is within 4 of a rim). Both are counted from the bottom.
-   * e ≤ 4: both ends low. Theorem 1 supplies one end at each rim, and a chain of blocks has only one lowest block. So R2
-     must be guest-free. Then every guest is in R1, x is at least the side of everything up to the last guest, and this is
-     again Theorem 2's range.
-   * e large: R2 is the same problem again, read backwards, with far end e. But e = δ − β, and δ needs R1 to end in a
-     guest-free run with more than δ nodes of that colour. The far end gets smaller at every level, by at least β, and is
-     bounded by the length of a run between guests. We do not see how this gets past more than a bounded number of guests.
+   node. Both are counted from the bottom. Statement D on a lets x = (R1's nodes of that colour) + y move freely only if d ≤ 4;
+   if instead y is within 4 of a rim of a, d is free and x is set by the choice of c.
+   * e ≤ 4 and d ≤ 4: both ends low. Theorem 1 supplies one end at each rim, and a chain of blocks has only one lowest
+     block. So R2 must be guest-free. Then every guest is in R1, x is at least the side of everything up to the last guest,
+     and this is again Theorem 2's range.
+   * e or d large: R2 is the same problem again. e = δ − β, and δ needs R1 to end in a guest-free run with more than δ
+     nodes of that colour. We tried repeating with either number as the free one: the free number at the next level is
+     smaller than at this one (by at least the guest part of that level's first block), and the first one is bounded by
+     the length of a run between guests. So only a bounded number of guests gets passed. This is not a proof that no
+     arrangement of blocks works.
 
 So the windows argument (choose c away from the guests) is not where it breaks. It breaks because R2 carries guests and needs
 both ends at the same rim. A program that stacked the pieces with δ small and e large (the edge sums as in the rough sketch)
