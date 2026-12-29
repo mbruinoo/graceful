@@ -6809,8 +6809,14 @@ from the definition), the finite check (404,660 states) and the 368,386 trees of
 
 **First form, the same day.** Without the full fork (a branch that splits in two, each half splitting in two again) at a
 node of the path: [`cubic_three_steps_one_file_B.md`](notes/proofs/cubic_three_steps_one_file_B.md), 11,610 stretches, ledger
-rows 370 to 373. That form is in Lean ([`lean/ThreeSteps`](lean/ThreeSteps/README.md)) as a statement about trees, no
-`sorry`, using `native_decide` (row 374).
+rows 370 to 374.
+
+**In Lean: the theorem above, all of it** ([`lean/ThreeSteps`](lean/ThreeSteps/README.md), on the 17,610-row table). It is a
+statement about trees (`theorem_43_7_trees`), with no `sorry`: a tree with at most 3 edges per node that has a path from a
+leaf to a leaf with every node within 3 steps of it has an α-labelling exactly when it does not have the parity property and
+is not one of the 5 listed trees; from 13 nodes on the parity property is the only obstacle (`question_6_2`). The 5 trees
+are in the class, have no α-labelling and are all different. The one-node tree has no two leaves and is outside the Lean
+class. It uses `native_decide`, so it trusts the Lean compiler as well as the kernel.
 
 ## 44. Graceful trees obtained by joining at a chosen node
 
