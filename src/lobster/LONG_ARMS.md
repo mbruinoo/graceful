@@ -10,6 +10,8 @@ and a table of 20 small labellings. The case of an arm longer than the stretch a
 
 ![one graft on 33 nodes with a real labelling](../../figures/long_arms_graft.png)
 
+*The shape of one graft. This example is smaller than the theorem asks; its labelling was found by search, with each piece on its own block of numbers.*
+
 ## Words
 
 | Handle | Plain meaning | Small example |
@@ -124,8 +126,8 @@ thorough search.
 
 * **Arms longer than the stretch after them** (between the two junctions). The method needs the long stretch on top,
   because the root must stay near an extreme. Nothing suggests an obstruction: a complete search on random W = arm,
-  u, stretch with the arm once and twice the stretch, u on a place ≤ 4 and the far end at a depth ≤ 4, found a
-  labelling for every one of 80 requests (13 + 26 to 36 + 18 spine-and-hanging nodes;
+  u, stretch with u on a place ≤ 4 and the far end at a depth ≤ 4 found a
+  labelling for all 60 requests with the arm once or twice the stretch (arm + stretch: 20 + 20, 26 + 13, 36 + 18 nodes;
   [`short2.cpp`](longarms/short2.cpp)). So the brief's Pair lemma does not **Fail** there; it is just not proved.
   Cutting the arm too does not help by itself: whichever branch holds the top block must be at least as large as what
   it skips.
