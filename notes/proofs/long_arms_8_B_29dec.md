@@ -1,4 +1,4 @@
-# Junctions on junctions to any height (reader B, one file)
+# Junctions on junctions to any height (reader B, one file: two theorems, the second in §7)
 
 **Result.** Take long lobster stretches and join them three at a time, to **any height**, under the five conditions of
 §1. The tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling), so it is graceful. The stretches are cut into at
@@ -304,3 +304,120 @@ tested independently of it. No whole tree of height 3 or more. Statement D was n
 in a row all 1 and 3, or 0 and 2 in turn" is spelled out. In the proof: the induction on β now closes as written
 (b_h ≤ 8^{h+1}W − 3W), an end stretch loses 3m, the small loss in row one of the table (when the branches are nearly
 equal) is counted, and the unused end beside a free end is given its place.
+
+## 7. Second theorem: branches that differ a little, size conditions free of the height
+
+**Result.** If at every junction one branch is a little longer than the other (but not too much), the parent stretches need
+only be at most 1/100 of an end stretch, at every height, instead of 1/(100·8^H). First writer:
+[page ten](../../src/lobster/LONG_ARMS_10.md) §§1–2; referee A found they stand
+([report](../../tools/meet/referee/long_arms_7_A.md), verdict 3).
+
+**Theorem 2.** Let T be one branch of height H ≥ 1, ℓ the fewest nodes on an end stretch, e ≥ 1, and W the most nodes on a
+parent stretch. At a junction let S and B be the numbers of nodes of the shorter and the longer branch. Suppose
+
+1. W ≤ ℓ/100;
+2. if a branch of a junction is itself a junction, its parent stretch has at least 4 times as many nodes as the parent
+   stretch of the junction above it;
+3. at every junction B − S ≥ 6W and B ≤ 2S − 10W, and if the shorter branch is an end stretch also B ≤ 1.5S − 6W;
+4. and 5. conditions 4 and 5 of §1.
+
+**Then T has an α-labelling.** (Such trees exist at every height: end stretches are free, so every junction can be given
+B = 1.25 S.)
+
+Neither theorem contains the other: §1 allows equal branches. Conditions 2 and 4 together still make the lowest parent
+stretches, hence the smallest such trees, grow exponentially with H.
+
+### 7.1 Margins
+
+Rough labellings, (a)–(d), μ, m(N) and the rule of 2.2 and 2.4 are as before (w(N), the parent stretch of N). One thing is
+widened: **the free root of the second branch F may be anywhere in F's root block** at least m(F) from both rims, not only
+in the middle. This is still a rough labelling of F with its root free: the root is on no edge of F, so taking F with root
+on top at t_F and putting the root's point anywhere in [t_F − w(F) + m(F), t_F − m(F)] changes no edge, keeps (b), leaves
+one free end on the root block (its other end is pinned), and satisfies (d). The rule 2.4 uses only (b), (c), (d) of F, so
+it holds as written.
+
+By 2 the parent stretches along a path going down grow by a factor 4 or more, so any set of them on one path adds up to
+at most 4W/3. Hence m(N) ≤ W/20 + 4W/3 ≤ **M := 1.4 W**. Put **A := 3W**.
+
+For a branch X define c(X), d(X): for an end stretch c = d = m(X); for a junction with shorter branch S,
+c(X) = w(X) + c(S), d(X) = d(S). So d(X) is the m of the end stretch reached by always going to the shorter branch, at
+most M, and c(X) is that m plus the parent stretches passed on the way down, at most M + 4W/3 < A.
+
+### 7.2 Claim
+
+> For every junction branch N, **the rule reaches every root position z in [c(N), |N| − d(N)]**, that is, in
+> [w + c(S), |N| − d(S)].
+
+Induction on the height. For a branch X write Pos(X) for the set of root positions known: for an end stretch
+[m, s/2 − m/2] ∪ [s/2 + m/2, s − m] and s (2.2; it has one inner **hole**, within M/2 of s/2); for a junction the whole
+of [c(X), |X| − d(X)], by induction. In both cases Pos(X) contains [A, |X| − A] except that hole.
+
+**The free root.** Every branch F can have its root free at any x in [A, |F| − A]. An end stretch: directly, since
+A > m(F). A junction with w_F = w(F): we need t_F in Pos(F) with x + m(F) ≤ t_F ≤ x + w_F − m(F). By 2, m(F) ≤ w_F/20 +
+w_F/3 < w_F/2, so that interval is not empty. It meets [c(F), |F| − d(F)]: first x + m(F) ≤ |F| − d(F) since
+m + d ≤ 2M < A; second x + w_F − m(F) ≥ c(F) = w_F + c(S_F) since x ≥ c(S_F) + m(F). For the last: let P be the sum of the
+parent stretches above F and D the sum of those on the path from S_F down to the end stretch that gives c(S_F). Then
+m(F) = μ + P and c(S_F) = (μ + P + w_F + D) + D, and P + w_F + D ≤ 4W/3, so
+c(S_F) + m(F) = 2μ + 2(P + w_F + D) − w_F < W/10 + 8W/3 < A. ✓
+
+**The four rows** (2.5's table, with x now allowed in [A, |other| − A]). N has parent stretch w and branches S, B
+(nodes); t is the root position of the first branch, x the free root of the other.
+
+| row | first | other goes | z | x | needs t in Pos(first) with |
+|---|---|---|---|---|---|
+| R1 | S | above | t + w | S + w − t | t ≤ S + w − A (then A ≤ x ≤ B − A as B − S ≥ 6W ≥ w + A) |
+| R2 | B | below | S + t + w | S − t | A ≤ t ≤ S − A |
+| R3 | B | above | t + w | B + w − t | B + w − S + A ≤ t ≤ B + w − A |
+| R4 | S | below | B + t + w | B − t | t ≥ A (then A ≤ x ≤ B − A as t ≤ S and B − S ≥ A) |
+
+**Covering [w + c(S), |N| − d(S)].** Here |N| = B + S + w, and w ≤ W.
+
+* z ≤ S + w − A: R1 with t = z − w, which lies in [c(S), S − A].
+* z ≥ B + w + A: R4 with t = z − B − w, which lies in [A, S − d(S)].
+* S + w − A ≤ z ≤ B + w − A: R3 with t = z − w, in [S − A, B − A]. Its condition t ≥ B + w − S + A holds as
+  2S − B ≥ 10W ≥ w + 2A. If B is an end stretch, its hole is not met: t ≥ S − A > B/2 + M/2, as S − B/2 ≥ 5W > A + M/2.
+* B + w − A ≤ z ≤ B + w + A: R2 with t = z − S − w, in [B − S − A, B − S + A]. This is inside [A, S − A] as B − S ≥ 6W
+  and 2S − B ≥ 6W, and it is below the hole of B as S − B/2 ≥ 5W > A + M/2.
+
+In the last two cases t lies in [c(B), B − d(B)]. So Pos(B) has t in all of them, and Pos(S) too, **except in the first
+two cases when S is an end stretch and t falls in its hole**, within M/2 of S/2. Then:
+
+* first case (z = w + t): use **R3** with the same t. Its condition t ≥ B + w − S + A holds since
+  t ≥ S/2 − M/2 and 1.5S − B ≥ 6W ≥ w + A + M/2; and t ≤ B + w − A plainly. If B is an end stretch, t is at least
+  (B − S)/2 − M/2 ≥ 2W below B/2, outside B's hole.
+* second case (z = B + w + t): use **R2** with t′ = B − S + t, which gives the same z. Then t′ ≤ S − A since
+  t ≤ S/2 + M/2 and 1.5S − B ≥ 6W ≥ A + M/2; t′ ≥ A; and t′ is (B − S)/2 − M/2 ≥ 2W or more above B/2, outside B's hole.
+
+Every z of the interval is reached. ∎
+
+### 7.3 Conclusion
+
+The whole tree is a junction branch, and [c(T), |T| − d(T)] is not empty (|T| > 100W, c + d < 2A). So T has a rough
+labelling with (a)–(d), free points at least m ≥ μ inside and pieces at least μ long. §3 uses nothing else of the rough
+labelling, apart from conditions 4 and 5 and the count of blocks of a tree of height H. **So T has an α-labelling.** ∎
+
+In the field's idiom: *trees of maximum degree 3 obtained by joining long lobsters three at a time admit α-labelings when,
+at each junction, the two branches have sizes B, S with B − S ≥ 6W, B ≤ 2S − 10W (and B ≤ 1.5S − 6W if the smaller is a
+single lobster).* Method as in §4 (Kotzig 1973, Lemma 5). **Machine-only:** Statement D, as in §5; nothing new.
+
+## 8. Reader B's check of Theorem 2: passed
+
+[`check2.py`](check_long_arms_8_B/check2.py) builds, at every junction, the row that 7.2 **names**, re-checks the rough
+labelling from scratch (halfway, (a)–(d)) and then does the end places of §3. It uses only reader B's own code of §6; no
+program of the pages or the referee. `sh check_long_arms_8_B/run2.sh rough` (or `control`, `real1`, `real2`; a few minutes
+each).
+
+| what | size | result |
+|---|---|---|
+| exact numbers at the theorem's sizes, heights 1–6, conditions often at their limits | 480 trees; 50,576 places built at junctions | every named row works; no end place outside what D allows |
+| whole trees, height 1, tested from the definition | 24 trees, up to 60,780 nodes | all right |
+| whole tree, height 2 | 1 tree, 240,357 nodes | right |
+| **control:** equal branches | 40 trees | 1,495 of 7,975 places have none of the four rows; in all 40 trees |
+| **control:** B − S = 2W | 40 trees | 448 places with no row; in all 40 trees |
+| **control:** ratio 2.5 | 40 trees | 1,046 places with no row; in all 40 trees |
+| **control:** colour counts ignored in the joining edges | 4 trees | 3 wrong, 1 right by chance (the colours nearly balance) |
+
+**Limits.** The whole trees are far smaller than the theorem asks: conditions 1 and 4 are relaxed (ends about 25 W or
+more, parent stretches from about 800 nodes at height 1 and 400 at height 2), with conditions 2 and 3 kept (3 up to the
+few nodes the words overshoot); each finished labelling is tested, so the relaxation cannot pass a wrong one. Pieces are
+labelled by `lib.h` as in §6. No whole tree of height 3 or more.
