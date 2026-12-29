@@ -6953,11 +6953,19 @@ the hole at the middle, which kept equal branches apart, is gone.
 
 ![an end stretch in three pieces, root on top at the middle](figures/long_arms12_three.png)
 
+**The top node (Proved, computer-assisted; 29 Dec 2026).** Three branches as in the first theorem, each of height at most H and at
+least one of them a junction, may be joined at one new node, **whatever their relative sizes**, and no short stretch is needed there:
+the tree has an α-labelling, if condition 4 is read with 2^(H+1) for 2^H (ℓ and the longest parent stretch are then taken over all
+three branches). The new node has no length, so nothing in the three branches has to move. The size conditions cannot simply be
+dropped: three legs of 2 nodes at one node (7 nodes) have no α-labelling.
+
+![the top junction](figures/what_stops_top.png)
+
 **Size.** The trees are very large: for H = 3 and e = 5 the parent stretches have at least 22,400 nodes and the end stretches
 about 10^11 in the first theorem. In the second and third the smallest trees still grow with H, more slowly. A tree of
 height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the proof's rule and tested from the definition.
 
-**Open.** A top junction with three large branches (here one of its three stretches is short; for a single junction see 43.9). Without the 8^H: a
+**Open.** The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
 nearly equal junction directly over another nearly equal one, and B − S between S/4 and the range of the second theorem. Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
@@ -6972,7 +6980,10 @@ only at smaller sizes than the theorem asks (heights 1 and 2, to 474,742 nodes).
 first written in [`LONG_ARMS_10.md`](src/lobster/LONG_ARMS_10.md), referee's Verdict 3. The third:
 [`long_arms_12_B_29dec.md`](notes/proofs/long_arms_12_B_29dec.md) (reader B; own check passed), first written in
 [`LONG_ARMS_12.md`](src/lobster/LONG_ARMS_12.md), referee [`long_arms_12_A.md`](tools/meet/referee/long_arms_12_A.md); `sh notes/proofs/check_long_arms_12_B/run.sh`
-(20 minutes; `run.sh big` for the large tree, 10 minutes and 1 GB), rows 420, 422, 428. Commands for the first two:
+(20 minutes; `run.sh big` for the large tree, 10 minutes and 1 GB), rows 420, 422, 428. The top node:
+[`top_junction_B_29dec.md`](notes/proofs/top_junction_B_29dec.md) (reader B; own check passed, whole trees to 385,309 nodes, below the
+theorem's sizes), first written in [`WHAT_STOPS.md`](src/lobster/WHAT_STOPS.md) §1, referee
+[`what_stops_A.md`](tools/meet/referee/what_stops_A.md); `sh notes/proofs/check_top_junction_B/run.sh`; rows 423, 424, 429. Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
 ## 44. Graceful trees obtained by joining at a chosen node

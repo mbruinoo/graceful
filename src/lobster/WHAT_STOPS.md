@@ -7,7 +7,7 @@ nodes above the junction), though the junction itself has almost every place. (3
 part: without "no long run of bare node, leg of 2, bare node, leg of 2" the statement is **false** at sizes as large as
 we like. The others are limits of the method, as far as the evidence goes.
 
-**Status:** (1) an argument; referee A: stands, with the two repairs entered in §1; computer-assisted through Statement D like §43.10; (2) the census is an
+**Status:** (1) **Proved** (README §43.10, the top node; cite [reader B's file](../../notes/proofs/top_junction_B_29dec.md)); computer-assisted through Statement D like §43.10; (2) the census is an
 **Observation** (complete, to 18 nodes); the bound 2^(k+2) is argued below; (3) the counterexample is argued below (the
 count is the balance rule, README §41; mod 2 it is Brinkmann et al. 2012, **Classical**).
 

@@ -4,7 +4,8 @@
 [α-labelling](../../GLOSSARY.md#alpha-labelling), so it is graceful, **however the sizes of the three compare**.
 The one thing asked at u is a length w (below) that every end stretch dwarfs.
 
-**Reader B's check: passed** (29 Dec 2026). Computer-assisted through Statement D only. No status is set here.
+**Reader B's check: passed** (29 Dec 2026). Computer-assisted through Statement D only. **Status: Proved**
+(README §43.10, the top node; set by the helm, 29 Dec 2026).
 
 What is new is the case where **at least one of the three is a junction**. Three single stretches are already covered,
 from far smaller sizes, by §43.9 (§4).
