@@ -5,6 +5,30 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## Sent to the acting helm, 29 Dec 03:20 UTC (row 377)
+* **Long arms 2:** three long arms at one node, any lengths (argument, not refereed); referee asked.
+
+## Sent to the acting helm, 29 Dec 03:05 UTC (row 376)
+* **Long arms:** argument (not refereed) for arms of any length grafted, to any depth; referee not launched, asked the helm.
+
+## Sent to the acting helm, 29 Dec 02:55 UTC (row 375)
+* **Full fork:** all 11 letters close (Observation); rerun matches; referee A running.
+
+## Sent to the acting helm, 29 Dec 02:35 UTC (row 374)
+* **Lean, three steps:** 43.7 stated about trees, builds, no sorry.
+
+## Sent to the acting helm, 29 Dec 02:15 UTC (row 372)
+* **Three steps:** referee A stands, reader B passed, committed table of 11,610 lines; status is the helm's.
+
+## Sent to the acting helm, 29 Dec 01:40 UTC (row 370)
+* **Three steps:** ten of eleven letters close (Observation), rerun matches; fork open; referee A running.
+
+## Sent to the acting helm, 29 Dec 01:25 UTC (row 369)
+* **Lean, trees:** 43.6 stated about trees, Lemma 2 in Lean, builds, no sorry.
+
+## Sent to the acting helm, 29 Dec 01:10 UTC (row 368)
+* **Lean 43.6:** builds, no sorry, two native_decide; Lemma 2 not in Lean.
+
 ## Sent to the acting helm, 29 Dec (row 367)
 * **More letters:** 0123abcde closes (Observation), all 15 open; no counterexample. Launched: last six letters, Lean.
 

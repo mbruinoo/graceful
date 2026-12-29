@@ -16,3 +16,21 @@ roots = ["GTCStatement", "Nest", "LegsFirst", "Graceful.Defs", "Graceful.Bridge"
 [[lean_lib]]
 name = "Core"
 roots = ["Stack", "LeafInsert"]
+
+[[lean_lib]]
+name = "Lobster4"
+roots = ["Lobster4.Defs", "Lobster4.Join", "Lobster4.Check", "Lobster4.Walk", "Lobster4.Gen", "Lobster4.Parity", "Lobster4.Search", "Lobster4.Exceptions", "Lobster4.Labelled", "Lobster4.Run"]
+precompileModules = true
+
+[[lean_lib]]
+name = "Lobster4Theorem"
+roots = ["Lobster4.Cert", "Lobster4.Theorem", "Lobster4.Graph", "Lobster4.Class", "Lobster4.ExceptionIsos", "Lobster4.Final"]
+
+[[lean_lib]]
+name = "ThreeSteps"
+roots = ["ThreeSteps.Defs", "ThreeSteps.Join", "ThreeSteps.Check", "ThreeSteps.Walk", "ThreeSteps.Search", "ThreeSteps.Gen", "ThreeSteps.Parity", "ThreeSteps.Exceptions", "ThreeSteps.Run"]
+precompileModules = true
+
+[[lean_lib]]
+name = "ThreeStepsTheorem"
+roots = ["ThreeSteps.Cert", "ThreeSteps.Theorem", "ThreeSteps.Graph", "ThreeSteps.Class", "ThreeSteps.Final"]
