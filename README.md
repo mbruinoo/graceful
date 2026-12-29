@@ -6852,6 +6852,13 @@ within no fixed distance of a path. The labelling is written down by a rule, wit
 that skips a piece. Trees with α-labellings and many long arms are known when the arms match in size (Barrientos and Minion 2016;
 Barrientos 2025); here the lengths are free.
 
+**The ends need no heavy stretch (Proved, computer-assisted; 29 Dec 2026).** An *end junction* has two stretches (its arms) that
+run to free ends. End junctions may be exempt from the choice above, and nothing is then asked of their arms beyond the 75 nodes
+and the mixing asked of every stretch, provided that (i) where the third stretch of an exempt junction is chosen by the junction
+at its other end, it has at least 100 nodes more than the branch chosen there, and (ii) if two or more are exempt, some free end
+of the tree lies neither on their arms nor in a chosen branch. Example: one junction with three equal arms of 75 nodes.
+Theorem D of [`long_arms_short_B_29dec.md`](notes/proofs/long_arms_short_B_29dec.md).
+
 **Open.** Many balanced junctions, where no stretch outweighs either other branch by 22 (see 43.9 and 43.10); short
 stretches; stretches that are not mixed; bare paths.
 
@@ -6873,6 +6880,18 @@ asks less, and "mixed" are in the proof file, §0 and §1.)
 ![one join with a real labelling](figures/long_arms_graft.png)
 
 ![the two orders in which three arms are stacked](figures/long_arms2_orders.png)
+
+**Shorter arms (Proved, computer-assisted; 29 Dec 2026).** It is enough that, with no three bare spine nodes in a row, one arm
+is a mixed stretch of at least 26 nodes *after its first 6 spine nodes* (so 34 nodes can do), and the other two are mixed
+stretches of at least 26 nodes. Here *mixed* only means: apart from the first three and the last three spine nodes, they do not
+all carry a leaf or a branch with two leaves, and are not in turn bare and with a leg of 2 nodes. The three lengths are again not
+compared. Theorem A of [`long_arms_short_B_29dec.md`](notes/proofs/long_arms_short_B_29dec.md) (reader B; own check passed);
+first written in [`LONG_ARMS_SHORT.md`](src/lobster/LONG_ARMS_SHORT.md) and
+[`LONG_ARMS_4_ENDS.md`](src/lobster/LONG_ARMS_4_ENDS.md); referees
+[`long_arms_short_A.md`](tools/meet/referee/long_arms_short_A.md) and
+[`long_arms_short_B_A.md`](tools/meet/referee/long_arms_short_B_A.md) (the statements as they now stand). By hand: everything
+except Statement D and a table of 210 starts. One command: `sh notes/proofs/check_long_arms_short_B/run.sh` (about 10 minutes).
+Ledger rows 421, 425.
 
 **Arms on arms, to any depth.** The proof gives rules that build further: such trees can be used as arms again, under conditions
 on node counts written in the proof file; and any tree with a graceful labelling that puts 0 on a node can be hung on at that

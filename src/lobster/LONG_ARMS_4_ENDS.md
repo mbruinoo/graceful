@@ -6,7 +6,7 @@ another of its branches. An **end junction**, with two arms running to the ends 
 and there must still be a spine end left to start from. **One such junction is always allowed**; several are allowed when
 that spine end exists. The tree then has an [α-labelling](../../GLOSSARY.md#alpha-labelling), so it is graceful.
 
-**Status: an argument** (29 Dec 2026), not refereed. It rests on Statement D (README §43.4, **Proved**,
+**Status: Proved** (29 Dec 2026), in the sharper form of [reader B's file](../../notes/proofs/long_arms_short_B_29dec.md), which is the text to cite. It rests on Statement D (README §43.4, **Proved**,
 computer-assisted) and on §2 to §5 of the Theorem 4 proof (README §43.8, **Proved**).
 
 ![an end junction, and the two block orders](../../figures/long_arms4_ends.png)

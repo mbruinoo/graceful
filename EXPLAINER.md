@@ -1,7 +1,6 @@
 # The Graceful Tree Conjecture, in moving pictures
 
-*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; pictures 3, 4, 6 and 8 are
-stills for now and will move soon.*
+*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; the pictures move.*
 
 **In one line:** a number puzzle about trees has been open since 1967. It is easy for small trees, and nobody knows a rule for all of them. This
 notebook draws the puzzle on a line, cuts trees into pieces, and shows how to put labelled pieces back together for larger and larger kinds of trees.
@@ -32,23 +31,25 @@ With 5 nodes there are 3 trees, and you can solve them all on a napkin. Then the
 |---|---|---|---|---|---|---|
 | different trees | 3 | 23 | 106 | 7,741 | 823,065 | 2,262,366,343,746 |
 
-<p align="center"><img src="figures/eight.gif" width="420" alt="Three numberings of one tree of eight nodes; one of them repeats a difference"></p>
+<p align="center"><img src="figures/explain/03_hard.gif" width="760" alt="All trees on 5 to 8 nodes, then the counts for 10, 20 and 35 nodes; then a numbered tree of 7 nodes gets one more leaf, and most of its numbers have to change"></p>
 
 Computers have checked every tree up to 35 nodes ([Fang, 2010](https://arxiv.org/abs/1003.3045)). No amount of checking settles *all* trees, and a solution
-for one tree does not tell you what to do with the next: add one leaf in the wrong place and every number may have to change. A proof needs a **rule**.
+for one tree does not tell you what to do with the next: in the picture, one new leaf forces at least 5 of the 7 old numbers to change. A proof needs a **rule**.
 
 ## 4. A kind of tree that has a rule: caterpillars
 
 A **caterpillar** is a path, called the spine, with leaves hanging straight off it. For these there is a rule: walk along the spine and hand out numbers
 alternately from the bottom and the top. The arcs nest, longest outside, and it works at every size (Rosa, 1967).
 
-<p align="center"><img src="figures/gloss_spine_caterpillar.png" width="560" alt="A caterpillar: a path with leaves on it"></p>
+<p align="center"><img src="figures/explain/04_caterpillar.gif" width="760" alt="Numbers are handed out along a caterpillar from the bottom and the top, and the arcs appear on the line, longest first; then the same on a longer one"></p>
 
 ## 5. The next step: lobsters
 
 A **lobster** is a caterpillar with one more step: every node is at most 2 edges from the spine. The easy rule stops working here. In 1979 Jean-Claude Bermond
 [conjectured that all lobsters are graceful](https://mathworld.wolfram.com/BermondsLobsterConjecture.html), and that is still open in general. (The name "caterpillar" was
 [suggested by Arthur Hobbs](https://en.wikipedia.org/wiki/Caterpillar_tree). We have not found who first said "lobster".)
+
+<p align="center"><img src="figures/explain/05_lobster.gif" width="760" alt="A path grows leaves and becomes a caterpillar, then a lobster; the caterpillar rule repeats a difference on a tree of 7 nodes, and other numbers work"></p>
 
 <p align="center"><img src="figures/lobsters_who_proved_what.gif" width="760" alt="One lobster, coloured by who showed which part to be graceful"></p>
 
@@ -63,6 +64,8 @@ Four colours are enough for any map, so that neighbours always differ. That was 
 [Appel and Haken](https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/) did it with nearly two thousand patches and a computer; later work cut the list to
 [633](https://thomas.math.gatech.edu/FC/fourcolor.html). Infinitely many maps became a finite list.
 
+<p align="center"><img src="figures/explain/06_maps.gif" width="760" alt="A map coloured with four colours; the plan of the proof, with one true patch from the list (the Birkhoff diamond); and the easy case, a country with three neighbours taken out and put back"></p>
+
 ## 7. What we do that is similar, and what is missing
 
 **Similar.** We also turn endlessly many trees into a finite list that a computer can check. Cut a long tree into pieces. If the table of pieces is rich enough,
@@ -71,13 +74,15 @@ every longer tree is built from pieces already in it.
 **Missing.** The four-colour proof has both halves: patches that can be cut out, *and* a proof that no map avoids them. For trees we have the first half for many
 pieces. **We do not have the second half**: a proof that every tree contains one of our pieces. So the conjecture is open, and nothing here proves it.
 
+<p align="center"><img src="figures/explain/07_same_plan.gif" width="760" alt="Two columns, maps and trees: maps have both halves of the plan; trees have the first half in part and the second is missing"></p>
+
 ## 8. The move that makes it work: cut, label, stack
 
 Label each piece by itself, in a slightly stronger way: there is one gap on the line with *every* arc above it. (The literature calls this an
 [α-labelling](GLOSSARY.md#alpha-labelling).) Then one labelled piece fits inside the gap of the next, and each cut edge gets exactly the length that is still free. The joining
 rule is Kotzig's (1973). What we add is control over *where the ends of a piece land*, which is what lets pieces meet.
 
-<p align="center"><img src="figures/lobster_middle_stack.png" width="640" alt="A lobster of 20 nodes in four coloured pieces, stacked inside one another on the line"></p>
+<p align="center"><img src="figures/explain/08_stack.gif" width="760" alt="A lobster of 20 nodes is cut into four pieces; each is labelled on its own small line, the pieces slide inside one another, and the three cut edges take the lengths 6, 11 and 13; at the end the tree rises out of the arcs"></p>
 
 ## 9. What this notebook has shown
 
@@ -88,7 +93,7 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 |---|---|---|
 | Lobsters | all of them, except five small trees and one family that cannot have this labelling | [README 43.3](README.md) |
 | One step past lobsters | every node within 3 edges of the spine; the same five small trees and the family type are the only exceptions | [README 43.7](README.md) |
-| Three long arms | three long lobster arms at one node, whatever their lengths | [README 43.9](README.md) |
+| Three long arms | three lobster arms at one node, whatever their lengths; about 30 nodes per arm can be enough | [README 43.9](README.md) |
 | Spines that branch, one heavy side | any number of forks, if each fork has one stretch that outweighs a neighbouring side | [README 43.8](README.md) |
 | Spines that branch, balanced | see picture 10 | [README 43.10](README.md) |
 
@@ -101,10 +106,12 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size, the stretch leading into each fork
 is much shorter than the ones after it, and all the stretches are long and well mixed, the tree is graceful. **Proved.**
 
-<p align="center"><img src="figures/long_arms6_rule.png" width="640" alt="The rule that joins two branches at a fork, and the four choices that cover every position"></p>
+<p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap beside one root opens, a short stretch and a fork slide in, the other branch goes on the end, and the new root has room beside it too; then the same move twice more, giving a tree of forks"></p>
 
-**Why we like it:** one rule repeats itself. If a branch can have its root on top of the stack with room above it, then so can the bigger branch made from two of them. That is
-how a proof for *all* trees would have to go.
+Each bar is a whole branch, already labelled. Its **root** is the node where it will be attached. (The short stretch is drawn longer than it really is.)
+
+**Why we like it:** one rule repeats itself. If a branch has room beside its root, two such branches can be joined at a fork, and the bigger branch *again* has
+room beside its root. A property that survives every step like this is what a proof for *all* trees would need.
 
 **What is not nice yet:** the trees it covers are enormous (with three levels of forks, tens of millions of nodes at best), and the stretches have to be long. Real trees are full
 of short twigs.
