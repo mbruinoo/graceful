@@ -19,5 +19,9 @@ roots = ["Stack", "LeafInsert"]
 
 [[lean_lib]]
 name = "Lobster4"
-roots = ["Lobster4.Defs", "Lobster4.Join"]
+roots = ["Lobster4.Defs", "Lobster4.Join", "Lobster4.Check", "Lobster4.Walk", "Lobster4.Gen", "Lobster4.Parity"]
 precompileModules = true
+
+[[lean_exe]]
+name = "lobster4run"
+root = "Lobster4.Main"
