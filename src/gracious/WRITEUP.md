@@ -1,5 +1,32 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+## Round 5: what holds for every k (30 Dec)
+
+**New cases.** **k = 7 also passes both halves** (unrefereed, computer only): `cert_k7.jsonl.gz`, 1943 pieces of at most 42 edges; [check/check_a.py](check/check_a.py): no bad line;
+[check/centroid.py](check/README.md) (`CERT=../cert_k7.jsonl.gz python3 centroid.py 7`, about 13 minutes) and `small.py 7 12`, together (round 4 says why both are needed; for k = 7 the second must reach 12 edges): every tree with at least 7 edges has a listed piece. The trees with at most 6 edges are covered by the
+paper's computer check of gracious labellings. So "every tree is 7-gracious" goes to the referee beside k = 6.
+
+**What the lists show for k = 2 to 7** (Observation).
+* **The trees with no piece are exactly those with fewer than k edges** (checked by the second program for k = 3 to 7; k = 2 likewise): a tree with fewer than k edges cannot lose a piece at all, and every other tree can.
+* **The largest piece that had to be listed has (k−1)·k edges**: k = 2 to 6 by dropping longer lines from the certificates and rerunning the second program (with the next size down, k = 3 to 6, trees of every large
+  size survive); k = 7: the first program does not finish with 35 and does with 42. This is about these lists, not a lower bound.
+* Why partial copies do not help, in one case: among many copies of a star with k−2 leaves at one node, every node of a star, centre or leaf, counts the same mod k in "sum of edge lengths minus sum of node numbers",
+  so a mixed piece (whole stars plus single leaves from elsewhere) forces an equation on the numbers already on the cut nodes. k whole stars have k(k−1) edges.
+
+**Pieces of 2k edges at one node, for all k: not proved, no counterexample.** [hunt2k.py](hunt2k.py) (swap search, `hunt2k.cpp`): 9,554 rooted trees with 2k edges, k = 8 to 40 (two, three, four and five stars;
+spiders with equal legs; random trees): all labelled. With the exhaustive k = 3 to 7 this is evidence only. A proof would have to label every tree of 2k edges mod k; a piece of k edges can fail, so it does not
+follow from two halves.
+
+**A tool that is proved for all k** (from Hall 1952 and Erdős–Ginzburg–Ziv 1961, both Classical). Take k leaves whose neighbours all have one colour, at any number of nodes. They go back if and only if their
+neighbours' numbers add to 0 mod k: we need each number once on the leaves and each length once, which is Hall's theorem that a sequence of zero sum in Z_k is a difference of two permutations. For 2k such leaves
+the same condition is enough: by Erdős–Ginzburg–Ziv some k of the 2k neighbour numbers add to 0, and then so do the other k. It does not remove the condition, so it does not by itself give a cut.
+
+**Where "all k" breaks.** The method is a step ("a tree with at least k edges has a piece") plus a base ("trees with fewer than k edges are k-gracious"). For k more than twice the number of edges, k-gracious is
+gracious (the paper's Proposition 1), so the base for all k is the gracious conjecture itself. The step never touches it. The base is known to 20 edges, so only the step is missing for k up to 21; the piece size
+(k−1)·k, if it persists, is what makes each new k expensive.
+
+---
+
 ## Round 4: certificate and second program (30 Dec). **Both halves pass for k = 6. Unrefereed: not yet Proved.**
 
 **Statement to be refereed.** Every tree is 6-gracious. (Grannell, Griggs and Holroyd, 2001, proved k = 2, 3, 4, 5 by detaching pieces and re-attaching them; the method here is theirs, with the list found by
@@ -8,14 +35,16 @@ program.) We have not found k = 6 in what we searched.
 | half | what is checked | by | outcome |
 |---|---|---|---|
 | (A) | every labelling in `cert_k6.jsonl.gz` (2301 pieces, format in [CERTIFICATE.md](CERTIFICATE.md)) | [check/check_a.py](check/check_a.py) | no bad line |
-| (B) | every tree with at least 6 edges contains a listed piece | [check/centroid.py](check/README.md) | passes |
+| (B) | every tree with at least 6 edges contains a listed piece | [check/centroid.py](check/centroid.py) and [check/small.py](check/small.py) `6 M` with M ≥ 10, **together** | both pass |
 | base | the trees with at most 5 edges are graceful with the two-colour rule | [check](check/README.md) | labelled |
 
 The second program was written by a separate AI agent from the format description only; it did not read the search programs. Both halves are computer-only.
 
 * **This replaces Round 3's "open" part.** The second program looks for pieces in every direction, including the side towards the root, and there no tree from 6 edges up is left. So the check of trees up to 20 edges
-  in the paper is not used. (This program's own count: among trees with 21 to 345 edges, centroid-rooted, one had no piece *away from the root*, five stars of four leaves joined at a node, and it has a
-  gracious labelling: [survivor.txt](survivor.txt).)
+  in the paper is not used.
+* **Why half (B) needs two programs.** `centroid.py` settles every large size, but for pieces that point towards the centroid it tests only one tree of each size. For k = 6 the sizes with a centroid-rooted tree free of
+  pieces pointing away are 1 to 5, 7, 9 and 10 edges; at 7, 9 and 10 the one tree tested says nothing about the others of that size. `small.py 6 M` with M ≥ 10 tries every tree of those sizes (at M = 12: 2,288 trees,
+  and the only ones without a listed piece have at most 5 edges).
 * **A flaw the second program found.** Some certificate lines listed two cuts at one node as cuts at two nodes. The pieces were right but the list, read as written, did not cover spiders for k = 5. `close3.py` now writes
   them as one cut; all certificates were rewritten and rechecked.
 * **For the referee:** the definitions and the put-back step in CERTIFICATE.md (above all the repair), and the argument in `check/` that covers trees of every size.

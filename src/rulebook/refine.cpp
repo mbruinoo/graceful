@@ -1,4 +1,4 @@
-// refine.cpp: start from the plain depth-3 note and add one fact to a description only where the game is lost.
+// refine.cpp: start from a base note (BASE="depth flags") and add one fact to a description only where the game is lost.
 // A split is (description, fact); it stays for all larger sizes (more knowledge never turns a win into a loss).
 // Usage: [BLOCKS="2 3 2"] ./refine nmin nmax [seconds per size]
 #include <bits/stdc++.h>
@@ -17,12 +17,18 @@ static int desc(int t,int d,int fl){auto k_=make_tuple(t,d,fl,0);auto it=memoF.f
  int e=t,len=0;if(fl&1)while(R[e].ch.size()==1){e=R[e].ch[0];len++;}
  vector<int>k{d,fl,R[t].size,len,(fl&2)?kind(t):0};if(d>1){vector<int>c;for(int x:R[e].ch)c.push_back(desc(x,d-1,fl));sort(c.begin(),c.end());k.insert(k.end(),c.begin(),c.end());}
  return memoF[k_]=id(k);}
-static const int NF=6;static const char*FN[NF]={"stem","name","stem+name","one level deeper","deeper+stem+name","whole shape"};
-static int fact(int t,int f,int d){switch(f){case 0:return desc(t,d,1);case 1:return desc(t,d,2);case 2:return desc(t,d,3);case 3:return desc(t,d+1,0);case 4:return desc(t,d+1,3);default:return id({-7,t});}}
+// base note: env BASE="depth flags" (flags 1 stems, 2 branch names); default "3 0"
+static int BD=3,BF=0;
+static int leaves(int t){if(R[t].ch.empty())return 1;int z=0;for(int c:R[t].ch)z+=leaves(c);return z;}
+static int hgt(int t){int h=0;for(int c:R[t].ch)h=max(h,1+hgt(c));return h;}
+static const int NF=5;static const char*FN[NF]={"leaves in the branch","height","children's child counts","one level deeper","whole shape"};
+static int fact(int t,int f,int d){switch(f){case 0:return id({-10,leaves(t)});case 1:return id({-11,hgt(t)});
+ case 2:{int e=t;if(BF&1)while(R[e].ch.size()==1)e=R[e].ch[0];vector<int>v{-12};for(int c:R[e].ch)v.push_back(R[c].ch.size());sort(v.begin()+1,v.end());return id(v);}
+ case 3:return desc(t,d+1,BF);default:return id({-7,t});}}
 typedef map<int,int> Splits; // key -> fact
-static int key(int t,const Splits&S){int k=desc(t,3,0);for(auto it=S.find(k);it!=S.end();it=S.find(k))k=id({-1,k,fact(t,it->second,3)});return k;}
-static int rootkey(const vector<int>&ch,const Splits&S){vector<int>v{-2};for(int c:ch)v.push_back(desc(c,2,0));sort(v.begin()+1,v.end());int k=id(v);
- for(auto it=S.find(k);it!=S.end();it=S.find(k)){vector<int>w;for(int c:ch)w.push_back(fact(c,it->second,2));sort(w.begin(),w.end());w.insert(w.begin(),{-3,k});k=id(w);}return k;}
+static int key(int t,const Splits&S){int k=desc(t,BD,BF);for(auto it=S.find(k);it!=S.end();it=S.find(k))k=id({-1,k,fact(t,it->second,BD)});return k;}
+static int rootkey(const vector<int>&ch,const Splits&S){vector<int>v{-2};for(int c:ch)v.push_back(desc(c,BD-1,BF));sort(v.begin()+1,v.end());int k=id(v);
+ for(auto it=S.find(k);it!=S.end();it=S.find(k)){vector<int>w;for(int c:ch)w.push_back(fact(c,it->second,BD-1));sort(w.begin(),w.end());w.insert(w.begin(),{-3,k});k=id(w);}return k;}
 static inline int runs(u x){return __builtin_popcount(x&~(x<<1));}
 static inline u64 mix(u64 x){x+=0x9e3779b97f4a7c15ULL;x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
 static int BL=99,BN=99,BW=99,n;static map<int,long>hist;static bool HIST=false;
@@ -58,6 +64,7 @@ static bool winsStart(const vector<int>&which,const Splits&S,Game&G){ // which: 
  map<int,set<vector<int>>>sub;for(int i:which)sub[rootkey(roots[i],S)].insert(roots[i]);for(auto&x:sub)if(!G.start(x.second))return false;return true;}
 static string shape(int t){string s="(";for(int c:R[t].ch)s+=shape(c);return s+")";}
 int main(int ac,char**av){if(getenv("BLOCKS"))sscanf(getenv("BLOCKS"),"%d %d %d",&BL,&BN,&BW);int nmin=atoi(av[1]),nmax=atoi(av[2]);double limit=ac>3?atof(av[3]):1e9;
+ if(getenv("BASE"))sscanf(getenv("BASE"),"%d %d",&BD,&BF);
  Splits S;
  for(n=nmin;n<=nmax;n++){time_t t0=time(0);genTo(max(1,n/2));roots.clear();
   {vector<int>cur;function<void(int,int)>rec=[&](int left,int maxid){if(!left){roots.push_back(cur);return;}for(int sz=1;sz<=min(left,n/2);sz++)for(int t:bySize[sz]){if(t>maxid)continue;cur.push_back(t);rec(left-sz,t);cur.pop_back();}};rec(n-1,INT_MAX);}
@@ -75,9 +82,9 @@ int main(int ac,char**av){if(getenv("BLOCKS"))sscanf(getenv("BLOCKS"),"%d %d %d"
      set<int>seen;vector<int>stack_;for(int i:which)for(int c:roots[i])stack_.push_back(c);
      while(!stack_.empty()){int t=stack_.back();stack_.pop_back();if(seen.count(t))continue;seen.insert(t);
        for(int c:R[t].ch)stack_.push_back(c);}
-     map<int,pair<set<int>,int>>parts;for(int t:seen)if(R[t].size>1){int k=key(t,T);parts[k].first.insert(fact(t,f,3));parts[k].second=R[t].size;}
+     map<int,pair<set<int>,int>>parts;for(int t:seen)if(R[t].size>1){int k=key(t,T);parts[k].first.insert(fact(t,f,BD));parts[k].second=R[t].size;}
      for(auto&p:parts)if(p.second.first.size()>1&&!T.count(p.first)){T[p.first]=f;newk.push_back(p.first);sizeOf[p.first]=p.second.second;}
-     {set<vector<int>>a;map<int,set<int>>rp;for(int i:which){vector<int>w;for(int c:roots[i])w.push_back(fact(c,f,2));sort(w.begin(),w.end());w.insert(w.begin(),-4);rp[rootkey(roots[i],T)].insert(id(w));}
+     {set<vector<int>>a;map<int,set<int>>rp;for(int i:which){vector<int>w;for(int c:roots[i])w.push_back(fact(c,f,BD-1));sort(w.begin(),w.end());w.insert(w.begin(),-4);rp[rootkey(roots[i],T)].insert(id(w));}
       for(auto&p:rp)if(p.second.size()>1&&!T.count(p.first)){T[p.first]=f;newk.push_back(p.first);sizeOf[p.first]=n;}}
      break;}
     Game G(T);if(!winsStart(which,T,G))continue;
