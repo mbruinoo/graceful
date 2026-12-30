@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 10:20 UTC (constant slack, second reader)
+
+* Passed, for differences and sums in every group of the kind asked about. The second reader shortened one half with a new small device that nobody else has read yet. The helm decides what reads it next.
+
 ## 30 Dec 09:58 UTC (each number a fixed number of times)
 
 * A first version says bounded-branching trees are k-gracious once they are a fixed multiple of k in size, with no conditions on leaves. That would be a big step. Unrefereed; a referee is on it.
