@@ -148,6 +148,12 @@ of short twigs.
 
 ![a tree, the orange piece put back, and the same tree on a line](figures/gracious6_B.png)
 
+**And for a clock of *any* size,** large trees work (as long as no node has as many leaves as the clock has hours; such trees can be trimmed first). **Proved.** Number the tree at random, as if rolling dice: on a big tree every hour comes up nearly equally often. Then change only a few nodes that are far apart, until the counts are exactly even.
+
+![random numbers on a 21-node tree, then five nodes changed](figures/clock_step.png)
+
+This is not the puzzle itself: there the "clock" would need more hours than twice the number of edges, and each number is used only once.
+
 ## 11. What we are trying now: a game
 
 *Started 30 December 2026. An idea being tested, not a result.*

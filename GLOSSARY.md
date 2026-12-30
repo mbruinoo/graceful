@@ -1675,6 +1675,8 @@ In the picture the first cut is the red star (nodes 8, 6, 7) and its joint is no
 
 A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).
 
+In replies: "the tree works on a clock with k hours". Every tree does for k = 2 to 5 (theirs), 6 and 7 ([README 45](README.md)); for every k, all large trees with fewer than k leaves at each node do ([README 46](README.md)).
+
 ![a piece that cannot be labelled mod 4 and one that can](figures/gracious_pieces.png)
 
 ## Step and break

@@ -7115,8 +7115,27 @@ Discrete Math. 231, 2001), who proved it modulo 2, 3, 4 and 5: detach a piece th
 
 * The lists have 109 pieces (k = 6) and 236 pieces (k = 7). That every tree with at least k edges contains one is a written argument for every size; two separate programs confirm that half
   (one with the first, longer lists of 2,301 and 1,943 pieces). **Machine-only:** the 519 and 1,148 labellings of these pieces, checked by more than one program.
-* **Modulo every k**, for large trees without k leaves at one node: [`STEP.md`](src/gracious/STEP.md), written argument with the referees, not yet Proved.
+* **Modulo every k**, for large trees: section 46.
 * For k more than twice the number of edges, k-gracious is gracious (their Proposition 1), so no fixed k gives the conjecture.
 
 Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, check in `notes/proofs/check_gracious6_B/`); first writer
 [`src/gracious/WRITEUP.md`](src/gracious/WRITEUP.md); referee [`gracious6_A.md`](tools/meet/referee/gracious6_A.md). Ledger rows 484, 489, 491, 494.
+
+## 46. For each k, "every tree is k-gracious" is a finite check
+
+![a 21-node tree on a clock of 4: random numbers, then five separate nodes changed](figures/clock_step.png)
+
+**Theorem (Proved; 30 Dec 2026).** Let k be any whole number. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is k-gracious (section 45).
+
+**Corollary.** A smallest tree that is not k-gracious has fewer than 10²⁴·k⁴ edges, so for each k the statement "every tree is k-gracious" is true for all trees as soon as it is true for finitely many.
+(If k leaves hang at one node, take them off, label the rest, and put them back with each remainder once.)
+
+* **Method:** number most of the tree at random; the counts come out nearly even. Keep a set of separate nodes free. The counts they can still reach form a lattice; one sum modulo k decides whether the wanted counts lie on it,
+  and that sum can always be met. A lattice local limit theorem then shows the wanted counts are reached. The proof is by hand; programs only check its steps at small sizes.
+* **Related work:** Grannell, Griggs and Holroyd 2001 (the question, k ≤ 5). For sums in place of differences (Hovey's k-cordial trees) the finite check is Hovey's own lemma, as quoted by Driscoll, Krop and Nguyen ([arXiv 1604.02105](https://arxiv.org/abs/1604.02105)).
+  Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280)) treat sums with k of the order of the tree and bounded degree.
+* **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the fourth root of that number.
+* The same theorem for sums, in any finite abelian group (section 9 of the proof file), has one reader so far: not Proved.
+
+Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
+[`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).

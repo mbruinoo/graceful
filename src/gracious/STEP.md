@@ -1,6 +1,6 @@
 # Large trees at random: k-gracious once the tree has about k⁴ edges
 
-**Status: written argument. The acting helm read an earlier, inexplicit version and found no gap; this explicit version is unread. No two referees: not Proved.** 30 Dec 2026.
+**Status: the k-gracious theorem is Proved** (30 Dec 2026): read [reader B's proof](../../notes/proofs/step_B_30dec.md), which replaces this first version. The version for sums has one reader.
 
 ![random numbers on a 21-node tree, then five separate nodes changed](../../figures/clock_step.png)
 
