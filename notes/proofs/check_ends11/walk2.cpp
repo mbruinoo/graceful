@@ -73,6 +73,7 @@ int main(int argc,char**argv){
     unordered_map<int,vector<St>>V;long nV=0,fails=0,nexact=0;vector<pair<St,char>>todo;
     auto covered=[&](const St&q){auto it=V.find(q.l1*16+q.l2);if(it==V.end())return false;for(auto&o:it->second)if((!o.r[0]||(o.l0==q.l0&&!(o.r[0]&~q.r[0])))&&!(o.r[1]&~q.r[1])&&!(o.r[2]&~q.r[2])&&!(o.r[3]&~q.r[3])&&o.n>=q.n)return true;return false;};
     auto offer=[&](vector<St>&cand,const vector<char>&ex){
+      if(dmiss>20)return; // a run with missed words is OPEN already
       for(size_t o=0;o<cand.size();o+=20000){vector<size_t>fr;for(size_t i=o;i<cand.size()&&i<o+20000;i++)if(!covered(cand[i]))fr.push_back(i);
         vector<char>acc(fr.size()),dp(fr.size());{atomic<size_t>nx{0};vector<thread>th;for(int t=0;t<TH;t++)th.emplace_back([&]{size_t i;while((i=nx++)<fr.size()){if(covered(cand[fr[i]])){acc[i]=2;continue;}bool deep=false;acc[i]=accepts(cand[fr[i]],&deep);dp[i]=deep;}});for(auto&x:th)x.join();}
         for(size_t i=0;i<fr.size();i++){const St&q=cand[fr[i]];if(covered(q))continue;
@@ -87,7 +88,7 @@ int main(int argc,char**argv){
     stable_sort(front.begin(),front.end(),[](const St&a,const St&b){auto c=[](const St&s){return __builtin_popcountll(s.r[0])+__builtin_popcountll(s.r[1])+__builtin_popcountll(s.r[2])+__builtin_popcountll(s.r[3]);};return c(a)<c(b);});
     size_t nfront=front.size();offer(front,vector<char>(front.size(),1));
     size_t head=0;time_t tl=time(0);long followed=0;
-    while(head<todo.size()&&!fails&&nV<20000000){size_t end=min(todo.size(),head+1000);vector<St>in;vector<char>fl;for(size_t i=head;i<end;i++){in.push_back(todo[i].first);fl.push_back(todo[i].second);}
+    while(head<todo.size()&&!fails&&dmiss<=20&&nV<20000000){size_t end=min(todo.size(),head+1000);vector<St>in;vector<char>fl;for(size_t i=head;i<end;i++){in.push_back(todo[i].first);fl.push_back(todo[i].second);}
       vector<St>out;expand(in,0,in.size(),out);vector<char>ex(out.size());for(size_t i=0;i<out.size();i++)ex[i]=fl[i/16];followed+=end-head;head=end;offer(out,ex);
       if(time(0)-tl>=30){tl=time(0);fprintf(stderr,"  (%d,%d) %lds followed %ld kept %ld waiting %zu\n",PQ.first,PQ.second,(long)(tl-t0),followed,nV,todo.size()-head);}}
     printf("walk2 pi=%d R=%d K0=%d pair (%d,%d): %s; frontier %zu kept %ld followed %ld notaccepted %ld exact %ld; shallow states not accepted %ld, their words labelled %ld missed %ld; badverify %ld; %lds\n",PI,R,K0,PQ.first,PQ.second,(!fails&&head>=todo.size()&&!dmiss&&!bad_verify)?"CLOSED":"OPEN",nfront,nV,followed,fails,nexact,shallow,direct,dmiss,(long)bad_verify,(long)(time(0)-t0));fflush(stdout);
