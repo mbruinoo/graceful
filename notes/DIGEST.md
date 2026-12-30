@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 02:40 UTC (rulebook, second round)
+
+* Longest first with any cut order: exceptions 2, 6, 21, 53 at 10 to 13 nodes; neither rules nor exceptions level off. Keeping length 1 (rule S) has no exception to 13. My rerun matches.
+
 ## 30 Dec 02:28 UTC (payback pieces)
 
 * k = 6 not closed (program too slow, no counterexample); controls k = 4, 5 not reproduced either. Pieces of 2k edges never failed where run.
