@@ -235,3 +235,14 @@ Comparison and what each hit contains: [`notes/literature_long_arms_29dec.md`](n
 | [arXiv:2603.05662](https://arxiv.org/abs/2603.05662) (2026) | near α-labellings of trees with no α-labelling | **passages** (§3.1–3.2, 30 Dec): the conjecture, checked to 20 nodes (its Remark 3.8); a prime-number construction of such trees |
 
 * Large trees, fixed number of remainders (searched 30 Dec 2026): [`notes/lit_large_trees_30dec.md`](notes/lit_large_trees_30dec.md).
+
+## The anonymous Lean repository on GL(n), 30 December 2026
+
+[constantterm/gln](https://github.com/constantterm/gln) (anonymous, Apache 2.0, first posted 29 Dec 2026; commit 9924a353 looked at here by key words and a few files, nothing compiled). Pointed out by the author. It states computer-checked
+proofs of Langlands reciprocity for GL(n) over number fields, the grand Riemann hypothesis and more, in about 18 million lines of Lean. Its status is for others to settle: a search summary (30 Dec) says outside checks are under way at MIT
+([page](https://math.mit.edu/~drew/gln/), not reachable from here).
+
+* **On trees and labellings: nothing found.** No file has the words graceful or cordial; the hits for trees are inside anabelian geometry.
+* **Nearest tool:** a mean-value bound of Halász type for character sums mod a prime, uniform in the prime (`GaussianModel/AllRanks/SmallDirections/Halasz.lean`). Our k-gracious theorem (README 46) uses character sums of the same kind, so
+  it is a possible way to lower the bound 10²⁴k⁴ for prime k. Not tried.
+* **Way of working:** see `notes/process_notes.md`, last section.
