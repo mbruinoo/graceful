@@ -29,7 +29,7 @@ Let k ≥ 2 be the number of elements of A, and put L = ln(32k⁴) and W = ⌈4�
 
 The Corollary has also been machine-checked in the Lean proof assistant, by a different argument with much larger sizes (`lean/Cordial/Small.lean`; restated in `lean/Cordial/SecondStatement.lean`); so has the statement that for each k all but finitely many trees are k-gracious (`lean/Cordial/Gracious.lean`).
 
-**Sizes for small k.** The size in Theorem 2 is of order k² ln k for every abelian group of order k, but its constant is large. A different finish, not given here, gives every tree with at least (2k + 2)K edges, K = max(5·10⁴k ln(32k²), 576gk ln(16gk²), 288k² ln(8k²)), which is of order k³ ln k and **smaller for every cyclic group of order below 1359**:
+**Sizes for small k.** The size in Theorem 2 is of order k² ln k for every abelian group of order k, but its constant is large. A different finish, not given here, gives every tree with at least (2k + 2)K edges, K = max(5·10⁴k ln(32k²), 576gk ln(16gk²), 288k² ln(8k²)), where g is the number of cyclic factors of A (A = Z_{d₁} × … × Z_{d_g} with all d_i ≥ 2, so g = 1 for cyclic A and g ≤ log₂ k). This K is of order k³ ln k and **smaller for every cyclic group of order below 1359**:
 
 | k (cyclic) | 2 | 4 | 8 | 1000 | 10000 |
 |---|---|---|---|---|---|
