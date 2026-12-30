@@ -149,6 +149,7 @@ These come from the author's opening brief; treat them as standing.
   sophomore with no background. Every few days, or when something bigger is Proved, the helm replaces the "newest result" section and its
   GIF, moves what is still worth telling into the table before it, and takes out GIFs that no longer earn their place (they stay in git).
   (Author, 29 Dec 2026.)
+* **Say "GIF"**, not "movie" or "film", for a moving picture. GIF stays the default (plays by itself on GitHub and in chat); MP4 is fine where a GIF would be large. (Author, 30 Dec 2026.)
 * **Reach for the best-known comparison, then say how ours differs.** When explaining, find the closest idea most people already know (map
   colouring for the plan, dominoes for a proof by induction). If it needs a caveat, make the caveat as familiar as the comparison, and work
   it out for the reader instead of leaving it to them ("trees stand where maps stood between 1879 and 1976"). (Author, 29 Dec 2026.)

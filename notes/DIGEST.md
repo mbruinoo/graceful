@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 02:58 UTC (compress)
+
+* Chosen labellings code to about 2 bits per tree above the minimum, flat from 7 to 14 nodes; no new rule found. Unrefereed: no graceful labelling has exactly one break.
+
 ## 30 Dec 02:40 UTC (rulebook, second round)
 
 * Longest first with any cut order: exceptions 2, 6, 21, 53 at 10 to 13 nodes; neither rules nor exceptions level off. Keeping length 1 (rule S) has no exception to 13. My rerun matches.
