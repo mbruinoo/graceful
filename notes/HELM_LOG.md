@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 02:51 UTC: Three odd ideas and the author's micro models run live in the helm session at the author's request; results in `notes/odd_ideas.md`. Best lead: longest unused edge, smallest branch first (1,212 of 1,301 trees at 13 nodes without undoing; the bred form 1,261).
 * 30 Dec, 02:39 UTC: Rulebook second round booked: longest first under S misses 2, 6, 21, 53 trees at 10 to 13 nodes, no families found. Score to beat for bred programs corrected from 857 to 1,248 of 1,301. Checker not woken for this: star slicing stays on the "length 1 or longest stays" attack until the board has entries.
 * 30 Dec, 02:41 UTC: Author asked what kept us from odd ideas. New page `notes/odd_ideas.md`: pilots of at most 15 minutes without a brief. Signed count: two simplest versions Fail. Next: breed programs (unit, when a slot is free), melt and freeze (pilot).
 * 30 Dec, 02:36 UTC: The author's idea: compress the labellings. Pilot by the helm to 10 nodes: chosen labellings 8.62 bits per tree, random 22.58, floor 6.73. Brief `2026-12-30_compress.md`, launch ordered (Sonnet).
