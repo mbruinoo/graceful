@@ -95,6 +95,28 @@ The depth 3 and 4 losers have the same shape, many leaves at the root and one st
 
 **From the bred-rule unit (leaf-by-leaf play, not cutting):** blocks of free numbers during successful plays average 1.6, 2.4, 3.2, 5.1 at 16, 30, 50, 100 nodes: small but not bounded in the sample ([`BRED_RULE.md`](../src/compress/BRED_RULE.md) §5).
 
+### The building game with a richer note (30 Dec; `src/rulebook/game.cpp`; block limits 2 lengths / 3 numbers / 2 waiting)
+
+All Observations, unrefereed. "Loses at n" is the first size with a description the player cannot win; "through n" means every
+description wins up to n and nothing larger was decided. Depth = how deep the note looks into a branch (see above).
+
+| the note | depth 2 | depth 3 |
+|---|---|---|
+| child sizes only (before) | loses at 11 | loses at 16 |
+| + a stem (run of one-child nodes) is one item, length known | loses at 14 | through 19 |
+| + a branch is named: path, star on a stem, caterpillar held by its spine end | loses at 18 | through 18 |
+
+* Loser at depth 2 with both (18 nodes): `(((())(())()()()())(())(())(())(()))`. Stems alone and names alone (depth 2: 14 and 12) are far
+  weaker than both together.
+* **The player names the start** (depth 2, both words). Always the middle of a longest path: loses at 17; always a node with most
+  neighbours: 15; always the end of a longest path: 14; the centroid (as before): 18. No fixed rule beats the centroid. One program.
+* **What the move depends on.** The player normally picks which waiting node to grow. Take that freedom away and the game is lost much
+  sooner (depth 2 / 3): only a largest branch 12 / 12; only a smallest 14 / 14; only the node whose number is nearest an end
+  14 / 14; farthest from an end 13 / 13. So the winning strategy does not come from a simple rule of which node to grow.
+* Second program (`game_check.py`, STEM, KIND, PICK): agrees on the description count at depth 2, 10 nodes (124, all win), stem-only
+  loss at 14, names-only 11 win / 12 lose, largest-only loss at 12. The 18-node loss, the "through 19" and the start rules are one
+  program.
+
 ## Endings of the building game: one waiting node (helm, 30 Dec 2026; one program, [`ending.cpp`](../src/rulebook/ending.cpp); Observation)
 
 **Question.** One numbered node still waits, with m hidden nodes below it. Is there a set of m free numbers and m unused lengths that finishes **every** branch with the same note (the branch being shown in full afterwards)? If not, that note cannot be safe with one waiting node.

@@ -1,6 +1,6 @@
 // labelling search for a detached piece; used by close3.py
 #include <cstring>
-extern "C" int solve(int k,int m,const int*par,const int*col,const int*fix,const int*twin,int ea,int eb){
+extern "C" int solve(int k,int m,const int*par,const int*col,const int*fix,const int*twin,int ea,int eb,int*out){
   int n=m-(ea>=0?1:0),p=n/k,N[16],E[16],lab[64];
   for(int i=0;i<k;i++)N[i]=E[i]=p; if(ea>=0){N[ea]++;E[eb]++;}
   // random value order with restarts; a run that ends inside its step limit is a complete answer
@@ -13,5 +13,5 @@ extern "C" int solve(int k,int m,const int*par,const int*col,const int*fix,const
       return 0;}} r{k,m,par,col,fix,twin,N,E,lab,off,&steps,&limit};
   for(int t=0;t<150;t++){ for(int i=0;i<m;i++){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;off[i]=t?(int)(rs%k):0;}
     for(int i=0;i<k;i++)N[i]=E[i]=p; if(ea>=0){N[ea]++;E[eb]++;}
-    steps=0; if(r.go(0))return 1; if(steps<=limit)return 0; if(t%50==49)limit*=2; }
+    steps=0; if(r.go(0)){ for(int i=0;i<m;i++)out[i]=lab[i]; return 1;} if(steps<=limit)return 0; if(t%50==49)limit*=2; }
   return 0;}
