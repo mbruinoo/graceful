@@ -1,13 +1,15 @@
 # The forked-tree theorems with the four deep branches (30 Dec 2026)
 
-**Result (argument, not yet refereed).** The theorems of README 43.8 to 43.10 carry over to stretches made of d, g, i, j,
+**Result.** The theorems of README 43.8 to 43.10 (not 43.8's "ends need no heavy stretch" addendum, and not the lopsided or
+stacked lopsided junctions of 43.10, which were not redone) carry over to stretches made of d, g, i, j,
 mixed freely with lobster stretches, one kind per stretch. 43.10 (balanced junctions) keeps every constant. 43.8 and 43.9
 keep their constants under one new condition: at its junction, the stretch used for the small join starts with d or g
 (or a colour count holds). The count that fails without it: **a bare node in front of i or j has no α-labelling**, at
 any choice of places (7 and 8 nodes). No claim that the theorems are false without the condition.
 
 **Status.** Computer-assisted through [`ends11_B_30dec.md`](../../notes/proofs/ends11_B_30dec.md) (Proved) and Statement D
-(README 43.4), plus the small blocks of §2. Needs referee A. Not in Lean. No new literature search.
+(README 43.4), plus the small blocks of §2. Referee A, first pass: stands with small repairs, applied here
+([report](../../tools/meet/referee/bricks11_A.md)). Not yet Proved: reader B has not written it. Not in Lean. No new literature search.
 
 ## Words
 
@@ -27,7 +29,7 @@ any choice of places (7 and 8 nodes). No claim that the theorems are false witho
 | most nodes in a letter (where a stretch is cut) | 4 | 7 |
 | first letter's nodes of u's colour | at most 1 | 2, 2, 3, 4 |
 | two first letters' nodes of the other colour | at most 4 | at most 7 |
-| nodes per side of a piece | at least (n − 4)/3 | at least 2n/7 |
+| nodes per side of a piece | at least (n − 4)/3 | at least (4n − 2)/9 |
 | which letters may stand at a cut | any that keeps the pieces mixed | any (no excluded pair) |
 | small blocks u + 1 or 2 letters (43.8 §5) | 20 rows | §2 below |
 | least stretch | 75 (mixed, ≥ 14 letters) | 29 (the piece left after U has ≥ 22) |
@@ -60,8 +62,9 @@ Let β1, β0 count B's nodes of the colour of b and of u, and σ0, σ1 count S's
   lobster stretch Statement D. Both offer exactly the same requests, so nothing else looks at the kind.
 
 **Without (a):** first letter i or j leaves only m = 0 (no u + i, u + j; u + two letters puts a on the same colour as
-m = 0 does, so it adds nothing). m = 0 is guaranteed by sizes alone only if nodes(S) ≥ 3.5·nodes(B) + 21 (crude: each
-side of a deep stretch has at least 2/7 of its nodes). So the printed "+22" is short by the factor, not by a constant.
+m = 0 does, so it adds nothing). Sizes alone give m = 0 when nodes(S) ≥ 9/4·nodes(B) + 14 (sufficient, not necessary:
+a side of a deep stretch has at least (4n − 2)/9 nodes; referee A has about 4/3·nodes(B) + 14 when B is deep too). So
+the printed "+22" does not give it: what sizes guarantee is short by a factor, not by a constant.
 Three letters do not repair all words (u on the needed place would have to be very high for j j j; not searched).
 
 **Not redone:** the "ends need no heavy stretch" addendum of 43.8 (Theorem D of `long_arms_short_B`).
@@ -83,7 +86,7 @@ when o(X) ≤ r(Y) + 2 or r(X) ≥ o(Y) + 1.
 | I1 | d/g, o(X) ≥ r(Y) + 3 | G, U (one letter, u on 2), Y, X' | G depth 2; Y root place 0; X' root place r(Y) |
 
 Each edge takes the sum between two blocks by 43.8 §3 (neighbours: place = depth; one skipped: add the skipped block's
-nodes of that colour). For d/g, II2 and I1 cover everything. ∎ So with three deep stretches the only trees left open
+nodes of that colour). For d/g, II2 and I1 cover everything. ∎ So with three deep stretches, **all of at least 36 nodes**, the only trees left open
 are those where **all three** arms start with i or j at u **and** every pair has r(X) ≤ o(Y).
 
 A lobster X that is a long arm, with deep or lobster Y and G, is covered by 43.9's own rule F, which asks of G and Y only
@@ -103,16 +106,18 @@ and Y offers o(X) − 3.
 | count | lobster | deep |
 |---|---|---|
 | a cut moves to a letter boundary by at most | 2 | 3.5 |
-| nodes of each colour on a piece | > (n − 4)/3 | ≥ 2n/7, still > 30 |
+| nodes of each colour on a piece | > (n − 4)/3 | ≥ (4n − 2)/9, still > 30 |
 
 With Err = the most nodes a boundary moves = 3.5·(pieces) + (junctions), the end places need μ ≥ 4 Err + 2E + 20
 (printed: 8K + 2E + 20). The printed conditions still give it:
 
 | theorem | pieces, junctions at most | 4 Err + 2E + 20 at most | μ from the printed condition |
 |---|---|---|---|
-| first, second | 3·2^H, 2^H | 2^H (12e + 48) + 2 | 2^H (16e + 60) |
-| third (three pieces) | 4·2^H, 2^H | 2^H (16e + 62) + 20 | 2^H (20e + 75) |
-| top node | 7.5·2^H, 3·2^H | 2^H (24e + 123) | 2^H (32e + 120) |
+| first, second | 3·2^H − 1, 2^H − 1 | 2^H (12e + 48) + 2 | 2^H (16e + 60) |
+| third (three pieces) | 4·2^H − 1, 2^H − 1 | 2^H (16e + 62) + 20 | 2^H (20e + 75) |
+| top node | 7.5·2^H − 3, 3·2^H − 2 | 2^H (24e + 123) − 30 | 2^H (32e + 120) |
+
+The exact counts matter: with 7.5·2^H and 3·2^H the top-node row fails at e = 1, H = 1 (314 against 304).
 
 E (sum of the blocks' colour differences): pieces ≤ 2e each, junctions 1; for the top node the sharper count
 (uncut stretch ≤ e, a stretch in two pieces ≤ 3e together, so E ≤ 12e·2^H + 3·2^H) is needed. The block counts here are
