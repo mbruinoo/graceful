@@ -38,3 +38,23 @@ Its line "figures not viewed; labellings not re-checked" is now superseded by th
 4. p. 278: "bipartions".
 
 **Against [`papers_read_10_near_alpha.md`](papers_read_10_near_alpha.md).** Nothing wrong found. One point of wording: Theorem 8's "explicit formula" covers m ≡ 0 or 1 mod 3 (Lemma 1); m ≡ 2 is one step from m − 1, the step that note describes further down. Its "figures not viewed" is superseded. Its own measurements against the star-slicing rule were not re-run.
+
+## Sethuraman and Murugan 2016
+
+*Generating graceful trees from caterpillars by recursive attachment*, Electron. Notes Discrete Math. 53 (2016) 133–147, [doi](https://doi.org/10.1016/j.endm.2016.05.012). The verified copy is in the author's readable folder.
+
+**Pages.** All 15 read as images. A fresh helper typed it blind from the same images; the edge lists of Figs. 5, 6, 9 and 10, read off the drawings twice, are identical.
+
+**Tested by program.** Figs. 5, 6 and 10 (55 edges) are α-labellings. **Fig. 9 (195 edges) as printed is not graceful**: 63 appears twice and 66 never. With 66 at the centre of the third column, second cluster from the top, it is an α-labelling.
+
+**A gap in the written proof of Theorem 2.2.** It numbers the tree as if it were one long caterpillar in the snake order and says the lengths, read vertex by vertex, rise monotonically. They do not: in their own Fig. 5 they step down three times, at the edges joining one copy to another. The lengths are still all different because each such edge is as long as the missing snake edge (the mirror equality (1)), which they state only later, in §3.1, to build further trees. The theorem itself stands on every case tested.
+
+**Other slips.** p. 138, Theorem 2.2: T^{A_i} for T^{A_{i−1}}; p. 145: edge labels over 1..N, not 0..N; the exception "mod s_{i−2}" has no meaning at i = 1; p. 134: "K_{2cm+1}" with c undefined.
+
+**Against [`papers_read_11_recursive_attachment.md`](papers_read_11_recursive_attachment.md).**
+
+1. "Method, in our picture" presents the slide as their proof. It is our argument (their §3.1 has the equality it rests on); their proof of Theorem 2.2 does not use it.
+2. "Neighbouring copies are mirror images" covers the first round. In later rounds an edge can join copies far apart in the snake (in T₁ terms, copies 4 and 7); the two ends are still mirror images about a snake joint.
+3. The list of slips should add the Fig. 9 label.
+
+The result statement, the open questions and the two slips listed there are right. Its own programs were not re-run.
