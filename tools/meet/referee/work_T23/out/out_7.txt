@@ -1,0 +1,12 @@
+Z7. k=7 e=7 n=k-2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 2 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k-2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 2 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k-1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k-1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 2 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+0 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+0 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+3 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z7. k=7 e=7 n=k+3 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 

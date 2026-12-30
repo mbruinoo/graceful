@@ -1,0 +1,12 @@
+Z3.Z3. k=9 e=3 n=k-2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k-2 middle | e|d: NO 0 yes 1 und 0 | other: NO 0 yes 2 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k-1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k-1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k+0 direct | e|d: NO 1 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: (3,6)e | und: 
+Z3.Z3. k=9 e=3 n=k+0 middle | e|d: NO 0 yes 0 und 0 | other: NO 2 yes 2 und 0 | NO: (2,6) (3,5) | und: 
+Z3.Z3. k=9 e=3 n=k+1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k+1 middle | e|d: NO 1 yes 0 und 0 | other: NO 0 yes 3 und 0 | NO: (3,6)e | und: 
+Z3.Z3. k=9 e=3 n=k+2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k+2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k+3 direct | e|d: NO 0 yes 2 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 
+Z3.Z3. k=9 e=3 n=k+3 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 

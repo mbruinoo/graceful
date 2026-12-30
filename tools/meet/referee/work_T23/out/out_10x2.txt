@@ -1,0 +1,12 @@
+Z10.Z2. k=20 e=10 n=k-2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 9 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k-2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 8 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k-1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 9 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k-1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 9 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k+0 direct | e|d: NO 0 yes 0 und 1 | other: NO 0 yes 9 und 0 | NO: | und: (10,10)e 
+Z10.Z2. k=20 e=10 n=k+0 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 8 und 1 | NO: | und: (9,10) 
+Z10.Z2. k=20 e=10 n=k+1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 10 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k+1 middle | e|d: NO 0 yes 0 und 1 | other: NO 0 yes 4 und 5 | NO: | und: (4,16) (5,15) (6,14) (7,13) (8,12) (10,10)e 
+Z10.Z2. k=20 e=10 n=k+2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 11 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k+2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 1 und 9 | NO: | und: (2,19) (3,18) (4,17) (5,16) (6,15) (7,14) (8,13) (9,12) (10,11) 
+Z10.Z2. k=20 e=10 n=k+3 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 11 und 0 | NO: | und: 
+Z10.Z2. k=20 e=10 n=k+3 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 0 und 11 | NO: | und: (1,21) (2,20) (3,19) (4,18) (5,17) (6,16) (7,15) (8,14) (9,13) (10,12) (11,11) 
