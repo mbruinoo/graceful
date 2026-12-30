@@ -59,16 +59,41 @@ paths (41 nodes) undecided after 600 s.
 | numbers left in at most two blocks | fails at 10 nodes |
 | the longest length (n-1) stays | fails at 13 |
 | **length 1 stays** | holds to 15; **fails on exactly one tree of 16** |
-| length 1 or length n-1 stays | holds to 16 |
+| length 1 or length n-1 stays | holds to 16; **Fails** at 29 nodes (§2b) |
 
 The 16-node tree: centre joined to a star with 2 leaves directly, and to three more through a node each. All 4 orders are UNSAT with "length 1 stays";
 a second program ([`slice_brute.cpp`](slice_brute.cpp)) listed its 2,029,056 graceful labellings and agrees (Rule S possible, "length 1 stays" not).
+
+## 2b. The last sharper sentence breaks at 29 nodes (later on 30 Dec)
+
+**Found.** "Rule S, and after every cut the edge of length 1 or of length n-1 is still there" **Fails** on a 29-node tree: a centre with two 3-leaf stars joined
+to it directly and four joined through a node each. All 6 cutting orders are unsatisfiable ([`ends.py`](ends.py)); a second program with its own encoding and
+solver ([`second_end.py`](second_end.py)) says the same. Plain Rule S **holds** on this tree (both programs). Deleting any one leaf (or a leaf with the node it
+hung on) gives a tree that works; smaller trees of other shapes were not searched beyond the exhaustive runs to 16 nodes.
+![the 29-node tree](../../figures/stardebt_end29.png)
+
+Rebuild: `python3 second_end.py` and `python3 second_end.py S`; `python3 shrink.py`.
+
+* Keeping the *same* one of the two lengths throughout: possible on every tree to 16 nodes. On 24 nodes (one star joined directly, four through a node, 4 leaves each)
+  only length n-1 can be kept, length 1 cannot, in any order.
+* Large-tree pass of [`ends.py`](ends.py) before the break was found: 22 trees of 19 to 39 nodes got a YES; it was stopped there. A "NO on these 3 orders" is not a NO: two of three such trees worked on another order.
+
+All of section 2 is under **Rule S**, not S+.
+
+## 2c. Two entries of the shared board, checked with this solver ([`board_check.py`](board_check.py))
+
+* The two 16-node trees listed there: each builds with "numbers left in three blocks" alone and with "lengths touch an end" alone, not with both. **Confirmed** (`board_check.py two16`).
+* "Lengths in two blocks, numbers left in three, waiting numbers in two": no failing tree to **16** nodes, exhaustive (`board_check.py num3,wait2 4 16`).
+
+## 2d. Spiders with all legs of 3 edges, rule S+
+
+S+ (S, and each cut star's leaves and joint all above or all below its centre): YES for 3 to **10** legs ([`spider3.py`](spider3.py)); 11 and 12 legs undecided (not finished in 900 s).
 
 ## 3. Not done
 
 * What must be remembered between cuts (the brief's step 3): untouched.
 * "The next block grows on a predictable side": not tested.
-* The brief's stopping test is not met: Rule S is alive, and "most-degree joint" survives 15 nodes. How ties should be broken is open.
+* The brief's stopping test is not met: Rule S is alive, and "most-degree joint" survives 16 nodes. How ties should be broken is open.
 
 ## Words for the next worker
 

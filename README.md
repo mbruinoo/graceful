@@ -2862,7 +2862,7 @@ Found by a literature search (web only; several primary sources could not be
 opened and are marked in `src/attack2/literature/REPORT.txt`).
 
 * **Conjecture B is Horton's edge search conjecture (2003)**, verified by
-  Horton for `n ≤ 29`. Classical; see section 3.
+  Horton for `n ≤ 29`. A **Conjecture**, and Horton's; see section 3.
 * *Opened 6 Dec (PDFs supplied by the author), confirming credits given
   elsewhere in this file:* Nowakowski and Whitehead, *Ordered graceful
   labellings of the 2-star* (Discrete Math. 233 (2001)): "ordered" means
@@ -2912,8 +2912,8 @@ opened and are marked in `src/attack2/literature/REPORT.txt`).
   obstruction to being an anchor disappears with one spare label. The
   mechanism: with exact labels a chain of forced moves closes on itself, which
   forces a divisibility; one spare cell cuts the chain.
-* *Proved:* every vertex of every path, except possibly when both arms have
-  length ≡ 3 (mod 4) and the shorter is at least 83 (*Observation* there for
+* *Proved:* every vertex of every path outside one case. The case, open: both
+  arms of length ≡ 3 (mod 4), the shorter at least 83 (*Observation* there for
   `n ≤ 331`).
 * *Conjecture S1:* every vertex of every tree can be the root with one spare
   label. Its relation to Rosa's "nearly graceful" labelings has not been
@@ -3018,7 +3018,7 @@ label 0 can be read off a tiling of the cells `1..2J` by one bracket of each
 length `1..J`: the tiling fixes the hubs and their first leaves, and every hub
 then deals every `J`-th label upward. One tiling serves every `M ≥ 1`. This
 gives growth placements for `J = 3, 4, 5, 6, 7, 9, 12, 13` stems and, by
-adding one stem, for `J + 1` stems as well, for every hub size.
+adding one stem, for `J + 1` stems as well, for every hub size. (Later, Corollary 20.12 below covers **every** `J ≥ 3`.)
 
 Write `S(J,2,M)` for the tree: centre `c`, *mids* `x_1..x_J` joined to `c`,
 *hubs* `h_i` joined to `x_i`, and `M` leaves on each hub. It has
@@ -5424,7 +5424,8 @@ Still open, with their evidence:
 * **Conjecture G.** Every graphical sequence, listed nonincreasing on vertices 0..M−1, has a shift-closed
   realisation (an edge (i, j) with i ≥ 1 forces (i−1, j−1)). Exhaustive for M ≤ 12; an exact solver found a
   realisation in 616 of 626 instances up to M = 150 and infeasibility in none (10 undecided). It is equivalent to
-  the Robin Hood Lemma of `src/rankdeg/GRAPHICAL.md` (item G3c, **Proved** given three classical facts listed there).
+  the Robin Hood Lemma of `src/rankdeg/GRAPHICAL.md`, itself a **Conjecture** (the equivalence is item G3c,
+  **Proved** given three classical facts listed there).
 * **Observation.** Every tree can be built from one edge by single and two-leaf inserts, graceful at every step:
   all trees on n ≤ 14. Sampled beyond that (20 trees at 50 dots, 16 of 20 at 100 with 4 undecided). No rule that
   avoids search is known; fixed orders read from the tree alone **fail** by n = 15.
@@ -5455,7 +5456,7 @@ the set of brackets over it.
 | B1, B2 | Repair: for D < M, a leaf on v at gap g makes a one-band line graceful iff the shadow of g is one of the two D-brackets, every bracket of length D+1..M−1, and the k longest brackets (n − k ≥ M + 1), with v at distance n − k. Dual statement for D > M. | **Proved** |
 | B4, B5 | Creation: which inserts on a graceful line give a one-band line (the shadow is a sorted top set with a hole; the hole becomes the band). | **Proved** |
 | B3, corollary | Below the new bracket a down band can only shrink, at and above it only grow; a band touching the longest length cannot be repaired by one insert. | **Proved** |
-| D-count | In a two-leaf move, each of the two halfway lines has a number of bands equal to the number of runs in an explicit string read off the brackets between the two new lengths (statement and the corrected band directions in the referee reports); the move needs both leaves at once iff the condition of §24 item T5b holds. | **Proved** |
+| D-count | In a two-leaf move, each of the two halfway lines has a number of bands equal to the number of runs in an explicit string read off the brackets between the two new lengths (statement, the corrected band directions, the mirror side and two edge cases are written out in referee [`band_B`](tools/meet/referee/band_B.md)); the move needs both leaves at once iff the condition of §24 item T5b holds. | **Proved** |
 | Rows | In the longest-first decision tree (row k = the k-th longest bracket, k! nodes, a node red when its bracket closes a loop), row k is the same for all m ≥ 2k−1; the first red is in row 4 for every m ≥ 6; everything below a node is determined by the partition of the slots into connected pieces. | **Proved** |
 | R3, R4, F1 | Explicit chains for T(a,b,L), L ≡ 1 (mod 3): every a, b when L = 1 or L ≡ 7, 13 (mod 15); a or b even when L ≡ 1 (mod 15), L ≥ 16; a or b at least d and of the parity of d, d = ⌈(L−1)/6⌉, for every L. | **Proved** |
 
@@ -5586,7 +5587,7 @@ v is on slot 0 throughout (§27).
 | Item | Statement | Status |
 |---|---|---|
 | Sibling lemma | Let y be a leaf on w that peels alone from a graceful line L. Put a second leaf y₂ of w in the gap beside y, on the side away from w, giving L⁺. Then L⁺ is graceful; y and y₂ peel alone from it; every other leaf that peels alone from L peels alone from L⁺; and a pair {p, q} without y that peels from L peels from L⁺ if and only if y peels alone from L − p − q. | **Proved** |
-| Buildable form | In classes T, B and A of §27 the same holds with "the rest is buildable" in place of "the rest is graceful", and a pair that was a legal last move stays one. | **Proved** |
+| Buildable form | In classes T, B and A of §27 the same holds with "the rest is buildable" in place of "the rest is graceful", and a pair that was a legal last move stays one. All three classes; two steps missing from the write-up were supplied by referee [`sib_A`](tools/meet/referee/sib_A.md). | **Proved** |
 | Two short legs | Let T be v with two legs of length 2, v–u₁–y₁ and v–u₂–y₂, and any number of leaves on v. No graceful line of T with v on slot 0 lets both y₁ and y₂ peel alone. | **Proved** |
 
 *Why the lemma holds, in one picture.* The gap beside y on the side away from w is a port of w (§26): the brackets
@@ -5851,7 +5852,7 @@ plain exhaustive search (r = 11 to 420).
 * **Observation** (candidate E, `src/pdtower` §5): for v of largest degree and every leaf y not on v, some
   graceful line with v on slot 0 has y coming off alone. Two exceptions, `(((()()))(())(()))` at 9 nodes and
   `(((()()))((()()))(()))` at 11; none among all trees on 12 ≤ n ≤ 18 (622,641 cases at 18); 1,348 of 1,348
-  cases from 15 attack families at 30 to 100 nodes. It is the leaf-extension statement of
+  cases from 15 attack families at 30 to 100 nodes (one further case, on 36 nodes, is undecided; ledger row 125). It is the leaf-extension statement of
   [MathWorld](https://mathworld.wolfram.com/GracefulTreeConjecture.html) with v pinned on 0; it implies the
   conjecture.
 * **Observation** (candidate PD4, `src/pdmine`): every node v of degree ≥ 4 has a PD line (§29), whatever the
@@ -5885,13 +5886,13 @@ Work: [`src/loopstep/WRITEUP.md`](src/loopstep/WRITEUP.md) §1, §2; referees
   is enough; paths, exact to 23 nodes: K = 1 fails from 20 nodes at the latest, K = 2 has a line for every
   position of v. Samples suggest every fixed K fails on long paths; not proved (the worker's runs, not
   refereed).
-* Attribution and literature: the step is the loopstep worker's. Kotzig (Congr. Numer. 44 (1984) 197–219, not
-  opened) studied the graph whose vertices are the gracefully labelled trees with m edges, joined when one edge
+* Attribution and literature: the step is the loopstep worker's. Kotzig (Congr. Numer. 44 (1984) 197–219, read
+  23 Dec 2026, ledger row 197) studied the graph whose vertices are the gracefully labelled trees with m edges, joined when one edge
   changes its endpoints, proved that an edge of value 1 can always be exchanged, and left connectedness as a
   conjecture (as described in Van Bussel's MSc thesis, Toronto 2000, §1.2.3, read by the helm). Closest
   relative read: Gnang and Wass, [arXiv:1808.05551](https://arxiv.org/abs/1808.05551) §4, which lists graceful
   graphs at edit distance one with no connectedness claim. The two-bracket statement was not found (referee B,
-  moderate search); Kotzig's paper could contain it. Not a claim of novelty.
+  moderate search), and the reading of Kotzig's paper (partly from OCR) reports none. Not a claim of novelty.
 * A stronger relative in what moves: Younso, [hexagonmath.org/2612.01471v1](https://hexagonmath.org/2612.01471v1)
   (12 Dec 2026, not peer reviewed; read in full by the helm's reader, `tools/meet/referee/younso_read.md`): on fixed
   slots all graceful trees are joined by moves that change at most one bracket longer than 1 and possibly the
@@ -6973,7 +6974,16 @@ above B's root, and every edge of B it pushes on has room to give way.
 about 10^11 in the first theorem. In the second and third the smallest trees still grow with H, more slowly. A tree of
 height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the proof's rule and tested from the definition.
 
-**Open.** Lopsided junctions above one another (a written argument, not refereed: [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md)). The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
+**Lopsided junctions above one another (Proved, computer-assisted; 30 Dec 2026).** Lopsided junctions may be stacked, any number of them.
+The big side of each is then a *stack* (one end stretch, or a junction of two, with any number of lopsided junctions above it) or a balanced
+junction of two stacks with lopsided junctions above it. With ℓ the fewest nodes on an end stretch that is not a small S, what is asked is:
+each S has at most ℓ/(100·8^H) nodes, at most ℓ/(300·8^H) when there is a top node; the small stretches at least halve going up; the
+conditions of the first theorem hold, the 2.9 only at unmarked junctions, with 400e + 1500 in place of 320e + 1200. Nothing bounds how many
+times a big side outweighs its S. The step past the single case: the big side may be put upside down, so S always has a place inside it.
+
+![a stack of lopsided junctions, a real 28-node tree of that shape, and its linear diagram](figures/long_arms16_example.png)
+
+**Open.** The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
 nearly equal junction directly over another nearly equal one, and B − S between S/4 and the range of the second theorem. Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
@@ -6995,7 +7005,10 @@ theorem's sizes), first written in [`WHAT_STOPS.md`](src/lobster/WHAT_STOPS.md) 
 [`long_arms_15_B_29dec.md`](notes/proofs/long_arms_15_B_29dec.md) (reader B; own check passed: the stacking at the theorem's sizes, whole trees
 only far below them, to 301,981 nodes, against at least 311 million on one end stretch), first written in
 [`LONG_ARMS_15.md`](src/lobster/LONG_ARMS_15.md), referee [`long_arms_15_A.md`](tools/meet/referee/long_arms_15_A.md);
-`sh notes/proofs/check_long_arms_15_B/run.sh` (40 minutes); rows 442, 447. Commands for the first two:
+`sh notes/proofs/check_long_arms_15_B/run.sh` (40 minutes); rows 442, 447. Stacked lopsided junctions:
+[`long_arms_16_B_30dec.md`](notes/proofs/long_arms_16_B_30dec.md) (reader B; own check passed: the rows at the theorem's size ratios, whole
+trees only far below its sizes, to 608,213 nodes), first written in [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md), referee
+[`long_arms_16_A.md`](tools/meet/referee/long_arms_16_A.md); `sh notes/proofs/check_long_arms_16_B/run.sh` (20 minutes). Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
 ### 43.11 Small trees of any shape on a long stretch
@@ -7091,3 +7104,19 @@ distance 1). **Observation**: a node joined to the centres of two stars, any siz
 at most 3, up to 117 nodes (`src/enddist/twostars.cpp`; an independent complete search agrees to 17 nodes). From 29
 nodes on the worst distance is 0, 1, 2, 3 as n leaves 1, 2, 3, 0 on division by 4.
 
+## 45. Every tree is graceful modulo 6 and modulo 7
+
+![a tree with a piece cut off and put back, and its linear diagram](figures/gracious6_B.png)
+
+**Theorem (Proved; 30 Dec 2026).** Let k = 6 or 7. Every tree is k-gracious: its nodes can be numbered with remainders modulo k so that the numbers contain each
+remainder as often as 0, 1, ..., m do and the lengths (upper colour minus lower colour) as often as 1, 2, ..., m do, m being the number of edges.
+Using the method of Grannell, Griggs and Holroyd ([*Modular gracious labellings of trees*](https://doi.org/10.1016/S0012-365X(00)00318-6),
+Discrete Math. 231, 2001), who proved it modulo 2, 3, 4 and 5: detach a piece that uses every remainder equally often, label what is left, put the piece back.
+
+* The lists have 109 pieces (k = 6) and 236 pieces (k = 7). That every tree with at least k edges contains one is a written argument for every size; two separate programs confirm that half
+  (one with the first, longer lists of 2,301 and 1,943 pieces). **Machine-only:** the 519 and 1,148 labellings of these pieces, checked by more than one program.
+* **Modulo every k**, for large trees without k leaves at one node: [`STEP.md`](src/gracious/STEP.md), written argument with the referees, not yet Proved.
+* For k more than twice the number of edges, k-gracious is gracious (their Proposition 1), so no fixed k gives the conjecture.
+
+Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, check in `notes/proofs/check_gracious6_B/`); first writer
+[`src/gracious/WRITEUP.md`](src/gracious/WRITEUP.md); referee [`gracious6_A.md`](tools/meet/referee/gracious6_A.md). Ledger rows 484, 489, 491, 494.

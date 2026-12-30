@@ -233,3 +233,5 @@ Comparison and what each hit contains: [`notes/literature_long_arms_29dec.md`](n
 | [Hossain and others 2014](https://doi.org/10.1155/2014/194759) | caterpillars of matched sizes at one node | **unread** (search summary) |
 | [arXiv:2605.02303](https://arxiv.org/abs/2605.02303) (2026) | spiders with legs of three edges and leaves at the centre | **unread** (search summary) |
 | [arXiv:2603.05662](https://arxiv.org/abs/2603.05662) (2026) | near α-labellings of trees with no α-labelling | **passages** (§3.1–3.2, 30 Dec): the conjecture, checked to 20 nodes (its Remark 3.8); a prime-number construction of such trees |
+
+* Large trees, fixed number of remainders (searched 30 Dec 2026): [`notes/lit_large_trees_30dec.md`](notes/lit_large_trees_30dec.md).

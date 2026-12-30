@@ -5,6 +5,75 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 05:50 UTC (6 and 7 together)
+
+* The second reader passed six and seven in one proof. Only the labellings of the small pieces rest on computer. The hand-written parts are getting a second reading.
+
+## 30 Dec 05:45 UTC (every k is a finite check, first referee)
+
+* The first referee found no gap: for each number of remainders, all large enough trees work, so only finitely many remain. Second reader launched. Not Proved yet.
+
+## 30 Dec 05:40 UTC (6-gracious, second reader)
+
+* Passed. The part that says every large enough tree has a removable piece is now argued by hand. Only the labellings of 109 small pieces rest on computer. The new hand argument still wants a second reading. Not Proved.
+
+## 30 Dec 05:31 UTC (7-gracious, referee A)
+
+* The first referee passed seven too. The second reader will state six and seven together. Not Proved yet.
+
+## 30 Dec 05:15 UTC (7-gracious)
+
+* The same method now passes for seven remainders, computer only. The first referee is checking it. The six case is with the second reader.
+
+## 30 Dec 05:20 UTC (longest edge: two shape rules)
+
+* Both readers passed the two rules for which edges can be longest, now with no computer-only step. The three-edge counterexample passed both too. Both await a status.
+
+## 30 Dec 05:05 UTC (6-gracious, referee A)
+
+* The first referee could not break it; one gap in the write-up, easy to repair. Second reader (Opus) launched. Not Proved yet.
+
+## 30 Dec 05:05 UTC (longest-first game checked)
+
+* Two programs agree: placing the longest length first, with stem length and shape names in view, is never lost on trees to 19 nodes. Observation.
+
+## 30 Dec 05:00 UTC (longest edges, round 2)
+
+* Conjecture: with 8 or more non-leaf nodes the two longest edges can be chosen freely unless parity forbids. The same for three edges fails, with a short reason. No induction from it.
+
+## 30 Dec 04:48 UTC (building game check)
+
+* A second, independent program agrees with the building-game table for the first three depths.
+
+## 30 Dec 04:40 UTC (longest edge; odd-even law)
+
+* The longest-edge question is Van Bussel's (2000); our counts match his table. Two small shapes now have exact rules (unrefereed). Fixing the next-longest edge gives a list of exceptions that grows.
+* Odd-even law passed both readers; status for the helm.
+
+## 30 Dec 04:30 UTC (payback, round 4)
+
+* A program result, unrefereed: every tree is 6-gracious (published proof covers up to 5). Certificate and independent checker exist. Referee A launched; not Proved.
+
+## 30 Dec 04:17 UTC (building game, richer note)
+
+* Naming stems, stars and caterpillars moves the first loss from 11 to 18 nodes (depth 2); depth 3 has no loss to 19. Choosing the start does not help at 18. Observations, not rerun by me.
+
+## 30 Dec 04:12 UTC (star slicing checks)
+
+* A stronger form of the star-cutting rule fails at 29 nodes; the rule itself survives. Two board entries confirmed.
+
+## 30 Dec 04:10 UTC (page sixteen)
+
+* **Proved** (helm's order): lopsided junctions can be stacked to any depth; README 43.10. With a top node the small stretches must be 300·8^H times shorter. Rerun passed.
+
+## 30 Dec 03:55 UTC (payback, round 3)
+
+* Every tree over 340 edges has a returnable piece for six remainders (one program, unrefereed); 21 to 340 edges not covered. Still open. The helm ordered a fourth round.
+
+## 30 Dec 03:42 UTC (micro models)
+
+* A simple necessary test (some unused length no longer fits) catches 86–89% of dead half-built positions; no short note tried decides the rest. Observations.
+
 ## 30 Dec 03:25 UTC (payback, second round)
 
 * The published cases k = 2 to 5 now close by program; k = 6 does not yet (cuts in one direction only). No obstruction known.
