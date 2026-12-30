@@ -24,12 +24,12 @@ Younso's Lemma 5, lowering 23, the middle strip. The short note waits on the aut
 statement, Krop sentence, deposit).
 
 ## Budget (the hard constraint)
-A soft 80% of the plan's weekly all-models usage, no bought credits; reset Thursday 02:00 the author's time. At his
+A soft 85%, hard 90% (raised by the author, 29 Dec 2026) of the plan's weekly all-models usage, no bought credits; reset Thursday 02:00 the author's time. At his
 screenshot of 27 Dec 17:25 his time: 53% used, about 1.1 points an hour that afternoon with five workers; the
 sustainable average is about 0.33 points an hour. So: few workers running long; Sonnet by default, Haiku for
 mechanical jobs, Opus only where a cheaper pass has shown the need (you yourself are the main Opus cost: keep your
 turns few and short, let the Sonnet deputy do the booking and batch its reports to you in `notes/DIGEST.md`). Ask
-the author for a usage screenshot when you talk to him; stop launching at 75%.
+the author for a usage screenshot when you talk to him; stop launching research at 80%.
 
 ## Wake the captain (send_message to the session above) only for
 * a result that changes the course: a small attachable piece, a wall for a whole thread, a counterexample to a
