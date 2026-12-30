@@ -161,3 +161,96 @@ built trees with repeated edge sums, which is how this was found.
 **Lead, not checked.** Cut a long guest-free run into **two** pieces and use each with one end free, as
 [long_arms_8_B](../../notes/proofs/long_arms_8_B_29dec.md) §2 does. Guest blocks only climb the line; such pairs could bring
 the path back down. That is a rough labelling with many blocks, not one step.
+
+## Third part: a tip on every end stretch
+
+**Result (written, not refereed; rests on Statement D).** The three theorems of README §43.10, and the top node over them,
+stay true when **every end stretch ends in a tip**: a tree G joined by one of its nodes to the far end of the stretch, where
+
+* G has an α-labelling with the joining node within 4 of an end of the numbers of its colour (place or depth π ≤ 4);
+* the two colours of G differ in number by at most d;
+* G has at most 9/10 as many nodes as the stretch it hangs on.
+
+G need not be a lobster. It may be a lobster stretch with guests (Theorem 1 gives π ≤ 4), if its colours differ by at most d.
+Changes to the theorems: "nodes of a branch" counts the tips; "end stretch of ℓ nodes" means the stretch without its tip;
+every parent stretch (and the top theorem's w) has at least 2^H (480e + 40d + 1600) nodes, and twice 2^H (800e + 60d + 2500)
+for the top node. Everything else is as before.
+
+![the four arrangements](../../figures/guests_tip.png)
+
+### Words
+
+| handle | plain meaning | example |
+|---|---|---|
+| F | the end stretch without its tip, f nodes | the last 100,000 spine nodes and their leaves |
+| G, tip | the tree hung on F's far end, g nodes | any path, or a star joined at its centre |
+| composite | F together with G | |
+| p0, p1, p2 | F cut in up to three, from the root end | |
+| margin m | how far inside its block a free end must be ([8B] §2) | under 1.4 times the longest parent stretch |
+
+### The one new lemma
+
+[8B] is [long_arms_8_B](../../notes/proofs/long_arms_8_B_29dec.md). Its junction rule, and those of
+[long_arms_12_B](../../notes/proofs/long_arms_12_B_29dec.md) and
+[top_junction_B](../../notes/proofs/top_junction_B_29dec.md), use an end stretch only through two sets: the places where its
+root can be on top, and where a free root can be. So it is enough that the composite, of size s = f + g, has the same sets as
+a single end stretch of that size.
+
+**Lemma.** If g ≤ f − 8m, the composite has a rough labelling with (a)–(d) and root on top at every t in [m, s − m] and at
+t = s, and with root free at every x in [m, s − m].
+
+In the tables a piece's *first* end is toward the root, its *last* toward the tip. B = pinned on the bottom rim, T = on the
+top rim, F = free. Blocks are listed from the bottom of the line. p0 holds the root on its top.
+
+| | blocks | sizes | p0 first, last | p1 first, last | p2 first, last | G's node | root at |
+|---|---|---|---|---|---|---|---|
+| I | p0 p1 G | p0 = t, p1 = f − t | T, B | F, T | | bottom | t in [m, (f−m)/2] |
+| II | p0 p1 p2 G | p0 = t, p1 = m, p2 = f−t−m | T, F | T, B | F, T | bottom | t in [2m, f−3m] |
+| III | G p2 p0 p1 | p0 = m, p2 = c, p1 = f−m−c | T, B | F, B | F, B | top | g+c+m, in [g+3m, g+f−2m] |
+| IV | p2 G p0 p1 | p1 = r ≤ 3m, p0 = a, p2 = f−r−a | T, F | T, B | F, T | bottom | g+f−r, in [g+f−3m, g+f−m] |
+| top | G p0 | p0 = f | T, B | | | top | s |
+| free, G above | p0 G | p0 = f | F, T | | | bottom | x in [m, f−m] |
+| free, G below | G p0 | p0 = f | F, B | | | top | g+x, in [g+m, g+f−m] |
+
+In IV take a = the larger of g + m and r + m. The cut edges are p0–p1, p1–p2 and (last piece)–G. Their boundaries, each with
+the two points halfway round it:
+
+* I: p0|p1 (p1 free at 2t); p1|G (both pinned).
+* II: p0|p1 (p0 free at t − m); p1|p2 (p2 free at t + 2m); p2|G (both pinned).
+* III: p0|p1 (p1 free m above it); p2|p0 takes p1–p2 (p2 free m below it); G|p2 (both pinned).
+* IV: p0|p1 (p0 free r below it); G|p0 takes p1–p2 (p2 free at distance a − g below G); p2|G (both pinned).
+
+(a): the only edges over the boundary above the root's block have a free end. (b): an edge with two pinned ends joins two
+neighbouring blocks: the junction rule's argument for old pinned–pinned edges asks only that they be neighbours. (c): no
+piece has two free ends; two pinned ends of a piece are at opposite rims. (d): free points are at least m inside and pieces
+at least m long. The root-on-top ranges of I–IV and "top" together cover [m, s − m] and s since g + 3m ≤ f − 3m. The two
+free rows cover [m, s − m] since g ≤ f − 2m. ∎
+
+So the composite loses no more than a single stretch does, and the rules on the sizes go through with the composite's size.
+
+### From rough to real
+
+[8B] §3, with three changes.
+
+1. **The edge F–G** has two pinned ends in neighbouring blocks. Its sum is right exactly when the depth of its end in the
+   lower block equals the place of its end in the upper one. Take both equal to π, the place of G's joining node (turn G
+   inside out if it has to be π deep).
+2. **F's last piece** is asked for place or depth π instead of 0 or 1. π ≤ 4, and its other end is pinned at the opposite rim
+   or free (q ≥ 8, c ≥ 7), so counted from the same side it is at least 5. Statement D applies as before.
+3. **G is not cut**, so it adds no rounding error, but an edge that skips it feels its colour difference. Blocks K ≤ 6·2^H
+   (each end now up to three pieces and G), E ≤ 6·2^H (2e+1) + 2^H d, so 8K + 2E + 20 ≤ 2^H (24e + 2d + 80) ≤ μ by the
+   new bound on parent stretches. For the top node, three branches: K ≤ 18·2^H + 1 and the same count with the second bound. ∎
+
+The size bound: m < 1.4 W and W ≤ ℓ/400 at worst, so 8m < 0.03 f, and g ≤ 0.9 f is enough.
+
+**What the colour bound d is for.** It is what this argument needs, not a known limit. A tip with a large colour difference
+shifts the free places by about that much.
+
+### Check
+
+[`fit.cpp`](guests/fit.cpp): `./fit HEIGHT COUNT SEED [control]` builds whole trees of height 1 or 2 with a tip on every end
+stretch (random α-trees of 1–17 nodes, or lobster words of 30–101 nodes), by these arrangements and the junction rule, at
+small sizes (margins 28 nodes, not the theorem's sizes), and tests the labelling from the definition. A draw whose free end
+falls outside its block is dropped. `AR=0…3` forces arrangement I–IV, `BIG=1` a long tip on the second branch.
+Height 1: over 150 trees of 204–594 nodes, every one of I–IV among them, 0 wrong. Height 2: 9 trees of 377–510 nodes, 0 wrong.
+Control at height 1 (one joining edge moved): 40 of 40 wrong; the height-2 control ran out of time and gave nothing. IV is hit rarely at these sizes (2 trees).
