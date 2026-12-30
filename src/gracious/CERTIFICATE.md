@@ -24,3 +24,5 @@ edges every remainder p times plus one extra copy of b, where a = b if v is up a
 listed piece. A piece with a repair line may be used only where each repaired cut j really is full, and its parent x lies in no other taken branch.
 
 **Second half to check:** every tree with more than N edges contains a listed piece (with the conditions above).
+
+*Note (reader B):* the *full* mark on a line without repairs has no effect on the put-back step.

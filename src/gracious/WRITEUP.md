@@ -1,5 +1,8 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+*Reader B (30 Dec): [`gracious6_B_30dec.md`](../../notes/proofs/gracious6_B_30dec.md) now proves half (B) for k = 6 **by hand** at every size, with 109 pieces and no three-node pieces; only their 519 labellings are
+machine-only. So "both halves are computer-only" below is out of date for (B). The status is in the README.*
+
 ## Round 5: what holds for every k (30 Dec)
 
 **New cases.** **k = 7 also passes both halves** (unrefereed, computer only): `cert_k7.jsonl.gz`, 1943 pieces of at most 42 edges; [check/check_a.py](check/check_a.py): no bad line;
@@ -38,7 +41,7 @@ program.) We have not found k = 6 in what we searched.
 | (B) | every tree with at least 6 edges contains a listed piece | [check/centroid.py](check/centroid.py) and [check/small.py](check/small.py) `6 M` with M ≥ 10, **together** | both pass |
 | base | the trees with at most 5 edges are graceful with the two-colour rule | [check](check/README.md) | labelled |
 
-The second program was written by a separate AI agent from the format description only; it did not read the search programs. Both halves are computer-only.
+The second program was written by a separate AI agent from the format description only; it did not read the search programs. Both halves were computer-only here (see the note at the top).
 
 * **This replaces Round 3's "open" part.** The second program looks for pieces in every direction, including the side towards the root, and there no tree from 6 edges up is left. So the check of trees up to 20 edges
   in the paper is not used.
