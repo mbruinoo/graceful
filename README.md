@@ -7189,6 +7189,13 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 * **Related work:** [Cichacz, Krupińska and Woźniak 2025](https://arxiv.org/abs/2507.15083) write that the conjecture is not true for general trees; their trees have exactly |A| nodes, so for each A there are finitely many, and there is no conflict (section 0 of the proof). Hovey's conjecture (Z_k, no exceptions at all) is known for k ≤ 7 and stays a finite check for each larger k.
 * **What it does not reach:** the size of the tree is far above k; graceful labellings need k above it.
 
+**Conjecture.** Every tree with at least |A| + 2 nodes is A-cordial.
+
+* **Evidence:** all trees with n ≤ 23 nodes for Z₂³, Z₄×Z₂, Z₃×Z₃, n ≤ 22 for Z₆×Z₂, Z₂⁴, Z₄×Z₄, Z₄×Z₂×Z₂, Z₈×Z₂, n ≤ 14 for Z₂×Z₂: every failing tree has |A| − 1, |A| or |A| + 1 nodes. Two programs agree on every failure ([`EXCEPTIONS.md`](src/alltrees/EXCEPTIONS.md)). For cyclic groups Hovey's conjecture says more: no tree fails.
+* **Sharp if true** for each of these nine groups: each has a failing tree with |A| + 1 nodes, two stars joined through one node (for Z₂×Z₂ it is the path of 5 nodes).
+
+![failing trees](src/alltrees/fig_exceptions.png)
+
 ### 46.1 With a limit on the edges at each node: a fixed number of uses
 
 **Theorem (Proved; 30 Dec 2026).** For every Δ there is a number C such that, for every k ≥ 2, every tree with at most Δ edges at each node and at least C·k nodes is k-gracious, and A-cordial for every abelian group A with k elements.
