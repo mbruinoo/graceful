@@ -6,7 +6,8 @@ places existing, where the smaller of p, q is at most 4, the larger is at least 
 the two spine ends are on one side. Then some [α-labelling](../../GLOSSARY.md#alpha-labelling) does it.* The same holds
 with p and q both counted from the tops of their sides. No pair is excluded by parity and there are no exceptional trees.
 
-**Verdict: VERDICT**
+**Verdict: proof complete, my check passes.** Both computer parts have two separate programs: the walk (referee A's
+and mine) and the cut and base (the writer's and mine). The status word is for the helm to enter.
 
 This is the statement of the lobster case (README §43.4, Statement D) for a second class of spines: every spine node
 carries something 3 steps deep. It is not the statement for all eleven branches of README §43.7.
@@ -151,8 +152,15 @@ Run on 4 cores, 15 GB; at most 4 threads at a time.
 | my walk, 35 pairs π = 1 | `walk2 1 7 4 p q …` | 35 CLOSED, 0 words missed | 3,403 s on 2 threads |
 | the writer's cut | `run.sh` (`cut`, `cut48`) | 0 open; 10,588 + 32 beginnings | seconds |
 | my cut | `cut2 cut 60` | 0 open; 10,620 beginnings, longest piece 22 nodes | under 1 s |
-| WBASE |
-| MYBASE |
+| the writer's base, 22 to 43 nodes | `assemble dgij all 22 43 32 {0..31}`, `all48` (as `run.sh`) | 0 missed; 2,930,720 + 26,126 = 2,956,846 labellings | about 2 h, 1 to 2 threads |
+| the writer's random words | `assemble dgij 1000 6 150 {1..7}` | 7,000 right, 0 wrong, to 856 nodes | 2 min |
+| my base | `cut2 base 22 43 16 {0..15}` | 59,380 words, 2,956,846 labellings, 0 missed | 4,896 s on 2 threads |
+
+`run.sh`'s loop over the parts was stopped by a careless `pkill` of mine after part 13; parts 14 to 31, `all48` and
+the random words were then run by hand with the same commands. An early run of my base reported one miss (`djjjd`,
+places 2 and 12): my program had remembered a failed quick search and reused it for the thorough one. A labelling is
+found on the second try; I mended the memory and ran the base again from the start. The numbers above are from that run.
+All my programs rerun with `sh check_ends11/run.sh`; its base output is in [`cert_base.txt`](check_ends11/cert_base.txt).
 
 **(0, 9) certificate** (brief item 2). Mine (same program and settings as `check.sh`): `bad-coverers 0 rounds 68 … pair (0,9): CLOSED; followed 461411
 stored 461411 refused 0, direct 146702`. In `cert64.txt`: rounds 71, followed 424973, direct 155057. What must agree
@@ -178,6 +186,8 @@ accepted. A control for `walk2`: the pair (3, 3) with π = 0 asks two nodes of o
 **Machine only:** the walk's finite closure (two programs, §5); the cut's table of beginnings and the base (two
 programs); the side sizes over short words. No written argument was found to replace the cut's table: it needs a
 labelling for each short beginning, which is itself a list of examples.
+
+**Not done:** not in Lean; no new literature search; referee A's `own.cpp` was not rerun.
 
 ## 7. A lead (mine)
 
