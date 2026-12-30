@@ -41,3 +41,7 @@ lake comparator --config statements.json      # ends at the native_decide axiom,
 **Limits.** In the last four rows Lean has only checked that the statement makes sense, on small examples in the file;
 not that it is true, and not that the size conditions of 43.10 can all be met. There each end stretch is read from the
 end that is joined. That the 24 and the 30 trees have no α-labelling is not a separate statement here.
+
+**Second reading** (acting helm, 30 Dec 2026). `OnPaper.balanced_junctions` was read against the five conditions of its [proof file](../notes/proofs/long_arms_8_B_29dec.md), section 1, and agrees with them.
+[`check_junction_graph.py`](check_junction_graph.py) rewrites the Lean definition of the tree in Python and compares it with a separate builder on 400 random small trees: the same trees, at most 3 edges at every node.
+The class and the parity property of `ThreeSteps` were read against README 43.7 and agree (a path may be lengthened until it runs from leaf to leaf).
