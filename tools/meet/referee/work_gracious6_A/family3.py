@@ -1,7 +1,7 @@
 """Half (B), coarse third program: structured trees, find a listed piece (no labelling)."""
 import random,itertools,time,collections
 from mine import *
-load(6);rng=random.Random(7)
+load(int(__import__('os').environ.get('K','6')));rng=random.Random(7)
 def rooted(n):   # all rooted trees with n nodes, as strings
     if n==1:return ['()']
     out=set()
@@ -21,7 +21,7 @@ def size(s):return len(s)//2
 cnt=collections.Counter();bad=[]
 def test(adj,fam):
     m=len(adj)-1
-    if m<6 or m>200:return
+    if m<int(__import__('os').environ.get('K','6')) or m>200:return
     cnt[fam]+=1
     if find(T(adj),rng) is None:bad.append((fam,m,adj));print('NOPIECE',fam,m,adj)
 SH=[s for n in range(1,8) for s in rooted(n)]

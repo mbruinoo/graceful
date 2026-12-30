@@ -34,7 +34,7 @@ def rtree():
 t0=time.time();N=0;bad=0;mx=0
 while time.time()-t0<int(sys.argv[3]):
     a=gadget() if N%3 else rtree()
-    if len(a)<7:continue
+    if len(a)<8:continue
     N+=1;mx=max(mx,len(a)-1)
     try:run(a,rng)
     except NoPiece as e:
