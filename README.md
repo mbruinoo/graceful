@@ -7123,7 +7123,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 
 ## 46. For each k, "every tree is k-gracious" is a finite check
 
-![a 21-node tree on a clock of 4: random numbers, then five separate nodes changed](figures/clock_step.png)
+![a 21-node tree mod 4: random numbers, then five separate nodes changed](figures/mod_step.png)
 
 **Theorem (Proved; 30 Dec 2026).** Let k be any whole number. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is k-gracious (section 45).
 
