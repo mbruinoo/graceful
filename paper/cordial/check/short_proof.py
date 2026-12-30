@@ -453,4 +453,5 @@ def run():
     print("ALL PASSED" if failed == 0 and bad == 0 else "FAILED")
 
 
-run()
+if __name__ == "__main__":
+    run()
