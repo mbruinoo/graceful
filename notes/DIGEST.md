@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 08:25 UTC (claims in one Lean file)
+
+* One short file now states our claims in Lean; a checking program confirms the proved ones match. The two lobster theorems rest on a trusted computation step, listed apart. Three are stated only.
+
 ## 30 Dec 08:18 UTC (end shapes, second reader)
 
 * Passed: all 65 cases close, in two independent programs. Hours of computing, not rerun here. Status is the helm's.
