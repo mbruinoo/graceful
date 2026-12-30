@@ -111,7 +111,7 @@ def combine(state, child):
         for a,ha in every:
             if fits(o[0],newF,(ha,)):
                 if bad((o,a)): return None
-                pairs.add((tuple(sorted((o,a))), (ha,)))     # o's children are inside this node too
+                pairs.add((tuple(sorted((o,a))), tuple(split(o[0]))+(ha,)))   # remember which children o uses up
     nD1 = frozenset(set(D1)|set((a,h) for a in C1))
     nD2 = frozenset((p,hs) for p,hs in pairs if size(p[0][0])+size(p[1][0])<Q2)
     return (newF, big, nD1, nD2, w+cw)
@@ -160,32 +160,73 @@ for s in range(MAX):
         print(f"saturated: {len(allst)} node states, {len(allty)} branch types, none new after {last} edges",flush=True)
         break
 else: sys.exit("not saturated")
-# pumping check: a cycle means arbitrarily large trees with no piece
+import pickle
+if os.environ.get('DUMP'): pickle.dump((allst,allty),open(os.environ['DUMP'],'wb'))
+# All directions.  A tree can be rooted at its centroid, where no branch holds more than half the edges.  So trees with no
+# piece are bounded if (a) a node cannot take children without limit and (b) no node has two children of unbounded kinds.
 idx=lambda lst,x,d: next(i for i,t in enumerate(lst) if d(t,x))
-G={}
+plants={}; joins=[]                      # node state -> branch kind;  (state, branch) -> state
 for i,st in enumerate(allst):
     t=plant(st)
-    if t is not None: G.setdefault(('s',i),set()).add(('t',idx(allty,t,dom)))
+    if t is not None: plants[i]=idx(allty,t,dom)
     for j,ty in enumerate(allty):
         n=combine(st,ty)
-        if n is not None:
-            m=('s',idx(allst,n,sdom))
-            G.setdefault(('s',i),set()).add(m); G.setdefault(('t',j),set()).add(m)
-sys.setrecursionlimit(100000); seen={}; 
-def size_of(v):   # largest number of edges of a tree mapped to v; raises on a cycle
-    pass
-colour={}
-stack=[]
-def dfs(v):
-    colour[v]=1; stack.append(v)
-    for u in G.get(v,()):
-        if colour.get(u)==1:
-            cyc=stack[stack.index(u):]
-            print("NOT CLOSED: a repeating step through", len(cyc), "kinds:")
-            for kind,i in cyc: print(" ", "node" if kind=='s' else "branch", (allst[i][4] if kind=='s' else allty[i][3]) or "(bare node)", "" if kind=='t' else "small-children %s big %d" % (allst[i][0], allst[i][1]))
-            sys.exit(1)
-        if u not in colour: dfs(u)
-    stack.pop(); colour[v]=2
-for v in list(G):
-    if v not in colour: dfs(v)
-print(f"CLOSED k={k} Q1={Q1} Q2={Q2}: no repeating step; every large tree has a piece (checks {good.cache_info().currsize})")
+        if n is not None: joins.append((i,j,idx(allst,n,sdom)))
+G={}
+for i,j in plants.items(): G.setdefault(('s',i),set()).add(('t',j))
+for i,j,m in joins:
+    G.setdefault(('s',i),set()).add(('s',m)); G.setdefault(('t',j),set()).add(('s',m))
+def reach(v):
+    seen=set(); todo=list(G.get(v,()))
+    while todo:
+        u=todo.pop()
+        if u not in seen: seen.add(u); todo.extend(G.get(u,()))
+    return seen
+R={v:reach(v) for v in G}
+cyc=[v for v in G if v in R[v]]
+inf=set(cyc).union(*[R[v] for v in cyc]) if cyc else set()
+ninf=sum(1 for v in inf if v[0]=='t')
+print(f"kinds: {len(allst)} node states, {len(allty)} branches, {ninf} of them of unbounded size",flush=True)
+# (a) node -> node steps only
+H={}
+for i,j,m in joins: H.setdefault(i,set()).add(m)
+def hreach(v):
+    seen=set(); todo=list(H.get(v,()))
+    while todo:
+        u=todo.pop()
+        if u not in seen: seen.add(u); todo.extend(H.get(u,()))
+    return seen
+loops=[i for i in H if i in hreach(i)]
+has=set()
+while True:
+    new={m for i,j,m in joins if (('t',j) in inf or i in has)}-has
+    if not new: break
+    has|=new
+two=[(i,j) for i,j,m in joins if i in has and ('t',j) in inf]
+if loops:
+    i=loops[0]; print(f"(a) FAILS: {len(loops)} node states can take children without limit, e.g. {allst[i][4]}")
+else: print("(a) holds: a node takes boundedly many children")
+if two:
+    i,j=min(two,key=lambda p:size(allst[p[0]][4])+size(allty[p[1]][3]))
+    print(f"(b) FAILS: {len(two)} joins give a node two unbounded children, e.g. {allst[i][4]}{allty[j][3]}")
+else: print("(b) holds: no node has two unbounded children")
+if loops or two: print(f"NOT CLOSED k={k} Q1={Q1} Q2={Q2}"); sys.exit()
+# size bound:  L = largest branch of a bounded kind, D = most children at a node; a tree with no piece has <= 2*D*L edges
+def longest(start_nodes, succ, weight):
+    memo={}
+    def f(v):
+        if v not in memo: memo[v]=max([0]+[weight(v,u)+f(u) for u in succ.get(v,())])
+        return memo[v]
+    return f(start_nodes)
+D=longest(0,H,lambda v,u:1)
+S={}; T={}                                # largest number of edges in a bounded kind
+while True:
+    ch=False
+    if S.get(0) is None: S[0]=0; ch=True
+    for i,j in plants.items():
+        if ('t',j) not in inf and i in S and S[i]+1>T.get(j,0): T[j]=S[i]+1; ch=True
+    for i,j,m in joins:
+        if ('s',m) not in inf and i in S and j in T and S[i]+T[j]>S.get(m,-1): S[m]=S[i]+T[j]; ch=True
+    if not ch: break
+L=max(T.values())
+print(f"CLOSED k={k} Q1={Q1} Q2={Q2} in all directions: D={D}, L={L}, every tree with more than {L if not ninf else 2*D*L} edges has a piece (checks {good.cache_info().currsize})")

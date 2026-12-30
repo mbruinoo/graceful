@@ -1,5 +1,42 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+## Round 3: cut in all directions (30 Dec). **For referee; nothing is claimed for k = 6.**
+
+**What the program finds.** With pieces at up to three nodes and the paper's repair, **every tree with more than 340 edges has a piece that goes back mod 6**. So a smallest tree with no 6-gracious labelling,
+if there is one, has at most 340 edges. **This does not yet give "every tree is 6-gracious":** the trees from 21 to 340 edges that have no piece are not labelled here (the published computer check stops at 20 edges).
+One program, unrefereed.
+
+| k | Q1, Q2 (most edges in a piece at one node; at two or three) | node kinds, branch kinds (of unbounded size) | a tree has a piece once it has more than |
+|---|---|---|---|
+| 2 | 4, 4 | 2, 1 (0) | 1 edge |
+| 3 | 6, 6 | 6, 3 (0) | 5 edges |
+| 4 | 12, 12 | 23, 13 (0) | 11 edges |
+| 5 | 20, 20 | 36, 20 (0) | 19 edges (all covered by the published check, so k = 5 is complete: a control) |
+| 6 | 30, 30 | 347, 244 (108) | 340 edges |
+| 6 | 36, 30 | 557, 438 (252) | 400 edges |
+| 6 | 36, 36 | 387, 268 (108) | 400 edges |
+
+Run: `g++ -O3 -shared -fPIC -o search.so search.cpp && python3 close3.py 6 30 30 200` (about 6 minutes).
+
+### The argument, for the referee
+1. A **kind** is everything about a rooted branch that decides which pieces it can take part in: which small branches sit at its node, and the pieces (and pairs of pieces) deeper inside, with their colours. The program grows
+   all kinds of rooted tree that contain no good piece, merging only identical ones.
+2. A kind is **unbounded** if it lies on, or after, a cycle of the derivation graph; otherwise every tree of that kind has at most L edges.
+3. Checked: (a) a node takes at most D children; (b) no node has two children of unbounded kinds.
+4. Root a tree with no good piece at its centroid. No branch holds more than half the nodes. By (b) at most one branch has more than L edges; by (a) there are at most D branches. So the tree has at most 2DL edges.
+
+### What to attack
+* `good()` in `close3.py`, above all the repair: the node next to the cut is relabelled, and the new nodes must supply the complete sets plus the one number and the one length that left with the old node.
+* That `combine()` never accepts two pieces that overlap. **A bug of exactly this kind was found and fixed during this round** (a pair held a piece at the current node without recording which branches it used). The round 2
+  table below was made before the fix; k = 2 to 5 were rerun after it and still close.
+* No second program yet checks either half ("no tree avoids the list", "every labelling is right"). The good pieces are not written out as a certificate file.
+* A search that reaches its step limit counts as "does not go back", which can only keep a tree in the list.
+
+### Next
+Label the finitely many trees with no piece: carry, with each kind, the set of its labellings' remainder counts (small excess over complete sets only), so that the closure itself shows every surviving tree has one.
+
+---
+
 **Result (second round, 30 Dec).** A compiled closure with the paper's repair reproduces the theorems of Grannell, Griggs and Holroyd for k = 2, 3, 4, 5 (**Classical**; this is a control, one program). For **k = 6 it did not
 close** in the hour. The program only cuts away from one root, and the trees it got stuck on do have a piece when cut from the other side, so **no tree without a piece is known**.
 
