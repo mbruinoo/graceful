@@ -25,7 +25,7 @@ orders of the same kind of blocks.)*
 | Handle | Plain meaning |
 |---|---|
 | places | colour the nodes in two colours; number each colour 0, 1, 2, …; α-labelling = the sums along the edges are 0, …, n − 2, once each |
-| block, boundary, cut edge | a piece of a leg (a path) labelled by itself and stacked above the others; between neighbouring blocks; a tree edge between two blocks |
+| block, boundary, cut edge | a piece of a leg (a path) labelled by itself and stacked above the others; between neighbouring blocks; a tree edge joining two different blocks, not necessarily neighbouring ones |
 | arrangement | how many pieces each leg has (1, 2 or 3), the order of the blocks, and which tree edge serves which boundary |
 | polyhedron | the set of leg lengths (given by linear inequalities) for which one arrangement certainly has cut points |
 

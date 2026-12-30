@@ -24,7 +24,7 @@ place s by (number of nodes of that colour) − 1 − s, which turns each edge s
 |---|---|---|
 | places | colour the nodes in two colours, adjacent nodes differing; number each colour 0, 1, 2, … separately. An α-labelling is the same as such a numbering in which the **sums** along the edges are 0, 1, …, n − 2, each once (label = place for one colour, n − 1 − place for the other) | path of 2 nodes: places 0 and 0 |
 | block | a piece of path (or the single centre node) labelled by itself, then stacked: its places are raised by the number of nodes of each colour in the blocks below | |
-| boundary, cut edge | between two neighbouring blocks; a tree edge between two blocks | |
+| boundary, cut edge | the dividing line between neighbouring blocks; a tree edge joining two different blocks, not necessarily neighbouring ones | |
 | h(n), g(n) | n/2 rounded down, rounded up | h(13) = 6, g(13) = 7 |
 
 ## 1. Two facts used
