@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 08:18 UTC (end shapes, second reader)
+
+* Passed: all 65 cases close, in two independent programs. Hours of computing, not rerun here. Status is the helm's.
+
 ## 30 Dec 08:12 UTC (smaller size limit)
 
 * A first version brings the size limit in the finite check down from about 10 to the 24 to about 10 to the 7 (times k squared). Unrefereed; a referee is on it. Still far too large to check by computer.
