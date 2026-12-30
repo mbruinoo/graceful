@@ -6986,6 +6986,37 @@ theorem's sizes), first written in [`WHAT_STOPS.md`](src/lobster/WHAT_STOPS.md) 
 [`what_stops_A.md`](tools/meet/referee/what_stops_A.md); `sh notes/proofs/check_top_junction_B/run.sh`; rows 423, 424, 429. Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
+### 43.11 Small trees of any shape on a long stretch
+
+**Theorem (Proved, computer-assisted; 30 Dec 2026).** Take a lobster stretch with at most 3 edges per node, and let some of its spine
+nodes belong to other trees, the *guests*: **any** trees that have an α-labelling, joined at **any** of their nodes, with nodes of any
+degree. Let M be the most nodes in a guest. If between two guests, before the first and after the last there are at least
+max(67, 3M + 16) nodes of ordinary stretch, mixed as in 43.8, then the whole tree has an α-labelling. (When M is 12 or more, two
+neighbouring guests that are both joined deep inside need about twice that between them; proof file, §2.) The two spine ends can stand
+on chosen places near the ends of their sides, or the last one almost anywhere above the guests.
+
+*Example.* Five stars with 9 leaves, hung by any node on a stretch with 67 nodes between neighbours and at both ends.
+
+![the pieces stacked, and one real tree of 30 nodes with its linear diagram](figures/guests_B.png)
+
+**With junctions (Proved, computer-assisted; 30 Dec 2026).** The theorem of 43.8 holds with guests on its stretches, if a chosen stretch
+is free of guests for 3|B| + 2 max(67, 3M + 16) + 50 nodes from its junction, |B| the nodes of the branch it outweighs, and is long enough
+where it is chosen from both ends (proof file, §5).
+
+**Why it matters.** Everything before this in §43 has at most 3 edges per node and a short list of twigs. Here the hung trees are of any
+shape, down to a few nodes, and there may be any number of them; the price is the distance between them.
+
+**Method and prior work.** A guest is rigid; the runs on its two sides put their ends where it needs them (Statement D, 43.4), and
+Kotzig's joining rule (1973, Lemma 5) stacks the pieces. Nearest results: Kotzig 1973, Theorem 6 (a long enough path added to any
+tree), and Barrientos and Minion 2016 (α-trees of matching sizes). Unread: Barrientos 2020 on α-graphs with pendent paths.
+
+**Open.** Guests closer together; guests under the many balanced junctions of 43.10.
+
+Proof: [`guests_B_29dec.md`](notes/proofs/guests_B_29dec.md) (reader B; own check passed); first written in
+[`GUESTS.md`](src/lobster/GUESTS.md), first part; referee [`guests_A.md`](tools/meet/referee/guests_A.md). By hand: everything except
+Statement D. Checks: 1,130 whole trees to 78,046 nodes, 0 wrong, and other trees by two further programs. One command:
+`sh notes/proofs/check_guests_B/run.sh` (about 12 minutes). Ledger rows 436, 440, 443.
+
 ## 44. Graceful trees obtained by joining at a chosen node
 
 **Theorem (Proved; 26 Dec 2026).** Let A be a caterpillar with at most 3 edges at every node from the classes of §42

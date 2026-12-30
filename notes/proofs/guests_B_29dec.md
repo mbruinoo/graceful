@@ -19,7 +19,8 @@ last there are at least 67 nodes of ordinary spine with its leaves and legs, wit
 Barrientos and Minion 2016 (α-trees of matching sizes joined). A statement of the form above was not found in what we have
 read; Barrientos 2020 on α-graphs with pendent paths (EJGTA) is unread. No new search by me.
 
-**Reader B's check: passed** (29 Dec 2026, §6). Computer-assisted only through Statement D. First writer
+**Reader B's check: passed** (29 Dec 2026, §6). Computer-assisted only through Statement D. **Status: Proved** (Theorems 1 to 3; README §43.11;
+set by the helm, 30 Dec 2026; §7 is a lead, not refereed). First writer
 [`GUESTS.md`](../../src/lobster/GUESTS.md) (first part; its second and third parts are not covered here), referee A
 [`guests_A.md`](../../tools/meet/referee/guests_A.md), whose repair is carried (§2: "tight" does not depend on the
 reading direction). This page needs no other page except the input quoted in §1.
