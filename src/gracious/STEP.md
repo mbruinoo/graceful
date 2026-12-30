@@ -83,3 +83,10 @@ reach of this method.** Reaching k of order m is the business of absorption argu
 
 ## Numeric check
 [check/large.py](check/large.py): random trees and paths of 3,000 to 5,001 nodes, k = 3 and 5: random values on R meeting 2c, then changes on I only, reach the exact counts every time.
+
+## Ideas only: k between a small power of m and m, bounded degree (nothing here is checked)
+1. Drop Fourier: label at random, then repair the leftover counts by switches on the independent nodes of 2a, each switch moving one unit between two classes.
+2. A switch needs a node with the right pattern, so about q ≫ k^δ·log k: perhaps k near m / log m using leaves (δ = 1) and near √m using paths (δ = 2).
+3. For the path case, switch two adjacent nodes, or short stretches, so that one move has many patterns to choose from; that might bring paths up to the leaf range.
+4. For k close to m the classes hold only a few each: set aside an absorbing reservoir first and label the rest nearly exactly (as for approximately graceful trees, Adamaszek and others).
+5. The exact end game is then the rainbow-absorption problem of Müyesser and Pokrovskiy, with differences and two colour classes instead of sums; try their machinery before building one.

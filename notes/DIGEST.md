@@ -5,6 +5,14 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 05:45 UTC (every k is a finite check, first referee)
+
+* The first referee found no gap: for each number of remainders, all large enough trees work, so only finitely many remain. Second reader launched. Not Proved yet.
+
+## 30 Dec 05:40 UTC (6-gracious, second reader)
+
+* Passed. The part that says every large enough tree has a removable piece is now argued by hand. Only the labellings of 109 small pieces rest on computer. The new hand argument still wants a second reading. Not Proved.
+
 ## 30 Dec 05:31 UTC (7-gracious, referee A)
 
 * The first referee passed seven too. The second reader will state six and seven together. Not Proved yet.
