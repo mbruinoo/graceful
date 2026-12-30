@@ -44,10 +44,10 @@ precompileModules = true
 name = "Lobster4NineTheorem"
 roots = ["Lobster4Nine.Cert", "Lobster4Nine.Theorem", "Lobster4Nine.ExceptionIsos", "Lobster4Nine.Final"]
 
-# Large trees are A-cordial, from (S) as a hypothesis; and Erdős–Ginzburg–Ziv for finite abelian groups.
+# All large trees are A-cordial (Cordial/Small.lean); Erdős–Ginzburg–Ziv for finite abelian groups.
 [[lean_lib]]
 name = "Cordial"
-roots = ["Cordial.Main", "Cordial.EGZ"]
+roots = ["Cordial.Main", "Cordial.EGZ", "Cordial.Hall", "Cordial.Fill", "Cordial.Fill2", "Cordial.Count", "Cordial.Theorem", "Cordial.Final", "Cordial.Small"]
 
 # The claims file and the module that gathers its proofs, for `lake comparator` (see STATEMENTS.md).  Not default targets.
 [[lean_lib]]
