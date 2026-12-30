@@ -7,6 +7,9 @@ was got out of it. All numbers are **Observations**, one run each, unrefereed.
 
 ![accuracy, play, and a tree the setter grows](../../figures/learned_player.png)
 
+Phone-sized: [accuracy against model size](../../figures/learned_accuracy.png) (`src/figs/learned_accuracy.py`) and
+[one game on 25 nodes, lost](../../figures/learned_game.png) (`src/figs/learned_game.py`).
+
 ## Words
 
 | word | meaning | example |
@@ -26,6 +29,7 @@ names; three runs; also the choice of which node to open). About 65% are won. Th
 
 | weights | 10-16 | 17 | 18 | 19 |
 |---|---|---|---|---|
+| *always say "can be finished"* | *67.3* | *64.9* | *64.8* | *64.3* |
 | 209 (straight line) | 83.6 | 84.3 | 84.7 | |
 | 989 | 86.4 | 87.1 | 87.2 | 87.2 |
 | 2,225 | 86.8 | 87.4 | 87.5 | 87.5 |
@@ -56,6 +60,26 @@ Finished out of 40, random trees / awkward trees (`awkward.py`). "Take-backs" al
 With take-backs the model is not clearly better than random moves that avoid the dead test. A tree of n nodes asks for n right choices
 in a row, so 91% per position is far too little. These losses are the model's: every tree to 19 nodes is winnable.
 
+## Where it first goes wrong (`losses.py`)
+
+A game of 18 nodes places 17 edges, each time choosing a waiting node and then what to hang where. If each were one independent
+judgment at 91%, 0.91^17 = 1 game in 5 would survive; the model finishes 14 of 200 (1 in 14). The exact solver labels every choice made:
+
+| | 14 nodes (300 games) | 18 nodes (200 games) |
+|---|---|---|
+| finished | 89 | 14 |
+| first losing move, median (middle half) | 7 of 13 (7 to 8) | 10 of 17 (9 to 11) |
+| it was: which waiting node to work on | 78% | 85% |
+| it was: which branch to attach | 22% | 15% |
+| it was: the right branch at the wrong end | 0 | 0 |
+
+"Losing" means a win is no longer guaranteed from what the note shows. So the losses are mostly **one kind of move: which waiting
+node gets the next edge**, a little past the middle of the game. That choice is scored by the same model on a flagged node, and was
+not trained by ranking the nodes against each other; that is the obvious thing to try.
+
+In the pictured 25-node game, judged with the whole tree known, the move after which it cannot be finished is the 12th (length 13,
+from 23 down to 10, which cuts the large block of unused numbers in two). The model still gave it 91%.
+
 ## What it leans on (`ablate.py`, shuffle one group of facts, 18 nodes, from 89.9%)
 
 | facts shuffled | falls by |
@@ -76,7 +100,8 @@ and was not run.
 * Trained at 14 nodes against the player above it reaches trees the player fails 100 times in 100 (random trees: 62).
 * What it grows: bushy balanced trees, degree at most 4 or 5, many branch nodes, few long paths, short. At 14: 3.4 branch nodes and
   diameter 6.5, against 2.8 and 8.2 for random trees; the same leaning at 18 and 25.
-* Every tree of 14 and 18 is winnable, so these are failures of the player. 40 of its 25-node trees were handed to the exact solver
+* Every tree of 14 and 18 is winnable, so these are failures of the player. Against the exact solver the setter scores nothing:
+  200 of 200 of its trees at 14 and 200 of 200 at 18 can be finished (`versus_exact.py`). 40 of its 25-node trees were handed to the exact solver
   (opponent limited to splits seen in those 40, a weaker test): all 40 win.
 * One round of co-training (player learns from the setter's trees, then a new setter): the old setter's trees fall from 100 to 81
   failures at 14; the new setter finds the same kind of tree. Random trees got worse (62 to 72), so nothing was gained overall.
