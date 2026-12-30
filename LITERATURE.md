@@ -246,3 +246,15 @@ proofs of Langlands reciprocity for GL(n) over number fields, the grand Riemann 
 * **Nearest tool:** a mean-value bound of Halász type for character sums mod a prime, uniform in the prime (`GaussianModel/AllRanks/SmallDirections/Halasz.lean`). Our k-gracious theorem (README 46) uses character sums of the same kind, so
   it is a possible way to lower the bound 10²⁴k⁴ for prime k. Not tried.
 * **Way of working:** see `notes/process_notes.md`, last section.
+
+## The short mod k argument, 30 December 2026
+
+Details and read marks: [`notes/lit_hall_modk_30dec.md`](notes/lit_hall_modk_30dec.md).
+
+| source | what it gives | read |
+|---|---|---|
+| M. Hall, *A combinatorial problem on abelian groups*, Proc. AMS 3 (1952) 584–587 | any n elements of a group of order n adding to 0 are the differences of two orderings | **not read** (blocked); statement checked against [Sun's survey](https://arxiv.org/abs/math/0411289), Thm 2.1 |
+| [Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280), harmonious labellings | large bounded-degree trees; Hovey for k ≫ Δ announced, not proved (§6) | **passages** (§1, §6) |
+| [Müyesser, Pokrovskiy](https://arxiv.org/abs/2204.09666), random Hall–Paige | zero-sum partitions of large groups; no tree labelling seen | **passages** (introduction) |
+| [Erickson and others](https://arxiv.org/abs/2211.10044), Klein cordial trees | Hovey's leaf lemma for abelian groups; four leaves at once for Z₂×Z₂ | **passages** (§3–5) |
+| Driscoll–Krop–Nguyen [six-cordial](https://arxiv.org/abs/1604.02105), Driscoll [seven-cordial](https://arxiv.org/abs/1909.12351) | Hovey's leaf lemma: mk to mk + ⌊k/2⌋ + 1 nodes | **passages** |

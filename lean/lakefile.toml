@@ -43,3 +43,10 @@ precompileModules = true
 [[lean_lib]]
 name = "Lobster4NineTheorem"
 roots = ["Lobster4Nine.Cert", "Lobster4Nine.Theorem", "Lobster4Nine.ExceptionIsos", "Lobster4Nine.Final"]
+
+# The claims file and the module that gathers its proofs, for `lake comparator` (see STATEMENTS.md).  Not default targets.
+[[lean_lib]]
+name = "Statements"
+
+[[lean_lib]]
+name = "StatementsProof"

@@ -1,0 +1,4 @@
+repair: trials 30000 stuck 0 swaps 94361
+section 6 shapes: ok
+brute force 7500 {'needs>max(b,b2)': 100, 'needs>b+b2': 0}
+control, threshold K=b (must get stuck sometimes): 2214 of 3000

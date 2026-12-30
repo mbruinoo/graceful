@@ -1,0 +1,20 @@
+6 path GRACIOUS {'n': 2114780, 'c': 1, 'case': 6, 'q': 528694, 'tries': 9, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.69} 12s
+6 legs7 GRACIOUS {'n': 2114780, 'c': 1, 'case': 6, 'q': 528690, 'tries': 8, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.64} 10s
+6 subdiv GRACIOUS {'n': 2114780, 'c': 1, 'case': 6, 'q': 525301, 'tries': 1, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.39} 5s
+6 comb_few GRACIOUS {'n': 2114780, 'c': 1, 'case': 6, 'q': 422956, 'tries': 1, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.28} 5s
+6 comb_9th GRACIOUS {'n': 2114780, 'c': 1, 'case': 5, 'q': 234975, 'tries': 2, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.44} 4s
+6 comb_leaves GRACIOUS {'n': 2114780, 'c': 6, 'case': 5, 'q': 881162, 'tries': 4, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.44} 5s
+6 random GRACIOUS {'n': 2114780, 'c': 8, 'case': 5, 'q': 529013, 'tries': 6, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.47} 10s
+6 control noC [('FAIL: no r (t1 candidates 0)', 3), ('FAIL: no r (t1 candidates 2)', 1)]
+6 control wrongr [('FAIL: leftover class: size mod k 0, sum 3', 4)]
+6 control oneclass [('FAIL: pop from empty list', 4)]
+8 path GRACIOUS {'n': 3049856, 'c': 1, 'case': 6, 'q': 762463, 'tries': 4, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.62} 11s
+8 legs7 GRACIOUS {'n': 3049856, 'c': 1, 'case': 6, 'q': 762462, 'tries': 23, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.56} 31s
+8 subdiv GRACIOUS {'n': 3049856, 'c': 1, 'case': 6, 'q': 757505, 'tries': 3, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.45} 9s
+8 comb_few GRACIOUS {'n': 3049856, 'c': 1, 'case': 6, 'q': 609971, 'tries': 4, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.53} 12s
+8 comb_9th GRACIOUS {'n': 3049856, 'c': 1, 'case': 5, 'q': 338873, 'tries': 2, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.55} 6s
+8 comb_leaves GRACIOUS {'n': 3049856, 'c': 8, 'case': 5, 'q': 1334313, 'tries': 5, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.44} 9s
+8 random GRACIOUS {'n': 3049856, 'c': 8, 'case': 5, 'q': 762996, 'tries': 12, 'flatfail': 0, 'patfail': 0, 'C': 1, 'dev': 0.66} 23s
+8 control noC [('FAIL: no r (t1 candidates 2)', 4)]
+8 control wrongr [('FAIL: leftover class: size mod k 0, sum 4', 4)]
+8 control oneclass [('FAIL: pop from empty list', 4)]

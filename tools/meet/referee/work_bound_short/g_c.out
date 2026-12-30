@@ -1,0 +1,11 @@
+[2, 2, 2] path CORDIAL {'n': 3049852, 'c': 1, 'case': 6, 'q': 762462, 'tries': 13} 5s
+[2, 2, 2] legs7 CORDIAL {'n': 3049852, 'c': 1, 'case': 6, 'q': 762461, 'tries': 4} 6s
+[2, 2, 2] subdiv CORDIAL {'n': 3049852, 'c': 1, 'case': 6, 'q': 757512, 'tries': 1} 5s
+[2, 2, 2] comb_few CORDIAL {'n': 3049852, 'c': 2, 'case': 6, 'q': 609970, 'tries': 2} 5s
+[2, 2, 2] comb_9th CORDIAL {'n': 3049852, 'c': 1, 'case': 5, 'q': 338873, 'tries': 2} 3s
+[2, 2, 2] comb_leaves CORDIAL {'n': 3049852, 'c': 8, 'case': 5, 'q': 1334313, 'tries': 1} 5s
+[2, 2, 2] random CORDIAL {'n': 3049852, 'c': 8, 'case': 5, 'q': 762299, 'tries': 1} 6s
+[2, 2, 2] control noC {'FAIL no r_i': 5}
+[2, 2, 2] control wrongcycle {'FAIL Z != sum z': 5}
+[2, 2, 2] control nohalf {'FAIL Z != sum z': 5}
+[2, 2, 2] control noparity {'built': 5}

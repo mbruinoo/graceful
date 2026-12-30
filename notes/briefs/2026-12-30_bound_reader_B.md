@@ -1,6 +1,6 @@
 # Brief: reader B on the smaller bound, m ≥ 10⁷k²·ln(16k) (30 Dec 2026; the stronger model, ordered by the acting helm)
 
-**Paused 30 Dec 08:19** on the acting helm's order: BOUND.md §§8–9 may replace the Fourier proof; reader B would read that instead.
+**Paused 30 Dec 08:19** on the acting helm's order: BOUND.md §§8–9 may replace the Fourier proof; reader B would read that instead. **Resumed 08:23 on §§8–9** (the author's sketch run held).
 
 First version: [`BOUND.md`](../../src/gracious/BOUND.md). Referee A: [`bound_A.md`](../../tools/meet/referee/bound_A.md), stands (optional fix: cite the end of step B section 2 as reused). This is a real improvement (k from about the fourth root of m to about its square root), so it gets the deciding read.
 

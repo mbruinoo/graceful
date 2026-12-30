@@ -5,6 +5,22 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 08:52 UTC (short proof passed)
+
+* The short proof of the size limit, for differences and for sums, passed its second reader and then a referee on the parts nobody had read. Much smaller limit, no heavy machinery. The helm sets the status.
+
+## 30 Dec 08:32 UTC (good opening, then exact search)
+
+* A good opening saves about a quarter of the game, but the part an exact search must still finish grows with the tree (one run). So this does not give a method for large trees.
+
+## 30 Dec 08:25 UTC (short proof of the size limit)
+
+* The helm's idea worked on first test: a short counting argument, with no heavy machinery, covers all the trees of the finite check with a far smaller size limit. Unrefereed; two readers are on it.
+
+## 30 Dec 08:25 UTC (claims in one Lean file)
+
+* One short file now states our claims in Lean; a checking program confirms the proved ones match. The two lobster theorems rest on a trusted computation step, listed apart. Three are stated only.
+
 ## 30 Dec 08:18 UTC (end shapes, second reader)
 
 * Passed: all 65 cases close, in two independent programs. Hours of computing, not rerun here. Status is the helm's.
