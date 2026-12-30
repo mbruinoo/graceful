@@ -1,13 +1,11 @@
 import Mathlib
 
 /-!
-# All large trees are `A`-cordial — **from (S), an explicit hypothesis**
+# All large trees are `A`-cordial — the last step, from (S)
 
-This is **not** a formal proof of the whole theorem.  `(S)` (README 46, sums: trees with few leaves at every node are
-`A`-cordial once large) is assumed, as `Cordial.SHyp`; it is proved on paper only
-(`notes/proofs/short_B_30dec.md`).  What is checked here are sections 1 to 3 of
-`notes/proofs/alltrees_B_30dec.md`: (S) implies that for every finite abelian group `A` the trees that are not
-`A`-cordial have boundedly many nodes (Conjecture 6.3 of Erickson and others, arXiv 2211.10044).
+Here `(S)` (trees with few leaves at every node are `A`-cordial once large) is a hypothesis, `Cordial.SHyp`: this
+file is sections 1 to 3 of `notes/proofs/alltrees_B_30dec.md`.  `Cordial/Small.lean` proves what is needed of (S) and
+states the theorem with no hypothesis (`Cordial.conjecture_6_3`).
 
 Section 3 is shorter here than on paper: no logarithm is needed.  Taking all but fewer than `k` leaves off one node
 adds at most one node that is not a leaf, so by induction `2k·(inner nodes) ≤ 2k(K+1) + (edges)` for a tree that is
