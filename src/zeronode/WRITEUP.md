@@ -110,3 +110,46 @@ On random trees ([`next_big.py`](next_big.py): 150 of 17 nodes, 60 of 24, 40 of 
 
 ## Run
 `g++ -O3 -march=native -pthread -o second second.cpp && ./second 14 D/no14` (4 threads; 13 under a second, 14 4 s, 15 33 s, 16 385 s). `python3 others.py D 14`, `python3 next.py D 14`, `python3 legs.py` (seconds), `python3 shapes_check.py 12` (35 s, needs ortools), `python3 next_big.py 17 150 1`, `24 60 2`, `31 40 3` (under 3 minutes each).
+
+# Round 2: the k longest edges (30 Dec 2026)
+**Found.** With the longest edge between two non-leaf nodes, the next longest was free of everything but parity in every tree tried that has 8 or more non-leaf nodes (all trees to 18 nodes; structured and random trees to 40).
+**The same statement for the three longest edges Fails**: there is a tree with as many non-leaf nodes as you like where a consistent choice never occurs, with a short written reason. So there is no rule "the k longest edges are free once there are g(k) non-leaf nodes" as stated, already at k = 3.
+
+**Expected, written before the first run:** k = 2: no refusal outside parity once there are 8 non-leaf nodes (17 and 18 nodes). k = 3: the same with a larger number, about 10; parity still the only other obstruction.
+
+A *choice* of the k longest edges fixes the edges of lengths N, N-1, ... (N = n-1) and the numbers on their ends; x -> N - x is used once, to put the length N-1 at the end numbered 0.
+"Parity" means: the numbers on the nodes with an even number of edges (or on all the others) are already fixed and add to the wrong parity.
+
+## Two longest edges
+| trees | which | choices | refusals outside parity |
+|---|---|---|---|
+| 17 nodes | all 38,044 with 8+ non-leaf nodes | 1.76 million | 13, **every one with a leaf edge as the longest** |
+| 18 nodes | all 106,657 with 8+ non-leaf nodes | 5.40 million | 19, the same |
+| 15 to 40 nodes | 2,940 symmetric trees of `nasty.py`, up to 25 choices each, longest inner | 45,789 | 0 |
+| 30 and 40 nodes | 1,994 and 1,500 random trees, sampled, longest inner | 34,125 and 30,000 | 0 |
+| 12 to 40 nodes | 61 paths, brooms, combs, spiders, longest inner | 3,002 | 0 |
+
+The search finds labellings (each is checked); what it does not settle goes to CP-SAT, which gave the refusals above and "yes" to everything else. **Not done:** a second exact program for the refusals.
+
+**Conjecture (two longest edges).** In a tree with at least 8 non-leaf nodes, let the longest edge join two non-leaf nodes. Then every choice of the longest and next longest edge that parity allows occurs in a graceful labelling.
+Evidence: the table, and part D above to 16 nodes. The condition on the longest edge is needed: with a leaf edge longest there are refusals with up to 14 non-leaf nodes at 18 nodes (long paths hung on a big star, for one).
+
+## Three longest edges: Fails
+![the fork family at 15 nodes](../../figures/fork_refusal.png)
+
+**The family.** A node c with L >= 2 legs of 2 nodes (c - p - q) and one more arm c - a - b, where b has two leaves x and y. n = 2L + 5, L + 3 non-leaf nodes. Choose b = 0, a = N, x = N - 1, y = N - 2. **No graceful labelling does this.**
+*Reason (argued here, not refereed).* The numbers left for c and the legs are 1..N-3, and the lengths left are 1..N-3. Length N-3 is more than any difference inside 1..N-3, so it is the edge a - c, and c = 3.
+Length N-4 is then too long for an edge at c (at most N-6), so it is a leg edge p - q, which must be {1, N-3}. Length N-5 is also too long for an edge at c, so it is a leg edge too: {1, N-4} or {2, N-3}. Either shares a node with {1, N-3}, and leg edges share none. ∎
+Parity does not forbid it. The longest edge a - b joins two non-leaf nodes. `fork_family.py` (CP-SAT) says no for every L from 2 to 20 and yes for L = 1.
+
+**Not broken:** the version where all three fixed edges join non-leaf nodes. Exhaustive to 18 nodes, every refusal of that kind has at most 8 non-leaf nodes. Coarse counts for k = 3 with only the longest inner: refusals with 8 non-leaf nodes at 13 to 18 nodes, and with 9 at 17 and 18; 4.4 million choices at 17 nodes, 13.6 million at 18.
+The family above shows why that maximum creeps up. k = 4 was not run.
+
+## What it would give
+The two-edge Conjecture contains the longest-edge conjecture for trees with 8 or more non-leaf nodes, so it would make all of those graceful. What is left, at most 7 non-leaf nodes, is where [Younso 2611.01141](https://hexagonmath.org/2611.01141v1) applies
+when there are enough leaves for the core ([`LITERATURE.md`](../../LITERATURE.md): its host marks it not human-checked; its estimates were not checked here). With at most 7 core nodes there are finitely many cores, so the two together would leave finitely many trees.
+**It is not yet an induction**: nothing here gets a tree's choice from a smaller tree's. And the family shows that fixing more edges is not a free way to strengthen the hypothesis.
+
+## Run (round 2)
+`g++ -O3 -march=native -o klong klong.cpp`; `python3 gen.py 17 > t17; INNER=1 ./klong 3 8 < t17 > k3; python3 settle_k.py k3 -t 10 > s3; python3 k_sum.py s3`. On 4 cores: k = 2 at 17 nodes under 2 minutes, at 18 about 4 minutes; k = 3, 15 to 17 together under 3 minutes, 18 about 6.
+`python3 fork_family.py 20` (under 1 minute). `nasty.py` and `rnd.py` as above, `./klong 2 8 25`.
