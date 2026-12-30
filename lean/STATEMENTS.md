@@ -30,13 +30,13 @@ now built into Lean as `lake comparator`) on the 12 Lean theorems with [`stateme
 
 It ran as the administrator of a throwaway container, against a downloaded Mathlib, which its instructions advise against.
 
-**To run it again** (after `lake build`; in a copy of `lean/` whose `.lake/packages` is a real folder, not a link):
+**To run it again** (`.lake/packages` must be a real folder, not a link):
 
 ```sh
-printf '\n[[lean_lib]]\nname = "Statements"\n[[lean_lib]]\nname = "StatementsProof"\n' >> lakefile.toml
-printf 'import Lobster4Nine.Final\nimport ThreeSteps.Final\nimport Graceful.TheoremJ\nimport Graceful.Diameter4\n' > StatementsProof.lean
-lake comparator --config statements.json      # ends at the native_decide axiom, after the statements have matched
+lake build && lake comparator --config statements.json   # ends at the native_decide axiom, after the statements have matched
 ```
+
+The file of claims and [`StatementsProof.lean`](StatementsProof.lean), which gathers the proofs, are not part of a plain `lake build`.
 
 **Limits.** In the last four rows Lean has only checked that the statement makes sense, on small examples in the file;
 not that it is true, and not that the size conditions of 43.10 can all be met. There each end stretch is read from the
