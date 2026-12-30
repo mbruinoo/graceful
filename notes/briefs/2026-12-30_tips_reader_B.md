@@ -1,6 +1,6 @@
 # Brief: reader B on tips at end stretches (30 Dec 2026)
 
-Referee A: **stands with a small repair** ([`tips_A.md`](../../tools/meet/referee/tips_A.md): "W ≤ ℓ/400 at worst" is false
+Referee A: **stands with a small repair** ([`guests_tips_A.md`](../../tools/meet/referee/guests_tips_A.md): "W ≤ ℓ/400 at worst" is false
 for the second theorem, ℓ/100; the lemma holds for g ≤ f − 6m, so 9/10 stands). Write the clean, corrected proof in one
 file, `notes/proofs/tips_B_29dec.md`, from [`GUESTS.md`](../../src/lobster/GUESTS.md) "Third part": the three README §43.10
 theorems and the top node with a tip on every end stretch. It counts only if your own check passes: your own program, not

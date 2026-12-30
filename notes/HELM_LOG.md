@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 01:10 UTC: Tips: referee A stands with a small repair, reader B out (row 445). Lopsided junctions stacked to any depth: written argument, no referee yet (row 446). The tips referee's report had been saved over the older `tips_A.md`, which README cites for "many short legs on one node"; the old report is restored exactly from git and the new one is now `guests_tips_A.md` (its programs stay in `tips_A/`).
 * 30 Dec, 00:55 UTC: **Guests: Proved** (computer-assisted), new README §43.11, with the junction theorem of §43.8; rows 436, 440, 443. Referee A stood with a small repair, reader B passed, the deputy's rerun matched, and I read reader B's §§1 to 5 by hand. §7 (only deep guests can clash) stays a lead.
 * 30 Dec, 00:50 UTC: **Budget raised by the author: soft 85%, hard 90%** of the week's usage. Entered in `CLAUDE.md`. Working lines: new research launches stop at 80%, from 85% only checks already running are finished, at 90% everything stops.
 * 30 Dec, 00:40 UTC: Author asked for a real tree beside abstract pictures, same colours. Done for the tip picture (`figures/guests_tip_example.png`, 18 nodes, four arrangements, root on 1, 2, 8, 9), made by me; standing rule entered in `CLAUDE.md`; GLOSSARY has Guest and Tip.
