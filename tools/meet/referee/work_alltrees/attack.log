@@ -1,0 +1,18 @@
+C=3 K=2kC, t=2k+2: {'trees': 300, 'rounds': 1657, 'twice': 0, 'sums ok': 300, 'left to (S)': 57, 'diff ok': 141, 'control inner=1 failed (sums)': 117, 'control pair broken: fail': 117, 'control inner=1 passed (sums)': 24} worst i/(n/k-3)=0.481
+C=5 K=2kC, t=2k+2: {'trees': 263, 'rounds': 2590, 'twice': 0, 'sums ok': 263, 'left to (S)': 94, 'diff ok': 125, 'control inner=1 failed (sums)': 101, 'control pair broken: fail': 101, 'control inner=1 passed (sums)': 24} worst i/(n/k-3)=0.512
+C=10 K=2kC, t=2k+2: {'trees': 171, 'rounds': 3097, 'twice': 0, 'sums ok': 171, 'left to (S)': 186, 'diff ok': 81, 'control inner=1 failed (sums)': 57, 'control pair broken: fail': 57, 'control inner=1 passed (sums)': 24} worst i/(n/k-3)=0.516
+C=25 K=2kC, t=2k+2: {'trees': 112, 'rounds': 4149, 'twice': 0, 'sums ok': 112, 'left to (S)': 224, 'diff ok': 55, 'control inner=1 failed (sums)': 31, 'control pair broken: fail': 31, 'control inner=1 passed (sums)': 24} worst i/(n/k-3)=0.512
+C=8 K=6kC: {'trees': 82, 'rounds': 1382, 'twice': 0, 'sums ok': 82, 'left to (S)': 30, 'diff ok': 41, 'control inner=1 failed (sums)': 33, 'control pair broken: fail': 33, 'control inner=1 passed (sums)': 8} worst i/(n/k-3)=0.482
+CONTROL K=2k << 2kC: {'trees': 34, 'rounds': 1296, 'twice': 0, 'bound i<=n/k-3 broken': 34} worst i/(n/k-3)=1.368
+CONTROL t=k/3 (too small): {'trees': 34, 'rounds': 312, 'twice': 0, 'sums ok': 3, 'diff ok': 1, 'control inner=1 failed (sums)': 1, 'control pair broken: fail': 1, 'bound i<=n/k-3 broken': 31} worst i/(n/k-3)=2.275
+(S) pattern tail k=2: hubs 56, exact 1.17e-04 <= 1/(8k^2)=3.12e-02: True
+(S) pattern tail k=3: hubs 103, exact 1.02e-04 <= 1/(8k^2)=1.39e-02: True
+(S) pattern tail k=8: hubs 400, exact 2.91e-05 <= 1/(8k^2)=1.95e-03: True
+(S) pattern tail k=64: hubs 5324, exact 1.91e-07 <= 1/(8k^2)=3.05e-05: True
+(S) pattern tail k=512: hubs 59622, exact 1.48e-09 <= 1/(8k^2)=4.77e-07: True
+size 4 12476649.250079017 12000000.0
+size 8 54897256.70034767 55000000.0
+inequality failures k<3000: 0
+C(80,80) Z9xZ3-cordial numbering found: True
+C(908,17) Z9xZ3-cordial numbering found: True
+C(8,548) Z9xZ3-cordial numbering found: True
