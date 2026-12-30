@@ -3,7 +3,7 @@
 **What is proved here.** A tree with at most Δ edges at each node and at least C(Δ)·k nodes can be labelled by **any** finite abelian group G with k elements so that node numbers and edge differences (or edge sums) hit
 **any** prescribed evenly spread counts, as long as one evident sum condition holds. In particular every such tree is k-gracious, and A-cordial for every abelian group A with |A| ≤ n/C. No group has to be left out.
 Case B (few leaves) is a different and shorter argument than the first version's. First version: [`CONSTANT.md`](../../src/gracious/CONSTANT.md); referee A: [`constant_A.md`](../../tools/meet/referee/constant_A.md).
-This file is self-contained apart from two classical theorems. The status is the helm's to set.
+This file is self-contained apart from two classical theorems. **Status: Proved** (README 46.1). Section 4 was refereed separately: [`gadget.md`](../../tools/meet/referee/gadget.md).
 
 ![one node's number changes two edge lengths and nothing else](../../figures/constant_B_gadget.png)
 
@@ -34,7 +34,7 @@ Let N : G → counts add to n and M : G → counts add to n − 1, both flat. Wr
 **Theorem.** There is C = C(Δ) such that for every G and every such T with n ≥ C·k, a labelling with node counts N and difference counts M exists iff (C) holds; the same for sums.
 
 **Corollaries.** (1) T is k-gracious: take G = Z_k, N = the counts of 0..n−1 and M = the counts of 1..n−1. Either colouring will do (if x works for one, n−1−x works for the other), so take the one in which the free nodes below are top;
-then ε = +1 is the only half of (C) the proof uses, and ΣlM − ΣyN = 0. (2) T is A-cordial for A = G: take a flat N in which no element is used more often than 0, and M = N with one 0 removed; then ΣlM = ΣyN and M is flat.
+then ε = +1 is the only half of (C) the proof uses, and ΣlM − ΣyN = 0. (2) For sums: T is A-cordial for A = G: take a flat N in which no element is used more often than 0, and M = N with one 0 removed; then ΣlM = ΣyN and M is flat.
 
 **Which case.** L = number of leaves. **Case A:** L ≥ n/20. I = the leaves of the commoner colour among leaves; q = |I| ≥ n/40; δ = 1.
 **Case B:** L < n/20. Call m *deep* if all nodes within distance 2 of m (m included) have degree 2. The nodes that are not of degree 2 number at most 2L (there are fewer than L nodes of degree ≥ 3) and their total degree is at most 4L
@@ -128,7 +128,7 @@ By reading; its programs and referee A's were not opened.
 * **Otherwise, cyclic statement:** no gap found in Lemma A, the reserve, the cut, or the greedy step. Referee A's three repairs are wording; "linear in k" is the right phrase, not "the order of k is right".
 * **It does not carry over to other groups as written.** Its Lemma A is by parity of k (cyclic only). Its case B pairs lengths as {l, l−h} with h ∈ {0, 1} and joins the odd ones along the path 0, 1, …, k−1. In Z₂^d that path does not exist;
  the same idea would need a shift per generator, so d = log₂k kinds of free node, and C would depend on the group, not on Δ alone. §4 here replaces it (no shifts fixed in advance, hence no constants per position to record).
-* **An error of my own caught by the bookkeeping:** renumbering m is not free for differences (Θ moves by 4h). Without the gadget with −e the finish fails; the check has that as a control.
+* **An error of my own caught by the bookkeeping:** renumbering m is not free for differences (Θ moves by 4h). Without the gadget with −e the finish fails for differences whenever 4e ≠ 0; the check has that as a control.
 * **Which groups resist:** none, among finite abelian groups.
 
 ## 7. What is machine-only

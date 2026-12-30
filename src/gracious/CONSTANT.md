@@ -1,6 +1,6 @@
 # Bounded degree: every number used a constant number of times (k = n/C) (30 Dec 2026)
 
-**Theorem (status: first version, unrefereed).** For every Δ there is C = C(Δ) such that for every k ≥ 2, **every tree with at most Δ edges at each node and n ≥ C·k nodes is k-gracious.**
+**Theorem (status: superseded by [`constant_B_30dec.md`](../../notes/proofs/constant_B_30dec.md), Proved).** For every Δ there is C = C(Δ) such that for every k ≥ 2, **every tree with at most Δ edges at each node and n ≥ C·k nodes is k-gracious.**
 No condition on the leaves. The argument is elementary and uses no probability: copies of small pieces are numbered so that they are exactly balanced, the few nodes left are numbered one at a time, and M. Hall's theorem with
 Erdős–Ginzburg–Ziv finishes, as in [`BOUND.md`](BOUND.md) §8–§9. C is astronomically large.
 
