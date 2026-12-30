@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 03:24 UTC: Author: keep going on the building game. Helm pilot `ending.cpp`: with one waiting node, notes of two levels have all-purpose endings as far as searched; the only bricks to name are Van Bussel's two stars on a stem. The hard part is several waiting nodes; passed to the rulebook session.
 * 30 Dec, 03:17 UTC: Bred-rule unit read: 75 misses to 20 nodes, each fixed by one exception; not from equal branches (the helm's claim was wrong: the 14-node tree has stars of 5 and 4 leaves; picture and note corrected). No bounded state, so no follow-up unit; the building game is the line for a proof.
 * 30 Dec, 03:16 UTC: Building game (rulebook session): a win at a fixed depth for all n would prove the conjecture; first losses at 6, 11, 16, 18 nodes for depths 1 to 4. Continued: stems as one item, then named pieces, free choice of root. Star slicing checks the table. SLICE2 pushed; most-degree joint with a good tie holds to 16.
 * 30 Dec, 03:02 UTC: Usage 68% all models at 03:02 UTC (65% at 00:13), about 1 point an hour; reset in 28 hours. One more unit ordered: `2026-12-30_micro_note.md` (Sonnet), the author's micro models used to measure which facts the note between moves needs. Then hold until something ends.

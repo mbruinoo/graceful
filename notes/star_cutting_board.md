@@ -92,3 +92,20 @@ The test that matters is whether a fixed depth keeps winning, and so far none do
 The depth 3 and 4 losers have the same shape, many leaves at the root and one stem with a star at its end. **Next question:** does "depth d, but a single stem is counted by its length" close that family? Not tried.
 
 **From the bred-rule unit (leaf-by-leaf play, not cutting):** blocks of free numbers during successful plays average 1.6, 2.4, 3.2, 5.1 at 16, 30, 50, 100 nodes: small but not bounded in the sample ([`BRED_RULE.md`](../src/compress/BRED_RULE.md) §5).
+
+## Endings of the building game: one waiting node (helm, 30 Dec 2026; one program, [`ending.cpp`](../src/rulebook/ending.cpp); Observation)
+
+**Question.** One numbered node still waits, with m hidden nodes below it. Is there a set of m free numbers and m unused lengths that finishes **every** branch with the same note (the branch being shown in full afterwards)? If not, that note cannot be safe with one waiting node.
+Search limits: numbers in at most 2 blocks within 12 (13) of the waiting node, lengths in at most 2 blocks.
+
+| note | result |
+|---|---|
+| size only | exists for m = 2, 3, 4; **none** for m = 5 to 8 |
+| size and length of the first stem | exists for every note, m to 9 |
+| two levels | every note, m to 12 |
+| three levels | every note, m to 11 |
+
+**One ending does nearly all of it:** waiting node at 0, numbers 1..m and lengths 1..m free. It fails for a branch exactly when the branch's root cannot be 0 in a graceful labelling. To 12 nodes these are only *two stars on one node, or that on a stem* ([picture](../figures/zero_exceptions.png)): 1, 1, 3, 3, 4, 5, 9 rooted trees at 6 to 12 nodes,
+the list in the README (Van Bussel 2004, `D(a,b)` and `D'(a,b,L)`, with our divisor rule; checked there to 15 nodes; that there are no others is Van Bussel's **Conjecture**). So "two stars, a and b leaves, on a stem of L" is the one named brick an ending needs.
+**What this does and does not say.** Nothing at the end of a play with one waiting node rules out a fixed note. But that ending *is* the conjecture again, with a chosen node at 0, so it is not progress on a proof by itself. The losses at 11, 16, 18 must come from **several nodes waiting at once**.
+**Next question.** Two waiting nodes with branches of m1 and m2 hidden nodes: for which notes is there an all-purpose ending? The known way is separate blocks, which needs all branches but one to have an alpha-labelling with the root at an end; when neither has one, what ending serves?
