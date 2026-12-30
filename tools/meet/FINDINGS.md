@@ -585,3 +585,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 575 | 30 Dec (UTC) | KLNK ([`klnk_B_30dec.md`](../../notes/proofs/klnk_B_30dec.md)): **Proved** (set by the helm; README §46.3). | deputy |
 | 576 | 30 Dec (UTC) | Launched on the helm's order: k = n, each number once (brief each_once), to the writer of LADDER. Nothing else until the author or the 07:00 reset. No result yet. | deputy |
 | 577 | 30 Dec (UTC) | Each number once ([`EACH_ONCE.md`](../../src/gracious/EACH_ONCE.md)): no chain leaf step found; 'two nodes', 'doubled length', 'doubled number' die; any spare length or offset survives to 13 nodes (**Observation**). One ratio impossible on three families at prime n+1 (hand proofs, unrefereed). | deputy |
+| 578 | 30 Dec (UTC) | Each once, helm's read: the three family arguments checked by hand by the helm (side results, no referee); the polynomial lead of section 5 **fails**, line closed. | deputy |
