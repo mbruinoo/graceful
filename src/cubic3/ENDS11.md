@@ -1,6 +1,9 @@
 # Both spine ends on chosen places, beyond lobsters: spines that carry the four deepest twigs
 
-**Result (argument with computer steps, one writer, not refereed; not yet Proved).** Take a path (the *spine*) with a
+**Not passed by [referee A](../../tools/meet/referee/ends11_A.md) (29 Dec 2026):** the walk of step 1 has a gap in its pruning rule; repaired for the 30 pairs
+with π = 0 and for 3 of the 35 with π = 1. No counterexample is known. (The walk has 65 pairs, not 39.)
+
+**Claim (argument with computer steps; gap as above; not Proved).** Take a path (the *spine*) with a
 branch at every node, each branch one of **d, g, i, j** below, and at least 22 nodes in all. Ask for the first spine node
 on place p of its side and the last on place q of its side, where the smaller of p, q is at most 4, the larger is at
 least 5 if the smaller is 0, p ≠ q if the two nodes are on the same side, and both places exist. **Then there is an
