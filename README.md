@@ -7189,7 +7189,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 **Theorem (Proved; 30 Dec 2026).** There is a constant C such that every tree with at least C·k·ln k nodes that are **not leaves** (k ≥ 2) is A-cordial for every abelian group A with k elements, and k-gracious, however its leaves are arranged. So from the order **k² ln k** nodes on, every tree is.
 
 * **Method:** one leaf per parent is kept for the small corrections; all other leaves are numbered in blocks of k by theorems of Hall and of Erdős, Ginzburg and Ziv, and a block uses every value once, so large bunches never matter. This one proof gives the corollary above on its own.
-* **Proof:** [`smaller_B_30dec.md`](notes/proofs/smaller_B_30dec.md) (reader B; `sh notes/proofs/check_smaller_B/run.sh`; no computation in the proof); first writer [`SMALLER.md`](src/alltrees/SMALLER.md); referee [`smaller_A.md`](tools/meet/referee/smaller_A.md). The constants are explicit and large: it gives a smaller size than k³ ln k only from k = 1359 on.
+* **Proof:** [`smaller_B_30dec.md`](notes/proofs/smaller_B_30dec.md) (reader B; `sh notes/proofs/check_smaller_B/run.sh`; no computation in the proof); first writer [`SMALLER.md`](src/alltrees/SMALLER.md); referee [`smaller_A.md`](tools/meet/referee/smaller_A.md). The case of few parents of leaves has a shorter proof, section 4 of the [paper draft](paper/cordial/draft.md) ([referee A](tools/meet/referee/section4_gadget_A.md), [second reader](tools/meet/referee/section4_gadget_B.md)); with it C is the same for all groups (the longer version needs one more ln k when A has many cyclic factors). The constants are explicit and large: it gives a smaller size than k³ ln k only from k = 1359 on.
 * **Where it stops:** trees with few inner nodes and fewer than about k leaves at each.
 
 ![one leaf per parent, the others in blocks](figures/smaller_B.png)
@@ -7246,3 +7246,15 @@ The same file has the version for sums (Theorem 2) and one without the logarithm
 
 First bound. Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
 [`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).
+
+### 46.2 Long bare paths come off
+
+**Theorem (Proved; 30 Dec 2026).** Let k ≥ 1. In a tree with a k-gracious labelling, 2k new nodes can be put on any edge and numbered so that the longer tree is k-gracious, with no old number changed. The same for k-cordial.
+So a smallest tree that is not k-gracious (or not k-cordial) has no 2k nodes of degree 2 in a row. For sums in Z₂×Z₄ and Z₂³ the same holds with 16 nodes.
+
+![eight new nodes put into an edge, modulo 4](figures/path_insert.png)
+
+* **Method:** the cycle 0, 0, 1, −1, 2, −2, …, k−1, −(k−1) uses every remainder twice on its nodes and twice on its edges; cut it at the number of one end of the edge and splice it in. By hand, for every k.
+* **Proof:** [`paths_B_30dec.md`](notes/proofs/paths_B_30dec.md) (reader B; `sh notes/proofs/check_paths_B/run.sh`); first writer [`MOD8.md`](src/gracious/MOD8.md); referee [`mod8_A.md`](tools/meet/referee/mod8_A.md). Cutting a piece off and putting it back is the method of Grannell, Griggs and Holroyd 2001.
+* **Not reached:** "every tree is 8-gracious"; trees with many branch nodes and short paths are not touched.
+

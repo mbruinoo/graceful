@@ -1,5 +1,7 @@
 # Order k·ln k: an augmenting path does the matching (30 Dec 2026)
 
+**Read "order k·ln k" below as: for cyclic A, or a bounded number g of cyclic factors.** For all A at once W, and so 6Wk, is of order k·(ln k)² ([referee A](../../tools/meet/referee/klnk_A.md)). The g term comes only from section 4 of `smaller_B`.
+
 **Status: first version, unrefereed.** A = any abelian group with k ≥ 2 elements (g cyclic factors), L = ln(32k⁴), **W = ⌈max(4·10⁵·L, 400·g·ln(16gk⁴))⌉** (as in [`smaller_B`](../../notes/proofs/smaller_B_30dec.md)).
 
 **Theorem 3.** Let T have t_r leaves at each inner node r. If **Σ_r min(t_r, k) ≥ 5Wk** then T is A-cordial, and for A = Z_k also k-gracious. Nothing else is asked.
