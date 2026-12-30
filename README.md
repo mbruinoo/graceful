@@ -7067,6 +7067,18 @@ Proof: [`guests_B_29dec.md`](notes/proofs/guests_B_29dec.md) (reader B; own chec
 Statement D. Checks: 1,130 whole trees to 78,046 nodes, 0 wrong, and other trees by two further programs. One command:
 `sh notes/proofs/check_guests_B/run.sh` (about 12 minutes). Ledger rows 436, 440, 443.
 
+### 43.12 Deeper branches in the forked trees of 43.8 to 43.10
+
+**Theorem (Proved; computer-assisted; 30 Dec 2026).** The theorems of 43.8, 43.9 and 43.10 (first, second, third theorem and the top node) also hold when stretches are made of the four deeper branches of 43.7 (d: a leg of 3 nodes; g: a node with arms of 1 and 2 nodes; i: arms of 2 and 2; j: a 2-node arm and a node with two leaves), one kind per stretch, old and new stretches in one tree.
+43.10 keeps every constant. In 43.8 and 43.9 a chosen deep stretch has to begin, at its junction, with d or g, or to meet a count of colours.
+
+![stacking at a junction, and the two small facts behind the condition](figures/bricks11_B.png)
+
+* **Why the condition:** a bare node in front of i or of j has no α-labelling (7 and 8 nodes). Whether the theorems fail without the condition is not known.
+* **Rests on:** Statement D (43.4), both spine ends for d, g, i, j (end of 43.7), and a small exhaustive table; the rest is by hand.
+* **Proof:** [`bricks11_B_30dec.md`](notes/proofs/bricks11_B_30dec.md) (reader B; `sh notes/proofs/check_bricks11_B/run.sh`; 807 whole trees to 415,081 nodes, those for 43.10 with relaxed sizes); first writer [`BRICKS11.md`](src/cubic3/BRICKS11.md); referee [`bricks11_A.md`](tools/meet/referee/bricks11_A.md).
+* **Not covered:** the lopsided junctions of 43.10; the addendum of 43.8 on ends.
+
 ## 44. Graceful trees obtained by joining at a chosen node
 
 **Theorem (Proved; 26 Dec 2026).** Let A be a caterpillar with at most 3 edges at every node from the classes of §42

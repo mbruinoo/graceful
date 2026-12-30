@@ -86,3 +86,5 @@ src/compress/compress
 src/compress/minjumps
 src/compress/bredx
 src/gracious/hunt2k
+notes/proofs/check_bricks11_B/lab
+notes/proofs/check_bricks11_B/__pycache__/

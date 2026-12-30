@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 11:16 UTC (deeper branches, second reader)
+
+* Passed: the forked-tree results also hold with deeper branches, with one condition where branches meet. The helm sets the status.
+
 ## 30 Dec 10:43 UTC (hostile final read)
 
 * A stronger model found no gap in the all-but-finitely-many-trees theorem or in the short proof under it, and no earlier proof in print. One conference talk on the subject could not be read.
