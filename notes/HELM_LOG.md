@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 05:53 UTC: Learned player: no cap on the model's size (the author); the test is whether the size needed grows with the tree. STEP.md reader B: stands; status waits for its missing section on trying to break the argument.
 * 30 Dec, 05:51 UTC: The author asks for a learned player for the building game, then reading its weights. Brief written (`notes/briefs/2026-12-31_learned_player.md`); launch after the reset.
 * 30 Dec, 05:49 UTC: Longest-first game, awkward families: no loss at 20, 23, 26; at 29 none in the 2,085 looked at, 9 undecided, run stopped (weaker than the real game, one program). Three half-finished nodes needed at 19 (two before), and the margin from a run's end grows (0 fails at 9, 1 at 18): no rule for all sizes. Session rests until the reset; first question then: does a family of equal stars push these two numbers up without limit?
 * 30 Dec, 05:47 UTC: **Every tree is 7-gracious: Proved** (referee A; the stronger model as reader B with its own check; deputy's rerun). 236 pieces, the covering half written by hand; 1,148 labellings machine-only. After the reset: the same two tables for k = 8 and 9 (for k = 7 only pieces made of stars fail, which hints at one written argument for all k).
