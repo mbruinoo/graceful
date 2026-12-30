@@ -120,13 +120,13 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 | One step past lobsters | every node within 3 edges of the spine; the same five small trees and the family type are the only exceptions | [README 43.7](README.md) |
 | Three long arms | three lobster arms at one node, whatever their lengths; about 30 nodes per arm can be enough | [README 43.9](README.md) |
 | Spines that branch, one heavy side | any number of forks, if each fork has one stretch that outweighs a neighbouring side | [README 43.8](README.md) |
-| Spines that branch, balanced | see picture 10 | [README 43.10](README.md) |
+| Spines that branch, balanced or lopsided | see picture 10 | [README 43.10](README.md) |
 
 *For lobsters with at most 3 edges per node, that they are graceful was claimed first by Younso (2026 preprint), whose method we use; the stronger labelling and the exact exceptions are ours.*
 
 ## 10. The newest result: forks on forks on forks
 
-*Newest as of 29 December 2026. This section is replaced when something bigger comes along.*
+*Newest as of 30 December 2026. This section is replaced when something bigger comes along.*
 
 Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size (they may even be equal), the stretch leading into each fork
 is much shorter than the ones after it, and all the stretches are long and well mixed, the tree is graceful. **Proved.**
@@ -137,6 +137,9 @@ Each bar is a whole branch, already labelled. Its **root** is the node where it 
 
 **Why we like it:** one rule repeats itself. If a branch has room beside its root, two such branches can be joined at a fork, and the bigger branch *again* has
 room beside its root. A property that survives every step like this is what a proof for *all* trees would need.
+
+**New on 30 December: the two sides no longer have to be balanced.** One side of a fork may be a single small stretch and the other side as big as you like, and such lopsided forks can sit above one another, any number of them, if each small stretch is at most half as long as any
+small stretch below it (and far shorter than the big ones). **Proved**, partly by computer. [A real 28-node example of the shape](figures/long_arms16_example.png), much smaller than the sizes the proof needs.
 
 **What is not nice yet:** the trees it covers are enormous (with two levels of forks we labelled one of 51 million nodes), and the stretches have to be long. Real trees are full
 of short twigs.

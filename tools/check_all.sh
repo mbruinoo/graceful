@@ -299,6 +299,12 @@ full && check s43-10f "§43.10 lopsided junctions: rows at the theorem's sizes, 
   "=2:96300 places built, 0 missed" "=1:two edges exchange boundaries: 200 of 200 rejected" \
   "=6:^real .*nodes: ok$" "=2:spoil=(colour|shift).*: labelling wrong" "^ALL PASSED" "!Traceback"
 
+full && check s43-10g "§43.10 stacked lopsided junctions: rows, top node, whole trees, controls (about 20 min, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_16_B/run.sh $B/la16" \
+  "300 trees up to height 8, 33125 places built and verified" "least share of good places on the smallest branch 0.999" \
+  "=3:^control, .*: (39 of 39|69 of 69) failed, as required" "^whole tree top .*440381 nodes.*alpha-labelling$" \
+  "=2:spoil=(colour|shift).*: labelling wrong" "^ALL PASSED" "!Traceback"
+
 full && check s43-11 "§43.11: guests on a stretch, whole trees and controls (about 10 min, 4 cores)" - \
   "sh notes/proofs/check_guests_B/run.sh" \
   "^t1 seed 1: 400 trees right, 0 wrong" "^t2 seed 2: 400 trees right, 0 wrong" "^j seed 4: 200 trees right, 0 wrong" \

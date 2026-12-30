@@ -1687,3 +1687,10 @@ A way of numbering a tree one node at a time, found by breeding formulas (30 Dec
 ![the rule with one exception](figures/bred_exception.png)
 
 See [the write-up](src/compress/BRED_RULE.md).
+
+## Longest edge
+
+The edge of length n - 1 in a graceful labelling. It always joins the nodes numbered 0 and n - 1. In the picture the thick green edge is the longest; the red one never can be
+([`src/zeronode/WRITEUP.md`](src/zeronode/WRITEUP.md)).
+
+![a tree with a possible and an impossible longest edge](figures/longest_edge.png)
