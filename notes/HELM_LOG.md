@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 06:04 UTC: My guess that a piece fails exactly when its one sum comes out wrong is **false** in one direction (the sum rule is necessary, it misses many star pieces). **Conjecture:** for prime k only pieces made of stars fail (checked to 13). Correction to the session's warning: the hard step for all primes is the base, trees with fewer than k edges, which it left out; the step alone would give "for prime k it is enough to check trees with fewer than k edges".
 * 30 Dec, 05:59 UTC: Failing pieces of k edges, k = 3 to 11 (one program): only stars exactly at the primes 3, 5, 7, 11; at 8 and 9 other pairs fail too. My guess "always stars" was wrong. New guess, ordered as a test: a piece fails exactly when all its new nodes have the same weight mod a divisor of k and the one sum comes out wrong.
 * 30 Dec, 05:58 UTC: The version for sums in any finite abelian group: **Proved** (written by reader B, separate referee: stands, no repair). Credit for the two small failing paths corrected to Pechenik and Wise 2012.
 * 30 Dec, 05:55 UTC: The author: "accept up to 93% usage". Taken as this week only: launches to 88, running checks to 90, full stop at 93, no bought credits. The deciding read of the later 43.10 pages moves forward to now.

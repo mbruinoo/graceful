@@ -27,10 +27,12 @@ primes include every pair of stars with i and k − 2 − i leaves at one node, 
 
 **Conjecture.** For prime k, a piece of exactly k edges, at one or two cut nodes, with a branch that is not a star, has a plain labelling for every difference. (Checked k = 3, 5, 7, 11, 13.)
 
-**What would remain for "every tree is k-gracious, k prime", and a warning.**
-* That target for all primes is the gracious tree conjecture itself: for a prime k > 2m a k-gracious labelling is a gracious one. So one of the steps below must be as hard.
-* (a) Prove the Conjecture. Already one branch at one node says: every rooted tree with k edges has such a labelling with its root at 0. That is the hard step, a graceful-type statement about every tree.
+**What would remain for "every tree is k-gracious, k prime"** (corrected by the helm, 30 Dec: the first version left out the base).
+* (a) The Conjecture. One branch at one node already says: every rooted tree with k edges that is not a star on a stem of one edge can be numbered mod k with its root at 0, each remainder once on the new nodes and once on the edges.
 * (b) Reader B's covering argument for general prime k, with stars as the only exceptions, plus a written construction for the larger all-star pieces (now found by swap search).
+* (c) **The base: trees with fewer than k edges.** They have no piece at all, so (a) and (b) say nothing about them. For k > 2m this base is the gracious tree conjecture itself.
+* So (a) and (b) together would not prove the tree conjecture. They would prove: *for prime k, if all trees with fewer than k edges are k-gracious, then all trees are.* That replaces the bound 10²⁴k⁴ of README 46 by k,
+  and with the known base (gracious labellings of all trees to 20 edges, Grannell, Griggs and Holroyd) it would settle k = 11, 13, 17, 19.
 
 ## The two tables for k = 8, 9 and 11: are the failing pieces all made of stars? (30 Dec)
 
