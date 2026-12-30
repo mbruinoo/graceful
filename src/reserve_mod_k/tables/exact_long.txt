@@ -1,0 +1,2 @@
+n 250 r 32 cores 20 cover 1 eject 0
+n 500 r 50 cores 16 cover 1 eject 0

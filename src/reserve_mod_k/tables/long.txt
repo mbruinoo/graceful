@@ -1,0 +1,10 @@
+leaf random 250 201 49 b trials 10 held 10 built 10 solved 9 cores 10 sumrejected 0 toobig 0
+leaf random 250 201 37 b trials 10 held 10 built 10 solved 4 cores 10 sumrejected 0 toobig 0
+leaf random 1000 101 28 b trials 10 held 10 built 10 solved 10 cores 10 sumrejected 0 toobig 0
+leaf random 250 249 56 b trials 10 held 10 built 10 solved 5 cores 10 sumrejected 0 toobig 0
+leaf random 250 249 49 b trials 10 held 10 built 10 solved 1 cores 10 sumrejected 0 toobig 0
+leaf random 1000 201 56 b trials 10 held 10 built 10 solved 10 cores 10 sumrejected 0 toobig 0
+leaf random 1000 201 43 b trials 10 held 10 built 10 solved 9 cores 10 sumrejected 0 toobig 0
+leaf random 1000 301 75 b trials 10 held 10 built 10 solved 3 cores 10 sumrejected 0 toobig 0
+leaf random 1000 301 56 b trials 10 held 10 built 10 solved 1 cores 10 sumrejected 0 toobig 0
+leaf random 1000 499 98 b trials 10 held 10 built 10 solved 0 cores 10 sumrejected 0 toobig 0
