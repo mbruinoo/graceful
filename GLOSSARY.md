@@ -1637,3 +1637,17 @@ A node of the spine where the spine itself branches: three pieces of spine meet 
 The piece of spine from one junction to the next, or from a junction to a free end, together with the leaves and small branches that hang on it. Its size is its number of nodes, hanging ones included. In the picture above under [Junction](#junction), the thick blue bars are two stretches.
 
 ![stretches between junctions](figures/long_arms4_orient.png)
+
+## Guest
+
+A small tree with an [α-labelling](#alpha-labelling), of any shape, that shares one node with the spine of a long [stretch](#stretch)
+([`GUESTS.md`](src/lobster/GUESTS.md)).
+
+![two guests on a stretch](figures/guests.png)
+
+## Tip
+
+A tree with an [α-labelling](#alpha-labelling) hung on the far end of a long [stretch](#stretch). In the picture the tip is pink; the
+stretch is cut in two or three pieces around it, and each piece has its own colour in the tree and in the linear diagram.
+
+![one tree of 18 nodes with a tip, cut and stacked in four ways](figures/guests_tip_example.png)

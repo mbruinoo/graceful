@@ -64,6 +64,9 @@ These come from the author's opening brief; treat them as standing.
 * **A picture with every new statement.** When a reply introduces a candidate, a term or a result, draw one or two
   small examples as a PNG in `figures/` (script in `src/figs/`), commit it, and link it inline in the reply, so the
   author does not have to ask "what is an x?" or "what does x on a y mean?". (Author, 22 Dec 2026.)
+* **An abstract picture gets a real example beside it.** When a picture shows blocks, bars or a scheme, put an actual small tree next to
+  it, labelled, with the same colours for the same parts, and its linear diagram, so the reader sees how the two correspond. The program
+  re-checks the labelling it draws. First one: `figures/guests_tip_example.png`. (Author, 29 Dec 2026.)
 * **Link the words too.** `GLOSSARY.md` has one heading and one picture per term. In replies to the author, link a
   term to its heading (`…/GLOSSARY.md#root`) liberally: the first use in every reply at least, so a quick explainer
   is always one click away. When a new term or candidate appears, add its heading and picture there in the same

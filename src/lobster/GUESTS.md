@@ -178,6 +178,11 @@ for the top node. Everything else is as before.
 
 ![the four arrangements](../../figures/guests_tip.png)
 
+The same four on one real tree of 18 nodes, in the same colours (left the tree, right the linear diagram;
+[`tip_example.py`](../figs/tip_example.py)). The sizes are far below the theorem's; only the order of the pieces is meant.
+
+![one tree, cut and stacked in four ways](../../figures/guests_tip_example.png)
+
 ### Words
 
 | handle | plain meaning | example |
