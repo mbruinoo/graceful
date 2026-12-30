@@ -35,3 +35,16 @@ Definition: matches the statement quoted in `notes/papers_read_9_gracious.md`. I
 
 ## Not checked
 That `check_b.py` + `centroid.cpp` is a correct proof for all sizes was read and tested (above), not proved line by line. Both halves remain computer-only. Status is not mine to set.
+
+## Second pass: the acting helm's attack order (30 Dec 04:31 UTC). Verdict unchanged.
+
+1. **Definition against the paper.** Checked only against our quoted statement (`notes/papers_read_9_gracious.md`): a tree with q edges has q + 1 nodes; node remainders as among 0..q, length remainders as among 1..q; length = up − down.
+   That is what `check_a.py` and my `verify` test. The one-node tree (no edges) is trivially fine. **I could not read the paper**: its repository page (oro.open.ac.uk) is blocked from this session. A web search summary of the abstract agrees on k = 2 to 5 for every non-null tree.
+2. **Repair when v or its parent x touches another cut.** v cannot be a second cut node and lies in no taken branch, so its only possible untaken neighbour is x: another cut can touch v only by being x. Then x's number is r_v ∓ b, which is what `L[b]` assumes.
+   x may not lie in another taken branch (the stated condition; `direct.py` enforces it, and downward pieces in `check_b.py` satisfy it automatically). Only one cut is repaired per numbering, so two full cuts that are each other's parent cause nothing.
+   `forced.py` builds, for every listed line and every choice of hub, a tree with the other cut nodes next to the hub or two nodes away, forces that line at the top and runs the whole induction: **259,424 put-backs, 0 failures** (x a cut node 3,667 times over all levels; 4 × 140 s).
+3. **Centroid root, branches of 100 or more counted only.** Holds. A tree with n ≥ 201 nodes and no downward piece, rooted at a centroid: two or more large branches (tested); exactly one, of size L ≤ n/2, leaves n − 1 − L ≥ L − 1 ≥ 99 nodes in small branches (tested);
+   none leaves n − 1 ≥ 200 (tested). Every smaller n is inside the exact table (to 346 nodes), which adds branches in increasing size, so any multiset is reachable. A kind counts as large if its largest size is at least 100.
+4. **Third program for half B** (`family3.py`, finder only): 54,377 structured trees with 6 to 200 edges (m equal branches for every rooted tree of at most 7 nodes, two kinds of branch, spiders, decorated spines, many stars or brooms on one or two nodes):
+   **0 without a listed piece**, 13 s. Five stars of four leaves on a node has one.
+5. **Later papers with k ≥ 6.** Two web searches found none. This is thin: the citation lists of Semantic Scholar and OpenAlex are blocked here, so "cited by" was **not** checked. Bell and Cummins (2019) cite the paper and are already read in `LITERATURE.md`.
