@@ -5,6 +5,26 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 05:20 UTC (longest edge: two shape rules)
+
+* Both readers passed the two rules for which edges can be longest, now with no computer-only step. The three-edge counterexample passed both too. Both await a status.
+
+## 30 Dec 05:05 UTC (6-gracious, referee A)
+
+* The first referee could not break it; one gap in the write-up, easy to repair. Second reader (Opus) launched. Not Proved yet.
+
+## 30 Dec 05:05 UTC (longest-first game checked)
+
+* Two programs agree: placing the longest length first, with stem length and shape names in view, is never lost on trees to 19 nodes. Observation.
+
+## 30 Dec 05:00 UTC (longest edges, round 2)
+
+* Conjecture: with 8 or more non-leaf nodes the two longest edges can be chosen freely unless parity forbids. The same for three edges fails, with a short reason. No induction from it.
+
+## 30 Dec 04:48 UTC (building game check)
+
+* A second, independent program agrees with the building-game table for the first three depths.
+
 ## 30 Dec 04:40 UTC (longest edge; odd-even law)
 
 * The longest-edge question is Van Bussel's (2000); our counts match his table. Two small shapes now have exact rules (unrefereed). Fixing the next-longest edge gives a list of exceptions that grows.
