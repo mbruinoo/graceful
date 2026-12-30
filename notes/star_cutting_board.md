@@ -17,9 +17,13 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | some order works for every tree | to 13 nodes | S+ | rulebook, own program |
 | every order works | Fails at 11 nodes (1 tree of 235) | S | star slicing |
 | always cut most leaves / fewest leaves / joint of least degree | Fails at 11 / 14 / 14 | S | star slicing |
-| always cut at the joint of most degree, best tie | no failure to 13 | S | star slicing |
+| always cut at the joint of most degree, best tie | no failure to 16 | S | star slicing |
 | some order works with +1 | to 15 nodes; **Fails** at 16 (1 tree of 19,320; second program agrees) | S | star slicing |
-| some order works, and length 1 or the longest length stays | to 16 nodes | S | star slicing |
+| some order works, and length 1 or the longest length stays | to 16 nodes; **Fails** at 29 (centre, two 3-leaf stars joined to it, four through a node; all orders; two programs; S holds there) | S | star slicing |
+| the same one of length 1 / longest can stay throughout | to 16 nodes; at 24 (1 direct + 4 through a node, 4 leaves each) only the longest can | S | star slicing |
+| checked: the two 16-node trees under "three blocks and touch an end" fail together, pass alone | confirmed | S | star slicing |
+| checked: "three blocks of numbers, waiting numbers in two" | no failure to 16, exhaustive (`src/stardebt/board_check.py num3,wait2 4 16`) | S | star slicing |
+| some order works on spiders with all legs of 3 edges | 3 to 10 legs; 11, 12 undecided | S+ | star slicing |
 | some order works with +1 | **Fails** at 12 (`0-1 0-2 0-3 1-4 1-5 2-6 2-7 3-8 3-9 4-10 5-11`; four trees at 13); two programs, exhaustive. The same trees build under S with +1 | S+ | rulebook |
 | longest lengths first, no backtracking, best order | builds 171 of 235, 391 of 551, 927 of 1,301 at 11, 12, 13 | S+ | rulebook |
 | longest lengths first, ties chosen well, best order | misses 0 trees to 9 nodes, then 2, 6, 21, 53 at 10 to 13 ([list](../src/rulebook/misses/longest_first_S.txt)); S+: [list](../src/rulebook/misses/longest_first_Splus.txt). Three or more equal branches at one node: 39 of the 53 (all 13-node trees: 667 of 1,301) | S | rulebook |

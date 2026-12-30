@@ -93,16 +93,27 @@ def solve(adj,seq,maxruns=2,consec=True,extra=()):
         if R and 'short' in extra: cl.append([Z[1]])
         if R and 'long' in extra: cl.append([Z[n-1]])
         if R and 'end' in extra: cl.append([Z[1],Z[n-1]])
-        if 'num2' in extra:
+        def atmost_runs(S,k,tag):   # numbers carried by the nodes S lie in at most k blocks
             U=[0]+[new() for a in range(n)]
             for a in range(n):
-                for v in alive: cl.append([-X[v][a],U[a+1]])
-                cl.append([-U[a+1]]+[X[v][a] for v in alive])
+                for v in S: cl.append([-X[v][a],U[a+1]])
+                cl.append([-U[a+1]]+[X[v][a] for v in S])
             C=[]
             for a in range(n):
                 b=new();C.append(b)
                 cl.append([-U[a+1],b] if a==0 else [-U[a+1],U[a],b])
-            card(C,2)
+            card(C,k)
+        if 'num2' in extra: atmost_runs(alive,2,'num')
+        if 'num3' in extra: atmost_runs(alive,3,'num')
+        if 'wait2' in extra:
+            W=[v for v in alive if any(w not in alive for w in adj[v])]
+            if len(W)>2: atmost_runs(W,2,'wait')
+        if 'splus' in extra:        # leaves and joint all above, or all below, the centre
+            up=new()
+            for w in L+[j for j in adj[c] if j in alive]:
+                for a in range(n):
+                    cl.append([-up,-X[c][a]]+[X[w][b] for b in range(a+1,n)])
+                    cl.append([up,-X[c][a]]+[X[w][b] for b in range(a)])
     with Solver(name='cadical153',bootstrap_with=cl) as s:
         r=s.solve()   # no time limit inside: callers kill the process
         if not r: return False,None
@@ -118,6 +129,11 @@ def solve(adj,seq,maxruns=2,consec=True,extra=()):
             assert 'long' not in extra or n-1 in ds
             assert 'end' not in extra or 1 in ds or n-1 in ds
         if 'num2' in extra: assert runs(f[v] for v in alive)<=2
+        if 'num3' in extra: assert runs(f[v] for v in alive)<=3
+        if 'wait2' in extra: assert runs(f[v] for v in alive if any(w not in alive for w in adj[v]))<=2
+        if 'splus' in extra:
+            x=[f[w]-f[c] for w in L]+[f[j]-f[c] for j in adj[c] if j in alive]
+            assert all(d>0 for d in x) or all(d<0 for d in x)
     return True,f
 
 def runs(s): s=set(s);return sum(x-1 not in s for x in s)
