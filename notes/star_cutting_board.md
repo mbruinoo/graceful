@@ -17,9 +17,13 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | some order works for every tree | to 13 nodes | S+ | rulebook, own program |
 | every order works | Fails at 11 nodes (1 tree of 235) | S | star slicing |
 | always cut most leaves / fewest leaves / joint of least degree | Fails at 11 / 14 / 14 | S | star slicing |
-| always cut at the joint of most degree, best tie | no failure to 13 | S | star slicing |
+| always cut at the joint of most degree, best tie | no failure to 16 | S | star slicing |
 | some order works with +1 | to 15 nodes; **Fails** at 16 (1 tree of 19,320; second program agrees) | S | star slicing |
-| some order works, and length 1 or the longest length stays | to 16 nodes | S | star slicing |
+| some order works, and length 1 or the longest length stays | to 16 nodes; **Fails** at 29 (centre, two 3-leaf stars joined to it, four through a node; all orders; two programs; S holds there) | S | star slicing |
+| the same one of length 1 / longest can stay throughout | to 16 nodes; at 24 (1 direct + 4 through a node, 4 leaves each) only the longest can | S | star slicing |
+| checked: the two 16-node trees under "three blocks and touch an end" fail together, pass alone | confirmed | S | star slicing |
+| checked: "three blocks of numbers, waiting numbers in two" | no failure to 16, exhaustive (`src/stardebt/board_check.py num3,wait2 4 16`) | S | star slicing |
+| some order works on spiders with all legs of 3 edges | 3 to 10 legs; 11, 12 undecided | S+ | star slicing |
 | some order works with +1 | **Fails** at 12 (`0-1 0-2 0-3 1-4 1-5 2-6 2-7 3-8 3-9 4-10 5-11`; four trees at 13); two programs, exhaustive. The same trees build under S with +1 | S+ | rulebook |
 | longest lengths first, no backtracking, best order | builds 171 of 235, 391 of 551, 927 of 1,301 at 11, 12, 13 | S+ | rulebook |
 | longest lengths first, ties chosen well, best order | misses 0 trees to 9 nodes, then 2, 6, 21, 53 at 10 to 13 ([list](../src/rulebook/misses/longest_first_S.txt)); S+: [list](../src/rulebook/misses/longest_first_Splus.txt). Three or more equal branches at one node: 39 of the 53 (all 13-node trees: 667 of 1,301) | S | rulebook |
@@ -30,6 +34,8 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | every tree is 6-gracious: certificate of 2301 pieces at up to 3 nodes (with repair), checked by a second program; **unrefereed** (`src/gracious/WRITEUP.md`, round 4) | pieces to 30 edges | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
 | **a test for dead positions, free to use as a cut-off**: every unused length must still fit between a free number and a free or waiting number (necessary; catches 86–89% of dead positions in random play at 11 to 14 nodes). Of the unbuilt part, only "children still open at the parent" helped a 14-weight player | [micro unit](../src/compress/MICRO.md) | any numbering | micro models (the author's idea) |
+| joining rules, copies and known families used together from bricks of at most 9 nodes build every tree to 12 nodes, all but one at 13, 97.7% at 16 (Observation, one program) | [toolbox](../src/toolbox/WRITEUP.md) | exact | helm |
+| an edge between two non-leaf nodes can be the longest, except by the odd-even law and two shapes of diameter at most 5 (Observation, exhaustive to 14 nodes, one program for the "no" answers; random trees to 37 nodes) | [longest edge](../src/zeronode/WRITEUP.md) | exact | helm |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
 Finding and compiling happen in **one** place: this board, kept by the rulebook session, with **one** list of rules. No second rulebook, and no more large learned books: the first did not level off.
@@ -93,6 +99,32 @@ The test that matters is whether a fixed depth keeps winning, and so far none do
 The depth 3 and 4 losers have the same shape, many leaves at the root and one stem with a star at its end. **Next question:** does "depth d, but a single stem is counted by its length" close that family? Not tried.
 
 **From the bred-rule unit (leaf-by-leaf play, not cutting):** blocks of free numbers during successful plays average 1.6, 2.4, 3.2, 5.1 at 16, 30, 50, 100 nodes: small but not bounded in the sample ([`BRED_RULE.md`](../src/compress/BRED_RULE.md) §5).
+
+### The building game with a richer note (30 Dec; `src/rulebook/game.cpp`; block limits 2 lengths / 3 numbers / 2 waiting)
+
+All Observations, unrefereed. "Loses at n" is the first size with a description the player cannot win; "through n" means every
+description wins up to n and nothing larger was decided. Depth = how deep the note looks into a branch (see above).
+
+| the note | depth 2 | depth 3 |
+|---|---|---|
+| child sizes only (before) | loses at 11 | loses at 16 |
+| + a stem (run of one-child nodes) is one item, length known | loses at 14 | through 19 |
+| + a branch is named: path, star on a stem, caterpillar held by its spine end | loses at 18 | through 19 |
+| + the player picks the best start for each tree | loses at 18 | not run |
+
+* Loser at depth 2 with both (18 nodes): `(((())(())()()()())(())(())(())(()))`. Stems alone and names alone (depth 2: 14 and 12) are far
+  weaker than both together.
+* **The player names the start** (depth 2, both words). Always the middle of a longest path: loses at 17; always a node with most
+  neighbours: 15; always the end of a longest path: 14; the centroid (as before): 18. No fixed rule beats the centroid.
+  Choosing tree by tree (`ROOT=choice`) rescues the 18-node loser above (3 of its 7 starts win), but at the same size another tree
+  loses from every start: two joined nodes, each with four legs of 2 nodes ([picture](../figures/game_loser18.png)). So the freedom
+  of start moves the first loss by 0 nodes. One program.
+* **What the move depends on.** The player normally picks which waiting node to grow. Take that freedom away and the game is lost much
+  sooner (depth 2 / 3): only a largest branch 12 / 12; only a smallest 14 / 14; only the node whose number is nearest an end
+  14 / 14; farthest from an end 13 / 13. So the winning strategy does not come from a simple rule of which node to grow.
+* Second program (`game_check.py`, STEM, KIND, PICK): agrees on the description count at depth 2, 10 nodes (124, all win), stem-only
+  loss at 14, names-only 11 win / 12 lose, largest-only loss at 12. The 18-node losses, the "through 19" and the start rules are one
+  program.
 
 ## Endings of the building game: one waiting node (helm, 30 Dec 2026; one program, [`ending.cpp`](../src/rulebook/ending.cpp); Observation)
 

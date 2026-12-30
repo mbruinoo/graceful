@@ -39,6 +39,9 @@ Lines, sorted gaps, ports and classes T, N, B, A are as in README §24–26. The
 of missing vertices of T whose path to the line enters it at v. **Rule M** (found by the early-game worker,
 `src/opening/`): on every line an end dot has the largest demand. A **spare** of v is a leaf child of v.
 
+*Later:* rule M **Fails** in class A at 29 nodes, the spider with legs of 4, 12 and 12 nodes (ledger row 79 of
+[`FINDINGS.md`](../../tools/meet/FINDINGS.md); README §27).
+
 Reproduced here with this folder's code: M in class N holds for all trees with 9 ≤ n ≤ 13 and fails at 14 on exactly one
 tree, `1-0 1-2 0-8 2-3 3-4 3-6 4-5 6-7 8-9 9-10 9-12 10-11 12-13`. In B and A it holds at n = 14, 15, 16. The reported
 bound 17 for M in A follows from §4 (a stricter rule holds there); 17 in B was not re-run.

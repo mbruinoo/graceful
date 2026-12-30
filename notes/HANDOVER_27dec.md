@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 471), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 475), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -68,3 +68,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 30 Dec 03:00 UTC: bred-rule unit (brief bred_rule) given to the compress session (session_01MUVKBChrY4ZEtTj86JTb2M) by the helm's order. The breaks argument stays unrefereed (helm read it, no gap).
 * 30 Dec 03:03 UTC (helm): usage 68 percent at 03:02, about 1 point an hour, reset in 28 h. Micro-note unit launched (brief micro_note). HOLD: nothing new until a unit ends, apart from reader B on ENDS11. Nudged star slicing (push SLICE2) and reader B sixteen (idle since 02:27, runs pending).
 * 30 Dec 03:26 UTC: ENDS11 writer entered the repair; reader B launched (brief ends11_reader_B).
+* 30 Dec 04:14 UTC (helm, on the author's order): launched longest-edge unit (session_01MUVKBG8Bb2ddAjW2PimCEs, brief longest_edge), referee A on the odd-even law and a Haiku listing of repository errors. No launches past 80% usage.

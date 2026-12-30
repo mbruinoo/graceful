@@ -2862,7 +2862,7 @@ Found by a literature search (web only; several primary sources could not be
 opened and are marked in `src/attack2/literature/REPORT.txt`).
 
 * **Conjecture B is Horton's edge search conjecture (2003)**, verified by
-  Horton for `n ≤ 29`. Classical; see section 3.
+  Horton for `n ≤ 29`. A **Conjecture**, and Horton's; see section 3.
 * *Opened 6 Dec (PDFs supplied by the author), confirming credits given
   elsewhere in this file:* Nowakowski and Whitehead, *Ordered graceful
   labellings of the 2-star* (Discrete Math. 233 (2001)): "ordered" means
@@ -6973,7 +6973,16 @@ above B's root, and every edge of B it pushes on has room to give way.
 about 10^11 in the first theorem. In the second and third the smallest trees still grow with H, more slowly. A tree of
 height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the proof's rule and tested from the definition.
 
-**Open.** Lopsided junctions above one another (a written argument, not refereed: [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md)). The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
+**Lopsided junctions above one another (Proved, computer-assisted; 30 Dec 2026).** Lopsided junctions may be stacked, any number of them.
+The big side of each is then a *stack* (one end stretch, or a junction of two, with any number of lopsided junctions above it) or a balanced
+junction of two stacks with lopsided junctions above it. With ℓ the fewest nodes on an end stretch that is not a small S, what is asked is:
+each S has at most ℓ/(100·8^H) nodes, at most ℓ/(300·8^H) when there is a top node; the small stretches at least halve going up; the
+conditions of the first theorem hold, the 2.9 only at unmarked junctions, with 400e + 1500 in place of 320e + 1200. Nothing bounds how many
+times a big side outweighs its S. The step past the single case: the big side may be put upside down, so S always has a place inside it.
+
+![a stack of lopsided junctions, a real 28-node tree of that shape, and its linear diagram](figures/long_arms16_example.png)
+
+**Open.** The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
 nearly equal junction directly over another nearly equal one, and B − S between S/4 and the range of the second theorem. Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
@@ -6995,7 +7004,10 @@ theorem's sizes), first written in [`WHAT_STOPS.md`](src/lobster/WHAT_STOPS.md) 
 [`long_arms_15_B_29dec.md`](notes/proofs/long_arms_15_B_29dec.md) (reader B; own check passed: the stacking at the theorem's sizes, whole trees
 only far below them, to 301,981 nodes, against at least 311 million on one end stretch), first written in
 [`LONG_ARMS_15.md`](src/lobster/LONG_ARMS_15.md), referee [`long_arms_15_A.md`](tools/meet/referee/long_arms_15_A.md);
-`sh notes/proofs/check_long_arms_15_B/run.sh` (40 minutes); rows 442, 447. Commands for the first two:
+`sh notes/proofs/check_long_arms_15_B/run.sh` (40 minutes); rows 442, 447. Stacked lopsided junctions:
+[`long_arms_16_B_30dec.md`](notes/proofs/long_arms_16_B_30dec.md) (reader B; own check passed: the rows at the theorem's size ratios, whole
+trees only far below its sizes, to 608,213 nodes), first written in [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md), referee
+[`long_arms_16_A.md`](tools/meet/referee/long_arms_16_A.md); `sh notes/proofs/check_long_arms_16_B/run.sh` (20 minutes). Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
 ### 43.11 Small trees of any shape on a long stretch
