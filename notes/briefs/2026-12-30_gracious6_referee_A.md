@@ -13,7 +13,7 @@ Report ONCE to the deputy, under 120 words. Branch `claude/youthful-keller-1aenw
 
 ## Added by the acting helm (30 Dec 04:31 UTC): attack in this order
 
-1. The definition against the paper (Grannell, Griggs, Holroyd 2001; our notes `notes/papers_read_9.md`): vertex counts, edge counts, the two-colour rule, non-null trees.
+1. The definition against the paper (Grannell, Griggs, Holroyd 2001; our notes `notes/papers_read_9_gracious.md`): vertex counts, edge counts, the two-colour rule, non-null trees.
 2. The put-back step, above all the repair when the relabelled node **or its parent** touches another cut.
 3. The claim that rooting at the centroid and only counting branches of 100 or more nodes covers trees of every size.
 4. A third program of your own for half B, coarser: random and structured trees to 200 edges, spiders, five stars of four leaves on a node, looking for a tree without a listed piece.
