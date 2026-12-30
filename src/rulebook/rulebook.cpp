@@ -15,6 +15,11 @@ vector<G> trees(int upto){static vector<vector<G>> T;if(T.empty())T={{},{G(1)}};
 // ---------- cut sequence: repeatedly cut the end star with fewest leaves (tie: by code of the rest) ----------
 struct Step{int joint,c;vector<int>L;vector<vector<int>>perms;int rev=0;}; // perms: leaves in order of distance from the centre
 struct Plan{int n;G g;vector<Step>st;/* st[0]=core (joint -1) */};
+void finish(Plan&P){const G&g=P.g;
+ for(auto&b:P.st){vector<pair<pair<int,string>,int>>v;for(int w:b.L){string c=ahu(g,w,b.c);v.push_back({{-(int)c.size(),c},w});}sort(v.begin(),v.end());
+  b.L.clear();vector<int>cls;for(auto&x:v){b.L.push_back(x.second);cls.push_back(b.L.size()>1&&x.first==v[b.L.size()-2].first?cls.back():(int)b.L.size()-1);}
+  vector<int>a=cls;do{vector<int>pm,used(cls.size(),0);for(int c:a)for(size_t i=0;i<cls.size();i++)if(cls[i]==c&&!used[i]){used[i]=1;pm.push_back(b.L[i]);break;}b.perms.push_back(pm);if(vector<int>(a.rbegin(),a.rend())==cls)b.rev=b.perms.size()-1;}while(next_permutation(a.begin(),a.end()));}
+}
 Plan plan(const G&g){int n=g.size();Plan P;P.n=n;P.g=g;vector<char>in(n,1);
  auto deg=[&](int v){int c=0;for(int w:g[v])c+=in[w];return c;};
  auto far=[&](int s){vector<int>d(n,-1),q{s};d[s]=0;for(size_t i=0;i<q.size();i++)for(int w:g[q[i]])if(in[w]&&d[w]<0){d[w]=d[q[i]]+1;q.push_back(w);}return d;};
@@ -27,29 +32,29 @@ Plan plan(const G&g){int n=g.size();Plan P;P.n=n;P.g=g;vector<char>in(n,1);
    string key=f(b.joint,-1);in=keep;if((int)b.L.size()>bsz||key<bk){bsz=b.L.size();bk=key;best=b;}}
   for(int v:best.L)in[v]=0;in[best.c]=0;P.st.push_back(best);}
  reverse(P.st.begin(),P.st.end());
- for(auto&b:P.st){vector<pair<pair<int,string>,int>>v;for(int w:b.L){string c=ahu(g,w,b.c);v.push_back({{-(int)c.size(),c},w});}sort(v.begin(),v.end());
-  b.L.clear();vector<int>cls;for(auto&x:v){b.L.push_back(x.second);cls.push_back(b.L.size()>1&&x.first==v[b.L.size()-2].first?cls.back():(int)b.L.size()-1);}
-  vector<int>a=cls;do{vector<int>pm,used(cls.size(),0);for(int c:a)for(size_t i=0;i<cls.size();i++)if(cls[i]==c&&!used[i]){used[i]=1;pm.push_back(b.L[i]);break;}b.perms.push_back(pm);if(vector<int>(a.rbegin(),a.rend())==cls)b.rev=b.perms.size()-1;}while(next_permutation(a.begin(),a.end()));}
+ finish(P);
  return P;}
 // ---------- states and moves ----------
 const int ND=2048, NA=1968, NC=1280;
 struct State{int n,i;vector<int>lab;u N=0,E=0;}; // N numbers used, E lengths used (bit l)
-struct Mv{int c,s,j=0,t=-1,p=0;}; // p: which leaf gets which number // j core leaves sit in a second block, from t, on the other side // centre number, lowest leaf number
+struct Mv{int c,s,j=0,t=-1,p=0;unsigned set=0;}; // p: which leaf gets which number // j core leaves sit in a second block, from t, on the other side // centre number, lowest leaf number
 struct Run{int lo,hi;};
 static void getruns(u m,int lo,int hi,Run*r,int&k){k=0;for(int x=lo;x<=hi;x++)if(m>>x&1){if(k&&r[k-1].hi==x-1)r[k-1].hi=x;else r[k++]={x,x};}}
 bool apply(const Plan&P,State&S,const Mv&mv,bool commit){ // place step S.i
  int n=S.n;const Step&t=P.st[S.i];int k=t.L.size(),mc=mv.c;if(mc<0||mc>=n||(S.N>>mc&1))return false;u N=S.N|1ull<<mc,E=S.E;
  int x=-1;if(t.joint>=0){x=S.lab[t.joint];int l=abs(mc-x);if(E>>l&1)return false;E|=1ull<<l;}
- auto block=[&](int s,int m){if(!m)return true;if(s<0||s+m>n)return false;u R=((1ull<<m)-1)<<s;if(N&R)return false;if(!(s>mc||s+m-1<mc))return false;if(x>=0&&((s>mc)!=(x>mc)))return false;
+ auto block=[&](int s,int m){if(!m)return true;if(s<0||s+m>n)return false;u R=((1ull<<m)-1)<<s;if(N&R)return false;if(!(s>mc||s+m-1<mc))return false;static const bool S0=getenv("ANYSIDE");if(!S0&&x>=0&&((s>mc)!=(x>mc)))return false;
   int lo=s>mc?s-mc:mc-(s+m-1);u F=((1ull<<m)-1)<<lo;if(E&F)return false;E|=F;N|=R;return true;};
  if(mv.j&&(t.joint>=0||mv.j>=k))return false;
- if(!block(mv.s,k-mv.j)||!block(mv.t,mv.j))return false;
+ if(t.joint<0){if(__builtin_popcount(mv.set)!=k||(mv.set&N)||(mv.set>>n))return false;N|=mv.set;for(unsigned q=mv.set;q;q&=q-1){int l=abs(__builtin_ctz(q)-mc);if(E>>l&1)return false;E|=1ull<<l;}}
+ else if(!block(mv.s,k-mv.j)||!block(mv.t,mv.j))return false;
  if(runs(E)>2)return false;
- if(commit){S.lab[t.c]=mc;vector<int>pos;for(int q=0;q<k;q++)pos.push_back(q<k-mv.j?mv.s+q:mv.t+q-(k-mv.j));stable_sort(pos.begin(),pos.end(),[&](int a,int b){return abs(a-mc)<abs(b-mc);});for(int q=0;q<k;q++)S.lab[t.perms[mv.p][q]]=pos[q];S.N=N;S.E=E;S.i++;}return true;}
+ static const bool L1=getenv("L1");if(L1&&t.joint<0&&!(E>>1&1))return false; // the length 1 stays in the rest after every cut
+ if(commit){S.lab[t.c]=mc;vector<int>pos;if(t.joint<0){for(unsigned q=mv.set;q;q&=q-1)pos.push_back(__builtin_ctz(q));}else for(int q=0;q<k;q++)pos.push_back(mv.s+q);stable_sort(pos.begin(),pos.end(),[&](int a,int b){return abs(a-mc)<abs(b-mc);});for(int q=0;q<k;q++)S.lab[t.perms[mv.p][q]]=pos[q];S.N=N;S.E=E;S.i++;}return true;}
 // all raw moves
-static void moves0(const Plan&P,State&S,vector<Mv>&out){out.clear();int n=S.n,k=P.st[S.i].L.size();for(int c=0;c<n;c++){if(S.N>>c&1)continue;if(!k){Mv m{c,-1};if(apply(P,S,m,false))out.push_back(m);continue;}
+static void moves0(const Plan&P,State&S,vector<Mv>&out){out.clear();int n=S.n,k=P.st[S.i].L.size();for(int c=0;c<n;c++){if(S.N>>c&1)continue;if(P.st[S.i].joint<0){for(unsigned z=(1u<<k)-1;z<(1u<<n);){unsigned lo=z&-z,hi=z+lo;unsigned nz=k?(((hi^z)>>2)/lo)|hi:(1u<<n);Mv m{c,0};m.set=z;if(apply(P,S,m,false))out.push_back(m);z=nz;}continue;}if(!k){Mv m{c,-1};if(apply(P,S,m,false))out.push_back(m);continue;}
   for(int s=0;s+k<=n;s++){Mv m{c,s};if(apply(P,S,m,false))out.push_back(m);}
-  if(P.st[S.i].joint<0)for(int j=1;j<k;j++)for(int s=c+1;s+k-j<=n;s++)for(int t=0;t+j<=c;t++){Mv m{c,s,j,t};if(apply(P,S,m,false))out.push_back(m);}}}
+}}
 void moves(const Plan&P,State&S,vector<Mv>&out){moves0(P,S,out);size_t base=out.size(),np=P.st[S.i].perms.size();for(size_t p=1;p<np;p++)for(size_t i=0;i<base;i++){Mv m=out[i];m.p=p;out.push_back(m);}}
 // descriptor -> move (odd descriptors: the leaf carrying most goes farthest from the centre). Every anchor is an end (or one off an end) of a block of owed lengths or free numbers.
 static bool desc0(const Plan&P,const State&S,int a,Mv&m){int n=S.n;const Step&t=P.st[S.i];int k=t.L.size();
@@ -77,7 +82,15 @@ static bool desc0(const Plan&P,const State&S,int a,Mv&m){int n=S.n;const Step&t=
   Run R;if(e<10){R=f[idx[e/2]];c=(e&1)?R.hi-off:R.lo+off;if(c<R.lo||c>R.hi)return false;}
   else{c= e==10? x+1+off : x-1-off;}}
  if(c<0||c>=n)return false;int s=-1;if(k)s= x>c? c+dlo : c-dlo-k+1;m={c,s};return true;}
-bool desc(const Plan&P,const State&S,int a,Mv&m){m=Mv{0,-1};if(!desc0(P,S,a>>1,m))return false;m.p=(a&1)?P.st[S.i].rev:0;return true;}
+static u newlen(const Plan&P,const State&S,const Mv&m);
+void keepLongest(const Plan&P,const State&S,vector<Mv>&mv);
+static bool pickv(const vector<Mv>&mv,int v,Mv&m){if(mv.empty())return false;
+ auto k=[&](const Mv&a){return make_tuple((v&1)?-a.c:a.c,(v&2)?-(a.p):a.p,(v&4)?-(int)(a.set?a.set:a.s):(int)(a.set?a.set:a.s));};
+ m=*min_element(mv.begin(),mv.end(),[&](const Mv&a,const Mv&b){return k(a)<k(b);});return true;}
+bool deflt(const Plan&P,const State&S,int v,Mv&m){State T=S;vector<Mv>mv;moves(P,T,mv);keepLongest(P,S,mv);return pickv(mv,v,m);}
+const int DF=2040;
+bool desc(const Plan&P,const State&S,int a,Mv&m){if(a>=DF)return deflt(P,S,a-DF,m);m=Mv{0,-1};if(!desc0(P,S,a>>1,m))return false;m.p=(a&1)?P.st[S.i].rev:0;
+ if(P.st[S.i].joint<0){int k=P.st[S.i].L.size();for(int q=0;q<k;q++){int v=q<k-m.j?m.s+q:m.t+q-(k-m.j);if(v<0||v>=S.n||(m.set>>v&1))return false;m.set|=1u<<v;}m.s=0;m.j=0;m.t=-1;}return true;}
 // ---------- features (all bounded) ----------
 const int NF=100; int USE=NF; /* FEATURES=34, 80 or 100 */ typedef array<int8_t,NF> Feat;
 const char*FN[NF]={"first-step","k","k-parity","k-mod3","owed-runs","top-run-len","top-run-parity","bot-run-len","bot-run-parity","top-fits-k","bot-fits-k","x-from-end","x-vs-mid","x-vs-toprun","x-vs-botrun","x-free-below","x-free-above","x+1-free","x-1-free","free-blocks","joint-deg-placed","joint-deg-final","joint-in-core","joint-was-centre","joint-more-stars-later","steps-left","steps-left-parity","next-k","next-same-joint","next-joint-new","leaves-left-parity","x-mod4","toprun-mod3","n-unused",
@@ -133,24 +146,25 @@ void norm(const Plan&P,State&S){if(S.i>0&&S.i<(int)P.st.size()){int x=S.lab[P.st
 State start(const Plan&P){State S;S.n=P.n;S.i=0;S.lab.assign(P.n,-1);return S;}
 // ---------- table ----------
 string key(const State&S){string k(S.lab.size()+1,0);k[0]=S.i+1;for(size_t i=0;i<S.lab.size();i++)k[i+1]=S.lab[i]+2;return k;}
-struct Row{Feat f;B m;long long w;int n;string ex;};
+struct Row{Feat f;B m;long long w;int n;string ex;int tid;};
 struct Ex{ // first example of a row
  string tree;int i;vector<int>lab;};
 typedef pair<Feat,string> Key;
 static string pk(const B&m){string s(256,0);for(int i=0;i<2048;i++)if(m[i])s[i>>3]|=1<<(i&7);return s;}
 static B upk(const string&s){B m;for(int i=0;i<2048;i++)if(s[i>>3]>>(i&7)&1)m[i]=1;return m;}
-struct Tab{map<Key,pair<long long,int>>rows;map<Key,string>ex;long long states=0,inexpr=0,trees=0,nosol=0,moves_=0;string inex;};
+struct Tab{map<Key,pair<long long,int>>rows;map<Key,string>ex;map<Key,int>tid;long long states=0,inexpr=0,trees=0,nosol=0,moves_=0;string inex;};
 string show(const Plan&P,const State&S){string s="edges";for(int i=0;i<P.n;i++)for(int j:P.g[i])if(j>i)s+=" "+to_string(i)+"-"+to_string(j);s+=" | numbers";for(int v:S.lab)s+=" "+(v<0?string("."):to_string(v));s+=" | joint "+to_string(P.st[S.i].joint)+" centre "+to_string(P.st[S.i].c)+" leaves";for(int v:P.st[S.i].L)s+=" "+to_string(v);return s;}
-void tabulate(const G&g,Tab&T){Plan P=plan(g);unordered_map<string,bool>memo;int S_=P.st.size();
+void tabulate(const G&g,Tab&T,int id){Plan P=plan(g);unordered_map<string,bool>memo;int S_=P.st.size();
  function<bool(State&)>win=[&](State&S)->bool{if(S.i==S_)return true;string k=key(S);auto it=memo.find(k);if(it!=memo.end())return it->second;vector<Mv>mv;moves(P,S,mv);bool r=false;for(auto&m:mv){State R=S;apply(P,R,m,true);norm(P,R);if(win(R)){r=true;break;}}return memo[k]=r;};
  State s0=start(P);T.trees++;if(!win(s0)){T.nosol++;return;}
  // walk the winning states
  unordered_set<string>seen;vector<State>st{s0};seen.insert(key(s0));vector<Mv>mv;
  while(!st.empty()){State S=st.back();st.pop_back();moves(P,S,mv);vector<Mv>good;for(auto&m:mv){State R=S;apply(P,R,m,true);norm(P,R);if(win(R)){good.push_back(m);if(R.i<S_&&seen.insert(key(R)).second)st.push_back(R);}}
-  B mask;for(int a=0;a<(S.i?NA:NC);a++){Mv m;if(!desc(P,S,a,m))continue;for(auto&q:good)if(q.c==m.c&&q.s==m.s&&q.j==m.j&&(!m.j||q.t==m.t)&&q.p==m.p){mask[a]=1;break;}}
+  B mask;for(int a=0;a<(S.i?NA:NC);a++){Mv m;if(!desc(P,S,a,m))continue;for(auto&q:good)if(q.c==m.c&&q.s==m.s&&q.set==m.set&&q.p==m.p){mask[a]=1;break;}}
+  {vector<Mv>lg=mv;keepLongest(P,S,lg);for(int v=0;v<8;v++){Mv m;if(!pickv(lg,v,m))break;for(auto&q:good)if(q.c==m.c&&q.s==m.s&&q.set==m.set&&q.p==m.p){mask[DF+v]=1;break;}}}
   T.states++;if(mask.none()){T.inexpr++;if(T.inex.empty())T.inex=show(P,S);continue;}
-  Key K(feats(P,S),pk(mask));auto&z=T.rows[K];if(!z.first){z.second=P.n;string g_=" | winning moves (centre:first leaf):";for(auto&q:good)g_+=" "+to_string(q.c)+":"+to_string(q.s)+(q.j?"+"+to_string(q.t):"")+(q.p?"~"+to_string(q.p):"");T.ex[K]=show(P,S)+g_;}z.first++;}}
-void merge(Tab&A,Tab&b){for(auto&x:b.rows){auto&z=A.rows[x.first];if(!z.first){z.second=x.second.second;A.ex[x.first]=b.ex[x.first];}z.first+=x.second.first;z.second=min(z.second,x.second.second);}A.states+=b.states;A.inexpr+=b.inexpr;A.trees+=b.trees;A.nosol+=b.nosol;if(A.inex.empty())A.inex=b.inex;}
+  Key K(feats(P,S),pk(mask));auto&z=T.rows[K];if(!z.first){z.second=P.n;string g_=" | winning moves (centre:first leaf):";for(auto&q:good)g_+=" "+to_string(q.c)+":"+(q.set?"{"+to_string(q.set)+"}":to_string(q.s))+(q.p?"~"+to_string(q.p):"");T.ex[K]=show(P,S)+g_;T.tid[K]=id;}else if(T.tid[K]!=id)T.tid[K]=-1;z.first++;}}
+void merge(Tab&A,Tab&b){for(auto&x:b.rows){auto&z=A.rows[x.first];if(!z.first){z.second=x.second.second;A.ex[x.first]=b.ex[x.first];A.tid[x.first]=b.tid[x.first];}else if(A.tid[x.first]!=b.tid[x.first])A.tid[x.first]=-1;z.first+=x.second.first;z.second=min(z.second,x.second.second);}A.states+=b.states;A.inexpr+=b.inexpr;A.trees+=b.trees;A.nosol+=b.nosol;if(A.inex.empty())A.inex=b.inex;}
 // ---------- learner: decision tree whose leaves name one move ----------
 struct Node{int feat=-1,val=0,act=-1;int yes=-1,no=-1;int born=0;};
 struct Book{vector<Node>N;int leaves=0,conflicts=0;pair<int,int>smallest{-1,-1};
@@ -160,6 +174,7 @@ template<class F>static void each(const B&m,F f){for(size_t i=m._Find_first();i<
 void grow(Book&K,int v,vector<const Row*>&R,int size){
  long long cnt[ND]={0},tot=0;for(auto r:R){tot++;each(r->m,[&](int i){cnt[i]++;});}
  int ba=max_element(cnt,cnt+ND)-cnt;auto leaf=[&](){K.N[v].feat=-1;K.N[v].act=ba;K.N[v].born=size;K.leaves++;};
+ for(int v=0;v<8;v++)if(cnt[DF+v]==tot){ba=DF+v;leaf();return;}
  if(cnt[ba]==tot){leaf();return;}
  // best split: greatest number of rows covered by one move on each side; tie by entropy-like score
  double best=-1;int bf=-1,bv=0;
@@ -186,10 +201,37 @@ bool play(const Plan&P,const Book&K,int*reached){State S=start(P);while(S.i<(int
  // verify graceful
  set<int>nu,le;for(int v=0;v<P.n;v++){nu.insert(S.lab[v]);for(int w:P.g[v])if(w>v)le.insert(abs(S.lab[v]-S.lab[w]));}if((int)nu.size()!=P.n||(int)le.size()!=P.n-1){puts("BUG");exit(1);}return true;}
 static bool nocommon(const string&a,const string&b){auto mv=[](const string&s){set<string>r;size_t p=s.find("(centre:first leaf):");size_t q=s.find(" | ",p);stringstream ss(s.substr(p+20,q==string::npos?q:q-p-20));string t;while(ss>>t)r.insert(t);return r;};auto A=mv(a),B_=mv(b);for(auto&t:A)if(B_.count(t))return false;return true;}
+// ---------- longest lengths first as the default; every cut order ----------
+// all cut sequences (up to sym: stars that leave the same code are one choice), at most cap of them
+vector<Plan> plans(const G&g,int cap){int n=g.size();vector<Plan>out;vector<char>in(n,1);vector<Step>st;vector<int>mark(n,0);
+ auto deg=[&](int v){int c=0;for(int w:g[v])c+=in[w];return c;};
+ auto far=[&](int s){vector<int>d(n,-1),q{s};d[s]=0;for(size_t i=0;i<q.size();i++)for(int w:g[q[i]])if(in[w]&&d[w]<0){d[w]=d[q[i]]+1;q.push_back(w);}return d;};
+ function<void()>rec=[&](){if((int)out.size()>=cap)return;int s=0;while(!in[s])s++;auto d=far(s);int x=max_element(d.begin(),d.end())-d.begin();d=far(x);int y=max_element(d.begin(),d.end())-d.begin(),D=d[y];
+  if(D<=2){Step b;b.joint=-1;b.c=-1;for(int v=0;v<n;v++)if(in[v]&&b.c<0&&(D<2||deg(v)>1))b.c=v;for(int w:g[b.c])if(in[w])b.L.push_back(w);
+   Plan P;P.n=n;P.g=g;P.st=st;P.st.push_back(b);reverse(P.st.begin(),P.st.end());finish(P);out.push_back(P);return;}
+  auto e=far(y);set<int>cs;for(int v=0;v<n;v++)if(in[v]&&(d[v]==D||e[v]==D))for(int w:g[v])if(in[w])cs.insert(w);set<string>seen;
+  for(int c:cs){Step b;b.c=c;for(int w:g[c])if(in[w]){if(deg(w)==1)b.L.push_back(w);else b.joint=w;}auto keep=in;for(int v:b.L)in[v]=0;in[c]=0;
+   // two choices are one only if a symmetry of the whole tree, keeping the earlier cuts, takes one to the other
+   function<string(int,int)>f=[&](int v,int p){vector<string>ch;for(int w:g[v])if(w!=p)ch.push_back(f(w,v));sort(ch.begin(),ch.end());string r="("+to_string(mark[v])+(v==c?"*":"");for(auto&z:ch)r+=z;return r+")";};
+   string code;for(int z:centres(g)){string q=f(z,-1);if(code.empty()||q<code)code=q;}
+   if(seen.insert(code).second){st.push_back(b);for(int v:b.L)mark[v]=st.size();mark[c]=st.size();rec();for(int v:b.L)mark[v]=0;mark[c]=0;st.pop_back();}in=keep;}};
+ rec();return out;}
+static u newlen(const Plan&P,const State&S,const Mv&m){State A=S;apply(P,A,m,true);return A.E&~S.E;}
+void keepLongest(const Plan&P,const State&S,vector<Mv>&mv){u best=0;vector<Mv>o;for(auto&m:mv){u l=newlen(P,S,m);if(l>best){best=l;o.clear();}if(l==best)o.push_back(m);}mv=o;}
+// can the plan be built? greedy: every step a longest-lengths move (ties free)
+bool exists(const Plan&P,bool greedy){unordered_set<string>dead;function<bool(State&)>win=[&](State&S)->bool{if(S.i==(int)P.st.size())return true;string k=key(S);if(dead.count(k))return false;vector<Mv>mv;moves(P,S,mv);if(greedy)keepLongest(P,S,mv);for(auto&m:mv){State R=S;apply(P,R,m,true);norm(P,R);if(win(R))return true;}dead.insert(k);return false;};State S=start(P);return win(S);}
+string cutname(const Plan&P){string s="core "+to_string(P.st[0].L.size());map<int,int>id;int k=0;id[P.st[0].c]=k++;for(int v:P.st[0].L)id[v]=k++;for(size_t i=1;i<P.st.size();i++){s+="; "+to_string(P.st[i].L.size())+" on "+to_string(id[P.st[i].joint]);id[P.st[i].c]=k++;for(int v:P.st[i].L)id[v]=k++;}return s;}
+static string edges(const G&g){string s;for(size_t i=0;i<g.size();i++)for(int j:g[i])if(j>(int)i)s+=to_string(i)+"-"+to_string(j)+" ";return s;}
+void exceptions(int upto){printf("# X n, trees | fixed order: no build, no longest-first build | every order: no build, no longest-first build | (rule%s)\n",getenv("L1")?" with length 1 kept":"");
+ for(int n=4;n<=upto;n++){auto V=trees(n);vector<array<int,4>>r(V.size());
+  #pragma omp parallel for num_threads(4) schedule(dynamic,4)
+  for(int i=0;i<(int)V.size();i++){Plan P=plan(V[i]);r[i]={!exists(P,0),!exists(P,1),0,0};if(r[i][1]){auto all=plans(V[i],400);bool a=false,b=false;for(auto&Q:all){if(!b&&exists(Q,1)){a=b=true;break;}}if(!a&&r[i][0])for(auto&Q:all)if(exists(Q,0)){a=true;break;}if(!r[i][0])a=true;r[i][2]=!a;r[i][3]=!b;}}
+  int c[4]={0};for(auto&a:r)for(int j=0;j<4;j++)c[j]+=a[j];printf("X %d %zu | %d %d | %d %d\n",n,V.size(),c[0],c[1],c[2],c[3]);
+  for(size_t i=0;i<V.size();i++)if(r[i][2])printf("F %d %s cuts=%zu\n",n,edges(V[i]).c_str(),plans(V[i],100000).size());int shown=0;for(size_t i=0;i<V.size();i++)if(r[i][3]&&shown<100000){Plan P=plan(V[i]);printf("E %d %s| %s\n",n,edges(V[i]).c_str(),cutname(P).c_str());shown++;}fflush(stdout);}}
 // lead: the book as a move order inside a backtracking search. mode 0 random, 1 book's move first, 2 moves ranked by how often each descriptor was right
 static mt19937_64 rr(11);
 bool search(const Plan&P,const Book&K,const vector<int>&rank,int mode,State&S,long long&budget){if(S.i==(int)P.st.size())return true;vector<Mv>mv;moves(P,S,mv);shuffle(mv.begin(),mv.end(),rr);
- auto same=[](const Mv&a,const Mv&b){return a.c==b.c&&a.s==b.s&&a.j==b.j&&(!a.j||a.t==b.t)&&a.p==b.p;};size_t front=0;
+ auto same=[](const Mv&a,const Mv&b){return a.c==b.c&&a.s==b.s&&a.set==b.set&&a.p==b.p;};size_t front=0;
  auto pull=[&](int a){Mv m;if(a<0||!desc(P,S,a,m))return;for(size_t i=front;i<mv.size();i++)if(same(mv[i],m)){swap(mv[i],mv[front++]);return;}};
  if(mode==1)pull(K.N[K.find(feats(P,S))].act);
  if(mode==2)for(int q=0;q<(int)rank.size()&&q<40;q++)if(rank[q]<(S.i?NA:NC))pull(rank[q]);
@@ -197,25 +239,29 @@ bool search(const Plan&P,const Book&K,const vector<int>&rank,int mode,State&S,lo
   u ow=S.E;stable_sort(mv.begin(),mv.end(),[&](const Mv&a,const Mv&b){State A=S,B_=S;apply(P,A,a,true);apply(P,B_,b,true);return (A.E&~ow)>(B_.E&~ow);});}
  if(mode==4){Mv m;int a=K.N[K.find(feats(P,S))].act;if(a>=0&&desc(P,S,a,m))for(size_t i=0;i<mv.size();i++)if(same(mv[i],m)){rotate(mv.begin(),mv.begin()+i,mv.begin()+i+1);break;}}
  for(auto&m:mv){if(--budget<0)return false;State R=S;apply(P,R,m,true);norm(P,R);if(search(P,K,rank,mode,R,budget))return true;if(budget<0)return false;}return false;}
-int main(int ac,char**av){if(getenv("FEATURES"))USE=atoi(getenv("FEATURES"));int TR=atoi(av[1]),TE=atoi(av[2]);int nrand=ac>3?atoi(av[3]):200;
- vector<Row>rows;map<Key,pair<long long,int>>all;map<Key,string>ex;
+int main(int ac,char**av){if(getenv("FEATURES"))USE=atoi(getenv("FEATURES"));if(string(av[1])=="exc"){exceptions(atoi(av[2]));return 0;}int TR=atoi(av[1]),TE=atoi(av[2]);int nrand=ac>3?atoi(av[3]):200;
+ vector<Row>rows;map<Key,pair<long long,int>>all;map<Key,string>ex;map<Key,int>tid;
  printf("# table: n, trees, trees with no solution in this cut order, winning positions, positions with no move in the vocabulary, new distinct rows\n");
  for(int n=2;n<=TE;n++){auto v=trees(n);vector<G>V=v;Tab T;
   #pragma omp parallel num_threads(4)
   {Tab t;
    #pragma omp for schedule(dynamic,4)
-   for(int i=0;i<(int)V.size();i++)tabulate(V[i],t);
+   for(int i=0;i<(int)V.size();i++)tabulate(V[i],t,i);
    #pragma omp critical
    merge(T,t);}
-  long long nw=0;for(auto&x:T.rows){auto&z=all[x.first];if(!z.first){z.second=n;ex[x.first]=T.ex[x.first];nw++;}z.first+=x.second.first;}
+  long long nw=0;for(auto&x:T.rows){auto&z=all[x.first];if(!z.first){z.second=n;ex[x.first]=T.ex[x.first];tid[x.first]=T.tid[x.first];nw++;}else tid[x.first]=-1;z.first+=x.second.first;}
   printf("T %d %lld %lld %lld %lld %lld\n",n,T.trees,T.nosol,T.states,T.inexpr,nw);if(!T.inex.empty())printf("I %d %s\n",n,T.inex.c_str());fflush(stdout);}
- for(auto&x:all)rows.push_back({x.first.first,upk(x.first.second),x.second.first,x.second.second,ex[x.first]});
+ for(auto&x:all)rows.push_back({x.first.first,upk(x.first.second),x.second.first,x.second.second,ex[x.first],tid[x.first]});
  if(getenv("DUMP")){FILE*o=fopen(getenv("DUMP"),"w");for(auto&r:rows){fprintf(o,"%d\t%lld\t%s\t",r.n,r.w,r.ex.c_str());each(r.m,[&](int i){fprintf(o,"%d ",i);});fprintf(o,"\n");}fclose(o);}
  // (1) learn to TR, count wrong advice on larger sizes; then add rules size by size
  Book K=learn(rows,min(8,TR));printf("L upto %d rules %d conflicts %d\n",min(8,TR),K.leaves,K.conflicts);
  for(int n=min(8,TR)+1;n<=TE;n++){long long bad=0,tot=0;for(auto&r:rows)if(r.n==n){tot++;bad+=!has(r.m,K.N[K.find(r.f)].act);}
   int tree_ok=0;auto v=trees(n);for(auto&g:v){Plan P=plan(g);tree_ok+=play(P,K,0);}
-  int c0=K.conflicts;int add=extend(K,rows,n);printf("L size %d: new rows %lld, book wrong on %lld; book solves %d of %zu trees unseen; new rules %d, total %d, new conflicts %d\n",n,tot,bad,tree_ok,v.size(),add,K.leaves,K.conflicts-c0);fflush(stdout);}
+  int c0=K.conflicts;int add=extend(K,rows,n);{set<int>born;for(auto&r:rows)if(r.n<=n){int v=K.find(r.f);if(K.N[v].born==n&&K.N[v].feat<0)born.insert(v);}
+   map<int,set<pair<int,int>>>back;for(auto&r:rows)if(r.n<=n){int v=K.find(r.f);if(born.count(v)){back[v].insert({r.n,r.tid});if(r.tid<0)back[v].insert({-1,-1});}}
+   int nd=0,rl=0,own=0;set<pair<int,int>>exc;for(auto&x:back){if(K.N[x.first].act==DF){nd++;continue;}if(x.second.size()>1)rl++;else{own++;if(x.second.begin()->first==n)exc.insert(*x.second.begin());}}
+   printf("X size %d: new leaves: plain default %d, rules (two trees or more) %d, single-tree rules %d, trees of this size needing their own %zu\n",n,nd,rl,own,exc.size());}
+  printf("L size %d: new rows %lld, book wrong on %lld; book solves %d of %zu trees unseen; new rules %d, total %d, new conflicts %d\n",n,tot,bad,tree_ok,v.size(),add,K.leaves,K.conflicts-c0);fflush(stdout);}
  // (2) fresh book from all sizes, distilled
  Book F=learn(rows,TE);printf("F fresh book to %d: rules %d conflicts %d\n",TE,F.leaves,F.conflicts);int m=distil(F,rows);printf("F distilled: rules %d (merged %d)\n",F.leaves,m);
  for(int n=2;n<=TE;n++){auto v=trees(n);int ok=0;for(auto&g:v){Plan P=plan(g);ok+=play(P,F,0);}printf("P %d solved %d of %zu\n",n,ok,v.size());}
