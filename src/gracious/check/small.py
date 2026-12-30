@@ -1,6 +1,6 @@
 """All trees with up to MAXE edges: which have no listed piece (direct search)?  Each one gets a
 gracious labelling (nodes 0..m once, every edge = up - down, edges 1..m once), checked; such a
-labelling is k-gracious for every k."""
+labelling is k-gracious for every k.  Exits 2 if a tree with K or more edges has no listed piece."""
 import sys
 from common import load
 from direct import Tree, Pieces
@@ -72,15 +72,20 @@ if __name__ == '__main__':
     k, maxe = int(sys.argv[1]), int(sys.argv[2])
     import os
     P = Pieces(load(os.environ.get('CERT') or '../cert_k%d.jsonl.gz' % k))
-    cnt = {}; total = 0
+    cnt = {}; total = 0; bad = 0
     for adj in all_trees(maxe + 1):
         total += 1
         if P.find(Tree(adj)) is None:
             m = len(adj) - 1
             cnt[m] = cnt.get(m, 0) + 1
             r = gracious(adj)
-            if m >= 6 or r is None:
+            bad += m >= k
+            if m >= k or r is None:
                 print('  survivor', m, 'edges', code(adj), 'labels', r and r[1])
             assert r is not None
     print('k=%d: %d trees with <= %d edges; without listed piece, by edges: %s; all have checked gracious labellings'
           % (k, total, maxe, cnt))
+    if bad:
+        print('(B) small k=%d FAILS: %d trees with %d or more edges have no listed piece' % (k, bad, k))
+        sys.exit(2)
+    print('(B) small k=%d passes' % k)
