@@ -199,6 +199,17 @@ def caterpillar(adj):
     return f
 
 
+def base(adj):
+    """gracious numbers for the trees with at most 6 edges: caterpillars, and the node with three legs of 2 edges"""
+    f = caterpillar(adj)
+    if f is None and len(adj) == 7:
+        c = next(v for v in range(7) if len(adj[v]) == 3)
+        f = [0] * 7
+        for v, p, q in zip(adj[c], (3, 5, 6), (1, 4, 2)):
+            f[v], f[next(w for w in adj[v] if w != c)] = p, q
+    return f
+
+
 def is_kgracious(adj, col, f, k):
     m = len(adj) - 1
     ln = [(f[w] - f[v]) % k for v in range(m + 1) for w in adj[v] if col[v] == 0]
@@ -209,8 +220,8 @@ def is_kgracious(adj, col, f, k):
 def label(adj, col, k, finder, rng=None, stats=None, log=None):
     """the induction of the proof, run: numbers mod k for the coloured tree"""
     n = len(adj)
-    f = caterpillar(adj)
-    if f is not None and (n <= 6 or finder is None or stats is None or rng.random() < .5):
+    f = base(adj)
+    if f is not None and (n <= k or finder is None or stats is None or rng.random() < .5):
         # adjacent numbers: node 0 of the order is low; use m - f when it must be up
         v = f.index(0)
         return [(x if col[v] == 0 else n - 1 - x) % k for x in f]

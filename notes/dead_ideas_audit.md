@@ -163,3 +163,11 @@ These lines say an idea failed, but the text gives no size, no count, or only a 
 - Flagged rows are the least certain: A56, A67, B11, B17, B18, B19, B20, B21, B24, B26, G18, G26, G27, G28. For B19 and B20, the counts are at one size; for G26 and G27, the trend is not recorded.
 - Group 1 commands: most rows have no program in the text, so "no program" is the honest answer. A2 and A8 use commands from README §7 and CLAUDE.md; they count only up to the sizes those commands reach.
 - No computation or search was run; all numbers come from the text quoted at the source lines.
+
+## Added after the audit (30 Dec 2026)
+
+| Idea (plain words) | Reason dropped | Failures by size | Source |
+|---|---|---|---|
+| Building game, any waiting node in any order: start from the depth-2 note with stems and names and split a description only where it loses | **growth** (closed by the helm) | new splits 1, 4, 32 at 18, 19, 20 nodes, and the kinds change (leaves, child counts, a further level) | notes/star_cutting_board.md, "Refining from the cheaper note"; `src/rulebook/refine.cpp` (`BASE="2 3"`); one program |
+
+The same method from the depth-3 note (new splits 2, 0, 2, 5 at 16 to 19, all stem length) is not covered by this row.
