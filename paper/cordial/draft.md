@@ -49,6 +49,8 @@ A 2025 preprint of Cichacz, Krupińska and Woźniak [CKW] observes that the conj
 
 *Figure 1. Some failing trees for Z₂³.*
 
+Some failures on |A| nodes are known: if the exponent of A is more than 2, two stars joined through a middle node on |A| nodes are not A-cordial exactly when the exponent divides one of the two centre degrees (Jamison and Kinnersley, as quoted in [CKW, Theorem 1.3]).
+
 **Conjecture 4.** *Every tree with at least |A| + 2 nodes is A-cordial.*
 
 For each group in the table there is a failing tree with |A| + 1 nodes, so the bound would be best possible for these. For cyclic groups Conjecture 4 is weaker than Hovey's conjecture.
@@ -205,6 +207,8 @@ So at the end r gets the difference u_{x+1} − (v + v′ − b_x) = U − c −
 ## Editor's notes (not part of the paper)
 
 **Which proof.** §§3–5 are new today and **unrefereed**: the deletion of at least 2k leaves per step (one count in place of logarithmically many rounds), the use of the §4 gadget with a *random* labelling (in place of g kinds of free node, parity cycles and trades), and Chebyshev. §6 is the refereed bounded-degree argument, rewritten on top of Lemma 3. The appendix is new and unrefereed.
+
+**Credit inside the project.** The one-count form of the §3 step (each step removes at least 2k leaves and loses at most one inner node) was found independently the same day by the Lean unit, which has it machine-checked with (S) as a hypothesis ([`lean/STATEMENTS.md`](../../lean/STATEMENTS.md), [`Cordial/Main.lean`](../../lean/Cordial/Main.lean)).
 
 **Fallback (refereed, two AI readers).** [`alltrees_B_30dec.md`](../../notes/proofs/alltrees_B_30dec.md) on [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md), [deciding read](../../tools/meet/referee/cordial_deciding.md). It gives all trees with at least (2k + 2)·K edges, K = max(5·10⁴k ln(32k²), 576gk ln(16gk²), 288k² ln(8k²)), g the number of cyclic factors: 5.5·10⁷ edges for k = 8, against 1.7·10¹² here. The §3 step of this draft should also work with the fallback's Bernstein finish and give 2kK; not written out.
 
