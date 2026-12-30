@@ -210,3 +210,22 @@ children, one level deeper, whole shape.
 After the splits every description wins at 18 and 19 (replayed; 20 not replayed). **New splits per size: 1, 4, 32: growing**, and the
 kinds change (leaves, then child counts, then a whole further level). On this note the sign is the discouraging one; on the depth-3
 note above (2, 0, 2, 5, all stem length) it was not. 21 nodes does not fit this solver.
+
+### Longest first as the main version: walls, half-finished nodes, simple moves (30 Dec; Observation)
+
+Note: depth 2 with stems and branch names. Three runs of free numbers. Best start per tree.
+
+* **All trees.** Every tree wins through 19 nodes (317,955 at 19). Two programs: `disc.cpp` and
+  [`disc2.cpp`](../src/rulebook/disc2.cpp), which shares no code (trees grown leaf by leaf, no mirror symmetry) and agrees at 9, 12,
+  14 and 16 to 19.
+* **Awkward trees** ([`awkward.py`](../src/rulebook/awkward.py): many copies of few shapes on one centre: leaves, short legs, stars,
+  stars on stems, double stars): all 705 at 20 nodes, 1,158 at 23, 2,010 at 26 win; at 29, 2,076 of the first 2,085 win, 9 not decided in 20 s, none lost (run stopped). Weaker than the real game: the opponent may only
+  split a branch the way these families allow, so these could hide a loss. One program.
+* **Half-finished nodes** (shown, with children left). 1 is not enough (lost at 10), 2 is not enough (lost at 19: three 5-leaf stars on
+  one node), **3 is enough through 19**. So the need grew once: 2 up to 18, 3 at 19. Bounded or not is open.
+* **Runs.** Two are not enough (lost at 13), one is not (9). Three are used.
+* **A move that always works?** "The new number ends a run of free numbers" fails at 9; "at most 1 in from an end" fails at 18;
+  "at most 2 in from an end of some run" still wins at 19. The margin needed grows with the size, so this is no rule for all sizes.
+  Fixed choices of the run (always the longest) fail at 9. No sentence of the form "from here, always do this" was found.
+
+![one real play](../figures/disc_play.png)
