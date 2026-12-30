@@ -21,3 +21,20 @@
 - Missing: Theorem 5, if every tree is gracious then the doubled complete graph on q nodes splits cyclically into q copies of any tree with q − 1 edges; §9 also notes a gracious labelling gives a bigraceful one.
 
 Its line "figures not viewed; labellings not re-checked" is now superseded by the above.
+
+## El-Zanati, Kenig, Vanden Eynden 2000
+
+*Near α-labelings of bipartite graphs*, Australas. J. Combin. 21 (2000) 275–285, [free PDF](https://ajc.maths.uq.edu.au/pdf/21/ocr-ajc-v21-p275.pdf). The verified copy is in the author's readable folder.
+
+**Pages.** All 11 read as images. A fresh helper typed statements, formulas and figures blind from the same images; figure labels and edge lists agree, and no difference of substance was found in the text compared.
+
+**Tested by program.** Figs. 1–4 (all ten spiders, G, H and the 24-edge product, B(5,3)): **all pass**; Fig. 3 agrees with the formulas of Lemma 1 and Theorem 8. Theorem 8's labelling is right for every m ≤ 2000, Theorem 9's for every m, n ≤ 60.
+
+**Suspected misprints (none affects a result).**
+
+1. p. 282: "The congruences above rule out i ∈ A" should be j ∈ A.
+2. p. 282: "seen the γ(x) = 2m" should be "seen that".
+3. p. 284: B(m,n) "contains S(m,2) as a subtree" should be S(3,2).
+4. p. 278: "bipartions".
+
+**Against [`papers_read_10_near_alpha.md`](papers_read_10_near_alpha.md).** Nothing wrong found. One point of wording: Theorem 8's "explicit formula" covers m ≡ 0 or 1 mod 3 (Lemma 1); m ≡ 2 is one step from m − 1, the step that note describes further down. Its "figures not viewed" is superseded. Its own measurements against the star-slicing rule were not re-run.
