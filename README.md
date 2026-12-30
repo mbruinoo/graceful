@@ -7117,6 +7117,20 @@ distance 1). **Observation**: a node joined to the centres of two stars, any siz
 at most 3, up to 117 nodes (`src/enddist/twostars.cpp`; an independent complete search agrees to 17 nodes). From 29
 nodes on the worst distance is 0, 1, 2, 3 as n leaves 1, 2, 3, 0 on division by 4.
 
+### 44.1 Three long legs on any tree with a 0
+
+**Theorem (Proved; 30 Dec 2026).** Let a < b and b + 6 ≤ c ≤ 2a − 5. Let H be any tree with a graceful labelling that gives the node w the number 0. Hang three legs of a, b and c nodes at w. The new tree is graceful.
+
+**Corollaries (Proved).** A spider with six legs is graceful if its legs split into two such triples (smallest: legs 12, 13, 19 twice, 89 nodes). A smallest tree that is not graceful is never such an H with three such legs hung at w.
+
+![legs of 12, 13 and 19 nodes](figures/three_legs_B.png)
+
+* **Method:** the three legs with their centre get an α-labelling with the centre on 0, by Kotzig's stacking (1973): cut two of the legs once, stack the six pieces, and five numbers have to fit. The joining is Lemma 2.1 of Huang, Kotzig and Rosa 1982. By hand throughout; nothing is machine-only.
+* **With an outside theorem:** Panpa, Imnang and Wasuanankul 2025 (Theorem 3.2: every spider with three legs has a graceful labelling with the centre on 0; known to us from our notes) lets the other three legs of the spider be arbitrary, for example 1, 1, 1, 12, 13, 19 (48 nodes). They settle all spiders with at most five legs.
+  Related: Dumitru and Nacu, [arXiv 2607.12597](https://arxiv.org/abs/2607.12597), Proposition 3.8 (six legs follow if every five-leg spider has a graceful labelling with the centre on 0).
+* **Limits:** three legs of 4 nodes have no α-labelling with the centre on 0, so nearly equal legs need something else.
+* **Proof:** [`three_legs_B_30dec.md`](notes/proofs/three_legs_B_30dec.md) (reader B; `sh notes/proofs/check_three_legs_B/run.sh`, 15 s: all 457,310 triples with a ≤ 150); first writer [`FEWLEAVES.md`](src/largetrees/FEWLEAVES.md); referee [`fewleaves_A.md`](tools/meet/referee/fewleaves_A.md).
+
 ## 45. Every tree is graceful modulo 6 and modulo 7
 
 ![a tree with a piece cut off and put back, and its linear diagram](figures/gracious6_B.png)
