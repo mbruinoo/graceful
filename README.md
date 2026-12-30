@@ -7164,6 +7164,32 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 * **Related work:** as listed below. For k much larger than the largest degree, Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280), section 6) say that their methods confirm Hovey's conjecture (sums mod k), without a written proof.
 * **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about m / ln m, and that only when the leaves at a node are bounded.
 
+### 46.0 All large trees, with no condition
+
+**Theorem (Proved; 30 Dec 2026).** For every finite abelian group A with k elements there is a size, of the order k³ ln k, from which on **every** tree is A-cordial; for A = Z_k it is also k-gracious. For k = 8 the size is 5.5·10⁷ edges.
+
+**Corollary (Proved).** For every abelian group A, all but finitely many trees are A-cordial. This is Conjecture 6.3 of [Erickson and others 2022](https://arxiv.org/abs/2211.10044), who proved it for Z₂×Z₂ (exactly the paths of 4 and 5 nodes fail).
+
+![inner nodes on 0](figures/inner_zero.png)
+
+* **Method:** by the theorem above, a huge tree is good unless a fixed share of its edges are leaves at one node. Then k of these leaves at a time can be taken off (the standard reduction: Hovey 1991) and the rest is again a tree that is not good. After about ln m such rounds little is left, so the tree has very few inner nodes; and then 0 on every inner node works (the picture).
+* **Proof:** [`alltrees_B_30dec.md`](notes/proofs/alltrees_B_30dec.md) (reader B; `sh notes/proofs/check_alltrees_B/run.sh`), resting on [`short_B_30dec.md`](notes/proofs/short_B_30dec.md); first writer [`ALLTREES.md`](src/alltrees/ALLTREES.md); referees [`alltrees_A.md`](tools/meet/referee/alltrees_A.md) and, for both files the result rests on, [`cordial_deciding.md`](tools/meet/referee/cordial_deciding.md).
+* **Related work:** [Cichacz, Krupińska and Woźniak 2025](https://arxiv.org/abs/2507.15083) write that the conjecture is not true for general trees; their trees have exactly |A| nodes, so for each A there are finitely many, and there is no conflict (section 0 of the proof). Hovey's conjecture (Z_k, no exceptions at all) is known for k ≤ 7 and stays a finite check for each larger k.
+* **What it does not reach:** the size of the tree is far above k; graceful labellings need k above it.
+
+### 46.1 With a limit on the edges at each node: a fixed number of uses
+
+**Theorem (Proved; 30 Dec 2026).** For every Δ there is a number C such that, for every k ≥ 2, every tree with at most Δ edges at each node and at least C·k nodes is k-gracious, and A-cordial for every abelian group A with k elements.
+More: any evenly spread counts of the numbers and of the differences (or sums) can be prescribed, as long as one necessary condition on their sums holds (section 0 of the proof).
+
+![copies of one small piece that balance each other](figures/balanced_copies.png)
+
+* **Method:** cut the tree into small pieces; a fixed list of shapes, so nearly all pieces have many copies. Copies of one shape are numbered together so that they balance exactly (the picture; M. Hall 1952). The few nodes left are numbered one at a time, and the finish is as in the theorem above.
+  Where leaves are few, five nodes in a row serve: changing the number of the middle one changes two lengths and nothing else. No probability, no computation. C is astronomically large; test runs worked at about 600.
+* **Proof:** [`constant_B_30dec.md`](notes/proofs/constant_B_30dec.md) (reader B; check in `notes/proofs/check_constant_B/`, 176 whole trees over 16 groups); first writer [`CONSTANT.md`](src/gracious/CONSTANT.md); referees [`constant_A.md`](tools/meet/referee/constant_A.md) and, for the new section 4, [`gadget.md`](tools/meet/referee/gadget.md).
+* **Related work:** for sums mod k, bounded degree and large k, Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280), section 6) say that their methods give this, without a written proof. [Search record](notes/lit_constant_30dec.md).
+* **What it does not reach:** the conjecture uses every number once; here each is used at least C times.
+
 **The earlier, larger sizes of the same day**, by a local limit theorem, are kept below.
 
 ![a 21-node tree mod 4: random numbers, then five separate nodes changed](figures/mod_step.png)

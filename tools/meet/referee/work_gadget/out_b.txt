@@ -1,0 +1,57 @@
+3 diff PROOF fail 0/200  tau!=0:0 s0!=0:150
+3 diff badsplit fail 147/200 {'odd length left': 147} 
+3 diff no_minus_e fail 144/200 {'2tau != 0': 144} 
+3 diff no_last fail 0/200  
+3 sums PROOF fail 0/200  tau!=0:0 s0!=0:157
+3 sums badsplit fail 152/200 {'odd length left': 152} 
+3 sums no_minus_e fail 0/200  
+3 sums no_last fail 0/200  
+6 diff PROOF fail 0/200  tau!=0:102 s0!=0:137
+6 diff badsplit fail 192/200 {'odd length left': 192} 
+6 diff no_minus_e fail 132/200 {'2tau != 0': 132} 
+6 diff no_last fail 97/200 {'tau != 0': 97} 
+6 sums PROOF fail 0/200  tau!=0:101 s0!=0:149
+6 sums badsplit fail 184/200 {'odd length left': 184} 
+6 sums no_minus_e fail 0/200  
+6 sums no_last fail 97/200 {'tau != 0': 97} 
+8 diff PROOF fail 0/200  tau!=0:114 s0!=0:155
+8 diff badsplit fail 198/200 {'odd length left': 198} 
+8 diff no_minus_e fail 113/200 {'2tau != 0': 113} 
+8 diff no_last fail 98/200 {'tau != 0': 98} 
+8 sums PROOF fail 0/200  tau!=0:101 s0!=0:146
+8 sums badsplit fail 193/200 {'odd length left': 193} 
+8 sums no_minus_e fail 0/200  
+8 sums no_last fail 101/200 {'tau != 0': 101} 
+9 diff PROOF fail 0/200  tau!=0:0 s0!=0:181
+9 diff badsplit fail 199/200 {'odd length left': 199} 
+9 diff no_minus_e fail 174/200 {'2tau != 0': 174} 
+9 diff no_last fail 0/200  
+9 sums PROOF fail 0/200  tau!=0:0 s0!=0:179
+9 sums badsplit fail 198/200 {'odd length left': 198} 
+9 sums no_minus_e fail 0/200  
+9 sums no_last fail 0/200  
+16 diff PROOF fail 0/200  tau!=0:94 s0!=0:177
+16 diff badsplit fail 200/200 {'odd length left': 200} 
+16 diff no_minus_e fail 152/200 {'2tau != 0': 152} 
+16 diff no_last fail 94/200 {'tau != 0': 94} 
+16 sums PROOF fail 0/200  tau!=0:101 s0!=0:182
+16 sums badsplit fail 200/200 {'odd length left': 200} 
+16 sums no_minus_e fail 0/200  
+16 sums no_last fail 93/200 {'tau != 0': 93} 
+3x3 diff PROOF fail 0/200  tau!=0:0 s0!=0:192
+3x3 diff badsplit fail 200/200 {'odd length left': 200} 
+3x3 diff no_minus_e fail 176/200 {'2tau != 0': 176} 
+3x3 diff no_last fail 0/200  
+3x3 sums PROOF fail 0/200  tau!=0:0 s0!=0:174
+3x3 sums badsplit fail 200/200 {'odd length left': 200} 
+3x3 sums no_minus_e fail 0/200  
+3x3 sums no_last fail 0/200  
+2x8 diff PROOF fail 0/200  tau!=0:147 s0!=0:137
+2x8 diff badsplit fail 200/200 {'odd length left': 200} 
+2x8 diff no_minus_e fail 107/200 {'2tau != 0': 107} 
+2x8 diff no_last fail 144/200 {'tau != 0': 144} 
+2x8 sums PROOF fail 0/200  tau!=0:151 s0!=0:144
+2x8 sums badsplit fail 200/200 {'odd length left': 200} 
+2x8 sums no_minus_e fail 0/200  
+2x8 sums no_last fail 152/200 {'tau != 0': 152} 
+{('PROOF', 'runs'): 2800, ('PROOF', 'fail'): 0, ('badsplit', 'runs'): 2800, ('badsplit', 'fail'): 2663, ('no_minus_e', 'runs'): 2800, ('no_minus_e', 'fail'): 998, ('no_last', 'runs'): 2800, ('no_last', 'fail'): 876}
