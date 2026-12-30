@@ -7186,6 +7186,16 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 
 ![inner nodes on 0](figures/inner_zero.png)
 
+**Theorem (Proved; 30 Dec 2026).** There is a constant C such that every tree with at least C·k·ln k nodes that are **not leaves** (k ≥ 2) is A-cordial for every abelian group A with k elements, and k-gracious, however its leaves are arranged. So from the order **k² ln k** nodes on, every tree is.
+
+* **Method:** one leaf per parent is kept for the small corrections; all other leaves are numbered in blocks of k by theorems of Hall and of Erdős, Ginzburg and Ziv, and a block uses every value once, so large bunches never matter. This one proof gives the corollary above on its own.
+* **Proof:** [`smaller_B_30dec.md`](notes/proofs/smaller_B_30dec.md) (reader B; `sh notes/proofs/check_smaller_B/run.sh`; no computation in the proof); first writer [`SMALLER.md`](src/alltrees/SMALLER.md); referee [`smaller_A.md`](tools/meet/referee/smaller_A.md). The constants are explicit and large: it gives a smaller size than k³ ln k only from k = 1359 on.
+* **Where it stops:** trees with few inner nodes and fewer than about k leaves at each.
+
+![one leaf per parent, the others in blocks](figures/smaller_B.png)
+
+Both theorems:
+
 * **Checked in Lean, whole and with nothing assumed** (30 Dec 2026): the corollary, `Cordial.conjecture_6_3` in [`lean/Cordial/`](lean/Cordial), 3,700 lines, no `sorry`, only Lean's three standard axioms; built twice in separate containers and replayed by Lean's own checker. A second statement of the theorem, written without the first writer's definitions, follows from it ([`SecondStatement.lean`](lean/Cordial/SecondStatement.lean)). The sizes there are far larger than the ones here, and the k-gracious half is not in Lean ([`STATEMENTS.md`](lean/STATEMENTS.md)).
 * **Method:** by the theorem above, a huge tree is good unless a fixed share of its edges are leaves at one node. Then k of these leaves at a time can be taken off (the standard reduction: Hovey 1991) and the rest is again a tree that is not good. After about ln m such rounds little is left, so the tree has very few inner nodes; and then 0 on every inner node works (the picture).
 * **Proof:** [`alltrees_B_30dec.md`](notes/proofs/alltrees_B_30dec.md) (reader B; `sh notes/proofs/check_alltrees_B/run.sh`), resting on [`short_B_30dec.md`](notes/proofs/short_B_30dec.md); first writer [`ALLTREES.md`](src/alltrees/ALLTREES.md); referees [`alltrees_A.md`](tools/meet/referee/alltrees_A.md) and, for both files the result rests on, [`cordial_deciding.md`](tools/meet/referee/cordial_deciding.md).
