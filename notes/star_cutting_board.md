@@ -194,3 +194,17 @@ whole tree in view through 18. So "Larger sizes are one program" is out of date.
 Rules the words leave open, and what was guessed (the matches support the guesses): (1) a node is chosen, then its children's notes are shown, and one of its children must be placed at once;
 (2) every branch mentioned carries size, stem length and name (path / star on a stem / caterpillar by spine end / other), and depth is counted from where the stem ends; (3) the start node is chosen per tree with the whole tree in view and gets number 0; the 3-run limit is checked after every edge.
 **Helm, after reading `disc.cpp`:** all three guesses are the rule. The start on 0 loses nothing: the first edge placed is the longest, so it joins 0 and n - 1 and has the start at one end; flip if it is n - 1. The whole tree is seen only to choose the start; from then on the player knows the note of the start node, not the tree.
+
+### Refining from the cheaper note: depth 2 with stems and named branches (30 Dec; `refine.cpp`, `BASE="2 3"`; Observation, one program)
+
+Same method as above, start at the centroid. Facts offered, in this order: leaves in the branch, its height, the child counts of its
+children, one level deeper, whole shape.
+
+| nodes | starting descriptions | lose with the splits carried over | new splits | fact used |
+|---|---|---|---|---|
+| up to 17 | up to 8,675 | 0 (run here for 16 and 17; 2 to 17 in `game.cpp`) | 0 | |
+| 18 | 16,391 | 1 | 1 | leaves in the branch (9 nodes) |
+| 19 | 26,857 | 2 | 4 | children's child counts (branch of 9 nodes, and the start itself) |
+
+After the splits every description wins at 18 and 19 (replayed). Counts: 1, then 4. The second kind is new, not the first one with
+bigger numbers; two sizes say little. It is "look one level further", which the depth-3 note already has.
