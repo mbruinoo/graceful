@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 17:54 UTC (paper draft; difference version)
+
+* An internal draft of a paper on the all-large-trees theorem is ready for the author to read; it is not public.
+* The difference version of the theorem is also formally checked; its second rebuild is pending.
+
 ## 30 Dec 17:31 UTC (the whole theorem checked formally)
 
 * The computer proof checker now accepts the whole all-large-trees theorem, with nothing assumed, at a much larger size limit than on paper. A second rebuild is still to come.
