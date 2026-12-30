@@ -154,14 +154,14 @@ So ∫_C f(η)e(−η·t)dη has positive real part, P_λ(Y = t) > 0, and some c
 **On the constant.** It is not optimised. The only place that needs q of order k⁴ is the bound on Rem; asking there for 0.1 in place of 0.01 lets the same text work with 10²¹k⁴. The theorem is stated with 10²⁴, the value referee A read.
 
 ## 9. The same for sums, in any finite abelian group
-This replaces the remark on Hovey in STEP by a proof. Referee A did not read it; it has one reader.
+This replaces the remark on Hovey in STEP by a proof. Referee A did not read it; a separate referee did, and it stands ([report](../../tools/meet/referee/step_sec9.md)).
 
 Let A be an abelian group of order k. A tree is **A-cordial** (Hovey 1991) if its nodes can be labelled by A so that the node counts of any two elements differ by at most 1 and so do the counts of the edge values x(a) + x(b).
 
 **Theorem 2.** Every tree with m ≥ 10²⁴k⁴ edges and fewer than k leaves at every node is A-cordial, for every abelian group A of order k ≥ 2. So for each A, "all trees are A-cordial" is a finite check.
 
 For A = Z_k the finite check is **not new**: it is Hovey's own lemma, with trees and rooted forests on k nodes, as quoted by [Driscoll, Krop and Nguyen](https://arxiv.org/abs/1604.02105) and [Driscoll](https://arxiv.org/abs/1909.12351). Some small trees do fail for other groups:
-the path of 4 nodes is not Z₂×Z₂-cordial ([Patrias and Pechenik](https://arxiv.org/abs/2006.13764)).
+the paths of 4 and 5 nodes are not Z₂×Z₂-cordial, and all other paths are ([Pechenik and Wise 2012](https://eudml.org/doc/270879)).
 
 *Proof.* The finite check: k leaves at one node, taken off and put back with each element once, raise every count by 1. For the rest, repeat sections 2 to 8 with these changes.
 1. *Section 2.* Choose I the same way. Colours now only guarantee that no edge joins two free nodes. v_z(y) has its edge entries at y + z_i. The sum of all edge values is Σ_u deg(u)x(u).
