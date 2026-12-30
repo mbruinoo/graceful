@@ -11,16 +11,16 @@ for n in range(1, N + 2):
     assert len(T) == OEIS[n - 1]
     surv = [(c, a) for a in T for c in centroids(a) if F.find(adj_of(branch(a, None, c)), down=True) is None]
     cat = [caterpillar(a) is not None for a in T]
-    for a in T:                                    # the caterpillar numbering, with the start node low
-        f = caterpillar(a)
+    for a in T:                                    # the base numbering, with the start node low
+        f = base(a)
         assert f is None or (sorted(f) == list(range(n)) and is_kgracious(a, colours(a, colours(a)[f.index(0)]), f, 10 ** 6))
     none = [a for a in T if F.find(a) is None]
     print(f'{n-1} edges: {len(T)} trees, {sum(cat)} caterpillars; {len(surv)} centroid-rooted without a piece away from the root; '
           f'{len(none)} without a piece in any direction')
     for c, a in surv:
-        if n > 6:
+        if n > k:
             g = F.find(a)
             print('    ', str(branch(a, None, c)).replace(',', '').replace(' ', ''), 'caterpillar' if caterpillar(a) else 'not a caterpillar;',
                   'piece: ' + str([(x[0], x[1]) for x in g[0]['cuts']]) if g else 'NO PIECE')
-    bad += sum(caterpillar(a) is None for a in none)
+    bad += sum(base(a) is None or n > k for a in none)
 sys.exit(bool(bad))

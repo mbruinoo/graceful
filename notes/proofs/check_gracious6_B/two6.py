@@ -71,3 +71,39 @@ def solve(cuts, k=6, xn=None, xl=None, budget=None):
         return None
     r = go(0, tuple(n), tuple(l))
     return None if r is None else list(r)
+
+
+def solve1(cuts, k):
+    """the same for pieces with exactly k edges (each remainder once), by plain backtracking"""
+    slots = []
+
+    def lay(par, pc, b):
+        me = len(slots)
+        slots.append((par, None, pc))
+        for c in b:
+            lay(me, 1 - pc, c)
+    for c, r, f in cuts:
+        for b in f:
+            me = len(slots)
+            slots.append((None, r, c))
+            for x in b:
+                lay(me, 1 - c, x)
+    assert len(slots) == k
+    lab, un, ul = [0] * k, [0] * k, [0] * k
+
+    def go(i):
+        if i == k:
+            return True
+        par, r, pc = slots[i]
+        pv = r if par is None else lab[par]
+        for x in range(k):
+            if not un[x]:
+                d = (pv - x) % k if pc else (x - pv) % k
+                if not ul[d]:
+                    un[x] = ul[d] = 1
+                    lab[i] = x
+                    if go(i + 1):
+                        return True
+                    un[x] = ul[d] = 0
+        return False
+    return lab if go(0) else None

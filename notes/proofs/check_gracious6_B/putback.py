@@ -1,7 +1,7 @@
 """The induction of the proof, run: cut a listed piece, label the rest the same way, put the piece back; the result is checked from
 the definition.  usage: putback.py K CERT small N   (every tree to N edges, every colouring)
                         putback.py K CERT random SEED SECONDS
-                        putback.py K CERT stars SEED SECONDS   (k = 6: trees made of the ends of Lemma 4, where repairs are needed)"""
+                        putback.py K CERT stars SEED SECONDS   (trees made of the ends for which repairs are needed)"""
 import sys, random, time
 from collections import Counter
 from cert import read
@@ -26,8 +26,8 @@ else:
             yield adj_par(par), rng.randint(0, 1)
 
     def stars():
-        S, A, B = ((),) * 4, ((),), ((), ())
-        end = lambda: tuple([S] * rng.randint(1, 6) + [B] * rng.randint(0, 1) + [A] * rng.choice((0, 0, 1, 2)))
+        S, A, B = ((),) * (k - 2), ((),), ((), ())
+        end = lambda: tuple([S] * rng.randint(2, 7)) if k == 7 and rng.random() < .9 else tuple([S] * rng.randint(1, 6) + [B] * rng.randint(0, 1) + [A] * rng.choice((0, 0, 1, 2)))
         while time.time() - t0 < secs:
             t = end()
             for _ in range(rng.randint(0, 2)):                      # hang it on a path, then on the next end
