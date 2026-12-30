@@ -7022,7 +7022,19 @@ shape, down to a few nodes, and there may be any number of them; the price is th
 Kotzig's joining rule (1973, Lemma 5) stacks the pieces. Nearest results: Kotzig 1973, Theorem 6 (a long enough path added to any
 tree), and Barrientos and Minion 2016 (α-trees of matching sizes). Unread: Barrientos 2020 on α-graphs with pendent paths.
 
-**Open.** Guests closer together; guests under the many balanced junctions of 43.10.
+**A larger tree on every end stretch (Proved, computer-assisted; 30 Dec 2026).** In the three theorems of 43.10, and with the top node over
+them, every end stretch may end in a *tip*: any tree with an α-labelling in which the joining node is within 4 places of an end of its side,
+with at most 9/10 as many nodes as the stretch and its two sides differing by at most d, a number fixed in advance. The parent stretches
+must be longer in proportion to d (exact numbers in the proof file, §1). Method: the tip travels as one block with the cut parts of its
+stretch. Open here: a tip as large as its stretch; the proof file's §7 shows that three parts are not enough in the small cases tried.
+
+![the orders of the blocks, and one real tree of 18 nodes](figures/tips_B.png)
+
+Proof: [`tips_B_29dec.md`](notes/proofs/tips_B_29dec.md) (reader B; own check passed), first written in
+[`GUESTS.md`](src/lobster/GUESTS.md), third part; referee [`guests_tips_A.md`](tools/meet/referee/guests_tips_A.md). By hand: everything
+except Statement D. `sh notes/proofs/check_tips_B/run.sh` (about 12 minutes). Ledger row 452.
+
+**Open.** Guests closer together; guests in the middle of stretches under the many balanced junctions of 43.10.
 
 Proof: [`guests_B_29dec.md`](notes/proofs/guests_B_29dec.md) (reader B; own check passed); first written in
 [`GUESTS.md`](src/lobster/GUESTS.md), first part; referee [`guests_A.md`](tools/meet/referee/guests_A.md). By hand: everything except

@@ -5,8 +5,8 @@ node over them, **every end stretch may end in a tip**: an arbitrary tree with a
 [α-labelling](../../GLOSSARY.md#alpha-labelling), joined by a suitable node to the far end of the stretch and having up to
 9/10 as many nodes as the stretch. The whole tree still has an α-labelling, so it is graceful.
 
-**Reader B's check: passed** (30 Dec 2026; §6). Computer-assisted through Statement D only. The status word is for the
-helm to set. First writer: [`GUESTS.md`](../../src/lobster/GUESTS.md) "Third part"; referee A:
+**Reader B's check: passed** (30 Dec 2026; §6). Computer-assisted through Statement D only. **Status: Proved** (helm, 30 Dec
+2026; README §43.11). First writer: [`GUESTS.md`](../../src/lobster/GUESTS.md) "Third part"; referee A:
 [`guests_tips_A.md`](../../tools/meet/referee/guests_tips_A.md) (stands with a small repair, carried here in §2).
 
 ![the four orders of the blocks, and one real tree of 18 nodes stacked in order III beside its linear diagram](../../figures/tips_B.png)

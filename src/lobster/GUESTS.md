@@ -167,7 +167,7 @@ the path back down. That is a rough labelling with many blocks, not one step.
 
 ## Third part: a tip on every end stretch
 
-**Result (written, not refereed; rests on Statement D).** The three theorems of README §43.10, and the top node over them,
+**Result (**Proved**, computer-assisted, 30 Dec 2026, with the size condition of the lemma read as g ≤ f − 6m; clean proof: [`tips_B_29dec.md`](../../notes/proofs/tips_B_29dec.md)).** The three theorems of README §43.10, and the top node over them,
 stay true when **every end stretch ends in a tip**: a tree G joined by one of its nodes to the far end of the stretch, where
 
 * G has an α-labelling with the joining node within 4 of an end of the numbers of its colour (place or depth π ≤ 4);
