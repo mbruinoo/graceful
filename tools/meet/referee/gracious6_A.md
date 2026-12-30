@@ -48,3 +48,26 @@ That `check_b.py` + `centroid.cpp` is a correct proof for all sizes was read and
 4. **Third program for half B** (`family3.py`, finder only): 54,377 structured trees with 6 to 200 edges (m equal branches for every rooted tree of at most 7 nodes, two kinds of branch, spiders, decorated spines, many stars or brooms on one or two nodes):
    **0 without a listed piece**, 13 s. Five stars of four leaves on a node has one.
 5. **Later papers with k ≥ 6.** Two web searches found none. This is thin: the citation lists of Semantic Scholar and OpenAlex are blocked here, so "cited by" was **not** checked. Bell and Cummins (2019) cite the paper and are already read in `LITERATURE.md`.
+
+## k = 7 (round 5). Verdict: **stands with a small repair** (the same one as for k = 6)
+
+**Repair.** Half (B) is `centroid.py 7` **together with** `small.py 7 M` for M ≥ 12: the sizes with a centroid-rooted tree free of downward pieces are 1–7 and 12 edges, and only one witness per size is tested.
+With M = 12 (run here) the statement is covered exactly. **The base needs no appeal to the paper:** `small.py` gives all trees with at most 6 edges (indeed every listless tree to 12 edges) a checked gracious labelling.
+
+The put-back argument and the centroid argument above do not depend on k (pieces now have up to 42 edges, still below the threshold of 100 nodes for a large branch). Programs as above, with `K=7`.
+
+| run (k = 7) | result | time |
+|---|---|---|
+| `check_a.py 7` | 1943 lines, 0 bad | 0.3 s |
+| `centroid.py 7` | no survivor with 201+ nodes; to 345 edges only at 1–7 and 12; the witnesses at 7 and 12 have a piece | about 15–20 min, over 2 GB of memory |
+| `small.py 7 12` | 2288 trees; without a listed piece exactly those with at most 6 edges | under 3 min |
+| `exh.py 7 16`: whole induction end to end, every tree to 16 edges | 0 failures | 120 s |
+| `big.py 7 1..2`: random trees to 406 edges, end to end | 11,517 trees, 0 failures | 2 × 150 s |
+| `forced.py 0..3`: cut nodes next to or near each other, each line forced | 662,425 put-backs, 0 failures | 4 × 140 s |
+| `family3.py`: 54,150 structured trees to 200 edges | 0 without a piece | 22 s |
+| `sound.py 1..2`: closure says "piece" only when there is one | 32,430 claims, 0 false | 2 × 150 s |
+
+**Controls that fail as they should:** one spoiled `lab` number, one spoiled `repair` number (1 bad line each); without the one-node lines, or without the 7-edge pieces, the finder reports trees without a piece.
+No drop-line control of `centroid.py` itself at k = 7 (too slow; the k = 2 one above is the only one).
+
+**Not checked:** round 5's other statements (the largest piece is (k − 1)k; the lemma on k leaves; the 2k hunt). Both halves remain computer-only; there is one program for the sizes-of-all-trees half, tested but not doubled.

@@ -4,13 +4,13 @@ sys.path.insert(0,mine.CERTDIR+'check')
 import check_b as B
 from common import load
 from big_gen import gadget
-full=load(mine.CERTDIR+'cert_k6.jsonl.gz')
+full=load(mine.CERTDIR+'cert_k%s.jsonl.gz'%__import__('os').environ.get('K','6'))
 rng=random.Random(int(sys.argv[1]));t0=time.time();tot=bad=fp=miss=0
 while time.time()-t0<float(sys.argv[2] if len(sys.argv)>2 else 150):
     sub=rng.sample(full,rng.choice([30,100,300]))
     ids={id(x) for x in sub}
     c=B.Closer(sub)
-    mine.K=6;mine.load(6,drop=None.__class__ and (lambda d:False))
+    mine.load(int(__import__('os').environ.get('K','6')),drop=None.__class__ and (lambda d:False))
     keyset=[(x['cuts'],) for x in sub];ks={repr(x['cuts']) for x in sub}
     mine.L=[d for d in mine.L if repr(d['cuts']) in ks]
     states={}

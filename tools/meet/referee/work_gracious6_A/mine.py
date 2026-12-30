@@ -145,18 +145,41 @@ def verify(adj,col,lab):
             assert col[v]!=col[w]
             if col[v]==1:E.append((lab[v]-lab[w])%k)
     assert collections.Counter(E)==collections.Counter(i%k for i in range(1,m+1)),'edges'
+BASE={}
 def brute(adj,col):
-    n=len(adj);k=K
-    for lab in itertools.product(range(k),repeat=n):
-        try:verify(adj,col,lab);return list(lab)
-        except AssertionError:pass
-    return None
+    k=K;n=len(adj);m=n-1
+    key=(k,tuple(tuple(x) for x in adj),tuple(col))
+    if key in BASE:return BASE[key]
+    order=[0];par={0:None}
+    for v in order:
+        for w in adj[v]:
+            if w!=par[v]:par[w]=v;order.append(w)
+    nq=collections.Counter(i%k for i in range(m+1));eq=collections.Counter(i%k for i in range(1,m+1))
+    lab=[None]*n
+    def go(i):
+        if i==n:return True
+        v=order[i]
+        for x in range(k):
+            if not nq[x]:continue
+            if i:
+                u=lab[par[v]];e=(x-u)%k if col[v] else (u-x)%k
+                if not eq[e]:continue
+                eq[e]-=1
+            nq[x]-=1;lab[v]=x
+            if go(i+1):return True
+            nq[x]+=1
+            if i:eq[e]+=1
+        return False
+    r=list(lab) if go(0) else None
+    if r:verify(adj,col,r)
+    BASE[key]=r
+    return r
 stats=collections.Counter();used=set();keys=set()
 class NoPiece(Exception):pass
 def label(adj,col,rng):
     n=len(adj)
-    if n-1<=5:
-        r=brute(adj,col);assert r is not None,('base',adj,col);return r
+    if n-1<K:
+        r=brute(adj,col);assert r is not None,('base',adj,col);return list(r)
     t=T(adj)
     order=list(range(len(L)));
     if rng.random()<.8: rng.shuffle(order)
