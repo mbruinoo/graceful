@@ -45,7 +45,7 @@ All of the first list of things not done (second program, referee for the law, r
 # Second pass (30 Dec 2026, worker on [the brief](../../notes/briefs/2026-12-30_longest_edge.md))
 
 **Found.** A second program agrees with every "no" in the helm's table and extends the full count to 16 nodes. Two of the three families behind "the two small shapes" now have exact rules with a written reason, and the third is in print (Van Bussel 2000).
-One consequence: the star against two legs of 2 is **not** an exception when the number of leaves is a multiple of 10, first at 16 nodes. Status of the written arguments here: argued and checked by program, **not refereed**, so not Proved.
+One consequence: the star against two legs of 2 is **not** an exception when the number of leaves is a multiple of 10, first at 16 nodes. The rules in part C are **Proved** (referee A stands; reader B's file [longest_shapes_B](../../notes/proofs/longest_shapes_B_30dec.md), entirely by hand: a parity argument replaces the 96 systems below).
 
 ## A. What is in print
 * **The question has a name.** F. Van Bussel, *Towards the Graceful Tree Conjecture*, MSc thesis, Toronto 2000: a tree is *m-edge-ubiquitously graceful* if every edge can get the length m (the longest) in some graceful labelling.
