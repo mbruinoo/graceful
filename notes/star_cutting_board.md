@@ -94,6 +94,10 @@ Commands: `BLOCKS="2 3 2" ./game 3 16`. The second program agrees on: depth 1 lo
 
 ![the two first lost trees](../figures/game_levels.png)
 
+**Checked by the star-slicing session** ([`game2.cpp`](../src/stardebt/game2.cpp), written from this section's words only). Matches: depth 1 lost at 6; depth 2 won to 10, lost at 11 (two 4-leaf stars);
+depth 3 (2/3/2) won to 15, lost at 16 (2 of 3,226); 1/3/2, 2/2/2, 2/3/1 lost at 7, 10, 6; depth 4 won to **15**, and the quoted 18-node description is lost (55,728 descriptions counted).
+**Not checked:** depth 4 won at 16 and 17 (did not finish in the time). The richer notes (stems, names) were not checked.
+
 **What this does not give.** The state is bounded in its numbers (blocks), but its knowledge of the unbuilt part grows with the number of waiting nodes, and at small n depth 4 is nearly the whole shape.
 The test that matters is whether a fixed depth keeps winning, and so far none does: the first losses are at 6, 11, 16 and 18 nodes for depths 1 to 4. At depth 3 the loss does not go away by widening the number limits (tried 4 blocks of numbers; 3 waiting).
 The depth 3 and 4 losers have the same shape, many leaves at the root and one stem with a star at its end. **Next question:** does "depth d, but a single stem is counted by its length" close that family? Not tried.
@@ -142,3 +146,51 @@ Search limits: numbers in at most 2 blocks within 12 (13) of the waiting node, l
 the list in the README (Van Bussel 2004, `D(a,b)` and `D'(a,b,L)`, with our divisor rule; checked there to 15 nodes; that there are no others is Van Bussel's **Conjecture**). So "two stars, a and b leaves, on a stem of L" is the one named brick an ending needs.
 **What this does and does not say.** Nothing at the end of a play with one waiting node rules out a fixed note. But that ending *is* the conjecture again, with a chosen node at 0, so it is not progress on a proof by itself. The losses at 11, 16, 18 must come from **several nodes waiting at once**.
 **Next question.** Two waiting nodes with branches of m1 and m2 hidden nodes: for which notes is there an all-purpose ending? The known way is separate blocks, which needs all branches but one to have an alpha-labelling with the root at an end; when neither has one, what ending serves?
+
+## The building game: refining the note only where it loses (30 Dec; [`refine.cpp`](../src/rulebook/refine.cpp); Observation, one program)
+
+Start from the plain depth-3 note (child sizes three levels down), block limits 2/3/2, start at the centroid. When a starting description
+loses, try one extra fact at a time on the branches it can reach, keep the smallest set that wins, and carry it to larger sizes.
+Facts offered, in this order: stem length, branch name, both, one level deeper, deeper + both, whole shape.
+
+| nodes | starting descriptions | lose with the splits carried over | new splits needed | fact used |
+|---|---|---|---|---|
+| up to 15 | up to 1,584 | 0 | 0 | |
+| 16 | 3,226 | 2 | 2 | stem length (branches of 7 and 8 nodes) |
+| 17 | 5,119 | 0 | 0 | |
+| 18 | 10,122 | 12 | 2 | stem length (branches of 9 nodes) |
+| 19 | 16,147 | 9 | 5 | stem length (branches of 5, 6 and 9 nodes) |
+
+* **(1) Does the number fall?** No: 2, 0, 2, 5. Four sizes are too few to call it growing.
+* **(2) Same kinds?** Yes so far: all 9 splits are one fact, the length of a branch's first stem. Its one entry is "note the stem",
+  which is the stem note above (through 19 at depth 3 with no splits at all). No new kind has appeared.
+* **How many nodes wait when a play dies?** Not always two: dead ends at 16 nodes have 1 to 7 waiting nodes, most often 2.
+  (This counts every dead position the search visits, including ones good play avoids.)
+
+## The same game, longest length first (README §11's discipline; [`disc.cpp`](../src/rulebook/disc.cpp))
+
+Next edge = the longest unused length, one child at a time, unused numbers in at most 3 runs, a branch shown when its first child is
+placed. No memory of lengths. The start must be free (pinned to the centroid it loses at 6 nodes even with the whole tree in view), so
+here the player picks the best start for each tree. Observation.
+
+| the note | depth 2 | depth 3 |
+|---|---|---|
+| plain child sizes | loses at 9 | loses at 11 |
+| + stem length and branch name | through 19 | through 19 |
+| whole tree in view | through 18 | |
+
+* With plain notes the discipline is **worse** than the general game (9 and 11 against 11 and 16), as expected.
+* With stem and name it is **no worse**: at 18 nodes it finishes all 123,867 trees, where the general game at depth 2 lost one.
+  (Not a like-for-like comparison: the general game has block limits and a different order of information.)
+* Half-finished nodes (shown, with children left): with the whole tree in view 2 are enough to 17 nodes and 1 is not (fails at 11).
+  With the plain depth-3 note, allowing any number does not help.
+* The double spider that beat depth 2 in the general game at 18 nodes is finished here.
+* Second program ([`disc_check.py`](../src/rulebook/disc_check.py)): agrees on plain depth 2 (all of 23 trees at 8 nodes, 2 of 47 lost at 9), plain depth
+  3 (10 nodes none, 11 nodes 1 of 235), and stem + name at 11. Larger sizes: see the independent check below.
+
+**Checked by the star-slicing session** ([`disc2.cpp`](../src/stardebt/disc2.cpp), from this section's words; `disc.cpp` not read). Matches: plain depth 2 loses 2 of 47 at 9 (none at 8);
+plain depth 3 loses 1 of 235 at 11 (none at 10); stem + name at **both** depths loses nothing through **19** (all 317,955 trees there), so the sizes above are no longer one program;
+whole tree in view through 18. So "Larger sizes are one program" is out of date. The half-finished-node counts were not checked.
+Rules the words leave open, and what was guessed (the matches support the guesses): (1) a node is chosen, then its children's notes are shown, and one of its children must be placed at once;
+(2) every branch mentioned carries size, stem length and name (path / star on a stem / caterpillar by spine end / other), and depth is counted from where the stem ends; (3) the start node is chosen per tree with the whole tree in view and gets number 0; the 3-run limit is checked after every edge.
+**Helm, after reading `disc.cpp`:** all three guesses are the rule. The start on 0 loses nothing: the first edge placed is the longest, so it joins 0 and n - 1 and has the start at one end; flip if it is n - 1. The whole tree is seen only to choose the start; from then on the player knows the note of the start node, not the tree.

@@ -22,3 +22,7 @@ p_*.txt
 root*.txt
 game[0-9]
 ch*.txt
+refine
+rf*.txt
+disc
+dc*.txt

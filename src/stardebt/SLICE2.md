@@ -70,6 +70,8 @@ a second program ([`slice_brute.cpp`](slice_brute.cpp)) listed its 2,029,056 gra
 to it directly and four joined through a node each. All 6 cutting orders are unsatisfiable ([`ends.py`](ends.py)); a second program with its own encoding and
 solver ([`second_end.py`](second_end.py)) says the same. Plain Rule S **holds** on this tree (both programs). Deleting any one leaf (or a leaf with the node it
 hung on) gives a tree that works; smaller trees of other shapes were not searched beyond the exhaustive runs to 16 nodes.
+![the 29-node tree](../../figures/stardebt_end29.png)
+
 Rebuild: `python3 second_end.py` and `python3 second_end.py S`; `python3 shrink.py`.
 
 * Keeping the *same* one of the two lengths throughout: possible on every tree to 16 nodes. On 24 nodes (one star joined directly, four through a node, 4 leaves each)
