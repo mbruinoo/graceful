@@ -1,6 +1,9 @@
 # Guests: any small tree with an α-labelling can sit on a long stretch
 
-**Result (argument by hand from Statement D; one writer, not refereed; not yet Proved).** Take a long piece of lobster
+**Status of this first part: Proved** (computer-assisted through Statement D; README §43.11; the text to cite is
+[reader B's file](../../notes/proofs/guests_B_29dec.md), whose definition of a tight pair replaces the one below).
+
+**Result.** Take a long piece of lobster
 and let some spine nodes belong to other trees: **any** trees that have an α-labelling, joined at **any** of their
 nodes, of any degree. If enough ordinary spine stands between these *guests*, the whole tree has an α-labelling, with
 the two spine ends on chosen places. Guests of at most 10 nodes need 67 nodes of ordinary spine between them. The same
@@ -177,6 +180,11 @@ every parent stretch (and the top theorem's w) has at least 2^H (480e + 40d + 16
 for the top node. Everything else is as before.
 
 ![the four arrangements](../../figures/guests_tip.png)
+
+The same four on one real tree of 18 nodes, in the same colours (left the tree, right the linear diagram;
+[`tip_example.py`](../figs/tip_example.py)). The sizes are far below the theorem's; only the order of the pieces is meant.
+
+![one tree, cut and stacked in four ways](../../figures/guests_tip_example.png)
 
 ### Words
 
