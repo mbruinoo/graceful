@@ -7062,9 +7062,9 @@ cutting off such a caterpillar with about 3/5 of the nodes.
 Theorem 5 is a short corollary of Luiz (pp. 67–68). Added here: the supply of places. §42 says a chosen node can
 take the number the rule asks for.
 
-**Prior work.** Not found in Lapierre and McGuinness 2015, Barrientos and Minion 2019, or Broersma and Hoede 1999,
-as read (the nearest statement read: Shan and Zhong 2026, Theorem 2, a path joined by its end). Unread: Luiz, Campos
-and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching"; Sethuraman and Murugan 2016.
+**Prior work.** Not found in Lapierre and McGuinness 2015, Barrientos and Minion 2019, Broersma and Hoede 1999,
+or Sethuraman and Murugan 2016, as read (the nearest statement read: Shan and Zhong 2026, Theorem 2, a path joined by its
+end). Unread: Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
 Proof: [`notes/proofs/new_trees_B_26dec.md`](notes/proofs/new_trees_B_26dec.md) (reader B; check in
 `notes/proofs/check_new_trees/`); first writer

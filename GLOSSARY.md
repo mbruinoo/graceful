@@ -1658,3 +1658,32 @@ Slice off the star at the end of a longest path. The numbers and lengths the res
 pays it. The idea is the author's ([`src/stardebt`](src/stardebt/WRITEUP.md)). Not the same as [Debt](#debt).
 
 ![a star debt, the smallest break, and how many debts are needed](figures/stardebt.png)
+
+## Joint (star slicing)
+
+Cut off an *end star*: the next-to-last node of a longest path, with its leaves. The **joint** is the node of what is left where that star was hanging.
+In the picture the first cut is the red star (nodes 8, 6, 7) and its joint is node 3. ([SLICE2](src/stardebt/SLICE2.md))
+
+![end stars and joints on a 16-node tree](figures/stardebt_slice.png)
+
+## k-gracious
+
+A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).
+
+![a piece that cannot be labelled mod 4 and one that can](figures/gracious_pieces.png)
+
+## Step and break
+
+Write the edges of a [graceful labelling](#graceful-labelling) from longest to shortest. The **step** is how far the left end moves from one edge to the next. A step of 0 or +1 means the new edge sits just inside the last one, one shorter; any other step is a **break**.
+
+![a tree with two breaks](figures/compress_jumps.png)
+
+No labelling has exactly one break ([argument, not yet refereed](src/compress/WRITEUP.md#breaks)).
+
+## Bred rule
+
+A way of numbering a tree one node at a time, found by breeding formulas (30 Dec 2026). Put 0 on a start node; each move numbers a neighbour of a numbered node. Use the longest unused edge length that fits; prefer a leaf whose number goes up, then any move up or a leaf going down, then a move down into the smallest [branch](#branch). Moves are never undone.
+
+![the rule with one exception](figures/bred_exception.png)
+
+See [the write-up](src/compress/BRED_RULE.md).
