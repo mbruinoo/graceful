@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 02:39 UTC: Rulebook second round booked: longest first under S misses 2, 6, 21, 53 trees at 10 to 13 nodes, no families found. Score to beat for bred programs corrected from 857 to 1,248 of 1,301. Checker not woken for this: star slicing stays on the "length 1 or longest stays" attack until the board has entries.
 * 30 Dec, 02:41 UTC: Author asked what kept us from odd ideas. New page `notes/odd_ideas.md`: pilots of at most 15 minutes without a brief. Signed count: two simplest versions Fail. Next: breed programs (unit, when a slot is free), melt and freeze (pilot).
 * 30 Dec, 02:36 UTC: The author's idea: compress the labellings. Pilot by the helm to 10 nodes: chosen labellings 8.62 bits per tree, random 22.58, floor 6.73. Brief `2026-12-30_compress.md`, launch ordered (Sonnet).
 * 30 Dec, 02:32 UTC: Author: keep going on the surviving sentence (S, and length 1 or the longest length stays). Star slicing attacks it on large trees and on relatives of the 16-node exception; rulebook session builds its first state on it. (The entry above was written at 02:31.)
