@@ -60,3 +60,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 30 Dec 01:05 UTC (helm): check that a report's file name is free before naming it in a brief. Reader B on sixteen only after fifteen's reader B passed. Wake the helm: fifteen, tips, or a failed referee.
 * 30 Dec 01:22 UTC: star-slicing unit launched by the helm's order (brief 2026-12-30_star_slicing, row 448 by the helm). Tell the helm at the first NO.
 * 30 Dec 01:57 UTC: by the helm's order launched the payback-pieces unit (brief modular_payback) and the Grannell transcription (brief transcribe_gracious).
+* 30 Dec 02:10 UTC: rulebook unit launched by the helm's order. Running: star slicing, payback pieces, rulebook, reader B on sixteen, 2000 transcription (done 02:05). No further launches until one of them ends.
