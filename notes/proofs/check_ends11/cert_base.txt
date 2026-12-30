@@ -1,0 +1,59 @@
+base2 22..43 part 0/16: 59380 words in all, 3712 here, 185297 built and checked (184900 by a cut, 397 whole), 0 missed, 609s
+base2 22..43 part 1/16: 59380 words in all, 3712 here, 184274 built and checked (183820 by a cut, 454 whole), 0 missed, 604s
+base2 22..43 part 2/16: 59380 words in all, 3712 here, 185082 built and checked (184663 by a cut, 419 whole), 0 missed, 614s
+base2 22..43 part 3/16: 59380 words in all, 3712 here, 185238 built and checked (184856 by a cut, 382 whole), 0 missed, 619s
+base2 22..43 part 4/16: 59380 words in all, 3711 here, 184044 built and checked (183605 by a cut, 439 whole), 0 missed, 595s
+base2 22..43 part 5/16: 59380 words in all, 3711 here, 184599 built and checked (184184 by a cut, 415 whole), 0 missed, 599s
+base2 22..43 part 6/16: 59380 words in all, 3711 here, 184353 built and checked (183927 by a cut, 426 whole), 0 missed, 616s
+base2 22..43 part 7/16: 59380 words in all, 3711 here, 185583 built and checked (185158 by a cut, 425 whole), 0 missed, 620s
+base2 22..43 part 8/16: 59380 words in all, 3711 here, 185026 built and checked (184583 by a cut, 443 whole), 0 missed, 608s
+base2 22..43 part 9/16: 59380 words in all, 3711 here, 184318 built and checked (183923 by a cut, 395 whole), 0 missed, 602s
+base2 22..43 part 10/16: 59380 words in all, 3711 here, 184679 built and checked (184253 by a cut, 426 whole), 0 missed, 614s
+base2 22..43 part 11/16: 59380 words in all, 3711 here, 185140 built and checked (184776 by a cut, 364 whole), 0 missed, 618s
+base2 22..43 part 12/16: 59380 words in all, 3711 here, 185594 built and checked (185143 by a cut, 451 whole), 0 missed, 625s
+base2 22..43 part 13/16: 59380 words in all, 3711 here, 184336 built and checked (183887 by a cut, 449 whole), 0 missed, 618s
+base2 22..43 part 14/16: 59380 words in all, 3711 here, 184637 built and checked (184230 by a cut, 407 whole), 0 missed, 604s
+base2 22..43 part 15/16: 59380 words in all, 3711 here, 184646 built and checked (184243 by a cut, 403 whole), 0 missed, 610s
+writer's run:
+cut dgij: prefixes visited 10588, open 0, longest prefix used 22 nodes
+cut dgij: prefixes visited 32, open 0, longest prefix used 17 nodes
+base dgij nodes 22..43 part 0/32: 59380 words in all, 1856 here, 91955 built and checked, 0 missed, 427s
+base dgij nodes 22..43 part 1/32: 59380 words in all, 1856 here, 90620 built and checked, 0 missed, 411s
+base dgij nodes 22..43 part 2/32: 59380 words in all, 1856 here, 91445 built and checked, 0 missed, 401s
+base dgij nodes 22..43 part 3/32: 59380 words in all, 1856 here, 91665 built and checked, 0 missed, 422s
+base dgij nodes 22..43 part 4/32: 59380 words in all, 1856 here, 91295 built and checked, 0 missed, 422s
+base dgij nodes 22..43 part 5/32: 59380 words in all, 1856 here, 91625 built and checked, 0 missed, 416s
+base dgij nodes 22..43 part 6/32: 59380 words in all, 1856 here, 91405 built and checked, 0 missed, 411s
+base dgij nodes 22..43 part 7/32: 59380 words in all, 1856 here, 91815 built and checked, 0 missed, 412s
+base dgij nodes 22..43 part 8/32: 59380 words in all, 1856 here, 91350 built and checked, 0 missed, 415s
+base dgij nodes 22..43 part 9/32: 59380 words in all, 1856 here, 91030 built and checked, 0 missed, 409s
+base dgij nodes 22..43 part 10/32: 59380 words in all, 1856 here, 91715 built and checked, 0 missed, 422s
+base dgij nodes 22..43 part 11/32: 59380 words in all, 1856 here, 92425 built and checked, 0 missed, 434s
+base dgij nodes 22..43 part 12/32: 59380 words in all, 1856 here, 92680 built and checked, 0 missed, 432s
+base dgij nodes 22..43 part 13/32: 59380 words in all, 1856 here, 91225 built and checked, 0 missed, 430s
+base dgij nodes 22..43 part 14/32: 59380 words in all, 1856 here, 90705 built and checked, 0 missed, 426s
+base dgij nodes 22..43 part 15/32: 59380 words in all, 1856 here, 90730 built and checked, 0 missed, 419s
+base dgij nodes 22..43 part 16/32: 59380 words in all, 1856 here, 91725 built and checked, 0 missed, 433s
+base dgij nodes 22..43 part 17/32: 59380 words in all, 1856 here, 91980 built and checked, 0 missed, 429s
+base dgij nodes 22..43 part 18/32: 59380 words in all, 1856 here, 91985 built and checked, 0 missed, 451s
+base dgij nodes 22..43 part 19/32: 59380 words in all, 1856 here, 91975 built and checked, 0 missed, 428s
+base dgij nodes 22..43 part 20/32: 59380 words in all, 1855 here, 91135 built and checked, 0 missed, 414s
+base dgij nodes 22..43 part 21/32: 59380 words in all, 1855 here, 91340 built and checked, 0 missed, 423s
+base dgij nodes 22..43 part 22/32: 59380 words in all, 1855 here, 91295 built and checked, 0 missed, 416s
+base dgij nodes 22..43 part 23/32: 59380 words in all, 1855 here, 92150 built and checked, 0 missed, 460s
+base dgij nodes 22..43 part 24/32: 59380 words in all, 1855 here, 92020 built and checked, 0 missed, 476s
+base dgij nodes 22..43 part 25/32: 59380 words in all, 1855 here, 91670 built and checked, 0 missed, 432s
+base dgij nodes 22..43 part 26/32: 59380 words in all, 1855 here, 91340 built and checked, 0 missed, 430s
+base dgij nodes 22..43 part 27/32: 59380 words in all, 1855 here, 91080 built and checked, 0 missed, 422s
+base dgij nodes 22..43 part 28/32: 59380 words in all, 1855 here, 91295 built and checked, 0 missed, 432s
+base dgij nodes 22..43 part 29/32: 59380 words in all, 1855 here, 91400 built and checked, 0 missed, 435s
+base dgij nodes 22..43 part 30/32: 59380 words in all, 1855 here, 92340 built and checked, 0 missed, 440s
+base dgij nodes 22..43 part 31/32: 59380 words in all, 1855 here, 92305 built and checked, 0 missed, 435s
+base dgij nodes 22..43 part 0/1: 59380 words in all, 59380 here, 26126 built and checked, 0 missed, 98s
+assemble dgij seed 1: 1000 right, 0 wrong; mean 426 nodes, largest 846; blocks 9995 cuts 28045 direct 787; 13s
+assemble dgij seed 2: 1000 right, 0 wrong; mean 428 nodes, largest 842; blocks 9997 cuts 28250 direct 788; 13s
+assemble dgij seed 3: 1000 right, 0 wrong; mean 425 nodes, largest 830; blocks 10164 cuts 27027 direct 785; 12s
+assemble dgij seed 4: 1000 right, 0 wrong; mean 430 nodes, largest 846; blocks 9724 cuts 29162 direct 801; 13s
+assemble dgij seed 5: 1000 right, 0 wrong; mean 430 nodes, largest 855; blocks 10312 cuts 27666 direct 777; 14s
+assemble dgij seed 6: 1000 right, 0 wrong; mean 444 nodes, largest 856; blocks 10178 cuts 29553 direct 809; 14s
+assemble dgij seed 7: 1000 right, 0 wrong; mean 419 nodes, largest 840; blocks 9580 cuts 27896 direct 793; 13s
