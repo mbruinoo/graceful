@@ -294,6 +294,12 @@ full && check s43-10e "§43.10 top junction: whole trees and controls (about 35 
   "=23:control=None .*: right$" "=4:control=(nocolour|offbyone) .*: WRONG edge sums" \
   "=2:control=nohalf .* rejected: not halfway" "!Traceback"
 
+full && check s43-11 "§43.11: guests on a stretch, whole trees and controls (about 15 min, 4 cores)" - \
+  "sh notes/proofs/check_guests_B/run.sh" \
+  "^t1 seed 1: 400 trees right, 0 wrong" "^t2 seed 2: 400 trees right, 0 wrong" "^j seed 4: 200 trees right, 0 wrong" \
+  "^j seed 5: 80 trees right, 0 wrong" "^lead1 seed 3: 400 trees right, 0 wrong" "^t1 seed 6: 40 trees right, 0 wrong" \
+  "^j seed 7: 10 trees right, 0 wrong" "=7:DAMAGE=[123]: [0-9]+ damaged, [0-9]+ refused, 0 accepted" "!Traceback"
+
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"
 printf '%s\n' "${SUMMARY[@]}"
