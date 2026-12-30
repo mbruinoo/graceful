@@ -1,0 +1,43 @@
+# What is claimed, and what has checked it
+
+Every claim below is written out in one file, [`Statements.lean`](Statements.lean), which uses nothing of ours: only
+Lean's mathematics library. An **α-labelling** is a graceful labelling with some number that separates the two ends of
+every edge. "≤3 edges" means at most 3 edges at every node.
+
+| Claim | Name in the file | [README](../README.md) | Checked by | Axioms |
+|---|---|---|---|---|
+| Hanging a suitable tree on the root of a tree whose root takes every position keeps that property (Theorem J) | `GT.theoremJ` | [note](../notes/note_root_positions/note.md) | Lean | 3 |
+| A tree of diameter 4 that is not a caterpillar has no α-labelling (Rosa 1967) | `GT.rosa3` | classical | Lean | 3 |
+| Lobsters of one class (at most 4 edges): α-labelling exactly when no parity property and not one of 24 trees | `Lobster4.theorem_43_6_trees`, `question_6_2` (from 15 nodes), `reps_different` | 43.6 | Lean | 3 + N |
+| The same with one more branch pair: 30 trees | `Lobster4.Nine.theorem_nine_trees`, `question_6_2_nine` (from 16), `reps_different` | 43.6 | Lean | 3 + N |
+| Trees with ≤3 edges within 3 steps of a path: α-labelling exactly when no parity property and not one of 5 trees | `ThreeSteps.theorem_43_7_trees`, `question_6_2` (from 13), `reps_different`, `reps_are_exceptions` | 43.7 | Lean | 3 + N |
+| Every tree is 6-gracious and 7-gracious | `OnPaper.gracious_6_7` | 45 | [paper](../notes/proofs/gracious6_B_30dec.md) | |
+| For each k, large trees with fewer than k leaves at every node are k-gracious | `OnPaper.gracious_of_large` | 46 | [paper](../notes/proofs/step_B_30dec.md) | |
+| The same for sums in any group of k elements (k-cordial) | `OnPaper.cordial_of_large` | 46 | [paper](../notes/proofs/step_B_30dec.md) | |
+| Long stretches joined three at a time, to any depth, have an α-labelling | `OnPaper.balanced_junctions` | 43.10 | [paper](../notes/proofs/long_arms_8_B_29dec.md) | |
+
+**Axioms.** "3" is Lean's three standard ones (`propext`, `Quot.sound`, `Classical.choice`). "N": these proofs also use
+`native_decide`, 20 times in all. Each use is an extra assumption: a large finite computation was run by compiled code
+and its answer believed. So one trusts the Lean compiler and the machine, not only the small proof checker.
+
+**What was run** (30 Dec 2026, Lean 4.37.0-rc2). [`comparator`](https://github.com/leanprover/comparator) (Apache 2.0;
+now built into Lean as `lake comparator`) on the 12 Lean theorems with [`statements.json`](statements.json):
+
+* statements in `Statements.lean` equal to the ones proved: **success**, all 12. With one number changed on purpose: failure.
+* axioms: Theorem J and diameter 4 alone are **accepted**. The full list is **rejected**, at the first `native_decide`
+  axiom. That is expected: the tool cannot permit these (their names exist only beside the proofs).
+* kernel replay: inside the tool for the two accepted; with `leanchecker` for the rest (50 of our modules, no error).
+
+It ran as the administrator of a throwaway container, against a downloaded Mathlib, which its instructions advise against.
+
+**To run it again** (after `lake build`; in a copy of `lean/` whose `.lake/packages` is a real folder, not a link):
+
+```sh
+printf '\n[[lean_lib]]\nname = "Statements"\n[[lean_lib]]\nname = "StatementsProof"\n' >> lakefile.toml
+printf 'import Lobster4Nine.Final\nimport ThreeSteps.Final\nimport Graceful.TheoremJ\nimport Graceful.Diameter4\n' > StatementsProof.lean
+lake comparator --config statements.json      # ends at the native_decide axiom, after the statements have matched
+```
+
+**Limits.** In the last four rows Lean has only checked that the statement makes sense, on small examples in the file;
+not that it is true, and not that the size conditions of 43.10 can all be met. There each end stretch is read from the
+end that is joined. That the 24 and the 30 trees have no α-labelling is not a separate statement here.
