@@ -1,0 +1,12 @@
+Z6.Z2. k=12 e=6 n=k-2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k-2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k-1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k-1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k+0 direct | e|d: NO 1 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: (6,6)e | und: 
+Z6.Z2. k=12 e=6 n=k+0 middle | e|d: NO 0 yes 0 und 0 | other: NO 1 yes 4 und 0 | NO: (5,6) | und: 
+Z6.Z2. k=12 e=6 n=k+1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 6 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k+1 middle | e|d: NO 1 yes 0 und 0 | other: NO 0 yes 5 und 0 | NO: (6,6)e | und: 
+Z6.Z2. k=12 e=6 n=k+2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 7 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k+2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 6 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k+3 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 7 und 0 | NO: | und: 
+Z6.Z2. k=12 e=6 n=k+3 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 7 und 0 | NO: | und: 
