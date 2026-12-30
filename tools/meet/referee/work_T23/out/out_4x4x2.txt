@@ -1,0 +1,12 @@
+Z4.Z4.Z2. k=32 e=4 n=k-2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 15 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k-2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 14 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k-1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 15 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k-1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 15 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k+0 direct | e|d: NO 0 yes 0 und 4 | other: NO 0 yes 6 und 6 | NO: | und: (4,28)e (5,27) (6,26) (8,24)e (9,23) (10,22) (12,20)e (13,19) (14,18) (16,16)e 
+Z4.Z4.Z2. k=32 e=4 n=k+0 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 4 und 11 | NO: | und: (2,29) (3,28) (4,27) (6,25) (7,24) (8,23) (10,21) (11,20) (12,19) (14,17) (15,16) 
+Z4.Z4.Z2. k=32 e=4 n=k+1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 16 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k+1 middle | e|d: NO 0 yes 0 und 4 | other: NO 0 yes 4 und 8 | NO: | und: (1,31) (2,30) (4,28)e (5,27) (6,26) (8,24)e (9,23) (10,22) (12,20)e (13,19) (14,18) (16,16)e 
+Z4.Z4.Z2. k=32 e=4 n=k+2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 17 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k+2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 0 und 16 | NO: | und: (1,32) (2,31) (3,30) (4,29) (5,28) (6,27) (7,26) (8,25) (9,24) (10,23) (11,22) (12,21) (13,20) (14,19) (15,18) (16,17) 
+Z4.Z4.Z2. k=32 e=4 n=k+3 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 17 und 0 | NO: | und: 
+Z4.Z4.Z2. k=32 e=4 n=k+3 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 0 und 17 | NO: | und: (1,33) (2,32) (3,31) (4,30) (5,29) (6,28) (7,27) (8,26) (9,25) (10,24) (11,23) (12,22) (13,21) (14,20) (15,19) (16,18) (17,17) 
