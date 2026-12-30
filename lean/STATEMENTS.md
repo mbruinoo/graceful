@@ -45,3 +45,29 @@ end that is joined. That the 24 and the 30 trees have no α-labelling is not a s
 **Second reading** (acting helm, 30 Dec 2026). `OnPaper.balanced_junctions` was read against the five conditions of its [proof file](../notes/proofs/long_arms_8_B_29dec.md), section 1, and agrees with them.
 [`check_junction_graph.py`](check_junction_graph.py) rewrites the Lean definition of the tree in Python and compares it with a separate builder on 400 random small trees: the same trees, at most 3 edges at every node.
 The class and the parity property of `ThreeSteps` were read against README 43.7 and agree (a path may be lengthened until it runs from leaf to leaf).
+
+## All large trees are A-cordial: the last step, from (S)
+
+**Assumed, not proved here: (S)** ([README 46](../README.md), sums, any limit c on the leaves at a node; on paper in
+[`short_B_30dec.md`](../notes/proofs/short_B_30dec.md)). So this is not a formal proof of the whole theorem.
+What Lean has checked: **(S) implies that for every finite abelian group A there is an N such that every tree on at
+least N nodes is A-cordial** ([Conjecture 6.3 of Erickson and others](https://arxiv.org/abs/2211.10044); the definition
+is their 2.2 and is the same, by `Iff.rfl`, as `OnPaper.IsCordial` in `Statements.lean`). This is sections 1 to 3 of
+[`alltrees_B_30dec.md`](../notes/proofs/alltrees_B_30dec.md), sums only (no k-gracious part).
+
+| In [`Cordial/`](Cordial) | What it says | Axioms |
+|---|---|---|
+| `Cordial.conjecture_6_3_of_SPaper` | the statement above, from (S) with the paper's numbers (`SPaper`; the number g of cyclic factors is replaced by k, which only weakens the assumption) | 3 |
+| `Cordial.conjecture_6_3_of_S` | the same from the weaker `SHyp`: some two constants K, C with "m ≥ K and m ≥ C·c" | 3 |
+| `Cordial.large_cordial_of_S` | with the size: 2k·(max(K, 4k·max(C,1)) + 1) + 3 nodes are enough (k = size of A) | 3 |
+| `Cordial.erdos_ginzburg_ziv_abelian` | among 2k − 1 elements of A some k add to 0; one of the two tools of (S), not used above | 3 |
+
+No `sorry`, no `native_decide`. `lake build Cordial`. `OnPaper.cordial_of_large` above (fewer than k leaves at a node)
+would not be enough as the assumption: the argument needs (S) with a limit that grows with the tree.
+
+**Section 3 came out shorter than on paper.** Take a tree that is not A-cordial, with m edges, m > K. By (S) some node
+has more than m/C leaves. Take off a multiple of k of them, all but fewer than k: at least m/(2C) edges go, the rest is
+still not A-cordial, and **at most one node that was not a leaf becomes one** (only the node they hung on can). So by
+induction 2k·(nodes that are not leaves) ≤ 2k·(K+1) + m: each round adds 2k on the left, and the at least 2k edges
+it removes pay for it. No logarithm, and no list of the chosen nodes.
+
