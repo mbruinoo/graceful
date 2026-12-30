@@ -7147,10 +7147,14 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
   and that sum can always be met. A lattice local limit theorem then shows the wanted counts are reached. The proof is by hand; programs only check its steps at small sizes.
 * **Related work:** Grannell, Griggs and Holroyd 2001 (the question, k ≤ 5). For sums in place of differences (Hovey's k-cordial trees) the finite check is Hovey's own lemma, as quoted by Driscoll, Krop and Nguyen ([arXiv 1604.02105](https://arxiv.org/abs/1604.02105)).
   Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280)) treat sums with k of the order of the tree and bounded degree.
-* **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the fourth root of that number.
+* **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the square root of that number (fourth root in the first bound).
 * **The same for sums (Proved; 30 Dec 2026).** Let A be any abelian group with k ≥ 2 elements. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is A-cordial: its nodes can be labelled by A so that the
   elements are used equally often, within 1, on the nodes and as the sums on the edges. So for each A it is a finite check; some small trees do fail for some groups (the paths of 4 and 5 nodes for Z₂×Z₂,
   [Pechenik and Wise 2012](https://eudml.org/doc/270879)). Section 9 of the proof file; referee [`step_sec9.md`](tools/meet/referee/step_sec9.md).
 
-Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
+**A much smaller size (Proved; 30 Dec 2026).** Every tree with at least **10⁷·k²·ln(16k)** edges and fewer than k leaves at every node is k-gracious: about 3.1·10⁹ edges for k = 8, where the first bound asks for 4.1·10²⁷. The same method, with the third and fourth
+moments averaged instead of bounded at the worst point; by hand throughout. Proof: [`bound_B_30dec.md`](notes/proofs/bound_B_30dec.md) (Theorem 1); first writer [`BOUND.md`](src/gracious/BOUND.md); referee [`bound_A.md`](tools/meet/referee/bound_A.md).
+The same file has the version for sums (Theorem 2) and one without the logarithm (Theorem 3); no second reader has passed these two yet, so they carry no status.
+
+First bound. Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
 [`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).

@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 08:31 UTC: **k-gracious from 10⁷k² ln(16k) edges: Proved** (README 46). Referee A stood, reader B's own check passed, first version read in full by the helm. Its version for sums and the one without the logarithm wait for a second reader. The short argument (BOUND.md 8, 9) is now with reader B.
 * 30 Dec, 08:30 UTC: Split-game test done ([`OPENING.md`](../src/countplay/OPENING.md), Observation, one run): the ending that exact search must play grows from 8 lengths at 18 nodes to 40 at 60 (84 at 100, where the search's time decides), faster than my n^(2/3). The author's condition is met; the learned-player line rests.
 * 30 Dec, 08:29 UTC: The deputy's launch of the large-trees Lean check was refused by the permission check as well; not retried, not routed round; the author must allow it. By reading only (nothing run): [`large_trees_numbers_30dec.md`](large_trees_numbers_30dec.md), the size in case 1 is a tower of powers. New unit from it: `2026-12-30_few_leaves_number.md`. The author, going to sleep: "let's solve the conjecture, then ... please don't stop".
 * 30 Dec, 08:27 UTC: The author approved the large-trees Lean check; order sent to the deputy.
