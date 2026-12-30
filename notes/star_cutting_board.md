@@ -94,6 +94,10 @@ Commands: `BLOCKS="2 3 2" ./game 3 16`. The second program agrees on: depth 1 lo
 
 ![the two first lost trees](../figures/game_levels.png)
 
+**Checked by the star-slicing session** ([`game2.cpp`](../src/stardebt/game2.cpp), written from this section's words only). Matches: depth 1 lost at 6; depth 2 won to 10, lost at 11 (two 4-leaf stars);
+depth 3 (2/3/2) won to 15, lost at 16 (2 of 3,226); 1/3/2, 2/2/2, 2/3/1 lost at 7, 10, 6; depth 4 won to **15**, and the quoted 18-node description is lost (55,728 descriptions counted).
+**Not checked:** depth 4 won at 16 and 17 (did not finish in the time). The richer notes (stems, names) were not checked.
+
 **What this does not give.** The state is bounded in its numbers (blocks), but its knowledge of the unbuilt part grows with the number of waiting nodes, and at small n depth 4 is nearly the whole shape.
 The test that matters is whether a fixed depth keeps winning, and so far none does: the first losses are at 6, 11, 16 and 18 nodes for depths 1 to 4. At depth 3 the loss does not go away by widening the number limits (tried 4 blocks of numbers; 3 waiting).
 The depth 3 and 4 losers have the same shape, many leaves at the root and one stem with a star at its end. **Next question:** does "depth d, but a single stem is counted by its length" close that family? Not tried.
