@@ -1,8 +1,9 @@
 """Second program for game.cpp, written from the rules. python3 game_check.py DEPTH N [LENGTH_BLOCKS NUMBER_BLOCKS WAITING_BLOCKS]
 The player knows: numbers used, lengths used, and for each node with more to hang, its number and a description of its branch
 of the given depth. The player picks a node, the opponent picks a split that fits the description, the player places the
-children. The root is a centroid. Prints the starting descriptions the player cannot win."""
-import sys, itertools
+children. The root is a centroid. Prints the starting descriptions the player cannot win.
+STEM=1, KIND=1 and PICK=big|small as in game.cpp. ONLY="((()())()())" tests the description of that one starting tree."""
+import os, sys, itertools
 from functools import lru_cache
 
 depth, n = int(sys.argv[1]), int(sys.argv[2])
@@ -25,11 +26,34 @@ def rooted(s):
 def size(t):
     return 1 + sum(map(size, t))
 
+STEM = bool(os.environ.get("STEM"))
+
+KIND = bool(os.environ.get("KIND"))
+
+def caterpillar(t):
+    inner = [c for c in t if c]
+    return not inner or (len(inner) == 1 and caterpillar(inner[0]))
+
+def word(t):
+    if not KIND:
+        return 0
+    end = t
+    while len(end) == 1:
+        end = end[0]
+    if not end:
+        return "path"
+    if not any(end):
+        return "star"
+    return "caterpillar" if caterpillar(t) else "other"
+
 @lru_cache(None)
 def describe(t, d):
+    end, stem = t, 0
+    while STEM and len(end) == 1:
+        end, stem = end[0], stem + 1
     if d == 1:
-        return (size(t),)
-    return (size(t),) + tuple(sorted(describe(c, d - 1) for c in t))
+        return (size(t), stem, word(t))
+    return (size(t), stem, word(t)) + tuple(sorted(describe(c, d - 1) for c in end))
 
 splits = {}
 for s in range(1, n + 1):
@@ -46,6 +70,9 @@ def win(used, lens, pending):
     if not pending:
         return True
     for i, (x, desc) in enumerate(pending):
+        pick = os.environ.get("PICK")  # big or small: only a largest (smallest) waiting branch
+        if pick and desc[0] != (max if pick == "big" else min)(d[0] for _, d in pending):
+            continue
         rest = pending[:i] + pending[i + 1:]
         options = splits[desc]
         if not used - {x}:  # the root: only splits with no child over half
@@ -71,5 +98,17 @@ def place(used, lens, rest, x, kids):
     return go(0, used, lens, ())
 
 starts = {describe(t, depth) for t in rooted(n) if all(2 * size(c) <= n for c in t)}
+def parse(s):
+    stack = [[]]
+    for ch in s:
+        if ch == "(":
+            stack.append([])
+        else:
+            kids = stack.pop()
+            stack[-1].append(tuple(sorted(kids)))
+    return stack[0][0]
+
+if os.environ.get("ONLY"):  # test one starting tree, written with brackets
+    starts = {describe(parse(os.environ["ONLY"]), depth)}
 lost = [d for d in starts if not any(win(frozenset([r]), frozenset(), ((r, d),)) for r in range(n))]
 print(f"depth {depth} n {n} limits {limits}: {len(lost)} of {len(starts)} starting descriptions lose")
