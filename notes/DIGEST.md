@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 05:15 UTC (7-gracious)
+
+* The same method now passes for seven remainders, computer only. The first referee is checking it. The six case is with the second reader.
+
 ## 30 Dec 05:20 UTC (longest edge: two shape rules)
 
 * Both readers passed the two rules for which edges can be longest, now with no computer-only step. The three-edge counterexample passed both too. Both await a status.
