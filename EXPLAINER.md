@@ -144,9 +144,15 @@ small stretch below it (and far shorter than the big ones). **Proved**, partly b
 **What is not nice yet:** the trees it covers are enormous (with two levels of forks we labelled one of 51 million nodes), and the stretches have to be long. Real trees are full
 of short twigs.
 
-**And one more, on a clock.** Count only on a clock with 6 hours, so that 6 is 0 again and 7 is 1. Then *every* tree works: its nodes and its edges can be spread evenly over the hours. This was known for clocks of 2 to 5 hours (Grannell, Griggs and Holroyd, 2001); 6 and 7 are **Proved** here. The way: cut off a small piece that uses every hour equally often, number the rest, put the piece back.
+**And one more, counting mod 6.** Keep only the remainder after dividing by 6, so that 6 counts as 0 and 7 as 1. Then *every* tree works: its nodes and its edges can be spread evenly over the six remainders. This was known mod 2, 3, 4 and 5 (Grannell, Griggs and Holroyd, 2001, who call such trees *k-gracious*); 6 and 7 are **Proved** here. The way: cut off a small piece that uses every remainder equally often, number the rest, put the piece back.
 
 ![a tree, the orange piece put back, and the same tree on a line](figures/gracious6_B.png)
+
+**And mod *k*, for any *k*,** large trees work (as long as no node has *k* or more leaves; such trees can be trimmed first). **Proved.** Number the tree at random, as if rolling dice: on a big tree every remainder comes up nearly equally often. Then change only a few nodes that are far apart, until the counts are exactly even.
+
+![random numbers on a 21-node tree, then five nodes changed](figures/mod_step.png)
+
+This is not the puzzle itself: there *k* would have to be more than twice the number of edges, and each number is used only once.
 
 ## 11. What we are trying now: a game
 

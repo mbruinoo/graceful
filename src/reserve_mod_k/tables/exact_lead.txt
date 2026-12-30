@@ -1,0 +1,8 @@
+n 120 r 16 cores 40 cover 0 eject 0
+n 120 r 22 cores 40 cover 5 eject 5
+n 120 r 28 cores 40 cover 28 eject 28
+n 250 r 24 cores 40 cover 0 eject 0
+n 250 r 32 cores 40 cover 1 eject 1
+n 250 r 42 cores 40 cover 28 eject 23
+n 500 r 50 cores 30 cover 3 eject 0
+n 500 r 70 cores 30 cover 17 eject 0
