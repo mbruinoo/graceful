@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 10:36 UTC (all but finitely many trees)
+
+* A referee and a second reader found no gap: apart from finitely many, every tree has the balanced labelling asked for by an open conjecture of other authors, for every group of the kind asked about. The helm sets the status.
+
 ## 30 Dec 10:20 UTC (constant slack, second reader)
 
 * Passed, for differences and sums in every group of the kind asked about. The second reader shortened one half with a new small device that nobody else has read yet. The helm decides what reads it next.
