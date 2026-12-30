@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 17:53 UTC: Lean, differences too: `Cordial.all_large_trees_gracious`, every large tree is k-gracious, for every k. Second run by me: build, replay, axioms, definition read. The paper draft was first written on an unrefereed variant with a faulty fallback; the writer is putting `smaller_B` in.
 * 30 Dec, 17:42 UTC: **Proved: the order k² ln k theorem** ([proof](proofs/smaller_B_30dec.md)): about C·k ln k inner nodes are enough, whatever the leaves. Referee A and reader B passed; read in full by me, its check run by me (ALL PASSED). README 46.0. It is one self-contained proof of the headline, so the paper is built on it.
 * 30 Dec, 17:35 UTC: **The cordial theorem is formal.** `Cordial.conjecture_6_3` in Lean, no hypothesis (the brief gave six hours; it took under half an hour). Second run by me: fresh build, `leanchecker` on all nine files, axioms, and a statement of my own derived from it. Not in Lean: the paper's sizes, the k-gracious half, bounded degree. The repository is public, so the branch is a dated public record; whether and how to announce it is the author's.
 * 30 Dec, 17:35 UTC: SMALLER.md (k² ln k): referee A passed both cases; reader B at work.

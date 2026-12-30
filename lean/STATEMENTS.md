@@ -86,7 +86,7 @@ scratch. Files: `Hall`, `Fill`, `Fill2` (two neighbours), `Count`, `Theorem`, `F
 **Differences** (`Gracious.lean`). Write h = f on the top nodes and h = −f on the bottom ones: the difference of an edge
 is the sum of h over its ends, so the filling is that of the sums. The free nodes are all top. The sum condition is met
 by moving one leaf and, if that leaf is bottom, one merged node too (changes 3y and 8z, which give every element).
-This part has had one run, by its writer.
+Second run by the acting helm (30 Dec 2026): builds, replays in `leanchecker`, three standard axioms; `IsGracious` read against its [glossary entry](../GLOSSARY.md#k-gracious).
 
 **The last step came out shorter than on paper.** Take a tree that is not A-cordial, with m edges, m > K. By (S) some
 node has at least 2k leaves. Take off a multiple of k of them: the rest is still not A-cordial, and **at most one node

@@ -1683,7 +1683,7 @@ In replies: "all but finitely many trees are cordial, for each way of counting" 
 
 A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).
 
-In replies: "the tree works mod k". Every tree does for k = 2 to 5 (theirs), 6 and 7 ([README 45](README.md)); for every k, all large trees with fewer than k leaves at each node do, for k = 8 from about 3 million edges on ([README 46](README.md)).
+In replies: "the tree works mod k". Every tree does for k = 2 to 5 (theirs), 6 and 7 ([README 45](README.md)); for every k, all large trees do, for k = 8 from 55 million edges on ([README 46.0](README.md#460-all-large-trees-with-no-condition), checked in Lean without the size).
 
 ![a piece that cannot be labelled mod 4 and one that can](figures/gracious_pieces.png)
 
