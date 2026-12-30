@@ -294,11 +294,23 @@ full && check s43-10e "§43.10 top junction: whole trees and controls (about 35 
   "=23:control=None .*: right$" "=4:control=(nocolour|offbyone) .*: WRONG edge sums" \
   "=2:control=nohalf .* rejected: not halfway" "!Traceback"
 
+full && check s43-10f "§43.10 lopsided junctions: rows at the theorem's sizes, six 300,000-node trees, controls (about 40 min, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_15_B/run.sh $B/la15" \
+  "=2:96300 places built, 0 missed" "=1:two edges exchange boundaries: 200 of 200 rejected" \
+  "=6:^real .*nodes: ok$" "=2:spoil=(colour|shift).*: labelling wrong" "^ALL PASSED" "!Traceback"
+
 full && check s43-11 "§43.11: guests on a stretch, whole trees and controls (about 10 min, 4 cores)" - \
   "sh notes/proofs/check_guests_B/run.sh" \
   "^t1 seed 1: 400 trees right, 0 wrong" "^t2 seed 2: 400 trees right, 0 wrong" "^j seed 4: 200 trees right, 0 wrong" \
   "^j seed 5: 80 trees right, 0 wrong" "^lead1 seed 3: 400 trees right, 0 wrong" "^t1 seed 6: 40 trees right, 0 wrong" \
   "^j seed 7: 10 trees right, 0 wrong" "=7:DAMAGE=[123]: [0-9]+ damaged, [0-9]+ refused, 0 accepted" "!Traceback"
+
+full && check s43-11t "§43.11: trees at the far end stretches (about 12 min, 4 cores)" - \
+  "D=$B/tipsB sh notes/proofs/check_tips_B/run.sh" \
+  "^lemma: 37935 triples .*all right" "at g = f - 5m there are 21 places" \
+  "^shape 1 seed 1 .*16 right, 0 wrong" "^shape 1 seed 4 .*4 right, 0 wrong" "^shape 2 seed 2 .*8 right, 0 wrong" \
+  "^shape top seed 3 .*12 right, 0 wrong" "=1:control 1: 0 right, 2 wrong" "=3:control [123]: 0 right, 4 wrong" \
+  "^exit 0" "!Traceback"
 
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"

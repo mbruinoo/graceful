@@ -1665,3 +1665,17 @@ Cut off an *end star*: the next-to-last node of a longest path, with its leaves.
 In the picture the first cut is the red star (nodes 8, 6, 7) and its joint is node 3. ([SLICE2](src/stardebt/SLICE2.md))
 
 ![end stars and joints on a 16-node tree](figures/stardebt_slice.png)
+
+## k-gracious
+
+A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).
+
+![a piece that cannot be labelled mod 4 and one that can](figures/gracious_pieces.png)
+
+## Step and break
+
+Write the edges of a [graceful labelling](#graceful-labelling) from longest to shortest. The **step** is how far the left end moves from one edge to the next. A step of 0 or +1 means the new edge sits just inside the last one, one shorter; any other step is a **break**.
+
+![a tree with two breaks](figures/compress_jumps.png)
+
+No labelling has exactly one break ([argument, not yet refereed](src/compress/WRITEUP.md#breaks)).

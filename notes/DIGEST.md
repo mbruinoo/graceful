@@ -5,6 +5,31 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 02:58 UTC (compress)
+
+* Chosen labellings code to about 2 bits per tree above the minimum, flat from 7 to 14 nodes; no new rule found. Unrefereed: no graceful labelling has exactly one break.
+
+## 30 Dec 02:40 UTC (rulebook, second round)
+
+* Longest first with any cut order: exceptions 2, 6, 21, 53 at 10 to 13 nodes; neither rules nor exceptions level off. Keeping length 1 (rule S) has no exception to 13. My rerun matches.
+
+## 30 Dec 02:28 UTC (payback pieces)
+
+* k = 6 not closed (program too slow, no counterexample); controls k = 4, 5 not reproduced either. Pieces of 2k edges never failed where run.
+
+## 30 Dec 02:25 UTC (rulebook)
+
+* Rulebook for star cutting: does not level off; rules must look at the unbuilt part of the tree. Observation, to 12 nodes; my rerun matches.
+
+## 30 Dec 01:55 UTC (row 452)
+
+* Tips: reader B passed (with the repair g ≤ f − 6m), my rerun matches. Ready for your status.
+
+## 30 Dec 02:05 UTC (rows 447, 449)
+
+* Page fifteen: reader B passed and my rerun matches. Ready for your status.
+* ENDS11 repair: 64 of 65 pairs closed; the page rests.
+
 ## 30 Dec 01:05 UTC (rows 445, 446)
 
 * Tips: referee A stands with a small repair; reader B out.

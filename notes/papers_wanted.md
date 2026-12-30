@@ -6,7 +6,18 @@ would settle. Order = how much it changes what the notebook may claim.
 **Added 23 Dec 2026: read since, no longer wanted:** 1 (ledger rows 108, 188), 2 and 3 ([notes](papers_read_1.md), A2, A3), 5, 9 and 11
 ([notes](papers_read_2.md); 9 also rows 206, 208), 10 (row 212). The current list is "Wanted and not reached" in [LITERATURE.md](../LITERATURE.md).
 
-## First (these touch live claims)
+## Current priorities (30 Dec 2026; order = what could change the work most)
+
+No library scan is recorded as pending in the repository (Kotzig 1984 and Huang, Kotzig, Rosa 1982 both arrived on 23 Dec).
+
+1. *Arrived 30 Dec and read*: Grannell, Griggs, Holroyd 2001 ([notes](papers_read_9_gracious.md)).
+2. *Arrived 30 Dec and read*: El-Zanati, Kenig, Vanden Eynden 2000 ([notes](papers_read_10_near_alpha.md)).
+3. *Arrived 30 Dec and read*: Sethuraman, Murugan 2016 ([notes](papers_read_11_recursive_attachment.md)).
+4. *Arrived 30 Dec and read*: Bell, Cummins 2019 ([notes](papers_read_12_graceful_pairings.md)).
+5. Hossain and others, J. Discrete Math. 2014, [free](https://doi.org/10.1155/2014/194759). Caterpillars of matched sizes at one node; for the credit lines of README §43.
+6. Sheppard, *The factorial representation of balanced labelled graphs*, Discrete Math. 15 (1976) 379–388, [doi](https://doi.org/10.1016/0012-365X(76)90051-0). Background for the bracket picture.
+
+## First (these touched live claims; older list)
 
 1. F. Van Bussel, "0-Centred and 0-ubiquitously graceful trees", Discrete Math. 277 (2004) 193–218,
    doi:10.1016/S0012-365X(03)00152-3. Which vertex can sit at label 0; the atlas found the same n = 6 obstruction.

@@ -6961,11 +6961,19 @@ dropped: three legs of 2 nodes at one node (7 nodes) have no α-labelling.
 
 ![the top junction](figures/what_stops_top.png)
 
+**Lopsided junctions (Proved, computer-assisted; 30 Dec 2026).** In the first theorem, and in the top node over such branches, some
+junctions may be lopsided: one branch a single end stretch S, the other a junction B over two end stretches X > Y. There the 2.9 is not
+asked, and **nothing bounds how many times B outweighs S**. With v the nodes of the stretch between the two junctions, what is asked
+instead is S + 5v ≤ X − Y ≤ Y − 2S − 6v and Y ≥ 4S + 12v. The new step: S, with its joining stretch, is slipped *inside* B's block, just
+above B's root, and every edge of B it pushes on has room to give way.
+
+![a lopsided junction, a real tree of 67 nodes, and its linear diagram](figures/long_arms15_example.png)
+
 **Size.** The trees are very large: for H = 3 and e = 5 the parent stretches have at least 22,400 nodes and the end stretches
 about 10^11 in the first theorem. In the second and third the smallest trees still grow with H, more slowly. A tree of
 height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the proof's rule and tested from the definition.
 
-**Open.** The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
+**Open.** Lopsided junctions above one another (a written argument, not refereed: [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md)). The top node over branches of the second and third theorems (likely the same argument; not written). Without the 8^H: a
 nearly equal junction directly over another nearly equal one, and B − S between S/4 and the range of the second theorem. Parent stretches as long as what is below them; junctions neither balanced (here) nor with a heavy stretch (43.8);
 stretches that are not mixed; bare paths.
 
@@ -6983,7 +6991,11 @@ first written in [`LONG_ARMS_10.md`](src/lobster/LONG_ARMS_10.md), referee's Ver
 (20 minutes; `run.sh big` for the large tree, 10 minutes and 1 GB), rows 420, 422, 428. The top node:
 [`top_junction_B_29dec.md`](notes/proofs/top_junction_B_29dec.md) (reader B; own check passed, whole trees to 385,309 nodes, below the
 theorem's sizes), first written in [`WHAT_STOPS.md`](src/lobster/WHAT_STOPS.md) §1, referee
-[`what_stops_A.md`](tools/meet/referee/what_stops_A.md); `sh notes/proofs/check_top_junction_B/run.sh`; rows 423, 424, 429. Commands for the first two:
+[`what_stops_A.md`](tools/meet/referee/what_stops_A.md); `sh notes/proofs/check_top_junction_B/run.sh`; rows 423, 424, 429. Lopsided junctions:
+[`long_arms_15_B_29dec.md`](notes/proofs/long_arms_15_B_29dec.md) (reader B; own check passed: the stacking at the theorem's sizes, whole trees
+only far below them, to 301,981 nodes, against at least 311 million on one end stretch), first written in
+[`LONG_ARMS_15.md`](src/lobster/LONG_ARMS_15.md), referee [`long_arms_15_A.md`](tools/meet/referee/long_arms_15_A.md);
+`sh notes/proofs/check_long_arms_15_B/run.sh` (40 minutes); rows 442, 447. Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
 
 ### 43.11 Small trees of any shape on a long stretch
@@ -7010,7 +7022,19 @@ shape, down to a few nodes, and there may be any number of them; the price is th
 Kotzig's joining rule (1973, Lemma 5) stacks the pieces. Nearest results: Kotzig 1973, Theorem 6 (a long enough path added to any
 tree), and Barrientos and Minion 2016 (α-trees of matching sizes). Unread: Barrientos 2020 on α-graphs with pendent paths.
 
-**Open.** Guests closer together; guests under the many balanced junctions of 43.10.
+**A larger tree on every end stretch (Proved, computer-assisted; 30 Dec 2026).** In the three theorems of 43.10, and with the top node over
+them, every end stretch may end in a *tip*: any tree with an α-labelling in which the joining node is within 4 places of an end of its side,
+with at most 9/10 as many nodes as the stretch and its two sides differing by at most d, a number fixed in advance. The parent stretches
+must be longer in proportion to d (exact numbers in the proof file, §1). Method: the tip travels as one block with the cut parts of its
+stretch. Open here: a tip as large as its stretch; the proof file's §7 shows that three parts are not enough in the small cases tried.
+
+![the orders of the blocks, and one real tree of 18 nodes](figures/tips_B.png)
+
+Proof: [`tips_B_29dec.md`](notes/proofs/tips_B_29dec.md) (reader B; own check passed), first written in
+[`GUESTS.md`](src/lobster/GUESTS.md), third part; referee [`guests_tips_A.md`](tools/meet/referee/guests_tips_A.md). By hand: everything
+except Statement D. `sh notes/proofs/check_tips_B/run.sh` (about 12 minutes). Ledger row 452.
+
+**Open.** Guests closer together; guests in the middle of stretches under the many balanced junctions of 43.10.
 
 Proof: [`guests_B_29dec.md`](notes/proofs/guests_B_29dec.md) (reader B; own check passed); first written in
 [`GUESTS.md`](src/lobster/GUESTS.md), first part; referee [`guests_A.md`](tools/meet/referee/guests_A.md). By hand: everything except
@@ -7038,9 +7062,9 @@ cutting off such a caterpillar with about 3/5 of the nodes.
 Theorem 5 is a short corollary of Luiz (pp. 67–68). Added here: the supply of places. §42 says a chosen node can
 take the number the rule asks for.
 
-**Prior work.** Not found in Lapierre and McGuinness 2015, Barrientos and Minion 2019, or Broersma and Hoede 1999,
-as read (the nearest statement read: Shan and Zhong 2026, Theorem 2, a path joined by its end). Unread: Luiz, Campos
-and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching"; Sethuraman and Murugan 2016.
+**Prior work.** Not found in Lapierre and McGuinness 2015, Barrientos and Minion 2019, Broersma and Hoede 1999,
+or Sethuraman and Murugan 2016, as read (the nearest statement read: Shan and Zhong 2026, Theorem 2, a path joined by its
+end). Unread: Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a perfect matching".
 
 Proof: [`notes/proofs/new_trees_B_26dec.md`](notes/proofs/new_trees_B_26dec.md) (reader B; check in
 `notes/proofs/check_new_trees/`); first writer
