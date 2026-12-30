@@ -124,7 +124,7 @@ These come from the author's opening brief; treat them as standing.
   follow-ups on a lead are started without a closing question. Ask only for what is the author's: what is said in
   public, contact with people, money, the paper's claims. (Author, 27 Dec 2026: "i have to remind a lot".)
 * **Budget: a soft 85% and a hard 90% of the plan's weekly usage, no bought credits, all of it for the problem.** (Raised from a soft 80%
-  by the author, 29 Dec 2026.) New research launches stop at 80%; from 85% only checks already running are finished; at 90% every session stops. The author sends
+  by the author, 29 Dec 2026.) New research launches stop at 80%; from 85% only checks already running are finished; at 90% every session stops. (For the week ending Thursday 31 Dec 2026, 07:00 UTC, the author allows up to 93%: launches stop at 88%, from 90% only checks already running, at 93% every session stops.) The author sends
   screenshots of the usage page; the helm paces the launches to them and says in each status how much is running.
   The helm session itself runs on the scarcer model: keep its own turns short, give searches and reading to Sonnet
   workers. There is no cap on the number of Opus workers (the earlier "two at a time" was a heuristic; the author
