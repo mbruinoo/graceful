@@ -80,6 +80,26 @@ not trained by ranking the nodes against each other; that is the obvious thing t
 In the pictured 25-node game, judged with the whole tree known, the move after which it cannot be finished is the 12th (length 13,
 from 23 down to 10, which cuts the large block of unused numbers in two). The model still gave it 91%.
 
+## How narrow the choice is (`choices.py`, no model used except to list the legal moves)
+
+Play only winning moves, picked at random, and ask the exact solver about every alternative: 600 games on 14 nodes, 100 on 18.
+
+![share of choices that keep the win](../../figures/learned_choices.png)
+
+At 18 nodes nearly every placement wins in the first six moves (92 to 99%); about half do from move 12 of 17 on. Which waiting node
+to work on narrows sooner, to under 40% around moves 10 to 14. So the middle is where the choice closes, and it stays closed to the end.
+
+**Cutting a block.** Placements from won positions, by where the new number falls (compared at equal move numbers):
+
+| | at an end of a block of unused numbers | inside a block, cutting it |
+|---|---|---|
+| keeps the win, 14 nodes | 82% | 73% (604 cases) |
+| keeps the win, 18 nodes | 85% | 76% (148 cases) |
+
+Cutting is riskier by about 9 points, and still wins three times in four: not a rule for avoiding it.
+
+One won game on 25 nodes, with its tree: [`learned_game_won.png`](../../figures/learned_game_won.png).
+
 ## What it leans on (`ablate.py`, shuffle one group of facts, 18 nodes, from 89.9%)
 
 | facts shuffled | falls by |

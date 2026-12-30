@@ -5,6 +5,7 @@ from functools import lru_cache
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import networkx as nx
 from matplotlib.patches import Arc, Rectangle
 import torch
 
@@ -60,31 +61,47 @@ def full(waiting):
     return tuple(sorted((x, tuple(sorted(shape(c) for c in (what if shown else tree.kids(what))))) for x, shown, what in waiting))
 
 
-roots = [(v, -1) for v in range(n)]
-first = player.scores([tree.state(n, n - 1, 1, [(0, False, r)]) for r in roots])
-root = roots[max(range(n), key=lambda i: first[i])]
-l, used, waiting = n - 1, 1, [(0, False, root)]
-alive = completable(1, l, full(waiting))
-steps, lost_at = [], None
-while waiting:
-    pick = player.scores([tree.state(n, l, used, waiting, i) for i in range(len(waiting))])
-    i = max(range(len(waiting)), key=lambda k: pick[k])
-    moves = player.moves(tree, n, l, used, waiting, i)
-    if not moves:
-        break
-    val = [30.0 if not new else player.scores([tree.state(n, l - 1, u, new)])[0] for u, new in moves]
-    k = max(range(len(moves)), key=lambda j: val[j])
-    u, new = moves[k]
-    y = next(v for v in range(n) if (u ^ used) >> v & 1)
-    x = waiting[i][0]
-    assert abs(x - y) == l and not used >> y & 1
-    used, waiting, l = u, new, l - 1
-    ok = completable(used, l, full(waiting))
-    steps.append(dict(used=used, edge=(x, y), sure=1 / (1 + math.exp(-val[k])), choice=len(moves) > 1 or len(pick) > 1, waiting=[w[0] for w in waiting]))
-    if alive and not ok and lost_at is None:
-        lost_at = len(steps) - 1
-    alive = ok
+WON = "won" in sys.argv[1:]
 
+
+def play():
+    roots = [(v, -1) for v in range(n)]
+    first = player.scores([tree.state(n, n - 1, 1, [(0, False, r)]) for r in roots])
+    root = roots[max(range(n), key=lambda i: first[i])]
+    l, used, waiting = n - 1, 1, [(0, False, root)]
+    alive = not WON and completable(1, l, full(waiting))
+    steps, lost_at = [], None
+    while waiting:
+        pick = player.scores([tree.state(n, l, used, waiting, i) for i in range(len(waiting))])
+        i = max(range(len(waiting)), key=lambda k: pick[k])
+        moves = player.moves(tree, n, l, used, waiting, i)
+        if not moves:
+            break
+        val = [30.0 if not new else player.scores([tree.state(n, l - 1, u, new)])[0] for u, new in moves]
+        k = max(range(len(moves)), key=lambda j: val[j])
+        u, new = moves[k]
+        y = next(v for v in range(n) if (u ^ used) >> v & 1)
+        x = waiting[i][0]
+        assert abs(x - y) == l and not used >> y & 1
+        used, waiting, l = u, new, l - 1
+        ok = not WON and completable(used, l, full(waiting))
+        steps.append(dict(used=used, edge=(x, y), sure=1 / (1 + math.exp(-val[k])), choice=len(moves) > 1 or len(pick) > 1, waiting=[w[0] for w in waiting]))
+        if alive and not ok and lost_at is None:
+            lost_at = len(steps) - 1
+        alive = ok
+    return root, steps, lost_at, used
+
+
+if WON:  # the first tree of play.py's random list that the player finishes without taking a move back
+    lst = random.Random(n)
+    for number in range(1, 200):
+        tree = Tree(random_tree(n, lst))
+        root, steps, lost_at, used = play()
+        if len(steps) == n - 1:
+            print("won tree number", number)
+            break
+else:
+    root, steps, lost_at, used = play()
 lengths = [abs(a - b) for s in steps for a, b in [s["edge"]]]
 assert lengths == list(range(n - 1, n - 1 - len(steps), -1))
 finished = len(steps) == n - 1
@@ -97,7 +114,59 @@ print("finished" if finished else f"stuck after {len(steps)} of {n-1} edges", "l
       "surest", surest + 1, round(steps[surest]["sure"], 3), "least", least + 1, round(steps[least]["sure"], 3))
 
 rows = len(steps)
-fig, ax = plt.subplots(figsize=(8, 0.62 * rows + 2.2))
+if WON:
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(14, 0.62 * rows + 2.2), gridspec_kw=dict(width_ratios=[8, 6]))
+    label, order = {root[0]: 0}, [root[0]]
+    for s_ in steps:  # recover which node got which number: replay the edges
+        label_of = s_["edge"]
+    g = nx.Graph([(v, w) for v in range(n) for w in tree.adj[v] if v < w])
+    want = {frozenset(s_["edge"]) for s_ in steps}
+
+    def place(v, parent, number, got):
+        got[v] = number
+        kids_ = [w for w in tree.adj[v] if w != parent]
+
+        def go(i, got, free):
+            if i == len(kids_):
+                return got
+            for e in list(free):
+                if number in e:
+                    other = next(iter(e - {number}))
+                    sub = place(kids_[i], v, other, dict(got))
+                    if sub:
+                        used_now = {frozenset((sub[a], sub[b])) for a, b in g.edges if a in sub and b in sub}
+                        out = go(i + 1, sub, want - used_now)
+                        if out:
+                            return out
+            return None
+
+        return go(0, got, want - {frozenset((got[a], got[b])) for a, b in g.edges if a in got and b in got})
+
+    number = place(root[0], None, 0, {})
+    assert number and sorted(number.values()) == list(range(n))
+    assert sorted(abs(number[a] - number[b]) for a, b in g.edges) == list(range(1, n)), "not graceful"
+    pos, slot = {}, [0]
+
+    def lay(v, parent, depth):
+        kids_ = [w for w in tree.adj[v] if w != parent]
+        for w in kids_:
+            lay(w, v, depth + 1)
+        if kids_:
+            pos[v] = (sum(pos[w][0] for w in kids_) / len(kids_), -depth * 2.0)
+        else:
+            pos[v] = (slot[0], -depth * 2.0)
+            slot[0] += 1
+
+    lay(root[0], None, 0)
+    for a, b in g.edges:
+        bx.plot(*zip(pos[a], pos[b]), color="#888", zorder=1)
+    for v in g.nodes:
+        bx.scatter(*pos[v], s=330, color="#c2571a" if v == root[0] else "#9bbbd9", zorder=2)
+        bx.text(*pos[v], str(number[v]), ha="center", va="center", fontsize=9, zorder=3)
+    bx.set_title("The same tree, finished: every length 1 to %d once (orange: first node)" % (n - 1), fontsize=10.5)
+    bx.axis("off")
+else:
+    fig, ax = plt.subplots(figsize=(8, 0.62 * rows + 2.2))
 for r, s in enumerate(steps):
     y0 = -r * 1.7
     red = lost_at is not None and r == lost_at
@@ -122,8 +191,11 @@ for r, s in enumerate(steps):
 end = "finished the whole tree" if finished else f"got stuck with {n - 1 - len(steps)} of {n - 1} edges still to place"
 ax.set_title(f"The learned player on a tree of {n} nodes: it {end}.\n"
              "Top to bottom, longest edge first. Orange boxes: blocks of unused numbers.\n"
-             "Triangles: nodes still waiting. %: the model's own odds, after the move,\nthat the tree can still be finished. Red: the first move after which it could not.", fontsize=10.5)
+             "Triangles: nodes still waiting. %: the model's own odds, after the move,\nthat the tree can still be finished. Red: the first move after which it could not.", fontsize=10.5
+             ) if not WON else ax.set_title(f"The learned player finishes a tree of {n} nodes without taking a move back.\n"
+             "Longest edge first. Orange boxes: blocks of unused numbers. Triangles: nodes waiting.\n"
+             "%: the model's own odds, after the move, that the tree can be finished.", fontsize=10.5)
 ax.set_xlim(-7.6, n - 0.4)
 ax.set_ylim(-1.7 * rows + 0.6, 1.1)
 ax.axis("off")
-fig.savefig("figures/learned_game.png", dpi=170, bbox_inches="tight")
+fig.savefig("figures/learned_game_won.png" if WON else "figures/learned_game.png", dpi=170, bbox_inches="tight")
