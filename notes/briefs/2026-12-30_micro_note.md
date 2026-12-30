@@ -1,0 +1,12 @@
+# Brief: micro models as a measuring stick for the shortest note (30 Dec 2026; micro models are the author's idea)
+
+**Target.** Induction hypothesis: the least that must be remembered between moves (or cuts), [`star_cutting_board.md`](../star_cutting_board.md).
+**Missing step.** Which facts about a half-built tree decide whether it can still be finished. Pilot: [`odd_ideas.md`](../odd_ideas.md) §3, `src/compress/micro.cpp`, `micro_train.py`. A model told nothing about the part still to build plays better on large trees than one that sees it, unexplained.
+**Do.** (1) Why does seeing hurt? Remove the five facts about the unbuilt part one at a time (suspect: "children still open at the parent"); train on sizes 8 to 12 mixed; repeat over 5 seeds with spread. Play with ties settled at random, many tries, as in `ties.cpp`; compare chance of one try.
+(2) **The measuring stick.** New task: given a position, can it be finished? (the exact solver answers). Give a tiny model one note at a time and record how well it does on trees and sizes not seen: blocks of lengths left; blocks of numbers left; waiting numbers; sizes of the open branches; which waiting node has which branch size; in the end the full position.
+The note after which nothing more helps is the candidate. Also count directly, no model: pairs of positions with the same note, one finishable and one not (the smallest such pair for each note, drawn).
+(3) Read the weights of the smallest model that does well and state it as one sentence a person can test.
+**Leaks.** Never give a finished labelling or anything computed from one as input; test on tree shapes held out, not only on positions held out; keep the control with shuffled answers.
+**Hits.** `src/rulebook/WRITEUP.md` (10-node pair), the ladder of states on the board. Search 20 minutes: learned value functions for graph labelling, "probing" of small networks.
+**Ends the attempt:** every note short of the full position has clashing pairs at a steady rate as trees grow. **Model: Sonnet** (measurement). A fifth for your own lead. No single wait over 3 minutes, at most 4 threads; numpy is enough. Write `src/compress/MICRO.md` (Words table, one picture with a real tree); report once to the deputy, under 120 words.
+Tell the rulebook session (through the board) which facts help. Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no PR.
