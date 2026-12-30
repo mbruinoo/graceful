@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 02:10 UTC: Author supplied Grannell, Griggs, Holroyd 2001; read in full (`notes/papers_read_9_gracious.md`). Its method is star cutting with zero debt, mod k. Ordered: unit "modular payback" (k = 6 on; brief committed), a transcription with second reading, and its two extra moves passed to the star-slicing worker.
 * 30 Dec, 01:55 UTC: tips Proved (referee A with a repair, reader B passed, deputy's rerun matched; I read the lemma, the margins and the count). README §43.11.
 * 30 Dec, 02:00 UTC: Author asked which papers to fetch: `notes/papers_wanted.md`, new top list. Found on the way: "one-way at every node" is already checked to 20 nodes in print.
 * 30 Dec, 01:45 UTC: Author asked for a table of what every cut star hands back. Made (`src/stardebt/RECEIPTS.md`, `tables/`, 0.5 MB): a law for which receipts occur, and a sharper surviving rule S+; added to the star-slicing brief. Row 451.
