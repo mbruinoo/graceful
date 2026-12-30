@@ -70,3 +70,15 @@ Improving Theorem 2 to k·ln k needs a second idea for small cores with small bu
 This says the search is weak, not that labellings are missing: brooms and the path families are caterpillars, so graceful and k-gracious, and the star of bunches has diameter 4 (graceful: Hrnčiar and Haviar 2001, not re-read here).
 
 **Prior work:** not searched beyond the hits named in the paper brief.
+
+## Small cores (fewer than k inner nodes): an hour's look. Not proved
+**Distinct small values on the core** are the wrong choice: the patterns then sit in a short interval, and the excess must be matched at short range. **Random values** on the core work better.
+*Why one can expect it.* Take every leaf as free (sums; all but the excess go into Hall blocks, so no leaf is left over). What has to be found is a matching of the excess numbers y with the excess values l, with y − l among the core's patterns, pattern z used at most as often as there are leaves with it.
+With the flat part taken a little low, every value has about the same excess Δ (of order ln k). The patterns are random elements with weights, and once the capped weights Σ min(t_r, k) are at least C·k·ln k,
+the graph "y — l whenever y − l is a pattern" is an expander (Alon–Roichman, weighted by Bernstein), so a *fractional* matching with all the right totals exists.
+**The missing step** is a whole-number one: three families of exact or capped totals at once (y, l, pattern). Iterative rounding that breaks each cap by a bounded amount looks able to do it; not checked. The difference version has not been looked at.
+
+*If that holds:* every tree with Σ min(leaves at r, k) ≥ C·k·ln k would be A-cordial, so for all trees of order k·ln k, apart from those whose leaves are crowded on a few nodes.
+
+*Run* (`check_smallcore.py`, sums in Z_k, whole trees recounted, the matching found by plain swapping): for k = 31, 61, 101 and cores of 8 to 40 nodes, bunches of about k/2 or of any size below k, **3 of 3 in every case**, down to a core of 8 nodes for k = 101.
+It fails, 0 of 3, only for a core of 8 where every other node has a single leaf (four usable patterns).
