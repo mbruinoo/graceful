@@ -3,7 +3,7 @@ cut nodes adjacent (parent of a repaired node is itself a cut) or joined through
 import random,itertools,time,collections,sys
 import mine
 from mine import *
-load(6);rng=random.Random(int(sys.argv[1]))
+load(int(__import__('os').environ.get('K','6')));rng=random.Random(int(sys.argv[1]))
 def add(adj,p,s):
     a=len(adj);adj.append([p]);adj[p].append(a)
     for c in kids(s):add(adj,a,c)
