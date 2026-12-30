@@ -61,3 +61,27 @@ no row yet says how the state after follows from the state before. So the list h
   So the earlier sentence "length 1 or the longest length stays" and "numbers left in three blocks" do not go together.
 * **What the surviving state does not hold:** which waiting joint has which number inside a block, and anything about the part still to build. For unequal branches that is not bounded, so this is not yet a bounded state.
 * Random trees of 20, 25, 30 nodes under `N3W2`: found 17, 12, 8 of 20 in 5 s each. The solver also misses large spiders with no condition at all, so a miss means nothing.
+
+## State before, move, state after: the building game (rulebook session; unrefereed)
+
+The first entries that are rules and not only conditions ([`game.cpp`](../src/rulebook/game.cpp); second program [`game_check.py`](../src/rulebook/game_check.py)). No S here: a node is opened and **all** its children are placed at once.
+
+* **State:** the numbers used, the lengths used, and for each node with more to hang: its number and what is known of its branch.
+* **Move:** pick one such node; an opponent says how its branch splits (any split that fits what was known); place the children.
+* **Known to depth d:** d = 1 the branch's number of nodes; 2 also the sizes of its sub-branches; 3 and 4 one and two levels more. The root is a centroid.
+* A win for n nodes is a rule state → move → state that builds **every** tree on n nodes. A win for all n would prove the conjecture.
+
+| known | state limits (blocks of lengths used / numbers used / waiting numbers) | result |
+|---|---|---|
+| depth 1 | none | lost from 6 nodes |
+| depth 2 | none | won to 10, lost at 11 (two 4-leaf stars on one node) |
+| depth 3 | 2 / 3 / 2 | won to 15, lost at 16 (two of 3,226 starting descriptions) |
+| depth 3 | 1 / 3 / 2, 2 / 2 / 2, 2 / 3 / 1 | lost at 7, 10, 6: **each limit is needed** |
+| depth 4 | 2 / 3 / 2 | won to 16; higher: see below |
+
+Commands: `BLOCKS="2 3 2" ./game 3 16`. The second program agrees on: depth 1 lost at 6; depth 2 won at 10, lost at 11; depth 3 (2/3/2) won at 8, 9, 10; lost with 1/3/2 at 7 and 2/3/1 at 6.
+
+![the two first lost trees](../figures/game_levels.png)
+
+**What this does not give.** The state is bounded in its numbers (blocks), but its knowledge of the unbuilt part grows with the number of waiting nodes, and at small n depth 4 is nearly the whole shape.
+The test that matters is whether a fixed depth keeps winning; depth 3 does not.
