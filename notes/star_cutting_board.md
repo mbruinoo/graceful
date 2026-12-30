@@ -103,17 +103,21 @@ description wins up to n and nothing larger was decided. Depth = how deep the no
 |---|---|---|
 | child sizes only (before) | loses at 11 | loses at 16 |
 | + a stem (run of one-child nodes) is one item, length known | loses at 14 | through 19 |
-| + a branch is named: path, star on a stem, caterpillar held by its spine end | loses at 18 | through 18 |
+| + a branch is named: path, star on a stem, caterpillar held by its spine end | loses at 18 | through 19 |
+| + the player picks the best start for each tree | loses at 18 | not run |
 
 * Loser at depth 2 with both (18 nodes): `(((())(())()()()())(())(())(())(()))`. Stems alone and names alone (depth 2: 14 and 12) are far
   weaker than both together.
 * **The player names the start** (depth 2, both words). Always the middle of a longest path: loses at 17; always a node with most
-  neighbours: 15; always the end of a longest path: 14; the centroid (as before): 18. No fixed rule beats the centroid. One program.
+  neighbours: 15; always the end of a longest path: 14; the centroid (as before): 18. No fixed rule beats the centroid.
+  Choosing tree by tree (`ROOT=choice`) rescues the 18-node loser above (3 of its 7 starts win), but at the same size another tree
+  loses from every start: two joined nodes, each with four legs of 2 nodes ([picture](../figures/game_loser18.png)). So the freedom
+  of start moves the first loss by 0 nodes. One program.
 * **What the move depends on.** The player normally picks which waiting node to grow. Take that freedom away and the game is lost much
   sooner (depth 2 / 3): only a largest branch 12 / 12; only a smallest 14 / 14; only the node whose number is nearest an end
   14 / 14; farthest from an end 13 / 13. So the winning strategy does not come from a simple rule of which node to grow.
 * Second program (`game_check.py`, STEM, KIND, PICK): agrees on the description count at depth 2, 10 nodes (124, all win), stem-only
-  loss at 14, names-only 11 win / 12 lose, largest-only loss at 12. The 18-node loss, the "through 19" and the start rules are one
+  loss at 14, names-only 11 win / 12 lose, largest-only loss at 12. The 18-node losses, the "through 19" and the start rules are one
   program.
 
 ## Endings of the building game: one waiting node (helm, 30 Dec 2026; one program, [`ending.cpp`](../src/rulebook/ending.cpp); Observation)
