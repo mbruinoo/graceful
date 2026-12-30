@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 04:12 UTC (star slicing checks)
+
+* A stronger form of the star-cutting rule fails at 29 nodes; the rule itself survives. Two board entries confirmed.
+
 ## 30 Dec 04:10 UTC (page sixteen)
 
 * **Proved** (helm's order): lopsided junctions can be stacked to any depth; README 43.10. With a top node the small stretches must be 300·8^H times shorter. Rerun passed.
