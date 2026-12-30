@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The numerical conditions of klnk_B for many (k, g), and the sizes compared with the earlier ones."""
+"""The numerical conditions of klnk_B for many k, and the sizes compared with the earlier ones."""
 from math import log, ceil, sqrt, exp
-def W(k, g): return ceil(max(4e5*log(32*k**4), 400*g*log(16*g*k**4)))
-def check(k, g):
-    L = log(32*k**4); w = W(k, g); D = ceil(sqrt(3*(w+1)*L)); M = 4*(D+2)
+def W(k): return ceil(4e5*log(32*k**4))
+def check(k):
+    L = log(32*k**4); w = W(k); D = ceil(sqrt(3*(w+1)*L)); M = 4*(D+2)
     p, e = 1, 0
     while p < M*k: p *= 5; e += 1
     lam = 2*e + 4
@@ -17,21 +17,19 @@ def check(k, g):
     return all(ok)
 n = 0
 for k in list(range(2, 3000)) + [10**j for j in range(4, 13)] + [2**j for j in range(12, 41)]:
-    for g in sorted({1, 2, 3, max(1, k.bit_length()//2), max(1, k.bit_length()-1)}):
-        if g <= log(k, 2) + 1e-9:
-            assert check(k, g), (k, g); n += 1
-print(f"conditions hold on {n} pairs (k, g)")
+    assert check(k), k; n += 1
+print(f"conditions hold for {n} values of k")
 # control: with 4*10^4 in place of 4*10^5 the supply condition must break
 _W = W
-def W(k, g): return ceil(max(4e4*log(32*k**4), 400*g*log(16*g*k**4)))
-assert not check(8, 1); print("control: constant 4e4 breaks a condition")
+def W(k): return ceil(4e4*log(32*k**4))
+assert not check(8); print("control: constant 4e4 breaks a condition")
 W = _W
 def alltrees(k, g=1):   # edges, alltrees_B
     C = 144*k*log(8*k*k)
     K = max(5e4*k*log(32*k*k), 576*g*k*log(16*g*k*k), 2*k*C)
     return (2*k+2)*K
-new = lambda k: 6*W(k, 1)*k
-smaller = lambda k: (W(k, 1)*k + 4)*k
+new = lambda k: 6*W(k)*k
+smaller = lambda k: (W(k)*k + 4)*k
 print("   k        6Wk      (Wk+4)k    (2k+2)K")
 for k in (5, 6, 8, 16, 32, 47, 48, 100, 1000, 10000):
     print(f"{k:6d} {new(k):10.3g} {smaller(k):10.3g} {alltrees(k):10.3g}")

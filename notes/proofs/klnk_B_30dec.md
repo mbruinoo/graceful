@@ -1,8 +1,8 @@
 # Order k·ln k: a smallest tree that is not cordial (reader B, 30 Dec 2026)
 
-Let A = Z_{d₁} × … × Z_{d_g} be an abelian group with k ≥ 2 elements (all d_i ≥ 2). Put, as in [`smaller_B`](smaller_B_30dec.md),
+Let A be an abelian group with k ≥ 2 elements. Put
 
-**L = ln(32k⁴),  W = ⌈ max( 4·10⁵·L, 400·g·ln(16gk⁴) ) ⌉.**
+**L = ln(32k⁴),  W = ⌈4·10⁵·L⌉.**
 
 A tree is **good** if it is A-cordial (for A = Z_k also: k-gracious; each statement below holds for either property).
 
@@ -12,11 +12,13 @@ A tree is **good** if it is A-cordial (for A = Z_k also: k-gracious; each statem
 
 **Corollary 2.** **A smallest tree that is not good has fewer than 6Wk nodes.** So for each A, "every tree is good" is decided by the trees with fewer than 6Wk nodes.
 
-**The order of 6Wk.** It is **k·ln k for cyclic A, and for A with a bounded number of cyclic factors.** Over all abelian groups it is k·ln² k, since g can be log₂ k (A = Z₂^g). Before, the repository had k²·ln k for a smallest tree that is not good.
+**The order of 6Wk is k·ln k, the same for every abelian group of order k.** Before, the repository had k²·ln k for a smallest tree that is not good.
+
+(This uses the Theorem 1 with no term for the number g of cyclic factors. With [`smaller_B`](smaller_B_30dec.md)'s Theorem 1, whose W is max(4·10⁵L, 400g·ln(16gk⁴)), everything below holds word for word with that W, but over all groups the order is then only k·ln² k, as g can be log₂ k.)
 
 **What is not claimed.**
-* **Not** that every tree with at least 6Wk nodes is good. A tree with huge bunches of leaves on few nodes is not covered (section 4). "All trees from about k² ln k nodes on" stays as in `smaller_B`, Theorem 2.
-* **Not** a gain at small k. The constants are large. For cyclic A, 6Wk is below [`smaller_B`](smaller_B_30dec.md)'s (Wk + 4)k from k = 6 on, but [`alltrees_B`](alltrees_B_30dec.md)'s (2k + 2)K edges is smaller still up to k = 39. **6Wk is the smallest of the three from k = 40** (checked for k < 20000; [`sizes.py`](check_klnk_B/sizes.py)). For k ≤ 5 the new case of Theorem 3 (fewer than Wk inner nodes) is empty.
+* **Not** that every tree with at least 6Wk nodes is good. A tree with huge bunches of leaves on few nodes is not covered (section 4). "All trees from about k² ln k nodes on" stays as in Theorem 2 of the draft cited below.
+* **Not** a gain at small k. The constants are large. 6Wk is below Theorem 2's (Wk + 4)k from k = 6 on, but [`alltrees_B`](alltrees_B_30dec.md)'s (2k + 2)K edges is smaller still, for cyclic A, up to k = 39. **For cyclic A, 6Wk is the smallest of the three from k = 40** (checked for k < 20000; [`sizes.py`](check_klnk_B/sizes.py)). For k ≤ 5 the new case of Theorem 3 (fewer than Wk inner nodes) is empty.
 * Nothing about graceful labellings, which need k above the size of the tree.
 
 | k (cyclic) | 8 | 16 | 40 | 100 | 1000 | 10000 |
@@ -25,9 +27,9 @@ A tree is **good** if it is A-cordial (for A = Z_k also: k-gracious; each statem
 | (Wk + 4)k | 3.0·10⁸ | 1.5·10⁹ | 1.1·10¹⁰ | 8.8·10¹⁰ | 1.2·10¹³ | 1.6·10¹⁵ |
 | (2k + 2)K | 5.5·10⁷ | 2.5·10⁸ | 1.8·10⁹ | 1.3·10¹⁰ | 9.2·10¹² | 1.2·10¹⁶ |
 
-**What it rests on.** [`smaller_B`](smaller_B_30dec.md), Theorem 1 (Proved): every tree with at least Wk inner nodes is good. Classical: Hall (Proc. AMS 3 (1952) 584), Erdős–Ginzburg–Ziv, Bernstein's and Hoeffding's inequalities, the expander mixing lemma.
+**What it rests on.** Theorem 1 as in [§§2–4 of the cordial draft](../../paper/cordial/draft.md) (the gadget section 4; [referee A](../../tools/meet/referee/section4_gadget_A.md), [second reader B](../../tools/meet/referee/section4_gadget_B.md); README 46.0, Proved): every tree with at least Wk inner nodes is good. Classical: Hall (Proc. AMS 3 (1952) 584), Erdős–Ginzburg–Ziv, Bernstein's and Hoeffding's inequalities, the expander mixing lemma.
 
-**Method and prior work.** The frame (a random numbering of most of the tree, the excess placed on leaves, blocks of k for the rest) is `smaller_B`'s. New here is the way the excess is placed: pairs are built by augmenting paths in a Cayley graph whose connection set, the patterns of the random numbering, expands (as random Cayley graphs do: Alon and Roichman). Putting k leaves back on a good tree is Hovey's leaf step. A finite check of order k was already known to **suffice** for sums mod k: if all trees and rooted forests with k nodes are k-cordial then all trees are (Hovey 1991, as quoted in [Driscoll, Krop and Nguyen](https://arxiv.org/abs/1604.02105), Theorem 2.9). That is far smaller than 6Wk, but it is a sufficient test only; it does not say that a smallest tree that fails is small. The other regime, many labels for trees of bounded degree, is [Müyesser and Pokrovskiy](https://arxiv.org/abs/2509.05280). A bound of order k·ln k on a smallest counterexample was not found in what we have read ([`LITERATURE.md`](../../LITERATURE.md); Hovey 1991 itself is unread).
+**Method and prior work.** The frame (a random numbering of most of the tree, the excess placed on leaves, blocks of k for the rest) is that of [`smaller_B`](smaller_B_30dec.md). New here is the way the excess is placed: pairs are built by augmenting paths in a Cayley graph whose connection set, the patterns of the random numbering, expands (as random Cayley graphs do: Alon and Roichman). Putting k leaves back on a good tree is Hovey's leaf step. A finite check of order k was already known to **suffice** for sums mod k: if all trees and rooted forests with k nodes are k-cordial then all trees are (Hovey 1991, as quoted in [Driscoll, Krop and Nguyen](https://arxiv.org/abs/1604.02105), Theorem 2.9). That is far smaller than 6Wk, but it is a sufficient test only; it does not say that a smallest tree that fails is small. The other regime, many labels for trees of bounded degree, is [Müyesser and Pokrovskiy](https://arxiv.org/abs/2509.05280). A bound of order k·ln k on a smallest counterexample was not found in what we have read ([`LITERATURE.md`](../../LITERATURE.md); Hovey 1991 itself is unread).
 
 First version: [`KLNK.md`](../../src/alltrees/KLNK.md); referee A: [`klnk_A.md`](../../tools/meet/referee/klnk_A.md).
 
@@ -58,7 +60,7 @@ Done before writing the clean text. **No break found.** Two things in the first 
 | λ ≤ Δ, needed for supply | Asserted only. *Supplied* (section 2). |
 | Differences: can a set-aside bottom leaf sit on a bearer of S? even k? | No: the leaves of one colour of bearers all have the other colour. Parity of k plays no part. |
 | Are (C1), (C2) really without constant term, so that they hold with probability 1/k²? | Yes: σ(N\*) = σ(M\*), and β copies of the group's sum cancel. |
-| "O(k ln k)" for every group | **No:** k ln² k over all groups. Stated above. |
+| "O(k ln k)" for every group (referee A's repair 1) | Right for the first version's W. Sections 2 and 3 use only W ≥ 4·10⁵L, so with the g-free Theorem 1 it holds for every group. |
 | "The gain starts at k = 6" (referee A) | Only against (Wk + 4)k. *Supplied:* against all our sizes, k = 40. |
 | One node holding almost all leaves | Not covered. Its pattern is a single one, and its weight is capped at k. |
 
@@ -87,13 +89,13 @@ While |S| ≤ k/100 we have |A_j| ≥ 5^j and |A_j| ≤ Mk/50. So some J ≤ ⌈
 **Augment.** A directed walk from y₀ to l₀ contains a simple directed path, with no more joins. Make its joins into pairs and drop the pairs it passed through. P has one more pair; the pairs are still disjoint; every copy used before is still used. A pattern gains at most λ, only if it was open, so it stays within c(z). ∎
 
 ## 2. Proof of Theorem 3
-Let i be the number of inner nodes and R the tree they form. If i ≥ Wk, this is `smaller_B`, Theorem 1. Let i < Wk. Colour the tree in two colours.
+Let i be the number of inner nodes and R the tree they form. If i ≥ Wk, this is Theorem 1. Let i < Wk. Colour the tree in two colours.
 
 **Colours.** *Differences* (A = Z_k): of the two colour classes of bearers let S be the one with the larger Σ min(t_r, k), and call **top** the colour of the leaves at S. The top leaves are exactly the leaves at S. *Sums:* S is all bearers and every leaf counts as top. In both cases **Q := Σ_{r∈S} min(t_r, k) ≥ 5Wk/2.**
 
 **Numbering.** Let E be a set of bottom leaves of size (number of bottom leaves mod k); for sums E is empty. Number R ∪ E independently and uniformly. All other leaves are **free**. The free bottom leaves, βk of them, will be cut into β blocks, each getting every number once and every value once.
 
-**Counts.** Let N\*, M\* be the node and value counts aimed at (as in `smaller_B` §1: within 1 of n/k and m/k, and σ(N\*) = σ(M\*), where σ(N) = Σ_a N_a·a). Let ν, μ be the counts on R ∪ E and N = N\* − ν − β, M = M\* − μ − β, entrywise. Both add to q, the number of free top leaves; q ≥ Q.
+**Counts.** Let n be the number of nodes, m = n − 1, and N\*, M\* the node and value counts aimed at. Sums: N\*_a is n/k rounded up or down, with total n and N\*₀ rounded up. Differences: the counts of 0, …, m mod k. In both, M\* is N\* with 1 taken off at 0; so N\*_a, M\*_a are within 1 of n/k, m/k and σ(N\*) = σ(M\*), where σ(N) = Σ_a N_a·a. Let ν, μ be the counts on R ∪ E and N = N\* − ν − β, M = M\* − μ − β, entrywise. Both add to q, the number of free top leaves; q ≥ Q.
 
 **Two conditions.** (C1) the patterns of the free bottom leaves add to 0. (C2) the patterns of the top leaves add to σ(N) − σ(M) = σ(μ) − σ(ν). Both are linear in the numbers on R ∪ E with no constant term, so **they hold together with probability at least 1/k².**
 
@@ -116,7 +118,7 @@ Now d ≤ 2M₀k = 8(Δ + 2)k, so 100(d + λk) ≤ 900(Δ + 2)k ≤ 5Wk/2 ≤ Q.
 ## 3. The corollaries
 **Put k leaves back.** Let T have k leaves at a node v and let T′ be T without them. If T′ is good, so is T: give the k leaves every element once. Every node count goes up by 1, and the k new values are x(v) + y or ±(y − x(v)) with y running through A, so every value count goes up by 1. ∎
 
-**Corollary 1.** With at most k leaves at each node, Σ min(t_r, k) is the number of leaves. If there are at least Wk inner nodes, use `smaller_B`, Theorem 1. If not, a tree with at least 6Wk nodes has more than 5Wk leaves: Theorem 3. ∎
+**Corollary 1.** With at most k leaves at each node, Σ min(t_r, k) is the number of leaves. If there are at least Wk inner nodes, use Theorem 1. If not, a tree with at least 6Wk nodes has more than 5Wk leaves: Theorem 3. ∎
 
 **Corollary 2.** A smallest tree that is not good has, by the leaf step, at most k − 1 leaves at each node. By Corollary 1 it has fewer than 6Wk nodes. ∎
 
@@ -124,7 +126,7 @@ Now d ≤ 2M₀k = 8(Δ + 2)k, so 100(d + λk) ≤ 900(Δ + 2)k ≤ 5Wk/2 ≤ Q.
 A tree with at least 6Wk nodes that this file does not show to be good has fewer than Wk inner nodes, fewer than 5W nodes with k or more leaves, and large bunches on some of them. Taking leaves off k at a time from such bunches reaches a tree that the leaf step would lift back, but it has fewer than 6Wk nodes, so only the finite check is missing. The lemma cannot do it directly: **a node with a huge bunch offers one pattern**, and its weight is capped at k, so supply fails when too few other nodes carry leaves. No such tree is known to be bad.
 
 ## 5. By hand and by machine
-The proof of Theorem 3 and its corollaries is by hand, for every k and A. **No computation is used**, apart from what `smaller_B` (itself by hand) provides. Only the remark that 6Wk is the smallest of the three sizes from k = 40 to 20000 is machine-checked arithmetic.
+The proof of Theorem 3 and its corollaries is by hand, for every k and A. **No computation is used**, and Theorem 1 is by hand too. Only the remark that 6Wk is the smallest of the three sizes from k = 40 to 20000 is machine-checked arithmetic.
 
 ## 6. Check
 `sh notes/proofs/check_klnk_B/run.sh` (about three minutes, one thread, under 2 GB; g++ and python3) prints ALL PASSED. The programs are my own, written without reading the writer's or the referee's.
@@ -133,7 +135,7 @@ The proof of Theorem 3 and its corollaries is by hand, for every k and A. **No c
 |---|---|---|
 | [`whole.cpp`](check_klnk_B/whole.cpp) | section 2 on whole trees: numbering, the lemma's search, blocks, Hall; every node and value recounted from the definition | **11 trees at the theorem's size** (k = 6 to 16, sums and differences, one group Z₂³; 1.5·10⁸ to 5·10⁸ nodes), with flatness, spread, supply, λ ≤ Δ all asserted; 5 trees at 1/100 of it, groups up to 27 elements |
 | [`lemma.cpp`](check_klnk_B/lemma.cpp) | the lemma alone at its own constants, k = 65536 (Z₂¹⁶), 100003, 1000003; spread computed exactly; some patterns closed from the start | 4 of 4 complete, paths of at most 2 joins; the growth claims hold on every set tried |
-| [`sizes.py`](check_klnk_B/sizes.py) | the numerical conditions; the table of sizes | 15032 pairs (k, g) hold |
+| [`sizes.py`](check_klnk_B/sizes.py) | the numerical conditions; the table of sizes | all k < 3000 and powers of 2 and 10 up to 2⁴⁰, 10¹² |
 
 **Controls, which fail as they must:** without (C1); without (C2), sums and differences; identity order in place of Hall (twice); capacities too small (two groups); patterns in a subgroup of index 2 with demands that need the other coset; 4·10⁴ in place of 4·10⁵.
 

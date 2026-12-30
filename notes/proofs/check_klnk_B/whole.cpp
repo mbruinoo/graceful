@@ -55,7 +55,7 @@ int main(int argc,char**argv){
   Group G(dd); int k=G.k,g=dd.size(); bool diff=!strcmp(argv[2],"diff"); std::string fam=argv[3];
   double scale=atof(argv[4]); S0=0x9E3779B97F4A7C15ULL*(atoi(argv[5])+1); std::string ctl=argc>6?argv[6]:"";
   if(diff && g!=1) die("diff needs cyclic");
-  double L=log(32.0*pow(k,4)); ll W=(ll)ceil(std::max(4e5*L, 400.0*g*log(16.0*g*pow(k,4))));
+  double L=log(32.0*pow(k,4)); ll W=(ll)ceil(4e5*L);
   ll need=(ll)ceil(5.0*W*k*scale);                 // required sum of min(t_r,k)
   // ---- tree: core R (inner nodes) with parent[], leaves t[v]
   // bunch size per bearer and core shape by family
