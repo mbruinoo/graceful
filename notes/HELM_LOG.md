@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 02:38 UTC: The author's idea: compress the labellings. Pilot by the helm to 10 nodes: chosen labellings 8.62 bits per tree, random 22.58, floor 6.73. Brief `2026-12-30_compress.md`, launch ordered (Sonnet).
 * 30 Dec, 02:32 UTC: Author: keep going on the surviving sentence (S, and length 1 or the longest length stays). Star slicing attacks it on large trees and on relatives of the 16-node exception; rulebook session builds its first state on it. (The entry above was written at 02:31.)
 * 30 Dec, 02:33 UTC: Author: checks separate, but finding and compiling rulebooks (read as: separately) is not useful in the synthesis stage. One list of rules on the board, kept by the rulebook session; star slicing becomes its checker; no more learned books. Question fixed: the least to remember between cuts.
 * 30 Dec, 02:31 UTC: The author asked whether the sessions work in isolation. Partly, and by accident: two versions of the rule were in use. Shared board `notes/star_cutting_board.md` made; the three sessions told to read and add to it.
