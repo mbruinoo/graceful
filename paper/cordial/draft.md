@@ -216,10 +216,12 @@ So at the end r gets the difference u_{x+1} − (v + v′ − b_x) = U − c −
 
 **Status.** §§3 and 5, and Lemma 3 in the form used here, are **new**; one referee agent found no gap (second pass), no second reader yet, so they count as unrefereed. Theorem A is the statement of [`SMALLER.md`](../../src/alltrees/SMALLER.md) (Theorem 1 there, unrefereed, constant 4·10⁵ with another finish); the proof written here uses its idea of one supply leaf per parent, with the gadget in place of the classes. §6 is the refereed bounded-degree argument rewritten on Lemma 3; a referee agent found a gap in an earlier form of the rewrite, repaired by choosing gadgets by pattern.
 
+**Since writing.** A reader B file for the statement of Theorem A, with smaller constants and its own finish, is now in [`smaller_B_30dec.md`](../../notes/proofs/smaller_B_30dec.md); this draft's writer saw only its opening and did not check this text against it.
+
 **Fallbacks.** (i) [`draft_fallback_k5.md`](draft_fallback_k5.md): peel leaves, then Chebyshev; size 5·10⁷k⁵; its §§3–5 passed one referee agent. The one-count form of its §3 step was found independently by the Lean unit, machine-checked with (S) as a hypothesis ([`lean/STATEMENTS.md`](../../lean/STATEMENTS.md)). (ii) Two AI readers: [`alltrees_B_30dec.md`](../../notes/proofs/alltrees_B_30dec.md) on [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md), [deciding read](../../tools/meet/referee/cordial_deciding.md); size of order k³ ln k (5.5·10⁷ edges for k = 8, against about 1.5·10¹¹ here). (iii) Theorem 3: [`constant_B_30dec.md`](../../notes/proofs/constant_B_30dec.md), which also prescribes arbitrary evenly spread counts.
 
 **Constants.** 10⁸ is chosen so that every inequality can be read off; SMALLER.md has 4·10⁵. For every k up to several hundred thousand, (ii) gives a smaller size.
 
-**Check.** [`check/many_inner.py`](check/many_inner.py): §§3–5 on whole trees, recounted. [`check/short_proof.py`](check/short_proof.py): the fallback and the appendix (1.46 million Hall lists). Both run far below the theorem's size, so the inequalities of §5 rest on reading. §6 has no new program.
+**Check.** [`check/many_inner.py`](check/many_inner.py): §§3–5 on whole trees, recounted; no failures on Z₂, Z₃, Z₄, Z₂², Z₅, Z₆, Z₈ and Z₂³ (sums, and differences for the cyclic ones); the run on Z₃², the slowest, was stopped unfinished. [`check/short_proof.py`](check/short_proof.py): the fallback and the appendix (1.46 million Hall lists). Both run far below the theorem's size, so the inequalities of §5 rest on reading. §6 has no new program.
 
 **Before this leaves the house.** A second referee; [Ha], [H], [C], [EGZ], [O] have not been opened; a search of papers citing [EFK] and [CKW].
