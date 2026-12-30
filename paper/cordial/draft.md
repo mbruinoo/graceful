@@ -220,6 +220,6 @@ So at the end r gets the difference u_{x+1} − (v + v′ − b_x) = U − c −
 
 **Constants.** 10⁸ is chosen so that every inequality can be read off; SMALLER.md has 4·10⁵. For every k up to several hundred thousand, (ii) gives a smaller size.
 
-**Check.** [`check/many_inner.py`](check/many_inner.py): §§3–5 on whole trees, recounted. [`check/short_proof.py`](check/short_proof.py): the fallback and the appendix (1.46 million Hall lists). Both run far below the theorem's size, so the inequalities of §5 rest on reading. §6 has no new program.
+**Check.** [`check/many_inner.py`](check/many_inner.py): §§3–5 on whole trees, recounted; no failures on Z₂, Z₃, Z₄, Z₂², Z₅, Z₆, Z₈ and Z₂³ (sums, and differences for the cyclic ones); the run on Z₃², the slowest, was stopped unfinished. [`check/short_proof.py`](check/short_proof.py): the fallback and the appendix (1.46 million Hall lists). Both run far below the theorem's size, so the inequalities of §5 rest on reading. §6 has no new program.
 
 **Before this leaves the house.** A second referee; [Ha], [H], [C], [EGZ], [O] have not been opened; a search of papers citing [EFK] and [CKW].
