@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 12:20 UTC (six-leg spiders: not new)
+
+* Our six-leg spider result checks out mathematically, but Sato had it first (posted 18 Nov). Sato gets the credit.
+
 ## 30 Dec 11:52 UTC (the exceptional trees)
 
 * Checked by computer for nine small groups: the trees that fail all have about as many nodes as the group has elements (within one). Not proved in general.
