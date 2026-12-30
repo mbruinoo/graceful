@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 22:55 UTC (toward an induction)
+
+* In the exact version where each number is used once, no simple add-a-leaf step was found. A weaker property (one length or number left free) holds on every tree checked, up to 13 nodes.
+
 ## 30 Dec 17:54 UTC (paper draft; difference version)
 
 * An internal draft of a paper on the all-large-trees theorem is ready for the author to read; it is not public.
