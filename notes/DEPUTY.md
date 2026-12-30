@@ -32,3 +32,5 @@ Branch `claude/youthful-keller-1aenwz` only; `git pull --no-rebase --no-edit -q 
 before every push. Messages to sessions avoid angle brackets and ampersands. Budget: the author's soft 80% of weekly
 usage; be brief, and prefer Haiku or your own shell for mechanical jobs. Between jobs, end your turn; a message
 wakes you.
+
+**From the helm, 30 Dec:** hold any brief (the helm's own included) that does not list hits from `notes/public_work_survey_26dec.md` and `LITERATURE.md`.
