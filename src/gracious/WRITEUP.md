@@ -1,5 +1,24 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+## The two tables for k = 8, 9 and 11: are the failing pieces all made of stars? (30 Dec)
+
+**No for k = 8 and 9; yes for k = 11** (Observation; [tables.py](tables.py), one program, plain labellings only, repairs not tried). A piece here has exactly k edges, at one node or at two; it fails if some difference
+between the two cut numbers has no labelling. A *star* is a branch whose nodes beyond its top are all leaves. The program gives reader B's counts at k = 7 (2 of 115 and 12 of 248).
+
+| k | one node: fail / pieces, not stars | two nodes: fail / pieces, not stars |
+|---|---|---|
+| 3 | 0 / 4 | 2 / 4, none |
+| 4 | 1 / 9, none | 8 / 14, **1** |
+| 5 | 1 / 20, none | 6 / 34, none |
+| 6 | 0 / 48 | 26 / 96, **6** |
+| 7 | 2 / 115, none | 12 / 248, none |
+| 8 | 2 / 286, none | 56 / 672, **23** |
+| 9 | 1 / 719, none | 30 / 1776, **8** |
+| 11 | 4 / 4766, none | 26 / 12838, none |
+
+So the pattern in what was computed is **k prime** (3, 5, 7, 11: only stars fail; 4, 6, 8, 9: other pieces fail too). A guess from four primes, not a proof. The failing pieces are listed in `tables_k8.txt`, `tables_k9.txt`, `tables_k11.txt`
+(rerun `python3 tables.py K`; k = 11 takes about 2 minutes on 4 cores).
+
 *Reader B (30 Dec): [`gracious6_B_30dec.md`](../../notes/proofs/gracious6_B_30dec.md) now proves half (B) for k = 6 **by hand** at every size, with 109 pieces and no three-node pieces; only their 519 labellings are
 machine-only. So "both halves are computer-only" below is out of date for (B). The status is in the README.*
 
