@@ -25,3 +25,10 @@ First round: k = 6 not closed, and k = 4, 5 not reproduced ([write-up](../../src
    the failures at k edges (root with two children carrying only leaves) say what has to be avoided.
 
 **Ends the round:** k = 4 or 5 still open after the repair is in and one hour of work; then write what blocks them. One report to the deputy.
+
+## Round 3 (30 Dec, ordered by the acting helm)
+
+Cut in **all directions** (not only away from one root) for k = 6, with k = 2 to 5 rerun the same way **first**, as the control. A closed k = 6 for all trees would extend a published
+theorem (Grannell, Griggs and Holroyd, 2001, k up to 5). The round ends when k = 6 closes, or when a named family of rests keeps coming back with no cut; then list it with the
+smallest example drawn. If it closes: write it up for a referee and claim nothing yet. Add a section to `src/gracious/WRITEUP.md`, keep the earlier rounds. Report once to the deputy
+session session_01MUVKBFwyvLjQVpCbJoMBsB, under 100 words.

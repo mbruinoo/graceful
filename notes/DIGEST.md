@@ -5,6 +5,22 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 03:55 UTC (payback, round 3)
+
+* Every tree over 340 edges has a returnable piece for six remainders (one program, unrefereed); 21 to 340 edges not covered. Still open. The helm ordered a fourth round.
+
+## 30 Dec 03:42 UTC (micro models)
+
+* A simple necessary test (some unused length no longer fits) catches 86–89% of dead half-built positions; no short note tried decides the rest. Observations.
+
+## 30 Dec 03:25 UTC (payback, second round)
+
+* The published cases k = 2 to 5 now close by program; k = 6 does not yet (cuts in one direction only). No obstruction known.
+
+## 30 Dec 03:20 UTC (bred rule)
+
+* Every tree to 20 nodes labels with at most one move outside the rule; with none, 75 misses at 14–20. No state that stays bounded. Observation.
+
 ## 30 Dec 03:15 UTC (building game)
 
 * Knowing each unbuilt branch to depth 1, 2, 3, 4 the game is first lost at 6, 11, 16, 18 nodes. No fixed depth works yet.

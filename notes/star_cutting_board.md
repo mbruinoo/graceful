@@ -24,8 +24,12 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | longest lengths first, no backtracking, best order | builds 171 of 235, 391 of 551, 927 of 1,301 at 11, 12, 13 | S+ | rulebook |
 | longest lengths first, ties chosen well, best order | misses 0 trees to 9 nodes, then 2, 6, 21, 53 at 10 to 13 ([list](../src/rulebook/misses/longest_first_S.txt)); S+: [list](../src/rulebook/misses/longest_first_Splus.txt). Three or more equal branches at one node: 39 of the 53 (all 13-node trees: 667 of 1,301) | S | rulebook |
 | the numbers and lengths so far do not decide the next move | pair at 10 nodes, fixed order | S+ | rulebook |
-| a piece of 2k edges at one node is a zero-debt cut mod k | k = 3 to 7 | mod k | payback |
+| a piece of 2k edges at one node is a zero-debt cut mod k (unrefereed, one program, `src/gracious/rooted.py`: every shape) | k = 3 to 7; 3k edges too for k = 4, 5 | mod k | payback |
+| a piece of k edges at one node is **not** always one (unrefereed) | fails for k = 4, 5, 7 to 10 (root with two children carrying only leaves); none fails for k = 3, 6 | mod k | payback |
+| zero-debt pieces cut at up to 3 nodes, plus relabelling the node next to a cut, serve every large tree (unrefereed reproduction of the Classical theorems; one program, `src/gracious/close3.py`) | k = 2, 3, 4, 5; most edges in a piece 4, 6, 12, 20 (caps tried, not minima) | mod k | payback |
+| k = 6: every tree with more than 340 edges has a zero-debt piece at up to 3 nodes (with repair), so a smallest non-6-gracious tree would be smaller; 21 to 340 edges **not** covered (unrefereed, one program, `src/gracious/close3.py`; earlier "not closed" line replaced: the program now uses both ends of a tree) | pieces to 30 edges | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
+| **a test for dead positions, free to use as a cut-off**: every unused length must still fit between a free number and a free or waiting number (necessary; catches 86–89% of dead positions in random play at 11 to 14 nodes). Of the unbuilt part, only "children still open at the parent" helped a 14-weight player | [micro unit](../src/compress/MICRO.md) | any numbering | micro models (the author's idea) |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
 Finding and compiling happen in **one** place: this board, kept by the rulebook session, with **one** list of rules. No second rulebook, and no more large learned books: the first did not level off.
@@ -111,3 +115,20 @@ description wins up to n and nothing larger was decided. Depth = how deep the no
 * Second program (`game_check.py`, STEM, KIND, PICK): agrees on the description count at depth 2, 10 nodes (124, all win), stem-only
   loss at 14, names-only 11 win / 12 lose, largest-only loss at 12. The 18-node loss, the "through 19" and the start rules are one
   program.
+
+## Endings of the building game: one waiting node (helm, 30 Dec 2026; one program, [`ending.cpp`](../src/rulebook/ending.cpp); Observation)
+
+**Question.** One numbered node still waits, with m hidden nodes below it. Is there a set of m free numbers and m unused lengths that finishes **every** branch with the same note (the branch being shown in full afterwards)? If not, that note cannot be safe with one waiting node.
+Search limits: numbers in at most 2 blocks within 12 (13) of the waiting node, lengths in at most 2 blocks.
+
+| note | result |
+|---|---|
+| size only | exists for m = 2, 3, 4; **none** for m = 5 to 8 |
+| size and length of the first stem | exists for every note, m to 9 |
+| two levels | every note, m to 12 |
+| three levels | every note, m to 11 |
+
+**One ending does nearly all of it:** waiting node at 0, numbers 1..m and lengths 1..m free. It fails for a branch exactly when the branch's root cannot be 0 in a graceful labelling. To 12 nodes these are only *two stars on one node, or that on a stem* ([picture](../figures/zero_exceptions.png)): 1, 1, 3, 3, 4, 5, 9 rooted trees at 6 to 12 nodes,
+the list in the README (Van Bussel 2004, `D(a,b)` and `D'(a,b,L)`, with our divisor rule; checked there to 15 nodes; that there are no others is Van Bussel's **Conjecture**). So "two stars, a and b leaves, on a stem of L" is the one named brick an ending needs.
+**What this does and does not say.** Nothing at the end of a play with one waiting node rules out a fixed note. But that ending *is* the conjecture again, with a chosen node at 0, so it is not progress on a proof by itself. The losses at 11, 16, 18 must come from **several nodes waiting at once**.
+**Next question.** Two waiting nodes with branches of m1 and m2 hidden nodes: for which notes is there an all-purpose ending? The known way is separate blocks, which needs all branches but one to have an alpha-labelling with the root at an end; when neither has one, what ending serves?

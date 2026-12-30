@@ -141,7 +141,25 @@ room beside its root. A property that survives every step like this is what a pr
 **What is not nice yet:** the trees it covers are enormous (with two levels of forks we labelled one of 51 million nodes), and the stretches have to be long. Real trees are full
 of short twigs.
 
-## 11. What is left
+## 11. What we are trying now: a game
+
+*Started 30 December 2026. An idea being tested, not a result.*
+
+How do you label **every** tree, when there are endlessly many? Turn it into a game. The tree arrives in closed boxes, like a building set where the label only tells you how many pieces are in each bag.
+You number the nodes you can see, then an opponent opens the next box, choosing any contents that fit its label. You may never change a number.
+
+<p align="center"><img src="figures/explain/11_game.gif" width="640" alt="A play on 9 nodes: boxes open one at a time, the new nodes get numbers, the arcs appear on the line below, and every length from 1 to 8 is used once"></p>
+
+**Why a game?** If you can win whatever the opponent does, you can label every tree of that size with one plan. A plan that wins at **every** size would prove the conjecture.
+
+**What must the label say?** If it only gives a count, you lose already at 6 nodes:
+
+<p align="center"><img src="figures/explain/11_game_count.gif" width="640" alt="With 6 nodes and only a count: numbering the top node 0 loses to two stars, numbering it 1 loses to one star"></p>
+
+**Where it stands** (checked by computer, one or two programs): labels that show 2, 3 or 4 levels of sizes win up to 10, 15 and 17 nodes, and lose at 11, 16 and 18. No fixed kind of label is known to win for ever, and perhaps none does.
+Next: let the label name whole familiar pieces, such as a stem or a star.
+
+## 12. What is left
 
 - Forks with **short** branches. This is the big one.
 - Long stretches leading into a fork, and forks that are neither balanced nor have one heavy side.
