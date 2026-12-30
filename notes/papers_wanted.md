@@ -11,7 +11,7 @@ would settle. Order = how much it changes what the notebook may claim.
 No library scan is recorded as pending in the repository (Kotzig 1984 and Huang, Kotzig, Rosa 1982 both arrived on 23 Dec).
 
 1. *Arrived 30 Dec and read*: Grannell, Griggs, Holroyd 2001 ([notes](papers_read_9_gracious.md)).
-2. El-Zanati, Kenig, Vanden Eynden, *Near α-labelings of bipartite graphs*, Australas. J. Combin. 21 (2000) 275–285, [free](https://ajc.maths.uq.edu.au/pdf/21/ocr-ajc-v21-p275.pdf). The same conjecture; two infinite families.
+2. *Arrived 30 Dec and read*: El-Zanati, Kenig, Vanden Eynden 2000 ([notes](papers_read_10_near_alpha.md)).
 3. Sethuraman, Murugan, *Generating graceful trees from caterpillars by recursive attachment*, Electron. Notes Discrete Math. 53 (2016) 133–147. Nearest published relative of adding stars or caterpillars step by step.
 4. Bell, Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356, [free](https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p343.pdf). New families for 1.
 5. Hossain and others, J. Discrete Math. 2014, [free](https://doi.org/10.1155/2014/194759). Caterpillars of matched sizes at one node; for the credit lines of README §43.
