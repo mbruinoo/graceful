@@ -58,3 +58,24 @@ Its line "figures not viewed; labellings not re-checked" is now superseded by th
 3. The list of slips should add the Fig. 9 label.
 
 The result statement, the open questions and the two slips listed there are right. Its own programs were not re-run.
+
+## Bell and Cummins 2019
+
+J. R. Bell, D. F. Cummins, *Graceful pairings*, Australas. J. Combin. 75(3) (2019) 343–356. The verified copy is in the author's readable folder.
+
+**Pages.** All 14 read as images; a second AI reader typed definitions, statements, proofs and figures blind. Every edge of figures 1 to 8 (266 edges) is the same in the two readings. The first two paragraphs of the introduction and the reference list rest on one reading.
+
+**Tested by program.**
+* Figures 1, 7, 8 (the trees): graceful and gracious; figure 7 is also an α-labelling. All 60 graceful labellings of the figure 1 spider were listed: none is an α-labelling, as stated.
+* Figure 2: all five graceful, gracious and compatible with the stated A = {3,4,6,7}, B = {0,1,2,5}. Figure 3: all five graceful, compatible, Z = {5,7} in each.
+* Figure 4 is figure 3 put through formula (1); figure 5 is figure 4 plus P₂; both graceful where claimed.
+* Figure 6 is figure 2 and P₁ put through the proof of Theorem 3.3: graceful and gracious.
+* Figure 8 is Example 4.5 recomputed: 72 nodes, 13 legs of 5 edges, 3 of 2.
+
+**Suspected misprints** (none affects a result; no gap found in the proofs as we read them).
+* p.345: "every graph with k edges with a gracious labeling … 2kn+1" mixes up its letters.
+* p.349: "vwᵢ ∈ E(G)" for E(Gᵢ). p.350: "(Gᵢ, θ)" for θᵢ; "f(x₂) − f(x₁)" for fᵢ; H′ is called a tree though the Gᵢ need not be.
+* p.352, proof of Corollary 3.4: "apply Theorem 3.3 to C and G₁" for C′.
+* p.353: "whose center vertex labeled 0" lacks "is".
+
+**Against [the earlier note](papers_read_12_graceful_pairings.md).** Nothing in it is wrong. One thing to make plainer: "the same with all pieces joined to one new node" (Theorem 3.3) does **not** ask the pieces to agree at 0. They only need to be compatible (same two-colouring of the numbers and the same lengths with the larger number on the first colour), because each piece hangs from the new node by one edge. So for bundles that hang by one edge each, the condition is weaker than for Theorem 3.1. The note's "small slip" about the 2001 check (size 20, not 20 vertices) is confirmed.
