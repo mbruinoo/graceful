@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 22:14 UTC: The paper draft with the short section 4 read by me; the gadget's bookkeeping (Θ and τ, sums and differences) recomputed by hand and right. README 46.0 says k² ln k for all groups again. The draft is ready for the author.
 * 30 Dec, 22:11 UTC: The shorter section 4 of the cordial paper passed its second reader ([B](../tools/meet/referee/section4_gadget_B.md), wording repairs). It goes into the draft. It has no term for the number of cyclic factors, so k² ln k holds for every group at once; README 46.0 gets that back when the repaired text is in and read.
 * 30 Dec, 22:06 UTC: **Proved: long bare paths come off, for every k** (README 46.2, [proof](proofs/paths_B_30dec.md)); referee A and reader B passed, proof read and followed by me. No theorem for k = 8.
 * 30 Dec, 21:55 UTC: Referee A on KLNK: stands, and caught an overstatement that is **mine** too: the constant in "C·k·ln k" is not uniform over all groups, since the number g of cyclic factors can be log₂ k. README 46.0, `smaller_B`, the paper draft and KLNK corrected (cyclic or bounded g: as said; all A at once: one more ln k). The explicit sizes were right. The gadget version of section 4 has no g term, so if its second reader passes it the uniform statement comes back.
