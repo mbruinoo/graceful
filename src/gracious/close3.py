@@ -119,26 +119,26 @@ def combine(state, child):
     for a in C1:
         for b,hb in D1:
             if bad((a,b)): return None
-        for p,hp in D2:
+        for p,hp,_ in D2:
             if bad((a,)+p): return None
     for p in C2:
         for b,hb in D1:
             if bad(p+(b,)): return None
     every = [(a,h) for a in C1] + list(D1)
-    pairs = set((p,(h,)) for p in C2) | set(D2)
+    pairs = set((p,(h,),False) for p in C2) | set(D2)      # third entry: one cut of the pair is at this very node
     for a in C1:
-        for b,hb in D1: pairs.add((tuple(sorted((a,b))), (h,hb)))
+        for b,hb in D1: pairs.add((tuple(sorted((a,b))), (h,hb), False))
     base = list(pairs)                       # pairs made of deeper cuts only
     for o in nodes:
         if size(o[0])>=Q2: continue
-        for p,hs in base:
-            if fits(o[0],newF,hs) and bad((o,)+p): return None
+        for p,hs,atnode in base:          # two cuts at one node are one cut: that is another o, never a second entry
+            if not atnode and fits(o[0],newF,hs) and bad((o,)+p): return None
         for a,ha in every:
             if fits(o[0],newF,(ha,)):
                 if bad((o,a)): return None
-                pairs.add((tuple(sorted((o,a))), tuple(split(o[0]))+(ha,)))   # remember which children o uses up
+                pairs.add((tuple(sorted((o,a))), tuple(split(o[0]))+(ha,), True))   # remember which children o uses up
     nD1 = frozenset(set(D1)|set((a,h) for a in C1))
-    nD2 = frozenset((p,hs) for p,hs in pairs if size(p[0][0])+size(p[1][0])<Q2)
+    nD2 = frozenset((p,hs,f) for p,hs,f in pairs if size(p[0][0])+size(p[1][0])<Q2)
     return (newF, big, nD1, nD2, w+cw)
 def plant(state):
     F,nk,D1,D2,w = state
@@ -147,7 +147,7 @@ def plant(state):
     flip=lambda c:(c[0],c[1]^1,c[2])
     fp=lambda p:tuple(sorted(map(flip,p)))
     C1=frozenset(map(flip, set(c for c,_ in D1)|set(nodecuts)))
-    C2=frozenset(fp(p) for p,_ in D2)
+    C2=frozenset(fp(p) for p,_,_ in D2)
     if code and size(code)<=Q1 and good(((code,0,False),)): return None
     return (code, C1, C2, '('+w+')')
 def split(f):

@@ -2862,7 +2862,7 @@ Found by a literature search (web only; several primary sources could not be
 opened and are marked in `src/attack2/literature/REPORT.txt`).
 
 * **Conjecture B is Horton's edge search conjecture (2003)**, verified by
-  Horton for `n ≤ 29`. Classical; see section 3.
+  Horton for `n ≤ 29`. A **Conjecture**, and Horton's; see section 3.
 * *Opened 6 Dec (PDFs supplied by the author), confirming credits given
   elsewhere in this file:* Nowakowski and Whitehead, *Ordered graceful
   labellings of the 2-star* (Discrete Math. 233 (2001)): "ordered" means
@@ -5424,7 +5424,8 @@ Still open, with their evidence:
 * **Conjecture G.** Every graphical sequence, listed nonincreasing on vertices 0..M−1, has a shift-closed
   realisation (an edge (i, j) with i ≥ 1 forces (i−1, j−1)). Exhaustive for M ≤ 12; an exact solver found a
   realisation in 616 of 626 instances up to M = 150 and infeasibility in none (10 undecided). It is equivalent to
-  the Robin Hood Lemma of `src/rankdeg/GRAPHICAL.md` (item G3c, **Proved** given three classical facts listed there).
+  the Robin Hood Lemma of `src/rankdeg/GRAPHICAL.md`, itself a **Conjecture** (the equivalence is item G3c,
+  **Proved** given three classical facts listed there).
 * **Observation.** Every tree can be built from one edge by single and two-leaf inserts, graceful at every step:
   all trees on n ≤ 14. Sampled beyond that (20 trees at 50 dots, 16 of 20 at 100 with 4 undecided). No rule that
   avoids search is known; fixed orders read from the tree alone **fail** by n = 15.

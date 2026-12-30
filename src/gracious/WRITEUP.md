@@ -1,5 +1,29 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+## Round 4: certificate and second program (30 Dec). **Both halves pass for k = 6. Unrefereed: not yet Proved.**
+
+**Statement to be refereed.** Every tree is 6-gracious. (Grannell, Griggs and Holroyd, 2001, proved k = 2, 3, 4, 5 by detaching pieces and re-attaching them; the method here is theirs, with the list found by
+program.) We have not found k = 6 in what we searched.
+
+| half | what is checked | by | outcome |
+|---|---|---|---|
+| (A) | every labelling in `cert_k6.jsonl.gz` (2301 pieces, format in [CERTIFICATE.md](CERTIFICATE.md)) | [check/check_a.py](check/check_a.py) | no bad line |
+| (B) | every tree with at least 6 edges contains a listed piece | [check/centroid.py](check/README.md) | passes |
+| base | the trees with at most 5 edges are graceful with the two-colour rule | [check](check/README.md) | labelled |
+
+The second program was written by a separate AI agent from the format description only; it did not read the search programs. Both halves are computer-only.
+
+* **This replaces Round 3's "open" part.** The second program looks for pieces in every direction, including the side towards the root, and there no tree from 6 edges up is left. So the check of trees up to 20 edges
+  in the paper is not used. (This program's own count: among trees with 21 to 345 edges, centroid-rooted, one had no piece *away from the root*, five stars of four leaves joined at a node, and it has a
+  gracious labelling: [survivor.txt](survivor.txt).)
+* **A flaw the second program found.** Some certificate lines listed two cuts at one node as cuts at two nodes. The pieces were right but the list, read as written, did not cover spiders for k = 5. `close3.py` now writes
+  them as one cut; all certificates were rewritten and rechecked.
+* **For the referee:** the definitions and the put-back step in CERTIFICATE.md (above all the repair), and the argument in `check/` that covers trees of every size.
+
+Run: `CERT=cert_k6.jsonl.gz python3 close3.py 6 30 30 200` (about 7 minutes), then `check/README.md`.
+
+---
+
 ## Round 3: cut in all directions (30 Dec). **For referee; nothing is claimed for k = 6.**
 
 **What the program finds.** With pieces at up to three nodes and the paper's repair, **every tree with more than 340 edges has a piece that goes back mod 6**. So a smallest tree with no 6-gracious labelling,

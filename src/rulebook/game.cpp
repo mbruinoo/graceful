@@ -8,7 +8,7 @@
 // STEM=1: a stem (a run of nodes with one child each) is one item: its length is known, and what sits at its end is known to
 // depth d as if the stem were not there.
 // KIND=1: the note also names a branch as a path, a star on a stem, or a caterpillar, when it is one.
-// Usage: [BLOCKS="lengths numbers waiting"] [STEM=1] [KIND=1] [ROOT=end|centre|big|centroid|any [ONLY=canonical-tree]] [PICK=big|small|end|mid] ./game depth nmax [seconds]
+// Usage: [BLOCKS="lengths numbers waiting"] [STEM=1] [KIND=1] [ROOT=end|centre|big|centroid|any|choice [ONLY=canonical-tree]] [PICK=big|small|end|mid] ./game depth nmax [seconds]
 #include <bits/stdc++.h>
 #include <sys/resource.h>
 using namespace std; typedef uint32_t u; typedef uint64_t u64;
@@ -43,7 +43,9 @@ int main(int ac,char**av){int BL=99,BN=99,BW=99;if(getenv("BLOCKS"))sscanf(geten
  D=atoi(av[1]);int nmax=atoi(av[2]);double limit=ac>3?atof(av[3]):1e9;
  STEM=getenv("STEM")!=0;KIND=getenv("KIND")!=0;int depth=min(D,60);
   for(int n=2;n<=nmax;n++){
-  const char*RW=getenv("ROOT");int big=RW?n-1:n/2;genTo(RW?n:max(1,n/2));
+  if(getenv("ONLY")){string o=getenv("ONLY");if((int)count(o.begin(),o.end(),'(')!=n)continue;}
+  const char*RW=getenv("ROOT");const bool CHOICE=RW&&string(RW)=="choice"; // any start, chosen tree by tree
+  int big=RW?n-1:n/2;genTo(RW?n:max(1,n/2));
   // types of branches (at most half the tree) and how each can split
   vector<int>ty(R.size(),-1);map<int,int>num;vector<int>tsize;vector<set<vector<int>>>o;
   auto type=[&](int t){if(ty[t]<0){auto r=num.emplace(desc(t,depth),num.size());if(r.second){tsize.push_back(R[t].size);o.push_back({});}ty[t]=r.first->second;}return ty[t];};
@@ -81,6 +83,18 @@ int main(int ac,char**av){int BL=99,BN=99,BW=99;if(getenv("BLOCKS"))sscanf(geten
      if(!place(0,N,L,-1)){all=false;break;}}
     if(all){res=true;break;}}
    if(!out)memo[key]=res;return res;};
+  if(CHOICE){map<int,int>at;{int i=NT;for(auto&x:rootsplit)at[x.first[0]]=i++;} unordered_map<string,int>byc;for(int t:bySize[n])byc[canon(t)]=t;
+   vector<char>seen(R.size(),0);unordered_map<int,bool>res;long trees=0,lostT=0;string ex1;
+   for(int t:bySize[n]){if(seen[t])continue;
+    vector<vector<int>>adj(1);function<void(int,int)>grow=[&](int r,int v){for(int c:R[r].ch){int w=adj.size();adj.push_back({v});adj[v].push_back(w);grow(c,w);}};grow(t,0);
+    function<string(int,int)>cs=[&](int v,int up){vector<string>k;for(int w:adj[v])if(w!=up)k.push_back(cs(w,v));sort(k.begin(),k.end());string z="(";for(auto&x:k)z+=x;return z+")";};
+    vector<pair<int,int>>rt;for(int v=0;v<n;v++){int big=0;function<int(int,int)>sz=[&](int a,int up){int z=1;for(int w:adj[a])if(w!=up){int y=sz(w,a);if(a==v)big=max(big,y);z+=y;}return z;};sz(v,-1);int u_=byc.at(cs(v,-1));seen[u_]=1;rt.push_back({big,u_});}
+    sort(rt.begin(),rt.end()); // the centroid first
+    trees++;bool w=false;for(auto&q:rt){int d=desc(q.second,depth);auto it=res.find(d);bool g;if(it!=res.end())g=it->second;else{int T=at.at(d);g=false;for(int r=0;r<=(n-1)/2&&!g;r++){Pend P{{r,T}};g=win(1u<<r,0,P);}if(out)break;res[d]=g;}if(g){w=true;break;}}
+    if(out)break;if(!w){lostT++;if(ex1.empty())ex1=canon(t);if(getenv("FIRST"))break;}}
+   if(out){printf("depth %d n %d: not decided in %.0f s\n",D,n,limit);break;}
+   printf("depth %d n %d, best start per tree: %s (%ld of %ld trees lose%s%s), %zu states, %.0f s\n",D,n,lostT?"LOSE":"win",lostT,trees,lostT?", first ":"",ex1.c_str(),memo.size(),difftime(time(0),t0));fflush(stdout);
+   if(lostT&&(n>=nmax||getenv("FIRST")))break;continue;}
   int lost=0;string first;for(size_t q=0;q<roots.size();q++){int T=roots[q];bool w=false;for(int r=0;r<=(n-1)/2&&!w;r++){Pend P{{r,T}};w=win(1u<<r,0,P);}if(out)break;
    if(!w){lost++;if(first.empty()){function<string(int)>show=[&](int t){string s="(";for(int c:R[t].ch)s+=show(c);return s+")";};first="(";for(int t:ex[q])first+=show(t);first+=")";}}
    if(lost&&getenv("FIRST"))break;}

@@ -59,7 +59,7 @@ paths (41 nodes) undecided after 600 s.
 | numbers left in at most two blocks | fails at 10 nodes |
 | the longest length (n-1) stays | fails at 13 |
 | **length 1 stays** | holds to 15; **fails on exactly one tree of 16** |
-| length 1 or length n-1 stays | holds to 16 |
+| length 1 or length n-1 stays | holds to 16; **Fails** at 29 nodes (§2b) |
 
 The 16-node tree: centre joined to a star with 2 leaves directly, and to three more through a node each. All 4 orders are UNSAT with "length 1 stays";
 a second program ([`slice_brute.cpp`](slice_brute.cpp)) listed its 2,029,056 graceful labellings and agrees (Rule S possible, "length 1 stays" not).

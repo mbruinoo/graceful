@@ -5,6 +5,14 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 04:30 UTC (payback, round 4)
+
+* A program result, unrefereed: every tree is 6-gracious (published proof covers up to 5). Certificate and independent checker exist. Referee A launched; not Proved.
+
+## 30 Dec 04:17 UTC (building game, richer note)
+
+* Naming stems, stars and caterpillars moves the first loss from 11 to 18 nodes (depth 2); depth 3 has no loss to 19. Choosing the start does not help at 18. Observations, not rerun by me.
+
 ## 30 Dec 04:12 UTC (star slicing checks)
 
 * A stronger form of the star-cutting rule fails at 29 nodes; the rule itself survives. Two board entries confirmed.

@@ -37,7 +37,7 @@ Number of trees that **cannot** be built. "Fixed" is the most-leaves-first cut o
 | 12 (551) | 2 | 0 | 21 | 0 | 160 | 0 |
 | 13 (1,301) | 2 | 0 | 53 | 0 | 374 | 0 |
 
-* The helm's candidate (S, and the edge of length 1 is in the rest after every cut) has no exception to 13 nodes here, a second program's count beside theirs to 15.
+* The helm's candidate (S, and the edge of length 1 is in the rest after every cut) has no exception to 13 nodes (it fails on one tree of 16: [`SLICE2.md`](../stardebt/SLICE2.md)) here, a second program's count beside theirs to 15.
 * With S+ instead of S, keeping the length 1 **Fails**: `0-1 0-2 0-3 1-4 1-5 2-6 2-7 3-8 3-9 4-10 5-11` (12 nodes) and four trees at 13 build in no cut order (both programs).
 * Keeping the length 1 does not go with longest first (1,062 exceptions of 1,301 under S at 13): it is not a default to use with it.
 
