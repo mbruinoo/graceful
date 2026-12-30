@@ -1,5 +1,7 @@
 # Dead ideas: dropped on one exception, or because failures grew? (audit, 30 Dec 2026)
 
+**Followed up (helm, 30 Dec):** the lead picked from this list is rows A8 and B4, the two-skip rule and three runs (README §11), passed to the rulebook session. No second pass over the table.
+
 **Read with care (deputy).** Collected by a small model from the text only, not re-checked line by line. "One exception only" means the text **records** one smallest counterexample, not that
 only one exists. The rows also include side lemmas, referee gaps and wording claims, not only ideas for a proof, so 69 overstates the number of ideas dropped on one exception. Sort that group by hand before acting on it.
 
