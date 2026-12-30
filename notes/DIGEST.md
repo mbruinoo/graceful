@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 09:40 UTC (three long legs)
+
+* Passed its second reader: three long paths of suitable lengths can be hung on any graceful tree at the node numbered 0, and the result is graceful. No size tower. The helm sets the status.
+
 ## 30 Dec 08:52 UTC (short proof passed)
 
 * The short proof of the size limit, for differences and for sums, passed its second reader and then a referee on the parts nobody had read. Much smaller limit, no heavy machinery. The helm sets the status.
