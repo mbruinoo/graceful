@@ -1,4 +1,4 @@
-"""The construction of bound_B_30dec.md, written from its text (reader B's own code): swap lemma, zero-sum blocks, Hall orderings,
+"""The construction of short_B_30dec.md, written from its text (reader B's own code): swap lemma, zero-sum blocks, Hall orderings,
 the finish for free leaves (section 5) and for free nodes with two neighbours (section 6)."""
 import random
 from collections import defaultdict, Counter

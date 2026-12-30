@@ -1,4 +1,4 @@
-"""The two steps of notes/proofs/bound_B_30dec.md, k = 5.  python3 src/figs/bound_B.py  (writes figures/bound_B.png)"""
+"""The two steps of notes/proofs/short_B_30dec.md, k = 5.  python3 src/figs/short_B.py  (writes figures/short_B.png)"""
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 k = 5; z, h, y = 1, 1, 4; fig, ax = plt.subplots(1, 3, figsize=(16, 5), dpi=130, gridspec_kw=dict(width_ratios=[1.15, 1.15, 1]))
 O, G, B = '#F0A93B', '#DADADA', '#5B9BD5'
@@ -19,4 +19,4 @@ T = [['z']+Z, ['number y']+list(Y), ['length y − z']+[(u-v) % k for u, v in zi
 t = a.table(cellText=T, loc='center', cellLoc='center', colWidths=[.42]+[.115]*5); t.scale(1, 2.4); t.auto_set_font_size(False); t.set_fontsize(12); a.axis('off')
 for (r, c), e in t.get_celld().items(): e.set_facecolor(G if r == 0 and c else O if r == 1 and c else 'white')
 a.set_title('3. One block: 5 free nodes whose z add to 0 mod 5.\nEvery row below the first has each of 0..4 once\n(Hall 1952).', fontsize=11.5)
-ax[0].set_xlim(-.5, 4.5); ax[0].set_ylim(-1.7, 1.5); ax[0].axis('off'); fig.tight_layout(); fig.savefig('figures/bound_B.png')
+ax[0].set_xlim(-.5, 4.5); ax[0].set_ylim(-1.7, 1.5); ax[0].axis('off'); fig.tight_layout(); fig.savefig('figures/short_B.png')
