@@ -43,9 +43,9 @@ Reading the word backwards swaps p and q and keeps π. So take p ≤ q; then p �
 place by (size of its side) − 1 − place turns each edge sum s into n − 2 − s, so an α-labelling stays one: this gives
 the statement counted from the tops.
 
-A word with 22 or more nodes has at least 10 nodes on each side (spine nodes alternate sides; a letter brings (own
-side, other side) = d (2,2), g (3,2), i (3,3), j (3,4); checked over all words of up to 7 letters, and from 5 letters
-on each side gets at least 2 per letter). So places 0 to 9 exist.
+A word with 22 or more nodes has at least 10 nodes on each side. A letter brings at least 2 nodes to each side, so 5
+letters are enough; words of 4 letters were listed by machine (spine nodes alternate sides, and a letter brings (own
+side, other side) = d (2,2), g (3,2), i (3,3), j (3,4)). So places 0 to 9 exist.
 
 Induction on the number of nodes n. Cases: q ≤ 9 except (4, 8) with π = 0 (walk, §3); q ≥ 10, and (4, 8) with π = 0
 (cut and base, §4).
@@ -160,9 +160,9 @@ Run on 4 cores, 15 GB; at most 4 threads at a time.
 the random words were then run by hand with the same commands. An early run of my base reported one miss (`djjjd`,
 places 2 and 12): my program had remembered a failed quick search and reused it for the thorough one. A labelling is
 found on the second try; I mended the memory and ran the base again from the start. The numbers above are from that run.
-All my programs rerun with `sh check_ends11/run.sh`; its base output is in [`cert_base.txt`](check_ends11/cert_base.txt).
+All my programs rerun with `sh check_ends11/run.sh` (the script itself has not been run end to end); its base output is in [`cert_base.txt`](check_ends11/cert_base.txt).
 
-**(0, 9) certificate** (brief item 2). Mine (same program and settings as `check.sh`): `bad-coverers 0 rounds 68 … pair (0,9): CLOSED; followed 461411
+**(0, 9) certificate.** Mine (same program and settings as `check.sh`): `bad-coverers 0 rounds 68 … pair (0,9): CLOSED; followed 461411
 stored 461411 refused 0, direct 146702`. In `cert64.txt`: rounds 71, followed 424973, direct 155057. What must agree
 (CLOSED, refused 0, bad-coverers 0) does; the counts differ with thread order.
 
@@ -184,7 +184,7 @@ accepted. A control for `walk2`: the pair (3, 3) with π = 0 asks two nodes of o
 (§3.1, §3.2), why q > 60 adds nothing (§4).
 
 **Machine only:** the walk's finite closure (two programs, §5); the cut's table of beginnings and the base (two
-programs); the side sizes over short words. No written argument was found to replace the cut's table: it needs a
+programs); the side sizes of 4-letter words. No written argument was found to replace the cut's table: it needs a
 labelling for each short beginning, which is itself a list of examples.
 
 **Not done:** not in Lean; no new literature search; referee A's `own.cpp` was not rerun.
@@ -193,8 +193,8 @@ labelling for each short beginning, which is itself a list of examples.
 
 The ban loop can be dropped. Three changes did it: finish a word from up to three letter pairs back instead of two;
 start the closed set at 4 letter pairs; and let a state that is refused at the start be followed word by word without
-ever covering. With these every pair closes in one pass, on 8,800 to 87,856 kept states, against 100,000 to 460,000
-followed per round (up to 87 rounds) in the repaired walk. Two observations from getting there: at R = 6 most π = 1
-pairs stay open, so the number of places left to the middle matters more than the depth; and the states refused without
-the fourth set are words made of d with g or d (`dddddd|dddddd`), where the set two pairs back is empty. **Untried:**
+ever covering. With these every pair closes in one pass, on 8,800 to 87,856 kept states, against 75,000 to 460,000
+followed per round (up to 87 rounds) in the repaired walk. Two observations from getting there: before the other changes, at R = 6 most π = 1
+pairs stayed open, so the number of places left to the middle matters more than the depth; and the states refused without
+the fourth set were mostly d's (`dddddd|dddddd`), where the set two pairs back is empty. **Untried:**
 the same program for five or eleven letters, where the writer's walk ran out of room.
