@@ -158,8 +158,10 @@ only where it goes above):
 | Y first, X below | X + t + v | [M, Y − 2M − ρ] | [X + 2.4 v, X + Y − ρ − 1.8 v] |
 
 Since X ≤ 2.9 Y and ρ + 4 v ≤ 0.1 Y, rows two and three together have no gap from Y + 2.4 v to X − ρ − 1.8 v. What can
-be missed: the bottom (only if X − Y is below about ρ), near Y, near X (only if X − Y is above about ρ), and the top. At
-most three of these occur, each at most ρ + 5 v long: **lost ≤ 3 ρ + 15 v.**
+be missed: the bottom, near Y, near X, and the top. All four can be (count corrected after the
+[deciding read](../../tools/meet/referee/deciding_43_later.md)): if X − Y ≥ ρ + 0.8 v the total is at most
+2.4 v + 2 (ρ + 4.2 v) + (ρ + 2.8 v) = 3 ρ + 13.6 v; otherwise at most 3 ρ + 10.2 v. Both are under 3 ρ + 15 v:
+**lost ≤ 3 ρ + 15 v.**
 
 **Levels.** By §2.3 each lopsided level costs σ and passes σ more room to what is below. With the core at room
 ρ = r + Σ_Z: a two-stretch core gives 3 (r + Σ_Z) + Σ_Z + 15 W; an end-stretch core gives (r + Σ_Z) + Σ_Z + 34 W; no
