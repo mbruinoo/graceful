@@ -31,5 +31,6 @@ Checked against the verified transcription of the paper (in the author's readabl
 | `llt.py` | earlier version's 2e: exact law of Y against the Gaussian formula with factor k, near the mean | ratio tends to 1 (k = 2: within 0.3% at \|I\| = 320 for δ = 1, about 6% for skewed pattern counts; k = 3: within 16% and narrowing; k = 4 only \|I\| = 16, 0.46 to 1.72; the run at 32 did not finish) |
 | `lab.cpp`, `feed.py` | the statement itself: local search on trees to about 1000 nodes with fewer than k leaves per node, k = 2..9, 12 (random, caterpillars, stars of stars, spiders, paths, subdivided) | 135 trees, a k-gracious labelling found and re-verified for all |
 | `lemma.py` | new 2e lemma: random search and hill climbing for the worst dist²/ε², k = 2..7, δ = 1, 2 | worst 1.83; the lemma allows 220 |
+| `cov.py` | tilt step: eigenvalues of the covariance on W, skewed pattern counts, |λ| up to 0.1/√5, k = 2..8, 27543 cases | smallest is about 0.49 q/k (needs q/(1400k)); largest about 3.2 q/k (needs at most 18 q/k) |
 
 I did not run the author's `check/large.py`. The programs check finite pieces and small k, far below the theorem's size; the general case rests on the written argument. Prior work: not looked at in this pass.
