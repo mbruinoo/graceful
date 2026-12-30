@@ -179,7 +179,7 @@ So some numbering of T\* has (C), 2 and 3. Fix it.
 **It runs.** `check_two.py`: steps 4 to 8 on random wanted counts not from trees, 300 of 300 for every k from 2 to 12; then whole labellings, recounted, on random trees with long paths (six each): all six finish at 100 nodes (k = 2), 250 to 500 (k = 5), 2000 (k = 10), 2200 (k = 11), 2400 (k = 12).
 Sampled, at sizes far below the theorem's.
 
-**What is left.** The c in Theorem D comes only from many-leaf trees whose leaves sit on few nodes (§8 step 1), and only matters for k above about 1600 with these constants. Whether k·ln k holds there is open; not tried.
+**What is left.** The c in Theorem D comes only from many-leaf trees whose leaves sit on few nodes (§8 step 1), and only matters for k above about 1800 with these constants. Whether k·ln k holds there is open; not tried.
 (For two neighbours numbered freely the Hall analogue is false: k = 3, patterns (0,0), (0,0), (1,2). That is why they are chosen together.)
 
 ## Check
