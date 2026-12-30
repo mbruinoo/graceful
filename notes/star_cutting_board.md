@@ -52,7 +52,7 @@ no row yet says how the state after follows from the state before. So the list h
 | three blocks, lengths touch an end | survives 15; **Fails** at 16, 2 trees (below) | `./state N3E 16` |
 | three blocks, at most K waiting joints, lengths touch an end | K = 1 fails at 9, K = 2 at 12, K = 3 at 15, each on a spider | `./state N3EK3 15` |
 | three blocks, waiting numbers in one block, lengths touch an end | Fails at 11 (legs 2, 2, 2, 2, 2) | `./state N3EW1 11` |
-| **three blocks, waiting numbers in at most two blocks** | **survives 16** (17: see below) | `./state N3W2 17` |
+| **three blocks, waiting numbers in at most two blocks** | **survives 17** (all 48,629 trees there) | `./state N3W2 17` |
 | S+ with three blocks, lengths touching an end | Fails at 12 | `./state N3EP 12` |
 
 * **A limit on the number of waiting joints cannot hold.** Cutting only at ends of longest paths leaves one waiting joint on each long leg of a spider until all legs are shortened. So the waiting numbers must be described as blocks.
