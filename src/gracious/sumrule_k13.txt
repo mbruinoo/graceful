@@ -1,0 +1,39 @@
+one node | (())+(()()()()()()()()()()) | fails [0] | sum [] | not the sum
+one node | (()())+(()()()()()()()()()) | fails [0] | sum [] | not the sum
+one node | (()()())+(()()()()()()()()) | fails [0] | sum [] | not the sum
+one node | (()()()())+(()()()()()()()) | fails [0] | sum [] | not the sum
+one node | (()()()()())+(()()()()()()) | fails [0] | sum [] | not the sum
+two nodes | () | (()()()()()()()()()()()) (other) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
+two nodes | () | ()+()+()+()+()+()+()+()+()+()+()+() (same) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
+two nodes | (()) | (()()()()()()()()()()) (same) | fails [0] | sum [] | not the sum
+two nodes | (()) | (()()()()()()()()()()) (other) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [] | not the sum
+two nodes | ()+() | ()+(()()()()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+() | (())+(()()()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+() | (()())+(()()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+() | (()()())+(()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+() | (()()()())+(()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+() | ()+()+()+()+()+()+()+()+()+()+() (same) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
+two nodes | (()()) | (()()()()()()()()()) (same) | fails [0] | sum [] | not the sum
+two nodes | (()()) | (()()()()()()()()()) (other) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [] | not the sum
+two nodes | ()+(()) | ()+(()()()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+(()) | ()+()+()+()+()+()+()+()+()+() (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+() | ()+()+()+()+()+()+()+()+()+() (same) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
+two nodes | (()()()) | (()()()()()()()()) (same) | fails [0] | sum [] | not the sum
+two nodes | (()()()) | (()()()()()()()()) (other) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [] | not the sum
+two nodes | ()+(()()) | ()+(()()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+() | ()+(()()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+() | ()+()+()+()+()+()+()+()+() (same) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
+two nodes | (()()()()) | (()()()()()()()) (same) | fails [0] | sum [] | not the sum
+two nodes | (()()()()) | (()()()()()()()) (other) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [] | not the sum
+two nodes | ()+(()()()) | ()+(()()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+(()()()) | ()+()+()+()+()+()+()+() (other) | fails [0] | sum [] | not the sum
+two nodes | (())+(()()) | ()+()+()+()+()+()+()+() (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+()+() | (())+(()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+()+() | ()+()+()+()+()+()+()+() (same) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
+two nodes | (()()()()()) | (()()()()()()) (same) | fails [0] | sum [] | not the sum
+two nodes | (()()()()()) | (()()()()()()) (other) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [] | not the sum
+two nodes | ()+(()()()()) | ()+(()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | (())+(()()()) | ()+()+()+()+()+()+() (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+()+()+() | ()+(()()()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+()+()+() | (()())+(()()()) (other) | fails [0] | sum [] | not the sum
+two nodes | ()+()+()+()+()+() | ()+()+()+()+()+()+() (same) | fails [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] | sum
