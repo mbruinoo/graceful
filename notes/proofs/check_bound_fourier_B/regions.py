@@ -1,6 +1,6 @@
 """Section 8 for k = 2, where the cell C is flat: the real integral over C, cut into M1, M2, M3 and the outside, at the theorems' own size
 (uneven patterns, wanted counts at the largest allowed distance D, tilt solved for). eta = (a, -a; b, -b), |eta|^2 = 2(a^2 + b^2).
-python3 regions.py fig   also draws figures/bound_B.png"""
+python3 regions.py fig   also draws figures/bound_fourier_B.png"""
 import sys, math
 import numpy as np
 PI = np.pi; ok = True
@@ -67,5 +67,5 @@ if 'fig' in sys.argv:
     for x, y, tx in ((0, -.004, 'M1'), (.0125, .0125, 'M2'), (-.031, -.002, 'M3'), (.04, .043, 'outside')): ax[1].text(x, y, tx, fontsize=14, ha='center', weight='bold')
     ax[1].set_title(f'2. Near the middle, {q} free nodes: the four regions.\nThe Gaussian lives in M1. The other three together give under 1%\nat the size of the theorem.', fontsize=11.5)
     for x in ax: x.set_xlabel('node part of η'); x.set_ylabel('edge part of η')
-    fig.tight_layout(); fig.savefig('../../../figures/bound_B.png')
+    fig.tight_layout(); fig.savefig('../../../figures/bound_fourier_B.png')
 sys.exit(not ok)
