@@ -6,7 +6,7 @@ stretches are made of the four deep branches d, g, i, j, alone or mixed with lob
 (or a colour count): **a bare node put in front of i or of j has no α-labelling.**
 
 **Reader B's check: passed** (details in §6). Computer-assisted through Statement D, ENDS11 and the small blocks of §2.
-**No status is set here.** First writer: [`BRICKS11.md`](../../src/cubic3/BRICKS11.md); referee A:
+**Status: Proved** (README 43.12). First writer: [`BRICKS11.md`](../../src/cubic3/BRICKS11.md); referee A:
 [`bricks11_A.md`](../../tools/meet/referee/bricks11_A.md) (stands with small repairs; all four are made here). Not
 covered: the lopsided junctions of §43.10 and the "ends need no heavy stretch" addendum of §43.8.
 
