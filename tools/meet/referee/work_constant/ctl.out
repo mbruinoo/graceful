@@ -1,0 +1,32 @@
+path 3 alike False negative wanted 
+path 3 noF True {'case': 'B', 'n': 40000, 'W': 2866, 'mu': 1670, 'P': 824, 'q': 9999, 'g': 1, 'Delta': 2} 
+path 3 noswap False leftover class sum/size 
+path 3 textlambda True {'case': 'B', 'n': 40000, 'W': 2866, 'mu': 1765, 'P': 828, 'q': 9999, 'g': 1, 'Delta': 2} 
+path 8 alike False negative wanted 
+path 8 noF True {'case': 'B', 'n': 40000, 'W': 4002, 'mu': 752, 'P': 303, 'q': 9999, 'g': 8, 'Delta': 2} 
+path 8 noswap False leftover class sum/size 
+path 8 textlambda True {'case': 'B', 'n': 40000, 'W': 4002, 'mu': 795, 'P': 293, 'q': 9999, 'g': 8, 'Delta': 2} 
+binary 3 alike False negative wanted 
+binary 3 noF False leftover class sum/size 
+binary 3 noswap True {'case': 'A', 'n': 40000, 'W': 3959, 'mu': 3906, 'P': 4252, 'q': 12767, 'g': 1, 'Delta': 3} 
+binary 3 textlambda True {'case': 'A', 'n': 40000, 'W': 3959, 'mu': 3947, 'P': 4255, 'q': 12767, 'g': 1, 'Delta': 3} 
+binary 8 alike False negative wanted 
+binary 8 noF False leftover class sum/size 
+binary 8 noswap True {'case': 'A', 'n': 40000, 'W': 4049, 'mu': 1473, 'P': 1592, 'q': 12767, 'g': 1, 'Delta': 3} 
+binary 8 textlambda True {'case': 'A', 'n': 40000, 'W': 4049, 'mu': 1523, 'P': 1594, 'q': 12767, 'g': 1, 'Delta': 3} 
+cat3 3 alike False negative wanted 
+cat3 3 noF False leftover class sum/size 
+cat3 3 noswap True {'case': 'A', 'n': 40000, 'W': 2559, 'mu': 4184, 'P': 4992, 'q': 15001, 'g': 1, 'Delta': 5} 
+cat3 3 textlambda True {'case': 'A', 'n': 40000, 'W': 2559, 'mu': 4214, 'P': 4995, 'q': 15001, 'g': 1, 'Delta': 5} 
+cat3 8 alike False negative wanted 
+cat3 8 noF True {'case': 'A', 'n': 40000, 'W': 2615, 'mu': 1576, 'P': 1869, 'q': 15001, 'g': 2, 'Delta': 5} 
+cat3 8 noswap True {'case': 'A', 'n': 40000, 'W': 2615, 'mu': 1576, 'P': 1869, 'q': 15001, 'g': 2, 'Delta': 5} 
+cat3 8 textlambda True {'case': 'A', 'n': 40000, 'W': 2615, 'mu': 1609, 'P': 1866, 'q': 15001, 'g': 2, 'Delta': 5} 
+evenlegs 3 alike False negative wanted 
+evenlegs 3 noF True {'case': 'B', 'n': 40013, 'W': 2321, 'mu': 1710, 'P': 710, 'q': 8574, 'g': 1, 'Delta': 3} 
+evenlegs 3 noswap False leftover class sum/size 
+evenlegs 3 textlambda True {'case': 'B', 'n': 40013, 'W': 2321, 'mu': 1758, 'P': 713, 'q': 8574, 'g': 1, 'Delta': 3} 
+evenlegs 8 alike False negative wanted 
+evenlegs 8 noF False assert ('admissible move counts', 0, 8) 
+evenlegs 8 noswap False leftover class sum/size 
+evenlegs 8 textlambda True {'case': 'B', 'n': 40013, 'W': 3377, 'mu': 775, 'P': 260, 'q': 8574, 'g': 1, 'Delta': 3} 

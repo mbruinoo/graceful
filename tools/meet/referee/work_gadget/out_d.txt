@@ -1,0 +1,17 @@
+2x2x2x2x2 diff PROOF fail 0/60  tau!=0:59 s0!=0:0
+2x2x2x2x2 diff badsplit fail 60/60 {'odd length left': 60} 
+2x2x2x2x2 diff no_minus_e fail 0/60  
+2x2x2x2x2 diff no_last fail 59/60 {'tau != 0': 59} 
+2x2x2x2x2 sums PROOF fail 0/60  tau!=0:57 s0!=0:0
+2x2x2x2x2 sums badsplit fail 60/60 {'odd length left': 60} 
+2x2x2x2x2 sums no_minus_e fail 0/60  
+2x2x2x2x2 sums no_last fail 60/60 {'tau != 0': 60} 
+2x2x2x2x2x2x2 diff PROOF fail 0/15  tau!=0:14 s0!=0:0
+2x2x2x2x2x2x2 diff badsplit fail 15/15 {'odd length left': 15} 
+2x2x2x2x2x2x2 diff no_minus_e fail 0/15  
+2x2x2x2x2x2x2 diff no_last fail 15/15 {'tau != 0': 15} 
+2x2x2x2x2x2x2 sums PROOF fail 0/15  tau!=0:15 s0!=0:0
+2x2x2x2x2x2x2 sums badsplit fail 15/15 {'odd length left': 15} 
+2x2x2x2x2x2x2 sums no_minus_e fail 0/15  
+2x2x2x2x2x2x2 sums no_last fail 15/15 {'tau != 0': 15} 
+{('PROOF', 'runs'): 150, ('PROOF', 'fail'): 0, ('badsplit', 'runs'): 150, ('badsplit', 'fail'): 150, ('no_minus_e', 'runs'): 150, ('no_minus_e', 'fail'): 0, ('no_last', 'runs'): 150, ('no_last', 'fail'): 149}

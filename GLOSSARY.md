@@ -1671,6 +1671,14 @@ In the picture the first cut is the red star (nodes 8, 6, 7) and its joint is no
 
 ![end stars and joints on a 16-node tree](figures/stardebt_slice.png)
 
+## Cordial
+
+Number the nodes, counting mod k, and give each edge the *sum* of its two ends. The tree is cordial for this k if the node numbers are spread evenly (no number is used two or more times oftener than another) and the edge sums are too. Any abelian group can take the place of "mod k" (Cahit 1987 for k = 2; Hovey 1991).
+
+In replies: "all but finitely many trees are cordial, for each way of counting" ([README 46.0](README.md)).
+
+![inner nodes on 0, the leaves do the rest](figures/inner_zero.png)
+
 ## k-gracious
 
 A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).

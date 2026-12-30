@@ -7117,6 +7117,20 @@ distance 1). **Observation**: a node joined to the centres of two stars, any siz
 at most 3, up to 117 nodes (`src/enddist/twostars.cpp`; an independent complete search agrees to 17 nodes). From 29
 nodes on the worst distance is 0, 1, 2, 3 as n leaves 1, 2, 3, 0 on division by 4.
 
+### 44.1 Three long legs on any tree with a 0
+
+**Theorem (Proved; 30 Dec 2026).** Let a < b and b + 6 ≤ c ≤ 2a − 5. Let H be any tree with a graceful labelling that gives the node w the number 0. Hang three legs of a, b and c nodes at w. The new tree is graceful.
+
+**Corollaries (Proved).** A spider with six legs is graceful if its legs split into two such triples (smallest: legs 12, 13, 19 twice, 89 nodes). A smallest tree that is not graceful is never such an H with three such legs hung at w.
+
+![legs of 12, 13 and 19 nodes](figures/three_legs_B.png)
+
+* **Method:** the three legs with their centre get an α-labelling with the centre on 0, by Kotzig's stacking (1973): cut two of the legs once, stack the six pieces, and five numbers have to fit. The joining is Lemma 2.1 of Huang, Kotzig and Rosa 1982. By hand throughout; nothing is machine-only.
+* **With an outside theorem:** Panpa, Imnang and Wasuanankul 2025 (Theorem 3.2: every spider with three legs has a graceful labelling with the centre on 0; known to us from our notes) lets the other three legs of the spider be arbitrary, for example 1, 1, 1, 12, 13, 19 (48 nodes). They settle all spiders with at most five legs.
+  Related: Dumitru and Nacu, [arXiv 2607.12597](https://arxiv.org/abs/2607.12597), Proposition 3.8 (six legs follow if every five-leg spider has a graceful labelling with the centre on 0).
+* **Limits:** three legs of 4 nodes have no α-labelling with the centre on 0, so nearly equal legs need something else.
+* **Proof:** [`three_legs_B_30dec.md`](notes/proofs/three_legs_B_30dec.md) (reader B; `sh notes/proofs/check_three_legs_B/run.sh`, 15 s: all 457,310 triples with a ≤ 150); first writer [`FEWLEAVES.md`](src/largetrees/FEWLEAVES.md); referee [`fewleaves_A.md`](tools/meet/referee/fewleaves_A.md).
+
 ## 45. Every tree is graceful modulo 6 and modulo 7
 
 ![a tree with a piece cut off and put back, and its linear diagram](figures/gracious6_B.png)
@@ -7149,6 +7163,32 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
   referees [section 8](tools/meet/referee/bound_sec8.md), [section 9](tools/meet/referee/bound_sec9new.md), [the final text](tools/meet/referee/bound_short.md).
 * **Related work:** as listed below. For k much larger than the largest degree, Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280), section 6) say that their methods confirm Hovey's conjecture (sums mod k), without a written proof.
 * **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about m / ln m, and that only when the leaves at a node are bounded.
+
+### 46.0 All large trees, with no condition
+
+**Theorem (Proved; 30 Dec 2026).** For every finite abelian group A with k elements there is a size, of the order k³ ln k, from which on **every** tree is A-cordial; for A = Z_k it is also k-gracious. For k = 8 the size is 5.5·10⁷ edges.
+
+**Corollary (Proved).** For every abelian group A, all but finitely many trees are A-cordial. This is Conjecture 6.3 of [Erickson and others 2022](https://arxiv.org/abs/2211.10044), who proved it for Z₂×Z₂ (exactly the paths of 4 and 5 nodes fail).
+
+![inner nodes on 0](figures/inner_zero.png)
+
+* **Method:** by the theorem above, a huge tree is good unless a fixed share of its edges are leaves at one node. Then k of these leaves at a time can be taken off (the standard reduction: Hovey 1991) and the rest is again a tree that is not good. After about ln m such rounds little is left, so the tree has very few inner nodes; and then 0 on every inner node works (the picture).
+* **Proof:** [`alltrees_B_30dec.md`](notes/proofs/alltrees_B_30dec.md) (reader B; `sh notes/proofs/check_alltrees_B/run.sh`), resting on [`short_B_30dec.md`](notes/proofs/short_B_30dec.md); first writer [`ALLTREES.md`](src/alltrees/ALLTREES.md); referees [`alltrees_A.md`](tools/meet/referee/alltrees_A.md) and, for both files the result rests on, [`cordial_deciding.md`](tools/meet/referee/cordial_deciding.md).
+* **Related work:** [Cichacz, Krupińska and Woźniak 2025](https://arxiv.org/abs/2507.15083) write that the conjecture is not true for general trees; their trees have exactly |A| nodes, so for each A there are finitely many, and there is no conflict (section 0 of the proof). Hovey's conjecture (Z_k, no exceptions at all) is known for k ≤ 7 and stays a finite check for each larger k.
+* **What it does not reach:** the size of the tree is far above k; graceful labellings need k above it.
+
+### 46.1 With a limit on the edges at each node: a fixed number of uses
+
+**Theorem (Proved; 30 Dec 2026).** For every Δ there is a number C such that, for every k ≥ 2, every tree with at most Δ edges at each node and at least C·k nodes is k-gracious, and A-cordial for every abelian group A with k elements.
+More: any evenly spread counts of the numbers and of the differences (or sums) can be prescribed, as long as one necessary condition on their sums holds (section 0 of the proof).
+
+![copies of one small piece that balance each other](figures/balanced_copies.png)
+
+* **Method:** cut the tree into small pieces; a fixed list of shapes, so nearly all pieces have many copies. Copies of one shape are numbered together so that they balance exactly (the picture; M. Hall 1952). The few nodes left are numbered one at a time, and the finish is as in the theorem above.
+  Where leaves are few, five nodes in a row serve: changing the number of the middle one changes two lengths and nothing else. No probability, no computation. C is astronomically large; test runs worked at about 600.
+* **Proof:** [`constant_B_30dec.md`](notes/proofs/constant_B_30dec.md) (reader B; check in `notes/proofs/check_constant_B/`, 176 whole trees over 16 groups); first writer [`CONSTANT.md`](src/gracious/CONSTANT.md); referees [`constant_A.md`](tools/meet/referee/constant_A.md) and, for the new section 4, [`gadget.md`](tools/meet/referee/gadget.md).
+* **Related work:** for sums mod k, bounded degree and large k, Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280), section 6) say that their methods give this, without a written proof. [Search record](notes/lit_constant_30dec.md).
+* **What it does not reach:** the conjecture uses every number once; here each is used at least C times.
 
 **The earlier, larger sizes of the same day**, by a local limit theorem, are kept below.
 
