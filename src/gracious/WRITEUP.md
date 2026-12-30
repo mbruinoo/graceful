@@ -15,6 +15,7 @@ One program, unrefereed.
 | 6 | 30, 30 | 347, 244 (108) | 340 edges |
 | 6 | 36, 30 | 557, 438 (252) | 400 edges |
 | 6 | 36, 36 | 387, 268 (108) | 400 edges |
+| 6 | 30, 36 | 559, 456 (256) | 400 edges |
 
 Run: `g++ -O3 -shared -fPIC -o search.so search.cpp && python3 close3.py 6 30 30 200` (about 6 minutes).
 
