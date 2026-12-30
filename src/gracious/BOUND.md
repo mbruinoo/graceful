@@ -9,6 +9,8 @@
 | 9 | 4.0·10⁹ | 6.6·10²⁷ |
 | 11 | 6.3·10⁹ | 1.5·10²⁸ |
 
+**Trees with many leaves (§8, first version, unrefereed):** with no Fourier step, max(7·10⁴ k ln(32k²), 180 c k ln(8k²)) edges suffice when at least 1/9 of the nodes are leaves, at most c at any one node; and any k leaves can be added to a k-gracious tree at nodes of one colour whose numbers add to 0 mod k.
+
 Still far beyond any exhaustive check. The corollary of [step B](../../notes/proofs/step_B_30dec.md) holds with the new number: a smallest tree that is not k-gracious has fewer than 10⁷k² ln(16k) edges.
 The proof is step B's, with four steps replaced (below). Its sections 1, 3, 4 and the frame of sections 7 and 8 are used unchanged and not repeated.
 
@@ -111,10 +113,39 @@ Version for sums (step B, section 9): the same changes should carry over; **not 
 The correction is about c·k²/q with c near 0.15 to 0.2, and from q = k² on it matches exp(E R₄ − E T²/2), the two averages computed exactly (E R₄ = E Σ(m₄ − 3m₂²)/24), to 0.01. So the counts look Gaussian (to about 10%) from q ≈ 2k²: **k² is the true size for the Gaussian shape, and the proof now has that order up to the logarithm.**
 The lost factor is in the constant: about 2k² measured against 5·10⁵ k² ln(16k) proved.
 
-## 8. Own lead (expectation only)
-The probability stays well above 0 where the shape is no longer Gaussian (q = k ln k). The theorem needs only "positive". To get below k² one would have to keep the factor exp(E R₄ − E T²/2) instead of asking it to be near 1
-(exponential moments of T), or give up the point probability and finish by exchanges (the absorbing method). Neither was tried.
+## 8. Trees with many leaves need no Fourier step: k·ln k for these (own lead)
+**Status of this section: first version, unrefereed.** Hall's theorem (M. Hall, *A combinatorial problem on abelian groups*, Proc. AMS 3 (1952) 584–587): if c₁, …, c_k ∈ Z_k add to 0, there are orderings y_i and l_i of Z_k with y_i − l_i = c_i.
+Erdős–Ginzburg–Ziv (1961): any 2k − 1 residues contain k that add to 0.
+
+**Theorem A (adding k leaves anywhere).** Let x be a k-gracious labelling of T, and p₁, …, p_k nodes of one colour, repeats allowed, with **Σ x(p_i) ≡ 0**. Then T with a new leaf at each p_i is k-gracious.
+*Proof.* The leaves get y_i and their edges have length y_i − x(p_i), or x(p_i) − y_i, by the colour. Hall's theorem (with c_i = x(p_i), or −x(p_i)) makes the y_i and the lengths each all of Z_k once, so every count rises by 1, as the wanted counts do. ∎
+(The k leaves at one node of step B's corollary are the case p_i all equal. Not found in what we searched, one web search; not a literature review.)
+
+**Theorem B.** Let k ≥ 2 and let T have at least (m + 1)/9 leaves, at most c < k of them at any node, and
+**m ≥ max(7·10⁴ k ln(32k²), 180 c k ln(8k²))**. Then T is k-gracious.
+With c bounded this is of order k ln k; in the worst case c = k − 1 of order k² ln k. For k = 8 and 11 the first term is 4.3·10⁶ and 6.4·10⁶.
+
+*Proof.* n = m + 1; I = the leaves of the commoner colour, q ≥ n/18; colour so that I is top; R the rest, numbered uniformly at random; z_u = the number on the neighbour of u ∈ I. Let N_y, M_l be how many more nodes numbered y and edges of length l
+are wanted (wanted counts less those in R). Both add to q. We need a bijection from I to pairs (y_u, l_u) with y_u − l_u = z_u using each y N_y times and each l M_l times.
+1. *Patterns.* n_z = #{u : z_u = z} is a sum over parents of independent terms of size ≤ c, with mean q/k and variance ≤ cq/k. Bernstein: P(n_z < q/(2k)) ≤ e^{−q/(10ck)}. Since q ≥ 10ck ln(8k²), all z have n_z ≥ q/(2k) with failure ≤ 1/(8k).
+2. *Wanted counts nearly flat.* Each of N_y, M_l is within 1 of q/k in mean, and is a binomial away from its mean. With L = ln(32k²), Δ = √(3nL/k), Chernoff gives all 2k within Δ + 1 of q/k with failure ≤ 1/(8k).
+3. *Sum condition* (C): Σ_I z_u + Σ_l l·M_l − Σ_y y·N_y ≡ 0. It is step B's (C), of probability ≥ 1/k. So some numbering of R has 1, 2 and (C).
+4. *Take off the flat part.* s = the least of all N_y, M_l (≥ 0), a_y = N_y − s, b_l = M_l − s, all at most β ≤ 2Δ + 2, and Σa = Σb = d = q − ks.
+5. *The excess.* Match the multiset {y, a_y times} with {l, b_l times} at random. The number X_z of pairs with y − l = z has mean Σ_y a_y b_{y−z}/d ≤ β, and by Chatterjee's inequality for random matchings (*Probab. Theory Related Fields* 138 (2007), Prop. 1.1),
+ P(X_z ≥ E X_z + t) ≤ 2 exp(−t²/(4E X_z + 2t)). With t = β + 6 ln(4k) the union over z is at most 1/2. So some matching has all X_z ≤ 2β + 6 ln(4k), which is ≤ q/(2k) ≤ n_z when n/k ≥ 7·10⁴ L. Give each pair (y, l) its own free node of pattern y − l.
+6. *The rest* is ks free nodes. Their z add to Σ_I z − Σ(y − l) over the pairs = Σ_I z − Σ y N_y + Σ l M_l ≡ 0 (the s's cancel). By Erdős–Ginzburg–Ziv split them into s blocks of k, each adding to 0 (the last block is what remains). Hall's theorem finishes each block,
+ using every y once and every l once. So each y is used N_y times and each l M_l times. ∎
+
+**It runs.** `check_hall.py` carries out these steps and recounts the whole tree. Ten random trees each, at least half the nodes leaves: all ten finish at 48 nodes (k = 3), 80 (k = 5), 704 (k = 11), 3968 (k = 31). (Sampled; the program redraws R up to 200 times.)
+
+## 9. Where it stops: free nodes with two neighbours
+For a tree with few leaves a free node has two neighbours, numbered z₁, z₂, and gives lengths y − z₁, y − z₂. The wanted analogue of Hall's theorem (y each once, the 2k lengths each value twice, when Σ(z₁ + z₂) ≡ 0) **fails**:
+k = 3, patterns (0,0), (0,0), (1,2). Among random groups it fails less often as k grows (26 of 20,000 at k = 11; exhaustive k ≤ 5, sampled above), so a choice of groups might do.
+If all nodes of a group have the same difference h = z₁ − z₂, Hall applies (y − z₁ all of Z_k once, hence y − z₂ too); but then each of the k classes h leaves up to 2k − 2 nodes over, about 2k² in all, and these have to be placed by exchanges.
+**This is the first step that resists**: a Hall-type statement for mixed differences, or exchanges that absorb about 2k² leftover nodes. Not attempted. (Expectation only: with exchanges, again about k² or k³ free nodes rather than k ln k.)
+The other route, exponential moments of T in §5: the mean of Re e^{iT+R} is itself about e^{−ck²/q}, so bounds by absolute values lose it; it would need a full cumulant expansion. Not attempted.
 
 ## Check
 `python3 check_bound.py` (numpy, seconds) prints ALL PASSED: the lemma of §4 by hill-climbing (largest |η|²/(kΔ) found 0.16, allowed 4; control without the slopes of H: above 10⁴); the δ = 1 inequality of §3 on 3000 instances;
 the two averages against sampling; q ≥ n/18 on 1500 trees; the constants (control: 10⁵ in place of 10⁷ fails).
+`python3 check_hall.py` (about a minute) runs §8 and prints the counterexample of §9 as its control.
