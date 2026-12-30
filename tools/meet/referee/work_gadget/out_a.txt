@@ -1,0 +1,41 @@
+2 diff PROOF fail 0/200  tau!=0:97 s0!=0:0
+2 diff badsplit fail 0/200  
+2 diff no_minus_e fail 0/200  
+2 diff no_last fail 94/200 {'tau != 0': 94} 
+2 sums PROOF fail 0/200  tau!=0:100 s0!=0:0
+2 sums badsplit fail 0/200  
+2 sums no_minus_e fail 0/200  
+2 sums no_last fail 100/200 {'tau != 0': 100} 
+2x2 diff PROOF fail 0/200  tau!=0:151 s0!=0:0
+2x2 diff badsplit fail 99/200 {'odd length left': 99} 
+2x2 diff no_minus_e fail 0/200  
+2x2 diff no_last fail 144/200 {'tau != 0': 144} 
+2x2 sums PROOF fail 0/200  tau!=0:146 s0!=0:0
+2x2 sums badsplit fail 94/200 {'odd length left': 94} 
+2x2 sums no_minus_e fail 0/200  
+2x2 sums no_last fail 144/200 {'tau != 0': 144} 
+2x2x2 diff PROOF fail 0/200  tau!=0:184 s0!=0:0
+2x2x2 diff badsplit fail 191/200 {'odd length left': 191} 
+2x2x2 diff no_minus_e fail 0/200  
+2x2x2 diff no_last fail 173/200 {'tau != 0': 173} 
+2x2x2 sums PROOF fail 0/200  tau!=0:172 s0!=0:0
+2x2x2 sums badsplit fail 192/200 {'odd length left': 192} 
+2x2x2 sums no_minus_e fail 0/200  
+2x2x2 sums no_last fail 169/200 {'tau != 0': 169} 
+2x4 diff PROOF fail 0/200  tau!=0:143 s0!=0:107
+2x4 diff badsplit fail 191/200 {'odd length left': 191} 
+2x4 diff no_minus_e fail 0/200  
+2x4 diff no_last fail 141/200 {'tau != 0': 141} 
+2x4 sums PROOF fail 0/200  tau!=0:152 s0!=0:106
+2x4 sums badsplit fail 194/200 {'odd length left': 194} 
+2x4 sums no_minus_e fail 0/200  
+2x4 sums no_last fail 147/200 {'tau != 0': 147} 
+4x4 diff PROOF fail 0/200  tau!=0:146 s0!=0:150
+4x4 diff badsplit fail 200/200 {'odd length left': 200} 
+4x4 diff no_minus_e fail 0/200  
+4x4 diff no_last fail 152/200 {'tau != 0': 152} 
+4x4 sums PROOF fail 0/200  tau!=0:149 s0!=0:152
+4x4 sums badsplit fail 200/200 {'odd length left': 200} 
+4x4 sums no_minus_e fail 0/200  
+4x4 sums no_last fail 152/200 {'tau != 0': 152} 
+{('PROOF', 'runs'): 2000, ('PROOF', 'fail'): 0, ('badsplit', 'runs'): 2000, ('badsplit', 'fail'): 1361, ('no_minus_e', 'runs'): 2000, ('no_minus_e', 'fail'): 0, ('no_last', 'runs'): 2000, ('no_last', 'fail'): 1416}
