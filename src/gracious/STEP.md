@@ -2,6 +2,8 @@
 
 **Status: written argument. The acting helm read the first version (gracious only) and found no gap; the group version and the written-out step 2e are unread. No two referees: not Proved.** 30 Dec 2026.
 
+![random numbers on a 21-node tree, then five separate nodes changed](../../figures/clock_step.png)
+
 ## Result
 Let A be a finite abelian group, k = |A|. Put a value from A on every node of a tree and give each edge a value by one of two rules:
 
