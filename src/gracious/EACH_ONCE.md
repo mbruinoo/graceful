@@ -68,7 +68,26 @@ The number of nodes of T whose number must change to reach a labelling with a le
 
 The worst case keeps growing, so **no chain of bounded length works from an arbitrary labelling**, and no candidate reached the test on 50 and 100 nodes. What a chain would need is a rule for choosing the starting labelling; none is proposed here.
 
-**Not tried:** at prime n + 1 the leaf step is a polynomial condition over a finite field, the setting of Kézdy's polynomial method for ρ-labellings.
+## 5. Signs: does a signed count settle prime n? (acting helm, 30 Dec 2026)
+
+Expected, written first: a few zeros by accident at small n, none by symmetry.
+
+Let n be prime, with 0 on one node. Give each labelling mod n the sign (order of its node numbers) × (order of its lengths), +1 or −1, and add them up. By the polynomial method (Alon; Kézdy uses it for ρ-labellings) this sum mod n is, up to
+sign, one coefficient of ∏(differences of numbers)·∏(differences of lengths): the degree (n − 1)² fits n − 1 variables of degree n − 1 with nothing to spare. **A sum that is not 0 proves that the tree has a labelling.**
+A symmetry of the tree never makes two labellings cancel: it moves nodes and edges by the same permutation, so the two signs change together.
+
+![four labellings that cancel](../../figures/signed_count.png)
+
+| n | trees | sum 0 | sum 0 mod n | 1/n of the trees |
+|---|---|---|---|---|
+| 5 | 3 | 0 | 0 | 0.6 |
+| 7 | 11 | 1 | 1 | 1.6 |
+| 11 | 235 | 5 | 22 | 21 |
+| 13 | 1,301 | 10 | 105 | 100 |
+
+"The sum is never 0" **Fails**: the smallest prime case is the spider with legs of 3, 2, 1 nodes (n = 7). The zeros are about as frequent as for random numbers mod n, so there is no hidden rule here and no proof for all trees. Adding up the sums over all places
+for a new leaf does not help either: that total is 0 already for the path of 4 nodes (2 − 2 + 1 − 1). Closed.
+Programs: `src/gracious/signed/` (`signed.cpp`; `plain.py`, by permutations; at n = 7 both give 0 for the spider).
 
 ## Rebuild
 

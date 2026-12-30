@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 22:56 UTC: Each number once ([`EACH_ONCE.md`](../src/gracious/EACH_ONCE.md)): no leaf step by short chains; three "impossible" cases, hand arguments checked by me, no referee needed (side results). The polynomial lead tested by me (section 5): the signed count is 0 mod n for 105 of 1,301 trees at n = 13, about 1 in n. Closed. Nothing running.
 * 30 Dec, 22:32 UTC: **Proved: a smallest tree that fails has O(k ln k) nodes, for every group** (README 46.3, [proof](proofs/klnk_B_30dec.md)); A and B passed, proof read in full by me, its check run by reader B and the deputy, not by me.
 * 30 Dec, 22:32 UTC: Literature on the rung from mod 2 to mod 4 ([`lit_ladder`](lit_ladder_30dec.md)): not found. One new unit, the hunt for an induction at k = n, where each number is used once and lengths count mod n ([brief](briefs/2026-12-30_each_once.md)).
 * 30 Dec, 22:14 UTC: The paper draft with the short section 4 read by me; the gadget's bookkeeping (Θ and τ, sums and differences) recomputed by hand and right. README 46.0 says k² ln k for all groups again. The draft is ready for the author.
