@@ -13,12 +13,13 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 ## Facts
 | fact | range | rule | from |
 |---|---|---|---|
-| some order works for every tree | to 15 nodes; 31 of 34 awkward trees of 21 to 60 nodes, 3 timed out | S | star slicing |
+| some order works for every tree | to 16 nodes; 31 of 34 awkward trees of 21 to 60 nodes, 3 timed out | S | star slicing |
 | some order works for every tree | to 13 nodes | S+ | rulebook, own program |
 | every order works | Fails at 11 nodes (1 tree of 235) | S | star slicing |
 | always cut most leaves / fewest leaves / joint of least degree | Fails at 11 / 14 / 14 | S | star slicing |
 | always cut at the joint of most degree, best tie | no failure to 13 | S | star slicing |
-| some order works with +1 | to 15 nodes | S | star slicing |
+| some order works with +1 | to 15 nodes; **Fails** at 16 (1 tree of 19,320; second program agrees) | S | star slicing |
+| some order works, and length 1 or the longest length stays | to 16 nodes | S | star slicing |
 | some order works with +1 | 1 tree at 12 and 4 at 13 with no solution found; under check | S+ | rulebook |
 | longest lengths first, no backtracking, best order | builds 160 of 235, 356 of 551, 857 of 1,301 at 11, 12, 13 | S+ | rulebook |
 | the numbers and lengths so far do not decide the next move | pair at 10 nodes, fixed order | S+ | rulebook |
