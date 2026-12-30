@@ -186,10 +186,11 @@ here the player picks the best start for each tree. Observation.
   With the plain depth-3 note, allowing any number does not help.
 * The double spider that beat depth 2 in the general game at 18 nodes is finished here.
 * Second program ([`disc_check.py`](../src/rulebook/disc_check.py)): agrees on plain depth 2 (all of 23 trees at 8 nodes, 2 of 47 lost at 9), plain depth
-  3 (10 nodes none, 11 nodes 1 of 235), and stem + name at 11. Larger sizes are one program.
+  3 (10 nodes none, 11 nodes 1 of 235), and stem + name at 11. Larger sizes: see the independent check below.
 
 **Checked by the star-slicing session** ([`disc2.cpp`](../src/stardebt/disc2.cpp), from this section's words; `disc.cpp` not read). Matches: plain depth 2 loses 2 of 47 at 9 (none at 8);
 plain depth 3 loses 1 of 235 at 11 (none at 10); stem + name at **both** depths loses nothing through **19** (all 317,955 trees there), so the sizes above are no longer one program;
 whole tree in view through 18. So "Larger sizes are one program" is out of date. The half-finished-node counts were not checked.
 Rules the words leave open, and what was guessed (the matches support the guesses): (1) a node is chosen, then its children's notes are shown, and one of its children must be placed at once;
 (2) every branch mentioned carries size, stem length and name (path / star on a stem / caterpillar by spine end / other), and depth is counted from where the stem ends; (3) the start node is chosen per tree with the whole tree in view and gets number 0; the 3-run limit is checked after every edge.
+**Helm, after reading `disc.cpp`:** all three guesses are the rule. The start on 0 loses nothing: the first edge placed is the longest, so it joins 0 and n - 1 and has the start at one end; flip if it is n - 1. The whole tree is seen only to choose the start; from then on the player knows the note of the start node, not the tree.
