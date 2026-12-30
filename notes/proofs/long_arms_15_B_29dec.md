@@ -6,6 +6,7 @@ stretches. The tree has an [α-labelling](../../GLOSSARY.md#alpha-labelling), so
 many times the big branch outweighs S**. Method: the joining rule of Kotzig (1973, Lemma 5) as used on page eight,
 which only ever asks how much of a branch's length is missed, and one new order that puts S inside the other branch.
 
+**Status: Proved** (computer-assisted; README §43.10; set by the helm, 30 Dec 2026).
 **Reader B's check:** passed (§6). Computer-assisted through Statement D only. Referee A:
 [stands](../../tools/meet/referee/long_arms_15_A.md). First writer: [`LONG_ARMS_15.md`](../../src/lobster/LONG_ARMS_15.md)
 §§1-3; its §4 is a lead and is not covered here.
