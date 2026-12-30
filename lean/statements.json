@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Statements",
+  "solution_module": "StatementsProof",
+  "theorem_names": [
+    "GT.theoremJ",
+    "GT.rosa3",
+    "Lobster4.theorem_43_6_trees",
+    "Lobster4.question_6_2",
+    "Lobster4.reps_different",
+    "Lobster4.Nine.theorem_nine_trees",
+    "Lobster4.Nine.question_6_2_nine",
+    "Lobster4.Nine.reps_different",
+    "ThreeSteps.theorem_43_7_trees",
+    "ThreeSteps.question_6_2",
+    "ThreeSteps.reps_different",
+    "ThreeSteps.reps_are_exceptions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

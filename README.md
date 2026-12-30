@@ -6832,6 +6832,17 @@ is not one of the 5 listed trees; from 13 nodes on the parity property is the on
 are in the class, have no α-labelling and are all different. The one-node tree has no two leaves and is outside the Lean
 class. It uses `native_decide`, so it trusts the Lean compiler as well as the kernel.
 
+**Both spine ends on chosen places, for the four deepest branches (Proved, computer-assisted; 30 Dec 2026).** Take a spine that carries at every node one of these: a leg of 3 nodes (d), or a node with two arms of 1 and 2 nodes (g),
+of 2 and 2 nodes (i), or of 2 nodes and of a node with two leaves (j), with at least 22 nodes in all. Then there is an α-labelling with the first spine node on place p of its side and the last on place q of its side, whenever both places exist,
+the smaller of p, q is at most 4, the larger is at least 5 if the smaller is 0, and p ≠ q if the two ends are on one side; and the same counted from the tops. No exceptions. This is the statement on which
+43.8 to 43.10 rest for lobsters (43.4, Statement D), for a first class that goes 3 steps deep; carrying 43.8 to 43.10 over to it is not done.
+
+![the four branches and one labelling](figures/ends11.png)
+
+Method: Kotzig's joining rule, with blocks taken from both ends of the spine. By hand: the reduction and why the search covers every length. By machine, two separate programs each: the closure of the search for all 65 pairs of places, and
+2,956,846 labellings of the trees with 22 to 43 nodes. Proof: [`ends11_B_30dec.md`](notes/proofs/ends11_B_30dec.md); referee [`ends11_A.md`](tools/meet/referee/ends11_A.md), who found and mended a gap in the first version
+([`ENDS11.md`](src/cubic3/ENDS11.md)).
+
 ### 43.8 Spines that branch any number of times: one heavy stretch at each junction
 
 **Theorem (Proved, computer-assisted; 29 Dec 2026).** Take a tree with at most 3 edges per node whose spine may itself branch,
