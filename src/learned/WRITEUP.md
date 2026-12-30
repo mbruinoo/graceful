@@ -121,7 +121,7 @@ and was not run.
 * What it grows: bushy balanced trees, degree at most 4 or 5, many branch nodes, few long paths, short. At 14: 3.4 branch nodes and
   diameter 6.5, against 2.8 and 8.2 for random trees; the same leaning at 18 and 25.
 * Every tree of 14 and 18 is winnable, so these are failures of the player. Against the exact solver the setter scores nothing:
-  200 of 200 of its trees at 14 and 200 of 200 at 18 can be finished (`versus_exact.py`). 40 of its 25-node trees were handed to the exact solver
+  200 of 200 of its trees at 14 and 200 of 200 at 18 and 30 of 30 at 19 can be finished (`versus_exact.py`). 40 of its 25-node trees were handed to the exact solver
   (opponent limited to splits seen in those 40, a weaker test): all 40 win.
 * One round of co-training (player learns from the setter's trees, then a new setter): the old setter's trees fall from 100 to 81
   failures at 14; the new setter finds the same kind of tree. Random trees got worse (62 to 72), so nothing was gained overall.
