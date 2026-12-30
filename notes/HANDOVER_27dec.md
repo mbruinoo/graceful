@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 457), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 460), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -61,3 +61,5 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 30 Dec 01:22 UTC: star-slicing unit launched by the helm's order (brief 2026-12-30_star_slicing, row 448 by the helm). Tell the helm at the first NO.
 * 30 Dec 01:57 UTC: by the helm's order launched the payback-pieces unit (brief modular_payback) and the Grannell transcription (brief transcribe_gracious).
 * 30 Dec 02:10 UTC: rulebook unit launched by the helm's order. Running: star slicing, payback pieces, rulebook, reader B on sixteen, 2000 transcription (done 02:05). No further launches until one of them ends.
+* 30 Dec 02:26 UTC (helm): second rounds sent by the helm to payback and rulebook units; both slots taken; launch nothing new. On each report rerun the main command; keep first-round rows, add new ones.
+* 30 Dec 02:32 UTC (helm): one board, notes/star_cutting_board.md. Rulebook alone compiles rules; payback adds zero-debt cuts; star slicing writes SLICE2.md, reports, then only checks: wake it (session_01MUVKBFrvKo2baZ8A4F79NZ) when the board has entries to check.
