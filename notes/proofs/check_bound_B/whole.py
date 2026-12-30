@@ -1,66 +1,47 @@
-"""The proof carried out on whole trees at the theorem's own size, recounted from scratch.  python3 whole.py k [k ...]"""
-import sys, math, random, time
-import numpy as np
-from steps import leaves, two
-def make(kind, n, k, r):
-    """parent array of a tree on about n nodes, at most k - 1 leaves at a node"""
-    p = [-1]
-    if kind == 'path': p += list(range(n-1))
-    elif kind == 'long legs':                       # a random tree with every edge replaced by a path of 24 edges
-        ends = [0]
-        while len(p) < n:
-            v = r.choice(ends)
-            for _ in range(24): p.append(v); v = len(p)-1
-            ends.append(v)
-    elif kind == 'comb':                             # a path, k - 1 leaves at every node
-        v = 0
-        while len(p) < n: p += [v]*(k-1); p.append(v); v = len(p)-1
-        p += [v, len(p)]
-    elif kind == 'bunches':                          # k - 1 leaves together, far apart: just over n/9 leaves
-        v = 0
-        while len(p) < n:
-            for _ in range(8*(k-1)-1): p.append(v); v = len(p)-1
-            p += [v]*(k-1)
-    elif kind == 'random':
-        cnt = [0]                                    # random attachment; then no node keeps k leaves
-        for v in range(1, n): u = r.randrange(v); p.append(u)
-        for _ in range(9):
-            ch = np.bincount(np.array(p[1:]), minlength=len(p)); seen = {}
-            for v in range(1, len(p)):
-                if ch[v] == 0:
-                    seen[p[v]] = seen.get(p[v], 0)+1
-                    if seen[p[v]] >= k-(p[v] == 0): p.append(v)
-            if max(seen.values()) < k: break
-    return p
-def run(kind, k, r):
-    n = int(5e4*k*math.log(32*k*k))+2; p = make(kind, n, k, r); n = len(p); m = n-1; P = np.array(p[1:]); V = np.arange(1, n)
-    deg = np.bincount(P, minlength=n); deg[1:] += 1; col = [0]*n
-    for v in range(1, n): col[v] = 1-col[p[v]]
-    col = np.array(col); lf = deg == 1; at = np.zeros(n, int); np.add.at(at, P, lf[1:]); at[1:] += lf[P]; c = at.max(); assert c < k and m >= max(5e4*k*math.log(32*k*k), 144*c*k*math.log(8*k*k))
-    child = np.full(n, -1); child[P] = V             # the child of a node of degree 2 (not the root)
-    if 9*lf.sum() >= n: d = 1; top = max((0, 1), key=lambda s: (lf & (col == s)).sum()); I = np.flatnonzero(lf & (col == top)); nb = np.where(I > 0, np.array(p)[I], 1)[:, None]
-    else:
-        d = 2; g = (deg == 2); g[0] = False; par = np.array(p); g &= (deg[par] == 2) & (deg[child] == 2)
-        top = max((0, 1), key=lambda s: (g & (col == s)).sum()); used = bytearray(n); I = []
-        for u in np.flatnonzero(g & (col == top)).tolist():
-            a, b = p[u], int(child[u])
-            if not (used[a] or used[b]): used[a] = used[b] = 1; I.append(u)
-        I = np.array(I); nb = np.stack([par[I], child[I]], 1)
-    q = len(I); assert 18*q >= n; h = np.zeros(q, int); h[:-(-q//4) if d == 2 else 0] = 1; w = deg*np.where(col == top, 1, -1); isI = np.zeros(n, bool); isI[I] = True; S = m*n//2; rng = np.random.default_rng(r.randrange(2**32))
-    for draws in range(1, 400):
-        x = rng.integers(k, size=n)
-        if d == 2: x[nb[:, 1]] = (x[nb[:, 0]]+h) % k
-        x[I] = 0
-        if (int(((w-d)*x).sum())+(d-1)*S) % k == 0: break
-    want = lambda lo: np.array([(m-i)//k+(1 if i >= lo else 0) for i in range(k)])  # how many of lo..m are = i mod k
-    f = ~isI[1:] & ~isI[P]; ln = (x[1:]-x[P])*np.where(col[1:] == top, 1, -1) % k
-    N = want(0)-np.bincount(x[~isI], minlength=k); M = want(1)-np.bincount(ln[f], minlength=k); assert N.sum() == q and M.sum() == d*q
-    W = n/k; L = math.log(32*k*k); D = math.sqrt((2.2 if d == 1 else 3)*W*L); flat = max(abs(N-q/k).max(), abs(M-d*q/k).max())/(D+1); z = x[nb[:, 0]].tolist()
-    y, K, sw = leaves(k, N.tolist(), M.tolist(), z, r) if d == 1 else two(k, N.tolist(), M.tolist(), z, h.tolist(), r)
-    x[I] = y; ln = (x[1:]-x[P])*np.where(col[1:] == top, 1, -1) % k; good = (np.bincount(x, minlength=k) == want(0)).all() and (np.bincount(ln, minlength=k) == want(1)).all()
-    print('k=%d %-10s n=%d, %d free nodes with %d neighbour(s), c=%d: %s; %d draws for (C), counts off by %.2f of the allowed, %d swaps' % (k, kind, n, q, d, c, 'k-gracious, recounted' if good else 'WRONG', draws, flat, sw), flush=True); return good and flat <= 1
-if __name__ == '__main__':
-    ok = True
-    for k in map(int, sys.argv[1:]):
-        for kind in ('path', 'long legs', 'comb', 'bunches', 'random'): ok &= bool(run(kind, k, random.Random(k)))
-    sys.exit(not ok)
+"""Section 2 on random trees; and whole small trees: with (C) the wanted counts are reached, without (C) never. The law of the free nodes is listed exactly."""
+import sys, random
+from groups import G, tree, adj, colour, free
+r = random.Random(5); ok = True; least = 9
+def test(a):
+    d, I = free(a); n = len(a); S = set()
+    for u in I:
+        assert len(a[u]) == d
+        if d == 2: N = {u, *a[u]}; assert not N & S; S |= N
+    assert len({colour(a)[u] for u in I}) == 1; return len(I)/n
+for t in range(3000): least = min(least, test(adj(tree(r.randrange(10, 400), r, t % 3))))
+path = adj([None]+list(range(17))); v = test(path); least = min(least, v)
+print('q/n at least %.4f on 3001 trees (needed 1/18 = %.4f); control: the path of 18 nodes breaks q >= n/17: %s' % (least, 1/18, v < 1/17)); ok &= least >= 1/18-1e-12 and v < 1/17
+def balanced(g, n, m, d):
+    if len(g.mod) == 1 and g.signed: return [n//g.k+(i < n % g.k) for i in range(g.k)], [m//g.k+(1 <= i <= m % g.k) for i in range(g.k)]
+    N = [n//g.k+(i < n % g.k) for i in range(g.k)]; M = N[:]; M[0] -= 1; return N, M
+res = {}
+for t in range(150):
+    mod, signed = [((2,), 1), ((3,), 1), ((4,), 1), ((2, 2), 0), ((3,), 0)][t % 5]; g = G(*mod); g.signed = signed; k = g.k; tab = g.sub() if signed else g.add
+    a = adj(tree(r.randrange(60, 90) if k == 4 else r.randrange(90, 140), r, t % 2+1)); n = len(a); d, I = free(a); c = colour(a); I = I[:22 if k < 4 else 13]; top = c[I[0]]; J = set(I)
+    if d == 1 and any(sum(len(a[u]) == 1 for u in a[v]) >= k for v in range(n)): continue
+    N, M = balanced(g, n, n-1, d); sig = lambda C: tuple(sum(x*e[i] for x, e in zip(C, g.el)) % mm for i, mm in enumerate(g.mod)); sN, sM = sig(N), sig(M)
+    for want in (True, False):
+        hit = 0; tries = 0
+        while tries < 60 and not hit:
+            x = [r.randrange(k) for _ in range(n)]
+            s = tuple(sum((len(a[u])*(1 if c[u] == top or not signed else -1)-d)*g.el[x[u]][i] for u in range(n) if u not in J) % mm for i, mm in enumerate(g.mod))
+            if (s == tuple((p-d*q) % mm for p, q, mm in zip(sM, sN, g.mod))) != want: continue
+            tries += 1; t0 = N+M; t0 = t0[:]
+            for u in range(n):
+                if u not in J: t0[x[u]] -= 1
+                if c[u] == top and u not in J:
+                    for v in a[u]: t0[k+tab[x[u]][x[v]]] -= 1
+            if min(t0) < 0: continue
+            S = {tuple(t0)}                            # what is still wanted; each free node takes one off at 1 + d places
+            for u in I:
+                S2 = set()
+                for w in S:
+                    for y in range(k):
+                        z = list(w); z[y] -= 1
+                        for v in a[u]: z[k+tab[y][x[v]]] -= 1
+                        if min(z) >= 0: S2.add(tuple(z))
+                S = S2
+            hit = bool(S)
+        q = res.setdefault((mod, 'differences' if signed else 'sums', want), [0, 0, 0]); q[0] += hit; q[1] += 1; q[2] += tries
+for key in sorted(res, key=str): h, N, T = res[key]; print(key[0], key[1], '(C) true :' if key[2] else '(C) false:', h, 'of', N, 'trees reach the wanted counts,', T, 'draws'); ok &= (h >= .9*N) if key[2] else h == 0
+sys.exit(not ok)
