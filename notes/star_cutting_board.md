@@ -28,8 +28,13 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | longest lengths first, no backtracking, best order | builds 171 of 235, 391 of 551, 927 of 1,301 at 11, 12, 13 | S+ | rulebook |
 | longest lengths first, ties chosen well, best order | misses 0 trees to 9 nodes, then 2, 6, 21, 53 at 10 to 13 ([list](../src/rulebook/misses/longest_first_S.txt)); S+: [list](../src/rulebook/misses/longest_first_Splus.txt). Three or more equal branches at one node: 39 of the 53 (all 13-node trees: 667 of 1,301) | S | rulebook |
 | the numbers and lengths so far do not decide the next move | pair at 10 nodes, fixed order | S+ | rulebook |
-| a piece of 2k edges at one node is a zero-debt cut mod k | k = 3 to 7 | mod k | payback |
+| a piece of 2k edges at one node is a zero-debt cut mod k (unrefereed, one program, `src/gracious/rooted.py`: every shape) | k = 3 to 7; 3k edges too for k = 4, 5 | mod k | payback |
+| a piece of k edges at one node is **not** always one (unrefereed) | fails for k = 4, 5, 7 to 10 (root with two children carrying only leaves); none fails for k = 3, 6 | mod k | payback |
+| zero-debt pieces cut at up to 3 nodes, plus relabelling the node next to a cut, serve every large tree (unrefereed reproduction of the Classical theorems; one program, `src/gracious/close3.py`) | k = 2, 3, 4, 5; most edges in a piece 4, 6, 12, 20 (caps tried, not minima) | mod k | payback |
+| k = 6: every tree with more than 340 edges has a zero-debt piece at up to 3 nodes (with repair), so a smallest non-6-gracious tree would be smaller; 21 to 340 edges **not** covered (unrefereed, one program, `src/gracious/close3.py`; earlier "not closed" line replaced: the program now uses both ends of a tree) | pieces to 30 edges | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
+| **a test for dead positions, free to use as a cut-off**: every unused length must still fit between a free number and a free or waiting number (necessary; catches 86–89% of dead positions in random play at 11 to 14 nodes). Of the unbuilt part, only "children still open at the parent" helped a 14-weight player | [micro unit](../src/compress/MICRO.md) | any numbering | micro models (the author's idea) |
+| joining rules, copies and known families used together from bricks of at most 9 nodes build every tree to 12 nodes, all but one at 13, 97.7% at 16 (Observation, one program) | [toolbox](../src/toolbox/WRITEUP.md) | exact | helm |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
 Finding and compiling happen in **one** place: this board, kept by the rulebook session, with **one** list of rules. No second rulebook, and no more large learned books: the first did not level off.
@@ -56,6 +61,7 @@ no row yet says how the state after follows from the state before. So the list h
 | three blocks, lengths touch an end | survives 15; **Fails** at 16, 2 trees (below) | `./state N3E 16` |
 | three blocks, at most K waiting joints, lengths touch an end | K = 1 fails at 9, K = 2 at 12, K = 3 at 15, each on a spider | `./state N3EK3 15` |
 | three blocks, waiting numbers in one block, lengths touch an end | Fails at 11 (legs 2, 2, 2, 2, 2) | `./state N3EW1 11` |
+| three blocks, two waiting blocks, and the waiting numbers in one fixed order (by branch size, or by a meaningless tag: both work, so size is not special) | survives 17 | `./state N3W2O 17` |
 | **three blocks, waiting numbers in at most two blocks** | **survives 17** (all 48,629 trees there) | `./state N3W2 17` |
 | S+ with three blocks, lengths touching an end | Fails at 12 | `./state N3EP 12` |
 
@@ -65,3 +71,69 @@ no row yet says how the state after follows from the state before. So the list h
   So the earlier sentence "length 1 or the longest length stays" and "numbers left in three blocks" do not go together.
 * **What the surviving state does not hold:** which waiting joint has which number inside a block, and anything about the part still to build. For unequal branches that is not bounded, so this is not yet a bounded state.
 * Random trees of 20, 25, 30 nodes under `N3W2`: found 17, 12, 8 of 20 in 5 s each. The solver also misses large spiders with no condition at all, so a miss means nothing.
+
+## State before, move, state after: the building game (rulebook session; unrefereed)
+
+The first entries that are rules and not only conditions ([`game.cpp`](../src/rulebook/game.cpp); second program [`game_check.py`](../src/rulebook/game_check.py)). No S here: a node is opened and **all** its children are placed at once.
+
+* **State:** the numbers used, the lengths used, and for each node with more to hang: its number and what is known of its branch.
+* **Move:** pick one such node; an opponent says how its branch splits (any split that fits what was known); place the children.
+* **Known to depth d:** d = 1 the branch's number of nodes; 2 also the sizes of its sub-branches; 3 and 4 one and two levels more. The root is a centroid.
+* A win for n nodes is a rule state → move → state that builds **every** tree on n nodes. A win for all n would prove the conjecture.
+
+| known | state limits (blocks of lengths used / numbers used / waiting numbers) | result |
+|---|---|---|
+| depth 1 | none | lost from 6 nodes |
+| depth 2 | none | won to 10, lost at 11 (two 4-leaf stars on one node) |
+| depth 3 | 2 / 3 / 2 | won to 15, lost at 16 (two of 3,226 starting descriptions) |
+| depth 3 | 1 / 3 / 2, 2 / 2 / 2, 2 / 3 / 1 | lost at 7, 10, 6: **each limit is needed** |
+| depth 4 | 2 / 3 / 2 | won to 17, **lost at 18** (`((((()()()()()())))()()()()()()()())` in brackets, root first; one of 55,728 starting descriptions; one program) |
+
+Commands: `BLOCKS="2 3 2" ./game 3 16`. The second program agrees on: depth 1 lost at 6; depth 2 won at 10, lost at 11; depth 3 (2/3/2) won at 8, 9, 10; lost with 1/3/2 at 7 and 2/3/1 at 6.
+
+![the two first lost trees](../figures/game_levels.png)
+
+**What this does not give.** The state is bounded in its numbers (blocks), but its knowledge of the unbuilt part grows with the number of waiting nodes, and at small n depth 4 is nearly the whole shape.
+The test that matters is whether a fixed depth keeps winning, and so far none does: the first losses are at 6, 11, 16 and 18 nodes for depths 1 to 4. At depth 3 the loss does not go away by widening the number limits (tried 4 blocks of numbers; 3 waiting).
+The depth 3 and 4 losers have the same shape, many leaves at the root and one stem with a star at its end. **Next question:** does "depth d, but a single stem is counted by its length" close that family? Not tried.
+
+**From the bred-rule unit (leaf-by-leaf play, not cutting):** blocks of free numbers during successful plays average 1.6, 2.4, 3.2, 5.1 at 16, 30, 50, 100 nodes: small but not bounded in the sample ([`BRED_RULE.md`](../src/compress/BRED_RULE.md) §5).
+
+### The building game with a richer note (30 Dec; `src/rulebook/game.cpp`; block limits 2 lengths / 3 numbers / 2 waiting)
+
+All Observations, unrefereed. "Loses at n" is the first size with a description the player cannot win; "through n" means every
+description wins up to n and nothing larger was decided. Depth = how deep the note looks into a branch (see above).
+
+| the note | depth 2 | depth 3 |
+|---|---|---|
+| child sizes only (before) | loses at 11 | loses at 16 |
+| + a stem (run of one-child nodes) is one item, length known | loses at 14 | through 19 |
+| + a branch is named: path, star on a stem, caterpillar held by its spine end | loses at 18 | through 18 |
+
+* Loser at depth 2 with both (18 nodes): `(((())(())()()()())(())(())(())(()))`. Stems alone and names alone (depth 2: 14 and 12) are far
+  weaker than both together.
+* **The player names the start** (depth 2, both words). Always the middle of a longest path: loses at 17; always a node with most
+  neighbours: 15; always the end of a longest path: 14; the centroid (as before): 18. No fixed rule beats the centroid. One program.
+* **What the move depends on.** The player normally picks which waiting node to grow. Take that freedom away and the game is lost much
+  sooner (depth 2 / 3): only a largest branch 12 / 12; only a smallest 14 / 14; only the node whose number is nearest an end
+  14 / 14; farthest from an end 13 / 13. So the winning strategy does not come from a simple rule of which node to grow.
+* Second program (`game_check.py`, STEM, KIND, PICK): agrees on the description count at depth 2, 10 nodes (124, all win), stem-only
+  loss at 14, names-only 11 win / 12 lose, largest-only loss at 12. The 18-node loss, the "through 19" and the start rules are one
+  program.
+
+## Endings of the building game: one waiting node (helm, 30 Dec 2026; one program, [`ending.cpp`](../src/rulebook/ending.cpp); Observation)
+
+**Question.** One numbered node still waits, with m hidden nodes below it. Is there a set of m free numbers and m unused lengths that finishes **every** branch with the same note (the branch being shown in full afterwards)? If not, that note cannot be safe with one waiting node.
+Search limits: numbers in at most 2 blocks within 12 (13) of the waiting node, lengths in at most 2 blocks.
+
+| note | result |
+|---|---|
+| size only | exists for m = 2, 3, 4; **none** for m = 5 to 8 |
+| size and length of the first stem | exists for every note, m to 9 |
+| two levels | every note, m to 12 |
+| three levels | every note, m to 11 |
+
+**One ending does nearly all of it:** waiting node at 0, numbers 1..m and lengths 1..m free. It fails for a branch exactly when the branch's root cannot be 0 in a graceful labelling. To 12 nodes these are only *two stars on one node, or that on a stem* ([picture](../figures/zero_exceptions.png)): 1, 1, 3, 3, 4, 5, 9 rooted trees at 6 to 12 nodes,
+the list in the README (Van Bussel 2004, `D(a,b)` and `D'(a,b,L)`, with our divisor rule; checked there to 15 nodes; that there are no others is Van Bussel's **Conjecture**). So "two stars, a and b leaves, on a stem of L" is the one named brick an ending needs.
+**What this does and does not say.** Nothing at the end of a play with one waiting node rules out a fixed note. But that ending *is* the conjecture again, with a chosen node at 0, so it is not progress on a proof by itself. The losses at 11, 16, 18 must come from **several nodes waiting at once**.
+**Next question.** Two waiting nodes with branches of m1 and m2 hidden nodes: for which notes is there an all-purpose ending? The known way is separate blocks, which needs all branches but one to have an alpha-labelling with the root at an end; when neither has one, what ending serves?

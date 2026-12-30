@@ -1679,3 +1679,11 @@ Write the edges of a [graceful labelling](#graceful-labelling) from longest to s
 ![a tree with two breaks](figures/compress_jumps.png)
 
 No labelling has exactly one break ([argument, not yet refereed](src/compress/WRITEUP.md#breaks)).
+
+## Bred rule
+
+A way of numbering a tree one node at a time, found by breeding formulas (30 Dec 2026). Put 0 on a start node; each move numbers a neighbour of a numbered node. Use the longest unused edge length that fits; prefer a leaf whose number goes up, then any move up or a leaf going down, then a move down into the smallest [branch](#branch). Moves are never undone.
+
+![the rule with one exception](figures/bred_exception.png)
+
+See [the write-up](src/compress/BRED_RULE.md).

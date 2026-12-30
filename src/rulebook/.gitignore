@@ -11,3 +11,13 @@ w*.txt
 k*.txt
 state_o
 c.txt
+game
+game_run
+g3.txt
+g4.txt
+s*.txt
+k*.txt
+r_*.txt
+p_*.txt
+root*.txt
+game[0-9]
