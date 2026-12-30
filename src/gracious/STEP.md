@@ -1,8 +1,8 @@
 # Large trees at random: k-gracious once the tree has about k⁴ edges
 
-**Status: the k-gracious theorem is Proved** (30 Dec 2026): read [reader B's proof](../../notes/proofs/step_B_30dec.md), which replaces this first version. The version for sums has one reader.
+**Status: the k-gracious theorem is Proved** (30 Dec 2026): read [reader B's proof](../../notes/proofs/step_B_30dec.md), which replaces this first version. So is the version for sums (its section 9).
 
-![random numbers on a 21-node tree, then five separate nodes changed](../../figures/clock_step.png)
+![random numbers on a 21-node tree, then five separate nodes changed](../../figures/mod_step.png)
 
 ## Result
 A tree is coloured top/bottom. **k-gracious** (Grannell, Griggs and Holroyd 2001, proved there for k ≤ 5): numbers mod k on the m + 1 nodes, used as often as in 0..m, and edge lengths x(top) − x(bottom) mod k

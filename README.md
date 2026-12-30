@@ -7123,7 +7123,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 
 ## 46. For each k, "every tree is k-gracious" is a finite check
 
-![a 21-node tree on a clock of 4: random numbers, then five separate nodes changed](figures/clock_step.png)
+![a 21-node tree mod 4: random numbers, then five separate nodes changed](figures/mod_step.png)
 
 **Theorem (Proved; 30 Dec 2026).** Let k be any whole number. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is k-gracious (section 45).
 
@@ -7135,7 +7135,9 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 * **Related work:** Grannell, Griggs and Holroyd 2001 (the question, k ≤ 5). For sums in place of differences (Hovey's k-cordial trees) the finite check is Hovey's own lemma, as quoted by Driscoll, Krop and Nguyen ([arXiv 1604.02105](https://arxiv.org/abs/1604.02105)).
   Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280)) treat sums with k of the order of the tree and bounded degree.
 * **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the fourth root of that number.
-* The same theorem for sums, in any finite abelian group (section 9 of the proof file), has one reader so far: not Proved.
+* **The same for sums (Proved; 30 Dec 2026).** Let A be any abelian group with k ≥ 2 elements. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is A-cordial: its nodes can be labelled by A so that the
+  elements are used equally often, within 1, on the nodes and as the sums on the edges. So for each A it is a finite check; some small trees do fail for some groups (the paths of 4 and 5 nodes for Z₂×Z₂,
+  [Pechenik and Wise 2012](https://eudml.org/doc/270879)). Section 9 of the proof file; referee [`step_sec9.md`](tools/meet/referee/step_sec9.md).
 
 Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
 [`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).

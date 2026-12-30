@@ -1,5 +1,58 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+## The sum rule against the tables, k = 3 to 13 (30 Dec)
+
+**The sum of lengths explains part of the failures, not all. For prime k up to 13 every failing piece of k edges is made of stars.** ([sumrule.py](sumrule.py) with [sumrule.cpp](sumrule.cpp); one program family, plain
+labellings, repairs not tried.)
+
+![same weight everywhere, and one node different](../../figures/sum_rule.png)
+
+**Sum rule (necessary).** Give a new node the weight +degree if up, −degree if down, and let g = gcd(k, all differences of new weights), c their common value mod g. Then the difference t between the cut numbers can
+have a labelling only if σ·n_w·t + (c − 1)·k(k−1)/2 ≡ 0 (mod g) (n_w new edges at the second cut node, σ = +1 if it is up). One line: the lengths add to the sum of weight × number over new nodes plus σ·n_w·t.
+It never forbids a one-node piece. It never claimed a failure that was not there, but the converse is **false**:
+
+| k | failing: at one node + at two | explained by the sum | not (of these not stars) |
+|---|---|---|---|
+| 5 | 1 + 6 | 3 | 4 (0) |
+| 7 | 2 + 12 | 4 | 10 (0) |
+| 8 | 2 + 56 | 39 | 19 (9) |
+| 9 | 1 + 30 | 16 | 15 (4) |
+| 10 | 1 + 139 | 114 | 26 (10) |
+| 11 | 4 + 26 | 6 | 24 (0) |
+| 12 | 1 + 365 | 353 | 13 (5) |
+| 13 | 5 + 34 | 7 | 32 (0) |
+
+(Pieces the sum explains only in part are counted as explained.) Written before the runs and found: at k = 13 five one-node pieces fail, only stars fail; at k = 12 other shapes fail too. The other failures at
+primes include every pair of stars with i and k − 2 − i leaves at one node, i from 1 to (k − 3)/2.
+
+**Conjecture.** For prime k, a piece of exactly k edges, at one or two cut nodes, with a branch that is not a star, has a plain labelling for every difference. (Checked k = 3, 5, 7, 11, 13.)
+
+**What would remain for "every tree is k-gracious, k prime"** (corrected by the helm, 30 Dec: the first version left out the base).
+* (a) The Conjecture. One branch at one node already says: every rooted tree with k edges that is not a star on a stem of one edge can be numbered mod k with its root at 0, each remainder once on the new nodes and once on the edges.
+* (b) Reader B's covering argument for general prime k, with stars as the only exceptions, plus a written construction for the larger all-star pieces (now found by swap search).
+* (c) **The base: trees with fewer than k edges.** They have no piece at all, so (a) and (b) say nothing about them. For k > 2m this base is the gracious tree conjecture itself.
+* So (a) and (b) together would not prove the tree conjecture. They would prove: *for prime k, if all trees with fewer than k edges are k-gracious, then all trees are.* That replaces the bound 10²⁴k⁴ of README 46 by k,
+  and with the known base (gracious labellings of all trees to 20 edges, Grannell, Griggs and Holroyd) it would settle k = 11, 13, 17, 19.
+
+## The two tables for k = 8, 9 and 11: are the failing pieces all made of stars? (30 Dec)
+
+**No for k = 8 and 9; yes for k = 11** (Observation; [tables.py](tables.py), one program, plain labellings only, repairs not tried). A piece here has exactly k edges, at one node or at two; it fails if some difference
+between the two cut numbers has no labelling. A *star* is a branch whose nodes beyond its top are all leaves. The program gives reader B's counts at k = 7 (2 of 115 and 12 of 248).
+
+| k | one node: fail / pieces, not stars | two nodes: fail / pieces, not stars |
+|---|---|---|
+| 3 | 0 / 4 | 2 / 4, none |
+| 4 | 1 / 9, none | 8 / 14, **1** |
+| 5 | 1 / 20, none | 6 / 34, none |
+| 6 | 0 / 48 | 26 / 96, **6** |
+| 7 | 2 / 115, none | 12 / 248, none |
+| 8 | 2 / 286, none | 56 / 672, **23** |
+| 9 | 1 / 719, none | 30 / 1776, **8** |
+| 11 | 4 / 4766, none | 26 / 12838, none |
+
+So the pattern in what was computed is **k prime** (3, 5, 7, 11: only stars fail; 4, 6, 8, 9: other pieces fail too). A guess from four primes, not a proof. The failing pieces are listed in `tables_k8.txt`, `tables_k9.txt`, `tables_k11.txt`
+(rerun `python3 tables.py K`; k = 11 takes about 2 minutes on 4 cores).
+
 *Reader B (30 Dec): [`gracious6_B_30dec.md`](../../notes/proofs/gracious6_B_30dec.md) now proves half (B) for k = 6 **by hand** at every size, with 109 pieces and no three-node pieces; only their 519 labellings are
 machine-only. So "both halves are computer-only" below is out of date for (B). The status is in the README.*
 
