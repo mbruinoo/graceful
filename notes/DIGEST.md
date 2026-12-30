@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 06:40 UTC (set-aside leaves, mod k)
+
+* If the finish only has to be right mod k, the number of leaves that must be set aside stays the same however big the tree (sampled, one program). The exact finish needs more as trees grow. The second step, to exact numbers, is untouched.
+
 ## 30 Dec 06:15 UTC (deciding read of the balanced-junction results)
 
 * The strongest reader tried to break the later results and found no gap. One README sentence claims slightly more than is proved and needs rewording.
