@@ -55,3 +55,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 29 Dec 22:48 UTC (helm): launch referee A / reader B on fifteen, guests, ENDS11 as they stand (one reader B for fifteen covering fourteen); guests second part runs; NO new research unit without a new usage figure. Wake the helm: a verdict that does not stand, guests second part, or reader B passed plus my rerun.
 * 29 Dec 23:00 UTC: guests third part running (session_01MUVKBDufDVV64hG9EAMS2x); referee A if it writes an argument.
 * 29 Dec 23:43 UTC: ENDS11 referee (session_01MUVKBEApXfUC6gzgptAZoj) runs the 32 open pi=1 pairs, max 3 h. All closed: writer enters the repair, then reader B. Partial list: do NOT wake the helm.
+* 30 Dec 00:15 UTC: usage 65% (stop at 75). Lopsided fourth part running. Reader B on guests and fifteen, referee A on tips (reader B after stands), ENDS11 run. Wake the helm: reader B passed + rerun matches, or fourth part.
