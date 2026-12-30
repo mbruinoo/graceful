@@ -1658,3 +1658,9 @@ Slice off the star at the end of a longest path. The numbers and lengths the res
 pays it. The idea is the author's ([`src/stardebt`](src/stardebt/WRITEUP.md)). Not the same as [Debt](#debt).
 
 ![a star debt, the smallest break, and how many debts are needed](figures/stardebt.png)
+
+## k-gracious
+
+A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).
+
+![a piece that cannot be labelled mod 4 and one that can](figures/gracious_pieces.png)
