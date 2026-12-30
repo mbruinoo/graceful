@@ -4,7 +4,7 @@ J. R. Bell, D. F. Cummins, Australas. J. Combin. 75(3) (2019) 343–356, [free](
 search summaries (Theorem 13, §§ on deals and blocks); **those credit lines agree with the paper as read.**
 
 **Theorem 3.1.** Take 2k+1 graceful pieces of n edges each and a graceful graph G with k edges. If the pieces agree at 0 (same two-colouring of the numbers, same lengths at 0, same lengths whose first-colour end is the larger), glue all of them
-to G at 0: the result is graceful, and gracious if all parts are. The pieces need not be equal graphs. Theorem 3.3: the same with all pieces joined to one new node (G with k − 1 edges).
+to G at 0: the result is graceful, and gracious if all parts are. The pieces need not be equal graphs. Theorem 3.3: the same with the 0-nodes of all pieces and of G joined by edges to one new node (G with k − 1 edges); here the pieces need **not** have the same lengths at 0, only the other two conditions. That is the weaker requirement, so the better one for cutting bundles.
 **How.** Multiply every number by m = 2k+1 and shift: x becomes mx + i on one colour and mx + f(i) on the other, i = −k … k, where f and i − f(i) are both one-to-one (a *graceful pairing*).
 **Others.** 2k+2 copies of a tree with k edges at 0 (Cor. 3.2). For every l infinitely many gracious spiders with all legs of l edges (Thm 4.1); whether *all* such spiders are gracious is stated as unknown, known for l = 2.
 Gracious glued to α at 0 is gracious (Prop. 4.4).
