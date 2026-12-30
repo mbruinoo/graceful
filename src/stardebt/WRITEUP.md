@@ -5,6 +5,8 @@ hangs has to be remembered, **two** debts serve every rest at every size checked
 debts needed grows by 6 with every node: 16, 22, 28, 34. One looser rule, on the whole slicing at once, has **no exception**
 to 15 nodes: *each star's leaves have consecutive numbers, and the lengths left in the rest are always at most two blocks.*
 
+A sharper rule, and the full table of what each star hands back: [`RECEIPTS.md`](RECEIPTS.md).
+
 The idea, "partial grace", is the author's (30 Dec 2026). Everything here is an **Observation** at the sizes given; no step is proved.
 
 ![the example, the smallest break, and the count of debts](../../figures/stardebt.png)
