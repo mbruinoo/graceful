@@ -3,13 +3,13 @@
 *Internal draft, 30 December 2026. No author line yet. Sent nowhere, announced nowhere; the repository it lies in is public.*
 
 > **For the author (delete before any use).**
-> **What is proved.** Pick any finite system of "numbers that wrap round" (an abelian group A with k elements). Every large enough tree can be labelled so that each number sits on equally many nodes, and occurs equally often as the sum on an edge (up to one in both). This was an open conjecture of 2022 (Conjecture 6.3 of Erickson and others). "Large enough" is about k² ln k nodes.
+> **What is proved.** Pick any finite system of "numbers that wrap round" (an abelian group A with k elements). Every large enough tree can be labelled so that each number sits on equally many nodes, and occurs equally often as the sum on an edge (up to one in both). This was an open conjecture of 2022 (Conjecture 6.3 of Erickson and others). "Large enough" is about k² ln k nodes for counting mod k, with one more factor ln k for a general group.
 > **The idea.** A tree with many nodes that are not leaves is numbered at random and then repaired, using one leaf per parent to take up what is short (§3, §4). A tree with few such nodes is easy: give them all 0 (§5).
 > **Who has checked it.** The proof here is copied from a file that an AI referee and an AI second reader passed (status Proved). **No person has checked any line.** The conjecture itself (sums), and the same for differences, is also machine-checked in Lean, by a different argument and without the size.
 > **Check first, in this order:** (1) §3, the case with many parents of leaves; (2) §4, steps 3 and 4 (the pairs and the two cycles); (3) the appendix on Hall's theorem (one AI referee, and read by the acting helm; the theorem itself is also proved in Lean).
 > **Not claimed:** nothing about graceful labellings (there k must be larger than the tree). The search for earlier proofs found none, but had no list of citing papers.
 
-**Abstract.** For an abelian group A, a tree is *A-cordial* if its nodes (vertices) can be labelled by A so that the elements are used equally often, up to one, both on the nodes and as sums on the edges (Hovey 1991). We prove that for every finite abelian group A of order k, every tree with at least about k² ln k nodes is A-cordial. Hence all but finitely many trees are A-cordial, which was conjectured by Erickson et al. For cyclic groups every large tree is also k-gracious in the sense of Grannell, Griggs and Holroyd. The proof is elementary.
+**Abstract.** For an abelian group A, a tree is *A-cordial* if its nodes (vertices) can be labelled by A so that the elements are used equally often, up to one, both on the nodes and as sums on the edges (Hovey 1991). We prove that for every finite abelian group A of order k, every tree with at least about k² (ln k)² nodes is A-cordial (k² ln k if A is cyclic). Hence all but finitely many trees are A-cordial, which was conjectured by Erickson et al. For cyclic groups every large tree is also k-gracious in the sense of Grannell, Griggs and Holroyd. The proof is elementary.
 
 ## 1. Introduction
 
@@ -29,7 +29,7 @@ Let A = Z_{d₁} × … × Z_{d_g}, all d_i ≥ 2, have k ≥ 2 elements, and pu
 
 The Corollary has also been machine-checked in the Lean proof assistant, by a different argument with much larger sizes (`lean/Cordial/Small.lean`; restated in `lean/Cordial/SecondStatement.lean`); so has the statement that for each k all but finitely many trees are k-gracious (`lean/Cordial/Gracious.lean`).
 
-**Sizes for small k.** The size in Theorem 2 is of order k² ln k, but its constant is large. A different finish, not given here, gives every tree with at least (2k + 2)K edges, K = max(5·10⁴k ln(32k²), 576gk ln(16gk²), 288k² ln(8k²)), which is of order k³ ln k and **smaller for every cyclic group of order below 1359**:
+**Sizes for small k.** The size in Theorem 2 is of order k² ln k for a bounded number g of cyclic factors (k² (ln k)² for all A at once, as g can be log₂ k), but its constant is large. A different finish, not given here, gives every tree with at least (2k + 2)K edges, K = max(5·10⁴k ln(32k²), 576gk ln(16gk²), 288k² ln(8k²)), which is of order k³ ln k and **smaller for every cyclic group of order below 1359**:
 
 | k (cyclic) | 2 | 4 | 8 | 1000 | 10000 |
 |---|---|---|---|---|---|

@@ -7186,7 +7186,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 
 ![inner nodes on 0](figures/inner_zero.png)
 
-**Theorem (Proved; 30 Dec 2026).** There is a constant C such that every tree with at least C·k·ln k nodes that are **not leaves** (k ≥ 2) is A-cordial for every abelian group A with k elements, and k-gracious, however its leaves are arranged. So from the order **k² ln k** nodes on, every tree is.
+**Theorem (Proved; 30 Dec 2026).** There is a constant C such that every tree with at least C·k·ln k nodes that are **not leaves** (k ≥ 2) is k-gracious and k-cordial, however its leaves are arranged; so from the order **k² ln k** nodes on, every tree is. The same holds for every abelian group A with k elements that is a product of a bounded number of cyclic groups; for all A at once the proof gives C·k·(ln k)² and k² (ln k)².
 
 * **Method:** one leaf per parent is kept for the small corrections; all other leaves are numbered in blocks of k by theorems of Hall and of Erdős, Ginzburg and Ziv, and a block uses every value once, so large bunches never matter. This one proof gives the corollary above on its own.
 * **Proof:** [`smaller_B_30dec.md`](notes/proofs/smaller_B_30dec.md) (reader B; `sh notes/proofs/check_smaller_B/run.sh`; no computation in the proof); first writer [`SMALLER.md`](src/alltrees/SMALLER.md); referee [`smaller_A.md`](tools/meet/referee/smaller_A.md). The constants are explicit and large: it gives a smaller size than k³ ln k only from k = 1359 on.

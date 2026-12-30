@@ -15,7 +15,7 @@ Let A = Z_{d₁} × … × Z_{d_g} be an abelian group with k ≥ 2 elements (al
 | (Wk + 4)k nodes | 1.0·10⁷ | 5.8·10⁷ | 3.0·10⁸ | 1.24·10¹³ | 1.6·10¹⁵ |
 | [older size](alltrees_B_30dec.md), edges | 2.9·10⁶ | 1.25·10⁷ | 5.5·10⁷ | 9.2·10¹² | 1.2·10¹⁶ |
 
-The size here is of order k² ln k, the older one of order k³ ln k. The constant here is worse: **it is the smaller size only from k = 1359 on.** It has not been squeezed.
+The size here is of order k² ln k for cyclic A or a bounded number g of factors (for all A at once k² (ln k)², as g can be log₂ k), the older one of order k³ ln k. The constant here is worse: **it is the smaller size only from k = 1359 on.** It has not been squeezed.
 
 **Method and credit.** Number most of the tree at random, place the small excess on a few *free nodes* one by one, and number all other free nodes in blocks of k by the theorems of Hall and of Erdős–Ginzburg–Ziv. A theorem of this kind for large trees was, to our knowledge, not in the literature ([search record](../lit_large_trees_30dec.md)). Grannell, Griggs and Holroyd asked about k-gracious trees and proved k ≤ 5 ([Discrete Math. 231 (2001)](https://doi.org/10.1016/S0012-365X(00)00318-6)); trees are known to be Z_k-cordial for k ≤ 7 (Cahit; Hovey 1991; [Driscoll, Krop and Nguyen](https://arxiv.org/abs/1604.02105); [Driscoll](https://arxiv.org/abs/1909.12351)). Some small trees fail: the paths of 4 and 5 nodes for Z₂×Z₂ ([Pechenik and Wise](https://eudml.org/doc/270879)).
 First version: [`SMALLER.md`](../../src/alltrees/SMALLER.md), Theorem 1 and 2; referee A: [`smaller_A.md`](../../tools/meet/referee/smaller_A.md).
