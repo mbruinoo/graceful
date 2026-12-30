@@ -57,3 +57,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 29 Dec 23:43 UTC: ENDS11 referee (session_01MUVKBEApXfUC6gzgptAZoj) runs the 32 open pi=1 pairs, max 3 h. All closed: writer enters the repair, then reader B. Partial list: do NOT wake the helm.
 * 30 Dec 00:15 UTC: usage 65% (stop at 75). Lopsided fourth part running. Reader B on guests and fifteen, referee A on tips (reader B after stands), ENDS11 run. Wake the helm: reader B passed + rerun matches, or fourth part.
 * 30 Dec 00:41 UTC: budget raised by the author (CLAUDE.md): no new research launches from 80%; from 85% only finish running checks; at 90% every session stops. Replaces the 75% line. Last figure 65% at 00:13.
+* 30 Dec 01:05 UTC (helm): check that a report's file name is free before naming it in a brief. Reader B on sixteen only after fifteen's reader B passed. Wake the helm: fifteen, tips, or a failed referee.
