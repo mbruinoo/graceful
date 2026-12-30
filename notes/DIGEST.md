@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 08:32 UTC (good opening, then exact search)
+
+* A good opening saves about a quarter of the game, but the part an exact search must still finish grows with the tree (one run). So this does not give a method for large trees.
+
 ## 30 Dec 08:25 UTC (short proof of the size limit)
 
 * The helm's idea worked on first test: a short counting argument, with no heavy machinery, covers all the trees of the finite check with a far smaller size limit. Unrefereed; two readers are on it.
