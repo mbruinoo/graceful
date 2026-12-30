@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 04:40 UTC (longest edge; odd-even law)
+
+* The longest-edge question is Van Bussel's (2000); our counts match his table. Two small shapes now have exact rules (unrefereed). Fixing the next-longest edge gives a list of exceptions that grows.
+* Odd-even law passed both readers; status for the helm.
+
 ## 30 Dec 04:30 UTC (payback, round 4)
 
 * A program result, unrefereed: every tree is 6-gracious (published proof covers up to 5). Certificate and independent checker exist. Referee A launched; not Proved.
