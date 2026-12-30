@@ -15,3 +15,5 @@ Base: `notes/proofs/short_B_30dec.md`, with every number made as large as conven
 5. **Filling.**  Erdős–Ginzburg–Ziv blocks plus Hall, after the excess is placed by the swap lemma (and, with two
    neighbours, pairs {t, t+e_i}: paths from 0 for parity, whole cycles, moves, half cycles for the sum).
 6. A = Π ZMod d_i by the structure theorem.
+7. **Differences** (`Gracious.lean`): h = ±f by the colour turns differences into sums. Few inner nodes: inner nodes 0,
+   and the bottom leaves get as many −a as a.
