@@ -5,7 +5,7 @@ machine-only. So "both halves are computer-only" below is out of date for (B). T
 
 ## Round 5: what holds for every k (30 Dec)
 
-**New cases.** **k = 7 also passes both halves** (unrefereed, computer only): `cert_k7.jsonl.gz`, 1943 pieces of at most 42 edges; [check/check_a.py](check/check_a.py): no bad line;
+**New cases.** **k = 7 also passes both halves** (since **Proved**, like k = 6: [reader B's file](../../notes/proofs/gracious6_B_30dec.md)): `cert_k7.jsonl.gz`, 1943 pieces of at most 42 edges; [check/check_a.py](check/check_a.py): no bad line;
 [check/centroid.py](check/README.md) (`CERT=../cert_k7.jsonl.gz python3 centroid.py 7`, about 13 minutes) and `small.py 7 12`, together (round 4 says why both are needed; for k = 7 the second must reach 12 edges): every tree with at least 7 edges has a listed piece. The trees with at most 6 edges are covered by the
 paper's computer check of gracious labellings. So "every tree is 7-gracious" goes to the referee beside k = 6.
 
@@ -30,7 +30,7 @@ gracious (the paper's Proposition 1), so the base for all k is the gracious conj
 
 ---
 
-## Round 4: certificate and second program (30 Dec). **Both halves pass for k = 6. Unrefereed: not yet Proved.**
+## Round 4: certificate and second program (30 Dec). **Both halves pass for k = 6.** Since **Proved**: [reader B's file](../../notes/proofs/gracious6_B_30dec.md), 109 pieces.
 
 **Statement to be refereed.** Every tree is 6-gracious. (Grannell, Griggs and Holroyd, 2001, proved k = 2, 3, 4, 5 by detaching pieces and re-attaching them; the method here is theirs, with the list found by
 program.) We have not found k = 6 in what we searched.

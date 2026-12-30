@@ -144,7 +144,7 @@ small stretch below it (and far shorter than the big ones). **Proved**, partly b
 **What is not nice yet:** the trees it covers are enormous (with two levels of forks we labelled one of 51 million nodes), and the stretches have to be long. Real trees are full
 of short twigs.
 
-**And one more, on a clock.** Count only on a clock with 6 hours, so that 6 is 0 again and 7 is 1. Then *every* tree works: its nodes and its edges can be spread evenly over the hours. This was known for clocks of 2 to 5 hours (Grannell, Griggs and Holroyd, 2001); 6 is **Proved** here. The way: cut off a small piece that uses every hour equally often, number the rest, put the piece back.
+**And one more, on a clock.** Count only on a clock with 6 hours, so that 6 is 0 again and 7 is 1. Then *every* tree works: its nodes and its edges can be spread evenly over the hours. This was known for clocks of 2 to 5 hours (Grannell, Griggs and Holroyd, 2001); 6 and 7 are **Proved** here. The way: cut off a small piece that uses every hour equally often, number the rest, put the piece back.
 
 ![a tree, the orange piece put back, and the same tree on a line](figures/gracious6_B.png)
 
