@@ -7,7 +7,7 @@ an α-labelling, with both spine ends on places chosen within 4 of the ends of t
 almost anywhere in the last run (Theorem 2). The junction theorem of [README §43.8](../../README.md#438-spines-that-branch-any-number-of-times-one-heavy-stretch-at-each-junction)
 holds with guests on its stretches (Theorem 3).
 
-![the pieces stacked, with one run cut in two](../../figures/guests_B.png)
+![the pieces stacked, with one run cut in two, and one real tree of 30 nodes stacked that way](../../figures/guests_B.png)
 
 *Example.* Take any tree on 10 nodes that has an α-labelling, say a star with 9 leaves. Hang five copies, each by any of
 its nodes, on a lobster spine: each copy's node is a spine node, and between two copies, before the first and after the
