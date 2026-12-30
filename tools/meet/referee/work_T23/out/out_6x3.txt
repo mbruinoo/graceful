@@ -1,0 +1,12 @@
+Z6.Z3. k=18 e=6 n=k-2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 8 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k-2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 7 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k-1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 8 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k-1 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 8 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k+0 direct | e|d: NO 1 yes 0 und 0 | other: NO 0 yes 8 und 0 | NO: (6,12)e | und: 
+Z6.Z3. k=18 e=6 n=k+0 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 6 und 2 | NO: | und: (5,12) (6,11) 
+Z6.Z3. k=18 e=6 n=k+1 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 9 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k+1 middle | e|d: NO 0 yes 0 und 1 | other: NO 0 yes 8 und 0 | NO: | und: (6,12)e 
+Z6.Z3. k=18 e=6 n=k+2 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 10 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k+2 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 2 und 7 | NO: | und: (3,16) (4,15) (5,14) (6,13) (7,12) (8,11) (9,10) 
+Z6.Z3. k=18 e=6 n=k+3 direct | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 10 und 0 | NO: | und: 
+Z6.Z3. k=18 e=6 n=k+3 middle | e|d: NO 0 yes 0 und 0 | other: NO 0 yes 1 und 9 | NO: | und: (2,18) (3,17) (4,16) (5,15) (6,14) (7,13) (8,12) (9,11) (10,10) 

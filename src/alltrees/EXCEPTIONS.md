@@ -1,6 +1,6 @@
 # Which trees are not A-cordial? Small groups that are not cyclic (30 Dec 2026)
 
-**Found (Observation, bounds below).** For every group tried, every failing tree has **|A| − 1, |A| or |A| + 1 nodes**; no tree with |A| + 2 nodes or more failed up to the sizes checked. The failures at |A| − 1 (only for Z2³ and Z2⁴) are all **two stars joined through one node**. That shape, and two stars joined directly, have written arguments below for every finite abelian group (**unrefereed**).
+**Found (Observation, bounds below).** For every group tried, every failing tree has **|A| − 1, |A| or |A| + 1 nodes**; no tree with |A| + 2 nodes or more failed up to the sizes checked. The failures at |A| − 1 (only for Z2³ and Z2⁴) are all **two stars joined through one node**. That shape, and two stars joined directly, have written arguments below (T2 for every finite abelian group, T3 for Z2^m), which passed a referee.
 
 A tree is **A-cordial** if its nodes can be numbered by A so that each element is used on nodes as evenly as possible, and the edge sums f(u) + f(v) are spread as evenly as possible too.
 
@@ -35,7 +35,7 @@ With flat counts (q = ⌊n/|A|⌋ of each element on nodes plus a set S; q′ on
 Σ (deg v − 1) f(v) = (q′ − q) σ(A) + σ(R) − σ(S), σ = sum of a set.
 `check_exc.py` asks whether *any* node numbering with flat node counts satisfies this for some R. **For every failing tree in the table one does**, so this alone explains none of them. In every failing tree the numbers deg − 1 and the exponent have no common factor, so degrees modulo the exponent do not explain them by themselves. What works is this sum **together with where the edge sums land** (T1–T3).
 
-## Three two-star arguments (written here, unrefereed)
+## Three two-star arguments (T2 and T3 passed a [referee](../../tools/meet/referee/exceptions_T23.md); no reader B)
 x, y are the star centres, with d1, d2 edges; w is the middle node; k = |A|, e the exponent. a = f(x), b = f(y), w also stands for f(w). L, M are the numbers on the leaves of x and of y.
 
 **T1 (joined directly, n = k, e divides d1 and d2: fails).** Jamison and Kinnersley (Theorem 1.3 as quoted in [Cichacz, Krupińska, Woźniak 2025](https://arxiv.org/abs/2507.15083)); not ours. All node numbers differ; the k − 1 edge sums miss one z. So σ − z = Σ deg·f = σ − a − b, hence z = a + b. But a + b is the sum on the edge xy.
@@ -52,11 +52,11 @@ So for Z2^m two stars with both centres even fail at k − 1, k and k + 1 (m ≥
 
 ## Lead: bigger trees (Observation)
 `family.py`, output of the run described:
-* **Two stars**, groups of order 4–27: at |A| (direct) and |A| + 1 (middle) the decided failures are exactly the pairs with e | d1, d2; at |A| − 1 (middle) the decided failures are only the Z2^m ones of T3; at every other size tried (up to 2|A| + 1) no decided case fails. Many trees at 2|A| and above timed out for |A| ≥ 16; they are undecided.
+* **Two stars**, groups of order 4–27: at |A| (direct) and |A| + 1 (middle) the decided failures are exactly the pairs with e | d1, d2; at |A| − 1 (middle) the decided failures are only the Z2^m ones of T3; at the other shapes and sizes tried (up to 2|A| + 1) no decided case fails. **Not tried there, and it fails too:** joined through the middle on exactly |A| nodes, if and only if e divides d1 or d2 (one is enough). For e > 2 this is Jamison and Kinnersley's, as quoted in the Cichacz preprint, Theorem 1.3; for e = 2 the failure is by T2's argument ([referee](../../tools/meet/referee/exceptions_T23.md)). So several failures at |A| that the table leaves unexplained are of this kind. Many trees at 2|A| and above timed out for |A| ≥ 16; they are undecided.
 * **Random trees** (random attachment, long and thin, three hubs, path), groups of order 4–64, sizes |A|+2, 2|A|, 3|A|: every tree finished was cordial, no "no". For Z2⁶ some were not decided, and for |A| = 64 not all 40 trees were reached in the time limit.
 
 ## Related work
-Paths: [Patrias and Pechenik](https://arxiv.org/abs/2006.13764) study which groups make all paths cordial; [2106.05685](https://arxiv.org/abs/2106.05685) says all but finitely many paths are (both seen only as search summaries). T2 and T3 were not found in what we read (the Cichacz preprint; its trees have exactly |A| nodes).
+Paths: [Patrias and Pechenik](https://arxiv.org/abs/2006.13764) study which groups make all paths cordial; [2106.05685](https://arxiv.org/abs/2106.05685) says all but finitely many paths are (both seen only as search summaries). T2 and T3 were not found in what we read (the Cichacz preprint; its trees have exactly |A| nodes; its Theorem 1.3, from Jamison and Kinnersley, covers T1 and the tree through a middle node on |A| nodes).
 
 ## Checks
 * `cordial_exc.cpp` decides each tree (complete search when it says no). Symmetry used: translation, one element per automorphism class on the second node, sibling leaves in order, and for Z2^m a new independent number is the next basis element.
