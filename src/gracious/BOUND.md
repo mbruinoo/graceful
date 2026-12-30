@@ -119,6 +119,9 @@ Erdős–Ginzburg–Ziv (1961): any 2k − 1 residues contain k that add to 0.
 
 **Theorem A (adding k leaves anywhere).** Let x be a k-gracious labelling of T, and p₁, …, p_k nodes of one colour, repeats allowed, with **Σ x(p_i) ≡ 0**. Then T with a new leaf at each p_i is k-gracious.
 *Proof.* The leaves get y_i and their edges have length y_i − x(p_i), or x(p_i) − y_i, by the colour. Hall's theorem (with c_i = x(p_i), or −x(p_i)) makes the y_i and the lengths each all of Z_k once, so every count rises by 1, as the wanted counts do. ∎
+
+![five leaves added mod 5](../../figures/add_leaves.png)
+
 (The k leaves at one node of step B's corollary are the case p_i all equal. Not found in what we searched, one web search; not a literature review.)
 
 **Theorem B.** Let k ≥ 2 and let T have at least (m + 1)/9 leaves, at most c < k of them at any node, and
