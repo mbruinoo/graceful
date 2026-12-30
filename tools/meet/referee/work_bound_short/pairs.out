@@ -1,0 +1,1 @@
+pairs: cases where (C) can hold 4611 in 26 groups, all right; controls [failed, passed] {'wrongcycle': [2611, 0], 'nohalf': [1578, 3033], 'noparity': [717, 3894]}

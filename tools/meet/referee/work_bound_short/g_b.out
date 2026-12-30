@@ -1,0 +1,33 @@
+[3, 3] path CORDIAL {'n': 3537091, 'c': 1, 'case': 6, 'q': 884272, 'tries': 1} 6s
+[3, 3] legs7 CORDIAL {'n': 3537091, 'c': 1, 'case': 6, 'q': 884269, 'tries': 11} 7s
+[3, 3] subdiv CORDIAL {'n': 3537091, 'c': 1, 'case': 6, 'q': 878565, 'tries': 18} 8s
+[3, 3] comb_few CORDIAL {'n': 3537091, 'c': 1, 'case': 6, 'q': 707418, 'tries': 2} 6s
+[3, 3] comb_9th CORDIAL {'n': 3537091, 'c': 1, 'case': 5, 'q': 393010, 'tries': 9} 5s
+[3, 3] comb_leaves CORDIAL {'n': 3537091, 'c': 9, 'case': 5, 'q': 1572041, 'tries': 1} 5s
+[3, 3] random CORDIAL {'n': 3537091, 'c': 8, 'case': 5, 'q': 885591, 'tries': 1} 7s
+[3, 3] control noC {'FAIL Z != sum z': 5}
+[3, 3] control wrongcycle {'FAIL control not applicable': 5}
+[3, 3] control nohalf {'built': 5}
+[3, 3] control noparity {'built': 5}
+[2, 3] path CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 528695, 'tries': 8} 4s
+[2, 3] legs7 CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 528691, 'tries': 10} 4s
+[2, 3] subdiv CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 525281, 'tries': 17} 7s
+[2, 3] comb_few CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 422956, 'tries': 6} 4s
+[2, 3] comb_9th CORDIAL {'n': 2114783, 'c': 1, 'case': 5, 'q': 234976, 'tries': 2} 2s
+[2, 3] comb_leaves CORDIAL {'n': 2114783, 'c': 6, 'case': 5, 'q': 881161, 'tries': 4} 3s
+[2, 3] random CORDIAL {'n': 2114783, 'c': 9, 'case': 5, 'q': 528885, 'tries': 5} 4s
+[2, 3] control noC {'FAIL no r_i': 5}
+[2, 3] control wrongcycle {'FAIL Z != sum z': 5}
+[2, 3] control nohalf {'FAIL Z != sum z': 3, 'built': 2}
+[2, 3] control noparity {'built': 3, 'FAIL no r_i': 2}
+[6] path CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 528695, 'tries': 5} 3s
+[6] legs7 CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 528691, 'tries': 1} 4s
+[6] subdiv CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 525253, 'tries': 12} 4s
+[6] comb_few CORDIAL {'n': 2114783, 'c': 1, 'case': 6, 'q': 422956, 'tries': 9} 4s
+[6] comb_9th CORDIAL {'n': 2114783, 'c': 1, 'case': 5, 'q': 234976, 'tries': 1} 2s
+[6] comb_leaves CORDIAL {'n': 2114783, 'c': 6, 'case': 5, 'q': 881161, 'tries': 2} 3s
+[6] random CORDIAL {'n': 2114783, 'c': 8, 'case': 5, 'q': 529044, 'tries': 11} 4s
+[6] control noC {'FAIL Z != sum z': 3, 'FAIL no r_i': 2}
+[6] control wrongcycle {'FAIL Z != sum z': 5}
+[6] control nohalf {'FAIL Z != sum z': 2, 'built': 3}
+[6] control noparity {'built': 5}
