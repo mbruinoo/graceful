@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 06:15 UTC (deciding read of the balanced-junction results)
+
+* The strongest reader tried to break the later results and found no gap. One README sentence claims slightly more than is proved and needs rewording.
+
 ## 30 Dec 06:00 UTC (larger remainder counts)
 
 * Only stars fail when the number of remainders is prime (3, 5, 7, 11 tried), not for 8 or 9. One program. Also: the group extension passed its referee.
