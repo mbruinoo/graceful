@@ -294,7 +294,12 @@ full && check s43-10e "§43.10 top junction: whole trees and controls (about 35 
   "=23:control=None .*: right$" "=4:control=(nocolour|offbyone) .*: WRONG edge sums" \
   "=2:control=nohalf .* rejected: not halfway" "!Traceback"
 
-full && check s43-11 "§43.11: guests on a stretch, whole trees and controls (about 15 min, 4 cores)" - \
+full && check s43-10f "§43.10 lopsided junctions: rows at the theorem's sizes, six 300,000-node trees, controls (about 40 min, 4 cores)" - \
+  "sh notes/proofs/check_long_arms_15_B/run.sh $B/la15" \
+  "=2:96300 places built, 0 missed" "=1:two edges exchange boundaries: 200 of 200 rejected" \
+  "=6:^real .*nodes: ok$" "=2:spoil=(colour|shift).*: labelling wrong" "^ALL PASSED" "!Traceback"
+
+full && check s43-11 "§43.11: guests on a stretch, whole trees and controls (about 10 min, 4 cores)" - \
   "sh notes/proofs/check_guests_B/run.sh" \
   "^t1 seed 1: 400 trees right, 0 wrong" "^t2 seed 2: 400 trees right, 0 wrong" "^j seed 4: 200 trees right, 0 wrong" \
   "^j seed 5: 80 trees right, 0 wrong" "^lead1 seed 3: 400 trees right, 0 wrong" "^t1 seed 6: 40 trees right, 0 wrong" \

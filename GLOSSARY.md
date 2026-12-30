@@ -1651,3 +1651,10 @@ A tree with an [α-labelling](#alpha-labelling) hung on the far end of a long [s
 stretch is cut in two or three pieces around it, and each piece has its own colour in the tree and in the linear diagram.
 
 ![one tree of 18 nodes with a tip, cut and stacked in four ways](figures/guests_tip_example.png)
+
+## Star debt
+
+Slice off the star at the end of a longest path. The numbers and lengths the rest of the tree is now missing are its star debt; hanging the star back
+pays it. The idea is the author's ([`src/stardebt`](src/stardebt/WRITEUP.md)). Not the same as [Debt](#debt).
+
+![a star debt, the smallest break, and how many debts are needed](figures/stardebt.png)
