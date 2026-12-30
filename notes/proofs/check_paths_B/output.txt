@@ -1,0 +1,24 @@
+ok    walk: each remainder once per colour, each length twice, k=1..400
+ok    insertion into whole trees, k=1..12: 47428 insertions, 0 bad
+ok    control 'changed' is rejected: 5984 of 5984 bad
+ok    control 'wrongstart' is rejected: 3722 of 4816 bad
+ok    control 'naive' is rejected: 4816 of 4816 bad
+ok    remark: starting at the other colour's place also works: 5984 insertions, 0 bad
+ok    sum walk 0,0,1,1,... in Z_k, k=1..400
+ok    16-cycle in Z2xZ4
+ok    16-cycle in Z2^3
+ok    control: swapped entries in the Z2^3 cycle rejected
+ok    control: Z_k walk for k=8 rejected in Z2^3
+ok    cordial trees Z2: 200 insertions, 0 bad
+ok    cordial trees Z3: 200 insertions, 0 bad
+ok    cordial trees Z4: 200 insertions, 0 bad
+ok    cordial trees Z5: 200 insertions, 0 bad
+ok    cordial trees Z6: 200 insertions, 0 bad
+ok    cordial trees Z7: 200 insertions, 0 bad
+ok    cordial trees Z8: 200 insertions, 0 bad
+ok    cordial trees Z9: 200 insertions, 0 bad
+ok    cordial trees Z2xZ4: 200 insertions, 0 bad
+ok    cordial trees Z2^3: 200 insertions, 0 bad
+ok    control: changed numbers in cordial insertion, 196 of 200 bad
+ok    corollary surgery: 3000 trees contracted and rebuilt
+ALL PASS
