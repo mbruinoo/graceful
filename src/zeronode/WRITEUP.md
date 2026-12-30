@@ -30,6 +30,9 @@ An edge to a leaf l at v can be the longest exactly when v can carry 0 in the tr
 | 16, 19, 26, 37 (random) | 12,385; 10,759; 5,326; 2,286 | 56; 0; 1; 0 | 0 | 0 | 0 |
 
 One program for the "no" answers (`all.cpp`, exact search); every "yes" at 16 nodes and up is a labelling checked in the program (`big.cpp`, longest length first; 29 stubborn edges by CP-SAT, `settle.py`).
+**Symmetric trees, chosen to be awkward** (`nasty.py`: a centre with one or two groups of equal branches, stars direct or on stems; 3,389 trees of 15 to 40 nodes): 8,841 edges, 74 forbidden by the law, every other one can be the longest
+(the last 70 by CP-SAT). Tried because a star-slicing rule that held to 16 nodes broke on exactly such a tree at 29.
+
 **Not done:** a second program for the "no" answers, a referee for the law, a written reason for the two small shapes, a literature search under this wording.
 
 ## Run
