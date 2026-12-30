@@ -182,6 +182,20 @@ Sampled, at sizes far below the theorem's.
 **What is left.** The c in Theorem D comes only from many-leaf trees whose leaves sit on few nodes (§8 step 1), and only matters for k above about 1800 with these constants. Whether k·ln k holds there is open; not tried.
 (For two neighbours numbered freely the Hall analogue is false: k = 3, patterns (0,0), (0,0), (1,2). That is why they are chosen together.)
 
+## 10. Below n/ln n: k = n/C with C constant (measurement, 30 Dec)
+`python3 slack_scan.py` (50 s): 2,000 nodes, at most 3 edges per node, ten trees per cell, every success recounted. "Bushy" trees have many leaves (§8), "stringy" ones long paths (§9).
+
+| C (k) | §8 as proved | §9 as proved | bushy, core numbered by descent instead of at random |
+|---|---|---|---|
+| 50 (40) | 0 of 10 | 0 of 10 | 10 of 10 |
+| 20 (100) | 0 of 10 | 0 of 10 | 10 of 10 |
+| 10 (200) | 0 of 10 | 0 of 10 | 9 of 10 (the tenth never met the sum condition) |
+
+**The first step that breaks is "number the rest at random".** A random core uses some number or length more often than the whole tree may, so the flat part does not exist. (On paper "every pattern has many free nodes" fails too at constant C; in the runs it was not the limit:
+the excess was matched by swapping partners until each pattern asked for existed.) With the core numbered by descent towards flat counts, the same leaf finish (matching, then Erdős–Ginzburg–Ziv and Hall) goes through.
+So for these trees what is missing is a way to number the core with no number or length used too often, with the leaves (about a quarter of the tree) as slack. **Expectation only:** a random greedy with quotas, followed by the differential-equation method, is the natural route and would give k = n/C.
+The stringy trees were not tried with a balanced core: §9's fixed offsets (six spare copies of each number) do not fit when a remainder has only one or two free nodes.
+
 ## Check
 `python3 check_bound.py` (numpy, seconds) prints ALL PASSED: the lemma of §4 by hill-climbing (largest |η|²/(kΔ) found 0.16, allowed 4; control without the slopes of H: above 10⁴); the δ = 1 inequality of §3 on 3000 instances;
 the two averages against sampling; q ≥ n/18 on 1500 trees; the constants (control: 10⁵ in place of 10⁷ fails).
