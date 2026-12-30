@@ -7104,20 +7104,19 @@ distance 1). **Observation**: a node joined to the centres of two stars, any siz
 at most 3, up to 117 nodes (`src/enddist/twostars.cpp`; an independent complete search agrees to 17 nodes). From 29
 nodes on the worst distance is 0, 1, 2, 3 as n leaves 1, 2, 3, 0 on division by 4.
 
-## 45. Every tree is graceful modulo 6
+## 45. Every tree is graceful modulo 6 and modulo 7
 
 ![a tree with a piece cut off and put back, and its linear diagram](figures/gracious6_B.png)
 
-**Theorem (Proved; 30 Dec 2026).** Every tree is 6-gracious: its nodes can be numbered with remainders modulo 6 so that the numbers contain each
+**Theorem (Proved; 30 Dec 2026).** Let k = 6 or 7. Every tree is k-gracious: its nodes can be numbered with remainders modulo k so that the numbers contain each
 remainder as often as 0, 1, ..., m do and the lengths (upper colour minus lower colour) as often as 1, 2, ..., m do, m being the number of edges.
 Using the method of Grannell, Griggs and Holroyd ([*Modular gracious labellings of trees*](https://doi.org/10.1016/S0012-365X(00)00318-6),
 Discrete Math. 231, 2001), who proved it modulo 2, 3, 4 and 5: detach a piece that uses every remainder equally often, label what is left, put the piece back.
 
-* The list has 109 pieces. That every tree with at least 6 edges contains one is a written argument for every size; two separate programs confirm that half
-  (one with the first list of 2,301 pieces). **Machine-only:** the 519 labellings of the 109 pieces, checked by three programs.
-* **Modulo 7:** a list of 1,943 pieces passes both halves; referee A stands, reader B at work, so not yet Proved.
+* The lists have 109 pieces (k = 6) and 236 pieces (k = 7). That every tree with at least k edges contains one is a written argument for every size; two separate programs confirm that half
+  (one with the first, longer lists of 2,301 and 1,943 pieces). **Machine-only:** the 519 and 1,148 labellings of these pieces, checked by more than one program.
 * **Modulo every k**, for large trees without k leaves at one node: [`STEP.md`](src/gracious/STEP.md), written argument with the referees, not yet Proved.
 * For k more than twice the number of edges, k-gracious is gracious (their Proposition 1), so no fixed k gives the conjecture.
 
 Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, check in `notes/proofs/check_gracious6_B/`); first writer
-[`src/gracious/WRITEUP.md`](src/gracious/WRITEUP.md); referee [`gracious6_A.md`](tools/meet/referee/gracious6_A.md). Ledger rows 484, 491.
+[`src/gracious/WRITEUP.md`](src/gracious/WRITEUP.md); referee [`gracious6_A.md`](tools/meet/referee/gracious6_A.md). Ledger rows 484, 489, 491, 494.
