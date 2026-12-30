@@ -59,3 +59,4 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 30 Dec 00:41 UTC: budget raised by the author (CLAUDE.md): no new research launches from 80%; from 85% only finish running checks; at 90% every session stops. Replaces the 75% line. Last figure 65% at 00:13.
 * 30 Dec 01:05 UTC (helm): check that a report's file name is free before naming it in a brief. Reader B on sixteen only after fifteen's reader B passed. Wake the helm: fifteen, tips, or a failed referee.
 * 30 Dec 01:22 UTC: star-slicing unit launched by the helm's order (brief 2026-12-30_star_slicing, row 448 by the helm). Tell the helm at the first NO.
+* 30 Dec 01:57 UTC: by the helm's order launched the payback-pieces unit (brief modular_payback) and the Grannell transcription (brief transcribe_gracious).
