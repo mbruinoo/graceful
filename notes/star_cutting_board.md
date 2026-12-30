@@ -24,7 +24,10 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | longest lengths first, no backtracking, best order | builds 171 of 235, 391 of 551, 927 of 1,301 at 11, 12, 13 | S+ | rulebook |
 | longest lengths first, ties chosen well, best order | misses 0 trees to 9 nodes, then 2, 6, 21, 53 at 10 to 13 ([list](../src/rulebook/misses/longest_first_S.txt)); S+: [list](../src/rulebook/misses/longest_first_Splus.txt). Three or more equal branches at one node: 39 of the 53 (all 13-node trees: 667 of 1,301) | S | rulebook |
 | the numbers and lengths so far do not decide the next move | pair at 10 nodes, fixed order | S+ | rulebook |
-| a piece of 2k edges at one node is a zero-debt cut mod k | k = 3 to 7 | mod k | payback |
+| a piece of 2k edges at one node is a zero-debt cut mod k (unrefereed, one program, `src/gracious/rooted.py`: every shape) | k = 3 to 7; 3k edges too for k = 4, 5 | mod k | payback |
+| a piece of k edges at one node is **not** always one (unrefereed) | fails for k = 4, 5, 7 to 10 (root with two children carrying only leaves); none fails for k = 3, 6 | mod k | payback |
+| zero-debt pieces cut at up to 3 nodes, plus relabelling the node next to a cut, serve every large tree (unrefereed reproduction of the Classical theorems; one program, `src/gracious/close3.py`) | k = 2, 3, 4, 5; most edges in a piece 4, 6, 12, 20 (caps tried, not minima) | mod k | payback |
+| the same for k = 6: not closed (unrefereed). Three pieces of two 2-edge branches each, at three nodes of one colour, do not always go back; cuts from one side of the tree only are not enough (the stuck trees have a piece from the other side) | pieces to 42 edges | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
