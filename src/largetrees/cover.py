@@ -30,11 +30,11 @@ def eliminate(cons,vars_,cap=250):
     """remove the variables, keeping only integer points that certainly extend (dark shadow). vars_ None: cheapest first.
     Gives up (None) if the list of inequalities grows past cap."""
     left=list(vars_) if vars_ is not None else None
-    todo=set(k for c in cons for k in c if k[0]=='X') if vars_ is None else None
+    todo=dict.fromkeys(k for c in cons for k in c if k[0]=='X') if vars_ is None else None
     while (left if left is not None else todo):
         if left is not None: x=left.pop(0)
         else:
-            x=min(todo,key=lambda v:sum(c.get(v,0)>0 for c in cons)*sum(c.get(v,0)<0 for c in cons)); todo.remove(x)
+            x=min(todo,key=lambda v:sum(c.get(v,0)>0 for c in cons)*sum(c.get(v,0)<0 for c in cons)); del todo[x]
         lo=[c for c in cons if c.get(x,0)>0]; up=[c for c in cons if c.get(x,0)<0]; rest=[c for c in cons if c.get(x,0)==0]
         if len(lo)*len(up)>cap*8: return None
         for p in lo:

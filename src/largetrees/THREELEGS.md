@@ -1,11 +1,19 @@
-# Three legs of 18 or more, any lengths; so six-leg spiders with long legs (30 Dec 2026)
+# Every three-leg spider but twelve has an α-labelling with 0 on the centre; so every six-leg spider is graceful (30 Dec 2026)
 
-**Found** (first draft, computer-assisted, not refereed). **Every spider with three legs of at least 18 nodes each has an α-labelling with 0
-on the centre**, whatever the three lengths are. Gluing two of them at the centres (Huang, Kotzig and Rosa 1982):
-**every spider with six legs of at least 18 nodes each is graceful** (indeed has an α-labelling). Nothing is asked about how the lengths
-compare. With Panpa, Imnang and Wasuanankul 2025 (every three-leg spider is graceful with 0 on the centre): **a six-leg spider is
-graceful if three of its legs have at least 18 nodes**, the other three arbitrary. Six-leg spiders were not found settled in what we have
-read (spiders are settled up to five legs).
+**Found** (first draft, computer-assisted, not refereed).
+
+1. **Every spider with three legs has an α-labelling with 0 on the centre, except exactly twelve**, which have none: legs (1,2,2),
+   (2,2,2), (2,2,3), (2,2,4), (2,2,6), (2,3,3), (2,4,4), (3,3,3), (3,4,4), (4,4,4), (4,4,5), (4,4,6).
+2. **Every spider with six legs is graceful**, whatever the six lengths are. Split the legs into two threes with one three not among
+   the twelve, and glue the two spiders at their centres (Huang, Kotzig and Rosa 1982). The other three only need a graceful labelling
+   with 0 on the centre, which every three-leg spider has (Panpa, Imnang and Wasuanankul 2025). Only 18 six-leg spiders, all with
+   legs of at most 6 nodes, have no such split; each has a graceful labelling found by search.
+
+   **Panpa and others are not needed** (helm, 30 Dec): an α-labelling with 0 on the centre is also graceful, and each of the twelve exceptions has a graceful labelling with 0 on the centre ([`twelve.py`](twelve.py), seconds). So part 1 gives again that every three-leg spider has one.
+
+Prior work as far as we have read: spiders are settled up to five legs (Panpa and others 2025); six legs only in special cases
+(Bahls, Lake and Wertheim 2010; Shan and Zhong, arXiv:2605.14295), and conditionally (arXiv:2607.12597, Prop. 3.8). One web search on
+30 Dec found nothing further; a proper literature pass has not been made.
 
 This supersedes the inequalities of [`FEWLEAVES.md`](FEWLEAVES.md); that page's hand proof stays the readable special case.
 
@@ -19,7 +27,7 @@ orders of the same kind of blocks.)*
 | Handle | Plain meaning |
 |---|---|
 | places | colour the nodes in two colours; number each colour 0, 1, 2, …; α-labelling = the sums along the edges are 0, …, n − 2, once each |
-| block, boundary, cut edge | a piece of a leg (a path) labelled by itself and stacked above the others; between neighbouring blocks; a tree edge between two blocks |
+| block, boundary, cut edge | a piece of a leg (a path) labelled by itself and stacked above the others; between neighbouring blocks; a tree edge joining two different blocks, not necessarily neighbouring ones |
 | arrangement | how many pieces each leg has (1, 2 or 3), the order of the blocks, and which tree edge serves which boundary |
 | polyhedron | the set of leg lengths (given by linear inequalities) for which one arrangement certainly has cut points |
 
@@ -32,35 +40,33 @@ leg lengths and the cut points; the exception is n ≠ 4x + 1, one side or the o
 shadow" rule (which only keeps lengths for which whole cut points certainly exist) gives a polyhedron of leg lengths. Finitely many of
 them cover everything, and that last statement is a quantifier-free question for a solver.
 
-## The proof, part by part (legs a ≤ b ≤ c, a ≥ 18)
+## The proof, part by part (legs a ≤ b ≤ c)
 
-| Part | How | Run |
+| Legs | How | Run |
 |---|---|---|
-| not all three equal and even | 166 polyhedra in the eight parity classes, listed as (arrangement, sample triple, cut points) in [`cert/`](cert); z3 shows their union is everything | `python3 check.py cover` |
-| all equal and even, a ≥ 28 | two arrangements with one leg in three pieces (its first piece 1 node); 3 half-lines | `python3 equal.py` |
-| all equal and even, a = 18 … 26 | a labelling each, by search | `./side3 -one "<arrangement of equal.py>" a a a` |
+| a ≥ 18, not all equal and even | 166 polyhedra in eight parity classes, listed as (arrangement, sample triple, cut points) in [`cert/`](cert); z3 shows their union is everything | `python3 check.py cover` |
+| all equal and even, a ≥ 28 | two arrangements with one leg in three pieces; 3 half-lines | `python3 equal.py` |
+| a ≤ 17 | 1111 polyhedra in [`cert/short/`](cert/short), 68 cases (a, parities), at most two pieces per leg; 22 single triples are left out and go to the last row | `python3 check.py short` |
+| a = b = 2, c ≥ 14, c ≠ 18 | one arrangement with the long leg in three pieces | `python3 family22.py` |
+| the single triples left over (47 checked, with (2,2,c) for c ≤ 13 and 18, and equal even legs up to 26) | a labelling by search, or the exhaustive [`brute3.py`](brute3.py) shows there is none: the twelve | `python3 points.py` |
+| six legs | the 18 spiders with no good split, by search | `python3 sixlegs.py rest` |
 
-Everything here is **machine-only**: there is no hand argument for the covering. The certificate was found by
-[`cegar.py`](cegar.py) (ask the solver for an uncovered triple, find an arrangement for it, add its polyhedron), but checking it needs
-only [`cover.py`](cover.py) (the inequalities and the elimination), [`check.py`](check.py) and z3.
+Build first: `g++ -O2 -o side3 side3.cpp`; needs `z3-solver`; run with `PYTHONHASHSEED=0`. The certificates were produced by
+[`cegar.py`](cegar.py) (`sh short.sh` for the short legs); checking them uses [`cover.py`](cover.py) (the inequalities and the
+elimination), [`check.py`](check.py) and z3. Everything here is **machine-only**: there is no hand argument for the covering.
 
-**Independent of the polyhedra:** `python3 check.py build 1500 45 90` takes random triples at ratios from 1 to over 10, gets cut points
-from a separate C++ program ([`side3.cpp`](side3.cpp)), builds the whole labelling and checks it from the definition: 1,500 spiders up
-to 1,098 nodes, no failure. Build first: `g++ -O2 -o side3 side3.cpp` (needs `z3-solver`).
-
-## Small legs
-
-*Observation* (exhaustive over arrangements with at most three pieces per leg, `./side3 -t 3 1 20 9`): for every a ≤ b ≤ c ≤ 2a with
-a ≤ 20 there is an arrangement, except (1,2,2), (2,2,2), (2,2,3), (2,2,4), (2,3,3), (2,4,4), (3,3,3), (3,4,4), (4,4,4), (4,4,5),
-(4,4,6); and **those eleven spiders have no α-labelling with 0 on the centre at all** ([`brute3.py`](brute3.py), exhaustive).
-
-## What is not reached
-
-* Three-leg spiders with a shortest leg below 18 and the longest more than twice the shortest (so: six-leg spiders in which four or
-  more legs are short).
-* Seven or more legs; trees with more than one branch node.
+**Independent of the polyhedra** (labellings built whole and checked from the definition):
+`python3 check.py build 1500 45 90`: 1,500 three-leg spiders up to 1,098 nodes, legs of 18 or more.
+`python3 sixlegs.py random 3000 1 90`: 1,063 random six-leg spiders up to 244 nodes, short legs included. No failure in either.
 
 ## For a referee
 
-The inequalities in [`cover.py`](cover.py) against the stacking rule; the elimination (dark shadow only, so sound); that `check.py cover`
-reads the region 18 ≤ a ≤ b ≤ c and excludes only equal even; the equal even case; and the two cited facts at their exceptions.
+To check: (i) the glued labelling of claim 2 (the three-leg α-labelling puts the centre at the end of its half; `sixlegs.py:six`
+does the gluing and tests the result); (ii) that the polyhedra are sound, that is, a point in one really has whole cut points
+(`cover.py:eliminate`, dark shadow); (iii) a second program for the covering, not sharing `cover.py`; (iv) the Huang–Kotzig–Rosa and
+Panpa statements as used (the Panpa paper is noted in `notes/papers_read_3.md`; for the 18 spiders and the random runs neither is
+needed beyond the gluing).
+
+## What is not reached
+
+Seven or more legs: the gluing uses the α-labelling once per side and does not leave the centre at the end, so it does not repeat.

@@ -5,6 +5,7 @@
 import sys, subprocess, time, itertools, random, z3
 from cover import systems, clean, eliminate
 N0=18
+FIX=None
 A,B,C=z3.Ints('A B C'); V={'A':A,'B':B,'C':C}
 def parse(line):
     w=line.split(); k=[int(x) for x in w[1:4]]; n=sum(k); order=[int(x) for x in w[5:5+n]]; bdl=[int(x) for x in w[6+n:6+2*n]]
@@ -61,17 +62,19 @@ def witness(h,pl,t,cuts):
 def zpoly(p): return z3.And([z3.Sum([v*V[k] for k,v in c.items() if k!='1'])+c.get('1',0)>=0 for c in p])
 def region(pl):
     a,b,c=2*A+pl[0],2*B+pl[1],2*C+pl[2]
-    cons=[a>=N0,a<=b,b<=c]
+    cons=[a>=N0,a<=b,b<=c] if FIX is None else [a==FIX,a<=b,b<=c]
+    if FIX==2: cons.append(b>=3)          # legs 2, 2, c are the family of family22.py
     if pl==(0,0,0): cons.append(z3.Not(z3.And(a==b,b==c)))
     return (a,b,c),cons
 if __name__=="__main__":
     pl=tuple(int(ch) for ch in sys.argv[1]); out=sys.argv[2]; limit=float(sys.argv[3]); rng=random.Random(5); t0=time.time()
+    if len(sys.argv)>4: globals()['FIX']=int(sys.argv[4])
     (a,b,c),cons=region(pl); s=z3.Solver(); s.add(cons); used=[]; n=0; lost=0
     open(out,'w').close()
     while time.time()-t0<limit:
         if s.check()!=z3.sat: break
         m=None
-        extra=[a<=N0+rng.choice([6,12,30]), c<=rng.choice([50,70,100,200])]
+        extra=[a<=N0+rng.choice([6,12,30]), c<=rng.choice([50,70,100,200])] if FIX is None else [c<=rng.choice([30,50,100])]
         if rng.random()<0.5: extra.append(b-a>=rng.choice([0,2,4,8,16]))
         if rng.random()<0.5: extra.append(c-b>=rng.choice([0,2,4,8,16]))
         if rng.random()<0.5: extra.append(c>=rng.choice([2,3])*a)
@@ -96,7 +99,12 @@ if __name__=="__main__":
                         h,cuts=parse(l); p=witness(h,pl,t,cuts)
                         if p is not None: done=l.split(' cuts')[0]; usedcuts=[str(x) for x in cuts]; used.append(done); break
                 if done: break
-                if not cand: print("NO ARRANGEMENT",t,flush=True); sys.exit(1)
+                if not cand:
+                    # no arrangement with at most two pieces per leg: a single triple, recorded as a point (check.py
+                    # labels it by a three-piece search, or lists it as one of the eleven without such a labelling)
+                    done='point'; break
+        if done=='point':
+            s.add(z3.Not(z3.And(a==t[0],b==t[1],c==t[2]))); open(out,'a').write('point | %d %d %d |\n'%t); continue
         if not done:
             lost+=1; print("lost",t,flush=True); s.add(z3.Not(z3.And(a==t[0],b==t[1],c==t[2])))
             if lost>15: break

@@ -11,7 +11,7 @@ struct Srch{
   int L[3], k[3], len[3][3], st[3][3], B; int nb[9], n0[9], M[9]; int pos[3][3]; int H; Sol*out; int bd[3][3];
   vector<pair<int,int>>*BL; vector<int>*PERM; set<string> seen;
   void report(){ char buf[200]; int m=sprintf(buf,"k %d %d %d order",k[0],k[1],k[2]); for(int x:*PERM) m+=sprintf(buf+m," %d",10*(*BL)[x].first+(*BL)[x].second); m+=sprintf(buf+m," bd");
-    for(int i=0;i<3;i++) for(int j=0;j<k[i];j++) m+=sprintf(buf+m," %d",bd[i][j]); if(seen.insert(buf).second){ if(seen.size()>400){ fflush(stdout); exit(0); } printf("%s cuts",buf); for(int i=0;i<3;i++){ int e=0; for(int j=0;j+1<k[i];j++){ e+=len[i][j]; printf(" %d",e); } } puts(""); } }
+    for(int i=0;i<3;i++) for(int j=0;j<k[i];j++) m+=sprintf(buf+m," %d",bd[i][j]); if(seen.insert(buf).second){ if(seen.size()>400 || (getenv("FIRST") && seen.size()>1)){ fflush(stdout); exit(0); } printf("%s cuts",buf); for(int i=0;i<3;i++){ int e=0; for(int j=0;j+1<k[i];j++){ e+=len[i][j]; printf(" %d",e); } } puts(""); } }
   bool leg(int i,int j,int P,unsigned used){ // node st[i][j] (inner end of piece j of leg i) has global place P
     int q=pos[i][j], s=st[i][j], n=len[i][j]; int col=s&1; int loc=P-(col? nb[q]-n0[q] : n0[q]); int half=(n-1)/2;
     if(loc<0||loc>half) return 0; if(n%4==1&&n>1&&loc==n/4) return 0;
