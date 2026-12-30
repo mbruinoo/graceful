@@ -319,6 +319,11 @@ Edges are sized by length, paths and legs by counting nodes: *an edge of length 
 line; *a path of 4 nodes* is four nodes in a row. (The literature also says "a path of length 3" for that path,
 counting its three edges.)
 
+## Linear diagram
+
+Nodes on a line at 0, 1, 2, …, with edges drawn as arcs above it. The preferred name for the picture; older pages say
+*graceful line*. Picture under [Slot](#slot).
+
 ## Graceful line
 
 The picture of a [graceful labelling](#graceful-labelling): one node on every slot, one arc of every length. Picture
