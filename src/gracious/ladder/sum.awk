@@ -1,0 +1,1 @@
+{T++; tot+=$8; no+=$10; if($10>0)bad++} $6==1{oddT++; ot+=$8; on+=$10; op+=$12} END{printf "trees %d with-failure %d  labellings %d nolift %d (%.3f) | allodd trees %d lab %d nolift %d parity %d\n",T,bad,tot,no,no/tot,oddT,ot,on,op}

@@ -1,0 +1,36 @@
+(4,) sum D 1 trials 40 failures {}
+(4,) sum D 60 trials 40 failures {}
+(4,) sum D 300 trials 40 failures {}
+(4,) diff D 1 trials 40 failures {}
+(4,) diff D 60 trials 40 failures {}
+(4,) diff D 300 trials 40 failures {}
+(6,) sum D 1 trials 40 failures {}
+(6,) sum D 60 trials 40 failures {}
+(6,) sum D 300 trials 40 failures {}
+(6,) diff D 1 trials 40 failures {}
+(6,) diff D 60 trials 40 failures {}
+(6,) diff D 300 trials 40 failures {}
+(2, 2) sum D 1 trials 40 failures {}
+(2, 2) sum D 60 trials 40 failures {}
+(2, 2) sum D 300 trials 40 failures {}
+(2, 2) diff D 1 trials 40 failures {}
+(2, 2) diff D 60 trials 40 failures {}
+(2, 2) diff D 300 trials 40 failures {}
+(2, 4) sum D 1 trials 40 failures {}
+(2, 4) sum D 60 trials 40 failures {}
+(2, 4) sum D 300 trials 40 failures {}
+(2, 4) diff D 1 trials 40 failures {}
+(2, 4) diff D 60 trials 40 failures {}
+(2, 4) diff D 300 trials 40 failures {}
+(3, 3) sum D 1 trials 40 failures {}
+(3, 3) sum D 60 trials 40 failures {}
+(3, 3) sum D 300 trials 40 failures {}
+(3, 3) diff D 1 trials 40 failures {}
+(3, 3) diff D 60 trials 40 failures {}
+(3, 3) diff D 300 trials 40 failures {}
+(12,) sum D 1 trials 40 failures {}
+(12,) sum D 60 trials 40 failures {}
+(12,) sum D 300 trials 40 failures {}
+(12,) diff D 1 trials 40 failures {}
+(12,) diff D 60 trials 40 failures {}
+(12,) diff D 300 trials 40 failures {}
