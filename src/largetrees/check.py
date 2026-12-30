@@ -1,5 +1,7 @@
-# Checks of the three-leg theorem (NEAREQUAL.md).
+# Checks of the three-leg theorem (THREELEGS.md).
 #   python3 check.py cover           z3: the certificate cert/*.txt covers every 18 <= a <= b <= c (not all equal even)
+#   python3 check.py short           z3: cert/short/*.txt covers every a <= b <= c with a <= 17, but for listed single
+#                                    triples, equal even legs, and legs 2, 2, c
 #   python3 check.py build N amax    N random triples: arrangement from the certificate, cut points by side3, labelling
 #                                    built and checked from the definition
 import sys, subprocess, random, time, z3
@@ -21,6 +23,30 @@ def cover():
         r=s.check(); ok&= r==z3.unsat
         print("parities",p,n,"polyhedra:","covered" if r==z3.unsat else r,flush=True)
     print("ALL COVERED" if ok else "GAPS")
+
+def short():
+    """the same for a shortest leg a = 1..17 (cert/short/a-parities.txt). Lines "point | a b c |" are single triples
+    that the file leaves out; points.py deals with each of them."""
+    import cegar
+    ok=True; n=0; points=set()
+    for a in range(1,18):
+        cegar.FIX=a
+        for q in itertools.product((0,1),repeat=2):
+            pl=(a%2,)+q; (A_,b,c),cons=cegar.region(pl); s=z3.Solver(); s.add(cons)
+            for l in open('cert/short/%d-%d%d%d.txt'%((a,)+pl)).read().split('\n'):
+                if not l: continue
+                arr,t,cuts=[x.strip() for x in l.split('|')]; t=tuple(map(int,t.split()))
+                if arr=='point': points.add(t); s.add(z3.Not(z3.And(A_==t[0],b==t[1],c==t[2]))); continue
+                h,_=parse(arr); cuts=list(map(int,cuts.split()))
+                # both ways of removing the cut points are exact on what they keep; take whatever either one gives
+                got=[p for p in (polyhedron(h,pl,t,cuts),witness(h,pl,t,cuts)) if p is not None]
+                assert got,l
+                for p in got: s.add(z3.Not(zpoly(p)))
+                n+=1
+            r=s.check(); ok&= r==z3.unsat
+            if r!=z3.unsat: print("a =",a,pl,r,s.model() if r==z3.sat else '')
+        print("a =",a,"done",flush=True)
+    print("ALL COVERED" if ok else "GAPS",n,"polyhedra,",len(points),"single triples left to points.py")
 
 def build(h,cuts,a,b,c):
     """the labelling of S(a,b,c) from an arrangement and its cut points; checked from the definition"""
@@ -46,9 +72,11 @@ def build(h,cuts,a,b,c):
     assert graceful(edges,f),(a,b,c)
     low=[x for key,x in f.items() if key=='u' or key[1]%2==0]
     assert sorted(low)==list(range(len(low))) and f['u']==max(low)      # alpha, centre at the end of its half
+    return f, centre
 
 if __name__=="__main__":
     if sys.argv[1]=='cover': cover()
+    elif sys.argv[1]=='short': short()
     else:
         N,amax=int(sys.argv[2]),int(sys.argv[3]); rng=random.Random(1); done=0; big=0; t0=time.time()
         arr={}
