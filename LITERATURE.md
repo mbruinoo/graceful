@@ -134,7 +134,7 @@ notes, not in the papers. Not in the folder, so not copied: Koh, Rogers, Tan 197
 | [OEIS A394273](https://oeis.org/A394273), [A342225](https://oeis.org/A342225) | counts of two-level labellings of trees and of all graphs | entries read; A394273 to 10 terms re-counted by brute force |
 | MathWorld, Graceful Tree Conjecture, "Leaf extensions" (Pegg, Weisstein) | the leaf clause without levels, through 22 nodes ([notes](notes/three_levels_literature_27dec.md)) | section read 27 Dec 2026 |
 | Bunge, Chantasartrassmee, El-Zanati, Vanden Eynden, J. Graph Theory 2013 | tripartite labellings; a relative of the three-level divisor argument | **snippet** |
-| Bell, Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 | new gracious families | **not opened**; via Gallian |
+| Bell, Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 | 2k+1 compatible equal-size graceful pieces glued at 0 to a graceful graph with k edges; keeps gracious | **read** 30 Dec ([notes](notes/papers_read_12_graceful_pairings.md)); re-programmed |
 | Beck, Zaslavsky, *Inside-out polytopes*, [arXiv:math/0309330](https://arxiv.org/abs/math/0309330) | regions and walls ([notes](notes/walls_dimensions_26dec.md)) | search summary only: counts integer points off a set of planes |
 | Younso, hexagon [2612.01815v1](https://hexagonmath.org/2612.01815v1), [2612.01855v1](https://hexagonmath.org/2612.01855v1), [2612.01856v1](https://hexagonmath.org/2612.01856v1) | completion and repair of partial lines | **opened, read in full** (estimates of 01855 not checked). The shape of the old tree is free or changes |
 | Younso, hexagon [2612.01858v1](https://hexagonmath.org/2612.01858v1), [2612.02571v1](https://hexagonmath.org/2612.02571v1) | counting; reflections x to m−x | **opened, read in full.** Different maps from the loops of §30 |
@@ -177,7 +177,7 @@ other than 0 at the first spine node of a caterpillar with leaves (§36); a leaf
 
 ## Wanted and not reached
 
-Bell and Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 · Suparta and Ariawan, *Expanding graceful trees*, Electron. J. Graph Theory Appl. 8 (2020) 217–232 (both use the piece layout rule, from search summaries) · Golomb 1972 · Chung, Hwang, Ars Combin. 11 (1981) ·
+Suparta and Ariawan, *Expanding graceful trees*, Electron. J. Graph Theory Appl. 8 (2020) 217–232 (both use the piece layout rule, from search summaries) · Golomb 1972 · Chung, Hwang, Ars Combin. 11 (1981) ·
 Balbuena et al. 2007 · Koh, Rogers, Tan, *Two theorems on graceful trees*, Discrete Math. 25 (1979) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; **Barrientos, Minion 2020** (free, host blocked; open first); Hossain and others 2014; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
 0-rotatable caterpillars · Horton's thesis · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).
 
