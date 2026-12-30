@@ -9,7 +9,8 @@
 | 9 | 4.0·10⁹ | 6.6·10²⁷ |
 | 11 | 6.3·10⁹ | 1.5·10²⁸ |
 
-**Trees with many leaves (§8, first version, unrefereed):** with no Fourier step, max(7·10⁴ k ln(32k²), 180 c k ln(8k²)) edges suffice when at least 1/9 of the nodes are leaves, at most c at any one node; and any k leaves can be added to a k-gracious tree at nodes of one colour whose numbers add to 0 mod k.
+**Superseded the same day by an elementary argument (§8–§9, no Fourier analysis, no local limit theorem; §9 first version, unrefereed).** Every tree with fewer than k leaves at every node and
+**m ≥ max(3·10⁵ k ln(32k²), 180 c k ln(8k²))** edges is k-gracious, c ≤ k − 1 being the most leaves at one node. For k = 8, 9, 11 that is 1.8·10⁷, 2.1·10⁷, 2.7·10⁷ edges. §3–§7 below are kept as the first route.
 
 Still far beyond any exhaustive check. The corollary of [step B](../../notes/proofs/step_B_30dec.md) holds with the new number: a smallest tree that is not k-gracious has fewer than 10⁷k² ln(16k) edges.
 The proof is step B's, with four steps replaced (below). Its sections 1, 3, 4 and the frame of sections 7 and 8 are used unchanged and not repeated.
@@ -118,7 +119,7 @@ The lost factor is in the constant: about 2k² measured against 5·10⁵ k² ln(
 Erdős–Ginzburg–Ziv (1961): any 2k − 1 residues contain k that add to 0.
 
 **Theorem A (adding k leaves anywhere).** Let x be a k-gracious labelling of T, and p₁, …, p_k nodes of one colour, repeats allowed, with **Σ x(p_i) ≡ 0**. Then T with a new leaf at each p_i is k-gracious.
-*Proof.* The leaves get y_i and their edges have length y_i − x(p_i), or x(p_i) − y_i, by the colour. Hall's theorem (with c_i = x(p_i), or −x(p_i)) makes the y_i and the lengths each all of Z_k once, so every count rises by 1, as the wanted counts do. ∎
+*Proof.* The leaves get y_i and their edges have length y_i − x(p_i), or x(p_i) − y_i, by the colour. Hall's theorem with c_i = x(p_i) gives y_i and l_i = y_i − x(p_i), each all of Z_k once; the edge's length is l_i or −l_i, the same sign for all i, so it makes the y_i and the lengths each all of Z_k once, so every count rises by 1, as the wanted counts do. ∎
 
 ![five leaves added mod 5](../../figures/add_leaves.png)
 
@@ -131,7 +132,7 @@ With c bounded this is of order k ln k; in the worst case c = k − 1 of order k
 *Proof.* n = m + 1; I = the leaves of the commoner colour, q ≥ n/18; colour so that I is top; R the rest, numbered uniformly at random; z_u = the number on the neighbour of u ∈ I. Let N_y, M_l be how many more nodes numbered y and edges of length l
 are wanted (wanted counts less those in R). Both add to q. We need a bijection from I to pairs (y_u, l_u) with y_u − l_u = z_u using each y N_y times and each l M_l times.
 1. *Patterns.* n_z = #{u : z_u = z} is a sum over parents of independent terms of size ≤ c, with mean q/k and variance ≤ cq/k. Bernstein: P(n_z < q/(2k)) ≤ e^{−q/(10ck)}. Since q ≥ 10ck ln(8k²), all z have n_z ≥ q/(2k) with failure ≤ 1/(8k).
-2. *Wanted counts nearly flat.* Each of N_y, M_l is within 1 of q/k in mean, and is a binomial away from its mean. With L = ln(32k²), Δ = √(3nL/k), Chernoff gives all 2k within Δ + 1 of q/k with failure ≤ 1/(8k).
+2. *Wanted counts nearly flat.* Each of N_y, M_l is within 1 of q/k in mean, and is a binomial away from its mean. With L = ln(32k²), Δ = √(3nL/k), Bernstein gives all 2k within Δ + 1 of q/k with failure ≤ 1/(8k). (The variance of each binomial is at most n/k and n ≥ 3kL, so the exponent is at least 9L/8 above and 3L/2 below; its mean may be far smaller than n/k.)
 3. *Sum condition* (C): Σ_I z_u + Σ_l l·M_l − Σ_y y·N_y ≡ 0. It is step B's (C), of probability ≥ 1/k. So some numbering of R has 1, 2 and (C).
 4. *Take off the flat part.* s = the least of all N_y, M_l (≥ 0), a_y = N_y − s, b_l = M_l − s, all at most β ≤ 2Δ + 2, and Σa = Σb = d = q − ks.
 5. *The excess.* Match the multiset {y, a_y times} with {l, b_l times} at random. The number X_z of pairs with y − l = z has mean Σ_y a_y b_{y−z}/d ≤ β, and by Chatterjee's inequality for random matchings (*Probab. Theory Related Fields* 138 (2007), Prop. 1.1),
@@ -141,14 +142,47 @@ are wanted (wanted counts less those in R). Both add to q. We need a bijection f
 
 **It runs.** `check_hall.py` carries out these steps and recounts the whole tree. Ten random trees each, at least half the nodes leaves: all ten finish at 48 nodes (k = 3), 80 (k = 5), 704 (k = 11), 3968 (k = 31). (Sampled; the program redraws R up to 200 times.)
 
-## 9. Where it stops: free nodes with two neighbours
-For a tree with few leaves a free node has two neighbours, numbered z₁, z₂, and gives lengths y − z₁, y − z₂. The wanted analogue of Hall's theorem (y each once, the 2k lengths each value twice, when Σ(z₁ + z₂) ≡ 0) **fails**:
-k = 3, patterns (0,0), (0,0), (1,2). Among random groups it fails less often as k grows (26 of 20,000 at k = 11; exhaustive k ≤ 5, sampled above), so a choice of groups might do.
-If all nodes of a group have the same difference h = z₁ − z₂, Hall applies (y − z₁ all of Z_k once, hence y − z₂ too); but then each of the k classes h leaves up to 2k − 2 nodes over, about 2k² in all, and these have to be placed by exchanges.
-**This is the first step that resists**: a Hall-type statement for mixed differences, or exchanges that absorb about 2k² leftover nodes. Not attempted. (Expectation only: with exchanges, again about k² or k³ free nodes rather than k ln k.)
-The other route, exponential moments of T in §5: the mean of Re e^{iT+R} is itself about e^{−ck²/q}, so bounds by absolute values lose it; it would need a full cumulant expansion. Not attempted.
+## 9. Few leaves: choose the neighbours' numbers together
+**Status: first version, unrefereed.** The route (choose the two neighbours' numbers as z and z + h) is the acting helm's sketch; the proof below follows it.
+
+**Theorem C.** Let k ≥ 2 and let T have fewer than (m + 1)/9 leaves and **m ≥ 3·10⁵ k ln(32k²)** edges. Then T is k-gracious. (No condition on the number of leaves at a node.)
+**Theorem D.** With B and C: every tree with at most c < k leaves at each node and m ≥ max(3·10⁵ k ln(32k²), 180 c k ln(8k²)) is k-gracious. So a smallest tree that is not k-gracious has fewer than max(3·10⁵ k ln(32k²), 180 (k − 1) k ln(8k²)) edges.
+
+*Proof of C.* n = m + 1, L = ln(32k²), w = n/k ≥ 3·10⁵ L.
+
+**Free nodes and merged tree.** By §2 there is a set I of q ≥ n/18 nodes of one colour with disjoint closed neighbourhoods, each u ∈ I of degree 2 with both neighbours v, w of degree 2. Colour so that u is top.
+Fix h_u ∈ {0, 1} in advance, with h_u = 1 for n₁ = ⌈q/4⌉ of them. Delete u and identify v with w, for every u: the result T\* is a tree. Number the nodes of T\* uniformly at random and give v the number z_u of the merged node, w the number z_u + h_u.
+Every other node of T outside I takes its number from T\*. The edges not touching I are exactly the edges of T\*, and their lengths are those of T\* shifted by constants: **independent and uniform**. A free node numbered y gives lengths y − z_u and y − z_u − h_u.
+Let N_y, M_l be the numbers and lengths still wanted from I: Σ N = q, Σ M = 2q.
+
+1. **Sum condition** (C): Σ_I (2z_u + h_u) ≡ 2Σ_y y·N_y − Σ_l l·M_l. By step B's computation this reads Σ_{r ∉ I} (w_T(r) − 2)·x(r) ≡ const, with w_T = ±degree. In the numbers of T\* a merged node has coefficient −4 − 4 = −8 and a leaf −1 or −3.
+ These have no common factor, so the left side is uniform: **(C) has probability exactly 1/k**.
+2. **Flatness.** The count of a number y outside I is a sum over nodes of T\* of independent terms in {0, 1, 2}, with mean (n − q)/k and variance ≤ 2n/k; a length count is binomial. With Δ = √(6nL/k), Bernstein gives all 2k counts within Δ of their means with failure ≤ 1/(8k).
+ So each N_y is within Δ + 1 of q/k and each M_l within Δ + 1 of 2q/k.
+3. **Patterns.** n_{z,h} = #{u : z_u = z, h_u = h} is binomial (the merged nodes are different), so all n_{z,h} are at least half their means with failure ≤ 1/(8k).
+
+So some numbering of T\* has (C), 2 and 3. Fix it.
+
+4. **Flat part.** s = min(min_y N_y, min_l ⌊M_l/2⌋) − 6 ≥ 0, a_y = N_y − s, b_l = M_l − 2s. Then 6 ≤ a_y ≤ 2Δ + 9, b_l ≥ 12, Σa = d = q − ks and Σb = 2d.
+5. **Cut the excess lengths into d pairs**, each of type 0, {l, l}, or type 1, {l, l − 1}. Call l its *top*: a free node with h = type, z = y − top and number y gives exactly that pair of lengths.
+ * Since Σb is even, there is a set J of edges j—(j+1), j = 0, …, k − 2, of the path on Z_k whose vertices of odd degree are the l with b_l odd (j ∈ J iff b₀ + … + b_j is odd). Take a type 1 pair for each.
+ * A **move** at j replaces the pairs {j, j}, {j+1, j+1} by two copies of {j+1, j}: two more type 1 pairs, and the sum of all tops goes up by 1. Make m moves, at j = 0, 1, …, m − 1 (mod k), with k ≤ m < 2k. All other lengths are paired as doubles; b_l ≥ 12 leaves enough.
+ * t₁ = |J| + 2m is the number of type 1 pairs; 2k ≤ t₁ < 5k.
+6. **The number of moves.** We want t₁ ≡ n₁ (mod k). For odd k this fixes one m. For even k the parity of t₁ is that of Σ_l l·b_l (each pair has l + l′ ≡ h), and (C) says n₁ ≡ Σ l·b_l (mod 2): so two values of m work, differing by k/2.
+ Let Z = Σ_pairs (y − top) = Σ y·a_y − Σ tops, the sum of z over the nodes to be used; it goes down by 1 per move. By (C), 2Z ≡ 2Σ_I z_u − n₁ + t₁ ≡ 2Σ_I z_u. So Z ≡ Σ_I z_u for odd k; for even k the two values of m give Z differing by k/2, and **exactly one gives Z ≡ Σ_I z_u**.
+7. **Give the pairs their y.** Let S₁ = Σ z_u over the u with h_u = 1, and pick one type 1 pair P. The other t₁ − 1 < 5k type 1 pairs take y's drawn without replacement from five copies of each value. Then choose the y of P so that Σ_{type 1} (y − top) ≡ S₁; a_y ≥ 6 leaves a copy.
+ The type 0 pairs take the rest of the multiset {y, a_y times} in random order. By Chatterjee (as in §8, padding the first draw with 5k − t₁ + 1 blank pairs): with failure under 1/2 in all, every z is asked for at most 11 + 6 ln(8k) times by type 1 pairs, and at most 2β + 6 ln(8k) times by type 0 pairs, β = 2Δ + 9.
+ Both are below n_{z,h} ≥ half its mean when n/k ≥ 3·10⁵ L. So each pair gets its own free node of pattern (y − top, type).
+8. **The rest.** In each class h the free nodes left over number ≡ 0 (mod k) (class 1: n₁ − t₁; class 0: q − d = ks less that) and their z add to 0 (class 1 by the choice of P; class 0 because Z is the sum of all z). Split each class into zero-sum blocks of k by Erdős–Ginzburg–Ziv.
+ Hall gives each block numbers y using every value once with every y − z once; then y − z − h is every value once too. A block adds 1 to each number count and 2 to each length count, which fills s·1 and s·2. ∎
+
+**It runs.** `check_two.py`: steps 4 to 8 on random wanted counts not from trees, 300 of 300 for every k from 2 to 12; then whole labellings, recounted, on random trees with long paths (six each): all six finish at 100 nodes (k = 2), 250 to 500 (k = 5), 2000 (k = 10), 2200 (k = 11), 2400 (k = 12).
+Sampled, at sizes far below the theorem's.
+
+**What is left.** The c in Theorem D comes only from many-leaf trees whose leaves sit on few nodes (§8 step 1), and only matters for k above about 1800 with these constants. Whether k·ln k holds there is open; not tried.
+(For two neighbours numbered freely the Hall analogue is false: k = 3, patterns (0,0), (0,0), (1,2). That is why they are chosen together.)
 
 ## Check
 `python3 check_bound.py` (numpy, seconds) prints ALL PASSED: the lemma of §4 by hill-climbing (largest |η|²/(kΔ) found 0.16, allowed 4; control without the slopes of H: above 10⁴); the δ = 1 inequality of §3 on 3000 instances;
 the two averages against sampling; q ≥ n/18 on 1500 trees; the constants (control: 10⁵ in place of 10⁷ fails).
-`python3 check_hall.py` (about a minute) runs §8 and prints the counterexample of §9 as its control.
+`python3 check_hall.py` (seconds) runs §8 and prints the counterexample quoted at the end of §9 as its control. `python3 check_two.py` (about a minute) runs §9; it asserts that exactly one admissible number of moves satisfies the sum.
