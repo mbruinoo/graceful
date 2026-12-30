@@ -4,13 +4,12 @@
 
 > **For the author (delete before any use).**
 > **What is proved.** Pick any finite system of "numbers that wrap round" (an abelian group A with k elements). Every large enough tree can be labelled so that each number sits on equally many nodes, and occurs equally often as the sum on an edge (up to one in both). This was an open conjecture of 2022 (Conjecture 6.3 of Erickson and others). "Large enough" is about k² ln k nodes.
-> **Which proof this draft uses.** A new one, written today: a tree with many nodes that are not leaves can be labelled at random and then repaired (§5); a tree with few of them is trivial, give them all 0 (§3). **It is unrefereed:** a second reader has not yet passed it. An older, longer proof with two AI readers is kept behind it (notes at the end).
-> **Check first, in this order:** (1) Theorem A, case A (§5): one leaf at each parent is all the supply needed; (2) the gadget bookkeeping in Lemma 3 (§4); (3) the appendix on Hall's theorem.
-> **Machine-checked:** the whole theorem (sums, every finite abelian A) is now in Lean with no hypothesis (`lean/Cordial/Small.lean`, `Cordial.conjecture_6_3`); sizes much weaker than on paper; second rebuild not yet done. It does not check the lines of this draft, and it does not cover differences.
-> **Read by AI only:** everything here. No person has checked any line.
+> **The idea.** A tree with many nodes that are not leaves is numbered at random and then repaired, using one leaf per parent to take up what is short (§3, §4). A tree with few such nodes is easy: give them all 0 (§5).
+> **Who has checked it.** The proof here is copied from a file that an AI referee and an AI second reader passed (status Proved). **No person has checked any line.** The conjecture itself (sums) is also machine-checked in Lean, by a different argument.
+> **Check first, in this order:** (1) §3, the case with many parents of leaves; (2) §4, steps 3 and 4 (the pairs and the two cycles); (3) the appendix on Hall's theorem, which has had one AI referee only.
 > **Not claimed:** nothing about graceful labellings (there k must be larger than the tree). The search for earlier proofs found none, but had no list of citing papers.
 
-**Abstract.** For an abelian group A, a tree is *A-cordial* if its nodes (vertices) can be labelled by A so that the elements are used equally often, up to one, both on the nodes and as sums on the edges (Hovey 1991). We prove that for every finite abelian group A of order k, every tree with at least 2·10⁸k² ln(32k⁴) edges is A-cordial. Hence all but finitely many trees are A-cordial, which was conjectured by Erickson et al. The proof also works with differences in place of sums; for cyclic groups, every large tree is then k-gracious in the sense of Grannell, Griggs and Holroyd. The proof is elementary. For trees of bounded degree the size is linear in k.
+**Abstract.** For an abelian group A, a tree is *A-cordial* if its nodes (vertices) can be labelled by A so that the elements are used equally often, up to one, both on the nodes and as sums on the edges (Hovey 1991). We prove that for every finite abelian group A of order k, every tree with at least about k² ln k nodes is A-cordial. Hence all but finitely many trees are A-cordial, which was conjectured by Erickson et al. For cyclic groups every large tree is also k-gracious in the sense of Grannell, Griggs and Holroyd. The proof is elementary.
 
 ## 1. Introduction
 
@@ -20,23 +19,26 @@ Colour the nodes of T *top* and *bottom* so that every edge joins two colours. T
 
 Not all trees are A-cordial: for A = Z₂×Z₂ exactly the paths of 4 and 5 nodes fail [PW; EFK, Theorem 6.1]. Erickson et al. conjectured [EFK, Conjecture 6.3] that for every abelian group A all but finitely many trees are A-cordial.
 
-**Theorem 1.** *Let A be a finite abelian group of order k. Every tree with at least 2·10⁸k² ln(32k⁴) edges is A-cordial.*
+Let A = Z_{d₁} × … × Z_{d_g}, all d_i ≥ 2, have k ≥ 2 elements, and put L = ln(32k⁴) and W = ⌈max(4·10⁵L, 400g·ln(16gk⁴))⌉. (The second term matters only for enormous k.) An *inner* node is a node that is not a leaf.
 
-**Theorem 2.** *Every tree with at least 2·10⁸k² ln(32k⁴) edges is k-gracious.*
+**Theorem 1.** *Every tree with at least Wk inner nodes is A-cordial, and k-gracious when A = Z_k.* There is no condition on leaves or degrees.
 
-Both follow from a statement with no condition on the size of the tree beyond its *inner* nodes (nodes that are not leaves).
+**Theorem 2.** *Every tree with at least (Wk + 4)k nodes is A-cordial, and k-gracious when A = Z_k.*
 
-**Theorem A.** *Put W = 10⁸ ln(32k⁴). Every tree with at least Wk inner nodes is A-cordial, and k-gracious when A = Z_k.* The constant is far from best possible.
+**Corollary.** *For every abelian group A, all but finitely many trees are A-cordial.* This is [EFK, Conjecture 6.3]. (For an infinite group, number the nodes one at a time, each next to an earlier one: only finitely many elements would repeat a node number or an edge sum.)
 
-For an infinite abelian group, label the nodes one at a time, each next to an earlier one; only finitely many elements would repeat a node label or an edge sum. So Theorem 1 proves the conjecture for every abelian group.
+The Corollary has also been machine-checked in the Lean proof assistant, by a different argument with much larger sizes (`lean/Cordial/Small.lean`; restated in `lean/Cordial/SecondStatement.lean`).
 
-**Theorem 3.** *For every Δ there is C(Δ) such that every tree of maximum degree at most Δ with at least C(Δ)·k nodes is A-cordial for every abelian group A of order k, and is k-gracious.*
+**Sizes for small k.** The size in Theorem 2 is of order k² ln k, but its constant is large. A different finish, not given here, gives every tree with at least (2k + 2)K edges, K = max(5·10⁴k ln(32k²), 576gk ln(16gk²), 288k² ln(8k²)), which is of order k³ ln k and **smaller for every cyclic group of order below 1359**:
 
-Theorem 3 uses each label only a bounded number of times. It is incomparable with Theorem 1: the size is linear in k, but the degree is bounded and C(Δ) is very large.
+| k (cyclic) | 2 | 4 | 8 | 1000 | 10000 |
+|---|---|---|---|---|---|
+| Theorem 2, nodes | 1.0·10⁷ | 5.8·10⁷ | 3.0·10⁸ | 1.24·10¹³ | 1.6·10¹⁵ |
+| the other finish, edges | 2.9·10⁶ | 1.25·10⁷ | 5.5·10⁷ | 9.2·10¹² | 1.2·10¹⁶ |
 
 **Related work.** The reduction "take k leaves off one node" is Hovey's [H, Lemma 3; EFK, Lemma 4.1]. For cyclic groups, bounded degree and k large compared with Δ, Müyesser and Pokrovskiy [MP, §6] state that their methods confirm Hovey's conjecture; details are not given there. That regime has about as many labels as nodes; ours has far more nodes than labels.
 
-A 2025 preprint of Cichacz, Krupińska and Woźniak [CKW] observes that the conjecture of [EFK] is not true for general trees, and gives families of caterpillars: two stars with their centres adjacent or joined through one node, the numbers of leaves at the two centres being −1 modulo the exponent of the group. The obstruction used there is for labellings of a tree with exactly |A| nodes, on which each element must be used once. For a fixed group A there are only finitely many trees of that size. Members of these families with more than 2|A| nodes are A-cordial: label the two or three inner nodes 0 (Lemma 2(a)). So, as far as we can see, those examples are compatible with the conjecture in the form "all but finitely many" and with Theorem 1.
+A 2025 preprint of Cichacz, Krupińska and Woźniak [CKW] observes that the conjecture of [EFK] is not true for general trees, and gives families of caterpillars: two stars with their centres adjacent or joined through one node, the numbers of leaves at the two centres being −1 modulo the exponent of the group. The obstruction used there is for labellings of a tree with exactly |A| nodes, on which each element must be used once. For a fixed group A there are only finitely many trees of that size. Members of these families with more than 2|A| nodes are A-cordial: label the two or three inner nodes 0 (the argument of §5 for sums needs only that there are no more than ⌈n/|A|⌉ inner nodes). So, as far as we can see, those examples are compatible with the conjecture in the form "all but finitely many" and with Theorem 1.
 
 **What is left.** We checked all trees with up to n nodes for several non-cyclic groups by computer (two programs agree on every failure):
 
@@ -56,126 +58,135 @@ A 2025 preprint of Cichacz, Krupińska and Woźniak [CKW] observes that the conj
 
 Some failures on |A| nodes are known: if the exponent of A is more than 2, two stars joined through a middle node on |A| nodes are not A-cordial exactly when the exponent divides one of the two centre degrees (Jamison and Kinnersley, as quoted in [CKW, Theorem 1.3]).
 
-**Conjecture 4.** *Every tree with at least |A| + 2 nodes is A-cordial.*
+**Conjecture.** *Every tree with at least |A| + 2 nodes is A-cordial.*
 
-For each group in the table there is a failing tree with |A| + 1 nodes, so the bound would be best possible for these. For cyclic groups Conjecture 4 is weaker than Hovey's conjecture.
+For each group in the table there is a failing tree with |A| + 1 nodes, so the bound would be best possible for these. For cyclic groups this conjecture is weaker than Hovey's conjecture.
 
-## 2. Tools
+## 2. Definitions and tools
 
-**Hall's theorem** [Ha]. *If z₁, …, z_k ∈ A add to 0, there are two orderings y₁, …, y_k and w₁, …, w_k of the elements of A with y_i − w_i = z_i.* That is: the y_i are all different, and so are the y_i − z_i. A proof is in the appendix.
+T has n nodes and m = n − 1 edges and is coloured in two colours, top and bottom. A numbering x gives each node an element of A.
+* **Sums:** the value of edge ab is x(a) + x(b). **A-cordial:** node counts of any two elements differ by at most 1, and so do value counts.
+* **Differences** (A = Z_k, g = 1, e₁ = 1): the value is x(top) − x(bottom). **k-gracious:** node counts are those of 0, …, m mod k, value counts those of 1, …, m. Either colouring will do, as x ↦ m − x turns one into the other.
 
-**Erdős–Ginzburg–Ziv** [EGZ]. *Among any 2k − 1 elements of A some k add to 0.* (This is the theorem of [EGZ] for groups of prime order; for a subgroup B of order b with quotient of order a, one takes 2b − 1 disjoint sets of a elements with sum in B, one after the other out of 2ab − 1 elements, and b of these sums add to 0. See also [O].) Consequently a list of sk elements with sum 0 can be cut into s blocks of k elements, each with sum 0.
+**Counts aimed at**, N\* for nodes and M\* for values. Sums: N\*_a ∈ {⌊n/k⌋, ⌈n/k⌉}, total n, and N\*₀ = ⌈n/k⌉. Differences: the counts of 0, …, m. In both, **M\* is N\* with 1 taken off at 0**; so σ(M\*) = σ(N\*) =: S, each N\*_a is within 1 of n/k and each M\*_a within 1 of m/k.
 
-**Tail bounds.** We use the inequalities of Chernoff (a binomial variable with mean μ is at most μ/2 with probability at most e^{−μ/8}) and Bernstein (a sum of independent terms within B of their means, with total variance at most V, differs from its mean by t or more with probability at most 2 exp(−t²/(2(V + Bt/3)))).
+σ_A is the sum of all elements of A; 2σ_A = 0. Note g ≤ log₂ k < 0.37·L.
 
-**Swap lemma.** *Let y₁, …, y_d and l₁, …, l_d be in A, no value occurring more than β times among the y_i, nor more than β among the l_i. Then the y_i can be reordered so that no value occurs more than 2β + 2 times among the differences y_i − l_i.*
+**On a tree**, if the node numbers are independent and uniform, then so are the number of one node together with all edge values: each edge fixes the next number. So the values are independent and uniform. This stays true if some values are shifted by constants.
 
-*Proof.* Let K = 2β + 2 and suppose z₀ = y_i − l_i occurs more than K times. Call a difference *full* if it occurs at least K − 1 times; there are at most d/(K − 1) full ones. Call j bad if y_j − l_i or y_i − l_j is full. Each full value accounts for at most β indices j in either way, so at most 2βd/(K − 1) < d indices are bad. Swap y_i with y_j for a good j (note j ≠ i). One difference z₀ disappears, and each new difference was used at most K − 2 times before, so now at most K times. The total excess over K has decreased. ∎
+**Erdős–Ginzburg–Ziv.** *Among any 2k − 1 elements of A some k add to 0.* (Classical for Z_p; it passes from a subgroup B and from A/B to A: take out disjoint sets of |A/B| elements with sum in B until 2|B| − 1 are found.) So **a list of sk elements with sum 0 can be cut into s blocks of k with sum 0.**
 
-## 3. Leaves in blocks, and trees with few inner nodes
-
-A tree is called *good* if it is A-cordial (Theorem 1), or k-gracious with A = Z_k (Theorem 2). Colour the nodes *top* and *bottom*. When a set of nodes is still unlabelled and each of them sees one and the same label x on all its neighbours, its **pattern** is z = x for differences and z = −x for sums. Then a top node labelled y gives its edges the value y − z; a bottom leaf gives y − z for sums and z − y for differences.
-
-**Lemma 1 (blocks).** *Let P be a set of leaves of one colour, |P| = tk, whose neighbours are labelled and whose patterns add to 0. Then P can be labelled so that each element is used t times as a label and t times as a value.*
-*Proof.* Cut P into t blocks of k with pattern sum 0 (EGZ). By Hall a block can be labelled so that the y are all of A and the y − z are all of A. ∎
+**Hall** (Proc. AMS 3 (1952) 584). *If z₁, …, z_k ∈ A add to 0, the elements of A can be ordered y₁, …, y_k so that the y_i − z_i are again each element once.* So **a block of k free leaves with pattern sum 0 can be numbered with every element once and every value once** (for a leaf of value y − z; also for a leaf of value z − y).
 
 ![five leaves added at once](../../figures/add_leaves.png)
 
-*Figure 2. One block of leaves, modulo 5.*
+*Figure 2. One block of five leaves, modulo 5.*
 
-**Lemma 2.** *Let T have i inner nodes. (a) If n > (i − 1)k, then T is A-cordial. (b) If n ≥ 6k and i ≤ n/k − 3, then T is k-gracious.*
+**Swap lemma.** *y₁, …, y_D and l₁, …, l_D in A, no value more than β times among the y nor more than β′ times among the l. Then the y can be reordered so that no value occurs more than K = β + β′ + 2 times among the y_i − l_i.*
+*Proof.* Let z₀ occur more than K times, y_i − l_i = z₀. Call a value full if it occurs at least K − 1 times; there are at most D/(K − 1). We want j with neither y_j − l_i nor y_i − l_j full. For a full f the first equals f for at most β indices j, the second for at most β′. So at most (β + β′)D/(K − 1) < D indices are bad. A good j is not i. Swap y_i, y_j: the two new differences occurred at most K − 2 times, so now at most K, and z₀ has lost one. The total excess over K falls. ∎
 
-*Proof.* (a) Let N : A → ℕ add to n, with entries n/k rounded up or down and N(0) = ⌈n/k⌉ ≥ i. Label all inner nodes 0 and give the leaves the remaining labels. An edge between inner nodes has sum 0 and an edge to a leaf has the leaf's label as its sum. So the edge counts are N with one 0 removed.
-(b) For k = 2 differences are sums. Let k ≥ 3, let N count the residues of 0, …, n − 1, and choose the colouring so that at least half of the leaves are top. Label the inner nodes 0. A top leaf labelled y gives the difference y, a bottom leaf −y. So it suffices to make the labels on the b ≤ n/2 bottom leaves symmetric (y as often as −y). If b is odd, one gets 0. The others get pairs {y, −y} with y ≠ −y, no label more than s = ⌊n/k⌋ times, which serves up to 2s⌊(k − 1)/2⌋ leaves; for even k the element k/2 serves up to s more, an even number of times. So at least (k − 1)s − 1 ≥ n/2 bottom leaves can be served. The top leaves get what is left of N. ∎
+**Tails.** (Chernoff) X binomial with mean μ: P(X ≤ (1 − ε)μ) ≤ e^{−ε²μ/2}. (Bernstein) X a sum of independent terms, variance ≤ V, each within B of its mean: P(|X − EX| ≥ t) ≤ 2·exp(−t²/(2(V + Bt/3))).
 
-![all inner nodes labelled 0](../../figures/inner_zero.png)
+## 3. Theorem 1, many bearers: b > i/20
+Put w = i/k ≥ W. R is the tree of inner nodes, coloured as in T.
+Call an inner node with a leaf a **bearer**, and let b be the number of bearers. A *free* leaf is one numbered last.
 
-*Figure 3. Lemma 2(a) modulo 5.*
+![a path of four inner nodes with bunches of leaves](../../figures/smaller_B.png)
 
-**Theorem A implies Theorems 1 and 2.** Let T have n ≥ 2·10⁸k² ln(32k⁴) nodes and i inner nodes. If i ≥ Wk, use Theorem A. If not, i ≤ n/k − 3 and Lemma 2 applies. ∎
+*Figure 3. One leaf per parent (orange) takes up what is short; the other leaves go in blocks of k (here 3).*
 
-## 4. The finishing lemma
+**Colours.** Differences: of the two colours of bearers take the commoner, and call *top* the colour of the leaves at those bearers; J is one leaf at each of them. Sums: there is no colour; treat every leaf as top, z = −x(parent), and J is one leaf at every bearer. Either way q := |J| ≥ b/2 > i/40, and **the parents in J are different**. For differences a top leaf at v has value y − x(v), so z = x(v); a bottom leaf has value x(v) − y = −(y − z) with z = x(v).
 
-**Setting.** I is a set of independent top nodes, the *free* nodes, all of degree δ ∈ {1, 2}, each with a pattern z_u. All other labels, including those still to be given to the set-aside leaves of §5, are accounted for in advance, and A_y, B_l ∈ ℤ say how often the label y and the value l are still wanted from I and its edges. So ΣA_y = q := |I| and ΣB_l = δq, and a free node labelled y uses the label y once and the value y − z_u δ times.
+Let E be a set of bottom leaves of size (number of bottom leaves mod k). Number R ∪ E independently and uniformly. All other leaves are free. The free bottom leaves, βk of them, will be β blocks; so every number and every value is already known to get β from them. Let ν, μ be the node and value counts of R ∪ E, and N = N\* − ν − β, M = M\* − μ − β (added to every entry): **what is wanted from the top leaves.** Then ΣN = ΣM = number q_t of top leaves.
 
-If δ = 2, a **gadget** is a path v – u₁ – c – u₂ – w with u₁, u₂ free, c of degree 2, and v, c, w carrying the same label; so u₁ and u₂ have the same pattern z, the *pattern of the gadget*.
+**Two conditions.** (C1) the patterns of the free bottom leaves add to 0. (C2) the patterns of all top leaves add to σ(N) − σ(M).
+Here σ(N) − σ(M) = σ(μ) − σ(ν), since σ(N\*) = σ(M\*) and β·σ_A cancels. So (C1), (C2) are linear in the numbers on R ∪ E with no constant term: **they hold together with probability at least 1/k².**
 
-**Lemma 3.** *Suppose that* (Φ) Σ_l l·B_l = δ(Σ_y y·A_y − Σ_{u∈I} z_u), *and that for a number μ with 200 ≤ μ < q/k all |A_y − q/k| and |B_l − δq/k| are at most μ/2. Suppose there is a set J of free nodes in which every element is the pattern of at least 4μ + 2 nodes, and, if δ = 2, disjoint gadgets, away from J, with at least 12 of each pattern. Then I can be labelled (relabelling some nodes c) so that the wanted counts are met exactly.*
+**Supply.** n_z = number of parents in J with pattern z is binomial with mean q/k ≥ w/40. So P(n_z ≤ w/80) ≤ e^{−w/320}.
+**Flatness.** R ∪ E is a tree with at most i + k nodes. So each ν_a and μ_a is binomial, variance at most w + 1. With Δ = √(2.3·w·L) ≤ 0.0025·w, Bernstein gives 2e^{−L} for a deviation of Δ. So all N_a and M_a are within Δ + 2 of q_t/k, with failure at most 4k·e^{−L} = 1/(8k³).
 
-*Proof.* **Gadgets (δ = 2).** A free node takes one value on two edges, so we first make every B_l even. *Using a gadget with shift h and values l, l′* means: relabel c so that the pattern it shows is z + h, and label u₁ with z + l and u₂ with z + l′. The four edges get the values **l, l − h, l′, l′ − h**, and no other edge of the tree changes. A and B are updated accordingly (also for the old and new label of c).
+The failures add to less than 1/k², so some numbering has (C1), (C2), all n_z ≥ w/80 and flat N, M. Fix it.
 
-![a gadget](../../figures/constant_B_gadget.png)
+**Finish.** s = least of all N_a, M_a. It is at least q_t/k − Δ − 2 > w/40 − Δ − 2 > 0. Excess a = N − s, l = M − s, each entry at most 2Δ + 4, with Σa = Σl = q_t − ks. Write out the excess numbers y (each a times each y) and the excess values v. By the swap lemma no difference y − v occurs more than 4Δ + 10 ≤ w/80 times. So each pair (y, v) can have **its own leaf of J with pattern y − v**; number it y; its value is v.
+The top leaves left number ks, and their patterns add to (all top patterns) − σ(a) + σ(l) = (all top patterns) − σ(N) + σ(M) = 0, by (C2). Cut them into blocks (EGZ) and number each (Hall). The free bottom leaves likewise, by (C1). Node counts are now ν + β + N = N\*, value counts μ + β + M = M\*. ∎
 
-*Figure 4. Changing the middle node changes two edge values and nothing else.*
+## 4. Theorem 1, few bearers: b ≤ i/20
+**Free nodes in the core.** Every leaf of R is a bearer. Let X = bearers and nodes of degree ≥ 3 in R. R has at most b leaves, hence fewer than b nodes of degree ≥ 3, and their degrees add to at most 3b. So |X| ≤ 2b and the degrees in X add to at most 5b. Call a node of R **good** if neither it nor a neighbour is in X: it has degree 2, its two neighbours too, and none of the three has a leaf. At most 7b ≤ 7i/20 nodes are not good. The components of R − X that join two parts of X are fewer than |X| ≤ 2b paths (the others would end in a leaf of R, which is in X); the good nodes are these paths without their ends. Colours alternate along a path, so **each colour has at least (13i/20 − 2b)/2 ≥ 11i/40 good nodes.**
+Take any leaf w₀ and call its colour top. A good node has at most two other nodes at distance 2. So greedily we get a set I of **q = ⌈i/11⌉ good top nodes with disjoint closed neighbourhoods**, as 11i/120 ≥ i/11. Each u ∈ I has neighbours v, v′, and no bearer is among u, v, v′.
 
-Let I′ be the free nodes not yet labelled and Θ = Σ_l l·B_l − 2(Σ_y y·A_y − Σ_{I′} z_u). By (Φ), Θ = 0 at the start. A direct computation shows that using a gadget changes Θ by 4h for differences and by 0 for sums. (For differences: Σl·B_l changes by −(2l + 2l′ − 2h), Σ_{I′}z_u by −2z, and Σy·A_y by −(2z + l + l′) − h.) So we use shifts that add to 0.
+**Classes and merging.** Split I into classes: for j = 1, …, g, n_j nodes, the least multiple of k that is at least q/(4g); class 0 the other n₀ ≥ q − q/4 − gk ≥ q/2 (as q ≥ 4gk). So **Σ n_j e_j = 0**. Delete each u ∈ I and identify its v, v′: the result R\* is a tree, and its edges are the edges of R not touching I.
 
-Let O be the set of l with B_l odd. Since ΣB_l is even, |O| is even, and Θ = 0 gives σ_O := Σ_{l∈O} l ∈ 2A. Split O into halves D, D′ and let F₀, F₁, …, F_{k−1} be a list in which each element outside O occurs once, each element of D twice, and no element of D′. With g₀, …, g_{k−1} the elements of A, the number s₀ := ΣF_i − Σg_i = σ_O − 2σ(D′) lies in 2A; choose e with 2e = s₀. Put d_i = F_i − g_i, except d₀ = F₀ − g₀ − s₀. Then Σd_i = 0, so by Hall there are two orderings p and p − d of A (p_i and p_i − d_i each run through A). Use k gadgets, the i-th with shift h_i = −d_i and values p_i − d_i and g_i. Its four values are p_i − d_i, p_i, g_i, g_i + d_i. Over all i these are three copies of A together with the list F, in which F₀ is replaced by F₀ − s₀; and Σh_i = 0. Hence the only B_l still odd are those at F₀ and F₀ − s₀ (none if s₀ = 0).
+**Leaves set aside.** E: top leaves, containing w₀, with |E| ∈ {1, …, 2k} and |E| ≡ number of top leaves (mod 2k). E′: bottom leaves, |E′| ∈ {0, …, 2k − 1}, likewise. All other leaves are free. (Sums: no colours; E alone, taken from all leaves in the same way, and all leaves count as top.) The free leaves of each colour form an even number of blocks, so β, the number of leaf blocks, is even and β·σ_A = 0.
 
-Two more gadgets repair these: one with shift e and values F₀, F₀ − e gives F₀, F₀ − e, F₀ − e, F₀ − s₀; one with shift −e and two equal values gives only pairs. Total shift 0, so again Θ = 0, and now every B_l is even. Let B̂_l = B_l/2 and τ = Σy·A_y − Σ_{I′}z_u − Σl·B̂_l. Then Θ = 0 says 2τ = 0. Use a last gadget with shift τ and values 0 and −τ: its values are 0, −τ, −τ, 0, so all B_l stay even, and a direct computation shows that τ becomes 0.
+**The numbering.** Number R\*, E, E′ independently and uniformly. For the merged node of u in class j, v gets its number, and v′ the number whose pattern is z_u + e_j, where z_u is the pattern of v (z = x(v) for differences, −x(v) for sums). **A free node u of class j numbered y makes the two values y − z_u and y − z_u − e_j.**
+N = N\* − ν − β and M = M\* − μ − β, where ν, μ count the numbers and values on everything outside I except the free leaves: **what is wanted from I.** ΣN = q and ΣM = 2q.
 
-**Which gadgets.** For the first k gadgets, with their shifts and values prescribed, choose the pattern z one gadget at a time so that none of the two new labels z + l, z + l′, the old pattern z and the new pattern z + h has already occurred 9 times in the same role. This excludes at most 4k/9 < k patterns. The other three take any pattern. So at most 12 gadgets of a pattern are needed, each count A_y moves by at most 60, and each B_l by at most 20 (over the first k gadgets the four values are three copies of A and the list F). Hence afterwards |A_y − q/k| ≤ μ/2 + 60 ≤ μ, and B̂_l = B_l/2 satisfies |B̂_l − q/k| ≤ μ. Gadgets not used are simply two free nodes each.
+**Three conditions.** (C1), (C1′): the patterns of the free leaves of each colour add to 0. (C2): 2·Σ_{u∈I} z_u = 2σ(N) − σ(M).
+(C1), (C1′) are linear without constant in the numbers on the bearers, so they hold together with probability at least 1/k². Neither involves w₀. In (C2), rewritten as 2Σz_u + 2σ(ν) − σ(μ) = S, the number y on w₀ appears as 2y in 2σ(ν), as y in σ(μ) (its edge has value y − z, and z does not involve y), and nowhere else: **total coefficient 1.** So for every choice of the other numbers exactly one of the k values of y satisfies (C2). **All three hold with probability at least 1/k³.**
 
-**The finish.** For δ = 1 let I′ = I and B̂ = B; then τ := Σy·A_y − Σ_{I′}z_u − Σl·B̂_l is 0 by (Φ). In both cases now ΣA_y = ΣB̂_l = |I′|, τ = 0, and each node of I′ has to receive a pair (y, l): the label y and the value l, with z_u = y − l. Let s = min over all A_y and B̂_l, at least q/k − μ > 0. Write out the *excess*: each y repeated A_y − s times and each l repeated B̂_l − s times. No element occurs more than 2μ times in either list, so by the swap lemma they can be paired so that no difference y − l occurs more than 4μ + 2 times. Give each pair its own node of J of pattern y − l.
+### Step 1. Flatness and patterns
+Δ = √(3·w·L) ≤ 0.0028·w.
+* **Numbers.** ν_a is a sum over the nodes of R\* ∪ E ∪ E′. A merged node of class 0 contributes 0 or 2 (variance ≤ 4/k), of class j ≥ 1 contributes 0 or 1 (variance ≤ 2/k), any other node 0 or 1. So the variance is at most (i + q + 4k)/k ≤ 4w/3, and each term is within 2 of its mean. Bernstein: P(|ν_a − Eν_a| ≥ Δ) ≤ 2e^{−L}, as 2(4w/3 + 2Δ/3) ≤ 3w.
+* **Values.** They are independent and uniform on the tree R\* ∪ E ∪ E′ (§2); variance at most w + 4; the same bound.
 
-Exactly ks nodes of I′ remain. Their patterns add to 0, because τ = 0 and the parts s·σ(A) cancel. Cut them into s blocks of k with zero sum (EGZ) and label each by Hall, with y running through A and y − z_u running through A. Each block uses every label once and every value δ times. All counts are met. ∎
+So **all N_a are within Δ + 1 of q/k and all M_a within Δ + 1 of 2q/k**, with failure at most 4k·e^{−L} = 1/(8k³).
+* **Patterns.** n_{z,j} = number of u in class j with z_u = z is binomial. For j = 0 the mean is at least q/(2k) ≥ w/22, so P(n_{z,0} < w/25) ≤ e^{−0.12²·w/44}. For j ≥ 1 it is at least w/(44g), so P(n_{z,j} < w/(88g)) ≤ e^{−w/(352g)}. As w ≥ 400g·ln(16gk⁴), over all gk events the second sum to at most 1/(16k³); the first k events are far smaller. So **n_{z,0} ≥ w/25 and n_{z,j} ≥ w/(88g) ≥ 13.**
 
-## 5. Many inner nodes: proof of Theorem A
+The failures add to less than 1/k³. Fix a numbering with everything, and write Σz for Σ_I z_u.
 
-Let R be the tree of inner nodes, with i ≥ Wk nodes, and put w = i/k ≥ W and L = ln(32k⁴). A **bearer** is a node of R with at least one leaf; let there be b of them. Let N* and M* be the wanted node and edge counts: for sums, N* has entries n/k rounded up or down with N*(0) largest, and M* is N* with one 0 removed; for differences, the counts of 0, …, m and of 1, …, m, where m = n − 1. In both cases σ(N*) = σ(M*) =: S, where σ(N) = Σ_a N(a)·a. For k-graciousness either colouring may be called top, since x ↦ m − x turns a labelling for one into one for the other.
+### Step 2. Excess
+s = min( min_a N_a, min_a ⌊M_a/2⌋ ) − 6g ≥ q/k − Δ − 1 − 6g > 0. Put a = N − s and l = M − 2s (entrywise), D = Σa = q − ks. Then 6g ≤ a_c ≤ 2Δ + 2 + 6g, 12g ≤ l_c ≤ 3Δ + 3 + 12g, D ≥ 6gk and Σl = 2D.
 
-We label a part of T at random, then apply Lemma 3 to the free nodes and Lemma 1 to a set P of leaves. A block of k leaves in P lowers every A_y and every B_l by 1, whatever the labels, as long as the patterns add up to 0. So after labelling a tree F ⊂ T, with t = |P|/k blocks still to come, the wanted counts are
-  A_y = N*(y) − (number of nodes of T that F accounts for with label y) − t,
-  B_l = M*(l) − (number of edges of T that F accounts for with value l) − t.
-No bearer is ever merged or relabelled, so the patterns on the set-aside leaves stay as they are.
+### Step 3. Cut the excess values into D pairs
+A pair has a *type* j ∈ {0, …, g} and a *top* t; it consists of the values t and t − e_j.
+* **Odd counts.** Join each c ≠ 0 to c − e_j, j the first coordinate of c that is not 0. This is a tree on A with at most g + 1 edges at a node. Σl is even, so some set of its edges has odd degree exactly where l_c is odd. Take each as a pair (type j, top c).
+* **Parity cycle** (k even, d_j odd): if the number of type j pairs so far differs in parity from n_j, add the d_j pairs of type j with tops 0, e_j, …, (d_j − 1)e_j. Each element of ⟨e_j⟩ is used twice.
+* **Moves.** For each j ≥ 1, for r_j different elements c (1 ≤ r_j ≤ k), add two pairs of type j with top c + e_j. r_j is chosen in step 4.
+* **Cycles** (d_j even): take either the *full cycle*, tops 0, e_j, …, (d_j − 1)e_j, or the *half cycle*, tops e_j, 3e_j, …, (d_j − 1)e_j each twice. Both have d_j pairs and use each element of ⟨e_j⟩ twice. Step 4 chooses.
+* Every count is now even; cut the rest into type 0 pairs {c, c}.
 
-### Case A: b > i/20
+*Enough values:* one value is used at most g + 1 times by the first item, 2 times per j by cycles and 4 times per j by moves: at most 7g + 1 ≤ 12g ≤ l_c.
+*Counts:* t_j = number of type j pairs. For j ≥ 1 a top occurs at most 1 + 2 + 2 = 5 times, so 2 ≤ t_j ≤ 5k, and Σ_{j≥1} t_j ≤ 5gk < D. Among type 0 pairs a top occurs at most l_c/2 ≤ 1.5Δ + 1.5 + 6g times.
 
-The leaves of a bearer have the other colour. Call top the colour of the leaves of at least half the bearers, and let J be one top leaf at each of those: |J| ≥ b/2 > i/40, **with different neighbours**. Let I be all top leaves (δ = 1). Among the bottom leaves set aside a set E of fewer than k, so that the rest P is a multiple of k. Label the tree F = R ∪ E, which has fewer than i + k nodes, independently and uniformly. We want:
+![three ways to use each of the lengths 0 to 3 twice](../../figures/short_B.png)
 
-1. the patterns of P add to 0, and (Φ) holds. Both say that a homomorphism A^F → A vanishes (the constant terms cancel, since σ(N*) = σ(M*)), so **both hold with probability at least 1/k²**;
-2. every element is the pattern of at least w/80 nodes of J. The patterns of J are independent and uniform, so by Chernoff this fails with probability at most k·e^{−w/320};
-3. |A_y − q/k| ≤ Δ + 1 and |B_l − q/k| ≤ Δ + 1, where q = |I| and Δ = √(3wL). The counts on F of a label, or of a value (F is a tree, so its edge values are independent and uniform), have variance at most w + 1, and the means of A_y, B_l are within 1 of q/k. By Bernstein this fails with probability at most 4k·e^{−L} = 1/(8k³).
+*Figure 4. The trade of step 4 for a factor Z₄: the full and the half cycle use the same values, and their tops differ in sum by 2.*
 
-The failures add to less than 1/k², so some labelling of F has all three. Apply Lemma 3 with μ = 2Δ + 200: here q/k ≥ w/40 > μ and 4μ + 2 ≤ w/80, because w ≥ 10⁸L. Then label P by Lemma 1. ∎
+### Step 4. The choices
+Let Z = σ(a) − (sum of all D tops). **Choose so that t_j ≡ n_j (mod k) for all j ≥ 1, and Z = Σz.**
+The values of a pair add to 2t − e_j, so σ(l) = 2·(sum of tops) − Σ t_j e_j. Also σ(a) = σ(N) − sσ_A and σ(l) = σ(M) − 2sσ_A. Hence 2Z = 2σ(N) − σ(M) − Σ t_j e_j, and by (C2) and Σn_j e_j = 0:
 
-### Case B: b ≤ i/20
+(★)  2Z = 2Σz + Σ_{j≥1} (n_j − t_j) e_j.
 
-Now R has long bare paths. Take a leaf w₀ of T and call its colour top. Let X consist of the bearers and the nodes with at least three neighbours in R. Every leaf of R is a bearer, so |X| ≤ 2b, and the degrees in R of the nodes of X add to at most 5b. Call a node of R **deep** if no node within distance 2 of it (itself included) is in X. At most 12b ≤ 3i/5 nodes are not deep. The deep nodes lie on fewer than 2b paths of R − X, on which the colours alternate, so at least (2i/5 − 2b)/2 ≥ 3i/20 of them are bottom. Choose bottom deep nodes greedily at pairwise distance at least 5; each choice excludes at most 5, so we get at least i/40 **centres**. Make half of them the middle c of a gadget, and for each other centre take one neighbour as a free node; these last free nodes form J. So I, the set of all these free nodes, is top, δ = 2, q = |I| ≥ i/40, and there are at least i/80 gadgets and |J| ≥ i/80.
+* **The t_j.** r_j changes t_j by 2r_j and no other t_{j′}, j′ ≥ 1. For k odd, 2r_j runs over all residues mod k. For k even, 2r_j runs over all even ones, so we need n_j − t_j even. If d_j is odd, the parity cycle has seen to it. If d_j is even, the j-th coordinate of (★) mod 2 says n_j − t_j ≡ 0.
+* **The sum.** Now k divides n_j − t_j, so (★) says 2(Z − Σz) = 0: each coordinate of Z − Σz is 0, or d_j/2 with d_j even. The tops of the full cycle add to (d_j(d_j − 1)/2)e_j, those of the half cycle to (d_j²/2)e_j: they differ by (d_j/2)e_j. **Trade full for half for each j with coordinate d_j/2.** Values and t_j stay, and Z = Σz. ∎
 
-Let H be R with the free nodes removed, the two neighbours of each node of J identified, and v, c, w identified in each gadget. H is a tree. Set aside a set E of leaves of T, containing w₀, with at most k of each colour, so that the other leaves of each colour form sets P₁, P₂ with sizes divisible by k. Label F = H ∪ E independently and uniformly. We want:
+### Step 5. Give the pairs their nodes
+A pair (type j, top t) with number y goes to a node u of class j with z_u = y − t: its values are t and t − e_j.
+* **j ≥ 1.** Choose numbers for all type j pairs but one, using none more than 5 times (there are at most 5k pairs), and the last so that Σ(y − t) over type j equals Σ_{class j} z_u. A number is then used at most 6 times per j, at most 6g ≤ a_y in all. By the swap lemma (β = 6, β′ = 5; the sum stays) no pattern is asked for more than 13 ≤ n_{z,j} times.
+* **j = 0.** These pairs get the other excess numbers, D − Σ_{j≥1} t_j of them. By the swap lemma no pattern is asked for more than (2Δ + 2 + 6g) + (1.5Δ + 1.5 + 6g) + 2 ≤ w/25 ≤ n_{z,0} times.
 
-1. the patterns of P₁ and of P₂ add to 0, and (Φ) holds. These are three affine conditions on the labels of F, and they can be met together: label every node of F by 0 except w₀. The patterns are then 0, and (Φ) comes down to one equation x(w₀) = S − tσ(A), where t = (|P₁| + |P₂|)/k. So **all three hold with probability at least 1/k³**;
-2. every element is the pattern of at least w/160 nodes of J, and of at least w/160 gadgets. This fails with probability at most 2k·e^{−w/640};
-3. |A_y − q/k| ≤ Δ + 1 and |B_l − 2q/k| ≤ Δ + 1 with Δ = √(12wL). F stands for at most i + 2k nodes of T, each node of F for at most 3, so the count of a label has variance at most 4w, and the count of a value at most w + 2. Bernstein gives failure probability at most 1/(8k³).
+The nodes used now carry each number y exactly a_y times and make each value c exactly l_c times.
 
-The failures add to less than 1/k³. Apply Lemma 3 with μ = 2Δ + 200 (q/k ≥ w/40 > μ, 4μ + 2 ≤ w/160, and w/160 ≥ 12), then label P₁ and P₂ by Lemma 1. ∎
+### Step 6. The rest
+In class j ≥ 1, n_j − t_j nodes are left, a multiple of k, with pattern sum 0. In all, q − D = ks nodes are left, and their patterns add to Σz − Z = 0. So class 0 also has a multiple of k left, with sum 0. Cut each class into blocks (EGZ): s blocks. Number each by Hall: every number y once and every y − z once; the class is the same within a block, so every y − z − e_j once too. The s blocks add s to each number count and 2s to each value count: a + s = N, l + 2s = M.
+Finally the free leaves, in blocks by (C1), (C1′). **Theorem 1 is proved.** ∎
 
-![random labels, then a few free nodes changed](../../figures/mod_step.png)
+## 5. Theorem 2: few inner nodes
+Let n ≥ (Wk + 4)k. If i ≥ Wk, use Theorem 1. If not, then i < Wk ≤ n/k − 4, so **i ≤ n/k − 3**, and also n ≥ 6k.
 
-*Figure 5. The idea on 21 nodes modulo 4: label at random, then repair on separated nodes.*
+![all inner nodes numbered 0](../../figures/inner_zero.png)
 
-## 6. Bounded degree: exactly balanced copies
+*Figure 5. All inner nodes numbered 0, modulo 5.*
 
-We prove Theorem 3: chance is replaced by cutting the tree into pieces and labelling equal pieces together. Let T have maximum degree Δ and n ≥ C(Δ)·k nodes, and let L be its number of leaves. **If L ≥ n/20**, let the free nodes I be the leaves of one colour, the larger class, and δ = 1; J = I. **If L < n/20**, call a node deep if every node within distance 2 of it has degree 2. At most 10L < n/2 nodes are not deep, so deep nodes at pairwise distance at least 5 can be chosen, at least n/36 of one colour; make half of them middles of gadgets and take a neighbour of each other one as a free node (the set J); δ = 2. In both cases colour so that I is top; |I| ≥ n/40.
+**Sums.** Give 0 to every inner node (there are i ≤ N\*₀ zeros to spend). Give the leaves the counts N\* with i zeros taken off. Inner edges have value 0 and a leaf edge has the leaf's number: value counts are N\* less one 0, which is M\*. ∎
 
-Let H be T − I with the two neighbours of each node of J identified, and v, c, w identified in each gadget. With w(r) = deg r for sums and ±deg r for differences (+ for top), summing all edge values shows that (Φ) is equivalent to
-  Σ_{r∉I} (w(r) − δ)·x(r) = S − δS, (Φ′)
-where S = σ(N*) = σ(M*) as in §5. Let c_a = Σ_{r∈a}(w(r) − δ) for a node a of H, so that (Φ′) reads Σ_a c_a x_a = S − δS; here |c_a| ≤ max(Δ + 2, 12). If L ≥ n/20 the right side is 0. Otherwise it is −S, and the c_a have no common divisor: a leaf has coefficient −1 or −3, a node merged from two has 0 or −8.
+**Differences, k = 2:** a difference is a sum, and the counts agree, so this is the case above.
+**Differences, k ≥ 3.** Colour so that at least half of the leaves are top. Inner nodes get 0. A top leaf numbered y has value y, a bottom leaf −y. So it is enough that the numbers on the bottom leaves are **symmetric** (y as often as −y): the values on the leaf edges are then the leaf numbers, and the value counts are M\* as before.
+There are b′ ≤ n/2 bottom leaves. If b′ is odd, one gets 0. The others get pairs {y, −y} with y ≠ −y, no number more than h = ⌊n/k⌋ times; for even k the element k/2 takes up to h more, an even number of times. So any even number of leaves up to 2h·⌊(k−1)/2⌋ (plus h rounded down to even, for even k) can be served. This is at least 2h for k = 3 and (k − 1)h − 1 in general, and either is at least n/2 as n ≥ 6k (k = 3: 2⌊n/3⌋ ≥ n/2 from n = 8; k ≥ 4: (k − 1)(n − k + 1)/k − 1 ≥ n/2, which at n = 6k reads 2k − 5 − 1/k > 0, and the left side grows faster in n).
+The one 0 among the bottom leaves and the i inner zeros fit in N\*₀ ≥ i + 3; no other number exceeds h. The top leaves take what is left of N\*. ∎
 
-**Balanced names.** *There are maps t, b from a set of 2k names to A such that t, b and t − b each take every element exactly twice.* (Apply Hall's theorem in A × Z₂ to the list in which each (g, 0) occurs twice; it adds to 0.) So 2k copies of a two-coloured forest can be labelled with each node position and each edge running through every element exactly twice: top nodes get t(name), bottom nodes b(name) for differences and −b(name) for sums.
-
-**Reserve and cut.** The c_a take at most 2Δ + 7 nonzero values. For each value taken at least twice put two such nodes in a set F; for each value taken once put that node in E. So |E| + |F| ≤ f := 4Δ + 14. Let s be large (below). Cutting H from the bottom up, delete a set Z of at most f + n/(s + 1) nodes, containing E and F, so that every component of H − Z has at most s nodes. The *shape* of a component records it as a rooted tree with, at each node, its colour, c_a, the number of nodes of T it stands for, whether it belongs to J or to a gadget, and its number of free leaves. There are at most N(Δ, s) shapes.
-
-**Copy.** Of each shape take as many groups of 2k components as possible and label each group by balanced names. Let W consist of Z and the fewer than 2k left-over components of each shape, so |W| ≤ f + n/(s + 1) + 2ksN. With ε₀ = 1/(10⁵(f + 1)(Δ² + 3)), s = ⌈2/ε₀⌉ and n ≥ 4ksN/ε₀ we get |W| ≤ 2ε₀n. The groups use each label equally often, give each value equally often, and contribute 0 to Σc_a x_a.
-
-![copies of one piece](../../figures/balanced_copies.png)
-
-*Figure 6. Copies of one piece that balance each other, modulo 5.*
-
-**The rest, one node at a time.** Let λ = ⌈2(f + 1)(Δ² + 3)|W|/k⌉ + 1. The *load* of a label is the number of nodes of T in W carrying it; the load of a value is the number of edges of H with an end in W and that value. Let g be the gcd of the c_a, a ∈ F (g = 0 if F is empty). Choose labels on E so that the right side of (Φ′) minus their contribution lies in gA; this is possible because (Φ′) is solvable (right side 0, or coefficients without common divisor). All other c_a are multiples of g. Label W − (E ∪ F) node by node, avoiding labels of load at least λ and labels that would give, to an edge towards a labelled neighbour, a value of load at least λ. At most (3 + Δ²)|W|/λ < k labels are forbidden. Finally F: what remains of (Φ′) asks Σ_F c_a x_a to be a given element of gA. Take a uniformly random solution. Each x_a is uniform on A, since a has a partner a′ in F with the same coefficient (add x to one, subtract it from the other). So each node of F is forbidden with probability at most 1/(2(f + 1)), and some solution avoids all. Hence every load is at most μ′ = λ + 2(f + 1)(Δ + 3) ≤ n/(1000k).
-
-**Conclusion.** The groups contribute equally to every label and value, so |A_y − q/k| ≤ μ′ + 1 and |B_l − δq/k| ≤ μ′ + 1. Each position of a group runs through every element, so every element is the pattern of at least n/(90k) nodes of J and, if δ = 2, of at least 12 gadgets. Lemma 3 applies with μ = n/(400k), which is at least 200 and at least 2μ′ + 2, and has 4μ + 2 ≤ n/(90k). ∎
+**Not covered by the method:** trees with fewer than Wk inner nodes and fewer than about (i + 4)k nodes. Below (Wk + 4)k nodes nothing here says that a tree fails; it is where the argument stops. Nothing follows for graceful labellings, which need k above the size of the tree.
 
 ## Appendix: proof of Hall's theorem
 
@@ -185,7 +196,7 @@ So suppose each index i carries a pair (y_i, w_i) with y_i − w_i = z_i, both e
 
 ![the chain](../../figures/cordial_hall_chain.png)
 
-*Figure 7. One run of the chain in Z₇.*
+*Figure 6. One run of the chain in Z₇.*
 
 The unused second entries are always v and v′. When the chain stops, at step x, the index r receives u_{x+1} and the remaining one of v, v′. By induction u_{x+2} = b_x + t_{x+1} = u_x − t_x + t_{x+1}, and therefore
 
@@ -214,14 +225,16 @@ So at the end r gets the difference u_{x+1} − (v + v′ − b_x) = U − c −
 
 ## Editor's notes (not part of the paper)
 
-**Status.** §§3 and 5, and Lemma 3 in the form used here, are **new**; one referee agent found no gap (second pass), no second reader yet, so they count as unrefereed. Theorem A is the statement of [`SMALLER.md`](../../src/alltrees/SMALLER.md) (Theorem 1 there, unrefereed, constant 4·10⁵ with another finish); the proof written here uses its idea of one supply leaf per parent, with the gadget in place of the classes. §6 is the refereed bounded-degree argument rewritten on Lemma 3; a referee agent found a gap in an earlier form of the rewrite, repaired by choosing gadgets by pattern.
+**Source of §§2–5.** Copied by program from [`smaller_B_30dec.md`](../../notes/proofs/smaller_B_30dec.md) (reader B; Proved; referee A [`smaller_A.md`](../../tools/meet/referee/smaller_A.md)); only figures, two definitions in §3 and one section reference were added. Its check: `sh notes/proofs/check_smaller_B/run.sh` (not re-run for this draft). No computation is used in the proof.
 
-**Since writing.** A reader B file for the statement of Theorem A, with smaller constants and its own finish, is now in [`smaller_B_30dec.md`](../../notes/proofs/smaller_B_30dec.md); this draft's writer saw only its opening and did not check this text against it.
+**The appendix** is new with this draft: one referee agent found no gap, no second reader. [`check/short_proof.py`](check/short_proof.py) runs its chain on 1.46 million lists (`python3 short_proof.py rest`).
 
-**Fallbacks.** (i) [`draft_fallback_k5.md`](draft_fallback_k5.md): peel leaves, then Chebyshev; size 5·10⁷k⁵; its §§3–5 passed one referee agent. The one-count form of its §3 step was found independently by the Lean unit, machine-checked with (S) as a hypothesis ([`lean/STATEMENTS.md`](../../lean/STATEMENTS.md)). (ii) Two AI readers: [`alltrees_B_30dec.md`](../../notes/proofs/alltrees_B_30dec.md) on [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md), [deciding read](../../tools/meet/referee/cordial_deciding.md); size of order k³ ln k (5.5·10⁷ edges for k = 8, against about 1.5·10¹¹ here). (iii) Theorem 3: [`constant_B_30dec.md`](../../notes/proofs/constant_B_30dec.md), which also prescribes arbitrary evenly spread counts.
+**Lean.** `Cordial.conjecture_6_3` (sums only; acting helm's second run recorded in [`lean/STATEMENTS.md`](../../lean/STATEMENTS.md)). It does not check the lines of this draft, its sizes, or the statements about differences.
 
-**Constants.** 10⁸ is chosen so that every inequality can be read off; SMALLER.md has 4·10⁵. For every k up to several hundred thousand, (ii) gives a smaller size.
+**The smaller sizes for k < 1359** are [`alltrees_B_30dec.md`](../../notes/proofs/alltrees_B_30dec.md) on [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md) (two AI readers, [deciding read](../../tools/meet/referee/cordial_deciding.md)). A journal would want that proof cited or included; including it does not fit in ten pages.
 
-**Check.** [`check/many_inner.py`](check/many_inner.py): §§3–5 on whole trees, recounted; no failures on Z₂, Z₃, Z₄, Z₂², Z₅, Z₆, Z₈ and Z₂³ (sums, and differences for the cyclic ones); the run on Z₃², the slowest, was stopped unfinished. [`check/short_proof.py`](check/short_proof.py): the fallback and the appendix (1.46 million Hall lists). Both run far below the theorem's size, so the inequalities of §5 rest on reading. §6 has no new program.
+**The bounded-degree theorem** (every Δ: trees of degree at most Δ with C(Δ)·k nodes; README 46.1, [`constant_B_30dec.md`](../../notes/proofs/constant_B_30dec.md)) should be **a separate paper**: it prescribes arbitrary evenly spread counts, uses its own finish, and its size is linear in k with an astronomical constant.
 
-**Before this leaves the house.** A second referee; [Ha], [H], [C], [EGZ], [O] have not been opened; a search of papers citing [EFK] and [CKW].
+**Earlier forms of this draft** ([`draft_fallback_k5.md`](draft_fallback_k5.md), with `check/short_proof.py`; and in the git history a k² ln k variant with `check/many_inner.py`) are superseded.
+
+**Before this leaves the house.** A human reader; [Ha], [H], [C], [EGZ], [O] have not been opened; a search of papers citing [EFK] and [CKW].
