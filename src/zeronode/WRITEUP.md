@@ -1,6 +1,8 @@
 # Which edges of a tree can be the longest one? (30 Dec 2026, helm, live with the author)
 
-**Found (Observation).** Take an edge whose two ends both have further neighbours. In every tree of at most 14 nodes it can be the longest edge of a graceful labelling, **except** when
+**The question is Van Bussel's** (MSc thesis, Toronto 2000: *m-edge-ubiquitously graceful*; still asked in the 2004 paper); see part A of the second pass. New here: the full list of exceptions to 16 nodes with a rule for each, and the conjecture below.
+
+**Found (Observation).** Take an edge whose two ends both have further neighbours. In every tree of at most 16 nodes it can be the longest edge of a graceful labelling, **except** when
 the odd-even law below forbids it, or when the tree is one of two small shapes (diameter at most 5). In 30,756 such edges of random trees with 16, 19, 26 and 37 nodes only the law ever forbade one (57 times).
 
 ![a 12-node tree, the edge the law forbids, and a labelling with another edge longest](../../figures/longest_edge.png)
@@ -10,7 +12,7 @@ a question about edges, with a nearly empty list of exceptions. **Conjecture (lo
 (a tree of diameter at least 6 has at least four edges between non-leaf nodes and the law forbids at most one of them; diameter at most 5 is Classical, Hrnciar and Haviar 2001).
 It does not yet give an induction step: a leaf hung on the edge takes over as the longest edge.
 
-## The odd-even law (argued here, not refereed)
+## The odd-even law (**Proved**: referee A stands, reader B's file [odd_even_B](../../notes/proofs/odd_even_B_30dec.md); the diameter 3 case is Van Bussel's Theorem 4.2, the count is Anick's)
 *If n is even and exactly two nodes have an even number of edges, and they are neighbours, the edge between them is not the longest in any graceful labelling.*
 Add up the lengths 1 + ... + (n-1). Modulo 2 a length |x - y| is x + y, so the sum is, modulo 2, the sum over the nodes of (number of edges) times (number). It is also the sum of all numbers 0 + ... + (n-1), the same amount. Subtract: the numbers on the nodes with an
 even number of edges add up to an even number. If those are just the two ends of the longest edge, their numbers are 0 and n - 1, and n - 1 is odd. Contradiction. (The count is that of Anick 2016, Lemma 2 and Theorem 3, who used it for one node of even degree.)
@@ -33,7 +35,7 @@ One program for the "no" answers (`all.cpp`, exact search); every "yes" at 16 no
 **Symmetric trees, chosen to be awkward** (`nasty.py`: a centre with one or two groups of equal branches, stars direct or on stems; 3,389 trees of 15 to 40 nodes): 8,841 edges, 74 forbidden by the law, every other one can be the longest
 (the last 70 by CP-SAT). Tried because a star-slicing rule that held to 16 nodes broke on exactly such a tree at 29.
 
-**Not done:** a second program for the "no" answers, a referee for the law, a written reason for the two small shapes, a literature search under this wording.
+All of the first list of things not done (second program, referee for the law, reasons for the small shapes, literature) was done the same night: second pass below.
 
 ## Run
 `python3 gen.py 12 > D/t12; ./all < D/t12 > D/q12.aa.o; python3 nonleaf.py D 12` (seconds; 14 nodes about two minutes on 4 cores). Random: `python3 rnd.py 37 150 4 | ./big > D/nl37`.
