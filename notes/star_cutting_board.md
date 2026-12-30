@@ -61,3 +61,5 @@ no row yet says how the state after follows from the state before. So the list h
   So the earlier sentence "length 1 or the longest length stays" and "numbers left in three blocks" do not go together.
 * **What the surviving state does not hold:** which waiting joint has which number inside a block, and anything about the part still to build. For unequal branches that is not bounded, so this is not yet a bounded state.
 * Random trees of 20, 25, 30 nodes under `N3W2`: found 17, 12, 8 of 20 in 5 s each. The solver also misses large spiders with no condition at all, so a miss means nothing.
+
+**From the bred-rule unit (leaf-by-leaf play, not cutting):** blocks of free numbers during successful plays average 1.6, 2.4, 3.2, 5.1 at 16, 30, 50, 100 nodes: small but not bounded in the sample ([`BRED_RULE.md`](../src/compress/BRED_RULE.md) §5).
