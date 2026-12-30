@@ -7258,3 +7258,15 @@ So a smallest tree that is not k-gracious (or not k-cordial) has no 2k nodes of 
 * **Proof:** [`paths_B_30dec.md`](notes/proofs/paths_B_30dec.md) (reader B; `sh notes/proofs/check_paths_B/run.sh`); first writer [`MOD8.md`](src/gracious/MOD8.md); referee [`mod8_A.md`](tools/meet/referee/mod8_A.md). Cutting a piece off and putting it back is the method of Grannell, Griggs and Holroyd 2001.
 * **Not reached:** "every tree is 8-gracious"; trees with many branch nodes and short paths are not touched.
 
+### 46.3 A smallest tree that fails is small
+
+**Theorem (Proved; 30 Dec 2026).** There is a constant C such that, for every k ≥ 2 and every abelian group A with k elements, every tree with **at most k leaves at each node** and at least C·k·ln k nodes is A-cordial, and k-gracious.
+So **a smallest tree that is not A-cordial (or not k-gracious) has fewer than C·k·ln k nodes.**
+
+![stuck, and the same after swapping along a path](figures/klnk_B.png)
+
+* **Method:** number the inner nodes at random; when a number and a length that are still wanted fit no free leaf, swap along a chain of leaves that are already placed. A short chain always exists, because the random numbers beside the leaves make an expanding graph (Alon and Roichman). The rest in blocks of k, as in 46.0.
+* **Proof:** [`klnk_B_30dec.md`](notes/proofs/klnk_B_30dec.md) (reader B; `sh notes/proofs/check_klnk_B/run.sh`; no computation in the proof), on Theorem 1 of the [paper draft](paper/cordial/draft.md); first writer [`KLNK.md`](src/alltrees/KLNK.md); referee [`klnk_A.md`](tools/meet/referee/klnk_A.md). With the explicit constants it is our smallest size from k = 40 on.
+* **Related work:** for sums mod k, Hovey 1991 (as quoted by Driscoll, Krop and Nguyen) has a sufficient test with trees and rooted forests of k nodes; it does not bound a smallest failing tree.
+* **Not reached:** "every tree from order k ln k on": larger trees with huge bunches of leaves at a few nodes are not covered.
+

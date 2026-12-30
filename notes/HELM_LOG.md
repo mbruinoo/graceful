@@ -1,5 +1,7 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 22:32 UTC: **Proved: a smallest tree that fails has O(k ln k) nodes, for every group** (README 46.3, [proof](proofs/klnk_B_30dec.md)); A and B passed, proof read in full by me, its check run by reader B and the deputy, not by me.
+* 30 Dec, 22:32 UTC: Literature on the rung from mod 2 to mod 4 ([`lit_ladder`](lit_ladder_30dec.md)): not found. One new unit, the hunt for an induction at k = n, where each number is used once and lengths count mod n ([brief](briefs/2026-12-30_each_once.md)).
 * 30 Dec, 22:14 UTC: The paper draft with the short section 4 read by me; the gadget's bookkeeping (Θ and τ, sums and differences) recomputed by hand and right. README 46.0 says k² ln k for all groups again. The draft is ready for the author.
 * 30 Dec, 22:11 UTC: The shorter section 4 of the cordial paper passed its second reader ([B](../tools/meet/referee/section4_gadget_B.md), wording repairs). It goes into the draft. It has no term for the number of cyclic factors, so k² ln k holds for every group at once; README 46.0 gets that back when the repaired text is in and read.
 * 30 Dec, 22:06 UTC: **Proved: long bare paths come off, for every k** (README 46.2, [proof](proofs/paths_B_30dec.md)); referee A and reader B passed, proof read and followed by me. No theorem for k = 8.
