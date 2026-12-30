@@ -3,6 +3,8 @@
 //   N=b  the numbers left form at most b blocks        E  one block of lengths starts at 1 or ends at n-1
 //   K=k  at most k nodes of the rest carry a number already (they must be remembered)
 //   W=w  the numbers already on nodes of the rest form at most w blocks
+//   M    within each block of waiting numbers, the sizes of the cut-off branches are monotone
+//   O    as M, but one direction across ALL waiting numbers
 //   J    every joint already numbered sits at an end of a block of numbers left (counting itself as left)
 //   P    rule S+ (leaves and joint on one side of the centre), extra column only
 // Usage: ./state flags nmax            all trees 4..nmax, first trees that break ("flags" e.g. N2E or N3EJ)
@@ -10,7 +12,7 @@
 #include <bits/stdc++.h>
 #include <omp.h>
 using namespace std; typedef uint64_t u; typedef vector<vector<int>> G;
-struct Flags{int nb=64,k=64,w=64;bool E=false,J=false,P=false;} F;
+struct Flags{int nb=64,k=64,w=64;bool M=false,O=false;bool E=false,J=false,P=false;} F;
 static inline int runs(u x){return __builtin_popcountll(x&~(x<<1));}
 struct Solver{const G&g;int n;vector<int>lab;u in=0,num=0,len=0;/* numbers and lengths LEFT */long long budget=LLONG_MAX;unordered_set<string>dead;mt19937 rg;bool rnd=false;
  Solver(const G&g_):g(g_),n(g_.size()),lab(n,-1){in=n==64?~0ull:(1ull<<n)-1;num=in;len=in&~1ull;}
@@ -19,6 +21,9 @@ struct Solver{const G&g;int n;vector<int>lab;u in=0,num=0,len=0;/* numbers and l
  string key(){string k((char*)&in,8);k.append((char*)&num,8);k.append((char*)&len,8);for(int v=0;v<n;v++)if((in>>v&1)&&lab[v]>=0){k+=(char)v;k+=(char)lab[v];}return k;}
  bool stateOK(u N,u L,u keep){ // the conditions on a rest: N numbers left, L lengths left, keep = its nodes
   if(runs(L)>2)return false;
+  if(F.M){ // within a block of waiting numbers, the sizes of what was cut from them only go up, or only go down
+   int sz[64];u z=0;for(u m=keep;m;m&=m-1){int v=__builtin_ctzll(m);if(lab[v]<0)continue;int c=0;u seen=keep,st_=1ull<<v;while(st_){int a=__builtin_ctzll(st_);st_&=st_-1;for(int b:g[a])if(!(seen>>b&1)){seen|=1ull<<b;st_|=1ull<<b;c++;}}sz[lab[v]]=c;z|=1ull<<lab[v];}
+   bool up=true,dn=true;int prev=-2,ps=0;for(u m=z;m;m&=m-1){int x=__builtin_ctzll(m);if(x!=prev+1&&!F.O){up=dn=true;}else if(prev>=0){if(sz[x]<ps)up=false;if(sz[x]>ps)dn=false;if(!up&&!dn)return false;}prev=x;ps=sz[x];}}
   if(F.w<64){u z=0;for(u m=keep;m;m&=m-1){int v=__builtin_ctzll(m);if(lab[v]>=0)z|=1ull<<lab[v];}if(runs(z)>F.w)return false;}
   if(F.k<64){int c=0;for(u m=keep;m;m&=m-1)c+=lab[__builtin_ctzll(m)]>=0;if(c>F.k)return false;}
   if(F.E&&L&&!(L>>1&1)&&!(L>>(n-1)&1))return false;
@@ -77,7 +82,7 @@ struct Solver{const G&g;int n;vector<int>lab;u in=0,num=0,len=0;/* numbers and l
 string ahu(const G&g,int v,int p){vector<string>c;for(int w:g[v])if(w!=p)c.push_back(ahu(g,w,v));sort(c.begin(),c.end());string s="(";for(auto&x:c)s+=x;return s+")";}
 string canon(const G&g){int n=g.size();vector<int>d(n),q;for(int i=0;i<n;i++){d[i]=g[i].size();if(d[i]<=1)q.push_back(i);}int left=n;size_t h=0;while(left>2){size_t e=q.size();left-=e-h;for(;h<e;h++)for(int w:g[q[h]])if(--d[w]==1)q.push_back(w);}string best;for(size_t i=h;i<q.size();i++){string s=ahu(g,q[i],-1);if(best.empty()||s<best)best=s;}return best;}
 string edges(const G&g){string s;for(size_t i=0;i<g.size();i++)for(int j:g[i])if(j>(int)i)s+=to_string(i)+"-"+to_string(j)+" ";return s;}
-int main(int ac,char**av){string f=av[1];for(size_t i=0;i<f.size();i++){if(f[i]=='N')F.nb=f[++i]-'0';else if(f[i]=='E')F.E=1;else if(f[i]=='K')F.k=f[++i]-'0';else if(f[i]=='W')F.w=f[++i]-'0';else if(f[i]=='J')F.J=1;else if(f[i]=='P')F.P=1;}
+int main(int ac,char**av){string f=av[1];for(size_t i=0;i<f.size();i++){if(f[i]=='N')F.nb=f[++i]-'0';else if(f[i]=='E')F.E=1;else if(f[i]=='K')F.k=f[++i]-'0';else if(f[i]=='W')F.w=f[++i]-'0';else if(f[i]=='J')F.J=1;else if(f[i]=='M')F.M=1;else if(f[i]=='O')F.M=F.O=1;else if(f[i]=='P')F.P=1;}
  if(string(av[2])=="rand"){int n=atoi(av[3]),cnt=atoi(av[4]);double T=atof(av[5]);vector<G>V;mt19937 r(n);for(int q=0;q<cnt;q++){G g(n);for(int i=1;i<n;i++){int p=r()%i;g[i].push_back(p);g[p].push_back(i);}V.push_back(g);}int ok=0;
   #pragma omp parallel for num_threads(4) schedule(dynamic,1) reduction(+:ok)
   for(int q=0;q<cnt;q++){double t0=omp_get_wtime();for(int it=0;omp_get_wtime()-t0<T;it++){Solver S(V[q]);S.rnd=it>0;S.rg.seed(it);S.budget=3000;if(S.solve()){if(!S.verify()){puts("BUG");exit(1);}ok++;break;}}}

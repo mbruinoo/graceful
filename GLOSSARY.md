@@ -1659,6 +1659,13 @@ pays it. The idea is the author's ([`src/stardebt`](src/stardebt/WRITEUP.md)). N
 
 ![a star debt, the smallest break, and how many debts are needed](figures/stardebt.png)
 
+## Joint (star slicing)
+
+Cut off an *end star*: the next-to-last node of a longest path, with its leaves. The **joint** is the node of what is left where that star was hanging.
+In the picture the first cut is the red star (nodes 8, 6, 7) and its joint is node 3. ([SLICE2](src/stardebt/SLICE2.md))
+
+![end stars and joints on a 16-node tree](figures/stardebt_slice.png)
+
 ## k-gracious
 
 A graceful labelling in which every edge's length is "top colour minus bottom colour", with only the remainders mod k kept (Grannell, Griggs, Holroyd 2001).
