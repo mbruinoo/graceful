@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 04:48 UTC (building game check)
+
+* A second, independent program agrees with the building-game table for the first three depths.
+
 ## 30 Dec 04:40 UTC (longest edge; odd-even law)
 
 * The longest-edge question is Van Bussel's (2000); our counts match his table. Two small shapes now have exact rules (unrefereed). Fixing the next-longest edge gives a list of exceptions that grows.
