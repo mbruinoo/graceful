@@ -62,7 +62,7 @@ is their 2.2 and is the same, by `Iff.rfl`, as `OnPaper.IsCordial` in `Statement
 | `Cordial.large_cordial_of_S` | with the size: 2k·(max(K, 4k·max(C,1)) + 1) + 3 nodes are enough (k = size of A) | 3 |
 | `Cordial.erdos_ginzburg_ziv_abelian` | among 2k − 1 elements of A some k add to 0; one of the two tools of (S), not used above | 3 |
 
-No `sorry`, no `native_decide`. `lake build Cordial`. `OnPaper.cordial_of_large` above (fewer than k leaves at a node)
+No `sorry`, no `native_decide`. `lake build Cordial`. Second run (acting helm, 30 Dec 2026, other container, fresh Mathlib): both files compile, the axioms of all four are the three standard ones; definitions and statements read and found right. `OnPaper.cordial_of_large` above (fewer than k leaves at a node)
 would not be enough as the assumption: the argument needs (S) with a limit that grows with the tree.
 
 **Section 3 came out shorter than on paper.** Take a tree that is not A-cordial, with m edges, m > K. By (S) some node
