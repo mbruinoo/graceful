@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 05:58 UTC: The version for sums in any finite abelian group: **Proved** (written by reader B, separate referee: stands, no repair). Credit for the two small failing paths corrected to Pechenik and Wise 2012.
 * 30 Dec, 05:55 UTC: The author: "accept up to 93% usage". Taken as this week only: launches to 88, running checks to 90, full stop at 93, no bought credits. The deciding read of the later 43.10 pages moves forward to now.
 * 30 Dec, 05:55 UTC: Author's screenshot: 71 percent all models at about 05:54 UTC (my estimate of 76 to 77 was too high). Launches reopened to 80. Started: learned player and setter; tables for k = 8, 9; reserve scan modulo k; referee on the sums version. The deciding read of the later 43.10 pages stays for after the reset.
 * 30 Dec, 05:54 UTC: Learned player: a second model as the problem-setter added to the brief (the author's idea). Its use: awkward trees beyond the sizes the exact solver reaches, and whether one family stays the hardest as trees grow.
