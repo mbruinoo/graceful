@@ -7153,7 +7153,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
   [Pechenik and Wise 2012](https://eudml.org/doc/270879)). Section 9 of the proof file; referee [`step_sec9.md`](tools/meet/referee/step_sec9.md).
 
 **A much smaller size (Proved; 30 Dec 2026).** Every tree with at least **10⁷·k²·ln(16k)** edges and fewer than k leaves at every node is k-gracious: about 3.1·10⁹ edges for k = 8, where the first bound asks for 4.1·10²⁷. The same method, with the third and fourth
-moments averaged instead of bounded at the worst point; by hand throughout. Proof: [`bound_B_30dec.md`](notes/proofs/bound_B_30dec.md) (Theorem 1); first writer [`BOUND.md`](src/gracious/BOUND.md); referee [`bound_A.md`](tools/meet/referee/bound_A.md).
+moments averaged instead of bounded at the worst point; by hand throughout. Proof: [`bound_fourier_B_30dec.md`](notes/proofs/bound_fourier_B_30dec.md) (Theorem 1); first writer [`BOUND.md`](src/gracious/BOUND.md); referee [`bound_A.md`](tools/meet/referee/bound_A.md).
 The same file has the version for sums (Theorem 2) and one without the logarithm (Theorem 3); no second reader has passed these two yet, so they carry no status.
 
 First bound. Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
