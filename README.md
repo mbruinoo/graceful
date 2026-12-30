@@ -6978,7 +6978,7 @@ height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the 
 The big side of each is then a *stack* (one end stretch, or a junction of two, with any number of lopsided junctions above it) or a balanced
 junction of two stacks with lopsided junctions above it. With ℓ the fewest nodes on an end stretch that is not a small S, what is asked is:
 each S has at most ℓ/(100·8^H) nodes, at most ℓ/(300·8^H) when there is a top node; the small stretches at least halve going up; the
-conditions of the first theorem hold, the 2.9 only at unmarked junctions, with 400e + 1500 in place of 320e + 1200. Nothing bounds how many
+conditions of the first theorem hold (with ℓ there taken over all end stretches, the small S included), the 2.9 only at unmarked junctions, with 400e + 1500 in place of 320e + 1200. Nothing bounds how many
 times a big side outweighs its S. The step past the single case: the big side may be put upside down, so S always has a place inside it.
 
 ![a stack of lopsided junctions, a real 28-node tree of that shape, and its linear diagram](figures/long_arms16_example.png)
@@ -7010,6 +7010,8 @@ only far below them, to 301,981 nodes, against at least 311 million on one end s
 trees only far below its sizes, to 608,213 nodes), first written in [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md), referee
 [`long_arms_16_A.md`](tools/meet/referee/long_arms_16_A.md); `sh notes/proofs/check_long_arms_16_B/run.sh` (20 minutes). Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
+
+*Reading (30 Dec 2026):* the later pages of 43.8 to 43.10 have had a [deciding read by the stronger model](tools/meet/referee/deciding_43_later.md): no gap; Statement D (43.4) was not re-examined in it.
 
 ### 43.11 Small trees of any shape on a long stretch
 
