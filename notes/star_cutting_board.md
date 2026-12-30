@@ -31,6 +31,7 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
 | **a test for dead positions, free to use as a cut-off**: every unused length must still fit between a free number and a free or waiting number (necessary; catches 86–89% of dead positions in random play at 11 to 14 nodes). Of the unbuilt part, only "children still open at the parent" helped a 14-weight player | [micro unit](../src/compress/MICRO.md) | any numbering | micro models (the author's idea) |
 | joining rules, copies and known families used together from bricks of at most 9 nodes build every tree to 12 nodes, all but one at 13, 97.7% at 16 (Observation, one program) | [toolbox](../src/toolbox/WRITEUP.md) | exact | helm |
+| an edge between two non-leaf nodes can be the longest, except by the odd-even law and two shapes of diameter at most 5 (Observation, exhaustive to 14 nodes, one program for the "no" answers; random trees to 37 nodes) | [longest edge](../src/zeronode/WRITEUP.md) | exact | helm |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
 Finding and compiling happen in **one** place: this board, kept by the rulebook session, with **one** list of rules. No second rulebook, and no more large learned books: the first did not level off.

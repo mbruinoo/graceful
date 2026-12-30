@@ -18,6 +18,7 @@ The rules (Kotzig's joining; copies: Stanton and Zarnke, Koh, Rogers and Tan; kn
 **Expected first:** together clearly better, share still shrinking. Both held; the size of the joining rule's share was not expected.
 **No threshold seen:** each extra brick node moves the falling part of the curve out by about one to one and a half nodes, steadily.
 
-**Next.** Let the bricks grow with the tree (bricks up to n - 1) and list the trees that still cannot be built: the *unbuildable* ones. A proof needs a rule for exactly those. First candidate to understand: the 13-node tree in the picture.
+**Next (corrected the same day).** The first version asked for the trees that cannot be built even from all smaller ones. To 15 nodes there are none: a leaf can carry 0 whenever its neighbour can in the smaller tree. What is left is putting 0 on a node with no leaf next to it: see
+[which edges can be the longest](../zeronode/WRITEUP.md).
 
 Run: `python3 src/toolbox/all_at_once.py 7 14` (seconds), `... 9 16` (under 2 minutes); picture `python3 src/figs/toolbox.py`.
