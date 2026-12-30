@@ -25,3 +25,8 @@ Semantic Scholar is blocked here, so **no systematic citing-paper search** of Ho
 
 ## Unchecked thought
 For fixed k and large n, a random-labelling or local-limit argument looks untried in print as far as this search saw; high-degree nodes would be the obstacle.
+
+## Helm's own reading of Müyesser–Pokrovskiy, section 6 (30 Dec 2026)
+The quoted sentence is as they print it. It is about **sums** (Hovey) and trees of bounded degree with k large against the degree. For **differences** they propose Conjecture 6.2 (every n-edge tree has a rainbow copy between two copies of Z_n, colour b - a, which would give
+the Graham–Häggkvist conjecture) and say their methods should do it for bounded degree, without details. `src/gracious/STEP.md` is the other corner: k fixed, any degrees, tree large, differences with a two-colouring. The two do not contain each other.
+If the bound N(k) comes out as a power of k, the gap between the corners (k a small power of the size, up to k about the size) is the question to look at next, with their absorption method as the known tool at the far end.
