@@ -6,6 +6,8 @@
 2 edges (7 edges a branch, 21 in all). No set of branches with exactly 11 edges exists at one or at two nodes: one node gives multiples of 7, and a second node inside a branch cannot make up 4. So the tree has no
 piece of 11 edges at all, and reader B's covering argument, which worked for k = 6 and 7 with two cut nodes, does not carry over in general k. It is not about which pieces can be labelled: there is nothing to take.
 
+![the 21-edge tree, with its piece at three cut nodes](../../figures/no_piece11.png)
+
 * k = 11: among equal branches at one node (over 20 edges, fewer than 11 copies) there are 18 such trees. **Each has a piece of 11 edges at three cut nodes** with a labelling for all 121 differences (the whole
   branch, a branch of 3 edges and one of 1 edge).
 * k = 13: 48 such trees; not tried at three nodes.
@@ -41,7 +43,7 @@ primes include every pair of stars with i and k − 2 − i leaves at one node, 
 
 **What would remain for "every tree is k-gracious, k prime"** (corrected by the helm, 30 Dec: the first version left out the base).
 * (a) The Conjecture. One branch at one node already says: every rooted tree with k edges that is not a star on a stem of one edge can be numbered mod k with its root at 0, each remainder once on the new nodes and once on the edges.
-* (b) Reader B's covering argument for general prime k, with stars as the only exceptions, plus a written construction for the larger all-star pieces (now found by swap search).
+* (b) (**Fails** as first stated, from k = 11: see the top section; pieces at three or more cut nodes are needed, and the Conjecture does not cover those.) Reader B's covering argument for general prime k, with stars as the only exceptions, plus a written construction for the larger all-star pieces (now found by swap search).
 * (c) **The base: trees with fewer than k edges.** They have no piece at all, so (a) and (b) say nothing about them. For k > 2m this base is the gracious tree conjecture itself.
 * So (a) and (b) together would not prove the tree conjecture. They would prove: *for prime k, if all trees with fewer than k edges are k-gracious, then all trees are.* That replaces the bound 10²⁴k⁴ of README 46 by k,
   and with the known base (gracious labellings of all trees to 20 edges, Grannell, Griggs and Holroyd) it would settle k = 11, 13, 17, 19.
