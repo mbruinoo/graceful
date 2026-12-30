@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 02:25 UTC (rulebook)
+
+* Rulebook for star cutting: does not level off; rules must look at the unbuilt part of the tree. Observation, to 12 nodes; my rerun matches.
+
 ## 30 Dec 01:55 UTC (row 452)
 
 * Tips: reader B passed (with the repair g ≤ f − 6m), my rerun matches. Ready for your status.
