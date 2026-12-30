@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 443), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 447), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -55,3 +55,6 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 29 Dec 22:48 UTC (helm): launch referee A / reader B on fifteen, guests, ENDS11 as they stand (one reader B for fifteen covering fourteen); guests second part runs; NO new research unit without a new usage figure. Wake the helm: a verdict that does not stand, guests second part, or reader B passed plus my rerun.
 * 29 Dec 23:00 UTC: guests third part running (session_01MUVKBDufDVV64hG9EAMS2x); referee A if it writes an argument.
 * 29 Dec 23:43 UTC: ENDS11 referee (session_01MUVKBEApXfUC6gzgptAZoj) runs the 32 open pi=1 pairs, max 3 h. All closed: writer enters the repair, then reader B. Partial list: do NOT wake the helm.
+* 30 Dec 00:15 UTC: usage 65% (stop at 75). Lopsided fourth part running. Reader B on guests and fifteen, referee A on tips (reader B after stands), ENDS11 run. Wake the helm: reader B passed + rerun matches, or fourth part.
+* 30 Dec 00:41 UTC: budget raised by the author (CLAUDE.md): no new research launches from 80%; from 85% only finish running checks; at 90% every session stops. Replaces the 75% line. Last figure 65% at 00:13.
+* 30 Dec 01:05 UTC (helm): check that a report's file name is free before naming it in a brief. Reader B on sixteen only after fifteen's reader B passed. Wake the helm: fifteen, tips, or a failed referee.
