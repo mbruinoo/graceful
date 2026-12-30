@@ -1,6 +1,7 @@
 import sys,random,time,collections
+import mine
 sys.path.insert(0,mine.CERTDIR+'check')
-import mine, check_b as B
+import check_b as B
 from common import load
 from big_gen import gadget
 full=load(mine.CERTDIR+'cert_k6.jsonl.gz')
