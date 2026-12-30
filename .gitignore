@@ -82,3 +82,6 @@ src/reserve/allcores
 src/lobster/pairs/met
 src/lobster/pairs/gmet
 src/gracious/search.so
+src/compress/compress
+src/compress/minjumps
+src/compress/bredx

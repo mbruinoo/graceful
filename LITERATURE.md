@@ -134,7 +134,7 @@ notes, not in the papers. Not in the folder, so not copied: Koh, Rogers, Tan 197
 | [OEIS A394273](https://oeis.org/A394273), [A342225](https://oeis.org/A342225) | counts of two-level labellings of trees and of all graphs | entries read; A394273 to 10 terms re-counted by brute force |
 | MathWorld, Graceful Tree Conjecture, "Leaf extensions" (Pegg, Weisstein) | the leaf clause without levels, through 22 nodes ([notes](notes/three_levels_literature_27dec.md)) | section read 27 Dec 2026 |
 | Bunge, Chantasartrassmee, El-Zanati, Vanden Eynden, J. Graph Theory 2013 | tripartite labellings; a relative of the three-level divisor argument | **snippet** |
-| Bell, Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 | new gracious families | **not opened**; via Gallian |
+| Bell, Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 | 2k+1 compatible equal-size graceful pieces glued at 0 to a graceful graph with k edges; keeps gracious | **read** 30 Dec ([notes](notes/papers_read_12_graceful_pairings.md)); re-programmed; [transcribed](notes/transcriptions_30dec.md) 30 Dec |
 | Beck, Zaslavsky, *Inside-out polytopes*, [arXiv:math/0309330](https://arxiv.org/abs/math/0309330) | regions and walls ([notes](notes/walls_dimensions_26dec.md)) | search summary only: counts integer points off a set of planes |
 | Younso, hexagon [2612.01815v1](https://hexagonmath.org/2612.01815v1), [2612.01855v1](https://hexagonmath.org/2612.01855v1), [2612.01856v1](https://hexagonmath.org/2612.01856v1) | completion and repair of partial lines | **opened, read in full** (estimates of 01855 not checked). The shape of the old tree is free or changes |
 | Younso, hexagon [2612.01858v1](https://hexagonmath.org/2612.01858v1), [2612.02571v1](https://hexagonmath.org/2612.02571v1) | counting; reflections x to m−x | **opened, read in full.** Different maps from the loops of §30 |
@@ -177,7 +177,7 @@ other than 0 at the first spine node of a caterpillar with leaves (§36); a leaf
 
 ## Wanted and not reached
 
-Bell and Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356 · Suparta and Ariawan, *Expanding graceful trees*, Electron. J. Graph Theory Appl. 8 (2020) 217–232 (both use the piece layout rule, from search summaries) · Golomb 1972 · Chung, Hwang, Ars Combin. 11 (1981) ·
+Suparta and Ariawan, *Expanding graceful trees*, Electron. J. Graph Theory Appl. 8 (2020) 217–232 (both use the piece layout rule, from search summaries) · Golomb 1972 · Chung, Hwang, Ars Combin. 11 (1981) ·
 Balbuena et al. 2007 · Koh, Rogers, Tan, *Two theorems on graceful trees*, Discrete Math. 25 (1979) · Barrientos, Australas. J. Combin. 33 (2005); Barrientos, Minion 2017; **Barrientos, Minion 2020** (free, host blocked; open first); Hossain and others 2014; Barrientos 2020 · Vietri 2019 · Sheppard, Discrete Math. 15 (1976) · McGill, Ollis, Discrete Math. 342 (2019) · Luiz, Campos, Richter on
 0-rotatable caterpillars · Horton's thesis · MathSciNet and zbMATH (no access) · a systematic arXiv sweep (listing API blocked).
 
@@ -227,7 +227,7 @@ Comparison and what each hit contains: [`notes/literature_long_arms_29dec.md`](n
 | Barrientos, Minion, J. Algorithms Comput. 48 (2016) 117–125, Thm 4.1 | α, any number of caterpillar arms of one size on a chain | §4 **read** (verified transcription) |
 | Barrientos, [Utilitas Math. 123 (2025) 195–204](https://doi.org/10.61091/um123-15) | α, equal-sized α-trees at adjacent path nodes | statements **read** in part (verified transcription) |
 | Kotzig 1973, Lemmas 10–13, Thm 6, Remark 13 | one edge lengthened; **conjecture**: finitely many trees of one shape lack an α-labelling | **read** pp. 284–287 (verified transcription) |
-| [Sethuraman, Murugan 2016](https://doi.org/10.1016/j.endm.2016.05.012), Electron. Notes Discrete Math. 53, 133–147 | a copy of one caterpillar merged at every non-leaf, repeated: α | **read** 30 Dec ([notes](notes/papers_read_11_recursive_attachment.md)); re-programmed |
+| [Sethuraman, Murugan 2016](https://doi.org/10.1016/j.endm.2016.05.012), Electron. Notes Discrete Math. 53, 133–147 | a copy of one caterpillar merged at every non-leaf, repeated: α | **read** 30 Dec ([notes](notes/papers_read_11_recursive_attachment.md)); re-programmed; transcribed and second-read, one Fig. 9 label and a gap in the proof of Theorem 2.2 ([log](notes/transcriptions_30dec.md)) |
 | Burzio, Ferrarese, Discrete Math. 181 (1998) 275–281 | paths of one length for every edge of a graceful tree | **unread** (survey sentence) |
 | Barrientos, Minion, refs. 536, 543 of Gallian 29th ed.; Barrientos, refs. 519, 540 | chain trees; series-parallel α; lobster chains; triangular trees | **unread** (survey sentences) |
 | [Hossain and others 2014](https://doi.org/10.1155/2014/194759) | caterpillars of matched sizes at one node | **unread** (search summary) |

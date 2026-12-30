@@ -13,7 +13,7 @@ No library scan is recorded as pending in the repository (Kotzig 1984 and Huang,
 1. *Arrived 30 Dec and read*: Grannell, Griggs, Holroyd 2001 ([notes](papers_read_9_gracious.md)).
 2. *Arrived 30 Dec and read*: El-Zanati, Kenig, Vanden Eynden 2000 ([notes](papers_read_10_near_alpha.md)).
 3. *Arrived 30 Dec and read*: Sethuraman, Murugan 2016 ([notes](papers_read_11_recursive_attachment.md)).
-4. Bell, Cummins, *Graceful pairings*, Australas. J. Combin. 75 (2019) 343–356, [free](https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p343.pdf). New families for 1.
+4. *Arrived 30 Dec and read*: Bell, Cummins 2019 ([notes](papers_read_12_graceful_pairings.md)).
 5. Hossain and others, J. Discrete Math. 2014, [free](https://doi.org/10.1155/2014/194759). Caterpillars of matched sizes at one node; for the credit lines of README §43.
 6. Sheppard, *The factorial representation of balanced labelled graphs*, Discrete Math. 15 (1976) 379–388, [doi](https://doi.org/10.1016/0012-365X(76)90051-0). Background for the bracket picture.
 

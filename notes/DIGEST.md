@@ -5,6 +5,26 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 03:20 UTC (bred rule)
+
+* Every tree to 20 nodes labels with at most one move outside the rule; with none, 75 misses at 14–20. No state that stays bounded. Observation.
+
+## 30 Dec 03:15 UTC (building game)
+
+* Knowing each unbuilt branch to depth 1, 2, 3, 4 the game is first lost at 6, 11, 16, 18 nodes. No fixed depth works yet.
+
+## 30 Dec 03:08 UTC (star slicing)
+
+* Rule S alive to 16 nodes; most-degree joint with some tie also has no exception. Observations.
+
+## 30 Dec 02:58 UTC (compress)
+
+* Chosen labellings code to about 2 bits per tree above the minimum, flat from 7 to 14 nodes; no new rule found. Unrefereed: no graceful labelling has exactly one break.
+
+## 30 Dec 02:40 UTC (rulebook, second round)
+
+* Longest first with any cut order: exceptions 2, 6, 21, 53 at 10 to 13 nodes; neither rules nor exceptions level off. Keeping length 1 (rule S) has no exception to 13. My rerun matches.
+
 ## 30 Dec 02:28 UTC (payback pieces)
 
 * k = 6 not closed (program too slow, no counterexample); controls k = 4, 5 not reproduced either. Pieces of 2k edges never failed where run.

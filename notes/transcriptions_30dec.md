@@ -38,3 +38,44 @@ Its line "figures not viewed; labellings not re-checked" is now superseded by th
 4. p. 278: "bipartions".
 
 **Against [`papers_read_10_near_alpha.md`](papers_read_10_near_alpha.md).** Nothing wrong found. One point of wording: Theorem 8's "explicit formula" covers m ≡ 0 or 1 mod 3 (Lemma 1); m ≡ 2 is one step from m − 1, the step that note describes further down. Its "figures not viewed" is superseded. Its own measurements against the star-slicing rule were not re-run.
+
+## Sethuraman and Murugan 2016
+
+*Generating graceful trees from caterpillars by recursive attachment*, Electron. Notes Discrete Math. 53 (2016) 133–147, [doi](https://doi.org/10.1016/j.endm.2016.05.012). The verified copy is in the author's readable folder.
+
+**Pages.** All 15 read as images. A fresh helper typed it blind from the same images; the edge lists of Figs. 5, 6, 9 and 10, read off the drawings twice, are identical.
+
+**Tested by program.** Figs. 5, 6 and 10 (55 edges) are α-labellings. **Fig. 9 (195 edges) as printed is not graceful**: 63 appears twice and 66 never. With 66 at the centre of the third column, second cluster from the top, it is an α-labelling.
+
+**A gap in the written proof of Theorem 2.2.** It numbers the tree as if it were one long caterpillar in the snake order and says the lengths, read vertex by vertex, rise monotonically. They do not: in their own Fig. 5 they step down three times, at the edges joining one copy to another. The lengths are still all different because each such edge is as long as the missing snake edge (the mirror equality (1)), which they state only later, in §3.1, to build further trees. The theorem itself stands on every case tested.
+
+**Other slips.** p. 138, Theorem 2.2: T^{A_i} for T^{A_{i−1}}; p. 145: edge labels over 1..N, not 0..N; the exception "mod s_{i−2}" has no meaning at i = 1; p. 134: "K_{2cm+1}" with c undefined.
+
+**Against [`papers_read_11_recursive_attachment.md`](papers_read_11_recursive_attachment.md).**
+
+1. "Method, in our picture" presents the slide as their proof. It is our argument (their §3.1 has the equality it rests on); their proof of Theorem 2.2 does not use it.
+2. "Neighbouring copies are mirror images" covers the first round. In later rounds an edge can join copies far apart in the snake (in T₁ terms, copies 4 and 7); the two ends are still mirror images about a snake joint.
+3. The list of slips should add the Fig. 9 label.
+
+The result statement, the open questions and the two slips listed there are right. Its own programs were not re-run.
+
+## Bell and Cummins 2019
+
+J. R. Bell, D. F. Cummins, *Graceful pairings*, Australas. J. Combin. 75(3) (2019) 343–356. The verified copy is in the author's readable folder.
+
+**Pages.** All 14 read as images; a second AI reader typed definitions, statements, proofs and figures blind. Every edge of figures 1 to 8 (266 edges) is the same in the two readings. The first two paragraphs of the introduction and the reference list rest on one reading.
+
+**Tested by program.**
+* Figures 1, 7, 8 (the trees): graceful and gracious; figure 7 is also an α-labelling. All 60 graceful labellings of the figure 1 spider were listed: none is an α-labelling, as stated.
+* Figure 2: all five graceful, gracious and compatible with the stated A = {3,4,6,7}, B = {0,1,2,5}. Figure 3: all five graceful, compatible, Z = {5,7} in each.
+* Figure 4 is figure 3 put through formula (1); figure 5 is figure 4 plus P₂; both graceful where claimed.
+* Figure 6 is figure 2 and P₁ put through the proof of Theorem 3.3: graceful and gracious.
+* Figure 8 is Example 4.5 recomputed: 72 nodes, 13 legs of 5 edges, 3 of 2.
+
+**Suspected misprints** (none affects a result; no gap found in the proofs as we read them).
+* p.345: "every graph with k edges with a gracious labeling … 2kn+1" mixes up its letters.
+* p.349: "vwᵢ ∈ E(G)" for E(Gᵢ). p.350: "(Gᵢ, θ)" for θᵢ; "f(x₂) − f(x₁)" for fᵢ; H′ is called a tree though the Gᵢ need not be.
+* p.352, proof of Corollary 3.4: "apply Theorem 3.3 to C and G₁" for C′.
+* p.353: "whose center vertex labeled 0" lacks "is".
+
+**Against [the earlier note](papers_read_12_graceful_pairings.md).** Nothing in it is wrong. One thing to make plainer: "the same with all pieces joined to one new node" (Theorem 3.3) does **not** ask the pieces to agree at 0. They only need to be compatible (same two-colouring of the numbers and the same lengths with the larger number on the first colour), because each piece hangs from the new node by one edge. So for bundles that hang by one edge each, the condition is weaker than for Theorem 3.1. The note's "small slip" about the 2001 check (size 20, not 20 vertices) is confirmed.

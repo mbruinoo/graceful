@@ -33,7 +33,7 @@ bad-coverers 0 rounds 13 alpha dgij pi=0 pair (4,9): CLOSED; followed 280374 sto
 bad-coverers 0 rounds 11 alpha dgij pi=1 pair (0,5): CLOSED; followed 182142 stored 182142 refused 0, direct 11713, 14s
 bad-coverers 0 rounds 15 alpha dgij pi=1 pair (0,6): CLOSED; followed 273381 stored 273381 refused 0, direct 15393, 21s
 bad-coverers 0 rounds 20 alpha dgij pi=1 pair (0,7): CLOSED; followed 226545 stored 226545 refused 0, direct 20600, 18s
-# pi=1, 31 pairs (multi.cpp, THR=64, RR=6); (0,9) not closed
+# pi=1, 31 pairs (multi.cpp, THR=64, RR=6)
 bad-coverers 0 rounds 32 alpha dgij pi=1 pair (0,8): CLOSED; followed 226818 stored 226818 refused 0, direct 38008, 18s
 bad-coverers 0 rounds 2 alpha dgij pi=1 pair (1,1): CLOSED; followed 135044 stored 135044 refused 0, direct 202, 10s
 bad-coverers 0 rounds 1 alpha dgij pi=1 pair (1,2): CLOSED; followed 109345 stored 109345 refused 0, direct 47, 24s
@@ -65,3 +65,5 @@ bad-coverers 0 rounds 1 alpha dgij pi=1 pair (4,6): CLOSED; followed 196137 stor
 bad-coverers 0 rounds 1 alpha dgij pi=1 pair (4,7): CLOSED; followed 270162 stored 270162 refused 0, direct 215, 67s
 bad-coverers 0 rounds 1 alpha dgij pi=1 pair (4,8): CLOSED; followed 294612 stored 294612 refused 0, direct 470, 62s
 bad-coverers 0 rounds 1 alpha dgij pi=1 pair (4,9): CLOSED; followed 291137 stored 291137 refused 0, direct 2116, 81s
+# pi=1 (0,9) (multi.cpp on 2 threads, cap 10600 s, THR=64, RR=7)
+bad-coverers 0 rounds 71 alpha dgij pi=1 pair (0,9): CLOSED; followed 424973 stored 424973 refused 0, direct 155057, 58s
