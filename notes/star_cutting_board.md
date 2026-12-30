@@ -27,7 +27,7 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | a piece of 2k edges at one node is a zero-debt cut mod k (unrefereed, one program, `src/gracious/rooted.py`: every shape) | k = 3 to 7; 3k edges too for k = 4, 5 | mod k | payback |
 | a piece of k edges at one node is **not** always one (unrefereed) | fails for k = 4, 5, 7 to 10 (root with two children carrying only leaves); none fails for k = 3, 6 | mod k | payback |
 | zero-debt pieces cut at up to 3 nodes, plus relabelling the node next to a cut, serve every large tree (unrefereed reproduction of the Classical theorems; one program, `src/gracious/close3.py`) | k = 2, 3, 4, 5; most edges in a piece 4, 6, 12, 20 (caps tried, not minima) | mod k | payback |
-| the same for k = 6: not closed (unrefereed). Three pieces of two 2-edge branches each, at three nodes of one colour, do not always go back; cuts from one side of the tree only are not enough (the stuck trees have a piece from the other side) | pieces to 42 edges | mod k | payback |
+| k = 6: every tree with more than 340 edges has a zero-debt piece at up to 3 nodes (with repair), so a smallest non-6-gracious tree would be smaller; 21 to 340 edges **not** covered (unrefereed, one program, `src/gracious/close3.py`; earlier "not closed" line replaced: the program now uses both ends of a tree) | pieces to 30 edges | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
