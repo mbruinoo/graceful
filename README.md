@@ -7173,7 +7173,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 ![inner nodes on 0](figures/inner_zero.png)
 
 * **Method:** by the theorem above, a huge tree is good unless a fixed share of its edges are leaves at one node. Then k of these leaves at a time can be taken off (the standard reduction: Hovey 1991) and the rest is again a tree that is not good. After about ln m such rounds little is left, so the tree has very few inner nodes; and then 0 on every inner node works (the picture).
-* **Proof:** [`alltrees_B_30dec.md`](notes/proofs/alltrees_B_30dec.md) (reader B; `sh notes/proofs/check_alltrees_B/run.sh`), resting on [`short_B_30dec.md`](notes/proofs/short_B_30dec.md); first writer [`ALLTREES.md`](src/alltrees/ALLTREES.md); referee [`alltrees_A.md`](tools/meet/referee/alltrees_A.md).
+* **Proof:** [`alltrees_B_30dec.md`](notes/proofs/alltrees_B_30dec.md) (reader B; `sh notes/proofs/check_alltrees_B/run.sh`), resting on [`short_B_30dec.md`](notes/proofs/short_B_30dec.md); first writer [`ALLTREES.md`](src/alltrees/ALLTREES.md); referees [`alltrees_A.md`](tools/meet/referee/alltrees_A.md) and, for both files the result rests on, [`cordial_deciding.md`](tools/meet/referee/cordial_deciding.md).
 * **Related work:** [Cichacz, Krupińska and Woźniak 2025](https://arxiv.org/abs/2507.15083) write that the conjecture is not true for general trees; their trees have exactly |A| nodes, so for each A there are finitely many, and there is no conflict (section 0 of the proof). Hovey's conjecture (Z_k, no exceptions at all) is known for k ≤ 7 and stays a finite check for each larger k.
 * **What it does not reach:** the size of the tree is far above k; graceful labellings need k above it.
 
