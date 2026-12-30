@@ -7,8 +7,8 @@ static bool inD(int a,int b){return min(a,b)<=4&&!(min(a,b)==0&&max(a,b)<5);}
 static string name(const vector<int>&w){string s;for(int l:w)s+=LET[l];return s;}
 struct Info{G g;int f,l;Info(const vector<int>&w){auto p=g.word(w,0);f=p.first;l=p.second;}};
 // labelling of the whole word, first spine node on a, last on b (from 0); empty if not found
-static map<tuple<vector<int>,int,int>,vector<int>>dmemo;
-static vector<int> direct(const vector<int>&w,int a,int b,long lim,int tries){auto k=make_tuple(w,a,b);auto it=dmemo.find(k);if(it!=dmemo.end())return it->second;
+static map<tuple<vector<int>,int,int,long>,vector<int>>dmemo; // the effort is part of the key: a quick failure is not a "no"
+static vector<int> direct(const vector<int>&w,int a,int b,long lim,int tries){auto k=make_tuple(w,a,b,lim);auto it=dmemo.find(k);if(it!=dmemo.end())return it->second;
   Info I(w);Lab L(I.g);vector<int>res;if(a>=0&&b>=0&&a<L.M[I.g.col[I.f]]&&b<L.M[I.g.col[I.l]]&&!(I.f!=I.l&&I.g.col[I.f]==I.g.col[I.l]&&a==b)&&!(I.f==I.l&&a!=b))
     if(L.run({{I.f,a},{I.l,b}},lim,tries)==1&&verify(I.g,L.pos)&&L.pos[I.f]==a&&L.pos[I.l]==b)res=L.pos;
   dmemo[k]=res;return res;}
