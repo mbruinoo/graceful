@@ -62,7 +62,7 @@ So each node of F hits a forbidden value with probability below 1/(2f), and some
 Let N_y, M_l be what is still wanted from I: Σ N = q, Σ M = δq. The wanted counts of the whole tree differ by at most 1 between remainders, the groups contribute equally, and W between 0 and μ. So **N_y = q/k ± (μ+1) and M_l = δq/k ± (μ+1)**.
 A *pattern* is the number z on the core neighbour of u ∈ I (with h_u). Free nodes whose core node lies in a group give **exactly the same number of every pattern** (for each h), since that position runs through every remainder twice.
 At most Δ|W| free nodes are outside, so every pattern (z, h) has at least P ≥ (q/4 − Δ|W|)/k free nodes, that is P ≥ (1/72 − 2Δε)·n/k.
-Choose ε = 1/(10⁴ f Δ²). Then μ ≤ n/(1000k) + const and P ≥ n/(80k); so for C large P is many times μ.
+Choose ε = 1/(10⁵ f Δ²). Then μ ≤ n/(10⁴k) + const and P ≥ n/(80k); so for C large P is many times μ.
 
 ## 6. Finishing
 **Lemma B (swapping).** d pairs p, each with a top t_p and a type h_p; a multiset of d numbers, each value at most β times; each top on at most B pairs. At most k pairs may be reserved, with numbers fixed so that no pattern (z, h) = (y − t, h) is used twice by them, and then d ≥ 2k.
@@ -73,7 +73,7 @@ or y_p − t_{p′} is full for h_{p′} (at most 2Bd/(K−1)). There are at lea
 **Case A.** s₀ = min(all N_y, M_l) ≥ 0, a_y = N_y − s₀, b_l = M_l − s₀, all at most β ≤ 2μ+2. Make d = Σa = Σb pairs, one per unit of b_l with top l, and apply Lemma B (one type, B = β, K = P − 2).
 Give each pair (y, l) its own free leaf of pattern y − l. The other q − d = k s₀ free leaves have z adding to 0 (mod k), by Φ ≡ 0. By Erdős–Ginzburg–Ziv split them into blocks of k adding to 0, and give each block, by Hall, numbers y using every value once with every y − z once. ∎
 
-**Case B** is BOUND.md §9 steps 4–8 with two changes. Take s₀ = min(min N, ⌊min M/2⌋) − 8, so a_y ≥ 8, b_l ≥ 16, both at most β ≤ 3μ + 30. Cut b into pairs of types 0 and 1 and fix the number of moves exactly as there; this fixes the sum Z of all y − top and the number t₁ of type 1 pairs, whatever numbers the pairs receive.
+**Case B** is BOUND.md §9 steps 4–8 (the proof there, kept though a shorter one of Theorem C has replaced it) with two changes. Take s₀ = min(min N, ⌊min M/2⌋) − 8, so a_y ≥ 8, b_l ≥ 16, both at most β ≤ 3μ + 30. Cut b into pairs of types 0 and 1 and fix the number of moves exactly as there; this fixes the sum Z of all y − top and the number t₁ of type 1 pairs, whatever numbers the pairs receive.
 *In place of Chatterjee:* reserve, for each v ∈ Z_k, one double pair with top 2v and give it the number v (its pattern is −v, type 0; enough doubles remain for this). Apply Lemma B with K = P − 2.
 Then, with S₁ = Σ z over the free nodes with h = 1: take any type 1 pair, with number y, put v = y + S₁ − Σ_{type 1}(y − top), and swap its number with that of the reserved pair of v. Now Σ_{type 1}(y − top) ≡ S₁, and two patterns gained one each.
 Step 8 of §9 then finishes unchanged. ∎
@@ -83,7 +83,7 @@ Step 8 of §9 then finishes unchanged. ∎
 **all 32 runs finish**, for k = 2, 3, 8, 11, 30, 31, 64, 101, in both cases. The wanted counts left for the free nodes differ by 1 to 5 between remainders, as §5 says. Control: all copies numbered alike fails. (For odd k the program uses groups of k. The sizes are far below what the constants of §5 ask.)
 
 ## 8. What is left
-* **The constant.** s is about 10⁵Δ³ and N(Δ, s) is exponential in s. The run shows the construction working at C ≈ 600, with the loads kept low greedily instead of by λ. A proof with a moderate C is not attempted.
+* **The constant.** s is about 10⁶Δ³ and N(Δ, s) is exponential in s. The run shows the construction working at C ≈ 600, with the loads kept low greedily instead of by λ. A proof with a moderate C is not attempted.
 * **Unbounded degree** breaks at §3 (infinitely many shapes) and §4 (a node with many edges). With Δ growing very slowly with n/k the same text works.
 * **Own lead (expectations, not checked).** (i) Lemma A with b replaced by −b gives sums in place of differences, so the same proof should give the A-cordial statement for cyclic groups, with a proof where Müyesser and Pokrovskiy give a claim.
  (ii) The only use of bounded degree in §3 is that shapes repeat. For trees built from few shapes (paths, caterpillars with short leaves) C should be modest.
