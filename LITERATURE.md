@@ -257,6 +257,7 @@ Details and read marks: [`notes/lit_hall_modk_30dec.md`](notes/lit_hall_modk_30d
 | [Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280), harmonious labellings | large bounded-degree trees; Hovey for k ≫ Δ announced, not proved (§6) | **passages** (§1, §6) |
 | [Müyesser, Pokrovskiy](https://arxiv.org/abs/2204.09666), random Hall–Paige | zero-sum partitions of large groups; no tree labelling seen | **passages** (introduction) |
 | [Erickson and others](https://arxiv.org/abs/2211.10044), Klein cordial trees | Hovey's leaf lemma for abelian groups; four leaves at once for Z₂×Z₂ | **passages** (§3–5) |
+| [Cichacz, Krupińska, Woźniak 2025](https://arxiv.org/abs/2507.15083), rainbow caterpillars in elementary p-groups | says Conjecture 6.3 of Erickson and others is not true; its trees have exactly the size of A, so for each fixed A only finitely many | **read in full by a reading agent**, passages by a referee (30 Dec 2026) |
 | Driscoll–Krop–Nguyen [six-cordial](https://arxiv.org/abs/1604.02105), Driscoll [seven-cordial](https://arxiv.org/abs/1909.12351) | Hovey's leaf lemma: mk to mk + ⌊k/2⌋ + 1 nodes | **passages** |
 
 ## The bounded-degree theorem n >= C(Δ)k, 30 December 2026
