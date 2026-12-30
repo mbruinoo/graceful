@@ -9,6 +9,8 @@
    with 0 on the centre, which every three-leg spider has (Panpa, Imnang and Wasuanankul 2025). Only 18 six-leg spiders, all with
    legs of at most 6 nodes, have no such split; each has a graceful labelling found by search.
 
+   **Panpa and others are not needed** (helm, 30 Dec): an α-labelling with 0 on the centre is also graceful, and each of the twelve exceptions has a graceful labelling with 0 on the centre ([`twelve.py`](twelve.py), seconds). So part 1 gives again that every three-leg spider has one.
+
 Prior work as far as we have read: spiders are settled up to five legs (Panpa and others 2025); six legs only in special cases
 (Bahls, Lake and Wertheim 2010; Shan and Zhong, arXiv:2605.14295), and conditionally (arXiv:2607.12597, Prop. 3.8). One web search on
 30 Dec found nothing further; a proper literature pass has not been made.
