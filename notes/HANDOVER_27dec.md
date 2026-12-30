@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 505), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 508), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -72,7 +72,7 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 30 Dec 04:30 UTC: payback round 4 in (6-gracious, certificate + checker); referee A launched (brief gracious6_referee_A).
 
 ## Thursday's list (acting helm, 30 Dec 05:54 UTC), in this order; nothing launches before the reset
-1. Learned player for the longest-first game (brief `2026-12-31_learned_player.md`, the author's idea).
+1. Learned player for the longest-first game (brief `2026-12-31_learned_player.md`, the author's idea) (first report 30 Dec).
 2. Deciding read by the stronger model of the later §43.10 pages (done 30 Dec: all stand, two wording repairs).
 3. The reserve scan modulo k (captain's idea, in the log) (done 30 Dec).
 4. Tables for k = 8 and 9, and whether only stars fail (done 30 Dec: no at 8 and 9).

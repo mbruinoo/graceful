@@ -5,6 +5,18 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 08:12 UTC (smaller size limit)
+
+* A first version brings the size limit in the finite check down from about 10 to the 24 to about 10 to the 7 (times k squared). Unrefereed; a referee is on it. Still far too large to check by computer.
+
+## 30 Dec 08:05 UTC (play by counting)
+
+* Counting the ways to finish does not let a player finish 40-node trees; the games are still lost in the middle. A tempting simple rule, always hang the largest branch, fails on a tree of six nodes.
+
+## 30 Dec 07:25 UTC (learned player)
+
+* A trained player picks a good move nine times in ten, yet rarely finishes a whole tree without taking moves back. It goes wrong mostly in choosing which node to extend. No rule read out of it yet.
+
 ## 30 Dec 06:40 UTC (set-aside leaves, mod k)
 
 * If the finish only has to be right mod k, the number of leaves that must be set aside stays the same however big the tree (sampled, one program). The exact finish needs more as trees grow. The second step, to exact numbers, is untouched.

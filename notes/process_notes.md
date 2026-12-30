@@ -50,3 +50,9 @@ of the projects' tests or builds was run by us.
    ([why](https://zenodo.org/records/24765082)).
 5. **Make it citable and checkable from outside**: `CITATION.cff` is there; a deposit with a DOI and checksums
    would date the results. The deposits above show how fast this field is being posted to. The author's call.
+
+## Added 30 December 2026: statements in one file, proofs elsewhere
+
+[constantterm/gln](https://github.com/constantterm/gln) keeps every claimed statement in one file (`Challenge.lean`, proofs left as `sorry`) and lists the theorem names and the three allowed axioms in `comparator.json`; a separate program, the
+comparator, checks that the proofs prove exactly those statements. So a reader has to trust and read only the statement file. For us: `lean/GTCStatement.lean` does this for the conjecture alone. A small `lean/Statements.lean` with each theorem
+that the note would cite, checked the same way, would let a mathematician check our claims without reading our proofs. (Recommendation 4 above, with a tool for it.)

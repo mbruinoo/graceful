@@ -237,3 +237,9 @@ Note: depth 2 with stems and branch names. Three runs of free numbers. Best star
 3. Margin from a run end: 0 fails at 9 (four legs of 2 nodes), 1 fails at 18 (a long stem to two legs, beside a node with leaves), 2 wins at 19. These are other shapes than the stars: two separate growths.
 4. So "more or bigger equal stars force it up without limit" has no support yet. First test: the three-equal-stars trees at 22 and 25 nodes in the **full** game, one tree at a time, with 2 and 3 half-finished; if 3 fails, find which note was too short.
 5. Second: replay the 18-node margin-1 loser with the whole tree in view. If it then wins with margin 1, the margin is also the note's doing, and the question becomes which fact to add, not whether the state is bounded.
+
+### A learned player for the longest-first game (30 Dec; [`src/learned/WRITEUP.md`](../src/learned/WRITEUP.md); Observation)
+
+Judges positions rightly 91.7% of the time on unseen 18-node trees (trained to 16), with no fall with size; but plays only 8% of random
+18-node trees and none of 40 without taking a move back. It leans on what lies one edge-length from a waiting number and on the runs;
+branch facts matter little. A tree-growing setter turns to bushy balanced trees (all winnable to 19; the failures are the player's).
