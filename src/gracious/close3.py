@@ -1,6 +1,6 @@
 # Unavoidability by closure: pieces cut at up to 3 nodes, plus the paper's repair (relabel the node next to a cut).
 # python3 close3.py k Q1 Q2 [maxsize]   (Q1: edges in a one-node piece, Q2: in a 2- or 3-node piece)
-import sys, itertools, functools, time, ctypes, os, math
+import sys, itertools, functools, time, ctypes, os, math, gzip, json
 k, Q1, Q2 = map(int, sys.argv[1:4]); MAX = int(sys.argv[4]) if len(sys.argv) > 4 else 200
 REPAIR = not os.environ.get('NOREPAIR')
 def size(c): return c.count('(')
@@ -31,13 +31,38 @@ def search(roots, ex=None):
         if par[i]<0: rest += (-1 if col[i] else 1)*fix[i]   # root has the other colour
     if ex: rest -= ex[1]-ex[0]
     if rest % g: return False
-    return bool(lib.solve(k,m,A(*par),A(*col),A(*fix),A(*twin),*(ex if ex else (-1,-1))))
+    out=A()
+    ok=lib.solve(k,m,A(*par),A(*col),A(*fix),A(*twin),*(ex if ex else (-1,-1)),out)
+    return list(out) if ok else False
 # a cut: (forest code, colour of its node, full = it takes all the children of that node)
+GOOD=[]
+def note(cuts): GOOD.append(cuts); return True
+def certificate(path):
+    # every piece found good, with a labelling for every choice of numbers on its cut nodes (format: CERTIFICATE.md)
+    with gzip.open(path,'wt') as f:
+        for cuts in GOOD:
+            lab={}; rep={}
+            for rs in itertools.product(range(k), repeat=len(cuts)-1):
+                key=','.join(map(str,rs)); res=[0]+list(rs)
+                d=search([(c[0],r,c[1]) for c,r in zip(cuts,res)])
+                if d: lab[key]=d; continue
+                for j,v in enumerate(cuts):
+                    if not v[2]: continue
+                    ls=[]
+                    for b in range(k):
+                        a=b if v[1]==1 else (-b)%k; x=(res[j]-a)%k
+                        r=search([('('+v[0]+')',0,v[1]^1)]+[(c[0],(res[i]-x)%k,c[1]) for i,c in enumerate(cuts) if i!=j],(a,b))
+                        if not r: break
+                        ls.append(r)
+                    if len(ls)==k: rep[key]=[j,ls]; break
+                else: raise SystemExit("certificate: no labelling for %r %r"%(cuts,rs))
+            f.write(json.dumps({"k":k,"cuts":[[c[1],c[0],int(c[2])] for c in cuts],"lab":lab,"repair":rep},separators=(',',':'))+'\n')
+    print("certificate:",len(GOOD),"pieces written to",path)
 @functools.lru_cache(None)
 def good(cuts):
     tot=sum(size(c[0]) for c in cuts)
     if tot%k: return False
-    if len(cuts)==1: return tot<=Q1 and search([(cuts[0][0],0,cuts[0][1])])
+    if len(cuts)==1: return bool(tot<=Q1 and search([(cuts[0][0],0,cuts[0][1])])) and note(cuts)
     if tot>Q2: return False
     base=cuts[0]
     for rs in itertools.product(range(k), repeat=len(cuts)-1):
@@ -57,7 +82,7 @@ def good(cuts):
                 if not search(roots, (a_minus_x, b)): good_all=False; break
             if good_all: ok=True; break
         if not ok: return False
-    return True
+    return note(cuts)
 def subforests(F, cap):
     # sub-multisets of the child shapes F with at most cap edges: (forest code, takes all?, what is left)
     out={}
@@ -162,6 +187,7 @@ for s in range(MAX):
 else: sys.exit("not saturated")
 import pickle
 if os.environ.get('DUMP'): pickle.dump((allst,allty),open(os.environ['DUMP'],'wb'))
+if os.environ.get('CERT'): certificate(os.environ['CERT'])
 # All directions.  A tree can be rooted at its centroid, where no branch holds more than half the edges.  So trees with no
 # piece are bounded if (a) a node cannot take children without limit and (b) no node has two children of unbounded kinds.
 idx=lambda lst,x,d: next(i for i,t in enumerate(lst) if d(t,x))
@@ -172,6 +198,7 @@ for i,st in enumerate(allst):
     for j,ty in enumerate(allty):
         n=combine(st,ty)
         if n is not None: joins.append((i,j,idx(allst,n,sdom)))
+if os.environ.get('DUMP2'): pickle.dump(([(x[4],) for x in allst],[(t[0],t[3]) for t in allty],plants,joins),open(os.environ['DUMP2'],'wb'))
 G={}
 for i,j in plants.items(): G.setdefault(('s',i),set()).add(('t',j))
 for i,j,m in joins:
