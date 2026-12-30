@@ -26,5 +26,12 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | a piece of 2k edges at one node is a zero-debt cut mod k | k = 3 to 7 | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1) | exact | [notes](papers_read_12_graceful_pairings.md) |
 
+## One synthesis, separate checks (the author, 30 Dec 2026)
+Finding and compiling happen in **one** place: this board, kept by the rulebook session, with **one** list of rules. No second rulebook, and no more large learned books: the first did not level off.
+The one question: **what is the least that must be remembered between cuts?** For a rest, write down its *state* (blocks of lengths, where the joint sits, blocks of free numbers, and something bounded about the part still to build), and ask
+whether every rest can always reach a state on a short list. A rule enters the list only as: state before, move, state after.
+* Rulebook session: finds and compiles. Star-slicing session: after its write-up, **checks** entries with its own exact solver; it finds nothing new on its own.
+* Payback session: supplies zero-debt cuts (rules whose state after is "nothing owed").
+
 ## Kept separate on purpose
 Each finding gets a second program by someone who has not seen the first. Share facts, definitions, tree lists and tables here; do not copy the other session's checking code when you are the check.
