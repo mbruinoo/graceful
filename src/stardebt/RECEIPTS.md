@@ -55,5 +55,5 @@ No feature that says *where* the star sits keeps a steady share in the worst tre
 ## 3. The rule for the whole slicing
 
 `./oneway N`: exceptions at 14 nodes (all 3,159 trees): one-way 0; one-way with consecutive leaves 0; these with the rest's lengths in at most two blocks **0**; with one block instead of two, first exceptions at 10 nodes.
-"One-way" at every node of the tree at once is the *near α-labelling* of El-Zanati, Kenig and Vanden Eynden (2000), who conjecture that every tree has one (their Conjecture 6, seen in a search
-summary). Every near α-labelling is one-way at every cut; the additions here are the consecutive leaves and the two blocks. Not found in what we have read.
+"One-way" at every node of the tree at once is the *near α-labelling* of El-Zanati, Kenig and Vanden Eynden (2000), who conjecture that every tree has one; Grannell, Griggs and Holroyd (2001) checked every tree to 20 nodes (both via
+[arXiv:2603.05662](https://arxiv.org/abs/2603.05662), Conjecture 1 and Remark 3.8; the two papers are not read yet). So "one-way" alone has no exception to 20 nodes. Every near α-labelling is one-way at every cut; the additions here are the consecutive leaves and the two blocks. Not found in what we have read.

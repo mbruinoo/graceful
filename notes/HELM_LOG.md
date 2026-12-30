@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 02:00 UTC: Author asked which papers to fetch: `notes/papers_wanted.md`, new top list. Found on the way: "one-way at every node" is already checked to 20 nodes in print.
 * 30 Dec, 01:45 UTC: Author asked for a table of what every cut star hands back. Made (`src/stardebt/RECEIPTS.md`, `tables/`, 0.5 MB): a law for which receipts occur, and a sharper surviving rule S+; added to the star-slicing brief. Row 451.
 * 30 Dec, 01:35 UTC (the entry below marked 02:00 was written about 01:20): **Lopsided junctions: Proved** (computer-assisted), README §43.10; rows 442, 447. Referee A stood, reader B passed, the deputy's rerun matched; I checked by hand that B's four rows overlap and that the misses sum to 16v. ENDS11: 64 of 65 pairs closed, (0,9) open, page rests (row 449).
 * 30 Dec, 02:00 UTC: Author's handoff "partial grace" (slice end stars, the rest owes numbers and lengths). First pass by me, `src/stardebt/WRITEUP.md`: one slice needs only 2 debts to 13 nodes; with one more node held the count grows 16, 22, 28, 34; one rule for the whole slicing has no exception to 15 nodes. One Sonnet unit ordered on that rule (`2026-12-30_star_slicing.md`). New standing rule: working jargon stays inside.
