@@ -1,0 +1,6 @@
+{
+  "challenge_module": "CordialChallenge",
+  "solution_module": "Cordial.Gracious",
+  "theorem_names": ["Cordial.conjecture_6_3", "Cordial.all_large_trees_gracious"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

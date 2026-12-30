@@ -47,7 +47,7 @@ roots = ["Lobster4Nine.Cert", "Lobster4Nine.Theorem", "Lobster4Nine.ExceptionIso
 # All large trees are A-cordial (Cordial/Small.lean); Erdős–Ginzburg–Ziv for finite abelian groups.
 [[lean_lib]]
 name = "Cordial"
-roots = ["Cordial.Main", "Cordial.EGZ", "Cordial.Hall", "Cordial.Fill", "Cordial.Fill2", "Cordial.Count", "Cordial.Theorem", "Cordial.Final", "Cordial.Small"]
+roots = ["Cordial.Main", "Cordial.EGZ", "Cordial.Hall", "Cordial.Fill", "Cordial.Fill2", "Cordial.Count", "Cordial.Theorem", "Cordial.Final", "Cordial.Small", "Cordial.Gracious"]
 
 # The claims file and the module that gathers its proofs, for `lake comparator` (see STATEMENTS.md).  Not default targets.
 [[lean_lib]]
@@ -55,3 +55,6 @@ name = "Statements"
 
 [[lean_lib]]
 name = "StatementsProof"
+
+[[lean_lib]]
+name = "CordialChallenge"
