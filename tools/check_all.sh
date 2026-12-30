@@ -305,6 +305,13 @@ full && check s43-11 "§43.11: guests on a stretch, whole trees and controls (ab
   "^j seed 5: 80 trees right, 0 wrong" "^lead1 seed 3: 400 trees right, 0 wrong" "^t1 seed 6: 40 trees right, 0 wrong" \
   "^j seed 7: 10 trees right, 0 wrong" "=7:DAMAGE=[123]: [0-9]+ damaged, [0-9]+ refused, 0 accepted" "!Traceback"
 
+full && check s43-11t "§43.11: trees at the far end stretches (about 12 min, 4 cores)" - \
+  "D=$B/tipsB sh notes/proofs/check_tips_B/run.sh" \
+  "^lemma: 37935 triples .*all right" "at g = f - 5m there are 21 places" \
+  "^shape 1 seed 1 .*16 right, 0 wrong" "^shape 1 seed 4 .*4 right, 0 wrong" "^shape 2 seed 2 .*8 right, 0 wrong" \
+  "^shape top seed 3 .*12 right, 0 wrong" "=1:control 1: 0 right, 2 wrong" "=3:control [123]: 0 right, 4 wrong" \
+  "^exit 0" "!Traceback"
+
 [ "$MODE" = list ] && exit 0
 echo; echo "================ $MODE: $NPASS passed, $NFAIL failed, $NSKIP not run; $((SECONDS/60)) min $((SECONDS%60)) s"
 printf '%s\n' "${SUMMARY[@]}"
