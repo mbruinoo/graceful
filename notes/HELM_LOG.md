@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 05:55 UTC: Author's screenshot: 71 percent all models at about 05:54 UTC (my estimate of 76 to 77 was too high). Launches reopened to 80. Started: learned player and setter; tables for k = 8, 9; reserve scan modulo k; referee on the sums version. The deciding read of the later 43.10 pages stays for after the reset.
 * 30 Dec, 05:54 UTC: Learned player: a second model as the problem-setter added to the brief (the author's idea). Its use: awkward trees beyond the sizes the exact solver reaches, and whether one family stays the hardest as trees grow.
 * 30 Dec, 05:54 UTC: **For every k, large trees are k-gracious, so each k is a finite check: Proved** (referee A; reader B by the stronger model, own check, and a separate section trying to break it, written after the proof; read in full by the helm). README section 46. The version for sums in any finite abelian group has one reader: a referee for it after the reset.
 * 30 Dec, 05:53 UTC: Learned player: no cap on the model's size (the author); the test is whether the size needed grows with the tree. STEP.md reader B: stands; status waits for its missing section on trying to break the argument.
