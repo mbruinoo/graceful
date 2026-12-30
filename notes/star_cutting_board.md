@@ -17,7 +17,7 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | some order works for every tree | to 13 nodes | S+ | rulebook, own program |
 | every order works | Fails at 11 nodes (1 tree of 235) | S | star slicing |
 | always cut most leaves / fewest leaves / joint of least degree | Fails at 11 / 14 / 14 | S | star slicing |
-| always cut at the joint of most degree, best tie | no failure to 13 | S | star slicing |
+| always cut at the joint of most degree, best tie | no failure to 16 | S | star slicing |
 | some order works with +1 | to 15 nodes; **Fails** at 16 (1 tree of 19,320; second program agrees) | S | star slicing |
 | some order works, and length 1 or the longest length stays | to 16 nodes; **Fails** at 29 (centre, two 3-leaf stars joined to it, four through a node; all orders; two programs; S holds there) | S | star slicing |
 | the same one of length 1 / longest can stay throughout | to 16 nodes; at 24 (1 direct + 4 through a node, 4 leaves each) only the longest can | S | star slicing |
