@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 05:07 UTC: The two small-shape rules of the longest-edge question: **Proved**, by hand (referee A, reader B, read by the helm). Every exception found to 16 nodes now has a proved rule (one of them Classical, Van Bussel). The Conjecture that there are no others is what is left. This line rests.
 * 30 Dec, 05:01 UTC: Longest-first game: an independent program written from the words alone agrees through 19 nodes (317,955 trees), whole tree in view through 18. Its three guesses about the rules confirmed on the board.
 * 30 Dec, 04:59 UTC: Fork family (the three longest edges cannot always be chosen freely, at any size): **Proved** (referee A, reader B by hand, read by the helm).
 * 30 Dec, 04:57 UTC: Longest edge round 2: Conjecture (two longest edges): with 8 or more non-leaf nodes and an inner longest edge, only parity obstructs (all trees to 18 nodes, structured and random to 40; refusals one program). Three longest edges **Fails** (fork family, any size). So fixing more long edges is not the induction; line rests here. The version with all three edges between non-leaf nodes is not broken, kept as a later candidate. Shape rules: referee A stands, reader B at work.
