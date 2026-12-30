@@ -1,5 +1,7 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 05:21 UTC: General building game, splitting only where it loses, from the two-level note with stems and names: 1, 4, 32 new splits at 18, 19, 20 nodes, and the kinds change. Closed: growth. The longest-first version (no loss through 19, two programs) carries on alone.
+* 30 Dec, 05:12 UTC: Gracious round 5: k = 7 passes both halves (1,943 pieces), to referee A beside k = 6. Trees with no piece are exactly those with fewer than k edges for k = 2 to 7. Ordered: the step for every k with any finite bound N(k), from a sum argument (weight = signed degree): the only obstruction seen is one sum mod a divisor of k, and it holds by itself when all weights agree. The base for all k stays the gracious conjecture itself, so this is a finite check for each k, not a proof of the conjecture.
 * 30 Dec, 05:07 UTC: The two small-shape rules of the longest-edge question: **Proved**, by hand (referee A, reader B, read by the helm). Every exception found to 16 nodes now has a proved rule (one of them Classical, Van Bussel). The Conjecture that there are no others is what is left. This line rests.
 * 30 Dec, 05:01 UTC: Longest-first game: an independent program written from the words alone agrees through 19 nodes (317,955 trees), whole tree in view through 18. Its three guesses about the rules confirmed on the board.
 * 30 Dec, 04:59 UTC: Fork family (the three longest edges cannot always be chosen freely, at any size): **Proved** (referee A, reader B by hand, read by the helm).

@@ -205,6 +205,8 @@ children, one level deeper, whole shape.
 | up to 17 | up to 8,675 | 0 (run here for 16 and 17; 2 to 17 in `game.cpp`) | 0 | |
 | 18 | 16,391 | 1 | 1 | leaves in the branch (9 nodes) |
 | 19 | 26,857 | 2 | 4 | children's child counts (branch of 9 nodes, and the start itself) |
+| 20 | 48,570 | 7 (1 not processed: time ran out) | 32 | mostly children's child counts (branches of 7 to 10 nodes); leaves; one level deeper |
 
-After the splits every description wins at 18 and 19 (replayed). Counts: 1, then 4. The second kind is new, not the first one with
-bigger numbers; two sizes say little. It is "look one level further", which the depth-3 note already has.
+After the splits every description wins at 18 and 19 (replayed; 20 not replayed). **New splits per size: 1, 4, 32: growing**, and the
+kinds change (leaves, then child counts, then a whole further level). On this note the sign is the discouraging one; on the depth-3
+note above (2, 0, 2, 5, all stem length) it was not. 21 nodes does not fit this solver.
