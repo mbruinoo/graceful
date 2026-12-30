@@ -1,4 +1,35 @@
-# Paying back complete sets of remainders, k = 6 on: not closed
+# Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
+
+**Result (second round, 30 Dec).** A compiled closure with the paper's repair reproduces the theorems of Grannell, Griggs and Holroyd for k = 2, 3, 4, 5 (**Classical**; this is a control, one program). For **k = 6 it did not
+close** in the hour. The program only cuts away from one root, and the trees it got stuck on do have a piece when cut from the other side, so **no tree without a piece is known**.
+
+## Run it
+`g++ -O3 -shared -fPIC -o search.so search.cpp`, then `python3 close3.py k Q1 Q2` (Q1: most edges in a piece at one node; Q2: at two or three nodes). `NOREPAIR=1` switches the repair off.
+
+| k | Q1, Q2 | outcome |
+|---|---|---|
+| 2 | 4, 4 | closes |
+| 3 | 6, 6 | closes |
+| 4 | 12, 12 | closes; **does not** without the repair, as in the paper |
+| 5 | 20, 20 | closes, in under a minute |
+| 6 | 24 to 42 | no: kinds of rooted tree keep growing, or a repeating step appears |
+
+"Closes" means: finitely many kinds of rooted tree have no piece and no step repeats, so trees without a piece have bounded size; those small trees rest on the paper's computer check to 20 edges (the bound was not printed here).
+
+## What blocks k = 6
+* The repeating trees are long spines carrying 2-edge branches and leaves. `DOWN=1 python3 checktree.py 6 30 CODE` (a second, separate enumeration of cuts) agrees they have no piece cut away from the root;
+  without `DOWN=1` it finds one, made from branches on the root side. So the next version must cut in every direction (grow trees from the middle, or close over pairs of ends).
+* Three pieces of two 2-edge branches each, at three nodes of the same colour, fail mod 6 (24 numberings of the nodes); with mixed colours they never fail. Spines that put these branches on one colour are the hard shape.
+* Speed: k = 6 makes tens of thousands of labelling searches; the closure itself is Python.
+* A search that hits its step limit counts as "fails", which can only keep a tree in the list, never drop it.
+
+## Not done
+The proof for all k that every rooted tree with 2k edges hangs at one node (own lead) was not attempted this round.
+
+---
+
+# First round
+
 
 **Result.** The list of detachable pieces for k = 6 **did not close** in this unit; neither did the controls k = 4 and 5 (k = 2 and 3 closed). This is a limit of the program's size caps and speed, **not** a
 counterexample. What did come out (Observation, one program): a piece hung at **one** node can fail when it has k edges, but none fails with 2k edges, as far as checked.
@@ -19,17 +50,4 @@ counterexample. What did come out (Observation, one program): a piece hung at **
 | 3, 4, 5, 6, 7 | 2k | 48 to 87811 | **none** |
 | 4, 5 | 3k | 12486, 235381 | **none** |
 
-## Closure (`python3 two.py k Q maxsize`; `closure.cpp` is the one-node-only version)
-Grows rooted trees that contain no one- or two-node piece (at most Q edges per piece, so entries stay bounded) and stops when there are none left.
-* k = 2 (Q = 4) and k = 3 (Q = 6) close: a control of the paper's theorems, not a new claim.
-* k = 4, 5: trees with many equal branches at one node survive to 60 edges; those need one-node pieces of k copies, above the caps tried (Q ≤ 2k).
-* k = 6: at Q = 8 and 12 the Python sets are too slow to get past about 10 edges.
-* One-node pieces alone never close: branch sizes can dodge 0 mod k.
-
-## Why two-node pieces fail
-Three 2-edge branches at three nodes fail mod 6 for 24 patterns of node numbers and colours (`brute.py`). Longer pieces fix the case tried: along a spine carrying 2-edge branches, the end of 11 edges plus one leaf elsewhere
-works for every pattern, while the end of 5 edges plus a leaf fails for exactly one.
-Some failures are forced: if every new node has the same signed degree mod k, the node numbers on the cut nodes must satisfy a linear equation (e.g. leaf pieces only).
-
-## Next
-A compiled closure with one-node pieces up to about k² edges and two-node pieces up to 2k, testing goodness by backtracking instead of storing sets; then the paper's repair (relabel the neighbour of the cut), not tried here.
+(The first-round programs `two.py` and `closure.cpp` are superseded by `close3.py`. Their "two-node" runs left out three-node pieces and the repair.)

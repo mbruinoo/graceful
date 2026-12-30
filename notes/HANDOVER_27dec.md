@@ -1,6 +1,6 @@
 # Helm handover (27 Dec 2026)
 
-For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 464), `notes/process_notes.md`.
+For a fresh helm session. The old helm (session_01MUVKBCW8qAM4HXpmujJP6y, "Repository process efficiency") stays alive as an adviser: ask it by send_message when a decision's history matters. Read in this order: `CLAUDE.md` (binding, every bullet), `notes/target.md`, this file, `notes/note_placement/RESULTS.md`, the last 30 rows of `tools/meet/FINDINGS.md` (next row: 469), `notes/process_notes.md`.
 
 ## The author, in one paragraph
 Matthew Bruinooge. Conversational, short replies, likes pictures, GIFs, progress bars and profuse inline links. Often on a phone: keep asks light. He has delegated the research ("take the wheel", "no need to pin, delegate as you think is best"): inside the delegation, start it and say so; ask only for what is his (what is said in public, contact with people, money, the paper's claims). Do not underclaim and do not overclaim. "Is this new?" means "is this worth writing up?". He wants disagreement raised once, then left with him. His complaint about the old helm: "i have to remind a lot". Put every standing preference into CLAUDE.md the moment he states it.
@@ -66,3 +66,5 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 * 30 Dec 02:40 UTC: compress unit launched by the helm's order (in place of the transcription). Nothing further until a unit ends.
 * 30 Dec 02:55 UTC (helm): reader B on ENDS11 (Sonnet) once the writer (session_01MUVKBDufDVV64hG9EAMS2x) has put the repair in src/cubic3/ENDS11.md, only if usage is under 80 percent; brief first, machine-first-then-by-hand; run check.sh in independent parts side by side; compare its own (0,9) certificate with cert64.txt; no status until its check passes.
 * 30 Dec 03:00 UTC: bred-rule unit (brief bred_rule) given to the compress session (session_01MUVKBChrY4ZEtTj86JTb2M) by the helm's order. The breaks argument stays unrefereed (helm read it, no gap).
+* 30 Dec 03:03 UTC (helm): usage 68 percent at 03:02, about 1 point an hour, reset in 28 h. Micro-note unit launched (brief micro_note). HOLD: nothing new until a unit ends, apart from reader B on ENDS11. Nudged star slicing (push SLICE2) and reader B sixteen (idle since 02:27, runs pending).
+* 30 Dec 03:26 UTC: ENDS11 writer entered the repair; reader B launched (brief ends11_reader_B).

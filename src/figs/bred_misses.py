@@ -9,7 +9,7 @@ for i,(a,(t,s)) in enumerate(zip(ax.ravel(),M)):
     ang=(dict(zip(K,(160,20,270,235,305))) if i<3 else dict(zip(K,(90+60*j for j in range(6)))) if len(K)==6 else dict(zip(K,(90+72*j for j in range(5)))))
     for v in K:
         t0=math.radians(ang[v]); P[v]=(math.cos(t0)*1.3,math.sin(t0)*1.3); q=[v]
-        big=(i<3 and v in(1,7)) or (i>=3 and v in (1,4,7,10)) or (i==4 and v==13); C[v]=b if big else o
+        big=(i<3 and v==1) or (i>=3 and v in (1,4,7,10)) or (i==4 and v==13); C[v]=b if big else '#8FC98F' if i<3 and v==7 else o
         ch=[w for u,w in E if u==v]
         for j,w in enumerate(ch):
             C[w]=C[v]
@@ -21,4 +21,4 @@ for i,(a,(t,s)) in enumerate(zip(ax.ravel(),M)):
     for u,v in E: a.plot(*zip(P[u],P[v]),color='#777',lw=2,zorder=1)
     for v,p in P.items(): a.scatter(*p,s=210,color=C[v],edgecolor='black',zorder=2)
     a.set_title(t,fontsize=12); a.set_aspect('equal'); a.axis('off'); a.margins(.1)
-fig.suptitle('Trees the bred rule could not label.  Blue: identical branches.  Orange: what is left over.',fontsize=13.5); fig.tight_layout(); fig.savefig('figures/bred_misses.png')
+fig.suptitle('Trees the bred rule could not label.  Two star branches (5 and 4 leaves) above; equal legs of 3 nodes, in blue, below.',fontsize=13.5); fig.tight_layout(); fig.savefig('figures/bred_misses.png')
