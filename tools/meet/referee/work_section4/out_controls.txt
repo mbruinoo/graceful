@@ -1,0 +1,24 @@
+(4,) sum no-minus-e trials 40 failures {}
+(4,) sum no-last trials 40 failures {'tau': 6}
+(4,) diff no-minus-e trials 40 failures {}
+(4,) diff no-last trials 40 failures {'tau': 7}
+(6,) sum no-minus-e trials 40 failures {}
+(6,) sum no-last trials 40 failures {'tau': 13}
+(6,) diff no-minus-e trials 40 failures {'assert': 14}
+(6,) diff no-last trials 40 failures {'tau': 11}
+(2, 2) sum no-minus-e trials 40 failures {}
+(2, 2) sum no-last trials 40 failures {'tau': 14}
+(2, 2) diff no-minus-e trials 40 failures {}
+(2, 2) diff no-last trials 40 failures {'tau': 15}
+(2, 4) sum no-minus-e trials 40 failures {}
+(2, 4) sum no-last trials 40 failures {'tau': 18}
+(2, 4) diff no-minus-e trials 40 failures {}
+(2, 4) diff no-last trials 40 failures {'tau': 15}
+(3, 3) sum no-minus-e trials 40 failures {}
+(3, 3) sum no-last trials 40 failures {}
+(3, 3) diff no-minus-e trials 40 failures {'assert': 19}
+(3, 3) diff no-last trials 40 failures {}
+(12,) sum no-minus-e trials 40 failures {}
+(12,) sum no-last trials 40 failures {'tau': 7}
+(12,) diff no-minus-e trials 40 failures {'assert': 15}
+(12,) diff no-last trials 40 failures {'tau': 7}
