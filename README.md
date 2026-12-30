@@ -2862,7 +2862,7 @@ Found by a literature search (web only; several primary sources could not be
 opened and are marked in `src/attack2/literature/REPORT.txt`).
 
 * **Conjecture B is Horton's edge search conjecture (2003)**, verified by
-  Horton for `n ≤ 29`. Classical; see section 3.
+  Horton for `n ≤ 29`. A **Conjecture**, and Horton's; see section 3.
 * *Opened 6 Dec (PDFs supplied by the author), confirming credits given
   elsewhere in this file:* Nowakowski and Whitehead, *Ordered graceful
   labellings of the 2-star* (Discrete Math. 233 (2001)): "ordered" means
