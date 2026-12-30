@@ -180,7 +180,7 @@ the path of 4 nodes is not Z₂×Z₂-cordial ([Patrias and Pechenik](https://ar
 * We expect this method to need m much larger than k in any form, since it uses each remainder many times. Graceful labellings themselves are the case k > 2m (Proposition 1 of Grannell, Griggs and Holroyd), so we do not expect the method to reach the conjecture.
 
 ## 11. Check
-`sh notes/proofs/check_step_B/run.sh` (12 seconds; python3 with numpy) prints ALL PASSED. The programs are my own. I did not open the check programs of the first writer or of referee A; of the first writer's code I had seen only the top of the script that draws STEP's picture.
+`sh notes/proofs/check_step_B/run.sh` (about 30 seconds; python3 with numpy) prints ALL PASSED. The programs are my own. I did not open the check programs of the first writer or of referee A; of the first writer's code I had seen only the top of the script that draws STEP's picture.
 **The theorem's size is far beyond any program**: already for k = 2 it speaks of trees with 1.6·10²⁵ edges. The programs test the pieces at small k; the theorem rests on the text above, and no computation is used in it.
 
 | program | what it tests | result | control, which must fail |
@@ -196,3 +196,32 @@ the path of 4 nodes is not Z₂×Z₂-cordial ([Patrias and Pechenik](https://ar
 
 At about 200 nodes one random draw on R is often not enough (between 8 and 14 of 16 trees, depending on k). That is expected: with few free nodes the target can lie too far from the middle of the cloud. My first version of this test asked for one draw at 150 to 400 nodes and failed for this reason (success rose from 58 of 96 trees at 150 nodes to 90 of 96 at 400);
 the pass test was then moved to 2000 nodes, and also passed with two other random seeds.
+
+## 12. The attack: trying to break it
+Three places named by the deputy. The request reached me after sections 1 to 11 were written, so this is a second pass over a finished text, not a first one. **No break found; nothing above had to change.** Program: [`attack.py`](check_step_B/attack.py), in `run.sh`.
+
+**(1) What is fixed when the free nodes are called independent.**
+* I depends on the tree only (section 2), not on any number. So do the choice of colouring and the order of the two neighbours in a pattern.
+* In sections 6 to 8 the numbers on *all* of R are fixed. Every neighbour of a free node is in R, so every pattern is then a constant, and the term of u depends on x(u) alone. Leaves sharing a parent share a pattern, but their own numbers are independent.
+ The tilt λ is a function of x on R, hence also a constant, and the tilted law is a product by definition.
+* Before R is fixed the terms are **not** independent, and the proof never says so. Shared parents matter only in (i), where the independent terms are the *parents*, with weights at most k − 1. This is the only use of "fewer than k leaves".
+* (C), (i) and (ii) depend on each other. They are combined by adding failure probabilities (1/k against 1/(8k) and a tiny term), which needs no independence.
+* Tested: exact laws for 6 free leaves on 3 parents, k = 2, 3, 4: a product once R is fixed (12 of 12); not a product when R is averaged (control, 12 of 12).
+
+**(2) Is H exactly right, for δ = 1 and 2 and every k?**
+* Both inclusions are proved in section 3, for every k ≥ 2, with no division by δ or by 2. So even k with δ = 2 is not special: for k = 2 the slope of α is 2μ/2 = 0 mod 1, and H is still right.
+* The proof needs *every* pattern to occur among the free nodes. For the lattice alone this is by definition of Λ; for the size of f it is supplied by (i). If only patterns with z₁ = z₂ occurred, the lattice would be a different one (control in `lattice.py`).
+* The k components of H are not lost in the integral: Λ* contains their projections, and C is a cell of Λ*, not of the projection of Z^{2k}. So the cell has one large peak, not k.
+* Tested exactly for larger k: δ = 1 up to k = 30, δ = 2 up to k = 18.
+
+**(3) Do any constants hide a k?**
+| constant | where a k could hide | outcome |
+|---|---|---|
+| 220 (Lemma) | the Fourier step sums over k characters | only Σ\|ĝ\|² = 1 and the largest term are used; no k enters |
+| 0.4 and 4.9 (S) | averaging over k^δ patterns | the exact formula gives 1/k with constant 1; the rest is e^{±0.2} and the factors 1/2 and 2 of (i) |
+| 1/165 | passing from averages to the norm on W | the factor k is written out: \|η\|² ≤ 220kε² |
+| r₁ and ρ | both grow with k | √5·r₁ ≤ 0.1 needs q ≥ 1.3·10⁷k³; ρ is about k/√q, at most 4·10⁻¹⁰/k |
+| Rem | qρ³/k | 3.3·10⁸k²/√q: the one place that needs k⁴ |
+| final ratio | dimension 2k − 2 in an exponent | −11k + 10.4(k − 1) < 0 for every k, and q cancels. The margin per step of k is 0.63, so the 11 is needed: with ρ² = 3000k²/q the ratio blows up (control) |
+
+Tested: the Lemma against functions chosen to fool it (slow bends, uneven full turns, chirps, steps, spikes, half slopes) at k = 4, 8, 16, 32. The worst ratio is 1.56, with no growth towards 220. For δ = 2, k = 32 the patterns were sampled (700 of 1024); the other cases are exact.
