@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 03:42 UTC (micro models)
+
+* A simple necessary test (some unused length no longer fits) catches 86–89% of dead half-built positions; no short note tried decides the rest. Observations.
+
 ## 30 Dec 03:25 UTC (payback, second round)
 
 * The published cases k = 2 to 5 now close by program; k = 6 does not yet (cuts in one direction only). No obstruction known.
