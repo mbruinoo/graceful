@@ -1,4 +1,4 @@
-"""Small abelian groups, trees, and the count vectors of bound_B_30dec.md (reader B's own code)."""
+"""Small abelian groups, trees, and the count vectors of bound_fourier_B_30dec.md (reader B's own code)."""
 import itertools, math, random
 import numpy as np
 class G:
