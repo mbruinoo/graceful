@@ -61,7 +61,7 @@ The counts in §2 settle each tie once. Here one try = a random start node and r
 | 100 random at 100 | 1,000 | 2, 0.0000 | 19, 0.0004 | 47, 0.0007 |
 
 Rule 2 also labels spiders 3x3, 5x2, 7x2, 9x2, 5x4, 8x3, 10x5, 4x12 (legs x nodes per leg) and complete binary trees on 15, 31, 63 nodes (200,000 tries); so does rule 0.
-**Misses of rule 2** (sampling, not exhaustive): 14 nodes, a node joined to two stars with 5 leaves each and to a leg of 2; the same with one and with two more leaves at the middle (15, 16); spiders with legs 3,3,3,3,2 (15), 3,3,3,3,3 and 3,3,3,3,2,1 (16). Two seeds; both are made of equal branches.
+**Misses of rule 2** (sampling, not exhaustive): 14 nodes, a node joined to a star with 5 leaves, a star with 4 leaves and a leg of 2 (first written here, wrongly, as two equal stars); the same with one and with two more leaves at the middle (15, 16); spiders with legs 3,3,3,3,2 (15), 3,3,3,3,3 and 3,3,3,3,2,1 (16). Later work ([`BRED_RULE.md`](../src/compress/BRED_RULE.md)) confirmed these misses exhaustively, but to 20 nodes there are 75, not all from these two seeds, and 36 have no two equal branches. **Wording of rule 2, corrected:** the code also puts a leaf going up first.
 **Relation to Conjecture B** (Horton 2003): a play in which the longest unused length can always be placed is a growth placement. Rule 2 falls back to shorter lengths when it cannot; how often a success needs that was not counted.
 
 Follow-up (30 Dec): exhaustive results, one-exception finding and corrections in [BRED_RULE.md](../src/compress/BRED_RULE.md).
