@@ -22,7 +22,7 @@ and then the usual rules apply. At least one a day, taken from fields that are n
 How far out a node's number lies (0 middle, 1 an end), averaged. Share of the spread within a tree explained by number of neighbours / closeness to the centre / both: 0.85 / 0.68 / 0.92 (60 random trees, 24 nodes, frozen labellings);
 0.87 / 0.77 / 0.93 (every labelling of 105 of the 106 trees on 10 nodes, the star left out). Among nodes with 2 neighbours the correlation with closeness is 0.86 and 0.83. Which node settles first is the number of neighbours only.
 
-## 2. Bred formulas ([`breed.cpp`](../src/compress/breed.cpp), [film](../figures/bred_rule.gif), [chart](../figures/bred_players.png))
+## 2. Bred formulas ([`breed.cpp`](../src/compress/breed.cpp), [GIF](../figures/bred_rule.gif), [chart](../figures/bred_players.png))
 Bred on the 551 trees of 12 nodes; the other sizes unseen (random recursive trees from 16 nodes on).
 
 | player | 13 (1,301) | 16 (400) | 20 (400) | 25 (400) | 30 (400) | 40 (300) | 50 (200) |
