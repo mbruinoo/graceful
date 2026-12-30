@@ -13,7 +13,7 @@ bool go(int i,unsigned un,unsigned ul){
     }
     return false;
 }
-int main(){
+int main(){ setvbuf(stdout,0,_IOLBF,0);   // cover_k.py reads answers one at a time
     while(scanf("%d %d",&k,&n)==2){
         for(int i=0;i<n;i++) if(scanf("%d %d %d %d",par+i,fx+i,pc+i,tw+i)!=4) return 1;
         putchar(go(0,0,0)?'1':'0'); putchar('\n');

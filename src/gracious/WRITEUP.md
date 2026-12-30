@@ -1,5 +1,17 @@
 # Paying back complete sets of remainders: controls k = 2 to 5 close, k = 6 does not yet
 
+## Covering with k-edge pieces for k = 11: a case that resists (30 Dec)
+
+**Two cut nodes are not enough from k = 11 on, stars or no stars.** ([cover_k.py](cover_k.py).) Take three equal branches at one node, each a node with two children of which each is a node with two leaves or a path of
+2 edges (7 edges a branch, 21 in all). No set of branches with exactly 11 edges exists at one or at two nodes: one node gives multiples of 7, and a second node inside a branch cannot make up 4. So the tree has no
+piece of 11 edges at all, and reader B's covering argument, which worked for k = 6 and 7 with two cut nodes, does not carry over in general k. It is not about which pieces can be labelled: there is nothing to take.
+
+* k = 11: among equal branches at one node (over 20 edges, fewer than 11 copies) there are 18 such trees. **Each has a piece of 11 edges at three cut nodes** with a labelling for all 121 differences (the whole
+  branch, a branch of 3 edges and one of 1 edge).
+* k = 13: 48 such trees; not tried at three nodes.
+* Not done: a k = 11 certificate, the mixed branches at one centre, and the two-ends case. A certificate for k = 11 needs the three-node table as well. Guess: the number of cut nodes needed grows with k, which
+  would end this route as a way to all primes.
+
 ## The sum rule against the tables, k = 3 to 13 (30 Dec)
 
 **The sum of lengths explains part of the failures, not all. For prime k up to 13 every failing piece of k edges is made of stars.** ([sumrule.py](sumrule.py) with [sumrule.cpp](sumrule.cpp); one program family, plain
