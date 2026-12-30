@@ -124,7 +124,8 @@ So number y is used exactly A_y times on I′ and length l exactly δ·B̂_l = B
 
 ## 6. Attack on the first version (done first)
 By reading; its programs and referee A's were not opened.
-* **Cyclic statement:** no gap found in Lemma A, the reserve, the cut, or the greedy step. Referee A's three repairs are wording; "linear in k" is the right phrase, not "the order of k is right".
+* **One omission, in the first text's case B:** a shape has to record which edges of a merged node leave from w, or the constants differ between copies. The brief pointed to it and `CONSTANT.md` has since been repaired; §4 here has no such constants.
+* **Otherwise, cyclic statement:** no gap found in Lemma A, the reserve, the cut, or the greedy step. Referee A's three repairs are wording; "linear in k" is the right phrase, not "the order of k is right".
 * **It does not carry over to other groups as written.** Its Lemma A is by parity of k (cyclic only). Its case B pairs lengths as {l, l−h} with h ∈ {0, 1} and joins the odd ones along the path 0, 1, …, k−1. In Z₂^d that path does not exist;
  the same idea would need a shift per generator, so d = log₂k kinds of free node, and C would depend on the group, not on Δ alone. §4 here replaces it (no shifts fixed in advance, hence no constants per position to record).
 * **An error of my own caught by the bookkeeping:** renumbering m is not free for differences (Θ moves by 4h). Without the gadget with −e the finish fails; the check has that as a control.
