@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 08:05 UTC (play by counting)
+
+* Counting the ways to finish does not let a player finish 40-node trees; the games are still lost in the middle. A tempting simple rule, always hang the largest branch, fails on a tree of six nodes.
+
 ## 30 Dec 07:25 UTC (learned player)
 
 * A trained player picks a good move nine times in ten, yet rarely finishes a whole tree without taking moves back. It goes wrong mostly in choosing which node to extend. No rule read out of it yet.
