@@ -6,7 +6,7 @@ and then the usual rules apply. At least one a day, taken from fields that are n
 
 | idea | from | pilot | state |
 |---|---|---|---|
-| Choose one labelling per tree so the pile compresses best (the author) | information theory | 8.62 bits per tree at 10 nodes, random 22.58, floor 6.73 | unit running |
+| Choose one labelling per tree so the pile compresses best (the author) | information theory | 8.62 bits per tree at 10 nodes, random 22.58, floor 6.73 | done: chosen excess stays about 2 bits per tree from 7 to 14 nodes (Observation); no clearly new phrase ([write-up](../src/compress/WRITEUP.md)) |
 | The tree with the fewest labellings is the hardest | adversary | star 2, then caterpillars, to 10 nodes: the *easiest* trees have the fewest. Already in the literature we read | dead |
 | Melt and freeze | metallurgy | below, §1 | Observation; used in §2 |
 | Breed small programs | evolution | below, §2 | Observation; goes on |
