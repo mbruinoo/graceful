@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 05:00 UTC (longest edges, round 2)
+
+* Conjecture: with 8 or more non-leaf nodes the two longest edges can be chosen freely unless parity forbids. The same for three edges fails, with a short reason. No induction from it.
+
 ## 30 Dec 04:48 UTC (building game check)
 
 * A second, independent program agrees with the building-game table for the first three depths.
