@@ -3,7 +3,7 @@
 *Internal draft, 30 December 2026. Not public. No author line yet. Sent nowhere.*
 
 > **For the author (delete before any use).**
-> **What is proved.** Pick any finite system of "numbers that wrap round" (an abelian group A with k elements). Every large enough tree can be labelled so that each number sits on equally many nodes and occurs equally often as the sum on an edge. This was an open conjecture of 2022 (Conjecture 6.3 of Erickson and others). "Large enough" is about k² ln k nodes.
+> **What is proved.** Pick any finite system of "numbers that wrap round" (an abelian group A with k elements). Every large enough tree can be labelled so that each number sits on equally many nodes, and occurs equally often as the sum on an edge (up to one in both). This was an open conjecture of 2022 (Conjecture 6.3 of Erickson and others). "Large enough" is about k² ln k nodes.
 > **Which proof this draft uses.** A new one, written today: a tree with many nodes that are not leaves can be labelled at random and then repaired (§5); a tree with few of them is trivial, give them all 0 (§3). **It is unrefereed:** a second reader has not yet passed it. An older, longer proof with two AI readers is kept behind it (notes at the end).
 > **Check first, in this order:** (1) Theorem A, case A (§5): one leaf at each parent is all the supply needed; (2) the gadget bookkeeping in Lemma 3 (§4); (3) the appendix on Hall's theorem.
 > **Read by AI only:** everything. No person has checked any line.
@@ -95,7 +95,7 @@ A tree is called *good* if it is A-cordial (Theorem 1), or k-gracious with A = Z
 
 ## 4. The finishing lemma
 
-**Setting.** I is a set of independent top nodes, the *free* nodes, all of degree δ ∈ {1, 2}, each with a pattern z_u. Everything else that is labelled is accounted for, and A_y, B_l ∈ ℤ say how often the label y and the value l are still wanted from I and its edges. So ΣA_y = q := |I| and ΣB_l = δq, and a free node labelled y uses the label y once and the value y − z_u δ times.
+**Setting.** I is a set of independent top nodes, the *free* nodes, all of degree δ ∈ {1, 2}, each with a pattern z_u. All other labels, including those still to be given to the set-aside leaves of §5, are accounted for in advance, and A_y, B_l ∈ ℤ say how often the label y and the value l are still wanted from I and its edges. So ΣA_y = q := |I| and ΣB_l = δq, and a free node labelled y uses the label y once and the value y − z_u δ times.
 
 If δ = 2, a **gadget** is a path v – u₁ – c – u₂ – w with u₁, u₂ free, c of degree 2, and v, c, w carrying the same label; so u₁ and u₂ have the same pattern z, the *pattern of the gadget*.
 
@@ -123,7 +123,10 @@ Exactly ks nodes of I′ remain. Their patterns add to 0, because τ = 0 and the
 
 Let R be the tree of inner nodes, with i ≥ Wk nodes, and put w = i/k ≥ W and L = ln(32k⁴). A **bearer** is a node of R with at least one leaf; let there be b of them. Let N* and M* be the wanted node and edge counts: for sums, N* has entries n/k rounded up or down with N*(0) largest, and M* is N* with one 0 removed; for differences, the counts of 0, …, m and of 1, …, m, where m = n − 1. In both cases σ(N*) = σ(M*) =: S, where σ(N) = Σ_a N(a)·a. For k-graciousness either colouring may be called top, since x ↦ m − x turns a labelling for one into one for the other.
 
-We label a part of T at random, then apply Lemma 3 to the free nodes and Lemma 1 to a set P of leaves. A block of k leaves in P lowers every A_y and every B_l by 1, whatever the labels, as long as the patterns add up to 0.
+We label a part of T at random, then apply Lemma 3 to the free nodes and Lemma 1 to a set P of leaves. A block of k leaves in P lowers every A_y and every B_l by 1, whatever the labels, as long as the patterns add up to 0. So after labelling a tree F ⊂ T, with t = |P|/k blocks still to come, the wanted counts are
+  A_y = N*(y) − (number of nodes of T that F accounts for with label y) − t,
+  B_l = M*(l) − (number of edges of T that F accounts for with value l) − t.
+No bearer is ever merged or relabelled, so the patterns on the set-aside leaves stay as they are.
 
 ### Case A: b > i/20
 
@@ -143,7 +146,7 @@ Let H be R with the free nodes removed, the two neighbours of each node of J ide
 
 1. the patterns of P₁ and of P₂ add to 0, and (Φ) holds. These are three affine conditions on the labels of F, and they can be met together: label every node of F by 0 except w₀. The patterns are then 0, and (Φ) comes down to one equation x(w₀) = S − tσ(A), where t = (|P₁| + |P₂|)/k. So **all three hold with probability at least 1/k³**;
 2. every element is the pattern of at least w/160 nodes of J, and of at least w/160 gadgets. This fails with probability at most 2k·e^{−w/640};
-3. |A_y − q/k| ≤ Δ + 1 and |B_l − 2q/k| ≤ Δ + 1 with Δ = √(12wL). A node of F stands for at most 3 nodes of T, so the count of a label has variance at most 4w, and the count of a value at most w + 2. Bernstein gives failure probability at most 1/(8k³).
+3. |A_y − q/k| ≤ Δ + 1 and |B_l − 2q/k| ≤ Δ + 1 with Δ = √(12wL). F stands for at most i + 2k nodes of T, each node of F for at most 3, so the count of a label has variance at most 4w, and the count of a value at most w + 2. Bernstein gives failure probability at most 1/(8k³).
 
 The failures add to less than 1/k³. Apply Lemma 3 with μ = 2Δ + 200 (q/k ≥ w/40 > μ, 4μ + 2 ≤ w/160, and w/160 ≥ 12), then label P₁ and P₂ by Lemma 1. ∎
 
@@ -214,7 +217,7 @@ So at the end r gets the difference u_{x+1} − (v + v′ − b_x) = U − c −
 
 **Fallbacks.** (i) [`draft_fallback_k5.md`](draft_fallback_k5.md): peel leaves, then Chebyshev; size 5·10⁷k⁵; its §§3–5 passed one referee agent. The one-count form of its §3 step was found independently by the Lean unit, machine-checked with (S) as a hypothesis ([`lean/STATEMENTS.md`](../../lean/STATEMENTS.md)). (ii) Two AI readers: [`alltrees_B_30dec.md`](../../notes/proofs/alltrees_B_30dec.md) on [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md), [deciding read](../../tools/meet/referee/cordial_deciding.md); size of order k³ ln k (5.5·10⁷ edges for k = 8, against about 1.5·10¹¹ here). (iii) Theorem 3: [`constant_B_30dec.md`](../../notes/proofs/constant_B_30dec.md), which also prescribes arbitrary evenly spread counts.
 
-**Constants.** 10⁸ is chosen so that every inequality can be read off; SMALLER.md has 4·10⁵. For k below about a thousand (ii) gives a smaller size.
+**Constants.** 10⁸ is chosen so that every inequality can be read off; SMALLER.md has 4·10⁵. For every k up to several hundred thousand, (ii) gives a smaller size.
 
 **Check.** [`check/many_inner.py`](check/many_inner.py): §§3–5 on whole trees, recounted. [`check/short_proof.py`](check/short_proof.py): the fallback and the appendix (1.46 million Hall lists). Both run far below the theorem's size, so the inequalities of §5 rest on reading. §6 has no new program.
 
