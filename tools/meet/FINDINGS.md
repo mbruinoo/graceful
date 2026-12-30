@@ -580,3 +580,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 570 | 30 Dec (UTC) | Shorter section 4, second reader ([`section4_gadget_B.md`](referee/section4_gadget_B.md)): **passes** with wording repairs; own program 64/64. Draft not yet switched; status the helm's. | deputy |
 | 571 | 30 Dec (UTC) | Helm's order: short section 4 to be swapped into the cordial draft with the second reader's repairs (order then k² ln k for every group); second reader to recheck the fit; KLNK reader told. In progress. | deputy |
 | 572 | 30 Dec (UTC) | Cordial draft with the short section 4: second reader finds one item (g used but no longer defined in 'Sizes for small k'); everything else right. Writer asked to fix. | deputy |
+| 573 | 30 Dec (UTC) | Cordial draft: the one slip fixed (g defined again in 'Sizes for small k'). Draft ready for the helm to read. | deputy |
