@@ -36,6 +36,9 @@ jumps two, the upper stays, so the two swap). The two new cells drop into the tw
 
 ## 2. The intermediate of a D move: a run count (exact)
 
+*Referee note:* two edge cases and the mirror side are written out in [`band_B`](../../tools/meet/referee/band_B.md); on the side that keeps
+the long leaf the bands are shifted **up**, not down.
+
 Take a D move by its after-line P′ on n dots, short leaf on slot x1 with bracket d1, long leaf on x2 with d2 > d1.
 Write the rows strictly between d1 and d2, read by length, as letters: **s** (a "1" over the short slot x1), **l**
 (a "1" over the long slot x2), **B** (a "02" block). Flags as in T5: J = [bracket d1 passes over x2],
