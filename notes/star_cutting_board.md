@@ -26,6 +26,7 @@ One line per fact: what, range, which rule, who. A fact here is **unrefereed** u
 | the numbers and lengths so far do not decide the next move | pair at 10 nodes, fixed order | S+ | rulebook |
 | a piece of 2k edges at one node is a zero-debt cut mod k | k = 3 to 7 | mod k | payback |
 | 2k+1 compatible equal-size branches over a rest with k edges are a zero-debt cut | Classical (Bell, Cummins 2019, Thm 3.1; joined by an edge each, rest k − 1 edges on a stem: Thm 3.3, weaker conditions on the branches) | exact | [notes](papers_read_12_graceful_pairings.md) |
+| **a test for dead positions, free to use as a cut-off**: every unused length must still fit between a free number and a free or waiting number (necessary; catches 86–89% of dead positions in random play at 11 to 14 nodes). Of the unbuilt part, only "children still open at the parent" helped a 14-weight player | [micro unit](../src/compress/MICRO.md) | any numbering | micro models (the author's idea) |
 
 ## One synthesis, separate checks (the author, 30 Dec 2026)
 Finding and compiling happen in **one** place: this board, kept by the rulebook session, with **one** list of rules. No second rulebook, and no more large learned books: the first did not level off.

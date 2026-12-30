@@ -14,6 +14,7 @@ static St go(St s,const Mv&m){s.x[m.v]=m.y;s.un|=1ull<<m.y;s.ul|=1ull<<m.l;s.dep
 static bool win(vector<int>&x,const T&t,uint64_t un,uint64_t ul,int k,long&b){int n=t.n;if(k==n)return 1;if(--b<0)return 0;int bq=-1,bv=-1,c=1e9; // the free node with fewest numbers left
   for(int q=0;q<n;q++)if(x[q]>=0)for(int v:t.g[q])if(x[v]<0){int o=0;for(int y=0;y<n;y++)o+=!(un>>y&1)&&!(ul>>abs(y-x[q])&1);if(o<c){c=o;bq=q;bv=v;}}
   if(!c)return 0;for(int y=0;y<n;y++){int l=abs(y-x[bq]);if((un>>y&1)||(ul>>l&1))continue;x[bv]=y;bool w=win(x,t,un|1ull<<y,ul|1ull<<l,k+1,b);x[bv]=-1;if(w)return 1;}return 0;}
+#ifndef MICRO_LIB
 int main(int c,char**v){string mode=v[1];ifstream in(v[2]);string l;map<int,vector<T>>A;while(getline(in,l)){stringstream s(l);T t;s>>t.n;t.g.resize(t.n);int a,b;while(s>>a>>b){t.g[a].push_back(b);t.g[b].push_back(a);}
     t.sub.assign(t.n,vector<int>(t.n));for(int r=0;r<t.n;r++)subf(t,r,r,-1);for(int r=0;r<t.n;r++){int d=0;for(int w=0;w<t.n;w++)if(w!=r)d+=t.sub[r][w];t.cen.push_back(float(t.n-1)/d);}A[t.n].push_back(t);}
   auto load=[&](const char*f){P p{-1};ifstream g(f);float z;while(g>>z)p.push_back(z);return p;};
@@ -32,3 +33,4 @@ int main(int c,char**v){string mode=v[1];ifstream in(v[2]);string l;map<int,vect
         done++;}
       int pick=W[g()%W.size()];if(p.size()&&g()%4){float bs=-1e30;for(int j:W){float e=net(p,M[j].f);if(e>bs)bs=e,pick=j;}}s=go(s,M[pick]);}}}
   fprintf(stderr,"states %d, given up %d\n",(int)done,(int)cut);}
+#endif
