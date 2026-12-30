@@ -10,7 +10,10 @@ which only ever asks how much of a branch's length is missed, and one new order 
 [stands](../../tools/meet/referee/long_arms_15_A.md). First writer: [`LONG_ARMS_15.md`](../../src/lobster/LONG_ARMS_15.md)
 §§1-3; its §4 is a lead and is not covered here.
 
-![a lopsided junction inside a tree of balanced ones](../../figures/long_arms15.png)
+![the scheme, a real 67-node tree of the same shape, and its linear diagram](../../figures/long_arms15_example.png)
+
+The tree in the picture only shows which part is which and how the first row of §2.3 stacks them; it is far below the
+theorem's sizes. Its labelling is checked by [`long_arms15_example.py`](../../src/figs/long_arms15_example.py).
 
 ## 0. Words and what is used
 
