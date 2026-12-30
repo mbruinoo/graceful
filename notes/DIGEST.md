@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 05:55 UTC (every k is a finite check, second reader)
+
+* Passed: for each number of remainders, every tree with enough edges works, with a stated (enormous) size limit. An extra section on groups has had one reader only. Status is the helm's.
+
 ## 30 Dec 05:50 UTC (6 and 7 together)
 
 * The second reader passed six and seven in one proof. Only the labellings of the small pieces rest on computer. The hand-written parts are getting a second reading.
