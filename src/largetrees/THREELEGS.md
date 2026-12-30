@@ -11,9 +11,7 @@
 
    **Panpa and others are not needed** (helm, 30 Dec): an α-labelling with 0 on the centre is also graceful, and each of the twelve exceptions has a graceful labelling with 0 on the centre ([`twelve.py`](twelve.py), seconds). So part 1 gives again that every three-leg spider has one.
 
-Prior work as far as we have read: spiders are settled up to five legs (Panpa and others 2025); six legs only in special cases
-(Bahls, Lake and Wertheim 2010; Shan and Zhong, arXiv:2605.14295), and conditionally (arXiv:2607.12597, Prop. 3.8). One web search on
-30 Dec found nothing further; a proper literature pass has not been made.
+**Prior work: both claims were public before.** [Sato](https://zenodo.org/records/24315259), 18 Nov 2026 (six and seven legs; [repository](https://github.com/stksk310/graceful-spider), Lean 4, six to eleven legs): the same three-leg statement with the same twelve triples left out, and six legs with the same 18 leftovers. The method there is different (seed families and path extensions). Our survey of 26 Dec had listed the record; the unit was started without looking there. Kept as an independent second proof; [referee A](../../tools/meet/referee/threelegs_A.md) checked it with separate programs. No reader B: the line is closed.
 
 This supersedes the inequalities of [`FEWLEAVES.md`](FEWLEAVES.md); that page's hand proof stays the readable special case.
 
