@@ -7,7 +7,7 @@ node over them, **every end stretch may end in a tip**: an arbitrary tree with a
 
 **Reader B's check: passed** (30 Dec 2026; §6). Computer-assisted through Statement D only. The status word is for the
 helm to set. First writer: [`GUESTS.md`](../../src/lobster/GUESTS.md) "Third part"; referee A:
-[`tips_A.md`](../../tools/meet/referee/tips_A.md) (stands with a small repair, carried here in §2).
+[`guests_tips_A.md`](../../tools/meet/referee/guests_tips_A.md) (stands with a small repair, carried here in §2).
 
 ![the four orders of the blocks, and one real tree of 18 nodes stacked in order III beside its linear diagram](../../figures/tips_B.png)
 
