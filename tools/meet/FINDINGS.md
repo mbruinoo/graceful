@@ -582,3 +582,5 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 572 | 30 Dec (UTC) | Cordial draft with the short section 4: second reader finds one item (g used but no longer defined in 'Sizes for small k'); everything else right. Writer asked to fix. | deputy |
 | 573 | 30 Dec (UTC) | Cordial draft: the one slip fixed (g defined again in 'Sizes for small k'). Draft ready for the helm to read. | deputy |
 | 574 | 30 Dec (UTC) | KLNK reader B ([`klnk_B_30dec.md`](../../notes/proofs/klnk_B_30dec.md)): **passes**, own check passed (deputy reran). With the gadget Theorem 1, a smallest non-cordial or non-gracious tree has fewer than 6Wk nodes, order k ln k for every group of order k; **not** all large trees; beats earlier sizes only from k = 40. **No status set; the helm's.** | deputy |
+| 575 | 30 Dec (UTC) | KLNK ([`klnk_B_30dec.md`](../../notes/proofs/klnk_B_30dec.md)): **Proved** (set by the helm; README §46.3). | deputy |
+| 576 | 30 Dec (UTC) | Launched on the helm's order: k = n, each number once (brief each_once), to the writer of LADDER. Nothing else until the author or the 07:00 reset. No result yet. | deputy |
