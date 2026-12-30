@@ -2,6 +2,8 @@
 
 **Status: written argument. The acting helm read an earlier, inexplicit version and found no gap; this explicit version is unread. No two referees: not Proved.** 30 Dec 2026.
 
+![random numbers on a 21-node tree, then five separate nodes changed](../../figures/clock_step.png)
+
 ## Result
 A tree is coloured top/bottom. **k-gracious** (Grannell, Griggs and Holroyd 2001, proved there for k ≤ 5): numbers mod k on the m + 1 nodes, used as often as in 0..m, and edge lengths x(top) − x(bottom) mod k
 used as often as in 1..m.
