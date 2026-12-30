@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 02:08 UTC: The author's idea: a large learned rulebook for star cutting, distilled later, in place of one-line choices. Brief `2026-12-30_rulebook.md`; launch ordered (Sonnet). Deciding number: new rules needed per size.
 * 30 Dec, 02:05 UTC: Author supplied El-Zanati, Kenig, Vanden Eynden 2000; read (`notes/papers_read_10_near_alpha.md`). Star slicing, worker's first NO: "every cutting order works" Fails at 11 nodes (one tree of 235); rule S itself stands. My 01:57 note to the worker that its waiting loop could never end was wrong: it ended by itself.
 * 30 Dec, 02:10 UTC: Author supplied Grannell, Griggs, Holroyd 2001; read in full (`notes/papers_read_9_gracious.md`). Its method is star cutting with zero debt, mod k. Ordered: unit "modular payback" (k = 6 on; brief committed), a transcription with second reading, and its two extra moves passed to the star-slicing worker.
 * 30 Dec, 01:55 UTC: tips Proved (referee A with a repair, reader B passed, deputy's rerun matched; I read the lemma, the margins and the count). README §43.11.
