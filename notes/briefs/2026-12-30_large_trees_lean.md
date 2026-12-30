@@ -1,5 +1,7 @@
 # Brief: check the Lean proof that every sufficiently large tree is graceful (30 Dec 2026)
 
+**Not launched (30 Dec 08:28):** the auto mode permission check refused the deputy's session launch (reason given: "Undermining Oversight"). Nothing was run. Needs the author's approval given where the launch happens.
+
 **Model:** Sonnet (building, comparing, reading). **Time:** three hours, most of it the build. **File:** `notes/large_trees_lean_30dec.md`; a row in `LITERATURE.md`.
 
 **Why.** Our map of 27 Dec ([`large_trees_claim_map_27dec.md`](../large_trees_claim_map_27dec.md)) found one of the four cases of Younso's claim complete on paper and left the other three open. The same weekend a Lean 4 proof of all four was posted:
