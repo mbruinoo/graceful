@@ -138,7 +138,7 @@ Evidence: the table, and part D above to 16 nodes. The condition on the longest 
 ![the fork family at 15 nodes](../../figures/fork_refusal.png)
 
 **The family.** A node c with L >= 2 legs of 2 nodes (c - p - q) and one more arm c - a - b, where b has two leaves x and y. n = 2L + 5, L + 3 non-leaf nodes. Choose b = 0, a = N, x = N - 1, y = N - 2. **No graceful labelling does this.**
-*Reason (argued here, not refereed).* The numbers left for c and the legs are 1..N-3, and the lengths left are 1..N-3. Length N-3 is more than any difference inside 1..N-3, so it is the edge a - c, and c = 3.
+**Proved** (referee A stands; reader B's file [fork_B](../../notes/proofs/fork_B_30dec.md), by hand). *Reason.* The numbers left for c and the legs are 1..N-3, and the lengths left are 1..N-3. Length N-3 is more than any difference inside 1..N-3, so it is the edge a - c, and c = 3.
 Length N-4 is then too long for an edge at c (at most N-6), so it is a leg edge p - q, which must be {1, N-3}. Length N-5 is also too long for an edge at c, so it is a leg edge too: {1, N-4} or {2, N-3}. Either shares a node with {1, N-3}, and leg edges share none. ∎
 Parity does not forbid it. The longest edge a - b joins two non-leaf nodes. `fork_family.py` (CP-SAT) says no for every L from 2 to 20 and yes for L = 1.
 
