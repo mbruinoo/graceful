@@ -6,7 +6,7 @@ and then the usual rules apply. At least one a day, taken from fields that are n
 
 | idea | from | pilot | state |
 |---|---|---|---|
-| Choose one labelling per tree so the pile compresses best (the author) | information theory | 8.62 bits per tree at 10 nodes, random 22.58, floor 6.73 | unit running |
+| Choose one labelling per tree so the pile compresses best (the author) | information theory | 8.62 bits per tree at 10 nodes, random 22.58, floor 6.73 | done: chosen excess stays about 2 bits per tree from 7 to 14 nodes (Observation); no clearly new phrase ([write-up](../src/compress/WRITEUP.md)) |
 | Count labellings with plus and minus signs so that the total is never zero: then a labelling must exist | physics, algebra | two simplest signs, to 10 nodes ([`odd_ideas.py`](../src/compress/odd_ideas.py)): **Fails.** With directions: zero for all trees at 4, 7, 8 nodes (forced by the mirror), and for 1 of 6, 1 of 47, 5 of 106 at 6, 9, 10 | other weights open; the unsigned total over all trees is in [`tree_function_26dec.md`](tree_function_26dec.md) |
 | Breed small programs: thousands of tiny labelling programs, keep and mix the best, score on unseen larger trees | evolution | none yet. Score to beat: longest lengths first with the best cutting order, 857 of 1,301 trees at 13 nodes | next unit when a slot is free |
 | Melt and freeze: shake a large tree's labelling and cool it many times; which nodes settle first, and always in the same place? | metallurgy | none yet | pilot next |
