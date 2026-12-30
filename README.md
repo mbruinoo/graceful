@@ -6978,7 +6978,7 @@ height 2 at the third theorem's own size, 51,087,213 nodes, was labelled by the 
 The big side of each is then a *stack* (one end stretch, or a junction of two, with any number of lopsided junctions above it) or a balanced
 junction of two stacks with lopsided junctions above it. With ℓ the fewest nodes on an end stretch that is not a small S, what is asked is:
 each S has at most ℓ/(100·8^H) nodes, at most ℓ/(300·8^H) when there is a top node; the small stretches at least halve going up; the
-conditions of the first theorem hold, the 2.9 only at unmarked junctions, with 400e + 1500 in place of 320e + 1200. Nothing bounds how many
+conditions of the first theorem hold (with ℓ there taken over all end stretches, the small S included), the 2.9 only at unmarked junctions, with 400e + 1500 in place of 320e + 1200. Nothing bounds how many
 times a big side outweighs its S. The step past the single case: the big side may be put upside down, so S always has a place inside it.
 
 ![a stack of lopsided junctions, a real 28-node tree of that shape, and its linear diagram](figures/long_arms16_example.png)
@@ -7010,6 +7010,8 @@ only far below them, to 301,981 nodes, against at least 311 million on one end s
 trees only far below its sizes, to 608,213 nodes), first written in [`LONG_ARMS_16.md`](src/lobster/LONG_ARMS_16.md), referee
 [`long_arms_16_A.md`](tools/meet/referee/long_arms_16_A.md); `sh notes/proofs/check_long_arms_16_B/run.sh` (20 minutes). Commands for the first two:
 `sh notes/proofs/check_long_arms_8_B/run.sh` (about 15 minutes) and `run2.sh` beside it. Ledger rows 402, 406, 410 to 418.
+
+*Reading (30 Dec 2026):* the later pages of 43.8 to 43.10 have had a [deciding read by the stronger model](tools/meet/referee/deciding_43_later.md): no gap; Statement D (43.4) was not re-examined in it.
 
 ### 43.11 Small trees of any shape on a long stretch
 
@@ -7123,7 +7125,7 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 
 ## 46. For each k, "every tree is k-gracious" is a finite check
 
-![a 21-node tree on a clock of 4: random numbers, then five separate nodes changed](figures/clock_step.png)
+![a 21-node tree mod 4: random numbers, then five separate nodes changed](figures/mod_step.png)
 
 **Theorem (Proved; 30 Dec 2026).** Let k be any whole number. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is k-gracious (section 45).
 
@@ -7135,7 +7137,9 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 * **Related work:** Grannell, Griggs and Holroyd 2001 (the question, k ≤ 5). For sums in place of differences (Hovey's k-cordial trees) the finite check is Hovey's own lemma, as quoted by Driscoll, Krop and Nguyen ([arXiv 1604.02105](https://arxiv.org/abs/1604.02105)).
   Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280)) treat sums with k of the order of the tree and bounded degree.
 * **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the fourth root of that number.
-* The same theorem for sums, in any finite abelian group (section 9 of the proof file), has one reader so far: not Proved.
+* **The same for sums (Proved; 30 Dec 2026).** Let A be any abelian group with k ≥ 2 elements. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is A-cordial: its nodes can be labelled by A so that the
+  elements are used equally often, within 1, on the nodes and as the sums on the edges. So for each A it is a finite check; some small trees do fail for some groups (the paths of 4 and 5 nodes for Z₂×Z₂,
+  [Pechenik and Wise 2012](https://eudml.org/doc/270879)). Section 9 of the proof file; referee [`step_sec9.md`](tools/meet/referee/step_sec9.md).
 
 Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
 [`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).

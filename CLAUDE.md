@@ -189,6 +189,7 @@ No coined word where a plain phrase does (the author, 22 Dec 2026): do not say "
 *gap* is an ordinary word and may be used for more than one thing, like "length" (the author, 22 Dec 2026): never bare, always say what it is a gap between or in. In the linear diagram: "the gap between nodes 3 and 4". Elsewhere, for example: "a gap in the labels used so far" (an unused number), "an empty slot opened between 3 and 4".
 Say what a move leaves behind (the author, 23 Dec 2026): not a bare "nothing to peel off" or "nowhere to cut". Say "no leaf can be deleted (or: peeled off) to leave an α-labelling of the smaller tree" and "no edge can be removed to leave two pieces that are each α-labelled". "Peel" is not the literature's word; the literature says a leaf (pendant vertex) is deleted or removed.
 The author's model sentence: "Put the nodes on the number line. Each edge is drawn as an arc, and its length is the distance between its two nodes. An edge of length 3 has 2 nodes under it."
+Do not say "clock" for remainders (the author, 30 Dec 2026), unless the source being quoted does: say "mod 6" (and once, "only the remainder after dividing by 6 counts"); the literature's words are *k-gracious* and *k-cordial*.
 Use "spider" in mathematical text; "starfish" is the author's name for it.
 Shape words (§34–35 and later; agreed with the author, 22 Dec 2026): *spine* (a path taken as the backbone; the
 literature's word for caterpillars and lobsters) · *branch* (a piece of tree hanging at a node; use this, not
