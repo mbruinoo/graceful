@@ -10,6 +10,11 @@ three levels of junctions above its end stretches is **not** covered (§5).
 
 ![what may sit on the big side, and what may not](../../figures/long_arms16.png)
 
+![a stack beside one real tree of its shape and its linear diagram](../../figures/long_arms16_example.png)
+
+The 28-node example ([`long_arms16_example.py`](../figs/long_arms16_example.py), labelling found by search and re-checked) shows how
+the parts correspond: each stretch fills one block at each end of the line. Its block order is not that of §2, and its stretches are far too short for the theorem.
+
 It rests on [page eight](../../notes/proofs/long_arms_8_B_29dec.md) (cited [8]),
 [page fifteen](LONG_ARMS_15.md) §§2-3 and the three-piece stretch of
 [page twelve](../../notes/proofs/long_arms_12_B_29dec.md).
