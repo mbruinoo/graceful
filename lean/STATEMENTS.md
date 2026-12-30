@@ -61,7 +61,8 @@ k-gracious (difference) part is not formalised, and the sizes are not the paper'
 | `Cordial.conjecture_6_3_of_S`, `conjecture_6_3_of_SPaper` | the last step alone, from (S) with any constants or with the paper's | 3 |
 | `Cordial.erdos_ginzburg_ziv_abelian` | among 2k − 1 elements of A some k add to 0 | 3 |
 
-No `sorry`, no `native_decide`, no computation by program. `lake build Cordial`. Not run through `comparator`.
+No `sorry`, no `native_decide`, no computation by program. `lake build Cordial`. Not run through `comparator`. A second run of the last step alone (acting helm, 30 Dec
+2026, other container, fresh Mathlib) passed; the proof of (S) has been run once, by its writer.
 
 **The size.** For A a product of g cyclic groups, (S) starts at 8·(10⁴(g+1))²·k⁵·(g+3) + 10⁶(g+1)·k·(R+1) + 1 nodes
 (R = `room`, about 3k·Σdᵢ), and N = 2k·(that + 1) + 3. No effort was made to make it small. So the paper's numbers
