@@ -46,7 +46,8 @@ Every nonzero c_a outside E is then a multiple of g, so Φ mod g depends only on
 
 ## 3. Cutting and copying
 Root H. From the bottom up, delete a node whenever what still hangs from it, itself included, has more than s nodes. With F and E this is a set Z of at most f + n/(s+1) nodes, and every component of H − Z has at most s nodes.
-Record for each component its rooted shape, with each node's colour, degree in T, and (case A) its number of leaves in I, or (case B) whether it is merged and its h. There are at most N = N(Δ, s) shapes.
+Record for each component its rooted shape, with each node's colour, degree in T, and (case A) its number of leaves in I, or (case B) whether it is merged, its h, and **which of its edges leave from w** (those lengths carry the +h; the others leave from v).
+Then equal positions, nodes and edges alike, carry equal constants in all copies. There are at most N = N(Δ, s) shapes.
 Of each shape take as many groups of 2k components as possible and number each group by Lemma A. Let W be Z together with the fewer than 2k components per shape left over: |W| ≤ f + n/(s+1) + 2ksN.
 With ε > 0 small (below), s = ⌈2/ε⌉ and C ≥ 4sN/ε, **|W| ≤ 2εn**. The groups use every number equally often, every length equally often, and add nothing to Φ (each position sums to k(k−1) ≡ 0, and its constants 2k times).
 No edge of H joins two different components, so every other edge has an end in W.
@@ -80,7 +81,8 @@ Step 8 of §9 then finishes unchanged. ∎
 
 ## 7. It runs
 `python3 check_constant.py` carries out §1–§6 and recounts the whole tree (swaps and tie-breaks use a random generator; nothing else does). Trees of 60,000 nodes with at most 3 edges per node, two each, pieces of at most 6 (bushy) or 12 (long paths) nodes:
-**all 32 runs finish**, for k = 2, 3, 8, 11, 30, 31, 64, 101, in both cases. The wanted counts left for the free nodes differ by 1 to 5 between remainders, as §5 says. Control: all copies numbered alike fails. (For odd k the program uses groups of k. The sizes are far below what the constants of §5 ask.)
+**all 32 runs finish**, for k = 2, 3, 8, 11, 30, 31, 64, 101, in both cases. The program also checks directly that the lengths inside the copies are exactly flat; leaving the record of w's side out of the shape (the omission in the first text, found by the acting helm's reading) makes that check fail.
+The wanted counts left for the free nodes differ by 1 to 7 between remainders, as §5 says. Control: all copies numbered alike fails. (For odd k the program uses groups of k. The sizes are far below what the constants of §5 ask.)
 
 ## 8. What is left
 * **The constant.** s is about 10⁶Δ³ and N(Δ, s) is exponential in s. The run shows the construction working at C ≈ 600, with the loads kept low greedily instead of by λ. A proof with a moderate C is not attempted.
@@ -88,3 +90,15 @@ Step 8 of §9 then finishes unchanged. ∎
 * **Own lead (expectations, not checked).** (i) Lemma A with b replaced by −b gives sums in place of differences, so the same proof should give the A-cordial statement for cyclic groups, with a proof where Müyesser and Pokrovskiy give a claim.
  (ii) The only use of bounded degree in §3 is that shapes repeat. For trees built from few shapes (paths, caterpillars with short leaves) C should be modest.
  (iii) The method needs each shape about 2k times, so it cannot reach k comparable with n, where the conjecture is (k > 2m).
+
+## 9. Unbounded degree, fewer than k leaves at each node (an hour's thought; nothing here is proved except the lemma)
+**Lemma (a node of any degree).** Let k pieces of one shape hang from already numbered nodes whose numbers z_j (with multiplicity) add to 0 mod k. Then they can be numbered so that every position and every length, **including the edge to the parent**, is balanced.
+*Proof.* Hall gives root numbers t_j using every remainder once with every t_j − z_j once. Number the rest of piece j by Lemma A as the copy i = t_j: every position is a function of the root's number. (For even k take such blocks in pairs, e = 0, 1.) ∎
+
+By Erdős–Ginzburg–Ziv all but fewer than 2k pieces of each shape fall into such blocks. So a large degree does not by itself spoil the balance.
+**Expected, not written:** if the nodes of degree above a constant Δ, with their paths to the root, are at most εn in all, the theorem survives whatever their degrees: number that upper part first (each node sees only its parent),
+treat the small pieces hanging from it by the lemma and the rest as in §3–§6. It needs a share of the free nodes to sit in full groups.
+**Where it stops.** (a) Nodes of intermediate degree (above any constant, below about k times the number of shapes) spread deep in the tree: the pieces below them have to be grouped before their parents are numbered.
+(b) The first shape that never repeats: **a small tree with a bunch of leaves at each node, all of different sizes below k.** With n = Ck the core has only about C nodes, no number beside a leaf is plentiful, and Lemma B has nothing to swap with.
+(If the core is a path this is a caterpillar, graceful and so k-gracious for a different reason; the obstacle is to the method, not a counterexample.) Here what is known to us is still [`BOUND.md`](BOUND.md) Theorem B's order k² ln k.
+So "all trees with fewer than k leaves per node, n ≥ Ck" is not obtained.

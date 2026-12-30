@@ -74,8 +74,11 @@ def label(adj, k, s, rng, delta, control=False):
         size[v] = 0 if v in Z else 1 + sum(size[w] for w in g[v] if w != par[v])
         if size[v] > s: Z.add(v); size[v] = 0
     # pieces by shape
+    def shift(r, c):                          # does the edge of H from r to c carry r's +h?
+        return merged[r][2] if r in merged and any(rep[b] == c for b in adj[merged[r][1]]) else 0
     def canon(v, p):
-        kids = sorted((canon(w, v) for w in g[v] if w != p and w not in Z), key=lambda t: t[0])
+        kids = sorted((((shift(v, w), shift(w, v), code), nodes) for w in g[v] if w != p and w not in Z
+                       for code, nodes in [canon(w, v)]), key=lambda t: t[0])
         return ((deco[v], tuple(t[0] for t in kids)), [v] + [x for t in kids for x in t[1]])
     shapes = defaultdict(list)
     for v in order:
@@ -92,6 +95,16 @@ def label(adj, k, s, rng, delta, control=False):
             for v in nodes: z[v] = t if col[v] == top else b
         inblock += sum(map(len, pieces[:full]))
         for nodes in pieces[full:]: left.update(nodes)
+    el = Counter()                             # lengths of the tree edges inside the copies
+    blockn = set(z)
+    x0 = {}
+    for r in blockn:
+        x0[r] = z[r]
+        if r in merged: x0[merged[r][1]] = (z[r] + merged[r][2]) % k
+    for a, xa in x0.items():
+        for b in adj[a]:
+            if b in x0 and col[a] == top: el[(xa - x0[b]) % k] += 1
+    assert len({el[l] for l in range(k)}) == 1, "copies not flat in lengths"
     if control and inblock:                   # control: every copy gets the same numbers
         for v in z: z[v] = 1 % k
     x = [None] * n
@@ -268,6 +281,7 @@ def stringy(n, rng, seg=30):
         for i in range(seg):
             adj.append([v]); adj[v].append(len(adj) - 1); v = len(adj) - 1
         ends.append(v)
+    for a in adj: rng.shuffle(a)              # so that either side of a free node may carry the +h
     return adj
 
 if __name__ == "__main__":
