@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 03:15 UTC (building game)
+
+* Knowing each unbuilt branch to depth 1, 2, 3, 4 the game is first lost at 6, 11, 16, 18 nodes. No fixed depth works yet.
+
 ## 30 Dec 03:08 UTC (star slicing)
 
 * Rule S alive to 16 nodes; most-degree joint with some tie also has no exception. Observations.
