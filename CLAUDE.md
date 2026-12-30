@@ -121,11 +121,12 @@ These come from the author's opening brief; treat them as standing.
 * **Inside the delegation, start it and say so.** Searches, referees, readers, credits, README corrections and
   follow-ups on a lead are started without a closing question. Ask only for what is the author's: what is said in
   public, contact with people, money, the paper's claims. (Author, 27 Dec 2026: "i have to remind a lot".)
-* **Budget: a soft 80% of the plan's weekly usage, no bought credits, all of it for the problem.** The author sends
+* **Budget: a soft 85% and a hard 90% of the plan's weekly usage, no bought credits, all of it for the problem.** (Raised from a soft 80%
+  by the author, 29 Dec 2026.) New research launches stop at 80%; from 85% only checks already running are finished; at 90% every session stops. The author sends
   screenshots of the usage page; the helm paces the launches to them and says in each status how much is running.
   The helm session itself runs on the scarcer model: keep its own turns short, give searches and reading to Sonnet
   workers. There is no cap on the number of Opus workers (the earlier "two at a time" was a heuristic; the author
-  removed it on 27 Dec 2026): the 80% rule is the limit. (Author, 27 Dec 2026.)
+  removed it on 27 Dec 2026): the budget rule is the limit. (Author, 27 Dec 2026.)
 * **Cheapest model that can do the job.** Sonnet is the default worker: searches, reading, scans and measurements,
   second programs, pictures, write-ups, ledger rows, first drafts of proofs along a known route, and the first
   referee pass that looks for a counterexample by program. Haiku for mechanical jobs (re-running checks, counting,
@@ -141,7 +142,7 @@ These come from the author's opening brief; treat them as standing.
   a paper. So do not call it complete or finished, do not pace the research to it, and aim units at larger findings.
   (Author, 28 Dec 2026.)
 * **Show a progress bar** when he asks what is next: the units running, how far each is, and the week's usage against
-  the 80% line. (Author, 28 Dec 2026.)
+  the 85% and 90% lines. (Author, 28 Dec 2026.)
 * **Keep `EXPLAINER.md` current.** It is the page to swipe through: one moving picture per idea, from the puzzle to the newest result, for a
   sophomore with no background. Every few days, or when something bigger is Proved, the helm replaces the "newest result" section and its
   GIF, moves what is still worth telling into the table before it, and takes out GIFs that no longer earn their place (they stay in git).
