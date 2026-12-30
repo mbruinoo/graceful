@@ -1,0 +1,10 @@
+failing at 5e4 (first k): {}
+control F=49000 fails: {'W>2.4e5': 2, 'D5<=.0067W': 2, 'K5<=.02657W': 2, 'D6<=.0078W': 2, 'W/5000>=10L': 2, 'K0<=.0274W<.0374W': 2}
+control F=30000 fails: {'W>2.4e5': 2, 'D5<=.0067W': 2, 'K5<=.02657W': 2, 'K5<W/36': 2, 'D6<=.0078W': 2, 'W/5000>=10L': 2, 'K0<=.0274W<.0374W': 2}
+patterns: 144 passes, 100 fails
+2 short 4.852e+05 fourier 1.386e+08 c=k-1 term 998
+8 short 3.05e+06 fourier 3.105e+09 c=k-1 term 5.03e+04
+9 short 3.537e+06 fourier 4.026e+09 c=k-1 term 6.71e+04
+11 short 4.544e+06 fourier 6.256e+09 c=k-1 term 1.09e+05
+100 short 6.338e+07 fourier 7.378e+11 c=k-1 term 1.61e+07
+crossover c: [486.1, 389.9, 363.4, 350.7]

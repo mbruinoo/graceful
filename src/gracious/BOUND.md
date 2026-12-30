@@ -115,7 +115,7 @@ The correction is about c·k²/q with c near 0.15 to 0.2, and from q = k² on it
 The lost factor is in the constant: about 2k² measured against 5·10⁵ k² ln(16k) proved.
 
 ## 8. Trees with many leaves need no Fourier step: k·ln k for these (own lead)
-**Status of this section: first version, unrefereed.** Hall's theorem (M. Hall, *A combinatorial problem on abelian groups*, Proc. AMS 3 (1952) 584–587): if c₁, …, c_k ∈ Z_k add to 0, there are orderings y_i and l_i of Z_k with y_i − l_i = c_i.
+**Status: superseded by the clean proof [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md), Proved.** Hall's theorem (M. Hall, *A combinatorial problem on abelian groups*, Proc. AMS 3 (1952) 584–587): if c₁, …, c_k ∈ Z_k add to 0, there are orderings y_i and l_i of Z_k with y_i − l_i = c_i.
 Erdős–Ginzburg–Ziv (1961): any 2k − 1 residues contain k that add to 0.
 
 **Theorem A (adding k leaves anywhere).** Let x be a k-gracious labelling of T, and p₁, …, p_k nodes of one colour, repeats allowed, with **Σ x(p_i) ≡ 0**. Then T with a new leaf at each p_i is k-gracious.
@@ -143,7 +143,7 @@ are wanted (wanted counts less those in R). Both add to q. We need a bijection f
 **It runs.** `check_hall.py` carries out these steps and recounts the whole tree. Ten random trees each, at least half the nodes leaves: all ten finish at 48 nodes (k = 3), 80 (k = 5), 704 (k = 11), 3968 (k = 31). (Sampled; the program redraws R up to 200 times.)
 
 ## 9. Few leaves: choose the neighbours' numbers together
-**Status: first version, unrefereed.** The route (choose the two neighbours' numbers as z and z + h) is the acting helm's sketch; the proof below follows it.
+**Status: superseded by the clean proof [`short_B_30dec.md`](../../notes/proofs/short_B_30dec.md), Proved.** The route (choose the two neighbours' numbers as z and z + h) is the acting helm's sketch; the proof below follows it.
 
 **Theorem C.** Let k ≥ 2 and let T have fewer than (m + 1)/9 leaves and **m ≥ 3·10⁵ k ln(32k²)** edges. Then T is k-gracious. (No condition on the number of leaves at a node.)
 **Theorem D.** With B and C: every tree with at most c < k leaves at each node and m ≥ max(3·10⁵ k ln(32k²), 180 c k ln(8k²)) is k-gracious. So a smallest tree that is not k-gracious has fewer than max(3·10⁵ k ln(32k²), 180 (k − 1) k ln(8k²)) edges.
@@ -181,6 +181,20 @@ Sampled, at sizes far below the theorem's.
 
 **What is left.** The c in Theorem D comes only from many-leaf trees whose leaves sit on few nodes (§8 step 1), and only matters for k above about 1800 with these constants. Whether k·ln k holds there is open; not tried.
 (For two neighbours numbered freely the Hall analogue is false: k = 3, patterns (0,0), (0,0), (1,2). That is why they are chosen together.)
+
+## 10. Below n/ln n: k = n/C with C constant (measurement, 30 Dec)
+`python3 slack_scan.py` (50 s): 2,000 nodes, at most 3 edges per node, ten trees per cell, every success recounted. "Bushy" trees have many leaves (§8), "stringy" ones long paths (§9).
+
+| C (k) | §8 as proved | §9 as proved | bushy, core numbered by descent instead of at random |
+|---|---|---|---|
+| 50 (40) | 0 of 10 | 0 of 10 | 10 of 10 |
+| 20 (100) | 0 of 10 | 0 of 10 | 10 of 10 |
+| 10 (200) | 0 of 10 | 0 of 10 | 9 of 10 (the tenth never met the sum condition) |
+
+**The first step that breaks is "number the rest at random".** A random core uses some number or length more often than the whole tree may, so the flat part does not exist. (On paper "every pattern has many free nodes" fails too at constant C; in the runs it was not the limit:
+the excess was matched by swapping partners until each pattern asked for existed.) With the core numbered by descent towards flat counts, the same leaf finish (matching, then Erdős–Ginzburg–Ziv and Hall) goes through.
+So for these trees what is missing is a way to number the core with no number or length used too often, with the leaves (about a quarter of the tree) as slack. **Expectation only:** a random greedy with quotas, followed by the differential-equation method, is the natural route and would give k = n/C.
+The stringy trees were not tried with a balanced core: §9's fixed offsets (six spare copies of each number) do not fit when a remainder has only one or two free nodes.
 
 ## Check
 `python3 check_bound.py` (numpy, seconds) prints ALL PASSED: the lemma of §4 by hill-climbing (largest |η|²/(kΔ) found 0.16, allowed 4; control without the slopes of H: above 10⁴); the δ = 1 inequality of §3 on 3000 instances;

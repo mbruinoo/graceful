@@ -7136,9 +7136,25 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
 
 ## 46. For each k, "every tree is k-gracious" is a finite check
 
+**Theorem (Proved; 30 Dec 2026).** Let k ≥ 2, and let T be a tree with m edges and at most c leaves at every node, where **m ≥ max(5·10⁴·k·ln(32k²), 144·c·k·ln(8k²))**. Then T is k-gracious (section 45), and T is A-cordial for every abelian group A with k elements.
+(For groups that are a product of 85 or more cyclic groups the size has a third term; see the file.)
+
+**Corollary.** A smallest tree that is not k-gracious, or not A-cordial, has fewer edges than this with c = k − 1: about 3.1·10⁶ for k = 8. So for each k, and each A, "all trees" is a finite check.
+
+![five leaves added at once, mod 5](figures/add_leaves.png)
+
+* **Method:** number most of the tree at random and keep separate nodes free; place the small excess one by one; fill the rest in blocks of k free nodes. The picture is one block: if k nodes of one colour have numbers adding to 0 mod k, then k new leaves can be hung on them (M. Hall 1952);
+  such blocks exist by Erdős, Ginzburg and Ziv 1961. Where leaves are few, the free nodes have two neighbours, which are given the same number, or numbers one step apart. By hand throughout, no Fourier analysis.
+* **Proof:** [`short_B_30dec.md`](notes/proofs/short_B_30dec.md) (reader B; check in `notes/proofs/check_short_B/`, at the theorem's own size); first writer [`BOUND.md`](src/gracious/BOUND.md), sections 8 and 9;
+  referees [section 8](tools/meet/referee/bound_sec8.md), [section 9](tools/meet/referee/bound_sec9new.md), [the final text](tools/meet/referee/bound_short.md).
+* **Related work:** as listed below. For k much larger than the largest degree, Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280), section 6) say that their methods confirm Hovey's conjecture (sums mod k), without a written proof.
+* **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about m / ln m, and that only when the leaves at a node are bounded.
+
+**The earlier, larger sizes of the same day**, by a local limit theorem, are kept below.
+
 ![a 21-node tree mod 4: random numbers, then five separate nodes changed](figures/mod_step.png)
 
-**Theorem (Proved; 30 Dec 2026).** Let k be any whole number. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is k-gracious (section 45).
+**First form (Proved; 30 Dec 2026).** Let k be any whole number. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is k-gracious (section 45).
 
 **Corollary.** A smallest tree that is not k-gracious has fewer than 10²⁴·k⁴ edges, so for each k the statement "every tree is k-gracious" is true for all trees as soon as it is true for finitely many.
 (If k leaves hang at one node, take them off, label the rest, and put them back with each remainder once.)
@@ -7147,10 +7163,14 @@ Proof: [`gracious6_B_30dec.md`](notes/proofs/gracious6_B_30dec.md) (reader B, ch
   and that sum can always be met. A lattice local limit theorem then shows the wanted counts are reached. The proof is by hand; programs only check its steps at small sizes.
 * **Related work:** Grannell, Griggs and Holroyd 2001 (the question, k ≤ 5). For sums in place of differences (Hovey's k-cordial trees) the finite check is Hovey's own lemma, as quoted by Driscoll, Krop and Nguyen ([arXiv 1604.02105](https://arxiv.org/abs/1604.02105)).
   Müyesser and Pokrovskiy ([arXiv 2509.05280](https://arxiv.org/abs/2509.05280)) treat sums with k of the order of the tree and bounded degree.
-* **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the fourth root of that number.
+* **What it does not reach:** the conjecture is about k above twice the number of edges; here k is at most about the square root of that number (fourth root in the first bound).
 * **The same for sums (Proved; 30 Dec 2026).** Let A be any abelian group with k ≥ 2 elements. Every tree with at least 10²⁴·k⁴ edges and fewer than k leaves at every node is A-cordial: its nodes can be labelled by A so that the
   elements are used equally often, within 1, on the nodes and as the sums on the edges. So for each A it is a finite check; some small trees do fail for some groups (the paths of 4 and 5 nodes for Z₂×Z₂,
   [Pechenik and Wise 2012](https://eudml.org/doc/270879)). Section 9 of the proof file; referee [`step_sec9.md`](tools/meet/referee/step_sec9.md).
 
-Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
+**A much smaller size (Proved; 30 Dec 2026).** Every tree with at least **10⁷·k²·ln(16k)** edges and fewer than k leaves at every node is k-gracious: about 3.1·10⁹ edges for k = 8, where the first bound asks for 4.1·10²⁷. The same method, with the third and fourth
+moments averaged instead of bounded at the worst point; by hand throughout. Proof: [`bound_fourier_B_30dec.md`](notes/proofs/bound_fourier_B_30dec.md) (Theorem 1); first writer [`BOUND.md`](src/gracious/BOUND.md); referee [`bound_A.md`](tools/meet/referee/bound_A.md).
+The same file has the version for sums (Theorem 2) and one without the logarithm (Theorem 3); no second reader has passed these two, so they carry no status (sums are now covered by the theorem above).
+
+First bound. Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
 [`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).

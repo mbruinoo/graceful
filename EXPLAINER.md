@@ -148,6 +148,10 @@ of short twigs.
 
 ![a tree, the orange piece put back, and the same tree on a line](figures/gracious6_B.png)
 
+**The newest step: hang many leaves at once.** Count mod 5, and pick five nodes of one colour whose numbers add up to a multiple of 5. Then five new leaves can be hung on them so that each remainder is used once more by the nodes and once more by the edges. The same goes for every k in place of 5 (it rests on a theorem of Marshall Hall, 1952). With this, *every large tree* works mod k, unless k or more leaves hang at one node: for k = 8, from about 3 million edges on. **Proved.** It is not the conjecture, which needs every number exactly once.
+
+![five leaves added at once, mod 5](figures/add_leaves.png)
+
 **And mod *k*, for any *k*,** large trees work (as long as no node has *k* or more leaves; such trees can be trimmed first). **Proved.** Number the tree at random, as if rolling dice: on a big tree every remainder comes up nearly equally often. Then change only a few nodes that are far apart, until the counts are exactly even.
 
 ![random numbers on a 21-node tree, then five nodes changed](figures/mod_step.png)
