@@ -3,7 +3,7 @@
 ## Round 5: what holds for every k (30 Dec)
 
 **New cases.** **k = 7 also passes both halves** (unrefereed, computer only): `cert_k7.jsonl.gz`, 1943 pieces of at most 42 edges; [check/check_a.py](check/check_a.py): no bad line;
-[check/centroid.py](check/README.md) (`CERT=../cert_k7.jsonl.gz python3 centroid.py 7`, about 13 minutes): every tree with at least 7 edges has a listed piece. The trees with at most 6 edges are covered by the
+[check/centroid.py](check/README.md) (`CERT=../cert_k7.jsonl.gz python3 centroid.py 7`, about 13 minutes) and `small.py 7 12`, together (round 4 says why both are needed; for k = 7 the second must reach 12 edges): every tree with at least 7 edges has a listed piece. The trees with at most 6 edges are covered by the
 paper's computer check of gracious labellings. So "every tree is 7-gracious" goes to the referee beside k = 6.
 
 **What the lists show for k = 2 to 7** (Observation).
@@ -35,14 +35,16 @@ program.) We have not found k = 6 in what we searched.
 | half | what is checked | by | outcome |
 |---|---|---|---|
 | (A) | every labelling in `cert_k6.jsonl.gz` (2301 pieces, format in [CERTIFICATE.md](CERTIFICATE.md)) | [check/check_a.py](check/check_a.py) | no bad line |
-| (B) | every tree with at least 6 edges contains a listed piece | [check/centroid.py](check/README.md) | passes |
+| (B) | every tree with at least 6 edges contains a listed piece | [check/centroid.py](check/centroid.py) and [check/small.py](check/small.py) `6 M` with M ≥ 10, **together** | both pass |
 | base | the trees with at most 5 edges are graceful with the two-colour rule | [check](check/README.md) | labelled |
 
 The second program was written by a separate AI agent from the format description only; it did not read the search programs. Both halves are computer-only.
 
 * **This replaces Round 3's "open" part.** The second program looks for pieces in every direction, including the side towards the root, and there no tree from 6 edges up is left. So the check of trees up to 20 edges
-  in the paper is not used. (This program's own count: among trees with 21 to 345 edges, centroid-rooted, one had no piece *away from the root*, five stars of four leaves joined at a node, and it has a
-  gracious labelling: [survivor.txt](survivor.txt).)
+  in the paper is not used.
+* **Why half (B) needs two programs.** `centroid.py` settles every large size, but for pieces that point towards the centroid it tests only one tree of each size. For k = 6 the sizes with a centroid-rooted tree free of
+  pieces pointing away are 1 to 5, 7, 9 and 10 edges; at 7, 9 and 10 the one tree tested says nothing about the others of that size. `small.py 6 M` with M ≥ 10 tries every tree of those sizes (at M = 12: 2,288 trees,
+  and the only ones without a listed piece have at most 5 edges).
 * **A flaw the second program found.** Some certificate lines listed two cuts at one node as cuts at two nodes. The pieces were right but the list, read as written, did not cover spiders for k = 5. `close3.py` now writes
   them as one cut; all certificates were rewritten and rechecked.
 * **For the referee:** the definitions and the put-back step in CERTIFICATE.md (above all the repair), and the argument in `check/` that covers trees of every size.
