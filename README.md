@@ -2912,8 +2912,8 @@ opened and are marked in `src/attack2/literature/REPORT.txt`).
   obstruction to being an anchor disappears with one spare label. The
   mechanism: with exact labels a chain of forced moves closes on itself, which
   forces a divisibility; one spare cell cuts the chain.
-* *Proved:* every vertex of every path, except possibly when both arms have
-  length ≡ 3 (mod 4) and the shorter is at least 83 (*Observation* there for
+* *Proved:* every vertex of every path outside one case. The case, open: both
+  arms of length ≡ 3 (mod 4), the shorter at least 83 (*Observation* there for
   `n ≤ 331`).
 * *Conjecture S1:* every vertex of every tree can be the root with one spare
   label. Its relation to Rosa's "nearly graceful" labelings has not been
