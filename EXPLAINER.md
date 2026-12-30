@@ -164,7 +164,9 @@ You number the nodes you can see, then an opponent opens the next box, choosing 
 <p align="center"><img src="figures/explain/11_game_count.gif" width="640" alt="With 6 nodes and only a count: numbering the top node 0 loses to two stars, numbering it 1 loses to one star"></p>
 
 **Where it stands** (checked by computer, one or two programs): labels that show 2, 3 or 4 levels of sizes win up to 10, 15 and 17 nodes, and lose at 11, 16 and 18. No fixed kind of label is known to win for ever, and perhaps none does.
-Letting the label also name familiar pieces (a stem, a path, a star, a caterpillar) helped a lot: with two levels the first loss moves from 11 to 18 nodes, and with three levels there is no loss through 19. Adding detail only where the player still loses did not settle down: from the two-level label the patches grow, 1, 4, 32 at 18, 19 and 20 nodes, so we have dropped that version. But if the longest edge always goes in first, two levels are enough through 19, with no need to remember which lengths are used. Next: read the winning plan, and see whether it can be said for every size.
+Letting the label also name familiar pieces (a stem, a path, a star, a caterpillar) helped a lot: with two levels the first loss moves from 11 to 18 nodes, and with three levels there is no loss through 19. Adding detail only where the player still loses did not settle down: from the two-level label the patches grow, 1, 4, 32 at 18, 19 and 20 nodes, so we have dropped that version. But if the longest edge always goes in first, two levels are enough through 19, with no need to remember which lengths are used. Awkward, symmetric trees of 20, 23 and 26 nodes did not beat it either. What we have not found is a plan that can be said in one sentence for every size: the player needs slowly more freedom as trees grow.
+
+![one real game, step by step](figures/disc_play.png)
 
 ## 12. What is left
 

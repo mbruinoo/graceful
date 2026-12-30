@@ -71,3 +71,6 @@ The put-back argument and the centroid argument above do not depend on k (pieces
 No drop-line control of `centroid.py` itself at k = 7 (too slow; the k = 2 one above is the only one).
 
 **Not checked:** round 5's other statements (the largest piece is (k − 1)k; the lemma on k leaves; the 2k hunt). Both halves remain computer-only; there is one program for the sizes-of-all-trees half, tested but not doubled.
+
+**Rerun with the repaired check programs (commit 5896c53).** `check_a.py 7` exit 0; `centroid.py 7` "passes; (B) also needs small.py 7 M with M ≥ 12", exit 0; `small.py 7 12` passes, exit 0; `mutate.py 7` exit 0:
+the untouched list passes and all four planted faults are caught. It has no planted fault for `centroid.py` at k = 7, as its README says. Verdict unchanged; the write-up now carries the repair.
