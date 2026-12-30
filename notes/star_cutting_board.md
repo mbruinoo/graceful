@@ -52,6 +52,7 @@ no row yet says how the state after follows from the state before. So the list h
 | three blocks, lengths touch an end | survives 15; **Fails** at 16, 2 trees (below) | `./state N3E 16` |
 | three blocks, at most K waiting joints, lengths touch an end | K = 1 fails at 9, K = 2 at 12, K = 3 at 15, each on a spider | `./state N3EK3 15` |
 | three blocks, waiting numbers in one block, lengths touch an end | Fails at 11 (legs 2, 2, 2, 2, 2) | `./state N3EW1 11` |
+| three blocks, two waiting blocks, and the waiting numbers in one fixed order (by branch size, or by a meaningless tag: both work, so size is not special) | survives 17 | `./state N3W2O 17` |
 | **three blocks, waiting numbers in at most two blocks** | **survives 17** (all 48,629 trees there) | `./state N3W2 17` |
 | S+ with three blocks, lengths touching an end | Fails at 12 | `./state N3EP 12` |
 
@@ -77,11 +78,12 @@ The first entries that are rules and not only conditions ([`game.cpp`](../src/ru
 | depth 2 | none | won to 10, lost at 11 (two 4-leaf stars on one node) |
 | depth 3 | 2 / 3 / 2 | won to 15, lost at 16 (two of 3,226 starting descriptions) |
 | depth 3 | 1 / 3 / 2, 2 / 2 / 2, 2 / 3 / 1 | lost at 7, 10, 6: **each limit is needed** |
-| depth 4 | 2 / 3 / 2 | won to 16; higher: see below |
+| depth 4 | 2 / 3 / 2 | won to 17, **lost at 18** (`((((()()()()()())))()()()()()()()())` in brackets, root first; one of 55,728 starting descriptions; one program) |
 
 Commands: `BLOCKS="2 3 2" ./game 3 16`. The second program agrees on: depth 1 lost at 6; depth 2 won at 10, lost at 11; depth 3 (2/3/2) won at 8, 9, 10; lost with 1/3/2 at 7 and 2/3/1 at 6.
 
 ![the two first lost trees](../figures/game_levels.png)
 
 **What this does not give.** The state is bounded in its numbers (blocks), but its knowledge of the unbuilt part grows with the number of waiting nodes, and at small n depth 4 is nearly the whole shape.
-The test that matters is whether a fixed depth keeps winning; depth 3 does not.
+The test that matters is whether a fixed depth keeps winning, and so far none does: the first losses are at 6, 11, 16 and 18 nodes for depths 1 to 4. At depth 3 the loss does not go away by widening the number limits (tried 4 blocks of numbers; 3 waiting).
+The depth 3 and 4 losers have the same shape, many leaves at the root and one stem with a star at its end. **Next question:** does "depth d, but a single stem is counted by its length" close that family? Not tried.
