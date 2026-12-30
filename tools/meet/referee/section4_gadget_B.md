@@ -39,3 +39,13 @@ The whole section on whole trees, every node and value count recounted from the 
   gadgets Z₂³ sums fails 0 of 8, as it should: there s₀ = 0 always and they are not needed.
 
 **Not checked:** the probability bounds are not measured; no run for k ≥ 4 at the full size.
+
+## After the swap into `draft.md` (30 Dec 2026, commit 0dc38b8)
+
+**Does not fit, in one place (wording):** the line "Sizes for small k" gives K with `576gk ln(16gk²)`, but the sentence
+that defined g (A = Z_{d₁} × … × Z_{d_g}) was removed, so g is undefined. Fix: "where g is the number of cyclic factors
+of A" (g = 1 in the table).
+
+Everything else fits. All six repairs are in; §§2, 3 and 5 agree with the new §4 (§3 needs only w ≥ 4·10⁵L); the order
+k² ln k holds for every group; all ten table entries recompute; the other finish is smaller for every cyclic k from 2 to
+1358 and not from 1359 on (computed to 200,000).
