@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 30 Dec, 06:39 UTC: Reserve scan mod k (the captain's idea): for fixed k the leaves needed do not grow with the tree, about e times the square root of k up to k = 151 (Observation, sampled, one program). Near k = m the program gives out first, so the middle ground is not decided. No follow-up launched: the step from remainders to exact numbers is the missing piece, and nothing here makes it easier.
 * 30 Dec, 06:21 UTC: k = 11: the covering argument with one or two cut nodes **fails** on a tree of 21 edges (three equal branches of 7; checked again by my own short program, `src/figs/no_piece11.py`). Three cut nodes work there. The route to all primes rests; my "would settle 11, 13, 17, 19 in one go" was too hopeful. The payback session rests.
 * 30 Dec, 06:11 UTC: Deciding read of the later 43.8 to 43.10 pages (stronger model, told to break them): **all six stand, no gap**. Two sentences to repair, one of them in the README, where the condition as worded allowed a little more than was proved; the deputy applies both. Statement D itself was not re-examined in this read.
 * 30 Dec, 06:07 UTC: The author: do not say "clock" unless others use it. Changed to "mod k" in the explainer, glossary, README picture text and the picture itself (now `figures/mod_step.png`); rule added to CLAUDE.md.

@@ -11,6 +11,8 @@ So along k = m^(1/3), m^(1/2), m^(2/3) (m = edges) the reserve grows like the sq
 m^(1/6), m^(1/4), m^(1/3), while k stays below a few hundred. **Near k = m nothing is settled**: the finisher gives
 out before any obstruction shows.
 
+![leaves set aside against tree size, mod k and exact](../figures/reserve_mod_k.png)
+
 ## Random trees, leaves as reserve: least r at which half the trees finish
 
 | k \ nodes | 60 | 120 | 250 | 500 | 1000 | 2000 | 4000 |
