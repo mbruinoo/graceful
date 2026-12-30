@@ -235,6 +235,8 @@ So at the end r gets the difference u_{x+1} − (v + v′ − b_x) = U − c −
 
 **The bounded-degree theorem** (every Δ: trees of degree at most Δ with C(Δ)·k nodes; README 46.1, [`constant_B_30dec.md`](../../notes/proofs/constant_B_30dec.md)) should be **a separate paper**: it prescribes arbitrary evenly spread counts, uses its own finish, and its size is linear in k with an astronomical constant.
 
-**Earlier forms of this draft** ([`draft_fallback_k5.md`](draft_fallback_k5.md), with `check/short_proof.py`; and in the git history a k² ln k variant with `check/many_inner.py`) are superseded.
+**Set aside** (unrefereed, superseded): [`draft_gadget_unrefereed.md`](draft_gadget_unrefereed.md) (check `check/many_inner.py`) and [`draft_fallback_k5.md`](draft_fallback_k5.md).
+
+**The gadget version compared with the paper's proof.** Same statement, same skeleton (one supply leaf per parent, other leaves in blocks by Hall), same order k² ln k. It differs in three places. (1) Few bearers: the paper uses one kind of free node per cyclic factor, odd-count pairs, cycles and a trade; the gadget version uses one kind and relabels the middle of a five-node path, which is shorter and needs no factor-by-factor case work and no g term in W. (2) Constants: the paper has 4·10⁵, the gadget version a lazy 10⁸. (3) The paper's proof has a second reader and its program ran some trees at the theorem's own size; the gadget version has neither. If a later reader passes the gadget lemma, it is the candidate for a shorter §4, and it would also serve the bounded-degree theorem.
 
 **Before this leaves the house.** A human reader; [Ha], [H], [C], [EGZ], [O] have not been opened; a search of papers citing [EFK] and [CKW].
