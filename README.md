@@ -7246,3 +7246,15 @@ The same file has the version for sums (Theorem 2) and one without the logarithm
 
 First bound. Proof: [`step_B_30dec.md`](notes/proofs/step_B_30dec.md) (reader B, with a separate attempt to break it, section 12; check in `notes/proofs/check_step_B/`); first writer
 [`src/gracious/STEP.md`](src/gracious/STEP.md); referee [`step_A.md`](tools/meet/referee/step_A.md).
+
+### 46.2 Long bare paths come off
+
+**Theorem (Proved; 30 Dec 2026).** Let k ≥ 1. In a tree with a k-gracious labelling, 2k new nodes can be put on any edge and numbered so that the longer tree is k-gracious, with no old number changed. The same for k-cordial.
+So a smallest tree that is not k-gracious (or not k-cordial) has no 2k nodes of degree 2 in a row. For sums in Z₂×Z₄ and Z₂³ the same holds with 16 nodes.
+
+![eight new nodes put into an edge, modulo 4](figures/path_insert.png)
+
+* **Method:** the cycle 0, 0, 1, −1, 2, −2, …, k−1, −(k−1) uses every remainder twice on its nodes and twice on its edges; cut it at the number of one end of the edge and splice it in. By hand, for every k.
+* **Proof:** [`paths_B_30dec.md`](notes/proofs/paths_B_30dec.md) (reader B; `sh notes/proofs/check_paths_B/run.sh`); first writer [`MOD8.md`](src/gracious/MOD8.md); referee [`mod8_A.md`](tools/meet/referee/mod8_A.md). Cutting a piece off and putting it back is the method of Grannell, Griggs and Holroyd 2001.
+* **Not reached:** "every tree is 8-gracious"; trees with many branch nodes and short paths are not touched.
+
