@@ -1,7 +1,7 @@
 # Referee A on ENDS11 (29 Dec 2026)
 
-**Verdict: not passed as written. The walk (step 1) has a gap in its pruning rule. No counterexample to the statement
-was found.** Repaired here for all 30 pairs with π = 0; for π = 1 only 3 of 35 pairs are repaired.
+**Verdict: the walk as written has a gap in its pruning rule; repaired, all 65 pairs now close.** No counterexample to
+the statement was found. The repair is a computer run by one program (`ends11_A/walkfix.cpp`, `multi.cpp`).
 
 ## The gap (`walk.cpp`, the dropping of sequences)
 
@@ -23,10 +23,12 @@ The induction is sound if no sequence used for dropping has any unaccepted store
 THR=64; after a run, ban every dropping ancestor (4 or more letter pairs) of an unaccepted sequence from dropping, and
 rerun until there is none (`bad-coverers 0`).
 
-* π = 0: **30 of 30 pairs CLOSED, refused 0, bad-coverers 0** (`walkfix_pi0.txt`).
-* π = 1: with the default R = 5 the pair (0,5) was still not clean after 22 rounds. With `RR=6` (places up to 6 kept for
-  the middle) (0,5), (0,6), (0,7) close cleanly (`walkfix_pi1.txt`); (0,8) passed 10 minutes and I stopped. The other
-  32 were not run. Probably finishes with more time or a better rule; that is not shown.
+* π = 0: 30 of 30 pairs CLOSED, refused 0, bad-coverers 0.
+* π = 1: 35 of 35. (0,5) to (0,7) with `RR=6` (places up to 6 kept for the middle); 31 more with `multi.cpp`, `RR=6`,
+  ban lists shared across pairs; (0,9) last, on 2 threads with a longer cap and `RR=7` (71 rounds).
+
+All 65 lines are in `ends11_A/cert64.txt` (the name is from before (0,9) closed). `sh ends11_A/check.sh` reruns them;
+the script has not been run end to end.
 
 ## What else was checked
 
