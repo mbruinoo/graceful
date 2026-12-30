@@ -1,64 +1,98 @@
-# For every k, k-gracious trees is a finite check
+# Large trees at random: k-gracious and A-cordial are finite checks
 
-**Status: written argument, not yet refereed (so not Proved).** Written 30 Dec 2026.
+**Status: written argument. The acting helm read the first version (gracious only) and found no gap; the group version and the written-out step 2e are unread. No two referees: not Proved.** 30 Dec 2026.
 
-**Result.** For every k there is N(k) such that a tree with more than N(k) edges and fewer than k leaves at every node is k-gracious outright. A tree with k or more leaves at some node reduces to a
-smaller tree. So a smallest tree that is not k-gracious has at most N(k) edges: **for each k, "every tree is k-gracious" is a finite check.** All k, odd and even. N(k) exists but is not computed (it would be huge).
+## Result
+Let A be a finite abelian group, k = |A|. Put a value from A on every node of a tree and give each edge a value by one of two rules:
 
-It does not say anything about graceful or gracious labellings themselves: N(k) grows with k.
-Grannell, Griggs and Holroyd (2001) asked the question mod k and settled k ≤ 5 by detaching pieces. The method here is different for large trees: a random labelling and a local limit theorem (standard tool). We have
-not found this statement in what we searched (one web search; citation lists not checked).
+* **sum rule:** x(a) + x(b). Balanced use of the values on nodes and on edges (counts within 1) is **A-cordial** (Hovey 1991: conjecture that all trees are k-cordial, A = Z_k).
+* **difference rule**, A = Z_k: x(top) − x(bottom), with node values used as often as in 0..m and edge values as in 1..m: **k-gracious** (Grannell, Griggs and Holroyd 2001; proved there for k ≤ 5).
 
-## Words
+**Theorem.** There is n(A) such that every tree with at least n(A) nodes and fewer than k leaves at every node is A-cordial; the same holds for k-gracious.
 
-| word | meaning | example |
-|---|---|---|
-| colour, s | every edge joins a top node (s = +1) and a bottom node (s = −1) | |
-| length | top number minus bottom number, mod k | |
-| k-gracious | numbers mod k on the m + 1 nodes, used as often as in 0..m; lengths used as often as in 1..m | |
-| weight w(u) | s(u) times the degree of u | a top leaf has weight +1 |
+**Corollary.** Every tree that is not A-cordial is obtained from one with fewer than n(A) nodes by repeatedly adding k leaves at one node. So a smallest tree that is not A-cordial has fewer than n(A) nodes: for
+each k, **Hovey's conjecture "all trees are k-cordial" is a finite check**, and so is "all trees are k-gracious".
 
-Sum of all lengths = Σ w(u)·x(u). The weights add up to 0.
+n(A) is effective in principle and not computed. For groups where small trees fail (for Z₂×Z₂, paths of 4 and 5 nodes, Pechenik and Wise 2012, quoted from memory) the corollary allows trees grown from them by
+leaf bunches to fail too; this argument says nothing about those.
 
-## Step 1: leaf bunches
+**Prior work, as far as looked (two web searches and two abstracts).** Hovey's conjecture is described as open ([Patrias and Pechenik 2020](https://arxiv.org/abs/2006.13764)); all trees are k-cordial for k ≤ 7
+is reported ([Driscoll, Krop, Nguyen](https://arxiv.org/abs/1604.02105); [k = 7](https://arxiv.org/abs/1909.12351)). [Müyesser and Pokrovskiy](https://arxiv.org/abs/2509.05280) use probabilistic methods for bounded-degree
+trees with a group of order equal to the tree, the opposite regime from fixed k, and mention Hovey. We have not found this theorem. Citation lists not checked.
 
-If a node v has k leaf neighbours, remove them. Label the smaller tree (by minimality). Give the k leaves the numbers 0, …, k−1 once each. Their lengths are ±(j − x(v)), each remainder once. So the tree is k-gracious.
+## Proof
 
-## Step 2: large trees with fewer than k leaves at every node
+### 0. Leaf bunches (gives the corollary)
+If a node v has k leaf neighbours, delete them and label the smaller tree. Give the k leaves each element of A once. Node counts rise by 1 each; edge values x(v) + a (or ±(a − x(v))) take each element once. Balance is kept,
+and for the difference rule {0..m} is {0..m−k} plus one of each remainder.
 
-n = m + 1 nodes, large. τ = the wanted counts (of node numbers, then of lengths), a vector in Z^{2k}. V(x) = the counts of a labelling x. We show V(x) = τ for some x.
+### 1. Setup
+n nodes, m = n − 1. Targets N (node counts) and M (edge counts), vectors indexed by A:
+* difference rule: N = counts of 0..m, M = counts of 1..m, mod k;
+* sum rule: M balanced with the value 0 used ⌊m/k⌋ times when n is not a multiple of k (and one less than the others when it is), and N = M plus one 0. Both are then balanced.
 
-**2a. Many separate small nodes.** There is a set I of at least n/(40k) nodes, all of one colour and one degree δ ∈ {1, 2}, whose closed neighbourhoods are disjoint.
-Let L be the number of leaves. If L ≥ n/8: take one leaf under each parent (at least L/(k−1) parents); half have one colour. If L < n/8: Σ over nodes of degree ≥ 3 of the degree is at most 3L, so at most 4L < n/2
-nodes are next to a node of degree other than 2; at least n − 2L ≥ 3n/4 nodes have degree 2, so at least n/4 have degree 2 and two neighbours of degree 2. Choose greedily at distance at least 3 (each choice rules
-out at most 5), then halve by colour.
+τ = (N, M) ∈ Z^{2k}; V(x) = the counts of a labelling x. To show: V(x) = τ for some x. Weight of a node: w(u) = deg u (sum rule), s(u)·deg u (difference rule; s = +1 top, −1 bottom). σ(C) = Σ_a C_a·a ∈ A.
 
-Let s be the colour of I, w* = sδ, R = the other nodes. Take x uniform in Z_k^n. Given x on R, V = V_R + Σ_{u∈I} v_u(x(u)), independent terms; v_u(y) is one node y and the δ lengths s(y − x(a)), a a neighbour of u.
+### 2a. Many separate small nodes
+There is a set I of at least n/(40k) nodes, of one colour and one degree δ ∈ {1, 2}, with disjoint closed neighbourhoods. Let L be the number of leaves. If L ≥ n/8, take one leaf under each parent (at least L/(k−1)
+parents) and keep one colour. If L < n/8: the degrees of the nodes of degree ≥ 3 add to at most 3L, so at most 4L < n/2 nodes are next to a node of degree other than 2; at least n − 2L ≥ 3n/4 nodes have degree 2;
+so at least n/4 have degree 2 with both neighbours of degree 2. Choose greedily at distance ≥ 3 (each choice rules out at most 5) and keep one colour.
 
-**2b. The lattice.** Call z = (x(a) : a next to u) the pattern of u. Let Λ ⊂ Z^{2k} be generated by v(y) − v(y') over all patterns z ∈ Z_k^δ. Its characters α (on node counts), β (on length counts), values in
-R/Z, are those with α(y) + Σ_i β(s(y − z_i)) independent of y for every z. Changing z₁ only shows that β(t+h) − β(t) does not depend on t, so β(e) = β₀ + μe with μ ∈ (1/k)Z/Z, and then α(y) = α₀ − w*μy.
-(Checked for k ≤ 9 by [check/lattice.py](check/lattice.py): Z^{2k}/Λ = Z² × Z_k.)
+Let s be the colour of I, w* the common weight (δ, or sδ), R the other nodes, q = |I|. Take x uniform in A^n. Given x on R,
+V = V_R + Σ_{u∈I} v_{z(u)}(x(u)),
+where z(u) ∈ A^δ lists the values next to u (the **pattern**), and v_z(y) records one node of value y and the δ edge values y + z_i (or s(y − z_i)). The terms are independent.
 
-**2c. The one condition.** τ − V_R − Σ v_u(0) lies in Λ exactly when every such character kills it. The α₀, β₀ parts do (totals agree). The μ part says, with S = m(m+1)/2,
+### 2b. The lattice
+Let Λ ⊂ Z^{2k} be generated by v_z(y) − v_z(y′), all z ∈ A^δ and y, y′. A character (α on node counts, β on edge counts, values in R/Z) kills Λ iff α(y) + Σ_i β(y + z_i) does not depend on y, for each z. (Difference rule:
+read β(s(y − z_i)); replace β(t) by β(st) and z_i by −z_i.) Changing z₁ only, β(t + h) − β(t) does not depend on t. So β = β₀ + μ with μ a character of A, and then α = α₀ − w*μ. Hence Λ has rank r = 2k − 2
+(free parameters α₀, β₀ and finitely many μ). ([check/lattice.py](check/lattice.py) confirms this for Z_k, k ≤ 9, difference rule.)
 
-  Σ_{u∈R} (w(u) − w*)·x(u) ≡ (1 − w*)·S   (mod k).
+### 2c. The one condition, always satisfiable
+τ − V_R − Σ_{u∈I} v_{z(u)}(0) ∈ Λ iff every such character kills it. Using Σ_edges μ(edge) = Σ_u w(u)·μ(x(u)) and matching totals, this reads
 
-**It can always be met.** Let d = gcd(k, all w(u) − w*). The left side takes exactly the values dZ_k, each with probability d/k. And d divides (1 − w*)S: all weights are ≡ w* mod d; a leaf has weight ±1, so
-w* ≡ ±1; the weights add to 0, so d divides n; then (1 − w*)S is 0 or 2S = m·n mod d. So the condition holds with probability at least 1/k.
+  **Σ_{u∈R} (w(u) − w*)·x(u) = σ(M) − w*·σ(N)  in A.**
 
-**2d. The rest is typical with high probability.**
-* Each of the k^δ patterns occurs at least |I|/(2k^δ) times among u ∈ I (the neighbourhoods are disjoint, so the patterns are independent and uniform; Chernoff).
-* |V_R + E[Σ v_u | x_R] − τ| ≤ C√n in each coordinate. E[Σ v_u | x_R] does not depend on x_R. The node numbers on R are independent, and so are the differences along the edges inside R (R spans a forest). So each
-  coordinate of V_R has variance at most n; Chebyshev with C² = 8k² makes the failure probability at most 1/(4k), plus rounding.
+The left side is a homomorphism of A^R onto the subgroup H generated by the (w(u) − w*)A, so it takes each value of H with probability 1/|H| ≥ 1/k. The right side lies in H:
+* sum rule, δ = 1: σ(M) − σ(N) = 0, because N = M plus one 0.
+* sum rule, δ = 2: a leaf is in R and has w − w* = −1, so H = A.
+* difference rule: here σ(M) = σ(N) = S = m(m+1)/2. Let d = gcd(k, all w(u) − w*), so H = dZ_k. All weights are ≡ w* mod d; a leaf has weight ±1, so w* ≡ ±1; the weights add to 0, so d divides n. Then (1 − w*)S is 0,
+  or 2S = mn, mod d.
 
-So with positive probability x_R satisfies 2c and both bullets.
+### 2d. The rest is typical
+(i) Each of the k^δ patterns occurs at least q/(2k^δ) times: neighbourhoods are disjoint, so patterns are independent and uniform (Chernoff; failure probability → 0).
+(ii) Each coordinate of V_R + E[Σ v | x_R] − τ is at most 3k√n in absolute value. E[Σ v | x_R] is the constant (q/k on nodes, qδ/k on edges). Node values on R are independent, and so are the values of the edges inside R
+(on a forest both rules give independent uniform edge values: peel leaves). So each coordinate of V_R has variance ≤ n; its mean plus the constant is within 2 of τ. Chebyshev: total failure probability ≤ 2k/(8k²) = 1/(4k).
 
-**2e. Local limit.** Fix such an x_R. Y = Σ_{u∈I} v_u(x(u)) is a sum of independent bounded integer vectors of at most k^δ kinds, each kind used a constant fraction of n times. The target τ − V_R lies in the coset
-Σ v_u(0) + Λ and within O(√n) of E Y. The only characters of modulus 1 for all kinds are those of 2b, and the covariance is at least cn on the complement of the two constant directions (the same computation over R
-forces a constant). By Fourier inversion (the lattice local limit theorem), P(Y = τ − V_R) is (1 + o(1)) times k·(2π)^{−(k−1)} (det Σ)^{−1/2} exp(−½ (t − EY)ᵀ Σ^{−1} (t − EY)) > 0, where t is the target and Σ, a
-(2k−2)-square matrix, is the covariance. So some labelling has V = τ. ∎
+So with probability at least 1/k − 1/(4k) − o(1) > 0, x_R satisfies 2c, (i) and (ii).
 
-## For the referee
-* 2a's counting; 2c's sign conventions (length = s(u)·(x(u) − x(a))); that 2e is uniform over all trees (finitely many kinds, fractions bounded below).
-* 2e is quoted as standard and not written out line by line. A reader should write it out.
-* It gives no piece for the large trees of step 2: it labels them directly. So it does not extend the lists of round 4; it replaces them for large trees.
+### 2e. Local limit, written out
+Fix such x_R. Choose a basis of Λ and let W_u be the coordinates in Z^r of v_{z(u)}(x(u)) − v_{z(u)}(0). The W_u are independent; W_u takes k equally likely values from a finite list depending only on z(u). Put h = the
+coordinates of τ − V_R − Σ v_{z(u)}(0) (in Λ by 2c). We need P(Σ W_u = h) > 0. All constants below depend only on k (there are finitely many δ, colours, patterns).
+
+Let φ_z(ξ) = E e^{2πiξ·W} for pattern z, ξ ∈ T^r, and n_z ≥ q/(2k^δ) the number of u with pattern z. Then
+
+  P(Σ W_u = h) = ∫_{T^r} f(ξ) e^{−2πiξ·h} dξ,  f = Π_z φ_z^{n_z}.
+
+**Only ξ = 0 has all |φ_z| = 1.** |φ_z(ξ)| = 1 means ξ·W is constant mod 1; it is 0 when y = 0, so ξ kills every generator of Λ, so ξ = 0 in T^r.
+
+**Decay.** Q(ξ) = Σ_z (1 − |φ_z(ξ)|²) is continuous on the torus, vanishes only at 0, and near 0 equals 4π² ξᵀ(Σ_z Γ_z)ξ + O(|ξ|³), Γ_z the covariance of W. Σ_z Γ_z is positive definite: ξᵀΓ_zξ = 0 for all z makes each
+ξ·W constant, hence ξ·(every generator) = 0 and ξ = 0. By compactness Q(ξ) ≥ c₁‖ξ‖² on [−½, ½]^r. Since |φ| ≤ exp(−(1 − |φ|²)/2), |f(ξ)| ≤ exp(−c₂ q‖ξ‖²).
+
+**Near 0.** For ‖ξ‖ ≤ ρ = (log q)/√q, with m₀ = Σ E W_u and Γ = Σ_u Cov W_u,
+log f(ξ) = 2πiξ·m₀ − 2π² ξᵀΓξ + O(q‖ξ‖³), and c₃q ≤ Γ ≤ c₄q (as quadratic forms). The error is at most (log q)³/√q → 0, so f(ξ) = g(ξ)(1 + O(q‖ξ‖³)), g(ξ) = exp(2πiξ·m₀ − 2π² ξᵀΓξ).
+
+**Adding up.** The part ‖ξ‖ > ρ is at most exp(−c₂ log²q) = o(q^{−r/2}). In the part ‖ξ‖ ≤ ρ replacing f by g costs at most ∫ exp(−c q‖ξ‖²)·O(q‖ξ‖³) dξ = O(q^{−r/2}·q^{−1/2}), and extending g to all of R^r costs
+o(q^{−r/2}). The Gaussian integral is exact:
+
+  P(Σ W_u = h) = (2π)^{−r/2} (det Γ)^{−1/2} exp(−½ (h − m₀)ᵀ Γ^{−1} (h − m₀)) + o(q^{−r/2}).
+
+**The main term is large enough.** h − m₀ is the coordinate vector of τ − V_R − E[Σ v | x_R], which by 2d(ii) is O(√n) = O(√q) (q ≥ n/(40k)). So the exponent is bounded, and the main term is at least c₅q^{−r/2}. Hence
+P > 0 once q is large. ∎
+
+## Numeric check
+[check/large.py](check/large.py): random trees and paths of 3,000 to 5,001 nodes, k = 3 and 5, both rules: random values on R meeting 2c, then changes on I only, reach the exact counts every time (fewer than 2,000 moves).
+
+## k-equitable trees (Cahit): looks harder
+Values 0..k−1, edges |x(a) − x(b)|, both balanced. Independent uniform values give the wrong edge mean; a Markov chain down the tree fixes that if there is a symmetric joint law on pairs with uniform ends and uniform
+difference (found numerically for k ≤ 40, with entries getting tiny). The only lattice condition is one parity, which looks satisfiable as in 2c. **The obstacle is 2d(ii):** edge values are no longer independent of the
+node above, so a node of very high degree shifts the counts by order n. So it looks possible for bounded degree, and needs a new idea for hubs. Not attempted further.
