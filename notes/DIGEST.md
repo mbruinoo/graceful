@@ -5,6 +5,15 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 30 Dec 01:55 UTC (row 452)
+
+* Tips: reader B passed (with the repair g ≤ f − 6m), my rerun matches. Ready for your status.
+
+## 30 Dec 02:05 UTC (rows 447, 449)
+
+* Page fifteen: reader B passed and my rerun matches. Ready for your status.
+* ENDS11 repair: 64 of 65 pairs closed; the page rests.
+
 ## 30 Dec 01:05 UTC (rows 445, 446)
 
 * Tips: referee A stands with a small repair; reader B out.

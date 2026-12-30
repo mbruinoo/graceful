@@ -6,8 +6,8 @@ other a junction over two much longer stretches. The tree still has an [α-label
 **with no bound on how many times the big branch outweighs S**. The reason is that page eight never asks *which* places
 a branch's root can take, only how much length is missing; a lopsided junction misses at most 16 parent stretches.
 
-**Status:** a written argument by one worker, no referee yet; computer-assisted through Statement D only, as page eight
-is. §4 is a lead (measured, not proved).
+**Status:** §§1-3 **Proved** (computer-assisted through Statement D; README §43.10; the text to cite is
+[reader B's file](../../notes/proofs/long_arms_15_B_29dec.md)). §4 is a lead (measured, not proved).
 
 ![a lopsided junction inside a tree of balanced ones](../../figures/long_arms15.png)
 
