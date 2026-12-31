@@ -22,6 +22,7 @@ structure RunState (S0 S : State) : Prop where
   avN : S.avN ⊆ S0.avN
   avL : S.avL ⊆ S0.avL
   cher : ∀ x ∈ S.avN, x ∉ S.cher
+  ρ : S.ρ ≤ S0.ρ
 
 /-- what the start gives; `β` is the share left at the end -/
 structure Base (S0 : State) (G0 : Finset ℤ) (β P : ℝ) : Prop where
@@ -42,7 +43,7 @@ structure Base (S0 : State) (G0 : Finset ℤ) (β P : ℝ) : Prop where
 variable {B} {S0 S : State} {G0 : Finset ℤ} {β P : ℝ}
 
 theorem runState_refl (b : Base S0 G0 β P) : RunState S0 S0 :=
-  ⟨rfl, rfl, rfl, rfl, fun x => by ring, Subset.refl _, Subset.refl _, b.cher⟩
+  ⟨rfl, rfl, rfl, rfl, fun x => by ring, Subset.refl _, Subset.refl _, b.cher, le_rfl⟩
 
 /-- a run state with at least `β` left satisfies the invariant of the tests -/
 theorem inv_of (b : Base S0 G0 β P) (R : RunState S0 S) (sβ : β ≤ S.s) : Inv S0 G0 S P := by
@@ -112,7 +113,8 @@ theorem runState_after (b : Base S0 G0 β P) (R : RunState S0 S) (C : Piece) [No
       A := fun x => ?_
       avN := (filter_subset _ _).trans R.avN
       avL := (filter_subset _ _).trans R.avL
-      cher := fun x hx hc => ?_ }
+      cher := fun x hx hc => ?_
+      ρ := (Nat.sub_le _ _).trans R.ρ }
   · show S.A x - C.size * h S.M S.w S.z x / S.n' = S0.A x - (S0.s - (S.s - C.size / S.n')) * h S0.M S0.w S0.z x
     rw [R.A, R.M, R.w, R.z, R.n']
     ring
