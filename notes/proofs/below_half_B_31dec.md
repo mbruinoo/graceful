@@ -75,6 +75,8 @@ After it is let go a row changes by at most 2Δ. A prefix is a union of at most 
 
 *Numbering.* Go through time; a step's own node takes the next number at its end, a light branch is placed whole, contact first, parents before children. Real numbers and times of all nodes are within Kρ of the planned ones.
 
+*Given-up contacts:* if some contact edges are given up, the counts (iii), (iv) are taken over the contacts that are kept; the proof is the same.
+
 **Consequence.** Let the contact edges not given up have planned slots and tags with equal laws of density ≤ 1. Then together they contribute at most Kρ to the last term of Lemma 1: moving slots by Kρ changes a count by at most the number of planned slots in a stretch of length Kρ, plus 2ρ.
 
 ## 4. Proof of Theorem 2
@@ -125,7 +127,7 @@ Given one share v′, its partners are at most three, monotone in v′, with wei
 ## 7. The plan
 
 Order: U, rich pieces, row.
-* Light branches at U and at rich pieces: solo boxes.
+* Light branches at U and at rich pieces: solo boxes, those at U from time |U| (here the row always gives steps after U, so the start at |U|−1 of section 4 is not needed).
 * Row, *main part*. Each low hub owns an interval of length c_a/C_low of [0,1], in order; high hubs the same with C_high. Pair box J = (a,b) gets the number x_J = (1−2θ)·min(C_low,C_high)·π(interval of a × interval of b), rate κ_J = 2x_J/Z_J. So Σ_b x_J = c_a(1−2θ)(1 ± Kω).
 * Row, *rest*: ℓ_a contacts of hub a, solo box from a to n; for a hub within the last X steps, instead the box of the last X steps, with both ends used as in a solo box.
 
@@ -204,7 +206,7 @@ Repairs, all written in above: (a) the comparison point's β was defined through
 
 **No step is machine-only**, there or here.
 
-**Referee C** ([a fresh read](../../tools/meet/referee/half_C.md), 31 Dec, after the above): Theorem 1 stands. One hole in Theorem 2 that everyone before had missed: when every component left by U is small (a star), the boxes at U held no step. Mended in section 4 in one line, C's wording, with C's smaller points in sections 1, 4 and 6; no bound changes. (Put in by the acting helm.)
+**Referee C** ([a fresh read](../../tools/meet/referee/half_C.md), 31 Dec, after the above): Theorem 1 stands. One hole in Theorem 2 that everyone before had missed: when every component left by U is small (a star), the boxes at U held no step. Mended in section 4 in one line, C's wording, with C's smaller points in sections 1, 4 and 6; no bound changes. (Put in by the acting helm; reader B agrees, and added C's point on given-up contacts in section 3, a clause in section 7, and a test of the star case.)
 
 **Answer to [referee A](../../tools/meet/referee/half_A.md)** (read after this page was written and pushed; A's verdict: stands, small repairs; A also finds no circle and no gap).
 
@@ -228,6 +230,7 @@ Repairs, all written in above: (a) the comparison point's β was defined through
 | Lemma 1 in whole numbers, 4,000 random trees, orders and ends | no failure |
 | the whole plan (cut nodes, a rich piece, local branches, mixed branch shapes, order, signs, fixed point by iteration) on 8 trees of 1,204 to 15,702 nodes, w = 1/10 | the iteration settles in 4 to 7 rounds; p, q ≥ 0, Σz = n; slot and tag laws agree to 10⁻¹¹ contacts out of up to 4,424 |
 | the same 8 trees numbered, simple rounding (not Lemma 5) | error 14 to 47, between 0.29√n and 0.52√n |
+| no step after U: stars and 200 random trees whose components without U are all small, boxes from time \|U\|−1 (referee C's case, added after C's report) | Σz = n, p, q ≥ 0, laws agree to 3·10⁻¹⁰; stars get error 0, the others (simple rounding) at most 21, or 1.51√n, the latter at n = 7 |
 | control: both halves of a pair box at one hub | laws differ by 669 contacts |
 | control: no even order, no signs (one tree) | the plan still exists at this size, but error 74 where the ordered row gave 35 |
 
