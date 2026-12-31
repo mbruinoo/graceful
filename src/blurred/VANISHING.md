@@ -1,10 +1,12 @@
 # A vanishing share of leaves: a start for every shape
 
+**Status: Theorem V is Proved (set by the helm, 31 Dec 2026). The proof to read is [`vanishing_B.md`](../../notes/proofs/vanishing_B.md)** (reader B; passed by [a fresh reader](../../notes/proofs/vanishing_fresh_31dec.md)). This page is the writer's earlier version 2: one of its steps is false as written (the low/high balance in §3), and it is kept as a record.
+
 31 Dec 2026 · [brief](../../notes/briefs/2026-12-31_vanishing_share.md) · builds on [PATHLIKE §1](PATHLIKE.md) and on [the leafy proof](../../notes/proofs/leafy_B_31dec.md) = **(B)** · program [`corner.py`](corner.py) · **version 2**, after [referee A](../../tools/meet/referee/vanishing_A.md) (version 1: Lemma 3 broke in the zone R₀; what changed: §7) · one writer, **version 2 unrefereed**, written as changes to (B), not as a clean page
 
 ## 0. What was found
 
-> **Theorem V (unrefereed).** *For each Δ there is c > 0 such that every large enough tree with n nodes, all degrees at most Δ and at least n^(1−c) leaves is [graceful](../../GLOSSARY.md#graceful-labelling).*
+> **Theorem V (Proved; see the status line above).** *For each Δ there is c > 0 such that every large enough tree with n nodes, all degrees at most Δ and at least n^(1−c) leaves is [graceful](../../GLOSSARY.md#graceful-labelling).*
 
 * **Why it matters.** Trees with a fixed share of leaves are done ((B), **Proved**). [PATHLIKE Theorem 4](PATHLIKE.md) (unrefereed) goes to n/(ln n)^c leaves, and to n^(1−c) if one short path has very many branch nodes. Here that condition goes.
 * **No loss is worse than a power of 1/λ** (§1), once two steps of (B) are replaced as in PATHLIKE 1.3 and 1.4. One gap there, and its mend: [report](../../tools/meet/referee/pathlike_A.md), item 1; passed by referee A. Theorem V uses the mend.
