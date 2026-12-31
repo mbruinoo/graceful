@@ -1747,3 +1747,9 @@ Two waiting leaves whose numbers can be chosen in two ways. In the first way the
 "Almost every tree has a property" means: list all trees on n labelled nodes; the share of them that has the property gets as close to 100% as you like when n grows. There can still be infinitely many trees without it. It is said about large trees only, and it is weaker than "every tree". In the picture: near the two ends of the number line, how often each pair of numbers gets an edge in the labelling plan for almost every tree.
 
 ![how often each pair of numbers gets an edge near the ends, and the share of leaves](figures/almost_law.png)
+
+## Offset of an edge
+
+How lopsided an edge sits on the number line: add its two numbers and compare with N, the largest number. The edge 5–9 in a tree with numbers 0 to 9 has offset |5 + 9 − 9| = 5; the edge 0–9 has offset 0. In a graceful tree with few leaves almost every edge must have a small offset.
+
+![the offsets of the edges of a graceful path of 10 nodes](figures/beyond.png)

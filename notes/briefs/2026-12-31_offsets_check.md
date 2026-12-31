@@ -1,0 +1,4 @@
+# Brief: referee, then reader, for the offset identity (31 Dec 2026)
+**Model:** Sonnet twice, fresh and separate: a short argument by hand along a known route. **Page:** [`BEYOND.md`](../../src/blurred/BEYOND.md), section 1 (Theorems 1, 2, corollary) and section 2 (Proposition 3).
+**Referee A:** redo every line; the corollary's constants (t against N, pairs with small offset near the ends, probability 7/8); Proposition 3: bookkeeping of the three kinds of edges, signs for all λ in (0, ½]; own program for the identity on trees with 9 nodes. One quick search: the identity Σ(2−deg)f(N−f) or "sum of squares of vertex labels, degree, graceful" (Rosa type parity and sum arguments; quadratic invariants of graceful labellings). Report `tools/meet/referee/offsets_A.md`.
+**Reader B, if it stands:** `notes/proofs/offsets_B_31dec.md`, clean, with own check, and one picture of a real tree. The deputy starts B without asking.

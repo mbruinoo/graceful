@@ -1,0 +1,31 @@
+identity: right for all 17746 graceful labellings of the trees with 2 to 8 nodes
+cone law, leaves 0.50, half-width 0.200: D = 2.11824, inner share 0.5591, errors 2.2e-16 -1.7e-16, smallest part 0.0360
+cone law, leaves 0.10, half-width 0.040: D = 2.00428, inner share 0.9039, errors -2.6e-16 1.4e-17, smallest part 0.0090
+cone law, leaves 0.01, half-width 0.004: D = 2.00004, inner share 0.9900, errors 4.9e-17 1.3e-16, smallest part 0.0010
+growth, inner nodes with 2 neighbours, half-width 0.1 : longest lengths without a gap [7, 7, 15, 7, 19, 7, 7, 15]  choices at the last tenth (mean) [1, 1, 1, 1, 2, 1, 1, 1]
+growth, inner nodes with 2 neighbours, half-width 0.3 : longest lengths without a gap [7, 7, 1500, 7, 1500, 7, 7, 1500]  choices at the last tenth (mean) [1, 1, 2, 1, 2, 1, 1, 2]
+growth, inner nodes with 3 neighbours, half-width 0.1 : longest lengths without a gap [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500]  choices at the last tenth (mean) [825, 823, 831, 838, 833, 826, 825, 826]
+growth, inner nodes with 3 neighbours, half-width 0.3 : longest lengths without a gap [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500]  choices at the last tenth (mean) [660, 652, 645, 652, 655, 641, 645, 636]
+growth, inner nodes with 4 neighbours, half-width 0.1 : longest lengths without a gap [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500]  choices at the last tenth (mean) [1162, 1152, 1169, 1157, 1157, 1155, 1156, 1142]
+growth, inner nodes with 4 neighbours, half-width 0.3 : longest lengths without a gap [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500]  choices at the last tenth (mean) [954, 949, 960, 958, 965, 967, 968, 954]
+front with 1 or 3 neighbours, noise 0 places 100 : [(100, ([50, 50], [49, 50], [25, 26])), (100, ([50, 50], [49, 50], [25, 26])), (100, ([50, 50], [49, 50], [25, 26]))]
+front with 1 or 3 neighbours, noise 0 places 400 : [(400, ([200, 200], [199, 200], [100, 101])), (400, ([200, 200], [199, 200], [100, 101])), (400, ([200, 200], [199, 200], [100, 101]))]
+front with 1 or 3 neighbours, noise 0 places 1200 : [(1200, ([600, 600], [599, 600], [300, 301])), (1200, ([600, 600], [599, 600], [300, 301])), (1200, ([600, 600], [599, 600], [300, 301]))]
+front with 1 or 3 neighbours, noise 1 places 100 : [(100, ([2, 49], [51, 50], [1, 1])), (100, ([52, 2], [51, 49], [1, 1])), (100, ([2, 49], [50, 51], [1, 1]))]
+front with 1 or 3 neighbours, noise 1 places 400 : [(400, ([2, 199], [201, 200], [1, 1])), (400, ([202, 2], [201, 199], [1, 1])), (400, ([2, 202], [199, 201], [1, 1]))]
+front with 1 or 3 neighbours, noise 1 places 1200 : [(1200, ([2, 602], [600, 601], [1, 1])), (1200, ([600, 2], [599, 601], [1, 1])), (1200, ([2, 598], [600, 600], [1, 1]))]
+front with 1 or 3 neighbours, noise 5 places 100 : [(100, ([51, 4], [52, 51], [1, 2])), (5, None), (100, ([2, 11], [51, 50], [1, 1]))]
+front with 1 or 3 neighbours, noise 5 places 400 : [(400, ([198, 4], [200, 203], [1, 2])), (5, None), (400, ([2, 11], [202, 202], [1, 1]))]
+front with 1 or 3 neighbours, noise 5 places 1200 : [(1200, ([488, 4], [604, 600], [1, 2])), (5, None), (1200, ([2, 11], [603, 603], [1, 1]))]
+zigzag path 10 sum of squared offsets 4 bound 45
+zigzag path 101 sum of squared offsets 50 bound 5050
+zigzag path 1000 sum of squared offsets 499 bound 499500
+inner nodes with 3 neighbours, half-width 0.05 : (places, oldest unfinished number / z, pieces, share of leaves) [(21, None), (21, None), (21, None), (21, None)]
+inner nodes with 3 neighbours, half-width 0.1 : (places, oldest unfinished number / z, pieces, share of leaves) [(6000, 0.43, 157, 0.5), (31, None), (6000, 0.43, 188, 0.5), (25, None)]
+inner nodes with 3 neighbours, half-width 0.15 : (places, oldest unfinished number / z, pieces, share of leaves) [(6000, 0.5, 1, 0.5), (6000, 0.422, 160, 0.5), (6000, 0.439, 161, 0.5), (6000, 0.418, 177, 0.5)]
+inner nodes with 4 neighbours, half-width 0.05 : (places, oldest unfinished number / z, pieces, share of leaves) [(243, None), (163, None), (107, None), (103, None)]
+inner nodes with 4 neighbours, half-width 0.1 : (places, oldest unfinished number / z, pieces, share of leaves) [(23, None), (23, None), (23, None), (23, None)]
+inner nodes with 4 neighbours, half-width 0.15 : (places, oldest unfinished number / z, pieces, share of leaves) [(23, None), (64, None), (25, None), (114, None)]
+inner nodes with 2 neighbours, half-width 0.05 : (places, oldest unfinished number / z, pieces, share of leaves) [(6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0)]
+inner nodes with 2 neighbours, half-width 0.1 : (places, oldest unfinished number / z, pieces, share of leaves) [(6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0)]
+inner nodes with 2 neighbours, half-width 0.15 : (places, oldest unfinished number / z, pieces, share of leaves) [(6000, 0.5, 2, 0.0), (6000, 0.5, 2, 0.0), (6000, 0.5, 1, 0.0), (6000, 0.5, 2, 0.0)]
