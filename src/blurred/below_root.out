@@ -1,0 +1,68 @@
+first width 27, degree 3, leaves on their own side
+  w 729: start after 515 rows, 104503 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1341 rows, 706657 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 2135 rows, 1285537 edges; a fan of this width has 265720
+first width 27, degree 3, leaves on the other side
+  w 729: start after 872 rows, 177389 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1658 rows, 750410 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 2460 rows, 1335122 edges; a fan of this width has 265720
+first width 27, degree 4, leaves on their own side
+  w 729: start after 905 rows, 184801 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1699 rows, 763627 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 2543 rows, 1378957 edges; a fan of this width has 265720
+first width 27, degree 4, leaves on the other side
+  w 729: start after 1004 rows, 193818 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1886 rows, 836850 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 2704 rows, 1433226 edges; a fan of this width has 265720
+first width 81, degree 5, leaves on their own side
+  w 729: start after 741 rows, 177349 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1487 rows, 721183 edges; a fan of this width has 265720
+  w 729: 9 pairs in one row 5.2 after 2301 rows, 1314589 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 3103 rows, 1899301 edges; a fan of this width has 265720
+first width 81, degree 5, leaves on the other side
+  w 729: start after 834 rows, 197530 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1676 rows, 811429 edges; a fan of this width has 265720
+  w 729: 9 pairs in one row 5.2 after 2449 rows, 1374946 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 3287 rows, 1985902 edges; a fan of this width has 265720
+first width 81, degree 6, leaves on their own side
+  w 729: start after 849 rows, 201973 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1647 rows, 783715 edges; a fan of this width has 265720
+  w 729: 9 pairs in one row 5.2 after 2353 rows, 1298389 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 3115 rows, 1853941 edges; a fan of this width has 265720
+first width 81, degree 6, leaves on the other side
+  w 729: start after 966 rows, 227990 edges; a fan of this width has 265720
+  w 729: 27 nodes in one row 5.1 after 1780 rows, 821504 edges; a fan of this width has 265720
+  w 729: 9 pairs in one row 5.2 after 2537 rows, 1373357 edges; a fan of this width has 265720
+  w 729: one row 5.3 with 54 more edges after 3279 rows, 1914329 edges; a fan of this width has 265720
+first width 27, degree 3, leaves on their own side
+  w 6561: start after 2419 rows, 3189631 edges; a fan of this width has 21523360
+  w 6561: 243 nodes in one row 5.1 after 3861 rows, 12650593 edges; a fan of this width has 21523360
+  w 6561: one row 5.3 with 486 more edges after 5275 rows, 21928333 edges; a fan of this width has 21523360
+first width 27, degree 3, leaves on the other side
+  w 19683: start after 4428 rows, 13332194 edges; a fan of this width has 193710244
+  w 19683: 729 nodes in one row 5.1 after 6398 rows, 52108433 edges; a fan of this width has 193710244
+  w 19683: one row 5.3 with 1458 more edges after 8224 rows, 88051049 edges; a fan of this width has 193710244
+right {'w': 729, 'first_width': 81, 'N': 72899981, 'm': 33, 'wide_after_rows': 512, 'wide_after_edges': 131584, 'fan_edges': 265720, 's': 472, 'height': 7471, 'longest_arc': 8.8, 'R': 92647, 'shares': (19, 25), 'least': 16, 'most_exchanges_in_a_zone': 11, 'in_a_row': 1, 'info': {'start: degree 3, leaves on its side': 4, 'start: degree 3, leaves on the other side': 4}} 81s
+right {'w': 729, 'first_width': 81, 'N': 72899984, 'm': 33, 'wide_after_rows': 618, 'wide_after_edges': 152810, 'fan_edges': 265720, 's': 232, 'height': 5339, 'longest_arc': 8.9, 'R': 94889, 'shares': (19, 25), 'least': 16, 'most_exchanges_in_a_zone': 12, 'in_a_row': 1, 'info': {'start: degree 3, leaves on the other side': 4, 'start: degree 3, leaves on its side': 4}} 92s
+right {'w': 729, 'first_width': 81, 'N': 72899984, 'm': 33, 'wide_after_rows': 610, 'wide_after_edges': 151514, 'fan_edges': 265720, 's': 27, 'height': 1937, 'longest_arc': 3.9, 'R': 98281, 'shares': (19, 25), 'least': 15, 'most_exchanges_in_a_zone': 11, 'in_a_row': 2, 'info': {'start: degree 3, leaves on the other side': 4, 'start: degree 3, leaves on its side': 4}} 81s
+{'right': 3}
+right {'w': 729, 'first_width': 81, 'N': 72899984, 'm': 32, 'wide_after_rows': 521, 'wide_after_edges': 132313, 'fan_edges': 265720, 's': 354, 'height': 5114, 'longest_arc': 8.1, 'R': 95039, 'shares': (19, 26), 'least': 17, 'most_exchanges_in_a_zone': 10, 'in_a_row': 1, 'info': {'start: degree 3, leaves on its side': 7, 'start: degree 3, leaves on the other side': 1}} 102s
+right {'w': 729, 'first_width': 81, 'N': 72899978, 'm': 31, 'wide_after_rows': 610, 'wide_after_edges': 151514, 'fan_edges': 265720, 's': 269, 'height': 5199, 'longest_arc': 6.6, 'R': 95017, 'shares': (20, 28), 'least': 19, 'most_exchanges_in_a_zone': 12, 'in_a_row': 1, 'info': {'start: degree 3, leaves on the other side': 4, 'start: degree 3, leaves on its side': 4}} 84s
+right {'w': 729, 'first_width': 81, 'N': 72899993, 'm': 29, 'wide_after_rows': 611, 'wide_after_edges': 155320, 'fan_edges': 265720, 's': 521, 'height': 7386, 'longest_arc': 9.4, 'R': 92829, 'shares': (19, 30), 'least': 19, 'most_exchanges_in_a_zone': 13, 'in_a_row': 2, 'info': {'start: degree 3, leaves on its side': 5, 'start: degree 3, leaves on the other side': 3}} 84s
+{'right': 3}
+right {'w': 729, 'first_width': 81, 'N': 72899974, 'm': 25, 'wide_after_rows': 513, 'wide_after_edges': 131017, 'fan_edges': 265720, 's': 433, 'height': 5593, 'longest_arc': 8.7, 'R': 94554, 'shares': (25, 34), 'least': 23, 'most_exchanges_in_a_zone': 10, 'in_a_row': 1, 'info': {'start: degree 3, leaves on its side': 8}} 78s
+right {'w': 729, 'first_width': 81, 'N': 72899974, 'm': 25, 'wide_after_rows': 513, 'wide_after_edges': 131665, 'fan_edges': 265720, 's': 433, 'height': 5561, 'longest_arc': 8.0, 'R': 94586, 'shares': (25, 34), 'least': 22, 'most_exchanges_in_a_zone': 8, 'in_a_row': 1, 'info': {'start: degree 3, leaves on its side': 8}} 82s
+right {'w': 729, 'first_width': 81, 'N': 72899972, 'm': 25, 'wide_after_rows': 517, 'wide_after_edges': 131341, 'fan_edges': 265720, 's': 675, 'height': 8083, 'longest_arc': 11.2, 'R': 92076, 'shares': (25, 32), 'least': 22, 'most_exchanges_in_a_zone': 11, 'in_a_row': 1, 'info': {'start: degree 3, leaves on its side': 8}} 87s
+{'right': 3}
+right {'w': 729, 'first_width': 81, 'N': 72899992, 'm': 31, 'wide_after_rows': 633, 'wide_after_edges': 156617, 'fan_edges': 265720, 's': 191, 'height': 3639, 'longest_arc': 7.3, 'R': 96554, 'shares': (19, 26), 'least': 17, 'most_exchanges_in_a_zone': 11, 'in_a_row': 1, 'info': {'start: degree 3, leaves on the other side': 8}} 81s
+right {'w': 729, 'first_width': 81, 'N': 72899989, 'm': 30, 'wide_after_rows': 601, 'wide_after_edges': 148841, 'fan_edges': 265720, 's': 28, 'height': 1889, 'longest_arc': 3.6, 'R': 98296, 'shares': (21, 28), 'least': 18, 'most_exchanges_in_a_zone': 10, 'in_a_row': 1, 'info': {'start: degree 3, leaves on the other side': 8}} 102s
+right {'w': 729, 'first_width': 81, 'N': 72899986, 'm': 31, 'wide_after_rows': 609, 'wide_after_edges': 152081, 'fan_edges': 265720, 's': 107, 'height': 3647, 'longest_arc': 4.9, 'R': 96540, 'shares': (21, 28), 'least': 17, 'most_exchanges_in_a_zone': 11, 'in_a_row': 1, 'info': {'start: degree 3, leaves on the other side': 8}} 81s
+{'right': 3}
+right {'w': 2187, 'first_width': 243, 'N': 196829984, 'm': 35, 'wide_after_rows': 1456, 'wide_after_edges': 1130318, 'fan_edges': 2391484, 's': 2055, 'height': 13205, 'longest_arc': 12.1, 'R': 77215, 'shares': (53, 71), 'least': 51, 'most_exchanges_in_a_zone': 18, 'in_a_row': 1, 'info': {'start: degree 3, leaves on the other side': 4, 'start: degree 3, leaves on its side': 1, 'start: degree 4, leaves on its side': 3}} 289s
+{'right': 1}
+right {'w': 2187, 'first_width': 243, 'N': 196829974, 'm': 52, 'wide_after_rows': 1591, 'wide_after_edges': 1204923, 'fan_edges': 2391484, 's': 1073, 'height': 9700, 'longest_arc': 10.8, 'R': 80821, 'shares': (37, 49), 'least': 34, 'most_exchanges_in_a_zone': 26, 'in_a_row': 1, 'info': {'start: degree 4, leaves on the other side': 5, 'start: degree 4, leaves on its side': 3}} 312s
+{'right': 1}
+right {'w': 2187, 'first_width': 243, 'N': 196829980, 'm': 65, 'wide_after_rows': 1705, 'wide_after_edges': 1291432, 'fan_edges': 2391484, 's': 467, 'height': 8864, 'longest_arc': 5.7, 'R': 81701, 'shares': (29, 38), 'least': 27, 'most_exchanges_in_a_zone': 27, 'in_a_row': 1, 'info': {'start: degree 5, leaves on its side': 5, 'start: degree 5, leaves on the other side': 3}} 316s
+{'right': 1}
+right {'w': 2187, 'first_width': 243, 'N': 196829963, 'm': 81, 'wide_after_rows': 1723, 'wide_after_edges': 1286563, 'fan_edges': 2391484, 's': 944, 'height': 11926, 'longest_arc': 7.2, 'R': 78627, 'shares': (22, 32), 'least': 20, 'most_exchanges_in_a_zone': 36, 'in_a_row': 1, 'info': {'start: degree 6, leaves on its side': 7, 'start: degree 6, leaves on the other side': 1}} 298s
+{'right': 1}
