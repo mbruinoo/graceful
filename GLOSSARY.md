@@ -1807,3 +1807,9 @@ A way to place the longest edges of a tree with few leaves: rows of 1, 2, 3, …
 The numbers are put in rows, by turns from the lower and the upper end, and every edge joins neighbouring rows. So a bare path is as long as the number of rows it passes. A [stretch](#stretch) here is a bare path between two nodes that are leaves or branch nodes. A spider with three legs has three stretches. In the picture, each colour is one stretch.
 
 ![a tree of 46 nodes with three stretches, built in rows, and its linear diagram](figures/weave.png)
+
+## Cluster (in a tree with few leaves)
+
+Leaves and branch nodes that are close together, with the short paths between them. Seen from far away a cluster looks like one node: the number of long paths leaving it plays the part of its degree. In the picture, the black nodes 42 and 14 with the edge between them are a cluster that four long paths leave.
+
+![a tree of 51 nodes with two branch nodes next to each other, built in rows, and its linear diagram](figures/weave_short.png)
