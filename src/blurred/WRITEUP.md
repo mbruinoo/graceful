@@ -119,6 +119,7 @@ that takes the lengths n−1, n−2, … one each (greedy), freeze it, then sear
 | 10,000 | 15% | 30 (28 s) | 10 after 70 s: 4 blocks off |
 | 10,000 | 30% | 10 (36 s, 75 s) | 3 (481 s, seed 3); seed 2 after 150 s: 4 blocks off |
 | 10,000 | 45% | **3** (233 s) | |
+| 10,000 | 60% / 75% | | 1 after 2400 s: 2 / 4 blocks off |
 
 What is left wrong without the hand-placed long end sits mostly in the top tenth of the lengths (19 of 38 at n = 1,000, C = 1; 14 of 32 at
 n = 10,000, C = 30). So for the search the long end is the obstacle, as the brief expected, and a simple greedy cure removes most of it. These are
