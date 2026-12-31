@@ -114,7 +114,8 @@ structure Placed (s0 : State) (N : ℕ) (o : (i : ℕ) → Out M Cs i) : Prop wh
 theorem unpack [Nonempty {x : ℤ // x ∈ X M}] (s0 : State) (s0M : s0.M = M) (p : ℕ → State) (N : ℕ)
     (path : Path (nextR M Cs Kc) (lawR M Cs) s0 p N) (r : ℕ → ℕ)
     (fl : ∀ i < N, (pin M (p i)).env.Floor (Cs i) P (r i)) :
-    ∃ o : (i : ℕ) → Out M Cs i, Placed M Cs s0 N o ∧ ∀ n ≤ N, (p n).M = M ∧
+    ∃ o : (i : ℕ) → Out M Cs i, Placed M Cs s0 N o ∧ (∀ i < N, p (i+1) = nextR M Cs Kc i (p i) (o i)) ∧
+      ∀ n ≤ N, (p n).M = M ∧
       (p n).avN ⊆ s0.avN ∧ (p n).avL ⊆ s0.avL ∧
       (∀ x ∈ s0.avN, x ∈ (p n).avN ↔ ∀ i < n, ∀ q, itemR M Cs o i q ≠ some (false, x)) ∧
       (∀ l ∈ s0.avL, l ∈ (p n).avL ↔ ∀ i < n, ∀ q, itemR M Cs o i q ≠ some (true, l)) := by
@@ -197,7 +198,7 @@ theorem unpack [Nonempty {x : ℤ // x ∈ X M}] (s0 : State) (s0M : s0.M = M) (
       · exact fun x hx => sL ((eL x).1 hx).1
       · rw [eN, iffN x hx, split, not_exists]
       · rw [eL, iffL l hl, split, not_exists]
-  refine ⟨o, ⟨fun i iN q el e => ?_, fun i iN i' iN' q q' el e e' => ?_⟩, inv⟩
+  refine ⟨o, ⟨fun i iN q el e => ?_, fun i iN i' iN' q q' el e e' => ?_⟩, fun i iN => (ho i iN).2, inv⟩
   · have h := (step i iN).2 q el e
     obtain ⟨_, sN, sL, _, _⟩ := inv i iN.le
     obtain ⟨b, x⟩ := el
