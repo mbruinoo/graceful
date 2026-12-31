@@ -9,6 +9,8 @@
 
 **Theorem 2 (fixed depth).** Let U be a non-empty set of nodes of a tree on n ≥ 2 nodes such that every component of the tree without U has a neighbour of U within D−1 steps of all its nodes. Then there is a numbering with error at most 2|U| + (K·D·log₂ n)^(e_D).
 
+**A statement about growth:** the bound is below n only for enormous n (even with K = 1 only from about 10^750 nodes on, at D = 2). At sizes a program can reach, [4√n](every_tree_B_31dec.md) and [about 1.77√n](tighter_B_31dec.md) are the bounds with content.
+
 Nothing is assumed about degrees. By hand; no step rests on a program. A graceful labelling is error 0; this page does not give one.
 
 *Why it matters.* The conjecture asks for error 0. For all trees the exponent of n was [6/13](exponent_down_B_31dec.md); here it is as close to 0 as we like.
