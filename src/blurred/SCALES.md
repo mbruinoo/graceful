@@ -2,6 +2,8 @@
 
 [Brief](../../notes/briefs/2026-12-31_scale_by_scale.md) · programs [`scales_law.py`](scales_law.py), [`scales_corner.py`](scales_corner.py), [`scales_paths.py`](scales_paths.py) ([output](scales.out)), [`scales.py`](../figs/scales.py) (picture)
 
+*Read by referee A ([report](../../tools/meet/referee/scales_A.md)): Proposition 1, the zigzag start and the rigidity stand; Lemma 2 and the seven-edge start needed small repairs, made below and marked (A). §4 was not looked at.*
+
 ## 0. What was found
 
 **The question "is there a law that takes the state at scale s to the same state at the next scale?" has the answer yes, for every share of leaves and with no table** (Proposition 1, by hand). The change that makes it possible: do not cut the tree into many small pieces. Take the nodes in an order in which every beginning is almost connected (Lemma 2, by hand). Then very few edges are left open at any time, the numbers and the places keep pace, and the leaves only have to correct a second-order effect.
@@ -31,12 +33,12 @@ Such a tree has at least n/(2C+2) leaves automatically. It contains, for example
 ## 1. The order
 
 **Lemma 2** (unrefereed)**.** *For all Δ, δ there is C′: let T be a tree on n nodes, degrees ≤ Δ, at least δn leaves, and P a path of m nodes in it, m ≤ δn/4. For m large enough the nodes can be ordered, those of P first, so that for all s ≥ C′m*
-* *(a) at most C′√s+Δm edges join the first s nodes to the others;*
+* *(a) at most C′(√s+m) edges join the first s nodes to the others;*
 * *(b) among any s^(3/4) consecutive nodes that end at position s, the share of leaves is at least δ/2.*
 
-*Proof.* Delete P; at most Δm components remain. Work from the outside in: S₀ is everything but P, and S_k has half the size of S_{k−1}, down to size about C′m. Cut each component of T[S_k] into connected pieces of at most Δ√|S_k| nodes, all but one per component with at least √|S_k| nodes. Give each piece the vector (its nodes, its leaves, its edges out of S_k), divided by Δ²√|S_k|. By Steinitz's lemma the pieces can be ordered so that each beginning has, in each coordinate, its fair share up to 3 units, that is up to O(√|S_k|). S_{k+1} is the first half, corrected inside one piece.
-*Number of pieces.* p_k ≤ √|S_k|+q_k, q_k the number of components of T[S_k]. Put the number of pieces of the level before into the vector too: then q_k ≤ ½p_{k−1}+O(1), plus at most Δm from P. As ½ < 1/√2, p_k = O(√|S_k|+Δm·2^(−k)) = O(√|S_k|), since |S_k| ≥ C′m.
-*Edges out.* A beginning of S_k (outside S_{k+1}) has at most p_k+Δ√|S_k| edges into the rest of S_k, and its share of the edges out of S_k. For the latter, b_k ≤ ½b_{k−1}+O(√|S_k|), so b_k = O(√|S_k|). The edges at P are at most Δm more; for s ≥ m² they do not matter, before that see §4.
+*Proof.* Delete P; at most Δm components remain. Work from the outside in: S₀ is everything but P, and S_k has half the size of S_{k−1}, down to size about C′m. Cut each component of T[S_k] into connected pieces of at most Δ√|S_k| nodes, all but one per component with at least √|S_k| nodes. Give each piece the vector (its nodes, its leaves, its edges out of S_k), divided by Δ²√|S_k|. By Steinitz's lemma the pieces can be ordered so that each beginning has, in each coordinate, its fair share up to a constant number of units (each coordinate scaled by its own largest value), that is up to O(√|S_k|). S_{k+1} is the first half, corrected inside one piece.
+*Number of pieces* (A). p_k ≤ √|S_k|+q_k, q_k the number of components of T[S_k]. Put the number of pieces of the level before into the vector too: then q_{k+1} ≤ ½p_k+O(√|S_k|). As ½ < 1/√2 and p₀ ≤ √n+Δm: p_k ≤ C(√|S_k|+Δm·2^(−k)).
+*Edges out* (A). The edges between pieces form a forest on the pieces, and the piece that is cut adds at most Δ²√|S_k|. So b_{k+1} ≤ ½b_k+p_k+O(√|S_k|), hence b_k ≤ C(√|S_k|+Δm(k+1)2^(−k)). For |S_{k+1}| < s ≤ |S_k| the open edges are at most (those at P)+b_k+p_k+Δ²√|S_k| ≤ C′(√s+m). For s ≥ m² this is O(√s); before that see §4.
 *Leaves.* The share in S_{k+1} differs from that in S_k by O(|S_k|^(−1/2)); these add up to O(m^(−1/2)). A window of s^(3/4) nodes has the share up to O(s^(1/2−3/4)). ∎
 
 *Why this matters.* In [`ALMOST_ALL`](../../notes/proofs/almost_all_B_31dec.md) and [`LEAFY.md`](LEAFY.md) the front had 4.5U open edges at scale U. That is what forced a leaf share of 1/3, then the extra stars, then the taper. Here it is √U.
@@ -55,9 +57,9 @@ Let ε < 1/10, λ a leaf share. At **every** place z put one edge:
 
 At h = 0 the left side is μ ≥ 1. At h = ¼ it is at most (1−λ)(1+5ε²)+0.7λ < 1. It is continuous and falls in h. The derivative in h at small h is about −2λ, so h = O(ε²/λ). r is then given; it is within O(h) of λ/(1−λ). ∎
 
-*(μ ≤ 1+5ε² for ε ≤ 1/10; ε² ≤ λ/100 is generous.)* Tried for nine pairs λ, ε outside this range: eight have an h, and there direct sums over 40,000 places give the shares of the proof; λ = 0.03 with ε = 0.1 has none.
+*(μ ≤ 1+5ε² for ε ≤ 1/10; ε² ≤ λ/100 is generous.)* Tried for nine pairs λ, ε, three of them in this range: eight have an h, and there direct sums over 40,000 places give the shares of the proof; λ = 0.03 with ε = 0.1 has none. (For λ = ε = 0.1 the last number printed, 0.1275 against 0.1317, is low because the sum stops at a last place.) *The tree fixes r, not λ:* r depends continuously on λ and is λ/(1−λ) up to a factor 1+O(ε²/λ), so for small ε the wanted r is hit by some λ (A).
 
-**What the state is.** At scale s: all places below s are used, none above except by open edges that were fixed in advance; numbers at distance t from an end are used with a share that depends on t/s only, 1 below (½−O(ε))s and 0 above (½+O(ε+h))s. That is the whole state. The law of the next stage [s, (1+κ)s) is the same picture enlarged.
+**What the state is.** At scale s: all places below s are used, none above except by open edges that were fixed in advance; numbers at distance t from an end are used with a share that depends on t/s only, 1 below (½−O(ε))s and 0 above (½+O(ε+h))s. To the state belong also the parents that still wait for a leaf, a known function of t/s (A). That is the whole state. The law of the next stage [s, (1+κ)s) is the same picture enlarged.
 
 **In the middle of the line** the width stops growing: from some place ε′N on, offsets z·ξ are replaced by offsets of constant width ε″N. For a constant width the numbers come out right with h = 0, and x, N−y may cross the middle (each length ℓ has its pairs {x, x+ℓ} with x+(x+ℓ)−N of the given law). The last stage then uses real lengths |x−y|, as in [the finish](../../notes/proofs/switches_B_31dec.md). The change from growing to constant width needs h between the two values; it was not written out.
 
@@ -69,9 +71,9 @@ At h = 0 the left side is μ ≥ 1. At h = ¼ it is at most (1−λ)(1+5ε²)+0.
 
 Several paths can: seven edges on the numbers 0, 1, 2 lead into three zigzags at the same time, which together have all numbers from 3 and all remaining places:
 
-> l0–h0, h0–l1, l1–h1, h1–l2, l2–h2, l3–h4, l0–h5 (l = low, h = high), then low 3i+r – high 3i+r – low 3i+3+r – …, r = 0, 1, 2.
+> l0–h0, h0–l1, l1–h1, h1–l2, l2–h2, l3–h4, l0–h5 (l = low, h = high), then copy 0: low 3 – high 3 – low 6 – …, and copies r = 1, 2, which begin **high**: high 3+r – low 3+r – high 6+r – … (A; the first version let all three begin low, which gives h4 and h5 three edges).
 
-But the pattern cannot be repeated inside its own three copies: all three are tied to old nodes, and then a copy would have to begin at a node with only one further edge, which is rigid. (The program finds none for L = 3 to 12, as the argument says.) How to get from 3 zigzags to very many is open. So for trees with leaves in plenty but long bare paths everywhere, **the start is missing**.
+But the pattern cannot be repeated inside its own three copies: the first node of each has one edge spent (copies 0 and 1 are tied to each other, copy 2 to an old node), and then a copy would have to begin at a node with only one further edge, which is rigid. (The program finds none for L = 3 to 12, as the argument says.) How to get from 3 zigzags to very many is open. So for trees with leaves in plenty but long bare paths everywhere, **the start is missing**.
 
 ## 4. The corner right behind the start
 
