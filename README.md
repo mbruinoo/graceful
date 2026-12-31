@@ -7305,6 +7305,13 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 ![a tree of 15 nodes cut into five pieces and its linear diagram, error 1](figures/tighter_B.png)
 
+**Every tree of diameter at most 6: a power of log n (Proved; 31 Dec 2026).** If no path has more than 6 edges, the nodes can be numbered with **the k-th shortest edge within 60,000·(log₂ n)⁴ + 2 of k**, whatever the numbers of children. More generally within 2|U| + 60,000·(log₂ n)⁴, if a set U of nodes can be taken out so that every component left has a neighbour of U within 2 steps of all its nodes. By hand.
+Nodes next to U are placed in groups, a group at one moment and one end, low and high in turn. The groups are chosen (order and sign lemmas of Steinitz, Grinberg–Sevastyanov and Bárány–Grinberg) so that their children, lined up, can be cut once into a part for the time before the group and a part for the time after it, with equal amounts at both ends of the line.
+The constant is large: below n only from about n = 2³⁷. The plan with small groups, on trees of 748,178 and 2,859,864 nodes, gave errors 36 and 54. *Classical:* diameter at most 5 is graceful (Hrnčiar and Haviar 2001); diameter 6 is open.
+[Proof](notes/proofs/uneven_B_31dec.md) (reader B), read afresh by a [further reader](notes/proofs/uneven_fresh_31dec.md), who adds a short proof of the choice lemma; [referee A](tools/meet/referee/uneven_A.md); first writer, with power 7, [`UNEVEN.md`](src/blurred/UNEVEN.md).
+
+![a real tree of diameter 6 numbered by the plan](figures/uneven.png)
+
 **Few kinds of nodes: an error that does not grow with the tree (Proved; 31 Dec 2026).** Sort the nodes of a rooted tree into T classes so that, for every class but the root's, all parents lie in one other class and have equally many children in it; a class may instead be a path, and any class may be left irregular at the price of 1 for each of its B edges upward. Then the nodes can be numbered with **the k-th shortest edge within 12T + B − 4 of k**: no n, no degrees, no depth. By hand, explicit.
 Every class runs at a steady beat, alternating between the two ends, and each beat fits into the one above it. A path of b nodes with b children each and b leaves at each child: at most 32 for every b (2 and 5 in the runs), where the method of the next but one result cannot go below order n^(1/3). [Proof](notes/proofs/layers_B_31dec.md) (reader B), [referee A](tools/meet/referee/layers_A.md), first writer [`LAYERS.md`](src/blurred/LAYERS.md).
 Classical, and stronger for its trees: equal child counts on each whole level give *graceful* (Bermond and Sotteau 1976).

@@ -11,7 +11,7 @@ Theorem 1 is Theorem 2 with U = one middle node: every component then hangs at i
 *Why it matters.* Diameter 6 is the first diameter for which it is open whether all trees are graceful (up to 5: Hrnčiar and Haviar 2001). The error bounds we had for these trees grow like a power of n: [n^(6/13)](exponent_down_B_31dec.md), or [√(number of non-leaves)](exact_split_B_31dec.md). The constant is large: the bound is below n only from about n = 2³⁷ on. It is a statement about growth.
 
 **Reader B's check:** passed. [`UNEVEN.md`](../../src/blurred/UNEVEN.md) is correct as a proof with the power 7, with [referee A](../../tools/meet/referee/uneven_A.md)'s repairs (section 8). The plan is its writer's: groups of hubs at one moment, exact balance between neighbouring groups, families, border kids.
-**New here: the power 4 in place of 7, explicit constants, and a shorter proof.** All hubs of a group sit at the same moment and the same end, so it does not matter *which* hub of the group a kid belongs to. Only the kids of the whole group have to be divided, class by class. So balance is needed for two quantities at a time and not for all 2·log n together, and the kids need no rounding lemma. Since this changes the argument, the page needs a fresh reader. No status is set here.
+**New here: the power 4 in place of 7, explicit constants, and a shorter proof.** All hubs of a group sit at the same moment and the same end, so it does not matter *which* hub of the group a kid belongs to. Only the kids of the whole group have to be divided, class by class. So balance is needed for two quantities at a time and not for all 2·log n together, and the kids need no rounding lemma. This changed the argument, so a [fresh reader](uneven_fresh_31dec.md) checked the page alone: it stands; the six repairs of wording are written in (section 8). No status is set here.
 
 ![](../../figures/uneven_B.png)
 
@@ -25,13 +25,28 @@ V₀ is the space of multiples of f₀, and V_k, k ≥ 1, the space of all αf_k
 
 *Low* nodes take 0, 1, 2, …, *high* nodes n−1, n−2, …. The *time* of a node is how many were placed before it. An edge away from U has a *child* end: hub, kid or leaf. Its *tag* is the child's time, its *slot* is n−1−length. "x ± e" is a number within e of x, "x + [a, b]" one between x+a and x+b.
 
-* **Counting** ([layers_B](layers_B_31dec.md), section 0, no edges in its set G). Error ≤ 1 + #(edges given up) + max_x |#slots<x − #tags<x| over the other edges. It does not matter which end is placed first.
-* **Filling** ([below_half_B](below_half_B_31dec.md), Lemma 2). Steps 1..S; *boxes*, non-empty stretches of consecutive steps, with weights w_J ≥ 0. There are z_i ≥ 1 with z_i = 1 + z_i·Σ_{J∋i} w_J/Z_J, Z_J = Σ_{i∈J} z_i. So if step i lasts z_i and each box is used up evenly over its length, step i holds one node of its own and z_i − 1 from the boxes; Σz = S + Σw.
-* **Order, signs** (there, Lemmas 3, 4), for **any norm** on R^D. Vectors of norm ≤ 1 with sum 0 can be ordered with all partial sums of norm ≤ D. Vectors of norm ≤ 1 in a given order can be given signs with all partial sums of norm ≤ 2D.
- *The proofs there use the norm only as follows.* Order: the first k vectors have coefficients 0 ≤ α ≤ 1 with Σα = k−D, Σαv = 0; so their sum is Σ(1−α)v, of norm ≤ Σ(1−α) = D. Signs: at every moment the final signs differ, by less than 2 each, in at most D places from coefficients with sum 0.
-* **Choice per item** ([even_branches_B](even_branches_B_31dec.md), section 3; as used in [exact_split_B](exact_split_B_31dec.md), section 3). Each leaf has options (unit cell of time, end) with given chances. One option per leaf can be chosen so that the number of leaves, of low leaves, of high leaves before any time, and of leaf edges with planned slot below any x, are within ρ = 8(λ+1)(λ+2) of the expected ones (+1 for places inside a cell).
+The five tools, each with its proof:
+
+**Counting.** *Let g edges be given up, and for every x let the numbers of slots below x and of tags below x, over the other edges, differ by at most Δ. Then the error is at most 1 + g + Δ.* It does not matter which end of an edge is placed first. (Longer version: [layers_B](layers_B_31dec.md), section 0.)
+*Proof.* The other edges have different children, none of them the first node placed. Give the g edges the remaining times as tags. Now the tags are 1, …, n−1, so for whole x from 1 to n exactly x−1 tags, and x−1 ± (g+Δ) slots, are below x. So the j-th smallest slot is j ± (g+Δ). The k-th shortest edge has the (n−k)-th smallest slot, so its length is n−1−(n−k) ± (g+Δ) = k−1 ± (g+Δ). ∎
+
+**Filling.** *Steps 1..S; boxes, non-empty stretches J of consecutive steps, with weights w_J ≥ 0. There are z_i ≥ 1 with z_i = 1 + z_i·Σ_{J∋i} w_J/Z_J, where Z_J = Σ_{i∈J} z_i.* So if step i lasts z_i and each box is used up evenly over its length, step i holds one node of its own and z_i − 1 from the boxes; Σz = S + Σw. (From [below_half_B](below_half_B_31dec.md), Lemma 2.)
+*Proof.* On z_i > 0 the function Σz_i − Σlog z_i − Σw_J log Z_J is continuous and tends to infinity when some z_i tends to 0 or to infinity. So it has a minimum; there 1 − 1/z_i − Σ_{J∋i} w_J/Z_J = 0. Multiply by z_i. ∎
+
+**Order,** for any norm on R^D. *Vectors v of norm ≤ 1 with sum 0 can be ordered with all partial sums of norm ≤ D.* (Steinitz; Grinberg and Sevastyanov.)
+*Proof.* Let there be N > D vectors. We find sets V_N ⊃ V_{N−1} ⊃ … ⊃ V_D, V_k of k vectors, with coefficients 0 ≤ α ≤ 1 on V_k, Σα = k−D, Σαv = 0. Start: all α = (N−D)/N. From V_k, k > D: scale α to sum k−1−D and go to a corner of the set of all such α. There at most D+1 of them are not 0 or 1. If none were 0, at least k−D−1 would be 1 and the others positive, and the sum too large. So one is 0; leave out its vector. Order so that V_k are the first k. Their sum is Σ(1−α)v, of norm ≤ Σ(1−α) = D. For k < D there are fewer than D terms. ∎
+
+**Signs,** for any norm on R^D. *Vectors of norm ≤ 1 in a given order can be given signs with all partial sums of norm ≤ 2D.* (Bárány and Grinberg.)
+*Proof.* Take the vectors in one after the other, each with coefficient 0 at first. Keep all coefficients in [−1, 1] and Σ(coefficient)·v = 0. When more than D coefficients are not ±1, those vectors have a linear relation: move along it until one more becomes ±1; that one is then fixed for good. The final signs differ from the coefficients of any moment in at most D places, by at most 2 each. ∎
+
+**Choice per item.** *Each leaf has options (unit cell of time, end) with given chances; all times and slots lie in [0, n′], n′ < n. One option per leaf can be chosen so that before any cell border the numbers of all leaves, of low leaves and of high leaves, and the number of leaf edges with planned slot below any cell border, are within ρ = 8(λ+1)(λ+2) of the expected ones.* (Method of Beck and Fiala.)
+*Proof.* Let q be the number of binary digits of n, q ≤ λ+1. Cut [0, 2^q) into halves, quarters, … down to unit cells; do this for the times of low leaves, for the times of high leaves, and for the slots. A cell of time and an end fix the slot up to ½; use one representative. So an option lies in at most 2(q+1) ≤ 2(λ+2) of these intervals.
+Start with x = the chances. Call an option open while 0 < x < 1. Keep exact: the sum 1 of each leaf, and the expected number in each interval that has more than 4(λ+2) open options. Let f > 0 options be open. A leaf with an open one has two: at most f/2 leaves. The intervals kept are fewer than 2(λ+2)·f/(4(λ+2)) = f/2. So there are fewer conditions than unknowns, and we can move along a line until one more option is closed. At the end every leaf has one option.
+An interval no longer kept changes by at most 4(λ+2) from then on. A first part [0, x) is made of at most q ≤ λ+1 intervals. So low leaves, high leaves and slots are within 4(λ+1)(λ+2), all leaves within twice that. ∎
+Inside a cell the planned amounts change by at most 1, and slots move by at most ½; the constants below include this.
 
 **Shared stretch, lone stretch** ([exact_split_B](exact_split_B_31dec.md), section 1). Suppose at time y half of y is used at each end. A low node at time p and a high one at q (either order) each spread the same amount evenly over the times between, at the end opposite to their own: slots and tags have the same law, and both ends are used equally. A node at p that spreads its amount evenly over [p, end], half to each end: the same.
+*Proof.* Shared, p < q: the leaf placed at y has slot (p+y)/2 if it hangs at the low node, (q+y)/2 if at the high one. These fill [p, (p+q)/2] and [(p+q)/2, q], each with twice the density of one node's leaves: the density of all tags. Same for q < p. Lone, over [p, e] with e the end of time: at the other end slots (p+y)/2, from p to (p+e)/2; at its own end lengths (y−p)/2, so slots from (p+e)/2 to e. ∎
 
 ## 2. Families and groups of hubs
 
@@ -118,7 +133,7 @@ Fix a family (or W) and a class k ≥ 1. The planned number of kids at one end b
 So 2F·Z_r/Z_S = r + [−15.5, 9.5] (as 1+w ≥ 2). This is the planned number of kids of both ends in the stretch up to T; half of it, for one end, is r/2 + [−8, 5]. The kids of its own end before it are r/2 + [−8, 6.5]. The difference is at most 14.5; one more for the inexact cut at the start, one for counting the kid itself. Border kids: at most 1. So 17 suffices here.
 *Leaves.* At a border Z_r the leaf amount is Z_r − r, planned is 2Fw·Z_r/Z_S; the difference is (S − 2F)·Z_r/Z_S + 2F·Z_r/Z_S − r, between −16.5 and 12.5; between borders both are linear in time. The two ends have equal amounts: half of it, below 10.
 
-*Stretch B, and W.* F kids in all, w = w_B, or the true mean for W. Each end has ⌊F/2⌋ or one more. The odd kid moves the mean of the paired kids so little that j ≤ F/2 kids change by at most m/2; the inexact cut costs at most m. So starts are at jw ± 3m, and the lengths of the two lines differ by less than m + m + 2m = 4m. As before:
+*Stretch B, and W.* F kids in all, w = w_B, or the true mean for W. Each end has ⌊F/2⌋ or one more. The odd kid moves the mean of the paired kids so little that j ≤ F/2 kids change by at most m/2; the inexact cut costs at most m. So starts are at jw ± 3m (1.5m from the order, m/2 from the odd kid, m from the cut, which also covers the change of the mean that the cut causes, at most m/2 on the low line), and the lengths of the two lines differ by less than m + m + 2m = 4m. As before:
  kids of the own end before it: u_r/w + [−5, 5]; r = 2u_r/w + [−9, 12]; S = F + [0, 2]; Z_S = F(1+w) + [0, 2].
 Lone boxes have weight 1 and all lie at u within the last 4m: Z_r − r = 2u_r ± 8m, so Z_r = r(1+w) + w·[−20, 17], and F·Z_r/Z_S = r + [−21, 17]. Half: r/2 + [−10.5, 8.5], against r/2 + [−11, 9.5] kids before it. Difference at most 20, and 2 as above: 22. Leaves: the difference is between −21 and 19; half of it is below 11.
 (F may be as small as 1 here; nothing was assumed about it.)
@@ -129,7 +144,7 @@ For class 0 both hold with 1 in place of 22.
 **Kid edges.** *Planned slots and planned tags of the kid edges of one family (or W) and one class: below any x their numbers differ by at most 137.*
 *The even model.* Let kids lie exactly evenly, as planned. In stretch b < B, those from G_b have slots (τ_b + t)/2, from τ_b to the middle of the stretch; those from G_{b+1} have (τ_{b+1} + t)/2, from the middle to τ_{b+1}; both are x_b(f_k) in number. Together: even over the stretch with density 2x_b(f_k)/length. That is the law of the tags. In stretch B, and for W, it is a lone stretch from τ_B, or from 0. Again the law of the tags.
 *The real times.* Take one end, and the kids whose hub is at the other end, in the order of the line. The hub's time σ_r and T_r do not fall along the line, so neither does the slot (σ_r + T_r)/2. In the model the slot at time t is g(t) = (σ(t)+t)/2, also not falling, and kid r lies where pl(t) is between r−1 and r. By (a), slot r lies between the model's slots of the kids r−23 and r+23. So each prefix count of slots differs from the model by at most 23.
-The low half in stretch B is at the same end as its hub, with slot n′ − |T − τ_B|/2, falling in T: again 23, and up to 22 more for kids of this half that ended before τ_B. In all 23 (high line) + 23 + 45 (low line) for slots, and 2·23 for tags: 137. For W less. ∎
+The low half in stretch B is at the same end as its hub, with slot n′ − |T − τ_B|/2, falling in T: again 23. (This half starts exactly at Λ_B, so all its kids lie in stretch B.) In all 23 (high line) + 23 + 23 (low line) for slots, and 2·23 for tags: 115. For W less. We keep the 137 of the first version, so that no later number changes. ∎
 
 ## 6. The count
 
@@ -146,7 +161,7 @@ Slots below x ≤ n′/2: the high hubs with y < 2x: p_B·x/n′ ± 1.25M. Below
 
   the low numbers used are s₀ + y/2 ± δ, the high ones y/2 ± δ, δ := R(M+2D) + 34(R+1)(c+1) + ρ + 2.
 
-(Planned amounts at each end are y/2: in every stretch both ends are planned alike.) So
+(Planned amounts at each end are y/2: in every stretch both ends are planned alike.) Nodes of the same planned time y, such as the other hubs of a group, may already be placed; the bounds hold for "≤ y" as well as for "< y", since the planned amounts are continuous in y. So
 * real tag = planned tag + s₀ ± 2δ;
 * real slot = planned slot + [−2δ−1, s₀+2δ+1]. For ends low and high: slot = low number + number from the top. For two low or two high: length = |difference|, and it moves by at most 2δ. If the parent is in U or W its number is between 0 and s₀ where 0 was planned.
 
@@ -156,7 +171,7 @@ Slots below x ≤ n′/2: the high hubs with y < 2x: p_B·x/n′ ± 1.25M. Below
 
   **error ≤ 2|U| + 2|W| + Δ + 8δ + 2 ≤ 2|U| + (18.7R + 32)M + 16RD + 409(R+1)(c+1) + 10ρ + 22.** (7)
 
-**Numbers.** If λ ≤ 36 the theorem says nothing, as 60,000λ⁴ ≥ 2^λ = n. Let λ > 36. Then R ≤ λ, c ≤ λ+1 ≤ 1.028λ, D ≤ 5.23λ, L ≤ 16.67λ·ln n ≤ 11.56λ², M ≤ 2,902λ³ + 1, and 18.7R + 32 ≤ 19.6λ. The main term is at most 56,900λ⁴, all others together are below 100λ⁴. ∎
+**Numbers.** If λ ≤ 36 the theorem says nothing, as 60,000λ⁴ ≥ 2^λ = n. Let λ > 36. Then R ≤ λ, c ≤ λ+1 ≤ 1.028λ, D ≤ 5.23λ, L ≤ 16.67λ·ln n ≤ 11.56λ², M ≤ 2,903λ³ + 1, and 18.7R + 32 ≤ 19.6λ. The main term is at most 56,900λ⁴, all others together are below 100λ⁴. ∎
 
 *(If a family does not exist because there are fewer than 16M hubs, all hubs are in W and the proof is the same.)*
 
@@ -172,9 +187,10 @@ Slots below x ≤ n′/2: the high hubs with y < 2x: p_B·x/n′ ± 1.25M. Below
 |---|---|
 | 1. Powers in M | Right as printed (D² + D, L of order log³, d for the operator bound). Here: general norms save the d; whole-number coordinates that survive a drop of the rank save one factor in L; balance class by class makes D linear |
 | 2. Statement (5) there | Right, given A's order of constants (M's after ρ's). Here replaced by Lemma 3, constants 22 and 23, no ρ |
-| 3. "Neither do their slots" | A is right that a kid drafted in stretch B and placed earlier, or the change of formula at G_B, is not covered as printed. Here: lines cut at the front part of G_B, the 45 in section 5 |
+| 3. "Neither do their slots" | A is right that a kid drafted in stretch B and placed earlier, or the change of formula at G_B, is not covered as printed. Here: the low line is cut at the front part of G_B, which starts exactly at Λ_B (section 5) |
 | 4. Stretch B, W, few kids | Fine; Lemma 3 assumes nothing about F there |
 | 5. U with several contacts | Fine; the exact number is \|U\|−1 |
+| Fresh reader's six repairs | All in: proofs of the tools (section 1), equal times (section 6), the low half in stretch B (section 5), 2,903, the 3m in Lemma 3. The proof of the choice lemma is the fresh reader's |
 | A's simplification (no shift by 2^k) | Right, and used: only the end opposite to G_b has a border kid at τ_b. Proved in section 4 |
 
 ## 9. Own check
