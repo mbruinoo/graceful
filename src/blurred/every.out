@@ -1,0 +1,40 @@
+n=   1000 path         h= 11 |S|=  83 pieces=     84 drift=   2.0  largest |e|=   73 =  2.31 sqrt n   bound 491
+n=   1000 star         h= 11 |S|=   1 pieces=    999 drift=   0.0  largest |e|=    0 =  0.00 sqrt n   bound 245
+n=   1000 spider2      h= 11 |S|=   1 pieces=    500 drift=   0.5  largest |e|=    1 =  0.03 sqrt n   bound 245
+n=   1000 binary       h= 11 |S|=  66 pieces=    133 drift=   2.6  largest |e|=   26 =  0.82 sqrt n   bound 440
+n=   1000 attach       h= 11 |S|=  55 pieces=    210 drift=   3.5  largest |e|=   47 =  1.49 sqrt n   bound 407
+n=   1000 preferential h= 11 |S|=  37 pieces=    408 drift=   4.3  largest |e|=   29 =  0.92 sqrt n   bound 353
+n=   1000 uniform      h= 11 |S|=  69 pieces=    178 drift=   3.7  largest |e|=   61 =  1.93 sqrt n   bound 449
+n=   1000 starstars    h= 11 |S|=  31 pieces=    969 drift=   0.0  largest |e|=   15 =  0.47 sqrt n   bound 335
+n=   1000 hubpath      h= 11 |S|=  31 pieces=    485 drift=   0.5  largest |e|=   29 =  0.92 sqrt n   bound 335
+n=   1000 bigmixed     h= 11 |S|=  37 pieces=    213 drift=   3.5  largest |e|=   33 =  1.04 sqrt n   bound 353
+n=  10000 path         h= 34 |S|= 285 pieces=    286 drift=   2.5  largest |e|=  293 =  2.93 sqrt n   bound 1603
+n=  10000 star         h= 34 |S|=   1 pieces=   9999 drift=   0.0  largest |e|=    0 =  0.00 sqrt n   bound 751
+n=  10000 spider2      h= 34 |S|=   1 pieces=   5000 drift=   0.5  largest |e|=    1 =  0.01 sqrt n   bound 751
+n=  10000 binary       h= 34 |S|= 159 pieces=    319 drift=  11.0  largest |e|=   96 =  0.96 sqrt n   bound 1225
+n=  10000 attach       h= 34 |S|= 186 pieces=    979 drift=  11.6  largest |e|=  185 =  1.85 sqrt n   bound 1306
+n=  10000 preferential h= 34 |S|= 129 pieces=   2542 drift=  12.9  largest |e|=  119 =  1.19 sqrt n   bound 1135
+n=  10000 uniform      h= 34 |S|= 231 pieces=    639 drift=  10.0  largest |e|=  224 =  2.24 sqrt n   bound 1441
+n=  10000 starstars    h= 34 |S|= 100 pieces=   9900 drift=   0.0  largest |e|=   50 =  0.50 sqrt n   bound 1048
+n=  10000 hubpath      h= 34 |S|= 100 pieces=   4950 drift=   0.0  largest |e|=   99 =  0.99 sqrt n   bound 1048
+n=  10000 bigmixed     h= 34 |S|=  29 pieces=   1096 drift=  10.1  largest |e|=   38 =  0.38 sqrt n   bound 835
+n= 100000 path         h=106 |S|= 934 pieces=    935 drift=  11.0  largest |e|=  977 =  3.09 sqrt n   bound 5134
+n= 100000 star         h=106 |S|=   1 pieces=  99999 drift=   0.0  largest |e|=    0 =  0.00 sqrt n   bound 2335
+n= 100000 spider2      h=106 |S|=   1 pieces=  50000 drift=   0.5  largest |e|=    1 =  0.00 sqrt n   bound 2335
+n= 100000 binary       h=106 |S|= 787 pieces=   1575 drift=  26.6  largest |e|=  797 =  2.52 sqrt n   bound 4693
+n= 100000 attach       h=106 |S|= 616 pieces=   3848 drift=  32.3  largest |e|=  640 =  2.02 sqrt n   bound 4180
+n= 100000 preferential h=106 |S|= 380 pieces=  14951 drift=  40.0  largest |e|=  370 =  1.17 sqrt n   bound 3472
+n= 100000 uniform      h=106 |S|= 770 pieces=   2267 drift=  31.8  largest |e|=  788 =  2.49 sqrt n   bound 4642
+n= 100000 starstars    h=106 |S|= 316 pieces=  99684 drift=   0.0  largest |e|=  158 =  0.50 sqrt n   bound 3280
+n= 100000 hubpath      h=106 |S|= 316 pieces=  49842 drift=   0.0  largest |e|=  315 =  1.00 sqrt n   bound 3280
+n= 100000 bigmixed     h=106 |S|=   1 pieces=  10000 drift=  24.2  largest |e|=   35 =  0.11 sqrt n   bound 2335
+n=1000000 path         h=334 |S|=2985 pieces=   2986 drift=  77.5  largest |e|= 3142 =  3.14 sqrt n   bound 16303
+n=1000000 star         h=334 |S|=   1 pieces= 999999 drift=   0.0  largest |e|=    0 =  0.00 sqrt n   bound 7351
+n=1000000 spider2      h=334 |S|=   1 pieces= 500000 drift=   0.5  largest |e|=    1 =  0.00 sqrt n   bound 7351
+n=1000000 binary       h=334 |S|=1957 pieces=   3915 drift=  98.0  largest |e|= 2034 =  2.03 sqrt n   bound 13219
+n=1000000 attach       h=334 |S|=1945 pieces=  14621 drift=  92.8  largest |e|= 2071 =  2.07 sqrt n   bound 13183
+n=1000000 preferential h=334 |S|=1250 pieces=  88747 drift= 120.9  largest |e|= 1302 =  1.30 sqrt n   bound 11098
+n=1000000 uniform      h=334 |S|=2496 pieces=   7298 drift=  91.5  largest |e|= 2635 =  2.63 sqrt n   bound 14836
+n=1000000 starstars    h=334 |S|=1000 pieces= 999000 drift=   0.0  largest |e|=  500 =  0.50 sqrt n   bound 10348
+n=1000000 hubpath      h=334 |S|=1000 pieces= 499500 drift=   0.0  largest |e|=  999 =  1.00 sqrt n   bound 10348
+n=1000000 bigmixed     h=334 |S|=   1 pieces= 100000 drift=  29.5  largest |e|=   41 =  0.04 sqrt n   bound 7351

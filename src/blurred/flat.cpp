@@ -9,6 +9,8 @@ int main(int argc,char**argv){
   vector<int>par(n,-1);
   if(sh=="binary")for(int i=1;i<n;i++)par[i]=(i-1)/2;
   else if(sh=="spider2")for(int i=1;i<n;i++)par[i]=(i%2==1)?0:i-1;
+  else if(sh=="mixspider"){int i=1;while(i<n){int L=1+R(6);int p=0;while(L--&&i<n){par[i]=p;p=i;i++;}}}
+  else if(sh=="bignode"){int d=n/10;for(int i=1;i<n;i++)par[i]=i<=d?0:1+R(i-1);}
   else if(sh=="subbin"){int m=n/3;for(int i=1;i<m;i++)par[i]=(i-1)/2;for(int i=m;i<n;i++)par[i]=i-m;}
   else if(sh=="hairy8"){int i=1,c=0;while(i<n){int hub=c;for(int l=0;l<6&&i+1<n;l++){par[i]=hub;par[i+1]=i;i+=2;}if(i<n){par[i]=hub;c=i;i++;}}}
   else {int D=stoi(sh.substr(sh.find_first_of("0123456789")));vector<int>deg(n),op={0};for(int i=1;i<n;i++){int k=R(op.size()),p=op[k];par[i]=p;deg[p]++;deg[i]=1;
@@ -28,12 +30,12 @@ int main(int argc,char**argv){
   while(cost>0){
     if((++it&8191)==0){double s=chrono::duration<double>(chrono::steady_clock::now()-t0).count();if(s>T)break;}
     int u=R(n);int D=1<<R(14);int y=x[u]+(1+R(D))*((g()&1)?1:-1);
-    if(y<0||y>=n)continue;int w=at[y];if(col[w]!=col[u])continue;
+    if(y<0||y>=n)continue;int w=at[y];static bool any=getenv("ANY");if(!any&&col[w]!=col[u])continue;if(w==u)continue;
     // length changes: each old length a -> b changes e(t) by +1 on [a,b) or -1 on [b,a)
     ev.clear();long long span=0;
     auto add=[&](int a,int b){if(a<b){ev.push_back({a,1});ev.push_back({b,-1});}else if(b<a){ev.push_back({b,-1});ev.push_back({a,1});}};
-    for(int v:nb[u])add(abs(x[u]-x[v]),abs(y-x[v]));
-    for(int v:nb[w])add(abs(x[w]-x[v]),abs(x[u]-x[v]));
+    for(int v:nb[u])if(v!=w)add(abs(x[u]-x[v]),abs(y-x[v]));
+    for(int v:nb[w])if(v!=u)add(abs(x[w]-x[v]),abs(x[u]-x[v]));
     sort(ev.begin(),ev.end());
     double d=0;int cur=0;
     for(size_t k=0;k+1<ev.size();k++){cur+=ev[k].second;if(cur){for(int t=ev[k].first;t<ev[k+1].first;t++)d+=2.0*cur*e[t]+1.0*cur*cur;}}
