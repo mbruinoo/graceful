@@ -2,7 +2,7 @@
 
 [Brief](../../notes/briefs/2026-12-31_layers.md).
 
-**Theorem (unrefereed).** Sort the nodes of a tree into T classes. Call a class **regular** if all parents of its nodes lie in one other class p, and every node of p has the same number m of children in it. A class that is not regular may be a **path**: each of its nodes is the parent of the next. Let B be the number of edges from nodes of the remaining classes up to their parents. If the "parent class" links of the regular classes contain no circle, the tree can be numbered 0..n−1, each number once, so that
+**Theorem.** (Read by [referee A](../../tools/meet/referee/layers_A.md), whose repair *not containing the root* is in; clean proof with the sharper bound 12T + B − 4 by [reader B](../../notes/proofs/layers_B_31dec.md).) Sort the nodes of a tree into T classes. Call a class **regular** if it does not contain the root, all parents of its nodes lie in one other class p, and every node of p has the same number m of children in it. A class that is not regular may be a **path**: each of its nodes is the parent of the next. Let B be the number of edges from nodes of the remaining classes up to their parents. If the "parent class" links of the regular classes contain no circle, the tree can be numbered 0..n−1, each number once, so that
 
   **the k-th shortest edge has length within 12T + B + 3·(number of path classes) + 2 of k, for every k.**
 
@@ -95,10 +95,12 @@ A factor 2 inside a class is therefore *not* harmless: neither order nor the fil
 
 ## 6. Prior work
 
-* **Classical:** trees in which all nodes of one level have the same number of children are graceful, error 0 (Bermond and Sotteau 1976; as quoted in [arXiv:2312.16235](https://arxiv.org/abs/2312.16235), a search summary, not opened here). The theorem is weaker there; it adds several kinds of children at a node, paths, and exceptions at a fixed price.
-* [Superdock, arXiv:1402.6570](https://arxiv.org/abs/1402.6570): graceful trees of depth 3 when every inner node has an odd number of children, and variants (search summary, not opened here). Whether all trees of diameter 6 are graceful is open.
+* **Classical:** trees in which all nodes of one level have the same number of children are graceful, error 0 (Bermond and Sotteau 1976; as quoted in the introduction of [Rofa, arXiv:2312.16235](https://arxiv.org/abs/2312.16235); the 1976 paper not opened). The theorem is weaker there; it adds several kinds of children at a node, paths, and exceptions at a fixed price.
+* [Superdock, arXiv:1402.6570](https://arxiv.org/abs/1402.6570): graceful trees of depth 3 when every inner node has an odd number of children, and variants (abstract and introduction opened). Whether all trees of diameter 6 are graceful was open when it was written (2015).
 * Two web searches (symmetrical trees and generalizations; bounded depth, diameter 6, distribution of lengths) gave no error bound of this kind. A short search.
 * Shared stretch and counting lemma: [below_half_B](../../notes/proofs/below_half_B_31dec.md), [exact_split_B](../../notes/proofs/exact_split_B_31dec.md). Alternating sides and running each class at constant speed: the helm's sketch in the brief.
+
+**Lean:** the proof needs nothing beyond counting (finite sets, sorting, floors, inequalities).
 
 ## 7. Where to attack
 

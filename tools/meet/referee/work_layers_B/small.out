@@ -1,0 +1,6 @@
+n=1: every parent list, every partition, every allowed naming of the classes: 2 cases, all hold, largest error 0
+n=2: every parent list, every partition, every allowed naming of the classes: 8 cases, all hold, largest error 0
+n=3: every parent list, every partition, every allowed naming of the classes: 61 cases, all hold, largest error 1
+n=4: every parent list, every partition, every allowed naming of the classes: 746 cases, all hold, largest error 2
+n=5: every parent list, every partition, every allowed naming of the classes: 12842 cases, all hold, largest error 3
+n=6: every parent list, every partition, every allowed naming of the classes: 294067 cases, all hold, largest error 4
