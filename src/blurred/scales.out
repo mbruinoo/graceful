@@ -1,0 +1,20 @@
+leaf share 0.30 width 0.02: shift h = 0.00089, inner 0.70037, leaves per inner node r = 0.42934; direct, per side: inner 0.7004 + leaves 0.2996 = 1.0000, parents/inner 0.4293
+leaf share 0.30 width 0.05: shift h = 0.00560, inner 0.70235, leaves per inner node r = 0.43346; direct, per side: inner 0.7023 + leaves 0.2977 = 1.0000, parents/inner 0.4335
+leaf share 0.30 width 0.10: shift h = 0.02290, inner 0.70956, leaves per inner node r = 0.44976; direct, per side: inner 0.7096 + leaves 0.2904 = 1.0000, parents/inner 0.4498
+leaf share 0.10 width 0.02: shift h = 0.00268, inner 0.90048, leaves per inner node r = 0.11171; direct, per side: inner 0.9005 + leaves 0.0995 = 1.0000, parents/inner 0.1117
+leaf share 0.10 width 0.05: shift h = 0.01718, inner 0.90302, leaves per inner node r = 0.11509; direct, per side: inner 0.9030 + leaves 0.0970 = 1.0000, parents/inner 0.1151
+leaf share 0.10 width 0.10: shift h = 0.07594, inner 0.91230, leaves per inner node r = 0.13172; direct, per side: inner 0.9123 + leaves 0.0877 = 1.0000, parents/inner 0.1275
+leaf share 0.03 width 0.02: shift h = 0.00904, inner 0.97052, leaves per inner node r = 0.03150; direct, per side: inner 0.9705 + leaves 0.0295 = 1.0000, parents/inner 0.0315
+leaf share 0.03 width 0.05: shift h = 0.06229, inner 0.97325, leaves per inner node r = 0.03537; direct, per side: inner 0.9733 + leaves 0.0267 = 1.0000, parents/inner 0.0354
+leaf share 0.03 width 0.10: no shift up to 1/4
+low 0 keeps an unused edge: False
+ L 3 pieces 2 edges l3-h4 l0-h0 l1-h0 l1-h1 l2-h1 l2-h2 l0-h5 | unused edges at h2(1)
+low 0 keeps an unused edge: True
+ L 3 none
+ L 6 none
+ L 9 none
+ L 12 none
+stub density 1.000, leaf share 0.300, strip 6, partners within 14, cells 80, old window 24: Optimization terminated successfully. (HiGHS Status 7: Optim least leaf share 0.29973, old edges used 0.125 per side
+stub density 0.500, leaf share 0.200, strip 6, partners within 14, cells 100, old window 40: Optimization terminated successfully. (HiGHS Status 7: Optim least leaf share 0.19993, old edges used 0.160 per side
+stub density 0.200, leaf share 0.050, strip 4, partners within 14, cells 120, old window 40: Optimization terminated successfully. (HiGHS Status 7: Optim least leaf share 0.05000, old edges used 0.028 per side
+stub density 0.300, leaf share 0.100, strip 4, partners within 14, cells 120, old window 40: Optimization terminated successfully. (HiGHS Status 7: Optim least leaf share 0.09999, old edges used 0.065 per side

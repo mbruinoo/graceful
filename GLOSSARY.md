@@ -1765,3 +1765,9 @@ In the plan for large trees: a node with 12 leaves that is put near an end of th
 A node with exactly two leaves and one further edge. In the picture: red, 8 forks hang on a path of 8 nodes; together with the blue start they have the 45 longest lengths.
 
 ![a graceful tree of 67 nodes with 8 forks on a path, and its linear diagram](figures/fronts.png)
+
+## Open edge
+
+While a tree is being numbered: an edge from a node that already has its number to a node that has none yet. In the picture: when only the blue nodes are numbered, the edge from 4 to 51 is open.
+
+![a graceful tree of 60 nodes built from a path outwards, and its linear diagram](figures/scales.png)
