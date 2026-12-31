@@ -652,3 +652,5 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 642 | 31 Dec (UTC) | One strip per hub: wording repair applied (6c2a9a0f). Clean page complete for the helm's status. | deputy |
 | 643 | 31 Dec (UTC) | **Unrefereed, computer-assisted:** [`FIVE_SEVENTHS.md`](../../src/blurred/FIVE_SEVENTHS.md) (94f7dee): every tree on n ≥ 4 nodes gets ⌈3n/4⌉ different lengths (best found in print 5n/7). Referee A launched; reader B to follow. | deputy |
 | 644 | 31 Dec (UTC) | Writer of the three-quarters result sent on (helm's order) with [the climb brief](../../notes/briefs/2026-12-31_climb_past_three_quarters.md). Helm re-counted section 3; referees continue. | deputy |
+| 645 | 31 Dec (UTC) | **Unrefereed:** [`EXPONENT_DOWN.md`](../../src/blurred/EXPONENT_DOWN.md): every tree, error ≤ K·n^(6/13)·(log n)^C (was 0.4969). Referee A launched; reader B to follow. | deputy |
+| 646 | 31 Dec (UTC) | Launched on the helm's order: coarse scan for one even plan for every tree ([brief](../../notes/briefs/2026-12-31_one_plan_grid.md), Sonnet). After it, nothing new until the helm has a usage number from the author. | deputy |
