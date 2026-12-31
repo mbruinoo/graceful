@@ -130,7 +130,17 @@ the outer edges of its legs K + 4i + 1, those of B_j's legs K + 4i + 3, contacts
 So a hub whose branches come *after* it and one whose branches come *before* it cancel, with no steady rate to the end: this is what heavy children would need.
 
 **Lead 2 (not checked).** In the plan the same should hold for any two equal heavy branches in one block of time [0, X]: walk one forward and the other as its mirror image in time; v at time s and its twin at X − s both spread their light branches evenly over [s, X − s].
-The lengths from v fill the first half of the stretch and those from the twin the second. Heavy children that are alike could then be paired. Not solved: many heavy children no two of which are alike.
+The lengths from v fill the first half of the stretch and those from the twin the second.
+
+**Lead 3, the one to follow for every tree (a route, not a proof).**
+* *Only middle-sized pieces are in the way.* Take h = n^a with a just under ½ and cut at the nodes with more than n^a heavy children: there are at most about n^(1−2a) of them, very few. Of the pieces left, those above n^(1−a) nodes number at most n^a, so their edges to the
+  cut nodes may stay open; those below n^a are light. What remains: about √n pieces of about √n nodes, in a narrow window of sizes, each hanging at one of few nodes.
+* *These can be laid in a long row, with their light branches spread widely, before as well as after their spine node, contacts always at the opposite end.* Pairing by shape is then not needed: over a spread much wider than a piece, only the number of contacts of a piece and where they sit
+  on average should matter. I expect an error of about √n · (piece size / spread), a power of n below √n.
+* *The two ends of the row were the doubtful spot.* If light branches start at time 0, the first pieces cost about √n. If instead the first and last stretch S of the time hold spine only, a plan with bounded density exists on the grid:
+  a linear program (`smooth_plan.py`, output `smooth_plan.out`) finds one with peak at most 5 times the average, for S = 0.1, 0.2, 0.25 and light share 0.2, 0.5, 0.8, on grids of 20 and 40. **Observation on those grids only.**
+* *Missing:* a formula for that plan, smooth enough for a second-order estimate; an order of the pieces that is even in contacts, nodes and position at once (sort into size classes, space each evenly); and the case where low and high numbers are not used at equal
+  speed, because the other parts of the tree are lopsided. The last is where I would expect trouble.
 
 **Prior work.** The far-spread hub in the fluid limit: the helm's brief. Rounding: Beck and Fiala 1981. Theorem A and the cut: [reader B](../../notes/proofs/exact_blocks_B_31dec.md). Nearest results: section 5 of
 [every_tree_B](../../notes/proofs/every_tree_B_31dec.md) ([Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331): (1−ε)n distinct lengths for every large tree, no rate;

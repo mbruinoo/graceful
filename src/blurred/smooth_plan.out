@@ -1,0 +1,12 @@
+S=0.100 light share 0.2: smallest peak at grid 20, 40: 4.0 5.0
+S=0.100 light share 0.5: smallest peak at grid 20, 40: 4.0 5.0
+S=0.100 light share 0.8: smallest peak at grid 20, 40: 4.0 5.0
+S=0.125 light share 0.2: smallest peak at grid 20, 40: -
+S=0.125 light share 0.5: smallest peak at grid 20, 40: -
+S=0.125 light share 0.8: smallest peak at grid 20, 40: -
+S=0.200 light share 0.2: smallest peak at grid 20, 40: 2.5 2.86
+S=0.200 light share 0.5: smallest peak at grid 20, 40: 2.5 2.86
+S=0.200 light share 0.8: smallest peak at grid 20, 40: 2.88 2.88
+S=0.250 light share 0.2: smallest peak at grid 20, 40: 2.22 2.35
+S=0.250 light share 0.5: smallest peak at grid 20, 40: 2.67 2.67
+S=0.250 light share 0.8: smallest peak at grid 20, 40: 3.33 3.33
