@@ -67,7 +67,7 @@ roots = ["Nearly.Order", "Nearly.Dfs", "Nearly.EveryCount", "Nearly.EveryFill", 
 # Every tree: error below every power of n (SmallPower/PLAN.md). Stage 1.
 [[lean_lib]]
 name = "SmallPower"
-roots = ["SmallPower.Statement", "SmallPower.Count", "SmallPower.Choice", "SmallPower.Cut", "SmallPower.Arrange", "SmallPower.Tree", "SmallPower.Regular", "SmallPower.Outer", "SmallPower.PlanDefs", "SmallPower.Axioms"]
+roots = ["SmallPower.Statement", "SmallPower.Count", "SmallPower.Choice", "SmallPower.Cut", "SmallPower.Arrange", "SmallPower.Tree", "SmallPower.Regular", "SmallPower.Outer", "SmallPower.PlanDefs", "SmallPower.PlanBasic", "SmallPower.Clock", "SmallPower.Induction", "SmallPower.Drafts", "SmallPower.Step", "SmallPower.Shares", "SmallPower.Axioms"]
 
 [[lean_lib]]
 name = "NearlyChallenge"
