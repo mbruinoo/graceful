@@ -152,20 +152,25 @@ This is not the puzzle itself: there *k* would have to be more than twice the nu
 *Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
 
 Number the nodes of **any** tree 0, 1, 2, …, each number once. Sort the edge lengths from shortest to longest and hold them against the list 1, 2, 3, …. Graceful means the two lists are the same.
-We cannot promise that yet. What we can promise: there is always a numbering where each length is **at most 4√n away** from its place in the list, for a tree of n nodes. **Proved.**
+We cannot promise that yet. What we can promise is how far the two lists can drift apart: for **every** tree there is a numbering where the distance grows more slowly than *any* power of n. Not just more slowly than √n: more slowly than the tenth root, the hundredth root, and so on. **Proved.**
+
+<!-- GIF HERE -->
+![a tree of 32 nodes, cut three times, and the same tree on a line with every length within 2 of its place](figures/small_power.png)
+
+**How.** Take out a few nodes, so that the tree falls into much smaller parts and each part touches at most two of the nodes taken out. Do the same inside every part. After a few rounds nothing is left, even if the tree is one enormous path. So every tree is built from small sets of nodes in a few layers.
+Then the sets go onto the line one group after another, each set all at once, half from the left end and half from the right, on a timetable that keeps both ends in step. ([Full argument](notes/proofs/small_power_B_31dec.md).)
+
+**What does it mean for a real tree?** At sizes we can draw, nothing yet: this promise only starts to bite for unimaginably large trees. For ordinary ones there is an older promise from the same day: never more than **4√n** away. **Proved**, and short:
 
 <p align="center"><img src="figures/explain/10_every_tree.gif" width="760" alt="A tree of 21 nodes: two nodes are taken out and numbered 0 and 1, the six small pieces take the next free numbers at both ends of the line one by one, their arcs appear, and the list of lengths fills up next to 1 to 20, never more than 2 away"></p>
-
-**How.** Take out a few nodes so that only small pieces are left. Those few get the first numbers. Then each piece in turn takes the next free numbers at **both ends** of the line, so the first pieces get the long edges and the last get the short ones,
-and the lengths come out spread nearly evenly.
 
 **How big is 4√n?** For 100 nodes it is 40, which is not much of a promise. For a million nodes it is 4,000, less than half of one percent of the longest length. The bigger the tree, the nearer to graceful. (The small tree in the picture does far better: never more than 2 away.)
 
 It works for every tree, with no conditions on its shape or size, and the argument is short. The proof-checking program [Lean](lean/Nearly) has also checked it. [Letzter, Pokrovskiy and Williams](https://arxiv.org/abs/2511.11331) had shown that in large trees almost all the lengths can be made different.
 That already puts every length within any fixed percentage for large enough trees; new here is the distance 4√n, at every size. [Full argument](notes/proofs/every_tree_B_31dec.md).
 
-**Better already.** The same morning two improvements were **Proved**. With more care about the order, about 1.77√n for large trees: [2,168 in place of 4,000](notes/proofs/tighter_B_31dec.md) at a million nodes. And √n is not a wall: in very large trees the distance [grows more slowly than √n](notes/proofs/below_half_B_31dec.md), for every tree; by [the best argument so far](notes/proofs/exponent_down_B_31dec.md), about like n to the power 0.46.
-The new idea is that two busy nodes, one numbered from each end, share the numbers between them; on the left of this picture they use every length exactly once:
+**Better at ordinary sizes too.** With more care about the order, 4√n becomes about 1.77√n for large trees: [2,168 in place of 4,000](notes/proofs/tighter_B_31dec.md) at a million nodes.
+One idea behind all the later steps: two busy nodes, one numbered from each end, share the numbers between them; on the left of this picture they use every length exactly once:
 
 ![a low and a high node share the numbers between them](figures/below_half.png)
 

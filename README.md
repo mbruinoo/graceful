@@ -7280,6 +7280,17 @@ The inner nodes are numbered one at a time, with a cap on how often a number is 
 
 Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each used once, and the lengths are the real lengths.
 
+**Theorem: every tree is graceful up to an error below every power of n (Proved; 31 Dec 2026).** For every ε > 0 there is a K(ε) such that the nodes of every tree on n ≥ 2 nodes can be numbered 0..n−1, one-to-one, with **the k-th shortest edge within K(ε)·n^ε of k, for every k.** Explicitly, for every whole D ≥ 1: within n^(1/D)·(K·D·log₂ n)^((2D+2)(2^(D+2)+1)), K one constant; so within n^((1+ε)/log₂ log₂ n) for large n. By hand. Error 0 is the conjecture.
+
+![a tree of 32 nodes cut three times, and its linear diagram with every length within 2](figures/small_power.png)
+
+* **Cutting:** take out about n^(1/D) nodes so that the parts left are smaller by that factor and each touches at most two of the nodes taken out; repeat inside every part. After D + 1 rounds nothing is left: every tree is a tree of small node *sets* with a fixed number of layers.
+* **Placing:** a set is placed at one moment, one colour from the low end, the other from the high end. Sets are sorted into families in which no quantity sits on a few sets only; families go in groups, the two orientations in turn, on a timetable that is set again after each family.
+* **Counting:** a set of s nodes with e edges inside is s − 1 − e edges short, and the parts hanging at it bring exactly s − 1 − e edges too many ([picture](figures/small_power_B.png)).
+* **At ordinary sizes** this bound says nothing yet; there the bounds further down, about 1.77·√n, are the useful ones. In runs with small groups the errors were 72 to 872 on trees of 60,000 to 900,220 nodes.
+* **Nearest in print:** Letzter, Pokrovskiy and Williams, [arXiv:2511.11331](https://arxiv.org/abs/2511.11331): (1−ε)n different lengths in every large tree, hence error εn. Claims that all large trees are graceful (Gnang; Younso) would contain it for large n; not checked by us.
+* [Proof](notes/proofs/small_power_B_31dec.md) (reader B, self-contained, with own check), read afresh by a [reader who had seen none of it](notes/proofs/small_power_fresh_31dec.md); [referee A](tools/meet/referee/small_power_A.md); first writer [`SMALL_POWER.md`](src/blurred/SMALL_POWER.md). All readers are AI models.
+
 **Theorem (Proved; 31 Dec 2026).** Let a tree have n nodes and at most Δ ≥ 3 edges at a node. It can be numbered by 0..n−1, one-to-one, so that for every k **the k-th shortest edge has length between k and k + w − 1**, with w ≤ (Δ−2)·log_{Δ−1} n + 1 (for Δ = 3: log₂ n + 1). In a graceful labelling the k-th shortest edge has length exactly k.
 
 ![a tree of 20 nodes, its linear diagram, and its lengths in order](figures/exact_B_lengths.png)
