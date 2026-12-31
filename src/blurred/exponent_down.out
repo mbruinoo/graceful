@@ -1,0 +1,27 @@
+exponent 0.4615: smallest slack R w <= 1/8 (equality allowed): +0.000; lam R^2 < w^2: +0.154; theta R^2 < w: +0.000; lam R / w < 1: +0.308; theta R N < E: +0.154; N R w <= E (equality allowed): +0.000; N D* < E: +0.231; theta lam n < E: +0.154; spine edges m/h <= E: +0.385
+exponent 0.4665: smallest slack R w <= 1/8 (equality allowed): +0.000; lam R^2 < w^2: +0.199; theta R^2 < w: +0.065; lam R / w < 1: +0.333; theta R N < E: +0.199; N R w <= E (equality allowed): +0.000; N D* < E: +0.266; theta lam n < E: +0.199; spine edges m/h <= E: +0.400
+exponent 0.4565: smallest slack R w <= 1/8 (equality allowed): +0.000; lam R^2 < w^2: +0.109; theta R^2 < w: -0.065; lam R / w < 1: +0.283; theta R N < E: +0.109; N R w <= E (equality allowed): +0.000; N D* < E: +0.196; theta lam n < E: +0.109; spine edges m/h <= E: +0.370
+a class with a short spine, inside the range, N >= 64 R^4: N pieces of x steps, R nodes per step, w = 1/(8R)
+  N= 1100 x=5 R=  2 N/R^4= 68.750: longest step / R 1.16; window boxes / w from 0.44 to 1.46
+  N= 5200 x=4 R=  3 N/R^4= 64.198: longest step / R 1.16; window boxes / w from 0.58 to 1.40
+  N=16400 x=3 R=  4 N/R^4= 64.062: longest step / R 1.14; window boxes / w from 0.76 to 1.22
+a class with a short spine, outside it: N pieces of x steps, R nodes per step, w = 1/(8R)
+  N=  400 x=5 R=  5 N/R^4=  0.640: longest step / R 12.18; window boxes / w from 0.02 to 3.36
+  N=  800 x=4 R= 10 N/R^4=  0.080: longest step / R 28.64; window boxes / w from 0.01 to 5.30
+  N= 1600 x=4 R= 20 N/R^4=  0.010: longest step / R 46.66; window boxes / w from 0.00 to 6.45
+classes side by side, common P, Q; root with leaves; one class of few pieces with boxes to the end
+  two classes, seed 0: n=23340, 42 rounds; |D|/n <= 0.005, p,q >= 0: True; left over 0.13..0.46; slots - tags 4e-12 of 11169 (control 101); numbered: error 81, sqrt n = 153
+  two classes, seed 1: n=22213: the iteration does not settle
+  two classes, seed 2: n=24327: the iteration does not settle
+  two classes, seed 3: n=22632, 41 rounds; |D|/n <= 0.032, p,q >= 0: True; left over 0.07..0.35; slots - tags 4e-12 of 11423 (control 87); numbered: error 53, sqrt n = 150
+  two classes, seed 4: n=22658, 37 rounds; |D|/n <= 0.033, p,q >= 0: True; left over 0.13..0.34; slots - tags 4e-12 of 11587 (control 127); numbered: error 82, sqrt n = 151
+  three classes, seed 0: n=62642, 44 rounds; |D|/n <= 0.011, p,q >= 0: True; left over 0.15..0.31; slots - tags 7e-12 of 30515 (control 167); numbered: error 153, sqrt n = 250
+  three classes, seed 1: n=63587, 59 rounds; |D|/n <= 0.010, p,q >= 0: True; left over 0.14..0.34; slots - tags 1e-11 of 30618 (control 96); numbered: error 285, sqrt n = 252
+  three classes, seed 2: n=63586: the iteration does not settle
+  three classes, seed 3: n=62592, 47 rounds; |D|/n <= 0.012, p,q >= 0: True; left over 0.15..0.34; slots - tags 7e-12 of 30017 (control 116); numbered: error 207, sqrt n = 250
+  three classes, seed 4: n=63775, 49 rounds; |D|/n <= 0.007, p,q >= 0: True; left over 0.14..0.36; slots - tags 7e-12 of 30326 (control 101); numbered: error 166, sqrt n = 253
+  mostly leaves at the root, seed 0: n=60222, 41 rounds; |D|/n <= 0.012, p,q >= 0: True; left over 0.10..0.34; slots - tags 1e-11 of 47445 (control 62); numbered: error 115, sqrt n = 245
+  mostly leaves at the root, seed 1: n=60742, 38 rounds; |D|/n <= 0.015, p,q >= 0: True; left over 0.11..0.32; slots - tags 1e-11 of 47417 (control 62); numbered: error 100, sqrt n = 246
+  mostly leaves at the root, seed 2: n=60638, 38 rounds; |D|/n <= 0.012, p,q >= 0: True; left over 0.06..0.37; slots - tags 7e-12 of 47483 (control 49); numbered: error 118, sqrt n = 246
+  mostly leaves at the root, seed 3: n=60629, 37 rounds; |D|/n <= 0.025, p,q >= 0: True; left over 0.12..0.31; slots - tags 7e-12 of 47478 (control 54); numbered: error 124, sqrt n = 246
+  mostly leaves at the root, seed 4: n=60554, 42 rounds; |D|/n <= 0.024, p,q >= 0: True; left over 0.10..0.33; slots - tags 7e-12 of 47487 (control 45); numbered: error 117, sqrt n = 246
