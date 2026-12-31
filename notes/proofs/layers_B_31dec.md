@@ -109,7 +109,7 @@ For T_b: u ≤ 3, C ≤ 3, R = 2, P = 1, B = 0: at most 32.
 | run | result |
 |---|---|
 | every parent list, every partition, every allowed naming, n ≤ 6 (307,726 cases) | no failure; largest error 4 |
-| the same, n = 7 | still running at this commit |
+| the same, n = 7, in three parts (8,590,134 cases; `seven0.out` to `seven2.out`) | no failure; largest error 5 |
 | 41,500 random class trees, class size about ≤ 3,000 (the 1,500 largest without the per-class ranges) | no failure; largest (error − B)/T 1.8 |
 | T₁₀, T₃₁ (n = 1,110 and 30,783) | errors 2 and 5 |
 | control: the same with ideal times shuffled | errors 141 and 4,010 against the bound 32 |
