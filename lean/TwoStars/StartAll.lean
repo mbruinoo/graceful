@@ -442,7 +442,7 @@ theorem ev_some (S : Setup B G0 P) (zH : B.z.toNat ≤ B.H) (zw : (B.z:ℤ) < B.
 
 omit R in
 theorem pe_half (S : Setup B G0 P) (ξ0 : 0 ≤ B.ξ) (w8 : 8 ≤ B.w) (Mw : 8 * B.w ≤ B.M) (el : Bool × ℤ)
-    (x : el.2 ∈ B.Xn) (short : el.1 = true → el.2 ≤ 3 * B.M / 4 + 3) : B.ξ / 2 ≤ B.pe el := by
+    (x : el.2 ∈ B.Xn) (short : el.1 = true → el.2 ≤ 3 * B.M / 4 + 4) : B.ξ / 2 ≤ B.pe el := by
   have O := S.ok
   obtain ⟨c, u⟩ := el
   have xX : u ∈ X B.M := (mem_filter.1 x).1
@@ -463,7 +463,7 @@ theorem pe_half (S : Setup B G0 P) (ξ0 : 0 ≤ B.ξ) (w8 : 8 ≤ B.w) (Mw : 8 *
     swap
     · linarith
     rw [sub_sub_cancel]
-    have sh : u ≤ 3 * B.M / 4 + 3 := short rfl
+    have sh : u ≤ 3 * B.M / 4 + 4 := short rfl
     have wz := S.wz
     have z1 := S.z1
     have far : B.z < B.M - u := by omega
@@ -481,7 +481,7 @@ theorem pe_half (S : Setup B G0 P) (ξ0 : 0 ≤ B.ξ) (w8 : 8 ≤ B.w) (Mw : 8 *
 
 /-- how many places there are -/
 theorem card_room (S : Setup B G0 P) (nbig : (10:ℝ)^6 ≤ n) (gs : List ℤ) (len : gs.length ≤ 5)
-    (rng : ∀ g ∈ gs, 0 ≤ g ∧ g ≤ B.M + 2) (out : B.out.card ≤ 1) {r : ℤ} (r0 : r = 0 ∨ r = 1) :
+    (rng : ∀ g ∈ gs, 0 ≤ g ∧ g ≤ B.M + 3) (out : B.out.card ≤ 1) {r : ℤ} (r0 : r = 0 ∨ r = 1) :
     n / 8 ≤ ((room B gs r).card : ℝ) := by
   have O := S.ok
   have even := O.even
@@ -577,7 +577,7 @@ theorem card_room (S : Setup B G0 P) (nbig : (10:ℝ)^6 ≤ n) (gs : List ℤ) (
 
 set_option maxRecDepth 20000 in
 theorem ev_room (S : Setup B G0 P) (nbig : (10:ℝ)^6 ≤ n) (gs : List ℤ) (len : gs.length ≤ 5)
-    (rng : ∀ g ∈ gs, 0 ≤ g ∧ g ≤ B.M + 2) (out : B.out.card ≤ 1) (Mw : 8 * B.w ≤ B.M) (MH : (B.H:ℝ) ≤ n)
+    (rng : ∀ g ∈ gs, 0 ≤ g ∧ g ≤ B.M + 3) (out : B.out.card ≤ 1) (Mw : 8 * B.w ≤ B.M) (MH : (B.H:ℝ) ≤ n)
     {r : ℤ} (r0 : r = 0 ∨ r = 1) :
     Whp B (2 * Real.exp (-(s^4))) (fun ω => (B.ξ / 2)^6 * (n / 8) / 2 ≤ B.count gs (room B gs r) ω) := by
   have Pp := R.Pp
