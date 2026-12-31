@@ -58,6 +58,35 @@ so the shift of a bottom edge and of a top edge can both be absorbed by choosing
 two-kind hub degrees; pieces of 2, 3, 5, 12, 50 nodes): one-to-one, root–hub lengths exact, |e| ≤ g + 8. Largest seen:
 1, 1, 1, 5, 18. On 1000 hubs with 1000 legs of 2 (n = 2,001,001) the error is 1; √n = 1414.
 
+## The helm's lead: balance the second edge from a piece to a cut node — it cannot work in this layout
+
+Setting and letters of reader B's proof ([every_tree_B_31dec.md](../../notes/proofs/every_tree_B_31dec.md)): cut nodes
+on 0..σ−1, pieces filled from both ends, M = n − σ, m the average piece size, g = (3h−1)/2. Call an edge **other**
+if it is neither inside a piece nor the chosen edge of a piece, and let Q(t) be the number of other edges of length
+at most t. There are σ − 1 other edges.
+
+**Fact (two lines from B's (2) and (3)).** For t ≤ M, in any order and with any choice of sides satisfying B's (1):
+
+  e(t) = −Q(t) + r(t),  with −h − g/m − 2 ≤ r(t) ≤ h + (g+σ)/m + 1.
+
+*Proof.* With x = M − t, e(t) = N₁ + N₂ + N₃ − (x+σ−1) and N₃ = (σ−1) − Q(t), so r = N₁ + N₂ − x. Add (2) and
+(3); the terms x/m cancel. ∎
+
+So the pieces and their chosen edges already supply, by themselves, t edges of length up to t. **Every other edge of
+length ≤ t is surplus, wherever it is put.** Spreading the second edges evenly gives Q(t) growing to Q(M), and the
+largest error is at least Q(M) − h − g − 2. Balancing cannot remove that; only making the other edges **long**
+(longer than M = n − σ) can.
+
+**Checked** (`python3 others.py`, output `others.out`, on EVERY_TREE's numbering): path, n = 10⁶: 2,984 other edges,
+largest |e| = 3,142, largest |e + Q| for t ≤ n − σ only 174. The other five shapes behave the same way.
+
+**What making them long asks.** A second edge is longer than n − σ only if its end in the piece is within σ of the far
+end of the line. So those ends must be numbered in an end block, that is, become cut nodes themselves; then every
+other edge runs between cut nodes, and to be long it must join the bottom block to the top block: a numbering of the
+forest of cut nodes with one colour low and one high. Some forests need linear error for that
+([BOUNDED_ERROR.md](BOUNDED_ERROR.md)). This is an account of where this layout loses, **not** a lower bound for
+numberings in general: the search below places the hubs all over the line and reaches error 2.
+
 ## Where recursion stands (no theorem, and one wrong idea corrected)
 
 - I expected hubs with many pieces to have to sit at the two ends of the line, which would force the tree of hubs to be
