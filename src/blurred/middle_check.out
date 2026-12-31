@@ -1,0 +1,7 @@
+N=120: to the middle: inner 1 zero modes (next 2.2e-05), leaf 2 (next 2.2e-05) ; stopped before the middle: inner 3, leaf 4
+N=240: to the middle: inner 1 zero modes (next 2.1e-05), leaf 2 (next 2.1e-05) ; stopped before the middle: inner 3, leaf 4
+N=360: to the middle: inner 1 zero modes (next 2.0e-05), leaf 2 (next 2.0e-05) ; stopped before the middle: inner 3, leaf 4
+N=400 s=130 e=0.050 leaf share 0.30: numbers off by at most 0.026 before; rest after correction 2e-04; least core entry / mean: before 0.96 0.39 0.39, after 0.84 0.09 0.09; inner share of a number 0.67 to 0.87
+N=700 s=230 e=0.050 leaf share 0.30: numbers off by at most 0.014 before; rest after correction 5e-05; least core entry / mean: before 0.96 0.33 0.33, after 0.89 -2.25 -2.25; inner share of a number 0.68 to 0.99
+N=700 s=230 e=0.030 leaf share 0.30: numbers off by at most 0.028 before; rest after correction 2e-05; least core entry / mean: before 0.98 0.83 0.83, after 0.86 0.21 0.21; inner share of a number 0.67 to 0.86
+N=900 s=300 e=0.030 leaf share 0.20: numbers off by at most 0.021 before; rest after correction 2e-05; least core entry / mean: before 0.98 0.49 0.49, after 0.85 -1.03 -1.03; inner share of a number 0.77 to 0.99

@@ -1,6 +1,6 @@
 # The corner behind the start: a few edges by hand, and no condition on bare paths (31 Dec 2026)
 
-[Brief](../../notes/briefs/2026-12-31_stage_repairs.md), part 2 · continues [`SCALES.md`](SCALES.md) §§3–4 and [`STAGE.md`](STAGE.md) · check [`corner_check.py`](corner_check.py) ([output](corner_check.out)), picture [`corner.py`](../figs/corner.py)
+[Brief](../../notes/briefs/2026-12-31_stage_repairs.md), part 2 · continues [`SCALES.md`](SCALES.md) §§3–4 and [`STAGE.md`](STAGE.md) · check [`corner_check.py`](corner_check.py) ([output](corner_check.out)), picture [`corner.py`](../figs/corner.py) · *read by referee A ([report](../../tools/meet/referee/corner_A.md)): stands after three small repairs; they are made here and marked (A)*
 
 ## 0. What was found
 
@@ -10,7 +10,7 @@
 
 > **Proposition 2 (unrefereed).** *For all Δ, δ > 0 and all s₀ ≥ s₀(Δ, δ) the following holds. Every tree with degrees at most Δ, with at least δn leaves and with n large, has an order of its nodes and a placing of the first few of them that is a state at the start of the first stage of STAGE.*
 
-With Lemma S this carries every such tree from the ends of the line up to places of order N/100. **For the target there remains one part: from there to the middle.** So the target is now larger:
+With Lemma S this carries every such tree from the ends of the line up to places of order N/100. From there to the middle: [`MIDDLE.md`](MIDDLE.md). So the target is now larger:
 
 > **Target A⁺** (Conjecture)**.** *Trees with degrees at most Δ and at least δn leaves, n large, are graceful.*
 
@@ -54,8 +54,8 @@ Now all places v < s₀ and all early numbers are used. Everything else that was
 
 Let B be the set of nodes placed so far, |B| ≤ 2T+4s₀+…, a constant; ∂B its neighbours outside, at most Δ|B|. The nodes of ∂B are bound to old numbers, and there may be too many of them for the first stages. **So they wait:**
 
-1. *First a part X far from B.* T−B−∂B has at most Δ²|B| components. Those with leaf share below δ/2 have together at most δn/2 leaves; so one of the others, B₀, has at least δn/(3Δ²|B|) leaves. Order B₀ by SCALES Lemma 2 (with one node as path), and let X be its first T₁ = (Δ|B|)⁴ nodes. No node of X has a neighbour in B. In X every beginning of s nodes has at most C√s edges out, and windows have leaf share ≥ δ/2−o(1).
-2. *Then the rest,* by SCALES Lemma 2 with B ∪ X in the place of the path. In its proof the path enters only by the number of its edges outwards, there Δm, here at most Δ|B|+C√T₁ ≤ 2C√T₁. So a beginning with s ≥ T₁ nodes has at most C(√s+√T₁) ≤ 2C√s edges out. The leaf share of the rest is δ−o(1).
+1. *First a part X far from B* (A). B may have about s₀ components, and X must not touch many of them. Let S be the smallest subtree that contains B, Z the nodes outside B with three or more neighbours in S (fewer than B has components), and W the set B ∪ Z with all neighbours; |W| ≤ C|B|. **A component of T−W has at most 2 edges to W:** if it meets S, then in a stretch of nodes with two S-neighbours each, and it has no other neighbour in W; if not, it hangs by one edge. T−W has at most Δ|W| components. Those with leaf share below δ/2 have together at most δn/2 leaves; so one of the others, B₀, has at least δn/(3Δ|W|) leaves. Order B₀ by SCALES Lemma 2 (with one node as path; halve down to √s₀ nodes), and let X be its first T₁ = (Δ|W|)⁴ nodes. In X every beginning of s ≥ s₀ nodes has at most C√s edges out, and windows have leaf share ≥ δ/2−o(1).
+2. *Then the rest,* by SCALES Lemma 2 with B ∪ X in the place of the path, which may be disconnected (A). The path enters there in two ways: by the number of its edges outwards, here at most Δ|B|+C√T₁ ≤ 2C√T₁; and as the smallest level of the halving. For the rest, halve down to about √T₁ nodes: the recursions for pieces and open edges work at any size, the first √T₁ nodes add O(√T₁) open edges in whatever order they come, and the leaf share drifts by O(T₁^(−1/4)). So a beginning with s ≥ T₁ nodes has at most C(√s+√T₁) ≤ 2C√s edges out. Prefix counts are fair up to a square root on both sides of the change, so a window of s^(3/4) nodes across it also has leaf share ≥ δ/2−o(1).
 
 The nodes of ∂B now come at scales s ≥ T₁, at most Δ|B| ≤ s^(1/4) of them. They have a neighbour in another parcel, so they are *end nodes* (STAGE 4.1). For an old neighbour at depth i the place is y−i with y ≥ 1.2s, i ≤ T ≤ s^(1/4): beyond s_{j+1}, as needed. (At the same end: the short length y+i.) The leaves' share λ in STAGE is δ/8 instead of δ/4.
 
@@ -64,12 +64,12 @@ The nodes of ∂B now come at scales s ≥ T₁, at most Δ|B| ≤ s^(1/4) of th
 | point in STAGE §3 | here |
 |---|---|
 | 1. places below s and numbers of earlier stages used | (a), (b) |
-| 2. in advance only dedicated elements | or one of the ≤ 4s₀ elements of the start, all ≥ s₀²−1 |
+| 2. in advance only dedicated elements | or one of the ≤ 5s₀ elements of the start (with the repairs of stage j₀), all ≥ s₀²−1 |
 | 3. edges between placed nodes used | P, (a), (b): the nodes in (b) are far apart, those in (a) are neighbours of different nodes of P (a tree has no cycle) |
 | 4. short lengths | none |
-| 5. kept leaves of the stage before | there are none. **In stage j₀ slots do their work:** a left-over place z ∈ [s₀, (1+κ)s₀) gets a slot of depth i ≥ s₀² and the number z+i, as in (a). There are ≥ 40s₀² slots left, and at most s₀ are needed. |
+| 5. kept leaves of the stage before | there are none. **In stage j₀ slots do their work:** a left-over place z ∈ [s₀, (1+κ)s₀) gets a slot of depth i ≥ s₀² and the number z+i, as in (a). There are ≥ 40s₀² slots left, and at most s₀ are needed. (A) The neighbour that gets the number is taken out of the order; its other neighbours, fewer than Δs₀ in all, are in the rest and come at s ≥ T₁. Left-over numbers use kept leaves of stage j₀ itself. |
 
-*The counts.* STAGE §3 compares nodes, numbers and edges "from the beginning". Take stage j₀ as the beginning: numbers due and places due agree up to O(s^(2/3)) at each scale (typical), up to the elements used in advance, and up to the components formed since then, C√s. The components of the start do not enter.
+*The counts.* STAGE §3 compares nodes, numbers and edges "from the beginning". Take stage j₀ as the beginning: numbers due and places due agree up to O(s^(2/3)) at each scale (typical), up to the elements used in advance, and up to the components formed since then, C√s. The components of the start enter only when two of them are joined later: at most about s₀+2 times, all at s ≥ T₁, far below √s (A). The s₀+1 numbers of §3(a) all lie at one end, but at scales s ≥ s₀²/4, so they are at most 4√s there.
 
 So Lemma S can be used from j₀ on, and Proposition 2 is proved. ∎
 
@@ -77,7 +77,7 @@ So Lemma S can be used from j₀ on, and Proposition 2 is proved. ∎
 
 * *Lemma K of SCALES* asked for a law with positive leaf shares at every number and place near a sharp corner. It is not needed, and it is neither proved nor refuted. *The linear program in SCALES §4 is not used any more.*
 * *A bare zigzag is rigid* (SCALES §3) stays true. It is no obstacle: the path only has to have branch nodes, and it may be chosen anywhere in the tree.
-* **Left for Target A⁺: the last part,** from places of order N/100 to the middle: constant width, the meeting of the two ends, and the finish.
+* *The last part,* from places of order N/200 to the middle: [`MIDDLE.md`](MIDDLE.md), unrefereed. For it a node q and its neighbours are kept back from the beginning: they are left out of P, B and the order (at most Δ+1 nodes; Lemma 5 is applied to the rest, and slots next to them are not used).
 * *Trees with few leaves* (paths with o(n) leaves) are not reached: the stages need leaves.
 
 ## 7. For the referee
