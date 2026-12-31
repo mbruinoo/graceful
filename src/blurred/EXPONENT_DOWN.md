@@ -14,6 +14,9 @@ Here pieces are sorted into **classes** of equal pieces (up to a factor 2 in nod
 
 *Left: the plan. Right and below: a tree of 20 nodes with three such classes, numbered so, error 1 ([script](../figs/exponent_down.py) re-checks it).*
 
+> **Added 31 Dec, reader B:** the clean page is [`exponent_down_B_31dec.md`](../../notes/proofs/exponent_down_B_31dec.md): the theorem passes, with (log n)³. Two corrections to section 8 below, both found by [referee A](../../tools/meet/referee/down_A.md): μ(T_b) = b+2 holds for a root on the path, for other roots only μ ≥ b+2;
+> and the sentence "with the cut of (i) … only the edges from U to the heavy pieces still need the row" is not shown.
+
 ## 1. Set-up
 
 L = log₂ n; K is a constant that may change; "polylog" is a power of L. Conventions (time, tag, slot, box, hub, c, m, ν, local) as in B. Put
