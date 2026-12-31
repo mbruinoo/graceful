@@ -147,9 +147,21 @@ room beside its root. The sides no longer have to be balanced: lopsided forks ca
 
 This is not the puzzle itself: there *k* would have to be more than twice the number of edges, and each number is used only once.
 
-## 10. The newest result: every tree is nearly graceful
+## 10. The newest result: almost every tree is graceful
 
 *Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
+
+Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer. ([The whole argument](notes/proofs/almost_all_B_31dec.md).)
+
+**It is like seating guests at an enormous wedding.** Seat the few difficult ones first, by a fixed plan. Let most of the others sit down at random, but keep watching that the free chairs stay evenly spread. Keep the easy guests for last.
+The difficult guests are the longest lengths: small stars supply them all at once. The easy guests are the leaves: a leaf hangs on only one node.
+At a wedding a few people may be left standing. Here nobody may be, and this is the trick: some pairs of leaves are prepared so that they can **take in one more leaf, or not**, whichever is needed.
+
+![left: three coloured leaves; right: the red one is gone, the other two have changed numbers, and everything else is still used once](figures/switches.png)
+
+**What "almost every" leaves out.** Endless kinds of trees, such as a bare path or a tree with one enormous star. Many of those are known to be graceful for other reasons, but not all. And the promise starts only at sizes far beyond anything one could write down. So the puzzle itself is still open.
+
+### For every tree without exception: nearly graceful
 
 Number the nodes of **any** tree 0, 1, 2, …, each number once. Sort the edge lengths from shortest to longest and hold them against the list 1, 2, 3, …. Graceful means the two lists are the same.
 We cannot promise that yet. What we can promise is how far the two lists can drift apart: for **every** tree there is a numbering where the distance grows more slowly than *any* power of n. Not just more slowly than √n: more slowly than the tenth root, the hundredth root, and so on. **Proved.**

@@ -7393,7 +7393,26 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Before:** at least 5n/7 different lengths for every tree ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)). [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
 * **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
 
-## 49. Exactly graceful: large trees with two leafy nodes
+## 49. Exactly graceful: almost every tree
+
+**Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
+
+1. two neighbouring nodes u, v with at least 5 leaves at u and 6 at v;
+2. at least δn nodes with 13 neighbours, 12 of them leaves;
+3. at least δn nodes with two neighbours, one of them a leaf;
+4. at least (1/3 + δ)n leaves (a random tree has about n/e);
+5. no node with more than n^c neighbours.
+
+n₀ is astronomically large and not computed. Nothing is said about the other trees: **the conjecture stays open.**
+
+![which pairs of numbers are joined near the two ends, and the share of numbers left for the last leaves](figures/almost_law.png)
+
+* **Four steps:** small stars supply exactly the longest lengths; a law on whole numbers says how often each pair of free numbers should be joined; most of the tree is placed at random by that law, piece by piece; the last third, all leaves, is placed exactly. The first and the last step are the theorems on small stars and on plain leaves below; [a real tree with such a front](figures/no_stars_front.png), [one of the pairs of leaves that make the finish exact](figures/switches.png).
+* **By computer:** the law near the ends, a table of about 12,500 whole numbers, checked by four programs in whole numbers. By hand: everything else. No run of the whole construction exists; it starts at enormous n.
+* **Prior work:** [Dumas](notes/papers_read_7.md) (preprint) claims the same statement by another route; not checked by us and not used. Graceful up to a small share of repeated labels: [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577), whose random placing is the method of the third step. The finish uses theorems of [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946) and [Montgomery](https://arxiv.org/abs/1405.6559) as printed.
+* [The whole proof](notes/proofs/almost_all_B_31dec.md) (reader B, with own check), read afresh by a [reader who had seen none of it](notes/proofs/almost_all_fresh_31dec.md); referees [A1](tools/meet/referee/almost_all_A1.md) (who found and mended an error in the middle of the line) and [A2](tools/meet/referee/almost_all_A2.md); first writer [`ALMOST_ALL.md`](src/blurred/ALMOST_ALL.md). All readers are AI models; no mathematician has read it yet.
+
+### Large trees with two leafy nodes
 
 **Theorem (Proved; 31 Dec 2026).** For every γ with 0 < γ ≤ 1/10 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these three properties is **graceful**:
 
@@ -7420,7 +7439,7 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 
 [Proof of both](notes/proofs/no_stars_front_B_31dec.md) (reader B, with own check), by hand; [referee A](tools/meet/referee/no_stars_A.md); first writer [`NO_STARS.md`](src/blurred/NO_STARS.md), whose sections 3 to 7 (runs, and what is missing for almost every tree) are not refereed. In a short search neither was found in print; perfect systems of difference sets are unread.
 
-**Theorem: an exact finish with plain leaves (Proved; 31 Dec 2026).** Number a large tree on n nodes except for m leaves, m at least about n^(1−c) for a small fixed c > 0. If the free numbers, the free lengths and the numbers next to the waiting leaves are evenly spread (four kinds of counts, S1 to S4 on the page), and the sum of all of them is even, then the leaves can be placed so that **every number and every length is used exactly once**. Random sets pass the counts. That the placing of a whole tree delivers them is **open**; with it, almost every tree would be graceful.
+**Theorem: an exact finish with plain leaves (Proved; 31 Dec 2026).** Number a large tree on n nodes except for m leaves, m at least about n^(1−c) for a small fixed c > 0. If the free numbers, the free lengths and the numbers next to the waiting leaves are evenly spread (four kinds of counts, S1 to S4 on the page), and the sum of all of them is even, then the leaves can be placed so that **every number and every length is used exactly once**. Random sets pass the counts. The placing of a whole tree delivers them for almost every tree (top of this section).
 
 ![one switch: two leaves that can take in a third one, or not](figures/switches.png)
 

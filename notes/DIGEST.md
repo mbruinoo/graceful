@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 15:00 UTC (almost every tree is graceful: proved by our rule)
+
+* **The share of trees that can be numbered perfectly tends to all of them as trees grow** (Proved, README 49; [page](proofs/almost_all_B_31dec.md)). It passed two referees, a rewrite and a fresh reader.
+* What to hold against it: it uses published theorems we did not check and a table checked only by computer; no run of the whole construction; a [preprint by Dumas](papers_read_7.md) claims the same theorem, not yet read closely (being read now). Nothing goes to anyone outside.
+* Running: every large tree without busy nodes; the Dumas read; a GIF; the Lean check of the two-star result.
+
 ## 31 Dec 14:00 UTC (the finishing step, with plain leaves: proved)
 
 * **The last step of the new method now works with ordinary leaves only** (Proved, README 49; [page](proofs/switches_B_31dec.md)); it relies on two published theorems. Two gaps remain before "almost every tree".
