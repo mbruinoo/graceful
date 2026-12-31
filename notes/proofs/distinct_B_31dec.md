@@ -11,7 +11,7 @@ C is an absolute constant that may change from line to line. The proof is by han
 No status is set here.
 
 **Second version, 31 Dec, later.** The first version had n^(9/10) and c = 1/130 (1/101 with other sizes). The gain comes from [referee C](../../tools/meet/referee/distinct_C.md)'s lead, *one strip per high hub*, with the repair of its [referee](../../tools/meet/referee/strip_A.md).
-I agree with both, except that the repaired form still had a gap: it needs at least k* pieces at every high hub, and hubs that enter H only to close it can have fewer. Closed here by giving them no strip and serving their pieces in round 0 (§§1, 2). **That last step is mine and has had no other reader.**
+I agree with both, except that the repaired form still had a gap: it needs at least k* pieces at every high hub, and hubs that enter H only to close it can have fewer. Closed here by giving them no strip and serving their pieces in round 0 (§§1, 2). That last step was read by a [second referee](../../tools/meet/referee/strip_C.md): it holds, with one repair of wording ("lowest" common ancestor), made here.
 
 **Read this before putting Theorem 2 at the head of a paper.** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178), dated 27 December 2026, claims a proof checked in Lean 4 that **every tree with n ≥ n₀ nodes is graceful**, n₀ not computed,
 following [Younso's preprint](https://hexagonmath.org/2612.01789v4). If that is right it contains both theorems (take C large enough for the trees below n₀). What was and was not looked at is in §8.
@@ -34,7 +34,7 @@ following [Younso's preprint](https://hexagonmath.org/2612.01789v4). If that is 
 | The reserve, supply and demand | Correct, also for the two lengths at a node with a tail and for a parent that is a high hub |
 | Arithmetic of both tables | Correct; every inequality re-checked with exact fractions |
 | Molloy–Reed as used | Correct as quoted: [Gould, Kelly](https://arxiv.org/abs/2511.11375) Theorem 1.9 states it in full, and the [survey of Kang and others](https://arxiv.org/abs/2106.13733) after Theorem 2.9. The original was **not opened** (paywalled). **No longer needed:** §3 proves what is used |
-| **One strip per high hub** (referee C's lead, repaired by its referee) | **Gap, repaired.** For Theorem 2 it needs k_s ≥ k* at every hub with a strip. Closing H under common ancestors adds hubs with fewer pieces, even none (253 of 1,200 test trees). There may be about n/k* of them, each short of up to \|H\| places a block, about m\|H\|² = n^(1−1.14c) in all, where only n^(1−10.06c) is allowed. Repair: these **linking hubs** get no strip, and their tops go to round 0. (★) holds for their numbers too, since no strip carries them. Theorem 1 does not close H and is not touched |
+| **One strip per high hub** (referee C's lead, repaired by its referee) | **Gap, repaired.** For Theorem 2 it needs k_s ≥ k* at every hub with a strip. Closing H under lowest common ancestors adds hubs with fewer pieces, even none (253 of 1,200 test trees). There may be about n/k* of them, each short of up to \|H\| places a block, about m\|H\|² = n^(1−1.14c) in all, where only n^(1−10.06c) is allowed. Repair: these **linking hubs** get no strip, and their tops go to round 0. (★) holds for their numbers too, since no strip carries them. Theorem 1 does not close H and is not touched |
 | Exponents | They cannot be tested by a program: the estimates begin to speak only far beyond any size that can be run |
 
 ## 2. Set-up
@@ -45,7 +45,7 @@ sums of independent terms).
 **Pieces.** Root the tree. Go up from the leaves and cut out a node when more than h uncut nodes hang at it, itself included; add the root. This gives a set S of at most n/h + 1 **hubs**. For Theorem 2 add all lowest common ancestors of pairs; then |S| ≤ 2n/h + 2. The components left are **pieces** of at most h nodes, each rooted at its top node, whose parent is a hub.
 *After the closure at most one hub hangs below a piece, by one edge (the **tail**):* two hubs with parents in one piece have their lowest common ancestor in that piece, but it is a hub.
 
-**High hubs** H: the **strong** hubs, those with at least k* pieces, and for Theorem 2 also all common ancestors of strong hubs, so that H is closed; the added ones have fewer than k* pieces and are called **linking** hubs. |H| ≤ 2n/k*. The other hubs are **low**.
+**High hubs** H: the **strong** hubs, those with at least k* pieces, and for Theorem 2 also the lowest common ancestor of every two strong hubs, so that H is closed under lowest common ancestors and at most doubles; the added ones have fewer than k* pieces and are called **linking** hubs. |H| ≤ 2n/k*. The other hubs are **low**.
 
 **Rounds.** H: tops at strong hubs. 0: tops at linking and low hubs. j ≥ 1: nodes j steps below their top. n_j nodes in round j.
 
@@ -179,7 +179,7 @@ q_j = (1+θ)n_j/M if the round is not thin (H included), 0 if thin. M is the lea
 
 **High hubs,** from the top down, get numbers in [0, Z_H) so that edges between two of them have different lengths. Each has at most one numbered neighbour, so at most |H| used numbers and 2|H| repeated lengths are excluded. These lengths are below Z_H, and nothing else will be. *Then deal.*
 
-**Low hubs,** from the top down, get numbers in [Z_H, Z). Each has at most two numbered neighbours among the hubs: its parent, and at most one high hub just below it (two would have it as their common ancestor, and H is closed). For all y ≠ y′ in [0, Z), whp at least ρ²(Z−Z_H)/8 numbers x in [Z_H, Z) have |x−y| and |x−y′| in HubD: here d < Z, so the coins are the lengths' own,
+**Low hubs,** from the top down, get numbers in [Z_H, Z). Each has at most two numbered neighbours among the hubs: its parent, and at most one high hub just below it (two would have it as their lowest common ancestor, and H is closed). For all y ≠ y′ in [0, Z), whp at least ρ²(Z−Z_H)/8 numbers x in [Z_H, Z) have |x−y| and |x−y′| in HubD: here d < Z, so the coins are the lengths' own,
 at most CZ_H numbers x have a length below Z_H, the mean is at least ρ²(Z−Z_H)/2 ≥ C(|S|+L), and Bernstein applies. At most 5|S|+1 of them are excluded by used numbers, used lengths, and |x−y| = |x−y′|. So **all edges between hubs get different lengths,** in HubD or below Z_H.
 
 **A round.** *Special* nodes: all nodes of thin rounds, all nodes with a tail, all nodes with parent in E. The others choose blocks as in §3 and are served by the lemma or by round H; u_j of them are left over. Special and left-over nodes are then **placed in reserve** one by one: draw a new uniform block b′ among all m; in b′ take an unused x ∈ Res with |x−y| ∈ ResD unused, y the parent's number.
@@ -269,7 +269,7 @@ Nothing the proof rests on. [`distinct_B.py`](check_distinct_B/distinct_B.py) ([
 | dealing | every number and every length is given to a round at random before the start | |
 | served, left over, special | got a number and a length of its round; tried and did not; did not try | |
 | reserve | numbers and lengths kept back for left-over and special nodes | |
-| strong, linking hub | one with at least k* pieces; one with fewer, counted as high only because it is a common ancestor of strong ones | two huge stars whose centres hang at one node: the node is linking |
+| strong, linking hub | one with at least k* pieces; one with fewer, counted as high only because it is the lowest common ancestor of two strong ones | two huge stars whose centres hang at one node: the node is linking |
 | strip | in each block, one run of consecutive numbers for the tops of one strong hub | |
 | free number | not the number of a strong hub | |
 | thin round | one with fewer than n^(1−6.04c) nodes; goes to the reserve whole | |
