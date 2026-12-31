@@ -8,7 +8,7 @@ The same proof with other sizes gives **c = 1/101**, and every c < 1/100 (§7).
 
 C is an absolute constant that may change from line to line. The proof is by hand and **cites no theorem beyond Bernstein's and Freedman's inequalities**: the matching theorem of Molloy and Reed, cited in DISTINCT.md, is replaced by a lemma proved here in one page (§3), with the same exponent and one logarithm in place of five. The method is the random "nibble" of that literature (Rödl; Frankl, Rödl; Pippenger; Kahn; Molloy, Reed).
 
-**Reader B's verdict: passed, with one small repair.** The argument of [`DISTINCT.md`](../../src/blurred/DISTINCT.md) is correct; its zone for the hubs is too short when there are very few hubs, and one added term mends it (§1).
+**Reader B's verdict: passed, with small repairs.** The argument of [`DISTINCT.md`](../../src/blurred/DISTINCT.md) is correct; its zone for the hubs is too short when there are very few hubs, and one added term mends it; two auxiliary bounds needed a condition in their wording (§1). Referee A, working separately, reached the same verdict; its four points are all covered here.
 No status is set here.
 
 **Read this before putting Theorem 2 at the head of a paper.** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178), dated 27 December 2026, claims a proof checked in Lean 4 that **every tree with n ≥ n₀ nodes is graceful**, n₀ not computed,
@@ -23,7 +23,8 @@ following [Younso's preprint](https://hexagonmath.org/2612.01789v4). If that is 
 | point | outcome |
 |---|---|
 | **Zone for the hubs**, Z = Z_H + C\|S\|/ρ² | **Gap, repaired.** The text needs, with failure at most n^(−10), about ρ²(Z−Z_H)/8 good numbers in the zone. Two brooms joined by an edge have \|S\| = 2; the mean number of good places is then a constant and the claim fails with constant probability. With **Z = Z_H + C(\|S\| + L)/ρ²** it holds, and Z grows by only C n^(2c)L |
-| (F3), (F4) for all y, y′ at once | Correct. The dealing is a fixed random object and only polynomially many sums occur, so parents' numbers may depend on it in any way. "Any interval J" must read "of at most B lengths"; it is used only so |
+| **Wording of (F3), (F4)** (also found by [referee A](../../tools/meet/referee/distinct_A.md)) | Repaired. (F4) as written, for "any interval J", is false: where both numbers lie outside the blocks every term is D(d)q². It is needed, and now stated, only where both lie in the blocks. (F3) is needed, and now stated, for the lengths ≥ Z_H only |
+| (F3), (F4) for all y, y′ at once | Correct. The dealing is a fixed random object and only polynomially many sums occur, so parents' numbers may depend on it in any way. |
 | (★), classes linked through π | Correct: at most one linked d for each y ≥ Z_H. Each coin enters a bounded number of terms, so the sums split into boundedly many independent ones |
 | Mean of R(d) | Correct: at most K+1 blocks a for each sign, and the sign is fixed by a |
 | Left-overs are chosen by the matching | Correct: their number is all that is used, and their new blocks are drawn afterwards |
@@ -50,7 +51,7 @@ For a ∉ E the window has w true blocks, all on one side of a: ε = +1 if above
 
 **Dealing.** Let q_H + Σq_j + 2ρ ≤ 1. Each number x ≥ Z goes independently to X_H, X_j or Res with probabilities q_H, q_j, ρ, or nowhere. All lengths dealt are ≥ Z_H.
 If there are no high hubs, each length goes independently to D_j, ResD, HubD with probabilities q_j, ρ, ρ.
-If there are, cut the blocks into **strips** of g numbers (g divides B) and give strip t a high hub s(t): with k_s tops to serve at s and k = Σk_s, hub s gets at least ⌊(B/g)k_s/k⌋ strips in each block. The numbers ℓ(s) of the high hubs are fixed before the dealing.
+If there are, cut the blocks into **strips** of g numbers (g divides B) and give strip t a high hub s(t): with k_s tops to serve at s and k = Σk_s, hub s gets at least ⌊(B/g)k_s/k⌋ strips in each block (if k = 0, any assignment will do, with q_H = 0). The numbers ℓ(s) of the high hubs are fixed before the dealing.
 For d in strip t let π(d) = d + ℓ(s(t)) if this lies in strip t; otherwise, and for all d < Z, π(d) is undefined. Put d ∈ D_H when π(d) ∈ X_H; if π(d) is undefined, remove d with probability q_H by its own coin. A d that is neither in D_H nor removed goes to D_j, ResD, HubD with probabilities q_j/(1−q_H), ρ/(1−q_H), ρ/(1−q_H), by its own coin.
 
 π is one-to-one, so the classes of the lengths are independent, with probabilities q_j, ρ, ρ. The class of d and the class of x are independent unless x = π(d).
@@ -67,10 +68,10 @@ Fix a round j ≠ H; write q, X, D for q_j, X_j, D_j, also for the indicators; �
 
 * (F1) if y ∉ b: |{x ∈ X∩b : |x−y| ∈ D}| = 𝒟 ± C(√(𝒟L) + L + q²Z_H + 1);
 * (F2) B consecutive numbers hold at most 2qB + CL elements of X, B consecutive lengths at most 2qB + CL of D;
-* (F3) if y ≠ y′ are not in b: |Σ_{x∈b} X(x)(D(|x−y|)−q)(D(|x−y′|)−q)| ≤ CV;
-* (F4) if (y,ε) ≠ (y′,ε′): |Σ_{d∈J} D(d)(X(y+εd)−q)(X(y′+ε′d)−q)| ≤ CV, over the d ≥ Z_H with both numbers ≥ Z.
+* (F3) if y ≠ y′ are not in b: |Σ_x X(x)(D(|x−y|)−q)(D(|x−y′|)−q)| ≤ CV, over the x ∈ b with |x−y| and |x−y′| ≥ Z_H (a subinterval of b, or two);
+* (F4) if (y,ε) ≠ (y′,ε′): |Σ_{d∈J} D(d)(X(y+εd)−q)(X(y′+ε′d)−q)| ≤ CV, over the d ≥ Z_H in J for which **both numbers y+εd and y′+ε′d lie in the blocks,** [Z, Z+M).
 
-*Proof.* In (F3) |x−y| = |x−y′| for at most one x, and by (★) only boundedly many further x have two linked classes. For every other x the three classes are independent, so the term has mean 0 and variance at most q³. (Terms with a length below Z_H are left out here and below.) A coin belongs to one number or one length. As x ↦ |x−y| is one-to-one on b and π is one-to-one, each coin enters at most three terms.
+*Proof.* In (F3) |x−y| = |x−y′| for at most one x, and by (★) only boundedly many further x have two linked classes. For every other x the three classes are independent, so the term has mean 0 and variance at most q³. A coin belongs to one number or one length. As x ↦ |x−y| is one-to-one on b and π is one-to-one, each coin enters at most three terms.
 Bernstein gives the bound, the exceptional x add O(1), and there are polynomially many choices. (F4) is the same with y+εd = y′+ε′d for at most one d. (F1), (F2) are the same with variances at most Bq² and Bq. ∎
 
 **Matching lemma.** *Let F be a set of triples on a point set of size at most n^C (three points each), with at most Δ ≤ n^C triples at a point and at most P ≥ 1 at a pair of points. Put η = (P/Δ)^(1/3)·L. For any set A of points there are disjoint triples in F that cover all but at most*
@@ -110,9 +111,9 @@ This is weaker than Molloy and Reed's theorem (one matching, not a colouring), a
 
 *At a child.* By (F1), 𝒟(1±Cλ) triples; note L/𝒟 ≤ L/(q³B).
 
-*At a number.* Let c₁, …, c_N have b(c_i) = b, N ≤ ΓqB, with parents at y_i. For x ∈ X∩b, deg(x) = Σ_i D(|x−y_i|), and qN ≤ Γ𝒟. Expanding the square, and using (F1), (F2) for the at most Nκ pairs with y_i = y_{i′} and (F3) for the others,
+*At a number.* Let c₁, …, c_N have b(c_i) = b, N ≤ ΓqB, with parents at y_i. For x ∈ X∩b, deg(x) = Σ_i D(|x−y_i|) over the i with |x−y_i| ≥ Z_H (shorter lengths are not dealt). Let N_x ≤ N be the number of these i; qN_x ≤ Γ𝒟. Expanding the square, and using (F1), (F2) for the at most Nκ pairs with y_i = y_{i′} and (F3) for the others,
 
-  Σ_{x∈X∩b} (deg(x) − qN)² ≤ C(Nκ𝒟 + N²V).
+  Σ_{x∈X∩b} (deg(x) − qN_x)² ≤ C(Nκ𝒟 + N²V).
 
 Nothing about the y_i was used. By Cauchy–Schwarz over at most CqB numbers x, and adding over the m blocks, the total of (deg(x) − Γ𝒟)₊ is at most
 
@@ -126,7 +127,7 @@ For d ∈ D, deg(d) = Σ X(y(c)+ε(c)d) over the c counted in R(d). Then
 
   Σ_{d∈D} (deg(d) − qR(d))² ≤ C(|𝒞|κ𝒟 + |𝒞|·qB·V).
 
-Indeed the d counted for one c form an interval of B lengths. Two nodes c, c′ with the same parent have the same interval (if b(c) = b(c′)) or disjoint ones; this gives the first term. Otherwise, if the intervals meet, c′ is counted at an end of c's interval, so there are at most 2 max R ≤ CqB such c′, and (F4) applies to the common part.
+Indeed the d counted for one c form an interval of B lengths. Two nodes c, c′ with the same parent have the same interval (if b(c) = b(c′)) or disjoint ones; this gives the first term. Otherwise, if the intervals meet, c′ is counted at an end of c's interval, so there are at most 2 max R ≤ CqB such c′, and (F4) applies to the common part, where both numbers lie in the blocks b(c), b(c′).
 As |𝒞| ≤ 2qM and |D| ≤ CqM, Cauchy–Schwarz bounds the total of (deg(d) − Γ𝒟(1+Cλ))₊ by C·qM·√(κ𝒟+qBV) ≤ Cλ·qM𝒟, as before.
 
 *Matching.* Remove at most Cλ·qM𝒟 triples so that every point is in at most Δ = Γ𝒟(1+Cλ). Two points lie together in at most 2κ triples: (c,x) and (c,d) determine the third point; for (x,d) there are two possible y and at most κ children each. Apply the matching lemma with A = 𝒞 and P = 2κ. The degrees of the c add up to at least |𝒞|𝒟(1−Cλ) − CλqM𝒟, so at most
