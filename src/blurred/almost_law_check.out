@@ -1,0 +1,8 @@
+unit: densities are whole numbers / 3000000  T 120 R 50 G 35  largest density 0.922
+places: largest error 2.7e-06; splitting: largest error 5.0e-06, sum of all 1.8e-03; centre of the far strip 1.1e-05
+D between 1.3479 and 2.4000
+margin of each of the three parts: 0.00215 (near 0.00215, far 0.00215, thin 0.00215); common cells at least 19
+repair needed at most 0.001325, that is 0.62 of the margin
+flux carried by part 1 : 4.5000
+flux carried by part 2 : 4.5000
+CHECK PASSED

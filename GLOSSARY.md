@@ -1741,3 +1741,9 @@ A pattern of small stars that supplies the longest lengths exactly. The block ha
 Two waiting leaves whose numbers can be chosen in two ways. In the first way they use up certain numbers and lengths. In the second way they leave room for one more leaf, with one more number and one more length, and everything else stays used exactly once. In the picture the blue and the orange leaf are the switch; the red leaf, number 7 and length 6 can be let in or left out. Switches are prepared before the other leaves are placed at random, and take in what the random placing leaves over.
 
 ![one switch in a tree of 17 nodes, both ways](figures/switches.png)
+
+## Almost every tree
+
+"Almost every tree has a property" means: list all trees on n labelled nodes; the share of them that has the property gets as close to 100% as you like when n grows. There can still be infinitely many trees without it. It is said about large trees only, and it is weaker than "every tree". In the picture: near the two ends of the number line, how often each pair of numbers gets an edge in the labelling plan for almost every tree.
+
+![how often each pair of numbers gets an edge near the ends, and the share of leaves](figures/almost_law.png)
