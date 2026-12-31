@@ -94,7 +94,9 @@ theorem run {ω : X.B.Ω} (F : X.Facts ω) {f : V → ℤ} (Gf : X.GoodS ω f) :
           |(coreT (X.S0 ω f) (X.Gc f) t).ev (p j) - coreφ (X.S0 ω f) (X.Gc f) t| ≤ (HH γ X.nV)⁻¹)
       ∧ (∀ j ≤ X.len - 1, ∀ t : X.T2 f,
           X.folF f t - (HH γ X.nV ^ 4)⁻¹ - (PP c X.nV ^ 100)⁻¹ ≤ (X.fol ω f t).ev (p j))
-      ∧ (∀ i, (p (X.len - 1)).env.Floor (X.Cw f i) (PP c X.nV) (X.rw' i)) := by
+      ∧ (∀ j ≤ X.len - 1, ∀ i, (p j).env.Floor (X.Cw f i) (PP c X.nV) (X.rw' i))
+      ∧ (∀ s, RunState (X.S0 ω f) s → X.β ≤ s.s → ∀ t : X.T2 f, (X.fol ω f t).Ok s (PP c X.nV)
+          ∧ (∀ el, (X.fol ω f t).at el ≤ 1000 * PP c X.nV ^ 4 / X.B.z) ∧ (X.fol ω f t).W ≤ 3 * PP c X.nV ^ 4) := by
   have X0 := X.large.X0
   have n0 := X.large.n0
   have S := X.reg.2
@@ -379,7 +381,7 @@ theorem run {ω : X.B.Ω} (F : X.Facts ω) {f : V → ℤ} (Gf : X.GoodS ω f) :
       haveI : Nonempty (Env.Num (pin X.D.F.M (p j)).env) := ne
       rw [e]
       exact runState_after b Rj' (X.Cw f j) o (X.Kw f j)
-  have sb : X.β ≤ (p (X.len - 1)).s := by
+  have sb : ∀ j ≤ X.len - 1, X.β ≤ (p j).s := by
     have ss : ∀ j ≤ X.len - 1, (p j).s = X.B.ξ - ∑ l ∈ range j, ((X.Cw f l).size:ℝ) / X.n'
         ∧ (p j).n' = X.n' := by
       intro j
@@ -393,10 +395,13 @@ theorem run {ω : X.B.Ω} (F : X.Facts ω) {f : V → ℤ} (Gf : X.GoodS ω f) :
         refine ⟨?_, b'⟩
         show (p j).s - ((X.Cw f j).size:ℝ) / (p j).n' = _
         rw [a, b']; ring
-    rw [(ss _ le_rfl).1]
-    exact X.beta_le.trans (X.left f)
+    intro j jN
+    rw [(ss j jN).1]
+    refine le_trans (X.beta_le.trans (X.left f)) (sub_le_sub_left ?_ _)
+    exact sum_le_sum_of_subset_of_nonneg (range_mono jN) fun _ _ _ => div_nonneg (Nat.cast_nonneg _) n'0.le
   refine ⟨p, path, rs, fun j jN => (close j jN).1, fun j jN t => ?_,
-    floors _ (rs _ le_rfl) sb (close _ le_rfl).2⟩
+    fun j jN => floors _ (rs j jN) (sb j jN) (close j jN).2,
+    fun s Rs b' t => ⟨FH.ok s Rs b' t, FH.at_ t, FH.W t⟩⟩
   have h1 := (close j jN).2 t
   have h2 := folS t
   have h3 := (abs_le.1 h1).1
