@@ -1,0 +1,21 @@
+n=   10000 path of equal hubs, legs of 2  largest |e|=    8 (h=16, d=1)   4 sqrt n construction:    99   sqrt n=100
+n=   17510 path of unequal hubs           largest |e|=    6 (h=3, d=4)   4 sqrt n construction:    47   sqrt n=132
+n=   10174 binary tree of hubs            largest |e|=   13 (h=8, d=2)   4 sqrt n construction:    65   sqrt n=100
+n=   10101 star of hubs                   largest |e|=   13 (h=16, d=100)   4 sqrt n construction:    49   sqrt n=100
+n=   10101 pairs of hubs at one node      largest |e|=   13 (h=16, d=50)   4 sqrt n construction:    51   sqrt n=100
+n=   10000 random attachment              largest |e|=   38 (h=64, d=6)   4 sqrt n construction:   100   sqrt n=100
+n=   10000 preferential                   largest |e|=   53 (h=8, d=50)   4 sqrt n construction:    62   sqrt n=100
+n=  100173 path of equal hubs, legs of 2  largest |e|=   15 (h=32, d=1)   4 sqrt n construction:   316   sqrt n=316
+n=  151330 path of unequal hubs           largest |e|=    4 (h=3, d=6)   4 sqrt n construction:   144   sqrt n=389
+n=  100087 binary tree of hubs            largest |e|=   31 (h=8, d=2)   4 sqrt n construction:   206   sqrt n=316
+n=  100173 star of hubs                   largest |e|=   31 (h=8, d=316)   4 sqrt n construction:   157   sqrt n=316
+n=  100173 pairs of hubs at one node      largest |e|=   39 (h=8, d=158)   4 sqrt n construction:   159   sqrt n=316
+n=  100000 random attachment              largest |e|=   98 (h=64, d=9)   4 sqrt n construction:   325   sqrt n=316
+n=  100000 preferential                   largest |e|=  161 (h=128, d=32)   4 sqrt n construction:   202   sqrt n=316
+n= 1000000 path of equal hubs, legs of 2  largest |e|=   28 (h=8, d=1)   4 sqrt n construction:   999   sqrt n=1000
+n= 1339677 path of unequal hubs           largest |e|=    6 (h=8, d=1)   4 sqrt n construction:   391   sqrt n=1157
+n= 1000095 binary tree of hubs            largest |e|=   57 (h=8, d=2)   4 sqrt n construction:   746   sqrt n=1000
+n= 1001001 star of hubs                   largest |e|=  114 (h=8, d=1000)   4 sqrt n construction:   499   sqrt n=1000
+n= 1001001 pairs of hubs at one node      largest |e|=  117 (h=128, d=500)   4 sqrt n construction:   501   sqrt n=1000
+n= 1000000 random attachment              largest |e|=  258 (h=128, d=11)   4 sqrt n construction:  1020   sqrt n=1000
+n= 1000000 preferential                   largest |e|=  624 (h=8, d=407)   4 sqrt n construction:   643   sqrt n=1000

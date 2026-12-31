@@ -1,0 +1,8 @@
+hubs=   10 legs per hub=   10 of 2 nodes: n=     210 largest |e| in pairs=   0, one hub after the other=5
+hubs=  100 legs per hub=  100 of 2 nodes: n=   20100 largest |e| in pairs=   0, one hub after the other=50
+hubs=  100 legs per hub=  100 of 3 nodes: n=   30100 largest |e| in pairs=   1, one hub after the other=34
+hubs=  100 legs per hub=  100 of 7 nodes: n=   70100 largest |e| in pairs=   1, one hub after the other=43
+hubs=  316 legs per hub=  316 of 2 nodes: n=  200028 largest |e| in pairs=   0, one hub after the other=158
+hubs= 1000 legs per hub= 1000 of 1 nodes: n= 1001000 largest |e| in pairs=   0, one hub after the other=0
+hubs= 1000 legs per hub= 1000 of 2 nodes: n= 2001000 largest |e| in pairs=   0, one hub after the other=500
+500 paths of hubs with random legs of 2, c1,c1,c2,c2,...: largest |e| = 0
