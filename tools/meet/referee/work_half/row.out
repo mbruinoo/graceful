@@ -1,0 +1,8 @@
+Lemma 5: min v_m(1+r)/beta, min v/v_m, max v/((1+r)v_m), min V' over (r,w) with w,rw<=1/8
+  v_m(1+r)/beta>=0.863  v/((1+r)v_m)<=1.159  v/v_m>=1.000  V'>=0.863
+N=   60 L=12 U=0 even   n=   1737 sqrt=   42 | resid 8e-01 eq1 8e-01 used-up err 2e-13 min p,q 0.00 zmax/(n/S) 5.30 ellmin/c +0.088 |k(m-m)| 0.677 |D| 32 | slot-tag law gap 3.40e-01 (of 507) | real error: row 12, solo(steady) 43, at hub 4
+N=   60 L=12 U=0 sorted n=   1737 sqrt=   42 | resid 8e-01 eq1 8e-01 used-up err 1e-01 min p,q 0.00 zmax/(n/S) 5.03 ellmin/c -0.023 |k(m-m)| 0.721 |D| 71 | slot-tag law gap 4.30e-01 (of 511) | real error: row 14, solo(steady) 38, at hub 9
+N=   60 L=12 U=300 even   n=   2037 sqrt=   45 | resid 8e-01 eq1 8e-01 used-up err 6e-14 min p,q -0.00 zmax/(n/S) 5.30 ellmin/c +0.088 |k(m-m)| 0.577 |D| 38 | slot-tag law gap 5.47e-01 (of 807) | real error: row 14, solo(steady) 35, at hub 12
+N=   60 L=12 U=300 sorted n=   2037 sqrt=   45 | resid 8e-01 eq1 8e-01 used-up err 1e-01 min p,q -0.00 zmax/(n/S) 5.03 ellmin/c -0.023 |k(m-m)| 0.615 |D| 83 | slot-tag law gap 7.33e-01 (of 810) | real error: row 11, solo(steady) 29, at hub 22
+N=  200 L=14 U=0 even   n=   6049 sqrt=   78 | resid 7e-11 eq1 7e-11 used-up err 7e-10 min p,q 0.00 zmax/(n/S) 1.31 ellmin/c +0.148 |k(m-m)| 0.062 |D| 18 | slot-tag law gap 1.98e-08 (of 1790) | real error: row 18, solo(steady) 71, at hub 5
+N=  200 L=14 U=0 sorted n=   6049 sqrt=   78 | resid 7e-11 eq1 8e-11 used-up err 6e-10 min p,q 0.00 zmax/(n/S) 2.67 ellmin/c +0.103 |k(m-m)| 0.366 |D| 76 | slot-tag law gap 3.49e-09 (of 1796) | real error: row 38, solo(steady) 105, at hub 15

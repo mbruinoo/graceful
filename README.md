@@ -7301,6 +7301,13 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 **A family with an error that does not grow, whatever the degrees (Proved; 31 Dec 2026).** A root, any number of nodes joined to it, and at each of these any number (at least one) of branches of exactly g ≥ 2 nodes, of any shape: the k-th shortest edge can be given length within g + 4 of k. [Proof](notes/proofs/hubs_B_31dec.md) (reader B), first writer [`BELOW_SQRT.md`](src/blurred/BELOW_SQRT.md) with g + 8, [referee A](tools/meet/referee/hubs_A.md). Method: the nodes at the root are numbered against the order of filling, and each branch chooses the end that keeps two counts in step.
 
+**Every tree, below √n (Proved; 31 Dec 2026).** There is a constant K so that every tree on n nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(1/2 − 1/320) of k**. Nothing is assumed about the tree. The gain is tiny and K is not computed, so this is about growth; at sizes one can draw, 4√n above is the better statement.
+
+![a low and a high node that share a stretch of numbers, the row of pieces, measured errors](figures/below_half.png)
+
+* **Method:** a node numbered from the low end and one from the high end share the numbers between them: the branches of the one take one part of the lengths, those of the other exactly the rest. Pieces of the tree are put in an even order (Steinitz; Grinberg and Sevastyanov; signs after Bárány and Grinberg) and paired with pieces nearby; the lengths of the steps come from the maximum of a concave function and Brouwer's fixed point theorem; fractions are rounded after Beck and Fiala.
+* **[Proof](notes/proofs/below_half_B_31dec.md)** by hand, no step by machine (reader B; `sh notes/proofs/check_half_B/run.sh` tests the mechanism, about 30 s). First writer: [`BELOW_HALF.md`](src/blurred/BELOW_HALF.md); [referee A](tools/meet/referee/half_A.md): stands, small repairs, answered on the proof page.
+
 **Error of order (log n)², whatever the degrees, unless some node has many heavy branches (Proved; 31 Dec 2026).** Root the tree, take h ≥ 2, and let d be the largest number of children with at least h nodes below them (themselves included) at any one node. Then the k-th shortest edge can be given length within **d·log₂ n + 56h(log₂ n + 2)²** of k. So, for trees where every node has at most d children that are not leaves, d fixed, the error is of order (log n)²; and a tree whose error must be a power n^a has, under every root, a node with more than about n^a children that carry n^a nodes each.
 
 ![a tree of 14 nodes and its linear diagram, error 1](figures/even_branches_B.png)

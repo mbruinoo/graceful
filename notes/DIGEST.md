@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 06:58 UTC (every tree: the square root beaten, status not yet set)
+
+* The every-tree error can be made a little smaller than the square root of the size, by a tiny margin. Both readers passed it.
+* A tighter constant for the square-root version is being written up by its second reader.
+
 ## 31 Dec 05:22 UTC (different lengths; and an outside claim to weigh)
 
 * Every tree can be numbered with almost all edge lengths different, with a rate. A reader passed it; status not yet set.

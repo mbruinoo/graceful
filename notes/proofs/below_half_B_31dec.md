@@ -103,8 +103,8 @@ If C ≤ n^(1/2−a) at the end, make all light branches of the row local and gi
 
 **Order and sides.** Order the row by Lemma 3 with (steps/X, light nodes/X, contacts/(ωC)) minus the mean, d = 3. A piece can be used either way round (which colour is low). Choose by Lemma 4, d = 5, with the vectors: 1 (is the top node high or low); high minus low steps; and contacts, light nodes, ν-mass Σcν, each at low hubs minus at high hubs; each entry divided by its bound (1, X, ωC, X, X). Turning a piece round changes the sign of all five.
 
-**(2)** *At the step where the share v of the row's steps is done:* the share of its pieces begun is v ± Kω; the share of the contacts of the low hubs, and of the high hubs, is v ± Kω; the light mass begun at low hubs, and at high hubs, is ½vM_ℓ ± KX; high minus low steps, and ν-mass at low minus at high hubs, are at most KX; high minus low top nodes at most 10.
-(After k pieces: steps kS/N_r ± 4X, etc., N_r the number of pieces in the row; divide by S and use X ≤ ωS.) In particular C_low, C_high = ½C(1 ± Kω).
+**(2)** *At the step where the share v of the row's steps is done:* the share of its pieces begun is v ± Kω; the share of the contacts of the low hubs, and of the high hubs, is v ± Kω; the light mass begun at low hubs, and at high hubs, is ½vM_ℓ ± KX(1+r), r = M_ℓ/S ≤ R, and the two differ by at most KX; high minus low steps, and ν-mass at low minus at high hubs, are at most KX; high minus low top nodes at most 10.
+(After k pieces: steps kS/N_r ± 4X, etc., N_r the number of pieces in the row; divide by S and use X ≤ ωS. For the light mass: it is kM_ℓ/N_r ± 3X, and k = vN_r ± 4XN_r/S, which gives the term X·M_ℓ/S.) Note X(1+r) ≤ ωS(1+R) ≤ 2ωn. In particular C_low, C_high = ½C(1 ± Kω).
 
 ## 6. The even row
 
@@ -113,14 +113,14 @@ Continuous time 0 ≤ t ≤ 1, light mass r = M_ℓ/S per unit of spine, total s
 *End hubs*, speed v_e(t) on [0,w) and its mirror image: hub at t with hub at 1−t. Their boxes give speed r·I(t), I(t) = ∫₀^t 2v_e/(1−2u)du up to w, constant on [w,1−w], mirrored.
 
 **Lemma 6.** The total speed can be made constantly β, with v_e ≥ 0 and 0.8β/(1+r) ≤ v_m ≤ β/(1+r). The spine speed v = v_mH + v_e is then continuous, v_m on [w,1−w], decreasing on [0,w], and v_m ≤ v ≤ min(β, 1.25(1+r)v_m).
-*Proof.* On [w,1−w] the condition is v_m(1+r) + rI(w) = β. With Y = (I(w)−I)/v_m, on [0,w] it becomes v_e/v_m = ½ + r(1−t/w) + rY; and −Y′ = 2(v_e/v_m)/(1−2t), Y(w) = 0. Solve this linear equation backwards: Y ≥ 0, decreasing. As 2/(1−2t) ≤ 8/3 and rw ≤ 1/8,
-Y(0) ≤ (8/3)·w·(1+r)/2·e^(1/3) < 2w(1+r), so rY(0) ≤ (1+r)/4. Now v_m = β/(1+r+rY(0)), and v = v_m(1+r(1−t/w)+rY). ∎
+*Proof.* On [w,1−w] the condition is v_m(1+r) + rI(w) = β. With Y = (I(w)−I)/v_m, on [0,w] it becomes v_e/v_m = ½ + r(1−t/w) + rY; and −Y′ = 2(v_e/v_m)/(1−2t), Y(w) = 0. Solve this linear equation backwards: Y ≥ 0, decreasing. As 2/(1−2t) ≤ 8/3 and rw ≤ 1/8, and ∫₀^w(½ + r(1−t/w))dt = w(1+r)/2,
+Y(0) ≤ (8/3)·w(1+r)/2·e^(1/3) < 2w(1+r), so rY(0) ≤ (1+r)/4. Now v_m = β/(1+r+rY(0)), and v = v_m(1+r(1−t/w)+rY). ∎
 
 Let V(t) = ∫₀^t v/∫₀¹ v, the share of the row done. ∫₀¹v ≤ v_m(1 + rw + 2w·(1+r)/4) ≤ 1.25v_m, so **V′ ≥ 0.8**, and V′ ≤ KR.
 Let **π** be the measure on [0,1]² that says which shares are paired: from (V(t), V(t+w)) and its mirror image under exchange, weight ½v_m dt each, and from (V(t), V(1−t)), weight v_e dt, all over ∫v. **π is symmetric and both its marginals are uniform** (hubs at t are used with total speed v(t)).
 Given one share v′, its partners are at most three, monotone in v′, with weights that are monotone functions of v′ on [0,V(w)], [V(w),V(1−w)], [V(1−w),1]. (M)
 
-*Uniformity in use.* Let N₁(v) be the light mass of the low hubs owning contact shares ≤ v, N₂ for high hubs; by (2) both are ½vM_ℓ ± K(X+ωM_ℓ) = ½vM_ℓ ± Kωn. Integrals ∫g dN₁ of a function g of total variation B therefore equal ½M_ℓ∫g dv ± KωnB. (U)
+*Uniformity in use.* Let N₁(v) be the light mass of the low hubs owning contact shares ≤ v, N₂ for high hubs; by (2) both are ½vM_ℓ ± K(X(1+r)+ωM_ℓ) = ½vM_ℓ ± Kωn. Integrals ∫g dN₁ of a function g of total variation B therefore equal ½M_ℓ∫g dv ± KωnB. (U)
 
 ## 7. The plan
 
@@ -155,7 +155,7 @@ Total: (A+S+M_ℓ)/β = n₀. By Lemma 6, **1 ≤ z⁰_i ≤ 1.25(1+r)/β = 1.25
 (i) 1/z⁰_i is a value of v within the step, and changes in v there are ≤ K·R/(wn) ≤ ω. Solo boxes of U and rich pieces: W/n₀ ± Kω.
 (ii) Pair boxes. Their speed is Σ over low and high hubs of (light mass) × ∫(1/length)·1[i in the box] over partners. As a function of the hub's share this has variation ≤ K/(wn) by (M), as the model's lengths are wT or T(1−2t); so by (U) replacing real light mass by the uniform one costs Kωn/(wn). Hubs are off their share by KωS steps, a time ≤ Kωn; this changes 1/length by a factor 1 ± Kω/w,
 and changes which boxes contain i only for boxes with an end within Kω of i: mass ≤ Kωn by (M), (U), over ½wn. In all Kω/w. The factor 1−2θ costs Kθ.
-(iii) Rest boxes: hubs between y and 2y steps from the end, y ≥ X, have light mass ≤ K(yR+X) ≤ KyR by (2), of which 4θ is used, in boxes of length ≥ y: rate ≤ KθR for each of ≤ log₂n doublings. The box of the last X steps: mass ≤ KθXR, length ≥ X.
+(iii) Rest boxes: hubs between y and 2y steps from the end, y ≥ X, have light mass ≤ yr + KX(1+r) ≤ KyR by (2), of which 4θ is used, in boxes of length ≥ y: rate ≤ KθR for each of ≤ log₂n doublings. The box of the last X steps: mass ≤ KθXR, length ≥ X.
 (iv) |ρ_i|/z⁰_i ≤ ρ̄. — All are ≤ KθR log n since ω/w, ρ̄ ≤ Kθ. ∎
 
 **(5)** Lemma 2 gives Σψ(z_i/z⁰_i) ≤ 2δ̄·Σ(z_i+z⁰_i) ≤ Kδ̄n = Kδ̄R·S.
@@ -167,7 +167,7 @@ Pair boxes lost have an end in between: their mass is ≤ K(τ+ω)n by (M), (U),
 
 **(7) |Σ_{J∋i}κ_J(m_a−m_b)| and |Σ_{J∋i}κ_J(ν_a−ν_b)| are ≤ KωR³/w.** Solo boxes contribute 0. *Move every hub to its share* (its place in the row = its share of contacts): places move by KωS steps, times by ≤ KωS·1000R = Kωn, so by (3) lengths change by factors 1 ± KωR/w, and boxes that begin or stop to contain i have mass ≤ Kωn, rate ≤ KωR/w. Also C_low/C_high = 1 ± Kω. After this, by the symmetry of π,
 the sum is 2(1−2θ)∫g dN with N(v) = (light mass, or ν-mass) of low hubs up to share v minus that of high hubs, and **one and the same g** for both: g(v) = Σ over the partners v′ of v with i between, weight/(time between v and v′). By (2), |N| ≤ K(X+ωn) ≤ Kωn (ν-mass is at most light mass).
-Variation of g: the weights give K/min length ≤ KR/(wn); a length changes only as time passes its two ends, so window lengths, at most KwRS steps or a time KwRS·1000R = KwRn, have variation ≤ KwRn, and end boxes too; this gives KwRn/(wn/4R)² = KR³/(wn). Product: KωR³/w. ∎
+Variation of g: the weights give K/min length ≤ KR/(wn); the length of a box is (start time of one end) − (start time of the other), and in each of the families of (M) both are monotone functions of v. Window boxes that contain i have their ends within the largest window length of i, at most KwRS steps or a time KwRS·1000R = KwRn, so each end's time changes by at most that in all, and the length has variation ≤ 2KwRn. The ends of end boxes stay in the two end zones, again KwRS steps. This gives KwRn/(wn/4R)² = KR³/(wn). Product: KωR³/w. ∎
 
 **(8) |D| ≤ G := KωR⁴n/w.** B_i = 1−Σκ(ν_a+ν_b)/2 ≥ 1−Σκ(m_a+m_b)/2 = g_i/z_i ≥ 1/(2000R), and d_i = ±1/B_i + z_iΣκ(ν_a−ν_b)/(2B_i). The second parts sum to ≤ n·KωR³/w·R. For the first: partial sums of ±1 are ≤ KωS; 1/B has variation ≤ KR²·(sum of all rates, each box twice) ≤ KR²(n·4R/(wn) + 2 + KθR log n) ≤ KR³/w. By parts: ≤ KωS(R³/w+R). ∎
 
@@ -203,6 +203,18 @@ Repairs, all written in above: (a) the comparison point's β was defined through
 (c) slots of hubs in U cost another |U| (3|U| in Theorem 2); (d) "p, q ≥ 0" and Σz = n hold at the fixed point only, which is where they are used; (e) the bare row needs its own line.
 
 **No step is machine-only**, there or here.
+
+**Answer to [referee A](../../tools/meet/referee/half_A.md)** (read after this page was written and pushed; A's verdict: stands, small repairs; A also finds no circle and no gap).
+
+| A's repair | here |
+|---|---|
+| 1. Section 5, light mass begun is v·M_ℓ up to KX(1+r), not KX | **Right, and my first version had the same slip.** Changed: (2), (U) and (4)(iii). Nothing after them changes, because X(1+r) ≤ 2ωn and (U) had already allowed Kωn; (7) uses the difference low minus high, which is ≤ KX directly from the signs |
+| 2. (4)(i): KωR/w in place of Kω/w | Not needed here: each cost in (4)(ii) is a mass ≤ Kωn over a length ≥ ½wn, or a relative change of a length, Kωn/(wn); with item 1 put in this is still Kω/w. A's weaker bound would also do |
+| 3. (7): the reason for the variation of g | My reason was as short as the original's. Changed: the monotone ends are now written out, for window boxes and end boxes |
+| 4. Lemma 5 there (Lemma 6 here): ∫(1−t/w) = w/2 must be used | Already used here; now said |
+
+*The cited theorems:* what is used of Steinitz, Grinberg–Sevastyanov and Bárány–Grinberg is proved in section 1 (Lemmas 3 and 4; signs with 2d in place of 2d−1, hence 10 for 9), so nothing rests on the exact statements in print.
+*A's runs that did not converge* (N = 60 with 12 steps, and uneven orders) are outside the proof's range. The runs below settle at N = 60 with 5 to 9 spine nodes per piece, even order, no clipping; that is evidence about other trees, not an explanation of A's.
 
 **This page.** [`check.py`](check_half_B/check.py), written from the argument, not from the writer's programs; [`run.sh`](check_half_B/run.sh), under a minute; [output](check_half_B/run.out). It tests the mechanism; the bound itself says nothing at such sizes.
 
