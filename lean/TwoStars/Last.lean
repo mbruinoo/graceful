@@ -12,9 +12,9 @@ namespace TwoStars
 
 namespace Env
 
-variable {E : Env} {C : Piece} {e P : ℝ} {r : ℕ} [Nonempty (Num E)]
+variable {E : Env} {C : Piece} {P : ℝ} {r : ℕ} [Nonempty (Num E)]
 
-theorem last_choice (T : E.Time C e P r) (s : Fin C.size) (A : (Fin s.1 → Num E) → Finset (Num E)) (q : ℝ)
+theorem last_choice (T : E.Floor C P r) (s : Fin C.size) (A : (Fin s.1 → Num E) → Finset (Num E)) (q : ℝ)
     (h : ∀ v, q ≤ ∑ z ∈ A v, E.Q C s.1 v z) (col : E.Pr C (fun u => ¬ Good6 C u) < q) :
     ∃ u : Fin C.size → Num E, (∀ j : Fin C.size, 0 < E.Q C j (upto u j.1 j.2.le) (u j)) ∧ Good6 C u
       ∧ u s ∈ A (upto u s.1 s.2.le) := by
