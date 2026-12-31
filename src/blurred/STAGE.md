@@ -1,6 +1,6 @@
 # The stage lemma: one scale placed exactly, and errors that do not grow (31 Dec 2026)
 
-[Brief](../../notes/briefs/2026-12-31_stage_lemma.md), [second brief](../../notes/briefs/2026-12-31_stage_repairs.md) · continues [`SCALES.md`](SCALES.md) (§§1, 2, 5 and words) · **AA** = [`almost_all_B`](../../notes/proofs/almost_all_B_31dec.md), **SW** = [`switches_B`](../../notes/proofs/switches_B_31dec.md) · checks [`stage_modes.py`](stage_modes.py) ([output](stage_modes.out)), [`stage_walk.py`](stage_walk.py) ([output](stage_walk.out)) · referees of the first version: [A1](../../tools/meet/referee/stage_A1.md), [A2](../../tools/meet/referee/stage_A2.md). **This is the second version, rewritten after them; not yet refereed.**
+[Brief](../../notes/briefs/2026-12-31_stage_lemma.md), [second brief](../../notes/briefs/2026-12-31_stage_repairs.md) · continues [`SCALES.md`](SCALES.md) (§§1, 2, 5 and words) · **AA** = [`almost_all_B`](../../notes/proofs/almost_all_B_31dec.md), **SW** = [`switches_B`](../../notes/proofs/switches_B_31dec.md) · checks [`stage_modes.py`](stage_modes.py) ([output](stage_modes.out)), [`stage_walk.py`](stage_walk.py) ([output](stage_walk.out)) · referees of the first version: [A1](../../tools/meet/referee/stage_A1.md), [A2](../../tools/meet/referee/stage_A2.md). **Third version:** the second was read as a whole by referee C ([report](../../tools/meet/referee/stage_C.md)): *Lemma S stands with changes*; their five changes are made here and marked (C). Reader B's clean version is still to be written.
 
 ## 0. What was found
 
@@ -8,7 +8,7 @@
 
 **Lemma S (unrefereed), §3:** *behind the corner and away from the middle, each stage can be carried out exactly, and leaves the next stage a state as good as the one it received.*
 
-The corner behind the start is done in [`CORNER.md`](CORNER.md) (unrefereed), for all trees with degrees at most Δ and at least δn leaves, whatever their bare paths. There remains **the last part**, from places of order N/100 to the middle (§5).
+The corner behind the start is done in [`CORNER.md`](CORNER.md) (unrefereed), for all trees with degrees at most Δ and at least δn leaves, whatever their bare paths. The last part, up to the middle, is in [`MIDDLE.md`](MIDDLE.md) (unrefereed).
 
 ![a graceful tree of 60 nodes built part by part, and its linear diagram](../../figures/scales.png)
 
@@ -29,9 +29,9 @@ The corner behind the start is done in [`CORNER.md`](CORNER.md) (unrefereed), fo
 
 ### 0.2 Constants, in the order in which they are chosen
 
-δ, Δ given; γ = 1/10; λ = δ/8 (the waiting leaves' share of the edges). Then η, small against λ. Then ε, small against η and λ; **κ = 10ε**; ω = ε/20. h ≤ 8ε²/λ is the shift of SCALES Proposition 1, so h ≤ ω. Then μ, ν, C: positive constants depending on all these (C grows, μ and ν shrink from line to line). Then powers: c₂ (forgetting, §4.2), c₃ = min(c₂, γ)/4, c₄ = min(c₃, 1/1000)/2. **Last a₀, tiny against c₄**, and ρ = s^(−a₀), P = s^(Ka₀) with K an absolute multiple of Δ. s₀ after everything.
+δ, Δ given; γ = 1/10; λ = δ/8 (the waiting leaves' share of the edges). Then η, small against λ. Then ε, small against η and λ (also for MIDDLE Lemma 6); **κ = 10ε**; ω = ε/20. h ≤ 8ε²/λ is the shift of SCALES Proposition 1, so h ≤ ω. Then μ, ν, C: positive constants depending on all these (C grows, μ and ν shrink from line to line). Then powers: c₂ (forgetting, §4.2), c₃ = min(c₂, γ)/4, c₄ = min(c₃, 1/1000)/2. **Last a₀, tiny against c₄**, and ρ = s^(−a₀), P = s^(Ka₀) with K an absolute multiple of Δ. s₀ after everything.
 
-*Sizes to remember:* used in advance at most s^(1−a₀); kept leaves s^(1−4a₀); choices for one repair s^(1−5a₀); left over by the matching s^(1−c₄).
+*Sizes to remember:* dedicated about s^(1−a₀); really used in advance at most Cs^(1−4a₀)/κ; kept leaves s^(1−4a₀); choices for one repair s^(1−5a₀); left over by the matching s^(1−c₄).
 
 ## 1. The ideal stage
 
@@ -117,22 +117,22 @@ Both are right up to Ce₁s². Add τ₁·(t−mean) to c at both ends: the *sum
 
 ## 3. The lemma
 
-**The order and the sides.** Take the order of SCALES Lemma 2 with its parcels (connected, about √s nodes). *Each parcel tosses a coin* which of its two colours is at the low end. A window of κs nodes has about √s parcels; so in every window the numbers of low and high inner nodes and waiting leaves agree up to s^(4/5), except with probability exp(−s^(1/20)). An edge between two parcels may then join two numbers at the same end; it gets a *short* length.
+**The order and the sides** (C)**.** Take an order with connected parcels such that for every s ≥ s₀: the first s nodes placed after the start have at most C√s edges out (edges to the start not counted) and are cut into at most C√s parcels, and every window has leaf share ≥ δ/2−o(1). CORNER §4 gives it, from SCALES Lemma 2. *Each parcel tosses a coin* which of its two colours is at the low end. A window of κs nodes has about √s parcels; so in every window the numbers of low and high inner nodes and waiting leaves agree up to s^(4/5), except with probability exp(−s^(1/20)). An edge between two parcels may then join two numbers at the same end; it gets a *short* length.
 
 **Waiting leaves.** In each window choose leaves at random so that they are the share λ of the edges (there are enough: the order gives at least a share δ/2−o(1)), and further leaves, about s^(1−4a₀) in a stage, as **kept** leaves. Only leaves whose neighbour is in the same parcel and is not an end node. Every other node, other leaves included, is called an inner node.
 
 **State at the start of stage j** (s = s_j):
 1. all places below s are used, and all numbers of the stages before j;
-2. in advance only elements dedicated to stages before j have been used (and at most 4s₀ elements of the start, all ≥ s₀²−1: [`CORNER.md`](CORNER.md));
+2. (C) in advance have been used: elements dedicated to stages before j, at most Cs′^(1−4a₀)/κ of them at each scale s′; at most Cs^(1−4a₀)/κ numbers exchanged between the stages j−1 and j; and at most 5s₀ elements of the start, all ≥ s₀²−1 ([`CORNER.md`](CORNER.md));
 3. all edges between placed nodes are used, except those of the kept leaves of stage j−1, which have no numbers yet;
 4. at most s^(3/5) short lengths are used, all ≤ 4s;
 5. **where the kept leaves are:** for each end and each place z ∈ [s, (1+5.1ε)s] there are at least s^(1−5.5a₀) kept leaves of stage j−1 whose parent is at this end, on x, with z−x ∈ F_j (F_j ⊂ [(½+4.1ε)s, (½+7ε)s]). In the first stage old open edges do their work, see CORNER §5.
 
 > **Lemma S.** *Let all random choices of §1 and of the parcels be typical, s₀ ≤ s = s_j ≤ N/100. From a state at the start of stage j one gets to a state at the start of stage j+1 by placing the next nodes of the order.*
 
-*Used in advance is at most Cs^(1−a₀)/κ at each scale,* always: only dedicated elements are, and an element is in the range of O(1/κ) stages. **So the error coming in is below e₀, whatever happened before.**
+*Why the bound in 2 passes on* (C). One stage really uses in advance: end nodes and their places s^(1/2+2γ), places of O_j s^(1/2+2γ), F_j and G_j at most Cs^(1−c₄), K1_j and K2_j at most 2s^(1−4a₀). An element is in the range of O(1/κ) stages. **So the error coming in is below e₀, whatever happened before.** *And it is a small share of the thin counts too:* the numbers y ∈ N_j with g+y ∈ O_j are about s^(1−a₀), with two conditions s^(1−2a₀); both are more than Cs^(1−4a₀)/κ, whichever elements are missing.
 
-*The counts.* The stage takes n′ nodes, end nodes and kept leaves not counted; let p be the number of its pieces (§4.1), p ≤ s^(1/2+2γ). Inside pieces and at waiting leaves there are n′−p edges. Take n′ so that n′−p = |Z|, the number of free places due; differences up to s^(2/3) are removed by declaring some waiting leaves kept, or the reverse. Are there n′ numbers due? *Count from the first stage on, not from stage to stage:* the nodes placed since then, up to the end of this stage, number (edges placed since then)+(components formed since then). These edges have used all places from the first stage's up to s_{j+1}, those in advance and the short ones. The numbers of the stages from the first to j are as many as these places, up to O(s^(2/3)). So numbers and nodes agree up to O(s^(1−a₀)/κ)+(components), and there are at most C√s components. *This is a statement about the total, so these differences do not add up over the stages.* The same holds up to O(s^(4/5)) more at each end separately. Move the surplus at each end: take that many numbers of stage j+1 (in I°s, evenly spread, not dedicated), or give them to it. Then (3) holds.
+*The counts.* The stage takes n′ nodes, end nodes and kept leaves not counted; let p be the number of its pieces (§4.1), p ≤ s^(1/2+2γ). Inside pieces and at waiting leaves there are n′−p edges. Take n′ so that n′−p = |Z|, the number of free places due; differences up to s^(2/3) are removed by declaring some waiting leaves kept, or the reverse. Are there n′ numbers due? *Count from the first stage on, not from stage to stage:* the nodes placed since then, up to the end of this stage, number (edges placed since then)+(components formed since then). These edges have used all places from the first stage's up to s_{j+1}, those in advance and the short ones. The numbers of the stages from the first to j are as many as these places, up to O(s^(2/3)). So numbers and nodes agree up to O(s^(1−4a₀)/κ)+(components), and there are at most C√s components. *This is a statement about the total, so these differences do not add up over the stages.* The same holds up to O(s^(4/5)) more at each end separately. Move the surplus at each end, at most Cs^(1−4a₀)/κ numbers, not dedicated: take them from N_{j+1} ∩ I°s_j, or give them from N_j ∩ I°s_{j+1}, that is from [½+4.2ε, ½+5.8ε]s (C). There are ≥ νs of each. Then (3) holds. (The surplus is counted from the first stage and not added up, so this too passes on.)
 
 ## 4. Proof of Lemma S
 
@@ -153,12 +153,12 @@ Lemma 3 gives c, i, J_I, J_L for the actual N_l, N_h, Z. We follow AA §§4.2–
 **The tests.** Those of AA that involve no end node are **core tests**: Σc(y)ι(y)/m_l and /m_h (value 1), the row sums of the walk Σ_yW(x, y)/((M/m)c(x)) (value 1), and Σ_{x+y=z}J_I(x, y)ι(x)ι(y) (value i(z)). They have these values at the start by Lemma 3. All others are **side tests**. *The ideal value of a side test is its own value at the start;* we need only that this value is between ν and C. They are:
 * (g) the normalisers with χ: Σc(y)ι(y)χ_g(y)/m, the same with χ_gχ_{g′}, and Σ_yW(x, y)χ_{g′}(y)/((M/m)c(x));
 * (D1) Σ_{y ∈ I°s}W(x, y)/((M/m)c(x)); (D2) for x ≠ x′ in the core at one end, |x−x′| ≤ ωs: sΣ_{y ∈ I°s}J_I(x, y)J_I(x′, y)ι(y)ι(x+y)ι(x′+y); (D3) Σ_{x ∈ A}c(x)ι(x)/m for a fixed division of I°s into intervals A of length ωs/4;
-* (S1) as in AA, for the matching: for each slot, number and place the sum of w = J_L(x→y)/((n_h/m_l)c(x)(1−c(y))(1−i(x+y))) (or n_l/m_h), with V(x) for slots, ι(y), ι(x+y). Here the value at the start is exactly 1;
+* (S1) as in AA (C), over both systems, n_h/m_l standing for n_l/m_h in the second: for a slot on x: Σ_yJ_L/((n_h/m_l)c(x))·ι(y)ι(z); for a number y: Σ_xJ_L/((n_h/m_l)c(x)(1−c(y)))·V(x)ι(z); for a place z: ΣJ_L/((n_h/m_l)c(x)(1−i(z)))·V(x)ι(y). At the start they are exactly 1. At the end ι(y) = 1/(1−c(y)) and ι(z) = 1/(1−i(z)) for free elements, up to a power of s; so they are the sums of w = J_L/((n_h/m_l)c(x)(1−c(y))(1−i(z))) over the free triples;
 * (Q1), (Q2) for kept leaves, §4.4.
 
 *Why the values at the start are between ν and C.* J_I ≤ C/s everywhere and ≥ μ/s for a set of ≥ μs/2 partners y; so each sum is, up to constants, a *count* of numbers y ∈ N_j with y ∈ I°s, g+y ∈ O_j, and so on, divided by its mean. Such counts were fixed at the beginning and are typical (§1); missing elements change them by a small share. **No statement is needed about how the law of this stage depends on the past.** (This replaces the wrong claim of the first version, A2's gap 1, that the (g) tests start at 1. They start at 1−θ with a θ of size s^(−a₀), different for different g.)
 
-**The walk forgets where it began.** All at one good time, with W fixed for the piece. The measure W/ΣW on pairs (low, high) has the marginals π*_l ∝ c(x)ι(x)F_x and π*_h, F_x the row test; and π* = π(1±O(e)), π = cι/m, e the largest error of a core test. One step of the walk takes the law fπ* to f̄π*, f̄(y) the average of f with weights W(·, y).
+**The walk forgets where it began.** A time is *good* if all core tests are within s^(−c₃) of their value and all side tests at least half of theirs. All at one good time, with W fixed for the piece. The measure J_I(x, y)ι(x)ι(y)ι(x+y), normed, on pairs (low, high) has the marginals π*_l ∝ c(x)ι(x)F_x and π*_h, F_x the row test; and π* = π(1±O(e)), π = cι/m, e the largest error of a core test. One step of the walk takes the law fπ* to f̄π*, f̄(y) the average of f with weights W(·, y).
 
 > **Lemma 4.** *There are c₂ > 0 and k₁, depending on Δ, δ, ε only, such that at a good time: if a node has a law ≤ P/s at each number, then every node D = ⌈γ ln s/(2 ln Δ)⌉ or more steps below it (with no factor χ between) has the law π*(1±s^(−2c₂)).*
 
@@ -168,7 +168,7 @@ Lemma 3 gives c, i, J_I, J_L for the actual N_l, N_h, Z. We follow AA §§4.2–
 
 **Near nodes are few.** Below each of the at most two nodes of a piece that touch end nodes there are at most 2Δ^D ≤ 2Δs^(γ/2) **near** nodes. There are at most s^(1/2+1.2γ) pieces, so at most s^(1/2+2γ) = s^(0.7) near nodes in the stage. *For near nodes we use only that each is at a given number with probability at most P/s.* That is clear, as all normalisers are ≥ ν/2.
 
-**Drift.** All other nodes have the law π(1±O(e′)), e′ = e+s^(−c₂), by Lemma 4 (also below the second touching node). So AA 4.6 goes through for them: pairs (upper, lower) have the law W/ΣW·(1±O(e′)), a place z is used at the rate i(z)ι(z), and the first-order terms cancel in every factor. The near nodes of a piece, k′ of them, add at most Pk′/s to the expected change of a test, like the "exceptional items" of AA. With q_C = k/s·C, k the size of the piece:
+**Drift.** All other nodes have the law π(1±O(e′)), e′ = e+s^(−c₂), by Lemma 4 (also below the second touching node). So AA 4.6 goes through for them: pairs (upper, lower) have the normed law J_Iιιι·(1±O(e′)), a place z is used at the rate i(z)ι(z), and the first-order terms cancel in every factor. The near nodes of a piece, k′ of them, add at most Pk′/s to the expected change of a test, like the "exceptional items" of AA. With q_C = k/s·C, k the size of the piece:
 
 > core tests: |E ΔΦ| ≤ K₁e′q_C+ω(C); side tests: |E ΔΦ| ≤ P·e′q_C+ω(C); ω(C) = P(1+k′)/s+Pk²/s²+Pk³/s².
 
@@ -200,10 +200,10 @@ Kept leaves of this stage are drawn with the tests like the waiting ones: V*(x) 
 
 | quantity | size at scale s | adds up over stages? |
 |---|---|---|
-| used in advance | ≤ Cs^(1−a₀)/κ | no: only O(1/κ) stages reach a scale |
-| nodes minus numbers due | O(s^(1−a₀)/κ+√s) | no: counted from the first stage on (§3) |
-| low minus high | O(s^(4/5)) for nodes, O(s^(1−a₀)/κ) for numbers | no: the same |
-| sum of parents and leaves minus sum of places | O(s^(2−a₀)/κ) | no: steered to 0 in each law |
+| used in advance | ≤ Cs^(1−4a₀)/κ | no: only O(1/κ) stages reach a scale |
+| nodes minus numbers due | O(s^(1−4a₀)/κ+√s) | no: counted from the first stage on (§3) |
+| low minus high | O(s^(4/5)) for nodes, O(s^(1−4a₀)/κ) for numbers | no: the same |
+| sum of parents and leaves minus sum of places | O(s^(2−4a₀)/κ) | no: steered to 0 in each law |
 | error of the law of a stage | s^(−2c₃) | no: absorbed by the next law |
 | kept leaves | s^(1−4a₀) | no: gone after one more stage |
 | short lengths | O(√s) for each stage | yes: O(√s) in all, a geometric sum |
@@ -214,7 +214,9 @@ Kept leaves of this stage are drawn with the tests like the waiting ones: V*(x) 
 ## 5. What is still missing for Target A
 
 1. *The corner:* done in [`CORNER.md`](CORNER.md), unrefereed. There numbers and places are counted from the corner, not from the end of the line; x+y = z stays true.
-2. **The last part,** from s = N/100 to the middle. The width goes over from growing to constant; short lengths and places in use come near each other; low and high meet. Then the finish of SW, whose conditions (S1)–(S4) and parity are to be checked for the last window. I expect no new idea, but it is not written.
+2. *The last part,* from s of order N/200 to the middle: [`MIDDLE.md`](MIDDLE.md), unrefereed.
+
+*Kept back for MIDDLE:* three thin random sets of numbers and lengths, taken out before the coins for dedicated elements are thrown, and one node q with its neighbours. The stages do not see them.
 
 **Larger degrees:** Δ enters through ρ^(Δ+1) in §4.1 and Δ^D in §4.2. Not done.
 
@@ -230,5 +232,7 @@ Kept leaves of this stage are drawn with the tests like the waiting ones: V*(x) 
 | A1: parents are not r times inner nodes after the restriction | Lemma 1 rewritten: true support, two slopes, tilted i |
 | A1: why the rest is orthogonal to the modes | Lemma 1(e) |
 | p depends on n′; (Q3) undefined | §3; (Q3) removed |
+
+| C: numbers moved between stages could empty a thin set | true. What is really used or moved is s^(1−4a₀), less than every thin count |
 
 First to check: **Lemma 4 and "Near nodes are few"** (that c₂ does not depend on a₀); **Lemma 1(d), (e)** (constants of the limit picture, order η then ε); **point 5** (ranges).

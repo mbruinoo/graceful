@@ -6,7 +6,7 @@
 
 > **Theorem A⁺ (unrefereed).** *For all Δ and all δ > 0 there is n₀ such that every tree with n ≥ n₀ nodes, all degrees at most Δ and at least δn leaves is graceful.*
 
-It rests on CORNER (the start), STAGE (Lemma S, up to places of order N/200) and this page. **None of the three has passed two readers yet, so this is not a Proved result.** For example it would cover, for each Δ and up to finitely many exceptions, all trees with degrees at most Δ and no node of degree 2 (more than half of the nodes are then leaves), and all trees with degrees at most Δ whose bare paths have at most C nodes.
+It rests on CORNER (the start), STAGE (Lemma S, up to places of order N/200) and this page. **CORNER and STAGE have each been passed by a referee, with small changes that are made; this page has not been read. So this is not a Proved result.** For example it would cover, for each Δ and up to finitely many exceptions, all trees with degrees at most Δ and no node of degree 2 (more than half of the nodes are then leaves), and all trees with degrees at most Δ whose bare paths have at most C nodes.
 
 **The last part is one stage, with one law.** Two things make it easy.
 
@@ -21,7 +21,7 @@ It rests on CORNER (the start), STAGE (Lemma S, up to places of order N/200) and
 
 ## 1. The plan, and the constants
 
-Let j be the first stage with s = s_j ≥ N/200; Lemma S has been used for all earlier stages, and we have a state at the start of stage j. (Origin at the corner, as in CORNER §1. The path of the start has a constant number of nodes, so write N for the length of place 0, and low x ∈ [0, N], high t = N−(its distance); place z has the length N−z.) Free are: the numbers of stages ≥ j, all places z ≥ s, up to at most Cn^(1−a₀) elements used in advance or as short lengths. *All that is not placed yet belongs to one last stage.*
+Let j be the first stage with s = s_j ≥ N/200; Lemma S has been used for all earlier stages, and we have a state at the start of stage j. (Origin at the corner, as in CORNER §1. The path of the start has a constant number of nodes, so write N for the length of place 0, and low x ∈ [0, N], high t = N−(its distance); place z has the length N−z.) Free are: the numbers of stages ≥ j, all places z ≥ s, up to at most Cn^(1−4a₀) elements used in advance (all below 4s) or as short lengths (all ≤ 4s). About n^(1−4a₀) kept leaves of stage j−1 still wait. (This is what Lemma S hands on, see [referee C](../../tools/meet/referee/stage_C.md).) *All that is not placed yet belongs to one last stage.*
 
 s₊ = (1+κ)s, w = εs₊: a constant share of N. Let N* = [q₀, N−q₀] with q₀ = 0.6s be the **interior**, n* its size: all numbers in it are free, up to those used in advance.
 
@@ -55,9 +55,9 @@ s₊ = (1+κ)s, w = εs₊: a constant share of N. Let N* = [q₀, N−q₀] wit
 
 *At the very beginning* (with the coins of STAGE):
 * Y_R: each number x ∈ N* with probability τg(x)/n*, g(x) = number of y ≠ x in N* with |x−y| ≤ n*/2; D_R: each length ℓ ≤ n*/2 with probability τ·2(n*−ℓ)/n*. *These are the probabilities of SW Theorem 2 for the interval N*.*
-* Y₁ (loose): each other number with probability τ₁.
+* Y₁ (loose): each other number whose stage is j or later, with probability τ₁. (Numbers of earlier stages are not touched.)
 
-These elements are left out of X and Z; they are not dedicated to any stage. (They are at most 2τn, and with elements used in advance among them we lose Cn^(1−a₀).) The numbers of elements |Y_R| and |D_R| have the same mean, as Σg(x) = Σ2(n*−ℓ).
+These elements are left out of X and Z; they are not dedicated to any stage. (They are at most 2τn, and with elements used in advance among them we lose Cn^(1−4a₀).) The numbers of elements |Y_R| and |D_R| have the same mean, as Σg(x) = Σ2(n*−ℓ).
 
 *In the tree.* **The last node q.** If all nodes that are not leaves have odd degree, nothing is needed. Otherwise fix a node q of even degree (so it is not a leaf) **at the beginning of the whole construction**, and keep q and its neighbours back: they are taken out of the order of CORNER §4 (at most Δ+1 nodes, so nothing changes there: at most Δ² more parts and open edges; Lemma 5 is applied to the rest) and come in the last stage.
 *Waiting leaves:* leaves chosen at random such that they are the share λ of the edges of this stage; the neighbour must not be an end node, nor q. *After* the inner nodes are placed, a waiting leaf whose parent is on x throws a coin: it goes into A_R with probability p_R(x) = τg(x)/(n*·r′c(x)) if x ∈ N*, and else into the loose set A₁ with probability τ₁; r′c(x) is the expected number of waiting leaves on x, r′ = (number of waiting leaves)/m. So "p₀" in Lemma 8 is r′c·P(leaf is not in the main part) ≤ 2τ. All other waiting leaves are **main** leaves.
@@ -123,6 +123,6 @@ If all inner degrees are odd this is even (deg 1 included). Otherwise the parity
 5. **Counts in §3 and §5.5:** open edges, kept leaves of stage j−1, components.
 6. Is Lemma S used O(log n) times with one set of coins? (STAGE 4.5.)
 
-**Wishes for STAGE and CORNER** (not edited while they are read): STAGE §1: Y_R, D_R and Y₁ are taken out before the coins for dedicated elements. STAGE §3, CORNER §4: q and its neighbours are kept back. STAGE 0.2: ε also small for Lemma 6 (depends on λ, η only). STAGE §5 and CORNER §6: point here.
+*STAGE and CORNER now say* that the reserve, the loose numbers and q with its neighbours are kept back from the beginning.
 
 **Method and credit.** Nothing here is a new method: the law and its correction as in STAGE, random placing after Adamaszek, Allen, Grosu, Hladký, matching by Ehard, Glock, Joos, the exact finish of SW with Montgomery's graph. *Nearest results known to us:* AA (almost every tree), and Adamaszek, Allen, Grosu, Hladký (nearly graceful labellings for bounded degree, with a few numbers more than nodes).
