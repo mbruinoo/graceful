@@ -1,5 +1,5 @@
-import Mathlib
-import GTCStatement
+import TwoStars.Base
+import TwoStars.Graceful
 
 /-!
 # Trees with two leafy nodes are graceful — the statement
