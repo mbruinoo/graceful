@@ -1,0 +1,42 @@
+irreducible branches: 12 in 10 classes of (nodes, root's colour, lost)
+all 2 trees on 4 nodes: ok; 2 of them on the list of five (graceful)
+all 3 trees on 5 nodes: ok; 0 of them on the list of five (graceful)
+all 6 trees on 6 nodes: ok; 0 of them on the list of five (graceful)
+all 11 trees on 7 nodes: ok; 1 of them on the list of five (graceful)
+all 23 trees on 8 nodes: ok; 2 of them on the list of five (graceful)
+all 47 trees on 9 nodes: ok; 0 of them on the list of five (graceful)
+all 106 trees on 10 nodes: ok; 0 of them on the list of five (graceful)
+all 235 trees on 11 nodes: ok; 0 of them on the list of five (graceful)
+all 551 trees on 12 nodes: ok; 0 of them on the list of five (graceful)
+all 1301 trees on 13 nodes: ok; 0 of them on the list of five (graceful)
+all 3159 trees on 14 nodes: ok; 0 of them on the list of five (graceful)
+all 7741 trees on 15 nodes: ok; 0 of them on the list of five (graceful)
+all 19320 trees on 16 nodes: ok; 0 of them on the list of five (graceful)
+hand bound of section 4: holds on 20,000 random mixes
+section 7: z with q two-leaf branches, q odd < 400: (5q+1)/2 lengths
+short mixes: 1209 -> (mix, s, t) on 17 nodes or more still short after trying other nesting orders: 5875 largest nodes 212
+   as trees (every shape in every class): 7426
+   all reach ceil(10n/13)
+3000 random centre trees: lowest share 0.7692 {'joins': 0, 'stars': 3000, 'star certificates': 752}
+random kind 0, about 17 nodes: lowest share 0.8235
+random kind 1, about 17 nodes: lowest share 0.8235
+random kind 2, about 17 nodes: lowest share 0.8235
+random kind 3, about 17 nodes: lowest share 0.7727
+random kind 0, about 30 nodes: lowest share 0.8000
+random kind 1, about 30 nodes: lowest share 0.8000
+random kind 2, about 30 nodes: lowest share 0.8000
+random kind 3, about 30 nodes: lowest share 0.8065
+random kind 0, about 100 nodes: lowest share 0.8100
+random kind 1, about 100 nodes: lowest share 0.8200
+random kind 2, about 100 nodes: lowest share 0.8700
+random kind 3, about 100 nodes: lowest share 0.8235
+random kind 0, about 1000 nodes: lowest share 0.8280
+random kind 1, about 1000 nodes: lowest share 0.8420
+random kind 2, about 1000 nodes: lowest share 0.8980
+random kind 3, about 1000 nodes: lowest share 0.8580
+random kind 0, about 20000 nodes: lowest share 0.8367
+random kind 1, about 20000 nodes: lowest share 0.8466
+random kind 2, about 20000 nodes: lowest share 0.8984
+random kind 3, about 20000 nodes: lowest share 0.8695
+{'joins': 8551, 'stars': 3488, 'star certificates': 777}
+ALL CHECKS PASSED

@@ -1,0 +1,9 @@
+c/s1 part, q <= 200: missing lengths <= q//2 + 2
+4000 random whole trees: lengths - 5(n-1)/6 >= -2.17
+  c        q=21: 53 of 63
+  s1       q=21: 74 of 84
+  2-paths  q=21: 35 of 42
+  c        q=201: 503 of 603
+  s1       q=201: 704 of 804
+  2-paths  q=201: 335 of 402
+nesting alone, branches with b >= 2, 3000 large mixes: lowest share 0.7908 at [0, 0, 0, 0, 0, 28, 0, 0]
