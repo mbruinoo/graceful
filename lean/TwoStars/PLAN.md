@@ -122,6 +122,10 @@ statements, not in the page): the child normaliser `F_x(g)` was asked to be near
 vanishes; and `lemma5` asked for its facts at every state, not only at states a run reaches (it now takes an
 invariant).
 
-**Left:** the start state and its invariant; the
-follower tests (special, parity, repair) and theirs; Lemma 4 applied to all of them; the greedy walk placing `S`; the
-numeric inequalities for large `n`; and assembling `Good` (corner, cherries, fixed elements, left-overs).
+Then `Initial.lean` (the state after the start, and what removing `S` costs), `Bad.lean` (the values where two
+elements of a term meet), `StartClose.lean`, `StartRF.lean`, `StartHD.lean` (**Lemma 4 for `R`, `F_x`, `H_ℓ`,
+`D_z`**: one deviation event each, and then the test is near its ideal value).
+
+**Left:** the follower tests (special, parity, repair, cherry) with their shape and Lemma 4; the invariant along a
+run; the greedy walk placing `S`; the numeric inequalities for large `n`; and assembling `Good` (corner, cherries,
+fixed elements, left-overs).

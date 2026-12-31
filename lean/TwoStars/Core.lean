@@ -321,66 +321,66 @@ theorem card_near2 (gs : List ℤ) (lg : gs.length ≤ 2) (l : ℤ) : (near2 gs 
 theorem mem_near2 {gs : List ℤ} {y l g : ℤ} (hg : g ∈ gs) (h : y = g + l ∨ y = g - l) : y ∈ near2 gs l :=
   mem_biUnion.2 ⟨g, List.mem_toFinset.2 hg, by simpa using h⟩
 
-theorem coreAt (S : State) (P : ℝ) (P1 : 1 ≤ P) (R : Room S0.M S0.w S0.z) (z1 : 1 ≤ S0.z)
-    (zn : (S0.z:ℝ) ≤ S0.n') (total : S0.n' = ∑ x ∈ X S0.M, h S0.M S0.w S0.z x) (I : Inv S0 G0 S P)
-    (t : Tc S0 G0) (el : Elem) : (coreT S0 G0 t).at S el ≤ 8 * (1 / (S0.z:ℝ)) * P^4 := by
+/-- terms of a core test: at most 4 factors, weight between `0` and `1/z`, at most 8 of them through one element -/
+structure Shape {I : Type} (Φ : CTest I) (β : ℝ) : Prop where
+  c4 : ∀ j ∈ Φ.J, (Φ.F j).card ≤ 4
+  κ0 : ∀ j ∈ Φ.J, 0 ≤ Φ.κ j
+  κ1 : ∀ j ∈ Φ.J, Φ.κ j ≤ β
+  few : ∀ el : Elem, ∃ T : Finset I, T.card ≤ 8 ∧ ∀ j ∈ Φ.J, el ∈ Φ.F j → j ∈ T
+
+theorem coreShape (R : Room S0.M S0.w S0.z) (z1 : 1 ≤ S0.z)
+    (zn : (S0.z:ℝ) ≤ S0.n') (t : Tc S0 G0) : Shape (coreT S0 G0 t) (1 / (S0.z:ℝ)) := by
   have w0 : 0 < S0.w := by have := R.zw; omega
   have zr : (0:ℝ) < S0.z := by exact_mod_cast (show 0 < S0.z by omega)
   have n0 : 0 < S0.n' := lt_of_lt_of_le zr zn
   have wr : (0:ℝ) < S0.w := by exact_mod_cast w0
   have zw : (S0.z:ℝ) ≤ S0.w := by exact_mod_cast R.zw.le
   have β0 : (0:ℝ) ≤ 1 / (S0.z:ℝ) := by positivity
-  have P0 : (0:ℝ) ≤ P := le_trans zero_le_one P1
   have kn : ∀ x y, 0 ≤ k S0.M S0.w S0.z x y := fun x y => by
     unfold k
     split
     · exact div_nonneg zero_le_one wr.le
     · exact le_rfl
-  have P0' : S.env.Pos := pos_of S0 G0 S P R z1 n0 I
-  have ι0 : ∀ e : Elem, 0 ≤ S.ι e := fun e => by
-    unfold State.ι; split
-    exacts [P0'.ιL _, P0'.ιN _]
-  have ι1 : ∀ e : Elem, S.ι e ≤ P := fun e => by
-    unfold State.ι; split
-    exacts [I.ιL _, I.ιN _]
-  have trivial' : ∀ {J : Type}, (⟨∅, fun _ => 0, fun _ => ∅⟩ : CTest J).at S el ≤ 8 * (1 / (S0.z:ℝ)) * P^4 := by
+  have trivial' : ∀ {J : Type}, Shape (⟨∅, fun _ => 0, fun _ => ∅⟩ : CTest J) (1 / (S0.z:ℝ)) := by
     intro J
-    unfold CTest.at
-    simp only [filter_empty, sum_empty]
-    exact mul_nonneg (mul_nonneg (by norm_num) β0) (pow_nonneg P0 4)
+    exact ⟨fun j h => (by simp at h), fun j h => (by simp at h), fun j h => (by simp at h),
+      fun _ => ⟨∅, by simp, fun j h => (by simp at h)⟩⟩
   have nz : 1 / S0.n' ≤ 1 / (S0.z:ℝ) := one_div_le_one_div_of_le zr zn
   have two : ∀ (gs : List ℤ), gs.length ≤ 2 → ∀ y, (lenEls gs y).card ≤ 2 := fun gs lg y =>
     (List.toFinset_card_le _).trans (by simpa using lg)
   obtain ⟨gs, kd⟩ := t
   have lg := (opts_len G0 gs.2).1
   rcases kd with u | x | l | u
-  · refine at_le S (testR S0 gs.1) el (insert el.2 (near2 gs.1 el.2)) _ P P1 ι0 ι1 (fun y _ => ?_)
-      (fun y _ => ?_) (fun y hy => ?_) β0 (fun y _ hy => ?_) ?_
+  · refine ⟨fun y _ => ?_, fun y _ => ?_, fun y hy => ?_,
+      fun el => ⟨insert el.2 (near2 gs.1 el.2), ?_, fun y _ hy => ?_⟩⟩
     · exact (card_insert_le _ _).trans (by have := two gs.1 lg y; omega)
     · exact div_nonneg (mul_nonneg (by norm_num) (sum_nonneg fun _ _ => kn _ _)) n0.le
     · have yX : y ∈ X S0.M := (mem_filter.1 hy).1
       unfold X at yX
       have h1 := h_le_one R (mem_Ioo.1 yX).1 (mem_Ioo.1 yX).2
       exact (div_le_div_of_nonneg_right h1 n0.le).trans nz
+    · have := card_near2 gs.1 lg el.2
+      exact (card_insert_le _ _).trans (by omega)
     · rcases mem_insert.1 hy with h | h
       · have : el.2 = y := by rw [h]
         exact mem_insert.2 (Or.inl this.symm)
       · obtain ⟨_, g, hg, c⟩ := mem_lenEls h
         exact mem_insert_of_mem (mem_near2 hg c)
-    · have := card_near2 gs.1 lg el.2
-      exact (card_insert_le _ _).trans (by omega)
   · by_cases c : x.1 ∈ gs.1
     · have e : coreT S0 G0 (gs, .inr (.inl x)) = ⟨∅, fun _ => 0, fun _ => ∅⟩ := if_pos c
       rw [e]; exact trivial'
     · have e : coreT S0 G0 (gs, .inr (.inl x)) = testF S0 x.1 gs.1 := if_neg c
       rw [e]
-      refine at_le S (testF S0 x.1 gs.1) el
-        (insert el.2 ({x.1 + el.2, x.1 - el.2} ∪ near2 gs.1 el.2)) _ P P1 ι0 ι1 (fun y _ => ?_)
-        (fun y _ => kn _ _) (fun y _ => ?_) β0 (fun y _ hy => ?_) ?_
+      refine ⟨fun y _ => ?_, fun y _ => kn _ _, fun y _ => ?_,
+        fun el => ⟨insert el.2 ({x.1 + el.2, x.1 - el.2} ∪ near2 gs.1 el.2), ?_, fun y _ hy => ?_⟩⟩
       · refine (card_insert_le _ _).trans (Nat.add_le_add_right ((card_insert_le _ _).trans ?_) 1)
         have := two gs.1 lg y
         omega
       · exact (k_le_w S0 w0 _ _).trans (one_div_le_one_div_of_le zr zw)
+      · refine (card_insert_le _ _).trans (Nat.add_le_add_right ((card_union_le _ _).trans ?_) 1)
+        have := card_near2 gs.1 lg el.2
+        have : ({x.1 + el.2, x.1 - el.2} : Finset ℤ).card ≤ 2 := card_le_two
+        omega
       · rcases mem_insert.1 hy with h | h
         · have : el.2 = y := by rw [h]
           exact mem_insert.2 (Or.inl this.symm)
@@ -389,13 +389,10 @@ theorem coreAt (S : State) (P : ℝ) (P1 : 1 ≤ P) (R : Room S0.M S0.w S0.z) (z
         · left
           have : el.2 = |x.1 - y| := by rw [h]
           rw [mem_insert, mem_singleton, this]
-          rcases abs_cases (x.1 - y) with ⟨a, _⟩ | ⟨a, _⟩ <;> omega
+          rcases abs_cases (x.1 - y) with ⟨a, _⟩ | ⟨a, _⟩
+          exacts [Or.inr (by rw [a]; ring), Or.inl (by rw [a]; ring)]
         · obtain ⟨_, g, hg, c⟩ := mem_lenEls h
           exact Or.inr (mem_near2 hg c)
-      · refine (card_insert_le _ _).trans (Nat.add_le_add_right ((card_union_le _ _).trans ?_) 1)
-        have := card_near2 gs.1 lg el.2
-        have : ({x.1 + el.2, x.1 - el.2} : Finset ℤ).card ≤ 2 := card_le_two
-        omega
   · by_cases c : l.1 ∈ gs.1 ∨ S0.M - l.1 ∈ gs.1 ∨ S0.M - l.1 ≤ S0.z
     · have e : coreT S0 G0 (gs, .inr (.inr (.inl l))) = (⟨∅, fun _ => 0, fun _ => ∅⟩ : CTest (ℤ × ℤ)) := if_pos c
       rw [e]; exact trivial'
@@ -408,11 +405,7 @@ theorem coreAt (S : State) (P : ℝ) (P1 : 1 ≤ P) (R : Room S0.M S0.w S0.z) (z
         exact (mem_Ioo.1 this).1
       have bge := b_ge R l0 c.2.2
       have bpos : 0 < b S0.M S0.w S0.z l.1 := lt_of_lt_of_le (div_pos zr wr) bge
-      set T : Finset (ℤ × ℤ) := ({el.2} : Finset ℤ) ×ˢ {el.2 + l.1, el.2 - l.1}
-        ∪ ({el.2 + l.1, el.2 - l.1} : Finset ℤ) ×ˢ {el.2} with hT
-      set T' : Finset (ℤ × ℤ) := (near2 gs.1 el.2).biUnion fun a => ({a} : Finset ℤ) ×ˢ {a + l.1, a - l.1} with hT'
-      refine at_le S (testH S0 l.1 gs.1) el (if el.1 then T' else T) _ P P1 ι0 ι1 (fun p _ => ?_)
-        (fun p _ => div_nonneg (kn _ _) bpos.le) (fun p _ => ?_) β0 (fun p hp hy => ?_) ?_
+      refine ⟨fun p _ => ?_, fun p _ => div_nonneg (kn _ _) bpos.le, fun p _ => ?_, fun el => ?_⟩
       · refine (card_insert_le _ _).trans (Nat.add_le_add_right ((card_insert_le _ _).trans ?_) 1)
         have := two gs.1 lg p.1
         omega
@@ -422,6 +415,23 @@ theorem coreAt (S : State) (P : ℝ) (P1 : 1 ≤ P) (R : Room S0.M S0.w S0.z) (z
         have := mul_le_mul_of_nonneg_left bge β0
         refine le_trans (le_of_eq ?_) this
         field_simp
+      set T : Finset (ℤ × ℤ) := ({el.2} : Finset ℤ) ×ˢ {el.2 + l.1, el.2 - l.1}
+        ∪ ({el.2 + l.1, el.2 - l.1} : Finset ℤ) ×ˢ {el.2} with hT
+      set T' : Finset (ℤ × ℤ) := (near2 gs.1 el.2).biUnion fun a => ({a} : Finset ℤ) ×ˢ {a + l.1, a - l.1} with hT'
+      refine ⟨if el.1 then T' else T, ?_, fun p hp hy => ?_⟩
+      · split
+        · rw [hT']
+          refine card_biUnion_le.trans ?_
+          refine (sum_le_card_nsmul _ _ 2 fun a _ => ?_).trans ?_
+          · rw [card_product, card_singleton, one_mul]; exact card_le_two
+          · rw [smul_eq_mul]
+            have := card_near2 gs.1 lg el.2
+            omega
+        · rw [hT]
+          refine (card_union_le _ _).trans ?_
+          rw [card_product, card_product, card_singleton, one_mul, mul_one]
+          have : ({el.2 + l.1, el.2 - l.1} : Finset ℤ).card ≤ 2 := card_le_two
+          omega
       · have dist : |p.1 - p.2| = l.1 := (mem_filter.1 hp).2.1
         have d : p.1 = p.2 + l.1 ∨ p.1 = p.2 - l.1 := by
           rcases (abs_eq l0.le).1 dist with a | a <;> omega
@@ -446,28 +456,30 @@ theorem coreAt (S : State) (P : ℝ) (P1 : 1 ≤ P) (R : Room S0.M S0.w S0.z) (z
           refine mem_biUnion.2 ⟨p.1, mem_near2 hg c', mem_product.2 ⟨mem_singleton_self _, ?_⟩⟩
           rw [mem_insert, mem_singleton]
           exact other _ _ d
-      · split
-        · rw [hT']
-          refine card_biUnion_le.trans ?_
-          refine (sum_le_card_nsmul _ _ 2 fun a _ => ?_).trans ?_
-          · rw [card_product, card_singleton, one_mul]; exact card_le_two
-          · rw [smul_eq_mul]
-            have := card_near2 gs.1 lg el.2
-            omega
-        · rw [hT]
-          refine (card_union_le _ _).trans ?_
-          rw [card_product, card_product, card_singleton, one_mul, mul_one]
-          have : ({el.2 + l.1, el.2 - l.1} : Finset ℤ).card ≤ 2 := card_le_two
-          omega
-  · refine at_le S (testD S0 u.1) el {el.2} _ P P1 ι0 ι1 (fun y _ => (by
+  · refine ⟨fun y _ => (by
       show ({((true, y) : Elem)} : Finset Elem).card ≤ 4
-      simp)) (fun y _ => div_nonneg (sum_nonneg fun _ _ => kn _ _) n0.le) (fun y hy => ?_) β0
-      (fun y _ hy => ?_) (by simp)
+      simp), fun y _ => div_nonneg (sum_nonneg fun _ _ => kn _ _) n0.le, fun y hy => ?_,
+      fun el => ⟨{el.2}, by simp, fun y _ hy => ?_⟩⟩
     · have yI : y ∈ Ioo 0 S0.M := (mem_filter.1 hy).1
       have h1 := b_le_one R (mem_Ioo.1 yI).1
       exact (div_le_div_of_nonneg_right h1 n0.le).trans nz
     · have : el = (true, y) := mem_singleton.1 hy
       rw [this]
       exact mem_singleton_self y
+
+
+theorem coreAt (S : State) (P : ℝ) (P1 : 1 ≤ P) (R : Room S0.M S0.w S0.z) (z1 : 1 ≤ S0.z)
+    (zn : (S0.z:ℝ) ≤ S0.n') (I : Inv S0 G0 S P)
+    (t : Tc S0 G0) (el : Elem) : (coreT S0 G0 t).at S el ≤ 8 * (1 / (S0.z:ℝ)) * P^4 := by
+  have zr : (0:ℝ) < S0.z := by exact_mod_cast (show 0 < S0.z by omega)
+  have P0 : S.env.Pos := pos_of S0 G0 S P R z1 (lt_of_lt_of_le zr zn) I
+  classical
+  have H := coreShape S0 G0 R z1 zn t
+  obtain ⟨T, cT, sub⟩ := H.few el
+  refine at_le S _ el T _ P P1 (fun e => ?_) (fun e => ?_) H.c4 H.κ0 H.κ1 (by positivity) sub cT
+  · unfold State.ι; split
+    exacts [P0.ιL _, P0.ιN _]
+  · unfold State.ι; split
+    exacts [I.ιL _, I.ιN _]
 
 end TwoStars
