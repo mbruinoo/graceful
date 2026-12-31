@@ -366,135 +366,156 @@ theorem used_once (T : E.Time C e P r) (el : Elem) :
   rw [card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul]
   push_cast; ring
 
+/-- the chance that two given items use two given elements -/
+theorem each_pair (T : E.Time C e P r) (i i' : Fin C.size × Fin 4) (el el' : Elem) (nq : i ≠ i' ∨ el ≠ el') :
+    E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el')
+      ≤ 4 * E.mu P ^ 2 + if exc C (i, i') then 2 * E.mu P else 0 := by
+  have m0 := mu_nn T
+  have sq : 0 ≤ 4 * E.mu P ^ 2 := by positivity
+  have le4 : E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el') ≤ 4 * E.mu P ^ 2 →
+      E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el')
+        ≤ 4 * E.mu P ^ 2 + if exc C (i, i') then 2 * E.mu P else 0 := fun h => by
+    refine h.trans (le_add_of_nonneg_right ?_)
+    split
+    exacts [by positivity, le_rfl]
+  rcases lt_trichotomy i.1.1 i'.1.1 with lt | eq | gt
+  · exact le4 (Pr_two T i i' lt el el')
+  swap
+  · refine le4 (le_trans (Pr_mono T (B := fun u => item C u i' = some el' ∧ item C u i = some el)
+      fun u h => ⟨h.2, h.1⟩) (Pr_two T i' i gt el' el))
+  -- the same node
+  have same : i.1 = i'.1 := Fin.ext eq
+  obtain ⟨j, c⟩ := i
+  obtain ⟨j', c'⟩ := i'
+  simp only at same
+  subst same
+  have zero : (∀ u : Fin C.size → Num E, ¬ (item C u (j, c) = some el ∧ item C u (j, c') = some el')) →
+      E.Pr C (fun u => item C u (j, c) = some el ∧ item C u (j, c') = some el') ≤ 0 := by
+    intro h
+    unfold Pr
+    simp only [h, if_false]
+    rw [ex_zero]
+  by_cases cc : c = c'
+  · subst cc
+    refine le4 ((zero fun u h => (nq.resolve_left fun x => x rfl) ?_).trans sq)
+    exact Option.some.inj (h.1.symm.trans h.2)
+  -- one of them the parent edge
+  have parent : ∀ (c c' : Fin 4) (el el' : Elem), c = 1 → c' ≠ 1 →
+      E.Pr C (fun u => item C u (j, c) = some el ∧ item C u (j, c') = some el') ≤ 4 * E.mu P ^ 2 := by
+    intro c c' el el' c1 c1'
+    subst c1
+    by_cases j0 : j.1 = 0
+    · have : ∀ u : Fin C.size → Num E, ¬ (item C u (j, 1) = some el ∧ item C u (j, c') = some el') := by
+        intro u h
+        have := h.1
+        simp [item, val, j0] at this
+      unfold Pr
+      simp only [this, if_false]
+      rw [ex_zero]; positivity
+    obtain ⟨i, hi⟩ : ∃ i, j.1 = i + 1 := ⟨j.1 - 1, by omega⟩
+    have pj : C.par (i+1) < j.1 := hi ▸ C.lt i
+    set p : Fin C.size := ⟨C.par (i+1), pj.trans j.2⟩ with hp
+    set V := univ.filter fun z : Num E => val C j.1 c' 0 z.1 = some el' with hV
+    have Vc : V.card ≤ 2 := card_val _ _ _ _
+    refine (Pr_union T V (fun v u => (pa C u j = (u p).1 ∧ val C j.1 1 (u p).1 v.1 = some el) ∧ u j = v) _
+      (fun u h => ?_)).trans ?_
+    · have pae : pa C u j = (u p).1 := by
+        obtain ⟨jv, jlt⟩ := j
+        simp only at hi
+        subst hi
+        rfl
+      refine ⟨u j, mem_filter.2 ⟨mem_univ _, ?_⟩, ⟨pae, ?_⟩, rfl⟩
+      · rw [val_free j.1 c1' 0 (pa C u j)]; exact h.2
+      · rw [← pae]; exact h.1
+    have one : ∀ v ∈ V, E.Pr C (fun u => (pa C u j = (u p).1 ∧ val C j.1 1 (u p).1 v.1 = some el) ∧ u j = v)
+        ≤ 2 * E.mu P ^ 2 := by
+      intro v _
+      have := ex_two (isLaw C T.pos C.size) pj j.2 (mu_nn T) (spread T _ (pj.trans j.2)) (spread T j.1 j.2)
+        (fun _ => univ.filter fun a : Num E => val C j.1 1 a.1 v.1 = some el) (s := 2)
+        (fun _ => by
+          rcases el with ⟨t, l⟩
+          have : (univ.filter fun a : Num E => val C j.1 1 a.1 v.1 = some (t, l))
+              ⊆ univ.filter fun a : Num E => |a.1 - v.1| = l := by
+            intro a ha
+            have := (mem_filter.1 ha).2
+            simp only [val, if_neg j0, Option.some.injEq, Prod.mk.injEq] at this
+            exact mem_filter.2 ⟨mem_univ _, by rw [abs_sub_comm]; exact this.2⟩
+          exact (card_le_card this).trans (card_abs _ _))
+        (fun _ => {v}) (t := 1) (fun _ => (card_singleton v).le)
+      refine le_trans (ex_le (isLaw C T.pos _) fun u => ?_) (this.trans (le_of_eq (by norm_num)))
+      have u1 : (upto u (C.par (i+1)) (pj.trans j.2).le) = upto u _ (pj.trans j.2).le := rfl
+      rw [show (⟨C.par (i+1), pj.trans j.2⟩ : Fin C.size) = p from rfl,
+        show (⟨j.1, j.2⟩ : Fin C.size) = j from rfl]
+      simp only [mem_filter, mem_univ, true_and, mem_singleton]
+      by_cases a : (pa C u j = (u p).1 ∧ val C j.1 1 (u p).1 v.1 = some el) ∧ u j = v
+      · rw [if_pos a, if_pos a.1.2, if_pos a.2, mul_one]
+      · rw [if_neg a]
+        positivity
+    refine (sum_le_card_nsmul _ _ _ one).trans ?_
+    rw [nsmul_eq_mul]
+    have : (V.card : ℝ) ≤ 2 := by exact_mod_cast Vc
+    have := mul_le_mul_of_nonneg_right this (show 0 ≤ 2 * E.mu P ^ 2 by positivity)
+    linarith
+  by_cases c1 : c = 1
+  · exact le4 (parent c c' el el' c1 (fun h => cc (c1.trans h.symm)))
+  by_cases c1' : c' = 1
+  · refine le4 (le_trans (Pr_mono T (B := fun u => item C u (j, c') = some el' ∧ item C u (j, c) = some el)
+      fun u h => ⟨h.2, h.1⟩) (parent c' c el' el c1' c1))
+  -- neither is the parent edge: one of them is an edge to `S`, or there is nothing
+  have exists_item : ∀ (c : Fin 4) (el : Elem) (u : Fin C.size → Num E), c ≠ 1 → c ≠ 0 →
+      item C u (j, c) = some el → isS C j.1 c := by
+    intro c el u c1 c0 h
+    have h23 : ∀ x : Fin 4, x ≠ 1 → x ≠ 0 → x = 2 ∨ x = 3 := by decide
+    rcases h23 c c1 c0 with rfl | rfl
+    · refine Or.inl ⟨rfl, ?_⟩
+      by_contra q
+      simp [item, val, List.getElem?_eq_none (Nat.le_of_not_lt q)] at h
+    · refine Or.inr ⟨rfl, ?_⟩
+      by_contra q
+      simp [item, val, List.getElem?_eq_none (Nat.le_of_not_lt q)] at h
+  by_cases x : exc C ((j, c), (j, c'))
+  · rw [if_pos x]
+    have := (Pr_mono T (A := fun u => item C u (j, c) = some el ∧ item C u (j, c') = some el')
+      (B := fun u => item C u (j, c) = some el) fun u h => h.1).trans (Pr_item T (j, c) el)
+    linarith
+  · refine le4 ((zero fun u h => x ⟨rfl, ?_⟩).trans sq)
+    by_cases c0 : c = 0
+    · refine Or.inr ⟨exists_item c' el' u c1' (fun q => cc (c0.trans q.symm)) h.2, c1⟩
+    · exact Or.inl ⟨exists_item c el u c1 c0 h.1, c1'⟩
+
+theorem pair_sum (T : E.Time C e P r) (Q : Finset ((Fin C.size × Fin 4) × (Fin C.size × Fin 4)))
+    (el el' : Elem) (nq : ∀ q ∈ Q, q.1 ≠ q.2 ∨ el ≠ el') :
+    ∑ q ∈ Q, E.Pr C (fun u => item C u q.1 = some el ∧ item C u q.2 = some el')
+      ≤ 64 * (C.size:ℝ) ^ 2 * E.mu P ^ 2 + 24 * E.mu P := by
+  have m0 := mu_nn T
+  refine (sum_le_sum fun q hq => each_pair T q.1 q.2 el el' (nq q hq)).trans ?_
+  rw [sum_add_distrib, sum_const, nsmul_eq_mul]
+  have c1 : (Q.card : ℝ) * (4 * E.mu P ^ 2) ≤ 64 * (C.size:ℝ) ^ 2 * E.mu P ^ 2 := by
+    have : Q.card ≤ (4 * C.size) ^ 2 := by
+      refine (card_le_univ Q).trans (le_of_eq ?_)
+      rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]; ring
+    have : (Q.card : ℝ) ≤ (4 * (C.size:ℝ)) ^ 2 := by exact_mod_cast this
+    have := mul_le_mul_of_nonneg_right this (show 0 ≤ 4 * E.mu P ^ 2 by positivity)
+    linarith
+  have c2 : ∑ q ∈ Q, (if exc C (q.1, q.2) then 2 * E.mu P else 0) ≤ 24 * E.mu P := by
+    have : ∑ q ∈ Q, (if exc C (q.1, q.2) then 2 * E.mu P else 0)
+        ≤ ∑ q, (if exc C q then 2 * E.mu P else 0) :=
+      sum_le_sum_of_subset_of_nonneg (subset_univ _) fun q _ _ => by split <;> linarith
+    refine this.trans ?_
+    rw [← sum_filter, sum_const, nsmul_eq_mul]
+    have h1 : ((univ.filter (exc C)).card : ℝ) ≤ 12 := by exact_mod_cast card_exc T
+    have := mul_le_mul_of_nonneg_right h1 (show 0 ≤ 2 * E.mu P by positivity)
+    linarith
+  linarith
+
 /-- **6.1(b)**: two different elements are both used -/
 theorem used_twice (T : E.Time C e P r) (el el' : Elem) (ne : el ≠ el') :
     E.Pr C (fun u => Uses C u el ∧ Uses C u el') ≤ 64 * (C.size:ℝ) ^ 2 * E.mu P ^ 2 + 24 * E.mu P := by
-  have m0 := mu_nn T
-  refine (Pr_union T univ (fun (q : (Fin C.size × Fin 4) × (Fin C.size × Fin 4)) u => item C u q.1 = some el ∧ item C u q.2 = some el') _ fun u h => ?_).trans ?_
+  refine (Pr_union T univ (fun (q : (Fin C.size × Fin 4) × (Fin C.size × Fin 4)) u =>
+    item C u q.1 = some el ∧ item C u q.2 = some el') _ fun u h => ?_).trans ?_
   · obtain ⟨⟨i, a⟩, ⟨i', b⟩⟩ := h
     exact ⟨(i, i'), mem_univ _, a, b⟩
-  have each : ∀ q ∈ (univ : Finset ((Fin C.size × Fin 4) × (Fin C.size × Fin 4))),
-      E.Pr C (fun u => item C u q.1 = some el ∧ item C u q.2 = some el')
-        ≤ 4 * E.mu P ^ 2 + if exc C q then 2 * E.mu P else 0 := by
-    rintro ⟨i, i'⟩ _
-    have sq : 0 ≤ 4 * E.mu P ^ 2 := by positivity
-    have le4 : E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el') ≤ 4 * E.mu P ^ 2 →
-        E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el')
-          ≤ 4 * E.mu P ^ 2 + if exc C (i, i') then 2 * E.mu P else 0 := fun h => by
-      refine h.trans (le_add_of_nonneg_right ?_)
-      split
-      exacts [by positivity, le_rfl]
-    rcases lt_trichotomy i.1.1 i'.1.1 with lt | eq | gt
-    · exact le4 (Pr_two T i i' lt el el')
-    swap
-    · refine le4 (le_trans (Pr_mono T (B := fun u => item C u i' = some el' ∧ item C u i = some el)
-        fun u h => ⟨h.2, h.1⟩) (Pr_two T i' i gt el' el))
-    -- the same node
-    have same : i.1 = i'.1 := Fin.ext eq
-    obtain ⟨j, c⟩ := i
-    obtain ⟨j', c'⟩ := i'
-    simp only at same
-    subst same
-    have zero : (∀ u : Fin C.size → Num E, ¬ (item C u (j, c) = some el ∧ item C u (j, c') = some el')) →
-        E.Pr C (fun u => item C u (j, c) = some el ∧ item C u (j, c') = some el') ≤ 0 := by
-      intro h
-      unfold Pr
-      simp only [h, if_false]
-      rw [ex_zero]
-    by_cases cc : c = c'
-    · subst cc
-      refine le4 ((zero fun u h => ne ?_).trans sq)
-      exact Option.some.inj (h.1.symm.trans h.2)
-    -- one of them the parent edge
-    have parent : ∀ (c c' : Fin 4) (el el' : Elem), c = 1 → c' ≠ 1 →
-        E.Pr C (fun u => item C u (j, c) = some el ∧ item C u (j, c') = some el') ≤ 4 * E.mu P ^ 2 := by
-      intro c c' el el' c1 c1'
-      subst c1
-      by_cases j0 : j.1 = 0
-      · have : ∀ u : Fin C.size → Num E, ¬ (item C u (j, 1) = some el ∧ item C u (j, c') = some el') := by
-          intro u h
-          have := h.1
-          simp [item, val, j0] at this
-        unfold Pr
-        simp only [this, if_false]
-        rw [ex_zero]; positivity
-      obtain ⟨i, hi⟩ : ∃ i, j.1 = i + 1 := ⟨j.1 - 1, by omega⟩
-      have pj : C.par (i+1) < j.1 := hi ▸ C.lt i
-      set p : Fin C.size := ⟨C.par (i+1), pj.trans j.2⟩ with hp
-      set V := univ.filter fun z : Num E => val C j.1 c' 0 z.1 = some el' with hV
-      have Vc : V.card ≤ 2 := card_val _ _ _ _
-      refine (Pr_union T V (fun v u => (pa C u j = (u p).1 ∧ val C j.1 1 (u p).1 v.1 = some el) ∧ u j = v) _
-        (fun u h => ?_)).trans ?_
-      · have pae : pa C u j = (u p).1 := by
-          obtain ⟨jv, jlt⟩ := j
-          simp only at hi
-          subst hi
-          rfl
-        refine ⟨u j, mem_filter.2 ⟨mem_univ _, ?_⟩, ⟨pae, ?_⟩, rfl⟩
-        · rw [val_free j.1 c1' 0 (pa C u j)]; exact h.2
-        · rw [← pae]; exact h.1
-      have one : ∀ v ∈ V, E.Pr C (fun u => (pa C u j = (u p).1 ∧ val C j.1 1 (u p).1 v.1 = some el) ∧ u j = v)
-          ≤ 2 * E.mu P ^ 2 := by
-        intro v _
-        have := ex_two (isLaw C T.pos C.size) pj j.2 (mu_nn T) (spread T _ (pj.trans j.2)) (spread T j.1 j.2)
-          (fun _ => univ.filter fun a : Num E => val C j.1 1 a.1 v.1 = some el) (s := 2)
-          (fun _ => by
-            rcases el with ⟨t, l⟩
-            have : (univ.filter fun a : Num E => val C j.1 1 a.1 v.1 = some (t, l))
-                ⊆ univ.filter fun a : Num E => |a.1 - v.1| = l := by
-              intro a ha
-              have := (mem_filter.1 ha).2
-              simp only [val, if_neg j0, Option.some.injEq, Prod.mk.injEq] at this
-              exact mem_filter.2 ⟨mem_univ _, by rw [abs_sub_comm]; exact this.2⟩
-            exact (card_le_card this).trans (card_abs _ _))
-          (fun _ => {v}) (t := 1) (fun _ => (card_singleton v).le)
-        refine le_trans (ex_le (isLaw C T.pos _) fun u => ?_) (this.trans (le_of_eq (by norm_num)))
-        have u1 : (upto u (C.par (i+1)) (pj.trans j.2).le) = upto u _ (pj.trans j.2).le := rfl
-        rw [show (⟨C.par (i+1), pj.trans j.2⟩ : Fin C.size) = p from rfl,
-          show (⟨j.1, j.2⟩ : Fin C.size) = j from rfl]
-        simp only [mem_filter, mem_univ, true_and, mem_singleton]
-        by_cases a : (pa C u j = (u p).1 ∧ val C j.1 1 (u p).1 v.1 = some el) ∧ u j = v
-        · rw [if_pos a, if_pos a.1.2, if_pos a.2, mul_one]
-        · rw [if_neg a]
-          positivity
-      refine (sum_le_card_nsmul _ _ _ one).trans ?_
-      rw [nsmul_eq_mul]
-      have : (V.card : ℝ) ≤ 2 := by exact_mod_cast Vc
-      have := mul_le_mul_of_nonneg_right this (show 0 ≤ 2 * E.mu P ^ 2 by positivity)
-      linarith
-    by_cases c1 : c = 1
-    · exact le4 (parent c c' el el' c1 (fun h => cc (c1.trans h.symm)))
-    by_cases c1' : c' = 1
-    · refine le4 (le_trans (Pr_mono T (B := fun u => item C u (j, c') = some el' ∧ item C u (j, c) = some el)
-        fun u h => ⟨h.2, h.1⟩) (parent c' c el' el c1' c1))
-    -- neither is the parent edge: one of them is an edge to `S`, or there is nothing
-    have exists_item : ∀ (c : Fin 4) (el : Elem) (u : Fin C.size → Num E), c ≠ 1 → c ≠ 0 →
-        item C u (j, c) = some el → isS C j.1 c := by
-      intro c el u c1 c0 h
-      have h23 : ∀ x : Fin 4, x ≠ 1 → x ≠ 0 → x = 2 ∨ x = 3 := by decide
-      rcases h23 c c1 c0 with rfl | rfl
-      · refine Or.inl ⟨rfl, ?_⟩
-        by_contra q
-        simp [item, val, List.getElem?_eq_none (Nat.le_of_not_lt q)] at h
-      · refine Or.inr ⟨rfl, ?_⟩
-        by_contra q
-        simp [item, val, List.getElem?_eq_none (Nat.le_of_not_lt q)] at h
-    by_cases x : exc C ((j, c), (j, c'))
-    · rw [if_pos x]
-      have := (Pr_mono T (A := fun u => item C u (j, c) = some el ∧ item C u (j, c') = some el')
-        (B := fun u => item C u (j, c) = some el) fun u h => h.1).trans (Pr_item T (j, c) el)
-      linarith
-    · refine le4 ((zero fun u h => x ⟨rfl, ?_⟩).trans sq)
-      by_cases c0 : c = 0
-      · refine Or.inr ⟨exists_item c' el' u c1' (fun q => cc (c0.trans q.symm)) h.2, c1⟩
-      · exact Or.inl ⟨exists_item c el u c1 c0 h.1, c1'⟩
-  refine (sum_le_sum each).trans ?_
-  rw [sum_add_distrib, sum_const, ← sum_filter, sum_const, nsmul_eq_mul, nsmul_eq_mul, card_univ,
-    Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
-  have h1 : ((univ.filter (exc C)).card : ℝ) ≤ 12 := by exact_mod_cast card_exc T
-  have := mul_le_mul_of_nonneg_right h1 (show 0 ≤ 2 * E.mu P by positivity)
-  push_cast
-  linarith
+  exact pair_sum T _ el el' fun _ _ => Or.inr ne
 
 /-! ## 6.1(c): the piece rarely collides -/
 
