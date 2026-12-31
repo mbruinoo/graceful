@@ -126,6 +126,11 @@ Then `Initial.lean` (the state after the start, and what removing `S` costs), `B
 elements of a term meet), `StartClose.lean`, `StartRF.lean`, `StartHD.lean` (**Lemma 4 for `R`, `F_x`, `H_ℓ`,
 `D_z`**: one deviation event each, and then the test is near its ideal value).
 
-**Left:** the follower tests (special, parity, repair, cherry) with their shape and Lemma 4; the invariant along a
-run; the greedy walk placing `S`; the numeric inequalities for large `n`; and assembling `Good` (corner, cherries,
-fixed elements, left-overs).
+Since then: `Lemma 5` covers special pieces (`Floor`, `Crude`; `not_on_S`, `collide` need only floors), the
+invariant along a run (`RunInv`), and the follower tests: `Local` and `Low` (concentration; the events of one fold
+pair form a chain), `Fol` (special and parity tests, their floors), `Rep`, `RepTests` (the three repair families,
+their floor), `FolRun` (their bounds along a run, and the cost of removing `S`).
+
+**Left:** the counts for cherries and the corner; one outcome of the start satisfying everything; the greedy walk
+placing `S`; the numeric inequalities for large `n`; and assembling `Good` (special nodes, corner, cherries, fixed
+elements, pieces, the run, the last piece and (★), left-overs).
