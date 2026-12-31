@@ -151,7 +151,7 @@ This is not the puzzle itself: there *k* would have to be more than twice the nu
 
 *Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
 
-Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer. ([The whole argument](notes/proofs/almost_all_B_31dec.md).)
+Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer. ([The whole argument](notes/proofs/almost_all_B_31dec.md).) A few weeks earlier [Dumas](notes/dumas_second_read_31dec.md) had announced much the same, by another road; this proof does not use it.
 
 <p align="center"><img src="figures/explain/10_almost_every.gif" width="760" alt="A tree of 35 nodes: small stars take the ten longest lengths, then most nodes and leaves are numbered; a prepared pair of leaves takes in one more leaf, and every length 1 to 34 is used once"></p>
 
