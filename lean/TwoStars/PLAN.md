@@ -3,7 +3,7 @@
 **Done (31 Dec 2026): the theorem is checked in Lean.** `two_leafy_nodes_graceful` in [`Main.lean`](Main.lean), with the
 project's `IsGraceful`; `lake build TwoStars` has no `sorry`, and the theorem uses only `propext`, `Classical.choice`,
 `Quot.sound`. The constant proved is `c = γ/10^8`; `n₀` is not computed. The corollary of the page's §0 (hang leaves on
-two nodes) is not formalised. No step of the page was found unjustified. The rest of this file is the record of the
+two nodes) is `TwoStars.hang_graceful` in [`Hang.lean`](Hang.lean). No step of the page was found unjustified. The rest of this file is the record of the
 plan; the stages below are in the order they were built.
 
 Page: [`two_stars_B_31dec.md`](../../notes/proofs/two_stars_B_31dec.md). Brief:
