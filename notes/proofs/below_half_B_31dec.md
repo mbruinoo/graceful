@@ -40,7 +40,7 @@ Moreover for every z, with δ_i = ∂F/∂z_i(z) and ψ(t) = t − 1 − log t: 
 
 *In words:* step i lasts z_i; it holds g_i nodes of its own, and each box is used up at the constant rate W_J/Z_J over its whole length.
 
-**Lemma 3 (order).** Vectors v₁..v_N in R^d with largest coordinate at most 1 and sum 0 can be ordered so that every partial sum has all coordinates at most d in size. (Steinitz 1913; this constant and proof: Grinberg and Sevastyanov 1980.)
+**Lemma 3 (order).** Vectors v₁..v_N in R^d with all coordinates at most 1 in size and sum 0 can be ordered so that every partial sum has all coordinates at most d in size. (Steinitz 1913; this constant and proof: Grinberg and Sevastyanov 1980.)
 *Proof.* We find sets V_N ⊃ V_{N−1} ⊃ … ⊃ V_d, |V_k| = k, and α on V_k with 0 ≤ α ≤ 1, Σα = k−d, Σα(v)v = 0. Start: α = (N−d)/N. From V_k (k > d): the α' in [0,1]^k with Σα' = k−1−d, Σα'(v)v = 0 form a polytope, nonempty (scale α).
 A vertex of it has at least k−d−1 coordinates 0 or 1. If none is 0, these are ones and the d+1 or fewer others are positive, so the sum exceeds k−1−d. So some coordinate is 0: drop that vector. The sum over V_k is Σ(1−α(v))v, of size at most Σ(1−α) = d; for k < d there are at most d terms. ∎
 
@@ -80,10 +80,10 @@ After it is let go a row changes by at most 2Δ. A prefix is a union of at most 
 ## 4. Proof of Theorem 2
 
 If n < h there is nothing to prove. Order: U, all low; then the components with at least h nodes, one after the other. In such a component the *spine* is the set of nodes with at least h nodes of the component at or below them, walked parents first; the components of the rest are light branches at the spine. Components with fewer than h nodes are light branches at U
-(the contact edge goes up from the component's top node; the component that holds the root has none).
-All light branches get solo boxes, from their hub to n, those at U from time |U|. All g_i = 1. Lemma 2 with W = c·m gives z; its first equation is the first of (1). The second gives d = ±1/(1−Σκν), and 1−Σκν ≥ 1−Σκm = 1/z > 0, so |d| ≤ z and p, q ≥ 0. Total time Σz = n. Tags have density Σκ ≤ Σκm < 1.
+(the contact edge goes up from the component's top node; the component that holds the root has none: give it to any node of U as a branch without a contact edge, cost 1).
+All light branches get solo boxes, from their hub to n; those at U from time |U|−1, the start of the last step of U, so that there is a step even when no component has h nodes, as in a star; the hubs of U are planned there. (If U is empty and n ≥ h the whole tree is one component with at least h nodes, so there is always a step.) All g_i = 1. Lemma 2 with W = c·m gives z; its first equation is the first of (1). The second gives d = ±1/(1−Σκν), and 1−Σκν ≥ 1−Σκm = 1/z > 0, so |d| ≤ z and p, q ≥ 0. Total time Σz = n. Tags have density Σκ ≤ Σκm < 1.
 * Given up: edges with child in U, at most |U|; edges from U to large components, at most N + 1.
-* Hubs in U have numbers below |U| where |U| was planned: slots move by at most |U|, cost |U|.
+* Hubs in U have numbers below |U| where |U|−1 was planned: slots move by less than |U|, cost |U|.
 * Open: inside the one light branch being placed, < h; spine edges: unvisited children of visited nodes lie above disjoint sets of ≥ h nodes of one component, ≤ X/h.
 * Contacts: Kρ. ∎
 
@@ -120,7 +120,7 @@ Let V(t) = ∫₀^t v/∫₀¹ v, the share of the row done. ∫₀¹v ≤ v_m(1
 Let **π** be the measure on [0,1]² that says which shares are paired: from (V(t), V(t+w)) and its mirror image under exchange, weight ½v_m dt each, and from (V(t), V(1−t)), weight v_e dt, all over ∫v. **π is symmetric and both its marginals are uniform** (hubs at t are used with total speed v(t)).
 Given one share v′, its partners are at most three, monotone in v′, with weights that are monotone functions of v′ on [0,V(w)], [V(w),V(1−w)], [V(1−w),1]. (M)
 
-*Uniformity in use.* Let N₁(v) be the light mass of the low hubs owning contact shares ≤ v, N₂ for high hubs; by (2) both are ½vM_ℓ ± K(X(1+r)+ωM_ℓ) = ½vM_ℓ ± Kωn. Integrals ∫g dN₁ of a function g of total variation B therefore equal ½M_ℓ∫g dv ± KωnB. (U)
+*Uniformity in use.* Let N₁(v) be the light mass of the low hubs owning contact shares ≤ v, N₂ for high hubs; by (2) both are ½vM_ℓ ± K(X(1+r)+ωM_ℓ) = ½vM_ℓ ± Kωn. Integrals ∫g dN₁ of a function g of variation and size at most B therefore equal ½M_ℓ∫g dv ± KωnB. (U)
 
 ## 7. The plan
 
@@ -203,6 +203,8 @@ Repairs, all written in above: (a) the comparison point's β was defined through
 (c) slots of hubs in U cost another |U| (3|U| in Theorem 2); (d) "p, q ≥ 0" and Σz = n hold at the fixed point only, which is where they are used; (e) the bare row needs its own line.
 
 **No step is machine-only**, there or here.
+
+**Referee C** ([a fresh read](../../tools/meet/referee/half_C.md), 31 Dec, after the above): Theorem 1 stands. One hole in Theorem 2 that everyone before had missed: when every component left by U is small (a star), the boxes at U held no step. Mended in section 4 in one line, C's wording, with C's smaller points in sections 1, 4 and 6; no bound changes. (Put in by the acting helm.)
 
 **Answer to [referee A](../../tools/meet/referee/half_A.md)** (read after this page was written and pushed; A's verdict: stands, small repairs; A also finds no circle and no gap).
 
