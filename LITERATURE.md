@@ -300,3 +300,10 @@ Whether README 47 is in print: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31
 | [Karp and others 1987](https://doi.org/10.1007/BF01840353) | rounding with row errors < Δ | **not read** (search summary of the abstract) |
 
 Table with what each states, and nearest results to README 47 and 48: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31dec.md), "The fuller pass".
+
+## Small-power search, 31 December 2026
+
+| source | what it gives | read |
+|---|---|---|
+| [Montgomery, Pokrovskiy, Sudakov, arXiv:1803.03316](https://arxiv.org/abs/1803.03316), rainbow trees | locally k-bounded colourings; almost-harmonious labelling of all trees; not the line ([note](notes/lit_small_power_31dec.md)) | **abstract** (paraphrased by the fetch tool) |
+| [Allen and others, arXiv:2106.11720](https://arxiv.org/abs/2106.11720); [Joos, Kim, Kühn, Osthus, arXiv:1606.03953](https://arxiv.org/abs/1606.03953); [Böttcher and others, arXiv:1404.0697](https://arxiv.org/abs/1404.0697) | tree packing under degree bounds; no error term for the line | **not read** (search summaries) |
