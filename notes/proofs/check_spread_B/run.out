@@ -1,0 +1,50 @@
+Lemma S, w = 3^2: 30 permutations right, most steps 35, bound 39
+Lemma S, w = 3^3: 30 permutations right, most steps 101, bound 117
+Lemma S, w = 3^4: 20 permutations right, most steps 191, bound 235
+Lemma S, w = 3^5: 10 permutations right, most steps 323, bound 393
+Lemma S, w = 3^6: 4 permutations right, most steps 437, bound 591
+Lemma S, w = 3^7: 1 permutations right, most steps 583, bound 829
+--- spread.py random B 5 25 30000 7
+stop B m 13 share -0.62 R
+right {'way': 'B', 'w': 243, 'N': 7290003, 'm': 5, 'degrees': [3, 3], 's': 123, 'height': 1229, 'R': 28768, 'longest_arc': 11.16, 'shares': (48, 50), 'least': 44, 'info': {'centre branch': 1, 'row 5.1': 1, 'batches': 1, 'longest batch': 1, 'zones': 8, 'most rows in a zone': 3}} 3s
+right {'way': 'B', 'w': 243, 'N': 7289999, 'm': 9, 'degrees': [3, 3, 3, 3], 's': 241, 'height': 1779, 'R': 28217, 'longest_arc': 13.0, 'shares': (26, 28), 'least': 22, 'info': {'centre leaf': 1, 'row 5.1': 4, 'batches': 1, 'longest batch': 4, 'zones': 7, 'most rows in a zone': 7}} 3s
+right {'way': 'B', 'w': 243, 'N': 7290000, 'm': 11, 'degrees': [3, 3, 3, 3], 's': 241, 'height': 1742, 'R': 28254, 'longest_arc': 13.31, 'shares': (19, 26), 'least': 17, 'info': {'centre leaf': 1, 'row 5.1': 5, 'batches': 1, 'longest batch': 5, 'zones': 9, 'most rows in a zone': 7}} 3s
+right {'way': 'B', 'w': 243, 'N': 7289999, 'm': 7, 'degrees': [3, 3, 3], 's': 121, 'height': 1293, 'R': 28704, 'longest_arc': 9.28, 'shares': (30, 42), 'least': 28, 'info': {'centre leaf': 1, 'row 5.1': 1, 'row 5.2': 1, 'batches': 1, 'longest batch': 2, 'zones': 9, 'most rows in a zone': 4}} 3s
+stop B m 11 stretch 6 short of arcs
+right {'way': 'B', 'w': 243, 'N': 7290000, 'm': 3, 'degrees': [3], 's': 122, 'height': 731, 'R': 29266, 'longest_arc': 6.73, 'shares': (80, 82), 'least': 78, 'info': {'centre branch': 1, 'zones': 6, 'most rows in a zone': 2}} 2s
+stop B m 15 stretch 7 short of arcs
+stop B m 17 stretch 8 short of arcs
+stop B m 12 stretch 5 short of arcs
+right {'way': 'B', 'w': 243, 'N': 7290004, 'm': 12, 'degrees': [8, 3, 3], 's': 1, 'height': 798, 'R': 29200, 'longest_arc': 3.75, 'shares': (20, 22), 'least': 16, 'info': {'centre branch': 1, 'row 5.1': 2, 'batches': 1, 'longest batch': 2, 'zones': 9, 'most rows in a zone': 8}} 3s
+right {'way': 'B', 'w': 243, 'N': 7290000, 'm': 6, 'degrees': [6], 's': 122, 'height': 1268, 'R': 28729, 'longest_arc': 6.69, 'shares': (40, 42), 'least': 38, 'info': {'centre leaf': 1, 'row 5.1': 1, 'batches': 1, 'longest batch': 1, 'zones': 8, 'most rows in a zone': 5}} 4s
+stop B m 17 stretch 1 short of arcs
+right {'way': 'B', 'w': 243, 'N': 7289998, 'm': 11, 'degrees': [3, 3, 3, 3], 's': 240, 'height': 1736, 'R': 28260, 'longest_arc': 10.76, 'shares': (21, 24), 'least': 18, 'info': {'centre leaf': 1, 'row 5.1': 5, 'batches': 1, 'longest batch': 5, 'zones': 9, 'most rows in a zone': 9}} 3s
+right {'way': 'B', 'w': 243, 'N': 7290002, 'm': 9, 'degrees': [7, 3], 's': 0, 'height': 761, 'R': 29237, 'longest_arc': 2.0, 'shares': (26, 28), 'least': 24, 'info': {'centre branch': 1, 'row 5.1': 1, 'batches': 1, 'longest batch': 1, 'zones': 9, 'most rows in a zone': 6}} 3s
+right {'way': 'B', 'w': 243, 'N': 7290001, 'm': 3, 'degrees': [3], 's': 1, 'height': 247, 'R': 29751, 'longest_arc': 2.0, 'shares': (67, 96), 'least': 65, 'info': {'centre branch': 1, 'zones': 6, 'most rows in a zone': 2}} 2s
+right {'way': 'B', 'w': 243, 'N': 7290004, 'm': 8, 'degrees': [6, 3], 's': 1, 'height': 726, 'R': 29272, 'longest_arc': 2.99, 'shares': (30, 32), 'least': 28, 'info': {'centre leaf': 1, 'row 5.1': 2, 'batches': 1, 'longest batch': 2, 'zones': 9, 'most rows in a zone': 5}} 3s
+right {'way': 'B', 'w': 243, 'N': 7289999, 'm': 6, 'degrees': [6], 's': 241, 'height': 1766, 'R': 28230, 'longest_arc': 8.33, 'shares': (40, 42), 'least': 36, 'info': {'centre leaf': 1, 'row 5.1': 1, 'batches': 1, 'longest batch': 1, 'zones': 8, 'most rows in a zone': 5}} 3s
+right {'way': 'B', 'w': 243, 'N': 7289998, 'm': 3, 'degrees': [3], 's': 121, 'height': 727, 'R': 29270, 'longest_arc': 6.76, 'shares': (80, 82), 'least': 78, 'info': {'centre branch': 1, 'zones': 5, 'most rows in a zone': 2}} 2s
+right {'way': 'B', 'w': 243, 'N': 7290000, 'm': 5, 'degrees': [3, 3], 's': 121, 'height': 1367, 'R': 28630, 'longest_arc': 9.59, 'shares': (44, 57), 'least': 42, 'info': {'centre leaf': 1, 'row 5.1': 2, 'batches': 1, 'longest batch': 2, 'zones': 6, 'most rows in a zone': 4}} 2s
+right {'way': 'B', 'w': 243, 'N': 7289998, 'm': 7, 'degrees': [3, 3, 3], 's': 241, 'height': 1739, 'R': 28257, 'longest_arc': 9.95, 'shares': (32, 38), 'least': 30, 'info': {'centre leaf': 1, 'row 5.1': 3, 'batches': 1, 'longest batch': 3, 'zones': 8, 'most rows in a zone': 5}} 3s
+stop B m 15 stretch 12 short of arcs
+right {'way': 'B', 'w': 243, 'N': 7290001, 'm': 3, 'degrees': [3], 's': 122, 'height': 1298, 'R': 28699, 'longest_arc': 10.24, 'shares': (80, 82), 'least': 79, 'info': {'centre leaf': 1, 'row 5.1': 1, 'batches': 1, 'longest batch': 1, 'zones': 7, 'most rows in a zone': 2}} 4s
+stop B m 17 stretch 12 short of arcs
+right {'way': 'B', 'w': 243, 'N': 7290004, 'm': 13, 'degrees': [3, 3, 3, 3], 's': 122, 'height': 1256, 'R': 28741, 'longest_arc': 9.95, 'shares': (18, 20), 'least': 14, 'info': {'centre leaf': 1, 'row 5.1': 4, 'row 5.2': 1, 'batches': 1, 'longest batch': 5, 'zones': 9, 'most rows in a zone': 10}} 2s
+{'stop': 8, 'right': 17}
+--- spread.py random A 5 5 70000 4
+right {'way': 'A', 'w': 243, 'N': 17010004, 'm': 9, 'degrees': [3, 3, 3, 3], 's': 123, 'height': 8766, 'R': 61231, 'longest_arc': 2.01, 'shares': (26, 28), 'least': 24, 'info': {'centre leaf': 1, 'row 5.1': 2, 'row 5.2': 1}} 8s
+stop A m 13 share -0.60 R
+stop A m 13 share 0.61 R
+right {'way': 'A', 'w': 243, 'N': 17010001, 'm': 7, 'degrees': [3, 3, 3], 's': 0, 'height': 356, 'R': 69642, 'longest_arc': 2.0, 'shares': (34, 36), 'least': 30, 'info': {'centre branch': 1, 'row 5.1': 2}} 8s
+right {'way': 'A', 'w': 243, 'N': 17009999, 'm': 5, 'degrees': [3, 3], 's': 242, 'height': 16716, 'R': 53280, 'longest_arc': 2.01, 'shares': (48, 50), 'least': 44, 'info': {'centre leaf': 1, 'row 5.1': 2}} 9s
+{'right': 3, 'stop': 2}
+--- spread.py spider A 5 9 2000000
+right {'way': 'A', 'w': 243, 'N': 18000004, 'm': 9, 'degrees': [9], 's': 10, 'height': 1137, 'R': 72935, 'longest_arc': 2.11, 'shares': (26, 28), 'least': 22, 'info': {'centre leaf': 1, 'row 5.1': 1}} 8s
+{'right': 1}
+--- spread.py spider B 6 24 2400000
+right {'way': 'B', 'w': 729, 'N': 57600012, 'm': 24, 'degrees': [24], 's': 492, 'height': 3503, 'R': 75506, 'longest_arc': 10.38, 'shares': (30, 32), 'least': 26, 'info': {'centre leaf': 1, 'row 5.1': 1, 'batches': 1, 'longest batch': 1, 'zones': 16, 'most rows in a zone': 10}} 59s
+{'right': 1}
+--- spread.py random B 6 2 70000 3
+right {'way': 'B', 'w': 729, 'N': 51029999, 'm': 12, 'degrees': [8, 3, 3], 's': 362, 'height': 3021, 'R': 66976, 'longest_arc': 11.38, 'shares': (50, 68), 'least': 48, 'info': {'centre branch': 1, 'row 5.1': 2, 'batches': 1, 'longest batch': 2, 'zones': 13, 'most rows in a zone': 7}} 44s
+right {'way': 'B', 'w': 729, 'N': 51029997, 'm': 29, 'degrees': [3, 3, 3, 3], 's': 722, 'height': 5287, 'R': 64709, 'longest_arc': 12.14, 'shares': (18, 30), 'least': 16, 'info': {'centre leaf': 1, 'row 5.1': 12, 'row 5.2': 1, 'batches': 2, 'longest batch': 12, 'zones': 14, 'most rows in a zone': 13}} 44s
+{'right': 2}
