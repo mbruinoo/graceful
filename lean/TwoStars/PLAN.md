@@ -95,6 +95,14 @@ factors, `tst_step`, `tst_free`; conditioning on no collision, `cond_near`), [`N
 Still to do from §6.4: join `core_free`, `core_step` and `cond_near` into display (G) with `ω(C)`; the parity, special
 and repair tests are stated only when §3 to §5 supply their sets.
 
+## Stage 2, block 3: all the pieces (§6.5, §6.6)
+
+[`Stop.lean`](Stop.lean): the outcomes are chosen one piece at a time so that `Σ exp(±λ·deviation − λ²c²/2)` never
+grows, which replaces the martingale, the stopping time and Azuma of the page; then discrete Gronwall.
+[`Run.lean`](Run.lean): `lemma5`, for the actual pieces and tests, given `Facts` at good times (what §3 to §5 have
+to supply) and four numerical inequalities. [`Last.lean`](Last.lean): `last_choice`, the outcome of the last piece in
+`G` with one node on the wanted side.
+
 ## Where the page needs a word for Lean
 
 * §2: the `O(1/w)` are explicit: `w·b(ℓ)` is within 1 of `min(M−ℓ, w)`, `w·2h(x)` within 2 of
@@ -102,3 +110,17 @@ and repair tests are stated only when §3 to §5 supply their sets.
 * §2: `sum_h_ge` gives `n′ ≥ M − 1 − (w + z₀ + 1 + M/w)`, enough for `n − 2w ≤ n′`.
 * §7: "O(βz + …) are spoiled" becomes the counts `200·i + 100`. The forbidden set holds the cherries' fold pairs
   as well as the numbers', which is stricter than needed and costs nothing.
+
+**Stage 2, block 4 (§3–5), in part** (31 Dec). Built, no `sorry`: `McD.lean` (McDiarmid for independent choices),
+`Start.lean` (the random start and the chance that elements of different fold pairs are all available), `Lemma4.lean`
+(a test at the start: deviation and mean), `Tree.lean` (cutting the rest into pieces: `S`, its size, one or two edges
+down), `Place.lean`, `Exist.lean` (many good numbers for each choice of neighbours; one step of placing `S`; union bound).
+
+Two hypotheses of blocks 2 and 3 could never have been met and are now repaired (both were slips in the Lean
+statements, not in the page): the child normaliser `F_x(g)` was asked to be near `2h(x)` also at `x = g`, where it
+vanishes; and `lemma5` asked for its facts at every state, not only at states a run reaches (it now takes an
+invariant).
+
+**Left:** the start state and its invariant; the core tests as one family and `Facts` from their closeness; the
+follower tests (special, parity, repair) and theirs; Lemma 4 applied to all of them; the greedy walk placing `S`; the
+numeric inequalities for large `n`; and assembling `Good` (corner, cherries, fixed elements, left-overs).

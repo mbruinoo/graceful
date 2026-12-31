@@ -3,6 +3,7 @@ import TwoStars.Statement
 import TwoStars.Good
 import TwoStars.Law
 import TwoStars.Spread
+import TwoStars.Last
 import TwoStars.Named
 
 /-! The axioms used. -/
@@ -41,3 +42,5 @@ import TwoStars.Named
 #print axioms TwoStars.testR_ev
 #print axioms TwoStars.testF_ev
 #print axioms TwoStars.testH_ev
+#print axioms TwoStars.lemma5
+#print axioms TwoStars.Env.last_choice

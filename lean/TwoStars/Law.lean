@@ -38,7 +38,8 @@ structure Time (e P : ℝ) (r : ℕ) : Prop where
   others : ∀ j, 0 < j → j < C.size → j ≠ r → C.tch j = []
   second : r < C.size → 0 < r ∧ (C.tch 0).length ≤ 1 ∧ (C.tch r).length ≤ 1
   F0 : ∀ x ∈ X E.M, Near (E.Ft x []) (2 * h E.M E.w E.z x) e
-  F : ∀ j < C.size, ∀ x ∈ X E.M, Near (E.Ft x (C.tch j)) (2 * h E.M E.w E.z x) e
+  -- at `x ∈ C.tch j` the test vanishes (two equal lengths), so nothing is asked there
+  F : ∀ j < C.size, ∀ x ∈ X E.M, x ∉ C.tch j → Near (E.Ft x (C.tch j)) (2 * h E.M E.w E.z x) e
   R0 : |E.Rt [] - 1| ≤ e
   R : |E.Rt (C.tch 0) - 1| ≤ e
 
@@ -196,18 +197,27 @@ theorem lam_nn (T : E.Time C e P r) (gs : List ℤ) (x : ℤ) : 0 ≤ E.lam gs x
 theorem step (T : E.Time C e P r) (μ : Num E → ℝ) {gs cs : List ℤ} {δ : ℝ} (lg : gs.length ≤ 2)
     (lc : cs.length ≤ 1) (ug : ∀ g ∈ gs, E.ιN g = 0) (uc : ∀ g ∈ cs, E.ιN g = 0)
     (d0 : 0 ≤ δ) (d1 : δ ≤ 150 * e) (μn : ∀ x : Num E, Near (μ x) (E.lam gs x.1) δ)
-    (Fg : ∀ x ∈ X E.M, Near (E.Ft x gs) (2 * h E.M E.w E.z x) e)
-    (Fc : ∀ x ∈ X E.M, Near (E.Ft x cs) (2 * h E.M E.w E.z x) e) (y : Num E) :
+    (Fg : ∀ x ∈ X E.M, x ∉ gs → Near (E.Ft x gs) (2 * h E.M E.w E.z x) e)
+    (Fc : ∀ x ∈ X E.M, x ∉ cs → Near (E.Ft x cs) (2 * h E.M E.w E.z x) e) (y : Num E) :
     Near (∑ a, μ a * E.norm (fun u => E.child cs a.1 u.1) y) (E.lam cs y.1) (δ + 7 * e) := by
   have e1 := T.e1
   have e0 := T.e0
   have n0 := T.pos.n'
+  have gone : ∀ a : Num E, a.1 ∈ cs → μ a = 0 ∧ E.lam gs a.1 = 0 := by
+    intro a ha
+    have l0 : E.lam gs a.1 = 0 := by simp [lam, uc _ ha]
+    have := μn a
+    unfold Near at this
+    rw [l0, mul_zero, sub_zero] at this
+    exact ⟨abs_nonpos_iff.1 this, l0⟩
   by_cases y0 : E.ιN y.1 = 0
-  · have z1 : ∀ a : Num E, E.norm (fun u => E.child cs a.1 u.1) y = 0 := fun a => by
-      rw [kernel T cs a y (Fc _ a.2)]
+  · have z1 : ∀ a : Num E, μ a * E.norm (fun u => E.child cs a.1 u.1) y = 0 := fun a => by
+      by_cases ha : a.1 ∈ cs
+      · rw [(gone a ha).1, zero_mul]
+      rw [kernel T cs a y (Fc _ a.2 ha)]
       simp [child, y0]
     have z2 : E.lam cs y.1 = 0 := by simp [lam, y0]
-    simp only [z1, mul_zero, sum_const_zero, z2]
+    simp only [z1, sum_const_zero, z2]
     exact Near.refl le_rfl (by linarith)
   have nds : (lens cs y.1).Nodup := by
     match cs, lc with
@@ -233,21 +243,25 @@ theorem step (T : E.Time C e P r) (μ : Num E → ℝ) {gs cs : List ℤ} {δ : 
       · exact Or.inl (by omega)
       · exact Or.inr (by omega)
   have ng : y.1 ∉ gs := fun q => y0 (ug _ q)
-  have G := Gs_near T y.2 lg ng (Fg _ y.2) (fun x => (|x - y.1| :: lens cs y.1).Nodup) few
+  have G := Gs_near T y.2 lg ng (Fg _ y.2 ng) (fun x => (|x - y.1| :: lens cs y.1).Nodup) few
   -- replace `F x cs` by `2 h x`
   set A : ℤ → ℝ := fun x => E.lam gs x * E.child cs x y.1 / (2 * h E.M E.w E.z x) with hA
   have term : ∀ a ∈ (univ : Finset (Num E)), Near (μ a * E.norm (fun u => E.child cs a.1 u.1) y) (A a.1)
       (δ + 3 * e) := by
     intro a _
+    by_cases ha : a.1 ∈ cs
+    · have z : A a.1 = 0 := by simp only [hA, (gone a ha).2, zero_mul, zero_div]
+      rw [(gone a ha).1, zero_mul, z]
+      exact Near.refl le_rfl (by linarith)
     have h4 := hq T a.2
     have h2 : (2 * h E.M E.w E.z a.1) ≠ 0 := by
       have : 0 < 2 * h E.M E.w E.z a.1 := by linarith
       exact this.ne'
-    obtain ⟨Fp, Ft⟩ := Fpos T a.2 (Fc _ a.2)
+    obtain ⟨Fp, Ft⟩ := Fpos T a.2 (Fc _ a.2 ha)
     have ch := child_nn T.pos cs a.1 y.1
     have key : μ a * E.norm (fun u => E.child cs a.1 u.1) y
         = (μ a * (E.child cs a.1 y.1 / (2 * h E.M E.w E.z a.1))) / (E.Ft a.1 cs / (2 * h E.M E.w E.z a.1)) := by
-      rw [kernel T cs a y (Fc _ a.2)]
+      rw [kernel T cs a y (Fc _ a.2 ha)]
       have := Fp.ne'
       field_simp
     have hh : 0 ≤ E.child cs a.1 y.1 / (2 * h E.M E.w E.z a.1) := div_nonneg ch (by linarith)
@@ -430,14 +444,14 @@ theorem node_law (T : E.Time C e P r) : ∀ j < C.size, ∀ x : Num E,
       have usedj := T.used (i+1)
       have stepj : ∀ (gs : List ℤ) (δ : ℝ), gs.length ≤ 2 → (∀ g ∈ gs, E.ιN g = 0) → 0 ≤ δ → δ ≤ 150 * e →
           (∀ x : Num E, Near (E.law C p x) (E.lam gs x.1) δ) →
-          (∀ x ∈ X E.M, Near (E.Ft x gs) (2 * h E.M E.w E.z x) e) →
+          (∀ x ∈ X E.M, x ∉ gs → Near (E.Ft x gs) (2 * h E.M E.w E.z x) e) →
           ∀ x : Num E, Near (E.law C (i+1) x) (E.lam (C.tch (i+1)) x.1) (δ + 7 * e) := by
         intro gs δ lg ug d0 d1 μn Fg x
         rw [law_step C T.pos i x]
         exact step T (E.law C p) lg tchlen ug usedj d0 d1 μn Fg (T.F _ js) x
       -- the parent: what it is near, in the form `λ`
       have parent : ∃ gs : List ℤ, ∃ c : ℝ, gs.length ≤ 2 ∧ (∀ g ∈ gs, E.ιN g = 0) ∧
-          (∀ x ∈ X E.M, Near (E.Ft x gs) (2 * h E.M E.w E.z x) e) ∧ 0 ≤ c ∧
+          (∀ x ∈ X E.M, x ∉ gs → Near (E.Ft x gs) (2 * h E.M E.w E.z x) e) ∧ 0 ≤ c ∧
           (∀ x : Num E, Near (E.law C p x) (E.lam gs x.1) (c * e)) ∧
           (p = 0 → c = 3) ∧ (p ≠ 0 → p = r → c = 70) ∧
           (p ≠ 0 → p ≠ r → gs = [] ∧ c = (if p < r then 40 else 130) + 11) := by
@@ -452,7 +466,7 @@ theorem node_law (T : E.Time C e P r) : ∀ j < C.size, ∀ x : Num E,
         have tp := T.others p ppos ps pr
         set c : ℝ := if p < r then 40 else 130 with hc
         have c40 : 0 ≤ c ∧ c ≤ 130 := by rw [hc]; split <;> norm_num
-        refine ⟨[], c + 11, by simp, by simp, T.F0, by linarith [c40.1], fun x => ?_, fun h => absurd h p0,
+        refine ⟨[], c + 11, by simp, by simp, fun x hx _ => T.F0 x hx, by linarith [c40.1], fun x => ?_, fun h => absurd h p0,
           fun _ h => absurd h pr, fun _ _ => ⟨rfl, rfl⟩⟩
         exact fromπs _ c c40.1 c40.2 x.1 x.2 ((ih p pj ppos ps).1 tp x)
       obtain ⟨gs, c, lg, ug, Fg, c0, μn, c3, c70, cA⟩ := parent
