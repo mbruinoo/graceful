@@ -1716,3 +1716,9 @@ Put the edges in order of length. In a graceful labelling the k-th shortest edge
 
 ![a tree of 20 nodes with error 2](figures/exact_B_lengths.png)
 
+
+## Gracesize
+
+The most different edge lengths any numbering 0, …, n−1 of a tree can have (the literature's word: Rosa and Širáň). A tree is graceful when it is n − 1. In the picture 12 of 13 edges have different lengths in one numbering, so the gracesize is at least 12.
+
+![a tree of 14 nodes with 12 different lengths](figures/five_sevenths.png)

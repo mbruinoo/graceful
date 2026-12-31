@@ -169,6 +169,10 @@ The new idea is that two busy nodes, one numbered from each end, share the numbe
 
 ![a low and a high node share the numbers between them](figures/below_half.png)
 
+**And how many lengths are different?** In every tree of 4 nodes or more, at every size, **at least three quarters of n**: 75 for a tree of 100 nodes, where graceful means 99. **Proved** (partly by computer); in print it was 5/7 since 1995. Number two halves of the tree, then slip one inside the other, so that their lengths cannot clash:
+
+![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
+
 **What is still missing:** some lengths may be used twice and others not at all. Graceful is the case where the distance is 0, every time.
 
 ## 11. What we are trying now: a game

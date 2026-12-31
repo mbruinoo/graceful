@@ -1,0 +1,5 @@
+# Checks of 10n/13 (31 Dec 2026)
+**Page:** [`CLIMB.md`](../../src/blurred/CLIMB.md). **Models:** referee A Sonnet; reader B Sonnet (elementary, finite; the helm has followed sections 2 to 4 by hand and rerun the big box, same output).
+**Referee A:** attack what its section 6 names. Above all: the box of section 5 rests on one program, so write a second one, from the text, without reading `box.cpp`; compare the 1,209 short mixes. Test every *shape* in a class, not one per class. Section 3's "size = W − lost + h" on real trees. Report `tools/meet/referee/climb_A.md`.
+**Reader B, after A:** the clean proof in `notes/proofs/climb_B_31dec.md` with own check, leaning on [`sevenths_B`](../proofs/sevenths_B_31dec.md) for the two gluings and the 2-node paths. Machine first, then by hand: can the box be cut to something small (a better count of h, or using section 3's freedom)? Say what stays machine-only.
+**Prior work:** Rosa and Širáň 1995; its Theorem 10 (about 5/6 is the ceiling for one colour low).

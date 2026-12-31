@@ -7335,6 +7335,11 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 **Theorem (Proved; 31 Dec 2026).** There are constants C and c > 0 (c = 1/91 works) so that every tree on n nodes can be given different numbers from 0, …, n + C·n^(1−c) with **all its edge lengths different**. No condition on the degrees. With no spare numbers at all, that is the conjecture.
 
+**Theorem (Proved, computer-assisted; 31 Dec 2026).** Every tree on n ≥ 4 nodes, at every size, can be numbered 0, …, n−1 so that its edges have **at least ⌈3n/4⌉ different lengths**. In print: 5n/7 ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)), whose method this is.
+Cut the tree at an edge, number both parts with one colour low, nest one inside the other; the exceptional 7-node tree gets a numbering for any number of copies at one node. [Proof](notes/proofs/sevenths_B_31dec.md) (reader B; own program; the 1995 formulas re-proved), [referee A](tools/meet/referee/sevenths_A.md), first writer [`FIVE_SEVENTHS.md`](src/blurred/FIVE_SEVENTHS.md). Machine-only: 5,443 trees to 14 nodes, 308 and 363 larger ones.
+
+![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
+
 **Theorem (Proved; 31 Dec 2026).** Every tree on n nodes can be numbered by 0..n−1, one-to-one, so that all but at most C·n^(8/9)·ln n of its lengths are different (in the literature's word: its *gracesize* is at least n − C·n^(8/9)·ln n). The first version had n^(9/10) and 1/101; the better powers come from the third reader's lead ([its referee](tools/meet/referee/strip_A.md), [the last step's](tools/meet/referee/strip_C.md)).
 
 ![one piece of a real tree in its places, and the share of edges that get a length of their own](figures/distinct.png)
