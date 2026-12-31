@@ -94,7 +94,8 @@ and a node of degree n/10 with random branches reach largest error 1 at n = 201 
 [Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331) prove that every large tree has a numbering with at
 least (1−ε)n **distinct** lengths. The theorem here does not give distinct lengths (lengths repeat inside a stretch);
 it gives **even counting, with the explicit rate √n**, by an elementary construction. Two searches turned up no
-statement of this form; the paper itself was not reread for one. Mirrored copies are the classical way to label k
+statement of this form; the paper itself was not reread for one. Rosa and Širáň 1995 show that low/high labellings alone give about 5/7 of the lengths distinct, and cannot give all
+but o(n) of them on every tree; here the numbers cross the middle. Mirrored copies are the classical way to label k
 copies of one rooted tree (Stanton and Zarnke 1973; Koh, Rogers and Tan 1980); here the pieces are all different
 and only their colour counts matter.
 
