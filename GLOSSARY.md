@@ -1759,3 +1759,9 @@ How lopsided an edge sits on the number line: add its two numbers and compare wi
 In the plan for large trees: a node with 12 leaves that is put near an end of the number line, just behind the nodes that supply the longest lengths. Numbers near the ends need nodes with many neighbours. The extra stars (red) supply them, so the rest of the tree may have fewer leaves.
 
 ![what stands on the numbers near the left end: ordinary nodes, extra star centres, waiting leaves](figures/leafy.png)
+
+## Fork
+
+A node with exactly two leaves and one further edge. In the picture: red, 8 forks hang on a path of 8 nodes; together with the blue start they have the 45 longest lengths.
+
+![a graceful tree of 67 nodes with 8 forks on a path, and its linear diagram](figures/fronts.png)
