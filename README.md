@@ -7305,6 +7305,11 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 ![a tree of 15 nodes cut into five pieces and its linear diagram, error 1](figures/tighter_B.png)
 
+**Every tree, n^(6/13) (Proved; 31 Dec 2026).** There is a constant K so that every tree on n ≥ 2 nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(6/13)·(log₂ n)³ of k** (6/13 = 0.4615…). Nothing is assumed about the tree; K is not computed: growth, not sizes one can draw. By hand.
+Sort the pieces of the tree into classes of equal pieces and run all classes side by side, each at a constant speed. [Proof](notes/proofs/exponent_down_B_31dec.md) (reader B), [referee A](tools/meet/referee/down_A.md), first writer [`EXPONENT_DOWN.md`](src/blurred/EXPONENT_DOWN.md). It rests on the lemmas of the next result. This way of counting cannot go below order n^(1/3) (section 8 there).
+
+![classes of equal pieces run side by side, and a real tree of 20 nodes numbered so](figures/exponent_down.png)
+
 **Every tree, below √n (Proved; 31 Dec 2026).** There is a constant K so that every tree on n nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(1/2 − 1/320) of k**. Nothing is assumed about the tree. The gain is tiny and K is not computed, so this is about growth; at sizes one can draw, 4√n above is the better statement.
 
 ![a low and a high node that share a stretch of numbers, the row of pieces, measured errors](figures/below_half.png)
