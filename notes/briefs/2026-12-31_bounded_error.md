@@ -1,0 +1,9 @@
+# Brief: from log n to a constant, and unlimited degree (31 Dec 2026)
+**Model:** the writer of `src/blurred/EXACT.md` (Sonnet), same session. Six hours. **Serves:** the target: error 0 is an α-labelling, block length 1 is graceful.
+In EXACT.md the error e(t) = (number of edges longer than t) − (n − 1 − t) stays in [−1, w − 1], w the largest cut, of order log n.
+**Prior-work hits:** [`EXACT.md`](../../src/blurred/EXACT.md) sections 5 and 8; [`CONSTANT.md`](../../src/blurred/CONSTANT.md); Kotzig's joining rule (1973), which stacks labelled pieces with no error at all (README sections 43.8 to 43.12); α-deficit, Brinkmann and others 2012; Rosa and Širáň 1995; complete binary trees have α-labellings.
+1. **Bounded degree, bounded error.** Is there a constant c(Δ) such that every tree with at most Δ edges at a node has a numbering with |e(t)| ≤ c(Δ) for all t? Of the cut edges only those with P(i) + Q(k) < K count, so e is far below the cut in many trees: measure the largest |e| for complete binary trees and random trees, over good orders and after small repairs, n to 10⁵. If yes with a constant: exact blocks of constant length for all bounded-degree trees should follow with the same moves.
+   Ways: use the moves of section 3 on many scales; or fix the few edges of the cut at large branch nodes one by one (there are only O(n/s) nodes with two branches of size s); or stack pieces.
+2. **Unlimited degree.** Stars have error 0. Where does it first go wrong (legs of 2 nodes at one centre)? Is there a layout, perhaps not low/high, with error O(log n) for every tree? One clear statement or one clear obstacle.
+Write the expected result first. **Ends:** a theorem, or a family that provably needs growing error. Output `src/blurred/BOUNDED_ERROR.md`, one figure.
+Helm's guess: 1 is true and provable by many scales; 2 needs numbers that cross the middle.
