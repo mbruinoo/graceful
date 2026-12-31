@@ -1,6 +1,6 @@
 # Long stretches, and any number of leaves at almost every node: Theorems P and P2 (reader B, 31 Dec 2026)
 
-**Result of the deciding read: both theorems hold, and the argument of [`PENDANT.md`](../../src/blurred/PENDANT.md) §§1–4 is not changed.** By hand; the reader is an AI model. The status word is left to the helm. *§8 is my own lead, a stronger statement that nobody else has read; it is not part of P or P2.*
+**Result of the deciding read: both theorems hold, and the argument of [`PENDANT.md`](../../src/blurred/PENDANT.md) §§1–4 is not changed.** By hand; all readers are AI models, no mathematician has read it yet. **Status of P and P2: Proved** (31 Dec 2026, set by the acting helm: referee A and reader B passed them, no argument changed). *§8 is my own lead, a stronger statement that nobody else has read; it is not part of P or P2.*
 
 Let T be a tree and let T′ be what is left when some of its leaves are taken away; T′ keeps at least one edge, and N′ is its number of edges. A **special node** is a node of T′ that is a leaf of T′, or has three or more neighbours in T′, or lost a leaf. A **stretch** is a path of T′ between two special nodes with no special node inside.
 

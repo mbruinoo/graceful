@@ -7458,6 +7458,20 @@ There is no condition on the number of leaves or on the number of neighbours of 
 * **Prior work:** one stretch long enough: [Kotzig 1973](LITERATURE.md), Theorem 6. Spiders with nearly equal legs: Bahls, Lake, Wertheim 2010. Each edge of a tree *known to be graceful* replaced by a path of one length: Burzio, Ferrarese 1998. [Zhang](https://hexagonmath.org/2612.06107v1) (22 Dec 2026) claims an α-labelling, with no condition on the stretches, when N is at least about the 50,001st power of the number of leaves; that contains the statement for few leaves and not the theorem. [Younso](https://hexagonmath.org/2612.01789v4) claims all large trees. Neither proof is checked by us, and nothing of them is used.
 * [The whole proof](notes/proofs/spread_B.md) (reader B, who removed the bound on the degrees and a logarithm), read afresh by a [reader who had seen none of it](notes/proofs/long_stretches_fresh_31dec.md); [referee A](tools/meet/referee/sorting_A.md) (who found and mended a wrong step); first writer [`SPREAD.md`](src/blurred/SPREAD.md). All readers are AI models; no mathematician has read it yet.
 
+### Long paths, and any number of leaves at the nodes between them
+
+**Theorem (Proved; 31 Dec 2026).** Let T be a tree, and T′ what is left when some of its leaves are taken away; N′ is the number of edges of T′. Call a node of T′ special if it is a leaf of T′, has three or more neighbours in T′, or lost a leaf. If **every path of T′ between two special nodes with no special node inside has at least 90,000·√N′ edges, and at most one end node of T′ lost leaves**, then T has an [α-labelling](GLOSSARY.md#alpha-labelling), so it is **graceful**.
+
+**Corollary.** Take *any* tree with m edges, replace each edge by a path with ℓ ≥ 8,100,000,000·m edges, and hang any numbers of leaves on any of the old nodes that are not ends, and on one end. The result is graceful.
+
+The number of leaves plays no part in the bound, so nodes may be as busy as one likes. By hand. Not covered: leaves on two or more ends (two are allowed in a special case, see the proof), two leafy nodes close together, and every tree in which a short path remains. **The conjecture stays open.**
+
+![a small tree with leaves added at three nodes; the same tree on the number line; the new row of the construction](figures/pendant.png)
+
+* **Why leaves are free:** when a node is placed, all edges so far end among the finished numbers of the other side; that side can be opened at one point and filled with the node's leaves, and everything later moves up together. This asks the node to stand in the middle of its row; a node with an odd number of long paths needs an exchange of six edges besides.
+* **Prior work:** the construction is that of the theorem above. Any number of leaves at node 0 and at the first node above the gap of an α-labelling: Chen, Lu, Yeh 1997. A tree of 13 nodes that takes any number of leaves at five of its nodes: Barrientos, Minion 2017 ([doi](https://doi.org/10.20429/tag.2017.040103)). Many leaves against few inner nodes: Liu, [arXiv:2612.24069](https://arxiv.org/abs/2612.24069).
+* [The whole proof](notes/proofs/pendant_B.md) (reader B, own check on whole trees of 14.6 million edges); [referee A](tools/meet/referee/pendant_A.md); first writer [`PENDANT.md`](src/blurred/PENDANT.md). All readers are AI models; no mathematician has read it yet.
+
 ### Large trees with two leafy nodes
 
 **Theorem (Proved; 31 Dec 2026).** For every γ with 0 < γ ≤ 1/10 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these three properties is **graceful**:

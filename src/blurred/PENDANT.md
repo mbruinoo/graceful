@@ -1,6 +1,6 @@
 # Long stretches, and any number of leaves at almost every node
 
-31 Dec 2026 · follows the brief [`2026-12-31_pendant_leaves.md`](../../notes/briefs/2026-12-31_pendant_leaves.md) · programs in [`pendant/`](pendant/) ([output](pendant/run.out)) · picture [`pendant_fig.py`](../figs/pendant_fig.py) · one writer; [referee A](../../tools/meet/referee/pendant_A.md): Theorems P and P2 stand, wording only; **unrefereed** until a reader B has checked it · no computation is needed for the proof
+31 Dec 2026 · follows the brief [`2026-12-31_pendant_leaves.md`](../../notes/briefs/2026-12-31_pendant_leaves.md) · programs in [`pendant/`](pendant/) ([output](pendant/run.out)) · picture [`pendant_fig.py`](../figs/pendant_fig.py) · one writer; [referee A](../../tools/meet/referee/pendant_A.md): Theorems P and P2 stand, wording only; **Theorems P and P2 are Proved: read [`pendant_B.md`](../../notes/proofs/pendant_B.md)** (reader B). §7 (Theorem Q) is **unrefereed** · no computation is needed for the proof
 
 ## 0. The result
 
