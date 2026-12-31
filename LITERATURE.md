@@ -290,3 +290,13 @@ Read marks are reader B's ([`exact_blocks_B`](notes/proofs/exact_blocks_B_31dec.
 | [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Ringel's conjecture | cyclic lengths; not the line | **passages** (introduction) |
 
 Whether README 47 is in print: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31dec.md) (31 Dec 2026): the o(n) form follows from 2511.11331; no rate found.
+| [Gnang](https://arxiv.org/abs/2202.03178) v4; [Younso](https://hexagonmath.org/2612.01789v4) | claim: every large tree graceful; no approximate version stated | claim **read** / page; proofs **not checked**; Younso v5 (30 Dec) not opened |
+| J. Dumas, *Almost all trees are graceful*, aiXiv 2612.03218 | listed by Younso | **not opened** (host blocked) |
+| [Li, arXiv:2610.34877](https://arxiv.org/abs/2610.34877) | number of graceful labellings over all trees | **passages** (abstract, §1) |
+| Steinitz 1913; [Grinberg, Sevastyanov 1980](https://doi.org/10.1007/BF01086559) | ordering vectors with partial sums ≤ d | **not read**; quoted in [2505.09465](https://arxiv.org/abs/2505.09465) |
+| [Bárány, Grinberg 1981](https://doi.org/10.1016/0024-3795(81)90085-9) | signs with partial sums ≤ 2d−1 | **not read**; quoted in [1303.2877](https://arxiv.org/abs/1303.2877) |
+| [Beck, Fiala 1981](https://doi.org/10.1016/0166-218X(81)90022-6) | discrepancy ≤ 2t−1 | **not read** (search summary) |
+| [Tijdeman 1980](https://doi.org/10.1016/0012-365X(80)90269-1) | chairman assignment, discrepancy ≤ 1 − 1/(2d−2) | **not read**; quoted in [2405.08532](https://arxiv.org/abs/2405.08532) |
+| [Karp and others 1987](https://doi.org/10.1007/BF01840353) | rounding with row errors < Δ | **not read** (search summary of the abstract) |
+
+Table with what each states, and nearest results to README 47 and 48: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31dec.md), "The fuller pass".
