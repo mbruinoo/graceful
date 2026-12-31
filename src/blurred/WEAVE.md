@@ -8,9 +8,13 @@ A *stretch* is a bare path between two nodes that are leaves or branch nodes; it
 
 > **Theorem 7 (unrefereed).** *For every L and every α > 0 there is n₀ such that every tree with n ≥ n₀ nodes, at most L leaves, and all stretches of length at least αn has an α-labelling. So it is graceful.*
 
+> **Theorem 8 (stronger, same method, §10; unrefereed).** *For every L there is K_L such that every tree with at most L leaves, all of whose stretches have length at least K_L, has an α-labelling.*
+
+So no stretch has to be long *compared with the others*. Of each shape only trees with a stretch shorter than a fixed bound can fail. What remains of Kotzig's Remark 13 is: some stretches short, others long.
+
 > **Corollary.** *Fix a shape (a tree without nodes of degree 2) and replace its edges by paths in all ways that give n nodes. The share of these trees that are graceful tends to 1 as n → ∞.* (*See §8: Kotzig may have a statement of this kind.* With m stretches, the share in which one is shorter than αn is at most about m²α, up to a constant for the symmetries of the shape; α is arbitrary.)
 
-So, for example, every large spider whose legs all have at least a fixed share of the nodes is graceful, with any number of legs L fixed in advance. Kotzig conjectured in 1973 (Remark 13 of his paper) that of each shape only finitely many trees lack an α-labelling. This is his conjecture *in proportion*: the case that no stretch is short compared with the others is settled; short stretches remain.
+So, for example, every large spider whose legs all have at least a fixed share of the nodes is graceful, with any number of legs L fixed in advance. Kotzig conjectured in 1973 (Remark 13 of his paper) that of each shape only finitely many trees lack an α-labelling. Theorems 7 and 8 settle the part without short stretches.
 
 **The proof is a construction by hand.** Nothing is random and no outside theorem is used, except that 3-cycles which hang together generate the alternating group. A program follows it step by step: 26 trees of 480,000 to 1,030,000 edges, with 3 to 6 stretches of prescribed lengths, all right.
 
@@ -145,3 +149,34 @@ There are such rows between 0.2R and 0.8R. If the difference is less than R/50 i
 3. §4, Lemma 3, all cases; the smallest example for "centre v" is a spider with three even legs.
 4. §5: the side of z₂.
 5. §6: moving r_i changes one partial sum only; enough arcs at every moment.
+
+## 10. Theorem 8: all stretches at least K_L
+
+Changes against §§1–6, which are used as they stand. m is the number of stretches, m ≤ 2L−3. **w = 3^k now depends on L only:** k ≥ L+2, w > 9L and w ≥ 40m². K is the bound of Lemma 2. K_L is large against all bounded numbers. *This part is not programmed.*
+
+**Cut the longest stretch.** Let H be a longest stretch, λ_H ≥ N/m. Cutting an edge of H leaves two trees T₁, T₂ with a cut end each. *In each of them (number of leaves) = 1+Σ(d−2):* the degrees add up to twice the edges plus 1, and the cut end is not counted as a leaf. That is what an upper part needs (§5: centre leaf or centre branch node, then d−2 leaves for each other branch node).
+
+*Lemma 3 for one side.* It holds without z₂. If one odd v is left: if z₁ is on the other side, exchange it for an own-side leaf of v; if z₁ is on v's side and v has a leaf of the other side, exchange these two; otherwise make v the centre. (A side with a single leaf: centre z₁.)
+
+**Two upper parts, one turned over.** Build an upper part for T₁ and one for T₂. Turn the second over and put it at the end. *Turning over keeps balance:* let the last rows be A, A′, F and A₂, A₂′, F₂ with F₂ = A₂+A₂′+q; number x of the second part becomes A+A₂+w−1−x, number y becomes A′+A₂′−1−y. The places become A+A₂+A′+A₂′+w−2−(x+y), x+y ≤ F₂−1, so they start at A+A′+w−1−q = A+A′+q = F. The arcs of the second part are now the caps. (The mirrored fan with z₂ is the case T₂ = one leaf.) The s rows of type 3.3 go into the first part, and N fixes s and R as before; N ≥ K_L, so R is large against K.
+
+*Sides.* The degrees of the special nodes of T₂ add up to an odd number (they are twice the number of T₂'s edges between them, counted as stretches, plus 1). So T₂ has an odd number of nodes of odd degree. If all of T₂ were on the wrong side, the number of high nodes of odd degree would have the wrong parity, against §5. So T₂ is on the right side.
+
+**Lengths.** H takes all strands that no other stretch needs. Let S be another stretch, say in T₁ (in T₂: count rows from the other end). It has two strands E, E′ at its special nodes. Let μ = λ_S/2 up to a bounded number: S needs strands for μ "pairs of rows".
+
+An *interval* for S from row a to row b, a < b: in an exchange row at a, two strands of H are joined and an arc begins for S; in an exchange row at b, a strand of this arc is joined to another strand of S that does not belong to it, and an arc begins for H. (The second pair in each of these rows joins two strands of H and begins an arc for H.) S has gained b−a pairs of rows.
+
+* *If μ ≤ ¾R:* E and E′ run down to a row r, where the last two strands of S are joined and an arc begins for H; and there is one interval [a, b] with a < b < r. So r+(b−a) = μ. Take b−a between μ/10 and μ/5.
+* *If μ > ¾R:* let p = ⌊μ/R−¼⌋, so μ = pR+ρ with ¼R ≤ ρ < 5R/4. *If p ≥ 1:* E, E′ and p−1 arcs run all the way and are joined by caps to one path; at most three intervals, each of length between R/20 and R/2, add up to ρ. *If p = 0:* join the last two strands at r near 0.9R, and at most two intervals before r add up to ρ−r — here ρ ≥ ¾R, so ρ−r may be negative or small; then take r near ½R instead, and intervals of total length between R/4 and ¾R, each of length at most ⅖R.
+
+*Places for the exchange rows.* There are at most 8m of them. They shall be at least 3K apart from each other and from both ends. For each S the lengths and positions can be moved within ranges of size at least μ/100 or R/100. Both are large against mK, as μ ≥ K_L/2−(bounded). So all can be chosen one after the other.
+
+*Enough strands for H.* A stretch S has at most 2(p+3) ≤ λ_S/R+6 strands in a row, up to a small error. N = Rw+(bounded), so the others together have at most w(N−λ_H)/N+6m+1 ≤ w−w/m+6m+1, and H has at least w/m−6m−1 ≥ 34m−1 > 10. So H has at least 4 arcs at all times. In the two upper parts there are enough arcs for all by the same count; which arc belongs to which stretch is chosen after each upper part is made.
+
+*One path each.* An interval joins pieces of one stretch, never both ends of the same piece. At the end the pieces of every S are put in a sequence and joined by caps, as in §6. H: its special piece from above, arcs, then the strand that leads to its special node below.
+
+*Exactly.* All lengths are right up to bounded even errors. For each S ≠ H move one exchange row (r, or the end b of an interval) by half the error. This changes only S and H. H is right in the end because the number of edges is N. ∎
+
+*What it says about counting.* Of the trees of a fixed shape with m stretches and n nodes, those with a stretch shorter than K_L are a share of at most (a constant)/n. So the Corollary holds with 1−O(1/n).
+
+*Next: short stretches.* By the pigeonhole principle there is a scale, bounded in terms of L, such that every stretch is either below it or far above it. So what is needed is a special row (or a bounded number of rows) for a *small tree with several long stretches leaving it*, in place of a single branch node, with w large against the small tree. That would give Remark 13 in full.
