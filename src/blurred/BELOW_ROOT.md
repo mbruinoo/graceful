@@ -1,6 +1,6 @@
 # Stretches of length (ln N)³ are enough: bounded degree, no large differences
 
-31 Dec 2026 · answers [the brief](../../notes/briefs/2026-12-31_below_root.md) · continues [`weave_B.md`](../../notes/proofs/weave_B.md) (W§) and [`spread_B.md`](../../notes/proofs/spread_B.md) (S§) · **status: unrefereed**; a complete proof by hand is claimed below
+31 Dec 2026 · answers [the brief](../../notes/briefs/2026-12-31_below_root.md) · continues [`weave_B.md`](../../notes/proofs/weave_B.md) (W§) and [`spread_B.md`](../../notes/proofs/spread_B.md) (S§) · **status: one referee passed it, a reader B is still to come** ([referee A](../../tools/meet/referee/below_root_A.md): stands with three clarifications: in §6 the first gift for x = 0 is at most 2R+22h, which changes nothing; in §4 the number of edges is "a fixed number plus 2s" because all sortings at widths below w are chosen before the s rows; the sides of the second part are chosen relative to z₂)
 
 A *stretch* is a bare path between two nodes that are leaves or branch nodes; its length is its number of edges. ln is the natural logarithm.
 
