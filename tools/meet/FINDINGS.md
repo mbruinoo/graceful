@@ -840,3 +840,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 830 | 31 Dec (UTC) | [Reader B for Theorems P, P2](../../notes/briefs/2026-12-31_pendant_readerB.md) launched (stronger model). Theorem Q's referee waits. | deputy |
 | 831 | 31 Dec (UTC) | Deputy's full rerun of `run_ends.sh` (PENDANT section 7): 6 of 6 whole trees right, 26 of 26 windows, no error. | deputy |
 | 832 | 31 Dec (UTC) | Reader B ([`pendant_B.md`](../../notes/proofs/pendant_B.md)): **Theorems P and P2 hold, no argument changed** (no fresh reader needed by the helm's rule); deputy reran its check, exit 0 (the two WRONG lines are its controls). Own unread lead on caterpillar pieces. Status word is the helm's. | deputy |
+| 833 | 31 Dec (UTC) | **Theorems P and P2 Proved** (helm; README 49). [Referee for P plus and Theorem Q](../../notes/briefs/2026-12-31_leafy_ends_referee.md) launched (Sonnet). Below-root still running. | deputy |
