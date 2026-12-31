@@ -1,0 +1,7 @@
+n=4 trees 2: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 0
+n=5 trees 3: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 0
+n=6 trees 6: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 0
+n=7 trees 11: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 1
+n=8 trees 23: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 2
+n=9 trees 47: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 5
+n=10 trees 106: crossing beats one-colour-low on 0, falls short on 0; any numbering beats it on 11
