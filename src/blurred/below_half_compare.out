@@ -1,0 +1,7 @@
+even row: middle speed at least 0.8/R, largest speed at most 2(1+r)/R, smallest speed is the middle one: ok
+n=    7201 sqrt(n)=    85  row plan   14   steady filling (h=2,4,8) [36, 30, 58]   4 sqrt(n) construction 67
+n=   28801 sqrt(n)=   170  row plan   17   steady filling (h=2,4,8) [62, 80, 100]   4 sqrt(n) construction 137
+n=   80001 sqrt(n)=   283  row plan   37   steady filling (h=2,4,8) [108, 101, 124]   4 sqrt(n) construction 229
+n=  245001 sqrt(n)=   495  row plan   41   steady filling (h=2,4,8) [224, 172, 145]   4 sqrt(n) construction 405
+n=  500001 sqrt(n)=   707  row plan   48   steady filling (h=2,4,8) [303, 391, 270]   4 sqrt(n) construction 579
+n= 2000001 sqrt(n)=  1414  row plan   80   steady filling (h=2,4,8) [901, 410, 598]   4 sqrt(n) construction 1163

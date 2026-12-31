@@ -1,0 +1,11 @@
+1. fill lemma: 300 random spines and box families, total length = spine + branches to 5.9e-16 (relative)
+2./3. N pieces of x spine nodes with clumps of leaves at one root
+  same      N=x=  60 n=   7201 sqrt n=   85 contacts/piece    60 | plan: slot law - tag law 4.5e-13 (lost 0), P-Q up to 2, left over 240.. min share 0.040 max 0.040, last change 1e-14 | labelling error 9
+  same      N=x= 200 n=  80001 sqrt n=  283 contacts/piece   200 | plan: slot law - tag law 1.5e-11 (lost 0), P-Q up to 2, left over 800.. min share 0.040 max 0.040, last change 3e-14 | labelling error 22
+  same      N=x= 500 n= 500001 sqrt n=  707 contacts/piece   500 | plan: slot law - tag law 5.8e-11 (lost 0), P-Q up to 2, left over 2000.. min share 0.040 max 0.040, last change 1e-13 | labelling error 38
+  random    N=x=  60 n=   7479 sqrt n=   86 contacts/piece    65 | plan: slot law - tag law 9.1e-13 (lost 0), P-Q up to 14, left over 3.. min share 0.028 max 0.323, last change 2e-11 | labelling error 15
+  random    N=x= 200 n=  80340 sqrt n=  283 contacts/piece   202 | plan: slot law - tag law 3.3e-11 (lost 0), P-Q up to 36, left over -652.. min share -0.122 max 0.171, last change 7e-11 | labelling error 28
+  random    N=x= 500 n= 501427 sqrt n=  708 contacts/piece   503 | plan: slot law - tag law 5.8e-11 (lost 0), P-Q up to 91, left over -121.. min share -0.013 max 0.213, last change 9e-11 | labelling error 55
+  lopsided  N=x=  60 n=   7201 sqrt n=   85 contacts/piece    60 | plan: slot law - tag law 4.5e-13 (lost 0), P-Q up to 34, left over 59.. min share 0.010 max 0.069, last change 1e-09 | labelling error 16
+  lopsided  N=x= 200 n=  80001 sqrt n=  283 contacts/piece   200 | plan: slot law - tag law 7.3e-12 (lost 0), P-Q up to 113, left over 553.. min share 0.028 max 0.052, last change 1e-09 | labelling error 21
+  lopsided  N=x= 500 n= 500001 sqrt n=  707 contacts/piece   500 | plan: slot law - tag law 2.9e-11 (lost 0), P-Q up to 273, left over 1790.. min share 0.036 max 0.044, last change 1e-10 | labelling error 43

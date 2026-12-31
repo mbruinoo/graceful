@@ -132,7 +132,7 @@ So a hub whose branches come *after* it and one whose branches come *before* it 
 **Lead 2 (not checked).** In the plan the same should hold for any two equal heavy branches in one block of time [0, X]: walk one forward and the other as its mirror image in time; v at time s and its twin at X − s both spread their light branches evenly over [s, X − s].
 The lengths from v fill the first half of the stretch and those from the twin the second.
 
-**Lead 3, the one to follow for every tree (a route, not a proof).**
+**Lead 3, the one to follow for every tree (a route, not a proof; since carried out, by a simpler plan, in [`BELOW_HALF.md`](BELOW_HALF.md), unrefereed).**
 * *Only middle-sized pieces are in the way.* Take h = n^a with a just under ½ and cut at the nodes with more than n^a heavy children: there are at most about n^(1−2a) of them, very few. Of the pieces left, those above n^(1−a) nodes number at most n^a, so their edges to the
   cut nodes may stay open; those below n^a are light. What remains: about √n pieces of about √n nodes, in a narrow window of sizes, each hanging at one of few nodes.
 * *These can be laid in a long row, with their light branches spread widely, before as well as after their spine node, contacts always at the opposite end.* Pairing by shape is then not needed: over a spread much wider than a piece, only the number of contacts of a piece and where they sit
