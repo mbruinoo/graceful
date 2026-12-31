@@ -1,5 +1,7 @@
 # Trees with at most L leaves and only long stretches have an α-labelling (reader B, 31 Dec 2026)
 
+**Status: Proved** (31 Dec 2026, set by the acting helm after the [fresh reader](long_stretches_fresh_31dec.md)). By hand; all readers are AI models, no mathematician has read it yet.
+
 A *stretch* is a bare path between two nodes that are leaves or branch nodes (three or more neighbours); its length is its number of edges.
 
 > **Theorem 8.** *For every L there is K_L such that every tree with at most L leaves, all of whose stretches have length at least K_L, has an α-labelling. So it is graceful.*

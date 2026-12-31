@@ -2,7 +2,7 @@
 
 31 Dec 2026 · [brief](../../notes/briefs/2026-12-31_few_leaves.md), part 2 · programs [`weave.py`](weave.py), [`weave_tree.py`](weave_tree.py) ([output](weave_tree.out)) · picture [`weave_fig.py`](../figs/weave_fig.py) · one writer; two referees pass it ([A1](../../tools/meet/referee/weave_A1.md): Theorem 7, [A2](../../tools/meet/referee/weave_A2.md): Theorem 8); their words are in this text; **unrefereed** until reader B has checked it, above all the bound B in §6 and §10
 
-**Better page:** [`weave_B.md`](../../notes/proofs/weave_B.md), reader B's clean proof of Theorem 8 (two steps changed; a fresh reader is still to come).
+**Better page:** [`weave_B.md`](../../notes/proofs/weave_B.md), reader B's clean proof of Theorem 8 (two steps changed). **Theorem 8 is Proved** ([fresh reader](../../notes/proofs/long_stretches_fresh_31dec.md)); this page is kept as a record.
 
 ## 0. The result
 

@@ -2,7 +2,7 @@
 
 31 Dec 2026 · asked for as a sketch ([SORTING §6](SORTING.md), second point) · builds on [`WEAVE.md`](WEAVE.md) (W§) and [`SORTING.md`](SORTING.md) (Lemmas 12, 13) · program [`spread.py`](spread.py) ([output](spread.out)) · one writer; [referee A](../../tools/meet/referee/sorting_A.md): **the proof below breaks at one place** (a row of Lemma 13 can make an arc longer than a stretch), with a mend; **unrefereed** until reader B has written it out ([brief](../../notes/briefs/2026-12-31_spread_readerB.md))
 
-**Better page:** [`spread_B.md`](../../notes/proofs/spread_B.md), reader B: stronger (every stretch at least 30000·√N, no bound on the degrees, no logarithm); a fresh reader is still to come.
+**Better page:** [`spread_B.md`](../../notes/proofs/spread_B.md), reader B: stronger (every stretch at least 30000·√N, no bound on the degrees, no logarithm). **That theorem is Proved** ([fresh reader](../../notes/proofs/long_stretches_fresh_31dec.md)); this page is kept as a record.
 
 ## 0. The result
 

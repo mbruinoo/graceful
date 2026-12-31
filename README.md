@@ -7393,7 +7393,7 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Before:** at least 5n/7 different lengths for every tree ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)). [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
 * **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
 
-## 49. Exactly graceful: almost every tree, and every large tree with enough leaves and no busy node
+## 49. Exactly graceful: almost every tree, every large tree with enough leaves and no busy node, and every tree with long stretches
 
 **Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
 
@@ -7440,6 +7440,23 @@ The theorem before this one needs a fixed share of leaves, say 1 node in 100. He
 * **New is the start:** the longest lengths go to very many short paths laid from both ends of the line by turns. Each time a new path begins, one length is skipped; a side edge of an earlier path takes it. The far ends of these side edges are chosen in pairs, one near each end of the line, and beyond a certain point they look like coin throws, so the layers of the theorem above can take over.
 * **Method:** as above, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577), [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946), [Montgomery](https://arxiv.org/abs/1405.6559). Larger claims, for all large trees: [Gnang](https://arxiv.org/abs/2202.03178), [Younso](https://hexagonmath.org/2612.01789v4); proofs not checked by us, nothing of them used.
 * [The whole proof](notes/proofs/vanishing_B.md) (reader B, who found a false step and mended it by the rule of pairs), read afresh by a [reader who had seen none of it](notes/proofs/vanishing_fresh_31dec.md); [referee A](tools/meet/referee/vanishing_A.md); first writer [`VANISHING.md`](src/blurred/VANISHING.md). All readers are AI models; no mathematician has read it yet.
+
+### Every edge replaced by a long path
+
+**Theorem (Proved; 31 Dec 2026).** Every tree with N edges in which **every stretch** (a bare path between two nodes that are leaves or have three or more neighbours) **has at least 30,000·√N edges** has an [α-labelling](GLOSSARY.md#alpha-labelling), so it is **graceful**.
+
+**Corollary.** Take *any* tree with m edges and replace each edge by a path with ℓ edges, the same ℓ for all. If ℓ ≥ 900,000,000·m, the result is graceful.
+
+There is no condition on the number of leaves or on the number of neighbours of a node, and the bound is explicit. By hand, no computation. Not covered: every tree with a shorter stretch, so in particular every tree with two leaves at one node. **The conjecture stays open.**
+
+![a tree with seven edges; each edge replaced by a path of four edges; the same tree on the number line](figures/longstretch.png)
+
+*The statement on a small scale ([script](src/figs/longstretch_fig.py); a solver found this α-labelling, not the construction, which needs far longer paths).*
+
+* **The construction:** the numbers are laid in rows, by turns from the two ends of the line, and every edge joins neighbouring rows, so a path is as long as the number of rows it passes ([picture](figures/weave.png)). Leaves and branch nodes sit in special rows near the first row. Each stretch gets its share of the strands in all rows, and small differences are passed on from each stretch to the next, so that every length comes out exactly.
+* **For few leaves,** shorter stretches are enough: for every L there is K_L such that a tree with at most L leaves and all stretches at least K_L long has an α-labelling (**Proved**, [`weave_B.md`](notes/proofs/weave_B.md)).
+* **Prior work:** one stretch long enough: [Kotzig 1973](LITERATURE.md), Theorem 6. Spiders with nearly equal legs: Bahls, Lake, Wertheim 2010. Each edge of a tree *known to be graceful* replaced by a path of one length: Burzio, Ferrarese 1998. [Zhang](https://hexagonmath.org/2612.06107v1) (22 Dec 2026) claims an α-labelling, with no condition on the stretches, when N is at least about the 50,001st power of the number of leaves; that contains the statement for few leaves and not the theorem. [Younso](https://hexagonmath.org/2612.01789v4) claims all large trees. Neither proof is checked by us, and nothing of them is used.
+* [The whole proof](notes/proofs/spread_B.md) (reader B, who removed the bound on the degrees and a logarithm), read afresh by a [reader who had seen none of it](notes/proofs/long_stretches_fresh_31dec.md); [referee A](tools/meet/referee/sorting_A.md) (who found and mended a wrong step); first writer [`SPREAD.md`](src/blurred/SPREAD.md). All readers are AI models; no mathematician has read it yet.
 
 ### Large trees with two leafy nodes
 
