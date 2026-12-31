@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 02:30 UTC (every tree; status not yet set)
+
+* Every tree, however its branches spread, can be numbered so the lengths are nearly evenly spread, with an error about four times the square root of its size. Both referees passed it.
+
 ## 31 Dec 02:06 UTC (the line: two results checked, status not yet set)
 
 * Constant blocks: trees with bounded branching can be numbered so every fixed-size block of lengths has about the right number of edges. Passed two referees.
