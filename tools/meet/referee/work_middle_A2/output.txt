@@ -1,0 +1,13 @@
+N 100000 |X|-(m+n_L) = -1806 (mean about -1875) ; |Z|-(M+n_L) = 114 (mean about 125) ; YR DR AR Y1 A1 = (3703, 3700, 3754, 1917, 60)
+N 1000000 |X|-(m+n_L) = -18530 (mean about -18750) ; |Z|-(M+n_L) = 302 (mean about 1250) ; YR DR AR Y1 A1 = (37290, 37682, 37473, 19224, 511)
+parity identity: 3000 random trees ok
+deg q 2 choices n^(1-0.015c) vs spoiled n^(1-30c): enough
+deg q 100 choices n^(1-0.505c) vs spoiled n^(1-30c): enough
+deg q 5998 choices n^(1-29.995c) vs spoiled n^(1-30c): enough
+deg q 6000 choices n^(1-30.005c) vs spoiled n^(1-30c): NOT enough
+deg q 10000 choices n^(1-50.005c) vs spoiled n^(1-30c): NOT enough
+z/s 1.0 width of x in units of s: 0.0160 ; if loose parents only x<0.6s: 0.0160
+z/s 1.01 width of x in units of s: 0.0260 ; if loose parents only x<0.6s: 0.0260
+z/s 1.2 width of x in units of s: 0.2160 ; if loose parents only x<0.6s: 0.1080
+z/s 2 width of x in units of s: 1.0160 ; if loose parents only x<0.6s: 0.1080
+z/s 24 width of x in units of s: 23.0160 ; if loose parents only x<0.6s: 0.1080
