@@ -113,7 +113,7 @@ that takes the lengths n−1, n−2, … one each (greedy), freeze it, then sear
 | 1,000 | 15% | **1, that is graceful**, 4 of 7 seeds in 7–22 s; 3 and 10 (seed 2) | 1 on 3 seeds after 60 s: 2 blocks off |
 | 10,000 | no | | 30, 100 after 70 s |
 | 10,000 | 15% | 30 (28 s) | 10 after 70 s: 4 blocks off |
-| 10,000 | 30% | 10 (36 s, 75 s) | 3 after 150 s: 4 blocks off |
+| 10,000 | 30% | 10 (36 s, 75 s) | 3 (481 s, seed 3); seed 2 after 150 s: 4 blocks off |
 | 10,000 | 45% | **3** (233 s) | |
 
 What is left wrong without the hand-placed long end sits mostly in the top tenth of the lengths (19 of 38 at n = 1,000, C = 1; 14 of 32 at
