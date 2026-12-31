@@ -6,6 +6,8 @@
 
 > **Theorem 11 (unrefereed; stands on WEAVE.md §§1–6 and Lemmas 12, 13).** *For every Δ there is C such that every tree with n nodes, all degrees at most Δ, and every [stretch](../../GLOSSARY.md#rows-a-tree-built-in-rows) of length at least C·√n·ln n, has an [α-labelling](../../GLOSSARY.md#alpha-labelling). So it is graceful.*
 
+*Prior work:* Zhang, *A polynomial order bound in the number of leaves for alpha labelings*, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1), 22 Dec 2026 (proof not checked by us), needs no condition on stretches or degrees but allows only about n^(1/50001) leaves, so it does not contain this theorem.
+
 **There is no condition on the number of leaves L.** It can be as large as √n/(C ln n), for example in a balanced binary tree with every edge replaced by a path of the same length: there C′·L·(ln L)² is long enough for the paths. [Theorem 10](SORTING.md) allowed about n^(1/5) leaves; it stays useful for trees whose stretches are very unequal (from C·L² on).
 
 **The idea.** In Theorems 8 and 10 one longest stretch H takes everything the others leave, and that needs w of size L². *Here nobody takes the rest.* Every stretch gets its share of the strands in all rows, and small differences are passed on from each stretch to the next in the list. This is already the way of Theorem 7 (W§6); with exact planning and fast sorting its constants become small.

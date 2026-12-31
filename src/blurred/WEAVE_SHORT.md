@@ -6,6 +6,8 @@
 
 > **Theorem 9 (unrefereed).** *For every L there is n_L such that every tree with at most L leaves and at least n_L nodes has an α-labelling. So it is graceful.*
 
+**The same statement was public before (found 31 Dec 2026).** Zhang, *A polynomial order bound in the number of leaves for alpha labelings*, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1), 22 Dec 2026: every tree with ℓ leaves and N − 1 ≥ (2ℓ − 3)·[2^16·(2ℓ − 1)]^50000 has an α-labelling, short stretches allowed and no bound on the degrees. That contains Theorem 9, with an explicit bound. Its proof is mostly AI-generated, by its own account partly checked by a person; we have read the statement and the related-work section, not checked the proof. Ours was found independently and by another method (rows and strands). Younso, [hexagon 2612.01789v4](https://hexagonmath.org/2612.01789v4), Appendix F, Lemma 5, is reported there to state the graceful version for each fixed shape.
+
 No condition on the stretches is left. Kotzig conjectured in 1973 (*On certain vertex-valuations of finite graphs,* Remark 13, p. 287) that of all trees homeomorphic to a given tree (one *shape*) only finitely many have no α-labelling. Theorem 9 gives this for every shape, with one bound for all shapes with at most L leaves. The exceptions exist: the spider with three legs of 2 edges has no α-labelling.
 
 [Theorem 8](WEAVE.md) did the case that all [stretches](../../GLOSSARY.md#rows-a-tree-built-in-rows) are longer than a bound. New here: **a small piece of tree, with several long stretches leaving it, can be put into two rows** (Lemma 11). It is used in place of a single branch node.

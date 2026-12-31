@@ -10,6 +10,8 @@ A *stretch* is a bare path between two nodes that are leaves or branch nodes; it
 
 > **Theorem 8 (stronger, same method, §10; unrefereed).** *For every L there is K_L such that every tree with at most L leaves, all of whose stretches have length at least K_L, has an α-labelling.*
 
+**The same statement was public before (found 31 Dec 2026).** Zhang, *A polynomial order bound in the number of leaves for alpha labelings*, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1), 22 Dec 2026: every tree with ℓ leaves and N − 1 ≥ (2ℓ − 3)·[2^16·(2ℓ − 1)]^50000 has an α-labelling, short stretches allowed and no bound on the degrees. That contains Theorems 7 and 8. Its proof is mostly AI-generated, by its own account partly checked by a person; we have read the statement and the related-work section, not checked the proof. 
+
 So no stretch has to be long *compared with the others*. Of each shape only trees with a stretch shorter than a fixed bound can fail. What remains of Kotzig's Remark 13 is: some stretches short, others long. That case is in [`WEAVE_SHORT.md`](WEAVE_SHORT.md) (unrefereed).
 
 > **Corollary.** *Fix a shape (a tree without nodes of degree 2) and replace its edges by paths in all ways that give n nodes. The share of these trees that are graceful tends to 1 as n → ∞.* (With m stretches, the share in which one is shorter than αn is at most about m²α, up to a constant for the symmetries of the shape; α is arbitrary.)

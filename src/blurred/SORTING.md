@@ -33,7 +33,7 @@ So L may grow like n^(1/5); [the page of ideas](WEAVE_POWER.md) had hoped for n^
 
 *Sum:* at most 8k(k−1)+k(2k+4) ≤ 10k² steps, 20k² stages. "Do nothing" takes 2 or 3 stages, so every number from 20k²+2 on is possible. ∎
 
-*Prior work:* sorting pebbles on a graph by steps in parallel is the *routing number* of Alon, Chung and Graham ([1994](https://mathweb.ucsd.edu/~ronspubs/94_04_routing.pdf)); they treat products of graphs with the same use of Hall's theorem (seen in summary). There the steps are swaps of neighbours, so parity is no question. New here is only the bookkeeping for steps that are all even.
+*Prior work:* Zhang, *A polynomial order bound in the number of leaves for alpha labelings*, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1), 22 Dec 2026 (proof not checked by us) has no condition on stretches or degrees, but allows only about n^(1/50001) leaves; Theorem 10 is not contained in it. sorting pebbles on a graph by steps in parallel is the *routing number* of Alon, Chung and Graham ([1994](https://mathweb.ucsd.edu/~ronspubs/94_04_routing.pdf)); they treat products of graphs with the same use of Hall's theorem (seen in summary). There the steps are swaps of neighbours, so parity is no question. New here is only the bookkeeping for steps that are all even.
 
 ## 2. Many extra edges in one row
 

@@ -334,6 +334,8 @@ Table with what each states, and nearest results to README 47 and 48: [`notes/li
 
 ## Kotzig's Remark 13, 31 December 2026
 
+**Correction, 20:10 UTC: a proof is claimed.** Zhang, *A polynomial order bound in the number of leaves for alpha labelings*, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1), 22 Dec 2026 (CC BY 4.0): α-labelling for every tree with ℓ leaves and N − 1 ≥ (2ℓ − 3)[2^16(2ℓ − 1)]^50000. This gives Remark 13 in full. Statement and related work read; proof (11 pages) not checked. We had listed it on 25 Dec ([note](notes/literature_inner_25dec.md)) and missed it in this search. Citations of Kotzig 1973 in OpenAlex: 2 (Barrientos 2022, [doi](https://doi.org/10.13069/jacodesmath.1111733); Guyer's thesis 2016, [link](https://dsc.duq.edu/etd/609)); their abstracts do not mention Remark 13. OpenAlex is incomplete for a 1973 paper.
+
 [Lookup](notes/literature_kotzig_remark13_31dec.md): no proof of the conjecture turned up in a short search.
 
 | source | what it gives | read |
