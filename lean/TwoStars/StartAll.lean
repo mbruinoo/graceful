@@ -438,4 +438,208 @@ theorem ev_some (S : Setup B G0 P) (zH : B.z.toNat ≤ B.H) (zw : (B.z:ℤ) < B.
   refine ⟨fun ω => ¬ ∃ j : Fin B.H, ω j = 1 ∨ ω j = 2, inferInstance, ?_, fun ω h => not_not.1 h⟩
   exact (ex_le L le).trans (val.le.trans bound)
 
+/-! ### places for the nodes of `S` -/
+
+omit R in
+theorem pe_half (S : Setup B G0 P) (ξ0 : 0 ≤ B.ξ) (w8 : 8 ≤ B.w) (Mw : 8 * B.w ≤ B.M) (el : Bool × ℤ)
+    (x : el.2 ∈ B.Xn) (short : el.1 = true → el.2 ≤ 3 * B.M / 4 + 3) : B.ξ / 2 ≤ B.pe el := by
+  have O := S.ok
+  obtain ⟨c, u⟩ := el
+  have xX : u ∈ X B.M := (mem_filter.1 x).1
+  unfold X at xX
+  obtain ⟨u0, uM⟩ := mem_Ioo.1 xX
+  have even := O.even
+  cases c
+  · have f := Start.fold_range O x
+    have f' : 0 < B.fold u ∧ 2 * B.fold u < B.M := f
+    have cy := Start.cy_range O (y := B.fold u) (by omega)
+    have pe : B.pe (false, u) = B.ξ * (1 - B.cy (B.fold u) / 2) := rfl
+    rw [pe]
+    have := mul_le_mul_of_nonneg_left (show 1/2 ≤ 1 - B.cy (B.fold u) / 2 by linarith [cy.2]) ξ0
+    linarith
+  · have pe : B.pe (true, u) = if B.M / 2 < u then B.ξ * b B.M B.w B.z (B.M - (B.M - u)) else B.ξ := rfl
+    rw [pe]
+    split
+    swap
+    · linarith
+    rw [sub_sub_cancel]
+    have sh : u ≤ 3 * B.M / 4 + 3 := short rfl
+    have wz := S.wz
+    have z1 := S.z1
+    have far : B.z < B.M - u := by omega
+    obtain ⟨k, e, lo, _⟩ := b_count O.room u0 far
+    rw [min_eq_right (show B.w ≤ B.M - u by omega)] at lo
+    have w0 : (0:ℝ) < B.w := by exact_mod_cast (show 0 < B.w by omega)
+    have half : (1:ℝ)/2 ≤ b B.M B.w B.z u := by
+      rw [e, le_div_iff₀ w0]
+      have : ((B.w - 1 : ℤ) : ℝ) ≤ (k:ℤ) := by exact_mod_cast lo
+      have w8' : (8:ℝ) ≤ B.w := by exact_mod_cast w8
+      push_cast at this ⊢
+      linarith
+    have := mul_le_mul_of_nonneg_left half ξ0
+    linarith
+
+/-- how many places there are -/
+theorem card_room (S : Setup B G0 P) (nbig : (10:ℝ)^6 ≤ n) (gs : List ℤ) (len : gs.length ≤ 5)
+    (rng : ∀ g ∈ gs, 0 ≤ g ∧ g ≤ B.M + 2) (out : B.out.card ≤ 1) {r : ℤ} (r0 : r = 0 ∨ r = 1) :
+    n / 8 ≤ ((room B gs r).card : ℝ) := by
+  have O := S.ok
+  have even := O.even
+  have Mn := R.Mn
+  have big : (10:ℤ)^5 ≤ B.M := by
+    have : ((10:ℤ)^5 : ℝ) ≤ (B.M:ℝ) := by push_cast; linarith
+    exact_mod_cast this
+  -- the values of the right parity
+  set I : Finset ℤ := (Icc (B.M / 4) (3 * B.M / 4)).filter fun y => y % 2 = r with hI
+  have cI : B.M / 4 - 2 ≤ (I.card : ℤ) := by
+    set J : Finset ℤ := Ico (B.M / 8 + 1) (3 * B.M / 8 - 1) with hJ
+    have sub : J.image (fun k => 2 * k + r) ⊆ I := by
+      intro y hy
+      obtain ⟨k, hk, rfl⟩ := mem_image.1 hy
+      rw [hJ, mem_Ico] at hk
+      rw [hI, mem_filter, mem_Icc]
+      omega
+    have h := card_le_card sub
+    rw [card_image_of_injective _ (fun a b e => by omega), hJ, Int.card_Ico] at h
+    omega
+  -- the excluded values
+  set V : Finset ℤ := B.out ∪ B.out.image (fun v => B.M - v) ∪ {B.M / 2} with hV
+  have cV : V.card ≤ 3 := by
+    have h1 := card_union_le (B.out ∪ B.out.image (fun v => B.M - v)) {B.M / 2}
+    have h2 := card_union_le B.out (B.out.image (fun v => B.M - v))
+    have h3 := card_image_le (s := B.out) (f := fun v => B.M - v)
+    rw [card_singleton, ← hV] at h1
+    omega
+  set W : Finset ℤ := V ∪ gs.toFinset.biUnion (fun g => insert g (V.image (fun v => g + v) ∪ V.image (fun v => g - v)))
+    with hW
+  have cW : W.card ≤ 40 := by
+    have h1 := card_union_le V (gs.toFinset.biUnion
+      (fun g => insert g (V.image (fun v => g + v) ∪ V.image (fun v => g - v))))
+    rw [← hW] at h1
+    have h2 : (gs.toFinset.biUnion (fun g => insert g (V.image (fun v => g + v) ∪ V.image (fun v => g - v)))).card
+        ≤ gs.toFinset.card * 7 := by
+      refine card_biUnion_le.trans ?_
+      refine (sum_le_card_nsmul _ _ 7 fun g _ => ?_).trans (by rw [smul_eq_mul])
+      have a := card_insert_le g (V.image (fun v => g + v) ∪ V.image (fun v => g - v))
+      have b := card_union_le (V.image (fun v => g + v)) (V.image (fun v => g - v))
+      have c := card_image_le (s := V) (f := fun v => g + v)
+      have d := card_image_le (s := V) (f := fun v => g - v)
+      omega
+    have h3 := (List.toFinset_card_le gs).trans len
+    have h4 := Nat.mul_le_mul_right 7 h3
+    omega
+  have sub : I \ W ⊆ room B gs r := by
+    intro y hy
+    obtain ⟨yI, yW⟩ := Finset.mem_sdiff.1 hy
+    rw [hI, mem_filter] at yI
+    obtain ⟨yr, par⟩ := yI
+    have yr' := mem_Icc.1 yr
+    unfold room
+    refine mem_filter.2 ⟨yr, par, fun el he => ?_⟩
+    have inX : ∀ x : ℤ, 0 < x → x < B.M → x ∉ V → x ∈ B.Xn := by
+      intro x x0 xM xV
+      rw [hV, mem_union, mem_union, mem_singleton, not_or, not_or] at xV
+      obtain ⟨⟨o1, o2⟩, h⟩ := xV
+      refine mem_filter.2 ⟨by unfold X; exact mem_Ioo.2 ⟨x0, xM⟩, ?_, by omega⟩
+      unfold Start.fold
+      intro c
+      rcases le_total x (B.M - x) with q | q
+      · rw [min_eq_left q] at c; exact o1 c
+      · rw [min_eq_right q] at c
+        exact o2 (mem_image.2 ⟨B.M - x, c, by ring⟩)
+    rcases mem_insert.1 he with e | e
+    · rw [e]
+      exact inX y (by omega) (by omega) fun c => yW (by rw [hW]; exact mem_union_left _ c)
+    obtain ⟨g, gm, e⟩ := List.mem_map.1 (List.mem_toFinset.1 e)
+    rw [← e]
+    have gr := rng g gm
+    have gW : ∀ x, x ∈ insert g (V.image (fun v => g + v) ∪ V.image (fun v => g - v)) → x ∈ W := by
+      intro x hx
+      rw [hW]
+      exact mem_union_right _ (mem_biUnion.2 ⟨g, List.mem_toFinset.2 gm, hx⟩)
+    have ne : y ≠ g := fun c => yW (gW y (by rw [c]; exact mem_insert_self _ _))
+    have a0 : 0 < |y - g| := abs_pos.2 (sub_ne_zero.2 ne)
+    have aM : |y - g| < B.M := by rw [abs_lt]; omega
+    refine inX _ a0 aM fun c => yW (gW y (mem_insert_of_mem (mem_union.2 ?_)))
+    rcases abs_cases (y - g) with ⟨q, _⟩ | ⟨q, _⟩
+    · exact Or.inl (mem_image.2 ⟨_, c, by rw [q]; ring⟩)
+    · exact Or.inr (mem_image.2 ⟨_, c, by rw [q]; ring⟩)
+  have h1 := card_le_card sub
+  have h2 := card_le_card_sdiff_add_card (s := I) (t := W)
+  have : B.M / 4 - 42 ≤ ((room B gs r).card : ℤ) := by omega
+  have : ((B.M / 4 - 42 : ℤ) : ℝ) ≤ (((room B gs r).card : ℤ) : ℝ) := by exact_mod_cast this
+  have q : (B.M:ℝ)/4 - 1 ≤ ((B.M / 4 : ℤ) : ℝ) := by
+    have h : (B.M:ℤ) - 4 ≤ 4 * (B.M / 4) := by omega
+    have : (B.M:ℝ) - 4 ≤ 4 * ((B.M / 4 : ℤ) : ℝ) := by exact_mod_cast h
+    linarith
+  push_cast at this q ⊢
+  linarith
+
+set_option maxRecDepth 20000 in
+theorem ev_room (S : Setup B G0 P) (nbig : (10:ℝ)^6 ≤ n) (gs : List ℤ) (len : gs.length ≤ 5)
+    (rng : ∀ g ∈ gs, 0 ≤ g ∧ g ≤ B.M + 2) (out : B.out.card ≤ 1) (Mw : 8 * B.w ≤ B.M) (MH : (B.H:ℝ) ≤ n)
+    {r : ℤ} (r0 : r = 0 ∨ r = 1) :
+    Whp B (2 * Real.exp (-(s^4))) (fun ω => (B.ξ / 2)^6 * (n / 8) / 2 ≤ B.count gs (room B gs r) ω) := by
+  have Pp := R.Pp
+  have np := R.np
+  have s0 := R.s0
+  have O := S.ok
+  have ξ0 := O.ξ0
+  have ξ1 := O.ξ1
+  have ξP : 1 ≤ B.ξ * P := (div_le_iff₀ Pp).1 R.ξP
+  have ξpos : 0 < B.ξ := lt_of_lt_of_le (by positivity) R.ξP
+  have crd := card_room R S nbig gs len rng out r0
+  set μ : ℝ := (B.ξ / 2)^6 * (n / 8) with hμ
+  have μpos : 0 < μ := mul_pos (pow_pos (by linarith) 6) (by linarith)
+  have hq : ∀ y ∈ room B gs r, ∀ el ∈ Start.els gs y, B.ξ / 2 ≤ B.pe el := by
+    intro y hy el he
+    obtain ⟨yr, _, all⟩ := mem_filter.1 hy
+    have yr' := mem_Icc.1 yr
+    refine pe_half S ξ0 S.w8 Mw el (all el he) fun t => ?_
+    rcases mem_insert.1 he with e | e
+    · rw [e] at t; exact absurd t (by simp)
+    obtain ⟨g, gm, e⟩ := List.mem_map.1 (List.mem_toFinset.1 e)
+    rw [← e]
+    have := rng g gm
+    have even := O.even
+    show |y - g| ≤ _
+    rw [abs_le]; omega
+  have hμ' : μ ≤ (B.ξ/2)^(gs.length+1) * (room B gs r).card := by
+    refine mul_le_mul ?_ crd (by linarith) (pow_nonneg (by linarith) _)
+    exact pow_le_pow_of_le_one (by linarith) (by linarith) (by omega)
+  have dev := Start.count_low' O gs (room B gs r) (room B gs r) (Subset.refl _)
+    (fun y hy el he => (mem_filter.1 hy).2.2 el he) (B.ξ/2) (by linarith) (by linarith) hq μ (484 * n) μpos.le hμ'
+    (by linarith) (by
+      have : (2 + 4 * (gs.length:ℝ))^2 ≤ 484 := by
+        have : (gs.length:ℝ) ≤ 5 := by exact_mod_cast len
+        nlinarith [Nat.cast_nonneg (α := ℝ) gs.length]
+      have := mul_le_mul MH this (sq_nonneg _) np.le
+      linarith)
+  have big : s^4 ≤ (μ/2)^2 / (2 * (484 * n)) := by
+    refine R.big (K := 4096 * 64 * 3872) (by norm_num) (by
+      have : (10:ℝ)^24 ≤ s^2 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) s0 2)
+      exact le_trans (by norm_num) this) ?_
+    have l1 : n ≤ μ * (512 * P^6) := by
+      have h := pow_le_pow_left₀ zero_le_one ξP 6
+      rw [one_pow, mul_pow] at h
+      have h' := mul_le_mul_of_nonneg_left h np.le
+      have e : μ * (512 * P^6) = n * (B.ξ^6 * P^6) := by rw [hμ]; ring
+      rw [e]; linarith
+    have l2 : n^2 ≤ μ^2 * (512 * P^6)^2 := by
+      have := pow_le_pow_left₀ np.le l1 2
+      rwa [mul_pow] at this
+    have l3 : n ≤ (μ/2)^2 / (2 * (484 * n)) * (3872 * (512 * P^6)^2) := by
+      rw [show (μ/2)^2 / (2 * (484 * n)) * (3872 * (512 * P^6)^2) = μ^2 * (512 * P^6)^2 / n by field_simp; ring,
+        le_div_iff₀ np]
+      linarith [show n * n = n^2 by ring]
+    refine l3.trans (mul_le_mul_of_nonneg_left ?_ (div_nonneg (sq_nonneg _) (by positivity)))
+    have P12 : P^12 ≤ P^16 := pow_le_pow_right₀ R.P1 (by norm_num)
+    have τ1 : 1 ≤ (τ⁻¹)^2 := one_le_pow₀ ((one_le_inv₀ R.τ0).2 R.τ1)
+    have : P^16 ≤ P^16 * (τ⁻¹)^2 := le_mul_of_one_le_right (pow_nonneg Pp.le _) τ1
+    have e : 3872 * (512 * P^6)^2 = 3872 * 262144 * P^12 := by ring
+    rw [e]
+    nlinarith [pow_pos Pp 12]
+  refine ⟨fun ω => B.count gs (room B gs r) ω < μ / 2, fun _ => Real.decidableLT _ _,
+    dev.trans (exp_le_of big), fun ω h => not_lt.1 h⟩
+
 end TwoStars
