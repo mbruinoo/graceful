@@ -18,10 +18,10 @@ variable (B : Start)
 
 /-- the terms of a repair test: the numbers `zs` of the zone and the two cherry numbers `a`, `b` -/
 structure RepSpec where
-  J : Finset ℕ
-  zs : ℕ → List ℤ
-  a : ℕ → ℤ
-  b : ℕ → ℤ
+  J : Finset ℤ
+  zs : ℤ → List ℤ
+  a : ℤ → ℤ
+  b : ℤ → ℤ
 
 namespace RepSpec
 
@@ -31,7 +31,7 @@ def zOn (ω : B.Ω) (y : ℤ) : Prop := y ∈ B.Xn ∧ B.at' ω y = 0
 
 instance (ω : B.Ω) (y : ℤ) : Decidable (zOn B ω y) := by unfold zOn; infer_instance
 
-def F (t : ℕ) : Finset (Env.Elem × Bool) := {((false, T.a t), true), ((false, T.b t), true)}
+def F (t : ℤ) : Finset (Env.Elem × Bool) := {((false, T.a t), true), ((false, T.b t), true)}
 
 /-- the test, once the start has fixed the zone -/
 noncomputable def tst (ω : B.Ω) (n : ℝ) : Tst :=
@@ -43,7 +43,7 @@ noncomputable def fac (n' : ℝ) (q : ℕ) : Start.Fac (Bool × ℤ) where
   ok x o := if x.1 then B.freeAt (false, x.2) o else decide (o = 0)
   val x := if x.1 then (q:ℝ) * h B.M B.w B.z x.2 * (A0 B (false, x.2))⁻¹ / n' else 1
 
-def LF (t : ℕ) : Finset (Bool × ℤ) := (T.zs t).toFinset.image (fun y => (false, y)) ∪ {(true, T.a t), (true, T.b t)}
+def LF (t : ℤ) : Finset (Bool × ℤ) := (T.zs t).toFinset.image (fun y => (false, y)) ∪ {(true, T.a t), (true, T.b t)}
 
 /-- what the terms of a test have to satisfy -/
 structure Good (K : ℕ) : Prop where
@@ -56,7 +56,7 @@ structure Good (K : ℕ) : Prop where
 
 variable {T B} {K : ℕ}
 
-theorem mem_LF {t : ℕ} {x : Bool × ℤ} (h : x ∈ T.LF t) :
+theorem mem_LF {t : ℤ} {x : Bool × ℤ} (h : x ∈ T.LF t) :
     x.2 ∈ T.zs t ++ [T.a t, T.b t] ∧ (x.1 = false → x.2 ∈ T.zs t) ∧ (x.1 = true → x.2 = T.a t ∨ x.2 = T.b t) := by
   unfold LF at h
   rcases mem_union.1 h with h | h
@@ -69,7 +69,7 @@ theorem mem_LF {t : ℕ} {x : Bool × ℤ} (h : x ∈ T.LF t) :
     · exact ⟨List.mem_append_right _ (List.mem_cons_of_mem _ List.mem_cons_self), fun c => Bool.noConfusion c,
         fun _ => Or.inr rfl⟩
 
-theorem Xn_of (G : T.Good B K) {t : ℕ} (ht : t ∈ T.J) {y : ℤ} (h : y ∈ T.zs t ++ [T.a t, T.b t]) : y ∈ B.Xn := by
+theorem Xn_of (G : T.Good B K) {t : ℤ} (ht : t ∈ T.J) {y : ℤ} (h : y ∈ T.zs t ++ [T.a t, T.b t]) : y ∈ B.Xn := by
   rcases List.mem_append.1 h with h | h
   · exact G.zX t ht y h
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h
@@ -169,7 +169,7 @@ theorem start_rep {G0 : Finset ℤ} {P : ℝ} (S : Setup B G0 P) (G : T.Good B K
   have O := S.ok
   have P0 : (0:ℝ) < P := lt_of_lt_of_le one_pos S.P1
   set Φ := fac B n' q with hΦ
-  set κ : ℕ → ℝ := fun _ => 1 / n with hκ
+  set κ : ℤ → ℝ := fun _ => 1 / n with hκ
   have hX : ∀ a ∈ B.Xn, 1/4 ≤ h B.M B.w B.z a ∧ h B.M B.w B.z a ≤ 1 := fun a ha => by
     have := Xn_X B ha
     unfold X at this

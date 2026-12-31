@@ -30,10 +30,10 @@ def bad : Finset ℤ := D.FL.toFinset.biUnion (fun f => clashes B.M f)
 def good : Finset ℤ := D.Ts.filter fun t => t ∉ D.bad B ∧ ∀ y ∈ D.all t, y ∈ B.Xn
 
 def spec : RepSpec where
-  J := (D.good B).image Int.toNat
-  zs t := D.zs t
-  a t := D.a t
-  b t := D.b t
+  J := D.good B
+  zs := D.zs
+  a := D.a
+  b := D.b
 
 structure Ok : Prop where
   pos : ∀ t ∈ D.Ts, 0 ≤ t
@@ -93,34 +93,27 @@ theorem card_hit (O : D.Ok B) (V : Finset ℤ) :
   rw [card_product]
   exact Nat.mul_le_mul_right _ (card_P O)
 
-theorem mem_J {n : ℕ} (h : n ∈ (D.spec B).J) (O : D.Ok B) : (n:ℤ) ∈ D.good B := by
-  obtain ⟨t, ht, rfl⟩ := mem_image.1 h
-  have t0 := O.pos t (mem_filter.1 ht).1
-  rwa [Int.toNat_of_nonneg t0]
-
 theorem spec_good (O : D.Ok B) : (D.spec B).Good B 24 := by
   have inj : ∀ t ∈ D.good B, ∀ y ∈ D.all t, y ∈ B.Xn := fun t ht => (mem_filter.1 ht).2.2
   refine
-    { zX := fun n hn y hy => inj _ (mem_J hn O) y (List.mem_append_left _ hy)
-      aX := fun n hn => inj _ (mem_J hn O) _ (List.mem_append_right _ List.mem_cons_self)
-      bX := fun n hn => inj _ (mem_J hn O) _ (List.mem_append_right _ (List.mem_cons_of_mem _ List.mem_cons_self))
+    { zX := fun n hn y hy => inj _ hn y (List.mem_append_left _ hy)
+      aX := fun n hn => inj _ hn _ (List.mem_append_right _ List.mem_cons_self)
+      bX := fun n hn => inj _ hn _ (List.mem_append_right _ (List.mem_cons_of_mem _ List.mem_cons_self))
       nd := fun n hn => ?_
-      len := fun n hn => O.len _ (mem_filter.1 (mem_J hn O)).1
+      len := fun n hn => O.len _ (mem_filter.1 hn).1
       few := fun i => ?_ }
-  · obtain ⟨tT, nb, _⟩ := mem_filter.1 (mem_J hn O)
+  · obtain ⟨tT, nb, _⟩ := mem_filter.1 hn
     obtain ⟨f, hf, F⟩ := O.forms _ tT
-    have : (n:ℤ) ∉ clashes B.M f := fun c => nb (mem_biUnion.2 ⟨f, List.mem_toFinset.2 hf, c⟩)
+    have : n ∉ clashes B.M f := fun c => nb (mem_biUnion.2 ⟨f, List.mem_toFinset.2 hf, c⟩)
     exact nodup_of_not_clash (O.apart f hf) F this
   · set V : Finset ℤ := {(i:ℤ) + 1, B.M - ((i:ℤ) + 1)} with hV
-    have sub : (((D.spec B).J.filter fun t => ∃ y ∈ (D.spec B).zs t ++ [(D.spec B).a t, (D.spec B).b t],
-          (B.fold y - 1).toNat = i).image (fun n : ℕ => (n:ℤ)))
+    have sub : ((D.spec B).J.filter fun t => ∃ y ∈ (D.spec B).zs t ++ [(D.spec B).a t, (D.spec B).b t],
+          (B.fold y - 1).toNat = i)
         ⊆ D.Ts.filter fun t => ∃ y ∈ D.all t, y ∈ V := by
       intro t ht
-      obtain ⟨n, hn, rfl⟩ := mem_image.1 ht
-      obtain ⟨hn, y, hy, e⟩ := mem_filter.1 hn
-      have g := mem_J hn O
-      refine mem_filter.2 ⟨(mem_filter.1 g).1, y, hy, ?_⟩
-      have yX := inj _ g y hy
+      obtain ⟨hn, y, hy, e⟩ := mem_filter.1 ht
+      refine mem_filter.2 ⟨(mem_filter.1 hn).1, y, hy, ?_⟩
+      have yX := inj _ hn y hy
       have r := (mem_filter.1 yX).1
       unfold X at r
       have r' := mem_Ioo.1 r
@@ -128,7 +121,6 @@ theorem spec_good (O : D.Ok B) : (D.spec B).Good B 24 := by
       rw [hV, mem_insert, mem_singleton]
       omega
     have c := card_le_card sub
-    rw [card_image_of_injective _ Nat.cast_injective] at c
     refine c.trans ((card_hit O V).trans ?_)
     have : V.card ≤ 2 := card_le_two
     omega
@@ -146,11 +138,7 @@ theorem card_bad (O : D.Ok B) : (D.bad B).card ≤ 72 := by
 
 /-- almost all values of `t` are good -/
 theorem card_spec (O : D.Ok B) (h : B.out.card ≤ 4) : D.Ts.card ≤ (D.spec B).J.card + 200 := by
-  have e : (D.spec B).J.card = (D.good B).card := by
-    refine card_image_of_injOn fun a ha b hb q => ?_
-    have a0 := O.pos a (mem_filter.1 ha).1
-    have b0 := O.pos b (mem_filter.1 hb).1
-    omega
+  have e : (D.spec B).J.card = (D.good B).card := rfl
   have sub : D.Ts ⊆ D.good B ∪ (D.bad B ∪ D.Ts.filter fun t => ∃ y ∈ D.all t, y ∈ Vb B) := by
     intro t ht
     rw [mem_union, mem_union]

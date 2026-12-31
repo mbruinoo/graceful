@@ -65,9 +65,9 @@ end State
 
 /-- a test -/
 structure Tst where
-  J : Finset ℕ
-  κ : ℕ → ℝ
-  F : ℕ → Finset (Env.Elem × Bool)
+  J : Finset ℤ
+  κ : ℤ → ℝ
+  F : ℤ → Finset (Env.Elem × Bool)
 
 noncomputable def Tst.ev (Φ : Tst) (S : State) : ℝ := ∑ j ∈ Φ.J, Φ.κ j * ∏ f ∈ Φ.F j, S.val f
 
