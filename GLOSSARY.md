@@ -1801,3 +1801,9 @@ A node with two neighbours that gets its number at the very end. If its neighbou
 A way to place the longest edges of a tree with few leaves: rows of 1, 2, 3, … numbers, by turns from the lower and the upper end of the number line. Each path comes in from the bottom row, turns at the middle of some row, and goes out again. All the longest lengths are used once each. Right in the picture: a real graceful tree of 28 nodes that begins this way.
 
 ![the fan and a graceful tree of 28 nodes that contains its first two paths](figures/path_fan.png)
+
+## Stretch
+
+A bare path between two nodes that are leaves or branch nodes. A spider with three legs has three stretches. In the picture, each colour is one stretch.
+
+![a tree of 46 nodes with three stretches, built in rows, and its linear diagram](figures/weave.png)

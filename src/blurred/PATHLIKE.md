@@ -4,6 +4,7 @@
 
 ## 0. What was found
 
+* **Trees with at most L leaves and all stretches at least αn long are graceful for large n (Theorem 7, unrefereed): see [`WEAVE.md`](WEAVE.md).** By hand, in rows; it needs the fan (§4.1) and nothing else of this page.
 * **One rule decides nearly every small case.** Let a path fill a block of numbers and lengths that has a few holes. List the edges by low + high, smallest first. The sum of the first k can never be less than the k cheapest edge ends on each side. The difference is the **slack**. If the slack is negative somewhere, no path exists (Lemma 1). If it is never negative, a path was found in 769 of 853 cases, with up to 28 numbers and 1 to 7 holes (**Observation**, random samples).
 * **The leaf share may tend to 0 (Theorem 4, unrefereed):** every large tree with degrees at most Δ and at least n/(ln n)^c leaves is graceful, c > 0 depending on Δ; and with only n^(1−c) leaves if one short path has enough branch nodes. By the method of the [leafy proof](../../notes/proofs/leafy_B_31dec.md), with two of its steps replaced (§1).
 * **An exact finish without leaves (Theorem 5, unrefereed):** if evenly spread nodes with two neighbours are placed last, and their neighbours are a fixed even distance apart, all remaining numbers and lengths can be used exactly once. The theorem for plain leaves is used as it stands (§4).
@@ -217,7 +218,7 @@ So (S1)–(S4) hold with probability 1−o(1), and Theorem 1 there gives the mat
 3. **The strip:** window by window, by the method of the leafy proof. The two places of a number x are 2x plus two independent offsets from a law with slowly varying width; any such law, symmetric about 0, uses all numbers and places evenly. What a window leaves over goes to the next one. *Not written. New points: a strand moves at random within the strip and must still have the right number of nodes when it reaches its leaf; the pieces of the fan must be joined in a prescribed order.*
 4. **The end:** a last window in the middle, finished by Theorem 5. *Not written: that the strip delivers what Theorem 5 asks for, and what to do about the narrowing at the end, where the slack falls to about 0.*
 
-*Steps 3 and 4 are what is missing.* Neither has a known obstacle; neither is proved.
+*Steps 3 and 4 turned out not to be needed.* With L−1 leaves near the beginning and one near the end, rows of constant width suffice, and everything is exact: [`WEAVE.md`](WEAVE.md). The plan above is kept as an alternative; Theorem 5 is not used there.
 
 ## 5. Prior work
 
