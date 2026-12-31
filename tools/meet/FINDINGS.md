@@ -804,3 +804,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 794 | 31 Dec (UTC) | [Two referees on the weave](../../notes/briefs/2026-12-31_weave_referees.md) launched. Helm checked parts and one tree itself; Kotzig 1973 lookup settled by the helm (Remark 13 is the conjecture itself). Writer on short stretches. VANISHING referee's report awaits the helm's word. | deputy |
 | 795 | 31 Dec (UTC) | VANISHING's writer answering the referee: attack the five mends, then version 2. | deputy |
 | 796 | 31 Dec (UTC) | [`VANISHING.md`](../../src/blurred/VANISHING.md) version 2 (**unrefereed**): five mends checked by the writer, one corrected (zones by path order); corner runs exact in 9 of 9; Lemma 3, stages and whole trees not shown by program. Awaits reader B. | deputy |
+| 797 | 31 Dec (UTC) | [Reader B for Theorem V](../../notes/briefs/2026-12-31_vanishing_readerB.md) launched (stronger model, fresh). VANISHING frozen. | deputy |
