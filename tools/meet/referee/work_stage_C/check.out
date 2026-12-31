@@ -1,0 +1,12 @@
+lam=0.0625 eps=0.0005 eta=0.01 h/eps=0.0053 r-lam/(1-lam)=0.0e+00 max tau1 term=4.5e-04 tau2 term=3.8e-04
+  plateau U*: mean 0.999997, single-bin noise 9.6e-04
+  int Q, int tQ: -3.0e-03 -1.5e-03; moment eqs residual/kappa^2: -6.1e-03 -3.2e-03
+  outer excess/eta: inner 0.99..1.01 parent 0.00..0.05 leaf 0.50..0.50  min c,l in core 0.092 0.006; U1 range 0.010 1.008
+lam=0.0625 eps=0.0002 eta=0.01 h/eps=0.0021 r-lam/(1-lam)=1.4e-17 max tau1 term=1.8e-04 tau2 term=1.5e-04
+  plateau U*: mean 0.999971, single-bin noise 4.9e-04
+  int Q, int tQ: 5.0e-04 2.5e-04; moment eqs residual/kappa^2: 2.5e-03 1.3e-03
+  outer excess/eta: inner 1.00..1.00 parent 0.02..0.04 leaf 0.50..0.50  min c,l in core 0.094 0.006; U1 range 0.010 1.009
+eps=0.01: kept/F overlap (in eps) prev 1.19, this 1.82; F above start of next stage 0.22; G beyond due 0.10; least switch gain 1.24
+eps=0.003: kept/F overlap (in eps) prev 1.55, this 1.82; F above start of next stage 0.15; G beyond due 0.10; least switch gain 1.18
+eps=0.001: kept/F overlap (in eps) prev 1.66, this 1.82; F above start of next stage 0.13; G beyond due 0.10; least switch gain 1.16
+eps=0.0001: kept/F overlap (in eps) prev 1.71, this 1.82; F above start of next stage 0.12; G beyond due 0.10; least switch gain 1.15
