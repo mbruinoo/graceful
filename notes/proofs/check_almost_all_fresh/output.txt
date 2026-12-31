@@ -1,0 +1,51 @@
+entries 12453 near 11873 far 437 psi 143
+T1 bad near 0  near entries at i+j>=120: 0  far |i-j|>50: []  psi places 36 84
+T2 max error 2.67e-06; last place with error 120
+T6 tri 0 {'I': Fraction(4, 3), '1': Fraction(1, 3), '2': Fraction(1, 3)} parity totals [Fraction(1, 1), Fraction(1, 1)]
+T6 tri 1 {'I': Fraction(4, 3), '1': Fraction(1, 3), '2': Fraction(1, 3)} parity totals [Fraction(1, 1), Fraction(1, 1)]
+T6 sum (i-j)*density, triangles added and halved: -5.67e-06  each: [0.0, -1.1333333333333334e-05]
+f1 = sum (j-i)*part1: 4.500000 ; f2 = sum (i-j)*part2: 4.499996
+T4 margin pairs 0.002151 psi 0.002153 ; psi 49, 81: [[0.028, 0.014, 0.014], [0.008, 0.0011533333333333333, 0.0011533333333333333]]
+T5 19 28
+thin size/U 3.0  odd-even 1
+thin: D 1.93750 residuals 1.85e-07 5.52e-06
+T7 D in [1.3723275602038292, 2.4000011460302417]
+T3 low-cell-end residual max 2.42e-06; cell-sum sizes t1 8.13e-05 t2 9.26e-05; oscillation seen o1 0.00614 o2 0.00113
+theta seen 0.000420 = 0.20 mu; with the page bounds 0.001332 = 0.619 mu
+N=270004 U=27 N/U=10000 eps~3.00e-04 f=268872 free lengths 268992 = h0+m+mL 268992; |sl|=40 hs/2=40 |pr|=40
+place sums of Psi: off 1 by at most 3.70e-02
+it 0 change 4.11e-01 sum c - m 9.9e-10 q0 0.5001
+it 1 change 4.78e-04 sum c - m 3.4e-09 q0 0.4999
+it 2 change 3.64e-07 sum c - m -4.7e-10 q0 0.4999
+it 4 change 7.38e-13 sum c - m 1.8e-09 q0 0.4999
+c in [0.2560,0.9456]; |c-2/3| from 90U on 0.00440; H max 1.06e-03; H on used length? 0
+sum a - sum b 1.3e-09
+largest |R1| 5.77e-02 |R2| 1.04e-01
+blocks 9955 sizes 27..30 cover 268790 of 268872 (thin 81)
+chain: largest |Phi|/U 1.04e-01, left at the end -4.7e-11, least common partner blocks 19
+(L1) errors: parents 8.7e-15 leaves 4.7e-11 inner 4.7e-11; (L2) error 2.7e-14; least J(l) 0.0458
+least entry x U on changed pairs, J / J_I: ends 0.00079 / 0.00109; from cell 90 on with middle 0.00079 / 0.00109; thin 0.00215 / 0.00993; x* 0.15476; L4b flag 1
+== finish 2 3100 1
+S3 rows 161532 draws; coincidences 1674 most in 12 draws {'ss': 2, 'sn': 3, 'sl': 6, 'ns': 2, 'nn': 2, 'nl': 6, 'ls': 5, 'ln': 8, 'll': 7}
+S2, S4 fine; 29723 switches
+last pair: parities that work {0: 34}
+f 2976 m 1984 mL 992 inner 1894 | |A|,|Y|,|D| = 1070 1070 1070  sum parity 0
+== finish 2 4001 2
+S3 rows 161448 draws; coincidences 1522 most in 12 draws {'ss': 1, 'sn': 2, 'sl': 5, 'ns': 2, 'nn': 2, 'nl': 6, 'ls': 5, 'ln': 7, 'll': 7}
+S2, S4 fine; 29905 switches
+last pair: parities that work {0: 31}
+f 3877 m 2584 mL 1293 inner 2494 | |A|,|Y|,|D| = 1371 1371 1371  sum parity 0
+== finish 3 9501 3
+S3 rows 161436 draws; coincidences 512 most in 12 draws {'ss': 1, 'sn': 1, 'sl': 2, 'ns': 2, 'nn': 1, 'nl': 3, 'ls': 4, 'ln': 2, 'll': 4}
+S2, S4 fine; 30027 switches
+last pair: parities that work {0: 27}
+f 9125 m 6083 mL 3042 inner 5993 | |A|,|Y|,|D| = 3120 3120 3120  sum parity 0
+== finish 3 20000 4
+S3 rows 161508 draws; coincidences 259 most in 12 draws {'ss': 1, 'sn': 1, 'sl': 1, 'ns': 1, 'nn': 1, 'nl': 2, 'ls': 1, 'ln': 1, 'll': 4}
+S2, S4 fine; 29766 switches
+last pair: parities that work {1: 37}
+f 19624 m 13082 mL 6542 inner 12992 | |A|,|Y|,|D| = 6620 6620 6620  sum parity 0
+== law 5 810011 1e-5
+c in [0.2477,0.9374]; |c-2/3| from 90U on 0.00408; H max 1.07e-03; largest |R1| 7.76e-02 |R2| 9.40e-02; least common partner blocks 19; (L1) errors 2.0e-14 1.7e-11 1.7e-11; (L2) 4.4e-14; least J(l) 0.0456; least entry x U, J / J_I: ends 0.00169 / 0.00171; from cell 90 on with middle 0.00086 / 0.00156; thin 0.00215 / 0.00998; x* 0.16260 (copied from the run, 85 s)
+== law 4 1350007 1e-6
+c in [0.2560,0.9456]; |c-2/3| from 90U on 0.00127; H max 2.11e-04; largest |R1| 5.79e-02 |R2| 5.48e-02; least common partner blocks 19; (L1) errors 2.9e-15 2.4e-10 2.4e-10; (L2) 2.9e-14; least J(l) 0.0458; least entry x U, J / J_I: ends 0.00079 / 0.00109; from cell 90 on with middle 0.00154 / 0.00138; thin 0.00215 / 0.00993; x* 0.15476 (copied from the run, 51 s)
