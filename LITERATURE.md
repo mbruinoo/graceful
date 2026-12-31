@@ -286,6 +286,7 @@ Read marks are reader B's ([`exact_blocks_B`](notes/proofs/exact_blocks_B_31dec.
 | [Rosa, Širáň 1995](https://doi.org/10.1002/jgt.3190190207) | at least 5n/7 distinct lengths on every tree; an error of about 2n/7 in README 47's sense | **not read** (search summary of the abstract) |
 | Erdős, Hell, Winkler, *Bandwidth versus bandsize*, Ann. Discrete Math. 41 (1989) 117–129 | bandsize and gracesize introduced | **not opened** (host blocked); as quoted in 2511.11331 |
 | [Okechukwu, arXiv:2611.01340](https://arxiv.org/abs/2611.01340) (2026) | relaxed labellings and graceful supertrees with 2m − diam edges | **passages** (introduction, §2) |
+| [Ghosh, arXiv:1306.2932](https://arxiv.org/abs/1306.2932), Cor. 4.14 | α-labelling of pairwise trivially balanced lobsters; contains the hubs-in-pairs family of `EVEN_BRANCHES.md` §6 ([`even_branches_B`](notes/proofs/even_branches_B_31dec.md) §5) | **passages** (Definitions 4.7, 4.11, 4.13; Cor. 4.14) |
 | [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Ringel's conjecture | cyclic lengths; not the line | **passages** (introduction) |
 
 Whether README 47 is in print: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31dec.md) (31 Dec 2026): the o(n) form follows from 2511.11331; no rate found.

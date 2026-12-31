@@ -1,0 +1,16 @@
+all rooted parent lists to 7 nodes, every h: numberings 15117 failed statements {}
+families 30..200 nodes: numberings 252 failed statements {}
+  rounding path 40 3 (name, measured E, largest |e|) [('proof', 0.7, 1), ('random', 0.7, 1)] proof E 336
+  rounding path 70 3 (name, measured E, largest |e|) [('proof', 0.7, 1), ('random', 0.3, 0)] proof E 448
+  rounding legs 40 3 (name, measured E, largest |e|) [('proof', 3.5, 3), ('random', 4.7, 4)] proof E 336
+  rounding legs 70 3 (name, measured E, largest |e|) [('proof', 3.5, 3), ('random', 7.5, 8)] proof E 448
+  rounding recursive 40 3 (name, measured E, largest |e|) [('proof', 6.4, 2), ('random', 2.8, 2)] proof E 336
+  rounding recursive 70 3 (name, measured E, largest |e|) [('proof', 4.3, 5), ('random', 5.3, 4)] proof E 448
+failed statements {}
+lemma on 300 random instances: worst deviation / (2B) = 0.882
+control contacts go low with chance 1/2 -> failed: ['low speed']
+control spine walked at speed 1 -> failed: ['fit', 'low speed']
+control largest child first -> failed: ['open spine edges']
+control rounding error taken as 0 -> nodes further than delta=2 from their time: 196
+this page 56h(log+2)^2 is below 4 sqrt(n) from about n = 2^30
+writer 176h(log+2)^3 is below 4 sqrt(n) from about n = 2^47
