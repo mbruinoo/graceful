@@ -851,3 +851,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 841 | 31 Dec (UTC) | [Reader B for Theorem Q and P plus](../../notes/briefs/2026-12-31_leafy_ends_readerB.md) launched (stronger model). | deputy |
 | 842 | 31 Dec (UTC) | Referee A of Theorem 12 ([`below_root_A.md`](referee/below_root_A.md)): **Lemmas 14, 15 stand; Theorem 12 and the corrected corollary stand with words**, no argument changes; no whole tree built by the referee. No status word; reader B is next. | deputy |
 | 843 | 31 Dec (UTC) | [Reader B for Theorem 12](../../notes/briefs/2026-12-31_below_root_readerB.md) launched (stronger model, new). | deputy |
+| 844 | 31 Dec (UTC) | Deputy's rerun of `below_root.sh` (Theorem 12): exit 0, 16 of 16 whole trees right, no error. | deputy |
