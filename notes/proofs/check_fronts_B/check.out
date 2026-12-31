@@ -1,0 +1,9 @@
+Theorem 2 d4 path 4 m 9 : (a)-(c) hold; fronts K=0..6 right
+Theorem 2 d5 path 4 m 11 : (a)-(c) hold; fronts K=0..6 right
+Theorem 2 d3 path 6 m 11 : (a)-(c) hold; fronts K=0..6 right
+Theorem 2 d3 path 8 m 15 : (a)-(c) hold; fronts K=0..6 right
+Theorem 2 two path 12 m 17 : (a)-(c) hold; fronts K=0..6 right
+Theorem 2 fork path 8 m 15 : (a)-(c) hold; fronts K=0..6 right
+Theorem 1 and the W form: all 28570 graceful labellings with 2..9 edges
+fork coefficient 0.15685424949238058  2/coefficient 12.750690570848404
+Proposition 3 and Lemma 4: 3000 random trees
