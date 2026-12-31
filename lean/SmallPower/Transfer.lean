@@ -225,7 +225,7 @@ theorem start_level (st : St W) (ℓ i j a : ℕ) (lev : Levels st.J st.up ℓ) 
   rw [mem_range]
 
 /-- between the clock of an inner family and the last one the boundaries it knows move very little -/
-theorem moved (H : Hyp X P D Q r h) {i j : ℕ} (i1 : 1 ≤ i) (imi : i ≤ X.mi) (ji : j < i) (a : ℕ)
+theorem moved (H : Hyp X P D Q r h) {i j : ℕ} (i1 : 1 ≤ i) (imi : i ≤ X.mi) (ji : j ≤ i) (a : ℕ)
     (ha : a ≤ (clk X P i).J j) :
     |Start (run X P X.mi) X.mi j a - Start (clk X P i) i j a| ≤ tau X P i / 100 := by
   have im : i ≤ X.m := le_trans imi X.mi_le
@@ -242,12 +242,12 @@ theorem moved (H : Hyp X P D Q r h) {i j : ℕ} (i1 : 1 ≤ i) (imi : i ≤ X.mi
     rw [ec]
     obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
     exact this
-  have e1 : Start S i j a = Start S i i b := start_level S i i j a C.lev ji.le le_rfl
+  have e1 : Start S i j a = Start S i i b := start_level S i i j a C.lev ji le_rfl
   have eb : ((range (R.J i)).filter fun x => anc R.up i j x < a).card = b := by
     rw [hb, (JR i le_rfl).1]
     exact congrArg card (filter_congr fun x _ => by rw [anc_congr (fun c ci => (JR c ci).2)])
   have e2 : Start R X.mi j a = Start R X.mi i b := by
-    rw [start_level R X.mi i j a I.levels ji.le imi, eb]
+    rw [start_level R X.mi i j a I.levels ji imi, eb]
   have JRi : b ≤ (run X P i).J i := by
     have := ((run_keep X P imi).1 i le_rfl).1
     rw [← this, ← hR, (JR i le_rfl).1]; exact bJ
@@ -380,8 +380,8 @@ theorem transfer (H : Hyp X P D Q r h) {i : ℕ} (i1 : 1 ≤ i) (imi : i ≤ X.m
       refine mul_le_mul_of_nonneg_left ?_ b0
       have len := stretch_len H i1 imi j1 ji a aJ
       rw [← hS, ← hτj] at len
-      have m1 := moved H i1 imi ji a aJ.le
-      have m2 := moved H i1 imi ji (a + 1) aJ
+      have m1 := moved H i1 imi ji.le a aJ.le
+      have m2 := moved H i1 imi ji.le (a + 1) aJ
       rw [← hR, ← hS, ← hτ] at m1 m2
       rw [start_succ, start_succ] at m2
       exact ramp_move τj0 (by positivity) (by linarith) len.1 len.2 m1 m2
