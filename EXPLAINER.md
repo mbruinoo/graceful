@@ -169,6 +169,11 @@ The new idea is that two busy nodes, one numbered from each end, share the numbe
 
 ![a low and a high node share the numbers between them](figures/below_half.png)
 
+**And for trees that are not deep, far better.** If no path in the tree has more than 6 edges, the distance grows only like a power of the *number of digits* of n, not like a power of n. **Proved** ([argument](notes/proofs/uneven_B_31dec.md)). The guaranteed number is still huge for trees of ordinary size; in two real trees of 748,178 and 2,859,864 nodes the same plan came within 36 and 54.
+Busy nodes are placed in groups. Line up all the children of a group and cut the line once: one part goes in before the group, the other after it.
+
+![three busy nodes, their children in one line, cut once](figures/uneven_B.png)
+
 **And how many lengths are different?** In every tree, at every size, **at least 10/13 of n** (all of them, if the tree is tiny): 77 for a tree of 100 nodes, where graceful means 99. **Proved** (partly by computer); in print it was 5/7 since 1995. Number two halves of the tree, then slip one inside the other, so that their lengths cannot clash:
 
 ![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
