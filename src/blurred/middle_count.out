@@ -1,0 +1,3 @@
+n=1000000 lambda=0.062: |X|-m=42517, |Z|-M=42153, moved 364; theta=0.1084 (tau1/lambda=0.0800); loose numbers 4952, lengths 5028, leaves expected 5124
+n=1000000 lambda=0.250: |X|-m=202159, |Z|-M=201869, moved 290; theta=0.0454 (tau1/lambda=0.0400); loose numbers 9478, lengths 9576, leaves expected 9605
+n=4000000 lambda=0.062: |X|-m=169646, |Z|-M=169564, moved 82; theta=0.1034 (tau1/lambda=0.0800); loose numbers 19557, lengths 19793, leaves expected 19545
