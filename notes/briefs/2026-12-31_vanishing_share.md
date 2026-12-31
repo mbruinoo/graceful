@@ -1,0 +1,8 @@
+# Brief: a vanishing share of leaves (31 Dec 2026)
+**Model:** the stronger one: **reader B of the leafy theorem**, if that session is alive (nobody knows that proof better), else fresh. A second strong thread beside the few-leaves writer, while the allowance is double.
+**Target A2, first half:** for each Δ there is c > 0 such that every large tree with degrees at most Δ and at least n^(1−c) leaves is graceful. With a fixed share it is [Proved](../proofs/leafy_B_31dec.md).
+**Missing steps, named by the few-leaves writer** in [`PATHLIKE.md`](../../src/blurred/PATHLIKE.md) §1 (read it first; unrefereed): (i) the last stage without "the walk forgets" (1/ε² steps are too many); (ii) a start at s₀ = n^(Cc) when no path has s₀² branch nodes. Ideas for both are there; judge them, do not trust them.
+**Also to look at:** the exact finish, whose hypotheses ask for a supply of leaves at density τ; every "constant" of the leafy proof that hides exp(1/ε) and not a power (chain lengths, Gronwall, Δ^D); Lemma 4′; sizes against the holding exponent of Ehard, Glock, Joos.
+**Prior work:** as in the [few-leaves brief](2026-12-31_few_leaves.md); [offsets](../proofs/offsets_B_31dec.md): a strip of width √(L/n)·n is forced.
+**Order of work.** One page: is every loss a power of 1/λ? If one is not and has no way round, stop and say so: that is a result. Then (i), then (ii), then the rest as *changes to the clean page*, section by section, not a new long page.
+**Ends:** the theorem, unrefereed; or a weaker rate (a share 1/log n would already be new to us: say what comes free); or the exact place that breaks. File `src/blurred/VANISHING.md`. Do not edit the clean page.
