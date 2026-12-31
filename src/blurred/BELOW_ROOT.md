@@ -14,7 +14,7 @@ N/m is the average length of a stretch. So the second condition only says that t
 
 > **Corollary (unrefereed; rests on Theorem 12 and [Theorem V](../../notes/proofs/vanishing_B.md)).** *For each Δ there are c′ > 0 and n₁ such that every tree with n ≥ n₁ nodes, all degrees at most Δ, whose longest stretch is at most n^(c′) times its shortest, is graceful.*
 
-*In particular:* take any tree of degree at most Δ and replace every edge by a path of the same length ℓ, **any ℓ ≥ 1**. All but finitely many of the trees made in this way are graceful. The gap named in the brief, n^c < ℓ < √N, is closed for trees whose stretches are not too unequal. **What stays open** for bounded degree: few leaves, and short stretches next to very long ones (§8).
+*In particular:* take any tree of degree at most Δ **in which no node has exactly two neighbours**, and replace every edge by a path of the same length ℓ, any ℓ ≥ 1. All but finitely many of the trees made in this way are graceful. *(Corrected by the helm, 31 Dec: without the words in bold the case ℓ = 1 would be every large tree of bounded degree, which does not follow: a node with two neighbours makes the stretches unequal.)* The gap named in the brief, n^c < ℓ < √N, is closed for trees whose stretches are not too unequal. **What stays open** for bounded degree: few leaves, and short stretches next to very long ones (§8).
 
 ![a spider with three legs in rows of 1, 2, 3, 3, 3, 4, …, 9 numbers; the same tree; its linear diagram](../../figures/below_root.png)
 
