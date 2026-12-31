@@ -2,6 +2,8 @@
 
 [Brief](../../notes/briefs/2026-12-31_beyond_random.md) · programs [`beyond_check.py`](beyond_check.py), [`beyond_sweep.py`](beyond_sweep.py) ([output](beyond_check.out)), [`beyond.py`](../figs/beyond.py) · builds on [`almost_all_B`](../../notes/proofs/almost_all_B_31dec.md)
 
+*After refereeing (31 Dec 2026): §§1, 2 stand with the repairs of [referee A](../../tools/meet/referee/offsets_A.md); the clean version is [`offsets_B`](../../notes/proofs/offsets_B_31dec.md). In short: "spread-out plan" means that every pair has probability at most C/n, apart from a fixed part of the edges such as a front; a plan with most of its weight in a narrow strip is not excluded. The middle, where the cone law is off, is a share 4λ/5 of all numbers, and the law makes slightly too few leaf edges (short by about λ²), so a repair there must also change the mix of the three kinds. [`LEAFY.md`](LEAFY.md) does not use the cone law.*
+
 ## 0. What was found
 
 1. **An obstacle, with a short proof (§1; unrefereed).** Call |x+y−N| the *offset* of an edge x–y. In every graceful labelling of a tree with L leaves the squares of the offsets add up to at most (L−1)N²/2 + N/2. So a tree with few leaves, L = o(n), has almost all its edges within o(n) of offset 0, in **every** graceful labelling. The method for almost every tree spreads edges over a constant share of all pairs of numbers. **For trees with o(n) leaves no such plan exists.** Path-like trees are the example.

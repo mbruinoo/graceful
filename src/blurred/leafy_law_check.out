@@ -1,0 +1,8 @@
+leafy_law_1_5.json leaf share 1/5  places: largest error 0.000000  far strip off centre 0.000000
+numbers: largest residual 0.000002  sum of all, with places 0.000758  wobble 0.006300 0.002700
+inner share from 0.049999  leaf share at least 0.050000  inner+stars at most 0.950000  stars: smallest value read -0.000000  largest 0.403300
+extra stars in units U: low end 0.683714  high end 0.683714
+leaf edges carried outward by part 1 5.867414  wanted 4.5 + stars = 5.867428
+leaf edges carried outward by part 2 5.867414  wanted 4.5 + stars = 5.867428
+margin 0.001202  common cells 26  repair 0.000463 = 0.384838 of the margin
+CHECK PASSED
