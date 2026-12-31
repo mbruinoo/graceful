@@ -38,7 +38,7 @@ def fluid(n, spine, lights, dep):
         sl = v if dep[spine[i]] % 2 == 0 else 0.0
         den = v+2*rb; PI.append(min(1.0, (sl+rb)/den))
         step = 1/v; P += PI[-1]*step; y += step
-    S.append(y); PP.append(P)                  # spine finished at y; then rho = 1
+    S.append(y); PP.append(P)                  # spine finished at y = n (up to rounding); rho < 1 until then
     if n-y > 1e-9: PI.append(.5 if rb < 1e-12 else rb/(2*rb))
     else: PI.append(.5)
     S.append(float(n)); PP.append(P+PI[-1]*max(0, n-y))

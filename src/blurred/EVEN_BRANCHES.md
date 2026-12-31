@@ -49,11 +49,11 @@ What is left: open edges of the spine (d log₂ n), and rounding.
 node just visited have m_u unvisited spine children at u; then Π(m_u + 1) ≤ n, since those children's subtrees are at least as big as the one the path goes on into; and m ≤ d·log₂(m+1) for 0 ≤ m ≤ d. ∎
 The colour of a spine node (low/high) is the parity of its depth.
 
-**Times.** v_i is placed at time s_i, s_0 = 0. At time y the light branches use the share ρ(y) = Σ m_v/(n − s_v), over the v placed so far; the spine is walked at speed 1 − ρ(y); v_i is placed when i units of spine are walked.
+**Times.** v_i is placed at time s_i, s_0 = 0. At time y the light branches use the share ρ(y) = Σ m_v/(n − s_v), over the v placed so far; the spine is walked at speed 1 − ρ(y); v_i is placed when i units of spine are walked. While the walk is between i and i + 1 units it counts with the colour of v_i.
 *This fits.* The nodes still to come at time y are the unwalked spine, the light branches of unplaced nodes, and m_v(n−y)/(n−s_v) for each placed v. Their sum falls at speed 1 and is n at the start, so it is n − y. Hence
-(1 − ρ(y))(n − y) ≥ unwalked spine: ρ < 1 while spine is left, all of it is placed, with n − s_i ≥ 1 for each i, and afterwards ρ = 1. In all, **Σ_v ℓ_v/(n−s_v) ≤ Σ_v m_v/(n−s_v) ≤ 1**. (1)
+(1 − ρ(y))(n − y) ≥ unwalked spine: ρ < 1 while spine is left, all of it is placed, with n − s_i ≥ 1 for each i. After the last spine node is placed ρ no longer changes, and the last unit of spine is walked until y = n. In all, **Σ_v ℓ_v/(n−s_v) ≤ Σ_v m_v/(n−s_v) ≤ 1**. (1)
 
-**Low and high.** A light branch has a nodes of the contact's colour and b others. If contacts go low with chance π, low numbers are used at speed σ + πA + (1−π)B, where σ is the speed of low spine nodes and A, B are the sums of a/(n−s_v), b/(n−s_v).
+**Low and high.** A light branch has a nodes of the contact's colour and b others. If contacts go low with chance π, low numbers are used at speed σ + πA + (1−π)B, where σ is the speed at which low spine nodes are walked (1 − ρ while the walked unit is low, else 0) and A, B are the sums of a/(n−s_v), b/(n−s_v).
 We want this to equal π: π = (σ + B)/(σ + σ′ + 2B), with σ′ for high spine nodes, as σ + σ′ + A + B = 1. This lies in [0, 1]; if the denominator is 0 any π does, take ½. So P′ = π, Q′ = 1 − π.
 
 **The plan for one light branch at v:** its *tag* y is uniform on (s_v, n), and its contact goes low with chance π(y).
@@ -87,7 +87,9 @@ As this holds just before and just after y, a node of an item at y has its place
 nodes before the low end, minus the number of high nodes before the high end. So it is > t if k < K, and not if i ≥ K. With i < K ≤ k there are at most d·log₂ n spine edges and at most h edges inside a branch (branches are placed whole).
 The first K nodes are the root, some contacts, and other nodes, each of these with its parent edge. Hence
 
-  e(t) = (between 0 and d log₂ n + h) − 1 + (contact edges longer than t) − (contacts of real time < K).
+  e(t) = (between 0 and d log₂ n + h) − 1 + (contact edges longer than t) − (contacts of real time < K),
+
+for K ≥ 1; for K = 0 (t = n − 1) no edge is longer than t and e(t) = 0.
 
 In the plan the last two counts are Σ_v ℓ_v(1 − t/(n−s_v))⁺ and Σ_v ℓ_v((K−s_v)/(n−s_v))⁺. The second is the first with t+1 for t, so by (1) they differ by at most 1. The real counts are within (E+2) + (4δ+3) and (E+2) + (δ+1) of these. Altogether
 
@@ -124,7 +126,7 @@ branches are placed whole. (4) A few huge branches and many small: fine, d is sm
 Steady rates "to the end" are then impossible for the late ones, and leaving all their edges open costs their number.
 
 **Lead 1 (exact for equal hubs; proved here, unrefereed): hubs in pairs.** Take a path of hubs A₁B₁A₂B₂…, where A_j and B_j have c_j ≥ 0 legs of 2 nodes each. Order: A_j; then a leg of A_j, a leg of B_j, by turns; then B_j; the A's low, the B's high, each colour from its own end.
-**This is an α-labelling.** *Proof.* Give an edge the slot p + q if its low end is the p-th low and its high end the q-th high node (from 0); its length is n − 1 − p − q. Let K = p₀ + q₀ be the time when pair j starts, c = c_j. For i = 0..c−1: contacts of A_j have slots K + 2i,
+**This is an α-labelling.** (Very likely a short consequence of the classical rule for joining α-trees end to end, [referee A](../../tools/meet/referee/even_A.md); not offered as new.) *Proof.* Give an edge the slot p + q if its low end is the p-th low and its high end the q-th high node (from 0); its length is n − 1 − p − q. Let K = p₀ + q₀ be the time when pair j starts, c = c_j. For i = 0..c−1: contacts of A_j have slots K + 2i,
 the outer edges of its legs K + 4i + 1, those of B_j's legs K + 4i + 3, contacts of B_j K + 2c + 2 + 2i, the edge A_jB_j K + 2c. These are K, …, K + 4c, once each; the edge B_jA_{j+1} has slot K + 4c + 1. The next pair starts at K + 4c + 2. ∎
 (`pairtile.py`: 500 random cases, error 0. With one hub after the other the error is c/2. Whether this family is in print was not looked up.)
 So a hub whose branches come *after* it and one whose branches come *before* it cancel, with no steady rate to the end: this is what heavy children would need.
