@@ -1,6 +1,6 @@
 # Lobsters with at most 3 edges per node: both spine ends on chosen places (reader B)
 
-**Statement D.** *Take a lobster in which no node has more than 3 edges and no three bare spine nodes follow each other, with n ≥ 22 nodes. Ask for the first spine node on place p of its side and the last one on place q of its side (two different places, if that is the same side), where*
+**Statement D.** *Take a lobster in which every spine node, the two ends included, carries at most one branch, no node has more than 3 edges and no three bare spine nodes follow each other, with n ≥ 22 nodes. Ask for the first spine node on place p of its side and the last one on place q of its side (two different places, if that is the same side), where*
 * *the smaller of p, q is at most 4, and*
 * *if the smaller is 0, the larger is at least 5.*
 
@@ -19,6 +19,8 @@
 ![the four things a spine node may carry, and one step of the induction](../../figures/lobster_deg3.png)
 
 First writer: [`DEG3.md`](../../src/lobster/DEG3.md). Referee A: [`lobster_deg3_A.md`](../../tools/meet/referee/lobster_deg3_A.md) (stands with five repairs; where they went is in §8). My check: [`check_lobster_deg3/`](check_lobster_deg3/).
+
+**Repair (31 Dec 2026, [deciding read](../../tools/meet/referee/deciding_D.md)).** The words \"every spine node, the two ends included, carries at most one branch\" were missing from the statement; the letters of §0 always assumed them. Without them it is false at 22 nodes: a first spine node with two branches, each a node with two leaves, then 3 2 2 0 0 2, on places 4 and 5. No tree is lost: run the spine on into one of the two branches.
 
 **Helm note (27 Dec).** A second referee passed this file ([report](../../tools/meet/referee/lobster_deg3_onB.md)); entered as Proved in README §43.4. Its repairs, to be read with the text: §7, machine-only list: add the test of the lists of pieces, the tables to 21 nodes, and "q − g ≥ 5 (tested)"; §10: "at least 26 nodes" can be 22, by the three lines of the report's §4.
 
@@ -114,7 +116,7 @@ All places exist: P by rule 3; for a block Q ≤ 5; for a cut q − g does becau
 * **(i) A rest that the count cannot touch.** The letters read put unknown nodes of both kinds on one side of the rest. Then rule 4 holds, whatever the unread letters are.
 * **(ii) A rest that it may touch.** At both ends of a rest M at least three of its letters have been read. By Lemma 1 the inner letters of M are of one of three kinds, or (i) holds for M. By Lemma 2 there are then finitely many cases: the kind, the sizes of w mod 4, and whether q is the top. In **each** case either w is excluded itself, or one of the tools listed has a rest that is not excluded, whichever kind its inner letters are.
 
-**The two strands may overlap.** The program does not ask whether the two readings meet inside w. It need not. The letters at the beginning of w and those at the end are what they are, even if some are read twice; a tool takes at most n − 22 nodes away, so its two parts never overlap. One point needs care: a letter read from the front is used in (i) only if it surely lies before the last three letters of the rest, for every n ≥ 54. The program counts nodes for this. (Before, a branch was followed until the strands were disjoint. That is why the step began at 75 nodes.) So this is a statement about all n ≥ 54, not about 54 only.
+**The two strands may overlap.** The program does not ask whether the two readings meet inside w. It need not. The letters at the beginning of w and those at the end are what they are, even if some are read twice; a tool takes at most n − 22 nodes away, so its two parts never overlap. One point needs care: a letter read from the front is used in (i) only if it surely lies before the last three letters of the rest (and a letter read from the back only if it surely lies after the first three), for every n ≥ 54. The program counts nodes for this. (Before, a branch was followed until the strands were disjoint. That is why the step began at 75 nodes.) So this is a statement about all n ≥ 54, not about 54 only.
 
 *Large q.* q = 2, …, 29 are run one by one. q = 30 and q = 31 stand for all larger q of the same parity: only cuts are used there, q − g ≥ 5 always holds (tested), so with d ≤ 4 the pair (d, q − g) is a pair of D with two different places. By Lemma 2 only the parity of q and "is it the top" matter for the count. For the other q being the top is tried whenever a side can be that small, from q = 17 on. ∎
 

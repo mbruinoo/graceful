@@ -64,7 +64,7 @@ an α-labelling.
 
 **Statement D** (README §43.4, **Proved**, computer-assisted), quoted:
 
-> Take a lobster in which no node has more than 3 edges and no three bare spine nodes follow each other, with n ≥ 22
+> Take a lobster in which every spine node, the two ends included, carries at most one branch, no node has more than 3 edges and no three bare spine nodes follow each other, with n ≥ 22
 > nodes. Colour the nodes in two colours so that every edge joins two different colours; a side is the nodes of one colour,
 > and a place is a position 0, 1, 2, … on a side. Ask for the first spine node on place p of its side and the last on
 > place q of its side (different places, if the same side), where the smaller of p, q is at most 4 and, if the smaller is 0,

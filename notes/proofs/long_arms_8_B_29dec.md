@@ -32,7 +32,7 @@ later): reader B's check passed (§8); **Proved**, computer-assisted through Sta
 **Input 1, Statement D** (README §43.4, **Proved**, computer-assisted), quoted from
 [`lobster_deg3_27dec.md`](lobster_deg3_27dec.md):
 
-> Take a lobster in which no node has more than 3 edges and no three bare spine nodes follow each other, with n ≥ 22
+> Take a lobster in which every spine node, the two ends included, carries at most one branch, no node has more than 3 edges and no three bare spine nodes follow each other, with n ≥ 22
 > nodes. Ask for the first spine node on place p of its side and the last one on place q of its side (two different places,
 > if that is the same side), where the smaller of p, q is at most 4, and, if the smaller is 0, the larger is at least 5.
 > Then some α-labelling does it, unless the count mod 2 with forcing (§2) excludes the pair, or the lobster is one of these

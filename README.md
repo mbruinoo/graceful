@@ -6686,7 +6686,7 @@ Luiz, Campos and Richter 2019, "On α-labellings of lobsters and trees with a pe
 
 ### 43.4 Forked branches too: every lobster with at most 3 edges per node, no three bare spine nodes in a row
 
-**Theorem (Proved, computer-assisted; 27 Dec 2026).** Take a lobster in which no node has more than 3 edges and no
+**Theorem (Proved, computer-assisted; 27 Dec 2026).** Take a lobster in which every spine node, the two ends included, carries at most one branch, no node has more than 3 edges and no
 three bare spine nodes follow each other, with n ≥ 22 nodes. Colour the nodes in two colours so that every edge joins
 two different colours; a side is the nodes of one colour, and a place is a position 0, 1, 2, … on a side. Ask for the
 first spine node on place p of its side and the last on place q of its side (different places, if the same side), where
@@ -6697,6 +6697,9 @@ and so are those three. The same holds with p and q both counted from the top of
 node, 1 with a leaf, 2 with a leg of 2 nodes, 3 with a node that carries two leaves.)
 
 ![the four things a spine node may carry, and one step of the induction](figures/lobster_deg3.png)
+
+*Repaired 31 Dec 2026:* "at most one branch" was missing from this statement (the proof always assumed it). A [deciding read](tools/meet/referee/deciding_D.md) found a tree of 22 nodes, with two branches at an end of the spine, for which the longer claim is false.
+It confirmed the rest, and labelled or refuted every pair for all 1,072,506 words with 22 and 23 nodes. No lobster is lost: run the spine on into one of the two branches.
 
 **Corollary (Proved).** Cut such a lobster into two pieces of at least 22 nodes each, each with a letter from {0, 2}
 and one from {1, 3} among its inner letters. Then every pair with p at least 2 below the cut and q at least 1 above it
@@ -6723,7 +6726,7 @@ Corollary (q − p ≤ 4, pieces with a regular middle).
 
 ### 43.5 Inner nodes: every node of such a lobster on almost every number its side allows
 
-**Theorem (Proved, computer-assisted; 28 Dec 2026).** Take a lobster in which no node has more than 3 edges and no
+**Theorem (Proved, computer-assisted; 28 Dec 2026).** Take a lobster in which every spine node, the two ends included, carries at most one branch, no node has more than 3 edges and no
 three bare spine nodes follow each other. Colour the nodes in two colours so that every edge joins two different
 colours; let R be the number of nodes with the colour of the chosen node v, and a place a position 0, 1, …, R − 1 on
 that side. Suppose neither part of the lobster beside v is stiff (a regular stretch with one of a few endings, §2 of
@@ -7269,4 +7272,7 @@ So **a smallest tree that is not A-cordial (or not k-gracious) has fewer than C�
 * **Proof:** [`klnk_B_30dec.md`](notes/proofs/klnk_B_30dec.md) (reader B; `sh notes/proofs/check_klnk_B/run.sh`; no computation in the proof), on Theorem 1 of the [paper draft](paper/cordial/draft.md); first writer [`KLNK.md`](src/alltrees/KLNK.md); referee [`klnk_A.md`](tools/meet/referee/klnk_A.md). With the explicit constants it is our smallest size from k = 40 on.
 * **Related work:** for sums mod k, Hovey 1991 (as quoted by Driscoll, Krop and Nguyen) has a sufficient test with trees and rooted forests of k nodes; it does not bound a smallest failing tree.
 * **Not reached:** "every tree from order k ln k on": larger trees with huge bunches of leaves at a few nodes are not covered.
+
+**Without the logarithm, for trees with large bunches (Proved; 31 Dec 2026).** Let T have i nodes that are not leaves. Add up, over the nodes with at least 500·ln k leaves, the smaller of their number of leaves and k/ln k. If this is at least 10⁶·(i + k), then T is A-cordial, for every abelian group A with k elements. So for this class a constant times k nodes is enough, with no limit on any degree. It covers trees only from k = 16,626,527 on, and only sums.
+The inner nodes are numbered one at a time, with a cap on how often a number is used; the extra uses are given to well-chosen numbers. Proof: [`linear_B_31dec.md`](notes/proofs/linear_B_31dec.md) (reader B); first writer [`LINEAR.md`](src/alltrees/LINEAR.md); referee [`linear_A.md`](tools/meet/referee/linear_A.md). Open: trees whose leaves are spread thinly, or sit on a few nodes only.
 

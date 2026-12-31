@@ -1,6 +1,6 @@
 # Every node of a lobster on every place its side allows, away from the extremes
 
-**What is shown.** Take a lobster in which no node has more than 3 edges and no three bare spine nodes follow each other (any number of nodes, any order of the pieces hanging on the spine).
+**What is shown.** Take a lobster in which every spine node, the two ends included, carries at most one branch, no node has more than 3 edges and no three bare spine nodes follow each other (any number of nodes, any order of the pieces hanging on the spine).
 
 > **Theorem 1 (spine nodes).** *Let v be a spine node with at least 73 nodes of the tree before it and at least 73 after it along the spine (v and what hangs at v not counted), neither part stiff (§2). Let R be the number of nodes with v's colour. Then for every t with 71 ≤ t ≤ R − 1 − 71 some [α-labelling](../../GLOSSARY.md#alpha-labelling) puts v on place t.*
 >
