@@ -321,3 +321,13 @@ Table with what each states, and nearest results to README 47 and 48: [`notes/li
 | Numerical matching with target sums (Garey and Johnson, SP16; Hulett, Will, Woeginger) | splitting a set into pairs with given sums is strongly NP-complete | search summary; **unread** |
 
 [Search report](notes/lit_two_stars_31dec.md).
+
+## Bounded degree with many leaves, 31 December 2026
+
+[Lookup](notes/bounded_degree_lookup_31dec.md): no separate graceful theorem for the class was found.
+
+| source | what it gives | read |
+|---|---|---|
+| [Gnang](https://arxiv.org/abs/2202.03178) v4; [Younso](https://hexagonmath.org/2612.01789v4) | claim: every large tree graceful; would contain the class | abstract / page; proofs **not checked** |
+| [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Theorem 2.1 | ρ-labelling and cyclic decomposition for every large tree, any degree | **passages** (introduction, statement, concluding remarks) |
+| [Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280), Theorem 1.5, Corollary 1.6 | every large bounded-degree tree is harmonious | **passages** (pp. 1–4) |
