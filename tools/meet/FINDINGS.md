@@ -849,3 +849,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 839 | 31 Dec (UTC) | [Check of the mend of Theorem Q](../../notes/briefs/2026-12-31_leafy_ends_mend_check.md) with the same referee. Reader B only if it passes. | deputy |
 | 840 | 31 Dec (UTC) | [Mend of Theorem Q](referee/leafy_ends_A.md) **stands, with words** (same referee; by hand only; rests on WEAVE_SHORT Lemmas 10, 10'). A new reader B comes next if the helm says so. No status word. | deputy |
 | 841 | 31 Dec (UTC) | [Reader B for Theorem Q and P plus](../../notes/briefs/2026-12-31_leafy_ends_readerB.md) launched (stronger model). | deputy |
+| 842 | 31 Dec (UTC) | Referee A of Theorem 12 ([`below_root_A.md`](referee/below_root_A.md)): **Lemmas 14, 15 stand; Theorem 12 and the corrected corollary stand with words**, no argument changes; no whole tree built by the referee. No status word; reader B is next. | deputy |
