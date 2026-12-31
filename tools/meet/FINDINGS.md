@@ -679,3 +679,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 669 | 31 Dec (UTC) | Referee A on UNEVEN launched (helm: checks are within "nothing new"); stronger-model reader B and then a fresh reader to follow. Writer resting. | deputy |
 | 670 | 31 Dec (UTC) | Reader B on LAYERS ([`layers_B_31dec.md`](../../notes/proofs/layers_B_31dec.md), 6a927cd5): **passes**; bound sharpens to 12T + B − 4; deputy reran the `small` part of its check (all n ≤ 6 hold; other parts not rerun). **No status set; the helm's.** | deputy |
 | 671 | 31 Dec (UTC) | LAYERS entered as **Proved** (the helm, README 47, 12T + B − 4). Only the diameter 6 checks go on. | deputy |
+| 672 | 31 Dec (UTC) | Referee A on UNEVEN ([`uneven_A.md`](referee/uneven_A.md)): **stands, small repairs**, no gap found; its end-to-end program uses stand-ins and some controls did not bite. Stronger-model reader B launched. | deputy |
