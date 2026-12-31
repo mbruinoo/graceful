@@ -94,6 +94,8 @@ So there is ample room at the scale of a cell. *Not shown:* the same inside the 
 
 ## 5. What is missing: two lemmas
 
+*Since then: Lemma S is written out in [`STAGE.md`](STAGE.md) (unrefereed); what remains is listed there in §5.*
+
 > **Lemma K (corner).** *For every σ > 0 and λ > 0 there is a law as in §4 with exact shares at every number and place, all leaf shares ≥ μ(σ, λ) > 0, that becomes the law of §2.*
 
 > **Lemma S (stage).** *There are a > 0 and s₀, depending on Δ, δ, ε, κ: let s ≥ s₀, let the state at s agree with the ideal one up to s^(−a) in all tests (as in ALMOST_ALL §4.3). Then the next κs nodes of the order can be placed so that all places in [s, (1+κ)s) and all numbers that are due are used exactly, and the state at (1+κ)s agrees with the ideal one up to ((1+κ)s)^(−a).*

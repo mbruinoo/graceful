@@ -1,0 +1,8 @@
+s  100 inner numbers 50, least options for one element 1: eigenvalues 2.4e-15 7.1e-16 6.2e-17 0.0395 0.1662 0.3532 0.4696
+s  100 leaf  numbers 50, least options for one element 2: eigenvalues 1.7e-15 7.5e-16 1.0e-15 1.1e-15 0.0395 0.1662 0.3532
+s  200 inner numbers 110, least options for one element 1: eigenvalues 1.1e-15 8.4e-16 1.8e-15 0.0334 0.1360 0.3594 0.4812
+s  200 leaf  numbers 110, least options for one element 1: eigenvalues 1.5e-15 2.2e-16 1.6e-15 3.2e-15 0.0334 0.1360 0.3594
+s  400 inner numbers 215, least options for one element 1: eigenvalues 3.4e-16 1.4e-17 1.2e-15 0.0347 0.1829 0.4484 0.4850
+s  400 leaf  numbers 215, least options for one element 1: eigenvalues 4.4e-16 4.4e-16 2.2e-16 2.8e-16 0.0347 0.1829 0.4484
+s  800 inner numbers 432, least options for one element 3: eigenvalues 6.7e-16 2.8e-16 1.7e-16 0.0335 0.1589 0.4153 0.4658
+s  800 leaf  numbers 432, least options for one element 3: eigenvalues 1.9e-15 2.8e-16 1.3e-16 1.2e-15 0.0335 0.1589 0.4153
