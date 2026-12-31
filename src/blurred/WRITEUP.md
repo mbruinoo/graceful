@@ -1,5 +1,7 @@
 # Graceful up to blocks of length C: C of order ln n on the line (31 Dec 2026)
 
+**Later still:** [`EXACT.md`](EXACT.md) gets the same numbers explicitly, with no randomness, and exact counts for C of order ln n.
+
 **Later the same day:** C constant, in [`CONSTANT.md`](CONSTANT.md) (unrefereed), which contains the theorem below.
 
 **Found.** For every Δ and ε there is K such that every tree on n nodes with at most Δ edges at a node has a one-to-one numbering
