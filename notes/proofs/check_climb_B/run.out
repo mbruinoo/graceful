@@ -1,0 +1,28 @@
+trees 4..16: 32505
+five: nodes 4 bipartite best 3 need 4 graceful yes
+five: nodes 4 bipartite best 3 need 4 graceful yes
+five: nodes 7 bipartite best 5 need 6 graceful yes
+five: nodes 8 bipartite best 6 need 7 graceful yes
+five: nodes 8 bipartite best 6 need 7 graceful yes
+small trees with a bipartite numbering of size >= ceil(10n/13): 32500
+irreducible branches: 12
+  p  parents [0, 1]: size 2; by depth of root: [[2, 0, 1], [1, 0, 2]]
+  c  parents [0, 0]: size 2; by depth of root: [[2, 0, 1]]
+  s2 parents [0, 1, 2]: size 3; by depth of root: [[3, 0, 2, 1], [2, 1, 3, 0]]
+  s3 parents [0, 1, 1]: size 3; by depth of root: [[3, 0, 1, 2], [2, 0, 1, 3], [1, 0, 2, 3]]
+  s2 parents [0, 0, 1]: size 3; by depth of root: [[3, 1, 0, 2], [2, 0, 1, 3]]
+  s1 parents [0, 0, 0]: size 3; by depth of root: [[3, 0, 1, 2]]
+  Y  parents [0, 0, 0, 1, 2, 3]: size 5; by depth of root: [[6, 0, 1, 2, 3, 5, 4], [5, 0, 1, 2, 6, 3, 4], [4, 0, 1, 2, 5, 6, 3], [3, 0, 1, 2, 4, 6, 5]]
+  A  parents [0, 1, 1, 1, 2, 3, 4]: size 6; by depth of root: [[7, 0, 4, 6, 5, 1, 2, 3], [6, 0, 4, 7, 5, 1, 2, 3], [5, 0, 7, 4, 6, 1, 2, 3], [4, 1, 7, 6, 5, 0, 2, 3]]
+  B  parents [0, 0, 0, 1, 1, 2, 3]: size 6; by depth of root: [[7, 0, 1, 2, 3, 6, 5, 4], [6, 0, 1, 2, 3, 7, 5, 4], [5, 0, 1, 2, 6, 7, 3, 4], [4, 0, 1, 2, 5, 6, 7, 3], [3, 0, 1, 2, 4, 5, 7, 6]]
+  A  parents [0, 0, 0, 0, 1, 2, 3]: size 6; by depth of root: [[7, 0, 1, 3, 2, 6, 4, 5], [6, 0, 1, 2, 3, 7, 5, 4], [5, 0, 1, 3, 2, 6, 7, 4], [4, 0, 1, 2, 3, 5, 7, 6]]
+mixes below the line: 5094  short mixes: 56
+random mixes above the line, all long enough: 20000
+short (mix,s,t): 121
+two-node paths: size floor((5s+1)/3), s < 200
+short trees the rule does not finish: 129  largest: 95
+each has a bipartite numbering of size >= ceil(10n/13)
+random trees 17..119 nodes: 400
+random centre trees: 2000 tries
+control fails as it must
+control: h is not the number of branches
