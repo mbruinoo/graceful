@@ -1,6 +1,6 @@
 # Almost every tree is graceful
 
-[Brief](../../notes/briefs/2026-12-31_almost_every_tree.md) · 31 Dec 2026 · **status: complete argument, unrefereed; it uses [`SWITCHES.md`](SWITCHES.md), which is unrefereed too, and one computer-checked table**
+[Brief](../../notes/briefs/2026-12-31_almost_every_tree.md) · 31 Dec 2026 · **status: complete argument, unrefereed; one step is a table checked by computer**
 
 ## 0. What was found
 
@@ -220,7 +220,7 @@ With δ = 10^(−15) all five hold with probability tending to 1. **This proves 
 | front | [`no_stars_front_B`](../../notes/proofs/no_stars_front_B_31dec.md) | Proved (README) |
 | law | Lemma 1: a table and a [check in whole numbers](almost_law_check.py), then §2.2–2.4 by hand | unrefereed, computer-assisted |
 | placing | [two-star proof](../../notes/proofs/two_stars_B_31dec.md) §6, with the changes of §3 | base Proved; changes unrefereed |
-| finish | [`SWITCHES.md`](SWITCHES.md) and Theorem 3 | unrefereed; quotes Ehard–Glock–Joos Theorem 1.2 and Montgomery's lemma |
+| finish | [`SWITCHES.md`](SWITCHES.md) and Theorem 3 | SWITCHES Proved (README); Theorem 3 unrefereed; quotes Ehard–Glock–Joos Theorem 1.2 and Montgomery's lemma |
 | random trees | §5 | unrefereed, short |
 
 **Expected and found.** I had expected the law to be a problem near the ends. The first linear program with the exact conditions was infeasible, and by exactly 1. The reason was a mistake of form: the far strip had been forced to have the same density on both triangles. With two values it is feasible with margin. The fluxes of 4.5, computed by hand from the count of hooks, came out as 4.5000.
@@ -231,5 +231,7 @@ With δ = 10^(−15) all five hold with probability tending to 1. **This proves 
 3. *§3:* hook places run down to β while the rest does not; the two new cases (a hook uses a place and a length); that K₁ does not depend on c₂.
 4. *§4, Theorem 3:* the flexible set without long lengths.
 5. *§3, last paragraphs:* spares and parity.
+
+**One check from the [referee of SWITCHES](../../tools/meet/referee/switches_A.md).** That finish needs every free length ℓ to satisfy n−ℓ ≥ n/(3P²). Here free lengths have place at least 36U, a constant share of n.
 
 **Not done.** No run of the whole construction: it only starts at astronomically large n. The [runs on 109,600 nodes](NO_STARS.md) use the same front and a similar strip, but not these switches. The law is not found by hand. Prior work: [Dumas](../../notes/papers_read_7.md) claims the statement of Theorem 2 by another route; not used here.
