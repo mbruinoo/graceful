@@ -259,7 +259,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
     have ωe : ω (pin M s) (C i) K.P = K.om C i := by unfold ω Const.om; rw [μe]
     have ω2e : ω2 (pin M s) (C i) K.P = K.om2 C i := by unfold ω2 Const.om2; rw [μe, τe]
     have col : (pin M s).env.Pr (C i) (fun u => ¬ Good6 (C i) u) ≤ K.p := by
-      refine (collide Tm F.nd).trans ?_
+      refine (collide Tm.floor F.nd).trans ?_
       exact F.p
     have G1 : 0 < (pin M s).env.Pr (C i) (fun u => Good6 (C i) u) := by
       have : (pin M s).env.Pr (C i) (fun u => Good6 (C i) u)
@@ -286,13 +286,13 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
       exact div_self G1.ne'
     have s1 : ∀ t o, |(core t).ev (nextR M C Kc i s o) - (core t).ev (pin M s)| ≤ K.D1 C i := by
       intro t o
-      have := core_step G (core t) (F.coreOk t) K.σ V.σ (F.coreAt t) (Kc i) o
+      have := core_step G.step (core t) (F.coreOk t) K.σ V.σ (F.coreAt t) (Kc i) o
       rw [τe] at this
       exact this
     have s2 : ∀ t o, |(fol t).ev (nextR M C Kc i s o) - (fol t).ev (pin M s)| ≤ K.D2 C i := by
       intro t o
       have kρ : (Kc i).card ≤ (pin M s).ρ := F.cher
-      have := tst_step G V.Q (fol t) (F.folOk t) K.σ V.σ (F.folAt t) kρ o
+      have := tst_step G.step V.Q (fol t) (F.folOk t) K.σ V.σ (F.folAt t) kρ o
       rw [τe] at this
       refine this.trans ?_
       unfold Const.D2

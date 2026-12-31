@@ -15,16 +15,75 @@ variable {E : Env} {C : Piece} {e P : ℝ} {r : ℕ} [Nonempty (Num E)]
 /-- the chance of one value at one step -/
 noncomputable def mu (E : Env) (P : ℝ) : ℝ := 8 * P ^ 4 / E.w
 
-theorem mu_nn (T : E.Time C e P r) : 0 ≤ E.mu P := by
+/-- what §6.1 needs: the normalisers only have floors, so this also covers pieces that touch a special node -/
+structure Floor (E : Env) (C : Piece) (P : ℝ) (r : ℕ) : Prop where
+  pos : E.Pos
+  room : Room E.M E.w E.z
+  wz : 4 * E.z + 8 ≤ E.w
+  z1 : 1 ≤ E.z
+  P1 : 1 ≤ P
+  ιN : ∀ x, E.ιN x ≤ P
+  ιL : ∀ x, E.ιL x ≤ P
+  total : E.n' = ∑ x ∈ X E.M, h E.M E.w E.z x
+  used : ∀ j, ∀ g ∈ C.tch j, E.ιN g = 0
+  top : (C.tch 0).length ≤ 2
+  others : ∀ j, 0 < j → j < C.size → j ≠ r → C.tch j = []
+  second : r < C.size → 0 < r ∧ (C.tch 0).length ≤ 1 ∧ (C.tch r).length ≤ 1
+  F : ∀ j < C.size, ∀ x ∈ X E.M, x ∉ C.tch j → 1 / 4 ≤ E.Ft x (C.tch j)
+  R : 1 / 2 ≤ E.Rt (C.tch 0)
+
+theorem prodS_leF (T : E.Floor C P r) (gs : List ℤ) (l : gs.length ≤ 2) (y : ℤ) : E.prodS gs y ≤ P ^ 2 := by
+  have P0 : (0:ℝ) ≤ P := le_trans zero_le_one T.P1
+  match gs, l with
+  | [], _ => simp only [prodS, lens, List.map_nil, List.prod_nil]; exact one_le_pow₀ T.P1
+  | [a], _ =>
+    simp only [prodS, lens, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
+    exact (T.ιL _).trans (le_self_pow₀ T.P1 (by norm_num))
+  | [a, c], _ =>
+    simp only [prodS, lens, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, sq]
+    exact mul_le_mul (T.ιL _) (T.ιL _) (T.pos.ιL _) P0
+
+theorem k_leF (T : E.Floor C P r) (x y : ℤ) : k E.M E.w E.z x y ≤ 1 / E.w := by
+  unfold k
+  have : (0:ℝ) < E.w := by exact_mod_cast T.pos.w
+  split
+  · exact le_rfl
+  · positivity
+
+theorem Time.floor (T : E.Time C e P r) : E.Floor C P r where
+  pos := T.pos
+  room := T.room
+  wz := T.wz
+  z1 := T.z1
+  P1 := T.P1
+  ιN := T.ιN
+  ιL := T.ιL
+  total := T.total
+  used := T.used
+  top := T.top
+  others := T.others
+  second := T.second
+  R := by have := (abs_le.1 T.R).1; have := T.e1; linarith
+  F := fun j js x hx nx => by
+    have F := T.F j js x hx nx
+    have h4 := hq T hx
+    have f := (abs_le.1 F).1
+    have : e * (2 * h E.M E.w E.z x) ≤ (1/10000) * (2 * h E.M E.w E.z x) :=
+      mul_le_mul_of_nonneg_right T.e1 (by linarith)
+    linarith
+
+theorem mu_nn (T : E.Floor C P r) : 0 ≤ E.mu P := by
   unfold mu
   have : (0:ℝ) < E.w := by exact_mod_cast T.pos.w
   have : (0:ℝ) ≤ P := le_trans zero_le_one T.P1
   positivity
 
-theorem w_le (T : E.Time C e P r) : (E.w:ℝ) ≤ 4 * E.n' := by
+theorem w_le (T : E.Floor C P r) : (E.w:ℝ) ≤ 4 * E.n' := by
   have h1 : ∑ x ∈ X E.M, (1/4 : ℝ) ≤ E.n' := by
     rw [T.total]
-    exact sum_le_sum fun x hx => hq T hx
+    refine sum_le_sum fun x hx => ?_
+    unfold X at hx
+    exact h_ge T.room T.wz (mem_Ioo.1 hx).1 (mem_Ioo.1 hx).2
   rw [sum_const, nsmul_eq_mul] at h1
   have zw := T.room.zw
   have z1 := T.z1
@@ -37,19 +96,17 @@ theorem w_le (T : E.Time C e P r) : (E.w:ℝ) ≤ 4 * E.n' := by
   linarith
 
 /-- **6.1**: each node, given the earlier ones, is on a given number with probability at most `mu` -/
-theorem spread (T : E.Time C e P r) (j : ℕ) (js : j < C.size) (y : Fin j → Num E) (z : Num E) :
+theorem spread (T : E.Floor C P r) (j : ℕ) (js : j < C.size) (y : Fin j → Num E) (z : Num E) :
     E.Q C j y z ≤ E.mu P := by
   have w0 : (0:ℝ) < E.w := by exact_mod_cast T.pos.w
   have P0 : (0:ℝ) ≤ P := le_trans zero_le_one T.P1
   have n0 := T.pos.n'
-  have e1 := T.e1
-  have e0 := T.e0
   have P34 : P ^ 3 ≤ P ^ 4 := pow_le_pow_right₀ T.P1 (by norm_num)
   cases j with
   | zero =>
     have Rs : ∑ u : Num E, E.top (C.tch 0) u.1 = E.Rt (C.tch 0) := by
       unfold Rt; exact sum_coe_sort (X E.M) (fun u => E.top (C.tch 0) u)
-    have R2 : 1/2 ≤ E.Rt (C.tch 0) := by have := (abs_le.1 T.R).1; linarith
+    have R2 : 1/2 ≤ E.Rt (C.tch 0) := T.R
     show E.norm (fun u => E.top (C.tch 0) u.1) z ≤ E.mu P
     unfold norm
     rw [Rs, if_neg (by linarith : E.Rt (C.tch 0) ≠ 0), div_le_iff₀ (by linarith)]
@@ -61,7 +118,7 @@ theorem spread (T : E.Time C e P r) (j : ℕ) (js : j < C.size) (y : Fin j → N
       refine le_trans (mul_le_of_le_one_right ?_ (by split <;> norm_num)) ?_
       · exact mul_nonneg (mul_nonneg (div_nonneg (h_nn T.pos _) n0.le) (T.pos.ιN _)) (prodS_nn T.pos _ _)
       exact mul_le_mul (mul_le_mul (div_le_div_of_nonneg_right h1 n0.le) (T.ιN _) (T.pos.ιN _) (by positivity))
-        (prodS_le T _ T.top _) (prodS_nn T.pos _ _) (by positivity)
+        (prodS_leF T _ T.top _) (prodS_nn T.pos _ _) (by positivity)
     have t2 : 1 / E.n' * P * P ^ 2 ≤ E.mu P * (1/2) := by
       have h3 : 1 / E.n' ≤ 4 / E.w := by
         rw [div_le_div_iff₀ n0 w0]; linarith [w_le T]
@@ -98,14 +155,16 @@ theorem spread (T : E.Time C e P r) (j : ℕ) (js : j < C.size) (y : Fin j → N
       rw [nz]
       unfold mu
       exact div_le_div₀ (by linarith) P1 (by exact_mod_cast T.pos.w) wc
-    have F := T.F (j+1) js a.1 a.2 ha
-    rw [kernel T _ a z F, div_le_iff₀ (Fpos T a.2 F).1]
-    have h4 := hq T a.2
-    have Fl : 1/4 ≤ E.Ft a.1 (C.tch (j+1)) := by
-      have f := (abs_le.1 F).1
-      have : e * (2 * h E.M E.w E.z a.1) ≤ (1/10000) * (2 * h E.M E.w E.z a.1) :=
-        mul_le_mul_of_nonneg_right e1 (by linarith)
-      linarith
+    have Fl : 1/4 ≤ E.Ft a.1 (C.tch (j+1)) := T.F (j+1) js a.1 a.2 ha
+    have Fpos' : 0 < E.Ft a.1 (C.tch (j+1)) := by linarith
+    have ker : E.norm (fun u => E.child (C.tch (j+1)) a.1 u.1) z
+        = E.child (C.tch (j+1)) a.1 z.1 / E.Ft a.1 (C.tch (j+1)) := by
+      have s : ∑ u : Num E, E.child (C.tch (j+1)) a.1 u.1 = E.Ft a.1 (C.tch (j+1)) := by
+        unfold Ft
+        exact sum_coe_sort (X E.M) (fun u => E.child (C.tch (j+1)) a.1 u)
+      unfold Env.norm
+      rw [s, if_neg Fpos'.ne']
+    rw [ker, div_le_iff₀ Fpos']
     have len : (C.tch (j+1)).length ≤ 1 := by
       by_cases c : j + 1 = r
       · rw [c]; exact (T.second (c ▸ js)).2.2
@@ -120,7 +179,7 @@ theorem spread (T : E.Time C e P r) (j : ℕ) (js : j < C.size) (y : Fin j → N
       unfold Env.child
       refine le_trans (mul_le_of_le_one_right ?_ (by split <;> norm_num)) ?_
       · exact mul_nonneg (mul_nonneg (mul_nonneg (k_nn T.pos _ _) (T.pos.ιN _)) (T.pos.ιL _)) (prodS_nn T.pos _ _)
-      exact mul_le_mul (mul_le_mul (mul_le_mul (k_le T _ _) (T.ιN _) (T.pos.ιN _) (by positivity)) (T.ιL _)
+      exact mul_le_mul (mul_le_mul (mul_le_mul (k_leF T _ _) (T.ιN _) (T.pos.ιN _) (by positivity)) (T.ιL _)
         (T.pos.ιL _) (by positivity)) pS (prodS_nn T.pos _ _) (by positivity)
     refine t.trans (le_trans ?_ (mul_le_mul_of_nonneg_left Fl (mu_nn T)))
     have : 1 / E.w * P * P * P = P ^ 3 / E.w := by ring
@@ -157,14 +216,14 @@ def item (C : Piece) {n : ℕ} (u : Fin n → Num E) (i : Fin n × Fin 4) : Opti
 noncomputable def Pr (E : Env) (C : Piece) [Nonempty (Num E)] (A : (Fin C.size → Num E) → Prop) [DecidablePred A] : ℝ :=
   ex (E.Q C) C.size fun u => if A u then 1 else 0
 
-theorem Pr_mono (T : E.Time C e P r) {A B : (Fin C.size → Num E) → Prop} [DecidablePred A] [DecidablePred B]
+theorem Pr_mono (T : E.Floor C P r) {A B : (Fin C.size → Num E) → Prop} [DecidablePred A] [DecidablePred B]
     (h : ∀ u, A u → B u) : E.Pr C A ≤ E.Pr C B := by
   refine ex_le (isLaw C T.pos _) fun u => ?_
   by_cases a : A u
   · rw [if_pos a, if_pos (h u a)]
   · rw [if_neg a]; split <;> norm_num
 
-theorem Pr_union (T : E.Time C e P r) {ι : Type} (s : Finset ι) (A : ι → (Fin C.size → Num E) → Prop)
+theorem Pr_union (T : E.Floor C P r) {ι : Type} (s : Finset ι) (A : ι → (Fin C.size → Num E) → Prop)
     [∀ i, DecidablePred (A i)] (B : (Fin C.size → Num E) → Prop) [DecidablePred B]
     (h : ∀ u, B u → ∃ i ∈ s, A i u) : E.Pr C B ≤ ∑ i ∈ s, E.Pr C (A i) := by
   unfold Pr
@@ -261,7 +320,7 @@ theorem pa_paOf {n : ℕ} (u : Fin n → Num E) (j : Fin n) : pa C u j = paOf C 
   | succ i => rfl
 
 /-- one item -/
-theorem Pr_item (T : E.Time C e P r) (i : Fin C.size × Fin 4) (el : Elem) :
+theorem Pr_item (T : E.Floor C P r) (i : Fin C.size × Fin 4) (el : Elem) :
     E.Pr C (fun u => item C u i = some el) ≤ 2 * E.mu P := by
   have := ex_one (isLaw C T.pos C.size) i.1.2 (mu_nn T) (spread T i.1.1 i.1.2)
     (fun v => univ.filter fun z : Num E => val C i.1.1 i.2 (paOf C v) z.1 = some el) (t := 2)
@@ -274,7 +333,7 @@ theorem Pr_item (T : E.Time C e P r) (i : Fin C.size × Fin 4) (el : Elem) :
   simp [item, pa_paOf]
 
 /-- two items at different nodes -/
-theorem Pr_two (T : E.Time C e P r) (i i' : Fin C.size × Fin 4) (lt : i.1.1 < i'.1.1) (el el' : Elem) :
+theorem Pr_two (T : E.Floor C P r) (i i' : Fin C.size × Fin 4) (lt : i.1.1 < i'.1.1) (el el' : Elem) :
     E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el') ≤ 4 * E.mu P ^ 2 := by
   have := ex_two (isLaw C T.pos C.size) lt i'.1.2 (mu_nn T) (spread T i.1.1 i.1.2) (spread T i'.1.1 i'.1.2)
     (fun v => univ.filter fun z : Num E => val C i.1.1 i.2 (paOf C v) z.1 = some el) (s := 2)
@@ -305,7 +364,7 @@ def exc (C : Piece) (q : (Fin C.size × Fin 4) × (Fin C.size × Fin 4)) : Prop 
 
 instance (C : Piece) (q) : Decidable (exc C q) := by unfold exc; infer_instance
 
-theorem sum_tch (T : E.Time C e P r) : ∑ j ∈ range C.size, (C.tch j).length ≤ 2 := by
+theorem sum_tch (T : E.Floor C P r) : ∑ j ∈ range C.size, (C.tch j).length ≤ 2 := by
   by_cases s0 : C.size = 0
   · simp [s0]
   have m0 : 0 ∈ range C.size := mem_range.2 (Nat.pos_of_ne_zero s0)
@@ -328,7 +387,7 @@ theorem sum_tch (T : E.Time C e P r) : ∑ j ∈ range C.size, (C.tch j).length 
       rw [T.others j (Nat.pos_of_ne_zero nj) this (by omega)]; rfl
     rw [this, sum_singleton]; exact T.top
 
-theorem card_exc (T : E.Time C e P r) : (univ.filter (exc C)).card ≤ 12 := by
+theorem card_exc (T : E.Floor C P r) : (univ.filter (exc C)).card ≤ 12 := by
   set S := univ.filter fun i : Fin C.size × Fin 4 => isS C i.1 i.2 with hS
   have Sc : S.card ≤ 2 := by
     have : S.card ≤ ∑ j : Fin C.size, (C.tch j).length := by
@@ -383,7 +442,7 @@ def Uses (C : Piece) (u : Fin C.size → Num E) (el : Elem) : Prop := ∃ i, ite
 instance (u : Fin C.size → Num E) (el : Elem) : Decidable (Uses C u el) := by unfold Uses; infer_instance
 
 /-- **6.1(a)** -/
-theorem used_once (T : E.Time C e P r) (el : Elem) :
+theorem used_once (T : E.Floor C P r) (el : Elem) :
     E.Pr C (fun u => Uses C u el) ≤ 8 * C.size * E.mu P := by
   refine (Pr_union T univ (fun i u => item C u i = some el) _ fun u h => ?_).trans ?_
   · obtain ⟨i, h⟩ := h; exact ⟨i, mem_univ _, h⟩
@@ -392,7 +451,7 @@ theorem used_once (T : E.Time C e P r) (el : Elem) :
   push_cast; ring
 
 /-- the chance that two given items use two given elements -/
-theorem each_pair (T : E.Time C e P r) (i i' : Fin C.size × Fin 4) (el el' : Elem) (nq : i ≠ i' ∨ el ≠ el') :
+theorem each_pair (T : E.Floor C P r) (i i' : Fin C.size × Fin 4) (el el' : Elem) (nq : i ≠ i' ∨ el ≠ el') :
     E.Pr C (fun u => item C u i = some el ∧ item C u i' = some el')
       ≤ 4 * E.mu P ^ 2 + if exc C (i, i') then 2 * E.mu P else 0 := by
   have m0 := mu_nn T
@@ -508,7 +567,7 @@ theorem each_pair (T : E.Time C e P r) (i i' : Fin C.size × Fin 4) (el el' : El
     · refine Or.inr ⟨exists_item c' el' u c1' (fun q => cc (c0.trans q.symm)) h.2, c1⟩
     · exact Or.inl ⟨exists_item c el u c1 c0 h.1, c1'⟩
 
-theorem pair_sum (T : E.Time C e P r) (Q : Finset ((Fin C.size × Fin 4) × (Fin C.size × Fin 4)))
+theorem pair_sum (T : E.Floor C P r) (Q : Finset ((Fin C.size × Fin 4) × (Fin C.size × Fin 4)))
     (el el' : Elem) (nq : ∀ q ∈ Q, q.1 ≠ q.2 ∨ el ≠ el') :
     ∑ q ∈ Q, E.Pr C (fun u => item C u q.1 = some el ∧ item C u q.2 = some el')
       ≤ 64 * (C.size:ℝ) ^ 2 * E.mu P ^ 2 + 24 * E.mu P := by
@@ -534,7 +593,7 @@ theorem pair_sum (T : E.Time C e P r) (Q : Finset ((Fin C.size × Fin 4) × (Fin
   linarith
 
 /-- **6.1(b)**: two different elements are both used -/
-theorem used_twice (T : E.Time C e P r) (el el' : Elem) (ne : el ≠ el') :
+theorem used_twice (T : E.Floor C P r) (el el' : Elem) (ne : el ≠ el') :
     E.Pr C (fun u => Uses C u el ∧ Uses C u el') ≤ 64 * (C.size:ℝ) ^ 2 * E.mu P ^ 2 + 24 * E.mu P := by
   refine (Pr_union T univ (fun (q : (Fin C.size × Fin 4) × (Fin C.size × Fin 4)) u =>
     item C u q.1 = some el ∧ item C u q.2 = some el') _ fun u h => ?_).trans ?_
@@ -550,16 +609,47 @@ def Good6 (C : Piece) (u : Fin C.size → Num E) : Prop :=
 
 instance (u : Fin C.size → Num E) : Decidable (Good6 C u) := by unfold Good6; infer_instance
 
-theorem not_on_S (T : E.Time C e P r) (j : ℕ) (js : j < C.size) (g : ℤ) (g0 : E.ιN g = 0) (x : Num E)
+theorem not_on_S (T : E.Floor C P r) (j : ℕ) (js : j < C.size) (g : ℤ) (g0 : E.ιN g = 0) (x : Num E)
     (xg : x.1 = g) : E.law C j x = 0 := by
-  have := node_law T j js x
-  have z : E.lam (C.tch j) x.1 = 0 := by simp [lam, xg, g0]
-  unfold Near at this
-  rw [z, mul_zero, sub_zero] at this
-  exact abs_nonpos_iff.1 this
+  have main : ∀ j < C.size, ∀ x : Num E, E.ιN x.1 = 0 → E.law C j x = 0 := by
+    intro j
+    induction j using Nat.strong_induction_on with
+    | _ j ih =>
+      intro js x x0
+      cases j with
+      | zero =>
+        have e : E.law C 0 x = E.norm (fun u => E.top (C.tch 0) u.1) x := by
+          unfold law
+          show ∑ z, E.norm (fun u => E.top (C.tch 0) u.1) z
+            * (if (Fin.snoc Fin.elim0 z : Fin 1 → Num E) (Fin.last 0) = x then 1 else 0) = _
+          simp only [Fin.snoc_last, mul_ite, mul_one, mul_zero]
+          rw [sum_ite_eq' univ x, if_pos (mem_univ _)]
+        have Rs : ∑ u : Num E, E.top (C.tch 0) u.1 = E.Rt (C.tch 0) := by
+          unfold Rt; exact sum_coe_sort (X E.M) (fun u => E.top (C.tch 0) u)
+        have R0 : E.Rt (C.tch 0) ≠ 0 := by have := T.R; intro c; rw [c] at this; norm_num at this
+        rw [e]
+        unfold Env.norm
+        rw [Rs, if_neg R0]
+        simp [top, x0]
+      | succ i =>
+        rw [law_step C T.pos i x]
+        refine sum_eq_zero fun a _ => ?_
+        by_cases a0 : E.ιN a.1 = 0
+        · rw [ih (C.par (i+1)) (C.lt i) (lt_trans (C.lt i) js) a a0, zero_mul]
+        have na : a.1 ∉ C.tch (i+1) := fun h => a0 (T.used _ _ h)
+        have F := T.F (i+1) js a.1 a.2 na
+        have s : ∑ u : Num E, E.child (C.tch (i+1)) a.1 u.1 = E.Ft a.1 (C.tch (i+1)) := by
+          unfold Ft
+          exact sum_coe_sort (X E.M) (fun u => E.child (C.tch (i+1)) a.1 u)
+        have ne : E.Ft a.1 (C.tch (i+1)) ≠ 0 := by intro c; rw [c] at F; norm_num at F
+        have : E.norm (fun u => E.child (C.tch (i+1)) a.1 u.1) x = 0 := by
+          unfold Env.norm
+          rw [s, if_neg ne]
+          simp [child, x0]
+        rw [this, mul_zero]
+  exact main j js x (xg ▸ g0)
 
-/-- **6.1(c)** -/
-theorem collide (T : E.Time C e P r) (nd : (C.tch 0).Nodup) :
+theorem collide (T : E.Floor C P r) (nd : (C.tch 0).Nodup) :
     E.Pr C (fun u => ¬ Good6 C u) ≤ 32 * (C.size:ℝ) ^ 2 * E.mu P := by
   have m0 := mu_nn T
   refine (Pr_union T univ (fun (q : (Fin C.size × Fin 4) × (Fin C.size × Fin 4)) u =>

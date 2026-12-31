@@ -33,10 +33,30 @@ structure Good5 (S : State) (C : Piece) [Nonempty (Env.Num S.env)] (e P : ℝ) (
   hs : ∀ x ∈ S.avN, h S.M S.w S.z x * S.s ≤ 2 * S.A x
   small : 4 * (C.size:ℝ) ≤ S.n' * S.s
 
+/-- the little that the step bounds need: no closeness of any test -/
+structure MiniT (S : State) : Prop where
+  pos : S.env.Pos
+  z1 : 1 ≤ S.z
+  room : Room S.M S.w S.z
+
+structure StepOk (S : State) (C : Piece) : Prop where
+  time : MiniT S
+  avN : ∀ x ∈ S.avN, x ∈ X S.M
+  avL : ∀ l ∈ S.avL, 0 < l ∧ S.z < S.M - l
+  A0 : ∀ x ∈ S.avN, 0 < S.A x
+  s0 : 0 < S.s
+  cher : ∀ x ∈ S.avN, x ∉ S.cher
+  hs : ∀ x ∈ S.avN, h S.M S.w S.z x * S.s ≤ 2 * S.A x
+  small : 4 * (C.size:ℝ) ≤ S.n' * S.s
+
+theorem Good5.step {S : State} {C : Piece} [Nonempty (Env.Num S.env)] {e P : ℝ} {r : ℕ} {Xc : Finset ℤ}
+    (G : Good5 S C e P r Xc) : StepOk S C :=
+  ⟨⟨G.time.pos, G.time.z1, G.time.room⟩, G.avN, G.avL, G.A0, G.s0, G.cher, G.hs, G.small⟩
+
 /-- `2k/(n' s)` -/
 noncomputable def τ (S : State) (C : Piece) : ℝ := 2 * C.size / (S.n' * S.s)
 
-theorem θ_le (G : Good5 S C e P r Xc) (el : Elem) (fr : free S el) :
+theorem θ_le (G : StepOk S C) (el : Elem) (fr : free S el) :
     0 ≤ S.θ C.size el ∧ S.θ C.size el ≤ τ S C ∧ τ S C ≤ 1/2 := by
   have n0 : 0 < S.n' := G.time.pos.n'
   have s0 := G.s0
@@ -88,7 +108,7 @@ theorem pu_θ (G : Good5 S C e P r Xc) (el : Elem) (o : ok Xc S el) :
     exact p_len G.toGood4 x o.1 o.2
 
 theorem pu_le (T : S.env.Time C e P r) (el : Elem) : 0 ≤ pu S C el ∧ pu S C el ≤ 8 * C.size * S.env.mu P :=
-  ⟨ex_nonneg (isLaw C T.pos _) fun _ => by split <;> norm_num, used_once T el⟩
+  ⟨ex_nonneg (isLaw C T.pos _) fun _ => by split <;> norm_num, used_once T.floor el⟩
 
 /-- the error of one term: `μ` and `k² μ²`, and the square of `θ` -/
 noncomputable def ω2 (S : State) (C : Piece) (P : ℝ) : ℝ :=
@@ -102,7 +122,7 @@ noncomputable def δ (S : State) (C : Piece) [Nonempty (Env.Num S.env)] (el : El
     (u : Fin C.size → Num S.env) : ℝ :=
   if Uses C u el then -1 else S.θ C.size el / (1 - S.θ C.size el)
 
-theorem δ_abs (G : Good5 S C e P r Xc) (el : Elem) (fr : free S el) (u : Fin C.size → Num S.env) :
+theorem δ_abs (G : StepOk S C) (el : Elem) (fr : free S el) (u : Fin C.size → Num S.env) :
     |δ S C el u| ≤ (if Uses C u el then 1 else 0) + 2 * S.θ C.size el ∧ |1 + δ S C el u| ≤ 2
       ∧ |(1:ℝ)| ≤ 2 := by
   obtain ⟨t0, t1, t2⟩ := θ_le G el fr
@@ -125,7 +145,7 @@ theorem δ_abs (G : Good5 S C e P r Xc) (el : Elem) (fr : free S el) (u : Fin C.
 theorem δ_mean (G : Good5 S C e P r Xc) (el : Elem) (o : ok Xc S el) (fr : free S el) :
     |ex (S.env.Q C) C.size (δ S C el)| ≤ 400 * e * τ S C + 2 * ω S C P := by
   have T := G.time
-  obtain ⟨t0, t1, t2⟩ := θ_le G el fr
+  obtain ⟨t0, t1, t2⟩ := θ_le G.step el fr
   set t := S.θ C.size el with ht
   have d : 0 < 1 - t := by linarith
   have eq : ex (S.env.Q C) C.size (δ S C el) = (t - pu S C el) / (1 - t) := by
@@ -155,26 +175,26 @@ theorem δ_mean (G : Good5 S C e P r Xc) (el : Elem) (o : ok Xc S el) (fr : free
 theorem δ_two (G : Good5 S C e P r Xc) (el el' : Elem) (ne : el ≠ el') (fr : free S el) (fr' : free S el') :
     ex (S.env.Q C) C.size (fun u => |δ S C el u| * |δ S C el' u|) ≤ ω2 S C P := by
   have T := G.time
-  obtain ⟨t0, t1, t2⟩ := θ_le G el fr
-  obtain ⟨s0, s1, _⟩ := θ_le G el' fr'
+  obtain ⟨t0, t1, t2⟩ := θ_le G.step el fr
+  obtain ⟨s0, s1, _⟩ := θ_le G.step el' fr'
   set t := S.θ C.size el with ht
   set t' := S.θ C.size el' with ht'
   have bd : ∀ u, |δ S C el u| * |δ S C el' u|
       ≤ (if Uses C u el ∧ Uses C u el' then 1 else 0) + 2 * t' * (if Uses C u el then 1 else 0)
         + 2 * t * (if Uses C u el' then 1 else 0) + 4 * t * t' := by
     intro u
-    have a := (δ_abs G el fr u).1
-    have b' := (δ_abs G el' fr' u).1
+    have a := (δ_abs G.step el fr u).1
+    have b' := (δ_abs G.step el' fr' u).1
     rw [← ht] at a
     rw [← ht'] at b'
     refine (mul_le_mul a b' (abs_nonneg _) (le_trans (abs_nonneg _) a)).trans (le_of_eq ?_)
     by_cases x : Uses C u el <;> by_cases y : Uses C u el' <;> simp [x, y] <;> ring
   refine (ex_le (isLaw C T.pos _) bd).trans ?_
   rw [ex_add, ex_add, ex_add, ex_mul_left, ex_mul_left, ex_const (isLaw C T.pos _)]
-  have both := used_twice T el el' ne
+  have both := used_twice T.floor el el' ne
   have p1 := (pu_le T el).2
   have p2 := (pu_le T el').2
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   have k0 : 0 ≤ 8 * (C.size:ℝ) * S.env.mu P := by positivity
   have a1 := mul_le_mul (show 2 * t' ≤ 2 * τ S C by linarith) p1 (pu_le T el).1 (by linarith)
   have a2 := mul_le_mul (show 2 * t ≤ 2 * τ S C by linarith) p2 (pu_le T el').1 (by linarith)
@@ -189,12 +209,12 @@ theorem δ_two (G : Good5 S C e P r Xc) (el el' : Elem) (ne : el ≠ el') (fr : 
 /-- a core term: a product of at most four factors `ι` -/
 noncomputable def term (S : State) (F : Finset Elem) : ℝ := ∏ el ∈ F, S.ι el
 
-theorem ι_nn (T : S.env.Time C e P r) (el : Elem) : 0 ≤ S.ι el := by
+theorem ι_nn (T : S.env.Pos) (el : Elem) : 0 ≤ S.ι el := by
   unfold State.ι; split
-  exacts [T.pos.ιL _, T.pos.ιN _]
+  exacts [T.ιL _, T.ιN _]
 
 /-- the new value of `ι` -/
-theorem ι_after (G : Good5 S C e P r Xc) (el : Elem) (u : Fin C.size → Num S.env)
+theorem ι_after (G : StepOk S C) (el : Elem) (u : Fin C.size → Num S.env)
     (Kc : Finset (Fin C.size)) (i0 : S.ι el ≠ 0) :
     free S el ∧ (S.after C u Kc).ι el = S.ι el * (1 + δ S C el u) := by
   have fr : free S el := by
@@ -258,7 +278,7 @@ noncomputable def change (S : State) (C : Piece) [Nonempty (Env.Num S.env)] (F :
     (Kc : Finset (Fin C.size)) (u : Fin C.size → Num S.env) : ℝ :=
   term (S.after C u Kc) F - term S F
 
-theorem change_eq (G : Good5 S C e P r Xc) (F : Finset Elem) (Kc) (u : Fin C.size → Num S.env)
+theorem change_eq (G : StepOk S C) (F : Finset Elem) (Kc) (u : Fin C.size → Num S.env)
     (i0 : term S F ≠ 0) : change S C F Kc u = term S F * (∏ el ∈ F, (1 + δ S C el u) - 1) := by
   unfold change term
   have : ∀ el ∈ F, (S.after C u Kc).ι el = S.ι el * (1 + δ S C el u) := fun el h =>
@@ -266,7 +286,7 @@ theorem change_eq (G : Good5 S C e P r Xc) (F : Finset Elem) (Kc) (u : Fin C.siz
   rw [prod_congr rfl this, prod_mul_distrib]
   ring
 
-theorem change_zero (G : Good5 S C e P r Xc) (F : Finset Elem) (Kc) (u : Fin C.size → Num S.env)
+theorem change_zero (G : StepOk S C) (F : Finset Elem) (Kc) (u : Fin C.size → Num S.env)
     (i0 : term S F = 0) : change S C F Kc u = 0 := by
   obtain ⟨el, h, z⟩ := prod_eq_zero_iff.1 i0
   have : (S.after C u Kc).ι el = 0 := by
@@ -294,10 +314,10 @@ theorem change_zero (G : Good5 S C e P r Xc) (F : Finset Elem) (Kc) (u : Fin C.s
   rw [i0, sub_zero]
   exact prod_eq_zero h this
 
-theorem term_nn (T : S.env.Time C e P r) (F : Finset Elem) : 0 ≤ term S F :=
+theorem term_nn (T : S.env.Pos) (F : Finset Elem) : 0 ≤ term S F :=
   prod_nonneg fun _ _ => ι_nn T _
 
-theorem free_of (G : Good5 S C e P r Xc) (F : Finset Elem) (i0 : term S F ≠ 0) : ∀ el ∈ F, free S el :=
+theorem free_of (G : StepOk S C) (F : Finset Elem) (i0 : term S F ≠ 0) : ∀ el ∈ F, free S el :=
   fun el h => (ι_after G el (fun _ => Classical.arbitrary _) ∅ (prod_ne_zero_iff.1 i0 el h)).1
 
 /-- the mean change of one core term -/
@@ -308,11 +328,11 @@ theorem term_mean (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4)
   have T := G.time
   have e0 := T.e0
   have w0 := ω_nn G.toGood4
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   by_cases i0 : term S F = 0
-  · have : change S C F Kc = fun _ => 0 := funext fun u => change_zero G F Kc u i0
+  · have : change S C F Kc = fun _ => 0 := funext fun u => change_zero G.step F Kc u i0
     rw [this, ex_zero, abs_zero, i0, zero_mul]
-  have fr := free_of G F i0
+  have fr := free_of G.step F i0
   have t0 : 0 ≤ τ S C := by
     have n0 : 0 < S.n' := T.pos.n'
     have := G.s0
@@ -322,18 +342,18 @@ theorem term_mean (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4)
     ∏ el ∈ F, (1 + δ S C el u) - 1 - ∑ el ∈ F, δ S C el u with hR
   have eq : change S C F Kc = fun u => term S F * (∑ el ∈ F, δ S C el u + R u) := by
     funext u
-    rw [change_eq G F Kc u i0, hR]
+    rw [change_eq G.step F Kc u i0, hR]
     ring
   have Rb : ∀ u, |R u| ≤ (∑ i ∈ F, ∑ j ∈ F.erase i, |δ S C i u| * |δ S C j u|) * 16 := by
     intro u
     have h := prod_first F (fun _ => (1:ℝ)) (fun el => δ S C el u) (Q := 2) (by norm_num)
-      (fun i hi => (δ_abs G i (fr i hi) u).2.2) (fun i hi => (δ_abs G i (fr i hi) u).2.1)
+      (fun i hi => (δ_abs G.step i (fr i hi) u).2.2) (fun i hi => (δ_abs G.step i (fr i hi) u).2.1)
     simp only [prod_const_one, mul_one] at h
     refine h.trans (mul_le_mul_of_nonneg_left ?_ ?_)
     · exact (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) c4).trans (by norm_num)
     · exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => mul_nonneg (abs_nonneg _) (abs_nonneg _)
-  rw [eq, ex_mul_left, abs_mul, abs_of_nonneg (term_nn T F)]
-  refine mul_le_mul_of_nonneg_left ?_ (term_nn T F)
+  rw [eq, ex_mul_left, abs_mul, abs_of_nonneg (term_nn T.pos F)]
+  refine mul_le_mul_of_nonneg_left ?_ (term_nn T.pos F)
   rw [ex_add, ex_sum]
   have c4R : (F.card:ℝ) ≤ 4 := by exact_mod_cast c4
   have first : |∑ el ∈ F, ex (S.env.Q C) C.size (δ S C el)| ≤ 1600 * e * τ S C + 8 * ω S C P := by
@@ -384,7 +404,7 @@ noncomputable def CTest.at (Φ : CTest I) (S : State) (el : Elem) : ℝ :=
   ∑ j ∈ Φ.J.filter (fun j => el ∈ Φ.F j), Φ.κ j * term S (Φ.F j)
 
 /-- **6.1(d)**: one piece changes a core test little, whatever the outcome -/
-theorem core_step (G : Good5 S C e P r Xc) (Φ : CTest I) (O : Φ.Ok S) (σ : ℝ) (σ0 : 0 ≤ σ)
+theorem core_step (G : StepOk S C) (Φ : CTest I) (O : Φ.Ok S) (σ : ℝ) (σ0 : 0 ≤ σ)
     (hσ : ∀ el, Φ.at S el ≤ σ) (Kc) (u : Fin C.size → Num S.env) :
     |Φ.ev (S.after C u Kc) - Φ.ev S| ≤ 128 * C.size * σ + 384 * τ S C := by
   have T := G.time
@@ -409,7 +429,7 @@ theorem core_step (G : Good5 S C e P r Xc) (Φ : CTest I) (O : Φ.Ok S) (σ : �
         + 128 * τ S C * (Φ.κ j * term S (Φ.F j)) := by
     intro j hj
     have κ0 := O.κ j hj
-    have tn := term_nn T (Φ.F j)
+    have tn := term_nn T.pos (Φ.F j)
     have nU : (0:ℝ) ≤ ∑ el ∈ U, if el ∈ Φ.F j then 1 else 0 :=
       sum_nonneg fun _ _ => by split <;> norm_num
     rw [← mul_sub, abs_mul, abs_of_nonneg κ0]
@@ -493,11 +513,11 @@ theorem core_step (G : Good5 S C e P r Xc) (Φ : CTest I) (O : Φ.Ok S) (σ : �
 theorem term_crude (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4) (Kc) :
     |ex (S.env.Q C) C.size (change S C F Kc)| ≤ term S F * (128 * (4 * C.size * S.env.mu P + τ S C)) := by
   have T := G.time
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   by_cases i0 : term S F = 0
-  · have : change S C F Kc = fun _ => 0 := funext fun u => change_zero G F Kc u i0
+  · have : change S C F Kc = fun _ => 0 := funext fun u => change_zero G.step F Kc u i0
     rw [this, ex_zero, abs_zero, i0, zero_mul]
-  have fr := free_of G F i0
+  have fr := free_of G.step F i0
   have t0 : 0 ≤ τ S C := by
     have n0 : 0 < S.n' := T.pos.n'
     have := G.s0
@@ -505,10 +525,10 @@ theorem term_crude (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4
   have bd : ∀ u, |change S C F Kc u|
       ≤ term S F * (16 * ∑ el ∈ F, ((if Uses C u el then 1 else 0) + 2 * τ S C)) := by
     intro u
-    rw [change_eq G F Kc u i0, abs_mul, abs_of_nonneg (term_nn T F)]
-    refine mul_le_mul_of_nonneg_left ?_ (term_nn T F)
+    rw [change_eq G.step F Kc u i0, abs_mul, abs_of_nonneg (term_nn T.pos F)]
+    refine mul_le_mul_of_nonneg_left ?_ (term_nn T.pos F)
     have h := prod_first F (fun _ => (1:ℝ)) (fun el => δ S C el u) (Q := 2) (by norm_num)
-      (fun i hi => (δ_abs G i (fr i hi) u).2.2) (fun i hi => (δ_abs G i (fr i hi) u).2.1)
+      (fun i hi => (δ_abs G.step i (fr i hi) u).2.2) (fun i hi => (δ_abs G.step i (fr i hi) u).2.1)
     simp only [prod_const_one, mul_one] at h
     have gen : ∀ F : Finset Elem, (∀ el ∈ F, free S el) →
         |∏ el ∈ F, (1 + δ S C el u) - 1| ≤ (∑ el ∈ F, |δ S C el u|) * 2 ^ F.card := by
@@ -524,7 +544,7 @@ theorem term_crude (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4
         rw [e1]
         refine (abs_add_le _ _).trans ?_
         rw [abs_mul]
-        have a2 := (δ_abs G a (fa a (mem_insert_self _ _)) u).2.1
+        have a2 := (δ_abs G.step a (fa a (mem_insert_self _ _)) u).2.1
         have h1 := mul_le_mul a2 IH (abs_nonneg _) (by norm_num : (0:ℝ) ≤ 2)
         have p1 : (1:ℝ) ≤ 2 ^ (t.card + 1) := one_le_pow₀ (by norm_num)
         have h2 := mul_le_mul_of_nonneg_left p1 (abs_nonneg (δ S C a u))
@@ -535,13 +555,13 @@ theorem term_crude (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4
     refine (gen F fr).trans ?_
     have p16 : (2:ℝ) ^ F.card ≤ 16 := (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) c4).trans (by norm_num)
     rw [mul_comm]
-    refine mul_le_mul p16 (sum_le_sum fun el h => (δ_abs G el (fr el h) u).1.trans ?_)
+    refine mul_le_mul p16 (sum_le_sum fun el h => (δ_abs G.step el (fr el h) u).1.trans ?_)
       (sum_nonneg fun _ _ => abs_nonneg _) (by norm_num)
-    have := (θ_le G el (fr el h)).2.1
+    have := (θ_le G.step el (fr el h)).2.1
     linarith
   refine (ex_abs_le T bd).trans ?_
   rw [ex_mul_left]
-  refine mul_le_mul_of_nonneg_left ?_ (term_nn T F)
+  refine mul_le_mul_of_nonneg_left ?_ (term_nn T.pos F)
   rw [ex_mul_left, ex_sum]
   have each : ∀ el ∈ F, ex (S.env.Q C) C.size (fun u => (if Uses C u el then 1 else 0) + 2 * τ S C)
       ≤ 8 * C.size * S.env.mu P + 2 * τ S C := by
@@ -568,7 +588,7 @@ theorem core_free (G : Good5 S C e P r Xc) (Φ : CTest I) (O : Φ.Ok S) (σ : �
   have T := G.time
   have e0 := T.e0
   have w0 := ω_nn G.toGood4
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   have t0 : 0 ≤ τ S C := by
     have n0 : 0 < S.n' := T.pos.n'
     have := G.s0
@@ -597,7 +617,7 @@ theorem core_free (G : Good5 S C e P r Xc) (Φ : CTest I) (O : Φ.Ok S) (σ : �
         + B * (Φ.κ j * term S (Φ.F j) * ∑ el ∈ bads, if el ∈ Φ.F j then 1 else 0) := by
     intro j hj
     have κ0 := O.κ j hj
-    have tn := term_nn T (Φ.F j)
+    have tn := term_nn T.pos (Φ.F j)
     have nU : (0:ℝ) ≤ ∑ el ∈ bads, if el ∈ Φ.F j then 1 else 0 :=
       sum_nonneg fun _ _ => by split <;> norm_num
     have x1 := mul_nonneg A0 (mul_nonneg κ0 tn)
@@ -613,7 +633,7 @@ theorem core_free (G : Good5 S C e P r Xc) (Φ : CTest I) (O : Φ.Ok S) (σ : �
       have := mul_le_mul_of_nonneg_left one' (mul_nonneg B0 (mul_nonneg κ0 tn))
       linarith
     · by_cases i0 : term S (Φ.F j) = 0
-      · have : change S C (Φ.F j) Kc = fun _ => 0 := funext fun u => change_zero G _ Kc u i0
+      · have : change S C (Φ.F j) Kc = fun _ => 0 := funext fun u => change_zero G.step _ Kc u i0
         rw [this, ex_zero, abs_zero, mul_zero]
         linarith
       have o := hb j hj i0 fun el h q => bad ⟨el, q, h⟩

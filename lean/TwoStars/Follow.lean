@@ -64,7 +64,7 @@ theorem uses_num' (x : ℤ) (u : Fin C.size → Num S.env) :
     exact ⟨(j, 0), by simp [item, Env.val, h]⟩
 
 /-- the value of `V` after the piece, for an available number -/
-theorem V_new (G : Good5 S C e P r Xc) (x : ℤ) (fr : x ∈ S.avN) (u : Fin C.size → Num S.env) :
+theorem V_new (G : StepOk S C) (x : ℤ) (fr : x ∈ S.avN) (u : Fin C.size → Num S.env) :
     (S.after C u Kc).val ((false, x), true)
       = if Uses C u (false, x) then (if ∃ j ∈ Kc, (u j).1 = x then 1 else 0)
         else ((S.ρ - Kc.card : ℕ):ℝ) * S.π x / (1 - S.θ C.size (false, x)) := by
@@ -97,7 +97,7 @@ theorem V_new (G : Good5 S C e P r Xc) (x : ℤ) (fr : x ∈ S.avN) (u : Fin C.s
     ring
 
 /-- a factor of a number that is not available is `0` or `1`, and can only change if the number is used -/
-theorem V_gone (G : Good5 S C e P r Xc) (x : ℤ) (nf : x ∉ S.avN) (u : Fin C.size → Num S.env) :
+theorem V_gone (G : StepOk S C) (x : ℤ) (nf : x ∉ S.avN) (u : Fin C.size → Num S.env) :
     |dv S C ((false, x), true) Kc u| ≤ if Uses C u (false, x) then 1 else 0 := by
   have p0 : S.π x = 0 := by
     unfold State.π
@@ -142,7 +142,7 @@ theorem iota_gone (el : Elem) (nf : ¬ free S el) (u : Fin C.size → Num S.env)
 def fine (S : State) (Q : ℝ) (f : Elem × Bool) : Prop := (f.2 = true → f.1.1 = false) ∧ 0 ≤ S.val f ∧ S.val f ≤ Q
 
 /-- **any** factor changes little, and only by being used or by `θ` -/
-theorem dv_abs (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (f : Elem × Bool) (F : fine S Q f)
+theorem dv_abs (G : StepOk S C) (Q1 : 1 ≤ Q) (f : Elem × Bool) (F : fine S Q f)
     (kρ : Kc.card ≤ S.ρ) (u : Fin C.size → Num S.env) :
     |dv S C f Kc u| ≤ (1 + Q) * ((if Uses C u f.1 then 1 else 0) + 2 * τ S C) := by
   have T := G.time
@@ -233,7 +233,7 @@ theorem dv_mean (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (f : Elem × Bool) (F : 
     unfold free
     cases t
     exacts [o, o.1]
-  obtain ⟨th0, th1, th2⟩ := θ_le G (t, x) fr
+  obtain ⟨th0, th1, th2⟩ := θ_le G.step (t, x) fr
   have t0 : 0 ≤ τ S C := th0.trans th1
   have et : 0 ≤ e * τ S C := mul_nonneg e0 t0
   have Q0 : 0 ≤ Q := by linarith
@@ -245,10 +245,10 @@ theorem dv_mean (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (f : Elem × Bool) (F : 
       show (S.after C u Kc).ι (t, x) - S.ι (t, x) = _
       by_cases i0 : S.ι (t, x) = 0
       · have : (S.after C u Kc).ι (t, x) = 0 := by
-          have := change_zero G {(t, x)} Kc u (by simpa [term] using i0)
+          have := change_zero G.step {(t, x)} Kc u (by simpa [term] using i0)
           simpa [change, term, i0] using this
         rw [this, i0]; ring
-      rw [(ι_after G (t, x) u Kc i0).2]; ring
+      rw [(ι_after G.step (t, x) u Kc i0).2]; ring
     rw [eq, ex_mul_left, abs_mul, abs_of_nonneg v0']
     refine (mul_le_mul vQ' (δ_mean G (t, x) o fr) (abs_nonneg _) Q0).trans ?_
     have := mul_le_mul_of_nonneg_right Q1 w0
@@ -274,7 +274,7 @@ theorem dv_mean (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (f : Elem × Bool) (F : 
         cher u + ((R / (1 - t) - S.ρ * S.π x) + (- (R / (1 - t))) * (if Uses C u (false, x) then 1 else 0)) := by
       funext u
       unfold dv
-      rw [V_new G x xa, old, ← ht, ← hR]
+      rw [V_new G.step x xa, old, ← ht, ← hR]
       have c : (if ∃ j ∈ Kc, (u j).1 = x then (1:ℝ) else 0) = cher u := by
         simp only [hcher]
         refine if_congr (exists_congr fun j => and_congr_right' ?_) rfl rfl
@@ -344,7 +344,7 @@ noncomputable def big (Q : ℝ) : ℝ := (3 * Q + 2) ^ 8
 theorem big_nn (Q1 : 1 ≤ Q) : 0 ≤ big Q := by unfold big; positivity
 
 /-- the change of one term, to first order -/
-theorem tst_term (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (F : Finset (Elem × Bool)) (c8 : F.card ≤ 8)
+theorem tst_term (G : StepOk S C) (Q1 : 1 ≤ Q) (F : Finset (Elem × Bool)) (c8 : F.card ≤ 8)
     (fi : ∀ f ∈ F, fine S Q f) (kρ : Kc.card ≤ S.ρ) (u : Fin C.size → Num S.env) :
     |∏ f ∈ F, (S.after C u Kc).val f - ∏ f ∈ F, S.val f - ∑ f ∈ F, dv S C f Kc u * ∏ g ∈ F.erase f, S.val g|
       ≤ (∑ f ∈ F, ∑ g ∈ F.erase f, |dv S C f Kc u| * |dv S C g Kc u|) * big Q := by
@@ -387,14 +387,14 @@ theorem dv_two (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (f g : Elem × Bool) (F :
       ≤ (1+Q)^2 * ((if Uses C u f.1 ∧ Uses C u g.1 then 1 else 0) + 2 * τ S C * (if Uses C u f.1 then 1 else 0)
         + 2 * τ S C * (if Uses C u g.1 then 1 else 0) + 4 * τ S C ^ 2) := by
     intro u
-    have a := dv_abs G Q1 f F kρ u
-    have b' := dv_abs G Q1 g F' kρ u
+    have a := dv_abs G.step Q1 f F kρ u
+    have b' := dv_abs G.step Q1 g F' kρ u
     refine (mul_le_mul a b' (abs_nonneg _) (le_trans (abs_nonneg _) a)).trans (le_of_eq ?_)
     by_cases x : Uses C u f.1 <;> by_cases y : Uses C u g.1 <;> simp [x, y] <;> ring
   refine (ex_le (isLaw C T.pos _) bd).trans ?_
   rw [ex_mul_left, ex_add, ex_add, ex_add, ex_mul_left, ex_mul_left, ex_const (isLaw C T.pos _)]
   refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
-  have both := used_twice T f.1 g.1 ne
+  have both := used_twice T.floor f.1 g.1 ne
   have p1 := (pu_le T f.1).2
   have p2 := (pu_le T g.1).2
   have a1 := mul_le_mul_of_nonneg_left p1 (show 0 ≤ 2 * τ S C by linarith)
@@ -405,7 +405,7 @@ theorem dv_two (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (f g : Elem × Bool) (F :
   linarith
 
 /-- **6.1(d)** for a follower test -/
-theorem tst_step (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S Q) (σ : ℝ) (σ0 : 0 ≤ σ)
+theorem tst_step (G : StepOk S C) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S Q) (σ : ℝ) (σ0 : 0 ≤ σ)
     (hσ : ∀ el, Φ.at el ≤ σ) (kρ : Kc.card ≤ S.ρ) (u : Fin C.size → Num S.env) :
     |Φ.ev (S.after C u Kc) - Φ.ev S| ≤ big Q * (1 + Q) * (32 * C.size * σ + 16 * τ S C * Φ.W) := by
   have T := G.time
@@ -539,12 +539,12 @@ theorem pu_gone (G : Good5 S C e P r Xc) (x : ℤ) (nf : x ∉ S.avN) : pu S C (
     unfold pu Env.Pr
     simp only [this, if_false]
     rw [ex_zero]
-  refine (Pr_union T univ (fun (j : Fin C.size) u => u j = (⟨x, xX⟩ : Num S.env)) _ fun u h => ?_).trans ?_
+  refine (Pr_union T.floor univ (fun (j : Fin C.size) u => u j = (⟨x, xX⟩ : Num S.env)) _ fun u h => ?_).trans ?_
   · obtain ⟨j, _, q⟩ := (uses_num' x u).1 h
     exact ⟨j, mem_univ _, Subtype.ext q⟩
   refine le_of_eq (sum_eq_zero fun j _ => ?_)
   rw [Pr_node T]
-  exact not_on_S T j.1 j.2 x (if_neg nf) _ rfl
+  exact not_on_S T.floor j.1 j.2 x (if_neg nf) _ rfl
 
 /-- the mean change of a follower test under the free draw -/
 theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S Q) (σ : ℝ)
@@ -556,7 +556,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
   have T := G.time
   have e0 := T.e0
   have w0 := ω_nn G.toGood4
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   have t0 : 0 ≤ τ S C := by
     have n0 : 0 < S.n' := T.pos.n'
     have := G.s0
@@ -579,7 +579,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
   have crude : ∀ f, fine S Q f → |ex (S.env.Q C) C.size (dv S C f Kc)| ≤ γ := by
     intro f F
     have bd := ex_abs_le T (f := dv S C f Kc)
-      (g := fun u => (1+Q) * ((if Uses C u f.1 then 1 else 0) + 2 * τ S C)) fun u => dv_abs G Q1 f F kρ u
+      (g := fun u => (1+Q) * ((if Uses C u f.1 then 1 else 0) + 2 * τ S C)) fun u => dv_abs G.step Q1 f F kρ u
     refine bd.trans ?_
     rw [ex_mul_left, ex_add, ex_const (isLaw C T.pos _)]
     have := (pu_le T f.1).2
@@ -600,7 +600,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
         show (S.after C u Kc).ι el - S.ι el = 0
         have i0 : S.ι el = 0 := z
         have : (S.after C u Kc).ι el = 0 := by
-          have := change_zero G {el} Kc u (by simpa [term] using i0)
+          have := change_zero G.step {el} Kc u (by simpa [term] using i0)
           simpa [change, term, i0] using this
         rw [this, i0, sub_zero]
       rw [this, ex_zero, abs_zero]; exact α0
@@ -609,7 +609,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
       subst tf
       have nf : x ∉ S.avN := k
       have := (ex_abs_le T (f := dv S C ((false, x), true) Kc)
-        (g := fun u => if Uses C u (false, x) then 1 else 0) fun u => V_gone G x nf u)
+        (g := fun u => if Uses C u (false, x) then 1 else 0) fun u => V_gone G.step x nf u)
       have z := pu_gone G x nf
       unfold pu Env.Pr at z
       rw [z] at this
@@ -667,7 +667,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
       linarith
     have second : |ex (S.env.Q C) C.size R| ≤ big Q * (56 * (1+Q)^2 * ω2 S C P) := by
       have Rb : ∀ u, |R u| ≤ (∑ f ∈ Φ.F j, ∑ g ∈ (Φ.F j).erase f, |dv S C f Kc u| * |dv S C g Kc u|) * big Q :=
-        fun u => tst_term G Q1 (Φ.F j) c8 (O.fine j hj) kρ u
+        fun u => tst_term G.step Q1 (Φ.F j) c8 (O.fine j hj) kρ u
       refine (ex_abs_le T Rb).trans ?_
       have : (fun u => (∑ f ∈ Φ.F j, ∑ g ∈ (Φ.F j).erase f, |dv S C f Kc u| * |dv S C g Kc u|) * big Q)
           = fun u => big Q * ∑ f ∈ Φ.F j, ∑ g ∈ (Φ.F j).erase f, |dv S C f Kc u| * |dv S C g Kc u| := by

@@ -253,7 +253,7 @@ structure Good4 (S : State) (C : Piece) [Nonempty (Env.Num S.env)] (e P : ℝ) (
 noncomputable def ω (S : State) (C : Piece) (P : ℝ) : ℝ := 40 * S.env.mu P + 128 * (C.size:ℝ) ^ 2 * S.env.mu P ^ 2
 
 theorem ω_nn {Xc : Finset ℤ} (G : Good4 S C e P r Xc) : 0 ≤ ω S C P := by
-  have : 0 ≤ S.env.mu P := mu_nn G.time
+  have : 0 ≤ S.env.mu P := mu_nn G.time.floor
   unfold ω
   positivity
 
@@ -273,14 +273,14 @@ theorem π_le {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S
     div_le_div_of_nonneg_right ((mul_le_mul h1 (T.ιN x) i0 zero_le_one).trans_eq (one_mul _)) n0.le
   refine h2.trans ?_
   rw [mu_env]
-  exact small_le T.P1 n0 w0 (w_le (E := S.env) T)
+  exact small_le T.P1 n0 w0 (w_le (E := S.env) T.floor)
 
 /-- **a number** is used with probability `θ`, up to the errors -/
 theorem p_nodes {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S.avN) (J : Finset (Fin C.size)) :
     |S.env.Pr C (fun u => ∃ j ∈ J, u j = ⟨x, G.avN x hx⟩) - J.card * S.π x|
       ≤ 150 * e * (J.card * S.π x) + ω S C P := by
   have T := G.time
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   obtain ⟨π0, πm⟩ := π_le G x hx
   have xX : x ∈ X S.env.M := G.avN x hx
   set xx : Num S.env := ⟨x, xX⟩ with hxx
@@ -294,11 +294,11 @@ theorem p_nodes {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈
       have key : ∀ a b : Fin C.size, a.1 < b.1 → S.env.Pr C (fun u => u a = xx ∧ u b = xx)
           ≤ 4 * S.env.mu P ^ 2 := by
         intro a b ab
-        refine le_trans (Pr_mono T fun u h => ?_) (Pr_two T (a, 0) (b, 0) ab (false, x) (false, x))
+        refine le_trans (Pr_mono T.floor fun u h => ?_) (Pr_two T.floor (a, 0) (b, 0) ab (false, x) (false, x))
         exact ⟨by simp [item, Env.val, h.1, hxx], by simp [item, Env.val, h.2, hxx]⟩
       rcases lt_or_gt_of_ne (fun c => ne (Fin.ext c) : q.1.1 ≠ q.2.1) with c | c
       · exact key _ _ c
-      · exact le_trans (Pr_mono T fun u h => ⟨h.2, h.1⟩) (key q.2 q.1 c)
+      · exact le_trans (Pr_mono T.floor fun u h => ⟨h.2, h.1⟩) (key q.2 q.1 c)
     refine (sum_le_card_nsmul _ _ _ each).trans ?_
     rw [nsmul_eq_mul]
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
@@ -314,7 +314,7 @@ theorem p_nodes {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈
       split
       · next h => exact List.length_pos_iff.2 h
       · exact Nat.zero_le _
-    exact this.trans ((Fin.sum_univ_eq_sum_range (fun j => (C.tch j).length) C.size).trans_le (sum_tch T))
+    exact this.trans ((Fin.sum_univ_eq_sum_range (fun j => (C.tch j).length) C.size).trans_le (sum_tch T.floor))
   have each : ∀ j : Fin C.size, |S.env.Pr C (fun u => u j = xx) - S.π x|
       ≤ 150 * e * S.π x + if j ∈ bad then 2 * S.env.mu P else 0 := by
     intro j
@@ -332,7 +332,7 @@ theorem p_nodes {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈
       rw [if_pos this]
       have l1 : S.env.law C j.1 xx ≤ S.env.mu P := by
         have := ex_one (isLaw C T.pos (j.1+1)) (Nat.lt_succ_self _) m0
-          (spread T j.1 j.2) (fun _ => {xx}) (t := 1) (fun _ => (card_singleton _).le)
+          (spread T.floor j.1 j.2) (fun _ => {xx}) (t := 1) (fun _ => (card_singleton _).le)
         rw [Nat.cast_one, one_mul] at this
         refine le_trans (le_of_eq ?_) this
         unfold law
@@ -398,7 +398,7 @@ theorem p_len {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (l : ℤ) (hl : l ∈ S
     |S.env.Pr C (fun u => Uses C u (true, l)) - C.size / (S.n' * S.s)|
       ≤ 200 * e * (C.size / (S.n' * S.s)) + ω S C P := by
   have T := G.time
-  have m0 : 0 ≤ S.env.mu P := mu_nn T
+  have m0 : 0 ≤ S.env.mu P := mu_nn T.floor
   have n0 : 0 < S.n' := T.pos.n'
   have s0 := G.s0
   obtain ⟨l0, lM⟩ := G.avL l hl
@@ -424,7 +424,7 @@ theorem p_len {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (l : ℤ) (hl : l ∈ S
       exact div_le_div_of_nonneg_right ((mul_le_mul i1 b1 bpos.le P0).trans_eq (mul_one _)) n0.le
     refine this.trans ?_
     rw [mu_env]
-    exact small_le T.P1 n0 w0 (w_le (E := S.env) T)
+    exact small_le T.P1 n0 w0 (w_le (E := S.env) T.floor)
   set items : Finset (Fin C.size × Fin 4) := univ with hitems
   have iff : ∀ u : Fin C.size → Num S.env, Uses C u (true, l) ↔ ∃ i ∈ items, item C u i = some (true, l) := by
     intro u
@@ -563,7 +563,7 @@ theorem p_len {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (l : ℤ) (hl : l ∈ S
       -- at most two touched nodes, two edges to `S` in all
       have lens2 : ∑ j ∈ univ.filter (fun j : Fin C.size => C.tch j.1 ≠ []), (C.tch j.1).length ≤ 2 :=
         (sum_le_sum_of_subset (filter_subset _ _)).trans
-          ((Fin.sum_univ_eq_sum_range (fun j => (C.tch j).length) C.size).trans_le (sum_tch T))
+          ((Fin.sum_univ_eq_sum_range (fun j => (C.tch j).length) C.size).trans_le (sum_tch T.floor))
       have below : ∑ j ∈ univ.filter (fun j : Fin C.size => C.tch j.1 ≠ []), (if j.1 = 0 then 0 else 1) ≤ 1 := by
         rw [sum_ite, sum_const_zero, zero_add, sum_const, smul_eq_mul, mul_one]
         refine card_le_one.2 fun a ha c hc => Fin.ext ?_
@@ -577,7 +577,7 @@ theorem p_len {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (l : ℤ) (hl : l ∈ S
       rw [sum_add_distrib]
       omega
     have each : ∀ i ∈ other, S.env.Pr C (fun u => item C u i = some (true, l)) ≤ 2 * S.env.mu P :=
-      fun i _ => Pr_item T i _
+      fun i _ => Pr_item T.floor i _
     refine (sum_le_card_nsmul _ _ _ each).trans ?_
     rw [nsmul_eq_mul]
     have : (other.card:ℝ) ≤ 3 := by exact_mod_cast oc
@@ -639,7 +639,7 @@ theorem p_len {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (l : ℤ) (hl : l ∈ S
     linarith
   have pairs : ∑ q ∈ items.offDiag, S.env.Pr C (fun u => item C u q.1 = some (true, l) ∧ item C u q.2 = some (true, l))
       ≤ 64 * (C.size:ℝ) ^ 2 * S.env.mu P ^ 2 + 24 * S.env.mu P :=
-    pair_sum T _ (true, l) (true, l) (fun q hq => Or.inl (mem_offDiag.1 hq).2.2)
+    pair_sum T.floor _ (true, l) (true, l) (fun q hq => Or.inl (mem_offDiag.1 hq).2.2)
   have e2 : (C.size:ℝ) / (S.n' * S.s) = C.size * t := by rw [ht]; ring
   rw [e2]
   obtain ⟨g1, g2⟩ := abs_le.1 gsum
