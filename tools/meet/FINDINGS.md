@@ -650,3 +650,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 640 | 31 Dec (UTC) | Below ½: star mend in the page (c99da3c5, the helm) confirmed by reader B, small additions and a star test (6f88f499); check rerun by deputy. | deputy |
 | 641 | 31 Dec (UTC) | Second referee on one strip per hub ([`strip_C.md`](referee/strip_C.md)): **holds**, wording repair only (section 2: lowest common ancestors); the linking-hub step holds. Sent to reader B. **n − C·n^(8/9)·ln n and c = 1/91 now have the reads; status the helm's.** | deputy |
 | 642 | 31 Dec (UTC) | One strip per hub: wording repair applied (6c2a9a0f). Clean page complete for the helm's status. | deputy |
+| 643 | 31 Dec (UTC) | **Unrefereed, computer-assisted:** [`FIVE_SEVENTHS.md`](../../src/blurred/FIVE_SEVENTHS.md) (94f7dee): every tree on n ≥ 4 nodes gets ⌈3n/4⌉ different lengths (best found in print 5n/7). Referee A launched; reader B to follow. | deputy |
