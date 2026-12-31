@@ -5,6 +5,7 @@ A  powers, this page (75, 8): smallest slack 3a, violated: []
 B  even row, all (r,w) tried: ve>=0, bounds hold, total speed constant to 2.5e-11
 C  order: largest partial sum 1.45 (bound 3); signs: 7.00 (bound 10); 12 random families each
 D  counting lemma: error <= 1 + open + |slots-tags|, 4000 random trees, orders and ends: no failure
+F  no step after U: 6 stars to 2,501 nodes, error 0; 200 random trees, laws agree to 3e-10, largest error 1.51 sqrt n
 E  N=60 same  n=1204 steps=484 boxes=120 rounds=5 | sum z-n 3e-12, min(p,q) 0.000, l/c 0.047..0.178 (theta 0.04), |rho| 0.000, |D| 6.2 | slot law - tag law 8e-13 of 633 contacts | row pieces off even 3.9 | error of the tree 14, sqrt n 35
 E  N=60 same  n=1219 steps=493 boxes=112 rounds=5 | sum z-n 2e-12, min(p,q) 0.000, l/c 0.043..0.110 (theta 0.04), |rho| 0.000, |D| 8.2 | slot law - tag law 6e-13 of 634 contacts | row pieces off even 3.4 | error of the tree 18, sqrt n 35
 E  N=60 mixed n=3111 steps=690 boxes=240 rounds=7 | sum z-n 3e-12, min(p,q) 0.000, l/c 0.200..0.291 (theta 0.12), |rho| 0.049, |D| 24.2 | slot law - tag law 9e-13 of 878 contacts | row pieces off even 9.3 | error of the tree 26, sqrt n 56

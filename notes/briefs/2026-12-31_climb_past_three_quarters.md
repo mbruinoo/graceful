@@ -1,0 +1,6 @@
+# Brief: climb past 3/4 (31 Dec 2026)
+**Model:** Sonnet, the session that wrote `FIVE_SEVENTHS.md` (it knows the case split; the route is known). Four hours. **Serves:** different lengths for every tree at every size, a statement no "large enough" claim contains.
+**Prior-work hits:** section 8 of [`FIVE_SEVENTHS.md`](../../src/blurred/FIVE_SEVENTHS.md); Rosa and Širáň's Theorem 10: one colour low cannot pass about 5/6.
+**Part 1, its own lead:** "good" = both sides at least g nodes and neither side on a finite list of bad trees. Which ratio does each g give (5, 6, 8, 9, 12)? Let a program find the bad trees and the families that remain at one node; aim for 4/5 or the limit of the method near 5/6, with an additive constant if that makes the statement clean (for example 5n/6 − C).
+**Part 2, past 5/6:** the gluing needs one part numbered with one colour low; the other part may be any numbering. Which numberings of a big tree can still be nested or carry a nested one: a gap with every arc above it is what the outer part needs. Look for a third gluing (sum of lengths kept distinct) that lets both parts be mixed. Say what blocks it if nothing works.
+**Ends:** a better ratio for every tree with a finite checked list, or the exact family that stops each g. New file `src/blurred/CLIMB.md`; leave `FIVE_SEVENTHS.md` as it is while it is being refereed.

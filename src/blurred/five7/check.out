@@ -1,0 +1,19 @@
+construction of section 3: k <= 60, s <= 120, bounds hold
+the two inequalities on Rosa-Siran's formulas hold
+all trees on 4 nodes: 2 trees, all reach ceil(3n/4)
+all trees on 5 nodes: 3 trees, all reach ceil(3n/4)
+all trees on 6 nodes: 6 trees, all reach ceil(3n/4)
+all trees on 7 nodes but the 7-node tree: 10 trees, all reach ceil(3n/4)
+all trees on 8 nodes: 23 trees, all reach ceil(3n/4)
+all trees on 9 nodes: 47 trees, all reach ceil(3n/4)
+all trees on 10 nodes: 106 trees, all reach ceil(3n/4)
+all trees on 11 nodes: 235 trees, all reach ceil(3n/4)
+all trees on 12 nodes: 551 trees, all reach ceil(3n/4)
+all trees on 13 nodes: 1301 trees, all reach ceil(3n/4)
+all trees on 14 nodes: 3159 trees, all reach ceil(3n/4)
+end trees not settled by Rosa-Siran's formulas: 349 largest nodes 59
+end trees: 349 trees, all reach ceil(3n/4)
+2 and 4 copies alone, centre numbered 0: 2 trees, all reach ceil(3n/4)
+centre trees not settled by the formulas: 363 largest nodes 83 largest k,q+r,s 8 18 14
+centre trees, centre numbered 0: 363 trees, all reach ceil(3n/4)
+ALL CHECKS PASSED

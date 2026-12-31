@@ -1,0 +1,8 @@
+N=61 Delta=28 r=29 points=15921 triples=148596 regular, every pair in at most one triple; eps=0.10
+P(v matched by F) - deg(v)/Delta: mean -0.408, worst -0.654, promised at least -C*eta with (P/Delta)^(1/3)=0.329, eps=0.100
+Delta*P(a given triple is matched): mean 0.350, largest 0.542 (sampling error about 0.073); promised at most 1+C*eta.
+share alive at the end 0.168
+N=131 Delta=64 r=65 points=76635 triples=1634880 regular, every pair in at most one triple; eps=0.05
+P(v matched by F) - deg(v)/Delta: mean -0.348, worst -0.566, promised at least -C*eta with (P/Delta)^(1/3)=0.250, eps=0.050
+Delta*P(a given triple is matched): mean 0.443, largest 1.641 (sampling error about 0.331); promised at most 1+C*eta.
+share alive at the end 0.097
