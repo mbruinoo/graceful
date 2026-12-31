@@ -1,12 +1,12 @@
-# Every tree: all but C·n^(9/10)·ln⁵n of the lengths, and all lengths different with n + C·n^(1−c) numbers (reader B, 31 Dec 2026)
+# Every tree: all but C·n^(9/10)·ln n of the lengths, and all lengths different with n + C·n^(1−c) numbers (reader B, 31 Dec 2026)
 
-**Theorem 1.** Every tree on n nodes can be numbered 0, …, n−1 so that at least n − C n^(9/10) L⁵ of its edge lengths are different (L = ln n).
+**Theorem 1.** Every tree on n nodes can be numbered 0, …, n−1 so that at least n − C n^(9/10) L of its edge lengths are different (L = ln n).
 With at most n^(1/9) edges at every node: at least n − C n^(8/9) L^(1/4).
 
 **Theorem 2.** Every tree on n nodes can be given different numbers from 0, …, n + C n^(1−c) so that all its edge lengths are different, with **c = 1/130**.
 The same proof with other sizes gives **c = 1/101**, and every c < 1/100 (§7).
 
-C is an absolute constant that may change from line to line. The proof is by hand and cites one theorem, the matching theorem of Molloy and Reed. The method is the random "nibble" of that literature.
+C is an absolute constant that may change from line to line. The proof is by hand and **cites no theorem beyond Bernstein's and Freedman's inequalities**: the matching theorem of Molloy and Reed, cited in DISTINCT.md, is replaced by a lemma proved here in one page (§3), with the same exponent and one logarithm in place of five. The method is the random "nibble" of that literature (Rödl; Frankl, Rödl; Pippenger; Kahn; Molloy, Reed).
 
 **Reader B's verdict: passed, with one small repair.** The argument of [`DISTINCT.md`](../../src/blurred/DISTINCT.md) is correct; its zone for the hubs is too short when there are very few hubs, and one added term mends it (§1).
 No status is set here.
@@ -30,7 +30,7 @@ following [Younso's preprint](https://hexagonmath.org/2612.01789v4). If that is 
 | Γ = 1, overload not passed on | Correct: the load claim for round j uses left-overs of earlier rounds only |
 | The reserve, supply and demand | Correct, also for the two lengths at a node with a tail and for a parent that is a high hub |
 | Arithmetic of both tables | Correct; every inequality re-checked with exact fractions |
-| Molloy–Reed as used | Correct. The original was **not opened** (paywalled). Two texts state it in full and both cover the use made here (§3) |
+| Molloy–Reed as used | Correct as quoted: [Gould, Kelly](https://arxiv.org/abs/2511.11375) Theorem 1.9 states it in full, and the [survey of Kang and others](https://arxiv.org/abs/2106.13733) after Theorem 2.9. The original was **not opened** (paywalled). **No longer needed:** §3 proves what is used |
 | Exponents | They cannot be tested by a program: the estimates begin to speak only far beyond any size that can be run |
 
 ## 2. Set-up
@@ -73,17 +73,40 @@ Fix a round j ≠ H; write q, X, D for q_j, X_j, D_j, also for the indicators; �
 *Proof.* In (F3) |x−y| = |x−y′| for at most one x, and by (★) only boundedly many further x have two linked classes. For every other x the three classes are independent, so the term has mean 0 and variance at most q³. (Terms with a length below Z_H are left out here and below.) A coin belongs to one number or one length. As x ↦ |x−y| is one-to-one on b and π is one-to-one, each coin enters at most three terms.
 Bernstein gives the bound, the exceptional x add O(1), and there are polynomially many choices. (F4) is the same with y+εd = y′+ε′d for at most one d. (F1), (F2) are the same with variances at most Bq² and Bq. ∎
 
-**Matching theorem (Classical: Molloy, Reed 2000).** *For each r there are constants such that the edges of an r-uniform hypergraph with at most Δ edges at a point, Δ large, and at most P at a pair of points can be coloured with Δ(1 + C(P/Δ)^(1/r) ln⁵Δ) colours, edges of one colour being disjoint.*
-Stated in full as Theorem 1.9 of [Gould, Kelly](https://arxiv.org/abs/2511.11375) ("[65, Theorem 2]", r = k+1, for list colourings), and with ln⁴(Δ/P) in the [survey of Kang and others](https://arxiv.org/abs/2106.13733), after Theorem 2.9. Used with r = 3.
+**Matching lemma.** *Let F be a set of triples on a point set of size at most n^C (three points each), with at most Δ ≤ n^C triples at a point and at most P ≥ 1 at a pair of points. Put η = (P/Δ)^(1/3)·L. For any set A of points there are disjoint triples in F that cover all but at most*
+Σ_{v∈A}(1 − deg(v)/Δ) + Cη|A| *points of A.*
+
+*Proof.* We may assume η ≤ 1/C.
+
+*Making it regular.* Let r be an odd number with Δ < r ≤ Δ+2. Take 3r copies of F. For each point v, the 3r copies of v, named (i, z) with i ∈ {1,2,3}, z ∈ Z_r, get the new triples {(1,z), (2,z+t), (3,z+2t)}, t = 1, …, Δ−deg(v). Two points determine t and z (r is odd), so new pairs lie in at most one triple. Now every point is in exactly Δ triples, a pair still in at most P.
+
+*Bites.* Put ε = η, p₀ = 1. Before bite i there is a set of living points; the living triples are those with three living points. Let D_i = p_i²Δ, and suppose every living point is in D_i(1±δ_i) living triples, with fixed numbers δ_i ≤ 1/10, δ₀ = 0. Select each living triple with probability ε/D_i, independently. Selected triples that meet no other selected triple join the matching.
+Every point of a selected triple dies. A living point escapes this with probability (1−ε/D_i)^deg, between s_i := 1−ε(1+δ_i) and 1−ε(1−δ_i)+ε². Let it also die by a coin of its own, so that **each living point survives with probability exactly s_i**. Put p_{i+1} = s_i p_i. Stop at the first p_T ≤ A₀(P/Δ)^(1/3), A₀ a large constant. As 1−2ε ≤ s_i ≤ 1−ε, also p_T ≥ (P/Δ)^(1/3) and εT ≤ ln(1/p_T) ≤ CL.
+
+*Degrees.* Fix a living v, and let Z be the number of living triples {v,a,b} such that a and b are not in a selected triple avoiding v and pass their coins. If v survives, no selected triple holds v, so Z is its new degree. The triples that hold both v and a, or both a and b, number at most P, so for one triple the probability is s_i²(1±CεP/D_i), and the mean of Z is s_i²D_i(1±δ_i)(1±CεP/D_i).
+Z depends on independent choices: one selected triple f changes Z by at most c_f ≤ 3P, and Σc_f ≤ CD_i² (count v's triples, their points, the triples there), so Σ(ε/D_i)c_f² ≤ CPεD_i; the coins, of probability at most Cε, give at most the same. Freedman's inequality for the choices revealed one by one gives |Z − mean| ≤ C(√(PεD_iL) + PL) whp. By the stopping rule εD_i ≥ PL, so both errors, relative to D_i, are at most C√(εPL/D_i), and we may take
+δ_{i+1} = δ_i + C√(εPL/Δ)/p_i. **The errors only add up; they are not multiplied from bite to bite,** because the coins make the survival exact. As the p_i fall geometrically, Σ_{l≤i} 1/p_l ≤ C/(εp_i), so
+
+  δ_i ≤ C√(PL/(εΔ))/p_i ≤ C(P/Δ)^(1/3)/p_i ≤ C/A₀ ≤ 1/10.
+
+*A point is seldom missed.* A point lives before bite i with probability at most p_i. In bite i it dies without being matched only by its coin, probability at most Cε(ε+δ_i), or because it is in a selected triple that meets another one, probability at most Cε². So the probability that a point is not matched is at most
+
+  p_T + Σ_i p_i·Cε(ε+δ_i) + n^(−9) ≤ p_T + Cε + C·εT·(P/Δ)^(1/3) + n^(−9) ≤ Cη.
+
+*No triple is favoured.* Three points of a living triple all survive bite i with probability at most s_i³(1+CεP/D_i). As ΣεP/D_i ≤ CP/D_T ≤ C(P/Δ)^(1/3), a given triple lives before bite i with probability at most p_i³(1+Cη), and it is matched with probability at most Σ_i (ε/D_i)p_i³(1+Cη) = (1+Cη)/Δ · Σεp_i ≤ (1+Cη)/Δ, because εp_i ≤ p_i − p_{i+1}.
+
+*End.* In one fixed copy of F, a point v ∈ A is matched by a triple of F with probability at least 1 − Cη − (Δ−deg(v))(1+Cη)/Δ. Add over A and take an outcome at least as good as the mean. ∎
+
+This is weaker than Molloy and Reed's theorem (one matching, not a colouring), and enough here.
 
 **Round lemma.** Assume (F1)–(F4). Let 𝒞 be a set of nodes of round j whose parents are numbered, outside E if j ≥ 1. Given all this, give each c ∈ 𝒞 independently a block b(c): uniform in the window of its parent's block (j ≥ 1), uniform in all blocks (j = 0). Let 1 ≤ Γ ≤ 2, and suppose that whp
 
 * each block is chosen by at most ΓqB nodes c; each block holds parents of at most ΓqB/(1+1/w) nodes c (j ≥ 1), or |𝒞| ≤ ΓqM (j = 0);
 * at most κ nodes c have the same parent and the same b(c).
 
-*Then whp all but C((Γ−1)+λ)qM nodes c ∈ 𝒞 get different numbers in X∩b(c) with different lengths in D,* where λ = (κ/𝒟)^(1/3)L⁵ + (L/(q³B))^(1/4) + √(L/(qB)) + Z_H/B.
+*Then whp all but C((Γ−1)+λ)qM nodes c ∈ 𝒞 get different numbers in X∩b(c) with different lengths in D,* where λ = (κ/𝒟)^(1/3)L + (L/(q³B))^(1/4) + √(L/(qB)) + Z_H/B.
 
-*Proof.* If λ > 1/C there is nothing to prove, as |𝒞| ≤ 2qM. So 𝒟 ≥ CκL^15 and q³B ≥ CL. Take the triples (c, x, d) with x ∈ X∩b(c), d ∈ D, x = y(c)+ε(c)d.
+*Proof.* If λ > 1/C there is nothing to prove, as |𝒞| ≤ 2qM. So 𝒟 ≥ CκL³ and q³B ≥ CL. Take the triples (c, x, d) with x ∈ X∩b(c), d ∈ D, x = y(c)+ε(c)d.
 
 *At a child.* By (F1), 𝒟(1±Cλ) triples; note L/𝒟 ≤ L/(q³B).
 
@@ -106,8 +129,8 @@ For d ∈ D, deg(d) = Σ X(y(c)+ε(c)d) over the c counted in R(d). Then
 Indeed the d counted for one c form an interval of B lengths. Two nodes c, c′ with the same parent have the same interval (if b(c) = b(c′)) or disjoint ones; this gives the first term. Otherwise, if the intervals meet, c′ is counted at an end of c's interval, so there are at most 2 max R ≤ CqB such c′, and (F4) applies to the common part.
 As |𝒞| ≤ 2qM and |D| ≤ CqM, Cauchy–Schwarz bounds the total of (deg(d) − Γ𝒟(1+Cλ))₊ by C·qM·√(κ𝒟+qBV) ≤ Cλ·qM𝒟, as before.
 
-*Matching.* Remove at most Cλ·qM𝒟 triples so that every point is in at most Δ = Γ𝒟(1+Cλ). Two points lie together in at most 2κ triples: (c,x) and (c,d) determine the third point; for (x,d) there are two possible y and at most κ children each. The theorem gives at most Γ𝒟(1+Cλ) colours. The largest colour class has at least
-[|𝒞|𝒟(1−Cλ) − CλqM𝒟] / [Γ𝒟(1+Cλ)] ≥ |𝒞| − C((Γ−1)+λ)qM triples, which are the served nodes. ∎
+*Matching.* Remove at most Cλ·qM𝒟 triples so that every point is in at most Δ = Γ𝒟(1+Cλ). Two points lie together in at most 2κ triples: (c,x) and (c,d) determine the third point; for (x,d) there are two possible y and at most κ children each. Apply the matching lemma with A = 𝒞 and P = 2κ. The degrees of the c add up to at least |𝒞|𝒟(1−Cλ) − CλqM𝒟, so at most
+|𝒞| − [|𝒞|𝒟(1−Cλ) − CλqM𝒟]/Δ + Cλ|𝒞| ≤ C((Γ−1)+λ)qM nodes c are not covered. The others are the served nodes. ∎
 
 **Left over in round H.** Let the tops choose uniform independent blocks. Hub s has k_s/m tops in block b in the mean, and at least q_H((B/g)k_s/k − 1)(g − Z_H) places. Bernstein for each s, b, then Cauchy–Schwarz over the m|H| pairs: if q_H ≥ k/M, whp at most
 
@@ -135,13 +158,13 @@ and |Res∩b| ≥ ρB/2 is more if C₁ is large. So every node is in the block 
 | in or above pieces put aside | C((\|S\|+mg+h)/n + ρ) | n^(−1/10) |
 | parent in E | Cw/m | n^(−1/10) |
 | Σq_j(Γ−1) | C(1/w + Σq_jη_j) | n^(−1/10) |
-| matching, j ≥ 1 (κ ≤ h) | (h/B)^(1/3) Σq_j^(1/3) L⁵ ≤ h B^(−1/3) L⁵ | n^(−1/6) L⁵ |
-| matching, j = 0 (κ ≤ C(k*/m + L)) | (κ/B)^(1/3)L⁵ | **n^(−1/10) L⁵** |
+| matching, j ≥ 1 (κ ≤ h) | (h/B)^(1/3) Σq_j^(1/3) L ≤ h B^(−1/3) L | n^(−1/6) L |
+| matching, j = 0 (κ ≤ C(k*/m + L)) | (κ/B)^(1/3)L | **n^(−1/10) L** |
 | fourth root | (L/B)^(1/4) Σq_j^(1/4) ≤ h^(3/4)(L/B)^(1/4) | n^(−1/8) L^(1/4) |
 | rest of λ | h√(L/B) + \|H\|/B | smaller |
 | round H, by (1) | \|H\|/g + m\|H\|g/n + √(m\|H\|L/n) + m\|H\|L/n | n^(−1/10) |
 
-**At most Δ ≤ n^(1/9) edges at a node.** Take h = n^(1/9), m = n^(2/9), and k* > Δ, so H is empty, Z_H = 0, g = 1, κ ≤ Δ. The lines 1–4 give n^(−1/9), the matching (Δ/B)^(1/3)h^(2/3)L⁵ ≤ n^(−4/27)L⁵, the fourth root n^(−1/9)L^(1/4). ∎
+**At most Δ ≤ n^(1/9) edges at a node.** Take h = n^(1/9), m = n^(2/9), and k* > Δ, so H is empty, Z_H = 0, g = 1, κ ≤ Δ. The lines 1–4 give n^(−1/9), the matching (Δ/B)^(1/3)h^(2/3)L ≤ n^(−4/27)L, the fourth root n^(−1/9)L^(1/4). ∎
 
 ## 5. Theorem 2: sizes, hubs, one round
 
@@ -227,7 +250,8 @@ Nothing the proof rests on. [`distinct_B.py`](check_distinct_B/distinct_B.py) ([
 * the hubs on 1,200 trees: never two hubs below a piece, never two high hubs just below a low one; without the closure 361 of the trees have two hubs below a piece;
 * π and (★) on 200 strip patterns, and the count K+1 in 8,050 cases, attained in 3,128;
 * the size of (F3) over 4.5 million pairs for one dealing (B = 6,000, q = 0.12): at most 1.76·√(q³B ln B). Parents picked *against* the dealing raise the excess at the numbers from 0.040 to 0.141 of all triples; the lemma allows 1.27 at this size, so this shows the direction of the effect and tests no constant;
-* both tables of exponents, and §7, with exact fractions.
+* both tables of exponents, and §7, with exact fractions;
+* the bites of the matching lemma, in [`nibble_B.py`](check_distinct_B/nibble_B.py) ([output](check_distinct_B/nibble_B.out)), on 4,001 points a class: 64, 50 and 36 % of the points stay unmatched for Δ = 50, 200, 800. It falls with Δ as it should; three small sizes do not test the exponent 1/3.
 
 ## Words
 
