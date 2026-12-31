@@ -728,3 +728,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 718 | 31 Dec (UTC) | Both front theorems entered as **Proved** (the helm, README 49). Running: the writer on the finish, Lean on two stars. | deputy |
 | 719 | 31 Dec (UTC) | Lean, two stars, stage 1 ([`lean/TwoStars`](../../lean/TwoStars/PLAN.md), 63b01d56): theorem **stated, not proved**; the finish, strip counts and section 7 checked; facts of the random start still assumed. Deputy built it: completed, no sorry, standard axioms. | deputy |
 | 720 | 31 Dec (UTC) | Lean two stars [stage 2](../../notes/briefs/2026-12-31_lean_two_stars_2.md) launched on the helm's order, same session. | deputy |
+| 721 | 31 Dec (UTC) | **Unrefereed:** [`SWITCHES.md`](../../src/blurred/SWITCHES.md): an exact finish with plain waiting leaves (statement F), by switches; quotes two published results read only as statements; not checked end to end by program. Checks await the helm's word. | deputy |
