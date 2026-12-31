@@ -1,0 +1,4 @@
+N=L=  60 even   n=   6478 sqrt n=  80 | resid 8e-11 used 7e-10 minpq 0.00 zmax/R 2.79 ellmin +0.126 |k(nu)| 0.4236 |k(m)| 0.4236 |D| 39 | law gap 2.3e-09 | error: row 24, solo 24, at hub 13
+N=L=  60 sorted n=   6478 sqrt n=  80 | resid 3e-02 used 1e-12 minpq 0.00 zmax/R 4.99 ellmin +0.153 |k(nu)| 0.7758 |k(m)| 0.7758 |D| 198 | law gap 1.9e-02 | error: row 12, solo 23, at hub 14
+N=L= 100 even   n=  17905 sqrt n= 134 | resid 7e-11 used 4e-09 minpq 0.00 zmax/R 1.58 ellmin +0.129 |k(nu)| 0.2524 |k(m)| 0.2524 |D| 125 | law gap 2.1e-08 | error: row 15, solo 52, at hub 22
+N=L= 100 sorted n=  17905 sqrt n= 134 | resid 1e+00 used 7e-12 minpq 0.00 zmax/R 6.92 ellmin +0.018 |k(nu)| 0.5907 |k(m)| 0.5907 |D| 302 | law gap 2.5e-01 | error: row 16, solo 41, at hub 21
