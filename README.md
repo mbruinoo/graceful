@@ -7301,6 +7301,10 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 **A family with an error that does not grow, whatever the degrees (Proved; 31 Dec 2026).** A root, any number of nodes joined to it, and at each of these any number (at least one) of branches of exactly g ≥ 2 nodes, of any shape: the k-th shortest edge can be given length within g + 4 of k. [Proof](notes/proofs/hubs_B_31dec.md) (reader B), first writer [`BELOW_SQRT.md`](src/blurred/BELOW_SQRT.md) with g + 8, [referee A](tools/meet/referee/hubs_A.md). Method: the nodes at the root are numbered against the order of filling, and each branch chooses the end that keeps two counts in step.
 
+**Every tree, a better constant (Proved; 31 Dec 2026).** For every tree on n ≥ 3 nodes the k-th shortest edge can be put within **(5/4)·√(2n) + 3n^(1/3) + 8n^(1/6) + 20** of k; the first term is less than 1.77√n. Better than 4√n from n = 1,233 on; 2,168 against 4,000 at a million nodes. The cut nodes get numbers at both ends, and the small pieces run alongside the big ones. [Proof](notes/proofs/tighter_B_31dec.md) by hand (reader B; `sh notes/proofs/check_tighter_B/run.sh`, under a minute); first writer: [`TIGHTER_CONSTANT.md`](src/blurred/TIGHTER_CONSTANT.md); [referee A](tools/meet/referee/tighter_A.md).
+
+![a tree of 15 nodes cut into five pieces and its linear diagram, error 1](figures/tighter_B.png)
+
 **Every tree, below √n (Proved; 31 Dec 2026).** There is a constant K so that every tree on n nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(1/2 − 1/320) of k**. Nothing is assumed about the tree. The gain is tiny and K is not computed, so this is about growth; at sizes one can draw, 4√n above is the better statement.
 
 ![a low and a high node that share a stretch of numbers, the row of pieces, measured errors](figures/below_half.png)
