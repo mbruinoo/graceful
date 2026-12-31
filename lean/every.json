@@ -1,0 +1,6 @@
+{
+  "challenge_module": "EveryChallenge",
+  "solution_module": "Nearly.Every",
+  "theorem_names": ["Nearly.every_tree"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -123,3 +123,31 @@ when w is lowered by one in the claim. One run, by the writer.
 **How it goes.** Count one colour up from 0 and the other down from n−1, along the order (`Order.lean`). The order is
 depth-first with the largest branch last (`Dfs.lean`): every time an edge is left waiting along the path from the root,
 the branch being walked has at most half the nodes of the one above it.
+
+## Every tree: the k-th shortest edge within 4√n of k
+
+**Checked by Lean: every tree on n nodes can be numbered 0, …, n−1 so that, for every k, the k-th shortest edge has
+length within 4√n of k.** No condition on the tree. This is the theorem of
+[`every_tree_B`](../notes/proofs/every_tree_B_31dec.md), sections 1 to 3. A graceful labelling is the case of error 0,
+so this is **not** graceful; and for n ≤ 17 the statement is empty of content (4√n is then about n−1 or more).
+
+**Reading the Lean statement** (`Nearly.every_tree`). There are a whole number E with E² ≤ 16n and a numbering f such
+that, for every k from 1 to n−1, at most k−1 edges have length below k−E (written `len f d + E < k`) and at least k edges
+have length at most k+E.
+
+No `sorry`, no `native_decide`, no computation by program; axioms `propext`, `Classical.choice`, `Quot.sound`.
+`lake build Nearly`. The claim alone, from Mathlib's definitions, is in [`EveryChallenge.lean`](EveryChallenge.lean):
+`lake comparator --config every.json --inadvisably-no-sandbox` **accepts** it (by the writer, 31 Dec 2026, default
+kernel, without the sandbox), and fails when 16 is changed to 15 in the claim. That failure only shows the two
+statements are compared; it does not show 16 is best. One run, by the writer.
+
+| file | what is in it |
+|---|---|
+| [`EveryCut.lean`](Nearly/EveryCut.lean) | at most n/(h+1) cut nodes leave pieces of at most h nodes; the greedy order of the pieces |
+| [`EveryCount.lean`](Nearly/EveryCount.lean) | numbering from both ends |
+| [`EveryFill.lean`](Nearly/EveryFill.lean) | which colour goes left, pair by pair, and the three counts of edges |
+| [`Every.lean`](Nearly/Every.lean) | h = the least with 5h² ≥ 2n, the constant, and n ≤ 17 |
+
+No gap was found in the written proof. Not formalised: the running time, and the two consequences listed there
+(even filling; one node with many branches).
+

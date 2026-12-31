@@ -62,7 +62,10 @@ name = "CordialChallenge"
 # The k-th shortest edge of a tree of bounded degree has length k + O(log n).
 [[lean_lib]]
 name = "Nearly"
-roots = ["Nearly.Order", "Nearly.Dfs"]
+roots = ["Nearly.Order", "Nearly.Dfs", "Nearly.EveryCount", "Nearly.EveryFill", "Nearly.EveryCut", "Nearly.Every"]
 
 [[lean_lib]]
 name = "NearlyChallenge"
+
+[[lean_lib]]
+name = "EveryChallenge"
