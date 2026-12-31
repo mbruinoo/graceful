@@ -230,8 +230,8 @@ All n−1 lengths are different, and so are all numbers. ∎
 
 ## 7. My own lead: c = 1/101
 
-The constraints on the exponents are linear, so the best c for this scheme comes from a linear program. With w free (not √m) its supremum is **1/100**, and it is not reached. The sizes h = n^(3.025c), m = n^(5.025c), w = n^(1.025c), k* = n^(293/505), g = |H|n^(1.025c), thin below n^(1−6.05c), θ = ρ = n^(−c), with **c = 1/101**, satisfy every inequality of §§5–6 strictly
-(least slack 0.025c, exact fractions). Nothing else in the proof changes. At 1/100 the binding lines are round 0 at low hubs of nearly k* pieces and the term m|H|g/n of round H: the gain has to come from the hubs, not from the fourth root in (F3), (F4).
+The constraints on the exponents are linear, so the best c for this scheme comes from a linear program. With w free (not √m) its supremum is **1/100**, and it is not reached. The sizes h = n^(3.025c), m = n^(5.075c), w = n^(1.025c), k* = n^(293/505), g = |H|n^(1.025c), thin below n^(1−6.05c), θ = ρ = n^(−c), with **c = 1/101**, satisfy every inequality of §§5–6 strictly
+(least slack 0.025c, exact fractions; m was misprinted as n^(5.025c) until [referee C](../../tools/meet/referee/distinct_C.md) found it, the program had 5.075). Nothing else in the proof changes. At 1/100 the binding lines are round 0 at low hubs of nearly k* pieces and the term m|H|g/n of round H: the gain has to come from the hubs, not from the fourth root in (F3), (F4).
 So the eigenvalue bound proposed in DISTINCT.md §6 would not improve Theorem 2 by itself.
 
 ## 8. Literature

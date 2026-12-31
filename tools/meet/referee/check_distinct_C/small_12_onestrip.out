@@ -1,0 +1,11 @@
+n= 3 rooted trees       2 ran       0 reserve short in       0 runs  least share of different lengths 1.000
+n= 4 rooted trees       4 ran       4 reserve short in       6 runs  least share of different lengths 0.333
+n= 5 rooted trees       9 ran       9 reserve short in      17 runs  least share of different lengths 0.250
+n= 6 rooted trees      20 ran      20 reserve short in      44 runs  least share of different lengths 0.200
+n= 7 rooted trees      48 ran      48 reserve short in     136 runs  least share of different lengths 0.167
+n= 8 rooted trees     115 ran     115 reserve short in     391 runs  least share of different lengths 0.286
+n= 9 rooted trees     286 ran     286 reserve short in     983 runs  least share of different lengths 0.375
+n=10 rooted trees     719 ran     719 reserve short in    2578 runs  least share of different lengths 0.222
+n=11 rooted trees    1842 ran    1842 reserve short in    6981 runs  least share of different lengths 0.300
+n=12 rooted trees    4766 ran    4766 reserve short in   18169 runs  least share of different lengths 0.273
+assertions passed: 2391960
