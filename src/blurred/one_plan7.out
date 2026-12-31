@@ -1,0 +1,12 @@
+random core 14 seed 1, equal leaves          n= 434: missing, core at ends    0.00 | core spread    0.00
+random core 14 seed 1, random leaves         n= 426: missing, core at ends    0.00 | core spread   17.14
+random core 14 seed 1, skew leaves           n= 427: missing, core at ends    0.00 | core spread   12.00
+random core 14 seed 2, equal leaves          n= 434: missing, core at ends    0.00 | core spread    0.00
+random core 14 seed 2, random leaves         n= 427: missing, core at ends    0.00 | core spread   96.00
+random core 14 seed 2, skew leaves           n= 426: missing, core at ends    0.00 | core spread   30.22
+random core 14 seed 4, equal leaves          n= 434: missing, core at ends    0.00 | core spread    0.00
+random core 14 seed 4, random leaves         n= 427: missing, core at ends    0.00 | core spread    3.71
+random core 14 seed 4, skew leaves           n= 426: missing, core at ends    0.00 | core spread   20.00
+path core 40, one node with 300 more (g=0)   n= 540: missing, core at ends    0.00 | core spread    0.00
+path core 40, one node with 300 more (g=10)  n= 540: missing, core at ends   -0.00 | core spread   99.44
+path core 40, one node with 300 more (g=5)   n= 540: missing, core at ends    0.00 | core spread   46.40

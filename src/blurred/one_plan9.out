@@ -1,0 +1,13 @@
+path core  30, leaves on every 1. node, n=630: low-leaf share 0.50, missing 0.00
+path core  60, leaves on every 1. node, n=660: low-leaf share 0.50, missing 0.00
+path core 120, leaves on every 1. node, n=720: low-leaf share 0.50, missing 0.00
+path core  30, leaves on every 3. node, n=630: low-leaf share 0.50, missing 2.00
+path core  60, leaves on every 3. node, n=660: low-leaf share 0.50, missing 2.00
+path core 120, leaves on every 3. node, n=720: low-leaf share 0.50, missing 2.00
+path core  30, leaves on every 6. node, n=630: low-leaf share 1.00, missing 15.84
+path core  60, leaves on every 6. node, n=660: low-leaf share 1.00, missing 30.30
+path core 120, leaves on every 6. node, n=720: low-leaf share 1.00, missing 58.10
+huge star on the first node (number 0) of a path of 20: missing 18.00
+huge star on the last node (number next to the free block) of a path of 20: missing 0.00
+huge star on the first node (number 0) of a path of 40: missing 38.00
+huge star on the last node (number next to the free block) of a path of 40: missing 0.00

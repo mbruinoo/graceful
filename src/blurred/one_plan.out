@@ -1,0 +1,24 @@
+3 equal stars of 200 leaves                  n=  604 core=  4 low-leaf share=0.67 core clashes=0 missing=    2.00 | spread C=2:     2.67
+4 equal stars of 150 leaves                  n=  605 core=  5 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     2.00
+6 equal stars of 100 leaves                  n=  607 core=  7 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     2.67
+10 equal stars of 60 leaves                  n=  611 core= 11 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     3.60
+20 equal stars of 30 leaves                  n=  621 core= 21 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     6.00
+30 equal stars of 20 leaves                  n=  631 core= 31 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     8.53
+50 equal stars of 12 leaves                  n=  651 core= 51 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:    13.52
+6 stars, random sizes                        n=  498 core=  7 low-leaf share=0.51 core clashes=0 missing=    2.00 | spread C=2:     2.53
+20 stars, random sizes                       n=  684 core= 21 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     6.27
+40 stars, random sizes                       n=  618 core= 41 low-leaf share=0.50 core clashes=0 missing=    0.00 | spread C=2:     7.61
+one star of 500, 20 stars of 3               n=  582 core= 22 low-leaf share=0.89 core clashes=0 missing=    6.63 | spread C=2:    35.93
+stars of sizes 1,2,4,...,256                 n=  521 core= 10 low-leaf share=0.50 core clashes=0 missing=    4.67 | spread C=2:    14.07
+two hubs, 25 pieces (stars) each             n=  632 core= 53 low-leaf share=0.50 core clashes=2 missing=    4.00 | spread C=2:    15.84
+pieces of pieces 3 x 3, 40 leaves            n=  373 core= 13 low-leaf share=0.33 core clashes=0 missing=    2.00 | spread C=2:     4.89 | spread C=4:     3.33
+pieces of pieces 5 x 5, 16 leaves            n=  431 core= 31 low-leaf share=0.60 core clashes=0 missing=    2.00 | spread C=2:     7.04 | spread C=4:     4.72
+pieces of pieces 8 x 8, 8 leaves             n=  585 core= 73 low-leaf share=0.50 core clashes=1 missing=    3.00 | spread C=2:    20.63 | spread C=4:    12.25
+pieces of pieces 10 x 10, 5 leaves           n=  611 core=111 low-leaf share=0.50 core clashes=5 missing=    5.00 | spread C=2:    25.68 | spread C=4:    11.96
+pieces of pieces 6 x 6, random leaves        n=  551 core= 43 low-leaf share=0.51 core clashes=1 missing=    1.00 | spread C=2:    11.05 | spread C=4:     6.89
+huge star beside a path of 20, 400 leaves    n=  420 core= 20 low-leaf share=0.00 core clashes=1 missing=   13.00 | spread C=2:    13.00
+path of 20, 20 leaves at each node           n=  420 core= 20 low-leaf share=0.50 core clashes=0 missing=    0.00 | spread C=2:     4.00
+huge star beside a path of 40, 400 leaves    n=  440 core= 40 low-leaf share=0.00 core clashes=1 missing=   29.00 | spread C=2:    29.00
+path of 40, 10 leaves at each node           n=  440 core= 40 low-leaf share=0.50 core clashes=0 missing=    0.00 | spread C=2:     9.00
+spider, 200 legs of 2 nodes                  n=  401 core=201 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:    51.00
+control: 10 stars, all hubs on one side      n=  611 core= 11 low-leaf share=0.00 core clashes=0 missing=    8.93 | spread C=2:     8.96

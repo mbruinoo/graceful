@@ -1,0 +1,48 @@
+core 8 seed  0 equal    leaves n=248 p=4 same-side edges=2 low-leaf share=0.50 missing=0.00
+core 8 seed  1 random   leaves n=245 p=3 same-side edges=1 low-leaf share=0.29 missing=0.00
+core 8 seed  2 skew     leaves n=244 p=3 same-side edges=1 low-leaf share=0.93 missing=0.00
+core 8 seed  3 one side leaves n=248 p=5 same-side edges=1 low-leaf share=0.00 missing=0.00
+core 8 seed  4 equal    leaves n=248 p=5 same-side edges=2 low-leaf share=0.62 missing=0.00
+core 8 seed  5 random   leaves n=243 p=5 same-side edges=2 low-leaf share=0.76 missing=0.00
+core 8 seed  6 skew     leaves n=244 p=3 same-side edges=2 low-leaf share=0.24 missing=0.00
+core 8 seed  7 one side leaves n=248 p=3 same-side edges=1 low-leaf share=0.00 missing=1.98
+core 8 seed  8 equal    leaves n=248 p=3 same-side edges=0 low-leaf share=0.38 missing=0.00
+core 8 seed  9 random   leaves n=245 p=3 same-side edges=4 low-leaf share=0.24 missing=0.00
+core 8 seed 10 skew     leaves n=246 p=4 same-side edges=2 low-leaf share=1.00 missing=0.00
+core 8 seed 11 one side leaves n=248 p=5 same-side edges=3 low-leaf share=0.00 missing=3.98
+core 11 seed  0 equal    leaves n=341 p=4 same-side edges=1 low-leaf share=0.36 missing=0.00
+core 11 seed  1 random   leaves n=336 p=4 same-side edges=2 low-leaf share=0.41 missing=0.00
+core 11 seed  2 skew     leaves n=335 p=5 same-side edges=4 low-leaf share=0.58 missing=0.00
+core 11 seed  3 one side leaves n=341 p=5 same-side edges=0 low-leaf share=0.00 missing=4.96
+core 11 seed  4 equal    leaves n=341 p=4 same-side edges=5 low-leaf share=0.36 missing=0.00
+core 11 seed  5 random   leaves n=336 p=6 same-side edges=5 low-leaf share=0.62 missing=0.00
+core 11 seed  6 skew     leaves n=334 p=6 same-side edges=3 low-leaf share=0.14 missing=0.00
+core 11 seed  7 one side leaves n=339 p=3 same-side edges=6 low-leaf share=0.00 missing=4.95
+core 11 seed  8 equal    leaves n=341 p=4 same-side edges=4 low-leaf share=0.36 missing=0.00
+core 11 seed  9 random   leaves n=335 p=5 same-side edges=5 low-leaf share=0.40 missing=0.00
+core 11 seed 10 skew     leaves n=336 p=6 same-side edges=3 low-leaf share=0.67 missing=0.00
+core 11 seed 11 one side leaves n=340 p=4 same-side edges=4 low-leaf share=0.00 missing=1.98
+core 14 seed  0 equal    leaves n=434 p=6 same-side edges=4 low-leaf share=0.43 missing=0.00
+core 14 seed  1 random   leaves n=427 p=8 same-side edges=5 low-leaf share=0.52 missing=0.00
+core 14 seed  2 skew     leaves n=427 p=6 same-side edges=6 low-leaf share=0.31 missing=0.00
+core 14 seed  3 one side leaves n=430 p=6 same-side edges=4 low-leaf share=0.00 missing=0.99
+core 14 seed  4 equal    leaves n=434 p=7 same-side edges=2 low-leaf share=0.50 missing=0.00
+core 14 seed  5 random   leaves n=426 p=8 same-side edges=3 low-leaf share=0.55 missing=0.00
+core 14 seed  6 skew     leaves n=428 p=7 same-side edges=4 low-leaf share=0.74 missing=0.00
+core 14 seed  7 one side leaves n=434 p=8 same-side edges=5 low-leaf share=0.00 missing=4.97
+core 14 seed  8 equal    leaves n=434 p=8 same-side edges=2 low-leaf share=0.57 missing=0.00
+core 14 seed  9 random   leaves n=425 p=8 same-side edges=5 low-leaf share=0.66 missing=0.00
+core 14 seed 10 skew     leaves n=427 p=7 same-side edges=5 low-leaf share=0.08 missing=0.00
+core 14 seed 11 one side leaves n=430 p=6 same-side edges=0 low-leaf share=0.00 missing=6.94
+core 17 seed  0 equal    leaves n=527 p=9 same-side edges=6 low-leaf share=0.53 missing=0.00
+core 17 seed  1 random   leaves n=518 p=8 same-side edges=7 low-leaf share=0.45 missing=0.00
+core 17 seed  2 skew     leaves n=517 p=8 same-side edges=5 low-leaf share=0.45 missing=0.00
+core 17 seed  3 one side leaves n=521 p=8 same-side edges=4 low-leaf share=0.00 missing=0.00
+core 17 seed  4 equal    leaves n=527 p=8 same-side edges=2 low-leaf share=0.47 missing=0.00
+core 17 seed  5 random   leaves n=520 p=8 same-side edges=3 low-leaf share=0.39 missing=0.00
+core 17 seed  6 skew     leaves n=519 p=7 same-side edges=5 low-leaf share=0.03 missing=0.00
+core 17 seed  7 one side leaves n=521 p=8 same-side edges=6 low-leaf share=0.00 missing=3.97
+core 17 seed  8 equal    leaves n=527 p=7 same-side edges=4 low-leaf share=0.41 missing=0.00
+core 17 seed  9 random   leaves n=518 p=8 same-side edges=3 low-leaf share=0.50 missing=0.00
+core 17 seed 10 skew     leaves n=517 p=7 same-side edges=3 low-leaf share=0.71 missing=0.00
+core 17 seed 11 one side leaves n=521 p=8 same-side edges=6 low-leaf share=0.00 missing=3.97

@@ -1,0 +1,9 @@
+ 0 swaps in the core: core lengths off by   0 | leaf split misses   -0.00
+ 1 swaps in the core: core lengths off by   8 | leaf split misses    4.00
+ 2 swaps in the core: core lengths off by  12 | leaf split misses    6.00
+ 4 swaps in the core: core lengths off by  32 | leaf split misses   16.00
+ 8 swaps in the core: core lengths off by  50 | leaf split misses   25.00
+16 swaps in the core: core lengths off by  48 | leaf split misses   24.00
+core at the two ends               : leaf split misses   -0.00   (n=400, core 100)
+core stretched evenly over 0..n-1  : leaf split misses   -0.00   (n=400, core 100)
+core all at the low end            : leaf split misses   84.86   (n=400, core 100)

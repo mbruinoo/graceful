@@ -1,0 +1,8 @@
+path core 20, 1 leaves per node on average: no exact split
+path core 20, 4 leaves per node on average n= 100 error= 3  (sqrt n = 10)
+path core 30, 2 leaves per node on average n=  90 error= 3  (sqrt n = 9)
+path core 30, 8 leaves per node on average n= 270 error= 5  (sqrt n = 16)
+path core 40, 10 leaves per node on average n= 440 error= 5  (sqrt n = 21)
+random core 14 seed 1, skew leaves       n= 306 error= 4  (sqrt n = 17)
+random core 14 seed 2, skew leaves       n= 307 error= 3  (sqrt n = 18)
+random core 14 seed 4, skew leaves       n= 308 error= 9  (sqrt n = 18)

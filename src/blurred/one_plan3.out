@@ -1,0 +1,4 @@
+path core 31, equal  leaves, n=496, low-leaf share 0.52: missing, distinct core    6.00 | solid core    0.00
+path core 31, random leaves, n=480, low-leaf share 0.46: missing, distinct core   10.00 | solid core    0.00
+path core 61, equal  leaves, n=976, low-leaf share 0.51: missing, distinct core   14.00 | solid core    0.00
+path core 61, random leaves, n=948, low-leaf share 0.55: missing, distinct core   24.00 | solid core    0.00

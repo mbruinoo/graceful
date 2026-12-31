@@ -1,0 +1,28 @@
+recursive core 20, equal leaves              n=  460 core= 20 low-leaf share=0.50 core clashes=0 missing=    6.00
+recursive core 20, random leaves             n=  458 core= 20 low-leaf share=0.50 core clashes=0 missing=   10.00
+recursive core 20, skew leaves               n=  461 core= 20 low-leaf share=0.50 core clashes=0 missing=    2.00
+preferential core 20, equal leaves           n=  460 core= 20 low-leaf share=0.50 core clashes=0 missing=    4.00
+preferential core 20, random leaves          n=  461 core= 20 low-leaf share=0.50 core clashes=0 missing=    4.00
+preferential core 20, skew leaves            n=  460 core= 20 low-leaf share=0.50 core clashes=0 missing=    0.00
+recursive core 60, only 300 leaves           n=  327 core= 60 low-leaf share=0.50 core clashes=0 missing=   20.00
+recursive core 60, only 120 leaves           n=  150 core= 60 low-leaf share=0.50 core clashes=3 missing=   31.00
+binary core 31, equal leaves                 n=  465 core= 31 low-leaf share=0.52 core clashes=0 missing=   10.00
+binary core 31, random leaves                n=  463 core= 31 low-leaf share=0.50 core clashes=0 missing=   14.00
+binary core 31, skew leaves                  n=  465 core= 31 low-leaf share=0.12 core clashes=1 missing=   17.00
+path core 31, equal leaves                   n=  465 core= 31 low-leaf share=0.52 core clashes=0 missing=    6.00
+path core 31, random leaves                  n=  463 core= 31 low-leaf share=0.50 core clashes=0 missing=   16.00
+path core 31, skew leaves                    n=  465 core= 31 low-leaf share=0.12 core clashes=0 missing=   14.00
+binary core 80, only 300 leaves              n=  342 core= 80 low-leaf share=0.50 core clashes=0 missing=   32.00
+binary core 80, only 120 leaves              n=  165 core= 80 low-leaf share=0.51 core clashes=0 missing=   38.00
+recursive core 40, equal leaves              n=  480 core= 40 low-leaf share=0.50 core clashes=0 missing=   10.00
+recursive core 40, random leaves             n=  471 core= 40 low-leaf share=0.50 core clashes=2 missing=   16.00
+recursive core 40, skew leaves               n=  469 core= 40 low-leaf share=0.50 core clashes=1 missing=   19.00
+preferential core 40, equal leaves           n=  480 core= 40 low-leaf share=0.50 core clashes=0 missing=   20.00
+preferential core 40, random leaves          n=  473 core= 40 low-leaf share=0.50 core clashes=0 missing=   12.00
+preferential core 40, skew leaves            n=  468 core= 40 low-leaf share=0.50 core clashes=1 missing=    9.00
+recursive core 120, only 300 leaves          n=  364 core=120 low-leaf share=0.50 core clashes=0 missing=   56.00
+recursive core 120, only 120 leaves          n=  188 core=120 low-leaf share=0.50 core clashes=0 missing=   52.00
+scaling: 10 stars, about 30 leaves           n=  341 core= 11 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     3.79 | spread C=8:     2.00
+scaling: 20 stars, about 20 leaves           n=  541 core= 21 low-leaf share=0.50 core clashes=0 missing=    2.00 | spread C=2:     5.95 | spread C=8:     2.34
+scaling: 30 stars, about 30 leaves           n=  997 core= 31 low-leaf share=0.50 core clashes=0 missing=    2.00
+scaling: 40 stars, about 40 leaves           n= 1868 core= 41 low-leaf share=0.50 core clashes=0 missing=    2.00
