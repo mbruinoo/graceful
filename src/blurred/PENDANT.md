@@ -133,3 +133,119 @@ None of this is needed for the proof. `sh src/blurred/pendant/run.sh`, about fou
 * *Narrower than the page:* R is far below 1000h, and rows are placed by trial, as in the report.
 
 **For a referee:** the two tables of Lemma 2; Lemma 3, cases (α), (β) and the last step; §4 items 2 and 7; the constant 720 = 9·80.
+
+## 7. Leaves at every end (31 Dec 2026, unrefereed)
+
+*Follows Unit 2 of [`2026-12-31_pendant_referee.md`](../../notes/briefs/2026-12-31_pendant_referee.md). One writer, not read by anybody else. Unlike §§1–4 this part rests on a finite computation: Lemma 10 of [`WEAVE_SHORT.md`](WEAVE_SHORT.md), quoted as WS§. Programs: [`ends.py`](pendant/ends.py), [`tree_ends.py`](pendant/tree_ends.py), [`window_small.py`](pendant/window_small.py) ([output](pendant/ends.out)); picture [`leafy_ends_fig.py`](../figs/leafy_ends_fig.py).*
+
+### 7.0 The result
+
+> **Theorem Q (unrefereed).** *For every m there is a number K_m such that: if T′ has at most m stretches, each with at least K_m edges, then T has an α-labelling. So it is graceful. Leaves may have been taken away anywhere, any number of them, **at all end nodes too**.*
+
+T′ may be what is left when **all** leaves of T are taken away. So: *a tree is graceful if, after all its leaves are deleted, at most m stretches are left and each has at least K_m edges.* (A node of T′ that lost a leaf ends a stretch, as in §0.)
+
+*What it does not give.* K_m is not worked out and is enormous (the width w is exponential in the number of digits WS Lemma 10′ asks for). Theorem P has the explicit bound 90,000·√N′ and any number of stretches, but only one end with leaves. An explicit bound for all ends is open.
+
+![a tree with four legs and leaves at the centre and all four ends; the same tree on the number line; three rows of numbers with the three nodes](../../figures/leafy_ends.png)
+
+*Top: a small real tree of 23 nodes, labelled by a solver; it shows the statement. Bottom: the idea of the proof at width 27, also found by a solver: two ends and the centre stand in three different rows, each at the place where its leaves can be slipped in.*
+
+**What was wrong in §5.** §5 looks for one branch node with three neighbours and one end in one window, and guesses that room begins at about w = 13. **It never begins:** 7.2 shows that this pair is impossible for every width and any number of rows. The way out is to put *several* nodes into one window, in different rows, so that a balance holds.
+
+| handle | plain meaning | example |
+|---|---|---|
+| excess e of a node | (number of neighbours in T′) − 2 | end −1, node with 4 neighbours +2 |
+| split point o_i of a row | the place where a node of row i must stand to take any number of lost leaves | place q in a row in balance |
+| window | rows 0, 1, …, M, edges only between neighbouring rows, first and last row in balance | the bottom of the picture, M = 3 |
+| ε_i | −1 (start in balance) or 0 (start after the fan), plus the excess of the nodes in rows 0, …, i | picture: −2, 0, −1 |
+| T, U | ordinary nodes with 0 edges up and 2 down; with 2 up and 0 down | green squares |
+
+### 7.1 The split point
+
+Leave the lost leaves out. Row i has W_i numbers, stage i (between rows i and i+1) has D_i edges. Places are counted from 0 in each row; the *sum* of an edge is (place)+(place), and stage i must have the sums o_i, …, o_i+D_i−1, once each. Let D₋₁ be the number of edges arriving at row 0 from above: w if row 0 is in balance; w−1 if it is the last row of the fan, where place q has no edge up.
+
+**Lemma 4.** *Let each row have at most one special node, of excess r_i (r_i = 0 if there is none), all other nodes having two edges. Then W_i = (D_(i−1)+D_i−r_i)/2 and o_i = (D_(i−1)+ε_(i−1))/2, where ε₋₁ = −1 or 0. A node at place o_i of row i, with all its edges downwards going to row i+1, can be given any number c of lost leaves, and nothing else in the window changes.*
+
+*Proof.* The ends in row i are D_(i−1)+D_i = 2W_i+r_i. Going from stage i to stage i+1, the number of edges used grows by D_i, and the first number of the side of row i by W_i; so o_(i+1) = o_i+D_i−W_i = o_i+(D_i−D_(i−1)+r_i)/2, and o₀ = q. That gives the formula. *Lost leaves:* put them at places 0, …, c−1 of row i+1 and move all other nodes of row i+1 up by c. The new edges have the sums o_i, …, o_i+c−1; all others of stage i go up by c. In stage i+1 all sums go up by c, and so does o_(i+1): c more edges, no more numbers in row i. A node of row i+1 at its split point stays at it, for its place goes up by c as well. In stage i+2 nothing changes: c more edges, c more numbers in row i+1. ∎
+
+### 7.2 The balance law
+
+For the places x of row i let X_i = Σ(1−(edges up of x))·x, over the ordinary nodes, that is (sum of the T) − (sum of the U); in row 0 of the fan X₀ = q, from the place q.
+
+**Lemma 5.** *If every special node is at its split point (one edge up), then* X_M = −½·Σ_(i<M) (1+ε_i)·D_i. *The last row is in balance only if this is 0.*
+
+*Proof.* Add up the sums of stage i in two ways: X_(i+1) = X_i + ½W_i(W_i−1) + ½W_(i+1)(W_(i+1)−1) + r_i·o_i − D_i·o_i − ½D_i(D_i−1). Put in Lemma 4, with D = D_i, D′ = D_(i−1), ε = ε_i, ε′ = ε_(i−1). What row i contributes is
+
+W_i(W_i−1) − (D−r_i)·o_i − ½D(D−1) = −½(1+ε)D + [G(D′)−G(D)] + [H(ε)−H(ε′)], with G(x) = x²/4−x/2, H(x) = x²/4+x/2.
+
+Rows 0 and M have w numbers each, so counting row 0 fully and row M not at all is right. The brackets telescope to G(D₋₁)−G(w)+H(−1)−H(ε₋₁): this is 0 for a start in balance, and −(2w−3)/4−¼ = −q after the fan, which cancels X₀ = q. ∎
+
+If all D_i are about w, the law says roughly **Σ (excess)·(number of the row) = 0**, like weights on a beam: for the sum of the 1+ε_i is −Σ r_i·i, both for a start in balance (Σr = 0) and after the fan (Σr = −1).
+
+**Corollary (impossible).** *A window from balance to balance cannot contain exactly one branch node u with three neighbours in T′ and one end x that can take any number of lost leaves, all else being ordinary; for no w and no number of rows.* *Proof.* x is at its split point, in row j. Let u be at place o_i+d of row i. This adds d to X_M, so d = ½Σ(1+ε_l)D_l.
+* i < j: 1+ε_l = 1 for i ≤ l < j, so d ≥ D_i/2, and o_i+d ≥ (D_(i−1)−1+D_i)/2 = W_i. There is no such place in the row.
+* j < i: 1+ε_l = −1 for j ≤ l < i, so d ≤ −D_(i−1)/2, and o_i+d ≤ ε_(i−1)/2 = −1. No such place.
+* i = j: the excesses cancel within the row, d = 0, and u = x. ∎
+
+*(This assumes that u has one edge up and two down.)* So §5's failing solver runs had to fail.
+
+### 7.3 Rows for all nodes
+
+**Lemma 6.** *Let T′ have at least three leaves, and let z₂ be one of them. All other special nodes can be put after the fan, each into a row of its own, all rows ≥ 2, so that nodes on the same side of the tree are in rows of the same parity, and Σ e·(row) = 0.*
+
+*Proof.* The total of the e is −1. *Parity:* with "row ≡ side + a" for all nodes, Σe·row ≡ Σe·side + a·Σe ≡ Σe·side + a (mod 2). Choose a so that it is even. *Rows:* let n = Σ(d−2) over the branch nodes, n ≥ 1; there are n+1 ends. Give the branch nodes different, very large rows of the right parity, all but one end different small ones, and let the last end have the row that makes the total 0. It has the right parity, by the choice of a; and it is large and positive, since a large total Σ(d−2)·row is to be matched. Should it coincide with a row already used, move one of the small ends by 2, a few times: the last end moves along. Nodes with two neighbours (e = 0) take any free rows of their parity. ∎
+
+**Lemma 7.** *With these rows there are whole numbers D₀, …, D_(M−1) = w, that obey Lemma 4 and make X_M = 0. The D_i−w are ≥ 0, bounded by a number that depends on the rows only, not on w, and row by row there is room: o_i ≥ q, W_i−(o_i−q) ≥ w, W_(i+1) ≥ w.*
+
+*Proof.* Let v_i = 1+ε_i and M = (last used row)+3. Then v₀ = v₁ = 1, Σv_i = 0, v_(M−1) = 0. Put D_i = w+δ_i. As W_i is to be whole, δ_i ≡ v_i (mod 2) for all i. W₀ = w gives δ₀ = 1; δ_(M−1) = 0. For the others take δ_i ≥ C := max|ε|+max|e|+2. The law asks for Σv_iδ_i = 0. This sum is even, as Σv_iδ_i ≡ Σv_i² ≡ Σv_i = 0. There is a row with v = 1 (row 1) and one with v < 0: raise δ of the second by a suitable even number until the sum is ≤ 0, then δ₁ by an even number until it is 0. *Room:* o_i−q = (δ_(i−1)+v_(i−1))/2 ≥ 0, W_i−(o_i−q)−w = (δ_i−v_i)/2 ≥ 0, and W_(i+1) ≥ w in the same way. ∎
+
+### 7.4 Filling the stages
+
+**Lemma 8 (the window).** *For the rows of Lemma 6, and w = 3^(3t+5) with t large enough, there are stages as in Lemma 7 such that every special node has one edge up and (neighbours in T′)−1 edges down; the last row is in balance with w numbers; and the pieces are: one for each special node, with as many strands as the node has neighbours in T′, and no other special node; and arcs. No cycle.*
+
+*Proof.* **T and U.** In each of the rows 1, …, M−1 choose T_i, U_i with |T_i|−|U_i| = W_i−D_(i−1) (this many edges too few arrive) and ΣT_i−ΣU_i = X_i. This is possible with a bounded number of them, all of share between 0.40 and 0.44 of w, since |X_i| is at most a bounded multiple of w. The places are random in intervals of length w/3^c around their values, one in each row computed; c depends on the rows only, as in WS§4. At least five of each kind, so any linear form in at most four of the places, with some coefficient not divisible by 3, is uniform in the lower digits. *Different rows have independent places.*
+
+**Stage i.** Call place p of row i now p−(o_i−q). So the split point is called q, the new places are −1, −2, … and w, w+1, …, and the sums wanted are q, …, 3q+(D_i−w). Start with a base stage (WS Lemma 9). In it every place 0, …, w−1 of both rows has one edge.
+* *Row i:* one edge more is wanted at the T_i, the new places, r_i times at q if r_i > 0, and once more at q if i = 0 (the fan). One fewer at the U_i, and at q if r_i = −1.
+* *Row i+1:* one more at the U_(i+1) and the new places w, …; one fewer at the T_(i+1).
+* In both rows "more" minus "fewer" is D_i−w. Put in D_i−w edges directly, from T_i (if i = 0: from q) to U_(i+1). For the rest, move base edges, from a place with one too many to a place with one too few, as in WS§4.
+
+*Sums of the new edges lie in [5w/9, 13w/9):* direct ones, 0.8w to 0.94w. *Moved ones:* the old place has share in [0.40, 0.44], which begins 0.10… in base 3; the directions of the five highest digits are free, so the other end y can be chosen with share in [1/9, 2/9) (it begins 0.01) or in [7/9, 8/9) (0.21). To a new place of share < ½ take the upper choice, sum between 0.77w and 1.39w; to one of share ≥ ½ the lower, sum between 0.61w and 1.23w. *For an end,* r_i = −1: take out (q, w−1), sum 3q, and put (t, w−1) in, t in T_i: between 1.39w and 1.44w.
+
+*Missing sums:* those of the edges taken out, and 3q+1, …, 3q+D_i−w. Totals agree by the formula for X_(i+1). *Marks:* every sum put in, and every edge taken out but (q, w−1), has a T or U in it, and no two have the same form; so WS Lemma 10′ applies and repairs the sums without changing an end. Its list of marks to be avoided shall also contain the paths upwards of the next paragraph.
+
+**One more freedom.** Marks that are not used for anything get, in each stage, *directions at the unmarked digits that are random, the same for the whole stage, independent from stage to stage.* (Lemma 9 allows any. With +1 everywhere the lemma **Fails**: three plain stages bring q back to q, and two special nodes whose rows differ by 3 came into one piece. The program found this.)
+
+**Paths upwards.** Follow each special node, and both edges upwards of each U, up to row 0 through base edges.
+* *From a U in row i.* One edge is its own base edge; the other is a moved base edge or comes directly from a T of the row above. The path goes through places that are, at the marked digits, (its random place) − (number of stages). So in no row above does it meet a T, a U, a special node, a new place or a moved edge, and in row 0 all these places are different and no two belong to the same arc: these are forms in at most two random places. *All for large t, with probability near 1.*
+* *From a special node in row i,* at a place q+(bounded). In stage i−1 its edge has the marked digits 0 0 … 0 above (up to the lowest ones), which no edge taken out and no path of a U has. So going up it gets the random directions of stage i−1 at all unmarked digits. In the stages above it gets random directions too, or +1 if its mark there is that of (q, w−1); in any case, given the other stages, each of its unmarked digits is changed by ±1 independently in stage i−1. So the path is not, in a row above, within a bounded distance of q, 0 or w: it meets no other special node and no new place. Nor a T or U (their marked digits are random). *In row 0:* the partner of y in the fan has digits minus those of y (all but the lowest ones). For two special nodes in rows i > i′ the random directions of stage i−1 enter only one of the two paths; so they do not end in the same arc. Nor does one of them share an arc with the path of a U.
+
+These paths are bounded in number and are not touched by the exchanges.
+
+**Pieces.** Every node except the U has at most one edge up. *No cycle:* the lowest node of a cycle would have two edges up, so it is a U. One of its two paths leads up to an arc of the fan, or its second edge to a T; from there the cycle must go down, and come up again to a U from the same arc or the same T. But every such arc and every such T belongs to one path of one U only. *No two special nodes in one piece:* the way between them could only go up from one of them and come down to the other, which the last paragraph excludes, or through a U, whose arcs and T contain no special node. So the pieces are trees, and all their ends are in row M: a piece with a special node has as many as the node has neighbours, any other has two and is an arc. ∎
+
+### 7.5 Proof of Theorem Q
+
+If T′ has two leaves, T is a caterpillar (Rosa). Let it have L ≥ 3. There are finitely many shapes of T′ with at most m stretches and finitely many ways to give sides to the special nodes; choose for each the rows of Lemma 6, and one w for all of them, w ≥ 40m² (Lemma 8). Then follow the proof of Theorem 8, W§§7–9, for T′, with these changes; lost leaves are not counted in any length, number of rows or strands.
+1. *First part:* fan, started on the side that suits a, then the window of 7.4 with all special nodes except z₂, then the s rows 5.3 with plain stages between. It has a bounded number of edges.
+2. *Second part:* the fan with z₂ at its place q, turned over; z₂ gets its lost leaves as in §4, item 4. The side of z₂ is right by §4, item 7.
+3. *The number of edges* of the two parts is right mod w for one s (a row 5.3 adds 2 mod w), as in W§7.
+4. *The long part and the end,* W§§8–9, use only that each special node has one piece with one strand for each stretch, that all else are arcs, and that the two parts have a bounded number B of edges. K_m is the bound that comes out.
+5. At the very end put in all lost leaves, each node's at its split point (Lemma 4, §4).
+
+All places are used once, so it is an α-labelling of T. ∎
+
+### 7.6 What was checked
+
+From the repository root: `sh src/blurred/pendant/run_ends.sh`, about 15 minutes; [output](pendant/ends.out).
+* **Whole trees with leaves at every end** ([`tree_ends.py`](pendant/tree_ends.py)): four long legs, leaves at the centre and at all four ends (1 to 406 at a node), about 3.2 million edges, w = 81. **6 of 6 right** in the final check that sees only the edges and the wanted tree. The window is not that of 7.4: rows 0, 1, 2 hold an end, the centre, an end, and a solver filled the stages ([`window81.json`](pendant/window81.json)). So these trees test 7.1, 7.2 and the frame of the proof, not Lemma 8. All six have the same shape.
+* **Lemma 8 with numbers of 95 digits** ([`ends.py`](pendant/ends.py), on the engine of `weave_short.py`): random sets of 3 to 12 special nodes with up to 6 neighbours, given sides, up to 21 rows. **26 of 26 right,** 13 after the fan and 13 from a row in balance, each at the first attempt. Checked: ends and sums of each stage, the law of Lemma 5, and, followed through all rows from every special node, every T and every U: degrees, no cycle, at most one special node in a piece, the right number of strands. Lost leaves are not put in there.
+* *Before the random directions* (7.4, "One more freedom") one set failed three times out of three, with two special nodes in one piece.
+* *Narrower than the page:* the program does not contain the small pairs in the proof of WS Lemma 10′. No whole tree was built with Lemma 8: w = 3^95 is too large to write out. The solver's window of the picture has w = 27.
+
+### 7.7 What is left
+
+* **An explicit bound for all ends**, of the kind of Theorem P. The window of the four-legged tree suggests patterns by hand: for nodes with four neighbours, each between two ends in the next rows above and below (rows j−1, j, j+1: −(j−1)+2j−(j+1) = 0). No rule in the digits was looked for. Nodes with three neighbours need two of them in one window, by 7.2, or the fan.
+* **Short stretches as well,** as in [Theorem 9](WEAVE_SHORT.md): a cluster of short pieces whose nodes also lost leaves. Two nodes of one cluster cannot be placed independently, so 7.3 does not cover it.
+
+**For a referee:** the bracket in Lemma 5; the corollary, case j < i; in 7.4 "Paths upwards", the special nodes; item 4 of 7.5.
