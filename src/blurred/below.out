@@ -1,0 +1,7 @@
+pieces of  2 nodes: 400 trees, largest |e| = 1 (proved bound 10)
+pieces of  3 nodes: 400 trees, largest |e| = 1 (proved bound 11)
+pieces of  5 nodes: 400 trees, largest |e| = 1 (proved bound 13)
+pieces of 12 nodes: 400 trees, largest |e| = 5 (proved bound 20)
+pieces of 50 nodes: 362 trees, largest |e| = 18 (proved bound 58)
+100 hubs with 100 legs of 2 each, n = 20101: largest |e| = 1  (sqrt n = 141)
+1000 hubs with 1000 legs of 2 each, n = 2001001: largest |e| = 1  (sqrt n = 1414)
