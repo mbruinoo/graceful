@@ -2,6 +2,8 @@
 
 [Brief](../../notes/briefs/2026-12-31_every_depth.md). This page builds on [`UNEVEN.md`](UNEVEN.md) (three layers), which referee A has passed and reader B is reading.
 
+**Later the same day:** [`DEPTH_LOG.md`](DEPTH_LOG.md) (unrefereed) has a power of log n in place of n^ε, by a different sorting. A referee should read that page first.
+
 **Theorem (unrefereed).** For every D and every ε > 0 there is a constant K = K(D, ε) with the following property. Let a tree on n ≥ 2 nodes have a set U of nodes so that in every component of the tree without U, some neighbour of U is within D−1 steps of all nodes of the component. Then the tree can be numbered 0..n−1, each number once, with
 
   **the k-th shortest edge of length within K·(|U| + n^ε) of k, for every k.**

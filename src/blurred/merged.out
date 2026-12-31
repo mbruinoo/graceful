@@ -1,0 +1,13 @@
+the same, one layer more              n= 159444  M  20 x1  error  142  (all shares 1/2:  124)  sqrt(non-leaves) 200  sqrt n 399   clock moved by at most 6.1 nodes of the family   moments B:4 A:20 m:45 k:153 g:660
+the same, one layer more              n= 546044  M  40 x1  error  248  (all shares 1/2:  262)  sqrt(non-leaves) 367  sqrt n 739   clock moved by at most 5.1 nodes of the family   moments B:9 A:41 m:83 k:263 g:1102
+the same, one layer more              n= 609873  M  20 x1  error  119  (all shares 1/2:  122)  sqrt(non-leaves) 406  sqrt n 781   clock moved by at most 5.0 nodes of the family   moments B:18 A:82 m:258 k:567 g:2741
+three hub families, one family below  n= 381137  M  20 x1  error  167  (all shares 1/2:  171)  sqrt(non-leaves) 252  sqrt n 617   clock moved by at most 5.0 nodes of the family   moments C:12 B:18 A:110 k:1372
+three hub families, one family below  n= 396972  M  40 x1  error  266  (all shares 1/2:  300)  sqrt(non-leaves) 260  sqrt n 630   clock moved by at most 5.9 nodes of the family   moments C:6 B:9 A:56 k:733
+three hub families, one family below  n=1195507  M  40 x1  error  233  (all shares 1/2:  284)  sqrt(non-leaves) 466  sqrt n 1093   clock moved by at most 5.4 nodes of the family   moments C:24 B:37 A:218 k:2303
+two families that cross               n= 323285  M  20 x1  error  118  (all shares 1/2:  115)  sqrt(non-leaves) 216  sqrt n 569   clock moved by at most 3.5 nodes of the family   moments B:20 A:40 k:393 m:393
+two families that cross               n= 323285  M  40 x1  error  214  (all shares 1/2:  210)  sqrt(non-leaves) 216  sqrt n 569   clock moved by at most 3.3 nodes of the family   moments B:10 A:20 k:198 m:198
+two families that cross               n= 345098  M  20 x1  error  130  (all shares 1/2:  102)  sqrt(non-leaves) 211  sqrt n 587   clock moved by at most 3.2 nodes of the family   moments B:20 A:40 k:501 m:501
+very uneven parents                   n= 507528  M  20 x1  error   91  (all shares 1/2: 2038)  sqrt(non-leaves) 342  sqrt n 712   clock moved by at most 6.2 nodes of the family   moments B:2 A:3 k:2922
+very uneven parents                   n= 559532  M  20 x1  error  283  (all shares 1/2: 3925)  sqrt(non-leaves) 393  sqrt n 748   clock moved by at most 6.9 nodes of the family   moments B:2 A:3 k:3976
+very uneven parents                   n=2139759  M  20 x1  error  184  (all shares 1/2: 1722)  sqrt(non-leaves) 706  sqrt n 1463   clock moved by at most 7.3 nodes of the family   moments B:8 A:12 k:12437
+exit code 0 (0 = every numbering one-to-one)
