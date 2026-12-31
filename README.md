@@ -7393,7 +7393,7 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Before:** at least 5n/7 different lengths for every tree ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)). [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
 * **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
 
-## 49. Exactly graceful: almost every tree
+## 49. Exactly graceful: almost every tree, and every large tree with a share of leaves and no busy node
 
 **Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
 
@@ -7412,6 +7412,21 @@ n₀ is astronomically large and not computed. Nothing is said about the other t
 * **Prior work:** [Dumas](https://github.com/udoj/almost-all-trees-are-graceful) (preprint, 9 Dec 2026) claims the same for trees counted up to isomorphism, with any chosen node at 0, by another route; its Proposition 3.2, if it holds, also gives the theorem here for labelled trees. Its text outlines the key lemma and refers to a Lean project for the proofs, which we have not run ([our reading](notes/dumas_second_read_31dec.md)). Nothing of it is used here. Graceful up to a small share of repeated labels: [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577), whose random placing is the method of the third step. The finish uses theorems of [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946) and [Montgomery](https://arxiv.org/abs/1405.6559) as printed.
 * [The whole proof](notes/proofs/almost_all_B_31dec.md) (reader B, with own check), read afresh by a [reader who had seen none of it](notes/proofs/almost_all_fresh_31dec.md); referees [A1](tools/meet/referee/almost_all_A1.md) (who found and mended an error in the middle of the line) and [A2](tools/meet/referee/almost_all_A2.md); first writer [`ALMOST_ALL.md`](src/blurred/ALMOST_ALL.md). All readers are AI models; no mathematician has read it yet.
 
+### Large trees with a share of leaves and no busy node
+
+**Theorem (Proved; 31 Dec 2026).** For all Δ and all δ > 0 there is n₀ such that every tree on n ≥ n₀ nodes in which **no node has more than Δ neighbours and at least δn nodes are leaves** is **graceful**.
+
+So for each Δ, all but finitely many of the trees with at most Δ neighbours at every node and no node with exactly two neighbours are graceful; likewise if every stretch of nodes with two neighbours has at most C nodes. Every such large tree, not almost every one. By hand. n₀ is astronomically large and not computed. Not covered: trees with few leaves (path-like), trees with busy nodes, and all trees below n₀. **The conjecture stays open.**
+
+![a graceful tree of 40 nodes and its linear diagram, in three colours](figures/middle.png)
+
+*A real graceful tree, to show the order of the work: longest lengths first (blue), the rest at random (green), a few leaves kept back for the exact finish (orange).*
+
+* **Layer by layer:** a short path takes the very longest lengths by hand. Then each layer uses all lengths in one range, about a fixed percentage more each time, and the tree is ordered so that every beginning has few edges to the rest. In each layer the plan is computed anew from the numbers and lengths really left, so **errors do not pile up** ([the layers](figures/scales.png), [the start](figures/corner.png)).
+* **The last layer** goes to the middle of the line; leaves, numbers and lengths set aside there take in what is left over, by the exact finish for plain leaves below.
+* **Method:** random placing that keeps the rest even, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577), who proved the nearly graceful version; the matching of [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946) and the pattern of [Montgomery](https://arxiv.org/abs/1405.6559), used as printed. Related: large trees of bounded degree are harmonious ([Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280)). That *every* large tree is graceful is claimed by [Gnang](https://arxiv.org/abs/2202.03178) and by [Younso](https://hexagonmath.org/2612.01789v4); proofs not checked by us, nothing of them used.
+* [The whole proof](notes/proofs/leafy_B_31dec.md) (reader B, who found and mended a mistake in the coins of the finish), read afresh by a [reader who had seen none of it](notes/proofs/leafy_fresh_31dec.md); seven referees' reports in [`tools/meet/referee`](tools/meet/referee) (scales, stage, corner, middle). All readers are AI models; no mathematician has read it yet.
+
 ### Large trees with two leafy nodes
 
 **Theorem (Proved; 31 Dec 2026).** For every γ with 0 < γ ≤ 1/10 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these three properties is **graceful**:
@@ -7429,7 +7444,7 @@ n₀ is astronomically large and not computed. Nothing is said about the other t
 * **Runs:** 12 of 12 trees of 1,000,000 to 2,000,000 nodes, a quarter of the nodes at each star, came out graceful, checked from the definition; with fewer leaves, fewer spare numbers or 40,000 nodes the program got stuck.
 * **Nearest results:** two nodes of *any* tree, with at least 1680 times as many new leaves on each as the tree has nodes ([Liu, arXiv:2612.24069](https://arxiv.org/abs/2612.24069), who quotes 1568 from Wu). [Dumas](notes/papers_read_7.md) (preprint, not checked by us): almost all trees, under other conditions. Claims for all large trees (Gnang; Younso) would contain it; not checked by us. [Search](notes/lit_two_stars_31dec.md).
 * **Methods:** random placing that keeps what is left even, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577); the leaves y, a−y, Liu; the leaf at 0, [Superdock](https://arxiv.org/abs/1403.1564).
-* **Checked by Lean** (31 Dec 2026): the theorem, not the corollary: `two_leafy_nodes_graceful`, [what it says and how it was checked](lean/STATEMENTS.md#large-trees-with-two-leafy-nodes-are-graceful).
+* **Checked by Lean** (31 Dec 2026): the theorem, `two_leafy_nodes_graceful`, and the corollary, `TwoStars.hang_graceful`: [what it says and how it was checked](lean/STATEMENTS.md#large-trees-with-two-leafy-nodes-are-graceful).
 * [Proof](notes/proofs/two_stars_B_31dec.md) (reader B, with own check), read afresh by a [reader who had seen none of it](notes/proofs/two_stars_fresh_31dec.md); [referee A](tools/meet/referee/two_stars_A.md); first writer [`TWO_STARS.md`](src/blurred/TWO_STARS.md), which also says what is missing without the two stars. All readers are AI models.
 
 **Theorem: small stars supply the longest lengths (Proved; 31 Dec 2026).** Let N ≥ 20·3^K. If a tree on N + 1 nodes contains, apart from each other, two neighbours with 5 and 6 further neighbours, 3^K − 1 nodes with 12 neighbours each and (3^K − 1)/2 single edges, with no other edges among them, then these parts can be numbered so that their edges have **exactly the 12·3^K longest lengths** and a few shorter ones. One block of 25 edges, tripled again and again: no big star is needed for the longest lengths.
@@ -7464,5 +7479,5 @@ A path of 10 nodes: at most 45, and 44 occurs. In a tree with few leaves (a shar
 
 ![a graceful tree of 67 nodes, eight forks on a path in red, and its linear diagram](figures/fronts.png)
 
-* **Why it matters:** the longest lengths do not need stars with 12 leaves. This is one of two things missing before the method for almost every tree could reach every large tree with a share of leaves and no busy node.
+* **Why it matters:** the longest lengths do not need stars with 12 leaves. Every large tree with a share of leaves and no busy node is now reached by a start that does not need forks either (above).
 * [Proof](notes/proofs/fronts_B_31dec.md) (reader B, with own check); [referee A](tools/meet/referee/fronts_A.md); first writer [`FRONTS.md`](src/blurred/FRONTS.md).

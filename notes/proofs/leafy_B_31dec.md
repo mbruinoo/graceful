@@ -1,6 +1,6 @@
 # Every large tree with bounded degree and a share of leaves is graceful: one proof (reader B, 31 Dec 2026)
 
-[Brief](../briefs/2026-12-31_leafy_reader_B.md) · written from [`SCALES`](../../src/blurred/SCALES.md), [`CORNER`](../../src/blurred/CORNER.md), [`STAGE`](../../src/blurred/STAGE.md), [`MIDDLE`](../../src/blurred/MIDDLE.md) (at f7ddbfb) and seven referees' reports · own check [`check_leafy_B/`](check_leafy_B/) · status: not set here
+[Brief](../briefs/2026-12-31_leafy_reader_B.md) · written from [`SCALES`](../../src/blurred/SCALES.md), [`CORNER`](../../src/blurred/CORNER.md), [`STAGE`](../../src/blurred/STAGE.md), [`MIDDLE`](../../src/blurred/MIDDLE.md) (at f7ddbfb) and seven referees' reports · own check [`check_leafy_B/`](check_leafy_B/) · status: **Proved** (31 Dec 2026, set by the acting helm after the [fresh reader](leafy_fresh_31dec.md), whose five changes of wording are made here)
 
 ## 0. The result
 
@@ -184,7 +184,7 @@ So n\*/3 ≤ g ≤ n\* and n\* ≤ G ≤ 2n\*. Independently:
 
 All numbers of N\* have label ≥ j, as f = 1 there. **Earlier stages ignore these sets**: if they happen to use some of their elements in advance or as short lengths, these are lost for the last stage.
 
-**Typical.** Consider sums over one parameter x in an interval of length ≤ 4s, with a weight from a fixed finite list of piecewise Lipschitz functions of x/s and the shifts, of a product of at most 90 conditions "the number (or length) ±x+d_i has a given label, or a label ≥ j, or is, or is not, in Y_R, Y₁, D_R, D₁"; and in the last stage the same with two parameters and conditions on ±x±x′ (halved)+d_i. For all integer shifts d_i the sum is within s^(2/3) (two parameters: s^(5/3)) of its mean, for all stages. One coin changes a sum by O(1) (or O(s)), so by McDiarmid this fails at scale s with probability at most exp(−s^(1/4)) for large s. The sum over all scales is small for large s₀. In the last stage with sets of density τ, τ₁ the means are far larger than s^(2/3), s^(5/3), since c is tiny. *So fix a typical outcome.* In particular
+**Typical.** Consider sums over one parameter x in an interval of length ≤ 4s, with a weight from a fixed finite list of piecewise Lipschitz functions of x/s and the shifts, the parameters running over all whole numbers or over those of one given parity, of a product of at most 90 conditions "the number (or length) ±x+d_i has a given label, or a label ≥ j, or is, or is not, in Y_R, Y₁, D_R, D₁"; and in the last stage the same with two parameters and conditions on ±x±x′ (halved)+d_i. For all integer shifts d_i the sum is within s^(2/3) (two parameters: s^(5/3)) of its mean, for all stages. One coin changes a sum by O(1) (or O(s)), so by McDiarmid this fails at scale s with probability at most exp(−s^(1/4)) for large s. The sum over all scales is small for large s₀. In the last stage with sets of density τ, τ₁ the means are far larger than s^(2/3), s^(5/3), since c is tiny. *So fix a typical outcome.* In particular
 
 > (T) for each interval A ⊂ I°s of length ≥ ωs/64 and all d, d′ with A+d, A+d′ ⊂ I°s, at least νs numbers x ∈ A have x, x+d, x+d′ all with label j.
 
@@ -301,7 +301,7 @@ As c, i ≤ 1−μ, **1 ≤ ι ≤ C for free elements: nothing runs low.**
 
 > Σ_y c(y)ι(y)/m = 1 for each class; F_x := Σ_yJ_I(x, y)ι(y)ι(ℓ(x, y))/(ϱ(x)c(x)) = 1 for x ∈ X; H_ℓ := Σ_{pairs with length ℓ}J_I(x, y)ι(x)ι(y)/i(ℓ) = 1 for ℓ ∈ Z.
 
-**Side tests.** Sums over one parameter with terms ≤ P/s, or two with terms ≤ P/s², of products of at most 90 factors: bounded given functions, ι, χ, and V (below). A given element occurs in O(1) terms, or O(s). A term is left out if an element occurs twice in it, or if it has V(x) and ι(x) at the same number. There are s^(O(1)) of them. *We require that at the start each lies between ν and C, and P ≤ s^(c₃/4).* The aim for a side test is its own value at the start. Always among them are:
+**Side tests.** Sums over one parameter with terms ≤ P/s, or two with terms ≤ P/s², of products of at most 90 factors: bounded given functions, ι, χ, and V (below). A given element occurs in O(1) terms, or O(s). A term is left out if an element occurs twice in it, or if it has V(x) and ι(x) at the same number. (In the last stage a normaliser with χ_g can contain O(1) terms in which one length occurs twice; leaving them out changes it by O(1/s), which goes into ω.) There are s^(O(1)) of them. *We require that at the start each lies between ν and C, and P ≤ s^(c₃/4).* The aim for a side test is its own value at the start. Always among them are:
 * (g) the normalisers with χ: Σcιχ_g/m, Σcιχ_gχ_{g′}/m, Σ_yJ_I(x, y)ι(y)ι(ℓ)χ_{g′}(y)/(ϱc(x));
 * (D1) Σ_{y core}J_I(x, y)ι(y)ι(ℓ); (D2) for core x ≠ x′ of one class, |x−x′| ≤ ωs: sΣ_{y core}J_I(x, y)J_I(x′, y)ι(y)ι(ℓ(x, y))ι(ℓ(x′, y)); (D3) Σ_{x∈A}cι/m for a fixed division of the core numbers of each class into intervals of length between ωs/8 and ωs/4;
 * (S1), for all x ∈ X, y ∈ X, ℓ ∈ Z, with w̄(x) = (waiting leaves with parent in the class of x)·c(x)/m(x):
@@ -366,7 +366,7 @@ K₁ depends on Δ, δ, ε only. *Sum of ω over all pieces:* P[s^(−1/2+1.2γ)
 
 For j = 0 the start of §4 is such a state: its 4s₀ elements beyond s₀²−1 are far fewer than t^(1−a) for t ≥ s₀²/4, and there are no short lengths.
 
-*Why point 2 passes on.* A stage uses in advance, all in [½s, 4s]: end nodes and their places, places of edges between pieces and end nodes: O(s^(0.7)); repairs: Cs^(1−c₄); the kept leaves of the stage before: Cs^(1−a). An interval [t, 2t] is met by O(1/κ) stages. Nothing depends on what earlier stages did, so C_a is the same for all stages.
+*Why point 2 passes on.* A stage uses in advance, all in [½s, 4s]: end nodes and their places, places of edges between pieces and end nodes: O(s^(0.7)); repairs: Cs^(1−c₄); the kept leaves of the stage before: Cs^(1−a). (In stage 0 the slots of the start also use at most Cs₀^(1−c₄) numbers z+i ≥ s₀²; for t ≥ s₀²/2 this is below t^(1−a).) An interval [t, 2t] is met by O(1/κ) stages. Nothing depends on what earlier stages did, so C_a is the same for all stages.
 
 ### 7.1 The nodes of the stage, and the counts
 
@@ -411,7 +411,7 @@ One step after the other; left over are at most s^(1−c₄) slots, numbers and 
 * **A slot** joins the kept leaves of this stage.
 * **A place z.** Take a kept leaf with parent on x, with y = z−x as in point 5 (z ≤ (1+5.1ε)s) or (Q1)(i) (z larger), and give it y. *In stage 0* for small z take an unused slot of depth i ≥ s₀² with high z+i free, as in §4.3(a); do not use the at most two slots whose far node is a neighbour of X₀. The far node is taken out of the order; its other neighbours come at s ≥ T₁.
 * **A number y with u ≥ 4.5.** Take a kept leaf of this stage with parent on x as in (Q1)(ii); give it y, with place x+y.
-* **A number y with u < 4.5: a switch.** Take a kept leaf on x and a matched triple {x₂, y₂, z}, z = x+y, y₂ ≥ y+εs/2, as in (Q2). Give y to the kept leaf, with place z. Now y₂ and the slot x₂ are free: x₂ joins the kept leaves, y₂ is the new left-over number. After at most 11 switches u ≥ 4.5. *(In each step one triple of the matching or one kept leaf used before spoils O(1) choices for a given y.)*
+* **A number y with u < 4.5: a switch.** Take a kept leaf on x and a matched triple {x₂, y₂, z}, z = x+y, y₂ ≥ y+εs/2, as in (Q2). Give y to the kept leaf, with place z. Now y₂ and the slot x₂ are free: x₂ joins the kept leaves, y₂ is the new left-over number. After at most 12 switches u ≥ 4.5. *(In each step one triple of the matching or one kept leaf used before spoils O(1) choices for a given y.)*
 
 **The kept leaves of stage j−1 that are still there,** at most Cs^(1−a), parents on x ≤ 0.6s: each gets a free number y ∈ [1.2s, 1.9s] at the other end with x+y a free place: ≥ 0.6s choices, Cs^(1−a) of them spoiled.
 
@@ -432,7 +432,7 @@ s = s_j ∈ [N₁/200, (1+κ)N₁/200). All that is not placed yet belongs to th
 
 ### 8.1 End nodes
 
-Take the whole rest of F₀, and the neighbours of q, as one parcel (a forest). End nodes: all nodes next to a placed node, all neighbours of q, the cut nodes for L = n^(1/2−γ), and lowest common ancestors. There are at most n^(1/2+1.1γ). q is not one of them. Each gets a free number y ∈ [N₁/4, 3N₁/4], not in Y_R or Y₁, such that its lengths to placed neighbours are free, different, and not in D_R or D₁. These lengths are ≤ 3N₁/4+T. All conditions together exclude at most Cτn values.
+Take the whole rest of F₀ except the k₁ kept leaves, and the neighbours of q, as one parcel (a forest). End nodes: all nodes next to a placed node, all neighbours of q, the cut nodes for L = n^(1/2−γ), and lowest common ancestors. There are at most n^(1/2+1.1γ). q is not one of them. Each gets a free number y ∈ [N₁/4, 3N₁/4], not in Y_R or Y₁, such that its lengths to placed neighbours are free, different, and not in D_R or D₁. These lengths are ≤ 3N₁/4+T. All conditions together exclude at most Cτn values.
 
 ### 8.2 The counts
 

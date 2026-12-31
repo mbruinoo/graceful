@@ -201,8 +201,8 @@ leaf neighbours; for degree 2 or more nothing is excepted.
 
 ### `TwoStars/`: large trees with two leafy nodes, exactly graceful
 
-**Proved in Lean** (`two_leafy_nodes_graceful`): the theorem of [`two_stars_B_31dec.md`](../notes/proofs/two_stars_B_31dec.md), §0, without its
-corollary. Files and differences from the page: [`TwoStars/PLAN.md`](TwoStars/PLAN.md). `lake build TwoStars`.
+**Proved in Lean** (`two_leafy_nodes_graceful`): the theorem of [`two_stars_B_31dec.md`](../notes/proofs/two_stars_B_31dec.md), §0, and its
+corollary (`TwoStars.hang_graceful`). Files and differences from the page: [`TwoStars/PLAN.md`](TwoStars/PLAN.md). `lake build TwoStars`.
 
 ### `SmallPower/`: every tree, error below every power of n
 
