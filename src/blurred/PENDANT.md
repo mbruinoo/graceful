@@ -1,6 +1,6 @@
 # Long stretches, and any number of leaves at almost every node
 
-31 Dec 2026 · follows the brief [`2026-12-31_pendant_leaves.md`](../../notes/briefs/2026-12-31_pendant_leaves.md) · programs in [`pendant/`](pendant/) ([output](pendant/run.out)) · picture [`pendant_fig.py`](../figs/pendant_fig.py) · one writer, **unrefereed** · no computation is needed for the proof
+31 Dec 2026 · follows the brief [`2026-12-31_pendant_leaves.md`](../../notes/briefs/2026-12-31_pendant_leaves.md) · programs in [`pendant/`](pendant/) ([output](pendant/run.out)) · picture [`pendant_fig.py`](../figs/pendant_fig.py) · one writer; [referee A](../../tools/meet/referee/pendant_A.md): Theorems P and P2 stand, wording only; **unrefereed** until a reader B has checked it · no computation is needed for the proof
 
 ## 0. The result
 
@@ -8,11 +8,11 @@ Let T be a tree and let T′ be what is left when some of its leaves are taken a
 
 > **Theorem P (unrefereed).** *If every stretch of T′ has at least 90,000·√N′ edges, and **at most one end node of T′** lost leaves, then T has an α-labelling. So it is graceful.*
 
-**Any number of leaves may have been taken away, at any inner nodes and at one end node.** They may outnumber T′ by any factor; only N′ counts. There is no bound on the degrees, and no exception.
+**Any number of leaves may have been taken away, at one end node and at any inner nodes that are far enough apart** (a node that lost a leaf ends a stretch, so two of them are at least 90,000·√N′ apart). They may outnumber T′ by any factor; only N′ counts. There is no bound on the degrees, and no exception.
 
 *Example.* Take any tree with m edges, replace each edge by a path of ℓ ≥ 8.1·10⁹·m edges, then hang any number of leaves at any of the old nodes other than its ends, and at one end. The result is graceful.
 
-> **Theorem P2 (unrefereed).** *Two end nodes of T′ may have lost leaves, if every branch node of T′ has exactly three neighbours in T′ and lost at least one leaf.*
+> **Theorem P2 (unrefereed).** *With the same condition on the stretches, two end nodes of T′ may have lost leaves, if every branch node of T′ has exactly three neighbours in T′ and lost at least one leaf.*
 
 Theorem P with no leaf lost is [Theorem 11](../../notes/proofs/spread_B.md) with a larger constant. What is new against the lead in [my report](../../notes/proofs/long_stretches_fresh_31dec.md) §5: **nodes with an odd number of neighbours in T′ are done** (Lemma 2, by hand), and one end node.
 
