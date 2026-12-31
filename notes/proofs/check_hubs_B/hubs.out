@@ -1,0 +1,26 @@
+exhaustive g=2, k<=14: worst |e| = 1 (bound 6)
+exhaustive g=3, k<=10: worst |e| = 1 (bound 7)
+exhaustive g=4, k<=8: worst |e| = 1 (bound 8)
+exhaustive g=5, k<=6: worst |e| = 2 (bound 9)
+exhaustive g=7, k<=5: worst |e| = 2 (bound 11)
+exhaustive numberings: 4017448
+random, 6000 trees: worst by g {2: 1, 3: 1, 4: 2, 7: 3, 20: 7, 100: 24}
+large g=2 k=500000 onehub: |e| = 0
+large g=2 k=500000 allsingle: |e| = 1
+large g=2 k=500000 halfhalf: |e| = 1
+large g=2 k=500000 bigfirst: |e| = 0
+large g=2 k=500000 random: |e| = 1
+large g=3 k=300000 onehub: |e| = 1
+large g=3 k=300000 allsingle: |e| = 1
+large g=3 k=300000 halfhalf: |e| = 1
+large g=3 k=300000 bigfirst: |e| = 1
+large g=3 k=300000 random: |e| = 1
+large g=30 k=10000 onehub: |e| = 1
+large g=30 k=10000 allsingle: |e| = 1
+large g=30 k=10000 halfhalf: |e| = 1
+large g=30 k=10000 bigfirst: |e| = 1
+large g=30 k=10000 random: |e| = 11
+control forward: 48 of 60 trees above g+4, largest |e| = 999
+control allbottom: 54 of 60 trees above g+4, largest |e| = 1600
+control noshift: 48 of 60 trees above g+4, largest |e| = 1000
+control alternate: 50 of 60 trees above g+4, largest |e| = 999
