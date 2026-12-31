@@ -1,4 +1,4 @@
-# Picture for src/blurred/EXACT.md: the finish on a real tree of 15 nodes, and the strip. Re-checks the labelling.
+# Picture for src/blurred/TWO_STARS.md: the finish on a real tree of 15 nodes, and the strip. Re-checks the labelling.
 import os,numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon,Arc
 M=14; u,v,a=0,14,9

@@ -1,0 +1,5 @@
+strip 2000 90 9 max |b-formula|*w 1 max |2h-formula|*w 2 max |2h-(1+b)|*w 8 sums equal True max b*w<=w True
+strip 2002 91 12 max |b-formula|*w 1 max |2h-formula|*w 2 max |2h-(1+b)|*w 11 sums equal True max b*w<=w True
+joint >= product: no failure
+F: at most 12 terms; H, l not in {g,M-g}: at most 22 ; H at l=g or M-g: at least 501
+repair, b even: at most 4 ; b odd, first b allowed: at most 5 ; excluded b that are really bad: 416

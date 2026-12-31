@@ -1,0 +1,7 @@
+n=    60 trees=20  edges that must leave 0.331 n   of these inner, beyond any leaf reserve 0.148 n (least 0.067)   leaves 0.375 n
+n=   120 trees=20  edges that must leave 0.345 n   of these inner, beyond any leaf reserve 0.156 n (least 0.108)   leaves 0.375 n
+n=   250 trees=20  edges that must leave 0.359 n   of these inner, beyond any leaf reserve 0.162 n (least 0.132)   leaves 0.372 n
+n=   500 trees=20  edges that must leave 0.387 n   of these inner, beyond any leaf reserve 0.181 n (least 0.164)   leaves 0.364 n
+n=  1000 trees=20  edges that must leave 0.422 n   of these inner, beyond any leaf reserve 0.193 n (least 0.165)   leaves 0.368 n
+n= 10000 trees= 3  edges that must leave 0.593 n   of these inner, beyond any leaf reserve 0.301 n (least 0.299)   leaves 0.369 n
+n=100000 trees= 3  edges that must leave 0.756 n   of these inner, beyond any leaf reserve 0.423 n (least 0.422)   leaves 0.368 n

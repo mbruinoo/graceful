@@ -1,5 +1,5 @@
 #!/bin/bash
-# Exact labellings by the method of EXACT.md; every line GRACEFUL is an independent check from the definition.
+# Exact labellings by the method of TWO_STARS.md; every line GRACEFUL is an independent check from the definition.
 # "stars 0.2" and the controls are meant to show where the practical constants give out; odd n changes the special nodes.
 cd "$(dirname "$0")"; B=${TMPDIR:-/tmp}/exact_bin; g++ -O2 -std=c++17 -o $B exact.cpp
 run(){ timeout 175 $B "$@" > $B.$1.$2.$7 2>&1; }
