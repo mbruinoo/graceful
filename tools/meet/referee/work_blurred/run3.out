@@ -1,0 +1,16 @@
+== controls on K
+honest accepted
+no balancing (larger classes both low) rejected
+two-colouring broken in one chunk rejected
+C 400 bound from dealt levels 658, dealt order 184, breadth-first order 790
+C 4000 bound from dealt levels 3777, dealt order 1554, breadth-first order 2261
+== concentration: change of sum p_e under one swap, vs 8 s D lambda/G'
+lambda 15.6 worst change 0.5896 allowed 41.3116
+== W: greedy layout, windows, S(m) size, inside bounds (asserted)
+random 100000 4 s 50 C 2000 blocks/C 0.940..1.075 conn/C 0.139 |S| 5 <= 261
+ary 100000 4 s 100 C 5000 blocks/C 0.955..1.064 conn/C 0.120 |S| 4 <= 321
+random 200000 4 s 100 C 5000 blocks/C 0.968..1.033 conn/C 0.067 |S| 5 <= 321
+path 20000 2 s 40 C 2000 blocks/C 0.979..1.025 conn/C 0.050 |S| 1 <= 321
+comb 99999 4 s 50 C 2000 blocks/C 0.956..1.054 conn/C 0.094 |S| 1 <= 261
+ary 5000 4 s 7 C 60 blocks/C 0.483..1.767 conn/C 1.250 |S| 3 <= 72
+random 200000 6 s 10 C 200 blocks/C 0.710..1.385 conn/C 0.600 |S| 2 <= 141
