@@ -162,7 +162,7 @@ theorem frame_far_core (hT : G.IsTree) (u v x x' a b z h : V) (M : ℤ) (uv : ¬
             nums := ?_
             lens := by rw [inside_image es mem cover]; exact lsn.2
             leaf := ?_
-            evenE := ?_ }⟩
+            evenE := ?_, Eleaf := ?_ }⟩
   · intro p hp
     simp only [mem_insert, mem_singleton] at hp
     rcases hp with e | e | e | e <;> rw [e]
@@ -209,5 +209,19 @@ theorem frame_far_core (hT : G.IsTree) (u v x x' a b z h : V) (M : ℤ) (uv : ¬
     · rw [fv]; exact par
     · rw [fx]; exact dvd_add par (dvd_refl _)
     · rw [fx']
+  · intro w hw
+    have xv : x ≠ v := fun h => uv (h ▸ ux)
+    simp only [mem_insert, mem_singleton] at hw
+    rcases hw with hw | hw | hw | hw <;> rw [hw]
+    · exact ⟨fun h => G.loopless.irrefl _ h.1, fun h => du h.2⟩
+    · exact ⟨fun h => dv h.2, fun h => G.loopless.irrefl _ h.1⟩
+    · exact ⟨fun h => dx h.2, fun h => dx h.2⟩
+    · refine ⟨fun h => no_triangle hT ux xx h.1, fun h => ?_⟩
+      have c : (G.neighborFinset x').card = 1 := by rw [card_neighborFinset_eq_degree]; exact h.2
+      obtain ⟨z, hz⟩ := card_eq_one.1 c
+      have h1 : x ∈ G.neighborFinset x' := (mem_neighborFinset ..).2 xx.symm
+      have h2 : v ∈ G.neighborFinset x' := (mem_neighborFinset ..).2 h.1.symm
+      rw [hz, mem_singleton] at h1 h2
+      exact xv (h1.trans h2.symm)
 
 end TwoStars
