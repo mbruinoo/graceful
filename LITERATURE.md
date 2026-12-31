@@ -282,4 +282,9 @@ Read marks are reader B's ([`exact_blocks_B`](notes/proofs/exact_blocks_B_31dec.
 | [Barrientos, Krop](https://arxiv.org/abs/1402.0196) | the same with an "excess" of the levels: numbers up to m + excess; nearest relative of Theorem A | **passages** (introduction, set-up, Theorem 2.2) |
 | [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) | Δ ≤ ηn/ln n: all lengths distinct, numbers up to (1+γ)n | **passages** (statements, §1, §3.1, §5, Definition 19) |
 | [Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331) | every large tree, any degree: at least (1−ε)n distinct lengths with numbers exactly n | **passages** (statements, §1, §3) |
+| [Rosa, Širáň 1995](https://doi.org/10.1002/jgt.3190190207) | at least 5n/7 distinct lengths on every tree; an error of about 2n/7 in README 47's sense | **not read** (search summary of the abstract) |
+| Erdős, Hell, Winkler, *Bandwidth versus bandsize*, Ann. Discrete Math. 41 (1989) 117–129 | bandsize and gracesize introduced | **not opened** (host blocked); as quoted in 2511.11331 |
+| [Okechukwu, arXiv:2611.01340](https://arxiv.org/abs/2611.01340) (2026) | relaxed labellings and graceful supertrees with 2m − diam edges | **passages** (introduction, §2) |
+| [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Ringel's conjecture | cyclic lengths; not the line | **passages** (introduction) |
 
+Whether README 47 is in print: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31dec.md) (31 Dec 2026): the o(n) form follows from 2511.11331; no rate found.
