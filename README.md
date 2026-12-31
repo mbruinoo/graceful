@@ -7305,6 +7305,12 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 ![a tree of 15 nodes cut into five pieces and its linear diagram, error 1](figures/tighter_B.png)
 
+**Leaves cost only logarithms (Proved; 31 Dec 2026).** Every tree on n ≥ 2 nodes of which N are not leaves can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within 61·√(N·log₂ n) + 56·(log₂ n + 2)² of k**, whatever the shape and however many leaves hang where. By hand, with its constants.
+Two inner nodes, one numbered from each end, share a stretch of numbers for their leaves and use every length there once. With N = √n the error is about n^(1/4). [Proof](notes/proofs/exact_split_B_31dec.md) (reader B), [referee A](tools/meet/referee/split_A.md), first writer [`EXACT_SPLIT.md`](src/blurred/EXACT_SPLIT.md).
+For enormous leaf counts more is known: [Liu 2026](https://arxiv.org/abs/2612.24069) has *graceful* from 10^1500 edges per inner node on.
+
+![two hubs share a stretch; a real tree of 23 nodes numbered so, error 1](figures/shared_leaves.png)
+
 **Every tree, n^(6/13) (Proved; 31 Dec 2026).** There is a constant K so that every tree on n ≥ 2 nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(6/13)·(log₂ n)³ of k** (6/13 = 0.4615…). Nothing is assumed about the tree; K is not computed: growth, not sizes one can draw. By hand.
 Sort the pieces of the tree into classes of equal pieces and run all classes side by side, each at a constant speed. [Proof](notes/proofs/exponent_down_B_31dec.md) (reader B), [referee A](tools/meet/referee/down_A.md), first writer [`EXPONENT_DOWN.md`](src/blurred/EXPONENT_DOWN.md). It rests on the lemmas of the next result. This way of counting cannot go below order n^(1/3) (section 8 there).
 
