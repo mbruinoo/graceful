@@ -1,6 +1,6 @@
 # Almost every tree is graceful: the whole proof in one file (reader B, 31 Dec 2026)
 
-[Brief](../briefs/2026-12-31_almost_all_reader_B.md) · first version [`ALMOST_ALL.md`](../../src/blurred/ALMOST_ALL.md) · referees [A1](../../tools/meet/referee/almost_all_A1.md), [A2](../../tools/meet/referee/almost_all_A2.md) · own check [`check_almost_all_B/`](check_almost_all_B/) ([output](check_almost_all_B/output.txt)) · status: not set here
+[Brief](../briefs/2026-12-31_almost_all_reader_B.md) · first version [`ALMOST_ALL.md`](../../src/blurred/ALMOST_ALL.md) · referees [A1](../../tools/meet/referee/almost_all_A1.md), [A2](../../tools/meet/referee/almost_all_A2.md) · own check [`check_almost_all_B/`](check_almost_all_B/) ([output](check_almost_all_B/output.txt)) · status: **Proved** (README §49); the five slips found by the [fresh reader](almost_all_fresh_31dec.md) are corrected here by the helm, in that reader's words
 
 ## 0. The result
 
@@ -252,7 +252,7 @@ as s_k/50 ≥ 1/300 > μ. (|x−(N−y)| ≤ 35U makes the cells differ by at mo
 * **(ii) Leaves inside a block.** For every y add (b(y) minus the mean of b over its block) to J(·→y), spread over the partner blocks. Parent totals do not change, because each parent gets the sum over a block, which is 0.
 * **(iii) The chain.** Now b is constant on each block, thin numbers and x\* are done, and Σb = 0. Let Φ_B be the sum of b over the blocks up to B. For each pair of neighbouring blocks B, B⁺ add Φ_B to B and −Φ_B to B⁺, both spread over all pairs with the same common partner blocks. No parent total changes, and each block's leaves receive Φ_B−Φ_{B⁻}, their missing amount.
 
-**What it costs.** Φ_B/U is a sum of residuals of leaves up to B minus those of the parents that were moved there; parents are moved past at most 40 cells. So at the high end it is ∓R₁ and at the low end ∓R₂ up to the residuals of at most 40 cells, which are part of t₁, t₂ (the table's part) or O(ε+log n/U). By Lemma 3: |Φ_B|/U ≤ t₁+3·10^(−5)+C(ε+log n/U) for blocks at the high end, with t₂ at the low end; the oscillation has mean 0 on each block and does not enter. A pair is changed by (i), (ii) once and by (iii) at most twice, each time spread over at least 19U numbers. So for a pair low x, high y, U times the change of J(x→y) plus U times the change of J(y→x) is at most
+**What it costs.** Φ_B/U is a sum of residuals of leaves up to B minus those of the parents that were moved there. For blocks up to cell 125, Φ_B/U is a sum of some of the residuals counted in t_k, plus at most O(ε+log n/U), so at most t_k+C(ε+log n/U) directly. Further in, everything from the table's part has passed B, and parents in transit are within 40 cells. So at the high end it is ∓R₁ and at the low end ∓R₂ up to the residuals of at most 40 cells, which are part of t₁, t₂ (the table's part) or O(ε+log n/U). By Lemma 3: |Φ_B|/U ≤ t₁+3·10^(−5)+C(ε+log n/U) for blocks at the high end, with t₂ at the low end; the oscillation has mean 0 on each block and does not enter. A pair is changed by (i), (ii) once and by (iii) at most twice, each time spread over at least 19U numbers. So for a pair low x, high y, U times the change of J(x→y) plus U times the change of J(y→x) is at most
 
 > [4(t₁+t₂)+o₁+o₂]/19+2·10^(−5)+C(ε+log n/U) ≤ θ+2·10^(−5)+C(ε+log n/U).
 
@@ -312,7 +312,7 @@ C is placed by the free draw conditioned on the event 𝒢 that no element is us
 
 A test is a weighted sum of products of factors. *Rule for all tests* (A2's R2): **a term is left out if an element occurs twice in it, if two lengths in it agree, or if a slot value V(x) and a number factor ι(x) at the same number x occur in it.** (A number cannot carry a slot and be free.)
 
-**Core tests.** For all x ∈ X, free ℓ, hook places e, and g ≠ g′ numbers of S. "(g)", "(g, g′)": also with the further factors ι(|·−g|), or ι(|·−g|)ι(|·−g′|), at the variable marked •.
+**Core tests.** For all x ∈ X, free ℓ, hook places e, and g ≠ g′ numbers of S, both different from x in F_x. "(g)", "(g, g′)": also with the further factors ι(|·−g|), or ι(|·−g|)ι(|·−g′|), at the variable marked •.
 
 | test | sum | versions | ideal value Φ° |
 |---|---|---|---|
@@ -428,6 +428,8 @@ Notation of Switches, §§1, 2, with its P now P_F = n^c, c ≤ 10^(−6). (Its 
 * **(S3′)** Switches (S3), with f and f′ usable.
 * **(S4′)** Switches (S4) for lists without long lengths, where the pairs contain no long length.
 
+**(S1)**: as in Switches, with P_F.
+
 **Theorem 3.** *For n large: if (S1), (S2′), (S3′), (S4′) hold and ΣA+ΣY+ΣD is even, the leaves can be matched to Y so that the lengths |a−y| are exactly D, each once.*
 
 *Proof.* We go through Switches §§3–5. What is not mentioned stays as it is there.
@@ -514,7 +516,7 @@ row 1: p = u, p+q = f′; row 2: p = q, p = u, q = u′, |p−q| = |u−p| or |u
 
 So everything new is free and all edges have length ≤ N/2, **for every element v in the list, also one next to the front.** (With t from 1 on, as in Switches §6, y₁ or a₂ can fall into the front's cells: A2's R5.)
 
-*Two tests.* *Pairs:* for each list of at most 40 (or of one or two) free values of one kind and parity, and the wanted parities: (1/n²)Σ over the pair of the product of its two factors and those of a₁, y₂ for each member: at most 82 factors. *Values t:* for each (a, y, z) in these ranges with even sum: (1/n)Σ_t V(a₂)ι(y₁)ι(|t|)ι(|g+t|). There are n^(O(1)) tests.
+*Two tests.* *Pairs:* for each list of at most 40 (or of one or two) free values of one kind and parity, and the wanted parities: (1/n²)Σ over the pair of the product of its two factors and those of a₁, y₂ for each member: at most 82 factors. *Values t:* for each (a, y, z) in these ranges with even sum, a₁ ≠ a and a₁ ≠ y: (1/n)Σ_t V(a₂)ι(y₁)ι(|t|)ι(|g+t|). There are n^(O(1)) tests.
 
 *Coincidences in the pairs test,* for members i, j of the list; each is one linear equation:
 
@@ -552,7 +554,7 @@ With δ = 10^(−15) all five hold with probability tending to 1. By Theorem 1, 
 
 ## 8. Reader B's own check: **stands with changes**
 
-No gap was found. The first version is right after the repairs of A1 and A2 and the small ones below, all built in. No status is set here.
+No gap was found. The first version is right after the repairs of A1 and A2 and the small ones below, all built in. 
 
 **What remains machine-only.** Lemma 1, T1–T7: a table with 0.35μ or more to spare. I did not look for a table made by hand. Everything else is by hand, from Front, Base, Switches and the theorems quoted there (Ehard–Glock–Joos; Montgomery), whose proofs I did not check.
 
@@ -578,7 +580,7 @@ No gap was found. The first version is right after the repairs of A1 and A2 and 
 | 6; 2,430,013 | 10,000 | 0.0040 | 0.063 | 0.0020 / 0.0018 | 0.0013 / 0.0017 |
 | 6; 12,150,067 | 50,000 | 0.0008 | 0.016 | 0.0020 / 0.0018 | 0.0020 / 0.0020 |
 
-  The flux goes down like U/N, as Lemma 3 says, and the least entries go up to the table's margin 0.00215. In the first line ε = 0.002 is too large for the chain, and the repair fails; that agrees with "ε below an absolute constant". (L1) holds to 10^(−7) and (L2) to 10^(−12) in all three. The last two columns are lower bounds for all partner pairs, not samples.
+  The flux goes down like U/N until it meets the term log n/U, and the least entries go up to the table's margin 0.00215. In the first line ε = 0.002 is too large for the chain, and the repair fails; that agrees with "ε below an absolute constant". (L1) holds to 10^(−7) and (L2) to 10^(−12) in all three. The last two columns are lower bounds for all partner pairs, not samples.
 * [`ranges.py`](check_almost_all_B/ranges.py): every row of the tables in §6 with the real front, U = 3 and 9, N = 3,000 to 20,000, for elements next to both ends, the longest and shortest lengths and random ones: all new elements free, all parities right, all edges allowed by (L4); only the listed coincidences occur.
 * [`table_B.py`](check_almost_all_B/table_B.py): T1–T7 and (2.1) in fractions.
 
