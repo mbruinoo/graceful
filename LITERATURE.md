@@ -271,3 +271,15 @@ Details and read marks: [`notes/lit_constant_30dec.md`](notes/lit_constant_30dec
 | [Gallian, DS6 v26](https://www.combinatorics.org/files/Surveys/ds6/ds6v26-2023.pdf) | state of k-equitable and A-cordial trees | **passages** |
 | Barrientos, Dejter, Hevia, *Equitable labelings of forests*, Combin. and Graph Theory 1 (1995) 1–26 | forests, k = 3, 4, bounded degree, Bloom's sense of k-equitable | **not read** (survey only) |
 | [Cichacz](https://arxiv.org/abs/2409.09136), E_A-cordial | edge-labelled variant; paths | **abstract** |
+
+## The line: nearly graceful and exact blocks, 31 December 2026
+
+Read marks are reader B's ([`exact_blocks_B`](notes/proofs/exact_blocks_B_31dec.md) §7, [`blurred_B`](notes/proofs/blurred_B_31dec.md)).
+
+| source | what it gives | read |
+|---|---|---|
+| [Van Bussel 2002](https://doi.org/10.37236/1621), relaxed graceful labellings | level by level numbering: all lengths distinct, numbers up to 2m − diameter | **passages** (introduction, Theorem 1 with proof) |
+| [Barrientos, Krop](https://arxiv.org/abs/1402.0196) | the same with an "excess" of the levels: numbers up to m + excess; nearest relative of Theorem A | **passages** (introduction, set-up, Theorem 2.2) |
+| [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) | Δ ≤ ηn/ln n: all lengths distinct, numbers up to (1+γ)n | **passages** (statements, §1, §3.1, §5, Definition 19) |
+| [Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331) | every large tree, any degree: at least (1−ε)n distinct lengths with numbers exactly n | **passages** (statements, §1, §3) |
+
