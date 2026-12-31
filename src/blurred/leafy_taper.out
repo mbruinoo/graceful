@@ -1,0 +1,9 @@
+power law: theta 0.3 kappa 0.5 left side 1.3474  right side 1.4142
+power law: theta 0.25 kappa 0.3 left side 1.2164  right side 1.2311
+power law: theta 0.3 kappa 0.4 left side 1.2882  right side 1.3195
+power law: theta 0.35 kappa 0.6 left side 1.4514  right side 1.5157
+{'r': 0.1, 't0': 60, 'step': 4, 't1': 160, 'T1': 320, 'R': 160, 'unknowns': 5562, 'status': 0, 'time': 0, 'stars before t0, both ends': 0.0, 'stars beyond t0, one end': 0.0, 'leaf share at': {60: 0.0727, 120: 0.2, 180: 0.0111, 240: 0.0555}}
+{'r': 0.05, 't0': 60, 'step': 6, 't1': 320, 'T1': 600, 'R': 320, 'unknowns': 9347, 'status': 0, 'time': 0, 'stars before t0, both ends': 0.0, 'stars beyond t0, one end': 0.0, 'leaf share at': {60: 0.1875, 120: 0.0977, 180: 0.05, 240: 0.05}}
+{'r': 0.05, 't0': 60, 'step': 6, 't1': 60, 'T1': 600, 'R': 320, 'unknowns': 9304, 'status': 0, 'time': 0, 'stars before t0, both ends': 0.0, 'stars beyond t0, one end': 0.0, 'leaf share at': {60: 0.0966, 120: 0.0157, 180: 0.0224, 240: 0.05}}
+{'r': 0.02, 't0': 60, 'step': 15, 't1': 900, 'T1': 1500, 'R': 900, 'unknowns': 10462, 'status': 0, 'time': 0, 'stars before t0, both ends': 0.191, 'stars beyond t0, one end': 0.0, 'leaf share at': {60: 0.0588, 120: 0.0019, 180: 0.0, 240: 0.02}}
+{'r': 0.02, 't0': 60, 'step': 15, 't1': 60, 'T1': 1500, 'R': 900, 'unknowns': 10406, 'status': 0, 'time': 0, 'stars before t0, both ends': 0.191, 'stars beyond t0, one end': 0.0, 'leaf share at': {60: 0.0864, 120: 0.0, 180: 0.0, 240: 0.0}}

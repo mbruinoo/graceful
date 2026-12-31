@@ -1753,3 +1753,9 @@ Two waiting leaves whose numbers can be chosen in two ways. In the first way the
 How lopsided an edge sits on the number line: add its two numbers and compare with N, the largest number. The edge 5–9 in a tree with numbers 0 to 9 has offset |5 + 9 − 9| = 5; the edge 0–9 has offset 0. In a graceful tree with few leaves almost every edge must have a small offset.
 
 ![the offsets of the edges of a graceful path of 10 nodes](figures/beyond.png)
+
+## Extra star
+
+In the plan for large trees: a node with 12 leaves that is put near an end of the number line, just behind the nodes that supply the longest lengths. Numbers near the ends need nodes with many neighbours. The extra stars (red) supply them, so the rest of the tree may have fewer leaves.
+
+![what stands on the numbers near the left end: ordinary nodes, extra star centres, waiting leaves](figures/leafy.png)
