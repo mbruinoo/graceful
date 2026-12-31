@@ -96,7 +96,7 @@ So there is ample room at the scale of a cell. *Not shown:* the same inside the 
 
 ## 5. What is missing: two lemmas
 
-*Since then: Lemma S is written out in [`STAGE.md`](STAGE.md) (second version, after two referees; not yet refereed again); what remains is listed there in §5.*
+*Since then: Lemma S is written out in [`STAGE.md`](STAGE.md), and the corner in [`CORNER.md`](CORNER.md), without Lemma K and without the condition on bare paths (both unrefereed). What remains is the last part, near the middle.*
 
 > **Lemma K (corner).** *For every σ > 0 and λ > 0 there is a law as in §4 with exact shares at every number and place, all leaf shares ≥ μ(σ, λ) > 0, that becomes the law of §2.*
 
