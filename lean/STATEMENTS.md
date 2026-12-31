@@ -153,6 +153,15 @@ No gap was found in the written proof. Not formalised: the running time, and the
 
 **Second run (acting helm, 31 Dec 2026).** Built from the same files on a separate Lean 4.37.0-rc2 and Mathlib: no error; `leanchecker` replays every file; the same three axioms. A statement written independently ([`EverySecondStatement.lean`](Nearly/EverySecondStatement.lean)): sort the n−1 edge lengths, shortest first; then the k-th entry a_k has |a_k − k| ≤ 4√n for every k. It follows from `Nearly.every_tree`.
 
+## Large trees with two leafy nodes are graceful
+
+**Checked by Lean: for every γ with 0 < γ ≤ 1/10 there are c > 0 and n₀ such that a tree on n ≥ n₀ nodes is graceful when two of its nodes have at least n^(1−c) leaves each, at least n^(1−c) other nodes have two or more leaves, every other node has at most n^(1/2−2γ) neighbours, and those two nodes have at most that many neighbours that are not leaves.**
+Theorem `two_leafy_nodes_graceful`; [README 49](../README.md), [proof on paper](../notes/proofs/two_stars_B_31dec.md), [files](TwoStars/PLAN.md). Exactly graceful, no error; but only for these trees, and n₀ is not computed.
+
+* **Not in Lean:** the page's corollary (hang leaves on two nodes of a tree).
+* Axioms: the three standard ones. No `sorry`, no `native_decide`. `lake build TwoStars`. The claim alone, from Mathlib's definitions: [`TwoStarsChallenge.lean`](TwoStarsChallenge.lean), with [`two_stars.json`](two_stars.json) for `lake comparator` (not run yet).
+* **Second run (acting helm, 31 Dec 2026).** Built from the same files on a separate Lean 4.37.0-rc2 and Mathlib: no error; `leanchecker` replays all 86 files; the same three axioms. The page's statement written out once more with other Mathlib notions ([`SecondStatement.lean`](TwoStars/SecondStatement.lean)) is accepted as proved by `two_leafy_nodes_graceful`.
+
 ## Every tree is graceful up to an error below every power of n
 
 **Checked by Lean: for every ε > 0 there is a K such that the nodes of every tree with n ≥ 2 nodes can be numbered 0, …, n−1, each number once, with the k-th shortest edge within K·n^ε of k, for every k.**

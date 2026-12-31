@@ -199,6 +199,11 @@ branch" means degree 3 or more. "Not on v" means neither v itself nor joined to 
 leaf neighbours; for degree 2 or more nothing is excepted.
 **Not covered:** anything about labels. That each step has a ready line is an **Observation** and is not in Lean.
 
+### `TwoStars/`: large trees with two leafy nodes, exactly graceful
+
+**Proved in Lean** (`two_leafy_nodes_graceful`): the theorem of [`two_stars_B_31dec.md`](../notes/proofs/two_stars_B_31dec.md), §0, without its
+corollary. Files and differences from the page: [`TwoStars/PLAN.md`](TwoStars/PLAN.md). `lake build TwoStars`.
+
 ### `SmallPower/`: every tree, error below every power of n
 
 **Proved in Lean** (`SmallPower.small_power`): for every ε > 0 there is `K` such that every tree on `n` nodes has a

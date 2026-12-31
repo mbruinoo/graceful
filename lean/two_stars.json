@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TwoStarsChallenge",
+  "solution_module": "TwoStars.Main",
+  "theorem_names": ["two_leafy_nodes_graceful"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
