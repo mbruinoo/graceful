@@ -1,6 +1,6 @@
 # A vanishing share of leaves: every large tree of bounded degree with n^(1−c) leaves is graceful (reader B, 31 Dec 2026)
 
-[Brief](../briefs/2026-12-31_vanishing_readerB.md) · written from [VANISHING, version 2](../../src/blurred/VANISHING.md), [the leafy proof](leafy_B_31dec.md), [PATHLIKE §1](../../src/blurred/PATHLIKE.md) and the reports of [referee A](../../tools/meet/referee/vanishing_A.md) and [on PATHLIKE](../../tools/meet/referee/pathlike_A.md) · own check [`check_vanishing_B/`](check_vanishing_B/) · status: not set here. **The argument was changed in one place (§5, §15 item 1), so a fresh reader must follow.**
+[Brief](../briefs/2026-12-31_vanishing_readerB.md) · written from [VANISHING, version 2](../../src/blurred/VANISHING.md), [the leafy proof](leafy_B_31dec.md), [PATHLIKE §1](../../src/blurred/PATHLIKE.md) and the reports of [referee A](../../tools/meet/referee/vanishing_A.md) and [on PATHLIKE](../../tools/meet/referee/pathlike_A.md) · own check [`check_vanishing_B/`](check_vanishing_B/) · **status: Proved** (31 Dec 2026), after the [fresh reader](vanishing_fresh_31dec.md): stands, no argument changed; the six corrections of wording W1–W6 of that report are in the text below. All readers are AI models; no mathematician has read it yet.
 
 ## 0. The result
 
@@ -86,7 +86,7 @@ Here s = 1. α = ½−ε−h, β = (1+κ)(½+ε+h), I = [α, β]; **core numbers
 *The limit picture* (units u, v; ε, h/ε → 0; h/ε ≤ 8ε/λ): inner edges have v uniform on [0, 10), u = v/2+ξ′, ξ′ uniform on [−1, 1]. Numbers u ∈ [−1, 6] occur, with a density that is a trapezoid with slopes on [−1, 1] and [4, 6]. I° is [−0.8, 5.8], R is |u−u′| ≤ 1.8, 0 ≤ u+u′ < 10. This picture contains neither λ nor ε. So the constants read off from it are absolute.
 
 **Lemma 2.** *There is a function U on (0, ∞), 0 outside I, with μ ≤ U ≤ 1 on I, Σ_jU(t/(1+κ)^j) = 1 for all t > 0, U ≤ 1−μ where two terms of the sum are positive (never more than two are), and U ≥ 1/A on I°. For every function ψ with |ψ−1| ≤ ε on I, of variation ≤ 1, with ∫Uψ = ∫U, there are, the same at both ends:*
-* *c with μU ≤ c ≤ (1−μ)U, c ≥ 1/A on I°, and i on [1, 1+κ), μ ≤ i ≤ 1−μ;*
+* *c with μU ≤ c ≤ (1−μ)U, c ≥ 1/A on I°, ψU−c ≥ μU on I (the share of the leaves), and i on [1, 1+κ), μ ≤ i ≤ 1−μ;*
 * *kernels K_I(x, y) ≥ 0 (x low, y high) and K_L(x→y) ≥ 0 (parent x, leaf y, at opposite ends), on x+y ∈ [1, 1+κ), bounded by C, of variation ≤ C in each variable, with*
 
 > ∫K_I(x, y)dy = 2c(x), ∫K_L(x→y)dy = rc(x), ∫K_L(x→y)dx = ψ(y)U(y)−c(y); at place z inner edges i(z), leaf edges 1−i(z);
@@ -139,6 +139,8 @@ s = s_j ≥ N₁/200. Now a number is x ∈ [0, N₁], low x and high N₁−x a
 
 *Proof of (b).* Keep c and i of (a). Then ∫v = ∫(fX−c) = ∫(d−i) by the choice of β₀ and the assumption (∫c = ∫i, as ∫f = N₁−s). Against (a) the wanted sums change by at most Cτ. A number outside the core gets what it lacks, of either sign, evenly on its core partners with kernels ≥ μ. What is then wrong is b, |b| ≤ Cτ, on core numbers and lengths; it is orthogonal to the modes of Lemma 9 for the last stage, which are counts only. As in 3.2(e) add f₀(x)+f₀(y)+f₀(ℓ) on the core, |f₀| ≤ Cτ, of variation ≤ C. Cτ is far below μ, since τ = n^(−c_F/200) beats all powers. ∎
 
+*The bound ψU−c ≥ μU in Lemma 2:* by the proof the leaves' share is l\*+½ηQ−τ₁U\*(t−t̄) up to A(η+ε); so it is ≥ η/4 on the outer zones and ≥ (λ/A)U on the core, both far above ε. Lemma 10 uses it as c/(ψU) ≤ 1−μ. In Lemma 3(b) the same is clear, as τ is below every power.
+
 ## 4. Many short paths with branch nodes
 
 **Lemma 4 (supply).** *There is an odd g with K ≤ g ≤ C such that F₀ contains at least n^(1/2) paths of g+1 nodes each, any two of them, and each of them and q, at distance > 10, each with at least K branch nodes among its first g nodes that have a neighbour in F₀ outside the path.*
@@ -168,7 +170,7 @@ Raw coordinates in this section and in §6 where said. Take m of the paths, 2T =
 
 ### 5.2 Which jumped places are filled now, and how
 
-k₀ = ⌈1.1T/g⌉. **All jumped places that come before the first node of path k₀ are filled now, in the order of increasing places, at the time they are jumped. All later ones stay open.** To fill a jumped place z take an unused greedy slot on x and put its far node on y = z−x at the other end, y free and ahead of both fronts, in the range of this table (T-multiples up to 1.1T+AT/g):
+k₀ = ⌈1.1T/g⌉. **All jumped places that come before the last node of path k₀−1 are filled now (the place jumped between that node and the first node of path k₀ stays open), in the order of increasing places, at the time they are jumped. All later ones stay open.** To fill a jumped place z take an unused greedy slot on x and put its far node on y = z−x at the other end, y free and ahead of both fronts, in the range of this table (T-multiples up to 1.1T+AT/g):
 
 | row | z | far node y | so x runs over |
 |---|---|---|---|
@@ -199,7 +201,7 @@ If the row ends after the first of a pair, there is no second. In row 1 either e
 
 > H(z) ≤ 2z/g+2+H(z/1.19) for z ≤ T/2, H(z) ≤ 2z/g+2+H(z−0.05T) after (13 times at most), so **H(z) ≤ C₃z/g for z ≥ g−1.**  (5.2)
 
-**The fronts.** Let F_e(v) be the number of far nodes on numbers ≤ v at end e. Both nodes of a pair are ≤ v or both are > v unless v lies in their block; so |F_l(v)−F_h(v)| ≤ C₄+(number of far nodes made in row 1)+5 ≤ A. After n′ path nodes the low front is l = ⌈n′/2⌉+F_l(l), the high front h = ⌊n′/2⌋+F_h(h). If l ≥ h, then l−h ≤ 1+A+F_l(l)−F_l(h) ≤ 1+A+C₄((l−h)/(C₀g)+1), so l−h ≤ A since g is large. The same for l < h. (This and (5.2) are proved together, step by step.)
+**The fronts.** Let F_e(v) be the number of far nodes on numbers ≤ v at end e. Both nodes of a pair are ≤ v or both are > v unless v lies in their block; so |F_l(v)−F_h(v)| ≤ C₄+2+(number of far nodes made in row 1, at most H(C₂g) ≤ C₃C₂)+5 ≤ A. After n′ path nodes the low front is l = ⌈n′/2⌉+F_l(l), the high front h = ⌊n′/2⌋+F_h(h). If l ≥ h, then l−h ≤ 1+A+F_l(l)−F_l(h) ≤ 1+A+(C₄+2)((l−h)/(C₀g)+2)+C₃C₂, so l−h ≤ A since g is large. The same for l < h. (This and (5.2) are proved together, step by step.)
 
 **There is a choice.** *Row 1:* at least K/4−1 slots; spoiled are those used and those with y taken, together ≤ 2H(C₂g+2g) ≤ 2C₃(C₂+2). *Rows 2–6, first of a pair.* The room for x at one end is ≥ z/20; taking out (0.04T, 0.05T] leaves at most two intervals, and the ranges for z and z+2g differ by at most 2g at each border; so for z ≥ C₂g at least z/(40C₀g) blocks satisfy the first condition. A used slot is counted for at most 2 blocks at each end, a far node for one; together at most 3H(z) ≤ 3C₃z/g counts. So at most half of these blocks have ≥ C₄ of them, and a good block exists. *Slots for it:* the C₀g numbers z″−block at one end are met by at least 2C₀−3 whole consecutive paths (a path takes g/2 numbers at each end, and few numbers are taken); these are no zone paths, as x is outside the zones; they have at least (2C₀−3)(K/2−1) greedy slots, and by (5.1), since C₀ = 32, at least C₀K/4 at each end (61(K/2−1) in all, the two ends differ by at most 6K). Not usable are fewer than C₄+2 used ones and C₄+2 whose y is taken. So K > 16C₄ is enough. *Second of a pair:* the next jump comes at most g+1 places later, since a new path begins after g nodes; so it is some z″ ≤ z+2g, and only one more slot and one more number are spoiled. Its place is not changed by the first far node, which is far ahead.
 
@@ -276,7 +278,7 @@ So the sum is 1±T^(−1/10), as ρ_e(y) ≥ T^(−1/4).
 
 ### 7.1 Finishing the start
 
-* **(α) Open places of 𝓗 left over,** at most T^(1−b): one after the other, take an unused stock slot with raw number x < 0.04T and give its far node the number z−x. As z ≥ 1.1T raw, z−x ≥ 1.05T is beyond the corner. Unusable are the slots used here before and those with z−x ∈ 𝒴 or taken; by typicality (§8) at most a share A/g+T^(−b/2) of them. (𝒴-numbers are avoided.) Places of 𝒵 and numbers of 𝒴 left over by Lemma 7 are simply not used in advance.
+* **(α) Open places of 𝓗 left over,** at most T^(1−b): one after the other, take an unused stock slot with raw number x < 0.04T and give its far node the number z−x. As z ≥ 1.1T raw, z−x ≥ 1.05T is beyond the corner. Unusable are the slots used here before and those with z−x ∈ 𝒴 or taken; at most a share A/g+T^(−b/2) of them. *(S is fixed before the coins; for each place z the number of x ∈ S with z−x ∈ 𝒴 is at most (A/g)|S|+|S|^(2/3) by Chernoff, far below KT/(1000g) as g ≥ K_\*. This counts all of S, used or not. (β) and point 5 of the state for j = 0 use the same count.)* (𝒴-numbers are avoided.) Places of 𝒵 and numbers of 𝒴 left over by Lemma 7 are simply not used in advance.
 * **(β) The places z = −1, 0, …, s₀−1** (u-coordinates; −1 is the place after the corner): take an unused stock slot of depth i ≥ s₀² with z+i free and not in 𝒴 at the other end, and put its far node on z+i.
 * **(γ) The early numbers** (label < 0, §8; O(s₀) of them, all ≤ s₀): for each one, u, take an edge of F₀ with both ends more than 4 steps from all nodes used so far and from q; one end goes on u, the other on a number g′ ∈ [s₀², 3s₀²] at the opposite end with g′ and the place u+g′ free. Each earlier step spoils O(1) values g′. (3s₀² < 0.005T: no element of 𝒴, 𝒵 is there.)
 
@@ -326,7 +328,7 @@ All numbers of N\* have label ≥ j. Earlier stages ignore these sets; what they
 
 *Typical sets.* **Ordinary stage:** the numbers with label j not in 𝒴, and the places due not in 𝒵. For stages with s_j ≥ s₁ put ρ = ρ̄ = 0 here, and do not take 𝒴 out. **Last stage:** the numbers with label ≥ j outside Y_R ∪ Y₁, the lengths ≤ N₁−s outside D_R ∪ D₁.
 
-**Typical.** Consider sums over one parameter x in an interval of length ≤ 4s, with a weight from a given list of at most s^A functions of size ≤ 1, **fixed before these coins** and of variation ≤ C, the parameters running over all whole numbers or those of one parity, of a product of at most 90 conditions "the number (or place, or length) ±x+d_i has a given label, or a label ≥ j, or is, or is not, in 𝒴, 𝒵, Y_R, Y₁, D_R, D₁"; and in the last stage the same with two parameters and conditions on ±x±x′ (halved)+d_i. For all integer shifts d_i the sum is within s^(2/3) (two parameters: s^(5/3)) of its mean, for all stages. One coin changes a sum by O(1) (or O(s)), so by McDiarmid this fails at scale s with probability at most exp(−s^(1/4)). The sum over all scales ≥ s₀ is small. (The densities ρ_e, ρ̄ are fixed once the rotations are; sums become integrals up to the variation, C.) *So fix an outcome that is typical and good for Lemma 7.* In particular, since all densities ρ are ≤ ½ and U ≥ 1/A on core numbers:
+**Typical.** Consider sums over one parameter x in an interval of length ≤ 4s, with a weight from a given list of at most s^A functions of size ≤ 1, **fixed before these coins** and of variation ≤ C, the parameters running over all whole numbers or those of one parity, of a product of at most 90+2Δ conditions "the number (or place, or length) ±x+d_i has a given label, or a label ≥ j, or is, or is not, in 𝒴, 𝒵, Y_R, Y₁, D_R, D₁"; and in the last stage the same with two parameters and conditions on ±x±x′ (halved)+d_i. For all integer shifts d_i of size at most s^A (in the last stage at most 2n) the sum is within s^(2/3) (two parameters: s^(5/3)) of its mean, for all stages. One coin changes a sum by O(1) (or O(s)), so by McDiarmid this fails at scale s with probability at most exp(−s^(1/4)). The sum over all scales ≥ s₀ is small. (The densities ρ_e, ρ̄ are fixed once the rotations are; sums become integrals up to the variation, C.) *So fix an outcome that is typical and good for Lemma 7.* In particular, since all densities ρ are ≤ ½ and U ≥ 1/A on core numbers:
 
 > **(T)** for each interval J ⊂ I°s of length ≥ ωs/64, all d, d′ with J+d, J+d′ ⊂ I°s and all x₁, x₂ with the places in question due, at least νs numbers y ∈ J have y, y+d, y+d′ in the typical set of numbers and x₁+y, x₂+y in that of places. *(ν = ω/A.)*
 
@@ -689,7 +691,7 @@ So Theorem SW applies, and **the leaves of A take exactly the numbers Y with exa
 
 ## 13. The theorem
 
-§§4–7 give the start; Lemma 14, used for j = 0, 1, … as long as s_j < N₁/200, carries the state to the last stage; §12 ends it. Every number 0, …, N is used by one node, every length 1, …, N by one edge. ∎ (status: not set here)
+§§4–7 give the start; Lemma 14, used for j = 0, 1, … as long as s_j < N₁/200, carries the state to the last stage; §12 ends it. Every number 0, …, N is used by one node, every length 1, …, N by one edge. ∎
 
 *Every node is placed by exactly one step:* path nodes and far nodes of slots: §§5–7 (or 11.5 in stage 0); the edges of 7.1(γ); end nodes: 11.2, 12.1 (nodes dropped in the zones, and all other neighbours of B, are among them); inner nodes: §10; waiting leaves: 11.4, 11.5, 12.4, 12.6, 12.7; kept leaves: 11.5, 12.6; neighbours of q: 12.1; q: 12.5.
 

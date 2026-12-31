@@ -7393,7 +7393,7 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Before:** at least 5n/7 different lengths for every tree ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)). [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
 * **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
 
-## 49. Exactly graceful: almost every tree, and every large tree with a share of leaves and no busy node
+## 49. Exactly graceful: almost every tree, and every large tree with enough leaves and no busy node
 
 **Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
 
@@ -7426,6 +7426,20 @@ So for each Δ, all but finitely many of the trees with at most Δ neighbours at
 * **The last layer** goes to the middle of the line; leaves, numbers and lengths set aside there take in what is left over, by the exact finish for plain leaves below.
 * **Method:** random placing that keeps the rest even, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577), who proved the nearly graceful version; the matching of [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946) and the pattern of [Montgomery](https://arxiv.org/abs/1405.6559), used as printed. Related: large trees of bounded degree are harmonious ([Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280)). That *every* large tree is graceful is claimed by [Gnang](https://arxiv.org/abs/2202.03178) and by [Younso](https://hexagonmath.org/2612.01789v4); proofs not checked by us, nothing of them used.
 * [The whole proof](notes/proofs/leafy_B_31dec.md) (reader B, who found and mended a mistake in the coins of the finish), read afresh by a [reader who had seen none of it](notes/proofs/leafy_fresh_31dec.md); seven referees' reports in [`tools/meet/referee`](tools/meet/referee) (scales, stage, corner, middle). All readers are AI models; no mathematician has read it yet.
+
+### The share of leaves may shrink to nothing
+
+**Theorem (Proved; 31 Dec 2026).** For every Δ there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes in which **no node has more than Δ neighbours and at least n^(1−c) nodes are leaves** is **graceful**.
+
+The theorem before this one needs a fixed share of leaves, say 1 node in 100. Here the share may be 1/n^c: it tends to 0 as the trees grow, for every shape. By hand. c is tiny and n₀ astronomically large; neither is computed. Not covered: large trees with fewer leaves than n^(1−c), trees with busy nodes, and all trees below n₀. **The conjecture stays open.**
+
+![a graceful tree of 41 nodes whose longest lengths go to three short paths and their side edges](figures/vanishing.png)
+
+*A real graceful tree, to show the start on a small scale ([script](src/figs/vanishing_fig.py), which checks the labelling).*
+
+* **New is the start:** the longest lengths go to very many short paths laid from both ends of the line by turns. Each time a new path begins, one length is skipped; a side edge of an earlier path takes it. The far ends of these side edges are chosen in pairs, one near each end of the line, and beyond a certain point they look like coin throws, so the layers of the theorem above can take over.
+* **Method:** as above, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577), [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946), [Montgomery](https://arxiv.org/abs/1405.6559). Larger claims, for all large trees: [Gnang](https://arxiv.org/abs/2202.03178), [Younso](https://hexagonmath.org/2612.01789v4); proofs not checked by us, nothing of them used.
+* [The whole proof](notes/proofs/vanishing_B.md) (reader B, who found a false step and mended it by the rule of pairs), read afresh by a [reader who had seen none of it](notes/proofs/vanishing_fresh_31dec.md); [referee A](tools/meet/referee/vanishing_A.md); first writer [`VANISHING.md`](src/blurred/VANISHING.md). All readers are AI models; no mathematician has read it yet.
 
 ### Large trees with two leafy nodes
 
