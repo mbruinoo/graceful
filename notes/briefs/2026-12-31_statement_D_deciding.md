@@ -6,3 +6,5 @@
 2. Write one small program of your own, from the statement alone, that builds or refutes: all such lobsters at 22 and 23 nodes, all allowed pairs; and 200 random ones at 54 to 60 nodes. Parts in parallel, each about a minute.
 3. Check how the later theorems quote it: do they ever ask for a pair or a size it does not give?
 **Output:** `tools/meet/referee/deciding_D.md`: verdict first, repairs, what was not checked. Do not edit the proof file; list repairs.
+
+**Added by the deputy (hits looked up):** `notes/public_work_survey_26dec.md` lines 27–44 (§43.3: Luiz–Campos–Richter, Younso; a claimed degree-four lobster proof by sparklesviii23), 51–55 (Panigrahi–Mishra) and 123; no further `LITERATURE.md` hit for "lobster".
