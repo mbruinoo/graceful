@@ -848,3 +848,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 838 | 31 Dec (UTC) | Theorem Q mended ([`PENDANT.md`](../../src/blurred/PENDANT.md) section 7; **unrefereed**): the longest stretch is cut, each part gets its own window; 12 of 12 whole trees right per the writer (solver-filled windows). Section 7.7: a plan for any number of stretches, not a proof. | deputy |
 | 839 | 31 Dec (UTC) | [Check of the mend of Theorem Q](../../notes/briefs/2026-12-31_leafy_ends_mend_check.md) with the same referee. Reader B only if it passes. | deputy |
 | 840 | 31 Dec (UTC) | [Mend of Theorem Q](referee/leafy_ends_A.md) **stands, with words** (same referee; by hand only; rests on WEAVE_SHORT Lemmas 10, 10'). A new reader B comes next if the helm says so. No status word. | deputy |
+| 841 | 31 Dec (UTC) | [Reader B for Theorem Q and P plus](../../notes/briefs/2026-12-31_leafy_ends_readerB.md) launched (stronger model). | deputy |
