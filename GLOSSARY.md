@@ -1735,3 +1735,9 @@ A node that has two leaves, together with those two leaves (a usual word in the 
 A pattern of small stars that supplies the longest lengths exactly. The block has two stars of 12 leaves (red, blue) and one single edge (orange). Three copies of it, with all numbers multiplied by 3 and shifted a little, fill exactly the places the block left; then nine copies, and so on.
 
 ![a tree of 61 nodes with the block in colour, its linear diagram, and the tripling](figures/no_stars.png)
+
+## Switch
+
+Two waiting leaves whose numbers can be chosen in two ways. In the first way they use up certain numbers and lengths. In the second way they leave room for one more leaf, with one more number and one more length, and everything else stays used exactly once. In the picture the blue and the orange leaf are the switch; the red leaf, number 7 and length 6 can be let in or left out. Switches are prepared before the other leaves are placed at random, and take in what the random placing leaves over.
+
+![one switch in a tree of 17 nodes, both ways](figures/switches.png)

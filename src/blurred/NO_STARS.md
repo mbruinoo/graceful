@@ -119,6 +119,8 @@ place, the exchanges came down to at most 4 missing edges of 38,000 to 84,000 ea
 
 ## 5. What is left of B: a finish with plain leaves
 
+*Later the same day: Statement F has a complete, unrefereed proof in [`SWITCHES.md`](SWITCHES.md), by switches prepared beforehand. The text below is as it was written before.*
+
 **Statement F (open).** *There is c > 0 such that for large n: let m ≥ n^(1−c) waiting leaves sit at nodes with numbers a₁, …, a_m, let Y be the free numbers and D the free lengths, |Y| = |D| = m, all three evenly spread in the sense of the tests of the base proof with the leaves' law of §3, and Σa + ΣY + ΣD even. Then each leaf can get a number of Y so that the
 lengths |a_j − y_j| are exactly D.*
 

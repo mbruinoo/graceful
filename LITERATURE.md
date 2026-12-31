@@ -288,6 +288,8 @@ Read marks are reader B's ([`exact_blocks_B`](notes/proofs/exact_blocks_B_31dec.
 | [Okechukwu, arXiv:2611.01340](https://arxiv.org/abs/2611.01340) (2026) | relaxed labellings and graceful supertrees with 2m − diam edges | **passages** (introduction, §2) |
 | [Ghosh, arXiv:1306.2932](https://arxiv.org/abs/1306.2932), Cor. 4.14 | α-labelling of pairwise trivially balanced lobsters; contains the hubs-in-pairs family of `EVEN_BRANCHES.md` §6 ([`even_branches_B`](notes/proofs/even_branches_B_31dec.md) §5) | **passages** (Definitions 4.7, 4.11, 4.13; Cor. 4.14) |
 | [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Ringel's conjecture | cyclic lengths; not the line | **passages** (introduction) |
+| [Ehard, Glock, Joos, arXiv:1907.09946](https://arxiv.org/abs/1907.09946), Theorem 1.2 | random-like matchings in hypergraphs that respect many weight functions; used in [`SWITCHES.md`](src/blurred/SWITCHES.md) §5 | **statement read** (arXiv HTML), proof not |
+| [Kwan, arXiv:1611.02246](https://arxiv.org/abs/1611.02246), Lemma 5.3 | Montgomery's sparse bipartite pattern (his "[37, Lemma 2.8]"); used in [`SWITCHES.md`](src/blurred/SWITCHES.md) §3 | **statement read** in Kwan; Montgomery's own paper not opened |
 
 Whether README 47 is in print: [`notes/lit_nearly_31dec.md`](notes/lit_nearly_31dec.md) (31 Dec 2026): the o(n) form follows from 2511.11331; no rate found.
 | [Gnang](https://arxiv.org/abs/2202.03178) v4; [Younso](https://hexagonmath.org/2612.01789v4) | claim: every large tree graceful; no approximate version stated | claim **read** / page; proofs **not checked**; Younso v5 (30 Dec) not opened |
