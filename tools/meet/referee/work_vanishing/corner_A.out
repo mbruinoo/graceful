@@ -1,0 +1,101 @@
+1. does H1 see the rotations of R0? same R, same patterns, other R0
+page random |H1| 185 common 0 best shift -5 then common 185
+page random |H1| 185 common 1 best shift -1 then common 185
+page low |H1| 182 common 1 best shift -3 then common 182
+page low |H1| 182 common 0 best shift -4 then common 182
+mended random |H1| 185 common 1 best shift -3 then common 185
+mended random |H1| 185 common 1 best shift 2 then common 185
+mended low |H1| 185 common 185 best shift 0 then common 185
+mended low |H1| 185 common 185 best shift 0 then common 185
+2. H2 with other R, same R0: equal? [True, True]
+3. runs
+page 101 40 600 random random T_l-T_h 10 T/g 300 |H| 652 fills/path 1.91 cloud share of R0 0.0124 most in window 14 stock imbalance 152 of 10703 least choices*g/(Kz) 0.0081
+page 101 40 600 random low T_l-T_h 722 T/g 300 |H| 651 fills/path 1.74 cloud share of R0 0.0120 most in window 60 stock imbalance 118 of 10723 least choices*g/(Kz) 0.0076
+page 101 40 600 random small T_l-T_h 28 T/g 300 |H| 652 fills/path 1.63 cloud share of R0 0.0107 most in window 60 stock imbalance 137 of 10704 least choices*g/(Kz) 0.0039
+page 101 40 600 run random T_l-T_h -116 T/g 300 |H| 652 fills/path 1.88 cloud share of R0 0.0128 most in window 17 stock imbalance 340 of 10910 least choices*g/(Kz) 0.0077
+page 101 40 600 run low T_l-T_h 616 T/g 300 |H| 651 fills/path 1.73 cloud share of R0 0.0149 most in window 60 stock imbalance 293 of 10930 least choices*g/(Kz) 0.0090
+page 101 40 600 run small T_l-T_h -147 T/g 300 |H| 652 fills/path 1.57 cloud share of R0 0.0111 most in window 60 stock imbalance 300 of 10910 least choices*g/(Kz) 0.0036
+page 101 40 600 end random T_l-T_h 3 T/g 300 |H| 652 fills/path 1.91 cloud share of R0 0.0124 most in window 15 stock imbalance 20 of 10920 least choices*g/(Kz) 0.0081
+page 101 40 600 end low T_l-T_h 675 T/g 300 |H| 651 fills/path 1.73 cloud share of R0 0.0128 most in window 60 stock imbalance 160 of 10940 least choices*g/(Kz) 0.0068
+page 101 40 600 end small T_l-T_h 25 T/g 300 |H| 652 fills/path 1.62 cloud share of R0 0.0111 most in window 60 stock imbalance 20 of 10920 least choices*g/(Kz) 0.0036
+page 101 40 600 odd random T_l-T_h -18 T/g 300 |H| 652 fills/path 1.91 cloud share of R0 0.0132 most in window 16 stock imbalance 20 of 10920 least choices*g/(Kz) 0.0081
+page 101 40 600 odd low T_l-T_h 698 T/g 300 |H| 651 fills/path 1.74 cloud share of R0 0.0144 most in window 60 stock imbalance 159 of 10940 least choices*g/(Kz) 0.0070
+page 101 40 600 odd small T_l-T_h -13 T/g 300 |H| 652 fills/path 1.62 cloud share of R0 0.0103 most in window 60 stock imbalance 20 of 10920 least choices*g/(Kz) 0.0039
+page 101 40 600 mix random T_l-T_h -88 T/g 300 |H| 652 fills/path 1.91 cloud share of R0 0.0128 most in window 14 stock imbalance 985 of 10710 least choices*g/(Kz) 0.0083
+page 101 40 600 mix low T_l-T_h 744 T/g 300 |H| 652 fills/path 1.73 cloud share of R0 0.0107 most in window 60 stock imbalance 784 of 10712 least choices*g/(Kz) 0.0085
+page 101 40 600 mix small T_l-T_h 5 T/g 300 |H| 652 fills/path 1.56 cloud share of R0 0.0107 most in window 60 stock imbalance 946 of 10710 least choices*g/(Kz) 0.0033
+page 201 80 1000 random random T_l-T_h 31 T/g 500 |H| 1087 fills/path 1.90 cloud share of R0 0.0058 most in window 11 stock imbalance 139 of 36029 least choices*g/(Kz) 0.0263
+page 201 80 1000 random low T_l-T_h 1682 T/g 500 |H| 1087 fills/path 1.68 cloud share of R0 0.0058 most in window 60 stock imbalance 391 of 36030 least choices*g/(Kz) 0.0238
+page 201 80 1000 random small T_l-T_h 27 T/g 500 |H| 1087 fills/path 1.62 cloud share of R0 0.0050 most in window 60 stock imbalance 137 of 36029 least choices*g/(Kz) 0.0247
+page 201 80 1000 run random T_l-T_h -108 T/g 500 |H| 1087 fills/path 1.88 cloud share of R0 0.0056 most in window 14 stock imbalance 960 of 36394 least choices*g/(Kz) 0.0260
+page 201 80 1000 run low T_l-T_h 1684 T/g 500 |H| 1087 fills/path 1.71 cloud share of R0 0.0062 most in window 60 stock imbalance 1034 of 36394 least choices*g/(Kz) 0.0232
+page 201 80 1000 run small T_l-T_h -167 T/g 500 |H| 1087 fills/path 1.58 cloud share of R0 0.0050 most in window 60 stock imbalance 960 of 36394 least choices*g/(Kz) 0.0255
+page 201 80 1000 end random T_l-T_h 48 T/g 500 |H| 1087 fills/path 1.89 cloud share of R0 0.0060 most in window 13 stock imbalance 40 of 36400 least choices*g/(Kz) 0.0261
+page 201 80 1000 end low T_l-T_h 1681 T/g 500 |H| 1087 fills/path 1.68 cloud share of R0 0.0058 most in window 60 stock imbalance 320 of 36400 least choices*g/(Kz) 0.0237
+page 201 80 1000 end small T_l-T_h 16 T/g 500 |H| 1087 fills/path 1.59 cloud share of R0 0.0050 most in window 60 stock imbalance 40 of 36400 least choices*g/(Kz) 0.0246
+page 201 80 1000 odd random T_l-T_h 14 T/g 500 |H| 1087 fills/path 1.90 cloud share of R0 0.0056 most in window 12 stock imbalance 40 of 36400 least choices*g/(Kz) 0.0264
+page 201 80 1000 odd low T_l-T_h 1689 T/g 500 |H| 1087 fills/path 1.69 cloud share of R0 0.0058 most in window 60 stock imbalance 320 of 36400 least choices*g/(Kz) 0.0236
+page 201 80 1000 odd small T_l-T_h -22 T/g 500 |H| 1087 fills/path 1.58 cloud share of R0 0.0050 most in window 60 stock imbalance 40 of 36400 least choices*g/(Kz) 0.0246
+page 201 80 1000 mix random T_l-T_h -66 T/g 500 |H| 1087 fills/path 1.88 cloud share of R0 0.0063 most in window 13 stock imbalance 829 of 36036 least choices*g/(Kz) 0.0261
+page 201 80 1000 mix low T_l-T_h 1700 T/g 500 |H| 1087 fills/path 1.72 cloud share of R0 0.0065 most in window 60 stock imbalance 712 of 36033 least choices*g/(Kz) 0.0242
+page 201 80 1000 mix small T_l-T_h -10 T/g 500 |H| 1087 fills/path 1.58 cloud share of R0 0.0050 most in window 60 stock imbalance 829 of 36036 least choices*g/(Kz) 0.0246
+page 401 80 600 random random T_l-T_h 12 T/g 300 |H| 653 fills/path 1.93 cloud share of R0 0.0030 most in window 14 stock imbalance 148 of 21738 least choices*g/(Kz) 0.0269
+page 401 80 600 random low T_l-T_h 1017 T/g 300 |H| 653 fills/path 1.70 cloud share of R0 0.0028 most in window 60 stock imbalance 122 of 21739 least choices*g/(Kz) 0.0243
+page 401 80 600 random small T_l-T_h -29 T/g 300 |H| 653 fills/path 1.59 cloud share of R0 0.0025 most in window 60 stock imbalance 148 of 21737 least choices*g/(Kz) 0.0245
+page 401 80 600 run random T_l-T_h -35 T/g 300 |H| 653 fills/path 1.92 cloud share of R0 0.0031 most in window 12 stock imbalance 761 of 21838 least choices*g/(Kz) 0.0258
+page 401 80 600 run low T_l-T_h 852 T/g 300 |H| 653 fills/path 1.68 cloud share of R0 0.0029 most in window 60 stock imbalance 720 of 21838 least choices*g/(Kz) 0.0262
+page 401 80 600 run small T_l-T_h -105 T/g 300 |H| 653 fills/path 1.61 cloud share of R0 0.0025 most in window 60 stock imbalance 840 of 21838 least choices*g/(Kz) 0.0244
+page 401 80 600 end random T_l-T_h 23 T/g 300 |H| 653 fills/path 1.92 cloud share of R0 0.0031 most in window 11 stock imbalance 40 of 21840 least choices*g/(Kz) 0.0260
+page 401 80 600 end low T_l-T_h 1010 T/g 300 |H| 653 fills/path 1.68 cloud share of R0 0.0028 most in window 60 stock imbalance 89 of 21840 least choices*g/(Kz) 0.0239
+page 401 80 600 end small T_l-T_h 16 T/g 300 |H| 653 fills/path 1.64 cloud share of R0 0.0026 most in window 60 stock imbalance 40 of 21840 least choices*g/(Kz) 0.0250
+page 401 80 600 odd random T_l-T_h 48 T/g 300 |H| 653 fills/path 1.91 cloud share of R0 0.0032 most in window 11 stock imbalance 79 of 21839 least choices*g/(Kz) 0.0268
+page 401 80 600 odd low T_l-T_h 1003 T/g 300 |H| 653 fills/path 1.67 cloud share of R0 0.0025 most in window 60 stock imbalance 165 of 21839 least choices*g/(Kz) 0.0242
+page 401 80 600 odd small T_l-T_h 39 T/g 300 |H| 653 fills/path 1.57 cloud share of R0 0.0025 most in window 60 stock imbalance 79 of 21839 least choices*g/(Kz) 0.0245
+page 401 80 600 mix random T_l-T_h 151 T/g 300 |H| 653 fills/path 1.92 cloud share of R0 0.0031 most in window 12 stock imbalance 709 of 21719 least choices*g/(Kz) 0.0262
+page 401 80 600 mix low T_l-T_h 1005 T/g 300 |H| 653 fills/path 1.68 cloud share of R0 0.0029 most in window 60 stock imbalance 709 of 21719 least choices*g/(Kz) 0.0250
+page 401 80 600 mix small T_l-T_h 11 T/g 300 |H| 653 fills/path 1.54 cloud share of R0 0.0025 most in window 60 stock imbalance 709 of 21719 least choices*g/(Kz) 0.0245
+mended 101 40 600 random random T_l-T_h -2 T/g 300 |H| 635 fills/path 1.79 cloud share of R0 0.0000 most in window 14 stock imbalance 10 of 10876 least choices*g/(Kz) 0.0217
+mended 101 40 600 random low T_l-T_h 87 T/g 300 |H| 635 fills/path 1.53 cloud share of R0 0.0000 most in window 60 stock imbalance 27 of 10877 least choices*g/(Kz) 0.0121
+mended 101 40 600 random small T_l-T_h 0 T/g 300 |H| 635 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 8 of 10878 least choices*g/(Kz) 0.0199
+mended 101 40 600 run random T_l-T_h -6 T/g 300 |H| 635 fills/path 1.78 cloud share of R0 0.0000 most in window 12 stock imbalance 10 of 11269 least choices*g/(Kz) 0.0211
+mended 101 40 600 run low T_l-T_h 89 T/g 300 |H| 635 fills/path 1.54 cloud share of R0 0.0000 most in window 60 stock imbalance 31 of 11269 least choices*g/(Kz) 0.0078
+mended 101 40 600 run small T_l-T_h 2 T/g 300 |H| 635 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 6 of 11269 least choices*g/(Kz) 0.0195
+mended 101 40 600 end random T_l-T_h -5 T/g 300 |H| 635 fills/path 1.78 cloud share of R0 0.0000 most in window 11 stock imbalance 10 of 11280 least choices*g/(Kz) 0.0202
+mended 101 40 600 end low T_l-T_h 88 T/g 300 |H| 635 fills/path 1.54 cloud share of R0 0.0000 most in window 60 stock imbalance 20 of 11280 least choices*g/(Kz) 0.0060
+mended 101 40 600 end small T_l-T_h 6 T/g 300 |H| 635 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 5 of 11280 least choices*g/(Kz) 0.0186
+mended 101 40 600 odd random T_l-T_h -11 T/g 300 |H| 635 fills/path 1.78 cloud share of R0 0.0000 most in window 12 stock imbalance 20 of 11280 least choices*g/(Kz) 0.0204
+mended 101 40 600 odd low T_l-T_h 88 T/g 300 |H| 635 fills/path 1.55 cloud share of R0 0.0000 most in window 60 stock imbalance 20 of 11280 least choices*g/(Kz) 0.0029
+mended 101 40 600 odd small T_l-T_h -14 T/g 300 |H| 635 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 20 of 11280 least choices*g/(Kz) 0.0194
+mended 101 40 600 mix random T_l-T_h 5 T/g 300 |H| 635 fills/path 1.77 cloud share of R0 0.0000 most in window 12 stock imbalance 35 of 11053 least choices*g/(Kz) 0.0208
+mended 101 40 600 mix low T_l-T_h 86 T/g 300 |H| 635 fills/path 1.53 cloud share of R0 0.0000 most in window 60 stock imbalance 55 of 11053 least choices*g/(Kz) 0.0120
+mended 101 40 600 mix small T_l-T_h 12 T/g 300 |H| 635 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 35 of 11053 least choices*g/(Kz) 0.0193
+mended 201 80 1000 random random T_l-T_h 3 T/g 500 |H| 1059 fills/path 1.79 cloud share of R0 0.0000 most in window 12 stock imbalance 25 of 36953 least choices*g/(Kz) 0.0308
+mended 201 80 1000 random low T_l-T_h 98 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 28 of 36954 least choices*g/(Kz) 0.0290
+mended 201 80 1000 random small T_l-T_h -20 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 30 of 36955 least choices*g/(Kz) 0.0297
+mended 201 80 1000 run random T_l-T_h 3 T/g 500 |H| 1059 fills/path 1.79 cloud share of R0 0.0000 most in window 11 stock imbalance 12 of 37594 least choices*g/(Kz) 0.0302
+mended 201 80 1000 run low T_l-T_h 99 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 41 of 37594 least choices*g/(Kz) 0.0286
+mended 201 80 1000 run small T_l-T_h 7 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 7 of 37594 least choices*g/(Kz) 0.0298
+mended 201 80 1000 end random T_l-T_h -2 T/g 500 |H| 1059 fills/path 1.79 cloud share of R0 0.0000 most in window 11 stock imbalance 13 of 37600 least choices*g/(Kz) 0.0297
+mended 201 80 1000 end low T_l-T_h 98 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 27 of 37600 least choices*g/(Kz) 0.0291
+mended 201 80 1000 end small T_l-T_h 3 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 4 of 37600 least choices*g/(Kz) 0.0294
+mended 201 80 1000 odd random T_l-T_h -11 T/g 500 |H| 1059 fills/path 1.78 cloud share of R0 0.0000 most in window 9 stock imbalance 40 of 37600 least choices*g/(Kz) 0.0300
+mended 201 80 1000 odd low T_l-T_h 99 T/g 500 |H| 1059 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 40 of 37600 least choices*g/(Kz) 0.0280
+mended 201 80 1000 odd small T_l-T_h -18 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 40 of 37600 least choices*g/(Kz) 0.0293
+mended 201 80 1000 mix random T_l-T_h -26 T/g 500 |H| 1059 fills/path 1.79 cloud share of R0 0.0000 most in window 14 stock imbalance 86 of 37214 least choices*g/(Kz) 0.0303
+mended 201 80 1000 mix low T_l-T_h 89 T/g 500 |H| 1059 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 83 of 37214 least choices*g/(Kz) 0.0281
+mended 201 80 1000 mix small T_l-T_h -58 T/g 500 |H| 1059 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 86 of 37214 least choices*g/(Kz) 0.0292
+mended 401 80 600 random random T_l-T_h -1 T/g 300 |H| 635 fills/path 1.79 cloud share of R0 0.0000 most in window 12 stock imbalance 40 of 22232 least choices*g/(Kz) 0.0303
+mended 401 80 600 random low T_l-T_h 86 T/g 300 |H| 635 fills/path 1.52 cloud share of R0 0.0000 most in window 60 stock imbalance 32 of 22232 least choices*g/(Kz) 0.0273
+mended 401 80 600 random small T_l-T_h -25 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 43 of 22232 least choices*g/(Kz) 0.0307
+mended 401 80 600 run random T_l-T_h 5 T/g 300 |H| 635 fills/path 1.79 cloud share of R0 0.0000 most in window 12 stock imbalance 11 of 22558 least choices*g/(Kz) 0.0302
+mended 401 80 600 run low T_l-T_h 85 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 39 of 22558 least choices*g/(Kz) 0.0292
+mended 401 80 600 run small T_l-T_h 9 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 7 of 22558 least choices*g/(Kz) 0.0297
+mended 401 80 600 end random T_l-T_h -3 T/g 300 |H| 635 fills/path 1.79 cloud share of R0 0.0000 most in window 11 stock imbalance 9 of 22560 least choices*g/(Kz) 0.0303
+mended 401 80 600 end low T_l-T_h 83 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 20 of 22560 least choices*g/(Kz) 0.0284
+mended 401 80 600 end small T_l-T_h 4 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 4 of 22560 least choices*g/(Kz) 0.0302
+mended 401 80 600 odd random T_l-T_h 21 T/g 300 |H| 635 fills/path 1.78 cloud share of R0 0.0000 most in window 10 stock imbalance 79 of 22559 least choices*g/(Kz) 0.0291
+mended 401 80 600 odd low T_l-T_h 83 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 79 of 22559 least choices*g/(Kz) 0.0301
+mended 401 80 600 odd small T_l-T_h 67 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 79 of 22559 least choices*g/(Kz) 0.0292
+mended 401 80 600 mix random T_l-T_h -22 T/g 300 |H| 635 fills/path 1.79 cloud share of R0 0.0000 most in window 11 stock imbalance 80 of 22435 least choices*g/(Kz) 0.0291
+mended 401 80 600 mix low T_l-T_h 83 T/g 300 |H| 635 fills/path 1.53 cloud share of R0 0.0000 most in window 60 stock imbalance 80 of 22435 least choices*g/(Kz) 0.0275
+mended 401 80 600 mix small T_l-T_h -67 T/g 300 |H| 635 fills/path 1.51 cloud share of R0 0.0000 most in window 60 stock imbalance 80 of 22435 least choices*g/(Kz) 0.0305
