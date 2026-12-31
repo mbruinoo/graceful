@@ -25,7 +25,7 @@ theorem walk (b : Base S0 G0 β P) [Nonempty {x : ℤ // x ∈ X S0.M}]
     (total : S0.n' = ∑ x ∈ X S0.M, h S0.M S0.w S0.z x)
     (Cs : ℕ → Piece) (Kc : (i : ℕ) → Finset (Fin (Cs i).size)) (r : ℕ → ℕ) (sp : Finset ℕ) (N : ℕ)
     (Sh : ∀ i, Shape2 G0 (Cs i) (r i))
-    (Gc : Finset ℤ) (GcG : Gc ⊆ G0) (Shc : ∀ i ∉ sp, Shape2 Gc (Cs i) (r i))
+    (Gc : Finset ℤ) (GcG : Gc ⊆ G0) (Shc : ∀ i < N, i ∉ sp → Shape2 Gc (Cs i) (r i))
     (K : Const) (V : Sane Cs K N) (Kn : K.n' = S0.n') (Ks : K.s0 = S0.s) (Kw : K.w = S0.w) (KP : K.P = P)
     (Knb : 4 ≤ K.nb)
     (βN : β ≤ K.sS Cs N) (small : ∀ i < N, 4 * ((Cs i).size:ℝ) ≤ S0.n' * K.sS Cs i)
@@ -82,7 +82,7 @@ theorem walk (b : Base S0 G0 β P) [Nonempty {x : ℤ // x ∈ X S0.M}]
       have Ic' : Inv S0 Gc s P :=
         { I with used := fun g hg => I.used g (GcG hg) }
       have T : i ∉ sp → Good5 s (Cs i) (4 * e) P (r i) (XcOf s.M (Cs i) (r i)) := fun c =>
-        good5_of b.room b.wz b.z1 b.n0 total Ic' e0 e1 b.P1 ex (Shc i c) close1 sm
+        good5_of b.room b.wz b.z1 b.n0 total Ic' e0 e1 b.P1 ex (Shc i iN c) close1 sm
       have fl : s.env.Floor (Cs i) P (r i) := by
         by_cases c : i ∈ sp
         · exact floors s R sb close2 i c
@@ -98,7 +98,7 @@ theorem walk (b : Base S0 G0 β P) [Nonempty {x : ℤ // x ∈ X S0.M}]
       refine ⟨crude_of s i Cs Kc K.Q K.σ K.Wm K.p (r i) (coreT S0 Gc) fol fl I (opts_len G0 ((Sh i).tch 0)).2.1
         sm mu' (coreOk S0 Gc s P b.room b.z1 b.n0 total Ic' e (e1.trans (by norm_num)) close1)
         (coreAt s R sb) (FH.ok s R sb) FH.at_ FH.W ch, fun c => ?_⟩
-      exact facts_of s i Cs K.Q K.σ (4 * e) (coreT S0 Gc) fol (r i) (T c) FH.shape K.nb Knb (Shc i c)
+      exact facts_of s i Cs K.Q K.σ (4 * e) (coreT S0 Gc) fol (r i) (T c) FH.shape K.nb Knb (Shc i iN c)
     exact key S0.M sM
 
 end TwoStars

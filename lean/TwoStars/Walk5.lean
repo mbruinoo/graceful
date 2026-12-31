@@ -130,19 +130,10 @@ theorem run {ω : X.B.Ω} (F : X.Facts ω) {f : V → ℤ} (Gf : X.GoodS ω f) :
     have := S.z1
     exact_mod_cast (show 0 < X.B.z by omega)
   -- shapes of the pieces
-  have Sh : ∀ i, Shape2 (X.Gn f) (X.Cw f i) (X.rw' i) := by
-    intro i
-    unfold Cw rw'
-    split
-    · exact X.shape f _ inj i fun _ s hs _ => mem_image_of_mem _ hs
-    · refine ⟨fun _ => mem_insert_self _ _, Nat.one_pos, fun _ _ _ _ => rfl, fun c => absurd c (Nat.lt_irrefl 1)⟩
-  have Shc : ∀ i ∉ X.sp, Shape2 (X.Gc f) (X.Cw f i) (X.rw' i) := by
-    intro i hi
-    unfold Cw rw'
-    split
-    swap
-    · refine ⟨fun _ => mem_insert_self _ _, Nat.one_pos, fun _ _ _ _ => rfl, fun c => absurd c (Nat.lt_irrefl 1)⟩
-    next iN =>
+  have Sh : ∀ i, Shape2 (X.Gn f) (X.Cw f i) (X.rw' i) := fun i =>
+    X.shape f _ inj i fun _ s hs _ => mem_image_of_mem _ hs
+  have Shc : ∀ i < X.len - 1, i ∉ X.sp → Shape2 (X.Gc f) (X.Cw f i) (X.rw' i) := by
+    intro i iN hi
     refine X.shape f _ inj i fun h s hs ⟨y, ym, a⟩ => ?_
     refine mem_image_of_mem _ (Finset.mem_sdiff.2 ⟨hs, fun e => hi ?_⟩)
     classical
@@ -168,9 +159,6 @@ theorem run {ω : X.B.Ω} (F : X.Facts ω) {f : V → ℤ} (Gf : X.GoodS ω f) :
     exact X.left f
   have cher : ∀ i < X.len - 1, ∑ l ∈ range (i+1), (X.Kw f l).card ≤ (X.S0 ω f).ρ := by
     intro i iN
-    have : ∑ l ∈ range (i+1), (X.Kw f l).card = ∑ l ∈ range (i+1), (X.Kc f l).card :=
-      sum_congr rfl fun l hl => X.card_Kw f (by have := mem_range.1 hl; omega)
-    rw [this]
     exact X.sum_Kc_le f (by omega)
   -- along a run
   have Iof : ∀ s, RunState (X.S0 ω f) s → X.β ≤ s.s → Inv (X.S0 ω f) (X.Gn f) s (PP c X.nV) :=

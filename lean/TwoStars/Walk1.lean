@@ -29,18 +29,14 @@ noncomputable def Se (ω : X.B.Ω) : State := state0 X.B ω X.n' (qP c X.nV) ∅
 noncomputable def Gn (f : V → ℤ) : Finset ℤ := X.Sc.image f
 noncomputable def Gc (f : V → ℤ) : Finset ℤ := (X.Sc \ X.D.F.E).image f
 
-/-- the pieces of the run: all but the last -/
-noncomputable def Cw (f : V → ℤ) (i : ℕ) : Piece := if i < X.len - 1 then X.Cs f i else dummy
-noncomputable def rw' (i : ℕ) : ℕ := if i < X.len - 1 then X.rr i else 1
-noncomputable def Kw (f : V → ℤ) (i : ℕ) : Finset (Fin (X.Cw f i).size) :=
-  if h : i < X.len - 1 then
-    (X.Kc f i).map (finCongr (show (X.Cs f i).size = (X.Cw f i).size by unfold Cw; rw [if_pos h])).toEmbedding
-  else ∅
+/-- the pieces of the run -/
+noncomputable abbrev Cw (f : V → ℤ) (i : ℕ) : Piece := X.Cs f i
+noncomputable abbrev rw' (i : ℕ) : ℕ := X.rr i
+noncomputable abbrev Kw (f : V → ℤ) (i : ℕ) : Finset (Fin (X.Cw f i).size) := X.Kc f i
 
-theorem card_Kw (f : V → ℤ) {i : ℕ} (h : i < X.len - 1) : (X.Kw f i).card = (X.Kc f i).card := by
-  unfold Kw; rw [dif_pos h, card_map]
+theorem card_Kw (f : V → ℤ) (i : ℕ) : (X.Kw f i).card = (X.Kc f i).card := rfl
 
-theorem Cw_eq (f : V → ℤ) {i : ℕ} (h : i < X.len - 1) : X.Cw f i = X.Cs f i := if_pos h
+theorem Cw_eq (f : V → ℤ) (i : ℕ) : X.Cw f i = X.Cs f i := rfl
 
 /-! ## the repair tests -/
 

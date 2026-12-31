@@ -52,24 +52,19 @@ theorem LP_le : (LP γ X.nV : ℝ) ≤ (X.nV:ℝ) ^ (1/2 - γ) :=
 
 theorem size_le (f : V → ℤ) (i : ℕ) : ((X.Cw f i).size : ℝ) ≤ (X.nV:ℝ) ^ (1/2 - γ) := by
   have one : (1:ℝ) ≤ (X.nV:ℝ) ^ (1/2 - γ) := Real.one_le_rpow X.large.n1 (by have := X.large.γ1; linarith)
-  unfold Cw
-  split
+  show ((X.Cs f i).size : ℝ) ≤ _
+  by_cases h' : i < X.len
   swap
-  · exact (show ((dummy.size : ℕ) : ℝ) = 1 by simp [dummy]) ▸ one
-  next h =>
-  have h' : i < X.len := by omega
+  · have : (X.Cs f i).size = 1 := by unfold Cs; rw [dif_neg h']; rfl
+    rw [this, Nat.cast_one]; exact one
   rw [X.size_eq f h', X.O_card]
   refine le_trans ?_ X.LP_le
   exact_mod_cast X.D.size _ (X.top_mem _)
 
-theorem size1 (f : V → ℤ) (i : ℕ) : 1 ≤ (X.Cw f i).size := by
-  unfold Cw
-  split
-  exacts [X.size_pos f i, le_rfl]
+theorem size1 (f : V → ℤ) (i : ℕ) : 1 ≤ (X.Cw f i).size := X.size_pos f i
 
 theorem sum_Cw (f : V → ℤ) : ∑ l ∈ range (X.len - 1), (X.Cw f l).size + (X.Sc \ X.D.F.E).card ≤ X.m := by
-  have a : ∑ l ∈ range (X.len - 1), (X.Cw f l).size = ∑ l ∈ range (X.len - 1), (X.Cs f l).size :=
-    sum_congr rfl fun l hl => by rw [X.Cw_eq f (mem_range.1 hl)]
+  have a : ∑ l ∈ range (X.len - 1), (X.Cw f l).size = ∑ l ∈ range (X.len - 1), (X.Cs f l).size := rfl
   have b : ∑ l ∈ range (X.len - 1), (X.Cs f l).size ≤ ∑ l ∈ range X.len, (X.Cs f l).size :=
     sum_le_sum_of_subset (range_mono (Nat.sub_le _ _))
   rw [X.sum_Cs] at b
