@@ -276,39 +276,18 @@ theorem π_le {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S
   exact small_le T.P1 n0 w0 (w_le (E := S.env) T)
 
 /-- **a number** is used with probability `θ`, up to the errors -/
-theorem p_num {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S.avN) :
-    |S.env.Pr C (fun u => Uses C u (false, x)) - C.size * S.π x|
-      ≤ 150 * e * (C.size * S.π x) + ω S C P := by
+theorem p_nodes {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S.avN) (J : Finset (Fin C.size)) :
+    |S.env.Pr C (fun u => ∃ j ∈ J, u j = ⟨x, G.avN x hx⟩) - J.card * S.π x|
+      ≤ 150 * e * (J.card * S.π x) + ω S C P := by
   have T := G.time
   have m0 : 0 ≤ S.env.mu P := mu_nn T
   obtain ⟨π0, πm⟩ := π_le G x hx
   have xX : x ∈ X S.env.M := G.avN x hx
   set xx : Num S.env := ⟨x, xX⟩ with hxx
-  have iff : ∀ u : Fin C.size → Num S.env, Uses C u (false, x) ↔ ∃ j ∈ (univ : Finset (Fin C.size)), u j = xx := by
-    intro u
-    constructor
-    · rintro ⟨⟨j, c⟩, h⟩
-      refine ⟨j, mem_univ _, Subtype.ext ?_⟩
-      unfold item Env.val at h
-      match c, h with
-      | 0, h => exact congrArg Prod.snd (Option.some.inj h)
-      | 1, h =>
-        dsimp only at h
-        split at h
-        · cases h
-        · simp at h
-      | 2, h =>
-        dsimp only at h
-        cases hg : (C.tch j.1)[0]? <;> simp [hg] at h
-      | 3, h =>
-        dsimp only at h
-        cases hg : (C.tch j.1)[1]? <;> simp [hg] at h
-    · rintro ⟨j, _, h⟩
-      exact ⟨(j, 0), by simp [item, Env.val, h, hxx]⟩
-  have bon := Pr_bon T (univ : Finset (Fin C.size)) (fun j u => u j = xx) _ iff
-  have pairs : ∑ q ∈ (univ : Finset (Fin C.size)).offDiag, S.env.Pr C (fun u => u q.1 = xx ∧ u q.2 = xx)
+  have bon := Pr_bon T J (fun j u => u j = xx) (fun u => ∃ j ∈ J, u j = xx) (fun _ => Iff.rfl)
+  have pairs : ∑ q ∈ J.offDiag, S.env.Pr C (fun u => u q.1 = xx ∧ u q.2 = xx)
       ≤ (C.size:ℝ) ^ 2 * (4 * S.env.mu P ^ 2) := by
-    have each : ∀ q ∈ (univ : Finset (Fin C.size)).offDiag,
+    have each : ∀ q ∈ J.offDiag,
         S.env.Pr C (fun u => u q.1 = xx ∧ u q.2 = xx) ≤ 4 * S.env.mu P ^ 2 := by
       intro q hq
       have ne := (mem_offDiag.1 hq).2.2
@@ -323,8 +302,9 @@ theorem p_num {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S
     refine (sum_le_card_nsmul _ _ _ each).trans ?_
     rw [nsmul_eq_mul]
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-    rw [offDiag_card, card_univ, Fintype.card_fin, sq]
-    exact_mod_cast Nat.sub_le _ _
+    rw [offDiag_card, sq]
+    have : J.card ≤ C.size := (card_le_univ J).trans_eq (Fintype.card_fin _)
+    exact_mod_cast (Nat.sub_le _ _).trans (Nat.mul_le_mul this this)
   -- the laws of the nodes
   set bad := (univ : Finset (Fin C.size)).filter fun j => C.tch j.1 ≠ [] with hbad
   have badc : bad.card ≤ 2 := by
@@ -364,14 +344,14 @@ theorem p_num {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S
       have : 0 ≤ 150 * e * S.π x := mul_nonneg (by linarith) π0
       rw [abs_le]
       constructor <;> linarith
-  have sum : |∑ j : Fin C.size, S.env.Pr C (fun u => u j = xx) - C.size * S.π x|
-      ≤ 150 * e * (C.size * S.π x) + 4 * S.env.mu P := by
-    have : (C.size:ℝ) * S.π x = ∑ _j : Fin C.size, S.π x := by simp
+  have sum : |∑ j ∈ J, S.env.Pr C (fun u => u j = xx) - J.card * S.π x|
+      ≤ 150 * e * (J.card * S.π x) + 4 * S.env.mu P := by
+    have : (J.card:ℝ) * S.π x = ∑ _j ∈ J, S.π x := by simp
     rw [this, ← sum_sub_distrib]
     refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun j _ => each j).trans ?_)
-    rw [sum_add_distrib, ← mul_sum, sum_ite_mem, univ_inter]
+    rw [sum_add_distrib, ← mul_sum, sum_ite_mem]
     simp only [sum_const, nsmul_eq_mul]
-    have : (bad.card:ℝ) ≤ 2 := by exact_mod_cast badc
+    have : ((J ∩ bad).card:ℝ) ≤ 2 := by exact_mod_cast (card_le_card inter_subset_right).trans badc
     have := mul_le_mul_of_nonneg_right this (show 0 ≤ 2 * S.env.mu P by linarith)
     linarith
   obtain ⟨s1, s2⟩ := abs_le.1 sum
@@ -379,6 +359,39 @@ theorem p_num {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S
   unfold ω
   rw [abs_le]
   constructor <;> linarith [bon.1, bon.2]
+
+theorem uses_num {C : Piece} {E : Env} (x : ℤ) (xX : x ∈ X E.M) (u : Fin C.size → Env.Num E) :
+    Uses C u (false, x) ↔ ∃ j ∈ (univ : Finset (Fin C.size)), u j = ⟨x, xX⟩ := by
+  constructor
+  · rintro ⟨⟨j, c⟩, h⟩
+    refine ⟨j, mem_univ _, Subtype.ext ?_⟩
+    unfold item Env.val at h
+    match c, h with
+    | 0, h => exact congrArg Prod.snd (Option.some.inj h)
+    | 1, h =>
+      dsimp only at h
+      split at h
+      · cases h
+      · simp at h
+    | 2, h =>
+      dsimp only at h
+      cases hg : (C.tch j.1)[0]? <;> simp [hg] at h
+    | 3, h =>
+      dsimp only at h
+      cases hg : (C.tch j.1)[1]? <;> simp [hg] at h
+  · rintro ⟨j, _, h⟩
+    exact ⟨(j, 0), by simp [item, Env.val, h]⟩
+
+/-- **a number** is used with probability `θ`, up to the errors -/
+theorem p_num {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (x : ℤ) (hx : x ∈ S.avN) :
+    |S.env.Pr C (fun u => Uses C u (false, x)) - C.size * S.π x|
+      ≤ 150 * e * (C.size * S.π x) + ω S C P := by
+  have h := p_nodes G x hx univ
+  rw [card_univ, Fintype.card_fin] at h
+  refine le_of_eq_of_le ?_ h
+  congr 3
+  funext u
+  exact propext (uses_num (E := S.env) x (G.avN x hx) u)
 
 /-- **a length** is used with probability `θ`, up to the errors -/
 theorem p_len {Xc : Finset ℤ} (G : Good4 S C e P r Xc) (l : ℤ) (hl : l ∈ S.avL) (lx : l ∉ Xc) :

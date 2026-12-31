@@ -84,6 +84,17 @@ No wrong step was found in §§1, 2, 7.
 the theorem has a placement of the rest with (★) and all tests within `n^(-γ/2)` of their floors, each repair test
 already read as a count. It is the only open hypothesis.
 
+## Stage 2, block 2: one piece (§6.1 to §6.4)
+
+For the free draw on one piece: [`Spread.lean`](Spread.lean) (§6.1), [`Law.lean`](Law.lean) (§6.2, §6.3),
+[`Drift.lean`](Drift.lean) (a number or a length is used at the expected rate), [`Mean.lean`](Mean.lean) (core tests:
+largest change `core_step`, mean change `core_free`), [`Follow.lean`](Follow.lean) (the same for tests with `V`
+factors, `tst_step`, `tst_free`; conditioning on no collision, `cond_near`), [`Named.lean`](Named.lean) (`R`, `F_x`,
+`H_ℓ`, `D_z` as tests, with values equal to the normalisers of the draw).
+
+Still to do from §6.4: join `core_free`, `core_step` and `cond_near` into display (G) with `ω(C)`; the parity, special
+and repair tests are stated only when §3 to §5 supply their sets.
+
 ## Where the page needs a word for Lean
 
 * §2: the `O(1/w)` are explicit: `w·b(ℓ)` is within 1 of `min(M−ℓ, w)`, `w·2h(x)` within 2 of

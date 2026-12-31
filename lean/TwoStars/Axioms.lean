@@ -3,6 +3,7 @@ import TwoStars.Statement
 import TwoStars.Good
 import TwoStars.Law
 import TwoStars.Spread
+import TwoStars.Named
 
 /-! The axioms used. -/
 
@@ -32,3 +33,11 @@ import TwoStars.Spread
 #print axioms TwoStars.Env.used_once
 #print axioms TwoStars.Env.used_twice
 #print axioms TwoStars.Env.collide
+#print axioms TwoStars.core_step
+#print axioms TwoStars.core_free
+#print axioms TwoStars.tst_step
+#print axioms TwoStars.tst_free
+#print axioms TwoStars.cond_near
+#print axioms TwoStars.testR_ev
+#print axioms TwoStars.testF_ev
+#print axioms TwoStars.testH_ev
