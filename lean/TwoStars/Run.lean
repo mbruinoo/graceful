@@ -158,7 +158,9 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
     (η0 E1 E2 δ0 x l : ℝ) (η00 : 0 < η0) (x0 : 0 ≤ x) (l0 : 0 < l) (δ00 : 0 ≤ δ0)
     (start1 : ∀ t, |(core t).ev s0 - φ1 t| ≤ δ0) (start2 : ∀ t, |(fol t).ev s0 - φ2 t| ≤ δ0)
     (r : ℕ → ℕ) (Xc : ℕ → Finset ℤ) (bads : ℕ → Finset Elem)
-    (facts : ∀ i < N, ∀ s : State, s.M = M → s.w = K.w → s.n' = K.n' → s.s = K.sS C i →
+    (Inv : ℕ → State → Prop) (inv0 : Inv 0 s0)
+    (invStep : ∀ i < N, ∀ s, Inv i s → ∀ o, 0 < lawR M C i s o → Inv (i+1) (nextR M C Kc i s o))
+    (facts : ∀ i < N, ∀ s : State, Inv i s → s.M = M → s.w = K.w → s.n' = K.n' → s.s = K.sS C i →
       s.ρ = s0.ρ - ∑ l ∈ range i, (Kc l).card → ∀ e, η0 ≤ e → e ≤ E1 →
       (∀ t, |(core t).ev s - φ1 t| ≤ e) → (∀ t, |(fol t).ev s - φ2 t| ≤ E2) →
       Facts M C Kc s i core fol e K.P K.Q K.σ K.Wm K.p (r i) (Xc i) (bads i) K.nb)
@@ -227,6 +229,15 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
         ring
       · show (p j).ρ - (Kc j).card = _
         rw [h5, sum_range_succ, Nat.sub_sub]
+  have invAll : ∀ i ≤ N, ∀ p, Path (nextR M C Kc) (lawR M C) s0 p i → ∀ j ≤ i, Inv j (p j) := by
+    intro i iN p path j
+    induction j with
+    | zero => intro _; rw [path.1]; exact inv0
+    | succ j ih =>
+      intro ji
+      obtain ⟨o, pos, e⟩ := path.2 j ji
+      rw [e]
+      exact invStep j (lt_of_lt_of_le ji iN) _ (ih (Nat.le_of_succ_le ji)) o pos
   -- the facts give the law, the step bound and the mean
   have at_time : ∀ i < N, ∀ s : State, s.M = M → ∀ e, 0 ≤ e →
       Facts M C Kc s i core fol e K.P K.Q K.σ K.Wm K.p (r i) (Xc i) (bads i) K.nb →
@@ -391,7 +402,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
           have mN : m < N := lt_of_lt_of_le mj jN
           obtain ⟨h1, h2, h3, h4, h5⟩ := iv m mi
           obtain ⟨eE, f2⟩ := ih m mj mi
-          have F := facts m mN (p m) h1 h2 h3 h4 h5 (ee m) (eη m) eE (ecore m m le_rfl) f2
+          have F := facts m mN (p m) (invAll i iN p path m mi) h1 h2 h3 h4 h5 (ee m) (eη m) eE (ecore m m le_rfl) f2
           obtain ⟨_, _, _, a, b'⟩ := at_time m mN (p m) h1 (ee m) (η00.le.trans (eη m)) F h2 h3 h4
           exact ⟨a, b' eE⟩
         have move : ∀ m ≤ j, ∀ t : T₁ ⊕ T₂, |val t (p m) - val t s0|
@@ -496,7 +507,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
     (fun i iN p path near => by
       obtain ⟨h1, h2, h3, h4, h5⟩ := inv i iN.le p path i le_rfl
       obtain ⟨e, eη, eE, f1, f2⟩ := good i iN.le p path near i le_rfl
-      have F := facts i iN (p i) h1 h2 h3 h4 h5 e eη eE f1 f2
+      have F := facts i iN (p i) (invAll i iN.le p path i le_rfl) h1 h2 h3 h4 h5 e eη eE f1 f2
       obtain ⟨a, b', c, _⟩ := at_time i iN (p i) h1 e (η00.le.trans eη) F h2 h3 h4
       exact ⟨a, b', fun o _ t => c o t⟩)
   refine ⟨p, path, fun j jN => ?_⟩

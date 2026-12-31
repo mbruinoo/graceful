@@ -73,7 +73,32 @@ theorem spread (T : E.Time C e P r) (j : ℕ) (js : j < C.size) (y : Fin j → N
   | succ j =>
     set a := y ⟨C.par (j+1), C.lt j⟩ with ha
     show E.norm (fun u => E.child (C.tch (j+1)) a.1 u.1) z ≤ E.mu P
-    have F := T.F (j+1) js a.1 a.2
+    by_cases ha : a.1 ∈ C.tch (j+1)
+    · -- every term has two equal lengths: the fallback law is used
+      have zero : ∀ u : Num E, E.child (C.tch (j+1)) a.1 u.1 = 0 := by
+        intro u
+        have : ¬ (|a.1 - u.1| :: lens (C.tch (j+1)) u.1).Nodup := by
+          rw [List.nodup_cons]
+          rintro ⟨n, _⟩
+          exact n (List.mem_map.2 ⟨a.1, ha, abs_sub_comm _ _⟩)
+        simp [child, this]
+      have nz : E.norm (fun u => E.child (C.tch (j+1)) a.1 u.1) z = 1 / (Fintype.card (Num E) : ℝ) := by
+        unfold Env.norm
+        rw [if_pos (sum_eq_zero fun u _ => zero u)]
+      have wM : E.w ≤ (Fintype.card (Num E) : ℤ) := by
+        have := T.room.z0
+        have := T.room.zw
+        have := T.room.wM
+        rw [Fintype.card_coe, X, Int.card_Ioo]
+        omega
+      have wc : (E.w:ℝ) ≤ (Fintype.card (Num E) : ℝ) := by exact_mod_cast wM
+      have P1 : (1:ℝ) ≤ 8 * P ^ 4 := by
+        have := one_le_pow₀ (M₀ := ℝ) T.P1 (n := 4)
+        linarith
+      rw [nz]
+      unfold mu
+      exact div_le_div₀ (by linarith) P1 (by exact_mod_cast T.pos.w) wc
+    have F := T.F (j+1) js a.1 a.2 ha
     rw [kernel T _ a z F, div_le_iff₀ (Fpos T a.2 F).1]
     have h4 := hq T a.2
     have Fl : 1/4 ≤ E.Ft a.1 (C.tch (j+1)) := by
