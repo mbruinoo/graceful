@@ -7286,6 +7286,7 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 * **The numbering:** walk through the tree from a leaf, depth-first, smaller branches first. Colour the nodes in two colours so that every edge joins both. One colour gets 0, 1, 2, … in the order met, the other n−1, n−2, ….
 * **Why it works:** cut the walk after K nodes. The K − 1 edges among them are longer than n − 1 − K, every edge outside is not, and only the edges across the cut are in doubt. More generally w can be the largest number of edges between "met" and "not yet met", for any walk in which each new node hangs on an earlier one.
+* **Checked in Lean** (31 Dec 2026; [`lean/Nearly`](lean/Nearly), [statement](lean/STATEMENTS.md)), with w = (Δ−2)·log₂ n + Δ − 1: three standard axioms, no `sorry`; two runs. The other theorems of this section are not in Lean.
 * **Lobsters** and trees within a fixed number of steps of a path: the error does not grow with n (lobsters: at most Δ − 2). Paths and caterpillars: error 0, the α-labellings of Rosa 1967 (Classical).
 
 **Exact blocks (Proved; 31 Dec 2026).** With w ≥ 2 as above and any whole number C ≥ 56Δ²w, there is a numbering in which each of the blocks 1..C, C+1..2C, … of lengths holds **exactly C** edges, and the last, shorter block as many edges as it has lengths. For lobsters of bounded degree C is a constant. C = 1 is the conjecture. Method: a few trades of numbers near each boundary; by hand.

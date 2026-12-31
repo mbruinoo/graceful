@@ -118,6 +118,8 @@ definitions, are in [`NearlyChallenge.lean`](NearlyChallenge.lean): `lake compar
 --inadvisably-no-sandbox` **accepts** them (by the writer, 31 Dec 2026, default kernel, without the sandbox), and fails
 when w is lowered by one in the claim. One run, by the writer.
 
+**Second run (acting helm, 31 Dec 2026).** Built from the same files on a separate Lean 4.37.0-rc2 and Mathlib: no error; `leanchecker` replays both files; the same three axioms. A statement written independently, with lengths and degrees spelled out as plain sets ([`SecondStatement.lean`](Nearly/SecondStatement.lean): for every t, at most t edges have length at most t, and more than t have length at most t + w), follows from it.
+
 **How it goes.** Count one colour up from 0 and the other down from n−1, along the order (`Order.lean`). The order is
 depth-first with the largest branch last (`Dfs.lean`): every time an edge is left waiting along the path from the root,
 the branch being walked has at most half the nodes of the one above it.
