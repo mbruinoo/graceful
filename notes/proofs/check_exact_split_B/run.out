@@ -1,0 +1,18 @@
+all rooted inner trees of 1..5 nodes, 0..3 leaves each: 12179 numberings, of them without steps 69
+  largest measured/stated: laws equal (1e-6 n) 0.00, real number 0.41, real time 0.70, open 0.50, leaf edges 0.11, contact edges 0.05, count 1.00, final with measured rho 0.02, piece nodes 1.00, piece leaves 0.98, order 0.24, signs 0.50, steps low-high 0.21, leaves low-high 0.19, identity at piece starts 0.12, identity 0.10, pieces begin evenly 0.10, Delta 0.38
+N 60 : 49 trees, n 120 to 162763 ; worst error 31 = 4.00 sqrt N star geomfast ; largest error/(sqrt(N log n)+(log n+2)^2) 0.191 ; pieces up to 59
+  largest measured/stated: piece nodes 0.90, piece leaves 1.00, order 0.47, signs 0.83, steps low-high 0.15, leaves low-high 0.16, identity at piece starts 0.15, identity 0.13, pieces begin evenly 0.24, Delta 0.95, laws equal (1e-6 n) 0.00, real number 0.90, real time 0.99, open 0.77, leaf edges 0.18, contact edges 0.06, count 0.96, final with measured rho 0.06
+N 150 : 49 trees, n 300 to 348279 ; worst error 75 = 6.12 sqrt N star geomfast ; largest error/(sqrt(N log n)+(log n+2)^2) 0.216 ; pieces up to 149
+  largest measured/stated: piece nodes 0.98, piece leaves 1.00, order 0.82, signs 0.83, steps low-high 0.35, leaves low-high 0.17, identity at piece starts 0.16, identity 0.15, pieces begin evenly 0.14, Delta 0.95, laws equal (1e-6 n) 0.00, real number 0.77, real time 0.99, open 0.90, leaf edges 0.16, contact edges 0.06, count 0.94, final with measured rho 0.04
+caterpillar cores, 4..24 nodes: exact split 400 ; condition not met 3 ; largest error after a simple rounding 4 (rho 4 , n 88)
+all solid cores to 6 nodes with s >= 1 edges inside the ends: 172 cores; exact 178 ; no node with offset 0 or condition not met 338
+random, 2..40 inner nodes: 700 numberings, without steps 112 (of these with N > log2 n: 0 )
+  largest measured/stated: piece nodes 1.00, piece leaves 0.99, order 0.62, signs 0.83, steps low-high 0.28, leaves low-high 0.23, identity at piece starts 0.17, identity 0.20, pieces begin evenly 0.19, Delta 0.94, laws equal (1e-6 n) 0.00, real number 0.96, real time 0.99, open 0.83, leaf edges 0.23, contact edges 0.05, count 0.99, final with measured rho 0.10
+N 300 without order : worst error 263 ( star skew ), full plan there 35 ; at least twice as bad on 9 of 21
+N 300 without signs : worst error 245 ( star ten ), full plan there 6 ; at least twice as bad on 13 of 21
+N 300 without match : worst error 92 ( star geom ), full plan there 25 ; at least twice as bad on 11 of 21
+  largest measured/stated: piece nodes 0.98, piece leaves 0.99, c:none start 0.13, c:order start 0.50, laws equal (1e-6 n) 0.00, c:signs start 0.49, c:match start 0.29
+random, 2..40 inner nodes: 900 numberings, without steps 136 (of these with N > log2 n: 0 )
+  largest measured/stated: piece nodes 1.00, piece leaves 1.00, order 0.62, signs 0.83, steps low-high 0.28, leaves low-high 0.27, identity at piece starts 0.27, identity 0.23, pieces begin evenly 0.18, Delta 0.94, laws equal (1e-6 n) 0.00, real number 0.96, real time 0.99, open 0.83, leaf edges 0.22, contact edges 0.06, count 0.99, final with measured rho 0.11
+N 400 : 49 trees, n 800 to 863819 ; worst error 49 = 2.45 sqrt N stars geomfast ; largest error/(sqrt(N log n)+(log n+2)^2) 0.168 ; pieces up to 399
+  largest measured/stated: piece nodes 1.00, piece leaves 0.98, order 0.81, signs 0.83, steps low-high 0.51, leaves low-high 0.19, identity at piece starts 0.14, identity 0.17, pieces begin evenly 0.29, Delta 0.56, laws equal (1e-6 n) 0.00, real number 0.72, real time 1.00, open 0.95, leaf edges 0.17, contact edges 0.05, count 0.93, final with measured rho 0.04
