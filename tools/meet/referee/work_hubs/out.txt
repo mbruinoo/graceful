@@ -1,0 +1,12 @@
+trees 20418 nmax 100000 D range -1.0 0.9998 violations 0 []
+g: (max rank error, max |e(t)|) {2: (1, 1), 3: (1, 1), 4: (2, 2), 5: (2, 2), 6: (3, 3), 7: (3, 3), 8: (4, 4), 9: (4, 4), 10: (5, 5), 25: (9, 9), 100: (26, 26), 316: (62, 62), 1000: (156, 156), 10000: (1333, 1333), 49999: (6379, 6379)}
+max |e|-g over all -1
+control text g 2 n 5002 max|e| 1 allowed 10
+control text g 2 n 60301 max|e| 1 allowed 10
+control text g 5 n 53201 max|e| 2 allowed 13
+control forward g 2 n 5002 max|e| 500 allowed 10
+control forward g 2 n 60301 max|e| 150 allowed 10
+control forward g 5 n 53201 max|e| 142 allowed 13
+control alternate g 2 n 5002 max|e| 500 allowed 10
+control alternate g 2 n 60301 max|e| 149 allowed 10
+control alternate g 5 n 53201 max|e| 141 allowed 13
