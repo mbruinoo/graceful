@@ -64,6 +64,11 @@ name = "CordialChallenge"
 name = "Nearly"
 roots = ["Nearly.Order", "Nearly.Dfs", "Nearly.EveryCount", "Nearly.EveryFill", "Nearly.EveryCut", "Nearly.Every"]
 
+# Every tree: error below every power of n (SmallPower/PLAN.md). Stage 1.
+[[lean_lib]]
+name = "SmallPower"
+roots = ["SmallPower.Statement", "SmallPower.Count", "SmallPower.Choice"]
+
 [[lean_lib]]
 name = "NearlyChallenge"
 
