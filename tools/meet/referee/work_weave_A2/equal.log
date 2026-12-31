@@ -1,0 +1,8 @@
+STOP [90000, 90000, 90000] (3, 0, 300) SystemExit('too few strands of 0: 5')
+OK  [90001, 90001, 90001] w 27 N 270003 R 9599 H 0 s 15 cases [(1, 'b', 4, 0.581), (2, 'b', 4, 0.438)] ('centre leaf', ((0, 1),)) ('centre leaf',) | longest route 180 shift needed, first plan 2402 after replanning 0 least H strands 5
+STOP [90002, 90002, 90002] (3, 2, 300) SystemExit('too few strands of 0: 5')
+STOP [90003, 90003, 90003] (3, 3, 300) SystemExit('too few strands of 0: 5')
+STOP [90004, 90004, 90004] (3, 4, 300) SystemExit('too few strands of 0: 5')
+STOP [90005, 90005, 90005] (3, 5, 300) SystemExit('too few strands of 0: 5')
+OK  [900019, 900019, 900019] w 81 N 2700057 R 31867 H 0 s 42 cases [(1, 'b', 13, 0.726), (2, 'b', 13, 0.294)] ('centre leaf', ((0, 1),)) ('centre leaf',) | longest route 894 shift needed, first plan 26357 after replanning 0 least H strands 17
+OK  [900046, 900046, 900046] w 81 N 2700138 R 33193 H 0 s 2 cases [(1, 'b', 13, 0.507), (2, 'b', 13, 0.511)] ('centre branch',) ('centre leaf',) | longest route 806 shift needed, first plan 1683 after replanning 0 least H strands 23

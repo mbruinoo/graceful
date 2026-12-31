@@ -1,0 +1,20 @@
+sp3 STOP [1470027, 90004, 60001] (4, 201, 300) AssertionError(('route', 615, 826))
+H OK  [8000, 40001, 89995, 49997, 1432011] w 81 N 1620004 R 18445 H 4 s 42 cases [(0, 'a', 0, 0.131), (1, 'c', 0, 1.002), (3, 'b', 1, 0.269), (2, 'b', 2, 0.355)] ('centre leaf', ((0, 1),), ((0, 1),)) ('centre leaf',) | longest route 782 shift needed, first plan 1588 after replanning 0 least H strands 65
+sp3 OK  [49601, 1530470, 40000] w 81 N 1620071 R 17434 H 1 s 76 cases [(2, 'c', 0, 1.006), (0, 'b', 1, 0.267)] ('centre leaf', ((0, 1),)) ('centre leaf',) | longest route 786 shift needed, first plan 2704 after replanning 0 least H strands 71
+sp5 OK  [29996, 1460468, 29600, 49997, 49996] w 81 N 1620057 R 17652 H 1 s 69 cases [(2, 'a', 0, 0.712), (0, 'a', 0, 0.714), (4, 'b', 1, 0.284), (3, 'b', 1, 0.281)] ('centre leaf', ((2, 1),)) ('centre leaf',) | longest route 852 shift needed, first plan 2400 after replanning 0 least H strands 67
+d55 STOP [70001, 89995, 30401, 29601, 60001, 50400, 49601, 70001, 1170057] (4, 205, 300) SystemExit('no places: R 17575')
+cat4 STOP [50005, 49600, 30400, 70001, 89995, 1160478, 89995, 30004, 49601] (4, 206, 300) AssertionError(('route', -2867, 836))
+sp4 STOP [60000, 70000, 1482034, 8000] (4, 207, 300) AssertionError(('route', 742, 788))
+H OK  [1390006, 90005, 29996, 70000, 40000] w 81 N 1620007 R 18495 H 0 s 44 cases [(2, 'a', 0, 0.735), (4, 'c', 0, 1.081), (3, 'b', 1, 0.891), (1, 'b', 2, 0.355)] ('centre leaf', ((0, 1),)) ('centre branch',) | longest route 886 shift needed, first plan 1452 after replanning 0 least H strands 65
+d34 OK  [29600, 50400, 1481615, 20000, 8000, 30401] w 81 N 1620016 R 19586 H 2 s 8 cases [(4, 'a', 0, 0.187), (3, 'a', 0, 0.493), (0, 'a', 0, 0.731), (5, 'c', 0, 0.757), (1, 'b', 1, 0.268)] ('centre leaf', ((0, 1),), ((2, 0),)) ('centre leaf',) | longest route 782 shift needed, first plan 480 after replanning 0 least H strands 65
+sp5 OK  [49996, 1442487, 89994, 29600, 8001] w 81 N 1620078 R 18601 H 1 s 39 cases [(4, 'a', 0, 0.144), (3, 'a', 0, 0.72), (0, 'b', 1, 0.264), (2, 'b', 2, 0.344)] ('centre leaf', ((2, 1),)) ('centre leaf',) | longest route 794 shift needed, first plan 1492 after replanning 0 least H strands 67
+sp4 OK  [30401, 8001, 1511648, 70001] w 81 N 1620051 R 19052 H 2 s 25 cases [(1, 'a', 0, 0.161), (0, 'a', 0, 0.748), (3, 'b', 1, 0.786)] ('centre leaf', ((0, 2),)) ('centre leaf',) | longest route 758 shift needed, first plan 967 after replanning 0 least H strands 71
+sp5 STOP [29996, 50401, 90004, 1359671, 89994] (4, 212, 300) AssertionError(('route', 636, 846))
+d55 STOP [49997, 29601, 30005, 50005, 50400, 60000, 50400, 1270013, 29600] (4, 213, 300) AssertionError(('route', 720, 826))
+sp4 OK  [50400, 49996, 29996, 1489617] w 81 N 1620009 R 19718 H 3 s 5 cases [(2, 'a', 0, 0.75), (1, 'b', 1, 0.256), (0, 'b', 1, 0.259)] ('centre leaf', ((2, 0),)) ('centre leaf',) | longest route 830 shift needed, first plan 381 after replanning 0 least H strands 69
+cat3 STOP [1410850, 50005, 30005, 30004, 29600, 40001, 29600] (4, 215, 300) SystemExit('no places: R 17521')
+sp4 OK  [20000, 1490009, 89994, 20000] w 81 N 1620003 R 19806 H 1 s 2 cases [(0, 'a', 0, 0.493), (3, 'a', 0, 0.498), (2, 'b', 2, 0.262)] ('centre leaf', ((2, 0),)) ('centre leaf',) | longest route 758 shift needed, first plan 235 after replanning 0 least H strands 69
+cat4 STOP [30005, 29996, 60001, 40000, 50004, 70001, 70000, 1219638, 50401] (4, 217, 300) SystemExit('no places: R 17844')
+sp3 STOP [70000, 50005, 1500034] (4, 218, 300) AssertionError(('route', 709, 870))
+sp3 OK  [40000, 20001, 1560056] w 81 N 1620057 R 17726 H 2 s 69 cases [(1, 'a', 0, 0.44), (0, 'c', 0, 1.0)] ('centre leaf', ((0, 1),)) ('centre leaf',) | longest route 784 shift needed, first plan 2271 after replanning 0 least H strands 71
+trees 19 right 10
