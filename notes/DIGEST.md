@@ -5,6 +5,13 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 10:50 UTC (every tree: proved)
+
+* **Every tree has a numbering whose error is below every power of n** (Proved, README 47; [page](proofs/small_power_B_31dec.md)). The conjecture itself asks for error 0 and stays open.
+* On the way, also Proved: diameter six, and every fixed depth.
+* Running: a GIF, the first stage of a Lean check, and a long thread on getting from "nearly" to "exactly". Nothing further until a usage figure is in.
+* Not known: how much of the week's usage is spent. Please look at the usage page.
+
 ## 31 Dec 08:06 UTC (every tree: two new figures proved, one waiting)
 
 * Every tree can now be numbered with the error about n to the power 6/13, a real step below the square root (README 47, Proved).
