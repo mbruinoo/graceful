@@ -7,7 +7,7 @@ search from the definition, and the script checks the property it shows. What **
 
 <!-- contents -->
 
-**[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) ·
+**[Shapes of trees](#shapes-of-trees)**: [Node](#node) · [Tree](#tree) · [Degree](#degree) · [Root](#root) · [Branch node](#branch-node) · [Leaf](#leaf) · [Share of leaves](#share-of-leaves) · [Busy node](#busy-node) ·
 [Inner node](#inner-node) · [Skeleton](#skeleton) · [Branch](#branch) · [Limb](#limb) · [Arm](#arm) · [Leg](#leg) ·
 [Path](#path) · [Star](#star) · [Double star](#double-star) · [Spider](#spider) · [Spine](#spine) · [Caterpillar](#caterpillar) ·
 [Lobster](#lobster) · [Lobster with both ends on chosen places](#lobster-with-both-ends-on-chosen-places) · [Inner node as a joint](#inner-node-as-a-joint) · [Stiff side](#stiff-side) · [Forced place](#forced-place) · [K-distant tree](#k-distant-tree) ·
@@ -84,6 +84,18 @@ to be one, but any node can be a branch node.
 ## Leaf
 
 A node with exactly one neighbour (green in the picture under [Root](#root)).
+
+## Share of leaves
+
+How many of a tree's nodes are leaves, as a part of all its nodes. "A share of leaves" in a result means: a part fixed in advance, however small (say 1 node in 100), and the tree has at least that many. In the picture, 15 of the 40 nodes are leaves; a long path has only 2, however long it is.
+
+![a graceful tree of 40 nodes, 15 of them leaves, and its linear diagram](figures/middle.png)
+
+## Busy node
+
+A node with many neighbours. "No busy node" in a result means: a limit is fixed in advance, as large as you like (say 10), and no node has more neighbours than that. In the picture, the centre of a star is as busy as a node can be.
+
+![a star, whose centre is a busy node, and a double star](figures/gloss_star_double_star.png)
 
 ## Inner node
 
