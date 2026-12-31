@@ -23,7 +23,7 @@ following [Younso's preprint](https://hexagonmath.org/2612.01789v4). If that is 
 | point | outcome |
 |---|---|
 | **Zone for the hubs**, Z = Z_H + C\|S\|/ρ² | **Gap, repaired.** The text needs, with failure at most n^(−10), about ρ²(Z−Z_H)/8 good numbers in the zone. Two brooms joined by an edge have \|S\| = 2; the mean number of good places is then a constant and the claim fails with constant probability. With **Z = Z_H + C(\|S\| + L)/ρ²** it holds, and Z grows by only C n^(2c)L |
-| **Wording of (F3), (F4)** (also found by [referee A](../../tools/meet/referee/distinct_A.md)) | Repaired. (F4) as written, for "any interval J", is false: where both numbers lie outside the blocks every term is D(d)q². It is needed, and now stated, only where both lie in the blocks. (F3) is needed, and now stated, for the lengths ≥ Z_H only |
+| **Wording of (F3), (F4)** (found by [referee A](../../tools/meet/referee/distinct_A.md); my first pass had asked only for "at most B lengths") | Repaired. (F4) as written, for "any interval J", is false: where both numbers lie outside the blocks every term is D(d)q². It is needed, and now stated, only where both lie in the blocks. (F3) is needed, and now stated, for the lengths ≥ Z_H only |
 | (F3), (F4) for all y, y′ at once | Correct. The dealing is a fixed random object and only polynomially many sums occur, so parents' numbers may depend on it in any way. |
 | (★), classes linked through π | Correct: at most one linked d for each y ≥ Z_H. Each coin enters a bounded number of terms, so the sums split into boundedly many independent ones |
 | Mean of R(d) | Correct: at most K+1 blocks a for each sign, and the sign is fixed by a |
