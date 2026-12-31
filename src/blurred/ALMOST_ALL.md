@@ -170,6 +170,8 @@ The last of the "other spares" to be placed is a pair: its q has degree 2, so it
 
 ## 4. The finish
 
+*The clean proof is now [`switches_B`](../../notes/proofs/switches_B_31dec.md) (Proved); its Theorem 1, (S1)–(S4), Lemmas 1 and 2 and section numbers 1 to 6 match those cited here, so "SWITCHES" below may be read as that page. Its condition on long lengths (its §7), n−ℓ ≥ n/(4P²) for every free ℓ, holds: free lengths have n−ℓ ≥ 36U, a constant share of n. (S3′) is also needed, and holds with the same choices, when u and u′ are two leaves at one number.*
+
 [`SWITCHES.md`](SWITCHES.md), Theorem 1, is used with P = n^c, where c ≤ 10^(−6) is so small that 10c < c₂/5, and c₁ < c/100. (Its proof uses only upper bounds on c.) A, Y, 𝔻 are as at the end of §3. H is the set of triples (slot on x, y, ℓ = |x−y|) with J(x→y) > 0, and
 
 > w = J(x→y)/(ρc(x)(1−c(y))J(ℓ)), between 1/(Pn) and P/n by (L3).
