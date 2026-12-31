@@ -166,7 +166,7 @@ For an interval I of level i ≤ ℓ let C_ℓ(I) = w_i(I) + ΣC_ℓ(I′) over 
 
 *Proof.* Going down the levels, suppose that in I, of level i, everything together has density 1. What belongs to levels ≤ i is even over I, with density q say. The rest has total (1−q)|I| = ΣC_ℓ(I′), and each I′ has a length in proportion to C_ℓ(I′). So in every I′ what belongs to levels > i has average density 1−q, and everything together 1. At level ℓ all is even. ∎
 
-**The outer families** are drafted at the end, in the last clock C := C_m, by the same rules, and stay at their drafts.
+**The outer families** are drafted at the end, in the last clock C := C_m, by the same rules, and stay at their drafts. *The same rules* means both (5), with the sums of u and uuᵀ, and (5′): also sets of height 0 differ in size, colours and edges, so counting them is not enough.
 
 ## 6. The clock hardly moves, and shares exist
 
@@ -253,7 +253,15 @@ By the counting lemma **error ≤ 2u + z* + 3δ + 2.** With u ≤ |U| + D·N₀�
 | 5. Uneven colours | V holds s⁰ and s¹; section 7, first lines |
 | 6. Unnamed cases | end of section 7 |
 
-Referee A's report on [`SMALL_POWER.md`](../../src/blurred/SMALL_POWER.md) was not in when this was written.
+**[Referee A](../../tools/meet/referee/small_power_A.md) on [`SMALL_POWER.md`](../../src/blurred/SMALL_POWER.md):** stands, with small repairs. My answers:
+
+| referee A | answer |
+|---|---|
+| 1. Lane counts must be weighted by the edges per child set | Right, and needed. In (5′) every set counts c times, separately for each lane, orientation and relative orientation; used in section 7, Step 2 |
+| 2. Sets of height 0 need the choice lemma with the sums of u | Right, and needed. End of section 5: outer families obey (5) and (5′) |
+| 3. Wording on \|F_ℓ\|/\|F_q\|; the writer's program cuts a little differently | That inequality is not used here. My program cuts exactly as in Lemma 1 and asserts \|S_C\| ≤ 2k+1 |
+| 4. The rate, with D growing, was not checked | Here K is absolute and no "n large" is used in the proof, so the rate follows from Theorem 1 by choosing D |
+| The control "all shares ½" does not bite | Nor does mine: section 9 |
 
 ## 9. Own check
 
