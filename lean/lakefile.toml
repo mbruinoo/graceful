@@ -78,4 +78,4 @@ name = "EveryChallenge"
 # Trees with two leafy nodes are graceful (TwoStars/PLAN.md). Stage 1.
 [[lean_lib]]
 name = "TwoStars"
-roots = ["TwoStars.Finish", "TwoStars.Coincide", "TwoStars.Strip", "TwoStars.Pick", "TwoStars.Greedy", "TwoStars.Seven", "TwoStars.Glue", "TwoStars.Tests", "TwoStars.Statement", "TwoStars.Good", "TwoStars.Seq", "TwoStars.Piece", "TwoStars.Near", "TwoStars.Law", "TwoStars.Spread", "TwoStars.Drift", "TwoStars.Mean", "TwoStars.Follow", "TwoStars.Named", "TwoStars.Axioms"]
+roots = ["TwoStars.Finish", "TwoStars.Coincide", "TwoStars.Strip", "TwoStars.Pick", "TwoStars.Greedy", "TwoStars.Seven", "TwoStars.Glue", "TwoStars.Tests", "TwoStars.Statement", "TwoStars.Good", "TwoStars.Seq", "TwoStars.Piece", "TwoStars.Near", "TwoStars.Law", "TwoStars.Spread", "TwoStars.Drift", "TwoStars.Mean", "TwoStars.Follow", "TwoStars.Named", "TwoStars.Stop", "TwoStars.Run", "TwoStars.Last", "TwoStars.Axioms"]

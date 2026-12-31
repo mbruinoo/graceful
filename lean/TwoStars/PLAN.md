@@ -95,6 +95,14 @@ factors, `tst_step`, `tst_free`; conditioning on no collision, `cond_near`), [`N
 Still to do from §6.4: join `core_free`, `core_step` and `cond_near` into display (G) with `ω(C)`; the parity, special
 and repair tests are stated only when §3 to §5 supply their sets.
 
+## Stage 2, block 3: all the pieces (§6.5, §6.6)
+
+[`Stop.lean`](Stop.lean): the outcomes are chosen one piece at a time so that `Σ exp(±λ·deviation − λ²c²/2)` never
+grows, which replaces the martingale, the stopping time and Azuma of the page; then discrete Gronwall.
+[`Run.lean`](Run.lean): `lemma5`, for the actual pieces and tests, given `Facts` at good times (what §3 to §5 have
+to supply) and four numerical inequalities. [`Last.lean`](Last.lean): `last_choice`, the outcome of the last piece in
+`G` with one node on the wanted side.
+
 ## Where the page needs a word for Lean
 
 * §2: the `O(1/w)` are explicit: `w·b(ℓ)` is within 1 of `min(M−ℓ, w)`, `w·2h(x)` within 2 of
