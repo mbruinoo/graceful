@@ -1,0 +1,8 @@
+# Brief: reader B on exact blocks (31 Dec 2026)
+**Model:** the stronger one (a deciding read; this may head the paper). Three hours, after or beside referee A. **Serves:** the target; the first statement on the line with no error and no mod.
+**Read:** [`EXACT.md`](../../src/blurred/EXACT.md). The helm followed Theorem A, the three moves, the four cases and Facts 1 to 3 by hand and found them right up to small constants (Fact 1: a piece count of |J|/λ + 2 is safer).
+1. Attack, then write the clean proof in one file: `notes/proofs/exact_blocks_B_31dec.md`. Put Theorem A first, for **any** order of the nodes in which each new node hangs on an earlier one, with w = the largest cut; and give its plain form: **sorted by length, the k-th shortest edge has length within w of k** (check, give the exact constants). Depth-first gives w ≤ (Δ−1)log₂ n + Δ. A path gives the usual zigzag, w = 1: say how it specialises (Rosa 1967).
+2. Improve the constants where it is free. State the version with bounded cut (lobsters and k-distant trees of bounded degree: constant C).
+3. Own program for Theorem A (all trees to 14 nodes, all orders of the kind for small ones; random to 10⁵) and for the moves.
+4. **Literature (an hour, read, not snippets where possible):** Rosa and Širáň, "Bipartite labelings of trees and the gracesize" (J. Graph Theory 1995); Bonnington and Širáň on degree 3; Brinkmann and others 2012 on α-deficit; van Bussel's relaxed graceful labellings; cutwidth and bandwidth against edge lengths; arXiv 1608.01577 and 2511.11331. Is Theorem A or B in print?
+**Ends:** passes, passes with repairs, or the gap.
