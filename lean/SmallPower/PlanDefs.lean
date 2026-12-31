@@ -287,9 +287,8 @@ noncomputable def run (X : Data W) (P : Par) : ℕ → St W
 /-! ## What holds with no estimates -/
 
 /-- **(9)**: if every lane uses its amount evenly over its stretch, the density of nodes is one everywhere. -/
-theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i, ∀ b < J (i + 1), up (i + 1) b < J i)
-    (T : ℝ) (T0 : 0 < T) :
-    ∀ ℓ (w : ℕ → ℕ → ℝ), J 0 = 1 → (∀ i a, 0 ≤ w i a) → (∀ b < J ℓ, 0 < w ℓ b) →
+theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (T : ℝ) (T0 : 0 < T) :
+    ∀ ℓ (w : ℕ → ℕ → ℝ), (∀ i < ℓ, ∀ b < J (i + 1), up (i + 1) b < J i) → J 0 = 1 → (∀ i a, 0 ≤ w i a) → (∀ b < J ℓ, 0 < w ℓ b) →
       (∀ i < ℓ, ∀ a < J i, ∃ b < J (i + 1), up (i + 1) b = a) →
       (∑ i ∈ range (ℓ + 1), ∑ a ∈ range (J i), w i a) = T →
       (∀ b < J ℓ, 0 < newlen J up ℓ w b) ∧
@@ -299,7 +298,7 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
   intro ℓ
   induction ℓ with
   | zero =>
-    intro w J0 w0 wpos _ tot
+    intro w _ J0 w0 wpos _ tot
     have h0 : w 0 0 = T := by simpa [J0] using tot
     have one : ∀ b < J 0, b = 0 := fun b hb => by omega
     have r1 : range (J 0) = {0} := by rw [J0, range_one]
@@ -310,7 +309,7 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
     · obtain rfl := one b hb
       simp [anc, newlen, r1, filter_singleton, h0, T0.ne']
   | succ ℓ ih =>
-    intro w J0 w0 wpos surj tot
+    intro w hup J0 w0 wpos surj tot
     set w' := Function.update w ℓ fun a =>
       w ℓ a + ∑ b' ∈ (range (J (ℓ + 1))).filter (fun b' => up (ℓ + 1) b' = a), w (ℓ + 1) b' with hw'
     have w'ℓ : ∀ a, w' ℓ a = w ℓ a + ∑ b' ∈ (range (J (ℓ + 1))).filter (fun b' => up (ℓ + 1) b' = a), w (ℓ + 1) b' :=
@@ -333,7 +332,7 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
       rw [w'ℓ]
       exact add_pos_of_nonneg_of_pos (w0 _ _) (kidpos b hb)
     have maps : ∀ b ∈ range (J (ℓ + 1)), up (ℓ + 1) b ∈ range (J ℓ) := fun b hb =>
-      mem_range.2 (hup ℓ b (mem_range.1 hb))
+      mem_range.2 (hup ℓ (by omega) b (mem_range.1 hb))
     have tot' : (∑ i ∈ range (ℓ + 1), ∑ a ∈ range (J i), w' i a) = T := by
       rw [← tot, sum_range_succ _ (ℓ + 1), sum_range_succ _ ℓ, sum_range_succ _ ℓ]
       have h1 : ∑ i ∈ range ℓ, ∑ a ∈ range (J i), w' i a = ∑ i ∈ range ℓ, ∑ a ∈ range (J i), w i a :=
@@ -343,7 +342,7 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
         rw [sum_congr rfl fun a _ => w'ℓ a, sum_add_distrib,
           sum_fiberwise_of_maps_to maps (fun b => w (ℓ + 1) b)]
       rw [h1, h2]; ring
-    obtain ⟨p1, p2, p3⟩ := ih w' J0 w'0 wpos' (fun i hi => surj i (by omega)) tot'
+    obtain ⟨p1, p2, p3⟩ := ih w' (fun i hi => hup i (by omega)) J0 w'0 wpos' (fun i hi => surj i (by omega)) tot'
     -- the new length of an interval of level `ℓ + 1`
     have nl : ∀ b, newlen J up (ℓ + 1) w b = newlen J up ℓ w' (up (ℓ + 1) b) * w (ℓ + 1) b /
         ∑ b' ∈ (range (J (ℓ + 1))).filter (fun b' => up (ℓ + 1) b' = up (ℓ + 1) b), w (ℓ + 1) b' :=
@@ -351,7 +350,7 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
     have pos1 : ∀ b < J (ℓ + 1), 0 < newlen J up (ℓ + 1) w b := by
       intro b hb
       rw [nl]
-      exact div_pos (mul_pos (p1 _ (hup ℓ b hb)) (wpos b hb)) (kidpos _ (hup ℓ b hb))
+      exact div_pos (mul_pos (p1 _ (hup ℓ (by omega) b hb)) (wpos b hb)) (kidpos _ (hup ℓ (by omega) b hb))
     have sib : ∀ a < J ℓ, ∑ b ∈ (range (J (ℓ + 1))).filter (fun b => up (ℓ + 1) b = a), newlen J up (ℓ + 1) w b
         = newlen J up ℓ w' a := by
       intro a ha
@@ -365,22 +364,22 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
       intro i hi b
       rw [anc, if_neg (by omega)]
     have ancr : ∀ i ≤ ℓ, ∀ b < J ℓ, anc up ℓ i b < J i := by
-      have : ∀ k i b, i ≤ k → b < J k → anc up k i b < J i := by
+      have : ∀ k ≤ ℓ, ∀ i b, i ≤ k → b < J k → anc up k i b < J i := by
         intro k
         induction k with
         | zero =>
-          intro i b hi hb
+          intro _ i b hi hb
           obtain rfl : i = 0 := by omega
           simpa [anc] using hb
         | succ k ihk =>
-          intro i b hi hb
+          intro hk i b hi hb
           rw [anc]
           split
           · next h =>
             obtain rfl : i = k + 1 := by omega
             exact hb
-          · exact ihk i _ (by omega) (hup k b hb)
-      exact fun i hi b hb => this ℓ i b hi hb
+          · exact ihk (by omega) i _ (by omega) (hup k (by omega) b hb)
+      exact fun i hi b hb => this ℓ le_rfl i b hi hb
     have down : ∀ i ≤ ℓ, ∀ a, ∑ b ∈ (range (J (ℓ + 1))).filter (fun b => anc up (ℓ + 1) i b = a),
           newlen J up (ℓ + 1) w b
         = ∑ b ∈ (range (J ℓ)).filter (fun b => anc up ℓ i b = a), newlen J up ℓ w' b := by
@@ -425,7 +424,7 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
       · obtain rfl : i = ℓ + 1 := by omega
         rw [self a ha]; exact pos1 a ha
     · set c := up (ℓ + 1) b with hc
-      have hcJ : c < J ℓ := hup ℓ b hb
+      have hcJ : c < J ℓ := hup ℓ (by omega) b hb
       have h := p3 c hcJ
       rw [sum_range_succ] at h
       have idq : anc up ℓ ℓ c = c := by
@@ -455,6 +454,26 @@ theorem newlen_density (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) (hup : ∀ i
         field_simp
       rw [new, add_assoc, ← add_div]
       exact h
+
+/-- the new lengths depend only on the amounts of the levels there are -/
+theorem newlen_congr (J : ℕ → ℕ) (up : ℕ → ℕ → ℕ) :
+    ∀ ℓ (w w' : ℕ → ℕ → ℝ), (∀ i < ℓ, ∀ b < J (i + 1), up (i + 1) b < J i) →
+      (∀ i ≤ ℓ, ∀ a < J i, w i a = w' i a) → ∀ b < J ℓ, newlen J up ℓ w b = newlen J up ℓ w' b := by
+  intro ℓ
+  induction ℓ with
+  | zero => intro w w' _ e b hb; exact e 0 le_rfl b hb
+  | succ ℓ ih =>
+    intro w w' hup e b hb
+    have top : ∀ x ∈ (range (J (ℓ + 1))).filter (fun b' => up (ℓ + 1) b' = up (ℓ + 1) b),
+        w (ℓ + 1) x = w' (ℓ + 1) x := fun x hx => e _ le_rfl x (mem_range.1 (mem_filter.1 hx).1)
+    rw [newlen, newlen, sum_congr rfl top, e (ℓ + 1) le_rfl b hb]
+    congr 2
+    refine ih _ _ (fun i hi => hup i (by omega)) (fun i hi a ha => ?_) _ (hup ℓ (by omega) b hb)
+    by_cases c : i = ℓ
+    · subst c
+      rw [Function.update_self, Function.update_self, e i (by omega) a ha]
+      exact congrArg _ (sum_congr rfl fun x hx => e _ le_rfl x (mem_range.1 (mem_filter.1 hx).1))
+    · rw [Function.update_of_ne c, Function.update_of_ne c, e i (by omega) a ha]
 
 /-- **(6)**: what the groups receive telescopes. -/
 theorem sum_xm (X : Data W) (st : St W) (i : ℕ) (f : W → ℝ) (j : ℕ) :
