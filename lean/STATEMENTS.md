@@ -93,3 +93,31 @@ node has at least 2k leaves. Take off a multiple of k of them: the rest is still
 that was not a leaf becomes one** (only the node they hung on can). So by induction
 2k·(nodes that are not leaves) ≤ 2k·(K+1) + m: each round adds 2k on the left, and the at least 2k edges it removes
 pay for it. No logarithm, and no list of the chosen nodes.
+
+## The k-th shortest edge has length k + O(log n)
+
+**Checked by Lean: every tree on n nodes with at most D ≥ 3 edges at a node can be numbered 0, …, n−1 so that the k-th
+shortest edge has length at least k and at most k + w − 1 (never more than n−1), for every k, where
+w = (D−2)·⌊log₂ n⌋ + D − 1.** This is Theorem A of [`exact_blocks_B`](../notes/proofs/exact_blocks_B_31dec.md)
+(sections 1 and 2, the easy bound on w). A graceful labelling is the case where the k-th length is exactly k, so this is
+**not** graceful: the lengths are off by up to w−1. It says something only when n is much larger than w. Exact blocks of
+lengths (Theorem B there) are **not** formalised.
+
+**Reading the Lean statement.** `len f d` is the length of the edge d: the distance between the numbers at its ends. The
+two counts say "at most k−1 edges are shorter than k" (so the k-th shortest has length ≥ k) and "at least k edges have
+length ≤ k−1+w" (so it has length ≤ k−1+w).
+
+| In [`Nearly/`](Nearly) | What it says | Axioms |
+|---|---|---|
+| `Nearly.nearly_graceful` | the statement above | 3 |
+| `Nearly.path_exact` | control: on a path the lengths are exactly 1, …, n−1 | 3 |
+| `Nearly.theoremA` | the same for **any** order in which each new node hangs on an earlier one, with w the largest number of edges ever joining "already met" to "not yet met" | 3 |
+
+No `sorry`, no `native_decide`, no computation by program. `lake build Nearly`. The claims alone, from Mathlib's
+definitions, are in [`NearlyChallenge.lean`](NearlyChallenge.lean): `lake comparator --config nearly.json
+--inadvisably-no-sandbox` **accepts** them (by the writer, 31 Dec 2026, default kernel, without the sandbox), and fails
+when w is lowered by one in the claim. One run, by the writer.
+
+**How it goes.** Count one colour up from 0 and the other down from n−1, along the order (`Order.lean`). The order is
+depth-first with the largest branch last (`Dfs.lean`): every time an edge is left waiting along the path from the root,
+the branch being walked has at most half the nodes of the one above it.

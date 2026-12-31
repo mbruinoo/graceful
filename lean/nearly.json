@@ -1,0 +1,6 @@
+{
+  "challenge_module": "NearlyChallenge",
+  "solution_module": "Nearly.Dfs",
+  "theorem_names": ["Nearly.nearly_graceful", "Nearly.path_exact"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -58,3 +58,11 @@ name = "StatementsProof"
 
 [[lean_lib]]
 name = "CordialChallenge"
+
+# The k-th shortest edge of a tree of bounded degree has length k + O(log n).
+[[lean_lib]]
+name = "Nearly"
+roots = ["Nearly.Order", "Nearly.Dfs"]
+
+[[lean_lib]]
+name = "NearlyChallenge"
