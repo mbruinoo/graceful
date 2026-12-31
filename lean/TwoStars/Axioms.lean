@@ -2,6 +2,7 @@ import TwoStars.Tests
 import TwoStars.Statement
 import TwoStars.Good
 import TwoStars.Law
+import TwoStars.Spread
 
 /-! The axioms used. -/
 
@@ -28,3 +29,6 @@ import TwoStars.Law
 #print axioms TwoStars.Env.node_law
 #print axioms TwoStars.Env.length_law
 #print axioms TwoStars.ex_two
+#print axioms TwoStars.Env.used_once
+#print axioms TwoStars.Env.used_twice
+#print axioms TwoStars.Env.collide
