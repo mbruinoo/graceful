@@ -114,4 +114,50 @@ theorem facts_of {T₁ : Type} {J : T₁ → Type} [∀ t, DecidableEq (J t)] {T
   · rw [eΦ] at hj hf
     exact asTst_bad Φ _ j hj f hf nb' f2 v
 
+/-! ### Every piece: the floors -/
+
+/-- the floors of §6.1, from floors of the follower tests; `G0` holds the special numbers too -/
+theorem floor_of (R : Room S0.M S0.w S0.z) (wz : 4 * S0.z + 8 ≤ S0.w) (z1 : 1 ≤ S0.z) (n0 : 0 < S0.n')
+    (total : S0.n' = ∑ x ∈ X S0.M, h S0.M S0.w S0.z x) (I : Inv S0 G0 S P) (P1 : 1 ≤ P) (H : Shape2 G0 C r)
+    (Fl : ∀ j < C.size, ∀ x ∈ X S.M, x ∉ C.tch j → 1 / 4 ≤ (testF S x (C.tch j)).ev S)
+    (Rl : 1 / 2 ≤ (testR S (C.tch 0)).ev S) :
+    S.env.Floor C P r := by
+  have P0 : S.env.Pos := pos_of S0 G0 S P R z1 n0 I
+  refine
+    { pos := P0
+      room := by show Room S.M S.w S.z; rw [I.M, I.w, I.z]; exact R
+      wz := by show 4 * S.z + 8 ≤ S.w; rw [I.w, I.z]; exact wz
+      z1 := by show 1 ≤ S.z; rw [I.z]; exact z1
+      P1 := P1, ιN := I.ιN, ιL := I.ιL
+      total := by
+        show S.n' = ∑ x ∈ X S.M, h S.M S.w S.z x
+        rw [I.M, I.w, I.z, I.n']; exact total
+      used := fun j g hg => by
+        show (if g ∈ S.avN then (S.A g)⁻¹ else 0) = 0
+        rw [if_neg (I.used g ((opts_len G0 (H.tch j)).2.2 g hg))]
+      top := (opts_len G0 (H.tch 0)).1
+      others := H.others, second := H.second
+      F := fun j hj x hx nx => (testF_ev S x (C.tch j)) ▸ Fl j hj x hx nx
+      R := (testR_ev S (C.tch 0)) ▸ Rl }
+
+/-- what every piece needs, from the invariant, the floors and the sizes -/
+theorem crude_of {T₁ : Type} {J : T₁ → Type} [∀ t, DecidableEq (J t)] {T₂ : Type}
+    (s : State) (i : ℕ) (Cs : ℕ → Piece) (Kc : (i : ℕ) → Finset (Fin (Cs i).size)) (Q σ Wm p : ℝ) (r : ℕ)
+    [Nonempty {x : ℤ // x ∈ X s.M}] [Nonempty (Env.Num s.env)]
+    (core : (t : T₁) → CTest (J t)) (fol : T₂ → Tst)
+    (fl : s.env.Floor (Cs i) P r) (I : Inv S0 G0 s P) (nd : ((Cs i).tch 0).Nodup)
+    (small : 4 * ((Cs i).size:ℝ) ≤ s.n' * s.s)
+    (mu : 32 * ((Cs i).size:ℝ)^2 * s.env.mu P ≤ p)
+    (coreOk : ∀ t, (core t).Ok s) (coreAt : ∀ t el, (core t).at s el ≤ σ)
+    (folOk : ∀ t, (fol t).Ok s Q) (folAt : ∀ t el, (fol t).at el ≤ σ) (folW : ∀ t, (fol t).W ≤ Wm)
+    (cher : (Kc i).card ≤ s.ρ) :
+    Crude s.M Cs Kc s i core fol P Q σ Wm p r := by
+  refine
+    { floor := fl
+      step :=
+        { time := ⟨fl.pos, by show 1 ≤ s.env.z; exact fl.z1, fl.room⟩
+          avN := I.avN, avL := I.avL, A0 := I.A0, s0 := I.s0, cher := I.cher, hs := I.hs, small := small }
+      nd := nd, p := mu, coreOk := coreOk, coreAt := coreAt, folOk := folOk, folAt := folAt, folW := folW
+      cher := cher }
+
 end TwoStars

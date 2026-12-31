@@ -136,11 +136,11 @@ noncomputable def D1 (i : ℕ) : ℝ := 128 * (C i).size * K.σ + 384 * K.τ C i
 noncomputable def D2 (i : ℕ) : ℝ := big K.Q * (1 + K.Q) * (32 * (C i).size * K.σ + 16 * K.τ C i * K.Wm)
 noncomputable def c (i : ℕ) : ℝ := max (K.D1 C i) (K.D2 C i)
 /-- the growth factor of one piece -/
-noncomputable def a (i : ℕ) : ℝ := 4800 * K.τ C i
+noncomputable def a (i : ℕ) : ℝ := 19200 * K.τ C i
 noncomputable def rem1 (i : ℕ) : ℝ :=
   24 * K.om C i + 576 * K.om2 C i + K.nb * K.σ * (128 * (4 * (C i).size * K.μ + K.τ C i)) + 4 * K.p * K.D1 C i
 noncomputable def rem2 (i : ℕ) (E1 : ℝ) : ℝ :=
-  big K.Q * (K.Wm * (4800 * K.Q * E1 * K.τ C i + 24 * K.Q * K.om C i + 56 * (1+K.Q)^2 * K.om2 C i)
+  big K.Q * (K.Wm * (19200 * K.Q * E1 * K.τ C i + 24 * K.Q * K.om C i + 56 * (1+K.Q)^2 * K.om2 C i)
     + 8 * K.nb * K.σ * ((1+K.Q) * (8 * (C i).size * K.μ + 2 * K.τ C i))) + 4 * K.p * K.D2 C i
 
 /-- the small errors of piece `i`; a special piece only has its largest step -/
@@ -174,10 +174,10 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
       s.ρ = s0.ρ - ∑ l ∈ range i, (Kc l).card → ∀ e, η0 ≤ e → e ≤ E1 →
       (∀ t, |(core t).ev s - φ1 t| ≤ e) → (∀ t, |(fol t).ev s - φ2 t| ≤ E2) →
       Crude M C Kc s i core fol K.P K.Q K.σ K.Wm K.p (r i)
-        ∧ (i ∉ sp → Facts M C s i core fol e K.P K.Q K.σ (r i) (Xc i) (bads i) K.nb))
+        ∧ (i ∉ sp → Facts M C s i core fol (4 * e) K.P K.Q K.σ (r i) (Xc i) (bads i) K.nb))
     (room : Real.log (2 * Fintype.card (T₁ ⊕ T₂)) / l + l * (∑ j ∈ range N, 4 * K.c C j ^ 2) / 2 ≤ x)
     (end1 : (η0 + δ0 + x + ∑ i ∈ range N, K.R1 C sp i)
-      * Real.exp (4800 * 2 * Real.log (K.sS C 0 / K.sS C N)) ≤ E1)
+      * Real.exp (19200 * 2 * Real.log (K.sS C 0 / K.sS C N)) ≤ E1)
     (end2 : δ0 + x + ∑ i ∈ range N, K.R2 C sp E1 i ≤ E2) :
     ∃ p : ℕ → State, Path (nextR M C Kc) (lawR M C) s0 p N ∧
       ∀ j ≤ N, (∀ t, |(core t).ev (p j) - φ1 t| ≤ E1) ∧ (∀ t, |(fol t).ev (p j) - φ2 t| ≤ E2) := by
@@ -252,7 +252,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
   -- the facts give the law, the step bound and the mean
   have at_time : ∀ i < N, ∀ s : State, s.M = M → ∀ e, 0 ≤ e →
       Crude M C Kc s i core fol K.P K.Q K.σ K.Wm K.p (r i) →
-      (i ∉ sp → Facts M C s i core fol e K.P K.Q K.σ (r i) (Xc i) (bads i) K.nb) →
+      (i ∉ sp → Facts M C s i core fol (4 * e) K.P K.Q K.σ (r i) (Xc i) (bads i) K.nb) →
       s.w = K.w → s.n' = K.n' → s.s = K.sS C i →
       (∀ o, 0 ≤ lawR M C i s o) ∧ ∑ o, lawR M C i s o = 1
       ∧ (∀ o t, |val t (nextR M C Kc i s o) - val t s| ≤ K.c C i)
@@ -380,18 +380,19 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
         have := V.σ
         positivity
       have h3 := mul_le_mul_of_nonneg_right nbR z
-      have eT : 4800 * K.Q * e * K.τ C i ≤ 4800 * K.Q * E1 * K.τ C i := by
-        have := mul_le_mul_of_nonneg_left eE (show 0 ≤ 4800 * K.Q by positivity)
+      have eT : 4800 * K.Q * (4 * e) * K.τ C i ≤ 19200 * K.Q * E1 * K.τ C i := by
+        have := mul_le_mul_of_nonneg_left eE (show 0 ≤ 19200 * K.Q by positivity)
+        have : 4800 * K.Q * (4 * e) ≤ 19200 * K.Q * E1 := by linarith
         exact mul_le_mul_of_nonneg_right this τi
-      have X0 : 0 ≤ 8 * (600 * K.Q * e * K.τ C i + 3 * K.Q * K.om C i) + 56 * (1+K.Q)^2 * K.om2 C i := by
-        have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 600) Q0) e0) τi
+      have X0 : 0 ≤ 8 * (600 * K.Q * (4 * e) * K.τ C i + 3 * K.Q * K.om C i) + 56 * (1+K.Q)^2 * K.om2 C i := by
+        have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 600) Q0) (show (0:ℝ) ≤ 4 * e by linarith)) τi
         positivity
       have h4 := mul_le_mul_of_nonneg_right (F.folW t) X0
       have h5 := mul_le_mul_of_nonneg_left eT V.Wm
-      have h6 : big K.Q * ((fol t).W * (8 * (600 * K.Q * e * K.τ C i + 3 * K.Q * K.om C i)
+      have h6 : big K.Q * ((fol t).W * (8 * (600 * K.Q * (4 * e) * K.τ C i + 3 * K.Q * K.om C i)
             + 56 * (1+K.Q)^2 * K.om2 C i)
             + 8 * (bads i).card * K.σ * ((1+K.Q) * (8 * (C i).size * K.μ + 2 * K.τ C i)))
-          ≤ big K.Q * (K.Wm * (4800 * K.Q * E1 * K.τ C i + 24 * K.Q * K.om C i + 56 * (1+K.Q)^2 * K.om2 C i)
+          ≤ big K.Q * (K.Wm * (19200 * K.Q * E1 * K.τ C i + 24 * K.Q * K.om C i + 56 * (1+K.Q)^2 * K.om2 C i)
             + 8 * K.nb * K.σ * ((1+K.Q) * (8 * (C i).size * K.μ + 2 * K.τ C i))) := by
         refine mul_le_mul_of_nonneg_left ?_ B0
         linarith
@@ -484,8 +485,8 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
           linarith
         refine ⟨?_, fun t => ?_⟩
         · have gw := gronwall ee (K.a C) δ j δ0' (fun q hq => a0 q (lt_of_lt_of_le hq jN)) hrec j le_rfl
-          have growth : ∑ q ∈ range j, K.a C q ≤ 4800 * 2 * Real.log (K.sS C 0 / K.sS C N) := by
-            have e1 : ∀ q ∈ range j, K.a C q = 4800 * 2 * ((K.sS C q - K.sS C (q+1)) / K.sS C q) := by
+          have growth : ∑ q ∈ range j, K.a C q ≤ 19200 * 2 * Real.log (K.sS C 0 / K.sS C N) := by
+            have e1 : ∀ q ∈ range j, K.a C q = 19200 * 2 * ((K.sS C q - K.sS C (q+1)) / K.sS C q) := by
               intro q _
               have : K.sS C q - K.sS C (q+1) = (C q).size / K.n' := by
                 unfold Const.sS; rw [sum_range_succ]; ring
@@ -521,7 +522,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
             have := c0 q qN
             have E10 : 0 ≤ E1 := by
               have : η0 ≤ E1 := by
-                have h1 := Real.one_le_exp (show 0 ≤ 4800 * 2 * Real.log (K.sS C 0 / K.sS C N) from by
+                have h1 := Real.one_le_exp (show 0 ≤ 19200 * 2 * Real.log (K.sS C 0 / K.sS C N) from by
                   refine mul_nonneg (by norm_num) (Real.log_nonneg ?_)
                   rw [one_le_div (V.sS N le_rfl)]
                   unfold Const.sS
