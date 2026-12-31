@@ -815,3 +815,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 805 | 31 Dec (UTC) | [Fresh reader for Theorem V](../../notes/briefs/2026-12-31_vanishing_fresh.md) launched (stronger model); vanishing_B frozen. | deputy |
 | 806 | 31 Dec (UTC) | Referee S3, [literature on Kotzig's Remark 13](../../notes/literature_kotzig_remark13_31dec.md): no proof found (short search; no citation databases). Gallian's 'almost all trees' is a loose reading of the 1973 paper. | deputy |
 | 807 | 31 Dec (UTC) | Writer offered [the sorting question](../../notes/briefs/2026-12-31_weave_sorting.md) (output `SORTING.md`). | deputy |
+| 808 | 31 Dec (UTC) | Referee S2 ([`weave_short_S2.md`](referee/weave_short_S2.md)): the argument for Theorem 9 **stands once two places in §4 are corrected** (one false as written: fixed-length position intervals; one wrong sign), mends the referee's. No second program for Lemma 10 yet; no end-to-end build. S1 running. | deputy |
