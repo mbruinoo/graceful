@@ -1,0 +1,11 @@
+== K: cut, pair, layout, windows, y formulas (all asserted)
+random 100000 3 20 M 2498 left 80 conn/unit 4.46 q 9 blocks/C 0.893..1.119
+random 100000 4 20 M 2498 left 80 conn/unit 5.07 q 12 blocks/C 0.880..1.125
+random 100000 6 30 M 1665 left 100 conn/unit 6.23 q 21 blocks/C 0.903..1.102
+ary 100000 4 20 M 2497 left 120 conn/unit 7.88 q 12 blocks/C 0.812..1.194
+ary 60000 3 8 M 3748 left 32 conn/unit 3.10 q 7 blocks/C 0.813..1.183
+comb 19998 4 20 M 499 left 38 conn/unit 4.00 q 12 blocks/C 0.880..1.178
+spider 20000 4 20 M 499 left 40 conn/unit 1.99 q 12 blocks/C 0.954..1.058
+path 20000 2 20 M 499 left 40 conn/unit 2.00 q 6 blocks/C 0.954..1.056
+random 300 4 8 M 18 left 12 conn/unit 3.33 q 9 blocks/C 0.286..2.286
+random 40 3 5 M 3 left 10 conn/unit 1.00 q 5 blocks/C 0.000..5.000
