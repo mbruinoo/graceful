@@ -5,6 +5,13 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 18:15 UTC (large trees with a share of leaves and no busy node: proved by our rule)
+
+* **Every large enough tree is graceful if no node has more than a fixed number of neighbours and a fixed share of its nodes are leaves** (Proved, README 49; [page](proofs/leafy_B_31dec.md)). Referees, a rewrite that mended one false step, and a fresh reader.
+* What to hold against it: the size where it starts is not computed; it uses published theorems we did not check; not in Lean; no full run. [Lookup](bounded_degree_lookup_31dec.md) (partial): nobody found with this class; two unchecked claims of all large trees would cover it.
+* Also: the two-leafy-nodes theorem and its corollary are checked in Lean.
+* Running: trees with few leaves; the explainer.
+
 ## 31 Dec 15:00 UTC (almost every tree is graceful: proved by our rule)
 
 * **The share of trees that can be numbered perfectly tends to all of them as trees grow** (Proved, README 49; [page](proofs/almost_all_B_31dec.md)). It passed two referees, a rewrite and a fresh reader.
