@@ -7411,3 +7411,11 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Nearest results:** two nodes of *any* tree, with at least 1680 times as many new leaves on each as the tree has nodes ([Liu, arXiv:2612.24069](https://arxiv.org/abs/2612.24069), who quotes 1568 from Wu). [Dumas](notes/papers_read_7.md) (preprint, not checked by us): almost all trees, under other conditions. Claims for all large trees (Gnang; Younso) would contain it; not checked by us. [Search](notes/lit_two_stars_31dec.md).
 * **Methods:** random placing that keeps what is left even, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577); the leaves y, a−y, Liu; the leaf at 0, [Superdock](https://arxiv.org/abs/1403.1564).
 * [Proof](notes/proofs/two_stars_B_31dec.md) (reader B, with own check), read afresh by a [reader who had seen none of it](notes/proofs/two_stars_fresh_31dec.md); [referee A](tools/meet/referee/two_stars_A.md); first writer [`TWO_STARS.md`](src/blurred/TWO_STARS.md), which also says what is missing without the two stars. All readers are AI models.
+
+**Theorem: small stars supply the longest lengths (Proved; 31 Dec 2026).** Let N ≥ 20·3^K. If a tree on N + 1 nodes contains, apart from each other, two neighbours with 5 and 6 further neighbours, 3^K − 1 nodes with 12 neighbours each and (3^K − 1)/2 single edges, with no other edges among them, then these parts can be numbered so that their edges have **exactly the 12·3^K longest lengths** and a few shorter ones. One block of 25 edges, tripled again and again: no big star is needed for the longest lengths.
+
+**Theorem: high degree sits near the ends, on balance (Proved; 31 Dec 2026).** In every graceful labelling with numbers 0, …, N, for every whole X ≤ N/2: Σ (degree − 2)·min(distance of the node's number from the nearer end, X) ≤ −X, the sum over all nodes.
+
+![the block, its tripling, and a graceful tree of 61 nodes that contains it](figures/no_stars_front.png)
+
+[Proof of both](notes/proofs/no_stars_front_B_31dec.md) (reader B, with own check), by hand; [referee A](tools/meet/referee/no_stars_A.md); first writer [`NO_STARS.md`](src/blurred/NO_STARS.md), whose sections 3 to 7 (runs, and what is missing for almost every tree) are not refereed. In a short search neither was found in print; perfect systems of difference sets are unread.

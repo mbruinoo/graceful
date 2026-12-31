@@ -1,0 +1,37 @@
+== gw 100000 5 800 .4 2 : draw 2
+gw n=109600 leaves 0.422 n, degree up to 19; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 326 pieces 1010; reserve 38871
+  core placed; free numbers 38871 lengths 38871, parity even; longest 19435 first: 0 without a place, after two-step swaps 0; exchanges 1086644827, left over 0; GRACEFUL
+== gw 100000 5 800 .4 3 : draw 1
+gw n=109600 leaves 0.421 n, degree up to 20; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 326 pieces 1008; reserve 38835
+  core placed; free numbers 38835 lengths 38835, parity even; longest 19417 first: 0 without a place, after two-step swaps 0; exchanges 2039251236, left over 0; GRACEFUL
+== gw 100000 5 800 .4 4 : draw 2
+gw n=109600 leaves 0.419 n, degree up to 18; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 320 pieces 1028; reserve 38615
+  core placed; free numbers 38615 lengths 38615, parity even; longest 19307 first: 0 without a place, after two-step swaps 0; exchanges 3414613487, left over 0; GRACEFUL
+== gw 100000 5 800 .4 1 : draw 2
+gw n=109600 leaves 0.421 n, degree up to 18; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 328 pieces 1055; reserve 38789
+  core placed; free numbers 38789 lengths 38789, parity even; longest 19394 first: 0 without a place, after two-step swaps 0; exchanges 4623808168, left over 0; GRACEFUL
+== gw 100000 5 800 .4 5 : draw 4
+gw n=109600 leaves 0.420 n, degree up to 19; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 310 pieces 973; reserve 38698
+  core placed; free numbers 38698 lengths 38698, parity even; longest 19349 first: 0 without a place, after two-step swaps 0; exchanges 4915724288, left over 2;
+   left over by tenth, parents: 0 0 0 2 0 0 0 0 0 0
+   left over by tenth, numbers: 0 0 0 0 1 1 0 0 0 0
+   left over by tenth, lengths: 1 0 1 0 0 0 0 0 0 0 NOT FINISHED
+== gw 100000 5 800 .4 6 : draw 3
+gw n=109600 leaves 0.420 n, degree up to 17; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 331 pieces 1066; reserve 38710
+  core placed; free numbers 38710 lengths 38710, parity even; longest 19355 first: 0 without a place, after two-step swaps 0; exchanges 5071962112, left over 4;
+   left over by tenth, parents: 0 0 0 0 2 1 1 0 0 0
+   left over by tenth, numbers: 0 0 0 1 0 0 2 1 0 0
+   left over by tenth, lengths: 2 0 0 0 0 0 2 0 0 0 NOT FINISHED
+== gw 200000 6 2500 .4 1 : draw 2
+gw n=230000 leaves 0.447 n, degree up to 18; tip: 10205 nodes for the 8748 longest lengths (levels 6); cut 969 pieces 3032; reserve 84330
+  core placed; free numbers 84330 lengths 84330, parity even; longest 42165 first: 0 without a place, after two-step swaps 0; exchanges 3122659328, left over 3;
+   left over by tenth, parents: 0 0 0 0 1 0 2 0 0 0
+   left over by tenth, numbers: 0 0 0 0 1 0 1 1 0 0
+   left over by tenth, lengths: 1 2 0 0 0 0 0 0 0 0 NOT FINISHED
+Terminated
+== rec 100000 5 800 .42 1 : draw 8
+rec n=109600 leaves 0.540 n, degree up to 32; tip: 3401 nodes for the 2916 longest lengths (levels 5); cut 217 pieces 1510; reserve 46032
+  core placed; free numbers 46032 lengths 46032, parity even;
+== rec 100000 5 800 .42 1 : stopped by hand after more than 15 minutes; draws 1 and 2, looked at separately, did not get past placing the longest lengths in 110 s
+== separate run, gw 100000 5 800 .4 4, PC=.5, no TRY, labelling written to a file, checked by no_stars_verify.py:
+109600 nodes: a tree, numbers 0..109599 once each, lengths 1..109599 once each: GRACEFUL. Largest degree 18, most leaves at a node 15

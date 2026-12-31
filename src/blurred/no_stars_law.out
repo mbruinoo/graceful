@@ -1,0 +1,11 @@
+leaves 0.3 T=60 R=20 cells 1/1 leaf NO TIP: FEASIBLE margin 0.00948, largest value 1.77/h (6389 unknowns, 0s)
+leaves 0.3 T=110 R=50 cells 1/1 leaf: FEASIBLE margin 0.00128, largest value 1.93/h (13186 unknowns, 1s)
+   share of leaves among the free numbers, low side: 0:0.24 1:0.00 5:0.27 12:0.08 16:0.04 28:0.12 35:0.07 40:0.07 50:0.48 60:0.30
+leaves 0.3 T=100 R=46 cells 1/2 leaf: FEASIBLE margin 0.00300, largest value 3.38/h (37912 unknowns, 4s)
+   share of leaves among the free numbers, low side: 0:0.00 1:0.00 5:0.05 12:0.06 16:0.14 28:0.12 35:0.19 40:0.39 50:0.32 60:0.28
+leaves 0.3679 T=110 R=50 cells 1/1 leaf: FEASIBLE margin 0.00157, largest value 1.83/h (13186 unknowns, 1s)
+   share of leaves among the free numbers, low side: 0:0.00 1:0.01 5:0.06 12:0.18 16:0.29 28:0.43 35:0.34 40:0.41 50:0.37 60:0.42
+leaves 0.2 T=150 R=60 cells 1/1 leaf: FEASIBLE margin 0.00004, largest value 1.99/h (28830 unknowns, 2s)
+   share of leaves among the free numbers, low side: 0:0.00 1:0.00 5:0.15 12:0.00 16:0.00 28:0.00 35:0.00 40:0.00 50:0.11 60:0.23
+leaves 0.1 T=150 R=70 cells 1/1 leaf: status 2 The problem is infeasible. (HiGHS Status 8: model_status is  (31720 unknowns, 1s)
+leaves 0.3 T=110 R=50 cells 1/1 same: status 2 The problem is infeasible. (HiGHS Status 8: model_status is  (13186 unknowns, 0s)

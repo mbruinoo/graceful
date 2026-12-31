@@ -1,0 +1,6 @@
+# Brief: referee A on two short theorems (31 Dec 2026)
+**Model:** Sonnet: two short proofs by hand, each open to a check by program. Fresh session. **Serves:** the way to "almost every tree".
+**Page:** [`NO_STARS.md`](../../src/blurred/NO_STARS.md), sections 1 and 2 only. The helm checked Theorem 1 for K below 8 and Theorem 2 on all graceful labellings to 8 nodes with own programs, and followed the count in Theorem 2: right.
+**Do:** attack both proofs line by line (Theorem 1: the claim about first digits in both directions, levels against the start, both sides apart at the smallest N; Theorem 2: phi between whole numbers, the middle for even N, equality cases). Say if a hypothesis can be dropped.
+**Prior work, half an hour:** Theorem 2 under its literature names (degree sums, extremal labels, "bandwidth", necessary conditions for graceful trees, Rosa's parity condition); Theorem 1 (stars covering a run of the longest lengths; perfect difference families, "graceful forests", Skolem and Langford). Our notes first: `LITERATURE.md`, [today's search](../lit_two_stars_31dec.md).
+**Report:** `tools/meet/referee/no_stars_A.md`. If it stands, the deputy starts reader B (Sonnet, fresh) without asking: `notes/proofs/no_stars_front_B_31dec.md`, both theorems, self-contained, own check, with the picture.
