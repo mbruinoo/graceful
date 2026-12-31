@@ -9,11 +9,11 @@
    again and again, does it. This closes the exact part of statement A of [the two-stars page](TWO_STARS.md) for stars with 12 leaves.
 2. **A law every graceful labelling obeys (Theorem 2; proof complete, unrefereed).** Nodes with many neighbours must sit nearer the two ends than
    leaves do, at *every* distance from the ends. Consequence for the plan: behind the small stars, the leaves of the rest of the
-   tree have to keep away from the ends. If they do not, there is no even placing at all.
+   tree should keep away from the ends (a reason in §2, not a proof; the linear programs of point 3 agree).
 3. **With that correction an even placing exists (Observation, linear programs on grids):** feasible with 30% leaves and with the share 1/e of a random
    tree; infeasible when leaves are placed like other nodes; infeasible at 10% in the one range tried.
-4. **It runs, with neither big stars nor cherries kept for the finish (Observation).** Four random trees of 109,600 nodes, largest degree 18 to 20, came out graceful. Other runs stopped at the time limit with 2, 3 and 4 edges missing (§4).
-5. **Not proved: the finish.** Statement F in §5 is what is left of statement B, now for plain leaves. With F and a write-up of §4, almost every
+4. **It runs, with neither big stars nor cherries kept for the finish (Observation).** Four trees of 109,600 nodes (a random tree in which 800 nodes got 12 new leaves; largest degree 18 to 20) came out graceful. Other runs stopped at the time limit with 2, 3 and 4 edges missing (§4).
+5. **Not proved: the finish.** Statement F in §5 is what is left of statement B, now for plain leaves. With F and the two other gaps of §6 closed, almost every
    tree would be graceful (§6). That is a plan, not a theorem.
 
 ![a tree of 61 nodes with the block in colour, its linear diagram, and the tripling](../../figures/no_stars.png)
