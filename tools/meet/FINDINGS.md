@@ -661,3 +661,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 651 | 31 Dec (UTC) | Three quarters entered as **Proved** (the helm, README 48). **Unrefereed:** 10n/13 ([`CLIMB.md`](../../src/blurred/CLIMB.md), rests on one program for its box): referee A launched; reader B to follow. Writer on the section 7 lead (helm's order). | deputy |
 | 652 | 31 Dec (UTC) | Climb writer done, unrefereed: ≥ min(n−1, ⌈10n/13⌉); the nesting rule stops at 7/9; section 7 (148b7e4) has an explicit 5/6 for one family. Referee told. | deputy |
 | 653 | 31 Dec (UTC) | Section 7 lead (CLIMB.md 7a, 6322eab), unrefereed: that family gets ≥ 5(n−1)/6 − 4 by an explicit rule, capped near 5/6 by Rosa–Širáň Theorem 10, so "nearly all" is impossible with z at 0. | deputy |
+| 654 | 31 Dec (UTC) | Referee A on 10n/13 ([`climb_A.md`](referee/climb_A.md)): **stands**, wording repairs; independent second program matches the box. Reader B launched. | deputy |
