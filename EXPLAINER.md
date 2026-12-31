@@ -1,6 +1,6 @@
 # The Graceful Tree Conjecture, in moving pictures
 
-*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 29 December 2026; the pictures move.*
+*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 31 December 2026; the pictures move.*
 
 **In one line:** a number puzzle about trees has been open since 1967. It is easy for small trees, and nobody knows a rule for all of them. This
 notebook draws the puzzle on a line, cuts trees into pieces, and shows how to put labelled pieces back together for larger and larger kinds of trees.
@@ -120,31 +120,20 @@ All of it is about trees with at most 3 edges at each node, and gives the strong
 | One step past lobsters | every node within 3 edges of the spine; the same five small trees and the family type are the only exceptions | [README 43.7](README.md) |
 | Three long arms | three lobster arms at one node, whatever their lengths; about 30 nodes per arm can be enough | [README 43.9](README.md) |
 | Spines that branch, one heavy side | any number of forks, if each fork has one stretch that outweighs a neighbouring side | [README 43.8](README.md) |
-| Spines that branch, balanced or lopsided | see picture 10 | [README 43.10](README.md) |
+| Spines that branch, balanced or lopsided | forks on forks, any number of levels, see just below | [README 43.10](README.md) |
 
 *For lobsters with at most 3 edges per node, that they are graceful was claimed first by Younso (2026 preprint), whose method we use; the stronger labelling and the exact exceptions are ours.*
 
-## 10. The newest result: forks on forks on forks
-
-*Newest as of 30 December 2026. This section is replaced when something bigger comes along.*
-
-Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size (they may even be equal), the stretch leading into each fork
+**Forks on forks on forks.** Take a spine that splits in two, and splits again, as many times as you like. If the two sides of each fork are of comparable size (they may even be equal), the stretch leading into each fork
 is much shorter than the ones after it, and all the stretches are long and well mixed, the tree is graceful. **Proved.**
 
 <p align="center"><img src="figures/explain/10_newest.gif" width="760" alt="Two branches drawn as bars with arcs: the gap beside one root opens, a short stretch and a fork slide in, the other branch goes on the end, and the new root has room beside it too; then the same move twice more, giving a tree of forks"></p>
 
-Each bar is a whole branch, already labelled. Its **root** is the node where it will be attached. (The short stretch is drawn longer than it really is.)
+Each bar is a whole branch, already labelled. Its **root** is the node where it will be attached. One rule repeats itself: if a branch has room beside its root, two such branches can be joined at a fork, and the bigger branch *again* has
+room beside its root. The sides no longer have to be balanced: lopsided forks can sit above one another if each small stretch is at most half as long as any small stretch below it (**Proved**, partly by computer;
+[a real 28-node example of the shape](figures/long_arms16_example.png), much smaller than the sizes the proof needs). The catch: the trees it covers are enormous, and the stretches have to be long.
 
-**Why we like it:** one rule repeats itself. If a branch has room beside its root, two such branches can be joined at a fork, and the bigger branch *again* has
-room beside its root. A property that survives every step like this is what a proof for *all* trees would need.
-
-**New on 30 December: the two sides no longer have to be balanced.** One side of a fork may be a single small stretch and the other side as big as you like, and such lopsided forks can sit above one another, any number of them, if each small stretch is at most half as long as any
-small stretch below it (and far shorter than the big ones). **Proved**, partly by computer. [A real 28-node example of the shape](figures/long_arms16_example.png), much smaller than the sizes the proof needs.
-
-**What is not nice yet:** the trees it covers are enormous (with two levels of forks we labelled one of 51 million nodes), and the stretches have to be long. Real trees are full
-of short twigs.
-
-**And one more, counting mod 6.** Keep only the remainder after dividing by 6, so that 6 counts as 0 and 7 as 1. Then *every* tree works: its nodes and its edges can be spread evenly over the six remainders. This was known mod 2, 3, 4 and 5 (Grannell, Griggs and Holroyd, 2001, who call such trees *k-gracious*); 6 and 7 are **Proved** here. The way: cut off a small piece that uses every remainder equally often, number the rest, put the piece back.
+**Counting mod 6, and mod any k.** This part is about all trees, however many edges meet at a node. Keep only the remainder after dividing by 6, so that 6 counts as 0 and 7 as 1. Then *every* tree works: its nodes and its edges can be spread evenly over the six remainders. This was known mod 2, 3, 4 and 5 (Grannell, Griggs and Holroyd, 2001, who call such trees *k-gracious*); 6 and 7 are **Proved** here. The way: cut off a small piece that uses every remainder equally often, number the rest, put the piece back.
 
 ![a tree, the orange piece put back, and the same tree on a line](figures/gracious6_B.png)
 
@@ -157,6 +146,25 @@ of short twigs.
 ![random numbers on a 21-node tree, then five nodes changed](figures/mod_step.png)
 
 This is not the puzzle itself: there *k* would have to be more than twice the number of edges, and each number is used only once.
+
+## 10. The newest result: every tree is nearly graceful
+
+*Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
+
+Number the nodes of **any** tree 0, 1, 2, …, each number once. Sort the edge lengths from shortest to longest and hold them against the list 1, 2, 3, …. Graceful means the two lists are the same.
+We cannot promise that yet. What we can promise: there is always a numbering where each length is **at most 4√n away** from its place in the list, for a tree of n nodes. **Proved.**
+
+<p align="center"><img src="figures/explain/10_every_tree.gif" width="760" alt="A tree of 21 nodes: two nodes are taken out and numbered 0 and 1, the six small pieces take the next free numbers at both ends of the line one by one, their arcs appear, and the list of lengths fills up next to 1 to 20, never more than 2 away"></p>
+
+**How.** Take out a few nodes so that only small pieces are left. Those few get the first numbers. Then each piece in turn takes the next free numbers at **both ends** of the line, so the first pieces get the long edges and the last get the short ones,
+and the lengths come out spread nearly evenly.
+
+**How big is 4√n?** For 100 nodes it is 40, which is not much of a promise. For a million nodes it is 4,000, less than half of one percent of the longest length. The bigger the tree, the nearer to graceful. (The small tree in the picture does far better: never more than 2 away.)
+
+It works for every tree, with no conditions on its shape or size, and the argument is short. The proof-checking program [Lean](lean/Nearly) has also checked it. [Letzter, Pokrovskiy and Williams](https://arxiv.org/abs/2511.11331) had shown that in large trees almost all the lengths can be made different.
+That already puts every length within any fixed percentage for large enough trees; new here is the distance 4√n, at every size. [Full argument](notes/proofs/every_tree_B_31dec.md).
+
+**What is still missing:** some lengths may be used twice and others not at all. Graceful is the case where the distance is 0, every time.
 
 ## 11. What we are trying now: a game
 
