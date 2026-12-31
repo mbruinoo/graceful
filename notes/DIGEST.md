@@ -8,7 +8,7 @@ statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing 
 ## 31 Dec 08:06 UTC (every tree: two new figures proved, one waiting)
 
 * Every tree can now be numbered with the error about n to the power 6/13, a real step below the square root (README 47, Proved).
-* Every tree, at every size, gets at least three quarters of its edge lengths different (README 48, Proved). Ten thirteenths passed both readers and waits for the helm's status.
+* Every tree, at every size, gets at least three quarters of its edge lengths different (README 48, Proved). It was then raised to ten thirteenths (also Proved).
 * Still running: a scan for whether every tree has one even plan. Waiting for you: the go-ahead on the outside Lean check, and a usage figure.
 
 ## 31 Dec 06:58 UTC (every tree: the square root beaten, status not yet set)
