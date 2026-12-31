@@ -7305,6 +7305,12 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 ![a tree of 15 nodes cut into five pieces and its linear diagram, error 1](figures/tighter_B.png)
 
+**Few kinds of nodes: an error that does not grow with the tree (Proved; 31 Dec 2026).** Sort the nodes of a rooted tree into T classes so that, for every class but the root's, all parents lie in one other class and have equally many children in it; a class may instead be a path, and any class may be left irregular at the price of 1 for each of its B edges upward. Then the nodes can be numbered with **the k-th shortest edge within 12T + B − 4 of k**: no n, no degrees, no depth. By hand, explicit.
+Every class runs at a steady beat, alternating between the two ends, and each beat fits into the one above it. A path of b nodes with b children each and b leaves at each child: at most 32 for every b (2 and 5 in the runs), where the method of the next but one result cannot go below order n^(1/3). [Proof](notes/proofs/layers_B_31dec.md) (reader B), [referee A](tools/meet/referee/layers_A.md), first writer [`LAYERS.md`](src/blurred/LAYERS.md).
+Classical, and stronger for its trees: equal child counts on each whole level give *graceful* (Bermond and Sotteau 1976).
+
+![the timetable of three classes, and a real tree of 14 nodes numbered so, error 2](figures/layers.png)
+
 **Leaves cost only logarithms (Proved; 31 Dec 2026).** Every tree on n ≥ 2 nodes of which N are not leaves can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within 61·√(N·log₂ n) + 56·(log₂ n + 2)² of k**, whatever the shape and however many leaves hang where. By hand, with its constants.
 Two inner nodes, one numbered from each end, share a stretch of numbers for their leaves and use every length there once. With N = √n the error is about n^(1/4). [Proof](notes/proofs/exact_split_B_31dec.md) (reader B), [referee A](tools/meet/referee/split_A.md), first writer [`EXACT_SPLIT.md`](src/blurred/EXACT_SPLIT.md).
 For enormous leaf counts more is known: [Liu 2026](https://arxiv.org/abs/2612.24069) has *graceful* from 10^1500 edges per inner node on.
