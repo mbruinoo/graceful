@@ -6,7 +6,8 @@ general method is stuck at √n now has **error independent of n**, and the reas
 **Theorem (unrefereed; 31 Dec 2026).** Take a root, any number of *hubs* joined to it, and at each hub any number
 (at least one) of *pieces*, each a tree of exactly g ≥ 2 nodes, of any shape, joined to the hub by one edge. The tree
 can be numbered 0..n−1 with **|e(t)| ≤ g + 8** for all t: the k-th shortest edge has length within g + 8 of k.
-No condition on the degrees or on the number of hubs. With g = 2 (hubs with legs of 2 nodes) the error is at most 10
+No condition on the degrees or on the number of hubs, but g must be the same for every piece, and the bound grows
+with g: pieces of about √n nodes get nothing new. With g = 2 (hubs with legs of 2 nodes) the error is at most 10
 at every size.
 
 **Expected, written before any program was run:** that naive recursion on the cut nodes fails, and that this family
@@ -43,7 +44,7 @@ Put U = i − T = (Q − j)/g. The number of earlier pieces with root at the top
 
 **Hub–piece edges.** A bottom root has number in σ+P+[0, g) and its hub σ−1−j: **length in gT + [1, g]**. A top root
 has number in n−2−Q−[0, g): **length in N − gU + [1−g, 0]**. The shift j of the hub goes into T and U, which is what
-the rule balances. Let T*, U* be the values after the last piece and Λ = gT* = N − gU* (= P_end + σ − 1).
+the rule balances. Let T*, U* be the values after the last piece (with j staying σ−1) and Λ = gT* = N − gU* (= P_end + σ − 1).
 Bottom edges of length ≤ t: those with T up to about t/g, so min(t, Λ)/g ± 3. Top edges of length ≤ t: those with U
 from about (N−t)/g on, so (U* − (N−t)/g)⁺ ± 4 = (t−Λ)⁺/g ± 4. **Together: t/g ± 7.**
 
@@ -91,9 +92,9 @@ numberings in general: the search below places the hubs all over the line and re
 
 - I expected hubs with many pieces to have to sit at the two ends of the line, which would force the tree of hubs to be
   numbered with one colour low and one high, and so cost linear error ([BOUNDED_ERROR.md](BOUNDED_ERROR.md)).
-  **A search refutes this.** On a tree whose hubs form a spider with 10 legs of 2 hubs, each hub with legs of 2
+  **A search at n = 4021 found no sign of it** (one size cannot settle a statement about growth). On a tree whose hubs form a spider with 10 legs of 2 hubs, each hub with legs of 2
   (`ANY=1 HUBS=1 ./flat 4021 hubspider 100 1`), a numbering with error 2 has the hubs spread over the whole line, in
-  pairs at ½ ± a/20, each hub's two kinds of leg nodes in two tight stretches of numbers. So there is no proven
+  pairs at ½ ± a/20, the middle half of each hub's leg nodes of either kind in a tight stretch of numbers. So there is no proven
   obstruction, and that pattern (each hub with its pieces as one two-stretch unit) is the lead for n^(1/3).
 - What is proven about the general method: with pieces of at most h nodes, the piece edges cost about h and the
   n/h cut nodes and their edges cost about n/h (EVERY_TREE.md). This note removes the second cost only when the cut
@@ -102,10 +103,11 @@ numberings in general: the search below places the hubs all over the line and re
   which fails when one hub's pieces are all small and another's all large); hub trees other than a star.
 
 **Coarse exponents** of the general numbering (`every.out`, n = 10³..10⁶): largest error about 3√n on paths, 2–2.6√n on
-random trees, 1·√n on a path of spiders, 0.5√n on a star of stars. The new numbering on the family above: ≤ 1.
+random trees, 1·√n on a path of spiders, 0.5√n on a star of stars. The new numbering on the family above: ≤ 1 for pieces of 2, 3, 5 nodes in the runs (5 for 12 nodes, 18 for 50).
 
 Next to the literature: trees with all nodes of a level of equal degree are graceful (symmetrical trees, Bermond and
-Sotteau 1976), and many families of small diameter are settled; here the hub degrees are arbitrary and the statement
+Sotteau 1976), all trees of diameter at most 5 are graceful (Hrnčiar and Haviar 2001), and some cases with one piece per hub
+are banana trees (Chen, Lu and Yeh 1997; Sethuraman and Jesintha 2009, not read); here the hub degrees are arbitrary and the statement
 is approximate. No search for this exact family was made.
 
 ## Words
