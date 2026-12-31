@@ -7446,3 +7446,15 @@ n₀ is astronomically large and not computed. Nothing is said about the other t
 * **Idea:** pairs of leaves prepared beforehand, which use the same numbers and lengths with or without one more leaf, one more number and one more length. Enough of them, in a fixed pattern, absorb whatever a random matching leaves over.
 * **Method:** absorption with the pattern of [Montgomery](https://arxiv.org/abs/1405.6559) as used by [Kwan](https://arxiv.org/abs/1611.02246); the random matching is Theorem 1.2 of [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946) (both Classical, statements compared with the print). Ours: the switch for lengths on a line, its parities, and the exact correction of the weights.
 * [Proof](notes/proofs/switches_B_31dec.md) (reader B, with own check), by hand; [referee A](tools/meet/referee/switches_A.md); first writer [`SWITCHES.md`](src/blurred/SWITCHES.md).
+
+**Theorem: few leaves keep every edge near the middle (Proved; 31 Dec 2026).** Take any graceful labelling, with 0, …, N, of a tree with L leaves. For an edge x–y let its offset be |x + y − N|: 0 if the midpoint of the arc is the middle of the line. Then
+
+> Σ over nodes of (2 − neighbours)·x(N − x) = N(N−1)/4 + ½·(sum of the squared offsets), so **the squared offsets add up to at most L·N²/2 − N(N−1)/2.**
+
+A path of 10 nodes: at most 45, and 44 occurs. In a tree with few leaves (a share tending to 0) almost all edges have offset below any fixed share of N.
+
+![a real tree with three legs, and its linear diagram with the offset of every edge](figures/offsets_real.png)
+
+* **What it rules out:** any random method that gives each pair of numbers a chance of at most C/n, a few fixed edges apart, needs a fixed share of leaves. So the method for almost every tree cannot be carried over to path-like trees; a method for them must stay in a narrow strip around the middle.
+* **With a fixed share of leaves** there is no such obstacle: a plan by hand has the right totals at every number outside the middle and the ends (Proposition 3 on the page; densities only, no labelling).
+* [Proof](notes/proofs/offsets_B_31dec.md) (reader B, with own check, by hand); [referee A](tools/meet/referee/offsets_A.md); first writer [`BEYOND.md`](src/blurred/BEYOND.md). The identity is short and may be folklore; not found in a quick search.
