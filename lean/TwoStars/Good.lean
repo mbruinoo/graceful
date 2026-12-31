@@ -65,8 +65,8 @@ structure Good (u v : V) (γ c : ℝ) where
   fu : f0 u = 0
   fv : f0 v = M
   -- the corner: few leaves of `u`, `v` are placed
-  manyu : (leaves G u : ℝ) - 3 * wP c (Fintype.card V) - 4 ≤ Wu.card
-  manyv : (leaves G v : ℝ) - 3 * wP c (Fintype.card V) - 4 ≤ Wv.card
+  manyu : (leaves G u : ℝ) - 3 * wP c (Fintype.card V) - 8 ≤ Wu.card
+  manyv : (leaves G v : ℝ) - 3 * wP c (Fintype.card V) - 8 ≤ Wv.card
   evenu : Even Wu.card
   cherries : Cn.card = qP c (Fintype.card V)
   CnR : Cn ⊆ R
@@ -474,7 +474,7 @@ theorem graceful_of_good (T : G.IsTree) {u v : V} {γ c : ℝ} (B : Big γ c (Fi
     (by simpa using disjoint_left.1 RW (CnR ha)) (by simpa using disjoint_left.1 RW (CnR hb)) e
   have Cc : (Cn.image f0).card = qP c n := by rw [card_image_of_injOn finj, cherries]
   have q_hi : (qP c n : ℝ) ≤ ε ^ 3 * n + 1 := (Nat.ceil_lt_add_one (mul_nonneg (epos 3).le nR.le)).le
-  have αβ : ∀ (l : ℕ) (Wx : Finset V), (n:ℝ) ^ (1 - c) ≤ l → (l:ℝ) - 3 * w - 4 ≤ Wx.card →
+  have αβ : ∀ (l : ℕ) (Wx : Finset V), (n:ℝ) ^ (1 - c) ≤ l → (l:ℝ) - 3 * w - 8 ≤ Wx.card →
       2 * (Cn.image f0).card ≤ Wx.card := by
     intro l Wx a b'
     rw [leps] at a
