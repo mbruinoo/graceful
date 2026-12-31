@@ -1,0 +1,36 @@
+proved bound (best s0) against 4 sqrt n and sqrt(10n)+3:
+  n=         100 h=     8 s0=  1 bound        52 = 5.16 sqrt n   4sqrt n        40   sqrt(10n)+3        35
+  n=        1000 h=    23 s0=  2 bound       109 = 3.46 sqrt n   4sqrt n       126   sqrt(10n)+3       103
+  n=        3000 h=    39 s0=  2 bound       166 = 3.03 sqrt n   4sqrt n       219   sqrt(10n)+3       176
+  n=       10000 h=    71 s0=  3 bound       271 = 2.71 sqrt n   4sqrt n       400   sqrt(10n)+3       319
+  n=      100000 h=   224 s0=  6 bound       736 = 2.33 sqrt n   4sqrt n      1265   sqrt(10n)+3      1003
+  n=     1000000 h=   708 s0=  9 bound      2116 = 2.12 sqrt n   4sqrt n      4000   sqrt(10n)+3      3165
+  n=   100000000 h=  7072 s0= 22 bound     19126 = 1.91 sqrt n   4sqrt n     40000   sqrt(10n)+3     31626
+  n= 10000000000 h= 70711 s0= 50 bound    183162 = 1.83 sqrt n   4sqrt n    400000   sqrt(10n)+3    316231
+for all n from 3 to 40,000 and then in steps of 1% to 10^17: the bound is below 1.25 sqrt(2n)+3n^(1/3)+8n^(1/6)+20: True; it is below sqrt(10n)+3 for every n > 1701, below 4 sqrt n for every n > 361
+5664 numberings of small trees (3 to 500 nodes), random h and s0: both halves of the bound hold
+all 3045 rooted trees on 3 to 11 nodes, every h, s0 = 0..3: 104561 numberings, both halves hold
+  n=   1000 star              error     0 = 0.00 sqrt n; its own bound     89; cut nodes 1, pieces per node 1.00
+  n=   1000 path              error    40 = 1.26 sqrt n; its own bound     73; cut nodes 41, pieces per node 0.04
+  n=   1000 random            error    21 = 0.66 sqrt n; its own bound     76; cut nodes 30, pieces per node 0.14
+  n=   1000 sqrt stars        error    21 = 0.66 sqrt n; its own bound    104; cut nodes 32, pieces per node 0.99
+  n=   1000 stars and leaves  error     6 = 0.19 sqrt n; its own bound     81; cut nodes 1, pieces per node 0.57
+  n=   1000 caterpillar       error    11 = 0.35 sqrt n; its own bound    104; cut nodes 31, pieces per node 1.00
+  n=   1000 legs of 3         error     1 = 0.03 sqrt n; its own bound     77; cut nodes 1, pieces per node 0.33
+  n=   1000 recent            error    38 = 1.20 sqrt n; its own bound     74; cut nodes 39, pieces per node 0.08
+  n=  10000 star              error     0 = 0.00 sqrt n; its own bound    202; cut nodes 1, pieces per node 1.00
+  n=  10000 path              error   137 = 1.37 sqrt n; its own bound    183; cut nodes 138, pieces per node 0.01
+  n=  10000 random            error    76 = 0.76 sqrt n; its own bound    163; cut nodes 96, pieces per node 0.06
+  n=  10000 sqrt stars        error    49 = 0.49 sqrt n; its own bound    251; cut nodes 100, pieces per node 1.00
+  n=  10000 stars and leaves  error     9 = 0.09 sqrt n; its own bound    170; cut nodes 1, pieces per node 0.30
+  n=  10000 caterpillar       error    28 = 0.28 sqrt n; its own bound    251; cut nodes 100, pieces per node 1.00
+  n=  10000 legs of 3         error     1 = 0.01 sqrt n; its own bound    172; cut nodes 1, pieces per node 0.33
+  n=  10000 recent            error   135 = 1.35 sqrt n; its own bound    182; cut nodes 136, pieces per node 0.03
+  n= 100000 star              error     0 = 0.00 sqrt n; its own bound    514; cut nodes 1, pieces per node 1.00
+  n= 100000 path              error   443 = 1.40 sqrt n; its own bound    519; cut nodes 444, pieces per node 0.00
+  n= 100000 random            error   229 = 0.72 sqrt n; its own bound    389; cut nodes 290, pieces per node 0.02
+  n= 100000 sqrt stars        error   298 = 0.94 sqrt n; its own bound    672; cut nodes 316, pieces per node 1.00
+  n= 100000 stars and leaves  error    10 = 0.03 sqrt n; its own bound    397; cut nodes 1, pieces per node 0.11
+  n= 100000 caterpillar       error    83 = 0.26 sqrt n; its own bound    672; cut nodes 316, pieces per node 1.00
+  n= 100000 legs of 3         error     1 = 0.00 sqrt n; its own bound    427; cut nodes 1, pieces per node 0.33
+  n= 100000 recent            error   441 = 1.39 sqrt n; its own bound    517; cut nodes 442, pieces per node 0.01

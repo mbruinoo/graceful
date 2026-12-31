@@ -200,7 +200,7 @@ One run each with random offsets; another run of the first, third and fifth row 
 
 *Where to push:* (6), the one place where the powers are tight (−27 against −28); (7), the claim that g is the same function for low and high hubs; (4)(iii), rest-boxes near the end; Lemma 3 with the slot cells, which depend on the hub's planned number; the order of constants.
 **Lead 1: more in the exponent.** The first real limits are 2|U| = 2n/X and the padding ηX; everything else is loss from crude powers. A cut that treats U's own edges without giving up |U| of them would be next.
-**Lead 2: sizes one can run.** The row plan does well on rows. A program for every tree (cut, order, signs, fill, round) with a measured error is the natural companion; it needs no theorem. Not done.
+**Lead 2: sizes one can run.** A bound for every tree with explicit constants is in [`TIGHTER_CONSTANT.md`](TIGHTER_CONSTANT.md) (1.77√n + lower terms). The row plan does much better on rows; a program for every tree (cut, order, signs, fill, round) with a measured error is the natural companion, and needs no theorem. Not done.
 **Lead 3: exact.** The pair box is exact before rounding, and for two hubs with c leaves each it is a graceful labelling (picture, left). When can a whole row of pair boxes be rounded with error 0? For equal hubs one after the other it can (the pair tile in `EVEN_BRANCHES.md`, section 6).
 
 **Method and credit.** Rounding: Beck and Fiala 1981, in the form with "choose one" rows (Karp, Leighton, Rivest, Thompson, Vazirani, Vazirani 1987). Even order: Steinitz 1913, constant d by Grinberg and Sevastyanov 1980. Signs: Bárány and Grinberg 1981. Fixed point: Brouwer. These are cited from memory and were not reread for this page.
