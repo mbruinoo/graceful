@@ -225,7 +225,7 @@ Kotzig, *On certain vertex-valuations of finite graphs,* Utilitas Math. 4 (1973)
 
 ## 6. For the referee
 
-* **§4.1, Lemma 6:** half a page, complete. Not yet searched for in the literature.
+* **§4.1, Lemma 6:** half a page, complete. Two web searches (31 Dec 2026) did not find it; nearest: triangular trees with α-labellings (Barrientos 2020, [EJGTA](https://ejgta.org/index.php/ejgta/article/download/1036/pdf_143)), rows of 1, 2, 3, … nodes but one tree on a full block, seen in summary only.
 
 0. **§4, Theorem 5:** (S4) with the good residues, and (S3), second row.
 1. **1.4, Lemma 5:** that one step averages χ away, and that the constants of the last stage are not circular.
