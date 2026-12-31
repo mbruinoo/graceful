@@ -154,8 +154,7 @@ This is not the puzzle itself: there *k* would have to be more than twice the nu
 Number the nodes of **any** tree 0, 1, 2, …, each number once. Sort the edge lengths from shortest to longest and hold them against the list 1, 2, 3, …. Graceful means the two lists are the same.
 We cannot promise that yet. What we can promise is how far the two lists can drift apart: for **every** tree there is a numbering where the distance grows more slowly than *any* power of n. Not just more slowly than √n: more slowly than the tenth root, the hundredth root, and so on. **Proved.**
 
-<!-- GIF HERE -->
-![a tree of 32 nodes, cut three times, and the same tree on a line with every length within 2 of its place](figures/small_power.png)
+<p align="center"><img src="figures/explain/10_small_power.gif" width="760" alt="A tree of 31 nodes is cut three times (red, blue, green) until nothing is left; then whole groups of nodes take numbers from both ends of the line, arcs appear, and every length ends within 1 of its place in the list 1 to 30"></p>
 
 **How.** Take out a few nodes, so that the tree falls into much smaller parts and each part touches at most two of the nodes taken out. Do the same inside every part. After a few rounds nothing is left, even if the tree is one enormous path. So every tree is built from small sets of nodes in a few layers. (In this small picture the order was found by trying; the plan itself is made for enormous trees.)
 Then the sets go onto the line one group after another, each set all at once: colour the nodes in two colours so that every edge joins both, and one colour goes in from the left end, the other from the right, on a timetable that keeps both ends in step. ([Full argument](notes/proofs/small_power_B_31dec.md).)
