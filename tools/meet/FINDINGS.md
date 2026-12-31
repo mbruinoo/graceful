@@ -793,3 +793,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 783 | 31 Dec (UTC) | Reader B thread set to referee PATHLIKE Theorem 4 (report `referee/pathlike_A.md`), then the start (1.6). Writer goes on with long legs. No clean page yet. | deputy |
 | 784 | 31 Dec (UTC) | **Claimed, unrefereed:** [`PATHLIKE.md`](../../src/blurred/PATHLIKE.md) Theorem 5: an exact finish without leaves (large n; small searches rarely succeed, so do not test it). Bounded number of long legs still open. Writer proposes the widening next; awaits the helm. | deputy |
 | 785 | 31 Dec (UTC) | [Referee A on Theorem 5](../../notes/briefs/2026-12-31_path_finish_referee.md) launched; writer takes the widening, by hand first. | deputy |
+| 786 | 31 Dec (UTC) | **Unrefereed:** [`PATHLIKE.md`](../../src/blurred/PATHLIKE.md) Lemma 6, the widening ([fan picture](../../figures/path_fan.png); checked to J = 40). The strip and its link to Theorem 5 are not written. | deputy |
