@@ -331,3 +331,14 @@ Table with what each states, and nearest results to README 47 and 48: [`notes/li
 | [Gnang](https://arxiv.org/abs/2202.03178) v4; [Younso](https://hexagonmath.org/2612.01789v4) | claim: every large tree graceful; would contain the class | abstract / page; proofs **not checked** |
 | [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Theorem 2.1 | ρ-labelling and cyclic decomposition for every large tree, any degree | **passages** (introduction, statement, concluding remarks) |
 | [Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280), Theorem 1.5, Corollary 1.6 | every large bounded-degree tree is harmonious | **passages** (pp. 1–4) |
+
+## Kotzig's Remark 13, 31 December 2026
+
+[Lookup](notes/literature_kotzig_remark13_31dec.md): no proof of the conjecture turned up in a short search.
+
+| source | what it gives | read |
+|---|---|---|
+| Gallian survey, [19th](https://www.combinatorics.org/files/Surveys/ds6/ds6v19-2016.pdf) and [25th](https://www.combinatorics.org/files/Surveys/ds6/ds6v25-2022.pdf) editions | "Kotzig [..] has shown however that almost all trees have α-labelings"; a loose reading of the 1973 paper; pages of the reference printed as 67–73 | **passages**; latest edition (2026) **unread** |
+| [Superdock](https://arxiv.org/abs/1403.1564), Thm 2.74 | Kotzig's one-edge theorem, correctly stated | **passages** |
+| [Panpa and others 2025](https://doi.org/10.1155/jama/5826777) | spiders with at most five legs, graceful | **unread** (search summary) |
+| [arXiv:2511.11331](https://arxiv.org/abs/2511.11331) | gracesize of large trees; not α | **unread** (search summary) |
