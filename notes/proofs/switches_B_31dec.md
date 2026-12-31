@@ -68,6 +68,8 @@ So m ≤ n. As w depends on values only, a leaf in a triple of H may be exchange
 
 The parity condition is necessary, as every triple has an even sum.
 
+*Remark (smaller c).* Theorem 1 holds for every fixed c with 0 < c ≤ 10^(−6), P = n^c, with "n large" depending on c. The proof uses the size of c only through upper bounds (12c < κ, 4c < κ, 2κ+3c < 1/1000, (1−c)/900 > 0.0011, and fixed powers of P being small against fixed powers of n), and otherwise only that P → ∞. (Added by the [fresh reader of Theorem V](vanishing_fresh_31dec.md), who went through the proof for this.)
+
 **Theorem 2.** *Let N = n−1, H₀ = ⌊N/2⌋, let g(x) be the number of y ≠ x in [0, N] with |x−y| ≤ H₀, and G(l) = 2(n−l). Let n^(−c/200) ≤ τ ≤ ½. Choose independently: x ∈ A with probability τg(x)/n (one leaf at each), x ∈ Y with probability τg(x)/n, for 0 ≤ x ≤ N; and l ∈ D with probability τG(l)/n, for 1 ≤ l ≤ H₀. With probability 1−o(1) these sets have the property: if |A| = |Y| = |D| and ΣA+ΣY+ΣD is even, the leaves at A can be matched to Y with lengths exactly D.*
 
 **(S0), a consequence of (S4).** *Each of the six classes has at least n/P values; so m ≥ 2n/P.* Take any v ∈ Y as a list of one. For either parity of A there is a fitting parity of D and the reverse, and (S4) gives n²/P pairs in a class of A times a class of D. Each class has at most n values, so each has at least n/P. Starting from v ∈ A gives the classes of Y. ∎
