@@ -131,7 +131,11 @@ def build(k,F,R):
         rho=(RR-z/2)/(2*n2+z)
         if abs(rho)<.09: break
         n2+=1
-    kk=3**(k-7);g=lambda t:int(t*3**7)*kk+R.randrange(kk)
+    # intervals of w/3^c, c so large that the computed positions stay near their places
+    co=2*sum(abs(deg[v]-2)+deg[v]+dD[v]+2 for v in nodes)+4*(nT+nU+2*n2+abs(z));c=7
+    while 3**c<1000*co: c+=1
+    assert k-c>=20,'k too small'
+    kk=3**(k-c);g=lambda t:int(t*3**c)*kk+R.randrange(kk)
     pos={v:g(r[v]) for v in nodes};T1=[g(rT) for _ in range(nT)];U1=[g(rU) for _ in range(nU)];T2=[g(.5+rho) for _ in range(n2+z)];U2=[g(.5-rho) for _ in range(n2)]
     lf=R.choice([v for v in nodes if deg[v]==1])
     pos[lf]+=sum((deg[v]-2)*(pos[v]-q) for v in X)+sum((deg[v]-2)*pos[v] for v in Y)+be*(be-1)//2

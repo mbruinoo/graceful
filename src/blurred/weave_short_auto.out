@@ -1,4 +1,4 @@
-(1) 192 states, 11108 sets, none empty; 54 smallest sets after a marked digit
-(2) end state reached in all 14148 cases
-(3) windows with a-digits 1,1,1 good for all 16 separations: 43 of 729, for example [((1, 0, 0), (1, 0, 0), (1, 2, 2))]; 3 s
+(1) 192 states; W0, W1, W2 have 72, 72, 8; free, free, marked digit: always W0 -> W1 -> W2 -> W0; the start is in W0
+(2) from every state of W0 two free digits reach the end state: 18864 cases
+(3) windows with a-digits 1,1,1 good from every state of W0 for all 16 separations: 454 of 729; 1 s
 (4) highest digits: possible for u in [0.29,0.81], any z; and for z in [0.4,0.6], u in [0,0.9]

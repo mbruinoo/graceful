@@ -1,6 +1,6 @@
 # Of every shape, only finitely many trees can lack an α-labelling
 
-31 Dec 2026 · continues [`WEAVE.md`](WEAVE.md) (its §§ are quoted as W§) · programs [`weave_short_auto.py`](weave_short_auto.py) ([output](weave_short_auto.out)), [`weave_short.py`](weave_short.py) ([output](weave_short.out)) · picture [`weave_short_fig.py`](../figs/weave_short_fig.py) · one writer, **unrefereed**, computer-assisted at one place (Lemma 10)
+31 Dec 2026 · continues [`WEAVE.md`](WEAVE.md) (its §§ are quoted as W§) · programs [`weave_short_auto.py`](weave_short_auto.py) ([output](weave_short_auto.out)), [`weave_short.py`](weave_short.py) ([output](weave_short.out)) · picture [`weave_short_fig.py`](../figs/weave_short_fig.py) · one writer; two referees find that it stands with corrections ([S1](../../tools/meet/referee/weave_short_S1.md): the machine part; [S2](../../tools/meet/referee/weave_short_S2.md): the argument), which are in this text; **unrefereed** until a reader B has checked it; computer-assisted at one place (Lemma 10)
 
 ## 0. The result
 
@@ -28,7 +28,7 @@ No condition on the stretches is left. Kotzig conjectured in 1973 (*On certain v
 
 ## 1. From short stretches to clusters
 
-*A scale.* Let m ≤ 2L−3 bound the number of stretches, and let Φ be a function (fixed in §5; it depends on L). Put κ₀ = 1, κ_(j+1) = Φ(κ_j). The m+1 intervals (κ_j, κ_(j+1)], j = 0, …, m, cannot all contain the length of a stretch. So for some j ≤ m each stretch is **short** (≤ κ_j) or **long** (> Φ(κ_j)). For n > mκ_(m+1)+1 the longest stretch H is long. Write κ = κ_j; it is bounded in terms of L.
+*A scale.* Let m ≤ 2L−3 bound the number of stretches, and let Φ be a function (fixed in §5; it depends on L), Φ(κ) ≥ κ. Put κ₀ = 1, κ_(j+1) = Φ(κ_j). The m+1 intervals (κ_j, κ_(j+1)], j = 0, …, m, cannot all contain the length of a stretch. So for some j ≤ m each stretch is **short** (≤ κ_j) or **long** (> Φ(κ_j)). For n > mκ_(m+1)+1 the longest stretch H is long. Write κ = κ_j; it is bounded in terms of L.
 
 *Clusters.* Take away the inside of the long stretches. What is left are the clusters, at most 2L of them, each a tree with at most 2Lκ edges. In a cluster D, Σ(deg−2) over its nodes (deg in the whole tree) is out(D)−2. *So a cluster counts like a branch node of degree out(D), and like a leaf if out(D) = 1.*
 
@@ -58,18 +58,18 @@ x₁+y₁ = a, x₂+y₂ = g, x₁+y₂ = b, x₂+y₁ = h,
 
 *Why the change is right.* Put d = x₁, … aside and look at the first three: with s = x₁+y₂ = b choose u = d+y₂−c, so v = s−u = x₁+c−d. Then d+v = x₁+c and u+c = d+y₂: the two new edges have the same sums as the first two old ones. So −(x₁,c) −(d,y₂) −(u,v) +(d,v) +(u,c) takes out one end x₁, one end y₂ and one sum b, nothing else. The same for (x₂, y₁) and h. Then (x₁,y₁) and (x₂,y₂) give the four ends back, with sums a and g. ∎ (for this half)
 
-*Why such numbers exist: a finite check.* Read the digits of a, b, h from the lowest. At each digit choose the digit of x₁ and the four directions for c, d, c′, d′ (only +1 at a marked digit). The digits of y₂ = b−x₁, y₁ = a−x₁, x₂ = h−y₁, u, v, u′, v′ follow; carried on to the next digit are three borrows and four carries. A choice is allowed if u and v differ in the digit (at a marked digit: v = u+1), and u′, v′ too. At the end the borrows have to fit the numbers a, b, h, and the carries must be 0. Only finitely many states (borrows, carries) occur. For given digits of a, b, h let 𝒮 be the *set* of all states that can be reached. [`weave_short_auto.py`](weave_short_auto.py) follows these sets for all digits of a, b, h at once:
+*Why such numbers exist: a finite check.* Read the digits of a, b, h from the lowest. At each digit choose the digit of x₁ and the four directions for c, d, c′, d′ (only +1 at a marked digit). The digits of y₂ = b−x₁, y₁ = a−x₁, x₂ = h−y₁, u, v, u′, v′ follow; carried on to the next digit are three borrows and four carries. A choice is allowed if u and v differ in the digit (at a marked digit: v = u+1), and u′, v′ too. At the end the borrows have to fit the numbers a, b, h, and the carries must be 0. Only 192 states (borrows, carries) occur. *The check follows single states; this form is referee S1's.* [`weave_short_auto.py`](weave_short_auto.py) finds sets W₀, W₁, W₂ of 72, 72 and 8 states with:
 
-1. 192 states; 11,108 sets occur; **none is empty,** for any numbers of any length. Behind a marked digit, each set contains one of 54 smallest ones.
-2. From each of the 54, two more free digits, with the highest digits as in the lemma: **the wanted end state is always reached** (14,148 cases). (Our five free digits: after three of them the set again contains one of the 54, since a free digit allows more than a marked one.) ∎
+1. **Whatever the digits of a, b, h are,** from each state of W₀ some choice at a free digit leads into W₁; from each state of W₁ some choice at a free digit leads into W₂; from each state of W₂ some choice at a marked digit leads into W₀. The start is in W₀. (W₂: the states with all four carries 0.) *So one can always go on, for numbers of any length, looking only at the present digit.*
+2. From each state of W₀, two free digits reach the wanted end, if the highest digits are as in the lemma (18,864 cases). Of our five free digits the first three lead from W₀ into W₀ (a free digit allows more than a marked one), the last two to the end. ∎
 
-**Separation.** We need more: the marks of the six edges shall differ from each other and from a given list. The marks of (u,v) and (u′,v′) are those of the sums b and h. The other four, those of (x₁,c), (d,y₂), (x₂,c′), (d′,y₁), depend on the choice. Call three digits in a row, the last one marked, a *window,* and a window *good* (this depends on the digits of a, b, h there) if, from each of the 54 sets, each one of the following can be demanded at its marked digit, and the set still contains one of the 54 afterwards:
+**Separation.** We need more: the marks of the six edges shall differ from each other and from a given list. The marks of (u,v) and (u′,v′) are those of the sums b and h. The other four, those of (x₁,c), (d,y₂), (x₂,c′), (d′,y₁), depend on the choice. Call three digits in a row, the last one marked, a *window,* and a window *good* (this depends on the digits of a, b, h there) if, from each state of W₀, each one of the following can be demanded at its marked digit, and one still ends in W₀:
   * one of the four marks differs from a given value here (4·3 demands);
   * two of the four marks differ here, except the pairs 1, 3 and 2, 4 (4 demands).
 
 For the two pairs left out: x₂−x₁ = h−a, so if h−a (mod w) has the digit 1 at a marked place, x₁ and x₂ differ there (the carry adds 0 or 1). In the same way y₂−y₁ = b−a.
 
-3. *There are good windows with the digits 1, 1, 1 for a* (43 of 729 for the digits of b and h).
+3. *There are good windows with the digits 1, 1, 1 for a* (454 of 729 for the digits of b and h).
 
 So: **if a list of B marks is given, and there are at least 4B+12 good windows, h−a and b−a each have a digit 1 at a marked place, and the marks of b and h are different and not in the list, then in Lemma 10 all six marks can be made different from each other and from the list.** (One good window for each demand.)
 
@@ -85,14 +85,14 @@ So: **if a list of B marks is given, and there are at least 4B+12 good windows, 
 
 *Proof.* From each a_i go to b_i in at least two steps, each of size at most w/5, through random intermediate numbers. Steps "from f to f′", in all a bounded number; their total is 0. Put them into an order in which the partial sums of (f−f′) stay between −w/5 and w/5. Start with a random g₁ near w and use Lemma 10 for the steps one after the other, with a = f, g = g_i, b = f′, h = g_(i+1) = g_i+f−f′. Each exchange puts f and g_i in and takes f′ and g_(i+1) out. Intermediate numbers are taken out once and put in once, also g₂, g₃, …; and the last g is g₁, since the total is 0. So the sums change by Σ[a_i]−Σ[b_i].
 
-*The edges that Lemma 10 takes out must be edges of the base stage that are still there:* their marks must all be different (Lemma 9). For the sums f′ and g_i this is a matter of the random numbers, for the rest see "Separation". In each step two of the three numbers (a, b, h) are independent and uniform in all but the seven highest digits: one intermediate number and g₁. So for t → ∞ the number of good windows goes to infinity in probability if the third number has windows that allow it: *yes* if it is random itself, and *yes* if its digits are 1, 1, 1, … (item 3). The same for the digits 1 in h−a and b−a, and for the marks of f′, g_i, g_j being different.
+*The edges that Lemma 10 takes out must be edges of the base stage that are still there:* their marks must all be different (Lemma 9). For the sums f′ and g_i this is a matter of the random numbers, for the rest see "Separation". *The list of marks to be avoided* contains from the start, for every use of Lemma 10, the marks of all b_i, of all intermediate numbers, of all g_i, of all edges taken out and of all edges to be protected (all these numbers are fixed before the first exchange); then it grows by the edges chosen. In each step two of the three numbers (a, b, h) are independent and uniform in all but the c highest digits (c is a fixed number, §4): one intermediate number and g₁. So for t → ∞ the number of good windows goes to infinity in probability if the third number has windows that allow it: *yes* if it is random itself, and *yes* if its digits are 1, 1, 1, … (item 3). The same for the digits 1 in h−a and b−a, and for the marks of f′, g_i, g_j being different.
 *One thing to avoid:* g_i−g_j is the total of the steps between; if these were a complete set of steps from some a's to their b's, it would not be random. So between any two steps put small extra pairs: a step from a random e_i to a random e_i′ near it, and later the step back from e_i′ to e_i, and let these pairs overlap: open 1, step, open 2, close 1, step, open 3, close 2, … A run of steps between i and j, not the whole, then always contains one half of some pair or is a single step. ∎
 
-*"In general position"* means in the uses below: each b_i, and each a_i except those of the form 3q+i, is uniform in its digits below the seven highest ones, and so are the differences used for "different marks". The places of the nodes give this; see §4.
+*"In general position"* means in the uses below: each b_i, and each a_i except those of the form 3q+i, is uniform in its digits below the c highest ones, and so are the differences used for "different marks". The places of the nodes give this; see §4.
 
 ## 4. Clusters in two rows
 
-**Lemma 11.** *Let F be a set of clusters with (1) that has a branch node; the sides (low, high) of their nodes are given up to exchanging both sides for all. If w = 3^(3t+5) is large enough, depending on F, then after the fan, starting with its last row, there are three stages after which the row is in balance and has w strands, such that:* the pieces are one for each cluster D of F, containing D with every edge and with one strand for each long stretch, at the node where it leaves; *and arcs. No cycle.*
+**Lemma 11.** *Let F be a set of clusters with (1) that has a branch node; the sides (low, high) of their nodes are given up to exchanging both sides for all. If w = 3^(3t+5) is large enough, depending on F (t large against the number c = c(F) below), then after the fan, starting with its last row, there are three stages after which the row is in balance and has w strands, such that:* the pieces are one for each cluster D of F, containing D with every edge and with one strand for each long stretch, at the node where it leaves; *and arcs. No cycle.*
 
 **The rows.** Row 0: the row before the last of the fan, y = 0, …, w−2, where y and w−2−y belong to one arc (W§2). Row 1: w numbers. Row 2: w+β numbers. Row 3: w numbers.
 
@@ -121,9 +121,17 @@ Numbers: |U₁| = |X|+|T₁|−1, and |T₂|−|U₂| = Σ_Y(dD−1). Then *stag
 
 These satisfy (E1), (E2), (E) up to O(1/w). *(For (E): β ≥ 2: (β−1)·0.1β/(β−1) = 0.1β. β = 1 with leaves in X: 0.3·0+0.1 = 0.1·1. β = 1 without: 0.05-type leaves, c·0.1 = (1+c)·0.1c/(1+c). β = 0: Σ_Y(deg−2) = 0 and 0.3c = (1+c)·0.3c/(1+c).)* All cluster edges have x+y ≥ 0.6w−small > 5w/9 and < w.
 
-Now let all positions vary at random in intervals of length 3^(k−7) around these places, and let three of them, one leaf ℓ of F, one of U₁, one of T₂, be computed from (E), (E1), (E2). In (E) a leaf has the coefficient −1, so this is possible in integers, and the shares change by little (w large). We take |T₁| ≥ β+|X|+5 and |U₂| ≥ |Y|+β+(ends of long stretches)+5.
+Now let all positions vary at random in intervals of length 3^(k−c) around these places, and let three of them, one leaf ℓ of F, one of U₁, one of T₂, be computed from (E), (E1), (E2). In (E) a leaf has the coefficient −1, so this is possible in integers. **c depends on F only:** 3^(−c) times the sum of the absolute values of all coefficients in (E), (E1), (E2), after inserting the computed positions, is to be less than 1/1000. Then the computed positions stay near their places. *(A larger w does not help here: with c = 7 fixed, a branch node of degree 1000 moves the computed leaf out of the row in about a third of all choices. Found by both referees.)* We take |T₁| ≥ β+|X|+5 and |U₂| ≥ |Y|+β+(ends of long stretches)+5.
 
-*General position.* A linear form in at most four of the positions whose coefficients are ±1 is uniform in the lower digits, unless it is, mod 3, a multiple of (E). For (E1) and (E2) contain more than four of the T and U. And (E) has at least three coefficients that are not 0 mod 3: at least two leaves; if exactly two, then one branch node, of degree 3; if more than two, the leaves. *The forms used are:* one position; the difference of two; x+y; differences of x+y and one position; differences of the sums x+y, x′+y′ of two cluster edges. Only the last could be a multiple of (E): it would contain all leaves; but a cluster edge contains at most one leaf (two adjacent leaves would be the whole tree), so there would be two leaves and one branch node of degree 3, three coefficients and not four; if the edges have an end in common, the form is y−y′ or x−x′. In sums u+θ(x′) of a position and a θ-value below, one of the two is always a T or U.
+*General position.* A linear form in at most four of the positions whose coefficients are ±1 is uniform in the lower digits, unless it is, mod 3, a multiple of (E). For (E1) and (E2) contain more than four of the T and U. And (E) has at least three coefficients that are not 0 mod 3: at least two leaves; if exactly two, then one branch node, of degree 3; if more than two, the leaves. 
+
+*Marks of sums.* At a marked digit y = x+1, so x+y−1 = 2x = −x (mod 3). **The mark of a sum s is minus the marked digits of s−q.** So a sum x+y and a base edge at x″ have the same mark only if x+y+x″ fits, with a plus sign; two sums are compared by their difference. The forms that must not be multiples of (E) mod 3:
+  * *one position; difference or sum of two* (two edges; the numbers y of row 0 below): at most two coefficients. (E) has at least three.
+  * *x+y+x″* (the sum of a cluster edge against an edge at a third position): three coefficients of the same sign. If (E) had exactly three coefficients that are not 0 mod 3, all equal: with two leaves there is one branch node of degree 3 and the signs are mixed; with three leaves there is one branch node of degree 4 (four coefficients) or two of degree 3 (five); with four or more leaves there are at least four. So no. If x″ = x it is 2x+y, two coefficients.
+  * *(x+y)−(x′+y′)* for two cluster edges: with a common end it is a difference of two. Otherwise four coefficients, two of each sign. A cluster edge contains at most one leaf (two adjacent leaves would be the whole tree); all leaves would have to be among the four, so there would be two leaves and one branch node of degree 3: three coefficients, not four. So no.
+  * *forms with a T or U in them:* sums u+θ(x′) of moved edges, against each other and against positions, also with two θ-values (left-over U₁ and T₂ in stage 2), and those like 2x⁺+x (a moved edge against an edge at one of its own ends). They contain at most four of the T and U and at least one, so they are not multiples of (E1), (E2), or of combinations with them, and (E) contains none. Every moved edge has an end that belongs to a T or U, except those moved to −1, …, −β and to q, where the form is 2p or 2t with p in U₂, t in T₁.
+
+*(Referee S2 has compared all pairs of marks in 2,262 sets F by a program: no bad form.)*
 
 **The three stages** are base stages with changes. We say "*move* a base edge from x to x⁺": take out (x, y), y = θ(x), and put in (x⁺, y). The directions of the five highest digits of y are free for each edge (Lemma 9), and can be chosen so that x⁺+y ∈ [5w/9, 13w/9) if x⁺ has share in [0.29, 0.81], or if x has share in [0.4, 0.6] and x⁺ in [0, 0.9] (item 4 of the program: 243 cases of highest digits). The same with the two rows exchanged.
 
@@ -139,7 +147,7 @@ In each stage all degrees are now as in the table. The sums of the edges taken o
 
 ## 5. The rest is Theorem 8
 
-*Proof of Theorem 9.* L ≥ 3 (paths: **Classical**). Follow W§10 with referee A2's words ([report](../../tools/meet/referee/weave_A2.md)). For a given κ there are only finitely many sets F of clusters; choose one w = 3^(3t+5) ≥ 40m² for all of them (Lemma 11). Cut H. Build for each part an upper part: fan, the three stages of Lemma 11 for all its clusters at once, or the fan alone if F is one leaf; in the first part then the s rows W§3.3, with plain stages between. Turn the second one over. N modulo w fixes s < w, for all other numbers of edges are given.
+*Proof of Theorem 9.* L ≥ 3 (paths: **Classical**). Follow W§10 with referee A2's words ([report](../../tools/meet/referee/weave_A2.md)). For a given κ there are only finitely many sets F of clusters; choose one c and one w = 3^(3t+5) ≥ 40m² for all of them (Lemma 11). Cut H. Build for each part an upper part: fan, the three stages of Lemma 11 for all its clusters at once, or the fan alone if F is one leaf; in the first part then the s rows W§3.3, with plain stages between. Turn the second one over. N modulo w fixes s < w, for all other numbers of edges are given.
 
 *Sides.* Inside each part the sides of the clusters are right relative to each other. The second part has an odd number of nodes of odd degree (its degrees add up to twice its edges plus 1), so if all of it were on the wrong side, the number of high nodes of odd degree would have the wrong parity, against N (W§5). So each long stretch joins nodes on the right sides, and its length is right up to an even number.
 
@@ -151,11 +159,11 @@ The short stretches lie inside the clusters and are right from the start. All pl
 
 ## 6. What was checked
 
-* **Lemma 10:** [`weave_short_auto.py`](weave_short_auto.py), all four items, 3 seconds. This is the one place where the proof rests on a machine. A second program is still to be written (by a referee). *By hand:* the first half of Lemma 10. A hand argument for the second half would be welcome: with four free directions and one free digit in each place there is much room.
-* **Lemma 11 is programmed** as in §4: [`weave_short.py`](weave_short.py) with random sets F (1 to 4 clusters of up to 9 nodes each, degrees up to 6). Numbers have k digits in base 3; only the changed edges are stored. The final check: each edge taken out belongs to the base stage; ends and sums change exactly as wanted; then the graph is followed from every special node through all three stages and the fan: degrees, no cycle, one cluster in each piece, the right number of strands. **k = 65: 150 of 150 at the first attempt; k = 125: 60 of 60 at the first attempt** (up to 31 cluster nodes, up to 2,683 changed edges, β from 0 to 7). k = 32, with 9 marked digits, is too small: 23 of 40, with many attempts. *Expected before the run: some failures at k = 65; there were none.*
+* **Lemma 10:** [`weave_short_auto.py`](weave_short_auto.py), all four items, 1 second. This is the one place where the proof rests on a machine: a table with (72+72+8)·27 cells, the ends, and the windows. **Two separate programs agree:** referee S1's and this one (72, 72, 8 states; 18,864 cases; 454 windows). S1 also compared single digits with brute force. *By hand:* the first half of Lemma 10. *What became of the first version:* it followed sets of states and spoke of "54 smallest sets" and "43 windows". The program had counted the start state itself among the smallest sets, which the text did not say; so S1 could not find these numbers again. S1's argument is simpler and gives more room, and replaces it.
+* **Lemma 11, the writer's program** [`weave_short.py`](weave_short.py), as in §4, with c chosen from F: random sets F (1 to 4 clusters of up to 9 nodes each, degrees up to 6). Numbers have k digits in base 3; only the changed edges are stored. The final check: each edge taken out belongs to the base stage; ends and sums change exactly as wanted; then the graph is followed from every special node through all three stages and the fan: degrees, no cycle, one cluster in each piece, the right number of strands. **k = 65: 150 of 150; k = 125: 60 of 60; one branch node of degree 100 and of degree 300, k = 95: right;** all at the first attempt. (With c = 7 in place of c(F), k = 32 gave 23 of 40: too few marked digits.)
+* **Lemma 11, referee S1's own program:** 48 of 48 at k = 65, with up to 88 cluster nodes and short stretches of 19 to 21 edges; and a branch node of degree 1001, k = 95, both ways right. It contains the small pairs of Lemma 10′; the writer's does not.
 * An earlier version with random directions and no marks, at w = 3^7: **Fails** to finish (first test). The marks are what made it work.
 * Not programmed: a whole tree from beginning to end with Lemma 11 (w = 3^65 is too large to write out). The [picture](../../figures/weave_short.png) is a whole tree, made with rows of 5 and found by a small search, checked by itself.
-* The dummy pairs in Lemma 10′ are not in the program; the coincidence they exclude never occurred.
 
 ## 7. Prior work
 
@@ -163,15 +171,14 @@ The short stretches lie inside the clusters and are right from the start. All pl
 * At most 4 leaves: graceful, all n: Huang, Kotzig, Rosa 1982 (**Classical**).
 * Two web searches on 31 Dec 2026 for a proof of the conjecture, or for trees with a bounded number of leaves, did not find one. The claims for *all* large trees listed in [`LITERATURE.md`](../../LITERATURE.md) say "graceful" and are not checked; an α-labelling is more, and cannot exist for all large trees.
 
-## 8. For the referee
+## 8. For reader B
 
-1. Lemma 10, items 1–3, with an own program. Is the *set* of states followed correctly, in particular at the end (five free digits; b, h, g inside their ranges)?
-2. Lemma 10′: are the marks really all different at the same time? The order of the steps with the small pairs; each step has two independent random numbers.
-3. §4, general position: is every form that is used on the list?
-4. §4, pieces: could an exchange in stage 2 touch the base edge at an x that is an upper neighbour of U₂?
-5. §5: does W§10 use anywhere that a special node is a single node?
-6. §1: a part whose F is one leaf, and a cluster with out(D) = 2.
+1. The new text on general position (§4): signs, and whether the list of forms is complete.
+2. c(F) in place of 7, everywhere.
+3. Lemma 10 with single states: the five free digits at the end; a good window for each demand, one after the other.
+4. Answered by referee S2: the exchanges in stage 2 do not touch protected edges; W§10 never uses that a special node is a single node; a part whose F is one leaf, and clusters with out(D) = 2, are right.
+5. *Machine first, then by hand:* can the table of Lemma 10 be replaced by an argument? In W₂ each demand forbids one of three digits, but S1 found 64 of 216 cells in which only one digit leads on.
 
 ## 9. Next
 
-L growing with n. Here n_L comes from applying Φ about 2L times, because of the scale argument in §1. In Theorem 8 alone w may be about 40m² and K a power of w (3-cycles one after the other), so *with all stretches long* L can be a small power of n; this has not been worked out. To meet the [theorem on a vanishing share of leaves](VANISHING.md), short stretches would have to be handled many at a time.
+L growing with n. Here n_L comes from applying Φ about 2L times, because of the scale argument in §1. With *all stretches long* much more is possible: [`SORTING.md`](SORTING.md) and [`SPREAD.md`](SPREAD.md) (unrefereed). To meet the [theorem on a vanishing share of leaves](VANISHING.md), short stretches would have to be handled many at a time.
