@@ -1,0 +1,46 @@
+--- the small statements
+fan: places and pairs, J = 1 to 40
+digit identity, rows 5.1 to 5.4: w = 9 to 2187
+3-cycles, k = 2 longest word 9 bound 9
+3-cycles, k = 3 longest word 13 bound 13
+3-cycles, k = 4 longest word 17 bound 17
+3-cycles, k = 5 longest word 21 bound 21
+3-cycles, k = 6 longest word 25 bound 25
+Lemma 3: 1880 colourings (all sides, all first choices)
+picture: numbers 0..45, lengths 1..45 once, low 0..23, high 24..45, neighbouring rows, edges per stage [2, 2, 4, 4, 5, 6, 5, 5, 4, 4, 2, 2]
+picture: each stage uses the next places
+--- random shapes, w = 3^k; k, seconds, seed: 3 40 1
+right      [(0, 1, 284582), (0, 2, 10622), (0, 3, 13675)] {'w': 27, 'R': 10967, 's': 13, 'parts': (['centre leaf', '0 own 1 other'], ['centre leaf']), 'stretches': [(1, 1, 0, 0.445), (2, 1, 0, 0.582)], 'least_H': 21, 'routes': (68, 336)} 0s
+{'right': 372, 'stop': 73}
+what occurred in the right ones: {'0 own 1 other': 280, '0 own 2 other': 37, '1 own 0 other+1 own 0 other': 5, '2 own 0 other': 45, 'R/50 or nearer to the borders 3/4, 1/4, 5/4': 52, 'centre branch, 2 own': 67, 'centre leaf': 677, 'stretch of part 1, p = 0': 901, 'stretch of part 1, p = 1': 7, 'stretch of part 2, p = 0': 51, 'stretch of part 2, p = 1': 1}
+--- random shapes, w = 3^k; k, seconds, seed: 4 90 2
+right      [(0, 1, 79693), (0, 2, 32456), (0, 3, 2471927)] {'w': 81, 'R': 31442, 's': 7, 'parts': (['centre leaf', '0 own 1 other'], ['centre leaf']), 'stretches': [(1, 1, 0, 0.505), (0, 1, 1, 0.25)], 'least_H': 73, 'routes': (92, 1450)} 0s
+{'right': 105, 'stop': 27}
+what occurred in the right ones: {'0 own 1 other': 94, '0 own 2 other': 21, '0 own 3 other': 4, '1 own 0 other+1 own 0 other': 5, '1 own 0 other+3 own 0 other': 1, '2 own 0 other': 19, '2 own 1 other': 10, '2 own 2 other': 3, '4 own 0 other': 1, '4 own 1 other': 1, 'R/50 or nearer to the borders 3/4, 1/4, 5/4': 193, 'centre branch, 2 own': 17, 'centre leaf': 193, 'stretch of part 1, p = 0': 225, 'stretch of part 1, p = 1': 178, 'stretch of part 1, p = 2': 37, 'stretch of part 2, p = 0': 6, 'stretch of part 2, p = 1': 4}
+--- random shapes, w = 3^k; k, seconds, seed: 5 60 3
+right      [(0, 1, 15710643), (0, 3, 178421), (0, 4, 177566), (0, 5, 134189), (0, 6, 321014), (6, 2, 321301), (6, 7, 178278), (0, 8, 321014)] {'w': 243, 'R': 70916, 's': 0, 'parts': (['centre leaf', '2 own 2 other', '0 own 1 other'], ['centre leaf']), 'stretches': [(3, 1, 0, 0.943), (2, 1, 1, 0.247), (6, 1, 1, 0.245), (1, 1, 1, 0.251), (4, 1, 2, 0.253), (7, 1, 2, 0.248), (5, 1, 2, 0.252)], 'least_H': 213, 'routes': (128, 6192)} 8s
+{'right': 7}
+what occurred in the right ones: {'0 own 1 other': 10, '0 own 2 other': 1, '0 own 4 other': 1, '2 own 2 other': 1, 'R/50 or nearer to the borders 3/4, 1/4, 5/4': 28, 'centre branch, 2 own': 3, 'centre leaf': 11, 'stretch of part 1, p = 0': 8, 'stretch of part 1, p = 1': 20, 'stretch of part 1, p = 2': 9, 'stretch of part 2, p = 1': 1, 'stretch of part 2, p = 2': 1}
+--- three legs at the width of the page, w = 729
+right      [(0, 1, 15999547), (0, 2, 16000001), (0, 3, 16000001)] {'w': 729, 'R': 64972, 's': 1, 'parts': (['centre leaf', '0 own 1 other'], ['centre leaf']), 'stretches': [(0, 1, 120, 1.178), (2, 1, 121, 0.724)], 'least_H': 235, 'routes': (92, 21762)} 48s
+right      [(0, 1, 9000001), (0, 2, 70000), (0, 3, 39998991)] {'w': 729, 'R': 66438, 's': 1, 'parts': (['centre leaf', '0 own 1 other'], ['centre leaf']), 'stretches': [(1, 1, 0, 0.523), (0, 1, 66, 0.781)], 'least_H': 587, 'routes': (92, 21902)} 41s
+{'right': 2}
+what occurred in the right ones: {'0 own 1 other': 2, 'R/50 or nearer to the borders 3/4, 1/4, 5/4': 0, 'centre leaf': 4, 'stretch of part 1, p = 0': 1, 'stretch of part 1, p = 3 or more': 3}
+--- trees of the other builders
+A2 [32000, 23680, 376335] right True | build.py, w = 27: right
+A2 [32000, 6401, 6401, 362885, 24321] right True | build.py, w = 27: right
+A2 [24002, 353295, 6400, 24320, 23996] right True | build.py, w = 27: right
+A2 [6401, 32000, 387221, 6401] right True | build.py, w = 27: right
+writer (179673, 188343, 157563) right True | build.py, w = 27: stop: H has 7 strands w = 81: stop: R = 3420
+writer (146968, 193272, 163506, 161846) right True | build.py, w = 27: stop: H has 7 strands w = 81: right
+writer (160942, 166687, 136599, 153186, 158453) right True | build.py, w = 27: stop: H has 7 strands w = 81: right
+writer (136002, 135562, 153662, 184756, 141082) right True | build.py, w = 27: stop: H has 7 strands w = 81: stop: no places, R = 6562
+writer (165663, 191322, 159153) right True | build.py, w = 27: stop: H has 7 strands w = 81: right
+A1 s3_ooo [337647, 463481, 448789] right
+A1 s3_eee [337646, 463482, 448788] right
+A1 d33_even [209940, 288152, 279046, 223194, 249584] right
+A1 s5_ab1 [209940, 288232, 279046, 223195, 249585] right
+build.py [337647, 463481, 448789] right
+build.py [337646, 463482, 448788] right
+build.py [209940, 288152, 279046, 223194, 249584] right
+build.py [209940, 288232, 279046, 223195, 249585] right
