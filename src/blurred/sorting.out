@@ -1,0 +1,7 @@
+blocks of 9: even permutations reached after 0,1,2,... steps: [1, 27, 729, 5913, 36612, 119718, 176580, 181197, 181440] so D = 8
+rows with 2*3^j extra edges: k = 1..6, all j: 21 right
+k=2: 40 permutations right; at most 8 steps (steps/k^2 = 2.0), 1 layers, 0 3-cycles at the end; 0 s
+k=3: 40 permutations right; at most 68 steps (steps/k^2 = 7.6), 3 layers, 2 3-cycles at the end; 0 s
+k=4: 20 permutations right; at most 96 steps (steps/k^2 = 6.0), 3 layers, 2 3-cycles at the end; 0 s
+k=5: 6 permutations right; at most 216 steps (steps/k^2 = 8.6), 5 layers, 4 3-cycles at the end; 1 s
+k=6: 2 permutations right; at most 200 steps (steps/k^2 = 5.6), 5 layers, 0 3-cycles at the end; 1 s
