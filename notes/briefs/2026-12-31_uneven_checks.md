@@ -1,0 +1,6 @@
+# Checks of UNEVEN (31 Dec 2026)
+**Object:** [`UNEVEN.md`](../../src/blurred/UNEVEN.md): every tree of diameter at most 6 has error at most K·(log₂ n)⁷; more generally K·(|U| + (log₂ n)⁷).
+**Referee A (Sonnet), now.** Section 9's five points, in this order: 2 (statement (5), kids of classes with many leaves), 1 (powers in M), 3, 4, 5. Then what no one names: hubs with no children, all hubs in W, a family whose vectors have rank 1, equal hubs, one hub with nearly everything below it, a kid with nearly all leaves of the tree (does the root's child with a constant share of all nodes end up in W, and what does W's lone stretch do?), a star, a path of 7. Own program from the text for Lemma 1, Lemma 2 and the matching with border kids. `tools/meet/referee/uneven_A.md`.
+**Reader B (the stronger model: a new argument by hand with several moving parts), after A.** `notes/proofs/uneven_B_31dec.md`: the clean proof with its true power of the logarithm, own check with constants kept as in exact_split_B. State the theorem for diameter 6 first, then for a set U.
+**Then a fresh reader** of the stronger model who sees only B's page: this one may head a paper.
+**Prior work:** section 8 there; diameter 6 is open for *graceful*. To open, not only from a search summary: [arXiv:1402.6570](https://arxiv.org/abs/1402.6570).
