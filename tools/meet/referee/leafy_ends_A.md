@@ -43,3 +43,32 @@ The proof cuts the stretch at a **leaf** z₂ ("one of them") and then quotes W�
 
 ## Not checked
 No whole tree for Theorem Q (the proof's width cannot be written out; I did not build a small-width window). The page's §§5, 7.6, pictures and prior work.
+
+## The mend
+
+Read: PENDANT §7 at 6588aaf9, by hand; nothing run. **Stands, with a few words.** The break reported above is gone. The other verdicts above are unchanged.
+
+**What the verdict rests on.** Lemma 10″ is not self-contained: the order of the steps, the ranges and the small pairs are those of WS Lemma 10′, and the single exchange is WS Lemma 10, which is computer-checked. I took both as given and checked only what 10″ says on top of them (the list of marks, the use of condition 2, Z). The 12 whole trees of §7.6 test the cut and the frame, not Lemma 8.
+
+**1. §7.5, items 1–8: right.**
+* The longest stretch is cut, so λ_H ≥ N′/m, which is what "Strands of H" uses. N ≥ 3K_m holds since there are at least three stretches.
+* Each part has Σe = −1. A part with a branch node has n+1 ends, so Lemma 6 applies to it as before. H has one strand in each part, as W§§8–9 expect.
+* Item 3: the branchless part is covered by Lemma 1. A node with two neighbours takes one arc and gives two strands, one for each side of the path.
+* Item 5: every window and row is fixed mod w by the shape, cut and sides; only the s rows 5.3 add 2 each.
+* Item 6: right. Words: "V nodes" means all nodes of T on that side of the cut edge; those inside stretches have degree 2, so special nodes and lost leaves alone already add to an odd number.
+* Item 7: W§§8–9 are written for two arbitrary parts, so a second part with a window fits. Which part is turned over, and which window is longer, does not matter: the second is built on its own numbers and Lemma T only needs a last row in balance.
+* Item 8: right (M ≥ i+3).
+
+**2. Lemma 10″: stands, on the base named above.**
+* Condition 1 for Z: every form that arises has a random place with coefficient 1 or 2. A sum has two different places, so no coefficient reaches 3. Words: the one random place of a U's path may be a T of the same row (the path through a moved edge); nothing changes.
+* Condition 2: holds, but **7.4 does not say so; add one line.** A sum put in contains a random place. A missing sum is x+θ(x) with x random (digit by digit a bijection, so uniform), or it is 3q, …, 3q+(D_i−w), near 3q.
+* The exchanges: of a and b one is always an intermediate number, h is a g, and the case a near 3q is covered by the windows with digits 1, 1, 1.
+* The mark 1…1: consistent. A path edge with that mark and (q, w−1) both use +1, which Lemma 9′ allows.
+
+**3. Lemma 9′: stands** (both digit tables, one to one, sums, and the mark of a sum, by hand).
+
+**4. The smallest shape** (m = 5; four legs ℓ ≥ K_m, middle λ_H far larger). The middle is cut. Each part has excesses +1, −1, −1, and rows such as 6, 2, 4 (where the sides allow) satisfy Lemma 6. N′ = 4ℓ+λ_H ≥ 5K_m, so R = (N′−U)/w is large. When λ_H is far larger than ℓ the legs fall under p = 0 of W§8, which only needs (ℓ−c_S)/2 to be large; it is, as ℓ ≥ K_m. Each leg has at most 6 strands, so H keeps at least w−24. The shares fit.
+
+**§7.7 (plan):** I see nothing that cannot work. One thing to carry when writing it out: the height h includes up to M₀·m window stages, so it is about 13w only if M₀ is not much larger than s₀; otherwise the constants in step 4 grow, though they still depend on Δ only.
+
+**Not checked:** `tree_cut.py`, `window_rows.py` and the run counts of §7.6.
