@@ -63,3 +63,20 @@ together with Adamaszek and others' Theorem 4 (bounded degree), and for large n 
 **Searched:** web searches under the brief's names (sorted edge lengths, linear arrangements with prescribed or uniform lengths, bandsize, gracesize, range-relaxed, k-equitable, antibandwidth, approximate Ringel–Kotzig with error terms, citations of the two papers above).
 No citation index was available, so "citations from 2025–2026" is by web search only: none found with a rate.
 **Blocked hosts** (not retried): static.renyi.hu, users.renyi.hu, experts.mcmaster.ca, people.csail.mit.edu, en.wikipedia.org, www.cs.auckland.ac.nz, aixiv.online.
+
+## Gracesize: is n − o(n) known for all trees? (31 Dec 2026)
+
+**Yes, for large n, without a rate.** [Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331), Theorem 1.3: for every ε > 0 there is n₀ with gs(T) ≥ (1−ε)n for every tree on n > n₀ nodes, any degrees.
+Preprint (v1 14 Nov 2025, v2 31 Jul 2026); the arXiv listing shows no journal. Abstract and §1 read, proof not checked.
+
+| since 1995 | distinct lengths | which trees | read |
+|---|---|---|---|
+| [Rosa, Širáň 1995](https://doi.org/10.1002/jgt.3190190207) | at least 5n/7 (as LPW quote it: 5(n−1)/7) | all, every n | abstract summary; quoted in LPW |
+| [Van Bussel 2002](https://doi.org/10.37236/1621) | all distinct, but numbers up to 2m − diameter: no gracesize bound stated in the part read | all | introduction, Thm 1 |
+| Bonnington, Širáň 1999 | α-size ≥ 5(m+1)/6 | at most 3 edges at a node | quoted in [1402.0196](https://arxiv.org/abs/1402.0196) |
+| Brankovic, Rosa, Širáň 2005, JCMCC 55, 159–169 | α-size ≥ 6(m+1)/7 − 1 (a search summary has ⌊6m/7⌋ − 1) | at most 3 edges at a node | unread; quoted in 1402.0196 |
+| [Barrientos, Krop](https://arxiv.org/abs/1402.0196) | improvements on 5/7 for some lobsters | lobsters | passages |
+| [Adamaszek and others](https://arxiv.org/abs/1608.01577) with a leaf deletion (LPW §1) | (1−o(1))n | Δ = o(n/log n), large n | statement |
+
+So for all trees LPW's introduction goes from Rosa–Širáň straight to their theorem, and the web searches for papers citing Rosa–Širáň found no other all-trees bound (no citation index was available).
+For every n (not only large n), 5/7 is still the best all-trees bound seen.
