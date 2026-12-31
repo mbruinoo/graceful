@@ -1,0 +1,34 @@
+rec n=2000000 M=1999996 core=599993 cherries=200000 cut=151 pieces=1424 zone=0.668 leftover numbers=29661 lengths=29661 tries/node=973 max 569543
+  repairs: options least 5 mean 1170; stars 500000 and 500007 leaves; GRACEFUL
+bin n=2000000 M=1999996 core=599993 cherries=200000 cut=292 pieces=293 zone=0.668 leftover numbers=29142 lengths=29142 tries/node=815 max 397746
+  repairs: options least 8 mean 1055; stars 500000 and 500007 leaves; GRACEFUL
+deg5 n=2000000 M=1999996 core=599993 cherries=200000 cut=195 pieces=527 zone=0.668 leftover numbers=29623 lengths=29623 tries/node=902 max 560055
+  repairs: options least 9 mean 1116; stars 500000 and 500007 leaves; GRACEFUL
+path2 n=2000000 M=1999996 core=599993 cherries=200000 cut=209 pieces=394 zone=0.658 leftover numbers=49477 lengths=49477 tries/node=508 max 655436
+  repairs: options least 7 mean 618; stars 500000 and 500007 leaves; GRACEFUL
+rec n=2000000 M=1999996 core=599993 cherries=200000 cut=149 pieces=1403 zone=0.668 leftover numbers=28370 lengths=28370 tries/node=1028 max 643472
+  repairs: options least 14 mean 1218; stars 500000 and 500007 leaves; GRACEFUL
+bin n=2000000 M=1999996 core=599993 cherries=200000 cut=292 pieces=293 zone=0.668 leftover numbers=29776 lengths=29776 tries/node=997 max 595687
+  repairs: options least 5 mean 1181; stars 500000 and 500007 leaves; GRACEFUL
+deg5 n=2000000 M=1999996 core=599993 cherries=200000 cut=193 pieces=540 zone=0.668 leftover numbers=28511 lengths=28511 tries/node=862 max 673753
+  repairs: options least 6 mean 1123; stars 500000 and 500007 leaves; GRACEFUL
+path2 n=2000000 M=1999996 core=599993 cherries=200000 cut=209 pieces=380 zone=0.658 leftover numbers=48663 lengths=48663 tries/node=537 max 777292
+  repairs: options least 7 mean 644; stars 500000 and 500007 leaves; GRACEFUL
+rec n=1000000 M=999996 core=299993 cherries=100000 cut=108 pieces=963 zone=0.668 leftover numbers=15398 lengths=15398 tries/node=911 max 474525
+  repairs: options least 6 mean 576; stars 250000 and 250007 leaves; GRACEFUL
+path2 n=1000000 M=999996 core=299993 cherries=100000 cut=154 pieces=288 zone=0.653 leftover numbers=30438 lengths=30438 tries/node=400 max 182166
+  repairs: options least 3 mean 212; stars 250000 and 250007 leaves; GRACEFUL
+stars 0.2, cherries 0.08
+bin n=2000000 M=1999996 core=879993 cherries=160000 cut=430 pieces=430 zone=0.521 leftover numbers=29282 lengths=29282 tries/node=584 max 441687
+repair 14 of 29282 has no option (length 1984632)
+deg5 n=2000000 M=1999996 core=879993 cherries=160000 cut=285 pieces=794 zone=0.516 leftover numbers=41047 lengths=41047 tries/node=409 max 270176
+repair 11 of 41047 has no option (length 1986780)
+odd n
+rec n=1000001 M=999998 core=299994 cherries=100000 cut=108 pieces=994 zone=0.668 leftover numbers=14635 lengths=14635 tries/node=844 max 382069
+  repairs: options least 3 mean 549; stars 250000 and 250007 leaves; GRACEFUL
+control: small n
+core stuck: node on 1388 has no place for a child; 1 placed neighbours; placed 14874 of 15993
+control: spare numbers too few
+core stuck: node on 5636 has no place for a child; 1 placed neighbours; placed 288780 of 299993
+path2 n=2000000 M=1999996 core=599993 cherries=200000 cut=209 pieces=371 zone=0.668 leftover numbers=31028 lengths=31028 tries/node=830 max 1908909
+  repairs: options least 10 mean 1071; stars 500000 and 500007 leaves; GRACEFUL
