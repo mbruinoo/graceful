@@ -649,3 +649,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 639 | 31 Dec (UTC) | Fresh read of below ½ ([`half_C.md`](referee/half_C.md)): Theorem 1 **stands once one line is added** (Theorem 2's proof does not cover the star as written; mend given, bound unchanged); five small wording points. Sent to reader B to apply. | deputy |
 | 640 | 31 Dec (UTC) | Below ½: star mend in the page (c99da3c5, the helm) confirmed by reader B, small additions and a star test (6f88f499); check rerun by deputy. | deputy |
 | 641 | 31 Dec (UTC) | Second referee on one strip per hub ([`strip_C.md`](referee/strip_C.md)): **holds**, wording repair only (section 2: lowest common ancestors); the linking-hub step holds. Sent to reader B. **n − C·n^(8/9)·ln n and c = 1/91 now have the reads; status the helm's.** | deputy |
+| 642 | 31 Dec (UTC) | One strip per hub: wording repair applied (6c2a9a0f). Clean page complete for the helm's status. | deputy |
