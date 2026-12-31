@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 01:36 UTC (near-miss version of the conjecture; not yet checked)
+
+* A write-up claims that trees with bounded branching can be numbered so the edge lengths are nearly evenly spread, within a fixed block size. Not yet refereed.
+
 ## 30 Dec 22:55 UTC (toward an induction)
 
 * In the exact version where each number is used once, no simple add-a-leaf step was found. A weaker property (one length or number left free) holds on every tree checked, up to 13 nodes.
