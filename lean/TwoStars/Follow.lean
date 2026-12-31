@@ -614,7 +614,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
       unfold pu Env.Pr at z
       rw [z] at this
       exact this.trans α0
-  set bad : ℕ → Prop := fun j => ∃ el ∈ bads, ∃ f ∈ Φ.F j, f.1 = el with hbad
+  set bad : ℤ → Prop := fun j => ∃ el ∈ bads, ∃ f ∈ Φ.F j, f.1 = el with hbad
   have one : ∀ j ∈ Φ.J, |ex (S.env.Q C) C.size (fun u =>
         Φ.κ j * ∏ f ∈ Φ.F j, (S.after C u Kc).val f - Φ.κ j * ∏ f ∈ Φ.F j, S.val f)|
       ≤ big Q * ((8 * α + 56 * (1+Q)^2 * ω2 S C P) * Φ.κ j
