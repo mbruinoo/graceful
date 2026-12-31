@@ -25,3 +25,39 @@ example: [(3, 'A', 2), (5, 'B', 7), (1, 'B', 3), (1, 'B', 9), (1, 'A', 6), (1, '
 example: [(5, 'B', 7), (1, 'A', 4), (1, 'A', 2), (1, 'A', 10), (1, 'B', 5)] (neighbours, side, row)
 example: [(5, 'B', 4), (1, 'A', 3), (1, 'A', 7), (1, 'B', 2)] (neighbours, side, row)
 k=95: {'right, after the fan': 7, 'right, from a balanced row': 7}; up to 9 special nodes, 16 rows, 45699 changed edges; 359 s
+A seed 1 stretches [(0, 1, 8330), (0, 2, 9471), (3, 4, 9286), (3, 5, 9129), (0, 3, 3640891)] leaves {0: 2, 1: 27, 2: 2, 3: 300, 4: 300, 5: 300} edges 3678038 R 135659 s 14 parts (['window 123'], ['window 123']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+A seed 2 stretches [(0, 1, 9882), (0, 2, 9477), (3, 4, 6230), (3, 5, 6375), (0, 3, 4405035)] leaves {0: 2, 1: 27, 2: 3, 3: 27, 4: 27, 5: 3} edges 4437088 R 163739 s 16 parts (['window 123'], ['window 123']) least strands of the cut stretch 19
+right
+  shorter leg asked for: WRONG TREE
+A seed 3 stretches [(0, 1, 8426), (0, 2, 8229), (3, 4, 6534), (3, 5, 7515), (0, 3, 3749523)] leaves {0: 300, 1: 2, 2: 2, 3: 300, 4: 27, 5: 3} edges 3780861 R 139835 s 4 parts (['window 123'], ['window 123']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+B seed 1 stretches [(0, 1, 8331), (0, 2, 9471), (3, 4, 9286), (3, 5, 9129), (0, 3, 3640891)] leaves {0: 2, 1: 27, 2: 2, 3: 300, 4: 300, 5: 300} edges 3678039 R 136119 s 1 parts (['window 134'], ['window 123']) least strands of the cut stretch 19
+right
+  shorter leg asked for: WRONG TREE
+B seed 2 stretches [(0, 1, 9883), (0, 2, 9477), (3, 4, 6230), (3, 5, 6375), (0, 3, 4405035)] leaves {0: 2, 1: 27, 2: 3, 3: 27, 4: 27, 5: 3} edges 4437089 R 164171 s 3 parts (['window 134'], ['window 123']) least strands of the cut stretch 19
+right
+  shorter leg asked for: WRONG TREE
+B seed 3 stretches [(0, 1, 8427), (0, 2, 8229), (3, 4, 6534), (3, 5, 7515), (0, 3, 3749523)] leaves {0: 300, 1: 2, 2: 2, 3: 300, 4: 27, 5: 3} edges 3780862 R 139325 s 18 parts (['window 134'], ['window 123']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+C seed 1 stretches [(0, 1, 8330), (0, 2, 9471), (3, 4, 9286), (0, 3, 3640891)] leaves {0: 27, 1: 2, 2: 300, 3: 300, 4: 300} edges 3668907 R 135795 s 0 parts (['window 123'], ['one end, no branch node']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+C seed 2 stretches [(0, 1, 9882), (0, 2, 9477), (3, 4, 6230), (0, 3, 4405035)] leaves {0: 2, 1: 27, 2: 3, 3: 27, 4: 27} edges 4430710 R 163957 s 2 parts (['window 123'], ['one end, no branch node']) least strands of the cut stretch 19
+right
+  shorter leg asked for: WRONG TREE
+C seed 3 stretches [(0, 1, 8426), (0, 2, 8229), (3, 4, 6535), (0, 3, 3749523)] leaves {0: 300, 1: 2, 2: 2, 3: 300, 4: 27} edges 3773344 R 139637 s 1 parts (['window 123'], ['one end, no branch node']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+D seed 1 stretches [(0, 1, 8330), (0, 2, 9471), (0, 3, 3640891)] leaves {0: 2, 1: 27, 2: 2, 3: 300} edges 3659023 R 135437 s 1 parts (['window 123'], ['one end, no branch node']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+D seed 2 stretches [(0, 1, 9882), (0, 2, 9477), (0, 3, 4405035)] leaves {0: 2, 1: 2, 2: 2, 3: 27} edges 4424427 R 163167 s 19 parts (['window 123'], ['one end, no branch node']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
+D seed 3 stretches [(0, 1, 8426), (0, 2, 8229), (0, 3, 3749523)] leaves {0: 3, 1: 27, 2: 300, 3: 2} edges 3766510 R 138983 s 14 parts (['window 123'], ['one end, no branch node']) least strands of the cut stretch 21
+right
+  shorter leg asked for: WRONG TREE
