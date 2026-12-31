@@ -1,0 +1,6 @@
+n=1000: all within; largest |len_k-k| 40 = 1.26 sqrt n, closed bound 131
+n=5000: all within; largest |len_k-k| 97 = 1.37 sqrt n, closed bound 229
+n=20000: all within; largest |len_k-k| 198 = 1.40 sqrt n, closed bound 393
+n=100000: all within; largest |len_k-k| 444 = 1.40 sqrt n, closed bound 773
+n=1000000: all within; largest |len_k-k| 1410 = 1.41 sqrt n, closed bound 2168
+882 numberings; max ratio to E 0.95 {'imb': 1.5}
