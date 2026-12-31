@@ -1,6 +1,6 @@
 # Sorting strands quickly, and what the weave gains
 
-31 Dec 2026 · [brief](../../notes/briefs/2026-12-31_weave_sorting.md) · builds on [`WEAVE.md`](WEAVE.md) (W§) and [`WEAVE_POWER.md`](WEAVE_POWER.md) · program [`sorting.py`](sorting.py) ([output](sorting.out)) · picture [`sorting_fig.py`](../figs/sorting_fig.py) · one writer, **unrefereed**; the plan of Lemma 12 is the helm's sketch, which stands
+31 Dec 2026 · [brief](../../notes/briefs/2026-12-31_weave_sorting.md) · builds on [`WEAVE.md`](WEAVE.md) (W§) and [`WEAVE_POWER.md`](WEAVE_POWER.md) · program [`sorting.py`](sorting.py) ([output](sorting.out)) · picture [`sorting_fig.py`](../figs/sorting_fig.py) · one writer; [referee A](../../tools/meet/referee/sorting_A.md): Lemmas 12, 13 stand, Theorem 10 stands with words (finding 1); **unrefereed** until a reader B has checked it; the plan of Lemma 12 is the helm's sketch, which stands
 
 ## 0. The results
 
