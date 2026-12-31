@@ -8,7 +8,7 @@
 
 **Lemma S (unrefereed), §3:** *behind the corner and away from the middle, each stage can be carried out exactly, and leaves the next stage a state as good as the one it received.*
 
-For Target A of SCALES (degrees at most Δ, bare paths at most C) there remain **Lemma K** (the corner behind the start) and **the last part**, from places of order N to the middle (§5). Lemma S does not use that bare paths are short.
+The corner behind the start is done in [`CORNER.md`](CORNER.md) (unrefereed), for all trees with degrees at most Δ and at least δn leaves, whatever their bare paths. There remains **the last part**, from places of order N/100 to the middle (§5).
 
 ![a graceful tree of 60 nodes built part by part, and its linear diagram](../../figures/scales.png)
 
@@ -29,7 +29,7 @@ For Target A of SCALES (degrees at most Δ, bare paths at most C) there remain *
 
 ### 0.2 Constants, in the order in which they are chosen
 
-δ, Δ given; γ = 1/10; λ = δ/4 (the waiting leaves' share of the edges). Then η, small against λ. Then ε, small against η and λ; **κ = 10ε**; ω = ε/20. h ≤ 8ε²/λ is the shift of SCALES Proposition 1, so h ≤ ω. Then μ, ν, C: positive constants depending on all these (C grows, μ and ν shrink from line to line). Then powers: c₂ (forgetting, §4.2), c₃ = min(c₂, γ)/4, c₄ = min(c₃, 1/1000)/2. **Last a₀, tiny against c₄**, and ρ = s^(−a₀), P = s^(Ka₀) with K an absolute multiple of Δ. s₀ after everything.
+δ, Δ given; γ = 1/10; λ = δ/8 (the waiting leaves' share of the edges). Then η, small against λ. Then ε, small against η and λ; **κ = 10ε**; ω = ε/20. h ≤ 8ε²/λ is the shift of SCALES Proposition 1, so h ≤ ω. Then μ, ν, C: positive constants depending on all these (C grows, μ and ν shrink from line to line). Then powers: c₂ (forgetting, §4.2), c₃ = min(c₂, γ)/4, c₄ = min(c₃, 1/1000)/2. **Last a₀, tiny against c₄**, and ρ = s^(−a₀), P = s^(Ka₀) with K an absolute multiple of Δ. s₀ after everything.
 
 *Sizes to remember:* used in advance at most s^(1−a₀); kept leaves s^(1−4a₀); choices for one repair s^(1−5a₀); left over by the matching s^(1−c₄).
 
@@ -119,20 +119,20 @@ Both are right up to Ce₁s². Add τ₁·(t−mean) to c at both ends: the *sum
 
 **The order and the sides.** Take the order of SCALES Lemma 2 with its parcels (connected, about √s nodes). *Each parcel tosses a coin* which of its two colours is at the low end. A window of κs nodes has about √s parcels; so in every window the numbers of low and high inner nodes and waiting leaves agree up to s^(4/5), except with probability exp(−s^(1/20)). An edge between two parcels may then join two numbers at the same end; it gets a *short* length.
 
-**Waiting leaves.** In each window choose leaves at random so that they are the share λ of the edges (there are enough: δ/2 = 2λ), and further leaves, about s^(1−4a₀) in a stage, as **kept** leaves. Only leaves whose neighbour is in the same parcel and is not an end node. Every other node, other leaves included, is called an inner node.
+**Waiting leaves.** In each window choose leaves at random so that they are the share λ of the edges (there are enough: the order gives at least a share δ/2−o(1)), and further leaves, about s^(1−4a₀) in a stage, as **kept** leaves. Only leaves whose neighbour is in the same parcel and is not an end node. Every other node, other leaves included, is called an inner node.
 
 **State at the start of stage j** (s = s_j):
 1. all places below s are used, and all numbers of the stages before j;
-2. in advance only elements dedicated to stages before j have been used;
+2. in advance only elements dedicated to stages before j have been used (and at most 4s₀ elements of the start, all ≥ s₀²−1: [`CORNER.md`](CORNER.md));
 3. all edges between placed nodes are used, except those of the kept leaves of stage j−1, which have no numbers yet;
 4. at most s^(3/5) short lengths are used, all ≤ 4s;
-5. **where the kept leaves are:** for each end and each place z ∈ [s, (1+5.1ε)s] there are at least s^(1−5.5a₀) kept leaves of stage j−1 whose parent is at this end, on x, with z−x ∈ F_j (F_j ⊂ [(½+4.1ε)s, (½+7ε)s]).
+5. **where the kept leaves are:** for each end and each place z ∈ [s, (1+5.1ε)s] there are at least s^(1−5.5a₀) kept leaves of stage j−1 whose parent is at this end, on x, with z−x ∈ F_j (F_j ⊂ [(½+4.1ε)s, (½+7ε)s]). In the first stage old open edges do their work, see CORNER §5.
 
 > **Lemma S.** *Let all random choices of §1 and of the parcels be typical, s₀ ≤ s = s_j ≤ N/100. From a state at the start of stage j one gets to a state at the start of stage j+1 by placing the next nodes of the order.*
 
 *Used in advance is at most Cs^(1−a₀)/κ at each scale,* always: only dedicated elements are, and an element is in the range of O(1/κ) stages. **So the error coming in is below e₀, whatever happened before.**
 
-*The counts.* The stage takes n′ nodes, end nodes and kept leaves not counted; let p be the number of its pieces (§4.1), p ≤ s^(1/2+2γ). Inside pieces and at waiting leaves there are n′−p edges. Take n′ so that n′−p = |Z|, the number of free places due; differences up to s^(2/3) are removed by declaring some waiting leaves kept, or the reverse. Are there n′ numbers due? *Count from the very beginning:* the nodes placed up to the end of the stage number (edges with both ends placed)+(components). The edges have used all places below s_{j+1}, those in advance and the short ones. The numbers of stages ≤ j number s_{j+1}+O(s^(2/3)). So numbers and nodes agree up to O(s^(1−a₀)/κ)+(components), and there are at most C√s components. *This is a statement about the total, so these differences do not add up over the stages.* The same holds up to O(s^(4/5)) more at each end separately. Move the surplus at each end: take that many numbers of stage j+1 (in I°s, evenly spread, not dedicated), or give them to it. Then (3) holds.
+*The counts.* The stage takes n′ nodes, end nodes and kept leaves not counted; let p be the number of its pieces (§4.1), p ≤ s^(1/2+2γ). Inside pieces and at waiting leaves there are n′−p edges. Take n′ so that n′−p = |Z|, the number of free places due; differences up to s^(2/3) are removed by declaring some waiting leaves kept, or the reverse. Are there n′ numbers due? *Count from the first stage on, not from stage to stage:* the nodes placed since then, up to the end of this stage, number (edges placed since then)+(components formed since then). These edges have used all places from the first stage's up to s_{j+1}, those in advance and the short ones. The numbers of the stages from the first to j are as many as these places, up to O(s^(2/3)). So numbers and nodes agree up to O(s^(1−a₀)/κ)+(components), and there are at most C√s components. *This is a statement about the total, so these differences do not add up over the stages.* The same holds up to O(s^(4/5)) more at each end separately. Move the surplus at each end: take that many numbers of stage j+1 (in I°s, evenly spread, not dedicated), or give them to it. Then (3) holds.
 
 ## 4. Proof of Lemma S
 
@@ -201,7 +201,7 @@ Kept leaves of this stage are drawn with the tests like the waiting ones: V*(x) 
 | quantity | size at scale s | adds up over stages? |
 |---|---|---|
 | used in advance | ≤ Cs^(1−a₀)/κ | no: only O(1/κ) stages reach a scale |
-| nodes minus numbers due | O(s^(1−a₀)/κ+√s) | no: computed from the beginning (§3) |
+| nodes minus numbers due | O(s^(1−a₀)/κ+√s) | no: counted from the first stage on (§3) |
 | low minus high | O(s^(4/5)) for nodes, O(s^(1−a₀)/κ) for numbers | no: the same |
 | sum of parents and leaves minus sum of places | O(s^(2−a₀)/κ) | no: steered to 0 in each law |
 | error of the law of a stage | s^(−2c₃) | no: absorbed by the next law |
@@ -213,7 +213,7 @@ Kept leaves of this stage are drawn with the tests like the waiting ones: V*(x) 
 
 ## 5. What is still missing for Target A
 
-1. **Lemma K:** from the zigzag start to a state at the start of a stage. The next unit.
+1. *The corner:* done in [`CORNER.md`](CORNER.md), unrefereed. There numbers and places are counted from the corner, not from the end of the line; x+y = z stays true.
 2. **The last part,** from s = N/100 to the middle. The width goes over from growing to constant; short lengths and places in use come near each other; low and high meet. Then the finish of SW, whose conditions (S1)–(S4) and parity are to be checked for the last window. I expect no new idea, but it is not written.
 
 **Larger degrees:** Δ enters through ρ^(Δ+1) in §4.1 and Δ^D in §4.2. Not done.
