@@ -113,7 +113,8 @@ to supply) and four numerical inequalities. [`Last.lean`](Last.lean): `last_choi
 
 **Stage 2, block 4 (§3–5), in part** (31 Dec). Built, no `sorry`: `McD.lean` (McDiarmid for independent choices),
 `Start.lean` (the random start and the chance that elements of different fold pairs are all available), `Lemma4.lean`
-(a test at the start: deviation and mean), `Tree.lean` (cutting the rest into pieces: `S`, its size, one or two edges
+(a test at the start: deviation and mean), `Core.lean` (the core tests as one family; their closeness gives everything
+Lemma 5 needs about them), `Tree.lean` (cutting the rest into pieces: `S`, its size, one or two edges
 down), `Place.lean`, `Exist.lean` (many good numbers for each choice of neighbours; one step of placing `S`; union bound).
 
 Two hypotheses of blocks 2 and 3 could never have been met and are now repaired (both were slips in the Lean
@@ -121,6 +122,6 @@ statements, not in the page): the child normaliser `F_x(g)` was asked to be near
 vanishes; and `lemma5` asked for its facts at every state, not only at states a run reaches (it now takes an
 invariant).
 
-**Left:** the start state and its invariant; the core tests as one family and `Facts` from their closeness; the
+**Left:** the start state and its invariant; the
 follower tests (special, parity, repair) and theirs; Lemma 4 applied to all of them; the greedy walk placing `S`; the
 numeric inequalities for large `n`; and assembling `Good` (corner, cherries, fixed elements, left-overs).
