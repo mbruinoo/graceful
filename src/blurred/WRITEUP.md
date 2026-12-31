@@ -1,5 +1,7 @@
 # Graceful up to blocks of length C: C of order ln n on the line (31 Dec 2026)
 
+**Later the same day:** C constant, in [`CONSTANT.md`](CONSTANT.md) (unrefereed), which contains the theorem below.
+
 **Found.** For every Δ and ε there is K such that every tree on n nodes with at most Δ edges at a node has a one-to-one numbering
 by 0..n−1 in which **every** block of lengths (jC, (j+1)C], C = ⌈K ln n⌉, holds between (1−ε)C and (1+ε)C edges (the last,
 shorter block: its size ± εC). No mod, no long lengths left out, numbers exactly 0..n−1. In particular every block holds between 1 and 2C edges,
