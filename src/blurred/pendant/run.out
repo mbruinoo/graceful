@@ -1,0 +1,45 @@
+240 rows right (w = 27, 243, 2187)
+built seed 1: w=243 N=13516145 T'=13514926 leaves=4 stretches=5 | leaves lost (neighbours in T': number) [(1, 2), (2, 1215), (4, 2)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[2] s=241 R=53396 shares=[56, 42, 40, 56, 49]
+right: every number and length once, alpha, the given tree
+built seed 2: w=243 N=14990486 T'=14988779 leaves=5 stretches=7 | leaves lost (neighbours in T': number) [(1, 1216), (2, 243), (2, 243), (5, 5)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[3] s=147 R=59833 shares=[38, 34, 34, 38, 32, 30, 37]
+right: every number and length once, alpha, the given tree
+built seed 3: w=243 N=13874633 T'=13871958 leaves=6 stretches=9 | leaves lost (neighbours in T': number) [(1, 244), (3, 1), (3, 1215), (3, 1215)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[4] s=150 R=55221 shares=[24, 28, 28, 28, 26, 30, 24, 24, 31]
+right: every number and length once, alpha, the given tree
+built seed 4: w=243 N=13263509 T'=13262283 leaves=3 stretches=4 | leaves lost (neighbours in T': number) [(1, 6), (2, 5), (3, 1215)] odd rows at nodes with [3] neighbours; centre=z (z) pairs=0 batches=[2] s=158 R=52689 shares=[56, 54, 60, 73]
+right: every number and length once, alpha, the given tree
+built seed 5: w=243 N=13012529 T'=13009853 leaves=4 stretches=7 | leaves lost (neighbours in T': number) [(1, 3), (2, 243), (2, 1215), (3, 1215)] odd rows at nodes with [3] neighbours; centre=z (z) pairs=0 batches=[4] s=181 R=51548 shares=[36, 34, 38, 38, 30, 34, 33]
+right: every number and length once, alpha, the given tree
+built seed 6: w=243 N=13728522 T'=13728273 leaves=5 stretches=7 | leaves lost (neighbours in T': number) [(1, 6), (3, 243)] odd rows at nodes with [] neighbours; centre=v (z) pairs=0 batches=[2] s=115 R=54779 shares=[32, 30, 34, 32, 40, 40, 35]
+right: every number and length once, alpha, the given tree
+built seed 7: w=243 N=13431285 T'=13428845 leaves=6 stretches=9 | leaves lost (neighbours in T': number) [(1, 1216), (2, 5), (3, 2), (3, 1215), (4, 2)] odd rows at nodes with [3] neighbours; centre=z (z) pairs=0 batches=[4] s=210 R=53158 shares=[26, 24, 24, 28, 30, 24, 26, 28, 33]
+right: every number and length once, alpha, the given tree
+built seed 8: w=243 N=13893111 T'=13891649 leaves=3 stretches=5 | leaves lost (neighbours in T': number) [(1, 2), (2, 2), (2, 243), (3, 1215)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[3] s=34 R=55772 shares=[44, 58, 42, 52, 47]
+right: every number and length once, alpha, the given tree
+built seed 9: w=243 N=14012072 T'=14011585 leaves=4 stretches=5 | leaves lost (neighbours in T': number) [(1, 244), (3, 243)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[2] s=102 R=55997 shares=[46, 46, 50, 46, 55]
+right: every number and length once, alpha, the given tree
+built seed 10: w=243 N=13535731 T'=13535477 leaves=5 stretches=7 | leaves lost (neighbours in T': number) [(1, 244), (2, 5), (3, 5)] odd rows at nodes with [3] neighbours; centre=z (z) pairs=0 batches=[3] s=188 R=53690 shares=[30, 34, 32, 40, 40, 32, 35]
+right: every number and length once, alpha, the given tree
+built seed 11: w=243 N=14056995 T'=14054071 leaves=5 stretches=8 | leaves lost (neighbours in T': number) [(1, 244), (1, 1216), (2, 5), (3, 1), (3, 243), (3, 1215)] odd rows at nodes with [3, 3] neighbours; centre=z (z) pairs=0 batches=[4] s=83 R=56238 shares=[30, 30, 28, 34, 32, 30, 34, 25]
+right: every number and length once, alpha, the given tree
+built seed 12: w=243 N=12219988 T'=12218526 leaves=3 stretches=3 | leaves lost (neighbours in T': number) [(1, 3), (1, 1216), (3, 243)] odd rows at nodes with [3] neighbours; centre=z (z) pairs=0 batches=[1] s=122 R=48541 shares=[80, 76, 87]
+right: every number and length once, alpha, the given tree
+built seed 13: w=243 N=13368802 T'=13368544 leaves=4 stretches=6 | leaves lost (neighbours in T': number) [(1, 6), (1, 244), (2, 1), (3, 2), (3, 5)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[3] s=192 R=52984 shares=[36, 42, 38, 40, 40, 47]
+right: every number and length once, alpha, the given tree
+built seed 14: w=243 N=13807215 T'=13805988 leaves=5 stretches=7 | leaves lost (neighbours in T': number) [(1, 2), (1, 3), (3, 2), (3, 5), (3, 1215)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[3] s=92 R=55186 shares=[38, 32, 38, 30, 32, 40, 33]
+right: every number and length once, alpha, the given tree
+built seed 15: w=243 N=13849516 T'=13849501 leaves=3 stretches=4 | leaves lost (neighbours in T': number) [(1, 2), (1, 6), (2, 2), (3, 5)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[2] s=101 R=55334 shares=[70, 54, 52, 67]
+right: every number and length once, alpha, the given tree
+built seed 16: w=243 N=13744049 T'=13742820 leaves=4 stretches=5 | leaves lost (neighbours in T': number) [(1, 3), (1, 1216), (3, 5), (3, 5)] odd rows at nodes with [] neighbours; centre=z (z) pairs=0 batches=[2] s=220 R=54417 shares=[48, 46, 52, 46, 51]
+right: every number and length once, alpha, the given tree
+     20 mixed against z z - False
+     20 mixed against z z - True
+      2 mixed against z z pairs False
+      1 mixed against z z pairs True
+      3 v against mixed z - False
+      7 v against mixed z - True
+     13 z v - False
+     24 z v - True
+     80 z z - False
+    117 z z - True
+      5 z z pairs False
+      8 z z pairs True
