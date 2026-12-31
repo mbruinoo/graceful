@@ -199,6 +199,12 @@ branch" means degree 3 or more. "Not on v" means neither v itself nor joined to 
 leaf neighbours; for degree 2 or more nothing is excepted.
 **Not covered:** anything about labels. That each step has a ready line is an **Observation** and is not in Lean.
 
+### `SmallPower/`: every tree, error below every power of n (in progress)
+
+Theorem 1 of [`small_power_B_31dec.md`](../notes/proofs/small_power_B_31dec.md) is **stated, not proved** in Lean. Stage 1
+(counting, the choice lemma, cutting with identity (1), the determinant step) compiles with no `sorry`:
+[`SmallPower/PLAN.md`](SmallPower/PLAN.md). `lake build SmallPower`.
+
 ### `GTCStatement.lean`
 
 `GTCStatement.lean` states what a graceful labelling of a graph is and the Graceful Tree Conjecture itself as a

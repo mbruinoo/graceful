@@ -98,7 +98,29 @@ spread evenly, with `before y` a piecewise linear function, and never use genera
 
 a, b, b', c1, c2, d. Then stage 2 as listed.
 
+## Stage 1: done (31 Dec 2026)
+
+`lake build SmallPower`: no `sorry`; `#print axioms` ([`Axioms.lean`](Axioms.lean)) shows only `propext`, `Classical.choice`,
+`Quot.sound`. Theorem 1 itself is **stated, not proved** ([`Statement.lean`](Statement.lean)).
+
+| # | Theorem | File |
+|---|---|---|
+| a | `count_sorted` | [`Count.lean`](Count.lean) |
+| b, b' | `choice`, `prefix_choice` (error `2(m+1)²b` on every beginning of `2^m` cells) | [`Choice.lean`](Choice.lean) |
+| c1 | `Rooted.cut1` | [`Cut.lean`](Cut.lean) |
+| c2 | `exists_arrangement` (every tree with `n ≤ k^D`, `k ≥ 2`: layers `< D`, sets `≤ 2k+1`, conditions 1 to 3) | [`Arrange.lean`](Arrange.lean), [`Tree.lean`](Tree.lean) |
+| d | `regular` (all but `d + (#P/L)·d·log(#P·B²)` vectors) | [`Regular.lean`](Regular.lean) |
+
+**What differs from the page** (none of it an error in the page):
+* Lemma 1: the part is not re-rooted at a node of `Q` and its highest node is not marked. The bound `2k+1` is the same.
+* Determinant step: the basis is of the ℤ-span of the vectors themselves. When the dimension drops the determinant is
+  unchanged, so no `q²` and no basis of all whole-number points in the span.
+
+**The structure as built** differs from the sketch above: `Arrangement` carries `kept`, `near`, `proper`; conditions 1
+to 3 are the separate `Arrangement.Good`; layers are bounded by `ht w < D` for `w ≠ top`.
+
 ## Where the page needs a word for Lean
 
-No wrong step found in sections 1 to 7 so far. To be made explicit: drafts are over finitely many cells (fresh reader,
-repair 1); (5) between cell borders (repair 2); `R+1 ≤ 2R` in (0) (repair 4).
+No wrong step found in sections 1 to 4 (as far as formalised) nor in reading 5 to 7. To be made explicit in stage 2:
+drafts are over finitely many cells (fresh reader, repair 1); (5) between cell borders (repair 2); `R+1 ≤ 2R` in (0)
+(repair 4).
