@@ -1,0 +1,36 @@
+rows right: {'odd': 276, 'even': 1386, 'pair': 49, 'exchange, two more': 4, 'theta': 8}
+Lemma 3: 100000 random cases right; {'alpha': 2996, 'beta': 20778, 'i': 3920, 'ii': 6362, 'last': 13014, 'pair': 8828, 'z': 17483}
+pair | Lemma 3: pair | centre a z2 g | rows [('p2', 'p1'), ('y',), ('x',)] | lost {'g': [300], 'x': [400], 'y': [7]}
+  w=243 N=14580723 without lost leaves 14580016; height 1003, R=58993, s=129, longest arc 3470, shares [22, 32, 30, 24, 28, 26, 28, 32, 21], 32 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+alpha | Lemma 3: alpha | centre a z2 d | rows [('v',), ('y',)] | lost {'d': [3], 'y': [250]}
+  w=243 N=14580586 without lost leaves 14580333; height 568, R=59430, s=45, longest arc 1626, shares [32, 48, 48, 34, 40, 41], 20 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+beta | Lemma 3: beta | centre v z2 d | rows [('y',)] | lost {'d': [500], 'y': [9]}
+  w=243 N=14580843 without lost leaves 14580334; height 518, R=59480, s=46, longest arc 1250, shares [32, 48, 48, 34, 40, 41], 20 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+last | Lemma 3: last | centre c z2 d | rows [('x',), ('y',)] | lost {'d': [2], 'x': [1], 'y': [31]}
+  w=243 N=14580265 without lost leaves 14580231; height 821, R=59176, s=116, longest arc 2476, shares [38, 58, 56, 42, 49], 16 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+odd5 | Lemma 3: nothing to do | centre a z2 e | rows [('y',)] | lost {'y': [1000]}
+  w=243 N=14581230 without lost leaves 14580230; height 1332, R=58665, s=237, longest arc 4392, shares [40, 56, 56, 42, 49], 16 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+P2 | Lemma 3: nothing to do | centre a z2 d | rows [('u',), ('v',)] | lost {'a': [5], 'd': [700], 'u': [1], 'v': [600]}
+  w=243 N=14581512 without lost leaves 14580206; height 1258, R=58738, s=225, longest arc 4254, shares [50, 46, 54, 48, 45], 16 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+cluster | Lemma 3: nothing to do | centre a z2 d | rows [('y',), ('v',), ('x',)] | lost {'d': [5, 0, 1, 1, 40, 2], 'x': [3, 0, 50, 1, 1, 2, 0, 0, 300, 4, 1, 6], 'y': [2]}
+  w=243 N=14580769 without lost leaves 14580350; height 622, R=59372, s=53, longest arc 1714, shares [32, 48, 48, 34, 42, 39], 20 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+cluster2 | Lemma 3: nothing to do | centre a z2 d | rows [('v',), ('u',), ('x',)] | lost {'a': [5, 0, 30, 1], 'd': [70, 1, 1, 0, 8], 'u': [4], 'v': [60], 'x': [2, 0, 9]}
+  w=243 N=14580661 without lost leaves 14580470; height 869, R=59126, s=114, longest arc 2406, shares [42, 40, 34, 52, 32, 43], 20 exchange rows
+  right: alpha-labelling, and it is the wanted tree
+8 of 8 trees right
+controls, both must be refused:
+one edge moved | Lemma 3: beta | centre v z2 d | rows [('y',)] | lost {'d': [5], 'y': [3]}
+  w=243 N=14580238 without lost leaves 14580230; height 1264, R=58732, s=237, longest arc 3798, shares [38, 58, 56, 42, 49], 16 exchange rows
+  WRONG BAD length
+
+one lost leaf counted at the wrong node | Lemma 3: beta | centre v z2 d | rows [('y',)] | lost {'d': [5], 'y': [3]}
+  w=243 N=14580238 without lost leaves 14580230; height 1264, R=58732, s=237, longest arc 3798, shares [38, 58, 56, 42, 49], 16 exchange rows
+  WRONG TREE
+  refused
