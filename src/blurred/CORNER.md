@@ -77,7 +77,7 @@ So Lemma S can be used from j₀ on, and Proposition 2 is proved. ∎
 
 * *Lemma K of SCALES* asked for a law with positive leaf shares at every number and place near a sharp corner. It is not needed, and it is neither proved nor refuted. *The linear program in SCALES §4 is not used any more.*
 * *A bare zigzag is rigid* (SCALES §3) stays true. It is no obstacle: the path only has to have branch nodes, and it may be chosen anywhere in the tree.
-* *The last part,* from places of order N/200 to the middle: [`MIDDLE.md`](MIDDLE.md), unrefereed. For it a node q and its neighbours are kept back from the beginning: they are left out of P, B and the order (at most Δ+1 nodes; Lemma 5 is applied to the rest, and slots next to them are not used).
+* *The last part,* from places of order N/200 to the middle: [`MIDDLE.md`](MIDDLE.md), unrefereed. For it a node q and its neighbours are kept back from the beginning: they are left out of P, B and the order. **What remains is a forest, not a tree.** It has at most Δ² components (q and its neighbours are at most Δ+1 nodes) and at least δn−Δ leaves; so one component has at least (δn−Δ)/Δ² leaves, and a leaf share of at least δ/(2Δ²). Lemma 5 is applied to this component, with δ/(2Δ²) for δ; its branch nodes and their neighbours are not among the nodes kept back. The order of §4 is made for the whole forest: Lemma 2 of SCALES cuts and halves in the same way, with at most Δ² components more.
 * *Trees with few leaves* (paths with o(n) leaves) are not reached: the stages need leaves.
 
 ## 7. For the referee

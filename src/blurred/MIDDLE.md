@@ -17,7 +17,7 @@ It rests on CORNER (the start), STAGE (Lemma S, up to places of order N/200) and
 
 *A real graceful tree with 40 nodes. Blue: the longest lengths, used in earlier stages. Green: the last stage. Orange: a few leaves in the interior, matched last. (Random search; the labelling is re-checked. It illustrates the order, not the proportions.)*
 
-**Words.** *Reserve*: the sets A_R (waiting leaves), Y_R (numbers), D_R (lengths) kept back for SW. *Loose*: a much smaller second set of waiting leaves and numbers, for left-over long lengths only. *Last node q*: a node of even degree that is placed at the very end, to get the parity right. Others as in STAGE.
+**Words.** *Reserve*: the sets A_R (waiting leaves), Y_R (numbers), D_R (lengths) kept back for SW. *Loose*: much smaller second sets A₁, Y₁, D₁ of waiting leaves, numbers and lengths, about equally large; they serve left-over long lengths and are then covered by the reserve. *Last node q*: a node of even degree, the last node placed that is not a leaf; it sets the parity right. Others as in STAGE.
 
 ## 1. The plan, and the constants
 
@@ -53,52 +53,83 @@ s₊ = (1+κ)s, w = εs₊: a constant share of N. Let N* = [q₀, N−q₀] wit
 
 ## 3. What is kept back
 
-*At the very beginning* (with the coins of STAGE):
-* Y_R: each number x ∈ N* with probability τg(x)/n*, g(x) = number of y ≠ x in N* with |x−y| ≤ n*/2; D_R: each length ℓ ≤ n*/2 with probability τ·2(n*−ℓ)/n*. *These are the probabilities of SW Theorem 2 for the interval N*.*
-* Y₁ (loose): each other number whose stage is j or later, with probability τ₁. (Numbers of earlier stages are not touched.)
+*(Second version of §§3–5, after referee M2, [report](../../tools/meet/referee/middle_A2.md): the count now uses three loose sets, and q gets its number before the reserve is used for anything else.)* Besides §1: c ≤ min(a₀, c₄)/(1000(Δ+1)).
 
-These elements are left out of X and Z; they are not dedicated to any stage. (They are at most 2τn, and with elements used in advance among them we lose Cn^(1−4a₀).) The numbers of elements |Y_R| and |D_R| have the same mean, as Σg(x) = Σ2(n*−ℓ).
+*At the very beginning,* by independent coins thrown together with those of STAGE:
+* **reserve:** Y_R: each number x ∈ N* with probability τg(x)/n*, g(x) = number of y ≠ x in N* with |x−y| ≤ n*/2; D_R: each length ℓ ≤ n*/2 with probability τ·2(n*−ℓ)/n*. *These are the probabilities of SW Theorem 2 for the interval N*.* Both sets have the same mean, as Σg(x) = Σ2(n*−ℓ).
+* **loose:** Y₁: each number whose stage is j or later and which is not in Y_R, with probability τ₁; D₁: each length ℓ ≤ 0.9n* not in D_R, with the probability (about τ₁ times a constant ≤ 2) that gives D₁ the same mean as Y₁. *No long length is loose.*
 
-*In the tree.* **The last node q.** If all nodes that are not leaves have odd degree, nothing is needed. Otherwise fix a node q of even degree (so it is not a leaf) **at the beginning of the whole construction**, and keep q and its neighbours back: they are taken out of the order of CORNER §4 (at most Δ+1 nodes, so nothing changes there: at most Δ² more parts and open edges; Lemma 5 is applied to the rest) and come in the last stage.
-*Waiting leaves:* leaves chosen at random such that they are the share λ of the edges of this stage; the neighbour must not be an end node, nor q. *After* the inner nodes are placed, a waiting leaf whose parent is on x throws a coin: it goes into A_R with probability p_R(x) = τg(x)/(n*·r′c(x)) if x ∈ N*, and else into the loose set A₁ with probability τ₁; r′c(x) is the expected number of waiting leaves on x, r′ = (number of waiting leaves)/m. So "p₀" in Lemma 8 is r′c·P(leaf is not in the main part) ≤ 2τ. All other waiting leaves are **main** leaves.
+These elements are not dedicated to any stage and take no part in the counts of the earlier stages. Earlier stages may have used some of them in advance or as short lengths, in all at most Cn^(1−4a₀).
 
-*The counts.* X = free numbers without Y_R, Y₁ and those of end nodes; Z = free lengths without D_R and those of edges at end nodes. |X| = m+n_L and |Z| = M+n_L are made exact by putting at most n^(1−a₀/2) elements aside as left-overs. (Nodes and numbers, edges and lengths agree in total, up to the components; there are C√n of these, and the n^(1/2+2γ) pieces.)
+*In the tree.* **The last node q.** If all nodes that are not leaves have odd degree, there is none. Otherwise q is a node of even degree (so not a leaf), fixed **at the beginning of the whole construction**; q and its neighbours are kept out of all earlier stages (CORNER §6) and come in the last stage.
+
+*Waiting leaves:* n_W leaves chosen at random so that they are the share λ of the edges of this stage; the neighbour must not be an end node, nor q. Let m be the number of inner nodes in pieces (§4), M the number of edges inside pieces, r′ = n_W/m. *After* the inner nodes are placed, each waiting leaf throws its coins; let its parent be on x:
+* if x ∈ N*, it goes into **A_R** with probability p_R(x) = τg(x)/(n*·r′c(x)); put p_R(x) = 0 for x ∉ N*;
+* if it did not go into A_R, wherever x is, it goes into **A₁** (loose) with probability θ;
+* otherwise it is a **main** leaf.
+
+As r′c(x) leaves are expected on x, the expected number of main leaves on x is
+
+> v(x) = (1−θ)(r′c(x)−τg(x)/n*)  (g = 0 outside N*).  (1)
+
+**The counts, and θ.** All this is settled after the end nodes have their numbers (§4) and before anything else is placed. Let F and G be the numbers of free numbers and free lengths at that time, k₁ ≤ Cn^(1−4a₀) the number of kept leaves of stage j−1 that still wait, k = deg q. Each node without a number is an inner node of a piece, a waiting leaf, one of the k₁, or q. The lengths not used are as many as the edges that have none (N lengths, N edges). So
+
+> F = m+n_W+k₁+[q exists], G = M+n_W+k₁+(edges between pieces and end nodes)+(k if q exists).  (2)
+
+Let X, Z be the free numbers and lengths outside the reserve and the loose sets. By (2)
+
+> |X|−m = n_W−|Y_R|−|Y₁|+O(n^(1−4a₀)), |Z|−M = n_W−|D_R|−|D₁|+O(n^(1−4a₀)).
+
+|Y_R| and |D_R| have equal means, |Y₁| and |D₁| too; so the two left sides differ by at most n^(1−3a₀). Move that many elements of the larger side, numbers or lengths ≤ 0.9n*, evenly spread, from X to Y₁ or from Z to D₁. Then |X| = m+n_L and |Z| = M+n_L **exactly, with one number n_L.** *Now choose θ so that Σ_x v(x) = n_L,* that is
+
+> (1−θ)(n_W−Σ_xτg(x)/n*) = n_L.
+
+As Σ_xτg(x)/n* is the mean of |Y_R|, this gives θ(n_W−O(τn)) = |Y₁|+O(n^(1−3a₀)): so θ lies between τ₁/C and Cτ₁, and is a probability. *The loose leaves are as many as the loose numbers, up to n^(1−3a₀), by the choice of θ.* *Checked* with coins as written ([`middle_count.py`](middle_count.py), [output](middle_count.out)): for n = 10⁶ and 4·10⁶ between 82 and 364 elements must be moved, about √n; three loose sets of equal size to 4 %.
+
+(1) is the parent sum of Lemma 8: with p₀(x) = (1−θ)τg(x)/n* it reads v = ((n_L+Σp₀)/m)c−p₀, and p₀ is given beforehand and at most 2τ. So **Lemma 8 applies to X, Z, m, M, n_L, p₀** and gives c, i, J_I, J_L with Σ_yJ_L(x→y) = v(x).
 
 ## 4. Placing the inner nodes
 
-End nodes as in STAGE 4.1 (now L = n^(1/2−γ), the parcel is the whole rest of the tree): at most n^(1/2+2γ), with the neighbours of q among them, but not q. Each gets a number y ∈ [N/4, 3N/4], free, such that its lengths to neighbours already placed are free and different. They are at most 3N/4, so below N−s. Each step has cn choices, and all steps before spoil o(n).
+*End nodes,* as in STAGE 4.1 (now L = n^(1/2−γ), the parcel is the whole rest of the tree): at most n^(1/2+2γ), with all nodes next to a placed node and the neighbours of q among them, but not q. Each gets a number y ∈ [N/4, 3N/4], free and outside reserve and loose sets, such that its lengths to neighbours already placed are free, outside D_R and D₁, and different. They are at most 3N/4, so below N−s. Each step has at least νn choices, and all steps before spoil o(n). Then §3 fixes X, Z, θ and Lemma 8 the law.
 
-The pieces as in STAGE 4.2 with Lemma 8, and these differences:
-* Edges to end nodes use lengths *that are due*: factor ι(|y−g|) as in AA. The normalisers with (g), (g, g′) are side tests; at the start they are between ν and C, because for g ∈ [N/4, 3N/4] a positive share of the partners y of any x has |y−g| in Z. By "near nodes are few" nothing more is needed.
-* The walk is on all numbers, not from end to end. Lemma 4 holds with the same proof: two steps lead from x to every free x′ with |x−x′| ≤ ωs, also across N/2, so a constant number of double steps reaches everything. (Its constants depend on ε, like all others.)
-* Core tests are now Σcι/m, the row sums and the lengths. Side tests: those of STAGE, and the tests (R), (K) of §5, all with V(x) = waiting leaves on x (expected part included), as in AA 4.3. They have at most 90 factors.
+*The pieces* as in STAGE 4.2 with this law, and these differences:
+* Edges to end nodes use lengths *that are due*, in Z: factor ι(|y−g|) as in AA. The normalisers with (g), (g, g′) are side tests; at the start they are between ν and C, because for g ∈ [N/4, 3N/4] a positive share of the partners y of any x has |y−g| ∈ Z. By "near nodes are few" nothing more is needed. These edges, at most n^(1/2+2γ), are not counted in M. They take lengths of Z beyond M, so as many main leaves more are left over in step 5.1; that is far below n^(1−c₄).
+* The walk is on all numbers, not from end to end. STAGE Lemma 4 holds with the same proof: two steps lead from x to every free x′ with |x−x′| ≤ ωs, also across N/2, so a constant number of double steps reaches everything. (Its constants depend on ε, like all others.)
+* Core tests are Σcι/m, the row sums and the lengths. For the main part, with V(x) = waiting leaves on x (expected part included, as in AA 4.3), the tests (S1) are
 
-Result: all pieces are placed; (S1) for the main part is 1±n^(−c₃); all side tests stay within n^(−c₃) of their value at the start. Then the coins of the waiting leaves are thrown; by McDiarmid all tests stay as they are up to n^(−1/4).
+> slot on x: Σ_yJ_L(x→y)/v(x)·ι(y)ι(ℓ); number y: Σ_xJ_L(x→y)/((1−c(y))r′c(x))·V(x)ι(ℓ); length ℓ: ΣJ_L(x→y)/((1−i(ℓ))r′c(x))·V(x)ι(y),
+
+ ℓ = |x−y|. They are 1 at the start, as V = r′c there. Side tests: those of STAGE, and (R), (R0), (K) of §5, with V in the same way; at most 90 factors.
+
+*Result.* All pieces are placed; the (S1) tests are 1±n^(−c₃), all side tests within n^(−c₃) of their value at the start. **Then the waiting leaves throw their coins.** A leaf on x is main with probability (1−θ)(1−p_R(x)) = v(x)/(r′c(x)). So with V_m(x) = main leaves on x, the sums Σ_xJ_L/((1−c(y))v(x))·V_m(x)ι(ℓ) have the values of the tests above as means; the same for lengths, and for (R), (R0), (K). By McDiarmid all are right up to n^(−1/4). (v ≥ μ/2, at most Δ leaves at a number.)
 
 ## 5. Matching, left-overs, finish
 
-**1. The main part.** Theorem EGJ as in STAGE 4.3: the main leaves are matched to X and Z, up to at most n^(1−c₄) slots, numbers and lengths. With those put aside in §3: at most 2n^(1−c₄), if c₄ ≤ a₀/2. (Otherwise read min(c₄, a₀/2) for c₄.)
+**1. The main part.** The triples (main slot on x, y ∈ X, ℓ = |x−y| ∈ Z) with J_L > 0, all free, get the weight J_L(x→y)/(v(x)(1−c(y))(1−i(ℓ))), between μ/n and C/n. At the end ι(y) = 1/(1−c(y)), ι(ℓ) = 1/(1−i(ℓ)) up to a power of n; so by §4 all sums of weights are 1±Cn^(−c₃). Theorem EGJ as in STAGE 4.3: all is matched up to at most n^(1−c₄) slots, numbers and lengths of X, Z.
 
-**2. Long lengths left over,** ℓ > 0.9n*, place z ∈ [s, 0.12N]: take a loose leaf from A₁ with parent on x and a loose number y ∈ Y₁ with |x−y| = ℓ. *Test (K):* for each such ℓ the number of these pairs is at least ντ₁²n = νn^(1−60c). (At the start: a count of pairs of free numbers at distance ℓ, with c(x) ≥ μ. By Lemma 6 each place has a positive share of core pairs.) As 60c < c₄, there is always a choice.
+**2. The last node q** comes next, **while the reserve is untouched.** Its neighbours are on g₁, …, g_k ∈ [N/4, 3N/4], k = deg q ≤ Δ. Give it a number y ∈ Y_R ∩ [3N/8, 5N/8] of a parity chosen below, with all |y−g_i| ∈ D_R. The lengths are at most 3N/8 < n*/2, and different unless 2y = g_i+g_i′. *Choices:* by the coins of the beginning at least ντ^(Δ+1)n ≥ n^(1−a₀) for each parity and all possible g_i; earlier stages have used at most Cn^(1−4a₀) elements. So there is one.
 
-**3. Everything else left over,** and all loose leaves and numbers that were not used, and the kept leaves of stage j−1 that still wait: at most Cn^(1−30c) elements. Cover each by two elements of the reserve:
-* a slot on x: y ∈ Y_R with |x−y| ∈ D_R; a number y: a leaf of A_R on x with |x−y| ∈ D_R; a length ℓ ≤ 0.9n*: a leaf of A_R on x and x±ℓ ∈ Y_R.
+*The parity.* When everything is placed except the leaves that SW will match, let A be their slots, Y and D the free numbers and lengths. The numbers 0, …, N and the lengths 1, …, N have the same sum, so as in AA 4.8
 
-*Test (R0):* at least ντ²n choices each. (Each x ∈ [0, N] has at least n*/4 numbers of N* within n*/2: x may lie outside N*, but by at most q₀.) The steps before spoil at most Cn^(1−30c), which is less.
+> ΣA+ΣY+ΣD ≡ Σ(1+deg v)·(number of v) over all nodes v placed by then  (mod 2).  (3)
 
-**4. The last node.** If there is a q: its neighbours are on g₁, …, g_k ∈ [N/4, 3N/4], k = deg q. Give it a number y ∈ Y_R ∩ [3N/8, 5N/8] *of a parity that we choose* with all |y−g_i| ∈ D_R. The lengths are at most 3N/8 < n*/2, and different unless 2y = g_i+g_i′. Choices: at least ντ^(Δ+1)n for each parity (typical, for all g_i).
+After q only leaves are placed, and a leaf has weight 2. **So the parity of (3) is known now.** It is even if all other degrees are odd or 1; if there is a q, its own weight 1+k is odd, and we choose the parity of y so that (3) is even.
 
-**5. The rest.** Every node without a number is now a leaf of A_R with its parent placed; every edge without a length is its edge. So **the numbers of slots A, free numbers Y ⊂ Y_R and free lengths D ⊂ D_R are equal.** *Parity.* The numbers 0, …, N and the lengths 1, …, N have the same sum, so as in AA 4.8
+**3. Long lengths left over,** ℓ > 0.9n*, at most n^(1−c₄): take a loose leaf with parent on x and a loose number y ∈ Y₁ with |x−y| = ℓ. *Test (K):* for each such ℓ there are at least ντ₁²n = νn^(1−60c) such pairs. (At the start a count of pairs of free numbers at distance ℓ with a loose y; by Lemma 6 each place has a positive share of core pairs. A leaf becomes loose with probability θ(1−p_R) ≥ τ₁/C.) As 60c < c₄/2, there is always a choice.
 
-> ΣA+ΣY+ΣD ≡ Σ(1+deg v)·(number of v) over all placed nodes v  (mod 2).
+**4. Everything else that is left:** slots, numbers and lengths ≤ 0.9n* left over in step 1; all loose leaves, numbers and lengths not used in step 3; the k₁ kept leaves of stage j−1. Together at most Cn^(1−30c). Cover each by two elements of the reserve:
+* a slot on x: y ∈ Y_R with |x−y| ∈ D_R;
+* a number y: a leaf of A_R on x with |x−y| ∈ D_R;
+* a length ℓ ≤ 0.9n*: a leaf of A_R on x with x+ℓ or x−ℓ in Y_R.
 
-If all inner degrees are odd this is even (deg 1 included). Otherwise the parity of q's number has weight 1+deg q, which is odd; we chose it so that the sum is even. (Numbers and lengths here are the true ones, 0 to N, with the old nodes included.) Moving N* to [0, n*−1] changes ΣA+ΣY by 2q₀|A|: still even.
+*Test (R0):* at least ντ²n choices each. (A number outside N* is within q₀ of it, so each x ∈ [0, N] has at least n*/4 numbers of N* within n*/2.) The steps before spoil at most Cn^(1−30c), which is less.
 
-**6. SW Theorem 1** applies to A, Y, D on N*, with P_F, and with H all triples present and the weights of SW Theorem 2, w = n*²/(τ²g(a)g(y)G(ℓ)), G(ℓ) = 2(n*−ℓ). Its conditions are the tests (R):
+**5. The rest.** Every node without a number is now a leaf of A_R whose parent is placed, and every edge without a length is the edge of such a leaf. There are N+1 numbers and nodes, N lengths and edges. So **|A| = |Y| = |D|**, with Y ⊂ Y_R, D ⊂ D_R; and ΣA+ΣY+ΣD is even by step 2. Moving N* to [0, n*−1] changes ΣA+ΣY by 2q₀|A|: still even.
 
-* *(S1).* For a slot a: a sum over Y_R and D_R only, equal to 1±n^(−1/3) by the coins of the beginning (SW §6). For a number y: Σ_x (leaves of A_R on x)·w·1[|x−y| ∈ D_R]. Its value at the start is Σ_x r′c(x)p_R(x)w·1[…] = Σ_x(τg(x)/n*)·w·1[…], *the same sum as in SW §6*, so 1±n^(−1/3). For a length in the same way. The placing changes it by n^(−c₃), elements used in advance by n^(−a₀)/τ², and steps 2–4 by at most n^(−30c)·C/τ² ≤ n^(−29c). All this is below P_F^(−10) = n^(−10c).
-* *(S2), (S3), (S4).* SW §6 gives for each count a constant share of parameters for which all candidates are *in range*. Here a slot value x in range carries V(x)p_R(x) in place of the probability τg(x)/n*. So at the start each count is at least (τ/3)^82·(constant)·n, or n²: at least 2n/P_F, 2n²/P_F. It is a side test (V ≤ Δ, up to 82 factors). Steps 2–4 cost at most n^(1−29c), n^(2−29c).
-* At most Δ ≤ P_F leaves are at one number; 1/(P_Fn*) ≤ w ≤ P_F/n*.
+**6. SW Theorem 1** applies to A, Y, D on N*, with P_F, H all triples present, and the weights of SW Theorem 2, w = n*²/(τ²g(a)g(y)G(ℓ)), G(ℓ) = 2(n*−ℓ). They depend on values only, and 1/(P_Fn*) ≤ w ≤ P_F/n*. At most Δ ≤ P_F leaves are at one number. The conditions are the tests (R):
+
+* *(S1).* For a slot a: a sum over Y_R and D_R, equal to 1±n^(−1/3) by the coins of the beginning (SW §6). For a number y: Σ_x(leaves of A_R on x)·w·1[|x−y| ∈ D_R]. Its value at the start is Σ_xr′c(x)p_R(x)·w·1[…] = Σ_x(τg(x)/n*)·w·1[…], *the same sum as in SW §6*, so 1±n^(−1/3). For a length in the same way. The placing changes it by n^(−c₃), elements used by earlier stages by n^(−4a₀)·C/τ², q by O(P_F/n), and steps 3, 4 by at most n^(−30c)·C/τ² ≤ n^(−29c). All this is below P_F^(−10) = n^(−10c).
+* *(S2), (S3), (S4).* SW §6 gives for each count a constant share of parameters for which all candidates are *in range*. A slot value x is present here if at least one leaf on x is in A_R: with probability at least V(x)p_R(x)/Δ, in place of τg(x)/n*. So at the start each count is at least (τ/(3Δ))^82·(constant)·n, or n²: at least 2n/P_F, 2n²/P_F. It is a side test. Steps 2–4 cost at most n^(1−29c), n^(2−29c).
 
 **So A can be matched to Y with lengths exactly D.** All numbers 0, …, N and all lengths 1, …, N are used once. *With CORNER and STAGE this proves Theorem A⁺.* ∎
 
@@ -117,11 +148,13 @@ If all inner degrees are odd this is even (deg 1 included). Otherwise the parity
 ## 7. For the referee: what to attack
 
 1. **Lemma 6, the junction:** that repairing only the block is enough, and the order λ, η, ε. The upper end of the block has no outer zone; is every number there in the core of the constant band?
-2. **Step 6, (S1):** that the leaves of A_R may be thinned after the placing, so that the sums are those of SW Theorem 2. (The *sets* are not independent here; only the tests are used, and SW Theorem 1 asks for nothing else.)
-3. **The black box:** SW Theorem 1 with a c smaller than 10^(−6) (AA §5 says why this is allowed).
-4. **q:** that keeping it back from the beginning disturbs nothing in CORNER and STAGE.
-5. **Counts in §3 and §5.5:** open edges, kept leaves of stage j−1, components.
-6. Is Lemma S used O(log n) times with one set of coins? (STAGE 4.5.)
+2. **The counts in §3:** (2), and θ as the one free quantity that makes them exact.
+3. **Step 5.6, (S1):** the leaves of A_R are thinned after the placing, so that the sums are those of SW Theorem 2. (The *sets* are not independent here; only the tests are used, and SW Theorem 1 asks for nothing else.)
+4. **The order of the steps in §5:** q before any use of the reserve; its parity is known then.
+5. **The black box:** SW Theorem 1 with a c smaller than 10^(−6) (AA §5 says why this is allowed).
+6. Lemma S is used O(log n) times with one set of coins (STAGE 4.5).
+
+*Answered (M2):* every node and every edge is placed by exactly one step, table in the report.
 
 *STAGE and CORNER now say* that the reserve, the loose numbers and q with its neighbours are kept back from the beginning.
 

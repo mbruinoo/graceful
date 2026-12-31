@@ -216,7 +216,7 @@ Kept leaves of this stage are drawn with the tests like the waiting ones: V*(x) 
 1. *The corner:* done in [`CORNER.md`](CORNER.md), unrefereed. There numbers and places are counted from the corner, not from the end of the line; x+y = z stays true.
 2. *The last part,* from s of order N/200 to the middle: [`MIDDLE.md`](MIDDLE.md), unrefereed.
 
-*Kept back for MIDDLE:* three thin random sets of numbers and lengths, taken out before the coins for dedicated elements are thrown, and one node q with its neighbours. The stages do not see them.
+*Kept back for MIDDLE:* thin random sets of numbers and lengths (the reserve and the loose sets), and one node q with its neighbours. *Why the stages are not disturbed.* Numbers due before the last stage are not kept back at all. Numbers and places that a stage uses in advance may be. These sets are larger than the thin sets O_j, F_j, …, so it is not enough that "few elements are missing". But their coins are independent of all other coins of §1. So they take from each count of §1 only the share that their probabilities say, at most half, up to s^(−1/3) (Chernoff); *Typical* is asked with these coins included. Keeping back q and its neighbours adds at most Δ² components and open edges.
 
 **Larger degrees:** Δ enters through ρ^(Δ+1) in §4.1 and Δ^D in §4.2. Not done.
 
