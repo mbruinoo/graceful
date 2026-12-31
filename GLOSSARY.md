@@ -1729,3 +1729,9 @@ The most different edge lengths any numbering 0, …, n−1 of a tree can have (
 A node that has two leaves, together with those two leaves (a usual word in the literature on trees). When the node has number a, its leaves can take any two numbers that add up to a: the edges then have those same two lengths. In the picture node 9 has the leaves 2 and 7, with lengths 7 and 2.
 
 ![a graceful tree on 15 nodes in which node 9 has the leaves 2 and 7](figures/exact.png)
+
+## Tripled block
+
+A pattern of small stars that supplies the longest lengths exactly. The block has two stars of 12 leaves (red, blue) and one single edge (orange). Three copies of it, with all numbers multiplied by 3 and shifted a little, fill exactly the places the block left; then nine copies, and so on.
+
+![a tree of 61 nodes with the block in colour, its linear diagram, and the tripling](figures/no_stars.png)
