@@ -1802,8 +1802,8 @@ A way to place the longest edges of a tree with few leaves: rows of 1, 2, 3, …
 
 ![the fan and a graceful tree of 28 nodes that contains its first two paths](figures/path_fan.png)
 
-## Stretch
+## Rows (a tree built in rows)
 
-A bare path between two nodes that are leaves or branch nodes. A spider with three legs has three stretches. In the picture, each colour is one stretch.
+The numbers are put in rows, by turns from the lower and the upper end, and every edge joins neighbouring rows. So a bare path is as long as the number of rows it passes. A [stretch](#stretch) here is a bare path between two nodes that are leaves or branch nodes. A spider with three legs has three stretches. In the picture, each colour is one stretch.
 
 ![a tree of 46 nodes with three stretches, built in rows, and its linear diagram](figures/weave.png)
