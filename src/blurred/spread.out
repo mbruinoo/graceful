@@ -1,0 +1,8 @@
+balanced binary, equal: L=8, 13 stretches, w=729, R=1.9e+07: strands 54 to 59, never below 54; 24 exchange rows; shortest stretch / (sqrt(n) ln n) = 386
+balanced binary, equal: L=16, 29 stretches, w=2187, R=5.7e+07: strands 74 to 79, never below 72; 56 exchange rows; shortest stretch / (sqrt(n) ln n) = 476
+balanced binary, equal: L=32, 61 stretches, w=2187, R=1.2e+08: strands 34 to 39, never below 32; 124 exchange rows; shortest stretch / (sqrt(n) ln n) = 319
+balanced binary, equal: L=64, 125 stretches, w=6561, R=3.2e+08: strands 52 to 57, never below 50; 258 exchange rows; shortest stretch / (sqrt(n) ln n) = 409
+balanced binary, equal: L=128, 253 stretches, w=19683, R=8.2e+08: strands 76 to 87, never below 74; 524 exchange rows; shortest stretch / (sqrt(n) ln n) = 522
+balanced binary, 1 to 5: L=8, 13 stretches, w=2187, R=2.6e+07: strands 68 to 256, never below 68; 24 exchange rows; shortest stretch / (sqrt(n) ln n) = 305
+balanced binary, 1 to 5: L=32, 61 stretches, w=6561, R=1.6e+08: strands 36 to 174, never below 34; 126 exchange rows; shortest stretch / (sqrt(n) ln n) = 201
+balanced binary, 1 to 5: L=128, 253 stretches, w=59049, R=1.0e+09: strands 78 to 384, never below 74; 514 exchange rows; shortest stretch / (sqrt(n) ln n) = 318
