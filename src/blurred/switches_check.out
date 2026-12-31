@@ -1,0 +1,13 @@
+switch: identity holds in 100243 random cases; inside the interval whenever a, y are in the middle quarter
+law, N = 200 : all totals equal; density of slots between 0.50 and 1.00, of lengths between 1.01 and 2.00
+law, N = 201 : all totals equal; density of slots between 0.50 and 1.00, of lengths between 1.01 and 2.00
+law, N = 1000 : all totals equal; density of slots between 0.50 and 1.00, of lengths between 1.00 and 2.00
+gadget with a list of 2 lengths, N = 20000, density .8; pairs (a,y) tried until built (all 2 completions right): [7, 8, 3, 4]
+gadget with a list of 5 lengths, N = 20000, density .8; pairs (a,y) tried until built (all 5 completions right): [15, 69, 34, 18]
+gadget with a list of 10 lengths, N = 20000, density .8; pairs (a,y) tried until built (all 10 completions right): [590, 1221, 172, 642]
+ranges for a list of lengths, slots, numbers, t of either sign: violations 0
+gap, N = 200 density 1 : smallest eigenvalues -0.0000 0.0000 0.5032 0.5678
+gap, N = 200 density 0.7 : smallest eigenvalues -0.0000 0.0000 0.4456 0.6006
+gap, N = 400 density 0.7 : smallest eigenvalues -0.0000 0.0000 0.4916 0.5857
+gap, N = 800 density 0.7 : smallest eigenvalues -0.0000 0.0000 0.4837 0.5318
+gap, N = 400 density 0.4 : smallest eigenvalues -0.0000 0.0000 0.5004 0.5125
