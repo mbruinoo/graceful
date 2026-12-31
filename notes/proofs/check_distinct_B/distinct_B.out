@@ -1,0 +1,9 @@
+1. 1200 trees: size conditions broken 0; most hubs below a piece 1, most high hubs right below a low one 1; control without the closure: 361 trees with two hubs below a piece
+2. 200 strip patterns: pi not one-to-one 0; most linked pairs for one y >= Z_H: 1
+3. 8050 cases: more than K+1 blocks 0, exactly K+1 3128
+4. F3 over 4498500 pairs y,y': largest |sum| = 1.76 * sqrt(q^3 B ln B); largest diagonal = 1.13 q^2 B
+   share of excess triples: random parents 0.040, parents picked against the dealing 0.141, bound of the lemma 1.274
+5. Theorem 2: every strict inequality holds at c = 1/130; {'fourth root': '-24.9c', 'j>=1 matching': '-34.3c', 'j=0 matching': '-12.2c', 'uH main': '-17.6c', 'uH root': '-34.9c', 'uH log': '-69.8c', 'number root': '-56.8c', 'Z_H/B': '-69.8c'}
+   Theorem 1: largest exponent -1/10 ; bounded degree -1/9
+6. supremum of c in the same scheme: 1/100 {'e': '1', 'h': '3', 'm': '5', 'w': '1', 'k': '58', 't': '6', 'g': '1'}
+7. c = 1/101 works with exponents (in units of c, k* as a number): {'e': '1', 'h': '121/40', 'm': '203/40', 'w': '41/40', 'k': '293/505', 't': '121/20', 'g': '41/40'} ; least slack 0.0250c

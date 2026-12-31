@@ -1,0 +1,17 @@
+R(d) block count: cases 142446 exceptions 0 ; max |E|/2w 0.7333333333333333
+(star): max linked pairs per (y,eps): 1
+F3 bias q^3 Z_H=375.0 against sqrt(q^3 B ln n)=132.3  (Z_H>sqrt(B ln n/q^3): not the regime of the theorems)
+F4, J of 1000000 lengths with y-d, y'-d<0: sum=124898, V about 146
+recursive 20000 stopped: reserve ran out
+recursive 100000 hubs 1810 high 0 tails 531 numbers/n 3.05 served 67.8% all lengths different: True
+hubs 20000 hubs 5 high 5 tails 0 numbers/n 5.01 served 37.4% all lengths different: True
+hubs 100000 hubs 6 high 5 tails 0 numbers/n 3.00 served 76.6% all lengths different: True
+star 20000 hubs 1 high 1 tails 0 numbers/n 5.01 served 99.5% all lengths different: True
+star 100000 hubs 1 high 1 tails 0 numbers/n 3.00 served 100.0% all lengths different: True
+broom 20000 stopped: reserve ran out
+broom 100000 stopped: reserve ran out
+path 20000 stopped: reserve ran out
+path 100000 stopped: reserve ran out
+structure assertions passed on 600 trees
+|S|=1, C=8: mean number of x with two HubD lengths = 8, needed for whp: >> ln n
+|S|=1, C=100: mean number of x with two HubD lengths = 100, needed for whp: >> ln n

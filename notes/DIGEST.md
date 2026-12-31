@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 05:22 UTC (different lengths; and an outside claim to weigh)
+
+* Every tree can be numbered with almost all edge lengths different, with a rate. A reader passed it; status not yet set.
+* A preprint four days old (Gnang) claims a machine-checked proof that all large trees are graceful. We have read parts of it and have not checked it. If it is right, it contains these results.
+
 ## 31 Dec 02:42 UTC (every tree, machine-checked by its writer)
 
 * The every-tree result (error about four times the square root of the size) is now also written and checked in Lean. A second run is still to come. Nothing else is running.
