@@ -80,3 +80,9 @@ Preprint (v1 14 Nov 2025, v2 31 Jul 2026); the arXiv listing shows no journal. A
 
 So for all trees LPW's introduction goes from Rosa–Širáň straight to their theorem, and the web searches for papers citing Rosa–Širáň found no other all-trees bound (no citation index was available).
 For every n (not only large n), 5/7 is still the best all-trees bound seen.
+
+**Brankovic–Rosa–Širáň 2005, one more look.** The constant is not settled from what could be reached. [1402.0196](https://arxiv.org/abs/1402.0196) has 6(m+1)/7 − 1; a web search's summary of the authors' repository record
+([oro.open.ac.uk/8077](https://oro.open.ac.uk/8077), no file offered there; host blocked here) has ⌊7n/8⌋ − 1 for α(T), at most 3 edges at a node. Check the paper before quoting either. It does not touch the all-trees question.
+
+**Citations of Rosa–Širáň 1995 seen** (web search, not an index): [Van Bussel 2002](https://doi.org/10.37236/1621), Bonnington–Širáň 1999, Brankovic–Rosa–Širáň 2005, [Barrientos–Krop](https://arxiv.org/abs/1402.0196),
+[Letzter–Pokrovskiy–Williams](https://arxiv.org/abs/2511.11331), [Gallian's survey](https://www.combinatorics.org/files/Surveys/ds6/ds6v26-2023.pdf). None seen improves 5/7 for all trees at every n.
