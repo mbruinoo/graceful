@@ -7393,7 +7393,7 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Before:** at least 5n/7 different lengths for every tree ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)). [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
 * **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
 
-## 49. Exactly graceful: almost every tree, every large tree with enough leaves and no busy node, and every tree with long stretches
+## 49. Exactly graceful: almost every tree, every large tree with enough leaves and no busy node, every large tree with comparable stretches and no busy node, and every tree with long stretches
 
 **Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
 
@@ -7471,6 +7471,23 @@ The number of leaves plays no part in the bound, so nodes may be as busy as one 
 * **Why leaves are free:** when a node is placed, all edges so far end among the finished numbers of the other side; that side can be opened at one point and filled with the node's leaves, and everything later moves up together. This asks the node to stand in the middle of its row; a node with an odd number of long paths needs an exchange of six edges besides.
 * **Prior work:** the construction is that of the theorem above. Any number of leaves at node 0 and at the first node above the gap of an α-labelling: Chen, Lu, Yeh 1997. A tree of 13 nodes that takes any number of leaves at five of its nodes: Barrientos, Minion 2017 ([doi](https://doi.org/10.20429/tag.2017.040103)). Many leaves against few inner nodes: Liu, [arXiv:2612.24069](https://arxiv.org/abs/2612.24069).
 * [The whole proof](notes/proofs/pendant_B.md) (reader B, own check on whole trees of 14.6 million edges); [referee A](tools/meet/referee/pendant_A.md); first writer [`PENDANT.md`](src/blurred/PENDANT.md). All readers are AI models; no mathematician has read it yet.
+
+### Large trees with no busy node and comparable stretches
+
+A *stretch* is a bare path between two nodes that are leaves or have three or more neighbours; its length is its number of edges.
+
+**Theorem (Proved; 31 Dec 2026).** Let a tree have N edges, m stretches and at most Δ ≥ 3 edges at every node. If every stretch has length at least 10⁸·Δ²·(ln N)³ and at least 10⁵·Δ·√((N/m)·ln N), where N/m is the average length, then the tree has an [α-labelling](GLOSSARY.md#alpha-labelling), so it is **graceful**.
+
+**Corollary (Proved).** For each Δ there are c > 0 and n₁ such that **every tree with n ≥ n₁ nodes, at most Δ edges at every node, whose longest stretch is at most n^c times its shortest, is graceful.** So: take the trees with at most Δ edges at every node in which no node has exactly two neighbours, and replace every edge by a path of the same length, any length. For each Δ all but finitely many of the trees made in this way are graceful.
+
+By hand; the corollary also uses "The share of leaves may shrink to nothing" above. n₁ is not computed. Not covered: large trees with short stretches next to very long ones, trees with fewer than n₁ nodes, busy nodes. **The conjecture stays open.**
+
+![a spider with three legs in rows of 1, 2, 3, 3, 3, 4, …, 9 numbers, the same tree, and its linear diagram](figures/below_root.png)
+
+* **What is new against "Every edge replaced by a long path":** there the rows of the construction grow by one number at a time, which costs about w² edges for rows of w numbers and forces stretches of about √N. Here branch nodes make the rows grow: one of them, in the middle of its row, starts the growth again (node 5 in the picture), and g of them side by side make every row g numbers longer than the one before.
+* **How far this can go:** a beginning with ℓ leaves that ends in a row of w numbers has at least (w² − 1)/(4ℓ) edges, however it is built ([§9 of the proof](notes/proofs/below_root_B.md); one reader only). So with few leaves √N is a real limit of this method.
+* **Prior work:** equal subdivision of a tree already known to be graceful: Burzio, Ferrarese 1998. One long stretch: Kotzig 1973. The sister result, all large trees of bounded degree are harmonious: Müyesser, Pokrovskiy, [arXiv:2509.05280](https://arxiv.org/abs/2509.05280). Claims for all large trees (Younso, [hexagon 2612.01789v4](https://hexagonmath.org/2612.01789v4)) are not checked by us and not used.
+* [The whole proof](notes/proofs/below_root_B.md) (reader B; own check on 12 whole trees); [referee A](tools/meet/referee/below_root_A.md); first writer [`BELOW_ROOT.md`](src/blurred/BELOW_ROOT.md). No tree with stretches below √N was built by program: that range rests on the written proof. All readers are AI models; no mathematician has read it yet.
 
 ### Large trees with two leafy nodes
 

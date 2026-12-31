@@ -332,6 +332,10 @@ Table with what each states, and nearest results to README 47 and 48: [`notes/li
 | [Montgomery, Pokrovskiy, Sudakov](https://arxiv.org/abs/2001.02665), Theorem 2.1 | ρ-labelling and cyclic decomposition for every large tree, any degree | **passages** (introduction, statement, concluding remarks) |
 | [Müyesser, Pokrovskiy](https://arxiv.org/abs/2509.05280), Theorem 1.5, Corollary 1.6 | every large bounded-degree tree is harmonious | **passages** (pp. 1–4) |
 
+## Large trees of bounded degree with comparable stretches, 31 December 2026
+
+For README §49, theorem and corollary of that name. Nearest: Burzio, Ferrarese 1998 (equal subdivision of a graceful tree); Kotzig 1973 (one long stretch); Huang, Kotzig, Rosa 1982 (subdividing each edge once can destroy α-labellings); Müyesser, Pokrovskiy [2509.05280](https://arxiv.org/abs/2509.05280) (harmonious, all large trees of bounded degree). Claims, not checked by us: Younso [hexagon 2612.01789v4](https://hexagonmath.org/2612.01789v4) (all large trees), Zhang [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1) (few leaves). Two short web searches on 31 Dec found no statement like the corollary; a fuller search is due before any paper.
+
 ## Every edge replaced by a long path, 31 December 2026
 
 For README §49. Nearest: Kotzig 1973, Thm 6 (one edge); Burzio, Ferrarese 1998 (tree already graceful, equal paths); Bahls, Lake, Wertheim 2010 (spiders with nearly equal legs); Zhang, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1) (few leaves; statement read, proof not checked); Younso, [hexagon 2612.01478v1](https://hexagonmath.org/2612.01478v1), Thm 2 (bounded central tree and any number of bounded outer trees on nearly equal long paths; passage read). Searched 31 Dec: OpenAlex (five queries, 2024–2026), the web, our notes.
