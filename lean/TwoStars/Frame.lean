@@ -40,6 +40,7 @@ structure Frame (u v : V) where
   leaf : ∀ w ∈ Sp, w ∉ E → LeafAt G u w ∨ LeafAt G v w
   evenE : ∀ w ∈ E, 2 ∣ g w
   Eleaf : ∀ w ∈ E, ¬ LeafAt G u w ∧ ¬ LeafAt G v w
+  Evals : ∀ w ∈ E, g w ∈ ({0, M, M+2, 2} : Finset ℤ)
 
 variable {G}
 
@@ -171,7 +172,7 @@ theorem frame_adj (u v : V) (uv : G.Adj u v) (du : G.degree u ≠ 1) (dv : G.deg
               uE := by simp, vE := by simp, ES := by rw [hW]; intro z hz; simp at hz ⊢; tauto
               cE := card_le_two.trans (by norm_num), cS := by omega, gu := fu, gv := fv
               proper := proper_of _ inj cover (by rw [ls]; simp; omega)
-              O2 := Or.inl rfl, DO := Or.inl rfl, nums := ?_, lens := ?_, leaf := ?_, evenE := ?_, Eleaf := ?_ }⟩
+              O2 := Or.inl rfl, DO := Or.inl rfl, nums := ?_, lens := ?_, leaf := ?_, evenE := ?_, Eleaf := ?_, Evals := ?_ }⟩
     · rw [img, ← hn, show Ico (M+1) n = ∅ by rw [Ico_eq_empty]; omega, union_empty, union_empty]
     · rw [inside_image _ mem cover, ls, ← hn, show Ico M n = {M} by
         ext z; rw [mem_Ico, mem_singleton]; omega]
@@ -191,6 +192,10 @@ theorem frame_adj (u v : V) (uv : G.Adj u v) (du : G.degree u ≠ 1) (dv : G.deg
       · exact ⟨fun h => G.loopless.irrefl _ h.1, fun h => du h.2⟩
       · rw [mem_singleton.1 hw]
         exact ⟨fun h => dv h.2, fun h => G.loopless.irrefl _ h.1⟩
+    · intro w hw
+      rcases mem_insert.1 hw with rfl | hw
+      · rw [fu]; simp
+      · rw [mem_singleton.1 hw, fv]; simp
   · set M := n - 2 with hM
     have par' : 2 ∣ M := by omega
     set l : List (V × ℤ) := [(u, 0), (v, M), (b, M/2), (a, M+1)] with hl
@@ -245,7 +250,7 @@ theorem frame_adj (u v : V) (uv : G.Adj u v) (du : G.degree u ≠ 1) (dv : G.deg
               uE := by simp, vE := by simp, ES := by rw [hW]; intro z hz; simp at hz ⊢; tauto
               cE := card_le_two.trans (by norm_num), cS := by omega, gu := fu, gv := fv
               proper := proper_of _ inj cover (by rw [ls]; simp; omega)
-              O2 := Or.inl rfl, DO := Or.inl rfl, nums := ?_, lens := ?_, leaf := ?_, evenE := ?_, Eleaf := ?_ }⟩
+              O2 := Or.inl rfl, DO := Or.inl rfl, nums := ?_, lens := ?_, leaf := ?_, evenE := ?_, Eleaf := ?_, Evals := ?_ }⟩
     · rw [img, ← hn, show Ico (M+1) n = {M+1} by ext z; rw [mem_Ico, mem_singleton]; omega, union_empty]
       ext z; simp
     · rw [inside_image _ mem cover, ls, ← hn, show Ico M n = {M, M+1} by
@@ -267,5 +272,9 @@ theorem frame_adj (u v : V) (uv : G.Adj u v) (du : G.degree u ≠ 1) (dv : G.deg
       · exact ⟨fun h => G.loopless.irrefl _ h.1, fun h => du h.2⟩
       · rw [mem_singleton.1 hw]
         exact ⟨fun h => dv h.2, fun h => G.loopless.irrefl _ h.1⟩
+    · intro w hw
+      rcases mem_insert.1 hw with rfl | hw
+      · rw [fu]; simp
+      · rw [mem_singleton.1 hw, fv]; simp
 
 end TwoStars

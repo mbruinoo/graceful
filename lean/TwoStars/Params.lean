@@ -17,6 +17,7 @@ structure Large (c γ : ℝ) (n : ℕ) : Prop where
   γ1 : γ ≤ 1 / 10
   cγ : c ≤ γ / 10^8
   X30 : (10:ℝ)^30 ≤ (n:ℝ)^c
+  logn : 100 * Real.log n ≤ (n:ℝ)^(γ/16)
 
 noncomputable def Xp (c : ℝ) (n : ℕ) : ℝ := (n:ℝ)^c
 noncomputable def PP (c : ℝ) (n : ℕ) : ℝ := Xp c n ^ 26

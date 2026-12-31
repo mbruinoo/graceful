@@ -162,7 +162,7 @@ theorem frame_far_core (hT : G.IsTree) (u v x x' a b z h : V) (M : ℤ) (uv : ¬
             nums := ?_
             lens := by rw [inside_image es mem cover]; exact lsn.2
             leaf := ?_
-            evenE := ?_, Eleaf := ?_ }⟩
+            evenE := ?_, Eleaf := ?_, Evals := ?_ }⟩
   · intro p hp
     simp only [mem_insert, mem_singleton] at hp
     rcases hp with e | e | e | e <;> rw [e]
@@ -223,5 +223,18 @@ theorem frame_far_core (hT : G.IsTree) (u v x x' a b z h : V) (M : ℤ) (uv : ¬
       have h2 : v ∈ G.neighborFinset x' := (mem_neighborFinset ..).2 h.1.symm
       rw [hz, mem_singleton] at h1 h2
       exact xv (h1.trans h2.symm)
+  · intro w hw
+    have vx : v ≠ x ∧ v ≠ x' ∧ u ≠ x ∧ u ≠ x' ∧ x ≠ x' := by
+      have := nd
+      simp only [List.cons_append, List.nodup_cons, List.mem_cons, not_or] at this
+      exact ⟨this.2.1.1, this.2.1.2.1, this.1.2.1, this.1.2.2.1, this.2.2.1.1⟩
+    have fx : f x = M+2 := by simp [hf, hl, assign, vx.1.symm, vx.2.2.1.symm]
+    have fx' : f x' = 2 := by simp [hf, hl, assign, vx.2.1.symm, vx.2.2.2.1.symm, vx.2.2.2.2.symm]
+    simp only [mem_insert, mem_singleton] at hw
+    rcases hw with hw | hw | hw | hw <;> rw [hw]
+    · rw [fu]; simp
+    · rw [fv]; simp
+    · rw [fx]; simp
+    · rw [fx']; simp
 
 end TwoStars
