@@ -106,9 +106,23 @@ The completeness of the box rests on the hand bound of §5 and on one program. `
 * **That limit is the rule's, not the tree's.** The same node with q such branches (q odd) has a one-colour-low numbering of size **(5q+1)/2** on 3q+1 nodes, about 5/6.
   Colour z with the leaves (a = 2q+1 nodes), give that colour a−1−x and the branch nodes a+y, so a length is x+y+1. z has x = 0; branch i = 0..q−1 has leaves x = i+1 and q+i+1
   and y = (q−1)/2 + i for i ≤ (q−1)/2, else i − (q+1)/2. Then i+y runs through q consecutive numbers: the lengths are all of 1 … (5q+1)/2. ∎ (checked for q < 400.)
-* **Lead, not finished:** join that numbering to the rest at z (second gluing), or Rosa and Širáň's numbering of the 2-node paths, whichever of the two branch types is more numerous.
-  A rough count of coefficients suggests something near 0.78, but any ratio above 10/13 puts the 13-node tree (and, above 7/9, five 9-node trees) on the list of bad trees,
-  adds their branches to §2 and enlarges the box. Not attempted.
+### 7a. Diameter four: 5n/6, and no more (not refereed)
+
+**Claim.** Let every branch at z be a leaf, a 2-node path, c (node with two leaves) or s1 (node with three leaves). Then there is a one-colour-low numbering, z at an end of
+its block, with at least **5(n−1)/6 − 4** different lengths. [Rosa and Širáň](https://doi.org/10.1002/jgt.3190190207) (Theorem 10) bound such numberings at about 5/6, so "nearly all lengths different" is impossible.
+
+* **c and s1.** q children of z, each with 2 or 3 leaves, sorted 3s first; n₁ nodes with z. z and the leaves form the low colour (a nodes, z at x = 0, label a−1−x), children a+y; a length is x+y+1.
+  Give the x values 1, 2, … level by level: every child's first leaf, then every child's second, then the third leaves. For q odd take y as above: i+y runs through q consecutive numbers,
+  so within a level all lengths differ, and the next level sits q higher (the third level 2q higher), past it. All leaf edges differ, the z edges are 1 … q, and the only repeats are
+  level one against them, (q−1)/2. For q even do this to q−1 children and give the last y = q−1: at most 3 more repeats. So the size is at least n₁−1 − q/2 − 3, and n₁−1 ≥ 3q.
+* **Leaves and 2-node paths** (t and s) take Rosa and Širáň's numbering with z = 0: at least ⌊(5s+1)/3⌋ + t.
+* The second gluing adds the sizes (first part outer, second nested at z). ∎ ([`diam4.py`](climb/diam4.py): q ≤ 200 and 4,000 whole trees built and counted; output in `diam4.out`.)
+* The same count shows why not more: for q children with k leaves and z at x = 0 the lengths add up to (k²+k+1)q²/2 + O(q), so at most q·√(k²+k+1) of them differ
+  (k = 2: 0.882 of n).
+
+**What it opens, not done.** These four branch types can now be one gluing piece at 5/6, leaving the nesting rule only the branches with b ≥ 2 (p, s2, s3, Y, A, B). On 3,000 large
+mixes of those, nesting alone had a lowest share of 0.7908 (copies of Y; a measurement, not a bound). So a ratio near 0.79 looks within reach. It needs a hand bound for those six classes, and
+any ratio above 10/13 adds the 13-node tree (above 7/9, five 9-node trees) to the list of bad trees, so §2 changes too.
 
 ## 8. Part 2: past 5/6, a mixed outer part
 
