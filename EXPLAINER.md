@@ -151,13 +151,17 @@ This is not the puzzle itself: there *k* would have to be more than twice the nu
 
 *Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
 
-Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer. ([The whole argument](notes/proofs/almost_all_B_31dec.md).)
+Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer. ([The whole argument](notes/proofs/almost_all_B_31dec.md).) A few weeks earlier [Dumas](notes/dumas_second_read_31dec.md) had announced much the same, by another road; this proof does not use it.
+
+<p align="center"><img src="figures/explain/10_almost_every.gif" width="760" alt="A tree of 35 nodes: small stars take the ten longest lengths, then most nodes and leaves are numbered; a prepared pair of leaves takes in one more leaf, and every length 1 to 34 is used once"></p>
+
+*A small tree, to show the idea. Its numbers were found by computer search; the plan itself is made for enormous trees.*
 
 **It is like seating guests at an enormous wedding.** Seat the few difficult ones first, by a fixed plan. Let most of the others sit down at random, but keep watching that the free chairs stay evenly spread. Keep the easy guests for last.
 The difficult guests are the longest lengths: small stars supply them all at once. The easy guests are the leaves: a leaf hangs on only one node.
 At a wedding a few people may be left standing. Here nobody may be, and this is the trick: some pairs of leaves are prepared so that they can **take in one more leaf, or not**, whichever is needed.
 
-![left: three coloured leaves; right: the red one is gone, the other two have changed numbers, and everything else is still used once](figures/switches.png)
+(In the GIF: the purple pair and the orange leaf. [Another one, close up](figures/switches.png).)
 
 **What "almost every" leaves out.** Endless kinds of trees, such as a bare path or a tree with one enormous star. Many of those are known to be graceful for other reasons, but not all. And the promise starts only at sizes far beyond anything one could write down. So the puzzle itself is still open.
 
