@@ -1,5 +1,8 @@
 import TwoStars.Tests
 import TwoStars.Statement
+import TwoStars.Good
+import TwoStars.Law
+import TwoStars.Spread
 
 /-! The axioms used. -/
 
@@ -22,3 +25,10 @@ import TwoStars.Statement
 #print axioms TwoStars.sum_h_ge
 #print axioms TwoStars.enough
 #print axioms TwoStars.parity_of_star
+#print axioms TwoStars.twoStars_of_good
+#print axioms TwoStars.Env.node_law
+#print axioms TwoStars.Env.length_law
+#print axioms TwoStars.ex_two
+#print axioms TwoStars.Env.used_once
+#print axioms TwoStars.Env.used_twice
+#print axioms TwoStars.Env.collide

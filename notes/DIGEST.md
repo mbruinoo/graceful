@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 14:00 UTC (the finishing step, with plain leaves: proved)
+
+* **The last step of the new method now works with ordinary leaves only** (Proved, README 49; [page](proofs/switches_B_31dec.md)); it relies on two published theorems. Two gaps remain before "almost every tree".
+* Running: the writer on those gaps, and the Lean check of the exact result.
+
 ## 31 Dec 12:50 UTC (the every-tree result is checked by computer)
 
 * **The every-tree result now passes a Lean proof check**: for every ε, every tree can be numbered with error at most a constant times n^ε. The page's explicit constants are not in Lean.
