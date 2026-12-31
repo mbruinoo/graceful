@@ -1,0 +1,7 @@
+20000 random class trees (m<=4, class size about <=40): all hold, worst (error-B)/classes 1.60 (error, B, classes) (8, 0, 5)
+20000 random class trees (m<=9, class size about <=300): all hold, worst (error-B)/classes 1.80 (error, B, classes) (9, 0, 5)
+1500 random class trees (m<=13, class size about <=3000): all hold, worst (error-B)/classes 1.71 (error, B, classes) (12, 0, 7)
+T_10: n=1110 error 2, sharp bound 32 or less
+   control, ideal times shuffled: error 141 against bound 32
+T_31: n=30783 error 5, sharp bound 32 or less
+   control, ideal times shuffled: error 4010 against bound 32
