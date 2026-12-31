@@ -56,3 +56,11 @@ Rounding is a simple one, **not Lemma 5**. The theorem's own bound says nothing 
 A first version of my rounding always put a hub's largest branch in the same place and gave errors to 2.3√n. That was my rounding, not the plan; the present one balances sizes.
 
 **Not tested:** Lemma 5 as an algorithm; (6), (7) at sizes where they bite. **Machine-only steps:** none.
+
+## 5. After opening the other pages (added after the push of the above)
+
+* The star hole is **also in the first writer's page** ([`BELOW_HALF.md`](../../../src/blurred/BELOW_HALF.md), section 4, "for U: from time |U|"), and [referee A](half_A.md) and reader B do not mention it. It is mended the same way there.
+* *Wording for section 4 of the clean page:* "those at U from time |U|−1, the start of the last step of U (so that there is a step even when no component has h nodes, as in a star); the hubs of U are planned there." If U is empty and n ≥ h, the whole tree is one component with at least h nodes, so there is always a step.
+* A's four repairs: agreed. The clean page has 1, 3 and 4. On 2, I side with reader B: Kω/w is enough, because at the comparison point the time of KωS steps is at most Kωn and the model's boxes last at least ½wn.
+* A's runs that did not settle (N = 60 with 12-node spines) look like what `scale.py` shows: at fixed w and θ too few pieces leave no plan, and more pieces bring one. I did not rerun A's trees.
+* I changed neither proof page. Status is not set here.
