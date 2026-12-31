@@ -14,6 +14,9 @@ Here pieces are sorted into **classes** of equal pieces (up to a factor 2 in nod
 
 *Left: the plan. Right and below: a tree of 20 nodes with three such classes, numbered so, error 1 ([script](../figs/exponent_down.py) re-checks it).*
 
+> **Added 31 Dec, reader B:** the clean page is [`exponent_down_B_31dec.md`](../../notes/proofs/exponent_down_B_31dec.md): the theorem passes, with (log n)³. Two corrections to section 8 below, both found by [referee A](../../tools/meet/referee/down_A.md): μ(T_b) = b+2 holds for a root on the path, for other roots only μ ≥ b+2;
+> and the sentence "with the cut of (i) … only the edges from U to the heavy pieces still need the row" is not shown.
+
 ## 1. Set-up
 
 L = log₂ n; K is a constant that may change; "polylog" is a power of L. Conventions (time, tag, slot, box, hub, c, m, ν, local) as in B. Put
@@ -122,6 +125,21 @@ Not tested: (6), and the rounding lemma.
 2. (2), rest boxes in the last end zone: δ_iz⁰_i ≤ KθRL and not KθR²L.
 3. (b): every lane has at least E₁² steps, hence B ≥ 1/(KR̂L²) at every time. This is why small classes may sit in lane 0 with solo boxes only, whatever they look like.
 4. Solo boxes add nothing to the right side of (1), only κν to B.
+
+## 8. How far can this kind of proof go? To n^(1/3), and one family shows it
+
+Every proof of this kind so far pays for three things: the cut nodes (|U|), the size h below which a branch counts as light, and d, the most children with at least h nodes below them that one node of T−U has (open spine edges, up to a logarithm). Let **μ(T)** be the least |U| + h + d over all U and h ≥ 2.
+
+**Statement (unrefereed).** (i) μ(T) ≤ 3⌈n^(1/3)⌉ for every tree, rooted anywhere. (ii) For the tree T_b, a path of b nodes, b children at each, b leaves at each child (n = b + b² + b³), **μ = b + 2**, about n^(1/3).
+
+![](../../figures/method_floor.png)
+
+*Proof.* (i) h = t = ⌈n^(1/3)⌉, U = the nodes with more than t children that have ≥ t nodes below them. The nodes with ≥ t nodes below them form a tree; its end nodes have disjoint sets of ≥ t nodes below, so there are at most n/t of them, and Σ(children − 1) over its other nodes is less than that. So t|U| ≤ n/t, |U| ≤ t. Removing U only makes branches smaller, so d ≤ t.
+(ii) U = the path, h = 2 leaves stars: d = 0, sum b + 2. Conversely, if |U| ≥ b the sum is ≥ b + 2. If |U| < b, some path node has its whole group untouched: b children with b + 1 nodes each. Then h ≤ b + 1 gives d ≥ b, and h ≥ b + 2 is enough by itself. ∎
+
+*What it says.* Between 6/13 and 1/3 the loss is in the row (section 5), not in the shape of the tree: with the cut of (i) in place of the cut by size, only the edges from U to the heavy pieces still need the row. Below 1/3 this accounting stops at T_b, and a new way to pay for the cut nodes' own edges is needed.
+*What it does not say:* that T_b itself is hard. This is a limit of the bookkeeping, not a lower bound for the error of any numbering.
+Check: [`method_floor.py`](method_floor.py) ([output](method_floor.out)): (i) on 4,000 random trees to 400 nodes, (ii) by exact search for b = 2, 3.
 
 ## Words
 

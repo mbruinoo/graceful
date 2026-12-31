@@ -1,0 +1,21 @@
+[  10s] base: all trees 4..14 except Y: 5443
+[  10s] Prop 3 sizes exact for s <= 400; Prop 5 sizes exact for 1681 pairs (q,r)
+[  12s] section 3: both bounds and the exact s=0 size hold for k<=60, s<=100; short only at k = [2, 4]
+[  12s] end trees the formulas miss: 350 (Y among them: True ); with n>=15 (only these are needed): 308 , largest n 59
+[  12s]   all 349 besides Y have a numbering (search)
+[  12s]   k=2 alone, z=0, size 12 >= 12; numbers by node (z, then each copy c,v,w,v,w,v,w): [0, 13, 3, 7, 1, 12, 4, 11, 8, 6, 9, 2, 14, 5, 10]
+[  12s]   k=4 alone, z=0, size 22 >= 22; numbers by node (z, then each copy c,v,w,v,w,v,w): [0, 25, 6, 15, 9, 20, 10, 16, 24, 3, 27, 1, 21, 5, 18, 26, 4, 22, 8, 28, 12, 17, 19, 11, 13, 2, 23, 7, 14]
+[  12s] (k,q,r,s) missed by the computed sizes: 363 (by the lower bounds: 918 ); largest n 83
+[  12s]   of which still missed after also joining only j of the copies: 264
+[  12s]   all 363 have a numbering with z=0 (search)
+[  17s] all trees on 15..17 nodes: 75690 {'a formula': 181, 'join good edge': 75429, 'base': 150858, 'b formula': 14, 'a list': 23, 'd share': 35, 'd list': 4, 'b list': 4}
+[  19s] centre trees: 6630 {'d share': 3927, 'c': 1335, 'b formula': 577, 'b list': 112, 'd list': 334, 'd join': 37, 'a list': 308}
+[  22s] random trees to 300 nodes: 1500 {'join good edge': 30098, 'base': 30737, 'a formula': 841, 'd share': 9, 'a list': 8, 'b formula': 3}
+[  22s] Y graceful (nodes: z, then v,w,v,w,v,w): [0, 1, 4, 5, 3, 6, 2]
+[  22s] control fails as it should: Y with 6 lengths, bipartite
+[  22s] control fails as it should: gluing with the shift left out
+[  22s] control fails as it should: checker on a repeated number
+[  22s] control fails as it should: section 3 with pi = identity at even k
+[  22s] control fails as it should: Prop 5 claimed one larger
+[  22s] control fails as it should: Y through the formulas
+[  22s] DONE

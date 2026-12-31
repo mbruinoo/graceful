@@ -7305,6 +7305,11 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 ![a tree of 15 nodes cut into five pieces and its linear diagram, error 1](figures/tighter_B.png)
 
+**Every tree, n^(6/13) (Proved; 31 Dec 2026).** There is a constant K so that every tree on n ≥ 2 nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(6/13)·(log₂ n)³ of k** (6/13 = 0.4615…). Nothing is assumed about the tree; K is not computed: growth, not sizes one can draw. By hand.
+Sort the pieces of the tree into classes of equal pieces and run all classes side by side, each at a constant speed. [Proof](notes/proofs/exponent_down_B_31dec.md) (reader B), [referee A](tools/meet/referee/down_A.md), first writer [`EXPONENT_DOWN.md`](src/blurred/EXPONENT_DOWN.md). It rests on the lemmas of the next result. This way of counting cannot go below order n^(1/3) (section 8 there).
+
+![classes of equal pieces run side by side, and a real tree of 20 nodes numbered so](figures/exponent_down.png)
+
 **Every tree, below √n (Proved; 31 Dec 2026).** There is a constant K so that every tree on n nodes can be numbered by 0..n−1, one-to-one, with **the k-th shortest edge within K·n^(1/2 − 1/320) of k**. Nothing is assumed about the tree. The gain is tiny and K is not computed, so this is about growth; at sizes one can draw, 4√n above is the better statement.
 
 ![a low and a high node that share a stretch of numbers, the row of pieces, measured errors](figures/below_half.png)
@@ -7334,6 +7339,14 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 ## 48. All lengths different, with few spare numbers
 
 **Theorem (Proved; 31 Dec 2026).** There are constants C and c > 0 (c = 1/91 works) so that every tree on n nodes can be given different numbers from 0, …, n + C·n^(1−c) with **all its edge lengths different**. No condition on the degrees. With no spare numbers at all, that is the conjecture.
+
+**Theorem (Proved, computer-assisted; 31 Dec 2026).** Every tree on n nodes, at every size, can be numbered 0, …, n−1 so that its edges have **at least min(n−1, ⌈10n/13⌉) different lengths**. In print: 5n/7 ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)), whose two gluings and induction this uses.
+Cut the tree at an edge with no small exceptional side, number both parts with one colour low, nest one inside the other. If there is no such edge, all branches at one node are small: give that node 0, nest the branches, and its own edges take lengths the nesting leaves unused.
+[Proof](notes/proofs/climb_B_31dec.md) (reader B; own program), [referee A](tools/meet/referee/climb_A.md), first writer [`CLIMB.md`](src/blurred/CLIMB.md). Machine-only: 32,500 trees to 16 nodes, 5,094 mixes of branches, 129 larger trees (to 95 nodes).
+An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31dec.md)). Numberings with one colour low cannot pass about 5n/6 (Rosa and Širáň, Theorem 10).
+
+![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
+![a centre numbered 0 with four nested branches: the dashed edges take lengths no branch uses](figures/climb_ten_thirteenths.png)
 
 **Theorem (Proved; 31 Dec 2026).** Every tree on n nodes can be numbered by 0..n−1, one-to-one, so that all but at most C·n^(8/9)·ln n of its lengths are different (in the literature's word: its *gracesize* is at least n − C·n^(8/9)·ln n). The first version had n^(9/10) and 1/101; the better powers come from the third reader's lead ([its referee](tools/meet/referee/strip_A.md), [the last step's](tools/meet/referee/strip_C.md)).
 

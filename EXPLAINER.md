@@ -164,10 +164,14 @@ and the lengths come out spread nearly evenly.
 It works for every tree, with no conditions on its shape or size, and the argument is short. The proof-checking program [Lean](lean/Nearly) has also checked it. [Letzter, Pokrovskiy and Williams](https://arxiv.org/abs/2511.11331) had shown that in large trees almost all the lengths can be made different.
 That already puts every length within any fixed percentage for large enough trees; new here is the distance 4√n, at every size. [Full argument](notes/proofs/every_tree_B_31dec.md).
 
-**Better already.** The same morning two improvements were **Proved**. With more care about the order, about 1.77√n for large trees: [2,168 in place of 4,000](notes/proofs/tighter_B_31dec.md) at a million nodes. And √n is not a wall: in very large trees the distance [grows more slowly than √n](notes/proofs/below_half_B_31dec.md), for every tree.
+**Better already.** The same morning two improvements were **Proved**. With more care about the order, about 1.77√n for large trees: [2,168 in place of 4,000](notes/proofs/tighter_B_31dec.md) at a million nodes. And √n is not a wall: in very large trees the distance [grows more slowly than √n](notes/proofs/below_half_B_31dec.md), for every tree; by [the best argument so far](notes/proofs/exponent_down_B_31dec.md), about like n to the power 0.46.
 The new idea is that two busy nodes, one numbered from each end, share the numbers between them; on the left of this picture they use every length exactly once:
 
 ![a low and a high node share the numbers between them](figures/below_half.png)
+
+**And how many lengths are different?** In every tree, at every size, **at least 10/13 of n** (all of them, if the tree is tiny): 77 for a tree of 100 nodes, where graceful means 99. **Proved** (partly by computer); in print it was 5/7 since 1995. Number two halves of the tree, then slip one inside the other, so that their lengths cannot clash:
+
+![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
 
 **What is still missing:** some lengths may be used twice and others not at all. Graceful is the case where the distance is 0, every time.
 
