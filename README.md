@@ -7333,9 +7333,9 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 ## 48. All lengths different, with few spare numbers
 
-**Theorem (Proved; 31 Dec 2026).** There are constants C and c > 0 (c = 1/101 works) so that every tree on n nodes can be given different numbers from 0, …, n + C·n^(1−c) with **all its edge lengths different**. No condition on the degrees. With no spare numbers at all, that is the conjecture.
+**Theorem (Proved; 31 Dec 2026).** There are constants C and c > 0 (c = 1/91 works) so that every tree on n nodes can be given different numbers from 0, …, n + C·n^(1−c) with **all its edge lengths different**. No condition on the degrees. With no spare numbers at all, that is the conjecture.
 
-**Theorem (Proved; 31 Dec 2026).** Every tree on n nodes can be numbered by 0..n−1, one-to-one, so that all but at most C·n^(9/10)·ln n of its lengths are different (in the literature's word: its *gracesize* is at least n − C·n^(9/10)·ln n); for at most n^(1/9) edges at a node, all but C·n^(8/9)·(ln n)^(1/4).
+**Theorem (Proved; 31 Dec 2026).** Every tree on n nodes can be numbered by 0..n−1, one-to-one, so that all but at most C·n^(8/9)·ln n of its lengths are different (in the literature's word: its *gracesize* is at least n − C·n^(8/9)·ln n). The first version had n^(9/10) and 1/101; the better powers come from the third reader's lead ([its referee](tools/meet/referee/strip_A.md), [the last step's](tools/meet/referee/strip_C.md)).
 
 ![one piece of a real tree in its places, and the share of edges that get a length of their own](figures/distinct.png)
 
