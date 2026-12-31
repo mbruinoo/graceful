@@ -1,0 +1,48 @@
+every tree of diameter <= 6, n <= 12, every single node that can serve as U, 3 roundings: 5082 numberings, largest error 6
+every tree n <= 7, every set U allowed: 1820 numberings, largest error 4
+{'numberings': 6902, 'with families': 0, 'two or more families': 0, 'all in U and W': 717}
+{'numbers used per end against plan / delta': 0.067, 'error / bound': 0.125, 'error': 6.0, 'kid edges, slots against tags, one class (137)': 2.0, 'leaves per end against plan (11)': 0.409, "kid's rank against plan (22)": 1.045, 'leaf edges: slot law minus tag law, over n': 0.0}
+lemmas: 1553 random instances each
+{}
+{'order / D': 1.0, 'signs / 2D': 0.997, 'Lemma 1: taken away / bound': 0.166}
+adverse: 125 trees, 38 with groups
+{'numberings': 125, 'with families': 38, 'two or more families': 0, 'all in U and W': 0, 'family sent to W: groups too small': 50}
+{'Lemma 1: taken away / bound': 0.0, 'leaves per end against plan (11)': 1.511, "kid's rank against plan (22)": 2.201, 'kid edges, slots against tags, one class (137)': 3.0, 'leaf edges: slot law minus tag law, over n': 0.0, 'numbers used per end against plan / delta': 0.145, 'error / bound': 0.256, 'error': 163.0}
+{'n': 25043, 'err': 51, 'R': 2, 'W': 30, 'groups': [19, 7], 'rho': 4.5, 'bound': 1677}
+   same tree, all hubs in one family: 0 families [] |W| 430 error 420
+{'n': 25168, 'err': 51, 'R': 2, 'W': 30, 'groups': [19, 7], 'rho': 5.6, 'bound': 1688}
+   same tree, all hubs in one family: 0 families [] |W| 430 error 420
+{'n': 25181, 'err': 52, 'R': 2, 'W': 30, 'groups': [19, 7], 'rho': 4.2, 'bound': 1657}
+   same tree, all hubs in one family: 0 families [] |W| 430 error 423
+families: 9 trees, 9 with two or more
+{'numberings': 12, 'with families': 9, 'two or more families': 9, 'all in U and W': 0, 'family sent to W: groups too small': 3}
+{'Lemma 1: taken away / bound': 0.001, 'leaves per end against plan (11)': 0.488, "kid's rank against plan (22)": 1.0, 'kid edges, slots against tags, one class (137)': 1.0, 'leaf edges: slot law minus tag law, over n': 0.0, 'numbers used per end against plan / delta': 0.107, 'error / bound': 0.292, 'error': 423.0}
+control, hubs of two kinds: full plan / no order, no signs / steps of equal length: errors [84, 386, 85] groups [[9], [], [9]]
+control, growing hubs:          full plan / no order, no signs / steps of equal length: errors [47, 71, 48] groups [[13], [13], [13]]
+{'numberings': 6, 'with families': 5, 'two or more families': 0, 'all in U and W': 0, 'family sent to W: groups too small': 1}
+{'Lemma 1: taken away / bound': 0.0, 'leaves per end against plan (11)': 0.814, "kid's rank against plan (22)": 1.345, 'kid edges, slots against tags, one class (137)': 2.0, 'leaf edges: slot law minus tag law, over n': 0.0, 'numbers used per end against plan / delta': 0.188, 'error / bound': 0.275, 'error': 386.0}
+two    hubs   330 n   94964 |U|  1 group ~ 16 L 1e+09 families 0 groups [] |W|  330 rho   4.1 error  327 bound 1542
+one    hubs   330 n   10729 |U|  1 group ~ 40 L 1e+09 families 1 groups [7] |W|   70 rho   3.3 error   89 bound 955
+const  hubs   500 n   27378 |U|  7 group ~ 60 L 2e+01 families 1 groups [11] |W|    5 rho   3.0 error   43 bound 914
+near   hubs   200 n    5734 |U|  1 group ~ 16 L 2e+01 families 0 groups [] |W|  200 rho   5.6 error  191 bound 750
+rare   hubs   500 n   16990 |U|  1 group ~ 40 L 2e+01 families 0 groups [] |W|  500 rho   2.9 error  442 bound 1595
+power  hubs   500 n   67030 |U|  8 group ~ 16 L 4e+01 families 0 groups [] |W|  601 rho   7.5 error  568 bound 4595
+{'family sent to W: groups too small': 5, 'numberings': 6, 'with families': 2, 'two or more families': 0, 'all in U and W': 0}
+{'Lemma 1: taken away / bound': 0.012, 'kid edges, slots against tags, one class (137)': 2.0, 'leaves per end against plan (11)': 0.984, "kid's rank against plan (22)": 1.286, 'leaf edges: slot law minus tag law, over n': 0.0, 'numbers used per end against plan / delta': 0.309, 'error / bound': 0.277, 'error': 568.0}
+one    hubs   200 n   12587 |U|  1 group ~ 16 L 1e+09 families 1 groups [13] |W|    0 rho   2.0 error   14 bound 412
+const  hubs   200 n    5781 |U|  1 group ~ 24 L 4e+01 families 1 groups [7] |W|   44 rho   3.0 error   58 bound 809
+near   hubs   330 n    9948 |U| 28 group ~ 24 L 2e+01 families 1 groups [29] |W|   63 rho   3.0 error  102 bound 911
+rare   hubs   330 n   10809 |U|  1 group ~ 16 L 2e+01 families 0 groups [] |W|  330 rho  15.0 error  296 bound 1376
+power  hubs   200 n    5026 |U|  1 group ~ 24 L 4e+01 families 0 groups [] |W|  200 rho   5.6 error  187 bound 2939
+split  hubs   330 n   49693 |U|  9 group ~ 24 L 2e+01 families 1 groups [19] |W|   29 rho   5.0 error   54 bound 1397
+giant  hubs   500 n   42484 |U|  1 group ~ 16 L 1e+09 families 0 groups [] |W|  500 rho   5.2 error  452 bound 1893
+{'numberings': 7, 'with families': 4, 'two or more families': 0, 'all in U and W': 0, 'family sent to W: groups too small': 3}
+{'Lemma 1: taken away / bound': 0.01, 'leaves per end against plan (11)': 0.782, "kid's rank against plan (22)": 1.245, 'kid edges, slots against tags, one class (137)': 2.0, 'leaf edges: slot law minus tag law, over n': 0.0, 'numbers used per end against plan / delta': 0.238, 'error / bound': 0.239, 'error': 452.0}
+const  hubs   200 n    5493 |U|  1 group ~ 16 L 4e+01 families 1 groups [13] |W|    0 rho   1.9 error   12 bound 410
+near   hubs   500 n   27985 |U|  1 group ~ 60 L 1e+09 families 1 groups [7] |W|  110 rho   2.9 error  140 bound 1129
+rare   hubs   500 n   25235 |U|  7 group ~ 16 L 1e+09 families 0 groups [] |W|  626 rho   3.3 error  535 bound 1863
+power  hubs   330 n   47347 |U|  1 group ~ 16 L 4e+01 families 0 groups [] |W|  330 rho  94.2 error  351 bound 4906
+split  hubs   500 n   37328 |U|  1 group ~ 60 L 1e+09 families 1 groups [7] |W|  110 rho   5.5 error  147 bound 1702
+giant  hubs   200 n   22157 |U|  3 group ~ 24 L 2e+01 families 0 groups [] |W|  256 rho   4.9 error  225 bound 1406
+{'numberings': 6, 'with families': 3, 'two or more families': 0, 'all in U and W': 0, 'family sent to W: groups too small': 3}
+{'Lemma 1: taken away / bound': 0.009, 'leaves per end against plan (11)': 0.818, "kid's rank against plan (22)": 1.261, 'kid edges, slots against tags, one class (137)': 2.0, 'leaf edges: slot law minus tag law, over n': 0.0, 'numbers used per end against plan / delta': 0.331, 'error / bound': 0.287, 'error': 535.0}
