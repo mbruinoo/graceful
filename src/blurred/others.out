@@ -1,0 +1,12 @@
+n=  10000 path         h= 34 others=  284  largest |e| =   293   largest |e + others of length <= t|, t <= n - sigma =   23
+n=  10000 binary       h= 34 others=  158  largest |e| =    96   largest |e + others of length <= t|, t <= n - sigma =   12
+n=  10000 attach       h= 34 others=  194  largest |e| =   191   largest |e + others of length <= t|, t <= n - sigma =   22
+n=  10000 uniform      h= 34 others=  236  largest |e| =   239   largest |e + others of length <= t|, t <= n - sigma =   23
+n=  10000 preferential h= 34 others=  119  largest |e| =   108   largest |e + others of length <= t|, t <= n - sigma =   36
+n=  10000 hubpath      h= 34 others=   99  largest |e| =    99   largest |e + others of length <= t|, t <= n - sigma =   34
+n=1000000 path         h=334 others= 2984  largest |e| =  3142   largest |e + others of length <= t|, t <= n - sigma =  174
+n=1000000 binary       h=334 others= 1956  largest |e| =  2034   largest |e + others of length <= t|, t <= n - sigma =  140
+n=1000000 attach       h=334 others= 1950  largest |e| =  2069   largest |e + others of length <= t|, t <= n - sigma =  158
+n=1000000 uniform      h=334 others= 2502  largest |e| =  2632   largest |e + others of length <= t|, t <= n - sigma =  166
+n=1000000 preferential h=334 others= 1229  largest |e| =  1274   largest |e + others of length <= t|, t <= n - sigma =  208
+n=1000000 hubpath      h=334 others=  999  largest |e| =   999   largest |e + others of length <= t|, t <= n - sigma =  291
