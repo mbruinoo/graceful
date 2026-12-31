@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 02:42 UTC (every tree, machine-checked by its writer)
+
+* The every-tree result (error about four times the square root of the size) is now also written and checked in Lean. A second run is still to come. Nothing else is running.
+
 ## 31 Dec 02:30 UTC (every tree; status not yet set)
 
 * Every tree, however its branches spread, can be numbered so the lengths are nearly evenly spread, with an error about four times the square root of its size. Both referees passed it.
