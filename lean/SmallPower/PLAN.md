@@ -124,3 +124,28 @@ to 3 are the separate `Arrangement.Good`; layers are bounded by `ht w < D` for `
 No wrong step found in sections 1 to 4 (as far as formalised) nor in reading 5 to 7. To be made explicit in stage 2:
 drafts are over finitely many cells (fresh reader, repair 1); (5) between cell borders (repair 2); `R+1 ≤ 2R` in (0)
 (repair 4).
+
+## Stage 2: done (31 Dec 2026), in the ε form
+
+`SmallPower.theorem3`, `SmallPower.small_power_layers` and `SmallPower.small_power` ([`Main.lean`](Main.lean)) compile
+with no `sorry` and only `propext`, `Classical.choice`, `Quot.sound` ([`Axioms.lean`](Axioms.lean)). `lake build SmallPower`.
+
+```lean
+theorem small_power_layers : SmallPowerLayers  -- every D: error ≤ n^(1/D) · C · (clog 2 n)^E, C and E from D
+theorem small_power : SmallPowerEps            -- every ε > 0: error ≤ K · n^ε
+```
+
+**Not proved in Lean:** the page's explicit form `SmallPowerStatement` (one `K` for all `D`, exponent `expo D`). The
+constants of the Lean proof are larger than the page's (`r = (5R)^(2^(D+1))`, `L` with a factor `r`, `Q` with `r²L²`,
+and `N₀ = 4·Q^(3D+10)`), so it does not follow. Theorem 2 of the page is not formalised.
+
+| Page | File |
+|---|---|
+| Theorem 3 assumed, everything else derived | [`Outer.lean`](Outer.lean) |
+| §5, §6 drafts, moments, clock, the induction | `PlanDefs`, `PlanBasic`, `Clock`, `Induction`, `Drafts`, `Step`, `Shares`, `Moves`, `Induct` |
+| §7 places and numbers | `Rows`, `Place`, `Count7`, `Transfer`, `Slots`, `Times`, `Edges`, `Total`, `Number` |
+| §4 Lemma 2, families | [`Sorting.lean`](Sorting.lean) |
+| §4 coordinates, order, constants; Theorem 3 | [`Main.lean`](Main.lean) |
+
+No wrong step was found in the page. What differs: the constants; the coordinates are an orthonormal basis of the span
+of the family's vectors; families are ordered by sorting on (has children, time unit).

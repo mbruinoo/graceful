@@ -4,6 +4,7 @@ import SmallPower.Count
 import SmallPower.Choice
 import SmallPower.Tree
 import SmallPower.Regular
+import SmallPower.Main
 
 /-! The axioms used by the results. -/
 
@@ -14,3 +15,6 @@ import SmallPower.Regular
 #print axioms SmallPower.exists_arrangement
 #print axioms SmallPower.regular
 #print axioms SmallPower.Plan.inv_all
+#print axioms SmallPower.theorem3
+#print axioms SmallPower.small_power_layers
+#print axioms SmallPower.small_power
