@@ -1,0 +1,4 @@
+# Brief: referee, then reader, for the fronts from forks (31 Dec 2026)
+**Model:** Sonnet twice, fresh and separate (short arguments by hand, one finite table). **Page:** [`FRONTS.md`](../../src/blurred/FRONTS.md), sections 1 to 3.
+**Referee A:** Theorem 1 line by line (where the largest value of 2/(1+y) − 1/y lies; both ends of an edge of place z < Z; two nodes at one distance); the corollary's 13; Theorem 2: (a) to (c) from [`fronts_blocks.txt`](../../src/blurred/fronts_blocks.txt) with an own program sharing no code, fronts built for K to 5, the claim that K = 5 contains all comparisons, middle not reached; Proposition 3; Lemma 4 (count, bounded degree). The picture's 67-node tree from the definition. Report `tools/meet/referee/fronts_A.md`.
+**Reader B, if it stands:** `notes/proofs/fronts_B_31dec.md`, clean, own check. The deputy starts B without asking.
