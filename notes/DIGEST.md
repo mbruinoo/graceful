@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 12:50 UTC (the every-tree result is checked by computer)
+
+* **The every-tree result now passes a Lean proof check**: for every ε, every tree can be numbered with error at most a constant times n^ε. The page's explicit constants are not in Lean.
+* Running: the exact result without its two big bunches of leaves.
+
 ## 31 Dec 12:00 UTC (a first exact class from the new method: Proved)
 
 * **Very large trees with two big bunches of leaves, many smaller pairs of leaves, and otherwise modest branching are graceful** (Proved, README 49; [page](proofs/two_stars_B_31dec.md)). The size where it starts is not computed.
