@@ -1,0 +1,87 @@
+# Lean plan: trees with two leafy nodes are graceful
+
+Page: [`two_stars_B_31dec.md`](../../notes/proofs/two_stars_B_31dec.md). Brief:
+[`2026-12-31_lean_two_stars.md`](../../notes/briefs/2026-12-31_lean_two_stars.md).
+
+## The theorem
+
+`IsGraceful` is the one in [`GTCStatement.lean`](../GTCStatement.lean). `n` is the number of nodes, `leaves G v` the
+number of neighbours of `v` of degree 1, `inner G v = degree v - leaves G v`.
+
+```lean
+def TwoStarsStatement : Prop :=
+  ∀ γ : ℝ, 0 < γ → γ ≤ 1/10 → ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ,
+    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], G.IsTree →
+      n₀ ≤ Fintype.card V → ∀ u v : V, u ≠ v →
+      (n : ℝ) ^ (1 - c) ≤ leaves G u → (n : ℝ) ^ (1 - c) ≤ leaves G v →
+      (n : ℝ) ^ (1 - c) ≤ #{w | w ≠ u ∧ w ≠ v ∧ 2 ≤ leaves G w} →
+      (∀ w, w ≠ u → w ≠ v → (G.degree w : ℝ) ≤ n ^ (1/2 - 2*γ)) →
+      (inner G u : ℝ) ≤ n ^ (1/2 - 2*γ) → (inner G v : ℝ) ≤ n ^ (1/2 - 2*γ) →
+      ∃ f : V → ℕ, IsGraceful G f
+```
+
+## Where chance ends
+
+Everything after §6 of the page sees only this: a placement of the rest, described by
+
+* `M` even, `u` on `0`, `v` on `M`; the zone `Z` (whole fold pairs);
+* the free numbers left over `Y0` and free lengths left over `D0`, `|Y0| = |D0| ≠ 1`, `ΣY0 + ΣD0` even (★);
+* the numbers `C` of the cherries, the numbers `α`, `β` of leaves of `u`, `v` still to place (`α` even);
+* **enough candidates**: for every `y0 ∈ Y0`, `d0 ∈ D0`, more than `200·#{d ∈ D0 : d ≥ d0} + 100` values of `t`
+  for the repair, and for every cherry more than `100·|C| + 100` values of `y`.
+
+That is the structure `Ready` in [`Greedy.lean`](Greedy.lean). The tests of §5 give it: at the end of the placing
+a repair test *is* `#candidates / n`, `D_z` bounds `#{d ∈ D0 : M - d ≤ z}`, and `R` bounds `|Y0|`.
+
+## No measure theory
+
+Every chance in §§3–6 is a finite product or a finite sequence of draws.
+
+* §3–5 (independent fold pairs): weights `p(ω) = Π_i p_i(ω_i)` on `Π_i Fin 3`. McDiarmid is proved from
+  Hoeffding's lemma for a finite law, by induction over the coordinates: `E exp(t(f - E f)) ≤ exp(t² Σc_i²/8)`.
+* §6 (one piece after another): a finite tree of choices. `E[exp(λ X_k)]` is bounded by backward induction with the
+  same lemma for the law of one piece; `X` is stopped at the first bad time.
+* Azuma in the page's maximal form is not needed: a union over the at most `n` times costs a factor `n`.
+
+Mathlib has Azuma–Hoeffding for sub-Gaussian martingales (`Probability.Moments.SubGaussian`), not McDiarmid. The
+finite version is shorter than setting up the measure spaces. Hall's theorem is in Mathlib and is used.
+
+## Lemmas
+
+| Page | Lean | File | Size | State |
+|---|---|---|---|---|
+| §1 the moves | `cherry_hi`, `cherry_lo`, `repair_even`, `repair_odd` | `Finish` | 100 | done |
+| §1 Lemma 1 | `fill` | `Finish` | 200 | done |
+| §1 Lemma 2 | `even_apart`, `odd_apart`, `nodup_of_not_clash` | `Coincide` | 140 | done |
+| §1 (★), the tree | parity of `Y0`, `D0`; partial labelling + finish → `IsGraceful` | `Glue` | 280 | done |
+| §2 Lemma 3 | `b_count`, `h_count`, `h_vs_b`, `sum_h_eq_sum_b`, bounds | `Strip` | 380 | done |
+| §7 choice | `pick`, `repairs`, the cherries, Hall | `Pick`, `Greedy`, `Seven` | 900 | done |
+| §7 numbers | tests → `Ready` | `Tests` | 150 | done, except the floors `Φ°` |
+| §3 special nodes, `S`, pieces | the cutting with parent maps (as in `SmallPower/Cut`) | | 500 | stage 2 |
+| §3–4 finite McDiarmid, Lemma 4 | | | 500 | stage 2 |
+| §4 free draw, §6.1 spread | the draw on a piece as a product over its nodes in order | | 500 | stage 2 |
+| §6.2–6.4 laws and mean change | the heart; symmetric kernel `W`, averaging | | 1200 | stage 2 |
+| §6.5–6.6 stopping, Gronwall, the last piece | | | 400 | stage 2 |
+
+## Stage 1: done (31 Dec 2026)
+
+`lake build TwoStars`: no `sorry`; [`Axioms.lean`](Axioms.lean) shows only `propext`, `Classical.choice`, `Quot.sound`.
+The theorem is **stated, not proved** ([`Statement.lean`](Statement.lean)).
+
+* `graceful_of_ready` ([`Tests.lean`](Tests.lean)): the interface. A labelling of the rest whose left-overs have
+  enough candidates (`Ready`) completes to a graceful labelling of the tree.
+* `star` ([`Glue.lean`](Glue.lean)): the parity (★).
+* `left_nums`, `left_lens`, `enough`: what the tests `R` and `D_z` and a repair test give.
+
+**Left to stage 2 from §7:** the floors `Φ° ≥ ε^10·z/(2000 n)` of the repair tests and the `ε²n/5` candidates of each
+cherry. Both are facts about the random start, so they belong with §3 and §5.
+
+No wrong step was found in §§1, 2, 7.
+
+## Where the page needs a word for Lean
+
+* §2: the `O(1/w)` are explicit: `w·b(ℓ)` is within 1 of `min(M−ℓ, w)`, `w·2h(x)` within 2 of
+  `w + min(t,w) − max(0,z₀−t)`; `h ≤ 1` holds exactly. `n − 2w ≤ n′` uses `M ≥ n − 4` and `w` large.
+* §2: `sum_h_ge` gives `n′ ≥ M − 1 − (w + z₀ + 1 + M/w)`, enough for `n − 2w ≤ n′`.
+* §7: "O(βz + …) are spoiled" becomes the counts `200·i + 100`. The forbidden set holds the cherries' fold pairs
+  as well as the numbers', which is stricter than needed and costs nothing.
