@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 31 Dec, 07:07 UTC: The captain answers: README 48 in gracesize words is the headline, verify it hardest; Gnang stays a claim; pace for seven days. Done: README 48 says gracesize, names 5n/7 (Rosa, Širáň), and has reader B's one ln n (I had copied the first writer's ln⁵). Ordered: [one fresh stronger read each](briefs/2026-12-31_audit_47_48.md) of README 48 and of "below √n" (both had a stronger reader B and a Sonnet referee A).
 * 31 Dec, 07:06 UTC: Morning round: explainer 10 has the two improvements; daily message to the captain sent; [literature pass on README 47 and 48](briefs/2026-12-31_nearly_literature.md) ordered (Sonnet). Running: exponent down.
 * 31 Dec, 07:02 UTC: Tighter constant **Proved** (README 47): (5/4)√(2n) + 3n^(1/3) + 8n^(1/6) + 20; [reader B](proofs/tighter_B_31dec.md) read, check rerun. New week since 07:00. Running: exponent down.
 * 31 Dec, 06:57 UTC: **Every tree below √n: Proved** (README 47): K·n^(1/2 − 1/320). Referee A stands, reader B passes and answers A; I read sections 6 to 9 of [the clean page](proofs/below_half_B_31dec.md) with the powers followed by hand, no gap, and ran its check. Next, after the reset: [how far down the exponent goes](briefs/2026-12-31_exponent_down.md).
