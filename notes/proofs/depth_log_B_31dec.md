@@ -12,7 +12,7 @@ By hand; no step rests on a program.
 *Why it matters.* For a general tree the best exponent of n we have is [6/13](exponent_down_B_31dec.md). At fixed depth nothing of a power of n is left, so whatever keeps the exponent above 0 is depth. This replaces the bound of [every_depth_B](every_depth_B_31dec.md), which was only below n^ε. For D ≤ 3, [uneven_B](uneven_B_31dec.md) is much better (fourth power).
 
 **Reader B's check:** [`DEPTH_LOG.md`](../../src/blurred/DEPTH_LOG.md) **passes.** No fatal gap. [Referee A](../../tools/meet/referee/depth_log_A.md)'s repairs are right and are in. Idea and plan are the writer's: *a child keeps its family, whichever family its parent is in*, and *the clock*.
-**Changed here:** (a) an explicit exponent, with a constant that does not depend on D (the writer's remark on growing D is proved by this); (b) 2|U| in place of K_D·|U|; (c) families with nothing below them go last and are never grouped, so nothing is 0/0; (d) the smallest intervals are followed from the moment they are cut (section 5, "Lengths"): the original's "at least τ/2" had no room left after later changes of the clock; (e) edges are counted along the drafts, as in every_depth_B, so ties do no harm; (f) one family-size inequality of the original, its (3), is not needed. (c) to (f) are small, but the constants and the count are rewritten, so a fresh reader should follow. No status is set here.
+**Changed here:** (a) an explicit exponent, with a constant that does not depend on D (the writer's remark on growing D is proved by this); (b) 2|U| in place of K_D·|U|; (c) families with nothing below them go last and are never grouped, so nothing is 0/0; (d) the smallest intervals are followed from the moment they are cut (section 5, "Lengths"): the original's "at least τ/2" had no room left after later changes of the clock; (e) edges are counted along the drafts, as in every_depth_B, so ties do no harm; (f) one family-size inequality of the original, its (3), is not needed. (c) to (f) are small, but the constants and the count are rewritten, so a fresh reader followed: [the page stands](depth_log_fresh_31dec.md); the six repairs in wording found there are in.
 
 ![](../../figures/depth_log.png)
 
@@ -29,11 +29,11 @@ By hand; no step rests on a program.
 
 **Choice.** *Items choose one of their options, with given chances. There are rows; each option adds a number to each row, in absolute value at most b over all rows together. Then one can choose so that every row ends within 2b of its expected value.* (Beck and Fiala's method.)
 *Proof.* Start with the chances. An option is open while its value is strictly between 0 and 1. Keep the sum 1 of each item, and every row on which the open options have total absolute weight above 2b. With f open options there are at most f/2 items with open options (each has two), and fewer than f/2 such rows. So there are fewer conditions than unknowns; move along a line until one more option closes. A row that is no longer kept changes by at most 2b from then on. ∎
-*Along a line:* let the options have places on [0, n′]. Take as rows all halves, quarters, … of the line, 2λ+3 levels. The first part of the line up to any place is a union of one interval per level. We use cells n′/n² wide or less; each item is spread over at least n′/(4n), so a cell expects O(1) items and does no harm.
+*Along a line:* let the options have places on [0, n′]. Take as rows all halves, quarters, … of the line, 2λ+3 levels. The first part of the line up to any place is a union of one interval per level. We use cells n′/n² wide or less; each item is spread over at least n′/(4n), so a cell expects O(1) items and does no harm. The cells are also cut at the moments of T_ℓ, which are fixed before the drafts of F_ℓ, and no draft is itself a moment.
 
 ## 2. Families
 
-**Constants.** They depend on n and D only, in this order. K is absolute and may change; K₀ is a large absolute number.
+**Constants.** They depend on n and D only, in this order. K is absolute and may change; all K, also the one in ρ, are fixed first, then the large absolute number K₀.
 
 | name | value | what for | depends on |
 |---|---|---|---|
@@ -70,7 +70,7 @@ n′ = n − |U|. (If n′ = 0 then n ≤ |U| and the Theorem is trivial.)
   **max a ≤ Lā, and (average of a²) ≤ Lā².** (1)
 
 *Coordinates u:* a basis of the linear functions of V on F in which the average of uuᵀ is 1. Then |u_i| ≤ √L and |u|² ≤ rL. *An error of e units* is an error of at most e in every coordinate of a sum of u's or of uuᵀ's. For the same sum of a linear a it is an error of at most √r·e·(average of a²)^(1/2); for a ≥ 0 at most √(rL)·e·ā.
-f_G(v) = number of children of v in the family G. *Mass* m(v) = number of nodes of families below v. Both are linear in V(v): m = Σ_G Σ_(c in G)(1 + m(c)).
+f_G(v) = number of children of v in the family G. *Mass* m(v) = number of nodes of families below v, after Z has joined U: what hangs below a node of Z does not count. Both are linear in V(v): m = Σ_G Σ_(c in G)(1 + m(c)).
 *Lane* (F, G): the children in G of nodes of F. Lane (U, G): the children in G of nodes of U. If the lane (F, G) is not empty, f_G ≥ 1 somewhere, so by (1) f̄_G ≥ 1/L and
 
   **|G| ≥ |F|/L.** (2)
@@ -111,7 +111,7 @@ We need 0 ≤ θ_v ≤ 1 on g_j, j ≥ 1, with **Σθ_v·V(v) = x_j, Σ(1−θ_v
 
   **both are x_j(A).** In the last stretch each end expects half of all. So Π for G is the same at both ends. (5)
 
-For the last stretch put x_(J−1) := half of the sum over Σ_(g_(J−1))θV and the extra nodes. As all of F together is P_s(n′) + P_(s′)(n′), (4) gives x_(J−1) = Π(n′) − Π(t_(J−1)) ± 2E units. For j < J−1 also x_j = Π(t_(j+1)) − Π(t_j) ± 2E units. (6)
+For the last stretch let x* be half of [Σ_(g_(J−1))θV + the sum of V over the extra nodes]. The shares of g_(J−1) use x_(J−1) as in (4); **everywhere below, and in the clock, x* takes the place of x_(J−1) for the last stretch.** As all of F together is P_s(n′) + P_(s′)(n′), (4) gives x* = Π(n′) − Π(t_(J−1)) ± 2E units; x_(J−1) of (4) is the same up to 2E units. For j < J−1 also x_j = Π(t_(j+1)) − Π(t_j) ± 2E units. (6)
 
 ## 4. The clock
 
@@ -165,7 +165,7 @@ In the new clock's sums the amount of levels ≥ i in I before t is Sφ − (old
 
   φ′ = φ ± 4δ₀/(S + Q − 2δ₀).
 
-S + Q is at least the whole mass below F in I, which by (a) is at least |F|μ_F|I|/(2n′); as |I| ≥ τ_F/2 this is at least M_Fμ_F/2, far above δ₀. (So all sums are above 0.) So within I the moment moves by at most Kδ₀n′/(|F|μ_F) ≤ K√(rL)·E·n′/|F|, plus at most what the ends of I move. Over ℓ ≤ R levels, by (0), this is at most Λn′/|F|. ∎
+S + Q is at least the whole mass below F in I, which by (a) is at least |F|μ_F|I|/(2n′); as |I| ≥ (1−2η)τ_F in the old clock ("Lengths"), this is at least M_Fμ_F/2, far above δ₀. (So all sums are above 0.) So within I the moment moves by at most Kδ₀n′/(|F|μ_F) ≤ K√(rL)·E·n′/|F|, plus at most what the ends of I move. Over ℓ ≤ R levels, by (0), this is at most Λn′/|F|. ∎
 
 *(The first family of the list is the case ℓ = 1, I = [0, n′], S = 0. A lane that skips heights needs nothing special: only the level of its parents counts.)*
 
@@ -174,7 +174,7 @@ S + Q is at least the whole mass below F in I, which by (a) is at least |F|μ_F|
 All times are now in the last clock C. The **model:** in every stretch each lane puts its amount evenly, with the same amount at each end; children of a group at one end in the last stretch are half at each end. By (7) the model has exactly y/2 nodes at each end before y.
 
 **Drafts, places, model.** *A node of an inner family G is placed within 4τ_G of its model time.* Its model time is the draft's fraction of the stretch of its parents, read in C. By (c), going to C the ends of that stretch, and all moments of G, move by at most ητ_G each: T_i ⊂ T_ℓ, and from G's step ℓ on. The node is placed at most one interval, 2τ_G, from its draft. For outer G the difference is 0. ∎
-By (a) a piece of time of length Kτ_G expects at most KM_G nodes of G at each end. So with (3′):
+By (a) a piece of time of length Kτ_G expects at most KM_G nodes of G at each end. ((a) speaks of the clock of G's step; by (c) the piece comes from one at most 2ητ_G longer in that clock, in every lane.) So with (3′):
 
   **at each end, before any y, the nodes placed are y/2 ± δ, δ ≤ (R+1)²·K·Λ^(2D).** (8)
 

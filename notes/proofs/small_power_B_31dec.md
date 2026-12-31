@@ -76,7 +76,7 @@ So for the edges to parent sets, orientations play the part of ends, "same orien
 
 ## 4. Families of sets
 
-**Constants.** They depend on n and D only, in this order. K₀ is a large absolute number.
+**Constants.** They depend on n and D only, in this order. All K, also the one in ρ, are fixed first, then the large absolute number K₀.
 
 | name | value | what for | depends on |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Kept are now the edges inside sets of families and from them to their parent set
   **max a ≤ Lā, (average of a²) ≤ Lā².** (3)
 
 *Coordinates u:* a basis of the linear functions of V on F in which the average of uuᵀ is 1. So |u_i| ≤ √L, |u|² ≤ rL. *An error of e units* is an error of at most e in every coordinate of a sum of u's or of uuᵀ's; for the same sum of a linear a it is at most √r·e·(average of a²)^(1/2), for a ≥ 0 at most √(rL)·e·ā. *E units, for a ≥ 0, is so at most Λā/(K(R+1))*, and at most ΛS/(K(R+1)) if a ≤ S.
-Linear in V and ≥ 0 are: s = s⁰+s¹; e; c; f_G(v), the number of child sets in the family G; the *mass* m(v), the number of nodes in all sets of families below v (m = Σ over child sets w in families of s_w + m(w)); and
+Linear in V and ≥ 0 are: s = s⁰+s¹; e; c; f_G(v), the number of child sets in the family G; the *mass* m(v), the number of nodes in all sets of families below v, where what hangs below a set of Z does not count (m = Σ over child sets w in families of s_w + m(w)); and
   b_v := s_v − 1 − e_v, b′_v := Σ(c_w − 1) over the child sets in families. By (1) b_v − b′_v =: z_v is the same sum over the child sets in Z, so z_v ≥ 0, and all z_v together are at most z*. s, e, b, b′ and z are at most S.
 *Lane* (F, G): the child sets in G of sets of F. Lane (U*, G): those of sets of U*. If (F, G) is not empty, f_G ≥ 1 somewhere, so by (3) f̄_G ≥ 1/L and
 
@@ -139,7 +139,7 @@ Let Π(t) be the expected sum of (u, uuᵀ) over the sets of F of one orientatio
   **P₊(t), P₋(t) = Π(t) ± E units;** (5)
 
 and for each lane, each orientation, and separately for child sets with the orientation of their parent and with the other one, the number of edges to parents (weight c) of the sets drafted before t is the expected one ± ρ. (5′)
-(Rows: for each orientation the coordinates of u and uuᵀ, divided by L; and the weights c. So b ≤ (r² + r + 2)(2λ+3). A set is spread over a piece of time at least n′/n long, so a cell expects at most about one set and does no harm.)
+(Rows: for each orientation the coordinates of u and uuᵀ, divided by L; and the weights c. So b ≤ (r² + r + 2)(2λ+3). A set is spread over a piece of time at least n′/n long, so a cell expects at most about one set and does no harm. The cells are also cut at the moments of T_ℓ, which are fixed before the drafts of F_ℓ, and no draft is itself a moment.)
 
 *Moments.* Cut each interval I of level ℓ−1 into max(1, ⌊|I|/τ_F⌋) equal parts. This gives T_ℓ: 0 = t₀ < t₁ < … < t_(J−1), and t_J = n′. **Every interval of level ℓ has a length between τ_F/2 and 2τ_F** ("Lengths", section 6).
 
@@ -151,7 +151,7 @@ and for each lane, each orientation, and separately for child sets with the orie
 
 (x_(j−1) + x_j = Σ_(g_j)V = P_σ(t_(j+1)) − P_σ(t_(j−1)). Second: 2Σ_(q<j)x_q = Σ_(g₀)V + … + Σ_(g_(j−1))V + x_(j−1) = P_(σ′)(t_j) + P_σ(t_(j−1)) + x_(j−1).) So sums over many moments have no larger error than one term.
 We need 0 ≤ θ_v ≤ 1 on g_j, j ≥ 1, with **Σθ_v·V(v) = x_j, Σ(1−θ_v)·V(v) = x_(j−1);** section 6.
-For the last stretch let x_(J−1) be half of [Σ_(g_(J−1))θV + the sum of V over the extra sets]. All of F is P₊(n′) + P₋(n′), so by (6) x_(J−1) = Π(n′) − Π(t_(J−1)) ± 2E units. For j < J−1, by (6), x_j = Π(t_(j+1)) − Π(t_j) ± 2E units. (7)
+For the last stretch let x* be half of [Σ_(g_(J−1))θV + the sum of V over the extra sets]. The shares of g_(J−1) use x_(J−1) as in (6); **everywhere below, and in the clock, x* takes the place of x_(J−1) for the last stretch.** All of F is P₊(n′) + P₋(n′), so by (6) x* = Π(n′) − Π(t_(J−1)) ± 2E units; x_(J−1) of (6) is the same up to 2E units. For j < J−1, by (6), x_j = Π(t_(j+1)) − Π(t_j) ± 2E units. (7)
 
 *The child sets.* Let G be a family and A(v) the sum of some product V(w)_i·V(w)_j over the child sets w of v in G: linear in V(v). In stretch j < J−1 of F one orientation expects Σ_(g_j)θA, the other Σ_(g_(j+1))(1−θ)A, and **both are x_j(A). In the last stretch each expects half of all.** So Π for G is the same for both orientations. (8)
 
@@ -200,14 +200,14 @@ In the new sums the amount of levels ≥ i in I before t is φS_I − (old mass 
 
   φ′ = φ ± 4δ₀/(S_I + Q_I − 2δ₀).
 
-S_I + Q_I is at least the whole old mass below F in I, by (a) at least |F|μ_F|I|/(2n′); as |I| ≥ τ_F/2 this is at least M_Fμ_F/2, far above δ₀. (So all sums are above 0.) So within I the moment moves by at most Kδ₀n′/(|F|μ_F) ≤ K√(rL)·E·n′/|F|, plus at most what the ends of I move. Over ℓ ≤ R levels, by (0), at most Λn′/|F|. ∎
+S_I + Q_I is at least the whole old mass below F in I, by (a) at least |F|μ_F|I|/(2n′); as |I| ≥ (1−2η)τ_F in the old clock ("Lengths"), this is at least M_Fμ_F/2, far above δ₀. (So all sums are above 0.) So within I the moment moves by at most Kδ₀n′/(|F|μ_F) ≤ K√(rL)·E·n′/|F|, plus at most what the ends of I move. Over ℓ ≤ R levels, by (0), at most Λn′/|F|. ∎
 
 ## 7. The count
 
 All times are now in the last clock C. **The model:** in every stretch each lane puts its amounts evenly, the same for both orientations, so 2x_b(…) in all; and child sets of a group in the last stretch are half of each orientation. By (9) the model has y nodes before y; **half of them low:** low are the nodes of colour 0 in + and of colour 1 in −, and both orientations carry the same amounts of s⁰ and s¹.
 
 **Places against the model.** *A set of an inner family G is placed within 4τ_G of its model time,* that is of the draft's fraction of the stretch of its parents, read in C. By (c) the ends of that stretch and all moments of G move by at most ητ_G each from G's step on, and the set is placed at most one interval, 2τ_G, from its draft. For outer G the difference is 0. ∎
-By (a), in a piece of time of length Kτ_G the sets of G expected have together at most KM_G·ā of any linear a ≥ 0. Let **δ := S·Λ^(2D+1).** With (5) and M_G ≤ Λ^(2D), added over all families:
+By (a), in a piece of time of length Kτ_G the sets of G expected have together at most KM_G·ā of any linear a ≥ 0. ((a) speaks of the clock of G's step; by (c) the piece comes from one at most 2ητ_G longer in that clock, in every lane.) Let **δ := S·Λ^(2D+1).** With (5) and M_G ≤ Λ^(2D), added over all families:
 
   **at each end, before any y, the planned places have y/2 ± δ nodes.** (10)
 
