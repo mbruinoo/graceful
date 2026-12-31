@@ -1795,3 +1795,9 @@ A path is to fill a block of numbers and lengths that has a few holes. Count eve
 A node with two neighbours that gets its number at the very end. If its neighbours are on numbers a fixed even distance apart, its two lengths are always the same distance apart, so it can be treated like a waiting leaf. In the picture, orange: node 8 lies between 27 and 29 and uses the lengths 19 and 21.
 
 ![a graceful tree of 36 nodes with two leaves, and its linear diagram; four nodes placed last in orange](figures/path_finish.png)
+
+## Fan
+
+A way to place the longest edges of a tree with few leaves: rows of 1, 2, 3, … numbers, by turns from the lower and the upper end of the number line. Each path comes in from the bottom row, turns at the middle of some row, and goes out again. All the longest lengths are used once each. Right in the picture: a real graceful tree of 28 nodes that begins this way.
+
+![the fan and a graceful tree of 28 nodes that contains its first two paths](figures/path_fan.png)

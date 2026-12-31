@@ -7,6 +7,7 @@
 * **One rule decides nearly every small case.** Let a path fill a block of numbers and lengths that has a few holes. List the edges by low + high, smallest first. The sum of the first k can never be less than the k cheapest edge ends on each side. The difference is the **slack**. If the slack is negative somewhere, no path exists (Lemma 1). If it is never negative, a path was found in 769 of 853 cases, with up to 28 numbers and 1 to 7 holes (**Observation**, random samples).
 * **The leaf share may tend to 0 (Theorem 4, unrefereed):** every large tree with degrees at most Δ and at least n/(ln n)^c leaves is graceful, c > 0 depending on Δ; and with only n^(1−c) leaves if one short path has enough branch nodes. By the method of the [leafy proof](../../notes/proofs/leafy_B_31dec.md), with two of its steps replaced (§1).
 * **An exact finish without leaves (Theorem 5, unrefereed):** if evenly spread nodes with two neighbours are placed last, and their neighbours are a fixed even distance apart, all remaining numbers and lengths can be used exactly once. The theorem for plain leaves is used as it stands (§4).
+* **An exact start for a strip (Lemma 6, unrefereed, short proof by hand):** rows of 1, 2, 3, … numbers, joined so that the longest edges all occur once and every number but those of the last row is finished. It is as wide as the slack rule allows, up to a constant (§4.1).
 * **Bounded number of leaves, all stretches long:** this is Kotzig's conjecture of 1973 (his Remark 13: of each shape, only finitely many trees lack an α-labelling). For *one* long stretch it is his Theorem 6, **Classical**. Layer-by-layer growth cannot do it (§2); blocks filled exactly can.
 
 ![left: a path on a block with two holes and its slack; right: a graceful tree of 35 nodes built from three paths, and its linear diagram](../../figures/pathlike.png)
@@ -184,22 +185,47 @@ So (S1)–(S4) hold with probability 1−o(1), and Theorem 1 there gives the mat
 
 **What is left over from an earlier step** can be covered, too (*sketch*). A slot or a number left over: as for leaves. A single *length* ℓ₁ left over needs a partner: a node between neighbours x and z uses ℓ₁ and ℓ₂ if z−x is ±ℓ₁±ℓ₂. Keep n^(1−30c) loose nodes with random neighbours. First exchange ℓ₁: use it together with a loose length s, of which the partner s′ is then alone; there are many choices for s′. Do the same for ℓ₂, until the difference of some loose node fits s₁′ and s₂′. So single lengths are removed two at a time, and their number must be even.
 
-## 4.1 What is still missing for a bounded number of leaves
+## 4.1 The widening: a fan, exact and by hand
 
-*Spiders with equal legs* are **Classical** (Bahls, Lake, Wertheim 2010: legs that differ by at most 1). For *any shape with all stretches at least αn nodes* (α > 0 fixed, n large; Kotzig's Remark 13 in proportion) the plan is now:
+![left: the fan, rows of 1, 2, 3, … numbers; middle and right: a real graceful tree of 28 nodes with three leaves that contains the first two paths of the fan](../../figures/path_fan.png)
 
-1. **Skeleton.** Branch nodes far out, leaves further in, a few edges with a large offset, so that the slack is ≥ 0 at every level and large in between. *Not done for all shapes; the formula of §2 makes it a problem in a few real numbers.*
-2. **Widening.** From an exact zigzag (slack 0) to a strip of width w, where w is a small power of n. **This is the gap.** After a hole that gives slack, the slack at distance r is about r, so the strip can only have width about √r. The first steps are at constant size, where random choices are no help and where nothing may be left over. Within a zigzag of i numbers the slack is about i²/4, so patterns made of such zigzags are what I would try, by hand.
-3. **The strip,** window by window, w numbers at a time: the method of the leafy proof with the law of constant width, whose modes are only the counts in the middle; before the middle the sums must be kept right as well.
-4. **The end:** the last window in the middle, w numbers and the lengths up to about w, where all sides are possible: Theorem 5.
+*Rows of 1, 2, 3, … numbers, by turns low and high. In each odd row the middle node turns: both its edges go down. Right: the fan's 12 edges are the 12 longest of a real graceful tree.*
 
-*So the finish is no longer the missing piece; the widening is.* It is the mirror image of the start that is missing in §1.6.
+> **Lemma 6 (the fan; unrefereed).** *For every J there are J vertex-disjoint paths that use each of the places 0, …, 2J(J+1)−1 exactly once, the high numbers 0, …, J(J+1)−1 with two edges each, the low numbers 0, …, J²−1 with two edges each, and of the 2J+1 next low numbers all but the middle one with one edge each.*
+
+*Proof.* Row i (i = 0, 1, …, 2J) has i+1 numbers: the next free ones, low for even i, high for odd i. For h = 1, …, J let rows 2h−2, 2h−1, 2h start at low a = (h−1)², high b = h(h−1), low c = h². For 0 ≤ i < h take the edges
+
+| from row 2h−2 to 2h−1 | place | from row 2h−1 to 2h | place |
+|---|---|---|---|
+| low a+h−1+i, high b+i | a+b+h−1+2i | high b+i, low c+h+1+i | b+c+h+1+2i |
+| low a+i, high b+h+i | a+b+h+2i | high b+h+i, low c+i | b+c+h+2i |
+
+*Places.* a+b+h−1 = 2h(h−1), so the first two lists fill 2h(h−1), …, 2h(h−1)+2h−1. And b+c+h = 2h², so the last two fill 2h², …, 2h²+2h−1. The next h starts at 2h(h+1) = 2h²+2h. ∎(places)
+*Edges at a number.* Row 2h−2 has the 2h−1 numbers a, …, a+2h−2; the lists use a+h−1, …, a+2h−2 and a, …, a+h−1: each once, the middle one a+h−1 twice. Row 2h−1 has b, …, b+2h−1: each once upwards, once downwards. Row 2h has c, …, c+2h: c+h+1, …, c+2h and c, …, c+h−1: each once, except the middle one c+h; that one gets its two edges from the next h.
+*Paths.* Every number has at most one edge to the row above. So there is no cycle, and each path has exactly one turning node: J in all. ∎
+
+*Checked* for J ≤ 40 ([`path_fan.py`](../figs/path_fan.py), [output](path_fan.out)). The rows were found by a search over row sizes; the formulas and the proof are by hand.
+
+**Why this is the right shape.** After T = 2J(J+1) places the last row is about √(2T) numbers wide. By Lemma 2 no start can be wider than about √T times a constant, so the fan is as wide as possible, up to the constant. It exists at *every* size. So a plan for a large tree can begin with T = n^c places: then the strip is already about n^(c/2) wide, and no step has to be made at constant size. All pieces of the fan are bare paths of at most 4J+1 nodes; one long stretch can take them all.
+
+## 4.2 The plan now, for a bounded number of leaves
+
+*Spiders with equal legs* are **Classical** (Bahls, Lake, Wertheim 2010: legs that differ by at most 1). For *any shape with all stretches at least αn nodes* (α > 0 fixed, n large; Kotzig's Remark 13 in proportion):
+
+1. **Start:** the fan with n^c places. *Done (Lemma 6).*
+2. **Skeleton:** all branch nodes just after the fan, at depth o(n); all L leaves at numbers near N/(2L). By the formula of §2 the slack rises with slope (L−1)/2 up to level N/L, to about (L−1)N/(2L), and then falls with slope ½ to about 0 at the end. So it is ≥ 0 at every level, *for every shape.* *(A computation with the formula; exact numbers not fixed.)*
+3. **The strip:** window by window, by the method of the leafy proof. The two places of a number x are 2x plus two independent offsets from a law with slowly varying width; any such law, symmetric about 0, uses all numbers and places evenly. What a window leaves over goes to the next one. *Not written. New points: a strand moves at random within the strip and must still have the right number of nodes when it reaches its leaf; the pieces of the fan must be joined in a prescribed order.*
+4. **The end:** a last window in the middle, finished by Theorem 5. *Not written: that the strip delivers what Theorem 5 asks for, and what to do about the narrowing at the end, where the slack falls to about 0.*
+
+*Steps 3 and 4 are what is missing.* Neither has a known obstacle; neither is proved.
 
 ## 5. Prior work
 
 Kotzig, *On certain vertex-valuations of finite graphs,* Utilitas Math. 4 (1973): Lemma 5 (joining), Theorem 4 (ends of a path), Theorem 6 (one edge lengthened), Remark 13 (the conjecture). Cattell, Discrete Math. 307 (2007). Up to four leaves: Huang, Kotzig, Rosa 1982. Equal subdivision of a graceful tree: Burzio, Ferrarese 1998. Seven-edge word: [Liu](https://arxiv.org/abs/2612.24069), Lemma 6.2. A path attached to a graceful graph: [Shan, Zhong](https://arxiv.org/abs/2605.14295), Theorem 2. Two more web searches today found no result on trees with a bounded number of long stretches. Equal legs: Bahls, Lake, Wertheim, Involve 3 (2010), quoted from the survey. The methods behind Theorem 4 are those credited in (B): Adamaszek, Allen, Grosu, Hladký; Ehard, Glock, Joos; Montgomery. The slack rule is of the same kind as the degree conditions of Landau and of Gale and Ryser; not found for labellings in our notes.
 
 ## 6. For the referee
+
+* **§4.1, Lemma 6:** half a page, complete. Not yet searched for in the literature.
 
 0. **§4, Theorem 5:** (S4) with the good residues, and (S3), second row.
 1. **1.4, Lemma 5:** that one step averages χ away, and that the constants of the last stage are not circular.

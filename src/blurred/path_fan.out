@@ -1,0 +1,2 @@
+fan: J=1..40 all right; places 0..2J(J+1)-1, J paths, all numbers with two edges except the last layer of 2J+1
+tree of 28 nodes, leaves [4, 5, 14] branch [9]
