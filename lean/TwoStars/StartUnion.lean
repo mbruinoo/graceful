@@ -13,8 +13,153 @@ open Env State
 /-- the state from which the forms of the tests are read -/
 noncomputable def S00 (B : Start) (n' : ℝ) (q : ℕ) : State := state0 B (fun _ => 3) n' q ∅ ∅
 
+/-- **the number of leaves of `u` in the corner has either parity with a fair chance** -/
+theorem par_chance {B : Start} {G0 : Finset ℤ} {P s τ n n' : ℝ} (R : Reg B P s τ n n') (S : Setup B G0 P)
+    (zH : B.z.toNat ≤ B.H) (out : B.out.card ≤ 1) (uc : ℕ) :
+    1/4 ≤ ex (indep B.prob) B.H (fun ω => if (uc + (univ.filter fun j => ω j = 1).card) % 2 = 0 then 1 else 0) := by
+  have O := S.ok
+  have Pp := R.Pp
+  have np := R.np
+  have s0 := R.s0
+  have ξ0 := O.ξ0
+  have ξ1 := O.ξ1
+  have L := indep_law B.prob B.H (fun j hj a => Start.prob_nn O j hj a) (fun j _ => Start.prob_one (B := B) j)
+  set g : ℕ → Fin 4 → ℝ := fun _ a => if a = 1 then -1 else 1 with hg
+  have val : ex (indep B.prob) B.H (fun ω => ∏ j : Fin B.H, g j (ω j))
+      = ∏ j : Fin B.H, (1 - 2 * B.prob j 1) := by
+    rw [ex_prod B.prob B.H g]
+    refine prod_congr rfl fun j _ => ?_
+    have one := Start.prob_one (B := B) j
+    rw [Fin.sum_univ_four] at one ⊢
+    simp only [hg]
+    norm_num [Fin.ext_iff]
+    linarith
+  -- each factor is in `[0,1]`, and many are `1 - ξ`
+  have rng : ∀ j : Fin B.H, 0 ≤ 1 - 2 * B.prob j 1 ∧ 1 - 2 * B.prob j 1 ≤ 1 := by
+    intro j
+    have nn := Start.prob_nn O j j.2 1
+    refine ⟨?_, by linarith⟩
+    unfold Start.prob
+    split_ifs
+    all_goals first
+      | (simp; done)
+      | (rename_i h _ _; exact absurd h (by decide))
+      | skip
+    all_goals try (norm_num [Fin.ext_iff] at *)
+    all_goals
+      have even := O.even
+      have jH := j.2
+      unfold Start.H at jH
+      have cy := Start.cy_range O (y := ((j:ℕ):ℤ)+1) (by omega)
+      nlinarith [cy.1, cy.2]
+  set J : Finset (Fin B.H) := univ.filter fun j => (j:ℕ) < B.z.toNat ∧ ((j:ℕ):ℤ)+1 ∉ B.out with hJ
+  have cJ : B.z.toNat - 1 ≤ J.card := by
+    set A : Finset (Fin B.H) := univ.filter fun j => (j:ℕ) < B.z.toNat with hA
+    have cA : A.card = B.z.toNat := by
+      have : A = (univ : Finset (Fin B.z.toNat)).image (Fin.castLE zH) := by
+        ext j
+        rw [hA, mem_filter, mem_image]
+        constructor
+        · rintro ⟨_, h⟩
+          exact ⟨⟨j, h⟩, mem_univ _, Fin.ext rfl⟩
+        · rintro ⟨a, _, rfl⟩
+          exact ⟨mem_univ _, a.2⟩
+      rw [this, card_image_of_injective _ (Fin.castLE_injective zH), card_univ, Fintype.card_fin]
+    have bad : (A.filter fun j : Fin B.H => ¬ ((j:ℕ):ℤ)+1 ∉ B.out).card ≤ 1 := by
+      refine le_trans (card_le_card_of_injOn (fun j : Fin B.H => ((j:ℕ):ℤ)+1) (t := B.out)
+        (fun j hj => not_not.1 (mem_filter.1 hj).2) fun a _ b _ e => ?_) out
+      exact Fin.ext (by simpa using e)
+    have split := card_filter_add_card_filter_not (s := A) (fun j : Fin B.H => ((j:ℕ):ℤ)+1 ∉ B.out)
+    have : A.filter (fun j : Fin B.H => ((j:ℕ):ℤ)+1 ∉ B.out) = J := by
+      rw [hA, hJ, filter_filter]
+    rw [this, cA] at split
+    omega
+  have atJ : ∀ j ∈ J, 1 - 2 * B.prob j 1 = 1 - B.ξ := by
+    intro j hj
+    obtain ⟨_, jz, jo⟩ := mem_filter.1 hj
+    have zw : B.z < B.w := by have := S.wz; have := S.z1; omega
+    have zz : ((j:ℕ):ℤ) + 1 ≤ B.z := by omega
+    have wM := O.room.wM
+    have y0 : 0 < B.M - (((j:ℕ):ℤ)+1) := by omega
+    have cy1 : B.cy (((j:ℕ):ℤ)+1) = 1 := by
+      unfold Start.cy
+      have : b B.M B.w B.z (B.M - (((j:ℕ):ℤ)+1)) = 0 := b_zero (by omega) y0
+      rw [this, sub_zero]
+    unfold Start.prob
+    rw [if_neg jo, if_neg (show (1 : Fin 4) ≠ 0 by decide), if_neg (show (1 : Fin 4) ≠ 3 by decide), cy1]
+    ring
+  have small : ∏ j : Fin B.H, (1 - 2 * B.prob j 1) ≤ (1 - B.ξ)^J.card := by
+    rw [← prod_filter_mul_prod_filter_not univ (fun j => j ∈ J), filter_mem_eq_inter, univ_inter,
+      prod_congr rfl atJ, prod_const]
+    refine mul_le_of_le_one_right (pow_nonneg (by linarith) _) ?_
+    exact prod_le_one₀ (fun j _ => (rng j).1) (fun j _ => (rng j).2)
+  have half : (1 - B.ξ)^J.card ≤ 1/2 := by
+    have zpos : (0:ℝ) < B.z := lt_of_lt_of_le (div_pos np Pp) R.zn
+    have h1 : 1 - B.ξ ≤ Real.exp (-B.ξ) := by
+      have := Real.add_one_le_exp (-B.ξ); linarith
+    have h2 : (1 - B.ξ)^J.card ≤ Real.exp (-(B.ξ * J.card)) := by
+      refine (pow_le_pow_left₀ (by linarith) h1 _).trans (le_of_eq ?_)
+      rw [← Real.exp_nat_mul]; congr 1; ring
+    have zc : (B.z:ℝ) / 2 ≤ J.card := by
+      have z2 : 2 ≤ B.z := by
+        have h : (2:ℝ) ≤ B.z := by
+          refine le_trans ?_ R.zn
+          rw [le_div_iff₀ Pp, R.ns]
+          have h2 : P ≤ s := le_trans (le_trans (le_of_eq (pow_one P).symm) (pow_le_pow_right₀ R.P1 (by norm_num))) R.Ps
+          have h3 : s^2 ≤ s^8 := pow_le_pow_right₀ R.s1 (by norm_num)
+          have : 2 * s ≤ s^2 := by
+            rw [sq]; exact mul_le_mul_of_nonneg_right (le_trans (by norm_num) s0) R.sp.le
+          linarith
+        exact_mod_cast h
+      have : B.z ≤ 2 * (J.card : ℤ) := by omega
+      have : (B.z:ℝ) ≤ 2 * ((J.card : ℤ) : ℝ) := by exact_mod_cast this
+      push_cast at this
+      linarith
+    have big : 1 ≤ B.ξ * J.card := by
+      have h4 : s^4 ≤ B.ξ * J.card := by
+        refine R.big (K := 2) (by norm_num) (by nlinarith) ?_
+        have ξP : 1 ≤ B.ξ * P := (div_le_iff₀ Pp).1 R.ξP
+        have zn := (div_le_iff₀ Pp).1 R.zn
+        have h3 : n ≤ B.ξ * J.card * (2 * P^2) := by
+          have : n ≤ (B.z:ℝ) * P * (B.ξ * P) :=
+            zn.trans (le_mul_of_one_le_right (mul_pos zpos Pp).le ξP)
+          have h4 := mul_le_mul_of_nonneg_right zc (show 0 ≤ 2 * B.ξ * P^2 from
+            mul_nonneg (mul_nonneg (by norm_num) ξ0) (sq_nonneg _))
+          nlinarith
+        refine h3.trans (mul_le_mul_of_nonneg_left ?_ (mul_nonneg ξ0 (Nat.cast_nonneg _)))
+        have P2 : P^2 ≤ P^16 := pow_le_pow_right₀ R.P1 (by norm_num)
+        have τ1 : 1 ≤ (τ⁻¹)^2 := one_le_pow₀ ((one_le_inv₀ R.τ0).2 R.τ1)
+        have : P^16 ≤ P^16 * (τ⁻¹)^2 := le_mul_of_one_le_right (pow_nonneg Pp.le _) τ1
+        linarith
+      exact le_trans (one_le_pow₀ R.s1) h4
+    refine h2.trans (le_trans (Real.exp_le_exp.2 (show -(B.ξ * J.card) ≤ -1 by linarith)) ?_)
+    rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos 1) (by norm_num)]
+    have := Real.add_one_le_exp (1:ℝ)
+    norm_num at this ⊢
+    linarith
+  have ind : ∀ ω : B.Ω, (if (uc + (univ.filter fun j => ω j = 1).card) % 2 = 0 then (1:ℝ) else 0)
+      = (1 + (-1:ℝ)^uc * ∏ j : Fin B.H, g j (ω j)) / 2 := by
+    intro ω
+    have e : ∏ j : Fin B.H, g j (ω j) = (-1:ℝ)^(univ.filter fun j => ω j = 1).card := by
+      simp only [hg]
+      rw [prod_ite, prod_const, prod_const_one, mul_one]
+    rw [e, ← pow_add]
+    split_ifs with h
+    · rw [(Nat.even_iff.2 h).neg_one_pow]; norm_num
+    · rw [(Nat.odd_iff.2 (by omega)).neg_one_pow]; norm_num
+  have eq : ex (indep B.prob) B.H (fun ω => if (uc + (univ.filter fun j => ω j = 1).card) % 2 = 0 then (1:ℝ) else 0)
+      = 1/2 + (-1:ℝ)^uc / 2 * ∏ j : Fin B.H, (1 - 2 * B.prob j 1) := by
+    have e : (fun ω : B.Ω => if (uc + (univ.filter fun j => ω j = 1).card) % 2 = 0 then (1:ℝ) else 0)
+        = fun ω => 1/2 + (-1:ℝ)^uc / 2 * ∏ j : Fin B.H, g j (ω j) := by
+      funext ω; rw [ind ω]; ring
+    rw [e, ex_add, ex_const L, ex_mul_left, val]
+  rw [eq]
+  have p0 : 0 ≤ ∏ j : Fin B.H, (1 - 2 * B.prob j 1) := prod_nonneg fun j _ => (rng j).1
+  have p1 : ∏ j : Fin B.H, (1 - 2 * B.prob j 1) ≤ 1/2 := small.trans half
+  rcases neg_one_pow_eq_or ℝ uc with h | h <;> rw [h] <;> linarith
+
 /-- **what one outcome of the start gives** -/
-structure StartFacts (B : Start) (G0 Gs : Finset ℤ) (P τ n n' : ℝ) (q : ℕ) (N : ℤ) (ω : B.Ω) : Prop where
+structure StartFacts (B : Start) (G0 Gs : Finset ℤ) (P τ n n' : ℝ) (q : ℕ) (N : ℤ) (uc : ℕ) (ω : B.Ω) : Prop where
   pos : ∀ j : Fin B.H, 0 < B.prob j (ω j)
   core : ∀ c : Tc (S00 B n' q) G0,
     |(coreT (S00 B n' q) G0 c).ev (state0 B ω n' q ∅ ∅) - coreφ (S00 B n' q) G0 c| ≤ eC B P τ
@@ -29,14 +174,15 @@ structure StartFacts (B : Start) (G0 Gs : Finset ℤ) (P τ n n' : ℝ) (q : ℕ
   cherry : ∀ a : ℤ, 0 < a → a < B.M →
     (1 - B.ξ)^2 * ((B.M:ℝ)/2 - 51) / 2 ≤ ((candCherry B.M (Zset B ω) a).card : ℝ)
   corner : corner B ω ≤ 3 * B.w
+  parity : (uc + (univ.filter fun j => ω j = 1).card) % 2 = 0
   some : ∃ j : Fin B.H, ω j = 1 ∨ ω j = 2
   room : ∀ gs : List ℤ, gs.length ≤ 5 → (∀ g ∈ gs, g ∈ Gs) → ∀ r : ℤ, r = 0 ∨ r = 1 →
     (B.ξ / 2)^6 * (n / 8) / 2 ≤ B.count gs (TwoStars.room B gs r) ω
 
 theorem start_one {B : Start} {G0 Gs : Finset ℤ} {P s τ n n' : ℝ} (R : Reg B P s τ n n') (S : Setup1 B G0 P)
     (q : ℕ) (qn : (q:ℝ) ≤ n') (N : ℤ) (total : n' = ∑ x ∈ X B.M, h B.M B.w B.z x)
-    (Gsr : ∀ g ∈ Gs, 0 ≤ g ∧ g ≤ B.M + 3) (out : B.out.card ≤ 1) :
-    ∃ ω : B.Ω, StartFacts B G0 Gs P τ n n' q N ω := by
+    (Gsr : ∀ g ∈ Gs, 0 ≤ g ∧ g ≤ B.M + 3) (out : B.out.card ≤ 1) (uc : ℕ) :
+    ∃ ω : B.Ω, StartFacts B G0 Gs P τ n n' q N uc ω := by
   have SS : Setup B G0 P := S.toSetup
   have O := SS.ok
   have np := R.np
@@ -234,22 +380,30 @@ theorem start_one {B : Start} {G0 Gs : Finset ℤ} {P s τ n n' : ℝ} (R : Reg 
     have h : ((B.M.toNat : ℕ) : ℤ) = B.M := Int.toNat_of_nonneg (by omega)
     have : ((B.M.toNat : ℕ) : ℝ) = (B.M:ℝ) := by exact_mod_cast h
     rw [hm]; push_cast; rw [this, ← R.ns]; linarith
-  have few : (Fintype.card T : ℝ) * δ < 1 := by
-    have cR : (Fintype.card T : ℝ) ≤ s^80 := by
+  have few : (Fintype.card T : ℝ) * δ < 1/4 := by
+    have cR : (Fintype.card T : ℝ) * 4 ≤ s^80 := by
       have h1 : (Fintype.card T : ℝ) ≤ (m:ℝ)^9 := by exact_mod_cast cardT
       have h2 : (m:ℝ) ≤ s^8 * 8 := by
         have : (1:ℝ) ≤ s^8 := one_le_pow₀ s1
         linarith
       have h3 := pow_le_pow_left₀ (Nat.cast_nonneg m) h2 9
-      refine h1.trans (h3.trans ?_)
+      refine (mul_le_mul_of_nonneg_right (h1.trans h3) (by norm_num : (0:ℝ) ≤ 4)).trans ?_
       rw [mul_pow, ← pow_mul, show s^80 = s^(8*9) * s^8 by rw [← pow_add]]
-      refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg R.sp.le _)
-      exact le_trans (by norm_num : (8:ℝ)^9 ≤ (10^12)^8) (pow_le_pow_left₀ (by norm_num) s0 8)
+      have : (8:ℝ)^9 * 4 ≤ s^8 :=
+        le_trans (by norm_num : (8:ℝ)^9 * 4 ≤ (10^12)^8) (pow_le_pow_left₀ (by norm_num) s0 8)
+      have := mul_le_mul_of_nonneg_left this (pow_nonneg R.sp.le (8*9))
+      linarith
     rcases eq_or_lt_of_le (Nat.cast_nonneg (α := ℝ) (Fintype.card T)) with c | c
-    · rw [← c, zero_mul]; exact one_pos
-    exact sum_small s0 c cR
-  obtain ⟨ω, pos, all⟩ := whp_all O Q δ hQT few
-  refine ⟨ω, ⟨pos, fun c => all (.inl c), fun t => all (.inr (.inl t)), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+    · rw [← c, zero_mul]; norm_num
+    have := sum_small s0 (k := (Fintype.card T : ℝ) * 4) (by positivity) cR
+    have e : (Fintype.card T : ℝ) * 4 * (2 * Real.exp (-(s^4))) = 4 * ((Fintype.card T : ℝ) * δ) := by
+      rw [hδ]; ring
+    rw [e] at this
+    linarith
+  -- with the parity
+  have par := par_chance R SS zH out uc
+  obtain ⟨ω, pos, all, parω⟩ := whp_all_and O Q δ hQT _ (1/4) par few
+  refine ⟨ω, ⟨pos, fun c => all (.inl c), fun t => all (.inr (.inl t)), ?_, ?_, ?_, ?_, ?_, parω, ?_, ?_⟩⟩
   all_goals have rng : ∀ x : ℤ, 0 < x → x < B.M → x ∈ X B.M := fun x a b => by unfold X; exact mem_Ioo.2 ⟨a, b⟩
   · intro y0 d0 r par
     exact all (.inr (.inr (.inl (.inl (⟨y0, rng _ r.y00 r.y0M⟩, ⟨d0, rng _ r.d00 r.d0M⟩))))) r par

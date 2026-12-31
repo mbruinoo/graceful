@@ -93,4 +93,41 @@ theorem core_event (S : Setup B G0 P) (n' : ℝ) (q : ℕ) (ω0 : B.Ω) (zn : (B
       exact weak _ _ _ le (start_H S n' q ω0 zn gs l.1 l.2 c.1 c.2.1 c.2.2 t t0)
   · exact weak _ _ _ e0le (start_D S n' q ω0 zn total u.1 u.2 t t0)
 
+/-- all of them, and one more property of a fair chance -/
+theorem whp_all_and {B : Start} (O : B.Ok) {T : Type} [Fintype T] (Q : T → B.Ω → Prop) (δ : ℝ)
+    (h : ∀ t, Whp B δ (Q t)) (Pa : B.Ω → Prop) [DecidablePred Pa] (p : ℝ)
+    (hp : p ≤ ex (indep B.prob) B.H (fun ω => if Pa ω then 1 else 0)) (few : (Fintype.card T : ℝ) * δ < p) :
+    ∃ ω : B.Ω, (∀ j : Fin B.H, 0 < B.prob j (ω j)) ∧ (∀ t, Q t ω) ∧ Pa ω := by
+  classical
+  have L := indep_law B.prob B.H (fun j hj a => Start.prob_nn O j hj a) (fun j _ => Start.prob_one (B := B) j)
+  set bad : Option T → B.Ω → Prop := fun o ω => Option.elim o (¬ Pa ω) (fun t => ¬ Q t ω) with hbad
+  have hb : ∀ o : Option T, ex (indep B.prob) B.H (fun ω => if bad o ω then 1 else 0)
+      ≤ (Option.elim o (1 - p) fun _ => δ) := by
+    rintro (_ | t)
+    · have sum : ex (indep B.prob) B.H (fun ω => if bad none ω then (1:ℝ) else 0)
+          + ex (indep B.prob) B.H (fun ω => if Pa ω then (1:ℝ) else 0) = 1 := by
+        rw [← ex_add]
+        refine Eq.trans (congrArg _ (funext fun ω => ?_)) (ex_const L 1)
+        by_cases c : Pa ω <;> simp [hbad, c]
+      change _ ≤ 1 - p
+      linarith
+    · obtain ⟨Bd, dec, hb, hq⟩ := h t
+      refine le_trans (ex_le L fun ω => ?_) hb
+      by_cases a : bad (some t) ω
+      · have b : Bd ω := by
+          by_contra b
+          exact a (hq ω b)
+        rw [if_pos a, if_pos b]
+      · rw [if_neg a]
+        split_ifs
+        exacts [zero_le_one, le_rfl]
+  have tot : ∑ o : Option T, (Option.elim o (1 - p) fun _ => δ) < 1 := by
+    rw [Fintype.sum_option]
+    change 1 - p + ∑ _t : T, δ < 1
+    rw [sum_const, card_univ, nsmul_eq_mul]
+    linarith
+  obtain ⟨ω, pos, good⟩ := exists_good B.prob B.H (fun j hj a => Start.prob_nn O j hj a)
+    (fun j _ => Start.prob_one (B := B) j) bad _ hb tot
+  exact ⟨ω, pos, fun t => not_not.1 (good (some t)), not_not.1 (good none)⟩
+
 end TwoStars
