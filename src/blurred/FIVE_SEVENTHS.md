@@ -9,6 +9,10 @@ What is added: all but one of their end trees already reach 3/4, and the one tha
 
 **Standing:** argument complete and programs pass; **not yet refereed**, so no status word is set. It is computer-assisted: finite lists (§5).
 
+![two numbered trees joined by an edge, one inside the other: all their lengths stay apart](../../figures/five_sevenths.png)
+
+*The joining step on a real case ([script](../../src/figs/five_sevenths.py)).*
+
 ## 0. Words
 
 | word | plain meaning | example |
