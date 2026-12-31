@@ -1,0 +1,12 @@
+rec n=1000000 M=999996 core=299993 cherries=100000 cut=108 pieces=963 zone=0.668 leftover numbers=15398 lengths=15398 tries/node=911 max 474525
+  repairs: options least 6 mean 576; stars 250000 and 250007 leaves; GRACEFUL
+own checker: {'nodes': True, 'edges': True, 'core_is_tree': True, 'leaf_counts': True, 'numbers': True, 'lengths': True}
+  control, two numbers swapped, lengths ok: False
+path2 n=1000000 M=999996 core=299993 cherries=100000 cut=154 pieces=288 zone=0.653 leftover numbers=30438 lengths=30438 tries/node=400 max 182166
+  repairs: options least 3 mean 212; stars 250000 and 250007 leaves; GRACEFUL
+own checker: {'nodes': True, 'edges': True, 'core_is_tree': True, 'leaf_counts': True, 'numbers': True, 'lengths': True}
+  control, two numbers swapped, lengths ok: False
+rec n=1000001 M=999998 core=299994 cherries=100000 cut=108 pieces=994 zone=0.668 leftover numbers=14635 lengths=14635 tries/node=844 max 382069
+  repairs: options least 3 mean 549; stars 250000 and 250007 leaves; GRACEFUL
+own checker: {'nodes': True, 'edges': True, 'core_is_tree': True, 'leaf_counts': True, 'numbers': True, 'lengths': True}
+  control, two numbers swapped, lengths ok: False

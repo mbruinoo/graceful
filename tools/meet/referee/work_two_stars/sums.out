@@ -1,0 +1,4 @@
+30 cherries, steps to an exact split: [156, 161, 673]
+100 cherries, steps to an exact split: [None, 3044, 1844]
+300 cherries, steps to an exact split: [9234, 4923, None]
+1000 cherries, steps to an exact split: [None, None, 67479]

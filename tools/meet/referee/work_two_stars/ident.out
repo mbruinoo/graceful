@@ -1,0 +1,4 @@
+identities {'hi': 289195, 'lo': 287080, 'even': 107697, 'odd': 20000}
+400 40 4 sum h == sum b: True  w*err b 1.0  w*err h 1.0  max|a/xi-h| 0.0375  z0/2w 0.05
+2000 200 10 sum h == sum b: True  w*err b 1.0  w*err h 1.0  max|a/xi-h| 0.0225  z0/2w 0.025
+1000 37 5 sum h == sum b: True  w*err b 1.0  w*err h 1.0  max|a/xi-h| 0.05405405405405406  z0/2w 0.06756756756756757
