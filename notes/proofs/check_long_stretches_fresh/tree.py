@@ -1,0 +1,374 @@
+"""Own whole-tree builder along spread_B 3-6 (batches, short lines for rows 5.3, zones). usage: tree.py seed k leaves R spread outfile"""
+import sys, random, numpy as np
+from rows import *
+seed,k,Lv,R0,spr,out=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]),sys.argv[6]
+random.seed(seed); w=3**k; q=(w-1)//2; K=40*k*k+2; V=4*(K+3); P1=P(k); Pi=stage(k,[-1]*k)
+inv=lambda th:[x for _,x in sorted((t,p) for p,t in enumerate(th))]
+P1i=inv(P1)
+# shape: random tree without nodes of degree 2
+while True:
+    adj={0:[1],1:[0]}
+    while True:
+        lv=[v for v in adj if len(adj[v])==1]
+        if len(lv)>=Lv: break
+        v=random.choice(list(adj)); n=2 if len(adj[v])==1 else 1
+        for _ in range(n): x=len(adj); adj[x]=[v]; adj[v].append(x)
+    if len(lv)==Lv and all(len(a)!=2 for a in adj.values()): break
+deg={v:len(a) for v,a in adj.items()}
+leaves=[v for v in adj if deg[v]==1]; branch=[v for v in adj if deg[v]>2]
+E0=[(u,v) for u in adj for v in adj[u] if u<v]; m=len(E0)
+z2=random.choice(leaves); last=[e for e in E0 if z2 in e][0]; E0.remove(last); random.shuffle(E0); E0.append(last)
+lam=[int(R0*w/m*random.uniform(1/spr,spr)) for _ in E0]; N=sum(lam)
+side={0:0}; todo=[0]; le={frozenset(e):l for e,l in zip(E0,lam)}
+while todo:
+    u=todo.pop()
+    for v in adj[u]:
+        if v not in side: side[v]=(side[u]+le[frozenset((u,v))])%2; todo.append(v)
+# Lemma 3
+z=random.choice([l for l in leaves if l!=z2]); rest=[l for l in leaves if l not in(z,z2)]; random.shuffle(rest); got={}
+for v in branch: got[v]=[rest.pop() for _ in range(deg[v]-2)]
+assert not rest
+own=lambda v:[l for l in got[v] if side[l]==side[v]]; oth=lambda v:[l for l in got[v] if side[l]!=side[v]]
+def swap(u,a,v,b): got[u].remove(a); got[v].remove(b); got[u].append(b); got[v].append(a)
+while True:
+    odd=[v for v in branch if len(own(v))%2]; done=True
+    for u in odd:
+        for v in odd:
+            if u==v: continue
+            if side[u]!=side[v]: swap(u,own(u)[0],v,own(v)[0]); done=False
+            elif oth(u): swap(u,oth(u)[0],v,own(v)[0]); done=False
+            if not done: break
+        if not done: break
+    if done: break
+pairs=[]; cen=('z',z)
+while len(odd)>=2: pairs.append((odd.pop(),odd.pop()))
+if odd:
+    v=odd[0]
+    if side[z]!=side[v]: a=own(v)[0]; got[v].remove(a); got[v].append(z); cen=('z',a)
+    elif oth(v): a=oth(v)[0]; got[v].remove(a); got[v].append(z); cen=('z',a)
+    else: got[v].append(z); cen=('v',v)
+singles=[v for v in branch if cen!=('v',v) and not any(v in p for p in pairs)]
+rowsL=[('s',v) for v in singles]+[('p',)+p for p in pairs]; random.shuffle(rowsL)
+def need(r):
+    if r[0]=='s':
+        a,b=len(own(r[1])),len(oth(r[1])); assert a%2==0
+        return [q]+[q+s*d for d in range(1,a//2+1) for s in(1,-1)]+[P1i[i] for i in range(b)]
+    _,g=row52(k,deg[r[1]]-2,deg[r[2]]-2); return [q-4,q-1]+list(g)
+Sb=sum(len(oth(v)) for v in singles)
+s53=((N-4*q*(q+1)-Sb)*pow(2,-1,w))%w
+# ---- state
+EL=[];EH=[]
+def emit(sd,a,b):
+    a=np.asarray(a,dtype=np.int64); b=np.asarray(b,dtype=np.int64)
+    EL.append(a if sd==0 else b); EH.append(b if sd==0 else a)
+lab={}
+c_side=side[cen[1]]; sd=c_side; free=[0,0]
+def fan(sd0,emit):
+    fr=[0,0]
+    for h in range(1,q+1):
+        a,b,c=(h-1)**2,h*(h-1),h*h
+        emit(sd0,[a+h-1+i for i in range(h)]+[a+i for i in range(h)],[b+i for i in range(h)]+[b+h+i for i in range(h)])
+        if h<q: emit(sd0,[c+h+1+i for i in range(h)]+[c+i for i in range(h)],[b+i for i in range(h)]+[b+h+i for i in range(h)])
+        else: X=[x for x in range(w) if x!=q]; emit(sd0,[c+x for x in X],[b+P1[x] for x in X])
+fan(sd,emit)
+start=q*q; other=q*(q+1); t=2*q; F=2*q*(q+1)
+born={}; pc={}; pieces={}; st=[None]*w; nid=0
+def newp(kind,sts,base,node=None):
+    global nid
+    nid+=1; pieces[nid]=dict(kind=kind,s=set(sts),base=base,node=node,own=None)
+    for x in sts: pc[x]=nid
+    return nid
+def news(row): 
+    global nid
+    nid+=1; born[nid]=row; return nid
+def length(i): return pieces[i]['base']+sum(t-born[x] for x in pieces[i]['s'])
+def endstrand(x,row):
+    """strand x ends in a node of row `row`; returns its arc's other strand and length so far without that strand"""
+    p=pieces.pop(pc[x]); assert p['kind']=='arc'
+    y,=p['s']-{x}; return y,p['base']+row-born[x],p
+def join(x,y,row):
+    px,py=pc[x],pc[y]; assert px!=py
+    a,b1,p=endstrand(x,row); b,b2,p2=endstrand(y,row); assert p['own']==p2['own']
+    i=newp('arc',[a,b],b1+b2); pieces[i]['own']=p['own']
+# fan arcs from real tracing by (*)
+for x in range(w):
+    if x==q: continue
+    y=P1i[w-2-P1[x]]; assert y!=x and y!=q
+    if x<y: st[x]=news(None); st[y]=news(None); newp('arc',[st[x],st[y]],0)
+# true lengths: every arc: count by tracing the edges of the fan
+def fanlen():
+    nb={}
+    for L,H in zip(EL,EH):
+        for a,b in zip(L.tolist(),H.tolist()): nb.setdefault((0,a),[]).append((1,b)); nb.setdefault((1,b),[]).append((0,a))
+    for x in range(w):
+        if x==q: continue
+        p=(sd,start+x); prev=None; n=0
+        while True:
+            nx=[y for y in nb[p] if y!=prev]
+            if not nx: break
+            prev,p=p,nx[0]; n+=1
+        y=p[1]-start; assert p[0]==sd and pc[st[x]]==pc[st[y]] and x!=y
+        pieces[pc[st[x]]]['base']=n
+fanlen()
+for x in st:
+    if x: born[x]=t
+def plain(th):
+    global start,other,sd,t,st,F
+    assert F==start+other+q
+    emit(sd,np.arange(start,start+w),other+np.asarray(th)); F+=w
+    s2=[None]*w
+    for p in range(w): s2[th[p]]=st[p]
+    st=s2; start,other=other,start+w; sd^=1; t+=1
+def run(L):
+    for th in L: plain(th)
+def pad(L,n):
+    r=n-len(L); assert r>=2 or r==0
+    if r==0: return L
+    return L+([P1]*3 if r%2 else [])+[P1,Pi]*((r-3 if r%2 else r)//2)
+def leaf(l,x,row,lb): 
+    y,b,p=endstrand(x,row); newp('stub',[y],b,l); lab[l]=lb
+def branchnode(v,x,news_):
+    y,b,p=endstrand(x,t); newp('stub',[y],b,v)
+    for n in news_: newp('stub',[n],0,v)
+def put(edges):
+    emit(sd,[start+a for a,_ in edges],[other+b for _,b in edges])
+if cen[0]=='z':
+    st[q]=news(t); newp('stub',[st[q]],0,cen[1]); lab[cen[1]]=(sd,start+q); plain(P1)
+else:
+    v=cen[1]; a=len(got[v]); assert a%2==0 and a==deg[v]-1
+    ow=[q+s*d for d in range(1,a//2+1) for s in(1,-1)]
+    put([(q if p in ow else p,P1[p]) for p in range(w)]); lab[v]=(sd,start+q)
+    for l,p in zip(got[v],ow): leaf(l,st[p],t,(sd,start+p)); st[p]=news(t); newp('stub',[st[p]],0,v)
+    st[q]=news(t); newp('stub',[st[q]],0,v)
+    s2=[None]*w
+    for p in range(w): s2[P1[p]]=st[p]
+    st=s2; start,other=other,start+w; sd^=1; t+=1; F+=w
+def special(r):
+    global start,other,sd,t,st,F
+    vs=r[1:]; assert all(side[v]==sd for v in vs)
+    if r[0]=='s':
+        v=vs[0]; A,B=own(v),oth(v); b=len(B); ed=row51(k,len(A),b)
+        ow=[q+s*d for d in range(1,len(A)//2+1) for s in(1,-1)]
+        put(ed[0]); lab[v]=(sd,start+q)
+        N_=[news(t) for _ in range(deg[v]-1)]; branchnode(v,st[q],N_)
+        for l,p in zip(A,ow): leaf(l,st[p],t,(sd,start+p))
+        mp={P1[p]:n for p,n in zip([q]+ow,N_)}; mp.update({w+i:N_[1+len(A)+i] for i in range(b)})
+        for i,l in enumerate(B): leaf(l,st[P1i[i]],t+1,(sd^1,other+i))
+        nx=[None]*(w+b)
+        for p in range(w): nx[P1[p]]=st[p]
+        for p,n in mp.items(): nx[p]=n
+        if b==0: st=nx; start,other=other,start+w; sd^=1; t+=1; F+=w
+        else:
+            emit(sd^1,[other+a for a,_ in ed[1]],[start+w+c for _,c in ed[1]])
+            s2=[None]*w
+            for a,c in ed[1]: s2[c]=nx[a]
+            st=s2; start,other=start+w,other+w+b; t+=2; F+=2*w+b
+    else:
+        (ed,),g=row52(k,deg[vs[0]]-2,deg[vs[1]]-2); put(ed); nx=[None]*w
+        for p in range(w): nx[P1[p]]=st[p]
+        for v,rr in zip(vs,(q-4,q-1)):
+            lab[v]=(sd,start+rr); N_=[news(t) for _ in range(deg[v]-1)]; branchnode(v,st[rr],N_)
+            pos=[p for p in g if g[p]==rr]; assert len(pos)==len(got[v])
+            for l,p in zip(got[v],pos): leaf(l,st[p],t,(sd,start+p))
+            for p,n in zip([rr]+pos,N_): nx[P1[p]]=n
+        st=nx; start,other=other,start+w; sd^=1; t+=1; F+=w
+def sorting(want,n):
+    """want: position -> strand; bring them there in n stages"""
+    where={x:p for p,x in enumerate(st)}; pi=[None]*w
+    for p,x in want.items(): pi[where[x]]=p
+    fr=[p for p in range(w) if pi[p] is None]; ta=[p for p in range(w) if p not in want]
+    for a,b in zip(fr,ta): pi[a]=b
+    if not even(pi): a,b=fr[:2]; pi[a],pi[b]=pi[b],pi[a]
+    run(pad(sortS(pi,k),n))
+def add(v,p): return und([(x+y)%3 for x,y in zip(dig(p,k),v)])
+def avoid(bad,needp):
+    ex={tuple((a-b)%3 for a,b in zip(dig(z_,k),dig(y,k))) for y in bad for z_ in needp}
+    while True:
+        v=tuple(random.randrange(3) for _ in range(k))
+        if v not in ex: return list(v)
+# batches
+bat=[]
+for r in rowsL:
+    tt=len(need(r))
+    if bat and bat[-1][1]+tt<=w**.5: bat[-1][0].append(r); bat[-1][1]+=tt
+    else: bat.append([[r],tt])
+def through(r):
+    """position map of the row (surviving strands) and positions of begun strands after it"""
+    nd=set(need(r))
+    if r[0]=='s':
+        A,b=len(own(r[1])),len(oth(r[1])); f={}
+        for p in range(w):
+            if p in nd: continue
+            f[p]=P1[P1[p]-b] if b else P1[p]
+        beg=[(P1[P1[p]-b] if b else P1[p]) for p in need(r)[:1+A]]+[P1[w+i-b] for i in range(b)]
+        return f,beg,(2 if b else 1)
+    f={p:P1[p] for p in range(w) if p not in nd}; return f,[P1[p] for p in nd],1
+for B,_ in bat:
+    # plan
+    cur={p:p for p in range(w)}      # position now -> position in first row (or None if begun)
+    want=[];vs=[];par=0
+    for i,r in enumerate(B):
+        if i:
+            n=2+((side[B[i][1]]-side[B[i-1][1]]-through(B[i-1])[2])%2)
+            v=avoid([p for p,o in cur.items() if o is None],need(r)); vs.append((v,n))
+            cur={add(v,p):o for p,o in cur.items()}
+        for p in need(r): assert cur[p] is not None; want.append(cur[p])
+        f,beg,_n=through(r); cur={f[p]:o for p,o in cur.items() if p in f}
+        for p in beg: assert p not in cur; cur[p]=None
+        assert len(cur)==w
+    assert len(set(want))==len(want)
+    arcs=[i for i in pieces if pieces[i]['kind']=='arc']; random.shuffle(arcs)
+    want={p:min(pieces[a]['s']) for p,a in zip(want,arcs)}
+    sorting(want,K+((side[B[0][1]]-sd-K)%2))
+    for i,r in enumerate(B):
+        if i: run(translation(k,*vs[i-1]))
+        special(r)
+for _ in range(s53):
+    ln={i:length(i) for i in pieces if pieces[i]['kind']=='arc'}; best=None
+    for p in range(0,w,3):
+        tr=[st[p+a] for a in range(3)]
+        if any(pc[x] not in ln for x in tr): continue
+        mxl=max(ln[pc[x]] for x in tr)
+        if best is None or mxl<best[0]: best=(mxl,p,tr)
+    _,p,tr=best; a=[a for a in range(3) if pc[tr[a]]!=pc[tr[(a+1)%3]]][0]
+    v=[(1-y)%3 for y in dig(p+a,k)]; run(translation(k,v,2)); ed=row53(k)
+    x,y=st[q],st[q+1]; join(x,y,t+1); put(ed[0]); nx=[None]*(w+1)
+    n1,n2=news(t),news(t); newp('arc',[n1,n2],0)
+    for (a_,b_) in ed[0]:
+        if b_: nx[b_]=st[a_] if a_<w else (n1 if b_==q else n2)
+    emit(sd^1,[other+a_ for a_,_ in ed[1]],[start+w+1+c for _,c in ed[1]]); s2=[None]*w
+    for a_,c in ed[1]: s2[c]=nx[a_]
+    st=s2; start,other=start+w+1,other+w+1; t+=2; F+=2*w+2
+hh=t; t0=t
+# second part
+l2=[];h2=[]
+def em2(s_,a,b): l2.append(np.asarray(a,dtype=np.int64)); h2.append(np.asarray(b,dtype=np.int64)) # l2 = side of first row of the fan
+fan(0,em2); em2(0,[q*q+p for p in range(w)],[q*(q+1)+P1[p] for p in range(w)]) # last row on the other side, start q(q+1), other q*q+w
+U2=2*q*(q+1)+w; assert (N-F-U2)%w==0; R=(N-F-U2)//w; assert R>0
+A2,A2o=q*(q+1),q*q+w
+# caps: trace
+nb={}
+for L,H in zip(l2,h2):
+    for a,b in zip(L.tolist(),H.tolist()): nb.setdefault((0,a),[]).append((1,b)); nb.setdefault((1,b),[]).append((0,a))
+caps=[];seen=set()
+for x in range(w):
+    if x in seen: continue
+    p=(1,A2+x);prev=None;n=0
+    while True:
+        nx=[y for y in nb[p] if y!=prev]
+        if not nx: break
+        prev,p=p,nx[0]; n+=1
+    if p[0]==1 and p[1]>=A2: y=p[1]-A2; seen|={x,y}; caps.append((w-1-x,w-1-y,n))
+    else: assert p==(0,q*q+q) and n==1; zpos=w-1-x; seen.add(x)
+assert len(caps)==q
+# shares
+stubs={}
+for i,p in pieces.items():
+    if p['kind']=='stub': stubs.setdefault(p['node'],[]).append(i)
+assert all(len(stubs[v])==deg[v] for v in deg if v!=z2)
+arcs=[i for i,p in pieces.items() if p['kind']=='arc']; random.shuffle(arcs); capl=list(caps); random.shuffle(capl)
+gmax=2*R+max(length(i) for i in arcs)+max(c[2] for c in caps); maxarc=max(length(i) for i in arcs)
+G=[];FF=0;LL=0;e=[];ends=[]
+for i in range(m-1):
+    u,v=E0[i]; a,b=stubs[u].pop(),stubs[v].pop(); c=capl.pop(); ends.append((a,b)); mine=[a,b]; mc=[c]
+    FF+=length(a)+length(b)+2*R+c[2]; LL+=lam[i]
+    while LL-FF>gmax/2: x=arcs.pop(); c=capl.pop(); mine.append(x); mc.append(c); FF+=length(x)+c[2]+2*R
+    for x in mine: pieces[x]['own']=i
+    G.append(mc); assert (LL-FF)%2==0 and abs(LL-FF)<=gmax/2; e.append((LL-FF)//2)
+o=[x for x in E0[-1] if x!=z2][0]; ends.append((stubs[o].pop(),)); pieces[ends[-1][0]]['own']=m-1
+for x in arcs: pieces[x]['own']=m-1
+G.append(capl); assert len(arcs)==len(capl)
+share=[2*len(g) for g in G]; share[-1]+=1; assert sum(share)==w
+# exchange rows
+lo,hi=R//10+1,9*R//10
+def place():
+    rw=[]
+    for i in range(m-1):
+        x=-(-R//10)*(1 if e[i]>=0 else -1)
+        for d in(e[i]+x,-x):
+            for _ in range(5000):
+                r2=random.randrange(lo,hi); r=r2+d
+                if lo<=r<=hi and r%V>=K+3 and r2%V>=K+3 and all(abs(r-y)>=4 and abs(r2-y)>=4 for y,_,_ in rw): break
+            else: return None
+            rw+=[(r,i,i+1),(r2,i+1,i)]
+    rw.sort(); c=list(share); z=0
+    while z<len(rw):
+        u=rw[z][0]//V; y=z
+        while y<len(rw) and rw[y][0]//V==u: y+=1
+        for S in range(m):
+            if (c[S]-(1 if S==m-1 else 2))//2<4*sum(1 for _,a,b in rw[z:y] if a==S): return None
+        for _,a,b in rw[z:y]: c[a]-=2; c[b]+=2
+        z=y
+    return rw
+for _ in range(4000):
+    X=place()
+    if X: break
+else: print('stop: no placing',seed,'shares',share); sys.exit(0)
+if (R-hi)<K+V: assert R-(X[-1][0]//V+1)*V>=K,"R too small"
+def goto(r):
+    while t-t0<r: run([P1]) if (r-(t-t0))%2 else run([P1,Pi])
+up,dn=row54(k); upm=[None]*w; dnm=[None]*w
+for a,b in up: upm[a]=b
+two=[p for p in range(w) if p in(q-3,q-2)]
+def exch(a,b):
+    global st
+    for x,y in((4,5),(3,7)):
+        assert pieces[pc[st[x]]]['own']==a==pieces[pc[st[y]]]['own']; join(st[x],st[y],t+1)
+    plain_e(up); st2=[None]*w
+    for x,y in up:
+        if x not in(3,4,5,7): st2[y]=OLD[x]
+    nw=[]
+    for own_ in(a,b): s1,s2=news(t),news(t); pieces[newp('arc',[s1,s2],0)]['own']=own_; nw.append([s1,s2])
+    if random.random()<.5: nw.reverse()
+    pend={q-3:nw[0],q-2:nw[1]}; plain_e(dn); st3=[None]*w
+    for x,y in dn: st3[y]=pend[x].pop() if x in pend else st2[x]
+    assert None not in st3; st[:]=st3
+def plain_e(ed):
+    global start,other,sd,t,F,OLD
+    OLD=list(st); put(ed); start,other=other,start+w; sd^=1; t+=1; F+=w
+z_=0;maxz=0
+while z_<len(X):
+    u=X[z_][0]//V*V; y_=z_
+    while y_<len(X) and X[y_][0]//V*V==u: y_+=1
+    grp=X[z_:y_]; maxz=max(maxz,len(grp)); goto(u)
+    cur={p:p for p in range(w)}; want={}; vs=[]; row=u+K; left={}
+    for i in range(m): left[i]=[p for p in pieces if pieces[p]['own']==i and pieces[p]['kind']=='arc']
+    for r,a,b in grp:
+        n=r-1-row; assert n>=2
+        v=avoid([p for p,o in cur.items() if o is None],(3,4,5,7)); vs.append((v,n)); cur={add(v,p):o for p,o in cur.items()}
+        for p in(3,4,5,7): assert cur[p] is not None and cur[p] not in want; want[cur[p]]=min(pieces[left[a].pop()]['s'])
+        c2={}
+        for x,y in up:
+            if x not in(3,4,5,7): c2[y]=cur[x]
+        cur={y:c2.get(x) for x,y in dn}; row=r+1; assert len(cur)==w
+    sorting(want,K)
+    for (r,a,b),(v,n) in zip(grp,vs): run(translation(k,v,n)); assert t-t0==r-1; exch(a,b)
+    z_=y_
+# the end
+want={}
+odd_fix=None
+for i in range(m):
+    A=[p for p in pieces if pieces[p]['own']==i and pieces[p]['kind']=='arc']; C=list(G[i]); random.shuffle(C)
+    assert 2*len(A)+len(ends[i])==share[i]
+    S=lambda j:min(pieces[j]['s'])
+    s=S(ends[i][0])
+    for a in A: c=C.pop(); want[c[0]]=s; x,y=sorted(pieces[a]['s']); want[c[1]]=x; s=y; odd_fix=(a,)
+    if i<m-1: c=C.pop(); want[c[0]]=s; want[c[1]]=S(ends[i][1])
+    else: want[zpos]=s
+    assert not C
+assert len(want)==w
+where={x:p for p,x in enumerate(st)}; pi=[None]*w
+for p,x in want.items(): pi[where[x]]=p
+if not even(pi): x,y=pieces[odd_fix[0]]['s']; a,b=where[x],where[y]; pi[a],pi[b]=pi[b],pi[a]
+rem=R-(t-t0); L=sortS(pi,k); run(pad(L,len(L)+2+(rem-len(L))%2)); goto(R)
+assert t-t0==R and F==N-U2
+# turned over: side of last row of part 2 (its label array h2) = sd
+for L,H in zip(l2,h2): emit(sd,start+A2+w-1-H,other+A2o-1-L)
+lab[z2]=(sd^1,other+A2o-1-(q*q+q)); assert lab[z2][0]==side[z2],"side of the last leaf"
+assert all(lab[v][0]==side[v] for v in adj)
+lo_=np.concatenate(EL); hi_=N-np.concatenate(EH)
+np.stack([lo_,hi_]).T.astype(np.int64).tofile(out+'.bin')
+with open(out+'.txt','w') as f:
+    f.write(f"{N} {m}\n")
+    for (u,v),l in zip(E0,lam): f.write(" ".join(str(lab[x][1] if lab[x][0]==0 else N-lab[x][1]) for x in(u,v))+f" {l}\n")
+print(f"built seed {seed}: w={w} N={N} leaves={Lv} stretches={m} degrees={sorted(deg[v] for v in branch)} centre={cen[0]} pairs={len(pairs)} batches={[len(b[0]) for b in bat]} s={s53} upper stages={hh} longest arc={maxarc} R={R} shares={share} exchange rows={len(X)} most in a zone={maxz}")

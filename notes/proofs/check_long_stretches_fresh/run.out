@@ -1,0 +1,92 @@
+w=9: digit identity all; rows 5.1 1, 5.2 0, 5.3, 5.4 right; translations 36; Lemma S 200 permutations, most stages 74 (bound 160)
+w=27: digit identity all; rows 5.1 6, 5.2 4, 5.3, 5.4 right; translations 108; Lemma S 60 permutations, most stages 206 (bound 360)
+w=81: digit identity all; rows 5.1 45, 5.2 25, 5.3, 5.4 right; translations 324; Lemma S 12 permutations, most stages 384 (bound 640)
+w=243: digit identity all; rows 5.1 378, 5.2 196, 5.3, 5.4 right; translations 80; Lemma S 3 permutations, most stages 646 (bound 1000)
+built seed 1: w=81 N=2593090 leaves=4 stretches=4 degrees=[4] centre=z pairs=0 batches=[1] s=19 upper stages=800 longest arc=2958 R=31211 shares=[22, 22, 18, 19] exchange rows=12 most in a zone=3
+right: every number and length once, alpha, the given tree
+built seed 2: w=81 N=2574467 leaves=5 stretches=5 degrees=[5] centre=z pairs=0 batches=[1] s=22 upper stages=814 longest arc=3166 R=30967 shares=[14, 16, 14, 18, 19] exchange rows=16 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 3: w=81 N=2666750 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=34 upper stages=861 longest arc=3306 R=32059 shares=[26, 28, 27] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+built seed 4: w=81 N=2528509 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=1 batches=[1] s=7 upper stages=753 longest arc=2766 R=30461 shares=[14, 14, 18, 16, 19] exchange rows=16 most in a zone=3
+right: every number and length once, alpha, the given tree
+built seed 5: w=81 N=2548378 leaves=5 stretches=7 degrees=[3, 3, 3] centre=z pairs=1 batches=[2] s=59 upper stages=964 longest arc=3908 R=30494 shares=[14, 10, 12, 10, 12, 14, 9] exchange rows=24 most in a zone=5
+right: every number and length once, alpha, the given tree
+built seed 6: w=81 N=2403582 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=75 upper stages=1025 longest arc=3820 R=28645 shares=[24, 26, 31] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+built seed 7: w=81 N=2405202 leaves=4 stretches=4 degrees=[4] centre=z pairs=0 batches=[1] s=34 upper stages=862 longest arc=3334 R=28829 shares=[18, 24, 20, 19] exchange rows=12 most in a zone=3
+right: every number and length once, alpha, the given tree
+built seed 8: w=81 N=2594415 leaves=5 stretches=7 degrees=[3, 3, 3] centre=z pairs=0 batches=[3] s=32 upper stages=862 longest arc=3320 R=31165 shares=[14, 10, 12, 10, 12, 10, 13] exchange rows=24 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 9: w=81 N=2517958 leaves=3 stretches=3 degrees=[3] centre=v pairs=0 batches=[] s=37 upper stages=229 longest arc=726 R=30854 shares=[26, 24, 31] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+built seed 10: w=81 N=2724779 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=1 batches=[1] s=51 upper stages=928 longest arc=3468 R=32708 shares=[18, 16, 18, 14, 15] exchange rows=16 most in a zone=3
+right: every number and length once, alpha, the given tree
+built seed 11: w=81 N=2590956 leaves=5 stretches=6 degrees=[3, 4] centre=z pairs=0 batches=[2] s=44 upper stages=906 longest arc=3696 R=31078 shares=[14, 16, 12, 12, 12, 15] exchange rows=20 most in a zone=5
+right: every number and length once, alpha, the given tree
+built seed 12: w=81 N=2327337 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=63 upper stages=978 longest arc=3706 R=27751 shares=[26, 26, 29] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+built seed 13: w=81 N=2656901 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=0 batches=[2] s=50 upper stages=930 longest arc=3562 R=31868 shares=[18, 18, 14, 14, 17] exchange rows=16 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 14: w=81 N=2629709 leaves=5 stretches=7 degrees=[3, 3, 3] centre=z pairs=0 batches=[3] s=21 upper stages=818 longest arc=3134 R=31645 shares=[12, 12, 12, 10, 10, 14, 11] exchange rows=24 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 1: w=243 N=13888741 leaves=5 stretches=6 degrees=[3, 4] centre=z pairs=0 batches=[2] s=37 upper stages=1400 longest arc=5054 R=55753 shares=[46, 34, 32, 46, 40, 45] exchange rows=20 most in a zone=6
+right: every number and length once, alpha, the given tree
+built seed 2: w=243 N=14287988 leaves=6 stretches=7 degrees=[3, 5] centre=z pairs=0 batches=[2] s=157 upper stages=1880 longest arc=7086 R=56915 shares=[36, 34, 30, 32, 32, 38, 41] exchange rows=24 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 3: w=243 N=13669769 leaves=7 stretches=11 degrees=[3, 3, 3, 3, 3] centre=z pairs=1 batches=[4] s=144 upper stages=1836 longest arc=6818 R=54415 shares=[24, 22, 22, 26, 20, 18, 28, 20, 18, 26, 19] exchange rows=40 most in a zone=6
+right: every number and length once, alpha, the given tree
+built seed 4: w=243 N=13945939 leaves=8 stretches=12 degrees=[3, 3, 3, 3, 4] centre=v pairs=0 batches=[4] s=204 upper stages=2079 longest arc=7758 R=55308 shares=[18, 18, 16, 18, 24, 24, 22, 24, 16, 20, 20, 23] exchange rows=44 most in a zone=9
+right: every number and length once, alpha, the given tree
+built seed 5: w=243 N=13670809 leaves=4 stretches=5 degrees=[3, 3] centre=v pairs=0 batches=[1] s=179 upper stages=1964 longest arc=7580 R=54291 shares=[58, 42, 48, 44, 51] exchange rows=16 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 6: w=243 N=13817461 leaves=5 stretches=7 degrees=[3, 3, 3] centre=z pairs=0 batches=[3] s=118 upper stages=1729 longest arc=6596 R=55130 shares=[32, 28, 34, 32, 40, 42, 35] exchange rows=24 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 7: w=243 N=13217035 leaves=6 stretches=8 degrees=[3, 3, 4] centre=z pairs=0 batches=[3] s=132 upper stages=1782 longest arc=6654 R=52606 shares=[38, 28, 26, 32, 28, 32, 26, 33] exchange rows=28 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 8: w=243 N=12955158 leaves=7 stretches=9 degrees=[3, 4, 4] centre=z pairs=0 batches=[3] s=171 upper stages=1938 longest arc=7388 R=51372 shares=[28, 28, 30, 26, 32, 24, 26, 22, 27] exchange rows=32 most in a zone=6
+right: every number and length once, alpha, the given tree
+built seed 9: w=243 N=13805951 leaves=8 stretches=10 degrees=[3, 4, 5] centre=z pairs=0 batches=[3] s=74 upper stages=1552 longest arc=5556 R=55260 shares=[22, 28, 30, 24, 20, 20, 20, 30, 30, 19] exchange rows=36 most in a zone=6
+right: every number and length once, alpha, the given tree
+built seed 10: w=243 N=14525385 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=1 batches=[1] s=152 upper stages=1854 longest arc=6986 R=57918 shares=[54, 52, 50, 40, 47] exchange rows=16 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 11: w=243 N=13663144 leaves=5 stretches=6 degrees=[3, 4] centre=z pairs=0 batches=[2] s=113 upper stages=1703 longest arc=6418 R=54521 shares=[44, 46, 34, 38, 34, 47] exchange rows=20 most in a zone=5
+right: every number and length once, alpha, the given tree
+built seed 12: w=243 N=14074618 leaves=6 stretches=8 degrees=[3, 3, 4] centre=z pairs=1 batches=[2] s=151 upper stages=1854 longest arc=7094 R=56063 shares=[32, 32, 30, 34, 24, 30, 26, 35] exchange rows=28 most in a zone=4
+right: every number and length once, alpha, the given tree
+built seed 3: w=243 N=22157470 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=122 upper stages=1736 longest arc=6516 R=89444 shares=[62, 90, 91] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+built seed 4: w=243 N=18999734 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=25 upper stages=1348 longest arc=4690 R=76838 shares=[118, 88, 37] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+WRONG length
+row 5.1 with pendant leaves: 675 rows right
+pendant leaves added [405]: built seed 21: w=81 N=2581784 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=76 upper stages=1029 longest arc=3930 R=30836 shares=[28, 28, 25] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+pendant leaves added [81, 405]: built seed 22: w=81 N=2685051 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=0 batches=[2] s=31 upper stages=853 longest arc=3286 R=32287 shares=[18, 18, 16, 14, 15] exchange rows=16 most in a zone=4
+right: every number and length once, alpha, the given tree
+pendant leaves added [0, 405]: built seed 23: w=81 N=2392888 leaves=5 stretches=6 degrees=[3, 4] centre=z pairs=0 batches=[2] s=73 upper stages=1022 longest arc=3814 R=28511 shares=[14, 12, 14, 14, 14, 13] exchange rows=20 most in a zone=5
+right: every number and length once, alpha, the given tree
+pendant leaves added [1]: built seed 24: w=81 N=2335815 leaves=3 stretches=3 degrees=[3] centre=z pairs=0 batches=[1] s=49 upper stages=922 longest arc=3608 R=27912 shares=[28, 26, 27] exchange rows=8 most in a zone=3
+right: every number and length once, alpha, the given tree
+pendant leaves added [405, 405]: built seed 25: w=81 N=2537361 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=0 batches=[2] s=58 upper stages=963 longest arc=3924 R=30349 shares=[14, 20, 16, 14, 17] exchange rows=16 most in a zone=3
+right: every number and length once, alpha, the given tree
+pendant leaves added [1, 1]: built seed 26: w=81 N=2657221 leaves=5 stretches=7 degrees=[3, 3, 3] centre=v pairs=0 batches=[2] s=47 upper stages=919 longest arc=3470 R=31883 shares=[12, 12, 10, 12, 10, 12, 13] exchange rows=24 most in a zone=4
+right: every number and length once, alpha, the given tree
+pendant leaves added []: built seed 27: w=81 N=2546120 leaves=3 stretches=3 degrees=[3] centre=v pairs=0 batches=[] s=24 upper stages=177 longest arc=474 R=31254 shares=[32, 26, 23] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+pendant leaves added [0, 81]: built seed 28: w=81 N=2585283 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=0 batches=[2] s=43 upper stages=902 longest arc=3610 R=31011 shares=[18, 14, 16, 14, 19] exchange rows=16 most in a zone=3
+right: every number and length once, alpha, the given tree
+pendant leaves added [1, 81, 81]: built seed 29: w=81 N=2558932 leaves=5 stretches=7 degrees=[3, 3, 3] centre=z pairs=0 batches=[3] s=29 upper stages=850 longest arc=3218 R=30737 shares=[10, 10, 14, 12, 14, 10, 11] exchange rows=24 most in a zone=4
+right: every number and length once, alpha, the given tree
+pendant leaves added []: built seed 30: w=81 N=2928510 leaves=3 stretches=3 degrees=[3] centre=v pairs=0 batches=[] s=59 upper stages=317 longest arc=990 R=35834 shares=[26, 26, 29] exchange rows=8 most in a zone=2
+right: every number and length once, alpha, the given tree
+pendant leaves added [1, 1]: built seed 31: w=81 N=2423818 leaves=4 stretches=5 degrees=[3, 3] centre=z pairs=0 batches=[2] s=26 upper stages=834 longest arc=3124 R=29087 shares=[16, 14, 16, 20, 15] exchange rows=16 most in a zone=3
+right: every number and length once, alpha, the given tree
+pendant leaves added [0, 405]: built seed 32: w=81 N=2762566 leaves=5 stretches=6 degrees=[3, 4] centre=z pairs=0 batches=[2] s=71 upper stages=1013 longest arc=4340 R=33084 shares=[12, 12, 14, 14, 14, 15] exchange rows=20 most in a zone=4
+right: every number and length once, alpha, the given tree
+pendant leaves added [0, 243]: built seed 21: w=243 N=13493637 leaves=5 stretches=7 degrees=[3, 3, 3] centre=v pairs=0 batches=[2] s=166 upper stages=1917 longest arc=7518 R=53608 shares=[40, 36, 36, 32, 28, 34, 37] exchange rows=24 most in a zone=6
+right: every number and length once, alpha, the given tree
+pendant leaves added [0, 1, 1]: built seed 22: w=243 N=13880260 leaves=6 stretches=8 degrees=[3, 3, 4] centre=z pairs=0 batches=[3] s=169 upper stages=1933 longest arc=7570 R=55184 shares=[28, 26, 34, 28, 30, 32, 30, 35] exchange rows=28 most in a zone=6
+right: every number and length once, alpha, the given tree
+pendant leaves added [1, 5, 1215]: built seed 23: w=243 N=13669612 leaves=7 stretches=9 degrees=[3, 4, 4] centre=z pairs=0 batches=[3] s=184 upper stages=1993 longest arc=7898 R=54252 shares=[22, 28, 32, 24, 32, 28, 22, 28, 27] exchange rows=32 most in a zone=5
+right: every number and length once, alpha, the given tree
