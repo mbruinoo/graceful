@@ -103,10 +103,12 @@ The completeness of the box rests on the hand bound of §5 and on one program. `
 * **The exact family: a node with many copies of "node with two leaves".** §3 gives it 2q + about q/3 = 7q/3 lengths on 3q+1 nodes. Larger g does not help: this branch has 3 nodes and is there for every g.
   So the brief's g = 5, 6, 8, 9, 12 were **not** run: they cannot pass 7/9 with this numbering, and between 10/13 and 7/9 they only lengthen the list of bad trees.
   (10/13 is also the next small tree: one 13-node tree has exactly that bipartite share, as far as the search of the earlier unit found.)
-* **Lead, not tried:** that family is itself graceful (equal branches). The branches that catch slowly (b = 1: c, s1, the 2-node path, the leaf) together make a tree of diameter at most 4.
-  If every such tree has a numbering with its centre 0 and nearly all lengths different (by a rule that can be proved), put them all on the other side of the second gluing; the next limit is then about 0.79 (the Y branches).
-  Diameter-5 trees are graceful (Hrnčiar and Haviar 2001, **unread**); whether with the centre at 0 is the point.
-* A second lead: the same §3 on larger blocks (two or three equal branches numbered jointly, several roots).
+* **That limit is the rule's, not the tree's.** The same node with q such branches (q odd) has a one-colour-low numbering of size **(5q+1)/2** on 3q+1 nodes, about 5/6.
+  Colour z with the leaves (a = 2q+1 nodes), give that colour a−1−x and the branch nodes a+y, so a length is x+y+1. z has x = 0; branch i = 0..q−1 has leaves x = i+1 and q+i+1
+  and y = (q−1)/2 + i for i ≤ (q−1)/2, else i − (q+1)/2. Then i+y runs through q consecutive numbers: the lengths are all of 1 … (5q+1)/2. ∎ (checked for q < 400.)
+* **Lead, not finished:** join that numbering to the rest at z (second gluing), or Rosa and Širáň's numbering of the 2-node paths, whichever of the two branch types is more numerous.
+  A rough count of coefficients suggests something near 0.78, but any ratio above 10/13 puts the 13-node tree (and, above 7/9, five 9-node trees) on the list of bad trees,
+  adds their branches to §2 and enlarges the box. Not attempted.
 
 ## 8. Part 2: past 5/6, a mixed outer part
 

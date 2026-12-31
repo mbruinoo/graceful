@@ -13,6 +13,7 @@ all 3159 trees on 14 nodes: ok; 0 of them on the list of five (graceful)
 all 7741 trees on 15 nodes: ok; 0 of them on the list of five (graceful)
 all 19320 trees on 16 nodes: ok; 0 of them on the list of five (graceful)
 hand bound of section 4: holds on 20,000 random mixes
+section 7: z with q two-leaf branches, q odd < 400: (5q+1)/2 lengths
 short mixes: 1209 -> (mix, s, t) on 17 nodes or more still short after trying other nesting orders: 5875 largest nodes 212
    as trees (every shape in every class): 7426
    all reach ceil(10n/13)

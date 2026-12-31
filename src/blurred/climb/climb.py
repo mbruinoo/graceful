@@ -120,6 +120,17 @@ def bound_check():
         assert H_value(mix)-(W-L) >= nc/3+ns/4+G/2-2.5, mix
     print("hand bound of section 4: holds on 20,000 random mixes")
 
+def cherry_check():
+    """section 7: z and q (odd) branches 'node with two leaves': (5q+1)/2 lengths"""
+    for q in range(1, 400, 2):
+        par, lab, a = [], [2*q], 2*q+1                 # z first; z's colour takes a-1-x, the roots a+y
+        for i in range(q):
+            y = (q-1)//2+i if i <= (q-1)//2 else i-(q+1)//2
+            par.append(0); c = len(par); lab.append(a+y)
+            for x in (i+1, q+i+1): par.append(c); lab.append(a-1-x)
+        assert lengths(par, lab) == (5*q+1)//2, q
+    print("section 7: z with q two-leaf branches, q odd < 400: (5q+1)/2 lengths")
+
 def box_check():
     rows = [list(map(int, l.split())) for l in open("box.out")]
     fail = []
@@ -222,6 +233,7 @@ if __name__ == "__main__":
         if bad: certify(bad, "bad trees, any numbering", mode=1)
         print("all %d trees on %d nodes: ok; %d of them on the list of five (graceful)" % (len(trees), n, len(bad)))
     bound_check()
+    cherry_check()
     box_check()
     w = 9
     for _ in range(3000):
