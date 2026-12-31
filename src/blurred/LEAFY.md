@@ -2,6 +2,8 @@
 
 [Brief](../../notes/briefs/2026-12-31_every_leafy_tree.md) · builds on [`almost_all_B`](../../notes/proofs/almost_all_B_31dec.md) ("**AA**" below; its section numbers and words are used) and [`BEYOND.md`](BEYOND.md)
 
+*Read by referee A ([report](../../tools/meet/referee/leafy_A.md)): sections 1 and 2 stand; section 3 needed three small repairs and Lemma 2 one; all four are made below, marked R1 to R4. The referee did not re-prove the placing (AA §§4–6) with extra stars. Reader B is still to come.*
+
 ## 0. What was found
 
 **Theorem 1 (unrefereed; one step is a table checked by computer).** *For every δ > 0 there are c₁ > 0 and n₀ such that every tree on n ≥ n₀ nodes with the following properties is graceful:*
@@ -14,7 +16,7 @@
 
 **The new idea.** Close to the front the numbers need nodes with up to about 2.4 neighbours on average. AA gets them from a leaf share of 1/3 in the *whole* tree. But they are needed only on a small share εn of the numbers. So put **extra stars** there: a star brings 12 leaves, and its own edge to the rest of the tree may be long. About 1.4 U extra stars are enough (U = the unit, the front has 4.5U hooks).
 
-**How far it goes.** The number 1/5 is only what was computed. For each fixed share 1/k the theorem follows in the same way from one table (Lemma 1 for 1/k). To replace 1/5 by any δ, one lemma is missing; §4 states it, with evidence that it holds and the shape a proof should have. §5 lists the pieces every tree of the target class must contain; the smallest case for which we have no front is a node with two leaves.
+**How far it goes.** The number 1/5 is only what was computed. For each fixed share 1/k the theorem follows in the same way from one table (Lemma 1 for 1/k). To replace 1/5 by any δ, one lemma is missing; §4 states it, with evidence that it holds and the shape a proof should have. §5 lists the pieces every tree of the target class must contain; for the smallest of them, a node with two leaves, a front was found since, when eight of them hang on a path ([`FRONTS.md`](FRONTS.md)).
 
 ![left: which nodes stand at which distance from the end; right: how fast the share of leaves may come down](../../figures/leafy.png)
 
@@ -68,17 +70,17 @@ while hook and star edges take up 4.5+h_L+h_H further in. The two agree exactly 
 
 What is not mentioned stays word for word.
 
-**Parts of the tree (AA §1).** Constants as there, ε also small against the size of the table. h₁ is the even number nearest to 1.367428U. Set aside h₁ further nodes of property 2: the extra stars; all their leaves wait. There are enough, since 3^K+h₁+o(n) < 2εn < δn. An extra star has one neighbour that is not a leaf, and this is an inner node (two stars are never neighbours). Choose the number of the other waiting leaves so that r = ¼+O(1/n). Leaves needed: n/5+O(εn). Extra stars are not counted as inner nodes; like hooks they are lower ends.
+**Parts of the tree (AA §1).** Constants as there, ε also small against the size of the table. h₁ is the even number nearest to 1.367428U. Set aside h₁ further nodes of property 2: the extra stars; all their leaves wait. There are enough, since 3^K+h₁+o(n) < 2εn < δn. An extra star has one neighbour that is not a leaf, and this is an inner node (two stars are never neighbours). Choose the number of the other waiting leaves so that r = ¼+O(1/n). Leaves needed: n/5+O(εn). Extra stars are not counted as inner nodes; like hooks they are lower ends. The extra stars, like the other stars and pairs, are not u, v or neighbours of u or v; this excludes at most 2n^(c₁) nodes (R1; AA §4.1 needs it).
 
 **The function s.** Take s from the table (linear in each triangle row; the thin set has the constant value read off), corrected by O(log n/U)+10^(−6) so that both ends have the sum h₁/2 exactly. s = 0 from cell 112 on.
 
 **Extra stars as a third kind of hook (AA §3.2).** An inner node on x sends an extra star, with probability q(x), to the low number y with probability s(y)/(h₁/2), otherwise to a high one in the same way. Then number y gets extra stars at the right rate: Σ_x c(x)α*(x, y) = (m/h₁)s(y), and the lengths are at most 0.52N. *A node cannot sit on its own number:* in the matrix c(x)α*(x, y) set the diagonal to 0. Rows and columns now lack the same amounts d(x) = c(x)s(x)/(h₁/2) ≤ C/U, with Σd ≥ 1/C at each end. Add, for each end, a symmetric matrix with diagonal 0, row sums d and entries O(1/U²); it exists because each d(x) is only a share O(1/U) of Σd (take u_xu_y off the diagonal and solve for u by iteration). H_*(ℓ) = (h₁/m)Σc(x)α*(x, y) over |x−y| = ℓ is O(ε), so (3.1) holds with another constant. H = H_s+H_p+H_*, φ = 1−(ΣH up to the place)/(h₀+h₁).
 
 **Law (AA Lemma 2).** New form: Σ_yJ(x→y) = rc+12s =: E(x), Σ_xJ(x→y) = 1−c(y)−s(y), and 1−c−s ≥ κ₀. The rest as there.
-* *Choice of c (§3.4):* c_new = (D−1−11s)/(1+r). The sum is m by §1. Near the ends D is the table's; elsewhere s = 0, D = 2+O(ε), c = 4/5+O(ε). Distances 90U, 120U, 60U there become 115U, 160U, 70U.
+* *Choice of c (§3.4):* c_new = (D−1−11s)/(1+r). The sum is m by §1. Near the ends D is the table's; elsewhere s = 0, D = 2+O(ε), c = 4/5+O(ε). Distances 90U, 120U, 60U there become 115U, 160U, 70U. The set of the fixed point is new (R2): all c on X with sum m, 0.04 ≤ c ≤ 0.96, and |c−4/5| ≤ C₁ε at distance at least 115U from the ends. (Near the ends D runs from about 1.2 to 6.2.) The sum of c over x ≤ 0.49N is 0.392N+O(εn) < m/2 = 0.4N−O(εn), and over x < 0.51N it is above m/2.
 * *Far law G:* s_I = 1−λ, s₁ = s₂ = λ/2 = 1/10. Its margin is 1/500 > μ.
 * *Fluxes (§3.6):* the count of S_L, S_H is unchanged (the far law has total 1 on both parities on both triangles): both are 2X−37.5−h(X), h(X) now with H_*. By §2, wanted is 4.5+h₁/U−h(X). The far law carries φ·(4.5+h₁/U), and φ = 1−h(X)U/(h₀+h₁). These agree up to O(1/U), so Lemma 3 holds. This is used for cuts X ≥ 115; below, the partial sums of residuals are at most those of Lemma 1.
-* *Repair (§3.7):* with partners |i−j| ≤ 42 and 26 common partners. The cost is at most 0.39μ+C(ε+log n/U). s is held fixed.
+* *Repair (§3.7):* with partners |i−j| ≤ 42 and 26 common partners. The cost is at most 0.39μ+C(ε+log n/U). s is held fixed. In AA §3.7, "What it costs", 40 cells become 60 cells, both times (R3), as the table has |i−j| ≤ 60.
 * *(L4), (L5):* the same pairs, since 42 ≥ 35.
 
 **Placing (AA §4).** Elements as before. An extra star uses a number and a length.
@@ -114,19 +116,19 @@ The leaves in (2) lie between t and 2t. So the leaf share cannot fall faster tha
 
 ## 5. Without stars: which pieces must occur
 
-**Lemma 2 (unrefereed).** *Let a tree on n nodes, not a path, have at least δn leaves, and let B, M ≥ 2 be whole numbers. There are b > 0 and C, depending on δ, B, M only, such that at least one of these occurs:*
+**Lemma 2 (unrefereed).** *Let a tree on n nodes, not a path, have at least δn leaves, and let B, M ≥ 2 be whole numbers. There are b > 0, C and n₀, depending on δ, B, M only, such that for n ≥ n₀ at least one of these occurs:* (n ≥ n₀ is R4: the star with three leaves is a counterexample for B = 4, M = 2 without it.)
 
 * **(A) busy nodes:** *at least bn legs with at most C nodes hang at nodes that carry at least B such legs;*
 * **(B) forks:** *at least bn nodes with 2 to B−1 legs, each with at most C nodes, and exactly one further neighbour;*
 * **(C) combs:** *at least bn disjoint paths, each with M nodes that carry 1 to B−1 legs of at most C nodes, at most C nodes in all, and only the two ends joined to the rest.*
 
-*Proof.* Let L ≥ δn be the number of leaves; there are L legs. At most n/C₁ legs have more than C₁ nodes; take C₁ so large that this is at most ηL, η small depending on B, M. If (A) fails with b = δ/4, at least L/2 short legs hang at nodes with fewer than B of them, so there is a set X of at least L/(2B) such nodes. Delete all legs: a tree T₁ with, say, ℓ₁ leaves (if T₁ is one node, that node is busy). A leaf of T₁ has at least 2 legs and one further neighbour.
+*Proof.* Let L ≥ δn be the number of leaves; there are L legs. At most n/C₁ legs have more than C₁ nodes; take C₁ so large that this is at most ηL, η small depending on B, M. Take b ≤ δ/4 and b ≤ ηδ. If (A) fails, at least L/2 short legs hang at nodes with fewer than B of them, so the set X of *all* nodes with 1 to B−1 short legs has at least L/(2B) members. Delete all legs: a tree T₁ with, say, ℓ₁ leaves (if T₁ is one node, that node is busy). A leaf of T₁ has at least 2 legs and one further neighbour.
 *If ℓ₁ ≥ 4ηL+2bn/B:* at most ηL of these leaves have a long leg and at most bn/B are busy (otherwise (A)); the others are forks: (B).
-*Otherwise* at most 2ℓ₁ nodes of X are leaves of T₁ or have 3 or more neighbours in T₁. The other nodes of X have two neighbours in T₁ and lie on at most 2ℓ₁ bare paths of T₁. Cut each path into groups of M consecutive members of X that have no busy node and no long leg between them. The number of groups is at least |X|/M−O(ℓ₁+ηL+bn/B), so at least L/(4BM) for small η, b. The groups are disjoint, so at most n/C₂ of them have more than C₂ nodes; choose C₂ large. ∎
+*Otherwise* at most 2ℓ₁ nodes of X are leaves of T₁ or have 3 or more neighbours in T₁. The other nodes of X have two neighbours in T₁ and lie on at most 2ℓ₁ bare paths of T₁. Cut each path into groups of M consecutive members of X that have no busy node and no long leg between them or at a member. The number of groups is at least |X|/M−O(ℓ₁+ηL+bn/B), so at least L/(4BM) for small η, b. The groups are disjoint, so at most n/C₂ of them have more than C₂ nodes; choose C₂ large. ∎
 
 (B) and (C) have finitely many shapes, so one shape occurs linearly often. In (A), with n^(c) neighbours allowed, the busy nodes themselves may be only about n^(1−c) many.
 
-**What this means for the front.** (A) with single leaves gives stars with 12 or more leaves, near the present front. The smallest case with no front known is **(B) with two single leaves: a node with two leaves and one further edge.** Next is the comb whose nodes carry one leaf each. The sweep in [`BEYOND.md`](BEYOND.md) §3 for nodes with 1 or 3 neighbours chose its own shapes and does not settle this. No tree of the class without a front was found; I did not prove that one exists or not.
+**What this means for the front.** (A) with single leaves gives stars with 12 or more leaves, near the present front. *Since then ([`FRONTS.md`](FRONTS.md)):* (B) with two single leaves cannot supply a front alone, but eight such nodes on a path can. The smallest case with no front known is now the comb whose nodes carry one leaf each. The sweep in [`BEYOND.md`](BEYOND.md) §3 for nodes with 1 or 3 neighbours chose its own shapes and does not settle this. No tree of the class without a front was found; I did not prove that one exists or not.
 
 ## 6. For the referee
 
