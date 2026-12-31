@@ -9,8 +9,8 @@
 The graceful tree conjecture says that the k-th length can be made exactly k. Here nothing is assumed about the tree: not its size, not how many
 edges meet at a node. The proof is by hand, cites nothing, and is a linear-time recipe.
 
-**Reader B's check:** passed. [`EVERY_TREE.md`](../../src/blurred/EVERY_TREE.md), with 17√n + 22, is correct as it stands (§4), apart from one missing
-sentence on the literature (§5). The idea, cutting into small pieces and mirrored places, is its writer's. New here: filling the numbers from both ends
+**Reader B's check:** passed. [`EVERY_TREE.md`](../../src/blurred/EVERY_TREE.md), with 17√n + 22, is correct: no gap in the proof (§4). It lacks one
+sentence on the literature (§5), and its "linear time" is not shown. The idea, cutting into small pieces and mirrored places, is its writer's. New here: filling the numbers from both ends
 inwards, which makes the ordering lemma (Steinitz) unnecessary and brings the constant from 17 to √10. Verdict formed without referee A's page. No status is set here.
 
 ![A tree of 21 nodes cut into six pieces, and its linear diagram](../../figures/every_tree_B.png)
@@ -106,6 +106,9 @@ n ≥ 13. For n ≤ 12 there is nothing to prove: a length and k both lie betwee
 **[`EVERY_TREE.md`](../../src/blurred/EVERY_TREE.md), line by line: no gap.** Its three attack points: (1) the ordering lemma is used correctly (largest-coordinate norm, dimension 2, constant 2);
 (2) the run I(u) has u/m ± 1 members for either parity of k+1, and the clipped ranges t < 9h and t > M stay inside the stated error; (3) each piece has exactly one chosen edge, so σ − 1 edges remain.
 22h + 3σ < 17√n + 22 is right. Both ends t = 0 and t = n−1 are right (e = 0 there).
+
+[Referee A](../../tools/meet/referee/every_A.md), read after this page was written and pushed, agrees on the proof and on the literature sentence, and found what I had missed: the original's "linear time" is not shown,
+since the Steinitz ordering is polynomial, not linear, and the greedy order in its program is not proved to stay within 2h. The order in §1 here is linear. A also notes that 17√n + 22 says nothing for n ≤ 335; 4√n says something from n = 20 on.
 
 **This page.** [`fill.py`](check_every_B/fill.py), written from §1 alone ([output](check_every_B/fill.out)). **No step of the proof rests on it.**
 
