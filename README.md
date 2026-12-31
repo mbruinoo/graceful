@@ -7419,3 +7419,11 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 ![the block, its tripling, and a graceful tree of 61 nodes that contains it](figures/no_stars_front.png)
 
 [Proof of both](notes/proofs/no_stars_front_B_31dec.md) (reader B, with own check), by hand; [referee A](tools/meet/referee/no_stars_A.md); first writer [`NO_STARS.md`](src/blurred/NO_STARS.md), whose sections 3 to 7 (runs, and what is missing for almost every tree) are not refereed. In a short search neither was found in print; perfect systems of difference sets are unread.
+
+**Theorem: an exact finish with plain leaves (Proved; 31 Dec 2026).** Number a large tree on n nodes except for m leaves, m at least about n^(1−c) for a small fixed c > 0. If the free numbers, the free lengths and the numbers next to the waiting leaves are evenly spread (four kinds of counts, S1 to S4 on the page), and the sum of all of them is even, then the leaves can be placed so that **every number and every length is used exactly once**. Random sets pass the counts. That the placing of a whole tree delivers them is **open**; with it, almost every tree would be graceful.
+
+![one switch: two leaves that can take in a third one, or not](figures/switches.png)
+
+* **Idea:** pairs of leaves prepared beforehand, which use the same numbers and lengths with or without one more leaf, one more number and one more length. Enough of them, in a fixed pattern, absorb whatever a random matching leaves over.
+* **Method:** absorption with the pattern of [Montgomery](https://arxiv.org/abs/1405.6559) as used by [Kwan](https://arxiv.org/abs/1611.02246); the random matching is Theorem 1.2 of [Ehard, Glock, Joos](https://arxiv.org/abs/1907.09946) (both Classical, statements compared with the print). Ours: the switch for lengths on a line, its parities, and the exact correction of the weights.
+* [Proof](notes/proofs/switches_B_31dec.md) (reader B, with own check), by hand; [referee A](tools/meet/referee/switches_A.md); first writer [`SWITCHES.md`](src/blurred/SWITCHES.md).
