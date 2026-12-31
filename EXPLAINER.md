@@ -157,8 +157,8 @@ We cannot promise that yet. What we can promise is how far the two lists can dri
 <!-- GIF HERE -->
 ![a tree of 32 nodes, cut three times, and the same tree on a line with every length within 2 of its place](figures/small_power.png)
 
-**How.** Take out a few nodes, so that the tree falls into much smaller parts and each part touches at most two of the nodes taken out. Do the same inside every part. After a few rounds nothing is left, even if the tree is one enormous path. So every tree is built from small sets of nodes in a few layers.
-Then the sets go onto the line one group after another, each set all at once, half from the left end and half from the right, on a timetable that keeps both ends in step. ([Full argument](notes/proofs/small_power_B_31dec.md).)
+**How.** Take out a few nodes, so that the tree falls into much smaller parts and each part touches at most two of the nodes taken out. Do the same inside every part. After a few rounds nothing is left, even if the tree is one enormous path. So every tree is built from small sets of nodes in a few layers. (In this small picture the order was found by trying; the plan itself is made for enormous trees.)
+Then the sets go onto the line one group after another, each set all at once: colour the nodes in two colours so that every edge joins both, and one colour goes in from the left end, the other from the right, on a timetable that keeps both ends in step. ([Full argument](notes/proofs/small_power_B_31dec.md).)
 
 **What does it mean for a real tree?** At sizes we can draw, nothing yet: this promise only starts to bite for unimaginably large trees. For ordinary ones there is an older promise from the same day: never more than **4√n** away. **Proved**, and short:
 
@@ -174,7 +174,7 @@ One idea behind all the later steps: two busy nodes, one numbered from each end,
 
 ![a low and a high node share the numbers between them](figures/below_half.png)
 
-**And for trees that are not deep, far better.** If no path in the tree has more than 6 edges, the distance grows only like a power of the *number of digits* of n, not like a power of n. **Proved** ([argument](notes/proofs/uneven_B_31dec.md)). The guaranteed number is still huge for trees of ordinary size; in two real trees of 748,178 and 2,859,864 nodes the same plan came within 36 and 54.
+**And for trees that are not deep, far better.** Fix any limit on the longest path, say 6 edges, or 20. For all trees within that limit the distance grows only like a power of the *number of digits* of n. **Proved** ([6 edges](notes/proofs/uneven_B_31dec.md), [any limit](notes/proofs/depth_log_B_31dec.md)). The guaranteed number is still huge for trees of ordinary size; in two real trees with paths of at most 6 edges, of 748,178 and 2,859,864 nodes, the plan came within 36 and 54.
 Busy nodes are placed in groups. Line up all the children of a group and cut the line once: one part goes in before the group, the other after it.
 
 ![three busy nodes, their children in one line, cut once](figures/uneven_B.png)
