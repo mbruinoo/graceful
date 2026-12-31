@@ -14,7 +14,7 @@ Nothing is assumed about degrees. By hand; no step rests on a program. A gracefu
 *Why it matters.* The conjecture asks for error 0. For all trees the exponent of n was [6/13](exponent_down_B_31dec.md); here it is as close to 0 as we like.
 
 **Reader B's check.** The idea and plan of [`SMALL_POWER.md`](../../src/blurred/SMALL_POWER.md) **hold**: cut the tree into small node *sets*, each part touching at most two cut nodes, and treat a set as [`DEPTH_LOG.md`](../../src/blurred/DEPTH_LOG.md) treats a node. This page needs neither of them; everything is proved here, both theorems at once.
-**Changed here:** explicit bounds, with constants that do not depend on D; the count in section 7 (edges against nodes) is done with exact signs, and the given-up edges are counted; edges from sets in Z to their children are kept. Sections 4 to 6 are those of [depth_log_B](depth_log_B_31dec.md), with sets. A fresh reader should follow. No status is set here.
+**Changed here:** explicit bounds, with constants that do not depend on D; the count in section 7 (edges against nodes) is done with exact signs, and the given-up edges are counted; edges from sets in Z to their children are kept. Sections 4 to 6 are those of [depth_log_B](depth_log_B_31dec.md), with sets. A fresh reader followed: [the page stands](small_power_fresh_31dec.md); the repairs in wording found there are in.
 
 ![](../../figures/small_power.png)
 
@@ -52,12 +52,12 @@ The *height* of a set v ≠ U is the number of layers of sets below it. S = the 
 
 **Theorem 1 follows,** by cutting:
 
-**Lemma 1.** Let C be a connected set of m nodes, Q ⊂ C, |Q| ≤ 2, k ≥ 2 whole. There is S_C with Q ⊂ S_C ⊂ C, S_C not empty, |S_C| ≤ 2k+1, such that every component P of C without S_C has at most m/k nodes and is joined to S_C by one or two edges.
+**Lemma 1.** Let C be a connected set of m nodes, Q ⊂ C, |Q| ≤ 2, k ≥ 2 whole. There is W_C with Q ⊂ W_C ⊂ C, W_C not empty, |W_C| ≤ 2k+1, such that every component P of C without W_C has at most m/k nodes and is joined to W_C by one or two edges.
 *Proof.* Take as root a node of Q, or any node if Q is empty. Go from the bottom up and mark a node when more than m/k nodes at or below it are not yet cut off by a marked node; it cuts these off. This marks fewer than k nodes. With Q and the root at most k+1 are marked. Mark also, for any two marked nodes, the lowest node above or equal to both; this gives at most 2(k+1) − 1 in all (closing j nodes this way adds at most j−1).
 A component P has at most m/k nodes: otherwise its highest node would have been marked. At most one edge leads up from P. If two led down from P, to s and s′, the lowest node above both would lie in P and be marked. ∎
 
-Let k := ⌈n^(1/D)⌉; as n ≥ 2, k ≥ 2. Apply Lemma 1 to the whole tree with Q empty: this gives U. For every component P let Q_P be its nodes joined to U, one or two of them, and apply the lemma to P, Q_P; and so on until nothing is left. A set is the S_C of one part C; its child sets are those of the parts P of C without S_C. Keep all edges but those inside U.
-*Every edge that leaves a part C ends, on the side of C, in Q_C ⊂ S_C.* So the smaller parts of C touch nothing but S_C, and every edge lies inside a set or joins a set to its parent set. Condition 1 is Lemma 1.
+Let k := ⌈n^(1/D)⌉; as n ≥ 2, k ≥ 2. Apply Lemma 1 to the whole tree with Q empty: this gives U. For every component P let Q_P be its nodes joined to U, one or two of them, and apply the lemma to P, Q_P; and so on until nothing is left. A set is the W_C of one part C; its child sets are those of the parts P of C without W_C. Keep all edges but those inside U.
+*Every edge that leaves a part C ends, on the side of C, in Q_C ⊂ W_C.* So the smaller parts of C touch nothing but W_C, and every edge lies inside a set or joins a set to its parent set. Condition 1 is Lemma 1.
 *Identity.* Let C_v be the part of v. It is connected, so it has |C_v| − 1 edges: e_v inside v, and for every child set w the c_w edges and the |C_w| − 1 inside its part. And |C_v| = s_v + Σ|C_w|. So Σ(c_w − 1) = s_v − 1 − e_v. For U the sum is at most |U| − 1. ∎
 *Depth.* Parts i rounds below the top have at most n/k^i nodes, and n/k^(D+1) < 1. So there are at most D layers below U, all heights are at most D−1.
 S and |U| are at most 2k+1 ≤ 5n^(1/D). So Theorem 3 gives Theorem 1. ∎
@@ -91,9 +91,9 @@ So for the edges to parent sets, orientations play the part of ends, "same orien
 
 **S does not occur:** all these count sets. What is needed of Λ, for K₀ large:
 
-  R·√(rL)·E ≤ Λ/K, √r·L^(3/2) ≤ Λ^(1/2)/K, r√L ≤ Λ^(1/2)/K, (R+1)² ≤ Λ/K, E ≤ Λ/K, D ≤ Λ/K, 4r ≤ N₀. (0)
+  (R+1)·√(rL)·E ≤ Λ/K, √r·L^(3/2) ≤ Λ^(1/2)/K, r√L ≤ Λ^(1/2)/K, (R+1)² ≤ Λ/K, E ≤ Λ/K, D ≤ Λ/K, 4r ≤ N₀. (0)
 
-(The first: √(rL)·E = √r·L^(3/2)·ρ ≤ K·2^(1.5D)·r⁴·λ^(3.5), times 2Dλ.)
+(The first: √(rL)·E = √r·L^(3/2)·ρ ≤ K·2^(1.5D)·r⁴·λ^(3.5), times R+1 ≤ 4Dλ.)
 
 **Lemma 2.** The sets other than U can be sorted into *families* and a rest Z of at most D·N₀ sets, so that all sets of a family have the same height; a family has at least N₀/2 sets; there are at most λ+1 families of each height. With s⁰_v, s¹_v the numbers of nodes of v of colour 0 and 1, and
 
@@ -113,7 +113,7 @@ Kept are now the edges inside sets of families and from them to their parent set
 
   **max a ≤ Lā, (average of a²) ≤ Lā².** (3)
 
-*Coordinates u:* a basis of the linear functions of V on F in which the average of uuᵀ is 1. So |u_i| ≤ √L, |u|² ≤ rL. *An error of e units* is an error of at most e in every coordinate of a sum of u's or of uuᵀ's; for the same sum of a linear a it is at most √r·e·(average of a²)^(1/2), for a ≥ 0 at most √(rL)·e·ā. *E units, for a ≥ 0, is so at most Λā/(K(R+1))*, and at most ΛS/(K(R+1)) if a ≤ S.
+*Coordinates ξ:* a basis of the linear functions of V on F in which the average of ξξᵀ is 1. So |ξ_i| ≤ √L, |ξ|² ≤ rL. *An error of e units* is an error of at most e in every coordinate of a sum of ξ's or of ξξᵀ's; for the same sum of a linear a it is at most √r·e·(average of a²)^(1/2), for a ≥ 0 at most √(rL)·e·ā. *E units, for a ≥ 0, is so at most Λā/(K(R+1))*, and at most ΛS/(K(R+1)) if a ≤ S.
 Linear in V and ≥ 0 are: s = s⁰+s¹; e; c; f_G(v), the number of child sets in the family G; the *mass* m(v), the number of nodes in all sets of families below v, where what hangs below a set of Z does not count (m = Σ over child sets w in families of s_w + m(w)); and
   b_v := s_v − 1 − e_v, b′_v := Σ(c_w − 1) over the child sets in families. By (1) b_v − b′_v =: z_v is the same sum over the child sets in Z, so z_v ≥ 0, and all z_v together are at most z*. s, e, b, b′ and z are at most S.
 *Lane* (F, G): the child sets in G of sets of F. Lane (U*, G): those of sets of U*. If (F, G) is not empty, f_G ≥ 1 somewhere, so by (3) f̄_G ≥ 1/L and
@@ -134,12 +134,12 @@ We build sets of *moments* {0} = T₀ ⊂ T₁ ⊂ … ⊂ T_m, and *clocks* C�
 * parent in U*: even over [0, n′], each orientation with chance ½;
 * parent v in the group g_j of F_i, with share θ_v (below): in stretch j of F_i with chance θ_v, in stretch j−1 with chance 1−θ_v, even over the stretch, **with the orientation of v**. But in the last stretch of F_i: each orientation with chance ½. Children of *extra* sets (below) all go into the last stretch.
 
-Let Π(t) be the expected sum of (u, uuᵀ) over the sets of F of one orientation with draft before t; it is the same for both, see (8). By the choice lemma we fix the drafts so that the real sums satisfy
+Let Π(t) be the expected sum of (ξ, ξξᵀ) over the sets of F of one orientation with draft before t; it is the same for both, see (8). By the choice lemma we fix the drafts so that the real sums satisfy
 
   **P₊(t), P₋(t) = Π(t) ± E units;** (5)
 
 and for each lane, each orientation, and separately for child sets with the orientation of their parent and with the other one, the number of edges to parents (weight c) of the sets drafted before t is the expected one ± ρ. (5′)
-(Rows: for each orientation the coordinates of u and uuᵀ, divided by L; and the weights c. So b ≤ (r² + r + 2)(2λ+3). A set is spread over a piece of time at least n′/n long, so a cell expects at most about one set and does no harm. The cells are also cut at the moments of T_ℓ, which are fixed before the drafts of F_ℓ, and no draft is itself a moment.)
+(Rows: for each orientation the coordinates of ξ and ξξᵀ, divided by L; and the weights c. So b ≤ (r² + r + 2)(2λ+3). The cells are also cut at the moments of T_ℓ, which are fixed before the drafts of F_ℓ. An option is a cell and an orientation, with the even chance of that cell, and the draft is the middle of the cell; so no draft is a moment. *Inside a cell:* for functions that take both signs we use (5) only at moments, which are cell borders. Elsewhere we use it only for a ≥ 0, where the sum lies between its values at the two borders of the cell. A set is spread over a piece of time at least n′/n long, so a cell expects at most about one set, and these values differ by at most about max a ≤ Lā.)
 
 *Moments.* Cut each interval I of level ℓ−1 into max(1, ⌊|I|/τ_F⌋) equal parts. This gives T_ℓ: 0 = t₀ < t₁ < … < t_(J−1), and t_J = n′. **Every interval of level ℓ has a length between τ_F/2 and 2τ_F** ("Lengths", section 6).
 
@@ -166,13 +166,13 @@ For an interval I of level i ≤ ℓ let C_ℓ(I) = w_i(I) + ΣC_ℓ(I′) over 
 
 *Proof.* Going down the levels, suppose that in I, of level i, everything together has density 1. What belongs to levels ≤ i is even over I, with density q say. The rest has total (1−q)|I| = ΣC_ℓ(I′), and each I′ has a length in proportion to C_ℓ(I′). So in every I′ what belongs to levels > i has average density 1−q, and everything together 1. At level ℓ all is even. ∎
 
-**The outer families** are drafted at the end, in the last clock C := C_m, by the same rules, and stay at their drafts. *The same rules* means both (5), with the sums of u and uuᵀ, and (5′): also sets of height 0 differ in size, colours and edges, so counting them is not enough.
+**The outer families** are drafted at the end, in the last clock C := C_m, by the same rules, and stay at their drafts. *The same rules* means both (5), with the sums of ξ and ξξᵀ, and (5′): also sets of height 0 differ in size, colours and edges, so counting them is not enough.
 
 ## 6. The clock hardly moves, and shares exist
 
 If there are inner families, D ≥ 2. Put **η = Λ²/M₁ = Λ^(−D), ζ = Λ^(−(D+1)/2) ≤ Λ^(−3/2).** By induction on ℓ:
 
-> **(a)** In the clock C_(ℓ−1), at every time, Π for F = F_ℓ grows at the rate (|F|/2n′)·(average of (u, uuᵀ) ± ζ in each coordinate). So for a linear a ≥ 0 at the rate (|F|/2n′)·ā·(1 ± √(rL)·ζ), between half and twice (|F|/2n′)·ā.
+> **(a)** In the clock C_(ℓ−1), at every time, Π for F = F_ℓ grows at the rate (|F|/2n′)·(average of (ξ, ξξᵀ) ± ζ in each coordinate). So for a linear a ≥ 0 at the rate (|F|/2n′)·ā·(1 ± √(rL)·ζ), between half and twice (|F|/2n′)·ā.
 > **(b)** From C_(ℓ−1) to C_ℓ every moment of T_ℓ moves by at most Λ·n′/|F_ℓ| = Λτ_(F_ℓ)/(2M_(F_ℓ)).
 > **(c)** So in all steps from ℓ on, a moment of T_ℓ moves by at most R·Λ·τ_(F_ℓ)/(2M₁) ≤ ητ_(F_ℓ), as τ falls along the list.
 
@@ -180,11 +180,11 @@ If there are inner families, D ≥ 2. Put **η = Λ²/M₁ = Λ^(−D), ζ = Λ^
 
 **Shares exist.** Let the intervals j−1 and j have lengths l, l′, both between τ/2 and 2τ; b := l′/(l+l′) is between 1/5 and 4/5. Put
 
-  θ_v = b + u(v)·Γ⁻¹w, Γ = Σ_(g_j)uuᵀ, w = x_j(u) − b·Σ_(g_j)u. So Σθu = x_j(u).
+  θ_v = b + ξ(v)·Γ⁻¹w, Γ = Σ_(g_j)ξξᵀ, w = x_j(ξ) − b·Σ_(g_j)ξ. So Σθξ = x_j(ξ).
 
 The drafts of g_j are in both intervals, l + l′ ≥ τ. So by (a), (5) Γ is at least M_F/2 times the unit matrix. By (7), (a) the leading terms of w cancel: |w| ≤ K√r(ζM_F + E). So |θ_v − b| ≤ K·r√L·(ζ + E/M_F) ≤ Λ^(1/2)·(Λ^(−3/2) + Λ^(−3)) < 1/5. ∎
 
-**Proof of (a).** Let a be a coordinate of u or uuᵀ on F, and A(v) the sum of a over the child sets of v ∈ F_i in F. As |a| ≤ L, |A| ≤ L·f with f = f_F, and by (3) the average of A² over F_i is at most L³f̄². Take a stretch of F_i, of length l at step i. By (7), and (a) for F_i, each orientation expects there
+**Proof of (a).** Let a be a coordinate of ξ or ξξᵀ on F, and A(v) the sum of a over the child sets of v ∈ F_i in F. As |a| ≤ L, |A| ≤ L·f with f = f_F, and by (3) the average of A² over F_i is at most L³f̄². Take a stretch of F_i, of length l at step i. By (7), and (a) for F_i, each orientation expects there
 
   x(A) = (|F_i|·l/2n′)·(Ā ± √r·L^(3/2)·f̄·(ζ_i + 8E/M_(F_i))),
 
@@ -195,12 +195,12 @@ The drafts of g_j are in both intervals, l + l′ ≥ τ. So by (a), (5) Γ is a
 **The maximum is over families of parents, and these have larger height.** So this is used at most D−1 times in a row, however long the list: ζ_F ≤ (2A₀)^(D−1)·η ≤ Λ^((D−1)/2 − D) = ζ. The same holds for outer families in the clock C. ∎
 
 **Proof of (b).** From C_(ℓ−1) to C_ℓ one thing changes: the mass below F = F_ℓ. It was even over the stretches of the parents of F; now 2x_j(m) of it belongs to stretch j of F. *Before a moment t_j of T_ℓ* the old amount is exactly 2Π(t_j)(m), as the drafts of F are even over the same stretches; the new one is 2P_(σ′)(t_j)(m), by (6). They differ by at most δ₀ := 2√(rL)·E·μ_F. This does not add up over the moments.
-Let I be an interval of level i−1, i ≤ ℓ, and t a moment of T_i in I. S_I := sum of the old C(I′) over the intervals I′ of level i in I (0 for i = ℓ); φ := the fraction of I before t in the old clock. So φS_I of it lies before t. The old mass below F in I is of two kinds: in lanes out of F_k, k ≥ i: part of S_I; in lanes out of F_k, k < i, or out of U*: *even over I*, since stretches of level k < i contain I; let Q_I be its amount in I.
-In the new sums the amount of levels ≥ i in I before t is φS_I − (old mass of the first kind before t) + (new mass before t) = φS_I + φQ_I ± 2δ₀. For t = the end of I it is S_I + Q_I ± 2δ₀. So the new fraction is
+Let I be an interval of level i−1, i ≤ ℓ, and t a moment of T_i in I. H_I := sum of the old C(I′) over the intervals I′ of level i in I (0 for i = ℓ); φ := the fraction of I before t in the old clock. So φH_I of it lies before t. The old mass below F in I is of two kinds: in lanes out of F_k, k ≥ i: part of H_I; in lanes out of F_k, k < i, or out of U*: *even over I*, since stretches of level k < i contain I; let Q_I be its amount in I.
+In the new sums the amount of levels ≥ i in I before t is φH_I − (old mass of the first kind before t) + (new mass before t) = φH_I + φQ_I ± 2δ₀. For t = the end of I it is H_I + Q_I ± 2δ₀. So the new fraction is
 
-  φ′ = φ ± 4δ₀/(S_I + Q_I − 2δ₀).
+  φ′ = φ ± 4δ₀/(H_I + Q_I − 2δ₀).
 
-S_I + Q_I is at least the whole old mass below F in I, by (a) at least |F|μ_F|I|/(2n′); as |I| ≥ (1−2η)τ_F in the old clock ("Lengths"), this is at least M_Fμ_F/2, far above δ₀. (So all sums are above 0.) So within I the moment moves by at most Kδ₀n′/(|F|μ_F) ≤ K√(rL)·E·n′/|F|, plus at most what the ends of I move. Over ℓ ≤ R levels, by (0), at most Λn′/|F|. ∎
+H_I + Q_I is at least the whole old mass below F in I, by (a) at least |F|μ_F|I|/(2n′); as |I| ≥ (1−2η)τ_F in the old clock ("Lengths"), this is at least M_Fμ_F/2, far above δ₀. (So all sums of levels below ℓ are above 0. For a stretch of F itself C_ℓ is 2x_j(m), above 0 by (7) and (a), as M_F is far above √(rL)·E.) So within I the moment moves by at most Kδ₀n′/(|F|μ_F) ≤ K√(rL)·E·n′/|F|, plus at most what the ends of I move. Over ℓ ≤ R levels, by (0), at most Λn′/|F|. ∎
 
 ## 7. The count
 
@@ -258,14 +258,14 @@ By the counting lemma **error ≤ 2u + z* + 3δ + 2.** With u ≤ |U| + D·N₀�
 | referee A | answer |
 |---|---|
 | 1. Lane counts must be weighted by the edges per child set | Right, and needed. In (5′) every set counts c times, separately for each lane, orientation and relative orientation; used in section 7, Step 2 |
-| 2. Sets of height 0 need the choice lemma with the sums of u | Right, and needed. End of section 5: outer families obey (5) and (5′) |
-| 3. Wording on \|F_ℓ\|/\|F_q\|; the writer's program cuts a little differently | That inequality is not used here. My program cuts as in Lemma 1, except that the last round takes whole parts, and asserts \|S_C\| ≤ 2k+1 |
+| 2. Sets of height 0 need the choice lemma with the sums of ξ | Right, and needed. End of section 5: outer families obey (5) and (5′) |
+| 3. Wording on \|F_ℓ\|/\|F_q\|; the writer's program cuts a little differently | That inequality is not used here. My program cuts as in Lemma 1, except that the last round takes whole parts, and asserts \|W_C\| ≤ 2k+1 |
 | 4. The rate, with D growing, was not checked | Here K is absolute and no "n large" is used in the proof, so the rate follows from Theorem 1 by choosing D |
 | The control "all shares ½" does not bite | Nor does mine: section 9 |
 
 ## 9. Own check
 
-[`check_small_power_B/sets.py`](check_small_power_B/sets.py), written from this page; nothing is imported from the writer or from A. `sh run.sh`, about 15 s, [output](check_small_power_B/run.out). It cuts the tree by Lemma 1, *finds* the families by the sorting of Lemma 2, runs the plan and the clock, numbers the nodes, and counts the error from the edges. Asserted: every edge in a set or to the parent set; |S_C| ≤ 2k+1; c = 1 or 2; (1); parents before children; the new amount before t_j is 2P_(σ′)(t_j)(m); (9); no set leaves the stretch of its parent; at most u−1+z* edges given up; every number once; error ≤ the bound of section 7 with measured δ and measured slots.
+[`check_small_power_B/sets.py`](check_small_power_B/sets.py), written from this page; nothing is imported from the writer or from A. `sh run.sh`, about 15 s, [output](check_small_power_B/run.out). It cuts the tree by Lemma 1, *finds* the families by the sorting of Lemma 2, runs the plan and the clock, numbers the nodes, and counts the error from the edges. Asserted: every edge in a set or to the parent set; |W_C| ≤ 2k+1; c = 1 or 2; (1); parents before children; the new amount before t_j is 2P_(σ′)(t_j)(m); (9); no set leaves the stretch of its parent; at most u−1+z* edges given up; every number once; error ≤ the bound of section 7 with measured δ and measured slots.
 
 15 trees, all assertions hold:
 
