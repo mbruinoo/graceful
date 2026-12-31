@@ -1,0 +1,12 @@
+pairs {r-h,r+h} tile all lengths from 3h on (r>=4h), h=1..7: yes
+n=60, 8 waiting, two neighbours: exact finish 0, none 40, undecided 0
+n=60, 8 waiting, leaves (control): exact finish 0, none 40, undecided 0
+n=60, 12 waiting, two neighbours: exact finish 0, none 40, undecided 0
+n=60, 12 waiting, leaves (control): exact finish 1, none 39, undecided 0
+n=60, 14 waiting, leaves (control): exact finish 7, none 33, undecided 0
+n=90, 14 waiting, two neighbours: exact finish 0, none 40, undecided 0
+n=90, 14 waiting, leaves (control): exact finish 0, none 40, undecided 0
+n=90, 18 waiting, two neighbours: exact finish 2, none 38, undecided 0
+n=90, 18 waiting, leaves (control): exact finish 10, none 30, undecided 0
+n=90, 22 waiting, leaves (control): exact finish 34, none 3, undecided 3
+picture: seed 3 h 1 placed last (number; neighbours; lengths) [(8, (27, 29), (19, 21)), (11, (22, 24), (11, 13)), (14, (18, 20), (4, 6)), (16, (19, 21), (3, 5))] leaves 2

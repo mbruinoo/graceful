@@ -1789,3 +1789,9 @@ While a tree is being numbered: an edge from a node that already has its number 
 A path is to fill a block of numbers and lengths that has a few holes. Count every number from its own end of the line, and list the edges by the sum of their two numbers, smallest first. The slack after k edges is the sum of these k sums, minus the cheapest way to supply k edge ends on each side. If it is ever negative, no path can do it. In the picture, left: number 5 (open ring) and the sum 7 are missing, and the slack is never below 0.
 
 ![a path on a block with two holes, its slack, and a graceful tree of 35 nodes built from three paths](figures/pathlike.png)
+
+## Node placed last between two neighbours
+
+A node with two neighbours that gets its number at the very end. If its neighbours are on numbers a fixed even distance apart, its two lengths are always the same distance apart, so it can be treated like a waiting leaf. In the picture, orange: node 8 lies between 27 and 29 and uses the lengths 19 and 21.
+
+![a graceful tree of 36 nodes with two leaves, and its linear diagram; four nodes placed last in orange](figures/path_finish.png)

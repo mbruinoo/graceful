@@ -6,6 +6,7 @@
 
 * **One rule decides nearly every small case.** Let a path fill a block of numbers and lengths that has a few holes. List the edges by low + high, smallest first. The sum of the first k can never be less than the k cheapest edge ends on each side. The difference is the **slack**. If the slack is negative somewhere, no path exists (Lemma 1). If it is never negative, a path was found in 769 of 853 cases, with up to 28 numbers and 1 to 7 holes (**Observation**, random samples).
 * **The leaf share may tend to 0 (Theorem 4, unrefereed):** every large tree with degrees at most Δ and at least n/(ln n)^c leaves is graceful, c > 0 depending on Δ; and with only n^(1−c) leaves if one short path has enough branch nodes. By the method of the [leafy proof](../../notes/proofs/leafy_B_31dec.md), with two of its steps replaced (§1).
+* **An exact finish without leaves (Theorem 5, unrefereed):** if evenly spread nodes with two neighbours are placed last, and their neighbours are a fixed even distance apart, all remaining numbers and lengths can be used exactly once. The theorem for plain leaves is used as it stands (§4).
 * **Bounded number of leaves, all stretches long:** this is Kotzig's conjecture of 1973 (his Remark 13: of each shape, only finitely many trees lack an α-labelling). For *one* long stretch it is his Theorem 6, **Classical**. Layer-by-layer growth cannot do it (§2); blocks filled exactly can.
 
 ![left: a path on a block with two holes and its slack; right: a graceful tree of 35 nodes built from three paths, and its linear diagram](../../figures/pathlike.png)
@@ -155,11 +156,44 @@ I first thought that the start could do without branch nodes: random short path 
 
 *What stops it:* a spider with many equal legs. The centre sinks to depth about half of everything placed after it, and the next leg is too short to reach back. There an edge must go to a number far ahead, a hole in a later block. That is §2.
 
-## 4. What is missing for a bounded number of leaves
+## 4. The exact finish without leaves
 
-*Spiders with equal legs* are **Classical** (Bahls, Lake, Wertheim 2010: legs that differ by at most 1). *Any shape with all stretches at least αn nodes* (α > 0 fixed, n large) is the next target; it is Kotzig's Remark 13 in proportion. The bookkeeping suggests a plan: all branch nodes far out; each stretch runs inwards, some turn round and come back, so that the leaves add up as they must; the slack is then of order n in between, and a strip of width about √n is allowed. In it a stage method with windows of C√n numbers can be tried: a window takes the next stretch of each path that passes.
+**Idea.** Let a node with two neighbours be the last to get its number. If its neighbours are on c−h and c+h and it goes on y, it uses the two lengths r−h and r+h with r = |y−c|, *on whichever side y lies.* So it behaves like a leaf waiting at c, with the "length" r.
 
-*The missing piece is the exact finish.* In (B) leaves take up what is left over. In a bare path a left-over number y goes between two fixed neighbours x, z and uses two lengths at once. If both ends of a path are fixed, a number can only be put in together with two places whose sum changes by exactly 2y (the sum rule), so left-overs have to be taken up in groups. A theorem like Theorem SW for such groups is what I would look for next.
+![a graceful tree of 36 nodes with two leaves; four nodes in orange are placed last](../../figures/path_finish.png)
+
+*A real tree ([`path_finish.py`](../figs/path_finish.py)). h = 1. Node 8 lies between 27 and 29: c = 28, r = 20, lengths 19 and 21.*
+
+**Which r.** Two values r that differ by 2h would use the same length. Call r *good* if 4h ≤ r and r mod 4h lies in [0, 2h). Then **the pairs {r−h, r+h} of the good r are disjoint, and together they are all lengths from 3h on**: r−h mod 4h runs over [3h, 4h) and [0, h), r+h over [h, 3h). *(Checked for h ≤ 7.)*
+
+> **Theorem 5 (unrefereed).** *Let n be large, N = n−1, h = ⌊n/1000⌋, H₀ = ⌊N/2⌋, n^(−c/200) ≤ τ ≤ ½, c = 10^(−6). Let E be the set of pairs (a, y), a ∈ [h, N−h], y ∈ [0, N], for which |a−y| is good and at most H₀; d(a), d(y), d(r) is the number of pairs of E with centre a, with number y, with |a−y| = r. Choose independently a ∈ A with probability τd(a)/(2n), y ∈ Y with τd(y)/(2n), r ∈ D with τd(r)/(2n). With probability 1−o(1): if |A| = |Y| = |D| and ΣA+ΣY+ΣD is even, then the nodes waiting between a−h and a+h, a ∈ A, can be put on the numbers Y so that their lengths are exactly the r−h and r+h, r ∈ D, each once.*
+
+*Proof.* Matching A to Y with |a−y| running over D is what [Theorem 1 of the finish](../../notes/proofs/switches_B_31dec.md) does; it needs (S1)–(S4) there. H is the set of triples present with (a, y) ∈ E, w = (2n)²/(τ²d(a)d(y)d(|a−y|)). All d are between n/50 and 2n: every element has a range of at least N/4 for a second one, and good values are half of every interval of length 4h. So 1/(Pn) ≤ w ≤ P/n.
+
+*(S1).* For a slot a the mean is Σ_y 1/d(a) over its pairs in E: 1. The same for numbers and lengths. Concentration as there. *(This is why the chances are proportional to d; the three means are equal, |E|τ/(2n).)*
+
+*(S2)–(S4).* As there, it is enough to have a constant share of the parameters for which all candidates are *in range*; now slots must be in [h, N−h] and lengths good. We take the ranges of §6 there and lose at most 2h at the ends of a range. It remains to see that the lengths are good for a constant share. Parities do not matter for this: h is large, so even and odd values are equally spread mod 4h.
+
+* *(S2).* One length must be good: half of the range. If the given element is a length, it is good already.
+* *(S3).* The lengths among p, q, e, f, f′ must be good. In the first row of the table these are q and \|u−p\|: conditions on two different free parameters, a share ¼. In the second row \|u−p\|, \|u′−q\| and \|p−q\|. For the first two choose r₁, r₂ good and p = u±r₁, q = u′±r₂. Mod 4h, r₁−r₂ (or r₁+r₂) has a density that is a triangle spread over the whole circle, so \|p−q\| is good for a share of at least ¼ of them. In the third row \|u−p\| and \|p−q\|, in the fourth \|p−q\| alone: conditions with a free parameter each.
+* *(S4).* Let v₁, …, v_k be given, k ≤ 40, and take the pair from the ranges there. The length z of a triple must be good: true if the v_i are lengths, and half of the pairs otherwise. For each i we need a constant share of values t ∈ T for which \|t\| and \|g_i+t\| are both good, g_i = (z−y+a)/2. *For different i the values t are chosen separately.* The good residues are half of the circle mod 4h. The set of t with both good has share at least (distance of g_i from one bad residue)/(4h): the bad residue is 2h if g_i+t > 0 and 0 if g_i+t < 0 (with t > 0; for t < 0 mirror this). So we ask that g_i has distance at least h/1000 from 0 and 2h mod 4h. When the pair varies, each g_i is evenly spread mod 4h (a free number or slot enters with factor ½, and 4h is small against its range). So for each i at most a share 1/500 of the pairs is lost, for 40 of them at most 2/25. The rest is a constant share.
+
+So (S1)–(S4) hold with probability 1−o(1), and Theorem 1 there gives the matching. Two neighbours c±h and y are different as r ≥ 4h, and the lengths are different as the pairs are disjoint. ∎
+
+*What a program can say.* Nothing about large n. At n = 60 and 90 with 8 to 18 waiting nodes the search finds an exact finish rarely (2 of 160 random cases), for ordinary waiting leaves at the same sizes also rarely (11 of 160): too few combinations ([output](path_finish.out)). My guess before the run ("nearly always from 12 on") was **wrong**. The theorem rests on the argument alone.
+
+**What is left over from an earlier step** can be covered, too (*sketch*). A slot or a number left over: as for leaves. A single *length* ℓ₁ left over needs a partner: a node between neighbours x and z uses ℓ₁ and ℓ₂ if z−x is ±ℓ₁±ℓ₂. Keep n^(1−30c) loose nodes with random neighbours. First exchange ℓ₁: use it together with a loose length s, of which the partner s′ is then alone; there are many choices for s′. Do the same for ℓ₂, until the difference of some loose node fits s₁′ and s₂′. So single lengths are removed two at a time, and their number must be even.
+
+## 4.1 What is still missing for a bounded number of leaves
+
+*Spiders with equal legs* are **Classical** (Bahls, Lake, Wertheim 2010: legs that differ by at most 1). For *any shape with all stretches at least αn nodes* (α > 0 fixed, n large; Kotzig's Remark 13 in proportion) the plan is now:
+
+1. **Skeleton.** Branch nodes far out, leaves further in, a few edges with a large offset, so that the slack is ≥ 0 at every level and large in between. *Not done for all shapes; the formula of §2 makes it a problem in a few real numbers.*
+2. **Widening.** From an exact zigzag (slack 0) to a strip of width w, where w is a small power of n. **This is the gap.** After a hole that gives slack, the slack at distance r is about r, so the strip can only have width about √r. The first steps are at constant size, where random choices are no help and where nothing may be left over. Within a zigzag of i numbers the slack is about i²/4, so patterns made of such zigzags are what I would try, by hand.
+3. **The strip,** window by window, w numbers at a time: the method of the leafy proof with the law of constant width, whose modes are only the counts in the middle; before the middle the sums must be kept right as well.
+4. **The end:** the last window in the middle, w numbers and the lengths up to about w, where all sides are possible: Theorem 5.
+
+*So the finish is no longer the missing piece; the widening is.* It is the mirror image of the start that is missing in §1.6.
 
 ## 5. Prior work
 
@@ -167,6 +201,7 @@ Kotzig, *On certain vertex-valuations of finite graphs,* Utilitas Math. 4 (1973)
 
 ## 6. For the referee
 
+0. **§4, Theorem 5:** (S4) with the good residues, and (S3), second row.
 1. **1.4, Lemma 5:** that one step averages χ away, and that the constants of the last stage are not circular.
 2. **1.2:** the forgetting rate of an ordinary stage does not depend on λ.
 3. **1.3:** the factor (C/η)^C in place of e^(CK₁); are all tests averages in this sense?
