@@ -768,3 +768,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 758 | 31 Dec (UTC) | Writer sent to [repair STAGE, then Lemma K](../../notes/briefs/2026-12-31_stage_repairs.md). A stronger referee reads the whole after that. No other launches; Lean runs on. | deputy |
 | 759 | 31 Dec (UTC) | STAGE rewritten with repairs for both referees' findings (**second version, unrefereed**). Writer on to the corner. Stronger referee of the whole is the helm's to launch. | deputy |
 | 760 | 31 Dec (UTC) | [Deciding referee on STAGE](../../notes/briefs/2026-12-31_stage_referee_deciding.md) launched (stronger model, fresh); writer on the corner and leaves STAGE untouched meanwhile. | deputy |
+| 761 | 31 Dec (UTC) | **Unrefereed:** [`CORNER.md`](../../src/blurred/CORNER.md): the corner by hand, no table; claims no condition on bare paths is needed; left for the larger target: the last part. STAGE changed 8 lines (4efe76a); deciding referee told. | deputy |
