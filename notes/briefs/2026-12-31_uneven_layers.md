@@ -1,0 +1,13 @@
+# Brief: uneven trees of three layers (31 Dec 2026)
+**Model:** the stronger one, the writer of [`LAYERS.md`](../../src/blurred/LAYERS.md). Five hours. **Serves:** the target: section 5 there names the one obstacle between "few classes" and "every tree of depth D".
+**Aim:** a root; hubs; children of hubs with leaves; loads varying within a factor 2 in every class: error a power of log n. If it works, all depths.
+**The obstacle:** in a shared stretch the low hub's grandchildren go low, the high hub's go high; unequal loads use the two ends unequally, and two loads at once cannot both be paired.
+**Sketch by the helm, unchecked; break it first.** Do not pair hubs: let many overlap.
+1. *Wide smooth windows.* Hub i of a class sits at time t_i = i·gap and spreads its children with a smooth density φ((y − t_i)/(W·gap)), W a power of log n. Hubs even in time: the sums over i of φ are constant up to W^(−k) for a φ with k bounded derivatives (Euler and Maclaurin), so tags and slots of the class are even up to a tiny error, low and high separately, without any pairing.
+2. *Loads.* High minus low use of numbers at time y is D(y) = sum of ε_i·c_i·Φ((y − t_i)/(W·gap)), ε_i the side of hub i, c_i its load. It must be smaller than one *child's* gap, not one hub's. If the signs ε are such that in every block of M hubs the moments Σ ε_i·c_i·i^j, j < k, nearly vanish for every load type, summing by parts k times gives D(y) of size W^(−k). There are 2^M sign choices against k·(log n)·(types) bits to match, so by counting (pigeonhole) M a power of log n suffices for signs in −1, 0, 1. What to do with the zeros: next round with them alone, fewer each time; the last few hubs of a class into U.
+   With k about log n / log log n the errors are below 1/n.
+3. *Ends of the line.* Within d hubs of an end the window must shrink with d; the last (log n)^K hubs of a class go to U or get lone stretches.
+4. *Speed.* The total rate must be 1 at all times: loads averaged over a window are even up to the same tiny error if the order inside blocks is chosen with moments too; otherwise the filling lemma.
+**Where I expect trouble:** step 2's zeros; whether pigeonhole and rate evenness can be had together; sides of the children are forced by the hub, so the next layer's signs are not free (choose them two layers ahead?).
+**Prior work:** as in LAYERS section 6; for signs with many vanishing moments the outside names are Prouhet, Tarry, Escott and "Littlewood polynomials with high-order zeros" (Boyd; Borwein, Erdélyi, Kós): look there before proving anything about signs.
+**Ends:** the theorem for three layers, or which of the four steps fails and why. `src/blurred/UNEVEN.md`, picture with a real tree.
