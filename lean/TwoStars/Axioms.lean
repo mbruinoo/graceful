@@ -1,5 +1,6 @@
 import TwoStars.Tests
 import TwoStars.Statement
+import TwoStars.Good
 
 /-! The axioms used. -/
 
@@ -22,3 +23,4 @@ import TwoStars.Statement
 #print axioms TwoStars.sum_h_ge
 #print axioms TwoStars.enough
 #print axioms TwoStars.parity_of_star
+#print axioms TwoStars.twoStars_of_good

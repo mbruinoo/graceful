@@ -78,6 +78,12 @@ cherry. Both are facts about the random start, so they belong with §3 and §5.
 
 No wrong step was found in §§1, 2, 7.
 
+## Stage 2, block 1: the outside is closed
+
+[`Good.lean`](Good.lean): `twoStars_of_good : GoodExists → TwoStarsStatement`. `GoodExists` says that every large tree of
+the theorem has a placement of the rest with (★) and all tests within `n^(-γ/2)` of their floors, each repair test
+already read as a count. It is the only open hypothesis.
+
 ## Where the page needs a word for Lean
 
 * §2: the `O(1/w)` are explicit: `w·b(ℓ)` is within 1 of `min(M−ℓ, w)`, `w·2h(x)` within 2 of

@@ -65,8 +65,8 @@ theorem left_nums (Y : Finset ℤ) (h A e : ℤ → ℝ) {n' s δ ρ : ℝ} (n0 
 /-- the test `D_z`: the number of left-over lengths within `z` of `M` -/
 theorem left_lens {M w z₀ : ℤ} (R : Room M w z₀) (S : Finset ℤ) {z : ℤ} (z0 : 0 ≤ z) {n' s τ : ℝ} (n0 : 0 < n')
     (s0 : 0 < s) (hS : ∀ d ∈ S, 0 < b M w z₀ d)
-    (test : |∑ d ∈ S, b M w z₀ d / n' / (b M w z₀ d * s)
-      - ∑ l ∈ (X M).filter (fun l => M - l ≤ z), b M w z₀ l / n'| ≤ τ) :
+    (test : ∑ d ∈ S, b M w z₀ d / n' / (b M w z₀ d * s)
+      ≤ (∑ l ∈ (X M).filter (fun l => M - l ≤ z), b M w z₀ l / n') + τ) :
     (S.card : ℝ) ≤ s * z + n' * s * τ := by
   have ns : 0 < n' * s := mul_pos n0 s0
   have e : ∑ d ∈ S, b M w z₀ d / n' / (b M w z₀ d * s) = (S.card : ℝ) / (n' * s) := by
@@ -88,7 +88,7 @@ theorem left_lens {M w z₀ : ℤ} (R : Room M w z₀) (S : Finset ℤ) {z : ℤ
       have := card_le_card this
       rw [Int.card_Ico] at this
       exact_mod_cast (show ((((X M).filter fun l => M - l ≤ z).card : ℕ) : ℤ) ≤ z by omega)
-  have t := (abs_le.1 test).2
+  have t := test
   rw [e, ← sum_div] at t
   have : (S.card : ℝ) / (n' * s) ≤ z / n' + τ := by
     have := div_le_div_of_nonneg_right few n0.le
