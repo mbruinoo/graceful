@@ -1,0 +1,18 @@
+A  powers, BELOW_HALF (73, 9): smallest slack 1a, violated: []
+      N/2 > rich pieces: 86, X <= omega S: 81, U+rich <= omega S: 8, rich edges at U: 86, r w small: 4, theta small: 30, omega R^4/w small: 44, (6) w^3 >> omega R^9: 1, zeta < 1/(400R): omegaR^2/w: 54, zeta < 1/(400R): theta R^2: 20, last X steps given up: 23, row edges: N w R <= n^(1/2-a): 1, row edges: N sqrt(theta)R: 7, row edges: N G/n: 41, row edges: N omega: 70
+A  powers, this page (75, 8): smallest slack 3a, violated: []
+      N/2 > rich pieces: 84, X <= omega S: 79, U+rich <= omega S: 4, rich edges at U: 84, r w small: 3, theta small: 34, omega R^4/w small: 47, (6) w^3 >> omega R^9: 6, zeta < 1/(400R): omegaR^2/w: 57, zeta < 1/(400R): theta R^2: 24, last X steps given up: 27, row edges: N w R <= n^(1/2-a): 0, row edges: N sqrt(theta)R: 9, row edges: N G/n: 44, row edges: N omega: 72
+B  even row, all (r,w) tried: ve>=0, bounds hold, total speed constant to 2.5e-11
+C  order: largest partial sum 1.45 (bound 3); signs: 7.00 (bound 10); 12 random families each
+D  counting lemma: error <= 1 + open + |slots-tags|, 4000 random trees, orders and ends: no failure
+E  N=60 same  n=1204 steps=484 boxes=120 rounds=5 | sum z-n 3e-12, min(p,q) 0.000, l/c 0.047..0.178 (theta 0.04), |rho| 0.000, |D| 6.2 | slot law - tag law 8e-13 of 633 contacts | row pieces off even 3.9 | error of the tree 14, sqrt n 35
+E  N=60 same  n=1219 steps=493 boxes=112 rounds=5 | sum z-n 2e-12, min(p,q) 0.000, l/c 0.043..0.110 (theta 0.04), |rho| 0.000, |D| 8.2 | slot law - tag law 6e-13 of 634 contacts | row pieces off even 3.4 | error of the tree 18, sqrt n 35
+E  N=60 mixed n=3111 steps=690 boxes=240 rounds=7 | sum z-n 3e-12, min(p,q) 0.000, l/c 0.200..0.291 (theta 0.12), |rho| 0.049, |D| 24.2 | slot law - tag law 9e-13 of 878 contacts | row pieces off even 9.3 | error of the tree 26, sqrt n 56
+E  N=60 mixed n=3120 steps=716 boxes=240 rounds=6 | sum z-n 4e-12, min(p,q) 0.000, l/c 0.213..0.281 (theta 0.12), |rho| 0.042, |D| 29.5 | slot law - tag law 1e-12 of 873 contacts | row pieces off even 8.6 | error of the tree 19, sqrt n 56
+E  N=150 mixed n=7768 steps=1745 boxes=586 rounds=5 | sum z-n 1e-11, min(p,q) 0.000, l/c 0.144..0.176 (theta 0.08), |rho| 0.025, |D| 19.3 | slot law - tag law 3e-12 of 2163 contacts | row pieces off even 20.7 | error of the tree 35, sqrt n 88
+E  N=150 mixed n=7946 steps=1770 boxes=600 rounds=5 | sum z-n 9e-13, min(p,q) 0.000, l/c 0.144..0.177 (theta 0.08), |rho| 0.029, |D| 19.6 | slot law - tag law 5e-13 of 2243 contacts | row pieces off even 21.1 | error of the tree 26, sqrt n 89
+E  control, no even order and no signs: l/c (np.float64(0.1424215779018884), np.float64(0.4047805958860735)), |D| 58.9, error 74
+E  control, both halves of a box at one hub: slot law - tag law 669.1 contacts (must not be 0)
+E  N=300 mixed n=15300 steps=3491 boxes=1200 rounds=4 | sum z-n 2e-11, min(p,q) 0.000, l/c 0.091..0.112 (theta 0.05), |rho| 0.010, |D| 21.5 | slot law - tag law 5e-12 of 4287 contacts | row pieces off even 39.3 | error of the tree 42, sqrt n 124
+E  N=300 mixed n=15702 steps=3506 boxes=1200 rounds=5 | sum z-n 4e-11, min(p,q) 0.000, l/c 0.092..0.112 (theta 0.05), |rho| 0.014, |D| 23.8 | slot law - tag law 8e-12 of 4424 contacts | row pieces off even 40.5 | error of the tree 47, sqrt n 125
+exit 0
