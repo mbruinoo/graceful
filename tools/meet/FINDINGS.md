@@ -814,3 +814,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 804 | 31 Dec (UTC) | Writer's page of ideas [`WEAVE_POWER.md`](../../src/blurred/WEAVE_POWER.md) (estimates only, nothing run): L as a small power of n may be reachable for long stretches; a wall for bushy trees; one clean open question on 3-cycle steps. | deputy |
 | 805 | 31 Dec (UTC) | [Fresh reader for Theorem V](../../notes/briefs/2026-12-31_vanishing_fresh.md) launched (stronger model); vanishing_B frozen. | deputy |
 | 806 | 31 Dec (UTC) | Referee S3, [literature on Kotzig's Remark 13](../../notes/literature_kotzig_remark13_31dec.md): no proof found (short search; no citation databases). Gallian's 'almost all trees' is a loose reading of the 1973 paper. | deputy |
+| 807 | 31 Dec (UTC) | Writer offered [the sorting question](../../notes/briefs/2026-12-31_weave_sorting.md) (output `SORTING.md`). | deputy |
