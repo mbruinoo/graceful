@@ -7393,3 +7393,21 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 * **Before:** at least 5n/7 different lengths for every tree ([Rosa and Širáň 1995](https://doi.org/10.1002/jgt.3190190207)). [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
 * **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
 
+## 49. Exactly graceful: large trees with two leafy nodes
+
+**Theorem (Proved; 31 Dec 2026).** For every γ with 0 < γ ≤ 1/10 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these three properties is **graceful**:
+
+1. two nodes u, v have at least n^(1−c) leaves each;
+2. at least n^(1−c) other nodes have two or more leaves each;
+3. every other node has at most n^(1/2−2γ) neighbours, and u, v have at most that many neighbours that are not leaves.
+
+**Corollary.** Take a large tree in which no node has more than n^(1/2−2γ) neighbours and a fixed share of the nodes, however small, have two or more leaves. Hang on any two nodes new leaves, on each any fixed share of n, however small. The result is graceful. By hand. The constants are not computed; n₀ is enormous.
+
+![a tree of 15 nodes, its graceful line, and the strip in which the other edges lie](figures/exact.png)
+
+* **Most of the tree** is placed at random, in small pieces, with the two numbers of every edge adding up to nearly n; free numbers and free lengths stay evenly spread. The longest lengths are missing; leaves of u and v supply them.
+* **The finish is exact.** u has number 0, v the largest number M (even). A leaf of u has length equal to its number, a leaf of v has M minus its number, so any untouched pair {y, M−y} can be filled by either. A node numbered a takes leaves y and a−y, with lengths a−y and y. Each left-over number and length is repaired by two such nodes, with many choices.
+* **Runs:** 12 of 12 trees of 1,000,000 to 2,000,000 nodes, a quarter of the nodes at each star, came out graceful, checked from the definition; with fewer leaves, fewer spare numbers or 40,000 nodes the program got stuck.
+* **Nearest results:** two nodes of *any* tree, with at least 1680 times as many new leaves on each as the tree has nodes ([Liu, arXiv:2612.24069](https://arxiv.org/abs/2612.24069), who quotes 1568 from Wu). [Dumas](notes/papers_read_7.md) (preprint, not checked by us): almost all trees, under other conditions. Claims for all large trees (Gnang; Younso) would contain it; not checked by us. [Search](notes/lit_two_stars_31dec.md).
+* **Methods:** random placing that keeps what is left even, [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577); the leaves y, a−y, Liu; the leaf at 0, [Superdock](https://arxiv.org/abs/1403.1564).
+* [Proof](notes/proofs/two_stars_B_31dec.md) (reader B, with own check), read afresh by a [reader who had seen none of it](notes/proofs/two_stars_fresh_31dec.md); [referee A](tools/meet/referee/two_stars_A.md); first writer [`TWO_STARS.md`](src/blurred/TWO_STARS.md), which also says what is missing without the two stars. All readers are AI models.

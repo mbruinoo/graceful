@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 31 Dec 12:00 UTC (a first exact class from the new method: Proved)
+
+* **Very large trees with two big bunches of leaves, many smaller pairs of leaves, and otherwise modest branching are graceful** (Proved, README 49; [page](proofs/two_stars_B_31dec.md)). The size where it starts is not computed.
+* Running: the same without the two bunches, and the Lean check of the every-tree result.
+* Still not known: the week's usage. Please look at the usage page.
+
 ## 31 Dec 10:50 UTC (every tree: proved)
 
 * **Every tree has a numbering whose error is below every power of n** (Proved, README 47; [page](proofs/small_power_B_31dec.md)). The conjecture itself asks for error 0 and stays open.

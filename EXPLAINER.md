@@ -182,7 +182,12 @@ Busy nodes are placed in groups. Line up all the children of a group and cut the
 
 ![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
 
-**What is still missing:** some lengths may be used twice and others not at all. Graceful is the case where the distance is 0, every time.
+**And for some very large trees: exactly.** Take a huge tree without very busy nodes, in which a small share of the nodes have two leaves. Hang extra leaves on any two nodes, as few as 1% of the tree, or 0.001% if the tree is large enough. The new tree is graceful, with no error at all. **Proved** ([argument](notes/proofs/two_stars_B_31dec.md)); how large is not worked out.
+The two leafy nodes get the two end numbers. In the picture a leaf of node 0 has a length equal to its number, and a leaf of node 14 has 14 minus its number, so together they can use up almost anything left over. Node 9 takes the leaves 2 and 7: since 2 + 7 = 9, their lengths are 7 and 2.
+
+![a tree of 15 nodes numbered gracefully, with leaves on 0, on 14 and on 9](figures/exact.png)
+
+**What is still missing, for all the other trees:** some lengths may be used twice and others not at all. Graceful is the case where the distance is 0, every time.
 
 ## 11. What we are trying now: a game
 
