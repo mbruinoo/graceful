@@ -7458,3 +7458,10 @@ A path of 10 nodes: at most 45, and 44 occurs. In a tree with few leaves (a shar
 * **What it rules out:** any random method that gives each pair of numbers a chance of at most C/n, a few fixed edges apart, needs a fixed share of leaves. So the method for almost every tree cannot be carried over to path-like trees; a method for them must stay in a narrow strip around the middle.
 * **With a fixed share of leaves** there is no such obstacle: a plan by hand has the right totals at every number outside the middle and the ends (Proposition 3 on the page; densities only, no labelling).
 * [Proof](notes/proofs/offsets_B_31dec.md) (reader B, with own check, by hand); [referee A](tools/meet/referee/offsets_A.md); first writer [`BEYOND.md`](src/blurred/BEYOND.md). The identity is short and may be folklore; not found in a quick search.
+
+**Theorem: forks on a path supply the longest lengths, forks alone do not (Proved, one table by computer; 31 Dec 2026).** A fork is a node with two leaves and one further edge. (a) In a graceful labelling in which all edges of the Z longest lengths belong to forks and bare paths, the sum of 1/(t + 1) over the forks at distance t < Z from the nearer end is at most 13, whatever Z: forks are sparse there. (b) A start of 15 edges and (3^K − 1)/2 copies of one piece, **eight forks on a path**, can be numbered so that they have the 15·3^K longest lengths and (3^K − 1)/2 further ones, each once. The same with paths whose nodes carry 2, 3, 4 or 5 leaves. (c) Any tree with at least six leaves has room for this *on average*; from average to exact is open.
+
+![a graceful tree of 67 nodes, eight forks on a path in red, and its linear diagram](figures/fronts.png)
+
+* **Why it matters:** the longest lengths do not need stars with 12 leaves. This is one of two things missing before the method for almost every tree could reach every large tree with a share of leaves and no busy node.
+* [Proof](notes/proofs/fronts_B_31dec.md) (reader B, with own check); [referee A](tools/meet/referee/fronts_A.md); first writer [`FRONTS.md`](src/blurred/FRONTS.md).
