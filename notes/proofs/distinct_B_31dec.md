@@ -77,11 +77,11 @@ Bernstein gives the bound, the exceptional x add O(1), and there are polynomiall
 **Matching lemma.** *Let F be a set of triples on a point set of size at most n^C (three points each), with at most Δ ≤ n^C triples at a point and at most P ≥ 1 at a pair of points. Put η = (P/Δ)^(1/3)·L. For any set A of points there are disjoint triples in F that cover all but at most*
 Σ_{v∈A}(1 − deg(v)/Δ) + Cη|A| *points of A.*
 
-*Proof.* We may assume η ≤ 1/C.
+*Proof.* We may assume η ≤ 1/C (else there is nothing to prove, as deg(v) ≤ Δ); so Δ ≥ CP is large. We may also assume that Δ is a whole number: replace it by its floor. The degrees are whole numbers, so the hypothesis stays true, the first sum does not grow, and η changes by a constant factor. In this proof whp means failure at most n^(−K), with K so large in terms of the exponent of n in the lemma that all failures together have probability at most η.
 
 *Making it regular.* Let r be an odd number with Δ < r ≤ Δ+2. Take 3r copies of F. For each point v, the 3r copies of v, named (i, z) with i ∈ {1,2,3}, z ∈ Z_r, get the new triples {(1,z), (2,z+t), (3,z+2t)}, t = 1, …, Δ−deg(v). Two points determine t and z (r is odd), so new pairs lie in at most one triple. Now every point is in exactly Δ triples, a pair still in at most P.
 
-*Bites.* Put ε = η, p₀ = 1. Before bite i there is a set of living points; the living triples are those with three living points. Let D_i = p_i²Δ, and suppose every living point is in D_i(1±δ_i) living triples, with fixed numbers δ_i ≤ 1/10, δ₀ = 0. Select each living triple with probability ε/D_i, independently. Selected triples that meet no other selected triple join the matching.
+*Bites.* Put ε = η, p₀ = 1. Before bite i there is a set of living points; the living triples are those with three living points. Let D_i = p_i²Δ, and suppose every living point is in D_i(1±δ_i) living triples, with fixed numbers δ_i ≤ 1/10, δ₀ = 0. **If this fails before some bite, stop there;** the matching found so far is kept. The probabilities below of living before bite i include that nothing failed until then. Select each living triple with probability ε/D_i, independently. Selected triples that meet no other selected triple join the matching.
 Every point of a selected triple dies. A living point escapes this with probability (1−ε/D_i)^deg, between s_i := 1−ε(1+δ_i) and 1−ε(1−δ_i)+ε². Let it also die by a coin of its own, so that **each living point survives with probability exactly s_i**. Put p_{i+1} = s_i p_i. Stop at the first p_T ≤ A₀(P/Δ)^(1/3), A₀ a large constant. As 1−2ε ≤ s_i ≤ 1−ε, also p_T ≥ (P/Δ)^(1/3) and εT ≤ ln(1/p_T) ≤ CL.
 
 *Degrees.* Fix a living v, and let Z be the number of living triples {v,a,b} such that a and b are not in a selected triple avoiding v and pass their coins. If v survives, no selected triple holds v, so Z is its new degree. The triples that hold both v and a, or both a and b, number at most P, so for one triple the probability is s_i²(1±CεP/D_i), and the mean of Z is s_i²D_i(1±δ_i)(1±CεP/D_i).
@@ -92,13 +92,13 @@ Z depends on independent choices: one selected triple f changes Z by at most c_f
 
 *A point is seldom missed.* A point lives before bite i with probability at most p_i. In bite i it dies without being matched only by its coin, probability at most Cε(ε+δ_i), or because it is in a selected triple that meets another one, probability at most Cε². So the probability that a point is not matched is at most
 
-  p_T + Σ_i p_i·Cε(ε+δ_i) + n^(−9) ≤ p_T + Cε + C·εT·(P/Δ)^(1/3) + n^(−9) ≤ Cη.
+  p_T + Σ_i p_i·Cε(ε+δ_i) + η ≤ p_T + Cε + C·εT·(P/Δ)^(1/3) + η ≤ Cη, the lone η being for a stop by failure.
 
 *No triple is favoured.* Three points of a living triple all survive bite i with probability at most s_i³(1+CεP/D_i). As ΣεP/D_i ≤ CP/D_T ≤ C(P/Δ)^(1/3), a given triple lives before bite i with probability at most p_i³(1+Cη), and it is matched with probability at most Σ_i (ε/D_i)p_i³(1+Cη) = (1+Cη)/Δ · Σεp_i ≤ (1+Cη)/Δ, because εp_i ≤ p_i − p_{i+1}.
 
 *End.* In one fixed copy of F, a point v ∈ A is matched by a triple of F with probability at least 1 − Cη − (Δ−deg(v))(1+Cη)/Δ. Add over A and take an outcome at least as good as the mean. ∎
 
-This is weaker than Molloy and Reed's theorem (one matching, not a colouring), and enough here.
+This is weaker than Molloy and Reed's theorem (one matching, not a colouring), and enough here. [Referee A](../../tools/meet/referee/matching_A.md) read the lemma and its use: correct, with three small repairs (whole Δ, failure probability, stopping), all made above.
 
 **Round lemma.** Assume (F1)–(F4). Let 𝒞 be a set of nodes of round j whose parents are numbered, outside E if j ≥ 1. Given all this, give each c ∈ 𝒞 independently a block b(c): uniform in the window of its parent's block (j ≥ 1), uniform in all blocks (j = 0). Let 1 ≤ Γ ≤ 2, and suppose that whp
 
