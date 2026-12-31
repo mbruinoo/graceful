@@ -35,7 +35,7 @@ structure StartFacts (B : Start) (G0 Gs : Finset ℤ) (P τ n n' : ℝ) (q : ℕ
 
 theorem start_one {B : Start} {G0 Gs : Finset ℤ} {P s τ n n' : ℝ} (R : Reg B P s τ n n') (S : Setup1 B G0 P)
     (q : ℕ) (qn : (q:ℝ) ≤ n') (N : ℤ) (total : n' = ∑ x ∈ X B.M, h B.M B.w B.z x)
-    (Gsr : ∀ g ∈ Gs, 0 ≤ g ∧ g ≤ B.M + 2) (out : B.out.card ≤ 1) :
+    (Gsr : ∀ g ∈ Gs, 0 ≤ g ∧ g ≤ B.M + 3) (out : B.out.card ≤ 1) :
     ∃ ω : B.Ω, StartFacts B G0 Gs P τ n n' q N ω := by
   have SS : Setup B G0 P := S.toSetup
   have O := SS.ok
@@ -146,8 +146,8 @@ theorem start_one {B : Start} {G0 Gs : Finset ℤ} {P s τ n n' : ℝ} (R : Reg 
     have := card_le_card sub
     rw [Int.card_Ioo] at this
     omega
-  have Gsc : Gs.card ≤ B.M.toNat + 3 := by
-    have sub : Gs ⊆ Icc 0 (B.M+2) := fun g hg => mem_Icc.2 (Gsr g hg)
+  have Gsc : Gs.card ≤ B.M.toNat + 4 := by
+    have sub : Gs ⊆ Icc 0 (B.M+3) := fun g hg => mem_Icc.2 (Gsr g hg)
     have := card_le_card sub
     rw [Int.card_Icc] at this
     omega
