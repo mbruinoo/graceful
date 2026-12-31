@@ -131,6 +131,12 @@ invariant along a run (`RunInv`), and the follower tests: `Local` and `Low` (con
 pair form a chain), `Fol` (special and parity tests, their floors), `Rep`, `RepTests` (the three repair families,
 their floor), `FolRun` (their bounds along a run, and the cost of removing `S`).
 
-**Left:** the counts for cherries and the corner; one outcome of the start satisfying everything; the greedy walk
-placing `S`; the numeric inequalities for large `n`; and assembling `Good` (special nodes, corner, cherries, fixed
-elements, pieces, the run, the last piece and (★), left-overs).
+Then: `Counts` (cherry pairs, corner), `Step`, `Walk` (Lemma 5 for the page's tests as one theorem; `lemma5` now
+hands the facts `4e` for core errors `e`), `Base0`, `Numeric` (all numbers of the run for large `n`, with
+`P ≈ ε^-26`, `H` a small power of `n`, `P^50000 ≤ H`; this needs `c ≤ γ/10^8` or so), `Unpack` (what a path
+places), `Rooting`, `Order` (a tree as parent map; a piece in parents-first order), `PlaceS` (placing `S`).
+
+**Left:** (i) one outcome of the start with all the floors (union bound); (ii) special nodes, fixed elements,
+cherries, `S`, the pieces and their order for a given tree; (iii) from the run to `Good` (left-overs, tests,
+last piece and (★)). One change to `Good` is needed there: the run's error is `n^(-γ/16)`, so ask `Good G u v
+(γ/8) c` (its error `n^(-γ/16)` is still enough for the finish).
