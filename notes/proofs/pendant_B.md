@@ -210,7 +210,7 @@ Not needed for the proof. `sh notes/proofs/check_pendant_B/run.sh`, about one mi
 
 ## 8. Own lead: leafy nodes may be close together
 
-**Not read by anybody else.** Yes, the condition can be weakened: a whole piece of caterpillar costs no more than one leafy node. The reason is not its own α-labelling, but that a path can stay at position q.
+**One [referee](../../tools/meet/referee/leafy_ends_A.md) passes it (31 Dec 2026) with three clarifications: an inner piece may lie either way round, but each strand goes to the stretch at its own end; an end piece has one strand, from u_H, and u₀ stands at the free place q of the fan; "at most w² edges" for the second part fails with an end piece, while the bound U ≤ 1.02wh+w² holds. A second read is still to come.** Yes, the condition can be weakened: a whole piece of caterpillar costs no more than one leafy node. The reason is not its own α-labelling, but that a path can stay at position q.
 
 **Lemma C.** *For every k ≥ 2 there is a plain stage θ with θ(q) = q.*
 *Proof.* For w = 9 and w = 27 take θ(0), θ(1), … =

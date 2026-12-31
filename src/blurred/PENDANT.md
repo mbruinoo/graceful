@@ -140,7 +140,9 @@ None of this is needed for the proof. `sh src/blurred/pendant/run.sh`, about fou
 
 ### 7.0 The result
 
-> **Theorem Q (unrefereed).** *For every m there is a number K_m such that: if T′ has at most m stretches, each with at least K_m edges, then T has an α-labelling. So it is graceful. Leaves may have been taken away anywhere, any number of them, **at all end nodes too**.*
+**The proof breaks at 7.5** ([referee](../../tools/meet/referee/leafy_ends_A.md), 31 Dec 2026): it cuts the stretch at a leaf, and the step it quotes needs the longest stretch cut. Lemmas 4 to 8 stand. A mend is being written.
+
+> **Theorem Q (unrefereed; proof being mended).** *For every m there is a number K_m such that: if T′ has at most m stretches, each with at least K_m edges, then T has an α-labelling. So it is graceful. Leaves may have been taken away anywhere, any number of them, **at all end nodes too**.*
 
 T′ may be what is left when **all** leaves of T are taken away. So: *a tree is graceful if, after all its leaves are deleted, at most m stretches are left and each has at least K_m edges.* (A node of T′ that lost a leaf ends a stretch, as in §0.)
 
