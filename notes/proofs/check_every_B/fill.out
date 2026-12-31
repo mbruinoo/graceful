@@ -1,0 +1,71 @@
+every rooted tree, 2..13 nodes (20298), every h: 230683 numberings, all bounds hold
+n=      50 path                           h=   5 cut nodes=    8 e from     -7 to     0  largest/sqrt(n)=0.99
+n=      50 star                           h=   5 cut nodes=    1 e from      0 to     0  largest/sqrt(n)=0.00
+n=      50 binary                         h=   5 cut nodes=    7 e from     -6 to     1  largest/sqrt(n)=0.85
+n=      50 random attachment              h=   5 cut nodes=    6 e from     -4 to     0  largest/sqrt(n)=0.57
+n=      49 legs of 2                      h=   5 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.14
+n=      50 preferential                   h=   5 cut nodes=    5 e from     -4 to     2  largest/sqrt(n)=0.57
+n=      50 star of stars                  h=   5 cut nodes=    7 e from     -6 to     5  largest/sqrt(n)=0.85
+n=      46 stars of h, two colourings     h=   5 cut nodes=    1 e from     -1 to     1  largest/sqrt(n)=0.15
+n=      51 half leaves, half stars of h   h=   5 cut nodes=    1 e from     -2 to     3  largest/sqrt(n)=0.42
+n=      51 all stars of h but few         h=   5 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.14
+n=      46 random branches                h=   5 cut nodes=    5 e from     -4 to     0  largest/sqrt(n)=0.59
+n=     200 path                           h=   9 cut nodes=   20 e from    -20 to     0  largest/sqrt(n)=1.41
+n=     200 star                           h=   9 cut nodes=    1 e from      0 to     0  largest/sqrt(n)=0.00
+n=     200 binary                         h=   9 cut nodes=   14 e from    -13 to     0  largest/sqrt(n)=0.92
+n=     200 random attachment              h=   9 cut nodes=   13 e from    -13 to     0  largest/sqrt(n)=0.92
+n=     199 legs of 2                      h=   9 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.07
+n=     200 preferential                   h=   9 cut nodes=   10 e from     -9 to     0  largest/sqrt(n)=0.64
+n=     197 star of stars                  h=   9 cut nodes=   14 e from    -13 to    12  largest/sqrt(n)=0.93
+n=     199 stars of h, two colourings     h=   9 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.07
+n=     200 half leaves, half stars of h   h=   9 cut nodes=    1 e from     -3 to     7  largest/sqrt(n)=0.49
+n=     200 all stars of h but few         h=   9 cut nodes=    1 e from     -1 to     7  largest/sqrt(n)=0.49
+n=     242 random branches                h=  10 cut nodes=   13 e from    -13 to     0  largest/sqrt(n)=0.84
+n=    1000 path                           h=  20 cut nodes=   47 e from    -47 to     0  largest/sqrt(n)=1.49
+n=    1000 star                           h=  20 cut nodes=    1 e from      0 to     0  largest/sqrt(n)=0.00
+n=    1000 binary                         h=  20 cut nodes=   33 e from    -34 to     3  largest/sqrt(n)=1.08
+n=    1000 random attachment              h=  20 cut nodes=   31 e from    -31 to     0  largest/sqrt(n)=0.98
+n=     999 legs of 2                      h=  20 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.03
+n=    1000 preferential                   h=  20 cut nodes=   22 e from    -20 to     0  largest/sqrt(n)=0.63
+n=     993 star of stars                  h=  20 cut nodes=   32 e from    -31 to    30  largest/sqrt(n)=0.98
+n=     981 stars of h, two colourings     h=  20 cut nodes=    1 e from     -1 to     1  largest/sqrt(n)=0.03
+n=    1001 half leaves, half stars of h   h=  21 cut nodes=    1 e from     -9 to    18  largest/sqrt(n)=0.57
+n=    1000 all stars of h but few         h=  20 cut nodes=    1 e from     -1 to    19  largest/sqrt(n)=0.60
+n=    1068 random branches                h=  21 cut nodes=   27 e from    -27 to     0  largest/sqrt(n)=0.83
+n=   10000 path                           h=  64 cut nodes=  153 e from   -153 to     0  largest/sqrt(n)=1.53
+n=   10000 star                           h=  64 cut nodes=    1 e from      0 to     0  largest/sqrt(n)=0.00
+n=   10000 binary                         h=  64 cut nodes=   80 e from    -81 to     9  largest/sqrt(n)=0.81
+n=   10000 random attachment              h=  64 cut nodes=   99 e from    -99 to     0  largest/sqrt(n)=0.99
+n=    9999 legs of 2                      h=  64 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.01
+n=   10000 preferential                   h=  64 cut nodes=   66 e from    -64 to     0  largest/sqrt(n)=0.64
+n=    9901 star of stars                  h=  63 cut nodes=   99 e from    -98 to    97  largest/sqrt(n)=0.98
+n=    9985 stars of h, two colourings     h=  64 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.01
+n=    9993 half leaves, half stars of h   h=  64 cut nodes=    1 e from     -1 to    63  largest/sqrt(n)=0.63
+n=   10000 all stars of h but few         h=  64 cut nodes=    1 e from     -1 to    63  largest/sqrt(n)=0.63
+n=   10326 random branches                h=  65 cut nodes=   82 e from    -82 to     0  largest/sqrt(n)=0.81
+n=  100000 path                           h= 200 cut nodes=  497 e from   -497 to     0  largest/sqrt(n)=1.57
+n=  100000 star                           h= 200 cut nodes=    1 e from      0 to     0  largest/sqrt(n)=0.00
+n=  100000 binary                         h= 200 cut nodes=  392 e from   -360 to    36  largest/sqrt(n)=1.14
+n=  100000 random attachment              h= 200 cut nodes=  327 e from   -327 to     0  largest/sqrt(n)=1.03
+n=   99999 legs of 2                      h= 200 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.00
+n=  100000 preferential                   h= 200 cut nodes=  196 e from   -191 to     0  largest/sqrt(n)=0.60
+n=   99857 star of stars                  h= 200 cut nodes=  316 e from   -315 to   314  largest/sqrt(n)=1.00
+n=   99801 stars of h, two colourings     h= 200 cut nodes=    1 e from     -1 to     1  largest/sqrt(n)=0.00
+n=  100001 half leaves, half stars of h   h= 201 cut nodes=    1 e from     -1 to   198  largest/sqrt(n)=0.63
+n=  100000 all stars of h but few         h= 200 cut nodes=    1 e from     -1 to   199  largest/sqrt(n)=0.63
+n=   98384 random branches                h= 199 cut nodes=  245 e from   -246 to     1  largest/sqrt(n)=0.78
+n= 1000000 path                           h= 633 cut nodes= 1577 e from  -1577 to     0  largest/sqrt(n)=1.58
+n= 1000000 star                           h= 633 cut nodes=    1 e from      0 to     0  largest/sqrt(n)=0.00
+n= 1000000 binary                         h= 633 cut nodes=  978 e from   -946 to   116  largest/sqrt(n)=0.95
+n= 1000000 random attachment              h= 633 cut nodes= 1028 e from  -1028 to     0  largest/sqrt(n)=1.03
+n=  999999 legs of 2                      h= 633 cut nodes=    1 e from     -1 to     0  largest/sqrt(n)=0.00
+n= 1000000 preferential                   h= 633 cut nodes=  665 e from   -653 to     0  largest/sqrt(n)=0.65
+n=  999001 star of stars                  h= 633 cut nodes=  999 e from   -998 to   997  largest/sqrt(n)=1.00
+n=  999508 stars of h, two colourings     h= 633 cut nodes=    1 e from     -1 to     1  largest/sqrt(n)=0.00
+n=  999438 half leaves, half stars of h   h= 633 cut nodes=    1 e from   -316 to   631  largest/sqrt(n)=0.63
+n= 1000000 all stars of h but few         h= 633 cut nodes=    1 e from     -1 to   632  largest/sqrt(n)=0.63
+n= 1000850 random branches                h= 633 cut nodes=  790 e from   -789 to    11  largest/sqrt(n)=0.79
+controls (a step left out; the proved bound should break):
+  largest pieces first: e from -1 to 24875, bound 501.5: breaks
+  no left/right choice: e from -1 to 6249, bound 501.5: breaks
+ALL PASSED
