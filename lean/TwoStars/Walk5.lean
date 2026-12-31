@@ -21,7 +21,7 @@ include X
 structure GoodS (ω : X.B.Ω) (f : V → ℤ) : Prop where
   proper : Proper G (X.D.F.Sp ∪ X.Sc) f
   g : ∀ t ∈ X.D.F.Sp, f t = X.D.F.g t
-  mid : ∀ x ∈ X.Sc, x ∉ X.D.F.E → f x ∈ midR X.D.F.M ∧ X.B.avail ω (false, f x)
+  mid : ∀ x ∈ X.Sc, x ∉ X.D.F.E → f x ∈ midR X.D.F.M ∧ X.B.avail ω (false, f x) ∧ f x % 2 = 0
   len : ∀ a ∈ X.D.F.Sp ∪ X.Sc, ∀ b ∈ X.D.F.Sp ∪ X.Sc, G.Adj a b → ¬ (a ∈ X.D.F.Sp ∧ b ∈ X.D.F.Sp)
     → X.B.avail ω (true, |f a - f b|)
 

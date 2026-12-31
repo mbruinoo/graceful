@@ -121,7 +121,7 @@ def GoodExists : Prop :=
       (∀ w, w ≠ u → w ≠ v → (G.degree w : ℝ) ≤ (Fintype.card V : ℝ) ^ (1 / 2 - 2 * γ)) →
       (inner G u : ℝ) ≤ (Fintype.card V : ℝ) ^ (1 / 2 - 2 * γ) →
       (inner G v : ℝ) ≤ (Fintype.card V : ℝ) ^ (1 / 2 - 2 * γ) →
-      Nonempty (Good G u v (γ/8) c) ∨ Nonempty (Good G v u (γ/8) c)
+      Nonempty (Good G u v (γ/16) c) ∨ Nonempty (Good G v u (γ/16) c)
 
 /-! ## Counting the free numbers -/
 
@@ -592,10 +592,10 @@ theorem graceful_of_good (T : G.IsTree) {u v : V} {γ c : ℝ} (B : Big γ c (Fi
 theorem twoStars_of_good (H : GoodExists) : TwoStarsStatement := by
   intro γ γ0 γ1
   obtain ⟨c₁, c10, H⟩ := H γ γ0 γ1
-  set c := min c₁ (γ / 3200) with hc
+  set c := min c₁ (γ / 6400) with hc
   have c0 : 0 < c := lt_min c10 (by positivity)
   obtain ⟨n₀, H⟩ := H c c0 (min_le_left _ _)
-  obtain ⟨n₁, B⟩ := eventually_atTop.1 (big_eventually (γ := γ/8) (by positivity) (by linarith) c0
+  obtain ⟨n₁, B⟩ := eventually_atTop.1 (big_eventually (γ := γ/16) (by positivity) (by linarith) c0
     ((min_le_right _ _).trans (by linarith)))
   refine ⟨c, c0, max n₀ n₁, ?_⟩
   intro V _ _ G _ T hn u v uv lu lv two deg iu iv

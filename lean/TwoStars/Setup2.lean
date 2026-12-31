@@ -276,7 +276,7 @@ theorem few_nbr (x : V) (s : List V) (h : (x :: s) <:+ X.lS) :
 set_option maxRecDepth 20000 in
 theorem place_S {ω : X.B.Ω} (F : X.Facts ω) :
     ∃ f : V → ℤ, Proper G (X.D.F.Sp ∪ X.Sc) f ∧ (∀ t ∈ X.D.F.Sp, f t = X.D.F.g t)
-      ∧ (∀ x ∈ X.Sc, x ∉ X.D.F.E → f x ∈ midR X.D.F.M ∧ X.B.avail ω (false, f x))
+      ∧ (∀ x ∈ X.Sc, x ∉ X.D.F.E → f x ∈ midR X.D.F.M ∧ X.B.avail ω (false, f x) ∧ f x % 2 = 0)
       ∧ ∀ a ∈ X.D.F.Sp ∪ X.Sc, ∀ b ∈ X.D.F.Sp ∪ X.Sc, G.Adj a b → ¬ (a ∈ X.D.F.Sp ∧ b ∈ X.D.F.Sp)
           → X.B.avail ω (true, |f a - f b|) := by
   set C : V → List ℤ → Finset ℤ := fun _ gs => (room X.B gs 0).filter fun y => X.B.usable gs ω y with hC
@@ -357,11 +357,11 @@ theorem place_S {ω : X.B.Ω} (F : X.Facts ω) :
       exact (mem_filter.1 h).1) big
   rw [un] at P
   have offSp : ∀ t ∈ X.D.F.Sp, f t = X.D.F.g t := fun t ht => off t fun c => X.lS_sp c ht
-  have gotS : ∀ x ∈ X.lS, f x ∈ midR X.D.F.M ∧ X.B.avail ω (false, f x) := by
+  have gotS : ∀ x ∈ X.lS, f x ∈ midR X.D.F.M ∧ X.B.avail ω (false, f x) ∧ f x % 2 = 0 := by
     intro x hx
     obtain ⟨gs, _, _, m, _⟩ := got x hx
     obtain ⟨h, us⟩ := mem_filter.1 m
-    exact ⟨(mem_filter.1 h).1, us _ (mem_insert_self _ _)⟩
+    exact ⟨(mem_filter.1 h).1, us _ (mem_insert_self _ _), (mem_filter.1 h).2.1⟩
   refine ⟨f, P, offSp, fun x xS xE => gotS x (X.mem_lS.2 ⟨xS, xE⟩), ?_⟩
   -- every edge with an end being placed
   have edge : ∀ x ∈ X.lS, ∀ t, G.Adj x t → (t ∈ X.D.F.Sp ∨ ∃ s, (x :: s) <:+ X.lS ∧ t ∈ s) →
