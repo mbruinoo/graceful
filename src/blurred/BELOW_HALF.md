@@ -3,6 +3,8 @@
 **Theorem 1 (unrefereed; 31 Dec 2026).** There is a constant K such that every tree on n nodes can be numbered 0, 1, …, n − 1, each number once, so that for every k
 the k-th shortest edge has length within **K·n^(1/2 − 1/320)** of k.
 
+*Later: exponent 6/13 (unrefereed), [`EXPONENT_DOWN.md`](EXPONENT_DOWN.md), by running classes of equal pieces side by side.*
+
 The bound known for every tree before was [4√n](../../notes/proofs/every_tree_B_31dec.md), and [`EVEN_BRANCHES.md`](EVEN_BRANCHES.md) went below √n only when no node has about √n or more heavy branches.
 Here nothing is assumed about the tree. The gain in the exponent is tiny and K is not computed, so this is a statement about growth, not about sizes one can draw; section 9 says what happens at such sizes.
 
