@@ -6,7 +6,8 @@ import SmallPower.Tree
 /-!
 # The outside of the proof
 
-`Theorem3` is the inside (sections 3 to 7 of the page): an arrangement in, a numbering out.  Here it is **stated**
+`Theorem3` is the inside (sections 3 to 7 of the page): an arrangement in, a numbering out.  It is proved in
+`Main.lean`; here it is stated
 (`def`), and the theorem for every tree is derived from it and stage 1.  The constants may depend on `D` in any way.
 -/
 
@@ -23,22 +24,6 @@ def Theorem3 : Prop :=
           + (2 * A.s A.top + S * (C * Nat.clog 2 (Fintype.card V) ^ E)) ∧
       (A.edges.filter fun d => Nearly.len f d ≤ t).card
         ≤ t + (2 * A.s A.top + S * (C * Nat.clog 2 (Fintype.card V) ^ E))
-
-/-- Every tree: the `k`-th shortest edge has length within `n^(1/D)` times a power of `log n` of `k`. -/
-def SmallPowerLayers : Prop :=
-  ∀ D : ℕ, 1 ≤ D → ∃ C E : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →
-    ∃ f : V ≃ Fin (Fintype.card V),
-      let l := (G.edgeSet.toFinite.toFinset.val.map (Nearly.len f)).sort (· ≤ ·)
-      ∀ (i : ℕ) (hi : i < l.length),
-        |(l[i] : ℝ) - (i + 1)| ≤
-          (Fintype.card V : ℝ) ^ ((1 : ℝ) / D) * (C * (Nat.clog 2 (Fintype.card V) : ℝ) ^ E)
-
-/-- Every tree: every length right up to an arbitrarily small power of `n`. -/
-def SmallPowerEps : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsTree → 2 ≤ Fintype.card V →
-    ∃ f : V ≃ Fin (Fintype.card V),
-      let l := (G.edgeSet.toFinite.toFinset.val.map (Nearly.len f)).sort (· ≤ ·)
-      ∀ (i : ℕ) (hi : i < l.length), |(l[i] : ℝ) - (i + 1)| ≤ K * (Fintype.card V : ℝ) ^ ε
 
 theorem layers_of_theorem3 (h3 : Theorem3) : SmallPowerLayers := by
   classical
