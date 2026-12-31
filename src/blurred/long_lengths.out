@@ -1,0 +1,12 @@
+random core 14 seed 1, equal leaves      n= 434 misses   0.00  lower bound   0  bound with the heaviest hubs outermost   0
+random core 14 seed 1, random leaves     n= 426 misses  17.14  lower bound  12  bound with the heaviest hubs outermost   0
+random core 14 seed 1, skew leaves       n= 427 misses  12.00  lower bound  10  bound with the heaviest hubs outermost   0
+random core 14 seed 2, equal leaves      n= 434 misses   0.00  lower bound   0  bound with the heaviest hubs outermost   0
+random core 14 seed 2, random leaves     n= 427 misses  96.00  lower bound  94  bound with the heaviest hubs outermost   0
+random core 14 seed 2, skew leaves       n= 426 misses  30.22  lower bound   0  bound with the heaviest hubs outermost   0
+random core 14 seed 4, equal leaves      n= 434 misses   0.00  lower bound   0  bound with the heaviest hubs outermost   0
+random core 14 seed 4, random leaves     n= 427 misses   3.71  lower bound   0  bound with the heaviest hubs outermost   0
+random core 14 seed 4, skew leaves       n= 426 misses  20.00  lower bound  12  bound with the heaviest hubs outermost   0
+path core 40, one with 300 more (g=0)    n= 540 misses   0.00  lower bound   0  bound with the heaviest hubs outermost   0
+path core 40, one with 300 more (g=10)   n= 540 misses  99.44  lower bound  56  bound with the heaviest hubs outermost   0
+path core 40, one with 300 more (g=5)    n= 540 misses  46.40  lower bound  28  bound with the heaviest hubs outermost   0

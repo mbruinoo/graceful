@@ -1,0 +1,109 @@
+inner tree          leaves         N        n  |U|     k error  sqrtN  sqrt n | no order, no sides, no sharing
+star                equal        100      600    1    99     2     10      24 |      2     80     59
+star                skew         100      622    4    96     7     10      25 |     21     51     45
+star                geometric    100      331    2    98     7     10      18 |     22     56     43
+root, legs of 2     equal        100      600    1    50     3     10      24 |      2     26     24
+root, legs of 2     skew         100      627    4    50     6     10      25 |      7     35     19
+root, legs of 2     geometric    100      288    1    50     6     10      17 |     13     27     21
+root, sqrt N stars  equal        100      600    1    10     8     10      24 |      8     13     14
+root, sqrt N stars  skew         100      670    2    18    10     10      26 |     10     38     10
+root, sqrt N stars  geometric    100      321    2    10     5     10      18 |      8     11      7
+path                equal        100      600    4     5     6     10      24 |      6      6     12
+path                skew         100      549    5     6     5     10      23 |      8      6      8
+path                geometric    100      241    5     6     6     10      16 |      7      6      5
+random              equal        100      600    3    10     7     10      24 |      4     11     14
+random              skew         100      575    4    12     7     10      24 |     11     13     11
+random              geometric    100      282    4    11     6     10      17 |      6     13      9
+3 levels            equal        100      600    3    16     5     10      24 |      5     13     16
+3 levels            skew         100      582    4    20     7     10      24 |     14     20     13
+3 levels            geometric    100      313    4    20     9     10      18 |      7     16      9
+star                equal        100    20100    1    99     2     10     142 |      2     80     58
+star                skew         100    20053    1    99    17     10     142 |     78     80     62
+star                geometric    100     6049    8    92    15     10      78 |     36     46     51
+root, legs of 2     equal        100    20100    1    50     3     10     142 |      2     28     29
+root, legs of 2     skew         100    20047    2    50    10     10     142 |     38     30     38
+root, legs of 2     geometric    100     6006   10    50    10     10      77 |     11     32     26
+root, sqrt N stars  equal        100    20100    1    10     8     10     142 |      8     24     14
+root, sqrt N stars  skew         100    20066    3    26    12     10     142 |     13     46     22
+root, sqrt N stars  geometric    100     6041    2    17    11     10      78 |     28     31     14
+path                equal        100    20100    4     5     6     10     142 |      6      6     14
+path                skew         100    20053    4     5    10     10     142 |      9     13     16
+path                geometric    100     5966    6     7     6     10      77 |      8      6      7
+random              equal        100    20100    6    23     7     10     142 |     11     15     18
+random              skew         100    20059    7    26    13     10     142 |     17     17     24
+random              geometric    100     6006    5    20    12     10      77 |     17     20     13
+3 levels            equal        100    20100    3    16     5     10     142 |      7     16     19
+3 levels            skew         100    20048    4    16    11     10     142 |     11     36     17
+3 levels            geometric    100     6033    4    16     8     10      78 |     15     27     12
+star                equal        400   200400    1   399     2     20     448 |      2    316    215
+star                skew         400   200187    2   398    46     20     447 |    352    297    221
+star                geometric    400   103989   19   381    33     20     322 |    166    204    183
+root, legs of 2     equal        400   200400    1   200     2     20     448 |      2    101    115
+root, legs of 2     skew         400   200200    2   200    32     20     447 |    155    131    123
+root, legs of 2     geometric    400   103810   20   199    21     20     322 |     97    113     96
+root, sqrt N stars  equal        400   200400    1    20    19     20     448 |     19     93     20
+root, sqrt N stars  skew         400   200198    4    56    25     20     447 |     35    108     33
+root, sqrt N stars  geometric    400   103970    4    38    28     20     322 |     53     80     25
+path                equal        400   200400    9    10    13     20     448 |     13     13     26
+path                skew         400   200197   10    11    17     20     447 |     24     21     23
+path                geometric    400   103628   11    12    12     20     322 |     12     13     12
+random              equal        400   200400    6    38    13     20     448 |     26     28     46
+random              skew         400   200193    7    38    16     20     447 |     36     38     49
+random              geometric    400   103807   11    43    22     20     322 |     58     49     40
+3 levels            equal        400   200400    7    50    10     20     448 |     10     64     38
+3 levels            skew         400   200195    8    50    16     20     447 |     36     70     47
+3 levels            geometric    400   103934    9    50    26     20     322 |     51     81     26
+star                equal        400     8400    1   399     2     20      92 |      2    316    213
+star                skew         400     8543    4   396    28     20      92 |    226    217    185
+star                geometric    400     4886    3   397    28     20      70 |    193    219    183
+root, legs of 2     equal        400     8400    1   200     2     20      92 |      2    102    113
+root, legs of 2     skew         400     8213    4   200    22     20      91 |    166    111    109
+root, legs of 2     geometric    400     4701   11   200    15     20      69 |     47    107     79
+root, sqrt N stars  equal        400     8400    1    20    18     20      92 |     18     81     22
+root, sqrt N stars  skew         400     8306    3    20    27     20      91 |     23    112     22
+root, sqrt N stars  geometric    400     4866    5    56    32     20      70 |     40    104     24
+path                equal        400     8400    9    10     9     20      92 |      9     10     24
+path                skew         400     8200   11    12    16     20      91 |     17     16     24
+path                geometric    400     4513   11    12    10     20      67 |     12     10      9
+random              equal        400     8400    8    39    10     20      92 |     24     31     42
+random              skew         400     8222    8    39    17     20      91 |     33     28     41
+random              geometric    400     4701   22    67    25     20      69 |     40     37     29
+3 levels            equal        400     8400    7    50    11     20      92 |     10     38     36
+3 levels            skew         400     8185    7    50    25     20      90 |     39     34     39
+3 levels            geometric    400     4835    9    56    19     20      70 |     43     84     18
+star                equal       1200     4800    1  1199     1     35      69 |      1    894    588
+star                skew        1200     4926    1  1199    36     35      70 |    575    865    564
+star                geometric   1200     5327    3  1197    63     35      73 |    385    748    518
+root, legs of 2     equal       1200     4800    1   600     3     35      69 |      2    303    301
+root, legs of 2     skew        1200     4995    6   600    19     35      71 |    104    343    218
+root, legs of 2     geometric   1200     4746    6   600    26     35      69 |    213    327    239
+root, sqrt N stars  equal       1200     4800    1    34    24     35      69 |     24    219     36
+root, sqrt N stars  skew        1200     5400    2    34    32     35      73 |     34     51     27
+root, sqrt N stars  geometric   1200     5293    5   100    52     35      73 |    100    104     45
+path                equal       1200     4800   17    18    17     35      69 |     17     24     34
+path                skew        1200     4389   19    20    19     35      66 |     19     28     19
+path                geometric   1200     4167   50    47    35     35      65 |     36     36     35
+random              equal       1200     4800   10    62    14     35      69 |     36     41     45
+random              skew        1200     4897   11    63    18     35      70 |     59     66     57
+random              geometric   1200     4739   15    69    35     35      69 |     52     56     53
+3 levels            equal       1200     4800    9   100    12     35      69 |     15     85     95
+3 levels            skew        1200     5314   11   100    22     35      73 |     37    161     51
+3 levels            geometric   1200     5219   12   110    29     35      72 |     37     87     67
+star                equal       1200   121200    1  1199     1     35     348 |      1    944    639
+star                skew        1200   120565    5  1195    73     35     347 |   1093    686    623
+star                geometric   1200   101983    8  1192    82     35     319 |    485    554    554
+root, legs of 2     equal       1200   121200    1   600     3     35     348 |      2    303    325
+root, legs of 2     skew        1200   120605    5   600    51     35     347 |    531    334    324
+root, legs of 2     geometric   1200   101411   31   599    37     35     318 |    132    326    244
+root, sqrt N stars  equal       1200   121200    1    34    34     35     348 |     34    264     47
+root, sqrt N stars  skew        1200   120646    4    34    62     35     347 |     63    468     59
+root, sqrt N stars  geometric   1200   101950    5    34    77     35     319 |    100    169     49
+path                equal       1200   121200   17    18    20     35     348 |     20     29     36
+path                skew        1200   120581   18    19    33     35     347 |     35     39     39
+path                geometric   1200   100843   19    20    17     35     318 |     22     21     21
+random              equal       1200   121200   11    60    18     35     348 |     34     45     70
+random              skew        1200   120580   30   114    34     35     347 |     66     77     87
+random              geometric   1200   101412   16    69    47     35     318 |    111     73     61
+3 levels            equal       1200   121200    9   100    16     35     348 |     16    213    101
+3 levels            skew        1200   120625   12   100    24     35     347 |     90    193     90
+3 levels            geometric   1200   101878   14   110    51     35     319 |     80    250     70

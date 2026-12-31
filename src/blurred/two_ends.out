@@ -1,0 +1,6 @@
+(a) exact split of Theorem A: 552 random cases with the condition, all exact in fractions; 46 without it, not tried
+(b) shared and lone stretches, 300 random each: sorted slots against sorted tags differ by at most 0.06 (n = 1000, 8000 sample points)
+(c) leaves only at the low end (path core of N, every 6th node, one_plan9.out): lower bound 2*sum(c*off)/(L+N), found, twice the average offset
+    N= 30: 15.24  15.84  16.00
+    N= 60: 28.18  30.30  31.00
+    N=120: 50.83  58.10  61.00
