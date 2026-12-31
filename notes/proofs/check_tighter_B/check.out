@@ -1,0 +1,39 @@
+== small
+rooted trees 3..11: 3045 numberings: 104561 {'B': 1.6999999999999997, 's': 3.125, 'ratio': 0.2191780821917808, 'full': 12197}
+random 12..200: 20000 {'s': 3.6874999999999996, 'ratio': 0.6790123456790124, 'full': 17685, 'B': 2.689922480620157}
+== big
+1000 path h 23 s0 3 sigma 41 pieces 42 deviation 40 theorem 131
+1000 star h 23 s0 3 sigma 1 pieces 999 deviation 0 theorem 131
+1000 random h 23 s0 3 sigma 29 pieces 136 deviation 21 theorem 131
+1000 binary h 23 s0 3 sigma 32 pieces 65 deviation 31 theorem 131
+1000 caterpillar h 23 s0 3 sigma 38 pieces 203 deviation 37 theorem 131
+1000 blobs h 23 s0 3 sigma 1 pieces 46 deviation 9 theorem 131
+1000 mixed h 23 s0 3 sigma 1 pieces 120 deviation 11 theorem 131
+1000 hubs h 23 s0 3 sigma 16 pieces 79 deviation 11 theorem 131
+10000 path h 71 s0 5 sigma 138 pieces 139 deviation 137 theorem 299
+10000 star h 71 s0 5 sigma 1 pieces 9999 deviation 0 theorem 299
+10000 random h 71 s0 5 sigma 85 pieces 495 deviation 76 theorem 299
+10000 binary h 71 s0 5 sigma 79 pieces 159 deviation 78 theorem 299
+10000 caterpillar h 71 s0 5 sigma 134 pieces 759 deviation 132 theorem 299
+10000 blobs h 71 s0 5 sigma 1 pieces 143 deviation 33 theorem 299
+10000 mixed h 71 s0 5 sigma 1 pieces 380 deviation 30 theorem 299
+10000 hubs h 71 s0 5 sigma 55 pieces 276 deviation 33 theorem 299
+100000 path h 224 s0 7 sigma 444 pieces 445 deviation 443 theorem 773
+100000 star h 224 s0 7 sigma 1 pieces 99999 deviation 0 theorem 773
+100000 random h 224 s0 7 sigma 295 pieces 2055 deviation 230 theorem 773
+100000 binary h 224 s0 7 sigma 392 pieces 785 deviation 390 theorem 773
+100000 caterpillar h 224 s0 7 sigma 439 pieces 2397 deviation 436 theorem 773
+100000 blobs h 224 s0 7 sigma 1 pieces 449 deviation 109 theorem 773
+100000 mixed h 224 s0 7 sigma 1 pieces 1288 deviation 90 theorem 773
+100000 hubs h 224 s0 7 sigma 168 pieces 840 deviation 107 theorem 773
+big: all hold
+== controls
+control nomerge (recipe, broken): {'stars+leaves': (1, 14935), 'two star sizes+leaves': (76, 49704)} theorem 773 -> FAILS as it should
+control allearly (recipe, broken): {'stars+leaves': (1, 20906), 'two star sizes+leaves': (76, 50299)} theorem 773 -> FAILS as it should
+control away (recipe, broken): {'stars+leaves': (1, 41), 'two star sizes+leaves': (76, 4670)} theorem 773 -> FAILS as it should
+control ahead: colour claim broken on 307 pieces
+== numbers
+section 3, best s0: last n not below sqrt(10n)+3 = 1701; below 4 sqrt(n): 361; at 10^6: 2115.6
+section 3, s0 of section 4: last n not below sqrt(10n)+3 = 2666; below 4 sqrt(n): 596; at 10^6: 2123.7
+formula of Theorem 3: last n not below sqrt(10n)+3 = 5528; below 4 sqrt(n): 1232; at 10^6: 2167.8
+closed form covers section 4 for n to 60,000; theorem vacuous to n=60
