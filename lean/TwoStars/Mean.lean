@@ -12,9 +12,9 @@ open Env State
 
 variable {S : State} {C : Piece} {e P : ℝ} {r : ℕ} [Nonempty (Env.Num S.env)] {Xc : Finset ℤ}
 
-theorem ex_abs_le (T : S.env.Time C e P r) {f g : (Fin C.size → Num S.env) → ℝ} (h : ∀ u, |f u| ≤ g u) :
+theorem ex_abs_le (T : S.env.Pos) {f g : (Fin C.size → Num S.env) → ℝ} (h : ∀ u, |f u| ≤ g u) :
     |ex (S.env.Q C) C.size f| ≤ ex (S.env.Q C) C.size g :=
-  abs_ex_le (isLaw C T.pos _) h
+  abs_ex_le (isLaw C T _) h
 
 /-- the free chance that an element is used -/
 noncomputable abbrev pu (S : State) (C : Piece) [Nonempty (Env.Num S.env)] (el : Elem) : ℝ :=
@@ -364,7 +364,7 @@ theorem term_mean (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4)
       (show 0 ≤ 400 * e * τ S C + 2 * ω S C P by have := mul_nonneg e0 t0; linarith)
     linarith
   have second : |ex (S.env.Q C) C.size R| ≤ 192 * ω2 S C P := by
-    refine (ex_abs_le T Rb).trans ?_
+    refine (ex_abs_le T.pos Rb).trans ?_
     have : (fun u => (∑ i ∈ F, ∑ j ∈ F.erase i, |δ S C i u| * |δ S C j u|) * 16)
         = fun u => 16 * ∑ i ∈ F, ∑ j ∈ F.erase i, |δ S C i u| * |δ S C j u| := by
       funext u; ring
@@ -559,7 +559,7 @@ theorem term_crude (G : Good5 S C e P r Xc) (F : Finset Elem) (c4 : F.card ≤ 4
       (sum_nonneg fun _ _ => abs_nonneg _) (by norm_num)
     have := (θ_le G.step el (fr el h)).2.1
     linarith
-  refine (ex_abs_le T bd).trans ?_
+  refine (ex_abs_le T.pos bd).trans ?_
   rw [ex_mul_left]
   refine mul_le_mul_of_nonneg_left ?_ (term_nn T.pos F)
   rw [ex_mul_left, ex_sum]

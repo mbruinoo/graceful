@@ -86,23 +86,29 @@ theorem pin_eq {s : State} (h : s.M = M) : pin M s = s := by cases s; cases h; r
 
 variable {T₁ T₂ : Type} [Fintype T₁] [Fintype T₂] {I : T₁ → Type}
 
-/-- what has to hold at a good time, for the piece drawn there -/
-structure Facts (s : State) (i : ℕ) (core : (t : T₁) → CTest (I t)) (fol : T₂ → Tst)
-    (e P Q σ Wm p : ℝ) (r : ℕ) (Xc : Finset ℤ) (bads : Finset Elem) (nb : ℕ) : Prop where
-  good : Good5 (pin M s) (C i) e P r Xc
+/-- what every piece needs, including one that touches a special node: the floors and the sizes -/
+structure Crude (s : State) (i : ℕ) (core : (t : T₁) → CTest (I t)) (fol : T₂ → Tst)
+    (P Q σ Wm p : ℝ) (r : ℕ) : Prop where
+  floor : (pin M s).env.Floor (C i) P r
+  step : StepOk (pin M s) (C i)
   nd : ((C i).tch 0).Nodup
   p : 32 * ((C i).size:ℝ)^2 * (pin M s).env.mu P ≤ p
   coreOk : ∀ t, (core t).Ok (pin M s)
   coreAt : ∀ t el, (core t).at (pin M s) el ≤ σ
-  coreBad : ∀ t, ∀ j ∈ (core t).J, term (pin M s) ((core t).F j) ≠ 0 →
-    (∀ el ∈ (core t).F j, el ∉ bads) → ∀ el ∈ (core t).F j, ok Xc (pin M s) el
   folOk : ∀ t, (fol t).Ok (pin M s) Q
   folAt : ∀ t el, (fol t).at el ≤ σ
   folW : ∀ t, (fol t).W ≤ Wm
+  cher : (Kc i).card ≤ s.ρ
+
+/-- what has to hold at a good time for a piece that is not special -/
+structure Facts (s : State) (i : ℕ) (core : (t : T₁) → CTest (I t)) (fol : T₂ → Tst)
+    (e P Q σ : ℝ) (r : ℕ) (Xc : Finset ℤ) (bads : Finset Elem) (nb : ℕ) : Prop where
+  good : Good5 (pin M s) (C i) e P r Xc
+  coreBad : ∀ t, ∀ j ∈ (core t).J, term (pin M s) ((core t).F j) ≠ 0 →
+    (∀ el ∈ (core t).F j, el ∉ bads) → ∀ el ∈ (core t).F j, ok Xc (pin M s) el
   folBad : ∀ t, ∀ j ∈ (fol t).J, ∀ f ∈ (fol t).F j, f.1 ∉ bads → f.2 = false → (pin M s).val f ≠ 0 →
     ok Xc (pin M s) f.1
   bads : bads.card ≤ nb
-  cher : (Kc i).card ≤ s.ρ
 
 /-- the constants of a run -/
 structure Const where
@@ -137,6 +143,10 @@ noncomputable def rem2 (i : ℕ) (E1 : ℝ) : ℝ :=
   big K.Q * (K.Wm * (4800 * K.Q * E1 * K.τ C i + 24 * K.Q * K.om C i + 56 * (1+K.Q)^2 * K.om2 C i)
     + 8 * K.nb * K.σ * ((1+K.Q) * (8 * (C i).size * K.μ + 2 * K.τ C i))) + 4 * K.p * K.D2 C i
 
+/-- the small errors of piece `i`; a special piece only has its largest step -/
+noncomputable def R1 (sp : Finset ℕ) (i : ℕ) : ℝ := if i ∈ sp then K.c C i else K.rem1 C i
+noncomputable def R2 (sp : Finset ℕ) (E1 : ℝ) (i : ℕ) : ℝ := if i ∈ sp then K.c C i else K.rem2 C i E1
+
 end Const
 
 /-- the numbers have to be in the right ranges -/
@@ -157,17 +167,18 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
     (core : (t : T₁) → CTest (I t)) (fol : T₂ → Tst) (φ1 : T₁ → ℝ) (φ2 : T₂ → ℝ)
     (η0 E1 E2 δ0 x l : ℝ) (η00 : 0 < η0) (x0 : 0 ≤ x) (l0 : 0 < l) (δ00 : 0 ≤ δ0)
     (start1 : ∀ t, |(core t).ev s0 - φ1 t| ≤ δ0) (start2 : ∀ t, |(fol t).ev s0 - φ2 t| ≤ δ0)
-    (r : ℕ → ℕ) (Xc : ℕ → Finset ℤ) (bads : ℕ → Finset Elem)
+    (r : ℕ → ℕ) (Xc : ℕ → Finset ℤ) (bads : ℕ → Finset Elem) (sp : Finset ℕ)
     (Inv : ℕ → State → Prop) (inv0 : Inv 0 s0)
     (invStep : ∀ i < N, ∀ s, Inv i s → ∀ o, 0 < lawR M C i s o → Inv (i+1) (nextR M C Kc i s o))
     (facts : ∀ i < N, ∀ s : State, Inv i s → s.M = M → s.w = K.w → s.n' = K.n' → s.s = K.sS C i →
       s.ρ = s0.ρ - ∑ l ∈ range i, (Kc l).card → ∀ e, η0 ≤ e → e ≤ E1 →
       (∀ t, |(core t).ev s - φ1 t| ≤ e) → (∀ t, |(fol t).ev s - φ2 t| ≤ E2) →
-      Facts M C Kc s i core fol e K.P K.Q K.σ K.Wm K.p (r i) (Xc i) (bads i) K.nb)
+      Crude M C Kc s i core fol K.P K.Q K.σ K.Wm K.p (r i)
+        ∧ (i ∉ sp → Facts M C s i core fol e K.P K.Q K.σ (r i) (Xc i) (bads i) K.nb))
     (room : Real.log (2 * Fintype.card (T₁ ⊕ T₂)) / l + l * (∑ j ∈ range N, 4 * K.c C j ^ 2) / 2 ≤ x)
-    (end1 : (η0 + δ0 + x + ∑ i ∈ range N, K.rem1 C i)
+    (end1 : (η0 + δ0 + x + ∑ i ∈ range N, K.R1 C sp i)
       * Real.exp (4800 * 2 * Real.log (K.sS C 0 / K.sS C N)) ≤ E1)
-    (end2 : δ0 + x + ∑ i ∈ range N, K.rem2 C i E1 ≤ E2) :
+    (end2 : δ0 + x + ∑ i ∈ range N, K.R2 C sp E1 i ≤ E2) :
     ∃ p : ℕ → State, Path (nextR M C Kc) (lawR M C) s0 p N ∧
       ∀ j ≤ N, (∀ t, |(core t).ev (p j) - φ1 t| ≤ E1) ∧ (∀ t, |(fol t).ev (p j) - φ2 t| ≤ E2) := by
   classical
@@ -240,16 +251,16 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
       exact invStep j (lt_of_lt_of_le ji iN) _ (ih (Nat.le_of_succ_le ji)) o pos
   -- the facts give the law, the step bound and the mean
   have at_time : ∀ i < N, ∀ s : State, s.M = M → ∀ e, 0 ≤ e →
-      Facts M C Kc s i core fol e K.P K.Q K.σ K.Wm K.p (r i) (Xc i) (bads i) K.nb →
+      Crude M C Kc s i core fol K.P K.Q K.σ K.Wm K.p (r i) →
+      (i ∉ sp → Facts M C s i core fol e K.P K.Q K.σ (r i) (Xc i) (bads i) K.nb) →
       s.w = K.w → s.n' = K.n' → s.s = K.sS C i →
       (∀ o, 0 ≤ lawR M C i s o) ∧ ∑ o, lawR M C i s o = 1
       ∧ (∀ o t, |val t (nextR M C Kc i s o) - val t s| ≤ K.c C i)
-      ∧ (∀ t, |mean (nextR M C Kc) (lawR M C) val i s (Sum.inl t)| ≤ K.a C i * e + K.rem1 C i)
-      ∧ (E1 ≥ e → ∀ t, |mean (nextR M C Kc) (lawR M C) val i s (Sum.inr t)| ≤ K.rem2 C i E1) := by
-    intro i iN s sM e e0 F sw sn ss
+      ∧ (∀ t, |mean (nextR M C Kc) (lawR M C) val i s (Sum.inl t)| ≤ K.a C i * e + K.R1 C sp i)
+      ∧ (E1 ≥ e → ∀ t, |mean (nextR M C Kc) (lawR M C) val i s (Sum.inr t)| ≤ K.R2 C sp E1 i) := by
+    intro i iN s sM e e0 F G' sw sn ss
     have pe : pin M s = s := pin_eq M sM
-    have G := F.good
-    have Tm := G.time
+    have Tm := F.floor
     have μe : (pin M s).env.mu K.P = K.μ := by
       show 8 * K.P ^ 4 / ((pin M s).w:ℝ) = _
       rw [show (pin M s).w = K.w from sw]; rfl
@@ -259,7 +270,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
     have ωe : ω (pin M s) (C i) K.P = K.om C i := by unfold ω Const.om; rw [μe]
     have ω2e : ω2 (pin M s) (C i) K.P = K.om2 C i := by unfold ω2 Const.om2; rw [μe, τe]
     have col : (pin M s).env.Pr (C i) (fun u => ¬ Good6 (C i) u) ≤ K.p := by
-      refine (collide Tm.floor F.nd).trans ?_
+      refine (collide Tm F.nd).trans ?_
       exact F.p
     have G1 : 0 < (pin M s).env.Pr (C i) (fun u => Good6 (C i) u) := by
       have : (pin M s).env.Pr (C i) (fun u => Good6 (C i) u)
@@ -286,13 +297,13 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
       exact div_self G1.ne'
     have s1 : ∀ t o, |(core t).ev (nextR M C Kc i s o) - (core t).ev (pin M s)| ≤ K.D1 C i := by
       intro t o
-      have := core_step G.step (core t) (F.coreOk t) K.σ V.σ (F.coreAt t) (Kc i) o
+      have := core_step F.step (core t) (F.coreOk t) K.σ V.σ (F.coreAt t) (Kc i) o
       rw [τe] at this
       exact this
     have s2 : ∀ t o, |(fol t).ev (nextR M C Kc i s o) - (fol t).ev (pin M s)| ≤ K.D2 C i := by
       intro t o
       have kρ : (Kc i).card ≤ (pin M s).ρ := F.cher
-      have := tst_step G.step V.Q (fol t) (F.folOk t) K.σ V.σ (F.folAt t) kρ o
+      have := tst_step F.step V.Q (fol t) (F.folOk t) K.σ V.σ (F.folAt t) kρ o
       rw [τe] at this
       refine this.trans ?_
       unfold Const.D2
@@ -313,14 +324,36 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
       rw [← sum_lawR M C i s]
       refine sum_congr rfl fun o _ => ?_
       exact congrArg (fun t => lawR M C i s o * (f (nextR M C Kc i s o) - f t)) pe.symm
+    have crude : ∀ t, |mean (nextR M C Kc) (lawR M C) val i s t| ≤ K.c C i := by
+      intro t
+      show |∑ o, lawR M C i s o * (val t (nextR M C Kc i s o) - val t s)| ≤ _
+      refine (abs_sum_le_sum_abs _ _).trans ?_
+      have : ∀ o ∈ univ, |lawR M C i s o * (val t (nextR M C Kc i s o) - val t s)|
+          ≤ lawR M C i s o * K.c C i := fun o _ => by
+        rw [abs_mul, abs_of_nonneg (nn o)]
+        exact mul_le_mul_of_nonneg_left (step o t) (nn o)
+      refine (sum_le_sum this).trans ?_
+      rw [← sum_mul, one, one_mul]
+    by_cases isp : i ∈ sp
+    · refine ⟨nn, one, step, fun t => ?_, fun _ t => ?_⟩
+      · unfold Const.R1; rw [if_pos isp]
+        have := crude (Sum.inl t)
+        have : 0 ≤ K.a C i * e := mul_nonneg (a0 i iN) e0
+        linarith
+      · unfold Const.R2; rw [if_pos isp]
+        exact crude _
+    have F' := G' isp
+    have G := F'.good
+    unfold Const.R1 Const.R2
+    rw [if_neg isp, if_neg isp]
     refine ⟨nn, one, step, fun t => ?_, fun eE t => ?_⟩
     · show |∑ o, lawR M C i s o * ((core t).ev (nextR M C Kc i s o) - (core t).ev s)| ≤ _
       rw [cm fun s => (core t).ev s]
-      have h1 := cond_near Tm (fun u => (core t).ev ((pin M s).after (C i) u (Kc i)) - (core t).ev (pin M s))
+      have h1 := cond_near Tm.pos (fun u => (core t).ev ((pin M s).after (C i) u (Kc i)) - (core t).ev (pin M s))
         (K.D1 C i) (fun u => s1 t u) K.p col V.p2
-      have h2 := core_free G (core t) (F.coreOk t) K.σ V.σ (F.coreAt t) (Kc i) (bads i) (F.coreBad t)
+      have h2 := core_free G (core t) (F.coreOk t) K.σ V.σ (F.coreAt t) (Kc i) (bads i) (F'.coreBad t)
       rw [τe, ωe, ω2e, μe] at h2
-      have nbR : ((bads i).card:ℝ) ≤ K.nb := by exact_mod_cast F.bads
+      have nbR : ((bads i).card:ℝ) ≤ K.nb := by exact_mod_cast F'.bads
       have z : 0 ≤ K.σ * (128 * (4 * (C i).size * K.μ + K.τ C i)) := by
         have := τ0 i iN
         have := V.σ
@@ -335,11 +368,11 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
     · show |∑ o, lawR M C i s o * ((fol t).ev (nextR M C Kc i s o) - (fol t).ev s)| ≤ _
       rw [cm fun s => (fol t).ev s]
       have kρ : (Kc i).card ≤ (pin M s).ρ := F.cher
-      have h1 := cond_near Tm (fun u => (fol t).ev ((pin M s).after (C i) u (Kc i)) - (fol t).ev (pin M s))
+      have h1 := cond_near Tm.pos (fun u => (fol t).ev ((pin M s).after (C i) u (Kc i)) - (fol t).ev (pin M s))
         (K.D2 C i) (fun u => s2 t u) K.p col V.p2
-      have h2 := tst_free G V.Q (fol t) (F.folOk t) K.σ (F.folAt t) kρ (bads i) (F.folBad t)
+      have h2 := tst_free G V.Q (fol t) (F.folOk t) K.σ (F.folAt t) kρ (bads i) (F'.folBad t)
       rw [τe, ωe, ω2e, μe] at h2
-      have nbR : ((bads i).card:ℝ) ≤ K.nb := by exact_mod_cast F.bads
+      have nbR : ((bads i).card:ℝ) ≤ K.nb := by exact_mod_cast F'.bads
       have τi := τ0 i iN
       have om0i := om0 i
       have om2i := om20 i iN
@@ -369,8 +402,12 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
       unfold Const.rem2
       linarith
   -- if every test has stayed near its drift, every time so far is good
-  set δ := η0 + δ0 + x + ∑ i ∈ range N, K.rem1 C i with hδ
-  have sumrem : 0 ≤ ∑ i ∈ range N, K.rem1 C i := sum_nonneg fun i h => rem10 i (mem_range.1 h)
+  have c0 : ∀ i < N, 0 ≤ K.c C i := fun i iN => (D10 i iN).trans (le_max_left _ _)
+  have R10 : ∀ i < N, 0 ≤ K.R1 C sp i := fun i iN => by
+    unfold Const.R1; split
+    exacts [c0 i iN, rem10 i iN]
+  set δ := η0 + δ0 + x + ∑ i ∈ range N, K.R1 C sp i with hδ
+  have sumrem : 0 ≤ ∑ i ∈ range N, K.R1 C sp i := sum_nonneg fun i h => R10 i (mem_range.1 h)
   have δ0' : 0 ≤ δ := by rw [hδ]; linarith
   have good : ∀ i ≤ N, ∀ p, Path (nextR M C Kc) (lawR M C) s0 p i →
       (∀ j ≤ i, ∀ t, |dev (nextR M C Kc) (lawR M C) val s0 p t j| ≤ x) → ∀ j ≤ i,
@@ -395,15 +432,15 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
         intro ji
         have jN : j ≤ N := ji.trans iN
         have bounds : ∀ m < j,
-            (∀ t, |mean (nextR M C Kc) (lawR M C) val m (p m) (Sum.inl t)| ≤ K.a C m * ee m + K.rem1 C m)
-            ∧ (∀ t, |mean (nextR M C Kc) (lawR M C) val m (p m) (Sum.inr t)| ≤ K.rem2 C m E1) := by
+            (∀ t, |mean (nextR M C Kc) (lawR M C) val m (p m) (Sum.inl t)| ≤ K.a C m * ee m + K.R1 C sp m)
+            ∧ (∀ t, |mean (nextR M C Kc) (lawR M C) val m (p m) (Sum.inr t)| ≤ K.R2 C sp E1 m) := by
           intro m mj
           have mi : m ≤ i := mj.le.trans ji
           have mN : m < N := lt_of_lt_of_le mj jN
           obtain ⟨h1, h2, h3, h4, h5⟩ := iv m mi
           obtain ⟨eE, f2⟩ := ih m mj mi
           have F := facts m mN (p m) (invAll i iN p path m mi) h1 h2 h3 h4 h5 (ee m) (eη m) eE (ecore m m le_rfl) f2
-          obtain ⟨_, _, _, a, b'⟩ := at_time m mN (p m) h1 (ee m) (η00.le.trans (eη m)) F h2 h3 h4
+          obtain ⟨_, _, _, a, b'⟩ := at_time m mN (p m) h1 (ee m) (η00.le.trans (eη m)) F.1 F.2 h2 h3 h4
           exact ⟨a, b' eE⟩
         have move : ∀ m ≤ j, ∀ t : T₁ ⊕ T₂, |val t (p m) - val t s0|
             ≤ x + ∑ q ∈ range m, |mean (nextR M C Kc) (lawR M C) val q (p q) t| := by
@@ -415,11 +452,11 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
           have := abs_sum_le_sum_abs (fun q => mean (nextR M C Kc) (lawR M C) val q (p q) t) (range m)
           linarith
         have near1 : ∀ m ≤ j, ∀ t, |(core t).ev (p m) - φ1 t|
-            ≤ δ0 + x + ∑ q ∈ range m, (K.a C q * ee q + K.rem1 C q) := by
+            ≤ δ0 + x + ∑ q ∈ range m, (K.a C q * ee q + K.R1 C sp q) := by
           intro m mj t
           have h1 := move m mj (Sum.inl t)
           have h2 : ∑ q ∈ range m, |mean (nextR M C Kc) (lawR M C) val q (p q) (Sum.inl t)|
-              ≤ ∑ q ∈ range m, (K.a C q * ee q + K.rem1 C q) :=
+              ≤ ∑ q ∈ range m, (K.a C q * ee q + K.R1 C sp q) :=
             sum_le_sum fun q hq => (bounds q (lt_of_lt_of_le (mem_range.1 hq) mj)).1 t
           have h3 := abs_sub_le ((core t).ev (p m)) ((core t).ev s0) (φ1 t)
           have h4 := start1 t
@@ -439,9 +476,9 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
           have h2 : ∑ q ∈ range m', K.a C q * ee q ≤ ∑ q ∈ range m, K.a C q * ee q :=
             sum_le_sum_of_subset_of_nonneg (range_mono m'm) fun q hq _ =>
               mul_nonneg (a0 q (lt_of_lt_of_le (mem_range.1 hq) (mj.trans jN))) (η00.le.trans (eη q))
-          have h3 : ∑ q ∈ range m', K.rem1 C q ≤ ∑ q ∈ range N, K.rem1 C q :=
+          have h3 : ∑ q ∈ range m', K.R1 C sp q ≤ ∑ q ∈ range N, K.R1 C sp q :=
             sum_le_sum_of_subset_of_nonneg (range_mono (m'm.trans (mj.trans jN))) fun q hq _ =>
-              rem10 q (mem_range.1 hq)
+              R10 q (mem_range.1 hq)
           show |(core t).ev (p m') - φ1 t| ≤ _
           rw [hδ]
           linarith
@@ -470,7 +507,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
           exact gw.trans ((mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 growth) δ0').trans end1)
         · have h1 := move j le_rfl (Sum.inr t)
           have h2 : ∑ q ∈ range j, |mean (nextR M C Kc) (lawR M C) val q (p q) (Sum.inr t)|
-              ≤ ∑ q ∈ range N, K.rem2 C q E1 := by
+              ≤ ∑ q ∈ range N, K.R2 C sp E1 q := by
             refine (sum_le_sum fun q hq => (bounds q (mem_range.1 hq)).2 t).trans
               (sum_le_sum_of_subset_of_nonneg (range_mono jN) fun q hq _ => ?_)
             have qN := mem_range.1 hq
@@ -481,6 +518,7 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
             have := V.Wm
             have := V.p
             have := D20 q qN
+            have := c0 q qN
             have E10 : 0 ≤ E1 := by
               have : η0 ≤ E1 := by
                 have h1 := Real.one_le_exp (show 0 ≤ 4800 * 2 * Real.log (K.sS C 0 / K.sS C N) from by
@@ -494,7 +532,9 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
                 have h3 : η0 ≤ δ := by rw [hδ]; linarith
                 exact h3.trans (h2.trans end1)
               linarith
-            unfold Const.rem2
+            unfold Const.R2 Const.rem2
+            split
+            · assumption
             positivity
           have h3 := abs_sub_le ((fol t).ev (p j)) ((fol t).ev s0) (φ2 t)
           have h4 := start2 t
@@ -502,13 +542,12 @@ theorem lemma5 (K : Const) (N : ℕ) (V : Sane C K N) (s0 : State) (s0M : s0.M =
           linarith
     intro j ji
     exact ⟨ee j, eη j, (main j ji).1, ecore j j le_rfl, (main j ji).2⟩
-  have c0 : ∀ i < N, 0 ≤ K.c C i := fun i iN => (D10 i iN).trans (le_max_left _ _)
   obtain ⟨p, path, near⟩ := drive (nextR M C Kc) (lawR M C) val s0 N (K.c C) x l l0 c0 room
     (fun i iN p path near => by
       obtain ⟨h1, h2, h3, h4, h5⟩ := inv i iN.le p path i le_rfl
       obtain ⟨e, eη, eE, f1, f2⟩ := good i iN.le p path near i le_rfl
       have F := facts i iN (p i) (invAll i iN.le p path i le_rfl) h1 h2 h3 h4 h5 e eη eE f1 f2
-      obtain ⟨a, b', c, _⟩ := at_time i iN (p i) h1 e (η00.le.trans eη) F h2 h3 h4
+      obtain ⟨a, b', c, _⟩ := at_time i iN (p i) h1 e (η00.le.trans eη) F.1 F.2 h2 h3 h4
       exact ⟨a, b', fun o _ t => c o t⟩)
   refine ⟨p, path, fun j jN => ?_⟩
   obtain ⟨e, _, eE, f1, f2⟩ := good N le_rfl p path near j jN
