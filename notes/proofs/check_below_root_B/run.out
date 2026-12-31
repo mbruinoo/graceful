@@ -1,0 +1,34 @@
+sorting k = 2 right; most steps 37 of 80
+sorting k = 3 right; most steps 88 of 180
+sorting k = 4 right; most steps 177 of 320
+sorting k = 5 right; most steps 279 of 500
+sorting k = 6 right; most steps 411 of 720
+growing steps with copies right: 76
+w=243 u=27 N=11722311 m=19 deg<=3 longest/shortest=1.53 | special nodes above/below 11/9 (branch 5/4) growing [(1, 3, 0, 'O'), (3, 3, 1, 'O')] / [(1, 3, 0, 'O'), (3, 3, 0, 'X')] copies in later rows [1] centre leaf pairs 0 | s=21 in 3 rows, height 5158/1143, longest arc 12094, R=43612 | stretches with 2,1,0 ends above 7,7,5; shares 10-16; 72 exchange rows, up to 13 in a period, 22 neighbours at distance 0 or 1 | seeds given up before: {'supply': 64, 'too few arcs': 66, 'no room': 61, 'no open rows': 3}
+RIGHT: N=11722311, border 5861154, the given tree
+w=243 u=27 N=23444630 m=21 deg<=3 longest/shortest=1.52 | special nodes above/below 13/9 (branch 6/4) growing [(1, 3, 1, 'O'), (3, 3, 1, 'O')] / [(1, 3, 0, 'X'), (3, 3, 0, 'O')] copies in later rows [1] centre leaf pairs 1 | s=211 in 11 rows, height 13191/1143, longest arc 31544, R=83819 | stretches with 2,1,0 ends above 8,9,4; shares 9-15; 80 exchange rows, up to 10 in a period, 24 neighbours at distance 0 or 1 | seeds given up before: {'too few arcs': 142, 'no open rows': 3, 'supply': 24, 'no room': 2}
+RIGHT: N=23444630, border 11722315, the given tree
+w=243 u=81 N=23444632 m=16 deg<=6 longest/shortest=1.39 | special nodes above/below 11/6 (branch 5/1) growing [(1, 3, 0, 'O')] / [(1, 6, 1, 'X')] copies in later rows [3, 1] centre leaf pairs 0 | s=114 in 6 rows, height 8919/888, longest arc 22442, R=87771 | stretches with 2,1,0 ends above 8,5,3; shares 12-18; 60 exchange rows, up to 6 in a period, 12 neighbours at distance 0 or 1 | seeds given up before: {'too few arcs': 1}
+RIGHT: N=23444632, border 11722316, the given tree
+w=243 u=81 N=23444631 m=17 deg<=3 longest/shortest=1.52 | special nodes above/below 15/3 (branch 7/1) growing [(1, 3, 1, 'X')] / [(1, 3, 0, 'X')] copies in later rows [1, 3, 1] centre leaf pairs 1 | s=155 in 9 rows, height 12937/887, longest arc 32490, R=83753 | stretches with 2,1,0 ends above 12,5,0; shares 11-19; 64 exchange rows, up to 7 in a period, 21 neighbours at distance 0 or 1 | seeds given up before: {}
+RIGHT: N=23444631, border 11722317, the given tree
+w=243 u=27 N=19537190 m=19 deg<=3 longest/shortest=1.40 | special nodes above/below 11/9 (branch 5/4) growing [(1, 3, 0, 'O'), (3, 3, 0, 'X')] / [(1, 3, 1, 'X'), (3, 3, 0, 'O')] copies in later rows [1] centre leaf pairs 0 | s=74 in 6 rows, height 8172/1143, longest arc 18190, R=72758 | stretches with 2,1,0 ends above 8,5,6; shares 11-14; 72 exchange rows, up to 8 in a period, 18 neighbours at distance 0 or 1 | seeds given up before: {'no room': 2, 'too few arcs': 23}
+RIGHT: N=19537190, border 9768595, the given tree
+w=243 u=27 N=55820657 m=21 deg<=3 longest/shortest=37.00 (one pendant stretch in rows of width 1) | special nodes above/below 13/9 (branch 6/4) growing [(1, 3, 1, 'O'), (3, 3, 0, 'O')] / [(1, 3, 0, 'X'), (3, 3, 1, 'X')] copies in later rows [1] centre leaf pairs 0 | s=210 in 10 rows, height 12186/1144, longest arc 29518, R=80228 | stretches with 2,1,0 ends above 9,5,6; shares 9-15; 76 exchange rows, up to 10 in a period, 22 neighbours at distance 0 or 1 | seeds given up before: {'too few arcs': 10, 'centre': 3}
+RIGHT: N=55820657, border 27910330, the given tree
+w=243 u=81 N=57948948 m=17 deg<=5 longest/shortest=58.67 (one pendant stretch in rows of width 1) | special nodes above/below 14/4 (branch 5/1) growing [(1, 5, 0, 'O')] / [(1, 4, 0, 'X')] copies in later rows [1, 1, 1] centre leaf pairs 0 | s=30 in 2 rows, height 5907/888, longest arc 18406, R=53922 | stretches with 2,1,0 ends above 11,3,2; shares 12-18; 60 exchange rows, up to 12 in a period, 20 neighbours at distance 0 or 1 | seeds given up before: {}
+RIGHT: N=57948948, border 28974474, the given tree
+w=243 u=81 N=59571500 m=17 deg<=5 longest/shortest=58.66 (one pendant stretch in rows of width 1) | special nodes above/below 13/5 (branch 5/1) growing [(1, 3, 0, 'O')] / [(1, 5, 1, 'O')] copies in later rows [1, 1] centre leaf (turned to the other side) pairs 1 | s=26 in 6 rows, height 8921/886, longest arc 22210, R=52580 | stretches with 2,1,0 ends above 10,3,3; shares 12-20; 60 exchange rows, up to 10 in a period, 13 neighbours at distance 0 or 1 | seeds given up before: {}
+RIGHT: N=59571500, border 29785751, the given tree
+w=729 u=81 N=50563428 m=28 deg<=5 longest/shortest=1.55 | special nodes above/below 20/9 (branch 8/4) growing [(1, 5, 0, 'X'), (3, 3, 0, 'O')] / [(1, 3, 0, 'X'), (3, 3, 0, 'O')] copies in later rows [1, 1, 1] centre leaf pairs 1 | s=234 in 6 rows, height 15048/2052, longest arc 37878, R=55253 | stretches with 2,1,0 ends above 17,5,6; shares 20-32; 108 exchange rows, up to 21 in a period, 29 neighbours at distance 0 or 1 | seeds given up before: {'no room': 6}
+RIGHT: N=50563428, border 25281714, the given tree
+w=729 u=81 N=50563428 m=33 deg<=5 longest/shortest=1.55 | special nodes above/below 23/11 (branch 10/4) growing [(1, 3, 1, 'X'), (3, 3, 0, 'X')] / [(1, 5, 0, 'X'), (3, 3, 0, 'X')] copies in later rows [1, 3, 1, 1] centre leaf pairs 0 | s=108 in 2 rows, height 10719/2054, longest arc 32114, R=59581 | stretches with 2,1,0 ends above 15,15,3; shares 17-28; 128 exchange rows, up to 22 in a period, 26 neighbours at distance 0 or 1 | seeds given up before: {'no room': 2}
+RIGHT: N=50563428, border 25281713, the given tree
+w=729 u=81 N=50563433 m=24 deg<=4 longest/shortest=1.53 | special nodes above/below 16/9 (branch 7/4) growing [(1, 4, 1, 'X'), (3, 3, 1, 'O')] / [(1, 3, 1, 'O'), (3, 3, 0, 'X')] copies in later rows [1] centre branch pairs 1 | s=35 in 5 rows, height 10715/2052, longest arc 23210, R=59585 | stretches with 2,1,0 ends above 12,7,5; shares 24-38; 92 exchange rows, up to 23 in a period, 28 neighbours at distance 0 or 1 | seeds given up before: {'no room': 12, 'no open rows': 1, 'supply': 2}
+RIGHT: N=50563433, border 25281717, the given tree
+w=729 u=81 N=61103575 m=27 deg<=5 longest/shortest=16.06 (one pendant stretch in rows of width 1) | special nodes above/below 19/9 (branch 7/4) growing [(1, 3, 1, 'X'), (3, 3, 0, 'O')] / [(1, 3, 0, 'X'), (3, 3, 1, 'X')] copies in later rows [1, 1] centre leaf pairs 0 | s=0 in 0 rows, height 4943/2054, longest arc 9882, R=51876 | stretches with 2,1,0 ends above 13,9,4; shares 22-34; 100 exchange rows, up to 16 in a period, 27 neighbours at distance 0 or 1 | seeds given up before: {'supply': 2, 'no room': 4}
+RIGHT: N=61103575, border 30551788, the given tree
+
+real	2m53.890s
+user	5m31.540s
+sys	0m11.662s
