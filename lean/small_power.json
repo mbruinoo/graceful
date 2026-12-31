@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SmallPowerChallenge",
+  "solution_module": "SmallPower.Main",
+  "theorem_names": ["SmallPower.small_power"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

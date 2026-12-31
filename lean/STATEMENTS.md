@@ -152,3 +152,13 @@ No gap was found in the written proof. Not formalised: the running time, and the
 (even filling; one node with many branches).
 
 **Second run (acting helm, 31 Dec 2026).** Built from the same files on a separate Lean 4.37.0-rc2 and Mathlib: no error; `leanchecker` replays every file; the same three axioms. A statement written independently ([`EverySecondStatement.lean`](Nearly/EverySecondStatement.lean)): sort the n−1 edge lengths, shortest first; then the k-th entry a_k has |a_k − k| ≤ 4√n for every k. It follows from `Nearly.every_tree`.
+
+## Every tree is graceful up to an error below every power of n
+
+**Checked by Lean: for every ε > 0 there is a K such that the nodes of every tree with n ≥ 2 nodes can be numbered 0, …, n−1, each number once, with the k-th shortest edge within K·n^ε of k, for every k.**
+Theorem `SmallPower.small_power`; [README 47](../README.md), [proof on paper](../notes/proofs/small_power_B_31dec.md), [files](SmallPower/PLAN.md). The case of error 0 is the Graceful Tree Conjecture, which this does not prove.
+
+* **Reading the statement.** K depends on ε only. `f : V ≃ Fin n` is the numbering; `Nearly.len f` the length of an edge; `l` the list of the lengths of all edges, shortest first; `l[i]` against `i + 1` is the k-th length against k.
+* **Not in Lean:** the explicit bound with one constant for all D, and Theorem 2 of the page.
+* Axioms: the three standard ones. No `sorry`, no `native_decide`. `lake build SmallPower`. The claim alone, from Mathlib's definitions: [`SmallPowerChallenge.lean`](SmallPowerChallenge.lean), with [`small_power.json`](small_power.json) for `lake comparator` (not run yet).
+* **Second run (acting helm, 31 Dec 2026).** Built from the same files on a separate Lean 4.37.0-rc2 and Mathlib: no error; `leanchecker` replays every file; the same three axioms. A statement written out once more with Mathlib notions only ([`SecondStatement.lean`](SmallPower/SecondStatement.lean)) is accepted as proved by `small_power`.
