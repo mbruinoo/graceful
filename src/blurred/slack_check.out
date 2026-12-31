@@ -1,0 +1,2 @@
+(1) leaves: largest |slack - formula| {2: 0.5, 3: 2.0, 4: 3.0}
+(2) nodes per path: places that can be covered, AT EVERY LEVEL t with the best choice at the last level only {2: 1, 3: 2, 4: 6, 6: 20, 10: 72, 20: 342}
