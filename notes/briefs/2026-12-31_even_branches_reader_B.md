@@ -1,0 +1,6 @@
+# Brief: reader B on even branches (31 Dec 2026; Sonnet, 90 minutes)
+On the acting helm's order. **Object:** [`EVEN_BRANCHES.md`](../../src/blurred/EVEN_BRANCHES.md), **sections 1 to 4 only**. **Referee A:** [`even_A.md`](../../tools/meet/referee/even_A.md): stands, small repairs.
+**Write** `notes/proofs/even_branches_B_31dec.md`: the clean proof in one file with A's repairs, attack first; if a better constant or one logarithm less comes for free, take it. The pairs (Lead 1) stay a remark, credited to classical joining, **no claim**.
+**Prior-work hits:** the file's "Prior work" section; `even_A.md`; `LITERATURE.md` section "The line"; [`lit_nearly_31dec.md`](../lit_nearly_31dec.md); Letzter, Pokrovskiy, Williams 2511.11331.
+**It counts only if your own check passes:** programs in `notes/proofs/check_even_B/` with `run.sh` under 10 minutes and controls that fail; write it before reading the writer's or referee's programs. Say what cannot be tested at the proof's constants. Words table, one picture. Set no status. No outside code.
+Branch `claude/youthful-keller-1aenwz` only; pull before push; nothing to main; no PR; contact nobody; create no sessions; at most 4 threads, no wait over 3 minutes. Report ONCE to the deputy session, under 100 words.
