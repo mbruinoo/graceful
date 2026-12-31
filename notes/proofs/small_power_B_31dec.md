@@ -259,7 +259,7 @@ By the counting lemma **error ≤ 2u + z* + 3δ + 2.** With u ≤ |U| + D·N₀�
 |---|---|
 | 1. Lane counts must be weighted by the edges per child set | Right, and needed. In (5′) every set counts c times, separately for each lane, orientation and relative orientation; used in section 7, Step 2 |
 | 2. Sets of height 0 need the choice lemma with the sums of u | Right, and needed. End of section 5: outer families obey (5) and (5′) |
-| 3. Wording on \|F_ℓ\|/\|F_q\|; the writer's program cuts a little differently | That inequality is not used here. My program cuts exactly as in Lemma 1 and asserts \|S_C\| ≤ 2k+1 |
+| 3. Wording on \|F_ℓ\|/\|F_q\|; the writer's program cuts a little differently | That inequality is not used here. My program cuts as in Lemma 1, except that the last round takes whole parts, and asserts \|S_C\| ≤ 2k+1 |
 | 4. The rate, with D growing, was not checked | Here K is absolute and no "n large" is used in the proof, so the rate follows from Theorem 1 by choosing D |
 | The control "all shares ½" does not bite | Nor does mine: section 9 |
 
