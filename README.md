@@ -7312,3 +7312,17 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 **What it does not say.** Lengths may repeat inside a block. And a numbering with one colour low and the other high cannot come close for all trees: for the spider with k legs of 2 nodes the error is at least (k−2)/6 ([`BOUNDED_ERROR.md`](src/blurred/BOUNDED_ERROR.md); [referee A](tools/meet/referee/bounded_A.md) passed it, no second reader yet), though that spider is graceful. Rosa and Širáň 1995 proved for the same spider and the same numberings that about k/3 lengths are always missing.
 
 **Observation.** After further trades the error was at most 1 in 8 trees of 30,001 to 131,071 nodes, with 3 to about 15 edges at a node (`src/blurred/flat.cpp`). That an error depending on Δ only is always possible is not proved.
+
+## 48. All lengths different, with few spare numbers
+
+**Theorem (Proved; 31 Dec 2026).** There are constants C and c > 0 (c = 1/101 works) so that every tree on n nodes can be given different numbers from 0, …, n + C·n^(1−c) with **all its edge lengths different**. No condition on the degrees. With no spare numbers at all, that is the conjecture.
+
+**Theorem (Proved; 31 Dec 2026).** Every tree on n nodes can be numbered by 0..n−1, one-to-one, so that all but at most C·n^(9/10)·ln⁵ n of its lengths are different; for at most n^(1/9) edges at a node, all but C·n^(8/9)·(ln n)^(1/4).
+
+![one piece of a real tree in its places, and the share of edges that get a length of their own](figures/distinct.png)
+
+* **Method:** the random "nibble" (Rödl; Pippenger; Kahn; Molloy and Reed). Cut the tree into small pieces and number them one layer at a time; each node goes to a random stretch of numbers opposite its parent; an almost perfect matching gives nearly every edge a length of its own; a reserve serves the rest.
+* **[Proof](notes/proofs/distinct_B_31dec.md)** by hand (reader B; it uses only Bernstein's and Freedman's inequalities). First writer: [`DISTINCT.md`](src/blurred/DISTINCT.md). [Referee A](tools/meet/referee/distinct_A.md): stands, small repairs, made. The matching lemma in it is reader B's and had [a reader of its own](tools/meet/referee/matching_A.md): correct, small repairs. The exponents cannot be tested by a program: the estimates begin to speak far beyond any size that can be run.
+* **Before:** [Letzter, Pokrovskiy, Williams 2025](https://arxiv.org/abs/2511.11331) have at least (1−ε)n different lengths for every large tree, without a rate, and call the first theorem (with o(n) spare numbers) "a natural next step"; [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) have it for at most ηn/ln n edges at a node.
+* **A stronger claim from outside, not checked by us:** [Gnang, arXiv:2202.03178v4](https://arxiv.org/abs/2202.03178) (27 Dec 2026), after [Younso](https://hexagonmath.org/2612.01789v4), says that every tree with at least n₀ nodes is graceful, checked in Lean, n₀ not computed. If right, it contains both theorems for large n.
+
