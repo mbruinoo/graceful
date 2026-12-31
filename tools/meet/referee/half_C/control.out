@@ -1,0 +1,11 @@
+80 equal caterpillars {} {'lawgap': 0.0, 'err': 22.0, 'contacts': 27.0, 'Urow': 13.0, 'D': 29.866}
+80 equal caterpillars {'same_end': True} {'lawgap': 5.95, 'err': 22.0, 'contacts': 27.0, 'Urow': 13.0, 'D': 29.866}
+80 equal caterpillars {'evenrow': False} {'noplan': 'rest -0.0841 rho -0.533'}
+90 mixed caterpillars {} {'lawgap': 0.0, 'err': 36.0, 'contacts': 25.0, 'Urow': 15.0, 'D': 25.142}
+90 mixed caterpillars {'same_end': True} {'lawgap': 5.084, 'err': 36.0, 'contacts': 25.0, 'Urow': 15.0, 'D': 25.142}
+90 mixed caterpillars {'evenrow': False} {'lawgap': 0.0, 'err': 53.0, 'contacts': 35.0, 'Urow': 40.0, 'D': 101.11}
+160 {'err': 26, 'given': 13, 'open': 1, 'contacts': 14, 'Urow': 14, 'bound': 43} (10): 0.138 N
+320 {'err': 49, 'given': 13, 'open': 1, 'contacts': 24, 'Urow': 32, 'bound': 71} (10): 0.137 N
+480 {'err': 75, 'given': 13, 'open': 1, 'contacts': 40, 'Urow': 49, 'bound': 104} (10): 0.137 N
+Lemma 2: residual 3.9e-09, least slack of the inequality 0.632
+Lemma 3: 1.44 (bound 3); Lemma 4: 4.52 (bound 10)
