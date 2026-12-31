@@ -28,3 +28,11 @@ d=F(1,1000)
 show('Theorem 2, c=1/130',thm2(F(1,130),F(7,2),F(19,2),F(19,4),F(61,100),F(3,2),7))
 show('par. 7 as printed, m=5.025c',thm2(F(1,101),3025*d,5025*d,1025*d,F(293,505),1025*d,6050*d))
 show('par. 7 with m=5.075c',thm2(F(1,101),3025*d,5075*d,1025*d,F(293,505),1025*d,6050*d))
+# ---- the lead: one strip per hub and block. Round H loses m|H|^2 + sqrt(m|H|nL) + m|H|L in Theorem 1, nothing in Theorem 2.
+r=thm1(F(1,9),F(2,9),F(1,9),F(2,3),0); H=F(1,3); del r['H1'],r['H2']; r['m|H|^2/n']=F(2,9)+2*H-1; show('LEAD Theorem 1, every tree, e=1/9',r)
+def lead2(c,h,m,w,kN,thin):
+    r=thm2(c,h,m,w,kN*c,0,thin); N=1/c
+    for a in ('mg','mHg/n','sqrt(mH/n)','mH/n','Z_H/g'): del r[a]
+    r['m|H|/k* (shift against surplus)']=(m+(N-kN)-kN,-1); r['m/k* (chance against surplus)']=(m-kN,-2); r['m/n']=(m-N,-1); return r
+e=F(1,50); show('LEAD Theorem 2, c=1/91',lead2(F(1,91),3+e,5+3*e,1+e,F(486,10),6+2*e))
+# Supremum by hand: h>3, thin>h+3, w>1, m>h+w+1; k*n-exponent K (units of c, N=1/c): m+N-2K<-1 and K < N-2*thin-3*(1+h+thin), so N > 90.
