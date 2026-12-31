@@ -1,0 +1,42 @@
+== table_B.py
+places: error at most 2.67e-06, none from place 124 on
+residuals: thin 5.5e-06, cell ends 2.4e-06; oscillation 0.01100 (part 1) 0.00700 (part 2); D between 1.3599 and 2.4000
+flux missing, part 1: largest 2.60e-05, far strip -6.11e-07, sum of sizes 7.18e-05; part 2: 1.75e-05, 4.94e-06, 9.27e-05; smear over 35 cells 1.7e-04
+margin 0.002151; psi at place cells 80, 81: [[0.01, 0.0021533333333333335, 0.0021533333333333335], [0.008, 0.0011533333333333333, 0.0011533333333333333]]
+least number of common partners: neighbouring high cells 28  neighbouring free low cells 19
+change per pair x U at most 0.000587 + 0.000379 = 0.000966 = 0.45 of the margin
+centre of the far strip, by triangle: [0.0, -1.1333333333333334e-05]  flux carried far out: [4.499999666666667, 4.499996]
+
+== law.cpp (K N eta = 4 40111 1e-8 | 6 2430013 1e-9 | 6 12150067 1e-10)
+K 4 U 27 N 40111 N/U 1486 eps 2.02e-03 eta 1.0e-08 threads 3; free numbers 38979 m 25986 m_L 12993 hooks 120; thin intervals 11
+fixed point after 6 rounds, change 3.8e-13; sum of hook edges 120.000000000 of 120, largest H 7.29e-03; sum c - m = -8.7e-11; q in the middle 0.4999
+c between 0.2560 and 0.9456; |c-2/3| at most 0.00915 in the strip, 0.02729 in the middle
+residuals before repair: parents 1.19e-02 leaves 5.95e-02 (at least 90 cells from the ends: 2.64e-02)
+chain: 1439 blocks, least number of common partners 19; flux in units of U: ends 5.20e-02 strip 4.41e-01 middle 4.41e-01, left at the end 8.0e-12
+lower bound for all partner entries x U: ends: leaves 0.00079 inner 0.00021; from cell 90 on, middle included: leaves -0.00386 inner -0.00302   (table margin .00215)
+(L1) at 140 numbers, entry by entry: errors 4.1e-14 8.0e-12 8.0e-12; least entry met (0 allowed off the partners) x U -3.72e-03
+(L2) at 60 free lengths, entry by entry: error 2.9e-14; least J(l) 0.0496
+
+K 6 U 243 N 2430013 N/U 10000 eps 3.00e-04 eta 1.0e-09 threads 3; free numbers 2419809 m 1613206 m_L 806603 hooks 1092; thin intervals 17
+fixed point after 4 rounds, change 1.9e-12; sum of hook edges 1091.999999995 of 1092, largest H 1.07e-03; sum c - m = 6.1e-06; q in the middle 0.5000
+c between 0.2448 and 0.9347; |c-2/3| at most 0.00134 in the strip, 0.00396 in the middle
+residuals before repair: parents 1.37e-03 leaves 7.29e-03 (at least 90 cells from the ends: 3.83e-03)
+chain: 9955 blocks, least number of common partners 19; flux in units of U: ends 5.74e-03 strip 6.31e-02 middle 6.31e-02, left at the end -5.6e-09
+lower bound for all partner entries x U: ends: leaves 0.00195 inner 0.00182; from cell 90 on, middle included: leaves 0.00129 inner 0.00171   (table margin .00215)
+(L1) at 140 numbers, entry by entry: errors 1.2e-12 5.6e-09 5.6e-09; least entry met (0 allowed off the partners) x U 0.00e+00
+(L2) at 60 free lengths, entry by entry: error 1.9e-13; least J(l) 0.0497
+
+K 6 U 243 N 12150067 N/U 50000 eps 6.00e-05 eta 1.0e-10 threads 3; free numbers 12139863 m 8093242 m_L 4046621 hooks 1092; thin intervals 17
+fixed point after 4 rounds, change 3.7e-12; sum of hook edges 1092.000000104 of 1092, largest H 2.13e-04; sum c - m = 6.5e-04; q in the middle 0.5000
+c between 0.2448 and 0.9347; |c-2/3| at most 0.00027 in the strip, 0.00083 in the middle
+residuals before repair: parents 1.37e-03 leaves 7.29e-03 (at least 90 cells from the ends: 8.19e-04)
+chain: 49955 blocks, least number of common partners 19; flux in units of U: ends 5.74e-03 strip 1.64e-02 middle 1.64e-02, left at the end -9.8e-08
+lower bound for all partner entries x U: ends: leaves 0.00195 inner 0.00182; from cell 90 on, middle included: leaves 0.00199 inner 0.00200   (table margin .00215)
+(L1) at 140 numbers, entry by entry: errors 8.8e-12 9.8e-08 9.8e-08; least entry met (0 allowed off the partners) x U 0.00e+00
+(L2) at 60 free lengths, entry by entry: error 2.5e-13; least J(l) 0.0497
+
+== ranges.py (U N = 3 3000 | 3 3001 | 9 9001 | 9 20000)
+U 3 N 3000 (S2') least share 0.231; (S3') 156748 choices, 5048 coincidences, 7 cases; (S4') 1648848 values t, 1617 coincidences: all in range
+U 3 N 3001 (S2') least share 0.231; (S3') 162215 choices, 5794 coincidences, 7 cases; (S4') 1773192 values t, 1772 coincidences: all in range
+U 9 N 20000 (S2') least share 0.241; (S3') 163590 choices, 5201 coincidences, 7 cases; (S4') 1672488 values t, 781 coincidences: all in range
+U 9 N 9001 (S2') least share 0.230; (S3') 162492 choices, 5960 coincidences, 7 cases; (S4') 1783320 values t, 969 coincidences: all in range
