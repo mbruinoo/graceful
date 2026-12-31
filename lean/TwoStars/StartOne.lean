@@ -39,7 +39,7 @@ def Gl.list {Gs : Finset ℤ} (l : Gl Gs) : List ℤ := List.ofFn fun i => (l.2 
 
 /-- where a node of `S` on the side of parity `r` may go -/
 def room (B : Start) (gs : List ℤ) (r : ℤ) : Finset ℤ :=
-  (Icc (B.M / 4) (3 * B.M / 4)).filter fun y => y % 2 = r ∧ ∀ el ∈ Start.els gs y, el.2 ∈ B.Xn
+  (Icc ((B.M + 3) / 4) (3 * B.M / 4)).filter fun y => y % 2 = r ∧ ∀ el ∈ Start.els gs y, el.2 ∈ B.Xn
 
 theorem exp_le_of {E s : ℝ} (h : s^4 ≤ E) : 2 * Real.exp (-E) ≤ 2 * Real.exp (-(s^4)) :=
   mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by linarith)) (by norm_num)

@@ -490,7 +490,7 @@ theorem card_room (S : Setup B G0 P) (nbig : (10:ℝ)^6 ≤ n) (gs : List ℤ) (
     have : ((10:ℤ)^5 : ℝ) ≤ (B.M:ℝ) := by push_cast; linarith
     exact_mod_cast this
   -- the values of the right parity
-  set I : Finset ℤ := (Icc (B.M / 4) (3 * B.M / 4)).filter fun y => y % 2 = r with hI
+  set I : Finset ℤ := (Icc ((B.M + 3) / 4) (3 * B.M / 4)).filter fun y => y % 2 = r with hI
   have cI : B.M / 4 - 2 ≤ (I.card : ℤ) := by
     set J : Finset ℤ := Ico (B.M / 8 + 1) (3 * B.M / 8 - 1) with hJ
     have sub : J.image (fun k => 2 * k + r) ⊆ I := by
