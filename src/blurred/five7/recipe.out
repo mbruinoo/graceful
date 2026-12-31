@@ -1,0 +1,26 @@
+centre trees: 1422 lowest share 0.75
+end trees with q, r, s <= 8: lowest share 0.75
+all 7741 trees on 15 nodes: lowest share 0.8000
+all 19320 trees on 16 nodes: lowest share 0.7500
+random kind 0, about 30 nodes: lowest share 0.7667
+random kind 1, about 30 nodes: lowest share 0.7667
+random kind 2, about 30 nodes: lowest share 0.8000
+random kind 3, about 30 nodes: lowest share 0.7667
+random kind 0, about 100 nodes: lowest share 0.7900
+random kind 1, about 100 nodes: lowest share 0.7900
+random kind 2, about 100 nodes: lowest share 0.8500
+random kind 3, about 100 nodes: lowest share 0.7843
+random kind 0, about 1000 nodes: lowest share 0.8180
+random kind 1, about 1000 nodes: lowest share 0.8300
+random kind 2, about 1000 nodes: lowest share 0.8760
+random kind 3, about 1000 nodes: lowest share 0.8242
+random kind 0, about 20000 nodes: lowest share 0.8214
+random kind 1, about 20000 nodes: lowest share 0.8300
+random kind 2, about 20000 nodes: lowest share 0.8771
+random kind 3, about 20000 nodes: lowest share 0.8315
+chain of 2 copies: share 0.7857
+chain of 10 copies: share 0.8143
+chain of 300 copies: share 0.8162
+the 7-node tree, any numbering: 6 lengths
+the 7-node tree, bipartite: 5 lengths (search)
+RECIPE HOLDS
