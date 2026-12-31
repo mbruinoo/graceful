@@ -307,3 +307,14 @@ Table with what each states, and nearest results to README 47 and 48: [`notes/li
 |---|---|---|
 | [Montgomery, Pokrovskiy, Sudakov, arXiv:1803.03316](https://arxiv.org/abs/1803.03316), rainbow trees | locally k-bounded colourings; almost-harmonious labelling of all trees; not the line ([note](notes/lit_small_power_31dec.md)) | **abstract** (paraphrased by the fetch tool) |
 | [Allen and others, arXiv:2106.11720](https://arxiv.org/abs/2106.11720); [Joos, Kim, Kühn, Osthus, arXiv:1606.03953](https://arxiv.org/abs/1606.03953); [Böttcher and others, arXiv:1404.0697](https://arxiv.org/abs/1404.0697) | tree packing under degree bounds; no error term for the line | **not read** (search summaries) |
+
+## Two leafy nodes, exact (README 49), 31 December 2026
+
+| source | what it gives | read |
+|---|---|---|
+| Younso, [2612.01813v1](https://hexagonmath.org/2612.01813v1) | two nodes with at least 16000·n new leaves each on any n-node tree: graceful | main statement; unchecked |
+| [Allen, Böttcher, Clemens, Taraz, arXiv:1906.11558](https://arxiv.org/abs/1906.11558) | perfect packing with linearly many leaves; not a graceful labelling | **abstract** |
+| [Müyesser, Pokrovskiy, arXiv:2509.05280](https://arxiv.org/abs/2509.05280) | all large trees of bounded degree are harmonious: the nearest exact sister result | introduction |
+| Numerical matching with target sums (Garey and Johnson, SP16; Hulett, Will, Woeginger) | splitting a set into pairs with given sums is strongly NP-complete | search summary; **unread** |
+
+[Search report](notes/lit_two_stars_31dec.md).
