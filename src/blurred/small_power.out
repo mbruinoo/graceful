@@ -1,0 +1,13 @@
+loaded path   n= 318871  k 8   M 10  error   339  (parts turned over: 154365)  sqrt n 565  depth 5  sets 145702  largest set 20  nodes at time 0: 103  largest miss 0.08   moments h3c2:3 h2c2:24 h1c2:182
+loaded paths  n= 293339  k 5   M 10  error   397  (parts turned over: 191838)  sqrt n 542  depth 4  sets 171747  largest set 14  nodes at time 0: 1  largest miss 0.20   moments h3c1:20 h2c1:30 h1c1:30 h2c2:60 h1c2:366
+loaded paths  n= 724180  k 5   M 10  error   364  (parts turned over: 475873)  sqrt n 851  depth 4  sets 418321  largest set 14  nodes at time 0: 1  largest miss 1.60   moments h3c1:50 h2c1:95 h1c1:95 h2c2:152 h1c2:891
+long random   n= 100000  k 6   M 10  error   414  (parts turned over:  30827)  sqrt n 316  depth 5  sets 26960  largest set 16  nodes at time 0: 308  largest miss 0.08   moments h2c1:5 h2c2:7 h1c2:50 h1c1:50
+long random   n= 400000  k 6   M 20  error   872  (parts turned over: 145083)  sqrt n 632  depth 6  sets 119428  largest set 16  nodes at time 0: 350  largest miss 0.76   moments h3c2:5 h2c1:12 h2c2:19 h1c2:109 h1c1:118
+one path      n= 300000  k 8   M 10  error   406  (parts turned over:  69931)  sqrt n 548  depth 5  sets 36553  largest set 9  nodes at time 0: 103  largest miss 0.29   moments h3c2:3 h2c2:24 h1c2:196
+paths         n=  90309  k 5   M 10  error   279  (parts turned over:  16581)  sqrt n 301  depth 3  sets 9301  largest set 14  nodes at time 0: 1  largest miss 0.00   moments h2c1:14 h1c1:14 h1c2:51
+paths         n= 450466  k 5   M 10  error   204  (parts turned over:  86281)  sqrt n 671  depth 3  sets 46501  largest set 14  nodes at time 0: 1  largest miss 0.01   moments h2c1:75 h1c1:75 h1c2:261
+paths         n= 451315  k 5   M 10  error   237  (parts turned over:  86254)  sqrt n 672  depth 3  sets 46501  largest set 14  nodes at time 0: 1  largest miss 0.01   moments h2c1:75 h1c1:75 h1c2:260
+paths         n= 900220  k 5   M 10  error   234  (parts turned over: 173223)  sqrt n 949  depth 3  sets 93001  largest set 14  nodes at time 0: 1  largest miss 0.03   moments h2c1:150 h1c1:150 h1c2:526
+random        n=  60000  k 6   M 10  error    72  (parts turned over:  15811)  sqrt n 245  depth 5  sets 18192  largest set 16  nodes at time 0: 219  largest miss 0.29   moments h2c1:6 h1c2:6 h1c1:49
+random        n= 300000  k 6   M 10  error   147  (parts turned over:  92996)  sqrt n 548  depth 6  sets 94092  largest set 16  nodes at time 0: 136  largest miss 12.00   moments h3c1:5 h2c2:5 h2c1:37 h1c2:39 h1c1:247
+exit code 0 (0 = every numbering one-to-one, every part touches at most 2 cut nodes, identity (1) holds)
