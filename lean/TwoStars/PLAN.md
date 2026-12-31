@@ -1,5 +1,11 @@
 # Lean plan: trees with two leafy nodes are graceful
 
+**Done (31 Dec 2026): the theorem is checked in Lean.** `two_leafy_nodes_graceful` in [`Main.lean`](Main.lean), with the
+project's `IsGraceful`; `lake build TwoStars` has no `sorry`, and the theorem uses only `propext`, `Classical.choice`,
+`Quot.sound`. The constant proved is `c = γ/10^8`; `n₀` is not computed. The corollary of the page's §0 (hang leaves on
+two nodes) is not formalised. No step of the page was found unjustified. The rest of this file is the record of the
+plan; the stages below are in the order they were built.
+
 Page: [`two_stars_B_31dec.md`](../../notes/proofs/two_stars_B_31dec.md). Brief:
 [`2026-12-31_lean_two_stars.md`](../../notes/briefs/2026-12-31_lean_two_stars.md).
 
@@ -136,7 +142,12 @@ hands the facts `4e` for core errors `e`), `Base0`, `Numeric` (all numbers of th
 `P ≈ ε^-26`, `H` a small power of `n`, `P^50000 ≤ H`; this needs `c ≤ γ/10^8` or so), `Unpack` (what a path
 places), `Rooting`, `Order` (a tree as parent map; a piece in parents-first order), `PlaceS` (placing `S`).
 
-**Left:** (i) one outcome of the start with all the floors (union bound); (ii) special nodes, fixed elements,
-cherries, `S`, the pieces and their order for a given tree; (iii) from the run to `Good` (left-overs, tests,
-last piece and (★)). One change to `Good` is needed there: the run's error is `n^(-γ/16)`, so ask `Good G u v
-(γ/8) c` (its error `n^(-γ/16)` is still enough for the finish).
+## Stage 2, block 5: one tree, and the theorem
+
+`Params`, `Setup2`, `Pieces`, `PieceList`, `PlaceCount`, `StartOne`, `StartAll`, `StartUnion` (one outcome of the start with
+all the floors), `TreeData` (special nodes, cherries, `S`, pieces), `Walk1` to `Walk13` (the run, then the left-over
+numbers and lengths, the parity (★), the placed labelling), `Walk14` to `Walk16` (the tests of the finished placement and
+the record `Good`), [`Final.lean`](Final.lean) (`goodExists`, `twoStars`).
+
+Changes from the plan: `Good` is asked with `γ/16` in place of `γ` (the final core error is `2·n^(-γ/16)`), and `c` is
+the smaller of the two constants, so `γ/10^8`.
