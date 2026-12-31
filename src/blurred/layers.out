@@ -1,0 +1,14 @@
+all rooted parent lists on 2..7 nodes: 873, all inequalities hold, largest error 5
+random class trees on a path of 1..8 nodes, 2..7 classes: 1491, all hold, largest error/classes 2.17
+T_b: path of b nodes, b children at each, b leaves at each child
+   b=  2 n=     14 error   2   bound 41   n^(1/3)=2
+   b=  3 n=     39 error   5   bound 41   n^(1/3)=3
+   b=  5 n=    155 error   5   bound 41   n^(1/3)=5
+   b= 10 n=   1110 error   2   bound 41   n^(1/3)=10
+   b= 11 n=   1463 error   5   bound 41   n^(1/3)=11
+   b= 20 n=   8420 error   2   bound 41   n^(1/3)=20
+   b= 31 n=  30783 error   5   bound 41   n^(1/3)=31
+   b= 50 n= 127550 error   2   bound 41   n^(1/3)=50
+deeper: path of 7, then branching 3,4,5,6,7 / two kinds of children at every node, 6 levels
+   n 20692 classes 6 error 7 bound 77
+   n 583881 classes 9 error 16 bound 113
