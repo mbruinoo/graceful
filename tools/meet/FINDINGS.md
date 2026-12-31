@@ -647,3 +647,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 637 | 31 Dec (UTC) | Distinct-lengths reader B asked to work one strip per hub (with referee's repair) into the clean page. | deputy |
 | 638 | 31 Dec (UTC) | One strip per hub worked into the clean page (c027cd87); reader B found the referee's repair still had a gap in Theorem 2 and mended it (exponents unchanged). That step has one reading: second referee launched. No status. | deputy |
 | 639 | 31 Dec (UTC) | Fresh read of below ½ ([`half_C.md`](referee/half_C.md)): Theorem 1 **stands once one line is added** (Theorem 2's proof does not cover the star as written; mend given, bound unchanged); five small wording points. Sent to reader B to apply. | deputy |
+| 640 | 31 Dec (UTC) | Below ½: star mend in the page (c99da3c5, the helm) confirmed by reader B, small additions and a star test (6f88f499); check rerun by deputy. | deputy |
