@@ -147,23 +147,27 @@ room beside its root. The sides no longer have to be balanced: lopsided forks ca
 
 This is not the puzzle itself: there *k* would have to be more than twice the number of edges, and each number is used only once.
 
-## 10. The newest result: almost every tree is graceful
+## 10. The newest result: every large tree with enough leaves and no busy node is graceful
 
 *Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
 
-Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer. ([The whole argument](notes/proofs/almost_all_B_31dec.md).) A few weeks earlier [Dumas](notes/dumas_second_read_31dec.md) had announced much the same, by another road; this proof does not use it.
+Choose two limits first, as generous as you like. For example: at least 1 node in every 100 is a leaf (that is the [share of leaves](GLOSSARY.md#share-of-leaves)), and no node has more than 10 neighbours (no [busy node](GLOSSARY.md#busy-node)). Then **every** tree within those limits is graceful, from some size on. **Proved** ([argument](notes/proofs/leafy_B_31dec.md)), building on the random placing of [Adamaszek, Allen, Grosu and Hladký](https://arxiv.org/abs/1608.01577), who showed that such trees are nearly graceful.
+
+<p align="center"><img src="figures/explain/10_leafy.gif" width="760" alt="A tree of 40 nodes beside its linear diagram: the longest lengths, 39 down to 28, are placed layer by layer (blue), then almost everything else (green), and last five leaves (orange), so that every length 1 to 39 is used once"></p>
+
+*A small tree, to show the order of the work: longest lengths first, layer after layer, then a few leaves kept back. Its numbers were found by computer search; the plan itself is made for enormous trees.*
+
+**How is this better than "almost every tree"?** Think of a raffle. "Almost every ticket wins" is a promise about a ticket drawn at random; it tells you nothing for certain about the ticket in your hand. "Every blue ticket wins" is a promise about every ticket of a kind: look at its colour and you know. Here the colour is the two limits, and the one catch is that the raffle has to be enormous.
+
+**What is left out.** Trees with very few leaves, which look like long paths; trees with busy nodes; and every tree below a size far beyond anything one could write down.
+
+### Before it: almost every tree is graceful
+
+Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer ([argument](notes/proofs/almost_all_B_31dec.md)). A few weeks earlier [Dumas](notes/dumas_second_read_31dec.md) had announced much the same, by another road; this proof does not use it.
 
 <p align="center"><img src="figures/explain/10_almost_every.gif" width="760" alt="A tree of 35 nodes: small stars take the ten longest lengths, then most nodes and leaves are numbered; a prepared pair of leaves takes in one more leaf, and every length 1 to 34 is used once"></p>
 
-*A small tree, to show the idea. Its numbers were found by computer search; the plan itself is made for enormous trees.*
-
-**It is like seating guests at an enormous wedding.** Seat the few difficult ones first, by a fixed plan. Let most of the others sit down at random, but keep watching that the free chairs stay evenly spread. Keep the easy guests for last.
-The difficult guests are the longest lengths: small stars supply them all at once. The easy guests are the leaves: a leaf hangs on only one node.
-At a wedding a few people may be left standing. Here nobody may be, and this is the trick: some pairs of leaves are prepared so that they can **take in one more leaf, or not**, whichever is needed.
-
-(In the GIF: the purple pair and the orange leaf. [Another one, close up](figures/switches.png).)
-
-**What "almost every" leaves out.** Endless kinds of trees, such as a bare path or a tree with one enormous star. Many of those are known to be graceful for other reasons, but not all. And the promise starts only at sizes far beyond anything one could write down. So the puzzle itself is still open.
+Small stars supply the longest lengths, most of the tree is placed at random, and leaves come last. Some pairs of leaves are prepared so that they can **take in one more leaf, or not**, whichever is needed (the purple pair and the orange leaf; [another one, close up](figures/switches.png)). Again the numbers in the GIF were found by computer search.
 
 ### For every tree without exception: nearly graceful
 
@@ -198,7 +202,7 @@ Busy nodes are placed in groups. Line up all the children of a group and cut the
 
 ![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
 
-**And for some very large trees: exactly.** Take a huge tree without very busy nodes, in which a small share of the nodes have two leaves. Hang extra leaves on any two nodes, as few as 1% of the tree, or 0.001% if the tree is large enough. The new tree is graceful, with no error at all. **Proved** ([argument](notes/proofs/two_stars_B_31dec.md)); how large is not worked out.
+**And for some very large trees: exactly.** Take a huge tree without very busy nodes, in which a small share of the nodes have two leaves. Hang extra leaves on any two nodes, as few as 1% of the tree, or 0.001% if the tree is large enough. The new tree is graceful, with no error at all. **Proved** ([argument](notes/proofs/two_stars_B_31dec.md)); how large is not worked out. This one has also been checked by [Lean](lean/STATEMENTS.md#large-trees-with-two-leafy-nodes-are-graceful), a program that checks a proof line by line. It checked both the theorem and the step about hanging extra leaves.
 The two leafy nodes get the two end numbers. In the picture a leaf of node 0 has a length equal to its number, and a leaf of node 14 has 14 minus its number, so together they can use up almost anything left over. Node 9 takes the leaves 2 and 7: since 2 + 7 = 9, their lengths are 7 and 2.
 
 ![a tree of 15 nodes numbered gracefully, with leaves on 0, on 14 and on 9](figures/exact.png)
@@ -227,10 +231,10 @@ Letting the label also name familiar pieces (a stem, a path, a star, a caterpill
 
 ## 12. What is left
 
-- Forks with **short** branches. This is the big one.
-- Long stretches leading into a fork, and forks that are neither balanced nor have one heavy side.
-- Nodes with many edges.
-- Making the two lists of picture 7 meet: pieces small enough that every tree must contain one, and still removable.
+- Trees with few leaves, which look like long paths.
+- Trees with [busy nodes](GLOSSARY.md#busy-node).
+- All the trees too small for the large-tree results.
+- One proof for all trees.
 
 ---
 
