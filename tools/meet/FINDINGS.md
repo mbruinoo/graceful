@@ -727,3 +727,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 717 | 31 Dec (UTC) | Reader B on the two front theorems ([`no_stars_front_B_31dec.md`](../../notes/proofs/no_stars_front_B_31dec.md), 25cf760): **both hold**, referee's repairs built in; no computation load-bearing; check rerun by deputy (exit 0). **No status set; the helm's.** | deputy |
 | 718 | 31 Dec (UTC) | Both front theorems entered as **Proved** (the helm, README 49). Running: the writer on the finish, Lean on two stars. | deputy |
 | 719 | 31 Dec (UTC) | Lean, two stars, stage 1 ([`lean/TwoStars`](../../lean/TwoStars/PLAN.md), 63b01d56): theorem **stated, not proved**; the finish, strip counts and section 7 checked; facts of the random start still assumed. Deputy built it: completed, no sorry, standard axioms. | deputy |
+| 720 | 31 Dec (UTC) | Lean two stars [stage 2](../../notes/briefs/2026-12-31_lean_two_stars_2.md) launched on the helm's order, same session. | deputy |
