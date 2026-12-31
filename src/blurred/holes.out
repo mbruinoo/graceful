@@ -1,0 +1,29 @@
+6+6 numbers, 0 number holes, 1 place holes: 100 patterns, rules allow some ends in 29, filled for some ends 9; end pairs allowed 54, filled 54, not decided 0; excluded by slack<0: 46 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 1:36/36 9:18/18 
+8+8 numbers, 0 number holes, 1 place holes: 100 patterns, rules allow some ends in 25, filled for some ends 6; end pairs allowed 48, filled 48, not decided 0; excluded by slack<0: 60 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 1:36/36 9:12/12 
+8+8 numbers, 1 number holes, 1 place holes: 200 patterns, rules allow some ends in 117, filled for some ends 83; end pairs allowed 234, filled 215, not decided 0; excluded by slack<0: 50 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:23/23 1:135/135 2:18/21 3:3/9 4:7/7 5:8/8 6:3/3 7:0/7 8:2/5 9:16/16 
+8+8 numbers, 1 number holes, 2 place holes: 300 patterns, rules allow some ends in 65, filled for some ends 15; end pairs allowed 42, filled 42, not decided 0; excluded by slack<0: 95 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:2/2 1:24/24 2:6/6 3:2/2 4:2/2 5:2/2 8:1/1 9:3/3 
+8+8 numbers, 2 number holes, 2 place holes: 200 patterns, rules allow some ends in 96, filled for some ends 51; end pairs allowed 223, filled 184, not decided 0; excluded by slack<0: 113 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:27/28 1:93/97 2:32/33 3:14/22 4:4/19 5:4/6 6:2/4 7:1/6 8:3/4 9:4/4 
+  no: low/high holes L5 H3 place holes 8 9 ends 2,6 S=34
+  no: low/high holes L2 H2 place holes 0 3 ends 1,1 S=78
+  no: low/high holes L4 H5 place holes 9 10 ends 6,2 S=42
+  no: low/high holes L5 H6 place holes 11 13 ends 7,2 S=45
+8+8 numbers, 2 number holes, 3 place holes: 300 patterns, rules allow some ends in 64, filled for some ends 16; end pairs allowed 69, filled 60, not decided 0; excluded by slack<0: 136 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:17/17 1:28/28 2:9/10 3:3/8 5:0/1 6:1/2 8:0/1 9:2/2 
+  no: low/high holes L4 H5 place holes 4 9 15 ends 1,1 S=34
+11+11 numbers, 1 number holes, 2 place holes: 300 patterns, rules allow some ends in 60, filled for some ends 6; end pairs allowed 24, filled 23, not decided 0; excluded by slack<0: 135 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 1:19/19 2:2/2 6:1/1 8:0/1 9:1/1 
+11+11 numbers, 2 number holes, 3 place holes: 300 patterns, rules allow some ends in 61, filled for some ends 15; end pairs allowed 101, filled 98, not decided 0; excluded by slack<0: 216 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:18/18 1:61/61 2:3/4 3:2/4 4:4/4 5:4/4 6:3/3 8:1/1 9:2/2 
+11+11 numbers, 3 number holes, 4 place holes: 300 patterns, rules allow some ends in 50, filled for some ends 10; end pairs allowed 25, filled 22, not decided 0; excluded by slack<0: 93 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:1/1 1:17/17 2:0/1 3:2/3 4:1/2 8:1/1 
+14+14 numbers, 2 number holes, 3 place holes: 150 patterns, rules allow some ends in 28, filled for some ends 3; end pairs allowed 33, filled 23, not decided 0; excluded by slack<0: 130 (filled all the same: 0)
+   slack>=0 everywhere; by tenth of levels with slack 0: 0:19/28 1:2/2 2:2/2 7:0/1 
+  no: low/high holes L10 H11 place holes 18 21 27 ends 1,9 S=68
+  no: low/high holes L10 H11 place holes 18 21 27 ends 2,8 S=96
+  no: low/high holes L10 H11 place holes 18 21 27 ends 3,7 S=116
+  no: low/high holes L10 H11 place holes 18 21 27 ends 4,6 S=128

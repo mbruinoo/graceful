@@ -1771,3 +1771,9 @@ A node with exactly two leaves and one further edge. In the picture: red, 8 fork
 While a tree is being numbered: an edge from a node that already has its number to a node that has none yet. In the picture: when only the blue nodes are numbered, the edge from 4 to 51 is open.
 
 ![a graceful tree of 60 nodes built from a path outwards, and its linear diagram](figures/scales.png)
+
+## Slack
+
+A path is to fill a block of numbers and lengths that has a few holes. Count every number from its own end of the line, and list the edges by the sum of their two numbers, smallest first. The slack after k edges is the sum of these k sums, minus the cheapest way to supply k edge ends on each side. If it is ever negative, no path can do it. In the picture, left: number 5 (open ring) and the sum 7 are missing, and the slack is never below 0.
+
+![a path on a block with two holes, its slack, and a graceful tree of 35 nodes built from three paths](figures/pathlike.png)
