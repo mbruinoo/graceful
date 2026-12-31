@@ -1,5 +1,5 @@
 // Builds a graceful labelling of a tree with two big stars u,v, many "cherries" (nodes with two spare leaves) and an
-// arbitrary low-degree rest, by the method of EXACT.md.  Usage: exact kind n starFraction cherryFraction slack w seed
+// arbitrary low-degree rest, by the method of TWO_STARS.md.  Usage: exact kind n starFraction cherryFraction slack w seed
 // kind: rec (random recursive), path2 (long random walk-like tree), deg5 (random, degree<=5), bin (heap binary)
 #include <bits/stdc++.h>
 using namespace std; typedef long long ll;

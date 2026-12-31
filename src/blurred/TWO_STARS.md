@@ -206,3 +206,18 @@ So degree and distance from the end can never be unrelated: placing nodes evenly
 4. *Degrees at most n^(1/5):* used for the noise and for the number of pieces. The recipe for [every tree with error n^ε](SMALL_POWER.md) handles all degrees, but its choices would have to be made random inside small windows.
 
 With A and B, almost every tree would follow from the method (random trees have a constant share of cherries and of nodes of degree 6, and small degrees).
+
+## 9. A lead tested: finish directly from the small-error numbering
+
+The lead (from the acting helm, by way of the deputy, 31 Dec): rerun the [reserve scan](../../notes/reserve_scan_27dec.md) from the numbering of the [√n theorem](EVERY_TREE.md) instead of a crude core. **As it stands, Fails: no reserve of leaves can finish from that numbering, whatever the finisher**, in all 126 trees tried ([`reserve_core.py`](reserve_core.py), [output](reserve_core.out)). The full rerun was therefore not made.
+
+A finish keeps the lengths of the core, so these must all be different. In random trees the small-error numbering repeats many lengths, and often two *inner* edges share one; a leaf reserve takes away neither.
+
+| nodes (trees) | edges that repeat a length | inner edges among the repeats, at least | leaves |
+|---|---|---|---|
+| 60 (20) | 0.33 n | 0.15 n | 0.38 n |
+| 1,000 (20) | 0.42 n | 0.19 n | 0.37 n |
+| 100,000 (3) | 0.76 n | 0.42 n | 0.37 n |
+
+Expected beforehand: about a third repeated, most of it between inner edges. The share grows instead, because whole pieces lie on a few lengths each. Small error counts edges up to a length; it does not make lengths different.
+What does carry over is the *plan* (each edge opposite its mirror place, which is the strip of §2) with the nodes drawn at random inside it: that core has different lengths, and §§3–6 finish it when there are two stars and many cherries. The 1.77√n numbering has no program and was not measured.
