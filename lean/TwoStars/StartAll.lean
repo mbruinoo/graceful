@@ -234,4 +234,208 @@ theorem ev_cherry (S : Setup B G0 P) {a : ℤ} (a0 : 0 < a) (aM : a < B.M) :
     have : P^16 ≤ P^16 * (τ⁻¹)^2 := le_mul_of_one_le_right (pow_nonneg Pp.le _) τ1
     linarith
 
+/-! ### the corner -/
+
+omit R in
+theorem corner_mean_le (O : B.Ok) (w2 : 2 ≤ B.w) (MH : (B.H:ℝ) ≤ n) :
+    ex (indep B.prob) B.H (corner B) ≤ B.w + n / B.w := by
+  refine (corner_mean B O).trans ?_
+  have even := O.even
+  have w0 : (0:ℝ) < B.w := by exact_mod_cast (show 0 < B.w by omega)
+  have each : ∀ i : Fin B.H, B.cy ((i:ℤ)+1) ≤ (if (i:ℕ) < B.w.toNat then 1 else 0) + 1 / (B.w:ℝ) := by
+    intro i
+    have iH := i.2
+    unfold Start.H at iH
+    have yM : 0 < B.M - ((i:ℤ)+1) := by omega
+    have c := Start.cy_range O yM
+    have inv : (0:ℝ) ≤ 1 / (B.w:ℝ) := by positivity
+    by_cases q : (i:ℕ) < B.w.toNat
+    · rw [if_pos q]; linarith
+    rw [if_neg q, zero_add]
+    have qi : B.w ≤ (i:ℤ) := by omega
+    have l0 : 0 < B.M - ((i:ℤ)+1) := yM
+    have zw := O.room.zw
+    have far : B.z < B.M - (B.M - ((i:ℤ)+1)) := by omega
+    obtain ⟨k, e, lo, _⟩ := b_count O.room l0 far
+    have m : min (B.M - (B.M - ((i:ℤ)+1))) B.w = B.w := min_eq_right (by omega)
+    rw [m] at lo
+    unfold Start.cy
+    rw [e, sub_le_comm, le_div_iff₀ w0, sub_mul, one_mul, div_mul_cancel₀ _ w0.ne']
+    have : ((B.w - 1 : ℤ) : ℝ) ≤ (k:ℤ) := by exact_mod_cast lo
+    push_cast at this ⊢
+    linarith
+  refine (sum_le_sum fun i _ => each i).trans ?_
+  rw [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  refine add_le_add ?_ ?_
+  · rw [sum_boole]
+    have : (univ.filter fun i : Fin B.H => (i:ℕ) < B.w.toNat).card ≤ B.w.toNat := by
+      have h := card_le_card_of_injOn (s := univ.filter fun i : Fin B.H => (i:ℕ) < B.w.toNat)
+        (t := range B.w.toNat) (fun i : Fin B.H => (i:ℕ))
+        (fun i hi => mem_range.2 (mem_filter.1 hi).2) (fun a _ b _ e => Fin.ext e)
+      rwa [card_range] at h
+    have h2 : ((B.w.toNat : ℕ) : ℝ) = (B.w:ℝ) := by
+      have : ((B.w.toNat : ℕ) : ℤ) = B.w := Int.toNat_of_nonneg (by omega)
+      exact_mod_cast this
+    exact (Nat.cast_le.2 this).trans h2.le
+  · rw [mul_one_div]
+    exact div_le_div_of_nonneg_right MH w0.le
+
+theorem ev_corner (S : Setup B G0 P) (MH : (B.H:ℝ) ≤ n) (H0 : 0 < B.H) :
+    Whp B (2 * Real.exp (-(s^4))) (fun ω => corner B ω ≤ 3 * B.w) := by
+  have Pp := R.Pp
+  have np := R.np
+  have s0 := R.s0
+  have w0 : (0:ℝ) < B.w := lt_of_lt_of_le (div_pos np Pp) R.wn
+  have mean := corner_mean_le (n := n) S.ok (by have := S.w8; omega) MH
+  have nw : n / (B.w:ℝ) ≤ B.w := by
+    have h1 : n / (B.w:ℝ) ≤ P := by
+      rw [div_le_iff₀ w0]
+      have := (div_le_iff₀ Pp).1 R.wn
+      linarith
+    refine h1.trans (le_trans ?_ R.wn)
+    rw [le_div_iff₀ Pp, R.ns]
+    have h2 : P^2 ≤ s := le_trans (pow_le_pow_right₀ R.P1 (by norm_num)) R.Ps
+    have h3 : s ≤ s^8 := by
+      calc s = s^1 := (pow_one s).symm
+        _ ≤ s^8 := pow_le_pow_right₀ R.s1 (by norm_num)
+    linarith [show P^2 = P * P by ring]
+  have dev := corner_dev B S.ok (B.w:ℝ) w0.le H0
+  have big : s^4 ≤ (B.w:ℝ)^2 / (2 * B.H) := by
+    have H0' : (0:ℝ) < B.H := by exact_mod_cast H0
+    refine R.big (K := 2) (by norm_num) (by nlinarith) ?_
+    have wn := (div_le_iff₀ Pp).1 R.wn
+    have h1 : n^2 ≤ (B.w:ℝ)^2 * P^2 := by
+      have := pow_le_pow_left₀ np.le wn 2
+      linarith [show ((B.w:ℝ) * P)^2 = (B.w:ℝ)^2 * P^2 by ring]
+    have h2 : n ≤ (B.w:ℝ)^2 / (2 * B.H) * (2 * P^2) := by
+      rw [show (B.w:ℝ)^2 / (2 * B.H) * (2 * P^2) = (B.w:ℝ)^2 * P^2 / B.H by field_simp, le_div_iff₀ H0']
+      have := mul_le_mul_of_nonneg_left MH np.le
+      nlinarith
+    refine h2.trans (mul_le_mul_of_nonneg_left ?_ (div_nonneg (sq_nonneg _) (by positivity)))
+    have P2 : P^2 ≤ P^16 := pow_le_pow_right₀ R.P1 (by norm_num)
+    have τ1 : 1 ≤ (τ⁻¹)^2 := one_le_pow₀ ((one_le_inv₀ R.τ0).2 R.τ1)
+    have : P^16 ≤ P^16 * (τ⁻¹)^2 := le_mul_of_one_le_right (pow_nonneg Pp.le _) τ1
+    linarith
+  refine ⟨fun ω => (B.w:ℝ) ≤ |corner B ω - ex (indep B.prob) B.H (corner B)|, fun _ => Real.decidableLE _ _,
+    dev.trans (exp_le_of big), fun ω h => ?_⟩
+  have := (abs_lt.1 (not_le.1 h)).2
+  linarith
+
+/-- some fold pair puts a leaf in the corner -/
+theorem ev_some (S : Setup B G0 P) (zH : B.z.toNat ≤ B.H) (zw : (B.z:ℤ) < B.w) (out : B.out.card ≤ 1) :
+    Whp B (2 * Real.exp (-(s^4))) (fun ω => ∃ j : Fin B.H, ω j = 1 ∨ ω j = 2) := by
+  have Pp := R.Pp
+  have np := R.np
+  have s0 := R.s0
+  have O := S.ok
+  have L := indep_law B.prob B.H (fun j hj a => Start.prob_nn O j hj a) (fun j _ => Start.prob_one (B := B) j)
+  have ξ0 := O.ξ0
+  have ξ1 := O.ξ1
+  -- the pairs which surely use the corner if they use anything
+  set J : Finset (Fin B.H) := univ.filter fun j => (j:ℕ) < B.z.toNat ∧ ((j:ℕ):ℤ)+1 ∉ B.out with hJ
+  have cJ : B.z.toNat - 1 ≤ J.card := by
+    set A : Finset (Fin B.H) := univ.filter fun j => (j:ℕ) < B.z.toNat with hA
+    have cA : A.card = B.z.toNat := by
+      have : A = (univ : Finset (Fin B.z.toNat)).image (Fin.castLE zH) := by
+        ext j
+        rw [hA, mem_filter, mem_image]
+        constructor
+        · rintro ⟨_, h⟩
+          exact ⟨⟨j, h⟩, mem_univ _, Fin.ext rfl⟩
+        · rintro ⟨a, _, rfl⟩
+          exact ⟨mem_univ _, a.2⟩
+      rw [this, card_image_of_injective _ (Fin.castLE_injective zH), card_univ, Fintype.card_fin]
+    have bad : (A.filter fun j : Fin B.H => ¬ ((j:ℕ):ℤ)+1 ∉ B.out).card ≤ 1 := by
+      refine le_trans (card_le_card_of_injOn (fun j : Fin B.H => ((j:ℕ):ℤ)+1) (t := B.out)
+        (fun j hj => not_not.1 (mem_filter.1 hj).2) fun a _ b _ e => ?_) out
+      exact Fin.ext (by simpa using e)
+    have split := card_filter_add_card_filter_not (s := A) (fun j : Fin B.H => ((j:ℕ):ℤ)+1 ∉ B.out)
+    have : A.filter (fun j : Fin B.H => ((j:ℕ):ℤ)+1 ∉ B.out) = J := by
+      rw [hA, hJ, filter_filter]
+    rw [this, cA] at split
+    omega
+  set g : ℕ → Fin 4 → ℝ := fun j a => if ∃ i ∈ J, (i:ℕ) = j then (if a = 1 ∨ a = 2 then 0 else 1) else 1 with hg
+  have le : ∀ ω : B.Ω, (if ¬ ∃ j : Fin B.H, ω j = 1 ∨ ω j = 2 then (1:ℝ) else 0) ≤ ∏ j : Fin B.H, g j (ω j) := by
+    intro ω
+    by_cases c : ∃ j : Fin B.H, ω j = 1 ∨ ω j = 2
+    · rw [if_neg (not_not.2 c)]
+      refine prod_nonneg fun j _ => ?_
+      simp only [hg]; split_ifs <;> norm_num
+    · rw [if_pos c, prod_eq_one]
+      intro j _
+      simp only [hg]
+      split_ifs with _ h
+      · exact absurd ⟨j, h⟩ c
+      · rfl
+      · rfl
+  have val : ex (indep B.prob) B.H (fun ω => ∏ j : Fin B.H, g j (ω j)) = (1 - B.ξ)^J.card := by
+    rw [ex_prod B.prob B.H g]
+    have each : ∀ j : Fin B.H, ∑ a, B.prob j a * g j a = if j ∈ J then 1 - B.ξ else 1 := by
+      intro j
+      have mem : (∃ i ∈ J, (i:ℕ) = (j:ℕ)) ↔ j ∈ J :=
+        ⟨fun ⟨i, hi, e⟩ => Fin.ext e ▸ hi, fun h => ⟨j, h, rfl⟩⟩
+      by_cases c : j ∈ J
+      swap
+      · simp only [hg, mem, if_neg c, mul_one]
+        exact Start.prob_one (B := B) j
+      simp only [hg, mem, if_pos c]
+      obtain ⟨_, jz, jo⟩ := mem_filter.1 c
+      have even := O.even
+      have zz : ((j:ℕ):ℤ) + 1 ≤ B.z := by omega
+      have wM := O.room.wM
+      have y0 : 0 < B.M - (((j:ℕ):ℤ)+1) := by omega
+      have cy1 : B.cy (((j:ℕ):ℤ)+1) = 1 := by
+        unfold Start.cy
+        have : b B.M B.w B.z (B.M - (((j:ℕ):ℤ)+1)) = 0 := b_zero (by omega) y0
+        rw [this, sub_zero]
+      rw [Fin.sum_univ_four]
+      unfold Start.prob
+      simp only [if_neg jo, cy1]
+      norm_num [Fin.ext_iff]
+    rw [prod_congr rfl fun j _ => each j, prod_ite_mem, univ_inter, prod_const]
+  have zpos : (0:ℝ) < B.z := lt_of_lt_of_le (div_pos np Pp) R.zn
+  have bound : (1 - B.ξ)^J.card ≤ 2 * Real.exp (-(s^4)) := by
+    have h1 : 1 - B.ξ ≤ Real.exp (-B.ξ) := by
+      have := Real.add_one_le_exp (-B.ξ); linarith
+    have h2 : (1 - B.ξ)^J.card ≤ Real.exp (-(B.ξ * J.card)) := by
+      refine (pow_le_pow_left₀ (by linarith) h1 _).trans (le_of_eq ?_)
+      rw [← Real.exp_nat_mul]; congr 1; ring
+    have zc : (B.z:ℝ) / 2 ≤ J.card := by
+      have z2 : 2 ≤ B.z := by
+        have h : (2:ℝ) ≤ B.z := by
+          refine le_trans ?_ R.zn
+          rw [le_div_iff₀ Pp, R.ns]
+          have h2 : P ≤ s := le_trans (by
+            calc P = P^1 := (pow_one P).symm
+              _ ≤ P^16 := pow_le_pow_right₀ R.P1 (by norm_num)) R.Ps
+          have h3 : s^2 ≤ s^8 := pow_le_pow_right₀ R.s1 (by norm_num)
+          have : 2 * s ≤ s^2 := by
+            rw [sq]; exact mul_le_mul_of_nonneg_right (le_trans (by norm_num) s0) R.sp.le
+          linarith
+        exact_mod_cast h
+      have : B.z ≤ 2 * (J.card : ℤ) := by omega
+      have : (B.z:ℝ) ≤ 2 * ((J.card : ℤ) : ℝ) := by exact_mod_cast this
+      push_cast at this
+      linarith
+    have big : s^4 ≤ B.ξ * J.card := by
+      refine R.big (K := 2) (by norm_num) (by nlinarith) ?_
+      have ξP : 1 ≤ B.ξ * P := (div_le_iff₀ Pp).1 R.ξP
+      have zn := (div_le_iff₀ Pp).1 R.zn
+      have h3 : n ≤ B.ξ * J.card * (2 * P^2) := by
+        have : n ≤ (B.z:ℝ) * P * (B.ξ * P) :=
+          zn.trans (le_mul_of_one_le_right (mul_pos zpos Pp).le ξP)
+        have h4 := mul_le_mul_of_nonneg_right zc (show 0 ≤ 2 * B.ξ * P^2 from
+          mul_nonneg (mul_nonneg (by norm_num) ξ0) (sq_nonneg _))
+        nlinarith
+      refine h3.trans (mul_le_mul_of_nonneg_left ?_ (mul_nonneg ξ0 (Nat.cast_nonneg _)))
+      have P2 : P^2 ≤ P^16 := pow_le_pow_right₀ R.P1 (by norm_num)
+      have τ1 : 1 ≤ (τ⁻¹)^2 := one_le_pow₀ ((one_le_inv₀ R.τ0).2 R.τ1)
+      have : P^16 ≤ P^16 * (τ⁻¹)^2 := le_mul_of_one_le_right (pow_nonneg Pp.le _) τ1
+      linarith
+    refine h2.trans (le_trans (Real.exp_le_exp.2 (show -(B.ξ * J.card) ≤ -(s^4) by linarith)) ?_)
+    have := Real.exp_pos (-(s^4))
+    linarith
+  refine ⟨fun ω => ¬ ∃ j : Fin B.H, ω j = 1 ∨ ω j = 2, inferInstance, ?_, fun ω h => not_not.1 h⟩
+  exact (ex_le L le).trans (val.le.trans bound)
+
 end TwoStars
