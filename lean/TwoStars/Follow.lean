@@ -578,7 +578,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
   -- the mean change of each factor
   have crude : ∀ f, fine S Q f → |ex (S.env.Q C) C.size (dv S C f Kc)| ≤ γ := by
     intro f F
-    have bd := ex_abs_le T (f := dv S C f Kc)
+    have bd := ex_abs_le T.pos (f := dv S C f Kc)
       (g := fun u => (1+Q) * ((if Uses C u f.1 then 1 else 0) + 2 * τ S C)) fun u => dv_abs G.step Q1 f F kρ u
     refine bd.trans ?_
     rw [ex_mul_left, ex_add, ex_const (isLaw C T.pos _)]
@@ -608,7 +608,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
       have tf : t = false := F.1 rfl
       subst tf
       have nf : x ∉ S.avN := k
-      have := (ex_abs_le T (f := dv S C ((false, x), true) Kc)
+      have := (ex_abs_le T.pos (f := dv S C ((false, x), true) Kc)
         (g := fun u => if Uses C u (false, x) then 1 else 0) fun u => V_gone G.step x nf u)
       have z := pu_gone G x nf
       unfold pu Env.Pr at z
@@ -668,7 +668,7 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
     have second : |ex (S.env.Q C) C.size R| ≤ big Q * (56 * (1+Q)^2 * ω2 S C P) := by
       have Rb : ∀ u, |R u| ≤ (∑ f ∈ Φ.F j, ∑ g ∈ (Φ.F j).erase f, |dv S C f Kc u| * |dv S C g Kc u|) * big Q :=
         fun u => tst_term G.step Q1 (Φ.F j) c8 (O.fine j hj) kρ u
-      refine (ex_abs_le T Rb).trans ?_
+      refine (ex_abs_le T.pos Rb).trans ?_
       have : (fun u => (∑ f ∈ Φ.F j, ∑ g ∈ (Φ.F j).erase f, |dv S C f Kc u| * |dv S C g Kc u|) * big Q)
           = fun u => big Q * ∑ f ∈ Φ.F j, ∑ g ∈ (Φ.F j).erase f, |dv S C f Kc u| * |dv S C g Kc u| := by
         funext u; ring
@@ -733,18 +733,18 @@ theorem tst_free (G : Good5 S C e P r Xc) (Q1 : 1 ≤ Q) (Φ : Tst) (O : Φ.Ok S
 noncomputable def cond (S : State) (C : Piece) [Nonempty (Env.Num S.env)] (f : (Fin C.size → Num S.env) → ℝ) : ℝ :=
   ex (S.env.Q C) C.size (fun u => if Good6 C u then f u else 0) / S.env.Pr C (fun u => Good6 C u)
 
-theorem cond_near (T : S.env.Time C e P r) (f : (Fin C.size → Num S.env) → ℝ) (D : ℝ)
+theorem cond_near (T : S.env.Pos) (f : (Fin C.size → Num S.env) → ℝ) (D : ℝ)
     (hf : ∀ u, |f u| ≤ D) (p : ℝ) (hp : S.env.Pr C (fun u => ¬ Good6 C u) ≤ p) (p2 : p ≤ 1/2) :
     |cond S C f - ex (S.env.Q C) C.size f| ≤ 4 * p * D := by
   set q := S.env.Pr C (fun u => ¬ Good6 C u) with hq
-  have q0 : 0 ≤ q := ex_nonneg (isLaw C T.pos _) fun _ => by split <;> norm_num
+  have q0 : 0 ≤ q := ex_nonneg (isLaw C T _) fun _ => by split <;> norm_num
   have D0 : 0 ≤ D := le_trans (abs_nonneg _) (hf fun _ => Classical.arbitrary _)
   have G1 : S.env.Pr C (fun u => Good6 C u) = 1 - q := by
     have : S.env.Pr C (fun u => Good6 C u) + q = 1 := by
       rw [hq]
       unfold Env.Pr
       rw [← ex_add]
-      conv_rhs => rw [← ex_const (isLaw C T.pos C.size) (1:ℝ)]
+      conv_rhs => rw [← ex_const (isLaw C T C.size) (1:ℝ)]
       congr 1
       funext u
       by_cases g : Good6 C u <;> simp [g]
@@ -769,7 +769,7 @@ theorem cond_near (T : S.env.Time C e P r) (f : (Fin C.size → Num S.env) → �
     exact this
   have Eb : |E| ≤ D := by
     have := ex_abs_le T (f := f) (g := fun _ => D) hf
-    rwa [ex_const (isLaw C T.pos _)] at this
+    rwa [ex_const (isLaw C T _)] at this
   have d : 0 < 1 - q := by linarith
   unfold cond
   rw [split, G1]
