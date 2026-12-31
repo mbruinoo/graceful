@@ -196,6 +196,8 @@ These test the mechanism, not Theorem 1's bound, which says nothing at such size
 
 One run each with random offsets; another run of the first, third and fifth row gave 9, 22, 38.
 
+> **Added 31 Dec:** in section 4 the boxes at U must start at time |U|−1, or a star has no step ([referee C](../../tools/meet/referee/half_C.md)). The clean page is [reader B's](../../notes/proofs/below_half_B_31dec.md).
+
 ## 11. For the referee, and what is left
 
 *Where to push:* (6), the one place where the powers are tight (−27 against −28); (7), the claim that g is the same function for low and high hubs; (4)(iii), rest-boxes near the end; Lemma 3 with the slot cells, which depend on the hub's planned number; the order of constants.

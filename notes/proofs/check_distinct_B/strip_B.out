@@ -1,0 +1,5 @@
+1. 253 of 1200 trees: closing H adds 598 hubs with fewer than k* pieces; fewest pieces at one of them: 0
+2. 400 dealings: strips too long 0, pi not one-to-one 0; most linked pairs for y >= Z_H or y at a hub without a strip: 1; control, y at a hub with a strip: 492
+3. Theorem 1, largest exponent -1/9
+   Theorem 2, c = 1/91: all strict, least slack 0.020c
+   supremum of c: 1/90 at (h,m,w,k*,thin)/c = [np.float64(3.0), np.float64(5.0), np.float64(1.0), np.float64(48.0), np.float64(6.0)]

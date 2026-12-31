@@ -1,0 +1,8 @@
+0.1 80 n 1361 steps 321 largest |dD|/Z 1.0 no plan: rest -0.747 rho -0
+0.1 160 n 2721 steps 641 largest |dD|/Z 1.0 plan, err 26, lawgap 1.6e-08, err/sqrt n 0.50
+0.1 320 n 5441 steps 1281 largest |dD|/Z 0.062 plan, err 49, lawgap 4.2e-08, err/sqrt n 0.66
+0.1 480 n 8161 steps 1921 largest |dD|/Z 0.03 plan, err 75, lawgap 4.4e-08, err/sqrt n 0.83
+0.2 80 n 1361 steps 321 largest |dD|/Z 0.703 no plan: rest -0.389 rho -0
+0.2 160 n 2721 steps 641 largest |dD|/Z 0.179 plan, err 39, lawgap 6.7e-10, err/sqrt n 0.75
+0.2 320 n 5441 steps 1281 largest |dD|/Z 0.044 plan, err 64, lawgap 4.9e-09, err/sqrt n 0.87
+0.2 480 n 8161 steps 1921 largest |dD|/Z 0.023 plan, err 75, lawgap 3.3e-08, err/sqrt n 0.83

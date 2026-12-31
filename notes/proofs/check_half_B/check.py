@@ -279,3 +279,31 @@ for N, kind, th in {'E1': small, 'E2': big, 'E3': big, 'all': small+big}.get(PAR
 if PART in ('all', 'E1'):
     r = build(150, 'mixed', .1, .08, evenorder=False, seed=1); print("E  control, no even order and no signs:", r.get('bad') or f"l/c {r['lrange']}, |D| {r['D']:.1f}, error {r['err']}")
     r = build(150, 'mixed', .1, .08, pair=False, seed=1); print(f"E  control, both halves of a box at one hub: slot law - tag law {r['law']:.1f} contacts (must not be 0)")
+
+# ---------------------------------------------------------------- F. Theorem 2 with no step after U (a star, and the like)
+if PART in ('all', 'AD'):
+    rng = np.random.default_rng(7); starerr = lawF = 0; worst = 0.
+    for case in range(206):
+        star = case < 6; k = 1 if star else int(rng.integers(1, 6))
+        br = [0]*(1, 2, 3, 10, 100, 2500)[case] if star else list(rng.integers(0, len(TYPES), int(rng.integers(1, 400))))
+        c = len(br); m = np.mean([TYPES[b][1] for b in br]); nu = np.mean([TYPES[b][2] for b in br]); n = k+int(round(c*m))
+        g = np.ones(k); z, gr = maximum(g, np.array([k-1]), np.array([k]), np.array([c*m])); T = np.concatenate([[0], np.cumsum(z)])
+        ka = c/z[-1]; d = np.r_[-np.ones(k-1), -1/(1-ka*nu)]; p, q = (z-d)/2, (z+d)/2
+        assert abs(T[-1]-n) < 1e-7*n and min(p.min(), q.min()) > -1e-7*n
+        s = k-1.; Pn = p.sum(); Qn = q.sum()                       # hub planned at time and number k-1
+        for K in np.linspace(0, n, 101):                          # slots: s..s+Q(n) at rate ka (high), s+Q(n)..n (low)
+            sl = ka*(np.clip(K-s, 0, Qn)+np.clip(K-(n-Pn+s), 0, Pn-s)); lawF = max(lawF, abs(sl-ka*max(0, K-s)))
+        cut = np.sort(s+(n-s)*(np.arange(c)+rng.random())/c); high = (np.arange(c)+rng.random())*q[-1]/z[-1] % 1 < q[-1]/z[-1]-1e-9
+        num = list(range(k)); par = list(range(-1, k-1)); lo, hi = k, 0; rng.shuffle(br)
+        for b, up in zip(br, high):
+            o = len(num); side = []
+            for pp in TYPES[b][0]:
+                side.append(bool(up) if pp < 0 else not side[pp])
+                if side[-1]: hi += 1; num.append(n-hi)
+                else: num.append(lo); lo += 1
+                par.append(int(rng.integers(k)) if pp < 0 else o+pp)
+        assert sorted(num) == list(range(n)); e = err(par, num)
+        if star: starerr = max(starerr, e)
+        else: worst = max(worst, e/n**.5)
+    assert starerr == 0 and lawF < 1e-6
+    print(f"F  no step after U: 6 stars to 2,501 nodes, error {starerr}; 200 random trees, laws agree to {lawF:.0e}, largest error {worst:.2f} sqrt n")

@@ -1,0 +1,14 @@
+3 {'err': 0, 'law': 2.2e-16, 'neg': 0, 'sumz': 0, 'deg': 1, 'runs': 4, 'trees': 1}
+4 {'err': 1, 'law': 3.8e-13, 'neg': -5.7e-13, 'sumz': 9.1e-13, 'deg': 3, 'runs': 8, 'trees': 2}
+5 {'err': 1, 'law': 3.4e-12, 'neg': -2.7e-12, 'sumz': 5.4e-12, 'deg': 4, 'runs': 12, 'trees': 3}
+6 {'err': 1, 'law': 2.9e-10, 'neg': -1.2e-10, 'sumz': 4.7e-10, 'deg': 4, 'runs': 24, 'trees': 6}
+7 {'err': 2, 'law': 1.9e-10, 'neg': -2.3e-11, 'sumz': 2.8e-10, 'deg': 5, 'runs': 44, 'trees': 11}
+8 {'err': 2, 'law': 1.6e-10, 'neg': -1.6e-10, 'sumz': 2.2e-10, 'deg': 8, 'runs': 92, 'trees': 23}
+9 {'err': 3, 'law': 1.1e-09, 'neg': -2.3e-09, 'sumz': 8.5e-10, 'deg': 15, 'runs': 188, 'trees': 47}
+10 {'err': 3, 'law': 3e-09, 'neg': -3.4e-09, 'sumz': 9.1e-10, 'deg': 30, 'runs': 424, 'trees': 106}
+11 {'err': 4, 'law': 2.6e-09, 'neg': -3e-09, 'sumz': 9.9e-10, 'deg': 48, 'runs': 940, 'trees': 235}
+12 {'err': 5, 'law': 3.6e-09, 'neg': -4e-09, 'sumz': 9.5e-10, 'deg': 46, 'runs': 2204, 'trees': 551}
+13 {'err': 4, 'law': 3.8e-09, 'neg': -4.2e-09, 'sumz': 1.4e-09, 'deg': 68, 'runs': 5204, 'trees': 1301}
+14 {'err': 4, 'law': 4.7e-09, 'neg': -5.3e-09, 'sumz': 1.5e-09, 'deg': 105, 'runs': 12636, 'trees': 3159}
+15 {'err': 5, 'law': 6.5e-09, 'neg': -7.1e-09, 'sumz': 1.7e-09, 'deg': 86, 'runs': 30964, 'trees': 7741}
+16 {'err': 5, 'law': 5.7e-09, 'neg': -6.2e-09, 'sumz': 1.8e-09, 'deg': 129, 'runs': 77280, 'trees': 19320}
