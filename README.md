@@ -7276,3 +7276,26 @@ So **a smallest tree that is not A-cordial (or not k-gracious) has fewer than C�
 **Without the logarithm, for trees with large bunches (Proved; 31 Dec 2026).** Let T have i nodes that are not leaves. Add up, over the nodes with at least 500·ln k leaves, the smaller of their number of leaves and k/ln k. If this is at least 10⁶·(i + k), then T is A-cordial, for every abelian group A with k elements. So for this class a constant times k nodes is enough, with no limit on any degree. It covers trees only from k = 16,626,527 on, and only sums.
 The inner nodes are numbered one at a time, with a cap on how often a number is used; the extra uses are given to well-chosen numbers. Proof: [`linear_B_31dec.md`](notes/proofs/linear_B_31dec.md) (reader B); first writer [`LINEAR.md`](src/alltrees/LINEAR.md); referee [`linear_A.md`](tools/meet/referee/linear_A.md). Open: trees whose leaves are spread thinly, or sit on a few nodes only.
 
+## 47. Nearly graceful, on the line: the k-th shortest edge has length about k
+
+Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each used once, and the lengths are the real lengths.
+
+**Theorem (Proved; 31 Dec 2026).** Let a tree have n nodes and at most Δ ≥ 3 edges at a node. It can be numbered by 0..n−1, one-to-one, so that for every k **the k-th shortest edge has length between k and k + w − 1**, with w ≤ (Δ−2)·log_{Δ−1} n + 1 (for Δ = 3: log₂ n + 1). In a graceful labelling the k-th shortest edge has length exactly k.
+
+![a tree of 20 nodes, its linear diagram, and its lengths in order](figures/exact_B_lengths.png)
+
+* **The numbering:** walk through the tree from a leaf, depth-first, smaller branches first. Colour the nodes in two colours so that every edge joins both. One colour gets 0, 1, 2, … in the order met, the other n−1, n−2, ….
+* **Why it works:** cut the walk after K nodes. The K − 1 edges among them are longer than n − 1 − K, every edge outside is not, and only the edges across the cut are in doubt. More generally w can be the largest number of edges between "met" and "not yet met", for any walk in which each new node hangs on an earlier one.
+* **Lobsters** and trees within a fixed number of steps of a path: the error does not grow with n (lobsters: at most Δ − 2). Paths and caterpillars: error 0, the α-labellings of Rosa 1967 (Classical).
+
+**Exact blocks (Proved; 31 Dec 2026).** With w ≥ 2 as above and any whole number C ≥ 56Δ²w, there is a numbering in which each of the blocks 1..C, C+1..2C, … of lengths holds **exactly C** edges, and the last, shorter block as many edges as it has lengths. For lobsters of bounded degree C is a constant. C = 1 is the conjecture. Method: a few trades of numbers near each boundary; by hand.
+
+**Constant blocks, nearly full (Proved; 31 Dec 2026).** For every Δ and ε there is a K, not depending on n, and a numbering in which every interval of lengths I holds |I| edges up to ε|I|/4 + K. The constants are enormous (about 10⁵⁸). Method: small pieces numbered from both ends of the line, reshuffled in smaller and smaller groups with the Lovász local lemma. [Proof](notes/proofs/blurred_B_31dec.md) (reader B); first writer [`CONSTANT.md`](src/blurred/CONSTANT.md); referee [`blurred_A.md`](tools/meet/referee/blurred_A.md).
+
+**Proof of the first two:** [`exact_blocks_B_31dec.md`](notes/proofs/exact_blocks_B_31dec.md) (reader B; `sh notes/proofs/check_exact_B/run.sh`, which runs the theorem at its own constants; no computation in the proof); first writer [`EXACT.md`](src/blurred/EXACT.md); referee [`exact_A.md`](tools/meet/referee/exact_A.md).
+
+**Related work.** Level-by-level numberings of this kind with gaps, so that all lengths differ and the numbers go beyond n: [Van Bussel 2002](https://doi.org/10.37236/1621), [Barrientos and Krop](https://arxiv.org/abs/1402.0196). Most lengths distinct: Rosa and Širáň 1995 (at least 5/7 of them, one colour low and one high); [Adamaszek, Allen, Grosu, Hladký](https://arxiv.org/abs/1608.01577) (all distinct, numbers up to (1+γ)n); [Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331) (at least (1−ε)n distinct, every large tree). Those count distinct lengths; the theorems here count edges per stretch of lengths.
+
+**What it does not say.** Lengths may repeat inside a block. And a numbering with one colour low and the other high cannot do it for all trees: for the spider with k legs of 2 nodes the error is at least (k−2)/6 ([`BOUNDED_ERROR.md`](src/blurred/BOUNDED_ERROR.md); not refereed), though that spider is graceful.
+
+**Observation.** After further trades the error was at most 1 in 8 trees of 30,001 to 131,071 nodes, with 3 to about 15 edges at a node (`src/blurred/flat.cpp`). That an error depending on Δ only is always possible is not proved.

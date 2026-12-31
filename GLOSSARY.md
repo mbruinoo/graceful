@@ -1709,3 +1709,10 @@ The edge of length n - 1 in a graceful labelling. It always joins the nodes numb
 ([`src/zeronode/WRITEUP.md`](src/zeronode/WRITEUP.md)).
 
 ![a tree with a possible and an impossible longest edge](figures/longest_edge.png)
+
+## Error of a numbering
+
+Put the edges in order of length. In a graceful labelling the k-th shortest edge has length k. The error says how far a numbering is from that: with error at most 2, the k-th shortest edge has length between k and k + 2.
+
+![a tree of 20 nodes with error 2](figures/exact_B_lengths.png)
+
