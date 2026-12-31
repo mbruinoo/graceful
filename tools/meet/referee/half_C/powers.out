@@ -1,0 +1,23 @@
+rich pieces 1/omega < n^1/4                slack      5 a  ok
+rich steps X/omega < omega S               slack      4 a  ok
+U < omega S                                slack     81 a  ok
+R w <= 1/8                                 slack      3 a  ok
+intervals omega < w                        slack     67 a  ok
+rho-bar -> 0                               slack     47 a  ok
+theta -> 0                                 slack     34 a  ok
+(4) omega/w < theta R                      slack     38 a  ok
+(4) rho-bar < theta R                      slack     18 a  ok
+(6) zeta R: omega R^2/w                    slack     57 a  ok
+(6) zeta R: theta R^2                      slack     24 a  ok
+(6) omega R^9 < w^3                        slack      6 a  ok
+p,q>=0: omega R^3/w < 1/R                  slack     47 a  ok
+(9) second term of d: omega R^4/w < 1      slack     47 a  ok
+(10) sqrt(delta R) < n^-3a                 slack      9 a  ok
+(10) wR = n^-3a                            slack      0 a  ok
+(10) row pieces N n^-3a                    slack      0 a  ok
+given: theta X R                           slack     27 a  ok
+local contacts eta X                       slack      0 a  ok
+X/h                                        slack    156 a  ok
+U-row: N G/n                               slack     44 a  ok
+U-row: N|U|/n                              slack    158 a  ok
+rounding h log^2                           slack      1 a  ok
