@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 31 Dec, 23:55 UTC: usage 21% (author's screenshot, 3:55 PM his time); 2% in two hours with two units. Pace kept: two units at a time.
 * 31 Dec, 23:38 UTC: **Theorem 12 and its Corollary: Proved** by our rule (referee A; reader B, no argument changed; read by me in full, no gap noticed). README §49 has the entry. For bounded degree there remain: very unequal stretches with fewer than n^(1−c) leaves, and small trees. Launched: [unequal stretches](briefs/2026-12-31_unequal_stretches.md), the reader B of Theorem 12 (own leads: one pendant stretch free, the lower bound w²/(4ℓ), borrowing). Running: this, reader B for Q and P⁺.
 * 31 Dec, 23:09 UTC: **Theorem 12 and its Corollary pass referee A** (three clarifications, no argument changes; no whole tree built). Launched: reader B on the stronger model ([brief](briefs/2026-12-31_below_root_readerB.md)). Running: this, reader B for Q and P⁺.
 * 31 Dec, 22:59 UTC: **the mend of Theorem Q stands** (same referee; two clarifications, put in). Launched: reader B on the stronger model for Q with its base lemmas from WEAVE_SHORT, and as second reader for P⁺ ([brief](briefs/2026-12-31_leafy_ends_readerB.md)). Running: this, referee A of Theorem 12.
