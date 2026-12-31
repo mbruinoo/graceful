@@ -1,0 +1,106 @@
+sorting: {'trees': 121, 'actions': 4031, 'cores': 3899, 'families at the end': 302, 'Z': 3115, 'a family acted on twice or more': 8, 'an earlier family spoiled by a later action': 8, 'largest round': 4} most actions on one tree 651
+sorting: {'trees': 335, 'actions': 5436, 'cores': 4998, 'families at the end': 794, 'Z': 8509, 'a family acted on twice or more': 11, 'an earlier family spoiled by a later action': 10, 'largest round': 5} most actions on one tree 372
+children [(4, 8), (4, 8)]                 n   17657 layers 3 families  3 M 25 error   54  delta   55 Delta  141 bound 595
+children [(20, 200), (1, 4)]              n  115791 layers 3 families  3 M 25 error   67  delta   52 Delta  108 bound 535
+children [(100, 1000)]                    n  168101 layers 2 families  2 M 15 error   32  delta   19 Delta   37 bound 203
+children [(4, 8), (4, 8)]                 n   17376 layers 3 families  3 M 40 error   87  delta   87 Delta  196 bound 906
+children [(20, 200), (1, 4)]              n  127811 layers 3 families  3 M 25 error   69  delta   53 Delta  141 bound 577
+children [(100, 1000)]                    n  167603 layers 2 families  2 M 40 error   54  delta   53 Delta  107 bound 543
+children [(4, 8), (4, 8)]                 n   17566 layers 3 families  3 M 15 error   40  delta   33 Delta   86 bound 365
+children [(20, 200), (1, 4)]              n  124165 layers 3 families  3 M 40 error  173  delta   94 Delta  254 bound 1014
+children [(100, 1000)]                    n  167312 layers 2 families  2 M 25 error   52  delta   28 Delta   57 bound 293
+children [(4, 8), (4, 8)]                 n   17725 layers 3 families  3 M 40 error   91  delta   87 Delta  183 bound 887
+children [(20, 200), (1, 4)]              n  120406 layers 3 families  3 M 40 error  113  delta   92 Delta  204 bound 949
+children [(100, 1000)]                    n  159454 layers 2 families  2 M 40 error  117  delta   53 Delta  157 bound 593
+children [(20, 200), (1, 4)]              n  125150 layers 3 families  3 M 40 error  172  delta   93 Delta  218 bound 973
+children [(3, 6), (10, 60)]               n   87246 layers 3 families  3 M 25 error   67  delta   60 Delta  142 bound 633
+children [(100, 1000)]                    n  159461 layers 2 families  2 M 25 error   59  delta   28 Delta   80 bound 315
+children [(4, 8), (4, 8)]                 n   17815 layers 3 families  3 M 40 error   85  delta   81 Delta  167 bound 828
+children [(3, 6), (10, 60)]               n   84538 layers 3 families  3 M 40 error   93  delta   91 Delta  208 bound 945
+children [(100, 1000)]                    n  168963 layers 2 families  2 M 15 error   37  delta   18 Delta   55 bound 209
+children [(4, 8), (4, 8)]                 n   17257 layers 3 families  3 M 40 error   94  delta   90 Delta  244 bound 973
+children [(20, 200), (1, 4)]              n  122063 layers 3 families  3 M 40 error  160  delta   95 Delta  238 bound 1007
+children [(100, 1000)]                    n  160697 layers 2 families  2 M 25 error   52  delta   28 Delta   53 bound 287
+children [(4, 8), (4, 8)]                 n   17566 layers 3 families  3 M 25 error   69  delta   52 Delta  144 bound 574
+children [(20, 200), (1, 4)]              n  129026 layers 3 families  3 M 25 error   90  delta   54 Delta  144 bound 584
+children [(3, 6), (10, 60)]               n   81956 layers 3 families  3 M 40 error  109  delta   92 Delta  247 bound 994
+children [(100, 1000)]                    n  165314 layers 2 families  2 M 25 error   52  delta   27 Delta   82 bound 313
+children [(20, 200), (1, 4)]              n  126369 layers 3 families  3 M 40 error  121  delta   91 Delta  204 bound 945
+children [(3, 6), (10, 60)]               n   85781 layers 3 families  3 M 40 error   93  delta   92 Delta  207 bound 954
+children [(100, 1000)]                    n  167433 layers 2 families  2 M 40 error  117  delta   52 Delta  158 bound 587
+children [(4, 8), (4, 8)]                 n   17284 layers 3 families  3 M 25 error   58  delta   55 Delta  116 bound 569
+children [(20, 200), (1, 4)]              n  120086 layers 3 families  3 M 25 error   85  delta   53 Delta  142 bound 575
+children [(100, 1000)]                    n  171218 layers 2 families  2 M 40 error   52  delta   52 Delta  105 bound 534
+children [(100, 1000)]                    n  158435 layers 2 families  2 M 15 error   34  delta   18 Delta   35 bound 193
+children [(4, 8), (4, 8)]                 n   17229 layers 3 families  3 M 40 error   92  delta   89 Delta  242 bound 962
+children [(20, 200), (1, 4)]              n  131115 layers 3 families  3 M 25 error   90  delta   53 Delta  140 bound 575
+children [(3, 6), (10, 60)]               n   85345 layers 3 families  3 M 40 error   94  delta   94 Delta  205 bound 972
+children [(100, 1000)]                    n  163752 layers 2 families  2 M 40 error  116  delta   53 Delta  161 bound 594
+children [(4, 8), (4, 8)]                 n   17002 layers 3 families  3 M 40 error   92  delta   83 Delta  224 bound 903
+children [(20, 200), (1, 4)]              n  126252 layers 3 families  3 M 40 error  113  delta   91 Delta  187 bound 925
+{'shares by the formula': 6448, 'shares by linear program': 127, 'trees': 38, 'no shares: groups too small': 63}
+{'largest |u|^2 (Lambda)': 417.0, 'E, counts only': 5.45, 'largest |eta| of the formula': 0.499, '(6): moment against even spread, nodes / M': 0.16, '(5): |plan before y - y| / n': 4.21e-15, 'slots against tags, one family / M': 3.75, 'numbers used per end against plan / M': 2.4, 'error / bound with measured parts': 0.199, 'error / M': 4.33}
+children [(20, 200), (1, 4)]              n  127731 layers 3 families  3 M 40 error  159  delta   92 Delta  236 bound 986
+children [(100, 1000)]                    n  165548 layers 2 families  2 M 25 error   51  delta   27 Delta   82 bound 313
+children [(20, 200), (1, 4)]              n  120755 layers 3 families  3 M 15 error   34  delta   33 Delta   68 bound 342
+children [(3, 6), (10, 60)]               n   84335 layers 3 families  3 M 25 error   67  delta   58 Delta  141 bound 613
+children [(100, 1000)]                    n  164756 layers 2 families  2 M 15 error   36  delta   18 Delta   50 bound 207
+children [(3, 6), (3, 6), (3, 6)]         n   36156 layers 4 families  4 M 40 error  150  delta  139 Delta  316 bound 1439
+children [(20, 200), (1, 4)]              n  129226 layers 3 families  3 M 15 error   44  delta   35 Delta   75 bound 364
+children [(3, 6), (10, 60)]               n   86206 layers 3 families  3 M 40 error  113  delta   91 Delta  249 bound 990
+children [(100, 1000)]                    n  165068 layers 2 families  2 M 40 error  116  delta   53 Delta  156 bound 593
+children [(4, 8), (4, 8)]                 n   17649 layers 3 families  3 M 40 error   93  delta   87 Delta  178 bound 886
+children [(20, 200), (1, 4)]              n  124598 layers 3 families  3 M 40 error  115  delta   92 Delta  187 bound 932
+children [(100, 1000)]                    n  168929 layers 2 families  2 M 40 error  117  delta   53 Delta  156 bound 590
+children [(4, 8), (4, 8)]                 n   17083 layers 3 families  3 M 40 error   84  delta   88 Delta  202 bound 917
+children [(20, 200), (1, 4)]              n  126374 layers 3 families  3 M 25 error   69  delta   52 Delta  121 bound 551
+children [(3, 6), (10, 60)]               n   85628 layers 3 families  3 M 40 error   94  delta   94 Delta  191 bound 955
+children [(100, 1000)]                    n  162866 layers 2 families  2 M 40 error  115  delta   53 Delta  157 bound 594
+children [(20, 200), (1, 4)]              n  115700 layers 3 families  3 M 25 error   83  delta   53 Delta  131 bound 565
+children [(100, 1000)]                    n  170444 layers 2 families  2 M 15 error   38  delta   18 Delta   53 bound 207
+children [(4, 8), (4, 8)]                 n   17602 layers 3 families  3 M 15 error   38  delta   35 Delta   71 bound 363
+children [(100, 1000)]                    n  161950 layers 2 families  2 M 25 error   52  delta   27 Delta   52 bound 283
+children [(4, 8), (4, 8)]                 n   17582 layers 3 families  3 M 15 error   35  delta   33 Delta   73 bound 351
+children [(20, 200), (1, 4)]              n  120035 layers 3 families  3 M 25 error   93  delta   53 Delta  133 bound 569
+children [(100, 1000)]                    n  164289 layers 2 families  2 M 15 error   37  delta   18 Delta   50 bound 204
+children [(100, 1000)]                    n  168034 layers 2 families  2 M 15 error   36  delta   17 Delta   52 bound 203
+children [(4, 8), (4, 8)]                 n   17416 layers 3 families  3 M 40 error   90  delta   86 Delta  199 bound 899
+children [(20, 200), (1, 4)]              n  126212 layers 3 families  3 M 40 error  161  delta   91 Delta  254 bound 997
+children [(3, 6), (10, 60)]               n   87168 layers 3 families  3 M 40 error  112  delta   93 Delta  225 bound 981
+children [(100, 1000)]                    n  171627 layers 2 families  2 M 25 error   60  delta   28 Delta   82 bound 317
+{'shares by linear program': 170, 'no shares: groups too small': 51, 'shares by the formula': 5897, 'trees': 28}
+{'largest |u|^2 (Lambda)': 424.0, 'E, counts only': 5.54, 'largest |eta| of the formula': 0.5, '(6): moment against even spread, nodes / M': 0.21, '(5): |plan before y - y| / n': 5.52e-15, 'slots against tags, one family / M': 3.75, 'numbers used per end against plan / M': 3.47, 'error / bound with measured parts': 0.198, 'error / M': 4.03}
+four   children [(2, 4), (2, 4), (2, 4)]         n   61831 layers 4 families  4 M  90 error  279 delta  294 Delta  667 bound 3029
+four   children [(2, 4), (2, 4), (2, 4)]         n   61791 layers 4 families  4 M  90 error  288 delta  289 Delta  573 bound 2897
+four   children [(2, 4), (2, 4), (2, 4)]         n   61670 layers 4 families  4 M  90 error  288 delta  288 Delta  761 bound 3073
+four   children [(2, 4), (2, 4), (2, 4)]         n   61308 layers 4 families  4 M  90 error  273 delta  290 Delta  616 bound 2945
+four   children [(2, 4), (2, 4), (2, 4)]         n   61337 layers 4 families  4 M  90 error  294 delta  292 Delta  662 bound 3009
+four   children [(2, 4), (2, 4), (2, 4)]         n   62085 layers 4 families  4 M  90 error  281 delta  292 Delta  623 bound 2970
+{'shares by linear program': 408, 'no shares: groups too small': 173, 'shares by the formula': 626, 'trees': 6}
+{'largest |u|^2 (Lambda)': 282.0, 'E, counts only': 3.2, 'largest |eta| of the formula': 0.5, '(6): moment against even spread, nodes / M': 0.0329, '(5): |plan before y - y| / n': 1.42e-15, 'slots against tags, one family / M': 3.2, 'numbers used per end against plan / M': 3.26, 'error / bound with measured parts': 0.0994, 'error / M': 3.27}
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58301 layers 5 families  5 M  90 error  379 delta  381 Delta  861 bound 3918
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58465 layers 5 families  5 M  90 error  368 delta  452 Delta  762 bound 4393
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58549 layers 5 families  5 M  90 error  386 delta  382 Delta  765 bound 3834
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58513 layers 5 families  5 M  90 error  380 delta  383 Delta  856 bound 3934
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58625 layers 5 families  5 M  90 error  376 delta  383 Delta  862 bound 3941
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58513 layers 5 families  5 M  90 error  379 delta  457 Delta  860 bound 4527
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58609 layers 5 families  5 M  90 error  375 delta  375 Delta  859 bound 3869
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58797 layers 5 families  5 M  90 error  373 delta  385 Delta  863 bound 3954
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58421 layers 5 families  5 M  90 error  361 delta  377 Delta  768 bound 3798
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58269 layers 5 families  5 M  90 error  379 delta  379 Delta  853 bound 3898
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58577 layers 5 families  5 M  90 error  375 delta  386 Delta  863 bound 3962
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58297 layers 5 families  5 M  90 error  392 delta  380 Delta  758 bound 3813
+five   children [(2, 2), (2, 2), (1, 3), (3, 3)] n   58565 layers 5 families  5 M  90 error  370 delta  383 Delta  770 bound 3845
+{'shares by the formula': 1718, 'no shares: groups too small': 195, 'shares by linear program': 239, 'trees': 13}
+{'largest |u|^2 (Lambda)': 124.0, 'E, counts only': 4.18, 'largest |eta| of the formula': 0.5, '(6): moment against even spread, nodes / M': 0.0332, '(5): |plan before y - y| / n': 2.49e-15, 'slots against tags, one family / M': 3.13, 'numbers used per end against plan / M': 5.08, 'error / bound with measured parts': 0.103, 'error / M': 4.36}
+kinds  children [(3, 6), (3, 6)]                 n   20640 layers 3 families 14 M  90 error  458 delta  574 Delta 1125 bound 5729
+kinds  children [(3, 6), (3, 6)]                 n   20517 layers 3 families 14 M  90 error  511 delta  627 Delta 1142 bound 6171
+kinds  children [(3, 6), (3, 6)]                 n   21026 layers 3 families 14 M  90 error  456 delta  563 Delta 1004 bound 5520
+kinds  children [(3, 6), (3, 6)]                 n   20587 layers 3 families 14 M  90 error  486 delta  577 Delta 1117 bound 5748
+kinds  children [(3, 6), (3, 6)]                 n   20566 layers 3 families 14 M  90 error  509 delta  577 Delta 1115 bound 5739
+{'shares by linear program': 453, 'no shares: groups too small': 371, 'shares by the formula': 134, 'trees': 5}
+{'largest |u|^2 (Lambda)': 800.0, 'E, counts only': 3.7, 'largest |eta| of the formula': 0.5, '(6): moment against even spread, nodes / M': 0.0277, '(5): |plan before y - y| / n': 5.29e-16, 'slots against tags, one family / M': 3.33, 'numbers used per end against plan / M': 6.97, 'error / bound with measured parts': 0.0887, 'error / M': 5.68}
+last stretch, 200 equal hubs with 100 leaves each: halved for each parent's end 41, all children at the other end 1688
+last stretch, 200 equal hubs with 300 leaves each: halved for each parent's end 41, all children at the other end 5089
+last stretch, 200 equal hubs with 900 leaves each: halved for each parent's end 40, all children at the other end 15289
+all shares 1/2: the balance (4) fails, as it should; with the right shares error 83
