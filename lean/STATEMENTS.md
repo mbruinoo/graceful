@@ -151,3 +151,4 @@ statements are compared; it does not show 16 is best. One run, by the writer.
 No gap was found in the written proof. Not formalised: the running time, and the two consequences listed there
 (even filling; one node with many branches).
 
+**Second run (acting helm, 31 Dec 2026).** Built from the same files on a separate Lean 4.37.0-rc2 and Mathlib: no error; `leanchecker` replays every file; the same three axioms. A statement written independently ([`EverySecondStatement.lean`](Nearly/EverySecondStatement.lean)): sort the n−1 edge lengths, shortest first; then the k-th entry a_k has |a_k − k| ≤ 4√n for every k. It follows from `Nearly.every_tree`.

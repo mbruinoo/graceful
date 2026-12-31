@@ -7286,7 +7286,7 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 * **The numbering:** walk through the tree from a leaf, depth-first, smaller branches first. Colour the nodes in two colours so that every edge joins both. One colour gets 0, 1, 2, … in the order met, the other n−1, n−2, ….
 * **Why it works:** cut the walk after K nodes. The K − 1 edges among them are longer than n − 1 − K, every edge outside is not, and only the edges across the cut are in doubt. More generally w can be the largest number of edges between "met" and "not yet met", for any walk in which each new node hangs on an earlier one.
-* **Checked in Lean** (31 Dec 2026; [`lean/Nearly`](lean/Nearly), [statement](lean/STATEMENTS.md)), with w = (Δ−2)·log₂ n + Δ − 1: three standard axioms, no `sorry`; two runs. The other theorems of this section are not in Lean.
+* **Checked in Lean** (31 Dec 2026; [`lean/Nearly`](lean/Nearly), [statement](lean/STATEMENTS.md)), with w = (Δ−2)·log₂ n + Δ − 1: three standard axioms, no `sorry`; two runs. Exact blocks and constant blocks are not in Lean.
 * **Lobsters** and trees within a fixed number of steps of a path: the error does not grow with n (lobsters: at most Δ − 2). Paths and caterpillars: error 0, the α-labellings of Rosa 1967 (Classical).
 
 **Every tree, no condition (Proved; 31 Dec 2026).** Every tree on n nodes, however many edges meet at a node, can be numbered by 0..n−1, one-to-one, so that for every k **the k-th shortest edge has length within 4√n of k**.
@@ -7295,6 +7295,7 @@ Sections 45 and 46 count modulo k. Here the numbers are 0, 1, …, n − 1, each
 
 * **The numbering:** remove about √n nodes so that only pieces of about √n nodes are left. Take the pieces one after the other; each puts one of its two colours on the next free numbers at the left end and the other on the next free numbers at the right end. So its edges are about as long as the stretch still free, and the pieces together fill the lengths evenly.
 * **[Proof](notes/proofs/every_tree_B_31dec.md)**, one page, by hand, nothing cited (reader B; check: `python3 notes/proofs/check_every_B/fill.py`). First writer, with 17√n + 22: [`EVERY_TREE.md`](src/blurred/EVERY_TREE.md); [referee A](tools/meet/referee/every_A.md) and reader B found no gap in it. The constant 4 is reader B's; its page was then followed line by line by the helm.
+* **Checked in Lean** with the same 4√n ([`lean/Nearly`](lean/Nearly), [statement](lean/STATEMENTS.md)): three standard axioms, no `sorry`; two runs.
 * **What was known:** by [Letzter, Pokrovskiy, Williams](https://arxiv.org/abs/2511.11331) every large tree has a numbering with at least (1−ε)n distinct lengths, which gives "within εn of k" for large n. Added here: 4√n in place of εn, for every n, by an explicit recipe. Their lengths are distinct; here lengths may repeat.
 * For at most Δ edges at a node the first theorem is sharper while Δ is below about √n / log n.
 
