@@ -1,4 +1,4 @@
-import Mathlib
+import TwoStars.Base
 
 /-!
 # §3: cutting a rooted tree into pieces of at most `L` nodes, each touching `S` by at most two edges

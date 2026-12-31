@@ -1,5 +1,5 @@
 import TwoStars.Greedy
-import Mathlib.Combinatorics.Hall.Basic
+import TwoStars.Base
 
 /-!
 # Section 7: the finish goes through

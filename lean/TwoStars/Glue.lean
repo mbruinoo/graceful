@@ -1,5 +1,5 @@
 import TwoStars.Finish
-import GTCStatement
+import TwoStars.Graceful
 
 /-!
 # From a partial labelling and a finish to a graceful tree; the parity (★)

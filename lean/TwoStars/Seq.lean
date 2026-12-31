@@ -1,4 +1,4 @@
-import Mathlib
+import TwoStars.Base
 
 /-!
 # Finite sequential draws
