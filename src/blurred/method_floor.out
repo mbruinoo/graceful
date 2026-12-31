@@ -1,0 +1,6 @@
+upper bound: 4000 random trees to 400 nodes: |U|+h+d <= 3*ceil(n^(1/3)); largest ratio to n^(1/3) 2.49
+family b=2, n=14: exact mu = 4 (proved: b+2), n^(1/3) = 2.41
+family b=3, n=39: exact mu = 5 (proved: b+2), n^(1/3) = 3.39
+family b=5, n=155: the recipe gives 12, mu = b+2 = 7
+family b=10, n=1110: the recipe gives 22, mu = b+2 = 12
+family b=30, n=27930: the recipe gives 62, mu = b+2 = 32
