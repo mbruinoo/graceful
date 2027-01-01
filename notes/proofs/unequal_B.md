@@ -268,6 +268,10 @@ These *short edges* join two numbers of the same side. So the result is graceful
 
 If a stretch may have one cap more or less, *its ends in the second part may be put on any side.* So Lemma 3, pairs, centres that are branch nodes, and the parity argument for the side of T₂ are not needed there.
 
+*Picture* ([`one_row_end.png`](../../figures/one_row_end.png), script `src/figs/one_row_end_fig.py`): a tree with four long legs and 26 edges, found by a solver, not by the construction; q = 4, the edges of length 1 to 4 inside the row 5–13, all others from low to high.
+
+![one row end](../../figures/one_row_end.png)
+
 ### 6.2 Constants and the two parts
 
 w, k, q, K, V as in 3.1. Cut a longest stretch H. **T₁ is the side with at least B/2 branch nodes.** As m ≤ ΔB, B₁ ≥ m/(2Δ).

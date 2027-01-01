@@ -1813,3 +1813,9 @@ The numbers are put in rows, by turns from the lower and the upper end, and ever
 Leaves and branch nodes that are close together, with the short paths between them. Seen from far away a cluster looks like one node: the number of long paths leaving it plays the part of its degree. In the picture, the black nodes 42 and 14 with the edge between them are a cluster that four long paths leave.
 
 ![a tree of 51 nodes with two branch nodes next to each other, built in rows, and its linear diagram](figures/weave_short.png)
+
+## Shortest edges in one row
+
+A way to end a tree built in [rows](#rows-a-tree-built-in-rows). All longer edges lead from a low number to a high one. The shortest edges, here those of length 1, 2, 3 and 4, join two numbers inside one row (yellow). The result is a [graceful labelling](#graceful-labelling), but not an α-labelling.
+
+![a tree of 27 nodes with four long legs; its edges of length 1 to 4 lie inside one row of the linear diagram](figures/one_row_end.png)
