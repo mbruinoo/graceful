@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (spiders, one number fixed)
+
+* [One number fixed](one_number_fixed.md): no proof, but a simpler statement to aim at. For spiders with 0 on the centre, adding a leg never lowers the number of labellings, by computer to 17 nodes. It would give every spider a graceful labelling with 0 on its centre.
+
 ## 1 Jan (explainer page)
 
 * [The explainer page's newest section](../EXPLAINER.md#11-what-we-are-trying-now-is-the-path-the-hardest-tree) now asks whether the path is the hardest tree, with two new GIFs.
