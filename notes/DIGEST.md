@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (someone else has claimed a size, and a much smaller one)
+
+* [The search](explicit_size_search_1jan.md): C. D. Long [claims](https://hexagonmath.org/2612.09063v4) (27 Dec) that every tree with at least 10^550000 nodes is graceful, far below our own size for the middle case. Mostly AI-written, not refereed, proof not read by us. Our README does not mention it yet.
+
 ## 1 Jan (the joined plan on real trees: three successes, with one added step)
 
 * [The program](finish_on_a_tree.md) carrying out the joined argument gave checked graceful labellings of three one-hub trees of 2,000 and 4,000 nodes, only with a step that is not in the argument. Larger trees and other shapes did not finish. No sign that anything but small size is the cause, which is not proved.
