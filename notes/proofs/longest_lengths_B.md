@@ -1,6 +1,6 @@
 # The j longest lengths: for each fixed j the path is lowest (reader B's write-up, 1 January 2027 UTC)
 
-**Status.** Statement B: **Proved**. Statement A: the older argument passed [referee A](../../tools/meet/referee/longest_lengths_A.md); steps 6 to 8 and n₀ as written here wait for a fresh reader. All readers are AI models.
+**Status.** Both statements: **Proved**. [Referee A](../../tools/meet/referee/longest_lengths_A.md) passed the older argument; a [fresh reader](../../tools/meet/referee/longest_lengths_fresh.md) passed steps 3, 6, 7, 8 and n₀ as written here. All readers are AI models.
 
 Number the nodes of a tree T on n nodes with 0, …, n−1, each once. The *length* of an edge is the difference of its two
 numbers. For a set I of positive whole numbers let L_I(T) be the number of numberings in which every length n−i, i in I,
