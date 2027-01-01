@@ -7686,10 +7686,10 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 
 ## 60. Gluing at 0
 
-**Conjecture (1 Jan 2027).** Let Z(T) be the number of graceful labellings of a rooted tree with 0 on the root. Glue two rooted trees with at least 2 nodes each at their roots. **The glued tree has at least max(1, Z(T)) · max(1, Z(S)) such labellings**, except when it is a root joined to the middles of two stars that fails Van Bussel's divisor rule (§5). By a short induction it implies the Graceful Tree Conjecture, and Van Bussel's conjecture on which nodes can carry 0 ([note](notes/gluing.md), unrefereed).
+**Conjecture (1 Jan 2027).** Let Z(T) be the number of graceful labellings of a rooted tree with 0 on the root. Glue two rooted trees with at least 2 nodes each at their roots. **The glued tree has at least max(1, Z(T)) · max(1, Z(S)) such labellings**, except when it is a root joined to the middles of two stars that fails Van Bussel's divisor rule (§15). By a short induction it implies the Graceful Tree Conjecture, and Van Bussel's conjecture on which nodes can carry 0 ([note](notes/gluing.md), unrefereed).
 
 ![a tree with 2 labellings and a tree with 1, glued at 0: 6 labellings](figures/gluing.png)
 
-* **Evidence.** All 33,960 pairs whose glued tree has at most 13 nodes (one program; a second to 9).
+* **Evidence.** All 74,708 pairs whose glued tree has at most 14 nodes (one program; a second to 9).
 * **Known cases.** One more leaf at the root; either part with an α-labelling that fits (Huang, Kotzig and Rosa 1982). Open: everything else, already a leg of 2 nodes.
 * **Where it comes from.** §59 for spiders, with 0 on the first node of the moved leg ([note](notes/one_number_fixed.md)).

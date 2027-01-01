@@ -10,7 +10,7 @@ Write Z(T) for the number of graceful labellings with 0 on the root. **Missing s
 4. The zero factor: T = D(a,b) or planted D(a,b), glued to S. `one_leaf.md` has the case S = one leaf; a small family is open there.
 5. A fifth for your own lead.
 
-**Prior work (ours):** README §5 (leaf peel, divisor rule), §12–13 (deals), `one_leaf.md`, `one_number_fixed.md`, the payback and guests pages (what an α-part hands back). Theirs: Huang, Kotzig and Rosa 1982 (gluing when one part is α); Chung and Hwang 1981, rotatable graceful graphs (gluing at roots, unread); Van Bussel 2002/2004.
+**Prior work (ours):** README §15 (leaf peel, divisor rule), §12–13 (deals), `one_leaf.md`, `one_number_fixed.md`, the payback and guests pages (what an α-part hands back). Theirs: Huang, Kotzig and Rosa 1982 (gluing when one part is α); Chung and Hwang 1981, rotatable graceful graphs (gluing at roots, unread); Van Bussel 2002/2004.
 
 **Ends the attempt:** no S beyond one edge, and no rule in 2. Report what the nearest labellings look like all the same.
 
