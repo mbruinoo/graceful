@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (Long's key idea: no gap found, but alone it changes nothing for us)
+
+* [The test](proofs/pair_theorem.md) found no gap in Long's way of choosing whole pieces at once. Used on its own in our argument it does not make the size smaller. Together with a second change, not yet proved, it would: a tower of 13 tens in place of 19.
+
 ## 1 Jan (the explainer now shows the result for all large trees)
 
 * [The explainer](../EXPLAINER.md) has a new newest section in plain words, with a moving picture of one of the three kinds.
