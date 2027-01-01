@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 1 Jan 2027, 01:43 UTC: **Folz's Lean proof builds here without error, and gives our own statement of "every large enough tree is graceful"** ([record](folz_lean_check_1jan.md)). Second look by lean4checker running; status word after that. No cutoff in it.
 * 1 Jan 2027, 01:34 UTC: the author pointed to [openai/math](https://github.com/openai/math) (821 manuscripts, 386 families, by its README). Searched its contents list, overview, history and Lean list for graceful, labelling, Ringel, Kotzig, rainbow, tree packing: **nothing on graceful trees.** Nearest: family 174, thin spanning trees (another subject).
 * 1 Jan 2027, 01:32 UTC: referee A: **Theorems 15, 13, 14 stand** ([report](../tools/meet/referee/past_the_wall_A.md)); 116 own whole trees right; one false exponent in a remark, corrected. Reader B held until the check of Folz's proof is done: his Proposition 1.4 contains 15. No unit runs now but that check (378 of 1,142 files at this time).
 * 1 Jan 2027, 01:30 UTC: **Theorem R Proved** ([few_leaves_B](proofs/few_leaves_B.md)): reader B, no argument changed, nothing machine-only; README §49. Its §10 (unrefereed): above about 1.1√n nodes with leaves the statement is false (Folz's argument); log log n should be in reach.
