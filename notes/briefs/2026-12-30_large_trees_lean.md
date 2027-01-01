@@ -16,3 +16,7 @@ conjecture is: give the size a number, then all trees below it. That would chang
 4. Copy no code into our repository.
 
 **Status rule:** ours stays "claimed, computer-checked by its author" until 1 and 2 are done here; then "computer-checked, also by us", with the preprint and the formaliser credited. It is not our result in any case.
+
+## Second proof to check (added 1 Jan 2027)
+
+Folz, [Altifina-Dev/graceful-tree-lean](https://github.com/Altifina-Dev/graceful-tree-lean), 21 Dec 2026, Lean 4.24.0, 1,142 modules, no licence shown (so nothing of it is copied). Same steps 1 to 3, in its own throwaway folder; if time allows only one, **take this one first**: a written paper of 52 pages goes with it. Statements read by the helm on 1 Jan: `Cut.Quantitative` in `Cut/Reduction.lean`, `Realizes` in `Cut/Invariant.lean` say what the paper says; the definition of the edge length (`G57/Rainbow.lean`) and of leaves was not opened. Report also Proposition 1.4 (`Cut.Count.balanced_chains`) and Corollary 1.2 (`Cut.alpha_small_leaves`), which contain results of ours. For step 3: A₀ and c there are said to be absolute; can a number be read off?
