@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (midpoint rule, clean proof)
+
+* [The clean proof](proofs/midpoint_B.md) of the midpoint rule passes its own check. It also proves, in our own words, a better upper count for the path that someone else had stated online.
+
 ## 1 Jan (midpoint rule and longest lengths checked)
 
 * [The midpoint rule](../tools/meet/referee/midpoint_A.md) and its two results hold on a second reading. Someone has already posted a much better upper count for the path, so that part needs credit.

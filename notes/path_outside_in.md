@@ -1,4 +1,6 @@
-# A likely reason why the path has the fewest: its arcs are held to the middle (1 January 2027 UTC)
+# A likely reason why the path may have the fewest: its arcs are held to the middle (1 January 2027 UTC)
+
+**Clean proof of A, B, C and the tree bound: [midpoint_B](proofs/midpoint_B.md)** (reader B, after [referee A](../tools/meet/referee/midpoint_A.md)). Where this page and that file differ, use the file.
 
 **Result.** One exact rule, for every graceful labelling of every tree, gives a likely reason for what the counts show. Draw the linear diagram and mark the midpoint of every arc. Let c = (n−1)/2 be the centre of the line.
 
@@ -6,9 +8,9 @@
 
 Leaves take away from the spread, branch nodes add to it. **The path has two leaves and nothing that adds, so its spread is always below n(n−1)/8**: a typical arc of length up to n has its midpoint within about ½·√(n/2) of the centre. In any other tree a branch node far out, with leaves near the middle, makes room for more spread. More spread means more places for the arcs, and the counts go the same way; that step is a forecast, not a proof.
 
-Two things follow with an argument for all sizes (unrefereed):
-* **The path has few labellings:** N(path) ≤ U(n) = 2·(√e·(1 + ½√(πn)))^(n−1), about (1.46·√n)^n. The easy bound is 2(n−1)!, about (n/e)^n.
-* **§59 for a family.** Every graceful tree in which the product of k! over its nodes (k = number of leaves at the node) is above U(n) has more graceful labellings than the path. This holds for instance for every [caterpillar](../GLOSSARY.md#caterpillar) with at least 81 leaves at one node among 100 nodes, 697 among 1,000, 592,878 among a million; the share needed tends to one half.
+Two things follow with an argument for all sizes ([midpoint_B](proofs/midpoint_B.md)):
+* **The path has few labellings:** N(path) ≤ U(n) = 2·(√e·(1 + ½√(πn)))^(n−1), whose n-th root is about 1.46·√n. The easy bound 2(n−1)!, about (n/e)^n, is smaller than U(n) below 22 nodes. [B. Correll's repository](https://github.com/bcorrell/Graceful-Permutations) states a stronger bound, N(path) ≤ 2·Π over j < n−1 of (1+⌊√j⌋), about (0.61·√n)^n; it is proved in [midpoint_B](proofs/midpoint_B.md), so U(n) is not the best bound for the path.
+* **§59 for a family.** Every graceful tree in which the product of k! over its nodes (k = number of leaves at the node) is above U(n) has more graceful labellings than the path. This holds for instance for every [caterpillar](../GLOSSARY.md#caterpillar) with at least 81 leaves at one node among 100 nodes, 697 among 1,000, 592,878 among a million; the share this argument needs tends to one half. With Correll's bound and the mirror labelling, [midpoint_B](proofs/midpoint_B.md) lowers these to 60, 559 and 526,434.
 
 **No proof for all spiders came out of this**, and §59 stays open.
 
@@ -16,12 +18,12 @@ Two things follow with an argument for all sizes (unrefereed):
 
 | what | status |
 |---|---|
-| **A.** Midpoint rule, every graceful labelling of every tree (and every [tree placement](../README.md)) | argument (four lines), unrefereed; checked on every graceful labelling of every tree of 7 to 11 nodes |
-| **B.** N(path) ≤ U(n), every n | argument, unrefereed |
-| **C.** §59 for graceful trees with product of k! above U(n) | argument, unrefereed |
+| **A.** Midpoint rule, every graceful labelling of every tree (and every [tree placement](../README.md)) | argument (four lines); [referee A](../tools/meet/referee/midpoint_A.md) and [reader B](proofs/midpoint_B.md) found no gap; checked on every graceful labelling of every tree of 7 to 11 nodes |
+| **B.** N(path) ≤ U(n), every n (stronger bound, stated by Correll, in [midpoint_B](proofs/midpoint_B.md)) | argument; referee A and reader B found no gap |
+| **C.** §59 for graceful trees with product of k! above U(n) | argument; referee A and reader B found no gap |
 | **D.** The path has the smallest *average* spread over its graceful labellings, and the smallest *largest* spread | **Observation**, all trees of 7 to 11 nodes |
 | **E.** N(three-legged tree)/N(path), averaged over all leg lengths, grows: 1.4 at 10 nodes, 3.9 at 18, 7.7 at 22, 16.6 at 26 | exact counts |
-| **F.** For L ≥ 3 legs of about equal length, and for a path with one leaf hung near its middle, N(tree)/N(path) grows exponentially in n | **Conjecture** (from the forecast below; the counts to 26 nodes grow, more slowly than forecast) |
+| **F.** For L ≥ 3 legs of about equal length, and for a path with one leaf hung near its middle, N(tree)/N(path) grows exponentially in n | **Conjecture** (from the forecast below; averages over all three-legged trees to 26 nodes and over a leaf further in to 22 grow, more slowly than forecast; no counts for equal legs alone or for a leaf near the middle are shown) |
 
 ---
 
@@ -37,15 +39,17 @@ Add over all edges. On the left each node counts once per edge: Σ deg(v)·x′_
 
 *Path:* Σ s² = n(n−1)/8 − ½(a² + b²), with a, b the distances of its two end numbers from the centre. So the mean of s² is below n/8.
 
-It uses nothing about trees except the number of edges and the degrees. The square can be replaced by any even convex function f: the sum of f(x′) + f(y′) over the edges is fixed by the degrees and at least the sum of 2f(ℓ/2). Used with f(x) = max(|x| − t, 0) for all t, this prunes the search so well that 12,028 states are enough for the path at 26 nodes (`onebranch.cpp`).
+It uses nothing about trees except the number of edges and the degrees. The square can be replaced by any even convex function f: the sum of f(x′) + f(y′) over the edges is fixed by which number has which degree, and is at least the sum of 2f(ℓ/2). Used with f(x) = max(|x| − t, 0) for all t, this prunes the search so well that 12,028 states are enough for the path at 26 nodes (`onebranch.cpp`).
 
 ## B. Few labellings on the path
 
 A graceful labelling of the path is fixed by its set of arcs and the direction (2 ways). The arc of length ℓ is fixed by σ = x + y − (n−1) = 2s, a whole number with the parity of n−1−ℓ. By A, Σ σ² ≤ n(n−1)/2. So for every λ > 0 the number of sets of arcs is at most e^(λn(n−1)/2) · Π_ℓ Σ_σ e^(−λσ²). Each inner sum runs over whole numbers of one parity and is at most 1 + ½√(π/λ) (largest term plus the integral). Take λ = 1/n. ∎
 
+**Stated by [B. Correll](https://github.com/bcorrell/Graceful-Permutations)** (AI-written code; README read only): N(path) ≤ 2·Π_{j<n−1}(1+⌊√j⌋), because the j longest arcs form at most ⌊√j⌋ paths and the next arc has at most 1+⌊√j⌋ places. A proof written here is in [midpoint_B](proofs/midpoint_B.md); it is smaller than U(n) at every n ≥ 2 (at 73 nodes 6.6·10⁵⁴).
+
 The true value is smaller: at 73 nodes ([A006967](https://oeis.org/A006967)) it is 2.4·10³⁹, U is 1.3·10⁸³. The same argument for a tree with L leaves gives N(T)/(symmetries of T) ≤ (√e·(1 + ½√(π(L−1)n)))^(n−1), since its spread is at most (L−1)·n(n−1)/8.
 
-That N(path) grows faster than every cⁿ is suggested by the steps (the count grows by a factor of about 0.61·√n per node near n = 73, averaged over four steps). It is not shown here; the lower bounds in print are 2.37ⁿ ([Adamaszek](https://arxiv.org/abs/math/0608513), search summary).
+That N(path) grows faster than every cⁿ is suggested by the steps (the count grows by a factor of about 0.61·√n per node near n = 73, averaged over four steps). It is not shown here; the lower bound in print is 3.461ⁿ (McGill and Ollis, [Discrete Math. 342, 2019](https://doi.org/10.1016/j.disc.2018.10.046), as reported in a comment in [A006967](https://oeis.org/A006967); paper not read).
 
 ## C. Trees with piles of leaves
 
@@ -68,9 +72,9 @@ With q nodes that carry λ leaves in all, Π k! ≥ (λ/(eq))^λ. So λ ≥ (½+
 | path with a leaf further in, average over the place | 1.42 | 1.85 | 2.65 | 3.94 | |
 | all three-legged trees, average | 1.42 | 2.18 | 3.88 | 7.65 | 16.6 |
 
-The counts go up and down with n mod 4, so compare every fourth size. "No steady growth" in [shift_order](shift_order.md) is this up and down; within one class there is growth. **So N(tree)/N(path) does not tend to a fixed number.**
+The counts go up and down with n mod 4, so compare every fourth size. "No steady growth" in [shift_order](shift_order.md) is this up and down. **Observation: within one class of n mod 4 it keeps growing up to 26 nodes.**
 
-**The branch node goes to the ends of the line, as the rule says.** At 16 nodes, over all three-legged trees with the branch node on 0, 1, …, 7: 803645, 340132, 151589, 82636, 48567, 29364, 19713, 16088.
+**The branch node goes to the ends of the line, as the forecast expects.** At 16 nodes, over all three-legged trees with the branch node on 0, 1, …, 7: 803645, 340132, 151589, 82636, 48567, 29364, 19713, 16088.
 
 **Forecast (not a proof).** Take f(x) = max(|x|−t, 0) and smooth. The average of σ² for arcs of length ℓ should be
 
@@ -85,11 +89,11 @@ At these sizes the growth per node is still smaller (1.19 from 18 to 22 nodes fo
 
 ## What this says about the three points of the brief
 
-1. **One branch node.** Answered as above. The one quantity is the *excess* ½·Σ(degree−2)(number − c)². It is negative for the path always, smallest on average for the path (D), and orders the trees well: its average and N have rank correlation 0.87 to 0.96 at 7 to 11 nodes.
+1. **One branch node.** Answered as above. The one quantity is the *excess* ½·Σ(degree−2)(number − c)². It is negative for the path always, smallest on average for the path (D), and orders the trees well: its average and N have rank correlation 0.86 to 0.96 at 7 to 11 nodes.
 2. **Outside in.** The rule gives a natural weight on states: for each t, the sum over unfinished nodes of (missing edges)·max(|2x−(n−1)|−t, 0) minus what the remaining lengths need. It measures the room left. A step-by-step comparison of T with the path in this weight was **not** done.
 3. **Splitting a leg.** Exact form: take the spider without one leg piece B, and B, with all lengths but one (ℓ) present. The claim is that the pairs "end of B at distance ℓ from the centre" are at least as many as "end of B at distance ℓ from the leaf". By A the first kind has excess larger by ½(centre number − c)² − ½(leaf number − c)². That shows the direction and is not a proof: **no inequality was found that would suffice for every spider.**
 
-**What is missing for §59.** A lower bound on N(T). B is an upper bound for the path, and trees with few leaves are only ahead by a factor cⁿ, far less than the gap between U(n) and the truth. So either the path count must be known up to a factor cⁿ with the right c and N(T) bounded below by a construction with freedom √w(ℓ) per arc, or labellings of the path must be turned into labellings of T in bulk. For "end leaf moved one in" the forecast gain is only about 2 % per node, so there the estimates would have to be very sharp.
+**What is missing for §59.** A lower bound on N(T). B is an upper bound for the path, and, on the forecast, trees with few leaves are only ahead by a factor cⁿ, far less than the gap between U(n) and the truth. So either the path count must be known up to a factor cⁿ with the right c and N(T) bounded below by a construction with freedom √w(ℓ) per arc, or labellings of the path must be turned into labellings of T in bulk. For "end leaf moved one in" the forecast gain is only about 2 % per node, so there the estimates would have to be very sharp.
 
 ## Dead end
 
@@ -109,7 +113,7 @@ First guess: in the limit the two ends of an edge follow one smooth joint law, a
 
 ## Literature (search summaries; not found is not absent)
 
-Nothing found that uses the midpoint rule. It is an elementary identity of the kind used for parity conditions, so it may be known. Nothing found on upper bounds for the number of graceful labellings of a path; the 4^(n−3) in [A338988](https://oeis.org/A338988) is for a different count. [Li, arXiv:2610.34877](https://arxiv.org/abs/2610.34877) (abstract): all trees together have about (2n/(πe))ⁿ labellings up to symmetry.
+Nothing found that uses the midpoint rule. It is an elementary identity of the kind used for parity conditions, so it may be known. Upper bounds for the path: [Correll's repository](https://github.com/bcorrell/Graceful-Permutations) states the stronger one above (README read; paper not seen). The 4^(n−3) in [A338988](https://oeis.org/A338988) is for a different count. [Li, arXiv:2610.34877](https://arxiv.org/abs/2610.34877) (abstract): all trees together have about (2n/(πe))ⁿ labellings up to symmetry.
 
 ## Programs (new, in [`src/shiftorder/outside_in`](../src/shiftorder/outside_in))
 
