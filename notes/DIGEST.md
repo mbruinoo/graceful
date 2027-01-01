@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the counting rule: partners move ever further away)
+
+* [The attempt](partners.md) to give every graceful labelling of the smaller tree its own nearby one of the bigger tree failed: the number of nodes that must change keeps growing, as far as tested.
+
+![six labellings and their partners](../figures/partners.png)
+
 ## 1 Jan (one written size for all large trees, first version)
 
 * [One page](proofs/one_size.md) joins the three cases: every tree with more nodes than a written size (below a tower of 19 tens) is graceful. That all large trees are graceful is F. Folz's result; the numbers are ours. The joining page has had one AI writer and no second reader. Long [claims](explicit_size_search_1jan.md) a far smaller size.
