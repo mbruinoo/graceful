@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the enormous size: a second of its causes has a written fix, not yet checked)
+
+* The spare parts the large-tree proof keeps for the end can be chosen without first deciding which nodes count as busy. [Page](proofs/supplies.md). Argued by one writer, not refereed.
+* Two more causes remain open, and the first fix is still being refereed. So the enormous size is not yet removed.
+
 ## 1 Jan (the opening lemma, second version: made to fit on paper)
 
 * The writer has rewritten [the lemma so that it fits the larger proof](proofs/opening_v2.md). Argued by one writer, not refereed; three conditions are still assumed, so no cause of the enormous size is yet removed.
