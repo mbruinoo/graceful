@@ -79,3 +79,5 @@ Branch `claude/youthful-keller-1aenwz` only; pull (`git pull --no-rebase --no-ed
 5. Referee for section 9 of `notes/proofs/step_B_30dec.md` (done 30 Dec: stands).
 * Added 30 Dec 08:17: do the size counts of §43.8 to §43.10 go through for spines of d, g, i, j (they now have their own Statement D)? One Sonnet session, first only §43.8. Whoever next touches ENDS11's `check.sh`: mend the 1,500 s cap.
 * Added 30 Dec 08:54: Lean for the block step (k leaves at nodes whose numbers add to 0): Hall 1952 for cyclic groups first; Erdős–Ginzburg–Ziv is in Mathlib.
+
+* (Deputy, 1 Jan, asked by the acting helm) Once a day: look for new versions of Long (hexagon 2612.09063), Younso (hexagon 2612.01789, 2612.12998) and Folz (repository). Last looked: 1 Jan, about 12:30 UTC. No timer is set.
