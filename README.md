@@ -7555,3 +7555,13 @@ A path of 10 nodes: at most 45, and 44 occurs. In a tree with few leaves (a shar
 
 * **Why it matters:** the longest lengths do not need stars with 12 leaves. Every large tree with a share of leaves and no busy node is now reached by a start that does not need forks either (above).
 * [Proof](notes/proofs/fronts_B_31dec.md) (reader B, with own check); [referee A](tools/meet/referee/fronts_A.md); first writer [`FRONTS.md`](src/blurred/FRONTS.md).
+
+## 50. What a fixed rule can put back: small steps are shifts, one large step exists
+
+A step of an induction is handed a labelling it did not choose. Suppose it moves the old numbers by a fixed rule (old number x gets the new number φ(x), whatever the tree and the labelling).
+
+* **Theorem (small rules; Proved, 1 Jan 2027, [proof](notes/proofs/fixed_rules_B.md) §§1 to 3).** Let the smaller trees have m nodes and let the step add s, with m ≥ 3s + 3. If the new lengths are different in every graceful tree on m nodes, then φ is a shift or a mirror image. If v stays on 0, the only thing it can add is **s leaves on v**.
+* **Scope.** It says nothing about a step that looks at the tree or its labelling first, that treats the two sides differently, that is only asked to work on a narrower kind of labelling, or that adds more than about a third of the small tree.
+* **Theorem (stretch; Proved, same page §4).** From any graceful labelling with v on 0: multiply all numbers by an odd k and fill the numbers between, edge by edge, by a recipe that does not depend on the labelling. The construction is that of fattening (§15), which asked for a growth placement; what is added is that any graceful labelling with v on 0 will do, and that each edge may have its own recipe. Blowing up into blocks: Koh, Rogers and Tan; Burzio and Ferrarese. ![stretch by 3](figures/fresh_eyes.png)
+* Both by hand. Readers: [A](tools/meet/referee/fresh_eyes_A.md), [B](notes/proofs/fixed_rules_B.md), [fresh](tools/meet/referee/fixed_rules_fresh.md) (all AI).
+* **Next to it, not refereed:** the [hole lemma](notes/large_rules.md), a large step that needs no repeated branches.

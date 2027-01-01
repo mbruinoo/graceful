@@ -1,6 +1,6 @@
 # Fresh eyes: what can be put back into every labelling (1 January 2027)
 
-Brief: [fresh eyes](briefs/2027-01-01_fresh_eyes.md). One session on the stronger model. All three theorems below are **passed by [referee A](../tools/meet/referee/fresh_eyes_A.md) (1 Jan), reader B still to come**, so none is called Proved yet. Programs: [`src/fresh_eyes/`](../src/fresh_eyes).
+Brief: [fresh eyes](briefs/2027-01-01_fresh_eyes.md). One session on the stronger model. All three theorems below are **passed by [referee A](../tools/meet/referee/fresh_eyes_A.md) (1 Jan), then reader B and a fresh reader: Proved in the clean page** [`fixed_rules_B`](proofs/fixed_rules_B.md). Programs: [`src/fresh_eyes/`](../src/fresh_eyes).
 
 ## Result first
 
