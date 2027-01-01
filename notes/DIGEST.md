@@ -5,6 +5,13 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (longest lengths; a clean proof)
+
+* [The longest lengths](longest_lengths.md): ask that the few longest edge lengths all occur; for large enough trees the path has the fewest ways. Written, not yet checked by a second reader. It is still short of graceful labelling.
+* [The clean proof about the average](proofs/path_mean_B.md): written and passes its own check. One new part has had only one reader.
+
+![the three longest edges, and the path's lead](../figures/longest_lengths.png)
+
 ## 1 Jan (the average holds up)
 
 * [The second reader](../tools/meet/referee/path_mean_A.md) found no gap in the argument about the path's average. Part of it is already known and needs more credit. A clean rewrite is still to come before it can count as proved.
