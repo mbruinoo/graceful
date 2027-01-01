@@ -1,5 +1,7 @@
 # Long's claimed bound 10^550000: how it works, and a first attack (1 Jan 2027 UTC)
 
+*Added 1 Jan, later: [a stronger reader](proofs/pair_theorem.md) followed the pair theorem (§2, step 1) and found no gap. Used alone in our proof it does **not** lower the height, as this page hoped: the ladder of degree limits costs as much by itself.*
+
 **He avoids our exponentials in two places, both checkable without the rest of his paper: (1) a matching theorem whose rows (whole pieces of the tree) need only be a small power of n in size, and (2) degree thresholds that are fixed powers of n, with no ladder of scales. The long-stretch case (Part V5 §1) is our route (Folz's) with smaller constants; no error was found in what was checked by hand. No verdict on the whole: about a third of the text was read.**
 
 Source: C. D. Long, *An explicit order bound for graceful trees*, [hexagon 2612.09063v4](https://hexagonmath.org/2612.09063v4), 131 pages, CC BY-SA 4.0. Primarily AI-generated, not refereed, not formally verified. His theorem is **a claim**, not Proved here. One AI reader (Sonnet); nothing of his was run or copied. Brief: [long_bound_map](briefs/2027-01-01_long_bound_map.md). Lengths of quantities below are in his letters; N = edges, n = nodes, H ≥ n/2.
