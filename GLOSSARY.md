@@ -1849,3 +1849,9 @@ A move between two trees with the same number of nodes. Take two nodes x and y j
 Draw the linear diagram of a graceful labelling and mark the middle of every arc. Let c be the centre of the line. Square each middle's distance from c and add them up. That total is always n(n−1)/8, plus half of (degree − 2)·(distance of the node from c)² added over all nodes. A leaf has degree 1, so it lowers the total; a branch node raises it. Example: the path numbered 0, 3, 1, 2 has middles 1.5, 2 and 1.5 and centre 1.5, so the total is 0.25. In the notes the total is called the *spread*. See [the path has the fewest](notes/path_outside_in.md).
 
 ![two trees with 9 nodes, with the middle of every arc marked](figures/path_outside_in.png)
+
+## Gluing at 0
+
+Take two trees, choose a node in each, and make the two chosen nodes one node. Count the graceful labellings with 0 on the chosen node. Example: one tree has 2 of them, the other has 1, and the glued tree has 6. The guess is that the glued tree never has fewer than the product, apart from a small known family. See [the note](notes/gluing.md).
+
+![two small trees glued at the node numbered 0](figures/gluing.png)

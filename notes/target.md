@@ -1,5 +1,7 @@
 # The declared target
 
+**Target from 1 Jan 2027, evening UTC:** the [gluing inequality](gluing.md) (README §60): one statement about two rooted trees glued at 0 that implies the conjecture. First wanted: any part S beyond one edge that can be glued to every T. The path conjecture (§59) rests.
+
 **1 Jan 2027, 13:43 UTC: step 1 is done.** Every tree with at least n₀ nodes is graceful, n₀ below a tower of 19 tens (**Proved**, [page](proofs/one_size.md), README §58). What is left is every tree from 36 nodes to there, or to 10^550000 if Long's claim holds.
 
 **1 Jan 2027, 12:32 UTC: step 1 is claimed by someone else.** C. D. Long, [every tree with n ≥ 10^550000 is graceful](https://hexagonmath.org/2612.09063v4) (unrefereed; [found today](explicit_size_search_1jan.md)). So one written size for all trees is no longer a goal for its own sake. We finish the third case already running, as an independent and refereed route, [read Long's proof](long_bound_map.md) for the step that avoids our exponentials, and then put the effort where nobody has a claim: the trees from 36 nodes up to the cutoff.

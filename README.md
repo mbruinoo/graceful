@@ -7683,3 +7683,13 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 * **Towards all lengths.** L_j = number of numberings in which all of the j longest lengths occur; j = n−1 is the conjecture above. For j = 3 the path alone has the fewest, for every n ≥ 6: **Proved** ([proof](notes/proofs/longest_lengths_B.md); 6 to 16 nodes by two programs, the rest by hand). The same for each fixed j ≥ 2 once n ≥ (2^14·j)^(2j²): **Proved** (same page; [fresh reader](tools/meet/referee/longest_lengths_fresh.md)); for every j at 7 to 12 nodes (Observation). Open: j a fixed share of n.
 * **Why this way.** All trees compared have the same number of nodes, and the path, where adding leaves gets stuck (§32), is the starting point. Csikvári's [tree shift](GLOSSARY.md#tree-shift) leads from it to every tree. One shift alone does not do: some lower the count, from 8 nodes on.
 * **Nearest work.** [Anick 2016](https://doi.org/10.1016/j.dam.2015.05.031) counts all trees to 17 nodes and remarks that trees with one long path have unusually few labellings; no minimum is stated there. Path counts: [A006967](https://oeis.org/A006967).
+
+## 60. Gluing at 0
+
+**Conjecture (1 Jan 2027).** Let Z(T) be the number of graceful labellings of a rooted tree with 0 on the root. Glue two rooted trees with at least 2 nodes each at their roots. **The glued tree has at least max(1, Z(T)) · max(1, Z(S)) such labellings**, except when it is a root joined to the middles of two stars that fails Van Bussel's divisor rule (§5). By a short induction it implies the Graceful Tree Conjecture, and Van Bussel's conjecture on which nodes can carry 0 ([note](notes/gluing.md), unrefereed).
+
+![a tree with 2 labellings and a tree with 1, glued at 0: 6 labellings](figures/gluing.png)
+
+* **Evidence.** All 33,960 pairs whose glued tree has at most 13 nodes (one program; a second to 9).
+* **Known cases.** One more leaf at the root; either part with an α-labelling that fits (Huang, Kotzig and Rosa 1982). Open: everything else, already a leg of 2 nodes.
+* **Where it comes from.** §59 for spiders, with 0 on the first node of the moved leg ([note](notes/one_number_fixed.md)).
