@@ -6,9 +6,9 @@
 
 Large trees are, as far as we can check, done by Folz (21 Dec 2026; his Lean proof built here, [record](folz_lean_check_1jan.md)), with no size stated. So what is left is **every tree below an unknown size.** The path, in this order:
 
-1. **The size.** Where does "large enough" stop being a number, and which step makes it huge? ([brief](briefs/2027-01-01_cutoff_map.md))
-2. **The method at real sizes.** From how many nodes on does placing most of the tree and finishing with a reserve work in practice, and what fails first? ([brief](briefs/2027-01-01_middle_case_small.md))
-3. **A rule for every size** (the induction): a property every tree has that survives adding leaves, now with what 1 and 2 show; a fixed reserve is the first candidate.
+1. **The size.** Where does "large enough" stop being a number, and which step makes it huge? **Answered 1 Jan: far too large for any computer check** ([map](cutoff_map.md)).
+2. **The method at real sizes.** From how many nodes on does placing most of the tree and finishing with a reserve work in practice, and what fails first? **Answered 1 Jan for simple rules:** numbering most of the tree fails first ([report](../src/reserve/REPORT.md)).
+3. **A rule for every size** (the induction): a property every tree has that survives adding leaves, now with what 1 and 2 show; a fixed reserve was the first candidate and **fails**: the reserve needed grows with the tree ([report](../src/reserve/REPORT.md)). Now: a [stocktake](briefs/2027-01-01_rules_stocktake.md) of every rule we have tried.
 4. **Disproof:** kept in view. By Folz a counterexample cannot be large, by computer it has at least 36 nodes; so look where labellings are rarest for their size.
 
 *Set aside:* more theorems for large trees; which large trees have an α-labelling (ours and worth a paper, but not on this path). The older options below stand as history.
