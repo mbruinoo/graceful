@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the joined argument: a last reader finds no gap)
+
+* [A fresh reader](../tools/meet/referee/middle_case_fresh.md) found no gap and no wrong constant in the joined argument, and no step of the original large-tree proof left without a counterpart. All readers are AI models; the status is the helm's to set.
+
 ## 1 Jan (the joined argument: a clean rewrite holds)
 
 * [A second reader](proofs/middle_case_B.md) rewrote the joined argument, compared it with the original large-tree paper and found no gap and nothing still borrowed without proof. It says "large enough" for these trees is at most 16 stacked exponentials. All readers are AI models; the status is the helm's to set.

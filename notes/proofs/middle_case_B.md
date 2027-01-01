@@ -21,7 +21,7 @@ Why it matters: that such a size exists is a theorem of F. Folz. In the order of
 | 5 | *Finish.* The missing long lengths, then the missing nodes, are placed one by one from lists kept in reserve | §7 here | |
 | 6 | *Exact end.* The windows left open absorb all that is left over, every number and length once | **Lemmas R and P**, [reserve_B](reserve_B.md); parity: §8 here | [reserve](../../figures/reserve.png) |
 
-**Is anything still taken from Folz's text without a proof of ours? No.** The statements used are the six in bold above, proved on our pages, and what is proved below. §10 compares the page with his §§13 to 16, step by step.
+**Is anything still taken from Folz's text without a proof of ours? No.** The statements used are those in bold above, proved on our pages (twice with a number read off the proof: §3, addition 1, and C = 5), and what is proved below. §10 compares the page with his §§13 to 16, step by step.
 
 ## 2. Words, and the constants
 
@@ -159,7 +159,7 @@ Go through the nodes: first the ends of open path windows, then each piece from 
 
 Together 214δr+73ωH+8C+1, and 8C+1 = 41 ≤ 4ωH.
 
-*Second claim.* All open windows together have anchor a with weight at most ξ, and one of them with chance at most 6ξ/(τH). Hits of F below r: ξ(δr+C). Forbidden contact length: at most ωH+1 values a for each of m₀ ≤ τH windows, 6ξ(ωH+1). Forbidden length to the node before: given a, at most 4ω+10ω = 14ω, times the total weight ≤ ξH. Contact not positive: at most a\*+1 values a, ξ(δR+1). As ξ ≤ 1/200, the sum is below δr+20ωH. ∎
+*Second claim.* All open windows together have anchor a with weight at most ξ, and one of them with chance at most 6ξ/(τH). Hits of F below r: ξ(δr+C). Forbidden contact length: at most ωH+1 values a for each of m₀ ≤ τH windows, 6ξ(ωH+1). Forbidden length to the node before: given a and e₀, that node's first number is independent and has no exchange (it is next to a window), so at most 4ω, and 10ω for a new one: 14ω, times the total weight ≤ ξH. Contact not positive: at most a\*+1 values a, ξ(δR+1). As ξ ≤ 1/200, the sum is below δr+20ωH. ∎
 
 **L1 to L4 of [Lemma P](reserve_B.md) hold.** L1: the shifts; the exchange changes only the Z's. L2: §4.2, with 6ξ/(τH) ≤ 1/(τH). L3: 4/H ≤ 5/H, by δ ≤ 1/100. L4: the two nodes outside an open path window are different and no edge joins two windows, so no two edges join the same two nodes of reference. Each node of reference has at most one contact: a mobile node has at most one site as neighbour (O2, item 5), and a path window has none (Lemma 1, item 1), so neither has the pair of its ends.
 
@@ -173,7 +173,7 @@ Let λᵢ be the share of site i. By Lemma 1, item 5, Σλᵢ ≤ 1−0.9η.
 
 *Ladder.* λ_(j+1) = κ(λ_j), I = ⌈40K₀/ω⌉. The I ranges (λ_(j+1), λ_j] are disjoint and there are at most 2H contacts. So for some j the sites with share in this range have at most 2H/I contacts. Give up the pieces with such a contact: at most 2K₀H/I ≤ ωH/20 nodes and 2·2K₀H/I ≤ ωH/10 edges. Put λ = λ_j. Shares are those before giving up.
 
-*Windows, many hubs.* There are fewer than 1/λ_I listed sites, each with fewer than βn ≤ ηλ_I n/2000 window parents. So of the ηn/600 windows of Lemma 1 at least ηn/1000 > τH remain. Path windows have no contacts. *One hub:* of the at least βn window parents at h at least βn/4 > τH can be used ([contacts_B](contacts_B.md) §5.5: losses, then the coins of the supplies, then pieces given up). h is listed, since its share is above β/2 > λ₀. *The choice looks at contacts and supplies only, so it comes before §4.2.*
+*Windows, many hubs.* There are fewer than 1/λ_I listed sites, each with fewer than βn ≤ ηλ_I n/2000 window parents. So of the ηn/600 windows of Lemma 1 at least ηn/1000 > τH remain. Path windows have no contacts. *One hub:* of the at least βn window parents at h at least βn/4 > τH can be used ([contacts_B](contacts_B.md) §5.5, where the count is written in full from the losses and (0) of the supplies: losses, then the coins of the supplies, then pieces given up). h is listed, since its share is above β/2 > λ₀. *The choice looks at contacts and supplies only, so it comes before §4.2.*
 
 *Listed sites have low numbers.* Such a site has more than λH > D\* neighbours, so it is in E, and at most 4/λ nodes have that many. By O2, item 6, cᵢ ≤ 80Λ′/λ, cᵢ its local number.
 
@@ -193,7 +193,7 @@ for n ≥ N(η) (§9, row 5). That is the hypothesis of Lemma Q. ∎
 
 ## 6. The selection
 
-Apply Lemma Q to the proposals of the pieces together with the rows of Lemma R, which use objects of their own. Objects: at most 7H from the tree, 12H from the reserve, and the pairs. *Left out before:* proposals that use a number or length twice, weight at most 576K₀²(5/(ωτ))⁴ (Lemma P); what Lemma C drops.
+Apply Lemma Q to the proposals of the pieces together with the rows of Lemma R, which use objects of their own. *No number or length is used twice through two different objects:* a number is open for ordinary use only outside A and P; as a pair or alone, §5 excludes both at once; and all numbers in A, both ends of pairs included, are different (Lemma R, item 1). Lengths likewise. Objects: at most 7H from the tree, 12H from the reserve, and the pairs. *Left out before:* proposals that use a number or length twice, weight at most 576K₀²(5/(ωτ))⁴ (Lemma P); what Lemma C drops.
 
 * *Scores* (divided by 3K₀; error at most 3K₀eH ≤ ωH/10 after multiplying back): nodes placed; edges placed; open windows; for each r the lengths among the r longest, and for leaves the open parents below r; for the reserve 1 for each row.
 * *Further counts:* those of Lemma R; the sizes of A, P, D, A∩[0, r); the lists below. Each is within H^(q−1/3) of its mean, as [stated after Lemma Q](contacts_B.md).
