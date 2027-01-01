@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (why the path might have the fewest)
+
+* [The note](path_outside_in.md): a short rule says the path's arcs are held close to the middle of the line, which may be why it has so few labellings. The rule and two things that follow are not yet checked by a second reader; no new route to all trees.
+
+![two trees with their arc midpoints, and the counts](../figures/path_outside_in.png)
+
 ## 1 Jan (two checks pass)
 
 * A second reader found no gap that matters in [the longest lengths argument](../tools/meet/referee/longest_lengths_A.md) (two sentences need a fix) or in [the new part of the average proof](../tools/meet/referee/path_mean_sec6.md).
