@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the gap argument checked; the enormous size not yet shrunk)
+
+* The argument about leaving gaps for parts added later, and the limit on two gaps, were attacked by a second AI reader: [no gap found](../tools/meet/referee/holes_A.md). The limit holds only for gaps of the one shape studied. Not yet rewritten by a further reader, so not marked proved.
+* [Shrinking the size](no_gap_in_degrees.md) beyond which large trees are claimed graceful: stopped early with no result; the obstacle has four parts. One AI reading.
+
 ## 1 Jan (cutting a tree into equal small pieces: works, but too few trees cut that way)
 
 * If a tree splits into equal-sized pieces that fit each other at the joints, the problem becomes the same problem on a much smaller tree. [Page](coarse_tree.md). Argued, not refereed; the core is Koh, Rogers and Tan, 1980.
