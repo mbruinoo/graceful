@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (0 on a named node, scan)
+
+* [The scan of small cases](zero_anywhere_scan.md) found no counterexample: 0 fails only on the exceptions already known.
+
 ## 1 Jan (gluing rules checked)
 
 * [The two building rules](../tools/meet/referee/gluing_rules_A.md) for joined trees are right. One row of the page needs an extra condition, one count was too pessimistic, and one consequence was already known and needs credit.

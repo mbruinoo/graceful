@@ -21,11 +21,11 @@
 | **1.** Pushing | argument, unrefereed; no failure on all pairs glued to 13 nodes; 36,885 built labellings verified |
 | **2.** Exchange, and gluing with enough leaves at the root | argument, unrefereed; 19,600 built labellings verified |
 | **3.** T has one limb and Z(T) ≥ 1: legs of 2m−2 and of 2m−1 nodes can be hung (m ≥ 2 edges) | argument, unrefereed |
-| **4.** Fixed S with s edges: it can be hung on every T with Z(T) ≥ 1 in which fewer than ⌊(m+s)/s⌋/s edges are not leaves at the root | argument, unrefereed |
+| **4.** Fixed S with s edges and Z(S) ≥ 1: it can be hung on every T with Z(T) ≥ 1 in which fewer than ⌊(m+s)/s⌋/s edges are not leaves at the root | argument, unrefereed |
 | **5.** Some Z_k ≥ 1 with k ≥ 1, unless T is a star at its centre | **Observation**, to 13 nodes (second program to 9) |
 | **6.** Z_1(T) ≥ 1 whenever it fits (k ≤ m − q, q limbs) | **Fails**, smallest: planted star with 2 leaves (4 nodes). Rare: 6 of 1,841 at 11 nodes, 73 of 4,765 at 12 |
 | **7.** Parity rule: all nodes but the root of odd degree, q and k odd, then Z_k = 0 | argument, unrefereed |
-| **8.** Rules 1 and 2, with the one-node move of section 3, settle the leg of 2 for every T with Z(T) ≥ 1 | **Fails**; at 11 nodes 4 of 1,837 trees are left over, at 12 nodes 37 of 4,757 |
+| **8.** Rules 1 and 2, with the one-node move of section 3, settle the leg of 2 for every T with Z(T) ≥ 1 | **Fails**, smallest: the planted star with 2 leaves (4 nodes). With rule 2 applied in full ([referee A](../tools/meet/referee/gluing_rules_A.md)) none is left over at 11 nodes and 3 at 12 |
 
 ---
 
@@ -49,9 +49,9 @@ All numbers 0, …, m+s and all lengths are used once. The k and both labellings
 
 Scale a labelling of S by q: numbers 0, q, …, sq, lengths q, …, sq. Leaves of the root on q, …, sq use the same numbers and the same lengths. So one can stand for the other. ∎ The smallest case: leaves on q and 2q against the leg 2q, q.
 
-*Enough leaves.* Keep T on 0, …, m and take q = m+1. Up to s(m+1) there are (s−1)m numbers left: give them to leaves of the root. More leaves can always be added on top. With T and S exchanged: (m−1)s. ∎ Theorem 13 of the [README](../README.md) is a relative: many copies of S in place of leaves.
+*Enough leaves.* Keep T on 0, …, m and take q = m+1. Up to s(m+1) there are (s−1)m numbers left: give them to leaves of the root. More leaves can always be added on top. With T and S exchanged: (m−1)s. ∎ Theorem 13 of the [README](../README.md) is a relative: many copies of S in place of leaves. That some number of leaves always does it is known, for any tree and any node and with no condition on Z: [Superdock](https://arxiv.org/abs/1403.1564), Corollary 5.10 (no bound stated). What is added here is the bound on j.
 
-*Fixed S (item 4).* Add s leaves on m+1, …, m+s. Call a number missing if no leaf of the root has it. Each missing number spoils at most s values of q, and q runs to ⌊(m+s)/s⌋. So some q is left. Exchange; as many leaves remain as T had. ∎
+*Fixed S (item 4).* Here Z(S) ≥ 1, for the exchange. Add s leaves on m+1, …, m+s. Call a number missing if no leaf of the root has it. Each missing number spoils at most s values of q, and q runs to ⌊(m+s)/s⌋. So some q is left. Exchange; as many leaves remain as T had. ∎
 
 ## 3. The nearest labellings (leg of 2)
 
@@ -63,7 +63,7 @@ It is right exactly when that node is next to the root and its other neighbours 
 
 ## 4. What the rules reach
 
-* **Leg of 2, T to 11 nodes.** Pushing alone: 1,831 of 1,837 at 11 nodes. With exchange and the one-node move of section 3, left over at 11 nodes: the planted star, the root with two limbs (a path of 3 nodes, and the middle of a star with 6 leaves), D(5,3), D(4,4). At even n the left-over trees listed are mostly parity cases.
+* **Leg of 2, T to 11 nodes.** Pushing alone: 1,831 of 1,837 at 11 nodes. With exchange and the one-node move of section 3, and rule 2 applied to any labelling of T with two more leaves ([referee A](../tools/meet/referee/gluing_rules_A.md)), the numbers left over at 4 to 12 nodes are 1, 0, 1, 1, 1, 3, 5, 0, 3. The three at 12 nodes are planted (the root has one neighbour c); under c: a leaf and a node with 8 leaves, or three leaves and a node with 6 leaves, or 10 leaves. (`cover.cpp` uses rule 2 in one restricted way only, so its own left-over list is longer.)
 * **Any pair with Z(T), Z(S) ≥ 1, to 13 nodes.** Pushing one way or the other gives a labelling for 16,111 of 17,094 pairs at 13 nodes, and already the whole product Z(T)·Z(S) for 11,525. This leans on small size: one of two small trees nearly always has an α-labelling with 0 on the root. It should fall as both parts grow.
 
 *Parity (item 7).* Over the edges, the sum of the two end numbers has the parity of the length. So Σ degree·number ≡ m(m+1)/2. If all nodes but the root have odd degree, the left side is m(m+1)/2 − qk. So qk is even. ∎ It explains 9 of the 11 zeros at k = 1 at 8 nodes, and none at 7 or 9.
@@ -90,7 +90,7 @@ It is right exactly when that node is next to the root and its other neighbours 
 
 ## Literature (one search, summaries)
 
-Gluing with an α-part is Huang, Kotzig and Rosa 1982 (Lemma 2.1); there the glued node need not keep 0. Pushing is the same idea of an α-part outside and the other part in its gap, with the root kept on 0 and a different demand on T. Nearest found: a [2026 paper on spiders](https://arxiv.org/abs/2605.14295) joins a node u to the end of a path when u's number meets a bound (summary only). Chung and Hwang 1981 is unread.
+Gluing with enough leaves at a node: [Superdock](https://arxiv.org/abs/1403.1564) §5.2, Corollary 5.10 (existence, no bound). Gluing with an α-part is Huang, Kotzig and Rosa 1982 (Lemma 2.1); there the glued node need not keep 0. Pushing is the same idea of an α-part outside and the other part in its gap, with the root kept on 0 and a different demand on T. Nearest found: a [2026 paper on spiders](https://arxiv.org/abs/2605.14295) joins a node u to the end of a path when u's number meets a bound (summary only). Chung and Hwang 1981 is unread.
 
 ## Programs ([`src/glue/cases`](../src/glue/cases), `sh run.sh DIR`, about 3 minutes)
 

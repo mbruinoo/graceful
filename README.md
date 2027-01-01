@@ -7691,5 +7691,5 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 ![a tree with 2 labellings and a tree with 1, glued at 0: 6 labellings](figures/gluing.png)
 
 * **Evidence.** All 203,073 pairs whose glued tree has at most 15 nodes (two programs to 14), and about 112,000 larger pairs chosen to break it ([referee A](tools/meet/referee/gluing_A.md)). It is exactly tight at every size: two stars with a and a+2 leaves, a odd.
-* **Known cases.** One more leaf at the root. [Two rules](notes/gluing_cases.md) (unrefereed; the first in the spirit of Huang, Kotzig and Rosa 1982) give more, among them: any two parts, once enough leaves hang at the root as well. Open: everything else, already a leg of 2 nodes on every tree.
+* **Known cases.** One more leaf at the root. [Two rules](notes/gluing_cases.md) (unrefereed; the first in the spirit of Huang, Kotzig and Rosa 1982) give more, among them: any two parts, once enough leaves hang at the root as well (that enough leaves always do is [Superdock](https://arxiv.org/abs/1403.1564), Corollary 5.10; the note adds a bound when both counts are at least 1). Open: everything else, already a leg of 2 nodes on every tree.
 * **Where it comes from.** §59 for spiders, with 0 on the first node of the moved leg ([note](notes/one_number_fixed.md)).
