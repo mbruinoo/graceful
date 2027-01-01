@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (how Long's claimed size works)
+
+* [The map](long_bound_map.md): two ideas let Long avoid our towers of exponentials, and both can be checked on their own. About a third of the 131 pages was read and nothing wrong was found there; that is not a verdict on the whole.
+
 ## 1 Jan (someone else has claimed a size, and a much smaller one)
 
 * [The search](explicit_size_search_1jan.md): C. D. Long [claims](https://hexagonmath.org/2612.09063v4) (27 Dec) that every tree with at least 10^550000 nodes is graceful, far below our own size for the middle case. Mostly AI-written, not refereed, proof not read by us. Our README does not mention it yet.
