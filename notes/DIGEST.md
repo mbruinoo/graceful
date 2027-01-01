@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the spare moves: a clean rewrite holds)
+
+* [A second reader](proofs/reserve_B.md) rewrote the two statements about spare moves for repairs, found no gap and changed no argument. The status is the helm's to set.
+
+![a repair by opening a spare row](../figures/reserve.png)
+
 ## 1 Jan (all the parts joined: a first draft, unchecked)
 
 * [The joined page](proofs/middle_case.md) puts the pieces into one argument for trees with a fixed share of leaves and of non-leaves. The writer finds no join that fails and says how large "large enough" is: at most 16 exponentials stacked. One writer, no referee, so not yet a result.
