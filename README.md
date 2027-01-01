@@ -7686,10 +7686,10 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 
 ## 60. Gluing at 0
 
-**Conjecture (1 Jan 2027).** Let Z(T) be the number of graceful labellings of a rooted tree with 0 on the root. Glue two rooted trees with at least 2 nodes each at their roots. **The glued tree has at least max(1, Z(T)) · max(1, Z(S)) such labellings**, except when it is a root joined to the middles of two stars that fails Van Bussel's divisor rule (§15). By a short induction it implies the Graceful Tree Conjecture, and Van Bussel's conjecture on which nodes can carry 0 ([note](notes/gluing.md), unrefereed).
+**Conjecture (1 Jan 2027).** Let Z(T) be the number of graceful labellings of a rooted tree with 0 on the root. Glue two rooted trees with at least 2 nodes each at their roots. **The glued tree has at least max(1, Z(T)) · max(1, Z(S)) such labellings**, except when it is a root joined to the middles of two stars that fails Van Bussel's divisor rule (§15). Where a count is 0 this contains Van Bussel's 2004 conjecture on which nodes can carry 0, which alone implies the Graceful Tree Conjecture. What is new is the **product**: if both counts are at least 1, the glued count is at least Z(T)·Z(S) ([note](notes/gluing.md)).
 
 ![a tree with 2 labellings and a tree with 1, glued at 0: 6 labellings](figures/gluing.png)
 
-* **Evidence.** All 74,708 pairs whose glued tree has at most 14 nodes (one program; a second to 9).
-* **Known cases.** One more leaf at the root; either part with an α-labelling that fits (Huang, Kotzig and Rosa 1982). [Two rules](notes/gluing_cases.md) (unrefereed) give more, among them: any two parts, once enough leaves hang at the root as well. Open: everything else, already a leg of 2 nodes on every tree.
+* **Evidence.** All 203,073 pairs whose glued tree has at most 15 nodes (two programs to 14), and about 112,000 larger pairs chosen to break it ([referee A](tools/meet/referee/gluing_A.md)). It is exactly tight at every size: two stars with a and a+2 leaves, a odd.
+* **Known cases.** One more leaf at the root. [Two rules](notes/gluing_cases.md) (unrefereed; the first in the spirit of Huang, Kotzig and Rosa 1982) give more, among them: any two parts, once enough leaves hang at the root as well. Open: everything else, already a leg of 2 nodes on every tree.
 * **Where it comes from.** §59 for spiders, with 0 on the first node of the moved leg ([note](notes/one_number_fixed.md)).
