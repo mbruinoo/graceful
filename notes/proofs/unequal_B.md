@@ -10,7 +10,7 @@
 | **Theorem 13 (A)** (§3) | **holds as changed** (numbers for the caps) |
 | **Theorem 13 (B)** and its general form (§4) | **breaks as written** at the height bound; **holds as changed**: u_j for each part from its own branch nodes |
 | corollary (§5) | what is done and what is left |
-| **Theorem 15** (§6, my own lead; new, read by nobody else) | **the wall stops α-labellings in rows, not graceful ones.** *Every tree with all degrees at most Δ and all stretches at least C_Δ·(ln N)³ long is graceful.* The trees Y are among them |
+| **Theorem 15** (§6, my own lead; found independently, contained in an earlier claim by Folz, see there; unrefereed) | **the wall stops α-labellings in rows, not graceful ones.** *Every tree with all degrees at most Δ and all stretches at least C_Δ·(ln N)³ long is graceful.* The trees Y are among them |
 
 A *stretch* is a bare path between two nodes that are leaves or branch nodes; its length is its number of edges. N edges, m stretches, L leaves, B branch nodes, Δ ≥ 3 the largest degree, at least 3 leaves (a path is Classical), ln the natural logarithm.
 
@@ -235,7 +235,7 @@ Fix Δ; c > 0 is the number of [Theorem V](vanishing_B.md); n large. Let all str
 
 ## 6. Own lead: past the wall, with the shortest edges inside one row
 
-*New; read by nobody else; please have it refereed on its own.*
+*An independent proof; unrefereed; please have it refereed on its own.*
 
 > **Theorem 15.** *Every tree with N edges, all degrees at most Δ, and all stretches of length at least*
 >
@@ -336,7 +336,7 @@ One sorting before row R; the orders are: E, cap, arc, …, cap, E′ (T₁); E,
 
 *Smallest places:* (P) and the count of short edges in special pieces of T₂ (6.3); the case σ = 1 with r₁; step 1 of 6.4; that §4's first part never uses the second. *Next:* (1) stretches shorter than (ln N)³: pieces of bounded size in place of branch nodes (UNEQUAL §4). In T₂ sides are free, which should help. (2) Unbounded degrees: Δ enters through m ≤ ΔB and the kinds. (3) Is there an α-labelling of Y at all?
 
-*Prior work.* Skolem sequences are used for graceful labellings elsewhere ([README](../../README.md) names some uses). One short web search found no statement like Theorem 15. Equal subdivision of a graceful tree: Burzio, Ferrarese 1998. Zhang, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1): few leaves; claims for all large trees (Younso, [hexagon 2612.01789](https://hexagonmath.org/2612.01789)): neither checked by us, nothing taken from them.
+*Prior work.* Skolem sequences are used for graceful labellings elsewhere ([README](../../README.md) names some uses). One short web search by the writer found no statement like Theorem 15; **Folz (above) was found afterwards and contains it.** Equal subdivision of a graceful tree: Burzio, Ferrarese 1998. Zhang, [hexagon 2612.06107v1](https://hexagonmath.org/2612.06107v1): few leaves; claims for all large trees (Younso, [hexagon 2612.01789](https://hexagonmath.org/2612.01789)): neither checked by us, nothing taken from them.
 
 ## 7. Changes against UNEQUAL.md
 
