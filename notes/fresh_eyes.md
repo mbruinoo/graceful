@@ -1,12 +1,12 @@
 # Fresh eyes: what can be put back into every labelling (1 January 2027)
 
-Brief: [fresh eyes](briefs/2027-01-01_fresh_eyes.md). One session on the stronger model. All three theorems below are **arguments by one writer, not refereed**, so none is called Proved. Programs: [`src/fresh_eyes/`](../src/fresh_eyes).
+Brief: [fresh eyes](briefs/2027-01-01_fresh_eyes.md). One session on the stronger model. All three theorems below are **passed by [referee A](../tools/meet/referee/fresh_eyes_A.md) (1 Jan), reader B still to come**, so none is called Proved yet. Programs: [`src/fresh_eyes/`](../src/fresh_eyes).
 
 ## Result first
 
 An induction is handed a labelling it did not choose. This page asks which steps work on *whatever* labelling is handed over, when the step moves the old numbers by a fixed rule (old number x becomes φ(x)).
 
-* **A step that always works, and is large (Theorem A, stretch).** Take any graceful labelling of any tree T′ with v on 0. Multiply every number by 3 (or any odd k) and fill the numbers between with new nodes, by a recipe read off the tree and not off the labelling. The result is graceful, v still on 0. It cuts a tree of n nodes down to about n/k in one step.
+* **A step that always works, and is large (Theorem A, stretch).** Take any graceful labelling of any tree T′ with v on 0. Multiply every number by 3 (or any odd k) and fill the numbers between with new nodes, by a recipe read off the tree and not off the labelling. The result is graceful, v still on 0. It cuts a tree of this form on n nodes down to about n/k in one step.
 * **Small steps of this kind are almost nothing (Theorems B and C).** Let the smaller tree have m nodes and the step add s, with m ≥ 3s + 3. If the rule keeps the edge lengths different in every graceful tree on m nodes, then it is a shift or a mirror image. After a shift, the new nodes can hang only at nodes whose numbers are within s of an end. At v that means exactly a piece with an α-labelling in which v is next to the gap; **if v is to stay on 0, exactly s leaves on v.**
 * So between "leaves on v" and "make the tree at least about a third larger" no fixed number rule that leaves v on 0 does anything except add leaves on v ([referee A](../tools/meet/referee/fresh_eyes_A.md) added the condition on v). This is consistent with, but does not explain, what [exceptions §6](exceptions.md) measured to 14 nodes (no small piece goes back into every labelling): that section tests ready labellings and opens slots chosen from the labelling, which these theorems do not cover.
 * **What it does not do.** It proves no new tree class from nothing (T′ must have a labelling with v on 0), and it does not rule out steps that look at the labelling before choosing the move, such as opening a slot that is known to be ready.
@@ -50,7 +50,7 @@ The point is the symmetry of −h … h: **the recipe never needs to know which 
 * Number of recipes per edge: 3, 31, 675, 25,231 for k = 3, 5, 7, 9; one-to-one: 2, 6, 28, 244 (`check.py maps 4`).
 * T′ is arbitrary, a long thin spider for instance. Whether a given T could also be reached by leaves and pairs was not examined, so no claim is made that it could not.
 
-**Method and nearest results.** Blowing each number up to a block of k is the method of Koh, Rogers and Tan ([notes](papers_read_5.md)) and of Burzio and Ferrarese. In those, the blocks are themselves copies of one graceful tree that fills the lengths between multiples of k. Here the blocks carry no edges except at v; the copied edges fill all lengths themselves, and each may follow its own recipe. We have not found this form in what we have read. Nearest unread: [*A substitution theorem for graceful trees and its applications*](https://gnosis.library.ucy.ac.cy/handle/7/54500), which a search describes as joining graceful trees that need not be identical. Two web searches only.
+**Method and nearest results.** Blowing each number up to a block of k is the method of Koh, Rogers and Tan ([notes](papers_read_5.md)) and of Burzio and Ferrarese. In those, the blocks are themselves copies of one graceful tree that fills the lengths between multiples of k. Here the blocks carry no edges except at v; the copied edges fill all lengths themselves, and each may follow its own recipe. **In this notebook the window argument and the leaf form were already there:** [README §15](../README.md#15-composition-fattening-and-explicit-rules-for-spider-families), Theorem 13 (fattening) and core fattening, from a growth placement to a growth placement. What Theorem A adds: any graceful labelling with v on 0 will do, and each edge may have its own recipe. Elsewhere we have not found it in what we have read. Nearest unread: [*A substitution theorem for graceful trees and its applications*](https://gnosis.library.ucy.ac.cy/handle/7/54500), which a search describes as joining graceful trees that need not be identical. Two web searches only.
 
 ## 2. Which two edges can live in one graceful tree
 
@@ -114,7 +114,7 @@ The order of the brief was kept. The five ideas below were written into this fil
 
 * **I1 Fails** at 6 nodes: both sums are 0 for the path of 6. Both vanish for every tree when n is 3 mod 4. At 10 nodes 5 trees of 106 have both 0 (`counts.cpp`).
 * **I2 Fails** at 8 nodes: `((()())((()())))`, with copies counted once. It was already dead in the [stocktake](rules_stocktake.md) (the "drawings" row).
-* **I3** was not in the dead list: became Theorem A.
+* **I3** was not in the dead list, but its construction was in README §15: became Theorem A.
 * **I4** not pursued: each pair needs its children above on one node and below on the other, so it has to know the labelling, which the odd k avoids.
 * **I5** became Theorems B and C.
 
