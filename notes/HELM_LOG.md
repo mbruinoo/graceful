@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 1 Jan 2027, 12:27 UTC: [the finish on a real tree](finish_on_a_tree.md): three graceful labellings (2,000 and 4,000 nodes), each with one step that is not on the page; no larger success. No fault of the plan seen, and none excluded. Observation; not pursued. Free slot: [has anyone stated a size](briefs/2027-01-01_explicit_size_search.md), Sonnet.
 * 1 Jan 2027, 12:23 UTC: **Proved: [Theorem L](proofs/long_stretches_number_B.md)**, N ≥ 10^5610·m (referee A, reader B; no argument or constant changed, one hypothesis tightened). README §56, picture. Nearly all leaves started in the free slot; the finish on a tree keeps its limit of 12:30.
 * 1 Jan 2027, 11:50 UTC: [long stretches, referee A](../tools/meet/referee/long_stretches_A.md): no gap, constants stand, six repairs of wording; its program ran the joining from start to end and got 12 graceful spiders. [Reader B](briefs/2027-01-01_long_stretches_readerB.md) in the free slot.
 * 1 Jan 2027, 11:30 UTC: [long stretches with a number](proofs/long_stretches_number.md) is written: every tree with N ≥ 10^5610·m edges, m stretches, no exponential. Unrefereed. [Referee A](briefs/2027-01-01_long_stretches_referee.md) in the free slot; nearly all leaves still waits for the finish on a tree.
