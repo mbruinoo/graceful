@@ -1,0 +1,2 @@
+k=3 mix B=(1,1) d<=3: 40 OK graceful (seeds tried 417, rest stopped for lender room)
+k=3 mix B=(2,0) d<=3: 10 OK graceful (seeds tried 158)

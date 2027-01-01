@@ -1,0 +1,10 @@
+k=5 mix B=(5,2) d<=4: 10 OK graceful; other outcomes {'stop: no free arc for': 2}; seeds tried 15
+    ('T1', 'p=0 s=0', 'five') 31
+    ('T1', 'p=0 s=0', 'one') 13
+    ('T1', 'p>0', 0) 37
+    ('T2', 'p=0 s=0', 'five') 11
+    ('T2', 'p=0 s=0', 'one') 5
+    ('T2', 'p=0 s=1', 'five') 6
+    ('T2', 'p=0 s=1', 'one') 4
+    ('T2', 'p>0', 0) 9
+    ('T2', 'p>0', 1) 6

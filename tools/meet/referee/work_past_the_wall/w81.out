@@ -1,0 +1,10 @@
+k=4 mix B=(3,2) d<=3: 50 OK graceful; other outcomes {'stop: no free arc for': 66, 'stop: no lender room': 69}; seeds tried 490
+    ('T1', 'p=0 s=0', 'five') 123
+    ('T1', 'p=0 s=0', 'one') 87
+    ('T1', 'p>0', 0) 62
+    ('T2', 'p=0 s=0', 'five') 27
+    ('T2', 'p=0 s=0', 'one') 29
+    ('T2', 'p=0 s=1', 'five') 36
+    ('T2', 'p=0 s=1', 'one') 20
+    ('T2', 'p>0', 0) 43
+    ('T2', 'p>0', 1) 11

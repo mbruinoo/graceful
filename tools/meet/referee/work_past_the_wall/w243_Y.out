@@ -1,0 +1,4 @@
+k=5 Y B=(6,0) d<=4: 6 OK graceful; other outcomes {'stop: no free arc for': 2}; seeds tried 8
+    ('T1', 'p=0 s=0', 'five') 27
+    ('T1', 'p=0 s=0', 'one') 9
+    ('T1', 'p>0', 0) 22
