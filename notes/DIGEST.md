@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (one extra leaf)
+
+* [The note](one_leaf.md): the one-extra-leaf statement turns out to be part of a conjecture already in print (Van Bussel's), so it is not a new route. It held in every tree tried.
+
+![a 6-node tree that needs the extra leaf](../figures/one_leaf.png)
+
 ## 1 Jan (any length can be left out)
 
 * [The note](every_length_spare.md): with one spare number, every tree to 18 nodes works with any node on 0 and any length left out. Arguments for a few kinds of tree are written, not yet checked by a second reader.
