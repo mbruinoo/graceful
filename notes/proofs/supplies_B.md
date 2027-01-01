@@ -19,7 +19,7 @@
 | mobile | neither site nor removed | |
 | contact | an edge from a mobile node to a site | |
 | d(x) | the number of mobile neighbours of x | a leaf: 1 or 0 |
-| mobile leaf; site leaf | a mobile leaf whose neighbour is mobile; a site | |
+| mobile leaf; site leaf | a mobile node that is a leaf, with a mobile neighbour; with a site as neighbour | |
 | spoiled | removed, or next to a removed node | |
 | losses λ | s+ζ: s = number of sites, ζ = the degrees of all removed nodes, added | 3 sites, one removed leaf: 4 |
 | leaf window | a mobile leaf with its mobile parent | nodes 8 and 3 in the picture |
@@ -122,7 +122,7 @@ A statement about densities on [0, 1]; x is a length, u, v, z are numbers. Take 
 * take the windows out of the forest Φ. In each remaining piece the numbers alternate between z and 1−z, with one uniform z per piece, independent of all else;
 * sites are at 0.
 
-A *regular edge* is an edge between two mobile nodes, or a contact. Its length is the distance of its two numbers. Edges inside a piece have length |1−2z|, which is uniform, and so is the length of a contact. An edge with an end in a window has two independent ends, so its length has density 2(1−x) = 1−F, where
+A *regular edge* is an edge between two mobile nodes, or a contact. Its length is the distance of its two numbers. Edges inside a piece have length |1−2z|, which is uniform, and so is the length of a contact. An edge between two mobile nodes with an end in a window has two independent ends, so its length has density 2(1−x) = 1−F, where
 
 > F(x) = 2x−1, G(x) = 4·max(F(x), 0)−1.
 
@@ -180,7 +180,7 @@ Let t have density 2(1−t). Gains in density, per unit of mass:
 
 *Proof.* Scale the recipe of each x so that its mass is µ. By Lemma 2 it gains at least (µd(x)/12)F, all together γµF with γ ≥ w/12. Put µ = s₀/γ. The leaf mass is at most 16 times the gain s₀. Each role at the leaves is spread evenly over 𝓛; every leaf of 𝓛 has the same edges and contact, so this changes no total.
 
-*It can be carried out.* The laws of u and v have density at most 8 (t/4; the others have at most 4). So a node with mass m has to give up at most density 8m at each number. This fits under its uniform density 1, and it gets back at most 8m. Given the old number, toss a coin for the role, and go to the new number, which is a function of the old one in each role. Do this independently at different nodes.
+*It can be carried out.* The laws of u and v have density at most 8 (t/4; the others have at most 4). So a node with mass m has to give up at most density 8m at each number. This fits under its uniform density 1, and it gets back at most 8m. Given the old number, toss a coin for the move and the role, and go to the new number, which is a function of the old one in each role. Do this independently at different nodes.
 
 *The gains add up.* No two nodes of 𝒞 are adjacent, and no leaf of 𝓛 is next to 𝒞 or to another leaf. So a regular edge has at most one end that is changed. None of these nodes is in or next to a window. So the other end of a changed edge is a site or lies in the same piece, on 1 minus the old number, as the table assumes; and the edges at windows keep their law 1−F. The sum of all lengths is then (number of regular edges) − s₀F + s₀F. The sum of the numbers is constant because each move has equal mass in both roles. ∎
 
