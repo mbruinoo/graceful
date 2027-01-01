@@ -1,6 +1,6 @@
 # The Graceful Tree Conjecture, in moving pictures
 
-*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 31 December 2026; the pictures move.*
+*For a reader with no background in graph theory. Swipe down: one picture, one idea. Last updated 1 January 2027; the pictures move.*
 
 **In one line:** a number puzzle about trees has been open since 1967. It is easy for small trees, and nobody knows a rule for all of them. This
 notebook draws the puzzle on a line, cuts trees into pieces, and shows how to put labelled pieces back together for larger and larger kinds of trees.
@@ -147,67 +147,55 @@ room beside its root. The sides no longer have to be balanced: lopsided forks ca
 
 This is not the puzzle itself: there *k* would have to be more than twice the number of edges, and each number is used only once.
 
-## 10. The newest result: every large tree with enough leaves and no busy node is graceful
+### Large trees, and every tree
 
-*Newest as of 31 December 2026. This section is replaced when something bigger comes along.*
+Also **Proved** here, and read in the same way. These are about trees with any number of edges at a node. The first three are about large trees being exactly graceful, and the theorem of section 10 now covers that.
 
-Choose two limits first, as generous as you like. For example: at least 1 node in every 100 is a leaf (that is the [share of leaves](GLOSSARY.md#share-of-leaves)), and no node has more than 10 neighbours (no [busy node](GLOSSARY.md#busy-node)). Then **every** tree within those limits is graceful, from some size on. **Proved** ([argument](notes/proofs/leafy_B_31dec.md)), building on the random placing of [Adamaszek, Allen, Grosu and Hladký](https://arxiv.org/abs/1608.01577), who showed that such trees are nearly graceful.
+| Which trees | What is shown | Details |
+|---|---|---|
+| Large trees with at least a fixed share of [leaves](GLOSSARY.md#leaf), say 1 node in 100, and no [busy node](GLOSSARY.md#busy-node) | graceful, from some size on; builds on the random placing of [Adamaszek, Allen, Grosu and Hladký](https://arxiv.org/abs/1608.01577) | [argument](notes/proofs/leafy_B_31dec.md) |
+| A tree drawn at random | the chance that it is graceful gets closer to 100% the larger it is (partly by computer); [Dumas](notes/dumas_second_read_31dec.md) had announced much the same by another road | [argument](notes/proofs/almost_all_B_31dec.md) |
+| Some huge trees with two extra piles of leaves | graceful; also checked by [Lean](lean/STATEMENTS.md#large-trees-with-two-leafy-nodes-are-graceful), a program that checks a proof line by line | [argument](notes/proofs/two_stars_B_31dec.md) |
+| **Every** tree, at every size | at least 10/13 of the edge lengths can be made different (partly by computer; in print it was 5/7 since 1995) | [argument](notes/proofs/climb_B_31dec.md) |
+| Trees with a fixed limit on the longest path | nearly graceful, with an error that, for enormous trees, grows far more slowly than in general | [argument](notes/proofs/depth_log_B_31dec.md) |
 
-<p align="center"><img src="figures/explain/10_leafy.gif" width="760" alt="A tree of 40 nodes beside its linear diagram: the longest lengths, 39 down to 28, are placed layer by layer (blue), then almost everything else (green), and last five leaves (orange), so that every length 1 to 39 is used once"></p>
-
-*A small tree, to show the order of the work: longest lengths first, layer after layer, then a few leaves kept back. Its numbers were found by computer search; the plan itself is made for enormous trees.*
-
-**How is this better than "almost every tree"?** Think of a raffle. "Almost every ticket wins" is a promise about a ticket drawn at random; it tells you nothing for certain about the ticket in your hand. "Every blue ticket wins" is a promise about every ticket of a kind: look at its colour and you know. Here the colour is the two limits, and the one catch is that the raffle has to be enormous.
-
-**What is left out.** Trees with very few leaves, which look like long paths; trees with busy nodes; and every tree below a size far beyond anything one could write down.
-
-### Before it: almost every tree is graceful
-
-Write the numbers 1 to n on n dots and join them into a tree at random. The larger n is, the closer to 100% is the chance that this tree is graceful: every length exactly once, no error at all. **Proved**, partly by computer ([argument](notes/proofs/almost_all_B_31dec.md)). A few weeks earlier [Dumas](notes/dumas_second_read_31dec.md) had announced much the same, by another road; this proof does not use it.
-
-<p align="center"><img src="figures/explain/10_almost_every.gif" width="760" alt="A tree of 35 nodes: small stars take the ten longest lengths, then most nodes and leaves are numbered; a prepared pair of leaves takes in one more leaf, and every length 1 to 34 is used once"></p>
-
-Small stars supply the longest lengths, most of the tree is placed at random, and leaves come last. Some pairs of leaves are prepared so that they can **take in one more leaf, or not**, whichever is needed (the purple pair and the orange leaf; [another one, close up](figures/switches.png)). Again the numbers in the GIF were found by computer search.
-
-### For every tree without exception: nearly graceful
-
-Number the nodes of **any** tree 0, 1, 2, …, each number once. Sort the edge lengths from shortest to longest and hold them against the list 1, 2, 3, …. Graceful means the two lists are the same.
-We cannot promise that yet. What we can promise is how far the two lists can drift apart: for **every** tree there is a numbering where the distance grows more slowly than *any* power of n. Not just more slowly than √n: more slowly than the tenth root, the hundredth root, and so on. **Proved.**
-
-<p align="center"><img src="figures/explain/10_small_power.gif" width="760" alt="A tree of 31 nodes is cut three times (red, blue, green) until nothing is left; then whole groups of nodes take numbers from both ends of the line, arcs appear, and every length ends within 1 of its place in the list 1 to 30"></p>
-
-**How.** Take out a few nodes, so that the tree falls into much smaller parts and each part touches at most two of the nodes taken out. Do the same inside every part. After a few rounds nothing is left, even if the tree is one enormous path. So every tree is built from small sets of nodes in a few layers. (In this small picture the order was found by trying; the plan itself is made for enormous trees.)
-Then the sets go onto the line one group after another, each set all at once: colour the nodes in two colours so that every edge joins both, and one colour goes in from the left end, the other from the right, on a timetable that keeps both ends in step. ([Full argument](notes/proofs/small_power_B_31dec.md). The proof-checking program [Lean](lean/SmallPower/PLAN.md) has checked this result too.)
-
-**What does it mean for a real tree?** At sizes we can draw, nothing yet: this promise only starts to bite for unimaginably large trees. For ordinary ones there is an older promise from the same day: never more than **4√n** away. **Proved**, and short:
+**For every tree without exception: nearly graceful.** Number the nodes of any tree 0, 1, 2, …, each number once. Sort the edge lengths from shortest to longest and hold them against the list 1, 2, 3, …. Graceful means the two lists are the same. For **every** tree on n nodes there is a numbering in which they never drift apart by more than **4√n** ([argument](notes/proofs/every_tree_B_31dec.md), also checked by [Lean](lean/Nearly)). For a million nodes that is 4,000, less than half of one percent of the longest length; with more care it drops to [about 2,168](notes/proofs/tighter_B_31dec.md). For enormous trees the drift grows more slowly than [any power of n](notes/proofs/small_power_B_31dec.md).
 
 <p align="center"><img src="figures/explain/10_every_tree.gif" width="760" alt="A tree of 21 nodes: two nodes are taken out and numbered 0 and 1, the six small pieces take the next free numbers at both ends of the line one by one, their arcs appear, and the list of lengths fills up next to 1 to 20, never more than 2 away"></p>
 
-**How big is 4√n?** For 100 nodes it is 40, which is not much of a promise. For a million nodes it is 4,000, less than half of one percent of the longest length. The bigger the tree, the nearer to graceful. (The small tree in the picture does far better: never more than 2 away.)
+## 10. The newest result: every tree above one written size is graceful
 
-It works for every tree, with no conditions on its shape or size, and the argument is short. The proof-checking program [Lean](lean/Nearly) has also checked it. [Letzter, Pokrovskiy and Williams](https://arxiv.org/abs/2511.11331) had shown that in large trees almost all the lengths can be made different.
-That already puts every length within any fixed percentage for large enough trees; new here is the distance 4√n, at every size. [Full argument](notes/proofs/every_tree_B_31dec.md).
+*Newest as of 1 January 2027. This section is replaced when something bigger comes along.*
 
-**Better at ordinary sizes too.** With more care about the order, 4√n becomes about 1.77√n for large trees: [2,168 in place of 4,000](notes/proofs/tighter_B_31dec.md) at a million nodes.
-One idea behind all the later steps: two busy nodes, one numbered from each end, share the numbers between them; on the left of this picture they use every length exactly once:
+There is a number n₀, which can be written down, such that **every** tree with at least n₀ nodes is graceful. It is smaller than a tower of 19 tens, 10^10^…^10. **Proved** ([argument](notes/proofs/one_size.md)).
 
-![a low and a high node share the numbers between them](figures/below_half.png)
+**Who did what.** That all large trees are graceful is [a theorem of F. Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf) (21 December 2026), who gives no size and whose plan we follow; ours is the number. [C. D. Long](https://hexagonmath.org/2612.09063v4) claims a far smaller one, 10^550000, which nobody has refereed.
 
-**And for trees that are not deep, far better.** Fix any limit on the longest path, say 6 edges, or 20. For all trees within that limit the distance grows only like a power of the *number of digits* of n. **Proved** ([6 edges](notes/proofs/uneven_B_31dec.md), [any limit](notes/proofs/depth_log_B_31dec.md)). The guaranteed number is still huge for trees of ordinary size; in two real trees with paths of at most 6 edges, of 748,178 and 2,859,864 nodes, the plan came within 36 and 54.
-Busy nodes are placed in groups. Line up all the children of a group and cut the line once: one part goes in before the group, the other after it.
+### Three kinds of tree
 
-![three busy nodes, their children in one line, cut once](figures/uneven_B.png)
+Every large tree is one of three kinds, according to how many of its nodes are leaves. Each kind has its own method. (The small trees below only show the shapes.)
 
-**And how many lengths are different?** In every tree, at every size, **at least 10/13 of n** (all of them, if the tree is tiny): 77 for a tree of 100 nodes, where graceful means 99. **Proved** (partly by computer); in print it was 5/7 since 1995. Number two halves of the tree, then slip one inside the other, so that their lengths cannot clash:
+<p align="center"><img src="figures/three_kinds.png" width="760" alt="A bar split into hardly any leaves, plenty of both, and nearly all leaves, with a small graceful tree under each part"></p>
 
-![two numbered trees joined by an edge, one inside the other](figures/five_sevenths.png)
+**Hardly any leaves.** Then the tree is mostly long bare paths, called **stretches** here: they run between leaves and forks. If a stretch has at least 10^5610 edges on average, the tree is graceful ([argument](notes/proofs/long_stretches_number_B.md)). Blue paths start at the two ends of the [linear diagram](GLOSSARY.md#linear-diagram) and use the longest lengths. Orange ones start in the middle and use the shortest. A few grey edges join them and use the lengths in between.
 
-**And for some very large trees: exactly.** Take a huge tree without very busy nodes, in which a small share of the nodes have two leaves. Hang extra leaves on any two nodes, as few as 1% of the tree, or 0.001% if the tree is large enough. The new tree is graceful, with no error at all. **Proved** ([argument](notes/proofs/two_stars_B_31dec.md)); how large is not worked out. This one has also been checked by [Lean](lean/STATEMENTS.md#large-trees-with-two-leafy-nodes-are-graceful), a program that checks a proof line by line. It checked both the theorem and the step about hanging extra leaves.
-The two leafy nodes get the two end numbers. In the picture a leaf of node 0 has a length equal to its number, and a leaf of node 14 has 14 minus its number, so together they can use up almost anything left over. Node 9 takes the leaves 2 and 7: since 2 + 7 = 9, their lengths are 7 and 2.
+<p align="center"><img src="figures/long_stretches_number.png" width="760" alt="A tree with three legs and 54 edges, numbered gracefully, above its linear diagram: blue edges from the two ends, orange from the middle, five grey joins"></p>
 
-![a tree of 15 nodes numbered gracefully, with leaves on 0, on 14 and on 9](figures/exact.png)
+Here is the same tree, built one edge at a time. It is tiny next to the sizes in the theorem, and its starting points were found by a computer search.
 
-**What is still missing, for all the other trees:** some lengths may be used twice and others not at all. Graceful is the case where the distance is 0, every time.
+<p align="center"><img src="figures/explain/10_from_both_ends.gif" width="760" alt="The tree with 54 edges fills up one edge at a time: blue from the two ends of the line, longest first; then orange from the middle, shortest first; last five grey joins"></p>
+
+**Nearly all leaves.** If a tree has at least 10^400 nodes for each node that is not a leaf, it is graceful ([argument](notes/proofs/few_nonleaves_number_B.md)). In the simplest case one [busy node](GLOSSARY.md#busy-node) holds a pile of leaves. Give it 0: a leaf on the number x then has an edge of length x. So once the rest uses the same list for its numbers and its lengths, the leaves take everything left over.
+
+<p align="center"><img src="figures/few_nonleaves.png" width="760" alt="A tree of 16 nodes with a pile of eight leaves on the node numbered 0, and its linear diagram"></p>
+
+**Plenty of both.** Everything in between. Here the argument places most of the tree with the help of chance and keeps a reserve to fix the last clashes. It gives a [recipe](notes/proofs/middle_case_B.md#9-the-recipe-for-nη) for the size, not a tidy number, and this is the kind that makes n₀ so big. How thin can the two end parts of the bar be? "Hardly any leaves" means fewer than 1 node in 2 × 10^5610, and that sets n₀.
+
+### How big is a tower of 19 tens?
+
+A tower of 2 tens is 10^10, ten billion: about the number of people on Earth, give or take. A tower of 3 tens is a 1 followed by ten billion zeros. Atoms in the visible universe are about 10^80, a 1 followed by just 80 zeros. A tower of 4 tens has more zeros than there are atoms. Each further ten does this again: the tower before it says how many zeros to write. We have 19. Our n₀ is smaller than that.
+
+**What it does not do.** Trees up to 35 nodes have been checked by computer ([Fang, 2010](https://arxiv.org/abs/1003.3045)). From 36 nodes up to n₀ the puzzle is **still open**: some kinds of tree in that range have rules, such as caterpillars, but not all trees. That is finitely many trees, and far too many for any computer. The Graceful Tree Conjecture is not solved.
 
 ## 11. What we are trying now: a game
 
@@ -231,10 +219,9 @@ Letting the label also name familiar pieces (a stem, a path, a star, a caterpill
 
 ## 12. What is left
 
-- Trees with few leaves, which look like long paths.
-- Trees with [busy nodes](GLOSSARY.md#busy-node).
-- All the trees too small for the large-tree results.
-- One proof for all trees.
+- The trees from 36 nodes up to the size n₀ of section 10.
+- Bringing that size down. It is nowhere near what a computer can reach.
+- One proof for all trees, small and large.
 
 ---
 

@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the explainer now shows the result for all large trees)
+
+* [The explainer](../EXPLAINER.md) has a new newest section in plain words, with a moving picture of one of the three kinds.
+
 ## 1 Jan (the joined size checked)
 
 * [A referee](../tools/meet/referee/one_size_A.md) found no gap in the page joining the three cases, and a second program confirms the size: below a tower of 19 tens.
