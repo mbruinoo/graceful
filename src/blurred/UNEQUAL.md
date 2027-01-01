@@ -1,6 +1,6 @@
 # Very unequal stretches: what rows can do, and a wall they cannot pass
 
-31 Dec 2026 · answers [the brief](../../notes/briefs/2026-12-31_unequal_stretches.md) · continues [`below_root_B.md`](../../notes/proofs/below_root_B.md) (B§), [`weave_B.md`](../../notes/proofs/weave_B.md) (W§), [`spread_B.md`](../../notes/proofs/spread_B.md) (S§) · one writer · status: **unrefereed**, all of it
+31 Dec 2026 · answers [the brief](../../notes/briefs/2026-12-31_unequal_stretches.md) · continues [`below_root_B.md`](../../notes/proofs/below_root_B.md) (B§), [`weave_B.md`](../../notes/proofs/weave_B.md) (W§), [`spread_B.md`](../../notes/proofs/spread_B.md) (S§) · one writer · status: **one [referee](../../tools/meet/referee/unequal_A.md) has read it** (1 Jan 2027): Theorem 14 stands; 13 (A) stands with other numbers for the caps; **13 (B) and the general form of §1.6 break at the height bound** (right only for Q ≤ C·ln N; likely mend: choose u for each part from its own number of branch nodes). A reader B is to follow
 
 A *stretch* is a bare path between two nodes that are leaves or branch nodes; its length is its number of edges. N edges, m stretches, so N/m is the average length.
 
