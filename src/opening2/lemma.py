@@ -12,7 +12,7 @@ class P:
     def __init__(s, **kw):
         s.g0 = 600; s.L = 16; s.step = 8      # step = the text's Lambda' (there 30L)
         s.Lam = 2; s.M = 70; s.D2 = 3; s.ell = 4000; s.sp = 0.002   # route C; sp = s'
-        s.Sfrac = 1 / 125; s.eta = None; s.order = 'small'
+        s.start = 'old'; s.Sfrac = 1 / 125; s.eta = None; s.order = 'small'
         s.__dict__.update(kw)
 
 
@@ -162,7 +162,13 @@ def routeB(adj, t, p, S):
     t['checks']['kept >= varsigma n/3'] = tot >= t['busydeg'] / 3
     feeders = feeders_from(kept, usable, S, p.order)
     t['checks']['k <= 12S/g+1'] = len(feeders) <= 12 * S / t['g'] + 1
-    site, forced, info = sites_of(adj, feeders, p.step, 1)
+    rep = p.start == 'repaired'
+    site, forced, info = sites_of(adj, feeders, p.step, 2 if rep else 1)
+    if rep:
+        t['checks']['all sites even'] = all(a % 2 == 0 for a in site.values())
+        t['checks']['first feeder on left 2'] = min(site[f] for f in feeders) == 2
+        t['checks']['p_r <= 20 r step + 2'] = all(a <= 20 * (r + 1) * p.step + 2
+                                                for r, a in enumerate(sorted(site[f] for f in feeders)))
     nbf = [v for v in forced if not busy[v]]
     goodcomps = {comp[v] for v in range(n) if good[v]}
     t['checks']['forced nonbusy not with a good node'] = not any(comp[v] in goodcomps for v in nbf)
@@ -186,6 +192,15 @@ def routeB(adj, t, p, S):
         if len(two) >= 2:
             q2, q4 = two[0], two[1]
             q1 = [u for u in adj[q2] if u != q3]; q5 = [u for u in adj[q4] if u != q3]
+            if rep:
+                # CHOICE: j = 0 needs a right node of the start with an unplaced neighbour;
+                # take q2 or q4 of degree >= 3
+                two = sorted(two, key=lambda u: -deg[u])
+                wide = [u for u in two if deg[u] >= 3]
+                if not wide:
+                    continue
+                q2 = wide[0]; q4 = [u for u in two if u != q2][0]
+                q1 = [u for u in adj[q2] if u != q3]; q5 = [u for u in adj[q4] if u != q3]
             if q1 and q5:
                 path = (q1[0], q2, q3, q4, q5[0]); break
     if not path:
@@ -204,7 +219,10 @@ def routeB(adj, t, p, S):
     if len(slot_p) < S:
         raise Stop('not enough slots')
     num = dict(site)
-    num[q2] = N - 1; num[q3] = 0; num[q4] = N; num[q5] = 2
+    if rep:
+        num[q1] = 3; num[q2] = N; num[q3] = 0; num[q4] = N - 1; num[q5] = 1
+    else:
+        num[q2] = N - 1; num[q3] = 0; num[q4] = N; num[q5] = 2
     used = set(num.values())
 
     def put(v, a):
@@ -215,7 +233,11 @@ def routeB(adj, t, p, S):
         num[v] = a; used.add(a)
 
     unused = deque(frags)
-    centre_at = {0: (1, q2, [q1])}          # i -> (v_i, centre, spares)
+    # i -> (v_i, centre, spares)
+    if rep:
+        centre_at = {0: (0, q2, [u for u in adj[q2] if u not in (q1, q3)][:1])}
+    else:
+        centre_at = {0: (1, q2, [q1])}
     fresh = {}                              # slot -> i
     jumps = []; jumpnums = []
     st = dict(jumps=0, fresh=0, fillers=0, feeders=len(feeders), S=S, **{k: info[k] for k in info if k != 'feeders'})
@@ -263,7 +285,7 @@ def routeB(adj, t, p, S):
             put(sp.pop(), y + slot_p[y] - vj); st['fresh'] += 1
         else:
             put(slot_u[y], N - y)
-    return num, set(site), S, 1, S - 1, 4, st
+    return num, set(site), S, 1, S - 1, 6 if rep else 4, st
 
 
 # ---------------------------------------------------------------- route A

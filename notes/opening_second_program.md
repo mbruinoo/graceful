@@ -54,3 +54,19 @@ Items 2 and 3 in figures. No family that reached the checker had an unpaid or do
 ## Not covered
 
 Hubs whose neighbours largely share components cannot be built in quantity (Count 1 limits them to 2|B|). No tree had busy nodes of total degree near the s′n boundary between C and A or B, or R near ηn/64. Forced sites in route B stayed few. The cap on runs at about a minute kept S, and so the number of feeders, small.
+
+## Second table: the repaired route B start
+
+**With q₁ = left 3, q₂ = right 0, q₃ = left 0, q₄ = right 1, q₅ = left 1 and the first feeder on left 2, every route B family passes items 1 to 4 (item 4 read as above), with no unwanted edge and every site even.** Status: **Observation**, same constants and trees as above. Written from a short description of the repair and the old text; `opening_v2.md` was not read. Run: `python3 run.py B2`.
+
+Taken as: X = 1, Y = S−1, slots and end as before (left 1, 2, 3 count as inner, so C = 6 in item 3); sites are the first free numbers 2 + kΛ′, forced sites taking theirs as they arise; the check p_r ≤ 20rΛ′+2 for the feeders.
+
+| route B family | result | δ needed, left (C = 6) | right offers that can pay, worst | all offers, worst |
+|---|---|---|---|---|
+| leaf-only hubs at ten scales | passes | 0.24 | 1.00 | 0.22 |
+| hubs in a path, L = 16 and 32 | passes (L = 16 no longer stops) | 0.25 and 0.12 | 0.80 to 0.86 | 0.20 |
+| shared nodes: chain, star, random 3 per middle | pass | at most 0.28 | 0.86 to 0.95 | 0.20 to 0.21 |
+| cluster of smaller hubs: chain, 3 per middle | pass | at most 0.29 | 0.86 to 1.00 | 0.20 to 0.21 |
+| random tree plus hubs; uniform attachment plus hubs | pass | 0.24 | 1.00 | 0.21 to 0.22 |
+
+**One place the description does not settle: the node for j = 0.** In the old start q₁ was the unplaced spare of q₂ and paid the first fresh slot. Now all five nodes are placed, so the path of 5 itself has no spare on the right. The program takes a path whose q₂ or q₄ has a third neighbour and uses that. Every family here has such a path, but the text must either ask for it (and prove it exists), or say how the fresh slot for i = 1 is paid.

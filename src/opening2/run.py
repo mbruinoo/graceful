@@ -1,4 +1,4 @@
-"""usage: python3 run.py GROUP   (B, A, C, size)"""
+"""usage: python3 run.py GROUP [part of a family name]   (GROUP: B, A, C, or B2 = B with the repaired start)"""
 import sys, time, gc
 import trees as T
 from lemma import P, run
@@ -34,6 +34,7 @@ G['C'] = [
     ('spines, Lambda=8 M=280', lambda: T.spines(n6), dict(Sfrac=1 / 20, Lam=8, M=280, ell=16000)),
     ('spines, n=1e5, ell=2000', lambda: T.spines(10 ** 5, length=8000), dict(Sfrac=1 / 10, ell=3000)),
 ]
+G['B2'] = [(n, m, dict(kw, start='repaired')) for n, m, kw in G['B']]
 for name, make, kw in G[sys.argv[1]]:
     if len(sys.argv) > 2 and sys.argv[2] not in name:
         continue
