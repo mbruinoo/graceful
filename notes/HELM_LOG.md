@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 1 Jan 2027, 00:27 UTC: **Theorem Q: Proved** by our rule (referee, reader B's new proof, fresh reader: holds, words added). README §49, in the entry on long paths and leaves. Launched: [few leaves by hand, then with leaves hung on](briefs/2027-01-01_few_leaves_by_hand.md), the reader B of Q. Running: this, reader B for Theorems 13 and 14.
 * 1 Jan 2027, 00:25 UTC: daily message sent to the Fable helm; asked for a critical read of below_root_B §§2, 4, 6, then almost_all_B §§3.6, 3.7, 4.6, 5.
 * 1 Jan 2027, 00:11 UTC: **referee A on unequal stretches:** the wall (Theorem 14) stands; Theorem 13 (A) stands with words; **13 (B) breaks at the height bound** for large Q, with a one-line mend. Launched: reader B on the stronger model for both, with up to a third of the unit for the trees the wall names ([brief](briefs/2027-01-01_unequal_readerB.md)). Running: this, fresh reader for Q.
 * 1 Jan 2027, 00:10 UTC: **Theorem P⁺: Proved** by our rule (referee A; reader B, no argument changed); README §49, in the entry on long paths and leaves. **Theorem Q holds as changed:** reader B replaced the computer-checked repair of sums by one by hand; a fresh reader on the stronger model follows ([brief](briefs/2027-01-01_leafy_ends_fresh.md)). Running: this, referee A for unequal stretches.

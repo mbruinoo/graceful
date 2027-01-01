@@ -7468,7 +7468,11 @@ The number of leaves plays no part in the bound, so nodes may be as busy as one 
 
 **Theorem (Proved; 1 Jan 2027): leafy nodes may be close together.** In the theorem above a whole piece of caterpillar may stand where a single node with leaves stood: a path in T′, inside a long path or at the one end, any of whose nodes lost any numbers of leaves. All these pieces together may have at most λ/10,000,000 edges of T′, where λ ≥ 90,000·√N′ is the length of the shortest long path between them ([proof, §7](notes/proofs/leafy_ends_B.md)).
 
-Not covered: leaves on two or more ends (two are allowed in a special case, see the proof), and short paths next to a node with three or more neighbours. **The conjecture stays open.**
+**Theorem (Proved; 1 Jan 2027): leaves at every end.** For every m there is a number K_m such that: if T′ has at most m of these long paths, each with at least K_m edges, then T has an α-labelling, so it is graceful. *Leaves may have been taken away anywhere, any number of them, at all ends too.* K_m is not computed. ([Proof](notes/proofs/leafy_ends_B.md), by hand; [fresh reader](notes/proofs/leafy_ends_fresh_1jan.md); no whole tree of this kind was built by its method, as the rows are too wide to write out.)
+
+![a tree with leaves at the centre and all four ends; the same tree on the number line; three rows of numbers](figures/leafy_ends.png)
+
+Not covered: leaves on many ends when the number of long paths is large against their length, and short paths next to a node with three or more neighbours. **The conjecture stays open.**
 
 ![a small tree with leaves added at three nodes; the same tree on the number line; the new row of the construction](figures/pendant.png)
 

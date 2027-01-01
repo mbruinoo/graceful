@@ -1,6 +1,6 @@
 # Long stretches, and any number of leaves at almost every node
 
-31 Dec 2026 · follows the brief [`2026-12-31_pendant_leaves.md`](../../notes/briefs/2026-12-31_pendant_leaves.md) · programs in [`pendant/`](pendant/) ([output](pendant/run.out)) · picture [`pendant_fig.py`](../figs/pendant_fig.py) · one writer; [referee A](../../tools/meet/referee/pendant_A.md): Theorems P and P2 stand, wording only; **Theorems P and P2 are Proved: read [`pendant_B.md`](../../notes/proofs/pendant_B.md)** (reader B). §7 (Theorem Q) is **unrefereed** · no computation is needed for the proof
+31 Dec 2026 · follows the brief [`2026-12-31_pendant_leaves.md`](../../notes/briefs/2026-12-31_pendant_leaves.md) · programs in [`pendant/`](pendant/) ([output](pendant/run.out)) · picture [`pendant_fig.py`](../figs/pendant_fig.py) · one writer; [referee A](../../tools/meet/referee/pendant_A.md): Theorems P and P2 stand, wording only; **Theorems P and P2 are Proved: read [`pendant_B.md`](../../notes/proofs/pendant_B.md)** (reader B). Theorem Q (§7) is **Proved**, by the other proof in [`leafy_ends_B.md`](../../notes/proofs/leafy_ends_B.md); the proof in §7 here has passed a referee only · no computation is needed for the proof
 
 ## 0. The result
 
@@ -140,9 +140,9 @@ None of this is needed for the proof. `sh src/blurred/pendant/run.sh`, about fou
 
 ### 7.0 The result
 
-**What was wrong, and is mended** ([referee](../../tools/meet/referee/leafy_ends_A.md), 31 Dec 2026): the first version of 7.5 cut a stretch at a leaf, while the step it quotes (W§8) needs the **longest** stretch cut. It broke for two branch nodes with three neighbours, four short legs and a huge middle stretch. Now the longest stretch is cut and each part gets its own fan and window. The same referee has read the mend: it stands, with two clarifications that are put in. **[Reader B](../../notes/proofs/leafy_ends_B.md) has since replaced the repair of sums by one that needs no computer: read that page instead;** it waits for a fresh reader.
+**What was wrong, and is mended** ([referee](../../tools/meet/referee/leafy_ends_A.md), 31 Dec 2026): the first version of 7.5 cut a stretch at a leaf, while the step it quotes (W§8) needs the **longest** stretch cut. It broke for two branch nodes with three neighbours, four short legs and a huge middle stretch. Now the longest stretch is cut and each part gets its own fan and window. The same referee has read the mend: it stands, with two clarifications that are put in. **[Reader B](../../notes/proofs/leafy_ends_B.md) has since replaced the repair of sums by one that needs no computer: read that page instead;** a fresh reader passed it, and Theorem Q is **Proved**.
 
-> **Theorem Q (unrefereed).** *For every m there is a number K_m such that: if T′ has at most m stretches, each with at least K_m edges, then T has an α-labelling. So it is graceful. Leaves may have been taken away anywhere, any number of them, **at all end nodes too**.*
+> **Theorem Q (Proved; proof in [`leafy_ends_B.md`](../../notes/proofs/leafy_ends_B.md)).** *For every m there is a number K_m such that: if T′ has at most m stretches, each with at least K_m edges, then T has an α-labelling. So it is graceful. Leaves may have been taken away anywhere, any number of them, **at all end nodes too**.*
 
 T′ may be what is left when **all** leaves of T are taken away. So: *a tree is graceful if, after all its leaves are deleted, at most m stretches are left and each has at least K_m edges.* (A node of T′ that lost a leaf ends a stretch, as in §0.)
 
