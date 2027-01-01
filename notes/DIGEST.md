@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (one part of the size problem: a way to place the longest lengths first, not yet checked)
+
+* A lemma that places the longest edge lengths first in any large tree with a fixed share of leaves and of other nodes, however busy its busiest nodes are. [Page](opening_all_degrees.md). Argued by one writer, not refereed.
+* It takes out one of the causes of the enormous size, not all: no new size for the whole theorem.
+
 ## 1 Jan (the gap argument checked; the enormous size not yet shrunk)
 
 * The argument about leaving gaps for parts added later, and the limit on two gaps, were attacked by a second AI reader: [no gap found](../tools/meet/referee/holes_A.md). The limit holds only for gaps of the one shape studied. Not yet rewritten by a further reader, so not marked proved.
