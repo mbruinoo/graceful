@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (gluing guess tested)
+
+* [The attempt to break the gluing guess](../tools/meet/referee/gluing_A.md) found no counterexample. It also found that the guess already contains an older open question about which nodes can be numbered 0, and that two sentences on the guess's page are wrong.
+
 ## 1 Jan (gluing, first cases)
 
 * [First cases of the gluing guess](gluing_cases.md): two ways of building a labelling of the joined tree from labellings of its parts give infinitely many cases, but not yet one small part that can be joined to every tree. Not yet refereed.
