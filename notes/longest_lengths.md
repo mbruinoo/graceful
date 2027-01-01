@@ -1,5 +1,7 @@
 # All of the j longest lengths: for each fixed j the path is lowest (1 January 2027 UTC)
 
+*[Referee A](../tools/meet/referee/longest_lengths_A.md): no gap; for k = 3 the broom is the star, use the star alone; τ ≤ 1 (not < 1) at degree 3; step 5 is in print with |T|/2 in place of n − q ([Czabarka, Székely, Wagner](https://arxiv.org/abs/1512.06526), Lemma 5). A clean version is being written by reader B.*
+
 L_j(T) is the number of ways to put 0, …, n−1 on the nodes of T (each once) so that **all of the j longest lengths** n−1, …, n−j occur. j = n−1 counts graceful labellings.
 
 **Result (argument below, not refereed).** **For every fixed j ≥ 2 there is a size n₀(j) such that from n₀(j) nodes on the path has the smallest L_j, and no other tree has as few.** The same holds for any fixed set of two or more long lengths n−i, i in I. For j = 3 it holds at every size from 6 nodes (by hand from 17, by a formula over all trees from 6 to 16).

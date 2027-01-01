@@ -220,7 +220,7 @@ For all a, b it would give Theorem B for every d (for d < n/3 all strands have a
 **Changed or added since referee A.**
 1. Referee A's repairs are in: weights in (2), disjoint classes, units in (4), credit.
 2. **Shorter loss estimate.** Only (3) is used, so the count of paths of 4 nodes and the separate treatment of ends are gone. One comparison, (3n−5)(n−9) ≥ 0, replaces the table for n = 7, 8, 9, 11.
-3. **New: §6**, Theorem B from n/3 down to n/4, by hand. This needs a fresh reader; Theorem A does not use it.
+3. **New: §6**, Theorem B from n/3 down to n/4, by hand. A [fresh reader](../../tools/meet/referee/path_mean_sec6.md) passed it; Theorem A does not use it.
 4. New: the two-strand inequality (§9).
 
 **Literature opened for this page:** Wu, Yan, Zhang, arXiv:1411.7458: read, introduction to Theorem 3.4 with its proof (pages 1–8); the rest skimmed for statements. Csikvári, Reid, Zhou: not opened.
