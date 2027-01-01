@@ -76,7 +76,7 @@ needs c = t + 1 = p: then the high block is empty and every length is at most p.
 and since p ≥ 2 some of them are larger than p. So every edge joins the two blocks. Lower the high block by t: P is now numbered
 0 … p with lengths 1 … p, every edge crosses the gap between c and c + 1, and w is on c. ∎
 
-(For e = −1, before mirroring back, w is the smallest number above the gap: still next to it.)
+(For e = −1, after mirroring back, w is the smallest number above the gap: still next to it.)
 
 So:
 
@@ -89,7 +89,7 @@ So:
 
 ## 4. Two holes
 
-Let P have two holes at once: (k₁, c₁, e₁) at w₁ for t₁ ≥ 1 edges and (k₂, c₂, e₂) at w₂ for t₂ ≥ 1 edges. That is, P
+Let P have two holes at once: (k₁, c₁, e₁) at w₁ for t₁ ≥ 1 edges and (k₂, c₂, e₂) at w₂ for t₂ ≥ 1 edges. That is, with w₁ on c₁ and w₂ on c₂, P
 uses all of 0 … p + t₁ + t₂ except the t₁ + t₂ different numbers of the two holes, and all lengths 1 … p + t₁ + t₂ except
 the t₁ + t₂ different lengths k₁x and k₂x. Filling both as in Lemma H then gives a graceful tree, whatever the two
 unknown labellings are.
@@ -132,7 +132,7 @@ such holes cannot both be a fixed share of a large tree.
 
 * **Lemma H with k = 1 and an α-piece is Classical:** Koh, Tan and Rogers, *Interlaced trees: a class of graceful trees*,
   1979, Theorem 7. In an α-labelled tree, open t new numbers above the gap and put any graceful tree there, its node on 0
-  on the node just below the gap. By §3 (b) this covers every k = 1 hole with p ≤ t + 1. Read from
+  on the node just below the gap (for e = −1, mirror x → p + t − x first). By §3 (b) this covers every k = 1 hole with p ≤ t + 1. Read from
   [our notes of the paper](../papers_read_5.md) §3; no scan of it was found in the author's readable folder.
 * **The gluing step** (leave some lengths out, let another tree on the right numbers supply them) is the principle of Koh,
   Rogers and Tan, *Products of graceful trees*, 1980, Theorem 5 ([our notes](../papers_read_5.md) §1; their theorem is
