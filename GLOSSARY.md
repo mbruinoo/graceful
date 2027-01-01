@@ -1838,3 +1838,8 @@ Parents still waiting for a leaf, numbers and lengths that are set aside at the 
 
 ![a planned edge loses its length; one spare edge is opened and three edges are regrouped](figures/reserve.png)
 
+## Tree shift
+
+A move between two trees with the same number of nodes. Take two nodes x and y joined by a bare path (or by one edge); everything else that hangs at y moves to x. Starting from the path, such moves reach every tree, and the star comes last. Csikvári's word is *generalized tree shift*. See [the path has the fewest](notes/shift_order.md).
+
+![four shifts on seven nodes, from the path to the star; the orange part moves from the blue node to the black one](figures/shift_order.png)
