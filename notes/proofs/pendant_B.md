@@ -1,6 +1,6 @@
 # Long stretches, and any number of leaves at almost every node: Theorems P and P2 (reader B, 31 Dec 2026)
 
-**Result of the deciding read: both theorems hold, and the argument of [`PENDANT.md`](../../src/blurred/PENDANT.md) §§1–4 is not changed.** By hand; all readers are AI models, no mathematician has read it yet. **Status of P and P2: Proved** (31 Dec 2026, set by the acting helm: referee A and reader B passed them, no argument changed). *§8 is my own lead, a stronger statement that nobody else has read; it is not part of P or P2.*
+**Result of the deciding read: both theorems hold, and the argument of [`PENDANT.md`](../../src/blurred/PENDANT.md) §§1–4 is not changed.** By hand; all readers are AI models, no mathematician has read it yet. **Status of P and P2: Proved** (31 Dec 2026, set by the acting helm: referee A and reader B passed them, no argument changed). *§8 is my own lead, a stronger statement; it has been read since and is Proved too (see there).*
 
 Let T be a tree and let T′ be what is left when some of its leaves are taken away; T′ keeps at least one edge, and N′ is its number of edges. A **special node** is a node of T′ that is a leaf of T′, or has three or more neighbours in T′, or lost a leaf. A **stretch** is a path of T′ between two special nodes with no special node inside.
 
@@ -210,7 +210,7 @@ Not needed for the proof. `sh notes/proofs/check_pendant_B/run.sh`, about one mi
 
 ## 8. Own lead: leafy nodes may be close together
 
-**One [referee](../../tools/meet/referee/leafy_ends_A.md) passes it (31 Dec 2026) with three clarifications: an inner piece may lie either way round, but each strand goes to the stretch at its own end; an end piece has one strand, from u_H, and u₀ stands at the free place q of the fan; "at most w² edges" for the second part fails with an end piece, while the bound U ≤ 1.02wh+w² holds. A second read is still to come.** Yes, the condition can be weakened: a whole piece of caterpillar costs no more than one leafy node. The reason is not its own α-labelling, but that a path can stay at position q.
+**One [referee](../../tools/meet/referee/leafy_ends_A.md) passes it (31 Dec 2026) with three clarifications: an inner piece may lie either way round, but each strand goes to the stretch at its own end; an end piece has one strand, from u_H, and u₀ stands at the free place q of the fan; "at most w² edges" for the second part fails with an end piece, while the bound U ≤ 1.02wh+w² holds. **Status: Proved** (1 Jan 2027); clean proof: [`leafy_ends_B.md`](leafy_ends_B.md) §7.** Yes, the condition can be weakened: a whole piece of caterpillar costs no more than one leafy node. The reason is not its own α-labelling, but that a path can stay at position q.
 
 **Lemma C.** *For every k ≥ 2 there is a plain stage θ with θ(q) = q.*
 *Proof.* For w = 9 and w = 27 take θ(0), θ(1), … =
@@ -227,7 +227,7 @@ The sums are 4, …, 12 and 13, …, 39, once each. For other k cut the k digits
 
 A **cluster** is a path u₀, …, u_H in T′, H ≥ 0, all of whose nodes have two neighbours in T′, or that begins with an end node u₀ of T′ and has two neighbours at all others. Lost leaves may be at any of its nodes. In "special node" and "stretch" put *cluster* for *node that lost a leaf*; the stretches are the paths between clusters, branch nodes and ends.
 
-> **Theorem P⁺ (unread).** *Theorems P and P2 hold with clusters in place of leafy nodes with two neighbours, and in place of brooms, if all clusters together have at most λ/10,000,000 edges, where λ ≥ 90,000·√N′ is the length of the shortest stretch.*
+> **Theorem P⁺.** *Theorems P and P2 hold with clusters in place of leafy nodes with two neighbours, and in place of brooms, if all clusters together have at most λ/10,000,000 edges, where λ ≥ 90,000·√N′ is the length of the shortest stretch.*
 
 So a tree may have, far from each other, any pieces of caterpillar on its stretches and at one end. (λ ≥ 2.4·10¹⁰ always, so at least 2,400 edges of clusters are allowed.)
 

@@ -7464,7 +7464,11 @@ There is no condition on the number of leaves or on the number of neighbours of 
 
 **Corollary.** Take *any* tree with m edges, replace each edge by a path with ℓ ≥ 8,100,000,000·m edges, and hang any numbers of leaves on any of the old nodes that are not ends, and on one end. The result is graceful.
 
-The number of leaves plays no part in the bound, so nodes may be as busy as one likes. By hand. Not covered: leaves on two or more ends (two are allowed in a special case, see the proof), two leafy nodes close together, and every tree in which a short path remains. **The conjecture stays open.**
+The number of leaves plays no part in the bound, so nodes may be as busy as one likes. By hand. 
+
+**Theorem (Proved; 1 Jan 2027): leafy nodes may be close together.** In the theorem above a whole piece of caterpillar may stand where a single node with leaves stood: a path in T′, inside a long path or at the one end, any of whose nodes lost any numbers of leaves. All these pieces together may have at most λ/10,000,000 edges of T′, where λ ≥ 90,000·√N′ is the length of the shortest long path between them ([proof, §7](notes/proofs/leafy_ends_B.md)).
+
+Not covered: leaves on two or more ends (two are allowed in a special case, see the proof), and short paths next to a node with three or more neighbours. **The conjecture stays open.**
 
 ![a small tree with leaves added at three nodes; the same tree on the number line; the new row of the construction](figures/pendant.png)
 

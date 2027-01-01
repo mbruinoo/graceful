@@ -140,7 +140,7 @@ None of this is needed for the proof. `sh src/blurred/pendant/run.sh`, about fou
 
 ### 7.0 The result
 
-**What was wrong, and is mended** ([referee](../../tools/meet/referee/leafy_ends_A.md), 31 Dec 2026): the first version of 7.5 cut a stretch at a leaf, while the step it quotes (W§8) needs the **longest** stretch cut. It broke for two branch nodes with three neighbours, four short legs and a huge middle stretch. Now the longest stretch is cut and each part gets its own fan and window. The same referee has read the mend: it stands, with two clarifications that are put in. A reader B is still to come.
+**What was wrong, and is mended** ([referee](../../tools/meet/referee/leafy_ends_A.md), 31 Dec 2026): the first version of 7.5 cut a stretch at a leaf, while the step it quotes (W§8) needs the **longest** stretch cut. It broke for two branch nodes with three neighbours, four short legs and a huge middle stretch. Now the longest stretch is cut and each part gets its own fan and window. The same referee has read the mend: it stands, with two clarifications that are put in. **[Reader B](../../notes/proofs/leafy_ends_B.md) has since replaced the repair of sums by one that needs no computer: read that page instead;** it waits for a fresh reader.
 
 > **Theorem Q (unrefereed).** *For every m there is a number K_m such that: if T′ has at most m stretches, each with at least K_m edges, then T has an α-labelling. So it is graceful. Leaves may have been taken away anywhere, any number of them, **at all end nodes too**.*
 
