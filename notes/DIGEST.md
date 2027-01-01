@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the average, for every size)
+
+* [The note](path_mean.md): put the numbers on a tree at random and count the different edge lengths; the path has the lowest average, at every size. The argument is written but not yet checked by a second reader. It does not settle graceful labelling.
+
+![one step of the argument, and the chance of missing each length](../figures/path_mean.png)
+
 ## 1 Jan (the path has the fewest)
 
 * [The note](shift_order.md): in every tree tried from 7 to 17 nodes, none has fewer graceful labellings than the path. If that holds for all sizes, the conjecture follows. No proof yet.
