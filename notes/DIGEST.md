@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (long bare paths: a first argument with a number, unchecked)
+
+* [A writer](proofs/long_stretches_number.md) gives a written size for trees whose bare paths are long on average: at least 10^5610 edges per bare path. One AI writer, not refereed, so not yet a result.
+
 ## 1 Jan (the joined argument: a last reader finds no gap)
 
 * [A fresh reader](../tools/meet/referee/middle_case_fresh.md) found no gap and no wrong constant in the joined argument, and no step of the original large-tree proof left without a counterpart. All readers are AI models; the status is the helm's to set.
