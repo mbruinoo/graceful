@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the enormous size: a third cause has a written fix, not yet checked)
+
+* Busy nodes with many neighbours can be handled without first splitting them sharply from the rest. [Page](proofs/contacts.md). One writer, not refereed.
+* Only the odd-and-even question (parity) is left without a written argument. None of it is checked enough to say the size is smaller; the writer guesses it would still be about ten or twenty stacked powers.
+
 ## 1 Jan (the spare parts: checked once, passes with small repairs)
 
 * [A referee](../tools/meet/referee/supplies_A.md) passed the second half of the argument as written and the first half with small repairs, not yet written in. A clean rewrite is still needed before any claim.
