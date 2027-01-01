@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the opening, second version: a fresh referee found no gap in the lemma)
+
+* [The referee](../tools/meet/referee/opening_v2_A.md) found no gap in the lemma itself, and two small repairs and two corrections to its list of assumptions, not yet written into the page. One AI reader, taking the rest of the large-tree proof as given.
+* It still may not be said that the enormous size is removed.
+
 ## 1 Jan (the enormous size: a second of its causes has a written fix, not yet checked)
 
 * The spare parts the large-tree proof keeps for the end can be chosen without first deciding which nodes count as busy. [Page](proofs/supplies.md). Argued by one writer, not refereed.
