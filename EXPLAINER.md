@@ -197,25 +197,34 @@ A tower of 2 tens is 10^10, ten billion: a little more than the number of people
 
 **What it does not do.** Trees up to 35 nodes have been checked by computer ([Fang, 2010](https://arxiv.org/abs/1003.3045)). From 36 nodes up to n₀ the puzzle is **still open**: some kinds of tree in that range have rules, such as caterpillars, but not all trees. That is finitely many trees, and far too many for any computer. The Graceful Tree Conjecture is not solved.
 
-## 11. What we are trying now: a game
+## 11. What we are trying now: is the path the hardest tree?
 
-*Started 30 December 2026. An idea being tested, not a result.*
+*Started 1 January 2027. A guess (**Conjecture**), not a result.*
 
-How do you label **every** tree, when there are endlessly many? Turn it into a game. The tree arrives in closed boxes, like a building set where the label only tells you how many pieces are in each bag.
-You number the nodes you can see, then an opponent opens the next box, choosing any contents that fit its label. You may never change a number.
+A **path** is the plainest tree: nodes in a row. Count every [graceful labelling](GLOSSARY.md#graceful-labelling) it has, and do the same for other trees with the same number of nodes
+(two labellings that are mirror images count as two). On 9 nodes the star has 80,640, this tree with three legs has 240, and the path has 120.
 
-<p align="center"><img src="figures/explain/11_game.gif" width="640" alt="A play on 9 nodes: boxes open one at a time, the new nodes get numbers, the arcs appear on the line below, and every length from 1 to 8 is used once"></p>
+<p align="center"><img src="figures/explain/11_path_race.gif" width="760" alt="Graceful labellings of a star, a three-legged tree and a path of 9 nodes counted one after another: 80,640, 240 and 120"></p>
 
-**Why a game?** If you can win whatever the opponent does, you can label every tree of that size with one plan. A plan that wins at **every** size would prove the conjecture.
+**The guess:** from 7 nodes on, no tree has fewer than the path. (On 6 nodes two trees do, and all trees that small are graceful anyway.) A path always has a graceful labelling (Rosa, 1967),
+so the guess would give every tree at least one, and that is the whole puzzle.
 
-**What must the label say?** If it only gives a count, you lose already at 6 nodes:
+**Why might the path come last?** In a graceful labelling, mark the middle of every arc and see how far it is from the centre of the line. Square the distances and add them up. There is an exact
+[midpoint rule](GLOSSARY.md#midpoint-rule) for that total (**Proved**, [argument](notes/proofs/midpoint_B.md)): on 9 nodes it is 9,
+minus something for each leaf (half the square of how far its number is from 4), plus something for each [branch node](GLOSSARY.md#branch-node) (with three edges, half the square of how far its number is from 4).
+A path has no branch node, so its total is never more than 9: the middles stay near the centre. A branch node makes room.
 
-<p align="center"><img src="figures/explain/11_game_count.gif" width="640" alt="With 6 nodes and only a count: numbering the top node 0 loses to two stars, numbering it 1 loses to one star"></p>
+<p align="center"><img src="figures/explain/11_path_room.gif" width="760" alt="The arcs of a path and of a three-legged tree on 9 nodes appear one by one with their middles marked; the squared distances from the centre add up to 8 and 16"></p>
 
-**Where it stands** (checked by computer, one or two programs): labels that show 2, 3 or 4 levels of sizes win up to 10, 15 and 17 nodes, and lose at 11, 16 and 18. No fixed kind of label is known to win for ever, and perhaps none does.
-Letting the label also name familiar pieces (a stem, a path, a star, a caterpillar) helped a lot: with two levels the first loss moves from 11 to 18 nodes, and with three levels there is no loss through 19. Adding detail only where the player still loses did not settle down: from the two-level label the patches grow, 1, 4, 32 at 18, 19 and 20 nodes, so we have dropped that version. But if the longest edge always goes in first, two levels are enough through 19, with no need to remember which lengths are used. Awkward, symmetric trees of 20, 23 and 26 nodes did not beat it either. What we have not found is a plan that can be said in one sentence for every size: the player needs slowly more freedom as trees grow.
+Less room should mean fewer labellings. That is a likely reason, not an argument that the guess is true. On average the path does have the least room of all trees (**Observation**, 7 to 11 nodes). (The two labellings shown are, for each tree, among those with the largest total; for the three legs, among those with 0 on the branch node.)
 
-![one real game, step by step](figures/disc_play.png)
+- **Proved:** number the nodes at random, and on [average](notes/proofs/path_mean_B.md) the path gets the fewest different lengths; the path alone has the fewest ways of numbering that use all of the 3 longest lengths (from 6 nodes on), or all of [any fixed number of the longest](notes/proofs/longest_lengths_B.md) (large enough trees); the midpoint rule; and the guess itself for graceful trees with [big piles of leaves](notes/proofs/midpoint_B.md#c-piles-of-leaves), such as a caterpillar of 100 nodes with 60 leaves at one node.
+- **Only checked by computer** (**Observation**): the guess itself, for all trees of 7 to 17 nodes.
+- **Missing:** trees with few leaves. The closest case is the path with its end leaf moved one step in.
+
+Nobody outside this notebook has reviewed this; the readers are AI models. Details: [README 59](README.md#59-the-path-has-the-fewest).
+
+*The idea tried just before was [a game](figures/explain/11_game.gif): number the nodes while an opponent reveals the tree box by box.*
 
 ## 12. What is left
 

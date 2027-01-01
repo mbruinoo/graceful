@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (explainer page)
+
+* [The explainer page's newest section](../EXPLAINER.md#11-what-we-are-trying-now-is-the-path-the-hardest-tree) now asks whether the path is the hardest tree, with two new GIFs.
+
 ## 1 Jan (path count checked; closest rival)
 
 * [The better upper count for the path](../tools/meet/referee/path_bound_fresh.md) holds on a fresh reading.
