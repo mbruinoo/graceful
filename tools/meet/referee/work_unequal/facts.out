@@ -1,0 +1,9 @@
+w 81 centre arcs ok for Delta 3..27; Delta=3: 8 Delta=27: 104 longest fan arc 160
+w 243 centre arcs ok for Delta 3..27; Delta=3: 8 Delta=27: 104 longest fan arc 484
+w 729 centre arcs ok for Delta 3..27; Delta=3: 8 Delta=27: 104 longest fan arc 1456
+5.4 tables ok
+ln N, m, Q=(ln N)^2 : full rows*K  vs  D^2(k^3+kQ)
+100 k 45 page: rows 132860 height/h' = 2209.8 | per-part u: rows 60 height/h' = 11.6
+1000 k 455 page: rows 10761680 height/h' = 18029.9 | per-part u: rows 60 height/h' = 1.0
+10000 k 4551 page: rows 2615088300 height/h' = 438189.2 | per-part u: rows 60 height/h' = 0.8
+100000 k 45511 page: rows 211822152360 height/h' = 3549383.7 | per-part u: rows 60 height/h' = 0.8
