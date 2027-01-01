@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (gluing, first cases)
+
+* [First cases of the gluing guess](gluing_cases.md): two ways of building a labelling of the joined tree from labellings of its parts give infinitely many cases, but not yet one small part that can be joined to every tree. Not yet refereed.
+
 ## 1 Jan (spiders, one number fixed)
 
 * [One number fixed](one_number_fixed.md): no proof, but a simpler statement to aim at. For spiders with 0 on the centre, adding a leg never lowers the number of labellings, by computer to 17 nodes. It would give every spider a graceful labelling with 0 on its centre.
