@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the opening: a fresh reader passes its main statement)
+
+* [A fresh reader](../tools/meet/referee/opening_fresh.md) found no gap in the opening's main statement. Its fit into the large-tree proof needs one repair, described in the report and not yet written into the page.
+
 ## 1 Jan (the spare parts: a third reader finds no gap)
 
 * [A fresh reader](../tools/meet/referee/supplies_fresh.md) found no gap in the two statements about spare parts. Their fit into the large-tree proof was not part of that reading. The status is the helm's to set.
