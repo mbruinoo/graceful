@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (any length can be left out)
+
+* [The note](every_length_spare.md): with one spare number, every tree to 18 nodes works with any node on 0 and any length left out. Arguments for a few kinds of tree are written, not yet checked by a second reader.
+
+![a 6-node tree with length 6, then length 1, left out](../figures/every_length_spare.png)
+
 ## 1 Jan (spare pairs do not carry an induction)
 
 * [The test](waiting_pairs.md): knowing which spare number and length can be left over does not tell what happens when two trees are joined. One thing held on every tree tried: any chosen length can be the spare one.
