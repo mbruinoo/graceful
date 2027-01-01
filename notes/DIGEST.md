@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the joined plan on real trees: three successes, with one added step)
+
+* [The program](finish_on_a_tree.md) carrying out the joined argument gave checked graceful labellings of three one-hub trees of 2,000 and 4,000 nodes, only with a step that is not in the argument. Larger trees and other shapes did not finish. No sign that anything but small size is the cause, which is not proved.
+
 ## 1 Jan (long bare paths: a clean rewrite holds)
 
 * [A second reader](proofs/long_stretches_number_B.md) rewrote the argument for trees whose bare paths are long on average and found no gap: at least 10^5610 edges per bare path. Method is F. Folz's; the status is the helm's to set.
