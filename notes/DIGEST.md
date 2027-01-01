@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (long bare paths: a clean rewrite holds)
+
+* [A second reader](proofs/long_stretches_number_B.md) rewrote the argument for trees whose bare paths are long on average and found no gap: at least 10^5610 edges per bare path. Method is F. Folz's; the status is the helm's to set.
+
+![a graceful tree with three legs, grown from the ends and from the middle](../figures/long_stretches_number.png)
+
 ## 1 Jan (long bare paths: a referee finds no gap)
 
 * [The referee](../tools/meet/referee/long_stretches_A.md) found no gap in the argument and its size; only wording repairs. Its run of the last joining step produced 12 real graceful labellings of small three-legged trees. A clean rewrite is still needed.
