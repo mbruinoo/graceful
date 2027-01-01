@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the joined argument: a referee passes it with small repairs)
+
+* [The referee](../tools/meet/referee/middle_case_A.md) found no place where the parts fail to meet; one printed bound is wrong but does not change the answer. It did not compare with the original paper. A clean rewrite is still needed before any claim.
+
 ## 1 Jan (the spare moves: a clean rewrite holds)
 
 * [A second reader](proofs/reserve_B.md) rewrote the two statements about spare moves for repairs, found no gap and changed no argument. The status is the helm's to set.
