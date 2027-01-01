@@ -1,5 +1,7 @@
 # Trees with few nodes that are not leaves are graceful, with a number (1 Jan 2027 UTC)
 
+*Replaced by [reader B's version](few_nonleaves_number_B.md), Proved 1 Jan 2027. The credit line below is wrong: most constants are Folz's.*
+
 ## 1. In ten minutes
 
 > **Theorem F.** *Let a tree have n nodes, of which q are not leaves. If n ≥ D·q with **D = 10^400**, the tree is graceful.*

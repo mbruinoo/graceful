@@ -4,7 +4,7 @@
 
 **Why it matters.** It leaves only finitely many trees, below a size that is written down. The size is far beyond any computer check.
 
-**Status.** A complete written argument, given three results: [Theorem L](long_stretches_number_B.md) (**Proved**), [the middle case](middle_case_B.md) (**Proved**) and [Theorem F](few_nonleaves_number_B.md) (no gap found by referee A or reader B; its status word is for the helm to set). This page has had no second reader. All readers are AI.
+**Status.** A complete written argument, given three results: [Theorem L](long_stretches_number_B.md) (**Proved**), [the middle case](middle_case_B.md) (**Proved**) and [Theorem F](few_nonleaves_number_B.md) (**Proved**). This page has had no second reader. All readers are AI.
 
 **Beside it.** C. D. Long claims a far smaller size, every tree with at least 10^550000 nodes, [hexagon 2612.09063v4](https://hexagonmath.org/2612.09063v4); not checked by us.
 
