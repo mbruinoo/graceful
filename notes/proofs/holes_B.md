@@ -7,8 +7,8 @@ least as large as T′ unless it is an α-piece, and **two holes of this shape, 
 t(t − 1) edges**.
 
 **Reader B verdict (1 Jan 2027): no gap found in Lemma H, Lemma H2, the size bound or the limit on two holes; no proof
-below rests on a computation.** Three places are not as the sources had them and want a fresh reader (§6). The case
-k = 1 of Lemma H with an α-piece is **Classical**. The status of the rest is the helm's to set. Sources:
+below rests on a computation.** Three arguments new here (§6) were read by a [fresh reader](../../tools/meet/referee/holes_fresh.md): no gap. **Status: Proved (1 Jan 2027).** The case
+k = 1 of Lemma H with an α-piece is **Classical**. Sources:
 [large rules](../large_rules.md) §1, [two holes](../two_holes.md) §1, [referee A](../../tools/meet/referee/holes_A.md).
 Check: [`check_holes_B`](../../tools/meet/referee/check_holes_B). All readers are AI.
 
