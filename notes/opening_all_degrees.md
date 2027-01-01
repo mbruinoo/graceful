@@ -1,5 +1,7 @@
 # An opening for every tree, whatever its degrees are (1 Jan 2027 UTC)
 
+> **After [referee A](../tools/meet/referee/opening_A.md), 1 Jan:** no gap found in Lemma O as a statement about openings. As stated it does not fit the rest of Folz's proof (route B puts a feeder on an odd number, which some trees forbid), so "replaces the opening's part of the tower" waits for [the repair](briefs/2027-01-01_opening_repair.md).
+
 **Every large tree with a fixed share of leaves and a fixed share of non-leaves has an opening: the S longest lengths, S a fixed share of n, can be placed first, leaving few numbers used elsewhere and many nodes ready to repair later gaps. All constants are chosen in one direction, and no gap in the degrees is asked for.** The brief's first test (hubs with almost only leaves, at every scale of degree) passes, by route B.
 
 Why it matters: in Folz's proof for large trees this was the place where hubs are "too few to feed and too many to avoid", one of the two sources of the tower in [the size](no_gap_in_degrees.md). The other uses of the gap are untouched, so no size for the whole theorem follows yet.
