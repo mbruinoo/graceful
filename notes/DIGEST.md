@@ -5,6 +5,13 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (two holes: small ones are easy, two large ones cannot be)
+
+* Two unknown parts cut off at two nodes: when both are small, the rest can almost always be numbered around them (observed to p = 11 edges). [Page](two_holes.md).
+* Argued in a few lines, not refereed: two parts that are each a fixed share of a large tree cannot both be left as gaps of this shape. So cutting large parts again and again ends at the second cut.
+* Still open: one large gap and one bounded one. Not tried as an induction.
+* To hold against it: the two-hole counts come from one program; prior work is mostly search summaries.
+
 ## 31 Dec 18:15 UTC (large trees with a share of leaves and no busy node: proved by our rule)
 
 * **Every large enough tree is graceful if no node has more than a fixed number of neighbours and a fixed share of its nodes are leaves** (Proved, README 49; [page](proofs/leafy_B_31dec.md)). Referees, a rewrite that mended one false step, and a fresh reader.
