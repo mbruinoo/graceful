@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (longest lengths, clean proof)
+
+* [The clean proof](proofs/longest_lengths_B.md): for trees large enough, the path has the fewest ways to get any fixed number of the longest edge lengths. It passes its own check. For trees of 6 to 16 nodes one case rests on computer counts.
+
 ## 1 Jan (why the path might have the fewest)
 
 * [The note](path_outside_in.md): a short rule says the path's arcs are held close to the middle of the line, which may be why it has so few labellings. The rule and two things that follow are not yet checked by a second reader; no new route to all trees.
