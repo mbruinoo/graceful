@@ -1,6 +1,6 @@
 # On average the path gives the fewest different lengths, the star the most (reader B, 1 January 2027 UTC)
 
-**Status (helm, 1 Jan 2027): Proved**: Theorem A, Theorem C, and Theorem B for d = 1 and d ≥ n/3. By hand; reader B's own check passes. §6 is new since [referee A](../../tools/meet/referee/path_mean_A.md) and has been seen by one reader only. All readers are AI models.
+**Status (helm, 1 Jan 2027): Proved**: Theorems A, B and C. By hand; reader B's own check passes. §6 is new since [referee A](../../tools/meet/referee/path_mean_A.md) and passed [a fresh reader](../../tools/meet/referee/path_mean_sec6.md). All readers are AI models.
 
 Put the numbers 0, …, n−1 on the nodes of a tree at random, each once. An edge has *length* |difference of its two numbers|. A *shift* takes two nodes x, y joined by a path Q whose inner nodes have degree 2, each of x, y with further neighbours, and moves everything that hangs at y (outside Q) to x.
 
@@ -137,7 +137,7 @@ Now all strands have 3 or 4 places. By §3 a loss needs P inside a strand of 4, 
 
 *R at an end.* The strand of R is R s f or R s t f. The loss is w.
 
-*R inside.* One far end is f, and, three of the four pairs being edges, the other far end g has g ~ u or g ~ e. So g is in C. The strand of R is f R g or g R f; with 4 places f R t g or g R t f, t the other node beside R (or all this read from the other end). The loss is ½w. If b = 4, not both ends can be joined to both u and e, so f and g are told apart.
+*R inside.* One far end is f, and, three of the four pairs being edges, the other far end g has g ~ u or g ~ e. So g is in C. The strand of R is f R g or g R f; with 4 places f R t g or g R t f, t the other node beside R (or all this read from the other end) (a strand of 3 places with R in the middle is read in one fixed direction, say by increasing numbers). The loss is ½w. If b = 4, not both ends can be joined to both u and e, so f and g are told apart.
 
 | case | when | new plus (strand of P, strand of R) | why it is fine | why the step never reaches it |
 |---|---|---|---|---|
