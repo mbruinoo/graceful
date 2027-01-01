@@ -7576,3 +7576,14 @@ Aim: a stated size from which every tree is graceful. Folz's theorem (§49) give
 * Readers: [A](tools/meet/referee/supplies_A.md), [B](notes/proofs/supplies_B.md), [fresh](tools/meet/referee/supplies_fresh.md) (all AI). How it fits into Folz's proof (§5 of the page) is a reading, not proved.
 
 ![a window and two exchange nodes in a real tree, and its linear diagram](figures/supplies.png)
+
+## 52. The longest edges first, whatever the degrees
+
+The second piece of the repair of §51.
+
+* **Theorem (opening; Proved, 1 Jan 2027, [proof](notes/proofs/opening_B.md) §§2 to 6, by hand).** Let a large tree have at least ηn leaves and at least ηn non-leaves, whatever the degrees of its nodes. Then its S longest lengths, S a fixed share of n, can be placed first, once each: the outer numbers on both sides are filled, few others are used, a fixed share of S of placed nodes can still supply each of the next lengths, and all other edges between placed nodes join nodes placed early at low numbers. Any small set of nodes given beforehand can be among those. All constants depend on η and the allowed error only and are chosen in one order.
+* **Before this** F. Folz (§§13.2, 13.3 of the paper) had two routes, hubs or long branching paths, with a wide gap in the degrees between them. Folz's frame and both routes are used. Ours: three routes that overlap, so that no gap is needed, and the start from a path of 5 nodes.
+* **Fails:** that every such opening can be completed. If one node only has even degree, its number is even in every graceful labelling; smallest example recorded: a node with three leaves and a fourth neighbour that has two leaves (7 nodes). The theorem allows for it (all early nodes on even numbers when needed).
+* Readers: [first](tools/meet/referee/opening_A.md), [second](tools/meet/referee/opening_v2_A.md), [B](notes/proofs/opening_B.md), [fresh](tools/meet/referee/opening_fresh.md) (all AI). Programs on real trees of up to 10⁶ nodes with small constants: no failure ([report](notes/opening_second_program.md)). How it fits into Folz's proof is not proved.
+
+![a real tree with its opening coloured, and its linear diagram](figures/opening_all_degrees.png)
