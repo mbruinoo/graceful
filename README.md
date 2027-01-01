@@ -7653,6 +7653,7 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 *One busy node ([script](src/figs/few_nonleaves.py)). It gets 0, so a leaf on the number x has an edge of length x. The blue part uses the numbers 1, 3, 4, 5, 6, 9, 12 and the same lengths. The orange leaves take all the others, and both lists are complete.*
 
 * Readers: [A](tools/meet/referee/few_nonleaves_A.md), [B](notes/proofs/few_nonleaves_number_B.md) (AI). Nothing rests on a computation. Programs ran the steps on scaled-down cases, in two large parts; no whole tree was numbered in one run.
+* *One pile alone* (Lemma 1 there): about 10^40 leaves at one node for each other node are enough, at every size. [T. Choi](https://github.com/supertaejun544-cell/GracefulTreeConjecture-positive-consistent-labelings) (28 Dec 2026, AI-written, not checked by us) claims 131,072.
 * **All three cases together** give [one written size from which every tree is graceful](notes/proofs/one_size.md), below a tower of 19 tens (§58). [C. D. Long](https://hexagonmath.org/2612.09063v4) claims 10^550000, far smaller (see §55).
 
 ## 58. Every tree above one written size
