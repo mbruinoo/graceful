@@ -1,3 +1,5 @@
+> **Replaced by [version 2](proofs/opening_v2.md)** (1 Jan 2027). **Fails** as a claim that the opening can always be completed: a node with three leaves and a fourth neighbour that has two leaves of its own (7 nodes) never gets an odd number, but route B here puts the first feeder on 1. Found by [referee A](../tools/meet/referee/opening_A.md).
+
 # An opening for every tree, whatever its degrees are (1 Jan 2027 UTC)
 
 > **After [referee A](../tools/meet/referee/opening_A.md), 1 Jan:** no gap found in Lemma O as a statement about openings. As stated it does not fit the rest of Folz's proof (route B puts a feeder on an odd number, which some trees forbid), so "replaces the opening's part of the tower" waits for [the repair](briefs/2027-01-01_opening_repair.md).

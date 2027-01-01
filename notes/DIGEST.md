@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the opening lemma, second version: made to fit on paper)
+
+* The writer has rewritten [the lemma so that it fits the larger proof](proofs/opening_v2.md). Argued by one writer, not refereed; three conditions are still assumed, so no cause of the enormous size is yet removed.
+* The first version was wrong as a step of that proof, with a 7-node example; recorded as a failure.
+
 ## 1 Jan (the new opening lemma: holds on its own, does not yet fit the larger proof)
 
 * A second AI reader found no gap in the lemma itself, but [as written it does not fit the proof it is meant to improve](../tools/meet/referee/opening_A.md): for some trees it puts a node on a number that no graceful labelling allows.
