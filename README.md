@@ -7488,7 +7488,7 @@ A *stretch* is a bare path between two nodes that are leaves or have three or mo
 
 **Corollary (Proved).** For each Δ there are c > 0 and n₁ such that **every tree with n ≥ n₁ nodes, at most Δ edges at every node, whose longest stretch is at most n^c times its shortest, is graceful.** So: take the trees with at most Δ edges at every node in which no node has exactly two neighbours, and replace every edge by a path of the same length, any length. For each Δ all but finitely many of the trees made in this way are graceful.
 
-By hand; the corollary also uses "The share of leaves may shrink to nothing" above. n₁ is not computed. Not covered: large trees with short stretches next to very long ones, trees with fewer than n₁ nodes, busy nodes. **The conjecture stays open.**
+The theorem is by hand, and its construction can be run. The corollary rests besides on "The share of leaves may shrink to nothing" above, a much longer proof by random choices that cannot be run, so its confidence is that of both together. n₁ is not computed. Not covered: large trees with short stretches next to very long ones, trees with fewer than n₁ nodes, busy nodes. **The conjecture stays open.**
 
 ![a spider with three legs in rows of 1, 2, 3, 3, 3, 4, …, 9 numbers, the same tree, and its linear diagram](figures/below_root.png)
 
