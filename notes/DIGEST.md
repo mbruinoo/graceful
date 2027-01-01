@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the average holds up)
+
+* [The second reader](../tools/meet/referee/path_mean_A.md) found no gap in the argument about the path's average. Part of it is already known and needs more credit. A clean rewrite is still to come before it can count as proved.
+
 ## 1 Jan (the average, for every size)
 
 * [The note](path_mean.md): put the numbers on a tree at random and count the different edge lengths; the path has the lowest average, at every size. The argument is written but not yet checked by a second reader. It does not settle graceful labelling.
