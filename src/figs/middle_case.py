@@ -19,7 +19,7 @@ def label(G):
 A = nx.Graph([(0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(6,7),(7,8),(3,9),(9,10),(10,11)])                 # long stretches
 B = nx.Graph([(0,1),(1,2),(2,3),(3,4),(1,5),(1,6),(2,7),(3,8),(3,9),(7,10),(4,11)])                 # both shares
 C = nx.Graph([(0,i) for i in range(1,9)]+[(1,9),(1,10),(1,11)])                                     # nearly all leaves
-T = [(A,'mostly long bare stretches','#56B4E9','next: a number for this kind'),(B,'plenty of leaves, plenty of other nodes','#009E73','Proved: a recipe for "large"'),(C,'nearly all leaves','#E69F00','next: a number for this kind')]
+T = [(A,'mostly long bare stretches','#56B4E9','Proved: 10^5610 edges for each stretch'),(B,'plenty of leaves, plenty of other nodes','#009E73','Proved: a recipe for "large"'),(C,'nearly all leaves','#E69F00','Proved: 10^400 nodes for each non-leaf')]
 fig, ax = plt.subplots(2, 3, figsize=(17, 8), gridspec_kw=dict(height_ratios=[1.25, 1]))
 for j, (G, t, c, s) in enumerate(T):
     f = label(G); n = len(G); assert nx.is_tree(G) and sorted(f.values()) == list(range(n)) and sorted(abs(f[a]-f[b]) for a, b in G.edges) == list(range(1, n))

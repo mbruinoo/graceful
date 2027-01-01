@@ -193,7 +193,7 @@ Here is the same tree, built one edge at a time. It is tiny next to the sizes in
 
 ### How big is a tower of 19 tens?
 
-A tower of 2 tens is 10^10, ten billion: about the number of people on Earth, give or take. A tower of 3 tens is a 1 followed by ten billion zeros. Atoms in the visible universe are about 10^80, a 1 followed by just 80 zeros. A tower of 4 tens has more zeros than there are atoms. Each further ten does this again: the tower before it says how many zeros to write. We have 19. Our n₀ is smaller than that.
+A tower of 2 tens is 10^10, ten billion: a little more than the number of people on Earth (about 8 billion). A tower of 3 tens is a 1 followed by ten billion zeros. Atoms in the visible universe are about 10^80, a 1 followed by just 80 zeros. A tower of 4 tens has more zeros than there are atoms. Each further ten does this again: the tower before it says how many zeros to write. We have 19. Our n₀ is smaller than that.
 
 **What it does not do.** Trees up to 35 nodes have been checked by computer ([Fang, 2010](https://arxiv.org/abs/1003.3045)). From 36 nodes up to n₀ the puzzle is **still open**: some kinds of tree in that range have rules, such as caterpillars, but not all trees. That is finitely many trees, and far too many for any computer. The Graceful Tree Conjecture is not solved.
 
