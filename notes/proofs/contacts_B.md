@@ -60,6 +60,8 @@ Why it matters: in the proof for large trees the busy hubs were sorted by lettin
 >
 > *and every further count is within eH^q of its mean.*
 
+*The proof gives more for the further counts:* each is within H^(q−1/3) of its mean (§3.4, last line of §3.5), so their error tends to 0 against H^q. Later pages use this form.
+
 With no pair objects and κ → 0 this is Folz's Lemma 2.1. *b has to be there:* let every test have chance 1/2, and let x have k partners that all look at one coin, not the coin of x. With weights 1/(2k) the pair load is small, yet the weight left at x, when x is available, is 0 or 2 by that one coin.
 
 ## 3. Proof
