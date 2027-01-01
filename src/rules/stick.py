@@ -7,7 +7,7 @@ a labelling that is still ready. This lists all labellings of T' with v on 0 and
     python3 stick.py
 """
 
-TREE = "((()()())(()())[(()())])"
+TREE = "((()()())(())[(()())])"
 
 def parse(s):
     par, stack, mark = [], [], None
