@@ -7667,3 +7667,14 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 * **Nearest work.** That all large trees are graceful, the three cases and how they join are F. Folz's ([paper](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), 21 Dec 2026), who states no size; the numbers are ours. [C. D. Long](https://hexagonmath.org/2612.09063v4) (27 Dec 2026) claims a far smaller size, n ≥ 10^550000; not refereed. We recomputed 184 of its inequalities and found none that breaks it ([table](notes/long_constants.md)); the argument itself is mostly unchecked.
 * **What it leaves.** Trees from 36 nodes up to n₀: finitely many, and far too many for any computer. The Graceful Tree Conjecture is open.
 * Readers: written by one AI reader, [refereed](tools/meet/referee/one_size_A.md) by another, the joining followed by a third.
+
+## 59. The path has the fewest
+
+**Conjecture (1 Jan 2027).** From 7 nodes on, **no tree has fewer graceful labellings than the path with the same number of nodes** (identical copies counted separately). It implies the Graceful Tree Conjecture, because a path always has a graceful labelling (Rosa 1967).
+
+![path, next lowest tree and star on 12 nodes, and the ratio to the path](figures/path_fewest.png)
+
+* **Evidence.** All trees of 7 to 17 nodes (two programs to 14, one from there). Fails at 6 nodes (12 and 16 against the path's 24). The next lowest tree is 1.12 to 1.70 times the path, with no steady growth ([note](notes/shift_order.md)).
+* **Stronger, Observation, 7 to 11 nodes.** For every k, the path has the fewest numberings 0, …, n−1 with at least k different lengths.
+* **Why this way.** All trees compared have the same number of nodes, and the path, where adding leaves gets stuck (§32), is the starting point. Csikvári's [tree shift](GLOSSARY.md#tree-shift) leads from it to every tree. One shift alone does not do: some lower the count, from 8 nodes on.
+* **Nearest work.** [Anick 2016](https://doi.org/10.1016/j.dam.2015.05.031) counts all trees to 17 nodes and remarks that trees with one long path have unusually few labellings; no minimum is stated there. Path counts: [A006967](https://oeis.org/A006967).
