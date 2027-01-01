@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the path has the fewest)
+
+* [The note](shift_order.md): in every tree tried from 7 to 17 nodes, none has fewer graceful labellings than the path. If that holds for all sizes, the conjecture follows. No proof yet.
+
+![the path, the next lowest tree and the star](../figures/path_fewest.png)
+
 ## 1 Jan (five or six)
 
 * [The count](long_constants.md#five-or-six): the one step Long's numbers depended on holds: no list needs more than five special entries. Still a check of sizes and one count, not of the proof.
