@@ -1843,3 +1843,9 @@ Parents still waiting for a leaf, numbers and lengths that are set aside at the 
 A move between two trees with the same number of nodes. Take two nodes x and y joined by a bare path (or by one edge); everything else that hangs at y moves to x. Starting from the path, such moves reach every tree, and the star comes last. Csikvári's word is *generalized tree shift*. See [the path has the fewest](notes/shift_order.md).
 
 ![four shifts on seven nodes, from the path to the star; the orange part moves from the blue node to the black one](figures/shift_order.png)
+
+## Midpoint rule
+
+Draw the linear diagram of a graceful labelling and mark the middle of every arc. Let c be the centre of the line. Square each middle's distance from c and add them up. That total is always n(n−1)/8, plus half of (degree − 2)·(distance of the node from c)² added over all nodes. A leaf has degree 1, so it lowers the total; a branch node raises it. Example: the path numbered 0, 3, 1, 2 has middles 1.5, 2 and 1.5 and centre 1.5, so the total is 0.25. In the notes the total is called the *spread*. See [the path has the fewest](notes/path_outside_in.md).
+
+![two trees with 9 nodes, with the middle of every arc marked](figures/path_outside_in.png)
