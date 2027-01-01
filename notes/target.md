@@ -1,5 +1,7 @@
 # The declared target
 
+**1 Jan 2027, 12:32 UTC: step 1 is claimed by someone else.** C. D. Long, [every tree with n ≥ 10^550000 is graceful](https://hexagonmath.org/2612.09063v4) (unrefereed; [found today](explicit_size_search_1jan.md)). So one written size for all trees is no longer a goal for its own sake. We finish the third case already running, as an independent and refereed route, [read Long's proof](briefs/2027-01-01_long_bound_map.md) for the step that avoids our exponentials, and then put the effort where nobody has a claim: the trees from 36 nodes up to the cutoff.
+
 ## Current target (1 Jan 2027)
 
 *The author, 1 Jan 2027, on the helm's list of options: "I want to maintain the overall directive of proving (or, disproving) the Graceful Tree Conjecture. Wherever you think the best path toward that is, follow it."*
