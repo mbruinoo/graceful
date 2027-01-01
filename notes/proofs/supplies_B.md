@@ -2,7 +2,7 @@
 
 **Every large tree with at least ηn leaves and ηn non-leaves has enough windows and exchange nodes, in amounts that depend on η alone (Lemma 1), and nodes of every degree can share the exchange that makes the use of all lengths even (Lemma 2).** Why it matters: in the proof for large trees these amounts were fixed only after the nodes of high degree had been cut off, and that order is one source of its enormous size. With these two lemmas the amounts come first.
 
-**Status:** both lemmas are complete arguments by hand, and no step rests on a program. They pass this reader's own check ([§6](#6-verdicts)), after [referee A](../../tools/meet/referee/supplies_A.md). The status word is the helm's to set. *The fit* into Folz's proof (§5) is a separate, weaker statement: it leans on sentences of his text.
+**Status:** both lemmas are complete arguments by hand, and no step rests on a program. They pass this reader's own check ([§6](#6-verdicts)), after [referee A](../../tools/meet/referee/supplies_A.md). A [fresh reader](../../tools/meet/referee/supplies_fresh.md) then found no gap in §§2, 3. **Lemma 1, Lemma 2 and the theorem of §3.4: Proved (1 Jan 2027).** *The fit* into Folz's proof (§5) is a separate, weaker statement: it leans on sentences of his text.
 
 **Method and credit.** The exchange by two moves, the length densities and the two kinds of window are from F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§13.4, 14.2 (read only; nothing copied), who follows Younso in placing neighbours at complementary numbers. The count, the recipes for every degree and the mixture of degrees are from [the first version](supplies.md); repairs R1 to R6 from referee A.
 

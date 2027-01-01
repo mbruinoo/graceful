@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 1 Jan 2027, 09:36 UTC: **Proved:** [the count and the exchange](proofs/supplies_B.md) (referee A, reader B, fresh reader: no gap). README §51, GLOSSARY. The fit into Folz is not part of it. Reader B of the contacts starts.
 * 1 Jan 2027, 09:36 UTC: [contacts, referee A](../tools/meet/referee/contacts_A.md): passes with five repairs (windows at listed sites are not used; ω fixed per route), no circle. [Reader B](briefs/2027-01-01_contacts_readerB.md) in the next free slot. After it and both fresh readers: one joined page, then a referee for the joins.
 * 1 Jan 2027, 09:34 UTC: [opening, reader B](proofs/opening_B.md): Lemma O2 by hand, own check passes; parity written in full (even or not first, at most four lists); fit holds under supplies and contacts. [Fresh reader](briefs/2027-01-01_opening_fresh_reader.md) (stronger model) next. Running: contacts referee, supplies fresh reader.
 * 1 Jan 2027, 09:30 UTC: [supplies, reader B](proofs/supplies_B.md): both lemmas by hand, own check passes; 11 arguments changed, so a [fresh reader](briefs/2027-01-01_supplies_fresh_reader.md) (Sonnet, §§2, 3). The fit into Folz stays a reading. Running: contacts referee, reader B of the opening.

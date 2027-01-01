@@ -1825,3 +1825,9 @@ Leaves and branch nodes that are close together, with the short paths between th
 A way to end a tree built in [rows](#rows-a-tree-built-in-rows). All longer edges lead from a low number to a high one. The shortest edges, here those of length 1, 2, 3 and 4, join two numbers inside one row (yellow). The result is a [graceful labelling](#graceful-labelling), but not an α-labelling.
 
 ![a tree of 27 nodes with four long legs; its edges of length 1 to 4 lie inside one row of the linear diagram](figures/one_row_end.png)
+
+### Spare pieces for the finish
+
+Small parts of a large tree that are kept open until most of the numbers are placed, to repair what is left. Two kinds: a leaf with its parent (or 4 nodes in a row), whose numbers are chosen last; and pairs of nodes that may swap numbers, which changes some lengths and uses no new number. In the write-ups: *windows* and *exchange nodes*. See README §51.
+
+![blue: a leaf and its parent kept open; orange: two nodes that may swap numbers](figures/supplies.png)
