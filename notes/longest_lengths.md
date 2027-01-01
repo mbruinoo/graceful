@@ -1,6 +1,6 @@
 # All of the j longest lengths: for each fixed j the path is lowest (1 January 2027 UTC)
 
-*[Referee A](../tools/meet/referee/longest_lengths_A.md): no gap; for k = 3 the broom is the star, use the star alone; τ ≤ 1 (not < 1) at degree 3; step 5 is in print with |T|/2 in place of n − q ([Czabarka, Székely, Wagner](https://arxiv.org/abs/1512.06526), Lemma 5). A clean version is being written by reader B.*
+*[Referee A](../tools/meet/referee/longest_lengths_A.md): no gap; for k = 3 the broom is the star, use the star alone; τ ≤ 1 (not < 1) at degree 3; step 5 is in print with |T|/2 in place of n − q ([Czabarka, Székely, Wagner](https://arxiv.org/abs/1512.06526), Lemma 5). **Use [reader B's clean version](proofs/longest_lengths_B.md) instead of the arguments below**: it has these repairs and a proved size n₀(j) of the form j^(O(j²)); the guess j^(Cj) below is not obtained.*
 
 L_j(T) is the number of ways to put 0, …, n−1 on the nodes of T (each once) so that **all of the j longest lengths** n−1, …, n−j occur. j = n−1 counts graceful labellings.
 
