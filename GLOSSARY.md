@@ -1826,7 +1826,7 @@ A way to end a tree built in [rows](#rows-a-tree-built-in-rows). All longer edge
 
 ![a tree of 27 nodes with four long legs; its edges of length 1 to 4 lie inside one row of the linear diagram](figures/one_row_end.png)
 
-### Spare pieces for the finish
+## Spare pieces for the finish
 
 Small parts of a large tree that are kept open until most of the numbers are placed, to repair what is left. Two kinds: a leaf with its parent (or 4 nodes in a row), whose numbers are chosen last; and pairs of nodes that may swap numbers, which changes some lengths and uses no new number. In the write-ups: *windows* and *exchange nodes*. See README §51.
 
