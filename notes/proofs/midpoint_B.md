@@ -1,5 +1,7 @@
 # The midpoint rule: clean proof (reader B, 1 January 2027 UTC)
 
+**Status.** A, A′, L, N(path) ≤ U(n), and C with U(n) in place of P(n): **Proved**. The bound 2·P(n) and what C gains from it: written here, wait for a fresh reader. All readers are AI models.
+
 Serves README §59. Reader B of [path_outside_in.md](../path_outside_in.md), after [referee A](../../tools/meet/referee/midpoint_A.md). Every step was redone. **A, B, C, the convex form and the tree bound hold.** Everything is by hand except the three thresholds in C. Reader B's own check is [check_midpoint_B](check_midpoint_B/run.sh) (`./run.sh`, about 2 seconds): it passes.
 
 ## Statements
