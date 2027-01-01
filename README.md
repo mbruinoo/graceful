@@ -7395,7 +7395,7 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 
 ## 49. Exactly graceful: almost every tree, every large tree with enough leaves and no busy node, every large tree with comparable stretches and no busy node, and every tree with long stretches
 
-**Every large enough tree is graceful (Classical: F. Folz, [21 Dec 2026](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf)).** His Lean proof was built and re-checked here on 1 Jan 2027, and gives the statement with our own definition ([record](notes/folz_lean_check_1jan.md)); no human specialist has reviewed it, by his own account. *No size is given; as written it would be astronomically large ([map](notes/cutoff_map.md)).* So the conjecture is open for trees from 36 nodes up to an unknown size. What this section has beyond his theorem: α-labellings for trees with many leaves or long paths, stated sizes, and constructions that were run. Earlier claims of the same theorem: Gnang; Younso, with a [Lean proof](https://github.com/walidelkersh/large-trees-graceful) by another hand (not run here).
+**Every large enough tree is graceful (Classical: F. Folz, [21 Dec 2026](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf)).** The Lean proof was built and re-checked here on 1 Jan 2027, and gives the statement with our own definition ([record](notes/folz_lean_check_1jan.md)); by the author's own account no human specialist has reviewed it. *No size is given; as written it would be astronomically large ([map](notes/cutoff_map.md)).* So the conjecture is open for trees from 36 nodes up to an unknown size. What this section has beyond that theorem: α-labellings for trees with many leaves or long paths, stated sizes, and constructions that were run. Earlier claims of the same theorem: Gnang; Younso, with a [Lean proof](https://github.com/walidelkersh/large-trees-graceful) by another hand (not run here).
 
 **Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
 
@@ -7609,3 +7609,17 @@ The fourth piece of the repair of §51.
 * Readers: [A](tools/meet/referee/reserve_A.md), [B](notes/proofs/reserve_B.md) (AI).
 
 ![one repair in a real tree with 11 nodes: a length is used twice, a spare edge is opened, three edges are regrouped](figures/reserve.png)
+
+## 55. Plenty of leaves and plenty of other nodes: a recipe for "large"
+
+**Theorem (Proved, 1 Jan 2027, by hand).** For each 0 < η < 1/2 there is a number N(η), computed from η by a [finite table](notes/proofs/middle_case_B.md#9-the-recipe-for-nη), such that **every tree with n ≥ N(η) nodes, at least ηn leaves and at least ηn nodes that are not leaves is graceful**. N(η) is at most 16 exponentials, one on top of the other, over a fixed power of 1/η.
+
+That such a size exists is a theorem of F. Folz (§49), whose plan and methods are used. In the order of that proof the constants form a tower whose height depends on other huge constants, as [we read it](notes/cutoff_map.md); here the height is 16 for every η. The change: no wide gap between busy and ordinary nodes is needed any more (§§51 to 54), and fixed small errors stand in place of errors that tend to 0. Every step used is proved on our pages.
+
+**What it does not do.** N(η) is far beyond any computer check. Trees with few leaves, or with few nodes that are not leaves, are not covered, nor any tree below N(η). **The conjecture stays open.**
+
+![three small trees and their linear diagrams: long stretches, plenty of both, nearly all leaves](figures/middle_case.png)
+
+*The three kinds of large trees in Folz's proof, one small example each ([script](src/figs/middle_case.py)). The theorem is about the one in the middle.*
+
+* [The whole proof](notes/proofs/middle_case_B.md) (reader B), read afresh by a [reader who had seen none of it](tools/meet/referee/middle_case_fresh.md); [referee A](tools/meet/referee/middle_case_A.md); [first version](notes/proofs/middle_case.md). All readers are AI; no mathematician has read it yet. Nothing in it rests on a computation; no labelling was made with it.

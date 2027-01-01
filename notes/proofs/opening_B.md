@@ -1,5 +1,7 @@
 # The opening for every mixture of degrees (reader B, 1 Jan 2027 UTC)
 
+*The fit (§§7 to 10) is now proved as part of [the middle case](middle_case_B.md) §§3, 7, 8, with ω fixed in advance.*
+
 **Two statements, judged apart.**
 
 | | says | verdict |

@@ -1,5 +1,7 @@
 # The middle case, joined: how large is "large enough" (1 Jan 2027 UTC)
 
+*Replaced by [reader B's version](middle_case_B.md), Proved 1 Jan 2027.*
+
 **The four pieces fit together. So for each η there is a written recipe for a number N(η) from which on every tree with at least ηn leaves and ηn non-leaves is graceful; N(η) is at most 16 exponentials, one on top of the other, over a power of 1/η.**
 
 Why it matters: F. Folz proved that such a size exists. In the order of that proof the constants make a tower whose height is itself huge ([map](../cutoff_map.md)). Here the height is 16 for every η. The size is still far beyond any computer check.

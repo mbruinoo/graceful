@@ -6,7 +6,7 @@
 
 Why it matters: that such a size exists is a theorem of F. Folz. In the order of his proof the constants form a tower whose height is itself huge ([map](../cutoff_map.md)). Here the height is 16 for every η. The size is still far beyond any computer check, and trees with few leaves or few non-leaves are not treated here.
 
-**Status.** My verdict is **holds**: a complete written argument, no gap found. [First version](middle_case.md), [referee A](../../tools/meet/referee/middle_case_A.md) (M1 to M9, all taken in), this page. The status word is the helm's to set. All readers are AI; no mathematician has read it. No step is machine-only; the [program](../../tools/meet/referee/check_middle_case_B/) only tests.
+**Status.** **Proved (1 Jan 2027).** A complete written argument; no gap found by this writer or by a [fresh reader](../../tools/meet/referee/middle_case_fresh.md) who had read none of it. [First version](middle_case.md), [referee A](../../tools/meet/referee/middle_case_A.md) (M1 to M9, all taken in), this page. All readers are AI; no mathematician has read it. No step is machine-only; the [program](../../tools/meet/referee/check_middle_case_B/) only tests.
 
 **Credit.** The plan and the methods of §§4 to 8 are those of F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§13 to 16 (read only; nothing run or copied), who takes alternating complementary numbers and pairs at busy nodes from Younso. Ours: the five pieces in the table below, fixed errors in place of limits, and the numbers.
 
@@ -175,6 +175,18 @@ Let λᵢ be the share of site i. By Lemma 1, item 5, Σλᵢ ≤ 1−0.9η.
 
 *Windows, many hubs.* There are fewer than 1/λ_I listed sites, each with fewer than βn ≤ ηλ_I n/2000 window parents. So of the ηn/600 windows of Lemma 1 at least ηn/1000 > τH remain. Path windows have no contacts. *One hub:* of the at least βn window parents at h at least βn/4 > τH can be used ([contacts_B](contacts_B.md) §5.5, where the count is written in full from the losses and (0) of the supplies: losses, then the coins of the supplies, then pieces given up). h is listed, since its share is above β/2 > λ₀. *The choice looks at contacts and supplies only, so it comes before §4.2.*
 
+*The count at one hub, in full* (from [contacts_B](contacts_B.md) §5.5, checked by both readers of this page):
+
+| step | window parents at h |
+|---|---|
+| all | at least βn |
+| less those that are sites, removed, next to a removed node, or with only leaves that are sites: at most 2·(losses), and losses ≤ βn/8 by the choice of α | at least 0.75βn |
+| no two are adjacent (both are next to h); each has h as its only site neighbour; windows are disjoint and no edge joins two | |
+| the coins of the supplies, chance 1/(2d₀) for each candidate for 𝒞, tossed without looking at windows; keep the windows with no node of 𝒞 in or next to them, each hangs on at most d₀+1 coins | on average more than 0.37βn |
+| one coin touches at most D\*+1 windows; Chebyshev, row 3 of §9 | at least βn/3 |
+| less those in pieces given up, at most ωH/20 | at least βn/4 |
+
+
 *Listed sites have low numbers.* Such a site has more than λH > D\* neighbours, so it is in E, and at most 4/λ nodes have that many. By O2, item 6, cᵢ ≤ 80Λ′/λ, cᵢ its local number.
 
 *Pairs.* Cut the line into blocks of W = ⌈320Λ′/(λν)⌉ numbers. Drop the proposals in which a contact at a listed site has number y and length y−cᵢ in different blocks: weight at most νH = ωH/(40K₀). Let bᵢ(y) be the load left of contacts of site i with number y, and aᵢ(y) the chance that y and y−cᵢ are both open in the sense of (5). Give the listed sites disjoint intervals in [0, 1) of lengths (1+η/4)λᵢ; they fit, as (1+η/4)(1−0.9η) < 1. Draw one uniform number for each block. The pair (i, y) is *available* if y and y−cᵢ are open and the block's number lies in the first bᵢ(y)/aᵢ(y) of the interval of i. This part fits, since by §4
@@ -330,7 +342,7 @@ and then, with H ≥ n/2, the least n that satisfies all of
 
 *Row 7.* A tracked sum moves by at most Y for each choice, and H^(1/6) ≥ 10A_cY·H^(1/12), while ln H < 4.5H^(1/12). So the chance of any deviation above H^(2/3) is below 1/2.
 
-*The opening's wishes on α, θ and row 2.* I compared those of routes A, B (§§3 to 5 there) by hand. For route C and the full set of wishes I rely on referee A's comparison ([`wishes.py`](../../tools/meet/referee/work_middle_case_A/)), which is in exact combinations of logarithms: a check of formulas, not of cases.
+*The opening's wishes on α, θ and row 2.* I compared those of routes A, B (§§3 to 5 there) by hand. Route C, the full set of wishes and row 2 were done by hand by the [fresh reader](../../tools/meet/referee/middle_case_fresh.md) (point 4 there); [`wishes.py`](../../tools/meet/referee/work_middle_case_A/) of referee A compares the same formulas by machine.
 
 **How many exponentials.** x has *height* k if x, or 1/x, is at most exp applied k times to a fixed power of 1/η. Products and fixed powers keep the height; x^y has the larger of (height of y)+1 and the height of x.
 
