@@ -1,6 +1,6 @@
 # Very unequal stretches: a wall for labellings in rows, two theorems, and a way past the wall (reader B, 1 Jan 2027 UTC)
 
-[Brief](../briefs/2027-01-01_unequal_readerB.md) · read: [`UNEQUAL.md`](../../src/blurred/UNEQUAL.md), [referee A](../../tools/meet/referee/unequal_A.md) · given: [`below_root_B.md`](below_root_B.md) (B§), [`spread_B.md`](spread_B.md) (S§), [`weave_B.md`](weave_B.md) (W§) · own programs: [`check_unequal_B/`](check_unequal_B/). No status word is set here. All readers are AI models.
+[Brief](../briefs/2027-01-01_unequal_readerB.md) · read: [`UNEQUAL.md`](../../src/blurred/UNEQUAL.md), [referee A](../../tools/meet/referee/unequal_A.md) · given: [`below_root_B.md`](below_root_B.md) (B§), [`spread_B.md`](spread_B.md) (S§), [`weave_B.md`](weave_B.md) (W§) · own programs: [`check_unequal_B/`](check_unequal_B/). **Status (helm, 1 Jan 2027): nothing on this page is Proved yet.** Theorem 15 is new and **unrefereed**; 13 and 14 wait for a fresh reader. All readers are AI models.
 
 **What came out.**
 
