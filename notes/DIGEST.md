@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (cutting a tree into equal small pieces: works, but too few trees cut that way)
+
+* If a tree splits into equal-sized pieces that fit each other at the joints, the problem becomes the same problem on a much smaller tree. [Page](coarse_tree.md). Argued, not refereed; the core is Koh, Rogers and Tan, 1980.
+* Not a way to all trees: most trees do not split like that, and the share that can be covered falls as random trees grow.
+
 ## 1 Jan (two holes: small ones are easy, two large ones cannot be)
 
 * Two unknown parts cut off at two nodes: when both are small, the rest can almost always be numbered around them (observed to p = 11 edges). [Page](two_holes.md).
