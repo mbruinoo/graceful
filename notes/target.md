@@ -1,5 +1,19 @@
 # The declared target
 
+## Current target (1 Jan 2027)
+
+*The author, 1 Jan 2027, on the helm's list of options: "I want to maintain the overall directive of proving (or, disproving) the Graceful Tree Conjecture. Wherever you think the best path toward that is, follow it."*
+
+Large trees are, as far as we can check, done by Folz (21 Dec 2026; his Lean proof built here, [record](folz_lean_check_1jan.md)), with no size stated. So what is left is **every tree below an unknown size.** The path, in this order:
+
+1. **The size.** Where does "large enough" stop being a number, and which step makes it huge? ([brief](briefs/2027-01-01_cutoff_map.md))
+2. **The method at real sizes.** From how many nodes on does placing most of the tree and finishing with a reserve work in practice, and what fails first? ([brief](briefs/2027-01-01_middle_case_small.md))
+3. **A rule for every size** (the induction): a property every tree has that survives adding leaves, now with what 1 and 2 show; a fixed reserve is the first candidate.
+4. **Disproof:** kept in view. By Folz a counterexample cannot be large, by computer it has at least 36 nodes; so look where labellings are rarest for their size.
+
+*Set aside:* more theorems for large trees; which large trees have an α-labelling (ours and worth a paper, but not on this path). The older options below stand as history.
+
+
 *Decided by the author, 23 Dec 2026: **start with C, then B, then A.** C ended 23 Dec 2026 (ledger rows 210, 213: no order, no bounded repair; it left the piece layout). B's first unit (the piece layout) ended 23 Dec 2026 on its own end condition (row 216: no rule; one cut serves a falling share). Whether B as a whole is ended, and how to enter A given the wall in `src/deg3`, is put to the author. First unit of B was `notes/briefs/2026-12-23_piece_layout.md`. Move to B
 when C meets its "ends the attempt" condition below (the helm says so in the ledger and tells the author), and
 to A likewise after B.*
