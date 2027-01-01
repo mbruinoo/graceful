@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (one big pile of leaves at every size: not reached)
+
+* [The attempt](one_pile.md) did not get a small constant for all trees. For trees that stay close to the busy node it argues small ones (unrefereed). T. Choi [claims](https://github.com/supertaejun544-cell/GracefulTreeConjecture-positive-consistent-labelings) 131,072 for all trees (AI-written, not checked by us).
+
+![a pile of leaves at one node](../figures/one_pile.png)
+
 ## 1 Jan (Long's key idea: no gap found, but alone it changes nothing for us)
 
 * [The test](proofs/pair_theorem.md) found no gap in Long's way of choosing whole pieces at once. Used on its own in our argument it does not make the size smaller. Together with a second change, not yet proved, it would: a tower of 13 tens in place of 19.
