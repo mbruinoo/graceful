@@ -7598,3 +7598,14 @@ The third piece of the repair of §51.
 * Readers: [A](tools/meet/referee/contacts_A.md), [B](notes/proofs/contacts_B.md), [fresh](tools/meet/referee/contacts_fresh.md) (all AI).
 
 ![a real tree with three busy nodes, and its linear diagram: at the busy node on 2 an edge's length is the number minus 2](figures/contacts.png)
+
+## 54. A reserve that absorbs the last changes exactly
+
+The fourth piece of the repair of §51.
+
+* **Theorem (Lemma R; Proved, 1 Jan 2027, [proof](notes/proofs/reserve_B.md) §§2 to 5, by hand, given §53).** Some parents that still wait for a leaf (or pairs of ends that wait for two nodes between them), some numbers and some lengths are set aside at random. Then any later change of up to a fixed share ρ of each can be absorbed: if the counts and the parity are right, the changed parents, numbers and lengths fit together exactly, every one used once. ρ is written out, 10⁻¹⁵⁰θ²⁴, a fixed power of the constants before it.
+* **Theorem (Lemma P; Proved, same page §6).** How often two things are asked for together by one part of the tree, with a stated constant.
+* The reserve is F. Folz's (§§3, 4 of the paper, building on Montgomery, Dumas and Younso), where the errors tend to 0 as the tree grows. Ours: a fixed small share of errors is enough, and every constant.
+* Readers: [A](tools/meet/referee/reserve_A.md), [B](notes/proofs/reserve_B.md) (AI).
+
+![one repair in a real tree with 11 nodes: a length is used twice, a spare edge is opened, three edges are regrouped](figures/reserve.png)

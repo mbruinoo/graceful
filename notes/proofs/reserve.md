@@ -1,5 +1,7 @@
 # The reserve, with errors that do not shrink (1 Jan 2027 UTC)
 
+*Replaced by [reader B's version](reserve_B.md) (Lemmas R and P Proved, 1 Jan 2027). In §7 below the words "for leaves, not equal to x" are wrong and are gone there.*
+
 **The reserve works with errors eH for a fixed small e: no step of it needs an error that shrinks with H, and no second selection round is needed (Lemma R). All its constants are powers of the constants before it, so it costs no exponential; only a list for k neighbours costs one, in k.** The second sentence the proof leaned on also holds: every other pair of entries of one piece has load at most 1152K₀²(5/(ωτ))⁴/H (Lemma P).
 
 Why it matters: [the contacts](contacts_B.md) and the page that joins the four pieces used both as readings of Folz's text. Here they are statements with proofs and numbers.

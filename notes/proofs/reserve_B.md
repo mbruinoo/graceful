@@ -8,7 +8,7 @@
 | **2. Lemma P** (§6) | pair loads at most 1152K₀²(5/(ωτ))⁴/H, for *any* laws with the properties L1 to L4 | **holds.** Stands alone |
 | **3. The reading** (§7) | Folz's §14 gives L1 to L4; no "o(H)" of his §§14 to 16 needs a shrinking error | **no gap found**, as a reading of his text |
 
-**No argument is changed** against the [first version](reserve.md) with [referee A's](../../tools/meet/referee/reserve_A.md) repairs; no constant either. The repairs of wording are in §10. So by the brief no further reader is needed; the status word is the helm's to set. All readers are AI; no mathematician has read it. No step is machine-only; the [programs](../../tools/meet/referee/check_reserve_B/) only test.
+**No argument is changed** against the [first version](reserve.md) with [referee A's](../../tools/meet/referee/reserve_A.md) repairs; no constant either. The repairs of wording are in §10. **Lemma R and Lemma P: Proved (1 Jan 2027).** The reading (§7) has no status word. All readers are AI; no mathematician has read it. No step is machine-only; the [programs](../../tools/meet/referee/check_reserve_B/) only test.
 
 **Method and credit.** F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§3, 4, 15.2 (read only, nothing run or copied), who builds on Montgomery, Dumas and Younso: designated entries, packets that give up one entry, the way to the centres, the signs, the rotation, the spread weights. From the [first version](reserve.md): every constant, one coin for a packet, halving steps near the centres, the bound that allows a fixed e. From [referee A](../../tools/meet/referee/reserve_A.md): R1 to R4, P1, P2, S1.
 

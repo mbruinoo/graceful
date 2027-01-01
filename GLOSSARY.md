@@ -1831,3 +1831,10 @@ A way to end a tree built in [rows](#rows-a-tree-built-in-rows). All longer edge
 Small parts of a large tree that are kept open until most of the numbers are placed, to repair what is left. Two kinds: a leaf with its parent (or 4 nodes in a row), whose numbers are chosen last; and pairs of nodes that may swap numbers, which changes some lengths and uses no new number. In the write-ups: *windows* and *exchange nodes*. See README §51.
 
 ![blue: a leaf and its parent kept open; orange: two nodes that may swap numbers](figures/supplies.png)
+
+## Reserve
+
+Parents still waiting for a leaf, numbers and lengths that are set aside at the start and used last. When something late takes a length that was planned for one of them, a few of the planned edges are opened and regrouped until every number and length fits again. See README §54.
+
+![a planned edge loses its length; one spare edge is opened and three edges are regrouped](figures/reserve.png)
+
