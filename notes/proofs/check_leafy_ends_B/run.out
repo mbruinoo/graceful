@@ -1,0 +1,35 @@
+table: 5 permutations, with inverses and mirror images, contain all 61 pairs
+Lemma 2: 81 pairs
+Lemma 4: the rule works in all 177147 cases
+Lemma 5 (clean):  37179 cases
+Lemma 6: 54 patterns
+Lemma 3: marked digit, 27*243 cases
+Lemmas C, D right
+counts right
+[(1, 0), (-1, 0), (-1, 1), (0, 1)] right: 4 special nodes, rows [4, 11, 14, 15], M=18, 56050 edges changed
+[(2, 0), (-1, 0), (-1, 0), (-1, 1), (0, 1), (0, 0)] right: 6 special nodes, rows [3, 5, 7, 8, 13, 16], M=19, 87375 edges changed
+[(1, 0), (1, 1), (-1, 0), (-1, 1), (-1, 0), (0, 0)] right: 6 special nodes, rows [5, 6, 7, 8, 12, 14], M=17, 55025 edges changed
+[(1, 0), (1, 1), (-1, 0), (-1, 1), (-1, 0), (0, 0), (0, 1)] right: 7 special nodes, rows [2, 9, 10, 13, 14, 15, 20], M=23, 86250 edges changed
+[(3, 1), (-1, 0), (-1, 1), (-1, 0), (-1, 0), (0, 0)] right: 6 special nodes, rows [2, 6, 8, 11, 17, 18], M=21, 131050 edges changed
+t=110: 5 of 5 right
+[(1, 0), (-1, 1), (-1, 1)] right: 3 special nodes, rows [3, 7, 10], M=13, 42600 edges changed
+[(1, 1), (-1, 0), (-1, 1), (0, 1)] right: 4 special nodes, rows [7, 8, 9, 15], M=18, 55475 edges changed
+[(1, 0), (2, 1), (-1, 0), (-1, 0), (-1, 1), (-1, 0), (0, 1)] right: 7 special nodes, rows [3, 7, 13, 14, 15, 16, 20], M=23, 105250 edges changed
+[(1, 0), (-1, 0), (-1, 0)] right: 3 special nodes, rows [2, 6, 8], M=11, 37575 edges changed
+[(1, 1), (-1, 0), (-1, 1)] right: 3 special nodes, rows [4, 5, 9], M=12, 37750 edges changed
+t=110: 5 of 5 right
+[(1, 1), (-1, 1), (-1, 1), (0, 0), (0, 1)] right: 5 special nodes, rows [2, 5, 6, 8, 10], M=13, 46275 edges changed
+[(1, 0), (1, 0), (-1, 0), (-1, 1), (-1, 1), (0, 0), (0, 0)] right: 7 special nodes, rows [2, 6, 7, 10, 12, 13, 14], M=17, 63225 edges changed
+[(1, 1), (-1, 0), (-1, 1)] right: 3 special nodes, rows [2, 11, 13], M=16, 55050 edges changed
+[(2, 0), (-1, 0), (-1, 0), (-1, 0), (0, 1), (0, 0)] right: 6 special nodes, rows [2, 10, 11, 12, 14, 16], M=19, 81275 edges changed
+t=140: 4 of 4 right
+without the turning cells (not covered by the proof):
+[(2, 0), (-1, 0), (-1, 1), (-1, 1), (0, 1), (0, 0)] right: 6 special nodes, rows [10, 11, 12, 13, 17, 18], M=21, 95450 edges changed
+[(2, 0), (2, 0), (-1, 0), (-1, 0), (-1, 0), (-1, 1), (-1, 1)] right: 7 special nodes, rows [4, 6, 10, 14, 15, 17, 18], M=21, 91925 edges changed
+[(1, 0), (-1, 0), (-1, 1)] right: 3 special nodes, rows [2, 5, 7], M=10, 34300 edges changed
+t=110: 3 of 3 right
+controls, must be refused: an exchange left out; an edge moved
+[(1, 0), (1, 0), (-1, 0), (-1, 0), (-1, 0), (0, 1), (0, 0)] refused: assert nz(cu)==nz(want) and nz(cl)==nz(wl) and nz(cs)=={s:1 
+t=110: 0 of 1 right
+[(1, 0), (1, 0), (-1, 0), (-1, 0), (-1, 0), (0, 1), (0, 0)] refused: assert nz(cu)==nz(want) and nz(cl)==nz(wl) and nz(cs)=={s:1 
+t=110: 0 of 1 right
