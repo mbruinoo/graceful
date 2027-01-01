@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (spare pairs do not carry an induction)
+
+* [The test](waiting_pairs.md): knowing which spare number and length can be left over does not tell what happens when two trees are joined. One thing held on every tree tried: any chosen length can be the spare one.
+
+![a tree with a waiting pair and its grids](../figures/waiting_pairs.png)
+
 ## 1 Jan (one big pile of leaves at every size: not reached)
 
 * [The attempt](one_pile.md) did not get a small constant for all trees. For trees that stay close to the busy node it argues small ones (unrefereed). T. Choi [claims](https://github.com/supertaejun544-cell/GracefulTreeConjecture-positive-consistent-labelings) 131,072 for all trees (AI-written, not checked by us).
