@@ -1,6 +1,6 @@
 # The declared target
 
-**Target from 1 Jan 2027, evening UTC:** the [gluing inequality](gluing.md) (README §60): one statement about two rooted trees glued at 0 that implies the conjecture. First wanted: any part S beyond one edge that can be glued to every T. The path conjecture (§59) rests.
+**Target from 1 Jan 2027, 23:00 UTC:** every node of every large tree can carry 0, apart from Van Bussel's known exceptions ([brief](briefs/2027-01-01_zero_anywhere_large.md)). Beside it, waiting for a mechanism: the [product rule for gluing at 0](gluing.md) (README §60). The path conjecture (§59) rests.
 
 **1 Jan 2027, 13:43 UTC: step 1 is done.** Every tree with at least n₀ nodes is graceful, n₀ below a tower of 19 tens (**Proved**, [page](proofs/one_size.md), README §58). What is left is every tree from 36 nodes to there, or to 10^550000 if Long's claim holds.
 
