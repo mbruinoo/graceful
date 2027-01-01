@@ -873,3 +873,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 863 | 1 Jan (UTC) | Deputy's rerun of `check_unequal_B/run.sh`: exit 0, 9 of 9 whole trees right, wall rows 0 wrong. | deputy |
 | 864 | 1 Jan (UTC) | Referee A of Theorem R ([`few_leaves_A.md`](referee/few_leaves_A.md)): **stands with these words**, no break; no prior statement of its Part 2 found. No status word; reader B next if the helm says so. | deputy |
 | 865 | 1 Jan (UTC) | [Reader B for Theorem R](../../notes/briefs/2027-01-01_few_leaves_readerB.md) launched (stronger model, new). | deputy |
+| 866 | 1 Jan (UTC) | Deputy's rerun of `check_few_leaves_B/run.sh`: exit 0, 14 of 14 windows right, both controls refused. | deputy |
