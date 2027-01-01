@@ -8,7 +8,7 @@ A *stretch* is a bare path between two nodes that are leaves or have three or mo
 
 **Why it matters.** Three cases cover all trees: few leaves (this page), nearly all leaves, and [the middle](middle_case_B.md). A written number for each of the three would give one written size from which *every* tree is graceful. This page gives the number for the first.
 
-**Status.** A complete written argument. No gap was found by [referee A](../../tools/meet/referee/long_stretches_A.md) or by me. All readers are AI; no mathematician has read it. No step is machine-only; [programs](../../tools/meet/referee/check_long_stretches_number_B/) only test.
+**Status.** **Proved (1 Jan 2027).** A complete written argument. No gap was found by [referee A](../../tools/meet/referee/long_stretches_A.md) or by me. All readers are AI; no mathematician has read it. No step is machine-only; [programs](../../tools/meet/referee/check_long_stretches_number_B/) only test.
 
 **Credit.** That some A exists is a theorem of F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§3 to 8; the plan and the method of §§3 to 7 here are his, and he builds on Younso, Montgomery and Dumas. Ours: [Lemma Q](contacts_B.md#2-lemma-q), which puts numbers in place of his limits; packets and rotation as written in [the reserve](reserve_B.md); every constant. [First version](long_stretches_number.md).
 

@@ -7623,3 +7623,16 @@ That such a size exists is a theorem of F. Folz (§49), whose plan and methods a
 *The three kinds of large trees in Folz's proof, one small example each ([script](src/figs/middle_case.py)). The theorem is about the one in the middle.*
 
 * [The whole proof](notes/proofs/middle_case_B.md) (reader B), read afresh by a [reader who had seen none of it](tools/meet/referee/middle_case_fresh.md); [referee A](tools/meet/referee/middle_case_A.md); [first version](notes/proofs/middle_case.md). All readers are AI; no mathematician has read it yet. Nothing in it rests on a computation; no labelling was made with it.
+
+## 56. Long stretches on average: a stated number
+
+**Theorem L (Proved, 1 Jan 2027, by hand, [proof](notes/proofs/long_stretches_number_B.md)).** A *stretch* is a bare path between two nodes that are leaves or have three or more neighbours. **Every tree with N edges and m stretches, N ≥ 10^5610·m, is graceful.** Only the average stretch has to be long; single ones may be one edge. Nothing is asked of the number of neighbours.
+
+That some such number exists is a theorem of F. Folz (Proposition 1.4 of [the paper](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf)), whose plan and method are used. Ours: the number, by Lemma Q (§53) in place of limits. The theorems of §49 on long stretches ask for *every* stretch to be long, but have far smaller constants.
+
+![a tree with three legs, 54 edges, and its linear diagram: blue grown from the two ends, orange from the middle, five grey joins](figures/long_stretches_number.png)
+
+*The method on a small tree ([script](src/figs/long_stretches_number.py); the openings were found by a solver). Blue paths start at the two ends of the line and use the longest lengths. Orange ones start in the middle and use the shortest. Five grey joins use the lengths between.*
+
+* Readers: [A](tools/meet/referee/long_stretches_A.md), [B](notes/proofs/long_stretches_number_B.md) (AI). Nothing rests on a computation. Programs ran the joining from end to end for three-legged spiders with up to 3752 edges, openings by a solver: each came out graceful with exactly the legs asked for.
+* With §55 and a number for trees that are nearly all leaves (open here) there would be one written size from which every tree is graceful.

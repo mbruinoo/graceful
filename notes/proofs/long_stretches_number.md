@@ -1,5 +1,7 @@
 # Trees whose stretches are long on average are graceful, with a number (1 Jan 2027 UTC)
 
+*Replaced by [reader B's version](long_stretches_number_B.md), Proved 1 Jan 2027.*
+
 ## 1. In ten minutes
 
 > **Theorem L.** *Let a tree have N edges and m stretches. If N ≥ A·m with **A = 10^5610**, the tree is graceful.*
