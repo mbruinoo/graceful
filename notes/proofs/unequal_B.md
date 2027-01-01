@@ -245,6 +245,8 @@ Fix Δ; c > 0 is the number of [Theorem V](vanishing_B.md); n large. Let all str
 
 No condition on the proportion of the stretches, on their number or on the shape. In particular every tree Y of §2 with inner stretches and legs of at least this length. Degrees may grow: all degrees at most (ln N)^A and all stretches at least (ln N)^(3A+2), N large.
 
+**Prior claim (added by the helm, 1 Jan 2027):** Folz, [21 Dec 2026](https://github.com/Altifina-Dev/graceful-tree-lean), Proposition 1.4: a graceful labelling with the edges missing one cut a matching of lengths 1, …, d, as soon as the *average* stretch is above an absolute constant; Lean proof reported, not run by us. If it stands it contains Theorem 15 (without the constants), with the same kind of end. Found here independently.
+
 ### 6.1 The idea
 
 The wall has two ends: a labelling in rows must begin *and end*, and a wide end costs many branch nodes or many edges. B's growing steps give one wide end cheaply if *one* part has a fixed share of the branch nodes, and one of the two sides of any stretch has half of them. **The other end can have width w at once, if the lengths 1, …, q are used inside the last row.**
