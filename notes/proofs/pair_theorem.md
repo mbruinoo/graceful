@@ -219,6 +219,8 @@ log(1/λ_I) is about (power)^I·log(1/c₁). With Lemma Q *both* factors have he
 | `process.py` | the process on 1500 objects, rows of 3 and 4, steps of 1/100 | selected 0.80 and 0.69 of the weight, where 1−s is 0.80 and 0.70; deleted 0.03 and 0.01 |
 | `heights.py` | the recipe with the three rules of §7, every operation rounded up | the table in §7 |
 
+*Correction (1 Jan, from the writer):* the two runs of `process.py` shown are not the first settings tried. Earlier settings deleted 17 to 33 per cent of the weight. So the program supports the bookkeeping only, not that deletions are rare; that rests on the argument.
+
 *Not tested:* H near X⁴⁰ (out of reach), the process with marked pairs, whole trees.
 
 ## 9. Words
