@@ -7587,3 +7587,14 @@ The second piece of the repair of §51.
 * Readers: [first](tools/meet/referee/opening_A.md), [second](tools/meet/referee/opening_v2_A.md), [B](notes/proofs/opening_B.md), [fresh](tools/meet/referee/opening_fresh.md) (all AI). Programs on real trees of up to 10⁶ nodes with small constants: no failure ([report](notes/opening_second_program.md)). How it fits into Folz's proof is not proved.
 
 ![a real tree with its opening coloured, and its linear diagram](figures/opening_all_degrees.png)
+
+## 53. Choosing without clashes, with numbers in place of limits
+
+The third piece of the repair of §51.
+
+* **Theorem (Lemma Q; Proved, 1 Jan 2027, [proof](notes/proofs/contacts_B.md) §§2, 3, by hand).** Many proposals each ask for a few things that can be used once (a part of the tree, a number, a length), and each thing may be open or closed by chance. If no thing is asked for more often than it is open, and any two things are asked for together at most c·λ^(K+2)/b² of the time, then almost everything asked for can be granted with no clash. Here K is the number of things in one proposal, λ the smallest share of a busy node, b how far the random choices are tied together, and c is written out. The statement is about proposals only, not about trees.
+* F. Folz's Lemma 2.1 is the same statement with "tends to 0" in place of the number, and the method of proof is Folz's. Ours: the explicit bound, and that things at a busy node (number and length asked for as one pair) are allowed.
+* **What it is for.** Edges at busy nodes, whatever their shares, can be handled by one of two passes with finitely many lists of constants (Lemma C, same page). That argument passed a referee, reader B and a fresh reader, but it takes sections of Folz's proof as given; no status yet.
+* Readers: [A](tools/meet/referee/contacts_A.md), [B](notes/proofs/contacts_B.md), [fresh](tools/meet/referee/contacts_fresh.md) (all AI).
+
+![a real tree with three busy nodes, and its linear diagram: at the busy node on 2 an edge's length is the number minus 2](figures/contacts.png)

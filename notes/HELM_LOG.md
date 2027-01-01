@@ -1,5 +1,6 @@
 # Helm log (newest on top; one dated line per decision, with its reason)
 
+* 1 Jan 2027, 10:10 UTC: **Proved:** [Lemma Q](proofs/contacts_B.md) ([fresh reader](../tools/meet/referee/contacts_fresh.md): no gap). README §53. Lemma C passed too, given Folz's sections; no status until the reserve is in and the joined page is read. The free slot stays empty: the joined page needs the reserve's list of every "o(H)".
 * 1 Jan 2027, 09:57 UTC: [contacts, reader B](proofs/contacts_B.md): Lemma Q by hand, standing alone; Lemma C given the other pieces and two readings of Folz. [Fresh reader](briefs/2027-01-01_contacts_fresh_reader.md) (stronger model), and beside it [the reserve](briefs/2027-01-01_reserve.md) by reader B: write those two readings out as lemmas with constants. Then the joined page.
 * 1 Jan 2027, 09:45 UTC: **Proved:** [Lemma O2, the opening](proofs/opening_B.md) (two referees, reader B, [fresh reader](../tools/meet/referee/opening_fresh.md)). README §52. The fit with parity: right after F1, F2, to be written into the joined page. That page waits for reader B of the contacts; the second slot stays empty till then.
 * 1 Jan 2027, 09:36 UTC: **Proved:** [the count and the exchange](proofs/supplies_B.md) (referee A, reader B, fresh reader: no gap). README §51, GLOSSARY. The fit into Folz is not part of it. Reader B of the contacts starts.
