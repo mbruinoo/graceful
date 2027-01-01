@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the spare moves: a referee passes them)
+
+* [The referee](../tools/meet/referee/reserve_A.md) found no gap in the two statements about spare moves for repairs; only small wording repairs, not yet written in. A clean rewrite is still needed.
+
 ## 1 Jan (the last borrowed piece about spare moves: written out, unchecked)
 
 * [The page](proofs/reserve.md) writes out the large-tree proof's spare moves for repairs, with explicit constants, and finds they survive errors that stay small without shrinking to nothing. One writer, no referee yet.
