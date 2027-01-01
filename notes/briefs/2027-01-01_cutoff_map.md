@@ -6,6 +6,8 @@
 
 **What the helm saw.** Three cases: long stretches (`LongChains`, N ≥ A·m) and few non-leaves (`FewNonleaves`, n ≥ D·(non-leaves)) are stated at *every* size, with constants A, D that exist but are not given. Only the middle case (`PositiveFractions`: at least a fixed share of leaves and of non-leaves) has a size n₀. Check this first.
 
+**Our earlier page, read it first:** [`large_trees_numbers_30dec.md`](../large_trees_numbers_30dec.md) and [`large_trees_claim_map_27dec.md`](../large_trees_claim_map_27dec.md) (the same question for Younso's text and the other Lean proof). Start from them; say what Folz's route changes.
+
 **Do**
 1. A table for each of the three cases: every "sufficiently large", "small constant", O( ), o( ), limit, compactness, choice; section and lemma; what it depends on; **can it be given a number by the written argument (yes, with work, no)**; a rough size if easy.
 2. The order of these choices, and the **one or two places that dominate** (towers, exponents). What would a careful version give: 10^6, 10^100, a tower?
