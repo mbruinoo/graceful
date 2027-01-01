@@ -1,6 +1,6 @@
 # Very unequal stretches: a wall for labellings in rows, two theorems, and a way past the wall (reader B, 1 Jan 2027 UTC)
 
-[Brief](../briefs/2027-01-01_unequal_readerB.md) · read: [`UNEQUAL.md`](../../src/blurred/UNEQUAL.md), [referee A](../../tools/meet/referee/unequal_A.md) · given: [`below_root_B.md`](below_root_B.md) (B§), [`spread_B.md`](spread_B.md) (S§), [`weave_B.md`](weave_B.md) (W§) · own programs: [`check_unequal_B/`](check_unequal_B/). **Status (helm, 1 Jan 2027): nothing on this page is Proved yet.** Theorem 15 is new and **unrefereed**; 13 and 14 wait for a fresh reader. All readers are AI models.
+[Brief](../briefs/2027-01-01_unequal_readerB.md) · read: [`UNEQUAL.md`](../../src/blurred/UNEQUAL.md), [referee A](../../tools/meet/referee/unequal_A.md) · given: [`below_root_B.md`](below_root_B.md) (B§), [`spread_B.md`](spread_B.md) (S§), [`weave_B.md`](weave_B.md) (W§) · own programs: [`check_unequal_B/`](check_unequal_B/). **Status (helm, 1 Jan 2027): nothing on this page is Proved yet.** [Referee A](../../tools/meet/referee/past_the_wall_A.md) passed all four (15, 13 (B), 13 (A), 14), with an exponent corrected in the remark after Theorem 15 and three small wordings (items 2 to 4 of that report, not yet worked in). A reader B is still to come. All readers are AI models.
 
 **What came out.**
 
@@ -243,7 +243,7 @@ Fix Δ; c > 0 is the number of [Theorem V](vanishing_B.md); n large. Let all str
 >
 > *is graceful.*
 
-No condition on the proportion of the stretches, on their number or on the shape. In particular every tree Y of §2 with inner stretches and legs of at least this length. Degrees may grow: all degrees at most (ln N)^A and all stretches at least (ln N)^(3A+2), N large.
+No condition on the proportion of the stretches, on their number or on the shape. In particular every tree Y of §2 with inner stretches and legs of at least this length. Degrees may grow: all degrees at most (ln N)^A and all stretches at least (ln N)^(max(2A+3, 3A+1)+1), A ≥ 0, N large. *(Exponent corrected after referee A.)*
 
 **Prior claim (added by the helm, 1 Jan 2027):** Folz, [21 Dec 2026](https://github.com/Altifina-Dev/graceful-tree-lean), Proposition 1.4: a graceful labelling with the edges missing one cut a matching of lengths 1, …, d, as soon as the *average* stretch is above an absolute constant; Lean proof reported, not run by us. If it stands it contains Theorem 15 (without the constants), with the same kind of end. Found here independently.
 
