@@ -7395,6 +7395,8 @@ An earlier step of the same day: ⌈3n/4⌉ ([proof](notes/proofs/sevenths_B_31d
 
 ## 49. Exactly graceful: almost every tree, every large tree with enough leaves and no busy node, every large tree with comparable stretches and no busy node, and every tree with long stretches
 
+**Every large enough tree is graceful (Classical: F. Folz, [21 Dec 2026](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf)).** His Lean proof was built and re-checked here on 1 Jan 2027, and gives the statement with our own definition ([record](notes/folz_lean_check_1jan.md)); no human specialist has reviewed it, by his own account. *No size is given; as written it would be astronomically large ([map](notes/cutoff_map.md)).* So the conjecture is open for trees from 36 nodes up to an unknown size. What this section has beyond his theorem: α-labellings for trees with many leaves or long paths, stated sizes, and constructions that were run. Earlier claims of the same theorem: Gnang; Younso, with a [Lean proof](https://github.com/walidelkersh/large-trees-graceful) by another hand (not run here).
+
 **Theorem (Proved, partly by computer; 31 Dec 2026).** Of the n^(n−2) labelled trees on n nodes, **the share that is graceful tends to 1 as n grows**. More precisely, for every δ > 0 there are c > 0 and n₀ such that every tree on n ≥ n₀ nodes with these five properties is graceful, and a random tree has them (δ = 10^(−15)):
 
 1. two neighbouring nodes u, v with at least 5 leaves at u and 6 at v;
