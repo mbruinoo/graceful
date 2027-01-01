@@ -1296,6 +1296,12 @@ other line.
 A single empty slot that a growth placement has skipped and must fill later (README §12, §14). Also called a *skip*. In the
 picture under [Run](#run), slot 7 is a hole from the third row on.
 
+## Hole for an unknown tree
+
+*(1 Jan 2027; [large rules](notes/large_rules.md). Not the older "hole" above.)* Cut a tree at a node w into a part we label (blue) and a part we know nothing about (orange, t edges). Label the blue part once so that it leaves out the numbers k, 2k, …, tk steps away from w, all on one side, and the lengths k, 2k, …, tk. Then every graceful labelling of the orange part with w at 0 fits: multiply its numbers by k and count from w. In the picture w is at 10, k = 3, and the hole is 7, 4, 1 with the lengths 3, 6, 9.
+
+![the same blue part with two different orange trees in its hole](figures/large_rules.png)
+
 ## Clean cut
 
 In a growth placement: a place where the arcs passing over are exactly the longest ones, so that a leaf can go in or come out
