@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (busy nodes: a referee passes it with small repairs)
+
+* [The referee](../tools/meet/referee/contacts_A.md) passed the argument about busy nodes with five small repairs, not yet written in. A clean rewrite is still needed.
+
 ## 1 Jan (the opening: a clean rewrite holds; odd-and-even now written)
 
 * A second reader [rewrote the opening argument](proofs/opening_B.md): its main statement holds by hand. Fitting it into the large-tree proof still assumes two things, one of them not yet refereed.
