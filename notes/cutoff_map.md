@@ -63,7 +63,7 @@ Order of choices (§14.1): supplies, then γ, ξ, then the reserve's edit share 
 
 ## What dominates
 
-1. **The middle case, §13.1 with §15.** Components of order K₀ make the selection need a size about (1/δ)^(c·K₀). So "negligible" hubs must be exponentially negligible in K₀, while K₀ must beat the degree below the hubs. The only way the text offers to find such a gap between degrees is to try scales one after another: exp(exp(...)), about 1/ω deep. With ω ≲ δ²α₀ and δ below 10^-18, the height is far above 10^30. §15.1 repeats the pattern for sites with many contacts.
+1. **The middle case, §13.1 with §15.** Components of order K₀ make the selection need a size about (1/δ)^(c·K₀). So "negligible" hubs must be exponentially negligible in K₀, while K₀ must beat the degree below the hubs. The only way the text offers to find such a gap between degrees is to try scales one after another: exp(exp(...)), about 1/ω deep. With ω ≲ δ²α₀ and δ below 10^-18, the height is far above 10^30. §15.1 repeats the pattern for sites with many contacts. *(Doubted by [the next reader](no_gap_in_degrees.md) §2: there the scales can be powers, and no tower arises. Not settled.)*
 2. **Few non-leaves, §10.4.** One rounding error per component type.
 3. **ρ in Lemma 4.2** is large but only a constant; it matters because it is the bottom of the tower's height.
 
