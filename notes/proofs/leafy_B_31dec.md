@@ -1,5 +1,7 @@
 # Every large tree with bounded degree and a share of leaves is graceful: one proof (reader B, 31 Dec 2026)
 
+*Words added after the [audit of constants and counts](../../tools/meet/referee/almost_all_audit.md), 1 Jan 2027: in §7.4 the matching theorem is applied after thinning. That ω_y(E) is still large enough then also follows by Chernoff's bound, as for the degrees: each ω_y keeps at least a constant share of its mean.*
+
 [Brief](../briefs/2026-12-31_leafy_reader_B.md) · written from [`SCALES`](../../src/blurred/SCALES.md), [`CORNER`](../../src/blurred/CORNER.md), [`STAGE`](../../src/blurred/STAGE.md), [`MIDDLE`](../../src/blurred/MIDDLE.md) (at f7ddbfb) and seven referees' reports · own check [`check_leafy_B/`](check_leafy_B/) · status: **Proved** (31 Dec 2026, set by the acting helm after the [fresh reader](leafy_fresh_31dec.md), whose five changes of wording are made here)
 
 ## 0. The result

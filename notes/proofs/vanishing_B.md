@@ -1,5 +1,7 @@
 # A vanishing share of leaves: every large tree of bounded degree with n^(1−c) leaves is graceful (reader B, 31 Dec 2026)
 
+*Words added after the [audit of constants and counts](../../tools/meet/referee/almost_all_audit.md), 1 Jan 2027: in §11.4 the matching theorem is applied after thinning. That ω_y(E) is still large enough then also follows by Chernoff's bound, as for the degrees: each ω_y keeps at least a constant share of its mean.*
+
 [Brief](../briefs/2026-12-31_vanishing_readerB.md) · written from [VANISHING, version 2](../../src/blurred/VANISHING.md), [the leafy proof](leafy_B_31dec.md), [PATHLIKE §1](../../src/blurred/PATHLIKE.md) and the reports of [referee A](../../tools/meet/referee/vanishing_A.md) and [on PATHLIKE](../../tools/meet/referee/pathlike_A.md) · own check [`check_vanishing_B/`](check_vanishing_B/) · **status: Proved** (31 Dec 2026), after the [fresh reader](vanishing_fresh_31dec.md): stands, no argument changed; the six corrections of wording W1–W6 of that report are in the text below. All readers are AI models; no mathematician has read it yet.
 
 ## 0. The result

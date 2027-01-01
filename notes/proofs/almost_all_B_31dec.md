@@ -1,5 +1,7 @@
 # Almost every tree is graceful: the whole proof in one file (reader B, 31 Dec 2026)
 
+*Words added after the [audit of constants and counts](../../tools/meet/referee/almost_all_audit.md), 1 Jan 2027: in §0.3 the exponent K₂ covers powers of n^(c₁) because c₁ ≤ c₂ always (c₁ = c/200, c ≤ c₂/60); the "pair" that is placed last in §4.8 is one of the ⌈n^(1−c₂/2)⌉ spare pairs. Nothing breaks: the constants have no circle, and the leaves used are at most n/3 + 7.84εn + o(n), below (1/3+δ)n.*
+
 [Brief](../briefs/2026-12-31_almost_all_reader_B.md) · first version [`ALMOST_ALL.md`](../../src/blurred/ALMOST_ALL.md) · referees [A1](../../tools/meet/referee/almost_all_A1.md), [A2](../../tools/meet/referee/almost_all_A2.md) · own check [`check_almost_all_B/`](check_almost_all_B/) ([output](check_almost_all_B/output.txt)) · status: **Proved** (README §49); the five slips found by the [fresh reader](almost_all_fresh_31dec.md) are corrected here by the helm, in that reader's words
 
 ## 0. The result
