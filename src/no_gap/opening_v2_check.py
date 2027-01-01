@@ -72,8 +72,13 @@ def route_B(S, sizes, L, start, rng):
     assert start == 1 or all(z % 2 == 0 for z in Z)
     inner = sorted(a for a in left if a >= X)
     assert all(c <= 5*(a+1)/L+8 for c, a in enumerate(inner, 1))
+    O = [u for u in spare if 5*u < S]                       # the set of offers
+    # the proof's S/(10L) needs jumps <= S/(1000L)+2, false at this size; test the count behind it
+    assert len(O) >= 2*S/(15*L)-len(gl)-2
+    worst = min(sum(S+j-u not in left for u in O)/len(O) for j in range(0, S//10, S//2000))
+    assert worst >= .5
     return dict(start=start, feeders=len(sizes), sites=len(Z), jumps=len(gl), fresh=len(xs), fillers=fill,
-                beyond=sum(right[Y:]), offers=sum(5*u < S for u in spare))
+                beyond=sum(right[Y:]), offers=len(O), can_pay=round(worst, 4))
 
 def closure(rng):
     n = rng.randrange(60, 400); m = rng.choice([1, 3, 40])
