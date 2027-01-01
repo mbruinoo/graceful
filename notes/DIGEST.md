@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (path count checked; closest rival)
+
+* [The better upper count for the path](../tools/meet/referee/path_bound_fresh.md) holds on a fresh reading.
+* [The path against its closest rival](closest_rival.md): no proof. One comparison survives by computer for 12 to 17 nodes, but it breaks at 9, 10 and 11.
+
 ## 1 Jan (midpoint rule, clean proof)
 
 * [The clean proof](proofs/midpoint_B.md) of the midpoint rule passes its own check. It also proves, in our own words, a better upper count for the path that someone else had stated online.
