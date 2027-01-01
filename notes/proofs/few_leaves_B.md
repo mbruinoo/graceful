@@ -1,6 +1,6 @@
 # Few nodes with leaves: Theorem R (1 Jan 2027)
 
-**Verdict of reader B, the deciding read (1 Jan 2027): Theorem R holds.** I checked every step of §§1–6 by hand, Lemma 6 first. Words were missing in eight places and are now in the text (list in §9). **No argument is changed,** so no fresh reader is needed for that reason. The proof rests on no computation. I wrote neither this page nor `leafy_ends_B`; all readers are AI models. *The status word is left to the helm.*
+**Verdict of reader B, the deciding read (1 Jan 2027): Theorem R holds.** I checked every step of §§1–6 by hand, Lemma 6 first. Words were missing in eight places and are now in the text (list in §9). **No argument is changed,** so no fresh reader is needed for that reason. The proof rests on no computation. I wrote neither this page nor `leafy_ends_B`; all readers are AI models. **Status (helm, 1 Jan 2027, 01:30 UTC): Proved** (referee A, then this read; no argument changed). §10 is unrefereed.
 
 **Result.** A tree in which only few nodes have a leaf as neighbour, and which is large even without its leaves, has an α-labelling. The proof is by hand. **Part 2 below is the result;** Part 1 is a special case, and is contained in a claim of Folz (Credit).
 
