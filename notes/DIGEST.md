@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the new opening lemma: holds on its own, does not yet fit the larger proof)
+
+* A second AI reader found no gap in the lemma itself, but [as written it does not fit the proof it is meant to improve](../tools/meet/referee/opening_A.md): for some trees it puts a node on a number that no graceful labelling allows.
+* Repairs are sketched, not written out. Until they are, do not say that a cause of the enormous size has been removed.
+
 ## 1 Jan (one part of the size problem: a way to place the longest lengths first, not yet checked)
 
 * A lemma that places the longest edge lengths first in any large tree with a fixed share of leaves and of other nodes, however busy its busiest nodes are. [Page](opening_all_degrees.md). Argued by one writer, not refereed.
