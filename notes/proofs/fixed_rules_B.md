@@ -6,8 +6,9 @@ in very little: **with v left on 0, only leaves on v** (Theorem C). A large step
 by an odd number and fill in (Theorem A).
 
 **Reader B verdict (1 Jan 2027): no gap found in Lemma 1 or Theorems B, C, A; no computation is used by any of the four
-proofs.** Two arguments here are new and have had no second reader: the six left-over sizes of Theorem B (§2, part 2),
-and part (3) of Theorem C, which no longer assumes where the new edges are. Sources:
+proofs.** Two arguments here are reader B's own: the six left-over sizes of Theorem B (§2, part 2),
+and part (3) of Theorem C, which no longer assumes where the new edges are. A
+[fresh reader](../../tools/meet/referee/fixed_rules_fresh.md) found no gap in either. Sources:
 [fresh eyes](../fresh_eyes.md), [referee A](../../tools/meet/referee/fresh_eyes_A.md). Checks:
 [`check_fixed_rules_B`](../../tools/meet/referee/check_fixed_rules_B). Statuses are the helm's.
 
