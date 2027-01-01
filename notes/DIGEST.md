@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the spare parts: checked once, passes with small repairs)
+
+* [A referee](../tools/meet/referee/supplies_A.md) passed the second half of the argument as written and the first half with small repairs, not yet written in. A clean rewrite is still needed before any claim.
+* One sentence of the opening page must change, or it can throw away all the spare parts it relies on.
+
 ## 1 Jan (the opening, second version: a fresh referee found no gap in the lemma)
 
 * [The referee](../tools/meet/referee/opening_v2_A.md) found no gap in the lemma itself, and two small repairs and two corrections to its list of assumptions, not yet written into the page. One AI reader, taking the rest of the large-tree proof as given.
