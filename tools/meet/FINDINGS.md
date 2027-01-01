@@ -863,3 +863,4 @@ Status words are the notebook's (Proved / Classical / Conjecture / Observation /
 | 853 | 1 Jan (UTC) | Fresh reader of Theorem Q ([report](../../notes/proofs/leafy_ends_fresh_1jan.md)): **holds with these words**, no step breaks, no argument replaced; no whole tree built. Deputy ran 6 of its program calls: right. Awaits the helm. | deputy |
 | 854 | 1 Jan (UTC) | **Proved** (helm; README 49): Theorem Q ([`leafy_ends_B.md`](../../notes/proofs/leafy_ends_B.md)). Its reader B goes on: [few leaves by hand, then with leaves hung on](../../notes/briefs/2027-01-01_few_leaves_by_hand.md) (stronger model). | deputy |
 | 855 | 1 Jan (UTC) | Deputy's rerun of `check_leafy_ends_B/run.sh` (Theorem Q): exit 0, windows right, both controls refused. | deputy |
+| 856 | 1 Jan (UTC) | [Bookkeeping audit of almost-all and Theorem V](../../notes/briefs/2027-01-01_almost_all_audit.md) launched (Sonnet). | deputy |
