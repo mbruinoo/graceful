@@ -7,7 +7,7 @@
 | **1. Lemma Q** (§§2, 3) | proposals that compete for numbers and lengths can be turned into an actual choice without conflicts, and *how small* two entries' common weight must be is an explicit power: κ = c·λ^(K+2)/b² | **holds**; a complete written argument, by hand, which leans on nothing outside this page |
 | **2. Lemma C and its fit** (§§4 to 7) | edges at busy hubs, whatever their shares, can be handled by one of two passes, each a list of constants in one direction | **holds, given what §4 names**: the opening, the supplies, and Folz's §§4, 14, 15 |
 
-Why it matters: in the proof for large trees the busy hubs were sorted by letting the tree grow and passing to limits, which says nothing about how large "large" is. Lemma Q puts a number in place of each limit. Lemma C then needs no gap in the hubs' shares. With [the opening](opening_B.md) and [the supplies](supplies_B.md) the constants of the middle case form at most four lists (§8).
+Why it matters: in the proof for large trees the busy hubs were sorted by letting the tree grow and passing to limits, which says nothing about how large "large" is. Lemma Q puts a number in place of each limit. Lemma C then needs no gap in the hubs' shares. With [the opening](opening_B.md) and [the supplies](supplies_B.md) the constants of the middle case form at most four lists (§8), each written once for every g, route, kind of window and type of exchange.
 
 **Status:** one AI reader wrote this after [the first version](contacts.md) and [referee A](../../tools/meet/referee/contacts_A.md). Arguments were changed (§10), so those need a fresh reader. No mathematician has read it. No step is machine-only; the [programs](../../tools/meet/referee/check_contacts_B/) only test.
 
@@ -48,7 +48,7 @@ Why it matters: in the proof for large trees the busy hubs were sorted by lettin
 * for each object x a **test** I_x ∈ {0, 1}, with chance p_x of a yes. Each test looks at ≤ b choices, each choice is looked at by ≤ b tests, b ≥ 1;
 * **rows**: non-empty sets e of at most K objects (repetitions allowed), with weights w_e ≥ 0 of total at most C₀H, C₀ ≥ 1. The load of each x is at most p_x. The **pair load** of any two different objects is at most κ;
 * at most H^A **scores**: each gives every row a number in [0, 1];
-* at most H^A **further counts** Y. Each has an exponent q ≤ A and is a sum of at most C₁H^q terms in [0, 1]; each choice enters at most C₁H^(q−1) of them.
+* at most H^A **further counts** Y. Each has a whole exponent q with 1 ≤ q ≤ A and is a sum of at most C₁H^q terms in [0, 1]; each choice enters at most C₁H^(q−1) of them.
 
 > **Lemma Q.** *Let 0 < e ≤ 1 and put*
 >
@@ -60,11 +60,11 @@ Why it matters: in the proof for large trees the busy hubs were sorted by lettin
 >
 > *and every further count is within eH^q of its mean.*
 
-With no pair objects and κ → 0 this is Folz's Lemma 2.1. *b has to be there:* let x have k partners that all look at one coin. With weights 1/(2k) the pair load is small, yet the weight left at x is 0 or 2 by that one coin.
+With no pair objects and κ → 0 this is Folz's Lemma 2.1. *b has to be there:* let every test have chance 1/2, and let x have k partners that all look at one coin, not the coin of x. With weights 1/(2k) the pair load is small, yet the weight left at x, when x is available, is 0 or 2 by that one coin.
 
 ## 3. Proof
 
-N ≤ C₀H+2H/λ ≤ (C₀+2)H/λ is the number of objects (fewer than 1/λ values of i, at most 2H each).
+N ≤ C₀H+2H/λ ≤ (C₀+2)H/λ is the number of objects (at most 1/λ values of i, at most 2H each).
 
 **3.1 Rows left out at the start.** All later steps only lower loads.
 
@@ -142,7 +142,7 @@ In the excess line the factor λ^(K+2) in κ leaves, under the root, λ² after 
 > * ***many hubs:*** *w(h) < βn for every node h;*
 > * ***one hub:*** *w(h) ≥ βn for some h. Then h is the only feeder, has local number 0, and all windows are leaf windows with parent next to h.*
 >
-> *In either pass: pieces with at most ωH/20 nodes and ωH/10 edges can be given up so that, for some λ > 0 bounded below by a constant of that pass, every site has share above λ (listed) or at most κ(λ) (not listed). There are ⌊τH⌋ windows, and none has its parent at a listed site, except at h in the one-hub pass. All other edges at listed sites are asked for in pairs, and the rows then satisfy the hypotheses of Lemma Q with an error e fixed before λ. In each pass every constant depends only on earlier ones. The one-hub pass takes β as an input; the many-hubs pass, which defines β, takes nothing from the other.*
+> *In either pass: pieces with at most ωH/20 nodes and ωH/10 edges can be given up so that, for some λ > 0 bounded below by a constant of that pass, every site that keeps a contact has share above λ (listed) or at most κ(λ) (not listed). There are ⌊τH⌋ windows, and none has its parent at a listed site, except at h in the one-hub pass. All other edges at listed sites are asked for in pairs, and the rows then satisfy the hypotheses of Lemma Q with an error e fixed before λ. In each pass every constant depends only on earlier ones. The one-hub pass takes β as an input; the many-hubs pass, which defines β, takes nothing from the other.*
 
 | taken from | what |
 |---|---|
@@ -176,7 +176,7 @@ The random shifts matter: if one number fixed all other entries of its piece, pa
 
 **Order of the work.** Opening → pieces → shares and ladder (§5.3) → list → windows (§5.4 or 5.5) → exchange and laws → pairs (§5.1) → Lemma Q. The shares count contacts of all pieces, windows or not, so they are known before the windows.
 
-Constants: K = 3K₀+8 (a row is a piece with at most K₀ numbers, K₀−1 inner lengths and K₀ contact lengths, or a row of the reserve); ν = ω/(40K₀); e = the smaller of ω/(30K₀) and a small part of ρ. Scores count nodes and edges, at most 3K₀ a row; divided by 3K₀ they lie in [0, 1], and the error is at most 3K₀eH ≤ ωH/10.
+Constants: K = 3K₀+8 (a row is a piece with at most K₀ numbers, K₀−1 inner lengths and K₀ contact lengths, or a row of the reserve); ν = ω/(40K₀); e = the smaller of ω/(30K₀) and a small part of ρ. (So eH is also small against Q and against every list c(·)H of §8, since ωH ≤ c₀δ²Q and c₀, δ, α come after the c(·).) Scores count nodes and edges, at most 3K₀ a row; divided by 3K₀ they lie in [0, 1], and the error is at most 3K₀eH ≤ ωH/10.
 
 ### 5.1 Pairs at listed sites
 
@@ -200,7 +200,7 @@ Let λ be given and site i listed: λᵢ > λ. It has more than λH ≥ λn/2 ne
 
 ### 5.2 What the other sites need
 
-At a site of share x that is not listed, number and contact length are asked for singly. A number and a length determine the site, since sites have different numbers. Each contact takes a given number with weight at most C₂/H, also as a window parent; so this pair of entries has load at most C₂x. All other pairs of objects have load O(1/H); for a pair object this follows as for a single number, as it fixes one node's number. So for H large the hypothesis of Lemma Q is C₂x ≤ cλ^(K+2)/b², that is
+At a site of share x that is not listed, number and contact length are asked for singly. A number and a length determine the site, since sites have different numbers. Each contact takes a given number with weight at most C₂/H, also as a window parent; so this pair of entries has load at most C₂x. All other pairs of objects have load O(1/H); for a pair object this follows as for a single number, as it fixes one node's number. So for H large the hypothesis of Lemma Q is C₂x ≤ cλ^(K+2)/b² (C₂ taken a little larger than needed, to cover the O(1/H)), that is
 
 > x ≤ **κ(λ) := c₁·λ^C, C = K+6, c₁ = c·ν²/(10⁶·b₀²Λ′²C₂)**, c from Lemma Q for K, e, C₀.
 

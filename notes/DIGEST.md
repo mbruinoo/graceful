@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (busy nodes: a fresh reader passes it)
+
+* [A fresh reader](../tools/meet/referee/contacts_fresh.md) found no gap in the lemma on choosing without clashes, and none in the fit, provided the other pieces and the named parts of the large-tree paper are right. The status is the helm's to set.
+
 ## 1 Jan (busy nodes: a clean rewrite holds, one more reading needed)
 
 * A second reader [rewrote the argument about busy nodes](proofs/contacts_B.md): its lemma on choosing without clashes holds by hand, and the fit holds provided the other pieces and two readings of the large-tree proof are right. A fresh reader is needed.
