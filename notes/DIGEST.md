@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (nearly all leaves: a referee finds no gap)
+
+* [The referee](../tools/meet/referee/few_nonleaves_A.md) found no gap: at least 10^400 nodes for each node that is not a leaf. Small repairs wanted, and a clean rewrite is still needed.
+
 ## 1 Jan (nearly all leaves: a first argument with a number, unchecked)
 
 * [A writer](proofs/few_nonleaves_number.md) gives a written size for trees that are nearly all leaves: at least 10^400 nodes for each node that is not a leaf. One AI writer, not refereed, so not yet a result. All three kinds of large tree now have a written number; Long's [claimed](explicit_size_search_1jan.md) single size is far smaller.
