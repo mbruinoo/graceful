@@ -85,3 +85,26 @@ Written first: [`expected.md`](../src/exceptions/expected.md). Held: no stuck re
 ## Run
 
 From `src/exceptions`: `g++ -O2 -std=c++17 -o BIN exc.cpp` (BIN outside the repository), then `python3 run.py BIN OUTDIR steps 6 14` (about 3 min) and `python3 run.py BIN OUTDIR share 6 15` (about 5 min). For 15 nodes in steps: `BUDGET=360 python3 run.py BIN OUTDIR steps 15 15`, repeated until it finishes (each part is kept; about 25 min in all). The lists of stuck requests are written to OUTDIR.
+
+## 6. Is there a second Lemma 1, for two leaves? Not found
+
+Brief: [two-leaf lemma](briefs/2027-01-01_two_leaf_lemma.md). Program: [`pairs.cpp`](../src/exceptions/pairs.cpp). **Observation**, one program, trees of 8 to 14 nodes.
+
+**Result.** No place for a small piece was found that takes it back into every ready labelling, outside the cases Lemma 1 already has. The attempt ends here, by the brief's stop.
+
+Pieces tried: two leaves (on one node or two), a pendant path of 2, a node with its two leaves. Requests: no leaf on v (v keeping 3) or on p (p staying inner). A *place* says where the piece hangs as seen from v and p (on v, on p, a child of v or of p, and so on) and whether that node was a leaf, had one child or more.
+
+| nodes | requests holding such a piece | with some place of share 1 |
+|---|---|---|
+| 10 | 283 | 26 |
+| 11 | 862 | 49 |
+| 12 | 2,582 | 54 |
+| 13 | 7,668 | 66 |
+| 14 | 22,664 | 104 |
+
+* **By place:** at 10 to 14 nodes no place has share 1 in all the requests that hold it. At 8 and 9 a few do (one or two requests each), none of them at both sizes.
+* **Told apart by the number of leaves on the node** (`FINE=1`), one thing does repeat: two more leaves on a node with many leaves, in a tree with very little else. "A child of p with 4 leaves" has share 1 at 11 and 12 nodes (1 of 1, 2 of 2) and then 1 of 7 at 13; "a node below a child of v with 4 leaves" 2 of 2 at 12, then 5 of 10. So it is the large leaf count beside a tiny rest, not the place. README §38 has a lemma of that kind (large leaf count on a neighbour of v).
+* **What this leaves.** Step 3 of the brief (a smallest counterexample to R*) has nothing new to say. The choice of labelling in section 4 still has only Lemma 1 for a sure case.
+* **Expected** (written first, [`expected.md`](../src/exceptions/expected.md)): no place with share 1 in every instance. Held. The nearest was guessed to be two leaves on one child of v or on p's child; "a child of p" and "a node deeper down" with many leaves came nearest.
+
+Run: `g++ -O2 -std=c++17 -o BIN pairs.cpp`, then `BIN 12` or `FINE=1 BIN 14` (under a minute each). The drawing and ready-test code moved from `exc.cpp` to [`common.h`](../src/exceptions/common.h), shared by both.

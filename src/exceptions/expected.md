@@ -13,3 +13,9 @@ ready labelling of T comes from a ready labelling of a smaller request by puttin
 3. **Choice.** The least share (best leaf, least over requests) falls toward 0 as n grows.
 4. **Gap.** No strengthening of "ready at p" makes every labelling of the smaller tree extend: README 32 already
    says so for long thin spiders.
+
+## Two-leaf lemma (pairs.cpp), written before the first run
+
+No position has share 1 in every instance, apart perhaps from pieces hung on v (Lemma 1's picture: v sits on the end
+of the line, so something long can be added beside it). Single instances with share 1 will exist and grow slowly; no
+descriptor will be all-share-1 at two sizes in a row. Nearest to 1: two leaves on one child of v, or on p's child.
