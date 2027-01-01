@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (the spare parts: a clean rewrite passes)
+
+* A second reader [rewrote the argument about spare parts](proofs/supplies_B.md); its two lemmas pass by hand. It changed some arguments, so one more reading is needed. Its fit into the large-tree proof is a reading, not a proof.
+
 ## 1 Jan (the enormous size: a third cause has a written fix, not yet checked)
 
 * Busy nodes with many neighbours can be handled without first splitting them sharply from the rest. [Page](proofs/contacts.md). One writer, not refereed.
