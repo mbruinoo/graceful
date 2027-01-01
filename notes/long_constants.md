@@ -1,9 +1,11 @@
 # Long's 10^550000 at its own numbers (1 January 2027 UTC)
 
-**Answer.** We found no inequality in the live version of the argument that fails at n = 10^550000 in a way that breaks it.
-184 comparisons were rewritten and evaluated at H = n/2 and H = n (`src/longcheck/run.sh`, seconds); the same ones pass at
-n = 10^600000, 10^10000000 and 10^1000000000. This is a check of the numbers, not a verdict on the proof, and not a
-claim that no inequality was missed. The theorem is Long's claim (AI-generated, unrefereed).
+**Answer.** We found no inequality in the live version of the argument that fails at n = 10^550000 in a way that breaks it,
+and **no repair list that asks for six ordinary designations**: the most any list asks is five, which is what the numbers
+can bear ([Five or six](#five-or-six), below). 185 comparisons were rewritten and evaluated at H = n/2 and H = n
+(`src/longcheck/run.sh`, seconds); the same ones pass at n = 10^600000, 10^10000000 and 10^1000000000. This is a check of
+the numbers and of one count, not a verdict on the proof, and not a claim that no inequality was missed. The theorem is
+Long's claim (AI-generated, unrefereed).
 
 **Five rows print "fails".** None of them is a live requirement as the argument is amended.
 
@@ -12,13 +14,7 @@ claim that no inequality was missed. The theorem is Long's claim (AI-generated, 
 | P2.0 | Part P asks omega_f H < xi m/100; false by a power of ten of about 3567 at the final values | already replaced by Part A section 3 (rows A3.1, A3.2 hold) |
 | S2.T, S2.nH | Part S sentences T/H < 1e-71000 and n/H-1 < 1e-30000, written for older values | replaced by Part A section 6.1 (rows A6.fresh, S1.grid2 hold) |
 | P24.sep-as-written | Part P section 2.4: at the smallest scale the indicator allows (s about 8e15 U) one term is about 3.9 times kappa s/10 | no larger n helps (n does not enter). The sum of errors is still below kappa s; and the labels concerned start near 1e31 U, where the stated bound holds (P24.sep-true) |
-| A4.5b | **not asked by the text**: what would happen if a list needed six ordinary designations | see below |
-
-**The one thing the numbers depend on.** Part A section 4.4 says a list never needs six ordinary designations, only five.
-Parts P section 3 and S say "at most six". With five the supply 1e-8690 H^j beats the exclusions 1e-8924 H^j (A4.5). With six the
-supply is 1e-10408 H^j and the row fails (A4.5b). So this rests on the role lists of Folz sections 4.3 and 4.5, which we have
-not read. It is the first place to send a reader. Lowering rho to about 1e-10750 would restore that row, but rho is tied to
-delta (A4.11) and to later rows; we did not follow that cascade.
+| A4.5b | what would happen if a list needed six ordinary designations | none does (below) |
 
 **How tight is 550000.** In log10 H:
 * 545456 is the largest least value over all rows that can be repaired by a larger n. It comes from rounded intermediate
@@ -33,6 +29,48 @@ V5.grid2 1, V5.gap 1. None of these moves with n.
 
 **Correction to this page's first draft:** it said two bounds of Part A section 6.3 (I0 < H^1.495, J0 < H^.541) were false by
 a hair. That was our arithmetic slip (a factor p0 in C1 counted once instead of twice). Both hold.
+
+## Five or six
+
+**Five.** No list that has to be satisfied at once asks for more than five ordinary designations. Part A section 4.4 says so;
+we counted the lists of Folz sections 4.3 to 4.5 ourselves and get the same. The sentences "at most six" in Parts P section 3,
+S sections 4.1 and 7, V5 section 3.2 and O are allowances (the probability bound they state holds for any six or fewer); none
+of them points to a list that has six. So rho is not changed and row A4.5b never applies.
+
+![one list with its roles, and the count for each list](../figures/long_five_or_six.png)
+
+A window is a leaf with its neighbour (three kinds of entry: the anchor, one number, one length) or a path of 4 nodes (six:
+the anchor pair a, b counted once, the numbers x, y, three lengths). A list fixes one entry and asks the others to be ready,
+each on its own intact row.
+
+| list (Folz section 4; as Long uses it) | which entry is fixed | ordinary designations | which | packet ports |
+|---|---|---|---|---|
+| repair step through an uncovered entry, path window (4.5, rule of 4.3) | any one of the six | **5** | the other five; the anchor pair is one | none |
+| repair step, leaf window; or the join of three intervals | any one of three | 2 | the other two | none |
+| preparing an uncovered path anchor with arbitrary ends (4.5) | the pair (a, b) | **5** | x, y near .40M and .60M, three lengths | none |
+| parity correction on paths | the broken row's | 1 | one positive length of the other parity | none |
+| sign correction, one piece | none | 2 | two lengths r and v - r | none |
+| central step (terminal within K), path / leaf or join | one | 0 | none | 5 / 2 |
+| padding, one fresh row (paths / leaves / joins) | none | 0 | none | 6 / 3 / 3, by Long's separate box count (A section 4.1) |
+| rotation (Folz Lemma 3.1; Long's new one, A section 4) | none | 0 | none | up to 24 in Folz; Long counts these by the box argument, not by this supply |
+
+Long's own additions to the lists, all smaller:
+
+| list | ordinary designations |
+|---|---|
+| P section 3, long path test, first list (two supplied numbers) | 2 |
+| P section 3, second list (anchor, two lengths) | 3 |
+| greedy placement, up to three earlier neighbours (V6 section 8; P keeps 1e-6900) | 4 |
+| long leaf test; forest below T | 2 |
+| supplier opening, one offer | 1 |
+
+* V6 section 8 writes the long path test as one list (x, y, anchor, two lengths: five). Part P splits it in two. Still at most five.
+* Head shifts, gates and forest colours (S section 7, V5 section 3.1) remove candidates or lower the probability per designation;
+  they add no entry. The anchor pair stays one designation (its two ends are offered at square-root rates).
+* Fresh ports are a different supply. Five of them, at 4^-84 q each, still beat the exclusions (row A4.12). Six counted that way
+  would not; the one six-port list, padding a path row, is handled by the box count, as Part A says.
+* Limits: this rests on the text of Folz's section 4, not on his Lean files, which we did not open. It counts entries; it does
+  not re-prove the probability per designation (1e-1718), the 1e-100 H^j candidates, or the repair procedure.
 
 ## The live values used
 
@@ -49,9 +87,12 @@ V5 section 1 (long stretches) has its own constants, listed in the program.
 
 * Version 4 of the hexagon paper 2612.09063, as text, with a few pages viewed as images: the guide; all of Parts A, P, S,
   L, O; V6 sections 4, 5, 6 (to line about 2354 of the extracted text), parts of 7, 8, 9; V5 sections 1, 2, 3, 4, 7.
-* **Not read:** V6 sections 1 to 3 (short spans of section 3 only), V6 sections 7.1 to 7.3 and most of its appendix;
-  V5 sections 5 and 6 (replaced by Part L sections 1 and 2); version 2 except the opening of its section 7 (about 100 lines);
-  Folz, Younso, Liu; the author's program files (not opened, not run).
+* Added for the second question: V6 sections 1 to 3 and 7.1 to 7.3 (all replaced by later Parts: V5 section 1, P section 4,
+  S section 7 and P Theorem 2), so they add no rows; Folz sections 2 to 4 in the manuscript of 21 December 2026 that Long cites
+  (commit d964fbc5d27e; the same text as on the repository's main branch today), and our own pages that use it, by search.
+* **Not read:** most of V6 Appendix A (its rounding lemma is still used by V5 section 1.1); V5 sections 5 and 6 (replaced by
+  Part L sections 1 and 2); version 2 except the opening of its section 7 (about 100 lines); Folz outside sections 2 to 4 and
+  short spans; Younso, Liu; either author's program files (not opened, not run).
 * **Where the live text leans on version 2:** the guide says the opening degree tests and the short-length procedure use
   version 2 sections 7 and 15. The degree thresholds now used are those of Part P section 3, which are in the table.
   V6 section 3 and version 2's own constants in sections 7, 12 and 15 were not checked; section 15 was not read.
@@ -96,6 +137,7 @@ Margin = log10 of right side over left side, the smaller of H = n/2 and H = n. "
 | A4.4 | A | 1e-100-5*1718 >= deviations z, 10x | holds | 1.07e+04 | any | depends on Folz 4.5: five designations, not six |
 | A4.5 | A | exclusions 1e6*1e320 rho < 1e-8700 (five designations) | holds | 224 | any | same |
 | A4.5b | A | exclusions 1e326 rho < 1e-100-6*1718 | **fails** | -1.48e+03 | never | what six designations would give |
+| A4.12 | A | exclusions 1e6*1e320 rho < 1e-100 (4^-84 q)^5 | holds | 321 | any | central list: five fresh packets, counted in notes (Five or six) |
 | A4.6 | A | 1e16 rho (M/K)^13/0.09 < 1e282 rho | holds | 0.954 | any |  |
 | A4.7 | A | 25*1e282 < 1e320 (positions touched) | holds | 36.6 | any |  |
 | A4.8 | A | 2(.944^13+.077^13) < .95 | holds | 0.00206 | any |  |
@@ -224,3 +266,33 @@ Margin = log10 of right side over left side, the smaller of H = n/2 and H = n. "
 | O4.8 | O4 | 500*90 > 250*100+93*100+92 | holds | 0.117 | any | text from an earlier Part, put at A values |
 | O4.9 | O4 | 250*101+93*100+1 < 450*100-500/U | holds | 0.115 | any | text from an earlier Part, put at A values |
 | O4.10 | O4 | 502*301 < 9999*100/4 (star scan) | holds | 0.219 | any | text from an earlier Part, put at A values |
+| S2.trade | S2/A | 1600 tau/1e-1520 < 1e-15 (trade density) | holds | 1.8 | any | text from an earlier Part, put at A values |
+| S2.group | A6.1 | 1e-1620+delta+5000 tau+1e-1515 < E/20 | holds | 3.7 | any | needs precision: compared as slacks |
+| S2.marks | S2 | mark probability 1e6 q+q < 1e-1640 | holds | 4 | any | text from an earlier Part, put at A values |
+| S2.k0 | A | component order k0 << thinning group 1e-1520 H | holds | 5.3e+05 | 20023 |  |
+| V68.early | V6.8/P | 2(1e-12+6e-13) h < 1e-10 h | holds | 1.49 | any | text from an earlier Part, put at A values |
+| V5.h0 | V5.1 | (h0^2+h0 B0 m)/N <= 1e-10+1e-12 < gamma | holds | 3 | any |  |
+| V5.grid1 | V5.1 | 1e3 g(Q+L+1)+2 < B0^2/(2LQ) | holds | 443 | any |  |
+| V5.grid2 | V5.1 | 1e4 g(K+Q+1) < E | holds | 1 | any |  |
+| V5.B | V5.1 | B0 > gamma K | holds | 297 | any |  |
+| V5.h1 | V5.1 | 1e12 B0 < h/100 | holds | 568 | any |  |
+| V5.d0 | V5.1 | 40 B0/h < 1 | holds | 580 | any |  |
+| V5.start | V5.1 | 1e30(E/B0^2+1/h) < xi | holds | 204 | any |  |
+| V5.band | V5.1 | K E/B0 <= 1e-3 | holds | 0 | any |  |
+| V5.f11 | V5.1 | 1e27 J/B0 < xi/10 | holds | 24 | any |  |
+| V5.f12 | V5.1 | 1e100(1/B0+1/h) < nu | holds | 52 | any |  |
+| V5.dens | V5.1 | 40/g + small < xi/10 | holds | 1.4 | any |  |
+| V5.J | V5.1 | J > 300 J0, J0=1e100 | holds | 3.52 | any |  |
+| V5.Jnu | V5.1 | 200 J0 nu < theta/100 | holds | 8.7 | any |  |
+| V5.gap | V5.1 | (1+2/h)KE/B0+E/(B0 h)+(J+40)/h < c* | holds | 1 | any |  |
+| V5.starts | V5.1 | 1e60 B0(1+log h) < h | holds | 519 | any |  |
+| V5.tight | V5.1 | 1e10 B0^2/h < xi | holds | 4 | any | fixes h |
+| V5.layer | V5.1 | 200 xi+200/w+theta^4 < theta^2/100 | holds | 4.7 | any |  |
+| V5.omit | V5.1 | 1e3 sqrt(40 theta) < 1e-44 | holds | 1.2 | any |  |
+| V5.tr | V5.1 | 4 delta_join < 1e-44 | holds | 1.4 | any |  |
+| V5.Kpass | V5.1 | (M'+3)H'+2M'D/delta_join < K | holds | 0.699 | any |  |
+| V5.passes | V5.1 | 4H'h/(2M')+100/delta_join < h/20 | holds | 3.1 | any |  |
+| V5.supply | V5.1 | losses 1e11 eps*100 < 1e-29 (interval lemma) | holds | 2 | any |  |
+| S2.T | S2, replaced by A6.1 | T/H < 1e-71000 | **fails** | -6.14e+04 | never | superseded; false at live values |
+| S2.nH | S2, replaced by A6.1 | n/H-1 < 1e-30000 (seven-node start) | **fails** | -2.05e+04 | never | superseded; false at live values |
+| S2.exc | S2/V5.4 | exceptional mobile edges 4e1520 tau + 10*1e-1518 < 1e-12 | holds | 7.4 | any | text from an earlier Part, put at A values |

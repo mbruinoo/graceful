@@ -77,6 +77,7 @@ for nm, a, nu, part in (('paths', q - lg(2), 5.007, 'A'), ('leaves', q - 84*lg(2
 c('A4.4', 'A', 'depends on Folz 4.5: five designations, not six', '1e-100-5*1718 >= deviations z, 10x', z + 1, -100 - 5*1718)
 c('A4.5', 'A', 'same', 'exclusions 1e6*1e320 rho < 1e-8700 (five designations)', 6 + 320 + rho, -8700)
 c('A4.5b', 'A', 'what six designations would give', 'exclusions 1e326 rho < 1e-100-6*1718', 6 + 320 + rho, -100 - 6*1718)
+c('A4.12', 'A', 'central list: five fresh packets, counted in notes (Five or six)', 'exclusions 1e6*1e320 rho < 1e-100 (4^-84 q)^5', 6 + 320 + rho, -100 + 5*(q - 84*lg(4)))
 c('A4.6', 'A', '', '1e16 rho (M/K)^13/0.09 < 1e282 rho', 16 + 264 - lg(.09), 282)
 c('A4.7', 'A', '', '25*1e282 < 1e320 (positions touched)', lg(25) + 282, 320)
 c('A4.8', 'A', '', '2(.944^13+.077^13) < .95', lg(2*(.944**13 + .077**13)), lg(.95))

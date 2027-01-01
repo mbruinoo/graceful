@@ -5,6 +5,12 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (five or six)
+
+* [The count](long_constants.md#five-or-six): the one step Long's numbers depended on holds: no list needs more than five special entries. Still a check of sizes and one count, not of the proof.
+
+![one list with its special entries](../figures/long_five_or_six.png)
+
 ## 1 Jan (Long's numbers)
 
 * [The table](long_constants.md): testing the inequalities in Long's claimed proof at its own size turned up nothing that breaks it. It is not a check of the proof, and one step resting on Folz has not been read.
