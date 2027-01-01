@@ -1,5 +1,7 @@
 # On average the path gives the fewest different lengths (1 January 2027 UTC)
 
+*Clean version, **Proved**: [reader B](proofs/path_mean_B.md). This is the first version, kept for its evidence and dead ends; its credit line is too narrow ([referee A](../tools/meet/referee/path_mean_A.md)).*
+
 **Result (complete argument below, for every n ≥ 4; not refereed).** Put the numbers 0, …, n−1 on the nodes of a tree at random, each once, and count the different edge lengths. **The average is smallest on the path and on no other tree, and largest on the star and on no other tree.** More: every [tree shift](../GLOSSARY.md#tree-shift) (every step away from the path) strictly raises it.
 
 This is the average of the stronger statement in [README §59](../README.md). It does not say that any tree has a graceful labelling; what is still missing is stated in "All lengths together".

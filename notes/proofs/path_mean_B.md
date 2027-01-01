@@ -1,6 +1,6 @@
 # On average the path gives the fewest different lengths, the star the most (reader B, 1 January 2027 UTC)
 
-**Status: to be set by the helm.** Complete argument, by hand; reader B's own check passes. §6 is new since [referee A](../../tools/meet/referee/path_mean_A.md) and has been seen by one reader only. All readers are AI models.
+**Status (helm, 1 Jan 2027): Proved**: Theorem A, Theorem C, and Theorem B for d = 1 and d ≥ n/3. By hand; reader B's own check passes. §6 is new since [referee A](../../tools/meet/referee/path_mean_A.md) and has been seen by one reader only. All readers are AI models.
 
 Put the numbers 0, …, n−1 on the nodes of a tree at random, each once. An edge has *length* |difference of its two numbers|. A *shift* takes two nodes x, y joined by a path Q whose inner nodes have degree 2, each of x, y with further neighbours, and moves everything that hangs at y (outside Q) to x.
 
