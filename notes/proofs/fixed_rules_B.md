@@ -92,8 +92,8 @@ For m ≥ 6 the links are: one separate link {0, e} – {e, L} for each 2 ≤ e 
 
 So no pair has three links and there is no loop. Take the old pairs behind distance δ and suppose two classes occur.
 All pairs of different classes are linked. Three classes would make a triangle; two classes of two or more a loop of
-four; one pair against three others has three links. So R(δ) ≤ 3, and if R(δ) = 3, two pairs of one class are linked to
-the third: only {0, 1}, {L−1, L} and {1, L−1} do this. Hence **δ is single if R(δ) ≥ 4, and also if R(δ) = 3 unless the
+four; one pair against three others has three links. So R(δ) ≤ 3, and if R(δ) = 3, two pairs of one class are both linked
+to a third: the only such case is {0, 1} and {L−1, L}, both linked to {1, L−1}. Hence **δ is single if R(δ) ≥ 4, and also if R(δ) = 3 unless the
 old classes are 1, 1, L−2.**
 
 ### Part 1: m ≥ 2s + 6
