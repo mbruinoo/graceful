@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (midpoint rule and longest lengths checked)
+
+* [The midpoint rule](../tools/meet/referee/midpoint_A.md) and its two results hold on a second reading. Someone has already posted a much better upper count for the path, so that part needs credit.
+* [Any fixed number of longest lengths](../tools/meet/referee/longest_lengths_fresh.md): the rewritten steps hold.
+
 ## 1 Jan (longest lengths, clean proof)
 
 * [The clean proof](proofs/longest_lengths_B.md): for trees large enough, the path has the fewest ways to get any fixed number of the longest edge lengths. It passes its own check. For trees of 6 to 16 nodes one case rests on computer counts.
