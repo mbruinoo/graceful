@@ -5,6 +5,13 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 1 Jan (one written size for all large trees, first version)
+
+* [One page](proofs/one_size.md) joins the three cases: every tree with more nodes than a written size (below a tower of 19 tens) is graceful. That all large trees are graceful is F. Folz's result; the numbers are ours. The joining page has had one AI writer and no second reader. Long [claims](explicit_size_search_1jan.md) a far smaller size.
+* [The nearly-all-leaves case](proofs/few_nonleaves_number_B.md) held up under a second reader.
+
+![a pile of leaves at 0 filling the numbers the rest leaves out](../figures/few_nonleaves.png)
+
 ## 1 Jan (nearly all leaves: a referee finds no gap)
 
 * [The referee](../tools/meet/referee/few_nonleaves_A.md) found no gap: at least 10^400 nodes for each node that is not a leaf. Small repairs wanted, and a clean rewrite is still needed.
