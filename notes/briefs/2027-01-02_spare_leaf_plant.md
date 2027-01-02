@@ -1,6 +1,6 @@
 # Brief: prove rule 2 (plant), or find what it rests on
 
-2 Jan 2027 UTC, acting helm. **Live target:** [`notes/spare_leaf.md`](../spare_leaf.md). Model: the stronger one (a proof with no known route). Up to three hours. Starts when the [test](2027-01-02_spare_leaf_test.md) has not broken it after its first hour.
+2 Jan 2027 UTC, acting helm. **Live target:** [`notes/spare_leaf.md`](../spare_leaf.md). Model: the stronger one (a proof with no known route). Up to three hours. Started at 01:03 UTC beside the [test](2027-01-02_spare_leaf_test.md): if that breaks the factor n, go on with item 3 (existence), which is enough for the induction together with rule 1.
 
 **Aim.** *n·L(T↑) ≥ L(T).* A map from the labellings of "T and a leaf at v, v on 0" to those of "v between T and a leaf's neighbour", at most n to one. Both trees: n+1 and n+2 nodes.
 
