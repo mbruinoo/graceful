@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (two big bunches of leaves)
+
+* [A partial argument, not refereed](zero_many_piles.md): with two very large bunches of leaves, a chosen node near one of them can be numbered 0 in three kinds of position. Several bunches were not reached.
+
 ## 2 Jan (the referee passes the middle case repair)
 
 * [The referee who found the gap](../tools/meet/referee/theoremM_A.md) says the repair closes it. A second reader has not yet written the clean proof.
