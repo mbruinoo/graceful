@@ -56,3 +56,9 @@ of the projects' tests or builds was run by us.
 [constantterm/gln](https://github.com/constantterm/gln) keeps every claimed statement in one file (`Challenge.lean`, proofs left as `sorry`) and lists the theorem names and the three allowed axioms in `comparator.json`; a separate program, the
 comparator, checks that the proofs prove exactly those statements. So a reader has to trust and read only the statement file. For us: `lean/GTCStatement.lean` does this for the conjecture alone. A small `lean/Statements.lean` with each theorem
 that the note would cite, checked the same way, would let a mathematician check our claims without reading our proofs. (Recommendation 4 above, with a tool for it.)
+
+## Releasing results: what OpenAI's collection shows (2 Jan 2027, for the author's decision)
+
+Read: the [README of openai/math](https://github.com/openai/math), nothing else (two commentaries could not be opened). Theirs: 821 manuscripts, by their words "raw research data, rather than polished academic papers"; no status word per result in the README; about 42% of the main results in Lean; credit left to the community; corrections as new versions, the old ones kept.
+
+Worth copying: old versions stay readable; plain words about what is not checked. Ours already: a status word and the readers' reports beside each result. Lacking here: a human mathematician's reading, a Lean proof of any of the large-tree results, and one short paper with one claim. Suggestion: release one result, not the notebook.
