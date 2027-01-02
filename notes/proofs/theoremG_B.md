@@ -1,18 +1,20 @@
-# Theorem W: with many piles, every node that is no leaf can carry 0 (reader B, 2 January 2027 UTC)
+# Theorem MP: with many piles, every node that is no leaf can carry 0 (reader B, 2 January 2027 UTC)
 
 ## 1. Answer first
 
 A *pile* is the set of leaves at one node.
 
-> **Theorem W.** *Let a tree have q nodes that are no leaves. If all piles but the k₀ largest have together at least C·q leaves, then every node that is no leaf can carry 0 in a graceful labelling. **k₀ = 2·10⁵² and C = 10¹⁹⁰** will do.*
+> **Theorem MP.** *Let a tree have q nodes that are no leaves. If all piles but the k₀ largest have together at least C·q leaves, then every node that is no leaf can carry 0 in a graceful labelling. **k₀ = 2·10⁵² and C = 10¹⁹⁰** will do.*
 
 There is no condition on the shape, on where the node is, or on the k₀ largest piles. *Example:* any tree with q ≥ 2k₀ nodes, with between 2C and 20C leaves added at each.
 
 > **What is left** (§9). *For H ≥ 1 let D = (C+1)(H+1)^(k₀). If a tree has n ≥ D·q nodes and some node that is no leaf cannot carry 0, then there are between 1 and k₀ piles, each at least H times as large as all the rest of the tree together.*
 
-**Status.** A complete written argument. [Referee A](../../tools/meet/referee/theoremG_A.md) found no gap in the [first version](../zero_piles_linear.md) beyond five mends. My own check passes (§10), with seven more changes. The helm sets the status word. All readers are AI. No step is machine-only.
+*The name:* MP for "many piles". It is Theorem G in the first version and with referee A; G and W are taken in the README.
 
-**Name.** The first version calls this "Theorem G"; README uses that name for the graft. README §13 also has an older "Theorem W" (spiders), so a third name is needed before this enters README.
+**Status.** A complete written argument; a [fresh reader](../briefs/2027-01-02_theoremMP_fresh.md) is next. [Referee A](../../tools/meet/referee/theoremG_A.md) found no gap in the [first version](../zero_piles_linear.md) beyond five mends. My own check passes (§10), with seven more changes. The helm sets the status word. All readers are AI. No step is machine-only.
+
+**Name.** The first version calls this "Theorem G"; README uses that name for the graft. README §13 also has an older "Theorem MP" (spiders), so a third name is needed before this enters README.
 
 **Method and credit.** The machine is that of F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§9 to 12, in the form of our [Theorem F](few_nonleaves_number_B.md) (**F** below; it says what is his, and that he builds on Younso, Liu, Wu and M. Hall). That every node can carry 0, with the exceptions D(a,b), is Van Bussel's conjecture (2004). The tail bound in §5.5 is Hoeffding's (1963). Ours: a start in which the pile that pays first stands anywhere in the tree (§3), helpers and conversions (§§5.5, 6), the constants.
 
@@ -326,7 +328,7 @@ v is on 0, or on N; then reflect. ∎
 
 ## 9. What is left
 
-*Proof of the second statement in §1.* Let n ≥ Dq, and let some node that is no leaf not carry 0. By Theorem W the piles without the k₀ largest have fewer than Cq leaves. Set the k₀ largest aside (all, if there are fewer). The rest has fewer than (C+1)q nodes. If the smallest pile set aside is less than H times the rest, give it back; the rest grows by a factor below H+1. Repeat. If all came back, n < (H+1)^(k₀)·(C+1)q = Dq. So at least one pile stays aside, and each that stays is at least H times the rest. ∎
+*Proof of the second statement in §1.* Let n ≥ Dq, and let some node that is no leaf not carry 0. By Theorem MP the piles without the k₀ largest have fewer than Cq leaves. Set the k₀ largest aside (all, if there are fewer). The rest has fewer than (C+1)q nodes. If the smallest pile set aside is less than H times the rest, give it back; the rest grows by a factor below H+1. Repeat. If all came back, n < (H+1)^(k₀)·(C+1)q = Dq. So at least one pile stays aside, and each that stays is at least H times the rest. ∎
 
 So for Van Bussel's conjecture at nodes that are no leaves, in trees with few non-leaves, **only trees with 1 to 2·10⁵² giant piles are left**. The exceptions D(a,b) are there, with two piles. What is known about one and two giant piles: [first version, §7](../zero_piles_linear.md). Nodes v that are leaves are not treated here.
 
