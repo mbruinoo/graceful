@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (one giant bunch, the open trees)
+
+* [The trees still open](zero_one_pile_rest.md): every short case and every long bare path tried can be labelled; paths with branches are still open. No exception found. [The picture](../figures/zero_one_pile_rest.png).
+
 ## 2 Jan (three or more bunches, repaired)
 
 * [The repaired argument](zero_three_piles.md) covers three or more giant bunches at a size proportional to the rest. One author, no referee yet.
