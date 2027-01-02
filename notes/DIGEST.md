@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (spare leaf, second rule)
+
+* [The attempt on the second counting rule](spare_leaf_plant.md): not proved, no counterexample. It is at least as hard as a case of an older open question about which nodes can be numbered 0.
+
 ## 2 Jan (0 next to a big pile, refereed)
 
 * [The argument about 0 next to a very large bunch of leaves](../tools/meet/referee/theoremZ_A.md) held up under a referee. An earlier thesis (Superdock) had part of it, which needs credit.
