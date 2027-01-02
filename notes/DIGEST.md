@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (0 far from a big pile)
+
+* [A partial argument, not refereed](zero_few_nonleaves.md): 0 can also go on nodes far from a very large bunch of leaves, under a condition on the branches along the way. The rest of that brief is not done.
+
 ## 2 Jan (the second spare leaf rule fails)
 
 * [The second of the two counting rules is false](../tools/meet/referee/spare_leaf_A.md): an 18 node tree breaks it, checked by three programs. The first rule survives. The two rules no longer give the conjecture as stated; a weaker form of the second is left.
