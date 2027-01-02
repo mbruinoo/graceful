@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (referee on one giant bunch)
+
+* [The referee](../tools/meet/referee/theoremOP_A.md) says one step of the argument is wrong as written and gives repairs in outline. A second reader has to write them out.
+
 ## 2 Jan (two giant bunches)
 
 * [Two giant bunches](zero_two_piles.md): an argument for a fixed rest of the tree: any node that is no leaf can get 0, except the middle of two stars. One author, no referee. One of its checks, with very small bunches, stops with an error and is being looked at.
