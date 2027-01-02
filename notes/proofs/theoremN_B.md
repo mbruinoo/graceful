@@ -366,7 +366,7 @@ L §7 with these lines.
 
 **By hand.** Each line above was worked out again from L and the note. **It passes: I found no gap in the plan, and every mend is made in the text.** *Machine first, then by hand:* nothing is left to a machine. The comparisons of constants are single lines.
 
-**By program** ([folder](check_theoremN_B/), `run.sh`, 2 minutes, one thread), written from this page. What they show is an **Observation**.
+**By program** ([folder](check_theoremN_B/), `run.sh`, 2 minutes, one thread), written from this page. What they show is an **Observation**. (Correction by reader B, 2 Jan: `join_trades.py` extends L's `join_exceptions.py`, and the writer's and referee A's joining programs had been opened before; so it is not an independent check.)
 
 | program | what it does | result |
 |---|---|---|

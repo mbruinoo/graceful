@@ -6,6 +6,8 @@
 
 For each: sound, or broken, with the line. Try to break first: small m_O (2, 3, 4) in both regimes; v next to the cut; the tree with one leaf outside; both parities of N; d₀ at its least, 32; a connection that is the special one and also nearly used up; regime II when the largest childless node is the one the special edge's connection leads to.
 
+**Reader B's own doubts, look here first:** new 2 (§5.3), new 4 (§3.1), the room count in §6.4, (H2) and (H3) in §6.5, and §5.1. Also: B's joining program extends an earlier one of ours and was not written blind, so it is not an independent check; nothing in the proof rests on it.
+
 Do not open the writer's or the earlier readers' programs before you have your own view. A small program of your own only where a count is in doubt.
 
 **Report** `notes/proofs/theoremN_fresh.md`: verdict first ("passes" or "does not pass"), then the list. If it passes, Theorem N is Proved by our rule.
