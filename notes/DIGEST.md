@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (three or more bunches, repaired)
+
+* [The repaired argument](zero_three_piles.md) covers three or more giant bunches at a size proportional to the rest. One author, no referee yet.
+
 ## 2 Jan (referee on two giant bunches)
 
 * [The referee](../tools/meet/referee/theoremTP_A.md) passes the two-bunches argument for a fixed rest; one row still needs its proof written. A second reader is still needed.

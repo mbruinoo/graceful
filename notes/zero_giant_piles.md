@@ -1,5 +1,7 @@
 # 0 on a named node: a few giant piles (2 January 2027 UTC)
 
+**Repaired in [three or more giant piles](zero_three_piles.md) (2 Jan 2027):** after referee A, §§3 to 6 do not stand as written here; read that page in their place. §§7 and 8 stay.
+
 A *pile* is the set of leaves at one node; the *rest* is the tree without the piles.
 
 ## 1. Answer first
