@@ -12,7 +12,7 @@
 
 This is Van Bussel's conjecture (2004) for the nodes that are no leaves, for all large trees but those with few non-leaves.
 
-**My own check passes. No step is machine-only** (§9). This page is for a fresh reader; the helm sets the status word. All readers are AI.
+**My own check passes. No step is machine-only** (§9). **Status: Proved, 2 Jan 2027.** A [fresh reader](theoremM_fresh.md) passed it; the nine small repairs of that report are put in below, marked **[F]**. All readers are AI.
 
 ![a tree where v can not carry 0; a tree with a start, and its linear diagram](../../figures/zero_middle_case.png)
 
@@ -74,9 +74,9 @@ Nothing in 1 to 6 looks at a later line.
 ### 3.2 Sites
 
 * **Count, A and B.** The start without f is connected (§4), and y, x₁, u₁ hang at it or at f. So start and f are at most two components of the forest of sites. Each chosen node adds at most one component, each forced one removes one. Before the r-th feeder, r ≥ 2, at most 2r−3 further nodes are chosen and 2r−2 forced; with f that is at most 4(r−1) ordinary sites. Before the j-th node of E: at most 4j−2. With i earlier sites at most 5i−3 multiples are excluded, so the bounds 20(r−1)Λ′ and 20jΛ′ stand.
-* **Lengths, A and B.** A start site has local number o with −3 ≤ o ≤ 1.3L; ordinary sites have multiples of Λ′ = 30L. Lengths at start sites are (multiple)−o. Two of them agree only if both parts agree; they agree with a multiple only if o = 0, and that is f, which is counted as ordinary. At most one edge joins two low start nodes (at f; §4): its length is at most 4.
+* **Lengths, A and B.** A start site has local number o with −3 ≤ o ≤ 1.3L; ordinary sites have multiples of Λ′ = 30L. Lengths at start sites are (multiple)−o. Two of them agree only if both parts agree; they agree with a multiple only if o = 0, and that is f, which is counted as ordinary. At most one edge joins two low start nodes (at f; §4): its length is at most 4, or, if the spare x₁ is next to f, v₁−j₀ ≤ 1.25L **[F]**. All other lengths are at least 28L, so it is different from them.
 * **Route C: [B]** *the remainders do not help here*, as offsets go up to X and high numbers up to 12ℓ. Count instead. The start is connected, so each ordinary site is next to at most one start site, and i ordinary sites have at most (i−1)+i edges downwards. A new site has at most two earlier neighbours. At most i+4(2i−1)+1 = 9i−2 multiples are used or would repeat a length or a prepaid place. Before the j-th node of E at most 2j−2 ordinary sites are there. So its number is at most (18j−19)Λ′.
-* **Local number 0 in route C. [B]** Without a feeder someone must stand there, also if E lies in the start. Add to E one node outside the start, put it first. It gets 0. This shifts j by one: at most 18jΛ′ ≤ 20jΛ′.
+* **Local number 0 in route C. [B]** Without a feeder someone must stand there, also if E lies in the start. Add to E one node outside the start and outside E (so it is not the node of W that sets the parity) **[F]**, put it first. It gets 0. This shifts j by one: at most 18jΛ′ ≤ 20jΛ′.
 * **Prepaid places.** In A, B the site on left a beside right j pays a+j, j ≤ 1.3L+3: different by remainders. In C by choice. All are at least X, and below S.
 * **(7′).** Even lists. If a node of W is no start site, it is an ordinary site; if the sum needs it, one such node takes (multiple)+κ, **κ = 10L+1** (odd, as 4 | L) **[B]**. *The lengths stay different in A, B:* its lengths have remainder κ−o ∈ [8.7L, 10L+4] to start sites, κ to lower and Λ′−κ = 20L−1 to higher ordinary sites; the others have −o. These ranges are disjoint, but for o = 0. (The earlier choice Λ′/2+1 fails for o = 2: then κ−o = Λ′−κ.) In C the count above covers it; take a node other than the one on 0. If all of W is in the start, §4 and §5 give an even sum.
 
@@ -84,13 +84,13 @@ Nothing in 1 to 6 looks at a later line.
 
 The start fills left 0..X−1 and right 0..Y₀−1, puts f on left X, and pays places 0, …, X+Y₀−1. So f's next slot Y₀ pays X+Y₀, the next open place. From there the opening goes on, p(y) = X for the first feeder.
 
-* **Prepaid places.** When a slot would pay a prepaid place, put a filler there. When a jump meets one, skip it. Places and slots keep their order, so the ends of the two lists are as before. There are at most as many as ordinary sites, at most 150S/g in B and 80S/ρ in A; there are fillers enough. They are far apart (remainders), so a window for a fresh slot meets at most two.
+* **Prepaid places.** When a slot would pay a prepaid place, put a filler there. When a jump meets one, skip it. Places and slots keep their order, so the ends of the two lists are as before. There are at most as many as ordinary sites, at most about 161S/g in B and a little over 80S/ρ in A **[F]**, for which g₀ and ρ have ample room; there are fillers enough. They are far apart (remainders), so a window for a fresh slot meets at most two.
 * **Route A.** Numbers of jumps are chosen at distance ≥ Λ from each other. Each earlier one excludes 2Λ: at most 2Λ·20Λ′y/ρ ≤ 80c₀δ²y/10³, far below the y/2 on offer.
-* **Item 3.** In A: r/Λ′+2 sites and r/Λ+1 jump numbers. In B: sites; at most 4(r/L+2) numbers xᵢ (four for each window of L); r/L+1 jump numbers. Start nodes: a few. So 5r/L+12 is enough.
+* **Item 3.** In A: r/Λ′+2 sites and r/Λ+1 jump numbers. In B: sites; at most 4(r/L+2) numbers xᵢ (four for each window of L); r/L+1 jump numbers. Start nodes: a few. The terms add to 5.03r/L+14. For r ≥ L/2 that is below 2δr+12; for r < L/2 an interval meets at most 11 used numbers **[F]**.
 * **The first fresh slot (route B)** was paid by the spare of the node on right 1 of the old start. Now:
   * *f has a neighbour y away from v that is neither a leaf nor bad (**case B1**).* Put y in slot Y₀ or Y₀+1; it has a further neighbour x₁. Then y is the node "v₀" on right j₀.
   * *a high start site has a spare x₁ ≠ f (**high spare**).* It is v₀, on right j₀ ≤ 4. In both cases x₁ goes on left v₁+X−j₀ and is a start site. It is low, so it may be anything: bad, busy, a node of E.
-  * **[B]** *a low start site on left a, a < X, has a spare u₁ ≠ f that is not bad, and left 2X−a is free (**low spare**).* Put u₁ on **right v₁+X−a**. It pays v₁+X, the place of slot v₁. Its own slot y′ = v₁+X−a ∈ (v₁, v₁+3] has the place y′+X. This is paid by the kept spare of the first centre, on left y′+X−v₁ = 2X−a ∈ (X, 2X]. That centre then is no offer and serves no jump: one fewer in counts of order y/L.
+  * **[B]** *a low start site on left a, a < X, has a spare u₁ ≠ f that is not bad, and left 2X−a is free (**low spare**).* Put u₁ on **right v₁+X−a**. It pays v₁+X, the place of slot v₁. Its own slot y′ = v₁+X−a ∈ (v₁, v₁+3] has the place y′+X. This is paid by the kept spare of the first centre, on left y′+X−v₁ = 2X−a ∈ (X, 2X]. That centre then is no offer and serves no jump: one fewer in counts of order y/L. Here u₁ must not be next to f, or the edge f–u₁ would pay the same place. This holds in each start with a low spare: f already has its one neighbour in the start (v in 2b, w in 4, u in π1) **[F]**.
   * *Parity.* If y, x₁ or u₁ is in W and no other node of W is free, the slot of y, or v₁, is chosen of the right parity. The windows have L/4 ≥ 16 values.
 * **Items.** Every start node is a site, so a placed node that is no site is fed, a filler, a centre or a centre's spare. It lies in a fed component or a ball, and these have no site in them (step 5 of 3.1). Item 8 follows, with no ball at the start. The bounds of item 5 hold: about 8 times more feeders against a g₀ with far more room (§7).
 
@@ -125,7 +125,7 @@ The start fills left 0..X−1 and right 0..Y₀−1, puts f on left X, and pays 
 | 2b {s, f \| v} | v–s, v–f | N[v]+[f] |
 | 2c {v, b, f, r \| s, c, c′} | v–s, s–b, b–c, b–c′, c–r | 0 |
 
-2a, unless W = {v, f}: if W = {v}, N is even. If W = {v, f}, N is odd; v has another neighbour s, and 2b has σ = 0. *Spare.* 2a: s, high. 2b: another neighbour of v, high; else s has a child that is not bad: low, a = 0, X = 1, left 2 is free. Else v has degree 2, s is no leaf (T_v is large) and all children of s are bad; then s is not bad (a bad node has small children), and 2c serves, b a child of s.
+2a, unless W = {v, f}: if W = {v}, N is even. If W = {v, f}, N is odd; v has another neighbour s, and 2b has σ = 0. *Spare.* 2a: s, high. 2b: another neighbour of v, high; else s has a child that is not bad: low, a = 0, X = 1, left 2 is free. Else v has degree 2, s is no leaf (T_v is large) and all children of s are bad; then s is not bad (a bad node has small children), and 2c serves, b a child of s; its spare is a child of c′, high **[F]**.
 
 **Case 3: v not bad, d ≥ 2, v has a bad neighbour z.** u another neighbour of v, t, t′ good children of z.
 
@@ -148,7 +148,7 @@ The way is v–w–f. **Case 4.**
 | 4b {v, f \| t, w} | v–t, v–w, w–f | [f]+(N−1)[w] |
 | 4c {v, r, f \| w} | v–w, w–r, w–f | 0 |
 
-t another neighbour of v, no leaf if there is one. w ∈ W: 4a or 4b. w ∉ W: 4a if f ∉ W or a node of W is outside it; else 4c, as w has degree ≥ 3, where r ∉ W. *Spare.* 4a: t, low, a = 0, X = 1. 4c: t, low, a = 0, X = 2, left 4 is free. 4b: a further neighbour of w or a child of t, high; or a third neighbour of v, low. If none exists, T_v is {t, v, w}.
+t another neighbour of v, no leaf if there is one. w ∈ W: 4a or 4b (if t ∈ W, 4a is free, so σ for 4b leaves t out **[F]**). w ∉ W: 4a if f ∉ W or a node of W is outside it; else 4c, as w has degree ≥ 3, where r ∉ W. *Spare.* 4a: t, low, a = 0, X = 1. 4c: t, low, a = 0, X = 2, left 4 is free. 4b: a further neighbour of w or a child of t, high; or a third neighbour of v, low. If none exists, T_v is {t, v, w}.
 
 ### 4.3 d ≥ 3, and neither v nor a neighbour of v is bad
 
@@ -167,7 +167,7 @@ w is the neighbour of v towards f.
 * *Exactly one of w, t in W:* U(w, t, ·) and U(t, w, ·) differ by 1.
 * *Both in W, f ∈ W:* U gives 1+1 = 0. *Neither, f ∉ W:* U gives 0.
 * *Neither, f ∈ W:* w has two children y, b. If a node of W is outside {v, f, y, b}, U is free. If y ∈ W or b ∈ W: U(w, t, ·) with the other one is free. Else 5Ab.
-* *Both in W, f ∉ W.* If a further node x ≠ v of W exists, one of U(w, t, ·), U(t, w, ·) is free: x is not a child of both. Else W = {w, t} or {v, w, t}; then N[v] is even. Let u be the next node towards f, a child of w. u bad: 5Aa, c a good child of u; σ = 0 (u ∉ W). u not bad and next to f: 5Ap. Else M, σ = N[v] = 0.
+* *Both in W, f ∉ W.* If a further node x ≠ v of W exists, one of U(w, t, ·), U(t, w, ·) is free: x is not a child of both. Else W = {w, t} or {v, w, t}; then N[v] is even. Let u be the next node towards f, a child of w. u bad: 5Aa, c a good child of u; σ = 0 (u ∉ W; r ∉ W, as W is {w, t} or {v, w, t} **[F]**). u not bad and next to f: 5Ap. Else M, σ = N[v] = 0.
 
 *Spares.* U, 5Ab: a child of t, high (t ≠ f has one, in U(t, w, ·) a child of w). M: a child of u, high, as u is no leaf and not next to f. 5Aa: a child of c. 5Ap: t itself, high at v.
 
@@ -241,7 +241,7 @@ Route A, and case B1, need no spare. In route B let f be a feeder that is not in
 
 (i) *The busy x have degrees adding to at least µn/2.* What remains has at least 0.49µn. Those with fewer than half their neighbours usable have at most µn/50. So at least 0.2µn > 43S usable neighbours are there, fewer than 3S at each x.
 
-(ii) *Else* the others have. Each has degree at most g, so there are at least µn/(2g), each in its own component of F. If half of them are good, at most (1/K₁+θ)n+4S ≤ µn/(16g) of these are lost (K₁, θ, α come after g, µ), and z has at least µn/(8g) > 3S usable neighbours. If not, at least µn/(4g) components have an edge to another busy node. These busy nodes are different for different x, and each node of P other than z is, or is next to, at most one (a cycle through z otherwise). So their degrees add to at least µn/5; go on as in (i). ∎
+(ii) *Else* the others have. Each has degree at most g, so there are at least 0.49µn/g, after the 202 left out **[F]**, each in its own component of F. If half of them are good, at most (1/K₁+θ)n+4S ≤ µn/(16g) of these are lost (K₁, θ, α come after g, µ), and z has at least µn/(8g) > 3S usable neighbours. If not, at least µn/(4g) components have an edge to another busy node. These busy nodes are different for different x, and each node of P other than z is, or is next to, at most one (a cycle through z otherwise). So their degrees add to at least µn/5; go on as in (i). (If one new feeder has 3S usable neighbours, take it alone **[F]**.) ∎
 
 *One-hub pass:* f = h has at least βn/2 small neighbours that are no leaves. At most one leads to v. So h = v or not, it is case B1.
 
@@ -260,7 +260,7 @@ Busy nodes have total degree below s′n. **No node is bad:** at most (g+1)s′n
 
 q_k goes to number ⌊k/2⌋ of its end, v on left 0. In the case *in*, if t ∉ W and the sum is odd, make a free shift. If t ∈ W, t is an ordinary site and sets the parity.
 
-**Placement,** as in the opening, §6, with the first path so begun, and with these changes.
+**Placement,** as in the opening, §6, with the first path so begun, and with these changes. X = λt is fixed first, as there, and the last path is cut short by the fillers on the left; so prepaid places and fillers do not depend on each other **[F]**.
 
 * *Separately* means: by a spare of a branch node on left u ≤ **0.3h**.
 * *Prepaid:* if the place in turn is prepaid, put a filler on the number in turn, or nothing if that number is used. Fillers are nodes at distance ≥ 10 from all else; each has its own ball.

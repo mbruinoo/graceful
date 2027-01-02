@@ -7720,3 +7720,19 @@ For a rooted tree T with n nodes let L(T) be the number of graceful labellings o
 * **Leaves are different.** A leaf at the end of a bare path of s edges can carry 0 if N−s ≥ 10^8831·m (leaf rule, §15). Otherwise it may fail however long the path: hang it at the middle of two stars with a, b ≥ 1 leaves, a+b+2 a prime.
 * **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), who showed that such trees are graceful. Which nodes can carry 0 is Van Bussel's question (2004); paths are classical (Rosa 1977, Cattell 2007).
 * Readers: [A](tools/meet/referee/theoremN_A.md), B (the proof), and a [fresh one](notes/proofs/theoremN_fresh.md) for the new parts (AI). Nothing rests on a computation.
+
+## 63. Large trees that are not nearly all leaves: 0 on any node that is not a leaf
+
+**Theorem M (Proved, 2 Jan 2027, by hand, [proof](notes/proofs/theoremM_B.md)).** For every η > 0 there is a size from which, in every tree with at least ηn leaves and at least ηn other nodes, every node that is not a leaf can carry 0.
+
+Together with [§62](#62-long-stretches-0-on-any-node-that-is-not-a-leaf), which takes the trees with very few leaves:
+
+> **For every η > 0 there is n₀ such that in every tree with n ≥ n₀ nodes, at least ηn of them not leaves, every node that is not a leaf can carry 0.**
+
+![a tree where v cannot carry 0; a tree with a start, and its linear diagram](figures/zero_middle_case.png)
+
+* **How.** The longest lengths are placed first, and the very first go to edges near the named node, which stands on 0. About thirty ways to start, listed by hand, cover every surrounding the node can have. After that the method of §55 takes over.
+* **What is left** of Van Bussel's conjecture (2004) for the nodes that are not leaves of large trees: trees that are nearly all leaves ([§61](#61-next-to-one-big-pile-0-can-go-anywhere-but-between-two-stars), [target](notes/target.md)). His exceptions are there.
+* **Leaves are different.** The far end of a bare path can carry 0 exactly when its other end can in the tree without the path (§15); so the two-star exceptions give leaves that never can.
+* **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), who showed that large trees are graceful. A named node for trees with many nodes of degree 8 or more: Dumas (Theorem 8.1).
+* Readers: [A](tools/meet/referee/theoremM_A.md), who found a gap that was [repaired](notes/zero_middle_repair.md); B (the proof); and a [fresh one](notes/proofs/theoremM_fresh.md) (AI). No step rests on a computation.

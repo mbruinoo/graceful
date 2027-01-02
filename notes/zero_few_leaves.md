@@ -10,7 +10,7 @@ Brief: [the few-leaves case with a named node](briefs/2027-01-02_zero_few_leaves
 
 > **Leaves.** *A leaf v′ is the end of a bare path of s edges that starts at a node p with three or more neighbours. By the leaf rule ([README §15](../README.md)) v′ can carry 0 exactly when p can in the tree T′ without the path. So it can if N − s ≥ A·m. If not, the answer can be no:* two stars with a and b leaves and a middle node, a + b + 2 a prime, and a bare path of any length at the middle node (**Fails**, by the Proved divisor rule of README §15).
 
-**What this gives, if it stands together with [Theorem M](zero_middle_case.md).** For large n, 0 can go on every node that is no leaf, except perhaps in trees with few non-leaves. That is the last of the three cases.
+**What this gives together with [Theorem M](proofs/theoremM_B.md) (Proved).** For large n, 0 can go on every node that is no leaf, except perhaps in trees with few non-leaves. That is the last of the three cases.
 
 ![The two starts, a real tree with v on 0, and its linear diagram](../figures/zero_few_leaves.png)
 
