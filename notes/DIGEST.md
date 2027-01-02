@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (the second spare leaf rule fails)
+
+* [The second of the two counting rules is false](../tools/meet/referee/spare_leaf_A.md): an 18 node tree breaks it, checked by three programs. The first rule survives. The two rules no longer give the conjecture as stated; a weaker form of the second is left.
+
 ## 2 Jan (0 next to a big pile, clean proof)
 
 * [The clean proof](proofs/theoremZ_B.md) of the argument about 0 next to a very large bunch of leaves passes its own check. Part of it follows from an earlier thesis, which is credited.
