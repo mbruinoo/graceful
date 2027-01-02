@@ -13,8 +13,8 @@ The *pile* is the set of leaves at one node p. The *rest* is the tree without th
 
 > **Corollary.** *A bare path of at least 4 nodes hung at p is an absorber. So for every tree, every v that is no leaf at distance two or more, and t such paths at p, every pile of at least H·s leaves works.*
 
-**Status.** A complete written argument. **Reader B's own check of every step passes.** Lemma 1 holds at linear size, in a changed form. I do not set the word Proved. All readers are AI.
-My own lead is **Theorem 2⁺** (§9): absorbers at the top nodes count too. It has a complete argument by me alone, and no referee.
+**Status.** A complete written argument. **Reader B's own check of every step passes.** Lemma 1 holds at linear size, in a changed form. **Theorems 1 and 2: Proved** (helm, 2 Jan, after the [fresh reader](theoremOP_fresh.md), whose five repairs R1 to R5 are put in, marked [F]). All readers are AI.
+My own lead is **Theorem 2⁺** (§9): absorbers at the top nodes count too. It has a complete argument by me; its first referee, the fresh reader, found it to hold with R4. No clean proof by a second reader yet.
 
 **What a fresh reader should read first** (new against both pages, marked **[N1]** to **[N7]** below):
 
@@ -73,10 +73,12 @@ Between the steps we may add frame numbers, each separated from all numbers of L
 *Tags.* When m gets its number, w gets a number in (m/8, m/4) with the remainder given in advance, and w\* = m−w. If m is early, Lemma 1 takes w. If not, we take it, and may name further numbers that depend on w. Then the leaves below w and w\* get pairs x, w−x and x, w\*−x;
 two leaves of w may be kept back for us.
 
+**[F, R1]** In the piece of a tag m at most two levels of nodes hang below m. If m is early but is a node h−x_j of a cut, its tag is served together with the forest below x_j.
+
 > **Lemma 1.** *If F ≥ 2²²⁶s, Lemma 1 can always move, and at the end:*
 > 1. *all numbers are different and positive;*
 > 2. *over all pieces together, the numbers of all nodes other than the roots are, as a set, their lengths (tags included; leaves kept back, roots and frame nodes not);*
-> 3. *in a piece of tier j with root ρ all other numbers are at most 3ρ/4 and multiples of 4Δ^(j−1);*
+> 3. *in a piece of tier j with root ρ all other numbers, except those of w, w\* and their leaves* **[F, R5]**, *are at most 3ρ/4 and multiples of 4Δ^(j−1);*
 > 4. *(watched node) in a piece with root y we may watch a node u and ask that two more numbers, y+u and G−2y−u with a given G ≥ 4y, are separated from everything else and from each other.*
 
 *Why roots cannot be arbitrary* (referee A): a root ρ with one leaf forces ρ/2. *Why a game:* y′ in Lemma 2 and m = z+u in Lemma 3 depend on numbers inside earlier pieces.
@@ -113,7 +115,7 @@ Early nodes are the nodes of items 1 to 3. No root was used.
 
 ### 2.5 Stage 2: a piece of tier j, D = Δ^j
 
-*Order.* (i) the kids of the root that are in short forests, **and k**: pairs, and one half if their number is odd; (ii) the stem; (iii) the paths of this piece in the order they were chosen; (iv) the short forests. Early nodes keep their numbers.
+*Order.* (i) the kids of the root that are in short forests, **and k**: pairs, and one half if their number is odd (**[F, R2]** the pairs at the root are multiples of D/2); (ii) the stem; (iii) the paths of this piece in the order they were chosen; (iv) the short forests. Early nodes keep their numbers.
 
 *The stem.* Let h be the number of k; h ≥ ρ/3 > 3·10⁵F. Choose x₀ in (h/4, h/3), a multiple of D/2, and put
 
@@ -296,7 +298,7 @@ The smallest number in a row is at least N/80.
 | P (c–z), N ≡ 2 mod 4 | R61; R62; R63; R64; R65 | z no leaf: R70 | R75; R76; R77 | R78; R79; R80 |
 | 2 (c₁–z₁, c₂–z₂), N odd | R38; R39; R40; R41; R42 | c₁ has three kids: R43; z₁ no leaf: R48 | R53; R54; R55 | R56; R57; R58 |
 
-*Why the table is complete.* With content 1 the rule leaves no leg at v, and two more even branches are no help (v stays the only odd node); so there is no entry. A leg c has only even branches below it; for z take one that is no leaf, if there is one. In the rows R16, R38, R61 and so on "leaf" means an even branch or a branch of content nothing.
+*Why the table is complete.* With content 1 the rule leaves no leg at v, and two more even branches are no help (v stays the only odd node); so there is no entry. **[F, R3]** If one of the branches of content nothing at v is not even, take it for c. A leg c has only even branches below it; for z take one that is no leaf, if there is one. In the rows R16, R38, R61 and so on "leaf" means an even branch or a branch of content nothing.
 A shape in which an odd node is deeper falls under case I or under the absorber: rows R7, R8, R11, R12 and the like are not needed.
 
 **No unit besides the core.**
@@ -356,14 +358,14 @@ Lemma 1 does not know N, and nothing in it uses that there is one pile. Without 
 
 In Lemma 3 nothing says where the absorber is: u needs a round enough number, and G may be the number of *another* node. So deep branches at top nodes can pay for other top nodes.
 
-> **Theorem 2⁺** (complete argument, one author, no referee). *Let p have at least H·s leaves, v no leaf, at distance at least two. For a branch B off the way let ind(B) be the largest number of independent absorbers in it, w at distance at least 2 from the root of B. Count*
+> **Theorem 2⁺** (complete argument, one referee, [who passed it](theoremOP_fresh.md)). *Let p have at least H·s leaves, v no leaf, at distance at least two. For a branch B off the way let ind(B) be the largest number of independent absorbers in it, w at distance at least 2 from the root of B. Count*
 > *– ind(B) for each branch B at p away from v;*
 > *– ind(B)−1 for each deep branch B at a top node; but ind(B) for one deep branch at each top node where the other branches, those that are not deep, have content 1.*
 > *If the sum is at least t, v can carry 0.*
 
 *Example.* A tree with no branch at p except the pile and the way: a top node with one leaf and one bare path of 4 nodes pays for one further open top node.
 
-*Proof.* Changes to §7. In each deep branch fix a largest independent set of absorbers and cut at all their m.
+*Proof.* Changes to §7. In each deep branch fix a largest independent set of absorbers; if there are more than needed, leave the others out of the sets first, keeping one in each deep branch that needs its own; cut at all m that are left **[F, R4]**.
 1. *Content 1:* y and G−y need no absorber; A gets tier 2. All ind(A) are spare.
 2. *Content P or 2:* A has tier 2. The single b takes an absorber whose m is not below another chosen m; its u is then in the piece of the root y. Here z ≡ −u mod Δ², so the piece of m has tier 2. ind(A)−1 are spare.
 3. *A alone:* take again an absorber with no chosen m above its m. **Give A tier 3.** Then u is a multiple of 4Δ², and m = y+u has tier 2; so has m in (1.3y, 1.7y) with e = m−y, taken as multiples of Δ². No chosen m is a kid of this m, as it would have u = m. ind(A)−1 are spare.

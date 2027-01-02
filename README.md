@@ -7747,3 +7747,17 @@ Together with [§62](#62-long-stretches-0-on-any-node-that-is-not-a-leaf), which
 * **What is left** of the trees that are nearly all leaves: between 1 and 2·10⁵² piles, each as many times larger than all the rest together as we like. Van Bussel's exceptions, two stars joined at a node, are of this kind. [Target](notes/target.md).
 * **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§9 to 12, in the form of §57. The question which nodes can carry 0 is Van Bussel's (2004).
 * Readers: [A](tools/meet/referee/theoremG_A.md), B (the proof), and a [fresh one](notes/proofs/theoremMP_fresh.md) (AI). No step rests on a computation; the fresh reader's program also carried seven scaled-down trees with 98 to 256 million edges through the whole construction (**Observation**).
+
+## 65. One giant pile: how big is enough, and nodes further away
+
+**Theorem OP (Proved, 2 Jan 2027, by hand, [proof](notes/proofs/theoremOP_B.md)).** Let one node p of a tree have a pile of at least 2²⁶¹·s leaves, where s counts all the other nodes.
+
+1. **Every neighbour of p that is not a leaf can carry 0, unless the tree is two stars joined at it.** ([§61](#61-next-to-one-big-pile-0-can-go-anywhere-but-between-two-stars) had this from an unknown size on.)
+2. **A node v further away that is not a leaf can carry 0 if the other branches at p hold enough [helper branches](GLOSSARY.md#helper-branch)**: at most one for each node on the way from p to v and for each branch hanging at that way. A bare path of 4 nodes hung at p is the smallest.
+
+![a tree with one pile, v at distance two, and a path of 4 nodes at p; its linear diagram](figures/zero_one_pile.png)
+
+* **How.** Seen from p, every leaf of the pile has a number equal to its length, so the pile takes whatever is left, and the other nodes need numbers that are, as a set, the lengths of their edges. Near v a node can be left whose number has no length. A helper branch takes up one such number (green and orange in the picture).
+* **Further:** helper branches elsewhere in the tree count too ([Theorem 2⁺](notes/proofs/theoremOP_B.md#9-my-own-lead-absorbers-at-the-top-nodes-count-too), one referee, not yet Proved). **Open:** v further away, with too few of them. No exception is known there.
+* **Method** of Superdock ([arXiv:1403.1564](https://arxiv.org/abs/1403.1564), Corollary 5.10: 0 on p itself) and of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §9. The question is Van Bussel's (2004).
+* Readers: [A](tools/meet/referee/theoremOP_A.md), B (the proof), and a [fresh one](notes/proofs/theoremOP_fresh.md) (AI). No step is machine-only.

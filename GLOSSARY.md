@@ -1861,3 +1861,15 @@ One extra leaf hung at the root of a tree, so that the root, numbered 0, has a l
 Take two trees, choose a node in each, and make the two chosen nodes one node. Count the graceful labellings with 0 on the chosen node. Example: one tree has 2 of them, the other has 1, and the glued tree has 6. The guess is that the glued tree never has fewer than the product, apart from a small known family. See [the note](notes/gluing.md).
 
 ![two small trees glued at the node numbered 0](figures/gluing.png)
+
+## Pile
+
+The set of leaves at one node. A *giant pile* has many times more leaves than the rest of the tree has nodes. In this picture p has a pile of 14 leaves (grey).
+
+![a tree with a pile of leaves at p](figures/zero_one_pile.png)
+
+## Helper branch
+
+Used with one giant pile at a node p that is counted as 0. The pile's leaves have number = length, so the other nodes must use the same set of numbers as of lengths. If one node is left whose number is no length, a helper branch takes it up. The smallest is a bare path of 4 nodes at p (green): together with the orange leaf its nodes are 3, 4, 7, 10, 17 away from p, and the edges have lengths 3, 4, 7, 10, 17. In general it is a branch with a node that has an odd number of children, at least three edges from p. (In the working notes: an *absorber*.)
+
+![the green path of 4 nodes takes up the orange leaf](figures/zero_one_pile.png)

@@ -17,7 +17,7 @@ The pile is the set of leaves hung at one node p; the *rest* is the tree without
 So for every tree and every v that is no leaf, at distance two or more: hang t paths of 4 nodes at p, and *every* large pile works, with no exception. If t = 0
 nothing need be hung.
 
-**Status.** (Theorems 1 and 2 together: Theorem OP. [Referee A](../tools/meet/referee/theoremOP_A.md), 2 Jan: both stand once Lemma 1, false as written, is mended; the mends are outlines so far.) A complete argument by one author; the word Proved is not used. The step to read first is Lemma 1 (§2), given as a list of changes to the
+**Status.** **Theorems 1 and 2 are Proved in [reader B's version](proofs/theoremOP_B.md); read that one.** (Together: Theorem OP. [Referee A](../tools/meet/referee/theoremOP_A.md), 2 Jan: both stand once Lemma 1, false as written, is mended; the mends are outlines so far.) A complete argument by one author; the word Proved is not used. The step to read first is Lemma 1 (§2), given as a list of changes to the
 proof of Theorem F. Lemmas 2 to 4 and both theorems were also run as programs on random trees (rest to 299 nodes, every N mod 12), each labelling tested from its
 edges; these runs use very large N and do not test the constant H.
 
