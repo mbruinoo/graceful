@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (0 far from one big bunch, partly done)
+
+* [More positions are covered, not refereed](zero_distance_finish.md): 0 can go far from a very large bunch of leaves when the chosen node has leaves of its own nearby. The kind of node where the known exceptions sit is not covered.
+
 ## 2 Jan (two big bunches of leaves)
 
 * [A partial argument, not refereed](zero_many_piles.md): with two very large bunches of leaves, a chosen node near one of them can be numbered 0 in three kinds of position. Several bunches were not reached.
