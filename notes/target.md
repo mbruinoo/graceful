@@ -1,6 +1,9 @@
 # The declared target
 
-**Target from 2 Jan 2027, 01:45 UTC: Van Bussel's conjecture for every large tree** (every node can carry 0, apart from his exceptions). A finding of its own, stronger than "all large trees are graceful"; it does not close the gap below the size. Three cases:
+**Target from 2 Jan 2027, 01:45 UTC: Van Bussel's conjecture for the nodes that are not leaves, in every large tree** (each can carry 0, apart from his exceptions). A finding of its own, stronger than "all large trees are graceful"; it does not close the gap below the size. Three cases below.
+
+**Leaves are not part of the target, because they would be the whole conjecture** (corrected 2 Jan 2027, 08:55 UTC). Take any tree T′, of any size, and a node p of it; hang a long bare path at p. The new tree is large, and by the leaf rule (README §15) the far end v of the path can carry 0 exactly when p can carry 0 in T′. So "every named *leaf* of a large tree, apart from the exceptions" says the same as "every named node of every tree, apart from the exceptions", and with it that every tree is graceful. ![a tree with p on 0, and the same tree with a path hung at p and its far end on 0](../figures/leaf_is_everything.png)
+
 
 | case | state |
 |---|---|

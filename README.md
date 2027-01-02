@@ -7733,7 +7733,7 @@ Together with [§62](#62-long-stretches-0-on-any-node-that-is-not-a-leaf), which
 
 * **How.** The longest lengths are placed first, and the very first go to edges near the named node, which stands on 0. About thirty ways to start, listed by hand, cover every surrounding the node can have. After that the method of §55 takes over.
 * **What is left** of Van Bussel's conjecture (2004) for the nodes that are not leaves of large trees: trees that are nearly all leaves ([§61](#61-next-to-one-big-pile-0-can-go-anywhere-but-between-two-stars), [target](notes/target.md)). His exceptions are there.
-* **Leaves are different.** The far end of a bare path can carry 0 exactly when its other end can in the tree without the path (§15); so the two-star exceptions give leaves that never can.
+* **Leaves are different.** The far end of a bare path can carry 0 exactly when its other end can in the tree without the path (§15); so the two-star exceptions give leaves that never can. And since that other tree may be small, settling the leaves of all large trees would settle every tree ([picture](figures/leaf_is_everything.png)).
 * **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), who showed that large trees are graceful. A named node for trees with many nodes of degree 8 or more: Dumas (Theorem 8.1).
 * Readers: [A](tools/meet/referee/theoremM_A.md), who found a gap that was [repaired](notes/zero_middle_repair.md); B (the proof); and a [fresh one](notes/proofs/theoremM_fresh.md) (AI). No step rests on a computation.
 
