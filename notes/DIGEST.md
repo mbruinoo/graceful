@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (clean proof for few leaves; gap in the middle case)
+
+* [The clean proof for trees with few leaves](proofs/theoremN_B.md) passes its own check. A fresh reader is still asked for its new parts.
+* [The referee on the middle case](../tools/meet/referee/theoremM_A.md) found one gap: the argument does not yet go through as written. No tree breaking the statement was found.
+
 ## 2 Jan (referee on the few-leaves argument)
 
 * [The first referee](../tools/meet/referee/theoremN_A.md) found no broken step and four repairs. A second reader still has to write the clean proof.
