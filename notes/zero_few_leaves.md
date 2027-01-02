@@ -4,7 +4,7 @@ Brief: [the few-leaves case with a named node](briefs/2027-01-02_zero_few_leaves
 
 ## 1. Answer first
 
-> **Theorem F** (written argument below; read by nobody else, so without a status word). *There is a number A such that in every tree with N ≥ A·m edges, where m is the number of stretches, **every node that is not a leaf can carry 0**.*
+> **Theorem N** (written argument below; read by nobody else, so without a status word). *There is a number A such that in every tree with N ≥ A·m edges, where m is the number of stretches, **every node that is not a leaf can carry 0**.*
 
 > **Leaves.** *A leaf v′ is the end of a bare path of s edges that starts at a node p with three or more neighbours. By the leaf rule ([README §15](../README.md)) v′ can carry 0 exactly when p can in the tree T′ without the path. So it can if N − s ≥ A·m. If not, the answer can be no:* two stars with a and b leaves and a middle node, a + b + 2 a prime, and a bare path of any length at the middle node (**Fails**, by the Proved divisor rule of README §15).
 
@@ -181,7 +181,7 @@ Now m is huge and a leaf piece with nearly all principal nodes may not fit in th
 * *Trades and the last permutation* use only the outer opening's passes, which are L's. The number of pairs at once is below δp by the choice of K.
 * A tree results: all connections get their lengths, and no cycle is left, since every path is placed in a connection.
 
-This proves Theorem F from L's Lemmas I, 2, C. ∎
+This proves Theorem N from L's Lemmas I, 2, C. ∎
 
 ## 6. What was checked by program
 
