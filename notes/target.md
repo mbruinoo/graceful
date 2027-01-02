@@ -6,7 +6,7 @@
 |---|---|
 | many leaves and many other nodes | [argument](zero_middle_case.md), referee A reading |
 | few leaves | [brief](briefs/2027-01-02_zero_few_leaves.md) |
-| few nodes that are not leaves | one pile, next to it: **Proved** ([Theorem Z](proofs/theoremZ_B.md)). Open: further from the pile, several piles, a linear size ([brief](briefs/2027-01-02_zero_few_nonleaves.md)) |
+| few nodes that are not leaves | one pile, next to it: **Proved** ([Theorem Z](proofs/theoremZ_B.md)). Distance 2 and more: [partly](zero_few_nonleaves.md), no referee yet; [being finished](briefs/2027-01-02_zero_distance_finish.md). Open: several piles, a linear size |
 
 For every size, the line that would prove the conjecture: [glue](spare_leaf.md) still stands, plant fails at 18 nodes, so a step for a root with one neighbour is missing. No unit on it until there is an idea that survives two stars with 6 to 10 leaves.
 
