@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (referee on two giant bunches)
+
+* [The referee](../tools/meet/referee/theoremTP_A.md) passes the two-bunches argument for a fixed rest; one row still needs its proof written. A second reader is still needed.
+
 ## 2 Jan (fresh reader, one giant bunch)
 
 * [The fresh reader](proofs/theoremOP_fresh.md) says the one-giant-bunch theorems hold, with five one-sentence repairs. The status word is the helm's to give.
