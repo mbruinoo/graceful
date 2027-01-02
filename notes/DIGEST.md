@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (0 on a chosen node, middle case)
+
+* [An argument, not yet refereed](zero_middle_case.md): in large trees with many leaves and many other nodes, 0 can go on any node that is not a leaf. The statement asked for, every node, is false: some ends of long paths cannot carry 0.
+
 ## 1 Jan (0 next to a big pile of leaves)
 
 * [An argument, not yet checked by a referee](zero_anywhere.md): next to a node with very many leaves, 0 can go on a neighbouring node, unless the whole tree is two stars. The statement for all large trees is still open.
