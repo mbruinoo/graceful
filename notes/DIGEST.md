@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (referee on the few-leaves argument)
+
+* [The first referee](../tools/meet/referee/theoremN_A.md) found no broken step and four repairs. A second reader still has to write the clean proof.
+
 ## 2 Jan (0 on a chosen node, trees with few leaves)
 
 * [An argument, not yet refereed](zero_few_leaves.md): in trees with few leaves compared with their size, every node that is not a leaf can be numbered 0. The checks cover its parts only.
