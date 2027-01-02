@@ -297,6 +297,7 @@ def ways(tot, seed):
         b = 400*(1+n//6)**2; yield Tree(n, E, {p: b*rnd.choice((1, 1, 1, 2, 6))+rnd.randrange(6), q: b*rnd.choice((1, 1, 1, 2, 6))+rnd.randrange(6)}, 0)
 
 if __name__ == '__main__':
+    random.seed(1)                                                       # span() uses the global generator: every run is the same
     stats = collections.Counter(); tr = collections.Counter(); bad = 0
     if sys.argv[1] == 'all':
         n, size = int(sys.argv[2]), int(sys.argv[3]); part, parts = map(int, sys.argv[4:6]) if len(sys.argv) > 5 else (0, 1); rnd = random.Random(n); tot = 0

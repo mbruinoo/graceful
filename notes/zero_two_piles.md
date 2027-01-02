@@ -47,7 +47,7 @@ The exception is real: the middle of D(a,b) can not carry 0 for infinitely many 
 
 A leaf with number x has length x at q and |x−P| at p. Put T = M+1−P.
 
-**Dealing.** *Let (i) in every class as many numbers as lengths be used, (ii) the length P be used, (iii) a number P+t be used only together with the length P+t. Then the leaves can be dealt; q can take any number free in both lists; and p can get every number of leaves between a constant and P minus a constant, if P is even, and every one of the right parity, if P is odd.* Proof: a length P+t whose number is free stands against the number P+t at p, of length t. Then each class has at most one number and one length left singly; they fit at q or at p. Untouched classes {x, P−x} go to either pile whole, and P/2 is a class of its own. ∎ *(The constants are about 4n + 2T.)* Right parity means: the numbers of W have an even sum. This is necessary for any labelling, and when P is odd one leaf more at p changes the sum by P, so it is sufficient.
+**Dealing.** *Let T ≤ P (so no number is above 2P; for large piles this always holds), and let (i) in every class as many numbers as lengths be used, (ii) the length P be used, (iii) a number P+t be used only together with the length P+t. Then the leaves can be dealt; q can take any number free in both lists; and p can get every number of leaves between a constant and P minus a constant, if P is even, and every one of the right parity, if P is odd.* Proof: a length P+t whose number is free stands against the number P+t at p, of length t. Then each class has at most one number and one length left singly; they fit at q or at p. Untouched classes {x, P−x} go to either pile whole, and P/2 is a class of its own. ∎ *(The constants are about 4n + 2T.)* Right parity means: the numbers of W have an even sum. This is necessary for any labelling, and when P is odd one leaf more at p changes the sum by P, so it is sufficient.
 
 **Groups.** At a node of class g, children can be attached in these sets, x and y free: every class is used as often by a number as by a length ([Theorem P, §4](zero_many_piles.md)).
 
@@ -258,9 +258,9 @@ Every row of §6 occurs. In §4 the sign was decided 1,414 times by A or B, 146 
 | `small`: rest of 3 nodes, piles from 2 up to 16 | 675 | 0 |
 | rest of 4, up to 20 | 4,332 | 72, smaller pile 2 or 3 |
 | rest of 5, up to 14 | 7,267 | 274, smaller pile 2 to 5 |
-| rest of 6, up to 8 | 7,056 | 692, smaller pile 2 to 7 |
+| rest of 6, up to 8 | 7,056 | 688, smaller pile 2 to 6 |
 
-Not labelled with piles of 2 to 7 leaves means: not by this row in 400 tries. By the exact search of [an earlier page](zero_many_piles.md) small exceptions other than D(a,b) were not seen for a, b ≥ 3.
+Not labelled with piles of 2 to 6 leaves means: not by this row in 400 tries. The random numbers are seeded, so each command gives the same counts every time. By the exact search of [an earlier page](zero_many_piles.md) small exceptions other than D(a,b) were not seen for a, b ≥ 3.
 
 ## 9. Size
 

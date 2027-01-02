@@ -66,6 +66,7 @@ class Classes:
     def __init__(s, t, rnd, num, M, P, q, p):
         s.t, s.rnd, s.num, s.M, s.P, s.q, s.p = t, rnd, dict(num), M, P, q, p; s.num[p] = P; s.sets = []
         if not 1 < P <= M+1: raise Clash('P')
+        if M > 2*P-1: raise Clash('T > P')                                # section 3 needs T = M+1-P <= P; fails only for very small piles
     def put(s, x, r, exact=False):
         """node x gets the residue r (between 1 and P-1), or exactly r"""
         a = r if exact else r % s.P
