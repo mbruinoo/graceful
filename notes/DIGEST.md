@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (one giant bunch)
+
+* [One giant bunch](zero_one_pile.md): an argument that any neighbour of the bunch's node that is no leaf can get 0, except in two stars joined there. Further away it needs a condition. One author, no referee. [The picture](../figures/zero_one_pile.png).
+
 ## 2 Jan (referee on three or more giant bunches)
 
 * [The referee](../tools/meet/referee/theoremT_A.md) found no counterexample, but the argument does not stand as written. With the referee's repairs, three bunches stand as far as checked; four or more are open.
