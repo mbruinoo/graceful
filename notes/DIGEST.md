@@ -5,6 +5,11 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (giant bunches)
+
+* [Three or more giant bunches of leaves](zero_giant_piles.md): an argument that any node that is no leaf can get 0. One author, no referee yet. [The picture](../figures/zero_giant_piles.png).
+* Two giant bunches: a recipe that worked on every small case tried; not a proof. One giant bunch: not reached.
+
 ## 2 Jan (clean proof for many bunches)
 
 * [The clean proof for many bunches of leaves](proofs/theoremG_B.md) passes its own check, with three further repairs of its own. A fresh reader is still needed. What remains are trees with at most a fixed number of giant bunches.
