@@ -4,6 +4,7 @@ set -e
 cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1
 T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 g++ -O2 -w -o "$T/closeup" ../zero_finish/closeup.cpp; g++ -O2 -w -o "$T/openings" openings.cpp; O="$T/openings"; C="$T/closeup"
+echo "== the closing tables"; python3 tables.py check
 echo "== every word of contents, L = 2 and 3"; python3 words.py 2 $O $C; python3 words.py 2 $O $C 1 2078460; python3 words.py 3 $O $C
 echo "== bare ways, L = 2 to 7"; for L in 2 3 4 5 6 7; do python3 words.py $L $O $C 1 1200000 bare; done
 echo "== bare ways stretched, L = 6 to 53"; python3 stretch.py $O $C 6,7 all; python3 stretch.py $O $C 8 P

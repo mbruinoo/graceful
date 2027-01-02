@@ -93,7 +93,12 @@ With L = 6 + 2m and 7 + 2m, m = 0, …, 23, all 22 lists and all N mod 12 are do
 [`stretch.py`](../src/glue/one_pile_rest/stretch.py) is §4; [`build.py`](../src/glue/one_pile_rest/build.py) carries out §3 alone, written apart from `openings.cpp`. The long words of §0, item 3, were put through `build` by a few lines that were not kept.
 `run.sh` was run from start to end in this form (5 minutes); the long part was run piece by piece, and its last item was stopped.
 
-* N is 1 200 000 + r with r = 0, …, 11; the L = 2 words also at 2 078 460 + r. That only r matters is the content of the closing tables (identities with denominators dividing 12). Those tables were made in the scratch folder and are **not** in the repository; "for every large N" rests on them.
+* N is 1 200 000 + r with r = 0, …, 11; the L = 2 words also at 2 078 460 + r. That only r matters is the content of the closing tables (identities with denominators dividing 12). "For every large N" rests on them.
+* **The closing tables** are in [`tables.json`](../src/glue/one_pile_rest/tables.json) (21 kB), with [`tables.py`](../src/glue/one_pile_rest/tables.py). For each list of heads they hold *rows*: the numbers of the open nodes as fractions of the head numbers and of some free numbers, so that the lengths
+  are the numbers. Example: one leaf at a head h, z = h/2. An entry (the heads' remainders mod 12) is in the table if a row gives whole numbers there, or if the list splits into shorter lists that are in it.
+  *Check:* `python3 tables.py check` (1 second, no other program): every row is an identity, its numbers fit between 0 and the heads, and the entries are counted again; no faulty row. *Rebuild:* `python3 tables.py make path_to_closeup out.json` (5 seconds).
+  The runs above used an older table made by several scripts; for all lists of one, two and three heads, the only ones those runs used, the rebuilt table has exactly the same entries. For four heads the two differ (212 old entries have no row here; more are new).
+  *Not checked by it:* that numbers from different groups never coincide for particular heads, and the use of the tables in the search (L = 4, 5) and in the stretching, whose table version is not in the repository. No referee has read the tables.
 * All fills end in the same `closeup` program, but every answer is tested by a separate few lines (`far.test`), so a fault there could only lose cases, not invent them.
 
 **Guess against result.** Guess: no exception, and the long bare way is the hard case. Result: no exception; the bare way is the easy one, because it can be stretched, and ways with branches still lack a uniform argument.
