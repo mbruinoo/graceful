@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (fresh reader, one giant bunch)
+
+* [The fresh reader](proofs/theoremOP_fresh.md) says the one-giant-bunch theorems hold, with five one-sentence repairs. The status word is the helm's to give.
+
 ## 2 Jan (clean proof for one giant bunch)
 
 * [The clean proof for one giant bunch](proofs/theoremOP_B.md) passes its own check: next to the bunch's node, and further away when there are enough suitable branches. A fresh reader is still needed.
