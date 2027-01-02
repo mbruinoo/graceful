@@ -4,7 +4,9 @@ A *pile* is the set of leaves at one node; the *rest* is the tree without the pi
 
 ## 1. Answer first
 
-> **Theorem T** (complete argument, one author, no referee). *For every k ≥ 3 there is H = H(k): if a tree has exactly k giant piles, each with at least H times as many leaves as the rest has nodes, then **every node that is no leaf can carry 0**. No exception, no condition on the shape, on the place of the node, or on N.*
+**After [referee A](../tools/meet/referee/theoremT_A.md), 2 Jan 2027:** no counterexample, but §§4 and 5 do not stand as written. For three piles there are mends; for four or more the size H times the rest is not shown, only H times its square. [Repair](briefs/2027-01-02_theoremT_repair.md) under way.
+
+> **Theorem T** (argument, not standing as written, see above). *For every k ≥ 3 there is H = H(k): if a tree has exactly k giant piles, each with at least H times as many leaves as the rest has nodes, then **every node that is no leaf can carry 0**. No exception, no condition on the shape, on the place of the node, or on N.*
 
 **What it does for the whole question.** Put together with [Theorem MP](proofs/theoremG_B.md) (k₀ stays as large as it is there; T needs no bound on k): in trees with few non-leaves **only one or two giant piles are left** (take H there as the largest H(k), 3 ≤ k ≤ k₀). That is where the exceptions D(a,b) are.
 
