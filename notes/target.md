@@ -1,8 +1,14 @@
 # The declared target
 
-**2 Jan 2027, 01:45 UTC: rule 2 (plant) below fails at 18 nodes; the target is under review until the [test's report](briefs/2027-01-02_spare_leaf_test.md) is read.**
+**Target from 2 Jan 2027, 01:45 UTC: Van Bussel's conjecture for every large tree** (every node can carry 0, apart from his exceptions). A finding of its own, stronger than "all large trees are graceful"; it does not close the gap below the size. Three cases:
 
-**Target from 2 Jan 2027, 01:00 UTC:** the [two rules with a spare leaf](spare_leaf.md) (README §60): glue and plant. Together they prove the conjecture, at every size. First a [test](briefs/2027-01-02_spare_leaf_test.md), then [plant](briefs/2027-01-02_spare_leaf_plant.md). Second line, as a finding of its own: 0 on every node of every large tree ([Theorem Z](zero_anywhere.md), [Theorem M](zero_middle_case.md)). The path conjecture (§59) rests.
+| case | state |
+|---|---|
+| many leaves and many other nodes | [argument](zero_middle_case.md), referee A reading |
+| few leaves | [brief](briefs/2027-01-02_zero_few_leaves.md) |
+| few nodes that are not leaves | one pile, next to it: **Proved** ([Theorem Z](proofs/theoremZ_B.md)). Open: further from the pile, several piles, a linear size |
+
+For every size, the line that would prove the conjecture: [glue](spare_leaf.md) still stands, plant fails at 18 nodes, so a step for a root with one neighbour is missing. No unit on it until there is an idea that survives two stars with 6 to 10 leaves.
 
 **1 Jan 2027, 13:43 UTC: step 1 is done.** Every tree with at least n₀ nodes is graceful, n₀ below a tower of 19 tens (**Proved**, [page](proofs/one_size.md), README §58). What is left is every tree from 36 nodes to there, or to 10^550000 if Long's claim holds.
 
