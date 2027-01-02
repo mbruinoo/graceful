@@ -1,6 +1,6 @@
 # 0 on a named node: trees with many leaves and many other nodes (2 January 2027 UTC)
 
-**Repaired on 2 Jan 2027, after a referee; and the same referee passes the repair; [reader B](briefs/2027-01-02_theoremM_readerB.md) is next, so no status word yet.** [Referee A](../tools/meet/referee/theoremM_A.md) found one gap (route C, the shift by one, small m) and three spares that must be declared start sites; no counterexample to the statement. Both are put right here; the changed lines carry the mark **[R]**. [The repair alone](zero_middle_repair.md), for the next reader.
+**Repaired on 2 Jan 2027, after a referee; and the same referee passes the repair; [reader B's proof](proofs/theoremM_B.md) replaces this page; a fresh reader is at work on it, so no status word yet.** [Referee A](../tools/meet/referee/theoremM_A.md) found one gap (route C, the shift by one, small m) and three spares that must be declared start sites; no counterexample to the statement. Both are put right here; the changed lines carry the mark **[R]**. [The repair alone](zero_middle_repair.md), for the next reader.
 
 Brief: [the middle case with a named node](briefs/2027-01-02_zero_middle_case.md). It changes the [middle case](proofs/middle_case_B.md) and its [opening](proofs/opening_B.md).
 
