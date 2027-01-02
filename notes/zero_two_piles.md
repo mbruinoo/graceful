@@ -4,7 +4,7 @@ A *pile* is the set of leaves at one node; the *rest* is the tree without the pi
 
 ## 1. Answer first
 
-*Name from now on: Theorem TP (U is taken in the README).*
+*Name from now on: Theorem TP (U is taken in the README).* *[Referee A](../tools/meet/referee/theoremTP_A.md), 2 Jan: passes, with nine mends not yet put in here; no clean proof by a second reader yet.*
 
 > **Theorem U** (complete argument, one author, no referee). *For every n there is H = H(n): if a tree consists of a rest with n nodes and two piles, each with at least H leaves, then **every node that is no leaf can carry 0**, unless the tree is D(a,b) and the node is its middle.* No condition on the shape, on the place of the node, on the ratio of the piles, or on N.
 
