@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (clean proof for many bunches)
+
+* [The clean proof for many bunches of leaves](proofs/theoremG_B.md) passes its own check, with three further repairs of its own. A fresh reader is still needed. What remains are trees with at most a fixed number of giant bunches.
+
 ## 2 Jan (referee on many bunches)
 
 * [The first referee](../tools/meet/referee/theoremG_A.md) says the many-bunches argument stands with short repairs. A second reader still has to write the clean proof.
