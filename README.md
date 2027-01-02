@@ -7736,3 +7736,14 @@ Together with [§62](#62-long-stretches-0-on-any-node-that-is-not-a-leaf), which
 * **Leaves are different.** The far end of a bare path can carry 0 exactly when its other end can in the tree without the path (§15); so the two-star exceptions give leaves that never can.
 * **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), who showed that large trees are graceful. A named node for trees with many nodes of degree 8 or more: Dumas (Theorem 8.1).
 * Readers: [A](tools/meet/referee/theoremM_A.md), who found a gap that was [repaired](notes/zero_middle_repair.md); B (the proof); and a [fresh one](notes/proofs/theoremM_fresh.md) (AI). No step rests on a computation.
+
+## 64. Many piles of leaves: 0 on any node that is not a leaf
+
+**Theorem MP (Proved, 2 Jan 2027, by hand, [proof](notes/proofs/theoremG_B.md)).** A *pile* is the set of leaves at one node. Let a tree have q nodes that are not leaves, and set its 2·10⁵² largest piles aside. **If the other piles have together at least 10¹⁹⁰·q leaves, every node that is not a leaf can carry 0.**
+
+![a tree with three piles, the named node on 0, and its linear diagram](figures/zero_piles_linear.png)
+
+* **How.** In [§57](#57-nearly-all-leaves-a-stated-number) the longest lengths are paid by a pile on 0. Here the named node v is on 0 and has no pile to speak of. But only the first few lengths (blue) need touch it. One number next to the end is kept free for a node with a pile anywhere else, whose leaves go on (orange).
+* **What is left** of the trees that are nearly all leaves: between 1 and 2·10⁵² piles, each as many times larger than all the rest together as we like. Van Bussel's exceptions, two stars joined at a node, are of this kind. [Target](notes/target.md).
+* **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§9 to 12, in the form of §57. The question which nodes can carry 0 is Van Bussel's (2004).
+* Readers: [A](tools/meet/referee/theoremG_A.md), B (the proof), and a [fresh one](notes/proofs/theoremMP_fresh.md) (AI). No step rests on a computation; the fresh reader's program also carried seven scaled-down trees with 98 to 256 million edges through the whole construction (**Observation**).

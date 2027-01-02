@@ -12,9 +12,7 @@ There is no condition on the shape, on where the node is, or on the k₀ largest
 
 *The name:* MP for "many piles". It is Theorem G in the first version and with referee A; G and W are taken in the README.
 
-**Status.** A complete written argument; a [fresh reader](../briefs/2027-01-02_theoremMP_fresh.md) is next. [Referee A](../../tools/meet/referee/theoremG_A.md) found no gap in the [first version](../zero_piles_linear.md) beyond five mends. My own check passes (§10), with seven more changes. The helm sets the status word. All readers are AI. No step is machine-only.
-
-**Name.** The first version calls this "Theorem G"; README uses that name for the graft. README §13 also has an older "Theorem MP" (spiders), so a third name is needed before this enters README.
+**Status.** A complete written argument; **Proved, 2 Jan 2027:** a [fresh reader](theoremMP_fresh.md) passed it; three sentences made exact after that report carry **[F]**. [Referee A](../../tools/meet/referee/theoremG_A.md) found no gap in the [first version](../zero_piles_linear.md) beyond five mends. My own check passes (§10), with seven more changes. All readers are AI. No step is machine-only.
 
 **Method and credit.** The machine is that of F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§9 to 12, in the form of our [Theorem F](few_nonleaves_number_B.md) (**F** below; it says what is his, and that he builds on Younso, Liu, Wu and M. Hall). That every node can carry 0, with the exceptions D(a,b), is Van Bussel's conjecture (2004). The tail bound in §5.5 is Hoeffding's (1963). Ours: a start in which the pile that pays first stands anywhere in the tree (§3), helpers and conversions (§§5.5, 6), the constants.
 
@@ -123,11 +121,11 @@ Points 1 to 3 are read off. *Example S5:* D = 7, y on high 3, low 0..3 are full,
 
 (*) The old t₂ was a leaf, so all neighbours of w but v are. If the same held for t₁, the tree would be D(a,b), with two piles.
 
-**3.2 Choice of o, y, y′, m.** If W₂ is not inside the start and s, choose o in it. Let y be a site in A outside the start, s and o that is next to no start node. Let y′ be any other such site (it may be next to the start), and m = 16. If W₂ lies in the start and s, and contains s: s is on place m+p−i, so m = 16 or m = 17 makes the sum even. If s is not in W₂, then W₂ lies in the start and (ii) applies.
+**3.2 Choice of o, y, y′, m.** If W₂ is not inside the start and s, choose o in W₂, outside the start and s **[F]**. Let y be a site in A outside the start, s and o that is next to no start node. Let y′ be any other such site (it may be next to the start), and m = 16. If W₂ lies in the start and s, and contains s: s is on place m+p−i, so m = 16 or m = 17 makes the sum even. If s is not in W₂, then W₂ lies in the start and (ii) applies.
 
 **3.3 If no such y exists.** Then all sites in A but at most 10 are next to the start, so one start node g, not in A, has very many of them as neighbours. In the table g is at most 5 edges from v. Now use another start: the path q₀ = v, q₁, …, q_(ℓ−1) = g, q_ℓ = y, where y is a site in A next to g and off the path; ℓ ≤ 6.
 
-*Places.* q₀ on low 0, q₁ on high 0, q₂ on low 1, …: q_i on place ⌊i/2⌋. The edge q_iq_(i+1) has deficit i. So D = ℓ, and the first leaf of y goes to place ℓ−⌊ℓ/2⌋ of the other end, the first free one. (If v is not in A, exchange low and high. y is always low then.) The spare is another neighbour of g.
+*Places.* q₀ on low 0, q₁ on high 0, q₂ on low 1, …: q_i on place ⌊i/2⌋. The edge q_iq_(i+1) has deficit i. So D = ℓ, and the first leaf of y goes to place ℓ−⌊ℓ/2⌋ of the other end, the first free one. (If v is not in A, exchange low and high. y is always low then.) The spare is another neighbour of g. y′ is any site in A that is not on the path and is not t, s or o; m = 16 unless s needs 17 **[F]**.
 
 *Parity.* If W₂ is not inside the path and s, choose o as before. If s is in W₂, choose m. Otherwise W₂ lies on the path. If the sum is odd:
 
@@ -199,7 +197,7 @@ Edges of different kinds never have the same length (N is large, so a deficit is
 
 **5.3 The closed set.** *Closing* a set means adding, again and again, a node with two neighbours in it. Counting edges, a connected set and P further nodes grow by at most P nodes when closed.
 
-*Parity first.* Which sites are taken for which part below depends on the tree only, not on numbers. So we know beforehand which sites will be helpers, and whether their numbers are odd. **Helpers may lie in W₂.** If there is a node o, give it the remainder mod 2 that makes the sum over W₂ of all loose nodes even. o is placed like a node added by closing, with z one larger if needed, or any z_A of the right parity. If there is no o, all of W₂ is in the start and s, no helper is in W₂, and the sum is even by Lemma S.
+*Parity first.* Which nodes are closed in steps 0 and 1, and which sites are taken there, depends on the tree only. Of the eleven sites of a cluster the three lightest are the helpers of kinds 1, 2, 3 (ties in a fixed order). Suppliers and donors, placed in step 3, are never loose. **[F]** So we know beforehand which sites will be helpers, and whether their numbers are odd. **Helpers may lie in W₂.** If there is a node o, give it the remainder mod 2 that makes the sum over W₂ of all loose nodes even. o is placed like a node added by closing, with z one larger if needed, or any z_A of the right parity. If there is no o, all of W₂ is in the start and s, no helper is in W₂, and the sum is even by Lemma S.
 
 *Step 0.* Start, s, y, y′, o; close. *Added nodes can always be placed.* Such a node must avoid the earlier numbers, for each placed neighbour the earlier lengths, and the midpoints between two of its neighbours. In all at most 4400µ nodes will be closed (below); a node added in steps 2, 3 has at most two placed neighbours. So at most 5·4400µ+1 values are excluded, out of S/48000−1 ≥ 41000µ. In steps 0, 1 it has at most 12 placed neighbours, but there are fewer than 22G+60 entries.
 

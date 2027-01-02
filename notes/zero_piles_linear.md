@@ -1,5 +1,7 @@
 # 0 on a named node: many piles, and a linear size for two (2 January 2027 UTC)
 
+**Theorem G is Proved, as [Theorem MP](proofs/theoremG_B.md), which replaces §§1 to 5 here. Theorem P′ has no referee.**
+
 Brief: [many piles, and a linear size](briefs/2027-01-02_zero_piles_linear.md). Items 1 and 2 are closed; item 3 for two piles in the positions of Theorem P; one pile with a linear size is open.
 
 ## Answer first
