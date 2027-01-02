@@ -2,11 +2,11 @@
 
 Brief: [the few-leaves case with a named node](briefs/2027-01-02_zero_few_leaves.md). It changes [Theorem L](proofs/long_stretches_number_B.md), called "L" here.
 
-**2 Jan 2027, 02:55 UTC:** [referee A](../tools/meet/referee/theoremN_A.md) found no broken step and four mends (two of them the referee's own); [reader B's proof](proofs/theoremN_B.md) has them in and replaces the text below (constants here are too small in one place). A [fresh reader](briefs/2027-01-02_theoremN_fresh.md) looks at the new parts before a status word. In the example under *Leaves*, a and b are at least 1.
+**2 Jan 2027, 02:55 UTC:** [referee A](../tools/meet/referee/theoremN_A.md) found no broken step and four mends (two of them the referee's own); [reader B's proof](proofs/theoremN_B.md) has them in and replaces the text below (constants here are too small in one place). A [fresh reader](proofs/theoremN_fresh.md) passed it: **Proved**, 2 Jan 2027. In the example under *Leaves*, a and b are at least 1.
 
 ## 1. Answer first
 
-> **Theorem N** (written argument below; read by nobody else, so without a status word). *There is a number A such that in every tree with N ≥ A·m edges, where m is the number of stretches, **every node that is not a leaf can carry 0**.*
+> **Theorem N** (Proved; the proof to read is [reader B's](proofs/theoremN_B.md)). *There is a number A such that in every tree with N ≥ A·m edges, where m is the number of stretches, **every node that is not a leaf can carry 0**.*
 
 > **Leaves.** *A leaf v′ is the end of a bare path of s edges that starts at a node p with three or more neighbours. By the leaf rule ([README §15](../README.md)) v′ can carry 0 exactly when p can in the tree T′ without the path. So it can if N − s ≥ A·m. If not, the answer can be no:* two stars with a and b leaves and a middle node, a + b + 2 a prime, and a bare path of any length at the middle node (**Fails**, by the Proved divisor rule of README §15).
 

@@ -10,7 +10,7 @@ A *stretch* is a bare path between two nodes that are leaves or have three or mo
 
 **To quote it beside [Theorem M](../zero_middle_case.md).** A tree with ℓ leaves has at most 2ℓ stretches. Put η₀ = 10^−8832. Then N says: *in every tree on n ≥ 2 nodes with at most η₀n leaves, every node that is no leaf can carry 0.* M says: *for every η > 0 there is n₀(η) such that the same holds in every tree with n ≥ n₀(η) nodes, at least ηn leaves and at least ηn other nodes.* Together, if M stands: **for every η > 0 there is n₀ such that in every tree with n ≥ n₀ nodes, at least ηn of them no leaves, every node that is no leaf can carry 0** (use M with min(η, η₀)).
 
-**Status.** A complete written argument. Writer: [the note](../zero_few_leaves.md); attacked by [referee A](../../tools/meet/referee/theoremN_A.md); written out and checked line by line here. **My own check passes.** No step rests on a program. All readers are AI; no mathematician has read it. It uses Lemmas I, 2 and C of [Theorem L](long_stretches_number_B.md) ("L"), which is Proved here.
+**Status: Proved (2 Jan 2027).** A complete written argument. Writer: [the note](../zero_few_leaves.md); attacked by [referee A](../../tools/meet/referee/theoremN_A.md); written out and checked line by line here. **My own check passes,** and so does that of a [fresh reader](theoremN_fresh.md), whose three corrections (S1 to S3, harmless) are in the text. No step rests on a program. All readers are AI; no mathematician has read it. It uses Lemmas I, 2 and C of [Theorem L](long_stretches_number_B.md) ("L"), which is Proved here.
 
 **Method and credit.** The method is that of F. Folz, [*The Graceful Tree Conjecture for Large Trees*](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), §§3 to 8, in the form of L. He shows that such trees are graceful; here the node on 0 is named in advance. For a path the statement is classical (Rosa 1977; Cattell 2007). The question which nodes can carry 0, and the two-star exceptions, are Van Bussel's (2004). **Prior work.** For this class of trees a named node was not found in what the notebook has read; nothing was fetched for this page.
 
@@ -154,7 +154,7 @@ So W ≥ f²−2 throughout, and at the first boundary (t′ = f²+1) |w−f| �
 > W(t) ≥ 6f²−τ+Σ_{q≤τ}(q−p)−10τ²/(LΛ), where p is the parent's coordinate, 0 for a low parent.
 
 **Spans.** *For 10¹⁰Λ ≤ τ ≤ 32Λm_O: Σ_{q≤τ}(q−p) ≥ 10⁻⁷τ²/Λ.* Here m_O > 3·10⁸. L's lemma, with the two facts that change. (a) Node number 0 has at least one child, every other node with children at least two (v is the only principal node with two neighbours, and it is low; in regime I the node above the cut connection has one child less, which also costs at most 1). (b) At least m_O/3 principal nodes are above P₀: each low one, except v, u, x and the one above the cut connection, has three neighbours, at most two of them in the low part, and the stretch to a third leads to a child of its own above P₀.
-Let r = ⌊τ/(256Λ)⌋, so 4·10⁷ ≤ r ≤ m_O/8.
+Let r = ⌊τ/(256Λ)⌋, so 3.9·10⁷ ≤ r ≤ m_O/8.
 *At least r nodes have children.* The first r of them have at least 1+2(r−1)−1 = 2r−2 children. Take 2r−2 of these in the order of their parents, and drop the leaf placed last. Parents have numbers below r, so nominal coordinates are at most (6r+1)Λ, real ones at most τ. Leave out those of the first kind numbered below 5r/4 and of the second below r/4: at least r/2−4 ≥ r/4 are left. Each has nominal span at least Λr/2, as in L.
 *Fewer.* There are at least m_O/3 ≥ 8r/3 children, all above P₀, so more than 1.6r childless ones. The first 1.6r of them have nominal coordinates at most Λ(2r+3.2r+1) ≤ τ−Λ. Without those with j < r/4 and the one placed last, at least r/4 are left, with span at least Λr/2.
 Offsets change a span by at most Λ/8. So the sum is at least 0.99·Λr²/8 ≥ 10⁻⁷τ²/Λ. ∎
@@ -295,11 +295,11 @@ Take a connection c. Its lower end (away from v) is above P₀. Let e be its anc
 
 **The hypotheses of Lemma C from T to F.**
 
-* *Costs.* At most 7m edges straddle t, each costs at most σ+2Ju, a mark at most 2k. Since σ ≤ 0.2u/γ, this adds to at most 2mu/γ, and k² ≥ 9·10¹⁶u² with u ≥ B₀m: below θ²k²/100.
+* *Costs.* At most 7m edges straddle t, each costs at most σ+2Ju, a mark at most 2k. Since σ ≤ 0.2u/γ and J is far above 1/γ, this adds to at most 15Jmu ≤ 15(J/B₀)u², and k² ≥ 9·10¹⁶u²: below θ²k²/100. (S2)
 * *(H3):* w(F)² = k(k−1)+C₂(∆)−costs, C₂(∆) ≤ 2m², k−k′ = s₀ ≤ m: so |k′−w(F)| ≤ θ²w(F).
 * *(H1), (C):* as in L; the edge e–i adds 1. t ≥ 100w as in 5.4.
 * *(H2):* before the middle W falls by 2 per unit, so w by at most 1/w per unit, and by less than 4 per layer. Otherwise as in L. The last gap has Ju ≥ J₀(2+36θ)w places.
-* *(H4):* t/w ≤ N/(7·0.9k) ≤ h, all steps direct, at most N/k ≤ h of them. P(F) ≤ u/h ≤ ξk′, and 6(u/h)·t ≤ 6uN/h ≤ 7u²/γ ≤ ξD₀h·w². Fixed sums are g apart, which gives the clause on sums near F.
+* *(H4):* N/k ≤ 3.4·10²¹h ≤ Hh, so t/w ≤ N/(7·0.9k) ≤ Hh, all steps direct, at most N/k ≤ Hh of them. (S1) P(F) ≤ u/h ≤ ξk′, and 6(u/h)·t ≤ 6uN/h ≤ 7u²/γ ≤ ξD₀h·w². Fixed sums are g apart, which gives the clause on sums near F.
 
 **So the outer opening exists,** full up to F, with the marks prescribed.
 
@@ -321,7 +321,7 @@ Let l be the largest for which the right side with all t_j = 2k is smaller than 
 
 **Up to state r₁.** Let r₁ be the largest whole number with V₁ := r₁²−C ≤ N/16. Then V₁ ≥ N/16−3k, and 0.98k ≤ r₁ < k. Fixed are only the d₀ exception paths. *Both ends of each* are continued by h steps into windows [T₁+iσ₁, T₁+iσ₁+σ₁/10), T₁ = b₀+6k, σ₁ = ⌊(V₁−T₁−2Ju)/(h+2)⌋ (b₀ ≤ 3hk is far below N), one more for the colour, and then to a final mark on X at U−λ, 1.3k ≤ λ ≤ 1.6k. These 2d₀ marks are among the last 2r₁ places, since 1.6k < 2r₁. Room as in 6.4, without short stretches.
 
-*The hypotheses of Lemma C.* W(b₀) = ab₀−d₀(d₀−1)/2 = q₀²−d₀(d₀−1)/2, which gives (H3) at b₀. Once t is above all exceptions, W(t) = t+C−costs; below that it is less by at most 11k for each exception (L §6.7), and 11kd₀ ≤ 4k²/h. As t ≤ N/16 ≤ k²/200, W stays between 0.97k² and 1.01k². It changes by at most 2a+10 per unit, so w by at most 3a per layer, and 3a ≤ 2k/h+12 ≤ θ²w/2. Costs: 2d₀ edges with at most σ₁+2Ju each: small as in 6.4. (C): at most 40m, as in L. (H3): with U = F+k′, k′ = r₁−d₀ and F = V₁+d₀, (I1) is (S) for r₁, exact. (H4): all direct, t/w ≤ N/k ≤ h, at most h layers. *So Lemma C gives state r₁ on V₁ places,* paths with at most 2D₀h+8Hh+20 edges.
+*The hypotheses of Lemma C.* W(b₀) = ab₀−d₀(d₀−1)/2 = q₀²−d₀(d₀−1)/2, which gives (H3) at b₀. Once t is above all exceptions, W(t) = t+C−costs; below that it is less by at most 11k for each exception (L §6.7), and 11kd₀ ≤ 4k²/h. As t ≤ N/16 ≤ k²/200, W stays between 0.97k² and 1.01k². It changes by at most 2a+10 per unit, so w by at most 3a per layer, and 3a ≤ 2k/h+12 ≤ θ²w/2. Costs: 2d₀ edges with at most σ₁+2Ju each: small as in 6.4. (C): at most 40m, as in L. (H3): with U = F+k′, k′ = r₁−d₀ and F = V₁+d₀, (I1) is (S) for r₁, exact. (H4): all direct, t/w ≤ N/k ≤ Hh, at most N/k ≤ Hh layers (S1). *So Lemma C gives state r₁ on V₁ places,* paths with at most 2D₀h+8Hh+20 edges.
 
 **Rounds r₁ → k.** At state k, (S) gives V = k²−C = V_in. There are at most V_in/(2r₁) ≤ N/(7k) of them; a path gains at most 4 edges in each. All inner paths have at most Dh edges. As r₁ < k, *there is at least one round.*
 
@@ -366,7 +366,7 @@ L §7 with these lines.
 
 **By hand.** Each line above was worked out again from L and the note. **It passes: I found no gap in the plan, and every mend is made in the text.** *Machine first, then by hand:* nothing is left to a machine. The comparisons of constants are single lines.
 
-**By program** ([folder](check_theoremN_B/), `run.sh`, 2 minutes, one thread), written from this page. What they show is an **Observation**. (Correction by reader B, 2 Jan: `join_trades.py` extends L's `join_exceptions.py`, and the writer's and referee A's joining programs had been opened before; so it is not an independent check.)
+**By program** ([folder](check_theoremN_B/), `run.sh`, 2 minutes, one thread). What they show is an **Observation**. (Correction by reader B, 2 Jan: `join_trades.py` extends L's `join_exceptions.py`, and the writer's and referee A's joining programs had been opened before; so it is not an independent check. The other programs too were largely written before this page, by the same hand. The [fresh reader's program](check_theoremN_fresh/) is a separate one.)
 
 | program | what it does | result |
 |---|---|---|

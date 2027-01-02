@@ -7709,3 +7709,14 @@ For a rooted tree T with n nodes let L(T) be the number of graceful labellings o
 * **Why two stars stand alone.** The pile takes every number that is left, so the other nodes only need numbers that are, as a set, the lengths of their edges. Two leaves on one node on h can have y and h−y. Trouble comes from a child without a partner; any second loose end in the tree repairs it, and two stars have none.
 * **Nearest work.** [Superdock](https://arxiv.org/abs/1403.1564) (Corollary 5.10) has 0 on p itself, and his proof gives 0 on v for infinitely many b. The exceptions, and the conjecture that they are the only ones, are Van Bussel's (2004). Pairs, halves and the path of three are in Folz's paper.
 * **Not covered:** nodes further from the pile, several piles, and a bound on b that grows only in step with the rest of the tree.
+
+## 62. Long stretches: 0 on any node that is not a leaf
+
+**Theorem N (Proved, 2 Jan 2027, by hand, [proof](notes/proofs/theoremN_B.md)).** A *stretch* is a bare path between two nodes that are leaves or have three or more neighbours. **In every tree with N edges and m stretches, N ≥ 10^8831·m, every node that is not a leaf can carry 0.** [§56's Theorem L](notes/proofs/long_stretches_number_B.md) says such trees are graceful; here the node on 0 is named in advance. In particular: every tree with at most 10^−8832·n leaves.
+
+![two ways to start, a tree with three leaves and the named node on 0, and its linear diagram](figures/zero_few_leaves.png)
+
+* **How.** Blue grows from the two ends of the line and holds every leaf and branch node; orange, bare paths only, fills the middle; grey joins them. That leaves an even number of loose ends outside, and the method needs an odd one: so one edge from the outside to the middle (red) is fixed in advance.
+* **Leaves are different.** A leaf at the end of a bare path of s edges can carry 0 if N−s ≥ 10^8831·m (leaf rule, §15). Otherwise it may fail however long the path: hang it at the middle of two stars with a, b ≥ 1 leaves, a+b+2 a prime.
+* **Method** of [Folz](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), who showed that such trees are graceful. Which nodes can carry 0 is Van Bussel's question (2004); paths are classical (Rosa 1977, Cattell 2007).
+* Readers: [A](tools/meet/referee/theoremN_A.md), B (the proof), and a [fresh one](notes/proofs/theoremN_fresh.md) for the new parts (AI). Nothing rests on a computation.
