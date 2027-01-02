@@ -192,9 +192,9 @@ The 12-node tree in the GIF only shows what the statement *means*. It is far too
 
 **Who did what.** The method is [F. Folz's](https://github.com/Altifina-Dev/graceful-tree-lean/blob/main/manuscript/paper.pdf), who showed that large trees are graceful. J. Dumas had a chosen node for large trees with many nodes of 8 or more edges ([our reading](notes/papers_read_7.md)). The two arguments: [trees with very few leaves](notes/proofs/theoremN_B.md) and [all the others](notes/proofs/theoremM_B.md), read by AI readers only.
 
-## 11. What we are trying now: is the path the hardest tree?
+## 11. An idea that is resting: is the path the hardest tree?
 
-*Started 1 January 2027. A guess (**Conjecture**), not a result.*
+*From 1 January 2027. A guess (**Conjecture**), not a result. Work at the moment goes into the last case of section 10: large trees that are nearly all leaves.*
 
 A **path** is the plainest tree: nodes in a row. Count every [graceful labelling](GLOSSARY.md#graceful-labelling) it has, and do the same for other trees with the same number of nodes
 (two labellings that are mirror images count as two). On 9 nodes the star has 80,640, this tree with three legs has 240, and the path has 120.

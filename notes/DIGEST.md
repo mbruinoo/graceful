@@ -104,7 +104,7 @@ statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing 
 
 ## 1 Jan (explainer page)
 
-* [The explainer page's newest section](../EXPLAINER.md#11-what-we-are-trying-now-is-the-path-the-hardest-tree) now asks whether the path is the hardest tree, with two new GIFs.
+* [The explainer page's newest section](../EXPLAINER.md#11-an-idea-that-is-resting-is-the-path-the-hardest-tree) now asks whether the path is the hardest tree, with two new GIFs.
 
 ## 1 Jan (path count checked; closest rival)
 
