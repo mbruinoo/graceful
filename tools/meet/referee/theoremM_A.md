@@ -62,3 +62,34 @@ I also re-ran `starts.py` with a counter: its rule "no leaf before a non-leaf" d
 Lemma O2 and the middle case where the page says they stand word for word; the pages on contacts and reserve; any size N(η).
 
 `sh theoremM_check/run.sh` (about a minute; add `parity` for the slices).
+
+## The repair (2 January 2027 UTC)
+
+Read: [the repair note](../../../notes/zero_middle_repair.md) and the lines marked [R] in [the page](../../../notes/zero_middle_case.md). Same AI reader as above.
+
+### Verdict
+
+**The repair passes.** The gap of §1 above is closed and the spares of §2 above are declared. I found no new gap. The verdict on the theorem's page as repaired: no gap found in what was attacked in either round; "Not checked" above still stands.
+
+### The free-shift lemma
+
+Holds. Pressed by hand:
+
+* **The move.** r is joined to q_(k−1) and takes the number meant for q_k, so it pays place k−1. Each later edge then pays one more than before, with only q_k, q_(k+2), … moved. No number and no place is left over.
+* **The sum.** c₁ = 0 removes N. q_k is counted in c_j for j = k, k−2, …, down to 2 or 3, that is ⌊k/2⌋ times, so the sum is c₂+…+c_m.
+* **The pairing.** c_k = 1 at a disallowed k ≥ 2 forces q_(k−1) into W, so c_(k−1) and c_(k+1) differ. A run of ones of length 1 would have no one beside it, and in a longer run than 2 an inner one has two. So every run has length 2, the ones are even in number, and the sum is even. This uses that W is all the nodes of even degree, all on Q, and that k = 1 is always allowed (r = t).
+
+### Section 2 and step 5
+
+Hold. With x₁, y and the spares paid from Q declared before the closure, a node that is no site has at most one site beside it, and no placed node is left outside a fed component or a ball. The far centre's spare stays in its ball. The places below 12ℓ depend on Q alone, since prepaid places are at least X. The counts allow it: 40S leaves at least 7S after 11 feeders are dropped.
+
+*One sentence worth adding, not a gap:* v₁, and so x₁'s number, is fixed with the start, before the ordinary sites are numbered. Nothing stands in the way: no prepaid place can fall on slot v₁, as those are at least X+Λ′.
+
+### My own test
+
+[`repair.py`](theoremM_check/repair.py), my program, about 5 seconds (**Observation**):
+
+* The lemma on 217,596 sets W with m ≤ 16 (108,981 with an odd sum): a free shift exists, and **every** allowed k with c_k = 1 makes the numbers' sum even.
+* Route C carried out to place 12ℓ (ℓ = 1000), payments only from spares of Q: my failing tree (m = 2, shift at k = 1, first separate place 2ℓ), every m below 200 with all of q₀…q_m of degree 2 (which includes m = 2, 5, 6, 9, 10, 13, …, 22), m = 500, 998, 999, and 400 random W. 801 runs: every place once, no hole in either end, sum over W even, at most 18 separate payments. It places numbers on Q and abstract far paths, not on a whole tree.
+
+I also re-ran the writer's [`run.sh`](../../../src/glue/middle_repair/run.sh) (2½ minutes): the counts are the note's, none without a start, and the control leaves 612 shapes without one. I read `parity_second.py` and found its reduction sound (a W node outside the start is free; otherwise all other nodes have odd degree). It uses my search for a start, so it is not independent of `shapes.py`; it does replace my incomplete parity slices with a complete run.
