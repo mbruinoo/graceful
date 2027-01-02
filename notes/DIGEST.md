@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (many bunches of leaves)
+
+* [An argument, not yet refereed](zero_piles_linear.md): with many bunches of leaves, every node that is not a leaf can be numbered 0, unless almost all the leaves sit in a few giant bunches. Those are what is left.
+
 ## 2 Jan (clean proof for the middle case)
 
 * [The clean proof](proofs/theoremM_B.md) passes its own check, and it no longer rests on any step done only by computer. A fresh reader comes next.
