@@ -1,5 +1,17 @@
 # One spare leaf: two inequalities that would prove the conjecture (2 January 2027 UTC)
 
+> **Rule 2 Fails (2 Jan 2027).** Found by the [test](briefs/2027-01-02_spare_leaf_test.md), confirmed by the helm with a separate program ([`spare_twostars.cpp`](../src/glue/spare_twostars.cpp)). *Smallest found, 18 nodes:* the root joined to x, x joined to the middles of two stars with 6 and 8 leaves. L(T) = 51·6!·8!, L(T↑) = 2·6!·8!, and 18·2 = 36 < 51. With 8 and 10 leaves the ratio is 0.32, and it goes on falling, so no other power of n helps. *Why:* planted, x has to carry 0 between two stars without a spare leaf, beside Van Bussel's exceptions, where only a divisor decides and there are hardly any labellings. Every small check had passed. **Rule 1 stands** (Conjecture). Without rule 2 the induction below has only this in its place: "if L(T) > 0 then L(T↑) > 0", which is no longer a comparison of sizes and contains a case of Van Bussel's conjecture.
+
+| leaves of the two stars | nodes n | L(T) / (a!·b!) | L(T↑) / (a!·b!) | n·L(T↑) / L(T) |
+|---|---|---|---|---|
+| 4, 4 | 12 | 28 | 4 | 1.71 |
+| 6, 6 | 16 | 40 | 4 | 1.60 |
+| **6, 8** | **18** | **51** | **2** | **0.71** |
+| 8, 8 | 20 | 94 | 4 | 0.85 |
+| 8, 10 | 22 | 139 | 2 | 0.32 |
+
+*The rest of the page is as it was written before.*
+
 **Found.** For a rooted tree T let **L(T)** be the number of graceful labellings of *T with one more leaf at the root*, 0 on the root (all nodes told apart). n is the number of nodes of T.
 
 > **Conjecture, rule 1 (glue).** L(T∨S) ≥ L(T)·L(S), for rooted trees with at least 2 nodes each, glued at their roots.
