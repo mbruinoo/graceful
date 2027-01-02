@@ -10,7 +10,7 @@
 
 ![the two rules on small trees, with counts and a labelling each](../figures/spare_leaf.png)
 
-**Against the [product rule without the leaf](gluing.md).** There the two stars D(a,b) are exceptions, and Van Bussel's conjecture sat inside. The spare leaf removes both: no term is replaced by 1. That "every node next to a leaf can carry 0" has no known exception is an older remark here ([one leaf](one_leaf.md), statement S, true to 24 nodes; it follows from Van Bussel's conjecture). That page ends with "as an induction hypothesis it still lacks a step". The counts are the proposal for the step.
+**Against the [product rule without the leaf](gluing.md).** There the two stars D(a,b) are exceptions, and Van Bussel's conjecture sat inside. The spare leaf removes the exceptions, and no term is replaced by 1. **A part of Van Bussel's conjecture is still inside rule 2** ([plant](spare_leaf_plant.md), argument unrefereed): if every node of T but the root has an odd number of neighbours and n is even, then L(T↑) = Z(T), the labellings of T itself with 0 on the root, so the rule needs Z(T) ≥ 1. His exceptions are not among these trees. That "every node next to a leaf can carry 0" has no known exception is an older remark here ([one leaf](one_leaf.md), statement S, true to 24 nodes; it follows from Van Bussel's conjecture). That page ends with "as an induction hypothesis it still lacks a step". The counts are the proposal for the step.
 
 ## Evidence
 
@@ -22,6 +22,8 @@
 | rule 2, a pile of k leaves and at most 3 other nodes, root anywhere, k = 6, 7, 12, 13, 24, 25, 36, 37 | none below; least 1 at the star and at the star rooted at a leaf's neighbour; next 1.03 (two leaves on a node next to the pile node), which seems to go to 1 | [`spare_pile.cpp`](../src/glue/spare_pile.cpp) |
 
 **Both are sharp.** Star on its middle with n−1 leaves: L = n!, and L(T↑) = (n−1)! for n even, 2(n−1)! for n odd. So the factor n in rule 2 can not be lowered for even n. In rule 1 equality holds for one leaf and a star hung twice: T∨S = a leaf and the star's middle two steps below the root.
+
+**What is argued for all sizes** ([plant](spare_leaf_plant.md), unrefereed): rule 2 for double stars rooted at a middle, where the ratio is 1 + i/(j+1) for n even, as near to 1 as you like; rule 1 when one of the two is a star on its middle. No map that moves a bounded number of nodes gives rule 2.
 
 **Status: Conjecture,** with this evidence. Not searched in print yet.
 
