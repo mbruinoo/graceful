@@ -2,7 +2,7 @@
 
 Brief: [the few-leaves case with a named node](briefs/2027-01-02_zero_few_leaves.md). It changes [Theorem L](proofs/long_stretches_number_B.md), called "L" here.
 
-**2 Jan 2027, 02:55 UTC:** [referee A](../tools/meet/referee/theoremN_A.md) found no broken step and four mends (two of them the referee's own); [reader B](briefs/2027-01-02_theoremN_readerB.md) is next. The mends are not in the text below. In the example under *Leaves*, a and b are at least 1.
+**2 Jan 2027, 02:55 UTC:** [referee A](../tools/meet/referee/theoremN_A.md) found no broken step and four mends (two of them the referee's own); [reader B's proof](proofs/theoremN_B.md) has them in and replaces the text below (constants here are too small in one place). A [fresh reader](briefs/2027-01-02_theoremN_fresh.md) looks at the new parts before a status word. In the example under *Leaves*, a and b are at least 1.
 
 ## 1. Answer first
 

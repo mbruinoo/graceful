@@ -1,5 +1,7 @@
 # 0 on a named node: trees with many leaves and many other nodes (2 January 2027 UTC)
 
+**2 Jan 2027, 03:36 UTC: not passed as written.** [Referee A](../tools/meet/referee/theoremM_A.md) found one gap (route C, the shift by one, small m) and three spares that must be declared start sites; no counterexample to the statement. [Repair](briefs/2027-01-02_theoremM_repair.md) under way.
+
 Brief: [the middle case with a named node](briefs/2027-01-02_zero_middle_case.md). It changes the [middle case](proofs/middle_case_B.md) and its [opening](proofs/opening_B.md).
 
 ## Answer first

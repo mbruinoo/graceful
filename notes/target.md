@@ -4,8 +4,8 @@
 
 | case | state |
 |---|---|
-| many leaves and many other nodes | [argument](zero_middle_case.md), referee A reading |
-| few leaves | [argument](zero_few_leaves.md) (Theorem N), [referee A](../tools/meet/referee/theoremN_A.md): no broken step, four mends; [reader B](briefs/2027-01-02_theoremN_readerB.md) next |
+| many leaves and many other nodes | [argument](zero_middle_case.md) (Theorem M); [referee A](../tools/meet/referee/theoremM_A.md) found one gap, no counterexample; [repair](briefs/2027-01-02_theoremM_repair.md) |
+| few leaves | [argument](zero_few_leaves.md) (Theorem N), [referee A](../tools/meet/referee/theoremN_A.md): no broken step, four mends; [reader B's proof](proofs/theoremN_B.md) passes, A = 10^8831; [fresh reader](briefs/2027-01-02_theoremN_fresh.md) for the new parts |
 | few nodes that are not leaves | one pile, next to it: **Proved** ([Theorem Z](proofs/theoremZ_B.md)). Distance 2 and more: [partly](zero_few_nonleaves.md), no referee yet; [being finished](briefs/2027-01-02_zero_distance_finish.md). Several piles, a linear size: [brief](briefs/2027-01-02_zero_many_piles.md) |
 
 For every size, the line that would prove the conjecture: [glue](spare_leaf.md) still stands, plant fails at 18 nodes, so a step for a root with one neighbour is missing. No unit on it until there is an idea that survives two stars with 6 to 10 leaves.
