@@ -1850,6 +1850,12 @@ Draw the linear diagram of a graceful labelling and mark the middle of every arc
 
 ![two trees with 9 nodes, with the middle of every arc marked](figures/path_outside_in.png)
 
+## Spare leaf
+
+One extra leaf hung at the root of a tree, so that the root, numbered 0, has a little room: the leaf takes whatever number is left. Example: a root with one neighbour that carries two leaves has 4 graceful labellings once a spare leaf is added. Two guesses about these counts, one for gluing two trees and one for hanging a tree under a new root, would together prove the conjecture. See [the note](notes/spare_leaf.md).
+
+![the two rules with a spare leaf](figures/spare_leaf.png)
+
 ## Gluing at 0
 
 Take two trees, choose a node in each, and make the two chosen nodes one node. Count the graceful labellings with 0 on the chosen node. Example: one tree has 2 of them, the other has 1, and the glued tree has 6. The guess is that the glued tree never has fewer than the product, apart from a small known family. See [the note](notes/gluing.md).

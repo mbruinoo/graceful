@@ -1,6 +1,6 @@
 # The declared target
 
-**Target from 1 Jan 2027, 23:00 UTC:** every node of every large tree can carry 0, apart from Van Bussel's known exceptions ([brief](briefs/2027-01-01_zero_anywhere_large.md)). Beside it, waiting for a mechanism: the [product rule for gluing at 0](gluing.md) (README §60). The path conjecture (§59) rests.
+**Target from 2 Jan 2027, 01:00 UTC:** the [two rules with a spare leaf](spare_leaf.md) (README §60): glue and plant. Together they prove the conjecture, at every size. First a [test](briefs/2027-01-02_spare_leaf_test.md), then [plant](briefs/2027-01-02_spare_leaf_plant.md). Second line, as a finding of its own: 0 on every node of every large tree ([Theorem Z](zero_anywhere.md), [Theorem M](zero_middle_case.md)). The path conjecture (§59) rests.
 
 **1 Jan 2027, 13:43 UTC: step 1 is done.** Every tree with at least n₀ nodes is graceful, n₀ below a tower of 19 tens (**Proved**, [page](proofs/one_size.md), README §58). What is left is every tree from 36 nodes to there, or to 10^550000 if Long's claim holds.
 

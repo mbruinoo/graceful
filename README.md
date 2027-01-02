@@ -7684,12 +7684,15 @@ That some such number exists is a theorem of F. Folz ([paper](https://github.com
 * **Why this way.** All trees compared have the same number of nodes, and the path, where adding leaves gets stuck (§32), is the starting point. Csikvári's [tree shift](GLOSSARY.md#tree-shift) leads from it to every tree. One shift alone does not do: some lower the count, from 8 nodes on.
 * **Nearest work.** [Anick 2016](https://doi.org/10.1016/j.dam.2015.05.031) counts all trees to 17 nodes and remarks that trees with one long path have unusually few labellings; no minimum is stated there. Path counts: [A006967](https://oeis.org/A006967).
 
-## 60. Gluing at 0
+## 60. Gluing at 0, with one spare leaf
 
-**Conjecture (1 Jan 2027).** Let Z(T) be the number of graceful labellings of a rooted tree with 0 on the root. Glue two rooted trees with at least 2 nodes each at their roots. **The glued tree has at least max(1, Z(T)) · max(1, Z(S)) such labellings**, except when it is a root joined to the middles of two stars that fails Van Bussel's divisor rule (§15). Where a count is 0 this contains Van Bussel's 2004 conjecture on which nodes can carry 0, which alone implies the Graceful Tree Conjecture. What is new is the **product**: if both counts are at least 1, the glued count is at least Z(T)·Z(S) ([note](notes/gluing.md)).
+For a rooted tree T with n nodes let L(T) be the number of graceful labellings of T *with one more leaf at the root*, 0 on the root.
 
-![a tree with 2 labellings and a tree with 1, glued at 0: 6 labellings](figures/gluing.png)
+**Conjecture (2 Jan 2027), two rules.** *Glue:* two rooted trees with at least 2 nodes each, glued at their roots, have L(T∨S) ≥ L(T)·L(S). *Plant:* hang T by its root under a new root; then n·L(T↑) ≥ L(T). **Together they imply the Graceful Tree Conjecture**, by induction on the number of nodes and without exceptions ([note](notes/spare_leaf.md), five lines).
 
-* **Evidence.** All 203,073 pairs whose glued tree has at most 15 nodes (two programs to 14), and about 112,000 larger pairs chosen to break it ([referee A](tools/meet/referee/gluing_A.md)). It is exactly tight at every size: two stars with a and a+2 leaves, a odd.
+![the two rules on small trees](figures/spare_leaf.png)
+
+* **Evidence.** Glue: all 27,611 pairs whose glued tree has at most 13 nodes. Plant: all 7,813 rooted trees to 12 nodes, and trees with one big pile of up to 37 leaves and at most 3 other nodes. None below. Both are exactly tight, at stars.
+* **Without the spare leaf.** Let Z(T) count the labellings of T itself with 0 on the root. Conjecture (1 Jan): Z(T∨S) ≥ max(1, Z(T))·max(1, Z(S)), except for a root joined to the middles of two stars that fails Van Bussel's divisor rule (§15). This contains Van Bussel's 2004 conjecture on which nodes can carry 0; new is the product, when both counts are at least 1 ([note](notes/gluing.md)). All 203,073 pairs to 15 nodes, and about 112,000 larger ones chosen to break it ([referee A](tools/meet/referee/gluing_A.md)).
 * **Known cases.** One more leaf at the root. [Two rules](notes/gluing_cases.md) (unrefereed; the first in the spirit of Huang, Kotzig and Rosa 1982) give more, among them: any two parts, once enough leaves hang at the root as well (that enough leaves always do is [Superdock](https://arxiv.org/abs/1403.1564), Corollary 5.10; the note adds a bound when both counts are at least 1). Open: everything else, already a leg of 2 nodes on every tree.
 * **Where it comes from.** §59 for spiders, with 0 on the first node of the moved leg ([note](notes/one_number_fixed.md)).
