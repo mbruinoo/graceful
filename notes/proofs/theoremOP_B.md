@@ -313,7 +313,7 @@ A shape in which an odd node is deeper falls under case I or under the absorber:
 
 ## 6. The rows: machine and hand
 
-**Nothing in Theorems 1 and 2 is machine-only.** The one computation is the table of rows, and each row is an identity one can check in the head. *Example* R16: c = y, l = (N−y)/2, z = (N+y)/2, k = N−y; the edges v–c, c–z, v–l, v–k have lengths k, l, z, c. I did R16, R25 and R33 by hand. For all rows **two programs** agree: [`rows.py`](check_theoremOP_B/rows.py), written for this file, and
+**Nothing in Theorems 1 and 2 is machine-only.** The one computation is the table of rows, and each row is an identity one can check in the head. *Example* R16: c = y, l = (N−y)/2, z = (N+y)/2, k = N−y; the edges v–c, c–z, v–l, v–k have lengths k, l, z, c. I did R16, R25 and R33 by hand. *(Correction by reader B, 2 Jan, entered by the helm: it had read 60 lines of the second program before writing the first, so the two are not fully independent. The fresh reader is asked for a check of its own.)* For all rows **two programs** agree: [`rows.py`](check_theoremOP_B/rows.py), written for this file, and
 [reader B's of Theorem Z](check_theoremZ_B/rows.py). `python3 rows.py R16 R17 …` prints for each edge whose number its length is, so that the 46 rows can be gone through by eye:
 
 R3 `t c a b` · R4 `t c d b a e` · R5 `b a l c` · R6 `b1 a2 c a1 b3 a3 b2` · R9 `b u a l c` · R10 `b1 u a2 c a1 b3 a3 b2` · R13 `f e c` · R14 `g e f c` · R15 `g e h c f i` · R16 `k l z c` · R17 `z b l c a` · R18 `c2 z3 c1 z2 c4 z1 c3 z4` · R19 `t b c a z` · R20 `z a d b t c e` · R25 `z l c k` ·

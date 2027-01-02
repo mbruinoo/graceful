@@ -11,6 +11,8 @@
 5. **§7, Theorem 2**, with the size bound.
 6. **§9, Theorem 2⁺:** you are its first referee. It may be marked as read only if you find nothing.
 
+7. **§6, the 46 rows:** your own check, by eye or by a program written without opening either of ours (reader B had read part of the older one).
+
 By hand first. Then one program of your own for what you trust least; a run with long chains of heads, or with the room made tight on purpose, is worth more than more random trees.
 
 **Report** `notes/proofs/theoremOP_fresh.md`: verdict on Theorems 1 and 2, and on 2⁺ separately, first. Repairs numbered R1, R2, …, each a sentence that can be put in. **Ends the attempt:** a step without a repair.
