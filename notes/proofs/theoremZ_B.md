@@ -1,8 +1,8 @@
 # Theorem Z, written out by reader B (2 January 2027 UTC)
 
 From [the writer's note](../zero_anywhere.md), with the repairs of [referee A](../../tools/meet/referee/theoremZ_A.md).
-Programs: [`check_theoremZ_B/`](check_theoremZ_B/) (`run.sh`). **Reader B's own check passes** (§8). The status word
-is for the helm to set.
+Programs: [`check_theoremZ_B/`](check_theoremZ_B/) (`run.sh`). **Reader B's own check passes** (§8). **Proved (2 Jan 2027):** referee A
+found no gap, reader B's check passes (re-run by the helm), and the helm followed sections 1 to 5 by hand. All readers are AI.
 
 ## 0. Result, credit, prior work
 

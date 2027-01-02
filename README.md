@@ -7697,3 +7697,13 @@ For a rooted tree T with n nodes let L(T) be the number of graceful labellings o
 * **Without the spare leaf.** Let Z(T) count the labellings of T itself with 0 on the root. Conjecture (1 Jan): Z(T∨S) ≥ max(1, Z(T))·max(1, Z(S)), except for a root joined to the middles of two stars that fails Van Bussel's divisor rule (§15). This contains Van Bussel's 2004 conjecture on which nodes can carry 0; new is the product, when both counts are at least 1 ([note](notes/gluing.md)). All 203,073 pairs to 15 nodes, and about 112,000 larger ones chosen to break it ([referee A](tools/meet/referee/gluing_A.md)).
 * **Known cases.** One more leaf at the root. [Two rules](notes/gluing_cases.md) (unrefereed; the first in the spirit of Huang, Kotzig and Rosa 1982) give more, among them: any two parts, once enough leaves hang at the root as well (that enough leaves always do is [Superdock](https://arxiv.org/abs/1403.1564), Corollary 5.10; the note adds a bound when both counts are at least 1). Open: everything else, already a leg of 2 nodes on every tree.
 * **Where it comes from.** §59 for spiders, with 0 on the first node of the moved leg ([note](notes/one_number_fixed.md)).
+
+## 61. Next to one big pile, 0 can go anywhere but between two stars
+
+**Theorem (Proved, 2 Jan 2027, [proof](notes/proofs/theoremZ_B.md)).** Take a tree, a node p and a neighbour v of p, and hang b new leaves at p. **For every b from some size on, which depends only on the tree we started from, v can carry 0, unless the whole tree is two stars joined at v**, one around p and one around the other neighbour of v. Two stars fail for infinitely many b (whenever the number of edges is a prime).
+
+![two stars, where v cannot be 0, and a tree with two leaves moved, where it can, with its linear diagram](figures/zero_anywhere.png)
+
+* **Why two stars stand alone.** The pile takes every number that is left, so the other nodes only need numbers that are, as a set, the lengths of their edges. Two leaves on one node on h can have y and h−y. Trouble comes from a child without a partner; any second loose end in the tree repairs it, and two stars have none.
+* **Nearest work.** [Superdock](https://arxiv.org/abs/1403.1564) (Corollary 5.10) has 0 on p itself, and his proof gives 0 on v for infinitely many b. The exceptions, and the conjecture that they are the only ones, are Van Bussel's (2004). Pairs, halves and the path of three are in Folz's paper.
+* **Not covered:** nodes further from the pile, several piles, and a bound on b that grows only in step with the rest of the tree.

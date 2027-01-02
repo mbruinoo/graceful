@@ -2,11 +2,11 @@
 
 Brief: [zero anywhere, large trees](briefs/2027-01-01_zero_anywhere_large.md).
 
-*[Referee A](../tools/meet/referee/theoremZ_A.md), 2 Jan: the argument holds; no status until reader B has written. **Credit to add:** Superdock ([arXiv:1403.1564](https://arxiv.org/abs/1403.1564), Theorem 5.9, Corollary 5.10) has v = p for every tree and large b, and his proof gives v next to p for infinitely many b (the referee's reading). New here: every large b, and exactly which trees fail.*
+*[Referee A](../tools/meet/referee/theoremZ_A.md), 2 Jan: the argument holds. **Proved;** the clean text is [reader B's](proofs/theoremZ_B.md). **Credit to add:** Superdock ([arXiv:1403.1564](https://arxiv.org/abs/1403.1564), Theorem 5.9, Corollary 5.10) has v = p for every tree and large b, and his proof gives v next to p for infinitely many b (the referee's reading). New here: every large b, and exactly which trees fail.*
 
 ## Answer first
 
-> **Theorem Z** (complete argument below; not yet read by a referee, so without a status word). *Take any tree, a node p of it and a neighbour v of p, and hang b more leaves at p. For all b from some size on, which depends only on the tree we started from, v can carry 0. The one exception: v has just one neighbour besides p, and the whole tree is two stars joined by v, that is D(a,b) with v in the middle.*
+> **Theorem Z** (**Proved**, see above). *Take any tree, a node p of it and a neighbour v of p, and hang b more leaves at p. For all b from some size on, which depends only on the tree we started from, v can carry 0. The one exception: v has just one neighbour besides p, and the whole tree is two stars joined by v, that is D(a,b) with v in the middle.*
 
 For D(a,b) itself the divisor rule ([README §15](../README.md)) says when v can carry 0. So next to one huge pile, Van Bussel's list of exceptions (2004) is right, and the proof shows **why two stars are alone**:
 
