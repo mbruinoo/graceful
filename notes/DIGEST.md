@@ -5,6 +5,10 @@ reader B (inner nodes) and the reserve scan are both booked; then one digest, at
 check if it is in. Earlier only for a **Fails**, a gap reader B cannot repair, a counterexample to a **Proved**
 statement, or a stuck or silent worker. Do not enter **Proved**. Launch nothing for now.
 
+## 2 Jan (referee on three or more giant bunches)
+
+* [The referee](../tools/meet/referee/theoremT_A.md) found no counterexample, but the argument does not stand as written. With the referee's repairs, three bunches stand as far as checked; four or more are open.
+
 ## 2 Jan (fresh reader, many bunches)
 
 * [The fresh reader](proofs/theoremMP_fresh.md) says the many-bunches theorem passes as stated, with four small wording changes. The status word is the helm's to give.
